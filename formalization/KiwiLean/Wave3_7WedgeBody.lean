@@ -119,7 +119,7 @@ def wedgeLatticeEquiv (n i a p U k : ℕ) (hU : 0<U) :
       apply Subtype.ext; funext j
       exact Int.toNat_of_nonneg (by have h := z.property.1 j; dsimp only at h; exact_mod_cast h) }
 
-private theorem body_scale_iff (n i a p U k : ℕ) (hk : 0<k) (v : WedgeAxis n i → ℝ) :
+theorem body_scale_iff (n i a p U k : ℕ) (hk : 0<k) (v : WedgeAxis n i → ℝ) :
     (k:ℝ)⁻¹ • v ∈ wedgeBody n i a p U 1 ↔ v ∈ wedgeBody n i a p U k := by
   have kp : (0:ℝ)<k := by exact_mod_cast hk
   have hs : side a p U ((k:ℝ)⁻¹ • v) = (k:ℝ)⁻¹ * side a p U v := by
@@ -141,6 +141,16 @@ theorem wedge_dilated_count (n i a p U k : ℕ) (hk : 0<k) (hU : 0<U) :
     exact body_scale_iff n i a p U k hk _
   rw [eqset,← Nat.card_coe_set_eq]
   exact Nat.card_congr (wedgeLatticeEquiv n i a p U k hU)
+
+/-- Scale m is a fixed physical dilation of the cap in a package, while k
+varies as the counting argument. -/
+theorem wedge_scaled_count (n i a p U m k : ℕ) (hk : 0<k) (hm : 0<m) (hU : 0<U) :
+    Nat.card (Wedge n a p U (m*k) (fun _ : Fin i => 1) (fun _ => 1)) =
+      (dilatedLattice k (wedgeBody n i a p U m)).ncard := by
+  rw [wedge_dilated_count n i a p U (m*k) (Nat.mul_pos hm hk) hU]
+  congr 1; ext z
+  change _ ∈ wedgeBody _ _ _ _ _ 1 ↔ _ ∈ wedgeBody _ _ _ _ _ m
+  rw [← body_scale_iff n i a p U m hm,smul_smul,Nat.cast_mul,mul_inv]
 
 private def baseEmbedding (n i : ℕ) : ((Fin n → ℝ) × (Fin i → ℝ)) →ₗ[ℝ] (WedgeAxis n i → ℝ) where
   toFun x := Sum.elim x.1 (fun j => j.elim 0 x.2)
