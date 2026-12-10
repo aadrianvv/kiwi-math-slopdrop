@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 logs="$(mktemp -d)"
 trap 'rm -rf "$logs"' EXIT
-lake build KiwiLean.Wave2_6
+lake build KiwiLean.Wave2_6 KiwiLean.Wave2_6AllLower
 files=(KiwiLean/Wave2_6*.lean)
 for file in "${files[@]}"; do
     printf '\nChecking %s\n' "$file"

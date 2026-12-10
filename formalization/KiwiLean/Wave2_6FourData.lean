@@ -22,14 +22,19 @@ abbrev Point4 := Fin 4 → ℤ
 /-- Integer linear objective in the affine chart. -/
 @[expose] def dot4 (w x : Point4) : ℤ := ∑ j, w j * x j
 
-private structure RawPoint4 where
+@[expose] public section RawEncoding
+
+/-- Computable four-coordinate encoding for the finite geometric checks. -/
+structure RawPoint4 where
   a : ℤ
   b : ℤ
   c : ℤ
   d : ℤ
 deriving DecidableEq
 
-private def RawPoint4.toPoint (x : RawPoint4) : Point4 := ![x.a, x.b, x.c, x.d]
+end RawEncoding
+
+@[expose] def RawPoint4.toPoint (x : RawPoint4) : Point4 := ![x.a, x.b, x.c, x.d]
 
 private def ofPoint4 (x : Point4) : RawPoint4 := ⟨x 0, x 1, x 2, x 3⟩
 
@@ -37,16 +42,19 @@ private theorem ofPoint4_toPoint (x : RawPoint4) : ofPoint4 x.toPoint = x := by
   cases x
   rfl
 
-private def rawEmbedding4 : RawPoint4 ↪ Point4 :=
-  ⟨RawPoint4.toPoint, Function.LeftInverse.injective ofPoint4_toPoint⟩
+theorem RawPoint4.toPoint_injective : Function.Injective RawPoint4.toPoint :=
+  Function.LeftInverse.injective ofPoint4_toPoint
 
-private def rawDot4 (w x : RawPoint4) : ℤ :=
+@[expose] def rawEmbedding4 : RawPoint4 ↪ Point4 :=
+  ⟨RawPoint4.toPoint, RawPoint4.toPoint_injective⟩
+
+@[expose] def rawDot4 (w x : RawPoint4) : ℤ :=
   w.a*x.a + w.b*x.b + w.c*x.c + w.d*x.d
 
-private theorem rawDot4_eq (w x : RawPoint4) : rawDot4 w x = dot4 w.toPoint x.toPoint := by
+theorem rawDot4_eq (w x : RawPoint4) : rawDot4 w x = dot4 w.toPoint x.toPoint := by
   simp [dot4, rawDot4, RawPoint4.toPoint, Fin.sum_univ_succ, add_assoc]
 
-private def exposureTable4 : List (RawPoint4 × RawPoint4) :=
+@[expose] def exposureTable4 : List (RawPoint4 × RawPoint4) :=
   [
     (⟨-1, -1, 1, 1⟩, ⟨-1, -1, 0, 0⟩),
     (⟨-1, 0, 0, 1⟩, ⟨-10100, -100, -110, 0⟩),
@@ -87,7 +95,7 @@ private def exposureTable4 : List (RawPoint4 × RawPoint4) :=
     (⟨2, 0, 0, 0⟩, ⟨1, 0, 0, 0⟩)
   ]
 
-private def midpointTable4 : List (RawPoint4 × RawPoint4 × RawPoint4) :=
+@[expose] def midpointTable4 : List (RawPoint4 × RawPoint4 × RawPoint4) :=
   [
     (⟨1, 0, 0, 0⟩, ⟨1, 1, -1, 0⟩, ⟨1, -1, 1, 0⟩),
     (⟨0, 1, 0, 0⟩, ⟨1, 1, -1, 0⟩, ⟨-1, 1, 1, 0⟩),
@@ -96,15 +104,15 @@ private def midpointTable4 : List (RawPoint4 × RawPoint4 × RawPoint4) :=
     (⟨0, 0, 0, 0⟩, ⟨1, -1, 0, 0⟩, ⟨-1, 1, 0, 0⟩)
   ]
 
-private def rawV4 : Finset RawPoint4 := (exposureTable4.map Prod.fst).toFinset
+@[expose] def rawV4 : Finset RawPoint4 := (exposureTable4.map Prod.fst).toFinset
 
-private def rawE4 : Finset RawPoint4 := (midpointTable4.map Prod.fst).toFinset
+@[expose] def rawE4 : Finset RawPoint4 := (midpointTable4.map Prod.fst).toFinset
 
 /-- The 37 projected vertices. -/
-def V4 : Finset Point4 := rawV4.map rawEmbedding4
+@[expose] def V4 : Finset Point4 := rawV4.map rawEmbedding4
 
 /-- The projected standard coordinate vectors, the five nonvertices. -/
-def E4 : Finset Point4 := rawE4.map rawEmbedding4
+@[expose] def E4 : Finset Point4 := rawE4.map rawEmbedding4
 
 theorem card_V4 : V4.card = 37 := by
   rw [V4, Finset.card_map]
