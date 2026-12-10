@@ -130,44 +130,46 @@ private theorem grow_even_path {A B A₀ B₀ : Finset α} {u : α} {threshold b
 /-- A balanced pair is not needed for the local search. Given a reserve
 of more than b neighbors of the target and enough unreserved vertices
 on both sides, a simple prescribed-endpoint path of length 2k+3 exists. -/
-theorem odd_path_with_reserve {A B R : Finset α} {u v : α} {threshold b k : ℕ}
+theorem odd_path_with_reserve_on {A B X Y R : Finset α} {u v : α} {threshold b k : ℕ}
     (symm : ∀ {x y}, E x y → E y x) (hAB : Disjoint A B) (hu : u ∈ A) (hv : v ∈ B)
-    (hR : R ⊆ A) (huR : u ∉ R) (hRv : ∀ x ∈ R, E x v) (hRsize : b < R.card)
+    (hX : X ⊆ A) (hY : Y ⊆ B) (huX : u ∉ X) (hvY : v ∉ Y)
+    (hR : R ⊆ X) (hRv : ∀ x ∈ R, E x v) (hRsize : b < R.card)
     (hA : FewBadNeighbors E A B threshold b) (hB : FewBadNeighbors E B A threshold b)
     (hjoin : LargePairsMeet E A B b)
-    (hstart : b < (neighborsIn E u (B.erase v)).card)
-    (hsizeA : threshold+k ≤ ((A \ R).erase u).card)
-    (hsizeB : threshold+k ≤ (B.erase v).card) :
-    HasPathIn E (A ∪ B) u v (2*k+3) := by
-  let A₀ := (A \ R).erase u
-  let B₀ := B.erase v
-  have hA₀ : A₀ ⊆ A := (erase_subset _ _).trans sdiff_subset
-  have hB₀ : B₀ ⊆ B := erase_subset _ _
+    (hstart : b < (neighborsIn E u Y).card)
+    (hsizeA : threshold+k ≤ (X \ R).card)
+    (hsizeB : threshold+k ≤ Y.card) :
+    HasPathIn E (insert u (insert v (X ∪ Y))) u v (2*k+3) := by
+  let A₀ := X \ R
+  let B₀ := Y
+  have hA₀ : A₀ ⊆ A := sdiff_subset.trans hX
+  have hB₀ : B₀ ⊆ B := hY
+  have huR : u ∉ R := fun hu => huX (hR hu)
   have hvA : v ∉ A := fun h => disjoint_left.mp hAB h hv
   have huB : u ∉ B := fun h => disjoint_left.mp hAB hu h
   have huv : u ≠ v := fun h => huB (h ▸ hv)
-  obtain ⟨P⟩ := grow_even_path E symm hAB hA₀ hB₀ (fun h => (mem_erase.mp h).1 rfl) (fun h => huB (hB₀ h))
+  obtain ⟨P⟩ := grow_even_path E symm hAB hA₀ hB₀ (fun h => huX (mem_sdiff.mp h).1) (fun h => huB (hB₀ h))
     hstart hA hB k hsizeA hsizeB
-  obtain ⟨r,hr,y,hy,hey⟩ := hjoin R hR (neighborsIn E P.finish P.freeB)
+  obtain ⟨r,hr,y,hy,hey⟩ := hjoin R (hR.trans hX) (neighborsIn E P.finish P.freeB)
     ((filter_subset _ _).trans (P.freeB_sub.trans hB₀)) hRsize P.degree
   obtain ⟨hyB,hexy⟩ := mem_filter.mp hy
   have hyr : y ≠ r := fun he => disjoint_left.mp hAB
-    (he ▸ hR hr) (hB₀ (P.freeB_sub hyB))
+    (he ▸ hX (hR hr)) (hB₀ (P.freeB_sub hyB))
   have hry : r ≠ y := hyr.symm
-  have hyv : y ≠ v := (mem_erase.mp (P.freeB_sub hyB)).1
-  have hrv : r ≠ v := fun he => hvA (he ▸ hR hr)
+  have hyv : y ≠ v := fun he => hvY (he ▸ P.freeB_sub hyB)
+  have hrv : r ≠ v := fun he => hvA (he ▸ hX (hR hr))
   have hrf : r ∉ P.finish :: P.tail := by
     intro hx
     rcases P.in_support r hx with rfl | h | h
     · exact huR hr
-    · exact (mem_sdiff.mp (mem_erase.mp h).2).2 hr
-    · exact disjoint_left.mp hAB (hR hr) (hB₀ h)
+    · exact (mem_sdiff.mp h).2 hr
+    · exact disjoint_left.mp hAB (hX (hR hr)) (hB₀ h)
   have hvf : v ∉ P.finish :: P.tail := by
     intro hx
     rcases P.in_support v hx with rfl | h | h
     · exact huB hv
     · exact hvA (hA₀ h)
-    · exact (mem_erase.mp h).1 rfl
+    · exact hvY h
   let rev := v :: r :: y :: P.finish :: P.tail
   have hnodup : rev.Nodup := by
     refine List.nodup_cons.mpr ⟨by simp [hrv.symm,hyv.symm,hvf],?_⟩
@@ -185,13 +187,43 @@ theorem odd_path_with_reserve {A B R : Finset α} {u v : α} {threshold b k : �
   · intro z hz
     simp only [List.mem_reverse,rev,List.mem_cons] at hz
     rcases hz with rfl | rfl | rfl | hz
-    · exact mem_union_right _ hv
-    · exact mem_union_left _ (hR hr)
-    · exact mem_union_right _ (hB₀ (P.freeB_sub hyB))
+    · simp
+    · exact mem_insert_of_mem (mem_insert_of_mem (mem_union_left _ (hR hr)))
+    · exact mem_insert_of_mem (mem_insert_of_mem (mem_union_right _ (P.freeB_sub hyB)))
     · rcases P.in_support z (List.mem_cons.mpr hz) with rfl | h | h
-      · exact mem_union_left _ hu
-      · exact mem_union_left _ (hA₀ h)
-      · exact mem_union_right _ (hB₀ h)
+      · simp
+      · exact mem_insert_of_mem (mem_insert_of_mem (mem_union_left _ (mem_sdiff.mp h).1))
+      · exact mem_insert_of_mem (mem_insert_of_mem (mem_union_right _ h))
 
+/-- Use all vertices except the reserve and the prescribed endpoint on
+each side as the initial available pools. -/
+theorem odd_path_with_reserve {A B R : Finset α} {u v : α} {threshold b k : ℕ}
+    (symm : ∀ {x y}, E x y → E y x) (hAB : Disjoint A B) (hu : u ∈ A) (hv : v ∈ B)
+    (hR : R ⊆ A) (huR : u ∉ R) (hRv : ∀ x ∈ R, E x v) (hRsize : b < R.card)
+    (hA : FewBadNeighbors E A B threshold b) (hB : FewBadNeighbors E B A threshold b)
+    (hjoin : LargePairsMeet E A B b)
+    (hstart : b < (neighborsIn E u (B.erase v)).card)
+    (hsizeA : threshold+k ≤ ((A \ R).erase u).card)
+    (hsizeB : threshold+k ≤ (B.erase v).card) :
+    HasPathIn E (A ∪ B) u v (2*k+3) := by
+  have he : (A.erase u) \ R = (A \ R).erase u := by
+    ext x
+    simp only [mem_erase,mem_sdiff]
+    tauto
+  have hR' : R ⊆ A.erase u := fun x hx => mem_erase.mpr
+    ⟨fun h => huR (h ▸ hx),hR hx⟩
+  have h := odd_path_with_reserve_on E symm hAB hu hv (erase_subset _ _) (erase_subset _ _)
+    (fun h => (mem_erase.mp h).1 rfl) (fun h => (mem_erase.mp h).1 rfl)
+    hR' hRv hRsize hA hB hjoin hstart (he ▸ hsizeA) hsizeB
+  refine h.mono (fun _ _ h => h) ?_
+  intro x hx
+  simp only [mem_insert,mem_union,mem_erase] at hx ⊢
+  rcases hx with rfl | rfl | ⟨_,hx⟩ | ⟨_,hx⟩
+  · exact Or.inl hu
+  · exact Or.inr hv
+  · exact Or.inl hx
+  · exact Or.inr hx
+
+#print axioms odd_path_with_reserve_on
 #print axioms odd_path_with_reserve
 end KiwiLean.Wave9_6

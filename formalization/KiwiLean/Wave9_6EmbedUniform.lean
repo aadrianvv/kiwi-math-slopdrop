@@ -97,6 +97,45 @@ theorem uniform_largePairsMeet {A B : Finset α} {ε : ℚ} {b : ℕ}
   obtain ⟨hx,hy,ha⟩ := (G.mem_interedges_iff).mp hxy
   exact ⟨x,hx,y,hy,ha⟩
 
+/-- The original regular pair controls the search in arbitrarily
+restricted, balanced or unbalanced pools. This permits deleting all
+scaffold vertices before substitution, without slicing the pair. -/
+theorem uniform_pair_odd_path_on_pools {A B X Y : Finset α}
+    {u v : α} {ε : ℚ} {b k : ℕ}
+    (hdis : Disjoint A B) (hu : u ∈ A) (hv : v ∈ B)
+    (hX : X ⊆ A) (hY : Y ⊆ B) (huX : u ∉ X) (hvY : v ∉ Y)
+    (hunif : G.IsUniform ε A B) (hdiv : (1:ℚ)/8 ≤ G.edgeDensity A B-ε)
+    (hεA : (A.card : ℚ)*ε ≤ (b:ℚ)+1) (hεB : (B.card : ℚ)*ε ≤ (b:ℚ)+1)
+    (hdegU : b < (neighborsIn G.Adj u Y).card)
+    (hdegV : b < (neighborsIn G.Adj v X).card)
+    (hsizeX : k+9*b+9 ≤ X.card) (hsizeY : k+8*b+8 ≤ Y.card) :
+    HasPathIn G.Adj (insert u (insert v (X ∪ Y))) u v (2*k+3) := by
+  let threshold := 8*(b+1)
+  have hb : (b:ℚ)+1 ≤ (threshold:ℚ) := by
+    dsimp [threshold]
+    push_cast
+    linarith [Nat.cast_nonneg (α := ℚ) b]
+  have hρ : 0 ≤ G.edgeDensity A B-ε := by linarith only [hdiv]
+  have hlarge : (b : ℚ) ≤ (G.edgeDensity A B-ε)*(threshold : ℚ) := by
+    have hp := mul_le_mul_of_nonneg_right hdiv (Nat.cast_nonneg (α := ℚ) threshold)
+    dsimp [threshold] at hp ⊢
+    push_cast at hp ⊢
+    linarith
+  have hA := uniform_fewBadNeighbors G hunif hεA (hεB.trans hb) hρ hlarge
+  have hB := uniform_fewBadNeighbors G hunif.symm hεB (hεA.trans hb)
+    (by rwa [SimpleGraph.edgeDensity_comm]) (by rwa [SimpleGraph.edgeDensity_comm])
+  have hs := uniform_largePairsMeet G hunif hεA hεB (by linarith only [hρ])
+  obtain ⟨R,hR,hRc⟩ := exists_subset_card_eq (Nat.succ_le_of_lt hdegV)
+  have hRX : R⊆X := hR.trans (filter_subset _ _)
+  refine odd_path_with_reserve_on G.Adj (fun h => G.symm.symm _ _ h) hdis hu hv
+    hX hY huX hvY hRX (fun x hx => G.symm.symm _ _ (mem_filter.mp (hR hx)).2)
+    (by omega) hA hB hs hdegU ?_ ?_
+  · rw [card_sdiff_of_subset hRX,hRc]
+    dsimp [threshold]
+    omega
+  · dsimp [threshold]
+    omega
+
 private theorem card_neighbors_erase (x y : α) (B : Finset α) :
     (neighborsIn G.Adj x B).card ≤ (neighborsIn G.Adj x (B.erase y)).card+1 := by
   have he : neighborsIn G.Adj x (B.erase y) = (neighborsIn G.Adj x B).erase y := by
@@ -159,5 +198,6 @@ theorem uniform_pair_odd_path {A B : Finset α} {u v : α} {ε : ℚ} {b k : ℕ
     dsimp [threshold]
     omega
 
+#print axioms uniform_pair_odd_path_on_pools
 #print axioms uniform_pair_odd_path
 end KiwiLean.Wave9_6

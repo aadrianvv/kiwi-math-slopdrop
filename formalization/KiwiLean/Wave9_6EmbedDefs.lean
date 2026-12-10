@@ -28,4 +28,10 @@ the supplied vertex set. -/
   ∃ l : List α, l.length = len+1 ∧ l.Nodup ∧ l.IsChain E ∧
     l.head? = some u ∧ l.getLast? = some v ∧ ∀ x ∈ l, x ∈ s
 
+theorem HasPathIn.mono {α : Type*} {E F : α → α → Prop} {s t : Finset α}
+    {u v : α} {len : ℕ} (h : HasPathIn E s u v len)
+    (hE : ∀ x y, E x y → F x y) (hs : s ⊆ t) : HasPathIn F t u v len := by
+  obtain ⟨l,hl,hn,hc,h₀,h₁,hsub⟩ := h
+  exact ⟨l,hl,hn,hc.imp hE,h₀,h₁,fun x hx => hs (hsub x hx)⟩
+
 end KiwiLean.Wave9_6
