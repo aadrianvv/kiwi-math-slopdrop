@@ -23,5 +23,18 @@ force the common block, use pair uniqueness in the remaining
 components, and finish the two point vertices. No external graph
 theorem or finite search is used.
 
-The treewidth companion and neighbouring minimum-rank questions are
-not formalized by this patch. No ranking or badge changes.
+## Treewidth companion
+
+`TripleSystem.treewidth_exact` checks that the same graph also has
+finite treewidth exactly v−2. The definition uses actual Mathlib trees,
+bags covering vertices and edges, and connected support for each
+vertex. The lower bound orients each decomposition edge toward its
+adhesion's haven component; opposite directions are impossible, and a
+sink follows by counting the edges of a finite tree. The upper bound
+builds the decomposition explicitly with three core bags and a leaf
+bag for each block. Bag sizes, graph-edge coverage, and connected
+support are all checked. This proof does not assume a treewidth versus
+zero-forcing inequality.
+
+The neighbouring minimum-rank questions are not formalized. No ranking
+or badge changes.
