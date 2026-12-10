@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Replay Conjecture 5.1 and the previously checked singleton lower witness.
+# Replay the sharp maximum theorem, the original limit, and the singleton witness.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
 
-lake build KiwiLean.Wave50_8 KiwiLean.Wave50_8Lower
+lake build KiwiLean.Wave50_8Sharp KiwiLean.Wave50_8Lower
 for source in KiwiLean/Wave50_8*.lean; do
     lake env lean -j1 -DwarningAsError=true "$source" | tee -a "$log"
 done
@@ -17,6 +17,8 @@ from pathlib import Path
 reports = re.findall(r"'([^']+)' depends on axioms:\s*\[([^]]*)\]", Path(sys.argv[1]).read_text())
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 required = {
+    "KiwiLean.Wave50_8.sharp_uniform_cycle_error",
+    "KiwiLean.Wave50_8.sampled_sharp_bounds_of_dvd",
     "KiwiLean.Wave50_8.uniform_cycle_fraction",
     "KiwiLean.Wave50_8.sampled_descent_comparison",
     "KiwiLean.Wave50_8ExactReindex.signedDivisorIdentity",

@@ -53,7 +53,23 @@ block labels recovers the smaller permutation. The two possible decoding rules
 account for the factor of two. A subpolynomial divisor-count bound gives the
 uniform limit.
 
-The character estimates in the mathematical proof establish the sharper
-rate and the eventual exact odd-size maximum. These two conclusions remain
-outside the Lean proof. The previously checked singleton descent family gives
-the exact lower witness for every size at least three.
+The sharp theorem `KiwiLean.Wave50_8.sharp_uniform_cycle_error` gives a real
+constant C and an eventual bound 1/n + C/n² for the actual maximum. It
+also gives equality with 1/(n−1) at every sufficiently large odd n.
+The descent set {1} gives the lower bound at every n ≥ 3.
+
+The proof compares a sampled descent class on m = n/d positions with its
+fine class on n positions. At a turn with a and b positions on either side,
+deleting the turning vertex gives at most m times a binomial shuffle count
+times the two side counts. In the fine word, placing the corresponding
+d-position block at an extreme allows every shuffle of its two sides.
+For a long middle run the proof counts shuffles with its boundary blocks
+fixed. Single endpoint descents and their complements are treated separately.
+
+These counts bound the half-size term by 1/(n−3), the third-size term by
+C₁/n², and each remaining nontrivial sampled term by C₁/n³, uniformly.
+Trivial samples have count one. If all fine cuts lie near the endpoints up
+to complement, the signed Möbius sum cancels except for the unit term and
+a possible half-size correction. This cancellation and the singleton count
+give the exact odd maximum. The finite sanity checks above are independent
+of the Lean proof.
