@@ -36,3 +36,19 @@ It checks:
 5. the $`(1,2)`$ example of the constants file (count 1 from 6, $`r(1)=r(5)=0`$);
 6. the sufficiency constructions (digit sets, disjoint translates multiplying the constant by $`m^d`$, dilation $`qA+\{0,\dots,q-1\}`$ multiplying it by $`q^{d-1}`$, mixed radix at base 6);
 7. an exhaustive finite-window search: no set $`A\ni0`$ has $`r(n)=c`$ on the listed windows for $`(1,1,2)`$, $`(1,2,3)`$, $`(1,2,6)`$, $`(1,2,8)`$, $`(1,4,8)`$, for $`(1,2,4)`$ with $`c=3`$, $`(1,3,9)`$ with $`c=2`$, $`(1,2,32)`$ with $`c=1,2,4`$ (onset $`\le12`$), while windows for admissible pairs ($`(1,2,4)`$ with $`c=1,2,4`$; $`(1,3,9)`$ with $`c=4`$) have solutions. This is rigorous only for the finite windows stated and is consistent with the theorems.
+
+## Lean replay
+
+From `formalization/` run `bash replays/check-p3a.sh` with the pinned toolchain.
+`KiwiLean.P3a.positive_weights_sufficiency` gives the existence direction of the
+classification. `KiwiLean.P3a.prescribed_constant_sufficiency` realizes every
+positive constant allowed by the two prime-valuation conditions. Both results
+count ordered tuples from one infinite set of positive integers. The construction
+uses a cyclic complement, independent mixed-radix slots, disjoint translates,
+and a dilation. The proof establishes the required packing and counting bounds
+for those sets.
+
+For a fixed normalized plain digit set, `repCount_plainCover_iff` gives the
+first target with the full count and proves the count stays full thereafter.
+The separate lower-bound problem compares arbitrary representing sets. That
+analytic reduction and the resulting least-onset theorems are still open in Lean.
