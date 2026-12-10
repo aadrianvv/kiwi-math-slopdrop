@@ -7,6 +7,7 @@ tmp="$(mktemp -d)"
 trap 'rm -rf -- "$tmp"' EXIT
 
 cxx="${CXX:-g++}"
+formal="$here/../../../../formalization/replay"
 python3 - "$here/planar-triangulations-n5-n12.g6" <<'PY'
 import hashlib
 import pathlib
@@ -24,8 +25,13 @@ PY
 
 "$tmp/check" < "$here/planar-triangulations-n5-n12.g6" | tee "$tmp/catalogue.out"
 "$tmp/generate" > "$tmp/generated.g6"
+python3 "$formal/wave45_5_catalogue_iso.py" "$here/planar-triangulations-n5-n12.g6" "$tmp/generated.g6"
 "$tmp/check" < "$tmp/generated.g6" > "$tmp/generated.out"
 cmp "$tmp/catalogue.out" "$tmp/generated.out"
 printf '%s\n' 'Bundled and independently generated catalogue results agree for 10–29.'
+"$cxx" -O2 -Wall -Wextra -Werror -std=c++17 "$formal/wave45_5_profiles.cpp" -o "$tmp/profiles"
+"$tmp/profiles"
+"$cxx" -O3 -UNDEBUG -Wall -Wextra -Werror -std=c++17 "$formal/wave45_5_catalogue_mask.cpp" -o "$tmp/masks"
+"$tmp/masks" "$here/planar-triangulations-n5-n12.g6"
 python3 "$here/replay-planar-specialty-31-32.py"
 printf '%s\n' 'Wave 45.5 replay passed.'
