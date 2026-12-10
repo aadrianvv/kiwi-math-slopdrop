@@ -12,7 +12,7 @@ lake build KiwiLean.Wave59_7TreeMetric KiwiLean.Wave59_7Sweep
 lake build KiwiLean.Wave3_7CapPair KiwiLean.Wave3_7Packages
 lake build KiwiLean.Wave3_7
 lake build KiwiLean.Wave32_3
-lake build KiwiLean.Wave9_6Transfer KiwiLean.Wave9_6MatchingNearSpanning KiwiLean.Wave9_6Witness
+lake build KiwiLean.Wave9_6Ramsey KiwiLean.Wave9_6Cleanup KiwiLean.Wave9_6MatchingNearSpanning
 files=(KiwiLean/*.lean)
 for file in "${files[@]}"; do
     printf '\nChecking %s\n' "$file"
