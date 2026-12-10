@@ -1,10 +1,10 @@
 > **ID:** `Wave 16.2` · **Category:** Result on Externally Posed Problem
 > **Field:** Permutations, words and enumeration · **Source Year:** 2025
 > **Target / Source:** [Blanco et al., arXiv:2511.16959](https://arxiv.org/abs/2511.16959)
-> **Verification Status:** 🖥️ Computer-assisted proof; computation bundled ([`checks/replay_pancake_overlap.py`](checks/replay_pancake_overlap.py)) · Lean 4 not started
+> **Verification Status:** 🖥️ Computer-assisted proof; computation bundled ([`checks/replay_pancake_overlap.py`](checks/replay_pancake_overlap.py)) · [Lean 4 theorem and external Jones inputs](checks/LEAN-REPLAY.md)
 > **Supporting Proofs:** [`supporting/PANCAKE-PREFIX-REVERSAL-BULK.md`](supporting/PANCAKE-PREFIX-REVERSAL-BULK.md), [`supporting/PANCAKE-PREFIX-REVERSAL-DIAGONAL.md`](supporting/PANCAKE-PREFIX-REVERSAL-DIAGONAL.md)
 > **Scope & Prior-Work Credit:** Credits Blanco et al. v3, Lei–Zhao–Zhu–Wu (arXiv:2610.30892) bounds/boundary regimes, and Kolin Huang’s Conj. 5 proof; retained scope is the residual arithmetic-plus-positional triple classification.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed. The classification has a Lean replay conditional on the two cited Jones results.
 
 ---
 
@@ -75,8 +75,8 @@ The classification of primitive groups containing an $`n`$-cycle
 ([Jones, Thm. 1.2(1)](https://arxiv.org/abs/1209.5169)) says that a
 primitive $`G`$ not containing $`A_n`$ is of prime-degree affine type,
 natural projective semilinear type, or one of the exceptions in
-degrees $`11,12,23`$. The nonidentity permutation $`r_k`$ fixes
-$`n-k=b-1\ge(n+3)/2`$ positions on this boundary, as $`a<b`$.
+degrees $`11,23`$. The nonidentity permutation $`r_k`$ fixes
+$`n-k=b\ge(n+3)/2`$ positions on this boundary, as $`a<b`$.
 In affine prime degree a nonidentity map fixes at most one position.
 
 For a nonidentity projective linear transformation on
@@ -99,10 +99,10 @@ multiplication by a nonzero fixed-field element. Hence at most
 $`1+q_0+\cdots+q_0^{d-1}\le(N+1)/2`$ fixed points, since
 $`2q_0^i\le q^i`$ for $`i\ge1`$. This contradicts the support of $`r_k`$.
 
-Degree 12 is even and not on this boundary. In degrees 11 and 23,
+In degrees 11 and 23,
 the eligible $`(n,a)`$ are $`(11,5),(23,5),(23,7),(23,11)`$.
-Their groups have order $`n!`$, deterministically certified by the
-attached finite stabilizer-chain replay. Thus primitive $`G`$ on this
+Their groups have order $`n!`$, certified by explicit permutation words in the
+[Lean replay](checks/LEAN-REPLAY.md). Thus primitive $`G`$ on this
 boundary either contains $`A_n`$ by exclusion or is one of these
 four verified $`\,S_n`$'s. An odd generator finishes.
 
