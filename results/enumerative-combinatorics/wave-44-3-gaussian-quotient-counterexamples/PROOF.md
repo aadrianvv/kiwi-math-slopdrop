@@ -1,7 +1,7 @@
 > **ID:** `Wave 44.3` · **Category:** Result on Externally Posed Problem
 > **Field:** Permutations, words and enumeration · **Source Year:** 2022
 > **Target / Source:** [MathOverflow 430710](https://mathoverflow.net/q/430710)
-> **Verification Status:** 🟡 Partial Lean 4 coverage of this entry. A concrete Gaussian-quotient counterexample is checked; the symbolic infinite family is not formalized. [Lean scope and replay](../../../formalization/SCOPES.md).
+> **Verification Status:** 🟢 Lean 4 checks the full symbolic family; Lean plus a separate exact integer-polynomial replay checks the strict-comparison witness. [Lean scope](../../../formalization/SCOPES.md).
 > **Scope & Prior-Work Credit:** Infinite q^3 counterexample family to the exact normalized Gaussian quotient in MO 430710. Earlier small-case checks mentioned in prose were previously run and are not bundled as executables.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 
@@ -43,6 +43,11 @@ A slightly broader exact description of this particular family: any positive b w
 Keep G,g the same, but take F=[27 choose 13]_q and f=[33 choose 7]_q. Both have degree 182 and F−f is coefficientwise nonnegative and nonzero. An independent coefficient certificate from the elementary partition recurrence is included in the replay; equal coefficients occur at 0,…,7 and their reciprocal positions, and positive differences at every index 8,…,174. This optional strengthening uses a finite exact computation only for this comparison.
 
 The cyclotomic multiplicity formula above, now replacing 2,b by 13,14 or 7,26, gives Φ_5 dividing F and Φ_3 Φ_4 dividing f, as required. Both F and f have identical first four coefficients 1,1,2,3, because neither rectangle restricts any partition of size at most three. Hence the q³ coefficient in F/g−f/G is again −1, by the same formal quotient difference computation through degree three.
+
+## Reproducing the Lean and exact arithmetic checks
+
+- In `formalization/`, run `lake env lean -j1 -DwarningAsError=true KiwiLean/Wave44_3.lean`. The symbolic family is kernel-checked for all the listed residue classes.
+- From this packet, run `python3 checks/verify_strict_certificate.py`. It checks the finite premises of `StrictCertificate` by exact integer arithmetic: two factorial product identities, both monic divisions, degree, and low and componentwise coefficient comparisons. Lean derives the cubic coefficient from those premises.
 
 ## Prior and scope
 

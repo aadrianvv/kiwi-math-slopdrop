@@ -43,7 +43,7 @@ bash replays/check-hybrids.sh
 
 The Lean script builds the core and then checks each proof file with warnings
 as errors and audits the printed axiom dependencies. The hybrid script runs the
-five exact external premises and the larger medial-magma companion replay;
+six exact external premises and the larger medial-magma companion replay;
 it requires Python 3 and a GNU C++17 compiler. The original source-question
 tally and the whole-entry badges have different scopes. Use the
 [ranked-entry scope register](SCOPES.md) rather than inferring that all
