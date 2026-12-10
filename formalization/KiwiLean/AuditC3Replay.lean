@@ -4,7 +4,8 @@ public import KiwiLean.AuditC3Packing
 public import KiwiLean.AuditC3Medium
 public import KiwiLean.AuditC3Core
 public import KiwiLean.AuditC3Low
-public import Mathlib.Algebra.Polynomial.Degree.Defs
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+import Mathlib.Algebra.Polynomial.Eval.Degree
 public import Mathlib.Data.Rat.Floor
 
 import Mathlib.Data.Rat.BigOperators
@@ -256,10 +257,97 @@ theorem replayMomentLower_eq_packed (P : ℕ[X]) (D n : ℕ)
     exact Nat.div_le_self _ _
   · exact replay_carry_bound hC
 
+/-- The one-step rolling sum implemented by the verifier's geometric
+polynomial update, including the endpoint truncations. -/
+theorem geometricMultiply_step (P : ℕ[X]) (e i : ℕ) :
+    (P*geometricPolynomial e).coeff i =
+      (if 1 ≤ i then (P*geometricPolynomial e).coeff (i-1) else 0) + P.coeff i -
+        (if e ≤ i then P.coeff (i-e) else 0) := by
+  have he : geometricPolynomial e + X^e = 1 + geometricPolynomial e*X := by
+    unfold geometricPolynomial
+    rw [← sum_range_succ, sum_range_succ', sum_mul]
+    simp only [pow_zero, pow_succ]
+    rw [add_comm]
+  have hh := congrArg (fun Q : ℕ[X] => (P*Q).coeff i) he
+  simp only [mul_add,mul_one,← mul_assoc,coeff_add,coeff_mul_X_pow'] at hh
+  have hX : ((P*geometricPolynomial e)*X).coeff i =
+      if 1 ≤ i then (P*geometricPolynomial e).coeff (i-1) else 0 := by
+    rw [← pow_one (X:ℕ[X]), coeff_mul_X_pow']
+  rw [hX] at hh
+  omega
+
+/-- The reference factors are the verifier's neighbor factors with one
+additional degree-`d` factor exactly when there are no leaves. -/
+theorem mediumReferencePoly_eq_replayProd (d l : ℕ) (ref : List ℕ) :
+    mediumReferencePoly d l ref =
+      ((ref ++ (if l=0 then [d] else [])).map geometricPolynomial).prod := by
+  simp only [mediumReferencePoly,List.map_append,List.prod_append]
+  split_ifs <;> simp [mul_comm]
+
+/-- All supported reference profiles fit the source's packing and beta arrays. -/
+theorem referencePoly_fits (d l : ℕ) (ref : List ℕ)
+    (hd : d < 40) (hlen : ref.length = d-l) (href : ref.toFinset ⊆ mediumDegrees) :
+    let P := mediumReferencePoly d l ref
+    P.natDegree+1 ≤ 40*40+1 ∧ replayPolyTotal P ≤ 40^40 := by
+  let degrees := ref ++ (if l=0 then [d] else [])
+  have hlen' : degrees.length ≤ 40 := by
+    have hh : ref.length ≤ 39 := by omega
+    unfold degrees
+    rw [List.length_append]
+    split_ifs <;> simp only [List.length_cons, List.length_nil] <;> omega
+  have hmax : ∀ e ∈ degrees, e ≤ 40 := by
+    intro e he
+    obtain he | he := List.mem_append.mp he
+    · exact (mem_Icc.mp (href (List.mem_toFinset.mpr he))).2
+    · split_ifs at he
+      · have hh : e = d := List.mem_singleton.mp he
+        omega
+      · exact (List.not_mem_nil he).elim
+  have hdeg (e : ℕ) (he : e ≤ 40) : (geometricPolynomial e).natDegree ≤ 39 := by
+    apply natDegree_le_iff_coeff_eq_zero.mpr
+    intro i hi
+    rw [geometricPolynomial, finsetSum_coeff]
+    apply sum_eq_zero
+    intro k hk
+    have hk' := mem_range.mp hk
+    rw [coeff_X_pow, ite_eq_right (by omega)]
+  have hpdeg (ds : List ℕ) (hs : ∀ e ∈ ds, e ≤ 40) :
+      (ds.map geometricPolynomial).prod.natDegree ≤ 39*ds.length := by
+    induction ds with
+    | nil => simp
+    | cons e ds ih =>
+      simp only [List.map_cons,List.prod_cons,List.length_cons,Nat.mul_succ]
+      exact (natDegree_mul_le_of_le (hdeg e (hs _ (List.mem_cons_self ..)))
+        (ih (fun e he => hs _ (List.mem_cons_of_mem _ he)))).trans_eq (Nat.add_comm _ _)
+  have heval (x : ℕ) : (geometricPolynomial x).eval 1 = x := by
+    simp [geometricPolynomial,eval_finsetSum]
+  have hprod (ds : List ℕ) (hs : ∀ e ∈ ds, e ≤ 40) :
+      (ds.map geometricPolynomial).prod.eval 1 ≤ 40^ds.length := by
+    induction ds with
+    | nil => simp
+    | cons e ds ih =>
+      simp only [List.map_cons,List.prod_cons,List.length_cons,eval_mul,heval,pow_succ']
+      exact Nat.mul_le_mul (hs _ (List.mem_cons_self ..))
+        (ih (fun e he => hs _ (List.mem_cons_of_mem _ he)))
+  dsimp only
+  have hP : mediumReferencePoly d l ref = (degrees.map geometricPolynomial).prod :=
+    mediumReferencePoly_eq_replayProd d l ref
+  rw [hP]
+  constructor
+  · have h := hpdeg degrees hmax
+    omega
+  · have he : replayPolyTotal (degrees.map geometricPolynomial).prod =
+      (degrees.map geometricPolynomial).prod.eval 1 := by
+      simp [replayPolyTotal,eval_eq_sum_range]
+    rw [he]
+    exact (hprod degrees hmax).trans (Nat.pow_le_pow_right (by decide) hlen')
+
 #print axioms replayMomentLower_bounds
 #print axioms replayLog_bounds
 #print axioms mediumDegree_groupValue_lt_of_certificate
 #print axioms mediumDegree_groupValue_lt
 #print axioms replayMomentLower_eq_packed
+#print axioms geometricMultiply_step
+#print axioms referencePoly_fits
 
 end KiwiLean.AuditC3
