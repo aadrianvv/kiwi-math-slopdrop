@@ -1,0 +1,7 @@
+import KiwiLean.Wave5_6PoleSupport.FullFamilyPole
+
+#print axioms KiwiLean.Wave5_6.real_pringsheim_no_local_extension
+#print axioms KiwiLean.Wave5_6.actual_pole_from_avoidance_continuation
+#print axioms KiwiLean.Wave5_6.pattern_254163_negative_pole
+#print axioms KiwiLean.Wave5_6.every_even_length_has_negative_pole_pattern
+#print axioms KiwiLean.Wave5_6.sparse_lengths_have_pole_patterns
