@@ -27,7 +27,7 @@ Entries in this field that are filed in other folders (partial theorems, self-po
 <!-- generated:also-in-field:begin -->
 | Rank | ID | Result | Folder | Status | Review |
 |---:|---|---|---|:---:|:---:|
-| 5 | P3a | [All positive coefficient lists and their attainable constants](../../projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) | `projects/` | 🖥️ | [✓](../../review/reports/p3a.md) |
+| 5 | P3a | [All positive coefficient lists and their attainable constants](../../projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) | `projects/` | 🟡 | [✓](../../review/reports/p3a.md) |
 | 26 | P3b | [Zero-total forms: existence criterion and sharp divisor](../../projects/sarkozy-sos-problem-7-1/01-ordered-total-zero.md) | `projects/` | ⚙️ | [✓](../../review/reports/p3b.md) |
 | 36 | P3c | [Signed lists of lengths two through four](../../projects/sarkozy-sos-problem-7-1/mixed-sign-arity-four.md) | `projects/` | ⚙️ | [✓](../../review/reports/p3c.md) |
 | 52 | Wave 1.5 | [Arithmetic-free quartic threshold for Wilf (draft)](../../partials/wave-1-5-wilf-quartic-bound-draft/PROOF.md) | `partials/` | ⬜ | – |
