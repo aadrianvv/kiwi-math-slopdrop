@@ -9,12 +9,15 @@ public section
 namespace KiwiLean.Wave2_6
 open Finset
 
-/-- A bound on the number of distinguished lattice points whose integral
-midpoints fall in a common set of size k is a quantitative Helly bound.
-No a priori bound on the number of defining halfspaces is needed. -/
-theorem hellyBound_of_midpointBound {d k t : ℕ}
+/-- Tightened contact points are strictly exposed in addition to satisfying
+the integral midpoint condition. The stronger reduction lets low-dimensional
+arguments use this geometry, without changing the general midpoint-only API. -/
+theorem hellyBound_of_exposed_midpointBound {d k t : ℕ}
     (hbound : ∀ V X : Finset (LatticePoint d), X.card = k → Disjoint V X →
-      MidpointClosed V X → V.card ≤ t) : IsHellyBound (@standardLattice d) k t := by
+      MidpointClosed V X →
+      (∀ v ∈ V, ∃ f : (Fin d → ℝ) →ₗ[ℝ] ℝ, ∀ w ∈ V, w ≠ v →
+        f (latticeEmbed w) < f (latticeEmbed v)) → V.card ≤ t) :
+    IsHellyBound (@standardLattice d) k t := by
   classical
   intro ι inst A hA hfull
   obtain ⟨X,S,w,hk,heq,_,hpriv⟩ := exists_minimal_lattice_family standardLattice A hfull
@@ -58,8 +61,21 @@ theorem hellyBound_of_midpointBound {d k t : ℕ}
   have hV : V.card = W.card := contact_card W score hstrict
   refine ⟨S,(card_le_card howner).trans (card_image_le.trans ?_),?_⟩
   · rw [← hV]
-    exact hbound V X hk hdis hm
+    apply hbound V X hk hdis hm
+    intro v hv
+    obtain ⟨p,hp,rfl⟩ := mem_image.mp hv
+    refine ⟨L p.1,?_⟩
+    intro w hw hwp
+    obtain ⟨q,hq,rfl⟩ := mem_image.mp hw
+    exact hstrict p hp q hq (fun e => hwp (congrArg Prod.snd e.symm))
   · rw [heq, Set.encard_coe_eq_coe_finsetCard,hk]
+
+/-- A bound on midpoint-closed configurations implies the stated
+quantitative Helly bound. -/
+theorem hellyBound_of_midpointBound {d k t : ℕ}
+    (hbound : ∀ V X : Finset (LatticePoint d), X.card = k → Disjoint V X →
+      MidpointClosed V X → V.card ≤ t) : IsHellyBound (@standardLattice d) k t :=
+  hellyBound_of_exposed_midpointBound (fun V X hk hd hm _ => hbound V X hk hd hm)
 
 #print axioms hellyBound_of_midpointBound
 end KiwiLean.Wave2_6

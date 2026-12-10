@@ -37,7 +37,7 @@ Entries in this field that are filed in other folders (partial theorems, self-po
 |---:|---|---|---|:---:|:---:|
 | 5 | P1a | [Prime-group colorful partition theorem](../../projects/colorful-convex-partitions/02-prime-groups.md) | `projects/` | 🟡 | [✓](../../review/reports/p1a.md) |
 | 26 | Audit B10 | [Simultaneous all-index sharp Ehrhart lower bound for large dimensions (Tsuchiya Conj. 2.6)](../../partials/audit-b10-tsuchiya-ehrhart-simultaneous-asymptotic/PROOF.md) | `partials/` | ⚙️ | [✓✓](../../review/reports/audit-b10.md) |
-| 26 | Wave 2.6 | [The five-point quantitative lattice Helly number in every dimension](../../partials/wave-2-6-helly-five-all-dimensions/PROOF.md) | `partials/` | 🟡 | [✓](../../review/reports/wave-2-6.md) |
+| 26 | Wave 2.6 | [The five-point quantitative lattice Helly number in every dimension](../../partials/wave-2-6-helly-five-all-dimensions/PROOF.md) | `partials/` | ✅ | [✓](../../review/reports/wave-2-6.md) |
 | 36 | P1b | [Composite group counts in three dimensions](../../projects/colorful-convex-partitions/README.md#theorem-register) | `projects/` | ⚙️ | – |
 | 52 | P1d | [Clustered-majority theorem](../../projects/colorful-convex-partitions/01-clustered-majority.md) | `projects/` | ⚙️ | [✓](../../review/reports/p1d.md) |
 | 65 | P1c | [First-cut obstructions for colorful convex partitions](../../projects/colorful-convex-partitions/06-three-group-obstruction-and-dimension-lift.md) | `projects/` | 🖥️ | [✓](../../review/reports/p1c.md) |
