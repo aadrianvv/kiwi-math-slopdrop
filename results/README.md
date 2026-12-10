@@ -11,7 +11,7 @@ Standalone proposed answers to externally posed problems — and explicitly scop
 | **Discrete Geometry & Tilings** | [`discrete-geometry-and-tilings/`](discrete-geometry-and-tilings/README.md) | 21 | 5 🖥️ · 9 ⚙️ · 7 ⬜ |
 | **Posets, Set Systems & Topology** | [`posets-and-topology/`](posets-and-topology/README.md) | 12 | 1 🖥️ · 2 ⚙️ · 9 ⬜ |
 | **Number Theory & Additive Combinatorics** | [`number-theory-and-additive/`](number-theory-and-additive/README.md) | 13 | 3 🖥️ · 5 ⚙️ · 5 ⬜ |
-| **Algebra & Coding** | [`algebra-and-coding/`](algebra-and-coding/README.md) | 12 | 2 🖥️ · 8 ⚙️ · 2 ⬜ |
+| **Algebra & Coding** | [`algebra-and-coding/`](algebra-and-coding/README.md) | 12 | 2 🖥️ · 7 ⚙️ · 2 ⬜ · 1 ✅ |
 | **Analysis, Probability & Optimization** | [`analysis-probability-and-optimization/`](analysis-probability-and-optimization/README.md) | 9 | 0 🖥️ · 6 ⚙️ · 3 ⬜ |
 
 **Total:** **157** results on externally posed problems. Two of them are retained with explicit prior-work credit after a pre-release demotion: `Wave 41.7` (a verification companion to an already known result, not a new answer) and `Wave 47.1` (only the variable-M extension is claimed).

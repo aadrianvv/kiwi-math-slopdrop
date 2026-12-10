@@ -6,8 +6,8 @@ logs="$(mktemp -d)"
 trap 'rm -rf "$logs"' EXIT
 lake build
 lake build KiwiLean.Wave19_1Denominator
-lake build KiwiLean.Wave33_1
-lake build KiwiLean.Wave20_8 KiwiLean.Wave20_8Cube
+lake build KiwiLean.Wave33_1 KiwiLean.Wave2_5Local KiwiLean.Wave36_5Sharp KiwiLean.Wave5_6FullFamily
+lake build KiwiLean.Wave20_8 KiwiLean.Wave20_8Cube KiwiLean.Wave10_3Finish
 lake build KiwiLean.Wave59_7TreeMetric KiwiLean.Wave59_7Sweep
 lake build KiwiLean.Wave3_7CapPair KiwiLean.Wave3_7Packages
 lake build KiwiLean.Wave3_7
