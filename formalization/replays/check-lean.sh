@@ -10,10 +10,7 @@ lake build KiwiLean.Wave33_1
 lake build KiwiLean.Wave20_8 KiwiLean.Wave20_8Cube
 lake build KiwiLean.Wave59_7TreeMetric KiwiLean.Wave59_7Sweep
 lake build KiwiLean.Wave3_7CapPair KiwiLean.Wave3_7Packages
-# Per-file Lean checks require compiled local imports. Collect the Wave 3.7
-# dependencies from the sources so new geometry modules are included.
-mapfile -t wave37_deps < <(awk '/^(public )?import KiwiLean\.Wave3_7/ {print $NF}' KiwiLean/Wave3_7*.lean | sort -u)
-lake build "${wave37_deps[@]}"
+lake build KiwiLean.Wave3_7
 files=(KiwiLean/*.lean)
 for file in "${files[@]}"; do
     printf '\nChecking %s\n' "$file"
