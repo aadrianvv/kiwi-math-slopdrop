@@ -5,6 +5,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 logs="$(mktemp -d)"
 trap 'rm -rf "$logs"' EXIT
 lake build
+lake build KiwiLean.Wave19_1Denominator
 lake build KiwiLean.Wave33_1
 lake build KiwiLean.Wave20_8 KiwiLean.Wave20_8Cube
 lake build KiwiLean.Wave59_7TreeMetric KiwiLean.Wave59_7Sweep
