@@ -1,9 +1,9 @@
 > **ID:** `Wave 42.1` · **Category:** Self-Posed Follow-Up
 > **Field:** Algebra and coding · **Source Year:** —
 > **Target / Source:** Self-posed
-> **Verification Status:** ⬜ Pure proof · Lean 4 not started
+> **Verification Status:** ✅ Ranked theorem fully verified in Lean 4 · [exact scope and replay](../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Prescribed-size sharp one-third theorem (parent near-logarithmic MO 481931 already solved and credited).
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed; see checked scope above.
 
 ---
 

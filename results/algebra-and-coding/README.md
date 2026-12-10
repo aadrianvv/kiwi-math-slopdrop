@@ -26,7 +26,7 @@ Entries in this field that are filed in other folders (partial theorems, self-po
 <!-- generated:also-in-field:begin -->
 | Rank | ID | Result | Folder | Status | Review |
 |---:|---|---|---|:---:|:---:|
-| 70 | Wave 42.1 | [Exact-size translate packings: one third is the sharp universal constant for solvable groups](../../self-posed/wave-42-1-prescribed-size-solvable-group-tiling/PROOF.md) | `self-posed/` | ⬜ | – |
+| 70 | Wave 42.1 | [Exact-size translate packings: one third is the sharp universal constant for solvable groups](../../self-posed/wave-42-1-prescribed-size-solvable-group-tiling/PROOF.md) | `self-posed/` | ✅ | – |
 | 77 | Wave 49.1 | [Fewest bases of coloopless paving matroids: the two-outside-point construction](../../self-posed/wave-49-1-coloopless-paving-extremal-bases/PROOF.md) | `self-posed/` | ⬜ | – |
 | 91 | Wave 45.6 | [Inverse theorem for restricted products in biordered groups](../../self-posed/wave-45-6-biordered-restricted-products/PROOF.md) | `self-posed/` | ⚙️ | – |
 | 102 | Wave 46.2 | [High-rate Reed–Muller codes: the no-consecutive-ones count in every coset](../../partials/wave-46-2-reed-muller-runlength-high-rate/PROOF.md) | `partials/` | ⬜ | – |
