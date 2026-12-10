@@ -2,8 +2,8 @@ import KiwiLean.Wave14_4
 
 open KiwiLean.Wave14_4
 
-/-- Execute the exact Bool premises of the certificate theorems using the compiled
-facet recurrence. This program is the external part of the dimension 3 and 4 proof. -/
+/-- Cross-check the kernel-proved retention theorems by constructing the two
+full facet families in each base dimension. -/
 def main : IO Unit := do
   for (d,n,fs) in [(3,5,retained3), (4,6,retained4)] do
     unless retainedTest fs d n do

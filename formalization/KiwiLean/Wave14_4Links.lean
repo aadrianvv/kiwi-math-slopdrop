@@ -240,6 +240,10 @@ private theorem labels_signed (start k : ℕ) : LabelsBounded (start+k-1) (signe
       (labels_cone (ih.mono h) (by rw [Int.natAbs_natCast]; omega))
       (labels_cone (ih.mono h) (by rw [Int.natAbs_neg,Int.natAbs_natCast]; omega))
 
+theorem signed_facet_label_bound {k : ℕ} {f : Facet} (hf : f ∈ signedFacets 1 k)
+    {v : ℤ} (hv : v ∈ f) : v.natAbs ≤ k :=
+  ((labels_signed 1 k) f hf v hv).trans (by omega)
+
 private theorem labels_cycle (n : ℕ) : LabelsBounded (max n 1) (cycleFacets n) := by
   let path := ((Finset.range n).filter (fun i => 0 < i)).image
     (fun i : ℕ => ({(i:ℤ),((i+1:ℕ):ℤ)} : Facet))
@@ -315,6 +319,10 @@ private theorem labels_ambient (n : ℕ) :
 theorem delta_facet_label_bound {d n : ℕ} (hn : 0 < n) {f : Facet}
     (hf : f ∈ deltaFacets d n) {v : ℤ} (hv : v ∈ f) : v.natAbs ≤ n :=
   ((labels_ambient n).1 d f hf v hv).trans (by omega)
+
+theorem ball_facet_label_bound {d n : ℕ} {i : ℤ} (hn : 0 < n) {f : Facet}
+    (hf : f ∈ ballFacets d n i) {v : ℤ} (hv : v ∈ f) : v.natAbs ≤ n :=
+  ((labels_ambient n).2 d i f hf v hv).trans (by omega)
 
 /-- A facet that survives the first growth step survives every later step. -/
 theorem delta_facet_retained_forever {D M N : ℕ} (hD : 2 ≤ D) (hM : D+1 ≤ M)

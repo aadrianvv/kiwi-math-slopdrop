@@ -7,7 +7,8 @@ public import KiwiLean.Wave14_4Geometry
 public import KiwiLean.Wave14_4Padding
 public import KiwiLean.Wave14_4Relabel
 
-/-! The finite sign obstructions and their precise external premises.
+/-! The finite sign obstructions and their retention hypotheses. Wave14_4Full
+discharges both hypotheses and gives the unconditional classification.
 The four finite inclusions concern the implemented facet recurrence at adjacent
 indices. Fixed-face padding and contraction give the uniform descent. -/
 @[expose] public section

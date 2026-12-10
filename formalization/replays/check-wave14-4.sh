@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 python3 -E replays/generate-wave14-4-certificates.py --check
-lake build KiwiLean.Wave14_4
+lake build KiwiLean.Wave14_4Full
 audit="$(mktemp)"
 trap 'rm -f "$audit"' EXIT
 for file in KiwiLean/Wave14_4*.lean; do
@@ -15,8 +15,10 @@ from pathlib import Path
 
 output = Path(sys.argv[1]).read_text()
 reports = dict(re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", output))
-if "KiwiLean.Wave14_4.lambda_polytopal_iff" not in reports:
-    raise SystemExit("Missing classification axiom report")
+required = {"retained3_checked", "retained4_checked", "lambda_polytopal_classification"}
+missing = required - {name.rsplit(".", 1)[-1] for name in reports}
+if missing:
+    raise SystemExit(f"Missing axiom reports: {sorted(missing)}")
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 for name, report in reports.items():
     unexpected = {axiom.strip() for axiom in report.split(",")} - allowed
