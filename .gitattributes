@@ -1,0 +1,12 @@
+*.sh text eol=lf
+*.log text eol=lf
+*.py text eol=lf
+*.cpp text eol=lf
+*.c text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.tsv text eol=lf
+*.txt text eol=lf
+*.g6 text eol=lf
+*.zip binary

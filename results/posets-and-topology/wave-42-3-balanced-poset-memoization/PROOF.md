@@ -1,0 +1,23 @@
+> **ID:** `Wave 42.3` · **Category:** Result on Externally Posed Problem
+> **Field:** Posets, set systems and topology · **Source Year:** 2019
+> **Target / Source:** [MathOverflow 326141](https://mathoverflow.net/q/326141)
+> **Verification Status:** ⬜ Pure proof · Lean 4 not started
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+
+---
+
+# Balanced upper-set recursion still has superpolynomially many distinct inputs
+
+**Source:** Jens Renders, [MathOverflow 326141](https://mathoverflow.net/questions/326141/how-many-upper-sets-in-this-decomposition-of-finite-posets), March 2019. This answers the explicitly requested fixed-scheme polynomiality clause, not the optimal-split question. The latter was answered positively in [Left to Solve PR 42549](https://lefttosolve.com/p/mo-326141): the best splits visit at most $`(n+1)^2`$ sets. Their bound and our lower bound are for different algorithms. We do not decide whether the fixed rule can visit $`2^{\Omega(n)}`$ sets.
+
+**Theorem.** For every integer $`k\ge 1`$ there is a poset of order $`2(k+1)(k+2)`$, equipped with a fixed linear extension, for which the posted balanced scheme visits at least $`2^k`$ distinct upper sets. In particular, even with exact memoization and a single global order for breaking ties among minimal elements, the worst-case number of states is not polynomial. The scheme lists the minima in the ambient order, halves that list, and recurses on both generated filters and their intersection, stopping at zero or one minimum.
+
+**Construction.** For every stage $`t=1,\ldots,k+1`$, and every component $`i=0,\ldots,t-1`$, create a four-point antichain $`Q_{i,t}={(t,s,i):s=0,1,2,3}`$. In each component, place each quartet below all the later quartets of that component. Component 0 is the main chain of quartets. The only other generating relations are these: for $`i=1,\ldots,k`$, put both slot-0 and slot-1 vertices of $`Q_{0,i}`$ below all of $`Q_{i,i+1}`$. Take the transitive closure. Every strict relation raises stage, so the lexicographic order on $`(t,s,i)`$ is a linear extension. The total is $`4\sum_{t=1}^{k+1}t=2(k+1)(k+2)`$.
+
+**Binary branching.** At stage $`t`$, for each $`S\subseteq\{1,\ldots,t-1\}`$, let the intended state contain all main quartets at stages $`\ge t`$, every bit component $`i\ge t`$ in its entirety, and the tails at stages $`\ge t`$ of the bit components in $`S`$. No other vertices are present. At stage 1 this is the input. Its minima are precisely the stage-$`t`$ quartets in components $`\{0\}\cup S`$: a future bit component has predecessors in the still-present main chain. Thus the list of minima is four equal blocks by slot.
+
+Take the first filter (slots 0 and 1), then take the intersection child of that filter (its two halves are slots 0 and 1). The minima in each filter are exactly its selected generators since the original minima were incomparable. This second call discards the stage-$`t`$ vertices. It keeps all the later quartets in each currently active component, since they are above both slot generators in their own component. It keeps all future bit components $`i>t`$, because each has a predecessor in a later main quartet. It keeps bit component $`t`$ because both chosen main vertices point to it; no discarded earlier component can re-enter an upper subposet. The output is the stage-$`(t+1)`$ state for $`S\cup\{t\}`$.
+
+Taking the second filter instead (slots 2 and 3), and again its intersection child, has exactly the same behavior except that component $`t`$ is absent: the chosen main vertices cannot reach it, and there are no relations from any other bit component to it. This yields the stage-$`(t+1)`$ state for $`S`$. Both calls use exact equal halves and encounter more than one minimum. Induction reaches all $`2^k`$ final states, distinguished by which labeled bit-component quartets survive. Caching cannot erase the need to visit these distinct states.
+
+**Checks and prior art.** The short replay independently computes the full recursion from the transitively closed order on small instances, including every extra intersection not used by the argument. All comparisons use a single linear extension. The old source example gives exponentially many calls before memoization, not exponentially many distinct inputs; the question identifies this exact distinction. The exact-ID and mathematical-scope internal search returned zero earlier matches. Searches of primary material, the known formal proof record, and public proof/agent repositories located the optimal-strategy theorem but no matching fixed-rule lower bound. Priority is not certified.

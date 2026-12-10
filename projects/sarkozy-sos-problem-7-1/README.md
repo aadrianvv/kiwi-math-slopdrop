@@ -1,0 +1,30 @@
+> **Project ID:** `P3` · **Shelf:** Deep Project Packet · **Field:** Number theory and additive combinatorics
+> **Primary Source:** [Sárközy–Sós Problem 7.1 (cf. Hegarty 2008, Cilleruelo–Rué 2009, Rué–Spiegel 2020, Táfula 2026)](https://arxiv.org/abs/1802.07597)
+> **Verification Status:** 🖥️ Computer-assisted in part; computations bundled inside packet · Lean 4 not started
+> **Verification scripts location:** Unlike standalone entries, this packet's verification scripts (`verify_125.py`, `verify_fillers.py`, `verify_finite_quartics.py`) sit directly in this project root rather than a `checks/` subfolder. Checks added in the December 2026 verification campaign are in `checks/` (see `checks/REPLAY-P3a.md`, `checks/REPLAY-P3b.md`).
+> **Release Scope & Prior-Work Credit (2026-12-09 Literature Review):** Removes positive pair results (Cilleruelo–Rué 2009 / Moser) and known digit-tiling/exclusion/distinct-subset-sum ingredients (Nathanson 2007, Hegarty 2008, Rué–Spiegel 2020, Táfula 2026) from novelty credit. Onset results are (i) decidability of the least onset for every admissible positive list and attainable constant and (ii) the exact least onsets 101, 331, 201 for (1,2,32) at constants 4, 8, 16; c >= 88 is claimed only under the stated loopless-progression scope; existence for the benchmark (2,2,-3,-3) is NOT claimed.
+
+---
+
+# Problem 7.1: signed-off proofs
+
+For an indexed integer coefficient list, $`R_A(n)`$ counts ordered representations of $`n`$ with all entries in the same infinite set $`A\subseteq\mathbb Z_{>0}`$. This edition contains proved results, exact finite checks, and their stated hypotheses. It is not a bundle of research drafts.
+
+| Result | Full proof |
+|---|---|
+| Classification of positive coefficient lists in every length | [Positive weights](weighted-representations-all-lengths.md) |
+| Exact possible positive-weight constants; least-onset algorithm and three sharp onsets | [Constants and onset](weighted-representations-constants.md) |
+| Existence criterion for zero-total lists, with the sharp divisor of sufficiently large attainable constants | [Zero-total forms](01-ordered-total-zero.md) |
+| General gcd, zero-sum and prime-carry obstructions | [Necessary divisibility](04-ordered-divisibility.md) |
+| Mixed-sign existence for distinct weights, coprime sign totals, or $`C_0=1`$ | [Arbitrary-arity families](05-signed-families.md) and [the zero-total proof](01-ordered-total-zero.md) |
+| Classification in signed lengths two and three, with exact constants for the specified binary and repeated-triple cases | [Pairs and triples](signed-pairs-and-triples.md) |
+| Signed four-coefficient existence, except the stated unresolved opposite-pair family | [Four coefficients](mixed-sign-arity-four.md), including [an exact construction for $`(1,1,-q,-q)`$](mixed-sign-quadruple.md) |
+| Lower bound 88 in the loopless quartic progression and exclusion of eight-edge residual graphs when $`c\le92`$ | [Bound and exclusion](mixed-sign-quartic-loopless-88-and-eight-cycles.md), with the [structural proof](quartic-loopless-structural-proof.md) |
+| Exact conditional 8/12 quartic increments and an obstruction to one specific increasing repair | [Fillers](mixed-sign-quartic-role-separated-fillers-8-12.md), [protected site](06-protected-site-obstruction.md) |
+| The specific six-label seed cannot be kept fixed and cleaned through all first sixteen upper shadows by an above-maximum extension | [Monotone-shadow obstruction](monotone-shadow-obstruction.md) |
+| Exact finite clean lifts and shared/in-band repairs | [Universal lift](mixed-sign-quartic-universal-clean-lift.md), [dyadic bound of 48](mixed-sign-quartic-dyadic-clean-reservoir.md), [shared 58/64](mixed-sign-quartic-shared-parameter-58-64.md), [three protected targets](quartic-three-protected.md), [first-shadow in-band repair](mixed-sign-quartic-first-shadow-and-in-band-repair.md) |
+| Explicit composite eventual divisors with a cyclic full occupancy test; a fixed-target prime-power congruence and converse | [Composite graded fillers](mixed-sign-composite-graded-fillers.md) with the [carry certificate](universal-carry-certificate.md) and [full scheduling proof](composite-scheduling.md) |
+
+Read the [proof audit](AUDIT.md) and run the checked finite examples with `python3 verify_125.py`, `python3 verify_fillers.py`, and `python3 verify_finite_quartics.py`. The bound 88 applies to the benchmark $`(2,2,-3,-3)`$, but neither that bound nor the eight-edge exclusion settles whether an eventual constant exists there.
+
+[Prior-art comparison](PRIORITY.md) · [Corrections to the earlier inventory](CORRECTIONS.md)

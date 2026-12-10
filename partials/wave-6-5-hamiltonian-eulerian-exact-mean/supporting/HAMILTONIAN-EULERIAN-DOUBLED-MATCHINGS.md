@@ -1,0 +1,17 @@
+# A limitation of splitting into doubled matching edges
+
+Let σ be an even directed Hamiltonian cycle, let M be a perfect matching of its vertices, and let D be the union of σ and the directed 2-cycle on every pair of M, with distinct arcs. Draw the matching as chords of the circle ordered by σ. Let H be their intersection graph (vertices are chords, adjacent if they cross), and write m=|M|. Then the signed Eulerian count satisfies
+
+```math
+\frac{Z(D)}{2} = \sum_{\substack{J\subseteq V(H)\\ H[J]\text{ even-degree}}} 2^{m-|J|}\, (-1)^{\sum_{j\in J}\deg_H(j)}.
+```
+
+The empty set contributes 2^m. In particular:
+- Z≡2 modulo four exactly when every matching chord connects opposite parities of the cyclic positions. For uniform M this event has probability (m!)/(2m−1)!! = 2^m/binom(2m,m) = Θ(√m/2^m).
+- The sum factors across components of H. A component K₂ has sum 4−2−2=0, so its presence forces cancellation, even in some graphs that have a proper 3-coloring.
+
+**Proof.** Use Laurent factors as in [the fusion proof](HAMILTONIAN-EULERIAN-TRIANGLE-FUSION.md). For matching pair xy the triangle-free directed 2-cycle contributes 2−x/y−y/x. Choose J of its factors to use a nonconstant term. On σ a matching exponent vector exists exactly if the signed endpoints alternate around the circle; this then has two opposite sign assignments if J≠∅. For a chord, its endpoints have opposite signs exactly if the number of selected endpoints strictly between them is even. That number modulo two is the degree of the chord in H[J], since each fully contained chord contributes two and each crossing chord one. Hence H[J] must have all degrees even. If so both assignments give the same coefficient sign: on σ the selected arc runs have total length of parity equal to the sum of indices of the selected endpoints, as n=2m is even. For the other 2-factor the |J| active factors each contribute −1. For a chord with endpoints a<b (indices), a+b+1 has parity b−a−1, which equals its full crossing degree. Thus the product sign is the parity shown, and the inactive pairs contribute 2 each. For J empty the cycle σ contributes 2; this gives the same formula. Reducing the right side mod two leaves only J=V(H), which is admitted exactly when each full crossing degree is even, equivalently b−a odd for every matched pair. There are m! ways to match the two parity classes, out of (2m−1)!! matchings.
+
+For a concrete 3-colorable zero family start with four cyclic positions A,B,C,D and crossing matching chords AC,BD, and insert a disjoint adjacent pair of new matched vertices between A and B. Repeat inserting adjacent pairs in that gap as desired. The crossing graph is K₂ plus isolates. The underlying simple graph is K₄ with edge AB replaced by an odd path of length at least three, and possibly with repeated edges forgotten. It is 3-colorable: color A and B alike, C and D differently from each other and from A, and color the internal path to fit. Yet the signed coefficient is zero.
+
+The chord alternation test uses the same standard geometry as [Petrov's cycle-plus-triangles proof](https://arxiv.org/abs/1512.06205). The stated signed doubled-matching evaluation and its use to diagnose this split model are separate from the independent Hamiltonian-cycle problem. This shows why splitting all the way to random doubled matches is not a robust mod-four strategy. It says nothing about frequent zeros in the unsplit model.

@@ -1,0 +1,28 @@
+# Convex grafting: add the periodic part of a cap at a lattice vertex
+Private research draft | 5 December 2026 | Toward the full convex period-sequence question
+
+## Statement
+
+Let P be a full-dimensional convex rational d-polytope with an integral vertex v, for d≥2. Let Q be a full-dimensional convex rational d-polytope with an integral facet F. In the halfspace representation of Q omit the inequality of F, and assume the remaining halfspaces admit a common *strict* recession direction: there is a vector u for which every other facet functional a_i has a_i(u)<0 (inequalities a_i(x)≤b_i). Then for every sufficiently large integer T there is a convex rational d-polytope K such that
+
+```math
+\mathrm{Ehr}_K(k) \equiv \mathrm{Ehr}_P(Tk) + \mathrm{Ehr}_Q(k) \pmod{\text{ordinary polynomials in }k}.
+```
+
+In particular T can be taken congruent to 1 modulo all pre-existing periods. This is additive in nonconstant coefficient functions, with the expected powers of T on the prior coefficients. It shows a way to combine periodic effects *without* exiting the class of convex polytopes. It does NOT prove that suitable strict-opening caps realize all desired patterns.
+
+## Proof
+
+Translate v to zero along an integer vector, and let D denote the inward tangent cone of P at zero (full dimensional, polyhedral and pointed). Use integer lattice translations to make the cutting facet of Q lie in n(x)=0, write Q⊂{n(x)≤0}, with n a primitive integral form. Let C={u:a_i(u)<0 for every nonbase facet}. This open cone is nonempty by assumption. In fact n is strictly positive on C: otherwise a ray from any point of Q in direction u∈C with n(u)≤0 remains in Q, contradicting boundedness.
+
+We first arrange D\{0}⊂C by a unimodular linear change of coordinates on Q. Choose f primitive integral in the interior of the dual cone of D (f>0 on nonzero D), a primitive lattice vector w in ker(f), and a primitive lattice vector u in the original C. Choose a unimodular change A taking u to w, possible by extending primitive vectors to integer lattice bases. The transformed cap has strict cone C'=A C with w in its interior. For large integer N, the unimodular map B=I+N w f maps every extreme ray of D into C' since f is positive on the ray. Its determinant is 1 by f(w)=0; hence replacing Q by B^(-1) A Q gives the required inclusion. Change n and a_i accordingly; lattice counts are unchanged.
+
+Translate the transformed Q by an integer t pointing sufficiently deeply into the interior of D so that the resulting Q', including its integral base F', lies inside D. Let F' have plane n(x)=n(t). Since D\{0}⊂C, the section of D at n=1 is compact, and every nonbase facet functional of Q' has a strictly negative maximum there. Hence for sufficiently large H>n(t), every point of D in n(x)≥H satisfies all nonbase inequalities of Q'. Choose H divisible by n(e) for every primitive integer extreme-ray generator e of D. Then the truncated cone S_-={x∈D:n(x)≤H} is a lattice polytope, and S={x∈D:n(x)=H} is an integral facet. For all sufficiently large integers T, the part of TP in n(x)≤H equals S_-: every active constraint at v defines D, and every other facet inequality of P has positive slack at v, which grows linearly under T. In particular Q'⊂TP.
+
+Put P_+=TP∩{n(x)≥H}, and K=conv(P_+∪Q'). The part of K in n(x)≥H is P_+, since Q' satisfies all original facets of TP. The part in n(x)≤n(t) is exactly Q', since every point of P_+ satisfies the nonbase inequalities of Q'. The middle part is conv(F'∪S): every connecting segment passes through those two planes within the respective faces, and both faces are in K. The connector is a lattice polytope, with integral intersections F',S. Also TP=P_+∪S_- with integral intersection S and S_- integral. The formula follows by inclusion-exclusion. The argument retains all vertices of TP on the far side of the cut, so one can repeat at integral vertices when available.
+
+## Optional applications and historical gap note (superseded in arbitrary dimension by [`../PROOF.md`](../PROOF.md))
+
+1. A pyramid with lattice base (full in its base lattice), even with a rational apex above it, opens strictly inward. The usual one-rational-height pyramid can add constant periodic functions with no higher-degree changes.
+2. The McAllister–Rochais complement pentagon P_p, with base the integer interval on y=0, has strictly opening nonbase facets (negative y direction). Apply integer-height coordinate pyramiding in the *base* directions to make a d-dimensional cap. In its usual normalized coordinates strict inward is negative y plus all pyramid coordinates small positive. The corresponding cap over ell is also strictly opening. Their Ehrhart functions are complementary modulo polynomials, as in 07b, with periodic perturbations only in degree zero. Thus both signs of that constant periodic contribution are available as local operations.
+3. The known positive-degree isolated gadgets in 07b have some parallel opposing side constraints from their Cartesian products; in general these prevent a common strict direction. Do not apply the grafting lemma to those gadgets without changing their geometry. The top priority is to build strictly opening positive-degree caps (or separate each gadget into caps with equal Ehrhart sum). A benchmark attack in dimension three uses local truncations of unimodular lattice corners with weights (1,p,p): the lattice points removed satisfy x_1+p x_2+p x_3<k, giving a degree-one periodic part and an explicit degree-zero correction, but no degree-two periodic part. A paired phase k and (p−1)k removes the odd component of the degree-zero correction. Constructing the right independent signed correction is the remaining task, not a proof of arbitrary tuples.

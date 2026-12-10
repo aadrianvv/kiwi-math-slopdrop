@@ -1,0 +1,48 @@
+> **ID:** `Wave 10.6` · **Category:** Requested Proof, Bijection or Algorithm
+> **Field:** Posets, set systems and topology · **Source Year:** 2016
+> **Target / Source:** [Thomassé, Barbados 2016 problem list, #26](https://arxiv.org/abs/1307.3543)
+> **Verification Status:** ⚙️ Computational checks bundled ([`checks/replay_unique_disjointness.py`](checks/replay_unique_disjointness.py)) · Lean 4 not started
+> **Scope & Prior-Work Credit:** Inequality is prior (unique-disjointness literature); retained contribution is the requested noninductive tensor-derivative proof.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+
+---
+
+# A noninductive proof of the unique-disjointness rectangle bound
+
+Draft answer to [Thomassé, Barbados 2016, Problem 26](https://web.math.princeton.edu/~pds/barbados2016/openproblems.html): given more than 2^n distinct ordered disjoint pairs (A_i,B_i) of subsets of [n], prove **without induction** that some cross intersection A_i ∩ B_j has size one. Distinctness is implicit and necessary if the printed input is read as a list.
+
+The numerical bound is **prior**: [Kaibel–Weltge](https://arxiv.org/abs/1307.3543) prove the exact rectangle lemma by induction, and [Frankl–Kupavskii](https://arxiv.org/abs/1706.06994) give a more general intersection bound using induction. The contribution here is a first-derivative proof for the explicitly requested noninductive scope, in fact for a stronger condition and with a linear-independence conclusion. Searches for a noninductive proof, this subcube result, and a linear algebra proof did not locate the same method. Priority is not certified.
+
+**Theorem.** A family of distinct faces (axis-aligned subcubes) of the Boolean cube, no two of which have minimum Hamming distance one, has linearly independent indicator functions on the cube. Hence it has at most 2^n faces.
+
+Given an ordered pair (A,B), fix the cube coordinates in A to 1, those in B to 0, and leave the others free. The minimum distance between the subcubes of (A,B) and (A',B') is |A∩B'|+|A'∩B|. Total distance one would force one of the forbidden cross intersections. Thus the theorem proves the source claim. More than 2^n would contradict the dimension of all real functions on the cube. All subcubes containing one fixed vertex attain equality, including examples which obey the source's stronger oriented restrictions.
+
+## Proof of the theorem
+
+Let a face be a word in the alphabet {*,+,−}; the latter two symbols fix that coordinate to 1 or 0, respectively. Use coordinate vectors
+
+```math
+v_*(t)=(1,0),\qquad v_+(t)=(1,\sqrt{t}),\qquad v_-(t)=(1,-\sqrt{t})
+```
+
+for t>0. For a face F let V_F(t_1,...,t_n) be the tensor product of its n coordinate vectors. Let c=(c_F) be any coefficient vector with sum_F c_F V_F(1,...,1)=0. We prove that the kernel of this linear map is invariant under every diagonal projector P_(i,a) which keeps exactly the coefficients of faces bearing symbol a at coordinate i.
+
+At t_i=1, with all other t_j kept at 1, the differentiable nonnegative function
+
+```math
+\|\sum_F c_F V_F(1,...,t_i,...,1)\|^2
+```
+
+takes its minimum 0. Its first derivative is zero. In the tensor Gram expansion the derivative of the coordinate-i factor is +1 for (+,+) or (−,−), −1 for opposite signs, and 0 if either sign is *. But in an opposite-sign term the two faces disagree in at least one other fixed coordinate: otherwise their minimum distance would be exactly one. At that other coordinate the two vectors are orthogonal. Thus all the negative contributions vanish, and the zero derivative is exactly
+
+```math
+\Bigl\|\sum_{F:\,F_i=+} c_F \bigotimes_{j\ne i} v_{F_j}(1)\Bigr\|^2 + \Bigl\|\sum_{F:\,F_i=-} c_F \bigotimes_{j\ne i} v_{F_j}(1)\Bigr\|^2.
+```
+
+Both terms are zero. Putting the common coordinate-i vector back shows that P_(i,+) and P_(i,−) preserve the kernel; so does their complement P_(i,*). This holds for every i at the same n; no induction on dimension or on a family is used. Their product over the coordinates of a fixed face F is the projector keeping only c_F. Thus c_F V_F=0, forcing c_F=0 as V_F≠0. The tensor vectors are independent.
+
+Finally, map v_+(1),v_−(1) to the corresponding two coordinate indicator functions (an invertible 2-by-2 linear change of basis). The vector v_*(1) maps to half the constant indicator; multiply each tensor by 2 once per free coordinate to obtain the exact unscaled subcube indicator. Invertible changes and nonzero column scalings preserve linear independence.
+
+## Optional stronger interpretation
+
+The theorem's hypothesis permits pairs whose directed cross intersections both equal one, provided the total distance is two. The requested theorem excludes these pairs, so this is not just a rephrasing of an inductive proof. Linear independence also gives Hall's condition for assigning one distinct Boolean vertex to each subcube: the rank of the indicator vectors in a subfamily cannot exceed the number of vertices in its union. A system of distinct representatives can therefore be obtained by bipartite matching.

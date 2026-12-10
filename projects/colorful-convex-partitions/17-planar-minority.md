@@ -1,0 +1,30 @@
+# A computer-free 2+3+3 split for any planar minority configuration
+This strengthens the exhaustive convex-necklace result, removing convex position entirely.
+
+## Planar theorem
+Let sixteen points in general position in the plane have colors B,C,D of sizes 6,5,5. Then two successive line cuts partition them into sizes 4,6,6, with no color more than 2,3,3 respectively. The cuts may begin either by isolating four or by isolating six. This solves the saturated eight-group stock in three-dimensional inputs whose majority is sufficiently clustered around a point from which all minority rays project forward to a common plane in general position. The required cluster radius does not depend on the majority count or its internal geometry.
+
+## If one extreme six is good and includes B
+For a generic oriented direction, call the six points with greatest projection its extreme six, and similarly define extreme four. “Good six” means that no color occurs more than three times.
+
+If some extreme six is good and contains at least one B, cut it off. The remaining ten points have at most five of any color. We need to isolate four with per-color cap two while leaving six with cap three. The following exhausts the possible remainder stocks.
+
+* If a color has size five, bisect that color and the pool of the other five by a ham-sandwich line. Assign the boundary points so that the chosen shore gets two of each. It thus gets four total, and the remaining shore gets three of each pool. Pool caps imply individual caps.
+* For stock (4,4,2), bisect both four-point colors exactly. Choose a shore with at most one point of the last color. If zero, it already has four. If one, it has profile (2,2,1), and moving the line inwards drops the first point, of whichever color, preserving all caps.
+* For stock (4,3,3), simultaneously bisect the four-point color and one three-point color. Decide which side the points of the other three-point color go to if any lie on the ham-sandwich line. Some shore contains zero or one of these. Give that shore exactly two of the four-point color and either two or one of the bisected three-point color so that it has four total. Both choices of 1 versus 2 for the bisected odd stock are available. The remaining shore stays within cap three.
+
+Here the standard discrete reading of the planar ham-sandwich theorem is by small balls and a limit. For each bisected stock the strict counts are at most half on both sides, so the claimed exact or floor/ceiling allocations exist. Any line contains at most two points, so these independent boundary allocations are realized by a sufficiently small line perturbation. For the (4,4,2) inward translation, choose a tiny generic tilt first without changing the existing strict classification.
+
+## Otherwise a B-free extreme four must be balanced
+Assume no good extreme six contains B. Rotate the orientation of the projection once around the circle. An extreme six has at most one overfull color (one occurring at least four times). At every ordering change its membership changes by at most one point exchange, because no three points can tie in projection. Consequently it cannot switch directly from having one overfull color to a different overfull color.
+
+There is some direction whose extreme six contains B: otherwise an antipodal pair of directions gives twelve distinct non-B points, but there are only ten. There cannot be a direction with B overfull. In that state, replacing one point leaves B present; the next state must still be overfull in B, since a different overflow cannot appear directly and a good state with B is excluded. It would follow that B is overfull for every direction, contradicting the disjoint extreme sixes in opposite directions and the total of six B points.
+
+Thus an extreme six which contains B has C or D overfull. Relabel these so some oriented extreme six is C-overfull. Its antipode is D-overfull: the opposite six have at most one C; if they contain B they cannot be good and cannot overfill B or C, while if B-free they contain at least five D. Follow the orientation from the first six to the opposite. Consider the last C-overfull six before the first D-overfull six. There is at least one intermediate good six. By assumption every intermediate six is B-free, and both endpoints of this short path are B-free as well. Indeed stepping from C-overfull to good must remove a C; it cannot simultaneously remove a B. Stepping from good to D-overfull must add a D; it cannot simultaneously add a B.
+
+On this path look at the extreme four, always a subset of the extreme six and hence B-free. At the C-overfull endpoint it contains at least two C, and at the D-overfull endpoint it contains at least two D. The C count changes by at most one at an ordering event; hence at some open orientation chamber the four are exactly two C and two D. Cut off those four. The remainder is (6,3,3), so bisect the six B and the pool of six others by a ham-sandwich line, giving (3,3) in each pool and the required caps.
+
+The argument with coincident swap events is unchanged: at any fixed rank there is at most one crossing pair across that rank, even if pairs at different ranks also exchange. Use open angle chambers and generic strictly separating lines throughout.
+
+## Lift to a 3D majority cloud
+Suppose the minority rays from p all intersect a plane forwards and their intersection points are in general position there. Lift the two planar cuts to planes through p. They now give the required strict assignments of all relevant minorities. Because there is a positive geometric margin for those finite minor labels, the two planes may be tilted slightly and translated slightly without changing them. For all majority points in a sufficiently small ball around p, use the first plane to capture the required 2a or 3a majority points and then the second plane for the remaining counts. Choose directions arbitrarily close to the given directions to avoid tied majority projections, then put the offset between ranks. Each macro region now has its exact full stock and refines by the established two- and three-group cases.

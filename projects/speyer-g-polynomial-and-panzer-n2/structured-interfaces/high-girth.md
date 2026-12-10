@@ -1,0 +1,5 @@
+# High-girth positivity as a prior-theorem consequence
+
+Let a loopless rank-$`r`$ matroid $`M`$ have girth $`g`$ with $`2(g-1)>r`$. A nonempty cyclic restriction is coloopless; each of its components contains a circuit and hence has rank at least $`g-1`$. Two components would have summed rank $`>r`$, impossible. Complements of proper flats of $`M^*`$ are nonempty cyclic restrictions of $`M`$; the corresponding contractions in $`M^*`$ are their duals. Thus $`M^*`$ satisfies the connected-contraction hypothesis of [Fink–Shaw–Speyer v2, Theorem 1.5](https://arxiv.org/html/2411.19521v2). The [known top-coefficient theorem](https://arxiv.org/html/2510.05207v2) on every minor then gives all coefficients of $`g_{M^*}=g_M`$ nonnegative.
+
+In particular $`g\ge r-1`$ and $`r\ge5`$ suffice, without an extra cocircuit hypothesis, and $`g\ge r-2`$ suffices for $`r\ge7`$. This is an application of known positivity theorems, not a standalone claim of priority or a proof of a stronger marked deletion–contraction inequality.

@@ -1,0 +1,112 @@
+{
+ "Audit 2.3": {
+  "credit_and_scope_notes": "Merino et al. (2010) settle f=f̄ for ≤3 variables and for 4 variables in degree ≤6 (so degree 6 with n≤4 was known; also GGR 1986 for n=3, Merino–Antonio 2022 for n=4); the colour-class cover and its necklace count are Merino–Antonio Props. 2.1, 3.7–3.8. Retained scope: optimality in degree 6 for every n (new for n≥5); other degrees remain open."
+ },
+ "Audit A6": {
+  "credit_and_scope_notes": "Credits Jenssen–Perkins–Potukuchi (arXiv:2312.09202, Thm 1.11) for the threshold window, Osthus–Prömel–Taraz (2003; Cor. 32 and main theorem) for near-bipartiteness and bipartiteness, Kwan–Pham (arXiv:2610.10233, Cor. 1.2(2), preprint) for the critical-scale rate function, and triangle containers with the removal lemma for the dense range; bundles supporting/TRIANGLE-FREE-EXACT-MODE.md for the central comparison. Scoped to sufficiently large labelled n (ineffective n₀); arbitrary finite n remains open."
+ },
+ "Audit B10": {
+  "credit_and_scope_notes": "Tsuchiya (2016) proves r∈{1,2,3,d−3,d−2} and all even d−r, gives the sufficient condition of Prop. 2.7 and checks it by computer for d≤1000; retained scope: an ineffective d_0 such that Conj. 2.6 holds for all d≥d_0 and all r (the range 1000<d<d_0 and the full conjecture remain open)."
+ },
+ "Wave 1.1": {
+  "credit_and_scope_notes": "Nill (2026) Thms. 1.1–1.2 prove the ordinary-h* case for all lattice polytopes and the local case for simplices, and pose Conj. 1.3; retained scope is the proof of Conj. 1.3 for all lattice polytopes, with a sharp uniform coefficientwise rate O_d(1/w).",
+  "scope_replace": [
+   "Yes in the draft:",
+   "Yes:"
+  ]
+ },
+ "Wave 10.3": {
+  "credit_and_scope_notes": "Credit arXiv:2608.06391 (Sun–Yang–Zeng, Jul 2026) for field-uniform equidistribution over odd prime powers via the same square-zero algebra, and arXiv:2603.15856 (Hunter–Kwan–Sauermann, Thm 1.4) for bounds 1/p ± C/p³ with i.i.d. non-constant entries over F_p. Retained novelty: exact limit 1/p for independent atom-capped entries over F_p (p odd prime), answering Barbados 2017 problem 4.",
+  "ranking_append": "Prior bounds 1/p ± C/p³ for i.i.d. entries: Hunter–Kwan–Sauermann (2026); uniform-entry case: Sun–Yang–Zeng (2026)."
+ },
+ "Wave 14.4": {
+  "credit_and_scope_notes": "Specific to Novik–Zheng’s Λ spheres (cross-polytope exception at n=d+1), not arbitrary centrally symmetric spheres. Method is Pfeifle’s (arXiv:2012.11500, Thms 5.11–5.14: Plücker sign certificates avoiding the deleted balls, descent via Novik–Zheng 2020 Prop. 4.1); Λ³₅, Λ³₆ ≅ Δ³₅, Δ³₆ were already covered. New: Λ certificates for Λ³₅, Λ⁴₆ and the classification of all Λᵈₙ (d≥3, n≥d+2)."
+ },
+ "Wave 15.7": {
+  "credit_and_scope_notes": "Answers CCCG 2025 Q5 (pairwise disjoint convex curves) negatively for every fixed k, with O(k^D) vertices; the non-Hamiltonian line–face obstruction and recursive amplification are prior (Cano–Tóth–Urrutia Obs. 1; Grünbaum–Walther 1973; Chaplick et al. 2020; Eppstein 2021). The intersecting-curve version (Eppstein, GD 2025) is not settled."
+ },
+ "Wave 19.1": {
+  "credit_and_scope_notes": "Scope is the first clause of Q3.10 (invariant triangulation with vertices in the 1/exp(G) lattice), answered negatively; the second clause (effectiveness of h*_N at the exponent) is not refuted and is proved for this family when H is abelian. Builds on Stapledon Thm 1.5, Cor 1.6, Def 2.24; the N=1 cube counterexample is Santos–Stapledon via Elia–Kim–Supina (Ann. Comb. 2024)."
+ },
+ "Wave 2.6": {
+  "credit_and_scope_notes": "c(Z^2,5)=7 is due to Chestnut–Hildebrand–Zenklusen (SIAM J. DM 2018, Lemma 5.2) and Averkov et al. (2017, Fig. 3); d=1 is elementary; the recurrence and c(Z^d,4)=2^(d+1) are Averkov et al. Thms. 2 and 5. Retained scope: the exact k=5 values for d≥3 (18 for d=3, 2^(d+1)+5 for d≥4); other k unclaimed."
+ },
+ "Wave 20.8": {
+  "credit_and_scope_notes": "C5.1 and C5.3 are one transferred question (counted once), settled by Pólya's 1918 toroidal-queens congruence via Ku's Thm 3.8; C5.4 is already false at k=3 as printed (refuted nontrivially at k=6,…,18); qualitative C5.6 high-dimensional limit follows from density Hales–Jewett (Furstenberg–Katznelson 1991; Polymath 2012). Retained scope: modular one-excess/two-hit, exact k=6 torus, and quantitative ternary bounds."
+ },
+ "Wave 3.1": {
+  "credit_and_scope_notes": "Complete proof of exact-two NP-completeness for each fixed finite field via fair (q+1)-colouring of the directed complement. Binary case: Dau–Skachek–Chee (Thms 4.7, 5.2). The fixed-field NP-completeness was already stated, without proof, by Maleki–Cadambe–Jafar (arXiv:1205.1483, remark after Thm 4), whose alignment subsets are the quotient classes used here.",
+  "ranking_append": "The fixed-field statement was asserted without proof by Maleki–Cadambe–Jafar (2012/2014); this entry supplies the proof."
+ },
+ "Wave 3.7": {
+  "credit_and_scope_notes": "McAllister–Rochais (2018) pose the period-sequence question for convex rational polytopes; Beck–Sam–Woods (2008) give divisor chains, McAllister–Rochais convex (1,p,1,…,1), and McAllister (arXiv:2002.03257) arbitrary sequences only for nonconvex polytopal balls plus convex (p0,p1,1,…,1). Claim: every (p0,…,p_{d−1},1) is the period sequence of a full-dimensional convex rational d-polytope."
+ },
+ "Wave 36.5": {
+  "credit_and_scope_notes": "The n=4 value was formalized in Lean in the public open-math-agents repository (PR #125142 opened Nov 29, 2026, closed; merged in batch PR #171999 on Dec 2, 2026). Durbin–Stuart (1951) inequality and Caputo–Liggett–Richthammer (2010) interchange gap are prior ingredients. Retained scope: arbitrary n and uniqueness up to similarity."
+ },
+ "Wave 39.8": {
+  "credit_and_scope_notes": "Credits the classical ER_8 polarity-deletion construction and Füredi/FKNW-style counting; retained contribution is the exact n=70 upper certificate (no earlier value: tables stop at n=40)."
+ },
+ "Wave 4.5": {
+  "credit_and_scope_notes": "Credits Calvo, Merchán, Raboso, Rodrigo, Rodríguez (arXiv:2506.05581, June 2025; PLOS ONE Aug 28, 2026, Thms 1.1–1.2) for j=2 on the regular triangulation with sharper constants; the signed-volume/degree identity and Hadamard's inequality are classical. Retained scope: all fixed j, arbitrary triangulations with mesh O(1/q) (explicit constant), matching O(q^(k−j)) on equal-volume grids; exact minimum open.",
+  "source": "Mirzakhani–Vondrák, Sperner's Colorings, Hypergraph Labeling Problems and Fair Division, SODA 2015, §8"
+ },
+ "Wave 41.4": {
+  "credit_and_scope_notes": "Proves Stankova's Conjecture 1 via termination, Newman's lemma and a theorem-critical exhaustive check on proper Young diagrams with ≤6 columns; the inequality |S_Y(213)| ≤ |S_Y(123)| and the injection ψ are Stankova's. Companion classification of the 30 length-3 rules is not separately credited.",
+  "source": "Stankova, EJC 14 (2007) #R56 (arXiv:math/0609644), §6.3 Conjecture 1",
+  "ranking_replace": [
+   "Stankova 2006 journal version, §6.3 Conjecture 1",
+   "Stankova, EJC 14 (2007) #R56, §6.3 Conjecture 1"
+  ]
+ },
+ "Wave 44.5": {
+  "credit_and_scope_notes": "Nielsen recurrence (OEIS A003000) and Holub–Shallit (2016) establish the recurrence/limit; transcendence is Nishioka's theorem (1990; Adamczewski–Faverjon 2023, Thm 1) applied after the explicit non-cancelling pole argument; retained contribution is the transcendence statement."
+ },
+ "Wave 5.6": {
+  "credit_and_scope_notes": "Negative answer to Elizalde–Noy Q7.2 at u=0 (254163; all even m ≥ 6; density-one set of lengths). Uses the cluster formula (EN Thm 1.1) and Ehrenborg's meromorphic continuation (EJC 2014), which reduced Q7.2 to zeros of the avoidance EGF; Elizalde–Noy's Prop. 6.5 is the u=2 precedent."
+ },
+ "Wave 50.8": {
+  "credit_and_scope_notes": "Elizalde–Troyka (arXiv 2017; JCTA 2019) prove the identity and special cases; retained scope is the full conjecture with sharp uniform error. Uses Fomin–Lulov (rim-hook bound) and Rasala's Result 3 (minimal degrees, n ≥ 15). Clarified that the exterior-square standard character is +1 for every cycle length d > 2 here."
+ },
+ "Wave 51.2": {
+  "credit_and_scope_notes": "Source arXiv:2009.00572 / CPC 31 (2022) Problem 3.4. Leaf concentration N_0/n→1 is prior (Janson 2012, Thm 7.11 for trees; Thm 10.4 applies to forests via the cycle-lemma histogram identity); retained contribution is the exact conditional hypergeometric singleton law and the resulting (stronger) positive answer to Problem 3.4."
+ },
+ "Wave 51.7": {
+  "credit_and_scope_notes": "Aragão–Chapman–Ortega–Souza (Combinatorica 2025; arXiv:2311.18742v2) define I(r), prove S*(r) ≤ I(r) ≤ S(r) (Lemma 4.2) and S*(4)=41, so 41 ≤ I(4) ≤ 45 is prior; retained contribution is the matching upper bound I(4) ≤ 41 (exhaustive quarter-grid obstruction, independently confirmed by SAT), refuting Conjecture 6.4 (arXiv numbering)."
+ },
+ "Wave 55.6": {
+  "credit_and_scope_notes": "Over X-dependent (non-commutative) semigroups every X ∋ 1 was realized by van Doorn–Monticone–Tang (arXiv:2604.18869, Thm 1.1), whose single-exclusion-plus-product architecture is reused; Marques–Nathanson (arXiv:2603.14510) realized special spectra in Z. Retained contribution: realization of every X ∋ 1 in the fixed group Z.",
+  "source": "Nathanson, Bull. Aust. Math. Soc. 114 (2026) 228–236, §4 Problem 4.1 (arXiv:2512.23574v3 §4 Problem 3)",
+  "scope_summary": "Nathanson Problem 4.1 (journal §4; Problem 3 in arXiv v3 §4): every set X ⊆ N with 1 ∈ X is the sumset-intersection spectrum of a strictly decreasing sequence of sets of integers, via cancellation packets and positional coding."
+ },
+ "Wave 24.3": {
+  "scope_summary": "Answers the questions of Borrás-Serrano–Byrne–Godbole–Veimau (arXiv:2601.13194v1, §4; preprint withdrawn): E X_n ~ e^{-2}2^n, explicit nondegenerate independent-Poisson-product limit law for X_n/2^n, and Var X_n ~ (e^{-34/9}−e^{-4})4^n for distinct classical patterns."
+ },
+ "Wave 13.4": {
+  "credit_append": "Answers the enumeration part of MSS Open Question 5.3 for r = 1, k ≥ 2 at the level of an algebraic GF; MSS Props 3.15–3.16 give non-closed recursions for all k."
+ },
+ "Wave 36.4": {
+  "credit_append": "Uses Cator–Pimentel (2012) Thm 2.2, (3.2), Prop 3.1(3), Cor 5.5 (Busemann functions of Hammersley's process); verification campaign 2026-12: verified after a repair of the tagged-particle Poisson step."
+ },
+ "Wave 32.3": {
+  "credit_append": "The file also proves a companion k=4 theorem, dim J(n,4) = (58/117)n + O(1) (new lower and upper bounds; Drera–Spiga Thm 1.2 gives 6/13 and 1/2)."
+ },
+ "Wave 9.6": {
+  "credit_replace": [
+   "Earlier small-case checks mentioned in prose were previously run and are not bundled as executables.",
+   "Small-case checks mentioned in the original prose were never bundled and are unverified; an independent SANITY-ONLY check was added in the 2026-12 campaign."
+  ]
+ },
+ "Wave 7.1": {
+  "scope_replace": [
+   "an exact value along sufficiently large even projective-plane orders",
+   "an exact value q²(q²+q−1)/8 at n=q²+q+1 for all sufficiently large powers of two q (threshold not computed)"
+  ]
+ },
+ "Wave 41.8": {
+  "ranking_append": "(implies coNP-hardness under many-one and NP-hardness under Turing reductions; many-one NP-hardness remains open)."
+ },
+ "P3a": {
+  "ranking_append": "Disproves Rué–Spiegel's Conjecture 5.1 (e.g. (1,2,32) has eventual constant 4); the digit-tiling sufficiency overlaps Kiss–Sándor and Táfula."
+ }
+}

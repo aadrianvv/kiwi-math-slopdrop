@@ -1,0 +1,33 @@
+# Completion: every matroid with at most three short circuits
+
+**Theorem.** If a matroid $`M`$ has at most three circuits whose sizes are smaller than its rank, then every coefficient of $`g_M`$ is nonnegative. There is no restriction on the intersections, lengths, rank, or number of elements. In particular, three intersecting short circuits are allowed even when their union lies in a flat of rank at most $`r(M)-2`$, a case not covered by the rank-separation assumption in the peeling theorem.
+
+The proof uses the mixed terminal formula and the banded displacement. Its new ingredient is that a potentially negative quartic terminal in the remaining triangle case must contain **all three** short circuits after adjoining the mark. That common support still works even though the mark lies in two short circuits and neither of those alone is fixed across all possible terminals.
+
+## 1. Induction and a shared mark
+
+Induct on the number of elements. Matroids of rank at most six are covered by [the audited low-rank proof chain](../rank-six/rank-six-audit-map.md). Loops and coloops give zero. In a disconnected matroid the assertion follows from induction on each component and multiplicativity; a short circuit relative to a component's own rank is still short relative to the whole rank. Parallel deletion preserves $`g_M`$ and cannot create short circuits, and series contraction preserves $`g_M`$ and cannot increase their number: each new short circuit injectively lifts to an old short circuit, since its outside projection determines it. Thus we may assume $`M`$ simple, cosimple and connected.
+
+If the short-circuit overlap graph is a forest, apply the [forest theorem](forest.md). The only other graph on at most three vertices is the triangle. Thus write $`C_1,C_2,D`$ for the three pairwise intersecting short circuits, and choose $`e\in C_1\cap C_2`$. The deletion $`N=M\setminus e`$ has at most one short circuit: it has none if $`e\in D`$, and otherwise has exactly $`D`$. The contraction $`K=M/e`$ has at most three short circuits by the lifting rule. Both minors are nonnegative by induction (also the paving and single-short results cover $`N`$). If either minor disconnects, use the standard marked decomposition giving $`g_M`$ equal to the other minor. Assume both connected. When $`N`$ is paving, the earlier all-degree mixed inequality for paving deletions applies. It remains to take $`e\notin D`$.
+
+## 2. At most the cubic and quartic can be adverse
+
+For a deletion with exactly one short circuit, [the signed terminal classification](mixed-terminals.md) shows that a disconnected quotient $`N/F`$ of rank at least three has a two-point rank-one component and a connected remaining component. Such a terminal cannot be negative when $`M`$ is cosimple. At defect one, the mark is already spanned by $`F`$, so the complement of the two-point component is a hyperplane of $`M`$. At defect zero, an unfavorable sign likewise requires the mark to stay in the large component, giving the same hyperplane; if it joined both, the sign would be favorable, and if it stayed in the pair, $`K/F`$ would have a loop. The two-point complement is a forbidden series pair.
+
+Thus only rank-two defect-one terminals can be adverse. They have old flat rank $`r-2`$. The local degree bound $`i\le q+\delta+\nu_N(F)`$ gives only degree three when $`F`$ is independent and only degrees three and four when $`F`$ is dependent, as uniqueness of the old short circuit implies that the nullity is at most one.
+
+The [one-old-short-circuit cubic certificate](nullity-two-core.md#the-cubic-select-an-integral-or-fractional-flat-certificate) applies to this deletion. Its integral selection and fractional flat argument depend only on the unique old short circuit and the two covering hyperplanes of an exceptional terminal, not the number of short circuits through the mark. We are in rank at least seven, so no low-rank edge case arises.
+
+## 3. A common support eliminates the quartic
+
+For any negative quartic terminal $`F`$, the previous reduction forces defect one, old rank $`r-2`$, and nullity one. In particular $`D\subseteq F`$. The flat $`P=F+e`$ of $`M`$ has rank $`r-2`$. It contains a short circuit through $`e`$ (use a basis of $`F`$ plus the mark), which is one of $`C_1,C_2`$. Call it $`C_j`$. As $`C_j`$ intersects $`D`$, eliminate a common point to obtain a third circuit inside $`C_j\cup D`$. This third circuit is distinct from both, and because it is in rank $`r-2`$, its size is at most $`r-1`$, so it is short. It must therefore be the other one of $`C_1,C_2`$. Consequently **every negative quartic terminal contains the same set**
+
+```math
+S=(C_1\cup C_2\cup D)-\{e\}.
+```
+
+Every circuit in $`M|P`$ is short relative to $`M`$, hence lies in $`S+e`$. Thus the remaining points $`F-S`$ are coloops in $`M|P`$, and the restrictions $`N|F,K|F`$ split over the same cut $`S\sqcup(F-S)`$ with a free factor on the complement. A nonzero lower flag has no block mixing these factors. In fact to contribute to the quartic at this terminal a lower flag has exactly one rank-two step and the other steps have rank one. A mixed step would have rank two, with rank one on each factor, and would require degree one of the old quotient. The old quotient on the free factor vanishes, and the quotient root(s) on the other factor restrict to linear functions because the rank-one $`K`$-interval ties all its coordinates. This step therefore has zero degree. Equivalently, one can use the general aligned-direct-sum lemma: relative constants on the two product factors survive all quotient Chern intersections and preclude a nonzero top local degree.
+
+Thus every contributing lower block of a negatively weighted quartic cone is homogeneous with respect to the same fixed set $`S`$; its outside block avoids $`S`$ and lies below all its blocks. Use the banded displacement, with $`v`$ very slightly perturbed near zero on $`S`$ and near one off $`S`$. No negative cone meets a complementary-dimensional outer braid cone transversely: an outer coordinate over $`S`$ exceeds any over the last inner block by a gap near one, while a path in the inner–outer block incidence graph up to its first last-block edge can change the outer coordinate by at most a small perturbation per edge. The graph must disconnect. As the outer Chern cycle is effective on the braid fan, only nonnegative terms contribute to the quartic. This proves nonnegativity in all degrees and completes the induction.
+
+The essential common-support step used that there are precisely three short circuits in the remaining case. It does not show that a terminal contains every member of a larger overlapping family. The unrestricted conjecture remains open.

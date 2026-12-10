@@ -1,0 +1,21 @@
+# At first contact, moving only the touching points can be insufficient
+
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/p1f.md)
+
+*Setting.* Points in $`\mathbb R^3`$; general position means every at most four points are affinely independent; a group is *colorful* if it meets three color classes ([HKV, Conjecture 3](https://arxiv.org/abs/1602.02264), $`d=3`$). A *motion* moves the points continuously in time $`t`$ with the grouping fixed. *Contact-only repair* at a first contact time $`t_0`$ means: keep every point not lying on the contact (here: not among the four points spanning the two crossing segments) in its group, and redistribute only the contact points among the groups, keeping group sizes and colorfulness.
+
+**Proposition.** There is a motion of a three-dimensional input with two groups of five, each using three colors, in which the current hulls start disjoint, have a unique first contact, and then overlap. Immediately after contact, no reassignment of just the points involved in that contact can repair the grouping. Apart from the instant of contact, the input can be in general position. This is a local obstruction and does not disprove existence of a partition.
+
+**Construction.** Use six points of color A and two each of colors B and C. At time zero put two A points of the first group at `(-1,0,0)` and `(1,0,0)`, and put the B and C points of the second group at `(0,-1,0)` and `(0,1,0)`. The first group's other points are one A at `(0,0,1)` and one each of B and C in the strict upper halfspace. The second group's remaining three points are A in the strict lower halfspace. The five otherwise unspecified coordinates can be chosen rationally so that there are no other coplanar quadruples: every triple of the five prescribed points is noncollinear, so each forbidden determinant involving an unspecified point is a nonzero polynomial in its coordinates. Avoid the finite union of their zero sets in the product of the designated open halfspaces.
+
+Move only the A point at (1,0,0), putting it at (1,0,t), and fix all other points. For small positive t the first hull meets the horizontal plane only at its fixed A point (−1,0,0); the second hull meets that plane in its B–C segment, disjoint from this point. At zero each group meets the horizontal plane in the segment of its two boundary points, and the segments cross only at the origin. For small negative t the first hull contains the origin: the midpoint of the two former contact A points is (0,0,t/2), and their third A is (0,0,1), so the segment between that midpoint and the third A contains the origin. The second hull still contains it. Every other four-point determinant stays nonzero for sufficiently small absolute t; the determinant of the four contact points is a nonzero constant times t (explicitly $`\pm2t`$). Traversing the motion from positive to negative time therefore produces the claimed contact.
+
+**Why contact-only repair fails.** Each group must use all three colors. It can contain at most three A points, hence must contain exactly three, by the total stock of six. With the noncontact points fixed, the first group already has one A and both needed minority colors, and the second already has three A. Both contact A points are forced into the first group, and both contact minority points into the second. Thus the original assignment is the only permitted one under contact-only reassignment, and it has intersecting hulls after contact. A procedure allowed to move other points is not ruled out.
+
+## Prior work and what is new
+
+This is an elementary example; no priority claim is made for a one-point counterexample to contact-only repair. It limits a repair *strategy* for continuation arguments (see the project's continuation results) and says nothing about existence of partitions.
+
+## Reproducibility
+
+No computation is needed. A `SANITY-ONLY` exact instance with explicit rational values for the five free coordinates is checked by `python3 checks/check-first-contact-example.py` (from this directory; standard library; <1 s; last line `first-contact example verified: unique contact quadruple at t=0, disjoint at t=+1/1000, intersecting at t=-1/1000, contact-only reassignment forced`).

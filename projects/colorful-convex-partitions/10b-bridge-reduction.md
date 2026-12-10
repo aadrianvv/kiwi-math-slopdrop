@@ -1,0 +1,21 @@
+# Every bad nonsymmetric weighted zero admits a combinatorial bridge repair
+
+For the saturated even family with stocks (2r(k−2),2r−2,r+1,r+1) in R³, take any weight t∈(0,1) except 1/2 in the [weighted fair-division test](09-weighted-Hall-localization.md). Then either the limiting support already gives a full witness assignment, or there is a feasible support assignment of one bridge cell, r−1 other standalone groups, and one merged r-group region. Pairwise separation is a separate hypothesis for the merged region.
+
+## Select the bridge and merge
+
+Use the weighted fair test with A and total equalized. At a bad zero, H (r C-dominant cells) has C masses 1+u and J (r D-dominant cells) D masses 1+v. Here 0<u,v≤1/r and tu=(1−t)v. Both equalities u=v=1/r cannot hold because t≠1/2.
+
+If both u,v<1/r and direct Hall fails, the localized Hall theorem shows all cross-positive cells lie in a set of B-eligible rows of size less than r: the inequality (r−b_H)u+(r−b_J)v≥1 would be impossible for b_H+b_J≥r. If one overflow equals 1/r, the corresponding color is confined to its dominant side, so only the opposite color has cross-positive cells, at most r of them.
+
+In either case there is at least one cross-positive cell. Leave one of these cells outside as a bridge, and merge r other cells, including all remaining cross-positive cells and at least one cell of both dominant types. This is possible: in the first case at most r−2 cells are mandatory after removing the bridge, and in the second at most r−1 are mandatory, all of the same type. Assign the bridge one C and one D; assign every pure outside cell B and its dominant minority.
+
+## Every required slot can be filled
+
+Suppose the bridge is J-dominant; the other case is symmetric. For C, required slots are the pure H outside cells plus the bridge. Cover any collection by Hall using their fractional masses: each H slot has mass >1, and the bridge contributes positive C mass, hence their eligible point count suffices. Forced points with requested neighbors contained in s pure H outside slots have their allocation only there and total mass at most s(1+u)<s+1, since at least one H is merged and s≤r−1. If the bridge joins the subset, the bound is s(1+u)+(1−ru)≤s+1, just the slot count. All other outside cells have no positive C eligibility.
+
+For D all required slots are J outside cells. Each has mass >1. For a subset of s such slots the forced count is bounded by s(1+v)<s+1 because at least one J is merged. There are no outside D eligibilities not requested by those slots, since every H cross-positive cell lies inside S. For B there are r−1 pure outside slots, each with fractional B≥1−1/r, so a subset of s of them has total >s−1. Any forced B points confined to these s slots and the additional bridge can have mass strictly less than s+1, since every B cell mass is strictly below one. This handles forced points that have bridge eligibility but no B slot there.
+
+For each color use the two Hall matchings separately, one covering the slots and one covering the forced points. They can be combined: start with the slot-covering matching and choose an uncovered forced point. Follow its forced-covering edge and then alternate with slot-covering edges in the symmetric difference. Since all slots are already covered, the path ends on the point side, at a point not covered by the forced-covering matching and hence not forced. Flip the path; this still covers all slots and covers one more forced point. Repeat. A assignments round separately. The bridge takes no B, so the r-group merged region has counts B=r−1, C=r_H, D=r_J+1, where r_H+r_J=r and both are positive. These counts are feasible, and also meet the [arbitrary-group-count signed criterion](08-signed-witness-criterion.md) (one light color size r−1), except when the D count itself is r, in which case merging to three heavy colors applies directly.
+
+If the merged assigned set is weakly separated from every outside assigned set, general position gives disjoint hulls, and the signed criterion or three-color equipartition refines the merger. The theorem gives this **conditional** geometric implication and the unconditional support assignment; it does not assert such separation for every weighted zero.

@@ -1,0 +1,197 @@
+# Lean formalization
+
+This project tracks formal statements and proofs for selected results in the
+parent repository. It uses Lean 4.35.0 and pins mathlib and its dependencies in
+`lake-manifest.json`.
+
+## Build
+
+Install Lean via [elan](https://lean-lang.org/install/) or put the matching
+Lean and Lake release binaries on PATH, then run the following from this directory:
+
+```bash
+export MATHLIB_CACHE_DIR="$PWD/.lake/mathlib-cache"
+lake exe cache get Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Tactic.Ring
+lake env lean -DwarningAsError=true Smoke.lean
+lake build
+```
+
+The cache command above suffices for the smoke test. For a proof with further
+imports, fetch the cache for those modules, or use `lake exe cache get` on a
+machine with ample disk. Do not regenerate the manifest for normal builds.
+When intentionally updating dependencies on a machine with limited disk,
+use `MATHLIB_NO_CACHE_ON_UPDATE=1 lake update`, then fetch only needed modules.
+
+Every formalization should name the corresponding result and distinguish an
+exact match from a separately checked lemma or a restricted version. Use no
+`sorry`, `admit`, or custom axioms for verified claims. Report any native
+computation explicitly. Run `lake build` and inspect the theorem's
+`#print axioms` output before marking it verified.
+
+## Full integration replay
+
+Run from this directory. The scope register covers both Lean tracks, including
+the modules that are checked directly rather than imported by the Lake root.
+
+```bash
+export MATHLIB_CACHE_DIR="$PWD/.lake/mathlib-cache"
+mapfile -t imports < <(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/*.lean | sort -u)
+lake exe cache get "${imports[@]}"
+bash replays/check-lean.sh
+bash replays/check-hybrids.sh
+```
+
+The Lean script builds the core and then checks each proof file with warnings
+as errors and audits the printed axiom dependencies. The hybrid script runs the
+five exact external premises and the larger medial-magma companion replay;
+it requires Python 3 and a GNU C++17 compiler. The original source-question
+tally and the whole-entry badges have different scopes. Use the
+[ranked-entry scope register](SCOPES.md) rather than inferring that all
+companion claims in a proof packet are formalized.
+
+## Results from the Dot branch
+
+| Result | Scope | Lean entry point |
+|---|---|---|
+| Wave 54.6 | Full: every legal red move is optimal in the convex-hull game. Includes the real-weight generalization, finite minimax recurrence and own-reward conversion. | [`every_exposed_red_is_optimal`](KiwiLean/Wave54_6.lean) |
+| Wave 51.7 | Hybrid for the new upper bound: Lean proves the real-to-grid reduction; the exact C++ replay discharges the finite premise. The lower bound and ordinary Schur number are prior results credited in the proof packet, not new Lean claims. | [`real_obstruction_of_quarter_obstruction`](KiwiLean/Wave51_7.lean) |
+
+To fetch the extra prebuilt imports before compiling the results:
+
+```bash
+lake exe cache get Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Data.Finset.Card \
+  Mathlib.Basic.Real.Basic Mathlib.Tactic.Linarith Mathlib.Analysis.Convex.KreinMilman \
+  Mathlib.Analysis.Convex.Topology Mathlib.Data.Finset.Max Mathlib.Tactic.NormNum Mathlib.Tactic.Push
+lake build
+```
+
+Wave 51.7 uses an explicit finite instance on the integers 4 through 164
+with four colors, enforcing every in-range sum, including repeated summands.
+Lean translates that obstruction to the real interval [1,41], without
+postulating the finite obstruction as an axiom. Run the existing exhaustive
+checker via `bash replays/wave51-7.sh` (GCC or Clang with 128-bit integer support).
+Its completeness argument is in the
+[proof packet](../results/number-theory-and-additive/wave-51-7-aragao-chapman-ortega-souza-interval-schur/PROOF.md);
+the checker is not itself verified in Lean.
+
+**Hybrid: exact C₄-free extremal number at 70 vertices (Wave 39.8).**
+[`c4_free_edge_upper_of_certificate`](KiwiLean/Wave39_8.lean) reduces the
+upper bound to `¬ ∃ d : Profile, Survives d`. Lean verifies passing every
+filter: the degree and parity budget, both preliminary neighbor filters,
+each disjoint threshold cut and its balanced-pair lower bounds, and the
+complementary cut bounds, parity and paired inequalities. It also checks
+the edge-deletion reduction from more than 302 edges to exactly 302.
+
+The [external replay](../results/graphs-and-algorithms/wave-39-8-c4-free-extremal-70-vertices/checks/replay_c4free70.sh)
+checks the finite premise by grouping vertices of equal degree into
+multiplicities; see the [exhaustiveness argument](../results/graphs-and-algorithms/wave-39-8-c4-free-extremal-70-vertices/PROOF.md).
+The Lean definition uses equivalent per-vertex sums and explicitly matches
+the C++ threshold ranges and the quotient-and-remainder pair budget. The
+complementary upper-degree sum is `604 - DL` by partitioning the profile.
+The script also checks the independent 301-edge polarity witness. Neither
+external computation is claimed kernel-verified. From this directory run
+`bash ../results/graphs-and-algorithms/wave-39-8-c4-free-extremal-70-vertices/checks/replay_c4free70.sh`.
+Cache the additional import with
+`lake exe cache get Mathlib.Combinatorics.SimpleGraph.DegreeSum`.
+
+**Full Lean answer to the original target of Wave 60.4.** [The zero-orbit
+diverges for divisor six](KiwiLean/Wave60_4.lean). Lean also verifies the
+divergence iff parity theorem and the exact zero-orbit values for odd divisors.
+The separate all-start dyadic block classification and fixed-point companion
+in the written packet are not yet formalized. See
+`lake exe cache get Mathlib.Data.Nat.Bitwise Mathlib.Order.Filter.Cofinite`.
+
+**Full Lean answer to TheoremDB P2550 (Wave 60.1).** [The sharp dyadic-grid
+constant at denominator 256 is 1](KiwiLean/Wave60_1.lean). The file proves a
+universal upper bound for all grid lengths via the finite maximum principle
+and Helly’s theorem, as well as an exact integer witness attaining defect 1
+at denominator 256. The witness is checked by symbolic integer arithmetic,
+not by an external search. The sharp constants for all other grid lengths
+in the written packet are not yet formalized. Cache the additional imports
+with `lake exe cache get Mathlib.Analysis.Convex.Radon Mathlib.Tactic.Tauto Mathlib.Tactic.FieldSimp`.
+
+**Full Lean proof: Stankova’s Conjecture 1 (Wave 41.4).**
+[`stankova_confluence`](KiwiLean/Wave41_4Certificate.lean) proves that the
+213→123 rewrite has a unique terminal form on every Young diagram.
+[The reduction](KiwiLean/Wave41_4.lean) checks that moves with disjoint
+witnesses commute. Overlapping witnesses use at most five columns, and
+Lean checks row/column compression, transfer of joins, termination and
+terminal uniqueness. The reflected checker enumerates all small boards
+and transversals, proves that a passing check supplies a genuine join, and
+uses kernel reduction for the finite check. The headline theorem has only
+standard Lean axioms, with no native or external oracle.
+
+The older exact Python replay, `python replays/wave41-4.py`, is optional
+independent corroboration and runs up to six dots. The all-rules companion
+and 123-avoider surjection are not formalized. Source:
+[Stankova (2006), §6.3](https://arxiv.org/pdf/math/0609644#page=24).
+
+**Full Lean proof: Nathanson’s fixed-integer sumset problem (Wave 55.6).**
+[`integer_sumset_spectrum`](KiwiLean/Wave55_6.lean) constructs, for every
+set of positive orders containing 1, a strictly decreasing sequence of
+subsets of ℤ with nonempty intersection and exactly the prescribed
+sumset-intersection equality orders. The proof uses a simpler equivalent
+packet encoding: one escape digit per order and label, with `h−1`
+positive copies canceling one negative token. Lean checks the signed-digit
+separation and support cutoff, every order included and excluded, and
+strict descent. There is no external computation. Cache extra imports
+with `lake exe cache get Mathlib.Data.Nat.Pairing Mathlib.Data.List.OfFn Mathlib.Algebra.BigOperators.Finsupp.Basic`.
+
+**Full exact sign theorem for Wave 44.1 (MathOverflow 486510).**
+[Lean proves](KiwiLean/Wave44_1.lean) the rectangle-partition Wronskian is strictly
+positive exactly on the feasible coefficient interval and identically zero
+outside it, with the equal and reversed cases proved by symmetry. The proof pairs
+finite column words by swapping their unlocked components, and constructs every
+positive-support witness by filling columns. No external replay is required.
+The earlier outside-support counterexample is credited in the
+[proof packet](../results/enumerative-combinatorics/wave-44-1-partition-wronskian-exact-sign/PROOF.md);
+the general-poset companion is not formalized here.
+
+```bash
+lake exe cache get Mathlib.Algebra.Polynomial.Derivative Mathlib.Data.Fintype.Pi Mathlib.Data.Fintype.Prod
+lake env lean -DwarningAsError=true KiwiLean/Wave44_1.lean
+```
+
+**Full Lean listing for the original anchored-factorization question (Wave 60.6).**
+[`listing_exact_sameCycle`](KiwiLean/Wave60_6.lean) checks the deletion/insertion
+recursion for every finite labeled domain, anchor set, ordering of free labels,
+and target permutation. It enumerates precisely the ordered pairs whose factors
+each have one anchor per cycle. The insertion data are recoverable uniquely;
+a small executable example is also kernel-checked. The separate closed
+character-count formula and its complexity bound are not formalized here.
+See the [proof packet](../results/algebra-and-coding/wave-60-6-mo228710-anchored-factorizations/PROOF.md).
+
+**Full Lean proof of unrestricted Q4 inducibility (Wave 4.3).**
+[`unrestricted_half`](KiwiLean/Wave4_3Bridge.lean) gives tail bounds and
+arbitrarily large witnesses at the exact limit 1/2. Rooted hosts are encoded
+by their child subtrees. Lean checks the induced-shape predicate on leaf
+addresses, its invariance under ordering the same four leaves, the exact
+sampling conversion, and the recursive density formulas. The companion
+[algebra module](KiwiLean/Wave4_3.lean) checks the continuous Bernstein
+certificate, the heavy/light induction, and the two-star construction.
+No external computation is needed. The separate bounded-outdegree question
+is not addressed. See the [proof packet](../results/graphs-and-algorithms/wave-4-3-q4-unrestricted-inducibility/PROOF.md).
+
+**Full negative answer to the triangulation clause of Stapledon Q3.10 (Wave 19.1).**
+[`stapledon_exponent_two_counterexample`](KiwiLean/Wave19_1.lean) rules out
+an invariant half-lattice triangulation of the product of two regular Klein
+simplices, using mathlib's geometric simplicial complexes over the reals.
+Lean proves the stronger necessary divisibility by the regular action's
+size in each equal factor. The proof uses a smallest face containing the
+fixed barycenter and the affine dependence of a nondegenerate rectangle.
+The sufficiency/regularity direction in the exact-denominator theorem and
+the separate effectiveness clause are not formalized. See the
+[proof packet](../results/discrete-geometry-and-tilings/wave-19-1-product-simplex-exact-triangulation-denominator/PROOF.md).
+
+**Full Lean negative answer to Elizalde–Noy Question 7.2 (Wave 5.6).**
+The [reciprocal avoidance series](KiwiLean/Wave5_6Identity.lean) for
+the consecutive pattern 254163 does not converge at 9. Lean proves the
+signed first-block decomposition of marked permutations, the
+factorial-normalized convolution, and the resulting identity for the
+formal reciprocal of the actual avoidance EGF. The growth bound uses
+periodic marked clusters in degrees `8l+1` and verifies no sign cancellation
+in those degrees. There is no external Goulden–Jackson premise or
+computational oracle. The negative-real pole and infinite counterexample
+family are separate and not formalized. See the
+[proof packet](../results/enumerative-combinatorics/wave-5-6-consecutive-avoidance-not-entire/PROOF.md)
+and [Elizalde–Noy, Question 7.2](https://arxiv.org/abs/1210.6061).

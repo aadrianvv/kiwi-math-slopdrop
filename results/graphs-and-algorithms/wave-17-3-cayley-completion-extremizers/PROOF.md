@@ -1,0 +1,134 @@
+> **ID:** `Wave 17.3` · **Category:** Result on Externally Posed Problem
+> **Field:** Graphs, algorithms and games · **Source Year:** 2026
+> **Target / Source:** [Fokam Souop–Bitjoka, arXiv:2608.30894, Conj. 13 / Problem 1](https://arxiv.org/abs/2608.30894)
+> **Verification Status:** 🟡 Partial Lean 4 coverage of this entry. Five-vertex insertion-only uniqueness refuted by a star and broom tie; the two-sided edit result is not formalized. [Lean scope and replay](../../../formalization/SCOPES.md).
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
+
+---
+
+# The exact extremizers for Cayley completion and Cayley edit distance
+
+**Published source.** Fokam Souop and Bitjoka,
+[The Cayley Completion of a Graph](https://arxiv.org/html/2608.30894v1#S7.SS1)
+(2026), Conjecture 13 and Problem 1. We use exactly their model:
+connected simple G, connected abelian Cayley hosts on the same
+n vertices, and either insertions only ($`\gamma^+`$) or arbitrary
+edge insertions and deletions ($`\gamma_\triangle`$), normalized
+by the number m of original edges.
+
+**Theorem.** For every $`n\ge4`$:
+- The star is the unique maximizer of $`\gamma^+`$ if n is even.
+  For odd n it ties with exactly one other graph: the broom
+  $`B_n`$ obtained by subdividing one edge of $`K_{1,n-2}`$.
+  Both have $`\gamma^+=(n-2)/2`$. Thus the first half of
+  Conjecture 13 is false for every odd $`n\ge5`$.
+- The star is the unique maximizer of $`\gamma_\triangle`$, with
+  the source's value $`2-3/(n-1)`$. For $`n\ge7`$, $`B_n`$ is the
+  unique runner-up, with $`\gamma_\triangle=2-5/(n-1)`$.
+
+## Insertions only
+
+The source proved that equality against the star forces $`m=n-1`$
+and forces every possible abelian Cayley supergraph on the same
+vertices to be complete: otherwise some proper host costs strictly
+fewer insertions, and if $`m>n-1`$ even the complete host is already
+cheaper proportionally. Hence only trees need be considered.
+
+For even n the complement of any nonstar tree has a perfect
+matching. Here is a direct proof. Take a maximum matching of the
+complement. The unmatched vertices form a clique in the tree,
+hence if the matching is not perfect there are exactly two,
+say x,y, with xy a tree edge. For any matched edge ab, neither
+xa,yb nor xb,ya can both be edges of the complement, since either
+pair would augment the matching. Moreover no vertex can be a
+tree-neighbor of both x and y, since that would give a triangle
+in the tree. The only possible way to obstruct both augmentations
+is that a,b are both tree-neighbors of x, or both tree-neighbors
+of y. Therefore the whole tree consists of the edge xy and leaves
+on its two endpoints. If both endpoints have at least one leaf,
+match x to a leaf at y and y to a leaf at x in the complement;
+all remaining leaves form an even clique and can be paired.
+If one endpoint has no leaves, the original tree was a star.
+This proves the claim. As the source observes, the complement
+of a perfect matching is an abelian Cayley graph (cyclic group
+with the involution omitted), so all nonstars have a proper host.
+
+For odd n, a regular graph has even degree by the handshake lemma.
+The broom has maximum degree n−2, hence a regular supergraph on
+those n vertices must have degree n−1. It therefore ties the star.
+It is the only nonstar tree with maximum degree n−2: there is one
+vertex missed by the high-degree vertex, and the sole tree edge
+not incident to the high-degree vertex must join that missed
+vertex to one neighbor of the high-degree vertex.
+
+If a tree on odd n has $`\Delta\le n-3`$, its complement H
+has minimum degree at least two. Also, for each
+$`2\le j\le(n-1)/2`$ and $`n\ge7`$, there cannot be j vertices
+of H of degree at most j. They would give j tree vertices each
+of degree at least n−1−j, hence would use at least
+$`j(n-2-j)>n-2`$ of the tree's total degree excess
+$`\sum_v(\deg_T(v)-1)=n-2`$.
+The strict inequality follows by evaluating the concave quadratic
+at the endpoints $`j=2,(n-1)/2`$: the values are $`2(n-4)`$
+and $`r(r-1)`$ with $`r=(n-1)/2\ge3`$, both greater than n−2.
+Thus the [Pósa degree criterion](https://real.mtak.hu/201261/)
+applies to H. For n=5 the only tree with $`\Delta\le2`$ is
+P5, whose complement contains the cycle $`1,3,5,2,4,1`$
+using its natural path labels. As in the source, the complement
+of a Hamiltonian cycle is a connected cyclic Cayley host in this
+range (it contains the steps 2 and 3 up to sign, or is a 5-cycle
+at n=5). Therefore these trees do not tie the star. In particular
+the odd-order tie contradicts the source's census *uniqueness*
+sentence already at n=5; no claim about the cause of the
+discrepancy in the deposited data is needed.
+
+## Insertions and deletions
+
+Every connected nonstar graph on $`n\ge4`$ contains a path on
+four vertices, not necessarily induced. Indeed a nonstar spanning
+tree has such a path; if a spanning tree is a star, any extra edge
+between leaves can be combined with the center and a third leaf.
+Order the vertices cyclically so the three edges of this path
+are consecutive pairs. The cyclic Cayley host then shares at
+least three edges with G, giving at most $`m+n-6`$ edits.
+If $`n\ge6`$, division by $`m\ge n-1`$ bounds the normalized
+cost by $`2-5/(n-1)`$, strictly below the star's value from the
+source. For n=4,5 the bound $`1+(n-6)/m<1`$ already suffices.
+
+When $`n\ge7`$, the bound is strict for any non-tree because
+$`n-6>0`$ and $`m>n-1`$. On a tree, four edges forming a linear
+forest likewise improve the bound strictly: place each forest path
+as a consecutive block in the cyclic order. For a tree of diameter
+at least four use a path of four edges. A tree of diameter three
+is a double star; if each center has at least two leaves, use two
+disjoint two-edge paths, one through each center. A nonstar tree
+left over must therefore be the broom.
+
+Every connected Cayley host is d-regular for some $`d\ge2`$.
+The broom has all but one edge incident to its main center,
+so it can share at most $`d+1`$ edges with the host. Its edit
+cost is at least
+
+```math
+(n-1)+nd/2-2(d+1)
+= (n-1)-2+(n/2-2)d
+\ge 2n-7 ,
+```
+
+where the last inequality uses n≥4 and d≥2. The cycle construction
+sharing three edges attains $`2n-7`$. Dividing by n−1 gives the
+runner-up value claimed above.
+
+## Priority limit
+
+The degree bound, both star values, and the two complement
+reductions are credited to the source. The fixed-order Cayley
+edit question is distinct from the same authors' later induced
+embedding into a group of variable order (arXiv:2611.38607),
+and from the Omega Institute's later tracked induced-host
+double-star and odd-cycle results. Targeted searches for the
+source conjecture, the exact odd-degree obstruction, and
+the edit extremum/runner-up across preprints and public
+agent-proof repositories did not locate an equivalent
+correction or classification. This is a draft and not a
+priority certificate.
