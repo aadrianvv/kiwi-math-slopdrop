@@ -24,3 +24,5 @@ python3 results/enumerative-combinatorics/wave-44-3-gaussian-quotient-counterexa
 
 # This companion is not a second primary-result count.
 python3 results/algebra-and-coding/wave-38-1-medial-magma-matching-counterexample/checks/medial_magma_matching.py 3
+
+python3 -I self-posed/audit-c3-closed-neighborhood-maxima-sharp-constant/checks/verify.py
