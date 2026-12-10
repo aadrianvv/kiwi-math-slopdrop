@@ -1,10 +1,10 @@
 > **ID:** `Audit C3` · **Category:** Self-Posed Follow-Up
 > **Field:** Graphs, algorithms and games · **Source Year:** 2013
 > **Target / Source:** [MathOverflow 150906 (sharp follow-up)](https://mathoverflow.net/questions/150906/expected-value-for-a-connected-graph)
-> **Verification Status:** 🖥️ Computer-assisted proof; computation bundled ([`checks/REPLAY.txt`](checks/REPLAY.txt), [`checks/data.json`](checks/data.json), [`checks/verify.py`](checks/verify.py)) · Lean 4 not started
+> **Verification Status:** 🟢 Lean 4 plus documented exact external replay · [exact scope and replay](../../formalization/SCOPES.md)
 > **Supporting Proofs:** [`supporting/density-neighborhood-final-certificate-audit.md`](supporting/density-neighborhood-final-certificate-audit.md)
 > **Scope & Prior-Work Credit:** [Reclassified to Self-Posed Sharp Follow-up] Bogdanov (2013) already answered the original MO 150906 linear-growth question with constant 3/4 (and lefttosolve formalizes c>0); our contribution is the exact sharp constant 81215/144144 and full equality characterization.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 
 ---
 

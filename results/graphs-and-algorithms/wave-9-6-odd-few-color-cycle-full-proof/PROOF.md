@@ -1,9 +1,9 @@
 > **ID:** `Wave 9.6` · **Category:** Result on Externally Posed Problem
 > **Field:** Graphs, algorithms and games · **Source Year:** 2026
 > **Target / Source:** [Allen–Böttcher–Clemens–Hamann–Skokan–Taraz, arXiv:2607.03243, Problem 22](https://arxiv.org/abs/2607.03243)
-> **Verification Status:** ⚙️ Computational checks bundled ([`checks/sanity_eligible_matching.py`](checks/sanity_eligible_matching.py), SANITY-ONLY) · Lean 4 not started
+> **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Scope is the leading odd-cycle upper asymptotic for Problem 22 (even asymptotic and refined special cases are prior; exact Ramsey values unclaimed). Earlier small-case checks mentioned in prose were never bundled and are unverified; an independent SANITY-ONLY check was added in the 2026-12 verification campaign.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-9-6.md)
 
 ---

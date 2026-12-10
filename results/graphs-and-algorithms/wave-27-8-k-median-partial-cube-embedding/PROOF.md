@@ -1,10 +1,10 @@
 > **ID:** `Wave 27.8` · **Category:** Result on Externally Posed Problem
 > **Field:** Graphs, algorithms and games · **Source Year:** 2023
 > **Target / Source:** [arXiv:2304.06453 Problem 2](https://arxiv.org/abs/2304.06453)
-> **Verification Status:** ⬜ Pure proof · Lean 4 not started
+> **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Parallel Work Notice:** Parallel independent work with FlareZ123/sniper (Dec 8, 2026; our private draft dated Dec 7). No claim of first public disclosure.
 > **Scope & Prior-Work Credit:** [Parallel with FlareZ123/sniper, Dec 8 2026] Private draft dated Dec 7. Scoped strictly to Hellmuth–Thekkumpadan Puthiyaveedu (2023) Problem 2 (partial-cube embedding); a separate archive section addressing Dec 2026 arXiv:2612.06800 Problem 5.2 is omitted under our Q4-2026 courtesy policy.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 
 ---
 

@@ -1,9 +1,9 @@
 > **ID:** `Wave 4.5` · **Category:** Result on Externally Posed Problem
 > **Field:** Posets, set systems and topology · **Source Year:** 2015
 > **Target / Source:** [Mirzakhani–Vondrák, Sperner's Colorings, Hypergraph Labeling Problems and Fair Division, SODA 2015, §8](https://theory.stanford.edu/~jvondrak/data/Sperner-SODA.pdf)
-> **Verification Status:** ⚙️ Computational checks bundled ([`checks/check_sperner_mixed.py`](checks/check_sperner_mixed.py), [`checks/check_irregular_triangulations.py`](checks/check_irregular_triangulations.py), [`checks/REPLAY.md`](checks/REPLAY.md)) · Lean 4 not started
+> **Verification Status:** 🟡 Partial or premise-relative Lean 4 verification · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Credits Calvo Pascual et al. (Aug 28, 2026, Thms. 1.1–1.2) for j=2 on their regular lattice triangulation. Retained scope: general j and arbitrary fine subdivisions / weighted mesh.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-4-5.md)
 
 ---

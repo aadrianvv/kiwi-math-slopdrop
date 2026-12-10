@@ -29,7 +29,10 @@ Checked 4097591 triangulation subgraphs, 28804 pendant extensions, and 1159810 r
 10: 233 triangulations
 11: 1249 triangulations
 12: 7595 triangulations
+Checked 9149 exact graph relabelings between the two catalogues.
 Bundled and independently generated catalogue results agree for 10–29.
+Checked 1120172 larger-order profiles, with three residuals.
+Mask replay verified 4097591 deletion cases and 28804 attachment cases in CatalogueReplay.
 31 15189 degree multisets; []
 32 17063 degree multisets; [(5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4)]
 Wave 45.5 replay passed.

@@ -1,10 +1,10 @@
 > **ID:** `Wave 36.4` · **Category:** Result on Externally Posed Problem
 > **Field:** Permutations, words and enumeration · **Source Year:** 2026
 > **Target / Source:** [MathOverflow 510614 (smallest possible first value of an LIS)](https://mathoverflow.net/questions/510614/smallest-possible-first-value-of-a-longest-increasing-subsequence-of-a-random-pe)
-> **Verification Status:** ⚙️ Computational checks bundled ([`checks/lis_busemann_sim.cpp`](checks/lis_busemann_sim.cpp), [`checks/lis_first_value.py`](checks/lis_first_value.py)) · Lean 4 not started
+> **Verification Status:** 🟡 Partial or premise-relative Lean 4 verification · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Supporting Proofs:** [`supporting/LIS-FIRST-VALUE-SQUARE-ROOT.md`](supporting/LIS-FIRST-VALUE-SQUARE-ROOT.md)
 > **Scope & Prior-Work Credit:** [Hold resolved: Cleared with reviewed proof] Minimum possible first value M_n over all LIS of a uniform permutation: (R_n, M_n)/sqrt(n) -> (R, Y), P(Y>y) = e^(-y)/(1+y), E[M_n]/sqrt(n) -> e*E_1(1). Credits Cator–Pimentel (2009) and Seppäläinen (1999).
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED-AFTER-REPAIR — [report](../../../review/reports/wave-36-4.md)
 
 ---

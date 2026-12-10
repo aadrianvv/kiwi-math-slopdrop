@@ -1,10 +1,10 @@
 > **ID:** `Wave 1.1` · **Category:** Result on Externally Posed Problem
 > **Field:** Discrete geometry and tilings · **Source Year:** 2026
 > **Target / Source:** [Nill, arXiv:2608.03635, Conj. 1.3](https://arxiv.org/abs/2608.03635)
-> **Verification Status:** ⚙️ Computational checks bundled ([`checks/REPLAY.md`](checks/REPLAY.md); sanity-only) · Lean 4 not started
+> **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Supporting Proofs:** [`supporting/01b-Nill-linear-width-rate.md`](supporting/01b-Nill-linear-width-rate.md), [`supporting/01-Nill-independent-audit.md`](supporting/01-Nill-independent-audit.md)
 > **Scope & Prior-Work Credit:** Nill (2026) Thms. 1.1–1.2 prove the ordinary-h* case for all lattice polytopes and the local case for simplices, and pose Conj. 1.3; retained scope is the proof of Conj. 1.3 for all lattice polytopes, with a sharp uniform coefficientwise rate $`O_d(w^{-1})`$.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-1-1.md)
 
 ---

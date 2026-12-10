@@ -1,9 +1,9 @@
 > **ID:** `Wave 14.4` · **Category:** Result on Externally Posed Problem
 > **Field:** Posets, set systems and topology · **Source Year:** 2020
 > **Target / Source:** [Novik–Zheng (2020/2022), New families of highly neighborly centrally symmetric spheres, §9 Problem 9.1 (arXiv:2005.01155)](https://arxiv.org/abs/2005.01155)
-> **Verification Status:** 🖥️ Computer-assisted proof; computation bundled ([`checks/LAMBDA-CERTIFICATES.json`](checks/LAMBDA-CERTIFICATES.json), [`checks/replay_lambda_certificates.py`](checks/replay_lambda_certificates.py), [`checks/search_lambda_signs.py`](checks/search_lambda_signs.py), [`checks/independent_certificate_check.py`](checks/independent_certificate_check.py), [`checks/REPLAY.md`](checks/REPLAY.md)) · Lean 4 not started
+> **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Specific to Novik–Zheng’s remaining centrally symmetric Lambda spheres (with cross-polytope exception), not arbitrary centrally symmetric spheres. The method (3-term Plücker sign certificates avoiding the deleted balls, then descent through NZ Prop. 4.1 face links) is Pfeifle’s proof for the Δ family (arXiv:2012.11500, Thms. 5.11–5.14); Λ³₅ ≅ Δ³₅ and Λ³₆ ≅ Δ³₆ (Novik–Zheng §5) were already covered by Pfeifle. New: the Λ certificates and the classification of all Λᵈₙ.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed. Lean proves the two retention tests directly from the facet recurrence.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-14-4.md)
 
 ---

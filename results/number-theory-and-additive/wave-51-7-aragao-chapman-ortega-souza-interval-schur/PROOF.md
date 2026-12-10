@@ -1,7 +1,7 @@
 > **ID:** `Wave 51.7` · **Category:** Result on Externally Posed Problem
 > **Field:** Number theory and additive combinatorics · **Source Year:** 2025
 > **Target / Source:** [Aragão–Chapman–Ortega–Souza Conjecture 6.4](https://doi.org/10.1007/s00493-025-00183-x)
-> **Verification Status:** 🟢 Lean 4 + exact external replay. Lean connects a 4-coloring to the quarter-grid obstruction; external exclusion and explicit lower coloring give the exact threshold. [Lean scope and replay](../../../formalization/SCOPES.md).
+> **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Aragão–Chapman–Ortega–Souza (2025) already establish S*(4)=41, S(4)=45, and interval lower bound 41; retained contribution is the matching upper bound I(4) <= 41.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-51-7.md)

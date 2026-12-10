@@ -50,3 +50,13 @@ Expected output (about 2 s):
    direct case (11, 21, 27) ratio 23/86 q/d 11/32
 (c) 29 exceptional triples with q<64; 4 need the direct check
 ```
+
+## Lean replay for Question 2
+
+From the repository root with the pinned Lean toolchain and mathlib cache available, run
+
+```sh
+bash formalization/replays/check-audit-a3.sh
+```
+
+The script builds the dependencies, checks each Audit A3 source with warnings as errors, and checks the axiom reports. The headline is `KiwiLean.AuditA3.sharp_onset`. The binary certificate supplies a table of candidate counts. Lean proves the upper inequality for every admissible split and attainment by some split at each required table entry. Induction identifies the entries with the actual polynomial maxima. The Python scripts above provide independent replays.

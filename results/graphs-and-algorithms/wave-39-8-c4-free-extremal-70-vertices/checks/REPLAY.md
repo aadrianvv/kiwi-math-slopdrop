@@ -3,6 +3,15 @@
 Dependencies: Bash, `g++` with C++17, Python 3 (standard library only).
 Verification-campaign run: Linux x86-64, g++ (C++17), Python 3.13.18, 2026-12-10.
 
+## Kernel replay
+
+From `formalization/`, run `bash replays/check-wave39-8.sh`.
+The headline `KiwiLean.Wave39_8.ex_70_C4` states
+`SimpleGraph.extremalNumber 70 (SimpleGraph.cycleGraph 4) = 301`.
+Lean proves the upper bound using the single cut at degree eight and checks
+the witness directly. The following C++ and Python commands reproduce the
+original, independent computational argument.
+
 ## 1. Bundled replay (THEOREM-CRITICAL)
 
 ```bash

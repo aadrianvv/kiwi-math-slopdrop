@@ -1,9 +1,9 @@
 > **ID:** `Audit A3` · **Category:** Result on Externally Posed Problem
 > **Field:** Algebra and coding · **Source Year:** 2026
 > **Target / Source:** [MathOverflow 515610 Q2](https://mathoverflow.net/q/515610)
-> **Verification Status:** 🖥️ Computer-assisted proof; computation bundled ([`checks/verify-monic-sharp-onset.py`](checks/verify-monic-sharp-onset.py), [`checks/sanity_bruteforce_and_sweep.py`](checks/sanity_bruteforce_and_sweep.py); replay in [`checks/REPLAY.md`](checks/REPLAY.md)) · Lean 4 not started
+> **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Retains sharp Q2 iff threshold only (MO 515610 thread has broader stabilization, p >= d, and recursions; Questions 1 and 3 unclaimed). Line-9 sentence splice typo repaired. The source is an unanswered, AI-assisted MathOverflow question (asker's own disclosure), not an established open problem.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed; Q2 checked in Lean.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/audit-a3.md)
 
 ---

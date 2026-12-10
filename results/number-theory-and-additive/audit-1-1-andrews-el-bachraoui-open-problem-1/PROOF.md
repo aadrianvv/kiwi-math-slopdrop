@@ -1,9 +1,9 @@
 > **ID:** `Audit 1.1` · **Category:** Result on Externally Posed Problem
 > **Field:** Number theory and additive combinatorics · **Source Year:** 2025
 > **Target / Source:** [Andrews–El Bachraoui (2025), Open Problem 1 (arXiv:2507.09276)](https://arxiv.org/abs/2507.09276)
-> **Verification Status:** 🖥️ Computer-assisted proof; computation bundled ([`checks/analytic-andrews-constants.py`](checks/analytic-andrews-constants.py), [`checks/analytic-andrews-finite.py`](checks/analytic-andrews-finite.py), [`checks/analytic-andrews-source-crosscheck.py`](checks/analytic-andrews-source-crosscheck.py)) · Lean 4 not started
+> **Verification Status:** 🟢 Lean 4 plus documented exact external replay · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Andrews–El Bachraoui (2025, p. 10) already record negative examples at m=5; retained contribution is the uniform proof for all m > 4 with k=2 (distinct from public D’ and C’(2,4) positivity results).
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 
 ---
 
@@ -74,7 +74,7 @@ J_\nu(z)=\sqrt{\frac{2}{\pi z}}
 \big(\cos(z-\nu\pi/2-\pi/4)+E_\nu(z)\big),\quad |E_\nu(z)|<1/10.
 ```
 
-In fact the absolute error inside the parentheses is at most $`\sum_{\ell=1}^5 |a_\ell(\nu)|/150^\ell<0.086`$ using DLMF 10.17.1. Thus the Fourier series here is absolutely convergent since $`j+3/2>2`$; to apply Poisson one may Fourier expand the continuous, modulated periodization on the unit torus.
+In fact the absolute error inside the parentheses is at most $`\sum_{\ell=1}^6 |a_\ell(\nu)|/150^\ell<0.086`$ using DLMF 10.17.1. The first omitted even and odd terms have indices 6 and 5, respectively. Thus the Fourier series here is absolutely convergent since $`j+3/2>2`$; to apply Poisson one may Fourier expand the continuous, modulated periodization on the unit torus.
 
 For $`\zeta=-1`$, extend $`u,v`$ to all integers (a factor $`1/4`$ in the sum), put $`x=(u+1/2,v+1/2)`$, and use $`(-1)^{T_u}=\sqrt2\cos(\pi(u+1/2)/2)`$. The polynomial weights become $`2^{-j}K_j(x)`$. Expanding the cosines yields four equal shifted Fourier sums by reflection. Poisson therefore gives
 

@@ -1,9 +1,9 @@
 > **ID:** `Wave 51.2` · **Category:** Result on Externally Posed Problem
 > **Field:** Analysis, probability and optimization · **Source Year:** 2020
 > **Target / Source:** [Berzunza Ojeda–Janson (2020/2021), Problem 3.4 (arXiv:2009.00572)](https://arxiv.org/abs/2009.00572)
-> **Verification Status:** ⚙️ Computational checks bundled ([`checks/check-forest-singleton-law.py`](checks/check-forest-singleton-law.py), sanity-only) · Lean 4 not started
+> **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Source corrected to arXiv:2009.00572 / CPC Problem 3.4 (fixing earlier mangled ID). Credits Janson’s type-III empirical leaf law; retained scope is the conditional singleton law and forest consequence.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-51-2.md)
 
 ---

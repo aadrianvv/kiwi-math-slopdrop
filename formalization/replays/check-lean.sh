@@ -1,19 +1,22 @@
 #!/usr/bin/env bash
-# Build the modular core, then check every proof module (legacy modules included).
+# Build the modular core, then strictly check every checked-in proof module.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 logs="$(mktemp -d)"
 trap 'rm -rf "$logs"' EXIT
-lake build
-lake build KiwiLean.Wave19_1Denominator
-lake build KiwiLean.Wave33_1 KiwiLean.Wave2_5Local KiwiLean.Wave36_5Sharp KiwiLean.Wave5_6FullFamily
-lake build KiwiLean.Wave20_8 KiwiLean.Wave20_8Cube KiwiLean.Wave10_3Finish
-lake build KiwiLean.Wave59_7TreeMetric KiwiLean.Wave59_7Sweep
-lake build KiwiLean.Wave3_7CapPair KiwiLean.Wave3_7Packages
-lake build KiwiLean.Wave3_7
-lake build KiwiLean.Wave32_3
-files=(KiwiLean/*.lean)
+
+# This certificate enables warningAsError internally. Its expensive kernel
+# replay runs once during the build rather than being repeated in the direct loop.
+lake build KiwiLean.Wave51_7Full | tee -a "$logs/axioms"
+mapfile -d '' -t files < <(find KiwiLean -type f -name '*.lean' -print0 | sort -z)
+targets=(KiwiLean)
 for file in "${files[@]}"; do
+    target="${file%.lean}"
+    targets+=("${target//\//.}")
+done
+lake build "${targets[@]}"
+for file in "${files[@]}"; do
+    [[ "$file" == KiwiLean/Wave51_7Certificate.lean ]] && continue
     printf '\nChecking %s\n' "$file"
     lake env lean -j1 -DwarningAsError=true "$file" | tee -a "$logs/axioms"
 done

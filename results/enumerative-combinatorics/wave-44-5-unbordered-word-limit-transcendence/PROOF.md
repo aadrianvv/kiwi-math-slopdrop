@@ -1,9 +1,9 @@
 > **ID:** `Wave 44.5` · **Category:** Result on Externally Posed Problem
 > **Field:** Permutations, words and enumeration · **Source Year:** 2016
 > **Target / Source:** [MathOverflow 252088](https://mathoverflow.net/q/252088)
-> **Verification Status:** ⬜ Pure proof · Lean 4 not started
+> **Verification Status:** 🟡 Partial or premise-relative Lean 4 verification · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Nielsen recurrence (OEIS A003000) and Holub–Shallit (2016) establish the recurrence/limit; retained contribution is transcendence.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-44-5.md)
 
 ---

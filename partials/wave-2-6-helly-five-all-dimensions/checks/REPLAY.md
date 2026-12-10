@@ -1,5 +1,15 @@
 # Replay — Wave 2.6
 
+## Lean replay
+
+From the repository root, run `bash formalization/replays/check-wave2-6.sh` with the pinned Lean toolchain and mathlib dependencies. The script builds [the complete theorem](../../../formalization/KiwiLean/Wave2_6Complete.lean), checks each contributing module with warnings as errors, and checks the printed axioms.
+
+Lean proves both extrema for every retained dimension. The lower bound uses the explicit 18-vertex three-dimensional hull and the opposite-orthant lift of the 37-vertex four-dimensional hull. The upper proof starts with a minimal convex subfamily and separates the unwanted lattice points in a finite box. Moving the separating cuts outward gives distinct contact points. The midpoint of any distinct same-parity pair of contacts or common points is a common point. Counting the parity classes gives the upper bound, including the refinement to 18 in dimension three.
+
+This argument proves the upper bound directly from the finite-family definition. The written proof in `../PROOF.md` uses the published recurrence and the known four-point value. The Python programs reproduce the original computational evidence.
+
+## Python replay
+
 Environment: Python 3.13; the three bundled scripts use the standard library only;
 `independent_lift_replay.py` needs `numpy` and `scipy` (qhull). Run from this entry's
 directory.

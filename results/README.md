@@ -6,13 +6,13 @@ Standalone proposed answers to externally posed problems — and explicitly scop
 
 | Field | Folder | Results | Status Summary |
 |---|---|---:|---|
-| **Permutations, Words & Enumeration** | [`enumerative-combinatorics/`](enumerative-combinatorics/README.md) | 48 | 6 🖥️ · 24 ⚙️ · 18 ⬜ |
-| **Graphs, Algorithms & Games** | [`graphs-and-algorithms/`](graphs-and-algorithms/README.md) | 42 | 10 🖥️ · 23 ⚙️ · 9 ⬜ |
-| **Discrete Geometry & Tilings** | [`discrete-geometry-and-tilings/`](discrete-geometry-and-tilings/README.md) | 21 | 5 🖥️ · 9 ⚙️ · 7 ⬜ |
-| **Posets, Set Systems & Topology** | [`posets-and-topology/`](posets-and-topology/README.md) | 12 | 1 🖥️ · 2 ⚙️ · 9 ⬜ |
-| **Number Theory & Additive Combinatorics** | [`number-theory-and-additive/`](number-theory-and-additive/README.md) | 13 | 3 🖥️ · 5 ⚙️ · 5 ⬜ |
-| **Algebra & Coding** | [`algebra-and-coding/`](algebra-and-coding/README.md) | 12 | 2 🖥️ · 7 ⚙️ · 2 ⬜ · 1 ✅ |
-| **Analysis, Probability & Optimization** | [`analysis-probability-and-optimization/`](analysis-probability-and-optimization/README.md) | 9 | 0 🖥️ · 6 ⚙️ · 3 ⬜ |
+| **Permutations, Words & Enumeration** | [`enumerative-combinatorics/`](enumerative-combinatorics/README.md) | 48 | 1 🖥️ · 18 ⚙️ · 16 ⬜ · 9 🟡 · 1 🟢 · 3 ✅ |
+| **Graphs, Algorithms & Games** | [`graphs-and-algorithms/`](graphs-and-algorithms/README.md) | 42 | 4 🖥️ · 15 ⚙️ · 6 ⬜ · 6 🟡 · 2 🟢 · 9 ✅ |
+| **Discrete Geometry & Tilings** | [`discrete-geometry-and-tilings/`](discrete-geometry-and-tilings/README.md) | 21 | 4 🖥️ · 4 ⚙️ · 6 ⬜ · 2 🟡 · 5 ✅ |
+| **Posets, Set Systems & Topology** | [`posets-and-topology/`](posets-and-topology/README.md) | 12 | 9 ⬜ · 2 🟡 · 1 ✅ |
+| **Number Theory & Additive Combinatorics** | [`number-theory-and-additive/`](number-theory-and-additive/README.md) | 13 | 1 🖥️ · 3 ⚙️ · 4 ⬜ · 1 🟡 · 1 🟢 · 3 ✅ |
+| **Algebra & Coding** | [`algebra-and-coding/`](algebra-and-coding/README.md) | 12 | 3 ⚙️ · 2 ⬜ · 3 🟡 · 1 🟢 · 3 ✅ |
+| **Analysis, Probability & Optimization** | [`analysis-probability-and-optimization/`](analysis-probability-and-optimization/README.md) | 9 | 5 ⚙️ · 2 ⬜ · 1 🟡 · 1 ✅ |
 
 **Total:** **157** results on externally posed problems. Two of them are retained with explicit prior-work credit after a pre-release demotion: `Wave 41.7` (a verification companion to an already known result, not a new answer) and `Wave 47.1` (only the variable-M extension is claimed).
 

@@ -1,9 +1,9 @@
 > **ID:** `Wave 45.5` · **Category:** Result on Externally Posed Problem
 > **Field:** Graphs, algorithms and games · **Source Year:** 2018
 > **Target / Source:** [arXiv:1801.02532](https://arxiv.org/abs/1801.02532)
-> **Verification Status:** 🖥️ Computer-assisted proof; computation bundled ([`checks/check-planar-specialty-10-29.cpp`](checks/check-planar-specialty-10-29.cpp), [`checks/replay-planar-specialty-31-32.py`](checks/replay-planar-specialty-31-32.py)) · Lean 4 not started
+> **Verification Status:** 🟢 Lean 4 plus documented exact external replay · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Supporting Proofs:** [`supporting/PLANAR-SPECIALTY-31-32.md`](supporting/PLANAR-SPECIALTY-31-32.md)
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed. The full table has a hybrid Lean and exact computational replay.
 
 ---
 
@@ -70,7 +70,7 @@ From the repository root, run:
 bash results/graphs-and-algorithms/wave-45-5-planar-specialty-question-24/checks/replay-planar-specialty.sh
 ```
 
-This requires Bash, Python 3 and a C++17 compiler (default `g++`; override via `CXX`). No archive or download is needed. It checks the bundled catalogue digest, verifies the entire 10–29 table with that catalogue and with an independent regenerated one, compares the outputs, then replays the endpoint checks for 31 and 32. See [the fresh replay record](checks/REPLAY.txt).
+This requires Bash, Python 3.10 or later and a C++17 compiler (default `g++`; override via `CXX`). No archive or download is needed. It checks the bundled catalogue digest, verifies the entire 10–29 table with that catalogue and with an independent regenerated one, compares the outputs, then replays the endpoint checks for 31 and 32. See [the fresh replay record](checks/REPLAY.txt).
 
 ## Prior art
 

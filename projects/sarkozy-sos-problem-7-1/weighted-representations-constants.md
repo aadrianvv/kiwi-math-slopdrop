@@ -12,6 +12,8 @@ Full proof supplement to the [all-length existence proof](weighted-representatio
 
 This is the precise meaning of "claimed strictly at the quantified archive scope" in the project header.
 
+> **Lean 4 (🟡):** [The constructive direction](../../formalization/KiwiLean/P3aConstants.lean) realizes each positive constant satisfying the two valuation conditions below. [The plain digit construction](../../formalization/KiwiLean/P3aPlainCover.lean) also gives the exact onset for that particular normalized set. Necessity and minimization over all representing sets remain open in Lean.
+
 ## Exact criterion
 
 For $`T\subseteq\mathbb N_0`$ put $`m_j=\#\{(e,t)\in B\times T:e+t=j\}`$. A finite-excess cover has $`m_j\ge1`$ for every $`j\ge0`$ and $`m_j=1`$ eventually. Let

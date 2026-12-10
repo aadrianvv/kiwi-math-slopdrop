@@ -1,5 +1,11 @@
 # Replay — Audit 2.3
 
+## Lean replay
+
+From the repository root, run `bash formalization/replays/check-audit2-3.sh` with the pinned Lean toolchain and mathlib dependencies. The script builds the all-order degree-six theorem, checks each contributing module with warnings as errors, and validates its printed axioms. The Python computations below provide independent sanity checks.
+
+## Python sanity checks
+
 Role: **SANITY-ONLY**. The theorem is proved analytically in `../PROOF.md`; no step uses
 either script.
 
