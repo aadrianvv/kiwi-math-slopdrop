@@ -1,7 +1,7 @@
 > **ID:** `Wave 44.5` · **Category:** Result on Externally Posed Problem
 > **Field:** Permutations, words and enumeration · **Source Year:** 2016
 > **Target / Source:** [MathOverflow 252088](https://mathoverflow.net/q/252088)
-> **Verification Status:** 🟡 Partial or premise-relative Lean 4 verification · [exact scope and replay](../../../formalization/SCOPES.md)
+> **Verification Status:** ✅ Fully verified in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Nielsen recurrence (OEIS A003000) and Holub–Shallit (2016) establish the recurrence/limit; retained contribution is transcendence.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-44-5.md)
@@ -67,6 +67,10 @@ F(z) = A(z)\,F(z^2),\qquad A(z) = \begin{pmatrix} 1 & 0 \\ \frac{qz}{1-qz} & -\f
 ```
 
 Its inverse is the polynomial matrix [[1,0],[qz,qz−1]]. The only singular point relevant to orbital regularity is z=1/q, so every nonzero algebraic α with |α|<1 and α^(2^j)≠1/q for all j is regular. In particular α=q⁻² is regular. [Nishioka's specialization theorem, as stated and reproved by Adamczewski–Faverjon, Theorem 1](https://faverjon.perso.math.cnrs.fr/AdamczewskiFaverjon_Nishioka.pdf) identifies the transcendence degree of the values at such α with the transcendence degree of the functions over algebraic rational functions. Here it is one, since the first function is 1 and the other is transcendental. Thus f_q(α) is transcendental, and so is 1−f_q(q⁻²).
+
+### Direct specialization used by the unconditional Lean proof
+
+The Lean proof instead applies the classical auxiliary-polynomial argument to the polynomial inverse recurrence. If both $`\alpha`$ and $`f_q(\alpha)`$ are algebraic, put them in a common number field of degree $`D`$ and clear a common denominator. At depth $`n`$ in the squaring orbit, both values have integral numerators over the original denominator raised to $`2^n`$, and all their numerator conjugates are bounded by $`C^{2^n}`$ for a fixed $`C`$. Take a nonzero integer auxiliary polynomial of degree at most $`m`$ in each variable whose first $`m^2`$ coefficients vanish after substituting $`f_q`$. Such a polynomial exists by the linear constraints on its $`(m+1)^2`$ coefficients. The absence of a polynomial relation implies that its analytic specialization is nonzero at all sufficiently late orbit points. At those points the integer field norm gives a lower bound proportional to $`C^{-2mD\,2^n}`$, whereas the vanishing order gives an upper bound proportional to $`|\alpha|^{m^2 2^n}`$. Taking $`m`$ large makes the latter strictly smaller for large $`n`$, a contradiction. This checks all regular algebraic points, not just the special rational point.
 
 *Hypotheses of the cited theorem, checked (verification campaign).* Adamczewski–Faverjon
 (C. R. Math. 361 (2023) 1011–1028), Theorem 1, restating Ku. Nishioka (J. reine angew.
