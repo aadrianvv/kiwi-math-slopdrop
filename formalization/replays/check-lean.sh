@@ -12,6 +12,7 @@ lake build KiwiLean.Wave59_7TreeMetric KiwiLean.Wave59_7Sweep
 lake build KiwiLean.Wave3_7CapPair KiwiLean.Wave3_7Packages
 lake build KiwiLean.Wave3_7
 lake build KiwiLean.Wave32_3
+lake build KiwiLean.Wave39_8Exact
 files=(KiwiLean/*.lean)
 for file in "${files[@]}"; do
     printf '\nChecking %s\n' "$file"

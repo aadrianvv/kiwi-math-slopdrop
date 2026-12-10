@@ -1,7 +1,7 @@
 > **ID:** `Wave 39.8` · **Category:** Result on Externally Posed Problem
 > **Field:** Graphs, algorithms and games · **Source Year:** 2026
 > **Target / Source:** [TheoremDB P4426](https://theoremdb.org/statements/P4426/)
-> **Verification Status:** 🟢 Lean 4 + exact external replay. Graph-to-profile reduction checked in Lean; exact external exclusion and 301-edge witness replays complete the claim. [Lean scope and replay](../../../formalization/SCOPES.md).
+> **Verification Status:** ✅ Lean 4 proves the exact extremal number. A single degree-eight cut excludes 302 edges, and the kernel checks a 70-vertex, 301-edge witness. [Lean theorem](../../../formalization/KiwiLean/Wave39_8Exact.lean) · [Replay](../../../formalization/replays/check-wave39-8.sh).
 > **Scope & Prior-Work Credit:** Credits classical lower construction; retained contribution is the exact n=70 upper certificate (distinct from bipartite Zarankiewicz).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-39-8.md)
@@ -10,7 +10,7 @@
 
 # The exact C₄-free extremal number on 70 vertices is 301
 
-**Statement (added in verification).** $`\mathrm{ex}(n,C_4)`$ is the maximum number of edges of a finite simple graph on $`n`$ vertices with no (not necessarily induced) 4-cycle; equivalently, no two distinct vertices have two common neighbours. [TheoremDB P4426](https://theoremdb.org/statements/P4426/) asks: "Determine $`\mathrm{ex}(70,C_4)`$, the maximum number of edges in a finite simple graph on 70 vertices containing no cycle of length four" (status *open*, no references recorded, page read 2026-12-10). The claim is $`\mathrm{ex}(70,C_4)=301`$. Throughout, $`n=70`$, $`d(v)`$ is the degree of $`v`$, $`N(v)`$ its neighbourhood, and $`[P]`$ is 1 if $`P`$ holds and 0 otherwise. The upper bound is a computer-assisted proof: a finite enumeration of degree multisets combined with necessary conditions proved below.
+**Statement (added in verification).** $`\mathrm{ex}(n,C_4)`$ is the maximum number of edges of a finite simple graph on $`n`$ vertices with no (not necessarily induced) 4-cycle; equivalently, no two distinct vertices have two common neighbours. [TheoremDB P4426](https://theoremdb.org/statements/P4426/) asks: "Determine $`\mathrm{ex}(70,C_4)`$, the maximum number of edges in a finite simple graph on 70 vertices containing no cycle of length four" (status *open*, no references recorded, page read 2026-12-10). The claim is $`\mathrm{ex}(70,C_4)=301`$. Throughout, $`n=70`$, $`d(v)`$ is the degree of $`v`$, $`N(v)`$ its neighbourhood, and $`[P]`$ is 1 if $`P`$ holds and 0 otherwise. The original upper-bound proof enumerates degree multisets. The kernel-checked proof below uses one of its degree cuts.
 
 **Theorem.** A simple C₄-free graph on 70 vertices has at most **301 edges**, and this is attainable. This answers [TheoremDB P4426](https://theoremdb.org/statements/turan-number-ex-70-c4-exact/).
 
@@ -87,6 +87,42 @@ complementary degree-cut tests           0
 The parity refinement in the defect bound is sound: the edges induced on $`N(v)`$ form a matching plus isolates; an odd neighborhood accordingly contributes at least one unused position among the $`69`$ possible endpoints of the disjoint length-two extensions from $`v`$. In the second preliminary filter, $`9-d(u)\le 1+\max\{0,8-d(u)\}`$ also holds when $`d(u)\ge 9`$; subtracting the first term's total gives the code's $`7d(v)-69+[d(v)\text{ odd}]`$. These justify the two possibly easy-to-misread pruning steps.
 
 Thus every degree profile at 302 edges is impossible. No MILP, floating calculation or unproved structural assumption is used.
+
+## Kernel-checked single-cut proof
+
+Suppose a four-cycle-free graph on 70 vertices has 302 edges. Let the low side
+consist of the vertices of degree at most eight. Write $l$ for its size,
+$h=70-l$ for the high-side size, $D$ for the high-side degree sum, and $e$
+for the number of crossing edges. Both sides are nonempty by the degree sum
+604. We have $D\ge604-8l$ and $e\le\min(D,8l)$.
+
+For low vertices set $s_v=8-d(v)$, and let $S=\sum s_v$ and $Q=\sum s_v^2$.
+Then $D=604-8l+S$. The cut-demand bound below, specialized to threshold eight,
+gives $e\ge2+5l+Q+o$, where $o$ counts the odd-degree high vertices.
+Every high vertex has oddness indicator at least $10-d(v)$, with equality at
+degrees nine and ten. Thus $o\ge10h-D=96-2l-S$. Since $Q\ge S$,
+we obtain $e\ge98+3l$ and hence $l\ge20$.
+
+Count ordered pairs of distinct high vertices with a common neighbor.
+Their number is at most $h(h-1)$. For a group of $t$ potential common
+neighbors with a total of $x$ incident edges from high vertices, its contribution
+is at least $2qx-tq(q+1)$ for every integer $q$, by summing
+$(z-q)(z-q-1)\ge0$ over its individual incidence counts $z$.
+Use this inequality on the high group with $x=D-e$ and on the low group
+with $x=e$. The following lower bounds for their combined contribution
+minus $h(h-1)$ use $D\ge604-8l$ and $e\ge98+3l$.
+
+| Low-side size | High and low choices of $q$ | Lower bound for excess |
+|---|---|---|
+| $20\le l\le25$ | 5 and 7 | $(l-20)(25-l)+2$ |
+| $26\le l\le38$ | 4 and 6 | $(l-26)(39-l)+8$ |
+| $39\le l$ | 0 and 5 | $980-h(h-1)\ge50$, since $h\le31$ |
+
+Each row contradicts the pair budget. Deleting edges reduces any putative
+larger example to 302 edges while preserving four-cycle-freeness. For the
+matching lower bound, Lean checks the 70 adjacency rows of the truncated
+polarity graph, including symmetry, zero diagonal, pairwise common-neighbor
+counts at most one, and degree sum 602.
 
 ## Prior work and what is new
 
