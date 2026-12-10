@@ -13,6 +13,26 @@ Timings were taken on a shared, heavily loaded 4-core machine and are upper boun
 | cross-check | `check-interval-schur.cpp` | integers 2..84 (half grid of [1,42]): I(4) ≤ 42 |
 | sanity (prior lower bound) | `check-interval-schur-lower.py` | the S*(4) witness on [1,40] and a Schur colouring of [1,44] |
 
+## Lean replay of the exact threshold
+
+From the repository root, run the following with the pinned Lean toolchain and Python 3.
+
+```bash
+bash formalization/replays/wave51-7-lean.sh
+```
+
+The entry point builds `KiwiLean.Wave51_7Full`, checks the source files with
+warnings as errors, and audits the axioms of the threshold and conjecture
+refutation. Python decompresses the certificate into proposed Lean inferences.
+The kernel checks the seed clauses against the colouring rules, derives the
+empty clause, and transfers the obstruction to arbitrary real-interval
+colourings. The lower-bound colourings of the half-open real interval and the
+integer interval are checked directly. The exact classical upper bound
+$S(4)\le45$ and equality for one through three colours are credited prior
+results. The strict refutation uses the checked $S(4)\ge45$ witness.
+The [certificate format and independent decoder](RESOLUTION.md) describe the
+finite replay. A full kernel replay took 9 min 17 s and peaked at 6.3 GiB on the campaign machine.
+
 ## Commands and expected output
 
 ```bash

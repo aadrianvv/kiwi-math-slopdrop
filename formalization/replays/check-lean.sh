@@ -12,8 +12,12 @@ lake build KiwiLean.Wave59_7TreeMetric KiwiLean.Wave59_7Sweep
 lake build KiwiLean.Wave3_7CapPair KiwiLean.Wave3_7Packages
 lake build KiwiLean.Wave3_7
 lake build KiwiLean.Wave32_3
+# The certificate enables warningAsError internally. Its full resolution replay
+# runs once while building the dependencies of the public theorem.
+lake build KiwiLean.Wave51_7Full | tee -a "$logs/axioms"
 files=(KiwiLean/*.lean)
 for file in "${files[@]}"; do
+    [[ "$file" == KiwiLean/Wave51_7Certificate.lean ]] && continue
     printf '\nChecking %s\n' "$file"
     lake env lean -j1 -DwarningAsError=true "$file" | tee -a "$logs/axioms"
 done

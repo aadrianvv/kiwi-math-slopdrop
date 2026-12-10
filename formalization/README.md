@@ -80,7 +80,7 @@ lake env lean -j1 -DwarningAsError=true KiwiLean/Wave2_5Local.lean
 | Result | Scope | Lean entry point |
 |---|---|---|
 | Wave 54.6 | Full: every legal red move is optimal in the convex-hull game. Includes the real-weight generalization, finite minimax recurrence and own-reward conversion. | [`every_exposed_red_is_optimal`](KiwiLean/Wave54_6.lean) |
-| Wave 51.7 | Hybrid for the new upper bound: Lean proves the real-to-grid reduction; the exact C++ replay discharges the finite premise. The lower bound and ordinary Schur number are prior results credited in the proof packet, not new Lean claims. | [`real_obstruction_of_quarter_obstruction`](KiwiLean/Wave51_7.lean) |
+| Wave 51.7 | Lean proves the matching upper bound, the exact interval threshold $I(4)=41$, and the strict gap from the integer threshold. The prior lower bound is witnessed directly. | [`four_colour_interval_threshold`](KiwiLean/Wave51_7Full.lean) |
 
 To fetch the extra prebuilt imports before compiling the results:
 
@@ -93,12 +93,11 @@ lake build
 
 Wave 51.7 uses an explicit finite instance on the integers 4 through 164
 with four colors, enforcing every in-range sum, including repeated summands.
-Lean translates that obstruction to the real interval [1,41], without
-postulating the finite obstruction as an axiom. Run the existing exhaustive
-checker via `bash replays/wave51-7.sh` (GCC or Clang with 128-bit integer support).
-Its completeness argument is in the
-[proof packet](../results/number-theory-and-additive/wave-51-7-aragao-chapman-ortega-souza-interval-schur/PROOF.md);
-the checker is not itself verified in Lean.
+The [Lean replay](replays/wave51-7-lean.sh) checks the resolution certificate
+against the colouring rules, derives the obstruction, and transfers it to
+arbitrary colourings of the real interval. Run `bash replays/wave51-7-lean.sh`
+from this directory. The [independent C++ replay](replays/wave51-7.sh)
+uses a layered exhaustive search.
 
 **Hybrid: exact C₄-free extremal number at 70 vertices (Wave 39.8).**
 [`c4_free_edge_upper_of_certificate`](KiwiLean/Wave39_8.lean) reduces the
