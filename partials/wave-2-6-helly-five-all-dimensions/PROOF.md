@@ -1,7 +1,7 @@
 > **ID:** `Wave 2.6` · **Category:** Partial Theorem
 > **Field:** Discrete geometry and tilings · **Source Year:** 2016
 > **Target / Source:** [Averkov et al., 2016 preprint](https://arxiv.org/abs/1602.07839)
-> **Verification Status:** 🟡 Lean checks the explicit three- and four-dimensional hulls and the resulting quantitative Helly lower bounds 18 and 37. The sharp upper bounds and the all-dimension lift are in the written proof. [Lean theorem](../../formalization/KiwiLean/Wave2_6.lean) · [Replays](checks/REPLAY.md)
+> **Verification Status:** 🟡 Lean checks the exact quantitative Helly number for every dimension at least four and the 18-point lower bound in dimension three. [Lean theorem](../../formalization/KiwiLean/Wave2_6Exact.lean) · [Replays](checks/REPLAY.md)
 > **Supporting Proofs:** [`supporting/06-Helly-five-dimension-four.md`](supporting/06-Helly-five-dimension-four.md), [`supporting/06b-Helly-five-dimension-lift.md`](supporting/06b-Helly-five-dimension-lift.md), [`supporting/06h-Helly-five-dimension-three.md`](supporting/06h-Helly-five-dimension-three.md)
 > **Scope & Prior-Work Credit:** c(Z²,5)=7 is due to Chestnut–Hildebrand–Zenklusen (Lemma 5.2) and Averkov et al. (Fig. 3); d=1 is elementary; the recurrence and c(Zᵈ,4)=2^(d+1) are Averkov et al. Thms. 2 and 5. Retained scope: the exact k=5 values for d ≥ 3 (18 for d=3, 2^(d+1)+5 for d≥4); other k unclaimed.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed; Lean coverage is described above.
