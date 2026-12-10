@@ -1,0 +1,7 @@
+import KiwiLean.Wave50_8Support.Wave50_8ScaledCuts
+
+#print axioms KiwiLean.Wave50_8.worst_cycle_error_from_character_data
+#print axioms KiwiLean.Wave50_8.signed_divisor_via_fixed_partitions
+#print axioms KiwiLean.Wave50_8.factorial_ratio_uniform
+#print axioms KiwiLean.Wave50_8.moebius_cycleSign_nontrivial_sum
+#print axioms KiwiLean.Wave50_8Lower.sharp_lower_family
