@@ -26,3 +26,34 @@ Expected stdout sha256: `7fb48fa5f98674aa281edf30ba0003b6b94ef961c3d19d9cb94454c
  n=40 max_on=1/37         max_off=2.331e-03 (at (36, 4))  1/(n-1)=2.564e-02  off<1/(n-1): True  min_off_dim>=n(n-1)(n-5)/6: True
 ```
 Every line from n = 15 to n = 40 reports `off<1/(n-1): True` and `min_off_dim>=n(n-1)(n-5)/6: True`.
+
+
+## Lean proof of Conjecture 5.1
+
+From `formalization/`, run the following using the pinned toolchain.
+
+```bash
+bash replays/check-wave50-8.sh
+```
+
+The theorem `KiwiLean.Wave50_8.uniform_cycle_fraction` proves convergence to
+zero of the maximum of `|n βcyc / β − 1|` over nonempty proper subsets of the
+one-based cut positions. Both counts range over permutations of `Fin n`; the
+cycle count requires a single orbit on all positions.
+
+The proof first counts rooted cycles by primitive words of prescribed content.
+It inverts the period count using Möbius inversion, then applies inclusion–exclusion
+to recover the exact descent set. For each divisor `d ≥ 2`, a separate counting
+argument proves `floor(sqrt n) · β(n/d,I/d) ≤ 2 · β(n,I)`. It inflates a
+smaller permutation into consecutive blocks of size `d`. In its inverse word,
+every break between non-neighbouring positions allows a legal swap. With few
+breaks there is a long run of neighbouring positions, and an exterior letter
+can move through that run. The order of first or last occurrences of the
+block labels recovers the smaller permutation. The two possible decoding rules
+account for the factor of two. A subpolynomial divisor-count bound gives the
+uniform limit.
+
+The character estimates in the mathematical proof establish the sharper
+rate and the eventual exact odd-size maximum. These two conclusions remain
+outside the Lean proof. The previously checked singleton descent family gives
+the exact lower witness for every size at least three.
