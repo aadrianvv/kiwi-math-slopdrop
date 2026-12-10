@@ -51,6 +51,17 @@ companion claims in a proof packet are formalized.
 
 ## Results from the Dot branch
 
+**Sharp distortion and rigidity of the permutohedron graph (Wave 36.5).**
+[`sharp_distortion_and_similarity`](KiwiLean/Wave36_5Sharp.lean) proves the
+matching lower and upper bounds in every size, and classifies all optimal
+edge-normalized embeddings into any real inner product space as affine
+isometric copies of the centered standard orbit. The unnormalized
+classification is checked in [`Wave36_5Similarity`](KiwiLean/Wave36_5Similarity.lean).
+The proof uses exact adjacent-swap distance, a weighted inversion inequality,
+and the weighted interchange Poincaré equality case, all in Lean.
+From this directory, run `lake build KiwiLean.Wave36_5Sharp` and
+`lake env lean -j1 -DwarningAsError=true KiwiLean/Wave36_5Sharp.lean`.
+
 **Full counterexample family for Cushing et al. (Wave 2.5).**
 [`conjecture_1_9_counterexample_family`](KiwiLean/Wave2_5Local.lean) proves that each
 clique blow-up of a binary cube (dimension at least 5 and clique size at least 2)

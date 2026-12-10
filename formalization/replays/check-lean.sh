@@ -5,7 +5,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 logs="$(mktemp -d)"
 trap 'rm -rf "$logs"' EXIT
 lake build
-lake build KiwiLean.Wave33_1 KiwiLean.Wave2_5Local KiwiLean.Wave36_5Lower
+lake build KiwiLean.Wave33_1 KiwiLean.Wave2_5Local KiwiLean.Wave36_5Sharp
 lake build KiwiLean.Wave20_8
 files=(KiwiLean/*.lean)
 for file in "${files[@]}"; do

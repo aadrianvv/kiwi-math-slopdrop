@@ -30,11 +30,11 @@ Rigorous pruning, prior-art/scope triage, and repository organization and docume
 </thead>
 <tbody>
 <tr><td><b>Deep multi-theorem projects</b></td><td><a href="projects/README.md"><code>projects/</code></a></td><td align="right"><b>3</b></td><td align="right">3</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Results on externally posed problems</b> <i>(7 field folders)</i></td><td><a href="results/README.md"><code>results/</code></a></td><td align="right"><b>157</b></td><td align="right">122</td><td align="right">21</td><td align="right">4</td><td align="right">10</td></tr>
+<tr><td><b>Results on externally posed problems</b> <i>(7 field folders)</i></td><td><a href="results/README.md"><code>results/</code></a></td><td align="right"><b>157</b></td><td align="right">122</td><td align="right">20</td><td align="right">4</td><td align="right">11</td></tr>
 <tr><td><b>Requested proofs, bijections and algorithms</b></td><td><a href="bijections-and-methods/README.md"><code>bijections-and-methods/</code></a></td><td align="right"><b>17</b></td><td align="right">17</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><b>Partial theorems</b></td><td><a href="partials/README.md"><code>partials/</code></a></td><td align="right"><b>43</b></td><td align="right">42</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><b>Self-posed follow-ups</b></td><td><a href="self-posed/README.md"><code>self-posed/</code></a></td><td align="right"><b>32</b></td><td align="right">32</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>All public entries</b></td><td><a href="catalog.tsv"><code>catalog.tsv</code></a></td><td align="right"><b>3 projects + 249 standalone</b></td><td align="right">216</td><td align="right">22</td><td align="right">4</td><td align="right">10</td></tr>
+<tr><td><b>All public entries</b></td><td><a href="catalog.tsv"><code>catalog.tsv</code></a></td><td align="right"><b>3 projects + 249 standalone</b></td><td align="right">216</td><td align="right">21</td><td align="right">4</td><td align="right">11</td></tr>
 <tr><td><b>Withheld Q4-2026 preprints</b> <i>(SHA-256 hash only)</i></td><td><a href="WITHHELD-Q4-2026.md"><code>WITHHELD-Q4-2026.md</code></a></td><td align="right"><b>12 <i>(withheld)</i></b></td><td align="right">–</td><td align="right">–</td><td align="right">–</td><td align="right">–</td></tr>
 </tbody>
 </table>
@@ -50,7 +50,7 @@ Rigorous pruning, prior-art/scope triage, and repository organization and docume
 </thead>
 <tbody>
 <tr><td><a href="RANKING.md#band-1">1. Flagships</a></td><td align="right"><b>9</b></td><td align="right">6</td><td align="right">2</td><td align="right">0</td><td align="right">1</td></tr>
-<tr><td><a href="RANKING.md#band-2">2. Major advances</a></td><td align="right"><b>30</b></td><td align="right">22</td><td align="right">4</td><td align="right">2</td><td align="right">2</td></tr>
+<tr><td><a href="RANKING.md#band-2">2. Major advances</a></td><td align="right"><b>30</b></td><td align="right">22</td><td align="right">3</td><td align="right">2</td><td align="right">3</td></tr>
 <tr><td><a href="RANKING.md#band-3">3. Strong general results</a></td><td align="right"><b>41</b></td><td align="right">37</td><td align="right">1</td><td align="right">0</td><td align="right">3</td></tr>
 <tr><td><a href="RANKING.md#band-4">4. Strong scoped advances</a></td><td align="right"><b>20</b></td><td align="right">13</td><td align="right">7</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="RANKING.md#band-5">5. Strong specialized results</a></td><td align="right"><b>24</b></td><td align="right">23</td><td align="right">0</td><td align="right">0</td><td align="right">1</td></tr>
@@ -60,7 +60,7 @@ Rigorous pruning, prior-art/scope triage, and repository organization and docume
 <tr><td><a href="RANKING.md#band-9">9. Focused refinements</a></td><td align="right"><b>29</b></td><td align="right">28</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="RANKING.md#band-10">10. Narrow exact results</a></td><td align="right"><b>13</b></td><td align="right">13</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="RANKING.md#band-11">11. Companions and limited advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>All ranked contributions</b></td><td align="right"><b>274</b></td><td align="right">237</td><td align="right">23</td><td align="right">4</td><td align="right">10</td></tr>
+<tr><td><b>All ranked contributions</b></td><td align="right"><b>274</b></td><td align="right">237</td><td align="right">22</td><td align="right">4</td><td align="right">11</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -97,7 +97,7 @@ One line per ranked contribution: 249 standalone entries and 25 contribution gro
 | **12.** [The interval Schur conjecture fails at four colors](results/number-theory-and-additive/wave-51-7-aragao-chapman-ortega-souza-interval-schur/PROOF.md) | W51.7 | 🟢 | [✓](review/reports/wave-51-7.md) |
 | **13.** [Every sumset-intersection spectrum containing 1 occurs in the integers](results/number-theory-and-additive/wave-55-6-arbitrary-sumset-intersection-spectra-in-z/PROOF.md) | W55.6 | ✅ | [✓](review/reports/wave-55-6.md) |
 | **14.** [The Novik–Zheng Λ spheres are nonpolytopal beyond the initial cross-polytope](results/posets-and-topology/wave-14-4-lambda-sphere-nonpolytopality/PROOF.md) | W14.4 | 🖥️ | [✓](review/reports/wave-14-4.md) |
-| **14.** [The permutohedron is the unique optimal Hilbert embedding of its graph metric](results/discrete-geometry-and-tilings/wave-36-5-permutohedron-optimal-euclidean-distortion/PROOF.md) | W36.5 | 🟡 | [✓](review/reports/wave-36-5.md) |
+| **14.** [The permutohedron is the unique optimal Hilbert embedding of its graph metric](results/discrete-geometry-and-tilings/wave-36-5-permutohedron-optimal-euclidean-distortion/PROOF.md) | W36.5 | ✅ | [✓](review/reports/wave-36-5.md) |
 | **16.** [Equality of binary linear-code weight enumerators is C_=P-complete](results/algebra-and-coding/wave-41-8-binary-weight-enumerator-equality/PROOF.md) | W41.8 | ⚙️ | [✓](review/reports/wave-41-8.md) |
 | **16.** [A negative answer to Elizalde–Noy Question 7.2](results/enumerative-combinatorics/wave-5-6-consecutive-avoidance-not-entire/PROOF.md) | W5.6 | 🟡 | [✓](review/reports/wave-5-6.md) |
 | **16.** [Transcendence of the limiting probability of an unbordered word](results/enumerative-combinatorics/wave-44-5-unbordered-word-limit-transcendence/PROOF.md) | W44.5 | ⬜ | [✓](review/reports/wave-44-5.md) |
