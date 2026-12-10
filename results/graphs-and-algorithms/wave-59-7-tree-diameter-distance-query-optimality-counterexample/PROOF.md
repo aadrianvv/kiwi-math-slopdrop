@@ -1,7 +1,7 @@
 > **ID:** `Wave 59.7` · **Category:** Result on Externally Posed Problem
 > **Field:** Graphs, algorithms and games · **Source Year:** 2024
 > **Target / Source:** [MathOverflow 479713](https://mathoverflow.net/q/479713)
-> **Verification Status:** 🟡 Partial Lean 4 coverage of this entry. Hybrid exact query budgets at six and seven vertices; the complete-initial-sweep theorem is not formalized. [Lean scope and replay](../../../formalization/SCOPES.md).
+> **Verification Status:** 🟢 Lean plus exact replays cover the six- and seven-vertex unrestricted budgets; Lean alone checks the all-order complete-initial-sweep bound and the numeric-diameter companion on its stated depth-two family. [Lean scope and replay](../../../formalization/SCOPES.md).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 
 ---

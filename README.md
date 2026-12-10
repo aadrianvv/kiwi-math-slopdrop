@@ -30,11 +30,11 @@ Rigorous pruning, prior-art/scope triage, and repository organization and docume
 </thead>
 <tbody>
 <tr><td><b>Deep multi-theorem projects</b></td><td><a href="projects/README.md"><code>projects/</code></a></td><td align="right"><b>3</b></td><td align="right">3</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Results on externally posed problems</b> <i>(7 field folders)</i></td><td><a href="results/README.md"><code>results/</code></a></td><td align="right"><b>157</b></td><td align="right">122</td><td align="right">22</td><td align="right">4</td><td align="right">9</td></tr>
+<tr><td><b>Results on externally posed problems</b> <i>(7 field folders)</i></td><td><a href="results/README.md"><code>results/</code></a></td><td align="right"><b>157</b></td><td align="right">122</td><td align="right">21</td><td align="right">5</td><td align="right">9</td></tr>
 <tr><td><b>Requested proofs, bijections and algorithms</b></td><td><a href="bijections-and-methods/README.md"><code>bijections-and-methods/</code></a></td><td align="right"><b>17</b></td><td align="right">17</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><b>Partial theorems</b></td><td><a href="partials/README.md"><code>partials/</code></a></td><td align="right"><b>43</b></td><td align="right">42</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><b>Self-posed follow-ups</b></td><td><a href="self-posed/README.md"><code>self-posed/</code></a></td><td align="right"><b>32</b></td><td align="right">32</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>All public entries</b></td><td><a href="catalog.tsv"><code>catalog.tsv</code></a></td><td align="right"><b>3 projects + 249 standalone</b></td><td align="right">216</td><td align="right">23</td><td align="right">4</td><td align="right">9</td></tr>
+<tr><td><b>All public entries</b></td><td><a href="catalog.tsv"><code>catalog.tsv</code></a></td><td align="right"><b>3 projects + 249 standalone</b></td><td align="right">216</td><td align="right">22</td><td align="right">5</td><td align="right">9</td></tr>
 <tr><td><b>Withheld Q4-2026 preprints</b> <i>(SHA-256 hash only)</i></td><td><a href="WITHHELD-Q4-2026.md"><code>WITHHELD-Q4-2026.md</code></a></td><td align="right"><b>12 <i>(withheld)</i></b></td><td align="right">–</td><td align="right">–</td><td align="right">–</td><td align="right">–</td></tr>
 </tbody>
 </table>
@@ -52,7 +52,7 @@ Rigorous pruning, prior-art/scope triage, and repository organization and docume
 <tr><td><a href="RANKING.md#band-1">1. Flagships</a></td><td align="right"><b>9</b></td><td align="right">6</td><td align="right">2</td><td align="right">0</td><td align="right">1</td></tr>
 <tr><td><a href="RANKING.md#band-2">2. Major advances</a></td><td align="right"><b>30</b></td><td align="right">22</td><td align="right">4</td><td align="right">2</td><td align="right">2</td></tr>
 <tr><td><a href="RANKING.md#band-3">3. Strong general results</a></td><td align="right"><b>41</b></td><td align="right">37</td><td align="right">2</td><td align="right">0</td><td align="right">2</td></tr>
-<tr><td><a href="RANKING.md#band-4">4. Strong scoped advances</a></td><td align="right"><b>20</b></td><td align="right">13</td><td align="right">7</td><td align="right">0</td><td align="right">0</td></tr>
+<tr><td><a href="RANKING.md#band-4">4. Strong scoped advances</a></td><td align="right"><b>20</b></td><td align="right">13</td><td align="right">6</td><td align="right">1</td><td align="right">0</td></tr>
 <tr><td><a href="RANKING.md#band-5">5. Strong specialized results</a></td><td align="right"><b>24</b></td><td align="right">23</td><td align="right">0</td><td align="right">0</td><td align="right">1</td></tr>
 <tr><td><a href="RANKING.md#band-6">6. Substantial contributions</a></td><td align="right"><b>39</b></td><td align="right">34</td><td align="right">2</td><td align="right">1</td><td align="right">2</td></tr>
 <tr><td><a href="RANKING.md#band-7">7. Solid scoped contributions</a></td><td align="right"><b>22</b></td><td align="right">17</td><td align="right">4</td><td align="right">1</td><td align="right">0</td></tr>
@@ -60,7 +60,7 @@ Rigorous pruning, prior-art/scope triage, and repository organization and docume
 <tr><td><a href="RANKING.md#band-9">9. Focused refinements</a></td><td align="right"><b>29</b></td><td align="right">28</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="RANKING.md#band-10">10. Narrow exact results</a></td><td align="right"><b>13</b></td><td align="right">13</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="RANKING.md#band-11">11. Companions and limited advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>All ranked contributions</b></td><td align="right"><b>274</b></td><td align="right">237</td><td align="right">24</td><td align="right">4</td><td align="right">9</td></tr>
+<tr><td><b>All ranked contributions</b></td><td align="right"><b>274</b></td><td align="right">237</td><td align="right">23</td><td align="right">5</td><td align="right">9</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -183,7 +183,7 @@ One line per ranked contribution: 249 standalone entries and 25 contribution gro
 | **96.** [The asymptotic clause of Caro–Lauri–Zarb Problem 7](results/graphs-and-algorithms/wave-9-2-degree-monotone-asymptotic-proof/PROOF.md) | W9.2 | ⬜ | – |
 | **97.** [Two-width Ferrers boards have dominant colorings, and all their color profiles are characterized](partials/wave-41-2-two-width-ferrers-all-color-profiles/PROOF.md) | W41.2 | ⚙️ | – |
 | **98.** [Exact chromatic number of every circulant containing an arithmetic pair of jumps](self-posed/wave-40-3-circulants-arithmetic-pair-chromatic/PROOF.md) | W40.3 | ⬜ | – |
-| **99.** [The proposed 2n−4 distance-query optimum fails at six vertices](results/graphs-and-algorithms/wave-59-7-tree-diameter-distance-query-optimality-counterexample/PROOF.md) | W59.7 | 🟡 | – |
+| **99.** [The proposed 2n−4 distance-query optimum fails at six vertices](results/graphs-and-algorithms/wave-59-7-tree-diameter-distance-query-optimality-counterexample/PROOF.md) | W59.7 | 🟢 | – |
 | **100.** [Rank-two index coding over every fixed finite field](results/algebra-and-coding/wave-3-1-minrank-two-projective-line/PROOF.md) | W3.1 | 🟡 | [✓](review/reports/wave-3-1.md) |
 | **Band 5 · Strong specialized results** (24) | | | |
 | **101.** [The discrete trapezoid antichain homomesy: complete proof draft](results/posets-and-topology/wave-2-3-rowmotion-full-trapezoid/PROOF.md) | W2.3 | ⬜ | – |
