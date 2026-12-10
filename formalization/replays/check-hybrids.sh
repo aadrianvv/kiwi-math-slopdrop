@@ -24,3 +24,8 @@ python3 results/enumerative-combinatorics/wave-44-3-gaussian-quotient-counterexa
 
 # This companion is not a second primary-result count.
 python3 results/algebra-and-coding/wave-38-1-medial-magma-matching-counterexample/checks/medial_magma_matching.py 3
+
+andrews=results/number-theory-and-additive/audit-1-1-andrews-el-bachraoui-open-problem-1/checks
+python3 "$andrews/analytic-andrews-finite-lean-mirror.py"
+python3 "$andrews/analytic-andrews-constants.py"
+python3 "$andrews/analytic-andrews-source-crosscheck.py"

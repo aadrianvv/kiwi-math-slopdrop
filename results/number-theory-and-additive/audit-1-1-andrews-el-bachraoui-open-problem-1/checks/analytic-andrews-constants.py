@@ -32,7 +32,7 @@ def upp(x,a,b):
 pil,pih=q("3.14159"),q("3.14160")
 for nu in range(2,6):
     v=0
-    for ell in range(1,6):
+    for ell in range(1,7):
         a=Q(prod(4*nu**2-(2*j-1)**2 for j in range(1,ell+1)),factorial(ell)*8**ell)
         v+=abs(a)/150**ell
     assert v<q("0.086")

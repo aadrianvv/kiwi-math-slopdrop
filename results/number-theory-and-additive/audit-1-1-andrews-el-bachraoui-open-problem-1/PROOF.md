@@ -74,7 +74,7 @@ J_\nu(z)=\sqrt{\frac{2}{\pi z}}
 \big(\cos(z-\nu\pi/2-\pi/4)+E_\nu(z)\big),\quad |E_\nu(z)|<1/10.
 ```
 
-In fact the absolute error inside the parentheses is at most $`\sum_{\ell=1}^5 |a_\ell(\nu)|/150^\ell<0.086`$ using DLMF 10.17.1. Thus the Fourier series here is absolutely convergent since $`j+3/2>2`$; to apply Poisson one may Fourier expand the continuous, modulated periodization on the unit torus.
+In fact the absolute error inside the parentheses is at most $`\sum_{\ell=1}^6 |a_\ell(\nu)|/150^\ell<0.086`$ using DLMF 10.17.1. The first omitted even and odd terms have indices 6 and 5, respectively. Thus the Fourier series here is absolutely convergent since $`j+3/2>2`$; to apply Poisson one may Fourier expand the continuous, modulated periodization on the unit torus.
 
 For $`\zeta=-1`$, extend $`u,v`$ to all integers (a factor $`1/4`$ in the sum), put $`x=(u+1/2,v+1/2)`$, and use $`(-1)^{T_u}=\sqrt2\cos(\pi(u+1/2)/2)`$. The polynomial weights become $`2^{-j}K_j(x)`$. Expanding the cosines yields four equal shifted Fourier sums by reflection. Poisson therefore gives
 
