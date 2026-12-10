@@ -1,7 +1,7 @@
 > **ID:** `Wave 36.5` · **Category:** Result on Externally Posed Problem
 > **Field:** Discrete geometry and tilings · **Source Year:** 2024
 > **Target / Source:** [MathOverflow 467768](https://mathoverflow.net/q/467768)
-> **Verification Status:** 🟡 Partial Lean 4 coverage of this entry. The weighted one-label path gap and conditional rigidity are checked, not unrestricted optimality. [Lean scope and replay](../../../formalization/SCOPES.md).
+> **Verification Status:** 🟡 Lean 4 checks the sharp lower bound for every Hilbert embedding and the position-linear equality case of the Poincaré step. The matching upper bound and full optimal-embedding classification are not yet formalized end to end. [Lean scope and replay](../../../formalization/SCOPES.md).
 > **Scope & Prior-Work Credit:** The n=4 value √2·3/√5 was formalized in Lean in the public open-math-agents repository (PR #125142 opened Nov 29, 2026, closed and moved to batch PR #171999, merged Dec 2, 2026). Retained scope: arbitrary n and uniqueness up to similarity; the inversion inequality (Durbin–Stuart 1951) and the weighted interchange spectral gap (Caputo–Liggett–Richthammer 2010) are prior.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-36-5.md)
