@@ -1,9 +1,9 @@
 > **ID:** `Wave 59.2` · **Category:** Result on Externally Posed Problem
 > **Field:** Permutations, words and enumeration · **Source Year:** 2024
 > **Target / Source:** [MathOverflow 468413](https://mathoverflow.net/q/468413)
-> **Verification Status:** ⬜ Pure proof · Lean 4 not started
+> **Verification Status:** ✅ Fully verified in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Credits MO 468413 thread for cover counts; prior Lean proof in open-math-agents refutes shifted claims, not the main unshifted log-concavity proved here.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed; see checked scope above.
 
 ---
 
