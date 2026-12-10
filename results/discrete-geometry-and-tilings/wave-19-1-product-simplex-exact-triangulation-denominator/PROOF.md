@@ -1,7 +1,7 @@
 > **ID:** `Wave 19.1` · **Category:** Result on Externally Posed Problem
 > **Field:** Discrete geometry and tilings · **Source Year:** 2023
 > **Target / Source:** [Stapledon, arXiv:2311.17273, Q3.10](https://arxiv.org/abs/2311.17273)
-> **Verification Status:** 🟡 Partial Lean 4 coverage of this entry. The half-lattice obstruction and more general necessary divisibility are checked, not the exact denominator or effectiveness. [Lean scope and replay](../../../formalization/SCOPES.md).
+> **Verification Status:** 🟡 Partial Lean 4 coverage of this entry. For every finite group H and positive N, the product of its two regular simplices admits a finite invariant regular triangulation on the 1/N grid exactly when the order of H divides N. Lean checks the supporting planes, their exact equality sets, and the projected lower faces. The abelian effectiveness companion remains open in Lean. [Lean scope and replay](../../../formalization/SCOPES.md).
 > **Scope & Prior-Work Credit:** Negative answer to the first clause of Q3.10 (invariant triangulation with vertices in the $`1/\exp(G)`$ lattice) via products of two regular simplices, where the exact denominator is $`|H|`$; the second clause (effectiveness of $`h^*_N`$ at the exponent) is not refuted — it is proved for this family when $`H`$ is abelian. Builds on Stapledon's Thm. 1.5, Cor. 1.6 and Def. 2.24.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-19-1.md)

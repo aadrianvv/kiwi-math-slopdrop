@@ -1,10 +1,11 @@
 > **ID:** `Wave 3.7` · **Category:** Result on Externally Posed Problem
 > **Field:** Discrete geometry and tilings · **Source Year:** 2018
 > **Target / Source:** [McAllister–Rochais, Electron. J. Combin. 25(1), P1.64](https://doi.org/10.37236/6059)
-> **Verification Status:** ⚙️ Computational checks bundled ([`checks/REPLAY.md`](checks/REPLAY.md); sanity-only) · Lean 4 not started
+> **Verification Status:** ⚙️ Computational checks bundled ([`checks/REPLAY.md`](checks/REPLAY.md); sanity-only) · ✅ Lean 4 fully verifies the ranked result
 > **Supporting Proofs:** [`supporting/07e-ehrhart-convex-grafting-lemma.md`](supporting/07e-ehrhart-convex-grafting-lemma.md), [`supporting/07f-ehrhart-all-periods-dimension-three.md`](supporting/07f-ehrhart-all-periods-dimension-three.md)
 > **Scope & Prior-Work Credit:** McAllister–Rochais (2018) pose the period-sequence question for convex rational polytopes; Beck–Sam–Woods (2008) give divisor chains, McAllister–Rochais give convex $`(1,p,1,\dots,1)`$, and McAllister (arXiv:2002.03257) gives arbitrary sequences only for nonconvex polytopal balls and convex $`(p_0,p_1,1,\dots,1)`$. Claim: every $`(p_0,\dots,p_{d-1},1)`$ is the period sequence of a full-dimensional convex rational $`d`$-polytope.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
+> **Lean 4:** [Checked theorem and dependencies](../../../formalization/KiwiLean/Wave3_7.lean). For every positive dimension and every tuple of positive lower periods, constructs a full-dimensional convex rational polytope with exactly those minimal Ehrhart coefficient periods and positive constant leading coefficient. The lattice-count identity holds at every positive integer dilation.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-3-7.md)
 
 ---

@@ -1,9 +1,10 @@
 > **ID:** `Wave 32.3` · **Category:** Result on Externally Posed Problem
 > **Field:** Graphs, algorithms and games · **Source Year:** 2026
 > **Target / Source:** [Mediterranean Journal of Mathematics, DOI 10.1007/s00009-026-03200-5, after Theorem 1.3](https://doi.org/10.1007/s00009-026-03200-5)
-> **Verification Status:** ⚙️ Computational checks bundled ([`checks/sanity_johnson_metric_dimension.py`](checks/sanity_johnson_metric_dimension.py), SANITY-ONLY) · Lean 4 not started
+> **Verification Status:** ⚙️ Computational checks bundled ([`checks/sanity_johnson_metric_dimension.py`](checks/sanity_johnson_metric_dimension.py), SANITY-ONLY) · ✅ Lean 4 fully verifies the ranked result
 > **Scope & Prior-Work Credit:** Drera–Spiga (2026) give 8/13 upper and 36/59 lower; retained scope is the matching lower/sharp coefficient and exact multiples.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
+> **Lean 4:** [Checked theorem and dependencies](../../../formalization/KiwiLean/Wave32_3.lean). The sharp metric-dimension limit for Johnson triples is 8/13, with exact value 8q at n = 13q and both stated finite bounds for n ≥ 6. The separately documented four-subset companion is not formalized.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-32-3.md)
 
 ---
