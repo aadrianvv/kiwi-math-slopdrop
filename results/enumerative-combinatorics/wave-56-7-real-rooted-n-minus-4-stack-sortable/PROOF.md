@@ -1,7 +1,7 @@
 > **ID:** `Wave 56.7` · **Category:** Result on Externally Posed Problem
 > **Field:** Permutations, words and enumeration · **Source Year:** 2025
 > **Target / Source:** [arXiv:2503.22067](https://arxiv.org/abs/2503.22067)
-> **Verification Status:** 🟢 Lean checks the full diagonal relative to Zhang–Kitaev Theorem 2 and the replayed finite sign certificate. [Lean theorem](../../../formalization/KiwiLean/Wave56_7.lean) · [Scope and exact replay](checks/LEAN-REPLAY.md)
+> **Verification Status:** 🟢 Lean checks the full diagonal relative to the published enumeration in Zhang–Kitaev Theorem 2. The explicit polynomial, including all 4,092 finite sign tests, is kernel-verified. [Lean theorem](../../../formalization/KiwiLean/Wave56_7.lean) · [Scope and exact replay](checks/LEAN-REPLAY.md)
 > **Scope & Prior-Work Credit:** Real-rootedness at n-4 (Kitaev–Zhang v3 §5 leaves n-4 open; known n-2 is distinct).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed; see the explicit Lean and replay scope above.
 
