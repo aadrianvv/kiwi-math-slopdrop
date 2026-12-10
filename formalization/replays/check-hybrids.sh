@@ -20,5 +20,7 @@ g++ -std=c++17 -O3 formalization/replay/wave12_2.cpp -o "$work/fixed"
 "$work/fixed"
 python3 formalization/replay/wave50_3.py results/algebra-and-coding/wave-50-3-xu-yan-t-eight-squares/checks/rank-eight-certificate.json
 
+python3 results/enumerative-combinatorics/wave-44-3-gaussian-quotient-counterexamples/checks/verify_strict_certificate.py
+
 # This companion is not a second primary-result count.
 python3 results/algebra-and-coding/wave-38-1-medial-magma-matching-counterexample/checks/medial_magma_matching.py 3

@@ -4,6 +4,8 @@ Signed-off proof. The only analytic route presented below is the one checked in 
 
 > **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/p3a.md)
 
+> **Lean 4 (🟡):** [The Rué–Spiegel counterexample](../../formalization/KiwiLean/P3aRSCounterexample.lean) checks that the positive set has exactly four ordered representations with weights `(1,2,32)` for every integer from 101 onward. The all-arity classification and the general constant/onset results are not formalized.
+
 ## Setup and notation (added in the verification campaign)
 
 *Source question.* [Sárközy–Sós, "On additive representation functions" (1997), §7, Problem 7.1, p. 145](https://users.renyi.hu/~sos/1997_On_additive_representation_functions.pdf#page=17): for which $`(c_1,\ldots,c_k)`$, $`c_i\in\mathbb Z`$, can the function counting the solutions of $`c_1a_1+\cdots+c_ka_k=n`$ with $`a_1,\ldots,a_k\in A`$ be constant for $`n>N_0`$? This file answers the question for **positive** coefficient lists, as it is posed in [Rué–Spiegel (2020), §1](https://arxiv.org/abs/1802.07597).

@@ -1,9 +1,9 @@
 > **ID:** `Wave 50.8` · **Category:** Result on Externally Posed Problem
 > **Field:** Permutations, words and enumeration · **Source Year:** 2017
 > **Target / Source:** [arXiv:1710.05103](https://arxiv.org/abs/1710.05103)
-> **Verification Status:** ⚙️ Pure proof; sanity check bundled ([`checks/sanity_cycle_descent.py`](checks/sanity_cycle_descent.py)) · Lean 4 not started
+> **Verification Status:** 🟡 Lean 4 verifies the exact sharp lower-bound family for descent set `{1}`; the uniform upper bound and convergence are not formalized. [Lean scope](../../../formalization/SCOPES.md).
 > **Scope & Prior-Work Credit:** Elizalde–Troyka (arXiv 2017; JCTA 2019) cover almost all descent sets; retained scope is the sharp uniform cycle-fraction error. Clarified that the exterior-square standard character is +1 for every cycle length d > 2 here.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and only partially Lean-verified.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-50-8.md)
 
 ---

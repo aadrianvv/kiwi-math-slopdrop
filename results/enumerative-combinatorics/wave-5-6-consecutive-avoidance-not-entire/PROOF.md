@@ -1,7 +1,7 @@
 > **ID:** `Wave 5.6` · **Category:** Result on Externally Posed Problem
 > **Field:** Permutations, words and enumeration · **Source Year:** 2012
 > **Target / Source:** [Elizalde–Noy, arXiv:1210.6061, Q7.2](https://arxiv.org/abs/1210.6061)
-> **Verification Status:** 🟡 Partial Lean 4 coverage of this entry. The actual reciprocal series for 254163 diverges at 9, answering Question 7.2; the infinite counterexample family and pole are not formalized. [Lean scope and replay](../../../formalization/SCOPES.md).
+> **Verification Status:** 🟡 Lean 4 checks the negative answer to Question 7.2, including every even length from six and the family outside the two sparse classes. It checks the analytic reciprocal germ and its finite radius. The pole-location and meromorphic-continuation statements remain outside Lean. [Lean scope and replay](../../../formalization/SCOPES.md).
 > **Scope & Prior-Work Credit:** Negative answer in the pure u=0 setting of Elizalde–Noy Q7.2 (distinct from Ehrenborg’s meromorphic continuation).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-5-6.md)
