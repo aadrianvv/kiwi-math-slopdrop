@@ -6,7 +6,7 @@ logs="$(mktemp -d)"
 trap 'rm -rf "$logs"' EXIT
 lake build
 lake build KiwiLean.Wave33_1 KiwiLean.Wave2_5Local KiwiLean.Wave36_5Sharp KiwiLean.Wave5_6FullFamily
-lake build KiwiLean.Wave20_8
+lake build KiwiLean.Wave20_8 KiwiLean.Wave10_3Finish
 files=(KiwiLean/*.lean)
 for file in "${files[@]}"; do
     printf '\nChecking %s\n' "$file"

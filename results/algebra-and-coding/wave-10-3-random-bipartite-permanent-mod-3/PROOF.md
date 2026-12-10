@@ -1,10 +1,10 @@
 > **ID:** `Wave 10.3` · **Category:** Result on Externally Posed Problem
 > **Field:** Algebra and coding · **Source Year:** 2017
 > **Target / Source:** [Thomassé, Barbados 2017 problem list, #4](https://web.math.princeton.edu/~pds/barbados17/openproblems2017.html)
-> **Verification Status:** ⚙️ Computational checks bundled ([`checks/replay_random_permanent_lemmas.py`](checks/replay_random_permanent_lemmas.py), [`checks/sanity_permanent_distribution.py`](checks/sanity_permanent_distribution.py); replay instructions in [`checks/REPLAY.md`](checks/REPLAY.md)) · Lean 4 not started
+> **Verification Status:** ✅ Full ranked theorem in Lean 4: [`permanent_mass_uniform`](../../../formalization/KiwiLean/Wave10_3Finish.lean). Build from `formalization/` with `lake build KiwiLean.Wave10_3Finish`. The [existing sanity replays](checks/REPLAY.md) are not used in the Lean proof.
 > **Supporting Proofs:** [`supporting/RANDOM-PERMANENT-AUDIT-AND-RATE.md`](supporting/RANDOM-PERMANENT-AUDIT-AND-RATE.md)
 > **Scope & Prior-Work Credit:** Credit arXiv:2608.06391 (Sun–Yang–Zeng, Jul/Aug 2026) for field-uniform equidistribution over odd prime powers via the same square-zero algebra, and arXiv:2603.15856 (Hunter–Kwan–Sauermann, Mar 2026, Thm 1.4) for the bounds 1/p ± C/p³ for i.i.d. non-constant entries over F_p. Retained novelty: the exact limit 1/p for independent atom-capped (possibly inhomogeneous) entries over F_p, p odd prime, which answers Barbados 2017 problem 4.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed; the ranked theorem is kernel-checked.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-10-3.md)
 
 ---
