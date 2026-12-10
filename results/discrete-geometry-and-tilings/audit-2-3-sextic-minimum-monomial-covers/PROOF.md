@@ -1,9 +1,9 @@
 > **ID:** `Audit 2.3` · **Category:** Result on Externally Posed Problem
 > **Field:** Discrete geometry and tilings · **Source Year:** 2010
 > **Target / Source:** [Merino et al. (2010), Conj. 5.6 degree-6 clause (arXiv:1008.2031)](https://arxiv.org/abs/1008.2031)
-> **Verification Status:** ⚙️ Computational checks bundled ([`checks/covers-sextic-screen.py`](checks/covers-sextic-screen.py), [`checks/sextic_charge_identities.py`](checks/sextic_charge_identities.py); sanity only) · Lean 4 not started
+> **Verification Status:** ✅ Lean kernel-checked for every positive number of variables in degree six. [Headline theorem](../../../formalization/KiwiLean/Audit2_3.lean) · [Replay](checks/REPLAY.md)
 > **Scope & Prior-Work Credit:** Merino et al. (2010) prove f=f̄ for ≤3 variables (all degrees) and 4 variables in degree ≤6, so degree 6 with n≤4 was known (also Geramita–Gregory–Roberts 1986 for n=3, Merino–Antonio 2022 for n=4); the colour-class construction and its necklace count are Merino–Antonio Props. 2.1, 3.7–3.8. Retained scope: optimality of the colour-1 class in degree 6 for every n (new for n≥5); other degrees remain open.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened and kernel-checked in Lean 4. Peer review remains open.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/audit-2-3.md)
 
 ---
