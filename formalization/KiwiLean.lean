@@ -4,6 +4,7 @@ public import KiwiLean.Wave54_6
 public import KiwiLean.Wave51_7
 public import KiwiLean.Wave39_8
 public import KiwiLean.Wave60_4
+public import KiwiLean.Wave60_4Orbits
 public import KiwiLean.Wave60_1
 public import KiwiLean.Wave41_4Certificate
 public import KiwiLean.Wave55_6

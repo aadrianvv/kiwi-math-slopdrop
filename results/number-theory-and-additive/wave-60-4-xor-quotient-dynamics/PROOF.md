@@ -1,7 +1,7 @@
 > **ID:** `Wave 60.4` · **Category:** Result on Externally Posed Problem
 > **Field:** Number theory and additive combinatorics · **Source Year:** 2012
 > **Target / Source:** [OEIS A182418](https://oeis.org/A182418)
-> **Verification Status:** 🟡 Partial Lean 4 coverage of this entry. Divisor-six divergence, parity dichotomy and odd formula are checked; the all-start even-seed classification is not formalized. [Lean scope and replay](../../../formalization/SCOPES.md).
+> **Verification Status:** ✅ Lean 4 verifies the exact parity criterion, odd zero-orbit formula, all-start even-divisor classification, dyadic paths, and fixed-point parametrization and count. [Lean scope and replay](../../../formalization/SCOPES.md).
 > **Scope & Prior-Work Credit:** OEIS A182418 records problem and data; retained scope is the exact orbit classification.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 
