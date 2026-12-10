@@ -40,3 +40,19 @@ ALL INDEPENDENT CHECKS PASSED
 
 Optional: `python3 search_lambda_signs.py 3 8` finds no contradiction for the cross-polytope
 Λ³₄ and finds sign contradictions for Λ³₅, Λ³₆, Λ³₇ directly.
+
+## Lean and exact retention replay
+
+From `formalization/`, with the pinned toolchain and the Python dependencies above, run
+
+```bash
+bash replays/check-wave14-4.sh
+```
+
+For every (d) ≥ 3 and (n) ≥ (d+1), `lambda_polytopal_iff` states that the Λ sphere admits a convex boundary realization exactly when (n=d+1). The realization uses a full-dimensional convex hull, injectively labelled extreme points and the specified maximal proper exposed faces. The positive case uses the explicit signed coordinate vectors.
+
+Lean proves the three-term identities for actual real determinants and derives strict bracket signs from the supporting hyperplanes of affinely independent facets. It checks both finite sign obstructions. In dimension three it covers both relative sign choices for the disconnected retained facets. The generator reproduces these Lean proof files from the bundled traces and constructs the additional dimension-three branch.
+
+The only external premises are `retainedTest retained3 3 5 = true` and `retainedTest retained4 4 6 = true`. The replay executes these exact Boolean expressions against the implemented Δ and ball recursions. It checks that all 16 listed facets occur at both indices 5 and 6 in dimension three and all 44 occur at both indices 6 and 7 in dimension four. The two original certificate replays run separately. Their random-polytope and sample-link checks are sanity checks.
+
+Lean proves retention for every later index. For descent it proves a fixed-face identity directly from the recurrence. The link of `{-3,4}` in Λ of dimension (d+2) at index (n+2) is Λ of dimension (d) at index (n), with nonzero absolute labels shifted up by two. Quotienting by the span of the face columns transports a supporting configuration to its link. This argument covers all admissible parameters and uses no external orientation, face-figure or last-link premise.
