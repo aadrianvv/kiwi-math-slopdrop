@@ -1,7 +1,7 @@
 > **ID:** `Wave 20.8` · **Category:** Result on Externally Posed Problem
 > **Field:** Discrete geometry and tilings · **Source Year:** 2026
 > **Target / Source:** [Kuo-Han Ku, arXiv:2606.12880, §5.1 ff.](https://arxiv.org/abs/2606.12880)
-> **Verification Status:** 🟡 Partial Lean 4 coverage of this entry. Ku 5.1 (including the quantitative grid bound), 5.3, 5.4 and the explicit ternary counterexample to 5.6 are checked. The high-dimensional companion is not formalized. [Lean scope and replay](../../../formalization/SCOPES.md).
+> **Verification Status:** 🟡 Partial Lean 4 coverage of this entry. Ku 5.1 (including the quantitative grid bound), 5.3, 5.4 and the explicit ternary counterexample to 5.6 are checked. The extra torus optima and the sharp ternary exponential rate are also checked. The general fixed-alphabet limit via density Hales–Jewett is not formalized. [Lean scope and replay](../../../formalization/SCOPES.md).
 > **Scope & Prior-Work Credit:** C5.1 and C5.3 are one transferred question (counted once); qualitative C5.6 high-dimensional limit follows from density Hales–Jewett (2012). Retained scope: modular one-excess/two-hit, exact k=6 torus, and quantitative ternary bounds.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-20-8.md)

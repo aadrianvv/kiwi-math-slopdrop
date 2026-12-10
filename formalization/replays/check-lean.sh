@@ -6,7 +6,7 @@ logs="$(mktemp -d)"
 trap 'rm -rf "$logs"' EXIT
 lake build
 lake build KiwiLean.Wave33_1
-lake build KiwiLean.Wave20_8
+lake build KiwiLean.Wave20_8 KiwiLean.Wave20_8Cube
 lake build KiwiLean.Wave59_7TreeMetric KiwiLean.Wave59_7Sweep
 files=(KiwiLean/*.lean)
 for file in "${files[@]}"; do
