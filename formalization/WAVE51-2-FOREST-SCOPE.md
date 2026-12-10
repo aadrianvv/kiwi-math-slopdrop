@@ -34,8 +34,27 @@ mixture probability of exactly one nonsingleton tends to one. The
 conditional failure probability is bounded by the conditional expected
 number of nonsingletons minus one.
 
-The remaining external probabilistic input is leaf-fraction concentration
-for the zero-radius weighted forest model. The prose proof of that input
-in the wave or Janson's published allocation theorem can supply it;
-neither is formalized here.
-It does not change ranks, badges, or existing proof text.
+## Zero-radius theorem
+
+The probabilistic input is now also proved in Lean. Nonsummability at
+every positive argument forces arbitrarily large degree weights.
+Batch replacement bounds positive-degree frequencies, the composition
+count bounds the word space by `4^n`, and the degree tail estimate gives
+leaf-fraction concentration. The finite histogram averaging identity
+connects this with the actual weighted model. Positive leaf weight is
+normalized by a proved probability-preserving scaling.
+
+The final theorem `zeroRadius_plane_forest_vertices` is stated for
+recursive ordered rooted trees and their vertex counts, with weight
+equal to the product of the vertex outdegree weights. The preorder
+bijection and weight preservation are checked. For any fixed positive
+number of components, along every sequence of admissible sizes tending
+to infinity, exactly one component is nonsingleton and its size is
+`n-m+1` with probability tending to one. The premises are nonnegative
+degree weights, positive leaf weight, zero radius (nonsummable weight
+series at every positive argument), and positive partition functions.
+
+The cycle lemma and zero-radius leaf concentration are not claimed
+as new mathematical results. The exact conditional singleton law and
+its stronger forest consequence are the contributions verified here.
+No external theorem premises, computation, rank or badge edits.

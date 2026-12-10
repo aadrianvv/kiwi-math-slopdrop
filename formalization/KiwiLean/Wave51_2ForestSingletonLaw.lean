@@ -1,4 +1,4 @@
-import KiwiLean.Wave51_2ForestSupport.WeightedTransfer
+import KiwiLean.Wave51_2ForestSupport.PlaneModel
 
 #print axioms KiwiLean.Wave51_2.cycle_lemma
 #print axioms KiwiLean.Wave51_2.forest_blocks_unique
@@ -11,3 +11,6 @@ import KiwiLean.Wave51_2ForestSupport.WeightedTransfer
 #print axioms KiwiLean.Wave51_2.one_nonsingleton_tendsto_given_profiles
 #print axioms KiwiLean.Wave51_2.forest_big_tree_failure_bound
 #print axioms KiwiLean.Wave51_2.weighted_forest_transfer_in_probability
+#print axioms KiwiLean.Wave51_2.forestPreorderEquiv
+#print axioms KiwiLean.Wave51_2.leaf_deficit_concentration
+#print axioms KiwiLean.Wave51_2.zeroRadius_plane_forest_vertices
