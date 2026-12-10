@@ -11,7 +11,7 @@ lake build KiwiLean.Wave20_8 KiwiLean.Wave20_8Cube
 lake build KiwiLean.Wave59_7TreeMetric KiwiLean.Wave59_7Sweep
 lake build KiwiLean.Wave3_7CapPair KiwiLean.Wave3_7Packages
 lake build KiwiLean.Wave3_7
-lake build KiwiLean.Wave32_3SharpLower KiwiLean.Wave32_3Upper
+lake build KiwiLean.Wave32_3
 files=(KiwiLean/*.lean)
 for file in "${files[@]}"; do
     printf '\nChecking %s\n' "$file"
