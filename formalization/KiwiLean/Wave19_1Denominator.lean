@@ -9,7 +9,7 @@ open Finset
 open scoped Classical
 noncomputable section
 variable {H : Type*} [Group H] [Fintype H]
-private def coord (i : H ⊕ H) : PairSpace H →ₗ[ℝ] ℝ where
+def coord (i : H ⊕ H) : PairSpace H →ₗ[ℝ] ℝ where
   toFun p := i.elim p.1 p.2
   map_add' _ _ := by cases i <;> rfl
   map_smul' _ _ := by cases i <;> rfl
@@ -18,14 +18,14 @@ omit [Group H] in
 private theorem mleft (x : PairSpace H) : mass Sum.inl x = ∑ i, x.1 i := by simp [mass,coord]
 omit [Group H] in
 private theorem mright (x : PairSpace H) : mass Sum.inr x = ∑ i, x.2 i := by simp [mass,coord]
-private def slice (k : H → H ⊕ H) (F : Finset (H ⊕ H)) := univ.filter fun i => k i ∈ F
-private def full (A : Finset H) := if A.Nonempty then A else univ
+def slice (k : H → H ⊕ H) (F : Finset (H ⊕ H)) := univ.filter fun i => k i ∈ F
+def full (A : Finset H) := if A.Nonempty then A else univ
 private theorem full_ne (A : Finset H) : (full A).Nonempty := by
   unfold full
   split <;> simp_all
-private def ctr (F : Finset (H ⊕ H)) : PairSpace H :=
+def ctr (F : Finset (H ⊕ H)) : PairSpace H :=
   (faceCenter (full (slice Sum.inl F)), faceCenter (full (slice Sum.inr F)))
-private theorem ctrspec (F : Finset (H ⊕ H)) {N : ℕ} (hn : 0 < N) (hd : Fintype.card H ∣ N) :
+theorem ctrspec (F : Finset (H ⊕ H)) {N : ℕ} (hn : 0 < N) (hd : Fintype.card H ∣ N) :
     ctr F ∈ productSimplex H ∧
     (∀ i, ∃ z : ℤ, (ctr F).1 i = (z : ℝ)/N) ∧ (∀ i, ∃ z : ℤ, (ctr F).2 i = (z : ℝ)/N) := by
   obtain ⟨a,b,_,c⟩ := faceCenter_spec (full_ne (slice Sum.inl F)) hn hd
@@ -36,7 +36,7 @@ private theorem pos_exists (x : H → ℝ) (hn : ∀ i, 0 ≤ x i) (hp : 0 < ∑
   by_contra! h
   simp [fun i => le_antisymm (h i) (hn i)] at hp
 omit [Group H] in
-private theorem product_convex : Convex ℝ (productSimplex H) := by
+theorem product_convex : Convex ℝ (productSimplex H) := by
   intro x hx y hy a b ha hb hab
   obtain ⟨x₁,x₂,x₃,x₄⟩ := hx
   obtain ⟨y₁,y₂,y₃,y₄⟩ := hy
@@ -47,7 +47,7 @@ private theorem product_convex : Convex ℝ (productSimplex H) := by
   · change ∑ i, (a*x.2 i+b*y.2 i) = 1
     simp [sum_add_distrib,← mul_sum,x₄,y₄,hab]
 
-private theorem chain_space : (chainComplex (@coord H) ctr).space = productSimplex H := by
+theorem chain_space : (chainComplex (@coord H) ctr).space = productSimplex H := by
   classical
   ext x
   constructor
@@ -113,7 +113,7 @@ private theorem full_translate (g : H) (A : Finset H) : full (translate g A) = t
     ext i
     simp [full,translate]
 
-private theorem chain_invariant (s : Finset (PairSpace H))
+theorem chain_invariant (s : Finset (PairSpace H))
     (hs : s ∈ (chainComplex coord ctr).faces) (g h : H) :
     s.image (shiftPair g h) ∈ (chainComplex coord ctr).faces := by
   obtain ⟨hc,hn⟩ := (chainComplex_faces coord ctr).mp hs
