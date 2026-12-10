@@ -35,7 +35,15 @@ numerators by lattice triangulation, affine charts preserving all face
 counts, the inverse-width facet volume bound, and the toric flag bound.
 It then transfers the coefficient estimate to simple real roots.
 
-This formalization answers Nill's Conjecture 1.3. It does **not** formalize
-the matching lower bound showing that the inverse-width exponent cannot
-be improved (§4.4 of the written proof). Nill's simplex case and ordinary
-Ehrhart result remain prior work.
+- `KiwiLean.Wave1_1.local_ehrhart_inverse_width_is_sharp`, in
+  [SharpWidth](../../../../formalization/KiwiLean/Nill/Wave1_1SharpWidth.lean),
+  verifies sharpness in every positive dimension. For each integer m ≥ 2
+  the standard simplex dilated by m has exact lattice width m, normalized
+  volume m^d, and a normalized coefficient error of at least 1/((d+1)m).
+  The proof counts the lattice points of every face via weak compositions,
+  evaluates the ordinary numerators at one, and proves directly that all
+  dual face intervals have toric g = 1.
+
+This formalization answers Nill's Conjecture 1.3 and establishes the matching
+inverse-width lower rate in §4.4. Nill's simplex case and ordinary Ehrhart
+result remain prior work.

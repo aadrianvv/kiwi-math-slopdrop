@@ -125,3 +125,16 @@ Wave1_1SimpleRootSign
 Wave1_1RootIntervals
 Wave1_1RootStability
 Wave1_1ActualRootTheorem
+Wave1_1BooleanToric
+Wave1_1SimplexBooleanFaces
+Wave1_1SimplexToric
+Wave1_1NumeratorMass
+Wave1_1FaceNumeratorMass
+Wave1_1SimplexEvalOne
+Wave1_1ScaledSimplex
+Wave1_1SimplexCountRegion
+Wave1_1ScaledFaceCount
+Wave1_1ScaledFaceMass
+Wave1_1ScaledSimplexWidth
+Wave1_1SharpRateNumerics
+Wave1_1SharpWidth
