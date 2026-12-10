@@ -1,5 +1,11 @@
 # Replay — Wave 2.6
 
+## Lean replay
+
+Run `bash formalization/replays/check-wave2-6.sh` from the repository root with the pinned Lean toolchain and mathlib dependencies. Lean checks the exact extreme points and the lattice points in the real convex hulls in dimensions three and four. Removing one extreme point per convex set gives the lower bounds on the finite-family Helly property directly. The tests below reproduce the original computational evidence.
+
+## Python replay
+
 Environment: Python 3.13; the three bundled scripts use the standard library only;
 `independent_lift_replay.py` needs `numpy` and `scipy` (qhull). Run from this entry's
 directory.
