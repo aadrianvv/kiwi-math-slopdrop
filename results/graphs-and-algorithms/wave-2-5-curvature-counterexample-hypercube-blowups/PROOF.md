@@ -1,7 +1,7 @@
 > **ID:** `Wave 2.5` · **Category:** Result on Externally Posed Problem
 > **Field:** Graphs, algorithms and games · **Source Year:** 2018
 > **Target / Source:** [Cushing et al. (2018), normalized Bakry–Émery curvature (arXiv:1807.02384)](https://arxiv.org/abs/1807.02384)
-> **Verification Status:** 🟡 Partial Lean 4 coverage of this entry. One exact 64-vertex curvature–diameter counterexample; the full infinite family is not formalized. [Lean scope and replay](../../../formalization/SCOPES.md).
+> **Verification Status:** ✅ Lean 4 checks the strict curvature–diameter counterexample for the full clique-blowup family, with no external certificate. The displayed exact curvature value at the smallest instance is separate. [Lean scope and replay](../../../formalization/SCOPES.md).
 > **Supporting Proofs:** [`supporting/05-curvature-diameter-two.md`](supporting/05-curvature-diameter-two.md), [`supporting/05b-curvature-amply-regular-diameter-three.md`](supporting/05b-curvature-amply-regular-diameter-three.md)
 > **Scope & Prior-Work Credit:** Source corrected to Cushing et al. arXiv:1807.02384 (fixing earlier mangled ID); normalized Bakry–Émery curvature convention only.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.

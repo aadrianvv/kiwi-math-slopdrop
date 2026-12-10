@@ -51,6 +51,21 @@ companion claims in a proof packet are formalized.
 
 ## Results from the Dot branch
 
+**Full counterexample family for Cushing et al. (Wave 2.5).**
+[`conjecture_1_9_counterexample_family`](KiwiLean/Wave2_5Local.lean) proves that each
+clique blow-up of a binary cube (dimension at least 5 and clique size at least 2)
+is connected, has degree `(k+1)m-1` and diameter `k`, and has minimum normalized
+Bakry–Émery curvature strictly above the conjectured bound. Lean checks the
+normalization, the exact counts of two-step walks, the elimination of
+distance-two values by completing squares, and the uniform positive margin.
+No finite-instance or external oracle is used. The auxiliary exact radical value
+at 64 vertices is not claimed here. Replay this theorem from this directory:
+
+```bash
+lake build KiwiLean.Wave2_5Local
+lake env lean -j1 -DwarningAsError=true KiwiLean/Wave2_5Local.lean
+```
+
 | Result | Scope | Lean entry point |
 |---|---|---|
 | Wave 54.6 | Full: every legal red move is optimal in the convex-hull game. Includes the real-weight generalization, finite minimax recurrence and own-reward conversion. | [`every_exposed_red_is_optimal`](KiwiLean/Wave54_6.lean) |

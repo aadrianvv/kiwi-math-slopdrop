@@ -4,7 +4,7 @@ This register tracks exactly what the current Lean files establish. A complete a
 
 | Entry | Row badge | Lean modules | Checked scope |
 |---|:---:|---|---|
-| [Wave 2.5](../results/graphs-and-algorithms/wave-2-5-curvature-counterexample-hypercube-blowups/PROOF.md) | 🟡 | [`Wave2_5`](KiwiLean/Wave2_5.lean) | One exact 64-vertex curvature–diameter counterexample; the full infinite family is not formalized. |
+| [Wave 2.5](../results/graphs-and-algorithms/wave-2-5-curvature-counterexample-hypercube-blowups/PROOF.md) | ✅ | [`Wave2_5Local`](KiwiLean/Wave2_5Local.lean), [`Wave2_5`](KiwiLean/Wave2_5.lean) | The full family (cube dimension at least 5, clique size at least 2) is kernel-checked: degree, diameter, and the strict minimum normalized curvature inequality. The separate exact radical value at the smallest example and other companion theorems are not claimed formalized. |
 | [Wave 3.1](../results/algebra-and-coding/wave-3-1-minrank-two-projective-line/PROOF.md) | 🟡 | [`Wave3_1`](KiwiLean/Wave3_1.lean) | Rank-one and rank-two characterizations and correctness of the coloring reduction; no formal complexity theorem. |
 | [Wave 4.3](../results/graphs-and-algorithms/wave-4-3-q4-unrestricted-inducibility/PROOF.md) | ✅ | [`Wave4_3Bridge`](KiwiLean/Wave4_3Bridge.lean) | Unrestricted Q₄ inducibility is exactly one half, including leaf semantics and sharp witnesses. |
 | [Wave 5.6](../results/enumerative-combinatorics/wave-5-6-consecutive-avoidance-not-entire/PROOF.md) | 🟡 | [`Wave5_6Identity`](KiwiLean/Wave5_6Identity.lean) | The actual reciprocal series for 254163 diverges at 9, answering Question 7.2; the infinite counterexample family and pole are not formalized. |
