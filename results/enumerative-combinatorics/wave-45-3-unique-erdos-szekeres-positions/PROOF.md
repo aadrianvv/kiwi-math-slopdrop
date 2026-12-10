@@ -1,7 +1,7 @@
 > **ID:** `Wave 45.3` · **Category:** Result on Externally Posed Problem
 > **Field:** Permutations, words and enumeration · **Source Year:** 2012
 > **Target / Source:** [MathOverflow 91959](https://mathoverflow.net/q/91959)
-> **Verification Status:** 🟡 Partial or premise-relative Lean 4 verification · [exact scope and replay](../../../formalization/SCOPES.md)
+> **Verification Status:** ✅ Ranked characterization and exact count verified in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Prior Lean proof in open-math-agents treats the n=2 first-position constraint (and MO thread reports first-position work). Retained scope: arbitrary-n characterization and exact count.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 

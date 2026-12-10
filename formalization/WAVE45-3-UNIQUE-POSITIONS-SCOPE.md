@@ -13,8 +13,18 @@ position sets (not realizing permutations). It uses the interval of feasible
 columns to subtract only consecutive overlaps. `dp_correct` proves the
 prefix recurrence actually counts weakly increasing gap sequences, and
 `fset_eq_dp` proves that those sequences enumerate the required position
-embeddings. The recurrence permits linear-time prefix summation per
-tabulated row; a runtime model or benchmark is not formalized.
+embeddings. The executable `countRolling`
+builds each row with a single prefix scan and an interval mask. It counts
+diagonal bands and adjacent overlaps only. `countRolling_correct` proves that
+this executable returns the exact cardinality for every positive n.
+
+`countArithmetic_quartic` bounds its scalar-arithmetic cost model by 47 n⁴:
+each noninitial prefix scan adds once per previous-row entry, the final row
+is summed once, and the budget covers evaluating the row bounds and the
+outer loop’s count arithmetic. The model counts unit-cost arithmetic on the
+bounds and counts, not bit operations, comparisons, control, or allocation.
+No machine time or peak-space bound is claimed. The rectangular extension
+and the asymptotic density are separate companions outside this Lean proof.
 
 Replay from any working directory:
 `bash formalization/replays/check-wave45-3-unique-positions.sh`.
