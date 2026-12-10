@@ -2,7 +2,11 @@
 
 ## Lean replay
 
-Run `bash formalization/replays/check-wave2-6.sh` from the repository root with the pinned Lean toolchain and mathlib dependencies. Lean checks the exact extreme points and the lattice points in the real convex hulls in dimensions three and four. Removing one extreme point per convex set gives the lower bounds on the finite-family Helly property directly. The tests below reproduce the original computational evidence.
+From the repository root, run `bash formalization/replays/check-wave2-6.sh` with the pinned Lean toolchain and mathlib dependencies. The script builds [the complete theorem](../../../formalization/KiwiLean/Wave2_6Complete.lean), checks each contributing module with warnings as errors, and checks the printed axioms.
+
+Lean proves both extrema for every retained dimension. The lower bound uses the explicit 18-vertex three-dimensional hull and the opposite-orthant lift of the 37-vertex four-dimensional hull. The upper proof starts with a minimal convex subfamily and separates the unwanted lattice points in a finite box. Moving the separating cuts outward gives distinct contact points. The midpoint of any distinct same-parity pair of contacts or common points is a common point. Counting the parity classes gives the upper bound, including the refinement to 18 in dimension three.
+
+This argument proves the upper bound directly from the finite-family definition. The written proof in `../PROOF.md` uses the published recurrence and the known four-point value. The Python programs reproduce the original computational evidence.
 
 ## Python replay
 
