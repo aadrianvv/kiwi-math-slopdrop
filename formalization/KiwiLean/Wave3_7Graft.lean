@@ -1,4 +1,6 @@
+import KiwiLean.Wave3_7LatticePoly
 import Mathlib.Analysis.Convex.Join
+import Mathlib.Analysis.Convex.Combination
 import Mathlib.Data.Set.Card
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
@@ -265,4 +267,168 @@ theorem graft_count (hP : Convex 𝕜 P) (hR : Convex 𝕜 R)
 #print axioms graft_count
 
 end Graft
+section LatticeGraft
+variable {J : Type*} [Fintype J] {h : (J → ℝ) →ₗ[ℝ] ℝ}
+  {P R P₀ : Set (J → ℝ)} {a b : ℝ}
+
+/-- The local convex graft adds the cap's lattice count modulo a single
+rational polynomial. The geometric inputs on the two interface faces and
+the removed corner are integral vertex presentations. The connector is
+itself an integral polytope, and polynomiality of each integral term is
+derived by `IsIntegralPolytope.count`. -/
+theorem graft_polynomial_correction (hP : Convex ℝ P) (hR : Convex ℝ R)
+    (hcap : graftCap h R a ⊆ P) (hhost : graftHost h P b ⊆ R)
+    (hnc : (graftCap h R a).Nonempty) (hnh : (graftHost h P b).Nonempty)
+    (hab : a < b) (hP₀ : IsIntegralPolytope P₀) (hsub : P ⊆ P₀)
+    (hc : IsIntegralPolytope (graftCorner h P b))
+    (hf : IsIntegralPolytope (graftBase h R a))
+    (hs : IsIntegralPolytope (graftSection h P b)) :
+    ∃ B : Polynomial ℚ, ∀ k : ℕ, 0 < k →
+      ((dilatedLattice k (graft h P R a b)).ncard : ℚ) =
+      (dilatedLattice k P).ncard + (dilatedLattice k (graftCap h R a)).ncard + B.eval (k : ℚ) := by
+  obtain ⟨_,hQ⟩ := hP₀.count
+  obtain ⟨Bc,hBc⟩ := hc.count
+  obtain ⟨Bf,hBf⟩ := hf.count
+  have hm : IsIntegralPolytope (graftConnector h P R a b) := hf.hull_union hs
+  obtain ⟨Bm,hBm⟩ := hm.count
+  refine ⟨Bm-Bc-Bf,fun k hk => ?_⟩
+  have hfin : (dilatedLattice k P).Finite :=
+    ((hQ k hk).1).subset (fun _ hz => hsub hz)
+  have he := graft_count hP hR hcap hhost hnc hnh hab (fun z => (k : ℝ)⁻¹ • castPoint z) hfin
+  have eq := congrArg (Nat.cast : ℕ → ℚ) he
+  change (((dilatedLattice k (graft h P R a b)).ncard +
+        (dilatedLattice k (graftCorner h P b)).ncard +
+        (dilatedLattice k (graftBase h R a)).ncard : ℕ) : ℚ) =
+      (((dilatedLattice k P).ncard + (dilatedLattice k (graftCap h R a)).ncard +
+        (dilatedLattice k (graftConnector h P R a b)).ncard : ℕ) : ℚ) at eq
+  push_cast at eq
+  rw [(hBc k hk).2,(hBf k hk).2,(hBm k hk).2] at eq
+  simp only [Polynomial.eval_sub]
+  linarith
+
+#print axioms graft_polynomial_correction
+end LatticeGraft
+
+section IntegralTruncation
+open Finset
+variable {I J : Type*} [Fintype I]
+
+/-- A translated cone given by nonnegative combinations of its lattice rays. -/
+def latticeRayCone (apex : J → ℤ) (ray : I → J → ℤ) : Set (J → ℝ) :=
+  {x | ∃ t : I → ℝ, (∀ i, 0 ≤ t i) ∧ x = castPoint apex + ∑ i, t i • castPoint (ray i)}
+
+private theorem latticeRayCone_convex (apex : J → ℤ) (ray : I → J → ℤ) :
+    Convex ℝ (latticeRayCone apex ray) := by
+  rintro _ ⟨t,ht,rfl⟩ _ ⟨u,hu,rfl⟩ A B hA hB hAB
+  refine ⟨fun i => A*t i+B*u i,fun i => add_nonneg (mul_nonneg hA (ht i)) (mul_nonneg hB (hu i)),?_⟩
+  simp only [add_smul,mul_smul,sum_add_distrib,← smul_sum]
+  rw [← add_smul A B, hAB, one_smul]
+  module
+
+private theorem integral_of_lattice_vertices (v : I → J → ℤ) :
+    IsIntegralPolytope (convexHull ℝ (Set.range fun i => castPoint (v i))) := by
+  classical
+  refine ⟨univ.image v,?_⟩
+  congr 1
+  ext x
+  constructor
+  · rintro ⟨i,rfl⟩
+    exact ⟨v i, by simp,rfl⟩
+  · rintro ⟨z,hz,rfl⟩
+    obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hz
+    exact ⟨i,rfl⟩
+
+/-- If the cutting height is an integral multiple of each ray height,
+both the removed corner and the truncation face have integral vertices.
+The rays need not form a unimodular basis for this conclusion. -/
+theorem integral_cone_truncation (apex : J → ℤ) (ray : I → J → ℤ)
+    (h : (J → ℝ) →ₗ[ℝ] ℝ) (H : ℝ) (hH : 0 < H)
+    (m : I → ℕ) (hm : ∀ i, (m i : ℝ) * h (castPoint (ray i)) = H) :
+    IsIntegralPolytope (graftCorner h (latticeRayCone apex ray) (h (castPoint apex)+H)) ∧
+      IsIntegralPolytope (graftSection h (latticeRayCone apex ray) (h (castPoint apex)+H)) := by
+  classical
+  let V (i : I) := apex + (m i) • ray i
+  let V' : Option I → J → ℤ := fun i => i.elim apex V
+  have hmp (i : I) : (m i : ℝ) ≠ 0 := by
+    intro hz
+    exact hH.ne' (by simpa [hz] using (hm i).symm)
+  have he (i : I) : castPoint (V i) = castPoint apex + (m i : ℝ) • castPoint (ray i) := by
+    funext j
+    simp [V,castPoint,nsmul_eq_mul]
+  have hmem (i : I) : castPoint (V i) ∈ latticeRayCone apex ray := by
+    refine ⟨fun j => if j = i then m i else 0,fun j => ?_,?_⟩
+    · split_ifs <;> positivity
+    · simp [he,ite_smul]
+  have hlevel (i : I) : h (castPoint (V i)) = h (castPoint apex)+H := by
+    rw [he,map_add,map_smul,smul_eq_mul,hm]
+  have ha : castPoint apex ∈ latticeRayCone apex ray := ⟨fun _ => 0,fun _ => le_rfl,by simp⟩
+  have combo {x : J → ℝ} (t : I → ℝ)
+      (hx : x = castPoint apex + ∑ i, t i • castPoint (ray i)) :
+      let u (i : I) := t i / (m i : ℝ)
+      (∑ i, u i)*H = h x - h (castPoint apex) ∧
+      (∑ i, u i • castPoint (V i)) =
+        (∑ i, u i) • castPoint apex + (x - castPoint apex) := by
+    intro u
+    have hu (i : I) : u i * (m i : ℝ) = t i := div_mul_cancel₀ _ (hmp i)
+    constructor
+    · rw [hx,map_add,add_sub_cancel_left,map_sum,Finset.sum_mul]
+      apply sum_congr rfl
+      intro i _
+      rw [← hm i,← mul_assoc,hu,map_smul,smul_eq_mul]
+    · rw [hx,add_sub_cancel_left]
+      simp only [he,smul_add,smul_smul,sum_add_distrib,sum_smul,hu]
+  have positive (t : I → ℝ) (ht : ∀ i, 0 ≤ t i) (i : I) : 0 ≤ t i / (m i : ℝ) :=
+    div_nonneg (ht i) (Nat.cast_nonneg _)
+  let Htop := h (castPoint apex)+H
+  have eqCorner : graftCorner h (latticeRayCone apex ray) Htop =
+      convexHull ℝ (Set.range fun i => castPoint (V' i)) := by
+    apply Subset.antisymm
+    · rintro x ⟨⟨t,ht,hx⟩,hle⟩
+      let u (i : I) := t i / (m i : ℝ)
+      obtain ⟨hs,hw⟩ := combo t hx
+      have hsum : ∑ i, u i ≤ 1 := by
+        apply le_of_mul_le_mul_right _ hH
+        linarith only [hs,(show h x ≤ h (castPoint apex)+H from hle)]
+      let w : Option I → ℝ := fun i => i.elim (1-∑ j, u j) u
+      apply mem_convexHull_of_exists_fintype w (fun i => castPoint (V' i))
+      · intro i
+        cases i with
+        | none => exact sub_nonneg.mpr hsum
+        | some i => exact positive t ht i
+      · simp [Fintype.sum_option,w]
+      · intro i
+        exact mem_range_self i
+      · simp only [Fintype.sum_option,w,V',Option.elim_none,Option.elim_some]
+        rw [hw]
+        module
+    · refine convexHull_min ?_ ((latticeRayCone_convex apex ray).inter (convex_halfSpace_le h.isLinear Htop))
+      rintro x ⟨i,rfl⟩
+      cases i with
+      | none => exact ⟨ha,le_add_of_nonneg_right hH.le⟩
+      | some i => exact ⟨hmem i,(hlevel i).le⟩
+  have eqSection : graftSection h (latticeRayCone apex ray) Htop =
+      convexHull ℝ (Set.range fun i => castPoint (V i)) := by
+    apply Subset.antisymm
+    · rintro x ⟨⟨t,ht,hx⟩,hle⟩
+      let u (i : I) := t i / (m i : ℝ)
+      obtain ⟨hs,hw⟩ := combo t hx
+      have hsum : ∑ i, u i = 1 := by
+        apply mul_right_cancel₀ hH.ne'
+        linarith only [hs,(show h x = h (castPoint apex)+H from hle)]
+      apply mem_convexHull_of_exists_fintype u (fun i => castPoint (V i)) (positive t ht) hsum
+        (fun i => mem_range_self i)
+      rw [hw,hsum,one_smul,add_sub_cancel]
+    · have hPlane : Convex ℝ {x | h x = Htop} := by
+        convert (convex_halfSpace_le h.isLinear Htop).inter (convex_halfSpace_ge h.isLinear Htop) using 1
+        ext x
+        exact eq_iff_le_not_lt.trans (by simp [not_lt])
+      refine convexHull_min ?_ ((latticeRayCone_convex apex ray).inter hPlane)
+      rintro x ⟨i,rfl⟩
+      exact ⟨hmem i,hlevel i⟩
+  rw [eqCorner,eqSection]
+  exact ⟨integral_of_lattice_vertices V',integral_of_lattice_vertices V⟩
+
+#print axioms integral_cone_truncation
+end IntegralTruncation
+
 end KiwiLean.Wave3_7
