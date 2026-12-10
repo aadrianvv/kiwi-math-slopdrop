@@ -12,7 +12,7 @@ open Finset
 
 /-- The asymptotic matching requirement for reduced graphs with a local
 missing-neighbour bound. -/
-def LocalMatchingAsymptotic : Prop :=
+@[expose] def LocalMatchingAsymptotic : Prop :=
   ∀ h : ℕ, 0 < h → ∃ D L : ℕ, 0 < D ∧
     ∀ (I : Type) [Fintype I] [DecidableEq I] (G : ColourGraph I) (b : ℕ),
       G.HasMissingBound b → L ≤ Fintype.card I → D*b ≤ Fintype.card I →
