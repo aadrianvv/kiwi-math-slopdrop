@@ -108,18 +108,20 @@ private theorem distribute (M : List ℕ) (d : ℕ) (g : ℕ → ℚ) (h : ℕ �
 
 /-- A list of actual positive dilations realizes simultaneous uniform residue
 averaging in the lattice count of the weighted wedge, through every degree. -/
-theorem balanced_wedge_count (n a U i : ℕ) (ha : 0<a) (hU : 0<U) (c b : Fin i → ℕ) :
+theorem balanced_wedge_given_cap (n a U i : ℕ) (ha : 0<a) (hU : 0<U) (c b : Fin i → ℕ)
+    (Q : ℚ[X]) (r : ℕ → ℚ) (hr : ∀ k, r (k+p)=r k)
+    (hq : ∀ k, (Nat.card (Cap n a p U k) : ℚ) = Q.eval (k:ℚ)+r k) :
     ∃ (M : List ℕ) (A : ℕ → ℚ) (S : ℚ[X]) (E : ℕ → ℚ[X]),
       (∀ m ∈ M, 0<m) ∧ (∀ j, 0<A j) ∧
       (∀ k, E (k+p)=E k) ∧ (∀ k j, i<j → (E k).coeff j=0) ∧
+      (∀ k, (E k).coeff i = (∏ j, (c j : ℚ))*r k) ∧
       (∀ k, (Nat.card (Wedge n a p U k c b) : ℚ) = S.eval (k:ℚ)+(E k).eval (k:ℚ)) ∧
       ∀ k, (M.map fun m => (Nat.card (Wedge n a p U (m*k) c b) : ℚ)).sum =
         (M.map fun (m : ℕ) => S.eval ((m:ℚ)*k)).sum +
           ∑ j ∈ range (i+1), (k:ℚ)^j*A j*∑ r : ZMod p, (E ((r*k).val)).coeff j := by
-  obtain ⟨_,_,_,_,h⟩ := wedge_periodic_coefficient n a p U ha (NeZero.pos p) hU
-  obtain ⟨S,E,hep,hez,_,hew⟩ := h i c b
+  obtain ⟨S,E,hep,hez,hec,hew⟩ := wedge_given_cap n a p U ha (NeZero.pos p) hU Q r hr hq i c b
   obtain ⟨M,A,hM,hA,hbal⟩ := balanced_dilations p i
-  refine ⟨M,A,S,E,hM,hA,hep,hez,hew,?_⟩
+  refine ⟨M,A,S,E,hM,hA,hep,hez,hec,hew,?_⟩
   have emod (l t : ℕ) : E (l+p*t)=E l := by
     induction t with
     | zero => simp
@@ -149,6 +151,19 @@ theorem balanced_wedge_count (n a U i : ℕ) (ha : 0<a) (hU : 0<U) (c b : Fin i 
   | nil => simp
   | cons m M ih => simp only [List.map_cons,List.sum_cons,mul_add,ih]
 
+theorem balanced_wedge_count (n a U i : ℕ) (ha : 0<a) (hU : 0<U) (c b : Fin i → ℕ) :
+    ∃ (M : List ℕ) (A : ℕ → ℚ) (S : ℚ[X]) (E : ℕ → ℚ[X]),
+      (∀ m ∈ M, 0<m) ∧ (∀ j, 0<A j) ∧
+      (∀ k, E (k+p)=E k) ∧ (∀ k j, i<j → (E k).coeff j=0) ∧
+      (∀ k, (Nat.card (Wedge n a p U k c b) : ℚ) = S.eval (k:ℚ)+(E k).eval (k:ℚ)) ∧
+      ∀ k, (M.map fun m => (Nat.card (Wedge n a p U (m*k) c b) : ℚ)).sum =
+        (M.map fun (m : ℕ) => S.eval ((m:ℚ)*k)).sum +
+          ∑ j ∈ range (i+1), (k:ℚ)^j*A j*∑ r : ZMod p, (E ((r*k).val)).coeff j := by
+  obtain ⟨Q,r,hr,hq,_⟩ := wedge_periodic_coefficient n a p U ha (NeZero.pos p) hU
+  obtain ⟨M,A,S,E,hM,hA,hep,hez,_,hew,h⟩ := balanced_wedge_given_cap p n a U i ha hU c b Q r hr hq
+  exact ⟨M,A,S,E,hM,hA,hep,hez,hew,h⟩
+
+#print axioms balanced_wedge_given_cap
 #print axioms balanced_wedge_count
 
 #print axioms balanced_dilations

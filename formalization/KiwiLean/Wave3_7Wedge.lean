@@ -272,6 +272,24 @@ theorem wedge_count (ha : 0<a) (hp : 0<p) (hU : 0<U) {i : ℕ} (c b : Fin i → 
   simp [z,Nat.cast_sub le]
   ring
 
+/-- Lift a specified cap decomposition, retaining its exact periodic representative. -/
+theorem wedge_given_cap (n a p U : ℕ) (ha : 0<a) (hp : 0<p) (hU : 0<U)
+    (Q : ℚ[X]) (r : ℕ → ℚ) (hr : ∀ k, r (k+p)=r k)
+    (hq : ∀ k, (Nat.card (Cap n a p U k) : ℚ) = Q.eval (k:ℚ)+r k)
+    (i : ℕ) (c b : Fin i → ℕ) :
+    ∃ S : ℚ[X], ∃ E : ℕ → ℚ[X],
+      (∀ k, E (k+p)=E k) ∧ (∀ k j, i<j → (E k).coeff j=0) ∧
+      (∀ k, (E k).coeff i = (∏ j, (c j : ℚ))*r k) ∧
+      ∀ k, (Nat.card (Wedge n a p U k c b) : ℚ) = S.eval (k:ℚ)+(E k).eval (k:ℚ) := by
+  have base (k) : moment n a p U ha hp hU 1 k = Q.eval (k:ℚ)+r k := by
+    let := capFinite n a p U k ha hp hU
+    let := Fintype.ofFinite (Cap n a p U k)
+    simpa [moment,Nat.card_eq_fintype_card] using hq k
+  obtain ⟨S,E,hep,hez,hec,hew⟩ := weighted_split ha hp hU (factors c b) 1 Q r hr base
+  refine ⟨S,E,hep,by simpa [factors] using hez,by simpa [factors,List.map_ofFn,List.prod_ofFn] using hec,?_⟩
+  intro k
+  exact (wedge_count ha hp hU c b k).trans (hew k)
+
 /-- For every collection of wedge fibers the nonpolynomial correction has
 no terms above degree i. Its degree-i coefficient is exactly the base
 cap's periodic correction multiplied by the product of the apex widths. -/
