@@ -1,7 +1,7 @@
 module
 
 public import KiwiLean.AuditC3Packing
-public import KiwiLean.AuditC3Medium
+public import KiwiLean.AuditC3SharperTail
 public import KiwiLean.AuditC3Core
 public import KiwiLean.AuditC3Low
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
@@ -23,7 +23,7 @@ open Finset Polynomial
 def mediumScale : ℕ := 2^384
 
 /-- Number of retained logarithm terms in each replay. -/
-def mediumTerms : ℕ := 256
+def mediumTerms : ℕ := 4
 
 /-- The sum of the nonnegative reference polynomial coefficients. -/
 noncomputable def replayPolyTotal (P : ℕ[X]) : ℕ :=
@@ -33,21 +33,20 @@ noncomputable def replayPolyTotal (P : ℕ[X]) : ℕ :=
 noncomputable def replayMomentLower (P : ℕ[X]) (D n : ℕ) : ℕ :=
   ∑ i ∈ range (P.natDegree+1), P.coeff i * (mediumScale/betaDenominator D (n+i))
 
-/-- Lower sum of the first 256 rounded logarithm terms. -/
+/-- Lower sum of the first four rounded logarithm terms. -/
 noncomputable def replayLogLower (P : ℕ[X]) (D e : ℕ) : ℕ :=
   ∑ k ∈ range mediumTerms, replayMomentLower P D (e*(k+1))/(k+1)
 
-/-- Scaled numerator of the integral-test tail. -/
-noncomputable def replayTailNumerator (P : ℕ[X]) (D : ℕ) : ℕ :=
-  mediumScale*replayPolyTotal P*D.factorial
+/-- The factor 1-x is canceled by the geometric-tail bound. -/
+noncomputable def replayTailNumerator (P : ℕ[X]) (D e : ℕ) : ℕ :=
+  replayMomentLower P (D-1) (e*mediumTerms) + replayPolyTotal P
 
-def replayTailDenominator (D e : ℕ) : ℕ :=
-  (D+1)*(e*mediumTerms)^(D+1)
+def replayTailDenominator : ℕ := mediumTerms + 1
 
 /-- Upper sum, allowing for rounding of the retained terms and the entire tail. -/
 noncomputable def replayLogUpper (P : ℕ[X]) (D e : ℕ) : ℕ :=
   replayLogLower P D e + mediumTerms*(replayPolyTotal P+1) +
-    (replayTailNumerator P D + replayTailDenominator D e - 1)/replayTailDenominator D e
+    (replayTailNumerator P D e + replayTailDenominator - 1)/replayTailDenominator
 
 /-- Worst rounded log charge over the permitted neighbor alphabet. -/
 noncomputable def replayCompetition (P : ℕ[X]) (D : ℕ) (cost : ℕ → ℚ) : ℤ :=
@@ -94,17 +93,29 @@ theorem replayMomentLower_bounds (P : ℕ[X]) (D n : ℕ) {w : ℝ → ℝ}
   exact ⟨by exact_mod_cast hL, by exact_mod_cast hU⟩
 
 /-- The checker likewise encloses the true logarithmic moment at every allowed degree. -/
-theorem replayLog_bounds (P : ℕ[X]) (D e : ℕ) (he : 0 < e) {w : ℝ → ℝ}
+theorem replayLog_bounds (P : ℕ[X]) (D e : ℕ) (he : 0 < e) (hD : 0 < D) {w : ℝ → ℝ}
     (hw : DampedWeight D (replayPolyTotal P:ℝ) w)
+    (hform : ∀ x ∈ Set.Ioo (0:ℝ) 1,
+      w x = (1-x)^D * ∑ i ∈ range (P.natDegree+1), (P.coeff i:ℝ)*x^i)
     (hW : ∀ n, powerMoment w n =
       ∑ i ∈ range (P.natDegree+1), (P.coeff i:ℝ)*(mediumBeta D (n+i):ℝ)) :
     (replayLogLower P D e:ℝ) ≤ (mediumScale:ℝ)*logMoment w e ∧
       (mediumScale:ℝ)*logMoment w e ≤ (replayLogUpper P D e:ℝ) := by
   let mom (k : ℕ) := (mediumScale:ℝ)*powerMoment w (e*(k+1))
   let lo (k : ℕ) := replayMomentLower P D (e*(k+1))
-  have hN : 0 < mediumTerms := by decide
-  have hd : 0 < replayTailDenominator D e :=
-    Nat.mul_pos (Nat.succ_pos _) (pow_pos (Nat.mul_pos he hN) _)
+  have hd : 0 < replayTailDenominator := by decide
+  let W (x : ℝ) := (1-x)^(D-1) * ∑ i ∈ range (P.natDegree+1), (P.coeff i:ℝ)*x^i
+  have hw' : DampedWeight (D-1) (∑ i ∈ range (P.natDegree+1), (P.coeff i:ℝ)) W :=
+    dampedWeight_poly _ _ _
+  have hf (x : ℝ) (hx : x ∈ Set.Ioo (0:ℝ) 1) : w x = (1-x)*W x := by
+    rw [hform x hx]
+    dsimp [W]
+    nth_rw 1 [show D = D-1+1 by omega]
+    rw [pow_succ]
+    ring
+  have htail := hw.logMoment_sharpTail (N:=mediumTerms) hw' he hf
+  have hmom := (replayMomentLower_bounds P (D-1) (e*mediumTerms)
+    (powerMoment_poly _ _ _ _)).2
   have hscaled :
       (∑ k ∈ range mediumTerms, mom k/(k+1:ℕ)) =
         (mediumScale:ℝ)*∑ k ∈ range mediumTerms, logMomentTerm w e k := by
@@ -112,19 +123,31 @@ theorem replayLog_bounds (P : ℕ[X]) (D e : ℕ) (he : 0 < e) {w : ℝ → ℝ}
     apply sum_congr rfl
     intro k _
     simp only [mom,logMomentTerm,Nat.cast_add,Nat.cast_one,mul_div_assoc]
-  obtain ⟨hL,hU⟩ := hw.logMoment_truncation he hN
+  have hs := hw.hasSum_logMoment he
+  have hsum := hs.summable.sum_add_tsum_nat_add mediumTerms
+  rw [hs.tsum_eq] at hsum
+  have hL : (∑ k ∈ range mediumTerms, logMomentTerm w e k) ≤ logMoment w e := by
+    rw [← hsum]
+    exact le_add_of_nonneg_right (tsum_nonneg fun _ => hw.logMomentTerm_nonneg)
   have hL' : (∑ k ∈ range mediumTerms, mom k/(k+1:ℕ)) ≤ (mediumScale:ℝ)*logMoment w e := by
     rw [hscaled]
     exact mul_le_mul_of_nonneg_left hL (Nat.cast_nonneg _)
   have hU' : (mediumScale:ℝ)*logMoment w e ≤
       (∑ k ∈ range mediumTerms, mom k/(k+1:ℕ)) +
-        (replayTailNumerator P D:ℝ)/(replayTailDenominator D e:ℝ) := by
-    rw [hscaled]
-    have h := mul_le_mul_of_nonneg_left hU (show (0:ℝ) ≤ mediumScale by positivity)
-    simpa only [replayTailNumerator,replayTailDenominator,Nat.cast_mul,Nat.cast_pow,
-      Nat.cast_add,Nat.cast_one,mul_add,mul_div_assoc,mul_assoc] using h
-  exact roundedLog_enclosure mediumTerms (replayPolyTotal P) (replayTailNumerator P D)
-    (replayTailDenominator D e) hd lo mom
+        (replayTailNumerator P D e:ℝ)/(replayTailDenominator:ℝ) := by
+    calc
+      _ ≤ (mediumScale:ℝ)*((∑ k ∈ range mediumTerms, logMomentTerm w e k) +
+          powerMoment W (e*mediumTerms)/((mediumTerms:ℝ)+1)) :=
+        mul_le_mul_of_nonneg_left htail (Nat.cast_nonneg _)
+      _ = (∑ k ∈ range mediumTerms, mom k/(k+1:ℕ)) +
+          (mediumScale:ℝ)*powerMoment W (e*mediumTerms)/((mediumTerms:ℝ)+1) := by
+        rw [hscaled, mul_add, mul_div_assoc]
+      _ ≤ _ := by
+        apply add_le_add_right
+        simp only [replayTailNumerator, replayTailDenominator, Nat.cast_add, Nat.cast_one]
+        exact div_le_div_of_nonneg_right hmom (by positivity)
+  exact roundedLog_enclosure mediumTerms (replayPolyTotal P) (replayTailNumerator P D e)
+    replayTailDenominator hd lo mom
     (fun k _ => replayMomentLower_bounds P D (e*(k+1)) (hW _)) hL' hU'
 
 /-- The exact finite premise checked for all 744 medium-degree rows. -/
@@ -160,7 +183,7 @@ theorem mediumDegree_groupValue_lt_of_certificate (q : ℚ) (η : ℕ → ℕ �
     (hes : ∀ e ∈ es, 2 ≤ e)
     (hclamp : ∀ e ∈ es, η d (min e 40) = η d e) :
     groupValue d l es < (q:ℝ)*(l+1)+((es.map (η d)).sum:ℝ) := by
-  obtain ⟨ref, _, href, hmargin⟩ := cert d l hd hd' hl
+  obtain ⟨ref, hrefLen, href, hmargin⟩ := cert d l hd hd' hl
   let P := mediumReferencePoly d l ref
   let D := mediumDamping l ref
   let w := mediumProfileKernel d l ref
@@ -177,8 +200,24 @@ theorem mediumDegree_groupValue_lt_of_certificate (q : ℚ) (η : ℕ → ℕ �
         ∑ i ∈ range (P.natDegree+1), (P.coeff i:ℝ)*(mediumBeta D (n+i):ℝ) :=
     mediumProfileKernel_moment (d := d) (l := l) href n
   have hM₀ := (replayMomentLower_bounds P D 0 (hW 0)).1
+  have hD : 0 < D := by
+    change 0 < mediumDamping l ref
+    unfold mediumDamping
+    omega
+  have hform (x : ℝ) (_ : x ∈ Set.Ioo (0:ℝ) 1) :
+      w x = (1-x)^D * ∑ i ∈ range (P.natDegree+1), (P.coeff i:ℝ)*x^i := by
+    change mediumProfileKernel d l ref x = _
+    rw [mediumProfileKernel_eq_referencePoly href]
+    have hh : P.eval₂ (Nat.castRingHom ℝ) x = ∑ i ∈ range (P.natDegree+1), (P.coeff i:ℝ)*x^i := by
+      rw [Polynomial.eval₂_eq_sum]
+      change (∑ i ∈ P.support, (P.coeff i:ℝ)*x^i) = _
+      apply sum_subset (fun k hk => mem_range.mpr (Nat.lt_succ_of_le
+        (Polynomial.le_natDegree_of_ne_zero (Polynomial.mem_support_iff.mp hk))))
+      intro k _ hk
+      simp [Polynomial.notMem_support_iff.mp hk]
+    exact congrArg (fun z => (1-x)^D*z) hh
   have hLog (e : ℕ) (he : e ∈ mediumDegrees) :=
-    replayLog_bounds P D e (by have := (mem_Icc.mp he).1; omega) hw hW
+    replayLog_bounds P D e (by have := (mem_Icc.mp he).1; omega) hD hw hform hW
   have hfloor (x : ℚ) : ⌊(mediumScale:ℝ)*(x:ℝ)⌋ = ⌊(mediumScale:ℚ)*x⌋ := by
     rw [← Rat.floor_cast (α := ℝ)]
     simp only [Rat.cast_mul,Rat.cast_natCast]
