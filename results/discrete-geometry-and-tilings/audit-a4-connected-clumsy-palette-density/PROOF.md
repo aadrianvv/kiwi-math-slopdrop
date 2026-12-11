@@ -1,16 +1,16 @@
 > **ID:** `Audit A4` · **Category:** Result on Externally Posed Problem
 > **Field:** Discrete geometry and tilings · **Source Year:** 2014
 > **Target / Source:** [Walzer–Axenovich–Ueckerdt (2014), §4 connected palettes](https://iag.math.kit.edu/downloads/discrete-math/MA-papers/a-walzer-ueckerdt-clumsy-domino.pdf)
-> **Verification Status:** ⬜ Pure proof · Lean 4 not started
+> **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Supporting Proofs:** [`supporting/root-clumsy-a4-audit.md`](supporting/root-clumsy-a4-audit.md)
 > **Scope & Prior-Work Credit:** Credits Walzer–Axenovich–Ueckerdt Thm. 4 / §4 for the sharp single-connected-shape inequality and aperiodic examples. Scoped to sharp minimum over connected mixed palettes at fixed area (not exact density of each individual palette; disconnected §4 case unclaimed).
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened and kernel-checked in Lean 4. Peer review remains open.
 
 ---
 
 # Exact minimum clumsiness of connected polyomino palettes
 
-**A4: complete proof draft for the connected restriction.** Among all nonempty palettes of edge-connected lattice polyominoes with at most $`k`$ cells, the smallest occupied-cell density of a maximal translational packing equals $`k/Q_k`$, where
+**A4: sharp lower bound for connected palettes and an attaining packing.** Among all nonempty palettes of edge-connected lattice polyominoes with at most $`k`$ cells, the smallest occupied-cell density of a maximal translational packing equals $`k/Q_k`$, where
 
 ```math
 Q_k=k^2-\lfloor(k-1)/2\rfloor^2-\lceil(k-1)/2\rceil^2 .

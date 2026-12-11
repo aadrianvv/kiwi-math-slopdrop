@@ -51,6 +51,12 @@ companion claims in a proof packet are formalized.
 
 ## Results from the Dot branch
 
+**Sharp clumsy-packing density for connected palettes (Audit A4).**
+[`AuditA4`](KiwiLean/AuditA4.lean) checks the finite synchronized-forest
+and blocker-charge argument on a torus, the boundary transfer to
+arbitrary lattice packings, and the exact density limit of the
+attaining singleton L. Replay with `bash replays/check-audit-a4.sh`.
+
 **The sharp norm of a compressed random permutation (Wave 42.6).**
 [`Wave42_6`](KiwiLean/Wave42_6.lean) checks both absolute-constant bounds
 on the worst expected operator norm, the failure of the proposed smaller
