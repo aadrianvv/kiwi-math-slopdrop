@@ -1,36 +1,32 @@
-# Wave 4.5: the sharp weighted Sperner diameter bound from a facet ledger
+# Wave 4.5: weighted Sperner diameter for geometric triangulations
 
-Replay: `bash formalization/replays/check-wave4-5-sperner-diameter.sh`.
+From `formalization/`, run:
 
-For dimension d and r = j−1, Lean proves the exact inequality
-`orientedDet(outer simplex) / D^r ≤ ∑ diam(cell)^(d-r)` over cells
-using at least r+1 labels, from the signed facet cancellation ledger of
-the subdivision. The oriented determinant of a positively oriented outer
-simplex is d! times its Euclidean volume. The uniform mesh-bound corollary
-is also verified. Each orientation coefficient has absolute value at
-most one, so one may use canonical vertex ordering with signed coefficients.
+```sh
+lake build KiwiLean.Wave4_5SpernerSupport.GeometricBound
+lake env lean -DwarningAsError=true KiwiLean/Wave4_5SpernerSupport/GeometricIncidence.lean
+lake env lean -DwarningAsError=true KiwiLean/Wave4_5SpernerSupport/GeometricLedger.lean
+lake env lean -DwarningAsError=true KiwiLean/Wave4_5SpernerSupport/GeometricBound.lean
+```
 
-- `oriented_ledger_from_local_incidence` builds a step of the ledger
-  from the local incidence classification: interior facets have two
-  incidences with opposite heights and a surviving outer facet has
-  one incidence with positive inward apex height. The determinant
-  sign calculation and its cancellation are proved. The linear height
-  functional vanishes on the facet and evaluates to the cone determinant.
-- `affine_ledger_conservation` proves signed-volume conservation from
-  the ledger by Laplace expansion and face preservation. It does not
-  postulate a volume conservation or topological degree theorem.
-- `mixed_vanishes_of_few_colors` proves that every relevant mixed term
-  vanishes when the number of labels is too small, by a zero or repeated
-  column. `volumeForm_bound` checks the sharp Hadamard bound via the
-  Gram–Schmidt determinant and Cauchy–Schwarz. The binomial coefficient
-  cancels exactly, giving the constant claimed in the prose theorem.
+The previous proof started from a supplied signed facet ledger. The new
+`geometric_facet_ledger` builds it from a finite geometric simplicial complex
+triangulating the full simplex in its affine chart. It proves top-cell
+coverage, uniqueness on each interior facet side, the boundary trace
+recursion, and the agreement of ordered incidences and determinant signs.
 
-**Remaining geometry:** This patch does not construct the ledger for
-every geometric triangulation in the prose theorem, nor establish the
-specific regular-grid mesh estimate. In ordinary triangulations the
-local classification comes from the two cells on opposite sides of an
-interior facet, or the sole inward cell on a boundary facet. Deriving
-that classification recursively from the standard geometric
-triangulation axioms is not formalized here. This is a relative
-verification, not an unconditional Lean proof of the original question.
-No badge, ranking, or prose-proof changes.
+`geometric_sperner_weighted_diameter` proves the sharp determinant-weighted
+inequality for every such subdivision and each permissible number of colors.
+`geometric_sperner_mesh_q` is the quantitative lower bound for arbitrary
+mesh at most M/q. The Euclidean specialization
+`geometric_sperner_grid_lower_bound` checks the actual metric, the outer
+diameter bound √2, and the cell mesh bound 2√(d+1)/q from the source's
+pairwise coordinate spread bound. The volume-form constant is proved
+positive. No externally replayed finite search enters these theorems.
+
+The Section 6 combinatorial definition and its coordinate-spread statement
+are not independently formalized. The rank lower bound here uses that
+coordinate bound explicitly; the separate equal-volume-grid upper bound
+and the closed-form √(d+1) evaluation of the simplex determinant remain
+outside the checked scope. This update does not claim an exact finite minimum
+or change the whole-entry badge.
