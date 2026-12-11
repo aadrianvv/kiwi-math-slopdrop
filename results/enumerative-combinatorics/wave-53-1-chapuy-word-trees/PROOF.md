@@ -1,9 +1,9 @@
 > **ID:** `Wave 53.1` · **Category:** Result on Externally Posed Problem
 > **Field:** Permutations, words and enumeration · **Source Year:** 2026
 > **Target / Source:** [Guillaume Chapuy, OWR 2026, Problem 4 (pp. 145–146; DOI:10.4171/OWR/2026/2)](https://doi.org/10.4171/OWR/2026/2)
-> **Verification Status:** ⚙️ Computational checks bundled ([`checks/word_trees.py`](checks/word_trees.py)) · Lean 4 not started
+> **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Arbitrary nonempty two-letter word for Chapuy OWR 2026 Problem 4 (Ferudun 2026 singleton/AB examples credited separately; total variation unclaimed).
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened and kernel-checked in Lean 4. Peer review remains open.
 
 ---
 

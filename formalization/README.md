@@ -51,6 +51,10 @@ companion claims in a proof packet are formalized.
 
 ## Results from the Dot branch
 
+**Counting word-trees (Wave 53.1).**
+[`Wave53_1`](KiwiLean/Wave53_1.lean) checks the exact cycle-type formula for arbitrary two-letter words
+and the full companion joint cycle-count formula. Replay with `bash replays/check-wave53-1.sh`.
+
 **Fewest bases of coloopless paving matroids (Wave 49.1).**
 [`Wave49_1`](KiwiLean/Wave49_1.lean) checks the exact extremal packing formula and its equality cases,
 the rank-three formula and uniqueness up to relabeling, the fixed-line refinement,
