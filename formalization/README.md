@@ -51,6 +51,15 @@ companion claims in a proof packet are formalized.
 
 ## Results from the Dot branch
 
+**The sharp norm of a compressed random permutation (Wave 42.6).**
+[`Wave42_6`](KiwiLean/Wave42_6.lean) checks both absolute-constant bounds
+on the worst expected operator norm, the failure of the proposed smaller
+bound, the large-dimension limit, and the deterministic norm-one regime.
+It identifies the actual matrix product and its Mathlib L2 operator norm.
+The sparse lower bound uses the first two exact overlap moments rather
+than a binomial-product logarithmic estimate. Replay with
+`bash replays/check-wave42-6.sh` from this directory.
+
 **The West stack-sorting descent diagonal (Wave 56.7).**
 [`west_diagonal_verified`](KiwiLean/Wave56_7Full.lean) proves that for every
 n≥5 the actual descent polynomial for (n−4)-stack-sortable permutations

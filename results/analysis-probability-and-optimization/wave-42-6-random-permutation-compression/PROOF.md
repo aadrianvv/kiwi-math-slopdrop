@@ -1,9 +1,9 @@
 > **ID:** `Wave 42.6` · **Category:** Result on Externally Posed Problem
 > **Field:** Analysis, probability and optimization · **Source Year:** 2023
 > **Target / Source:** [MathOverflow 450851](https://mathoverflow.net/q/450851)
-> **Verification Status:** ⚙️ Computational checks bundled ([`checks/replay_permutation_compression.py`](checks/replay_permutation_compression.py)) · Lean 4 not started
+> **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Credits MO 450851 Frobenius upper baseline; retained contribution is sharp operator-norm order and worst-subspace lower bound.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened and kernel-checked in Lean 4. Peer review remains open.
 
 ---
 
