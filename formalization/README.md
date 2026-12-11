@@ -35,7 +35,7 @@ the modules that are checked directly rather than imported by the Lake root.
 
 ```bash
 export MATHLIB_CACHE_DIR="$PWD/.lake/mathlib-cache"
-mapfile -t imports < <(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/*.lean | sort -u)
+mapfile -t imports < <(find KiwiLean -name '*.lean' -print0 | xargs -0 awk '/^(public )?import Mathlib\./ {print $NF}' | sort -u)
 lake exe cache get "${imports[@]}"
 bash replays/check-lean.sh
 bash replays/check-hybrids.sh
@@ -50,6 +50,18 @@ tally and the whole-entry badges have different scopes. Use the
 companion claims in a proof packet are formalized.
 
 ## Results from the Dot branch
+
+**The West stack-sorting descent diagonal (Wave 56.7).**
+[`west_diagonal_verified`](KiwiLean/Wave56_7Full.lean) proves that for every
+n≥5 the actual descent polynomial for (n−4)-stack-sortable permutations
+has n−1 distinct negative roots, with the separate base value at n=4.
+The coefficient identity is proved in Lean from the recursive West map,
+not assumed. The finite tally checks the classifier on the 8! marker
+orders in 1,680 smaller groups and uses a carry-free integer encoding
+to compare all 134 profile weights at once. The exhaustive calculation
+uses kernel reduction; no external executable or native axiom is needed.
+Run `bash replays/check-wave56-7.sh` from this directory. The old Python
+certificate replay is independent corroboration, not a premise.
 
 **Sharp distortion and rigidity of the permutohedron graph (Wave 36.5).**
 [`sharp_distortion_and_similarity`](KiwiLean/Wave36_5Sharp.lean) proves the

@@ -11,15 +11,17 @@ lake build KiwiLean.Wave51_7Full | tee -a "$logs/axioms"
 mapfile -d '' -t files < <(find KiwiLean -type f -name '*.lean' -print0 | sort -z)
 targets=(KiwiLean)
 for file in "${files[@]}"; do
+    case "$file" in KiwiLean/Wave56_7*.lean|KiwiLean/WestDiagonal/*.lean) continue ;; esac
     target="${file%.lean}"
     targets+=("${target//\//.}")
 done
 lake build "${targets[@]}"
 for file in "${files[@]}"; do
-    [[ "$file" == KiwiLean/Wave51_7Certificate.lean ]] && continue
+    case "$file" in KiwiLean/Wave51_7Certificate.lean|KiwiLean/Wave56_7*.lean|KiwiLean/WestDiagonal/*.lean) continue ;; esac
     printf '\nChecking %s\n' "$file"
     lake env lean -j1 -DwarningAsError=true "$file" | tee -a "$logs/axioms"
 done
+bash replays/check-wave56-7.sh | tee -a "$logs/axioms"
 python3 - "$logs/axioms" <<'PY'
 import re, sys
 from pathlib import Path

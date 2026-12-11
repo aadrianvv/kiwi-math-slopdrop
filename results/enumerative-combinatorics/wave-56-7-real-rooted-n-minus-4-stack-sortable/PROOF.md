@@ -1,9 +1,9 @@
 > **ID:** `Wave 56.7` · **Category:** Result on Externally Posed Problem
 > **Field:** Permutations, words and enumeration · **Source Year:** 2025
 > **Target / Source:** [arXiv:2503.22067](https://arxiv.org/abs/2503.22067)
-> **Verification Status:** 🟡 Partial or premise-relative Lean 4 verification · [exact scope and replay](../../../formalization/SCOPES.md)
+> **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Real-rootedness at n-4 (Kitaev–Zhang v3 §5 leaves n-4 open; known n-2 is distinct).
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed; see the explicit Lean and replay scope above.
+> **Epistemic Status:** AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened and kernel-checked in Lean 4. Peer review remains open.
 
 ---
 
