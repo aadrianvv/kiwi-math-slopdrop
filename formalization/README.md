@@ -51,6 +51,13 @@ companion claims in a proof packet are formalized.
 
 ## Results from the Dot branch
 
+**The Feigenbaum spectral limit and radius (Wave 11.F).**
+[`Wave11F`](KiwiLean/Wave11F.lean) checks uniform convergence of the
+empirical adjacency CDFs to a continuous limit with explicit error,
+the finite multiplicity bound, and the companion spectral-radius
+upper bound and two-term asymptotic. Replay with
+`bash replays/check-wave11-f.sh`.
+
 **The one-column binary code comparison (Wave 41.8).**
 [`Wave41_8`](KiwiLean/Wave41_8.lean) checks the explicit CNF reduction
 into two binary generator matrices, including their exact polynomial

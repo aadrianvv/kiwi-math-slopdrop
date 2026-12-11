@@ -1,10 +1,10 @@
 > **ID:** `Wave 11.F` · **Category:** Result on Externally Posed Problem
 > **Field:** Graphs, algorithms and games · **Source Year:** 2019
 > **Target / Source:** [Flanagan–Lacasa–Nicosia, arXiv:1903.00754, §3.2](https://arxiv.org/abs/1903.00754)
-> **Verification Status:** ⚙️ Computational checks bundled ([`checks/verify_feigenbaum_bound_2_13.py`](checks/verify_feigenbaum_bound_2_13.py)) · Lean 4 not started
+> **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Supporting Proofs:** [`supporting/FEIGENBAUM-PERRON.md`](supporting/FEIGENBAUM-PERRON.md)
 > **Scope & Prior-Work Credit:** Analytic empirical spectral-distribution limit (paper §3.1) plus companion Perron upper bound (§3.2, with bundled exact rational replay for n=2..13); distinct from Audit 2.5 (simple spectrum).
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened and kernel-checked in Lean 4. Peer review remains open.
 
 ---
 
