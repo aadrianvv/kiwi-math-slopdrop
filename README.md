@@ -32,9 +32,9 @@ Rigorous pruning, prior-art/scope triage, and repository organization and docume
 <tr><td><b>Deep multi-theorem projects</b></td><td><a href="projects/README.md"><code>projects/</code></a></td><td align="right"><b>3</b></td><td align="right">3</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><b>Results on externally posed problems</b> <i>(7 field folders)</i></td><td><a href="results/README.md"><code>results/</code></a></td><td align="right"><b>157</b></td><td align="right">100</td><td align="right">20</td><td align="right">5</td><td align="right">32</td></tr>
 <tr><td><b>Requested proofs, bijections and algorithms</b></td><td><a href="bijections-and-methods/README.md"><code>bijections-and-methods/</code></a></td><td align="right"><b>17</b></td><td align="right">17</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Partial theorems</b></td><td><a href="partials/README.md"><code>partials/</code></a></td><td align="right"><b>43</b></td><td align="right">41</td><td align="right">1</td><td align="right">0</td><td align="right">1</td></tr>
+<tr><td><b>Partial theorems</b></td><td><a href="partials/README.md"><code>partials/</code></a></td><td align="right"><b>43</b></td><td align="right">40</td><td align="right">1</td><td align="right">0</td><td align="right">2</td></tr>
 <tr><td><b>Self-posed follow-ups</b></td><td><a href="self-posed/README.md"><code>self-posed/</code></a></td><td align="right"><b>32</b></td><td align="right">30</td><td align="right">0</td><td align="right">0</td><td align="right">2</td></tr>
-<tr><td><b>All public entries</b></td><td><a href="catalog.tsv"><code>catalog.tsv</code></a></td><td align="right"><b>3 projects + 249 standalone</b></td><td align="right">191</td><td align="right">21</td><td align="right">5</td><td align="right">35</td></tr>
+<tr><td><b>All public entries</b></td><td><a href="catalog.tsv"><code>catalog.tsv</code></a></td><td align="right"><b>3 projects + 249 standalone</b></td><td align="right">190</td><td align="right">21</td><td align="right">5</td><td align="right">36</td></tr>
 <tr><td><b>Withheld Q4-2026 preprints</b> <i>(SHA-256 hash only)</i></td><td><a href="WITHHELD-Q4-2026.md"><code>WITHHELD-Q4-2026.md</code></a></td><td align="right"><b>12 <i>(withheld)</i></b></td><td align="right">–</td><td align="right">–</td><td align="right">–</td><td align="right">–</td></tr>
 </tbody>
 </table>
@@ -50,7 +50,7 @@ Rigorous pruning, prior-art/scope triage, and repository organization and docume
 </thead>
 <tbody>
 <tr><td><a href="RANKING.md#band-1">1. Flagships</a></td><td align="right"><b>10</b></td><td align="right">0</td><td align="right">3</td><td align="right">0</td><td align="right">7</td></tr>
-<tr><td><a href="RANKING.md#band-2">2. Major advances</a></td><td align="right"><b>29</b></td><td align="right">12</td><td align="right">3</td><td align="right">0</td><td align="right">14</td></tr>
+<tr><td><a href="RANKING.md#band-2">2. Major advances</a></td><td align="right"><b>29</b></td><td align="right">11</td><td align="right">3</td><td align="right">0</td><td align="right">15</td></tr>
 <tr><td><a href="RANKING.md#band-3">3. Strong general results</a></td><td align="right"><b>41</b></td><td align="right">26</td><td align="right">3</td><td align="right">2</td><td align="right">10</td></tr>
 <tr><td><a href="RANKING.md#band-4">4. Strong scoped advances</a></td><td align="right"><b>20</b></td><td align="right">13</td><td align="right">6</td><td align="right">1</td><td align="right">0</td></tr>
 <tr><td><a href="RANKING.md#band-5">5. Strong specialized results</a></td><td align="right"><b>24</b></td><td align="right">23</td><td align="right">0</td><td align="right">0</td><td align="right">1</td></tr>
@@ -60,7 +60,7 @@ Rigorous pruning, prior-art/scope triage, and repository organization and docume
 <tr><td><a href="RANKING.md#band-9">9. Focused refinements</a></td><td align="right"><b>29</b></td><td align="right">28</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="RANKING.md#band-10">10. Narrow exact results</a></td><td align="right"><b>13</b></td><td align="right">13</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="RANKING.md#band-11">11. Companions and limited advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>All ranked contributions</b></td><td align="right"><b>274</b></td><td align="right">210</td><td align="right">24</td><td align="right">5</td><td align="right">35</td></tr>
+<tr><td><b>All ranked contributions</b></td><td align="right"><b>274</b></td><td align="right">209</td><td align="right">24</td><td align="right">5</td><td align="right">36</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -118,7 +118,7 @@ One line per ranked contribution: 249 standalone entries and 25 contribution gro
 | **33.** [The exact monochromatic four-cycle packing minimum at even projective-plane orders](partials/wave-7-1-monochromatic-c4-exact-even-plane-orders/PROOF.md) | W7.1 | ⚙️ | [✓](review/reports/wave-7-1.md) |
 | **33.** [Exact quadratic Steiner sparsifiers at bounded treewidth](partials/wave-5-7-steiner-sparsifiers-bounded-treewidth/PROOF.md) | W5.7 | ⚙️ | [✓](review/reports/wave-5-7.md) |
 | **35.** [Exact law for the number of patterns in a random permutation](results/enumerative-combinatorics/wave-24-3-random-permutation-pattern-law/PROOF.md) | W24.3 | ⚙️ | [✓](review/reports/wave-24-3.md) |
-| **36.** [A uniform algebraic generating function at every finite pop-stack depth](partials/wave-13-4-all-finite-depth-pop-stack-gf/PROOF.md) | W13.4 | ⚙️ | [✓](review/reports/wave-13-4.md) |
+| **36.** [A uniform algebraic generating function at every finite pop-stack depth](partials/wave-13-4-all-finite-depth-pop-stack-gf/PROOF.md) | W13.4 | ✅ | [✓](review/reports/wave-13-4.md) |
 | **36.** [The PSD zero forcing number of a Steiner triple system incidence graph](results/graphs-and-algorithms/wave-32-6-deaett-hall-steiner-psd-zero-forcing/PROOF.md) | W32.6 | ✅ | [✓](review/reports/wave-32-6.md) |
 | **36.** [Composite group counts in three dimensions](projects/colorful-convex-partitions/README.md#theorem-register) | P1b | ⚙️ | – |
 | **36.** [Signed lists of lengths two through four](projects/sarkozy-sos-problem-7-1/mixed-sign-arity-four.md) | P3c | ⚙️ | [✓](review/reports/p3c.md) |

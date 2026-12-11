@@ -1,9 +1,9 @@
 > **ID:** `Wave 13.4` · **Category:** Partial Theorem
 > **Field:** Permutations, words and enumeration · **Source Year:** 2024
 > **Target / Source:** [Mansour–Skogman–Smith, §5](https://arxiv.org/html/2401.06662v6#S5)
-> **Verification Status:** ⚙️ Computational checks bundled ([`checks/replay_all_depth_pop_stack.py`](checks/replay_all_depth_pop_stack.py)) · Lean 4 not started
+> **Verification Status:** ✅ Lean 4 checks the sortable-inversion-series algebraicity, the exact finite transfer formula, and uniqueness of the excursion matrix. [Lean statements](../../formalization/KiwiLean/Wave13_4.lean) · [replay](../../formalization/replays/check-wave13-4-pop-stack.sh).
 > **Scope & Prior-Work Credit:** Credits Mansour–Skogman–Smith v6 for depth 2; retained scope is uniform algebraic/automaton characterization for every fixed finite ordinary depth (unlimited depth unclaimed).
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed; the ranked theorem is Lean-verified.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-13-4.md)
 
 ---

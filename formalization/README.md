@@ -197,6 +197,16 @@ certificate, the heavy/light induction, and the two-star construction.
 No external computation is needed. The separate bounded-outdegree question
 is not addressed. See the [proof packet](../results/graphs-and-algorithms/wave-4-3-q4-unrestricted-inducibility/PROOF.md).
 
+**Algebraic series at every finite ordinary pop-stack depth (Wave 13.4).**
+[`Wave13_4`](KiwiLean/Wave13_4.lean) proves algebraicity and the exact
+finite transfer formula for the length counts of actual pop-stack-sortable
+inversion sequences. It verifies the canonical-layer and walk bijections,
+both coefficient identities, and uniqueness of the excursion solution.
+The depth bound counts distinct values in each push batch. Unlimited
+depth and generalized stacks are not claimed.
+[Replay](replays/check-wave13-4-pop-stack.sh) ·
+[proof packet](../partials/wave-13-4-all-finite-depth-pop-stack-gf/PROOF.md).
+
 **Full negative answer to the triangulation clause of Stapledon Q3.10 (Wave 19.1).**
 [`stapledon_exponent_two_counterexample`](KiwiLean/Wave19_1.lean) rules out
 an invariant half-lattice triangulation of the product of two regular Klein
