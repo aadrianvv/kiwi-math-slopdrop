@@ -1,9 +1,9 @@
 > **ID:** `Audit 2.5` · **Category:** Result on Externally Posed Problem
 > **Field:** Graphs, algorithms and games · **Source Year:** 2019
 > **Target / Source:** [Flanagan–Lacasa–Nicosia (2019), §3.1 (arXiv:1903.00754)](https://arxiv.org/abs/1903.00754)
-> **Verification Status:** ⚙️ Computational checks bundled ([`checks/structure-feigenbaum-replay.py`](checks/structure-feigenbaum-replay.py)) · Lean 4 not started
+> **Verification Status:** ⚙️ Computational checks bundled ([`checks/structure-feigenbaum-replay.py`](checks/structure-feigenbaum-replay.py)) · ✅ Full statement checked in [Lean 4](../../../formalization/KiwiLean/Audit2_5Feigenbaum.lean)
 > **Scope & Prior-Work Credit:** Flanagan–Lacasa–Nicosia §3.1 gave numerical evidence and a diameter lower bound; retained scope is all-level simplicity for n >= 2.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** AI-assisted proof (GPT-6.2 / Dot), kernel-checked for the stated scope, pre-release literature-screened and not peer-reviewed.
 
 ---
 
@@ -116,3 +116,21 @@ this proof. Flanagan's
 likewise calls distinctness a conjecture; it adds a numerical spectrum
 comparison through level 13, not a proof. Targeted searches for later
 work found no exact solution; this is not formal priority certification.
+
+
+## Lean replay
+
+From `formalization/`, run:
+
+```sh
+lake build KiwiLean.Audit2_5Feigenbaum
+lake env lean -DwarningAsError=true KiwiLean/Audit2_5Feigenbaum.lean
+```
+
+`feigenbaum_simple_spectrum` proves that the real adjacency characteristic
+polynomial has no repeated roots at level zero and at every level at least two.
+The real symmetric matrix splits over the reals. `adj_dyadic` identifies the
+formal adjacency predicate with exactly the dyadic edges above, and
+`triangle_charpoly` checks the characteristic polynomial
+$`(X-2)(X+1)^2`$ at the exceptional level. No Python replay or finite-level
+search is a premise of the Lean proof.

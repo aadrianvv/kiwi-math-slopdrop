@@ -30,11 +30,11 @@ Rigorous pruning, prior-art/scope triage, and repository organization and docume
 </thead>
 <tbody>
 <tr><td><b>Deep multi-theorem projects</b></td><td><a href="projects/README.md"><code>projects/</code></a></td><td align="right"><b>3</b></td><td align="right">3</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Results on externally posed problems</b> <i>(7 field folders)</i></td><td><a href="results/README.md"><code>results/</code></a></td><td align="right"><b>157</b></td><td align="right">101</td><td align="right">22</td><td align="right">5</td><td align="right">29</td></tr>
+<tr><td><b>Results on externally posed problems</b> <i>(7 field folders)</i></td><td><a href="results/README.md"><code>results/</code></a></td><td align="right"><b>157</b></td><td align="right">100</td><td align="right">22</td><td align="right">5</td><td align="right">30</td></tr>
 <tr><td><b>Requested proofs, bijections and algorithms</b></td><td><a href="bijections-and-methods/README.md"><code>bijections-and-methods/</code></a></td><td align="right"><b>17</b></td><td align="right">17</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><b>Partial theorems</b></td><td><a href="partials/README.md"><code>partials/</code></a></td><td align="right"><b>43</b></td><td align="right">41</td><td align="right">1</td><td align="right">0</td><td align="right">1</td></tr>
 <tr><td><b>Self-posed follow-ups</b></td><td><a href="self-posed/README.md"><code>self-posed/</code></a></td><td align="right"><b>32</b></td><td align="right">30</td><td align="right">0</td><td align="right">0</td><td align="right">2</td></tr>
-<tr><td><b>All public entries</b></td><td><a href="catalog.tsv"><code>catalog.tsv</code></a></td><td align="right"><b>3 projects + 249 standalone</b></td><td align="right">192</td><td align="right">23</td><td align="right">5</td><td align="right">32</td></tr>
+<tr><td><b>All public entries</b></td><td><a href="catalog.tsv"><code>catalog.tsv</code></a></td><td align="right"><b>3 projects + 249 standalone</b></td><td align="right">191</td><td align="right">23</td><td align="right">5</td><td align="right">33</td></tr>
 <tr><td><b>Withheld Q4-2026 preprints</b> <i>(SHA-256 hash only)</i></td><td><a href="WITHHELD-Q4-2026.md"><code>WITHHELD-Q4-2026.md</code></a></td><td align="right"><b>12 <i>(withheld)</i></b></td><td align="right">–</td><td align="right">–</td><td align="right">–</td><td align="right">–</td></tr>
 </tbody>
 </table>
@@ -51,7 +51,7 @@ Rigorous pruning, prior-art/scope triage, and repository organization and docume
 <tbody>
 <tr><td><a href="RANKING.md#band-1">1. Flagships</a></td><td align="right"><b>10</b></td><td align="right">0</td><td align="right">3</td><td align="right">0</td><td align="right">7</td></tr>
 <tr><td><a href="RANKING.md#band-2">2. Major advances</a></td><td align="right"><b>29</b></td><td align="right">12</td><td align="right">5</td><td align="right">0</td><td align="right">12</td></tr>
-<tr><td><a href="RANKING.md#band-3">3. Strong general results</a></td><td align="right"><b>41</b></td><td align="right">27</td><td align="right">3</td><td align="right">2</td><td align="right">9</td></tr>
+<tr><td><a href="RANKING.md#band-3">3. Strong general results</a></td><td align="right"><b>41</b></td><td align="right">26</td><td align="right">3</td><td align="right">2</td><td align="right">10</td></tr>
 <tr><td><a href="RANKING.md#band-4">4. Strong scoped advances</a></td><td align="right"><b>20</b></td><td align="right">13</td><td align="right">6</td><td align="right">1</td><td align="right">0</td></tr>
 <tr><td><a href="RANKING.md#band-5">5. Strong specialized results</a></td><td align="right"><b>24</b></td><td align="right">23</td><td align="right">0</td><td align="right">0</td><td align="right">1</td></tr>
 <tr><td><a href="RANKING.md#band-6">6. Substantial contributions</a></td><td align="right"><b>39</b></td><td align="right">34</td><td align="right">2</td><td align="right">1</td><td align="right">2</td></tr>
@@ -60,7 +60,7 @@ Rigorous pruning, prior-art/scope triage, and repository organization and docume
 <tr><td><a href="RANKING.md#band-9">9. Focused refinements</a></td><td align="right"><b>29</b></td><td align="right">28</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="RANKING.md#band-10">10. Narrow exact results</a></td><td align="right"><b>13</b></td><td align="right">13</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="RANKING.md#band-11">11. Companions and limited advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>All ranked contributions</b></td><td align="right"><b>274</b></td><td align="right">211</td><td align="right">26</td><td align="right">5</td><td align="right">32</td></tr>
+<tr><td><b>All ranked contributions</b></td><td align="right"><b>274</b></td><td align="right">210</td><td align="right">26</td><td align="right">5</td><td align="right">33</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -137,7 +137,7 @@ One line per ranked contribution: 249 standalone entries and 25 contribution gro
 | **49.** [The binomial-basis coefficients of nested binomials are log-concave](results/enumerative-combinatorics/wave-59-2-nested-binomial-log-concavity/PROOF.md) | W59.2 | ✅ | – |
 | **52.** [The unrestricted inducibility of Q4 is 1/2](results/graphs-and-algorithms/wave-4-3-q4-unrestricted-inducibility/PROOF.md) | W4.3 | ✅ | – |
 | **52.** [The escaping local limits of every Fermat spiral](results/discrete-geometry-and-tilings/wave-14-2-fermat-spiral-chabauty-limits/PROOF.md) | W14.2 | ⚙️ | – |
-| **52.** [Simple adjacency spectrum of Feigenbaum graphs at all levels n >= 2](results/graphs-and-algorithms/audit-2-5-feigenbaum-simple-spectrum/PROOF.md) | A·2.5 | ⚙️ | – |
+| **52.** [Simple adjacency spectrum of Feigenbaum graphs at all levels n >= 2](results/graphs-and-algorithms/audit-2-5-feigenbaum-simple-spectrum/PROOF.md) | A·2.5 | ✅ | – |
 | **52.** [Arithmetic-free quartic threshold for Wilf (draft)](partials/wave-1-5-wilf-quartic-bound-draft/PROOF.md) | W1.5 | ⬜ | – |
 | **52.** [Clustered-majority theorem](projects/colorful-convex-partitions/01-clustered-majority.md) | P1d | ⚙️ | [✓](review/reports/p1d.md) |
 | **57.** [The descent polynomial for (n−4)-stack-sortable permutations is real-rooted](results/enumerative-combinatorics/wave-56-7-real-rooted-n-minus-4-stack-sortable/PROOF.md) | W56.7 | 🟡 | – |

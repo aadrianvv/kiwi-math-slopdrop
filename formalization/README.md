@@ -233,3 +233,17 @@ lake env lean -DwarningAsError=true KiwiLean/AuditD7/RationalWitness.lean
 
 The bundled numerical slabs prove the seed counts with `decide +kernel`. The
 formal result does not call Python or rely on a separately executed certificate.
+
+
+## Audit 2.5: simple Feigenbaum adjacency spectrum
+
+```sh
+lake build KiwiLean.Audit2_5Feigenbaum
+lake env lean -DwarningAsError=true KiwiLean/Audit2_5Feigenbaum.lean
+```
+
+The formalization covers every level at least two, the simple level-zero
+edge, and the level-one triangle exception. It proves both pivot cases by
+dyadic elimination, then applies the real spectral theorem. The root
+multiplicity result and the exact dyadic adjacency description are checked
+without an external replay premise. See the [proof packet](../results/graphs-and-algorithms/audit-2-5-feigenbaum-simple-spectrum/PROOF.md).

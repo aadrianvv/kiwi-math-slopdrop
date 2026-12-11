@@ -15,3 +15,4 @@ public import KiwiLean.Wave4_3Bridge
 public import KiwiLean.Wave19_1
 public import KiwiLean.Wave5_6
 public import KiwiLean.Wave5_6Identity
+public import KiwiLean.Audit2_5Feigenbaum
