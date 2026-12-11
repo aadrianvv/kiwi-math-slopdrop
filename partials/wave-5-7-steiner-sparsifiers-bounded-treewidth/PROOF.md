@@ -1,9 +1,9 @@
 > **ID:** `Wave 5.7` · **Category:** Partial Theorem
 > **Field:** Graphs, algorithms and games · **Source Year:** 2018
 > **Target / Source:** [Pilipczuk (2018), workshop #21](https://web.math.princeton.edu/~pds/barbados18/openproblems2018.html)
-> **Verification Status:** ⚙️ Computational checks bundled ([`checks/check_steiner_width.py`](checks/check_steiner_width.py)) · Lean 4 not started
+> **Verification Status:** ✅ Lean 4 checks the full ranked bounded-width result and the sharp planar width-three family · [scope and replay](../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Credits general polynomial sparsifier (Pilipczuk); retained scope is the bounded-treewidth quadratic improvement.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-5-7.md)
 
 ---
@@ -55,5 +55,8 @@ Take just three spokes, each of length L=4, between a center and three boundary 
 What this writeup adds: an explicit subgraph sparsifier with at most $`2k\binom{w+1}2+4k\,2^{2w+2}L`$ edges for every graph of treewidth at most $`w`$, hence $`O_w(k^2)`$ for the planar question restricted to bounded treewidth, and the width-3 family showing that quadratic size is needed even there. Searches run: the workshop page; arXiv/web searches for "Steiner sparsifier" with planar / outer face / bounded treewidth / quadratic; the PPSvL paper. No earlier statement of the bounded-treewidth quadratic bound was found; this is a negative search result, not a priority certificate. Neither the bound nor the distance-only obstruction excludes or proves the desired unrestricted O(k²) bound.
 
 ## Reproducibility
+
+[Lean 4](../../formalization/KiwiLean/Wave5_7.lean) checks the general upper bound and its boundary-cycle specialization and proves the matching quadratic lower bound for the explicit subdivided wheel. In the lower bound Lean checks the width-three decomposition, a crossing-free straight-line drawing whose rim is the entire outer triangle boundary, opposite-pair forcing, and the final edge count. [Replay script](../../formalization/replays/check-wave5-7-steiner-width.sh). The separate distance-only illustration and the unbounded-treewidth question are not covered by this badge.
+
 
 No computation is theorem-critical. `python3 checks/check_steiner_width.py` (standard library, under 1 s) builds the sparsifier of the proof on 70 random small tree decompositions and compares exact Steiner optima for all 1,100 terminal subsets (SANITY-ONLY). Commands and expected output: [`checks/REPLAY.md`](checks/REPLAY.md). In verification the width-3 family was also checked independently for $`k=8,16,24,32`$ (unique shortest path between opposite boundary vertices of length $`k/4`$, exactly $`k^2/8`$ forced edges, treewidth heuristic bound 3) and the 21-cycle example (no boundary-to-boundary shortest path uses the centre; the 3-terminal optimum is 12); see the report.

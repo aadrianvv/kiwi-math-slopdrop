@@ -197,6 +197,15 @@ certificate, the heavy/light induction, and the two-star construction.
 No external computation is needed. The separate bounded-outdegree question
 is not addressed. See the [proof packet](../results/graphs-and-algorithms/wave-4-3-q4-unrestricted-inducibility/PROOF.md).
 
+**Exact Steiner sparsifiers at bounded treewidth (Wave 5.7).**
+[`Wave5_7`](KiwiLean/Wave5_7.lean) proves that a single subgraph at the
+announced budget preserves the minimum edge count for every terminal
+subset. The formal planar lower-bound family has a checked width-three
+decomposition and a crossing-free drawing with its rim on the outer face;
+preserving opposite-pair optima forces every spoke edge. This does not
+answer the unbounded-width planar question.
+[Replay script](replays/check-wave5-7-steiner-width.sh).
+
 **Algebraic series at every finite ordinary pop-stack depth (Wave 13.4).**
 [`Wave13_4`](KiwiLean/Wave13_4.lean) proves algebraicity and the exact
 finite transfer formula for the length counts of actual pop-stack-sortable
