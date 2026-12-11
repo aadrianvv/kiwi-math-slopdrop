@@ -1,9 +1,9 @@
 > **ID:** `Wave 49.1` · **Category:** Self-Posed Follow-Up
 > **Field:** Algebra and coding · **Source Year:** —
 > **Target / Source:** [Self-posed research target](https://mathoverflow.net/q/412516)
-> **Verification Status:** ⬜ Pure proof · Lean 4 not started
+> **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Coloopless fixed-rank theorem for N >= 8r^2 (r >= 3) and rank 3 (N >= 5); coloops-allowed MO 512226 and Merino et al. small cases credited.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened and kernel-checked in Lean 4. Peer review remains open.
 
 ---
 
@@ -15,7 +15,7 @@
 2\binom{N-2}{r-1}+\binom{N-2}{r-2}-P(N-2,r-2),
 ```
 
-where $`P(h,k)`$ is the largest family of $`k`$-subsets of an $`h`$-set with pairwise intersection at most $`k-2`$. For $`k=1`$ the convention is $`P(h,1)=1`$ (no two distinct singletons meet the stated inequality). The minimizers are exactly the matroids with a hyperplane $`H`$ of size $`N-2`$ and the remaining nonbases $`B\cup(E\setminus H)`$ indexed by a maximum such packing $`B\subset H`$. For rank $`3`$ the formula holds for all $`N\ge5`$: the minimum is $`(N-1)(N-3)`$ with a unique minimizer up to isomorphism. Rank $`4`$ gives the explicit packing value $`P(h,2)=\lfloor h/2\rfloor`$.
+where $`P(h,k)`$ is the largest family of $`k`$-subsets of an $`h`$-set with pairwise intersection at most $`k-2`$. For $`k=1`$ on a nonempty ground set the convention is $`P(h,1)=1`$ (no two distinct singletons meet the stated inequality). The minimizers are exactly the matroids with a hyperplane $`H`$ of size $`N-2`$ and the remaining nonbases $`B\cup(E\setminus H)`$ indexed by a maximum such packing $`B\subset H`$. For rank $`3`$ the formula holds for all $`N\ge5`$: the minimum is $`(N-1)(N-3)`$ with a unique minimizer up to isomorphism. Rank $`4`$ gives the explicit packing value $`P(h,2)=\lfloor h/2\rfloor`$.
 
 ## Geometry of paving hyperplanes
 

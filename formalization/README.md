@@ -51,6 +51,11 @@ companion claims in a proof packet are formalized.
 
 ## Results from the Dot branch
 
+**Fewest bases of coloopless paving matroids (Wave 49.1).**
+[`Wave49_1`](KiwiLean/Wave49_1.lean) checks the exact extremal packing formula and its equality cases,
+the rank-three formula and uniqueness up to relabeling, the fixed-line refinement,
+and the rank-four packing value. Replay with `bash replays/check-wave49-1.sh`.
+
 **The Feigenbaum spectral limit and radius (Wave 11.F).**
 [`Wave11F`](KiwiLean/Wave11F.lean) checks uniform convergence of the
 empirical adjacency CDFs to a continuous limit with explicit error,
