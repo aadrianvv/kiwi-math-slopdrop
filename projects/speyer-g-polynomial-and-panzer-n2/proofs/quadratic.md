@@ -1,6 +1,6 @@
 # Quadratic nonnegativity in arbitrary rank
 
-> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/p2a.md)
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/p2a.md) · [Lean theorem and replay](../LEAN-P2A-REPLAY.md)
 
 **Theorem.** For every matroid $`M`$, $`[t^2]g_M(t)\ge 0`$. For any connected minor $`N`$ of a connected matroid $`M`$, each with at least two elements, $`[t^2]g_M(t)\ge [t^2]g_N(t)`$.
 

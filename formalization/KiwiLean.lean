@@ -16,3 +16,4 @@ public import KiwiLean.Wave19_1
 public import KiwiLean.Wave5_6
 public import KiwiLean.Wave5_6Identity
 public import KiwiLean.Audit2_5Feigenbaum
+public import KiwiLean.SpeyerP2aFull
