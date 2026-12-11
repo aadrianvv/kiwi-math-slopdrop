@@ -1,7 +1,7 @@
 > **ID:** `Wave 4.5` · **Category:** Result on Externally Posed Problem
 > **Field:** Posets, set systems and topology · **Source Year:** 2015
 > **Target / Source:** [Mirzakhani–Vondrák, Sperner's Colorings, Hypergraph Labeling Problems and Fair Division, SODA 2015, §8](https://theory.stanford.edu/~jvondrak/data/Sperner-SODA.pdf)
-> **Verification Status:** 🟡 Lean checks the arbitrary-triangulation weighted lower bound and its mesh-q corollary; the Euclidean grid specialization uses the source coordinate-spread bound. See [exact scope and replay](../../../formalization/WAVE4-5-SPERNER-SCOPE.md).
+> **Verification Status:** ✅ Lean checks the ranked weighted and mesh lower bounds for geometric triangulations, plus the explicit lattice triangulation and matching growth order on the Section 6 grid. See [exact scope and replay](../../../formalization/WAVE4-5-SPERNER-SCOPE.md).
 > **Scope & Prior-Work Credit:** Credits Calvo Pascual et al. (Aug 28, 2026, Thms. 1.1–1.2) for j=2 on their regular lattice triangulation. Retained scope: general j and arbitrary fine subdivisions / weighted mesh.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-4-5.md)

@@ -1,4 +1,4 @@
-import KiwiLean.Wave4_5SpernerSupport.DiameterBound
+import KiwiLean.Wave4_5SpernerSupport.KuhnBounds
 
 #print axioms KiwiLean.Wave4_5.bary_det_boundary
 #print axioms KiwiLean.Wave4_5.facetLedger_of_face_coefficients
