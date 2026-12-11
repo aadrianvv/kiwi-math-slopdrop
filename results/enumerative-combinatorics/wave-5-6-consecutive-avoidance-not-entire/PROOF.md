@@ -1,7 +1,7 @@
 > **ID:** `Wave 5.6` · **Category:** Result on Externally Posed Problem
 > **Field:** Permutations, words and enumeration · **Source Year:** 2012
 > **Target / Source:** [Elizalde–Noy, arXiv:1210.6061, Q7.2](https://arxiv.org/abs/1210.6061)
-> **Verification Status:** 🟡 Partial or premise-relative Lean 4 verification · [exact scope and replay](../../../formalization/SCOPES.md)
+> **Verification Status:** ✅ Lean 4 checks the full ranked result and pole conclusions · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Negative answer in the pure u=0 setting of Elizalde–Noy Q7.2 (distinct from Ehrenborg’s meromorphic continuation).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-5-6.md)
@@ -62,6 +62,9 @@ Initial searches used the exact pattern, the question number, and the equivalent
 Further credit: the meromorphic continuation and the reduction of Question 7.2 to the existence of zeros of $`P_\sigma(0,z)`$ are Ehrenborg's (2014, Theorem 1.1 and Proposition 2.1); Pringsheim's theorem and Cauchy–Hadamard are classical. Elizalde's survey ([arXiv:1504.07265](https://arxiv.org/abs/1504.07265), §5.1) still lists the entireness of $`\omega_\sigma(0,z)`$ as unknown. The verification campaign repeated the search in December 2026 (arXiv title search for "consecutive patterns" through 2026-12, the survey above, Beaton–Conway–Guttmann arXiv:1704.08839, web search for the question and for "not entire") and found no earlier negative or positive answer. A comparison against public proof-agent repositories could not be repeated from the campaign environment.
 
 ## Reproducibility
+
+[Lean 4](../../../formalization/KiwiLean/Wave5_6Continuation/FullPole.lean) checks the literal 254163 counterexample, including its negative pole at radius at most 8, and the pole family for every even length from six and for the lengths outside the two stated exceptional sequences. The continuation of the actual pure avoidance generating function is proved in Lean; it is no longer an external premise. [Proof scope and replay](../../../formalization/WAVE5-6-POLE-SCOPE.md).
+
 
 The proof is pure mathematics; every shift set is checked by hand in the text. The bundled [`checks/check_consecutive_not_entire.py`](checks/check_consecutive_not_entire.py) re-verifies the shift sets, the periodic windows and the merge construction for many parameters, and the campaign added [`checks/independent_series_check.py`](checks/independent_series_check.py), which computes the avoidance counts of 254163 by a rank-vector transfer method and checks $`1/P_\sigma(0,z)=1-z-R_\sigma(-1,z)`$, the absence of cancellation and the nonnegativity of the coefficients of $`\omega_\sigma(0,-z)`$ through $`z^{14}`$. Both are `SANITY-ONLY`. Commands and expected output: [`checks/REPLAY.md`](checks/REPLAY.md).
 

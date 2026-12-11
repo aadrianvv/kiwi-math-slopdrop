@@ -6,7 +6,7 @@ Standalone proposed answers to externally posed problems — and explicitly scop
 
 | Field | Folder | Results | Status Summary |
 |---|---|---:|---|
-| **Permutations, Words & Enumeration** | [`enumerative-combinatorics/`](enumerative-combinatorics/README.md) | 48 | 1 🖥️ · 18 ⚙️ · 16 ⬜ · 9 🟡 · 1 🟢 · 3 ✅ |
+| **Permutations, Words & Enumeration** | [`enumerative-combinatorics/`](enumerative-combinatorics/README.md) | 48 | 1 🖥️ · 18 ⚙️ · 16 ⬜ · 8 🟡 · 1 🟢 · 4 ✅ |
 | **Graphs, Algorithms & Games** | [`graphs-and-algorithms/`](graphs-and-algorithms/README.md) | 42 | 4 🖥️ · 15 ⚙️ · 6 ⬜ · 6 🟡 · 2 🟢 · 9 ✅ |
 | **Discrete Geometry & Tilings** | [`discrete-geometry-and-tilings/`](discrete-geometry-and-tilings/README.md) | 21 | 4 🖥️ · 4 ⚙️ · 6 ⬜ · 2 🟡 · 5 ✅ |
 | **Posets, Set Systems & Topology** | [`posets-and-topology/`](posets-and-topology/README.md) | 12 | 8 ⬜ · 2 🟡 · 2 ✅ |

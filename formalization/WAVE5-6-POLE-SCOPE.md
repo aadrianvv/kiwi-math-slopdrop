@@ -1,41 +1,22 @@
-# Wave 5.6: pole locations for consecutive-pattern avoidance
+# Wave 5.6: unconditional pole locations for consecutive-pattern avoidance
 
-The already checked negative answer to Elizalde–Noy Question 7.2 is
-unchanged. This patch verifies the further pole-location assertions,
-relative to the published meromorphic continuation of the avoidance
-EGF. Nothing changes the ranking or badge.
+Replay: `bash formalization/replays/check-wave5-6-full-poles.sh`.
+Entry: [`KiwiLean.Wave5_6Continuation.FullPole`](KiwiLean/Wave5_6Continuation/FullPole.lean).
 
-Replay: `bash formalization/replays/check-wave5-6-poles.sh`.
-Entry: `KiwiLean.Wave5_6PoleLocation`.
+Lean proves the meromorphic continuation of the actual pure avoidance EGF
+for every pattern of length at least two. For 254163, its reciprocal has a
+negative-axis pole at its Taylor radius, at most eight. Every even length
+from six admits a pattern with a negative-axis pole; the checked family
+outside the two exceptional sequences has poles on the corresponding
+rotated rays. The original question is about entireness, not a classification
+of all patterns or all poles.
 
-## Checked
-
-- The Pringsheim boundary argument for a positive finite scalar radius.
-  A nonnegative binomial translation identity (valid even for infinite
-  sums) implies that re-centering inside the disc cannot increase the
-  available radius in the positive direction. A hypothesized analytic
-  extension from the left at the positive boundary would increase it,
-  a contradiction. A meromorphic germ agreeing on the left therefore
-  has negative meromorphic order, rather than a removable defect.
-- The actual rotated reciprocal Taylor series agrees with a
-  nonnegative cluster series after an affine correction and nonzero
-  scalar factor. The cluster radius equals the reciprocal radius.
-  The meromorphic identity theorem transfers agreement of germs at zero
-  to agreement across the Taylor disc in normal form. Pole order is
-  preserved by rotation and the analytic affine correction.
-- In the literal 254163 case the reciprocal has a pole at −R for
-  0 < R ≤ 8, conditional only on the continuation input. For every
-  even length from six a pattern has a pole on that negative real
-  ray. For the density-one family outside the two sparse classes, the
-  pole is on the appropriate exp(iπ/d) ray. The combinatorial overlap
-  and growth inputs for these families are already checked in
-  `KiwiLean.Wave5_6FullFamily`.
-
-## External input
-
-[Ehrenborg, Theorem 1.1 (2014)](https://www.ms.uky.edu/~jrge/papers/Ehrenborg_On_the_generating_function_for_consecutively_weighted_permutations.pdf)
-supplies a global meromorphic continuation of the pure avoidance EGF
-agreeing with its germ at zero. This existence theorem is not
-formalized here. Inversion, normalization, and the pole deduction
-from that continuation are kernel-checked. The check does not assert
-a full Lean proof of the published continuation theorem.
+The continuation uses the transfer-operator method of
+[Ehrenborg (2014), Theorem 1.1](https://www.ms.uky.edu/~jrge/papers/Ehrenborg_On_the_generating_function_for_consecutively_weighted_permutations.pdf).
+Lean checks the uniform-cube moments against the permutation counts,
+approximates a power of the transfer operator by finite-rank operators,
+and obtains the resolvent continuation with finite-matrix adjugates and
+the meromorphic identity theorem. The already checked cluster and
+Pringsheim arguments now apply without a continuation premise. No external
+certificate is used. The separate inflation construction is not needed for
+the ranked result.

@@ -231,6 +231,12 @@ large even at exponent two. The separate abelian effectiveness companion
 is not formalized. [Replay](replays/check-wave19-1.sh) or see the
 [proof packet](../results/discrete-geometry-and-tilings/wave-19-1-product-simplex-exact-triangulation-denominator/PROOF.md).
 
+**Unconditional pole locations for consecutive avoidance (Wave 5.6).**
+[`FullPole`](KiwiLean/Wave5_6Continuation/FullPole.lean) checks the
+continuation of the actual avoidance EGF via the finite-rank approximation
+of a cube transfer operator. It removes the former meromorphic-continuation
+premise from the pole results. [Scope and replay](WAVE5-6-POLE-SCOPE.md).
+
 **Full Lean negative answer to Elizalde–Noy Question 7.2 (Wave 5.6).**
 The [reciprocal avoidance series](KiwiLean/Wave5_6Identity.lean) for
 the consecutive pattern 254163 does not converge at 9. Lean proves the
