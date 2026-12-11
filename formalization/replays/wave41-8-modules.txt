@@ -1,0 +1,16 @@
+KiwiLean/WeightEnumerator/Wave41_8Parity
+KiwiLean/WeightEnumerator/Wave41_8Clause
+KiwiLean/WeightEnumerator/Wave41_8Filter
+KiwiLean/WeightEnumerator/Wave41_8Factor
+KiwiLean/WeightEnumerator/Wave41_8Weights
+KiwiLean/WeightEnumerator/Wave41_8Code
+KiwiLean/WeightEnumerator/Wave41_8Enumerator
+KiwiLean/WeightEnumerator/Wave41_8Selector
+KiwiLean/WeightEnumerator/Wave41_8Counts
+KiwiLean/WeightEnumerator/Wave41_8Reduction
+KiwiLean/WeightEnumerator/Wave41_8Matrix
+KiwiLean/WeightEnumerator/Wave41_8Verifier
+KiwiLean/WeightEnumerator/Wave41_8Radix
+KiwiLean/WeightEnumerator/Wave41_8Membership
+KiwiLean/WeightEnumerator/Wave41_8Headline
+KiwiLean/Wave41_8

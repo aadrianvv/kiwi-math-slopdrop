@@ -51,6 +51,13 @@ companion claims in a proof packet are formalized.
 
 ## Results from the Dot branch
 
+**The one-column binary code comparison (Wave 41.8).**
+[`Wave41_8`](KiwiLean/Wave41_8.lean) checks the explicit CNF reduction
+into two binary generator matrices, including their exact polynomial
+and evaluation-at-two equivalences, plus finite witness counting.
+The complexity-class interpretation is not yet a Lean theorem.
+Replay with `bash replays/check-wave41-8.sh`.
+
 **Sharp clumsy-packing density for connected palettes (Audit A4).**
 [`AuditA4`](KiwiLean/AuditA4.lean) checks the finite synchronized-forest
 and blocker-charge argument on a torus, the boundary transfer to

@@ -1,9 +1,9 @@
 > **ID:** `Wave 41.8` · **Category:** Result on Externally Posed Problem
 > **Field:** Algebra and coding · **Source Year:** 2025
 > **Target / Source:** [MathOverflow 498913](https://mathoverflow.net/q/498913)
-> **Verification Status:** ⚙️ Computational checks bundled ([`checks/binary-weight-enumerator-equality.py`](checks/binary-weight-enumerator-equality.py), [`checks/independent_random_instances.py`](checks/independent_random_instances.py); replay in [`checks/REPLAY.md`](checks/REPLAY.md)) · Lean 4 not started
+> **Verification Status:** 🟡 Partial Lean 4 coverage. The exact one-column reduction, both equivalences, the output-size bound, and the finite witness counts check. Polynomial-time machine modeling and the complexity-class closure steps are outside Lean. [Scope and replay](../../../formalization/SCOPES.md).
 > **Scope & Prior-Work Credit:** Retains C_=P-completeness for equality (distinguished from prior evaluation hardness; promised code equivalence unclaimed).
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened. The exact reduction is kernel-checked; the complexity-class claim is not; peer review remains open.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-41-8.md)
 
 ---
