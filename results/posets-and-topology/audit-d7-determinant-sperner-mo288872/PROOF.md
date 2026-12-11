@@ -1,16 +1,22 @@
 > **ID:** `Audit D7` · **Category:** Result on Externally Posed Problem
 > **Field:** Posets, set systems and topology · **Source Year:** 2017
 > **Target / Source:** [Zach Teitler, MathOverflow 288872 Q2](https://mathoverflow.net/questions/288872/poset-of-nonvanishing-minors-of-a-matrix)
-> **Verification Status:** ⬜ Pure proof · Lean 4 not started
+> **Verification Status:** ✅ Full ranked claim · [Lean 4 alternative witness](../../../formalization/KiwiLean/AuditD7/RationalWitness.lean)
 > **Supporting Proofs:** [`supporting/root-determinant-sperner-audit.md`](supporting/root-determinant-sperner-audit.md)
 > **Scope & Prior-Work Credit:** Scoped strictly to ordinary unweighted determinant minors (MO 288872 Q2), not Q1 or permanent layers (the permanent version is already proved in lefttosolve2/open-math-agents). The ranked theorem uses the explicit rational construction. The supporting audit separately discusses a characteristic-two witness and a field-by-field extension.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened and not peer-reviewed; the full ranked claim has a kernel-checked alternative witness.
 
 ---
 
 # The ordinary determinant-minor Sperner property is false (MO288872)
 
 A counterexample exists over the rationals, and can be made an integer matrix by clearing denominators. This answers exactly the determinant instance of question 2 in [Zach Teitler, MO288872 (2017)](https://mathoverflow.net/questions/288872/poset-of-nonvanishing-minors-of-a-matrix). An explicit antichain exceeds *every* rank size. The source's separate questions about describing width in general and classifying realizable posets are not answered. This is not a permanent counterexample, nor just a failure of normalized matching. It is consistent with the earlier strongly Rayleigh support and determinant-squared weighted results in Wave42.7.
+
+## Lean verification
+
+The [Lean proof](../../../formalization/KiwiLean/AuditD7/RationalWitness.lean) checks the full ranked statement using a direct 15-row integer seed, rather than formalizing the sevenfold series construction below. The seed retains the Huh–Schröter–Wang row types with unequal multiplicities; its nonzero five-column and six-column minors are certified in Lean's kernel. If each of the five mandatory columns has `L` labeled copies and the optional column has two, the checked antichain contains `956 L^5` minors. Every rank contains at most `952 L^5 + 2^15 * 3 * ((L+1)^5-L^5)`, strictly fewer for `L ≥ 2^23`. The rational version is checked via the integer-to-rational embedding. This verification covers neither permanent minors nor other fields.
+
+A [separate exact replay](checks/direct-witness.py) counts every layer by column type at `L = 679`, giving a 15 × 3,397 witness. This smaller replication factor is not claimed to be kernel-verified and is not an input to the Lean proof.
 
 ## 1. A rational seed with positive correlation
 

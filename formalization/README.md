@@ -220,3 +220,16 @@ computational oracle. The negative-real pole and infinite counterexample
 family are separate and not formalized. See the
 [proof packet](../results/enumerative-combinatorics/wave-5-6-consecutive-avoidance-not-entire/PROOF.md)
 and [Elizalde–Noy, Question 7.2](https://arxiv.org/abs/1210.6061).
+
+## Audit D7: determinant-minor Sperner counterexample
+
+From this directory, build the dependency chain and then replay the final theorem
+with warnings treated as errors:
+
+```sh
+lake build KiwiLean.AuditD7.RationalWitness
+lake env lean -DwarningAsError=true KiwiLean/AuditD7/RationalWitness.lean
+```
+
+The bundled numerical slabs prove the seed counts with `decide +kernel`. The
+formal result does not call Python or rely on a separately executed certificate.

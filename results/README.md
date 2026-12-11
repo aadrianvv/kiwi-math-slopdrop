@@ -9,7 +9,7 @@ Standalone proposed answers to externally posed problems — and explicitly scop
 | **Permutations, Words & Enumeration** | [`enumerative-combinatorics/`](enumerative-combinatorics/README.md) | 48 | 1 🖥️ · 18 ⚙️ · 16 ⬜ · 9 🟡 · 1 🟢 · 3 ✅ |
 | **Graphs, Algorithms & Games** | [`graphs-and-algorithms/`](graphs-and-algorithms/README.md) | 42 | 4 🖥️ · 15 ⚙️ · 6 ⬜ · 6 🟡 · 2 🟢 · 9 ✅ |
 | **Discrete Geometry & Tilings** | [`discrete-geometry-and-tilings/`](discrete-geometry-and-tilings/README.md) | 21 | 4 🖥️ · 4 ⚙️ · 6 ⬜ · 2 🟡 · 5 ✅ |
-| **Posets, Set Systems & Topology** | [`posets-and-topology/`](posets-and-topology/README.md) | 12 | 9 ⬜ · 2 🟡 · 1 ✅ |
+| **Posets, Set Systems & Topology** | [`posets-and-topology/`](posets-and-topology/README.md) | 12 | 8 ⬜ · 2 🟡 · 2 ✅ |
 | **Number Theory & Additive Combinatorics** | [`number-theory-and-additive/`](number-theory-and-additive/README.md) | 13 | 1 🖥️ · 3 ⚙️ · 4 ⬜ · 1 🟡 · 1 🟢 · 3 ✅ |
 | **Algebra & Coding** | [`algebra-and-coding/`](algebra-and-coding/README.md) | 12 | 3 ⚙️ · 2 ⬜ · 3 🟡 · 1 🟢 · 3 ✅ |
 | **Analysis, Probability & Optimization** | [`analysis-probability-and-optimization/`](analysis-probability-and-optimization/README.md) | 9 | 5 ⚙️ · 2 ⬜ · 1 🟡 · 1 ✅ |
