@@ -204,8 +204,12 @@ simplices, using mathlib's geometric simplicial complexes over the reals.
 Lean proves the stronger necessary divisibility by the regular action's
 size in each equal factor. The proof uses a smallest face containing the
 fixed barycenter and the affine dependence of a nondegenerate rectangle.
-The sufficiency/regularity direction in the exact-denominator theorem and
-the separate effectiveness clause are not formalized. See the
+[`Wave19_1Lifting`](KiwiLean/Wave19_1Lifting.lean) checks regular sufficiency,
+including the supporting planes and projected lower faces.
+[`Wave19_1Exact`](KiwiLean/Wave19_1Exact.lean) proves that the least
+denominator is |H| and that its ratio to the exponent can be arbitrarily
+large even at exponent two. The separate abelian effectiveness companion
+is not formalized. [Replay](replays/check-wave19-1.sh) or see the
 [proof packet](../results/discrete-geometry-and-tilings/wave-19-1-product-simplex-exact-triangulation-denominator/PROOF.md).
 
 **Full Lean negative answer to Elizalde–Noy Question 7.2 (Wave 5.6).**
