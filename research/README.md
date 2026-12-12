@@ -600,6 +600,10 @@ The [random crossing number](early/tangle/PROOF.md) refines the 2016 order estim
 
 The [fixed disk argument](early/cycles/cycles.md) gives exponential moments in a coupling and the critical asymptotic for the limiting series, addressing two conjectures of [Lundberg (2020)](https://arxiv.org/abs/2007.00724v1). The [extension](early/cycles/beyond.md) counts actual limit cycles at and beyond radius one under an explicit smallness condition. The [literature notes](early/cycles/cycles-prior.md) separate this from earlier work on bifurcating cycles.
 
+## 127. Frequently visited boundary sites
+
+The [boundary argument](early/boundary/PROOF.md) treats [Okada’s 2016 Open Problem 1](https://arxiv.org/abs/1606.03787) for a fixed nonempty pattern. It also gives a Poisson approximation with lattice oscillations for the ordinary inner boundary and a joint limit recording visit counts, times and locations. The [literature notes](early/boundary/PRIOR.md) identify the earlier first-order results. Moving targets remain outside this result.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
