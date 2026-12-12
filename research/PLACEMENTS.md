@@ -66,6 +66,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 4 | [Exact minimum booksize on density intervals](early/booksize/PROOF.md) | For every interior grid density, an integer test to its right and a square-root law with sharp leading constant. Depends on the proposed stability result. |
 | 4 | [Oscillation of random-walk subsequences](early/walks/oscillation.md) | Every subsequential logarithmic exponent in $[0,3/2]$ for generic centered bounded laws and Bernoulli parameters. [Almost every parameter by measure](early/walks/rotation.md) gives only $3/4$. |
 | 4 | [High-dimensional grid orders](early/grids/PROOF.md) | Extension counts to $\exp(o(N))$ factors uniformly in the side length and a limiting profile for Cooper’s pits. [Three averages](early/grids/window.md) give unimodality. |
+| 4 | [Combinatorial batch codes with fixed item excess](early/batch/PROOF.md) | Sharp leading correction for all fixed excesses as $k,m-k\to\infty$ and an [eventual exact formula](early/batch/exact.md) for three extra items with $m-k\ge\sqrt{2k}$. See [prior work](early/batch/PRIOR.md). |
 | 5 | [Even cycles with leaves](graphs/PROOF.md) | Exact diagonal Ramsey formula for all covered cycle lengths and leaf counts. |
 | 5 | [Neighbourly codes](topology/PROOF.md) | Proposed sharp bound and uniqueness at all weights, extending known finite ranges. |
 | 5 | [Period sets of words](early/periods/PROOF.md) | A relative asymptotic for the Guibas–Odlyzko counts via binary partitions, with a continuous periodic factor and limit laws. |

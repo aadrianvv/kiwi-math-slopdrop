@@ -474,6 +474,10 @@ The [central-window proof](early/inversions/inversion.md) identifies the limitin
 
 For [first reversal](early/inversions/reversal.md) the proposed equivalent for the exponent is $K(1)N^4/(4N!)$ with the orthant constant from §90. A [surface estimate](early/inversions/separate.md) separates the coefficient strictly from (30). A [separate calculation](early/inversions/cone.md) evaluates the circular cone of exactly equal solid angle. See [sources and checks](early/inversions/PRIOR.md).
 
+## 98. Combinatorial batch codes with a fixed excess of items
+
+The [construction](early/batch/PROOF.md) treats the minimum number of copies of $m+s$ items on $m$ servers when every $k$ distinct items must be retrievable with at most one read per server. It gives the leading correction to $m+k$ for every fixed $s\ge3$ as $k,m-k\to\infty$. For $s=3$, $m-k\ge\sqrt{2k}$ and all sufficiently large $k$, the [exact formula](early/batch/exact.md) is $m+k+\lceil2\sqrt{2(k-1)}\rceil$. The [historical comparison](early/batch/PRIOR.md) discusses the 2008 question, the 2011 lower bound and remaining uncertainty about a 2026 paper. The [finite check](early/batch/check.py) covers the construction only.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
@@ -511,6 +515,7 @@ python3 research/early/extensions/switch_check.py
 python3 research/early/grids/check.py
 python3 research/early/grids/check_single.py
 python3 research/early/laggard/check.py
+python3 research/early/batch/check.py
 python3 research/early/rooks/checkcover.py
 python3 research/early/rooks/verify_flags.py
 python3 research/early/partitions/check.py
