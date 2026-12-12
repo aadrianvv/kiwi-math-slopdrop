@@ -4,6 +4,7 @@
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/online_embedding_alternating.py`](checks/online_embedding_alternating.py)) · Lean 4 not started
 > **Scope & Prior-Work Credit:** Rigorous proof of the alternating online-embedding constant (Aug 2026 source gave numerical/conjectural value).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-31-8.md)
 
 ---
 
@@ -89,6 +90,14 @@ I_\infty(D)=D(B-A)-(B^2-A^2)/2-\log(B/A)
 
 The right-hand side is strictly decreasing from infinity to zero; its derivative is $`-(1-x)^2/(2x^2)`$. The derivative of the proposed objective has the sign of $`2x(1-\log x)-(1-x^2)`$, i.e. the sign of $`1-I_\infty(D(x))`$. Thus the minimum is uniquely at $`x_*`$. There $`1-\log x_*=(1-x_*^2)/(2x_*)`$, and the objective is $`(1+x_*)^2/(16x_*)=D^2/16`$. This is exactly the source's formula (natural logarithms).
 
+## Prior work and what is new
+
+The Bellman recursion (source Theorem 1.1), the definition of $`\mathrm{Alt}_n`$ (Definition 1.9) and the conjectured variational expression with value $`\approx0.4883`$ (Conjecture 1.10(1)) are the source's; its Theorem 1.5 bound $`c_-\le0.48867`$ is consistent with $`c_\mathrm{alt}\approx0.48832`$. For the identity pattern ($`p=0`$ along the whole spine) the analogous one-step recursion was analysed by [Arlotto–Mossel–Steele, *Quickest online selection of an increasing subsequence of specified size*, Random Structures Algorithms 49 (2016) 235–252, arXiv:1412.7985](https://arxiv.org/abs/1412.7985), Theorem 1: $`n^2/2\le\beta(\mathrm{Id}_n)\le n^2/2+n\log n`$. What is new here is the large-continuation expansion of $`F(p,\cdot)`$ for a nonzero left cost, the resulting existence and evaluation of $`c_\mathrm{alt}`$ with the $`n\log n`$ term, and the periodic-block extension (which for $`\tau=(1)`$ gives $`\beta(\mathrm{Id}_n)=n^2/2+\tfrac16n\log n+O(n)`$, sharpening the AMS upper bound; log-order expansions for the dual maximal-length problem are in Gnedin–Seksenbayev, arXiv:1904.11213; not separately claimed, and not separately searched).
+
 **Prior scope.** The Bellman theorem and the conjectured leading expression are credited to the source. Targeted searches for the title/arXiv ID, conjecture and constant, including public proof registries, found no matching proof. The code only checks the algebra and asymptotic expansion; it does not count numerical comparisons as proof of the remaining minimization clauses.
 
-**Replay.** checks/online_embedding_alternating.py used 55-decimal independent integration to check 42 finite Bellman values and both expansion terms across six fixed left subtree costs, also matching the variational evaluation. The numerical shortlist additionally found no split beating the alternating update through size 250 in floating point; this is only an exploratory screen for clauses 2–3.
+## Reproducibility
+
+Role: **SANITY-ONLY** — the proof uses no computation. Command (from this directory): `python3 checks/online_embedding_alternating.py` (needs `mpmath`; about 2–4 s). It uses 55-decimal integration to solve 42 finite Bellman equations $`F(p,t^2)`$ (six left costs $`p\in\{0,1,2,5,11,25\}`$, seven values of $`t`$ up to $`2^{20}`$) and checks both expansion terms $`D_p,E_p`$ and the drift $`C_p`$, then checks the variational evaluation. Expected output: `42 independent finite Bellman integrals` and `x* 0.1774410392985264142052492 constant 0.488319742189112659899207 log coefficient 0.1588798281260751065994714`.
+
+The original text also reported an exploratory floating-point screen (no split beating the alternating update through size 250) bearing on clauses 2–3; that screen is **not bundled** and supports no claim here.

@@ -2,8 +2,9 @@
 > **Field:** Number theory and additive combinatorics · **Source Year:** 2024
 > **Target / Source:** [MathOverflow 481912](https://mathoverflow.net/q/481912)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/weighted_fractional_sums.py`](checks/weighted_fractional_sums.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** Credits open-math-agents Lean proof of C(3)=zeta(2)/2 and Cohen’s 2024 MO conjecture; retained scope is the general-m limit and residual quantitative bounds.
+> **Scope & Prior-Work Credit:** Credits the Left to Solve / open-math-agents Lean proof of C(3)=ζ(2)/2 (2026-11-29) and Cohen’s 2024 MO conjectured C_m; retained scope is the general-m limit (Cohen's formula), K_m, the parity correction, and the quantitative error bounds.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-37-3.md)
 
 ---
 
@@ -167,15 +168,48 @@ Sum from h_2 and substitute the harmonic-term constants to obtain K_m.
 The formula for D_1 is the harmonic doubling identity and for r>1
 follows by restricting the zeta series to odd integers.
 
-## Priority and limits
+## Prior work and what is new
 
-The source contains Cohen's numerical conjecture for C_m, not a proof.
-The other listed numerical constants and divisor-error guesses are
-also not asserted as proved there. The ingredients (Dirichlet's divisor
-identity, Wallis, classical derivative estimates, finite harmonic
-tails) are standard. The specific arbitrary-m endpoint cancellation,
-constants, and parity correction are the scoped contribution.
-Targeted searches by source/title and nearest-integer terms and an
-internal duplicate gate did not find an exact matching prior result.
-No certified priority claim. All four displayed formulas are asymptotic
-for fixed m, not uniform in m.
+- **Source.** The question is [MathOverflow 481912](https://mathoverflow.net/q/481912)
+  (Babar, 6 Nov 2024): the limit C(3)=ζ(2)/2, the existence of C(m) for m≥3 with an
+  error exponent θ_m, and the four-family conjecture "PS 2" with numerical K_2, K_3, K_4.
+  The closed form of C_m is H. Cohen's numerical conjecture (answer of 13 Nov 2024 on the
+  same page; C(4) first in a comment). No answer on the page proves any of it.
+- **The case m=3 was proved before this writeup.** The m=3 limit ζ(2)n+log n−S_3(n)/n→ζ(2)/2
+  was proved in Lean 4 at Left to Solve, [lefttosolve.com/p/mo-481912](https://lefttosolve.com/p/mo-481912)
+  (credited to @xor2k, 2026-11-29, open-math-agents pull request 76175; Lean name
+  `OMA.S_mo_481912.main`, formal statement `statements/mo-481912.lean`). That page also
+  labels the statement a "known result … already proved in the literature" without naming
+  the literature; the campaign could not trace such a publication.
+- **Standard ingredients.** Dirichlet's divisor identity for A(x); the moments
+  ∫_0^1 t^j{1/t}dt = 1/j−ζ(j+1)/(j+1) quoted in the question (Riemann-sum versions are e.g.
+  Alabdulmohsin, *Arab. J. Math.* 7 (2018) 1–8, Thm. 3, arXiv:1701.04883); van der Corput's
+  second- and third-derivative tests in the form NΛ^(1/6)+N^(1/2)Λ^(−1/6) (Titchmarsh,
+  *The Theory of the Riemann Zeta-Function*, Thms. 5.9 and 5.11; explicit version in
+  O. Robert, *Indag. Math.* 27 (2016) 559–589); the Kusmin–Landau / Euler-summation
+  first-derivative estimate; Wallis's product; finite harmonic tails. The value
+  ∫_0^1‖1/x‖dx=log(4/π) is classical.
+- **What this writeup adds.** The endpoint subtraction G_m that reduces every fixed m to the
+  unweighted base sums with an O_m(log n) loss; hence C(m) for all m≥3 (confirming Cohen's
+  formula) with error O(1+|Δ(n)|+|Δ(n/2)|+log n), the closed forms of K_m, the parity
+  correction (−1)^n for T_m and V_m (the source's T_m, V_m formulas fail for odd n and
+  every m≥2), and the O(n^(3/10)) bounds for the nearest-integer families. Targeted searches
+  by source/title and nearest-integer terms, and the campaign's searches (see the review
+  report), found no earlier general-m result.
+
+All four displayed formulas are asymptotic for fixed m, not uniform in m. The optimal error
+exponent of the nearest-integer families is not claimed.
+
+## Reproducibility
+
+Computation role: **SANITY-ONLY** (the proof uses no computation). From the repository root:
+
+```
+python3 results/number-theory-and-additive/wave-37-3-weighted-fractional-and-nearest-sums/checks/weighted_fractional_sums.py
+```
+
+Requires `mpmath`. It evaluates S_m, T_m, U_m, V_m exactly (35-digit arithmetic) for
+n ∈ {1000, 1001, 5000, 5001, 20000, 20001} and 0≤m≤6, compares each with the main terms
+above (asserting |error|/n < 0.08; the printed n=20001 errors are ≈10^(−3) or less) and
+checks the sign (−1)^n of T_m, V_m for m≥2. Expected last line: `All 168 numerical
+asymptotic and parity comparisons passed`; runtime 5–25 s.

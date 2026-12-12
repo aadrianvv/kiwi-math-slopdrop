@@ -86,7 +86,7 @@ the role of the script (does the proof rely on it, or is it exploratory?).
 | Entry | Script | What happens |
 |---|---|---|
 | Wave 35.3 | `checks/restricted_permutations_tracks.py` | exits 2: "provide n or --check" |
-| Wave 55.5 | `checks/generate_totally_balanced.py` | exits 2: argument `n` required |
+| Wave 55.5 | `checks/generate_totally_balanced.py` | exits 2: argument `n` required. **Resolved by the review:** run `python3 checks/generate_totally_balanced.py <n>` (documented in PROOF.md). |
 | Wave 55.8 | `checks/dyck-multi-avoidance.py` | exits 2: argument `pattern` required |
 | Wave 52.2 | `checks/verify_finite_clumsy_l.py` | exits 2: argument `mode` required |
 | Wave 52.3 | `checks/verify_finite_clumsy_t.py` | exits 2: argument `mode` required |
@@ -94,7 +94,7 @@ the role of the script (does the proof rely on it, or is it exploratory?).
 | Wave 52.5 | `checks/verify_finite_clumsy_l.py` | exits 2: argument `mode` required. Same question. |
 | Wave 52.5 | `checks/verify_king_no_three.py` | `OSError: libz3.so.4` not found (the pip `z3-solver` package does not provide it). Can it use the `z3` Python module instead? |
 | Audit 2.3 | `checks/covers-sextic-screen.py` | `IndexError` at start (missing argument?). The review found the proof does not use this exploratory screen. |
-| Wave 59.7 | `checks/tree-diameter-prufer.py` | `IndexError` at start (missing argument?) |
+| Wave 59.7 | `checks/tree-diameter-prufer.py` | `IndexError` at start (missing argument?). **Resolved by the review:** run `python3 checks/tree-diameter-prufer.py 6` (documented in `checks/REPLAY.md`). |
 | Wave 16.2 | `checks/replay_pancake_overlap.py` | still running at 150 s. What is the expected runtime? |
 | P2 | `finite/nonaffine/enumerate_speyer_dense_pentagon_cosets.py`, `…_greedy.py` | `IndexError` at start (missing argument?) |
 | P2 | `rank-seven-conditional/shore-checks/explore_speyer_two_triangles_dependent_supports.py`, `search_speyer_high_score_prefix.py` | `JSONDecodeError` at start (expects input on stdin or a file?) |
@@ -127,11 +127,11 @@ it is not in the archive; the sentence will then be reworded to "not bundled".
 
 | Line | Original wording (verbatim) | Status |
 |---|---|---|
-| 5 (Interchangeable blocks) | "A separate exact replay passed 808 small cases plus three Fano-lift fixtures." | Not bundled. |
+| 5 (Interchangeable blocks) | "A separate exact replay passed 808 small cases plus three Fano-lift fixtures." | Replaced by a pointer to the new bundled check `checks/verify-clone-terminal-flat-small.py`; the original replays are still wanted. |
 | 6 (Quadratic) | "The independent localization replay checked 180 marked identities, including disconnected deletions." | Replaced by a pointer to the new bundled check `checks/verify-quadratic-penultimate-small.py`; the original replay is still wanted. |
 | 7 (Nominal penultimate) | "The quick exact replay independently passed 46 cases, plus three crowding zeroes, testing 318 cells with Boolean dimensions 0–3. The wider rerun reached a time limit and is not claimed complete." | Same. |
-| 10 | "Independent replay passed 18 marked/unmarked checks, together with the imported localization checks." | Not bundled. |
-| 11 | "The earlier untransformed replay passed 1,227 marked cases." | Not bundled. |
+| 10 | "Independent replay passed 18 marked/unmarked checks, together with the imported localization checks." | Replaced by a pointer to the new bundled check `checks/verify-clone-terminal-flat-small.py`; the original replays are still wanted. |
+| 11 | "The earlier untransformed replay passed 1,227 marked cases." | Replaced by a pointer to the new bundled check `checks/verify-clone-terminal-flat-small.py`; the original replays are still wanted. |
 | 19 | "independently replayed representative vectors" (finite catalogue) | Which vectors, with what script? |
 
 The other two projects were checked for the same problem: every replay named in
@@ -215,10 +215,51 @@ entries already there, and all of them are placed in the single ranking.
   reports 13 false positives, which are formulas inside brackets or paths quoted in review
   reports and were there before the move; anything beyond those is a real broken link.
 
+## L. Found in the second phase of the review (from 11 December 2026)
+
+Items the reviewers could not settle from the repository or from the open web.
+
+| Entry | What is needed |
+|---|---|
+| Wave 51.6 | The "Prior and scope" section cites an "attached uniformity-three computation" that is not bundled. Supply it, or confirm the sentence should go. |
+| Wave 59.2 | The proof mentions a forward-difference check that is not bundled. Low priority: Lean covers the claim. |
+| Wave 36.1 | The credit line says a prior Lean proof in `open-math-agents` covers a dimension-3 rank-stratum support. GitHub is unreachable from the review environment, so this was not re-checked; give the repository path or commit. |
+| Wave 38.1, Wave 27.8 | Parallel-work notices "FlareZ123/sniper, Dec 8 2026". Not inspectable from the review environment; give a link or commit so the dates can be confirmed. |
+| Audit A4 | The entry credited a "Wave 52", which does not exist anywhere in the repository. What was it, and is anything from it needed here? |
+| Wave 47.3 | Credits "Left to Solve PR 73183" (Lean-checked negative answer, 2026-11-29). The project page was opened; the pull request itself is on GitHub and could not be. |
+| Audit D7 | The entry pointed to a "Wave42.7" (strongly Rayleigh / determinant-squared weighted results), which does not exist in the repository; the pointer was removed. What was it? |
+| Wave 37.1 | The proof cited an "included rational replay" that was not bundled; the review added `checks/inertia_replay.py` in its place. Supply the original if it exists, and the source of the "39-element" description of the Left to Solve counterexample (PR 91025, not inspectable from here). |
+| Wave 16.2 | **Date needed.** The full classification is Theorems 4–5 of Blanco et al. II (arXiv:2612.09987, 6 Dec 2026). When was this entry's proof first written? Give the archive timestamp or commit, so that the entry can be described as independent or not. A credit to "Kolin Huang" could not be traced to any source and was removed; say what it referred to. |
+| Wave 53.1 | **Date needed.** The same reduction and joint cycle polynomial are in He (Zenodo 24797658, 3 Dec 2026). When was this entry first written? Also: the "separate literal C++ replay at n = 5" (AABB, AABAB) is described but not bundled. |
+| Wave 55.8 | The source's multi-pattern open question (Discrete Math. 321 (2014), concluding problems) could not be opened; confirm its wording. |
+| Wave 50.3 | The numerical discovery scripts `probe-rank-eight.py` and `contract-rank-eight.py` (original path `Screens/SOS/`) are referenced but not bundled; not needed for the proof. `formalization/replay/wave50_3.py` needs the certificate path as an argument; document the command. |
+| Wave 36.6 | Vidar–Manalang 2017 (DLSU proceedings, CENSER-III-041) could not be opened (HTTP 403). Someone with access should confirm it contains no finite-group sphere counts. |
+| Wave 43.8 | The Barnes–Savage link was dead and is replaced by the paper's DOI. Original wording: `[Barnes–Savage](https://eliza.csc.ncsu.edu/papers/Barnes-Savage-Count-EJC-1995.pdf)`. Nothing needed unless a different paper was meant. |
+| Wave 40.3 | The finite test for 8 ≤ n < 80, which the proof depends on, existed only as inline text; the review bundled it as `checks/check_arithmetic_pair_circulants.py`. If the original script survives, supply it. |
+| Wave 15.3 | **Date needed.** The same theorem is Theorem 1 of Z. He, Zenodo 10.5281/zenodo.24799219 (3 Dec 2026), by a closely parallel construction. Supply the archive timestamp of this entry's first draft; without it the text cannot say "independent". |
+| Wave 11.C | The count and its proof are Gao–Kitaev (EJC 2019), Thm 2.5, which the source (Yap–Wehlau–Zaguia) cites. Was that paper seen when the entry was drafted? |
+| Wave 41.1 | Two scripts described in the proof are not bundled: the subset-DP check (d = 1, 2, 3; n ≤ 18) and the one-succession mixed-moment check (orders 4–9). |
+| Wave 57.5 | The open-math-agents Lean credit (29–30 Nov 2026) could not be traced from the review environment (GitHub unreachable). Supply the PR link. |
+| Wave 37.3 | Left to Solve calls the m = 3 statement C(3) = ζ(2)/2 a known result but names no source, and the review could not trace one. If the archive has a reference, supply it for the credit line. |
+| Wave 26.2 | The text cited a finite check that was not bundled; the review added `checks/` with a new one. If the original script survives, supply it. |
+| Wave 13.7 | Two corrections for confirmation: the description of what Ulas proved (maximum for t > 2, minimum for 0 < t ≤ 2) and the authorship of arXiv:2511.03847 (Altizio, not "Dilcher et al."). |
+| P3f | The grouped-count checks quoted in `mixed-sign-composite-graded-fillers.md` are not bundled: 116 admissible choices (32 with e > t); 46 choices with 2 ≤ p ≤ 7, 2 ≤ t ≤ 17; 790 choices in the no-progression version. The review's replacement check does not cover the progression family. |
+| Wave 58.3 | The theorem-critical lower-bound replay must be run as `icosahedron-pencil-lower-bound-replay.py 2` (about 20 s); without the argument it does not perform the exclusion. Document the command next to the script. |
+| Wave 43.6 | The source, MathOverflow 515045, now returns 404. Supply the question text as captured when the entry was drafted. |
+| Wave 47.7 | Left to Solve PR 30498 (the earlier refutation credited here) could not be opened from the review environment; confirm it covers the denominator-two triangle at every period. |
+| Wave 33.1 | **Date needed.** Both directions of Conjecture 32 are refuted in T. Newton, Zenodo 10.5281/zenodo.24876832 (5 Dec 2026). Supply the archive timestamp of this entry's first draft. Any other entry on Archer–Laudone's Conjectures 22, 28–31 or Question 33 should be checked against that note and against He's records 25033302 and 25064062. |
+| Wave 41.6 | **Date needed.** The same formula is Theorem 1 of Z. He, Zenodo 10.5281/zenodo.25030142 (created 10 Dec 2026). Supply the archive timestamp of this entry's first draft (also requested in section M). |
+| Wave 43.5 | **Unsupported clause removed.** The catalog, ranking and folder index said "linear-density log-count within O_epsilon(n) of the universal upper bound". No version of the proof file states or proves this, and the file's error term at k = n/100 is of order n², not O(n). The clause was dropped and the entry's verdict is `SCOPE-CHANGED`. If the archive holds a proof of a linear-density statement, supply it as a separate file for review; otherwise confirm the removal. |
+| Wave 28.6 | For d = 1 the upper bound is a special case of Henrion–Safey El Din, arXiv:2609.20544, Thm 1 (September 2026), now credited. Confirm or contest. |
+| Wave 46.6 | The fixed-shape theorem, the avoider equation and its dependence on the shape size only are Wang–Huang, arXiv:2507.16730 (2025), which the file did not cite before. Confirm or contest. |
+| Wave 31.8 | The text mentions a size-250 search that is not bundled; it is now marked "not bundled" in the file. Supply it if it exists. |
+| Wave 2.1 | The exact-set replay scripts for notes 01b–01e, cited in the old note, are not bundled. Supply them or mark the sentence "not bundled". |
+| Audit 1.1 | `formalization/SCOPES.md` calls the Poisson-summation premise a "published input"; the reviewer reads it as a standard identity. Wording only; yours to change or keep. |
+
 ## I. How to hand the work back
 
-- Work on a branch of your own, started from the current `fable-review`. Do not push to
-  `fable-review` and do not rewrite its history; the campaign coordinator merges your
+- Work on a branch of your own, started from the current review branch. Do not push to
+  the review branch and do not rewrite its history; the campaign coordinator merges your
   branch after checking it.
 - Do not edit the reviewed proof files (the ledger lists them), anything under `review/` except the response
   file below, or the shared index files (`catalog.tsv`, `RANKING.md`, the `README.md`
@@ -232,4 +273,51 @@ entries already there, and all of them are placed in the single ranking.
   reviewer is possible, are the colorful-partitions notes for group P1b, and
   `mixed-sign-arity-four.md` and `proofs/crowding.md` in the other two projects. Leave
   those alone until the ledger shows them reviewed.
+
+## M. Overlap with Zenodo preprints by one author (found 11 December 2026)
+
+[`ZENODO-OVERLAPS.md`](ZENODO-OVERLAPS.md) lists 30 entries whose headline theorem is also
+stated in a Zenodo record by Zixuan He (30 November to 10 December 2026), and 11 with a partial
+overlap. The calls are from abstracts, not yet from the PDFs.
+
+For every entry in tables A and B of that file, supply from the original archive:
+
+1. The timestamp of the entry's first complete draft (file creation or first log line), in UTC.
+2. Whether the Zenodo record, or any other note by that author, was seen while the entry was
+   being written.
+3. Whether the entry and the Zenodo record could share an upstream source (the same problem
+   list, the same agent platform, or a shared draft).
+
+**Owner's decision of 12 December 2026.** Entries whose result is also in a work made public
+between 2 December 2026 and the public release (10 December 2026, 07:26 UTC) carry an
+"Independent overlapping work" notice in the header of their proof file; the list is
+`review/overlap-notices.tsv` and the handling is described at the top of `ZENODO-OVERLAPS.md`.
+The drafting timestamps asked for above are still wanted: they are the evidence behind the word
+"independently". The notice's last sentence ("The accompanying Lean 4 formalization is original
+to this project") is written only where the catalog shows a Lean status; after a Lean status
+lands for one of these entries, run `python3 review/tools/overlap_notices.py` to add it. Overlaps
+with work made public before 2 December 2026 are still under decision.
+
+Do not edit the entries' credit lines for this; answer in `review/ARCHIVE-RESPONSES.md`. The
+credit lines will be updated once the PDFs have been compared.
+
+## N. Entries removed or rescoped on 12 December 2026
+
+Owner's decision: an entry whose result was already public before 2 December 2026 is removed
+when it adds nothing to that work, and otherwise kept with a narrower scope and a lower rank.
+The log is [`RANKING-CHANGES.md`](RANKING-CHANGES.md); the public record is section 3a of
+`EXCLUSIONS.md`.
+
+| ID | What happened | What a branch based on an older state must do |
+|---|---|---|
+| Wave 2.3 | Removed (folder `results/posets-and-topology/wave-2-3-rowmotion-full-trapezoid/` deleted; report kept in `review/pruned/`) | Drop any link, catalog row or formalization target for it. |
+| Wave 11.C | Removed (folder `bijections-and-methods/wave-11-c-pk-ordered-holes-tiling-bijection/` deleted; report kept in `review/pruned/`) | Same. |
+| Wave 20.4 | Retitled and rescoped to its Section 4 (every fixed y0 > 0); rank 42 → 219 | A formalization should target the Section 4 statement, and say so in `formalization/SCOPES.md`. |
+| Wave 13.4 | Credit to an earlier record added; rank 36 → 85 | Nothing beyond the new rank. |
+
+The ranking has 272 contributions and the catalog 250 entries. Every rank after 36 has changed by
+up to three places: take ranks from `RANKING.md`, never from an older copy. To remove or move
+an entry use `python3 review/tools/rerank.py`, then `build_ledger.py` and `build_readme.py`.
+Seven more entries (Wave 52.4, 54.7, 56.2, 10.5, 32.5, 54.2, 19.3) are being compared with
+earlier records and may be removed or rescoped the same way; hold formalization of those.
 

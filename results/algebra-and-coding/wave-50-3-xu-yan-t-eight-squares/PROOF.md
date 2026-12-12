@@ -2,8 +2,9 @@
 > **Field:** Algebra and coding · **Source Year:** 2026
 > **Target / Source:** [arXiv:2609.18429](https://arxiv.org/abs/2609.18429)
 > **Verification Status:** 🟢 Lean 4 + exact external replay. The external coefficient checker verifies the exact premises; Lean proves contraction and the eight-square identity. Rank seven is not claimed. [Lean scope and replay](../../../formalization/SCOPES.md).
-> **Scope & Prior-Work Credit:** Original preprint gives <= 9; retained contribution is the exact SOS rank at most 8 certificate (exact equality 8 is unclaimed).
+> **Scope & Prior-Work Credit:** Original preprint (Xu–Yan, arXiv:2609.18429, Thm 5.3) gives <= 9; retained contribution is the exact SOS rank at most 8 certificate (exact equality 8 is unclaimed).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-50-3.md)
 
 ---
 
@@ -32,8 +33,47 @@ Here C is the largest number of ordered coefficient products contributing to any
 
 The map Phi(v)=v-MF(v) then has derivative norm at most L on K. It maps K into itself by the bound beta+Lr<r and is a strict contraction. Banach's fixed-point theorem supplies v* in K with M F(v*)=0. As eta<1, M F'(c) is invertible by the geometric series for I-(I-MF'(c)), so M is invertible and F(v*)=0. That zero supplies the asserted decomposition. This also certifies that sufficiently small perturbations of T in the space of real biquadratic coefficient vectors admit eight squares, by the same contraction with the target vector perturbed.
 
-Replay from this entry directory: python checks/check-sos-T-rank-eight.py. Run without Python's -O flag. No SciPy, optimizer, floating-point, or external data is used. Numerical discovery uses Screens/SOS/probe-rank-eight.py and contract-rank-eight.py; it is not part of the proof. A failed numerical rank-seven fit is not a rank lower bound.
+Replay from this entry directory: python checks/check-sos-T-rank-eight.py. Run without Python's -O flag. No SciPy, optimizer, floating-point, or external data is used. The certificate was found numerically; the discovery scripts (named `probe-rank-eight.py` and `contract-rank-eight.py` in the original draft) are not bundled in this repository and are not part of the proof. A failed numerical rank-seven fit is not a rank lower bound.
 
-## Priority and scope
+## Prior work and what is new
 
-Xu–Yan Theorem 5.3 (Sep 2026) gives rank at most nine; Problem 5.8 asks whether this upper bound is sharp. Their stronger parameter z_2(5,5)=17 is already established and is not changed by this local compression. Exact problem/polynomial searches and the LeftToSolve public PR query by arXiv identifier did not return a prior eight-square solution. Cross-wave archive search found no matching target. This is a privately verified proof draft, not a claim of independent peer review or guaranteed first discovery.
+Y. Xu and X. Yan, *Exact values, extremal classifications, and
+sum-of-squares reductions for second-order Zarankiewicz numbers*,
+[arXiv:2609.18429](https://arxiv.org/abs/2609.18429) (v1, 16 Sep 2026),
+§5.3–5.6: $`T`$ is defined in (40)–(41), Theorem 5.3 gives a nine-square
+representation, Proposition 5.4 shows that the ten displayed forms admit
+no Gram rank reduction within their own span, and Problem 5.8 asks
+whether $`\mathrm{SOS}(T)=9`$. Their value $`z_2(5,5)=17`$ is not changed by
+this local compression. The verification method (an exact
+Newton–Kantorovich/Krawczyk-type contraction certificate around a
+numerically found point, with Banach's fixed-point theorem) is standard
+interval-analysis practice.
+
+**What is new here** (no earlier match located; not a priority
+certification): an explicit exactly certified real eight-square
+representation of $`T`$, answering Problem 5.8 in the negative. The later
+second-order Zarankiewicz papers checked (arXiv:2609.20071, 2610.04448,
+2610.22875, 2611.13858) do not revisit $`T`$ or Problem 5.8.
+
+## Reproducibility
+
+The proof depends on the exact certificate check (**THEOREM-CRITICAL**).
+From this entry directory (Python 3, standard library only, about 0.1 s):
+
+```
+python3 checks/check-sos-T-rank-eight.py
+```
+
+prints `Certified a unique zero of the 100 coefficient equations in the
+stated box.` and `beta < 1e-10; eta < 1e-10; contraction constant < 0.001;
+radius = 1e-7.` The premises of the Lean theorem
+`KiwiLean.Wave50_3.eight_real_squares_of_certificate` (which uses a
+right-preconditioned parametrization of the same certificate) are
+replayed from the repository root by
+
+```
+python3 formalization/replay/wave50_3.py results/algebra-and-coding/wave-50-3-xu-yan-t-eight-squares/checks/rank-eight-certificate.json
+```
+
+(about 1 s; prints `Checked 100 polynomial rows. …`; it needs the path
+argument).

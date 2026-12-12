@@ -7,6 +7,15 @@ Flanagan's thesis; it is not the selected claim. The thesis gives
 other bounds, not this limit in the sections checked. Continue
 checking exact equivalences with the finite Farey graphs.
 
+*(Verification campaign, 2026-12.)* $`F_n`$ is isomorphic to the Farey
+graph $`F(n)`$ of Zhang–Comellas (Theoret. Comput. Sci. 412 (2011)
+865–875, Def. 2.1), and the tree-number conjecture (source eq. (3.10))
+was already settled, before the source, by Zhang–Wu–Comellas, Physica A
+391 (2012) 3342–3349 (arXiv:1201.4228), eq. (38):
+$`\kappa(F_n)=(2^{n+1}-1)\prod_{i=2}^{n}(2^i-1)^{2^{n-i}}`$. The thesis
+statement above could not be checked by the campaign (the thesis was
+not accessible).
+
 **Theorem.** For the adjacency spectral radius $`\rho_n`$ of $`F_n`$,
 
 ```math

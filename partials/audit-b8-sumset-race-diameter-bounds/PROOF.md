@@ -3,12 +3,15 @@
 > **Target / Source:** [Fox–Kravitz–Shengtong Zhang (Mar 2026), EJC 33 P1.56, Thm. 7 & §4](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i1p56)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Supporting Proofs:** [`supporting/density-race-superlinear-lower.md`](supporting/density-race-superlinear-lower.md), [`supporting/root-race-affine-segments.md`](supporting/root-race-affine-segments.md), [`supporting/density-race-log-free-audit.md`](supporting/density-race-log-free-audit.md), [`supporting/density-race-affine-entropy-addendum.md`](supporting/density-race-affine-entropy-addendum.md), [`supporting/QUADRATIC-DIAMETER-SUMSET-RACES.md`](supporting/QUADRATIC-DIAMETER-SUMSET-RACES.md)
-> **Scope & Prior-Work Credit:** Source corrected to Fox–Kravitz–Shengtong Zhang, EJC 33 P1.56 (Mar 27, 2026) (fixing earlier mangled arXiv:2407.04492 ID). Exact exponent in [3/2, 2] remains open.
+> **Scope & Prior-Work Credit:** Source is Fox–Kravitz–Shengtong Zhang, EJC 33 P1.56 (Mar 27, 2026; arXiv:2506.05691), Theorem 7: H+1 ≤ ν(H) ≪ H³. Both new bounds improve that theorem; the O(H²) construction reuses their κ(H)-construction gadgets (gap carriers and additive-basis buffers) without the 10H offset, and the lower bound uses Kneser, Granville–Walker (arXiv:2006.01041) and the Liu–Mattos–Szabó count of sets with small sumset (arXiv:2407.04492, Thm 1.4). Exact exponent in [3/2, 2] remains open.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/audit-b8.md)
 
 ---
 
 # A log-free universal lower bound for integer sumset-race diameter
+
+**Statement.** For $`H\in\mathbb N`$ let $`\nu(H)`$ be the least $`N`$ such that for every sign vector $`(\epsilon_1,\dots,\epsilon_H)\in\{-,+\}^H`$ there are $`A,B\subseteq[0,N]\cap\mathbb Z`$ with $`\mathrm{sgn}(|hA|-|hB|)=\epsilon_h`$ for every $`1\le h\le H`$, where $`hA=\{a_1+\dots+a_h:a_i\in A\}`$ (Fox–Kravitz–Zhang, EJC 33(1) (2026) #P1.56, §1.3; they prove $`H+1\le\nu(H)\ll H^3`$ for $`H\ge3`$, Theorem 7, and ask for the asymptotics in §4). **Theorem.** $`H^{3/2}\ll\nu(H)\le24(H+1)^2`$. The lower bound is proved below (details of the strip and affine-piece lemmas in [`supporting/density-race-superlinear-lower.md`](supporting/density-race-superlinear-lower.md), [`supporting/root-race-affine-segments.md`](supporting/root-race-affine-segments.md) and [`supporting/density-race-affine-entropy-addendum.md`](supporting/density-race-affine-entropy-addendum.md)); the upper bound is the construction in [`supporting/QUADRATIC-DIAMETER-SUMSET-RACES.md`](supporting/QUADRATIC-DIAMETER-SUMSET-RACES.md), applied with $`m_h=\pm1`$, $`K=H`$.
 
 For the parameter ν(H) in [Fox–Kravitz–Zhang, EJC 33(1), §1.3, Theorem 7](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v33i1p56/pdf/#page=3), we prove
     ν(H) = Ω(H^(3/2)).
@@ -33,3 +36,11 @@ Write T for the suffix length, S=O(B+1) for the union bound on exceptional times
 The conceptual improvement is that the high-entropy case is detected by additive growth, which simultaneously gives the shorter modular covering radius. It is not a change to the ramp-carrier construction. The pairwise arrangement treatment allows all shapes, singleton/empty sets, and unequal diameters.
 
 Independent audit: [`supporting/density-race-log-free-audit.md`](supporting/density-race-log-free-audit.md) confirms the modular counts, untied affine segment count and the uniform unrefined theorem, with a second route via Campos. Exact ID/title plus native Sniper/Omega/Open Math Results/Left to Solve indexes and nearest measurable/single-h results gave no matching earlier integer universal bound. This is not a priority guarantee.
+
+## Prior work and what is new
+
+*Added by the verification campaign (2026-12).*
+
+- **Source.** Fox–Kravitz–Zhang, *Finer control on relative sizes of iterated sumsets*, EJC 33(1) (2026) #P1.56 (arXiv:2506.05691). Theorem 7 gives $`H+1\le\nu(H)\ll H^3`$: the lower bound from the effective Khovanskii theorem of Granville–Walker (their Theorem 9), the upper bound from their Theorem 2. Their proof of $`\kappa(H)\ll H`$ (Theorem 6) already uses gap-carrier sets with $`\alpha_r,\beta_r`$ gaps of length $`r`$, diameter $`D\ll H^2`$, and buffers $`X_D`$ with $`X_D+X_D=[0,2D]`$, but places them at offset $`10HD`$, which costs a factor $`H`$ in diameter. Section 4 says the upper bound on $`\nu(H)`$ "seems particularly ripe for improvement". Earlier related work: Kravitz, arXiv:2412.18598 (all sign patterns are possible); Péringuey–de Roton, arXiv:2505.11233.
+- **Ingredients of the lower bound:** Kneser's addition theorem (iterated form $`|X_1+\dots+X_R|\ge\sum|X_i+J|-(R-1)|J|`$ with $`J`$ the stabilizer of the sum); Granville–Walker, *A tight structure theorem for sumsets*, arXiv:2006.01041, Theorem 1 (structure of $`NA`$ for $`N\ge b-\ell`$); Liu–Mattos–Szabó, *On the number of sets with small sumset*, arXiv:2407.04492v2, Theorem 1.4 (at most $`2^{(m+\beta)/2+o(m)}`$ subsets of an $`n`$-set with $`|A+A|\le m`$ when $`m\gg(\log n)^2`$; $`\beta=1`$ in $`\mathbb Z`$), or alternatively Campos, arXiv:1811.05793, Theorem 4.2.
+- **What is new here:** the first superlinear lower bound $`\nu(H)\gg H^{3/2}`$, by a dichotomy between few sets with small doubling and a piecewise-affine description of $`h\mapsto|hA|`$ for sets with large doubling; and the upper bound $`\nu(H)\le24(H+1)^2`$ obtained by letting the higher sumset layers of the Fox–Kravitz–Zhang construction overlap. A search of arXiv (2024–2026) found no later bound on $`\nu(H)`$.

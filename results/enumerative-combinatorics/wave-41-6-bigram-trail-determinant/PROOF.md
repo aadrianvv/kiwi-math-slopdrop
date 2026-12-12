@@ -2,14 +2,24 @@
 > **Field:** Permutations, words and enumeration · **Source Year:** 2014
 > **Target / Source:** [MathOverflow 181224](https://mathoverflow.net/q/181224)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/bigram-trail-determinant.py`](checks/bigram-trail-determinant.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** Credits Left to Solve PR #42187 (exponential 2^Theta(n^2) inclusion–exclusion, marked mis-stated); retained scope is the n^O(n) determinant and asymptotic.
+> **Scope & Prior-Work Credit:** Independent overlapping work: the same kind of exact formula (row-summed weighted matrix-tree minor with a degree-balance coefficient, exp(O(n log n)) cost) is Theorem 1 of Z. He, Zenodo 10.5281/zenodo.25030142 (10 Dec 2026), which also proves the full asymptotic A(n) ~ 2n(n!)^n (Theorem 3), stronger than the lower bound here. Trail model and maximum-length determinant: Ventullo and McKay, comments on MO 181224 (2014). Left to Solve PR #42187 (2026-11-28) is an inclusion–exclusion over nested edge subsets (3^(n^2) terms), flagged there as a mis-stated version.
+> **Independent overlapping work.** This result was also obtained independently by Zixuan He ([Zenodo 10.5281/zenodo.25030142](https://doi.org/10.5281/zenodo.25030142)) as part of a large-scale rapid publication campaign preceding the public release of this collection. The present proof was developed independently under a research workflow prioritizing mathematical review, reproducibility, and formal verification over speed of publication.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED (proof correct; the formula and a stronger asymptotic are in a December 2026 preprint, see Prior work) — [report](../../../review/reports/wave-41-6.md)
 
 ---
 
 # A degree-vector determinant formula for words without repeated bigrams
 
 This answers [Huggins's 2014 question, MathOverflow 181224](https://mathoverflow.net/questions/181224), by its exact-formula alternative. For the number A(n) of words over n letters with no repeated nontrivial substring, the formula uses (n^{O(n)}) arithmetic operations rather than enumerating words or all (2^{n^2}) subdigraphs. Separately, we show that the words using almost every bigram already give (A(n)=Ω(n(n!)^n)). We do not claim a first-order asymptotic for A(n).
+
+## Statement
+
+*Source question* (MO 181224, P. M. Huggins, 18 Sep 2014): for an alphabet of size n let A(n) be the number of strings, including the empty string, in which no substring of length greater than 1 occurs more than once (occurrences may overlap; so `000` and `1010` are excluded); the asker gives A(1..5) = 3, 25, 1885, 3636297, 327094648711 (OEIS A246536) and asks for "a combinatorial formula (either closed form or in terms of somewhat tractable summation etc.), or similarly … an asymptotic formula G(n) such that lim A(n)/G(n)=1".
+
+*Theorem.* (a) For every n ≥ 1, A(n) equals the right-hand side of the support-sum formula below, built from the coefficients K_q(d,e;t) of the row-summed determinant; it can be evaluated in n^{O(n)} arithmetic operations. (b) For each fixed r ≥ 0, the number W_r(n) of words using exactly n^2 − r distinct bigrams satisfies W_r(n)/(n!)^n → r+1 as n → ∞. (c) A(n)/(n(n!)^n) is bounded below by a positive constant for all large n.
+
+Part (a) answers the exact-formula alternative; the relative-asymptotic alternative is not answered here (see Prior work: it is answered by He's preprint, A(n) ~ 2n(n!)^n).
 
 ## Rooted determinant
 
@@ -41,7 +51,7 @@ A(n) = 1 + n + Σ_{q=1}^n binom(n,q) [q C_q + q(q−1) O_q].
 ```
 The first terms are the empty word and singleton words. Each summand otherwise has exactly the named active support, and every trail yields one word with multiplicity one.
 
-For the stated complexity, use a coefficient ring truncated at degree q in each variable: every discarded exponent is too large to contribute. It has ((q+1)^q) entries; multiply naively in ((q+1)^{2q}) arithmetic operations. Even expanding the determinant by all ((q-1)!) permutation terms, with at most ((q+1)^q) choices of degree vectors, takes (q^{O(q)}) operations. One can instead use a row-subset determinant DP. The [replay](checks/bigram-trail-determinant.py) uses the permutation expansion and small capped polynomials, checks against direct listing through n=3, and reproduces the published values through n=5.
+For the stated complexity, use a coefficient ring truncated at degree q in each variable: every discarded exponent is too large to contribute. It has ((q+1)^q) entries; multiply naively in ((q+1)^{2q}) arithmetic operations. Even expanding the determinant by all ((q-1)!) permutation terms, with at most ((q+1)^q) choices of degree vectors, takes (q^{O(q)}) operations. One can instead use a row-subset determinant DP. The [replay](checks/bigram-trail-determinant.py) uses the permutation expansion and small capped polynomials, checks against direct listing through n=3, and reproduces the published values through n=5 when run with argument `5` (see Reproducibility).
 
 ## Almost-full words grow beyond the full-length lower bound
 
@@ -53,8 +63,20 @@ To see this, the omitted edges either form a balanced digraph or have one vertex
 
 For the vertex-disjoint omissions alone, the factorial ratio is bounded below by (n^{-r}) in the closed case and (n^{-r-1}) in the open case: each missing outdegree is at most one, so one divides by at most n for every such vertex, and loses the factor n for choice of root in the open case. Tree survival is at least (1-2r/n). For (r ≤ ⌊√n⌋) the falling factorial ratios ((n)_r/n^r) and ((n)_{r+1}/n^{r+1}) are bounded below by an absolute positive constant for all sufficiently large n, by bounding (Σ_{i ≤ r} i/n) in their logarithms. Thus in that range (W_r(n)/(n!)^n ≥ c(r+1)); summation yields the claimed (Ω(n(n!)^n)). In particular no constant multiple of the number of full-length words is asymptotically correct for the full count.
 
-## Prior-art boundary
+## Prior work and what is new
 
-The pair-simple-trail observation, directed matrix-tree theorem and BEST/last-exit count are classical. The new exact part here is replacing the enumeration of all allowed subdigraphs with one column-degree coefficient of a row-summed determinant for each outdegree vector, giving the (n^{O(n)}) formula. [OEIS A246536](https://oeis.org/A246536/internal) supplies the initial values and only a de Bruijn lower bound; the source explicitly asks for a tractable summation *or* a first-order asymptotic. Searches by title, question number, OEIS number, digraph trails and BEST did not locate the same coefficient formula or the near-full result. Priority is provisional.
+- **Model and classical tools.** The reduction to directed trails in the complete digraph with one loop per vertex was pointed out in the comments to the question (K. Ventullo, and B. McKay, who also noted that the number of maximum-length trails is a determinant), 19 Sep 2014. The last-exit count is the BEST theorem (van Aardenne-Ehrenfest–de Bruijn 1951; Smith–Tutte 1941) in its open-trail form; the directed matrix-tree theorem is Tutte's (1948). W_0(n) = (n!)^n is the classical maximum-length count.
+- **The exact formula and the asymptotic are in a December 2026 preprint.** Z. He, *Counting words without repeated bigrams: an exact determinant and a Rayleigh deficit law*, Zenodo 10.5281/zenodo.25030142 (10 December 2026). Its Section 2 proves the same last-exit count (1) for open and closed trails; its Theorem 1 is an exact formula A(n) = 1 + 2n + Σ_k binom(n,k)[k C_k + k(k−1) O_k] obtained, as here, by summing the outgoing edge choices row by row inside the weighted out-Laplacian minor at a fixed root and enforcing degree balance by coefficient extraction (He absorbs the last-exit factorials into the row sums and uses Laurent weights z_i/z_j, where this file sums over outdegree vectors outside the determinant and extracts the indegree monomial), with an exp(O(n log n)) bit-complexity bound. Its Theorems 2–3 prove A(n) ~ 2n(n!)^n and, for r/√n → x, O_n(r)/(r(n!)^n) → e^{−x²/4} for the unequal-endpoint words of deficit r; the case x = 0 contains the open-trail part of the fixed-r limit (b) above, and Theorem 3 supersedes the lower bound (c). The same theorem as (a) is therefore in He's preprint; the repository records no drafting date for this file, and He's record is dated one day after the repository's initial release (9 Dec 2026).
+- **Left to Solve.** [Left to Solve PR #42187](https://lefttosolve.com/p/mo-181224) (2026-11-28, Lean-checked) proves an inclusion–exclusion identity over pairs of edge subsets with adjacency-matrix powers; the site's own statement check marks it as a mis-stated (too weak) version of the question, since its displayed evaluation is a double sum over nested edge subsets D ⊆ T of the n^2 bigrams (3^{n^2} pairs).
+- **What this file adds.** An exposition of the determinant-coefficient formula in outdegree-vector form with a small replay, and the fixed-r limit (b) including the closed-trail term (n)_r/n^r → 1, which He's preprint bounds but does not state. Neither is a new answer to the question beyond He's preprint.
 
-[Left to Solve's partial/formal record](https://lefttosolve.com/p/mo-181224) displays a distinct powerset-of-powerset walk-inclusion–exclusion formula over all pairs. It is not the degree-vector determinant compression above; a direct evaluation of the displayed triple sum uses (3^{n^2}) pairs of subsets before the matrix walk operations. Accordingly, the original question has a prior formal replacement formula on record, not a clean claim that no exact identity of any sort existed.
+The OEIS entry A246536 (revision of 21 Jan 2026) gives only the five initial values and the de Bruijn lower bound.
+
+## Reproducibility
+
+Computation role: **SANITY-ONLY** — no step of the proof depends on a computation; the script evaluates the formula of part (a) and compares it with the asker's values.
+
+- `python3 checks/bigram-trail-determinant.py` (default argument 3): formula for n = 1, 2, 3, each compared with a direct depth-first enumeration of trails and with A246536; prints `1 3`, `2 25`, `3 1885`; about 0.1 s.
+- `python3 checks/bigram-trail-determinant.py 5`: formula for n = 1..5, compared with A246536 (direct enumeration only for n ≤ 3); last line `5 327094648711`; about 22 s on one core (verification campaign, Python 3.13). Larger arguments are not supported: the script has no reference value beyond n = 5 (it would end with an `IndexError` after computing every term first).
+
+Standard library only.

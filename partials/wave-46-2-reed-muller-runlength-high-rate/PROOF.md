@@ -2,8 +2,9 @@
 > **Field:** Algebra and coding · **Source Year:** 2021
 > **Target / Source:** [MathOverflow 389817](https://mathoverflow.net/q/389817)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Scope & Prior-Work Credit:** Uniform all-coset/all-order rate threshold beyond 2022 constrained subcodes and 2023 coset/sampling.
+> **Scope & Prior-Work Credit:** Uniform all-coset/all-order rate threshold beyond 2022 constrained subcodes and 2023 coset/sampling. Counting identity: Rameshwar–Kashyap (arXiv:2301.05098, Thm III.1); weight bound: Samorodnitsky–Sberlo (Prop 1.3).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-46-2.md)
 
 ---
 
@@ -22,6 +23,18 @@ then the no-consecutive-ones count in **every coset**, uniformly over all orderi
 ```
 
 for a constant $`c>0`$ depending on the rate margin. Full codes have zero correction. This is a relative asymptotic with the leading constant, not just an exponential-rate lower bound. The exact general finite enumeration and rates below this threshold are not claimed. A Gray ordering is a special case, and the result does not assume the standard reflected ordering.
+
+**Statement (quantifiers).** Let $`r_m`$ be any sequence with
+$`\liminf_m \dim\mathrm{RM}(m,r_m)/2^m>\varphi^{-1/(2\ln 2)}`$. There are
+$`c>0`$, $`K<\infty`$ and $`m_0`$ (depending only on the sequence) such that
+for every $`m\ge m_0`$, every bijection $`\pi`$ from $`\mathbb F_2^m`$ to the
+positions $`1,\ldots,N`$ and every $`y\in\{0,1\}^N`$, the number $`Z`$ of
+$`x\in y+C_m`$ (coordinates ordered by $`\pi`$) with $`x_ix_{i+1}=0`$ for all
+$`1\le i<N`$ satisfies $`|Z\,2^{D_m}/F_{N+2}-1|\le K e^{-c\,2^{r_m+1}}`$.
+The source asks how many codewords of $`\mathrm{RM}(m,r)`$ itself (the
+coset $`y=0`$, Gray ordering) have no two consecutive ones, and for
+lower-bound techniques; this answers it asymptotically, with the leading
+constant, for rates above $`0.7067198\ldots`$ only.
 
 ## Sign cancellation for the Fibonacci constraint
 
@@ -67,6 +80,43 @@ This is already an ordering-independent estimate for arbitrary linear codes. For
 
 For RM, apply the first part of [Samorodnitsky–Sberlo, Proposition 1.3](https://arxiv.org/abs/2008.07236) to an RM family with rate tending to a fixed $`q`$ strictly between $`\limsup D_m/N`$ and $`1-\varphi^{-1/(2\ln 2)}`$. Such a family exists: the RM rates are binomial distribution functions and their largest jump is $`O(m^{-1/2})`$. Its code contains $`C_m^\perp=\mathrm{RM}(m,m-r_m-1)`$ eventually, by degree nesting. Its level-$`s`$ weight count is bounded by $`K(1-q_m^*)^{-2\ln 2\cdot s}`$ with $`q_m^*\to q`$, uniformly in $`s`$. Thus there is $`\eta<1`$ for which its level-$`s`$ count times $`\varphi^{-s}`$ is at most $`K\eta^s`$ for all large $`m`$. In the actual dual the first possible positive weight is the standard RM minimum $`2^{r_m+1}`$. Summing the geometric series from that weight finishes the claimed estimate, with $`c=-\ln\eta>0`$. Permuting the coordinates does not change any dual weight parameter, and the bound is independent of $`y`$.
 
-## Prior and scope
+## Prior work and what is new
 
-The standard duality, distance, Fibonacci count and cited weight-level estimate are all prior. [Rameshwar–Kashyap](https://arxiv.org/abs/2211.05513) study achievable rates and linear constrained subcodes. [Rameshwar–Jain–Kashyap](https://arxiv.org/abs/2309.08907) give sampling-based estimates and discuss the true constrained size as a separate question. Neither establishes the uniform, relative counting formula above in the checked statements. Exact ID and phrase/method searches in prior waves, literature and indexed Lean/agent repositories returned no matching result. The new ingredient is the transfer norm bound applied to all dual Fourier characters; the remaining claim is partial at the original generality.
+- **Counting identity.** The dual-code formula in the uniform coset estimate
+  is V. A. Rameshwar and N. Kashyap, *Estimating the sizes of binary
+  error-correcting constrained codes*,
+  [arXiv:2301.05098](https://arxiv.org/abs/2301.05098), Theorem III.1, who
+  apply it to the $`(d,\infty)`$-RLL constraint with a recurrence for its
+  Fourier coefficients (Lemma IV.5) and tabulate exact counts for small
+  codes (Table V, e.g. 83 for RM(4,2)); they give no asymptotic estimate.
+- **RM weight distribution.** A. Samorodnitsky and O. Sberlo, *On codes
+  decoding a constant fraction of errors on the BSC*,
+  [arXiv:2008.07236](https://arxiv.org/abs/2008.07236), Proposition 1.3
+  (first claim): an RM code of rate $`R`$ has $`a_i\le O((1-R^*)^{-2\ln2\cdot i})`$
+  for all $`i`$, with $`|R^*-R|=o(1)`$. Weight-distribution bounds of this kind
+  were also used by Rameshwar–Kashyap for rate upper bounds.
+- **Rates of RLL subcodes of RM codes.** Rameshwar–Kashyap,
+  [arXiv:2211.05513](https://arxiv.org/abs/2211.05513) prove for the lexicographic ordering that RM codes of rate $`R`$
+  contain (non-linear) $`(1,\infty)`$-RLL subcodes of rate
+  $`\max(0,R-3/8)`$ (Theorem III.2) and, for a canonical sequence, the upper
+  bound $`\min(7R/8,\kappa_1)`$ with $`\kappa_1=\log_2\varphi`$ (Theorem III.4).
+  For a sequence with rate tending to $`R>0.7067198`$, the estimate above
+  gives the exact exponent $`\lim N^{-1}\log_2 Z=R-(1-\kappa_1)`$ in every
+  coset and every ordering. Rameshwar–Jain–Kashyap,
+  [arXiv:2309.08907](https://arxiv.org/abs/2309.08907), give
+  sampling-based numerical estimates. Fibonacci count, MacWilliams-type
+  duality and the RM minimum distance are standard.
+
+**What is new here** (no earlier match located; not a priority
+certification): the arrangement-independent bound
+$`|S(w)|\le 2\varphi F_{N+2}\varphi^{-|w|}`$ on every Fourier coefficient of the
+no-consecutive-ones set (via the norms of $`T`$, $`TDT`$, $`TDTDT`$), and its
+combination with the two cited ingredients into the relative all-coset,
+all-ordering asymptotic above rate $`\varphi^{-1/(2\ln2)}`$. Exact finite counts
+and rates at or below the threshold remain open.
+
+## Reproducibility
+
+No computation is used or bundled (**NONE**). (During the 2026-12 review
+the bound $`|S(w)|\le2\varphi^{N+1-|w|}`$ was checked by exhaustive transfer
+evaluation for all $`w`$ with $`N\le16`$; the largest ratio was $`0.382`$.)

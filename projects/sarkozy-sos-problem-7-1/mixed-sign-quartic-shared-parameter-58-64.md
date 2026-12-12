@@ -1,5 +1,7 @@
 # Shared-parameter repair through the protected 58 / current 64 example
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/p3g.md) (as part of entry P3g; scope, credit and replay are in the [universal-lift note](mixed-sign-quartic-universal-clean-lift.md#statement-and-scope-added-in-the-verification-campaign)).
+
 Let $`F=2(x_1+x_2)-3(y_1+y_2)`$. The example where matching protected fibers obstructs the Cartesian procedure does admit a repair using different tag menus on a shared parameter. This is a finite repair certificate, not a proof of an infinite schedule.
 
 ## Exact tag formulation

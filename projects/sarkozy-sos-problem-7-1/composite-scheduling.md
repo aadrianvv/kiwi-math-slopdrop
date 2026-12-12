@@ -1,5 +1,7 @@
 # Single-source scheduling for the composite graded-filler family
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/p3f.md) (as part of entry P3f; statement, credit and replay are in the [composite-filler note](mixed-sign-composite-graded-fillers.md#statement-added-in-the-verification-campaign)).
+
 This supplies a direct version of the scheduling step in the [composite-graded-filler theorem](mixed-sign-composite-graded-fillers.md). The local coefficient/carry checks remain in that manuscript; this note makes the infinite extension and uniform bound explicit, independently of any multi-source scheduling theorem.
 
 Use the notation of the manuscript: prime $`p`$, $`P=p^e`$; the only potentially nonautomatic divisor left after compatible fillers is the first power of $`p`$, at targets $`Pd`$. Let $`D(n)`$ be the gcd of the compatible safe filler increments. For all $`n`$, $`D(n)\mid Pt`$. All its prime-power requirements except possibly $`p\mid D(Pd)`$ hold automatically in the current ordered full count, by the finite-set carry congruences. At such a target $`Pd`$, its count modulo $`p`$ equals the ordered count $`H_A(d)`$ of the stated primitive low-source form. Call a positive $`d`$ *eligible* if $`p\mid D(Pd)`$. Eligibility depends only on the types and target, not on the finite stage. The family has no nonempty zero-sum sublist of original indexed coefficients.

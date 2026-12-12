@@ -4,6 +4,7 @@
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/check-planar-abstract-squares.py`](checks/check-planar-abstract-squares.py)) · Lean 4 not started
 > **Scope & Prior-Work Credit:** Fixed sufficient alphabet for planar constraints only; arbitrary prescribed-alphabet claim excluded.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-51-3.md)
 
 ---
 
@@ -14,7 +15,7 @@
 * for |A| ≥ 31 there is an infinite word containing no ordinary G-square as a factor;
 * for |A| ≥ 37 there is an infinite word containing no shuffle G-square as a factor.
 
-The first assertion answers the planar question in the paper in its alphabet-sufficiency sense; the second extends it to their stronger notion. For alphabets of size 31 and 37 respectively, there are at least 17^N and 23^N avoiding words of every length N. These thresholds are sufficient, not claimed optimal. In the literal sense “on every prescribed alphabet” the planar statement is false, even on six letters.
+**Source and definitions.** In Grytczuk–Pawlik–Pleszczyński, *More Variations on Shuffle Squares*, Symmetry 15 (2023) 1982, §2, $`G`$ is any undirected graph (loops allowed) on the set of all finite words; a word $`U`$ is a *$`G`$-square* if $`U=XY`$ with $`|X|=|Y|`$ and $`X,Y`$ adjacent in $`G`$ (a loop allows $`X=Y`$), and a *shuffle $`G`$-square* if its positions split into two subwords of equal length that are adjacent in $`G`$. Their §4 (Final Comments, p. 10) asks: *"For which classes of graphs are the corresponding abstract squares avoidable? Is it true, for instance, that $`G`$-squares are avoidable for any planar graph $`G`$?"* If $`G`$ itself is planar, every same-length level is planar, so the theorem covers that reading. The first assertion answers the planar question in the paper in its alphabet-sufficiency sense; the second extends it to their stronger notion. For alphabets of size 31 and 37 respectively, there are at least 17^N and 23^N avoiding words of every length N. These thresholds are sufficient, not claimed optimal. In the literal sense “on every prescribed alphabet” the planar statement is false, even on six letters.
 
 ## Proof
 
@@ -57,5 +58,9 @@ The same scalar criterion applies to any family of constraint graphs: if the len
 On six letters, let the length-one constraint graph be K_{2,2,2} with a loop at each vertex (an octahedron with loops); at length two put a loop on every word and no other edge. Use isolated vertices at all other lengths. An avoiding word must have consecutive letters distinct and in the same part, so it must alternate between the two letters of a single part. Its first four letters then form an ordinary G-square. This clarifies why an alphabet bound is necessary; it is not the scope in which the source establishes its other avoidability theorems.
 
 ## Prior work and checks
+
+**Credit (verification campaign, 2026-12).** The counting step is the Rosenfeld counting argument that the source itself uses for its Theorem 4 (M. Rosenfeld, *Another approach to non-repetitive colorings of graphs of bounded degree*, Electron. J. Combin. 27(3) (2020) P3.43, arXiv:2006.09094), in the form that charges each bad extension to a whole forbidden suffix, i.e. the power-series/Golod-type method for pattern avoidance (J. P. Bell and T. L. Goh, Inform. and Comput. 205 (2007); N. Rampersad, *Further applications of a power series method for pattern avoidance*, Electron. J. Combin. 18 (2011) P134, arXiv:0907.4667). The planar edge bound $`3v-6`$ is Euler's formula. **What is new:** replacing the source's maximum-degree hypothesis ($`\le\alpha^n`$ neighbours per word, Theorems 2 and 4) by an aggregate bound on adjacent pairs per level, which covers planar levels (where a single word can have $`k^r-1`$ neighbours), giving the explicit alphabet sizes 31 and 37, and the six-letter obstruction. The bundled script is `SANITY-ONLY`: it rechecks the two rational inequalities and the six-letter obstruction, which the text proves by hand. Replay: `python3 checks/check-planar-abstract-squares.py` (standard library, < 1 s), output `Both exact alphabet bounds verified; all six length-four continuations violate a loop.`
+
+
 
 The paper's Theorem 2 bounds event probabilities by maximum degree and applies the local lemma; its Theorem 4 uses a Rosenfeld extension count under a maximum-degree bound. The present proof uses a standard forbidden-factor counting argument, with the full bad-suffix length deducted so that an aggregate bound on pairs suffices. It does not claim novelty for the counting lemma, König's lemma or the planar edge bound. A theorem restricted to planar graphs being nonrepetitively vertex-colorable is a different question (here the graph's vertices are words). Searches by the exact paper, §4 wording, “constraint graph”, “abstract squares”, DOI and planar shuffle terms in literature and public proof repositories did not locate an earlier answer to this statement. The related dihedral shuffle and permutation-cover solutions do not answer it. The attached check verifies the rational inequalities and the six-letter obstruction; the unbounded conclusion is mathematical, not experimental.

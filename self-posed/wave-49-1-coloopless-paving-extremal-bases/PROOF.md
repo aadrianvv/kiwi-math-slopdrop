@@ -2,8 +2,9 @@
 > **Field:** Algebra and coding · **Source Year:** —
 > **Target / Source:** [Self-posed research target](https://mathoverflow.net/q/412516)
 > **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../formalization/SCOPES.md)
-> **Scope & Prior-Work Credit:** Coloopless fixed-rank theorem for N >= 8r^2 (r >= 3) and rank 3 (N >= 5); coloops-allowed MO 512226 and Merino et al. small cases credited.
+> **Scope & Prior-Work Credit:** Coloopless fixed-rank theorem for N >= 8r^2 (r >= 3) and rank 3 (N >= 5); coloops-allowed bound (Lowen, MO answer 512226, 2026) and Merino et al. small cases credited.
 > **Epistemic Status:** AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened and kernel-checked in Lean 4. Peer review remains open.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-49-1.md)
 
 ---
 
@@ -60,4 +61,12 @@ For $`h\ge3`$ and $`s\ge2`$, this is at least $`(N-1)(N-3)`$ since $`s(N-s-1)-2(
 
 More generally, for prescribed maximum line $`h\ge3`$ with $`s+1\le h`$ and $`s\ge2`$, the same fixed-line bound is sharp: take two lines of sizes $`h`$ and $`s+1`$ meeting at one point, and all other lines of size two. Equality forces this description, by the pair and triple arguments just used.
 
-**Prior scope.** Lowen's public answer to the original question gives the sharp bound when coloops are allowed, with the extremal one-outside-point construction. [Merino–Noble–Ramírez-Ibáñez–Villarroel](https://arxiv.org/abs/1008.2031), Sections 3 and 5, obtain lower bounds for the coloopless class, exact low-corank cases, and note the rank-three order-six minimum of 15 by enumeration. Standard constant-weight code and sparse-paving packing correspondences are credited. The candidate contributions are forcing the two-outside-point form at large order in every fixed rank, the exact packing reduction describing the minimizers, and the sharp rank-three and prescribed-large-line results. No priority claim is made for the original unrestricted bound or the order-six example.
+## Prior work and what is new
+
+[Lowen's answer to the original question](https://mathoverflow.net/a/512226) (MO answer 512226, 2026) gives the sharp bound when coloops are allowed: every rank-$`r`$ paving matroid on $`n`$ elements has at least $`\binom{n-1}{r-1}`$ bases, with equality exactly for $`U_{r-1,n-1}\oplus U_{1,1}`$ (the one-outside-point construction). [Merino–Noble–Ramírez-Ibáñez–Villarroel, *On the structure of the h-vector of a paving matroid*](https://arxiv.org/abs/1008.2031): §3 (Theorem 3.8) bounds $`g(r,n)=\min b(M)-\binom{n-1}{r-1}`$ over coloopless paving matroids from below by $`f(r,n-r)`$; §5 studies $`f`$; §6 notes that $`f`$ is tight for corank 2 and that the coloopless rank-3, 6-element minimum is 15 (here $`(6-1)(6-3)=15`$). They state that tight bounds for paving matroids in general were not found. The converse construction above re-proves, in the special case needed, the classical fact that a family of blocks of size at least $`r-1`$ covering each $`(r-1)`$-set exactly once is the hyperplane set of a rank-$`r`$ paving matroid (Oxley, *Matroid Theory*; quoted as Proposition 4.7 in Merino et al.). The packing number is the constant-weight code number $`P(h,k)=A(h,4,k)`$ (binary words of length $`h`$, weight $`k`$, minimum distance 4), as in the standard correspondence between sparse paving matroids and such codes.
+
+**What is new here:** forcing the two-outside-point form at every fixed rank $`r\ge3`$ once $`N\ge8r^2`$, the exact reduction of the coloopless minimum to $`A(N-2,4,r-2)`$ with the description of all minimizers, and the sharp rank-three bound $`(N-1)(N-3)`$ for all $`N\ge5`$ with its fixed-largest-line refinement. No priority claim is made for the original unrestricted bound or the order-six example.
+
+## Reproducibility
+
+The proof uses no computation and none is bundled.

@@ -1,5 +1,7 @@
 # A dyadic reservoir with uniformly bounded clean bands
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/p3g.md) (as part of entry P3g; scope, credit and replay are in the [universal-lift note](mixed-sign-quartic-universal-clean-lift.md#statement-and-scope-added-in-the-verification-campaign)).
+
 This replaces the consecutive tags in the [universal clean lift](mixed-sign-quartic-universal-clean-lift.md). In the isolated two-role model, the finite clean horizon can grow arbitrarily with a uniform count bound. The obstruction that remains is embedding the growing reservoir in the positive integers while retaining the old witnesses, and controlling crossings between different packets.
 
 Let $`a,b>1`$ be coprime with $`a<b`$, and use two copies of each sign. For a finite base set $`E`$, take

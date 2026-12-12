@@ -1,5 +1,7 @@
 # Slack rounding and twice-prime colorful partitions in 3D
 
+> **Verification campaign (2026-12):** VERIFIED (as part of the three-dimensional count chain, group P1b) — [report](../../review/reports/p1b.md)
+
 For every prime p and every k≥4, the Holmsen–Kynčl–Valculescu conjecture in R³ holds for 2p blocks of size k. This extends the prime-block method in the prior handoff. The key is that total fractional shortage strictly smaller than one can be rounded away.
 
 ## Prime-supercell criterion with slack
@@ -45,3 +47,8 @@ Use [HKV, Lemmas 4 and 8](https://arxiv.org/abs/1602.02264) to merge to at most 
 All caps are <p as each population is <2p and h≥2. The criterion produces p feasible two-block supercells. The two-block case with arbitrary k is a three-color reduction: treat every class of size ≥2 as one group and pair singleton classes; truncated sum ≥6 supplies at least three groups of size ≥2. Apply the published three-color theorem in each supercell. The remaining p=2 case is the previously proved four-block result, valid for every k≥4.
 
 Thus twice every prime works. The rounding condition is strict: losing one full unit of witness capacity is not automatically repairable. In particular the simplest q=4,p=2 test for the eight-group profile (8k−16,6,5,5) would need threshold h≥5 rather than H=4 just to achieve the cap bound, which exceeds the permitted slack. This result does not fill the eight-group gap.
+
+## Prior work and what is new
+
+- **Not new.** Equal-mass site-indexed power diagrams ([KHA, §2](https://arxiv.org/abs/1306.2741)); the index of the configuration space ([BLZ, Theorem 6.1](https://arxiv.org/abs/1207.2852)); smoothing and flow rounding ([BRSZ, §§2–3](https://arxiv.org/abs/1705.03953)); profiles with at least two heavy colors (BRSZ Theorem 4 after merging); the two-group base (BRSZ via bundling). The vanishing of the Euler class on the capped marker complex is the a=1 case of the cloning lemma of [02](02-prime-groups.md).
+- **New here.** The supercell criterion with total slack p(h−H)<1 and its application to n=2p, p an odd prime, k≥4: the single-heavy four-color profiles (heavy class plus three minorities below 2p with sum at least 4p), which are outside BRSZ Theorem 4 and Kano–Kynčl. No earlier source with this scope was found (see the report). The size-three case of twice-prime counts is in [U6](U6-factor-switching.md).

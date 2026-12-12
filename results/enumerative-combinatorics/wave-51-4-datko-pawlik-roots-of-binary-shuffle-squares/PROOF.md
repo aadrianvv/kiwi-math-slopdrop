@@ -4,6 +4,7 @@
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Scope & Prior-Work Credit:** Problem source corrected to Datko–Pawlik (Symmetry 2025, DOI:10.3390/sym17020305); He–Post (arXiv:2512.12077) is credited as density ingredient. Retained scope: unique-root decay and rich-root claims.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-51-4.md)
 
 ---
 
@@ -12,6 +13,12 @@
 **Theorem.** In [Datko–Pawlik, *Roots of Binary Shuffle Squares* (2025), Conjecture 1](https://doi.org/10.3390/sym17020305), the proportion of shuffle squares of length 2n with precisely one root is $`o(n^{-1/15})`$, in particular it tends to zero as conjectured. In fact for each fixed $`0<\delta<1/16`$, a uniformly random binary shuffle square of length 2n has at least $`2^{\lfloor n^\delta\rfloor}`$ distinct roots with probability $`1-o(1)`$.
 
 A root is the common word in a partition of the positions into two increasing identical subwords. Different partitions replaying the same common word are **not** counted as different roots.
+
+*Source statement.* Datko–Pawlik (§3) call a shuffle square *explicit* if it has only one
+root, write $`h(n)`$ for the number of binary explicit shuffle squares of length $`2n`$ and
+$`i(n)`$ for $`h(n)`$ divided by the number of binary shuffle squares of length $`2n`$, and
+state Conjecture 1: $`\lim_{n\to\infty}i(n)=0`$. The theorem gives $`i(n)=o(n^{-1/15})`$.
+A *tangram* (their §1) is a word in which every letter occurs an even number of times.
 
 ## Ingredients
 
@@ -41,6 +48,13 @@ since $`\delta-(1-\delta)/15<0`$. We do not apply a probability estimate to a su
 
 On the two good events, if the whole word is a tangram we may choose an even-one prefix in every window. Each difference between these prefixes, including the final endpoint, is a tangram; all factors have at least two roots jointly. Concatenation gives at least $`2^m`$ distinct roots. Conditioning on being a shuffle square again costs only a bounded factor.
 
-## Prior and scope
+## Prior work and what is new
 
 The eight-bit witness and multiplication of root counts are explicitly in Datko–Pawlik, Proposition 3 and surrounding text; their argument constructs exceptional words with many roots. He–Post prove the density of at least one root, not uniqueness or multiplicity: their use of “explicit” refers to finding a partition, not to the Datko–Pawlik single-root definition. The witness inserted between typical long tangram flanks and the simultaneous adaptive-cut estimate give the missing result. Targeted searches by DOI, title, conjecture, “explicit shuffle squares” and “unique root” found no earlier proof in the checked literature and public proof repositories; the result is a short transfer using the deep prior density theorem, not an independent proof of that density theorem. OEIS A384728's question about *maximizing* the number of roots is different and not answered here.
+
+What this writeup adds: the proof of Conjecture 1 with the rate $`o(n^{-1/15})`$ and the
+typical lower bound $`2^{\lfloor n^\delta\rfloor}`$, $`\delta<1/16`$, deduced from He–Post's
+Theorem 1.2 (He, Post, *Asymptotically half of binary words are shuffle squares*,
+arXiv:2512.12077, 2025: $`|S_2(n)|=(\tfrac12-o(n^{-1/15}))2^{2n}`$) and Datko–Pawlik's
+witness $`00110011`$ (Table 5) and product bound $`R_W\ge\prod R_{W_i}`$ (proof of their
+Proposition 3). Nothing is computed; no replay is needed.

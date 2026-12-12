@@ -2,8 +2,10 @@
 > **Field:** Permutations, words and enumeration · **Source Year:** 2026
 > **Target / Source:** [Vatter, arXiv:2602.16355v4, Q4.3](https://arxiv.org/abs/2602.16355)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/replay_derangement_proportion.py`](checks/replay_derangement_proportion.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** Vatter v4 already records nonconvergence; retained scope is the full [0,1] attainable limit spectrum.
+> **Scope & Prior-Work Credit:** Independent overlapping work: the full [0,1] spectrum at one common growth rate is Theorem 1 of Z. He (Zenodo 10.5281/zenodo.24799219, 3 Dec 2026), by a closely similar construction; S. Schubr (Zenodo 10.5281/zenodo.25076633, 10 Dec 2026, after this collection's public release) proves the spectrum by another construction. The cofinal values k/(k+1) are Zhang–Ma's (Vatter v4, Updates). This entry is an independent exposition.
+> **Independent overlapping work.** This result was also obtained independently by Zixuan He ([Zenodo 10.5281/zenodo.24799219](https://doi.org/10.5281/zenodo.24799219)) as part of a large-scale rapid publication campaign preceding the public release of this collection. The present proof was developed independently under a research workflow prioritizing mathematical review, reproducibility, and formal verification over speed of publication.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED (proof correct; result already in the literature, see Prior work) — [report](../../../review/reports/wave-15-3.md)
 
 ---
 
@@ -15,6 +17,14 @@ limit) is separate and not answered here.**
 Source: Vincent Vatter, *An assortment of problems in permutation
 patterns*, DMTCS 2026, §4 and final updates.
 https://dmtcs.episciences.org/en/articles/17543
+
+**Source question.** After Question 4.3 ("For which infinite permutation
+classes $`C`$ does the ratio $`|C_n^\circ|/|C_n|`$ converge?"), Vatter
+asks: "For the class of all permutations, the limit is of course 1/e.
+What values in [0, 1] are achievable?" (arXiv:2602.16355v4, §4, p. 18;
+DMTCS 28:1, 2026). The theorem below answers this follow-up. **This
+answer already appears in the literature (He, Dec 2026; Schubr, Dec
+2026); see Prior work and what is new.**
 
 **Theorem.** Every real number in [0,1] is the limiting derangement
 proportion of an infinite permutation class. All proportions
@@ -183,13 +193,55 @@ other sum decomposable. The resulting fraction is exactly $`a/b`$.
 Finally $`I\ominus I`$ has all nonidentity rotations and their
 proportion tends to 1.
 
-**Prior work / novelty.** Vatter already gives the fractions $`k/(k+1)`$
-from bounded decreasing tails in the final updates; the rational
-construction is an elementary extension and not a separate result.
-Variation on antichains and use of digit intervals have precedents in
-permutation-class *growth-rate* spectra. The candidate contribution is
-the transfer lemma and the denominator grid that together give the
-entire spectrum, not the antichain or digit lemma in isolation.
-Targeted searches by author, question, interval and antichain did not
-find a matching derangement-spectrum result. The parent convergence
-classification remains open here.
+## Prior work and what is new
+
+- **The theorem is known.** Zixuan He, *Limiting Derangement Proportions
+  and Identical Enumeration in Permutation Classes*, Zenodo preprint
+  [10.5281/zenodo.24799219](https://doi.org/10.5281/zenodo.24799219)
+  (3 Dec 2026), Theorem 1: every $`p\in[0,1]`$ is the limiting derangement
+  proportion of a proper infinite class, all with one common exponential
+  growth rate. The construction is closely parallel to the one above: a
+  base of direct sums of sum-indecomposables of bounded length (He takes
+  length $`\le20`$), a union of direct and skew attachments
+  $`(\mathcal B\oplus\mathcal F)\cup(\mathcal B\ominus\mathcal D)`$ with an
+  exact limiting count, an antichain of inflated increasing oscillations
+  (the double-ended forks used here), and the overlapping-interval
+  (digit) method. He also proves a stronger "identical enumeration"
+  statement (Theorem 2) not claimed here. Scott Schubr, *Every number in
+  [0,1] is a limiting derangement proportion of a permutation class*,
+  Zenodo preprint [10.5281/zenodo.25076633](https://doi.org/10.5281/zenodo.25076633)
+  (10 Dec 2026), Theorem 1.1, proves the spectrum statement by a different
+  construction (marked singletons, limits $`M/(M+q\rho)`$ with $`\rho`$
+  varied through Vatter's growth-rate classes), without the common
+  growth rate.
+- **Ingredients.** The fractions $`k/(k+1)`$ from $`I\ominus D_{\le k}`$ are
+  due to Wenlin Zhang and Haobo Ma, as reported in the Updates of Vatter's
+  arXiv v4; the rational construction above is an elementary extension
+  of theirs. The antichain $`U`$ of double-ended forks is from Albert,
+  Brignall, Ruškuc and Vatter, arXiv:1602.00672, §9. Choosing infinitely
+  many independent elements of an antichain and covering an interval by
+  overlapping digit intervals is the method of Vatter, *Permutation
+  classes of every growth rate above 2.48188*, arXiv:0807.2815 (Mathematika
+  56, 2010), §§2–3, and Bevan, *Intervals of permutation class growth
+  rates*, arXiv:1410.3679, §2. Unique sum/skew decomposition and the
+  transfer from $`1/(1-P(z))`$ are standard.
+- **What this writeup adds.** An independent, self-contained proof of the
+  known spectrum theorem; the specific transfer lemma for
+  $`L\ominus T`$, the denominator grid $`L\oplus A`$ and the
+  tagged-antichain digits differ in detail from He's but not in method.
+  The parent convergence classification (Question 4.3) is not addressed.
+
+## Reproducibility
+
+The proof uses no computation (`computation_role: SANITY-ONLY`). The
+bundled script tests a toy version of the transfer and mixing counts
+(base blocks of size at most 2: the layered permutations built from 1
+and 21) exhaustively for lengths 10–16, and replays the digit-interval
+greedy expansion for $`r=1/10`$ (digits $`0,\dots,120`$, 32 places, 101 target values). From the repository root
+(Python 3 standard library, about 0.2 s):
+
+```
+python3 results/enumerative-combinatorics/wave-15-3-derangement-proportion-interval/checks/replay_derangement_proportion.py
+```
+
+Expected output: `42 exhaustive finite transfer/mixing tests and 101 digit replays passed`.

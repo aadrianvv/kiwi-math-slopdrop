@@ -5,10 +5,13 @@
 > **Supporting Proofs:** [`supporting/05-curvature-diameter-two.md`](supporting/05-curvature-diameter-two.md), [`supporting/05b-curvature-amply-regular-diameter-three.md`](supporting/05b-curvature-amply-regular-diameter-three.md)
 > **Scope & Prior-Work Credit:** Source corrected to Cushing et al. arXiv:1807.02384 (fixing earlier mangled ID); normalized Bakry–Émery curvature convention only.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-2-5.md)
 
 ---
 
 # A counterexample family to the normalized curvature–diameter conjecture
+
+**Statement (added in the verification campaign).** For a finite connected $`D`$-regular graph $`G`$ and a vertex $`x`$, let $`\Delta f(x)=\frac1D\sum_{y\sim x}(f(y)-f(x))`$ be the normalized Laplacian, $`2\Gamma(f,g)=\Delta(fg)-f\Delta g-g\Delta f`$, $`2\Gamma_2(f)=\Delta\Gamma(f,f)-2\Gamma(f,\Delta f)`$, and let $`K^n_{G,x}(\infty)`$ be the largest $`K`$ with $`\Gamma_2(f)(x)\ge K\,\Gamma(f,f)(x)`$ for all $`f`$ (normalized Bakry–Émery $`\infty`$-curvature). Conjecture 1.9 of D. Cushing, S. Kamtue, J. Koolen, S. Liu, F. Münch, N. Peyerimhoff, *Rigidity of the Bonnet–Myers inequality for graphs with respect to Ollivier Ricci curvature*, arXiv:1807.02384 (2018), Adv. Math. 369 (2020) 107188, asserts $`\inf_x K^n_{G,x}(\infty)\le 1/D+1/L`$ for every finite connected $`D`$-regular graph of diameter $`L`$. *Claim:* for all $`k\ge5`$ and $`m\ge2`$ the graph $`Q_k[K_m]`$ defined below is connected, $`D=(k+1)m-1`$-regular, has diameter $`L=k`$, and satisfies $`\min_x K^n_{G,x}(\infty)>1/D+1/L`$; so the conjecture is false. Below, $`D`$ is the degree and $`L`$ the diameter (the source's letters).
 
 **Counterexample proof draft.** Let G=Q_k[K_m], obtained by replacing
 every vertex of the k-dimensional hypercube by a clique of size m
@@ -87,7 +90,7 @@ give larger eigenvalues. The strict comparison is equivalent to
 
 ## Exact certificate and scope
 
-Run 'python 05c-curvature-counterexample-replay.py' with SymPy.
+Run `python3 checks/05c-curvature-counterexample-replay.py` from this folder (SymPy; under 2 s). Role: `SANITY-ONLY` for the family, which is checked in Lean; it is the exact certificate for the displayed radical value at $`k=5,m=2`$, which is also derived by hand above. Expected last line: `Normalized minimum: 21/22 - sqrt(209)/22 = 0.29741671387268365 ; conjectured upper bound: 16/55`.
 It builds the adjacency list from bitstrings, evaluates the full
 Γ₂ quadratic form by rational polarization, eliminates the
 distance-two variables, then independently tests all eleven
@@ -96,6 +99,10 @@ the exact spectrum. Earlier diameter-two and amply regular
 diameter-three arguments are positive results in restricted
 classes; the family above is not edge-regular (two edge types
 have different triangle counts) and has larger diameter.
+
+## Prior work and what is new
+
+*(Verification campaign, 2026-12.)* The conjecture is the source's Conjecture 1.9 (restated as (10.8) in §10.3, where Theorem 10.6 proves the weaker bound $`1/D+1/L+\frac1{2D^2}\max_x\#\Delta(x)`$ with $`\#\Delta(x)`$ the number of triangles at $`x`$, so the conjecture holds for triangle-free graphs). Writing $`\Gamma_2(x)`$ as a local matrix on the 2-ball and eliminating the (invertible) second-sphere block is standard; see Cushing–Liu–Peyerimhoff, *Bakry–Émery curvature functions of graphs*, arXiv:1606.01496, §2.3–2.4. A search of the works citing the source (to December 2026) found no counterexample or proof; the counterexample family $`Q_k[K_m]`$, $`k\ge5`$, $`m\ge2`$, and the consequence $`c\ge4/3`$ below are new here as far as the campaign could determine.
 
 ## Consequence for any replacement inequality
 

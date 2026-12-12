@@ -6,7 +6,7 @@ read: first
 date: 2026-12-10
 verdict: VERIFIED
 scope_change: none
-prior_work: NO-EARLIER-MATCH — line–face obstruction prior (Cano–Tóth–Urrutia Obs. 1; Grünbaum–Walther; Chaplick et al. 2020); Q5 itself unresolved in literature found
+prior_work: PARALLEL-WORK — same theorem in He, Zenodo 10.5281/zenodo.25036636 (created 10 Dec 2026), with a smaller size exponent; line–face obstruction prior (Cano–Tóth–Urrutia Obs. 1; Grünbaum–Walther; Chaplick et al. 2020)
 replay: PASS
 computation_role: SANITY-ONLY
 status_change: none
@@ -109,3 +109,12 @@ polygon pairs with disjoint "arcs" (degenerate touchings skipped). Ran: PASS, 95
 No open gaps. Requested catalog.tsv `credit_and_scope_notes` for Wave 15.7:
 
 > Answers CCCG 2025 Q5 (pairwise disjoint convex curves) negatively for every fixed k, with O(k^D) vertices; the non-Hamiltonian line–face obstruction and recursive amplification are prior (Cano–Tóth–Urrutia Obs. 1; Grünbaum–Walther 1973; Chaplick et al. 2020; Eppstein 2021). The intersecting-curve version (Eppstein, GD 2025) is not settled.
+
+## Addendum (11 December 2026): Zenodo comparison
+
+Z. He, Zenodo 10.5281/zenodo.25036636 (record created 10 December 2026, 07:04 UTC, after this
+repository's first commit), Theorem 1, answers CCCG 2025 Q5 negatively by the same scheme (chord
+closure, line cuts into cells with nested convex bodies, Tutte-based recursive triangulation). It uses
+$O(k^2)$ cutting lines instead of $O(k^6)$, so its vertex bound $O(k^{1+2\gamma})$,
+$\gamma=\log45/\log(45/44)$, is stronger than the entry's $O(k^{1+6\gamma})$. The verdict is unchanged;
+the prior-work class is now KNOWN-RESULT. The comparison is recorded in `review/notes/zenodo-compare-reviewed.md`.

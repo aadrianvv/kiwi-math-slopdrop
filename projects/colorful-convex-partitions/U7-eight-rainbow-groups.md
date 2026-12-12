@@ -1,5 +1,7 @@
 # Graph braid groups give a halfspace lemma with arbitrarily many colors
 
+> **Verification campaign (2026-12):** VERIFIED (as part of the three-dimensional count chain, group P1b) — [report](../../review/reports/p1b.md)
+
 This settles the eight-group rainbow problem in R³, including the five-color profile not covered by the hamburger theorem. It does not settle eight groups with group size at least four.
 
 ## Arbitrary-palette cap theorem in R³
@@ -31,7 +33,7 @@ Each common marked index has combined excess at most one by its global cap 2a_i+
 
 ### Why the graph obstruction holds even for nonplanar graphs
 
-The unordered configuration space of two distinct points of a finite graph has torsion-free fundamental group. This standard graph braid group result follows from the asphericity theorem of [Ghrist](https://arxiv.org/abs/math/9905023) and its finite-dimensional model. Equivalently, subdivide if needed, use Abrams's deformation retract to the discrete configuration space, and note the latter is a nonpositively curved square complex: the vertex link is a simple bipartite graph of elementary moves of the two distinct particles, with edges corresponding to disjoint pairs of moves. The universal cover is CAT(0), so a nontrivial finite-order deck transformation is impossible.
+The unordered configuration space of two distinct points of a finite graph has torsion-free fundamental group. This standard graph braid group result follows from the asphericity theorem of [Ghrist](https://arxiv.org/abs/math/9905023) (Theorem 3.1: the ordered configuration space of a graph is a K(π,1); Corollary 3.2: its pure braid group is torsion-free) and its finite-dimensional model. The unordered space is the quotient of the ordered one by the free swap, so it has the same higher homotopy groups and is aspherical; being homotopy equivalent to a finite-dimensional complex, its fundamental group is torsion-free. Equivalently, subdivide if needed, use Abrams's deformation retract to the discrete configuration space, and note the latter is a nonpositively curved square complex: the vertex link is a simple bipartite graph of elementary moves of the two distinct particles, with edges corresponding to disjoint pairs of moves. The universal cover is CAT(0), so a nontrivial finite-order deck transformation is impossible.
 
 An equivariant sphere map would induce a map from RP² to the unordered configuration space. The nontrivial loop in RP² is the projection of a path from u to −u, and its image lifts in the ordered cover to a path joining a configuration to its swap. The image loop is therefore nontrivial. But the induced element has order dividing two, which is impossible in the torsion-free fundamental group. This proves both versions of the cap theorem.
 
@@ -42,3 +44,7 @@ The input has 24 points, each color population at most eight. Merge color classe
 With five colors the smallest class is at least four: if it were at most three, the other four would each be at least six and the total would exceed 24. If the smallest is at least five the total also exceeds 24. Thus, by the no-merge condition, the only palette is (5,5,5,5,4). Apply the graph cap theorem with t=3. It cuts off nine points with every color count at most three, giving three feasible groups. The other fifteen points have every color at most five, giving five feasible groups. The all-prime theorem refines both sides. Undo the whole-color mergers. This covers all eight-group rainbow instances in 3D.
 
 More generally, whenever n=q+r with q≤r and both group counts already solved in R³ at group size three, this gives the n-group result for any palette with maximum color population at most min(2q,r), including arbitrarily many colors. This reduction is not specific to a prime first-stage group count.
+
+## Prior work and what is new
+
+Torsion-freeness of graph braid groups is known ([Ghrist, Theorem 3.1 and Corollary 3.2](https://arxiv.org/abs/math/9905023); Abrams, PhD thesis, UC Berkeley 2000). Palettes with at most four classes are [Kano–Kynčl, Theorem 4](https://arxiv.org/abs/1503.06856). New here: the cap theorem for an arbitrary number of colors (by the antipodal map to the two-point configuration space of the color graph) and its application to the five-class palette (5,5,5,5,4), the only rainbow eight-group palette in R³ not reducible to Kano–Kynčl. The register uses only the first version of the cap theorem (t=3); the second version was read for coherence only in the 2026-12 review.

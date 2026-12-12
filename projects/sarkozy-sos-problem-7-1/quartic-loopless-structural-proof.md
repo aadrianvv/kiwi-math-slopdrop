@@ -1,5 +1,7 @@
 # Structural proof for loopless residual graphs
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/p3e.md) (as part of entry P3e; statement, conventions and credit are in the [companion note](mixed-sign-quartic-loopless-88-and-eight-cycles.md#statement-added-in-the-verification-campaign)).
+
 Let $`a,b`$ be coprime positive integers. Suppose that the ordered count $`R(n)`$ of $`a x_1+a x_2-b y_1-b y_2=n`$ on an infinite $`A\subseteq\mathbb Z_{>0}`$ is eventually the finite positive constant $`c`$.
 
 **Proposition.** If $`a`$ is even, then $`c\ge 80`$. The same bound holds when $`a`$ is odd and $`A`$ omits a residue class modulo $`a`$. In particular, the bound applies unconditionally to $`(2,2,-3,-3)`$.

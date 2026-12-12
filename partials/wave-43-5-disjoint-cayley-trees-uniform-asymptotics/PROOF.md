@@ -3,12 +3,13 @@
 > **Target / Source:** [MathOverflow 280443](https://mathoverflow.net/q/280443)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/replay-disjoint-cayley-dense.py`](checks/replay-disjoint-cayley-dense.py), [`checks/replay-disjoint-cayley-small.py`](checks/replay-disjoint-cayley-small.py)) · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** SCOPE-CHANGED (catalog description only; the theorem below is verified) — [report](../../review/reports/wave-43-5.md)
 
 ---
 
 # A uniform asymptotic for ordered edge-disjoint Cayley trees
 
-**Source and scope.** [MathOverflow 280443, question 1](https://mathoverflow.net/questions/280443/the-number-of-labeled-pairs-of-edge-disjoint-trees-and-related-questions) asks for the number $`T_k(n)`$ of ordered $`k`$-tuples of pairwise edge-disjoint trees on $`[n]`$. The pair counts are old ([Moon 1964](https://www.cambridge.org/core/journals/mathematika/listing?pageNum=90), [OEIS A291952](https://oeis.org/A291952)). The result below gives a uniform asymptotic through a growing window, including a non-Poisson correction. It is not a closed enumeration for arbitrary $`k,n`$ or an answer to the other five questions.
+**Source and scope.** [MathOverflow 280443, question 1](https://mathoverflow.net/questions/280443/the-number-of-labeled-pairs-of-edge-disjoint-trees-and-related-questions) asks for the number $`T_k(n)`$ of ordered $`k`$-tuples of pairwise edge-disjoint trees on $`[n]`$. The pair counts are old (J. W. Moon, [The second moment of the complexity of a graph](https://doi.org/10.1112/S0025579300004290), Mathematika 11 (1964) 95–98; [OEIS A291952](https://oeis.org/A291952)). Trees are spanning trees on the vertex set $`[n]`$ (so $`T_1(n)=n^{n-2}`$, as in the source), and tuples are ordered. The result below gives a uniform asymptotic through a growing window, including a non-Poisson correction. It is not a closed enumeration for arbitrary $`k,n`$ or an answer to the other five questions.
 
 **Theorem.** Uniformly for $`1\le k\le n/100`$ as $`n\to\infty`$,
 
@@ -97,6 +98,10 @@ The upper bound has the same two leading terms, with error $`O(k^2/n+k^4/n^2)`$,
 
 **Prior scope.** The one-step matrix-tree quotient and the fixed two-tree enumeration are classical. Searches by exact MO identifier, growing number of random Cayley trees, the uniform asymptotic and its cubic correction, and indexed proof repositories did not locate the same growing-window result. The estimate is proved for the exact ordered-tree count, but only asymptotically; cases with $`k`$ comparable to its maximal feasible size are not settled.
 
+No statement is made here for $`k>n/100`$; in particular nothing is proved about linear
+densities $`k=\alpha n`$ beyond the upper bound $`\log p_{n,k}\le(n-1)\sum_{i<k}\log(1-2i/n)`$
+of the next section, which holds for every $`k`$.
+
 ## The full first correction for fixed $`k`$
 
 For fixed $`k`$, the same method gives the sharper expansion
@@ -112,3 +117,40 @@ Here is the extra calculation. Before stopping, the star centered at $`v`$ in th
 At each fixed $`i`$ the stopped degree has $`\mathbb E D_i(v)=2i+O_k(D/n)`$ and $`\mathbb E D_i(v)^2=4i^2+i+O_k(D/n)`$. Expand the degree square, conditioning on the previous trees; the terms lost on stopped histories cost $`O_k(n\,\Pr(\mathrm{Bad}))`$ since degrees never exceed $`n-1`$. Conditioning on Good changes the second moment by $`O(n^2\Pr(\mathrm{Bad}))`$. Hence on Good the expected Laplacian second trace is $`n(4i^2+3i)+O_k(D)`$.
 
 For fixed $`k`$, on Good the residual $`\sum_i\log a(H_i)+2\sum_i i`$ is uniformly $`O_k(D/n)`$. Expand the logarithm through its quadratic Laplacian term; the cubic-and-higher remainder is $`O_k(D^2/n^2)`$, since the top eigenvalue is $`O(D)`$ and $`\mathrm{tr} L_H^2=O_k(nD)`$. Expanding the subsequent exponential around zero yields the same error bound. In computing the unconditional probability one may ignore the bad histories up to absolute error $`O(n^{-4})`$: extend the sequential law past the cutoff (until disconnection if necessary) and use that its total bad mass is unchanged and its pathwise Radon–Nikodym multiplier is at most 1. The leading probability tends to a strictly positive constant for fixed $`k`$, so this error is also harmless in the logarithm. Thus the $`1/n`$ coefficient in the log is $`\sum_{i<k}[2i-(4i^2+3i)/2]=-\sum_{i<k}(2i^2-i/2)`$, as claimed. For $`k=2`$ it also agrees with the exact two-tree recurrence reproduced in the companion check; this fixed-pair check is not independent novelty credit.
+
+## Prior work and what is new
+
+- Pairs: Moon (1964, above) counts pairs of labelled trees on $`[n]`$ with exactly $`m`$ common
+  edges; the number of common edges of two uniform trees is asymptotically Poisson(2), so
+  $`p_{n,2}\to e^{-2}`$ (new proof and extensions in M. Bóna, F. Burghart and S. Wagner,
+  [arXiv:2501.18570](https://arxiv.org/abs/2501.18570)). The pair counts are A291952
+  (M. Alekseyev, from Moon's formula, in the comments on the source question).
+- Tools: the matrix-tree theorem and its weighted form; the fact that the number of edges of a
+  uniform spanning tree inside a fixed edge set is a sum of independent Bernoulli variables
+  (the determinantal property of the uniform spanning tree, R. Burton and R. Pemantle,
+  Ann. Probab. 21 (1993) 1329–1371), which is what the generating-function determinant above
+  expresses.
+- Searches (arXiv, Zenodo, MathOverflow, OEIS, web; December 2026; queries in the review report)
+  found no asymptotic for $`k\ge3`$ edge-disjoint uniform spanning trees of $`K_n`$, fixed or
+  growing; the source question has no answers.
+
+What this writeup adds: the uniform expansion for $`1\le k\le n/100`$ with the cubic
+correction $`-k(k-1)(2k-1)/(3n)`$, and the full $`1/n`$ term $`-k(k-1)(8k-7)/(12n)`$ for fixed
+$`k`$ (which gives $`-3/(2n)`$ for pairs, matching Moon's exact counts numerically).
+
+## Reproducibility
+
+The proof is analytic; the bundled scripts are sanity checks (SANITY-ONLY). From the
+repository root, with Python 3 and no extra packages:
+
+- `python3 partials/wave-43-5-disjoint-cayley-trees-uniform-asymptotics/checks/replay-disjoint-cayley-small.py`
+  (about 0.5 s): enumerates all labelled trees for $`n\le7`$ by Prüfer codes, checks the
+  matrix-tree avoidance counts against direct pair counts (12, 1140, 147240, 27351240 =
+  A291952), prints the ordered triple count 66240 for $`n=6`$, and evaluates the exact pair
+  counts for $`n=32,\dots,256`$ through the forest inclusion–exclusion, printing
+  $`n(\log p_{n,2}+2)`$: −1.620193, −1.557265, −1.527973, −1.513827, approaching the predicted
+  $`-3/2`$.
+- `python3 partials/wave-43-5-disjoint-cayley-trees-uniform-asymptotics/checks/replay-disjoint-cayley-dense.py`
+  (about 0.6 s): exact edge-marginal (effective resistance) identities and the AM–GM bound
+  $`\tau(G)\le n^{-1}(2|E(G)|/(n-1))^{n-1}`$ on random subgraphs for $`n\le7`$; last line
+  `974 exact edge marginal replays; greedy AM-GM bound also checked`.

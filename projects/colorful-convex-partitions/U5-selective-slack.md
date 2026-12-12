@@ -1,5 +1,7 @@
 # Selective slack: a general supercell criterion and fifteen groups
 
+> **Verification campaign (2026-12):** VERIFIED (as part of the three-dimensional count chain, group P1b) — [report](../../review/reports/p1b.md)
+
 This refinement of [prime supercells](U4-prime-supercells.md) settles fifteen groups of any common size k≥4 in R³ and covers the nonsaturated profiles at three times any prime.
 
 ## Raise only one threshold
@@ -39,3 +41,7 @@ For fifteen groups, first use p=5, q=3. The known three-group result handles the
 ## Where the strict inequality stops
 
 For a saturated profile and a cap-excess color with residue 1, the selective repair loses at most exactly 1 unit, not strictly less. Equality requires the entire color mass to be concentrated in its a_i overloaded cells, every one attaining h_i=c_i/a_i. In particular no positive mass of that color can be assigned to any other cell. This is a more specific obstruction than a bare failure of the cap bound. At eight groups it reduces to a whole five-point minority color assigned to just one half. It does not by itself give a full flow or prove eight groups.
+
+## Prior work and what is new
+
+The tools are those of [U4](U4-prime-supercells.md) (and through it KHA §2, BLZ Theorem 6.1, BRSZ). New here: color-dependent thresholds with total loss bounded by the sum of a_i(h_i−H), the one-color repair when some remainder is below one, and the resulting theorem for fifteen groups of every size k≥4 (single-heavy profiles; profiles with two heavy colors are BRSZ Theorem 4). The register uses only the count fifteen from this note; the remark on nonsaturated profiles at 3p is not registered.

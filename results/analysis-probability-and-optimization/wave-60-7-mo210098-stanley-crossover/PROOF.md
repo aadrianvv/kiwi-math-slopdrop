@@ -3,8 +3,9 @@
 > **Target / Source:** [MathOverflow 210098](https://mathoverflow.net/q/210098)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/analytic-stanley-splice-replay.py`](checks/analytic-stanley-splice-replay.py)) · Lean 4 not started
 > **Supporting Proofs:** [`supporting/analytic-stanley-log-gaussian.md`](supporting/analytic-stanley-log-gaussian.md)
-> **Scope & Prior-Work Credit:** Combines Wave 60.7 (square-root-scale law) + Post-Wave Audit 2.2 (logarithmic-window CLT for m -> infinity, m = O(log n), standardized by actual mean and variance). All transition regimes and full MO 210098 are NOT claimed.
+> **Scope & Prior-Work Credit:** Combines Wave 60.7 (square-root-scale law) + Post-Wave Audit 2.2 (logarithmic-window CLT for m -> infinity, m = O(log n), standardized by actual mean and variance). The CLT for every fixed m is prior (Abrams–Babson–Landau–Landau–Pommersheim, EJC 2026, arXiv:1204.2872); the log-window part extends it to m -> infinity. All transition regimes and full MO 210098 are NOT claimed.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-60-7.md)
 
 ---
 
@@ -95,4 +96,12 @@ If the constructive $`k`$-th run fails to finish, the lower bound still cannot f
 
 The Tracy–Widom law is continuous with full support; so is its finite independent sum. Thus the critical limit has atom $`\Pr(Z_k\ge0)`$ strictly between zero and one and a nondegenerate continuous part on the positive half-line. At $`c=1,\mu=0`$, $`d=1/4,k=4`$, giving exactly the $`\lfloor\sqrt n\rfloor`$ formula above.
 
+## Prior work and what is new
+
+The endpoints of Stanley's question are classical: f(n)=1 (alternating subsequences) is Gaussian ([Stanley, Michigan Math. J. 57 (2008)](https://arxiv.org/abs/math/0511419); [Widom, arXiv:math/0511533](https://arxiv.org/abs/math/0511533)), and f(n)≥n is the Baik–Deift–Johansson Tracy–Widom law. For **every fixed** m the pattern (U^m D^m)^∞ is a fixed non-constant up/down pattern, so a CLT with linear mean and variance is [Abrams–Babson–Landau–Landau–Pommersheim, *A central limit theorem for repeating patterns*, Electron. J. Combin. 33(2) (2026) #P2.56, arXiv:1204.2872](https://doi.org/10.37236/13304), Theorem 4 and Corollary 6; their bounded-defect concatenation ("combinatorial pattern") property is the fixed-m analogue of the splice inequality (1) in the supporting file. The upper-tail large-deviation rate used there is Deuschel–Zeitouni (arXiv:math/9803035, Theorem 2), first computed by Seppäläinen.
+
 **Novelty boundary.** The one-run LIS law is classical. Neither a multitime Airy-process theorem nor independence of true optimal run times is asserted. The contribution is the two renewal clocks, the full fixed-square-root scaling regimes, and the explicit non-Gaussian critical law. The [Left to Solve record](https://lefttosolve.com/p/mo-210098) carries a simultaneous log/square-root formal target and reports no complete proof; while this file settles the square-root scaling regimes and the bundled companion [`supporting/analytic-stanley-log-gaussian.md`](supporting/analytic-stanley-log-gaussian.md) settles the logarithmic-run window, arbitrary intermediate regimes and the full MO 210098 problem are not claimed. The underlying forum post independently asks about the square-root regime and what other distributions are possible; both of those explicit questions are answered by this result. Targeted searches and the cross-wave catalogue did not disclose a matching result.
+
+## Reproducibility
+
+Role: **SANITY-ONLY** — neither proof uses computation. `python3 checks/analytic-stanley-splice-replay.py [N]` (from this directory; standard library; default N=7, about 1–3 s) checks the pair-count DP against brute force for permutations of length ≤ 5 and the splice inequality (1) of the supporting file for every permutation of length ≤ N, m ≤ 4, and every cut. Expected output: `Verified 184928 exact splice inequalities.`

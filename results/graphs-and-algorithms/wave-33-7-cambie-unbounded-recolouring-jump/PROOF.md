@@ -2,14 +2,25 @@
 > **Field:** Graphs, algorithms and games · **Source Year:** 2026
 > **Target / Source:** [Electronic Journal of Combinatorics, DOI 10.37236/13788, Q14–Q15](https://doi.org/10.37236/13788)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Scope & Prior-Work Credit:** Credits original split-crown single increase; retained scope is unbounded linear diameter ratio and radius behavior.
+> **Scope & Prior-Work Credit:** Answers Questions 14 (yes) and 15 (no) of Cambie–Cames van Batenburg–Cranston (EJC 33(1) 2026, P1.18; Questions 16–17 in arXiv v1) for every fixed k ≥ 3. The core is the authors' 10-vertex Example 13; the 3-colour height-function connectivity argument and the quadratic cost of 3-recolouring a path are classical (Cereceda–van den Heuvel–Johnson 2011; Bonamy–Johnson–Lignos–Patel–Paulusma 2014). New: the guarded-path construction giving diam C_k = Θ(N) and diam C_(k+1) = Θ(N²) together. *(Credit made precise by the verification campaign, 2026-12.)*
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-33-7.md)
 
 ---
 
 # A single extra colour can increase recolouring diameter by a linear factor
 
 **Published Question 14 answered yes for every fixed k≥3; Question 15 answered no by the same construction.** Cambie–Cames van Batenburg–Cranston, [Sharp Bounds on Lengths of Linear Recolouring Sequences](https://doi.org/10.37236/13788), 2026. There are connected graphs G_N on Θ(N) vertices with both C_k(G_N) and C_(k+1)(G_N) connected, diam C_k(G_N)=Θ(N), and diam C_(k+1)(G_N)=Θ(N²). Their radii have the same respective orders. In particular the requested finite diameter ratio diverges, and radius monotonicity fails as well.
+
+## Statement
+
+For a graph $`G`$ and an integer $`k`$, $`C_k(G)`$ is the $`k`$-recolouring graph: its vertices are the proper colourings $`V(G)\to[k]`$, and two colourings are adjacent when they differ at exactly one vertex. Source (EJC 33(1) (2026) #P1.18, §4, after Example 13): **Question 14.** *Fix an integer $`k\ge 3`$. Does there exist a sequence of graphs $`(G_i)`$ such that $`\mathrm{diam} C_{k+1}(G_i)<\infty`$ for all $`i`$, but $`\lim_i \mathrm{diam} C_{k+1}(G_i)/\mathrm{diam} C_k(G_i)=\infty`$?* **Question 15.** *Fix $`k\ge3`$ and let $`G`$ be a graph such that $`C_k(G)`$ and $`C_{k+1}(G)`$ are both connected. Is it necessarily true that $`\mathrm{rad} C_k(G)\ge \mathrm{rad} C_{k+1}(G)`$?* (In arXiv:2412.19695v1 these are Questions 16–17 and the core graph is Example 15.)
+
+**Theorem.** For every fixed $`k\ge3`$ and every $`N\ge3`$ the graph $`G_N=K_{k-3}\vee H_N`$ below has $`k+7+3N`$ vertices, $`C_k(G_N)`$ and $`C_{k+1}(G_N)`$ are both connected, and
+```math
+\mathrm{diam} C_k(G_N)=\Theta_k(N),\qquad \mathrm{diam} C_{k+1}(G_N)=\Theta_k(N^2),
+```
+and the radii have the same orders. Hence Question 14 has answer yes, and Question 15 has answer no (for $`N`$ large), for every $`k\ge3`$. (Since $`\mathrm{diam}/2\le\mathrm{rad}\le\mathrm{diam}`$, a yes to Question 14 already forces a no to Question 15, as the source remarks.)
 
 ## A bipartite core and its guard paths
 
@@ -33,7 +44,7 @@ For four colours, distinct-colour guards still allow the same linear canonicaliz
 
 Give a_i,b_i colour i for i=1,2,3; give x_1,x_2,x_3,b_0 colour 0. In this colouring, every core vertex other than x_j has all other colours among its core neighbors. The only possible core move at x_j is 0→j. Until the first core move occurs, each P_j is restricted to colours {1,2,3} because both its guards retain 0. Initialize each path with the cyclic proper colouring 2,3,1,2,3,1,.... The first vertex has colour 2, so respects the extra edge to a_1 of colour 1.
 
-To allow x_j to make its first move, colour j must disappear from the entire even-indexed parity of P_j. The following potential makes such a change cost Ω(N²). Given a proper three-colouring of a path, let s_i=±1 record the step from vertex i to i+1 around the three-colour cycle. Set w_i=min(i,N−i) and Φ=Σ_(i=1)^(N−1) w_i s_i. An allowed internal vertex recolouring interchanges consecutive signs (+1,−1) and (−1,+1), so changes Φ by at most 2, since consecutive weights differ by at most 1. At an endpoint only its incident sign changes, with weight 1, so the same bound holds. The initial cyclic colouring has Φ=floor(N²/4).
+To allow x_j to make its first move, colour j must disappear from the entire even-indexed parity of P_j. The following potential makes such a change cost Ω(N²). Given a proper three-colouring of a path, let s_i=±1 record the step from vertex i−1 to i around the three-colour cycle (i=1,…,N−1; corrected from "i to i+1" by the verification campaign so that the indices match the sum below). Set w_i=min(i,N−i) and Φ=Σ_(i=1)^(N−1) w_i s_i. An allowed internal vertex recolouring interchanges consecutive signs (+1,−1) and (−1,+1), so changes Φ by at most 2, since consecutive weights differ by at most 1. At an endpoint only its incident sign changes, with weight 1, so the same bound holds. The initial cyclic colouring has Φ=floor(N²/4).
 
 If one colour is missing from one parity then the vertices of that parity use only two colours. Between consecutive same-parity vertices the sign sum over the intervening two-edge interval is 0 if colours agree and is ±2 if they differ. Nonzero transitions in this two-colour sequence alternate direction, hence their signed two-edge sums alternate sign. Thus every prefix of the full sign sequence has absolute sum at most 4, allowing the at most one edge at each end of the paired portion. Summation by parts gives
     |Φ|≤4(w_(N−1)+Σ_(i=1)^(N−2)|w_i−w_(i+1)|)≤4N.
@@ -44,6 +55,18 @@ Hence at least (floor(N²/4)−4N)/2 path moves precede any first core recolouri
 Take G_N=K_(k−3)∨H_N, with an empty added clique if k=3. In a k-colouring the clique reserves k−3 colours and the body uses a remaining palette of three. In a (k+1)-colouring the body has four. For either palette, the clique can be recoloured to any target injection of its vertices into the available global colours with O_k(1) moves of clique vertices: move a colour to a spare symbol when necessary, and before each move recolour the body into a two-colouring omitting the incoming clique colour. This is possible because H_N is bipartite and uses a body palette of at least three. Between such moves and to reach the final target, use the body diameter bounds for the current palette. Thus both recolouring graphs are connected, with upper bounds O_k(N) and O_k(N²), respectively.
 
 In the hard (k+1)-colouring, the four available body colours are all in use in its core. Before any core change, the clique cannot move: every colour absent from the clique occurs in the core, and all other clique colours occur at adjacent clique vertices. Therefore the same quadratic lower bound on the first core move applies. A linear lower bound at k follows by comparing a proper colouring with a fixed-point-free relabelling of its k colours, which changes every vertex. Finally, radius lies between half the diameter and the diameter in any connected graph, so the same increases occur for radius, and the original Questions 14 and 15 both have the stated answers.
+
+## Prior work and what is new
+
+- **Source.** S. Cambie, W. Cames van Batenburg, D. W. Cranston, *Sharp bounds on lengths of linear recolouring sequences*, Electron. J. Combin. 33(1) (2026) #P1.18, doi:10.37236/13788 (arXiv:2412.19695). Example 13 there is the 10-vertex split crown used here as the core (with $`\mathrm{diam} C_3=15<17=\mathrm{diam} C_4`$, a ratio of 17/15, and $`\mathrm{rad} C_3=15>14=\mathrm{rad} C_4`$); Questions 14–15 are stated right after it. The authors' Example 12 ($`K_{m,m}`$ minus a perfect matching) is from Cereceda–van den Heuvel–Johnson.
+- **Three-colour connectivity by heights.** The "square criterion" is a special case of the characterization of connected pairs of 3-colourings by fixed vertices and cycle weights: L. Cereceda, J. van den Heuvel, M. Johnson, *Finding paths between 3-colorings*, J. Graph Theory 67 (2011) 69–82, Theorem 7 (a graph whose cycle space is spanned by 4-cycles has zero weight on every cycle and hence no fixed vertices). The proof given here is the standard height-function argument.
+- **Quadratic cost of 3-recolouring a path.** That 3-colourings of a path can be $`\Omega(n^2)`$ apart is classical: Cereceda–van den Heuvel–Johnson (2011), Theorem 14, and M. Bonamy, M. Johnson, I. Lignos, V. Patel, D. Paulusma, *Reconfiguration graphs for vertex colourings of chordal and chordal bipartite graphs*, J. Comb. Optim. 27 (2014) 132–143; the weighted potential $`\Phi`$ is a version of the same height argument.
+- **Degeneracy.** $`C_k(G)`$ is connected for $`k\ge \text{degeneracy}+2`$ (Dyer–Flaxman–Frieze–Vigoda 2006; proved as Theorem 2.7 in L. Cereceda, *Mixing graph colourings*, PhD thesis, LSE 2007).
+- **What is new.** The guarded-path family $`H_N`$, which forces paths into two colours (hence linear diameter) with three body colours and lets them carry the quadratic 3-colour path cost behind a frozen core with four body colours, and the clique join that transfers it to every $`k\ge3`$. No earlier answer to Questions 14–15 was found (searches listed in the review report).
+
+## Reproducibility
+
+No computation: the proof is entirely by hand and no script is bundled. The numbers quoted for Example 13 are the source's (computed in the authors' public repository).
 
 ## Novelty and checks
 

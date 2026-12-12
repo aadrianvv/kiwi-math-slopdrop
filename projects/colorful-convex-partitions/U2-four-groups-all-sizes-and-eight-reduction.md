@@ -1,5 +1,7 @@
 # Larger block sizes at four and eight blocks
 
+> **Verification campaign (2026-12):** VERIFIED for the four-block section (three-dimensional count chain, group P1b); the eight-block section belongs to another register row and was not refereed there — [report](../../review/reports/p1b.md)
+
 The four-group theorem in R³ holds for every common group size k ≥ 4. The second theorem transfers fifteen exact eight-group palette certificates from k=4 to all k ≥ 4.
 
 ## Four blocks analytically
@@ -19,3 +21,8 @@ For each of the 15 certified triples, use its integer direction v from [the repl
 To transfer the check, let L,H be the integer bounds of any rounding box at the new size intersecting the shifted line. Subtract 4(k−4) from both A endpoints and leave the other endpoints fixed. They now form a valid box at k=4: the minority coordinates are unchanged, and the heavy bounds remain between 0 and A. Indeed every tabulated v either has v_A=0, or |v_A|=1 and another component has magnitude ≥2 and a corresponding minority count at most 7. A feasible fractional translated A count is therefore at distance at most 7/4 from A/2; A≥11 gives margin at least 15/4 from either end. Every ambiguous box has length at most 3 in that coordinate. All boxes meeting the line hence transfer back to valid boxes with the same number of boundary points. The existing certificate yields an integral rounding with both halves feasible at k=4; add back the heavy shift to both halves. Capped counts cannot decrease, so both new halves are feasible for four blocks of common size k. Use the four-block theorem just proved.
 
 This leaves only (8k−16,6,5,5). In that saturated profile every block must use exactly k−2 A points and two distinct minority colors. Here is the symmetric-minor argument: bisect the disjoint groups A, the six-point color B, and C∪D, and round each group to its integer half. An infeasible cut separates all C from all D; consequently intersecting hulls of the five-point classes still suffice. Thus intersecting minority hulls give another complete conditional case.
+
+## Prior work and what is new
+
+- **Four blocks.** As in [U1](U1-weighted-bisection.md): mergers (HKV Lemma 8) and BRSZ Theorem 4 are prior; new is the treatment of the two single-heavy profiles (4k−8,3,3,2) and (4k−9,3,3,3) for every k≥4. This section is the four-group, size ≥4 link of the three-dimensional count chain (group P1b).
+- **Eight blocks.** This section belongs to the register row *Saturated eight-group geometry*, not to the three-dimensional count coverage; the 2026-12 review of P1b did not referee it, beyond running `python3 checks/check-fixed-halving-certificates.py` (output `Fifteen exact weighted-bisection directions verified.`, about 1 s). Eight groups of size k≥4 are not claimed.

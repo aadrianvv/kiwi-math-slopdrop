@@ -2,11 +2,15 @@
 > **Field:** Discrete geometry and tilings · **Source Year:** —
 > **Target / Source:** [Self-posed research target](https://mathoverflow.net/q/503275)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/check-empty-simplex-second-dilate.py`](checks/check-empty-simplex-second-dilate.py)) · Lean 4 not started
+> **Scope & Prior-Work Credit:** Self-posed refinement of MO 503275, whose accepted answer (S. A. Bîsceanu, Apr 2026) already gives $`\mathrm{Vol}_{\mathbb Z}(S)\ge1+h^*_2+h^*_{d-1}`$; new here are the extra $`\lceil(d-3)/2\rceil-1`$ (non-trivial only for $`d\ge6`$), its sharpness, and the minimum volume $`\lceil(d+1)/2\rceil`$ with its unique minimizer.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-51-8.md)
 
 ---
 
 # Minimum volume and a sharper second-dilation bound for empty simplices
+
+**Conventions.** $`\mathrm{Vol}_{\mathbb Z}(S)=d!\,\mathrm{vol}(S)`$ (normalized volume); a lattice simplex is *empty* if its only lattice points are its vertices; $`h^*_j`$ are the coefficients of the $`h^*`$-polynomial ($`\sum_j h^*_j=\mathrm{Vol}_{\mathbb Z}(S)`$). Source question: [MO 503275](https://mathoverflow.net/q/503275) (30 Oct 2025): for an empty lattice $`n`$-simplex whose second dilate has an interior lattice point, "can anything more be said about the volume of $`S`$? Is there a better lower bound on the volume depending on $`n`$ and $`\#(2S\cap\mathbb Z^n)`$?"
 
 **Theorem.** Take an empty lattice $`d`$-simplex $`S`$ of dimension $`d\ge3`$, and assume $`2S`$ has at least one interior lattice point. The minimum normalized volume is
 
@@ -53,6 +57,16 @@ Its normalized volume is $`q`$. The group element whose last coordinate is $`1/q
 
 Finally, the group determines the simplex up to unimodular affine equivalence and permutations of vertices: the labeled group determines $`W^{-1}\mathbb Z^{d+1}`$ as its full preimage in $`\mathbb R^{d+1}`$. If this equals $`(W')^{-1}\mathbb Z^{d+1}`$, then $`W'W^{-1}`$ is an integral lattice automorphism preserving the last-coordinate height (both homogenized vertex matrices have final row all ones). Its restriction to height 1 is the required unimodular affine map. Thus the minimum is uniquely realized up to equivalence.
 
-## Prior and scope
+## Prior work and what is new
+
+- The identities $`h^*_1=h^*_d=0`$, $`h^*_2=|2S\cap\mathbb Z^d|-\binom{d+2}{2}`$, $`h^*_{d-1}=|\mathrm{int}(2S)\cap\mathbb Z^d|`$ and the bound $`\mathrm{Vol}_{\mathbb Z}(S)\ge1+h^*_2+h^*_{d-1}`$ (for $`d\ge4`$) are the accepted [answer 510439](https://mathoverflow.net/a/510439) by Sergiu Alexandru Bîsceanu (19 Apr 2026), via Ehrhart–Macdonald reciprocity. For $`d=4,5`$ the inequality above coincides with it.
+- The finite group of box points of a simplex with its height function is standard (e.g. Doolittle–Katthän–Nill–Santos, *Empty simplices of large width*, Forum Math. Sigma 13 (2025) e21; A. Stapledon, *Additive number theory and inequalities in Ehrhart theory*, IMRN 2016, 1497–1540, §3, which uses the same group for lattice-free simplices to derive many inequalities between $`h^*`$-coefficients, building on the inequalities of Hibi and Stanley).
+- New here: the intermediate-height count along the cyclic subgroup of the height-2 interior element (the extra $`\lceil(d-3)/2\rceil-1`$), its sharpness in every $`d\ge4`$, and the minimum volume $`\lceil(d+1)/2\rceil`$ with a unique minimizer. Searches recorded in the review report found none of these stated earlier; this is a negative search result, not a priority certificate.
+
+## Reproducibility
+
+`python3 checks/check-empty-simplex-second-dilate.py` (standard library, < 1 s) builds the cyclic group of the minimizing simplex for $`3\le d\le100`$ from its generator numerators, checks there are no height-1 elements, exactly one element of height 2 and of height $`d-1`$, and equality in the improved bound. Expected output: `Checked all dimensions 3–100: empty, second-dilate interior, and sharp volume.` The proof does not depend on it (`computation_role: SANITY-ONLY`); that the displayed vertices realize this group is checked in the text.
+
+## Prior and scope (original wording)
 
 The initial binomial coefficient identity is already in the MathOverflow answer; the barycentric group formalism is standard (e.g. [Empty simplices of large width](https://doi.org/10.1017/fms.2024.131), group method). The intermediate-height bound, the sharp family and the unique minimum are the contributions here. A search by the exact MathOverflow identifier, volume/minimum/second dilate and group phrases found no same prior theorem in the sources or public proof repository checked. The attached arithmetic replay checks the family up to $`d=100`$, not the all-dimensional proof. We do not claim a sharp minimum for every pair of prescribed second-dilation counts.

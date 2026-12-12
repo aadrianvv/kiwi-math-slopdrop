@@ -1,5 +1,7 @@
 # The first side target requires a new projected binary source
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/p3g.md) (as part of entry P3g; scope, credit and replay are in the [universal-lift note](mixed-sign-quartic-universal-clean-lift.md#statement-and-scope-added-in-the-verification-campaign)).
+
 This note concerns the six-element clean filler for $`(2,2,-3,-3)`$ in [Role-separated clean fillers](mixed-sign-quartic-role-separated-fillers-8-12.md). It distinguishes a limitation of copies of existing elements from an actual obstruction to extension.
 
 Fix a positive target $`n`$, a positive integer $`U`$ with $`B=6U>n`$, and constants $`H=16`$, $`T`$ sufficiently large. Write

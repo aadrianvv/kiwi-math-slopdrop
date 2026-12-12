@@ -4,6 +4,7 @@
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Scope & Prior-Work Credit:** Prior open-math-agents Lean proof handles finite-moment question; retained scope is exact realizability of arbitrary divergent growth for entire MGFs.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-37-4.md)
 
 ---
 
@@ -20,6 +21,28 @@ envelope: even with an everywhere positive smooth density on
 are **exactly the arbitrary prescribed strictly increasing unbounded
 sequence of positive numbers**. Here full means the separately
 published MGF growth question, not new credit for the prior refutation.
+
+### Statement
+
+Call a random variable $`X`$ *admissible* if $`X>0`$ almost surely, $`X`$ has no atoms,
+$`X`$ is unbounded and $`\mathbb E X<\infty`$. For admissible $`X`$ put
+$`\mu_0=\mathbb E X`$ and $`\mu_{n+1}=\mathbb E[X\mid X\ge\mu_n]`$ $`(n\ge0)`$.
+
+**Theorem.** (a) For every admissible $`X`$ the sequence $`(\mu_n)_{n\ge0}`$ is positive,
+strictly increasing and tends to $`+\infty`$.
+(b) Conversely, for every sequence $`0<c_0<c_1<\cdots`$ with $`c_n\to\infty`$ there is an
+admissible $`X`$ with a $`C^\infty`$ density that is strictly positive on $`(0,\infty)`$, with
+$`\mathbb E e^{zX}`$ finite for every $`z\in\mathbb C`$ (entire moment-generating
+function), and with $`\mu_n=c_n`$ for all $`n\ge0`$.
+
+Source question (Olle, MO 489275, 11 March 2025, unanswered as of 11 Dec 2026): for a
+continuous, almost surely positive, unbounded $`X`$ with finite first moment, what is the
+maximal growth of $`\mu_n`$ under assumptions such as $`X\in L^{1+\delta}`$, more concrete
+tail assumptions, "or even existence of moment generating function"; as a first step, is
+$`\limsup_n \log(\mu_n)/n<\infty`$ whenever $`X\in L^{1+\delta}`$? The theorem answers this
+completely: under any of these hypotheses (an entire MGF implies all of them) there is no
+growth bound at all, and (a) is the only constraint. In particular it gives a negative
+answer to the displayed $`L^{1+\delta}`$ question.
 
 ### Necessity
 
@@ -97,3 +120,28 @@ under the stronger tail regularity, addressing the source's question
 under an MGF assumption. No matching theorem was located in the scoped
 searches. Standard partition-of-unity and telescoping tools are not
 novel claims.
+
+## Prior work and what is new
+
+The conditional tail mean is $`m(x)=x+e(x)`$, where $`e(x)=\mathbb E[X-x\mid X>x]`$ is the
+classical mean residual life (mean excess) function; for continuous laws $`e`$ determines
+the law (e.g. Hall and Wellner, "Mean residual life", in *Statistics and Related Topics*,
+North-Holland 1981, pp. 169–184), so realizing a prescribed orbit is an interpolation problem
+for $`m`$, and the construction above solves it directly by prescribing masses and first
+moments on the intervals $`(c_{n-1},c_n)`$. Searches of arXiv, Zenodo, MathOverflow/Math.SE
+and the web (December 2026, queries listed in the review report) found no paper or note
+studying the iteration $`\mu_{n+1}=\mathbb E[X\mid X\ge\mu_n]`$ or answering MO 489275; the
+question has no answers on MathOverflow. The finite-$`(1+\delta)`$-moment refutation
+credited in the header (open-math-agents pull request 166248) is recorded on
+[Left to Solve, MO 489275](https://lefttosolve.com/p/mo-489275) as a Lean-accepted refutation
+dated 4 December 2026 of the formal statement "for every atomless positive unbounded
+$`X\in L^{1+\delta}`$ there is $`C`$ with $`\log\mu_n\le Cn`$ for all $`n\ge1`$" (the pull
+request itself could not be opened: GitHub unreachable during the review). It is a special
+case of part (b), since an entire MGF gives all moments. What this writeup adds: the complete answer —
+the necessary conditions (a) and their exact realizability (b) with an entire MGF and a
+smooth positive density. The tools (telescoping masses and moments, partition of unity) are
+standard and not claimed as new.
+
+## Reproducibility
+
+The proof uses no computation and none is bundled.

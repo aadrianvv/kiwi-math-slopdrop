@@ -4,6 +4,7 @@
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Scope & Prior-Work Credit:** [Hold resolved: Cleared] Credits Kauers–Wang (recurrence), OEIS A269021 (conjectured leading term), and Clifford–Clifford §6.3 (hook factor). Retained scope: uniform two-term far-right linear LIS tail (2m/L^2 - m^2/L^3 + O_eps(N^-2), and +3/(4n) in A269021).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-12-8.md)
 
 ---
 
@@ -40,6 +41,18 @@ the same regime, with a constant-order acceptance lower bound.
 No matching uniform correction was found in the prior work checked;
 the correction is the key claim independent of the status of the
 older leading estimate. This is a draft and has no priority certificate.
+
+## Prior work and what is new
+
+- **Source.** OEIS [A269021](https://oeis.org/A269021) (A. P. Heinz, 2016): a(n) = T(2n, n); the formula line "a(n) ~ 16^n * (n-1)! / (Pi * exp(2))" is V. Kotesovec's (Mar 27 2016), stated without proof. The entry proves it, with the correction factor 1 + 3/(4n), and the uniform linear-range version above.
+- **Recurrences.** M. Kauers and C. Wang, *Recurrences for permutations with long increasing subsequences*, arXiv:2609.02220 (Sep 2026), prove two bivariate recurrences valid for n/2 ≤ k (their Theorem 1) and hence the order-4 recurrence for A269021 conjectured by Kauers–Koutschan (arXiv:2303.02793, Conjecture 17). They give no asymptotics; the argument here does not use their recurrences.
+- **Hook factor.** The factorization f^{(L,μ)} = binom(N,L) f^μ a_L(μ), with a_L(μ) = Π_j (L−j+1)/(L−j+1+μ'_j) (equal to the content product R_L(μ) above), and the identity #{LIS = L} = binom(N,L)² m! E_Plancherel[a_L(μ)²] are Lemma 6.5 of P. Clifford and R. Clifford, *Exact sampling of permutations with a fixed longest increasing subsequence*, arXiv:2606.02263 (§6.3); their Lemma 6.8 gives only a constant lower bound for this expectation when L ≥ ηN. The union bound on the first row of a Plancherel diagram is also their Lemma 6.7 (with constant 4 in place of K).
+- **Standard ingredients.** Robinson–Schensted; the hook-length formula; the Jucys–Murphy content eigenvalues and Plancherel averages as normalized regular traces (see B. Collins, S. Matsumoto, J. Novak, *The Weingarten calculus*, Notices AMS 69(5), 2022).
+- **What is new here.** The second-order expansion of E[R_L²] by content moments (E C_1 = E C_3 = 0, E C_1² = E C_2 = binom(m,2)), uniform for εN ≤ L ≤ (1−ε)N, the passage from exact length to the tail, and hence a proof of Kotesovec's asymptotic with its 1 + 3/(4n) correction. Searches (see the review report) found no earlier proof of the leading asymptotic or of the correction; this is a negative search result.
+
+## Reproducibility
+
+No computation is used or bundled (computation role: NONE). In the verification campaign the half-length case was compared, outside the repository, with the 42 terms of the A269021 b-file: n·(a(n)πe²/(16^n (n−1)!) − 1) equals 0.858 at n = 41 and approaches 3/4 at rate about 4.4/n; and the uniform formula was compared with exact hook-length sums for (N, L) = (30,10), (36,12), (48,16), (60,20), (40,20), (60,30), (48,32), where N² times the error of the relative correction stays bounded (between 3 and 150).
 
 ## Hook cancellation
 

@@ -2,8 +2,9 @@
 > **Field:** Number theory and additive combinatorics · **Source Year:** 2019
 > **Target / Source:** [MathOverflow 346172](https://mathoverflow.net/q/346172)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/disjoint_positional_factors.py`](checks/disjoint_positional_factors.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** Companion sparse-density method overlaps classical tiling periodicity/disjoint translates; retained scope is the exact Conj. 1 classification (distinguishing earlier MO 346172 examples).
+> **Scope & Prior-Work Credit:** Signed and negative-radix digit decompositions of Z and periodicity of tilings by a finite tile (Newman 1977) are classical; non-positional examples and non-separated pairs are in Meyerowitz's MO answer. Retained scope: exact Conj. 1 classification with the set of valid translations, infinitude of both factors, and Conj. 2(2) (upper Banach density zero).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-36-8.md)
 
 ---
 
@@ -21,6 +22,39 @@ author's asserted infinitude (asked in the paragraph before Conjecture
 union has zero upper Banach density. These are one paper/question slot.
 Conjecture 2(1) and non-positional examples are already addressed in
 the original thread by Meyerowitz; no new-solve credit for those.
+
+## Statement
+
+Fix an integer $`q`$ with $`|q|\ge2`$, put $`b=|q|`$, and for $`\Lambda\subseteq\mathbb Z_{\ge0}`$ let
+$`S_q(\Lambda)`$ be the set of finite sums $`\sum_{i\in\Lambda}d_iq^i`$ with digits
+$`d_i\in\{0,\dots,b-1\}`$, almost all zero. Following the source, a pair $`(A,B)`$ of sets of
+integers is a *disjoint factorization* of $`\mathbb Z`$ if $`A\cap B=\emptyset`$ and
+$`(a,b)\mapsto a+b`$ is a bijection $`A\times B\to\mathbb Z`$. It is *positional* (the source's
+Definition) if $`A=u+\varepsilon_AS_q(\Lambda_1)`$, $`B=-u+\varepsilon_BS_q(\Lambda_2)`$ with
+$`\mathbb Z_{\ge0}=\Lambda_1\sqcup\Lambda_2`$, $`u\in\mathbb Z`$, $`\varepsilon_A,\varepsilon_B\in\{\pm1\}`$.
+
+**Theorem 1 (Fujinomiya's Conjecture 1).** Let $`q\le-2`$ and $`\varepsilon_A=\varepsilon_B=1`$.
+Some $`u\in\mathbb Z`$ makes $`A\cap B=\emptyset`$ if and only if, for some $`N`$, one of
+$`\Lambda_1,\Lambda_2`$ contains every even $`i\ge N`$ and the other every odd $`i\ge N`$.
+If $`\Lambda_2`$ eventually contains the evens and $`\Lambda_1`$ the odds, the valid $`u`$ are exactly
+those with $`2u<-N_\infty`$, where
+```math
+N_\infty=(b-1)\Big(\sum_{i\in\Lambda_1\ \mathrm{even}}b^i+\sum_{i\in\Lambda_2\ \mathrm{odd}}b^i\Big);
+```
+in the other case they are exactly those with $`2u>P_\infty`$, where
+$`P_\infty=(b-1)\big(\sum_{i\in\Lambda_1\ \mathrm{odd}}b^i+\sum_{i\in\Lambda_2\ \mathrm{even}}b^i\big)`$.
+For these $`u`$ one has $`A<B`$, respectively $`A>B`$. (For the source's examples (i)–(iv) this
+gives the least admissible $`|u|`$ as $`16,121,8,40`$, the values reported there.)
+
+**Theorem 2 (all positional pairs).** For $`q<0`$ and $`\varepsilon_A\ne\varepsilon_B`$ no $`u`$ gives
+disjoint sets; for $`\varepsilon_A=\varepsilon_B=-1`$ the criterion of Theorem 1 is unchanged and the
+valid $`u`$ are the negatives of those listed there. For $`q>0`$, a positional pair is a disjoint
+factorization exactly when $`\varepsilon_A\ne\varepsilon_B`$, both $`\Lambda_1,\Lambda_2`$ are infinite,
+and $`u\ne0`$ has sign $`\varepsilon_A`$.
+
+**Theorem 3.** If $`(A,B)`$ is any disjoint factorization of $`\mathbb Z`$, then $`A`$ and $`B`$ are
+infinite, and both have upper Banach density $`0`$; in particular $`A\cup B\ne\mathbb Z`$
+(Conjecture 2(2) of the source).
 
 ## Signed digit intervals
 
@@ -40,7 +74,8 @@ one can complement the digits at negative positions and subtract N_k.
 The sets are nested (take the next digit to be zero), so the finite
 support sums are exactly [−N_∞,P_∞]∩Z, permitting infinite endpoints.
 The interval is Z iff each sign occurs infinitely often; otherwise
-it is a closed integer half-line. The argument and conclusion also\rhold for an arbitrary sequence of radices b_i≥2 with place values
+it is a closed integer half-line. The argument and conclusion also
+hold for an arbitrary sequence of radices b_i≥2 with place values
 b_0⋯b_(i−1) and per-position maximal digit b_i−1.
 
 ## Disjointness and classification
@@ -112,7 +147,39 @@ Banach density zero and therefore cannot be all of Z, proving
 Conjecture 2(2). This uses only classical periodicity and packing
 observations, not a claim of a new density method for integer tilings.
 
-## Prior and scope audit
+## Prior work and what is new
+
+- **Source thread.** [MO 346172](https://mathoverflow.net/q/346172) (C. Fujinomiya, 2019) states
+  Conjectures 1 and 2 and reports computer searches; examples (i)–(iv) there agree with the
+  translation formula of Theorem 1. Its only answer (A. Meyerowitz,
+  [answer 346222](https://mathoverflow.net/a/346222)) builds non-positional disjoint factorizations
+  by a greedy column construction, with $`A`$ containing $`1,-5`$ and $`B`$ containing $`-1,6`$; the
+  asker's replies under it read "it seems that my intuition is wrong" and "I got it before proving
+  Conjecture 1". So the non-positional examples, and pairs that are not separated in order (which
+  bear on Conjecture 2(1) for general pairs; that construction is not re-checked here), are
+  Meyerowitz's; Conjecture 1 was left open. The companion
+  [Math.SE 3403704](https://math.stackexchange.com/questions/3403704) has no answer.
+- **Classical ingredients.** Unique signed-digit representation over an interval, for variable
+  radices, is the standard mechanism of direct-sum decompositions of $`\mathbb Z`$ by digit sets
+  (de Bruijn, *Some direct decompositions of the set of integers*, Math. Comp. 18 (1964) 537–546,
+  and the additive-systems literature it started). Periodicity of $`B`$ when $`A\oplus B=\mathbb Z`$
+  with $`A`$ finite is D. J. Newman, *Tesselation of integers*, J. Number Theory 9 (1977) 107–111;
+  see also Łaba–Zakharov, *On the minimal period of integer tilings*, Bull. LMS (2025),
+  [doi:10.1112/blms.70023](https://doi.org/10.1112/blms.70023). The packing bound for upper Banach
+  density is elementary.
+- **New here.** The disjointness criterion ($`2u`$ outside the difference interval), hence the proof
+  of Conjecture 1 with the exact set of valid translations and the classification for all signs and
+  bases (Theorems 1–2); the residue-swap argument that a disjoint factorization has no finite factor,
+  and the resulting proof of Conjecture 2(2) (Theorem 3). No earlier proof of these was found.
+
+## Reproducibility
+
+The proofs above use no computation. `python3 checks/disjoint_positional_factors.py` (standard
+library only, under a second) checks the signed-digit interval lemma for all bases $`2\le b\le6`$, all
+$`k\le6`$ and all sign patterns, printing `630 exact signed finite-prefix interval tests`; it is a
+sanity check (SANITY-ONLY), since the lemma is proved by induction.
+
+## Search notes (original)
 
 The original 2019 thread gives non-positional examples by enlarging
 finite unique-sum pairs, but explicitly leaves Conjecture 1 in the

@@ -106,13 +106,12 @@ def main():
     first = {}
     for p in (ROOT / "review/reports").glob("*.md"):
         f = front(p); first[f["id"].strip()] = (f.get("verdict", "").split()[0], p.name)
-    second = {front(p)["id"].strip() for p in (ROOT / "review/second-reads").glob("*.md")}
 
     def mark(i, prefix=""):
         if i not in first:
             return "–"
         v, name = first[i]
-        s = "✓✓" if i in second else "✓"
+        s = "✓"
         if v != "VERIFIED":
             s += {"VERIFIED-AFTER-REPAIR": " 🔧", "SCOPE-CHANGED": " ✂️", "GAP-OPEN": " ⚠️", "REFUTED": " ❌"}.get(v, " " + v)
         return f"[{s}]({prefix}review/reports/{name})"
@@ -166,20 +165,19 @@ def main():
 
     # --- review status
     done = sum(1 for r in rows if r["id"] in first)
-    S = [f"**{done} of {len(rows)}** ranked contributions have had a line-by-line first read in the "
-         f"December 2026 verification campaign, and **{sum(1 for r in rows if r['id'] in second)}** "
-         "of those a second read. Everything else has only had the pre-release screen.",
-         "", "| Band | Entries | First read | Second read |", "|---|---:|---:|---:|"]
+    S = [f"**{done} of {len(rows)}** ranked contributions have been reviewed in the verification "
+         "campaign that started in December 2026. Everything else has only had the pre-release screen.",
+         "", "| Band | Entries | Reviewed |", "|---|---:|---:|"]
     for b in sorted(names):
         rs = [r for r in rows if r["band"] == b]
-        S.append(f"| {b}. {names[b]} | {len(rs)} | {sum(1 for r in rs if r['id'] in first)} | "
-                 f"{sum(1 for r in rs if r['id'] in second)} |")
+        S.append(f"| {b}. {names[b]} | {len(rs)} | {sum(1 for r in rs if r['id'] in first)} |")
     verdicts = {}
     for v, _ in first.values():
         verdicts[v] = verdicts.get(v, 0) + 1
-    S += ["", "First-read verdicts so far: " + ", ".join(
+    S += ["", "Verdicts so far: " + ", ".join(
         f"{n} `{v}`" for v, n in sorted(verdicts.items(), key=lambda x: -x[1])) + ". "
-        "Details, evidence and limitations: [`review/LEDGER.md`](review/LEDGER.md)."]
+        "What a review covers, the evidence for each verdict and the limitations: "
+        "[`review/README.md`](review/README.md) and [`review/LEDGER.md`](review/LEDGER.md)."]
 
     p = ROOT / "README.md"
     t = p.read_text(encoding="utf8")
@@ -211,7 +209,7 @@ def main():
                       f"{r['icon']} | {mark(r['id'], '../../')} |" for r in other]
                 t = block(t, "also-in-field", B)
         q.write_text(t, encoding="utf8")
-    print(f"README blocks rebuilt: {done}/{len(rows)} first reads; {len(folders)} folder tables refreshed")
+    print(f"README blocks rebuilt: {done}/{len(rows)} reviewed; {len(folders)} folder tables refreshed")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,7 @@
 # Four colorful tetrahedra, via weighted ham-sandwich bisection
 
+> **Verification campaign (2026-12):** VERIFIED (as part of the three-dimensional count chain, group P1b) — [report](../../review/reports/p1b.md)
+
 Let 16 points be in general position in R^3, with arbitrary colors. If they can be partitioned into four four-point sets each having at least three colors, they can be so partitioned with pairwise disjoint convex hulls. The proof does not depend on the older prime-block draft or on computer enumeration.
 
 ## Reductions
@@ -31,3 +33,8 @@ Suppose n=2r is even and four color counts are (2n, n-1, b, d) with b+d=n+1, 0<b
 ## Why repeated equal halving will not prove every case
 
 At n=8 the feasible profile (16,6,5,5) need not admit any plane cut into two feasible four-block halves. Put the four colors in sufficiently small disjoint balls around four affinely independent centers and choose the points in general position within the balls. Choose the radii so that no plane can meet all four balls (compactness of unit normals and bounded offsets, or the positive minimum width of the center tetrahedron). In every colorful block of size four at most two points can have color A, so all eight blocks must have exactly two A by the total 16. In particular a feasible 4+4 split has eight A points on each side. Its other two slots in each block have different colors, hence any minor color contributes at most four points to any half. As all three minor colors have more than four points, each must meet both halfspaces. A separating plane must then meet all four balls, impossible. The same obstruction applies to every saturated profile (2n,b,c,d) with even n and b,c,d>n/2. This rules out the method, not the desired convex partition: a general partition need not arise from an equal first plane cut.
+
+## Prior work and what is new
+
+- **Not new.** Count criterion and whole-color merging: [HKV, Lemmas 4 and 8](https://arxiv.org/abs/1602.02264). Every profile with three color classes of size at least four (after merging): [BRSZ, Theorem 4](https://arxiv.org/abs/1705.03953). Smoothing points into small balls and passing to a limiting ham-sandwich plane is the standard discretization ([HKV, §4](https://arxiv.org/abs/1602.02264); [BRSZ, §2](https://arxiv.org/abs/1705.03953)); HKV remark (§1) that for a power-of-two count the case of exactly d colors follows by iterated discrete ham-sandwich cuts.
+- **New here.** The two four-color profiles with a single heavy color, (8,3,3,2) and (7,3,3,3), which are outside BRSZ Theorem 4 (d colors) and outside Kano–Kynčl (group size d). Together with BRSZ this gives four groups of size four in R³ for every feasible palette. The unbounded family and the (16,6,5,5) remark are not used by the theorem register.

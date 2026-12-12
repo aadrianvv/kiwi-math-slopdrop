@@ -6,7 +6,7 @@ read: first
 date: 2026-12-10
 verdict: VERIFIED-AFTER-REPAIR
 scope_change: none
-prior_work: NO-EARLIER-MATCH — built on Cator–Pimentel Busemann/Hammersley theory (arXiv:0901.2450)
+prior_work: NO-EARLIER-MATCH — same theorem in a later record, He, Zenodo 10.5281/zenodo.25038350 (created 10 Dec 2026, after this collection's public release); built on Cator–Pimentel Busemann/Hammersley theory (arXiv:0901.2450)
 replay: PASS
 computation_role: SANITY-ONLY
 status_change: none
@@ -132,3 +132,11 @@ Catalog row: scope text is accurate; suggest appending to `credit_and_scope_note
 "Uses Cator–Pimentel (2012) Thm 2.2, (3.2), Prop 3.1(3), Cor 5.5 (Busemann functions of
 Hammersley's process); verification campaign 2026-12: verified after a repair of the
 tagged-particle Poisson step."
+
+## Addendum (11 December 2026): Zenodo comparison
+
+Z. He, Zenodo 10.5281/zenodo.25038350 (record created 10 December 2026, 08:00 UTC, after this
+collection's public release at 07:26 UTC), Theorem 1, states $M_n/\sqrt n\Rightarrow Y$ with $P(Y>s)=e^{-s}/(1+s)$ and
+$\mathbb E M_n\sim e\,E_1(1)\sqrt n$, by the same Poisson/Busemann route, and adds convergence of all
+moments. The joint law with $R_n$ and $\mathbb E R_n/\sqrt n\to1$ are not in the record. The verdict
+is unchanged; the prior-work class is now KNOWN-RESULT. The comparison is recorded in `review/notes/zenodo-compare-reviewed.md`.

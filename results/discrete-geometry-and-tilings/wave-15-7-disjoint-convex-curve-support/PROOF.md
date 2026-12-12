@@ -3,6 +3,7 @@
 > **Target / Source:** [Eppstein, CCCG 2025 open-problems session Q5](https://cccg-wads-2025.eecs.yorku.ca/CCCG_2025_Open_Problems.pdf#page=4)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/replay_disjoint_convex_curves.py`](checks/replay_disjoint_convex_curves.py)) · Lean 4 not started
 > **Scope & Prior-Work Credit:** Answers CCCG 2025 Q5 (pairwise disjoint convex curves) negatively for every fixed k; the non-Hamiltonian line–face obstruction and its recursive amplification are prior (Grünbaum–Walther 1973; Cano–Tóth–Urrutia; Chaplick et al. 2020; Eppstein 2021). The version with possibly intersecting curves (Eppstein, GD 2025) is not settled.
+> **Independent overlapping work.** This result was also obtained independently by Zixuan He ([Zenodo 10.5281/zenodo.25036636](https://doi.org/10.5281/zenodo.25036636)) as part of a large-scale rapid publication campaign preceding the public release of this collection. The present proof was developed independently under a research workflow prioritizing mathematical review, reproducibility, and formal verification over speed of publication.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-15-7.md)
 
@@ -95,6 +96,8 @@ The number of vertices is O(k f^d), and minimality of d gives $`f^d=O(k^{6\log f
   $`O(k^D)`$. Searches by the conference question, Eppstein's titles and the phrase
   "pairwise disjoint convex curves" (web, arXiv listings, Dec 2026) found no resolution;
   this is a negative search result, not a priority certificate.
+
+- **Zenodo record** (added in the verification campaign, 11 December 2026). The same theorem is stated in Z. He, *Disjoint convex curves cannot support all planar graphs*, Zenodo [10.5281/zenodo.25036636](https://doi.org/10.5281/zenodo.25036636) (record created 10 December 2026), Theorem 1: for every $`k`$ a simple triangulation with $`O((k+1)^c)`$ vertices has no straight-line plane drawing with all vertices on $`k`$ pairwise disjoint convex curves. The record uses the same scheme (close each arc by a chord, cut the plane by lines into cells in which the convex bodies are nested, force $`k+1`$ nested triangles into one cell with Tutte's graph and recursive replacement), with $`k+43\binom k2`$ lines instead of $`O(k^6)`$, so its exponent $`c=1+2\log45/\log(45/44)`$ is smaller than $`D`$ here.
 
 ## 4. Reproducibility
 

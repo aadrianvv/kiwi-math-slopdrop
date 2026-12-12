@@ -2,7 +2,9 @@
 > **Field:** Graphs, algorithms and games · **Source Year:** 2014
 > **Target / Source:** [Caro–Lauri–Zarb, arXiv:1409.5213, Problem 7](https://arxiv.org/abs/1409.5213)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
+> **Scope & Prior-Work Credit:** Answers the asymptotic clause of Caro–Lauri–Zarb Problem 7 (arXiv:1409.5213; Discuss. Math. Graph Theory 35 (2015); restated as Problem 14 in the 2021 dynamic survey of minimum saturated graphs): h(n,5) = 7n/6 + O(1). The upper bound (Prop. 2.8), the leaf lemma (Lemma 2.2), the star characterization of saturated trees (Cor. 2.3) and the small-component argument (Thm 2.4) are the authors'; new is the lower bound h(n,5) ≥ (7n−15)/6. The exact value of h(n,5) stays open. *(Added by the verification campaign, 2026-12.)*
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-9-2.md)
 
 ---
 
@@ -15,6 +17,18 @@ the addition of any missing edge. Degrees are recalculated after the edit.
 We prove, for n≥8, that h(n,5)≥(7n−15)/6. Combined with the authors'
 [Proposition 2.8](https://arxiv.org/html/1409.5213) giving h(n,5)≤7n/6+O(1)
 for every n≥8, this answers their Problem 7's asymptotic clause affirmatively.
+
+**Statement and conventions** *(added by the verification campaign)*. A path is
+degree monotone if the degrees (in the current graph) of its vertices, in path
+order, form a monotone sequence; $`mp(G)`$ is the largest **number of vertices**
+of such a path (so $`mp(K_{1,t})=2`$). Caro–Lauri–Zarb call $`G`$
+$`k`$-saturated if $`mp(G)<k`$ and $`mp(G+e)\ge k`$ for every nonedge $`e`$, and
+set $`h(n,k)=\min\{|E(G)|: |V(G)|=n,\ G \text{ is } k\text{-saturated}\}`$.
+Their Problem 7 (§4 of arXiv:1409.5213) reads: *"Determine $`h(n,5)`$ exactly. In
+particular, is it true that $`h(n,5)=7n(1+o(1))/6`$?"* **Theorem.** Every
+5-saturated graph on $`n\ge3`$ vertices has at least $`(7n-15)/6`$ edges; with
+Proposition 2.8, $`(7n-15)/6\le h(n,5)\le (7n+35)/6`$ for all $`n\ge8`$, so the
+answer to the "in particular" clause is yes.
 
 Write n_j for the number of degree-j vertices. It suffices to show
 n_0=0, n_1≤1, and n_2≤Σ_(j≥3)(3j−7)n_j+11.
@@ -129,5 +143,20 @@ argument is the two nonedge tests for long runs and isolated cubic
 vertices, followed by the charge count. Searches for Problem 7,
 h(n,5), 7/6 and degree-monotone path saturation did not locate a
 prior proof of the asymptotic; the 2021 minimum-saturation survey
-separately lists it as Problem 14. Priority is not yet independently
+separately lists it as Problem 14 (B. L. Currie, J. R. Faudree, R. J. Faudree,
+J. R. Schmitt, *A survey of minimum saturated graphs*, Electron. J. Combin.
+Dynamic Survey DS19, 2nd ed., Oct. 2021, §“Additional topics”). Priority is not yet independently
 certified. The exact value of h(n,5) for each n is not proved.
+
+## Prior work and what is new
+
+*(Added by the verification campaign, 2026-12.)*
+
+- **Source.** Y. Caro, J. Lauri, C. Zarb, *The saturation number for the length of degree monotone paths*, arXiv:1409.5213 (2014); Discuss. Math. Graph Theory 35(3) (2015) 557–569, doi:10.7151/dmgt.1817. Used here: Lemma 2.2 (a leaf nonadjacent to a maximum-degree vertex of a connected graph can be joined to it without increasing $`mp`$), Corollary 2.3 (the only saturated trees on $`\ge3`$ vertices are stars), the small-component step in the proof of Theorem 2.4 ($`h(n,k)\ge n`$ for $`k\ge4`$), and Proposition 2.8 (disjoint unions of $`P_3\square K_2`$, $`K_5-e`$, $`K_4`$ give $`h(n,5)\le(7n+c)/6`$, $`c\le35`$).
+- **Restatement.** Problem 14 of the dynamic survey cited above (2021), which records no progress.
+- **Later work.** The other degree-monotone-path papers found (Caro–Lauri–Zarb 2014 ×2, Ramsey numbers 2015/2017, Caro–Tuza "The Albertson–Turán problem and degree-monotone paths", arXiv:2612.16388, Dec. 2026) do not treat $`h(n,5)`$.
+- **What is new.** The lower bound $`h(n,5)\ge(7n-15)/6`$: the exclusion of two leaves, two triangle components, two three-vertex runs and more than three exceptional cubic vertices by single-nonedge tests, and the charging of degree-2 vertices to vertices of degree $`\ge3`$.
+
+## Reproducibility
+
+No computation is used or bundled; the proof is by hand.

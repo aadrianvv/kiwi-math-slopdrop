@@ -4,12 +4,17 @@
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Scope & Prior-Work Credit:** Credits Black’s factorization/total formula (Juhnke–Poullot v3); retained scope is eventual ordinary and coherent unimodality.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-55-2.md)
 
 ---
 
 # 55.02 · Eventual unimodality for iterated pyramids
 
 **Exact source:** Juhnke and Poullot, [Problem 3.12](https://arxiv.org/html/2504.20739v2#S3.SS2), published as [IMRN rnag191](https://doi.org/10.1093/imrn/rnag191). Both the ordinary and coherent questions have an affirmative answer for every polytope and generic direction in the source's normalization. In fact both sequences are unimodal simultaneously for all sufficiently large iteration counts. This does not claim that all initial sequences are unimodal or give the least valid iteration.
+
+**Source question** (Juhnke–Poullot, *Unimodality of the number of paths per length on polytopes*, arXiv:2504.20739 v1–v3, §3, Problem 3.12; IMRN 2026). With $`\mathrm{Pyr}(P)=\mathrm{conv}(\{0\}\cup P\times\{1\})`$, $`\mathrm{Pyr}^0(P)=P`$, $`\mathrm{Pyr}^{k+1}(P)=\mathrm{Pyr}(\mathrm{Pyr}^k(P))`$, $`c_0=c`$ and $`c_{k+1}=(c_k,\,1-\min_{x\in\mathrm{Pyr}^k(P)}\langle x,c_k\rangle)`$: "For which $`P`$ and $`c`$, does there exist $`k`$ such that the number of $`c_k`$-monotone (and coherent) paths on $`\mathrm{Pyr}^k(P)`$ is unimodal? (Conjecturally: for all $`P`$ and generic $`c`$.)" Here paths are counted by length (number of edges), monotone paths run from the $`c_k`$-minimal to the $`c_k`$-maximal vertex, and a monotone path is *coherent* (Billera–Sturmfels) if it is the upper boundary of the image of the polytope under $`x\mapsto(c(x),w(x))`$ for some linear $`w`$.
+
+**Theorem.** For every polytope $`P`$ and every $`c`$ taking distinct values on the vertices of $`P`$, there is $`D`$ (the larger degree of the suffix polynomials $`Q`$ below, at most the number of vertices of $`P`$ minus one) such that for every $`k\ge1+(2D+4)^2`$ both the sequence of numbers of $`c_k`$-monotone paths and that of coherent $`c_k`$-monotone paths on $`\mathrm{Pyr}^k(P)`$, by length, are unimodal. This confirms the source's conjectured answer.
 
 ## Factorization for ordinary and coherent paths
 
@@ -37,6 +42,16 @@ For any fixed nonzero polynomial $`Q(z)=\sum_{i=0}^D q_i z^i`$ with $`q_i\ge0`$,
 ```
 
 Thus the forward differences strictly decrease across the entire possible transition interval. They cannot change sign from negative to positive, proving unimodality. Set $`N=k-1`$; choosing $`D`$ to be the larger suffix degree gives the simultaneous bound $`k\ge1+(2D+4)^2`$.
+
+## Prior work and what is new
+
+- Juhnke–Poullot pose the question (above). Black's thesis (*Monotone paths on polytopes: combinatorics and optimization*, UC Davis 2024), as quoted by the source (Example 3.10 / before Problem 3.12, citing his Theorem 3.3.1), expresses monotone and coherent path counts on $`\mathrm{Pyr}(P)`$ through partial paths of $`P`$; the one-step factorization $`z\,Q(z)`$ is his, and the iterated form $`z(1+z)^{k-1}Q(z)`$ with the explicit coherent realization is written out here.
+- Eventual unimodality of $`(1+z)^NQ(z)`$ for nonnegative $`Q`$ is in the circle of results of Baker–Handelman (Canad. J. Math. 44 (1992) 3–41) and Handelman (arXiv:1102.2961, which shows $`(1+x)^m(1+x^k)`$ is unimodal iff $`m\ge k^2-3`$, so a quadratic threshold in the degree is necessary in general); the self-contained bound $`N\ge(2D+4)^2`$ is proved above.
+- **What is new here:** the affirmative answer to Problem 3.12 for all $`P`$ and generic $`c`$, simultaneously for monotone and coherent paths, with an explicit iteration threshold.
+
+## Reproducibility
+
+The proof uses no computation and none is bundled.
 
 ## Attribution and scope
 

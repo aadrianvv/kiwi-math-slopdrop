@@ -1,6 +1,8 @@
 # Panzer’s second invariant for three graph families
 
-For the three families below the cycle matroids are connected. In the expansion $`g_M(t)=t\sum_{j\ge 0}N_j(M)(1+t)^j`$, the coefficient studied here is $`N_2(M)=-g_M''(-1)/2`$; this uses the vanishing of $`N_1`$ for connected graphic matroids.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/p2d.md)
+
+For the three families below the cycle matroids are connected. In the expansion $`g_M(t)=t\sum_{j\ge 0}N_j(M)(1+t)^j`$ ([Panzer, eq. (1.5)](https://arxiv.org/html/2506.18788v1#S1)), the coefficient studied here is $`N_2(M)=-g_M''(-1)/2`$; this uses the vanishing of $`N_1`$ for connected graphic matroids ([Panzer, Theorem 1.8](https://arxiv.org/html/2506.18788v1#S1): $`g_M'(-1)=1`$, i.e. $`N_1(M)=0`$, for the cycle matroid of a biconnected graph). Here $`g_M`$ is Speyer's $`g`$-polynomial and $`g_G=g_{M(G)}`$ for a graph $`G`$.
 
 **Theorem.** For $`n\ge3`$,
 
@@ -9,7 +11,7 @@ N_2(K_{3,n})=N_2(K_{1,1,1,n})=-\frac{n(n-3)}2,
 \qquad N_2(K_n)=\frac{1+(-1)^n}{2}.
 ```
 
-These are the second-invariant consequences of [Panzer’s Conjectures 4.7 and 4.8](https://arxiv.org/html/2506.18788v1#S4.SS2). They neither prove those full-polynomial conjectures nor the conjecture for all planar 3-connected graphs.
+These are the second-invariant consequences of [Panzer’s Conjectures 4.7 and 4.8](https://arxiv.org/html/2506.18788v1#S4.SS2) (E. Panzer, *Graph theoretic properties of Speyer's matroid polynomial $`g_M(t)`$*, arXiv:2506.18788v1, 2025): Panzer states $`N_2(K_{3,n})=N_2(K_{1,1,1,n})=-n(n-3)/2`$ as a consequence of Conjecture 4.7 (eq. (4.1); full polynomials confirmed by computer for $`n\le60`$), and derives $`N_2(K_n)=1`$ for even and $`0`$ for odd $`n`$ from the recursion of Conjecture 4.8 (confirmed for $`n\le40`$). They neither prove those full-polynomial conjectures nor the conjecture for all planar 3-connected graphs.
 
 ## A general two-moment formula
 
@@ -26,7 +28,7 @@ N_2(S_C)=\binom{R-1}2\binom L2+\tfrac12 S_1^2-\tfrac12 S_{w2}
 +(L+\tfrac12)S_w-(L(R-1)+\tfrac12)S_1.
 ```
 
-Use the weighted cyclic-flat-chain formula of [Panzer, §3.1–3.2](https://arxiv.org/html/2506.18788v1#S3). Its chain weight is $`\prod -\mu(A,B)`$ over consecutive pairs. The aggregate for one transition is $`-\mu(A,B)`$, and for two ordered transitions is the product of the two factors, by summing interval-chain weights between the fixed transitions (the sum is the zeta function). Thus the aggregate $`S_1^2`$ is
+Use the weighted cyclic-flat-chain formula of [Panzer, §3.1–3.2](https://arxiv.org/html/2506.18788v1#S3) (Panzer, Theorem 3.5 = Ferroni, arXiv:2311.01397, Corollary 5.3, applied to $`N_2`$ as in Panzer eq. (3.10)); $`N_i`$ of a Schubert matroid counts the configurations of $`i`$ diagonal steps of admissible Delannoy paths (Ferroni, Theorem 4.3, as Panzer eq. (3.8); for $`i=1`$ Panzer Corollary 3.15), which is the two-rook count above for $`i=2`$. The aggregation over chains follows Panzer's proof of Proposition 3.19 (the analogous formula for $`N_1`$), using Panzer Lemma 3.18 for intervals of cyclic flats. Its chain weight is $`\prod -\mu(A,B)`$ over consecutive pairs. The aggregate for one transition is $`-\mu(A,B)`$, and for two ordered transitions is the product of the two factors, by summing interval-chain weights between the fixed transitions (the sum is the zeta function). Thus the aggregate $`S_1^2`$ is
 
 ```math
 \sum_{A<B}(-\mu(A,B))\left[X^2 D^2+2u_A XD\right],
@@ -109,3 +111,12 @@ The coefficient of $`z^0`$ in the difference is
 $`(p+p^{-1})/2-1`$; the coefficients of $`z`$ and $`z^2`$
 are $`1,-1/2`$, and all higher powers cancel. This is an identity
 in $`z,p,p^{-1}`$ and only then is $`p`$ specialized to $`e^z`$.
+
+## Prior work and what is new
+
+* **Not new.** The three values are Panzer's predictions (arXiv:2506.18788v1, eq. (4.1), Conjecture 4.7, and the parity derived from Conjecture 4.8 via eq. (4.2)), there supported by computations to $`n\le60`$ and $`n\le40`$. The tools are Panzer's: the expansion (1.5), $`N_1=0`$ for biconnected graphs (Theorem 1.8), the cyclic-flat-chain decomposition (Theorem 3.5, from Ferroni's Corollary 5.3), the Delannoy description of Schubert matroids (Ferroni, Theorem 4.3), the interval lemma (Lemma 3.18) and the chain aggregation of Proposition 3.19.
+* **What this writeup adds.** The extension of Panzer's Proposition 3.19 from $`N_1`$ to a two-moment formula for $`N_2`$ of graphic matroids (the display ending in $`\alpha_A,\gamma_A`$), and its exact evaluation on the cyclic-flat lattices of $`K_{3,n}`$, $`K_{1,1,1,n}`$ and $`K_n`$ for every $`n\ge3`$. This proves the $`N_2`$ consequences of Conjectures 4.7 and 4.8; the full polynomial conjectures, the recursion for $`g_{K_n}`$, and Panzer's other conjectures remain open. A literature search (December 2026; see the review report) found no proof of these three formulas.
+
+## Reproducibility
+
+The complete-graph step relies on the bundled exact check [`checks/panzer-n2.mjs`](../checks/panzer-n2.mjs) (**THEOREM-CRITICAL** for the Laurent-polynomial simplification; the join identity is a displayed polynomial identity that the script also checks for $`3\le n\le120`$). Run `node checks/panzer-n2.mjs` from the project directory (Node.js ≥ 18, no packages; under 1 s). Expected output: `Verified the join coefficient calculations and the formal complete-graph parity EGF.` The script hard-codes the derivative table displayed above; see [`checks/REPLAY.md`](../checks/REPLAY.md) for how that table and the general formula were checked independently in the review.

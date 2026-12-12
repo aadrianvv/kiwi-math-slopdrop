@@ -2,8 +2,9 @@
 > **Field:** Permutations, words and enumeration · **Source Year:** 2018
 > **Target / Source:** [MathOverflow 290208](https://mathoverflow.net/q/290208)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/circular_swap_distance.py`](checks/circular_swap_distance.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** O(n log n) exact distance algorithm with rotation (solvability and diameter are prior).
+> **Scope & Prior-Work Credit:** Answers MO 290208 (Riazanov, 2018): proves the asker's shortest-arc rule and gives an O(n log n) exact distance, with free rotation and with fixed target. The cost is FindStat St001078 (Rubey, 2018); polynomial-time solvability and the width-n characterization of optimal displacements are Jerrum (1985); the affine inversion formula is Shi's; diameters are van Zuylen et al. (fixed target) and Adin–Alon–Roichman (free rotation).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-35-4.md)
 
 ---
 
@@ -17,7 +18,11 @@ The time bound is for the distance, not for printing a potentially
 quadratic-length swap sequence.
 
 The free-rotation case is the cost in
-[Riazanov's 2018 MathOverflow question](https://mathoverflow.net/questions/290208):
+[Riazanov's 2018 MathOverflow question](https://mathoverflow.net/questions/290208)
+(minimum number of factors σ = (1 2) in a factorization of π ∈ S_n into σ and ρ = (1 2 … n);
+the asker also proposes the shortest-arc algorithm proved below and asks "Is this problem
+well-known?"; the question has no answer, and a comment of M. Rubey records the cost as
+[FindStat St001078](https://www.findstat.org/StatisticsDatabase/St001078/), with GAP/Sage code):
 conjugating the paid transposition by the free long cycle gives every
 cyclically adjacent transposition; moving the free rotations to one end
 leaves exactly a free terminal rotation. Polynomial solvability and
@@ -41,7 +46,7 @@ L(F)=\sum_{0\le i<j<n}\left|\left\lfloor
 \frac{F_j-F_i}{n}\right\rfloor\right|.
 ```
 
-Here is the use of classical results. For a fixed normalized lift
+Here is the use of classical results (the displayed formula is Shi's length formula for affine permutations; see A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, GTM 231, Springer 2005, §8.3). For a fixed normalized lift
 $`F_i-a`$, extend periodically by $`F_{i+n}=F_i+n`$. For each pair
 $`i<j`$, the classes of initially ordered copies of the two tokens that
 must reverse their order are counted by the displayed floor in absolute
@@ -156,7 +161,7 @@ $`n`$ no half-turn tie is needed at an optimum. The histogram
 algorithm resolves the minimization directly and does not have to
 enumerate trajectories for individual rotations.
 
-## Scope, prior art, and verification
+## Prior work and what is new
 
 Jerrum already solved the fixed-target problem in polynomial time.
 [Nozaki–Wasa–Yamanaka](https://arxiv.org/abs/2405.16408) report quadratic
@@ -170,6 +175,14 @@ that is not the distinct-token algorithm here. No matching $`O(n\log n)`$
 both-versions implementation or proof was located in the targeted
 literature and public formalization searches. This is a bounded search,
 not a priority certification.
+
+Additional credits (verification campaign). The cost function is FindStat St001078 (created by M. Rubey on 8 Jan 2018 from this question; St001076 is the fixed-target length). [Jerrum's article](https://doi.org/10.1016/0304-3975(85)90047-7) is M. R. Jerrum, *The complexity of finding minimum-length generator sequences*, Theoret. Comput. Sci. 36 (1985) 265–289; the width condition used above is Theorem 4 of van Zuylen–Bieron–Schalekamp–Yu, arXiv:1402.4867, which summarizes Jerrum's Corollary 3.7 and Theorem 3.9, and which proves the fixed-target diameter ⌊n²/4⌋. Nozaki–Wasa–Yamanaka state that the fixed-target optimum "can be computed in O(n²) time" by Jerrum's method. What this file adds: the proof of Riazanov's shortest-arc rule (at a free-rotation optimum every displacement is strictly within n/2 of the rotation), the constant per-index update w_i = n − k − 2(a − c) that makes all cuts scorable from one O(n log n) initialization, and hence O(n log n) time for both versions. Searches (see the review report) found no earlier O(n log n) algorithm; this is a negative search result.
+
+## Reproducibility
+
+Computation role: **SANITY-ONLY** — the proof above is complete without computation; the script tests it.
+
+`python3 checks/circular_swap_distance.py` (standard library only; about 2.5 s on one core) runs exhaustive BFS on rotation classes for 3 ≤ n ≤ 9 and on fixed-target permutations for 3 ≤ n ≤ 8, compares the histogram algorithm with brute-force minimization over all width-n lifts on 640 random permutations with 3 ≤ n ≤ 34 (seed 471), and checks the shortest-arc rule on every rotation class with n ≤ 9. Expected last two lines: `46232 exhaustive rotation classes, 46230 fixed-target permutations, and 640 random direct sweep comparisons passed.` and `Explicit tie-free shortest-arc method agrees on all 46232 rotation classes.` The brute-force comparison assumes Jerrum's width bound, so for n ≥ 10 it tests the sweep, not the reduction.
 
 The replay compares all 46,232 rotation classes through $`n=9`$ and
 46,230 fixed-target permutations through $`n=8`$ with exact BFS; it also

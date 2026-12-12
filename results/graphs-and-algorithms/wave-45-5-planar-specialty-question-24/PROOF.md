@@ -4,6 +4,7 @@
 > **Verification Status:** 🟢 Lean 4 plus documented exact external replay · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Supporting Proofs:** [`supporting/PLANAR-SPECIALTY-31-32.md`](supporting/PLANAR-SPECIALTY-31-32.md)
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed. The full table has a hybrid Lean and exact computational replay.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-45-5.md)
 
 ---
 
@@ -75,3 +76,11 @@ This requires Bash, Python 3.10 or later and a C++17 compiler (default `g++`; ov
 ## Prior art
 
 The fixed-order maxima for triangulations through 12 vertices, appearing here at 12, 15, 18, 21, 24 and 27 edges, were reported by McKay in [his 2017 answer](https://mathoverflow.net/questions/273670/a-conjecture-on-planar-graphs/273694). That computation did not settle whether graphs of larger order with the same edge counts improve the value. The exact fixed-order $`18n-72`$ for $`n\ge13`$ was already a consequence of Sah–Sawhney Theorem 23, not counted here. Their 32-edge witness and the Schmeichel–Hakimi degree-sequence obstruction are prior. Searches for a subsequent answer to Question 24 and the specific intermediate/endpoint values found no matching full answer. This is one complete published-question result, not 22 separate results.
+
+## Prior work and what is new
+
+*(Verification campaign, 2026-12.)* Source: Sah–Sawhney, arXiv:1801.02532 (2018), §5, Question 24: "What is the maximum specialty of a planar graph when restricted to $`N`$ edges with $`N`$ between 10 and 32 but not equal to 30 edges?" (the maximum is over all finite simple planar graphs with $`N`$ edges, any number of vertices). Credited ingredients: the layer identity $`S(G)=\sum_t e(G[\deg\ge t])`$ (summation by parts) and the planar layer bound are Sah–Sawhney's (§4, proofs of Theorems 22–23), going back to McKay's MathOverflow answer 273694 (2017). Sah–Sawhney's Theorem 23 settles $`N\ge33`$. At the end of their §4 they also prove that the icosahedron is optimal for $`N=30`$, and give the witnesses $`I'`$ (32 edges, specialty 155, proved optimal here) and $`I''`$ (31 edges, specialty 149, beaten here by 151). McKay's answer lists the fixed-order maxima 48, 60, 78, 93, 112, 127 for 6–11 vertices; these are the minimal-order values at 12, 15, …, 27 edges. The degree obstruction $`(5^{12},4)`$ is Schmeichel–Hakimi, SIAM J. Appl. Math. 32 (1977) 598–609, Theorem 2, which Sah–Sawhney also use. The triangulation catalogue has 1, 2, 5, 14, 50, 233, 1249, 7595 graphs on 5–12 vertices, the known counts (OEIS A000109; Brinkmann–McKay, plantri). What this writeup adds: the 22 exact values. These need the exclusion of larger orders by the degree-profile scan with three residual profiles, the larger-order optimum 122 at 26 edges, and the analytic endpoint proofs for 31 and 32 edges.
+
+## Reproducibility (campaign note)
+
+The catalogue scan, the larger-order profile scan and the residual enumerations are **THEOREM-CRITICAL** for 10–29 edges; Lean takes them as the explicit premises `CatalogueReplay`, `FiniteProfileCheck` and `TriangulationCatalogueComplete` (see [`checks/LEAN-REPLAY.md`](checks/LEAN-REPLAY.md)). The 31/32-edge degree scan in `replay-planar-specialty-31-32.py` is SANITY-ONLY, since the endpoint proofs are analytic and Lean-checked. The command above (which also uses `formalization/replay/wave45_5_*.{py,cpp}`) ran in about 12 s with `g++` 14.2 and Python 3.13, and reproduced [`checks/REPLAY.txt`](checks/REPLAY.txt) exactly. The generator's per-order triangulation counts go to standard error, so in a captured log they can appear out of order.

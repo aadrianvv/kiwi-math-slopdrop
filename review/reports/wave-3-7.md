@@ -6,7 +6,7 @@ read: first
 date: 2026-12-10
 verdict: VERIFIED
 scope_change: none
-prior_work: NO-EARLIER-MATCH — McAllister arXiv:2002.03257 (arbitrary periods, nonconvex balls; convex (p0,p1,1,…,1))
+prior_work: NO-EARLIER-MATCH — same theorem in a later record, He, Zenodo 10.5281/zenodo.25038504 (created 10 Dec 2026, after this collection's public release); McAllister arXiv:2002.03257 (arbitrary periods, nonconvex balls; convex (p0,p1,1,…,1))
 replay: ADDED-PASS
 computation_role: SANITY-ONLY
 status_change: ⬜→⚙️
@@ -128,3 +128,12 @@ No open gaps. Shared-file requests:
 
 - `catalog.tsv`, Wave 3.7, `credit_and_scope_notes` → `McAllister–Rochais (2018) pose the period-sequence question for convex rational polytopes; Beck–Sam–Woods (2008) give divisor chains, McAllister–Rochais convex (1,p,1,…,1), and McAllister (arXiv:2002.03257) arbitrary sequences only for nonconvex polytopal balls plus convex (p0,p1,1,…,1). Claim: every (p0,…,p_{d−1},1) is the period sequence of a full-dimensional convex rational d-polytope.`
 - `catalog.tsv`, Wave 3.7: `status` ⬜ → ⚙️, `has_checks` — → ⚙️; `RANKING.md` row 2: ⬜ → ⚙️.
+
+## Addendum (11 December 2026): Zenodo comparison
+
+Z. He, Zenodo 10.5281/zenodo.25038504 (record created 10 December 2026, 08:01 UTC, after this
+collection's public release at 07:26 UTC), Theorem 1, states the same theorem: every $(p_0,\dots,p_{n-1},1)$ is the
+period sequence of a full-dimensional convex rational polytope in $\mathbb R^n$. The record's
+construction (shear-and-shadow pieces with coordinate segments, convex unimodular assembly) is a
+different route from the entry's (rational-apex caps, wedge lift, moment-matched packages, grafting).
+The verdict is unchanged; the prior-work class is now KNOWN-RESULT. The comparison is recorded in `review/notes/zenodo-compare-reviewed.md`.

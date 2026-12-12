@@ -1,5 +1,7 @@
 # Prime carries in repeated mixed-sign forms
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/p3f.md) (as part of entry P3f; statement, credit and replay are in the [composite-filler note](mixed-sign-composite-graded-fillers.md#statement-added-in-the-verification-campaign)).
+
 Let $`F`$ have indexed nonzero integer coefficients of both signs and gcd one. Let $`r_A(n)`$ be its ordered representation count when every coordinate belongs to $`A\subseteq\mathbb Z_{>0}`$. For existence we assume that no nonempty zero-sum submultiset of coefficients leaves a positive coefficient outside it. This ensures that every positive full tuple is essential, meaning each value it uses has nonzero net coefficient. For the generic finite affine realization one may use the [safe block proof](05-signed-families.md#a-safe-block-construction); here only the standalone count from an empty set is needed, not iterative safety.
 
 ## The universal modulus at a fixed target

@@ -6,7 +6,7 @@ read: first
 date: 2026-12-10
 verdict: VERIFIED
 scope_change: none
-prior_work: NO-EARLIER-MATCH — Nill arXiv:2608.03635 Thms. 1.1–1.2 (ordinary h* for all polytopes; local h* for simplices only)
+prior_work: PARALLEL-WORK — same theorem in He, Zenodo 10.5281/zenodo.24858577 (created 5 Dec 2026); Nill arXiv:2608.03635 Thms. 1.1–1.2 (ordinary h* for all polytopes; local h* for simplices only)
 replay: ADDED-PASS
 computation_role: SANITY-ONLY
 status_change: ⬜→⚙️
@@ -133,3 +133,12 @@ No open gaps. Shared-file requests:
 - `catalog.tsv`, Wave 1.1: `status` ⬜ → ⚙️, `has_checks` — → ⚙️.
 - `catalog.tsv` `scope_summary`: replace "Yes in the draft:" by "Yes:" (optional).
 - `RANKING.md` row 9: status ⬜ → ⚙️.
+
+## Addendum (11 December 2026): Zenodo comparison
+
+Z. He, Zenodo 10.5281/zenodo.24858577 (record created 5 December 2026, 09:51 UTC, before this
+repository's first commit), Theorems 1–2, states Nill's Conjecture 1.3 for all full-dimensional lattice
+polytopes with the same $O_d(1/w)$ coefficientwise rate, proved as in the entry's second proof (§4:
+toric contributions charged to facet volumes, facet volume $O_d(V/w)$). The sharpness of the exponent
+and the subdivision-based proof of §§1–3 are not in the record. The verdict is unchanged; the prior-work
+class is now KNOWN-RESULT. The comparison is recorded in `review/notes/zenodo-compare-reviewed.md`.

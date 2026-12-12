@@ -1,5 +1,7 @@
 # Role-separated clean quartic fillers of 8 and 12
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/p3g.md) (as part of entry P3g; scope, credit and replay are in the [universal-lift note](mixed-sign-quartic-universal-clean-lift.md#statement-and-scope-added-in-the-verification-campaign)).
+
 Let $`a,b`$ be distinct coprime positive integers with $`a\ne2b`$ and $`b\ne2a`$. Put $`F=a(x_1+x_2)-b(y_1+y_2)`$ and $`g_E(d)=\#\{(x,y)\in E^2:ax-by=d\}`$. A positive target $`n`$ is *clean* if every positive $`d`$ with $`g_E(d)g_E(n-d)>0`$ has even $`g_E(d)`$.
 
 **Lemma.** For any finite $`E`$, any clean $`n>0`$, and any finite list of protected targets other than $`n`$, there is an increasing extension adding exactly 8 (or exactly 12) ordered representations at $`n`$, keeping $`n`$ clean and preserving every protected count. The two packets use only six and eight new values, respectively. Thus any deficit divisible by four and at least eight can be filled. The lemma applies across the coprime opposite-pair quartic family apart from the stated coefficient ratios.

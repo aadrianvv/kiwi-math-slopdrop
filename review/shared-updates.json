@@ -9,11 +9,9 @@
   "credit_and_scope_notes": "Tsuchiya (2016) proves r∈{1,2,3,d−3,d−2} and all even d−r, gives the sufficient condition of Prop. 2.7 and checks it by computer for d≤1000; retained scope: an ineffective d_0 such that Conj. 2.6 holds for all d≥d_0 and all r (the range 1000<d<d_0 and the full conjecture remain open)."
  },
  "Wave 1.1": {
-  "credit_and_scope_notes": "Nill (2026) Thms. 1.1–1.2 prove the ordinary-h* case for all lattice polytopes and the local case for simplices, and pose Conj. 1.3; retained scope is the proof of Conj. 1.3 for all lattice polytopes, with a sharp uniform coefficientwise rate O_d(1/w).",
-  "scope_replace": [
-   "Yes in the draft:",
-   "Yes:"
-  ]
+  "credit_and_scope_notes": "Nill (2026) Thms. 1.1–1.2 prove the ordinary-h* case for all lattice polytopes and the local case for simplices, and pose Conj. 1.3. The same theorem (Conj. 1.3 for all lattice polytopes, with coefficientwise rate O_d(1/w)) is stated in He, Zenodo 10.5281/zenodo.24858577 (created 5 Dec 2026), by the facet-volume argument of this entry's second proof; specific here: sharpness of the exponent and the subdivision-based first proof.",
+  "scope_summary": "Does large lattice width force real-rootedness of the local h* polynomial at fixed dimension? — Yes (also in He, Zenodo 10.5281/zenodo.24858577, 5 Dec 2026): the normalized coefficients approach the relevant Eulerian vector with inverse-width error, sharp, giving real-rootedness even for nonsimplices.",
+  "ranking_append": "The same theorem is stated in He, Zenodo 10.5281/zenodo.24858577 (created 5 Dec 2026); the sharpness of the exponent and the subdivision proof are specific to this entry."
  },
  "Wave 10.3": {
   "credit_and_scope_notes": "Credit arXiv:2608.06391 (Sun–Yang–Zeng, Jul 2026) for field-uniform equidistribution over odd prime powers via the same square-zero algebra, and arXiv:2603.15856 (Hunter–Kwan–Sauermann, Thm 1.4) for bounds 1/p ± C/p³ with i.i.d. non-constant entries over F_p. Retained novelty: exact limit 1/p for independent atom-capped entries over F_p (p odd prime), answering Barbados 2017 problem 4.",
@@ -23,7 +21,8 @@
   "credit_and_scope_notes": "Specific to Novik–Zheng’s Λ spheres (cross-polytope exception at n=d+1), not arbitrary centrally symmetric spheres. Method is Pfeifle’s (arXiv:2012.11500, Thms 5.11–5.14: Plücker sign certificates avoiding the deleted balls, descent via Novik–Zheng 2020 Prop. 4.1); Λ³₅, Λ³₆ ≅ Δ³₅, Δ³₆ were already covered. New: Λ certificates for Λ³₅, Λ⁴₆ and the classification of all Λᵈₙ (d≥3, n≥d+2)."
  },
  "Wave 15.7": {
-  "credit_and_scope_notes": "Answers CCCG 2025 Q5 (pairwise disjoint convex curves) negatively for every fixed k, with O(k^D) vertices; the non-Hamiltonian line–face obstruction and recursive amplification are prior (Cano–Tóth–Urrutia Obs. 1; Grünbaum–Walther 1973; Chaplick et al. 2020; Eppstein 2021). The intersecting-curve version (Eppstein, GD 2025) is not settled."
+  "credit_and_scope_notes": "Answers CCCG 2025 Q5 (pairwise disjoint convex curves) negatively for every fixed k, with O(k^D) vertices; the same theorem, with a smaller exponent (O(k^2) cutting lines), is stated in He, Zenodo 10.5281/zenodo.25036636 (created 10 Dec 2026), by the same scheme. The non-Hamiltonian line–face obstruction and recursive amplification are prior (Cano–Tóth–Urrutia Obs. 1; Grünbaum–Walther 1973; Chaplick et al. 2020; Eppstein 2021). The intersecting-curve version (Eppstein, GD 2025) is not settled.",
+  "scope_summary": "Can a constant number of pairwise-disjoint convex curves support the vertices of every planar drawing under the stated constraints? — No (same answer, with a smaller size exponent, in He, Zenodo 10.5281/zenodo.25036636, 10 Dec 2026). The construction separates the relevant arcs and uses embedding rigidity to force the obstruction."
  },
  "Wave 19.1": {
   "credit_and_scope_notes": "Scope is the first clause of Q3.10 (invariant triangulation with vertices in the 1/exp(G) lattice), answered negatively; the second clause (effectiveness of h*_N at the exponent) is not refuted and is proved for this family when H is abelian. Builds on Stapledon Thm 1.5, Cor 1.6, Def 2.24; the N=1 cube counterexample is Santos–Stapledon via Elia–Kim–Supina (Ann. Comb. 2024)."
@@ -39,7 +38,8 @@
   "ranking_append": "The fixed-field statement was asserted without proof by Maleki–Cadambe–Jafar (2012/2014); this entry supplies the proof."
  },
  "Wave 3.7": {
-  "credit_and_scope_notes": "McAllister–Rochais (2018) pose the period-sequence question for convex rational polytopes; Beck–Sam–Woods (2008) give divisor chains, McAllister–Rochais convex (1,p,1,…,1), and McAllister (arXiv:2002.03257) arbitrary sequences only for nonconvex polytopal balls plus convex (p0,p1,1,…,1). Claim: every (p0,…,p_{d−1},1) is the period sequence of a full-dimensional convex rational d-polytope."
+  "credit_and_scope_notes": "McAllister–Rochais (2018) pose the period-sequence question for convex rational polytopes; Beck–Sam–Woods (2008) give divisor chains, McAllister–Rochais convex (1,p,1,…,1), and McAllister (arXiv:2002.03257) arbitrary sequences only for nonconvex polytopal balls plus convex (p0,p1,1,…,1). Claim: every (p0,…,p_{d−1},1) is the period sequence of a full-dimensional convex rational d-polytope. The same theorem is stated in He, Zenodo 10.5281/zenodo.25038504 (created 10 Dec 2026, after this collection's public release), by a different construction.",
+  "scope_summary": "Can every tuple of positive periods for the lower Ehrhart coefficients occur for a convex rational polytope, with leading period 1? — Yes in every dimension (same theorem in He, Zenodo 10.5281/zenodo.25038504, 10 Dec 2026, after this collection's public release, by another construction): rational cuts and local convex grafts prescribe the periods independently. This is not a classification of all Ehrhart quasipolynomials."
  },
  "Wave 36.5": {
   "credit_and_scope_notes": "The n=4 value was formalized in Lean in the public open-math-agents repository (PR #125142 opened Nov 29, 2026, closed; merged in batch PR #171999 on Dec 2, 2026). Durbin–Stuart (1951) inequality and Caputo–Liggett–Richthammer (2010) interchange gap are prior ingredients. Retained scope: arbitrary n and uniqueness up to similarity."
@@ -63,7 +63,9 @@
   "credit_and_scope_notes": "Nielsen recurrence (OEIS A003000) and Holub–Shallit (2016) establish the recurrence/limit; transcendence is Nishioka's theorem (1990; Adamczewski–Faverjon 2023, Thm 1) applied after the explicit non-cancelling pole argument; retained contribution is the transcendence statement."
  },
  "Wave 5.6": {
-  "credit_and_scope_notes": "Negative answer to Elizalde–Noy Q7.2 at u=0 (254163; all even m ≥ 6; density-one set of lengths). Uses the cluster formula (EN Thm 1.1) and Ehrenborg's meromorphic continuation (EJC 2014), which reduced Q7.2 to zeros of the avoidance EGF; Elizalde–Noy's Prop. 6.5 is the u=2 precedent."
+  "credit_and_scope_notes": "Negative answer to Elizalde–Noy Q7.2 at u=0 (254163; all even m ≥ 6; density-one set of lengths). The 254163 counterexample, by the same argument, is also in He, Zenodo 10.5281/zenodo.25035614 (created 10 Dec 2026); the infinite families are specific to this entry. Uses the cluster formula (EN Thm 1.1) and Ehrenborg's meromorphic continuation (EJC 2014), which reduced Q7.2 to zeros of the avoidance EGF; Elizalde–Noy's Prop. 6.5 is the u=2 precedent.",
+  "scope_summary": "Negative answer to Elizalde–Noy Q7.2 (pure single consecutive pattern avoidance, u=0): reciprocal EGF need not be entire (counterexample 254163, also in He, Zenodo 10.5281/zenodo.25035614, 10 Dec 2026; infinite family for all even m >= 6 here).",
+  "ranking_append": "The 254163 counterexample is also in He, Zenodo 10.5281/zenodo.25035614 (created 10 Dec 2026); the infinite families are specific to this entry."
  },
  "Wave 50.8": {
   "credit_and_scope_notes": "Elizalde–Troyka (arXiv 2017; JCTA 2019) prove the identity and special cases; retained scope is the full conjecture with sharp uniform error. Uses Fomin–Lulov (rim-hook bound) and Rasala's Result 3 (minimal degrees, n ≥ 15). Clarified that the exterior-square standard character is +1 for every cycle length d > 2 here."
@@ -83,10 +85,13 @@
   "scope_summary": "Answers the questions of Borrás-Serrano–Byrne–Godbole–Veimau (arXiv:2601.13194v1, §4; preprint withdrawn): E X_n ~ e^{-2}2^n, explicit nondegenerate independent-Poisson-product limit law for X_n/2^n, and Var X_n ~ (e^{-34/9}−e^{-4})4^n for distinct classical patterns."
  },
  "Wave 13.4": {
-  "credit_append": "Answers the enumeration part of MSS Open Question 5.3 for r = 1, k ≥ 2 at the level of an algebraic GF; MSS Props 3.15–3.16 give non-closed recursions for all k."
+  "credit_and_scope_notes": "Credits Mansour–Skogman–Smith v6 for depth 2; retained scope is uniform algebraic/automaton characterization for every fixed finite ordinary depth (unlimited depth unclaimed). Answers the enumeration part of MSS Open Question 5.3 for r = 1, k ≥ 2 at the level of an algebraic GF; MSS Props 3.15–3.16 give non-closed recursions for all k. He, Zenodo 10.5281/zenodo.24668448 (created 30 Nov 2026) gives a sortability criterion and exact per-length counts for every (r,1) depth-k stack (no generating function) and an explicit orbit-sum series for unlimited depth.",
+  "scope_summary": "Gave an exact algebraic generating function and finite automaton uniformly at every fixed finite ordinary pop-stack depth. Unlimited depth is not treated here; an explicit (orbit-sum) series for it is in He, Zenodo 10.5281/zenodo.24668448 (30 Nov 2026)."
  },
  "Wave 36.4": {
-  "credit_append": "Uses Cator–Pimentel (2012) Thm 2.2, (3.2), Prop 3.1(3), Cor 5.5 (Busemann functions of Hammersley's process); verification campaign 2026-12: verified after a repair of the tagged-particle Poisson step."
+  "credit_and_scope_notes": "[Hold resolved: Cleared with reviewed proof] Minimum possible first value M_n over all LIS of a uniform permutation: (R_n, M_n)/sqrt(n) -> (R, Y), P(Y>y) = e^(-y)/(1+y), E[M_n]/sqrt(n) -> e*E_1(1). The law of M_n and the mean are also proved in He, Zenodo 10.5281/zenodo.25038350 (created 10 Dec 2026, after this collection's public release), by the same Poisson/Busemann route, with convergence of all moments; specific here: the joint limit with R_n and E[R_n]/sqrt(n) -> 1. Credits Cator–Pimentel (2009) and Seppäläinen (1999). Uses Cator–Pimentel (2012) Thm 2.2, (3.2), Prop 3.1(3), Cor 5.5 (Busemann functions of Hammersley's process); verification campaign 2026-12: verified after a repair of the tagged-particle Poisson step.",
+  "scope_summary": "Exact joint limit (R_n, M_n)/sqrt(n) -> (R, Y) for rightmost LIS start and smallest possible LIS first value (MO 510614): P(Y>y) = e^(-y)/(1+y) and E[M_n]/sqrt(n) -> e*E_1(1) = 0.5963473623... The marginal law and mean of M_n are also in He, Zenodo 10.5281/zenodo.25038350 (10 Dec 2026, after this collection's public release).",
+  "ranking_append": "The law and mean of M_n are also in He, Zenodo 10.5281/zenodo.25038350 (created 10 Dec 2026, after this collection's public release), by the same route; the joint law with R_n is specific to this entry."
  },
  "Wave 32.3": {
   "credit_append": "The file also proves a companion k=4 theorem, dim J(n,4) = (58/117)n + O(1) (new lower and upper bounds; Drera–Spiga Thm 1.2 gives 6/13 and 1/2)."
@@ -108,5 +113,319 @@
  },
  "P3a": {
   "ranking_append": "Disproves Rué–Spiegel's Conjecture 5.1 (e.g. (1,2,32) has eventual constant 4); the digit-tiling sufficiency overlaps Kiss–Sándor and Táfula."
+ },
+ "Wave 36.1": {
+  "credit_and_scope_notes": "Scoped to MO 468145 Question 2 (all-n geometry) only; closest prior work is the symmetric analogue (Barth 1981 big commuting variety, Tyurin 1983); prior Lean proof in open-math-agents covers a dimension-3 rank-stratum support (not re-checked by the review: repository unreachable)."
+ },
+ "Wave 60.6": {
+  "credit_and_scope_notes": "Problem from Novaes (J. Phys. A 2017, arXiv:1601.08206), who defines but does not count these factorizations; prior Nov 29, 2026 Lean PR #81858 verifies one example (marked mis-stated). Retained scope: all-input classification and character enumeration."
+ },
+ "Wave 42.1": {
+  "credit_and_scope_notes": "Prescribed-size sharp one-third theorem (parent near-logarithmic MO 481931 has a Lean-accepted proof, PR 143095, statement check pending; application in Rodgers–Sahay arXiv:2506.14219)."
+ },
+ "Wave 49.1": {
+  "credit_and_scope_notes": "Coloopless fixed-rank theorem for N >= 8r^2 (r >= 3) and rank 3 (N >= 5); coloops-allowed bound (Lowen, MO answer 512226, 2026) and Merino et al. small cases credited."
+ },
+ "Wave 56.7": {
+  "credit_and_scope_notes": "Real-rootedness at n−4, relative to Zhang–Kitaev's Theorem 2 formula (their v3 §6 leaves real-rootedness open); the n−2 (Brändén; Zhang) and n−3 (Ma, arXiv:2611.37621) diagonals are prior and distinct."
+ },
+ "Wave 51.3": {
+  "credit_and_scope_notes": "Counting is the source's own Theorem 4 (Rosenfeld) method, with forbidden words counted per level instead of a max-degree bound; fixed sufficient alphabet (31 / 37) for planar constraints only; arbitrary prescribed-alphabet claim excluded."
+ },
+ "Wave 53.7": {
+  "scope_summary": "No uniform polynomial recurrence in either single shift direction (n alone or k alone) for the full LIS array; by Kauers–Wang's definition (2026, §1) the array is therefore not D-finite on its full domain, answering their stated expectation. Mixed-shift whole-array recurrences are not ruled out.",
+  "credit_and_scope_notes": "Kauers–Wang (2026) prove D-finiteness on the sector k ≥ n/2 and pose the full-array question; Gessel (1990) and Rains (1998) supply the unitary-integral representation. Retained scope: whole-array nonexistence of single-direction recurrences, hence non-D-finiteness in Kauers–Wang's sense.",
+  "ranking_replace": [
+   "Rules out uniform polynomial recurrences in either single shift direction, not mixed-shift bivariate relations. The rank reflects the single-direction obstruction only.",
+   "Rules out uniform polynomial recurrences in either single shift direction, so the full array is not D-finite in Kauers–Wang's sense; mixed-shift relations are not addressed."
+  ]
+ },
+ "Wave 27.8": {
+  "credit_and_scope_notes": "[Parallel with FlareZ123/sniper, Dec 8 2026] Private draft dated Dec 7. Scoped strictly to Hellmuth–Thekkumpadan Puthiyaveedu (2023) Problem 2 (partial-cube embedding); the same theorem is stated in He, Zenodo 10.5281/zenodo.25067709 (created 10 Dec 2026, after this collection's public release), Thm 3, with essentially the same labelling argument. A separate archive section addressing Dec 2026 arXiv:2612.06800 Problem 5.2 is omitted under our Q4-2026 courtesy policy (that problem is treated in the same Zenodo record, Thm 1). Radius-2 special case: Brešar–Klavžar (SIAM J. Discrete Math. 2007) Lemma 6. Source published as Ars Math. Contemp. 25 (2025) P3.06.",
+  "scope_summary": "Affirmative answer to Hellmuth–Thekkumpadan Puthiyaveedu (2023) Problem 2: every K_{2,3}-free graph with a medico vertex embeds isometrically into a hypercube (partial cube) via an explicit coordinate labeling; same theorem in He, Zenodo 10.5281/zenodo.25067709 (10 Dec 2026, after this collection's public release). (Separate Dec 2026 arXiv:2612.06800 Problem 5.2 section omitted under Q4 courtesy policy.)"
+ },
+ "Wave 51.6": {
+  "credit_append": "Noncollectable-triplet clause and the three-label upper bound are the source's (full version §6, Prop. 2.5)."
+ },
+ "Wave 2.5": {
+  "source": "Cushing–Kamtue–Koolen–Liu–Münch–Peyerimhoff (arXiv:1807.02384; Adv. Math. 2020), Conjecture 1.9, normalized Bakry–Émery curvature"
+ },
+ "Audit 1.1": {
+  "credit_and_scope_notes": "Andrews–El Bachraoui (2025, §8, p. 10) already record negative coefficients at m=5 (first at n=688); retained contribution is the uniform negative answer for all m > 4 with k=2. Positivity of C′(2,m) for m ≤ 3 is their Theorem 2, m=4 is their open Conjecture 2; the later Chern–Wang positivity proof (arXiv:2601.19845) concerns C′(k,1)."
+ },
+ "Wave 1.5": {
+  "credit_and_scope_notes": "Extends Moscariello–Sammartano (2014) and Chatterjee–Mandal–Mohan (2026, Thm 1.3, m ≳ ρ⁴/2 under m/gcd(m,a₂) ≥ ρ) by removing the arithmetic hypothesis at threshold m ≥ 12ρ⁴; the quarter-density note extends Eliahou's 2024 announcement (e ≥ m/4 when m | c) to all c for m ≥ 414. Svoray (arXiv:2612.15621) bounds counterexamples by an absolute but astronomically large m, not covering this range."
+ },
+ "Audit B8": {
+  "credit_and_scope_notes": "Source Fox–Kravitz–Zhang, EJC 33 P1.56 (2026; arXiv:2506.05691), Thm 7: H+1 ≤ ν(H) ≪ H³. The O(H²) construction reuses their κ(H) gadgets without the 10H offset; the lower bound uses Kneser, Granville–Walker and Liu–Mattos–Szabó (arXiv:2407.04492). Exact exponent in [3/2, 2] remains open.",
+  "scope_replace": [
+   "paired with the Wave 14.6 quadratic upper bound O(H^2)",
+   "paired with a quadratic upper bound O(H^2) (supporting construction)"
+  ]
+ },
+ "Wave 2.1": {
+  "credit_and_scope_notes": "Credits Chu (JIS 2019, Conj. 17; Integers 2020 #A87, equal steps) and Kumar–Mohan–Pandey (Integers 26 (2026) #A58, disjoint spans and most overlapping cases). Retained contribution: the two excepted families and the ordering/nested-span completion (notes 01, 01b–01e, 01g)."
+ },
+ "Wave 36.8": {
+  "credit_and_scope_notes": "Signed and negative-radix digit decompositions of Z and periodicity of tilings by a finite tile (Newman 1977) are classical; non-positional examples and non-separated pairs are in Meyerowitz's MO answer. Retained scope: exact Conj. 1 classification with the set of valid translations, infinitude of both factors, and Conj. 2(2) (upper Banach density zero)."
+ },
+ "Wave 1.2": {
+  "credit_replace": [
+   "Sidon/Pollard antecedents credited",
+   "Sidon/Pollard antecedents credited (Lev 2000, EJC 7 R4, Thm 3; Pollard 1974)"
+  ]
+ },
+ "P1b": {
+  "ranking_replace": [
+   "including twice-primes and several composites.",
+   "including twice-primes and several composites; new beyond BRSZ 2019 Thm 4 and Kano–Kynčl Thm 4 for single-heavy palettes (k≥4) and five-color rainbow palettes (k=3)."
+  ]
+ },
+ "Wave 42.2": {
+  "credit_and_scope_notes": "Credits the 2023 MO 453553 comments for n=2 zero escape (lattice-walk recurrence) and the Katznelson-count heuristic for n≥3. The same theorem (infinite mean for every n; escape probability 1, 0, strictly between 0 and 1) is stated in He, Zenodo 10.5281/zenodo.25038366 (created 10 Dec 2026, after this collection's public release), by the same translated-box count and Poisson embedding, with an explicit finite-horizon error of order k^(-1/4); specific here: the finite-horizon error O_n(L^(1−n/2)(log L)^C_n).",
+  "scope_summary": "MO453553: infinite expected singular time for every n; escape probability 1,0,strictly between 0 and 1 in dimensions 1,2,≥3, respectively, with convergent exact recurrence and error bound. Same theorem in He, Zenodo 10.5281/zenodo.25038366 (10 Dec 2026, after this collection's public release).",
+  "ranking_append": "The same theorem is stated in He, Zenodo 10.5281/zenodo.25038366 (created 10 Dec 2026, after this collection's public release), by the same method."
+ },
+ "Wave 60.7": {
+  "credit_append": "Fixed-m CLT is prior (Abrams–Babson–Landau–Landau–Pommersheim, EJC 2026, arXiv:1204.2872); log-window part extends it to m → ∞."
+ },
+ "Wave 59.6": {
+  "credit_and_scope_notes": "Credits Chan–Kalai–Narayanan–Ter-Saakov–White (arXiv:2507.01353, DCG 2026; n=d+2) and the unrefereed EvidencePress candidate (Nov 2026, n=d+3 log-concavity); retained scope is strictly ordinary concavity in d=2,3 at n >= d+4."
+ },
+ "Audit A4": {
+  "credit_and_scope_notes": "Credits Walzer–Axenovich–Ueckerdt (Comput. Geom. 2014) Thm. 4 and Lemma 1 for the sharp single-connected-polyomino bound, its L-shaped extremal packing and the spanning-tree difference count, and Gyárfás–Lehel–Tuza (1988) for k = 2. Scoped to the connected restriction of the open question \"clumsiest set of polyominoes each of size at most k\" (paper §4; authors' talk): sharp minimum over palettes of connected polyominoes with at most k cells (not the exact clumsiness of each individual palette; palettes containing disconnected polyominoes unclaimed).",
+  "ranking_replace": [
+   "(including even sizes and the aperiodic regime)",
+   "(all k; extends the authors' single-polyomino Theorem 4)"
+  ]
+ },
+ "Wave 14.2": {
+  "credit_and_scope_notes": "Credits Tevet (Combinatorics and Number Theory 14 (2025) 239–249; arXiv:2506.22863v2) Thms. 1–2 for the closed-subgroup structure and the badly-approximable lattice family, and Akiyama (2020) for the Delone property; retained scope answers Tevet's two Further Questions: classification for every irrational angle (covolume-π lattices or lines, so no Z × R), and realization of every covolume-π lattice by some badly approximable angle."
+ },
+ "Wave 55.1": {
+  "credit_and_scope_notes": "Credits Black's two-factor count (thesis 2024) and classical Laguerre/Newton facts; answers Juhnke–Poullot Problem 3.13 (arXiv:2504.20739, open through v3, Aug 2026): N_m/(D)_m log-concave and N_m strictly log-concave for every product of simplices (coherent-path enumeration and OGF real-rootedness unclaimed)."
+ },
+ "Wave 47.3": {
+  "credit_and_scope_notes": "Both questions of MO 308307 (Mellon, 2018): exact spectrum k ∉ {5,7,11} for smooth primitive-edge polygons, and a finite decision procedure (one divisibility test per Hirzebruch template) for prescribed cyclic lengths. Credits the Left to Solve Lean-checked negative answer (2026-11-29, PR 73183), Oda's fan classification (via Bogart et al. arXiv:1010.3887 and Lorenz arXiv:1001.0514). Exhaustive exact replay bundled for k = 5, 7, 11."
+ },
+ "Wave 55.2": {
+  "credit_and_scope_notes": "Credits Black's one-pyramid path correspondence (thesis 2024, via Juhnke–Poullot) and Baker–Handelman/Handelman binomial smoothing; answers Juhnke–Poullot Problem 3.12 (arXiv:2504.20739, IMRN 2026) affirmatively: monotone and coherent path counts on Pyr^k(P) are unimodal for all k ≥ 1 + (2D+4)², every P and generic c (least k not determined)."
+ },
+ "Wave 7.4": {
+  "credit_and_scope_notes": "Credits Bayer et al. (DCG 2026) for the Minkowski decomposition and regular unimodular triangulations (via Backman–Liu), Postnikov (IMRN 2009) for the one-fine-cell-per-draconian-type structure, and Liu–Thawinrak for the volume formula; retained contribution is the explicit simplex–matrix bijection of Problem 5.4 for one explicit (not necessarily regular) unimodular triangulation.",
+  "ranking_replace": [
+   "The volume and existence of a triangulation were known.",
+   "The volume, the Minkowski decomposition, the fine-cell structure (Postnikov) and regular unimodular triangulations (Bayer et al.) were known."
+  ]
+ },
+ "Wave 3.8": {
+  "credit_and_scope_notes": "Topological Q6.6 only (r = 3, d ≥ 6; PL question unclaimed; distinct from Novik–Zheng Q6.5). Builds on Murai–Nevo Example 6.2 and Cannon's double suspension theorem."
+ },
+ "Wave 46.3": {
+  "credit_and_scope_notes": "Nondegenerate answer to MO 220321: Θ_c(log n) parts are necessary and sufficient (q-colourable edge sets of K_t; product-colouring bound, Harary–Hsu–Miller 1977 for q = 2). Left to Solve's Lean disproof concerns a degenerate mis-statement."
+ },
+ "Wave 11.F": {
+  "scope_summary": "Proves uniform O(2^-n) convergence of the eigenvalue CDF of the Feigenbaum (= Farey) graphs F_n to a continuous limit (§3.1 remark), and ρ_n = 2√n+2+O(n^-1/2) with the conjectured bound (3.1) for all n ≥ 1 (§3.2). Simple spectrum is Audit 2.5.",
+  "credit_append": "F_n is the Zhang–Comellas Farey graph F(n) (TCS 2011); its spanning-tree count (Zhang–Wu–Comellas 2012) predates the source's tree-number conjecture."
+ },
+ "Wave 45.8": {
+  "scope_summary": "MathOverflow 99093: leaf-cover number = weak chromatic number of the minimal-separator hypergraph (a reformulation of Kanté et al. 2014); linear growth at fixed minimum degree even for 2-connected graphs, and sharp chordal worst-case exponent 1/k at fixed connectivity k and minimum degree.",
+  "credit_and_scope_notes": "MO 99093 comments give (n+1)/2 for 2-connected graphs (odd-cycle equality); the separator characterization is the leaf/CDS correspondence plus Kanté–Limouzy–Mary–Nourine (SIAM J. Discrete Math. 2014, Prop. 31); new: linear growth at fixed minimum degree (2-connected) and the sharp chordal exponent 1/k."
+ },
+ "Wave 32.7": {
+  "credit_and_scope_notes": "Answers Lasoń's Question 5.2 (RSA 2021, arXiv:2001.07870): FI optimum ≤ n/4+43 for every tree; Lasoń proves n/4+o(n) (Thm 3.2) and n/4 < blind optimum < n/4+1 (Thm 3.1); sharp constant not claimed."
+ },
+ "Wave 16.2": {
+  "credit_and_scope_notes": "Credits Blanco et al. v3 and Lei–Zhao–Zhu–Wu (arXiv:2610.30892); the complete classification with the closed-form odd boundary (n−m)∤n is Thms 4–5 of Blanco et al. II, arXiv:2612.09987 (Dec 2026), by the same boundary method; this entry is an equivalent positional formulation with a premise-relative Lean replay.",
+  "scope_summary": "Which triples of prefix reversals generate the full symmetric group? — An equivalent positional form of the classification also given (in closed form) by Blanco et al. II, arXiv:2612.09987; Lean replay relative to Jones's theorem."
+ },
+ "Wave 53.1": {
+  "credit_and_scope_notes": "Exact finite inclusion–exclusion expression for every two-letter word in Chapuy OWR 2026 Problem 4 (not a closed form/recurrence); the same reduction and joint cycle polynomial are in He (Zenodo 24797658, 3 Dec 2026); singleton-letter closed forms incl. AB: Ferudun (Zenodo 23678591, Oct 2026); total variation unclaimed.",
+  "scope_summary": "Chapuy's w-tree counting question — exact inclusion–exclusion expression for arbitrary words (same reduction as He, Dec 2026); total-variation clause not answered."
+ },
+ "Wave 16.6": {
+  "credit_and_scope_notes": "Conjectures of Coulter–Do–Moskovsky; fixed-degree leading large-genus term from the Accadia–Lewański–Ruzza framework (arXiv:2604.12880), fixed-degree root motion in the Evidence Press release (Nov 2026); new: threshold r ≥ 100 d log(10d) uniform in d."
+ },
+ "Wave 44.1": {
+  "credit_and_scope_notes": "Credits the open-math-agents Lean-checked empty-support refutation of the literal question (Left to Solve review, s=5, u_c=1, n_L=1, n_R=2, Nov 2026); retained scope is the exact feasible sign and zeros (Lean) plus a poset-map generalization."
+ },
+ "Wave 55.8": {
+  "credit_and_scope_notes": "Cites Bacher–Bernini–Ferrari–Gunby–Pinzani–West (Discrete Math. 2014; arXiv:1303.3785 is the four-author preprint). Single-pattern case prior; an algorithm for arbitrary pattern sets (Motzkin, hence Dyck) is Bean–Bernini–Cervetti–Ferrari arXiv:2108.03037. New: explicit Σ x^r/(1−x)^f form and eventual polynomiality for every set."
+ },
+ "Wave 36.6": {
+  "credit_and_scope_notes": "Prior open-math-agents Lean proof handles mod 2 finite polynomial; retained scope is the all-modulus/rank theorem. The d=1 central-interval lemma is Blachère's H3(Z) word metric (2003, Thm 2.2), credited."
+ },
+ "Wave 45.6": {
+  "credit_and_scope_notes": "Exact inverse theorem for restricted increasing ordered products and small exceptions; ordered-abelian lower bound (Nathanson, arXiv:2411.02365, Thm 3) and integer inverse (Nathanson 1995) credited.",
+  "ranking_replace": [
+   "The abelian integer inverse and elementary lower bound are credited.",
+   "The integer inverse (Nathanson 1995) and the ordered-abelian lower bound (Nathanson 2024) are credited."
+  ]
+ },
+ "Wave 46.2": {
+  "credit_and_scope_notes": "Uniform all-coset/all-order rate threshold; counting identity from Rameshwar–Kashyap (arXiv:2301.05098, Thm III.1) and RM weight bound from Samorodnitsky–Sberlo (Prop 1.3) credited; improves the R−3/8 rate lower bound of arXiv:2211.05513 above rate 0.7067."
+ },
+ "Wave 34.2": {
+  "credit_and_scope_notes": "Written proof along the Yokonuma–Hecke route Mellit indicated (MO 475410): Geck–Pfeiffer minimal-length reduction plus an explicit cell count; not the requested bijection.",
+  "scope_summary": "Mellit MO475410 finite-field ULU=NU identity: Yokonuma–Hecke/Geck–Pfeiffer reduction and explicit count on minimal-length cells."
+ },
+ "Wave 48.5": {
+  "credit_and_scope_notes": "Successive odd prime-power stabilization (Graham–Lehmer 1976, Elkies/Zaimi 2018 and Wang–Zhang 2026 credited).",
+  "scope_summary": "MathOverflow 316836 follow-up: factorial-normalized permanent of Schur's matrix stabilizes modulo p^k at successive odd prime powers; Graham–Lehmer 1976 integrality and P_p ≡ p! mod p³, and Wang–Zhang minimal valuation, credited.",
+  "ranking_replace": [
+   "earlier integrality, nonvanishing and prime congruences credited",
+   "Graham–Lehmer (1976) integrality and prime congruence and Wang–Zhang nonvanishing credited"
+  ]
+ },
+ "Wave 33.7": {
+  "credit_and_scope_notes": "Answers Q14 (yes) and Q15 (no) of Cambie–Cames van Batenburg–Cranston for every k ≥ 3; core is the authors' Example 13; the 3-colour height argument and quadratic path cost are classical (Cereceda–van den Heuvel–Johnson 2011, Bonamy et al. 2014); new: guarded-path family with diam C_k = Θ(N), diam C_(k+1) = Θ(N²)."
+ },
+ "Wave 44.8": {
+  "credit_and_scope_notes": "McKay's MO 143882 (also IML 2014 Problem 8.1) gives the random average and the trivial 2^(n/2+2); a public Lean proof (PR 217301) gives 3·2^(n/2−2). New: worst-case O(2^(59n/120)) via a chord split and an Eppstein-style weighted branching bound; sharp growth open."
+ },
+ "Wave 43.8": {
+  "credit_and_scope_notes": "Graphicality test is the Nash-Williams (Hässelbarth) Durfee-square criterion; the dynamic program extends Barnes–Savage (EJC 1995) and Wang (Discrete Math. 2019); equal weights = OEIS A005155 (Stanley); D6 case answered on MO 518376 and in He, Zenodo 10.5281/zenodo.24767679 (created 3 Dec 2026), which also gives closed forms for biased b-faced dice at lengths n ≥ ⌊(b+2)^2/4⌋−2; asymptotics Arratia–Liggett 2005. New: exact weighted evaluation for ordered draws at every n, fixed number of laws, bipartite analogue.",
+  "scope_summary": "Exact self-posed follow-up to MO518376: polynomial-time weighted mass of realizable labelled degree tuples, for any fixed number of possibly different rational die laws, on ordinary or bipartite graphs. Ordinary D6 and unrestricted equal-weight cases already known (D6 also in He, Zenodo 10.5281/zenodo.24767679)."
+ },
+ "Wave 9.2": {
+  "credit_and_scope_notes": "Upper bound 7n/6 + O(1) (Prop. 2.8), leaf lemma, saturated-tree characterization and small-component step are Caro–Lauri–Zarb's; new is the matching lower bound (7n−15)/6. Problem restated as Problem 14 in the 2021 DS19 survey; exact h(n,5) open."
+ },
+ "Wave 41.2": {
+  "credit_and_scope_notes": "Latin Tableau Conjecture for two-width shapes. Credits Chow et al. 2003 (Thm 3, wide two-width; Lemma 5 already gives the two-valued-CDS case) and Chow–Tiefenbruck 2025 (first four parts; Prop. 5 closure, so all-profile ⇔ dominant; Thm 14 corner formula for F(k)). New: all two-width shapes via two-resource flow and detachment."
+ },
+ "Wave 40.3": {
+  "credit_and_scope_notes": "Special cases known: cycle powers (Prowse–Woodall 2003; Heuberger 2003), fixed jump sets for n ≥ 4bc (Barajas–Serra 2009, whose regular colorings are used), n/2-jump (Meszka–Nedela–Rosa 2008), non-unit upper bounds (Ahmed et al. 2026). New: exact value for all orders, with exceptions (10,4), (13,4), (13,6), (17,6); finite check for 8 ≤ n < 80."
+ },
+ "Wave 15.3": {
+  "credit_and_scope_notes": "Independent overlapping work: Theorem 1 of Z. He, Zenodo 10.5281/zenodo.24799219 (3 Dec 2026) — full [0,1] spectrum at one common growth rate, by a closely parallel construction; also S. Schubr, Zenodo 10.5281/zenodo.25076633 (10 Dec 2026, after this collection's public release), by a different construction. The k/(k+1) values are Zhang–Ma (Vatter v4 Updates). This entry is another proof of the same theorem.",
+  "scope_summary": "Every real number in [0,1] is an attainable limiting derangement proportion of an infinite permutation class, at one common growth rate (the follow-up to Vatter Q4.3) — the same theorem is in He (Zenodo, 3 Dec 2026); the convergence classification Q4.3 remains open."
+ },
+ "Wave 57.5": {
+  "scope_summary": "MO468413: full shifted palindromicity classification; refutes even-t real-rootedness (every even t≥4, d=2) and shifted log-concavity (every odd t≥3, large d). t=2 real-rootedness and even-t shifted log-concavity remain open; unshifted log-concavity is Wave 59.2."
+ },
+ "Wave 41.1": {
+  "credit_append": " Leading order is a standard Poisson limit (cf. Sheehan–Wright 1977; Diaconis–Evans–Graham 2014 for G=P_n)."
+ },
+ "Wave 42.5": {
+  "credit_append": " Construction is the Zimin word; exponential order and construction are from the MO post."
+ },
+ "Wave 46.5": {
+  "credit_and_scope_notes": "Credits MO 491045 (Ω(√n), 3n/4+7) and the asker's 2026 comment (2n/3+o(n) via Joos–Mubayi 2022); retained contribution is the first sublinear bound, O(n^{3/4}), by an anisotropic quadratic-extension colouring."
+ },
+ "Wave 37.3": {
+  "credit_and_scope_notes": "Credits the Left to Solve / open-math-agents Lean proof of C(3)=ζ(2)/2 (2026-11-29) and Cohen’s 2024 MO conjectured C_m; retained scope is the general-m limit (Cohen's formula), K_m, the parity correction, and the quantitative error bounds."
+ },
+ "Wave 13.7": {
+  "credit_and_scope_notes": "Credits Ulas’s t>2 maximum (and the classical t=1 Fibonacci case) and Klavžar–Milutinović–Petr’s hyperbinary interpretation; retained scope is the maximum for 0<t<2 and exact maximizers.",
+  "scope_summary": "An exact maximum and maximizing description cover the full positive range. Ulas proved the maximum for t>2 and the minimum for 0<t≤2; t=1 is classical; the minimum for t>2 is not treated."
+ },
+ "Wave 26.2": {
+  "credit_and_scope_notes": "Higher-fold same-step sign-balancing monotonicity (Chu 2020 k=2 same-step and Kumar–Mohan–Pandey 2026 different-step k=2 credited). The bundled sanity check was added by the review; the earlier finite checks mentioned in prose are not bundled."
+ },
+ "Wave 60.4": {
+  "credit_and_scope_notes": "OEIS A182418 records problem and data; A182310/A182417/A182419 state the same divergence for d=2,4,8 (reversibility noted for d=2,8); retained scope is the even-d proof, parity dichotomy and exact orbit classification."
+ },
+ "Wave 60.8": {
+  "credit_and_scope_notes": "Credits Bowles (web note and PDF, 19 Oct 2026) for m log m − 2m log log m + O(m), the upper bound and Lemma 3 (Farhi-type lcm bound); Left to Solve Lean values M(1..6) noted; retained contribution is removing the log-log loss and proving the typical-word lower bound."
+ },
+ "Wave 48.7": {
+  "credit_and_scope_notes": "Weights 1..n interval known (OEIS A126972, Alekseyev 2012); MO 316143 unanswered; retained scope is the full classification and the counterexample families.",
+  "scope_summary": "MathOverflow 316143 refuted even with normalized weights; exact consecutive-weight spectrum classification identifies the unique midpoint-hole family; on progressions the counterexamples are (m−1,m,…,m,m+1) for every m≥2 with #A=n≥4, and (1,…,1,2) with #A=n+1."
+ },
+ "P3d": {
+  "ranking_replace": [
+   "Separate exact sufficient conditions for distinct weights, coprime sign totals and the stated divisor-one regime; no general mixed-sign classification.",
+   "For admissible mixed-sign lists with divisor $`C_0=1`$ (which includes distinct coefficients and coprime sign totals), every sufficiently large constant is attainable; ordered-count extension of Hegarty's class-count theorems. No general mixed-sign classification."
+  ]
+ },
+ "Wave 10.2": {
+  "scope_summary": "Give a combinatorial explanation of the strong-digraph/strong-tournament cycle identity (AGGL eq. (16)). — An explicit Garsia–Milne involution-principle bijection, composing the classical tournament-condensation and source-component (Robinson; de Panafieu–Dovgal) cancellations; unweighted case only, descent refinement (18) not treated. Also Gessel ECA interview Q2."
+ },
+ "Wave 15.6": {
+  "scope_summary": "What is the complexity of representative-map spanning trees under the point-contact rule? — Minimum representative spanning tree is NP-hard with no FPTAS under the point-contact rule: a common-apex fan makes all marked regions pairwise adjacent, embedding Fraser's vertical-pair Euclidean 2-GMST hardness (thesis 2012, Thm 10.1); side-adjacency, bounded-contact and unit-square cases remain open.",
+  "credit_and_scope_notes": "Hardness and the no-FPTAS gap are imported from Fraser's vertical-pair 2-GMST (PhD thesis, Waterloo 2012, Thm 10.1); new is the point-contact fan embedding into maps."
+ },
+ "Wave 55.5": {
+  "credit_and_scope_notes": "Totally balanced = beta-acyclic (Fagin); nest-point theorem (Brouwer–Kolen 1980, Duris 2012, Brault-Baron 2014) and edge bound n(n+1)/2 (Anstee 1983) are prior; retained contribution is the requested amortized enumeration algorithm and code (MO 494933)."
+ },
+ "Wave 22.7": {
+  "credit_and_scope_notes": "[Parallel with FlareZ123/sniper, Dec 8 2026] Private draft dated Dec 7; dated private draft is not proof of first public disclosure. The same theorem is stated in He, Zenodo 10.5281/zenodo.25067709 (created 10 Dec 2026, after this collection's public release), Thm 2, with the same proof. Original 2023 Propositions 5.3/5.19 do not cover full convex inheritance. The gate step is already in the source's proof of Prop. 5.19 (modularity used only for existence); this entry adds the reverse median inclusion. Source published as Ars Math. Contemp. 25 (2025) #P3.06; Problem 3 not addressed in arXiv:2612.06800.",
+  "scope_summary": "Hellmuth–Thekkumpadan Puthiyaveedu Problem 3: all nonempty convex subgraphs are 1-median; the closest-point gate preserves every rooted median in the subgraph. Same theorem in He, Zenodo 10.5281/zenodo.25067709 (10 Dec 2026, after this collection's public release)."
+ },
+ "Wave 52.6": {
+  "credit_and_scope_notes": "Answers Kagey's 2021 MSE question 4082065 (unanswered; the thread links prior n=3,4,6 cases). Field restriction standard (cf. Huck arXiv:0801.3218 Lemma 2.6); uses Mann (1965). New: pair-sum rigidity excluding off-center 2d-gons for odd n."
+ },
+ "Wave 43.6": {
+  "credit_and_scope_notes": "[Demoted before release: credited application] Exact determinant–tree identity: MO 514626 answers 514794 (fivestarfoxxy) and 514904 (Amir); tree entropy: Lyons CPC 2005 Thm 3.3, McKay 1983. New: lim M_n^{1/n}=27/4, local-tree characterization, step-k barrier 2e^{4G/π}. Source MO 515045 no longer accessible."
+ },
+ "Wave 58.3": {
+  "scope_summary": "Answers MO 302928 (Wolff–Ravsky, Lviv Scottish Book): line-cover numbers 9 (dodecahedron, rational nine-line drawing) and 15 (icosahedron, computer-assisted exclusion of 14 lines; also 15 in 3-space). Bounds 9..10, 13..15 and the 15-line drawing: Kryven–Ravsky–Wolff, JGAA 2019."
+ },
+ "Wave 45.7": {
+  "credit_and_scope_notes": "Convex realizations only. The MO 512112 answer (n spanning diagonals force; fewer than n never, same tilt construction) is also Theorems 2–3 of Z. He, Zenodo 10.5281/zenodo.25026090 (created 10 Dec 2026), which also treats the projective incidence model. Specific to this entry: forcing iff the sign labels span R^n, for prescriptions of any size.",
+  "scope_summary": "MathOverflow 512112: concurrent long diagonals of a convex combinatorial n-cube force all iff their sign labels span R^n; the two displayed MO questions are also answered in He (Zenodo, Dec 2026)."
+ },
+ "Wave 51.8": {
+  "credit_and_scope_notes": "Refines the accepted MO 503275 answer (Bîsceanu 2026: Vol ≥ 1+h*_2+h*_{d−1}) by ⌈(d−3)/2⌉−1 (d≥6), sharp; minimum volume ⌈(d+1)/2⌉ with unique minimizer. Box-point group method standard (Stapledon 2016; Doolittle–Katthän–Nill–Santos 2025)."
+ },
+ "Wave 41.6": {
+  "credit_and_scope_notes": "Independent overlapping work: the same row-summed matrix-tree coefficient formula (exp(O(n log n)) cost) is Theorem 1 of Z. He, Zenodo 10.5281/zenodo.25030142 (created 10 Dec 2026), which also proves A(n) ~ 2n(n!)^n (Theorem 3). Trail model and max-length determinant: Ventullo and McKay, MO comments (2014). Left to Solve PR #42187: nested-edge-subset inclusion–exclusion, marked mis-stated. Specific to this entry: the outdegree-vector form and the fixed-deficit limit W_r(n)/(n!)^n → r+1.",
+  "scope_summary": "Exact n^O(n) determinant-coefficient formula for the words of MO181224/A246536 and a lower bound A(n) = Ω(n(n!)^n) — the same formula and the full asymptotic A(n) ~ 2n(n!)^n are in He's Zenodo preprint of 10 Dec 2026.",
+  "ranking_append": "The same formula, and the full asymptotic A(n) ~ 2n(n!)^n, are in He's Zenodo preprint of 10 Dec 2026."
+ },
+ "Wave 48.1": {
+  "credit_and_scope_notes": "Exact algorithm, resource-LP limit and values 1/5, 23/80: Left to Solve PR #212387 (2026-12-06), not counted. Fluid-LP comparison with O(√n) loss and the doubling trick are standard in online resource allocation (Talluri–van Ryzin 1998; Balseiro–Lu–Mirrokni 2023). Retained: deterministic one-pass packing with loss O(1+Δ_n) on every word and O(√n) expected regret, also for unknown law."
+ },
+ "Wave 33.1": {
+  "credit_and_scope_notes": "Independent overlapping work: both directions of the printed Conjecture 32 are refuted by T. Newton, Zenodo 10.5281/zenodo.24876832 (5 Dec 2026), Thm 1.1 (n=3 for every σ when 3 divides i; n=6, σ=123, i=4); the n=3 counterexample is also in Z. He, Zenodo 10.5281/zenodo.25033302 (10 Dec 2026). Specific to this entry: a witness with i coprime to 6 (n=7, i=7).",
+  "scope_summary": "Archer–Laudone Conjecture 32 is false as printed (per-n statement), in both directions — also refuted by Newton (Zenodo, 5 Dec 2026); adds a witness with exponent coprime to 6; the all-n variant is not decided."
+ },
+ "Wave 29.5": {
+  "credit_and_scope_notes": "Forward direction for K = S_k: Caballero–Villamizar, arXiv:2605.27214 (order, Thm 2.1; fixed points, Thm 3.3; single-cycle s-cycles, Thm 4.1); formula (1) is the standard Burnside/cycle-index count; non-isomorphic G-sets with equal permutation characters exist for every non-cyclic G (Webster, arXiv:math/0610205). Retained: the triangular inverse for every coordinate subgroup K and the explicit C2×C2 pair with isomorphic even symmetric powers."
+ },
+ "Wave 35.4": {
+  "credit_and_scope_notes": "Cost = FindStat St001078 (Rubey 2018, from the question). Polynomial solvability and width-n optimal displacements: Jerrum, TCS 36 (1985) (quadratic algorithm per Nozaki–Wasa–Yamanaka); affine length formula: Shi; diameters: van Zuylen et al. 2014 (fixed target), Adin–Alon–Roichman 2025 (free rotation). Retained: proof of the asker's shortest-arc rule and an O(n log n) exact distance for both versions.",
+  "scope_summary": "Riazanov MO290208: proof of the asker's shortest-arc method and an O(n log n) exact distance (free rotation and fixed target) via a displacement-histogram sweep. Polynomial solvability (Jerrum 1985) and diameters were already known."
+ },
+ "Wave 12.8": {
+  "credit_and_scope_notes": "[Hold resolved: Cleared] Leading term conjectured by Kotesovec (OEIS A269021, 2016), proved here; hook factor = Clifford–Clifford arXiv:2606.02263 Lemma 6.5 (they give only a constant lower bound, Lemma 6.8); Kauers–Wang arXiv:2609.02220 prove recurrences (no asymptotics). Retained scope: uniform two-term linear LIS tail (2m/L^2 - m^2/L^3 + O_eps(N^-2)), and +3/(4n) in A269021."
+ },
+ "Wave 20.4": {
+  "scope_summary": "Barnabei–Castronuovo–Silimbani Q8.17 (the ordinary and bivariate series are not D-finite) is answered in He, Zenodo 10.5281/zenodo.24700524 (1 Dec 2026), by the same method. Retained here: F(x,y0) is not D-finite for every fixed real y0 > 0.",
+  "credit_and_scope_notes": "Both clauses of Q8.17, via infinitely many simple poles of F(s/(1+s^2)), are Theorem 1 of He, Zenodo 10.5281/zenodo.24700524 (created 1 Dec 2026), by the same resolvent and eigenvalue-crossing method. Retained scope: non-D-finiteness of F(x,y0) for every fixed real y0 > 0 (Section 4). Rescoped and moved down the ranking on 12 Dec 2026."
+ },
+ "Wave 59.2": {
+  "credit_and_scope_notes": "Credits MO 468413 thread for cover counts; prior Lean proof in open-math-agents refutes shifted claims, not the main unshifted log-concavity proved here. The same theorem, with the same marked-edge recurrence and moving-weight comparison, is stated in He, Zenodo 10.5281/zenodo.25040500 (created 10 Dec 2026, after this collection's public release).",
+  "scope_summary": "MO468413 main unshifted two-level log-concavity conjecture proved by variable-diagonal convolution (same theorem and method in He, Zenodo 10.5281/zenodo.25040500, 10 Dec 2026, after this collection's public release); a different published clause than Wave57.05."
+ },
+ "Wave 37.4": {
+  "credit_and_scope_notes": "Answers MO 489275 completely; the finite-(1+δ)-moment refutation (open-math-agents PR 166248, 4 Dec 2026) is a special case. Background: mean residual life characterization (Hall–Wellner 1981)."
+ },
+ "Wave 44.4": {
+  "credit_and_scope_notes": "Mean formula: Kjos-Hanssen (MO 160202 answer, 2014); overlap step: Fine–Wilf (1965); n≤4 matrices Lean-checked by open-math-agents PR 207665 (7 Dec 2026). New here: general covariance formula, uniform 26 bound, large-k ratio."
+ },
+ "Wave 28.6": {
+  "credit_and_scope_notes": "Stengle 1996 (rate for 1−x² on (1−x²)³) and Henrion arXiv:2512.19141 (exact values) credited; for d = 1 the upper bound is a special case of Henrion–Safey El Din arXiv:2609.20544, Thm 1 (universal O(1/r²) in one variable, same Chebyshev device). New: matching lower bound for all odd a<m, b<n and the R^(−2d) law for d ≥ 3.",
+  "scope_summary": "Generalized Stengle interval SOS: sharp convergence Θ(R^(-2 min(a,b))) for unequal odd constraint and objective endpoint multiplicities; original exact Stengle result prior; the d = 1 upper bound is already in Henrion–Safey El Din (2026)"
+ },
+ "Wave 43.5": {
+  "scope_summary": "MathOverflow 280443 Q1: uniform asymptotic for ordered k-tuples of edge-disjoint Cayley trees for k ≤ n/100, with cubic correction −k(k−1)(2k−1)/(3n), and the full 1/n term for fixed k. Exact enumeration, linear densities and the other five questions remain open.",
+  "credit_and_scope_notes": "Pairs: Moon 1964 (Poisson(2) overlap; A291952)."
+ },
+ "Wave 47.8": {
+  "credit_append": "Minimal shapes and the four-corner Ferrers count behind the intensity: Harary–Harborth 1976, Kurz, Ars Combin. 88 (2008) (arXiv:math/0506428); ν = number of fixed minimum-perimeter polyominoes of size v."
+ },
+ "Wave 33.3": {
+  "credit_and_scope_notes": "[Hold resolved: Cleared] Answers Crepeau et al. (Involve 2023) Q6.2 with an exact capped-profile tree DP, e^{O(√r)}·poly(n) for all t ≥ r (singleton n=1 handled directly, optimum 1), and a star showing the path-decomposition bound is off by an unbounded factor for t > r. Credits: r=1 is Slater's R-domination of trees (1976); fixed t,r is a Courcelle-type consequence; general-graph algorithms by Cordasco–Gargano–Rescigno (ICTCS 2024, DAM 2026) do not treat trees."
+ },
+ "Wave 6.3": {
+  "credit_and_scope_notes": "Question: Bostan–Elvey Price–Guttmann–Maillard, EJC 27(4) P4.20 (2020), Remark 1 (open question, from Elvey Price's thesis). Standard Laguerre/Hankel tools; the uniform window, a log m factor beyond the trivial m/2, is the addition."
+ },
+ "Wave 46.6": {
+  "credit_and_scope_notes": "Fixed-shape theorem (answer to MO 496514), avoider equation and its dependence on the shape size only: Wang–Huang, arXiv:2507.16730 (2025), Eq. (5) and Thm 10; Lean proof Left to Solve PR 223844. Coverage threshold for conditioned GW trees: Cai–Devroye, ALEA 14 (2017). New: uniform radius perturbation and the two-point threshold for this model.",
+  "scope_replace": [
+   "Prior fixed-shape theorem and thresholds in other tree laws credited.",
+   "Fixed-shape theorem and size-only avoider counts are Wang–Huang (2025); GW analogue Cai–Devroye (2017)."
+  ]
  }
 }

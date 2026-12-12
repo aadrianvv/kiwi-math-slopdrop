@@ -1,5 +1,7 @@
 # A signed carry and its correction with one positive coefficient
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/p3f.md) (as part of entry P3f; statement, credit and replay are in the [composite-filler note](mixed-sign-composite-graded-fillers.md#statement-added-in-the-verification-campaign)).
+
 Here an indexed mixed-sign list has gcd one. For multiplicities $`m_k`$, a carry replacing $`p`$ copies of $`k`$ by their sum $`pk`$ preserves the finite-set ordered counts modulo $`p`$, by Frobenius on the Laurent polynomial factors $`\sum_{a\in A} z^{ka}`$. Iterate in increasing powers of $`p`$ along each signed chain. If the surviving list has gcd $`g`$, this makes the count zero modulo $`p`$ at targets not divisible by $`g`$; at a target $`gd`$, it reduces to the ordered count at $`d`$ for the normalized surviving list. The [primitive pure-profile gcd argument](01-ordered-total-zero.md#sharp-divisibility-for-large-constants) works for any primitive mixed-sign list: for the standalone count from the empty set, choose a generic integral mixed-sign plane $`s\cdot u=n`$; among proportional full outputs only the vector $`s`$ hits $`n>0`$. The arithmetic carry and allocation calculation does not use zero total. The [safe filling argument](05-signed-families.md#a-safe-block-construction) applies to these primitive profiles when total is nonzero.
 
 ## Scheduling an unsafe carried profile

@@ -1,8 +1,9 @@
 > **ID:** `Wave 16.6` · **Category:** Partial Theorem
-> **Field:** Permutations, words and enumeration · **Source Year:** 2026
-> **Target / Source:** [Coulter–Do–Moskovsky (2025), Conjs. 3](https://arxiv.org/abs/2604.12880)
+> **Field:** Permutations, words and enumeration · **Source Year:** 2025
+> **Target / Source:** [Coulter–Do–Moskovsky, Conjs. 3.13–3.14](https://arxiv.org/abs/2308.04015) (arXiv 2023; Canad. J. Math. 2025)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/replay_hurwitz_uniform_bounds.py`](checks/replay_hurwitz_uniform_bounds.py), [`checks/scan_monotone_hurwitz.py`](checks/scan_monotone_hurwitz.py)) · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-16-6.md)
 
 ---
 
@@ -18,6 +19,20 @@ and for the polynomial obtained by increasing any part by one (same
 genus), then the two polynomials strictly interlace after dropping $`t`$.
 Thus the known fixed-degree asymptotic root picture is uniform in a
 joint regime $`g\gg d\log d`$. This does not resolve small genus.
+
+**Statement (conventions).** Here $`\log`$ is the natural logarithm, $`n=\ell(\mu)`$, and the
+polynomial is the connected deformed monotone Hurwitz number $`\vec H^t_{g,n}(\mu)`$ of
+Coulter–Do–Moskovsky (arXiv:2308.04015, Definition 3.1: transitive monotone factorizations
+of a fixed $`\sigma`$ of type $`\mu`$ into $`r=|\mu|+2g-2+n`$ transpositions, weighted by
+$`t^{\text{hive number}}`$, divided by $`\mu_1\cdots\mu_n`$); the division does not affect roots.
+**Theorem.** Let $`d\ge2`$, $`\mu\vdash d`$, $`g\ge0`$ with $`r\ge100d\log(10d)`$. Then
+$`\vec H^t_{g,n}(\mu)`$ has degree $`d-1`$, a simple root at $`0`$ and $`d-2`$ simple negative
+roots, one within each $`t`$-image of $`u\in(j/(d-1)-\varepsilon,\,j/(d-1)+\varepsilon)`$,
+$`u=1/(1-t)`$, $`\varepsilon=1/(4d(d-1))`$, $`1\le j\le d-2`$. If moreover the profile
+$`\mu+e_i`$ (one part increased by one, same $`g`$) satisfies $`r+1\ge100(d+1)\log(10(d+1))`$,
+then $`\vec H^t_{g,n}(\mu)`$ interlaces $`\vec H^t_{g,n}(\mu+e_i)`$ in the sense of
+Conjecture 3.14 (strictly, apart from the common root $`0`$). This is Conjectures 3.13 and 3.14
+in the range $`r\ge100d\log(10d)`$ (for 3.14: both thresholds), uniformly in $`d`$.
 
 ## Disconnected and connected generating series
 Work with counts for one fixed permutation instead of the positive
@@ -156,6 +171,32 @@ sample intervals preserve this order. The map $`t=1-1/u`$ is
 increasing, proving strict interlacing except the common zero $`t=0`$.
 Degree 2 is immediate from the unique transposition.
 
+## Prior work and what is new
+
+- **Source.** X. Coulter, N. Do, E. Moskovsky, *Integration on complex Grassmannians,
+  deformed monotone Hurwitz numbers, and interlacing phenomena*,
+  [arXiv:2308.04015](https://arxiv.org/abs/2308.04015), Canad. J. Math. (2025):
+  Definition 3.1, Proposition 3.9 (degree $`|\mu|-1`$, no constant term), Conjectures 3.13
+  (real-rootedness), 3.14 (interlacing) and 3.15 (limits of the roots as $`g\to\infty`$,
+  which are the points $`u=j/D`$ used above). They prove the cases $`(g,n)=(0,1),(1,1)`$.
+  Coulter–Do, [arXiv:2506.04002](https://arxiv.org/abs/2506.04002) (2025), extend the
+  conjectures to a two-parameter family and still state them as open.
+- **Leading large-genus term.** The deformed monotone numbers are the hypergeometric
+  Hurwitz numbers with weight $`G(z)=(1+(t-1)z)/(1-z)`$, one strictly and one weakly
+  monotone block in the framework (1.21) of Accadia–Lewański–Ruzza,
+  [arXiv:2604.12880](https://arxiv.org/abs/2604.12880) (2026), which gives large-genus
+  asymptotics for fixed degree; that paper does not mention deformed monotone numbers or
+  their roots. The Evidence Press release *How the zeros of deformed monotone Hurwitz
+  polynomials approach their limits* (anonymous, AI-assisted, unrefereed, 26 Nov 2026)
+  states that the limits and real zeros at very high genus for fixed $`d`$ follow from the
+  ALR leading term, proves a direction-of-approach statement for $`r\ge200d^2\log(20d)`$
+  (fixed-degree analysis) and lists the joint regime as open.
+- **What this writeup adds.** An explicit threshold $`r\ge100d\log(10d)`$, uniform in the
+  degree, for real-rootedness and interlacing, obtained by a contour shift to
+  $`|z|=1/(\lfloor D/2\rfloor+\tfrac12)`$ with a combinatorial bound on the near-leading poles.
+  The content-product formula and the leading residue are standard; the conjectures for
+  small genus remain open.
+
 ## Novelty and replay
 The leading term and qualitative eventual real-rootedness are prior
 ([Accadia–Lewański–Ruzza](https://arxiv.org/abs/2604.12880)).
@@ -168,3 +209,17 @@ $`O(d\log d)`$ length bound for both published assertions.
 Checks include a separate exact construction of the connected
 polynomials by contents and a low-degree finite screen. The full
 conjectures are not counted as solved.
+
+## Reproducibility
+
+No computation is needed by the proof (SANITY-ONLY). From the repository root, with
+`numpy` and `sympy`:
+- `python3 partials/wave-16-6-monotone-hurwitz-uniform-genus/checks/replay_hurwitz_uniform_bounds.py`
+  (about 7 s). Expected: `702 exact leading-term samples, 20884 near-pole ratios and 7021 disjoint alternating bracket tests`
+  and `258 direct transitive factorization coefficient tests`. It checks, in exact rational
+  arithmetic, the leading-term lower bound and the ratio bound $`|\mathcal A_C/\mathcal A_D|\le(10d)^{8\Delta}`$
+  at three sample brackets for each $`3\le d\le120`$, the bracket alternation, and the
+  content-product/cumulant formula against brute-force enumeration for $`d\le4`$, $`r\le6`$.
+- `python3 partials/wave-16-6-monotone-hurwitz-uniform-genus/checks/scan_monotone_hurwitz.py`
+  (about 2 s). Expected last line `12 4911`: real-rootedness (and a positive-mix proxy for
+  interlacing) of the exact polynomials for $`d\le12`$, $`g\le22`$, $`r\le48`$.

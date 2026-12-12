@@ -2,14 +2,19 @@
 > **Field:** Permutations, words and enumeration · **Source Year:** 2026
 > **Target / Source:** [Barnabei–Castronuovo–Silimbani, arXiv:2609.39952, Q8.17](https://arxiv.org/abs/2609.39952)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Scope & Prior-Work Credit:** Non-D-finiteness proof for the stated §8.17 series beyond continued-fraction/finite searches.
+> **Scope & Prior-Work Credit:** Both clauses of Q8.17, via infinitely many simple poles of F(s/(1+s^2)), are Theorem 1 of He, Zenodo 10.5281/zenodo.24700524 (created 1 Dec 2026), by the same resolvent and eigenvalue-crossing method. Retained scope: non-D-finiteness of F(x,y0) for every fixed real y0 > 0 (Section 4). Rescoped and moved down the ranking on 12 Dec 2026.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED (rescoped to Section 4: the answer to Q8.17 is in a preprint of 1 December 2026) — [report](../../../review/reports/wave-20-4.md)
 
 ---
 
-# The length generating function of (4321,4231)-avoiding involutions is not D-finite
+# (4321,4231)-avoiding involutions: F(x, y₀) is not D-finite for any fixed y₀ > 0
+
+> **Scope (12 December 2026).** The theorem below for $`F(x)`$ and $`F(x,y)`$ answers Question 8.17 and is also Theorem 1 of Z. He, Zenodo [10.5281/zenodo.24700524](https://doi.org/10.5281/zenodo.24700524) (record created 1 December 2026), by the same method. It is kept because Section 4 builds on it. What this entry contributes is Section 4: $`F(x,y_0)`$ is not D-finite for every fixed real $`y_0>0`$.
 
 **Theorem (full proof draft).** The series $`F(x)=\sum_{n\ge0}|\mathrm{In}_n(4321,4231)|x^n`$ is not D-finite. Neither is the bivariate series $`F(x,y)`$ counting descents. This answers both clauses of Barnabei–Castronuovo–Silimbani (2026), [Question 8.17](https://arxiv.org/abs/2609.39952). The distinct combinatorial-proof request for the continued fraction is not claimed.
+
+**Setup and notation.** $`\mathrm{In}_n(4321,4231)`$ is the set of involutions $`\pi=\pi^{-1}`$ of $`\{1,\dots,n\}`$ containing no occurrence of the classical patterns 4321 and 4231; $`F(x,y)=\sum_{n\ge0}\sum_{\pi\in\mathrm{In}_n(4321,4231)}x^n y^{\mathrm{des}(\pi)}\in\mathbb Q[y][[x]]`$, where $`\mathrm{des}`$ is the number of descents, and $`F(x)=F(x,1)`$ (OEIS [A399659](https://oeis.org/A399659): $`1,1,2,4,8,18,38,87,192,440,\dots`$). D-finite means: satisfies a nonzero linear differential equation in $`x`$ with polynomial coefficients (for $`F(x,y)`$: coefficients in $`\mathbb Q[x,y]`$). The source (arXiv:2609.39952v1, §8.2.7, p. 41) asks, verbatim: *"Question 8.17. Is the generating function $`F_T(x,1)`$ of the involutions in $`\mathrm{In}(4321,4231)`$ non-D-finite? More generally, is the generating function $`F_T(x,y)`$ D-finite?"* The theorem answers: yes, $`F(x,1)`$ is non-D-finite; no, $`F(x,y)`$ is not D-finite. The continued fractions used below are the source's Theorem 8.18 (bivariate) and Corollary 8.19 ($`y=1`$), both p. 42–44.
 
 In fact the analytic continuation of the pullback $`F(s/(1+s^2))`$ has infinitely many distinct simple poles on $`0<s<1`$, accumulating at 1. The proof uses the source's exact continued fraction, not a recurrence guess.
 
@@ -50,6 +55,15 @@ A D-finite germ can have singularities only among the finitely many zeros of a l
 - [Barnabei–Castronuovo–Silimbani, arXiv:2609.39952](https://arxiv.org/abs/2609.39952), Question 8.17 and Corollary 8.19: exact series and continued fraction are prior; the authors report a recurrence search and explicitly leave D-finiteness open.
 - Resolvent/continued-fraction and analytic Fredholm machinery is classical. The identification with this compact weighted path Laplacian and the infinite simple-pole argument are the candidate new ingredients.
 - Exact and equivalent-target searches (patterns, arXiv ID, OEIS A399659, Jacobi, continued fraction, poles, GitHub, agent collections) found no earlier proof. This remains a proof draft, not peer-reviewed or priority-certified.
+- The criterion "a D-finite function has only finitely many singularities" is classical (Flajolet–Gerhold–Salvy, *On the non-holonomic character of logarithms, powers, and the n-th prime function*, Electron. J. Combin. 11(2) (2005) A2, arXiv:math/0501379, Theorem 1). The analytic Fredholm theorem (e.g. Reed–Simon I, Theorem VI.14) and analytic perturbation of an isolated simple eigenvalue (Kato, *Perturbation Theory for Linear Operators*, Ch. VII §1) are used as black boxes. Proving non-D-finiteness of a permutation-class series by exhibiting infinitely many poles of an analytic continuation was done recently, by a different route ($`q`$-difference equations), for $`\mathrm{Av}(4123,4231,4312)`$ by Zinn-Justin, arXiv:2608.09078 (2026).
+- Numerical prior evidence: the OEIS A399659 entry records a differential-approximant analysis (A. Guttmann, Oct 2026) suggesting a non-D-finite series with a simple dominant pole at $`x=1/\mu_1`$, $`\mu_1\approx2.3482`$; in the variable $`s`$ this is $`s\approx0.5605`$, the first crossing point of Section 2.
+- **What is new here:** the strengthening of Section 4. The proof of both clauses of Question 8.17 is also in the Zenodo record below; it goes via the identification of the source's continued fractions with resolvent entries of a compact perturbation of a multiple of the identity and a monotone eigenvalue-crossing argument. No earlier proof was found (verification campaign search, 2026-12; see the report).
+
+- **Zenodo record** (added in the verification campaign, 11 December 2026). The same theorem is stated in Z. He, *Infinitely many simple poles in a pattern-avoiding involution series*, Zenodo [10.5281/zenodo.24700524](https://doi.org/10.5281/zenodo.24700524) (record created 1 December 2026), Theorem 1: $`F(s/(1+s^2),1)`$ extends meromorphically to $`|s|<1`$ with infinitely many simple poles in $`(0,1)`$, and neither $`F(x,1)`$ nor $`F(x,y)`$ is D-finite. The method is the same: the Corollary 8.19 continued fraction as an entry of the inverse of a tridiagonal operator, negative directions accumulating as $`s\to1`$, and a simple pole at each crossing; the bivariate clause follows there by specialization at $`y=1`$. Not in the record: Section 4 here (non-D-finiteness of $`F(x,y_0)`$ for every fixed real $`y_0>0`$). A second record by the same author, [10.5281/zenodo.24859346](https://doi.org/10.5281/zenodo.24859346) (created 5 December 2026), gives a combinatorial proof of the bivariate continued fraction, the separate request that this entry does not claim.
+
+## Reproducibility
+
+The proof uses no computation (`computation_role: NONE`). The verification campaign checked, in scratch code not bundled here, that the Corollary 8.19 continued fraction reproduces brute-force counts of $`\mathrm{In}_n(4321,4231)`$ for $`n\le9`$, the algebraic identity displayed in Section 4, and that the eigenvalue count of a $`400\times400`$ truncation of $`K(s)`$ above 1 increases through $`s\approx0.560, 0.684, 0.742,\dots`$.
 
 ## 4. Strengthening: every positive descent weight is non-D-finite
 

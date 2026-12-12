@@ -3,12 +3,13 @@
 > **Target / Source:** [MathOverflow 479713](https://mathoverflow.net/q/479713)
 > **Verification Status:** 🟢 Lean plus exact replays cover the six- and seven-vertex unrestricted budgets; Lean alone checks the all-order complete-initial-sweep bound and the numeric-diameter companion on its stated depth-two family. [Lean scope and replay](../../../formalization/SCOPES.md).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
+> **Verification campaign (2026-12):** VERIFIED (computer-assisted: the exact six- and seven-vertex values rest on the exhaustive replays) — [report](../../../review/reports/wave-59-7.md)
 
 ---
 
 # The proposed $`2n-4`$ distance-query optimum fails at six vertices
 
-**Source:** Raphael Coxteau ("Curious"), [MathOverflow 479713](https://mathoverflow.net/q/479713), 27 September 2024. The question asks for the deterministic worst-case number $`f_A(n)`$ of pair-distance queries needed to return two vertices at maximum distance in a hidden $`n`$-vertex labelled tree, and proposes that $`2n-4`$ is optimal. Gerbner, Imolay, Nagy, Patkós and Zólomy give $`2n-9\le f_A(n)\le 2n-4`$ in [Finding the diameter of a tree with distance queries](https://arxiv.org/abs/2509.23326), journal DOI [10.1016/j.dam.2026.06.018](https://doi.org/10.1016/j.dam.2026.06.018).
+**Source:** Raphael Coxteau ("Curious"), [MathOverflow 479713](https://mathoverflow.net/q/479713), 27 September 2024. The question asks for the deterministic worst-case number $`f_A(n)`$ of pair-distance queries needed to return two vertices at maximum distance in a hidden $`n`$-vertex labelled tree, and proposes that $`2n-4`$ is optimal. Gerbner, Imolay, Nagy, Patkós and Zólomy prove $`f_A(n)\ge 2n-9`$ (Theorem 1.1 of [Finding the diameter of a tree with distance queries](https://arxiv.org/abs/2509.23326), Discrete Appl. Math. 393 (2026) 162–173, DOI [10.1016/j.dam.2026.06.018](https://doi.org/10.1016/j.dam.2026.06.018)); the upper bound $`f_A(n)\le 2n-4`$ is the two-sweep algorithm of the question, reproved there.
 
 **Result.** $`f_A(6)=7`$, not $`8`$. This refutes the proposal that $`2n-4`$ is optimal for every $`n`$ and determines the exact six-vertex value. The seven-vertex value is likewise $`2n-5`$: $`f_A(7)=9`$ (last section; C++ replay). It does not answer the all-order exact-value question or imply the inequality is strict eventually.
 
@@ -46,7 +47,13 @@ python3 checks/tree-diameter-prufer.py 6
 python3 checks/tree-diameter-edge-replay.py
 ```
 
-The first regenerates the JSON upper strategy. The second verifies it directly and independently decides the complete restricted games after the first query. All computations are integer-exact.
+The first (the vertex count is a required argument) decides the full game on all 1,296 trees with no symmetry reduction, printing `6 5 False`, `6 6 False`, `6 7 True`, and rewrites the bundled JSON upper strategy (byte-identical). The second verifies that strategy directly on every hidden tree and independently decides the complete restricted games after the first query. All computations are integer-exact. The same script gives `python3 checks/tree-diameter-prufer.py 4` → $`f_A(4)=4`$ and `… 5` → $`f_A(5)=6`$, so $`2n-4`$ is exact for $`n\le 5`$ (agreeing with $`f(3)=2`$, $`f(4)=4`$ stated in the question) and $`n=6`$ is the smallest order at which it fails. Commands, expected output and runtimes for all checks, including the seven-vertex C++ replay, are in [`checks/REPLAY.md`](checks/REPLAY.md).
+
+**Role of the computation.** The values $`f_A(6)=7`$ and $`f_A(7)=9`$, both the upper and the lower bound, are established only by these exhaustive minimax computations (theorem-critical). Lean (`KiwiLean/Wave59_7.lean`, `six_and_seven`) proves that the recurrence characterizes every deterministic adaptive strategy and derives the exact costs from the two finite evaluations, which it takes as premises discharged by the replays. The seven-vertex C++ replays fix the first query to $`\{0,1\}`$; that every first pair is equivalent under relabelling is the (elementary) symmetry argument above, which is not part of the Lean premise. The complete-initial-sweep bound and the numeric companion are proved in Lean without computation.
+
+## Prior work and what is new
+
+The problem, the two-sweep upper bound $`2n-4`$ and the trivial lower bound $`n-1`$ are from the MathOverflow question; the only published progress is $`f_A(n)\ge 2n-9`$ of Gerbner–Imolay–Nagy–Patkós–Zólomy (above), who do not determine any small value. A comment under the question (P. Alexandersson, 30 September 2024) suggests an exhaustive min–max search for small $`n`$, but no values were posted there. The restricted-model argument for complete initial sweeps uses the same reduction as the proof of Theorem 1.1 of Gerbner et al.: once the tree is known to lie in a two-centre family, distance queries only reveal "same side / opposite side" bits. A search of arXiv, MathOverflow, zbMATH, Zenodo and OEIS (December 2026) found no earlier computation of $`f_A(6)`$ or $`f_A(7)`$ and no other statement that $`2n-4`$ fails. New here: the exact values $`f_A(6)=7`$, $`f_A(7)=9`$ (hence $`2n-4`$ is not optimal) and the exact $`2n-4`$ cost of sweep-first strategies.
 
 ## Seven vertices: the gap persists
 

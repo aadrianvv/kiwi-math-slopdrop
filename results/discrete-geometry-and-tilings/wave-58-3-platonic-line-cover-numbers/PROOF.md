@@ -4,6 +4,7 @@
 > **Verification Status:** 🖥️ Computer-assisted proof; computation bundled ([`checks/certificates/dodecahedron-nine-lines.json`](checks/certificates/dodecahedron-nine-lines.json), [`checks/dodecahedron-nine-lines-replay.py`](checks/dodecahedron-nine-lines-replay.py), [`checks/icosahedron-fifteen-witness-replay.py`](checks/icosahedron-fifteen-witness-replay.py), [`checks/icosahedron-pencil-lower-bound-replay.py`](checks/icosahedron-pencil-lower-bound-replay.py)) · Lean 4 not started
 > **Scope & Prior-Work Credit:** Credits Dec 7 open-math-agents Lean bounds (13–15 and 9–10); retained scope is the rational dodecahedron witness and icosahedron endpoint lower bound.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-58-3.md)
 
 ---
 
@@ -17,10 +18,12 @@ for the dodecahedron and for the icosahedron. The answer for the
 rational drawing closes the former; a finite combinatorial exclusion
 of fourteen lines, using pencil orders, closes the latter.
 
+**Statement.** For a planar graph $`G`$, $`\rho^1_2(G)`$ is the least number of lines in the plane whose union contains all edges of some crossing-free straight-line drawing of $`G`$ ($`\rho^1_3`$: drawings and lines in $`\mathbb R^3`$). The source (MO 302928, posted 16 June 2018 by the Lviv Scottish Book account; no answers as of 11 Dec 2026) asks: "Find the minimum number of straight lines needed to cover a crossing-free straight-line drawing of the icosahedron $`(13\dots15)`$ and of the dodecahedron $`(9\dots10)`$ (in the plane)." The intervals are the bounds of Kryven–Ravsky–Wolff (Ravsky's comment on the question). **Theorem.** $`\rho^1_2(\text{dodecahedron})=9`$ and $`\rho^1_2(\text{icosahedron})=15`$; moreover $`\rho^1_3(\text{icosahedron})=15`$ (Section 3), and $`\rho^1_3(\text{dodecahedron})=9`$ follows from the same lower bound, which KRW prove for spatial drawings too.
+
 ## 1. Dodecahedron
 
 The lower bound nine is the established
-[Kryven–Ravsky–Wolff Proposition 4.1(d)](https://arxiv.org/html/1709.06965#S4).
+[Kryven–Ravsky–Wolff Proposition 4.1(d)](https://arxiv.org/html/1709.06965#S4) (Proposition 7(d) in the arXiv v3 PDF numbering; M. Kryven, A. Ravsky, A. Wolff, *Drawing graphs on few circles and few spheres*, J. Graph Algorithms Appl. 23(2) (2019) 371–391, doi:10.7155/jgaa.00495; it covers planar and spatial drawings).
 Their listed best planar construction used ten lines. Thus it suffices to
 give and verify a plane nine-line drawing.
 
@@ -80,7 +83,7 @@ priority determination.
 
 The upper bound fifteen is the published
 [Kryven–Ravsky–Wolff drawing, Figure 6(a)](https://arxiv.org/pdf/1709.06965#page=8)
-(Figure 5(a) in the experimental HTML numbering).
+(Figure 5(a) in the experimental HTML numbering; Table 2 lists it as the upper bound for $`\rho^1_2`$ and $`\rho^1_3`$; KRW's lower bound 13 is Proposition 7(e) of the PDF).
 We prove that no crossing-free straight-line drawing is covered by
 fourteen lines. An exact finite replay tests a relaxation over line
 incidences and oriented pencil rays only; it uses no numerical
@@ -274,6 +277,24 @@ so it lies in that plane. Therefore $`B,C,D`$ also lie in the plane,
 contrary to affine independence. This rules out fourteen lines
 in noncoplanar drawings as well. The planar fifteen-line witness
 gives the matching upper bound.
+
+## Prior work and what is new
+
+- Bounds $`9\le\rho^1_2(D)\le10`$ and $`13\le\rho^1_2(I)\le15`$, the fifteen-line icosahedron drawing, the nine-line lower-bound argument for the dodecahedron and the $`20-\binom42`$ counting for spatial icosahedron drawings are Kryven–Ravsky–Wolff (JGAA 2019, arXiv:1709.06965), the source of the question; the intervals are repeated in Kryven's 2022 dissertation (Table 3.3).
+- New here: the nine-line rational dodecahedron drawing (closing $`\rho^1_2(D)=9`$), the computer-assisted exclusion of 14 lines for planar icosahedron drawings, the rational fifteen-line icosahedron witness, and the spatial argument raising $`\rho^1_3(I)`$ from 14 to 15. Searches of arXiv, Zenodo, MathOverflow and the web (recorded in the review report) found no earlier determination of either value; this is a negative search result, not a priority certificate.
+
+## Reproducibility
+
+Theorem-critical computations (the proof depends on them): the exact check of the nine-line dodecahedron drawing and the icosahedron exclusion **with two extra lines**. The fifteen-line witness check is supplementary (the upper bound 15 is published). Standard library only; from this entry's directory:
+
+| command | role | expected last line | time |
+|---|---|---|---|
+| `python3 checks/dodecahedron-nine-lines-replay.py` | THEOREM-CRITICAL (upper bound 9) | `All 540 edge–other-vertex and 375 disjoint-edge intersection tests passed.` | < 0.1 s |
+| `python3 checks/icosahedron-pencil-lower-bound-replay.py 2` | THEOREM-CRITICAL (no drawing on ≤14 lines) | `extra lines=2; states=109089; candidates before radial rotation=432; survivors=0` | ≈ 20 s |
+| `python3 checks/icosahedron-pencil-lower-bound-replay.py` | sanity (one extra line, i.e. ≤13 lines) | `extra lines=1; states=1994; candidates before radial rotation=0; survivors=0` | < 1 s |
+| `python3 checks/icosahedron-fifteen-witness-replay.py` | sanity (rational 15-line witness) | prints `15 supports; all incidence and planarity checks passed` and the coordinates | < 0.1 s |
+
+The C++ incidence enumerator and the Tutte-embedding filter mentioned in §2.3 are not bundled.
 
 ### Additional public formalization and source check
 

@@ -5,12 +5,21 @@
 > **Supporting Proofs:** [`supporting/root-determinant-sperner-audit.md`](supporting/root-determinant-sperner-audit.md)
 > **Scope & Prior-Work Credit:** Scoped strictly to ordinary unweighted determinant minors (MO 288872 Q2), not Q1 or permanent layers (the permanent version is already proved in lefttosolve2/open-math-agents). The ranked theorem uses the explicit rational construction. The supporting audit separately discusses a characteristic-two witness and a field-by-field extension.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened and not peer-reviewed; the full ranked claim has a kernel-checked alternative witness.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/audit-d7.md)
 
 ---
 
 # The ordinary determinant-minor Sperner property is false (MO288872)
 
-A counterexample exists over the rationals, and can be made an integer matrix by clearing denominators. This answers exactly the determinant instance of question 2 in [Zach Teitler, MO288872 (2017)](https://mathoverflow.net/questions/288872/poset-of-nonvanishing-minors-of-a-matrix). An explicit antichain exceeds *every* rank size. The source's separate questions about describing width in general and classifying realizable posets are not answered. This is not a permanent counterexample, nor just a failure of normalized matching. It is consistent with the earlier strongly Rayleigh support and determinant-squared weighted results in Wave42.7.
+A counterexample exists over the rationals, and can be made an integer matrix by clearing denominators. This answers exactly the determinant instance of question 2 in [Zach Teitler, MO288872 (2017)](https://mathoverflow.net/questions/288872/poset-of-nonvanishing-minors-of-a-matrix). An explicit antichain exceeds *every* rank size. The source's separate questions about describing width in general and classifying realizable posets are not answered. This is not a permanent counterexample, nor just a failure of normalized matching. (An earlier version of this sentence also called the result "consistent with the earlier strongly Rayleigh support and determinant-squared weighted results in Wave42.7"; no entry Wave 42.7 exists in this repository, so that pointer has been removed in the verification campaign.)
+
+## Statement
+
+For a matrix $`M`$ over a field, let $`P(M)`$ be the set of pairs $`(I,J)`$ of a row set and a column set with $`|I|=|J|`$ and $`\det M_{I,J}\neq 0`$, ordered by $`(I,J)\le(I',J')`$ iff $`I\subseteq I'`$ and $`J\subseteq J'`$ ("ordered by inclusion in the natural way", MO 288872). It is graded by $`|I|`$ (Laplace expansion), and it is *Sperner* if no antichain is larger than its largest rank.
+
+**Theorem.** There is a matrix with rational (equivalently, after scaling, integer) entries whose poset $`P(M)`$ is not Sperner: it has an antichain strictly larger than every rank $`\{(I,J)\in P(M): |I|=n\}`$, $`n\ge 0`$.
+
+MO 288872 Q2 asks "Does $`P`$ have the Sperner property?" for matrices over "your favorite field", and separately for permanents. The theorem answers the determinant question negatively over $`\mathbb Q`$ (hence over $`\mathbb R`$ and $`\mathbb C`$). It does not address Q1 (width), Q3 (realizable posets, 0–1 matrices), the permanent poset, or fields of positive characteristic (the supporting file discusses those separately; they are not part of the ranked claim).
 
 ## Lean verification
 
@@ -58,8 +67,28 @@ Take all leading size-(r−1) minors whose row set contains e₁, together with 
 
 The strictly positive difference coefficient A(p′−q) is an integer because the two terms in the difference are basis counts with integer multiplicities. Across all ranks, the number of nonleading minors is at most 2^(77+41)·18·L^(r−2)<2^123 L^(r−2): choose a row set, a subset of mandatory types, either no optional or one of its 17 copies, and at most L^(r−2) mandatory copy choices. Thus for instance L=2^124 ensures the displayed antichain is larger than every rank, including ranks other than r−1 and r. This is a finite construction, not a heuristic search. Clear all denominators by one positive integer scalar to preserve every minor's nonvanishing and obtain an integer example.
 
-## Scope of credit and priority
+## Prior work and what is new
 
-Positive correlation in the seed is prior (credited above), as are representable matroid duality and series/parallel gluing. The argument here is the transfer from positive correlation to an actual excess over the largest rank: series gluing for exact coefficient equalization and column replication to suppress all other ranks and lower-order terms. The original source has no determinant answer in its visible thread. [The Left to Solve entry](https://lefttosolve.com/p/mo-288872) and its [merged proof](https://github.com/lefttosolve2/open-math-agents/pull/42467) formalize a counterexample for **permanents** only, not for determinants. Targeted searches for the source ID, exact wording, determinant linking-system Sperner, and agent formalizations have not found the determinant counterexample. That is a bounded novelty check, not a certification of priority.
+**Credited ingredients.** The seed and its basis counts 80, 32, 192, 80 are Example 2 of J. Huh, B. Schröter, B. Wang, *Correlation bounds for fields and matroids*, J. Eur. Math. Soc. 24 (2022) 1335–1351, [arXiv:1806.02675](https://arxiv.org/abs/1806.02675) (there attributed to Seymour, Winkler and Sudan and to Feder–Mihail, *Balanced matroids*, STOC 1992, §2); in the same paper it is identified with the transversal matroid N₆² of Definition 20 (d = 6, m = 2). Representable matroid duality, parallel and series connection, and the dominant-term argument for the 2^(2^s) representation are standard. The permanent version of MO 288872 Q2 was refuted earlier (Left to Solve, 2026-11-28: a 3×4 matrix over F₃; that page states "the determinant version is untouched").
+
+**What is new here.** The transfer from positive basis correlation to an actual excess of a mixed-rank antichain over every rank of the determinant-minor poset: series gluing to equalize the two leading rank coefficients exactly, and column replication to suppress all other ranks and lower-order terms. No earlier determinant answer was found (searches recorded in the [review report](../../../review/reports/audit-d7.md)); this is a bounded search, not a priority certificate.
+
+**Original notes on priority.** Positive correlation in the seed is prior (credited above), as are representable matroid duality and series/parallel gluing. The argument here is the transfer from positive correlation to an actual excess over the largest rank: series gluing for exact coefficient equalization and column replication to suppress all other ranks and lower-order terms. The original source has no determinant answer in its visible thread. [The Left to Solve entry](https://lefttosolve.com/p/mo-288872) and its [merged proof](https://github.com/lefttosolve2/open-math-agents/pull/42467) formalize a counterexample for **permanents** only, not for determinants. Targeted searches for the source ID, exact wording, determinant linking-system Sperner, and agent formalizations have not found the determinant counterexample. That is a bounded novelty check, not a certification of priority.
 
 Native GitHub searches for the source ID and exact name found [the initial formalization](https://github.com/lefttosolve2/open-math-agents/pull/38497) expressly choosing permanents. The newer [Dec. 8 batch](https://github.com/lefttosolve2/open-math-agents/pull/225581/files) still proves its inequality using `permanentLayer` over F₃. Neither anticipates the result here.
+
+## Reproducibility
+
+The ranked claim is checked in Lean (`rational_determinant_minor_not_sperner` in [`RationalWitness.lean`](../../../formalization/KiwiLean/AuditD7/RationalWitness.lean), for the 15-row seed with $`L\ge 2^{23}`$). The written construction in §§1–3 uses no computation. The bundled script is therefore **SANITY-ONLY**: an exact integer recount of the same 15-row seed at the smaller replication factor $`L=679`$.
+
+```
+python3 checks/direct-witness.py
+```
+
+Python 3 standard library only; runtime under 1 s. Expected output:
+
+```
+15 x 3397 witness: antichain 137977020880625444; largest rank 137976170645410720
+```
+
+It recomputes (fraction-free exact determinants) the leading counts 952 / 244 (size-5 minors on the five mandatory column types, all / containing row 0) and 476 / 120 (size-6 minors), so the antichain has $`956L^5`$ elements against a top coefficient $`952L^5`$ in each of the two leading ranks.

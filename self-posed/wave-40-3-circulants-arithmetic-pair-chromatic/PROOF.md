@@ -1,14 +1,16 @@
 > **ID:** `Wave 40.3` · **Category:** Self-Posed Follow-Up
 > **Field:** Graphs, algorithms and games · **Source Year:** —
 > **Target / Source:** [Self-posed](https://theoremdb.org/statements/P5822/)
-> **Verification Status:** ⬜ Pure proof · Lean 4 not started
+> **Verification Status:** 🖥️ Computer-assisted proof; computation bundled · Lean 4 not started
+> **Scope & Prior-Work Credit:** Self-posed classification of χ(C_n(a,2a,b)) for all n, a, b. Known special cases: the square and cube of a cycle (Prowse–Woodall 2003; Heuberger 2003 for two jumps), every fixed jump set for n ≥ 4bc, i.e. n ≥ 8k here (Barajas–Serra 2009, whose regular-coloring method is used), the jump n/2 (Meszka–Nedela–Rosa 2008), and upper bounds in the non-unit case (Ahmed et al. 2026, Thm 1.1, Ex. 2.3). New: the exact value in the remaining range, with the four 5-chromatic exceptions, in one formula. Part of the proof is a finite computation for 8 ≤ n < 80. *(Added by the verification campaign, 2026-12.)*
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-40-3.md)
 
 ---
 
 # Exact chromatic number of every circulant containing an arithmetic pair of jumps
 
-**Theorem.** Consider the simple circulant with jumps ±a, ±2a, ±b, where b is nonzero modulo n and a has order at least 3. Divide n,a,b by their common gcd to reduce to a connected graph (the original is the disjoint union of isomorphic copies). Write g=gcd(n,a) and m=n/g in the reduced graph.
+**Theorem.** Consider the simple circulant with jumps ±a, ±2a, ±b, where b is nonzero modulo n and a has order at least 3. (Vertices are $`\mathbb Z_n`$, $`x\sim y`$ iff $`x-y\in\{\pm a,\pm2a,\pm b\}`$; coincident jumps, e.g. $`b\equiv\pm a`$, are allowed and then simply merge.) Divide n,a,b by their common gcd to reduce to a connected graph (the original is the disjoint union of isomorphic copies). Write g=gcd(n,a) and m=n/g in the reduced graph.
 
 * If g≥2, the chromatic number is 3 when 3 divides m, 5 when m=5, and 4 otherwise.
 * If g=1, put k=min(r,n−r), where r is the least positive residue of b/a modulo n. For k=1 or 2 the chromatic number is 3 when 3 divides n, 5 when n=5, and 4 otherwise. For k=3 the chromatic number is ceil(n/floor(n/4)). For k≥4 it is 3 if 3 divides n but not k; 5 for (n,k)=(10,4),(13,4),(13,6),(17,6); and 4 otherwise.
@@ -35,6 +37,8 @@ For k≥4 and n≥80 put A=ceil(n/4), B=floor(3n/8). The first two jumps are adm
 
 For 8≤n<80 and 4≤k≤floor(n/2), the finite integer test below finds an admissible multiplier in [A,B] except for the four displayed pairs. For those pairs, the five-color multipliers t are 2,4,3,4 in the stated order. The following independent-set bounds rule out four without a search. In (10,4) a three-set would have cyclic gaps 3,3,4, impossible. In (13,6) a four-set would have gaps 3,3,3,4, with adjacent 3s forming a forbidden gap 6. Double the residues modulo 13 to see (13,6) is isomorphic to (13,4). In (17,6) a five-set would have at least three of its five gaps equal to 3, since the total excess over 15 is only 2. Two of those gaps must be adjacent, again forbidden. Thus the respective independence bounds are 2,3,3,4; four colors would be insufficient.
 
+This test is **theorem-critical**; it is bundled as part 1 of [`checks/check_arithmetic_pair_circulants.py`](checks/check_arithmetic_pair_circulants.py) (see Reproducibility below).
+
 ```python
 exceptions = {(10,4), (13,4), (13,6), (17,6)}
 assert {(n,k) for n in range(8,80) for k in range(4,n//2+1)
@@ -45,3 +49,21 @@ assert {(n,k) for n in range(8,80) for k in range(4,n//2+1)
 ## Prior-art boundary
 
 The regular-coloring construction itself is classical; see [Barajas–Serra, 2009, §§2–4](https://doi.org/10.1016/j.disc.2008.04.041). Their Theorem 6 covers fixed three generators for n≥4bc, in this family n≥8k after unit normalization, not the unrestricted n,k region. Their summary of Meszka–Nedela–Rosa gives the separately known additive triples {x,y,x+y}, which includes the cube-cycle case, not general {a,2a,b}. Heuberger’s two-jump formula already gives the square-cycle case. The [2008 paper on 5-valent circulants](https://www.sciencedirect.com/science/article/pii/S0012365X07009776) already treats the special case when n/2 is a jump. [Ahmed et al., arXiv:2607.23841](https://arxiv.org/abs/2607.23841) study indispensable generators. Example 2.3 already gives exactly 4 for C(pq;p,2p,q) with distinct primes p and q, q≥7. Theorem 1.1 overlaps nonunit cases but sometimes only gives an upper bound and requires a normalization with its indispensable jump not dividing the chosen dispensable jump. For example, C(3p;p,2p,1) with prime p≥5 (and more generally any g≥2, m=3, and unit b) is directly covered by our explicit coset coloring; whether a specialized unit-extra-jump theorem also covers special families is separate. The uniform all-order unit-pair part with a unit a and all three generators dispensable does not follow from the indispensable theorem. Exact statement and normalized exceptions were searched along with publicly indexed Lean and agent-proof pages and our own past-wave files; no exact earlier all-orders arithmetic-pair formula was located. This is not a priority guarantee.
+
+## Prior work and what is new
+
+*(Added by the verification campaign, 2026-12.)*
+
+- **Known cases.** For $`k\in\{1,2\}`$ the graph is the square of a cycle and for $`k=3`$ the cube; $`\chi(C_n^p)=\lceil n/\lfloor n/(p+1)\rfloor\rceil`$ is classical (see D. Prowse and D. R. Woodall, *Choosability of powers of circuits*, Graphs Combin. 19 (2003) 137–144), and the two-jump case is covered by C. Heuberger, *On planarity and colorability of circulant graphs*, Discrete Math. 268 (2003) 153–169. For a fixed jump set $`\{a<b<c\}`$ and $`n\ge4bc`$, J. Barajas and O. Serra, *On the chromatic number of circulant graphs*, Discrete Math. 309 (2009) 5687–5696, determine the chromatic number (here: $`n\ge8k`$ after normalizing to $`\{1,2,k\}`$); the arc ("regular") colorings used above are their method. The case where $`n/2`$ is a jump is in M. Meszka, R. Nedela, A. Rosa, *The chromatic number of 5-valent circulants*, Discrete Math. 308 (2008) 6269–6284. For a non-unit arithmetic pair, F. Ahmed et al., *Chromatic numbers of circulants with indispensable generators*, arXiv:2607.23841 (2026), Theorem 1.1, give upper bounds when the extra jump normalizes to a proper divisor of $`n`$, and their Example 2.3 gives $`\chi(C_{pq}(p,2p,q))=4`$.
+- **What is new.** The exact value for every $`n,a,b`$, in particular the range $`n<8k`$ for unit pairs (with the four exceptions $`(10,4),(13,4),(13,6),(17,6)`$), and the non-unit case for every extra jump, including unit $`b`$, in one statement. No source giving this classification was found.
+
+## Reproducibility
+
+*(Added by the verification campaign, 2026-12.)* `python3 checks/check_arithmetic_pair_circulants.py` (Python 3, standard library; under 1 s) prints
+
+```
+part 1: multiplier test for 8<=n<80 leaves exactly [(10, 4), (13, 4), (13, 6), (17, 6)] ; five-colour multipliers verified
+part 2: 1704 triples (n,a,b) with n <= 18 agree with brute-force chromatic numbers
+```
+
+Part 1 is the proof's finite test (**theorem-critical**). Part 2 (**sanity-only**) compares the formula with exact chromatic numbers by backtracking for all $`3\le n\le18`$, all $`a`$ of order $`\ge3`$ and all nonzero $`b`$; `python3 checks/check_arithmetic_pair_circulants.py 22` extends this to $`n\le22`$ (3190 triples, about 80 s).

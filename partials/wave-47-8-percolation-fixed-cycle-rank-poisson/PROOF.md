@@ -4,6 +4,7 @@
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Scope & Prior-Work Credit:** Credits Dec 5, 2026 Lean proof of sparse/dense threshold scales in d=2,3; retained scope is the exact Poisson law and explicit square-grid intensities.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-47-8.md)
 
 ---
 
@@ -20,9 +21,9 @@ where $`a,b`$ are ordered positive integers. The sparse appearance scale is $`p=
 
 ## Minimal shapes
 
-For $`n`$ vertices in the infinite square grid, if $`a,b`$ rows and columns are met, the induced edge count is at most $`2n-a-b`$, and $`ab\ge n`$. Thus it is at most $`2n-\lceil2\sqrt n\rceil`$, the classical [Harary–Harborth polyomino bound](https://oeis.org/A123663). To see sharpness, use the nearly square rectangle with side sum $`j=\lceil2\sqrt n\rceil`$ and maximum area $`\lfloor j^2/4\rfloor`$, removing the excess from its last row at a corner. The excess is smaller than the shorter side since $`n>\lfloor(j-1)^2/4\rfloor`$, and every row and column remains one interval. The maximum cycle rank at order $`n`$ is thus $`n-\lceil2\sqrt n\rceil+1`$. The first $`n`$ attaining rank $`r`$ is $`v`$: with side sum $`j`$, the maximal rank of a connected shape is $`\lfloor j^2/4\rfloor-j+1=\lfloor(j-2)^2/4\rfloor`$, so $`j\ge m`$ and $`n\ge r+j-1`$. At $`n=v`$ the same nearly square construction gives equality. Every minimizer has all its induced edges open, since the rank cannot exceed $`r`$ there.
+For $`n`$ vertices in the infinite square grid, if $`a,b`$ rows and columns are met, the induced edge count is at most $`2n-a-b`$, and $`ab\ge n`$. Thus it is at most $`2n-\lceil2\sqrt n\rceil`$, the classical Harary–Harborth polyomino bound (F. Harary and H. Harborth, "Extremal animals", J. Combin. Inform. System Sci. 1 (1976) 1–8; [OEIS A123663](https://oeis.org/A123663)). To see sharpness, use the nearly square rectangle with side sum $`j=\lceil2\sqrt n\rceil`$ and maximum area $`\lfloor j^2/4\rfloor`$, removing the excess from its last row at a corner. The excess is smaller than the shorter side since $`n>\lfloor(j-1)^2/4\rfloor`$, and every row and column remains one interval. The maximum cycle rank at order $`n`$ is thus $`n-\lceil2\sqrt n\rceil+1`$. The first $`n`$ attaining rank $`r`$ is $`v`$: with side sum $`j`$, the maximal rank of a connected shape is $`\lfloor j^2/4\rfloor-j+1=\lfloor(j-2)^2/4\rfloor`$, so $`j\ge m`$ and $`n\ge r+j-1`$. At $`n=v`$ the same nearly square construction gives equality. Every minimizer has all its induced edges open, since the rank cannot exceed $`r`$ there.
 
-An optimal connected shape of size $`v`$ has row count $`a`$, column count $`b`$, $`a+b=m`$, and each row and column is an interval. Conversely those properties imply equality. Its deficit $`ab-v`$ is strictly less than either side, since $`v>\lfloor(m-1)^2/4\rfloor`$. Consequently it has a full row and a full column. Each missing cell lies in a corner quadrant cut by those full lines; row and column intervality implies closure of the missing cells towards that corner, so each corner deficit is an ordinary Ferrers diagram. Any four such diagrams with the specified total deficit fit disjointly: their total depth along either axis is at most the deficit, less than the side length. They leave every row and column interval nonempty. This gives the coefficient formula counting translation classes with axes and reflections not identified.
+An optimal connected shape of size $`v`$ has row count $`a`$, column count $`b`$, $`a+b=m`$, and each row and column is an interval. Conversely those properties imply equality. Its deficit $`ab-v`$ is strictly less than either side, since $`v>\lfloor(m-1)^2/4\rfloor`$. Consequently it has a full row and a full column. Each missing cell lies in a corner quadrant cut by those full lines; row and column intervality implies closure of the missing cells towards that corner, so each corner deficit is an ordinary Ferrers diagram. Any four such diagrams with the specified total deficit fit disjointly: their total depth along either axis is at most the deficit, less than the side length. They leave every row and column interval nonempty. This gives the coefficient formula counting translation classes with axes and reflections not identified. (Identifying a vertex set with the polyomino of its unit cells, the minimal shapes are exactly the fixed minimum-perimeter polyominoes with $`v`$ cells, and this four-corner Ferrers description and the factor $`\prod_j(1-z^j)^{-4}`$ are in S. Kurz, "Counting polyominoes with minimum perimeter", Ars Combin. 88 (2008) 161–174, [arXiv:math/0506428](https://arxiv.org/abs/math/0506428), §2, where they are used to count the classes up to symmetry, [OEIS A100092](https://oeis.org/A100092).)
 
 ## Sparse window
 
@@ -48,3 +49,29 @@ Count only the minimal shapes in the interior at first. Component indicators hav
 ## Prior and scope
 
 The original asks about emergence and disappearance in square and cubic lattices. The posted formal contribution already addresses coarse threshold powers for the three broad categories in both dimensions, not the Poisson laws for each fixed rank. The perimeter formula and enumerations of minimum-perimeter polyominoes are prior; the new combination is to derive the rank-specific sharp windows and their explicit intensities, including the free-boundary and unbounded-size checks. No matching account found in the prior screening, and the older waves returned no exact-target hit.
+
+## Prior work and what is new
+
+- The coarse threshold exponents for trees, unicyclic and multicyclic components (sparse and
+  dense, $`d=2,3`$) are the Lean-checked statement on
+  [Left to Solve, MO 108265](https://lefttosolve.com/p/mo-108265), accepted 5 December 2026.
+- The extremal count of induced edges is Harary–Harborth (1976); the structure of the extremal
+  shapes (a bounding rectangle with four Ferrers diagrams removed at the corners, deficit smaller
+  than the short side) and the generating function behind $`\nu`$ are Kurz (2008), cited above;
+  $`\nu`$ is the number of fixed (translation classes only) minimum-perimeter polyominoes with
+  $`v`$ cells, e.g. $`\nu=1,2,6,1,8,2,22,6,1,30`$ for $`r=1,\dots,10`$.
+- The Poisson limits use the standard method of factorial moments for counts of small rigid
+  configurations (as for small subgraphs of random graphs).
+
+Searches of arXiv, Zenodo, MathOverflow and the web (December 2026; queries in the review report)
+found no rank-by-rank Poisson law for components of bond percolation in a box; the source
+question has no answers. What this writeup adds: for each fixed rank $`r`$, the exact sparse
+scale $`L^{-2/e}`$ and dense scale $`L^{-1/m}`$, Poisson limits in both windows with intensities
+$`\nu t^e`$ and $`\nu t^{2m}`$, and the free-boundary and large-component estimates. The cubic
+lattice is not treated.
+
+## Reproducibility
+
+The proof uses no computation and none is bundled. (The values of $`\nu`$ listed above were
+recomputed from the coefficient formula during the review and agree with direct counts for
+$`r\le4`$.)

@@ -2,14 +2,23 @@
 > **Field:** Permutations, words and enumeration · **Source Year:** 2025
 > **Target / Source:** [arXiv:2503.22067](https://arxiv.org/abs/2503.22067)
 > **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
-> **Scope & Prior-Work Credit:** Real-rootedness at n-4 (Kitaev–Zhang v3 §5 leaves n-4 open; known n-2 is distinct).
+> **Scope & Prior-Work Credit:** Real-rootedness at n−4, relative to Zhang–Kitaev's Theorem 2 formula (their v3 §6 leaves real-rootedness open); the n−2 (Brändén; Zhang) and n−3 (Ma, arXiv:2611.37621) diagonals are prior and distinct.
 > **Epistemic Status:** AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened and kernel-checked in Lean 4. Peer review remains open.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-56-7.md)
 
 ---
 
 # The descent polynomial for (n−4)-stack-sortable permutations is real-rooted
 
 **Target.** Bóna's real-rootedness conjecture for the descent polynomials $`W_{n,t}`$, on the full $`t=n-4`$ diagonal singled out by [Zhang–Kitaev, Theorem 2 and §6](https://arxiv.org/html/2503.22067v3). We prove that $`W_{4,0}=1`$ and for every $`n\ge5`$, $`W_{n,n-4}`$ has $`n-1`$ distinct negative zeros. The full two-parameter problem remains separate. The $`n-3`$ diagonal is already proved by [arXiv:2611.37621v1](https://arxiv.org/html/2611.37621v1#S4); we do not claim it.
+
+**Definitions.** West's stack-sorting map $`s`$ acts by $`s(LnR)=s(L)\,s(R)\,n`$ on a permutation with maximum $`n`$; $`\pi\in S_n`$ is $`t`$-stack-sortable if $`s^t(\pi)`$ is the identity, and $`W_{n,t}(x)=\sum x^{\mathrm{des}\,\pi}`$ over those $`\pi`$. Bóna conjectured that every $`W_{n,t}`$ is real-rooted (quoted in Zhang–Kitaev, arXiv:2503.22067v3, §6 "Concluding remarks", p. 23, which states that log-concavity and real-rootedness of $`W_{n,t}`$ remain unproved). The theorem below uses Zhang–Kitaev's Theorem 2 (p. 4) as an input for $`n\ge6`$:
+
+```math
+6W_{n,n-4}=6A_n-26xA_{n-2}-(15n-30)x(x+1)A_{n-3}-\bigl((3n^2-12n+10)(x^3+x)+(12n^2-48n+28)x^2\bigr)A_{n-4}.
+```
+
+In Lean this identity is an explicit hypothesis (`ZhangKitaevFormula`), which is why the badge is 🟡; everything downstream of it is Lean-checked.
 
 ## Cayley transform and interlacing facts
 
@@ -120,3 +129,13 @@ At every root of $`C_{m+1}`$ the sign of $`F`$ now agrees with that of $`C_{m+2}
 For $`n=4`$ the polynomial is 1. For $`n=5`$, $`W=x^4+10x^3+20x^2+10x+1=x^2((x+x^{-1})^2+10(x+x^{-1})+18)`$; the two roots $`-5\pm\sqrt7`$ of the quadratic are strictly less than $`-2`$, giving four different negative roots of $`W`$.
 
 For every $`6\le n\le129`$, the included certificate lists $`\lfloor(n-1)/2\rfloor`$ strictly decreasing rational test points in $`(-1,0)`$, at which the signs of $`6W`$ alternate starting with a negative sign (at 0 the sign is positive). This supplies that many distinct roots in $`(-1,0)`$. Palindromicity gives their reciprocals in $`(-\infty,-1)`$, and for even $`n`$ the odd degree supplies the root $`-1`$. The degree bound again proves exactness and simplicity. [The independent verifier](checks/west-n-minus-4-verify.py) reconstructs the Eulerian polynomials and evaluates each test point using integer arithmetic, with no numerical root evaluations or unproven case omissions.
+
+## Prior work and what is new
+
+- Zhang–Kitaev, arXiv:2503.22067v3, Theorem 2: the Eulerian-polynomial formula for $`W_{n,n-4}`$ used as input; §6 records the real-rootedness question as open.
+- Real-rootedness on the $`n-2`$ diagonal: Brändén, and P. B. Zhang, arXiv:1408.4235. On the $`n-3`$ diagonal: S.-M. Ma, arXiv:2611.37621v1, §4; the Cayley-transform operators and the two-step interlacing (Corollary 3.4 there) used above come from that paper. Ma's paper does not treat $`n-4`$.
+- **What is new:** real-rootedness (with simple roots) of $`W_{n,n-4}`$ for every $`n`$, via the residue comparison for $`n\ge130`$ and an exact sign certificate for $`6\le n\le129`$. No earlier proof was found (verification campaign search, 2026-12).
+
+## Reproducibility
+
+The finite bridge is `THEOREM-CRITICAL` for the paper proof and is kernel-checked in Lean. From the repository root: `python3 results/enumerative-combinatorics/wave-56-7-real-rooted-n-minus-4-stack-sortable/checks/west-n-minus-4-verify.py` (standard library, under 1 s; prints `All 124 finite bridge indices 6–129 verified with 4092 exact sign points.`), and, from `formalization/`, `python3 ../results/enumerative-combinatorics/wave-56-7-real-rooted-n-minus-4-stack-sortable/checks/replay-lean-finite.py KiwiLean/Wave56_7FiniteHybrid.lean ../results/enumerative-combinatorics/wave-56-7-real-rooted-n-minus-4-stack-sortable/checks/west-n-minus-4-sign-certificate.txt` (prints `WestFiniteCheck replay passed for 124 rows and 4092 exact dyadic signs.`). The Lean replay is described in [`checks/LEAN-REPLAY.md`](checks/LEAN-REPLAY.md).

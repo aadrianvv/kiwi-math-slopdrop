@@ -1,5 +1,7 @@
 # A finite obstruction to increasing positive-fiber repair
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/p3g.md) (as part of entry P3g; scope, credit and replay are in the [universal-lift note](mixed-sign-quartic-universal-clean-lift.md#statement-and-scope-added-in-the-verification-campaign)).
+
 For a finite set $`E`$ put $`g_E(d)=\#\{(x,y)\in E^2:2x-3y=d\}`$ and $`R_E(n)=\sum_d g_E(d)g_E(n-d)`$. Call a positive target clean if every positive involved source $`d`$ with $`g_E(d)g_E(n-d)>0`$ has even count.
 
 **Proposition.** Let $`E=\{1,3,5,10,13\}`$. Then $`R_E(7)=8`$, and no extension adjoining only values greater than 13 can make 19 clean while preserving $`R_E(7)=8`$. The conclusion holds for finite extensions and for infinite extensions with finite counts at both 7 and 19.

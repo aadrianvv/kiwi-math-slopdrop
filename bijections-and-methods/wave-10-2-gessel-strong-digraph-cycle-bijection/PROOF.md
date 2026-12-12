@@ -1,17 +1,25 @@
 > **ID:** `Wave 10.2` · **Category:** Requested Proof, Bijection or Algorithm
 > **Field:** Graphs, algorithms and games · **Source Year:** 2019
-> **Target / Source:** [Archer–Gessel–Graves–Liang, after Cor. 13](https://arxiv.org/abs/1909.01550)
+> **Target / Source:** [Archer–Gessel–Graves–Liang, §3 after eq. (18)](https://arxiv.org/abs/1909.01550)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/replay_strong_digraph_bijection.py`](checks/replay_strong_digraph_bijection.py), [`checks/replay_strong_digraph_cycles.py`](checks/replay_strong_digraph_cycles.py), [`checks/replay_strong_digraph_weighted_bijection.py`](checks/replay_strong_digraph_weighted_bijection.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** Analytic identity and descent-refined version are prior; retained contribution is the unweighted constructive signed cancellation.
+> **Scope & Prior-Work Credit:** The identity (Archer–Gessel–Graves–Liang eq. (16)) and its descent refinement (18) are prior, as are both ingredients (tournament condensation; signed marking of source strong components, Robinson / de Panafieu–Dovgal) and the Garsia–Milne involution principle; retained contribution is the explicit involution-principle bijection in the unweighted case.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-10-2.md)
 
 ---
 
 # An involution-principle bijection for strong digraphs and cycles of tournaments
 
-Candidate Wave 10. [Archer–Gessel–Graves–Liang (2019/2020),
-Corollary 13](https://arxiv.org/abs/1909.01550) prove the
-enumerative identity and ask for its combinatorial interpretation.
+Candidate Wave 10. [Archer–Gessel–Graves–Liang (Discrete Math.
+343 (2020) 112041), §3, eq. (16)](https://arxiv.org/abs/1909.01550)
+derive the enumerative identity
+$`\sum_{n\ge1}s_n x^n/n!=-\log\bigl(1-\sum_{n\ge1}2^{\binom n2}t_n x^n/n!\bigr)`$
+($`s_n`$ strong digraphs, $`t_n`$ strong tournaments on $`[n]`$) and,
+after its descent refinement (18), write that it could be explained
+"by a bijection from strong digraphs to cycles of strong tournaments
+with some additional structure. But we have not been able to find
+such a bijection."
+
 [Gessel's 2021/2022 interview, question (2)](https://ecajournal.haifa.ac.il/Volume2022/ECA2022_S3I8.pdf#page=3)
 repeats the request. This draft gives an explicit constructive
 bijection by following finite alternating paths. The identity
@@ -159,3 +167,57 @@ comparison to pair the classes. To run it, use the stored
 factorization data, alternate the specified local rules,
 and undo them for the inverse. The source's refined
 descents-and-edges statistic is not asserted here.
+
+## Prior work and what is new
+
+The identity is eq. (16) of Archer–Gessel–Graves–Liang, obtained by
+comparing Wright's recurrence for strong digraphs (Bull. London Math.
+Soc. 3 (1971) 348–350) with Moon and Moser's recurrence for strong
+tournaments (Canad. Math. Bull. 5 (1962)); its refinement by descents
+and edges is their (18), not treated here. Both sign-reversing
+involutions used above are classical cancellation arguments made
+explicit: the decomposition of a tournament into its linearly ordered
+strong components (Moon–Moser), and the signed marking of source strong
+components of a digraph, which is Robinson's method (Counting labeled
+acyclic digraphs, 1973; Counting digraphs with restrictions on the
+strong components, 1995) as used with $`\beta=-1`$ in the proof of
+Theorem 6 of Archer–Gessel–Graves–Liang; the product with arbitrary
+arcs from the marked part to the rest is the arrow product of de
+Panafieu and Dovgal ([arXiv:1903.09454](https://arxiv.org/abs/1903.09454),
+Acta Math. Univ. Comenian. 88 (2019)). Turning two sign-reversing
+involutions with fixed sets $`A`$, $`B`$ into a bijection $`A\to B`$ by
+alternating paths, and composing such equivalences, is the
+Garsia–Milne involution principle (A. M. Garsia and S. C. Milne,
+Proc. Natl. Acad. Sci. USA 78 (1981) 2026–2028; J. Combin. Theory
+Ser. A 31 (1981) 289–339). Ostroff's thesis (Brandeis 2013, advised
+by Gessel) proves digraph and tournament counting formulas by
+sign-reversing involutions but does not give this correspondence. A
+search (December 2026) found no published bijection between strong
+digraphs and cycles of decorated strong tournaments. What this writeup
+adds is the explicit, label-preserving bijection for the unweighted
+identity (16), obtained by applying the involution principle to the
+two classical cancellations; like all involution-principle bijections
+it is algorithmic rather than a direct structural description.
+
+## Reproducibility
+
+The proof does not use any computation (sanity checks only). From this
+folder (Python 3, standard library):
+
+```sh
+python3 checks/replay_strong_digraph_cycles.py            # ~4 s
+python3 checks/replay_strong_digraph_bijection.py         # ~1 s
+python3 checks/replay_strong_digraph_weighted_bijection.py  # ~1 s
+```
+
+The first prints `n s_n rhs` for $`n\le5`$ (`1 1 1`, `2 1 1`, `3 18 18`,
+`4 1606 1606`, `5 565080 565080`; the first line prints `True` for
+$`s_1`$), checking the identity by brute force against an independent
+count of cycles of decorated strong tournaments. The second implements
+the alternating-path bijection of this proof, checks injectivity, block
+strongness and round-trip inversion on all strong digraphs with
+$`n\le4`$ (outputs `1 1`, `2 1`, `3 18`, `4 1606`), and round trips on
+64 random strong digraphs for each $`n=5,\dots,8`$ (seed fixed). The
+third runs a variant with the opposite pair encoding and additionally
+asserts that the number of ascents minus descents is preserved; this
+refined property is an unproved observation and is not claimed above.

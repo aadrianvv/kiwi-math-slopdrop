@@ -2,8 +2,9 @@
 > **Field:** Graphs, algorithms and games · **Source Year:** 2012
 > **Target / Source:** [MathOverflow 99093](https://mathoverflow.net/q/99093)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/check-spanning-tree-leaf-cover.py`](checks/check-spanning-tree-leaf-cover.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** MO 99093 comments give order-alone bound for 2-connected graphs and odd-cycle equality; retained scope is separator equality, fixed-min-degree linear growth, and chordal exponent.
+> **Scope & Prior-Work Credit:** MO 99093 comments give the order-alone bound (n+1)/2 for 2-connected graphs with odd-cycle equality. The separator characterization is a direct reformulation of Kanté–Limouzy–Mary–Nourine (SIAM J. Discrete Math. 2014): connected dominating sets are exactly the transversals of the minimal separators. Retained new scope: linear growth at fixed minimum degree (2-connected) and the sharp chordal exponent 1/k. *(Credit corrected by the verification campaign, 2026-12.)*
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-45-8.md)
 
 ---
 
@@ -19,6 +20,8 @@ Assume a finite connected simple graph $`G`$ on at least 3 vertices. (For $`K_2`
 For a proper subset $`L`$ of the vertices, a spanning tree having every vertex of $`L`$ as a leaf exists iff $`G-L`$ is connected and dominates all of $`L`$. In a tree of order at least 3, deleting a subset of its leaves leaves a connected graph and each deleted vertex has a surviving neighbor. Conversely, take a tree on $`G-L`$ and attach each vertex of $`L`$ to a surviving neighbor.
 
 If $`L`$ contains a separator $`S`$, the connected complement of $`L`$ would have to lie in just one component of $`G-S`$, and could not dominate the vertices of another component. Conversely, if $`G-L`$ is disconnected, $`L`$ contains a separator; if a vertex $`v\in L`$ has no surviving neighbor, then $`N_G(v)\subseteq L`$ separates $`v`$ from the nonempty complement of $`L`$. In either case inclusion minimization gives a forbidden edge. The set $`V(G)`$ is never a leaf set; for a noncomplete graph it already contains a separator, and in the complete case the artificial edge excludes it. Thus colors can be read as proposed leaf sets. Conversely a covering list of trees colors each vertex by any tree in which it is a leaf. This proves equality, and gives a finite exact algorithm and a tree realization for a coloring.
+
+*Credit (verification campaign, 2026-12).* Two known facts combine to give this characterization. First, $`L`$ is contained in the leaf set of a spanning tree iff $`V\setminus L`$ is a connected dominating set; this classical correspondence also underlies the identity "maximum leaf number $`= n-`$ connected domination number". Second, in a connected graph the connected dominating sets are exactly the transversals of the hypergraph of inclusion-minimal separators: Kanté, Limouzy, Mary and Nourine, *On the enumeration of minimal dominating sets and related notions*, SIAM J. Discrete Math. 28 (2014) 1916–1929, arXiv:1407.2053, Proposition 31 (numbering of arXiv v1). Together they say that $`L`$ is a leaf set iff $`L`$ contains no minimal separator, which is the statement above. The argument in this section is a self-contained proof of that combination.
 
 ## 2. Fixed minimum degree still allows linearly many trees
 
@@ -36,4 +39,14 @@ For the upper bound, a connected chordal graph has a clique tree on at most $`n`
 
 ## Prior work and scope
 
-The thread gives a bound in order alone and cites odd cycles, not a result at fixed higher degree. [Blair–Peyton](https://people.math.binghamton.edu/zaslav/Oldcourses/580.S13/blair-peyton.chordal-graphs-clique-trees.ornl1992.pdf) supplies the standard clique-tree fact, not the leaf cover theorem. [Lalou–Mbarek–Skender–Togni](https://arxiv.org/abs/2610.08042) also apply hypergraph coloring to trees in chordal graphs, but ask about completely independent trees (including edge-disjointness and internal-vertex restrictions); this is not the covering parameter here. Exact thread-ID and phrase searches across indexed literature and public proof/Lean repositories found no matching theorem. The elementary leaf/connected dominating set equivalence and clique-tree fact are not claimed as new. Priority for the exact characterization and extremal bounds remains provisional.
+The thread gives a bound in order alone and cites odd cycles, not a result at fixed higher degree. [Blair–Peyton](https://people.math.binghamton.edu/zaslav/Oldcourses/580.S13/blair-peyton.chordal-graphs-clique-trees.ornl1992.pdf) supplies the standard clique-tree fact, not the leaf cover theorem. [Lalou–Mbarek–Skender–Togni](https://arxiv.org/abs/2610.08042) also apply hypergraph coloring to trees in chordal graphs, but ask about completely independent trees (including edge-disjointness and internal-vertex restrictions); this is not the covering parameter here. Exact thread-ID and phrase searches across indexed literature and public proof/Lean repositories found no matching theorem. The elementary leaf/connected dominating set equivalence and clique-tree fact are not claimed as new; nor is the separator characterization, which follows at once from Kanté–Limouzy–Mary–Nourine's Proposition 31 (see the credit note in Section 1). What is new here is the use of this characterization for the leaf-cover number and the two extremal results: the clique-necklace family, which shows that the cover number of 2-connected graphs of fixed minimum degree can be linear in the order (Gjergji Zaimi's comment in the thread gives the upper bound $`(n+1)/2`$), and the $`\Theta_{k,d}(n^{1/k})`$ worst case for chordal graphs of connectivity at least $`k`$. Priority for the exact characterization and extremal bounds remains provisional.
+
+## Reproducibility
+
+The proof uses no computation. [`checks/check-spanning-tree-leaf-cover.py`](checks/check-spanning-tree-leaf-cover.py) is **SANITY-ONLY**. For every labelled connected graph on 3–5 vertices (770 graphs) it checks, by enumerating all spanning trees, the leaf-set characterization and the equality of the cover number with the weak chromatic number. For the clique necklaces with $`4\le r\le12`$ and $`2\le d\le7`$ (54 graphs) it checks the minimum degree, 2-connectivity, that every connector pair separates, and the $`r`$ explicit trees. Replay (Python 3, standard library only), from this folder:
+
+```
+python3 checks/check-spanning-tree-leaf-cover.py
+```
+
+Expected output: `770 labeled connected graphs through order 5; 54 clique necklaces with direct tree witnesses.` (exit 0, under 1 s).

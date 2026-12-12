@@ -4,10 +4,13 @@
 > **Verification Status:** ✅ Lean 4 checked. Unrestricted Q₄ inducibility is exactly one half, including leaf semantics and sharp witnesses. [Lean scope and replay](../../../formalization/SCOPES.md).
 > **Scope & Prior-Work Credit:** Unrestricted J(Q_4) = 1/2 only (prior source gives degree-3 bounds; separate I_3 unclaimed).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-4-3.md)
 
 ---
 
 # The unrestricted inducibility of Q4 is 1/2
+
+**Statement (added in the verification campaign).** A *topological tree* is a finite rooted tree with no vertex of outdegree 1; for a tree $`T`$ with $`n`$ leaves and a topological tree $`S`$ with $`k`$ leaves, $`\gamma(S,T)`$ is the proportion of $`k`$-subsets of leaves of $`T`$ whose induced topological subtree (smallest subtree containing them, outdegree-1 vertices suppressed) is isomorphic to $`S`$, and $`J(S)=\limsup_{|T|\to\infty}\gamma(S,T)`$ over all topological trees (the limit exists; Dossou-Olory–Wagner, *Inducibility of topological trees*, Quaest. Math. 42 (2019), Theorem 3). $`Q_4`$ is the 4-leaf tree whose root has two branches, a single leaf and the 3-leaf star $`S_3`$. *Claim:* $`J(Q_4)=1/2`$. Source: Dossou-Olory–Wagner, *On the inducibility of small trees*, DMTCS 21(4) (2019) #13, arXiv:1811.12010, §2 (before Theorem 2): "the 4-leaf ternary tree $`Q_4`$ is the only one for which we are yet to determine an exact inducibility. What is the inducibility of $`Q_4`$ (at least in ternary trees)?" They prove $`0.141827\le I_3(Q_4)\le0.143506`$ for ternary hosts (Theorem 2); the degree-restricted value $`I_3(Q_4)`$ is not addressed here.
 
 Proof draft for the arbitrary-host inducibility question highlighted by [Dossou-Olory and Wagner](https://arxiv.org/abs/1811.12010). The target Q4 is the rooted tree whose root has two branches: one leaf and one three-leaf star. This result is for unrestricted rooted topological hosts, with no bound on their maximum outdegree. It does not give the degree-three inducibility I_3(Q4), a separate question.
 
@@ -110,7 +113,7 @@ This polynomial is positive throughout 0≤t≤1/4, 1≤z≤4. Here is a finite 
 | (1,0) | 43/768 |
 | (1,1) | 849/2048 |
 
-The replay check_q4_certificate.py computes these exact minima. The coefficient conversion is the identity X^a=sum_{k≥a} binom(k,a)/binom(3,a)·B_{k,3}(X), and its degree-four counterpart in Y. Nonnegative coefficients in this basis imply the desired inequality on each patch, since the basis functions there are nonnegative and sum to one. This closes the induction.
+The replay `python3 checks/check_q4_certificate.py` (run from this folder; standard library, exact rationals, under 1 s) computes these exact minima; its last line is `1 1 849/2048`. This certificate is `THEOREM-CRITICAL` for the written proof; the theorem is independently checked in Lean. The coefficient conversion is the identity X^a=sum_{k≥a} binom(k,a)/binom(3,a)·B_{k,3}(X), and its degree-four counterpart in Y. Nonnegative coefficients in this basis imply the desired inequality on each patch, since the basis functions there are nonnegative and sum to one. This closes the induction.
 
 ## Equality in the limit
 
@@ -119,3 +122,7 @@ At w=1 the bound gives q(T)≤1/2. If a sequence of hosts has N leaves with equa
 For the reverse inequality let the root have two branches that are stars, each with M leaves. In the limit the probability of a 3+1 split between the branches is 2·4·(1/2)^4=1/2; conditional on a 3+1 split the three leaves in the same branch are distinct with probability tending to one and form a three-leaf star. Thus J(Q4)≥1/2, proving equality.
 
 The induction and the certificate hold for arbitrary branch counts. No assertion about priority is made pending an independent source and proof audit.
+
+## Prior work and what is new
+
+*(Verification campaign, 2026-12.)* The notion $`J(S)`$ and existence of the limit are from Dossou-Olory–Wagner (Quaest. Math. 2019, Theorem 3); the two-branch copy count $`c(Q_4,T)=c(Q_4,T_1)+c(Q_4,T_2)+|T_1|c(S_3,T_2)+|T_2|c(S_3,T_1)`$ is in the source (§5, proof of Theorem 2), and the recursion above is its weighted, many-branch form. The two-star construction is elementary. No determination of $`J(Q_4)`$ was found in the source's citing literature (Dossou-Olory–Wagner, Australas. J. Combin. 81 (2021); Chan–Král'–Mohar–Wood, arXiv:2102.02010; Brosch–Puges, arXiv:2404.12838, binary trees only). New here: the upper bound $`J(Q_4)\le1/2`$ via the mass potential $`F_w`$, the piecewise bound $`L(w)`$ and the Bernstein certificate, which together with the construction answers the source's question for unrestricted hosts.

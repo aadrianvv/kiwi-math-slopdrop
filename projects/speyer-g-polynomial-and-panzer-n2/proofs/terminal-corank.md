@@ -1,8 +1,10 @@
 # A signed formula with all local signs in one terminal block
 
-There are two versions of the formula. In the **ordinary** version let $`M`$ be connected on at least two elements, put $`N=K=M`$, and set $`D=r(M)-1`$. In the **marked** version let $`M`$, $`N=M\setminus e`$ and $`K=M/e`$ be connected, with $`N,K`$ both on at least two elements, and set $`D=r(M)-2`$. Write $`q'_N`$ for the quotient-root list with its first hyperplane root removed, $`\beta(A)`$ for the beta invariant, and $`c(A)=|E(A)|-r(A)`$ in this note.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/p2e.md) (sister note of entry P2e; see [clone-recursion.md](clone-recursion.md))
 
-By the [mixed difference identity](quadratic.md) in the marked version, and [the corrected Fink–Shaw–Speyer formula](https://arxiv.org/html/2411.19521v2#S3.SS4) in the ordinary version, the polynomial to evaluate is
+There are two versions of the formula. In the **ordinary** version let $`M`$ be connected on at least two elements, put $`N=K=M`$, and set $`D=r(M)-1`$. In the **marked** version let $`M`$, $`N=M\setminus e`$ and $`K=M/e`$ be connected, with $`N,K`$ both on at least two elements, and set $`D=r(M)-2`$. Notation for the tautological classes, greedy roots $`x`$, quotient roots $`y`$, Bergman weights and stable intersection is that of the [quadratic proof](quadratic.md#setup-and-notation) (Fink–Shaw–Speyer, arXiv:2411.19521v2, §§2–3). Write $`q'_N`$ for the quotient-root list with its first hyperplane root removed, $`\beta(A)`$ for the beta invariant, and $`c(A)=|E(A)|-r(A)`$ in this note.
+
+By the [mixed difference identity](quadratic.md) (identity (1) there, with $`b=i-2`$) in the marked version, and [the corrected Fink–Shaw–Speyer formula](https://arxiv.org/html/2411.19521v2#S3.SS4) (Theorem 3.8, with $`b=i-1`$) in the ordinary version, the polynomial to evaluate is
 
 ```math
 H(t)=\sum_{b\ge0} t^b\deg\bigl(c_{D-b}(\mathcal S_N^*)e_b(q'_N)\ast\mathrm{Berg}(K)\bigr).
@@ -10,7 +12,7 @@ H(t)=\sum_{b\ge0} t^b\deg\bigl(c_{D-b}(\mathcal S_N^*)e_b(q'_N)\ast\mathrm{Berg}
 
 It equals $`g_M(t)/t`$ in the ordinary version and $`(g_M(t)-g_N(t)-g_K(t))/t^2`$ in the marked version. The latter numerator has no linear term by ordinary beta deletion–contraction.
 
-**Theorem.** For a generic displacement, evaluate the stable intersection with the fine Bergman fan of $`K`$ on cones of codimension $`D`$ in the permutahedral fan of the old ground set. In each contributing cone let $`A_1,\dots,A_m`$ be the consecutive-block matroids of $`N`$ in descending coordinate order, and $`T=A_m`$ be the last one. Let $`I`$ be the indices of nonsingleton blocks before $`T`$. The local polynomial, multiplied by the intersection lattice multiplicity, is
+**Theorem.** For a generic displacement, evaluate the stable intersection with the fine Bergman fan of $`K`$ on cones of codimension $`D`$ in the permutahedral fan of the old ground set. In each contributing cone let $`A_1,\dots,A_m`$ be the consecutive-block matroids of $`N`$ in descending coordinate order, and $`T=A_m`$ be the last one. Let $`I`$ be the indices of nonsingleton blocks before $`T`$. The local polynomial of the cone (its Minkowski weight, before multiplication by the lattice multiplicity of the transverse intersection with a cone of $`\mathrm{Berg}(K)`$) is
 
 ```math
 (-t)^{c(T)-1}\prod_{i\in I}\left(\beta(A_i)t^{c(A_i)-1}(1+t)\right). \qquad (1)
@@ -45,3 +47,12 @@ Equivalently, on reversing $`H`$ about degree $`|E(N)|-r(N)-1`$, a packet (1) be
 ```
 
 where $`\ell`$ counts the singleton loop blocks before $`T`$. The exponent follows by adding the block coranks: the omitted singleton loop blocks contribute one each to the total corank, and singleton coloops contribute zero.
+
+## Prior work and what is new
+
+* **Not new (inputs).** The splitting of the tautological roots over the blocks of a cone (Fink–Shaw–Speyer, arXiv:2411.19521v2, Lemma 3.3), Theorem 3.6 and Corollary 3.10 there ($`\beta`$ as a stable intersection, from Berget–Eur–Spink–Tseng, Theorem 6.2), the formula of Theorem 3.8, and the stable-intersection displacement rule (Fulton–Sturmfels). The same block-by-block localization, on cones of the Bergman fan with the terminal factor $`(-1)^{c(M_p)-1}\omega(M_p)`$, is FSS v2 Lemma 4.1.
+* **What this note adds.** The evaluation of the local weight on every codimension-$`D`$ cone of the permutahedral fan for the whole generating polynomial $`H(t)`$ (ordinary and marked versions): $`\beta(A)t^{c-1}(1+t)`$ for each nonterminal block and $`(-t)^{c(T)-1}`$ for the terminal block, so that all signs sit in the terminal block. It is a signed identity, not a positivity result. No earlier statement of this form was found (December 2026; see the review report).
+
+## Reproducibility
+
+The proof uses no computation. The bundled **SANITY-ONLY** replay [`checks/verify-clone-terminal-flat-small.py`](../checks/verify-clone-terminal-flat-small.py) checks the two local block factors on every matroid with at most seven elements: the nonterminal factor (including the vanishing for blocks with a loop or coloop) and the terminal factor for coloopless blocks (see [`checks/REPLAY.md`](../checks/REPLAY.md)). It does not test the global assembly over cones. The "18 marked/unmarked checks" in the verification record are from an earlier run that is not bundled.

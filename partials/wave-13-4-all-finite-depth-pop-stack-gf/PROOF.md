@@ -169,6 +169,8 @@ generating function for $`k\ge2`$ was found (December 2026: arXiv listing querie
 pop-stack sorting of inversion sequences, MSS's citing works, OEIS searches of the
 depth-2, depth-3 and depth-$`\ge5`$ initial terms — no OEIS entry).
 
+Zenodo record (added in the verification campaign, 11 December 2026): Z. He, *Pop-stack sorting of inversion sequences*, Zenodo [10.5281/zenodo.24668448](https://doi.org/10.5281/zenodo.24668448) (record created 30 November 2026), also treats MSS Open Questions 5.2 and 5.3. For the generalized $`(r,1)`$ pop stack of depth $`k`$, which includes the ordinary stack ($`r=1`$) treated here, it gives a sortability criterion by inversion-graph components, a finite forbidden-pattern list and an exact count for each length by a transfer recursion; it gives no generating function, and the algebraic generating function and the $`(2k+3)`$-state automaton here are not in the record. For the unrestricted pop stack (Open Question 5.2, not treated here) the record gives an explicit ordinary generating function in terms of two kernel roots and orbit sums of a fractional-linear substitution; its series $`1+z+2z^2+6z^3+23z^4+101z^5+485z^6+\cdots`$ agrees with a brute-force count of layered inversion sequences.
+
 ## Reproducibility
 
 The proof is computer-free; the bundled computations are **SANITY-ONLY**.

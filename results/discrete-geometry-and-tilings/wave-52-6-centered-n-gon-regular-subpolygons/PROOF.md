@@ -4,6 +4,7 @@
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Scope & Prior-Work Credit:** Original 2021 MSE thread links prior n=3,4,6 cases; retained scope is the uniform arbitrary-n classification.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-52-6.md)
 
 ---
 
@@ -16,6 +17,8 @@
 ```math
 k \mid n,\qquad \text{or}\qquad (n,k)=(3,6)\text{ and }L\ge 2.
 ```
+
+Source definition (Kagey, MSE 4082065, 29 March 2021; the question has no answers as of December 2026): for $`n\ge3`$ the centered $`n`$-gon with $`L`$ layers is the origin together with the points $`\alpha\zeta_n^j+\beta\zeta_n^{j+1}`$, $`0\le j<n`$, $`1\le\alpha\le L`$, $`0\le\beta\le L-\alpha`$ (integers). The question: "For a given integer $`k\ge3`$, what are the conditions on $`n`$ and $`L`$ such that it is possible to find $`k`$ points that form a regular $`k`$-gon in the centered $`n`$-gon with $`L`$ layers? Besides the hexagon in the centered 3-gon, are there any examples of $`k`$-gons in a centered $`n`$-gon where $`k\nmid n`$?" The theorem above answers both parts in full.
 
 The theorem allows all centers and orientations. There are no other exceptional nondivisibility cases. The root-of-unity algebra alone does not give the second assertion; the positive, adjacent-ray structure of the centered grid is used below.
 
@@ -53,6 +56,13 @@ Assume n odd and at least five. A regular even polygon has a common pair sum bet
 - With four supporting rays both sides must use disjoint adjacent pairs with exactly their fixed coefficients. The induced subgraph on four vertices of an n-cycle for n≥5 is a union of paths and has at most one perfect matching. Thus there are at most two admissible points.
 
 All cases preclude a regular polygon of even order at least six. For n=3, a hexagon is realized in layer two by the six points ±ζ_3^j: each negative root is the sum of the other two positive roots. Layer one has only four points. Finally, whenever k divides n the regularly spaced k vertices among the first layer give a solution. This proves the stated conditions.
+
+## Prior work and what is new
+
+- **Field restriction.** That the vertices of a regular $`k`$-gon in $`\mathbb Q(\zeta_n)`$ force $`\zeta_k\in\mathbb Q(\zeta_n)`$, i.e. $`k\mid n`$ or ($`n`$ odd and $`k\mid 2n`$), is standard; the field inclusion criterion is e.g. Lemma 2.6 of C. Huck, *A note on affinely regular polygons*, arXiv:0801.3218 (Eur. J. Combin. 2009). For $`n\in\{3,4,6\}`$ the grids lie in the triangular or square lattice, where the classical lattice arguments (crystallographic restriction; the posts of J. D. Hamkins linked in a comment on the question) already settle everything except the hexagon in the centered triangle, which the asker records.
+- **Mann's theorem.** H. B. Mann, *On linear relations between roots of unity*, Mathematika 12 (1965) 107–117, Theorem 1 (minimal rational relations among $`k`$ roots of unity have ratios of order dividing the product of the primes $`\le k`$), used here only for $`k\le4`$.
+- **What is new.** The pair-sum rigidity lemma for odd $`n\ge5`$ (sparse positive supports on the $`n`$-cycle) and the case analysis that excludes regular $`2d`$-gons ($`d\mid n`$ odd) with arbitrary center from the positive adjacent-ray grid. Searches of arXiv, Zenodo, MSE/MO and OEIS (recorded in the review report) found no earlier answer to the question; this is a negative search result, not a priority certificate.
+- **Computation.** None; the proof is purely algebraic (`computation_role: NONE`).
 
 ## Novelty and checks
 

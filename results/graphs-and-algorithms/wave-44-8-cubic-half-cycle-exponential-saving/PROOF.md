@@ -2,14 +2,15 @@
 > **Field:** Graphs, algorithms and games · **Source Year:** 2013
 > **Target / Source:** [MathOverflow 143882](https://mathoverflow.net/q/143882)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/replay-cubic-half-cycle-saving.py`](checks/replay-cubic-half-cycle-saving.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** Prior open-math-agents Lean proof gives 3*2^(k-2) for k=n/2 and random asymptotic; retained scope is the strictly smaller worst-case exponent 2^(59n/120).
+> **Scope & Prior-Work Credit:** McKay's question (MathOverflow 143882, 2013; also IML 2014 problem collection, Problem 8.1) records the random-graph average Θ((4/3)^n/n) and the trivial cycle-space bound 2^(n/2+2); a public Lean proof (PR 217301, Dec 2026) gives 3·2^(n/2−2), not an exponential saving. Retained new scope: the worst-case bound O(2^(59n/120)); the sharp growth rate stays open. The few-chord count is a weighted branching bound in the style of Eppstein's 2^(3n/8) Hamiltonian-cycle bound. *(Credit made precise by the verification campaign, 2026-12.)*
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-44-8.md)
 
 ---
 
 # An exponential saving for half-length cycles in cubic graphs
 
-**Theorem.** A simple cubic graph on n vertices has O(2^(59n/120)) simple cycles of length n/2. This is a universal exponential improvement over the cycle-space-scale 2^(n/2). It does not determine the sharp growth rate.
+**Theorem.** There is an absolute constant $`C`$ such that for every even $`n`$ and every simple cubic graph on $`n`$ vertices (not necessarily connected), the number of (unoriented) cycles of length exactly $`n/2`$ is at most $`C\cdot 2^{59n/120}`$. This is a universal exponential improvement over the cycle-space-scale 2^(n/2). It does not determine the sharp growth rate.
 
 This answers the upper-bound request in [Brendan McKay's 2013 MathOverflow question](https://mathoverflow.net/questions/143882/how-many-n-2-cycles-can-a-cubic-graph-have), not its broader “where is the truth?” The [public Lean result PR 217301](https://lefttosolve.com/p/mo-143882) gives a constant-factor bound 3·2^(n/2−2) and the random average Θ((4/3)^n/n); the former is not an exponential saving and the latter is not a worst-case upper bound. [Dvořák et al.](https://arxiv.org/abs/1907.12091) address degree-sequence bounds on the total number of cycles, a different quantity (indeed prisms can have total cycle count on the cycle-space exponential scale). No matching half-length exponential bound was located in the targeted literature and public Lean search. Priority is not certified.
 
@@ -34,3 +35,14 @@ For this fixed schedule the number of completions is at most 4·(4/3)^W·2^b. In
 A forced step may consume another scheduled bad step; this can only help the bound, since the 2^b allowance is nonincreasing. Thus, writing r=4/3, the branching inequalities needed are 2r^(-5/2)<1 (since (4/3)^5>4) and r^(-2)+r^(-3)=63/64<1. This proves the claimed induction. The initial measure is at most n, and there are 3n possible oriented initial edges.
 
 For q=floor(n/120)>0 there are at most (q+1)·(3k/q)^q schedules of up to q bad steps: use the elementary binomial bound (ek/q)^q and monotonicity up to q≤k/2 (the q=0 bound is one). Since x↦(3k/x)^x increases for 0<x≤q, (3k/q)^q≤180^(n/120)≤2^(8n/120). Including the 2^q allowance, all little-chord cycles number at most poly(n)·(4/3)^n·2^(9n/120). The strict numerical inequality (4/3)^12<2^5 gives log₂(4/3)+9/120<59/120, so the polynomial factor fits inside the remaining exponential gap. This proves the theorem.
+
+## Prior work and what is new
+
+- **Source.** B. McKay, [MathOverflow 143882](https://mathoverflow.net/q/143882) (3 Oct 2013, no answers): "what is a good upper bound on the number of cycles of length $`n/2`$" in a simple cubic graph; it records the random-cubic average $`\Theta((4/3)^n/n)`$, the trivial bound twice the cycle-space size $`2^{n/2+1}`$, and the maxima for $`n\le 24`$. The same problem is Problem 8.1 (problem session of 19 March 2014) in K. Markström, *Problem collection from the IML programme: Graphs, Hypergraphs, and Computing*, arXiv:1511.00270.
+- **Public Lean result.** The page [lefttosolve.com/p/mo-143882](https://lefttosolve.com/p/mo-143882) (PR 217301, dated 2026-12-07, statement still under review) proves $`3\cdot 2^{n/2-2}`$ for every cubic graph on $`n=2k`$ vertices, $`k\ge3`$, and the random average. Neither is an exponential saving over $`2^{n/2}`$.
+- **Methods.** The many-chord part is the cycle-space counting behind McKay's trivial bound, applied to the complement of the cycle. The few-chord part is a weighted branching (measure-and-conquer) bound of the kind D. Eppstein used to show that cubic graphs have $`O(2^{3n/8})`$ Hamiltonian cycles (*The traveling salesman problem for cubic graphs*, J. Graph Algorithms Appl. 11 (2007) 61–81, arXiv:cs/0302030). The total number of cycles of a cubic graph can be of the cycle-space order (Entringer–Slater; Aldred–Thomassen give the factor 15/16), so the saving must use the length $`n/2`$.
+- **What is new.** The split by number of chords and the scheduled branching bound $`4(4/3)^W2^b`$, giving the first exponential saving $`O(2^{59n/120})`$ that the review could find. The exponent $`59/120\approx0.4917`$ is only slightly below $`1/2`$ and far from the random value $`\log_2(4/3)\approx0.415`$.
+
+## Reproducibility
+
+`python3 checks/replay-cubic-half-cycle-saving.py` (Python 3, standard library only; about 5–20 s) prints `108 cubic inputs, 1510712 scheduled search states, 8640 rooted cycles, 646 padding images` and exits 0. On 108 random cubic graphs with $`n\le16`$ it checks the inequality $`\#\text{completions}\le4(4/3)^W2^b`$ at every reachable search state (in exact integer arithmetic), that every $`n/2`$-cycle is found by the scheduled search with at most as many bad steps as chords, and, for $`n\le12`$, that the padding map is at most two-to-one. **Role: SANITY-ONLY**; the proof does not rely on it.

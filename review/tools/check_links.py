@@ -23,10 +23,11 @@ def main():
     bad = 0
     for f in filter(None, files):
         p = os.path.join(ROOT, f)
-        if not os.path.exists(p):
+        if not os.path.exists(p) or f.startswith("review/pruned/"):   # reports of removed entries
             continue
         text = open(p, encoding="utf8").read()
         text = re.sub(r"```.*?```", "", text, flags=re.S)
+        text = re.sub(r"\$`[^`\n]*`\$", "", text)  # GitHub inline math
         for t in links(text):
             target = unquote(t.split("#")[0])
             if not target:

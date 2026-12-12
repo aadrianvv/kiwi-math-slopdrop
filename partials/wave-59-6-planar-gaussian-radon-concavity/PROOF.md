@@ -2,8 +2,9 @@
 > **Field:** Analysis, probability and optimization · **Source Year:** 2025
 > **Target / Source:** [arXiv:2507.01353](https://arxiv.org/abs/2507.01353)
 > **Verification Status:** 🖥️ Computer-assisted proof; computation bundled ([`checks/gaussian-radon-dimension-three.py`](checks/gaussian-radon-dimension-three.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** Credits Chan et al. (2025, n=d+2) and EvidencePress (n=d+3 log-concavity); retained scope is strictly ordinary concavity in d=2,3 at n >= d+4.
+> **Scope & Prior-Work Credit:** Credits Chan et al. (2025; DCG 2026, n=d+2) and the unrefereed EvidencePress candidate (Nov 2026, n=d+3 log-concavity); retained scope is strict ordinary concavity in d=2,3 at n >= d+4.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-59-6.md)
 
 ---
 
@@ -45,7 +46,9 @@ Here A>0 because its numerator is at least 8+m²−3m>0 for integer k≥2 and m�
 [(k²+km−2k−m−1)(2k²+2km²+2km+2k+m³+2m²+m)]/[k(k+1)(k+m)(k+m+1)].
 The first factor is k(k−2)+(k−1)m−1, nonnegative except k=2,m=0; in that case direct substitution gives AZ+CS−Db=8. This proves convexity. Taking q=1−p gives concavity and, since q is nonnegative, log-concavity. The Gaussian comparison is strict and thus gives strict concavity at every interior index.
 
-## Scope and prior art
+## Prior work and what is new
+
+The conjecture is Conjecture 7.2(2) of Chan–Kalai–Narayanan–Ter-Saakov–White, *Unimodality for Radon partitions of random vectors*, arXiv:2507.01353, published in Discrete Comput. Geom. (2026), [doi:10.1007/s00454-026-00870-6](https://doi.org/10.1007/s00454-026-00870-6) (same numbering); their Theorem 1.1 (ultra log-concavity of the Radon-partition distribution) gives the case n=d+2. The case n=d+3 is claimed in [*A one-point extension of Gaussian Radon log-concavity*](https://evidencepress.org/releases/gaussian-radon-one-point-extension/) (Evidence Press, 6 Nov 2026, anonymous, AI-assisted, self-described as an unrefereed candidate awaiting verification; Zenodo 10.5281/zenodo.23997793); this entry does not depend on it, but the spatial case n=6 rests on it alone. The problem is restated for n≥d+3 as clopen OP-00268 (from AIM Open Applied Problems, entry 598). White, arXiv:2507.05449, expresses such Radon-partition probabilities through conic intrinsic volumes but does not address log-concavity in k.
 
 The source proves the unique-Radon case n=d+2, and the already public EvidencePress result covers n=d+3. Neither is claimed here; for d=2 our new regime is n≥6. The projection-sweep equivalence between planar k-sets and k-edges is classical. The novelty candidate is the convexity lemma and its all-order planar application. The original paper, EvidencePress result, exact-target/registry, indexed public GitHub/Lean and nearby Gaussian k-set literature were checked; no matching general planar concavity proof surfaced. The conjecture for still-uncovered higher-dimensional families is not claimed.
 
@@ -88,3 +91,7 @@ Its paired kernel again has the form P(x)+x^(n−5)x²P(1/x), up to a positive f
 It is positive at n=12 and stays positive, since 2^n/[n(n+6)] is increasing and so is the product (n−11)(n−8). For n=7,...,11 the companion code encloses just the edge second difference in the original spatial formula, including its 2/binom(n,k) part. It uses exact rational upper and lower bounds on Gaussian masses from the alternating Taylor series for the error integral (128 terms), Machin's formula for π, and monotone endpoint envelopes for the moments at mesh 1/128. The finite tail over |x|>6 is included in the upper bound. All five lower bounds are positive. Orders n=5 and n=6 are the previously known unique-Radon and one-extra-point families, and are not necessary for the new scope.
 
 **Combined classification:** proves strict ordinary concavity for the original probabilities in dimensions two and three for all n≥d+4; the all-dimensions conjecture remains open. The stronger ordinary concavity claims above apply only as proved; no novelty credit for the prior n=d+2 or n=d+3 log-concavity.
+
+## Reproducibility
+
+Role: **THEOREM-CRITICAL** for the three-dimensional extension (the planar theorem uses no computation). Command (from this directory): `python3 checks/gaussian-radon-dimension-three.py` (needs `sympy`; exact rational arithmetic; about 30 s, one core). It (i) builds the lower bound $`2Ab+CS-D`$ from the displayed $`A,C,D`$ and the retained neighbouring binomial ratios, checks the denominator, and checks that the numerator has only nonnegative coefficients after $`k\mapsto k+3`$ and after $`k=2,\ m\mapsto m+2`$ (this is the convexity of $`T_k(M;w_2)`$ for $`M\ge6`$); (ii) encloses the full edge second difference $`p_1+p_3-2p_2`$ of the spatial formula for $`n=7,\dots,11`$ with certified rational bounds (Machin enclosure of $`\pi`$, 128-term alternating series for $`\Phi`$, mesh $`1/128`$ on $`[-6,6]`$, tail mass added to the upper bound). Expected output: `Positive benchmark expansions: 63 9 terms.` then five lines `n certified lower bound on edge second difference …` with values about 0.0770, 0.0940, 0.1158, 0.1387, 0.1608 for n = 7,…,11. The code takes the closed forms of $`T_k(M;w_2)`$ and the coefficients $`A,C,D`$ as given; those are derived by hand above.

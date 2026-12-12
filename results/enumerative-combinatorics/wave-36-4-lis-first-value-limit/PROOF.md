@@ -353,6 +353,8 @@ uniform-integrability argument giving $`\mathbb E M_n/\sqrt n\to e\,E_1(1)`$. Se
 December 2026 (arXiv full-text and listing queries on the statistic, MO 510614 and its
 answers, the public registry) found no earlier statement of this limit law.
 
+Zenodo record (added in the verification campaign, 11 December 2026): the same theorem for $`M_n`$ is stated in Z. He, *The minimum first label of a longest increasing subsequence*, Zenodo [10.5281/zenodo.25038350](https://doi.org/10.5281/zenodo.25038350) (record created 10 December 2026, after this collection's public release), Theorem 1: $`M_n/\sqrt n\to Y`$ in distribution with $`P(Y>s)=e^{-s}/(1+s)`$ and $`\mathbb E M_n\sim e\,E_1(1)\sqrt n`$. The record uses the same route (an exact-size Poisson coupling, Cator–Pimentel stabilization of the extremal first atom, first-change rate $`1+x`$ of the leftmost Hammersley particle) and also proves convergence of every positive moment, by a Plancherel-growth tail bound. Specific to this entry: the joint limit of $`(R_n,M_n)/\sqrt n`$, the limit $`\mathbb E R_n/\sqrt n\to1`$ from the insertion identity, and the uniform-integrability argument by interval concavity.
+
 ## Reproducibility
 
 The proof is computer-free; every bundled computation is **SANITY-ONLY**.

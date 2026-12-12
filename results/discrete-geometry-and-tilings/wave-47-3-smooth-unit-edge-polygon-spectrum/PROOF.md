@@ -4,6 +4,7 @@
 > **Verification Status:** 🖥️ Computer-assisted proof; computation bundled ([`checks/check-smooth-unit-polygons.py`](checks/check-smooth-unit-polygons.py)) · Lean 4 not started
 > **Scope & Prior-Work Credit:** [Reclassified UP to External] Both primitive-edge spectrum and cyclic prescribed-length questions were explicitly asked in MO 308307 (Mellon, 2018). Credits prior bare disproof (open-math-agents PR #73183) and finite baseline (arXiv:1001.0514). Bundled finite fan certificate replay included.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-47-3.md)
 
 ---
 
@@ -12,6 +13,8 @@
 **Exact classification follow-up to [Mellon (2018), MathOverflow 308307](https://mathoverflow.net/questions/308307/2-dimensional-smooth-lattice-polytopes-with-minimal-edge-lengths).** A smooth lattice polygon with every edge primitive and with exactly $`k\ge3`$ edges exists if and only if $`k\notin\{5,7,11\}`$. For arbitrary prescribed cyclic positive lattice lengths, a finite family of explicit equality/divisibility tests also decides existence and constructs a polygon on success. Lattice length is one less than the number of lattice points on the edge.
 
 The bare negative answer to the original universal question has already been formalized in [public Lean PR 73183](https://github.com/lefttosolve2/open-math-agents/pull/73183), see [precise statement](https://lefttosolve.com/p/mo-308307), and the original comments already suspected the heptagon obstruction. We do not count their negative answer as new. The contribution asserted here is the complete spectrum, together with the direct criterion at prescribed lengths; the geometric ingredients are classical (see below).
+
+**Source questions (MO 308307, Mellon, August 2018).** "For each integer $`k\geq 3`$, does there exist a full-dimensional, 2-dimensional, smooth lattice polytope $`P`$ with $`k`$ edges, such that each edge contains only two lattice points (i.e. only its vertices)?" and "More generally: if we are given integers $`a_1,\ldots,a_k\geq 2`$, does there exist [such a] $`P`$ with $`k`$ edges, such that for each $`i`$, the $`i`$'th edge of $`P`$ (in cyclical order) contains precisely $`a_i`$ lattice points?" Smooth means that at every vertex the primitive edge directions form a basis of $`\mathbb Z^2`$. The first question is answered by the spectrum $`k\notin\{5,7,11\}`$; the second is answered by a finite decision procedure (lengths $`b_i=a_i-1`$; at most $`k\cdot 4\,\mathrm{Cat}`$-many divisibility tests, see below), not by a closed-form criterion.
 
 ## Primitive directions and an explicit finite criterion
 
@@ -66,7 +69,28 @@ For a single unimodular cone, let $`W_s`$ list the possible $`s`$ inserted ray c
 
 For a count cross-check, $`W_s`$ has Catalan size and the template total is $`[t^{k-4}]C(t)^4`$. In particular the 11-edge computation is exhaustive over all possible integer fan parameters, not a bounded coordinate search. The core replay also computes the exact rows at 9 and 13, and checks constructive witnesses against convexity and smoothness.
 
-## Scope and prior checks
+## Reproducibility
+
+`python3 checks/check-smooth-unit-polygons.py` (run from this entry directory; standard library only; about 0.5 s) prints
+
+```
+k=5, fan templates=4, x-balanced=0, closed=0
+k=7, fan templates=48, x-balanced=0, closed=0
+k=11, fan templates=7072, x-balanced=84, closed=0
+k=9, fan templates=572, x-balanced=16, closed=16
+k=13, fan templates=90440, x-balanced=800, closed=120
+90 paired-insertion constructions and weighted polygon geometry checks passed.
+```
+
+Role: THEOREM-CRITICAL for the exclusion of $`k=5,7,11`$ (the enumeration of all $`[t^{k-4}]C(t)^4`$ templates with exact integer arithmetic, its count asserted against the Catalan formula); the constructions for 9, 13 and the paired insertions, and the weighted examples, are SANITY checks of statements also verified by hand.
+
+## Prior work and what is new
+
+- Classification of complete smooth two-dimensional fans (Oda; as used in Bogart et al., arXiv:1010.3887, items (1)–(2) before Lemma 24, and Lorenz, arXiv:1001.0514, §3, "Theorem (Tadao Oda)"): every such fan other than that of $`\mathbb P^2`$ is, up to $`GL_2(\mathbb Z)`$, obtained from a Hirzebruch fan by successive stellar subdivisions. This and the edge-length/closure description of smooth polygons are classical; Lorenz also reconstructs a polygon from a fan and its edge lengths.
+- The negative answer to the first question ("not every $`k`$") was suspected in the MO comments (Dall, 2018: no heptagon in Lorenz's list of smooth polygons with at most 12 lattice points) and proved with a Lean-checked proof by an AI agent on Left to Solve (2026-11-29; status there: proof accepted, statement under review).
+- **What is new here:** the exact spectrum ($`k\notin\{5,7,11\}`$, with the exhaustive 11-gon exclusion and the constructions for 9, 13 and all larger odd $`k`$), and the one-divisibility-test-per-template decision procedure for prescribed lengths.
+
+### Scope and prior checks
 
 - [Lorenz](https://arxiv.org/abs/1001.0514) and [Bogart et al.](https://arxiv.org/abs/1010.3887) give the fan machinery and lists bounded by *total* lattice points; this is not a classification by the number of primitive edges, since interior lattice points can be arbitrarily numerous as that edge number grows.
 - [Lean statement and prior result](https://lefttosolve.com/p/mo-308307) only negate existence for all $`k`$; they do not state the full spectrum or the weighted test.

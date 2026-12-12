@@ -19,7 +19,7 @@ Run the following using Python 3 from this directory. The symbolic clustered-maj
 | `colorful-eight-regular-exact-replay-2026-12-05.py` | Same no-cut conclusion and exact strict regular scoring margin 7131 for a second grouping of the same input. |
 | `colorful-three-nonhierarchical-minimal-replay-2026-12-05.py` | No feasible first cut, minimum determinant 1, exact regular scoring margin 999935. |
 | `check-fixed-halving-certificates.py` | The 15 listed eight-group line-avoidance directions avoid every corresponding exact bad box. |
-| `colorful-factor-switch-3d-counts-2026-12-05.py` | All 2, 3, 9 and 80 terminal rainbow palettes at counts 9, 12, 15 and 30; all 53 and 785 hard ordinary palettes at counts 12 and 30. |
+| `colorful-factor-switch-3d-counts-2026-12-05.py` | THEOREM-CRITICAL (counts 9, 12, 15, 30 at size three; 12, 30 at all sizes): All 2, 3, 9 and 80 terminal rainbow palettes at counts 9, 12, 15 and 30; all 53 and 785 hard ordinary palettes at counts 12 and 30. |
 | `colorful-eight-realized-bad-fair-zero-2026-12-05.py` | A general-position bad fair zero with Hall capacity 10 for 11 points; exact weak separators for the repair. |
 | `colorful-eight-all-coarsenings-exact-replay-2026-12-05.py` | 4,139 proper coarsenings and 271,249 eligible assignments; 155 separated assignments with multiple pools, no single-pool repair. |
 | `colorful-eight-two-chart-padding-exact-certificate-2026-12-05.py` | Original bad diagram, exact strict new chart and connected A-incidence graph; all point quadruples in the base input affinely independent. |

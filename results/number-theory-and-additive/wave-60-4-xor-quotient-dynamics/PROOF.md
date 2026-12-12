@@ -4,6 +4,7 @@
 > **Verification Status:** ✅ Lean 4 verifies the exact parity criterion, odd zero-orbit formula, all-start even-divisor classification, dyadic paths, and fixed-point parametrization and count. [Lean scope and replay](../../../formalization/SCOPES.md).
 > **Scope & Prior-Work Credit:** OEIS A182418 records problem and data; retained scope is the exact orbit classification.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-60-4.md)
 
 ---
 
@@ -43,4 +44,8 @@ d\cdot 2^{1+v_2(r)}-r,\qquad 1\le r\le d.
 
 Indeed $`x>0`$ is fixed iff $`\lfloor x/d\rfloor=x\mathbin{\mathrm{xor}}(x-1)=2^{k+1}-1`$, where $`k=v_2(x)`$. Write $`x=d2^{k+1}-r`$. The quotient condition is precisely $`1\le r\le d`$, and the valuation condition is precisely $`v_2(r)=k`$. This gives a bijection. The fixed-point count is companion to the divergence result, not a second slot.
 
-A direct integer replay cross-checks the inversion, block decomposition and fixed-point identities for a finite selection of divisors. No case sweep is used in the theorem.
+No case sweep is used in the theorem. The "direct integer replay" of the inversion, block decomposition and fixed-point identities mentioned in the draft is not bundled; every statement above is instead checked in Lean 4 (`formalization/KiwiLean/Wave60_4.lean`: `zero_orbit_diverges_iff_even`, `odd_zero_orbit`, `divisor_six_zero_orbit_diverges`; `Wave60_4Orbits.lean`: `classify_even_seed`, `unbounded_iff_zero_tail`, `dyadic_block_unique_exit`, `dyadic_path`, `fixed_parameter`, `all_fixed_parameter`, `fixed_count`; see [`formalization/SCOPES.md`](../../../formalization/SCOPES.md)). Computation role: **NONE**.
+
+## Prior work and what is new
+
+The question is the conjecture "As n -> infinity, a(n) -> infinity" in [OEIS A182418](https://oeis.org/A182418) (Ratushnyak, 2012). The same statement is recorded without proof for the divisors 2, 4 and 8 in [A182310](https://oeis.org/A182310), [A182417](https://oeis.org/A182417) and [A182419](https://oeis.org/A182419); for 2 and 8 those entries already note that a(n−1) is recoverable from a(n) (the C program of A182310 tests the reversion), which is the injectivity mechanism used here, and for d=2 the map T_2 is the binary Gray code. Invertibility of x ↦ x xor (x≫j), i.e. d=2^j, is the standard xorshift fact. What this writeup adds is the triangular-inversion argument for every even d (in particular d=6, the open OEIS case), the exact parity criterion with the odd-d fixed tail, the classification of all seeds for even d, and the fixed-point parametrization. No earlier proof for d=6 or general even d was found (OEIS, MathOverflow/MSE, arXiv searches; see the review report).

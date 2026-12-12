@@ -2,8 +2,9 @@
 > **Field:** Number theory and additive combinatorics · **Source Year:** 2025
 > **Target / Source:** [Andrews–El Bachraoui (2025), Open Problem 1 (arXiv:2507.09276)](https://arxiv.org/abs/2507.09276)
 > **Verification Status:** 🟢 Lean 4 plus documented exact external replay · [exact scope and replay](../../../formalization/SCOPES.md)
-> **Scope & Prior-Work Credit:** Andrews–El Bachraoui (2025, p. 10) already record negative examples at m=5; retained contribution is the uniform proof for all m > 4 with k=2 (distinct from public D’ and C’(2,4) positivity results).
+> **Scope & Prior-Work Credit:** Andrews–El Bachraoui (2025, §8, p. 10) already record negative coefficients at m=5 (first at n=688); retained contribution is the uniform negative answer for all m > 4 with k=2. Positivity of C′(2,m) for m ≤ 3 is their Theorem 2, m=4 is their (open) Conjecture 2; the later positivity proof of Chern–Wang (arXiv:2601.19845) concerns C′(k,1), a different family.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/audit-1-1.md)
 
 ---
 
@@ -135,4 +136,26 @@ The decimal comparisons in the analytic bounds can also be replayed with outward
 
 Run `python3 analytic-andrews-finite.py` (add `--all` for all witnesses). It forms $`F_j`$ with exact integer arrays and independent truncated numerator and denominator updates. For each of $`5,\ldots,9999`$ it finds an actual negative coefficient, using the $`j\le2`$ formula when available and the full source sum through index 5000 for the other cases. No approximation or empirical threshold is used; those cutoffs are certified by explicit witnesses and the inequality above.
 
-**Scope and priority:** The paper already gave a negative coefficient for $`m=5`$, and the related positivity result at $`m=4`$ is prior. The new claim here is the uniform negative answer for integers $`m>4`$ to Open Problem 1, not a result about the distinct $`D'`$-family.
+**Scope and priority:** The paper already gave a negative coefficient for $`m=5`$. Positivity for $`m\le 3`$ is the source's Theorem 2 and positivity at $`m=4`$ is the source's Conjecture 2 (not, as far as the 2026-12 search found, proved anywhere). The new claim here is the uniform negative answer for integers $`m>4`$ to Open Problem 1, not a result about the distinct $`D'`$-family.
+
+## Prior work and what is new
+
+*Added by the verification campaign (2026-12).*
+
+- **Source.** Andrews–El Bachraoui, *Certain positive $`q`$-series and inequalities for two-color partitions*, arXiv:2507.09276v1 (July 2025). Equation (1.2) defines $`\sum_n C'(k,m,n)q^n=\sum_{n\ge0}q^{m(2n+1)}(q^{2n+2},q^{2n+2k};q^2)_\infty/(q^{2n+1};q^2)_\infty^2`$; §8, Remark 2 reports that $`C'(2,5,n)`$ oscillates, with first negative values at $`n=688,690,692,887,\dots`$, and asks (Open Problem 1, p. 10): *are there any positive integers $`m>4`$ for which the series $`\sum_n C'(2,m,n)q^n`$ is positive?* The answer proved here is **no**. The $`m=5`$ witness found by the bundled replay is $`n=688`$, matching the source.
+- **Later literature (searched 2026-12).** Chern–Wang, arXiv:2601.19845 (Jan. 2026), prove the source's Conjecture 1 (positivity of $`C'(k,1)`$ for all $`k`$); Banerjee–Bringmann–Keith, arXiv:2601.04014, treat the same $`m=1`$ family for $`5\le k\le10`$; Shen, arXiv:2612.10649, gives combinatorial positivity results for related refinements. None of these addresses $`C'(2,m)`$ with $`m>4`$, and no resolution of Open Problem 1 was found.
+- **Standard ingredients.** Gauss's triangular-number identity $`\sum_{u\ge0}q^{T_u}=(q^2;q^2)_\infty/(q;q^2)_\infty`$; the radial Fourier transform of $`(R^2-|x|^2)_+^{j}`$ in $`\mathbb R^2`$, which follows from Sonine's finite integral [DLMF 10.22.19](https://dlmf.nist.gov/10.22.E19) with $`\mu=0,\ \nu=j`$ and Poisson summation for a continuous compactly supported function with absolutely summable transform; DLMF 10.17.1, 10.17.3 and the real-argument error bounds of DLMF §10.17(iii).
+- **What this writeup adds.** An effective Poisson–Bessel lower bound on $`|f_2(r)|`$ at a phase-selected odd index, giving a negative coefficient for every $`m\ge10000`$, plus an exact integer replay covering $`5\le m\le 9999`$. Together they settle Open Problem 1 negatively.
+
+## Reproducibility
+
+*Added by the verification campaign (2026-12).* The finite range $`5\le m\le9999`$ rests on computation (**THEOREM-CRITICAL**): `checks/analytic-andrews-finite.py --all` lists one negative coefficient per $`m`$, and `checks/analytic-andrews-finite-lean-mirror.py` recomputes each from the integer recurrence that Lean proves equal to the source coefficients (the premise `FiniteWitnessCheck` of `formalization/KiwiLean/Audit1_1Finite.lean`). `checks/analytic-andrews-constants.py` replays the decimal comparisons above in outward rational arithmetic, and `checks/analytic-andrews-source-crosscheck.py` recomputes 205 witnesses directly from the infinite-product factors (both **SANITY-ONLY** given the Lean check). From `checks/`, standard-library Python 3:
+
+```
+python3 analytic-andrews-finite-lean-mirror.py   # ~2 s; "Exact Lean recurrence replay passed at all 9995 finite multiplicities."
+python3 analytic-andrews-constants.py            # <1 s; "All analytic numeric comparisons certified with outward rational bounds."
+python3 analytic-andrews-source-crosscheck.py    # ~2 s; "... independently verified 205 witness coefficients through degree 1254."
+python3 analytic-andrews-finite.py --all | sha256sum   # ae4c4a038978746f1fe93f4af5367a6c59acaf4bc4bb9f5f010e4f5607b2d790
+```
+
+The Lean replay and its four named premises are described in [`checks/LEAN-REPLAY.md`](checks/LEAN-REPLAY.md).

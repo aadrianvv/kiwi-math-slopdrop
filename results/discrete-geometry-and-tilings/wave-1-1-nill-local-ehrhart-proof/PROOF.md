@@ -4,6 +4,7 @@
 > **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Supporting Proofs:** [`supporting/01b-Nill-linear-width-rate.md`](supporting/01b-Nill-linear-width-rate.md), [`supporting/01-Nill-independent-audit.md`](supporting/01-Nill-independent-audit.md)
 > **Scope & Prior-Work Credit:** Nill (2026) Thms. 1.1–1.2 prove the ordinary-h* case for all lattice polytopes and the local case for simplices, and pose Conj. 1.3; retained scope is the proof of Conj. 1.3 for all lattice polytopes, with a sharp uniform coefficientwise rate $`O_d(w^{-1})`$.
+> **Independent overlapping work.** This result was also obtained independently by Zixuan He ([Zenodo 10.5281/zenodo.24858577](https://doi.org/10.5281/zenodo.24858577)) as part of a large-scale rapid publication campaign preceding the public release of this collection. The present proof was developed independently under a research workflow prioritizing mathematical review, reproducibility, and formal verification over speed of publication. The accompanying Lean 4 formalization is original to this project.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-1-1.md)
 
@@ -163,6 +164,8 @@ For sharpness take $`P=m\Delta_d`$, where $`w=m`$. A coordinate facet $`F=m\Delt
 - [Averkov–Hofscheier–Nill, Manuscripta Math. 170 (2023)](https://link.springer.com/article/10.1007/s00229-021-01363-x), Corollary 2.2: every convex body $`K\subseteq\mathbb R^d`$ contains an $`\mathbb R`$-unimodular copy of $`\frac{\mathrm{width}(K)}{\mathrm{Flt}(d)\,d}\Delta_d`$.
 - What is new: the statement of Nill's Conjecture 1.3 for arbitrary lattice polytopes, with a uniform coefficientwise rate $`O_d(w^{-1})`$ that is sharp. The two ingredients not in Nill's note are (i) the mesh/staircase regular subdivision in §§1–3 and (ii) the bound (1) of the toric face contributions by facet volume together with $`\sum_G V(G)=O_d(V(P)/w)`$ in §4.
 - Searches (December 2026 campaign): arXiv API title/abstract queries "lattice width" + real-rooted, "local h*" + width, "box polynomial" + width, author Nill + "large width"; web search for the conjecture. Only Nill's note was found; no later proof of Conjecture 1.3 was located (negative search result, not a priority certificate).
+
+- Zenodo record (added in the verification campaign, 11 December 2026): the same theorem is stated in Z. He, *An Eulerian limit for local Ehrhart polynomials at large lattice width*, Zenodo [10.5281/zenodo.24858577](https://doi.org/10.5281/zenodo.24858577) (record created 5 December 2026). Its Theorem 2 is Nill's Conjecture 1.3 for every full-dimensional lattice polytope, and its Theorem 1 is the coefficientwise limit $`\ell^*(P;t)/\mathrm{vol}(P)\to A_d(t)`$ with error $`O_d(w^{-1})`$. The record bounds the toric face contributions by normalized facet volumes and the total facet volume by a constant times $`V(P)/w`$, as in §4 here. Not in the record: the sharpness of the exponent (§4.4) and the proof by the mesh/staircase subdivision in §§1–3.
 
 ## Reproducibility
 

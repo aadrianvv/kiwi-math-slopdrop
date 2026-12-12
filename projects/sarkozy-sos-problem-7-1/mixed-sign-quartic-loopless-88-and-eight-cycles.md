@@ -1,5 +1,16 @@
 # Loopless quartic residuals: $`c\ge88`$, and no eight-edge graph for $`c\le92`$
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/p3e.md)
+
+## Statement (added in the verification campaign)
+
+This concerns the opposite-pair quartic case of [Sárközy–Sós (1997), §7, Problem 7.1, p. 145](https://users.renyi.hu/~sos/1997_On_additive_representation_functions.pdf#page=17). Let $`a,b`$ be coprime positive integers, let $`A\subseteq\mathbb Z_{>0}`$ be infinite, and let $`R(n)`$ be the number of **ordered** quadruples $`(x_1,x_2,y_1,y_2)\in A^4`$ with $`ax_1+ax_2-by_1-by_2=n`$. Suppose $`R(n)=c`$ for all sufficiently large $`n`$, with $`c`$ a finite positive integer, and suppose the *loopless hypothesis*: $`a`$ is even, or $`a`$ is odd and $`A`$ omits some residue class modulo $`a`$. Then:
+
+1. $`4\mid c`$ and $`c\ge88`$ (so $`c\in\{88,92,96,\dots\}`$). The bound $`c\ge80`$ and the divisibility are proved in [the structural note](quartic-loopless-structural-proof.md); this note excludes $`80`$ and $`84`$.
+2. If $`c\le92`$, then for every sufficiently large $`k`$ in the loopless progression, the residual graph of $`h(k)`$ (defined in the structural note) is empty, a single four-cycle, or a single six-cycle; in particular it never has eight edges, and $`B(M)\le4`$ for every represented sum $`M`$ in the progression.
+
+For $`(2,2,-3,-3)`$ the hypothesis holds automatically ($`a=2`$), so $`c\ge88`$ is an unconditional necessary condition there. **Neither statement shows that an eventual constant exists, and neither excludes $`c=88`$ or $`c=92`$.** For odd $`a`$ the results are conditional on $`A`$ omitting a residue class modulo $`a`$.
+
 Follow-up to [Quartic structural experiments](quartic-loopless-structural-proof.md). Let $`a,b`$ be coprime positive integers. Use its loopless progression (available if $`a`$ is even, or if $`a`$ is odd and $`A`$ omits a class modulo $`a`$). Keep its notation $`R,g,h,B(M)`$, and let $`l(k)`$ count the distinct positive labels of the residual graph at $`k`$. The ordered count $`R(n)`$ is assumed eventually equal to the positive integer $`c`$.
 
 ## Eight extra tuples rule out 80 and 84
@@ -62,3 +73,11 @@ Choose one sufficiently high $`u\in A`$ after a gap long enough for both sums. B
 But the original graph contains both $`p_0+2e`$ and $`q_0+4e`$ in either shape. This pair has sum $`M_\mathrm{large}+2e`$, so the label $`u+2be/a`$ supplied by the small-step anchor creates an extra edge at $`au-bM_\mathrm{large}`$. This contradicts the three-label list at the large-step anchor.
 
 Hence $`h(k)\ne16`$ for any sufficiently high loopless $`k`$. The only positive possibilities are $`h=8,12`$, each a single even cycle. Anchoring again also improves $`B(M)\le4`$ for all represented sums in this progression. This does not yet rule out $`c=88,92`$: in particular a six-cycle with five distinct labels now fits the bound $`c\ge4h+8l`$.
+
+## Prior work and what is new (verification campaign)
+
+No earlier treatment of eventual constants for the opposite-pair quartic $`(a,a,-b,-b)`$, or of the benchmark $`(2,2,-3,-3)`$, was located (searches in the [report](../../review/reports/p3e.md)). Rué's theorem on repeated coefficients ([Rué 2013, Thm. 1](https://doi.org/10.1016/j.ejc.2013.05.017)) excludes positive lists whose multiplicities share a factor, by a generating-function argument that does not extend to mixed signs; it does not decide this case. The divisibility $`4\mid c`$ uses the classical diagonal-pairing parity argument (as for $`a+a'`$, cf. [Dirac 1951](https://doi.org/10.1112/jlms/s1-26.4.312) and [Rué–Spiegel 2020, §1](https://arxiv.org/abs/1802.07597)). The residual-graph method, the anchored inequality $`c\ge4h+8l`$, the bound $`c\ge88`$ and the eight-edge exclusion are the contribution of these two notes. They are partial necessary conditions on a problem that remains open for this form.
+
+## Reproducibility (verification campaign)
+
+The proofs use no computation; the eight-cycle classification is done by hand. `python3 checks/p3e_eight_cycle_check.py` (SANITY-ONLY, standard library, under 1 s; see [`checks/REPLAY-P3e.md`](checks/REPLAY-P3e.md)) re-enumerates the four proper cyclic words with their alternating counts, re-derives the two rows of the walk table, and finds by brute force (coordinates up to 14) that the only eight-edge single-cycle graphs with sum multiplicities $`3,3,2`$ are the two stated shapes up to scaling.

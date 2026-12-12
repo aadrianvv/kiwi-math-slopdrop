@@ -1,5 +1,7 @@
 # Four colorful groups in three dimensions, including rainbow triangles
 
+> **Verification campaign (2026-12):** VERIFIED (as part of the three-dimensional count chain, group P1b) — [report](../../review/reports/p1b.md)
+
 The remaining group-size-three case of the four-group problem in R³ reduces to a new one-sided lemma: twelve points in four colors of size three always have a strictly separable rainbow triple. Unlike the failed first-bisection approach, this peels one group and leaves a three-group instance. Together with the earlier all-k≥4 result, this covers every feasible four-group profile in R³. No computer certificate is used.
 
 ## Rainbow cap lemma
@@ -25,3 +27,7 @@ Feasibility here means that every color has at most four points. Merge whole col
 - For (3,3,3,3), peel the rainbow triple using the lemma. The other nine points still have every class of size at most three, hence are feasible for three rainbow groups. Apply the three-group case of the prime proof to them. Hull separation from the peeled group is guaranteed by the strict first plane.
 
 Undo all mergers. Note that for the terminal merged profiles with at most four colors, the existence conclusion itself is credited to [Kano–Kynčl (2015), Theorem 4](https://arxiv.org/abs/1503.06856); our distinct ingredient here is the one-sided rainbow-triple peeling lemma above.
+
+## Prior work and what is new
+
+Every case treated in this note is already covered by [Kano–Kynčl, Theorem 4](https://arxiv.org/abs/1503.06856) (at most d+1=4 colors, each of size at most n) together with merging: at n=4 every terminal rainbow palette has at most four classes. So four rainbow groups in R³ are **known**; the count chain may cite Kano–Kynčl directly. What this note adds is an alternative proof of the (3,3,3,3) case by the one-sided rainbow cap lemma, which was read for coherence only in the 2026-12 review.

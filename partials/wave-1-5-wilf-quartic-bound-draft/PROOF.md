@@ -3,14 +3,17 @@
 > **Target / Source:** [Wilf’s original problem](https://doi.org/10.1080/00029890.1978.11994639)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Supporting Proofs:** [`supporting/05-wilf-quarter-density-preliminary-proof.md`](supporting/05-wilf-quarter-density-preliminary-proof.md), [`supporting/05-wilf-quartic-independent-audit.md`](supporting/05-wilf-quartic-independent-audit.md), [`supporting/05-wilf-high-type-separation.md`](supporting/05-wilf-high-type-separation.md)
-> **Scope & Prior-Work Credit:** Credits Moscariello–Sammartano (2014) and Eliahou (2024, e >= m/4 when m/c); retained scope is the explicit all-m effective condition without generator-order hypotheses and the nondivisible-c case.
+> **Scope & Prior-Work Credit:** Extends Moscariello–Sammartano (2014) and Chatterjee–Mandal–Mohan (2026, Thm 1.3: m ≳ ρ⁴/2 when m/gcd(m,a₂) ≥ ρ) by removing the arithmetic hypothesis, with the larger threshold m ≥ 12ρ⁴; the supporting quarter-density note extends Eliahou (2024 announcement, e ≥ m/4 when m | c) to all conductors for m ≥ 414; ρ ≤ 3 is Eliahou (2020). Svoray (arXiv:2612.15621) bounds all counterexamples by an absolute, astronomically large m, which does not cover the explicit range here.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-1-5.md)
 
 ---
 
 # Arithmetic-free quartic threshold for Wilf (draft)
 
-**Theorem.** For a numerical semigroup of multiplicity m and embedding dimension e, put ρ=ceil(m/e). If ρ≥4 and m≥12ρ⁴, then Wilf's inequality holds. In particular Wilf holds for e≥C m^(3/4) for a sufficiently large absolute constant C. Cases ρ≤3 follow from Eliahou. This supersedes the growth-order statements of the other drafts in this folder, but not the better m≥414 constant in the quarter-density note.
+**Setup.** A numerical semigroup is a submonoid $`S\subseteq\mathbb N`$ with finite complement. Its multiplicity is $`m=\min(S\setminus\{0\})`$, its embedding dimension $`e`$ is the number of minimal generators, its conductor $`c`$ is the least integer with $`c+\mathbb N\subseteq S`$, and $`n=|S\cap[0,c)|`$. *Wilf's inequality* is $`e\,n\ge c`$ (Wilf, Amer. Math. Monthly 85 (1978) 562–565, asked whether it always holds; it is open in general).
+
+**Theorem.** For a numerical semigroup of multiplicity m and embedding dimension e, put ρ=ceil(m/e). If ρ≥4 and m≥12ρ⁴, then Wilf's inequality holds. In particular Wilf holds for e≥C m^(3/4) for a sufficiently large absolute constant C (C=5/2 suffices: if ρ≥4 then m^(1/4)/C≥ρ−1≥3ρ/4, so 12ρ⁴≤12(4/3)⁴m/C⁴≤m). Cases ρ≤3, i.e. e≥m/3, follow from Eliahou ([Electron. J. Combin. 27(2) (2020) P2.15](https://doi.org/10.37236/9106), arXiv:1909.03699). This supersedes the growth-order statements of the other drafts in this folder, but not the better m≥414 constant in the quarter-density note.
 
 **Scope and priority.** The quartic order matches, with a much larger numerical constant, the order in [Chatterjee–Mandal–Mohan](https://arxiv.org/html/2612.02495v1), whose corresponding theorem assumes the second generator has order ≥ρ modulo m. [Moscariello–Sammartano](https://arxiv.org/abs/1408.5331) assume all prime divisors of m are ≥ρ. The new claim here is an arithmetic-free theorem, not a better threshold in the already covered arithmetic case. Initial searches have not found a matching result. Further audit and priority search advised.
 
@@ -74,3 +77,13 @@ If q<4k²f/(k−2), choose all k radix reps of H_{j−1}, and one more rep b. Th
 ```
 
 because f=∑_{i<j}Δ_i. Each internal h_i<k is eligible, with h_i≤k/2. Hence (L_i+D)h_i≤k²+k³/(k−2)≤3ρ², for k≥3. At i=1 include the overhead L₁+ρ−1: the combined coefficient is at most 2k²+D+k≤3ρ², and Δ₁≥1. Apply the same incremental reserve bound to get n≥ρq. This completes the proof.
+
+## Prior work and what is new
+
+*Added by the verification campaign (2026-12).*
+
+- Wilf's inequality is known for $`e\ge m/3`$ (Eliahou 2020, above; $`e\ge m/2`$ is Sammartano, arXiv:1111.1863), for $`c\le3m`$ (Eliahou, arXiv:1703.01761), for $`m\le18`$ (Bruns–García-Sánchez–O'Neill–Wilburne, arXiv:1903.04342) and for genus $`\le100`$ (Delgado–Eliahou–Fromentin, arXiv:2310.07742).
+- For fixed $`\rho=\lceil m/e\rceil`$: Moscariello–Sammartano ([arXiv:1408.5331](https://arxiv.org/abs/1408.5331), Theorem 1 as restated in Chatterjee–Mandal–Mohan Thm 1.1) prove Wilf for $`m\ge A_{MS}(\rho)\sim\tfrac98\rho^4`$ when every prime divisor of $`m`$ is $`\ge\rho`$; Chatterjee–Mandal–Mohan ([arXiv:2612.02495](https://arxiv.org/abs/2612.02495), Theorem 1.3) prove it for $`m\ge\rho(\rho^2-1)(\rho^2-2)/(2(\rho-2))\sim\tfrac12\rho^4`$ under $`m/\gcd(m,a_2)\ge\rho`$, and their Theorem 1.4 is an arithmetic-free *criterion* $`f_1(y-\rho+1)\ge\Phi+\rho-1`$, $`m-e\ge\binom y2+1`$, which they say gives "a criterion rather than a threshold" without an arithmetic hypothesis. The proof above uses the same counting frame (first $`\rho`$ residues versus the reserve $`w_\rho,\dots,w_Y`$, and the pair-count lemma) and its new ingredient is the subgroup-chain bound on $`\Phi`$ with incremental reserves, which removes the arithmetic hypothesis.
+- Svoray ([arXiv:2612.15621](https://arxiv.org/abs/2612.15621), Theorems A–B, December 2026) proves that every possible counterexample has $`m\le U_{R_*}`$, an explicit but astronomically large absolute bound, so Wilf holds for all larger $`m`$; this does not imply the theorem above for $`12\rho^4\le m\le U_{R_*}`$.
+- Eliahou announced Wilf for $`e\ge m/4`$ under the extra hypothesis $`m\mid c`$ (IMNS 2024 abstract, *Some results on Wilf's conjecture*); the supporting quarter-density note proves $`e\ge m/4`$ for all conductors when $`m\ge414`$.
+- **What is new here:** the first explicit polynomial threshold for Wilf in terms of $`\rho`$ alone ($`m\ge12\rho^4`$, $`\rho\ge4`$), with no arithmetic condition on $`m`$ or $`a_2`$, hence Wilf for $`e\ge\tfrac52m^{3/4}`$; and (supporting note) the quarter-density case $`e\ge m/4`$ for $`m\ge414`$ without $`m\mid c`$. No computation is used.

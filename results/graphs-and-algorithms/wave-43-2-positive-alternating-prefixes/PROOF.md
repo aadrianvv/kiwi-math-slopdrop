@@ -3,6 +3,7 @@
 > **Target / Source:** [MathOverflow 508213](https://mathoverflow.net/q/508213)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/replay-positive-alternating-prefixes.py`](checks/replay-positive-alternating-prefixes.py)) · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-43-2.md)
 
 ---
 
@@ -41,6 +42,8 @@ Conversely, write $`S_j=3T_j+r_j`$ with $`0\le r_j\le2`$. All totals, including 
 
 There are $`O(t)`$ labels and each is $`O(tB)`$, so the unary reduction is polynomial in the unary 3-PARTITION input length. This proves NP-completeness in the asked encoding.
 
-**Prior-art scope.** The original thread and the adjacent solved variant were inspected. Searches Dec 8, 2026 on the exact identifier/title, reflected-prefix recurrence, 3-PARTITION reduction and public Lean/agent solution indexes surfaced no matching solution to 508213. The Wave 42 screen considered the edge-sum walk but did not solve or book it. This is a complete draft, not a priority certification.
+**Prior work and what is new.** The only external ingredient is the strong NP-completeness of 3-PARTITION (Garey–Johnson, SIAM J. Comput. 4 (1975) 397–411); the reduction (modular forcing of the distinguished labels to the even positions, then a bounded-window increment walk) is written out in full here. As of 11 December 2026 MathOverflow 508213 (posted 16 February 2026) has no answers or comments; the sibling question 508186 has Jeřábek's polynomial-time answer for the non-reflected variant, which does not apply here. Searches of arXiv, Zenodo and the web found no other treatment. New here: strong NP-completeness of the problem as asked.
 
-**Replay.** The replay ran 331 3-PARTITION instances, including 94 no-instances, against a separate dynamic search of the increment ordering. On 75 of those instances it also searched directly over all allowed orderings of the original labels without assuming the modular reduction.
+The original thread and the adjacent solved variant were inspected. Searches Dec 8, 2026 on the exact identifier/title, reflected-prefix recurrence, 3-PARTITION reduction and public Lean/agent solution indexes surfaced no matching solution to 508213. The Wave 42 screen considered the edge-sum walk but did not solve or book it. This is a complete draft, not a priority certification.
+
+**Replay** (sanity only; the proof uses no computation). `python3 checks/replay-positive-alternating-prefixes.py` (standard library, about 2 s) prints `331 3-partition instances (including 94 no-instances) matched the induced stock-walk test; 75 also matched direct full-ordering search.` It enumerates every 3-PARTITION instance with $`t\le3`$, $`6\le B\le23`$, $`B/4<v_i<B/2`$, and compares a brute-force triple partition with the increment-walk criterion. The replay ran 331 3-PARTITION instances, including 94 no-instances, against a separate dynamic search of the increment ordering. On 75 of those instances it also searched directly over all allowed orderings of the original labels without assuming the modular reduction.

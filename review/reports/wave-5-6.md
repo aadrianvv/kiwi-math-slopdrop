@@ -6,7 +6,7 @@ read: first
 date: 2026-12-10
 verdict: VERIFIED
 scope_change: none
-prior_work: NO-EARLIER-MATCH — Elizalde–Noy Prop. 6.5 (u=2, pattern 2413) and Ehrenborg 2014 reduction are the closest
+prior_work: PARALLEL-WORK — the 254163 counterexample is also in He, Zenodo 10.5281/zenodo.25035614 (made public 10 Dec 2026); the infinite families are specific to this entry; Elizalde–Noy Prop. 6.5 (u=2, pattern 2413) and Ehrenborg 2014 reduction are the closest
 replay: PASS
 computation_role: SANITY-ONLY
 status_change: none
@@ -96,3 +96,12 @@ Added `checks/REPLAY.md` with hashes.
 
 No open gaps, no scope change. Optional `catalog.tsv` refinement for Wave 5.6
 `credit_and_scope_notes`: `Negative answer to Elizalde–Noy Q7.2 at u=0 (254163; all even m ≥ 6; density-one set of lengths). Uses the cluster formula (EN Thm 1.1) and Ehrenborg's meromorphic continuation (EJC 2014), which reduced Q7.2 to zeros of the avoidance EGF; Elizalde–Noy's Prop. 6.5 is the u=2 precedent.`
+
+## Addendum (11 December 2026): Zenodo comparison
+
+Z. He, Zenodo 10.5281/zenodo.25035614 (record created 10 December 2026, 06:27 UTC, after this
+repository's first commit), Theorem 1, gives the same counterexample 254163 to Elizalde–Noy Question
+7.2 at $u=0$ by the same argument (radius between 1/2 and 8, zero of the continued avoidance EGF at
+$-R$). The entry's infinite families (inflations, every even length $m\ge6$, a density-one set of
+lengths) are not in the record. The record listed in `review/ZENODO-OVERLAPS.md`, 25063796, does not
+overlap. The verdict and the prior-work class are unchanged. The comparison is recorded in `review/notes/zenodo-compare-reviewed.md`.

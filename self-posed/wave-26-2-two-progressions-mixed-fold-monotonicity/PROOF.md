@@ -1,15 +1,18 @@
 > **ID:** `Wave 26.2` · **Category:** Self-Posed Follow-Up
 > **Field:** Number theory and additive combinatorics · **Source Year:** —
 > **Target / Source:** Self-posed
-> **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Scope & Prior-Work Credit:** Higher-fold same-step sign-balancing monotonicity (Chu 2019 two-fold and Kumar–Mohan–Pandey different-step credited). Earlier finite checks mentioned in prose were previously run and not bundled.
+> **Verification Status:** ⚙️ Pure proof; sanity check bundled · Lean 4 not started
+> **Scope & Prior-Work Credit:** Higher-fold same-step sign-balancing monotonicity (Chu 2019 two-fold and Kumar–Mohan–Pandey different-step credited). A sanity check was bundled in the 2026-12 verification campaign.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-26-2.md)
 
 ---
 
 # Balancing signs increases mixed sumsets of two same-step progressions
 
 **Target.** Motivated by [Chu (2019/2020)](https://math.colgate.edu/~integers/u87/u87.pdf), pose the higher-fold question: for a union $`A`$ of two finite arithmetic progressions with the same nonzero common difference, does $`|(k-s)A-sA|`$ increase as the signs become more balanced? We prove it does for every $`k`$, allowing arbitrary offsets, overlaps and lengths. Chu's $`k=2`$ same-step case is prior; the new statement is the entire higher-fold monotonicity sequence. Exact unequal-step results are outside this theorem.
+
+**Theorem.** Let $`A\subset\mathbb R`$ be the union of two finite arithmetic progressions with the same nonzero common difference (any offsets, lengths, overlaps). For integers $`k\ge1`$ and $`0\le s\le k`$ write $`(k-s)A-sA=\{x_1+\dots+x_{k-s}-y_1-\dots-y_s: x_i,y_j\in A\}`$. Then $`|(k-s)A-sA|\le|(k-s-1)A-(s+1)A|`$ for $`0\le s<s+1\le k/2`$; by the symmetry $`|(k-s)A-sA|=|sA-(k-s)A|`$ the sequence is unimodal in $`s`$ with maximum at the balanced signs. For $`k=2`$ this is Chu's $`|A+A|\le|A-A|`$.
 
 Scale, translate, and label to write $`A=[0,a]_{\mathbb Z}\cup(b+[0,c]_{\mathbb Z})`$ with integers $`0\le a\le c`$ and a real $`b`$. Set $`\omega=c-a`$ and $`r=k-s`$. For each $`s`$ we may translate the mixed sumset by $`s(b+c)`$. It becomes a union of $`k+1`$ lattice intervals indexed by $`0\le l\le k`$, each with lattice residue $`lb\bmod1`$ and endpoints
 
@@ -52,6 +55,18 @@ Indeed the available side alone loses $`\omega d`$, and the losses obtainable wi
 
 Since $`E(0)=0`$ and $`E`$ is nondecreasing, at a step $`s\to s+1\le k/2`$ the added term from the first sum is at most the removed term from the second, because $`q-r\le q-s-1`$. Hence the total loss cannot increase, proving the claimed monotonicity in the remaining regime.
 
-**Prior work.** Chu's result settles $`k=2`$ with common step. [Kumar–Mohan–Pandey (2026)](https://math.colgate.edu/~integers/aa58/aa58.pdf) address the different-step $`k=2`$ conjecture and leave two rational-overlap regimes. Neither is asserted as part of this theorem. The general higher-fold, balanced-sign monotonicity is a separate self-posed exact result, with novel candidate proof and no equivalent found in targeted higher-fold/same-step or public proof repository searches.
+## Prior work and what is new
 
-**The common-step hypothesis is essential.** For $`A=\{0,5\}\cup\{36,38,40\}`$ and $`k=8`$, the counts for $`s=0,1,2,3,4`$ are respectively $`241,302,315,314,315`$. In particular increasing the number of minus signs from two to three decreases the cardinality. The replay verifies these exact counts by literal sums and differences.
+[H. V. Chu, *Integers* 20 (2020) #A87, Thm. 1.1](https://math.colgate.edu/~integers/u87/u87.pdf) (arXiv:1906.03793) settles $`k=2`$ with common step, proving part of Chu's conjecture that no union of two arithmetic progressions is sum-dominant ([*J. Integer Seq.* 22 (2019) Art. 19.3.7, Conj. 17](https://cs.uwaterloo.ca/journals/JIS/VOL22/Chu/chu5.pdf)). [Kumar–Mohan–Pandey, *Integers* 26 (2026) #A58](https://math.colgate.edu/~integers/aa58/aa58.pdf) address the different-step $`k=2`$ conjecture and leave two cases with $`\max X_1>\min X_2`$ open. Comparisons of the generalized sumsets $`|\varepsilon_1A+\dots+\varepsilon_kA|`$ for general sets are the subject of the generalized-MSTD literature, starting with [Iyer–Lazarev–Miller–Zhang, *J. Number Theory* 132 (2012) 1054–1073](https://doi.org/10.1016/j.jnt.2011.10.006), which shows that every strict comparison of two sign patterns occurs for a positive proportion of sets; it contains no monotonicity statement for unions of progressions. None of these is asserted as part of this theorem. What this writeup adds is the higher-fold, balanced-sign monotonicity for every $`k`$ in the same-step case, with an exact interval-chain proof; no equivalent was found in targeted higher-fold/same-step, generalized-MSTD or public proof repository searches (repeated in the verification campaign, see the review report).
+
+**The common-step hypothesis is essential.** For $`A=\{0,5\}\cup\{36,38,40\}`$ and $`k=8`$, the counts for $`s=0,1,2,3,4`$ are respectively $`241,302,315,314,315`$. In particular increasing the number of minus signs from two to three decreases the cardinality. The bundled check below verifies these exact counts by literal sums and differences.
+
+## Reproducibility
+
+Computation role: **SANITY-ONLY** (the proof uses no computation). The check was added in the verification campaign (the earlier finite checks were not bundled). From the repository root:
+
+```
+python3 self-posed/wave-26-2-two-progressions-mixed-fold-monotonicity/checks/check_mixed_fold_monotonicity.py
+```
+
+Standard library only, exact integer sets. It checks monotonicity for every $`A=q[0,a]\cup(B+q[0,c])`$ with $`0\le a\le c\le5`$, $`1\le q\le6`$, $`|B|\le q(c+3)`$ (separated, nested and reflected regimes; $`q`$ both $`\le k+1`$ and $`>k+1`$) and every $`1\le k\le9`$, and the counterexample counts. Expected output: `51408 same-step (A,k) cases monotone; different-step counterexample counts [241, 302, 315, 314, 315]`; runtime about 7 s.

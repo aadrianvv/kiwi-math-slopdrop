@@ -4,6 +4,7 @@
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Scope & Prior-Work Credit:** Uniform label-dependent signed joint O(n^-2) expansion beyond ordinary Poisson convergence (OEIS A288208). Earlier finite checks mentioned in prose were previously run and not bundled.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-41-1.md)
 
 ---
 
@@ -68,4 +69,19 @@ Indeed the probability of a given F is 2^c′/(n)_s, the start/step counting bou
 
 For each of d=1,2,3, an exact subset DP builds the allowed permutations through n=18; the normalized first corrections follow the predicted constants −1, −3, −7 with the observed O(1/n) convergence in the rescaled quantity. A second script verifies the exact one-succession mixed-moment formula against every permutation of orders 4–9 and checks its first correction with exact rational arithmetic.
 
+The two scripts described in the preceding paragraph are **not bundled** with this entry (see Reproducibility below).
+
 [Claesson's Hertzsprung paper](https://www.numdam.org/item/ALCO_2022__5_6_1257_0/) gives the surrounding adjacency-pattern context; [Diaconis–Evans–Graham](https://statistics.berkeley.edu/tech-reports/822) relate unseparated pairs and fixed points, and the [recent refinement](https://www.aimsciences.org/article/doi/10.3934/fcnt.2026014?viewType=HTML) studies related successions. These references are not claimed to give the bounded-degree joint signed correction with its label-overlap term. [OEIS A288208](https://oeis.org/A288208) already contains exact recurrences at d=1, so this is not credit for answering an open recurrence request. Targeted searches found no identical signed joint expansion or exact first-order labeling term; priority is provisional. This is a self-posed technical theorem.
+
+## Prior work and what is new
+
+- **Leading order.** That the probability tends to $`e^{-1-2E/n}`$ is a Poisson limit of standard type. For Hamiltonian *cycles* avoiding a graph $`G`$ with $`q`$ edges and maximum degree $`o(n)`$, the analogous leading term $`e^{-2q/n}`$ is due to J. Sheehan and E. M. Wright, *The number of Hamiltonian circuits in large heavily edged graphs*, Glasgow Math. J. 18 (1977) 35–37. For $`G=P_n`$ the joint law of fixed points and adjacencies is studied exactly by Diaconis, Evans and Graham, *Unseparated pairs and fixed points in random permutations*, Adv. in Appl. Math. 61 (2014) (the linked technical report), and refined by Du and Ji (Frontiers in Combinatorics and Number Theory 2 (2026) 75–79, arXiv:2404.00607); these give exact identities, not the bounded-degree expansion.
+- **The $`d=1`$ data.** OEIS A288208 (exact values to $`n=30`$ and recurrences) and the Mathematics Stack Exchange question linked there ($`a(n)/n!\to e^{-3}`$). The first correction $`-1/n`$ stated here is consistent with the A288208 b-file (see Reproducibility).
+- **What this writeup adds.** The relative $`1/n`$ correction for an arbitrary labelled bounded-degree graph with $`E\ge cn`$, jointly with fixed points, including the label-dependent term $`-C/n^2`$ and the bivariate generating-function version. The verification campaign (2026-12) found no earlier statement of this correction; the method (mixed factorial moments with first-order cluster terms, alternating summation) is standard.
+
+## Reproducibility
+
+The proof uses no computation. The subset-DP and mixed-moment scripts mentioned above were not bundled (`computation_role: SANITY-ONLY`). The verification campaign made two independent checks (not bundled):
+
+- $`d=1`$ ($`C=n-1`$): from the A288208 b-file, $`n\,(e^3a(n)/n!-1)=-1.198,-1.121,-1.086,-1.067,-1.055`$ at $`n=10,15,20,25,30`$, tending to the predicted $`-1`$.
+- A graph with $`C=0`$: edges $`\{i,i+2\}`$, so $`E=n-2`$, $`P=n-4`$ and the predicted first correction relative to $`e^{-1-2E/n}`$ is $`-2/n`$. An exact bitmask DP for $`n\le20`$ gives $`n\,(p\,e^{1+2E/n}-1)=-1.589,-1.640,-1.680`$ at $`n=16,18,20`$; two-point extrapolation in $`1/n`$ gives $`-2.04`$ and $`-2.03`$.

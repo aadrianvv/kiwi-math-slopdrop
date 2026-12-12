@@ -5,10 +5,15 @@
 > **Supporting Proofs:** [`supporting/02c-Ouyang-cube-root-upper-bound.md`](supporting/02c-Ouyang-cube-root-upper-bound.md), [`supporting/02d-Ouyang-cube-root-all-finite-groups.md`](supporting/02d-Ouyang-cube-root-all-finite-groups.md), [`supporting/02-Ouyang-independent-audit.md`](supporting/02-Ouyang-independent-audit.md)
 > **Scope & Prior-Work Credit:** Ouyang §5 asks for improvements; retained scope is the explicit Omega(log p) construction and O(p^(1/3)) upper bound (Sidon/Pollard antecedents credited; exact extremum remains open).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-1-2.md)
 
 ---
 
 # A growing number of missing sums under a matching deletion
+
+**Statement.** For a prime $`p`$, sets $`A,B\subseteq\mathbf F_p`$ and a relation $`R\subseteq A\times B`$, the restricted sumset is $`A+_RB=\{a+b:(a,b)\in A\times B\setminus R\}`$ (Lev; Ouyang, Definition 1.1); $`R`$ is a *matching* if every element of $`A`$ and of $`B`$ lies in at most one pair of $`R`$. Let $`F=\mathbf F_p\setminus(A+_RB)`$ be the set of missing sums. Ouyang (*On restricted sumsets with bounded degree relations*, Mathematika 71 (2025) e70045, arXiv:2503.09121, §5) recalls Lev's bound $`|F|<\sqrt p+\tfrac12`$ when $`|A|+|B|>p`$ and $`R`$ is a matching, and writes: "Any construction achieving $`|F|=\omega(1)`$, or any improvement proving $`|F|=o(\sqrt p)`$, would be of interest." This entry proves both:
+1. (below) for all large $`p`$ there are $`A=B\subseteq\mathbf F_p`$ with $`|A|>p/2`$ and a symmetric matching $`R`$ with $`|F|\ge2\lfloor\log_9(\sqrt p/10)\rfloor+1=\log_9p-O(1)`$;
+2. ([`supporting/02c`](supporting/02c-Ouyang-cube-root-upper-bound.md)) if $`|A|+|B|=p+\delta>p`$, $`R`$ is a matching and $`k=|F|\ge8`$, then $`p\ge k(k(k-1)+2)/4+(k-1)\delta`$, so $`|F|\le(4p)^{1/3}+O(1)`$; [`supporting/02d`](supporting/02d-Ouyang-cube-root-all-finite-groups.md) extends $`|F|\le(360N)^{1/3}`$ to every finite group of order $`N`$.
 
 **Result.** For every sufficiently large prime $`p`$, there is $`A\subseteq\mathbf F_p`$ with $`|A|>p/2`$ and a symmetric matching deletion of pairs from $`A\times A`$ for which at least $`\log_9 p-O(1)`$ sums are missing. This provides the unbounded construction requested in Section 5 of [Minghui Ouyang, *On restricted sumsets with bounded degree relations*](https://arxiv.org/html/2503.09121v3). In addition, for arbitrarily large palettes of fixed size we give the dense periodic private-translate construction suggested in Remark 4.2. The color palette grows by two with each application of the same gadget.
 
@@ -74,3 +79,11 @@ Choose $`k=\lfloor\log_9(\sqrt{p}/10)\rfloor`$ for sufficiently large $`p`$. The
 ## Scope
 
 This proves unbounded (in fact logarithmically many) missing sums while $`|A|+|A|>p`$, the growing-example alternative asked in Ouyang Section 5. The density excess above one half tends to zero when $`k`$ grows; the proof does not give arbitrarily many missing sums at a fixed positive density excess. It neither claims to saturate the known Sidon upper bound nor asserts absolute priority.
+
+## Prior work and what is new
+
+*Added by the verification campaign (2026-12).*
+
+- The problem and the Sidon bound: Lev, *Restricted set addition in groups II. A generalization of the Erdős–Heilbronn conjecture*, Electron. J. Combin. 7 (2000) R4, Theorem 3 and its proof (the missing set is a Sidon set via the no-rectangle argument, giving $`|F|<\sqrt p+1/2`$); Ouyang 2025, §5 (the question), Lemma 4.1 and Remark 4.2 (periodic private-translate sets with palette $`\{0,1,4\}`$, and the wish for palettes of size at least 4), Theorem 1.14 (a fixed density excess bounds $`|F|`$).
+- Ingredients of the upper bound: Lev's rectangle argument (above) and Pollard's inequality $`\sum_x\min(t,r(x))\ge t\min(p,|A|+|B|-t)`$ (Pollard, J. London Math. Soc. (2) 8 (1974) 460–462); 02d uses only the rectangle argument, a Cayley-graph diameter bound and induction on subgroups.
+- **What is new here:** the first construction with an unbounded number of missing sums ($`\log_9p-O(1)`$, via the 9-adic matching gadget), and the first power saving over Lev's $`\sqrt p`$ bound ($`(4p)^{1/3}+O(1)`$). A search in December 2026 found no other work on Ouyang's §5 question. The true order of $`\max|F|`$ between $`\log p`$ and $`p^{1/3}`$ remains open.

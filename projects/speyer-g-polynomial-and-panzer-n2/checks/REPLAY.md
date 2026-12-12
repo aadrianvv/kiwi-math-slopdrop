@@ -96,3 +96,67 @@ ALL CHECKS PASSED
 ```
 
 The exit status is 0 on success.
+
+## `panzer-n2.mjs` — P2d (Panzer's $`N_2`$ for three graph families)
+
+**Role: THEOREM-CRITICAL** for the complete-graph step of [panzer-n2.md](../proofs/panzer-n2.md). It performs the exact simplification of the Laurent polynomial in $`p=e^z`$, $`z`$ that gives the EGF $`(p+p^{-1})/2-1+z-z^2/2`$. It also checks the closed join expression against $`-n(n-3)/2`$ for $`3\le n\le120`$. That expression is a polynomial identity of degree at most 4, so it holds for all $`n`$.
+
+**What it does not check.** The derivative table (the values of $`(f_1)_y,\dots,(f_2)_{yy}`$ after $`x=z`$, $`y=e^z-1-z-z^2/2`$) is hard-coded. In the review (2026-12) the table and the identities for $`Y_1`$, $`Y_2`$ were rechecked symbolically with sympy, and the general two-moment formula for $`N_2`$ was compared with a direct computation of $`g_M`$. The review report `review/reports/p2d.md` §6 has the details.
+
+**Dependencies.** Node.js (tested with 22), no packages.
+
+**Command** (from `projects/speyer-g-polynomial-and-panzer-n2/`):
+
+```
+node checks/panzer-n2.mjs
+```
+
+**Runtime.** Under 1 s.
+
+**Expected output.**
+
+```
+Verified the join coefficient calculations and the formal complete-graph parity EGF.
+```
+
+The exit status is 0 on success; any failed assertion throws.
+
+## `verify-clone-terminal-flat-small.py` — P2e (clone recursion, terminal-corank factors, ordinary-flat convolution)
+
+**Role: SANITY-ONLY.** None of [clone-recursion.md](../proofs/clone-recursion.md), [terminal-corank.md](../proofs/terminal-corank.md) and [ordinary-flat.md](../proofs/ordinary-flat.md) uses this computation. It was added in the verification campaign because the replays cited for these notes in `VERIFICATION.md` are not bundled.
+
+**What it does.** It loads `verify-quadratic-penultimate-small.py` as a module and reuses its matroid enumeration and its localization computation of $`g_M`$ and of the local degrees. On every matroid with at most `NMAX` elements it checks:
+* **(a)** identity (1) of the clone recursion, for every block of at least two pairwise clones (every subset of every clonal class), including the direct-sum case $`d=a`$. It also checks identity (2) for every independent clone pair with spanning complement.
+* **(b)** the two local block factors of the terminal-corank formula:
+  * the nonterminal factor $`\sum_b t^b\deg(c_{s-1-b}(\mathcal S_A^*)c_b(\mathcal Q_A))`$, which must equal $`\beta(A)t^{c-1}(1+t)`$, or $`0`$ if $`A`$ has a loop or coloop;
+  * the terminal factor $`\sum_b t^b\deg(c_{s-1-b}(\mathcal S_A^*)e_b(q'_A))`$, which must equal $`(-t)^{c-1}`$ for coloopless $`A`$.
+
+  The assembly of these factors over the cones of a stable intersection is not tested.
+* **(c)** the all-flat free-extension convolution for every connected matroid and every mark $`p`$, and its point-weighted form.
+
+**Dependencies.** Python 3 (tested with 3.13), standard library only.
+
+**Command** (from `projects/speyer-g-polynomial-and-panzer-n2/`):
+
+```
+python3 -I checks/verify-clone-terminal-flat-small.py 7
+```
+
+**Runtime.** About 50 s; `NMAX=5` takes under 1 s.
+
+**Expected output.** The `n=k done` timing lines vary; the rest is deterministic:
+
+```
+matroid counts n=0..7: [1, 2, 4, 8, 17, 38, 98, 306]
+  (a) clone blocks with d < a: identity (1)                      4417
+  (a) clone blocks with d = a (direct sum)                       1316
+  (a) independent clone pairs with spanning complement: identity (2) 952
+  (b) nonterminal block factors                                  471
+  (b) terminal block factors                                     305
+  (c) all-flat convolution (connected M, mark p)                 1156
+  (c) point-weighted form                                        176
+failures: 0
+ALL CHECKS PASSED
+```
+
+The exit status is 0 on success and 1 if any check fails.

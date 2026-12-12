@@ -2,8 +2,9 @@
 > **Field:** Permutations, words and enumeration · **Source Year:** 2026
 > **Target / Source:** [arXiv:2609.02220](https://arxiv.org/abs/2609.02220)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Scope & Prior-Work Credit:** Kauers–Wang (2026) cover fixed columns and partial strips; retained scope is whole-array nonexistence of a uniform polynomial recurrence in either single shift direction (n alone or k alone). As written, the proof does not rule out mixed-shift bivariate D-finite relations.
+> **Scope & Prior-Work Credit:** Kauers–Wang (2026) cover fixed columns (after Gessel) and the sector k ≥ n/2; retained scope is whole-array nonexistence of a uniform polynomial recurrence in either single shift direction (n alone or k alone), which is the form of D-finiteness Kauers–Wang use, so the full array is not D-finite in their sense. The proof does not rule out mixed-shift recurrences valid on the whole array.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-53-7.md)
 
 ---
 
@@ -17,6 +18,14 @@ They prove such recurrences on $`k\ge n/2`$. We prove a stronger
 obstruction for the full array: **there is no nonzero polynomial
 recurrence in the $`n`$ direction alone**, even if it is only required
 for $`n\ge k`$ and sufficiently large $`k`$.
+
+**Statement.** Let $`a_{n,k}=\#\{\sigma\in S_n:\mathrm{LIS}(\sigma)=k\}`$ (OEIS A047874), with $`a_{n,k}=0`$ for $`k>n`$.
+
+- **(A)** For every $`k_0`$ there are no polynomials $`p_0,\dots,p_r\in\mathbb C[n,k]`$, not all zero, with $`\sum_{j=0}^r p_j(n,k)a_{n+j,k}=0`$ for all $`k\ge k_0`$ and all $`n\ge k`$ (§§1–3).
+- **(B)** For every $`k_0`$ there are no polynomials $`p_0,\dots,p_r\in\mathbb C[n,k]`$, not all zero, with $`\sum_{j=0}^r p_j(n,k)a_{n,k+j}=0`$ for all $`k\ge k_0`$ and all $`n\ge k+r`$ (§4).
+- **(C)** For $`k\ge2`$, a recurrence $`\sum_{j\le r}p_j(n)a_{n+j,k}=0`$ ($`n\ge k`$, $`r<k`$, $`\deg p_j\le d`$, not all zero) must have $`d+3r\ge2k+1`$ (end of §4).
+
+Kauers–Wang write (arXiv:2609.02220v1, §1): bivariate D-finiteness of $`a_{n,k}`$ "requires a recurrence of the form $`p_0(n,k)a_{n,k}+\dots+p_r(n,k)a_{n+r,k}=0`$ … as well as a recurrence of the form $`q_0(n,k)a_{n,k}+\dots+q_s(n,k)a_{n,k+s}=0`$", and "we believe that there are no such recurrences that hold for all $`n`$ and $`k`$". Either (A) or (B) proves this, so $`(a_{n,k})`$ is not D-finite on its full domain in that sense (also not "D-finite inside" any region containing all $`(n,k)`$ with $`k\ge k_0`$, $`n\ge k`$, in their terminology). Mixed-shift recurrences valid on the whole array, like their sector recurrences (1)–(2), are not ruled out by this argument.
 
 ## 1. An assumed recurrence forces a uniform bound on singular locations
 
@@ -226,3 +235,14 @@ polynomial coefficients of the transformed operator have degrees at
 most that order: a monomial $`t^u\partial_t^v`$ becomes a multiple of
 $`\partial_x^u x^v`$, and normal ordering cannot increase the degree
 $`v`$. The leading polynomial must vanish at all $`2k+1`$ singularities.
+
+## Prior work and what is new
+
+- Kauers–Wang, arXiv:2609.02220v1 (2026), §1: the question (quoted above), Theorem 1 (recurrences on $`k\ge n/2`$), and Gessel's determinant (their (3)).
+- Gessel, *Symmetric functions and P-recursiveness*, J. Combin. Theory Ser. A 53 (1990) 257–285: column-wise D-finiteness and the Toeplitz/Bessel determinant; Rains, *Increasing subsequences and the classical groups*, Electron. J. Combin. 5 (1998) R12: $`\int_{U(k)}|\mathrm{tr}\,U|^{2n}dU=\#\{\sigma\in S_n:\mathrm{LIS}\le k\}`$, the unitary-integral form used in §2.
+- Standard analysis: Weyl integration formula, the stationary-phase expansion with a degenerate (homogeneous-polynomial) amplitude (e.g. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Theorem 7.7.5), and elliptic regularity of ODEs away from zeros of the leading coefficient.
+- **What is new:** the uniform-in-$`k`$ obstruction (A)–(B) and the column bound (C), obtained by showing that the law of $`2\,\mathrm{Re}\,\mathrm{tr}\,U`$, $`U\in U(k)`$, is singular at every critical value $`2(k-2j)`$. No earlier proof was found (verification campaign search, 2026-12).
+
+## Reproducibility
+
+The proof uses no computation (`computation_role: NONE`).

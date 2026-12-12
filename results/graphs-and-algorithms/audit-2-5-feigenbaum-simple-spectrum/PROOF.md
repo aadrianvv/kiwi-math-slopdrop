@@ -4,10 +4,13 @@
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/structure-feigenbaum-replay.py`](checks/structure-feigenbaum-replay.py)) · ✅ Full statement checked in [Lean 4](../../../formalization/KiwiLean/Audit2_5Feigenbaum.lean)
 > **Scope & Prior-Work Credit:** Flanagan–Lacasa–Nicosia §3.1 gave numerical evidence and a diameter lower bound; retained scope is all-level simplicity for n >= 2.
 > **Epistemic Status:** AI-assisted proof (GPT-6.2 / Dot), kernel-checked for the stated scope, pre-release literature-screened and not peer-reviewed.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/audit-2-5.md)
 
 ---
 
 # The Feigenbaum adjacency spectrum is simple from level two onward
+
+**Statement (added in the verification campaign).** For $`n\ge0`$ let $`F_n`$ be the graph on $`\{0,1,\ldots,2^n\}`$ with edges $`\{q2^j,(q+1)2^j\}`$, $`0\le j\le n`$, $`0\le q<2^{n-j}`$ (the Feigenbaum graph $`F_n=F_n^1`$ of the source) and $`A_n`$ its adjacency matrix. *Claim:* for every $`n\ne1`$ all $`2^n+1`$ eigenvalues of $`A_n`$ are simple; for $`n=1`$ ($`F_1`$ is a triangle) the eigenvalue $`-1`$ is double. Source: R. Flanagan, L. Lacasa, V. Nicosia, *On the spectral properties of Feigenbaum graphs*, arXiv:1903.00754, J. Phys. A (2019), doi:10.1088/1751-8121/ab587f, §3.1 (after Theorem 5, diameter $`D_n=n`$, which gives $`q(A_n)\ge n+1`$ distinct eigenvalues): "numerical evidence suggests instead that $`q(A_n)=V_n=2^n+1`$, i.e. all eigenvalues seem to be distinct, something that we leave as a conjecture" (also the caption of their Figure 3.2). The conjecture as literally stated fails only at $`n=1`$.
 
 **Target 2.5 / Wave 11.F′.** Flanagan–Lacasa–Nicosia's
 [§3.1 distinctness conjecture](https://arxiv.org/html/1903.00754#S3.SS1)
@@ -117,6 +120,11 @@ likewise calls distinctness a conjecture; it adds a numerical spectrum
 comparison through level 13, not a proof. Targeted searches for later
 work found no exact solution; this is not formal priority certification.
 
+### Prior work and what is new (verification campaign, 2026-12)
+
+The source proves only the diameter bound (Theorem 5) and states distinctness as a conjecture from numerics. "The earlier work" and "the earlier draft" above evidently refer to a superseded internal draft of this entry (the campaign found no publication containing them): the Schur-complement recurrence and the zero-pivot argument are, as far as the campaign could find, first written here. No later proof was found among the works citing the source. New here: the whole proof — the dyadic Schur recurrence, the zero-pivot kernel argument, the backward invariant $`r+2>2|d|`$ and the norm argument forcing $`x=-1`$.
+
+**Reproducibility.** `python3 checks/structure-feigenbaum-replay.py` (run from this folder; SymPy; under 2 s) checks for $`n\le5`$ that the recurrence reproduces the characteristic polynomial computed directly from the graph, and for $`n\le7`$ that $`\gcd(f,f')`$ is $`1`$ except $`x+1`$ at $`n=1`$; last line `n=7: degree 129, repeated-factor gcd 1`. Role: `SANITY-ONLY` (the proof is computer-free).
 
 ## Lean replay
 

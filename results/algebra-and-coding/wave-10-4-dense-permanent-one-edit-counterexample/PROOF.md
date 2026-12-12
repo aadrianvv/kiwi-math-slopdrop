@@ -4,6 +4,7 @@
 > **Verification Status:** ✅ Lean 4 checked. Invertible binary matrices with minimum degree n−3 resist every single edit of the permanent modulo 3. [Lean scope and replay](../../../formalization/SCOPES.md).
 > **Scope & Prior-Work Credit:** [Hold resolved: Cleared] Full counterexample to Thomassé’s exact Barbados 2016 Q25: balanced bipartition with min degree n-3, biadjacency matrix invertible mod 3, and no single-entry edit making permanent nonzero mod 3.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-10-4.md)
 
 ---
 
@@ -69,3 +70,34 @@ $`j\le t`$ changed entries in distinct rows and columns is
 multiplied by the corresponding permanent minor of $`M`$.
 The remaining $`B`$ matrix has at least $`m-2j\ge3`$
 undamaged blocks, so every term still vanishes mod 3.
+
+## Prior work and what is new
+
+The question is Thomassé's in the Barbados 2016 open-problem list (25th problem
+of the page): for balanced bipartite G with δ(G) > (1/2+ε)n and biadjacency matrix
+M with det M ≢ 0 (mod 3), can one entry of M be changed so that per M ≢ 0
+(mod 3)? The page records no update for it. The tools used here are classical:
+the matrix determinant lemma and the rook-polynomial expansion
+per(J_s − H) = Σ_j (−1)^j r_j(H)(s−j)! (Riordan, *An Introduction to
+Combinatorial Analysis*, 1958; Kaplansky–Riordan). Targeted searches (arXiv
+abstracts, web) found no earlier counterexample or discussion of this question.
+
+**What is new here:** the explicit family M = J_{3m} − diag(B₀,…,B₀) (3 | m, m ≥ 6)
+answering the question negatively at minimum degree n−3, and its extension to
+t simultaneous edits when m − 2t ≥ 3.
+
+## Reproducibility
+
+The single-edit theorem is checked in Lean
+(`formalization/KiwiLean/Wave10_4.lean`, `dense_counterexample` and
+`arbitrarily_dense_counterexamples`); the t-edit extension in the last paragraph is
+not formalized. The bundled script is **SANITY-ONLY**:
+
+```
+python3 checks/replay_dense_permanent.py   # standard library, < 1 s
+```
+
+For n = 18 it checks full rank over F₃, per M ≡ 0, and per ≡ 0 for the 18
+cofactor representatives (row in block 0, column in block 0 or 1; the others follow
+by simultaneous block permutation). Expected output:
+`n=18: full rank, zero permanent, all cofactors zero via 18 block-orbit representatives`.

@@ -6,7 +6,7 @@ Scope: first review checkpoint, not a completed repository audit. Replays listed
 
 | Request | Disposition |
 |---|---|
-| A, Wave 9.6 | **Found.** [Original companion script](../results/graphs-and-algorithms/wave-9-6-odd-few-color-cycle-full-proof/checks/replay_odd_cycle_full.py). Replayed unchanged; full output matches the historical log. The separate Fable replay remains bundled. |
+| A, Wave 9.6 | **Found.** [Original companion script](../results/graphs-and-algorithms/wave-9-6-odd-few-color-cycle-full-proof/checks/replay_odd_cycle_full.py). Replayed unchanged; full output matches the historical log. The separate independent replay remains bundled. |
 | A, Wave 32.3 | **Found.** [Original independent script](../results/graphs-and-algorithms/wave-32-3-drera-spiga-johnson-triples/checks/johnson_triple_metric_dimension.py). Replayed unchanged; full output matches the historical log. It checks the recovered search witness; it does not rerun the witness discovery. |
 | B1, Wave 55.6 | **Confirmed.** [Published Nathanson §4 Problem 4.1](https://doi.org/10.1017/S0004972726101270) is [arXiv v3 §4 Problem 3](https://arxiv.org/html/2512.23574v3#S4). Restored both locators without changing the fixed-`ℤ` scope. |
 | B2, Wave 41.4 | **Confirmed.** [Stankova, EJC 14 (2007), #R56](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v14i1r56); §6.3, Conjecture 1. |

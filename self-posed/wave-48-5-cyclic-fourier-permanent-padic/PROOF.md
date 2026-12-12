@@ -2,8 +2,9 @@
 > **Field:** Algebra and coding · **Source Year:** —
 > **Target / Source:** [Self-posed research target](https://mathoverflow.net/q/316836)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/check-fourier-padic.py`](checks/check-fourier-padic.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** Successive odd prime-power stabilization (Elkies 2018 baseline and 2026 valuation framework credited).
+> **Scope & Prior-Work Credit:** Successive odd prime-power stabilization. Credited: Graham–Lehmer 1976 (Schur's matrix: partition expansion, p-integrality of S(p^k)/(p^k)!, and S(p) ≡ p! mod p³, i.e. the k = 1 case of the p ≥ 5 digit statement), Elkies/Zaimi 2018, Wang–Zhang 2026 minimal-valuation argument.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-48-5.md)
 
 ---
 
@@ -36,7 +37,7 @@ S(n)=\sum_{\mathcal P:\,\text{each block sums to }0}
 (-1)^{n-r} n^r\prod_{B\in\mathcal P} (|B|-1)! ,
 ```
 
-where $`r=|\mathcal P|`$. This is the known inclusion–exclusion expansion. Its one-block term is $`n!`$ (since $`n`$ is odd). For a list of positive block sizes $`b=(b_1,\ldots,b_r)`$ summing to $`n`$, put $`W_k(b)=n^r\prod_i(b_i-1)!/n!`$ and $`\Delta_k(b)=v_p(W_k(b))`$.
+where $`r=|\mathcal P|`$. This is the known inclusion–exclusion expansion (Graver 1967, via Crapo's Möbius formula for permanents; formula (19) of Graham–Lehmer 1976, see Prior work). Its one-block term is $`n!`$ (since $`n`$ is odd). For a list of positive block sizes $`b=(b_1,\ldots,b_r)`$ summing to $`n`$, put $`W_k(b)=n^r\prod_i(b_i-1)!/n!`$ and $`\Delta_k(b)=v_p(W_k(b))`$.
 
 ### Every block of a low-depth partition has a large p-power divisor
 
@@ -81,7 +82,7 @@ All lengths are multiples of $`p^E`$, so the identical unit block products cance
 
 ## First two digits
 
-By stabilization it is enough to take $`k=1`$. At depth one there are exactly two blocks; each split into sizes $`a,p-a`$ can be specified by its smaller block, $`1\le a\le(p-1)/2`$. Translation gives the same number of $`a`$-subsets in every sum residue, so the number of zero-sum smaller blocks is $`\binom pa/p\equiv(-1)^{a-1}/a\bmod p`$. The term has a minus sign. Wilson's theorem gives $`(a-1)!(p-a-1)!\equiv(-1)^{a+1}/a\bmod p`$ and $`(p-1)!\equiv-1\bmod p`$, so altogether
+By stabilization it is enough to take $`k=1`$. (For $`p\ge5`$ the case $`k=1`$, $`A_1\equiv1\bmod p^2`$, is equivalent to Graham–Lehmer's Theorem 2, $`S(p)\equiv p!\bmod p^3`$; the short derivation below is included for completeness.) At depth one there are exactly two blocks; each split into sizes $`a,p-a`$ can be specified by its smaller block, $`1\le a\le(p-1)/2`$. Translation gives the same number of $`a`$-subsets in every sum residue, so the number of zero-sum smaller blocks is $`\binom pa/p\equiv(-1)^{a-1}/a\bmod p`$. The term has a minus sign. Wilson's theorem gives $`(a-1)!(p-a-1)!\equiv(-1)^{a+1}/a\bmod p`$ and $`(p-1)!\equiv-1\bmod p`$, so altogether
 
 ```math
 A_1\equiv1+p\sum_{a=1}^{(p-1)/2}\frac1{a^2}\pmod{p^2}.
@@ -89,6 +90,57 @@ A_1\equiv1+p\sum_{a=1}^{(p-1)/2}\frac1{a^2}\pmod{p^2}.
 
 The half sum vanishes in $`\mathbb F_p`$ for $`p\ge5`$: it is half the sum over all nonzero residues, and inversion permutes those residues. At $`p=3`$ the half sum is $`1`$.
 
-## Provenance and scope
+## Prior work and what is new
 
-[Elkies's MathOverflow answer](https://mathoverflow.net/questions/316836/on-the-sum-sum-pi-in-s-ne2-pi-i-sum-k-1nk-pik-n/316849) answers the original conjectures of integrality and divisibility at odd order and the prime-order congruence via translations. [Hugh Thomas (2004)](https://doi.org/10.1023/B:JACO.0000047292.01630.a6) and [Wang–Zhang (2026), proof of Theorem 1.3](https://arxiv.org/abs/2605.05117) give the partition expansion and the unique minimal-valuation contribution at prime-power orders, in the related determinant setting. The new part claimed here is the stronger valuation filter, comparison between consecutive levels modulo arbitrary precision, and the resulting normalized unit convergence. The MO original is already answered and not counted. No matching prior stabilization theorem located in targeted literature and registry searches.
+- $`S(n)`$ is the permanent $`P_n`$ of **Schur's matrix** (OEIS
+  [A003112](https://oeis.org/A003112) lists $`P_n`$ for odd $`n`$). R. L.
+  Graham and D. H. Lehmer, *On the permanent of Schur's matrix*, J.
+  Austral. Math. Soc. Ser. A 21 (1976) 487–497
+  ([PDF](https://mathweb.ucsd.edu/~ronspubs/76_07_schurs_matrix.pdf)), prove
+  $`P_{2n}=0`$ and $`n\mid P_n`$ for odd $`n`$ (Theorem 1 and (5)–(6), i.e. Sun's
+  conjecture (i) in MO 316836), $`P_p\equiv p!\pmod{p^3}`$ for primes $`p>3`$
+  (Theorem 2; this is $`A_1\equiv1\bmod p^2`$, stronger than Sun's
+  conjecture (ii)), and $`p^{(p^\alpha-1)n/((p-1)p^\alpha)}\mid P_n`$ when
+  $`p^\alpha\mid n`$ (Theorem 4, the case $`\alpha=1`$ due to Graver), which
+  for $`n=p^k`$ says $`v_p(P_{p^k})\ge v_p((p^k)!)`$, i.e. $`A_k\in\mathbb Z_p`$.
+  Their formula (19), from Graver (1967, unpublished) via Crapo's Möbius
+  inversion formula for permanents (J. Combin. Theory 4 (1968) 198–200),
+  is the zero-sum partition expansion used above.
+- [Elkies's](https://mathoverflow.net/a/316848) and
+  [Zaimi's](https://mathoverflow.net/a/316849) MathOverflow answers (2018)
+  re-prove Sun's conjectures by translation actions.
+- X. Wang and H. Zhang, *On immanants of Cayley tables*,
+  [arXiv:2605.05117](https://arxiv.org/abs/2605.05117), Theorem 2.1 (the
+  same partition expansion for coefficients of the group determinant) and
+  the proof of Theorem 1.3 (for $`|G|`$ a prime power the one-block term is
+  the unique term of minimal $`p`$-adic valuation); applied to the
+  sequence of all elements of $`\mathbb Z/p^k`$ this gives
+  $`v_p(S(p^k))=v_p((p^k)!)`$ and $`A_k\equiv1\bmod p`$. H. Thomas, *The number
+  of terms in the permanent and the determinant of a generic circulant
+  matrix*, J. Algebraic Combin. 20 (2004) 55–60
+  ([doi](https://doi.org/10.1023/B:JACO.0000047292.01630.a6),
+  [arXiv:math/0301048](https://arxiv.org/abs/math/0301048)), uses a
+  minimal-valuation argument of the same kind, phrased with symmetric
+  functions.
+
+**What is new here** (no earlier match located; not a priority
+certification): the sharper depth bound
+$`\Delta_k(b)\ge k-v_p(b_i)+r-2`$, the comparison of consecutive levels
+through the translation action on ordered zero-sum partitions, and the
+resulting congruence $`A_k\equiv A_{k-1}\pmod{p^k}`$ with the $`p`$-adic
+limit $`A_\infty`$; consequently the digit statement for all $`k\ge2`$
+(for $`k=1`$ and $`p\ge5`$ it is Graham–Lehmer's Theorem 2).
+
+## Reproducibility
+
+The proof does not depend on any computation (**SANITY-ONLY**).
+[`checks/check-fourier-padic.py`](checks/check-fourier-padic.py) (Python 3,
+standard library only; `python3 checks/check-fourier-padic.py`, about 1–5 s)
+computes $`S(n)`$ exactly by a subset dynamic programme over residues for
+$`n=3,9,5,7,11`$ and compares $`A_1`$ (or $`A_2`$) modulo $`p^3`$ with the
+depth-filtered partition sum, asserting the depth bound for every size
+tuple used; it then compares the filtered sums at consecutive levels for
+$`(p,k)=(3,2),(3,3),(5,2),(7,2),(11,2)`$ and checks the digit statement. It
+prints five lines `p=…, k=…: normalized residues both … mod …` and a final
+line `Five independent Fourier-residue subset DPs and five prime-power
+level comparisons passed.`

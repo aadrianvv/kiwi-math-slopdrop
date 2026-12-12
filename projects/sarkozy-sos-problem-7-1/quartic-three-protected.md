@@ -1,5 +1,7 @@
 # Clean isolated fillers and a three-target protected repair at (2,2,-3,-3)
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/p3g.md) (as part of entry P3g; scope, credit and replay are in the [universal-lift note](mixed-sign-quartic-universal-clean-lift.md#statement-and-scope-added-in-the-verification-campaign)).
+
 Write $`g_E(d)=\#\{(x,y)\in E^2:2x-3y=d\}`$ and $`R_E=g_E*g_E`$. Say a positive target $`n`$ is clean if every $`d>0`$ with $`g_E(d)g_E(n-d)>0`$ has even $`g_E(d)`$. This condition gives $`4\mid R_E(n)`$: off-diagonal terms occur twice and at least one of the two arguments is positive; the diagonal is the square of an even count.
 
 ## Isolated fillers of 32 and 36 preserving cleanliness

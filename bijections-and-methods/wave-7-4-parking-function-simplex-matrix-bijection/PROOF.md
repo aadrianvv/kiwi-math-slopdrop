@@ -2,14 +2,17 @@
 > **Field:** Discrete geometry and tilings · **Source Year:** 2022
 > **Target / Source:** [Hanada–Lentfer–Vindas-Meléndez, Problem 5.4](https://arxiv.org/abs/2212.06885)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Scope & Prior-Work Credit:** Broader unimodular triangulation is prior; retained contribution is the explicit requested correspondence for a triangulation.
+> **Scope & Prior-Work Credit:** Regular unimodular triangulations are prior (Bayer et al. via Backman–Liu); the Minkowski decomposition is Bayer et al.'s and the one-cell-per-draconian-type structure of fine mixed subdivisions is Postnikov's. Retained contribution is the explicit requested simplex–matrix correspondence for one (not necessarily regular) unimodular triangulation.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-7-4.md)
 
 ---
 
 # A simplex–matrix bijection for the classical parking-function polytope
 
 **Full answer in draft, Wave 7 #4.** This gives a direct bijection for [Hanada–Lentfer–Vindas-Meléndez, Problem 5.4](https://link.springer.com/article/10.1007/s00026-023-00671-1): the maximal simplices of a specific unimodular triangulation of the classical parking-function polytope correspond to the $`n\times n`$ zero–one matrices with exactly two ones per row and positive permanent. No ordering and matching of two equally sized sets is used. Work with $`n\ge2`$, the full-dimensional setting of their volume formula. The one-dimensional ambient case $`n=1`$ is a single point and cannot be included literally in the two-ones-per-row formulation.
+
+**Source question.** Hanada–Lentfer–Vindas-Meléndez, *Generalized parking function polytopes*, Ann. Comb. 28 (2024) 575–613 (arXiv:2212.06885), §5.1: after Conjecture 5.2 ("$`PF_n`$ admits a regular unimodular triangulation") they write "If this conjecture holds true, the following problem may be of interest. Problem 5.4. Find a bijection between the simplices of a unimodular triangulation of $`PF_n`$ and $`(0,1)`$-matrices with two 1's in each row with positive permanent, as discussed in Theorem 2.9." Here $`PF_n`$ is the convex hull of the parking functions of length $`n`$, and Theorem 2.9(vii) (from Shevelev) states that the normalized volume of $`PF_n`$ equals the number of such $`n\times n`$ matrices. A matrix has positive permanent iff its rows (each a 2-subset of the columns) have a system of distinct representatives. The theorem below answers Problem 5.4 for one explicit unimodular triangulation (constructed here, regularity not claimed); Conjecture 5.2 itself was settled by Bayer et al. (see Prior work).
 
 ## 1. Coordinate-triangle decomposition
 
@@ -39,6 +42,17 @@ The cellwise triangulations glue. To see the compatibility explicitly, let two p
 Now take a zero–one matrix of the required kind. In row order record its pairs $`\{i,j\}`$. Their multiplicities determine an admissible type by the permanent condition, so choose the unique mixed cell of that type. Starting at the least vertex of every factor, read the rows one by one and advance the named factor. The resulting path gives the simplex. Conversely the interior of a maximal simplex lies in the interior of a unique full mixed cell, and its product chain recovers the successive advancing factors. These give the rows in order. This is inverse to the construction, including repeated pair rows.
 
 To locate the unique cell without counting simplices: for its given type, test sets of $`d_{ij}+1`$ minimizing vertices in each positive-dimensional factor; solve their equality equations for $`u`$, discard dependent candidates, and check the inequalities. The other factors have unique minima. The one valid cell is guaranteed above. This makes the correspondence explicit given the fixed heights and factor orders; no efficiency guarantee is needed for the bijection.
+
+## Prior work and what is new
+
+- **§1** is the case $`\mathbf b=(1,\ldots,1)`$ of Bayer et al., *Combinatorics of generalized parking-function polytopes*, Discrete Comput. Geom. 76 (2026) 339–377 (arXiv:2403.07387, Prop. 2.13): the lifted polytope is $`\sum_i\Delta_{\{i\}}+\sum_{i<j}\Delta_{\{i,j,n+1\}}`$ (stated explicitly as Corollary 6.1 of Hill–Luo–Trinh–Vindas-Meléndez, arXiv:2607.15503); the support-function proof above is an independent check. Bayer et al. also note (via Backman–Liu) that these polytopes have regular unimodular triangulations, settling Conjecture 5.2.
+- **§2** is Postnikov's theory for Minkowski sums of coordinate simplices (*Permutohedra, associahedra, and beyond*, IMRN 2009, arXiv:math/0507163): $`T_{ij}`$ is the simplex $`\Delta_{\{0,i,j\}}`$ in projective coordinates; fine mixed cells are products of faces forming a spanning tree (Lemmas 14.2, 14.7), of volume $`\prod y^{d}/d!`$ (Lemma 14.8); mixed volumes of coordinate simplices are 1 or 0 by the dragon marriage condition (proof of Theorem 9.3, Prop. 5.4); and in any fine mixed subdivision the cells are in bijection with the draconian sequences, one cell per type (proof of Theorem 11.3 in §14). For pairs $`\{0,i,j\}`$ the dragon marriage condition is exactly the positive-permanent (Hall) condition. The resulting volume formula $`\mathrm{NVol}(PF_n)=\sum_d n!/\prod d_{ij}!`$ over draconian types also appears as Liu–Thawinrak, arXiv:2512.14199, Cor. 7.7.
+- **§3** uses the standard staircase triangulation of a product of simplices.
+- **What is new here:** assembling these into one explicit unimodular triangulation of $`PF_n`$ and reading its maximal simplices as matrices — the draconian type gives the cell and the row order gives the staircase path — which is the bijection requested in Problem 5.4. No earlier explicit bijection was found.
+
+## Reproducibility
+
+The proof uses no computation and none is bundled. (Review cross-check, not bundled: the matrix count equals the source's Theorem 2.9(iii) for $`n\le5`$: 1, 24, 954, 59040.)
 
 ## Prior art and review limits
 

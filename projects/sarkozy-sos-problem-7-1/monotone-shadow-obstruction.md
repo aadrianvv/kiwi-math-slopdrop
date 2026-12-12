@@ -1,5 +1,7 @@
 # Above-maximum extensions cannot clean all the first shadows
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/p3g.md) (as part of entry P3g; scope, credit and replay are in the [universal-lift note](mixed-sign-quartic-universal-clean-lift.md#statement-and-scope-added-in-the-verification-campaign)).
+
 Consider $`R_A(n)`$ for $`2x_1+2x_2-3y_1-3y_2=n`$, and put $`g_A(t)=\#\{(x,y)\in A^2:2x-3y=t\}`$. A target is clean if its count is finite and every positive binary source with a represented complement there has even multiplicity.
 
 Take the [six-label filler](mixed-sign-quartic-first-shadow-and-in-band-repair.md) for an **odd** $`n>0`$. Its labels are

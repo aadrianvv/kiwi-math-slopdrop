@@ -4,6 +4,7 @@
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Scope & Prior-Work Credit:** Topological Q6.6 only (PL question unclaimed; distinct from Novik–Zheng Q6.5 nonpolytopality).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-3-8.md)
 
 ---
 
@@ -11,6 +12,14 @@
 Private proof draft | 5 December 2026 | Round 3, target 8
 
 **Claim.** For every d≥6 there is a finite triangulation `Delta` of the topological sphere S^(d−1), with h₂=h₃ and the weak Lefschetz property in characteristic zero, for which the canonical filling `Delta(d-3)` is not a topological ball. This gives a negative answer to the topological part of [Murai–Nevo Question 6.6](https://arxiv.org/abs/1203.1720) (2012 preprint, 2013 journal). The triangulations constructed here are not PL spheres, so this does not answer the distinct PL clause. This is a private draft, not a priority claim.
+
+## Statement
+
+*Conventions* (Murai–Nevo, arXiv:1203.1720v2 §§1–2; Acta Math. 210 (2013) 185–202). For a simplicial complex $`\Delta`$ and $`i\ge 0`$, $`\Delta(i)`$ is the complex of all vertex sets $`F`$ all of whose subsets of size at most $`i+1`$ lie in $`\Delta`$. A homology $`d`$-ball is $`(r-1)`$-stacked if it has no interior faces of dimension $`\le d-r`$. Murai–Nevo Theorem 1.3: if $`\Delta`$ is a homology $`(d-1)`$-sphere with the WLP over a field of characteristic $`0`$, $`1\le r\le d/2`$ and $`h_{r-1}(\Delta)=h_r(\Delta)`$, then $`\Delta(d-r)`$ is the unique homology $`d`$-ball with no interior faces of dimension $`\le d-r`$ and boundary $`\Delta`$.
+
+*Source question* (Murai–Nevo, Question 6.6, end of §6): "With the same notation as in Theorem 1.3, is it true that if $`\Delta`$ is a triangulation of a sphere then $`\Delta(d-r)`$ is a triangulation of a ball?" followed by "It seems to be plausible that if $`\Delta`$ is a PL-sphere then $`\Delta(d-r)`$ is a PL-ball. But we do not have an answer even for this case."
+
+**Theorem.** For every $`d\ge 6`$ there is a simplicial complex $`\Delta`$ whose geometric realization is homeomorphic to $`S^{d-1}`$, such that $`h_2(\Delta)=h_3(\Delta)`$, $`\mathbb Q[\Delta]`$ has the WLP (generic, and for a suitable rational l.s.o.p. and linear form), and $`\Delta(d-3)`$ is a homology $`d`$-ball with boundary $`\Delta`$ (so Theorem 1.3 applies with $`r=3`$) whose realization is not homeomorphic to a $`d`$-ball. Hence the answer to Question 6.6 is negative (for $`r=3`$, all $`d\ge 6`$). The $`\Delta`$ constructed are not PL spheres, so the PL sentence following the question is not addressed.
 
 ## 1. Construction and identification of the filling
 
@@ -61,3 +70,13 @@ where U_epsilon is a small open ball about x in the relative interior of D. The 
 If K were a topological ball, its intrinsic manifold boundary would be Delta: local top-dimensional homology in K is zero precisely on Delta, by the link calculation in §1. A relatively open half-ball neighborhood at x inside any one of the model neighborhoods would have simply connected complement of Delta. Put a smaller model neighborhood inside this half-ball. A nontrivial loop in the smaller complement would then contract in the larger complement through the half-ball complement, contrary to the isomorphism just proved. Thus K is not a topological ball.
 
 **Scope and checks.** The obstruction is local in the interior side near a boundary simplex, not global homology or global contractibility. The construction bypasses computational classification of triangulations; all dimensions d≥6 follow from the same argument. The focused literature screen located the original question and the ingredients above but did not establish priority for this application.
+
+## Prior work and what is new
+
+**Credited ingredients.** The join of a 3-ball having no interior vertices with a simplex of dimension $`k\ge 2`$ as a 2-stacked $`(k+4)`$-ball is Murai–Nevo's own Example 6.2 (there with Rudin's ball, to show non-shellability and non-polytopality). Triangulations of PL 3-manifolds with boundary having all vertices on the boundary: Bing (1964), as cited in Novik–Swartz, *g-vectors of manifolds with boundary*, Algebraic Combin. 3 (2020) 887–911, discussion after Thm 7.6. The double suspension theorem: Cannon, Ann. of Math. 110 (1979) 83–112 (Edwards for some homology spheres); that double suspensions of non-simply-connected homology spheres are non-PL triangulated spheres is classical. The identification $`K=\Delta(d-3)`$ is Murai–Nevo Theorem 2.3(ii). The WLP: characteristic 2 from Papadakis–Petrotou, arXiv:2012.09815, Theorems 3.3 and 9.1; WLP (indeed the strong Lefschetz property) over infinite fields of every characteristic for simplicial spheres was proved earlier by Adiprasito, *Combinatorial Lefschetz theorems beyond positivity*, arXiv:1812.10454 (as recalled in Papadakis–Petrotou, Remark 9.3), so §3's lifting argument is a self-contained alternative to citing that result. Closest related work on the topology of stacked fillings: Adiprasito–Benedetti, *Sparse handlebody decompositions and non-finiteness of g₃ = 0*, arXiv:2011.08312, Theorem B (2-stacked PL $`d`$-manifolds, $`d\ge 6`$, whose boundaries are non-simply-connected homology spheres, so not spheres); Question 6.5 (shellable 2-stacked balls) was answered by Novik–Zheng, arXiv:2005.01155, and is a different question.
+
+**What is new here.** Combining Example 6.2's join with an acyclic, non-simply-connected 3-manifold $`B`$ and the double suspension theorem so that the boundary is a genuine topological sphere satisfying all hypotheses of Theorem 1.3, and the local-fundamental-group argument showing that the canonical filling $`\Delta(d-3)`$ is not a topological ball. No earlier answer to Question 6.6 was found (searches recorded in the [review report](../../../review/reports/wave-3-8.md)).
+
+## Reproducibility
+
+No computation is used or bundled; the proof is purely theoretical.

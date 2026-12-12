@@ -4,12 +4,13 @@
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Scope & Prior-Work Credit:** Credits Bowles (Oct–Nov 2026) for m log m - 2m log log m + O(m); retained contribution is removing the log-log loss and proving the typical-word lower bound.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-60-8.md)
 
 ---
 
 # Stronger obstructions for divisor-word witnesses
 
-**Original source:** Ilkka Törmä, [MathOverflow 372973 (September 2020)](https://mathoverflow.net/q/372973). The source asks for the growth of the maximum $`M(m)`$ and mean $`A(m)`$ of the smallest positive witnesses $`N(w)`$ over length-$`m`$ binary words under the divisibility indicator. This is a substantial partial, not either exact growth rate. We obtain
+**Original source:** Ilkka Törmä, [MathOverflow 372973 (September 2020)](https://mathoverflow.net/q/372973). The source asks for the growth of the maximum $`M(m)`$ and mean $`A(m)`$ of the smallest positive witnesses $`N(w)`$ over length-$`m`$ binary words under the divisibility indicator. Precisely (source conventions): for $`n\ge1`$ let $`d_n(x)=1`$ if $`x\mid n`$ and $`0`$ otherwise ($`x\ge1`$); a word $`w\in\{0,1\}^m`$ occurs in $`d_n`$ if $`d_n(k+i)=w(i)`$ for all $`0\le i<m`$ and some $`k\ge1`$; $`N(w)`$ is the least such $`n`$, $`M(m)=\max_{|w|=m}N(w)`$ and $`A(m)=2^{-m}\sum_{|w|=m}N(w)`$. Logarithms are natural. This is a substantial partial, not either exact growth rate. We obtain
 
 ```math
 \begin{aligned}
@@ -24,7 +25,7 @@ These improve the known respective lower bounds by $`2m\log\log m-O(m)`$. In add
 \log N(w)\ge \tfrac12 m\log m-m\log\log m-O(m).
 ```
 
-The published upper bound of order $`m(\log m)^2/\log\log m`$ in the logarithm is unchanged.
+The upper bound $`\log M(m)\le(1+o(1))m(\log m)^2/\log\log m`$ from Bowles's 2026 note (see below) is unchanged.
 
 ## Preliminary divisibility facts
 
@@ -75,4 +76,6 @@ Also $`|I|=m/2+O(\sqrt m\log m)`$ with probability tending to one. For each $`k\
 using $`\log L=O(m)`$ (Chebyshev suffices). These weights are uniformly $`O(\log m)`$ over the shifts considered. Hoeffding's inequality gives failure probability $`\exp(-\Omega(m/\log^2m))`$ for the selected sum exceeding half the full sum by $`m`$. A union bound makes this valid for all $`k\le m^4`$. The second inequality of (1) then proves
 $`\log N(w)\ge \frac12m\log m-m\log\log m-O(m)`$ for these shifts, because $`\log(u^2-m)=2\log m-2\log\log m-O(1)`$. For $`k>m^4`$, use the first inequality of (1), which gives a stronger bound from the same size estimate on $`I`$.
 
-**Prior-work boundary.** [Bowles's October 2026 note](https://sulayman-bowles.dev/research/mathematics/divisibility-patterns-and-the-size-of-a-witness) gives the previous $`m\log m-2m\log\log m+O(m)`$ lower bounds and the upper bound credited above, as well as a separate exact leading-log rate for one zero followed by all ones. The new ingredient is the locally disjoint family of sparse zero obstructions across every polynomially bounded shift. Targeted searches and prior-wave checks did not locate the improved lower bounds or the typical-word estimate. No new upper bound is claimed.
+## Prior work and what is new
+
+The MathOverflow question has no answers (checked 2026-12-11); Törmä proves there $`\log M(m)=O(m^2\log m)`$ and $`M(m)\ge\binom{2m}{m}/2`$. [Bowles's October 2026 note](https://sulayman-bowles.dev/research/mathematics/divisibility-patterns-and-the-size-of-a-witness) and its PDF ["Lower bounds and position dependence in binary divisibility patterns" (19 Oct 2026)](https://sulayman-bowles.dev/research/math-2026-10-19/harder/Divisor_Word_Growth.pdf), Thm. 1, give the previous lower bounds $`\log M(m)\ge m\log m-2m\log\log m+(2\log2-1)m+o(m)`$ and $`\log A(m)\ge m\log m-2m\log\log m+(\log2-1)m+o(m)`$ (from the words $`0^p1^r`$), the upper bound credited above (Rankin's method), and the exact exponential rate for single-zero words $`1^a01^b`$. The first inequality in (1) is Bowles's Lemma 3, a variant of the consecutive-integer lcm bound of B. Farhi, *C. R. Math. Acad. Sci. Paris* 341 (2005) 469–474, Thm. 2.3, cited in the question. At [Left to Solve](https://lefttosolve.com/p/mo-372973) a Lean proof of the exact small values $`M(1),\dots,M(6)=1,3,20,168,660,3960`$ was accepted on 2026-12-05 (statement review pending); it contains no asymptotic statement. The new ingredient is the locally disjoint family of sparse zero obstructions across every polynomially bounded shift. Targeted searches and prior-wave checks did not locate the improved lower bounds or the typical-word estimate. No new upper bound is claimed. What this writeup adds: removal of the $`2m\log\log m`$ loss (lower bounds $`m\log m-O(m)`$ for both $`M`$ and $`A`$) and the typical-word lower bound. The proof is purely analytic; no computation is used (computation role: **NONE**).

@@ -4,6 +4,7 @@
 > **Verification Status:** 🟡 Partial Lean 4 coverage of this entry. The original anchored-factorization listing is checked; the separate character-count formula is not formalized. [Lean scope and replay](../../../formalization/SCOPES.md).
 > **Scope & Prior-Work Credit:** Prior Nov 29, 2026 Lean PR #81858 verifies one example (marked mis-stated). Retained scope: all-input classification and character enumeration.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-60-6.md)
 
 ---
 
@@ -46,6 +47,45 @@ In Young's seminormal basis on standard tableaux of $`\lambda`$, the eigenvalue 
 
 For evaluation, compute dimensions by the hook-length formula and skew characters by Murnaghan–Nakayama. For fixed cycle signatures, a rim-hook recurrence can memoize by the current ordinary outer shape, fixed inner shape, and index in the signature; transitions can simply loop over all partitions of the smaller size and test the rim-hook condition. There are $`2^{O(\sqrt{N})}`$ partitions of size at most $`N`$, by the elementary bound on partition numbers. The number of shape states, signature positions and tested transitions is therefore $`2^{O(\sqrt{N})}`$, and the relevant integer magnitudes have polynomial bit length (dimensions, content products and even sums of all rim-hook path contributions do). Hence the closed count can be evaluated in $`2^{O(\sqrt{N})}\mathrm{poly}(N)`$ bit operations. This is a counting bound, not a polynomial-delay listing claim.
 
-## Audit
+## Prior work and what is new
 
-The original 2016 thread contains no general answer. [The public Lean artifact](https://lefttosolve.com/p/mo-228710) verifies only the given example and is expressly labelled a mis-statement of the general question; its audit links [PR 81858](https://github.com/lefttosolve2/open-math-agents/pull/81858). The classical Jucys–Murphy eigenvalues, skew characters and related star-factorization machinery are prior; the exact anchor-restricted two-factor listing and the resulting character sum are the contribution. Targeted searches of the MO number, equivalent placement condition, Jucys/character wording and public agent repositories did not locate the full answer. The internal wave archive showed no previous target match. The replay compares direct filtering, the listing/recurrence, and the skew character sum on 465 small block-preserving inputs and on the source example.
+**Origin of the problem.** These factorizations come from M. Novaes,
+*Expansion of polynomial Lie group integrals in terms of certain maps on
+surfaces, and factorizations of permutations*,
+[arXiv:1601.08206](https://arxiv.org/abs/1601.08206) (posted eleven days after
+the MO question), J. Phys. A 50 (2017) 075201. Its §1.2.2 and §3.3 define the
+set F(π,χ) of factorizations `πρ = τ₁τ₂` with ρ a fixed-point-free complement
+on {n+1,…,n+m} and every cycle of τ₁ and of τ₂ containing exactly one element
+of {1,…,n}; Theorem 2 expresses the unitary Weingarten function as a signed
+sum over these sets and eq. (9) gives a sum rule with monotone factorizations.
+Novaes does not list or count them for a given target; the listing and the
+character formula below are not in that paper. The identity
+`X = J_{n+1}⋯J_{n+m}` is the same insertion argument as Jucys' classical
+expansion `∏_k (x+J_k) = Σ_σ x^{#cycles(σ)} σ`, and the content eigenvalues in
+Young's seminormal basis are classical (Jucys 1974; Murphy 1981).
+
+The original 2016 thread contains no general answer. [The public Lean artifact](https://lefttosolve.com/p/mo-228710) verifies only the given example and is expressly labelled a mis-statement of the general question; its audit links [PR 81858](https://github.com/lefttosolve2/open-math-agents/pull/81858). The classical Jucys–Murphy eigenvalues, skew characters and related star-factorization machinery are prior; the exact anchor-restricted two-factor listing and the resulting character sum are the contribution. Targeted searches of the MO number, equivalent placement condition, Jucys/character wording and public agent repositories did not locate the full answer. The internal wave archive showed no previous target match. **What is new here:** the complete recursive listing (each pair once) for an
+arbitrary target and the closed skew-character count; the value 150 for the
+source example.
+
+## Reproducibility
+
+The listing and the character formula are proved by hand above (the listing is
+also checked in Lean, `formalization/KiwiLean/Wave60_6.lean`,
+`listing_exact_sameCycle`). The one computational claim is the count **150** for
+the source example, obtained by the script's direct filter over all 8! candidate
+first factors (THEOREM-CRITICAL for that sentence only); everything else in the
+script is SANITY-ONLY.
+
+```
+python3 checks/anchored-permutation-factorizations.py   # standard library, < 1 s
+```
+
+It compares the direct cycle filter, the recursive listing/recurrence and the
+skew-character sum on all 465 block-preserving inputs with n,m ≥ 1 and n+m ≤ 6, checks
+that the MO example pair is among the solutions, and prints
+
+```
+465 small product cases checked by all three methods.
+The original (123)(45678) example has 150 ordered factorizations.
+```

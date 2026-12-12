@@ -29,7 +29,7 @@ def main():
             if ln:
                 f = ln.split("\t"); icons[f[0]] = f[1]
     gear = {f["id"] for f in map(front, (ROOT / "review/reports").glob("*.md"))
-            if GEAR in f.get("status_change", "")}
+            if GEAR in f.get("status_change", "") or f.get("replay", "").startswith("ADDED")}
     lines = (ROOT / "catalog.tsv").read_text(encoding="utf8").split("\n")
     hdr = lines[0].split("\t")
     col = {h: i for i, h in enumerate(hdr)}
@@ -52,7 +52,7 @@ def main():
         for key, k in (("credit_replace", "credit_and_scope_notes"), ("scope_replace", "scope_summary")):
             if key in u:
                 old, new = u[key]
-                if old in c[col[k]]:
+                if old in c[col[k]] and new not in c[col[k]]:
                     c[col[k]] = c[col[k]].replace(old, new); log.append(f"catalog {i}: {k} replaced")
                     if k == "scope_summary":
                         text_swaps.append((i, old, new))
@@ -102,7 +102,7 @@ def main():
                 if new != l:
                     t[k] = new; log.append(f"{rel}: row {i}")
             # count cells
-            m = re.search(r"(?:\d+ " + COMP + r" · )?(\d+) " + GEAR + r" · (\d+) " + BOX, l)
+            m = re.search(r"(?:\d+ " + COMP + r" · )?(\d+) " + GEAR + r" · (\d+) " + BOX + r"(?: · \d+ (?:🟡|🟢|✅))*", l)
             if m and md.name != "RANKING.md":
                 link = re.search(r"\]\(([^)]+)\)", l)
                 target = link.group(1) if link else ""
@@ -112,26 +112,38 @@ def main():
                     pre = (rel.parent / Path(target).parent).as_posix().lstrip("./") + "/"
                     sel = [r for r in rows if r[col["path"]].startswith(pre)]
                 g = sum(1 for r in sel if r[col["status"]] == GEAR)
-                cm = sum(1 for r in sel if r[col["status"]] == COMP); b = len(sel) - g - cm
-                new = l.replace(m.group(0), f"{cm} {COMP} · {g} {GEAR} · {b} {BOX}")
+                cm = sum(1 for r in sel if r[col["status"]] == COMP)
+                b = sum(1 for r in sel if r[col["status"]] == BOX)
+                lean = "".join(f" · {n} {x}" for x in ("🟡", "🟢", "✅")
+                               for n in [sum(1 for r in sel if r[col["status"]] == x)] if n)
+                comp = f"{cm} {COMP} · " if cm else ""
+                new = l.replace(m.group(0), f"{comp}{g} {GEAR} · {b} {BOX}{lean}")
                 if new != l:
                     t[k] = new; log.append(f"{rel}: counts {m.group(0)} -> {cm}/{g}/{b}")
         md.write_text("\n".join(t), encoding="utf8")
 
     # status line at the top of each computer-assisted entry
     for c in rows:
-        if c[col["status"]] != COMP:
+        if c[col["status"]] not in (COMP, GEAR):
             continue
         q = ROOT / c[col["path"]]
         q = q if q.suffix == ".md" else q / ("README.md" if c[col["id"]] in ("P1", "P2", "P3") else "PROOF.md")
         if not q.exists():
             continue
         t = q.read_text(encoding="utf8")
+        if c[col["status"]] == GEAR:      # a review added the first bundled check
+            new = t.replace("**Verification Status:** " + BOX + " Pure proof",
+                            "**Verification Status:** " + GEAR + " Pure proof; sanity check bundled", 1)
+            if new != t:
+                q.write_text(new, encoding="utf8"); log.append(f"{q.relative_to(ROOT)}: status line")
+            continue
+        t = t.replace("**Verification Status:** " + BOX + " Pure proof",
+                      "**Verification Status:** " + GEAR + " Computational checks bundled", 1)
         new = t.replace("**Verification Status:** " + GEAR + " Computational checks bundled inside packet",
                         "**Verification Status:** " + COMP + " Computer-assisted in part; computations bundled inside packet", 1)
         new = new.replace("**Verification Status:** " + GEAR + " Computational checks bundled",
                           "**Verification Status:** " + COMP + " Computer-assisted proof; computation bundled", 1)
-        if new != t:
+        if new != q.read_text(encoding="utf8"):
             q.write_text(new, encoding="utf8"); log.append(f"{q.relative_to(ROOT)}: status line")
     print("\n".join(log) or "nothing to change")
 

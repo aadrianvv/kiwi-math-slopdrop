@@ -2,14 +2,23 @@
 > **Field:** Permutations, words and enumeration · **Source Year:** —
 > **Target / Source:** [Self-posed research target](https://mathoverflow.net/q/87386)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Scope & Prior-Work Credit:** One-pass prefix loss and sqrt(n) regret beyond public finite/LP baseline (open-math-agents PR #212387).
+> **Scope & Prior-Work Credit:** Self-posed quantitative follow-up to MO 87386. The exact offline algorithm, the resource-LP limiting density and the values 1/5, 23/80 are Left to Solve PR #212387 (2026-12-06) and are not counted. Retained: a deterministic one-pass packing with loss O(1+Δ_n) on every word and O(√n) expected regret for i.i.d. letters, also with unknown law; the LP/proportional-allocation and doubling technique is standard in online resource allocation (Talluri–van Ryzin 1998; Balseiro–Lu–Mirrokni 2023).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-48-1.md)
 
 ---
 
 # One-pass near-optimal packing of disjoint subsequences
 
 **Quantitative follow-up to [john mangual, MathOverflow 87386 (2012)](https://mathoverflow.net/questions/87386/counting-patterns-in-a-word).** The exact finite (exponential) algorithm, the resource-LP limiting density, and values $`1/5,23/80`$ are already in [public statement PR 140413](https://github.com/lefttosolve2/open-math-agents/pull/140413) and [merged proof PR 212387](https://github.com/lefttosolve2/open-math-agents/pull/212387). Don't count any of that again.
+
+## Statement
+
+*Source.* MO 87386 (john mangual, 3 Feb 2012) asks, for a word over $`\{1,\dots,5\}`$, how to count occurrences (as not necessarily contiguous subsequences) of a pattern taken up to translation, such as 123 or 121, "What if I ask these subwords be **disjoint**?", and "Do asymptotics exist in either case?". The question has one answer (Úlfarsson, pointing to vincular patterns) and no quantitative result. The statement below is a self-posed follow-up, not the source's question.
+
+*Conventions.* A pattern is a fixed nonempty word $`P=P_1\cdots P_{|P|}`$ over the finite alphabet $`A`$ (a translation class of the source is the finite family of its translates); $`m_a(P)`$ is the number of letters $`a`$ in $`P`$. An occurrence of $`P`$ in $`w=w_1\cdots w_n`$ is a set of positions $`i_1<\dots<i_{|P|}`$ with $`w_{i_j}=P_j`$. $`\mathrm{OPT}_{\mathcal F}(w)`$ is the largest number of pairwise disjoint occurrences of members of $`\mathcal F`$. $`N_a(t)`$ is the number of letters $`a`$ among $`w_1,\dots,w_t`$. A one-pass algorithm reads $`w_1,w_2,\dots`$ in order and assigns each position irrevocably when it is read.
+
+*Theorem.* Fix $`\mathcal F`$ and $`A`$. (a) For every probability vector $`p`$ there is a deterministic one-pass algorithm that, on every word $`w`$ of every length $`n`$ (not known in advance), outputs at least $`n\Lambda(p)-C(1+\Delta_n)`$ disjoint occurrences, while $`\mathrm{OPT}_{\mathcal F}(w)\le n\Lambda(p)+\#A\,\Delta_n`$; here $`C`$ depends only on $`\mathcal F`$. (b) If the letters are i.i.d. with law $`p`$, the expected loss $`\mathbb E[\mathrm{OPT}-\mathrm{ALG}]`$ is $`O_{\mathcal F}(\sqrt n)`$, and the same holds for a one-pass algorithm that knows neither $`p`$ nor $`n`$ (last section).
 
 Let $`\mathcal F`$ be any finite fixed family of nonempty patterns over a finite alphabet. For a letter probability vector $`p`$ let $`\Lambda(p)`$ be the resource LP optimum: maximize $`\sum_P x_P`$ subject to nonnegative rates and $`\sum_P m_a(P)x_P\le p_a`$ for each letter $`a`$. A deterministic one-pass algorithm (when supplied $`p`$) outputs a disjoint packing with size at least $`n\Lambda(p)-C(1+\Delta_n)`$, where $`\Delta_n=\max_{t\le n,a}|N_a(t)-p_at|`$. Its additive loss against the unrestricted offline optimum is $`O_{\mathcal F}(1+\Delta_n)`$ on *every* input, and is $`O_{\mathcal F}(\sqrt n)`$ in expectation for independent letters with law $`p`$. No need to know $`n`$ in advance.
 
@@ -19,8 +28,19 @@ Within each pattern maintain one queue between each pair of successive stages. A
 
 The offline optimum is at most $`n\Lambda(p)+|A|\Delta_n`$: use a dual optimizer $`y_a`$ for the resource LP, with $`0\le y_a\le1`$ (clipping an entry above one leaves every constraint satisfied), and charge each used letter $`y_a`$. In the i.i.d. case the centered prefix counts are martingales; Doob's $`L^2`$ inequality gives expectation $`O_A(\sqrt n)`$ for their common maximum, yielding an explicit order-$`\sqrt n`$ regret guarantee. For fixed alphabet and patterns the algorithm needs only a bounded-size stage classifier, linear-time processing in word length, and the queues of chosen positions; to report just the total the queues can be counts.
 
-**Prior check.** The current merged statement and proof of MO87386 were inspected directly. They prove the exact recurrence and the LP limit, including examples, but not a deterministic prefix-discrepancy bound or an online regret guarantee. Searches of the associated research literature concern overlap or offline asymptotic density; no matching one-pass guarantee located. Priority is not independently certified.
+**Prior check.** See *Prior work and what is new* at the end.
 
 ## The algorithm need not know the distribution
 
 For the i.i.d. guarantee, split the stream into runs of lengths $`1,2,4,8,\ldots`$, restart the algorithm at each boundary, and in each run use the letter frequencies in the preceding run. No input length is needed, and the guarantee applies to a truncated final run as well. If the run's planned length is $`L`$, its training run has length $`L/2`$, so the common estimation error $`\|\widehat p-p\|_\infty`$ has expectation $`O_A(L^{-1/2})`$. The expected prefix discrepancy inside the run measured against $`\widehat p`$ is at most that measured against $`p`$ plus $`L\|\widehat p-p\|_\infty`$, hence $`O_A(\sqrt L)`$. The capped dual representation gives $`|\Lambda(\widehat p)-\Lambda(p)|\le\sum_a|\widehat p_a-p_a|`$. Thus each run segment seen by time $`n`$ contributes its actual length times $`\Lambda(p)`$ minus expected $`O_{\mathcal F}(\sqrt L)`$, including the first run by a constant adjustment. Summing the geometric series gives $`n\Lambda(p)-O_{\mathcal F}(\sqrt n)`$ and therefore the same expected loss against offline optimum. Choices for one run have been irrevocable and no reset uses a later letter. For rational empirical shares the classifier can use exact integer comparisons, maintaining just a fixed number of counters; complexity stated in arithmetic operations.
+
+## Prior work and what is new
+
+- **Source thread.** MO 87386 has a single answer (H. Úlfarsson, 2012: the value-consecutive patterns become vincular/bivincular patterns after inversion, for permutations) and comments (Y. Kallus: the greedy "remove and repeat" count is ill-defined, so one asks for the maximum number of disjoint occurrences). No quantitative result is in the thread.
+- **Left to Solve.** The exact finite algorithm, the resource-LP limiting density $`\Lambda(p)`$ for frequency-converging words and the values $`1/5`$ (increasing) and $`23/80`$ (repeated, 121-type) for uniform letters are the Lean-checked statement of [Left to Solve mo-87386](https://lefttosolve.com/p/mo-87386), PR #212387 (2026-12-06; statement check still pending on the site). The statement PR #140413 cited above could not be opened (github.com unreachable from the review environment). This file adds rates, not the limit.
+- **Method.** Comparing an online allocation with the fluid LP bound and getting $`O(\sqrt n)`$ loss for i.i.d. arrivals is the standard paradigm of network revenue management and online resource allocation (e.g. K. Talluri and G. van Ryzin, *An analysis of bid-price controls for network revenue management*, Management Sci. 44 (1998) 1577–1593; for an unknown i.i.d. law, S. Balseiro, H. Lu and V. Mirrokni, *The best of many worlds: dual mirror descent for online allocation problems*, Oper. Res. 71 (2023) 101–119). Restarting on runs of doubling length is the usual doubling trick; Doob's $`L^2`$ maximal inequality and the capped dual bound are standard.
+- **What is new here.** The application to subsequence packing, where a resource (a letter) must also arrive in the right order: the weighted round-robin stage assignment with deterministic discrepancy $`d+1`$, the FIFO queue packing and its dominance over the explicit spaced packing, giving a loss bounded by the prefix discrepancy on *every* word. Searches (see the review report) found no earlier quantitative or online result for disjoint subsequence packing; this is a negative search result, not a priority certificate.
+
+## Reproducibility
+
+No computation is used or bundled (computation role: NONE).

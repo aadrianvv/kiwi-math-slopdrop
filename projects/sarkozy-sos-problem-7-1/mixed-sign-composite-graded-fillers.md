@@ -1,5 +1,17 @@
 # Composite divisors with a cyclic occupancy graph
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/p3f.md)
+
+## Statement (added in the verification campaign)
+
+This is part of the mixed-sign case of [Sárközy–Sós (1997), §7, Problem 7.1, p. 145](https://users.renyi.hu/~sos/1997_On_additive_representation_functions.pdf#page=17). Coefficient lists are indexed, $`R_A(n)`$ counts **ordered** tuples from an infinite $`A\subseteq\mathbb Z_{>0}`$ with repetition allowed, and $`C_0`$ is the divisor of the [divisibility note](04-ordered-divisibility.md), which divides every eventual constant. The group of notes proves:
+
+1. *(Universal fixed-target congruence, [certificate note](universal-carry-certificate.md).)* For any indexed mixed-sign primitive list, a prime $`p`$, $`e\ge1`$ and $`n>0`$: $`p^e\mid R_A(n)`$ for **every** finite $`A`$ if and only if $`d_{p,e}\nmid n`$, where $`d_{p,e}`$ is the gcd of the list after carrying modulo $`p^e`$.
+2. *(One positive coefficient, [prime-carry note](mixed-sign-prime-carries.md).)* If an admissible list has exactly one positive coefficient $`b`$, negative total $`L>b`$, $`C_0=p`$ prime, and the mod-$`p`$ terminal list $`(b,-q_1,\dots,-q_t)`$ with gcd $`g`$ satisfies $`(g-1)(S-B)<\min_iK_i`$ (notation there), then the eventual constants include every sufficiently large multiple of $`p`$ and are all multiples of $`p`$.
+3. *(Composite family, this note.)* For each of the three explicit families below (parameters $`p,e,t`$ as stated, $`e`$ large where required), the eventual constants include every sufficiently large multiple of $`C_0=Pt`$, each realized at **every** $`n\ge1`$, and all eventual constants are multiples of $`Pt`$. So $`C_0`$ is sharp for large constants in families where $`C_0`$ is composite and greater than 1, which [the arbitrary-arity note](05-signed-families.md) does not cover.
+
+The sentences about a "full occupancy criterion" with a "same-rank positive feedback loop" are remarks about a method, not about representation counts. The criterion is not defined in this repository. What is proved, in the sections on the cycle, is concrete: a specific pure profile has increment of $`p`$-valuation $`t`$ (resp. $`\nu_p((Lt)!)`$) below $`e`$, and its strict placement admits an exchange giving a second source of the same type whose base grows along every positive repair ray. This is why the proof uses certificate fillers and a single-source repair, not a general multi-source scheduling test.
+
 The theorem uses safe filler profiles at the higher prime powers and the [single-source scheduling lemma](composite-scheduling.md) at the remaining first power of $`p`$.
 
 ## The family
@@ -66,7 +78,7 @@ Each negative group receives one anchor or $`P`$ raw slots, which gives this exa
 
 A strict placement of the primitive profile ties $`tB_i`$ raw slots at each positive label and puts one at each of its $`pt`$ negative labels, leaving $`t`$ raw slots old. Exchanging a fresh negative label with one of those old raw slots produces a distinct source of the same type at the same fixed site. Its base grows positively along any strictly positive repair ray because the removed fresh coefficient is negative. This is the genuine occupancy loop bypassed by the certificate fillers.
 
-An exact grouped-count check computed the carry gcds and slot budgets for 116 admissible parameter choices, including 32 with $`e>t`$. The proof above establishes the infinite result.
+An exact grouped-count check computed the carry gcds and slot budgets for 116 admissible parameter choices, including 32 with $`e>t`$. The proof above establishes the infinite result. *(Verification campaign: this check and the two below were not bundled; see the Reproducibility section.)*
 
 ## Arbitrary fixed complementary factor
 
@@ -132,3 +144,11 @@ The smallest required negative group has size at least $`jL>jt`$, and every grou
 For the cyclic full occupancy profile, the increments and factorial valuation are unchanged, since they depend on $`P,L,t`$ and on the positive weights being distinct. This time $`jt\ge j`$, so the spare raw stock always suffices for an exchange with a fresh group of size $`j`$. This proves the cycle for every $`e>\nu_p((Lt)!)`$ large enough for the slot inequalities. In particular there is no restriction on the odd part of $`2^e t`$, and no residue restriction on $`e`$ after its threshold.
 
 The CRT choice, coprimality, positive split, and spare-slot inequalities were also checked for 790 parameter choices in the no-progression version.
+
+## Prior work and what is new (verification campaign)
+
+The necessary divisor $`C_0`$ is that of the [divisibility note](04-ordered-divisibility.md). The congruence $`L_k^{p^e}\equiv L_{pk}^{p^{e-1}}\pmod{p^e}`$ is the standard lifting of Frobenius, and the affine-block and greedy scheduling technique is that of [Hegarty (2008)](https://arxiv.org/abs/0712.4399) and Nathanson; see [the arbitrary-arity note](05-signed-families.md#prior-work-and-what-is-new-verification-campaign). The universal fixed-target congruence and its converse, the one-positive repair theorem, and the exact large-constant spectrum $`Pt\mathbb N`$ (sufficiently large) for these explicit repeated mixed-sign lists are not in the sources checked: Hegarty 2008, Nathanson 2007/2008, Rué 2013, Rué–Spiegel 2020, Kiss–Sándor 2023/2025, Táfula 2026, and the searches in the [report](../../review/reports/p3f.md). The families are constructed to exhibit sharpness of a composite $`C_0`$; they are not a classification.
+
+## Reproducibility (verification campaign)
+
+The proofs use no computation. The grouped-count checks quoted above (116, 46 and 790 parameter choices) are not bundled in this repository. In their place, `python3 checks/p3f_composite_check.py` (SANITY-ONLY, standard library, about 7 s; see [`checks/REPLAY-P3f.md`](checks/REPLAY-P3f.md)) recomputes, for 10 parameter choices of the first family and 94 of the no-progression family, primitivity, zero-sum freeness, $`C_0=Pt`$, all carry gcds, the slot budgets, the multiplier sets and the cycle valuation, including the stated example. It does **not** cover the progression family of the middle section. It also tests the universal congruence and the one-positive reduction on random finite sets.

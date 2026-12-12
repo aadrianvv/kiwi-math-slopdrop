@@ -4,6 +4,7 @@
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/manin_components.py`](checks/manin_components.py)) · Lean 4 not started
 > **Scope & Prior-Work Credit:** Scoped to MO 468145 Question 2 (all-n geometry) only; prior Lean proof in open-math-agents covers a dimension-3 rank-stratum support.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-36-1.md)
 
 ---
 
@@ -14,7 +15,13 @@
 The all-size polynomial point-count Question 1 and generating-function
 Question 1b remain open here. The question cites the earlier
 [Chervov–Falqui–Rubtsov paper](https://arxiv.org/abs/0901.0235)
-for origins and the Manin relations.
+for origins and the Manin relations; its §9.4 ("Other questions") already
+asks what can be said about the space of finite-dimensional representations
+of the algebra with Manin's relations.
+
+The source's equations `ac=ca, bd=db, ad−da=cb−bc` are exactly
+`[a,c]=[b,d]=[a,d]+[b,c]=0`, i.e. the two matrix pencils `a+tb` and `c+td`
+commute identically in the indeterminate t.
 
 **Theorem.** Over an algebraically closed field of any characteristic,
 for every n≥2 the affine variety of n-by-n quadruples satisfying
@@ -96,20 +103,39 @@ in that line, giving q² choices. If both vanish, there are q⁶ choices.
 After multiplying by q⁴ for scalar lifts, the count is
 `q⁴[q(q³−1)(q³−q)+q²(q³−1)(q+1)+q⁶] = q⁷(q⁴+2q³−q−1)`.
 
-### Prior work check
+### Prior work and what is new
 
 The exact MathOverflow thread reports numerical counts and no answer
 to Question 2. [Left to Solve's formal target](https://lefttosolve.com/p/mo-468145)
-is the distinct polynomial-count Question 1. The literature on
-[commuting symmetric pencils](https://www.mathnet.ru/links/b4ecd8eaf079337d81026bd338113872/im1621_eng.pdf#page=1)
-studies restricted symmetric pencils; it is not the unrestricted
-matrix varieties and singularity conclusions proved here.
-[Benner–Van Dooren](https://www.sciencedirect.com/science/article/pii/S002437952600090X)
-use a notion of commutativity of regular pencils tied to equivalence
-and deflating subspaces, not this affine-variety claim.
-No matching assertion was located in targeted literature and public
-agent-proof searches. The n=2 polynomial itself was proposed by Chervov;
-the all-characteristic derivation is ancillary, not a second credit.
+is the distinct polynomial-count Question 1.
+
+The closest literature is the *symmetric* version of this variety.
+W. P. Barth, *Irreducibility of the space of mathematical instanton bundles
+with rank 2 and c₂=4*, Math. Ann. 258 (1981) 81–106 (Zbl 0477.14014),
+introduced the "big commuting variety" C_n of quadruples
+(A₁,A₂,B₁,B₂) of **symmetric** n×n complex matrices with
+`[A₁+uA₂, B₁+uB₂]=0` identically in u, and described its irreducible
+components for n≤4; A. N. Tyurin,
+[*The structure of the variety of pairs of commuting pencils of symmetric matrices*](https://doi.org/10.1070/im1983v020n02abeh001356),
+Math. USSR Izv. 20 (1983), no. 2 (zbMATH 3955117), relates its O(n)-orbits to space curves with
+θ-characteristics and characterizes Barth's components geometrically.
+Those works concern the symmetric subvariety, not the unrestricted
+variety of the source, and (per the zbMATH reviews; the papers themselves
+were not opened in the 2026-12 review) do not state its reducibility,
+non-normality or non-Cohen–Macaulayness.
+P. Benner and P. Van Dooren,
+[*On commuting matrices and pencils*](https://doi.org/10.1016/j.laa.2026.02.032),
+Linear Algebra Appl. (2026), use a notion of commutativity of regular
+pencils tied to equivalence and deflating subspaces, not this
+affine-variety claim.
+No matching assertion was located in targeted literature searches.
+
+**What is new here:** the two explicit components Z and D of unequal
+dimensions for every n≥2 in every characteristic, hence the negative
+answer to all three parts of Question 2. The n=2 polynomials themselves
+were proposed by Chervov (the invertible one checked in the MO thread
+for p≤11 and q=4); the all-characteristic derivations in this file are
+ancillary, not a second credit.
 
 ### The invertible size-two count, for all prime powers
 
@@ -144,3 +170,24 @@ Substituting the three counts and expanding yields exactly
 `q(q+1)(q−1)^4(q^5+q^4−3q^3+4q^2−6q+4)`.
 This is a proof of the displayed size-two formula, not an all-size point
 count and not a separate credited slot.
+
+### Reproducibility
+
+The theorem's proof is by hand and characteristic-free; no step relies on
+computation. Both scripts are **SANITY-ONLY**.
+
+- [`checks/manin_components.py`](checks/manin_components.py) (standard
+  library, about 30–70 s): for p∈{2,3,5,7,11} and 2≤n≤min(p,7), with
+  a=diag(0,…,n−1) and b the cyclic shift, checks over F_p that the
+  linear (c,d)-kernel has dimension 3 and that the Zariski tangent space at
+  (H,0,0,H) has dimension n²+3n; for p≤5 it brute-forces the n=2 point count
+  against `p^7(p^4+2p^3-p-1)`. Last line of output:
+  `11 7 linear kernel/jacobian exact`.
+- [`checks/invertible_count_expansion.py`](checks/invertible_count_expansion.py)
+  (sympy, under 1 s): expands the weighted count of the invertible size-two
+  section and checks it equals `q(q+1)(q-1)^4(q^5+q^4-3q^3+4q^2-6q+4)`.
+
+```
+python3 checks/manin_components.py
+python3 checks/invertible_count_expansion.py
+```

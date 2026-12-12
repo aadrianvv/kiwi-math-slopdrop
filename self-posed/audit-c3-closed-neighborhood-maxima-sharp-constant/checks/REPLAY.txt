@@ -2,4 +2,4 @@ Low exact local types: 125950 unique equality type: [(5, 3, (5, 5))]
 Medium exact tangent types: 744 minimum certified margin > 11040 / 10^7 at (39, 3)
 Sharp value: 81215/144144
 
-Independently replayed. See ../density-neighborhood-final-certificate-audit.md.
+Independently replayed. See ../supporting/density-neighborhood-final-certificate-audit.md.

@@ -2,8 +2,9 @@
 > **Field:** Analysis, probability and optimization · **Source Year:** —
 > **Target / Source:** Self-posed
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Scope & Prior-Work Credit:** Asymmetric exponent with odd 0 < a < m, 0 < b < n and globally nonnegative H with H(+-1) > 0 only (Henrion’s exact Stengle relaxations credited).
+> **Scope & Prior-Work Credit:** Asymmetric exponent with odd 0 < a < m, 0 < b < n and globally nonnegative H with H(+-1) > 0 only (Stengle 1996 and Henrion’s exact Stengle relaxations credited; for d = 1 the upper bound is a special case of Henrion–Safey El Din 2026, Thm 1).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-28-6.md)
 
 ---
 
@@ -54,3 +55,36 @@ s_1(1+\eta\delta)\ge (c/(2C_g))\,\eta^{a-m}\delta^{a-m}.
 Choose a fixed $`\eta>0`$ sufficiently small; $`a-m<0`$, so this contradicts the uniform exterior upper bound. Hence $`\varepsilon\ge c'\delta^a`$ for every feasible certificate (the alternative $`\varepsilon>\delta^a`$ is already enough). This gives the lower rate. Strict primal feasibility follows from integrating against a positive density on any compact subinterval of $`(-1,1)`$, yielding positive definite moment and localizing matrices in the truncated spaces; the SOS upper bound and Slater duality therefore give the same moment error.
 
 **Prior-art boundary.** The ordinary Stengle exponent and its finite exact formula are known. The candidate contribution is the two-parameter/asymmetric objective and generator multiplicity law, with an elementary certificate using a sufficiently high *even* power of the sine/sinh factor and an endpoint-specific lower bound. No claim is made about exact finite coefficients for the generalized problems.
+
+## Prior work and what is new
+
+- **Stengle's example** ($`a=b=1`$, $`m=n=3`$, $`H=1`$): G. Stengle, "Complexity estimates for
+  the Schmüdgen Positivstellensatz", J. Complexity 12 (1996) 167–174, gives a lower bound
+  $`\Omega(1/r^2)`$ and an upper bound $`O((\log r)^2/r^2)`$ (as summarized in Henrion's paper;
+  Stengle's paper itself was not accessible to the review). D. Henrion,
+  [arXiv:2512.19141](https://arxiv.org/abs/2512.19141) (Dec 2025), proves the exact value
+  $`-1/(r(r-2))`$ at relaxation order $`r\ge3`$.
+- **The universal univariate upper rate**: D. Henrion and M. Safey El Din,
+  [arXiv:2609.20544](https://arxiv.org/abs/2609.20544) (17 Sep 2026), Theorem 1, prove
+  $`e_r=O(1/r^2)`$ for *every* univariate polynomial optimization problem on a bounded set, by a
+  Chebyshev "odd-multiplicity desingularization" (their Lemma 5, built on
+  $`(1-T_n(1-2t))/2`$) that is the same device as the factor $`tU_{N-1}^2=\sin^2(N\theta)`$
+  used in the upper bound above. Hence the upper bound here is a special case of their theorem
+  when $`d=1`$. Their Theorem 2 gives the exact error $`1/(2r(r-1))`$ for an asymmetric
+  example (linear objective, constraint with one cubic endpoint zero), which is not of the form
+  treated here (their objective is positive at the other endpoint).
+- L. Baldi and M. Kočvara, [arXiv:2612.07255](https://arxiv.org/abs/2612.07255) (Dec 2026),
+  confirm Stengle's rate numerically (their Problem 3) and do not treat other multiplicities.
+
+What this writeup adds: for the two-endpoint family $`f=(1-x)^a(1+x)^bH`$,
+$`g=(1-x)^m(1+x)^n`$ with odd $`a<m`$, $`b<n`$, the sharp exponent $`\Theta(R^{-2\min(a,b)})`$:
+the matching lower bound for every such $`(a,b,m,n,H)`$ (generalizing Stengle's lower bound),
+and the faster rate $`R^{-2d}`$ when both objective zeros have order $`d\ge3`$, which the
+universal $`O(1/r^2)`$ bound does not see. The independence of the exponent from the constraint
+multiplicities $`m,n`$ is consistent with Henrion–Safey El Din's remark that boundary
+degeneracies affect only the constant. Searches of arXiv and Zenodo (queries in the review
+report) found no earlier statement of the $`R^{-2d}`$ law.
+
+## Reproducibility
+
+The proof uses no computation and none is bundled.

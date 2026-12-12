@@ -30,3 +30,20 @@ separate adjustment follows the agreed editorial judgment:
 P3a's display title now identifies the representation-count question and its
 positive-weight scope. All other relative orders and ties are retained. The
 first two bands contain 10 and 29 entries; Bands 3–11 retain their ranks.
+
+## Removals and rescoping of 12 December 2026 (work public before 2 December)
+
+Decided by the repository owner: an entry whose result was already public before 2 December 2026
+is removed when it adds nothing to that work, and is kept with a narrower scope and a lower rank
+when part of it is not in that work. Overlaps with work made public from 2 December up to the
+public release carry a notice instead (see [`ZENODO-OVERLAPS.md`](ZENODO-OVERLAPS.md)).
+
+| ID | Before | After | Reason | Evidence |
+|---|---:|---|---|---|
+| Wave 2.3 | 101 | removed | The same homomesy theorem, with every real height, a birational version and the full distribution, is Theorem 1 of Z. He, Zenodo 10.5281/zenodo.24668302 (created 30 Nov 2026). The entry was a different proof of the weaker statement. | [report](pruned/wave-2-3.md), [comparison](notes/zenodo-compare-reviewed.md) |
+| Wave 11.C | 113 | removed | The formula and its proof are Gao–Kitaev, Electron. J. Combin. 26(3) P3.26 (2019), Thm 2.5; only a bijective rereading of that proof was specific to the entry. | [report](pruned/wave-11-c.md) |
+| Wave 13.4 | 36 | 85 (tied), Band 2 → 4 | A sortability criterion and exact per-length counts for every depth, and a series for unlimited depth, are in Z. He, Zenodo 10.5281/zenodo.24668448 (created 30 Nov 2026). The algebraic generating function and the automaton at every fixed depth are not in that record and are what the entry retains. | [report](reports/wave-13-4.md), [comparison](notes/zenodo-compare-reviewed.md) |
+| Wave 20.4 | 42 | 219 (tied), Band 3 → 9 | Both clauses of the source's Question 8.17 are Theorem 1 of Z. He, Zenodo 10.5281/zenodo.24700524 (created 1 Dec 2026), by the same method. The entry is retitled and keeps only its Section 4: non-D-finiteness of F(x, y0) for every fixed real y0 > 0. | [report](reports/wave-20-4.md), [comparison](notes/zenodo-compare-reviewed.md) |
+
+The ranking now has 272 contributions. Removing two rows shifts every later rank by one or two;
+no other relative order changed. Report front matter records the rank at the time of review.

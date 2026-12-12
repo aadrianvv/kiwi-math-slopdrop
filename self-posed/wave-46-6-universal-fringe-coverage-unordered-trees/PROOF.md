@@ -3,6 +3,7 @@
 > **Target / Source:** [Self-posed research target](https://mathoverflow.net/q/496514)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/check-universal-fringe-coverage.py`](checks/check-universal-fringe-coverage.py)) · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED (fixed-shape case and the size-only dependence of avoider counts are Wang–Huang 2025; see Prior work) — [report](../../review/reports/wave-46-6.md)
 
 ---
 
@@ -20,7 +21,7 @@ For every fixed $`0<\epsilon<1/2`$, with probability tending to one,
 \lfloor b_n-\epsilon\rfloor\le L_n<\lceil b_n+\epsilon\rceil .
 ```
 
-Thus at most two consecutive values are needed, centered on a threshold with the negative $`\log_{1/\rho}\ln n`$ correction. The original fixed-shape convergence is already represented by a public Lean proof and is not counted.
+Thus at most two consecutive values are needed, centered on a threshold with the negative $`\log_{1/\rho}\ln n`$ correction. The original fixed-shape convergence (the MathOverflow question) is not claimed here: it is proved by singularity analysis in Wang–Huang, [arXiv:2507.16730](https://arxiv.org/abs/2507.16730), Theorem 10 (as the asker notes in a comment on the question), and has a Lean proof on Left to Solve.
 
 ## Counting and unperturbed singularity
 
@@ -101,6 +102,13 @@ For $`k_+=\lceil b_n+\epsilon\rceil`$, $`\alpha n\rho^{k_+}\le\rho^\epsilon\ln n
 
 The recurrence replay gives numerical values ρ ≈ 0.2808326669842 and α ≈ 1.8683095764801. These approximations are not needed in the proof.
 
-## Prior and scope
+## Prior work and what is new
 
-[Left to Solve PR 223844](https://lefttosolve.com/p/mo-496514) is the indexed prior proof of fixed-shape convergence for this model; its displayed Lean statement is not the growing-size universal threshold. [Ralaivaosaona–Wagner](https://epubs.siam.org/doi/abs/10.1137/1.9781611973761.7) and [Cai–Devroye](https://arxiv.org/abs/1602.03850) study closely related thresholds for simply generated or conditioned Galton–Watson trees. Those are different sampling laws from uniform unordered, unlabeled no-unary trees at a fixed number of leaves. The multiset functional equation and singularity transfer are standard (see [Flajolet–Sedgewick](https://algo.inria.fr/flajolet/Publications/book.pdf)). The contribution is the quantitative threshold for this leaf-counted unordered law, where equal-size sets of forbidden shapes have exactly the same enumeration regardless of internal symmetry. No matching model-specific prior result found in the internal ledger or indexed literature and public proof sources.
+- **Model and constants.** These trees are the series-reduced (no unary vertex) rooted unlabeled trees counted by leaves, OEIS [A000669](https://oeis.org/A000669); the equation for $`T`$ is classical, and $`t_j\sim C\rho^{-j}j^{-3/2}`$ with $`1/\rho=3.56083930\ldots`$, $`C=0.20638144\ldots`$ is recorded there (Ravelomanana–Thimonier 2001; Moon). The singularity analysis is standard (Flajolet–Sedgewick, Ch. VII).
+- **Fixed shape and the size-only dependence.** W. Wang and X. Huang, *Almost all cographs have a cospectral mate*, [arXiv:2507.16730](https://arxiv.org/abs/2507.16730) (2025), working with the same trees ("hierarchies", cotrees of cographs), write the avoider equation $`2H^{(m)}+1-x+x^m=\exp(\sum_k H^{(m)}(x^k)/k)`$ (their Eq. (5)), observe that the number of trees avoiding one shape depends only on its number of leaves $`m`$, and prove that the avoiders have a strictly larger radius (Theorem 10), which answers [MathOverflow 496514](https://mathoverflow.net/q/496514). The $`t=1`$ case of the equation in the section "Uniform probability…" and its shape-independence are therefore theirs; the $`t=2`$ version is the same observation. [Left to Solve PR 223844](https://lefttosolve.com/p/mo-496514) (credited 2026-12-09) is a Lean proof of the fixed-shape statement.
+- **Coverage thresholds in other models.** For conditioned Galton–Watson trees, the largest $`K_n`$ such that every tree of size at most $`K_n`$ occurs as a fringe subtree is determined by X. S. Cai and L. Devroye, *A study of large fringe and non-fringe subtrees in conditional Galton–Watson trees*, ALEA 14 (2017) 579–611 ([arXiv:1602.03850](https://arxiv.org/abs/1602.03850)); there the rarest tree governs the threshold. Related work on distinct fringe subtrees: Seelbach Benkner–Wagner ([arXiv:2105.04231](https://arxiv.org/abs/2105.04231)); Ralaivaosaona–Wagner ([ANALCO 2015](https://epubs.siam.org/doi/abs/10.1137/1.9781611973761.7)). Uniform unordered unlabeled trees are not a Galton–Watson model, so these results do not apply directly.
+- **What is new here.** The perturbation $`\ln(R/\rho)=t\alpha\rho^k+O(k\rho^{2k})`$ of the avoider radius, uniform in $`k`$ and the forbidden shapes, with a transfer uniform in $`k`$, and the resulting second-moment threshold localising $`L_n`$ on at most two consecutive values around $`\log_{1/\rho}(\alpha n/\ln n)`$. Because every shape of a given size has the same avoidance probability, the threshold is that of a symmetric coupon collector, unlike the Galton–Watson case. Searches of arXiv, Zenodo, OEIS and the web (December 2026; see the review report) found no earlier statement of this threshold for this model.
+
+## Reproducibility
+
+Computation role: SANITY-ONLY (the proof uses no computation; the numerical values of $`\rho`$ and $`\alpha`$ are not needed). From the entry directory, `python3 checks/check-universal-fringe-coverage.py` (Python 3 with `mpmath`; about 1 s) (i) checks the avoider recurrence against brute-force enumeration of all trees with at most 10 leaves for every one- or two-element set of forbidden $`k`$-leaf shapes, $`2\le k\le5`$ (970 tests), and (ii) solves the critical equations numerically (series truncated at degree 65) and prints $`\ln(R/\rho)/(t\alpha\rho^k)`$ for $`k\le24`$. Expected output begins `970 exact equal-size avoidance tests; base counts [1, 1, 2, 5, 12, 33, 90, 261, 766, 2312]`, then `rho = 0.2808326669842004 alpha = 1.86830957648007`, and ratios decreasing to `1.0` / `1.00000000001` at $`k=24`$.

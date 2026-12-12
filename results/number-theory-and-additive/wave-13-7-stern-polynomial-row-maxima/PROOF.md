@@ -2,16 +2,19 @@
 > **Field:** Number theory and additive combinatorics · **Source Year:** 2011
 > **Target / Source:** [Ulas, On Certain Arithmetic Properties of Stern Polynomials](https://publi.math.unideb.hu/paper/1586/download/)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/replay_stern_maxima.py`](checks/replay_stern_maxima.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** Credits Ulas’s t=1 and t >= 2 cases; retained scope is intermediate values and exact maximizers.
+> **Scope & Prior-Work Credit:** Credits Ulas’s t>2 maximum (and the classical t=1 Fibonacci case) and Klavžar–Milutinović–Petr’s hyperbinary interpretation; retained scope is the maximum for 0<t<2 and exact maximizers.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-13-7.md)
 
 ---
 
 # Exact dyadic row maxima of Stern polynomials at every positive real argument
 
-**Original question.** [Ulas, On Certain Arithmetic Properties of Stern Polynomials (2011), immediately before Theorem 2.7](https://publi.math.unideb.hu/paper/1586/download/), asks for the maximum and minimum of B_j(t) on 2^(n−1)≤j≤2^n at positive real t. The minima and maxima for t>2 are already treated in the source; t=1 is classical. Our draft answers exactly the remaining maximum for 0<t<2. The probability interpretation also gives an exact closed-form exponent, for symmetric three-consecutive-digit laws only, for the more general question [Feldheim–Sen §7(1), 2016](https://arxiv.org/pdf/1603.03811). Count as one original RESULT slot (Stern maxima), not two. Literature check not priority certification.
+**Original question.** [Ulas, On Certain Arithmetic Properties of Stern Polynomials (2011), immediately before Theorem 2.7](https://publi.math.unideb.hu/paper/1586/download/), asks for the maximum and minimum of B_j(t) on 2^(n−1)≤j≤2^n at positive real t ("for given positive real number a we ask what is the maximum (minimum) of B_i(a) for i ∈ [2^(n−1), 2^n]"). The source proves the maximum t^n for t>2 (Thm. 2.7(1)) and the minimum for 0<t≤2 (Thm. 2.7(2)); t=1 is classical. Our draft answers exactly the remaining maximum for 0<t≤2 (t=2 being immediate); the minimum for t>2 is not treated here. The probability interpretation also gives an exact closed-form exponent, for symmetric three-consecutive-digit laws only, for the more general question [Feldheim–Sen §7(1), 2016](https://arxiv.org/pdf/1603.03811). Count as one original RESULT slot (Stern maxima), not two. Literature check not priority certification.
 
 ### Theorem, with computable extremizer at every length
+
+Here B_0=0, B_1=1, B_(2i)=tB_i, B_(2i+1)=B_i+B_(i+1) are the Stern polynomials of Klavžar–Milutinović–Petr, t>0 is real, and the requested maximum is M_n(t)=max{B_j(t): 2^(n−1)≤j≤2^n} for n≥1 (M_0=B_1=1).
 
 Put x_0=1,y_0=0 and iterate
 
@@ -66,6 +69,16 @@ For general bounded integer digit support of width w≥1, the same exponent is e
 
 An exact finite convolution gets p_n for rational weights, and the certified error width is log(w)/n. This is not a general closed-form formula. Do not treat it alone as a full solution of Feldheim–Sen's question.
 
-### Prior-art audit
+### Prior work and what is new
 
-Ulas Thm. 2.7 states the strict t>2 result and the two minimum formulas; its maximum proof does not cover 0<t<2. The endpoint t=2 is immediate from the identity B_i(2)=i or continuity, and is not new. Positive-real nonvanishing, the conjecture on zeros to the right of Re(t)=1, and prime-index irreducibility resolved in [Dilcher et al. 2025](https://arxiv.org/abs/2511.03847) do not give the maxima. The usual Stern golden-ratio/Fibonacci row maxima correspond to t=1. The generating polynomial identification and the child-pair representation are classical; the candidate contribution is sorted simultaneous dominance resolving the full positive-real envelope, including its initial nonlinear regime and maximizing descent. Exact-title, extremal-term and concentration searches found no matching general formula for 0<t<2. Check again before packet close.
+Ulas Thm. 2.7 states the strict t>2 result and the minimum formulas for 0<t≤2; its maximum proof does not cover 0<t<2. The endpoint t=2 is immediate from the identity B_i(2)=i or continuity, and is not new. Results on zeros do not give the maxima: the conjecture of Dilcher et al. that all zeros lie in Re(t)<1 (partial progress: no zeros in |t−2|≤1) and the Ulas–Ulas prime-index irreducibility conjecture (proved) are in [Altizio 2025, arXiv:2511.03847](https://arxiv.org/abs/2511.03847). The usual Stern golden-ratio/Fibonacci row maxima correspond to t=1 (observed by Lucas, as recalled with Lansing's refinements in [R. Paulin, arXiv:1608.08322](https://arxiv.org/abs/1608.08322)). The identification of B_(j+1)(t) as the generating polynomial of hyperbinary representations of j by number of digits 1 is [Klavžar–Milutinović–Petr, *Adv. Appl. Math.* 39 (2007) 86–95, Thm. 2](https://doi.org/10.1016/j.aam.2006.01.003), and the child-pair representation is classical. In the probabilistic corollary, the lower bound p_(n+m)≥p_np_m and the existence of λ are Feldheim–Sen's own remark in §7(1); the upper bound p_(n+m)≤w p_np_m and the closed form for laws (a,b,a) are added here; the candidate contribution is sorted simultaneous dominance resolving the full positive-real envelope, including its initial nonlinear regime and maximizing descent. Exact-title, extremal-term and concentration searches (repeated in the verification campaign: arXiv, zbMATH titles containing "Stern polynomials" through 2026) found no matching general formula for 0<t<2.
+
+### Reproducibility
+
+Computation role: **SANITY-ONLY** (the proof uses no computation). From the repository root:
+
+```
+python3 results/number-theory-and-additive/wave-13-7-stern-polynomial-row-maxima/checks/replay_stern_maxima.py
+```
+
+Standard library only, exact rational arithmetic. For 133 rational t (all a/b with 1≤a,b≤14 plus values near 8/5 and 2) and rows n=1..11 it compares the full Stern row with the greedy recurrence and the descent index, and checks that every adjacent pair is dominated; for five t values and n≤8 it compares x_n with brute-force weighted {0,1,2}-digit sums. Expected output: `1463 exact row checks, 272251 adjacent domination checks, 40 direct digit-law comparisons passed`; runtime about 1–4 s.

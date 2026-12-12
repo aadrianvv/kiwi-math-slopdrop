@@ -3,8 +3,9 @@
 > **Target / Source:** [Walzer–Axenovich–Ueckerdt (2014), §4 connected palettes](https://iag.math.kit.edu/downloads/discrete-math/MA-papers/a-walzer-ueckerdt-clumsy-domino.pdf)
 > **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Supporting Proofs:** [`supporting/root-clumsy-a4-audit.md`](supporting/root-clumsy-a4-audit.md)
-> **Scope & Prior-Work Credit:** Credits Walzer–Axenovich–Ueckerdt Thm. 4 / §4 for the sharp single-connected-shape inequality and aperiodic examples. Scoped to sharp minimum over connected mixed palettes at fixed area (not exact density of each individual palette; disconnected §4 case unclaimed).
+> **Scope & Prior-Work Credit:** Credits Walzer–Axenovich–Ueckerdt (Comput. Geom. 2014) Thm. 4 and Lemma 1 for the sharp single-connected-polyomino bound, its L-shaped extremal packing and the spanning-tree difference count, and Gyárfás–Lehel–Tuza (1988) for k = 2. Scoped to the connected restriction of the open question "clumsiest set of polyominoes each of size at most k" (paper §4; authors' talk): sharp minimum over palettes of connected polyominoes with at most k cells (not the exact clumsiness of each individual palette; palettes containing disconnected polyominoes unclaimed).
 > **Epistemic Status:** AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened and kernel-checked in Lean 4. Peer review remains open.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/audit-a4.md)
 
 ---
 
@@ -16,7 +17,19 @@
 Q_k=k^2-\lfloor(k-1)/2\rfloor^2-\lceil(k-1)/2\rceil^2 .
 ```
 
-The lower bound holds for lower density over growing squares, hence also for the paper's upper-density convention. [Walzer–Axenovich–Ueckerdt](https://doi.org/10.1016/j.comgeo.2013.08.011), Theorem 4, already supply the attaining single L. Wave 52 proved the odd-case lower bound for arbitrary connected palettes. We close the even-case gap, not the unrestricted §4 question allowing disconnected polyominoes, nor the question of prescribed rotational orbits.
+The lower bound holds for lower density over growing squares, hence also for the paper's upper-density convention. [Walzer–Axenovich–Ueckerdt](https://doi.org/10.1016/j.comgeo.2013.08.011), Theorem 4, already supply the attaining single L. For odd $`k`$ the lower bound is immediate from the averaged forest bound (2) below (this case first appeared in an earlier internal draft, "Wave 52", which is not part of this repository); the work here is the even case. We do not treat the unrestricted §4 question allowing disconnected polyominoes, nor the question of prescribed rotational orbits.
+
+## Statement
+
+A *polyomino* is a finite nonempty set of cells of $`\mathbb Z^2`$; it is *connected* if its cells are connected by edge adjacencies (equivalently, the interior of their union is connected, the source's definition). A *palette* $`\mathcal D`$ is a finite nonempty set of polyominoes; only translates are used (no rotations). A *packing* with $`\mathcal D`$ is a maximal set of pairwise disjoint translates of members of $`\mathcal D`$, and its density is the occupied fraction of the centred $`n\times n`$ squares $`B_n`$; the source uses $`\limsup_n`$, and $`\mathrm{clum}(\mathcal D)`$ is the minimum density over packings (it exists by the source's Theorem 6).
+
+**Theorem.** For every $`k\ge1`$ and every palette $`\mathcal D`$ of connected polyominoes each with at most $`k`$ cells, every packing with $`\mathcal D`$ has
+```math
+\liminf_{n\to\infty}\frac{|\bigcup\mathcal P\cap B_n|}{n^2}\ \ge\ \frac{k}{Q_k},
+```
+so $`\mathrm{clum}(\mathcal D)\ge k/Q_k`$; equality holds for the single L-shaped polyomino below (a periodic packing). Hence $`\min_{\mathcal D}\mathrm{clum}(\mathcal D)=k/Q_k`$ over all such palettes.
+
+**Source question.** Walzer–Axenovich–Ueckerdt, *Packing polyominoes clumsily*, Comput. Geom. 47 (2014) 52–60, §4 (Conclusion): "What is the smallest clumsiness of a set consisting of polyominoes of order $`k`$?"; in the authors' talk (slide "The Clumsiest Set of Polyominoes", PDF p. 43): "Open Question: What is the clumsiest set of polyominoes each of size at most $`k`$?". Since the source's polyominoes need not be connected, the theorem answers the connected restriction of that question (for sizes at most $`k`$, which contains the "order $`k`$" version).
 
 ## Forest and surplus counts
 
@@ -104,8 +117,18 @@ Combining with (1), dropping the nonnegative forest deficits, gives
 
 because $`m u_C+u_C-m=u_C+m(u_C-1)\ge1`$. If $`u_C\le-1`$, exchange the axes, negating both $`m,u_C`$, and use the vertical run. This proves the claimed lower bound.
 
-## Attainment and priority
+## Attainment
 
 Put $`a=\lfloor(k-1)/2\rfloor,b=\lceil(k-1)/2\rceil`$ and use the prior L with cells $`(i,0)`$ for $`0\le i\le a`$, and $`(0,j)`$ for $`1\le j\le b`$. Let $`M=b(a+1)+a`$ and $`Q_k=2M+1`$. The map $`(x,y)\mapsto x-(a+1)y\pmod {Q_k}`$ is injective on the L, whose values lie in an interval of span $`M`$. The positive mixed-arm differences give every value $`0,\ldots,M`$, and their negatives fill the remaining residues. Placing copies at all anchors in the kernel is disjoint and maximal, of occupied density $`k/Q_k`$; this independently verifies the prior witness.
 
+## Prior work and what is new
+
+- **Walzer–Axenovich–Ueckerdt** ([Comput. Geom. 47 (2014) 52–60](https://doi.org/10.1016/j.comgeo.2013.08.011), Zbl 1284.05057; [preprint](https://iag.math.kit.edu/downloads/discrete-math/MA-papers/a-walzer-ueckerdt-clumsy-domino.pdf)): Lemma 1 bounds the number of differences of one connected polyomino by $`k^2-|A|^2-|B|^2`$ using a spanning tree of horizontal/vertical steps and the sub-forests obtained by moving a difference vector along the tree; Theorem 4 deduces $`\mathrm{clum}(D)\ge k/Q_k`$ for a single connected polyomino and shows it is tight with an L (their Fig. 8; its caption's "8/19" should read $`8/39`$). The forest count of the first section is the two-shape version of their Lemma 1, and the attaining packing is theirs.
+- **Gyárfás–Lehel–Tuza**, *Clumsy packing of dominoes*, Discrete Math. 71 (1988) 33–46 (both domino orientations, finite boards) and Theorem 4 above (one orientation) give $`k=2`$; Goddard, Discrete Math. 137 (1995) 361–365, treats further domino mistilings.
+- **What is new here:** the lower bound for *mixed* palettes of connected polyominoes of sizes at most $`k`$ — the averaged forest bound (2), the elimination of smaller sizes, and the two surplus charges (3), (4) that close the even case. No earlier statement of this palette bound was found (searches recorded in the review report).
+
 The original paper's [public text, §4 and Theorem 4](https://iag.math.kit.edu/downloads/discrete-math/MA-papers/a-walzer-ueckerdt-clumsy-domino.pdf), and the [authors' talk](https://kam.mff.cuni.cz/workshops/mcw/work19/axenovich.pdf#page=43), give the one-shape sharp value, not the all-connected-palette lower bound. The $`k=2`$ result is already covered by [Gyárfás–Lehel–Tuza](https://www.renyi.hu/~gyarfas/Cikkek/34_GyarfasLehelTuza_ClumsyPackingOfDominoes.pdf) and Goddard. Publication and public proof/Lean searches using title, authors and connected-palette formulas, direct GitHub default-tree check of Davis (22,513 paths, no matching problem path), and the complete immediate `problems` directory of Sniper (1,294 target folders/files; its two polyomino entries are unrelated), plus indexed TrueTuring and Is it solved? results, found no earlier all-connected mixed-palette theorem. This is a priority screen, not proof of novelty.
+
+## Reproducibility
+
+The proof uses no computation (`computation_role: NONE`) and none is bundled.

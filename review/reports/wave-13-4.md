@@ -6,7 +6,7 @@ read: first
 date: 2026-12-10
 verdict: VERIFIED
 scope_change: none
-prior_work: NO-EARLIER-MATCH — Mansour–Skogman–Smith (arXiv:2401.06662v6) characterize depth-k sortability and give recursions/depth-2 generating tree only
+prior_work: NEW-EXTENSION — a sortability criterion and per-length counts for every depth, and a series for unlimited depth, are in He, Zenodo 10.5281/zenodo.24668448 (created 30 Nov 2026); the algebraic generating function and automaton are not in it; Mansour–Skogman–Smith (arXiv:2401.06662v6) characterize depth-k sortability and give recursions/depth-2 generating tree only
 replay: PASS
 computation_role: SANITY-ONLY
 status_change: none
@@ -96,3 +96,13 @@ specialized expression" refers to no entry I could find in `catalog.tsv`; the co
 may want to locate or drop it. Catalog `credit_and_scope_notes` could add: "Answers the
 enumeration part of MSS Open Question 5.3 for r = 1, k ≥ 2 at the level of an algebraic GF;
 MSS Props 3.15–3.16 give non-closed recursions for all k."
+
+## Addendum (11 December 2026): Zenodo comparison
+
+Z. He, Zenodo 10.5281/zenodo.24668448 (record created 30 November 2026, 05:38 UTC, before this
+repository's first commit) overlaps partly: it counts depth-$k$ sortable inversion sequences for
+every $(r,1)$ stack, $r=1$ included, length by length through a transfer recursion, but gives no
+generating function, so the entry's algebraic generating function is not in it. It also gives an
+explicit series for the unlimited-depth case (MSS Open Question 5.2), which the catalog scope line
+calls open; a replacement line is proposed in `review/notes/zenodo-compare-reviewed.md`. The
+verdict and the prior-work class are unchanged.

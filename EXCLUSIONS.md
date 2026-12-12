@@ -37,6 +37,13 @@ To keep **`kiwi-math-slopdrop`** high-signal and honest, large portions of the r
 
 ---
 
+## 3a. Removed after release by the verification campaign (December 2026)
+- `Wave 2.3` (rowmotion homomesy on trapezoids; removed 12 Dec 2026): the same theorem, in a stronger form, is Theorem 1 of Z. He, Zenodo `10.5281/zenodo.24668302` (30 Nov 2026).
+- `Wave 11.C` (bijection for P_k avoiders; removed 12 Dec 2026): the formula and its proof are Gao–Kitaev, Electron. J. Combin. 26(3) P3.26 (2019), Thm 2.5.
+- Rescoped and moved down the ranking at the same time, with credit to the earlier work: `Wave 13.4` and `Wave 20.4`. Details: [`review/RANKING-CHANGES.md`](review/RANKING-CHANGES.md); the review reports of the removed entries are kept in [`review/pruned/`](review/pruned/).
+
+---
+
 ## 4. Items narrowed and demoted before release (5 items)
 Rather than stretch narrow residuals as headline solves, these 5 items were narrowed before release, with explicit credit to the overlapping prior work. They were first placed in a secondary shelf (`slop-corner/`); in December 2026 that shelf was merged into the main folders and the unified [ranking](RANKING.md), where each sits according to what it still adds:
 - `Wave 4.7` (now in `partials/`) (Joha, Sep 24, 2026 already proved polynomiality, all even-order identities, odd-order families, and $`V(4)/V(8)`$ roots).

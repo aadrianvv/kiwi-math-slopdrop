@@ -2,8 +2,10 @@
 > **Field:** Permutations, words and enumeration · **Source Year:** 2026
 > **Target / Source:** [Guillaume Chapuy, OWR 2026, Problem 4 (pp. 145–146; DOI:10.4171/OWR/2026/2)](https://doi.org/10.4171/OWR/2026/2)
 > **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
-> **Scope & Prior-Work Credit:** Arbitrary nonempty two-letter word for Chapuy OWR 2026 Problem 4 (Ferudun 2026 singleton/AB examples credited separately; total variation unclaimed).
+> **Scope & Prior-Work Credit:** Exact finite inclusion–exclusion expression (a sum over set partitions of trajectory positions, not a closed form, recurrence or functional equation) for every nonempty two-letter word in Chapuy OWR 2026 Problem 4. The same reduction, with the joint cycle-count polynomial, is in He (Zenodo, 3 Dec 2026); closed forms for singleton-letter words incl. AB are Ferudun (Zenodo, Oct 2026); total variation unclaimed.
+> **Independent overlapping work.** This result was also obtained independently by Zixuan He ([Zenodo 10.5281/zenodo.24797658](https://doi.org/10.5281/zenodo.24797658)) as part of a large-scale rapid publication campaign preceding the public release of this collection. The present proof was developed independently under a research workflow prioritizing mathematical review, reproducibility, and formal verification over speed of publication. The accompanying Lean 4 formalization is original to this project.
 > **Epistemic Status:** AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened and kernel-checked in Lean 4. Peer review remains open.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-53-1.md)
 
 ---
 
@@ -12,8 +14,12 @@
 **Original source and scope.** Guillaume Chapuy, Problem 4, pp. 145–146 of
 [Oberwolfach Report 2/2026](https://doi.org/10.4171/OWR/2026/2), asks for a
 formula, recurrence, or functional equation for exact enumeration. This answers
-that clause for every nonempty two-letter word, not the separate total-variation
-question. Prior exact AB and singleton-letter results:
+that clause for every nonempty two-letter word in the form of a finite
+inclusion–exclusion expression (its number of terms grows faster than exponentially
+in $`n`$), not the separate total-variation question. Chapuy composes right to left,
+$`w=w_1\circ\cdots\circ w_k`$, and calls $`(a,b)`$ a $`W`$-tree when $`w`$ has exactly one
+cyclic point; below, $`T_W(n)`$ is the number of such pairs with $`F`$ following the
+letters of $`W`$ left to right, so Chapuy's count for $`W`$ is $`T`$ of the reversed word. Prior exact AB and singleton-letter results:
 [Alper Ferudun, 2026](https://doi.org/10.5281/zenodo.23678591). No claim of
 polynomial runtime, nor of priority for ordinary signed cycle inclusion–exclusion.
 
@@ -96,6 +102,33 @@ cycle selects exactly the disjoint families counted on the right. This records
 the full finite cycle profile, but does not answer total variation between
 the laws of the entire maps.
 
+## Prior work and what is new
+
+- **Source.** G. Chapuy, *Counting w-trees*, Problem 4 in Oberwolfach Report 2/2026
+  (Enumerative Combinatorics), pp. 145–146: asks for an exact formula, recurrence or
+  functional equation, "even for the simplest word $`W=AB`$". The objects come from
+  Chapuy–Perarnau, *Short synchronizing words for random automata*,
+  [arXiv:2207.14108](https://arxiv.org/abs/2207.14108), which gives the asymptotic count
+  $`\sim k\,n^{2n-1}`$ for primitive $`W`$ and calls exact enumeration "puzzling".
+- **Ferudun**, *Exact enumeration of word trees with a singleton letter*,
+  [Zenodo 23678591](https://doi.org/10.5281/zenodo.23678591) (27 Oct 2026, unrefereed,
+  AI-assisted): closed forms when one letter occurs once, e.g.
+  $`T_{AB}(n)=(2n-1)n^{2n-2}`$ and $`T_{AAB}(n)=(3n^3-3n^2-n+2)n^{2n-4}`$ (the replay agrees).
+- **He**, *Exact enumeration of Chapuy's w-trees for arbitrary words*,
+  [Zenodo 24797658](https://zenodo.org/records/24797658) (3 Dec 2026, unrefereed): the
+  same reduction — inclusion–exclusion over marked cycles, one trajectory per marked
+  point revealed with a shared transition table, fresh symbols counted by a falling
+  factorial, free entries by $`n^{2n-e}`$, coefficients reusable across $`n`$ — and the same
+  joint cycle-count polynomial as the companion formula below.
+- **Method.** Joint exposure of trajectories with a shared transition table is the
+  technique of Chapuy–Perarnau, *Composition of random functions and word
+  reconstruction*, [arXiv:2603.28936](https://arxiv.org/abs/2603.28936), §6.1, Lemma 37
+  (for fixed short cycles); signed inclusion–exclusion over cycles is classical.
+- **What this writeup adds.** A correct, self-contained exposition of the arbitrary-word
+  reduction; the statement itself is in He (2026), whose time relation to this entry is
+  not recorded in this repository. No closed form, recurrence or functional equation
+  beyond Ferudun's cases is given.
+
 ## Replays and limits
 
 `checks/word_trees.py` grows the canonical partition along the chains. At an
@@ -103,7 +136,8 @@ unset transition it chooses an existing label block or the next new block.
 Restricted growth gives each equality partition once; the falling factorial
 restores the labels. For eight words it agrees with independent direct pair
 enumeration through $`n=4`$, and two words with both letters repeated agree with
-a separate literal C++ replay at $`n=5`$. The formula also returns, at $`n=6`$,
+a separate literal C++ replay at $`n=5`$ (that C++ replay is not bundled in this
+repository; only the Python check below can be rerun). The formula also returns, at $`n=6`$,
 1,053,855,936 for AABB and 1,167,146,496 for AABAB. For AB it matches the known
 $`(2n-1)n^{2n-2}`$, obtained by orienting a spanning tree of the complete
 bipartite $`K_{n,n}`$ toward one of its $`2n-1`$ undirected edges and making that
@@ -111,3 +145,12 @@ edge a directed two-cycle. The general formula need not be competitive with
 prior closed forms for particular words, or even with brute force for some
 inputs. Its content is the general structural, reusable partition reduction,
 not a new complexity bound.
+
+## Reproducibility
+
+SANITY-ONLY (the proof is a counting argument). From the repository root:
+`python3 results/enumerative-combinatorics/wave-53-1-chapuy-word-trees/checks/word_trees.py`
+(standard library only; about 5–25 s). It compares the formula with brute-force enumeration
+of all pairs $`(A,B)`$ for $`n\le4`$ and eight words, checks $`T_{AB}(n)=(2n-1)n^{2n-2}`$, and
+prints the formula's values at $`n=5,6`$ for AABB and AABAB; the last line is
+`6 {'AABB': 1053855936, 'AABAB': 1167146496}`.

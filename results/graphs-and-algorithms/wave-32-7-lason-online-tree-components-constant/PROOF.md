@@ -4,6 +4,7 @@
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Scope & Prior-Work Credit:** Lasoń (2020) proves n/4 + o(n); retained scope is the exact additive constant in the all-tree setting.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-32-7.md)
 
 ---
 
@@ -12,6 +13,8 @@
 **Published question answered in full.** Lasoń's [Question 5.2](https://arxiv.org/abs/2001.07870) (2020 preprint, 2021 journal) asks whether the full-information optimal expected number of components on a fixed n-vertex tree is at most n/4+N for an absolute integer N. Yes; N=43 suffices. No sharp constant or characterization of optimal strategies (the separate Question 5.1) is claimed.
 
 **Theorem.** For every n-vertex tree and every stopping rule in its uniformly random vertex exposure order, the expected number of components at stopping is at most n/4+43. This even holds if exact independent uniform arrival times are revealed as vertices arrive and stops between arrivals are permitted.
+
+*Precise setting (verification campaign, 2026-12).* Let $`G`$ be a fixed tree on $`n`$ vertices whose vertices become active one at a time in a uniformly random order. In Lasoń's full-information (FI) variant a stopping algorithm $`A`$ may, after each activation, decide to stop using the set of currently active vertices (which it knows exactly); $`CC_G(A)`$ is the expected number of connected components of the subgraph induced by the active vertices at the stopping moment. Lasoń's Question 5.2 (arXiv:2001.07870v2, §5; RSA 59 (2021) 267–287) asks: *does there exist an integer $`N`$ such that for every tree $`G`$ on $`n`$ vertices, $`\max_A CC_G(A)\le n/4+N`$?* The theorem answers yes with $`N=43`$: for every $`n`$, every tree $`G`$ on $`n`$ vertices and every FI stopping algorithm $`A`$, $`CC_G(A)\le n/4+43`$. (Every FI algorithm is a stopping time of the continuous-time model below, which stops at an arrival time, so the continuous-time bound implies it.) Since the blind strategy "stop after $`\lfloor (n+1)/2\rfloor`$ vertices" already gives more than $`n/4`$ (Lasoń, Theorem 3.1), the bound is sharp up to the additive constant.
 
 ## Arrival-time drift
 
@@ -40,6 +43,14 @@ For x≥1/2 this follows from Φ(∞)<1. For x≤1/2 the interval has length at 
 For t≥3/4, let a=2 sqrt(t(1−t))≤a0=sqrt(3)/2. For q≥2, the binomial exponential bound P(Bin(q,t)≤q/2)≤a^q gives E[S_+|q]≤qa^q. The inequality qa0^(q−2)≤∑_(j=0)^(q−1) a0^(j−1)≤1/[a0(1−a0)]<9 holds for q≥2. Thus qa^q≤9a²≤36(1−t). For q=1 the exact expectation is 1−t, and for q=0 it is zero. After multiplying by 1/(1−t), this interval contributes at most 9.
 
 Each parental color therefore contributes less than 21; adding both colors, the root and the midpoint mean proves E[C(τ)]≤n/4+43.
+
+## Prior work and what is new
+
+*(Verification campaign, 2026-12.)* Lasoń, *Optimal stopping for many connected components in a graph*, Random Structures Algorithms 59 (2021) 267–287 (arXiv:2001.07870), proves for trees that the optimal blind algorithm achieves between $`n/4`$ and $`n/4+1`$ (Theorem 3.1) and that the FI optimum is $`(1/4+o(1))n`$ (Theorem 3.2, via Janson's inequality and a splitting of high-degree vertices); Question 5.2 asks for the uniform additive constant. Benevides–Sulkowska, *Maximizing the expected number of components in an online search of a graph*, Discrete Math. 345 (2022) 112668 (arXiv:2004.00938), extend the $`(1+o(1))`$-asymptotics to graphs of maximum degree $`o(\sqrt N)`$ and to lattices; they give no additive-constant bound and no result for unbounded degree beyond Lasoń's. The ingredients used here are standard: embedding the uniform order into i.i.d. uniform arrival times, the compensator (Doob–Meyer) identity for a counting process with intensity $`1/(1-t)`$ per unseen vertex, Hoeffding's inequality, and the Chernoff bound $`P(\mathrm{Bin}(q,t)\le q/2)\le(4t(1-t))^{q/2}`$. What this writeup adds is the uniform bound $`n/4+43`$ for all trees, which answers Question 5.2; the new ingredient is the pathwise control of $`\int\sqrt{Q}\,e^{-\delta^2Q}`$ through $`\Phi(\delta\sqrt Q)`$, charging each downward jump only its fractional reduction $`w/q`$, so that no degree bound is needed. A search of the works citing the source (Semantic Scholar, December 2026: three citing works) and of arXiv found no earlier answer.
+
+## Reproducibility
+
+No computation is used or bundled; the proof is purely analytic.
 
 ## Novelty and scope
 

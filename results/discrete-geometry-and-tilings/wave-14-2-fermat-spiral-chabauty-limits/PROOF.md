@@ -2,14 +2,21 @@
 > **Field:** Discrete geometry and tilings · **Source Year:** 2025
 > **Target / Source:** [Tevet, Fermat spiral limits, §4](https://doi.org/10.2140/cnt.2025.14.239)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/replay_fermat_spiral_limits.py`](checks/replay_fermat_spiral_limits.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** Credits Tevet v2 for fixed badly-approximable family/subgroup structure; retained scope is arbitrary-angle classification, every covolume-pi lattice, and Z x R exclusion.
+> **Scope & Prior-Work Credit:** Credits Tevet (Combinatorics and Number Theory 14 (2025) 239–249; arXiv:2506.22863v2) Thms. 1–2 for the closed-subgroup structure and the badly-approximable lattice family, and Akiyama (2020) for the Delone property; retained scope answers Tevet's two "Further Questions": classification for every irrational angle (covolume-π lattices or lines, so no Z × R), and realization of every covolume-π lattice by some badly approximable angle.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-14-2.md)
 
 ---
 
 # The escaping local limits of every Fermat spiral
 
-**Source and scope.** [Yohay Ailon Tevet, Chabauty Limits of Fermat Spirals (2025), Further Questions](https://arxiv.org/html/2506.22863#S4), [journal](https://doi.org/10.2140/cnt.2025.14.239). This draft classifies the non-badly-approximable irrational case, answers the universal realization question for badly approximable angles, and rules out the conjectured additional type $`\mathbb Z\times\mathbb R`$. Count these as one source/slot. Tevet proves that nonempty escaping limits are cosets of closed subgroups and determines the badly approximable lattice family; neither that prior result nor the consequence about dense forests is claimed here. Initial searches found the source and related work, not a matching answer to either final question.
+**Source and scope.** [Yohay Ailon Tevet, Chabauty Limits of Fermat Spirals (2025), Further Questions](https://arxiv.org/html/2506.22863#S4), [journal: Combinatorics and Number Theory 14 (2025), no. 3–4, 239–249](https://doi.org/10.2140/cnt.2025.14.239). This draft classifies the non-badly-approximable irrational case, answers the universal realization question for badly approximable angles, and rules out the conjectured additional type $`\mathbb Z\times\mathbb R`$. Count these as one source/slot. Tevet proves that nonempty escaping limits are cosets of closed subgroups and determines the badly approximable lattice family; neither that prior result nor the consequence about dense forests is claimed here. Initial searches found the source and related work, not a matching answer to either final question.
+
+## Definitions and source questions
+
+Closed subsets of $`\mathbb R^2`$ carry the Chabauty–Fell topology (Tevet's metric: $`F_j\to F`$ iff on every ball $`B_R(0)`$ the sets agree up to $`\varepsilon_j\to0`$ in both directions). An *escaping limit* (Tevet: *Chabauty limit*) of $`X`$ is a limit of translates $`X-t_j`$ with $`|t_j|\to\infty`$. An irrational $`\alpha`$ is *badly approximable* (BA) if its continued-fraction digits are bounded.
+
+Tevet, *Further Questions* (the unnumbered closing section, after §4): "the question whether every lattice with co-volume $`\pi`$ is achieved as a Chabauty limit of some Fermat spiral with badly-approximable angle difference remains", and "what are the Chabauty limits of Fermat spirals with irrational angle difference that is not badly-approximable. As noted above, the author conjectures that the limits are isomorphic to $`\emptyset`$, $`\mathbb R`$, $`\mathbb Z^2`$, and $`\mathbb Z\times\mathbb R`$ … and in particular do the lattices also have co-volume $`\pi`$." The theorem below answers both (and shows that $`\mathbb Z\times\mathbb R`$ does not occur).
 
 ## Results
 
@@ -67,3 +74,15 @@ A_i=[c_{i+1};c_{i+2},\ldots]
 ```
 
 converge to $`\beta,A`$ since their first j digits agree. Standard convergent identities give $`e_{i-1}=-A_i e_i`$ for $`e_i=q_i\alpha-p_i`$, and $`|q_i e_i|=1/(A_i+\beta_i)`$. The chosen parity ensures $`\mathrm{sign} e_i=\epsilon`$. Choose $`r_i=q_i/(2t)`$. The two convergent vectors in $`L_\alpha(r_i)`$ are unimodular as a lattice basis, and converge exactly to the displayed basis. The rotation freedom proved above restores the original coordinates. This answers the existence question without claiming one fixed badly approximable angle realizes all shapes (impossible, since its diagonal orbit is uniformly separated from the cusp).
+
+## Prior work and what is new
+
+- **Tevet** ([arXiv:2506.22863v2](https://arxiv.org/abs/2506.22863), published as above): Theorem 1 (nonempty Chabauty limits of every Fermat spiral are translates of closed subgroups of $`\mathbb R^2`$) and Theorem 2 (for BA $`\alpha`$, the limits are exactly the translates of an explicit family of lattices built from limits of $`(q_{j+1}/q_j,\,q_j(q_j\alpha-p_j),\,q_{j+1}(q_{j+1}\alpha-p_{j+1}))`$, with covolume $`\pi`$ by his Proposition 12). For BA angles the classification above is a reformulation of Theorem 2, not a new result.
+- **Akiyama**, *Spiral Delone sets and three distance theorem*, Nonlinearity 33 (2020) 2533–2540 (arXiv:1904.10815): the Fermat spiral is Delone iff $`\alpha`$ is BA; used for the absence of the empty limit in the BA case.
+- **McMullen**, *Winning sets, quasiconformal maps and Diophantine approximation*, GAFA 20 (2010) 726–740: Theorem 1.3 (BA is absolute winning) and the properties listed after (1.5) in §1 (countable intersections, quasisymmetric invariance); used to find one rotation at which both ratios are BA.
+- The convergent identities $`e_{i-1}=-A_ie_i`$, $`|q_ie_i|=1/(A_i+\beta_i)`$ and the reversal formula for $`q_{i-1}/q_i`$ are standard continued-fraction facts.
+- **What is new here:** the classification for every irrational angle — in particular for non-BA $`\alpha`$: the empty set, all lines and some covolume-$`\pi`$ lattice occur, and every nonempty limit is a covolume-$`\pi`$ lattice or a line, so $`\mathbb Z\times\mathbb R`$ and lattices of other covolume never occur (answering Tevet's third question and correcting the conjectured list); and the realization of every covolume-$`\pi`$ lattice by some BA angle via the block continued-fraction construction (answering his second question). No later work addressing these questions was found (searches recorded in the review report).
+
+## Reproducibility
+
+`python3 checks/replay_fermat_spiral_limits.py` (mpmath; < 1 s) prints `50 centered linearization checks, 10 prescribed endpoint pairs, 4 cusp bounds passed`. The check is SANITY-ONLY: the proof does not use it. It tests the linearization estimate at the realization centres of one constructed $`\alpha`$ (45 of the 50 checks are asserted; the other five have $`n\le10000`$ and are skipped by the script's guard), the endpoint convergence to $`(\sqrt2-1,(1+\sqrt5)/2)`$, and four short-vector bounds for non-BA samples.

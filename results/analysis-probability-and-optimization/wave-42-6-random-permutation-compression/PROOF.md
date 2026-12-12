@@ -4,6 +4,7 @@
 > **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Credits MO 450851 Frobenius upper baseline; retained contribution is sharp operator-norm order and worst-subspace lower bound.
 > **Epistemic Status:** AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened and kernel-checked in Lean 4. Peer review remains open.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-42-6.md)
 
 ---
 
@@ -52,4 +53,12 @@ Compression norm cannot decrease when enlarging the subspace: it is the supremum
 
 There is a second simple lower bound that tends to one whenever $`p/\sqrt d\to\infty`$. Use the space of vectors supported on a fixed $`(p+1)`$-element set and summing to zero. If its support and the permuted support intersect in at least two coordinates, their two sum-zero spaces intersect nontrivially, giving norm one. The intersection size is hypergeometric with mean $`(p+1)^2/d`$ and variance at most its mean, so it is at least two with probability tending to one in this regime. Moreover, for $`2p>d-1`$, *every* such $`p`$-dimensional subspace has a nonzero intersection with its permuted copy inside $`\mathbf1^\perp`$ for every $`P`$, so the norm is always one.
 
-**Prior and verification.** The source already supplies the Frobenius upper estimate; we claim the matching lower construction and consequent negative answer, not the upper estimate. Exact-ID and mathematical formulation searches, including public proof repositories, located no matching answer. The replay verifies the exact one-overlap count and Frobenius moment independently by enumerating small permutations, and checks the probability estimate over a small parameter grid. No finite sweep enters the proof.
+## Prior work and what is new
+
+The source (Kaiyue Wen, MO 450851, July 2023; the question writes $`n`$ for $`d`$ and asks what bound on $`\mathbb E_P\|V^\top PV\|_2`$ holds for a fixed subspace) already supplies the Frobenius upper estimate $`O(p/\sqrt d)`$ and conjectures $`O(\sqrt{p/d})`$; the question has no answers. We claim the matching worst-subspace lower construction and the consequent negative answer to the conjecture, not the upper estimate. The ingredients (permutation-averaging of a projection, hypergeometric overlap counts) are elementary. Exact-ID and mathematical formulation searches located no matching answer.
+
+## Reproducibility
+
+Role: **SANITY-ONLY** — no finite computation enters the proof. Command (from this directory): `python3 checks/replay_permutation_compression.py` (standard library; under 1 s). It enumerates all permutations for five small (d, p, m) to check the exact one-overlap probability formula and the Frobenius second moment p²/(d−1), then checks the bound q²/d·C(d−q,q−1)/C(d−1,q−1) ≥ e^{−4}/4 for 64 ≤ d ≤ 160. Expected last line: `uniform overlap lower bound verified on d=64..160`.
+
+The replay verifies the exact one-overlap count and Frobenius moment independently by enumerating small permutations, and checks the probability estimate over a small parameter grid. No finite sweep enters the proof.

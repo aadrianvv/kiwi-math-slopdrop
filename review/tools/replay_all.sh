@@ -10,7 +10,7 @@ LIMIT=${2:-150}
 cd "$ROOT" || exit 1
 LOGS=$(mktemp -d)
 printf "exit\tscript\tseconds\tlast_line\n" > "$OUT"
-find . -name '*.py' -not -path './.git/*' -not -path './.claude/*' -not -path './review/*' | sort | while read -r f; do
+find . -name '*.py' -not -path './.git/*' -not -path './review/*' | sort | while read -r f; do
   log="$LOGS/$(echo "$f" | tr '/' '_').log"
   start=$(date +%s)
   ( cd "$(dirname "$f")" && timeout "$LIMIT" python3 "$(basename "$f")" > "$log" 2>&1 < /dev/null )

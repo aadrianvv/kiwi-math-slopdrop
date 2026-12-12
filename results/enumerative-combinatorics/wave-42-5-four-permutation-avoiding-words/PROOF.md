@@ -4,6 +4,7 @@
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/replay_four_permutation_avoiding.py`](checks/replay_four_permutation_avoiding.py)) · Lean 4 not started
 > **Scope & Prior-Work Credit:** k=4 exact lower bound and optimal-word rigidity only (arbitrary k unclaimed).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-42-5.md)
 
 ---
 
@@ -15,7 +16,7 @@
 \mu(n,4)=2^{n-2}+1\qquad(n\ge2).
 ```
 
-For $`n=1`$ the minimum is 1. This answers exactly the published $`k=4`$ case; the questioner's post already knew exponential order and gave an example of the upper-bound construction. We give the exact lower bound matching it. We do not settle the general fixed-$`k`$ exponential-growth question.
+Here, as in the post, for a word $`w`$ over $`[n]`$ and $`S\subseteq[n]`$, $`w_S`$ deletes all letters outside $`S`$ and then contracts each run of equal consecutive letters to one letter; $`w`$ is $`k`$-permutation-avoiding if for no $`k`$-set $`S`$ does $`w_S`$ contain a factor of length $`k`$ with all letters distinct; $`\mu(n,k)`$ is the minimum length of such a word in which all $`n`$ letters occur. The post (Bogdan, 2022-09-01, unanswered) asks for "the asymptotics of $`\mu(n,k)`$", states that $`\mu(n,3)=\infty`$ for $`n\ge3`$ and that $`\mu(n,4)`$ "is exponential in $`n`$", with the example $`16564656365646562`$ (length $`17=2^4+1`$, $`n=6`$), and reports a superpolynomial lower bound for fixed $`k`$. For $`n=1`$ the minimum is 1. This answers exactly the published $`k=4`$ case; the questioner's post already knew exponential order and gave an example of the upper-bound construction. We give the exact lower bound matching it. We do not settle the general fixed-$`k`$ exponential-growth question.
 
 ## A point covered by every interior letter
 
@@ -50,3 +51,17 @@ As an upper bound only, the ruler argument gives for each fixed $`k\ge4`$, with 
 In particular this is $`O_k(2^{n/(k-3)})`$, rather than just borrowing the $`k=4`$ upper bound.
 
 Use two distinct singleton end letters around $`b`$ concatenated ruler blocks with disjoint alphabets of sizes $`q`$ and $`q+1`$. In any projection, call a block nontrivial if it has at least two selected letters. Such a whole projected block cannot be inside a factor of distinct letters, and each of its distinct-letter prefixes and suffixes has length at most two. A factor contained in one block has at most three distinct consecutive letters. Otherwise, when exactly $`e`$ nontrivial blocks are met, $`e`$ is 0, 1, or 2. If $`e=2`$, they are the end blocks of the factor, neither outer singleton is within the factor, and its length is at most $`4+(b-2)=b+2`$. If $`e=1`$, the nontrivial block is one end of the factor, so only one outer singleton can be included and the length is at most $`2+(b-1)+1=b+2`$. If $`e=0`$, there are at most $`b+2`$ one-letter blocks including the outer ends. Thus no factor consists of $`k=b+3`$ distinct letters. The bound is a companion to the exact $`k=4`$ theorem, not an extra answer or matching lower bound when $`k\ge5`$.
+
+## Prior work and what is new
+
+The notion, the exponential order of $`\mu(n,4)`$, the upper-bound construction (the post's example) and the general-$`k`$ superpolynomial lower bound are the questioner's (MO 429605). The word $`W_m`$ is the Zimin word (sesquipower) $`Z_m`$ (Bean–Ehrenfeucht–McNulty 1979; Zimin 1982), whose "ruler" structure ($`x_{1+\nu_2(p)}`$ at position $`p`$) is classical. The interval argument uses only the one-dimensional Helly property. What this writeup adds is the matching lower bound $`\mu(n,4)\ge2\mu(n-1,4)-1`$, hence the exact value $`2^{n-2}+1`$, and the midpoint rigidity of optimal words; the verification campaign (2026-12) found no earlier statement of either. The general-$`k`$ companion is an upper bound only.
+
+## Reproducibility
+
+The proof uses no computation (`computation_role: SANITY-ONLY`). From the repository root (Python 3 standard library, about 0.6 s):
+
+```
+python3 results/enumerative-combinatorics/wave-42-5-four-permutation-avoiding-words/checks/replay_four_permutation_avoiding.py
+```
+
+Expected output: the lines `n=2: exact minimum 2; …` through `n=7: exact minimum 33; explored 38088 automaton states` (a breadth-first search over words with symbols introduced in first-appearance order, storing for each 4-set the longest all-distinct suffix of the contracted projection, so the first word reaching all $`n`$ symbols is a shortest one), then `checked the recursive construction directly in all projections through n=12` and `verified the general concatenated construction for 4 <= k <= 7 and n <= 11`.
