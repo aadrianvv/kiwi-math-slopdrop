@@ -644,6 +644,10 @@ The [zero-cell analysis](early/poisson/poisson.md) treats the variance ranges le
 
 For [Eschenfeldt and Gamarnik (2016), §3](https://arxiv.org/abs/1610.03522), the [stationary estimates](early/queues/PROOF.md) give the short-queue limits and the shifted profile with the lattice correction. The [Gaussian limit](early/queues/CLT.md) for the total number of jobs has an explicit phase-dependent scaling. The [stationary profile](early/queues/profile.md) fluctuates along one direction, with an Ornstein–Uhlenbeck limit for the total on a longer time scale. See the [scope and sources](early/queues/PRIOR.md) for previous traffic regimes.
 
+## 138. Cutsets of Boolean lattices
+
+The [uniform threshold](early/cutsets/PROOF.md) addresses Bajnok–Shahriari Conjecture 11. The [width proof](early/cutsets/width.md) gives Bajnok Conjecture 3 and Conjecture 1 except for the symmetric width lower bound. The [proportional construction](early/cutsets/percent.md) treats Haines–Shahriari Conjecture 2. A [differential equation](early/cutsets/constant.md) gives the asymptotic constant. The [literature notes](early/cutsets/PRIOR.md) flag a related 2002 proceedings paper whose text we could not check.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
