@@ -18,6 +18,14 @@ Here the $o(1)$ in the exponent allows factors bounded above and below by fixed 
 
 [Angel, Balka and Peres](https://arxiv.org/abs/1407.2860) prove a lower bound of order $\sqrt n\log n$ for the simple walk. The first line improves this and sharpens the answer to their Question 5.1. [Mendonça (2016)](https://arxiv.org/abs/1610.02709) proposed a leading term $(1/e)\sqrt n\log n$ on the basis of simulations with continuous increments. The second line rules this out for all three finite-variance examples in his Table 2, including uniform increments. See the [historical and search notes](one-sources.md).
 
+## Sharp orders in expectation and probability
+
+The [upper bound](../sharpwalk/upper.md), [lower bound](../sharpwalk/lower.md) and [extensions](../sharpwalk/extensions.md) give
+$$
+ \mathbb E L_n\asymp \sqrt n(\log n)^\theta
+$$
+for weak order on a lattice through zero with $\theta=3/2$, and for spread-out laws with $\theta=3/4$, under $\mathbb E X^2\log\log(10+|X|)<\infty$. The ratio of $L_n$ to the displayed scale and its reciprocal are tight, by the independent-block argument below. The upper bounds in these two cases require only finite variance. No leading constant or almost sure constant-factor bounds are asserted. See [sources and scope](../sharpwalk/PRIOR.md).
+
 ## Extensions and exceptions
 
 * The [long-gap argument](heavy.md) treats all laws supported in a multiple of $\mathbb Z$ under weak increase, with exponent $3/2$. For the continuous exponent it supplies a bounded-density lower bound. [Splitting off a density](spread.md) gives exponent $3/4$ whenever some convolution power has a nonzero absolutely continuous component. These two extensions require only the two moments stated above and allow general subpowers of $\log n$ in the lower estimates.
