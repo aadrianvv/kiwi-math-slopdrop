@@ -28,7 +28,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Linear extensions at every comparability density](early/extensions/entropy.md) | Both extremal exponential rates, general graph polytope volumes and [stability](early/extensions/stability.md). |
 | 1 | [Limiting law for recursive separable subsequences](early/ultra/limit.md) | Every sign bias, including the Pemantle–Peres walk. A [shared almost sure limit](early/ultra/coupling.md) for tree growth and sampling from its permuton at every bias. |
 | 1 | [The Brownian laggard exponent](early/laggard/laggard.md) | A Brown–Resnick formula for $\gamma_N\sim C(\log N)/N$, with [certified estimates](early/laggard/trials.md) $1.422036\le C\le1.449329$, contradicting the predicted coefficient one. |
-| 1 | [Erdős 983(ii), prime supports](early/support/PROOF.md) | Proposed growth exponent on every polynomial excess scale and [sharp equivalence](early/support/sharp.md) for excess $o(n^{1/3}/\log n)$. A full equivalent remains open. |
+| 1 | [Erdős 983(ii), prime supports](early/support/PROOF.md) | [Equivalent for the logarithm](early/support/critical.md) throughout, with equivalents for $f$ at [small](early/support/sharp.md) and [large](early/support/dense.md) excess including a [quantile bound](early/support/quantile.md). A full equivalent and part of the [prior comparison](early/support/PRIORITY.md) remain open. |
 | 1 | [Rank persistence limits](early/ranks/ranks.md) | The two 2010 scaling functions of Ben-Naim and Krapivsky, a strict gap for origin crossings and [joint survival curves](early/ranks/crossover.md). |
 | 1 | [First hitting of a high-dimensional orthant](early/ranks/rare.md) | Positive limiting coefficient at scale $N^2 2^{-N}$ for the survival exponent. Full lower tail including a fractional Brownian limit and deterministic starts. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
@@ -101,6 +101,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 15 | [Inhomogeneous Poisson correlations](dynamics26/INHOMOGENEOUS.md) | Simultaneous microscopic limits at every nonzero shift with divergence along subsequences at every weaker power scale for a chosen shift. |
 | 15 | [Divergence rates for secretary losses](early/secretary/growth.md) | A common integral asymptotic for the three information classes whenever the logarithmic loss is sublinear and the finiteness test fails. |
 | 15 | [Hammersley–lattice discrepancy](early/hybrid/PROOF.md#5-a-finite-corollary) | Larcher 9, saving a factor of $\log p/\log\log p$ for positive proportions of ordinary and Korobov generators. [All large moduli](early/hybrid/composite.md) for unrestricted generators. |
+| 15 | [Prime supports near full density](early/support/near-full.md) | Proposed sharp deletion thresholds with a constant for every fixed support size and a criterion for divergence as $k/n\to1$. |
 | 16 | [Seaweed log-concavity](enumeration/MIDDLE.md) | All interior indices at once for sufficiently large sizes. |
 | 17 | [Border probabilities](words/PROOF.md) | Joint algebraic independence across border sets and alphabets. |
 | 17 | [Many periods on one graph](fresh/timer.md) | Every even period through an exponential bound at one chip total and bounded bandwidth. |

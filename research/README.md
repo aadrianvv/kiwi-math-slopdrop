@@ -426,7 +426,7 @@ For [Sawhney and Stoner's Question 5.2](https://ajc.maths.uq.edu.au/pdf/77/ajc_v
 
 ## 86. Erdős and Straus on common prime supports
 
-[Erdős (1970), p. 144](https://users.renyi.hu/~p_erdos/1970-20.pdf) asks for estimates of the smallest $r$ for which every $k$-element subset of $[n]$ has more than $r$ members supported on some $r$ primes. For $k=\pi(n)+n^{\theta+o(1)}=o(n)$ the [main proof](early/support/PROOF.md) proposes the exact polynomial exponent, including a change of formula at $\theta=7/15$. The [small-excess supplement](early/support/sharp.md) gives $f\sim2\pi(\sqrt n)$ when $k-\pi(n)=o(n^{1/3}/\log n)$, with stronger errors further inside that range. This is progress on [Erdős 983(ii)](https://www.erdosproblems.com/983). The general asymptotic equivalent remains open. See the [priority discussion](early/support/PRIORITY.md) on the previously known excess-one case.
+[Erdős (1970), p. 144](https://users.renyi.hu/~p_erdos/1970-20.pdf) asks for estimates of the smallest $r$ for which every $k$-element subset of $[n]$ has more than $r$ members supported on some $r$ primes. For $k=\pi(n)+n^{\theta+o(1)}=o(n)$ the [main proof](early/support/PROOF.md) proposes the exact polynomial exponent, including a change of formula at $\theta=7/15$. The [small-excess supplement](early/support/sharp.md) gives $f\sim2\pi(\sqrt n)$ when $k-\pi(n)=o(n^{1/3}/\log n)$, with stronger errors further inside that range. The [uniform bound](early/support/moderate.md) and [transition analysis](early/support/critical.md) give an equivalent for $\log f$ throughout. For $U=\log(n/(k-\pi(n)))$ with $\limsup U/\sqrt{\log n\log\log n}<1/2$, the [quantile theorem](early/support/quantile.md) and [dense construction](early/support/dense.md) also give equivalents for $f$ itself by taking subsequences. This is progress on [Erdős 983(ii)](https://www.erdosproblems.com/983). The general asymptotic equivalent remains open. See the [priority discussion](early/support/PRIORITY.md) on the known excess-one case and an unverified earlier bound for part (ii).
 
 ## 87. The high-density booksize profile
 
@@ -443,6 +443,10 @@ The [rank proof](early/ranks/ranks.md) treats the two scaling questions in [Ben-
 ## 90. Rare and majority events for the number of positive walkers
 
 The [rare-event argument](early/ranks/rare.md) gives a proposed asymptotic equivalent for the exponent of avoiding the negative orthant, $K(1)N^2 2^{-N}$ with $0<K(1)<\infty$, and a joint limit in time and dimension. It covers the whole lower tail of the rank problem. On the other side the [majority proof](early/ranks/majority.md) gives the variational limit and its precise behavior down to the central window. See [prior work](early/ranks/PRIOR.md).
+
+## 91. Prime supports when almost every integer is present
+
+The [deletion argument](early/support/near-full.md) addresses the last paragraph of [Woett’s October 2025 post](https://www.erdosproblems.com/forum/thread/983#post-936), a separate question about the 1970 function. With $g=n-k=o(n)$ the proposed criterion for divergence is $g\log n/n\gg (\log\log n)^A$ for every fixed $A>0$. The proof also gives leading constants for each fixed support threshold.
 
 ## Reproduction and overlap checks
 

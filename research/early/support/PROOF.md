@@ -24,7 +24,19 @@ $$
 $$
 Here $D=2/3-\theta$ up to $\theta=7/12$. The two terms in the middle cross at $7/15$. All boundary values follow by continuity and monotonicity in $k$, so in upper and lower bounds we can assume $t=\lfloor n^\theta\rfloor$ away from boundaries. The $\theta=1$ lower bound is trivial by taking a family without 1. For $1\le t=o(n^{1/3}/\log n)$, the [sharp leading term](sharp.md) is $f(\pi(n)+t,n)\sim2\pi(\sqrt n)$.
 
-The estimate gives the polynomial exponent throughout the range. It leaves the general asymptotic equivalent in the stronger formulation of part (ii) open. See [sources and priority](PRIORITY.md).
+The following supplements go beyond polynomial exponents. Put $L=\log n$, $J=\log L$, $U=\log(n/t)$ and $W=\sqrt{LJ}$.
+
+* A [uniform estimate](moderate.md) gives $\log f=L B(\log t/L)+O(J)$. The [transition analysis](critical.md) sharpens this to
+$$
+ \log f\sim\max\{L B(\log t/L),\log(U+J)\}
+ \qquad(\pi(n)<k=o(n)).
+$$
+* For $U=O(J)$ and $t=o(n)$, the [quantile theorem](quantile.md) locates $f$ within $O(\log J)$ of the $t$th largest value of $\omega$ on $[n]$. In particular when $U/J\to c\ge0$, we have $f\sim aJ$ with $a\ge1$ and $a\log a-a+1=c$.
+* For $J=o(U)$ and $\limsup U/W<1/2$, the [dense equivalent](dense.md) gives
+$$
+ f\sim\max\left\{\frac{U}{\log(U/J)},\frac{4U}{\log U}\right\}.
+$$
+The second term comes from pairs of products with a common large prime and disjoint small supports. The general asymptotic equivalent for $f$ itself in part (ii) remains open. See [sources and priority](PRIORITY.md).
 
 ## Two graph facts
 
@@ -117,3 +129,5 @@ $$
  = n^{(5-9\theta)/4+o(1)}.
 $$
 For $\theta<1/3$ there is a constant-factor version. Instead take $P=c_1 n^{1/3}$, $N=c_2 n^{1/3}/\log n$ rounded down with $c_1$ sufficiently large and $c_2$ sufficiently small. Take $t=N$ and argue as above, now with $m=2N$, so the number of chains required is $\gg m$. This gives $f(k,n)\asymp\sqrt n/\log n$ for the entire range $1\le t\le c_2 n^{1/3}/\log n$.
+
+Separately, [the near-full threshold](near-full.md) gives the asymptotic deletion cost for each fixed allowed support size and a divergence criterion for $k=n-o(n)$.
