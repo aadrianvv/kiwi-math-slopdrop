@@ -1,10 +1,14 @@
-# Extensions to unbounded support
+# Exact orders with only the second moment
 
-The upper bound $\mathbb E L_n\ll\sqrt n(\log n)^{3/4}$ holds for **all** centered spread-out increment laws with finite positive variance. The matching lower bound holds if
+For iid centered nondegenerate increments of finite variance, the expected longest weakly increasing subsequence among the first $n$ positions satisfies
 $$
- \mathbb E X^2\log\log(10+|X|)<\infty .                             \tag{1}
+ \mathbb E L_n\asymp_X
+ \begin{cases}
+  \sqrt n(\log n)^{3/2}, &\text{if the law is supported in }h\mathbb Z\text{ for some }h>0,\\
+  \sqrt n(\log n)^{3/4}, &\text{if some convolution power has a nonzero absolutely continuous component.}
+ \end{cases}
 $$
-Under (1) the exact order $\sqrt n(\log n)^{3/2}$ also holds for all centered nondegenerate lattice laws supported in a multiple of $\mathbb Z$ under weak increase. The lower bounds hold with a fixed positive probability.
+In each case the normalized length and its reciprocal are tight. These two classes do not exhaust all laws. We use [upper.md](upper.md), [lower.md](lower.md) and the earlier walk results they cite. We prove positive-probability lower bounds at the stated scales. The tightness assertions then follow by Markov’s inequality and taking a fixed number of independent subblocks, with that number chosen according to the desired error probability.
 
 ## Ages of observations
 
@@ -22,7 +26,27 @@ $$
 $$
 with fresh forests. In each allocate exactly $b=\lfloor cM/4\rfloor$ active roots per generation in order, or stop if there are too few. The maximal inequality in [continuous.md](../walks/continuous.md) §1 ensures full allocation except with probability $O(1/M)$. As before the expected score is $\gtrsim Mw$, capped at $4Mw$.
 
-We refine the backward path estimate in heavy.md (2). For $d\ge\sqrt w/K^6$ use its grid proof verbatim, losing $o(Mw)$ selections and getting $Cdel$ for all dyadic $e\le d$. Indeed the required stopping thresholds $dK^6$ are at least $\sqrt w$ so no fresh nodes below the greedy transition are needed. Discard also the bottom and top $\lceil 2\sqrt w/K^6\rceil+2$ levels of each greedy terminal node, losing $o(Mw)$. For smaller dyadic $d$ the sum of the counts in heavy.md (2) over all remaining selected indices has **expectation** $O(Mwde)$, without $l$. We prove this next.
+## Counting visits near a backward extreme
+
+Keep $K=\log w$, $M=K^{3/2}$ and the simple symmetric skeleton of length $N=\lceil Cw^2\rceil$. For $1\le e\le d$ let $R_j(d,e)$ count the indices $0\le u<j$ in [heavy.md](../walks/heavy.md) (2). Thus the range from $u$ to $j$ is at most $d$, and $S_u$ is within $e$ of at least one of the extrema on that stretch. We claim with probability $1-o(1)$ that for every $j\le N$ and every dyadic integer pair $1\le e\le d$,
+$$
+                  R_j(d,e)\le C_1(de+K e^2).                       \tag{1}
+$$
+For $d\ge N$ this is deterministic, so only $O(K^2)$ pairs need checking.
+
+For each fixed $j$, the walk $Y_i=S_{j-i}-S_j$, $0\le i\le j$, is ordinary simple symmetric and can be extended independently. Count visits within $e$ of the running minimum. Cut the path at the first hits of $-he$, $h=0,1,\ldots,\lfloor d/e\rfloor+1$. The last hit forces range strictly above $d$. During the epoch from the hit of $-he$ up to but excluding the hit of $-(h+1)e$, all counted positions belong to
+$$
+                 (-(h+1)e,\,-he+e].
+$$
+After translation these visits are bounded by the total visits to $\{1,\ldots,2e\}$ before hitting zero for a walk started at $e$. The counts of those total visits are independent between epochs by the strong Markov property.
+
+Uniformly over any positive initial point $x$, the expected visits to a site $i\ge1$ before hitting zero are $2\min(x,i)$. Indeed the chance of hitting $i$ first for $x<i$ is $x/i$ and after each visit the chance of absorption before returning is $1/(2i)$. Thus the total visits $V$ to $[1,2e]$ have expectation at most $6e^2$ from every initial point. Markov's inequality and restarting immediately after successive groups of $\lceil12e^2\rceil$ visits give $\mathbb E\exp(c V/e^2)\le C$ uniformly. The sum over the at most $2d/e$ epochs exceeds $A(de+Ke^2)$ with probability at most
+$$
+                   C^{2d/e}\exp[-c A(d/e+K)] .
+$$
+Reflection covers running maxima. Taking $A$ sufficiently large and summing over the $N+1$ endpoints and the dyadic pairs proves (1).
+
+Discard the first and last $\lceil 2K^2\rceil+2$ levels of each greedy terminal node, which costs $o(Mw)$ since its width is at least $\sqrt w/K^2$. Discard all output on failure of (1), at expected cost $o(Mw)$ by the deterministic cap. These modifications depend only on skeleton signs and auxiliary randomness. For $d\le K^2$ we will need an additional estimate. For these dyadic $d$ the sum of $R_j(d,e)$ over remaining selected indices has expectation $O(Mwde)$, uniformly in $e\le d$. We prove this next.
 
 ## Reversing the greedy history
 
@@ -41,29 +65,33 @@ $$
 $$
 This follows first for $D_t-\Delta Y_t$ by the unit-step formula, then by the Lipschitz bound. Sum to the stopping time, truncating first at a deterministic time. The absolute-value endpoint cost and the increase of the running maximum are $O(d)$ each. Thus the expected number of actual steps from $D=i$ is $O(d)$. At $D=0$, a positive step raises the maximum and the expected count of negative steps is at most that of positive steps plus the drift budget. This also gives $O(d)$. Apply the same proof to $-Y$. The expected number of positions within $e$ of a running extreme is therefore $O(de)$, adding the possible last position. These positions correspond precisely to the suffix tests in heavy.md (2) up to harmless endpoint conventions. Summing over the $\le bw$ candidates proves the expected bound claimed above.
 
-## Long gaps and finishing the transfer
+## Integrating the new estimate
 
-Use the notation of heavy.md §3. For each retained $j$ the total forbidden-launch budget is $B_j=\sum_{u<j}p_u$. For any exit pair $(a',b')$ use the next larger dyadic $d,e$ for $2+(a'+b')/r,\,2+\min(a',b')/r$, respectively. Combine the two preceding count estimates with Tonelli and the inequality
+For every fixed dyadic pair,
 $$
- de\min(1+a',r)\min(1+b',r)\le C(1+a')(1+b').
+ \mathbb E\sum_{\rm retained\ } R_j(d,e)
+ \ \ll\ Mw\,de\,[1+K\mathbf1_{\{d>K^2,\ d/e<K\}}].                \tag{2}
 $$
-The result is
+Indeed when $d\le K^2$ the expected bound is precisely the greedy history estimate just proved. At larger $d$ use (1), with $Ke^2\le de$ if $d/e\ge K$.
+
+For an exit pair $(a,b)$ of the embedding in heavy.md §3, round $2+(a+b)/r$ and $2+\min(a,b)/r$ upwards to dyadic $d,e$ respectively. Here $r\ge1$ denotes the Brownian crossing size. Crucially, if $d>K^2$ and $d/e<K$ then $e>K$, so
 $$
- \mathbb E\sum_{\rm retained} B_j
- \le C Mw\int (1+a')(1+b')
- \left[1+l\mathbf1_{\max(a',b')\ge c\sqrt w/K^6}\right]\,d\pi
- \le C' Mw .
+                  \min(a,b)\ge r(K/2-2)\ge K/4
 $$
-Indeed $r\ge1$ and the large-$d$ event implies the displayed tail cutoff for all large $w$. On that tail $l\ll\log\log(10+\max(a',b'))$, and integrability follows by expanding the pair measure in heavy.md §3 and using (1) on both sides. Consequently discarding indices with $B_j$ above a sufficiently large fixed constant still leaves expected count $\gtrsim Mw$.
+for large $w$. Thus the bracket in (2) is at most $1+4\min(a,b)$. This weight is integrable against the measure needed for the forbidden launches:
+$$
+\begin{aligned}
+ \int (1+a)(1+b)(1+\min(a,b))\,d\pi
+ &=\frac{\int (1+a)(1+b)(1+\min(a,b))(a+b)
+                   \,\mu_+(da)\mu_-(db)}{\mathbb E(X_1)_+}\\
+ &\le \frac{2\int (1+a)^2\,\mu_+(da)\int (1+b)^2\,\mu_-(db)}
+                {\mathbb E(X_1)_+}<\infty .
+\end{aligned}
+$$
+The inequality uses $(a+b)(1+\min(a,b))\le2(1+a)(1+b)$. All these measures are for the embedded nonzero increment law, after the reductions in heavy.md.
+
+Write $B_j=\sum_{u<j}p_u$ for the forbidden-launch budget of heavy.md §3. By (2), Tonelli and $de\min(1+a,r)\min(1+b,r)\ll(1+a)(1+b)$, the total expected forbidden-launch budget over the selected indices is $O_X(Mw)$ under just finite variance. Consequently discarding indices with $B_j$ above a sufficiently large fixed constant still leaves expected count $\gtrsim Mw$.
 
 For a bounded density take $r=\sqrt M$ as in heavy.md. For a lattice take a **fixed** sufficiently large integer $r$ in its §6, after deleting zero increments. In both cases each $p_u\le 1/2$ by the integrable tail in heavy.md (4), uniformly in the sign string. Thus conditional on the skeleton signs each remaining crossing has a fixed positive probability of avoiding all dangerous launches. The target argument in §§4 and 6 there now gives a fixed positive chance of supplying the required observation, also for the lattice since the fixed word cost is constant. Take $w$ a power of two within a factor two below $\eta\sqrt n/(\log n)^{3/4}$ for bounded densities and $\eta\sqrt n/r$ for the lattice. Time truncation works as there or by Markov's inequality and the deterministic cap for small fixed $\eta$. This proves both positive-probability lower bounds.
 
-Finally the reduction to bounded density in spread.md preserves (1). Indeed for any $k$ terms the function $f(x)=x^2\log\log(10+x)$ on $x\ge0$ satisfies $f(|\sum X_i|)\le C k^3\sum f(|X_i|)$ by the maximum bound, and both component laws have finite moment. Geometric waiting times therefore give finite moment of the block sum too. Fixed convolution powers are immediate. The strong law for the number of available observations loses an arbitrarily small probability, as required.
-
-## What the proof gives without the extra moment
-
-One can localize the extra moment assumption to a moving annulus. If $d\ge w^2$ the count in heavy.md (2) is deterministically $O(w^2)=O(de)$ from the skeleton horizon. For smaller $d$ the pair sizes are $O(rw^2)$ and $r\le K$ for all large $w$. Thus only the restriction
-$$
-      w^{1/3}\le\max(a',b')\le w^3
-$$
-needs the factor $l$ in the forbidden-launch calculation. Let $\xi$ be the finite measure with density $(1+a')(1+b')$ relative to $\pi$. The lower bound therefore holds along any sequence where $l$ times the $\xi$-mass of this annulus stays bounded. In particular for $n_j=\lceil\exp(2^j)\rceil$ the annuli have bounded overlap, since $\log w\sim 2^{j-1}$ in both transfers. Their masses $u_j$ satisfy $\sum u_j<\infty$, so $\sum_{j: j u_j>1}1/j<\infty$. The exact-order estimates follow outside this exceptional set, in particular on an infinite subsequence under just finite variance. For spread-out laws this argument uses the $\pi$ for the bounded-density renewal increments. Fixed changes of the sample size by a constant factor leave the overlap estimate unchanged. The proof does not give a uniform bound for all sample sizes without tail control.
+The reduction from spread-out increments to bounded density uses only finite variance by [spread.md](../walks/spread.md). Its strong law for the number of available observations loses an arbitrarily small probability, as required.

@@ -4,7 +4,7 @@ We obtain $\mathbb E L_n\ll_X\sqrt n(\log n)^{3/2}$ for every iid centered walk 
 
 To apply fine.md, note that the old $K(\cdot-i)$ is at most twice the new singleton clock on $[i,i+1]$. Thus the conditional hit budget there is bounded by $2CF_H/M$, and we take the constant in $M$ large enough to absorb this factor.
 
-See [extensions.md](extensions.md) for all spread-out laws and lower bounds with a logarithmic moment, and [the source notes](PRIOR.md) for scope and priority.
+See [extensions.md](extensions.md) for the matching lower bounds for lattice laws through zero and all spread-out laws under finite variance alone, and [the source notes](PRIOR.md) for scope and priority.
 
 The main device is a telescoping correction to the dyadic occupation increments. Inside each time interval we run a target across its entire assigned spatial block at constant speed in an occupation clock. Targets at neighboring resolutions then disagree by an amount controlled by one split imbalance. We count policies describing the large imbalances separately. This avoids paying for small errors at every subsequent resolution.
 

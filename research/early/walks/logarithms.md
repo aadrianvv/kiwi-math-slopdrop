@@ -24,7 +24,7 @@ The [upper bound](../sharpwalk/upper.md), [lower bound](../sharpwalk/lower.md) a
 $$
  \mathbb E L_n\asymp \sqrt n(\log n)^\theta
 $$
-for weak order on a lattice through zero with $\theta=3/2$, and for spread-out laws with $\theta=3/4$, under $\mathbb E X^2\log\log(10+|X|)<\infty$. The ratio of $L_n$ to the displayed scale and its reciprocal are tight, by the independent-block argument below. The upper bounds in these two cases require only finite variance. No leading constant or almost sure constant-factor bounds are asserted. See [sources and scope](../sharpwalk/PRIOR.md).
+for weak order on a lattice through zero with $\theta=3/2$, and for spread-out laws with $\theta=3/4$, under centering and finite positive variance alone. The ratio of $L_n$ to the displayed scale and its reciprocal are tight, by the independent-block argument below. No leading constant or almost sure constant-factor bounds are asserted. See [sources and scope](../sharpwalk/PRIOR.md).
 
 ## Extensions and exceptions
 
