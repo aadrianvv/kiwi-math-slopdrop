@@ -17,6 +17,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Ehrhart coefficient fluctuations](ehrhart/PROOF.md) | Prescribed values up to common scaling, with face indices and central symmetry. |
 | 1 | [Sandpiles at the connectivity threshold](algebranew/window.md) | Joint law of isolated vertices and the finite group at fixed primes, including deterministic dense hosts. |
 | 1 | [Joint Smith laws at a stopping time](algebranew/hitting.md) | Joint independence for sparse graph matrix pencils at connectivity, including the clock, with a parity correction at two. |
+| 1 | [Arithmetic decorrelation after exact edge additions](algebranew/refresh.md) | Every diverging gap suffices for fixed observations over a subquadratic horizon. A finite-gap sandpile moment detects the remaining dependence. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 2 | [Optimal star discrepancy with Poisson correlations](dynamics26/PROOF.md) | Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. |
@@ -48,6 +49,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 11 | [Directional Hermite matrices](analytic/directions.md) | Derivatives of definite symmetric pencils in the defining direction. |
 | 11 | [Folded-cube measurements](folded-cubes/PROOF.md) | Sharp leading constants for two dimensions and parity limits. |
 | 12 | [Ewens invariant sets](permutations/PROOF.md) | Periodic equivalent in the iterated limit. Genuine oscillation outside a locally finite exceptional set. |
+| 12 | [First interval above one in symmetric rendezvous](stoch26/after-one.md) | Explicit optimum on a short interval beyond the previously known first round. |
 | 14 | [Coplanarity thresholds](extremal/six.md) | Five and six points forced in ambient dimension five. |
 | 14 | [Binary extension complexity](polyhedral/PROOF.md) | Dimension 31 and complexity 52 with a square costing at most 103. Lee already reports binary non-additivity. |
 | 15 | [One repeated modulus](numbers/quadratic.md) | Sharp quadratic upper envelope and near-equality rigidity. |
@@ -56,6 +58,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 16 | [Seaweed log-concavity](enumeration/MIDDLE.md) | All interior indices at once for sufficiently large sizes. |
 | 17 | [Border probabilities](words/PROOF.md) | Joint algebraic independence across border sets and alphabets. |
 | 17 | [Many periods on one graph](fresh/timer.md) | Every even period through an exponential bound at one chip total and bounded bandwidth. |
+| 17 | [Spectral Moore transition](eigen26/PROOF.md) | Exactly twelve worst-case deletions at the threshold, rigidity there and an asymptotic just above it. |
 | 18 | [Panzer’s two identities](matroid/panzer-47.md) | Full Speyer polynomials for both graph families. |
 | 19 | [Binary permanent modulo eight](algebra/mod-eight.md) | Limiting law by rank deficit and first possible bit at fixed deficit. |
 | 19 | [Rendezvous strategy compression](stoch26/compression.md) | Two-sided effective convergence rates and computability of the limiting mean and deadline values. |
@@ -81,6 +84,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 39 | [Dimension-four obstruction](extremal/dimension-four.md) | Explicit smooth graph giving $f(4,2)=4$. |
 | 42 | [Laudone’s inequality](enumeration/LAUDONE.md) | All sizes and equality cases via a finite certificate. |
 | 49 | [Avoiding flats in grids](lowgeometry/PROOF.md) | List-coloring and linear versions. For Green 74 the gain over Yu is restricted to dimensions 5, 6 and 8. |
+| 49 | [Balanced gamma vectors of graded posets](poly26/PROOF.md) | A growing level range under a root or coefficient assumption, including products of two sufficiently long chains. |
 | 52 | [Divisor words](diophantine/divisor-words.md) | Larger lower constant and reductions to short intervals, including almost-sure bounds. |
 | 56 | [Matching gaps in layered posets](polyhedral/matching.md) | Overlaps between adjacent boundaries, with multivariate stability and inversion weights. |
 | 58 | [Seaweed tails](enumeration/SEAWEEDS.md) | Asymptotics for fixed index and [fixed defect](enumeration/HIGH.md). |

@@ -31,6 +31,15 @@ def check(p):
             remaining -= C
             cosets.append(C)
 
+    # For two copies of the sandpile group at a fixed update gap, the
+    # directions in refresh.md have Q_1 + Q_2 identically zero.
+    distributions = Counter()
+    for U in planes:
+        if all((x[0]*x[2] + x[1]*x[3]) % p == 0 for x in U):
+            counts = Counter(x[1]*x[3] % p for x in U)
+            distributions[tuple(counts[i] for i in range(p))] += 1
+    assert distributions == {(p*p,) + (0,)*(p-1): 4,
+                             (2*p-1,) + (p-1,)*(p-1): 2*(p-1)}
     pairs = list(product(range(p), repeat=2))
     for pair in combinations(pairs, 2):
         a, b = zip(*pair)

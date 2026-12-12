@@ -240,6 +240,22 @@ The [finite classification](spectral26/PROOF.md) addresses Hou–Lu §8 using th
 
 The [deadline bounds](stoch26/PROOF.md) give limiting optimal failure probability of order $\delta^2$ at $(4-\delta)n$ visits as $\delta\downarrow0$. The [compression argument](stoch26/compression.md) gives computability of the limiting mean and deadline values, without evaluating them in closed form. The [search notes](stoch26/PRIOR.md) identify earlier results of Long and others.
 
+## 43. Arithmetic decorrelation in the random graph process
+
+The [exact update argument](algebranew/refresh.md) allows repeated observations of the same matrix at the same prime. Starting at connectivity, every diverging gap in the number of edges gives asymptotic independence for fixed lists over a subquadratic horizon. A fixed gap $m$ retains dependence. For the sandpile counts the conditional limiting covariance on a compact window of the isolate clock is $2(p-1)p^{-m}$.
+
+## 44. Optimal symmetric rendezvous just above one round
+
+The [three-role strategy and lower bound](stoch26/after-one.md) give an exact limiting failure formula at $\lfloor (1+h)n\rfloor$ visits for $0\le h\le0.0003$. This addresses a small interval in Dani et al. §5. It leaves most of the deadline curve open.
+
+## 45. Edge deletions at the spectral Moore transition
+
+The [switching and path calculation](eigen26/PROOF.md) refines Badalov’s threshold result for Gupta’s question. At second eigenvalue bound $5/2$ and order $2k+4$, exactly twelve deletions are necessary in the worst case for all large degrees $k$. The draft also gives rigidity of the contracted paths and an asymptotic above the threshold.
+
+## 46. Balanced gamma vectors for graded posets
+
+The [color class rounding argument](poly26/PROOF.md) gives a partial result with up to $n/(1000\log n)$ levels for sufficiently large $n$. It assumes real-rootedness of the descent polynomial or a condition on the gamma coefficients. The rectangular example is unconditional within its size range. Nevo–Petersen’s general conjecture remains open.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
