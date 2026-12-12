@@ -22,28 +22,37 @@ if [ ! -e p3a-subspace-replay/replay_dependency.py ]; then
   trap 'rm -rf "$temp"' EXIT
   git clone --quiet https://github.com/rwst/Subspace-Theorems.git "$temp/upstream"
   git -C "$temp/upstream" archive "$uprev" | tar -x -C p3a-subspace-replay
-  (cd p3a-subspace-replay && git apply --unidiff-zero ../upstream-patches/lean-4.35.0.patch)
   cp upstream-patches/replay_dependency.py p3a-subspace-replay/
+fi
+# Apply from the archive root explicitly. Git apply launched in that nested
+# directory can silently skip these paths relative to the enclosing Kiwi checkout.
+compat_patch="$PWD/upstream-patches/lean-4.35.0.patch"
+if ! patch --dry-run --reverse --force --fuzz=0 -p1 -d p3a-subspace-replay -i "$compat_patch" >/dev/null 2>&1; then
+  patch --forward --batch --fuzz=0 -p1 -d p3a-subspace-replay -i "$compat_patch"
 fi
 python3 p3a-subspace-replay/replay_dependency.py
 test -f p3a-subspace-replay/compiled/DiophantineApproximation/UnitEquationSeveral.olean
 mkdir -p proof/KiwiLean
-for module in P3aConstructive P3aCoverPeriod P3aCyclicCover P3aDigitTiling P3aExcess P3aFiber P3aPlainCover P3aRepresentations; do
+for module in P3aConstructive P3aConstantFactors P3aCoverPeriod P3aCyclicCover P3aDigitTiling P3aExcess P3aFiber P3aPlainCover P3aRepresentations; do
   cp "../KiwiLean/$module.lean" "proof/KiwiLean/$module.lean"
 done
 cd proof
 python3 replay_public_p3a.py
 bash replay_upstream.sh -o KiwiLean/P3aCoverPeriod.olean KiwiLean/P3aCoverPeriod.lean
+bash replay_upstream.sh -o KiwiLean/P3aConstantFactors.olean KiwiLean/P3aConstantFactors.lean
 python3 replay_closure.py SingleMassDirection P3aSingleWeight
 bash replay_upstream.sh SingleMassDirection.lean
 bash replay_upstream.sh P3aSingleWeight.lean
 
 if [ "${3:-}" = --supplement ]; then
-  python3 replay_closure.py ExactP3aMahlerRatio ExactP3aFiniteKernel MahlerFiniteBooleanTest P3aRadialTorsionJoint WeightedCoverSupport CoverExcessAccounting
+  python3 replay_closure.py ExactP3aMahlerRatio ExactP3aFiniteKernel MahlerFiniteBooleanTest P3aRadialTorsionJoint WeightedCoverSupport CoverExcessAccounting BasePrimeExcess P3aActualBasePrimes MahlerStateRootOrders
   bash replay_upstream.sh ExactP3aMahlerRatio.lean
   bash replay_upstream.sh ExactP3aFiniteKernel.lean
   bash replay_upstream.sh MahlerFiniteBooleanTest.lean
   bash replay_upstream.sh P3aRadialTorsionJoint.lean
   bash replay_upstream.sh WeightedCoverSupport.lean
   bash replay_upstream.sh CoverExcessAccounting.lean
+  bash replay_upstream.sh BasePrimeExcess.lean
+  bash replay_upstream.sh P3aActualBasePrimes.lean
+  bash replay_upstream.sh MahlerStateRootOrders.lean
 fi
