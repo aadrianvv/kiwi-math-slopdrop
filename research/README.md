@@ -48,6 +48,10 @@ For independent edge probabilities bounded away from zero and one, the [matching
 
 The starting points are [Sun, Yang and Zeng](https://arxiv.org/abs/2608.06391v2) and [Kiwi Wave 10.3](../results/algebra-and-coding/wave-10-3-random-bipartite-permanent-mod-3/PROOF.md). The hypergraph result is a proposed extension. We have not located a named conjecture for its full statement.
 
+## 6. A special case of Letac's fairness question
+
+The [probability draft](probability/PROOF.md) concerns [Green's Problem 28](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf). For independent finite integer variables whose sum is uniform on its support, it proposes fairness of both variables when one support is a short arithmetic progression plus a sufficiently distant point. For fixed progression length, the spacing can grow almost linearly with the distant point. The proof uses Laurent series, Galois conjugates and the Schinzel–Zassenhaus bound. The general question remains open.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The first script also needs SymPy (tested with 1.14.0).
@@ -58,6 +62,7 @@ python3 research/folded-cubes/checks/replay.py
 python3 research/additive/checks/rounding.py
 python3 research/enumeration/checks/replay.py
 python3 research/algebra/check.py
+python3 research/probability/checks/replay.py
 ```
 
 These check algebraic identities and finite instances of the recovery procedures. Each proof stands on its written arguments, including the asymptotic and continuity steps.
