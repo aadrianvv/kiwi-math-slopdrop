@@ -10,7 +10,7 @@ Normal order shows $r\le(1+o(1))J$. We give the spacing estimate
 $$
  \frac{L}{n}\#\{u\le n:\omega(u)=r-1\}\longrightarrow\infty.                 \tag{1}
 $$
-This gives $r_*\ge r-1$ since $\pi(n)\sim n/L$. Choosing $k$ integers with $\omega\ge r_*$ proves $f(k,n)\ge r_*$. In proving the upper bound write $m$ for either $r$ or $r_*$, so
+This gives $r_*\ge r-1$ since $\pi(n)\sim n/L$. As in [*A Sharp Hall Obstruction*, Eq. (11)](https://www.overleaf.com/read/txdtmxbdctvr#0deab3), choosing $k$ integers with $\omega\ge r_*$ proves $f(k,n)\ge r_*$. In proving the upper bound write $m$ for either $r$ or $r_*$, so
 $$
              n-k\le\#\{u\le n:\omega(u)\le m\}.                     \tag{2}
 $$

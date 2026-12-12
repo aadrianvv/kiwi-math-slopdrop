@@ -18,7 +18,7 @@ In particular every bounded positive multiple of $A$ in excess still gives $f\as
 
 ## A weighted graph lemma
 
-Let a finite multigraph, allowing loops, have minimum degree at least two, excess $m=|E|-|V|$, and no pure cycle components. For $1\le a\le m/20$, some subgraph of excess at least $a$ uses at most
+Let a finite multigraph, allowing loops, have minimum degree at least two, excess $m=|E|-|V|$, and no pure cycle components. For integers $1\le a\le m/20$, some subgraph of excess at least $a$ uses at most
 $$
                    C a\frac{|E|}{m}\log(2+m/a)
 $$

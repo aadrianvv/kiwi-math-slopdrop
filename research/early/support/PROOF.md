@@ -133,3 +133,5 @@ For $\theta<1/3$ there is a constant-factor version. Instead take $P=c_1 n^{1/3}
 Separately, [the near-full threshold](near-full.md) gives the asymptotic deletion cost for each fixed allowed support size and a divergence criterion for $k=n-o(n)$.
 
 At $A=\pi(n^{1/3})$ and $S=\pi(\sqrt n)$ the [threshold result](threshold.md) gives $f=o(S)$ precisely when $z=t/A\to\infty$. The [crossover argument](crossover.md) gives $f=S z^{-9/4+o(1)}$ for diverging $z\le n^{2/15}$.
+
+The upper and lower bounds there differ by at most a constant times $\log z$. For $v=\log_n(t\log n)$ in $[7/15,1-\epsilon]$, the [remaining polynomial scales](later-scales.md) satisfy $n^{D(v)}/\log n\ll_\epsilon f\ll_\epsilon n^{D(v)}$.
