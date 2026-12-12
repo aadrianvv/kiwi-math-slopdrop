@@ -24,6 +24,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Strict bounds for planar monotone restrictions](early/walks/planar-upper.md) | $1/3<\gamma_2<1/2$ for Brownian motion and simple walks. The [lower proof](early/walks/planar-lower.md) improves the greedy construction. Both arguments extend to cone orders. |
 | 1 | [Increasing subsequences of centered walks](early/walks/logarithms.md) | Logarithmic exponent $3/2$ for the weak simple walk, and the same upper exponent at finite variance. Supersedes the previous #2 estimate for the polylogarithmic bound. |
 | 1 | [Increasing subsequences with continuous increments](early/walks/fine.md) | Proposed disproof of Mendonça’s prediction, with [matching exponent](early/walks/continuous.md) $3/4$ for the three original finite-variance examples. |
+| 1 | [Ahlswede–Cai–Zhang constant union conjecture](early/acz/PROOF.md) | Proposed sharp product for all ground sets and intersection sizes with [all equality cases](early/acz/equality.md). Extends Wave 36.3. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 2 | [Optimal star discrepancy with Poisson correlations](dynamics26/PROOF.md) | Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. |

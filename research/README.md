@@ -364,6 +364,10 @@ A [partial extension](geom26/curved.md) of the planar argument for Averkov et al
 
 The [combined result](early/walks/logarithms.md) proposes $L_n=\sqrt n(\log n)^{\theta+o(1)}$ almost surely and the analogous expectation estimate. For the simple walk with weak order $\theta=3/2$ by the [forest construction](early/walks/forest.md) and [occupation estimate](early/walks/clock.md), improving §62. For Gaussian, uniform and Laplace increments we obtain $\theta=3/4$ by [fine-bin counting](early/walks/fine.md) and [sampling the crossings](early/walks/continuous.md). This contradicts the $\sqrt n\log n$ prediction in [Mendonça](https://arxiv.org/abs/1610.02709). The claims leave factors of order $(\log\log n)^{O(1)}$ undetermined. See the [historical notes](early/walks/one-sources.md).
 
+## 71. Constant union and constant intersection (1989)
+
+The [product theorem](early/acz/PROOF.md) and [equality classification](early/acz/equality.md) address the full Ahlswede–Cai–Zhang problem, closing the gap between Wave 36.3 and the sufficiently large intersection regime of Alon–Lubetzky. An entropy bound controls the overlap of the two systems of unexposed coordinates. The [rational check](early/acz/check.py) is part of the proof for $9\le t\le255$. The [small search](early/acz/equal_small.py) tests the classification independently through $n=7$. See [sources](early/acz/PRIOR.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
@@ -387,6 +391,8 @@ python3 research/early/books/check.py
 python3 research/early/regular/check.py
 python3 research/early/booksize/check.py
 python3 research/early/star/check.py
+python3 research/early/acz/check.py
+python3 research/early/acz/equal_small.py
 python3 research/early/partitions/check.py
 python3 research/early/periods/hierarchy.py
 python3 research/early/squares/check.py
