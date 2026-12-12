@@ -47,6 +47,12 @@ toolchain and mathlib revision. Entry: `KiwiLean.P1aPrimePartitions`.
   kernel-checked nonzero equivariant ray map, with both coordinate families
   centered as in the reduced representations.
 
+- At a generic point list, positive linear dependence certificates
+  persist in a neighborhood: a nonsingular column chart gives continuous
+  coefficients, and identically vanishing enlarged minors make the row
+  relation exact. Hence a fixed label strictly realized on arbitrarily
+  close point lists is strictly realized at the generic original list.
+
 ## Not checked
 
 - Constructing the smoothed site-indexed power diagram, proving its
@@ -56,7 +62,7 @@ toolchain and mathlib revision. Entry: `KiwiLean.P1aPrimePartitions`.
   and the passage from the normalized clone lift to vanishing via the
   join. The scalar and finite combinatorial parts of that lift are
   checked, not the topological obstruction itself.
-- The generic sign-of-minors argument for existence of one strict diagram.
+- Producing balanced smoothed allocations with strictly interior supported representatives for the strict regular conclusion.
 
 The external geometry and topology are in the [prime-group proof](../projects/colorful-convex-partitions/02-prime-groups.md)
 and [regular strengthening](../projects/colorful-convex-partitions/03-generic-power-diagrams.md).
