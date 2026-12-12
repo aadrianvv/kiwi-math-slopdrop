@@ -620,6 +620,10 @@ The [one-orientation construction](early/cliquegrid/PROOF.md) addresses the two-
 
 The [joint normal approximation](early/palindrome/PROOF.md) for the numbers of distinct palindromes and squares in the same word separates nested palindromes from overlapping runs of squares. Both variances oscillate on the square-root scale. This is a [refinement](early/palindrome/PRIOR.md) of the expectation problem of Rubinchik and Shur (2015).
 
+## 132. Simultaneous Hamming weights
+
+The [moment comparison](early/bands/mixtures.md) gives a sharp asymptotic minimum for the intersection of central bands, uniform in any fixed number of affine bases. The [converse](early/bands/converse.md) characterizes the set of possible limit laws. For [Green 53](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf) this treats coverings by any fixed number of Hamming balls with radius deficit at least $c\sqrt n$ and one additional set. The [source notes](early/bands/PRIOR.md) explain the narrower deficit range compared with the two-ball result. The general partition question remains open here.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.

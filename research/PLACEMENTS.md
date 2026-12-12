@@ -51,6 +51,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Extreme visits on the range boundary](early/boundary/PROOF.md) | Okada’s planar problem for fixed nonempty forbidden patterns, a second-order Poisson approximation and joint limits with the walk. |
 | 1 | [Towers of Boolean cubes](early/towers/PROOF.md) | Johnson–Leader–Russell at sizes three and [four](early/towers/four.md), adjacent mixed towers and exact set-family and poset maxima through $1+7n/3$. |
 | 1 | [Zeros of random harmonic polynomials](early/liwei/harmonic.md) | Equal-degree Li–Wei variance has order $n^2\log n$, contradicting the 2014 conjecture. [Matching upper bound](early/liwei/harmonic-upper.md). |
+| 1 | [Hamming weights in arbitrary affine bases](early/bands/mixtures.md) | Gaussian mixtures, [attainable limits](early/bands/converse.md), sharp central overlap and the square-root deficit case of Green’s Hamming-ball question for all fixed numbers of bases. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 2 | [Optimal star discrepancy with Poisson correlations](dynamics26/PROOF.md) | Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. |
