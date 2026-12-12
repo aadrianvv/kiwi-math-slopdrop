@@ -328,6 +328,14 @@ For Angel, Balka and Peres, Question 5.1, the [occupation estimate](early/walks/
 
 For Question 5.2 and the related Brownian questions the [fixed-dimensional argument](early/walks/exponent.md) identifies a common exponent $\gamma_d$ for simple walks and the maximum Hausdorff dimension of a coordinatewise nondecreasing restriction of Brownian motion. The [high-dimensional argument](early/walks/high.md) gives $\gamma_d\sim 1/d$ and matching first-order exponent bounds for general centered walks with identity covariance. The exact values in dimensions $d\ge2$ remain open here. See the [source notes](early/walks/PRIOR.md).
 
+## 63. Graphical partitions and dominance probabilities (2016)
+
+[Pittel, p. 3](https://arxiv.org/pdf/1603.00923v1#page=3) asks for convergence rates after the earlier vanishing conjectures of Wilf and Macdonald. The [Durfee-square argument](early/partitions/PROOF.md) proposes $p(2n)=n^{-\theta/2+o(1)}$ and $r(n)=n^{-\theta+o(1)}$ for graphicality and comparability respectively. This addresses the explicit exponent questions in [Melczer, Michelen and Mukherjee (2020), Problems 15–16](https://arxiv.org/abs/2003.12872). The constant is characterized by Gaussian persistence, with $1/(4\sqrt3)\le\theta\le1/4$. No asymptotic prefactor is obtained.
+
+## 64. Gaps between values of binary quadratic forms (1982, 2018)
+
+The [cofactor and ramified-prime sieve](early/forms/PROOF.md) refines the discriminant dependence in the Richards and Dietmann–Elsholtz line of work. For a single genus of typical fundamental discriminant $-D$ it gives a gap in $[X,2X]$ of length at least $(\log D)^{\log 2-1/2-o(1)}\log X$ up to constants, uniformly for $D\le(\log X)^C$. This does not improve the order in $X$ for fixed discriminant.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.

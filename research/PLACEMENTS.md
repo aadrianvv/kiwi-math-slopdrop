@@ -20,6 +20,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Arithmetic decorrelation after exact edge additions](algebranew/refresh.md) | Every diverging gap suffices for fixed observations over a subquadratic horizon. A finite-gap sandpile moment detects the remaining dependence. |
 | 1 | [Uniform quantitative lattice Helly bound](geom26/all.md) | Proposed answer to Averkov et al., Question 2, for all dimensions and counts. Supersedes the partial estimate previously at #23. |
 | 1 | [Multidimensional walks and Brownian restrictions](early/walks/high.md) | Common exponent for simple walks and the maximum Hausdorff dimension, with high-dimensional equivalent $1/d$. |
+| 1 | [Graphical partitions and dominance](early/partitions/PROOF.md) | Pittel’s two rates on the logarithmic scale. A common Gaussian persistence exponent gives both, with one twice the other. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 2 | [Optimal star discrepancy with Poisson correlations](dynamics26/PROOF.md) | Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. |
@@ -65,6 +66,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 12 | [Ewens invariant sets](permutations/PROOF.md) | Periodic equivalent in the iterated limit. Genuine oscillation outside a locally finite exceptional set. |
 | 12 | [First interval above one in symmetric rendezvous](stoch26/after-one.md) | Explicit optimum on a short interval beyond the previously known first round. |
 | 12 | [Three triangle densities at the Edwards book threshold](early/books/PROOF.md) | Stability at the two smaller densities, plus exact classification in the presence of a zero-codegree edge. |
+| 12 | [Gaps for binary quadratic forms](early/forms/PROOF.md) | Uniform in fundamental discriminants up to a power of $\log X$, with a growing gap coefficient for a single genus at typical discriminants. |
 | 14 | [Coplanarity thresholds](extremal/six.md) | Five and six points forced in ambient dimension five. |
 | 14 | [Binary extension complexity](polyhedral/PROOF.md) | Dimension 31 and complexity 52 with a square costing at most 103. Lee already reports binary non-additivity. |
 | 15 | [One repeated modulus](numbers/quadratic.md) | Sharp quadratic upper envelope and near-equality rigidity. |
