@@ -514,6 +514,10 @@ For [Fishburn and Trotter (1992)](https://doi.org/10.1016/0012-365X(92)90036-F) 
 
 The [entropy proof](early/extensions/antichain.md) treats the failure probability in [Fishburn's antichain problem](https://doi.org/10.1023/A:1006191313973) up to polynomial factors for every fixed antichain size. For three marked points and $N$ additional points the minimum failure probability is $(4/(3\sqrt3))^{N+O(\log N)}$. See the [scope and priority notes](early/extensions/component-prior.md).
 
+## 108. An order formula in the range of Ford’s conjecture
+
+The [integral formula](early/ford/order.md) gives the order up to constants depending on $r$ for every fixed $r$ when $y^{10}\le z\le\sqrt x$ and $y$ is sufficiently large. It uses [transfer to a fixed power](early/ford/largea.md) and a [reciprocal mass estimate](early/ford/mass.md). For $y=(\log\log z)^A$ with $A\ge3r+3$, the [finite criterion](early/ford/criterion.md) detects a gap in exponents between $x=z^2$ and every fixed higher power. For eleven divisors the [transition formula](early/ford/transition.md) resolves the narrow range above the square. See the [priority and scope notes](early/ford/PRIORITY.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.

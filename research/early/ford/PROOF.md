@@ -87,3 +87,5 @@ Combined with the lower bounds, this proves both asserted orders on the logarith
 See the [asymptotic equivalents](precise.md) and [priority notes](PRIORITY.md).
 
 The [infinite family](family.md) gives arbitrarily large gaps in the powers of the iterated logarithm.
+
+The [uniform order formula](order.md) gives a replacement in the range of the conjecture for all fixed multiplicities and sufficiently large $y$. See also the [finite test](criterion.md) and [transition above the square](transition.md).
