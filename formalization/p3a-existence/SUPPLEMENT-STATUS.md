@@ -1,6 +1,6 @@
 # P3a supplement: finite digit states and radial recurrences
 
-This checkpoint does **not** close the attainable-constants converse or the least-onset classification. It leaves the ranked P3a badge unchanged.
+This checkpoint proves the prescribed-constant criterion in both directions. The finite-excess effectiveness and least-onset classification are not finished, so the ranked P3a badge is unchanged.
 
 For actual normalized positive-weight representations with a positive eventually constant count, Lean checks:
 
@@ -20,4 +20,6 @@ These results use only the ordinary Lean axioms. To also replay the supplement c
 - [Base-prime necessity](proof/P3aActualBasePrimes.lean): for the actual eventual count and a common base, each prime dividing that base has valuation in the required sumset of cover excesses. The residue streams are recombined exactly, and the valuation contributed by the nontorsion factor is absorbed by adding fresh positions.
 - [Integral state eigenvalue](proof/MahlerStateRootOrders.lean): at a root of unity fixed by the Mahler dilation, remove the minimum root multiplicity across the nonzero states. Lean proves the resulting scalar is an algebraic integer. The next checkpoint supplies the sharp analytic bound.
 - [Sharp bound on the integral multipliers](proof/P3aActualIntegralMultipliers.lean): all primitive roots of a fixed order use the same normalization, and the bound `beta^(1/d)` is now proved from the original eventual-count hypothesis. [The iteration](proof/MahlerIteratedRootFixing.lean) preserves the polynomial presentation while fixing all the relevant roots.
-- [Polynomial weighted ratio](proof/P3aMahlerWeightedPolynomial.lean) and [integral product bound](proof/MahlerIntegralProduct.lean): the formal identity clears all denominators, and an integral product satisfying the individual sharp bounds has exponent zero or one whenever it equals an integral power of the base. The leading-term extraction connecting these two facts is still open in this replay.
+- [Polynomial weighted ratio](proof/P3aMahlerWeightedPolynomial.lean) and [integral product bound](proof/MahlerIntegralProduct.lean): the formal identity clears all denominators, and an integral product satisfying the individual sharp bounds has exponent zero or one whenever it equals an integral power of the base. The leading-term extraction connects these two facts in the actual series.
+
+- [Full prescribed-constant criterion](proof/P3aFullConstants.lean): for every positive common-base list of distinct powers containing 1 and at least one other weight, the base-prime and off-base valuation conditions are both necessary and simultaneously sufficient. The [off-base proof](proof/P3aActualOffBasePrimes.lean) extracts the exact weighted product at primitive roots, proves the numerator multiplicities lie in the prescribed semigroup, and sums them over the prime powers.

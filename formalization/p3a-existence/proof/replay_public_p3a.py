@@ -1,4 +1,4 @@
-import re, subprocess
+import re, subprocess, sys
 from pathlib import Path
 done=set()
 def go(m):
@@ -8,4 +8,4 @@ def go(m):
   go(dep)
  subprocess.run(['bash','replay_upstream.sh','-o',str(p.with_suffix('.olean')),str(p)],check=True)
  done.add(m)
-go('KiwiLean.P3aConstructive')
+go(sys.argv[1] if len(sys.argv) > 1 else 'KiwiLean.P3aConstructive')

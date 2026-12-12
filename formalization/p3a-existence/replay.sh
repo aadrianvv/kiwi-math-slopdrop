@@ -45,7 +45,11 @@ bash replay_upstream.sh SingleMassDirection.lean
 bash replay_upstream.sh P3aSingleWeight.lean
 
 if [ "${3:-}" = --supplement ]; then
-  python3 replay_closure.py ExactP3aMahlerRatio ExactP3aFiniteKernel MahlerFiniteBooleanTest P3aRadialTorsionJoint WeightedCoverSupport CoverExcessAccounting BasePrimeExcess P3aActualBasePrimes MahlerStateRootOrders P3aActualIntegralMultipliers MahlerIteratedRootFixing MahlerIntegralProduct P3aMahlerWeightedPolynomial
+  for module in P3aConstantConstruction P3aConstants P3aMixedAssembly P3aMixedCount P3aMixedNumerals P3aMixedPacking P3aMultipliers P3aPacking P3aRadix; do
+    cp "../../KiwiLean/$module.lean" "KiwiLean/$module.lean"
+  done
+  python3 replay_public_p3a.py KiwiLean.P3aConstants
+  python3 replay_closure.py ExactP3aMahlerRatio ExactP3aFiniteKernel MahlerFiniteBooleanTest P3aRadialTorsionJoint WeightedCoverSupport CoverExcessAccounting BasePrimeExcess P3aActualBasePrimes MahlerStateRootOrders P3aActualIntegralMultipliers MahlerIteratedRootFixing MahlerIntegralProduct P3aMahlerWeightedPolynomial P3aFullConstants
   bash replay_upstream.sh ExactP3aMahlerRatio.lean
   bash replay_upstream.sh ExactP3aFiniteKernel.lean
   bash replay_upstream.sh MahlerFiniteBooleanTest.lean
@@ -59,4 +63,5 @@ if [ "${3:-}" = --supplement ]; then
   bash replay_upstream.sh MahlerIteratedRootFixing.lean
   bash replay_upstream.sh MahlerIntegralProduct.lean
   bash replay_upstream.sh P3aMahlerWeightedPolynomial.lean
+  bash replay_upstream.sh P3aFullConstants.lean
 fi
