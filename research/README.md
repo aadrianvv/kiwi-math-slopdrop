@@ -564,7 +564,7 @@ The [four-corner proof](early/bruhat/PROOF.md) addresses [Hammett and Pittel (20
 
 ## 120. Discrepancy of nested perfect necklaces
 
-The [difference argument](early/necklaces/PROOF.md) addresses [Hofer and Larcher, Remark 5](https://epub.jku.at/obvulioa/content/titleinfo/10338080/full.pdf). It gives matching discrepancy order for all binary constructions of Becher and Carton and the affine family at every prime base. General higher-base necklaces remain open. See [sources and scope](early/necklaces/sources.md).
+The [difference argument](early/necklaces/PROOF.md) addresses [Hofer and Larcher, Remark 5](https://epub.jku.at/obvulioa/content/titleinfo/10338080/full.pdf). It gives matching discrepancy order for all binary constructions of Becher and Carton and the affine family at every prime base. General higher-base necklaces remain open. See [sources and scope](early/necklaces/sources.md). Separately, a [rotation construction](early/necklaces/semi.md) answers the existence question in [Remark 1](early/necklaces/semi-prior.md) for all alphabet sizes, without classifying the admissible parameter pairs.
 
 ## 121. Relative expansion by short affine maps
 
