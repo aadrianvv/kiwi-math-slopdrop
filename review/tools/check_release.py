@@ -5,6 +5,7 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
+from build_ledger import check_reports, first_reports
 from build_readme import ROOT, public_id, records, FIELDS, comparison_rows, manuscript_links
 
 
@@ -15,6 +16,7 @@ def check_page(name, rows):
     lines = [line for line in text.splitlines() if re.match(r"^\| \*\*\d+\.\*\* \| \[", line)]
     if len(lines) != len(rows):
         raise ValueError(f"{name}: expected {len(rows)} rows, got {len(lines)}")
+    prefix = "../" * (len(Path(name).parts) - 1)
     for line, row in zip(lines, rows):
         rank, result = line[2:].split(" | ", 1)
         title, code, icon, review = result[:-2].rsplit(" | ", 3)
@@ -22,16 +24,19 @@ def check_page(name, rows):
         label = re.sub(r"([\[\]|])", r"\\\1", row["contribution"])
         if name == "RANKING.md":
             label = f"**{label}**"
+        expected = "-" if row["review"] == "PENDING" else f"[✓]({prefix}{row['report']})"
+        if review != expected:
+            raise ValueError(f"{name}: incorrect review mark or report link for {row['id']}")
         if (not title.startswith(f"[{label}](")
                 or rank != f"**{row['rank']}.**" or code != public_id(row) or icon != row["status"]
-                or link.resolve() != (ROOT / row["path"].split("#")[0]).resolve()
-                or (review == "-") != (row["review"] == "PENDING")):
+                or link.resolve() != (ROOT / row["path"].split("#")[0]).resolve()):
             raise ValueError(f"{name}: inconsistent entry for {row['id']}")
 
 
 def main():
     tracked = set(subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines())
     rows = records("integration/ranking.tsv")
+    check_reports(rows, first_reports())
     catalog = records("catalog.tsv")
     imported = records("integration/files.tsv")
     if records("integration/links.tsv") != list(manuscript_links(imported)):

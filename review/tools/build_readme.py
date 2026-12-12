@@ -351,7 +351,11 @@ def main():
     put("projects/README.md", project_index)
     redirect("integration/PROJECTS.md", "the project ranking", "../projects/README.md")
     counts = Counter(r["review"] for r in rows)
-    review = [" | ".join(f"**{n}** {name}" for name, n in counts.most_common() if name != "PENDING")]
+    pending = counts["PENDING"]
+    reviewed = len(rows) - pending
+    review = [f"**{reviewed}** ranked contributions have AI correctness reports. "
+              f"**{pending}** await review.", "",
+              " | ".join(f"**{n}** {name}" for name, n in counts.most_common() if name != "PENDING")]
     path = ROOT / "README.md"
     text = path.read_text(encoding="utf8")
     additions = [r for r in rows if not r["prior_main_rank"]]
@@ -373,11 +377,15 @@ def main():
     text = re.sub(r"^\*\*\d+ ranked contributions.*$",
                   f"**{len(rows)} ranked contributions** comprise **{len(rows)-chapters} standalone entries** "
                   f"and **{chapters} chapters** in **{len(seen)} projects**.", text, flags=re.M)
-    text = re.sub(r"^> \*\*These are proposed proofs.*$",
-                  f"> **These are proposed proofs.** **{len(rows)-counts['PENDING']} ranked contributions** "
-                  "have repository AI review reports. " + review_note(rows) +
-                  " Repository review is separate from peer review and [Lean verification](formalization/SCOPES.md).",
-                  text, flags=re.M)
+    top_pending = sum(r["review"] == "PENDING" for r in rows[:20])
+    notice = ["> [!IMPORTANT]",
+              "> **These are proposed proofs.** The ranking reflects mathematical interest assuming "
+              "the claims hold. A linked **✓** opens an [AI correctness report](#review-status). "
+              "These reports do not constitute peer review."]
+    if top_pending:
+        verb = "awaits" if top_pending == 1 else "await"
+        notice.append(f"> **{top_pending} of the top 20** still {verb} a correctness report.")
+    text = block(text, "notice", notice)
     for name, body in (("overview", overview), ("rank-bands", tiers), ("ranking", ranking),
                        ("fields", fields), ("projects", projects), ("review-status", review)):
         text = block(text, name, body)

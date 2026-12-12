@@ -1,15 +1,21 @@
 # kiwi-math-slopdrop
 
-A curated, carefully pruned public release of AI-assisted proposed proofs, counterexamples, bijections, and partial theorems — primarily in discrete mathematics, enumerative combinatorics, discrete geometry, and adjacent areas.
-
-Maintained by **Adrián Vázquez** ([`@aadrianvv`](https://github.com/aadrianvv)).
+AI-assisted proofs, counterexamples and partial results in discrete mathematics, probability, number theory and geometry. Maintained by **Adrián Vázquez** ([`@aadrianvv`](https://github.com/aadrianvv)).
 
 **[All results by rank](#all-results-by-rank) | [Results by field](#results-by-field) | [Projects](#project-ranking) | [Review status](#review-status) | [Detailed ranking](RANKING.md)**
 
+<!-- generated:notice:begin -->
 > [!IMPORTANT]
-> **These are proposed proofs.** **262 ranked contributions** have repository AI review reports. **188 proposals await repository review**, including 19 of the top 20. Repository review is separate from peer review and [Lean verification](formalization/SCOPES.md).
->
-> Counterexamples, gap reports, earlier references and formalization contributions are welcome.
+> **These are proposed proofs.** The ranking reflects mathematical interest assuming the claims hold. A linked **✓** opens an [AI correctness report](#review-status). These reports do not constitute peer review.
+> **19 of the top 20** still await a correctness report.
+<!-- generated:notice:end -->
+
+## Research highlights
+
+- **[Increasing subsequences of random walks](projects/monotone-subsequences-of-walks/p5a-centered-walks.md)** — How long is the longest nondecreasing subsequence of a random walk? The draft predicts growth like √n times a power of log *n*, with exponent 3/2 for simple symmetric walks and 3/4 for Gaussian walks.
+- **[Graphical partitions and dominance](results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/equivalent.md)** — Let *p* be the chance that a uniform partition of an even integer is the degree sequence of a simple graph. The draft predicts that two independent partitions are comparable in dominance order with probability asymptotic to a constant times *p*².
+- **[The Ahlswede–Cai–Zhang conjecture](results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md)** — Suppose every set in one family meets every set in another in exactly *t* elements. The draft proposes the maximum product of their sizes for every *t* and classifies all pairs attaining it.
+- **[Sárközy–Sós Problem 7.1](projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md)** — Can a weighted sum represent every sufficiently large integer in exactly four ways? The answer is yes for weights (1, 2, 32). The [Lean proof](formalization/p3a-existence/README.md) checks the general classification for positive weights and the possible constants.
 
 ---
 
@@ -69,7 +75,7 @@ Maintained by **Adrián Vázquez** ([`@aadrianvv`](https://github.com/aadrianvv)
 - ⬜ Written proof without bundled checks — ⚙️ Written proof with supplementary checks — 🖥️ A proof step relies on computation or a certificate
 - 🟡 Partial Lean 4 — 🟢 Partial Lean 4 with computer checks completing the argument — ✅ Full Lean 4 coverage
 
-**✓** links to a completed review. A dash means the review is pending. [Original computation roles](review/computation-roles.tsv) | [Additional computation roles](integration/computation-roles.tsv)
+**✓** opens the AI correctness report for that entry. A dash means the report is pending. A literature search alone earns no tick. [Original computation roles](review/computation-roles.tsv) | [Additional computation roles](integration/computation-roles.tsv)
 
 **IDs** follow the original codes for waves (W3.7), audits (A.C3) and project chapters (P5a). New standalone contributions use R codes. Tied results share a rank, as in 1, 2, 2, 4. [Ranking and scope notes](RANKING.md) | [Full data](integration/ranking.tsv)
 
@@ -598,10 +604,14 @@ Project titles open the full chapter lists. The final column links to the leadin
 ### Review status
 
 <!-- generated:review-status:begin -->
+**262** ranked contributions have AI correctness reports. **188** await review.
+
 **252** VERIFIED | **6** SCOPE-CHANGED | **4** VERIFIED-AFTER-REPAIR
 <!-- generated:review-status:end -->
 
-These counts cover ranked contributions only. [Four reports sit outside the ranking](integration/COMPARISON.md#unranked-entries). The [review protocol](review/README.md) and [ledger](review/LEDGER.md) describe the checks behind the 266 reports. The [literature check on the top 20 and 22 related results](review/PRIOR-WORK.md#leading-results-and-related-work) concerns scope and credit. A pending entry still has no correctness verdict. See the [formalization guide](formalization/SCOPES.md) for what Lean checks.
+The [review ledger](review/LEDGER.md) records each verdict and the [review protocol](review/README.md) explains what was checked. [Four reports](integration/COMPARISON.md#unranked-entries) cover entries outside the ranking. The [literature check on the top 20 and 22 related results](review/PRIOR-WORK.md#leading-results-and-related-work) addresses scope and priority.
+
+Counterexamples, proof gaps, earlier references and formalizations are welcome. Please include the result ID and the relevant passage.
 
 ### Replaying the checks
 
