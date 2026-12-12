@@ -546,6 +546,10 @@ The [comparison proof](early/fractional/order.md) strengthens [Aurzada and Derei
 
 The [entropy formula](early/patterns/PROOF.md) gives a common limit of $8f\gamma(n,f)^2/n^2$ for all $f=n^{a+o(1)}$ outside a countable set of powers $0<a<1$, and identifies the two attainable extremes at each exceptional power. The same finite patterns give a variational exponent for missing pairs in dense bipartite packings of induced matchings. The resulting threshold for $\gamma=o(n/\sqrt f)$ is implicit. This leaves its numerical value, the shapes within later transition windows and the fixed-density question open. See [sources and scope](early/patterns/PRIOR.md).
 
+## 116. Real-root avoidance for iid coefficients
+
+The [iid proof](early/kac-iid/PROOF.md) proposes $C n^{-3/4}$ for centered coefficients and $C n^{-3/8}$ for nonzero mean, with ratio tending to one through even degrees. It assumes positive variance and a finite second moment weighted by $\log^\gamma(2+|a|)$ for some $\gamma>3$. It allows discrete distributions and random drops in degree. The constants can depend on the law. This sharpens the power estimates of [Dembo, Poonen, Shao and Zeitouni](https://arxiv.org/abs/math/0006113) in the iid setting under their moment assumptions. See [sources and scope](early/kac-iid/PRIOR.md), including the application to Poonen and Stoll’s archimedean density. The general normal domain of attraction remains open.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.

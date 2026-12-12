@@ -75,3 +75,5 @@ For the small ends take a positive direction putting equal noise on the two sign
 All three conditions of the comparison theorem are verified. The probability of positivity divided by the product of reference probabilities therefore has a strictly positive finite limit. Two reference probabilities have rate $b_\alpha$ and two have rate $b_0$, each with a leading constant. Since $T=\log n-\log4+o(1)$, this proves (1).
 
 The same argument gives equivalents with positive finite constants on $[0,1]$, $[1,\infty)$ and $[0,\infty)$, with respective exponents $b_\alpha,b_0,b_\alpha+b_0$. Use the corresponding subset of the four constraints and condition only the matching reference noises, leaving the others free. The argument on these positive intervals works also for odd degrees as only the positive sign is used in the polynomial argument. A translation can then affect powers of either parity and still increases the tests. The middle group can have four coefficients in this case.
+
+See the [iid extension](../kac-iid/PROOF.md) for discrete coefficients and nonzero means under a logarithmic moment assumption.
