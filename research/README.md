@@ -26,7 +26,13 @@ Both even-to-odd ratios tend to one, contrary to the prediction of two in [Lü a
 
 ## 3. Diameter of sumset races
 
-The [sumset draft](additive/race-diameter.md) proposes $\nu(H)\gg H^{9/5}$ for [Fox, Kravitz and Zhang's diameter problem](https://arxiv.org/abs/2506.05691). The [earlier bounds](../partials/audit-b8-sumset-race-diameter-bounds/PROOF.md) are $H^{3/2}\ll\nu(H)\ll H^2$. The new argument puts frequently repeated summands into a planar lattice model, then retains only certain endpoints in each residue class to reconstruct the late sumset sizes. The exact order remains open. Review priority goes to the cyclic progression argument and the two uses of small-sumset counting.
+The [near-quadratic bound](additive/quadratic/near-quadratic.md) proposes
+$$
+H^2/\log H\ll\nu(H)\ll H^2
+$$
+for [Fox, Kravitz and Zhang's diameter problem](https://arxiv.org/abs/2506.05691). This pins down the exponent at two. A logarithmic gap remains. The lower bound uses the fact that every subword of a canonically chosen shortest representation is itself canonical. This lets one count many distinct sums at once and compress all the late sumsets together.
+
+The [earlier draft](additive/race-diameter.md) gives the weaker lower bound $H^{9/5}$ by a planar lattice argument. The [previous Kiwi bounds](../partials/audit-b8-sumset-race-diameter-bounds/PROOF.md) were $H^{3/2}\ll\nu(H)\ll H^2$. The new proof uses the earlier central interval and short-word rounding ideas and is independent of the planar lattice model.
 
 ## Reproduction and overlap checks
 
