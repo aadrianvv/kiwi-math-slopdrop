@@ -400,6 +400,14 @@ For intersections of $d$ independent uniform orders the [replication proof](earl
 
 The [random face marking](early/rooks/PROOF.md) addresses [Sawhney and Stoner, Conjectures 24 and 25](https://arxiv.org/abs/1801.10607). For $1\le t\le\ell\le k$ the proposed simultaneous maximum for all splits of radius $t$ is asymptotic to $\binom kt n^{k-t}/\binom\ell t$. The argument uses a near-perfect matching after recording partial direction sets on a small fraction of faces. The covering questions are separate. See [sources](early/rooks/PRIOR.md).
 
+## 80. A scaling limit for the ultra-fat-tailed walk
+
+Beyond the exponent in §76, [comparison of divergence times](early/ultra/limit.md) gives a proposed distributional limit of $L_n/n^\beta$ and convergence of all positive moments for recursive separable permutations at every fixed sign bias $0<p<1$. For fair signs the [second proof](early/ultra/fair.md) gives almost sure convergence in the growing tree and nested permuton couplings. Almost sure convergence of this normalization fails in the original infinite walk. See the [earlier sources](early/ultra/ultra-prior.md).
+
+## 81. First edges above higher Turán thresholds
+
+For the 1994 booksize function, the [complement argument](early/turanjump/PROOF.md) proposes the exact limiting value throughout $m>t_r(n)$ with $2m/n^2\le 1-1/r+r^{-4}$ for every sufficiently large fixed $r$. The limiting jump in booksize divided by $n$ is $(6+O(1/r))/r^4$. The proof also gives a stability conclusion for the core and exceptional vertices. It leaves small fixed indices outside its range.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.

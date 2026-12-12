@@ -26,6 +26,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Increasing subsequences with continuous increments](early/walks/fine.md) | Proposed disproof of Mendonça’s prediction, with [matching exponent](early/walks/continuous.md) $3/4$ for the three original finite-variance examples and [all spread-out laws](early/walks/spread.md) under the same moment hypotheses. |
 | 1 | [Ahlswede–Cai–Zhang constant union conjecture](early/acz/PROOF.md) | Proposed sharp product for all ground sets and intersection sizes with [all equality cases](early/acz/equality.md). Extends Wave 36.3. |
 | 1 | [Linear extensions at every comparability density](early/extensions/entropy.md) | Both extremal exponential rates, general graph polytope volumes and [stability](early/extensions/stability.md). |
+| 1 | [Limiting law for recursive separable subsequences](early/ultra/limit.md) | Every sign bias, including the Pemantle–Peres walk. [Almost sure limits](early/ultra/fair.md) in the fair-sign tree and permuton couplings. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 2 | [Optimal star discrepancy with Poisson correlations](dynamics26/PROOF.md) | Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. |
@@ -36,6 +37,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Erdős booksize just above the threshold](early/threshold/PROOF.md) | Leading increment $\sqrt u/3$ for $1\ll u=m-n^2/4\ll n^2$ and an exact template test for $0<u=o(n^{4/3})$. |
 | 2 | [Halton–Kronecker discrepancy](early/hybrid/PROOF.md) | Beck-type almost-sure integral test in all dimensions. The special lower bound of Larcher 11 uses a known approximation result. |
 | 2 | [Ultra-fat-tailed subsequences](early/ultra/ultra.md) | Pemantle–Peres exponent for the ordered-group walk, two-sided mean bounds and [certified bounds](early/ultra/profile.md) $0.7155\le\beta\le0.7160$. Includes recursive separable permutations. |
+| 2 | [Booksize jumps at higher Turán thresholds](early/turanjump/PROOF.md) | Exact limiting function on intervals above every sufficiently large fixed Turán index, with a jump of $(6+O(1/r))/r^4$ and stability. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |
