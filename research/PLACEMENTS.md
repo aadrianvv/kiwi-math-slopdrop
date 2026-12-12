@@ -52,6 +52,8 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Towers of Boolean cubes](early/towers/PROOF.md) | Johnson–Leader–Russell at sizes three and [four](early/towers/four.md), adjacent mixed towers and exact set-family and poset maxima through $1+7n/3$. |
 | 1 | [Zeros of random harmonic polynomials](early/liwei/harmonic.md) | Equal-degree Li–Wei variance has order $n^2\log n$, contradicting the 2014 conjecture. [Matching upper bound](early/liwei/harmonic-upper.md). |
 | 1 | [Hamming weights in arbitrary affine bases](early/bands/mixtures.md) | Gaussian mixtures, [attainable limits](early/bands/converse.md), sharp central overlap and the square-root deficit case of Green’s Hamming-ball question for all fixed numbers of bases. |
+| 1 | [Poisson zero-cell transition](early/poisson/poisson.md) | Missing variance regimes in Corollary 3.16 of Hörrmann et al., with Gaussian, lognormal and vanishing limits across a logarithmic window. |
+| 1 | [Fixed-choice supermarket queues](early/queues/PROOF.md) | Sharp expected Wasserstein error, exact condition for convergence, relative short-queue estimates and [Gaussian fluctuations](early/queues/CLT.md) throughout heavy traffic with diverging spare capacity. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 2 | [Optimal star discrepancy with Poisson correlations](dynamics26/PROOF.md) | Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. |
@@ -75,6 +77,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Random tanglegram crossing number](early/tangle/PROOF.md) | Leading fraction, correction of order $n^{3/2}\log n$ and a Brownian excursion limit in the uniform model. |
 | 2 | [Random perturbations of a planar center](early/cycles/cycles.md) | Two conjectures of Lundberg and a [two-term mean](early/cycles/beyond.md) for positive perturbations in disks of radius greater than one. |
 | 2 | [Extremal tanglegrams](early/tangle/arbitrary.md) | Linear order of the minimum crossing deficit for every size. Supersedes the power-of-two result at #15. |
+| 2 | [Typical Poisson–Voronoi cell](early/poisson/voronoi.md) | High-dimensional central limit theorem at the exponentially small fluctuation scale, including all fixed positive ratios of distance exponent to section dimension. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |
