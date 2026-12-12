@@ -90,6 +90,8 @@ The [border draft](words/PROOF.md) proposes joint algebraic independence of the 
 
 The [minimum-period theorem](fresh/stability.md) gives an exact formula at every threshold when the number of chips can be **at least** that threshold. A monotone iteration constructs schedules attaining the primitive firing-count lower bound. This distinction between an exact total and a lower bound on the total matters for the question following Conjecture 5.1.
 
+The [period spectrum](fresh/spectrum.md) gives bounded-degree strongly connected orientations with exponentially many different least periods at the same chip total, even with primitive firing counts in $\{1,2\}$. This is a separate extension using a two-layer threshold circuit.
+
 ## 13. Online carpooling
 
 The [prefix discrepancy draft](external/carpooling.md) proposes the sharp order
@@ -106,6 +108,8 @@ The [grid proof](incidence/PROOF.md) proposes at least $(2+c)n$ points in the $n
 
 The [third matching](incidence/third.md) strengthens this to $(13/6-o(1))n$. It estimates high moments of the admissible degrees conditional on old partners along lines and across perpendicular bisectors. The details of the joint matching tests are the main review priority.
 
+Two further weight choices give [more than $2.1936n$](incidence/sharper.md) and [more than $2.235n$](incidence/biased.md) points. The latter uses the positions of the old partners in the same row and column. Its four degree bounds use a finite rational certificate.
+
 ## 15. Disjoint covering systems
 
 The [quadratic bound](numbers/quadratic.md) proposes $n\le(m+1)^2/2$ for the largest modulus occurring $m$ times when all others occur once and the smallest modulus is at least three. The limiting upper envelope $\limsup n/m^2=1/2$ is sharp. A prime above three forces a strict asymptotic gap. [Hashimoto](https://arxiv.org/abs/2603.26043v2) proved finiteness. His Problem 4.1 and Conjecture 4.2 concern **each** multiplicity, which the asymptotic statement leaves open.
@@ -120,6 +124,20 @@ The [probability equivalent](permutations/PROOF.md) addresses [Burnette, Section
 
 The [ordinary Gram factorization](analytic/PROOF.md) proposes [Riener and Shapiro’s Conjectures 1.1 and 6.5](https://arxiv.org/abs/2605.25743v3) for every degree and derivative order. It writes the discriminant as a sum of squares in root differences. It also gives centered outlier formulas and propagates the obstruction to the more restrictive square-graph certificates. The [directional result](analytic/directions.md) treats all derivatives of a definite symmetric pencil in the defining direction, with the second direction anywhere in the closed hyperbolicity cone. Both arguments use [Kummer’s pencil](https://arxiv.org/abs/2008.13452v2).
 
+## 18. Intersecting families
+
+The [clique-intersection draft](horizon/PROOF.md) proposes [Fang and Huang’s Question 7.2](https://arxiv.org/abs/2611.27793v1) including uniqueness and the cross-family version. For every sufficiently large $t$ and every uniformity $2\le k<t$, the extremal density is $2^{-\binom tk}$. The case $k=2$ is the source’s result. A [linear-system lemma](horizon/linear.md) handles $k=t-1$.
+
+The [separated-block theorem](horizon/separated.md) gives a partial solution of the Chung–Frankl–Graham–Shearer translate-intersection conjecture. For sufficiently large $m$, if any two distinct translates of the $m$-point pattern differ by at least $400\log_2 m$ deletions, the conjectured sharp density follows in every finite group. In cyclic groups the one-family bound follows for almost all patterns of size $m$, uniformly over the group size. The proof tunes all overlapping block marginals simultaneously.
+
+## 19. Neighbourly codes
+
+The [code theorem](topology/PROOF.md) proposes the exact size $3\cdot 2^{k-2}$ and uniqueness up to symmetries for every weight $k\ge 2$. [Grytczuk, Kisielewicz and Przesławski](https://arxiv.org/abs/2611.35194v1) already established the size through eight and [Eriksson](https://doi.org/10.5281/zenodo.24731706) the uniqueness through seven. The critical new estimate counts only incidences outside private pairs.
+
+## 20. Irrationality exponents for first-order Mahler equations
+
+The [Mahler draft](transcendence/PROOF.md) proposes rationality and base independence of the exponent at all irrational integer specializations under its convergence assumptions, extending [Badziahin](https://arxiv.org/abs/1806.02946) and [Rajchert](https://arxiv.org/abs/2411.10733). The [algorithm](transcendence/EFFECTIVE.md) gives arbitrary precision and exact termination when the exponent exceeds two. Deciding equality with two, higher-order equations and the general automatic-number question remain open here.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The first three and last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy.
@@ -133,6 +151,7 @@ python3 research/words/check.py
 python3 research/folded-cubes/checks/replay.py
 python3 research/additive/checks/rounding.py
 python3 research/additive/quadratic/check_subquadratic.py
+python3 research/incidence/check.py
 python3 research/numbers/check.py
 python3 research/analytic/check.py
 python3 research/enumeration/checks/replay.py
@@ -144,6 +163,6 @@ python3 research/probability/checks/trinomials.py
 python3 research/probability/checks/four.py
 ```
 
-The enumeration and three-point probability drafts rely on finite calculations identified in the proofs. Other scripts test identities or small instances. None of the scripts verifies an entire mathematical argument.
+The biased grid estimate, enumeration and three-point probability drafts rely on finite calculations identified in the proofs. Other scripts test identities or small instances. None of the scripts verifies an entire mathematical argument.
 
 The comparison used [Kiwi at 6e2487a](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/6e2487a6fa9776e64747021a3c648353eadae6fa) and [solved-conjectures at 8b9b411](https://github.com/1337isnot1337/solved-conjectures/tree/8b9b4119de0c37e8c9ba796abcba3d46a1f369ea). Topic and source searches in the comparison repository, arXiv searches and a check of indexed citations found no matching claims for the proposed advances. Unindexed work and independent recent drafts remain possible.
