@@ -47,6 +47,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 3 | [Equality and stability in Edwards’ book bound](early/regular/STABILITY.md) | Exhaustive extremizers and discrete limiting edge densities, including the full half-degree family and the dense edge-regular classification. |
 | 3 | [Factorial speeds of permutation tuples](early/tuples/PROOF.md) | Proposed answer to Gunby–Pálvölgyi §10, including exponent $10/3$ for four permutations and a limiting exponential factor. |
 | 3 | [Sharp degree bounds for linear extensions](early/extensions/mpi.md) | Finite McDiarmid–Penman–Iliopoulos 12(b), 13(b), including uniqueness, and a separate treatment of the density discrepancy in 12(a). |
+| 3 | [The high-density booksize profile](early/densebooks/PROOF.md) | First correction throughout high-density Turán intervals, with [stability](early/densebooks/STABILITY.md) away from the endpoints. |
 | 4 | [First-order Mahler numbers](transcendence/PROOF.md) | Rationality and base independence in the affine inhomogeneous case. |
 | 4 | [Bipartite sandpile groups](algebranew/PROOF.md) | Remaining prime 2 case of FKSW Conjecture 1.3, joint law with degree residues and a determinacy obstruction. |
 | 4 | [Johnson metric dimension](extremal26/PROOF.md) | Leading coefficient with bounded error for every fixed subset size. Includes the explicit five-subset case. |
@@ -88,6 +89,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 12 | [Three triangle densities at the Edwards book threshold](early/books/PROOF.md) | Stability at the two smaller densities, plus exact classification in the presence of a zero-codegree edge. |
 | 12 | [Gaps for binary quadratic forms](early/forms/PROOF.md) | Uniform in fundamental discriminants up to a power of $\log X$, with a growing gap coefficient for a single genus at typical discriminants. |
 | 12 | [Random interval orders](early/extensions/interval.md) | Almost sure normalized root $1/4$ for the 2016 question on independent endpoints. |
+| 12 | [Weighted constant cross intersections](early/acz/weighted.md) | Sharp product and equality classification in terms of the minimum cardinality realizing the prescribed sum among all subsets. |
 | 14 | [Coplanarity thresholds](extremal/six.md) | Five and six points forced in ambient dimension five. |
 | 14 | [Binary extension complexity](polyhedral/PROOF.md) | Dimension 31 and complexity 52 with a square costing at most 103. Lee already reports binary non-additivity. |
 | 14 | [Metric quadratic discrepancy](early/quadratics/PROOF.md) | Simultaneous lower coefficients and shifted windows in any fixed dimension. Two-sided bounds up to logarithms for arbitrary prescribed perturbations with [one](early/quadratics/onereal.md) or [two](early/quadratics/perturbation.md) random coefficients. |

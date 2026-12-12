@@ -428,6 +428,14 @@ For [Sawhney and Stoner's Question 5.2](https://ajc.maths.uq.edu.au/pdf/77/ajc_v
 
 [Erdős (1970), p. 144](https://users.renyi.hu/~p_erdos/1970-20.pdf) asks for estimates of the smallest $r$ for which every $k$-element subset of $[n]$ has more than $r$ members supported on some $r$ primes. For $k=\pi(n)+n^{\theta+o(1)}=o(n)$ the [main proof](early/support/PROOF.md) proposes the exact polynomial exponent, including a change of formula at $\theta=7/15$. The [small-excess supplement](early/support/sharp.md) gives $f\sim2\pi(\sqrt n)$ when $k-\pi(n)=o(n^{1/3}/\log n)$, with stronger errors further inside that range. This is progress on [Erdős 983(ii)](https://www.erdosproblems.com/983). The general asymptotic equivalent remains open. See the [priority discussion](early/support/PRIORITY.md) on the previously known excess-one case.
 
+## 87. The high-density booksize profile
+
+The [complement decomposition](early/densebooks/PROOF.md) gives the correction $w(1-w)(3+w)/r^3$ to the normalized booksize lower bound $4m/n^2-1$ across a whole Turán interval, where $w=r\sqrt{2m/n^2-1+1/r}$. The error is $O(r^{-13/4})$ for $n\ge r^8$. The [stability proof](early/densebooks/STABILITY.md) describes the nearly extremal graphs away from either endpoint. The [first-edge result](early/turanjump/PROOF.md) remains sharper near the lower endpoint.
+
+## 88. Constant intersections with positive real weights
+
+The [weighted extension](early/acz/weighted.md) gives the sharp universal product bound and the equality cases when every cross intersection has weight $T$ for given positive element weights. The parameter $t$ is the minimum number of elements in any subset of weight $T$. The proof uses the earlier finite check in §71. There is also an independent [small-instance enumeration](early/acz/weighted_check.py).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
@@ -453,6 +461,7 @@ python3 research/early/booksize/check.py
 python3 research/early/star/check.py
 python3 research/early/acz/check.py
 python3 research/early/acz/equal_small.py
+python3 research/early/acz/weighted_check.py
 python3 research/early/tuples/check.py
 python3 research/early/threshold/check.py
 python3 research/early/threshold/grid.py

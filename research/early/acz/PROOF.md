@@ -8,7 +8,7 @@ $$
  \binom nt & t\le n<2t-1.
  \end{cases}
 $$
-Indeed, the two expressions agree by taking successive ratios of $2^{-j}\binom jt$ on $t\le j\le n$. For each $m$ take a fixed set of size $n-m$ against all sets selecting exactly $t$ of those coordinates, with arbitrary choices on the rest. The [equality supplement](equality.md) proposes a classification of all maximizers.
+Indeed, the two expressions agree by taking successive ratios of $2^{-j}\binom jt$ on $t\le j\le n$. For each $m$ take a fixed set of size $n-m$ against all sets selecting exactly $t$ of those coordinates, with arbitrary choices on the rest. A [positive-weight extension](weighted.md) treats constant weighted intersections. The [equality supplement](equality.md) proposes a classification of all maximizers.
 
 The [1989 source](https://noah.nrw/ubbihs/download/pdf/5110281), Section 4, p. 81, is stated for pairs of binary words with constant union size $\delta=n-t$. Complementing both families translates that condition into our constant intersection size. This is the product conjecture of Ahlswede, Cai and Zhang (1989), as stated by [Alon and Lubetzky](https://arxiv.org/abs/math/0608173). They prove it for all sufficiently large $t$ and also classify the extremizers in their range. The [earlier small-parameter draft](../../../partials/wave-36-3-uniform-cross-intersections-through-twelve/PROOF.md) proves the bound through $t=12$. We give a self-contained argument using entropy and an exact rational check for $9\le t\le255$. See the [priority notes](PRIOR.md).
 
