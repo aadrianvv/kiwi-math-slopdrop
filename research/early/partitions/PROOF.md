@@ -11,6 +11,8 @@ $$
 $$
 [Pittel (2016), p. 3](https://arxiv.org/pdf/1603.00923v1#page=3) explicitly asks for the actual convergence rates of both probabilities. The proposed formulas give the rates on the logarithmic scale and address the more precise exponent formulation of [Melczer, Michelen and Mukherjee, Problems 15 and 16](https://arxiv.org/abs/2003.12872). We use the text of Problem 16 defining $r(n)$, correcting $p(n)$ in its display. The value is characterized by Gaussian persistence, without claiming a closed form. The older vanishing conjectures of Wilf (1982) and Macdonald (1979) were proved by Pittel (1999). Melczer, Michelen and Mukherjee already compare exponential walks to a Brownian functional by KMT and prove polynomial upper bounds. Our argument uses the Durfee square to keep both ends independent over virtually the full logarithmic range, then imposes the exact sizes in a final block.
 
+A [subsequent proof](equivalent.md) strengthens both estimates to equivalents with finite positive constants.
+
 ## 1. The Gaussian exponent
 
 With standard Brownian motion $W$ on the positive half line put

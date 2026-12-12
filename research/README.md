@@ -330,7 +330,7 @@ For Question 5.2 and the related Brownian questions the [fixed-dimensional argum
 
 ## 63. Graphical partitions and dominance probabilities (2016)
 
-[Pittel, p. 3](https://arxiv.org/pdf/1603.00923v1#page=3) asks for convergence rates after the earlier vanishing conjectures of Wilf and Macdonald. The [Durfee-square argument](early/partitions/PROOF.md) proposes $p(2n)=n^{-\theta/2+o(1)}$ and $r(n)=n^{-\theta+o(1)}$ for graphicality and comparability respectively. This addresses the explicit exponent questions in [Melczer, Michelen and Mukherjee (2020), Problems 15–16](https://arxiv.org/abs/2003.12872). The constant is characterized by Gaussian persistence, with $1/(4\sqrt3)\le\theta\le1/4$. No asymptotic prefactor is obtained.
+[Pittel, p. 3](https://arxiv.org/pdf/1603.00923v1#page=3) asks for convergence rates after the earlier vanishing conjectures of Wilf and Macdonald. The [Durfee-square argument](early/partitions/PROOF.md) proposes $p(2n)=n^{-\theta/2+o(1)}$ and $r(n)=n^{-\theta+o(1)}$ for graphicality and comparability respectively. This addresses the explicit exponent questions in [Melczer, Michelen and Mukherjee (2020), Problems 15–16](https://arxiv.org/abs/2003.12872). The constant is characterized by Gaussian persistence, with $1/(4\sqrt3)\le\theta\le1/4$. The [endpoint argument](early/partitions/equivalent.md) upgrades both estimates to equivalents with finite positive leading constants. It also shows that almost every partition of even size dominated by its conjugate is graphical.
 
 ## 64. Gaps between values of binary quadratic forms (1982, 2018)
 
