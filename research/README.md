@@ -524,7 +524,7 @@ The [joint law](early/fractional/joint.md) retains the height and final position
 
 ## 110. Agreement of vectors on mixed alphabets
 
-The [weighted prefix argument](early/agreements/PROOF.md) gives [Pach and Tardos, Conjecture 3](https://arxiv.org/abs/1405.2805) for arbitrary numbers of required agreements when every alphabet has at least 512 letters. It characterizes all maximizing pairs in this range. See the [product measure extension](early/agreements/weighted.md) and [prior results](early/agreements/PRIOR.md). Smaller alphabets remain outside the proof.
+The [weighted prefix argument](early/agreements/PROOF.md) gives [Pach and Tardos, Conjecture 3](https://arxiv.org/abs/1405.2805) for arbitrary numbers of required agreements when every alphabet has at least 512 letters. It characterizes all maximizing pairs in this range. See the [product measure extension](early/agreements/weighted.md) and [prior results](early/agreements/PRIOR.md). A separate [boundary argument](early/mixed/PROOF.md) also handles sorted alphabet sizes $q_1\ge3$ with $s\le2q_{r+s}-3$ for all $1\le s\le n-r$. We obtain the maximum product for [one nonbinary coordinate](early/mixed/ONE.md) or [at least $2r$ binary coordinates](early/mixed/MANY.md). The [binary formula](early/mixed/BINARY.md) is due to Matsumoto and Tokushige (1989). See [additional sources](early/mixed/PRIOR.md). The general mixed case remains open.
 
 ## 111. Where the square-array booksize formula breaks down
 
