@@ -368,6 +368,10 @@ The [combined result](early/walks/logarithms.md) proposes $L_n=\sqrt n(\log n)^{
 
 The [product theorem](early/acz/PROOF.md) and [equality classification](early/acz/equality.md) address the full Ahlswede–Cai–Zhang problem, closing the gap between Wave 36.3 and the sufficiently large intersection regime of Alon–Lubetzky. An entropy bound controls the overlap of the two systems of unexposed coordinates. The [rational check](early/acz/check.py) is part of the proof for $9\le t\le255$. The [small search](early/acz/equal_small.py) tests the classification independently through $n=7$. See [sources](early/acz/PRIOR.md).
 
+## 72. Factorial speeds of permutation tuples (2017)
+
+The [sign-change construction](early/tuples/PROOF.md) gives infinitely many exponents outside the list in [Gunby–Pálvölgyi, p. 20](https://arxiv.org/pdf/1707.07809#page=20). Already five forbidden patterns of length two on four permutations give speed $(n!)^{10/3}(c+o(1))^n$ for some $c>0$. The exponent uses only the first two sections. Existence of the limiting factor uses replication near almost-everywhere tangent planes. See the [scope and priority checks](early/tuples/PRIORITY.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
@@ -393,6 +397,7 @@ python3 research/early/booksize/check.py
 python3 research/early/star/check.py
 python3 research/early/acz/check.py
 python3 research/early/acz/equal_small.py
+python3 research/early/tuples/check.py
 python3 research/early/partitions/check.py
 python3 research/early/periods/hierarchy.py
 python3 research/early/squares/check.py
