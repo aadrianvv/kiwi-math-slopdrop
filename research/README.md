@@ -650,11 +650,15 @@ The [uniform threshold](early/cutsets/PROOF.md) addresses Bajnok–Shahriari Con
 
 ## 139. A parity obstruction for triangle-free multiple covers
 
-For [Stein’s 2018 question](https://web.math.princeton.edu/~pds/barbados18/openproblems2018.html), [counting triples](early/multicover/PROOF.md) and [comparing with cuts](early/multicover/stability.md) give the bound $(270/113)s+O(1)$ on the odd subsequence. It rules out the all-integer reading of a statement following Theorem 1.4 in [Conlon et al., version 2](https://arxiv.org/abs/2305.14132v2). The theorem itself stands.
+For [Stein’s 2018 question](https://web.math.princeton.edu/~pds/barbados18/openproblems2018.html), [counting triples](early/multicover/PROOF.md) and [comparing with cuts](early/multicover/stability.md) give the bound $(270/113)s+O(1)$ on the odd subsequence. It rules out the all-integer reading of a statement following Theorem 1.4 in [Conlon et al., version 2](https://arxiv.org/abs/2305.14132v2). The theorem itself stands. The [five-cycle construction](early/multicover/SEPARATION.md) separates the maximum from the binary code bound by a fixed factor for infinitely many $r=2s-1$.
 
 ## 140. Extra cube vertices in random spans
 
 The [random span argument](early/cubespan/PROOF.md) gives the first two exponential terms for the probability of an extra sign vector up to $n-2$ samples in dimension $n$. It also gives an expectation expansion and four terms for rectangular rank deficiency. The hyperplane case and square matrix expansion remain open here. The [literature notes](early/cubespan/PRIOR.md) discuss the earlier leading-term claim.
+
+## 141. Nearest critical points of Weyl polynomials
+
+The [local limit calculation](early/weyl/PROOF.md) proves the Weyl case of [Kabluchko and Seidel (2018), Conjecture 4.1](https://arxiv.org/abs/1807.02140v1) and identifies the heavy tail they observed numerically. See [scope and sources](early/weyl/PRIOR.md).
 
 ## Reproduction and overlap checks
 

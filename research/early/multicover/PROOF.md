@@ -32,6 +32,8 @@ In an exact cover of $K_n$ with $2s$ graphs, some vertex in some graph has degre
 
 For completeness, when $2s=2^k$ the $2^k$ truth-table coordinates of the affine functions on $\mathbb F_2^k$ give $2s$ cuts of a complete graph on the $2^{k+1}=4s$ functions. Distinct functions differ in at least $2^{k-1}=s$ coordinates. This is the standard Hadamard construction giving the matching subsequence for the limsup. Together with the cited upper bound this proves the ratio claims.
 
+For a lower bound above the binary code maximum when $r=2s-1$, see the [five-cycle construction](SEPARATION.md).
+
 ## Scope and prior checks
 
 This addresses a subfamily of Stein's question. It does not determine the sharp constant for odd $s$ or resolve the full parameter problem. The [2023 preprint, version 2](https://arxiv.org/abs/2305.14132v2) is the source for the sentence about the asymptotic, and we have not checked whether the [journal version](https://doi.org/10.1109/TIT.2023.3327846) repeats it. The restriction to an independent color class is also used in their proof. The parity count concerns arbitrary triangle-free covers, which need not arise from binary codes.
