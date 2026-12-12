@@ -35,6 +35,12 @@ toolchain and mathlib revision. Entry: `KiwiLean.P1aPrimePartitions`.
   for a convex partition. With representatives strictly inside the cells,
   the same labeling is strictly regular on arbitrarily close point lists.
 
+- For the convex-hull conclusion, a continuous equivariant discrete
+  optimizer replaces measure smoothing. A bounded two-cycle exchange
+  and normalized site gaps give limiting separation. The resulting
+  theorem takes only the capped-point topological property as an input;
+  no existence or continuity of balanced power weights is assumed there.
+
 ## Not checked
 
 - Constructing the smoothed site-indexed power diagram, proving its
