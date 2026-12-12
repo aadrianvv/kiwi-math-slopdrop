@@ -116,6 +116,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 30 | [Groups of close translates](horizon/close.md) | One-family bound under a local code condition, allowing deletion distance one. |
 | 31 | [Irreducible coverings](numbers/triples.md) | Classification at length $pqr$ and support classification at arbitrary exponents. |
 | 32 | [Equilateral sets near two and four](newgeo/PROOF.md) | Matching dimension orders for every fixed excess. Leading constants remain open. |
+| 32 | [Two-direction rook covers](early/rooks/flags.md) | [Upper construction](early/rooks/covering.md) and six-vertex lower certificate give $0.66885591165\le a_{3,2}<0.706262468$. The exact value is open. |
 | 33 | [Growing moduli](algebra/sparse.md) | Powers of fixed primes and uniform estimates over arbitrary finite fields. |
 | 34 | [Computing Mahler exponents](transcendence/EFFECTIVE.md) | Arbitrary precision and exact termination above two. |
 | 35 | [Weighted Ehrhart series](polyhedral/fibers.md) | Tests for positivity and compatible triangulations in corank one. |
