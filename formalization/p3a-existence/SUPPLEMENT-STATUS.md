@@ -1,6 +1,6 @@
 # P3a supplement: finite digit states and radial recurrences
 
-This checkpoint proves the prescribed-constant criterion in both directions. The general least-onset procedure is verified. The three numerical optima and their equality cases are not finished, so the ranked P3a badge is unchanged.
+This checkpoint proves the prescribed-constant criterion in both directions. The prescribed-constant criterion, the general least-onset procedure and enumeration of minimizers, and the three exact onset examples are all verified in Lean.
 
 For actual normalized positive-weight representations with a positive eventually constant count, Lean checks:
 
@@ -31,3 +31,6 @@ These results use only the ordinary Lean axioms. To also replay the supplement c
 
 - [Exact numerator decision](proof/P3aOnsetDecision.lean): run a joint search for a non-Boolean reconstructed coefficient or an exact weighted Mahler certificate with a closed Boolean state set. The former rules out a representing set, the latter constructs one, and Lean proves that one of these searches succeeds.
 - [Least normalized onset](proof/P3aLeastOnsetDecision.lean) and [least positive onset](proof/P3aLeastPositiveOnset.lean): an exhaustive finite prefix search at each bound decides whether the count can be constant from that index, and the search for the smallest bound terminates for each attainable positive constant. Translating a normalized minimizer by one gives the smallest possible onset on positive integers. Lean also characterizes normalized minimizers by their accepted numerators. This is a decision procedure, not a practical way to evaluate the three worked examples.
+
+- [List every positive minimizer](proof/P3aPositiveOnsetList.lean): filter the finite candidate list at the least normalized bound, reconstruct each accepted set, and translate by one. Lean proves every positive minimizing set has minimum one and appears in the list. Each code has a [computable membership test](proof/P3aOnsetList.lean).
+- [The three exact examples](proof/P3aDyadicOptima.lean) prove onsets 101, 331 and 201 for counts 4, 8 and 16 of the weights (1, 2, 32), each with a unique minimizing set. The lower bound applies to all representing sets by the [radial-to-cover reduction](proof/P3aDyadicActualCover.lean). The finite check reduces the forced Boolean recurrence in the Lean kernel, without a Python certificate or native-computation axiom.

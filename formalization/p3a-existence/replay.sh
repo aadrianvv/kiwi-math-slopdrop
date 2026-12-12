@@ -45,11 +45,12 @@ bash replay_upstream.sh SingleMassDirection.lean
 bash replay_upstream.sh P3aSingleWeight.lean
 
 if [ "${3:-}" = --supplement ]; then
-  for module in P3aConstantConstruction P3aConstants P3aMixedAssembly P3aMixedCount P3aMixedNumerals P3aMixedPacking P3aMultipliers P3aPacking P3aRadix; do
+  for module in P3aConstantConstruction P3aConstants P3aMixedAssembly P3aMixedCount P3aMixedNumerals P3aMixedPacking P3aMultipliers P3aOnsetFinite P3aPacking P3aRadix; do
     cp "../../KiwiLean/$module.lean" "KiwiLean/$module.lean"
   done
   python3 replay_public_p3a.py KiwiLean.P3aConstants
-  python3 replay_closure.py ExactP3aMahlerRatio ExactP3aFiniteKernel MahlerFiniteBooleanTest P3aRadialTorsionJoint WeightedCoverSupport CoverExcessAccounting BasePrimeExcess P3aActualBasePrimes MahlerStateRootOrders P3aActualIntegralMultipliers MahlerIteratedRootFixing MahlerIntegralProduct P3aMahlerWeightedPolynomial P3aFullConstants CoverExcessFoldDecision P3aOnsetCandidateNumerators P3aOnsetShift P3aMahlerEffectivePrefix P3aOnsetUniqueness P3aOnsetCertificateSufficiency P3aOnsetReconstruct P3aLeastPositiveOnset P3aOnsetCandidateValidity
+  python3 replay_public_p3a.py KiwiLean.P3aOnsetFinite
+  python3 replay_closure.py ExactP3aMahlerRatio ExactP3aFiniteKernel MahlerFiniteBooleanTest P3aRadialTorsionJoint WeightedCoverSupport CoverExcessAccounting BasePrimeExcess P3aActualBasePrimes MahlerStateRootOrders P3aActualIntegralMultipliers MahlerIteratedRootFixing MahlerIntegralProduct P3aMahlerWeightedPolynomial P3aFullConstants CoverExcessFoldDecision P3aOnsetCandidateNumerators P3aOnsetShift P3aMahlerEffectivePrefix P3aOnsetUniqueness P3aOnsetCertificateSufficiency P3aOnsetReconstruct P3aLeastPositiveOnset P3aOnsetCandidateValidity P3aPositiveOnsetList P3aDyadicOptima
   bash replay_upstream.sh ExactP3aMahlerRatio.lean
   bash replay_upstream.sh ExactP3aFiniteKernel.lean
   bash replay_upstream.sh MahlerFiniteBooleanTest.lean
@@ -76,4 +77,6 @@ if [ "${3:-}" = --supplement ]; then
   bash replay_upstream.sh P3aOnsetDecision.lean
   bash replay_upstream.sh P3aLeastOnsetDecision.lean
   bash replay_upstream.sh P3aLeastPositiveOnset.lean
+  bash replay_upstream.sh P3aPositiveOnsetList.lean
+  bash replay_upstream.sh P3aDyadicOptima.lean
 fi
