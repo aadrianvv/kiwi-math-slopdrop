@@ -2,7 +2,7 @@
 
 AI-assisted proofs, counterexamples and partial results in discrete mathematics, probability, number theory and geometry. Maintained by **Adrián Vázquez** ([`@aadrianvv`](https://github.com/aadrianvv)).
 
-**[All results by rank](#all-results-by-rank) | [Results by field](#results-by-field) | [Projects](#project-ranking) | [Review status](#review-status) | [Detailed ranking](RANKING.md)**
+**[All results by rank](#all-results-by-rank) | [Results by field](#results-by-field) | [Projects](#project-ranking) | [Review status](#review-status) | [Detailed ranking](RANKING.md) | [Cite](#citation)**
 
 <!-- generated:notice:begin -->
 > [!IMPORTANT]
@@ -634,6 +634,12 @@ Rigorous pruning, prior-art/scope triage, and repository organization and docume
 The December research campaign is labelled **Astra 6.3**. Campaign names describe the collections. The [catalog](catalog.tsv) groups related chapters into projects. The [source map](integration/README.md) records the release history and [prior-work notes](review/PRIOR-WORK.md) explain changes in scope.
 
 ---
+
+## Citation
+
+Adrián Vázquez (2026). *[kiwi-math-slopdrop](https://github.com/aadrianvv/kiwi-math-slopdrop)*. GitHub. [Citation metadata](CITATION.cff)
+
+For an individual result, include its title, stable ID and a permalink to the version you used. Open the manuscript on GitHub and press **Y** to pin the URL to that commit. Ranks can change.
 
 ## License
 
