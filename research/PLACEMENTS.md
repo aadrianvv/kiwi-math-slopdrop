@@ -88,6 +88,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 3 | [Positive Kostka numbers](early/partitions/kostka.md) | Conditional logarithm of order $n^{7/8}$ in probability, with bounds on all fixed positive moments after normalization. |
 | 3 | [Affine expansion on a prime field](early/affine/PROOF.md) | Sharp spectral and set expansion estimates for short maps, including the distinction between mean and maximum. |
 | 3 | [Minimal strong digraphs](early/digraph/digraph.md) | Linear correction in the log count, a [relative estimate and transition](early/digraph/triangle-fans.md) near the maximum arc count, and an [ordered degree profile](early/digraph/typical.md) for a typical graph. |
+| 3 | [Recovering full information from walk ranks](early/rankwalk/PROOF.md) | The relative-rank and full-information Robbins values have a common Brownian limit. A finite rule approximates it across increment laws. |
 | 4 | [First-order Mahler numbers](transcendence/PROOF.md) | Rationality and base independence in the affine inhomogeneous case. |
 | 4 | [Bipartite sandpile groups](algebranew/PROOF.md) | Remaining prime 2 case of FKSW Conjecture 1.3, joint law with degree residues and a determinacy obstruction. |
 | 4 | [Johnson metric dimension](extremal26/PROOF.md) | Leading coefficient with bounded error for every fixed subset size. Includes the explicit five-subset case. |
