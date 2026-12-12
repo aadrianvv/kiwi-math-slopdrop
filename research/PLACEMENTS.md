@@ -33,6 +33,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Large holes in even dimensions](early/holes/valtr.md) | Proposed completion of Valtr’s 2002 conjecture, with a closed-hull extension to bounded unions without general position. |
 | 2 | [Typical discrepancy of random digital nets](early/larcher/uniform.md) | Larcher’s Problem 2 in the finite interpretation, including all confidence levels, prime bases and fixed dimensions at least two. |
 | 2 | [Erdős booksize just above the threshold](early/threshold/PROOF.md) | Leading increment $\sqrt u/3$ for $1\ll u=m-n^2/4\ll n^2$ and an exact template test for $0<u=o(n^{4/3})$. |
+| 2 | [Halton–Kronecker discrepancy](early/hybrid/PROOF.md) | Beck-type almost-sure integral test in all dimensions. The special lower bound of Larcher 11 uses a known approximation result. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |
@@ -80,6 +81,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 15 | [Multipartite sandpiles](algebranew/multipartite.md) | Singhal’s conjecture for at least three equal parts, also unequal sizes bounded away from half with uniformly balanced weights. |
 | 15 | [Inhomogeneous Poisson correlations](dynamics26/INHOMOGENEOUS.md) | Simultaneous microscopic limits at every nonzero shift with divergence along subsequences at every weaker power scale for a chosen shift. |
 | 15 | [Divergence rates for secretary losses](early/secretary/growth.md) | A common integral asymptotic for the three information classes whenever the logarithmic loss is sublinear and the finiteness test fails. |
+| 15 | [Hammersley–lattice discrepancy](early/hybrid/PROOF.md#5-a-finite-corollary) | Larcher 9, saving a factor of $\log p/\log\log p$ for positive proportions of ordinary and Korobov generators. |
 | 16 | [Seaweed log-concavity](enumeration/MIDDLE.md) | All interior indices at once for sufficiently large sizes. |
 | 17 | [Border probabilities](words/PROOF.md) | Joint algebraic independence across border sets and alphabets. |
 | 17 | [Many periods on one graph](fresh/timer.md) | Every even period through an exponential bound at one chip total and bounded bandwidth. |

@@ -8,7 +8,7 @@ $$
 $$
 In particular for $1\ll u\ll n^2$ the increment over $n/6$ is asymptotic to $\sqrt u/3$. For $0<u=o(n^{4/3})$ we also give an **exact integer test** in a bounded number of variables, valid for sufficiently large orders along every such sequence. The proof uses the [finite quadratic identities](grid.json) verified in §6.
 
-The proof uses our [Edwards stability draft](../regular/STABILITY.md). The [interior grid argument](../booksize/PROOF.md) concerns denser points. At this endpoint the extra possible neighborhoods of high-degree vertices matter. A grid alone permits at most $9h^2/2$ extra edges at cap $n/6+h$, by the same calculation as §1 of the interior argument, valid also for $s=4$. A single additional vertex class can double that gain.
+The proof uses our [Edwards stability draft](../regular/STABILITY.md). The [interior grid argument](../booksize/PROOF.md) concerns denser points. At this endpoint the extra possible neighborhoods of high-degree vertices matter. A grid alone with all twelve cells nonempty permits at most $9h^2/2$ extra edges at cap $n/6+h$, by the same calculation as §1 of the interior argument, valid also for $s=4$. A single additional vertex class can double that gain.
 
 ## 1. Two programs for the excess at a given cap
 

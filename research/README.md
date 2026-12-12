@@ -376,6 +376,10 @@ The [sign-change construction](early/tuples/PROOF.md) gives infinitely many expo
 
 For the Erdős–Faudree–Rousseau function the [threshold argument](early/threshold/PROOF.md) gives $\beta(n,m)=n/6+\sqrt u/3+O(1+u^{3/2}/n^2)$ for $0<u=m-n^2/4=o(n^2)$. The proof uses the [earlier stability theorem](early/regular/STABILITY.md) and [43 integer identities](early/threshold/grid.py). For $u=o(n^{4/3})$ a bounded number of integer variables suffices to find the exact minimum for sufficiently large orders. There is also a closed formula for the maximum edge count at even order and even cap in that range.
 
+## 74. Hybrid discrepancy (2012–2014)
+
+The [metric argument](early/hybrid/PROOF.md) gives a proposed exact convergence and divergence test for Halton–Kronecker sequences. The [finite argument](early/hybrid/PROOF.md#5-a-finite-corollary) improves Kritzer’s bound for Hammersley–lattice point sets to $pD_p^*\ll(\log p)^{s+t}\log\log p$. These address [Larcher’s questions 11 and 9](https://arxiv.org/abs/1407.2380), respectively. The special resonance for 11 is already implicit in Bugeaud–Haynes–Velani, as described in the [historical notes](early/hybrid/sources.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
