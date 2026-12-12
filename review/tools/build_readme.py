@@ -84,13 +84,13 @@ def table_row(row, prefix="", detail=""):
     title = re.sub(r"([\[\]|])", r"\\\1", row["contribution"])
     if detail:
         title = f"**{title}**"
-    result = f"**{row['rank']}.** [{title}]({row_link(row, prefix)})"
+    result = f"[{title}]({row_link(row, prefix)})"
     if detail:
         result += " — " + detail.replace("|", r"\|")
-    return f"| {result} | {public_id(row)} | {row['status']} | {report_mark(row, prefix)} |"
+    return f"| **{row['rank']}.** | {result} | {public_id(row)} | {row['status']} | {report_mark(row, prefix)} |"
 
 
-HEAD = ["| Result | ID | St. | ✓ |", "|---|---|:---:|:---:|"]
+HEAD = ["| # | Result | ID | Status | ✓ |", "|---:|:---|:---:|:---:|:---:|"]
 STATUS = {"⬜", "⚙️", "🖥️", *LEAN}
 
 
@@ -105,7 +105,7 @@ def ranking_table(rows, prefix="", anchors=False):
         heading = f"T{tier}. {entries[0]['tier_name']}"
         anchor = heading.lower().replace(".", "").replace(" ", "-")
         tag = f'<a name="{anchor}"></a>' if anchors else ""
-        lines.append(f"| {tag}**Tier {tier}. {entries[0]['tier_name']}** ({len(entries)}) | | | |")
+        lines.append(f"| | {tag}**Tier {tier}. {entries[0]['tier_name']}** ({len(entries)}) | | | |")
         for r in entries:
             lines.append(table_row(r, prefix))
     return lines
@@ -142,7 +142,7 @@ def write_index(folder, slug, heading, introduction, entries):
     lines = [f"# {heading}", "",
              "[Overview](../../README.md) | [Ranking](../RANKING.md) | [Projects](../PROJECTS.md) | "
              "[Fields](../../README.md#results-by-field)", "", introduction, "",
-             "**St.** shows proof status. **✓** links to an AI review where available. "
+             "**Status** shows proof status. **✓** links to an AI review where available. "
              "A dash means pending. [Key](../../README.md#reading-the-tables)", ""]
     lines += ranking_table(entries, "../../")
     (dest / f"{slug}.md").write_text("\n".join(lines) + "\n", encoding="utf8")
