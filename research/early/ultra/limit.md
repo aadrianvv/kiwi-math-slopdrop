@@ -6,7 +6,7 @@ Fix $0<p<1$. Use the [recursive separable model](ultra.md) with positive sign pr
 $$
  n^{-\beta} L_n\ \longrightarrow\ D_p
 $$
-in distribution and in all positive moments. In particular $\mathbf E L_n\sim (\mathbf E D_p)n^\beta$. The convergence here only involves the law at each size. The proof does not identify a closed form for the leading constant.
+in distribution and in all positive moments. In particular $\mathbf E L_n\sim (\mathbf E D_p)n^\beta$. For a [shared almost sure limit](coupling.md) at every bias in the growing tree and its sampled limiting permuton, see the supplement. The proof does not identify a closed form for the leading constant.
 
 The idea is to compare possible limiting laws via increasing convex order. Strict improvement at fixed thresholds comes from the sum and maximum operations. Uniform improvement at large thresholds comes from comparing the times at which exponential moments diverge.
 

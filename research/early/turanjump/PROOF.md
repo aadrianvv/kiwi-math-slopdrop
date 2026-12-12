@@ -156,7 +156,7 @@ $$
 For $\tau\ge t$ formula (2) gives
 $$
  f(\tau)-f(t)\ge
- \left[d^2+D^2(\tau+t)-O(d^4)\right](\tau-t).
+ \left[d^2+D^2(\tau+t)-O(d^4)\right] (\tau-t).
 $$
 Indeed the term in $x^2/(1-x)$ increases by at least the change in $x^2$, the other positive terms are increasing except the final one, and its derivative is bounded below by $-O(d^4)$ throughout the relevant interval. Subtracting $(1+o(1))(\tau+\delta/t)$ from the bracket leaves at least $d^2/2$ for all sufficiently small $d$, since $\tau=O(d^2)$ and $\delta/t\le d^2\le t$. Therefore (9)–(10) give $b\ge f(t)-O(\rho)$. For $\tau<t$, (9) and the upper derivative bound $f'=O(d^2)$ on $[d^2,3d^2]$ give the same conclusion. The artificial lower cutoff $b\ge A$ is immaterial as $f(t)-A\ge d^4\gg\rho$. This proves (1).
 

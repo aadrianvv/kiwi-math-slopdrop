@@ -402,7 +402,7 @@ The [random face marking](early/rooks/PROOF.md) addresses [Sawhney and Stoner, C
 
 ## 80. A scaling limit for the ultra-fat-tailed walk
 
-Beyond the exponent in §76, [comparison of divergence times](early/ultra/limit.md) gives a proposed distributional limit of $L_n/n^\beta$ and convergence of all positive moments for recursive separable permutations at every fixed sign bias $0<p<1$. For fair signs the [second proof](early/ultra/fair.md) gives almost sure convergence in the growing tree and nested permuton couplings. Almost sure convergence of this normalization fails in the original infinite walk. See the [earlier sources](early/ultra/ultra-prior.md).
+Beyond the exponent in §76, [comparison of divergence times](early/ultra/limit.md) gives a proposed distributional limit of $L_n/n^\beta$ and convergence of all positive moments for recursive separable permutations at every fixed sign bias $0<p<1$. A [martingale argument](early/ultra/coupling.md) gives the same almost sure limit for the growing tree and for nested samples from its limiting permuton at every bias. There is also a [second proof for fair signs](early/ultra/fair.md). Almost sure convergence of this normalization fails in the original infinite walk. See the [earlier sources](early/ultra/ultra-prior.md).
 
 ## 81. First edges above higher Turán thresholds
 
