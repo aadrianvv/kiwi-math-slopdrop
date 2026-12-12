@@ -17,7 +17,7 @@ Uniformly through the endpoint,
 $$
 nF(p)-o(n)\le\log(P_k/B_k)\le O(n).
 $$
-In particular at maximum packing the logarithmic gain over $B_k$ has order $n$, with liminf after division by $n$ at least $1/4+(\log 2)/2$. The exact linear coefficient for bounded $h$ remains open here.
+In particular at maximum packing the logarithmic gain over $B_k$ has order $n$, with liminf after division by $n$ at least $1/4+(\log 2)/2$. The companion [saturation argument](saturation.md) determines the same linear coefficient for bounded $h$.
 
 For fixed $0<\delta<1$, the first formula with $O_\delta(1)$ error holds for $p\le1-\delta$ by the earlier estimate. Indeed the left Riemann sum for $(n-1)\log(1-2i/n)$ differs from $\log B_k$ by $-(n/2)\log(1-p)+O_\delta(1)$ by the trapezoid rule and Stirling. The remaining summand is
 $$

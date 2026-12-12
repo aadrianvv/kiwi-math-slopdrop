@@ -186,3 +186,5 @@ $$
 Simplifying gives the formula at the start. Summing the log ratios proves the theorem.
 
 See the [source notes and replay instructions](SOURCES.md) and [joint degree limit](DEGREES.md).
+
+The [endpoint proof](endpoint.md) and [orientation argument](saturation.md) obtain the order-$n$ correction to the logarithm relative to the factorial ratio uniformly through maximum packing, with error $o(n)$. The all-orders expansion above still requires a fixed gap from saturation.
