@@ -1,6 +1,6 @@
 # The exact cross-intersection product bound for every intersection size
 
-> ✅ **Lean verification.** The [alternative proof](lean-proof.md) gives the [sharp constant-union and intersection products](../../../formalization/KiwiLean/R011Union.lean) and [all equality cases](../../../formalization/KiwiLean/R011Equality.lean) using only the standard axioms. The [Lean replay](../../../formalization/replays/check-r011.sh) is independent of the finite computation in the original proof below.
+> ✅ **Lean verification.** The [alternative proof](lean-proof.md) gives the [sharp constant-union and intersection products](../../../formalization/KiwiLean/R011Union.lean) and [all equality cases](../../../formalization/KiwiLean/R011.lean) using only the standard axioms. The [Lean replay](../../../formalization/replays/check-r011.sh) is independent of the finite computation in the original proof below.
 
 **Proposed theorem.** Let $0\le t\le n$ and let $\mathcal A,\mathcal B$ be two families of subsets of $[n]$ such that $|A\cap B|=t$ for every cross pair. Put $c_j=\binom{2j}{j}/4^j$ for $j\ge0$. The maximum product $|\mathcal A||\mathcal B|$ is
 $$

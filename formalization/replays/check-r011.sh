@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
-lake build KiwiLean.R011Equality KiwiLean.R011Union
+lake build KiwiLean.R011
 for file in KiwiLean/R011*.lean; do
     lake env lean -j1 -DwarningAsError=true "$file" | tee -a "$log"
 done
@@ -15,6 +15,9 @@ from pathlib import Path
 
 reports = re.findall(r"'([^']+)' depends on axioms:\s*\[([^]]*)\]", Path(sys.argv[1]).read_text())
 required = {
+    "KiwiLean.R011.acz_formula",
+    "KiwiLean.R011.acz_intersection_equality",
+    "KiwiLean.R011.acz_union_equality",
     "KiwiLean.R011.acz_union",
     "KiwiLean.R011.acz_intersection",
     "KiwiLean.R011.acz_bound",

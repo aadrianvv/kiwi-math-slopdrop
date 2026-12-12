@@ -75,7 +75,7 @@ results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PR
 results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PRIOR.md	7	../../../review/reports/wave-36-3.md	review/reports/wave-36-3.md
 results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md	3	lean-proof.md	results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/lean-proof.md
 results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md	3	../../../formalization/KiwiLean/R011Union.lean	formalization/KiwiLean/R011Union.lean
-results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md	3	../../../formalization/KiwiLean/R011Equality.lean	formalization/KiwiLean/R011Equality.lean
+results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md	3	../../../formalization/KiwiLean/R011.lean	formalization/KiwiLean/R011.lean
 results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md	3	../../../formalization/replays/check-r011.sh	formalization/replays/check-r011.sh
 results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md	13	../../../self-posed/r136-weighted-constant-cross-intersections/PROOF.md	self-posed/r136-weighted-constant-cross-intersections/PROOF.md
 results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md	13	equality.md	results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/equality.md

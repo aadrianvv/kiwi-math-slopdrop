@@ -2,7 +2,7 @@
 
 The [original product proof](PROOF.md) and [equality supplement](equality.md) give the statements and earlier arguments. The [Lean proof](../../../formalization/KiwiLean/R011Induction.lean) counts a largest fiber of each family. Its two key estimates come from charging coordinates and comparing successive binomial ratios. They dispense with entropy and external numerical certificates.
 
-Write $c_j=4^{-j}\binom{2j}{j}$ and let $M(n,t)$ denote the claimed optimum, $\binom nt$ for $n\le 2t-1$ and $2^n c_t$ for $n\ge 2t-1$. The formulas agree at the boundary. We work with $|A\cap B|=t$ throughout. Complementing both families gives the constant-union formulation.
+Write $c_j=4^{-j}\binom{2j}{j}$ and let $M(n,t)$ denote the claimed optimum, $\binom nt$ for $n\le 2t-1$ and $2^n c_t$ for $n\ge 2t-1$. The formulas agree at the boundary. We work with $|A\cap B|=t$ throughout. Complementing both families gives the [constant-union equality criterion](../../../formalization/KiwiLean/R011.lean).
 
 ## Reduction and affine coordinates
 
@@ -37,6 +37,8 @@ Each signed direction sums to zero on every opposite member. Any two coordinates
 $$
  t\le k+r+s,\qquad 2(a-r)\le n,\qquad 2(b-s)\le n.
 $$
+
+We also need the stronger bounds $a-r\le n-a$ and $b-s\le n-b$. Each varying pivot has a negative row outside its own pivot set. No two varying pivots share such a row, by the stopping rule. Thus the $a-r$ varying pivots on the first side use distinct rows among its $n-a$ nonpivots. The second side gives the other bound.
 
 ## The strict numerical comparison
 

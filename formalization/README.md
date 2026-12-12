@@ -33,7 +33,9 @@ computation explicitly. Run `lake build` and inspect the theorem's
 [`acz_union` and `acz_intersection`](KiwiLean/R011Union.lean) give the sharp
 maximum for every admissible size. [`acz_equality`, `acz_small_equality` and
 `zero_equality`](KiwiLean/R011Equality.lean) classify the extremizers in the
-intersection formulation. [The proof](../results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/lean-proof.md) replaces the
+intersection formulation. [`R011.lean`](KiwiLean/R011.lean) gives the equivalent
+maximum over the free-coordinate count and the equality criterion in both
+formulations. [The proof](../results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/lean-proof.md) replaces the
 original entropy argument and numerical search with counting and exact
 binomial comparisons.
 
