@@ -36,6 +36,12 @@ for [Fox, Kravitz and Zhang's diameter problem](https://arxiv.org/abs/2506.05691
 
 The [earlier draft](additive/race-diameter.md) gives the weaker lower bound $H^{9/5}$ by a planar lattice argument. The [previous Kiwi bounds](../partials/audit-b8-sumset-race-diameter-bounds/PROOF.md) were $H^{3/2}\ll\nu(H)\ll H^2$. The new proof uses the earlier central interval and short-word rounding ideas and is independent of the planar lattice model.
 
+## 4. Cyclic pattern avoidance and seaweed meanders
+
+The [enumeration draft](enumeration/PROOF.md) proposes pure exponential asymptotics by parity for cyclic permutations avoiding 132 and 213. The computable growth constant lies strictly between 1.322 and 1.34. The limiting proportion of balanced permutations at even sizes and the limiting proportion ending in a singleton are positive. This would answer [Huang's Problem and Conjecture 5.1](https://arxiv.org/abs/1808.08462v2) and [Laudone's Question 4.13](https://arxiv.org/abs/2607.21466v1). A finite rational computation is part of the proof.
+
+The [seaweed companion](enumeration/SEAWEEDS.md) gives asymptotics at every fixed index and eventual strict log-concavity for indices up to a small positive fraction of the size. It uses the same decomposition at neighboring cuts.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The first script also needs SymPy (tested with 1.14.0).
@@ -44,6 +50,7 @@ From the repository root, run the following with Python 3.10 or later. The first
 python3 research/extremal/checks/identities.py
 python3 research/folded-cubes/checks/replay.py
 python3 research/additive/checks/rounding.py
+python3 research/enumeration/checks/replay.py
 ```
 
 These check algebraic identities and finite instances of the recovery procedures. Each proof stands on its written arguments, including the asymptotic and continuity steps.
