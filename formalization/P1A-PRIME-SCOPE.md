@@ -27,11 +27,19 @@ toolchain and mathlib revision. Entry: `KiwiLean.P1aPrimePartitions`.
   independence and convex hulls in a finite-dimensional real vector space.
   Strict power-diagram scores also imply disjoint hulls without genericity.
 
+- Point-wise masses have a common convergent subsequence. Exact point totals,
+  limiting cell totals and the capped color lower bound survive the limit.
+  Supported representatives in affine cells give approximate separators; a
+  subsequence of unit normals and bounded offsets gives the needed weak
+  hyperplanes. Thus sequences of the stated smoothed allocations suffice
+  for a convex partition. With representatives strictly inside the cells,
+  the same labeling is strictly regular on arbitrarily close point lists.
+
 ## Not checked
 
 - Constructing the smoothed site-indexed power diagram, proving its
-  continuity, and extracting the appropriate limiting positive-support
-  allocation and separating hyperplanes.
+  continuity, and producing the smoothed allocations and supported
+  representatives used as inputs to the checked endpoint.
 - Equivariant homology, Euler classes, the configuration-space index,
   and the passage from the normalized clone lift to vanishing via the
   join. The scalar and finite combinatorial parts of that lift are
