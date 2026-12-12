@@ -486,6 +486,10 @@ The [proof](early/deficit/PROOF.md) addresses [Erdős (1988), §10](https://user
 
 The [strict comparison](early/fractional/IFBM.md) addresses [Molchan and Khokhlov (2002)](https://arxiv.org/abs/math/0212281). The persistence exponent satisfies $\theta(H)>\theta(1-H)$ for $0<H<1/2$. This contradicts the formula $H(1-H)$ and leaves the exact exponent open. The [historical notes](early/fractional/integral-prior.md) distinguish the conclusion from an earlier objection conditional on strict monotonicity in a different parameter.
 
+## 101. Exactly eleven divisors in a long interval
+
+The [counterexample](early/ford/PROOF.md) addresses [Ford (2008), final remarks of §5, p. 399](https://arxiv.org/pdf/math/0401223#page=33). For $y=(\log\log z)^{100}$ the normalized count $H_{11}(x,y,z)/x$ at $x=z^4$ exceeds that at $x=z^2$ by a factor asymptotic to a positive constant times $\log\log z$. The [extension](early/ford/family.md) covers every multiplicity $3\cdot2^k-1$ with $k\ge2$. See the [constants](early/ford/precise.md) and the [comparison with prior work](early/ford/PRIORITY.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
