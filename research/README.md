@@ -464,6 +464,10 @@ The [bottom-rank proof](early/laggard/bottom.md) extends §84 from a single rank
 
 The [occupation argument](early/ranks/occupation.md) and [first correction](early/ranks/occupation-sharp.md) give the lower tail at every threshold as dimension grows. The [uniform profile](early/ranks/occupation-profile.md) gives the next term via a two-sided Poisson cloud and identifies the inverse-moment formula for $K(1)$ in §90. The [comparison notes](early/ranks/PRIOR.md) explain the fixed-dimensional priority issue. For the separate first-hitting problem a [direction-dependent estimate](early/ranks/direction.md) sharpens the relative error in §90 to $o(\beta_1(N))$.
 
+## 96. The one-sided fractional Brownian survival probability
+
+The [compact transition proof](early/fractional/FBM.md) addresses [Aurzada and Baumgarten (2013), p. 2](https://arxiv.org/pdf/1301.0424#page=2). It proposes $C_HT^{-(1-H)}(1+O_H(T^{-\delta_H}))$ with $C_H,\delta_H>0$ for every fixed $0<H<1$. Molchan proved the exponent and Mönch already gives the equivalent for $H<1/2$. The [barrier argument](early/fractional/moving.md) includes integer monitoring and subcritical moving boundaries. See [the historical comparison](early/fractional/PRIOR.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
