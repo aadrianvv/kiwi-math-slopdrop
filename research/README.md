@@ -526,6 +526,14 @@ The [joint law](early/fractional/joint.md) retains the height and final position
 
 The [weighted prefix argument](early/agreements/PROOF.md) gives [Pach and Tardos, Conjecture 3](https://arxiv.org/abs/1405.2805) for arbitrary numbers of required agreements when every alphabet has at least 512 letters. It characterizes all maximizing pairs in this range. See the [product measure extension](early/agreements/weighted.md) and [prior results](early/agreements/PRIOR.md). Smaller alphabets remain outside the proof.
 
+## 111. Where the square-array booksize formula breaks down
+
+In the [Erdős–Rothschild triangle problem](early/deficit/PROOF.md) let the edge count exceed $n^2/4-fn$. The [transition theorem](early/transitions/PROOF.md) gives the minimum booksize up to a factor tending to one for $f\asymp n^{2/3}$, with infinitely many pieces in its limiting curve. The next two ranges have leading terms $n/(4\sqrt f)$ and $n/\sqrt{32f}$. The second transition at $f\asymp n^{3/4}$ remains open. See the [entropy extension](early/transitions/ENTROPY.md) for lower bounds beyond those ranges and [sources](early/transitions/PRIOR.md) for previous estimates.
+
+## 112. Exactly a prescribed number of divisors near the complementary point
+
+For [Ford, §1.6(iii)](https://arxiv.org/pdf/math/0401223#page=14), the [complementary range proof](early/ford/complement.md) and [extension](early/ford/above.md) give the order when $x\asymp yz$ and $z\ge y^{1+\delta}$ for fixed $\delta>0$. At fixed powers $z=y^a$, $a>1$, the normalized count has order $1/\log z$ for odd $r$, with an additional factor $(\log\log y)^{1+v_2(r/2)}$ for even $r$. See the [scope and priority notes](early/ford/complement-prior.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
