@@ -666,6 +666,10 @@ For [complex Ginibre matrices](early/weyl/ginibre.md), the empirical fluctuation
 
 The [reversible construction](early/union/PROOF.md) limits the full union entropy achievable by adaptive sequential couplings of general uniform inputs. It allows a prescribed list of orders and, locally, batches of growing size. See the [two-variable optimization](early/union/optimization.md) and [scope notes](early/union/PRIOR.md). The examples are not union-closed.
 
+## 143. Extreme gaps of random walks
+
+The [sharp total variation rate](early/walkgaps/PROOF.md) answers the optimality question of [Pitman and Tang](https://arxiv.org/abs/2007.13991v2). For centered walks with finite positive variance the rate is $\Theta(n^{-1/2})$ for each fixed number of gaps and each fixed positive window, including increment laws with ties. The proof uses the larger of the two endpoint heights in their nested coupling. See [source notes](early/walkgaps/PRIOR.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.

@@ -127,6 +127,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 6 | [One-sided consecutive gaps on a circle](early/gaps/PROOF.md) | Matching logarithmic orders for both differences in the 1949 problem, including a sharp one-sided moment extension. The qualitative conjectures and the ratio estimate were already proved by Korsky. |
 | 6 | [Cooper’s one-window question](early/grids/single.md) | For square grids every deterministic sublinear window leaves a probability bounded away from zero of nonunimodality. |
 | 6 | [Discrepancy of nested perfect necklaces](early/necklaces/PROOF.md) | Hofer–Larcher for the entire binary family and affine constructions in every prime base. |
+| 6 | [Extreme gaps of random walks](early/walkgaps/PROOF.md) | Sharp total variation rate for the Pitman–Tang limits for every centered finite-variance walk with nondegenerate increments, including ties. |
 | 7 | [Cyclic pattern avoidance](enumeration/PROOF.md) | Growth constant, exponential asymptotics by parity and positive limiting proportions. |
 | 7 | [Tamari rowmotion](dynamics/PROOF.md) | Piecewise-linear conjugacy, classical finite order and a birational lift. General convergence at every real point remains open. |
 | 8 | [Chip-firing maximum periods](fresh/PROOF.md) | Two conjectured factorial orders fail. Sharp leading logarithms. |
