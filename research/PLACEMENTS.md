@@ -22,8 +22,8 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Multidimensional walks and Brownian restrictions](early/walks/universality.md) | Universal strict and weak exponent for each nonsingular covariance, attained Hausdorff dimension and [high-dimensional equivalent](early/walks/high.md) $1/d$ for identity covariance. |
 | 1 | [Graphical partitions and dominance](early/partitions/PROOF.md) | Pittel’s two rates on the logarithmic scale. A common Gaussian persistence exponent gives both, with one twice the other. |
 | 1 | [Strict bounds for planar monotone restrictions](early/walks/planar-upper.md) | $1/3<\gamma_2<1/2$ for Brownian motion and simple walks. The [lower proof](early/walks/planar-lower.md) improves the greedy construction. Both arguments extend to cone orders. |
-| 1 | [Increasing subsequences of centered walks](early/walks/logarithms.md) | Logarithmic exponent $3/2$ for the weak simple walk, and the same upper exponent at finite variance. Supersedes the previous #2 estimate for the polylogarithmic bound. |
-| 1 | [Increasing subsequences with continuous increments](early/walks/fine.md) | Proposed disproof of Mendonça’s prediction, with [matching exponent](early/walks/continuous.md) $3/4$ for the three original finite-variance examples. |
+| 1 | [Increasing subsequences of centered walks](early/walks/logarithms.md) | Logarithmic exponent $3/2$ for [all lattice laws through zero](early/walks/heavy.md) of finite positive variance and mean zero under weak order, and the same upper exponent at finite variance. Supersedes the previous #2 estimate for the polylogarithmic bound. |
+| 1 | [Increasing subsequences with continuous increments](early/walks/fine.md) | Proposed disproof of Mendonça’s prediction, with [matching exponent](early/walks/continuous.md) $3/4$ for the three original finite-variance examples and [all spread-out laws](early/walks/spread.md) under the same moment hypotheses. |
 | 1 | [Ahlswede–Cai–Zhang constant union conjecture](early/acz/PROOF.md) | Proposed sharp product for all ground sets and intersection sizes with [all equality cases](early/acz/equality.md). Extends Wave 36.3. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
@@ -47,6 +47,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 4 | [Diagonal wheel Ramsey bound](early/wheels/PROOF.md) | Leading upper coefficient six for wheels of rim length $2n$, down from eight. The known lower coefficient is five. |
 | 4 | [Typical discrepancy of polynomial lattices](early/larcher/digital.md) | Larcher’s Problem 3 for arbitrary monic moduli and unit generators in fixed dimensions at least two, with probability tending to one. |
 | 4 | [Exact minimum booksize on density intervals](early/booksize/PROOF.md) | For every interior grid density, an integer test to its right and a square-root law with sharp leading constant. Depends on the proposed stability result. |
+| 4 | [Oscillation of random-walk subsequences](early/walks/oscillation.md) | Every subsequential logarithmic exponent in $[0,3/2]$ for generic centered bounded laws and Bernoulli parameters. [Almost every parameter by measure](early/walks/rotation.md) gives only $3/4$. |
 | 5 | [Even cycles with leaves](graphs/PROOF.md) | Exact diagonal Ramsey formula for all covered cycle lengths and leaf counts. |
 | 5 | [Neighbourly codes](topology/PROOF.md) | Proposed sharp bound and uniqueness at all weights, extending known finite ranges. |
 | 5 | [Period sets of words](early/periods/PROOF.md) | A relative asymptotic for the Guibas–Odlyzko counts via binary partitions, with a continuous periodic factor and limit laws. |
@@ -81,7 +82,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 15 | [Multipartite sandpiles](algebranew/multipartite.md) | Singhal’s conjecture for at least three equal parts, also unequal sizes bounded away from half with uniformly balanced weights. |
 | 15 | [Inhomogeneous Poisson correlations](dynamics26/INHOMOGENEOUS.md) | Simultaneous microscopic limits at every nonzero shift with divergence along subsequences at every weaker power scale for a chosen shift. |
 | 15 | [Divergence rates for secretary losses](early/secretary/growth.md) | A common integral asymptotic for the three information classes whenever the logarithmic loss is sublinear and the finiteness test fails. |
-| 15 | [Hammersley–lattice discrepancy](early/hybrid/PROOF.md#5-a-finite-corollary) | Larcher 9, saving a factor of $\log p/\log\log p$ for positive proportions of ordinary and Korobov generators. |
+| 15 | [Hammersley–lattice discrepancy](early/hybrid/PROOF.md#5-a-finite-corollary) | Larcher 9, saving a factor of $\log p/\log\log p$ for positive proportions of ordinary and Korobov generators. [All large moduli](early/hybrid/composite.md) for unrestricted generators. |
 | 16 | [Seaweed log-concavity](enumeration/MIDDLE.md) | All interior indices at once for sufficiently large sizes. |
 | 17 | [Border probabilities](words/PROOF.md) | Joint algebraic independence across border sets and alphabets. |
 | 17 | [Many periods on one graph](fresh/timer.md) | Every even period through an exponential bound at one chip total and bounded bandwidth. |

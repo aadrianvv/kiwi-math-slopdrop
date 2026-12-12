@@ -380,6 +380,10 @@ For the Erdős–Faudree–Rousseau function the [threshold argument](early/thre
 
 The [metric argument](early/hybrid/PROOF.md) gives a proposed exact convergence and divergence test for Halton–Kronecker sequences. The [finite argument](early/hybrid/PROOF.md#5-a-finite-corollary) improves Kritzer’s bound for Hammersley–lattice point sets to $pD_p^*\ll(\log p)^{s+t}\log\log p$. These address [Larcher’s questions 11 and 9](https://arxiv.org/abs/1407.2380), respectively. The special resonance for 11 is already implicit in Bugeaud–Haynes–Velani, as described in the [historical notes](early/hybrid/sources.md).
 
+## 75. Arithmetic and oscillation for walk subsequences
+
+The [long-gap proof](early/walks/heavy.md) and [mixture argument](early/walks/spread.md) extend §70 to every centered, finite positive variance law that is supported in a multiple of $\mathbb Z$ or has a convolution power with a nonzero absolutely continuous component. For centered Bernoulli walks, [almost every slope](early/walks/rotation.md) by Lebesgue measure has exponent $3/4$. A [Baire category construction](early/walks/oscillation.md) gives every exponent between $0$ and $3/2$ along subsequences for a residual set of slopes. It also gives the same oscillation for a residual set of centered laws on $[-1,1]$ with atomless singular convolution powers. These are extensions of the historical walk problem.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.

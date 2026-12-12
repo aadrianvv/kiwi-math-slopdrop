@@ -146,7 +146,7 @@ has
 $$
  pD_p^*\ll (\log p)^d\log\log p.
 $$
-This gives the almost-logarithmic saving asked for in [Larcher's Open Problem 9](https://arxiv.org/abs/1407.2380).
+An [extension to all large sample sizes](composite.md) gives the same order for a positive proportion of unrestricted generators. The prime result gives the almost-logarithmic saving asked for in [Larcher's Open Problem 9](https://arxiv.org/abs/1407.2380).
 
 Take first $g$ uniform in $\mathbb F_p^t$, and let $X=2^L$ be the least power of two at least $p$. The first coordinate selects a prefix with rounding cost at most one. Apply §1 with $\alpha=g/p$, separating the nonzero frequencies with $Bh\cdot g=0\pmod p$ before (1). For each product of scales of volume parameter $P$, each such frequency costs $O(1+M/P)$, using (2) and the trivial $M$ bound in the smoothed sum. There are $O(P)$ candidate frequencies. Each has probability $1/p$ of resonance unless $h=0\pmod p$, and these latter nonzero integer vectors number only $O(1)$ and occur only for $P\ge p/2$. Thus the expected cost is $O(1)$ per product, uniformly even taking the supremum over all $M\le p$, boxes and shifts. Across all $B$ and scales it is $O(L^d)$.
 

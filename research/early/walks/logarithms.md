@@ -18,6 +18,11 @@ Here the $o(1)$ in the exponent allows factors bounded above and below by fixed 
 
 [Angel, Balka and Peres](https://arxiv.org/abs/1407.2860) prove a lower bound of order $\sqrt n\log n$ for the simple walk. The first line improves this and sharpens the answer to their Question 5.1. [Mendonça (2016)](https://arxiv.org/abs/1610.02709) proposed a leading term $(1/e)\sqrt n\log n$ on the basis of simulations with continuous increments. The second line rules this out for all three finite-variance examples in his Table 2, including uniform increments. See the [historical and search notes](one-sources.md).
 
+## Extensions and exceptions
+
+* The [long-gap argument](heavy.md) treats all laws supported in a multiple of $\mathbb Z$ under weak increase, with exponent $3/2$. For the continuous exponent it supplies a bounded-density lower bound. [Splitting off a density](spread.md) gives exponent $3/4$ whenever some convolution power has a nonzero absolutely continuous component. These two extensions require only the two moments stated above and allow general subpowers of $\log n$ in the lower estimates.
+* For centered Bernoulli increments with irrational parameter, [the phase argument](rotation.md) gives $3/4$ for Lebesgue-almost every parameter. Yet [the oscillation argument](oscillation.md) gives the full interval $[0,3/2]$ of subsequential logarithmic exponents for a residual set of parameters, and also for a residual set of centered laws on $[-1,1]$. These examples have no ties.
+
 ## Extension to finite support on a lattice through zero
 
 Rescale the support to integers with greatest common divisor one. It has both signs. A possible atom at zero can be dropped for a lower bound. Indeed deleting zero increments gives an independent sequence with the conditioned nonzero law, and with probability tending to one a fixed positive fraction of the increments are nonzero. Any increasing subsequence in the corresponding shorter walk lifts to one of the original walk. We can therefore assume there is no atom at zero.
