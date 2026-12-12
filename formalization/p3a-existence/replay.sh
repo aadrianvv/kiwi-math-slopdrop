@@ -45,7 +45,7 @@ bash replay_upstream.sh SingleMassDirection.lean
 bash replay_upstream.sh P3aSingleWeight.lean
 
 if [ "${3:-}" = --supplement ]; then
-  python3 replay_closure.py ExactP3aMahlerRatio ExactP3aFiniteKernel MahlerFiniteBooleanTest P3aRadialTorsionJoint WeightedCoverSupport CoverExcessAccounting BasePrimeExcess P3aActualBasePrimes MahlerStateRootOrders
+  python3 replay_closure.py ExactP3aMahlerRatio ExactP3aFiniteKernel MahlerFiniteBooleanTest P3aRadialTorsionJoint WeightedCoverSupport CoverExcessAccounting BasePrimeExcess P3aActualBasePrimes MahlerStateRootOrders P3aActualIntegralMultipliers MahlerIteratedRootFixing MahlerIntegralProduct P3aMahlerWeightedPolynomial
   bash replay_upstream.sh ExactP3aMahlerRatio.lean
   bash replay_upstream.sh ExactP3aFiniteKernel.lean
   bash replay_upstream.sh MahlerFiniteBooleanTest.lean
@@ -55,4 +55,8 @@ if [ "${3:-}" = --supplement ]; then
   bash replay_upstream.sh BasePrimeExcess.lean
   bash replay_upstream.sh P3aActualBasePrimes.lean
   bash replay_upstream.sh MahlerStateRootOrders.lean
+  bash replay_upstream.sh P3aActualIntegralMultipliers.lean
+  bash replay_upstream.sh MahlerIteratedRootFixing.lean
+  bash replay_upstream.sh MahlerIntegralProduct.lean
+  bash replay_upstream.sh P3aMahlerWeightedPolynomial.lean
 fi
