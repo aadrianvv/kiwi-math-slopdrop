@@ -538,6 +538,10 @@ For [Ford, §1.6(iii)](https://arxiv.org/pdf/math/0401223#page=14), the [complem
 
 For even degree $n$ and independent standard real Gaussian coefficients, the [polynomial proof](early/kac/PROOF.md) gives a probability asymptotic to $C n^{-3/4}$ with $0<C<\infty$. It includes generalized power weights and a [stationary persistence theorem](early/kac/blocks.md). The new claim is convergence of the normalized probability. See [Schehr and Majumdar (2008), (51)–(56)](https://arxiv.org/pdf/0803.4396#page=10) and the [comparison with prior work](early/kac/PRIOR.md), including the known infinite-series prefactor.
 
+## 114. Strict spacing of integrated Brownian persistence exponents
+
+The [comparison proof](early/fractional/order.md) strengthens [Aurzada and Dereich, Theorem 1.4 and Corollaries 1.5–1.6](https://arxiv.org/pdf/1008.0485#page=5). For $n$ integrations the persistence exponent exceeds $3/16$ by order $1/n$ and drops by order $1/n^2$ at the next integration. The proof also gives strict decrease for real orders and separates Riemann–Liouville and fractional Brownian exponents throughout $0<H<1$ except at $H=1/2$. Exact values for higher integer orders remain open. See [prior results and search limitations](early/fractional/order-prior.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.

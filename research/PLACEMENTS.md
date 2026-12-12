@@ -61,6 +61,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Fractional Brownian maxima and bridges](early/fractional/bridge.md) | Joint spectral law of the location, height and final value, with bridge conditioning and a proof of the zero-bridge endpoint density prediction. |
 | 2 | [Pach–Tardos cross-intersecting vectors](early/agreements/PROOF.md) | All maximizing pairs are balls for minimum alphabet at least 512, independently of the required number of agreements. Includes a product measure extension. |
 | 2 | [Ford’s complementary divisor problem](early/ford/complement.md) | Order at $x\asymp yz$ for every fixed multiplicity and $z\ge y^{1+\delta}$, including a parity distinction at fixed powers. |
+| 2 | [Spacing of integrated Brownian persistence exponents](early/fractional/order.md) | Strict decrease, sharp orders for the limiting and successive gaps, and separation from fractional Brownian persistence for all $H\ne1/2$ in $(0,1)$. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |
