@@ -18,11 +18,13 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Sandpiles at the connectivity threshold](algebranew/window.md) | Joint law of isolated vertices and the finite group at fixed primes, including deterministic dense hosts. |
 | 1 | [Joint Smith laws at a stopping time](algebranew/hitting.md) | Joint independence for sparse graph matrix pencils at connectivity, including the clock, with a parity correction at two. |
 | 1 | [Arithmetic decorrelation after exact edge additions](algebranew/refresh.md) | Every diverging gap suffices for fixed observations over a subquadratic horizon. A finite-gap sandpile moment detects the remaining dependence. |
+| 1 | [Uniform quantitative lattice Helly bound](geom26/all.md) | Proposed answer to Averkov et al., Question 2, for all dimensions and counts. Supersedes the partial estimate previously at #23. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 2 | [Optimal star discrepancy with Poisson correlations](dynamics26/PROOF.md) | Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. |
 | 2 | [Quantitative lattice Helly numbers for every $2\le k\le d+1$](geom26/general.md) | A single construction attains Dong’s upper bound in this whole range. Earlier exact results cover $k\le5$. |
 | 2 | [Even cycles versus wheels](early/cycles/PROOF.md) | The exact Ramsey number with any shorter or equal even rim for all sufficiently large cycle lengths. Includes a star-critical result for strictly shorter rims. |
+| 2 | [Large holes in even dimensions](early/holes/valtr.md) | Proposed completion of Valtr’s 2002 conjecture, with a closed-hull extension to bounded unions without general position. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |
@@ -74,7 +76,6 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 20 | [Chip-firing stabilization](fresh/stability.md) | Eventual set stabilization and an exact minimum at every lower threshold. |
 | 21 | [Cayley tree packings](asymptotic/Cayley-packing.md) | Relative equivalent for all sublinear list sizes and logarithmic estimates through maximum density. |
 | 22 | [Conditional invariant-set counts](permutations/multiplicity.md) | Phase limits and a sharp heavy-tail order. |
-| 23 | [Uniform quantitative lattice Helly bound](geom26/uniform.md) | A two-exponent slicing argument extends the joint dimension and point-count range for the conjectured inequality. |
 | 24 | [Sparse matching residues](algebra/sparser.md) | Uniformity under a weaker density hypothesis. |
 | 26 | [Prime-power colorful partitions](colorful-next/digit-packets.md) | Sufficient conditions covering infinite new profiles. |
 | 27 | [Alzer–Berg boundary](newanalysis/PROOF.md) | Strict concavity by interval arithmetic and a separate analytic proof of the sharp supporting line. |

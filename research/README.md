@@ -282,7 +282,7 @@ The [binary partition argument](early/periods/PROOF.md) proposes a relative asym
 
 ## 52. Quantitative Helly bounds from 2016
 
-[Averkov et al., Questions 1 and 2](https://arxiv.org/abs/1602.07839) concern arbitrary discrete sets and lattices respectively. The [planar proof](geom26/plane.md) gives sublinear growth for any discrete planar set of finite Helly number. Its argument constructs arbitrarily large empty convex polygons by stabilizing finite configurations. A [finite proof](geom26/effective.md) also gives a recursively computable threshold. The [lattice estimate](geom26/uniform.md) gives the proposed uniform bound $C2^d k^{(d-1)/(d+1)}$ for $d\ge2$ through $\log k\le d^3/(1000\log d)$. Both general questions remain open.
+[Averkov et al., Questions 1 and 2](https://arxiv.org/abs/1602.07839) concern arbitrary discrete sets and lattices respectively. The [planar proof](geom26/plane.md) gives sublinear growth for any discrete planar set of finite Helly number. Its argument constructs arbitrarily large empty convex polygons by stabilizing finite configurations. A [finite proof](geom26/effective.md) also gives a recursively computable threshold. The [lattice estimate](geom26/uniform.md) gives the proposed uniform bound $C2^d k^{(d-1)/(d+1)}$ for $d\ge2$ through $\log k\le d^3/(1000\log d)$. The [full lattice argument](geom26/all.md) now proposes an answer to Question 2 for **all** $d,k\ge1$. Question 1 in dimensions at least three remains open.
 
 ## 53. Two extensions of the classical counting and stopping problems
 
@@ -297,6 +297,10 @@ The [one-sided proof](early/gaps/PROOF.md) proposes the sharp order $\log r$ for
 ## 55. The Erdős book problem (1962) and the Edwards threshold
 
 The [gap theorem](early/books/PROOF.md) proposes that a graph with at least $\lfloor n^2/4\rfloor$ edges, a triangle and at most $(1/6+o(1))n$ triangles on any one edge has just three possible limiting triangle counts divided by $n^3$, namely $4/432$, $5/432$ and $6/432$. The first two force approximate blow-ups of the triangular prism and the complement of the icosahedron respectively. This is a structural refinement of a classical theorem. The draft does not classify the family at the highest density.
+
+## 56. Empty convex polytopes in even dimensions (2002)
+
+[Valtr](https://doi.org/10.1007/s00454-002-2898-x) proved the planar and odd-dimensional cases. The [even-dimensional draft](early/holes/valtr.md) proposes that for fixed $d,k,n$, every sufficiently large point set in general position in $\mathbb R^d$ with at most $k$ other points in any simplex on its points contains an empty convex polytope with $n$ vertices. It uses two triangulations to isolate which simplex vertices determine the interior points. A [second proof](early/holes/nongeneric.md) extends Theorem 6 to all dimensions under a closed-hull condition.
 
 ## Reproduction and overlap checks
 

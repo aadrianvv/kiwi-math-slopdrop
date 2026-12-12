@@ -5,7 +5,7 @@ $$
  c(\mathbb Z^d,k)\le C\,2^d k^{(d-1)/(d+1)}
  \qquad\text{if }d\ge2,\quad 1\le k\le \exp\left(\frac{d^3}{1000\log d}\right).
 $$
-All logarithms are natural. The restriction on $k$ is material. We do not settle the question for arbitrary growth of $k$ relative to $d$.
+All logarithms are natural. The restriction on $k$ is material. This argument supplies one regime of the [subsequent proposed proof for all dimensions and counts](all.md).
 
 The proof uses the dimension slicing from Averkov et al. with two changes. We slice even when the polytope contains a deep lattice point, using a width estimate depending on the number of lattice points. We keep the cost of empty layers separate from the term coming from their fixed-dimensional vertex theorem. The latter term starts in a dimension much smaller than $d$.
 
