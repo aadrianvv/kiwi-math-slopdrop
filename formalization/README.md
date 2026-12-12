@@ -28,6 +28,18 @@ exact match from a separately checked lemma or a restricted version. Use no
 computation explicitly. Run `lake build` and inspect the theorem's
 `#print axioms` output before marking it verified.
 
+## P7a extremal booksize
+
+[The Lean statements](KiwiLean/P7a.lean) give the sharp fixed-deficit formula and the
+growing-deficit asymptotic. The [finite argument](../projects/extremal-booksize/supporting/deficit/lean.md)
+uses a single cutoff and a membership count to avoid a subsequence extraction.
+The [two-sided bound](KiwiLean/P7a/Fixed.lean) also covers the weak edge threshold.
+
+```bash
+lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P7a/*.lean | sort -u)
+bash replays/check-p7a.sh
+```
+
 ## R011 constant unions and intersections
 
 [`acz_union` and `acz_intersection`](KiwiLean/R011Union.lean) give the sharp

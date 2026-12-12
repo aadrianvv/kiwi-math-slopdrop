@@ -13,7 +13,7 @@ The deficit transitions, Edwards equality cases and higher Turán thresholds go 
 | # | Result | ID | Status | ✓ |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 2. Landmark results** (1) | | | |
-| **15.** | [The Erdős–Rothschild book problem with a linear edge deficit](../../projects/extremal-booksize/p7a-linear-deficit.md) | P7a | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p7a) |
+| **15.** | [The Erdős–Rothschild book problem with a linear edge deficit](../../projects/extremal-booksize/p7a-linear-deficit.md) | P7a | ✅ | [✓](../../review/PRIOR-WORK.md#novelty-p7a) |
 | | **Tier 3. Distinguished results** (1) | | | |
 | **45.** | [The first transitions in the Erdős–Rothschild booksize problem](../../projects/extremal-booksize/p7b-transitions.md) | P7b | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p7b) |
 | | **Tier 4. Flagships** (6) | | | |

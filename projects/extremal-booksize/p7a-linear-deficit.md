@@ -29,6 +29,8 @@ $$
          \qquad(f\to\infty,\ f=o(n^{2/3})).                          \tag{2}
 $$
 
+Both (1) and (2) are [proved in Lean](../../formalization/KiwiLean/P7a.lean). The [finite version of §3](supporting/deficit/lean.md) gives a single counting argument for the reciprocal and nonreciprocal cases.
+
 ## 1. Constructions
 
 For the baseline $n/6+O(1)$ use twelve independent cells of sizes $n/12+O(1)$ in a $3\times4$ array with edges between different rows and different columns. Every edge has two common neighbor cells. The edge count is $n^2/4+O(1)$ since the base graph is regular.

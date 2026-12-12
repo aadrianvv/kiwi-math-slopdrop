@@ -152,7 +152,9 @@ results/analysis-probability-and-optimization/r068-random-perturbations-of-a-pla
 results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/cycles-prior.md	6	PROOF.md	results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/PROOF.md
 results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/cycles-prior.md	6	beyond.md	results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/beyond.md
 projects/extremal-booksize/supporting/deficit/PRIOR.md	6	../../p7a-linear-deficit.md	projects/extremal-booksize/p7a-linear-deficit.md
-projects/extremal-booksize/p7a-linear-deficit.md	137	supporting/deficit/PRIOR.md	projects/extremal-booksize/supporting/deficit/PRIOR.md
+projects/extremal-booksize/p7a-linear-deficit.md	32	../../formalization/KiwiLean/P7a.lean	formalization/KiwiLean/P7a.lean
+projects/extremal-booksize/p7a-linear-deficit.md	32	supporting/deficit/lean.md	projects/extremal-booksize/supporting/deficit/lean.md
+projects/extremal-booksize/p7a-linear-deficit.md	139	supporting/deficit/PRIOR.md	projects/extremal-booksize/supporting/deficit/PRIOR.md
 projects/extremal-booksize/supporting/densebooks/EXACT.md	3	../../p7g-high-density.md	projects/extremal-booksize/p7g-high-density.md
 projects/extremal-booksize/supporting/densebooks/EXACT.md	12	../../p7e-turan-thresholds.md	projects/extremal-booksize/p7e-turan-thresholds.md
 projects/extremal-booksize/supporting/densebooks/EXACT.md	29	STABILITY.md	projects/extremal-booksize/supporting/densebooks/STABILITY.md
