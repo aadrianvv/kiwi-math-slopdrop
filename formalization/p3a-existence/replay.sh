@@ -39,8 +39,9 @@ bash replay_upstream.sh SingleMassDirection.lean
 bash replay_upstream.sh P3aSingleWeight.lean
 
 if [ "${3:-}" = --supplement ]; then
-  python3 replay_closure.py ExactP3aMahlerRatio ExactP3aFiniteKernel MahlerFiniteBooleanTest
+  python3 replay_closure.py ExactP3aMahlerRatio ExactP3aFiniteKernel MahlerFiniteBooleanTest P3aRadialTorsionJoint
   bash replay_upstream.sh ExactP3aMahlerRatio.lean
   bash replay_upstream.sh ExactP3aFiniteKernel.lean
   bash replay_upstream.sh MahlerFiniteBooleanTest.lean
+  bash replay_upstream.sh P3aRadialTorsionJoint.lean
 fi

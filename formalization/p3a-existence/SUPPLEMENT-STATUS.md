@@ -1,4 +1,4 @@
-# P3a supplement: finite digit-state checkpoint
+# P3a supplement: finite digit states and radial recurrences
 
 This checkpoint does **not** close the attainable-constants converse or the least-onset classification. It leaves the ranked P3a badge unchanged.
 
@@ -10,3 +10,8 @@ For actual normalized positive-weight representations with a positive eventually
 - [A finite Boolean-state certificate](proof/MahlerFiniteBooleanTest.lean): for a polynomial Mahler presentation, a closed subset of the explicit finite list of candidate multipliers exists exactly when the starting series has Boolean coefficients. This has not yet been connected to the search across all candidate representation numerators.
 
 These results use only the ordinary Lean axioms. To also replay the supplement checkpoint, pass `--supplement` as a third argument to the [existing replay](replay.sh).
+
+## Constants: shared radial and torsion data
+
+- [Prime valuation formula](proof/CyclotomicPrimeMass.lean): each valuation of the eventual constant is the sum of the corresponding cyclotomic prime-power multiplicities and a multiple of the number of weights.
+- [Joint arithmetic and radial data](proof/P3aRadialTorsionJoint.lean): the **same** cyclotomic factors counted in the mass formula give the right-hand sides of the radial recurrences. This is a step toward necessity; it does not yet classify the attainable constants.
