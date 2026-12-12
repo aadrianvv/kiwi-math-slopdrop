@@ -66,3 +66,5 @@ $$
  B_n=\mathbb E_u C_n(u)\le1,
 $$
 because each of at most $n$ roots is covered with probability at most $1/n$. Thus the counts and their product, whose expectation is $\mathbb E B_n^2\le1$, are uniformly integrable. Indeed each nonnegative variable converges in law to a variable of expectation one, forcing convergence of first moments by truncation. Consequently $\mathbb E B_n\to1$. By domination the test sums and their product converge in expectation. Hence $\mathbb E_u S_n(u)$ converges in mean square to $\mathbb E\phi(U,V)$ by the two independent limiting windows. The difference between this average and the desired normalized empirical integral is at most $\|\phi\|_\infty(1-B_n)$, tending to zero in mean. The same count argument applied to the multiple-root count in the window, which tends locally to zero, proves the negligible fraction assertion. A countable convergence-determining class gives weak convergence in probability.
+
+See the companion proofs for [iid matrices and independent roots](char.md) and [complex Ginibre fluctuations](ginibre.md).

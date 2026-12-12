@@ -656,9 +656,11 @@ For [Stein’s 2018 question](https://web.math.princeton.edu/~pds/barbados18/ope
 
 The [random span argument](early/cubespan/PROOF.md) gives the first two exponential terms for the probability of an extra sign vector up to $n-2$ samples in dimension $n$. It also gives an expectation expansion and four terms for rectangular rank deficiency. The hyperplane case and square matrix expansion remain open here. The [literature notes](early/cubespan/PRIOR.md) discuss the earlier leading-term claim.
 
-## 141. Nearest critical points of Weyl polynomials
+## 141. Pairing roots and critical points of random polynomials
 
-The [local limit calculation](early/weyl/PROOF.md) proves the Weyl case of [Kabluchko and Seidel (2018), Conjecture 4.1](https://arxiv.org/abs/1807.02140v1) and identifies the heavy tail they observed numerically. See [scope and sources](early/weyl/PRIOR.md).
+The [local limit calculation](early/weyl/PROOF.md) proves the Weyl case of [Kabluchko and Seidel (2018), Conjecture 4.1](https://arxiv.org/abs/1807.02140v1) and identifies the heavy tail they observed numerically. The [matrix argument](early/weyl/char.md) proves the characteristic-polynomial case under the indicated entry hypotheses and explains how the independent-root case follows from O'Rourke and Williams.
+
+For [complex Ginibre matrices](early/weyl/ginibre.md), the empirical fluctuation limit has tail $\Pr(|W|>t)\sim1/(2t^4)$. This contradicts the numerical Gaussian prediction **after** Conjecture 4.2. The numbered conjecture concerns independent roots. See [scope and sources](early/weyl/PRIOR.md).
 
 ## 142. Sequential couplings and the union-closed sets problem
 
