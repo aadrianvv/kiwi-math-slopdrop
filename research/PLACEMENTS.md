@@ -42,7 +42,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Fractional Brownian meander](early/fractional/meander.md) | Common limiting path law for continuous and discrete barriers and every fixed inverse exponential power, with a separate unscaled limit. |
 | 1 | [Absorbing wall and excursion](early/fractional/wall.md) | Two-endpoint equivalent at arbitrary relative speeds and the Zoia–Rosso–Majumdar endpoint prediction for fractional Brownian motion. |
 | 1 | [Fractional Brownian arcsine laws](early/fractional/arcsine.md) | Endpoint equivalents for all three densities, smoothness and differentiated estimates for occupation, and a relative grid local limit for the maximum time. |
-| 1 | [Ford’s long-interval order problem](early/ford/order.md) | Two-sided order for every fixed multiplicity throughout the §5 conjecture range for sufficiently large lower endpoint, with [finite evaluation rules](early/ford/fixed.md). |
+| 1 | [Ford’s long-interval order problem](early/ford/order.md) | Two-sided order for every fixed multiplicity throughout the §5 conjecture range for sufficiently large lower endpoint, with [finite evaluation rules](early/ford/fixed.md). The [large-$x$ overlap](early/ford/PRIORITY.md) is substantial. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 2 | [Optimal star discrepancy with Poisson correlations](dynamics26/PROOF.md) | Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. |

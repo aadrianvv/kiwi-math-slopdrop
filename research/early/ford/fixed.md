@@ -6,6 +6,8 @@ $$
 $$
 divided by $\log z$ for the normalized count. The exponents of $y$ are rational and all other powers are integers. The list depends only on $r$ and on **whether $u=2$ or $u>2$**. Comparison constants can depend on $u,r$. For uniformity as $u\downarrow2$ use the [integral theorem](order.md) instead.
 
+For the overlap of the higher-power rule with de la Bretèche (2008) at large $x$, see the [detailed comparison](PRIORITY.md).
+
 ## The large-prime rule
 
 Use the notation of the integral theorem. Start with $B=(\log Y)^{1+v_2(r)}$. For each $1\le D\le T\le r$ add the following terms, evaluating $A_{T,D}(y)$ by the small-prime rule below.
