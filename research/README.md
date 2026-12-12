@@ -592,6 +592,10 @@ The [C++17 checker](early/digraph/check.cpp) compares direct enumeration with th
 
 [Sivaraman’s 2017 question](https://web.math.princeton.edu/~pds/barbados17/openproblems2017.html) asks about these roots for planar graphs. The [density proof](early/thue/DENSITY.md) uses the polynomial formula of Wave 12.3 to give a sharp diameter threshold for trees. The [source notes](early/thue/SOURCES.md) distinguish this conclusion from the separate question of computing the polynomial for arbitrary trees.
 
+## 125. Random and extremal tanglegrams
+
+The [random crossing number](early/tangle/PROOF.md) refines the 2016 order estimate of Czabarka, Székely and Wagner. The correction after optimizing both layouts has a limit law given by two independent Brownian excursion areas. A [deterministic construction](early/tangle/extremal.md) with Walsh matrices removes the logarithmic factor in the extremal deficit for powers of two. See [sources and scope](early/tangle/PRIOR.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
