@@ -384,6 +384,10 @@ The [metric argument](early/hybrid/PROOF.md) gives a proposed exact convergence 
 
 The [long-gap proof](early/walks/heavy.md) and [mixture argument](early/walks/spread.md) extend §70 to every centered, finite positive variance law that is supported in a multiple of $\mathbb Z$ or has a convolution power with a nonzero absolutely continuous component. For centered Bernoulli walks, [almost every slope](early/walks/rotation.md) by Lebesgue measure has exponent $3/4$. A [Baire category construction](early/walks/oscillation.md) gives every exponent between $0$ and $3/2$ along subsequences for a residual set of slopes. It also gives the same oscillation for a residual set of centered laws on $[-1,1]$ with atomless singular convolution powers. These are extensions of the historical walk problem.
 
+## 76. The ultra-fat-tailed exponent (2016)
+
+The [composition argument](early/ultra/ultra.md) addresses [Pemantle–Peres §7](https://arxiv.org/abs/1602.02207). It proposes an almost sure exponent and $\mathbf E L_n\asymp n^\beta$ in the ordered-group model. The fair-sign bounds use a [finite lower certificate](early/ultra/certificate.py) and an upper differential inequality for the branching process. The real symmetric stable laws remain a separate question. See [sources](early/ultra/ultra-prior.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
@@ -412,6 +416,7 @@ python3 research/early/acz/equal_small.py
 python3 research/early/tuples/check.py
 python3 research/early/threshold/check.py
 python3 research/early/threshold/grid.py
+python3 research/early/ultra/certificate.py
 python3 research/early/partitions/check.py
 python3 research/early/periods/hierarchy.py
 python3 research/early/squares/check.py
