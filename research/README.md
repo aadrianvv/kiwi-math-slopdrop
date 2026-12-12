@@ -46,6 +46,8 @@ The [seaweed theorem](enumeration/MIDDLE.md) proposes strict log-concavity **at 
 
 For independent edge probabilities bounded away from zero and one, the [matching draft](algebra/PROOF.md) proposes asymptotic uniformity modulo **every fixed integer** for uniform hypergraphs of edge size at least three, and every odd modulus for graphs. It includes arbitrary fixed part profiles, tensor permanents and finite-ring weights subject to an additive character condition. The [supplement](algebra/sparse.md) treats sparse inputs, uniform finite fields of arbitrary size, and growing moduli. For example, for random triples on $3n$ vertices the dense Bernoulli result covers every power of two of size $o(n)$.
 
+The [stronger sparse theorem](algebra/sparser.md) gives uniformity modulo every fixed integer when $n^{r-2}\min_e\min(p_e,1-p_e)\to\infty$ for edge size $r\ge3$. The proof uses a collection of disjoint independent column sets and rotates the part in which an extra vertex is left uncovered.
+
 The starting points are [Sun, Yang and Zeng](https://arxiv.org/abs/2608.06391v2) and [Kiwi Wave 10.3](../results/algebra-and-coding/wave-10-3-random-bipartite-permanent-mod-3/PROOF.md). The hypergraph result is a proposed extension. We have not located a named conjecture for its full statement.
 
 For a uniform binary square matrix, the [permanent modulo eight](algebra/mod-eight.md) has a proposed exact limiting law conditional on the rank deficit over $\mathbb F_2$. At deficit four the limiting probability of residue four is $(1-2^{-18})/2$, and all the remaining probability lies at zero. The same draft gives the distribution of the first potentially nonzero bit at each fixed deficit. [Its appendix](algebra/mod-eight.md) contains a separate replay for 2,500 finite identities.
@@ -63,6 +65,8 @@ $$
 R(H_{m,k})=\max\{3m+k-1,2m+2k-1\}.
 $$
 This agrees with the small-leaf prediction of [Low and Kapbasov](https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p221.pdf), contradicts their large-leaf prediction when $k+m$ is odd, and answers [Shah's Question 6.1](https://arxiv.org/abs/2612.03131v1). For $k<m$, Jackson's theorem gives the freedom to choose which vertices to leave off an opposite-colour cycle. For $k\ge m$, the proof separates balanced colourings from those with an unequal colour degree. No finite computation is required. The same formula with the larger leaf count also follows for two leaf counts differing by at most $m$.
+
+A [further off-diagonal result](graphs/off_diagonal.md) gives an explicit formula beyond that range for smaller leaf count $k<m$ and larger count $m+k<l\le0.05m^{10/9}$ for sufficiently large $m$, plus two finite ranges. The extremal coloring can require more than two cliques.
 
 ## 8. Colorful convex partitions for prime powers
 
