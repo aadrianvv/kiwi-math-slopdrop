@@ -62,6 +62,120 @@ def block(text, name, body):
     return text[:text.index(a) + len(a)] + "\n" + "\n".join(body).rstrip("\n") + "\n" + text[text.index(z):]
 
 
+def public_id(row):
+    """Chapter aliases take precedence in reading views. R keys remain in the data."""
+    return row["project_part"] or row["id"].replace("Wave ", "W").replace("Audit ", "A.")
+
+
+def sign(row):
+    return row["rank"] + ("=" if int(row["tie_size"]) > 1 else ".")
+
+
+def report_mark(row, prefix):
+    if row["review"] == "PENDING":
+        return "-"
+    extra = {"VERIFIED": "", "VERIFIED-AFTER-REPAIR": "🔧", "SCOPE-CHANGED": "✂️",
+             "GAP-OPEN": "⚠️", "REFUTED": "❌"}[row["review"]]
+    report = prefix + "review/reports/" + row["report"].rsplit("/", 1)[-1]
+    return f"[✓]({report})" + ("<br>" + extra if extra else "")
+
+
+def row_link(row, prefix):
+    return row["source"] if row["review"] == "PENDING" else prefix + row["proposed_path"]
+
+
+def table_row(row, prefix="", detail=""):
+    title = re.sub(r"([\[\]|])", r"\\\1", row["contribution"])
+    if detail:
+        title = f"**{title}**"
+    result = f"**{sign(row)}** [{title}]({row_link(row, prefix)})"
+    if detail:
+        result += " — " + detail.replace("|", r"\|")
+    return f"| {result} | {public_id(row)} | {row['status']} | {report_mark(row, prefix)} |"
+
+
+HEAD = ["| Result | ID | St. | Rev. |", "|---|---|:---:|:---:|"]
+STATUS = {"⬜", "⚙️", "🖥️", *LEAN}
+
+
+def public_text(text, by_id):
+    return re.sub(r"\bR\d{3}\b", lambda m: public_id(by_id[m[0]]), text)
+
+
+def ranking_table(rows, prefix="", anchors=False):
+    lines = HEAD.copy()
+    for tier, group in groupby(rows, lambda r: r["tier"]):
+        entries = list(group)
+        heading = f"T{tier}. {entries[0]['tier_name']}"
+        anchor = heading.lower().replace(".", "").replace(" ", "-")
+        tag = f'<a name="{anchor}"></a>' if anchors else ""
+        lines.append(f"| {tag}**Tier {tier}. {entries[0]['tier_name']}** ({len(entries)}) | | | |")
+        for r in entries:
+            lines.append(table_row(r, prefix))
+    return lines
+
+
+def tier_summary(rows):
+    table = [
+        "<table>", "<thead>",
+        '<tr><th rowspan="2" align="left">Rank tier</th><th rowspan="2">Entries</th>'
+        '<th colspan="4">Lean status</th></tr>',
+        "<tr><th>⬜</th><th>🟡</th><th>🟢</th><th>✅</th></tr>",
+        "</thead>", "<tbody>",
+    ]
+
+    def append(label, entries):
+        counts = Counter(r["status"] for r in entries)
+        badges = [counts[icon] for icon in LEAN]
+        cells = "".join(f'<td align="right">{n}</td>' for n in [len(entries) - sum(badges), *badges])
+        table.append(f'<tr><td>{label}</td><td align="right"><b>{len(entries)}</b></td>{cells}</tr>')
+
+    for tier, group in groupby(rows, lambda r: r["tier"]):
+        entries = list(group)
+        name = entries[0]["tier_name"]
+        anchor = name.lower().replace(" ", "-")
+        label = name.replace(" ", "&nbsp;")
+        append(f'<a href="#t{tier}-{anchor}">{tier}.&nbsp;{label}</a>', entries)
+    append("<b>Total</b>", rows)
+    return table + ["</tbody>", "</table>"]
+
+
+def write_index(folder, slug, heading, introduction, entries):
+    dest = ROOT / "integration" / folder
+    dest.mkdir(exist_ok=True)
+    lines = [f"# {heading}", "",
+             "[Overview](../../README.md) | [Ranking](../RANKING.md) | [Projects](../PROJECTS.md) | "
+             "[Fields](../../README.md#results-by-field)", "", introduction, "",
+             "**St.** shows proof status. **Rev.** links to an AI review where available. "
+             "A dash means pending. [Key](../../README.md#reading-the-tables)", ""]
+    lines += ranking_table(entries, "../../")
+    (dest / f"{slug}.md").write_text("\n".join(lines) + "\n", encoding="utf8")
+
+
+def detailed_ranking(rows):
+    path = ROOT / "integration/RANKING.md"
+    text = path.read_text(encoding="utf8")
+    by_id = {r["id"]: r for r in rows}
+    tiers = ["| First rank | Tier | Entries |", "|---:|---|---:|"]
+    lines = []
+    for tier, group in groupby(rows, lambda r: r["tier"]):
+        entries = list(group)
+        tiers.append(f"| {entries[0]['rank']} | [**{tier}. {entries[0]['tier_name']}**](#tier-{tier}) | {len(entries)} |")
+        lines += [f"## Tier {tier}", "", f"**{entries[0]['tier_name']}** — {len(entries)} contributions "
+                  " | [Back to tiers](#tiers)", "", *HEAD]
+        for r in entries:
+            detail = public_text(r["editorial_note"] or r["scope"], by_id)
+            related = r["related_id"]
+            if related:
+                other = by_id[related]
+                detail += f" [See {public_id(other)}]({row_link(other, '../')})."
+            lines.append(table_row(r, "../", detail))
+        lines.append("")
+    tiers.append(f"| | **Total** | **{len(rows)}** |")
+    text = block(text, "tiers", tiers)
+    path.write_text(block(text, "details", lines), encoding="utf8")
+
+
 def combined_overview():
     """Render the integration snapshot. A project can contain rows from both campaigns."""
     with (ROOT / "integration/ranking.tsv").open(encoding="utf8", newline="") as f:
@@ -83,74 +197,75 @@ def combined_overview():
                 raise ValueError(f"Invalid {rank} at position {offset}")
             offset += len(tied)
 
-    def pending(entries):
-        return sum(r["review"] == "PENDING" for r in entries)
+    if len({public_id(r) for r in rows}) != len(rows):
+        raise ValueError("Duplicate public ID")
+    for r in rows:
+        if r["status"] not in STATUS or bool(r["report"]) != (r["review"] != "PENDING"):
+            raise ValueError(f"Check proof status and review for {r['id']}")
 
-    def sign(r):
-        return r["rank"] + ("=" if int(r["tie_size"]) > 1 else "")
-
-    overview = ["| Collection | Original records | Added records | Combined records | Ranked contributions |",
-                "|---|---:|---:|---:|---:|"]
-    for label, shelf in COLLECTIONS + [("**Total**", "")]:
+    overview = [
+        "<table>", "<thead>",
+        '<tr><th rowspan="2" align="left">Collection</th><th colspan="3">Catalog entries</th>'
+        '<th rowspan="2">Ranked</th></tr>',
+        "<tr><th>Original</th><th>Added</th><th>Total</th></tr>", "</thead>", "<tbody>",
+    ]
+    for label, shelf in COLLECTIONS + [("Total", "")]:
         selected = [r for r in rows if not shelf or r["shelf"] == shelf]
         original = {r["catalog_id"] for r in selected if r["prior_main_rank"]}
         all_ids = {r["catalog_id"] for r in selected}
-        overview.append(f"| {label} | {len(original)} | {len(all_ids - original)} | {len(all_ids)} | {len(selected)} |")
-
-    tiers = ["| Tier | Places | Rows | Pending review | No Lean | 🟡 | 🟢 | ✅ |",
-             "|---|---:|---:|---:|---:|---:|---:|---:|"]
-    ranking = []
-    position = 1
-    for tier, group in groupby(rows, lambda r: r["tier"]):
-        entries = list(group)
-        heading = f"T{tier}. {entries[0]['tier_name']}"
-        anchor = heading.lower().replace(".", "").replace(" ", "-")
-        end = position + len(entries) - 1
-        tiers.append(tier_line(f"[{heading}](#{anchor})", f"{position}–{end}", entries))
-        position = end + 1
-        ranking += [f"### {heading}", "", "| Rank | Contribution | ID | Status | Review |",
-                    "|---:|---|---|:---:|---|"]
-        for r in entries:
-            title = re.sub(r"([\[\]|])", r"\\\1", r["contribution"])
-            label = r["id"] + (" · " + r["project_part"] if r["project_part"] else "")
-            if r["review"] == "PENDING":
-                path, status, report = r["source"], "—", "Pending"
-            else:
-                path, status = r["proposed_path"], r["status"]
-                verdict = {"VERIFIED": "Reviewed", "VERIFIED-AFTER-REPAIR": "Repaired",
-                           "SCOPE-CHANGED": "Revised scope", "GAP-OPEN": "⚠ Open gap",
-                           "REFUTED": "⚠ Refuted claims"}[r["review"]]
-                report = f"[{verdict}](review/reports/{r['report'].rsplit('/', 1)[-1]})"
-            ranking.append(f"| {sign(r)} | [{title}]({path}) | {label} | {status} | {report} |")
-        ranking.append("")
-    tiers.append(tier_line("**Total**", f"1–{len(rows)}", rows))
+        href = {"projects": "#project-ranking", "": "#all-results-by-rank"}.get(shelf, f"{shelf}/README.md")
+        overview.append(f'<tr><td><a href="{href}"><b>{label}</b></a></td>'
+                        f'<td align="right">{len(original)}</td><td align="right">{len(all_ids - original)}</td>'
+                        f'<td align="right"><b>{len(all_ids)}</b></td><td align="right">{len(selected)}</td></tr>')
+    overview += ["</tbody>", "</table>"]
+    tiers = tier_summary(rows)
+    ranking = ranking_table(rows, anchors=True)
+    detailed_ranking(rows)
 
     fields = ["| Field | Results | Methods | Partials | Self-posed | Project groups | Total |",
               "|---|---:|---:|---:|---:|---:|---:|"]
     for field, folder, title in FIELDS + [("", "", "**Total**")]:
-        counts = Counter(r["shelf"] for r in rows if not field or r["field"] == field)
-        name = f"[{title}](results/{folder}/README.md)" if field else title
+        entries = [r for r in rows if not field or r["field"] == field]
+        counts = Counter(r["shelf"] for r in entries)
+        name = f"[**{title}**](integration/fields/{folder}.md)" if field else title
+        if field:
+            intro = (f"**{len(entries)} contributions** including {counts['projects']} project chapters. "
+                     f"[Original field index](../../results/{folder}/README.md)")
+            write_index("fields", folder, title, intro, entries)
         fields.append(f"| {name} | {counts['results']} | {counts['bijections-and-methods']} | "
-                      f"{counts['partials']} | {counts['self-posed']} | {counts['projects']} | {sum(counts.values())} |")
+                      f"{counts['partials']} | {counts['self-posed']} | {counts['projects']} | **{len(entries)}** |")
 
-    projects = ["| Rank | ID | Project | Rows | Pending review | Highest contribution |",
-                "|---:|---|---|---:|---:|---|"]
+    projects = ["| Project | ID | Chapters | Highest rank |", "|---|---|---:|---:|"]
     order = (ROOT / "integration/PROJECTS.md").read_text(encoding="utf8")
+    with (ROOT / "catalog.tsv").open(encoding="utf8") as catalog:
+        legacy = {r["id"]: r["path"] for r in csv.DictReader(catalog, delimiter="\t")}
     seen = set()
-    for rank, key, title in re.findall(r"^\| (\d+=?) \| (P\d+) \| ([^|]+) \|", order, re.M):
+    for line in order.splitlines():
+        if not re.match(r"^\| \d+=? \| \[P\d+\]", line):
+            continue
+        rank, project, name, size, highest, reason = line.strip("|").strip().split(" | ")
+        key = project.split("]")[0][1:]
+        title = name.split("]")[0].strip("[*")
         entries = [r for r in rows if r["catalog_id"] == key]
-        if not entries or key in seen:
-            raise ValueError(f"Missing or duplicate project {key}")
+        if (not entries or key in seen or int(size) != len(entries)
+                or highest.split("]")[0][1:] != public_id(entries[0])):
+            raise ValueError(f"Check project row for {key}")
         seen.add(key)
+        intro = f"**Project rank {rank}** — {size} chapters.\n\n{reason}"
+        if key in legacy:
+            intro += f"\n\n[Original project guide](../../{legacy[key]})"
+        write_index("projects", key, f"{key}. {title}", intro, entries)
         first = entries[0]
-        link = f"[{first['id']}]({first['source']}) · {sign(first)}"
-        projects.append(f"| {rank} | {key} | {title} | {len(entries)} | {pending(entries)} | {link} |")
+        dest = f"integration/projects/{key}.md"
+        rank_label = rank if rank.endswith("=") else rank + "."
+        link = f"[{public_id(first)}]({row_link(first, '')}) (#{sign(first).rstrip('.')})"
+        projects.append(f"| **{rank_label}** [**{title}**]({dest}) | [{key}]({dest}) | "
+                        f"{size} | {link} |")
     if seen != {r["catalog_id"] for r in rows if r["shelf"] == "projects"}:
         raise ValueError("Project index does not match the ranking")
 
     counts = Counter(r["review"] for r in rows)
-    review = ["| Repository review | Contributions |", "|---|---:|"]
-    review.extend(f"| {name} | {n} |" for name, n in counts.most_common())
+    review = [" | ".join(f"**{n}** {name}" for name, n in counts.most_common() if name != "PENDING")]
     path = ROOT / "README.md"
     text = path.read_text(encoding="utf8")
     for name, body in (("overview", overview), ("rank-bands", tiers), ("ranking", ranking),
@@ -158,14 +273,6 @@ def combined_overview():
         text = block(text, name, body)
     path.write_text(text, encoding="utf8")
     print(f"Combined README rebuilt with {len(rows)} contributions and {len(seen)} projects")
-
-
-def tier_line(label, places, entries):
-    counts = Counter(r["status"] for r in entries)
-    partial, assisted, full = (counts[icon] for icon in LEAN)
-    no_lean = len(entries) - partial - assisted - full
-    pending = sum(r["review"] == "PENDING" for r in entries)
-    return f"| {label} | {places} | {len(entries)} | {pending} | {no_lean} | {partial} | {assisted} | {full} |"
 
 
 def main():

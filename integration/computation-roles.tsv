@@ -1,0 +1,67 @@
+id	icon	scripts	basis
+R001	⚙️	research/ehrhart/check.py	Supplementary checks for examples or identities.
+R002	⚙️	research/algebranew/check_window.py	Supplementary checks for examples or identities.
+R003	⚙️	research/algebranew/check_hitting.py	Supplementary checks for examples or identities.
+R004	⚙️	research/algebranew/check_hitting.py	Supplementary checks for examples or identities.
+R007	⚙️	research/early/partitions/check.py	Supplementary checks for examples or identities.
+R011	🖥️	research/early/acz/check.py | research/early/acz/equal_small.py	Integer exclusions for t from 9 through 255 and small equality cases.
+R014	🖥️	research/early/laggard/check.py	The tighter interval for the laggard coefficient uses exact twelve-rival integrals.
+R018	⚙️	research/early/extensions/resonance.py	Supplementary checks for examples or identities.
+R019	⚙️	research/early/extensions/sparse_check.py | research/early/extensions/switch_check.py	Supplementary checks for examples or identities.
+R032	⚙️	research/early/patterns/kincheck.py	The Kinser test concerns a separate obstruction. The ranked threshold formula does not use it.
+R036	🖥️	research/early/towers/boundary.py | research/early/towers/check.py | research/early/towers/four.py	Finite boundary and four-level estimates use exhaustive rational checks.
+R047	⚙️	research/algebra/check.py	Supplementary checks for examples or identities.
+R054	🖥️	research/early/threshold/check.py | research/early/threshold/grid.py	The quadratic grid bound uses 43 checked identities.
+R056	🖥️	research/early/ultra/certificate.py | research/early/ultra/profile_check.py	Narrow exponent bounds use interval certificates. The wider bounds are analytic.
+R061	⚙️	research/early/mixed/check.py	Supplementary checks for examples or identities.
+R072	⚙️	research/early/cutsets/check.py	Finite colex tests and exploratory quadrature. The characterized constant does not require the decimal.
+R073	⚙️	research/early/multicover/check.py	Supplementary checks for examples or identities.
+R075	⚙️	research/horizon/check.py	Supplementary checks for examples or identities.
+R076	⚙️	research/newprob/check.py	Supplementary checks for examples or identities.
+R078	⚙️	research/early/squares/check.py	Supplementary checks for examples or identities.
+R079	⚙️	research/early/regular/check.py	Supplementary checks for examples or identities.
+R080	⚙️	research/early/tuples/check.py	Supplementary checks for examples or identities.
+R081	⚙️	research/early/extensions/check.py	Supplementary checks for examples or identities.
+R088	⚙️	research/early/digraph/check.cpp	Supplementary checks for examples or identities.
+R092	⚙️	research/algebranew/check.py	Supplementary checks for examples or identities.
+R096	⚙️	research/early/larcher/check.py	Supplementary checks for examples or identities.
+R097	⚙️	research/early/booksize/check.py	Supplementary checks for examples or identities.
+R099	⚙️	research/early/grids/check.py	Supplementary checks for examples or identities.
+R100	⚙️	research/early/batch/check.py	Supplementary checks for examples or identities.
+R101	⚙️	research/asymptotic/cayley/verify.py	Checks an explicit coefficient table. The general recursion does not use the table.
+R102	🖥️	research/early/fractional/abundo_check.py	The extension through 3/10 uses an integer interval certificate.
+R104	⚙️	research/graphs/check_four.py	The earlier small-case check is retained for comparison.
+R106	⚙️	research/early/periods/check.py | research/early/periods/oscillation.py	The period-set asymptotic does not require the separate numerical last-border oscillation certificate.
+R112	🖥️	research/spectral26/verify.py	The transition brackets use rational bisection and comparisons.
+R114	⚙️	research/early/grids/check_single.py	Supplementary checks for examples or identities.
+R117	🖥️	research/enumeration/checks/replay.py	The parity asymptotics use the finite rational inequalities in the replay.
+R118	⚙️	research/dynamics/check.py	Small stack tests supplement the conjugacy and finite order proofs.
+R119	⚙️	research/fresh/check.py	Supplementary checks for examples or identities.
+R120	⚙️	research/additive/checks/rounding.py | research/additive/quadratic/check_subquadratic.py	Supplementary checks for examples or identities.
+R126	⚙️	research/algebra/hafcheck.py	Supplementary checks for examples or identities.
+R130	⚙️	research/folded-cubes/checks/replay.py	Supplementary checks for examples or identities.
+R133	⚙️	research/early/books/check.py	Supplementary checks for examples or identities.
+R136	🖥️	research/early/acz/check.py | research/early/acz/equal_small.py | research/early/acz/weighted_check.py	Uses the finite exclusions in R011. The additional weighted check is supplementary.
+R139	⚙️	research/extremal/checks/identities.py	Supplementary checks for examples or identities.
+R140	⚙️	research/polyhedral/check.py	Supplementary checks for examples or identities.
+R142	⚙️	research/numbers/check.py	Supplementary checks for examples or identities.
+R148	⚙️	research/enumeration/checks/replay.py	Reproduces the five initial path counts, also directly enumerable.
+R149	⚙️	research/words/check.py	Supplementary checks for examples or identities.
+R150	⚙️	research/fresh/timer_check.py	Supplementary checks for examples or identities.
+R152	⚙️	research/early/periods/hierarchy.py	Supplementary checks for examples or identities.
+R153	⚙️	research/early/necklaces/semi-check.py	Supplementary checks for examples or identities.
+R155	⚙️	research/matroid/check_panzer.py	Supplementary checks for examples or identities.
+R156	🖥️	research/geom26/check.py	The low-dimensional constructions use finite rank and choice tests.
+R159	⚙️	research/fresh/check.py	Supplementary checks for examples or identities.
+R161	⚙️	research/early/cliquegrid/check.py	Supplementary checks for examples or identities.
+R164	🖥️	research/early/star/check.py	The stated numerical coefficient uses rational inequalities for the split and events.
+R166	🖥️	research/newanalysis/verify.py	Strict concavity uses 2,500 interval boxes.
+R169	⚙️	research/numbers/check.py	Supplementary checks for examples or identities.
+R171	🖥️	research/early/rooks/checkcover.py | research/early/rooks/verify_flags.py	A finite six-vertex certificate is used for the lower bound.
+R174	⚙️	research/polyhedral/check_fibers.py	Supplementary checks for examples or identities.
+R176	⚙️	research/extremal/checks/identities.py	Supplementary checks for examples or identities.
+R177	🖥️	research/enumeration/checks/laudone.py	Finite path states and inequalities are checked in the Laudone certificate.
+R181	⚙️	research/polyhedral/check_matching.py	Supplementary checks for examples or identities.
+R183	🖥️	research/probability/checks/replay.py | research/probability/checks/trinomials.py	The three-point extension uses exact polynomial gcd tests.
+R184	🖥️	research/probability/checks/four.py	The reduced-gap-four case relies on the exact common-root test.
+R188	⚙️	research/diophantine/period_two.cpp	Implementation for counting examples. Complexity bounds follow from the algorithm.
