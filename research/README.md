@@ -588,6 +588,10 @@ The [block decomposition](early/digraph/triangle-fans.md) gives a relative equiv
 
 The [C++17 checker](early/digraph/check.cpp) compares direct enumeration with the block formula at every arc count through six vertices, including the first case with two nontrivial blocks. It also checks the totals against [OEIS A130768](https://oeis.org/A130768).
 
+## 124. Nonrepetitive chromatic roots
+
+[Sivaraman’s 2017 question](https://web.math.princeton.edu/~pds/barbados17/openproblems2017.html) asks about these roots for planar graphs. The [density proof](early/thue/DENSITY.md) uses the polynomial formula of Wave 12.3 to give a sharp diameter threshold for trees. The [source notes](early/thue/SOURCES.md) distinguish this conclusion from the separate question of computing the polynomial for arbitrary trees.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.

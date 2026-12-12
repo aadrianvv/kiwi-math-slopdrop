@@ -67,6 +67,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Spacing of integrated Brownian persistence exponents](early/fractional/order.md) | Strict decrease including [fractional Gaussian noise](early/fractional/multiplicity.md), sharp orders for the limiting and successive gaps, and separation from fractional Brownian persistence for all $H\ne1/2$ in $(0,1)$. |
 | 2 | [Sparse relative expanders](early/affine/affine.md) | Sharp size for a range of coefficient bounds, with $(\log p)^{o(1)}$ maps sufficient for an absolute gap. |
 | 2 | [Digital net discrepancy lower bounds](early/netlower/general.md) | Sharp for bounded quality in fixed base, and the conjectured logarithmic power up to iterated logarithms for arbitrary linear generating matrices. |
+| 2 | [Nonrepetitive chromatic roots](early/thue/DENSITY.md) | Density in the whole complex plane already for trees of diameter at most five. Diameter four has a uniform zero-free region. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |
