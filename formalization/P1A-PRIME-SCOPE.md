@@ -41,6 +41,12 @@ toolchain and mathlib revision. Entry: `KiwiLean.P1aPrimePartitions`.
   theorem takes only the capped-point topological property as an input;
   no existence or continuity of balanced power weights is assumed there.
 
+- The actual heavy and light test arrays are continuous, compatible with
+  relabeling, and meet the row and column caps. A simultaneous zero implies
+  the required capped witness mass. The clone complex also has a
+  kernel-checked nonzero equivariant ray map, with both coordinate families
+  centered as in the reduced representations.
+
 ## Not checked
 
 - Constructing the smoothed site-indexed power diagram, proving its
