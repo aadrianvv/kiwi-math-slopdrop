@@ -436,6 +436,14 @@ The [complement decomposition](early/densebooks/PROOF.md) gives the correction $
 
 The [weighted extension](early/acz/weighted.md) gives the sharp universal product bound and the equality cases when every cross intersection has weight $T$ for given positive element weights. The parameter $t$ is the minimum number of elements in any subset of weight $T$. The proof uses the earlier finite check in §71. There is also an independent [small-instance enumeration](early/acz/weighted_check.py).
 
+## 89. Rank persistence for competing random walks
+
+The [rank proof](early/ranks/ranks.md) treats the two scaling questions in [Ben-Naim and Krapivsky (2010)](https://arxiv.org/abs/1009.0239). The circular-cone formula is asymptotically exact for bulk leadership ranks. For origin crossings the limit instead uses a stationary Gaussian process with arcsine covariance, and at the median exceeds $1/(2\log 2)$. The [joint survival curves](early/ranks/crossover.md) treat Brownian and sequential lattice walks. See [scope and priority](early/ranks/PRIOR.md).
+
+## 90. Rare and majority events for the number of positive walkers
+
+The [rare-event argument](early/ranks/rare.md) gives a proposed asymptotic equivalent for the exponent of avoiding the negative orthant, $K(1)N^2 2^{-N}$ with $0<K(1)<\infty$, and a joint limit in time and dimension. It covers the whole lower tail of the rank problem. On the other side the [majority proof](early/ranks/majority.md) gives the variational limit and its precise behavior down to the central window. See [prior work](early/ranks/PRIOR.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.

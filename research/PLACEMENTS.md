@@ -29,6 +29,8 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Limiting law for recursive separable subsequences](early/ultra/limit.md) | Every sign bias, including the Pemantle–Peres walk. A [shared almost sure limit](early/ultra/coupling.md) for tree growth and sampling from its permuton at every bias. |
 | 1 | [The Brownian laggard exponent](early/laggard/laggard.md) | A Brown–Resnick formula for $\gamma_N\sim C(\log N)/N$, with [certified estimates](early/laggard/trials.md) $1.422036\le C\le1.449329$, contradicting the predicted coefficient one. |
 | 1 | [Erdős 983(ii), prime supports](early/support/PROOF.md) | Proposed growth exponent on every polynomial excess scale and [sharp equivalence](early/support/sharp.md) for excess $o(n^{1/3}/\log n)$. A full equivalent remains open. |
+| 1 | [Rank persistence limits](early/ranks/ranks.md) | The two 2010 scaling functions of Ben-Naim and Krapivsky, a strict gap for origin crossings and [joint survival curves](early/ranks/crossover.md). |
+| 1 | [First hitting of a high-dimensional orthant](early/ranks/rare.md) | Positive limiting coefficient at scale $N^2 2^{-N}$ for the survival exponent. Full lower tail including a fractional Brownian limit and deterministic starts. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 2 | [Optimal star discrepancy with Poisson correlations](dynamics26/PROOF.md) | Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. |
@@ -90,6 +92,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 12 | [Gaps for binary quadratic forms](early/forms/PROOF.md) | Uniform in fundamental discriminants up to a power of $\log X$, with a growing gap coefficient for a single genus at typical discriminants. |
 | 12 | [Random interval orders](early/extensions/interval.md) | Almost sure normalized root $1/4$ for the 2016 question on independent endpoints. |
 | 12 | [Weighted constant cross intersections](early/acz/weighted.md) | Sharp product and equality classification in terms of the minimum cardinality realizing the prescribed sum among all subsets. |
+| 12 | [Majority persistence](early/ranks/majority.md) | One-dimensional variational rate for fixed fractions and a sharp moderate-deviation coefficient. |
 | 14 | [Coplanarity thresholds](extremal/six.md) | Five and six points forced in ambient dimension five. |
 | 14 | [Binary extension complexity](polyhedral/PROOF.md) | Dimension 31 and complexity 52 with a square costing at most 103. Lee already reports binary non-additivity. |
 | 14 | [Metric quadratic discrepancy](early/quadratics/PROOF.md) | Simultaneous lower coefficients and shifted windows in any fixed dimension. Two-sided bounds up to logarithms for arbitrary prescribed perturbations with [one](early/quadratics/onereal.md) or [two](early/quadratics/perturbation.md) random coefficients. |
