@@ -574,6 +574,10 @@ The [difference argument](early/necklaces/PROOF.md) addresses [Hofer and Larcher
 
 The [full-family proof](early/affine/PROOF.md) addresses [Ma, Tang and Xu, Remark 1.3](https://arxiv.org/abs/2605.13454) with sharp simultaneous and averaged bounds. The [sparse version](early/affine/affine.md) gives the optimal order $\log p/\log K$ for a fixed positive gap in its stated range of short coefficients. In particular $(\log p)^{o(1)}$ maps suffice. This quantifies a question of [Manners (2012)](https://mathoverflow.net/q/91657) after Tao's negative answer for bounded size. The unrestricted optimal number remains open. See [prior comparisons](early/affine/affine-prior.md).
 
+## 122. Star discrepancy for every digital net in fixed base
+
+For [Larcher (2014), Open Problem 17](https://arxiv.org/abs/1407.2380), the [first-difference proof](early/netlower/general.md) gives the sharp order for the class of digital sequences with bounded quality parameter. For arbitrary linear generating matrices in dimension $d\ge2$ it proposes $ND_N^*\gg(\log N/(\log\log N)^2)^d$ infinitely often. The iterated-logarithm loss in this general case remains. See the [distinction from adaptive digit constructions](early/netlower/sources.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
