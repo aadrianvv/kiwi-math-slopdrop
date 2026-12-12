@@ -442,7 +442,7 @@ The [rank proof](early/ranks/ranks.md) treats the two scaling questions in [Ben-
 
 ## 90. Rare and majority events for the number of positive walkers
 
-The [rare-event argument](early/ranks/rare.md) gives a proposed asymptotic equivalent for the exponent of avoiding the negative orthant, $K(1)N^2 2^{-N}$ with $0<K(1)<\infty$, and a joint limit in time and dimension. It covers the whole lower tail of the rank problem. On the other side the [majority proof](early/ranks/majority.md) gives the variational limit and its precise behavior down to the central window. See [prior work](early/ranks/PRIOR.md).
+The [rare-event argument](early/ranks/rare.md) gives a proposed asymptotic equivalent for the exponent of avoiding the negative orthant, $K(1)N^2 2^{-N}$ with $0<K(1)<\infty$, and a joint limit in time and dimension. It covers the whole lower tail of the rank problem. An [all-time relative estimate](early/ranks/orthant.md) handles arbitrary nonnegative starts with at least one positive coordinate and unequal variances. On the other side the [majority proof](early/ranks/majority.md) gives the variational limit and its precise behavior down to the central window. See [prior work](early/ranks/PRIOR.md).
 
 ## 91. Prime supports when almost every integer is present
 
@@ -451,6 +451,10 @@ The [deletion argument](early/support/near-full.md) addresses the last paragraph
 ## 92. Linear extensions beyond exponential rates
 
 The [volume argument](early/extensions/polynomial.md) gives proposed relative equivalents for both McDiarmid–Penman–Iliopoulos extrema at every fixed interior density. See the [reciprocal case](early/extensions/reciprocal.md), [three or more parts](early/extensions/profile.md) and [two parts](early/extensions/two.md). In the last case the two normalized counts can have product tending to $27/25$ along a residue class. See the [example check](early/extensions/resonance.py) and [sources](early/extensions/prefactor-prior.md). This refines the earlier [rate result](early/extensions/entropy.md).
+
+## 93. Brownian motion avoiding the lowest ranks
+
+The [bottom-rank proof](early/laggard/bottom.md) extends §84 from a single rank to every $k=o(n)$, allowing any fixed positive ratio of tag to rival variances. At equal variances the exponent is asymptotic to $(k/n)\log(n/k)$ for growing $k$, with a strictly larger coefficient for fixed $k$. The [next term](early/laggard/crossover.md) for the limiting coefficients takes population size to infinity first. See [prior work](early/laggard/bottom-prior.md).
 
 ## Reproduction and overlap checks
 

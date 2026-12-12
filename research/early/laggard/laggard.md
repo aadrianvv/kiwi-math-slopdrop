@@ -132,3 +132,5 @@ $$
  H(L)\ge1+L/2+\eta p\lfloor L/4\rfloor/2 .
 $$
 This proves $2c_*>1$ and completes (1).
+
+For avoiding $k=o(n)$ bottom ranks with general tag diffusivity see [the rank extension](bottom.md) and [the large-$k$ correction](crossover.md).
