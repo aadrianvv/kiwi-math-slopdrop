@@ -145,3 +145,7 @@ Divide by the size probabilities and use $T=\log M+\log c+o(1)$ and (3). For com
 ## Scope
 
 We checked the two project collections, arXiv, zbMATH, Crossref and DataCite including theses, Zenodo, GitHub README results and available Semantic Scholar citations for graphical partitions, graphicality, Pittel, partition comparability, dominance and persistence. [Blum (2021)](https://arxiv.org/abs/2103.03196) uses Frobenius coordinates for upper and lower bounds. [Levy (2025)](https://arxiv.org/abs/2510.00007) imposes restrictions on parts. We found no earlier equivalent for either unrestricted probability. Some citation and database queries were rate limited and the searches do not establish priority.
+
+## Two nearby counting models
+
+[Counting graphic sequences via integrated random walks](https://arxiv.org/abs/2301.07022) fixes the number of vertices and allows the total degree to vary. Here the total degree is fixed and the number of parts varies. [Entangled states are typically incomparable](https://arxiv.org/abs/2406.03335) concerns the order on random spectra from Haar states. Neither sampling law is uniform on integer partitions of a fixed integer.

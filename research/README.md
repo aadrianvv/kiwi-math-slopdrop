@@ -536,7 +536,7 @@ For [Ford, §1.6(iii)](https://arxiv.org/pdf/math/0401223#page=14), the [complem
 
 ## 113. No real roots for finite Gaussian Kac polynomials
 
-For even degree $n$ and independent standard real Gaussian coefficients, the [polynomial proof](early/kac/PROOF.md) gives a probability asymptotic to $C n^{-3/4}$ with $0<C<\infty$. It includes generalized power weights and a [stationary persistence theorem](early/kac/blocks.md). The new claim is convergence of the normalized probability. See [Schehr and Majumdar (2008), (51)–(56)](https://arxiv.org/pdf/0803.4396#page=10) and the [comparison with prior work](early/kac/PRIOR.md), including the known infinite-series prefactor.
+For even degree $n$ and independent standard real Gaussian coefficients, the [polynomial proof](early/kac/PROOF.md) gives a probability asymptotic to $C n^{-3/4}$ with $0<C<\infty$. It includes generalized power weights and a [stationary persistence theorem](early/kac/blocks.md). The proposed advance is convergence of the normalized probability for finite polynomials. See [Schehr and Majumdar (2008), (51)–(56)](https://arxiv.org/pdf/0803.4396#page=10) and the [comparison with prior work](early/kac/PRIOR.md), including the known infinite-series prefactor.
 
 ## 114. Strict spacing of integrated Brownian persistence exponents
 
