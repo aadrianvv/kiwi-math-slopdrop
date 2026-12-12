@@ -19,27 +19,47 @@ new observation is that many short subwords of canonical shortest
 representations must have distinct values, while a single modular
 obstruction constrains their union.
 
-## Setup
+## An elementary cyclic growth bound
 
-Fix $N=\lfloor cH^2/\log H\rfloor$ with $c>0$ a sufficiently small
-absolute constant. We count size sequences on $\lceil H/2\rceil\le h\le H$.
-For $|2A|\le L=\lfloor H/10\rfloor$, the number of possible sets $A$ is
-at most $2^{L/2+o(L)}$ by Liu, Mattos and Szabó,
-[On the number of sets with small sumset](https://arxiv.org/abs/2407.04492),
-Theorem 1.4 with $Y=[0,N]\cap\mathbb Z$ and $G=\mathbb Z$. The only finite
-subgroup has order one and $L/(\log(N+1))^2\to\infty$.
-
-For $|2A|>L$ normalize by translation and division by the gcd of differences,
-preserving all sizes. Write $0=\min A$ and $D=\max A\le N$. Recall that if
-$U$ generates a finite cyclic group and contains zero then
+Suppose $U$ generates a finite cyclic group $G$ and contains zero. Then
 $$
 kU\ne G\quad\Longrightarrow\quad |kU|\ge k|U|/2 .
 $$
-Indeed, the stabilizer $J$ of $kU$ is then proper, and Kneser's theorem
-gives $|kU|\ge|J|+k(|U+J|-|J|)$ with $|U+J|\ge 2|J|$.
+This consequence of Kneser's theorem also has a short proof by the
+minimal-set method. We may assume $U\ne G$. Among nonempty $X\subset G$
+with $X+U\ne G$, minimize $|X+U|-|X|=\lambda$, and among minimizers
+take one of smallest cardinality, denoted by $J$. Translate it to contain
+zero. Put $Y=-(G\setminus(J+U))$. Since $Y+U$ misses $-J$, we have
+$|Y+U|-|Y|\le |G|-|J|-|Y|=\lambda$. Thus $Y$ is also a minimizer,
+and $2|J|+\lambda\le |G|$.
 
-Put $R=2\lceil6N/L\rceil=o(H)$. The image of $2A$ modulo $D$ generates,
-contains zero and has size $>L/3$ since $2A\subseteq[0,2D]$. Hence $RA$
+For $g\in J$, let $I=J\cap(J+g)$ and $W=J\cup(J+g)$. We have
+$g\in I$ and $I+U\ne G$, so $|I+U|\ge |I|+\lambda$. Also
+$$
+|W+U|+|I+U|\le 2|J+U|.
+$$
+Thus $|W+U|\le |W|+\lambda<|G|$. Applying the minimum to $W$
+forces equality for $I$, and minimal cardinality gives $I=J$. Hence
+$J$ is a subgroup. Since $U$ generates $G$, $J+U$ contains at least
+two cosets, giving $\lambda=|J+U|-|J|\ge |U|/2$. Apply this growth
+bound successively starting at $\{0\}$ to get the assertion.
+
+## A uniform encoding of late size sequences
+
+We prove the stronger counting statement that for $1\le N\le H^2$ the
+number of distinct size sequences $(|hA|)_{\lceil H/2\rceil\le h\le H}$
+from subsets of $[0,N]\cap\mathbb Z$ is at most
+$$
+2^{O((1+N/H)\log H)}.
+$$
+Assume $H$ sufficiently large. Set $L=\lceil1024N/H\rceil$.
+If $|A|\le L$ just record the set, using $O((1+N/H)\log H)$ bits.
+Otherwise normalize by translation and division by the gcd of differences,
+preserving all sizes. Write $0=\min A$ and $D=\max A\le N$.
+
+Put $R=\lceil 2N/L\rceil\le H/512+1$. The image of $A$ modulo $D$
+generates, contains zero and has size $|A|-1\ge L$. By the cyclic
+growth bound $RA$
 covers every residue modulo $D$. Adding copies of $D$ and padding with
 zeros gives
 $$
@@ -82,7 +102,7 @@ $b=\lfloor(Tm-kD)/D\rfloor$ and take $z\in kA$ congruent to
 $Tm-bD$ modulo $m$. Then $0\le Tm-bD-z<(k+1)D$.
 Consequently $Tm$ is represented by $b$ copies of $D$, the $k$ terms
 of $z$ and fewer than $4T/100$ copies of $m$. This contradicts
-minimality, since $b<R=o(T)$ and $k<3T/100$.
+minimality, since $b<R<T/8$ and $k<3T/100$.
 
 ## Simultaneous compression of all long words
 
@@ -144,9 +164,32 @@ so padding with zeros finishes the representation. The opposite
 inclusion follows from $A'\subseteq A$.
 
 Recording the two retained subsets, or a constant count as appropriate,
-and $D$ takes $O((N/H+1)\log H)=O(cH)+o(H)$ bits, with absolute
-constants. These data determine every suffix size. Take $c$ small
-enough that there are at most $2^{H/8}$ such codes. Including the
-small-sumset case and squaring gives fewer than $2^{H/2}$ pairs of
-suffix size sequences, whereas the required number of strict suffix
-patterns is at least $2^{H/2}$. This proves the claimed bound.
+and $D$ takes $O((N/H+1)\log H)$ bits. These data determine every suffix
+size, proving the uniform counting statement.
+
+Finally take $N=\lfloor cH^2/\log H\rfloor$. For sufficiently small
+absolute $c>0$ the encoding uses fewer than $H/8$ bits for large $H$.
+There are therefore fewer than $2^{H/2}$ pairs of suffix size sequences,
+while the required number of strict suffix sign patterns is at least
+$2^{H/2}$. This proves the claimed lower bound.
+
+## Sharp count below the quadratic scale
+
+Write $S(N,H)$ for the number of distinct suffix size sequences above.
+For each fixed $0<\varepsilon<1$, uniformly for
+$H\le N\le H^{2-\varepsilon}$ and sufficiently large $H$,
+$$
+\log S(N,H)=\Theta_\varepsilon\big((N/H)\log H\big).
+$$
+The upper bound was just proved. For the lower bound first take
+$N\ge 96(H+1)$ and put $p=\lfloor N/(48(H+1))\rfloor$. For each
+$p$-element subset of the suffix prescribe $m_h=1$ there and $m_h=0$
+at all other times $1\le h\le H$. The [existing signed-difference construction](../../../partials/audit-b8-sumset-race-diameter-bounds/supporting/QUADRATIC-DIAMETER-SUMSET-RACES.md)
+realizes $|hA|-|hB|=m_h$ with both sets in an interval of diameter
+at most $24(H+1)(p+1)\le N$. Thus with $n=\lfloor H/2\rfloor+1$,
+$$
+S(N,H)^2\ge\binom np\ge(n/p)^p .
+$$
+Here $p\ge N/(96(H+1))$ and $n/p\ge 24H^\varepsilon$, as required.
+For $H\le N<96(H+1)$ the intervals $[0,d]\cap\mathbb Z$ for
+$0\le d\le N$ already give $N+1$ distinct sequences.
