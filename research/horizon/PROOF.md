@@ -118,6 +118,9 @@ Next choose edges of $S$ until the number of incident vertices first exceeds $t$
 
 ## Scope and provenance
 
+[Ge, Conjecture 1.3](https://math.mit.edu/documents/spur/2022Ge.pdf#page=1) also asks for stability. We address size and equality in the stated range and leave stability open. For triple systems see [Mani and Zhang, Question 1.6](https://math.mit.edu/research/highschool/primes/materials/2024/Mani-Zhang.pdf#page=3) and [Badalov](https://doi.org/10.6084/m9.figshare.35188636) for finite five-clique cases. The [pattern supplement](patterns.md) treats non-complete targets and agreement on a block.
+
+
 The fixed-$k$ question already follows from the interior case and the cited graph theorem. The endpoint lemma makes the threshold uniform. This argument leaves small $t$ open except for previously known cases. Fang and Huang cite Mani and Zhang for the tetrahedron. A bounded arXiv search on clique-, tetrahedron- and $K_t$-intersecting families, and a check of the local catalogs, turned up no other answer to Question 7.2. This is a proposed proof, with no external review or claim of established priority.
 
 **Finite check.** Running [check.py](check.py) with Python 3 compares the recursion in (3) against direct enumeration of all color partitions, as exact polynomials. The two computations agreed for all 34,845 nonempty hypergraphs with $(n,k)$ among $(5,2),(5,3),(5,4),(5,5),(6,4)$. This checks the quotient identity on these instances only.

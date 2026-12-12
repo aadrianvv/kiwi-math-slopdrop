@@ -10,6 +10,8 @@ is attainable at **each** sufficiently large fixed total of chips. The primitive
 
 The growth order for the number of periods on bounded-degree graphs is sharp on the exponential scale. On $v$ vertices the [normalization bound](PROOF.md) is $\binom{2|E|+v}{v}=2^{O(v)}$ for bounded degree. It bounds every period and therefore their number. The large periods in this construction come from the dynamics even though the balance equations have tiny primitive solutions.
 
+The [timer variant](timer.md) improves the progression to every even period up to an exponential bound. For earlier uses of Boolean gates and computation in chip-firing see [Bitar and Goles](https://doi.org/10.1016/0304-3975(92)90316-8), [Goles and Margenstern](https://doi.org/10.1016/S0304-3975(95)00242-1) and the historical account in [Jiang](https://arxiv.org/abs/1003.0943). [Ndoundam, Tchuente and Tadonki](https://arxiv.org/abs/1007.0381) give intervals of even periods for a related sink-reversal process on hypercubes. Their cube has exponentially many vertices in its dimension.
+
 ## 1. Two alternating layers
 
 Consider a synchronous Boolean map on a layer $A$, factored through a layer $B$ of auxiliary bits. Each gate of $B$ takes a threshold of bits in $A$, then each gate of $A$ takes a threshold of bits in $B$. Each gate has a positive number of distinct inputs and a threshold $1\le l_i\le a_i$ where $a_i$ is its number of inputs. All input and output degrees are bounded by a constant. Assume there is a periodic trajectory $x(k)$ of least period $L$ in $A$ with at least one coordinate constant along the trajectory. Write $y(k)$ for the corresponding output of $B$, so the second set of gates takes $y(k)$ to $x(k+1)$.

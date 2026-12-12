@@ -2,6 +2,8 @@
 
 These are AI-assisted proposals on `work-research`. The drafts have been reviewed internally. Selected arguments have finite checks below. They have no Lean certification or external peer review. They are outside the public catalog and ranking.
 
+[Estimated placements by contribution](PLACEMENTS.md) use the pre-session ranking as a comparison.
+
 ## 1. Coplanar points on smooth submanifolds
 
 [Green, Problem 73](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=35) asks whether sufficiently high ambient dimension forces five coplanar points on a smooth codimension-two submanifold. [Sarkar](https://arxiv.org/abs/2610.14032) proves this for all $n\ge6$ and gets six points for $n\ge7$. He also discusses earlier results of Makeev and Karasev–Volovikov. The large-dimension question was already answered.
@@ -92,6 +94,8 @@ The [minimum-period theorem](fresh/stability.md) gives an exact formula at every
 
 The [period spectrum](fresh/spectrum.md) gives bounded-degree strongly connected orientations with exponentially many different least periods at the same chip total, even with primitive firing counts in $\{1,2\}$. This is a separate extension using a two-layer threshold circuit.
 
+The [timer construction](fresh/timer.md) realizes every even period through $2^{b+1}$ on one bounded-bandwidth graph of $O(b)$ vertices at every fixed total above twice the number of arcs. Odd periods are impossible there at those totals.
+
 ## 13. Online carpooling
 
 The [prefix discrepancy draft](external/carpooling.md) proposes the sharp order
@@ -109,6 +113,8 @@ The [grid proof](incidence/PROOF.md) proposes at least $(2+c)n$ points in the $n
 The [third matching](incidence/third.md) strengthens this to $(13/6-o(1))n$. It estimates high moments of the admissible degrees conditional on old partners along lines and across perpendicular bisectors. The details of the joint matching tests are the main review priority.
 
 Two further weight choices give [more than $2.1936n$](incidence/sharper.md) and [more than $2.235n$](incidence/biased.md) points. The latter uses the positions of the old partners in the same row and column. Its four degree bounds use a finite rational certificate.
+
+The [strongest grid bound](incidence/boxes.md) gives $(2+101/297-o(1))n$, in particular more than $2.34n$ for large $n$. It uses a table of joint weights for the row and column partners and separate weights on the two diagonals. Its [finite certificate](incidence/verify_boxes.py) proves the numerical estimates.
 
 ## 15. Disjoint covering systems
 
@@ -130,6 +136,8 @@ The [clique-intersection draft](horizon/PROOF.md) proposes [Fang and Huang’s Q
 
 The [separated-block theorem](horizon/separated.md) gives a partial solution of the Chung–Frankl–Graham–Shearer translate-intersection conjecture. For sufficiently large $m$, if any two distinct translates of the $m$-point pattern differ by at least $400\log_2 m$ deletions, the conjectured sharp density follows in every finite group. In cyclic groups the one-family bound follows for almost all patterns of size $m$, uniformly over the group size. The proof tunes all overlapping block marginals simultaneously.
 
+The [typical target theorem](horizon/patterns.md) covers almost every labelled $k$-uniform hypergraph on $t$ vertices for $3\le k\le t-3$, with a single conclusion valid for every ambient size. Its final section treats agreement on a copy. The [close-translate extension](horizon/close.md) covers the one-family inequality for certain groups of blocks that can differ by one deletion inside a group. It requires separation between groups and compatible binary codes.
+
 ## 19. Neighbourly codes
 
 The [code theorem](topology/PROOF.md) proposes the exact size $3\cdot 2^{k-2}$ and uniqueness up to symmetries for every weight $k\ge 2$. [Grytczuk, Kisielewicz and Przesławski](https://arxiv.org/abs/2611.35194v1) already established the size through eight and [Eriksson](https://doi.org/10.5281/zenodo.24731706) the uniqueness through seven. The critical new estimate counts only incidences outside private pairs.
@@ -137,6 +145,14 @@ The [code theorem](topology/PROOF.md) proposes the exact size $3\cdot 2^{k-2}$ a
 ## 20. Irrationality exponents for first-order Mahler equations
 
 The [Mahler draft](transcendence/PROOF.md) proposes rationality and base independence of the exponent at all irrational integer specializations under its convergence assumptions, extending [Badziahin](https://arxiv.org/abs/1806.02946) and [Rajchert](https://arxiv.org/abs/2411.10733). The [algorithm](transcendence/EFFECTIVE.md) gives arbitrary precision and exact termination when the exponent exceeds two. Deciding equality with two, higher-order equations and the general automatic-number question remain open here.
+
+## 21. Tamari rowmotion
+
+The [stack conjugacy](dynamics/PROOF.md) addresses [Adenbaum et al., Conjecture 6.8](https://arxiv.org/abs/2609.12983). It gives matching time averages whenever either converges, including all rational and almost all real points. The [staircase calculation](dynamics/order.md) gives exact order $2p$ for semilength $p\ge3$, including the classical Tamari case. Existence of every irrational orbit average for arbitrary paths is left open.
+
+## 22. Counting Eulerian orientations
+
+The [orientation draft](asymptotic/Eulerian-orientations.md) proposes the optimal order for the minimum number of Eulerian orientations over $d$-regular pseudographs at every fixed even $d\ge4$. The correction to the exponential term has order $\sqrt{n/\log n}$. [Srimani, Verstraëte and Yang, Section 7](https://arxiv.org/abs/2611.29726v1) ask for this as a first step. The explicit constant of Conjecture A remains open.
 
 ## Reproduction and overlap checks
 
@@ -151,7 +167,11 @@ python3 research/words/check.py
 python3 research/folded-cubes/checks/replay.py
 python3 research/additive/checks/rounding.py
 python3 research/additive/quadratic/check_subquadratic.py
+python3 research/fresh/timer_check.py
+python3 research/dynamics/check.py
+python3 research/horizon/check.py
 python3 research/incidence/check.py
+python3 research/incidence/verify_boxes.py
 python3 research/numbers/check.py
 python3 research/analytic/check.py
 python3 research/enumeration/checks/replay.py
@@ -163,6 +183,6 @@ python3 research/probability/checks/trinomials.py
 python3 research/probability/checks/four.py
 ```
 
-The biased grid estimate, enumeration and three-point probability drafts rely on finite calculations identified in the proofs. Other scripts test identities or small instances. None of the scripts verifies an entire mathematical argument.
+The two strongest grid estimates, enumeration and three-point probability drafts rely on finite calculations identified in the proofs. Other scripts test identities or small instances. None of the scripts verifies an entire mathematical argument.
 
 The comparison used [Kiwi at 6e2487a](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/6e2487a6fa9776e64747021a3c648353eadae6fa) and [solved-conjectures at 8b9b411](https://github.com/1337isnot1337/solved-conjectures/tree/8b9b4119de0c37e8c9ba796abcba3d46a1f369ea). Topic and source searches in the comparison repository, arXiv searches and a check of indexed citations found no matching claims for the proposed advances. Unindexed work and independent recent drafts remain possible.

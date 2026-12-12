@@ -1,0 +1,65 @@
+# Session placement estimates
+
+These are provisional editorial estimates against the [268 pre-session contributions](../RANKING.md). Each estimate considers inserting **one contribution at a time** into that list. Several drafts can therefore have the same estimated place. They have no effect on the catalog or official ranking.
+
+An entry groups a main theorem with its intermediate bounds, alternative proofs and immediate corollaries. A separately substantial extension can have its own entry. The count measures proposed contributions under that convention. Some address the same problem, and others are self-posed. No position represents a proof audit or a claim of priority.
+
+The criteria are scope beyond prior work, how much of the source problem is covered, and reuse of the method. The ranking assumes the proofs survive review. The highest priorities for further review are the grid moment expansions, external inputs to the Ewens and directional SOS arguments, and the geometric limiting cases in the coplanarity proofs. The [research index](README.md) records the source questions, limitations and checks.
+
+## Flagship candidates
+
+| Estimated place | Proposed contribution | Scope |
+|---:|---|---|
+| 1 | [Ehrhart coefficient fluctuations](ehrhart/PROOF.md) | Prescribed values up to common scaling, with face indices and central symmetry. |
+| 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
+| 2 | [Erdős–Purdy grid constructions](incidence/boxes.md) | More than $2.34n$ points for sufficiently large $n$. The optimal coefficient is unknown. |
+| 3 | [Derivative discriminants](analytic/PROOF.md) | Polynomial Gram factors and sums of squares in every degree. |
+| 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
+| 4 | [First-order Mahler numbers](transcendence/PROOF.md) | Rationality and base independence in the affine inhomogeneous case. |
+| 5 | [Even cycles with leaves](graphs/PROOF.md) | Exact diagonal Ramsey formula for all covered cycle lengths and leaf counts. |
+| 5 | [Neighbourly codes](topology/PROOF.md) | Proposed sharp bound and uniqueness at all weights, extending known finite ranges. |
+| 6 | [Definite curvature](geometry-next/definite-all-dimensions.md) | Sharp local $2n-3$ coplanarity in all ambient dimensions starting at four. |
+| 6 | [Separated translates](horizon/separated.md) | Logarithmic separation suffices. Almost all cyclic patterns qualify for the one-family bound. |
+| 7 | [Cyclic pattern avoidance](enumeration/PROOF.md) | Growth constant, exponential asymptotics by parity and positive limiting proportions. |
+| 7 | [Tamari rowmotion](dynamics/PROOF.md) | Piecewise-linear conjugacy, classical finite order and a birational lift. General convergence at every real point remains open. |
+| 8 | [Chip-firing maximum periods](fresh/PROOF.md) | Two conjectured factorial orders fail. Sharp leading logarithms. |
+| 8 | [Sumset races](additive/quadratic/subquadratic.md) | Upper and lower estimates within a factor of order $\sqrt{\log H}$. |
+| 8 | [Eulerian orientations](asymptotic/Eulerian-orientations.md) | Correct order, leaving the sharp constant open. |
+| 9 | [Online carpooling](external/carpooling.md) | Sharp all-horizon discrepancy under adaptive laws comparable to uniform. |
+| 9 | [Terminal discrepancy](external/terminal.md) | Two-sided comparison for fixed sparsities at every failure probability up to $1/n$. |
+
+## Major advance candidates
+
+| Estimated place | Proposed contribution | Scope |
+|---:|---|---|
+| 11 | [Typical hypergraph targets](horizon/patterns.md) | Exact intersection and agreement bounds for almost all large targets. |
+| 11 | [Directional Hermite matrices](analytic/directions.md) | Derivatives of definite symmetric pencils in the defining direction. |
+| 11 | [Folded-cube measurements](folded-cubes/PROOF.md) | Sharp leading constants for two dimensions and parity limits. |
+| 12 | [Ewens invariant sets](permutations/PROOF.md) | Periodic equivalent in the iterated limit. Genuine oscillation outside a locally finite exceptional set. |
+| 14 | [Coplanarity thresholds](extremal/six.md) | Five and six points forced in ambient dimension five. |
+| 15 | [One repeated modulus](numbers/quadratic.md) | Sharp quadratic upper envelope and near-equality rigidity. |
+| 16 | [Seaweed log-concavity](enumeration/MIDDLE.md) | All interior indices at once for sufficiently large sizes. |
+| 17 | [Border probabilities](words/PROOF.md) | Joint algebraic independence across border sets and alphabets. |
+| 17 | [Many periods on one graph](fresh/timer.md) | Every even period through an exponential bound at one chip total and bounded bandwidth. |
+| 18 | [Panzer’s two identities](matroid/panzer-47.md) | Full Speyer polynomials for both graph families. |
+| 19 | [Binary permanent modulo eight](algebra/mod-eight.md) | Limiting law by rank deficit and first possible bit at fixed deficit. |
+| 20 | [Chip-firing stabilization](fresh/stability.md) | Eventual set stabilization and an exact minimum at every lower threshold. |
+| 22 | [Conditional invariant-set counts](permutations/multiplicity.md) | Phase limits and a sharp heavy-tail order. |
+| 24 | [Sparse matching residues](algebra/sparser.md) | Uniformity under a weaker density hypothesis. |
+| 26 | [Prime-power colorful partitions](colorful-next/digit-packets.md) | Sufficient conditions covering infinite new profiles. |
+| 29 | [Unequal leaf counts](graphs/off_diagonal.md) | Further exact Ramsey ranges and a change of extremal construction. |
+| 30 | [Groups of close translates](horizon/close.md) | One-family bound under a local code condition, allowing deletion distance one. |
+| 31 | [Irreducible coverings](numbers/triples.md) | Classification at length $pqr$ and support classification at arbitrary exponents. |
+| 33 | [Growing moduli](algebra/sparse.md) | Powers of fixed primes and uniform estimates over arbitrary finite fields. |
+| 34 | [Computing Mahler exponents](transcendence/EFFECTIVE.md) | Arbitrary precision and exact termination above two. |
+| 36 | [Local folded-cube parameter](folded-cubes/local.md) | Order $n^{2/3}$ without a leading constant. |
+
+## Strong general result candidates
+
+| Estimated place | Proposed contribution | Scope |
+|---:|---|---|
+| 39 | [Dimension-four obstruction](extremal/dimension-four.md) | Explicit smooth graph giving $f(4,2)=4$. |
+| 42 | [Laudone’s inequality](enumeration/LAUDONE.md) | All sizes and equality cases via a finite certificate. |
+| 46 | [Letac, three points](probability/spacing-four.md) | Reduced smaller gaps through four. |
+| 53 | [Letac, an isolated point](probability/PROOF.md) | Arithmetic progressions with one sufficiently distant point. |
+| 58 | [Seaweed tails](enumeration/SEAWEEDS.md) | Asymptotics for fixed index and [fixed defect](enumeration/HIGH.md). |
