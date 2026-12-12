@@ -2,7 +2,7 @@
 
 [![DOI for all versions](https://zenodo.org/badge/DOI/10.5281/zenodo.25137866.svg)](https://doi.org/10.5281/zenodo.25137866)
 
-AI-assisted proofs, counterexamples and partial results in discrete mathematics, probability, number theory and geometry. Maintained by **Adrián Vázquez** ([`@aadrianvv`](https://github.com/aadrianvv)).
+AI-assisted proofs, counterexamples and partial results in discrete mathematics, probability, number theory and geometry. Maintained by **Adrián Vázquez Velasco** ([`@aadrianvv`](https://github.com/aadrianvv)).
 
 **[All results by rank](#all-results-by-rank) | [Results by field](#results-by-field) | [Projects](#project-ranking) | [Review status](#review-status) | [Detailed ranking](RANKING.md) | [Cite](#how-to-cite)**
 
@@ -641,11 +641,11 @@ The December research campaign is labelled **Astra 6.3**. Campaign names describ
 
 For the **v2.0.0 release**, cite the archived version on Zenodo.
 
-> Vázquez, A. (2026). *kiwi-math-slopdrop* (v2.0.0). Zenodo. [https://doi.org/10.5281/zenodo.25137867](https://doi.org/10.5281/zenodo.25137867)
+> Vázquez Velasco, Adrián (2026). *kiwi-math-slopdrop* (v2.0.0). Zenodo. [https://doi.org/10.5281/zenodo.25137867](https://doi.org/10.5281/zenodo.25137867)
 
 ```bibtex
 @misc{vazquez_2026_25137867,
-  author       = {Vázquez, Adrián},
+  author       = {Vázquez Velasco, Adrián},
   title        = {{kiwi-math-slopdrop}},
   year         = {2026},
   howpublished = {Zenodo, v2.0.0},

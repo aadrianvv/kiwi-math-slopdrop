@@ -7,7 +7,7 @@ message: >-
   Use this citation for the v2.0.0 archive. For a particular contribution, also
   give its stable ID, manuscript title and a link pinned to the commit you read.
 authors:
-  - family-names: Vázquez
+  - family-names: Vázquez Velasco
     given-names: Adrián
     website: https://github.com/aadrianvv
 date-released: "2026-12-12"
