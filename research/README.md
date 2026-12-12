@@ -28,11 +28,11 @@ Both even-to-odd ratios tend to one, contrary to the prediction of two in [Lü a
 
 ## 3. Diameter of sumset races
 
-The [near-quadratic bound](additive/quadratic/near-quadratic.md) proposes
+The [lower bound](additive/quadratic/near-quadratic.md) and [subquadratic construction](additive/quadratic/subquadratic.md) propose
 $$
-H^2/\log H\ll\nu(H)\ll H^2
+H^2/\log H\ll\nu(H)\ll H^2/\sqrt{\log H}
 $$
-for [Fox, Kravitz and Zhang's diameter problem](https://arxiv.org/abs/2506.05691). This pins down the exponent at two. A logarithmic gap remains. The lower bound uses the fact that every subword of a canonically chosen shortest representation is itself canonical. This lets one count many distinct sums at once and compress all the late sumsets together.
+for [Fox, Kravitz and Zhang's diameter problem](https://arxiv.org/abs/2506.05691). This pins down the exponent at two. A factor of $\sqrt{\log H}$ remains. The construction prescribes every difference in $\{-1,0,1\}$ exactly by reading different bits of the same interval arrangement at different times. The lower bound uses the fact that every subword of a canonically chosen shortest representation is itself canonical. This lets one count many distinct sums at once and compress all the late sumsets together.
 
 The [earlier draft](additive/race-diameter.md) gives the weaker lower bound $H^{9/5}$ by a planar lattice argument. The [previous Kiwi bounds](../partials/audit-b8-sumset-race-diameter-bounds/PROOF.md) were $H^{3/2}\ll\nu(H)\ll H^2$. The new proof uses the earlier central interval and short-word rounding ideas and is independent of the planar lattice model.
 
@@ -98,17 +98,27 @@ $$
 $$
 for all $T\ge n$ under pair probabilities comparable to uniform, including adaptive laws. Greedy attains this bound. This covers [Wengiel’s Question 4](https://arxiv.org/abs/2610.34410v1) and extends the time range. The proof uses a convex potential whose value is unchanged by collisions at crowded scores.
 
+The [terminal discrepancy theorem](external/terminal.md) proposes a two-sided equivalence for all fixed sparsities in both the binary and signed models of Wengiel’s Question 3. For $0<\delta\le1/n$ the optimal terminal radius at failure probability $\delta$ has the order of the optimal expected prefix discrepancy over $\lceil1/\delta\rceil$ steps. The rule is existential. The unknown prefix exponent for larger sparsities remains open.
+
 ## 14. No four on a circle or line
 
 The [grid proof](incidence/PROOF.md) proposes at least $(2+c)n$ points in the $n$ by $n$ grid for some absolute $c>0$ and all sufficiently large $n$. [Ghosal et al., Theorem 1.5 and Remark 6.5](https://arxiv.org/abs/2607.05255v1) obtained $(2-o(1))n$ and suggested inclusion-exclusion. The proposed advance is a product formula for the average number of eligible additions after two matchings. The optimal constant in the Erdős–Purdy problem remains open.
+
+The [third matching](incidence/third.md) strengthens this to $(13/6-o(1))n$. It estimates high moments of the admissible degrees conditional on old partners along lines and across perpendicular bisectors. The details of the joint matching tests are the main review priority.
 
 ## 15. Disjoint covering systems
 
 The [quadratic bound](numbers/quadratic.md) proposes $n\le(m+1)^2/2$ for the largest modulus occurring $m$ times when all others occur once and the smallest modulus is at least three. The limiting upper envelope $\limsup n/m^2=1/2$ is sharp. A prime above three forces a strict asymptotic gap. [Hashimoto](https://arxiv.org/abs/2603.26043v2) proved finiteness. His Problem 4.1 and Conjecture 4.2 concern **each** multiplicity, which the asymptotic statement leaves open.
 
+The [three-prime classification](numbers/triples.md) gives exactly $(2^p-2)(2^q-2)(2^r-2)$ labelled irreducible systems of length $pqr$ for distinct primes. It also describes the possible supports at a maximal modulus $p^a q^b r^c$. This extends examples of [Kadosh and Schnabel](https://arxiv.org/abs/2611.39050v1) using the diagonal boxes known in tiling theory.
+
+## 16. Invariant sets under Ewens permutations
+
+The [probability equivalent](permutations/PROOF.md) addresses [Burnette, Section 6](https://arxiv.org/abs/2611.41875v1), taking permutation size to infinity first. It proposes a positive periodic factor for all $1/(2\log 2)<\theta<1/\log 2$ and genuine oscillation outside a locally finite exceptional set. The [conditional count result](permutations/multiplicity.md) gives phase-subsequence limits and tail order $x^{-c}\log x$ with $c=-\log_2(\theta\log 2)$. These arguments rely heavily on [Green and Sawhney](https://arxiv.org/abs/2604.28116v1). Whether $\theta=1$ is exceptional and the monotonicity question in Green’s Problem 87 remain open here.
+
 ## Reproduction and overlap checks
 
-From the repository root, run the following with Python 3.10 or later. The first three and last two scripts also need SymPy (tested with 1.14.0).
+From the repository root, run the following with Python 3.10 or later. The first three and last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy.
 
 ```sh
 python3 research/extremal/checks/identities.py
@@ -118,6 +128,8 @@ python3 research/matroid/check_panzer.py
 python3 research/words/check.py
 python3 research/folded-cubes/checks/replay.py
 python3 research/additive/checks/rounding.py
+python3 research/additive/quadratic/check_subquadratic.py
+python3 research/numbers/check.py
 python3 research/enumeration/checks/replay.py
 python3 research/enumeration/checks/laudone.py
 python3 research/algebra/check.py
