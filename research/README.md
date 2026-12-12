@@ -558,6 +558,10 @@ The [spectral comparison](early/fractional/abundo.md) contradicts the [Abundo–
 
 For independent uniform partitions of $n$ conditioned on $K_{\lambda,\mu}>0$, the [weighted tableau bound](early/partitions/kostka.md) gives order $n^{7/8}$ in probability for $\log K_{\lambda,\mu}$, with bounded positive moments after normalization. This addresses [Melczer, Michelen and Mukherjee, Question 17](https://arxiv.org/abs/2003.12872). A limiting law remains open.
 
+## 119. Strong Bruhat comparability
+
+The [four-corner proof](early/bruhat/PROOF.md) addresses [Hammett and Pittel (2006)](https://arxiv.org/abs/math/0605490) and proposes the [Christo–Michelen (February 2026) constant](https://arxiv.org/abs/2602.16625) in the negative logarithm of the comparability probability, with $O(\log n\log\log n)$ error. A [typical principal ideal](early/bruhat/typical.md) has a strictly larger decay constant than the mean. See the [priority notes](early/bruhat/PRIOR.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
