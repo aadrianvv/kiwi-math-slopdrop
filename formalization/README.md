@@ -30,7 +30,7 @@ computation explicitly. Run `lake build` and inspect the theorem's
 
 ## P3a positive weights
 
-The positive-weight existence classification checks in both directions, with the singleton boundary case. The [separate replay](p3a-existence/README.md) pins the external Lean library used for the S-unit theorem. It does not claim full Lean coverage of the attainable-constants or onset supplement.
+The positive-weight existence classification checks in both directions, with the singleton boundary case. The [separate replay](p3a-existence/README.md) pins the external Lean library used for the S-unit theorem. Run it with `--supplement` to check the full ranked claim, including the prescribed-constant criterion, the general least-onset procedure with every minimizing set, and the three exact dyadic examples with uniqueness.
 
 ## Full integration replay
 

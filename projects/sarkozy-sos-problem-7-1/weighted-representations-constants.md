@@ -12,7 +12,7 @@ Full proof supplement to the [all-length existence proof](weighted-representatio
 
 This is the precise meaning of "claimed strictly at the quantified archive scope" in the project header.
 
-> **Lean 4 (🟡):** [The constructive direction](../../formalization/KiwiLean/P3aConstants.lean) realizes each positive constant satisfying the two valuation conditions below. [The plain digit construction](../../formalization/KiwiLean/P3aPlainCover.lean) also gives the exact onset for that particular normalized set. Necessity and minimization over all representing sets remain open in Lean.
+> **Lean 4 (✅):** The [full P3a replay](../../formalization/p3a-existence/README.md) checks the prescribed-constant criterion in both directions, the least-onset procedure and enumeration of every minimizing set, and all three exact example optima with uniqueness. Lean uses a terminating joint search for Boolean-state certificates or rejection coefficients in place of the written factorization procedure.
 
 ## Exact criterion
 
