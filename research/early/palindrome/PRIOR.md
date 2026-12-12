@@ -1,0 +1,5 @@
+# Prior work and scope
+
+[Rubinchik and Shur, The Number of Distinct Subpalindromes in Random Words (2015 preprint)](https://arxiv.org/abs/1505.08043) analyze the oscillatory expectation of the distinct palindrome count. Their §6 discusses the analogous expectation for squares. We study distributional refinements and do not attribute an explicit fluctuation conjecture to them. The expectation profiles are included for precise centering. The variance formulas and normal limits are the proposed new results.
+
+We checked the two project collections, 2026 arXiv titles in math.CO, math.PR, cs.FL and cs.DS, zbMATH, DataCite, Zenodo and GitHub README results, including queries for subpalindromes, distinct palindromes, palindromic factors and distinct squares with random words, expectations, variance and limit theorem terms. Results on extremal counts and scattered palindromes concern different problems. We located no matching variance or central limit theorem. Some queries failed or returned limited results and the search does not establish priority.

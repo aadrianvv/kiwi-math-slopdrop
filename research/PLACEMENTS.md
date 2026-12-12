@@ -104,6 +104,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 5 | [Period sets of words](early/periods/PROOF.md) | A relative asymptotic for the Guibas–Odlyzko counts via binary partitions, with a continuous periodic factor and limit laws. |
 | 5 | [Typical extension counts of random multidimensional orders](early/extensions/typical.md) | Convergence of the normalized root in all fixed dimensions, sharpening Brightwell’s bounds from 1992. |
 | 5 | [Small-Hurst survival rates](early/fractional/rough.md) | Order $H^{-2}$ for two processes and a limiting ratio of $\pi^2/2$. |
+| 5 | [Distinct palindromes and squares](early/palindrome/PROOF.md) | Explicit oscillatory variances and a joint central limit theorem with independent coordinates for a uniform random word. |
 | 6 | [Definite curvature](geometry-next/definite-all-dimensions.md) | Sharp local $2n-3$ coplanarity in all ambient dimensions starting at four. |
 | 6 | [Separated translates](horizon/separated.md) | Logarithmic separation suffices. Almost all cyclic patterns qualify for the one-family bound. |
 | 6 | [Weighted adjacency spread](spectral26/PROOF.md) | Classification for every fixed weight at sufficiently large order, with finite selection and a transition expansion. |

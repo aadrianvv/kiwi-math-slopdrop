@@ -616,6 +616,10 @@ The [one-orientation construction](early/cliquegrid/PROOF.md) addresses the two-
 
 [Hauenstein, Lerario, Lundberg and Mehta (2014)](https://arxiv.org/abs/1406.5523) conjectured quadratic variance at equal degrees in the Li–Wei model. A [fourth Hermite polynomial test](early/liwei/harmonic.md) and a [two-point integral estimate](early/liwei/harmonic-upper.md) give the proposed order $n^2\log n$. The [prior-work notes](early/liwei/harmonic-prior.md) distinguish the truncated-model mean question.
 
+## 131. Fluctuations of distinct factors
+
+The [joint normal approximation](early/palindrome/PROOF.md) for the numbers of distinct palindromes and squares in the same word separates nested palindromes from overlapping runs of squares. Both variances oscillate on the square-root scale. This is a [refinement](early/palindrome/PRIOR.md) of the expectation problem of Rubinchik and Shur (2015).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
