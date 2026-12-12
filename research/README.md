@@ -1,6 +1,6 @@
 # Research drafts · 12 December 2026
 
-These are AI-assisted proposals on `work-research`. They have had an internal mathematical review and finite checks. They have no Lean certification or external peer review. They are outside the public catalog and ranking.
+These are AI-assisted proposals on `work-research`. The drafts have been reviewed internally. Selected arguments have finite checks below. They have no Lean certification or external peer review. They are outside the public catalog and ranking.
 
 ## 1. Coplanar points on smooth submanifolds
 
@@ -16,7 +16,7 @@ These are AI-assisted proposals on `work-research`. They have had an internal ma
 | [Higher dimensions](extremal/higher-dimensions.md) | At least $2\lceil(n-2)/2\rceil$ points for $n\ge7$, or $2n-4$ when a normal Hessian is definite. This extends Sarkar's star-shaped section method. |
 | [Upper bound](extremal/upper-bound.md) | An explicit polynomial graph gives $f(n,2)\le2n-2$ for $n\ge5$, including planes projecting onto lines. |
 
-In particular the remaining range in ambient dimension five is $6\le f(5,2)\le8$. Review priority goes to the degeneracies of the Hessian pencil in Sections 4–5 of the six-point proof and uniformity over limiting planes in dimension four.
+The [disk-bundle argument](geometry-next/seven-definite.md) and [generic polynomial construction](geometry-next/seven-upper.md) give exactly seven points with a definite normal Hessian in ambient dimension five. They narrow the unrestricted range to $6\le f(5,2)\le7$. Review priority goes to the degeneracies of the Hessian pencil in Sections 4–5 of the six-point proof and uniformity over limiting planes in dimension four.
 
 ## 2. Optimal nonadaptive measurements on folded cubes
 
