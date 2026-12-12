@@ -16,6 +16,8 @@ These are AI-assisted proposals on `work-research`. The drafts have been reviewe
 | [Higher dimensions](extremal/higher-dimensions.md) | At least $2\lceil(n-2)/2\rceil$ points for $n\ge7$, or $2n-4$ when a normal Hessian is definite. This extends Sarkar's star-shaped section method. |
 | [Upper bound](extremal/upper-bound.md) | An explicit polynomial graph gives $f(n,2)\le2n-2$ for $n\ge5$, including planes projecting onto lines. |
 
+**Sharp bound with definite curvature in all dimensions.** The [general proof](geometry-next/definite-all-dimensions.md) gives exactly $2n-3$ points at a point with a definite normal Hessian for every ambient dimension $n\ge4$. For unrestricted smooth submanifolds it gives $2\lceil(n-2)/2\rceil+1\le f(n,2)\le2n-3$ for $n\ge5$, improving both higher-dimensional estimates above. The proof deforms a finite sample measure into continuous angular measure to obtain a nonzero integer degree.
+
 The [disk-bundle argument](geometry-next/seven-definite.md) and [generic polynomial construction](geometry-next/seven-upper.md) give exactly seven points with a definite normal Hessian in ambient dimension five. They narrow the unrestricted range to $6\le f(5,2)\le7$. Review priority goes to the degeneracies of the Hessian pencil in Sections 4–5 of the six-point proof and uniformity over limiting planes in dimension four.
 
 ## 2. Optimal nonadaptive measurements on folded cubes
