@@ -386,7 +386,7 @@ The [long-gap proof](early/walks/heavy.md) and [mixture argument](early/walks/sp
 
 ## 76. The ultra-fat-tailed exponent (2016)
 
-The [composition argument](early/ultra/ultra.md) addresses [Pemantle–Peres §7](https://arxiv.org/abs/1602.02207). It proposes an almost sure exponent and $\mathbf E L_n\asymp n^\beta$ in the ordered-group model. The fair-sign bounds use a [finite lower certificate](early/ultra/certificate.py) and an upper differential inequality for the branching process. The real symmetric stable laws remain a separate question. See [sources](early/ultra/ultra-prior.md).
+The [composition argument](early/ultra/ultra.md) addresses [Pemantle–Peres §7](https://arxiv.org/abs/1602.02207). It proposes an almost sure exponent and $\mathbf E L_n\asymp n^\beta$ in the ordered-group model. The fair-sign bounds use a [finite lower certificate](early/ultra/certificate.py) and an upper differential inequality for the branching process. The [variational analysis](early/ultra/profile.md) narrows the fair-sign exponent to $[0.7155,0.7160]$, using a separate [Arb check](early/ultra/profile_check.py) requiring python-flint 0.9.0. The real symmetric stable laws remain a separate question. See [sources](early/ultra/ultra-prior.md).
 
 ## 77. Linear extensions and graph polytope volumes (2016–2017)
 
@@ -395,6 +395,10 @@ The [entropy argument](early/extensions/entropy.md) proposes both extremal expon
 ## 78. Typical extension counts (1992, 2016)
 
 For intersections of $d$ independent uniform orders the [replication proof](early/extensions/typical.md) gives an almost sure positive limit of $e(P_n)^{1/n}/n^{1-1/d}$, sharpening [Brightwell’s bounds](early/extensions/typical-notes.md). The constant is unspecified. For the independent-endpoint [random interval order](early/extensions/interval.md), the limit of $(e(P_n)/n!)^{1/n}$ is $1/4$ by logarithmic energy. This addresses the last question in [McDiarmid–Penman–Iliopoulos §7](https://arxiv.org/abs/1603.02901).
+
+## 79. Packing higher-dimensional rooks (2018)
+
+The [random face marking](early/rooks/PROOF.md) addresses [Sawhney and Stoner, Conjectures 24 and 25](https://arxiv.org/abs/1801.10607). For $1\le t\le\ell\le k$ the proposed simultaneous maximum for all splits of radius $t$ is asymptotic to $\binom kt n^{k-t}/\binom\ell t$. The argument uses a near-perfect matching after recording partial direction sets on a small fraction of faces. The covering questions are separate. See [sources](early/rooks/PRIOR.md).
 
 ## Reproduction and overlap checks
 

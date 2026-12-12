@@ -35,7 +35,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Typical discrepancy of random digital nets](early/larcher/uniform.md) | Larcher’s Problem 2 in the finite interpretation, including all confidence levels, prime bases and fixed dimensions at least two. |
 | 2 | [Erdős booksize just above the threshold](early/threshold/PROOF.md) | Leading increment $\sqrt u/3$ for $1\ll u=m-n^2/4\ll n^2$ and an exact template test for $0<u=o(n^{4/3})$. |
 | 2 | [Halton–Kronecker discrepancy](early/hybrid/PROOF.md) | Beck-type almost-sure integral test in all dimensions. The special lower bound of Larcher 11 uses a known approximation result. |
-| 2 | [Ultra-fat-tailed subsequences](early/ultra/ultra.md) | Pemantle–Peres exponent for the ordered-group walk, two-sided mean bounds and $5/7<\beta\le\sqrt{73/24}-1$. Includes recursive separable permutations. |
+| 2 | [Ultra-fat-tailed subsequences](early/ultra/ultra.md) | Pemantle–Peres exponent for the ordered-group walk, two-sided mean bounds and [certified bounds](early/ultra/profile.md) $0.7155\le\beta\le0.7160$. Includes recursive separable permutations. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |
@@ -67,6 +67,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 8 | [Symmetric rendezvous at the deadline](stoch26/PROOF.md) | Matching quadratic orders of failure just below the four-tour threshold. |
 | 9 | [Online carpooling](external/carpooling.md) | Sharp all-horizon discrepancy under adaptive laws comparable to uniform. |
 | 9 | [Terminal discrepancy](external/terminal.md) | Two-sided comparison for fixed sparsities at every failure probability up to $1/n$. |
+| 9 | [Hypercube rook packings](early/rooks/PROOF.md) | Sawhney–Stoner Conjectures 24 and 25, with the sharp leading constant for all splits of a fixed total radius. |
 | 10 | [Carousel tournaments](newstructure/PROOF.md) | Universal constant-factor estimate for all host sizes. Exact optimality remains open. |
 
 ## Major advance candidates
