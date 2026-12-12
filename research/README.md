@@ -504,7 +504,7 @@ The [exit theorem](early/fractional/splitting.md) gives the fractional Brownian 
 
 ## 105. Two-sided persistence and generalized arcsine laws
 
-The [two-sided proof](early/fractional/bilateral.md) strengthens known exponents to equivalents with power savings for fractional Brownian motion and its integral. For the [three arcsine functionals](early/fractional/arcsine.md) the probability of a value below $x$ is $c x^{1-H}(1+O(x^\delta))$. We obtain density estimates for the time of the maximum and last zero, and a relative local limit for the grid maximum time. See the [comparison with earlier results](early/fractional/bilateral-prior.md).
+The [two-sided proof](early/fractional/bilateral.md) strengthens known exponents to equivalents with power savings for fractional Brownian motion and its integral. For the [three arcsine functionals](early/fractional/arcsine.md) the probability of a value below $x$ is $c x^{1-H}(1+O(x^\delta))$. We obtain density estimates for the time of the maximum, last zero and [positive occupation](early/fractional/occupation-density.md), including [differentiated asymptotics](early/fractional/occupation-smooth.md) for the latter, and a relative local limit for the grid maximum time. See the [comparison with earlier results](early/fractional/bilateral-prior.md).
 
 ## 106. Sparse comparability and incomparability graphs
 
@@ -517,6 +517,10 @@ The [entropy proof](early/extensions/antichain.md) treats the failure probabilit
 ## 108. An order formula in the range of Ford’s conjecture
 
 The [integral formula](early/ford/order.md) gives the order up to constants depending on $r$ for every fixed $r$ when $y^{10}\le z\le\sqrt x$ and $y$ is sufficiently large. It uses [transfer to a fixed power](early/ford/largea.md) and a [reciprocal mass estimate](early/ford/mass.md). For $y=(\log\log z)^A$ with $A\ge3r+3$, the [finite criterion](early/ford/criterion.md) detects a gap in exponents between $x=z^2$ and every fixed higher power. For eleven divisors the [transition formula](early/ford/transition.md) resolves the narrow range above the square. See the [priority and scope notes](early/ford/PRIORITY.md).
+
+## 109. The height and time of a fractional Brownian maximum
+
+The [joint law](early/fractional/joint.md) retains the height and final position along with the time of the maximum, with a conditional grid estimate. For the zero bridge the [endpoint argument](early/fractional/bridge.md) gives a maximum-time density asymptotic to $c_H t^{1-2H}$ near zero. See [Delorme and Wiese (2016)](https://arxiv.org/abs/1605.04132) for the perturbative prediction and the end of the proof for the comparison with prior work.
 
 ## Reproduction and overlap checks
 

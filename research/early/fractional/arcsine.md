@@ -16,7 +16,7 @@ $$
           f_U(x)=(1-H)c_U x^{-H}(1+O(x^\delta))
                                  \qquad(x\downarrow0)                \tag{2}
 $$
-for suitable versions and possibly smaller $\delta$. We also obtain the full density of $M$ in spectral form and a relative local limit for grid maximizers. For $A$ the claim is for the distribution function. See [Sadhu and Wiese, §IV](https://arxiv.org/abs/2103.09032) for the scaling predictions for these three extensions of the arcsine law.
+for suitable versions and possibly smaller $\delta$. We also obtain the full density of $M$ in spectral form and a relative local limit for grid maximizers. For $A$ the [density argument](occupation-density.md) proves (2) as well, and [the supplement](occupation-smooth.md) gives smoothness and differentiated asymptotics. See [Sadhu and Wiese, §IV](https://arxiv.org/abs/2103.09032) for the scaling predictions for these three extensions of the arcsine law.
 
 ## 1. The time of the maximum
 
@@ -111,3 +111,5 @@ $$
 where $W$ is independent of $V$. The left side has the law of $B$ on $[0,1]$. By the covariance formula $\|r\|_\infty=O(x^{1-H}+x^H)$ since $(1-x+xt)^{2H}-(1-x)^{2H}=O(x)$. The event of a zero is exactly that $-V$ belongs to the range of $x^H W/(\sigma+x^H r)$. For small $x$ the denominator is uniformly positive. The expected range length of $W/(\sigma+x^H r)$ differs from that of $B$ by $O(x^{1-H}+x^H)$, by the above coupling in expected supremum norm, and its supremum norm has uniformly bounded third moment. Integrating the normal density over the random interval therefore gives the probability formula by Taylor's theorem at zero and symmetry. For the density, $1-2Q(t)$ is concave in $t=-\log(1-x)$, so take difference quotients with step $t^{1+\delta/2}$ using the probability formula with error exponent $\delta$, reducing the exponent if necessary.
 
 See the [source comparison](bilateral-prior.md).
+
+See also the [joint height and location law](joint.md) and the [bridge endpoint estimate](bridge.md).

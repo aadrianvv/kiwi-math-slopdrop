@@ -41,7 +41,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Ford’s interval-divisor conjecture at eleven divisors](early/ford/PROOF.md) | No estimate depending on the divisor interval alone works up to constants for the normalized count. [Leading constants](early/ford/precise.md) at two scales and [priority qualification](early/ford/PRIORITY.md). |
 | 1 | [Fractional Brownian meander](early/fractional/meander.md) | Common limiting path law for continuous and discrete barriers and every fixed inverse exponential power, with a separate unscaled limit. |
 | 1 | [Absorbing wall and excursion](early/fractional/wall.md) | Two-endpoint equivalent at arbitrary relative speeds and the Zoia–Rosso–Majumdar endpoint prediction for fractional Brownian motion. |
-| 1 | [Fractional Brownian arcsine laws](early/fractional/arcsine.md) | Endpoint equivalents for three distribution functions, two density estimates and a relative grid local limit for the maximum time. |
+| 1 | [Fractional Brownian arcsine laws](early/fractional/arcsine.md) | Endpoint equivalents for all three densities, smoothness and differentiated estimates for occupation, and a relative grid local limit for the maximum time. |
 | 1 | [Ford’s long-interval order problem](early/ford/order.md) | Two-sided order by bounded-dimensional integrals for every fixed multiplicity throughout the range of the §5 conjecture for sufficiently large lower endpoint. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
@@ -56,6 +56,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Booksize jumps at higher Turán thresholds](early/turanjump/PROOF.md) | Exact limiting function on intervals above every sufficiently large fixed Turán index, with a jump of $(6+O(1/r))/r^4$ and stability. |
 | 2 | [Brownian orthant occupation](early/ranks/occupation-profile.md) | Uniform profile through order $\beta$ on the log probability scale, with a large-dimension expansion of the small-occupation coefficient. Fixed-dimensional priority unresolved. |
 | 2 | [Two-sided persistence](early/fractional/bilateral.md) | Equivalents with power savings for fractional Brownian motion and its integral, including moving barriers and integer sampling. |
+| 2 | [Fractional Brownian maxima and bridges](early/fractional/bridge.md) | Joint spectral law of the location, height and final value, with bridge conditioning and a proof of the zero-bridge endpoint density prediction. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |
