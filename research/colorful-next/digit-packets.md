@@ -87,3 +87,24 @@ For clarity, (1) is exact for the following restricted proof strategy. Give each
 For necessity, fix a color $i$ and partition a set of $b_i$ rows into blocks of the sizes specified by its base-$p$ digits. The permutation cycling every block separately in one disjoint cycle and fixing unused rows has $p$-power order. By Sylow conjugacy, after relabeling these blocks we may assume that this permutation belongs to the prescribed Sylow subgroup. It preserves the set of $b_i$ rows. The distribution for that set is therefore constant on orbits of the resulting cyclic group. Each orbit of size greater than one contributes zero total weight modulo $p$. As the total is one, some labeling is fixed. It sends every block intact to one packet, and thus to one bin. Repeating for all colors, the packet capacities bound the total routed to each bin, so the digit packing is possible. By Section 1 this is exactly (1).
 
 This necessity uses color-local lifting with fixed packet capacities and bin labels. It does not preclude more general equivariant maps or geometric partitions when (1) fails.
+
+## 5. A stronger condition using the total mass of a color
+
+Choose integers $1\le x_i\le c_i$ such that $b_i=x_i-1$ satisfy (1). Choose real baselines $g_i\ge1$ such that the largest $r-1$ values of $g_i-1$ sum to at most $S/n-r$. **It suffices that**
+$$
+\sum_i (c_i-x_i g_i)_+<1. \tag{3}
+$$
+
+Use thresholds $h_i=c_i/x_i$ in Section 3, giving exactly the chosen caps. At the limiting zero, a deficient cell has shortfall bounded by the sum of its positive light excesses over the baselines. Indeed fewer than $r$ light masses exceed one there, so their excess above one accounted for by the baselines is at most $S/n-r$. If $t$ deficient cells exceed baseline $g_i$ in color $i$, their total excess in that color is at most both $t(h_i-g_i)$ and $c_i-tg_i$. For $t\le x_i$ the first bound is at most $(c_i-x_i g_i)_+$, and for $t\ge x_i$ the second is at most this quantity. Now apply the same integral rounding argument.
+
+For the original condition 1 take $x_i=\lceil c_i/h_i\rceil$ and $g_i=h_i$. For (2) take the same integers and $g_i=H$. In the latter case a positive cost implies $x_i<c_i/H$, so $x_i\le\lceil c_i/H\rceil-1$ and the cost is at most $x_i(h_i-H)$. Thus (3) includes both tests.
+
+For fixed baselines the integer choices are easy to optimize. Start with $x_i=\lceil c_i/g_i\rceil$, the cheapest choice with smallest cap at zero cost. Only one decrement can be useful, since a second would cost at least one in total. For $a_i=x_i-1>0$, decrementing $x_i$ costs $c_i-a_i g_i$ and reduces the left side of (1) by one exactly at levels $j\le\nu_p(a_i)$. Process the levels from largest to smallest. At each level take the cheapest remaining eligible decrements until the required bound holds, reporting failure if there are too few. This minimizes cost by exchange. At any step another solution extending the current choices must use some eligible decrement if that level is still violated. Replacing it by the cheapest eligible choice preserves all lower levels, and the previous choices already suffice for all higher levels.
+
+**Strict improvement.** Let $n=2q$ be a power of two with $q\ge32$, $d=4$, $k=5$, one heavy class of size $2n-3$, and five light stocks
+$$
+(15,q+2,q+2,2q-8,2q-8).
+$$
+Their sum is $3n+3$, with $r=3$. Take $x_i=c_i$ except $x_2=q$, and $g_i=1$ except $g_2=1+3/(2q)$. The cost in (3) is $1/2$. The caps are $(14,q-1,q+1,2q-9,2q-9)$. The sum is $6q-4$, and for each power of two $2\le t\le q$ the inequality at $p^j=t$ reduces to $\lfloor14/t\rfloor+2\le2\lceil9/t\rceil$, which holds for $t=2,4,8$ and all $t\ge16$.
+
+In the original tests the level $p^j=q$ requires at least one of the four largest stocks to have cap below $q$. This requires a threshold of at least $1+2/q$, exceeding the maximum $1+3/(2q)$ in condition 1. In (2), $H=1+3/(4q)$ and this alone costs at least $q(5/(4q))>1$. Thus neither original test accepts these stocks as given.

@@ -62,11 +62,11 @@ The [Ramsey theorem](graphs/PROOF.md) and [unbalanced case](graphs/equality.md) 
 $$
 R(H_{m,k})=\max\{3m+k-1,2m+2k-1\}.
 $$
-This agrees with the small-leaf prediction of [Low and Kapbasov](https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p221.pdf), contradicts their large-leaf prediction when $k+m$ is odd, and answers [Shah's Question 6.1](https://arxiv.org/abs/2612.03131v1). For $k<m$, Jackson's theorem gives the freedom to choose which vertices to leave off an opposite-colour cycle. For $k\ge m$, the proof separates balanced colourings from those with an unequal colour degree. No finite computation is required.
+This agrees with the small-leaf prediction of [Low and Kapbasov](https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p221.pdf), contradicts their large-leaf prediction when $k+m$ is odd, and answers [Shah's Question 6.1](https://arxiv.org/abs/2612.03131v1). For $k<m$, Jackson's theorem gives the freedom to choose which vertices to leave off an opposite-colour cycle. For $k\ge m$, the proof separates balanced colourings from those with an unequal colour degree. No finite computation is required. The same formula with the larger leaf count also follows for two leaf counts differing by at most $m$.
 
 ## 8. Colorful convex partitions for prime powers
 
-The [prime-power draft](colorful-next/digit-packets.md) extends [project P1](../projects/colorful-convex-partitions/README.md) by splitting a color into groups of sizes prescribed by the digits of its capacity in base $p$. A chain-level averaging argument permits this splitting modulo $p$. This gives a sufficient criterion for [Holmsen, Kynčl and Valculescu’s Conjecture 3](https://arxiv.org/abs/1602.02264), including new profiles for arbitrarily large prime powers. The full conjecture remains open.
+The [prime-power draft](colorful-next/digit-packets.md) extends [project P1](../projects/colorful-convex-partitions/README.md) by splitting a color into groups of sizes prescribed by the digits of its capacity in base $p$. A chain-level averaging argument permits this splitting modulo $p$. This gives a sufficient criterion for [Holmsen, Kynčl and Valculescu’s Conjecture 3](https://arxiv.org/abs/1602.02264), including new profiles for arbitrarily large prime powers. Section 5 gives a stronger criterion with a greedy algorithm for fixed baselines. The full conjecture remains open.
 
 ## Reproduction and overlap checks
 
