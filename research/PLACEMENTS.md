@@ -53,6 +53,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 4 | [Typical discrepancy of polynomial lattices](early/larcher/digital.md) | Larcher’s Problem 3 for arbitrary monic moduli and unit generators in fixed dimensions at least two, with probability tending to one. |
 | 4 | [Exact minimum booksize on density intervals](early/booksize/PROOF.md) | For every interior grid density, an integer test to its right and a square-root law with sharp leading constant. Depends on the proposed stability result. |
 | 4 | [Oscillation of random-walk subsequences](early/walks/oscillation.md) | Every subsequential logarithmic exponent in $[0,3/2]$ for generic centered bounded laws and Bernoulli parameters. [Almost every parameter by measure](early/walks/rotation.md) gives only $3/4$. |
+| 4 | [High-dimensional grid orders](early/grids/PROOF.md) | Extension counts to $\exp(o(N))$ factors uniformly in the side length and a limiting profile for Cooper’s pits. [Three averages](early/grids/window.md) give unimodality. |
 | 5 | [Even cycles with leaves](graphs/PROOF.md) | Exact diagonal Ramsey formula for all covered cycle lengths and leaf counts. |
 | 5 | [Neighbourly codes](topology/PROOF.md) | Proposed sharp bound and uniqueness at all weights, extending known finite ranges. |
 | 5 | [Period sets of words](early/periods/PROOF.md) | A relative asymptotic for the Guibas–Odlyzko counts via binary partitions, with a continuous periodic factor and limit laws. |
@@ -86,6 +87,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 12 | [Random interval orders](early/extensions/interval.md) | Almost sure normalized root $1/4$ for the 2016 question on independent endpoints. |
 | 14 | [Coplanarity thresholds](extremal/six.md) | Five and six points forced in ambient dimension five. |
 | 14 | [Binary extension complexity](polyhedral/PROOF.md) | Dimension 31 and complexity 52 with a square costing at most 103. Lee already reports binary non-additivity. |
+| 14 | [Metric quadratic discrepancy](early/quadratics/PROOF.md) | Simultaneous lower coefficients and shifted windows in any fixed dimension. Two-sided bounds up to logarithms for arbitrary prescribed perturbations with [one](early/quadratics/onereal.md) or [two](early/quadratics/perturbation.md) random coefficients. |
 | 15 | [One repeated modulus](numbers/quadratic.md) | Sharp quadratic upper envelope and near-equality rigidity. |
 | 15 | [Multipartite sandpiles](algebranew/multipartite.md) | Singhal’s conjecture for at least three equal parts, also unequal sizes bounded away from half with uniformly balanced weights. |
 | 15 | [Inhomogeneous Poisson correlations](dynamics26/INHOMOGENEOUS.md) | Simultaneous microscopic limits at every nonzero shift with divergence along subsequences at every weaker power scale for a chosen shift. |
