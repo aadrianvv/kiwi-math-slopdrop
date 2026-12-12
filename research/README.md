@@ -340,6 +340,10 @@ The [cofactor and ramified-prime sieve](early/forms/PROOF.md) refines the discri
 
 The [dense proof](early/regular/PROOF.md) and [boundary proof](early/regular/BOUNDARY.md) propose a classification at $n=3(d-\lambda)$ for edge-regular graphs of degree $d\ge n/2$ with positive codegree $\lambda$. Combined with §55 this gives a [finite list of equality patterns](early/regular/EQUALITY.md) for Edwards’ bound. The [stability extension](early/regular/STABILITY.md) forces every limiting density $2m/n^2$ at near equality to be $1/2$, $2/3$ or $2(s-1)/(3s)$ for an integer $s\ge5$, with $o(n^2)$ edits to a corresponding pattern. This gives no quantitative edit rate. The older literature is incompletely accessible.
 
+## 66. The planar increasing subsequence exponent (2014–16)
+
+[Angel, Balka, Máthé and Peres](https://arxiv.org/abs/1504.04789) ask whether the planar Brownian dimension $1/3$ from their construction is best possible. We propose **$1/3<\gamma_2<1/2$**. The [lower argument](early/walks/planar-lower.md) inserts chains inside long excursions. The [upper argument](early/walks/planar-upper.md) forces gaps or changes of slope at a positive frequency of scales. Together with §62 these bounds apply to simple random walks as well. More generally the [cone lower bound](early/walks/wedge.md) and the upper argument give $p/2<\gamma_K(\Sigma)<1/2$, with $p$ the Brownian exit parameter of the complement of the transformed cone. Neither gain is numerically optimized. See the [source notes](early/walks/PRIOR.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.

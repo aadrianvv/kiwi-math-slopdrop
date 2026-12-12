@@ -19,7 +19,7 @@ $$
  \log L_n^\pm=\gamma\log n+O_{\rm law}(\log\log n)
  \qquad\text{almost surely for all sufficiently large }n,
 $$
-and likewise for the logarithm of the expectation. For identity covariance the [high-dimensional argument](high.md) gives $\gamma(I_d)\sim 1/d$. These estimates refine the power-law order in [Angel, Balka and Peres, Question 5.2](https://arxiv.org/abs/1407.2860). The exact values in fixed dimensions and sharp factors below the power scale are left open.
+and likewise for the logarithm of the expectation. For identity covariance the [high-dimensional argument](high.md) gives $\gamma(I_d)\sim 1/d$. These estimates refine the power-law order in [Angel, Balka and Peres, Question 5.2](https://arxiv.org/abs/1407.2860). For the plane see the later [lower](planar-lower.md) and [upper](planar-upper.md) bounds giving $1/3<\gamma(I_2)<1/2$. The exact values in fixed dimensions and sharp factors below the power scale are left open.
 
 ## Inputs and covariance
 
