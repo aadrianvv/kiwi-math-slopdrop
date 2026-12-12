@@ -456,6 +456,10 @@ The [volume argument](early/extensions/polynomial.md) gives proposed relative eq
 
 The [bottom-rank proof](early/laggard/bottom.md) extends §84 from a single rank to every $k=o(n)$, allowing any fixed positive ratio of tag to rival variances. At equal variances the exponent is asymptotic to $(k/n)\log(n/k)$ for growing $k$, with a strictly larger coefficient for fixed $k$. The [next term](early/laggard/crossover.md) for the limiting coefficients takes population size to infinity first. See [prior work](early/laggard/bottom-prior.md).
 
+## 94. The linear regime for the maximum number of extensions
+
+[Fishburn and Trotter (1992), p. 40](https://trotter.math.gatech.edu/papers/76.pdf#page=16) ask for simple patterns maximizing linear extensions with exactly $an+b$ comparable pairs. The [classification](early/extensions/sparse.md) proposes all eventual maximizers for every fixed feasible pair of parameters. For $m=3n-6$ the maximum is eventually $3!(n-3)!/4$. The proof gives no onset bound. See the [priority notes](early/extensions/sparse-prior.md) for prior exact ranges and the [finite checks](early/extensions/sparse_check.py) for small exceptions.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
@@ -488,6 +492,7 @@ python3 research/early/threshold/grid.py
 python3 research/early/ultra/certificate.py
 python3 research/early/extensions/check.py
 python3 research/early/extensions/resonance.py
+python3 research/early/extensions/sparse_check.py
 python3 research/early/grids/check.py
 python3 research/early/grids/check_single.py
 python3 research/early/laggard/check.py

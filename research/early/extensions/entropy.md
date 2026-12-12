@@ -155,3 +155,5 @@ For the upper poset extremum use (4) with $p=1-\delta$ on $G$. For the lower ext
 To attain the upper rate, take the probability masses of (1) at fixed $0<x<1-\delta$, round their multiples by $n$ to integers $n_i$ summing to $n$, and use successive antichain layers of those sizes with all comparisons between layers. The comparable-pair density tends to $1-x>\delta$ and the number of linear extensions is $\prod_i n_i!$. Stirling gives the normalized rate $e^{-h(x)}$. Let $x\uparrow1-\delta$. For the lower rate use disjoint chains with the analogous sizes at $0<x<\delta$. Their comparable-pair density tends to $x$ and the count is $n!/\prod_i n_i!$. Let $x\uparrow\delta$ for the claimed lower rate.
 
 In particular $h(p)=-\log p$ exactly when $1/p$ is integral by equality in Jensen. Thus Conjecture 13(a) holds, and the expression in Conjecture 12(a) holds at the balanced antichain example's density $1-1/k$, but at its printed density $1/k$ only for $k=2$.
+
+In the separate regime of a linear number of comparisons see [the Fishburn–Trotter problem](sparse.md).
