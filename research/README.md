@@ -218,6 +218,14 @@ The [homogeneous comparison](newgeo/PROOF.md) gives matching dimension bounds of
 
 The [Alzer–Berg boundary argument](newanalysis/PROOF.md) gives strict concavity and a sharp endpoint slope. It uses earlier contact results and a [2,500-box interval verification](newanalysis/verify.py) for the compact range. The endpoint slope proof is analytic.
 
+## 38. Arithmetic laws at the connectivity hitting time
+
+The [stopping-time argument](algebranew/hitting.md) gives joint asymptotic independence of the primary cokernels of several matrices built from the same random graph, including independence from the clock. At odd primes one may take adjacency, the sandpile group and the signless Laplacian together. There are residue restrictions on the pencil and the primes must be fixed in advance.
+
+## 39. Johnson metric dimension for all fixed sizes
+
+The [finite optimization](extremal26/PROOF.md) extends Wave 32.3 to every fixed $k\ge5$, giving the leading term up to $O_k(1)$. For instance the proposed metric dimension of $J(n,5)$ is $251n/628+O(1)$. The optimization can grow rapidly with $k$.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
@@ -232,6 +240,7 @@ python3 research/polyhedral/check_matching.py
 python3 research/newprob/check.py
 python3 research/algebranew/check.py
 python3 research/algebranew/check_window.py
+python3 research/algebranew/check_hitting.py
 python3 research/matroid/check_panzer.py
 python3 research/words/check.py
 python3 research/folded-cubes/checks/replay.py
