@@ -44,6 +44,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Halton–Kronecker discrepancy](early/hybrid/PROOF.md) | Beck-type almost-sure integral test in all dimensions. The special lower bound of Larcher 11 uses a known approximation result. |
 | 2 | [Ultra-fat-tailed subsequences](early/ultra/ultra.md) | Pemantle–Peres exponent for the ordered-group walk, two-sided mean bounds and [certified bounds](early/ultra/profile.md) $0.7155\le\beta\le0.7160$. Includes recursive separable permutations. |
 | 2 | [Booksize jumps at higher Turán thresholds](early/turanjump/PROOF.md) | Exact limiting function on intervals above every sufficiently large fixed Turán index, with a jump of $(6+O(1/r))/r^4$ and stability. |
+| 2 | [Brownian orthant occupation](early/ranks/occupation-profile.md) | Uniform profile through order $\beta$ on the log probability scale, with a large-dimension expansion of the small-occupation coefficient. Fixed-dimensional priority unresolved. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |

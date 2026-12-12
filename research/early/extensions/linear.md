@@ -36,7 +36,7 @@ It remains to consider $a=r$ and $m=rN+c$, $c>0$, $c=o(n)$. For bounded $c$ pass
 
 The complete join with a leaf star has probability comparable to $n^{-r}/c$, hence much larger than $n^{-r-1}$. The argument extracting $r$ centers still works, using $2r+3$ disjoint stars of order $\sqrt n$ in the contradiction instead of $2r+1$.
 
-Write $h$ for the number of comparable leaf pairs. We claim $h=O(c)$. Use the random split in the affine proof. The first side with the centers costs $O(n^{-r})$ and the other side has at least $h/8$ induced comparisons. For any collection of $t$ oriented pair inequalities on independent uniform labels, the probability of satisfying all is at most $1/(t+1)$. One can also apply the star theorem after adjoining isolated points to the induced leaf order. For a direct proof of the inequality, discard isolates and condition on the index $i$ of the largest absolute deviation from $1/2$ and the size of that deviation. At most one sign is allowed at $i$, and the other labels are independent uniforms on a common interval. Induction therefore bounds the probability by
+Write $h$ for the number of comparable leaf pairs. We claim $h=O(c)$. Use the random split in the affine proof. The first side with the centers costs $O(n^{-r})$ and the other side has at least $h/8$ induced comparisons. For any collection of oriented inequalities on $t$ distinct unordered pairs on independent uniform labels, the probability of satisfying all is at most $1/(t+1)$. One can also apply the star theorem after adjoining isolated points to the induced leaf order. For a direct proof of the inequality, discard isolates and condition on the index $i$ of the largest absolute deviation from $1/2$ and the size of that deviation. At most one sign is allowed at $i$, and the other labels are independent uniforms on a common interval. Induction therefore bounds the probability by
 $$
  \frac1{2v}\sum_i\frac1{t+1-d_i}\le\frac1{t+1},
 $$
@@ -75,3 +75,5 @@ $$
  \frac1{c+d+1}+\frac{d}{(r-d+1)N}
 $$
 is strictly convex in $d\in[0,r]$, so only the two endpoints can win. They give exactly the asserted patterns and switch. This completes the proof.
+
+For the location and uniqueness of the other switch, at the irrational limiting slope, see [the exact count comparison](switch.md).

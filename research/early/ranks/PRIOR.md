@@ -13,3 +13,7 @@ Checks included the two comparison repositories, the citing titles available via
 For the orthant the [uniform bound](orthant.md) extends the start conditions of §5 of the rare-event argument to any nonnegative initial vector with at least one positive coordinate. The simple reduction by scaling individual coordinates is included to specify the scope for unequal variances.
 
 The [sharper comparison](start-scale.md) uses the sum of the standardized nonnegative starts. The signed extension in [the orthant note](orthant.md) gives the conditional tail after the largest absolute starting scale. It does not evaluate the initial survival probability for arbitrary signed configurations.
+
+## Occupation time
+
+For the [occupation estimate](occupation.md) and [full profile](occupation-profile.md) compare [Meyre and Werner (1995), Theorem 2](https://doi.org/10.1007/BF01200504) as quoted by [Humbert and Raschel, p. 3](https://arxiv.org/pdf/2411.17023#page=3). See also [Bass and Burdzy (1996)](https://doi.org/10.1214/EJP.v1-3). [Nakayama (1997)](https://doi.org/10.3792/pjaa.73.26) treats small occupation in cones. We could verify only metadata and a summary for that paper, so overlap at fixed dimension remains unresolved. No matching uniform profile was identified. The full fixed-dimensional distribution is left open.

@@ -157,3 +157,5 @@ On any $[u,eu]$ with $u\ge u_0$, the expected positive count at every time excee
 At $t_*$, the vector of positions divided by $\sqrt{t_*}$ has independent unit-variance Gaussian entries with means $x_{i,N}/\sqrt{t_*}$. Its relative entropy against standard Gaussian measure is at most $b^2 e^{-A}/2$, so the total variation distance tends to zero by Pinsker's inequality. This uses the unconditioned law, since dropping the earlier survival requirement costs $o(1)$. For later times the normalized coordinates evolve by the same Ornstein–Uhlenbeck transition law in logarithmic time. Thus the desired probability differs by $o(1)$ from stationary survival for $(\log(t_N/t_*))_+$, taken to be zero duration when $t_N\le t_*$. For zero duration the stationary survival probability is $1-p_N\to1$. The difference between the two durations in (8) and this comparison is at most $A+1$, negligible after multiplication by $r_N$. This proves (8).
 
 See also the [uniform relative estimate for the orthant](orthant.md) for all times and arbitrary nonnegative starts other than the zero vector.
+
+For the associated occupation problem see [the uniform profile](occupation-profile.md).

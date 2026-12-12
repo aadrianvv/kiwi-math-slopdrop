@@ -43,3 +43,5 @@ $$
 The last term in absolute value is $O(A\beta e^{-\beta(T-1)})$. Indeed it is an expectation with the extra indicator of $E$. Subtract the constant $Q(T-1)$ from the future factor and use Cauchy–Schwarz with the two squared bounds above. For the constant contribution use the same inequality and $\Pr(E)=O(\beta)$. When $0\le T<1$ the mean-zero property of $g_a-1$ gives $|D(a,T)|\le C A\beta$ directly by looking at a visit by time $T$. Iteration gives $|D(a,T)|\le C A\beta e^{-\beta T}$ by geometric summation since $\beta\to0$.
 
 Ignoring survival before $W^2$ therefore bounds our probability from above by $e^{-\beta T}(1+O(\beta))$. For the reverse bound the events of survival before and after $W^2$ are positively associated by independent Brownian increments on finite grids and passage to dense grids. The second probability alone is at least $Q(T)$ by monotonicity in the starting shifts. The first is $1-O(\beta)$ by the early estimate. Finally $|\log(1+t/W^2)-T|\le\log 2$, as required.
+
+See [the direction-dependent formula](direction.md) for a relative $o(\beta)$ remainder.
