@@ -1,0 +1,26 @@
+# P10. Brownian ranks and first passage
+
+[Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
+
+**Project rank 4** — 8 chapters.
+
+Rank persistence and the laggard exponent correct different predictions. The rare-event analysis of orthant hitting adds a separate regime.
+
+[Supporting notes, data and checks](../../integration/FILES.md#p10)
+
+**✓** links to an AI review. A dash means pending. [Status key](../../README.md#reading-the-tables)
+
+| # | Result | ID | Status | ✓ |
+|---:|:---|:---:|:---:|:---:|
+| | **Tier 2. Landmark results** (2) | | | |
+| **11.** | [The Brownian laggard exponent has a larger constant than predicted](../../projects/brownian-ranks-and-first-passage/p10a-laggard.md) | P10a | 🖥️ | - |
+| **14.** | [Scaling limits for Brownian rank persistence and leadership](../../projects/brownian-ranks-and-first-passage/p10c-rank-persistence.md) | P10c | ⬜ | - |
+| | **Tier 3. Distinguished results** (3) | | | |
+| **32.** | [The survival exponent for avoiding a high-dimensional orthant](../../projects/brownian-ranks-and-first-passage/p10d-orthant-hitting.md) | P10d | ⬜ | - |
+| **37.** | [Inversions of diffusing particles violate the predicted scaling law](../../projects/brownian-ranks-and-first-passage/p10g-inversions.md) | P10g | ⬜ | - |
+| **43.** | [The first reversal of Brownian particle order in large populations](../../projects/brownian-ranks-and-first-passage/p10h-reversal.md) | P10h | ⬜ | - |
+| | **Tier 4. Flagships** (2) | | | |
+| **78.** | [Brownian occupation times in a high-dimensional orthant](../../projects/brownian-ranks-and-first-passage/p10e-occupation-times.md) | P10e | ⬜ | - |
+| **86.** | [Brownian survival exponents for avoiding the bottom ranks](../../projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) | P10b | ⬜ | - |
+| | **Tier 5. Major advances** (1) | | | |
+| **148.** | [Persistence of a positive majority of Brownian particles](../../projects/brownian-ranks-and-first-passage/p10f-majority.md) | P10f | ⬜ | - |

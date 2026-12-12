@@ -1,0 +1,852 @@
+# Manuscripts and supporting files
+
+[Ranking](../RANKING.md) | [Provenance](README.md) | [Original paths and hashes](files.tsv)
+
+Files from the Astra 6.3 collection are grouped by catalog entry. The main link in each heading opens the project guide or standalone proof.
+
+## [P1](../projects/colorful-convex-partitions/README.md)
+
+- [`p1g-prime-power-partitions.md`](../projects/colorful-convex-partitions/p1g-prime-power-partitions.md) — Primary
+
+## [P2](../projects/speyer-g-polynomial-and-panzer-n2/README.md)
+
+- [`p2m-panzer-identities.md`](../projects/speyer-g-polynomial-and-panzer-n2/p2m-panzer-identities.md) — Primary
+- [`supporting/matroid/check_panzer.py`](../projects/speyer-g-polynomial-and-panzer-n2/supporting/matroid/check_panzer.py) — Code
+
+## [P4](../projects/fractional-brownian-persistence-and-conditioning/README.md)
+
+- [`p4a-one-sided-survival.md`](../projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) — Primary
+- [`p4b-integrated-persistence.md`](../projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md) — Primary
+- [`p4c-meander.md`](../projects/fractional-brownian-persistence-and-conditioning/p4c-meander.md) — Primary
+- [`p4d-excursions.md`](../projects/fractional-brownian-persistence-and-conditioning/p4d-excursions.md) — Primary
+- [`p4e-arcsine-laws.md`](../projects/fractional-brownian-persistence-and-conditioning/p4e-arcsine-laws.md) — Primary
+- [`p4f-two-sided-survival.md`](../projects/fractional-brownian-persistence-and-conditioning/p4f-two-sided-survival.md) — Primary
+- [`p4g-bridge-maximum.md`](../projects/fractional-brownian-persistence-and-conditioning/p4g-bridge-maximum.md) — Primary
+- [`p4h-persistence-gaps.md`](../projects/fractional-brownian-persistence-and-conditioning/p4h-persistence-gaps.md) — Primary
+- [`p4i-exit-probabilities.md`](../projects/fractional-brownian-persistence-and-conditioning/p4i-exit-probabilities.md) — Primary
+- [`p4j-fractional-integration.md`](../projects/fractional-brownian-persistence-and-conditioning/p4j-fractional-integration.md) — Primary
+- [`p4k-rough-endpoint.md`](../projects/fractional-brownian-persistence-and-conditioning/p4k-rough-endpoint.md) — Primary
+- [`supporting/fractional/PRIOR.md`](../projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/PRIOR.md) — Notes or data
+- [`supporting/fractional/abundo_check.py`](../projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/abundo_check.py) — Code
+- [`supporting/fractional/abundo_sim.md`](../projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/abundo_sim.md) — Notes or data
+- [`supporting/fractional/bilateral-prior.md`](../projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/bilateral-prior.md) — Notes or data
+- [`supporting/fractional/conditioning-prior.md`](../projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/conditioning-prior.md) — Notes or data
+- [`supporting/fractional/integral-prior.md`](../projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/integral-prior.md) — Notes or data
+- [`supporting/fractional/joint.md`](../projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/joint.md) — Notes or data
+- [`supporting/fractional/moving.md`](../projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/moving.md) — Notes or data
+- [`supporting/fractional/multiplicity.md`](../projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/multiplicity.md) — Notes or data
+- [`supporting/fractional/occupation-density.md`](../projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/occupation-density.md) — Notes or data
+- [`supporting/fractional/occupation-smooth.md`](../projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/occupation-smooth.md) — Notes or data
+- [`supporting/fractional/order-prior.md`](../projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/order-prior.md) — Notes or data
+
+## [P5](../projects/monotone-subsequences-of-walks/README.md)
+
+- [`p5a-centered-walks.md`](../projects/monotone-subsequences-of-walks/p5a-centered-walks.md) — Primary
+- [`p5b-continuous-increments.md`](../projects/monotone-subsequences-of-walks/p5b-continuous-increments.md) — Primary
+- [`p5c-oscillating-exponents.md`](../projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md) — Primary
+- [`p5d-fixed-covariance.md`](../projects/monotone-subsequences-of-walks/p5d-fixed-covariance.md) — Primary
+- [`p5e-planar-restrictions.md`](../projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md) — Primary
+- [`p5f-ultra-fat-tails.md`](../projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) — Primary
+- [`p5g-separable-permutations.md`](../projects/monotone-subsequences-of-walks/p5g-separable-permutations.md) — Primary
+- [`supporting/sharpwalk/PRIOR.md`](../projects/monotone-subsequences-of-walks/supporting/sharpwalk/PRIOR.md) — Notes or data
+- [`supporting/sharpwalk/extensions.md`](../projects/monotone-subsequences-of-walks/supporting/sharpwalk/extensions.md) — Notes or data
+- [`supporting/sharpwalk/fourier.md`](../projects/monotone-subsequences-of-walks/supporting/sharpwalk/fourier.md) — Notes or data
+- [`supporting/sharpwalk/lower.md`](../projects/monotone-subsequences-of-walks/supporting/sharpwalk/lower.md) — Notes or data
+- [`supporting/sharpwalk/upper.md`](../projects/monotone-subsequences-of-walks/supporting/sharpwalk/upper.md) — Notes or data
+- [`supporting/ultra/certificate.py`](../projects/monotone-subsequences-of-walks/supporting/ultra/certificate.py) — Code
+- [`supporting/ultra/coupling.md`](../projects/monotone-subsequences-of-walks/supporting/ultra/coupling.md) — Notes or data
+- [`supporting/ultra/fair.md`](../projects/monotone-subsequences-of-walks/supporting/ultra/fair.md) — Notes or data
+- [`supporting/ultra/profile.md`](../projects/monotone-subsequences-of-walks/supporting/ultra/profile.md) — Notes or data
+- [`supporting/ultra/profile_check.py`](../projects/monotone-subsequences-of-walks/supporting/ultra/profile_check.py) — Code
+- [`supporting/ultra/ultra-prior.md`](../projects/monotone-subsequences-of-walks/supporting/ultra/ultra-prior.md) — Notes or data
+- [`supporting/walks/PRIOR.md`](../projects/monotone-subsequences-of-walks/supporting/walks/PRIOR.md) — Notes or data
+- [`supporting/walks/PROOF.md`](../projects/monotone-subsequences-of-walks/supporting/walks/PROOF.md) — Notes or data
+- [`supporting/walks/clock.md`](../projects/monotone-subsequences-of-walks/supporting/walks/clock.md) — Notes or data
+- [`supporting/walks/continuous.md`](../projects/monotone-subsequences-of-walks/supporting/walks/continuous.md) — Notes or data
+- [`supporting/walks/exponent.md`](../projects/monotone-subsequences-of-walks/supporting/walks/exponent.md) — Notes or data
+- [`supporting/walks/extra.md`](../projects/monotone-subsequences-of-walks/supporting/walks/extra.md) — Notes or data
+- [`supporting/walks/forest.md`](../projects/monotone-subsequences-of-walks/supporting/walks/forest.md) — Notes or data
+- [`supporting/walks/heavy.md`](../projects/monotone-subsequences-of-walks/supporting/walks/heavy.md) — Notes or data
+- [`supporting/walks/high.md`](../projects/monotone-subsequences-of-walks/supporting/walks/high.md) — Notes or data
+- [`supporting/walks/one-sources.md`](../projects/monotone-subsequences-of-walks/supporting/walks/one-sources.md) — Notes or data
+- [`supporting/walks/planar-lower.md`](../projects/monotone-subsequences-of-walks/supporting/walks/planar-lower.md) — Notes or data
+- [`supporting/walks/rotation.md`](../projects/monotone-subsequences-of-walks/supporting/walks/rotation.md) — Notes or data
+- [`supporting/walks/shear.md`](../projects/monotone-subsequences-of-walks/supporting/walks/shear.md) — Notes or data
+- [`supporting/walks/spread.md`](../projects/monotone-subsequences-of-walks/supporting/walks/spread.md) — Notes or data
+- [`supporting/walks/wedge.md`](../projects/monotone-subsequences-of-walks/supporting/walks/wedge.md) — Notes or data
+
+## [P6](../projects/linear-extensions-and-order-polytopes/README.md)
+
+- [`p6a-extremal-rates.md`](../projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) — Primary
+- [`p6b-relative-asymptotics.md`](../projects/linear-extensions-and-order-polytopes/p6b-relative-asymptotics.md) — Primary
+- [`p6c-fishburn-trotter.md`](../projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md) — Primary
+- [`p6d-degree-bounds.md`](../projects/linear-extensions-and-order-polytopes/p6d-degree-bounds.md) — Primary
+- [`p6e-sparse-orders.md`](../projects/linear-extensions-and-order-polytopes/p6e-sparse-orders.md) — Primary
+- [`p6f-random-orders.md`](../projects/linear-extensions-and-order-polytopes/p6f-random-orders.md) — Primary
+- [`p6g-interval-orders.md`](../projects/linear-extensions-and-order-polytopes/p6g-interval-orders.md) — Primary
+- [`p6h-antichain-orders.md`](../projects/linear-extensions-and-order-polytopes/p6h-antichain-orders.md) — Primary
+- [`p6i-grid-orders.md`](../projects/linear-extensions-and-order-polytopes/p6i-grid-orders.md) — Primary
+- [`p6j-moving-averages.md`](../projects/linear-extensions-and-order-polytopes/p6j-moving-averages.md) — Primary
+- [`supporting/extensions/PRIOR.md`](../projects/linear-extensions-and-order-polytopes/supporting/extensions/PRIOR.md) — Notes or data
+- [`supporting/extensions/check.py`](../projects/linear-extensions-and-order-polytopes/supporting/extensions/check.py) — Code
+- [`supporting/extensions/component-prior.md`](../projects/linear-extensions-and-order-polytopes/supporting/extensions/component-prior.md) — Notes or data
+- [`supporting/extensions/entropy-priority.md`](../projects/linear-extensions-and-order-polytopes/supporting/extensions/entropy-priority.md) — Notes or data
+- [`supporting/extensions/exact.md`](../projects/linear-extensions-and-order-polytopes/supporting/extensions/exact.md) — Notes or data
+- [`supporting/extensions/linear.md`](../projects/linear-extensions-and-order-polytopes/supporting/extensions/linear.md) — Notes or data
+- [`supporting/extensions/prefactor-prior.md`](../projects/linear-extensions-and-order-polytopes/supporting/extensions/prefactor-prior.md) — Notes or data
+- [`supporting/extensions/profile.md`](../projects/linear-extensions-and-order-polytopes/supporting/extensions/profile.md) — Notes or data
+- [`supporting/extensions/reciprocal.md`](../projects/linear-extensions-and-order-polytopes/supporting/extensions/reciprocal.md) — Notes or data
+- [`supporting/extensions/resonance.py`](../projects/linear-extensions-and-order-polytopes/supporting/extensions/resonance.py) — Code
+- [`supporting/extensions/sparse-prior.md`](../projects/linear-extensions-and-order-polytopes/supporting/extensions/sparse-prior.md) — Notes or data
+- [`supporting/extensions/sparse_check.py`](../projects/linear-extensions-and-order-polytopes/supporting/extensions/sparse_check.py) — Code
+- [`supporting/extensions/stability.md`](../projects/linear-extensions-and-order-polytopes/supporting/extensions/stability.md) — Notes or data
+- [`supporting/extensions/switch.md`](../projects/linear-extensions-and-order-polytopes/supporting/extensions/switch.md) — Notes or data
+- [`supporting/extensions/switch_check.py`](../projects/linear-extensions-and-order-polytopes/supporting/extensions/switch_check.py) — Code
+- [`supporting/extensions/two.md`](../projects/linear-extensions-and-order-polytopes/supporting/extensions/two.md) — Notes or data
+- [`supporting/extensions/typical-notes.md`](../projects/linear-extensions-and-order-polytopes/supporting/extensions/typical-notes.md) — Notes or data
+- [`supporting/grids/PRIOR.md`](../projects/linear-extensions-and-order-polytopes/supporting/grids/PRIOR.md) — Notes or data
+- [`supporting/grids/check.py`](../projects/linear-extensions-and-order-polytopes/supporting/grids/check.py) — Code
+- [`supporting/grids/check_single.py`](../projects/linear-extensions-and-order-polytopes/supporting/grids/check_single.py) — Code
+- [`supporting/grids/window.md`](../projects/linear-extensions-and-order-polytopes/supporting/grids/window.md) — Notes or data
+
+## [P7](../projects/extremal-booksize/README.md)
+
+- [`p7a-linear-deficit.md`](../projects/extremal-booksize/p7a-linear-deficit.md) — Primary
+- [`p7b-transitions.md`](../projects/extremal-booksize/p7b-transitions.md) — Primary
+- [`p7c-entropy.md`](../projects/extremal-booksize/p7c-entropy.md) — Primary
+- [`p7d-square-root-law.md`](../projects/extremal-booksize/p7d-square-root-law.md) — Primary
+- [`p7e-turan-thresholds.md`](../projects/extremal-booksize/p7e-turan-thresholds.md) — Primary
+- [`p7f-edwards-stability.md`](../projects/extremal-booksize/p7f-edwards-stability.md) — Primary
+- [`p7g-high-density.md`](../projects/extremal-booksize/p7g-high-density.md) — Primary
+- [`p7h-exact-intervals.md`](../projects/extremal-booksize/p7h-exact-intervals.md) — Primary
+- [`p7i-triangle-densities.md`](../projects/extremal-booksize/p7i-triangle-densities.md) — Primary
+- [`supporting/books/check.py`](../projects/extremal-booksize/supporting/books/check.py) — Code
+- [`supporting/booksize/check.py`](../projects/extremal-booksize/supporting/booksize/check.py) — Code
+- [`supporting/deficit/PRIOR.md`](../projects/extremal-booksize/supporting/deficit/PRIOR.md) — Notes or data
+- [`supporting/densebooks/EXACT.md`](../projects/extremal-booksize/supporting/densebooks/EXACT.md) — Notes or data
+- [`supporting/densebooks/STABILITY.md`](../projects/extremal-booksize/supporting/densebooks/STABILITY.md) — Notes or data
+- [`supporting/patterns/KINSER.md`](../projects/extremal-booksize/supporting/patterns/KINSER.md) — Notes or data
+- [`supporting/patterns/LINEAR.md`](../projects/extremal-booksize/supporting/patterns/LINEAR.md) — Notes or data
+- [`supporting/patterns/NOVELTY.md`](../projects/extremal-booksize/supporting/patterns/NOVELTY.md) — Notes or data
+- [`supporting/patterns/PRIOR.md`](../projects/extremal-booksize/supporting/patterns/PRIOR.md) — Notes or data
+- [`supporting/patterns/diagonal.md`](../projects/extremal-booksize/supporting/patterns/diagonal.md) — Notes or data
+- [`supporting/patterns/kincheck.py`](../projects/extremal-booksize/supporting/patterns/kincheck.py) — Code
+- [`supporting/regular/BOUNDARY.md`](../projects/extremal-booksize/supporting/regular/BOUNDARY.md) — Notes or data
+- [`supporting/regular/EQUALITY.md`](../projects/extremal-booksize/supporting/regular/EQUALITY.md) — Notes or data
+- [`supporting/regular/PROOF.md`](../projects/extremal-booksize/supporting/regular/PROOF.md) — Notes or data
+- [`supporting/regular/check.py`](../projects/extremal-booksize/supporting/regular/check.py) — Code
+- [`supporting/threshold/check.py`](../projects/extremal-booksize/supporting/threshold/check.py) — Code
+- [`supporting/threshold/grid.json`](../projects/extremal-booksize/supporting/threshold/grid.json) — Notes or data
+- [`supporting/threshold/grid.py`](../projects/extremal-booksize/supporting/threshold/grid.py) — Code
+- [`supporting/transitions/ENTROPY.md`](../projects/extremal-booksize/supporting/transitions/ENTROPY.md) — Notes or data
+- [`supporting/transitions/PRIOR.md`](../projects/extremal-booksize/supporting/transitions/PRIOR.md) — Notes or data
+
+## [P8](../projects/random-sandpiles-and-smith-laws/README.md)
+
+- [`p8a-connectivity-window.md`](../projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md) — Primary
+- [`p8b-smith-laws.md`](../projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md) — Primary
+- [`p8c-edge-additions.md`](../projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md) — Primary
+- [`p8d-bipartite-groups.md`](../projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md) — Primary
+- [`p8e-multipartite-groups.md`](../projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md) — Primary
+- [`supporting/algebranew/check.py`](../projects/random-sandpiles-and-smith-laws/supporting/algebranew/check.py) — Code
+- [`supporting/algebranew/check_hitting.py`](../projects/random-sandpiles-and-smith-laws/supporting/algebranew/check_hitting.py) — Code
+- [`supporting/algebranew/check_window.py`](../projects/random-sandpiles-and-smith-laws/supporting/algebranew/check_window.py) — Code
+
+## [P9](../projects/quantitative-helly-numbers/README.md)
+
+- [`p9a-uniform-bound.md`](../projects/quantitative-helly-numbers/p9a-uniform-bound.md) — Primary
+- [`p9b-exact-small-counts.md`](../projects/quantitative-helly-numbers/p9b-exact-small-counts.md) — Primary
+- [`p9c-six-points.md`](../projects/quantitative-helly-numbers/p9c-six-points.md) — Primary
+- [`p9d-planar-sets.md`](../projects/quantitative-helly-numbers/p9d-planar-sets.md) — Primary
+- [`p9e-curvature.md`](../projects/quantitative-helly-numbers/p9e-curvature.md) — Primary
+- [`supporting/geom26/check.py`](../projects/quantitative-helly-numbers/supporting/geom26/check.py) — Code
+- [`supporting/geom26/effective.md`](../projects/quantitative-helly-numbers/supporting/geom26/effective.md) — Notes or data
+- [`supporting/geom26/uniform.md`](../projects/quantitative-helly-numbers/supporting/geom26/uniform.md) — Notes or data
+
+## [P10](../projects/brownian-ranks-and-first-passage/README.md)
+
+- [`p10a-laggard.md`](../projects/brownian-ranks-and-first-passage/p10a-laggard.md) — Primary
+- [`p10b-bottom-ranks.md`](../projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) — Primary
+- [`p10c-rank-persistence.md`](../projects/brownian-ranks-and-first-passage/p10c-rank-persistence.md) — Primary
+- [`p10d-orthant-hitting.md`](../projects/brownian-ranks-and-first-passage/p10d-orthant-hitting.md) — Primary
+- [`p10e-occupation-times.md`](../projects/brownian-ranks-and-first-passage/p10e-occupation-times.md) — Primary
+- [`p10f-majority.md`](../projects/brownian-ranks-and-first-passage/p10f-majority.md) — Primary
+- [`p10g-inversions.md`](../projects/brownian-ranks-and-first-passage/p10g-inversions.md) — Primary
+- [`p10h-reversal.md`](../projects/brownian-ranks-and-first-passage/p10h-reversal.md) — Primary
+- [`supporting/inversions/PRIOR.md`](../projects/brownian-ranks-and-first-passage/supporting/inversions/PRIOR.md) — Notes or data
+- [`supporting/inversions/cone.md`](../projects/brownian-ranks-and-first-passage/supporting/inversions/cone.md) — Notes or data
+- [`supporting/inversions/hard.md`](../projects/brownian-ranks-and-first-passage/supporting/inversions/hard.md) — Notes or data
+- [`supporting/inversions/linear.md`](../projects/brownian-ranks-and-first-passage/supporting/inversions/linear.md) — Notes or data
+- [`supporting/inversions/relative.md`](../projects/brownian-ranks-and-first-passage/supporting/inversions/relative.md) — Notes or data
+- [`supporting/inversions/separate.md`](../projects/brownian-ranks-and-first-passage/supporting/inversions/separate.md) — Notes or data
+- [`supporting/inversions/upper.md`](../projects/brownian-ranks-and-first-passage/supporting/inversions/upper.md) — Notes or data
+- [`supporting/laggard/bottom-prior.md`](../projects/brownian-ranks-and-first-passage/supporting/laggard/bottom-prior.md) — Notes or data
+- [`supporting/laggard/check.py`](../projects/brownian-ranks-and-first-passage/supporting/laggard/check.py) — Code
+- [`supporting/laggard/crossover.md`](../projects/brownian-ranks-and-first-passage/supporting/laggard/crossover.md) — Notes or data
+- [`supporting/laggard/field.txt`](../projects/brownian-ranks-and-first-passage/supporting/laggard/field.txt) — Notes or data
+- [`supporting/laggard/laggard-lower.md`](../projects/brownian-ranks-and-first-passage/supporting/laggard/laggard-lower.md) — Notes or data
+- [`supporting/laggard/laggard-prior.md`](../projects/brownian-ranks-and-first-passage/supporting/laggard/laggard-prior.md) — Notes or data
+- [`supporting/laggard/laggard-upper.md`](../projects/brownian-ranks-and-first-passage/supporting/laggard/laggard-upper.md) — Notes or data
+- [`supporting/laggard/test.txt`](../projects/brownian-ranks-and-first-passage/supporting/laggard/test.txt) — Notes or data
+- [`supporting/laggard/trials.md`](../projects/brownian-ranks-and-first-passage/supporting/laggard/trials.md) — Notes or data
+- [`supporting/ranks/PRIOR.md`](../projects/brownian-ranks-and-first-passage/supporting/ranks/PRIOR.md) — Notes or data
+- [`supporting/ranks/crossover.md`](../projects/brownian-ranks-and-first-passage/supporting/ranks/crossover.md) — Notes or data
+- [`supporting/ranks/direction.md`](../projects/brownian-ranks-and-first-passage/supporting/ranks/direction.md) — Notes or data
+- [`supporting/ranks/occupation-sharp.md`](../projects/brownian-ranks-and-first-passage/supporting/ranks/occupation-sharp.md) — Notes or data
+- [`supporting/ranks/occupation.md`](../projects/brownian-ranks-and-first-passage/supporting/ranks/occupation.md) — Notes or data
+- [`supporting/ranks/orthant.md`](../projects/brownian-ranks-and-first-passage/supporting/ranks/orthant.md) — Notes or data
+- [`supporting/ranks/start-scale.md`](../projects/brownian-ranks-and-first-passage/supporting/ranks/start-scale.md) — Notes or data
+
+## [P11](../projects/divisors-in-intervals/README.md)
+
+- [`p11a-eleven-divisors.md`](../projects/divisors-in-intervals/p11a-eleven-divisors.md) — Primary
+- [`p11b-long-intervals.md`](../projects/divisors-in-intervals/p11b-long-intervals.md) — Primary
+- [`p11c-complementary-range.md`](../projects/divisors-in-intervals/p11c-complementary-range.md) — Primary
+- [`supporting/ford/PRIORITY.md`](../projects/divisors-in-intervals/supporting/ford/PRIORITY.md) — Notes or data
+- [`supporting/ford/above.md`](../projects/divisors-in-intervals/supporting/ford/above.md) — Notes or data
+- [`supporting/ford/complement-prior.md`](../projects/divisors-in-intervals/supporting/ford/complement-prior.md) — Notes or data
+- [`supporting/ford/criterion.md`](../projects/divisors-in-intervals/supporting/ford/criterion.md) — Notes or data
+- [`supporting/ford/family.md`](../projects/divisors-in-intervals/supporting/ford/family.md) — Notes or data
+- [`supporting/ford/fixed.md`](../projects/divisors-in-intervals/supporting/ford/fixed.md) — Notes or data
+- [`supporting/ford/largea.md`](../projects/divisors-in-intervals/supporting/ford/largea.md) — Notes or data
+- [`supporting/ford/mass.md`](../projects/divisors-in-intervals/supporting/ford/mass.md) — Notes or data
+- [`supporting/ford/precise.md`](../projects/divisors-in-intervals/supporting/ford/precise.md) — Notes or data
+- [`supporting/ford/transition.md`](../projects/divisors-in-intervals/supporting/ford/transition.md) — Notes or data
+
+## [P12](../projects/random-polynomial-critical-points/README.md)
+
+- [`p12a-root-pairing.md`](../projects/random-polynomial-critical-points/p12a-root-pairing.md) — Primary
+- [`p12b-ginibre-fluctuations.md`](../projects/random-polynomial-critical-points/p12b-ginibre-fluctuations.md) — Primary
+- [`supporting/weyl/PRIOR.md`](../projects/random-polynomial-critical-points/supporting/weyl/PRIOR.md) — Notes or data
+- [`supporting/weyl/char.md`](../projects/random-polynomial-critical-points/supporting/weyl/char.md) — Notes or data
+- [`supporting/weyl/universal.md`](../projects/random-polynomial-critical-points/supporting/weyl/universal.md) — Notes or data
+
+## [P13](../projects/coplanarity-on-smooth-manifolds/README.md)
+
+- [`p13a-six-points.md`](../projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) — Primary
+- [`p13b-dimension-four.md`](../projects/coplanarity-on-smooth-manifolds/p13b-dimension-four.md) — Primary
+- [`p13c-definite-curvature.md`](../projects/coplanarity-on-smooth-manifolds/p13c-definite-curvature.md) — Primary
+- [`supporting/extremal/PROOF.md`](../projects/coplanarity-on-smooth-manifolds/supporting/extremal/PROOF.md) — Notes or data
+- [`supporting/extremal/checks/identities.py`](../projects/coplanarity-on-smooth-manifolds/supporting/extremal/checks/identities.py) — Code
+- [`supporting/extremal/higher-dimensions.md`](../projects/coplanarity-on-smooth-manifolds/supporting/extremal/higher-dimensions.md) — Notes or data
+- [`supporting/extremal/upper-bound.md`](../projects/coplanarity-on-smooth-manifolds/supporting/extremal/upper-bound.md) — Notes or data
+- [`supporting/geometry-next/seven-definite.md`](../projects/coplanarity-on-smooth-manifolds/supporting/geometry-next/seven-definite.md) — Notes or data
+- [`supporting/geometry-next/seven-upper.md`](../projects/coplanarity-on-smooth-manifolds/supporting/geometry-next/seven-upper.md) — Notes or data
+
+## [P14](../projects/random-matching-counts-modulo-integers/README.md)
+
+- [`p14a-matching-residues.md`](../projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) — Primary
+- [`p14b-graph-matchings.md`](../projects/random-matching-counts-modulo-integers/p14b-graph-matchings.md) — Primary
+- [`p14c-binary-permanent.md`](../projects/random-matching-counts-modulo-integers/p14c-binary-permanent.md) — Primary
+- [`p14d-sparse-inputs.md`](../projects/random-matching-counts-modulo-integers/p14d-sparse-inputs.md) — Primary
+- [`p14e-growing-moduli.md`](../projects/random-matching-counts-modulo-integers/p14e-growing-moduli.md) — Primary
+- [`supporting/algebra/HAFNIAN-HIGH.md`](../projects/random-matching-counts-modulo-integers/supporting/algebra/HAFNIAN-HIGH.md) — Notes or data
+- [`supporting/algebra/HAFNIAN-PRIOR.md`](../projects/random-matching-counts-modulo-integers/supporting/algebra/HAFNIAN-PRIOR.md) — Notes or data
+- [`supporting/algebra/check.py`](../projects/random-matching-counts-modulo-integers/supporting/algebra/check.py) — Code
+- [`supporting/algebra/hafcheck.py`](../projects/random-matching-counts-modulo-integers/supporting/algebra/hafcheck.py) — Code
+
+## [P15](../projects/discrepancy-of-digital-and-hybrid-sequences/README.md)
+
+- [`p15a-random-digital-nets.md`](../projects/discrepancy-of-digital-and-hybrid-sequences/p15a-random-digital-nets.md) — Primary
+- [`p15b-polynomial-lattices.md`](../projects/discrepancy-of-digital-and-hybrid-sequences/p15b-polynomial-lattices.md) — Primary
+- [`p15c-discrepancy-lower-bounds.md`](../projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) — Primary
+- [`p15d-p15e-hybrid-discrepancy.md`](../projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md) — Primary
+- [`p15f-perfect-necklaces.md`](../projects/discrepancy-of-digital-and-hybrid-sequences/p15f-perfect-necklaces.md) — Primary
+- [`p15g-semi-perfect-necklaces.md`](../projects/discrepancy-of-digital-and-hybrid-sequences/p15g-semi-perfect-necklaces.md) — Primary
+- [`supporting/hybrid/composite.md`](../projects/discrepancy-of-digital-and-hybrid-sequences/supporting/hybrid/composite.md) — Notes or data
+- [`supporting/hybrid/sources.md`](../projects/discrepancy-of-digital-and-hybrid-sequences/supporting/hybrid/sources.md) — Notes or data
+- [`supporting/larcher/PROOF.md`](../projects/discrepancy-of-digital-and-hybrid-sequences/supporting/larcher/PROOF.md) — Notes or data
+- [`supporting/larcher/check.py`](../projects/discrepancy-of-digital-and-hybrid-sequences/supporting/larcher/check.py) — Code
+- [`supporting/larcher/sources.md`](../projects/discrepancy-of-digital-and-hybrid-sequences/supporting/larcher/sources.md) — Notes or data
+- [`supporting/necklaces/semi-check.py`](../projects/discrepancy-of-digital-and-hybrid-sequences/supporting/necklaces/semi-check.py) — Code
+- [`supporting/necklaces/semi-prior.md`](../projects/discrepancy-of-digital-and-hybrid-sequences/supporting/necklaces/semi-prior.md) — Notes or data
+- [`supporting/necklaces/sources.md`](../projects/discrepancy-of-digital-and-hybrid-sequences/supporting/necklaces/sources.md) — Notes or data
+- [`supporting/netlower/sources.md`](../projects/discrepancy-of-digital-and-hybrid-sequences/supporting/netlower/sources.md) — Notes or data
+
+## [P16](../projects/prime-supports-and-deletion-thresholds/README.md)
+
+- [`p16a-prime-supports.md`](../projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) — Primary
+- [`p16b-deletion-thresholds.md`](../projects/prime-supports-and-deletion-thresholds/p16b-deletion-thresholds.md) — Primary
+- [`supporting/support/PRIORITY.md`](../projects/prime-supports-and-deletion-thresholds/supporting/support/PRIORITY.md) — Notes or data
+- [`supporting/support/alteration.md`](../projects/prime-supports-and-deletion-thresholds/supporting/support/alteration.md) — Notes or data
+- [`supporting/support/critical.md`](../projects/prime-supports-and-deletion-thresholds/supporting/support/critical.md) — Notes or data
+- [`supporting/support/crossover.md`](../projects/prime-supports-and-deletion-thresholds/supporting/support/crossover.md) — Notes or data
+- [`supporting/support/dense.md`](../projects/prime-supports-and-deletion-thresholds/supporting/support/dense.md) — Notes or data
+- [`supporting/support/global.md`](../projects/prime-supports-and-deletion-thresholds/supporting/support/global.md) — Notes or data
+- [`supporting/support/later-scales.md`](../projects/prime-supports-and-deletion-thresholds/supporting/support/later-scales.md) — Notes or data
+- [`supporting/support/moderate.md`](../projects/prime-supports-and-deletion-thresholds/supporting/support/moderate.md) — Notes or data
+- [`supporting/support/quantile.md`](../projects/prime-supports-and-deletion-thresholds/supporting/support/quantile.md) — Notes or data
+- [`supporting/support/reservoir-obstruction.md`](../projects/prime-supports-and-deletion-thresholds/supporting/support/reservoir-obstruction.md) — Notes or data
+- [`supporting/support/sharp.md`](../projects/prime-supports-and-deletion-thresholds/supporting/support/sharp.md) — Notes or data
+- [`supporting/support/threshold.md`](../projects/prime-supports-and-deletion-thresholds/supporting/support/threshold.md) — Notes or data
+- [`supporting/support/tilted.md`](../projects/prime-supports-and-deletion-thresholds/supporting/support/tilted.md) — Notes or data
+- [`supporting/support/transition-prior.md`](../projects/prime-supports-and-deletion-thresholds/supporting/support/transition-prior.md) — Notes or data
+- [`supporting/support/transition.md`](../projects/prime-supports-and-deletion-thresholds/supporting/support/transition.md) — Notes or data
+- [`supporting/support/upper-end.md`](../projects/prime-supports-and-deletion-thresholds/supporting/support/upper-end.md) — Notes or data
+- [`supporting/support/window.md`](../projects/prime-supports-and-deletion-thresholds/supporting/support/window.md) — Notes or data
+
+## [P17](../projects/high-dimensional-poisson-cells/README.md)
+
+- [`p17a-zero-cell.md`](../projects/high-dimensional-poisson-cells/p17a-zero-cell.md) — Primary
+- [`p17b-typical-cell.md`](../projects/high-dimensional-poisson-cells/p17b-typical-cell.md) — Primary
+- [`p17c-shape-fluctuations.md`](../projects/high-dimensional-poisson-cells/p17c-shape-fluctuations.md) — Primary
+- [`supporting/poisson/poisson-prior.md`](../projects/high-dimensional-poisson-cells/supporting/poisson/poisson-prior.md) — Notes or data
+
+## [R001](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md)
+
+- [`PROOF.md`](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) — Primary
+- [`check.py`](../self-posed/r001-ehrhart-coefficient-fluctuations/check.py) — Code
+
+## [R007](../results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md) — Primary
+- [`check.py`](../results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/check.py) — Code
+- [`equivalent.md`](../results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/equivalent.md) — Notes or data
+
+## [R011](../results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md) — Primary
+- [`PRIOR.md`](../results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PRIOR.md) — Notes or data
+- [`check.py`](../results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/check.py) — Code
+- [`equal_small.py`](../results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/equal_small.py) — Code
+- [`equality.md`](../results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/equality.md) — Notes or data
+
+## [R031](../self-posed/r031-finite-gaussian-kac-polynomials/PROOF.md)
+
+- [`PROOF.md`](../self-posed/r031-finite-gaussian-kac-polynomials/PROOF.md) — Primary
+- [`PRIOR.md`](../self-posed/r031-finite-gaussian-kac-polynomials/PRIOR.md) — Notes or data
+- [`blocks.md`](../self-posed/r031-finite-gaussian-kac-polynomials/blocks.md) — Notes or data
+
+## [R033](../self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md)
+
+- [`PROOF.md`](../self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md) — Primary
+- [`PRIOR.md`](../self-posed/r033-real-root-avoidance-with-iid-coefficients/PRIOR.md) — Notes or data
+
+## [R034](../results/enumerative-combinatorics/r034-strong-bruhat-comparability/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r034-strong-bruhat-comparability/PROOF.md) — Primary
+- [`PRIOR.md`](../results/enumerative-combinatorics/r034-strong-bruhat-comparability/PRIOR.md) — Notes or data
+- [`typical.md`](../results/enumerative-combinatorics/r034-strong-bruhat-comparability/typical.md) — Notes or data
+
+## [R035](../results/analysis-probability-and-optimization/r035-extreme-visits-on-the-range-boundary/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r035-extreme-visits-on-the-range-boundary/PROOF.md) — Primary
+- [`PRIOR.md`](../results/analysis-probability-and-optimization/r035-extreme-visits-on-the-range-boundary/PRIOR.md) — Notes or data
+
+## [R036](../partials/r036-towers-of-boolean-cubes/PROOF.md)
+
+- [`PROOF.md`](../partials/r036-towers-of-boolean-cubes/PROOF.md) — Primary
+- [`PRIOR.md`](../partials/r036-towers-of-boolean-cubes/PRIOR.md) — Notes or data
+- [`add.md`](../partials/r036-towers-of-boolean-cubes/add.md) — Notes or data
+- [`boundary.md`](../partials/r036-towers-of-boolean-cubes/boundary.md) — Notes or data
+- [`boundary.py`](../partials/r036-towers-of-boolean-cubes/boundary.py) — Code
+- [`check.py`](../partials/r036-towers-of-boolean-cubes/check.py) — Code
+- [`four.md`](../partials/r036-towers-of-boolean-cubes/four.md) — Notes or data
+- [`four.py`](../partials/r036-towers-of-boolean-cubes/four.py) — Code
+
+## [R037](../results/analysis-probability-and-optimization/r037-zeros-of-random-harmonic-polynomials/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r037-zeros-of-random-harmonic-polynomials/PROOF.md) — Primary
+- [`harmonic-prior.md`](../results/analysis-probability-and-optimization/r037-zeros-of-random-harmonic-polynomials/harmonic-prior.md) — Notes or data
+- [`harmonic-upper.md`](../results/analysis-probability-and-optimization/r037-zeros-of-random-harmonic-polynomials/harmonic-upper.md) — Notes or data
+
+## [R038](../partials/r038-hamming-weights-in-arbitrary-affine-bases/PROOF.md)
+
+- [`PROOF.md`](../partials/r038-hamming-weights-in-arbitrary-affine-bases/PROOF.md) — Primary
+- [`PRIOR.md`](../partials/r038-hamming-weights-in-arbitrary-affine-bases/PRIOR.md) — Notes or data
+- [`converse.md`](../partials/r038-hamming-weights-in-arbitrary-affine-bases/converse.md) — Notes or data
+
+## [R040](../results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/PROOF.md) — Primary
+- [`CLT.md`](../results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/CLT.md) — Notes or data
+- [`PRIOR.md`](../results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/PRIOR.md) — Notes or data
+- [`profile.md`](../results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/profile.md) — Notes or data
+
+## [R041](../results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md) — Primary
+- [`PRIOR.md`](../results/posets-and-topology/r041-boolean-cutset-thresholds/PRIOR.md) — Notes or data
+- [`check.py`](../results/posets-and-topology/r041-boolean-cutset-thresholds/check.py) — Code
+- [`width.md`](../results/posets-and-topology/r041-boolean-cutset-thresholds/width.md) — Notes or data
+
+## [R042](../partials/r042-extra-cube-vertices-in-random-spans/PROOF.md)
+
+- [`PROOF.md`](../partials/r042-extra-cube-vertices-in-random-spans/PROOF.md) — Primary
+- [`PRIOR.md`](../partials/r042-extra-cube-vertices-in-random-spans/PRIOR.md) — Notes or data
+- [`irmatov.md`](../partials/r042-extra-cube-vertices-in-random-spans/irmatov.md) — Notes or data
+
+## [R045](../results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/PROOF.md) — Primary
+- [`SOURCES.md`](../results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/SOURCES.md) — Notes or data
+
+## [R046](../results/number-theory-and-additive/r046-missing-primes-of-central-binomial-coefficients/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r046-missing-primes-of-central-binomial-coefficients/PROOF.md) — Primary
+- [`PRIOR.md`](../results/number-theory-and-additive/r046-missing-primes-of-central-binomial-coefficients/PRIOR.md) — Notes or data
+
+## [R048](../results/number-theory-and-additive/r048-gibbs-walks-and-irrational-translates/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r048-gibbs-walks-and-irrational-translates/PROOF.md) — Primary
+
+## [R049](../results/number-theory-and-additive/r049-optimal-star-discrepancy-with-poisson-correlations/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r049-optimal-star-discrepancy-with-poisson-correlations/PROOF.md) — Primary
+
+## [R051](../results/graphs-and-algorithms/r051-even-cycles-versus-wheels/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r051-even-cycles-versus-wheels/PROOF.md) — Primary
+- [`critical.md`](../results/graphs-and-algorithms/r051-even-cycles-versus-wheels/critical.md) — Notes or data
+
+## [R052](../results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md) — Primary
+- [`nongeneric.md`](../results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/nongeneric.md) — Notes or data
+
+## [R061](../partials/r061-pach-tardos-cross-intersecting-vectors/PROOF.md)
+
+- [`PROOF.md`](../partials/r061-pach-tardos-cross-intersecting-vectors/PROOF.md) — Primary
+- [`PRIOR.md`](../partials/r061-pach-tardos-cross-intersecting-vectors/PRIOR.md) — Notes or data
+- [`mixed/BINARY.md`](../partials/r061-pach-tardos-cross-intersecting-vectors/mixed/BINARY.md) — Notes or data
+- [`mixed/MANY.md`](../partials/r061-pach-tardos-cross-intersecting-vectors/mixed/MANY.md) — Notes or data
+- [`mixed/ONE.md`](../partials/r061-pach-tardos-cross-intersecting-vectors/mixed/ONE.md) — Notes or data
+- [`mixed/PRIOR.md`](../partials/r061-pach-tardos-cross-intersecting-vectors/mixed/PRIOR.md) — Notes or data
+- [`mixed/PROOF.md`](../partials/r061-pach-tardos-cross-intersecting-vectors/mixed/PROOF.md) — Notes or data
+- [`mixed/check.py`](../partials/r061-pach-tardos-cross-intersecting-vectors/mixed/check.py) — Code
+- [`weighted.md`](../partials/r061-pach-tardos-cross-intersecting-vectors/weighted.md) — Notes or data
+
+## [R064](../partials/r064-sparse-relative-expanders/PROOF.md)
+
+- [`PROOF.md`](../partials/r064-sparse-relative-expanders/PROOF.md) — Primary
+- [`affine-prior.md`](../partials/r064-sparse-relative-expanders/affine-prior.md) — Notes or data
+
+## [R066](../results/graphs-and-algorithms/r066-nonrepetitive-chromatic-roots/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r066-nonrepetitive-chromatic-roots/PROOF.md) — Primary
+- [`SOURCES.md`](../results/graphs-and-algorithms/r066-nonrepetitive-chromatic-roots/SOURCES.md) — Notes or data
+
+## [R067](../results/graphs-and-algorithms/r067-random-tanglegram-crossing-number/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r067-random-tanglegram-crossing-number/PROOF.md) — Primary
+- [`PRIOR.md`](../results/graphs-and-algorithms/r067-random-tanglegram-crossing-number/PRIOR.md) — Notes or data
+
+## [R068](../results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/PROOF.md) — Primary
+- [`beyond.md`](../results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/beyond.md) — Notes or data
+- [`cycles-prior.md`](../results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/cycles-prior.md) — Notes or data
+
+## [R069](../results/graphs-and-algorithms/r069-extremal-tanglegrams/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r069-extremal-tanglegrams/PROOF.md) — Primary
+- [`extremal.md`](../results/graphs-and-algorithms/r069-extremal-tanglegrams/extremal.md) — Notes or data
+
+## [R072](../results/posets-and-topology/r072-proportional-cutsets/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r072-proportional-cutsets/PROOF.md) — Primary
+- [`constant.md`](../results/posets-and-topology/r072-proportional-cutsets/constant.md) — Notes or data
+
+## [R073](../partials/r073-triangle-free-multiple-covers/PROOF.md)
+
+- [`PROOF.md`](../partials/r073-triangle-free-multiple-covers/PROOF.md) — Primary
+- [`SEPARATION.md`](../partials/r073-triangle-free-multiple-covers/SEPARATION.md) — Notes or data
+- [`check.py`](../partials/r073-triangle-free-multiple-covers/check.py) — Code
+- [`stability.md`](../partials/r073-triangle-free-multiple-covers/stability.md) — Notes or data
+
+## [R074](../partials/r074-sequential-union-entropy-barrier/PROOF.md)
+
+- [`PROOF.md`](../partials/r074-sequential-union-entropy-barrier/PROOF.md) — Primary
+- [`PRIOR.md`](../partials/r074-sequential-union-entropy-barrier/PRIOR.md) — Notes or data
+- [`optimization.md`](../partials/r074-sequential-union-entropy-barrier/optimization.md) — Notes or data
+
+## [R075](../results/posets-and-topology/r075-clique-intersecting-hypergraphs/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r075-clique-intersecting-hypergraphs/PROOF.md) — Primary
+- [`check.py`](../results/posets-and-topology/r075-clique-intersecting-hypergraphs/check.py) — Code
+- [`linear.md`](../results/posets-and-topology/r075-clique-intersecting-hypergraphs/linear.md) — Notes or data
+
+## [R076](../results/analysis-probability-and-optimization/r076-condorcet-winner-probability/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r076-condorcet-winner-probability/PROOF.md) — Primary
+- [`check.py`](../results/analysis-probability-and-optimization/r076-condorcet-winner-probability/check.py) — Code
+
+## [R077](../results/analysis-probability-and-optimization/r077-finiteness-in-rank-dependent-optimal-stopping/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r077-finiteness-in-rank-dependent-optimal-stopping/PROOF.md) — Primary
+- [`PRIOR.md`](../results/analysis-probability-and-optimization/r077-finiteness-in-rank-dependent-optimal-stopping/PRIOR.md) — Notes or data
+
+## [R078](../partials/r078-gaps-between-sums-of-two-squares/PROOF.md)
+
+- [`PROOF.md`](../partials/r078-gaps-between-sums-of-two-squares/PROOF.md) — Primary
+- [`check.py`](../partials/r078-gaps-between-sums-of-two-squares/check.py) — Code
+
+## [R080](../results/enumerative-combinatorics/r080-factorial-speeds-of-permutation-tuples/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r080-factorial-speeds-of-permutation-tuples/PROOF.md) — Primary
+- [`PRIORITY.md`](../results/enumerative-combinatorics/r080-factorial-speeds-of-permutation-tuples/PRIORITY.md) — Notes or data
+- [`check.py`](../results/enumerative-combinatorics/r080-factorial-speeds-of-permutation-tuples/check.py) — Code
+
+## [R086](../results/enumerative-combinatorics/r086-positive-kostka-numbers/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r086-positive-kostka-numbers/PROOF.md) — Primary
+
+## [R087](../results/algebra-and-coding/r087-affine-expansion-on-a-prime-field/PROOF.md)
+
+- [`PROOF.md`](../results/algebra-and-coding/r087-affine-expansion-on-a-prime-field/PROOF.md) — Primary
+
+## [R088](../partials/r088-minimal-strong-digraphs/PROOF.md)
+
+- [`PROOF.md`](../partials/r088-minimal-strong-digraphs/PROOF.md) — Primary
+- [`check.cpp`](../partials/r088-minimal-strong-digraphs/check.cpp) — Code
+- [`triangle-fans.md`](../partials/r088-minimal-strong-digraphs/triangle-fans.md) — Notes or data
+- [`typical.md`](../partials/r088-minimal-strong-digraphs/typical.md) — Notes or data
+
+## [R089](../results/analysis-probability-and-optimization/r089-recovering-full-information-from-walk-ranks/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r089-recovering-full-information-from-walk-ranks/PROOF.md) — Primary
+- [`PRIOR.md`](../results/analysis-probability-and-optimization/r089-recovering-full-information-from-walk-ranks/PRIOR.md) — Notes or data
+
+## [R090](../results/enumerative-combinatorics/r090-layered-set-partition-avoidance/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r090-layered-set-partition-avoidance/PROOF.md) — Primary
+- [`singletons.md`](../results/enumerative-combinatorics/r090-layered-set-partition-avoidance/singletons.md) — Notes or data
+
+## [R091](../results/number-theory-and-additive/r091-first-order-mahler-numbers/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r091-first-order-mahler-numbers/PROOF.md) — Primary
+
+## [R093](../results/graphs-and-algorithms/r093-johnson-metric-dimension/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r093-johnson-metric-dimension/PROOF.md) — Primary
+
+## [R095](../partials/r095-diagonal-wheel-ramsey-bound/PROOF.md)
+
+- [`PROOF.md`](../partials/r095-diagonal-wheel-ramsey-bound/PROOF.md) — Primary
+
+## [R100](../results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/PROOF.md)
+
+- [`PROOF.md`](../results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/PROOF.md) — Primary
+- [`PRIOR.md`](../results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/PRIOR.md) — Notes or data
+- [`check.py`](../results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/check.py) — Code
+- [`exact.md`](../results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/exact.md) — Notes or data
+- [`four.md`](../results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/four.md) — Notes or data
+- [`orders.md`](../results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/orders.md) — Notes or data
+- [`sharp.md`](../results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/sharp.md) — Notes or data
+
+## [R101](../results/graphs-and-algorithms/r101-cayley-tree-packings/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r101-cayley-tree-packings/PROOF.md) — Primary
+- [`Cayley-packing.md`](../results/graphs-and-algorithms/r101-cayley-tree-packings/Cayley-packing.md) — Notes or data
+- [`cayley/ADDENDUM.md`](../results/graphs-and-algorithms/r101-cayley-tree-packings/cayley/ADDENDUM.md) — Notes or data
+- [`cayley/DEGREES.md`](../results/graphs-and-algorithms/r101-cayley-tree-packings/cayley/DEGREES.md) — Notes or data
+- [`cayley/SOURCES.md`](../results/graphs-and-algorithms/r101-cayley-tree-packings/cayley/SOURCES.md) — Notes or data
+- [`cayley/endpoint.md`](../results/graphs-and-algorithms/r101-cayley-tree-packings/cayley/endpoint.md) — Notes or data
+- [`cayley/saturation.md`](../results/graphs-and-algorithms/r101-cayley-tree-packings/cayley/saturation.md) — Notes or data
+- [`cayley/verify.py`](../results/graphs-and-algorithms/r101-cayley-tree-packings/cayley/verify.py) — Code
+
+## [R103](../results/graphs-and-algorithms/r103-small-balls-in-vertex-transitive-graphs/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r103-small-balls-in-vertex-transitive-graphs/PROOF.md) — Primary
+- [`SOURCES.md`](../results/graphs-and-algorithms/r103-small-balls-in-vertex-transitive-graphs/SOURCES.md) — Notes or data
+
+## [R104](../results/graphs-and-algorithms/r104-even-cycles-with-leaves/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r104-even-cycles-with-leaves/PROOF.md) — Primary
+- [`check_four.py`](../results/graphs-and-algorithms/r104-even-cycles-with-leaves/check_four.py) — Code
+- [`equality.md`](../results/graphs-and-algorithms/r104-even-cycles-with-leaves/equality.md) — Notes or data
+
+## [R105](../results/discrete-geometry-and-tilings/r105-neighbourly-codes/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r105-neighbourly-codes/PROOF.md) — Primary
+
+## [R106](../results/enumerative-combinatorics/r106-period-sets-of-words/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r106-period-sets-of-words/PROOF.md) — Primary
+- [`check.py`](../results/enumerative-combinatorics/r106-period-sets-of-words/check.py) — Code
+- [`oscillation.md`](../results/enumerative-combinatorics/r106-period-sets-of-words/oscillation.md) — Notes or data
+- [`oscillation.py`](../results/enumerative-combinatorics/r106-period-sets-of-words/oscillation.py) — Code
+
+## [R109](../self-posed/r109-distinct-palindromes-and-squares/PROOF.md)
+
+- [`PROOF.md`](../self-posed/r109-distinct-palindromes-and-squares/PROOF.md) — Primary
+- [`PRIOR.md`](../self-posed/r109-distinct-palindromes-and-squares/PRIOR.md) — Notes or data
+
+## [R111](../partials/r111-separated-translates/PROOF.md)
+
+- [`PROOF.md`](../partials/r111-separated-translates/PROOF.md) — Primary
+
+## [R112](../results/graphs-and-algorithms/r112-weighted-adjacency-spread/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r112-weighted-adjacency-spread/PROOF.md) — Primary
+- [`verify.py`](../results/graphs-and-algorithms/r112-weighted-adjacency-spread/verify.py) — Code
+
+## [R113](../results/number-theory-and-additive/r113-one-sided-consecutive-gaps-on-a-circle/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r113-one-sided-consecutive-gaps-on-a-circle/PROOF.md) — Primary
+- [`moments.md`](../results/number-theory-and-additive/r113-one-sided-consecutive-gaps-on-a-circle/moments.md) — Notes or data
+
+## [R116](../results/analysis-probability-and-optimization/r116-extreme-gaps-of-random-walks/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r116-extreme-gaps-of-random-walks/PROOF.md) — Primary
+- [`PRIOR.md`](../results/analysis-probability-and-optimization/r116-extreme-gaps-of-random-walks/PRIOR.md) — Notes or data
+
+## [R117](../results/enumerative-combinatorics/r117-cyclic-pattern-avoidance/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r117-cyclic-pattern-avoidance/PROOF.md) — Primary
+- [`checks/replay.py`](../results/enumerative-combinatorics/r117-cyclic-pattern-avoidance/checks/replay.py) — Code
+
+## [R118](../partials/r118-tamari-rowmotion/PROOF.md)
+
+- [`PROOF.md`](../partials/r118-tamari-rowmotion/PROOF.md) — Primary
+- [`check.py`](../partials/r118-tamari-rowmotion/check.py) — Code
+- [`order.md`](../partials/r118-tamari-rowmotion/order.md) — Notes or data
+
+## [R119](../results/graphs-and-algorithms/r119-chip-firing-maximum-periods/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r119-chip-firing-maximum-periods/PROOF.md) — Primary
+- [`check.py`](../results/graphs-and-algorithms/r119-chip-firing-maximum-periods/check.py) — Code
+
+## [R120](../partials/r120-sumset-races/PROOF.md)
+
+- [`PROOF.md`](../partials/r120-sumset-races/PROOF.md) — Primary
+- [`checks/rounding.py`](../partials/r120-sumset-races/checks/rounding.py) — Code
+- [`quadratic/check_subquadratic.py`](../partials/r120-sumset-races/quadratic/check_subquadratic.py) — Code
+- [`quadratic/near-quadratic.md`](../partials/r120-sumset-races/quadratic/near-quadratic.md) — Notes or data
+- [`race-diameter.md`](../partials/r120-sumset-races/race-diameter.md) — Notes or data
+
+## [R121](../results/graphs-and-algorithms/r121-eulerian-orientations/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r121-eulerian-orientations/PROOF.md) — Primary
+
+## [R122](../partials/r122-symmetric-rendezvous-at-the-deadline/PROOF.md)
+
+- [`PROOF.md`](../partials/r122-symmetric-rendezvous-at-the-deadline/PROOF.md) — Primary
+- [`PRIOR.md`](../partials/r122-symmetric-rendezvous-at-the-deadline/PRIOR.md) — Notes or data
+
+## [R123](../results/analysis-probability-and-optimization/r123-online-carpooling/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r123-online-carpooling/PROOF.md) — Primary
+
+## [R124](../results/analysis-probability-and-optimization/r124-terminal-discrepancy/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r124-terminal-discrepancy/PROOF.md) — Primary
+
+## [R125](../results/graphs-and-algorithms/r125-hypercube-rook-packings/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r125-hypercube-rook-packings/PROOF.md) — Primary
+- [`PRIOR.md`](../results/graphs-and-algorithms/r125-hypercube-rook-packings/PRIOR.md) — Notes or data
+
+## [R127](../partials/r127-carousel-tournaments/PROOF.md)
+
+- [`PROOF.md`](../partials/r127-carousel-tournaments/PROOF.md) — Primary
+
+## [R128](../self-posed/r128-typical-hypergraph-targets/PROOF.md)
+
+- [`PROOF.md`](../self-posed/r128-typical-hypergraph-targets/PROOF.md) — Primary
+
+## [R129](../self-posed/r129-directional-hermite-matrices/PROOF.md)
+
+- [`PROOF.md`](../self-posed/r129-directional-hermite-matrices/PROOF.md) — Primary
+
+## [R130](../partials/r130-folded-cube-measurements/PROOF.md)
+
+- [`PROOF.md`](../partials/r130-folded-cube-measurements/PROOF.md) — Primary
+- [`checks/replay.py`](../partials/r130-folded-cube-measurements/checks/replay.py) — Code
+
+## [R131](../results/enumerative-combinatorics/r131-ewens-invariant-sets/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r131-ewens-invariant-sets/PROOF.md) — Primary
+
+## [R132](../partials/r132-first-interval-above-one-in-symmetric-rendezvous/PROOF.md)
+
+- [`PROOF.md`](../partials/r132-first-interval-above-one-in-symmetric-rendezvous/PROOF.md) — Primary
+
+## [R134](../partials/r134-gaps-for-binary-quadratic-forms/PROOF.md)
+
+- [`PROOF.md`](../partials/r134-gaps-for-binary-quadratic-forms/PROOF.md) — Primary
+
+## [R136](../self-posed/r136-weighted-constant-cross-intersections/PROOF.md)
+
+- [`PROOF.md`](../self-posed/r136-weighted-constant-cross-intersections/PROOF.md) — Primary
+- [`weighted_check.py`](../self-posed/r136-weighted-constant-cross-intersections/weighted_check.py) — Code
+
+## [R140](../partials/r140-binary-extension-complexity/PROOF.md)
+
+- [`PROOF.md`](../partials/r140-binary-extension-complexity/PROOF.md) — Primary
+- [`check.py`](../partials/r140-binary-extension-complexity/check.py) — Code
+
+## [R141](../partials/r141-metric-quadratic-discrepancy/PROOF.md)
+
+- [`PROOF.md`](../partials/r141-metric-quadratic-discrepancy/PROOF.md) — Primary
+- [`harmonic-optimum.md`](../partials/r141-metric-quadratic-discrepancy/harmonic-optimum.md) — Notes or data
+- [`harmonics.md`](../partials/r141-metric-quadratic-discrepancy/harmonics.md) — Notes or data
+- [`onereal.md`](../partials/r141-metric-quadratic-discrepancy/onereal.md) — Notes or data
+- [`perturbation.md`](../partials/r141-metric-quadratic-discrepancy/perturbation.md) — Notes or data
+- [`sources.md`](../partials/r141-metric-quadratic-discrepancy/sources.md) — Notes or data
+
+## [R142](../results/number-theory-and-additive/r142-one-repeated-modulus/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r142-one-repeated-modulus/PROOF.md) — Primary
+- [`check.py`](../results/number-theory-and-additive/r142-one-repeated-modulus/check.py) — Code
+
+## [R144](../results/number-theory-and-additive/r144-inhomogeneous-poisson-correlations/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r144-inhomogeneous-poisson-correlations/PROOF.md) — Primary
+
+## [R145](../self-posed/r145-divergence-rates-for-secretary-losses/PROOF.md)
+
+- [`PROOF.md`](../self-posed/r145-divergence-rates-for-secretary-losses/PROOF.md) — Primary
+
+## [R148](../partials/r148-seaweed-log-concavity/PROOF.md)
+
+- [`PROOF.md`](../partials/r148-seaweed-log-concavity/PROOF.md) — Primary
+
+## [R149](../self-posed/r149-border-probabilities/PROOF.md)
+
+- [`PROOF.md`](../self-posed/r149-border-probabilities/PROOF.md) — Primary
+- [`check.py`](../self-posed/r149-border-probabilities/check.py) — Code
+
+## [R150](../self-posed/r150-many-periods-on-one-graph/PROOF.md)
+
+- [`PROOF.md`](../self-posed/r150-many-periods-on-one-graph/PROOF.md) — Primary
+- [`spectrum.md`](../self-posed/r150-many-periods-on-one-graph/spectrum.md) — Notes or data
+- [`timer_check.py`](../self-posed/r150-many-periods-on-one-graph/timer_check.py) — Code
+
+## [R151](../partials/r151-spectral-moore-transition/PROOF.md)
+
+- [`PROOF.md`](../partials/r151-spectral-moore-transition/PROOF.md) — Primary
+
+## [R152](../self-posed/r152-small-basic-periods/PROOF.md)
+
+- [`PROOF.md`](../self-posed/r152-small-basic-periods/PROOF.md) — Primary
+- [`hierarchy.py`](../self-posed/r152-small-basic-periods/hierarchy.py) — Code
+
+## [R154](../partials/r154-covering-subspaces-meeting-a-fixed-flat/PROOF.md)
+
+- [`PROOF.md`](../partials/r154-covering-subspaces-meeting-a-fixed-flat/PROOF.md) — Primary
+
+## [R158](../partials/r158-rendezvous-strategy-compression/PROOF.md)
+
+- [`PROOF.md`](../partials/r158-rendezvous-strategy-compression/PROOF.md) — Primary
+
+## [R159](../results/graphs-and-algorithms/r159-chip-firing-stabilization/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r159-chip-firing-stabilization/PROOF.md) — Primary
+
+## [R160](../self-posed/r160-conditional-invariant-set-counts/PROOF.md)
+
+- [`PROOF.md`](../self-posed/r160-conditional-invariant-set-counts/PROOF.md) — Primary
+
+## [R161](../results/graphs-and-algorithms/r161-clique-coloring-one-bend-grid-paths/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r161-clique-coloring-one-bend-grid-paths/PROOF.md) — Primary
+- [`SOURCES.md`](../results/graphs-and-algorithms/r161-clique-coloring-one-bend-grid-paths/SOURCES.md) — Notes or data
+- [`check.py`](../results/graphs-and-algorithms/r161-clique-coloring-one-bend-grid-paths/check.py) — Code
+
+## [R163](../self-posed/r163-mean-collision-probability-of-permutation-orders/PROOF.md)
+
+- [`PROOF.md`](../self-posed/r163-mean-collision-probability-of-permutation-orders/PROOF.md) — Primary
+- [`PRIOR.md`](../self-posed/r163-mean-collision-probability-of-permutation-orders/PRIOR.md) — Notes or data
+- [`cycles.md`](../self-posed/r163-mean-collision-probability-of-permutation-orders/cycles.md) — Notes or data
+
+## [R164](../partials/r164-star-discrepancy-constant/PROOF.md)
+
+- [`PROOF.md`](../partials/r164-star-discrepancy-constant/PROOF.md) — Primary
+- [`check.py`](../partials/r164-star-discrepancy-constant/check.py) — Code
+- [`sources.md`](../partials/r164-star-discrepancy-constant/sources.md) — Notes or data
+
+## [R166](../self-posed/r166-alzer-berg-boundary/PROOF.md)
+
+- [`PROOF.md`](../self-posed/r166-alzer-berg-boundary/PROOF.md) — Primary
+- [`verify.py`](../self-posed/r166-alzer-berg-boundary/verify.py) — Code
+
+## [R167](../partials/r167-unequal-leaf-counts/PROOF.md)
+
+- [`PROOF.md`](../partials/r167-unequal-leaf-counts/PROOF.md) — Primary
+
+## [R168](../partials/r168-groups-of-close-translates/PROOF.md)
+
+- [`PROOF.md`](../partials/r168-groups-of-close-translates/PROOF.md) — Primary
+
+## [R169](../self-posed/r169-irreducible-coverings/PROOF.md)
+
+- [`PROOF.md`](../self-posed/r169-irreducible-coverings/PROOF.md) — Primary
+
+## [R170](../partials/r170-equilateral-sets-near-two-and-four/PROOF.md)
+
+- [`PROOF.md`](../partials/r170-equilateral-sets-near-two-and-four/PROOF.md) — Primary
+
+## [R171](../partials/r171-two-direction-rook-covers/PROOF.md)
+
+- [`PROOF.md`](../partials/r171-two-direction-rook-covers/PROOF.md) — Primary
+- [`cert.json`](../partials/r171-two-direction-rook-covers/cert.json) — Notes or data
+- [`checkcover.py`](../partials/r171-two-direction-rook-covers/checkcover.py) — Code
+- [`covering.md`](../partials/r171-two-direction-rook-covers/covering.md) — Notes or data
+- [`lower.md`](../partials/r171-two-direction-rook-covers/lower.md) — Notes or data
+- [`verify_flags.py`](../partials/r171-two-direction-rook-covers/verify_flags.py) — Code
+
+## [R173](../bijections-and-methods/r173-computing-mahler-exponents/PROOF.md)
+
+- [`PROOF.md`](../bijections-and-methods/r173-computing-mahler-exponents/PROOF.md) — Primary
+
+## [R174](../partials/r174-weighted-ehrhart-series/PROOF.md)
+
+- [`PROOF.md`](../partials/r174-weighted-ehrhart-series/PROOF.md) — Primary
+- [`check_fibers.py`](../partials/r174-weighted-ehrhart-series/check_fibers.py) — Code
+
+## [R175](../partials/r175-local-folded-cube-parameter/PROOF.md)
+
+- [`PROOF.md`](../partials/r175-local-folded-cube-parameter/PROOF.md) — Primary
+
+## [R177](../results/enumerative-combinatorics/r177-laudones-inequality/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r177-laudones-inequality/PROOF.md) — Primary
+- [`checks/laudone.py`](../results/enumerative-combinatorics/r177-laudones-inequality/checks/laudone.py) — Code
+
+## [R178](../partials/r178-avoiding-flats-in-grids/PROOF.md)
+
+- [`PROOF.md`](../partials/r178-avoiding-flats-in-grids/PROOF.md) — Primary
+
+## [R179](../partials/r179-balanced-gamma-vectors-of-graded-posets/PROOF.md)
+
+- [`PROOF.md`](../partials/r179-balanced-gamma-vectors-of-graded-posets/PROOF.md) — Primary
+
+## [R180](../partials/r180-divisor-words/PROOF.md)
+
+- [`PROOF.md`](../partials/r180-divisor-words/PROOF.md) — Primary
+
+## [R181](../partials/r181-matching-gaps-in-layered-posets/PROOF.md)
+
+- [`PROOF.md`](../partials/r181-matching-gaps-in-layered-posets/PROOF.md) — Primary
+- [`check_matching.py`](../partials/r181-matching-gaps-in-layered-posets/check_matching.py) — Code
+
+## [R182](../partials/r182-seaweed-tails/PROOF.md)
+
+- [`PROOF.md`](../partials/r182-seaweed-tails/PROOF.md) — Primary
+- [`HIGH.md`](../partials/r182-seaweed-tails/HIGH.md) — Notes or data
+
+## [R183](../partials/r183-letac-an-isolated-point/PROOF.md)
+
+- [`PROOF.md`](../partials/r183-letac-an-isolated-point/PROOF.md) — Primary
+- [`checks/replay.py`](../partials/r183-letac-an-isolated-point/checks/replay.py) — Code
+- [`checks/trinomials.py`](../partials/r183-letac-an-isolated-point/checks/trinomials.py) — Code
+- [`trinomials.md`](../partials/r183-letac-an-isolated-point/trinomials.md) — Notes or data
+
+## [R184](../partials/r184-letac-three-points/PROOF.md)
+
+- [`PROOF.md`](../partials/r184-letac-three-points/PROOF.md) — Primary
+- [`checks/four.py`](../partials/r184-letac-three-points/checks/four.py) — Code
+
+## [R185](../partials/r185-pair-labelled-graphs/PROOF.md)
+
+- [`PROOF.md`](../partials/r185-pair-labelled-graphs/PROOF.md) — Primary
+
+## [R187](../partials/r187-subsequence-covers-by-words/PROOF.md)
+
+- [`PROOF.md`](../partials/r187-subsequence-covers-by-words/PROOF.md) — Primary
+
+## [R188](../partials/r188-double-fundamental-bijection/PROOF.md)
+
+- [`PROOF.md`](../partials/r188-double-fundamental-bijection/PROOF.md) — Primary
+- [`period_two.cpp`](../partials/r188-double-fundamental-bijection/period_two.cpp) — Code

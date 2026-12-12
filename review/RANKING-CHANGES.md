@@ -1,5 +1,7 @@
 # Ranking changes made by the verification campaign
 
+This page records the original campaign. For the combined ranking, see the [current order](../RANKING.md) and [subsequent decisions](../integration/COMPARISON.md).
+
 `RANKING.md` ranks by contribution beyond known work. The campaign moved an entry only where a first-read report changed what is known about that contribution. Each move below rests on one reviewer's reading of the prior work; none has had a second read yet, and a second read may revise it.
 
 Ranks use competition ranking, so moving one entry shifts the numbers of the entries between its old and new position by one. No other entry changed its relative order. Report front matter records the rank at the time of review; `LEDGER.md` shows current ranks.

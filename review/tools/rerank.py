@@ -1,73 +1,70 @@
 #!/usr/bin/env python3
-"""Remove entries from RANKING.md or move them, then renumber with competition ranking.
+"""Move A to B's tie with --move A=B, or unrank a contribution with --remove A.
 
-  rerank.py --remove "Wave 2.3" --move "Wave 13.4=Wave 36.6"
-
---move A=B places A in the tie group of B (same band, same rank). Rows that shared a rank stay
-tied. The band table and the totals in the opening paragraph are rewritten. Run build_ledger.py
-and build_readme.py afterwards.
+Accept stable keys and printed IDs. Leave proof files and reports intact.
+Run from the repository root and inspect the resulting diff before committing.
 """
 import argparse
-import pathlib
-import re
+from collections import Counter
+from itertools import groupby
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-ROW = re.compile(r"^\| (\d+) \| ([^|]+?) \|")
+from build_readme import public_id, records, put, main as build
+from build_ledger import main as ledger
+
+
+def renumber(rows, rank, size):
+    first = 1
+    for _, group in groupby(rows, lambda r: r["rank"]):
+        tied = list(group)
+        if len(tied) > 6:
+            raise ValueError("A rank can contain at most six entries")
+        for r in tied:
+            r[rank], r[size] = str(first), str(len(tied))
+        first += len(tied)
+
+
+def write_table(name, rows):
+    fields = list(rows[0])
+    put(name, ["\t".join(fields)] + ["\t".join(r[k] for k in fields) for r in rows])
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--remove", action="append", default=[])
-    ap.add_argument("--move", action="append", default=[])
-    a = ap.parse_args()
-    p = ROOT / "RANKING.md"
-    L = p.read_text(encoding="utf8").split("\n")
-    key = {}                                   # line -> tie-group key (old rank)
-    ids = {}
-    for n, l in enumerate(L):
-        m = ROW.match(l)
-        if m and not l.startswith("| First"):
-            ids[m.group(2)] = n; key[n] = int(m.group(1))
-    held = {}
-    for i in a.remove + [mv.split("=")[0] for mv in a.move]:
-        n = ids[i]; held[i] = L[n]; L[n] = None
-    out, okey = [], []
-    for n, l in enumerate(L):
-        if l is None:
-            continue
-        out.append(l); okey.append(key.get(n))
-    for mv in a.move:
-        src, dst = mv.split("=")
-        at = max(n for n, l in enumerate(out) if ROW.match(l or "") and okey[n] == okey[
-            next(k for k, x in enumerate(out) if ROW.match(x) and ROW.match(x).group(2) == dst)])
-        out.insert(at + 1, held[src]); okey.insert(at + 1, okey[at])
-    # renumber
-    seen, last_key, rank, band, bands = 0, None, 0, None, {}
-    for n, l in enumerate(out):
-        hb = re.match(r"^## Band (\d+)$", l)
-        if hb:
-            band = int(hb.group(1)); last_key = None; continue
-        if okey[n] is None or band is None:
-            continue
-        if okey[n] != last_key:
-            rank = seen + 1; last_key = okey[n]
-        seen += 1
-        out[n] = ROW.sub(lambda m: f"| {rank} | {m.group(2)} |", l, count=1)
-        b = bands.setdefault(band, [rank, 0]); b[1] += 1
-    total = seen
-    groups = sum(1 for l in out if ROW.match(l) and re.match(r"P\d[a-z]$", ROW.match(l).group(2)))
-    for n, l in enumerate(out):
-        m = re.match(r"^\| \d+ \| \[([^\]]+)\]\(#band-(\d+)\) \| \d+ \|$", l)
-        if m:
-            b = bands[int(m.group(2))]; out[n] = f"| {b[0]} | [{m.group(1)}](#band-{m.group(2)}) | {b[1]} |"
-        elif l.startswith("|  | **Total** |"):
-            out[n] = f"|  | **Total** | **{total}** |"
-        elif l.startswith("One ranking of **"):
-            out[n] = re.sub(r"\*\*\d+ mathematical contributions\*\*: \d+ standalone entries and \d+ contribution groups",
-                            f"**{total} mathematical contributions**: {total - groups} standalone entries and {groups} contribution groups", l)
-    p.write_text("\n".join(out), encoding="utf8")
-    print(f"RANKING.md: {total} contributions ({total - groups} standalone, {groups} groups); bands "
-          + ", ".join(f"{k}:{v[1]}" for k, v in sorted(bands.items())))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--remove", action="append", default=[])
+    parser.add_argument("--move", action="append", default=[])
+    args = parser.parse_args()
+    rows = records("integration/ranking.tsv")
+    ids = {key: r for r in rows for key in (public_id(r), r["id"])}
+    for name in args.remove:
+        rows.remove(ids[name])
+    for move in args.move:
+        src, dst = (ids[k] for k in move.split("="))
+        rows.remove(src)
+        if dst not in rows:
+            parser.error("The destination must remain ranked")
+        for k in ("tier", "tier_name", "rank"):
+            src[k] = dst[k]
+        pos = max(n for n, r in enumerate(rows) if r["rank"] == dst["rank"])
+        rows.insert(pos + 1, src)
+    if not rows:
+        parser.error("The ranking cannot be empty")
+    counts = Counter(r["catalog_id"] for r in rows)
+    projects = records("integration/project-order.tsv")
+    if any(p["id"] not in counts for p in projects):
+        parser.error("Update the project order before removing a project's final chapter")
+    active = {r["id"] for r in rows}
+    for r in rows:
+        if r["related_id"] not in active:
+            r["related_id"] = ""
+    renumber(rows, "rank", "tie_size")
+    renumber([r for r in rows if r["research_only_rank"]], "research_only_rank", "research_tie_size")
+    catalog = [c for c in records("catalog.tsv") if c["id"] in counts]
+    for c in catalog:
+        c["contributions"] = str(counts[c["id"]])
+    write_table("integration/ranking.tsv", rows)
+    write_table("catalog.tsv", catalog)
+    build()
+    ledger()
 
 
 if __name__ == "__main__":

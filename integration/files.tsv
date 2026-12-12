@@ -1,0 +1,482 @@
+path	source_path	catalog_id	role	primary_ids	source_blob
+partials/r120-sumset-races/checks/rounding.py	research/additive/checks/rounding.py	R120	Code		31c05375ce94abb72f4209cee15deee5a93e77d5
+partials/r120-sumset-races/quadratic/check_subquadratic.py	research/additive/quadratic/check_subquadratic.py	R120	Code		e19b3e1296505503adef22e4066e702360b9c87e
+partials/r120-sumset-races/quadratic/near-quadratic.md	research/additive/quadratic/near-quadratic.md	R120	Notes or data		aabf60ba8fc3edb3b11417a007146b2c865a50cd
+partials/r120-sumset-races/PROOF.md	research/additive/quadratic/subquadratic.md	R120	Primary	R120	460b372d97f5e9455c3d96a3ff59bf6db5e055cc
+partials/r120-sumset-races/race-diameter.md	research/additive/race-diameter.md	R120	Notes or data		389bc3263b035bf541bf9075d0227714a927fab0
+projects/random-matching-counts-modulo-integers/supporting/algebra/HAFNIAN-HIGH.md	research/algebra/HAFNIAN-HIGH.md	P14	Notes or data		f854b21dbf454bb47c879291fcc26375569651f9
+projects/random-matching-counts-modulo-integers/supporting/algebra/HAFNIAN-PRIOR.md	research/algebra/HAFNIAN-PRIOR.md	P14	Notes or data		f5d1ce89d6fa31780ff4e22311deee97f9243e2c
+projects/random-matching-counts-modulo-integers/p14b-graph-matchings.md	research/algebra/HAFNIAN.md	P14	Primary	R126	30142185a59395196b81025509be353352e6d875
+projects/random-matching-counts-modulo-integers/p14a-matching-residues.md	research/algebra/PROOF.md	P14	Primary	R047	33e797dac0d98d532ffeb417a723b843f8b95921
+projects/random-matching-counts-modulo-integers/supporting/algebra/check.py	research/algebra/check.py	P14	Code		de4f2dbdd3e90ee3c1618a33ad69ab348ed6df48
+projects/random-matching-counts-modulo-integers/supporting/algebra/hafcheck.py	research/algebra/hafcheck.py	P14	Code		a4a6eedf866e7d55b043dc351466acdff17bdf66
+projects/random-matching-counts-modulo-integers/p14c-binary-permanent.md	research/algebra/mod-eight.md	P14	Primary	R157	3fc68cde5068c240254faca48b6726e64ed95020
+projects/random-matching-counts-modulo-integers/p14e-growing-moduli.md	research/algebra/sparse.md	P14	Primary	R172	3d39cd90df10e460aebd293608fd3d1d70616b05
+projects/random-matching-counts-modulo-integers/p14d-sparse-inputs.md	research/algebra/sparser.md	P14	Primary	R162	190560b682bab9f583a55038c39c7d9a37a7920d
+projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md	research/algebranew/PROOF.md	P8	Primary	R092	74b489a14c1d13ee1125a48d83086df18d9d5584
+projects/random-sandpiles-and-smith-laws/supporting/algebranew/check.py	research/algebranew/check.py	P8	Code		104c52cab6cd727ede07c1aa8d64a9470c3722e2
+projects/random-sandpiles-and-smith-laws/supporting/algebranew/check_hitting.py	research/algebranew/check_hitting.py	P8	Code		1f7e5bf38b74e0f087a3087e330e21889686df0d
+projects/random-sandpiles-and-smith-laws/supporting/algebranew/check_window.py	research/algebranew/check_window.py	P8	Code		c9382515c6be6f34a68b66f309f4c6e1e5aae88b
+projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md	research/algebranew/hitting.md	P8	Primary	R003	94d0adf143dc358a26194eb688e0cdd19917a11d
+projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md	research/algebranew/multipartite.md	P8	Primary	R143	cc27641c9a3b6c035302491476b3d331987a6de2
+projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md	research/algebranew/refresh.md	P8	Primary	R004	e723932f749c05e3a0af8bafa2fe6a0679da0c02
+projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md	research/algebranew/window.md	P8	Primary	R002	2c4c43714ea9fad3d1000565bc6859f1993cd482
+self-posed/r129-directional-hermite-matrices/PROOF.md	research/analytic/directions.md	R129	Primary	R129	7572a1439946077f10325a62cc9c257b707bdf4a
+results/graphs-and-algorithms/r101-cayley-tree-packings/Cayley-packing.md	research/asymptotic/Cayley-packing.md	R101	Notes or data		4c360688813cf42dcbed7fc384dc053be7bcb65e
+results/graphs-and-algorithms/r121-eulerian-orientations/PROOF.md	research/asymptotic/Eulerian-orientations.md	R121	Primary	R121	6a8ef8470c9602bbf1bee651700fc72e1069037f
+results/graphs-and-algorithms/r101-cayley-tree-packings/cayley/ADDENDUM.md	research/asymptotic/cayley/ADDENDUM.md	R101	Notes or data		5602c587c3364ef3d4b11ac60d9ff31f72d88e40
+results/graphs-and-algorithms/r101-cayley-tree-packings/cayley/DEGREES.md	research/asymptotic/cayley/DEGREES.md	R101	Notes or data		a6aed8df46aec21d65ef80648b3baf8f34e0dc2d
+results/graphs-and-algorithms/r101-cayley-tree-packings/PROOF.md	research/asymptotic/cayley/PROOF.md	R101	Primary	R101	f536378c2ff47e5aedaa04eae3532dec1e78d170
+results/graphs-and-algorithms/r101-cayley-tree-packings/cayley/SOURCES.md	research/asymptotic/cayley/SOURCES.md	R101	Notes or data		7bb13d885be27a30341dfbec27be7f49eb9f6038
+results/graphs-and-algorithms/r101-cayley-tree-packings/cayley/endpoint.md	research/asymptotic/cayley/endpoint.md	R101	Notes or data		09ce9be72acb4ca3a732c18e99e979277d307f2d
+results/graphs-and-algorithms/r101-cayley-tree-packings/cayley/saturation.md	research/asymptotic/cayley/saturation.md	R101	Notes or data		ca8a12711d1bafc2a1fdc1bac5836d82f4bcaedf
+results/graphs-and-algorithms/r101-cayley-tree-packings/cayley/verify.py	research/asymptotic/cayley/verify.py	R101	Code		196e530d6ab09f14bd3762d3dd20d2bde3538019
+projects/colorful-convex-partitions/p1g-prime-power-partitions.md	research/colorful-next/digit-packets.md	P1	Primary	R165	74d0bdbfbe4135f97e90970c85b3c0d1c82bc083
+partials/r187-subsequence-covers-by-words/PROOF.md	research/cross/words.md	R187	Primary	R187	c333326fbb77d76d6d5bcc8450f07fcaeaef87ca
+partials/r180-divisor-words/PROOF.md	research/diophantine/divisor-words.md	R180	Primary	R180	c184949f74a2b49ffbed60257b6bacf00831d9e0
+partials/r188-double-fundamental-bijection/PROOF.md	research/diophantine/period-two.md	R188	Primary	R188	cf7340efb646ce8136527a107c19bd5947ebcc07
+partials/r188-double-fundamental-bijection/period_two.cpp	research/diophantine/period_two.cpp	R188	Code		ff4255e12c73c2abc974f18a6d0053401f492046
+partials/r118-tamari-rowmotion/PROOF.md	research/dynamics/PROOF.md	R118	Primary	R118	a0f9aafab5ec29694546775aec8f5fc4ab319438
+partials/r118-tamari-rowmotion/check.py	research/dynamics/check.py	R118	Code		c35e8e79b70f3321ebdc8ffefb63cce225d60e47
+partials/r118-tamari-rowmotion/order.md	research/dynamics/order.md	R118	Notes or data		b312fb0ddb63f515b178a4f26d3fa0d6dc1826bb
+results/number-theory-and-additive/r144-inhomogeneous-poisson-correlations/PROOF.md	research/dynamics26/INHOMOGENEOUS.md	R144	Primary	R144	19e77fd6e0293129ef2d2f2e0fc6467b0c140a6c
+results/number-theory-and-additive/r049-optimal-star-discrepancy-with-poisson-correlations/PROOF.md	research/dynamics26/PROOF.md	R049	Primary	R049	b08e51257ab8b5ad7a3f834a58503bbe30d2a7d5
+results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PRIOR.md	research/early/acz/PRIOR.md	R011	Notes or data		d952d6fb3eda510d6a57c0c14db4704e978947ec
+results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md	research/early/acz/PROOF.md	R011	Primary	R011	07f19683722160f2ba920311d3a2277ba97756dc
+results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/check.py	research/early/acz/check.py	R011	Code		2768746c686dfb3afd07ad4ad30451d3bcd62f60
+results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/equal_small.py	research/early/acz/equal_small.py	R011	Code		ed10e951dfc034788b844fe69baa1996e2afe01f
+results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/equality.md	research/early/acz/equality.md	R011	Notes or data		a0fd48b4994983aa204e8baaa6709b070d254dc2
+self-posed/r136-weighted-constant-cross-intersections/PROOF.md	research/early/acz/weighted.md	R136	Primary	R136	c4467e66a73c3e46f76eec0ab28ceb9978a820f4
+self-posed/r136-weighted-constant-cross-intersections/weighted_check.py	research/early/acz/weighted_check.py	R136	Code		20ef72420e06be90909d9d280089e09152b783f8
+results/algebra-and-coding/r087-affine-expansion-on-a-prime-field/PROOF.md	research/early/affine/PROOF.md	R087	Primary	R087	cef2d7f07e95625f1b7e91a3ba9d3f318fadee36
+partials/r064-sparse-relative-expanders/affine-prior.md	research/early/affine/affine-prior.md	R064	Notes or data		54c5412b0d219f796c95f0849b97dfe05daabf20
+partials/r064-sparse-relative-expanders/PROOF.md	research/early/affine/affine.md	R064	Primary	R064	8ca0324396fcf57d4bae20b4b2f89652d466b943
+partials/r061-pach-tardos-cross-intersecting-vectors/PRIOR.md	research/early/agreements/PRIOR.md	R061	Notes or data		07e5fd3c5f98d03c5f21cf2efc2f55bcd6eab718
+partials/r061-pach-tardos-cross-intersecting-vectors/PROOF.md	research/early/agreements/PROOF.md	R061	Primary	R061	771113b5d7d2a76a794cc68581538387e7fda55a
+partials/r061-pach-tardos-cross-intersecting-vectors/weighted.md	research/early/agreements/weighted.md	R061	Notes or data		ee5449aa71b74671762e3f020e5bc330e67d9b39
+results/graphs-and-algorithms/r103-small-balls-in-vertex-transitive-graphs/PROOF.md	research/early/balls/PROOF.md	R103	Primary	R103	5cf2c12a20164cdc705abbf9687eb3f18bccc48a
+results/graphs-and-algorithms/r103-small-balls-in-vertex-transitive-graphs/SOURCES.md	research/early/balls/SOURCES.md	R103	Notes or data		8df1160285d84699fc44d14c1735d95f0e6c8102
+partials/r038-hamming-weights-in-arbitrary-affine-bases/PRIOR.md	research/early/bands/PRIOR.md	R038	Notes or data		b9747f1ff1d46f1622b9976e4e6c2b4105a8aaa0
+partials/r038-hamming-weights-in-arbitrary-affine-bases/converse.md	research/early/bands/converse.md	R038	Notes or data		8ad5594a84dee329f6e05560134bcb6290b9004e
+partials/r038-hamming-weights-in-arbitrary-affine-bases/PROOF.md	research/early/bands/mixtures.md	R038	Primary	R038	b95fa1be1183d6a630208dcab31638e7b3add2ef
+results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/PRIOR.md	research/early/batch/PRIOR.md	R100	Notes or data		dc46ea2bdf0d77e38425807a5cbadb46497ed716
+results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/PROOF.md	research/early/batch/PROOF.md	R100	Primary	R100	18847c183b362ab7b92352ba1ba20e465ef06dbf
+results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/check.py	research/early/batch/check.py	R100	Code		81eb556e98e8b8d8069615373402d8aedfb55af9
+results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/exact.md	research/early/batch/exact.md	R100	Notes or data		7614780152ef83cc71fcf4c6f738918037851b68
+results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/four.md	research/early/batch/four.md	R100	Notes or data		d1f3aa00ae8743b7f99de262566ab3a242408955
+results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/orders.md	research/early/batch/orders.md	R100	Notes or data		4add9699f5abb3d028c3804586d1fbf2787186e4
+results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/sharp.md	research/early/batch/sharp.md	R100	Notes or data		5bf5d05f834fde979b326bff5b246112945ec513
+projects/extremal-booksize/p7i-triangle-densities.md	research/early/books/PROOF.md	P7	Primary	R133	acbba92786767a8166c6f44175a505709cf95110
+projects/extremal-booksize/supporting/books/check.py	research/early/books/check.py	P7	Code		0f6fefe5f4d1c63b05c9b690b1828f878de288d1
+projects/extremal-booksize/p7h-exact-intervals.md	research/early/booksize/PROOF.md	P7	Primary	R097	7f71df3b4fef664ba2cb869b18e0311bbf7b1d44
+projects/extremal-booksize/supporting/booksize/check.py	research/early/booksize/check.py	P7	Code		71d21a6db7e01494797591e9f9a3c78831f9c3be
+results/analysis-probability-and-optimization/r035-extreme-visits-on-the-range-boundary/PRIOR.md	research/early/boundary/PRIOR.md	R035	Notes or data		9ec178a1c513a5b0a4b09eb815923cedd2f5ed9d
+results/analysis-probability-and-optimization/r035-extreme-visits-on-the-range-boundary/PROOF.md	research/early/boundary/PROOF.md	R035	Primary	R035	be6681b99f9d11b58ac1c39daa1f35071fc779a2
+results/enumerative-combinatorics/r034-strong-bruhat-comparability/PRIOR.md	research/early/bruhat/PRIOR.md	R034	Notes or data		5901040bd2d5804f0ea2d035159544a832d24cd3
+results/enumerative-combinatorics/r034-strong-bruhat-comparability/PROOF.md	research/early/bruhat/PROOF.md	R034	Primary	R034	20e4bab94e2d84e7879d45b906e26b5b2f6df1a9
+results/enumerative-combinatorics/r034-strong-bruhat-comparability/typical.md	research/early/bruhat/typical.md	R034	Notes or data		ab70cd482e2b99fe1b9d1f82bb016cdf7a3399c5
+results/graphs-and-algorithms/r161-clique-coloring-one-bend-grid-paths/PROOF.md	research/early/cliquegrid/PROOF.md	R161	Primary	R161	637df7d14c64d4c5c9159915985105c093dd1a4c
+results/graphs-and-algorithms/r161-clique-coloring-one-bend-grid-paths/SOURCES.md	research/early/cliquegrid/SOURCES.md	R161	Notes or data		0152f39dc5c108e86b1018714d01b1a9343e1b43
+results/graphs-and-algorithms/r161-clique-coloring-one-bend-grid-paths/check.py	research/early/cliquegrid/check.py	R161	Code		ebf9b20ffe79c13d880fdd8d0f0d178387e240f4
+partials/r042-extra-cube-vertices-in-random-spans/PRIOR.md	research/early/cubespan/PRIOR.md	R042	Notes or data		ea09fc38b5fcf92563611e2cc3d25eb856e088c5
+partials/r042-extra-cube-vertices-in-random-spans/PROOF.md	research/early/cubespan/PROOF.md	R042	Primary	R042	00c17454fec8e83cc904b4e565c446f90aa0d2a7
+partials/r042-extra-cube-vertices-in-random-spans/irmatov.md	research/early/cubespan/irmatov.md	R042	Notes or data		10e2a637562920e06cb9a284daacf46aebdcff17
+results/posets-and-topology/r041-boolean-cutset-thresholds/PRIOR.md	research/early/cutsets/PRIOR.md	R041	Notes or data		eac4d99e6320e0260a7ccf231e4e34da01c4a39d
+results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md	research/early/cutsets/PROOF.md	R041	Primary	R041	d68131f77df19513eeeeeb7a8c87bfe21e67f138
+results/posets-and-topology/r041-boolean-cutset-thresholds/check.py	research/early/cutsets/check.py	R041	Code		a9083316567e64b2c09e8e7dc6433b7a680a0cd6
+results/posets-and-topology/r072-proportional-cutsets/constant.md	research/early/cutsets/constant.md	R072	Notes or data		f4761d891e2b68812523b8e85439ec5ece741161
+results/posets-and-topology/r072-proportional-cutsets/PROOF.md	research/early/cutsets/percent.md	R072	Primary	R072	986ada98d7539423cc65581760dec1b662d022a9
+results/posets-and-topology/r041-boolean-cutset-thresholds/width.md	research/early/cutsets/width.md	R041	Notes or data		b95a2f81c39285cc26c2db64320934c0d0339278
+results/graphs-and-algorithms/r051-even-cycles-versus-wheels/PROOF.md	research/early/cycles/PROOF.md	R051	Primary	R051	74ca4a889edd38e11523e5383708a2c43279d670
+results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/beyond.md	research/early/cycles/beyond.md	R068	Notes or data		e1e1e46fcb18f65b7126842b1d5cd870e1336d2c
+results/graphs-and-algorithms/r051-even-cycles-versus-wheels/critical.md	research/early/cycles/critical.md	R051	Notes or data		d953459c8ddc8c5b98aab7e2aa8147e802b65262
+results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/cycles-prior.md	research/early/cycles/cycles-prior.md	R068	Notes or data		bc02cbd3492ec8f536497c37a2bce8f2aa136ba8
+results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/PROOF.md	research/early/cycles/cycles.md	R068	Primary	R068	5fd1af9cf03b85c1adfef8ffad1b981b85290727
+projects/extremal-booksize/supporting/deficit/PRIOR.md	research/early/deficit/PRIOR.md	P7	Notes or data		7c75d8042120d0e41829828fa902bc40f16c0bc0
+projects/extremal-booksize/p7a-linear-deficit.md	research/early/deficit/PROOF.md	P7	Primary	R023	062618e14714ad3de5bfb6d2953b703a5632e6c8
+projects/extremal-booksize/supporting/densebooks/EXACT.md	research/early/densebooks/EXACT.md	P7	Notes or data		85fec5e09cc16f6bc09d3222bc1b22df5ea2ae20
+projects/extremal-booksize/p7g-high-density.md	research/early/densebooks/PROOF.md	P7	Primary	R082	cdead55e88549f26f148df7f7579a80fdc2b06bb
+projects/extremal-booksize/supporting/densebooks/STABILITY.md	research/early/densebooks/STABILITY.md	P7	Notes or data		b4377ba1dd10a8c06a5029aaeafa9d918d3b6ba1
+partials/r088-minimal-strong-digraphs/check.cpp	research/early/digraph/check.cpp	R088	Code		33179c9590d1e391a01428ae4566b9251251663d
+partials/r088-minimal-strong-digraphs/PROOF.md	research/early/digraph/digraph.md	R088	Primary	R088	30b8cfd8aa0f2b23552811c3b7e16502834d4b39
+partials/r088-minimal-strong-digraphs/triangle-fans.md	research/early/digraph/triangle-fans.md	R088	Notes or data		12d2b9963db5fc7e3830dc186732776b20fede97
+partials/r088-minimal-strong-digraphs/typical.md	research/early/digraph/typical.md	R088	Notes or data		b7b664a6123cb3374e9506bc3c331c00d8255224
+projects/linear-extensions-and-order-polytopes/supporting/extensions/PRIOR.md	research/early/extensions/PRIOR.md	P6	Notes or data		4502231cc498d7468a0cd4cd1bf47c3d1f9e13d8
+projects/linear-extensions-and-order-polytopes/p6h-antichain-orders.md	research/early/extensions/antichain.md	P6	Primary	R138	5a546b5b9317f7d491506af02ba7ecca5f964ba5
+projects/linear-extensions-and-order-polytopes/supporting/extensions/check.py	research/early/extensions/check.py	P6	Code		10d60f182e01ec959c95b8940becc7a5179848d4
+projects/linear-extensions-and-order-polytopes/supporting/extensions/component-prior.md	research/early/extensions/component-prior.md	P6	Notes or data		39736750a548df77e9bd0de733b28d7a9e36dc64
+projects/linear-extensions-and-order-polytopes/p6e-sparse-orders.md	research/early/extensions/components.md	P6	Primary	R085	ff12094e4267f034f7d8124f36524b1cbc3b8370
+projects/linear-extensions-and-order-polytopes/supporting/extensions/entropy-priority.md	research/early/extensions/entropy-priority.md	P6	Notes or data		45b064b5c0aa2a27cc911c35b365b720629cffa5
+projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md	research/early/extensions/entropy.md	P6	Primary	R012	793355aba7e8d25b86f60278f025c94cf85514a6
+projects/linear-extensions-and-order-polytopes/supporting/extensions/exact.md	research/early/extensions/exact.md	P6	Notes or data		463179ed319fa45847e4323a1174128559e9a891
+projects/linear-extensions-and-order-polytopes/p6g-interval-orders.md	research/early/extensions/interval.md	P6	Primary	R135	c7a2ce0af2cd4410ae18cf4078d3a81a7211970a
+projects/linear-extensions-and-order-polytopes/supporting/extensions/linear.md	research/early/extensions/linear.md	P6	Notes or data		890a4cdfd620a5ff2419ffd742ac380a85d0ce54
+projects/linear-extensions-and-order-polytopes/p6d-degree-bounds.md	research/early/extensions/mpi.md	P6	Primary	R081	37e5c603feb1fd4efd763c54d1ad85639765db6c
+projects/linear-extensions-and-order-polytopes/p6b-relative-asymptotics.md	research/early/extensions/polynomial.md	P6	Primary	R018	dbf6fad17dabc989ae6912bcfa62908297f2df7b
+projects/linear-extensions-and-order-polytopes/supporting/extensions/prefactor-prior.md	research/early/extensions/prefactor-prior.md	P6	Notes or data		ad4422b8d530191e9d18c30720e78617e2e6f5c2
+projects/linear-extensions-and-order-polytopes/supporting/extensions/profile.md	research/early/extensions/profile.md	P6	Notes or data		fac0cc28cf87bbdb53411513b7572fb58bdd5f7e
+projects/linear-extensions-and-order-polytopes/supporting/extensions/reciprocal.md	research/early/extensions/reciprocal.md	P6	Notes or data		cea49c54959e9e953b4d816939445bed963defc0
+projects/linear-extensions-and-order-polytopes/supporting/extensions/resonance.py	research/early/extensions/resonance.py	P6	Code		190075f7bbc2e9773ff807bce48ed00ef45eb204
+projects/linear-extensions-and-order-polytopes/supporting/extensions/sparse-prior.md	research/early/extensions/sparse-prior.md	P6	Notes or data		b0e1e601fe313372dc7a27a58bc9e05a699a1235
+projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md	research/early/extensions/sparse.md	P6	Primary	R019	3ebb1e15e33ce25100ceb61f991062ace0be646e
+projects/linear-extensions-and-order-polytopes/supporting/extensions/sparse_check.py	research/early/extensions/sparse_check.py	P6	Code		dc011d0e5130286d28ddf8ee60dfd971d1ad24d9
+projects/linear-extensions-and-order-polytopes/supporting/extensions/stability.md	research/early/extensions/stability.md	P6	Notes or data		c3db573802aa61a7ab0c40c383c16f212f9c05e0
+projects/linear-extensions-and-order-polytopes/supporting/extensions/switch.md	research/early/extensions/switch.md	P6	Notes or data		1674c09ad6dad82d9e9fdd6dc78fc33d33ebc282
+projects/linear-extensions-and-order-polytopes/supporting/extensions/switch_check.py	research/early/extensions/switch_check.py	P6	Code		ba14bdec17f4a72207cc60aa9953a9b513fc99d8
+projects/linear-extensions-and-order-polytopes/supporting/extensions/two.md	research/early/extensions/two.md	P6	Notes or data		83c7f2b050eacc8b62440dd4b429e8c302d94fd5
+projects/linear-extensions-and-order-polytopes/supporting/extensions/typical-notes.md	research/early/extensions/typical-notes.md	P6	Notes or data		607acca427adaebe25cad94ad5103c488f99a68f
+projects/linear-extensions-and-order-polytopes/p6f-random-orders.md	research/early/extensions/typical.md	P6	Primary	R107	52671a434864ed8ea16fd52fc763bc0d2b0d7914
+projects/divisors-in-intervals/supporting/ford/PRIORITY.md	research/early/ford/PRIORITY.md	P11	Notes or data		92166707f733375fcdc0216e9ea8c2075b984fee
+projects/divisors-in-intervals/p11a-eleven-divisors.md	research/early/ford/PROOF.md	P11	Primary	R025	225a0f88f2ad427492c2fea76065fa1f04fbfe50
+projects/divisors-in-intervals/supporting/ford/above.md	research/early/ford/above.md	P11	Notes or data		fa1db946478690e09587fad580e6bed58d1ef3d2
+projects/divisors-in-intervals/supporting/ford/complement-prior.md	research/early/ford/complement-prior.md	P11	Notes or data		eddacfdc83f71c989991a623c27c69959a21e4b0
+projects/divisors-in-intervals/p11c-complementary-range.md	research/early/ford/complement.md	P11	Primary	R062	df65ff78fc70ca9574857047dc1245155378bb26
+projects/divisors-in-intervals/supporting/ford/criterion.md	research/early/ford/criterion.md	P11	Notes or data		6968eeb43e5b92aa9f9bbc18a26bd3262d1012c0
+projects/divisors-in-intervals/supporting/ford/family.md	research/early/ford/family.md	P11	Notes or data		1232369168aab7b1c68077e98d5110b088e6a7c5
+projects/divisors-in-intervals/supporting/ford/fixed.md	research/early/ford/fixed.md	P11	Notes or data		5166572cbdb7aa0aae47c480c476059e8e4041d3
+projects/divisors-in-intervals/supporting/ford/largea.md	research/early/ford/largea.md	P11	Notes or data		25219cf3c1d9207d062882018a3a28550eaf497d
+projects/divisors-in-intervals/supporting/ford/mass.md	research/early/ford/mass.md	P11	Notes or data		4ac02a48001a9a9278a39d84a46d2cace2856152
+projects/divisors-in-intervals/p11b-long-intervals.md	research/early/ford/order.md	P11	Primary	R029	a59c6a7d2bb443e92436f4aba6be8838e5c073ae
+projects/divisors-in-intervals/supporting/ford/precise.md	research/early/ford/precise.md	P11	Notes or data		b0698f0ade0719db6d752ab55d3743d082f3b3a8
+projects/divisors-in-intervals/supporting/ford/transition.md	research/early/ford/transition.md	P11	Notes or data		a729a3638444aac90908d5483a47e7ef136a396d
+partials/r134-gaps-for-binary-quadratic-forms/PROOF.md	research/early/forms/PROOF.md	R134	Primary	R134	e4bfa064068b364bfdaa76c66696c9ac19d9c31c
+projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md	research/early/fractional/FBM.md	P4	Primary	R020	2b1ccc8e43c847d0981b5c7917875183ee2c81b8
+projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md	research/early/fractional/IFBM.md	P4	Primary	R024	0ac9a8e86f3f079807a61e878c228c410e88e68e
+projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/PRIOR.md	research/early/fractional/PRIOR.md	P4	Notes or data		21e468e1eb77e3b56dcc9ff3fd01f56bb4a0e481
+projects/fractional-brownian-persistence-and-conditioning/p4j-fractional-integration.md	research/early/fractional/abundo.md	P4	Primary	R102	5c749c1856cd081638cc2b6fb2ae6611e7a78239
+projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/abundo_check.py	research/early/fractional/abundo_check.py	P4	Code		d0093420f8744aca53980925300b768f8053f546
+projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/abundo_sim.md	research/early/fractional/abundo_sim.md	P4	Notes or data		9b1e70c56beb61cefe33635ce235d1581edde442
+projects/fractional-brownian-persistence-and-conditioning/p4e-arcsine-laws.md	research/early/fractional/arcsine.md	P4	Primary	R028	6c75e69e3bad4e1727f81d0b5d4573af3f496143
+projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/bilateral-prior.md	research/early/fractional/bilateral-prior.md	P4	Notes or data		695e1187f913df679d7a07703fdc6a7db212039d
+projects/fractional-brownian-persistence-and-conditioning/p4f-two-sided-survival.md	research/early/fractional/bilateral.md	P4	Primary	R059	bf815609a5ea9fc17efd9da95fbf3e374f3a93b8
+projects/fractional-brownian-persistence-and-conditioning/p4g-bridge-maximum.md	research/early/fractional/bridge.md	P4	Primary	R060	26008fed425b65aa5c90316694d2345ddf290696
+projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/conditioning-prior.md	research/early/fractional/conditioning-prior.md	P4	Notes or data		9c3c0a715e01a951b7a6939cd987d1c34d564e98
+projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/integral-prior.md	research/early/fractional/integral-prior.md	P4	Notes or data		89b7be6b7492f2357d36a510e0fa517d468470fe
+projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/joint.md	research/early/fractional/joint.md	P4	Notes or data		6017ed3d187a44d7d372d7e8a57b7c0e95c3d8b6
+projects/fractional-brownian-persistence-and-conditioning/p4c-meander.md	research/early/fractional/meander.md	P4	Primary	R026	e36b777836ed8b1fec4d8134f52f2f4c923943c4
+projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/moving.md	research/early/fractional/moving.md	P4	Notes or data		8d484aa5b2ebe9dcff4859790dcc4925d468973f
+projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/multiplicity.md	research/early/fractional/multiplicity.md	P4	Notes or data		018886bdd53c83e4be553ca38d2c75e27d9af7bd
+projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/occupation-density.md	research/early/fractional/occupation-density.md	P4	Notes or data		f0c2e395f033227b6fb4945ab3edd7c43bc531a1
+projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/occupation-smooth.md	research/early/fractional/occupation-smooth.md	P4	Notes or data		39486752a895b22aab5e79ec79b4c57fab0a6453
+projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/order-prior.md	research/early/fractional/order-prior.md	P4	Notes or data		9776751a8bd349cb48230c077a2eeb22d05af638
+projects/fractional-brownian-persistence-and-conditioning/p4h-persistence-gaps.md	research/early/fractional/order.md	P4	Primary	R063	86407331e8179bf2b849a8aea5af89bdaf77615b
+projects/fractional-brownian-persistence-and-conditioning/p4k-rough-endpoint.md	research/early/fractional/rough.md	P4	Primary	R108	755f20b2d770175e36ad9430685264204bd18a32
+projects/fractional-brownian-persistence-and-conditioning/p4i-exit-probabilities.md	research/early/fractional/splitting.md	P4	Primary	R084	ef0ecfbabdd8339f28a4b0b933183d9eaa8629d0
+projects/fractional-brownian-persistence-and-conditioning/p4d-excursions.md	research/early/fractional/wall.md	P4	Primary	R027	4a82cd4a2c377f2d2e583d1277f6e393ab617eaf
+results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/PROOF.md	research/early/frames/PROOF.md	R045	Primary	R045	c59fcea9b6c15bb5ca5ad1eb15d0ec49edb3f2d8
+results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/SOURCES.md	research/early/frames/SOURCES.md	R045	Notes or data		7b5dc3cb2a2b2a6e09373956978a7956097ab53f
+results/number-theory-and-additive/r113-one-sided-consecutive-gaps-on-a-circle/PROOF.md	research/early/gaps/PROOF.md	R113	Primary	R113	5c1c4668dfb10092d835120215ec9016645a9587
+results/number-theory-and-additive/r113-one-sided-consecutive-gaps-on-a-circle/moments.md	research/early/gaps/moments.md	R113	Notes or data		590184f7f447664827c8185461fd0d1ca24f42a4
+projects/linear-extensions-and-order-polytopes/supporting/grids/PRIOR.md	research/early/grids/PRIOR.md	P6	Notes or data		052bf5e87ac6e8fe63640b13bb0f12b391ff4510
+projects/linear-extensions-and-order-polytopes/p6i-grid-orders.md	research/early/grids/PROOF.md	P6	Primary	R099	0d9b25e89c3db61ebbe4f1dc65f835bfcd2cbeed
+projects/linear-extensions-and-order-polytopes/supporting/grids/check.py	research/early/grids/check.py	P6	Code		02657f6d054e18906883b120053c78fdd52582a7
+projects/linear-extensions-and-order-polytopes/supporting/grids/check_single.py	research/early/grids/check_single.py	P6	Code		aefe45557ff197e8e76149a964a25bafa6198a17
+projects/linear-extensions-and-order-polytopes/p6j-moving-averages.md	research/early/grids/single.md	P6	Primary	R114	2d7e79b88103d1a7ac73862ecc8646ad33bf92a2
+projects/linear-extensions-and-order-polytopes/supporting/grids/window.md	research/early/grids/window.md	P6	Notes or data		68fb7eabd648cfd30dadf9573220b78d7cc43843
+results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/nongeneric.md	research/early/holes/nongeneric.md	R052	Notes or data		a5ac2d35c4a12efd91d0d5ba442f80b1cd9512a4
+results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md	research/early/holes/valtr.md	R052	Primary	R052	1e740aa1c59f3fa562c450a3353dd647f77e08de
+projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md	research/early/hybrid/PROOF.md	P15	Primary	R055, R146	564e2a192e605b3112d6b4bb5fa0a1f00ebbf8d1
+projects/discrepancy-of-digital-and-hybrid-sequences/supporting/hybrid/composite.md	research/early/hybrid/composite.md	P15	Notes or data		b9ba67cefb66c59114a11743ef875b70b7eb391c
+projects/discrepancy-of-digital-and-hybrid-sequences/supporting/hybrid/sources.md	research/early/hybrid/sources.md	P15	Notes or data		7aaa7996f8904509461868ca17b982e8cc9e1ea9
+projects/brownian-ranks-and-first-passage/supporting/inversions/PRIOR.md	research/early/inversions/PRIOR.md	P10	Notes or data		0a302bda7fd1671e5dd4ee5d7a7c720b8602117b
+projects/brownian-ranks-and-first-passage/supporting/inversions/cone.md	research/early/inversions/cone.md	P10	Notes or data		1ba01d0bc3b7571a57b09addadb77989171c416f
+projects/brownian-ranks-and-first-passage/supporting/inversions/hard.md	research/early/inversions/hard.md	P10	Notes or data		7bb24871803f7129ac12701b7dc3cf55c04b05a4
+projects/brownian-ranks-and-first-passage/p10g-inversions.md	research/early/inversions/inversion.md	P10	Primary	R021	b05b9abf8d0932f3561938c9886cbe7e0384d207
+projects/brownian-ranks-and-first-passage/supporting/inversions/linear.md	research/early/inversions/linear.md	P10	Notes or data		4d08f62307e43f3558ea5796c2c63d34703b70da
+projects/brownian-ranks-and-first-passage/supporting/inversions/relative.md	research/early/inversions/relative.md	P10	Notes or data		d52179de3520f339be4be6119d57d06619c679ee
+projects/brownian-ranks-and-first-passage/p10h-reversal.md	research/early/inversions/reversal.md	P10	Primary	R022	10ec4291d1cf7aaf40e1f3271551822d541d8b6e
+projects/brownian-ranks-and-first-passage/supporting/inversions/separate.md	research/early/inversions/separate.md	P10	Notes or data		dc6846876bc382b5c55f734e6d24ed39db9b97a7
+projects/brownian-ranks-and-first-passage/supporting/inversions/upper.md	research/early/inversions/upper.md	P10	Notes or data		38e10a5ee6459a0b2bab57a92b8e0a2cb86b8402
+self-posed/r033-real-root-avoidance-with-iid-coefficients/PRIOR.md	research/early/kac-iid/PRIOR.md	R033	Notes or data		eb72f99ab7e94633375869250224f86ecf85edef
+self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md	research/early/kac-iid/PROOF.md	R033	Primary	R033	37e717bc08ebd25a1f0d65610222591737ff076d
+self-posed/r031-finite-gaussian-kac-polynomials/PRIOR.md	research/early/kac/PRIOR.md	R031	Notes or data		37d184c53ead9d4e96f69d5d71f09bd5e0e53146
+self-posed/r031-finite-gaussian-kac-polynomials/PROOF.md	research/early/kac/PROOF.md	R031	Primary	R031	fdac0a571af679d070b48796a3735631d6c0b640
+self-posed/r031-finite-gaussian-kac-polynomials/blocks.md	research/early/kac/blocks.md	R031	Notes or data		4c96f29235c563ccd3795948c26124db232cba1b
+projects/brownian-ranks-and-first-passage/supporting/laggard/bottom-prior.md	research/early/laggard/bottom-prior.md	P10	Notes or data		d588ef5a57da3e461106cc9ab9c960b0958118df
+projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md	research/early/laggard/bottom.md	P10	Primary	R083	5a31e4d9f53c2bc782d019db48641bc07799561f
+projects/brownian-ranks-and-first-passage/supporting/laggard/check.py	research/early/laggard/check.py	P10	Code		59605c3878cc6369fcbb099f5bbd41f7621956dd
+projects/brownian-ranks-and-first-passage/supporting/laggard/crossover.md	research/early/laggard/crossover.md	P10	Notes or data		736dfc7f9109bf1ed0e9bcad44a7c7339de87311
+projects/brownian-ranks-and-first-passage/supporting/laggard/field.txt	research/early/laggard/field.txt	P10	Notes or data		72e6d76321e712768b28f2928e9dbf1a6816d230
+projects/brownian-ranks-and-first-passage/supporting/laggard/laggard-lower.md	research/early/laggard/laggard-lower.md	P10	Notes or data		eb1311fc40e900986925063e548d3cf6ddcf10ac
+projects/brownian-ranks-and-first-passage/supporting/laggard/laggard-prior.md	research/early/laggard/laggard-prior.md	P10	Notes or data		d02f0b58c09e38c9d24472c8ea198a1258dd29c5
+projects/brownian-ranks-and-first-passage/supporting/laggard/laggard-upper.md	research/early/laggard/laggard-upper.md	P10	Notes or data		20f63bb9d2322b2b679881bb75321f324c23f30b
+projects/brownian-ranks-and-first-passage/p10a-laggard.md	research/early/laggard/laggard.md	P10	Primary	R014	3d9e802771227dfc0a72a3019723c42b24daa1d2
+projects/brownian-ranks-and-first-passage/supporting/laggard/test.txt	research/early/laggard/test.txt	P10	Notes or data		44cae4dbd74940f2f7cd8e9b28b97395241bbfb6
+projects/brownian-ranks-and-first-passage/supporting/laggard/trials.md	research/early/laggard/trials.md	P10	Notes or data		7e3e07398d3b7157a9ceceed5e824a4148b63775
+projects/discrepancy-of-digital-and-hybrid-sequences/supporting/larcher/PROOF.md	research/early/larcher/PROOF.md	P15	Notes or data		42ccab20fb17da67873bdaf12baa321e283a051d
+projects/discrepancy-of-digital-and-hybrid-sequences/supporting/larcher/check.py	research/early/larcher/check.py	P15	Code		b6620b5f6e416a8e2fa225e3dd1ce70bd8e64c0b
+projects/discrepancy-of-digital-and-hybrid-sequences/p15b-polynomial-lattices.md	research/early/larcher/digital.md	P15	Primary	R096	ab945786057a0aeb64fb378cbc3e6fd3164fb64f
+projects/discrepancy-of-digital-and-hybrid-sequences/supporting/larcher/sources.md	research/early/larcher/sources.md	P15	Notes or data		bc294769461f2a2e1d405e3b5ca97277337bde54
+projects/discrepancy-of-digital-and-hybrid-sequences/p15a-random-digital-nets.md	research/early/larcher/uniform.md	P15	Primary	R053	049c8a5f3c09b651d32781850d56836f8230c4fc
+results/enumerative-combinatorics/r090-layered-set-partition-avoidance/PROOF.md	research/early/layered/PROOF.md	R090	Primary	R090	aeeaf8791179a15cc4e52d1534c4ca32982fa785
+results/enumerative-combinatorics/r090-layered-set-partition-avoidance/singletons.md	research/early/layered/singletons.md	R090	Notes or data		b0d2dc4aadfa3ca4d4bf23f8188a93edea42539f
+results/analysis-probability-and-optimization/r037-zeros-of-random-harmonic-polynomials/harmonic-prior.md	research/early/liwei/harmonic-prior.md	R037	Notes or data		79707927f6e83e68bdf64f1a2187d3ca4a5275d6
+results/analysis-probability-and-optimization/r037-zeros-of-random-harmonic-polynomials/harmonic-upper.md	research/early/liwei/harmonic-upper.md	R037	Notes or data		f02f951ebb18dd84a816525793232447c1fe961c
+results/analysis-probability-and-optimization/r037-zeros-of-random-harmonic-polynomials/PROOF.md	research/early/liwei/harmonic.md	R037	Primary	R037	1918a00887e01ac97c7ba75753a00b08088952e6
+partials/r061-pach-tardos-cross-intersecting-vectors/mixed/BINARY.md	research/early/mixed/BINARY.md	R061	Notes or data		a94a912c3759f59f83803334c13f4d3761a62c91
+partials/r061-pach-tardos-cross-intersecting-vectors/mixed/MANY.md	research/early/mixed/MANY.md	R061	Notes or data		f721f68d0e0dfb7124ae5e364a6a33b87484fb6f
+partials/r061-pach-tardos-cross-intersecting-vectors/mixed/ONE.md	research/early/mixed/ONE.md	R061	Notes or data		ea71b3bdf84952ffda2b93f04f020b086dd97ad9
+partials/r061-pach-tardos-cross-intersecting-vectors/mixed/PRIOR.md	research/early/mixed/PRIOR.md	R061	Notes or data		7e91a3f7426f905e4a1801099fd3f3a3c8164538
+partials/r061-pach-tardos-cross-intersecting-vectors/mixed/PROOF.md	research/early/mixed/PROOF.md	R061	Notes or data		1896c60d1e4eb73b158d1052e643464917457099
+partials/r061-pach-tardos-cross-intersecting-vectors/mixed/check.py	research/early/mixed/check.py	R061	Code		aec4f749ec0f20b22db035fe904cb7860b765fa6
+partials/r073-triangle-free-multiple-covers/PROOF.md	research/early/multicover/PROOF.md	R073	Primary	R073	6fce8a9675ec8248aba5613b8306d63bd9e89a8c
+partials/r073-triangle-free-multiple-covers/SEPARATION.md	research/early/multicover/SEPARATION.md	R073	Notes or data		7fed25fd7d2831dc0c562b9c6cbc477816557178
+partials/r073-triangle-free-multiple-covers/check.py	research/early/multicover/check.py	R073	Code		ff1e9ebbbcbe4f662f4f6f9b4238e5e4f8be3586
+partials/r073-triangle-free-multiple-covers/stability.md	research/early/multicover/stability.md	R073	Notes or data		3c94f1b960beb432133f4d914086184fc88f0946
+projects/discrepancy-of-digital-and-hybrid-sequences/p15f-perfect-necklaces.md	research/early/necklaces/PROOF.md	P15	Primary	R115	550c61220e6d4058e01e339001ee98649add1b0a
+projects/discrepancy-of-digital-and-hybrid-sequences/supporting/necklaces/semi-check.py	research/early/necklaces/semi-check.py	P15	Code		a93262190decb57125317b62642658ab035b96d9
+projects/discrepancy-of-digital-and-hybrid-sequences/supporting/necklaces/semi-prior.md	research/early/necklaces/semi-prior.md	P15	Notes or data		6c52cc476466a7b17b9ab8f0102e0b37999724ea
+projects/discrepancy-of-digital-and-hybrid-sequences/p15g-semi-perfect-necklaces.md	research/early/necklaces/semi.md	P15	Primary	R153	4bc92b767474a4c9e8e3c5bf7f838bc2a1bc0121
+projects/discrepancy-of-digital-and-hybrid-sequences/supporting/necklaces/sources.md	research/early/necklaces/sources.md	P15	Notes or data		5378d4ba4b9b467ab3a118d9138d1e2746721ed2
+projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md	research/early/netlower/general.md	P15	Primary	R065	c475d4ed3e1f8e1b62dfe51589266df5f658a169
+projects/discrepancy-of-digital-and-hybrid-sequences/supporting/netlower/sources.md	research/early/netlower/sources.md	P15	Notes or data		af415954a39cd7e42dcf1ff49007d2b86216ac1c
+results/number-theory-and-additive/r046-missing-primes-of-central-binomial-coefficients/PRIOR.md	research/early/nondivisor/PRIOR.md	R046	Notes or data		426dac86645585453066a308688726bfd75c318d
+results/number-theory-and-additive/r046-missing-primes-of-central-binomial-coefficients/PROOF.md	research/early/nondivisor/PROOF.md	R046	Primary	R046	06cae27bcb884a0a44f5373653780f01cc7a506c
+self-posed/r163-mean-collision-probability-of-permutation-orders/PRIOR.md	research/early/orders/PRIOR.md	R163	Notes or data		038088049769cc5b39475164c0d450bf1fec18cc
+self-posed/r163-mean-collision-probability-of-permutation-orders/PROOF.md	research/early/orders/PROOF.md	R163	Primary	R163	f1420289bc900e04fdd88387830c3a538db01f78
+self-posed/r163-mean-collision-probability-of-permutation-orders/cycles.md	research/early/orders/cycles.md	R163	Notes or data		941a6b325f8efa5e3bdec16e9740b2b327de3a33
+self-posed/r109-distinct-palindromes-and-squares/PRIOR.md	research/early/palindrome/PRIOR.md	R109	Notes or data		b44eb5768c2521c9725a4618089c64e0f7baac24
+self-posed/r109-distinct-palindromes-and-squares/PROOF.md	research/early/palindrome/PROOF.md	R109	Primary	R109	2f2416fd833eceae9b0f61ee4a7bd09079b85927
+results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md	research/early/partitions/PROOF.md	R007	Primary	R007	a4ec0bc4bd66721622222c999f65f21986483073
+results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/check.py	research/early/partitions/check.py	R007	Code		969771be045fe352ec8ac0afb1dd99a911dcaeab
+results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/equivalent.md	research/early/partitions/equivalent.md	R007	Notes or data		38d486767745c63b54899387bf09688847ff34c8
+results/enumerative-combinatorics/r086-positive-kostka-numbers/PROOF.md	research/early/partitions/kostka.md	R086	Primary	R086	2c27513fdfbb1b9c4d349f0e7c3a71c8df6de700
+projects/extremal-booksize/supporting/patterns/KINSER.md	research/early/patterns/KINSER.md	P7	Notes or data		950a34f67ea5cf202767c5e9384caafbce025a97
+projects/extremal-booksize/supporting/patterns/LINEAR.md	research/early/patterns/LINEAR.md	P7	Notes or data		489db1e35a540c927c61e358dbf369ad01926666
+projects/extremal-booksize/supporting/patterns/NOVELTY.md	research/early/patterns/NOVELTY.md	P7	Notes or data		6a620156526b72e8869118d1ed35f0c91f70ddbe
+projects/extremal-booksize/supporting/patterns/PRIOR.md	research/early/patterns/PRIOR.md	P7	Notes or data		c772c75d11c8ec826ce5e0d5ea1285e2ced752cf
+projects/extremal-booksize/p7c-entropy.md	research/early/patterns/PROOF.md	P7	Primary	R032	b012ebaf51a2fead6464d0988b6c3511c106c725
+projects/extremal-booksize/supporting/patterns/diagonal.md	research/early/patterns/diagonal.md	P7	Notes or data		9f2cea7d7452c6e3df63a7ea9789b79bbcc5310d
+projects/extremal-booksize/supporting/patterns/kincheck.py	research/early/patterns/kincheck.py	P7	Code		5e35062dc4733c273a72c12b3afeba6a884e7b5f
+results/enumerative-combinatorics/r106-period-sets-of-words/PROOF.md	research/early/periods/PROOF.md	R106	Primary	R106	41b77ff20d211f2d80d063becef4216d8abf8f8b
+results/enumerative-combinatorics/r106-period-sets-of-words/check.py	research/early/periods/check.py	R106	Code		f6f268e5cb8f5cc4e507311c10f188276cbbb4fd
+self-posed/r152-small-basic-periods/PROOF.md	research/early/periods/hierarchy.md	R152	Primary	R152	2a42f85ce9cd84ab525a738e1cc92c0a1d930e60
+self-posed/r152-small-basic-periods/hierarchy.py	research/early/periods/hierarchy.py	R152	Code		3ba53741f2c6e5906ea321088d441e7eb5acfca1
+results/enumerative-combinatorics/r106-period-sets-of-words/oscillation.md	research/early/periods/oscillation.md	R106	Notes or data		256cc43a1f0e5c65bc116095f7b01a86c75b985a
+results/enumerative-combinatorics/r106-period-sets-of-words/oscillation.py	research/early/periods/oscillation.py	R106	Code		0521656a206eb6576e7954dab62348ba5696fa08
+projects/high-dimensional-poisson-cells/p17c-shape-fluctuations.md	research/early/poisson/partial.md	P17	Primary	R071	e7ca3473296d7aec1ffd28c2b10a2bacbd9a9ae3
+projects/high-dimensional-poisson-cells/supporting/poisson/poisson-prior.md	research/early/poisson/poisson-prior.md	P17	Notes or data		285b0097dfe19b67a7078cc13718015c66d23c51
+projects/high-dimensional-poisson-cells/p17a-zero-cell.md	research/early/poisson/poisson.md	P17	Primary	R039	73a8f83fa6ee87821d9b873db86b6a5db07f0aee
+projects/high-dimensional-poisson-cells/p17b-typical-cell.md	research/early/poisson/voronoi.md	P17	Primary	R070	71683e7cd6e5cd51100ac0569bf4ae9dccbb3d7d
+partials/r154-covering-subspaces-meeting-a-fixed-flat/PROOF.md	research/early/qcover/PROOF.md	R154	Primary	R154	a0c173a1825b771b081d140dc9d7d90a0485a48e
+partials/r141-metric-quadratic-discrepancy/PROOF.md	research/early/quadratics/PROOF.md	R141	Primary	R141	b12921a8dc3a82d30767ad701589ed758d678a43
+partials/r141-metric-quadratic-discrepancy/harmonic-optimum.md	research/early/quadratics/harmonic-optimum.md	R141	Notes or data		f428e13b9d117244bf89260d147675d94601f35a
+partials/r141-metric-quadratic-discrepancy/harmonics.md	research/early/quadratics/harmonics.md	R141	Notes or data		f601a076b3ecea5ff56178c8aefa6ed7380fa02c
+partials/r141-metric-quadratic-discrepancy/onereal.md	research/early/quadratics/onereal.md	R141	Notes or data		fa6ebf337a6f8e62b2120eba283875ec0de7f668
+partials/r141-metric-quadratic-discrepancy/perturbation.md	research/early/quadratics/perturbation.md	R141	Notes or data		ca4e7789daea1a8ebea4e51ac6b38ef6f687d994
+partials/r141-metric-quadratic-discrepancy/sources.md	research/early/quadratics/sources.md	R141	Notes or data		eef81454511812cd06b2fa94798dfa66206e2d59
+results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/CLT.md	research/early/queues/CLT.md	R040	Notes or data		2556fcab8839c798ec7f6779517d40bca96b4cd5
+results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/PRIOR.md	research/early/queues/PRIOR.md	R040	Notes or data		c696f65140f5db9002140de6b00f810df849ef68
+results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/PROOF.md	research/early/queues/PROOF.md	R040	Primary	R040	a5fb721690af732a5e1957e5a8ff1d834bf3ca02
+results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/profile.md	research/early/queues/profile.md	R040	Notes or data		059533197fb356f6ce1495694b4bdadad1fdacd9
+projects/brownian-ranks-and-first-passage/supporting/ranks/PRIOR.md	research/early/ranks/PRIOR.md	P10	Notes or data		7aab416d218a250dc5e1601b43280ac37bcfae52
+projects/brownian-ranks-and-first-passage/supporting/ranks/crossover.md	research/early/ranks/crossover.md	P10	Notes or data		2054e2fd1087a723d24b775899c657201993220a
+projects/brownian-ranks-and-first-passage/supporting/ranks/direction.md	research/early/ranks/direction.md	P10	Notes or data		bc518d32d16e1ba5ba89b15542f0e8c439a016c4
+projects/brownian-ranks-and-first-passage/p10f-majority.md	research/early/ranks/majority.md	P10	Primary	R137	966052ef77f2fe13eef52d7f4ff91adebb7da1c4
+projects/brownian-ranks-and-first-passage/p10e-occupation-times.md	research/early/ranks/occupation-profile.md	P10	Primary	R058	6a01c320bb2d1ed065ee70b2218d77b2999b1acd
+projects/brownian-ranks-and-first-passage/supporting/ranks/occupation-sharp.md	research/early/ranks/occupation-sharp.md	P10	Notes or data		d9f48ced8080e9ab18d5234e2573ee7e9281a7f1
+projects/brownian-ranks-and-first-passage/supporting/ranks/occupation.md	research/early/ranks/occupation.md	P10	Notes or data		d6bddc01e8cb336d43f71fca2b2cd149c32573e6
+projects/brownian-ranks-and-first-passage/supporting/ranks/orthant.md	research/early/ranks/orthant.md	P10	Notes or data		61ef3abaa70b8dcc30daea6a6ac696c04dced83d
+projects/brownian-ranks-and-first-passage/p10c-rank-persistence.md	research/early/ranks/ranks.md	P10	Primary	R016	0eef5d88688fc5928ad1b0b960d7c2482d3baa2f
+projects/brownian-ranks-and-first-passage/p10d-orthant-hitting.md	research/early/ranks/rare.md	P10	Primary	R017	0712577a8959e1bec3ada45a73ec0e5782a2e24d
+projects/brownian-ranks-and-first-passage/supporting/ranks/start-scale.md	research/early/ranks/start-scale.md	P10	Notes or data		4b043be5f54f664a5d93938fb9ae18b5c1c02b07
+results/analysis-probability-and-optimization/r089-recovering-full-information-from-walk-ranks/PRIOR.md	research/early/rankwalk/PRIOR.md	R089	Notes or data		1a89f94f1248ebe091e793c3841d1b8bb61c9350
+results/analysis-probability-and-optimization/r089-recovering-full-information-from-walk-ranks/PROOF.md	research/early/rankwalk/PROOF.md	R089	Primary	R089	787bd62212422b98075c290a23280dbbd094b3bc
+projects/extremal-booksize/supporting/regular/BOUNDARY.md	research/early/regular/BOUNDARY.md	P7	Notes or data		3d5d5cfa935b26eb9752febe5c94005f6c3ad472
+projects/extremal-booksize/supporting/regular/EQUALITY.md	research/early/regular/EQUALITY.md	P7	Notes or data		841b375634c36122fc1e091dcbcb3884ffd479f6
+projects/extremal-booksize/supporting/regular/PROOF.md	research/early/regular/PROOF.md	P7	Notes or data		c62decbd1870f0a55ddc597501d498315f485a0d
+projects/extremal-booksize/p7f-edwards-stability.md	research/early/regular/STABILITY.md	P7	Primary	R079	0f2bcba6ac941f30314c9c2c85d1e5dd6cfc4858
+projects/extremal-booksize/supporting/regular/check.py	research/early/regular/check.py	P7	Code		1d49e0cde4b532ef21ab3ea4024d26e3d03a8e0f
+results/graphs-and-algorithms/r125-hypercube-rook-packings/PRIOR.md	research/early/rooks/PRIOR.md	R125	Notes or data		4bd34a14ea907532aa06a99bc74c023fd05042e9
+results/graphs-and-algorithms/r125-hypercube-rook-packings/PROOF.md	research/early/rooks/PROOF.md	R125	Primary	R125	f19ce53e1b8b5f101116828ecfe80ee7943ea779
+partials/r171-two-direction-rook-covers/cert.json	research/early/rooks/cert.json	R171	Notes or data		9ba81396ed70f3d8672826d29fa2277207f7fdc6
+partials/r171-two-direction-rook-covers/checkcover.py	research/early/rooks/checkcover.py	R171	Code		59e032703b508659574690f7d61b11765ea3f03f
+partials/r171-two-direction-rook-covers/covering.md	research/early/rooks/covering.md	R171	Notes or data		4af37f7257dbf1423f3bf73e42e3c52f19e5cf3a
+partials/r171-two-direction-rook-covers/PROOF.md	research/early/rooks/flags.md	R171	Primary	R171	415c73fcf0ac9783ea2b32fc439dd64a9ecfc0a0
+partials/r171-two-direction-rook-covers/lower.md	research/early/rooks/lower.md	R171	Notes or data		54324609a063ab851e39219fd4727807192b0f8b
+partials/r171-two-direction-rook-covers/verify_flags.py	research/early/rooks/verify_flags.py	R171	Code		704c25594c5643bfeae8ccc2501d9e45d38906cf
+results/analysis-probability-and-optimization/r077-finiteness-in-rank-dependent-optimal-stopping/PRIOR.md	research/early/secretary/PRIOR.md	R077	Notes or data		55d5fccdd75f6868cb9b60ad7b70fe9ce8a0fc73
+results/analysis-probability-and-optimization/r077-finiteness-in-rank-dependent-optimal-stopping/PROOF.md	research/early/secretary/PROOF.md	R077	Primary	R077	ec0d67cd31e197e6a6472f915c344492352b8b50
+self-posed/r145-divergence-rates-for-secretary-losses/PROOF.md	research/early/secretary/growth.md	R145	Primary	R145	5f139c6648105d5273e0c591439e00890610a3ab
+projects/monotone-subsequences-of-walks/supporting/sharpwalk/PRIOR.md	research/early/sharpwalk/PRIOR.md	P5	Notes or data		81e725c6c56fae645492b8b7628d61731059bbfe
+projects/monotone-subsequences-of-walks/supporting/sharpwalk/extensions.md	research/early/sharpwalk/extensions.md	P5	Notes or data		e9e919d61466639dba7f773920ccf7cab5f89eee
+projects/monotone-subsequences-of-walks/supporting/sharpwalk/fourier.md	research/early/sharpwalk/fourier.md	P5	Notes or data		a9d92324b19d518287fe475c9fea3362c54834a6
+projects/monotone-subsequences-of-walks/supporting/sharpwalk/lower.md	research/early/sharpwalk/lower.md	P5	Notes or data		91a79c0d6eba859e995dc4ffca14ff2dd7fe2111
+projects/monotone-subsequences-of-walks/supporting/sharpwalk/upper.md	research/early/sharpwalk/upper.md	P5	Notes or data		3ff41a530dd842fe7ca790a4fdde79cf69f174f3
+partials/r078-gaps-between-sums-of-two-squares/PROOF.md	research/early/squares/PROOF.md	R078	Primary	R078	9e7fb4abae41884f23f422e03d85a4d86d268276
+partials/r078-gaps-between-sums-of-two-squares/check.py	research/early/squares/check.py	R078	Code		6e85ce8d8febbce9694ea600aa1df840ba1dd146
+partials/r164-star-discrepancy-constant/PROOF.md	research/early/star/PROOF.md	R164	Primary	R164	88d8cc4d93ab8ce98a04b076c9a7e5112fe8e802
+partials/r164-star-discrepancy-constant/check.py	research/early/star/check.py	R164	Code		6cfe6473e1cde9c6855f98d23c9acf8a21fbc74a
+partials/r164-star-discrepancy-constant/sources.md	research/early/star/sources.md	R164	Notes or data		d172ddf402f30b1392413611c916a6fbccb32325
+projects/prime-supports-and-deletion-thresholds/supporting/support/PRIORITY.md	research/early/support/PRIORITY.md	P16	Notes or data		aea41cd5194d2b1cae5c48bf3cc16aec71840545
+projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md	research/early/support/PROOF.md	P16	Primary	R015	f6b0579feabc66f1d067355385b01217d875875c
+projects/prime-supports-and-deletion-thresholds/supporting/support/alteration.md	research/early/support/alteration.md	P16	Notes or data		72b5e9554813e762743da3820baba30bd0227cbd
+projects/prime-supports-and-deletion-thresholds/supporting/support/critical.md	research/early/support/critical.md	P16	Notes or data		0595cb08ab6ac1c3674ab5d08f4e8d9bd10da826
+projects/prime-supports-and-deletion-thresholds/supporting/support/crossover.md	research/early/support/crossover.md	P16	Notes or data		15531f7b6f62f1b7ce0658f032dcacba582b85a4
+projects/prime-supports-and-deletion-thresholds/supporting/support/dense.md	research/early/support/dense.md	P16	Notes or data		d241bdede588029187969e7fe3b885f97c098c8b
+projects/prime-supports-and-deletion-thresholds/supporting/support/global.md	research/early/support/global.md	P16	Notes or data		37fbd970c2e4b6d6ddc64e2c45f15d23e01e2dd0
+projects/prime-supports-and-deletion-thresholds/supporting/support/later-scales.md	research/early/support/later-scales.md	P16	Notes or data		f38f4d176908eecaf4f933b30e73f68b5554e934
+projects/prime-supports-and-deletion-thresholds/supporting/support/moderate.md	research/early/support/moderate.md	P16	Notes or data		aff6172ba094db4bdb8d04669a5343bc93cef8cd
+projects/prime-supports-and-deletion-thresholds/p16b-deletion-thresholds.md	research/early/support/near-full.md	P16	Primary	R147	468397722d395794dbc00ddb6a9d547a61be25e1
+projects/prime-supports-and-deletion-thresholds/supporting/support/quantile.md	research/early/support/quantile.md	P16	Notes or data		119e8547264582245462b06455a7c42ed585a892
+projects/prime-supports-and-deletion-thresholds/supporting/support/reservoir-obstruction.md	research/early/support/reservoir-obstruction.md	P16	Notes or data		1334bc223c05bcf1b9fcde321e4fde39210f5746
+projects/prime-supports-and-deletion-thresholds/supporting/support/sharp.md	research/early/support/sharp.md	P16	Notes or data		7dc3a535165e359aaa798e576dc0a7fc3c8b9a2b
+projects/prime-supports-and-deletion-thresholds/supporting/support/threshold.md	research/early/support/threshold.md	P16	Notes or data		6e74bffa9e361dd8b8055a496a9ce72f8de512bb
+projects/prime-supports-and-deletion-thresholds/supporting/support/tilted.md	research/early/support/tilted.md	P16	Notes or data		d9c287606a5b4c261814c0d261abb2b716023475
+projects/prime-supports-and-deletion-thresholds/supporting/support/transition-prior.md	research/early/support/transition-prior.md	P16	Notes or data		26b20a996dc253dd394cd65f7042e5cee0b69f81
+projects/prime-supports-and-deletion-thresholds/supporting/support/transition.md	research/early/support/transition.md	P16	Notes or data		5b92e32e7bf206ad1c11285186651da790c72029
+projects/prime-supports-and-deletion-thresholds/supporting/support/upper-end.md	research/early/support/upper-end.md	P16	Notes or data		a761d7a2d93ee3c7af5a41f89d8761269598caca
+projects/prime-supports-and-deletion-thresholds/supporting/support/window.md	research/early/support/window.md	P16	Notes or data		4359e3eabb7ec55b29061144812df52b9ee90394
+results/graphs-and-algorithms/r067-random-tanglegram-crossing-number/PRIOR.md	research/early/tangle/PRIOR.md	R067	Notes or data		dd34785abe9c287ad9d9ac0fb07e90dda0494d34
+results/graphs-and-algorithms/r067-random-tanglegram-crossing-number/PROOF.md	research/early/tangle/PROOF.md	R067	Primary	R067	755c725684822730bc30507ee2bccc144b5307ba
+results/graphs-and-algorithms/r069-extremal-tanglegrams/PROOF.md	research/early/tangle/arbitrary.md	R069	Primary	R069	0ea1bd715ed6ac4efc587226133bdc0124139135
+results/graphs-and-algorithms/r069-extremal-tanglegrams/extremal.md	research/early/tangle/extremal.md	R069	Notes or data		1640a020df2704ed3c330c7a3fbe17d4af47c7a1
+projects/extremal-booksize/p7d-square-root-law.md	research/early/threshold/PROOF.md	P7	Primary	R054	bd6090d1a9698a9dbfe3269e6a3e29315a13c427
+projects/extremal-booksize/supporting/threshold/check.py	research/early/threshold/check.py	P7	Code		5ec31a04038dd0aeffb1a556565786504074215b
+projects/extremal-booksize/supporting/threshold/grid.json	research/early/threshold/grid.json	P7	Notes or data		6796157fac006b540f621714d4960dbcea11467c
+projects/extremal-booksize/supporting/threshold/grid.py	research/early/threshold/grid.py	P7	Code		1e69125a5f100f4a1b9d24512de56b6bb2063340
+results/graphs-and-algorithms/r066-nonrepetitive-chromatic-roots/PROOF.md	research/early/thue/DENSITY.md	R066	Primary	R066	7e752a495a2a59308740f741433aca8eaea15d83
+results/graphs-and-algorithms/r066-nonrepetitive-chromatic-roots/SOURCES.md	research/early/thue/SOURCES.md	R066	Notes or data		e6a0fb2d3c7e7d72e5f619a421001ddaf721d053
+partials/r036-towers-of-boolean-cubes/PRIOR.md	research/early/towers/PRIOR.md	R036	Notes or data		0fdbf883ff7ce757d40573888f6d33f5170f87fd
+partials/r036-towers-of-boolean-cubes/PROOF.md	research/early/towers/PROOF.md	R036	Primary	R036	c4b23647ade42f2bc743826d56b09b2fd8cc4ab9
+partials/r036-towers-of-boolean-cubes/add.md	research/early/towers/add.md	R036	Notes or data		2f9fda6dd08982e4f90d951babaf4904139ac7e0
+partials/r036-towers-of-boolean-cubes/boundary.md	research/early/towers/boundary.md	R036	Notes or data		c85fde67519b323eb13cff7e446f3a24eac529cc
+partials/r036-towers-of-boolean-cubes/boundary.py	research/early/towers/boundary.py	R036	Code		b2056fcdd1843351e4ebc43b1e81918bad6fcc06
+partials/r036-towers-of-boolean-cubes/check.py	research/early/towers/check.py	R036	Code		a757135ad7c1e020b5b17805c3612a6db57b7c4b
+partials/r036-towers-of-boolean-cubes/four.md	research/early/towers/four.md	R036	Notes or data		d0c9df15b75a05e7a3c4ace295334104ee0eb171
+partials/r036-towers-of-boolean-cubes/four.py	research/early/towers/four.py	R036	Code		5a61efbf619a0a24bd098765b6fca6f022a4fbc1
+projects/extremal-booksize/supporting/transitions/ENTROPY.md	research/early/transitions/ENTROPY.md	P7	Notes or data		2ba8f0e97d9469fa6838850860304bb4b3394b25
+projects/extremal-booksize/supporting/transitions/PRIOR.md	research/early/transitions/PRIOR.md	P7	Notes or data		69e9354423a7bf5b38d36bfc3cffac56381d1285
+projects/extremal-booksize/p7b-transitions.md	research/early/transitions/PROOF.md	P7	Primary	R030	66c4a2ed72d95bcc379a2ca3bbd03f129d6365c4
+results/enumerative-combinatorics/r080-factorial-speeds-of-permutation-tuples/PRIORITY.md	research/early/tuples/PRIORITY.md	R080	Notes or data		2285b8c3b7a06624bcf964da800b8a99ebb8fd44
+results/enumerative-combinatorics/r080-factorial-speeds-of-permutation-tuples/PROOF.md	research/early/tuples/PROOF.md	R080	Primary	R080	857468395f4742ec4ed4633ce7df8c2c6d483105
+results/enumerative-combinatorics/r080-factorial-speeds-of-permutation-tuples/check.py	research/early/tuples/check.py	R080	Code		81f8df46d2f5d7d8a1f02701b661af26e978061a
+projects/extremal-booksize/p7e-turan-thresholds.md	research/early/turanjump/PROOF.md	P7	Primary	R057	77467d68ab13b31fc9a9a15aea107ac6e4db0e52
+projects/monotone-subsequences-of-walks/supporting/ultra/certificate.py	research/early/ultra/certificate.py	P5	Code		8ae77fa2ed42b696811d9430d54f135a69916dbe
+projects/monotone-subsequences-of-walks/supporting/ultra/coupling.md	research/early/ultra/coupling.md	P5	Notes or data		edc250fba2e515788944397baa1f72a0a100c1be
+projects/monotone-subsequences-of-walks/supporting/ultra/fair.md	research/early/ultra/fair.md	P5	Notes or data		861dc8a5b19cdb3de34a3c53083097c95d29a213
+projects/monotone-subsequences-of-walks/p5g-separable-permutations.md	research/early/ultra/limit.md	P5	Primary	R013	9b05983932a6637bcf2ca7dba09aa3481c13a5b1
+projects/monotone-subsequences-of-walks/supporting/ultra/profile.md	research/early/ultra/profile.md	P5	Notes or data		d1110198fc7a12744f42757d5a30bf7b60c431e8
+projects/monotone-subsequences-of-walks/supporting/ultra/profile_check.py	research/early/ultra/profile_check.py	P5	Code		8145e3f26f0d4f8affa669bc180061b9d79e5013
+projects/monotone-subsequences-of-walks/supporting/ultra/ultra-prior.md	research/early/ultra/ultra-prior.md	P5	Notes or data		3820c5d867fc6ecd0cfc423400d412adeef52bff
+projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md	research/early/ultra/ultra.md	P5	Primary	R056	86a74180fd1159d5eaf4493d43eba85b0e6c30be
+partials/r074-sequential-union-entropy-barrier/PRIOR.md	research/early/union/PRIOR.md	R074	Notes or data		a4c25d94f6e57290e1034aaa458b229f647aa2d0
+partials/r074-sequential-union-entropy-barrier/PROOF.md	research/early/union/PROOF.md	R074	Primary	R074	4d2358b0e75d654db37b6b6a769f0cebc6b91422
+partials/r074-sequential-union-entropy-barrier/optimization.md	research/early/union/optimization.md	R074	Notes or data		fff592574c3e19e9f275ab12d7d74b1b1fd2632d
+results/analysis-probability-and-optimization/r116-extreme-gaps-of-random-walks/PRIOR.md	research/early/walkgaps/PRIOR.md	R116	Notes or data		b002e2169f815f104126a888287f74a247223120
+results/analysis-probability-and-optimization/r116-extreme-gaps-of-random-walks/PROOF.md	research/early/walkgaps/PROOF.md	R116	Primary	R116	162e6a61ff15ed0bdcb06569eac96449cd4cbd01
+projects/monotone-subsequences-of-walks/supporting/walks/PRIOR.md	research/early/walks/PRIOR.md	P5	Notes or data		33f264d6ac501962ddb6e33e723f5c3301e6351a
+projects/monotone-subsequences-of-walks/supporting/walks/PROOF.md	research/early/walks/PROOF.md	P5	Notes or data		e7f4856b8507f4809ad149fba3721fb8fd7fd1b3
+projects/monotone-subsequences-of-walks/supporting/walks/clock.md	research/early/walks/clock.md	P5	Notes or data		8bb8c56e34a3c1630457ae7e6ffa1bebc3e3cab2
+projects/monotone-subsequences-of-walks/supporting/walks/continuous.md	research/early/walks/continuous.md	P5	Notes or data		7385488f6a84dea5df9d1cfb0026784f303f2286
+projects/monotone-subsequences-of-walks/supporting/walks/exponent.md	research/early/walks/exponent.md	P5	Notes or data		ab64ccb054f884a082bbd17e4b3d6a9151e43aab
+projects/monotone-subsequences-of-walks/supporting/walks/extra.md	research/early/walks/extra.md	P5	Notes or data		df2add09052b398c7b6e1485219683458f28773d
+projects/monotone-subsequences-of-walks/p5b-continuous-increments.md	research/early/walks/fine.md	P5	Primary	R010	5d6ea13edb0f468239071152d829cf1cdcc535b3
+projects/monotone-subsequences-of-walks/supporting/walks/forest.md	research/early/walks/forest.md	P5	Notes or data		dda2a300f45ed57c9e625655d72e8daaeb8e071c
+projects/monotone-subsequences-of-walks/supporting/walks/heavy.md	research/early/walks/heavy.md	P5	Notes or data		6a217ede360626ef2d55b42095105bde1679ade9
+projects/monotone-subsequences-of-walks/supporting/walks/high.md	research/early/walks/high.md	P5	Notes or data		4712d8861e6ca098a282d0ea5b32abd24a4ffec8
+projects/monotone-subsequences-of-walks/p5a-centered-walks.md	research/early/walks/logarithms.md	P5	Primary	R009	fec31deee483d45682234aae36f817f2ba03c63a
+projects/monotone-subsequences-of-walks/supporting/walks/one-sources.md	research/early/walks/one-sources.md	P5	Notes or data		64fb08bba85d3622ee499731df72be4b0f6bd3d7
+projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md	research/early/walks/oscillation.md	P5	Primary	R098	d91824f1a04a07eac86663a7cb85dec85f4930c0
+projects/monotone-subsequences-of-walks/supporting/walks/planar-lower.md	research/early/walks/planar-lower.md	P5	Notes or data		56ac643afcf7865d8ef56f43557ebdbc0836e111
+projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md	research/early/walks/planar-upper.md	P5	Primary	R008	de7b1061757c559c970e04330cbb96240c767357
+projects/monotone-subsequences-of-walks/supporting/walks/rotation.md	research/early/walks/rotation.md	P5	Notes or data		66389f6996e51b13b224b40ee4c9b097fc10bb12
+projects/monotone-subsequences-of-walks/supporting/walks/shear.md	research/early/walks/shear.md	P5	Notes or data		8684d40dc06c32885bf425ab7dc0133ca2acb958
+projects/monotone-subsequences-of-walks/supporting/walks/spread.md	research/early/walks/spread.md	P5	Notes or data		797445175da614cef8311a43621db4e63c790fc2
+projects/monotone-subsequences-of-walks/p5d-fixed-covariance.md	research/early/walks/universality.md	P5	Primary	R006	476a7f9f8765ceab98a961aa220e14d048a35b91
+projects/monotone-subsequences-of-walks/supporting/walks/wedge.md	research/early/walks/wedge.md	P5	Notes or data		04d91c4c193a780a737fef99573ddaba3bed8619
+projects/random-polynomial-critical-points/supporting/weyl/PRIOR.md	research/early/weyl/PRIOR.md	P12	Notes or data		ec4db97c4ee43ba8760471c98140af19f5f0c73e
+projects/random-polynomial-critical-points/p12a-root-pairing.md	research/early/weyl/PROOF.md	P12	Primary	R043	c1e01bdc0801203d8b259b889d127397cb209dcb
+projects/random-polynomial-critical-points/supporting/weyl/char.md	research/early/weyl/char.md	P12	Notes or data		7f19d252a0dd1a79b0a54a8ff5a6bd9aee4dedbb
+projects/random-polynomial-critical-points/p12b-ginibre-fluctuations.md	research/early/weyl/ginibre.md	P12	Primary	R044	931f89cede18702a65dae0ad8477c7c437179143
+projects/random-polynomial-critical-points/supporting/weyl/universal.md	research/early/weyl/universal.md	P12	Notes or data		deb7fa186afc15be554cfeea716a28b0cc6e7263
+partials/r095-diagonal-wheel-ramsey-bound/PROOF.md	research/early/wheels/PROOF.md	R095	Primary	R095	cfd1490a73fa0fdc556b57c07aed965b63924657
+self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md	research/ehrhart/PROOF.md	R001	Primary	R001	1ec3dfc30efef7166828f753ea70b78e6c9b0249
+self-posed/r001-ehrhart-coefficient-fluctuations/check.py	research/ehrhart/check.py	R001	Code		44a770c5d11b1393f8f147720fafa254b6f4c427
+partials/r151-spectral-moore-transition/PROOF.md	research/eigen26/PROOF.md	R151	Primary	R151	a6c8d1d1bef98acb889055cf0d2a4c81e57d4dd9
+partials/r182-seaweed-tails/HIGH.md	research/enumeration/HIGH.md	R182	Notes or data		3076b9c24b7d4e04f3914f796bad8f0e66d0308f
+results/enumerative-combinatorics/r177-laudones-inequality/PROOF.md	research/enumeration/LAUDONE.md	R177	Primary	R177	4192b86d1db2e2daf27a8c42cbf9eefa8c26298b
+partials/r148-seaweed-log-concavity/PROOF.md	research/enumeration/MIDDLE.md	R148	Primary	R148	63eef39e976581f0e5073a54bb0ad48fb74e830d
+results/enumerative-combinatorics/r117-cyclic-pattern-avoidance/PROOF.md	research/enumeration/PROOF.md	R117	Primary	R117	6ce1ea6d343d0fcd1aa8133e82147f8d3980b860
+partials/r182-seaweed-tails/PROOF.md	research/enumeration/SEAWEEDS.md	R182	Primary	R182	d9ddf4c3fa43a480905bb9a970a5388058a35c63
+results/enumerative-combinatorics/r177-laudones-inequality/checks/laudone.py	research/enumeration/checks/laudone.py	R177	Code		667303b5bae0b26b757acf7cee96d9973aef8aa8
+results/enumerative-combinatorics/r117-cyclic-pattern-avoidance/checks/replay.py	research/enumeration/checks/replay.py	R117	Code		d8b64a4b501d3ece25ec0b6aaa62cfc0260fd87b
+results/analysis-probability-and-optimization/r123-online-carpooling/PROOF.md	research/external/carpooling.md	R123	Primary	R123	aaa50fd6b04a096db75e6c3bd878f029cf52ceaf
+results/analysis-probability-and-optimization/r124-terminal-discrepancy/PROOF.md	research/external/terminal.md	R124	Primary	R124	4a025859b8415c77bda0e33a9c46802671186447
+projects/coplanarity-on-smooth-manifolds/supporting/extremal/PROOF.md	research/extremal/PROOF.md	P13	Notes or data		801dedcc65cd73935d058d9bbbb1c8416596e2db
+projects/coplanarity-on-smooth-manifolds/supporting/extremal/checks/identities.py	research/extremal/checks/identities.py	P13	Code		ebe0db164615a105bc8277ae6c51bf5e6052cdeb
+projects/coplanarity-on-smooth-manifolds/p13b-dimension-four.md	research/extremal/dimension-four.md	P13	Primary	R176	3b943509f7065ddfe8be73e2a6f1254f954a1f89
+projects/coplanarity-on-smooth-manifolds/supporting/extremal/higher-dimensions.md	research/extremal/higher-dimensions.md	P13	Notes or data		026363316bba89e805090a3de109c4e67073772b
+projects/coplanarity-on-smooth-manifolds/p13a-six-points.md	research/extremal/six.md	P13	Primary	R139	c90d9ff591246751443ad420c83631bc6ccc9fe5
+projects/coplanarity-on-smooth-manifolds/supporting/extremal/upper-bound.md	research/extremal/upper-bound.md	P13	Notes or data		fc07753c6dc384b68be8031f94dd6cafd8cb762d
+results/graphs-and-algorithms/r093-johnson-metric-dimension/PROOF.md	research/extremal26/PROOF.md	R093	Primary	R093	38ed0ca83f6c130eefd6a18e280c54524aec8cf2
+partials/r130-folded-cube-measurements/PROOF.md	research/folded-cubes/PROOF.md	R130	Primary	R130	eb0371c86f86ee471f34e481a9d7e1eb256260bd
+partials/r130-folded-cube-measurements/checks/replay.py	research/folded-cubes/checks/replay.py	R130	Code		998871e590c09b11b98d195bfe85dac719a78a3c
+partials/r175-local-folded-cube-parameter/PROOF.md	research/folded-cubes/local.md	R175	Primary	R175	ada1a77981afe01d6b29dd4a8d369554b3f74fca
+results/graphs-and-algorithms/r119-chip-firing-maximum-periods/PROOF.md	research/fresh/PROOF.md	R119	Primary	R119	6b22ef6f3cab1a973b64b117769820ed93ca400c
+results/graphs-and-algorithms/r119-chip-firing-maximum-periods/check.py	research/fresh/check.py	R119	Code		e30516d1709c5ff309e614d2549b4c6a937da482
+self-posed/r150-many-periods-on-one-graph/spectrum.md	research/fresh/spectrum.md	R150	Notes or data		5b6697a93dd4c0edf7ad17ba998c4222e8870a9e
+results/graphs-and-algorithms/r159-chip-firing-stabilization/PROOF.md	research/fresh/stability.md	R159	Primary	R159	1443e1fb025dc9346ffc87eda61d1658ad6e8c7d
+self-posed/r150-many-periods-on-one-graph/PROOF.md	research/fresh/timer.md	R150	Primary	R150	db6835e7c812b7a5514a09cbef14fb5b8acdab27
+self-posed/r150-many-periods-on-one-graph/timer_check.py	research/fresh/timer_check.py	R150	Code		ec963762327282ca0a005002f94d46ea0cbb11f4
+projects/quantitative-helly-numbers/p9c-six-points.md	research/geom26/PROOF.md	P9	Primary	R156	0cf41f52a9a7e4211289d8fe2d1101fa1ea012a1
+projects/quantitative-helly-numbers/p9a-uniform-bound.md	research/geom26/all.md	P9	Primary	R005	f49df34deb86fff4e6a850ed1ce2ad8d6248ec8b
+projects/quantitative-helly-numbers/supporting/geom26/check.py	research/geom26/check.py	P9	Code		f4cc74508ab9818289c7be7b7f4a9b7f6f3b48da
+projects/quantitative-helly-numbers/p9e-curvature.md	research/geom26/curved.md	P9	Primary	R186	a203fe8aa9e3e010d208ef19b329ff0bb911b8cb
+projects/quantitative-helly-numbers/supporting/geom26/effective.md	research/geom26/effective.md	P9	Notes or data		28a31786cdc1e66fbd6f52b0223495d8ef037923
+projects/quantitative-helly-numbers/p9b-exact-small-counts.md	research/geom26/general.md	P9	Primary	R050	7f50ec5246cfe1cb1e1f7621221cd61b9ab5eeca
+projects/quantitative-helly-numbers/p9d-planar-sets.md	research/geom26/plane.md	P9	Primary	R094	94de8241a01cff25c87669896a4d184d2681a197
+projects/quantitative-helly-numbers/supporting/geom26/uniform.md	research/geom26/uniform.md	P9	Notes or data		c6a861fa524693649ccffe74e529280bfb8d9b92
+projects/coplanarity-on-smooth-manifolds/p13c-definite-curvature.md	research/geometry-next/definite-all-dimensions.md	P13	Primary	R110	d1a9b83bee7e65e661775ff682de5ba1a0c8e14f
+projects/coplanarity-on-smooth-manifolds/supporting/geometry-next/seven-definite.md	research/geometry-next/seven-definite.md	P13	Notes or data		d28ad8864bcdfdc9a986719d7be0d18f85920e47
+projects/coplanarity-on-smooth-manifolds/supporting/geometry-next/seven-upper.md	research/geometry-next/seven-upper.md	P13	Notes or data		fdfb22d2426535f6c4c0335841917c33baa2da84
+results/graphs-and-algorithms/r104-even-cycles-with-leaves/PROOF.md	research/graphs/PROOF.md	R104	Primary	R104	397bb5b29d71a97abb835e5c7b15fb045a0b9ff3
+results/graphs-and-algorithms/r104-even-cycles-with-leaves/check_four.py	research/graphs/check_four.py	R104	Code		2571b833e06af58f4756d58a1e4961df99d08975
+results/graphs-and-algorithms/r104-even-cycles-with-leaves/equality.md	research/graphs/equality.md	R104	Notes or data		6800b66acb19f420d23d69f384e2ceab07a9fbd4
+partials/r167-unequal-leaf-counts/PROOF.md	research/graphs/off_diagonal.md	R167	Primary	R167	0bfb8e506efa4b8bfac3aeda3b7dad596e85b0c4
+results/posets-and-topology/r075-clique-intersecting-hypergraphs/PROOF.md	research/horizon/PROOF.md	R075	Primary	R075	05ac92895b7eab4e961d74938f161fd79c3da77d
+results/posets-and-topology/r075-clique-intersecting-hypergraphs/check.py	research/horizon/check.py	R075	Code		e3b6e7898448f60a1ebbf2475c6c0fe315193f8c
+partials/r168-groups-of-close-translates/PROOF.md	research/horizon/close.md	R168	Primary	R168	22b21879c1c3d260f2e06972fb2f8a4e07869014
+results/posets-and-topology/r075-clique-intersecting-hypergraphs/linear.md	research/horizon/linear.md	R075	Notes or data		b14004cd55c437d00362452e430c15f50d72ba08
+self-posed/r128-typical-hypergraph-targets/PROOF.md	research/horizon/patterns.md	R128	Primary	R128	e03b2a081a5ee1aa6bb756686d327aa7500df1e3
+partials/r111-separated-translates/PROOF.md	research/horizon/separated.md	R111	Primary	R111	4304ee4c17b836bf6260fdf5db874c184d7e4ee4
+partials/r178-avoiding-flats-in-grids/PROOF.md	research/lowgeometry/PROOF.md	R178	Primary	R178	0f0cb9b24f77751e1dca9ee943d426111c8f1ead
+projects/speyer-g-polynomial-and-panzer-n2/supporting/matroid/check_panzer.py	research/matroid/check_panzer.py	P2	Code		a01d204486a6badaece5891017cfefac85a6e5f0
+projects/speyer-g-polynomial-and-panzer-n2/p2m-panzer-identities.md	research/matroid/panzer-47.md	P2	Primary	R155	7e7005f92f3fc7b60ea9c034deb267d79287e7dc
+self-posed/r166-alzer-berg-boundary/PROOF.md	research/newanalysis/PROOF.md	R166	Primary	R166	8f037fbbf87e40284712c82f71356d569f12dcff
+self-posed/r166-alzer-berg-boundary/verify.py	research/newanalysis/verify.py	R166	Code		2486b21721e952f848474dbeabeab5b0e74a393e
+partials/r170-equilateral-sets-near-two-and-four/PROOF.md	research/newgeo/PROOF.md	R170	Primary	R170	b8f9c9467f90c7e2de7ebea8ddb6323b32057420
+results/number-theory-and-additive/r048-gibbs-walks-and-irrational-translates/PROOF.md	research/newnumber/PROOF.md	R048	Primary	R048	d0e5f42bf3bbbef28df0ea4e74a2688f2538645f
+results/analysis-probability-and-optimization/r076-condorcet-winner-probability/PROOF.md	research/newprob/PROOF.md	R076	Primary	R076	33bb142a2cf9aa69def02a1043feb75d51e74b4c
+results/analysis-probability-and-optimization/r076-condorcet-winner-probability/check.py	research/newprob/check.py	R076	Code		23b02c5960c27d3c589985c2b0aa22a0e962713b
+partials/r127-carousel-tournaments/PROOF.md	research/newstructure/PROOF.md	R127	Primary	R127	b39c7924e53754cff68fc3eb43ad8b23902faee7
+results/number-theory-and-additive/r142-one-repeated-modulus/check.py	research/numbers/check.py	R142	Code		ad2db1e28cc9007cceddd4d9864992779f261f7b
+results/number-theory-and-additive/r142-one-repeated-modulus/PROOF.md	research/numbers/quadratic.md	R142	Primary	R142	8d51248ec6362d815d4d5420b01b27f9326cecd1
+self-posed/r169-irreducible-coverings/PROOF.md	research/numbers/triples.md	R169	Primary	R169	f285a89d1dd25b34dfd013961cb5f86d9b3a4113
+partials/r185-pair-labelled-graphs/PROOF.md	research/pairs/PROOF.md	R185	Primary	R185	799908d21c7f97a018a311b47fbd208026be898f
+results/enumerative-combinatorics/r131-ewens-invariant-sets/PROOF.md	research/permutations/PROOF.md	R131	Primary	R131	3c828e1733b1fd3a0a0b2bff03040f7b244c1803
+self-posed/r160-conditional-invariant-set-counts/PROOF.md	research/permutations/multiplicity.md	R160	Primary	R160	cfe9a8d54e0d6abc9238acc40f8553357bcb2507
+partials/r179-balanced-gamma-vectors-of-graded-posets/PROOF.md	research/poly26/PROOF.md	R179	Primary	R179	2a76d07109e5a68d6e5e4712d5cf153f2eadbbd9
+partials/r140-binary-extension-complexity/PROOF.md	research/polyhedral/PROOF.md	R140	Primary	R140	bed0d6385c3fae4bf12955814e1d1558162c7715
+partials/r140-binary-extension-complexity/check.py	research/polyhedral/check.py	R140	Code		52d29e9758cba73d57d548c0a74bcb7237d9e1f7
+partials/r174-weighted-ehrhart-series/check_fibers.py	research/polyhedral/check_fibers.py	R174	Code		89a146fb2127a0c78d30a71526fabf8983494754
+partials/r181-matching-gaps-in-layered-posets/check_matching.py	research/polyhedral/check_matching.py	R181	Code		71c4e235669d45e95ceab303a22a760d0e5b20a2
+partials/r174-weighted-ehrhart-series/PROOF.md	research/polyhedral/fibers.md	R174	Primary	R174	70f7ea2767845a3e9e0c0e8eaf6b39c5d4d81273
+partials/r181-matching-gaps-in-layered-posets/PROOF.md	research/polyhedral/matching.md	R181	Primary	R181	e826e1b6990757702e8e4606627f79396421690f
+partials/r183-letac-an-isolated-point/PROOF.md	research/probability/PROOF.md	R183	Primary	R183	9874960d739d47b26eddc0da6074ddb9c9587164
+partials/r184-letac-three-points/checks/four.py	research/probability/checks/four.py	R184	Code		95552ceee5074ae9c1e7f17f3084f8f914017e76
+partials/r183-letac-an-isolated-point/checks/replay.py	research/probability/checks/replay.py	R183	Code		72dda54b309cc29d834980548c89dd9ac40da2d7
+partials/r183-letac-an-isolated-point/checks/trinomials.py	research/probability/checks/trinomials.py	R183	Code		f2e953b966661663383c17c957f33499dc74a987
+partials/r184-letac-three-points/PROOF.md	research/probability/spacing-four.md	R184	Primary	R184	a07af6f09f49e10d8b91205d585ff7796fec74c4
+partials/r183-letac-an-isolated-point/trinomials.md	research/probability/trinomials.md	R183	Notes or data		fa624eb0c7e4ae806c2db33f4e11f2476781038e
+results/graphs-and-algorithms/r112-weighted-adjacency-spread/PROOF.md	research/spectral26/PROOF.md	R112	Primary	R112	2ac28945f0c0fc3f5275de5717f4a590d44a205c
+results/graphs-and-algorithms/r112-weighted-adjacency-spread/verify.py	research/spectral26/verify.py	R112	Code		41c60a3072ef490fd812a55889d6e7ba7ad9b7c8
+partials/r122-symmetric-rendezvous-at-the-deadline/PRIOR.md	research/stoch26/PRIOR.md	R122	Notes or data		b88852d6441cf89c2062c65eb76ad130ef1f31bd
+partials/r122-symmetric-rendezvous-at-the-deadline/PROOF.md	research/stoch26/PROOF.md	R122	Primary	R122	839bf6719feae32051483d8db8390b50e30bb9ba
+partials/r132-first-interval-above-one-in-symmetric-rendezvous/PROOF.md	research/stoch26/after-one.md	R132	Primary	R132	f8d606ca4a175aea384743a95411023d2a925573
+partials/r158-rendezvous-strategy-compression/PROOF.md	research/stoch26/compression.md	R158	Primary	R158	285472ccd18b2278908e6671f224eb0dbf30eb98
+results/discrete-geometry-and-tilings/r105-neighbourly-codes/PROOF.md	research/topology/PROOF.md	R105	Primary	R105	cd19a12a32d1634a9f782960287926530e0cd61c
+bijections-and-methods/r173-computing-mahler-exponents/PROOF.md	research/transcendence/EFFECTIVE.md	R173	Primary	R173	f77a3cc315a08b043800c2ded10ba77000fed13a
+results/number-theory-and-additive/r091-first-order-mahler-numbers/PROOF.md	research/transcendence/PROOF.md	R091	Primary	R091	c2a2e296c223b2ef0f3ddcf68fb3fda952e3bfcb
+self-posed/r149-border-probabilities/PROOF.md	research/words/PROOF.md	R149	Primary	R149	7584e76c98007e6b9c9c52b0fd56a6d86cad1608
+self-posed/r149-border-probabilities/check.py	research/words/check.py	R149	Code		0d644261e6bd7a8bba752dcacb15aef9e83a146e

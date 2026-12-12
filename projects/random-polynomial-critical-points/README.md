@@ -1,0 +1,17 @@
+# P12. Random polynomial critical points
+
+[Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
+
+**Project rank 12** — 2 chapters.
+
+Pairing and fluctuation laws separate the conjectured behavior of roots from a numerical Gaussian prediction.
+
+[Supporting notes, data and checks](../../integration/FILES.md#p12)
+
+**✓** links to an AI review. A dash means pending. [Status key](../../README.md#reading-the-tables)
+
+| # | Result | ID | Status | ✓ |
+|---:|:---|:---:|:---:|:---:|
+| | **Tier 3. Distinguished results** (2) | | | |
+| **30.** | [Pairing roots and critical points of Weyl and random matrix polynomials](../../projects/random-polynomial-critical-points/p12a-root-pairing.md) | P12a | ⬜ | - |
+| **31.** | [Non-Gaussian fluctuations of complex Ginibre critical points](../../projects/random-polynomial-critical-points/p12b-ginibre-fluctuations.md) | P12b | ⬜ | - |

@@ -1,0 +1,23 @@
+# P9. Quantitative Helly numbers
+
+[Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
+
+**Project rank 10** — 5 chapters.
+
+Uniform control in dimension and point count gains value from exact regimes. The exact general function remains unknown here.
+
+[Supporting notes, data and checks](../../integration/FILES.md#p9)
+
+**✓** links to an AI review. A dash means pending. [Status key](../../README.md#reading-the-tables)
+
+| # | Result | ID | Status | ✓ |
+|---:|:---|:---:|:---:|:---:|
+| | **Tier 2. Landmark results** (1) | | | |
+| **20.** | [A uniform bound for quantitative lattice Helly numbers](../../projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ⬜ | - |
+| | **Tier 4. Flagships** (2) | | | |
+| **68.** | [Exact quantitative lattice Helly numbers for 2 ≤ k ≤ d + 1](../../projects/quantitative-helly-numbers/p9b-exact-small-counts.md) | P9b | ⬜ | - |
+| **80.** | [Sublinear quantitative Helly bounds at finite planar Helly number](../../projects/quantitative-helly-numbers/p9d-planar-sets.md) | P9d | ⬜ | - |
+| | **Tier 6. Strong general results** (1) | | | |
+| **218.** | [The exact six-point lattice Helly number in every dimension](../../projects/quantitative-helly-numbers/p9c-six-points.md) | P9c | 🖥️ | - |
+| | **Tier 11. Specialized completions and partials** (1) | | | |
+| **380.** | [A curvature criterion for the discrete quantitative Helly problem](../../projects/quantitative-helly-numbers/p9e-curvature.md) | P9e | ⬜ | - |

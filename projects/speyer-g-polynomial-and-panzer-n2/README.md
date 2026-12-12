@@ -1,3 +1,39 @@
+# P2. Speyer coefficients and Panzer identities
+
+[Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
+
+**Project rank 15** — 11 chapters.
+
+Quadratic positivity in all ranks and special graph identities have independent value.
+
+[Supporting notes, data and checks](../../integration/FILES.md#p2)
+
+**✓** links to an AI review. A dash means pending. [Status key](../../README.md#reading-the-tables)
+
+| # | Result | ID | Status | ✓ |
+|---:|:---|:---:|:---:|:---:|
+| | **Tier 4. Flagships** (1) | | | |
+| **58.** | [Speyer’s quadratic coefficient in every rank](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/quadratic.md) | P2a | ✅ | [✓](../../review/reports/p2a.md) |
+| | **Tier 5. Major advances** (2) | | | |
+| **127.** | [Speyer’s nominal penultimate coefficient in every rank](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/penultimate.md) | P2b | ✅ | [✓](../../review/reports/p2b.md) |
+| **161.** | [Panzer’s two identities for Speyer polynomials of graphs](../../projects/speyer-g-polynomial-and-panzer-n2/p2m-panzer-identities.md) | P2m | ⚙️ | - |
+| | **Tier 6. Strong general results** (3) | | | |
+| **206.** | [Low-rank Speyer positivity through five; cubic through six](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/low-rank.md) | P2c | ✅ | [✓](../../review/reports/p2c.md) |
+| **224.** | [Panzer’s second invariant for three graph families](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/panzer-n2.md) | P2d | 🖥️ | [✓](../../review/reports/p2d.md) |
+| **224.** | [Clone-block, terminal-block and ordinary-flat identities](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/clone-recursion.md) | P2e | ⚙️ | [✓](../../review/reports/p2e.md) |
+| | **Tier 8. Strong specialized results** (1) | | | |
+| **292.** | [Positivity for structured short-circuit and cocircuit families](../../projects/speyer-g-polynomial-and-panzer-n2/structured-short-circuit/README.md) | P2f | ⚙️ | [✓](../../review/reports/p2f.md) |
+| | **Tier 11. Specialized completions and partials** (3) | | | |
+| **384.** | [Crowding vanishing and the size-excess-two top coefficient](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/crowding.md) | P2k | ⚙️ | [✓](../../review/reports/p2k.md) |
+| **389.** | [Two-ray, line-color and interface proof tools](../../projects/speyer-g-polynomial-and-panzer-n2/exact-tools/README.md) | P2i | ⚙️ | [✓](../../review/reports/p2i.md) |
+| **389.** | [Binary rank-seven quintic in specified triangle patterns](../../projects/speyer-g-polynomial-and-panzer-n2/rank-seven-conditional/README.md) | P2j | 🖥️ | [✓](../../review/reports/p2j.md) |
+| | **Tier 14. Companions and limited advances** (1) | | | |
+| **446.** | [Complete finite matroid replays](../../projects/speyer-g-polynomial-and-panzer-n2/finite/AUDIT.md) | P2l | 🖥️ | [✓](../../review/reports/p2l.md) |
+
+---
+
+<!-- original project guide -->
+
 > **Project ID:** `P2` · **Shelf:** Deep Project Packet · **Field:** Posets, set systems and topology
 > **Primary Source:** [Speyer (2006/2009, arXiv:math/0603551); Fink–Shaw–Speyer (2024); Panzer (2025, arXiv:2506.18788)](https://arxiv.org/abs/math/0603551)
 > **Verification Status:** Mixed by result. The full quadratic, nominal penultimate, and low-rank results in the table are checked in Lean 4; see the linked proof rows. Other parts have separate evidence and scope.

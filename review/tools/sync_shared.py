@@ -1,23 +1,12 @@
 #!/usr/bin/env python3
-"""Apply reviewer-requested edits to the shared index files.
-
-Reads review/shared-updates.json (catalog/ranking text requested in section 8 of the
-review reports) and the `status_change` field of every report, then updates catalog.tsv,
-RANKING.md and the shelf README tables (status icons, mirrored source/scope text, and the
-status counts).  Also applies the
-computer-assisted icon from review/computation-roles.tsv.  Idempotent.  Usage (repository root):  python3 review/tools/sync_shared.py
-"""
-import json, re, sys
+"""Apply reviewer-requested edits to the data, then regenerate the indexes and ledger."""
+from build_readme import records, public_id, main as build
+from build_ledger import front, main as ledger
+import json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 GEAR, BOX, COMP = "⚙️", "⬜", "🖥️"
-
-
-def front(p):
-    m = re.match(r"---\n(.*?)\n---\n", p.read_text(encoding="utf8"), re.S)
-    return dict((l.split(":", 1)[0].strip(), l.split(":", 1)[1].strip())
-                for l in m.group(1).splitlines() if ":" in l) if m else {}
 
 
 def main():
@@ -70,82 +59,40 @@ def main():
         if want in (GEAR, COMP) and c[col["status"]] in (GEAR, COMP) and c[col["status"]] != want:
             c[col["status"]] = want; log.append(f"catalog {i}: status -> {want}")
         lines[n] = "\t".join(c)
+    catalog = {c[0]: c for c in (line.split("\t") for line in lines[1:] if line)}
+    reports = {f["id"]: (p, f) for p in (ROOT / "review/reports").glob("*.md") if (f := front(p)).get("id")}
+    rows = records("integration/ranking.tsv")
+    for row in rows:
+        i = row["id"]
+        code = public_id(row)
+        if i in reports:
+            path, header = reports[i]
+            verdict = header["verdict"].split()[0]
+            if verdict not in {"VERIFIED", "SCOPE-CHANGED", "VERIFIED-AFTER-REPAIR"}:
+                raise ValueError(f"Resolve the scope or remove {code} before publishing a tick")
+            row.update(review=verdict, report=path.relative_to(ROOT).as_posix())
+        elif row["review"] != "PENDING":
+            raise ValueError(f"Missing review report for {code}")
+        if i in catalog:
+            row["status"] = catalog[i][col["status"]]
+        elif row["status"] in (BOX, GEAR, COMP):
+            row["status"] = icons.get(i, GEAR if i in gear else row["status"])
+        for j, old, new in text_swaps:
+            if j == i and old:
+                row["scope"] = row["scope"].replace(old, new)
+        u = upd.get(i, {})
+        key = "editorial_note" if row["editorial_note"] else "scope"
+        if "ranking_replace" in u:
+            row[key] = row[key].replace(*u["ranking_replace"])
+        if "ranking_append" in u and u["ranking_append"] not in row[key]:
+            row[key] += " " + u["ranking_append"]
     (ROOT / "catalog.tsv").write_text("\n".join(lines), encoding="utf8")
-    rows = [l.split("\t") for l in lines[1:] if l]
-
-    mds = [ROOT / "RANKING.md", ROOT / "README.md"] + sorted(
-        p for p in ROOT.glob("*/README.md") if p.parent.name not in ("review",)) + sorted(
-        ROOT.glob("results/*/README.md"))
-    for md in mds:
-        t = md.read_text(encoding="utf8").split("\n")
-        rel = md.relative_to(ROOT)
-        for k, l in enumerate(t):
-            if not l.startswith("|"):
-                continue
-            m = re.match(r"\|\s*\d+\s*\|\s*([^|]+?)\s*\|", l) if md.name == "RANKING.md" else re.match(r"\|\s*(?:\d+\s*\|\s*)?\[\*\*([^*]+)\*\*\]", l)
-            if m:
-                i = m.group(1)
-                new = l
-                for (j, old, nw) in text_swaps:
-                    if j == i and old in new:
-                        new = new.replace(old, nw)
-                u = upd.get(i, {})
-                if md.name == "RANKING.md":
-                    if "ranking_replace" in u and u["ranking_replace"][0] in new:
-                        new = new.replace(*u["ranking_replace"])
-                    if "ranking_append" in u and u["ranking_append"] not in new:
-                        new = re.sub(r"\s*\|\s*(\S+)\s*\|\s*$", lambda mm: " " + u["ranking_append"] + " | " + mm.group(1) + " |", new)
-                if i in gear:
-                    new = re.sub(re.escape(BOX) + r"(\s*\|\s*)$", GEAR + r"\1", new)
-                if icons.get(i) in (GEAR, COMP):
-                    new = re.sub("(?:" + GEAR + "|" + COMP + r")(\s*\|\s*)$", icons[i] + r"\1", new)
-                if new != l:
-                    t[k] = new; log.append(f"{rel}: row {i}")
-            # count cells
-            m = re.search(r"(?:\d+ " + COMP + r" · )?(\d+) " + GEAR + r" · (\d+) " + BOX + r"(?: · \d+ (?:🟡|🟢|✅))*", l)
-            if m and md.name != "RANKING.md":
-                link = re.search(r"\]\(([^)]+)\)", l)
-                target = link.group(1) if link else ""
-                if "catalog.tsv" in target or not link:
-                    sel = rows
-                else:
-                    pre = (rel.parent / Path(target).parent).as_posix().lstrip("./") + "/"
-                    sel = [r for r in rows if r[col["path"]].startswith(pre)]
-                g = sum(1 for r in sel if r[col["status"]] == GEAR)
-                cm = sum(1 for r in sel if r[col["status"]] == COMP)
-                b = sum(1 for r in sel if r[col["status"]] == BOX)
-                lean = "".join(f" · {n} {x}" for x in ("🟡", "🟢", "✅")
-                               for n in [sum(1 for r in sel if r[col["status"]] == x)] if n)
-                comp = f"{cm} {COMP} · " if cm else ""
-                new = l.replace(m.group(0), f"{comp}{g} {GEAR} · {b} {BOX}{lean}")
-                if new != l:
-                    t[k] = new; log.append(f"{rel}: counts {m.group(0)} -> {cm}/{g}/{b}")
-        md.write_text("\n".join(t), encoding="utf8")
-
-    # status line at the top of each computer-assisted entry
-    for c in rows:
-        if c[col["status"]] not in (COMP, GEAR):
-            continue
-        q = ROOT / c[col["path"]]
-        q = q if q.suffix == ".md" else q / ("README.md" if c[col["id"]] in ("P1", "P2", "P3") else "PROOF.md")
-        if not q.exists():
-            continue
-        t = q.read_text(encoding="utf8")
-        if c[col["status"]] == GEAR:      # a review added the first bundled check
-            new = t.replace("**Verification Status:** " + BOX + " Pure proof",
-                            "**Verification Status:** " + GEAR + " Pure proof; sanity check bundled", 1)
-            if new != t:
-                q.write_text(new, encoding="utf8"); log.append(f"{q.relative_to(ROOT)}: status line")
-            continue
-        t = t.replace("**Verification Status:** " + BOX + " Pure proof",
-                      "**Verification Status:** " + GEAR + " Computational checks bundled", 1)
-        new = t.replace("**Verification Status:** " + GEAR + " Computational checks bundled inside packet",
-                        "**Verification Status:** " + COMP + " Computer-assisted in part; computations bundled inside packet", 1)
-        new = new.replace("**Verification Status:** " + GEAR + " Computational checks bundled",
-                          "**Verification Status:** " + COMP + " Computer-assisted proof; computation bundled", 1)
-        if new != q.read_text(encoding="utf8"):
-            q.write_text(new, encoding="utf8"); log.append(f"{q.relative_to(ROOT)}: status line")
-    print("\n".join(log) or "nothing to change")
+    fields = list(rows[0])
+    output = ["\t".join(fields)] + ["\t".join(r[k] for k in fields) for r in rows]
+    (ROOT / "integration/ranking.tsv").write_text("\n".join(output) + "\n", encoding="utf8")
+    build()
+    ledger()
+    print("\n".join(log) or "No catalog updates")
 
 
 if __name__ == "__main__":

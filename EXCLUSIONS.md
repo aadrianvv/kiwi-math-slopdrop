@@ -4,6 +4,10 @@ To keep **`kiwi-math-slopdrop`** high-signal and honest, large portions of the r
 
 ---
 
+## Reports outside the combined ranking
+
+P2g and P2h have open proof gaps. Counterexamples refute the cone formulas in W24.6, and the surviving multipartite result remains unranked. W36.3 is a reviewed special case counted under R011. The [four reports and reasons](integration/COMPARISON.md#unranked-entries) remain available along with the proofs.
+
 ## 1. Prior-art & earlier public-repo overlaps (omitted completely)
 - **30 earlier `FlareZ123/sniper` overlaps** (committed before our corresponding private drafts):
   `Wave 6.1`, `15.1`, `15.2`, `18.5`, `25.1`, `25.6`, `26.4`, `29.8`, `30.5`, `31.4`, `33.4`, `33.5`, `33.6`, `37.5`, `38.5`, `38.6`, `38.7`, `38.8`, `39.1`, `39.2`, `39.7`, `40.4`, `40.8`, `41.5`, `43.1`, `50.5`, `58.5`, `59.1`, `59.4`, `59.8`.
@@ -24,7 +28,7 @@ To keep **`kiwi-math-slopdrop`** high-signal and honest, large portions of the r
   - `Wave 42.4` — MO 496768 corrected identity and equivalent tail recurrence already posted by Peter Taylor.
 - **6 Post-Wave Audit targets marked `Prior` or `Evaluation only`** (`1.3`, `1.4`, `1.6`, `A1`, `B7`, `C6`), plus open/incomplete negative-obstruction audit targets (`1.2`, `1.5`, `2.1`, `2.4`, `2.6`, `A2`, `A5`, `B9`, `B11`, `B12`, `C1`, `C2`, `C4`, `C5`, `D8`–`D12`).
 
-## 2. Q4-2026 preprint cutoff (`arXiv:2610.*`–`arXiv:2612.*`)
+## 2. Original collection’s Q4-2026 preprint cutoff (`arXiv:2610.*`–`arXiv:2612.*`)
 - **12 clean non-parallel Q4-2026 drafts:** Withheld out of courtesy to active authors and listed by SHA-256 hash only in [`WITHHELD-Q4-2026.md`](WITHHELD-Q4-2026.md) (`Wave 21.5`, `21.7`, `21.8`, `22.4`, `23.4`, `25.2`, `26.8`, `29.4`, `30.1`, `57.1`, `57.2`, `57.3`).
 - **5 Sniper-overlapping Q4-2026 drafts (neither published nor hashed):** `Wave 23.2`, `25.3`, `25.4`, `25.5`, `30.7` (plus the omitted Q4-2026 `arXiv:2612.06800` section of `Wave 27.8`).
 - **20 Q4-2026-derived self-posed / secondary drafts omitted completely:** `Wave 11.H'`, `17.1`, `21.1`, `21.6`, `23.3`, `25.7`, `25.8`, `26.3`, `27.1`, `27.2`, `27.5`, `27.6`, `28.1`, `28.2`, `29.2`, `30.4`, `30.6`, `31.1`, `31.3`, `34.1`.
