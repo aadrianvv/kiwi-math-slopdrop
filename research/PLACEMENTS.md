@@ -32,6 +32,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Even cycles versus wheels](early/cycles/PROOF.md) | The exact Ramsey number with any shorter or equal even rim for all sufficiently large cycle lengths. Includes a star-critical result for strictly shorter rims. |
 | 2 | [Large holes in even dimensions](early/holes/valtr.md) | Proposed completion of Valtr’s 2002 conjecture, with a closed-hull extension to bounded unions without general position. |
 | 2 | [Typical discrepancy of random digital nets](early/larcher/uniform.md) | Larcher’s Problem 2 in the finite interpretation, including all confidence levels, prime bases and fixed dimensions at least two. |
+| 2 | [Erdős booksize just above the threshold](early/threshold/PROOF.md) | Leading increment $\sqrt u/3$ for $1\ll u=m-n^2/4\ll n^2$ and an exact template test for $0<u=o(n^{4/3})$. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |

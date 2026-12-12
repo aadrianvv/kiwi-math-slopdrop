@@ -372,6 +372,10 @@ The [product theorem](early/acz/PROOF.md) and [equality classification](early/ac
 
 The [sign-change construction](early/tuples/PROOF.md) gives infinitely many exponents outside the list in [Gunby–Pálvölgyi, p. 20](https://arxiv.org/pdf/1707.07809#page=20). Already five forbidden patterns of length two on four permutations give speed $(n!)^{10/3}(c+o(1))^n$ for some $c>0$. The exponent uses only the first two sections. Existence of the limiting factor uses replication near almost-everywhere tangent planes. See the [scope and priority checks](early/tuples/PRIORITY.md).
 
+## 73. The first correction at the book threshold (1994)
+
+For the Erdős–Faudree–Rousseau function the [threshold argument](early/threshold/PROOF.md) gives $\beta(n,m)=n/6+\sqrt u/3+O(1+u^{3/2}/n^2)$ for $0<u=m-n^2/4=o(n^2)$. The proof uses the [earlier stability theorem](early/regular/STABILITY.md) and [43 integer identities](early/threshold/grid.py). For $u=o(n^{4/3})$ a bounded number of integer variables suffices to find the exact minimum for sufficiently large orders. There is also a closed formula for the maximum edge count at even order and even cap in that range.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
@@ -398,6 +402,8 @@ python3 research/early/star/check.py
 python3 research/early/acz/check.py
 python3 research/early/acz/equal_small.py
 python3 research/early/tuples/check.py
+python3 research/early/threshold/check.py
+python3 research/early/threshold/grid.py
 python3 research/early/partitions/check.py
 python3 research/early/periods/hierarchy.py
 python3 research/early/squares/check.py
