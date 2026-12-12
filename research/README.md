@@ -516,7 +516,7 @@ The [entropy proof](early/extensions/antichain.md) treats the failure probabilit
 
 ## 108. An order formula in the range of Ford’s conjecture
 
-The [integral formula](early/ford/order.md) gives the order up to constants depending on $r$ for every fixed $r$ when $y^{10}\le z\le\sqrt x$ and $y$ is sufficiently large. It uses [transfer to a fixed power](early/ford/largea.md) and a [reciprocal mass estimate](early/ford/mass.md). For $y=(\log\log z)^A$ with $A\ge3r+3$, the [finite criterion](early/ford/criterion.md) detects a gap in exponents between $x=z^2$ and every fixed higher power. For eleven divisors the [transition formula](early/ford/transition.md) resolves the narrow range above the square. See the [priority and scope notes](early/ford/PRIORITY.md).
+The [integral formula](early/ford/order.md) gives the order up to constants depending on $r$ for every fixed $r$ when $y^{10}\le z\le\sqrt x$ and $y$ is sufficiently large. The [evaluation rules](early/ford/fixed.md) remove the integrals and give two explicit monomial lists at fixed powers, one for the square and one for all fixed higher powers. The proof uses [transfer to a fixed power](early/ford/largea.md) and a [reciprocal mass estimate](early/ford/mass.md). For $y=(\log\log z)^A$ with $A\ge3r+3$, the [finite criterion](early/ford/criterion.md) detects a gap in exponents between $x=z^2$ and every fixed higher power. For eleven divisors the [transition formula](early/ford/transition.md) resolves the narrow range above the square. See the [priority and scope notes](early/ford/PRIORITY.md).
 
 ## 109. The height and time of a fractional Brownian maximum
 
