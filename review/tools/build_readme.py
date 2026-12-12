@@ -67,17 +67,13 @@ def public_id(row):
     return row["project_part"] or row["id"].replace("Wave ", "W").replace("Audit ", "A.")
 
 
-def sign(row):
-    return row["rank"] + ("=" if int(row["tie_size"]) > 1 else ".")
-
-
 def report_mark(row, prefix):
     if row["review"] == "PENDING":
         return "-"
-    extra = {"VERIFIED": "", "VERIFIED-AFTER-REPAIR": "🔧", "SCOPE-CHANGED": "✂️",
-             "GAP-OPEN": "⚠️", "REFUTED": "❌"}[row["review"]]
+    if row["review"] not in {"VERIFIED", "VERIFIED-AFTER-REPAIR", "SCOPE-CHANGED"}:
+        raise ValueError(f"Check eligibility for the combined ranking: {row['id']}")
     report = prefix + "review/reports/" + row["report"].rsplit("/", 1)[-1]
-    return f"[✓]({report})" + ("<br>" + extra if extra else "")
+    return f"[✓]({report})"
 
 
 def row_link(row, prefix):
@@ -88,13 +84,13 @@ def table_row(row, prefix="", detail=""):
     title = re.sub(r"([\[\]|])", r"\\\1", row["contribution"])
     if detail:
         title = f"**{title}**"
-    result = f"**{sign(row)}** [{title}]({row_link(row, prefix)})"
+    result = f"**{row['rank']}.** [{title}]({row_link(row, prefix)})"
     if detail:
         result += " — " + detail.replace("|", r"\|")
     return f"| {result} | {public_id(row)} | {row['status']} | {report_mark(row, prefix)} |"
 
 
-HEAD = ["| Result | ID | St. | Rev. |", "|---|---|:---:|:---:|"]
+HEAD = ["| Result | ID | St. | ✓ |", "|---|---|:---:|:---:|"]
 STATUS = {"⬜", "⚙️", "🖥️", *LEAN}
 
 
@@ -146,7 +142,7 @@ def write_index(folder, slug, heading, introduction, entries):
     lines = [f"# {heading}", "",
              "[Overview](../../README.md) | [Ranking](../RANKING.md) | [Projects](../PROJECTS.md) | "
              "[Fields](../../README.md#results-by-field)", "", introduction, "",
-             "**St.** shows proof status. **Rev.** links to an AI review where available. "
+             "**St.** shows proof status. **✓** links to an AI review where available. "
              "A dash means pending. [Key](../../README.md#reading-the-tables)", ""]
     lines += ranking_table(entries, "../../")
     (dest / f"{slug}.md").write_text("\n".join(lines) + "\n", encoding="utf8")
@@ -207,7 +203,8 @@ def combined_overview():
         "<table>", "<thead>",
         '<tr><th rowspan="2" align="left">Collection</th><th colspan="3">Catalog entries</th>'
         '<th rowspan="2">Ranked</th></tr>',
-        "<tr><th>Original</th><th>Added</th><th>Total</th></tr>", "</thead>", "<tbody>",
+        "<tr><th>Original<br>by GPT-6.2</th><th>Added<br>by Astra 6.3</th><th>Total</th></tr>",
+        "</thead>", "<tbody>",
     ]
     for label, shelf in COLLECTIONS + [("Total", "")]:
         selected = [r for r in rows if not shelf or r["shelf"] == shelf]
@@ -241,7 +238,7 @@ def combined_overview():
         legacy = {r["id"]: r["path"] for r in csv.DictReader(catalog, delimiter="\t")}
     seen = set()
     for line in order.splitlines():
-        if not re.match(r"^\| \d+=? \| \[P\d+\]", line):
+        if not re.match(r"^\| \d+ \| \[P\d+\]", line):
             continue
         rank, project, name, size, highest, reason = line.strip("|").strip().split(" | ")
         key = project.split("]")[0][1:]
@@ -257,9 +254,8 @@ def combined_overview():
         write_index("projects", key, f"{key}. {title}", intro, entries)
         first = entries[0]
         dest = f"integration/projects/{key}.md"
-        rank_label = rank if rank.endswith("=") else rank + "."
-        link = f"[{public_id(first)}]({row_link(first, '')}) (#{sign(first).rstrip('.')})"
-        projects.append(f"| **{rank_label}** [**{title}**]({dest}) | [{key}]({dest}) | "
+        link = f"[{public_id(first)}]({row_link(first, '')}) (#{first['rank']})"
+        projects.append(f"| **{rank}.** [**{title}**]({dest}) | [{key}]({dest}) | "
                         f"{size} | {link} |")
     if seen != {r["catalog_id"] for r in rows if r["shelf"] == "projects"}:
         raise ValueError("Project index does not match the ranking")
