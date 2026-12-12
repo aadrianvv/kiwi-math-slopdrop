@@ -48,19 +48,25 @@ For independent edge probabilities bounded away from zero and one, the [matching
 
 The starting points are [Sun, Yang and Zeng](https://arxiv.org/abs/2608.06391v2) and [Kiwi Wave 10.3](../results/algebra-and-coding/wave-10-3-random-bipartite-permanent-mod-3/PROOF.md). The hypergraph result is a proposed extension. We have not located a named conjecture for its full statement.
 
-## 6. A special case of Letac's fairness question
+For a uniform binary square matrix, the [permanent modulo eight](algebra/mod-eight.md) has a proposed exact limiting law conditional on the rank deficit over $\mathbb F_2$. At deficit four the limiting probability of residue four is $(1-2^{-18})/2$, and all the remaining probability lies at zero. The same draft gives the distribution of the first potentially nonzero bit at each fixed deficit. [Its appendix](algebra/mod-eight.md) contains a separate replay for 2,500 finite identities.
+
+## 6. Special cases of Letac's fairness question
 
 The [probability draft](probability/PROOF.md) concerns [Green's Problem 28](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf). For independent finite integer variables whose sum is uniform on its support, it proposes fairness of both variables when one support is a short arithmetic progression plus a sufficiently distant point. For fixed progression length, the spacing can grow almost linearly with the distant point. The proof uses Laurent series, Galois conjugates and the Schinzel–Zassenhaus bound. The general question remains open.
 
-The [three-point theorem](probability/trinomials.md) covers every length when one of the two gaps, after dividing both by their greatest common divisor, is at most three. The proposed new case is reduced gap three. The proof uses an exact finite check and also gives a short alternative for gap two.
+The [three-point theorem](probability/trinomials.md) covers every length when one of the two gaps, after dividing both by their greatest common divisor, is at most three. The [extension to gap four](probability/spacing-four.md) brings the coverage to all smaller reduced gaps through four. The proposed new cases are three and four. The proofs use exact finite checks and also give a short alternative for gap two.
 
 ## 7. Ramsey numbers of cycles with leaves
 
 The [graph draft](graphs/PROOF.md) proposes $R(H_{m,k})=2k+2m-1$ for a cycle of length $2m$ with $k$ leaves at one vertex, for **all** $m\ge4$ and $k\ge m+1$. This contradicts the odd-sum prediction of [Low and Kapbasov](https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p221.pdf) in an infinite range and answers [Shah's Question 6.1](https://arxiv.org/abs/2612.03131v1). The balanced case uses a longest path and a rotation after reserving a neighbor of its second vertex. The boundary $k=m$ is outside Shah’s question and remains open here. A finite classification is used only for $(m,k)=(4,5)$. Review priority goes to the adaptation of the Kostochka–Luo–Zirlin cycle argument.
 
+## 8. Colorful convex partitions for prime powers
+
+The [prime-power draft](colorful-next/digit-packets.md) extends [project P1](../projects/colorful-convex-partitions/README.md) by splitting a color into groups of sizes prescribed by the digits of its capacity in base $p$. A chain-level averaging argument permits this splitting modulo $p$. This gives a sufficient criterion for [Holmsen, Kynčl and Valculescu’s Conjecture 3](https://arxiv.org/abs/1602.02264), including new profiles for arbitrarily large prime powers. The full conjecture remains open.
+
 ## Reproduction and overlap checks
 
-From the repository root, run the following with Python 3.10 or later. The first and last scripts also need SymPy (tested with 1.14.0).
+From the repository root, run the following with Python 3.10 or later. The first and last two scripts also need SymPy (tested with 1.14.0).
 
 ```sh
 python3 research/extremal/checks/identities.py
@@ -72,8 +78,9 @@ python3 research/algebra/check.py
 python3 research/probability/checks/replay.py
 python3 research/graphs/check_four.py
 python3 research/probability/checks/trinomials.py
+python3 research/probability/checks/four.py
 ```
 
-These check algebraic identities and finite instances of the recovery procedures. Each proof stands on its written arguments, including the asymptotic and continuity steps.
+The enumeration and three-point probability drafts rely on finite calculations identified in the proofs. Other scripts test identities or small instances. None of the scripts verifies an entire mathematical argument.
 
 The comparison used [Kiwi at 6e2487a](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/6e2487a6fa9776e64747021a3c648353eadae6fa) and [solved-conjectures at 8b9b411](https://github.com/1337isnot1337/solved-conjectures/tree/8b9b4119de0c37e8c9ba796abcba3d46a1f369ea). Topic and source searches in the comparison repository, arXiv searches and a check of indexed citations found no matching claims for the proposed advances. Unindexed work and independent recent drafts remain possible.
