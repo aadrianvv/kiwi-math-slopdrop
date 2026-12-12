@@ -25,17 +25,18 @@ def check():
             assert set(b) <= {0,1}
             V.append(x)
             F.append(Matrix(list(x)+b))
-            for bits in product([0,1],repeat=6):
-                if (sum(bits[:3]),sum(bits[3:])) != (x[4]+1,x[20]+1):
+            for bits in product([0,1],repeat=3):
+                a,bb,c=bits
+                if (1-a+c,2-bb-c) != (x[0]+y[1]+y[7],x[8]+y[5]+y[11]):
                     continue
                 H.append(Matrix(list(x)+b+list(bits)+[1-e for e in bits]))
                 coords.append(Matrix(b[:12]+list(bits)))
     S = Matrix.hstack(*V)
     assert S.shape == (24,39) and S.rank()==12
     B = Matrix.hstack(*coords)
-    assert (B-B[:,0]*Matrix.ones(1,B.cols)).rank()==15
+    assert (B-B[:,0]*Matrix.ones(1,B.cols)).rank()==12
     assert len({tuple(b) for b in coords}) == len(H)
-    for cols,dim in [(F,11),(H,15)]:
+    for cols,dim in [(F,11),(H,12)]:
         M = Matrix.hstack(*cols)
         assert M.rank()==dim+1
         tight = [tuple(j for j in range(M.cols) if M[i,j]==0) for i in range(M.rows)]
@@ -44,7 +45,7 @@ def check():
             assert M[:,list(js)].rank()==dim
         print(f"Dimension {dim}, facets {M.rows}, vertices {M.cols}, retained rank {S.rank()}")
     total = sum(2**int(sum(col[24:,:])) for col in H)
-    print(f"Wedge facets {49+25}, vertices {total}, binary coordinates 43 before restricting to 40")
+    print(f"Wedge facets {43+19}, vertices {total}, binary coordinates 34 before restricting to 31")
 
 if __name__ == "__main__":
     check()

@@ -1,13 +1,15 @@
 # A binary polytope whose Cartesian square saves an inequality
 
-**Proposed theorem.** There is a 40-dimensional polytope $P$ with vertices in
-$\{0,1\}^{40}$ such that
+**Proposed theorem.** There is a 31-dimensional polytope $P$ with vertices in
+$\{0,1\}^{31}$ such that
 $$
-\operatorname{xc}(P)=64,\qquad \operatorname{xc}(P\times P)\le127.
+\operatorname{xc}(P)=52,\qquad \operatorname{xc}(P\times P)\le103.
 $$
-Here $\operatorname{xc}$ counts the inequalities in a smallest linear extended formulation, with equations free. The strict inequality would answer the 0/1 question in [Minhao Liu, *Unbounded savings in the extension complexity of Cartesian products*, §7.3](https://arxiv.org/abs/2611.33631v2). The exact cost of this square and the case of matroid base polytopes are left open.
+Here $\operatorname{xc}$ counts the inequalities in a smallest linear extended formulation, with equations free. This is a small example for the 0/1 question in [Minhao Liu, *Unbounded savings in the extension complexity of Cartesian products*, §7.3](https://arxiv.org/abs/2611.33631v2). The exact cost of this square and the case of matroid base polytopes are left open.
 
-**Credit and scope.** Liu's Theorem 2 gives a rational polytope of complexity 40 whose square has complexity 79. Liu credits an earlier rational counterexample to Shitov. We use Liu's six-cluster construction, the shared generators of Lemma 7, the base description of Proposition 10 and the facet-wedge transfer of Theorem 3. Two changes enable the binary conclusion. We prove the requisite single-factor lower bound with unit shifts in place of the large shifts of Liu's Proposition 9. We then introduce six binary coordinates using two equations, preserving all the required facets and ensuring that all other facet slacks used for wedges are binary.
+**Credit and scope.** [Yoon-Jong Lee, 1 December 2026](https://doi.org/10.5281/zenodo.24687463) already reports a full-dimensional binary counterexample in dimension 1,104,336 using a totally unimodular lift, cube wedges and a large shift. We withdraw any claim to the first binary counterexample. Our proposed improvement is a reduction to dimension 31 using unit shifts and three bits, down also from the 40 dimensions in our first draft. [Linh V. H. Le](https://doi.org/10.5281/zenodo.25040939) treats the separate question of constant relative savings for rational squares.
+
+Liu's Theorem 2 gives a rational polytope of complexity 40 whose square has complexity 79. Liu credits an earlier rational counterexample to Shitov. We use Liu's six-cluster construction, the shared generators of Lemma 7, the base description of Proposition 10 and the facet-wedge transfer of Theorem 3. Two changes enable the binary conclusion. We prove the requisite single-factor lower bound with unit shifts in place of the large shifts of Liu's Proposition 9. We then introduce three binary coordinates using two equations, preserving all the required facets and ensuring that all other facet slacks used for wedges are binary.
 
 ## 1. The matrix at unit scale
 
@@ -83,25 +85,46 @@ Comparing each lower and upper bound gives exactly the pair inequalities in (2),
 
 The affine dimension is 11 by the star differences. For any pair inequality take a target $X_t$ tight there and its ten shifts by stars away from the endpoints. These shifts are independent since the unique relation uses every node. The sum facet contains all shifts of $X_0$, of affine dimension 10 by their rank 11 and common sum one. The facets are distinct, as the changes under the twelve shifts distinguish their normals. The twelve opposite-pair slacks and the sum slack are binary at all columns.
 
-Choose one edge $e_1$ of type 1 and one $e_5$ of type 5. Over $B$ introduce a triple $p_{i1},p_{i2},p_{i3}$ for each $i\in\{1,5\}$, giving a polytope $Q$ by
+Number the nodes $0,\ldots,11$ with $C_i=\{2i,2i+1\}$. Define
 $$
- 0\le p_{ij}\le1,\qquad \sum_{j=1}^3 p_{ij}=1+x_{e_i}. \tag{3}
+ f=x_{0,2}+y_1+y_7,\qquad g=x_{4,6}+y_5+y_{11}.
 $$
-The projection is all of $B$ because $0\le x_{e_i}\le2$. Each triple has two free dimensions over an interior point, so $\dim Q=15$.
+Introduce three bits, initially continuous, to obtain a polytope $Q$ over $B$ by
+$$
+ 0\le a,b,c\le1,\qquad f=1-a+c,\qquad g=2-b-c. \tag{3}
+$$
 
-**Integrality.** Use simplex coordinates $\alpha_t$ for the triangle and $\lambda_v$ for the shifts, with an additional zero-shift coordinate $\lambda_*$, both simplex sums one. Then $x=\sum_t\alpha_t X_t+R\lambda$, ignoring $\lambda_*$ in $R\lambda$. In each equation (3), move the contributions of $\alpha,\lambda$ to the left. Each variable column in the two simplex equations and two triple equations has at most one $+1$ and one $-1$. Indeed the two chosen odd types occur in different targets and the two edges have disjoint endpoints. This matrix is totally unimodular by the directed incidence criterion, and adjoining variable bounds preserves this property. Integral right sides give integral vertices in these coordinates. Their images generate $Q$, so every vertex of $Q$ is a target or a shifted target with binary triples.
+**Projection and integrality.** Use simplex coordinates $\alpha_t$ for the triangle and $\lambda_v$ for the shifts, with an additional zero-shift coordinate $\lambda_*$, both simplex sums one. Then $x=\sum_t\alpha_t X_t+R\lambda$, ignoring $\lambda_*$ in $R\lambda$. Directly,
+$$
+ f=1-\alpha_0+\sum_{v\in U}\lambda_v,\quad
+ g=1-\alpha_1+\sum_{v\in V'}\lambda_v,\quad
+ U=\{0,1,2,7\},\quad V'=\{4,5,6,11\}.
+$$
+In particular $0\le f,g\le2$ and $1\le f+g\le3$. These are exactly the conditions for the interval
+$$
+ \max(0,f-1,1-g)\le c\le\min(1,f,2-g)
+$$
+to be nonempty. Hence $Q$ projects onto $B$ with a one-dimensional fiber over its interior, so $\dim Q=12$.
 
-**Binary coordinates.** The twelve opposite sums and the six bits determine $(x,p)$ affinely. In a difference of potentials with all opposite sums zero, potentials are constant within clusters and opposite on opposite clusters. The two measured edge sums are also zero by (3). Writing the six constants as $(a,b,c,-a,-b,-c)$ gives $b+c=0$ and $a-c=0$, so the difference is a multiple of $\kappa$. This proves injectivity. In particular 15 independent coordinates can be selected from these 18 on the affine hull. Take the six bits and any three of the four sums for each opposite cluster pair. In each block the two diagonal sums of entries agree, determining the omitted entry.
+Write the last two equations as $\alpha_0-\lambda(U)-a+c=0$ and $\alpha_1-\lambda(V')-b-c=-1$. Negate the simplex sum equation for $\alpha$. Every column of this four-row system has at most one $+1$ and one $-1$ since $U,V'$ are disjoint. Total unimodularity follows from the directed incidence criterion, and adjoining variable bounds preserves this property. Integral right sides give integral vertices in these coordinates. Their images generate $Q$, so every vertex projects to a target or shifted target with binary bits.
 
-**Facets.** Each facet of (2) lifts to a facet of $Q$. On each there is a point with both measured edge values strictly below two, using a tight target for pair facets and a shift away from the two edges for the sum facet. Mixing with a relative interior point of the facet keeps both values below two for a sufficiently small mixing weight. Hence both fibers have full dimension there. The twelve bit bounds are also distinct facets. Take an interior point of $B$ with both measured values in $(0,1)$, obtained by mixing the triangle barycenter with a small amount of an interior point. One bit can be fixed at either endpoint and the other five chosen strictly between zero and one. These 49 facets exhaust the description.
+**Binary coordinates.** The twelve opposite sums and three bits determine $(x,a,b,c)$ affinely. In a difference of potentials with all opposite sums zero, potentials are constant within clusters and opposite on opposite clusters. If the bits are unchanged, the two measured edge sums are also unchanged. Writing the six potential differences as $(r,s,t,-r,-s,-t)$ gives $r+s=t-r=0$, so the difference is a multiple of $\kappa$. This proves injectivity. Take the three bits and any three of the four opposite sums for each opposite cluster pair. In each block the two diagonal sums of entries agree, determining the omitted entry. This yields 12 binary coordinates at vertices.
+
+**Facets.** Every facet of (2) retains full fiber dimension over its relative interior. Indeed, the interval can collapse only at equality in one of the six bounds on $f,g,f+g$. Each such equality forces two distinct base facets tight.
+
+* $f=0$ or $g=0$ forces both summands in its definition to vanish.
+* $f+g=1$ forces $\lambda(U)=\lambda(V')=0$, hence $y_1+y_7=y_5+y_{11}=0$.
+* Any of $f=2,g=2,f+g=3$ requires all shift mass in $U\cup V'$, so $1-\sum y_v=y_3+y_9=0$.
+
+Thus all 37 base inequalities are still facets. All six bit bounds are also facets. The image of $B$ under $(f,g)$ contains $(1,1)$ in its interior, since the two simplex terms can independently range over the same full triangle with opposite signs. Hence each point sufficiently near $(1,1)$ has an interior preimage in $B$ by convexity. At $(1,1)$ all three lower bounds on $c$ agree and all three upper bounds agree, with a strict gap between the groups. Arbitrarily small perturbations can make any specified bound the unique active one at the corresponding endpoint. Thus each bit inequality can be tight with every other inequality strict. These 43 facets exhaust the description.
 
 ## 3. The final wedges
 
-Keep the 24 edge inequalities of $Q$. For each of the remaining 25 facet slacks $f$ introduce one variable $z_f$ and replace $f\ge0$ by
+Keep the 24 edge inequalities of $Q$. For each of the remaining 19 facet slacks $f$ introduce one variable $z_f$ and replace $f\ge0$ by
 $$
  0\le z_f\le f.
 $$
-Call the result $P$. It has dimension $15+25=40$. At every vertex all intervals are at endpoints and the projected point is a vertex of $Q$, since fixing endpoint choices gives an affine copy of $Q$. Each of the 25 slacks is binary at those vertices. Taking 15 independent binary coordinates as above together with the 25 new coordinates gives the claimed realization.
+Call the result $P$. It has dimension $12+19=31$. At every vertex all intervals are at endpoints and the projected point is a vertex of $Q$, since fixing endpoint choices gives an affine copy of $Q$. Each of the 19 slacks is binary at those vertices. Taking 12 independent binary coordinates as above together with the 19 new coordinates gives the claimed realization.
 
 For clarity, the transfer used here is [Liu, Theorem 3 and Lemma 5](https://arxiv.org/abs/2611.33631v2). The retained slack matrix on $Q$ consists of columns of $S$, by integrality. Its columns have convex hull $B$ because $Q$ projects onto $B$. Thus adjoining all 39 columns does not change the nonnegative rank. The same holds for the square, whose projected convex hull is $B\times B$.
 
@@ -109,8 +132,8 @@ Here is the transfer argument. Over the retained rows, add the two wedge rows fo
 
 All retained and split rows are facets by the full interval fibers over relative interiors of retained facets and by fixing one endpoint over base interior points. Applying Yannakakis' factorization theorem to the resulting slack matrices and using (1) gives
 $$
- \operatorname{xc}(P)=14+50=64,\qquad
- \operatorname{xc}(P\times P)\le27+100=127.
+ \operatorname{xc}(P)=14+38=52,\qquad
+ \operatorname{xc}(P\times P)\le27+76=103.
 $$
 
 [Exact consistency check](check.py) uses Python and SymPy to verify the two label decompositions, binary coordinates, dimensions, and ranks of all facet restrictions before the wedges. It is supplementary. The rank lower bound is proved above without computation.

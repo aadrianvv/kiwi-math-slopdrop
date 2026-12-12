@@ -142,7 +142,7 @@ The [typical target theorem](horizon/patterns.md) covers almost every labelled $
 
 ## 19. Neighbourly codes
 
-The [code theorem](topology/PROOF.md) proposes the exact size $3\cdot 2^{k-2}$ and uniqueness up to symmetries for every weight $k\ge 2$. [Grytczuk, Kisielewicz and Przesławski](https://arxiv.org/abs/2611.35194v1) already established the size through eight and [Eriksson](https://doi.org/10.5281/zenodo.24731706) the uniqueness through seven. The critical new estimate counts only incidences outside private pairs.
+The [code theorem](topology/PROOF.md) proposes the exact size $3\cdot 2^{k-2}$ and uniqueness up to symmetries for every weight $k\ge 2$. [Grytczuk, Kisielewicz and Przesławski](https://arxiv.org/abs/2611.35194v1) already established the size through eight and [Eriksson](https://doi.org/10.5281/zenodo.24731706) the uniqueness through seven. The refinements to GKP Lemmas 6.11–6.12 are the two-incidence bound with one private pair and the $3/2$ volume estimate with none.
 
 ## 20. Irrationality exponents for first-order Mahler equations
 
@@ -158,7 +158,7 @@ The [orientation draft](asymptotic/Eulerian-orientations.md) proposes the optima
 
 ## 23. Cartesian squares of binary polytopes
 
-[A binary counterexample](polyhedral/PROOF.md) addresses [Liu, §7.3](https://arxiv.org/abs/2611.33631v2). The proposed example has extension complexity 64 and its square admits a formulation with 127 inequalities. This leaves the matroid base polytope case open.
+[Lee](https://doi.org/10.5281/zenodo.24687463) already reports a binary counterexample to additivity in dimension 1,104,336 for [Liu, §7.3](https://arxiv.org/abs/2611.33631v2). Our [smaller construction](polyhedral/PROOF.md) uses dimension 31, has extension complexity 52 and admits a formulation for its square with 103 inequalities. This leaves the matroid base polytope case open.
 
 ## 24. Disjoint Cayley trees
 
@@ -180,15 +180,29 @@ The [short-interval reduction](diophantine/divisor-words.md) extends Wave 60.8. 
 
 The [counting recurrence](diophantine/period-two.md) extends Wave 12.2 and gives counts 3,256 and 6,063 at sizes 14 and 15. The draft includes instructions for its C++17 replay. The recurrence uses partial injections and leaves the asymptotic growth open.
 
+## 29. Matching gaps in layered posets
+
+The [stability argument](polyhedral/matching.md) extends Wave 7.7 to arbitrary overlaps of the matchings at consecutive boundaries. The full graded-poset problem remains open.
+
+## 30. Pair-labelled graphs
+
+The [sampling and degree argument](pairs/PROOF.md) extends Wave 49.4, giving existence of a limiting edge density and narrowing its range to $[0.0692984375,0.0703125]$. The last paragraph exhibits an obstruction to tightening the degree estimate to zero.
+
+## 31. Subsequence covers by words
+
+The [interval and Gram matrix argument](cross/words.md) extends Wave 35.6. For an alphabet of $p$ letters the lower bound rises to $2p/9$. An explicit construction uses $p-1$ words for $p\ge5$.
+
 ## Reproduction and overlap checks
 
-From the repository root, run the following with Python 3.10 or later. The polyhedral check, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy.
+From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy.
 
 ```sh
 python3 research/extremal/checks/identities.py
 python3 research/ehrhart/check.py
 python3 research/fresh/check.py
 python3 research/polyhedral/check.py
+python3 research/polyhedral/check_fibers.py
+python3 research/polyhedral/check_matching.py
 python3 research/matroid/check_panzer.py
 python3 research/words/check.py
 python3 research/folded-cubes/checks/replay.py

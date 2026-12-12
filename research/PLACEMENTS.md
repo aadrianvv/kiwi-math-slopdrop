@@ -14,7 +14,6 @@ The earlier #2 estimate for the no-four-on-a-circle grid bound is withdrawn. [Tw
 |---:|---|---|
 | 1 | [Ehrhart coefficient fluctuations](ehrhart/PROOF.md) | Prescribed values up to common scaling, with face indices and central symmetry. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
-| 2 | [Binary extension complexity](polyhedral/PROOF.md) | A 40-dimensional 0/1 polytope with complexity 64 whose square costs at most 127. |
 | 3 | [Derivative discriminants](analytic/PROOF.md) | Polynomial Gram factors and sums of squares in every degree. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 4 | [First-order Mahler numbers](transcendence/PROOF.md) | Rationality and base independence in the affine inhomogeneous case. |
@@ -39,6 +38,7 @@ The earlier #2 estimate for the no-four-on-a-circle grid bound is withdrawn. [Tw
 | 11 | [Folded-cube measurements](folded-cubes/PROOF.md) | Sharp leading constants for two dimensions and parity limits. |
 | 12 | [Ewens invariant sets](permutations/PROOF.md) | Periodic equivalent in the iterated limit. Genuine oscillation outside a locally finite exceptional set. |
 | 14 | [Coplanarity thresholds](extremal/six.md) | Five and six points forced in ambient dimension five. |
+| 14 | [Binary extension complexity](polyhedral/PROOF.md) | Dimension 31 and complexity 52 with a square costing at most 103. Lee already reports binary non-additivity. |
 | 15 | [One repeated modulus](numbers/quadratic.md) | Sharp quadratic upper envelope and near-equality rigidity. |
 | 16 | [Seaweed log-concavity](enumeration/MIDDLE.md) | All interior indices at once for sufficiently large sizes. |
 | 17 | [Border probabilities](words/PROOF.md) | Joint algebraic independence across border sets and alphabets. |
@@ -68,7 +68,10 @@ The earlier #2 estimate for the no-four-on-a-circle grid bound is withdrawn. [Tw
 | 46 | [Letac, three points](probability/spacing-four.md) | Reduced smaller gaps through four. |
 | 52 | [Divisor words](diophantine/divisor-words.md) | Larger lower constant and reductions to short intervals, including almost-sure bounds. |
 | 53 | [Letac, an isolated point](probability/PROOF.md) | Arithmetic progressions with one sufficiently distant point. |
+| 56 | [Matching gaps in layered posets](polyhedral/matching.md) | Overlaps between adjacent boundaries, with multivariate stability and inversion weights. |
 | 58 | [Seaweed tails](enumeration/SEAWEEDS.md) | Asymptotics for fixed index and [fixed defect](enumeration/HIGH.md). |
+| 89 | [Pair-labelled graphs](pairs/PROOF.md) | Limiting density exists, with lower bound 0.0692984375. The clique upper bound is 0.0703125. |
+| 94 | [Subsequence covers by words](cross/words.md) | Linear lower bound increased from $p/500$ to $2p/9$. |
 
 ## Strong scoped advance candidates
 

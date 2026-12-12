@@ -93,3 +93,5 @@ $$
  \frac{(1+x)^3}{(1-q_1x)(1-q_1^{-1}x)(1-q_2x)(1-q_2^{-1}x)}.
 $$
 Indeed, a point occurs in every grade at least its $\ell_1$ norm, giving a factor $1/(1-x)$ times three bilateral geometric series. The numerator is positive and the four corner weights plus the center rule out compatibility. Iterating the unit lattice pyramid and retaining each new coordinate in the weight map adds a fresh denominator factor while preserving corank one and the excess of distinct weights. This example illustrates why the two tests are different.
+
+[Supplementary check](check_fibers.py) computes the reduced series of 625 projected lattice octahedra using residue classes. There are 556 with denominator degree four and nonnegative numerator, and 69 with degree five and a negative coefficient.

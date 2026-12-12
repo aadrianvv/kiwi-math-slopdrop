@@ -27,7 +27,7 @@ $$
 $$
 Its degree $d-1$ fluctuation is $-h^{d-1}\{-hk\}/(d-1)!$. Thus $h=1-r/m$ gives each desired generator with a positive rational factor. All new vertices from this cut have denominator dividing that of $h$. Throughout we allow nonnegative rational multiplicities, clearing denominators once at the end.
 
-For $0\le i\le d-2$, set $n=d-i-1\ge1$. Choose $p>1$, $U\ge1$, $P_*=pU$ and $q\in\{1,P_*-1\}$ (the two choices are labelled $+$ and $-$). Use the cap
+For $0\le i\le d-2$, set $n=d-i-1\ge1$. Choose integers $p>1$, $U\ge1$, $P_*=pU$ and $q\in\{1,P_*-1\}$ (the two choices are labelled $+$ and $-$). Use the cap
 $$
 x\in\mathbb R^n_{\ge0},\quad y\ge0,\quad s+P_*y/q\le U,\quad
 0\le z_j\le 1+qU-P_*y\quad(1\le j\le i),\qquad s=\sum x_l.

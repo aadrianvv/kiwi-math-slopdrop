@@ -9,7 +9,7 @@ $$
 R(H_{m,k})=\max\{3m+k-1,\ 2m+2k-1\}.
 $$
 
-[Low and Kapbasov, Conjecture 4.2](https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p221.pdf) predict the first term for $k<m$ and the star number $R(K_{1,k+m})$ for $k\ge m$. The latter is $2k+2m-1$ for $k+m$ even and $2k+2m$ for $k+m$ odd. Thus the proposed formula agrees with the small-leaf prediction and removes the parity dependence in the large-leaf range. The lower bounds are theirs. Their Theorem 3.13 gives the small-leaf answer through $k=\lceil m/2\rceil$.
+[Low and Kapbasov, Conjecture 4.2](https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p221.pdf) predict the first term for $k<m$ and the star number $R(K_{1,k+m})$ for $k\ge m$. The latter is $2k+2m-1$ for $k+m$ even and $2k+2m$ for $k+m$ odd. Thus the proposed formula agrees with the small-leaf prediction and removes the parity dependence in the large-leaf range. The lower bounds are theirs. Their Theorem 3.13 gives the small-leaf answer through $k=\lceil(2m+1)/4\rceil=\lfloor m/2\rfloor+1$.
 
 [Shah, Theorem 1.1 and Question 6.1](https://arxiv.org/abs/2612.03131v1) disproves the odd-sum prediction for $m=3$ and asks if the smaller value holds for every $m\ge4$, $k\ge m$ of odd sum. The theorem answers that question affirmatively. Shah's split around a centre and subsequent use of a blue cycle motivate our large-leaf proof. Together with the known hexagon results summarized in Shah's Table 1, the formula also holds for $m=3$.
 
