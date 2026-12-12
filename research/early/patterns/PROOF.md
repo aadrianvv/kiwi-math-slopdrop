@@ -2,6 +2,8 @@
 
 Let $\gamma(n,f)$ be the minimum possible maximum edge codegree in an $n$-vertex graph having more than $n^2/4-fn$ edges and every edge in a triangle. We use the bipartite core reduction of the [earlier transition proof](../transitions/PROOF.md#2-assigning-edges-to-rectangles). See [sources and scope](PRIOR.md). All powers below are fixed, though factors $n^{o(1)}$ in the deficit are allowed.
 
+The [diagonal reduction](diagonal.md) gives a sharper form of the result. It suffices to optimize over matchings. Every positive limiting constant outside the exceptional powers is a reciprocal integer, and the missing-pair lower bound in Theorem 2 has no exponent loss.
+
 ## 1. Statement
 
 For positive integers $p,q$, a pattern $P$ consists of two sets $A\subseteq W\subseteq[p]\times[q]$, called the assigned and allowed positions. Each index must occur in $A$. Put $b=|A|$ and let $d$ be the maximum row or column size of $W$. Write $k=\max(p,q)$. Define $\tau(P)$ as the least $s\in[0,1]$ for which one can find finite-valued joint laws on $X_1,\ldots,X_p,Y_1,\ldots,Y_q$, along a sequence with scale $m\to\infty$, such that

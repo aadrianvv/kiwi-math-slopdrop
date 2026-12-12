@@ -73,6 +73,8 @@ $$
 $$
 Equality holds at each $s=(k-1)/(2k-1)$ by $I_{2k}$. In particular the linear threshold for vanishing is exactly $1/2$, corresponding to power $4/5$ of the deficit. This last assertion concerns the restricted entropy formula. The entropy extraction in the unrestricted graph theorem does not impose linearity.
 
+The [diagonal reduction](diagonal.md) determines the value between these points too.
+
 ## Separation from the polymatroid relaxation
 
 Already at five pairs the linear answer exceeds the Shannon relaxation. On ten elements $X_i,Y_i$ indexed by $1\le i\le5$ define a rank $h(S)=22$ whenever $S$ contains an aligned pair. Otherwise let $h(S)=22-d_{ij}$ for $i$ first entries and $j$ second entries in $S$, using the following symmetric table with rows and columns indexed from zero.
