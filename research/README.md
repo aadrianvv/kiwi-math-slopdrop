@@ -448,6 +448,10 @@ The [rare-event argument](early/ranks/rare.md) gives a proposed asymptotic equiv
 
 The [deletion argument](early/support/near-full.md) addresses the last paragraph of [Woett’s October 2025 post](https://www.erdosproblems.com/forum/thread/983#post-936), a separate question about the 1970 function. With $g=n-k=o(n)$ the proposed criterion for divergence is $g\log n/n\gg (\log\log n)^A$ for every fixed $A>0$. The proof also gives leading constants for each fixed support threshold.
 
+## 92. Linear extensions beyond exponential rates
+
+The [volume argument](early/extensions/polynomial.md) gives proposed relative equivalents for both McDiarmid–Penman–Iliopoulos extrema at every fixed interior density. See the [reciprocal case](early/extensions/reciprocal.md), [three or more parts](early/extensions/profile.md) and [two parts](early/extensions/two.md). In the last case the two normalized counts can have product tending to $27/25$ along a residue class. See the [example check](early/extensions/resonance.py) and [sources](early/extensions/prefactor-prior.md). This refines the earlier [rate result](early/extensions/entropy.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
@@ -479,6 +483,7 @@ python3 research/early/threshold/check.py
 python3 research/early/threshold/grid.py
 python3 research/early/ultra/certificate.py
 python3 research/early/extensions/check.py
+python3 research/early/extensions/resonance.py
 python3 research/early/grids/check.py
 python3 research/early/grids/check_single.py
 python3 research/early/laggard/check.py

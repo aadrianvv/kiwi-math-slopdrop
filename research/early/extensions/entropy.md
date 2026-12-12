@@ -15,6 +15,8 @@ The extremal examples up to a subexponential factor are successive antichain lay
 
 See the [finite degree inequalities and exact equality cases](mpi.md), the [stability theorem](stability.md) for all interior densities and the [priority notes](entropy-priority.md).
 
+For relative errors tending to zero, see [the sharp volume upper bound](polynomial.md), [reciprocal densities](reciprocal.md), [three or more unequal parts](profile.md), [two unequal parts](two.md) and [additional sources](prefactor-prior.md). Together they give multiplicative asymptotics for both extrema at every fixed interior density.
+
 All logarithms are natural. Let $h(x)$, $0<x\le 1$, denote the minimum Shannon entropy of a finite probability vector of collision probability $x$, meaning the sum of its squared masses.
 
 ## The scalar inequality
