@@ -15,6 +15,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | Estimated place | Proposed contribution | Scope |
 |---:|---|---|
 | 1 | [Ehrhart coefficient fluctuations](ehrhart/PROOF.md) | Prescribed values up to common scaling, with face indices and central symmetry. |
+| 1 | [Sandpiles at the connectivity threshold](algebranew/window.md) | Joint law of isolated vertices and the finite group at fixed primes, including deterministic dense hosts. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
@@ -45,6 +46,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 14 | [Coplanarity thresholds](extremal/six.md) | Five and six points forced in ambient dimension five. |
 | 14 | [Binary extension complexity](polyhedral/PROOF.md) | Dimension 31 and complexity 52 with a square costing at most 103. Lee already reports binary non-additivity. |
 | 15 | [One repeated modulus](numbers/quadratic.md) | Sharp quadratic upper envelope and near-equality rigidity. |
+| 15 | [Multipartite sandpiles](algebranew/multipartite.md) | Singhal’s conjecture for at least three equal parts, also unequal sizes bounded away from half with uniformly balanced weights. |
 | 16 | [Seaweed log-concavity](enumeration/MIDDLE.md) | All interior indices at once for sufficiently large sizes. |
 | 17 | [Border probabilities](words/PROOF.md) | Joint algebraic independence across border sets and alphabets. |
 | 17 | [Many periods on one graph](fresh/timer.md) | Every even period through an exponential bound at one chip total and bounded bandwidth. |
@@ -54,7 +56,6 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 21 | [Cayley tree packings](asymptotic/Cayley-packing.md) | Relative equivalent for all sublinear list sizes and logarithmic estimates through maximum density. |
 | 22 | [Conditional invariant-set counts](permutations/multiplicity.md) | Phase limits and a sharp heavy-tail order. |
 | 24 | [Sparse matching residues](algebra/sparser.md) | Uniformity under a weaker density hypothesis. |
-| 25 | [Avoiding flats in grids](lowgeometry/PROOF.md) | Logarithmic gain for higher flats including Green 74, with a list-coloring version. |
 | 26 | [Prime-power colorful partitions](colorful-next/digit-packets.md) | Sufficient conditions covering infinite new profiles. |
 | 27 | [Alzer–Berg boundary](newanalysis/PROOF.md) | Strict concavity by interval arithmetic and a separate analytic proof of the sharp supporting line. |
 | 29 | [Unequal leaf counts](graphs/off_diagonal.md) | Further exact Ramsey ranges and a change of extremal construction. |
@@ -72,11 +73,12 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 |---:|---|---|
 | 39 | [Dimension-four obstruction](extremal/dimension-four.md) | Explicit smooth graph giving $f(4,2)=4$. |
 | 42 | [Laudone’s inequality](enumeration/LAUDONE.md) | All sizes and equality cases via a finite certificate. |
-| 46 | [Letac, three points](probability/spacing-four.md) | Reduced smaller gaps through four. |
+| 49 | [Avoiding flats in grids](lowgeometry/PROOF.md) | List-coloring and linear versions. For Green 74 the gain over Yu is restricted to dimensions 5, 6 and 8. |
 | 52 | [Divisor words](diophantine/divisor-words.md) | Larger lower constant and reductions to short intervals, including almost-sure bounds. |
-| 53 | [Letac, an isolated point](probability/PROOF.md) | Arithmetic progressions with one sufficiently distant point. |
 | 56 | [Matching gaps in layered posets](polyhedral/matching.md) | Overlaps between adjacent boundaries, with multivariate stability and inversion weights. |
 | 58 | [Seaweed tails](enumeration/SEAWEEDS.md) | Asymptotics for fixed index and [fixed defect](enumeration/HIGH.md). |
+| 62 | [Letac, an isolated point](probability/PROOF.md) | Short progressions with one sufficiently distant point. Yu already treats steps dividing that point. |
+| 75 | [Letac, three points](probability/spacing-four.md) | Smaller reduced gap four. Kenjaev already treats gap three. |
 
 ## Strong scoped advance candidates
 
@@ -84,4 +86,9 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 |---:|---|---|
 | 89 | [Pair-labelled graphs](pairs/PROOF.md) | Limiting density exists, with lower bound 0.0692984375. The clique upper bound is 0.0703125. |
 | 94 | [Subsequence covers by words](cross/words.md) | Linear lower bound increased from $p/500$ to $2p/9$. |
-| 96 | [Double fundamental bijection](diophantine/period-two.md) | Exact recurrence with auxiliary states, complexity bound and two further counts. |
+
+## Strong specialized result candidates
+
+| Estimated place | Proposed contribution | Scope |
+|---:|---|---|
+| 113 | [Double fundamental bijection](diophantine/period-two.md) | Cardinality and bit-complexity bounds for the second iterate. He already gives a general recurrence. |

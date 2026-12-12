@@ -16,6 +16,8 @@ Both summands must be uniform if
 $$
 \frac nb\ \ge\ 10^{10D}\log(3n)\log\log(3n). \tag{1}
 $$
+[Yu](https://doi.org/10.5281/zenodo.24803286) already covers the case $b\mid n$ without a growth restriction. After division by $b$ the support then consists of an initial interval and one point, and the only point beyond the gap reflects to 0. Our proposed extension concerns the remaining spacings.
+
 All logarithms are natural. The constant is chosen for a transparent estimate.
 In particular, for each fixed $D$ it suffices to have
 $n\ge C_D b\log(2b)\log\log(3b)$, by eventual monotonicity of

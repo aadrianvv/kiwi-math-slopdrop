@@ -1,6 +1,6 @@
 # SOS-hyperbolicity of derivatives of definite symmetric pencils
 
-**Companion research draft.** The [ordinary Hermite proof](PROOF.md) uses one fixed Gram matrix. Here we retain a second direction throughout. This extends the Wronskian identity of [Kummer, Section 6](https://arxiv.org/abs/2008.13452v2) to a full Bézoutian, with the same positive pencil supplying the Gram matrix. The extension requires an additional identity away from the diagonal.
+**Companion research draft.** The [ordinary Hermite proof](PROOF.md) uses one fixed Gram matrix. Here we retain a second direction throughout. This extends the Wronskian identity of [Kummer, Section 6](https://arxiv.org/abs/2008.13452v2) to a full Bézoutian, with the same positive pencil supplying the Gram matrix. The extension requires an additional identity away from the diagonal. [Saunderson, Proposition 4.7](https://arxiv.org/abs/1904.00491v2) covers the undifferentiated determinant and more generally forms with a power admitting a definite determinantal representation.
 
 Let $B(x)=\sum_i x_i B_i$ be a real symmetric $n\times n$ pencil with $B(e)\succ0$. Take $1\le r\le n$, and set $p=D_e^{n-r}\det B$. For $u$ in the closed hyperbolicity cone of $p$ at $e$, write $f(t)=p(x+te)$ and $g(t)=(D_u p)(x+te)$.
 

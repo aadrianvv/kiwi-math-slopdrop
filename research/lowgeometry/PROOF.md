@@ -23,6 +23,8 @@ $$
 $$
 points with no three collinear and no five coplanar. The bound leaves open the exponent and Green's question about $N^{d-100}$ in large dimensions.
 
+**Scope correction.** [Yi Yu](https://doi.org/10.5281/zenodo.24805449) already gives a simultaneous construction of order $N^{\lfloor2(d-1)/3\rfloor}$ for Green 74, which is stronger when $d=7$ or $d\ge9$. The displayed lower bound improves on that exponent or adds a logarithmic gain at $d=5,6,8$. The general flat and list statements below have a wider parameter range.
+
 There is also a linear version. For $r<d$ there is a subset of $[N]^d$ of size $\gg N^d$ on which the list assertion holds with $\dim\operatorname{span} A-1$ replacing $\dim\operatorname{aff} A$. In the notation for linear flats this gives, for $2\le h<r<d$,
 $$
 f_{\rm lin}(N,d,h,r)\gg N^{d(r-h)/(r-1)}(\log N)^{1/(r-1)}

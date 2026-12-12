@@ -9,7 +9,7 @@ $$
 This strengthens [Wave 35.6](../../partials/wave-35-6-de-bruijn-erdos-for-words-linear/PROOF.md)
 from $p/500$. The exact minimum in [MO 511038](https://mathoverflow.net/q/511038)
 remains open here. The [construction with $p-1$ words](https://mathoverflow.net/a/511112)
-works for $p\ge5$. [Huynh's answer](https://mathoverflow.net/a/511059)
+works for $p\ge5$. [Huynh's answer](https://mathoverflow.net/a/511061)
 also gives the distinct-support observation and a lower bound of order
 $p^{2/3}$ in its edit. This draft uses the interval argument from Wave 35.6.
 The new steps bound the nullity after one interval cut and restrict the

@@ -15,7 +15,7 @@ Write $P$ for the limiting Haar symmetric matrix cokernel law $P^{\rm Sym}_{\inf
 $$
  X\Longrightarrow \nu(G)=2^{r(G)-1} P(G).
 $$
-Taking Bernoulli weights of any fixed parameter in $(0,1)$ proves the remaining case of FKSW Conjecture 1.3. Indeed the graph is connected with high probability (each pair on one side has a common neighbor and no vertex is isolated, by a union bound), and then $X$ is its sandpile group's Sylow 2-subgroup. [Singhal (S)](https://arxiv.org/abs/2607.10056v1) proved the odd prime case and the 2-rank law.
+See also [Singhal’s thesis, Conjecture 3.1.3](https://escholarship.org/uc/item/3f60f3nf). Taking Bernoulli weights of any fixed parameter in $(0,1)$ proves the remaining case of FKSW Conjecture 1.3. Indeed the graph is connected with high probability (each pair on one side has a common neighbor and no vertex is isolated, by a union bound), and then $X$ is its sandpile group's Sylow 2-subgroup. [Singhal (S)](https://arxiv.org/abs/2607.10056v1) proved the odd prime case and the 2-rank law.
 
 **Joint version.** Fix $a\ge1$, put $R=\mathbb Z/2^a$, and let $D$ record all weighted degrees on both sides modulo $2^a$. Sample $d$ uniformly from
 $$

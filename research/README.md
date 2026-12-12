@@ -2,7 +2,7 @@
 
 These are AI-assisted proposals on `work-research`. The drafts have been reviewed internally. Selected arguments have finite checks below. They have no Lean certification or external peer review. They are outside the public catalog and ranking.
 
-[Estimated placements by contribution](PLACEMENTS.md) use the pre-session ranking as a comparison.
+[Estimated placements by contribution](PLACEMENTS.md) use the pre-session ranking as a comparison. The [prior-work log](PRIOR-WORK.md) lists withdrawals, revised estimates and the remaining claims.
 
 ## 1. Coplanar points on smooth submanifolds
 
@@ -58,7 +58,7 @@ For a uniform binary square matrix, the [permanent modulo eight](algebra/mod-eig
 
 The [probability draft](probability/PROOF.md) concerns [Green's Problem 28](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf). For independent finite integer variables whose sum is uniform on its support, it proposes fairness of both variables when one support is a short arithmetic progression plus a sufficiently distant point. For fixed progression length, the spacing can grow almost linearly with the distant point. The proof uses Laurent series, Galois conjugates and the Schinzel–Zassenhaus bound. The general question remains open.
 
-The [three-point theorem](probability/trinomials.md) covers every length when one of the two gaps, after dividing both by their greatest common divisor, is at most three. The [extension to gap four](probability/spacing-four.md) brings the coverage to all smaller reduced gaps through four. The proposed new cases are three and four. The proofs use exact finite checks and also give a short alternative for gap two.
+The [three-point theorem](probability/trinomials.md) covers every length when one of the two gaps, after dividing both by their greatest common divisor, is at most three. The [extension to gap four](probability/spacing-four.md) brings the coverage to all smaller reduced gaps through four. [Kenjaev](https://doi.org/10.5281/zenodo.23311094) already treats gap three, leaving gap four as the proposed extension. [Yu](https://doi.org/10.5281/zenodo.24803286) covers the progression case when the step divides the last point. The proofs use exact finite checks and also give a short alternative for gap two.
 
 ## 7. Ramsey numbers of cycles with leaves
 
@@ -80,7 +80,7 @@ The [Ehrhart draft](ehrhart/PROOF.md) extends [Wave 3.7](../results/discrete-geo
 
 ## 10. Panzer’s Speyer polynomial formulas
 
-The [matroid draft](matroid/panzer-47.md) proposes both full polynomial identities of [Panzer’s Conjecture 4.7](https://arxiv.org/abs/2506.18788v1) for $K_{3,n}$ and $K_{1,1,1,n}$. [Project P3](../projects/speyer-g-polynomial-and-panzer-n2/README.md) previously gave a coefficient. The argument counts chains of violations of the cyclic-flat constraints on Delannoy paths.
+The [matroid draft](matroid/panzer-47.md) proposes both full polynomial identities and the $r=1$ case of Conjecture 4.12. The two identities are the subject of [Panzer’s Conjecture 4.7](https://arxiv.org/abs/2506.18788v1) for $K_{3,n}$ and $K_{1,1,1,n}$. [Project P3](../projects/speyer-g-polynomial-and-panzer-n2/README.md) previously gave a coefficient. The argument counts chains of violations of the cyclic-flat constraints on Delannoy paths.
 
 ## 11. Algebraic independence of word-border probabilities
 
@@ -166,7 +166,7 @@ The [packing estimate](asymptotic/Cayley-packing.md) extends Wave 43.5 to all $k
 
 ## 25. Higher-dimensional grid flats
 
-The [list-coloring proof](lowgeometry/PROOF.md) extends Wave 8.6. For Green 74 it gives $\Omega_d(N^{d/2}(\log N)^{1/4})$ points without three collinear or five coplanar when $d\ge5$. There is still a large gap in the exponent.
+The [list-coloring proof](lowgeometry/PROOF.md) extends Wave 8.6. For Green 74 it gives $\Omega_d(N^{d/2}(\log N)^{1/4})$ points without three collinear or five coplanar when $d\ge5$. [Yu](https://doi.org/10.5281/zenodo.24805449) has a stronger construction at $d=7$ and $d\ge9$. The comparison for this specialization favors the present bound at $d=5,6,8$. The general exponent question remains open.
 
 ## 26. Weighted Ehrhart series
 
@@ -178,7 +178,7 @@ The [short-interval reduction](diophantine/divisor-words.md) extends Wave 60.8. 
 
 ## 28. Double fundamental bijection
 
-The [counting recurrence](diophantine/period-two.md) extends Wave 12.2 and gives counts 3,256 and 6,063 at sizes 14 and 15. The draft includes instructions for its C++17 replay. The recurrence uses partial injections and leaves the asymptotic growth open.
+The [counting recurrence](diophantine/period-two.md) extends Wave 12.2 and gives counts 3,256 and 6,063 at sizes 14 and 15. The draft includes instructions for its C++17 replay. [He](https://doi.org/10.5281/zenodo.25033302) gives a recurrence for every iterate. The proposed contribution here is a bound for the count and the bit complexity using partial injections. The asymptotic growth remains open.
 
 ## 29. Matching gaps in layered posets
 
@@ -203,6 +203,8 @@ The [probability calculation](newprob/PROOF.md) treats independent uniform ranki
 ## 34. Sandpile groups
 
 The [bipartite proof](algebranew/PROOF.md) addresses the remaining case of [FKSW Conjecture 1.3](https://arxiv.org/abs/2607.08607v1) by separating the moment calculation by rank parity. It relies on [Singhal’s restricted moment estimate](https://arxiv.org/abs/2607.10056v1) and also treats both vectors of degrees modulo each fixed power of two.
+
+The [multipartite extension](algebranew/multipartite.md) treats [Singhal’s thesis, Conjecture 4.1.1](https://escholarship.org/uc/item/3f60f3nf) for at least three parts. The [connectivity-window argument](algebranew/window.md) treats sparse Bernoulli sampling on arbitrary hosts of minimum degree at least $(1/2+\epsilon)n$ for fixed $\epsilon>0$. At bounded expected isolate counts, it separates the isolate set and the finite group at any fixed collection of primes. For $G(n,(\log n+c)/n)$ it predicts a Poisson free rank of mean $e^{-c}$, independent in the limit of the finite group at those primes.
 
 ## 35. Carousel tournaments
 
@@ -229,6 +231,7 @@ python3 research/polyhedral/check_fibers.py
 python3 research/polyhedral/check_matching.py
 python3 research/newprob/check.py
 python3 research/algebranew/check.py
+python3 research/algebranew/check_window.py
 python3 research/matroid/check_panzer.py
 python3 research/words/check.py
 python3 research/folded-cubes/checks/replay.py
@@ -250,6 +253,6 @@ python3 research/probability/checks/trinomials.py
 python3 research/probability/checks/four.py
 ```
 
-The two strongest grid estimates, enumeration and three-point probability drafts rely on finite calculations identified in the proofs. Other scripts test identities or small instances. None of the scripts verifies an entire mathematical argument.
+The Alzer–Berg concavity result, two strongest grid estimates, enumeration and three-point probability drafts rely on finite calculations identified in the proofs. Other scripts test identities or small instances. None of the scripts verifies an entire mathematical argument.
 
 The comparison used [Kiwi at 6e2487a](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/6e2487a6fa9776e64747021a3c648353eadae6fa) and [solved-conjectures at 8b9b411](https://github.com/1337isnot1337/solved-conjectures/tree/8b9b4119de0c37e8c9ba796abcba3d46a1f369ea). Checks vary by topic and include searches in the comparison repository, arXiv, citation indexes and GitHub. Section 14 illustrates the limitations of these searches. Earlier work may cover further claims.

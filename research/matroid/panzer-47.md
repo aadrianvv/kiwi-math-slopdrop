@@ -96,6 +96,8 @@ $$
 
 The first exponential has $(d,c,h)=(2-3s,1,a)$ and multiplier $-2$. The second has $(d,c,h)=(1-2s,0,b)$ and multiplier $3$. Their sum is $b^n+an(a-1)b^{n-1}$. When $s=0$ the remaining terms have $d=2,1$, $(c,h)=(0,a)$ and multipliers $3,-3$, hence add $-3a^{n+1}$. Multiplication by $t$ proves the formulas. $\square$
 
+**Another consequence.** In the hub-edge case $s=1$ the proof works also for $n=2$. The matroid is connected, both flat types still have the indicated minima, and the two exponents $d$ in the last extraction are both $-1$, so only nonnegative indices of $TB$ are needed. Take $n=j+1$ for any $j\ge1$. The factor multiplying $(2+t)^j$ evaluates to $-4n$ at $t=-2$. This gives exactly the order $j$ predicted in [Panzer, Conjecture 4.12](https://arxiv.org/abs/2506.18788v1) for his parameters $r=1,s=j$.
+
 The proof requires no finite verification. The companion [check](check_panzer.py) evaluates the original chain formula on small graphs using their edge sets.
 
 ## Provenance and scope
@@ -104,4 +106,4 @@ Panzer, §4.2 and footnote 7, already describes the cyclic flats of $K_{3,n}$ by
 
 A 12 December 2026 search of arXiv for Speyer's polynomial and matroids, and of [OpenAlex citations to Panzer](https://api.openalex.org/works?filter=cites:W6910597100), found no previous proof of these two identities. This search is incomplete and carries no claim of priority. Conjecture 4.8 on complete graphs remains outside the proof.
 
-Run `python3 check_panzer.py` in this directory to reproduce the eight checks for $3\le n\le6$. For each graph the script obtains the cyclic flats from vertex partitions and cut sizes. It evaluates Panzer's chain weights by Möbius inversion and the Schubert terms by row transitions at more integer arguments than the degree bound. All eight comparisons passed.
+Run `python3 check_panzer.py` in this directory to reproduce the nine checks for $3\le n\le6$ and $(s,n)=(1,2)$. For each graph the script obtains the cyclic flats from vertex partitions and cut sizes. It evaluates Panzer's chain weights by Möbius inversion and the Schubert terms by row transitions at more integer arguments than the degree bound. All nine comparisons passed.

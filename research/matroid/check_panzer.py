@@ -69,8 +69,10 @@ def chain_value(rank, incoming, edges, t):
 
 
 if __name__ == "__main__":
-    for n in range(3, 7):
+    for n in range(2, 7):
         for s in (0, 1):
+            if n == 2 and s == 0:
+                continue
             edges = frozenset(product(range(3), range(3, 3 + n)))
             if s:
                 edges |= frozenset(combinations(range(3), 2))

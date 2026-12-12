@@ -8,7 +8,7 @@ is at most three, and $X+Y$ is uniform on its support for some independent
 finitely supported integer-valued $Y$, then both $X$ and $Y$ are uniform
 on their supports.
 
-The proposed advance is reduced gap **three** for all lengths. The argument
+[Kenjaev](https://doi.org/10.5281/zenodo.23311094) already treats reduced gap **three** for all lengths. We retain this proof as background for [gap four](spacing-four.md). The argument
 also gives a short proof for reduced gap two, previously treated by
 [Ghidelli](https://arxiv.org/abs/2209.09843) and
 [Dvorsky](https://arxiv.org/abs/2608.19173v2) with the companion paper he
