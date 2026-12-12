@@ -68,12 +68,27 @@ This agrees with the small-leaf prediction of [Low and Kapbasov](https://ajc.mat
 
 The [prime-power draft](colorful-next/digit-packets.md) extends [project P1](../projects/colorful-convex-partitions/README.md) by splitting a color into groups of sizes prescribed by the digits of its capacity in base $p$. A chain-level averaging argument permits this splitting modulo $p$. This gives a sufficient criterion for [Holmsen, Kynčl and Valculescu’s Conjecture 3](https://arxiv.org/abs/1602.02264), including new profiles for arbitrarily large prime powers. Section 5 gives a stronger criterion with a greedy algorithm for fixed baselines. The full conjecture remains open.
 
+## 9. Prescribing the fluctuations of Ehrhart coefficients
+
+The [Ehrhart draft](ehrhart/PROOF.md) extends [Wave 3.7](../results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md) from least periods to the **values** of the coefficient fluctuations $c_i(k)-c_i(0)$, up to one common positive integer scale. It proposes necessary and sufficient conditions with all face indices prescribed simultaneously, even with central symmetry. Below the penultimate degree, any rational fluctuations of the allowed periods vanishing at zero are possible. The polynomial part and minimum scale remain open.
+
+## 10. Panzer’s Speyer polynomial formulas
+
+The [matroid draft](matroid/panzer-47.md) proposes both full polynomial identities of [Panzer’s Conjecture 4.7](https://arxiv.org/abs/2506.18788v1) for $K_{3,n}$ and $K_{1,1,1,n}$. [Project P3](../projects/speyer-g-polynomial-and-panzer-n2/README.md) previously gave a coefficient. The argument counts chains of violations of the cyclic-flat constraints on Delannoy paths.
+
+## 11. Algebraic independence of word-border probabilities
+
+The [border draft](words/PROOF.md) proposes joint algebraic independence of the limiting probabilities of every realizable exact set of proper border lengths, across all alphabet sizes $q\ge2$. The longest-border probabilities inherit this property. This is a self-posed strengthening of [Wave 44.5](../results/enumerative-combinatorics/wave-44-5-unbordered-word-limit-transcendence/PROOF.md), using multivariate Mahler specialization. The limits and the underlying recurrence were already known.
+
 ## Reproduction and overlap checks
 
-From the repository root, run the following with Python 3.10 or later. The first and last two scripts also need SymPy (tested with 1.14.0).
+From the repository root, run the following with Python 3.10 or later. The first two and last two scripts also need SymPy (tested with 1.14.0).
 
 ```sh
 python3 research/extremal/checks/identities.py
+python3 research/ehrhart/check.py
+python3 research/matroid/check_panzer.py
+python3 research/words/check.py
 python3 research/folded-cubes/checks/replay.py
 python3 research/additive/checks/rounding.py
 python3 research/enumeration/checks/replay.py
