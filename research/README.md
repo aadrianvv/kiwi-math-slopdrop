@@ -476,7 +476,7 @@ For [first reversal](early/inversions/reversal.md) the proposed equivalent for t
 
 ## 98. Combinatorial batch codes with a fixed excess of items
 
-The [construction](early/batch/PROOF.md) treats the minimum number of copies of $m+s$ items on $m$ servers when every $k$ distinct items must be retrievable with at most one read per server. It gives the leading correction to $m+k$ for every fixed $s\ge3$ as $k,m-k\to\infty$. For $s=3$, $m-k\ge\sqrt{2k}$ and all sufficiently large $k$, the [exact formula](early/batch/exact.md) is $m+k+\lceil2\sqrt{2(k-1)}\rceil$. The [historical comparison](early/batch/PRIOR.md) discusses the 2008 question, the 2011 lower bound and remaining uncertainty about a 2026 paper. The [finite check](early/batch/check.py) covers the construction only.
+The [construction](early/batch/PROOF.md) treats the minimum number of copies of $m+s$ items on $m$ servers when every $k$ distinct items must be retrievable with at most one read per server. It gives the leading correction to $m+k$ for every fixed $s\ge3$ as $k,m-k\to\infty$. For $s=3$, $m-k\ge\sqrt{2k}$ and all sufficiently large $k$, the [exact formula](early/batch/exact.md) is $m+k+\lceil2\sqrt{2(k-1)}\rceil$. For $s\ge4$ with $m-k\ge\sqrt{(s-1)k}$ a [weighted graph reduction](early/batch/four.md) gives the next term, with [bounded error](early/batch/sharp.md) at $s=4,5$. The [historical comparison](early/batch/PRIOR.md) discusses the 2008 question, the 2011 lower bound and remaining uncertainty about a 2026 paper. The [finite check](early/batch/check.py) covers the construction only.
 
 ## Reproduction and overlap checks
 

@@ -58,3 +58,10 @@ For $s=3$ use only two individual items. Take $w=\lfloor(t-2)/2\rfloor$ and $p=\
 As before it suffices to test unions of whole groups and individual items. If neither individual item is included, a violation has at most two groups and size at most $2w<t$. With one individual item the active pairs are a matching, so $l$ included groups give deficiency at least $1+\lceil l/2\rceil$. A violation requires $l\le2$, so has size at most $1+2w<t$. With both individual items and a nonempty collection of groups the active graph is a forest, giving deficiency at least three. Total storage is $m+k+j+p-1$, proving the improvement. $\square$
 
 For sufficiently large $k$ with $m-k\ge\sqrt{2k}$ the [exact result](exact.md) gives $N(m+3,k,m)=m+k+\lceil2\sqrt{2(k-1)}\rceil$. See also [prior bounds, checks and limitations](PRIOR.md).
+
+For $s\ge4$, set $R=\sqrt{(s-1)k}$ and suppose $m-k\ge R$. The [weighted graph reduction](four.md) gives the next term beyond $m+k+2R$. For $s=4,5$ the [bounded-error result](sharp.md) yields
+$$
+ N(m+s,k,m)=m+k+2R+\lambda_s\sqrt R+O(1),
+ \qquad \lambda_4=4/3,\quad\lambda_5=2.
+$$
+The [graph bounds](orders.md) give the order of the next term also for $6\le s\le11$ and $15\le s\le17$.

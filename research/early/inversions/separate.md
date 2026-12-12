@@ -1,4 +1,4 @@
-# The reversal coefficient differs from the cone prediction
+# The reversal coefficient differs from estimate (30)
 
 The coefficient $K(1)/4$ for the exponent of avoiding full reversal in units of $N^4/N!$ is **strictly larger** than $1/(2e^3)$, the value suggested by [Ben-Naim (2010), Eq. (30)](https://arxiv.org/pdf/1010.2563#page=7). In fact
 $$

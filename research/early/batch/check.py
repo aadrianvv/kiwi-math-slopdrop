@@ -1,4 +1,4 @@
-"""Finite construction checks for exact.md. No external dependencies."""
+"""Finite construction checks for exact.md and sharp.md. No external dependencies."""
 from math import isqrt
 
 def ceilroot(b):
@@ -29,7 +29,28 @@ def check(k):
         assert sum(size for i,size in enumerate(sizes) if subset>>i&1)<t
     return 1<<len(sizes)
 
+
+def cycle_bounds(s):
+    """Enumerate the path count inequalities in sharp.md before rounding."""
+    cases = 0
+    for i in range(s):
+        for a in range(i + 1):
+            b = i - a
+            for d in range(s - i):
+                for left in range(d + 1):
+                    right = d - left
+                    for x in range(left, (a + 1) * left + 1):
+                        for y in range(right, (b + 1) * right + 1):
+                            bulk = s - 1 - i - d + x * y
+                            if s == 4:
+                                assert x + y + 3 * bulk <= 9
+                            else:
+                                assert i + x + y <= 8 and bulk <= 4
+                            cases += 1
+    return cases
+
 if __name__=="__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions for this check.")
     print('Contracted subsets checked:',sum(check(k) for k in range(8,65)))
+    print('Cycle cases checked:', cycle_bounds(4) + cycle_bounds(5))
