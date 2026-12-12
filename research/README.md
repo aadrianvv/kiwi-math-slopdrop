@@ -594,7 +594,7 @@ The [C++17 checker](early/digraph/check.cpp) compares direct enumeration with th
 
 ## 125. Random and extremal tanglegrams
 
-The [random crossing number](early/tangle/PROOF.md) refines the 2016 order estimate of Czabarka, Székely and Wagner. The correction after optimizing both layouts has a limit law given by two independent Brownian excursion areas. A [deterministic construction](early/tangle/extremal.md) with Walsh matrices removes the logarithmic factor in the extremal deficit for powers of two. See [sources and scope](early/tangle/PRIOR.md).
+The [random crossing number](early/tangle/PROOF.md) refines the 2016 order estimate of Czabarka, Székely and Wagner. The correction after optimizing both layouts has a limit law given by two independent Brownian excursion areas. A [deterministic construction](early/tangle/extremal.md) with Walsh matrices removes the logarithmic factor in the extremal deficit for powers of two. A [randomized rounding construction](early/tangle/arbitrary.md) gives the sharp linear order for every size. See [sources and scope](early/tangle/PRIOR.md).
 
 ## 126. Limit cycles of randomly perturbed centers
 

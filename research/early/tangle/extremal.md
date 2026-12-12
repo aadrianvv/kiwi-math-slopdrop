@@ -4,7 +4,7 @@ Write $M_n$ for the largest crossing number of any size $n$ tanglegram and $d_n=
 $$
                        d_{2^h}=\Theta(2^h).
 $$
-Consequently the uniform lower bound on $d_n$ has the best possible order, and $\liminf d_n/n$ is positive and finite. We do not obtain the optimal constant.
+Consequently the uniform lower bound on $d_n$ has the best possible order, and $\liminf d_n/n$ is positive and finite. We do not obtain the optimal constant. See the [general construction](arbitrary.md) for all sizes.
 
 Take two complete binary trees of height $h$. At each pair of binary prefixes $(u,v)$ with $|u|+|v|=h-1$, independently prescribe a sign $\epsilon_{uv}$. We can implement all signs simultaneously in the determinant matrix of [the switching formula](PROOF.md#1-signs-and-sizes), with every other entry zero.
 

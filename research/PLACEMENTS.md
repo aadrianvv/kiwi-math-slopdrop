@@ -74,6 +74,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Nonrepetitive chromatic roots](early/thue/DENSITY.md) | Density in the whole complex plane already for trees of diameter at most five. Diameter four has a uniform zero-free region. |
 | 2 | [Random tanglegram crossing number](early/tangle/PROOF.md) | Leading fraction, correction of order $n^{3/2}\log n$ and a Brownian excursion limit in the uniform model. |
 | 2 | [Random perturbations of a planar center](early/cycles/cycles.md) | Two conjectures of Lundberg and a [two-term mean](early/cycles/beyond.md) for positive perturbations in disks of radius greater than one. |
+| 2 | [Extremal tanglegrams](early/tangle/arbitrary.md) | Linear order of the minimum crossing deficit for every size. Supersedes the power-of-two result at #15. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |
@@ -151,7 +152,6 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 15 | [Divergence rates for secretary losses](early/secretary/growth.md) | A common integral asymptotic for the three information classes whenever the logarithmic loss is sublinear and the finiteness test fails. |
 | 15 | [Hammersley–lattice discrepancy](early/hybrid/PROOF.md#5-a-finite-corollary) | Larcher 9, saving a factor of $\log p/\log\log p$ for positive proportions of ordinary and Korobov generators. [All large moduli](early/hybrid/composite.md) for unrestricted generators. |
 | 15 | [Prime supports near full density](early/support/near-full.md) | Proposed sharp deletion thresholds with a constant for every fixed support size and a criterion for divergence as $k/n\to1$. |
-| 15 | [Extremal tanglegrams](early/tangle/extremal.md) | The minimum deficit has linear order on powers of two. Arbitrary sizes remain open. |
 | 16 | [Seaweed log-concavity](enumeration/MIDDLE.md) | All interior indices at once for sufficiently large sizes. |
 | 17 | [Border probabilities](words/PROOF.md) | Joint algebraic independence across border sets and alphabets. |
 | 17 | [Many periods on one graph](fresh/timer.md) | Every even period through an exponential bound at one chip total and bounded bandwidth. |
