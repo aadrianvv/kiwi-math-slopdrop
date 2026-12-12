@@ -1,0 +1,7 @@
+# Sources and scope
+
+The target is [G. Larcher (2014), Open Problem 16, pp. 13–14](https://arxiv.org/abs/1407.2380), asking for improvement of the bounds on the one-dimensional star discrepancy constant. The fundamental logarithmic lower bound is W. M. Schmidt (1972), Irregularities of distribution VII. The numerical improvement here is modest and the exponent has long been known. We do not improve the upper bound or determine the exact constant.
+
+Compare [Larcher (2015)](https://doi.org/10.1016/j.jco.2014.07.005) and [Larcher and Puchhammer (2016)](https://doi.org/10.1515/udt-2016-0001), [preprint](https://arxiv.org/abs/1511.03869). The latter paper's §2 gives the split and maximum difference used here. Their Lemma 1 exploits a constraint on the slope after a late jump, closely related to our comparison of winning indices. The proposed argument directly tracks the potential on the actual envelope instead of passing to minimizers over admissible functions. It also exploits the early indices. The lower bound quoted by those authors is $0.065664679\ldots$.
+
+Priority checks through December 12, 2026 included the 14 citing papers returned by Semantic Scholar for the 2016 article, targeted Crossref, Zenodo and GitHub README queries, DataCite and Crossref dissertation metadata, and searches in both local repositories. No stronger lower bound emerged. OpenAlex and direct arXiv API searches encountered rate limits or timeouts. Some citations were reviewed only from metadata. These checks do not establish priority.

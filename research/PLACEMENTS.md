@@ -41,6 +41,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 4 | [Planar discrete Helly numbers](geom26/plane.md) | Sublinear quantitative Helly numbers for every discrete planar set with finite Helly number. Higher dimensions remain open. |
 | 4 | [Diagonal wheel Ramsey bound](early/wheels/PROOF.md) | Leading upper coefficient six for wheels of rim length $2n$, down from eight. The known lower coefficient is five. |
 | 4 | [Typical discrepancy of polynomial lattices](early/larcher/digital.md) | Larcher’s Problem 3 for arbitrary monic moduli and unit generators in fixed dimensions at least two, with probability tending to one. |
+| 4 | [Exact minimum booksize on density intervals](early/booksize/PROOF.md) | For every interior grid density, an integer test to its right and a square-root law with sharp leading constant. Depends on the proposed stability result. |
 | 5 | [Even cycles with leaves](graphs/PROOF.md) | Exact diagonal Ramsey formula for all covered cycle lengths and leaf counts. |
 | 5 | [Neighbourly codes](topology/PROOF.md) | Proposed sharp bound and uniqueness at all weights, extending known finite ranges. |
 | 5 | [Period sets of words](early/periods/PROOF.md) | A relative asymptotic for the Guibas–Odlyzko counts via binary partitions, with a continuous periodic factor and limit laws. |
@@ -89,6 +90,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 22 | [Conditional invariant-set counts](permutations/multiplicity.md) | Phase limits and a sharp heavy-tail order. |
 | 24 | [Sparse matching residues](algebra/sparser.md) | Uniformity under a weaker density hypothesis. |
 | 24 | [Mean collision probability of permutation orders](early/orders/PROOF.md) | A power saving for the normalized mean. The qualitative law follows from Beker’s estimates. |
+| 24 | [Star discrepancy constant](early/star/PROOF.md) | Proposed lower bound $c^*>0.06659$ for arbitrary one-dimensional sequences. The best value remains unknown. |
 | 26 | [Prime-power colorful partitions](colorful-next/digit-packets.md) | Sufficient conditions covering infinite new profiles. |
 | 27 | [Alzer–Berg boundary](newanalysis/PROOF.md) | Strict concavity by interval arithmetic and a separate analytic proof of the sharp supporting line. |
 | 29 | [Unequal leaf counts](graphs/off_diagonal.md) | Further exact Ramsey ranges and a change of extremal construction. |
@@ -119,6 +121,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | Estimated place | Proposed contribution | Scope |
 |---:|---|---|
 | 89 | [Pair-labelled graphs](pairs/PROOF.md) | Limiting density exists, with lower bound 0.0692984375. The clique upper bound is 0.0703125. |
+| 91 | [Curved patches in the quantitative Helly problem](geom26/curved.md) | Partial extension of the planar reduction to separated samples on uniformly curved patches, with weaker spacing on ellipsoids. |
 | 94 | [Subsequence covers by words](cross/words.md) | Linear lower bound increased from $p/500$ to $2p/9$. |
 
 ## Strong specialized result candidates

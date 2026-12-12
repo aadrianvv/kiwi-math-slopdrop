@@ -344,6 +344,22 @@ The [dense proof](early/regular/PROOF.md) and [boundary proof](early/regular/BOU
 
 [Angel, Balka, Máthé and Peres](https://arxiv.org/abs/1504.04789) ask whether the planar Brownian dimension $1/3$ from their construction is best possible. We propose **$1/3<\gamma_2<1/2$**. The [lower argument](early/walks/planar-lower.md) inserts chains inside long excursions. The [upper argument](early/walks/planar-upper.md) forces gaps or changes of slope at a positive frequency of scales. Together with §62 these bounds apply to simple random walks as well. More generally the [cone lower bound](early/walks/wedge.md) and the upper argument give $p/2<\gamma_K(\Sigma)<1/2$, with $p$ the Brownian exit parameter of the complement of the transformed cone. Neither gain is numerically optimized. See the [source notes](early/walks/PRIOR.md).
 
+## 67. The minimum booksize function (1994)
+
+For each $s\ge5$, write $\alpha=(s-1)/(3s)$, $\lambda=(s-2)/(3s)$ and $C_s=3s(s-1)(3s-8)/(8(s-2)^2)$. The [grid optimization](early/booksize/PROOF.md) proposes
+$$
+ \beta(n,\alpha n^2+u)=\lambda n+\sqrt{u/C_s}+O_s(1)
+$$
+for $0\le u\le\epsilon_s n^2$, together with an exact integer test for all sufficiently large $n$. This uses the stability draft in §65. The intervals are nonexplicit and the global problem remains open. See the [finite checks](early/booksize/check.py).
+
+## 68. The one-dimensional star discrepancy constant (1972, 2014)
+
+The [envelope argument](early/star/PROOF.md) proposes $c^*>0.06659$, improving the lower bound $0.065664679\ldots$ of Larcher and Puchhammer. This is a numerical improvement for Larcher’s Open Problem 16. The exact constant is unknown. See the [source comparison](early/star/sources.md) and [rational check](early/star/check.py).
+
+## 69. Curved boundary patches and discrete Helly numbers (2016)
+
+A [partial extension](geom26/curved.md) of the planar argument for Averkov et al., Question 1, treats higher-dimensional polytopes with a positive proportion of separated vertices on smooth uniformly curved patches. For ellipsoids the separation condition after normalization is $n\delta^{d-2}\to\infty$. The unrestricted question in dimensions three and higher remains open.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
@@ -365,6 +381,8 @@ python3 research/early/periods/check.py
 python3 research/early/periods/oscillation.py
 python3 research/early/books/check.py
 python3 research/early/regular/check.py
+python3 research/early/booksize/check.py
+python3 research/early/star/check.py
 python3 research/early/partitions/check.py
 python3 research/early/periods/hierarchy.py
 python3 research/early/squares/check.py
