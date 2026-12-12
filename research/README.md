@@ -116,6 +116,10 @@ The [three-prime classification](numbers/triples.md) gives exactly $(2^p-2)(2^q-
 
 The [probability equivalent](permutations/PROOF.md) addresses [Burnette, Section 6](https://arxiv.org/abs/2611.41875v1), taking permutation size to infinity first. It proposes a positive periodic factor for all $1/(2\log 2)<\theta<1/\log 2$ and genuine oscillation outside a locally finite exceptional set. The [conditional count result](permutations/multiplicity.md) gives phase-subsequence limits and tail order $x^{-c}\log x$ with $c=-\log_2(\theta\log 2)$. These arguments rely heavily on [Green and Sawhney](https://arxiv.org/abs/2604.28116v1). Whether $\theta=1$ is exceptional and the monotonicity question in Green’s Problem 87 remain open here.
 
+## 17. Discriminants and Hermite matrices of derivatives
+
+The [ordinary Gram factorization](analytic/PROOF.md) proposes [Riener and Shapiro’s Conjectures 1.1 and 6.5](https://arxiv.org/abs/2605.25743v3) for every degree and derivative order. It writes the discriminant as a sum of squares in root differences. It also gives centered outlier formulas and propagates the obstruction to the more restrictive square-graph certificates. The [directional result](analytic/directions.md) treats all derivatives of a definite symmetric pencil in the defining direction, with the second direction anywhere in the closed hyperbolicity cone. Both arguments use [Kummer’s pencil](https://arxiv.org/abs/2008.13452v2).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The first three and last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy.
@@ -130,6 +134,7 @@ python3 research/folded-cubes/checks/replay.py
 python3 research/additive/checks/rounding.py
 python3 research/additive/quadratic/check_subquadratic.py
 python3 research/numbers/check.py
+python3 research/analytic/check.py
 python3 research/enumeration/checks/replay.py
 python3 research/enumeration/checks/laudone.py
 python3 research/algebra/check.py
