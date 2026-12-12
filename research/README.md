@@ -554,6 +554,10 @@ The [iid proof](early/kac-iid/PROOF.md) proposes $C n^{-3/4}$ for centered coeff
 
 The [spectral comparison](early/fractional/abundo.md) contradicts the [Abundo–Pirozzi (2023) prediction](https://doi.org/10.3390/fractalfract7020107) for every integration order $0<\alpha\le1/8$. The [short-interval proof](early/fractional/rough.md) gives order $H^{-2}$ for both Riemann–Liouville and fractional Slepian persistence as $H\downarrow0$, with Slepian-to-Riemann–Liouville ratio tending to $\pi^2/2$. It addresses the bounds of [Molchan (2012)](https://arxiv.org/abs/1203.2446) and [Aurzada and Kilian (2020)](https://arxiv.org/abs/2007.01254). See [scope and credit](early/fractional/order-prior.md#additional-comparisons).
 
+## 118. Typical size of a positive Kostka number
+
+For independent uniform partitions of $n$ conditioned on $K_{\lambda,\mu}>0$, the [weighted tableau bound](early/partitions/kostka.md) gives order $n^{7/8}$ in probability for $\log K_{\lambda,\mu}$, with bounded positive moments after normalization. This addresses [Melczer, Michelen and Mukherjee, Question 17](https://arxiv.org/abs/2003.12872). A limiting law remains open.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.

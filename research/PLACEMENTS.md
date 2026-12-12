@@ -75,6 +75,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 3 | [Avoiding the bottom ranks](early/laggard/bottom.md) | Every $k=o(n)$ and fixed variance ratio $\rho$, with a [first correction](early/laggard/crossover.md) of $(\log k)/(\pi\rho^{3/2}k)$ for the limiting constants. |
 | 3 | [Splitting near an absorbing endpoint](early/fractional/splitting.md) | Boundary equivalent, power saving and successful exit-time limit, including every fixed real moment. |
 | 3 | [Extremal extension counts at sparse edge counts](early/extensions/components.md) | Bounded exceptional components, classification and eventual periodic factors for the maximum with few incomparabilities and minimum with few comparabilities. |
+| 3 | [Positive Kostka numbers](early/partitions/kostka.md) | Conditional logarithm of order $n^{7/8}$ in probability, with bounds on all fixed positive moments after normalization. |
 | 4 | [First-order Mahler numbers](transcendence/PROOF.md) | Rationality and base independence in the affine inhomogeneous case. |
 | 4 | [Bipartite sandpile groups](algebranew/PROOF.md) | Remaining prime 2 case of FKSW Conjecture 1.3, joint law with degree residues and a determinacy obstruction. |
 | 4 | [Johnson metric dimension](extremal26/PROOF.md) | Leading coefficient with bounded error for every fixed subset size. Includes the explicit five-subset case. |
