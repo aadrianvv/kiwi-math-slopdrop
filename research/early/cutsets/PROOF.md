@@ -60,7 +60,7 @@ Here $a\ge2$ and $C_k\le(a-1)C_{k-1}$ for $k\ge2$. For $2\le k\le c-1$ the origi
 
 ## Every fixed number of ranks
 
-Write $[F]_k=[x^k](1+x)^n F$. For fixed $k\ge1$ and any series (1), with $n$ sufficiently large, $[F]_k-1$ has binomial expansion $u_j=n-b_j$ for $0\le j<k$. Thus
+Write $[F]_k=[x^k]\,(1+x)^n F$. For fixed $k\ge1$ and any series (1), with $n$ sufficiently large, $[F]_k-1$ has binomial expansion $u_j=n-b_j$ for $0\le j<k$. Thus
 $$
  P_k([F]_k-1)=[F]_{k+1}-(n-b_k)-1,\qquad
  P_k([F]_k)=[F]_{k+1}+b_k-b_{k-1}-1 .
