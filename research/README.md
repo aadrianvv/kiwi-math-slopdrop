@@ -162,7 +162,7 @@ The [orientation draft](asymptotic/Eulerian-orientations.md) proposes the optima
 
 ## 24. Disjoint Cayley trees
 
-The [packing estimate](asymptotic/Cayley-packing.md) extends Wave 43.5 to all $k=o(n)$ and adds a logarithmic asymptotic up to maximal packing. The relative error need not tend to zero in the estimate for $k$ proportional to $n$.
+The [packing estimate](asymptotic/Cayley-packing.md) extends Wave 43.5 to all $k=o(n)$ and adds a logarithmic asymptotic up to maximal packing. The [all-orders expansion](asymptotic/cayley/PROOF.md) gives a relative equivalent uniform through $2k/n\le1-\epsilon$ for each fixed $\epsilon>0$. See the [joint degree limit](asymptotic/cayley/DEGREES.md) and [sources](asymptotic/cayley/SOURCES.md). The approach to saturation remains outside the expansion.
 
 ## 25. Higher-dimensional grid flats
 
@@ -552,7 +552,7 @@ The [iid proof](early/kac-iid/PROOF.md) proposes $C n^{-3/4}$ for centered coeff
 
 ## Reproduction and overlap checks
 
-From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
+From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
 
 ```sh
 python3 research/extremal/checks/identities.py
@@ -590,6 +590,7 @@ python3 research/early/laggard/check.py
 python3 research/early/batch/check.py
 python3 research/early/rooks/checkcover.py
 python3 research/early/rooks/verify_flags.py
+python3 research/asymptotic/cayley/verify.py
 python3 research/early/partitions/check.py
 python3 research/early/periods/hierarchy.py
 python3 research/early/squares/check.py

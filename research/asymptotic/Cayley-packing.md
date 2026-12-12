@@ -1,6 +1,6 @@
 # Disjoint Cayley trees through the sublinear range and at positive density
 
-**Research draft, 12 December 2026.** Proposed proof, unrefereed. This extends [Wave 43.5](../../partials/wave-43-5-disjoint-cayley-trees-uniform-asymptotics/PROOF.md) on question 1 of [MathOverflow 280443](https://mathoverflow.net/q/280443). We retain the ordered convention. The other questions and a relative equivalent for fixed positive density remain outside the scope.
+**Research draft, 12 December 2026.** Proposed proof, unrefereed. This extends [Wave 43.5](../../partials/wave-43-5-disjoint-cayley-trees-uniform-asymptotics/PROOF.md) on question 1 of [MathOverflow 280443](https://mathoverflow.net/q/280443). We retain the ordered convention. A [subsequent expansion](cayley/PROOF.md) supplies a relative equivalent at each fixed density strictly below saturation. The other questions remain outside the scope.
 
 Let $T_k(n)$ count ordered lists of $k$ edge-disjoint spanning trees on $[n]$, and put $p_k=T_k(n)/n^{k(n-2)}$.
 
