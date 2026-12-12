@@ -604,6 +604,10 @@ The [fixed disk argument](early/cycles/cycles.md) gives exponential moments in a
 
 The [boundary argument](early/boundary/PROOF.md) treats [Okada’s 2016 Open Problem 1](https://arxiv.org/abs/1606.03787) for a fixed nonempty pattern. It also gives a Poisson approximation with lattice oscillations for the ordinary inner boundary and a joint limit recording visit counts, times and locations. The [literature notes](early/boundary/PRIOR.md) identify the earlier first-order results. Moving targets remain outside this result.
 
+## 128. Full chains in small set families
+
+For [Johnson–Leader–Russell (2013)](https://arxiv.org/abs/1309.4643), the [two/three inequality](early/towers/PROOF.md) and [three/four inequality](early/towers/four.md) characterize all equality cases. The [intervening sizes](early/towers/add.md) and [boundary cases](early/towers/boundary.md) give exact maxima through $1+7n/3$ for both Questions 1 and 8. The [literature notes](early/towers/PRIOR.md) credit prior counterexamples to the general conjectures. Two finite calculations support the proofs. Reproduction commands appear at the end of the first note.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
