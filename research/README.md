@@ -256,6 +256,10 @@ The [switching and path calculation](eigen26/PROOF.md) refines Badalov’s thres
 
 The [color class rounding argument](poly26/PROOF.md) gives a partial result with up to $n/(1000\log n)$ levels for sufficiently large $n$. It assumes real-rootedness of the descent polynomial or a condition on the gamma coefficients. The rectangular example is unconditional within its size range. Nevo–Petersen’s general conjecture remains open.
 
+## 47. Six-point quantitative Helly numbers
+
+The [parity bounds and polytopes](geom26/PROOF.md) extend the five-point work of Wave 2.6. For exactly six points the proposed lattice Helly numbers are $2,8,20,40$ in dimensions one through four and $2^{d+1}+14$ for $d\ge5$. Dong’s general upper bound and the known planar case are credited in the proof. The low-dimensional certificates use integer arithmetic.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
@@ -272,6 +276,7 @@ python3 research/algebranew/check.py
 python3 research/algebranew/check_window.py
 python3 research/algebranew/check_hitting.py
 python3 research/spectral26/verify.py
+python3 research/geom26/check.py
 python3 research/matroid/check_panzer.py
 python3 research/words/check.py
 python3 research/folded-cubes/checks/replay.py
@@ -293,6 +298,6 @@ python3 research/probability/checks/trinomials.py
 python3 research/probability/checks/four.py
 ```
 
-The Alzer–Berg concavity result, two strongest grid estimates, enumeration and three-point probability drafts rely on finite calculations identified in the proofs. Other scripts test identities or small instances. None of the scripts verifies an entire mathematical argument.
+The six-point Helly result, Alzer–Berg concavity result, two strongest grid estimates, enumeration and three-point probability drafts rely on finite calculations identified in the proofs. Other scripts test identities or small instances. None of the scripts verifies an entire mathematical argument.
 
 The comparison used [Kiwi at 6e2487a](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/6e2487a6fa9776e64747021a3c648353eadae6fa) and [solved-conjectures at 8b9b411](https://github.com/1337isnot1337/solved-conjectures/tree/8b9b4119de0c37e8c9ba796abcba3d46a1f369ea). Checks vary by topic and include searches in the comparison repository, arXiv, citation indexes and GitHub. Section 14 illustrates the limitations of these searches. Earlier work may cover further claims.

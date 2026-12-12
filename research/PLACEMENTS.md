@@ -60,6 +60,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 17 | [Many periods on one graph](fresh/timer.md) | Every even period through an exponential bound at one chip total and bounded bandwidth. |
 | 17 | [Spectral Moore transition](eigen26/PROOF.md) | Exactly twelve worst-case deletions at the threshold, rigidity there and an asymptotic just above it. |
 | 18 | [Panzer’s two identities](matroid/panzer-47.md) | Full Speyer polynomials for both graph families. |
+| 18 | [Six-point lattice Helly numbers](geom26/PROOF.md) | Exact values in all dimensions, including sharpness of Dong’s charging bound from dimension five onward. |
 | 19 | [Binary permanent modulo eight](algebra/mod-eight.md) | Limiting law by rank deficit and first possible bit at fixed deficit. |
 | 19 | [Rendezvous strategy compression](stoch26/compression.md) | Two-sided effective convergence rates and computability of the limiting mean and deadline values. |
 | 20 | [Chip-firing stabilization](fresh/stability.md) | Eventual set stabilization and an exact minimum at every lower threshold. |
