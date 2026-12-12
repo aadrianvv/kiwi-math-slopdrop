@@ -302,6 +302,18 @@ The [gap theorem](early/books/PROOF.md) proposes that a graph with at least $\lf
 
 [Valtr](https://doi.org/10.1007/s00454-002-2898-x) proved the planar and odd-dimensional cases. The [even-dimensional draft](early/holes/valtr.md) proposes that for fixed $d,k,n$, every sufficiently large point set in general position in $\mathbb R^d$ with at most $k$ other points in any simplex on its points contains an empty convex polytope with $n$ vertices. It uses two triangulations to isolate which simplex vertices determine the interior points. A [second proof](early/holes/nongeneric.md) extends Theorem 6 to all dimensions under a closed-hull condition.
 
+## 57. Large gaps between sums of two squares
+
+The [sieve and matching argument](early/squares/PROOF.md) proposes $\liminf g(X)/\log X\ge585/578$, where $g(X)$ is the largest consecutive gap up to $X$. The [2023 bound](https://doi.org/10.1093/imrn/rnac130) has coefficient $390/449$. A medium prime can cover two remaining positions when their difference equals that prime. The proof uses the Green–Tao counting theorem and a hypergraph matching theorem.
+
+## 58. Diagonal wheel Ramsey numbers
+
+For $W_{2n}=K_1+C_{2n}$, the [neighborhood argument](early/wheels/PROOF.md) proposes $R(W_{2n},W_{2n})\le(6+o(1))n$. [Mao et al. (2019 preprint)](https://arxiv.org/abs/1905.12414v1) discuss the general question. The [previous bounds](https://arxiv.org/abs/2604.11937) include an upper bound $8n+664$ and a lower bound $5n-O(1)$. The sharp coefficient remains open.
+
+## 59. Rare small periods in the Guibas–Odlyzko counting problem
+
+The [expansion](early/periods/hierarchy.md) refines §51 by counting sets with a given quotient $\lfloor n/p\rfloor$ for basic period $p$. For each fixed $j\ge2$, conditional on $p\le n/j$, the period concentrates just above $n/(j+1)$ with an exponential limit after scaling. This is a distributional extension of the classical problem.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
@@ -322,6 +334,8 @@ python3 research/geom26/check.py
 python3 research/early/periods/check.py
 python3 research/early/periods/oscillation.py
 python3 research/early/books/check.py
+python3 research/early/periods/hierarchy.py
+python3 research/early/squares/check.py
 python3 research/matroid/check_panzer.py
 python3 research/words/check.py
 python3 research/folded-cubes/checks/replay.py

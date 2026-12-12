@@ -28,10 +28,12 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |
+| 3 | [Gaps between sums of two squares](early/squares/PROOF.md) | Proposed lower constant $585/578$ in place of $390/449$ by coupling a residue sieve with matchings on prime triples. The order remains open. |
 | 4 | [First-order Mahler numbers](transcendence/PROOF.md) | Rationality and base independence in the affine inhomogeneous case. |
 | 4 | [Bipartite sandpile groups](algebranew/PROOF.md) | Remaining prime 2 case of FKSW Conjecture 1.3, joint law with degree residues and a determinacy obstruction. |
 | 4 | [Johnson metric dimension](extremal26/PROOF.md) | Leading coefficient with bounded error for every fixed subset size. Includes the explicit five-subset case. |
 | 4 | [Planar discrete Helly numbers](geom26/plane.md) | Sublinear quantitative Helly numbers for every discrete planar set with finite Helly number. Higher dimensions remain open. |
+| 4 | [Diagonal wheel Ramsey bound](early/wheels/PROOF.md) | Leading upper coefficient six for wheels of rim length $2n$, down from eight. The known lower coefficient is five. |
 | 5 | [Even cycles with leaves](graphs/PROOF.md) | Exact diagonal Ramsey formula for all covered cycle lengths and leaf counts. |
 | 5 | [Neighbourly codes](topology/PROOF.md) | Proposed sharp bound and uniqueness at all weights, extending known finite ranges. |
 | 5 | [Period sets of words](early/periods/PROOF.md) | A relative asymptotic for the Guibas–Odlyzko counts via binary partitions, with a continuous periodic factor and limit laws. |
@@ -69,6 +71,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 17 | [Border probabilities](words/PROOF.md) | Joint algebraic independence across border sets and alphabets. |
 | 17 | [Many periods on one graph](fresh/timer.md) | Every even period through an exponential bound at one chip total and bounded bandwidth. |
 | 17 | [Spectral Moore transition](eigen26/PROOF.md) | Exactly twelve worst-case deletions at the threshold, rigidity there and an asymptotic just above it. |
+| 17 | [Small basic periods](early/periods/hierarchy.md) | Successive asymptotic corrections and a conditional exponential law near the next reciprocal cutoff. |
 | 18 | [Panzer’s two identities](matroid/panzer-47.md) | Full Speyer polynomials for both graph families. |
 | 18 | [Six-point lattice Helly numbers](geom26/PROOF.md) | The additional cases beyond the general construction are the sharp values 20 and 40 in dimensions three and four. |
 | 19 | [Binary permanent modulo eight](algebra/mod-eight.md) | Limiting law by rank deficit and first possible bit at fixed deficit. |
