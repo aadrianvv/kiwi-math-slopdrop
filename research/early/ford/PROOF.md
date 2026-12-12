@@ -10,7 +10,7 @@ $$
 $$
 for some polynomial $Q_r$. See also open problem (ii) in §1.6.
 
-This conjecture is false. Let $z$ tend to infinity through integers, and put
+The [older estimates at ten divisors](PRIORITY.md#the-polynomial-obstruction-at-ten-divisors-is-implicit-in-prior-work) already imply failure of the polynomial prediction. Here we show that even an arbitrary function of $y,z$ fails for eleven divisors. Let $z$ tend to infinity through integers, and put
 $$
  L=\log z,\qquad J=\log L,\qquad y=J^{100}.
 $$
