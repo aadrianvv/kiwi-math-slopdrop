@@ -100,3 +100,5 @@ If $F_1>F_r$, the first vertex is eventually strictly best, and it has integer d
 ## Scope and finite checks
 
 See the [source comparison](sparse-prior.md). The [finite check](sparse_check.py) enumerates the standard semiorder vectors of Fishburn and Trotter, p. 27, through $n=12$, counting extensions by deleting minimal elements. It also checks the displayed nested integral for all such two-layer vectors with at most four nonempty successor sets and the classical star values for $m<n$. These checks illustrate why the assertion is eventual. At $n=12$, $m=3n-6=30$, the maximum is $1\,048\,320$ whereas the eventual construction gives $544\,320$. No finite threshold is inferred from this computation.
+
+The [uniform classification](linear.md) extends the result to all $0\le m\le Cn$ simultaneously, for fixed $C$. It includes the additional switch when $m-r(n-r)$ grows on the square-root scale.

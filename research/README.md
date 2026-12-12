@@ -442,7 +442,7 @@ The [rank proof](early/ranks/ranks.md) treats the two scaling questions in [Ben-
 
 ## 90. Rare and majority events for the number of positive walkers
 
-The [rare-event argument](early/ranks/rare.md) gives a proposed asymptotic equivalent for the exponent of avoiding the negative orthant, $K(1)N^2 2^{-N}$ with $0<K(1)<\infty$, and a joint limit in time and dimension. It covers the whole lower tail of the rank problem. An [all-time relative estimate](early/ranks/orthant.md) handles arbitrary nonnegative starts with at least one positive coordinate and unequal variances. On the other side the [majority proof](early/ranks/majority.md) gives the variational limit and its precise behavior down to the central window. See [prior work](early/ranks/PRIOR.md).
+The [rare-event argument](early/ranks/rare.md) gives a proposed asymptotic equivalent for the exponent of avoiding the negative orthant, $K(1)N^2 2^{-N}$ with $0<K(1)<\infty$, and a joint limit in time and dimension. It covers the whole lower tail of the rank problem. An [all-time relative estimate](early/ranks/orthant.md) handles arbitrary nonnegative starts with at least one positive coordinate and unequal variances. The [sum of standardized starts](early/ranks/start-scale.md) gives a sharper relative error $O(\beta_1(N))$. For signed starts the long-time formula retains an initial survival factor. On the other side the [majority proof](early/ranks/majority.md) gives the variational limit and its precise behavior down to the central window. See [prior work](early/ranks/PRIOR.md).
 
 ## 91. Prime supports when almost every integer is present
 
@@ -458,7 +458,7 @@ The [bottom-rank proof](early/laggard/bottom.md) extends §84 from a single rank
 
 ## 94. The linear regime for the maximum number of extensions
 
-[Fishburn and Trotter (1992), p. 40](https://trotter.math.gatech.edu/papers/76.pdf#page=16) ask for simple patterns maximizing linear extensions with exactly $an+b$ comparable pairs. The [classification](early/extensions/sparse.md) proposes all eventual maximizers for every fixed feasible pair of parameters. For $m=3n-6$ the maximum is eventually $3!(n-3)!/4$. The proof gives no onset bound. See the [priority notes](early/extensions/sparse-prior.md) for prior exact ranges and the [finite checks](early/extensions/sparse_check.py) for small exceptions.
+[Fishburn and Trotter (1992), p. 40](https://trotter.math.gatech.edu/papers/76.pdf#page=16) ask for simple patterns maximizing linear extensions with exactly $an+b$ comparable pairs. The [classification](early/extensions/sparse.md) proposes all eventual maximizers for every fixed feasible pair of parameters. For $m=3n-6$ the maximum is eventually $3!(n-3)!/4$. The [uniform version](early/extensions/linear.md) treats all $0\le m\le Cn$ and a further exact switch at $(c+1)(c+r+1)=n-r$ for $m=r(n-r)+c$ with growing sublinear $c$. The proof gives no onset bound. See the [priority notes](early/extensions/sparse-prior.md) for prior exact ranges and the [finite checks](early/extensions/sparse_check.py) for small exceptions.
 
 ## Reproduction and overlap checks
 
