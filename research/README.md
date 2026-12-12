@@ -534,6 +534,10 @@ In the [Erdős–Rothschild triangle problem](early/deficit/PROOF.md) let the ed
 
 For [Ford, §1.6(iii)](https://arxiv.org/pdf/math/0401223#page=14), the [complementary range proof](early/ford/complement.md) and [extension](early/ford/above.md) give the order when $x\asymp yz$ and $z\ge y^{1+\delta}$ for fixed $\delta>0$. At fixed powers $z=y^a$, $a>1$, the normalized count has order $1/\log z$ for odd $r$, with an additional factor $(\log\log y)^{1+v_2(r/2)}$ for even $r$. See the [scope and priority notes](early/ford/complement-prior.md).
 
+## 113. No real roots for finite Gaussian Kac polynomials
+
+For even degree $n$ and independent standard real Gaussian coefficients, the [polynomial proof](early/kac/PROOF.md) gives a probability asymptotic to $C n^{-3/4}$ with $0<C<\infty$. It includes generalized power weights and a [stationary persistence theorem](early/kac/blocks.md). The new claim is convergence of the normalized probability. See [Schehr and Majumdar (2008), (51)–(56)](https://arxiv.org/pdf/0803.4396#page=10) and the [comparison with prior work](early/kac/PRIOR.md), including the known infinite-series prefactor.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
