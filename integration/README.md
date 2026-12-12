@@ -1,6 +1,6 @@
-# Kiwi · combined release proposal 01
+# Kiwi · combined release proposal 02
 
-**12 December 2026** · [All 454 positions](RANKING.md) · [Where the 188 additions go](PLACEMENT.md) · [Data for Fable](fable.tsv)
+**12 December 2026** · [All 454 positions](RANKING.md) · [Where the 188 additions go](PLACEMENT.md) · [What changed](COMPARISON.md) · [Fable comparison](fable.tsv)
 
 This branch stages a decision about organization and ranking. It leaves the root catalog, proofs, review ledger, Lean files and official ranking as they stood on [main at 20be85c](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/20be85c9a0e9e6b47c184e6e82b37381409c58fa). All new proof links point to the [frozen research snapshot](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research). This is an editorial proposal for comparison before migration.
 
@@ -23,9 +23,9 @@ The 347 standalone records each have one ranking row. The 17 projects have 107 r
 
 ## How to read the ranking
 
-Ranks measure mathematical scope conditional on the proofs holding up. The top choices prioritize how much of a longstanding target is resolved, the improvement over the best credited earlier result, and whether an idea works beyond one example. A full classification can outrank a highly technical special case. A substantial partial result can outrank a complete solution of narrower scope. The first 20 rows give individual reasons.
+Ranks measure mathematical scope conditional on the proofs holding up. The top choices prioritize how much of a longstanding target is resolved, the improvement over the best credited earlier result, and whether an idea works beyond one example. A full classification can outrank a highly technical special case. A substantial partial result can outrank a complete solution of narrower scope. The first 45 rows give individual reasons.
 
-The prior main ranking provides the baseline for the 266 original rows. Most retain their relative order, with ties split to give Fable a unique position for every ID. The first research estimates compared each proposal separately to an older snapshot. Those estimates are superseded here. This order places the 188 alongside one another and the existing results. Small within-tier differences are judgment calls. This pass did not re-referee all 454 proofs.
+The prior main ranking provides the baseline for the 266 original rows. The first ten are compared individually with the strongest research proposals. The rest keep their relative order, with ties split in display order. Three tiers sit above the previous Flagships band. None of the 266 falls below its original band. The first research estimates compared each proposal separately to an older snapshot. Those estimates are superseded here. This order places the 188 alongside one another and the existing results. Small within-tier differences are judgment calls. This pass did not re-referee all 454 proofs.
 
 - **Campaign** records the source collection. The original release describes its proof work as primarily GPT-6.2. Astra 6.3 is the maintainer's label for the December research campaign. Neither label certifies the exact model used for an individual proof. Record verified model data separately if run logs become available. Subsequent repair, review and Lean authorship belong in their own histories.
 - **Evidence** is separate from editorial rank. The current ledger has a report for each of the 266 existing contributions. Keep its adverse findings visible. P2g and P2h have open gaps. For Wave 24.6 the earlier cone, wheel and fan claims were refuted and only the surviving multipartite result gets credit. All 188 additions start as pending for the repository review and have no claimed Lean coverage. The status column in the data preserves earlier symbols as defined in the [original ranking](../RANKING.md).
@@ -34,14 +34,14 @@ The prior main ranking provides the baseline for the 266 original rows. Most ret
 
 ## Release sequence
 
-1. Compare the two proposed orders by ID. Adjudicate large movements and tier changes by reading the two scope statements side by side. Keep a short record of the final reasons.
+1. The initial comparison by ID is complete. Resolve the outstanding judgments in the [comparison notes](COMPARISON.md) and agree on the combined order.
 2. On the integration branch, import the selected source snapshot using the file map. Create project indexes and standalone proof folders, adjust links and replay commands, preserve source history, update the catalog, and regenerate the public indexes. Reconcile any further main changes before merging.
 3. Leave the 12 private drafts out. They already have no catalog rows. Remove their overview row, dedicated README section and corresponding generator output from the new presentation. Preserve the old hash commitments through Git history, without publishing private content. Include all 188 current proposals regardless of the quarter of cited work. Keep attribution and overlap notes. The older withdrawals in the research history have no new ranking rows.
 4. Before merge, check identifiers, catalog totals, links and runnable paths. Make sure the review tooling can display pending rows without inventing reports. Merge the collection with its pending status visible. Then start the full mathematical, prior-work and replay review on main, with corrections recorded by ID. Keep the separate Lean coverage register.
 
 ## Files for the decision
 
-- [ranking.tsv](ranking.tsv) has the stable ID, exact rank, tier, title, campaign, old main rank, field, proposed shelf, catalog ID, local project part, review, status, proposed path, pinned source, report, selected related ID, scope and top-20 rationale.
-- [fable.tsv](fable.tsv) contains the same IDs in title order with links and blank rank and comment columns. Supply positions 1 through 454 once each for a full comparison. A partial opinion can use any subset with its comparison scope stated. Use the ID column to align results.
+- [ranking.tsv](ranking.tsv) has the stable ID, exact rank, tier, title, campaign, old main rank, field, proposed shelf, catalog ID, local project part, review, status, proposed path, pinned source, report, selected related ID, scope and top-45 rationale, plus prior proposal and research-only comparison columns.
+- [fable.tsv](fable.tsv) matches all 188 research IDs to Fable’s tiers, tied research ranks and estimated single-entry placements against main. The two research-only columns show the corresponding filtered orders in proposals 01 and 02. The other two ranks use all 454 entries. An equals sign after a Fable position marks a tie.
 - [files.tsv](files.tsv) assigns every tracked research file an owner and a proposed destination with the Git blob ID. There are 187 distinct primary files because R055 and R146 use different sections of one file. Twelve archive paths refer to three research indexes and nine files from two superseded lines of work. These are unrelated to the 12 withheld private drafts. Keep this archive on the research branch or as pinned historical links, outside the active proof tree.
 - [links.tsv](links.tsv) records proposed relative Markdown link rewrites for the migration. Historical method references use pinned URLs. Scripts, prose paths and heading anchors still need checks against the migrated tree.
