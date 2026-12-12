@@ -326,7 +326,7 @@ Let $P(n,n)$ be the chance that two independent uniform permutations of $n$ lett
 
 For Angel, Balka and Peres, Question 5.1, the [occupation estimate](early/walks/PROOF.md) and [refinement](early/walks/extra.md) propose an upper bound $O_X(\sqrt n\log^2 n)$ in expectation. The simple walk has a known lower bound of order $\sqrt n\log n$.
 
-For Question 5.2 and the related Brownian questions the [fixed-dimensional argument](early/walks/exponent.md) identifies a common exponent $\gamma_d$ for simple walks and the maximum Hausdorff dimension of a coordinatewise nondecreasing restriction of Brownian motion. The [high-dimensional argument](early/walks/high.md) gives $\gamma_d\sim 1/d$ and matching first-order exponent bounds for general centered walks with identity covariance. The exact values in dimensions $d\ge2$ remain open here. See the [source notes](early/walks/PRIOR.md).
+For Question 5.2 and the related Brownian questions the [fixed-dimensional argument](early/walks/exponent.md) identifies a common exponent $\gamma_d$ for simple walks and the maximum Hausdorff dimension of a coordinatewise nondecreasing restriction of Brownian motion. The [strict Gaussian gap lemma](early/walks/shear.md) and [block construction](early/walks/universality.md) extend this to all centered walks with a common nonsingular finite covariance, with the exponent depending on the covariance. Strict and weak order give the same exponent. With exponential moments the bounds agree up to powers of $\log n$. The [high-dimensional argument](early/walks/high.md) gives $\gamma_d\sim 1/d$ and matching first-order exponent bounds for general centered walks with identity covariance. The exact values in dimensions $d\ge2$ remain open here. See the [source notes](early/walks/PRIOR.md).
 
 ## 63. Graphical partitions and dominance probabilities (2016)
 
@@ -360,6 +360,8 @@ python3 research/geom26/check.py
 python3 research/early/periods/check.py
 python3 research/early/periods/oscillation.py
 python3 research/early/books/check.py
+python3 research/early/regular/check.py
+python3 research/early/partitions/check.py
 python3 research/early/periods/hierarchy.py
 python3 research/early/squares/check.py
 python3 research/early/larcher/check.py
@@ -384,6 +386,6 @@ python3 research/probability/checks/trinomials.py
 python3 research/probability/checks/four.py
 ```
 
-The six-point Helly result, Alzer–Berg concavity result, two strongest grid estimates, enumeration and three-point probability drafts rely on finite calculations identified in the proofs. Other scripts test identities or small instances. None of the scripts verifies an entire mathematical argument.
+The six-point Helly result, Alzer–Berg concavity result, two strongest grid estimates, enumeration and three-point probability drafts rely on finite calculations identified in the proofs. The edge-regular check tests the constructions. The partition check compares the Durfee reductions with Havel–Hakimi and direct dominance tests. Other scripts test identities or small instances. None of the scripts verifies an entire mathematical argument.
 
 The comparison used [Kiwi at 6e2487a](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/6e2487a6fa9776e64747021a3c648353eadae6fa) and [solved-conjectures at 8b9b411](https://github.com/1337isnot1337/solved-conjectures/tree/8b9b4119de0c37e8c9ba796abcba3d46a1f369ea). Checks vary by topic and include searches in the comparison repository, arXiv, citation indexes and GitHub. Section 14 illustrates the limitations of these searches. Earlier work may cover further claims.

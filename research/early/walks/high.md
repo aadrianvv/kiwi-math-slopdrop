@@ -15,7 +15,7 @@ such that for all large $d$ and each $\epsilon>0$ the following hold.
 1. With probability tending to one, $n^{a_d-\epsilon}\le L_n\le n^{b_d+\epsilon}$. The same bounds hold for $\mathbb E L_n$ for large $n$.
 2. Almost surely there exists a compact increasing restriction of Hausdorff dimension at least $a_d$, and every increasing restriction has upper Minkowski dimension at most $b_d$.
 
-In particular the upper exponent in the last part of Question 5.2 can tend to zero. The [fixed-dimensional argument](exponent.md) identifies a common exponent for Brownian motion and simple walks, without evaluating it at fixed small $d$. See the [source notes](PRIOR.md).
+In particular the upper exponent in the last part of Question 5.2 can tend to zero. The [fixed-dimensional argument](universality.md) identifies a common exponent for Brownian motion and simple walks, without evaluating it at fixed small $d$. See the [source notes](PRIOR.md).
 
 ## 1. A common counting variable
 

@@ -19,7 +19,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Joint Smith laws at a stopping time](algebranew/hitting.md) | Joint independence for sparse graph matrix pencils at connectivity, including the clock, with a parity correction at two. |
 | 1 | [Arithmetic decorrelation after exact edge additions](algebranew/refresh.md) | Every diverging gap suffices for fixed observations over a subquadratic horizon. A finite-gap sandpile moment detects the remaining dependence. |
 | 1 | [Uniform quantitative lattice Helly bound](geom26/all.md) | Proposed answer to Averkov et al., Question 2, for all dimensions and counts. Supersedes the partial estimate previously at #23. |
-| 1 | [Multidimensional walks and Brownian restrictions](early/walks/high.md) | Common exponent for simple walks and the maximum Hausdorff dimension, with high-dimensional equivalent $1/d$. |
+| 1 | [Multidimensional walks and Brownian restrictions](early/walks/universality.md) | Universal strict and weak exponent for each nonsingular covariance, attained Hausdorff dimension and [high-dimensional equivalent](early/walks/high.md) $1/d$ for identity covariance. |
 | 1 | [Graphical partitions and dominance](early/partitions/PROOF.md) | Pittel’s two rates on the logarithmic scale. A common Gaussian persistence exponent gives both, with one twice the other. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
