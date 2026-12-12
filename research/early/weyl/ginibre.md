@@ -99,3 +99,5 @@ Thus $\Pr(|W|>t)$ lies between the probabilities of a point inside $(t+b_t)^{-1}
 ## Scope
 
 [Dennis and Hannay (2002)](https://arxiv.org/abs/nlin/0209056) use an electrostatic approximation to study surplus saddle intensity. That density difference and the displacement fluctuation tail above are different statistics. The Ginibre field and Palm process are classical. We propose the empirical fluctuation law and its exact tail here. Additional searches of both repositories, DataCite, zbMATH, GitHub README results and Zenodo using Ginibre, electric field, logarithmic derivative, pairing, critical points and Palm turned up no matching law. These searches are incomplete.
+
+The [functional comparison proof](universal.md) extends the fluctuation law to independent entries matching the first four complex Gaussian moments in real coordinates under explicit tail and independence conditions.

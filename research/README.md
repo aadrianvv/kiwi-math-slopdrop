@@ -660,7 +660,7 @@ The [random span argument](early/cubespan/PROOF.md) gives the first two exponent
 
 The [local limit calculation](early/weyl/PROOF.md) proves the Weyl case of [Kabluchko and Seidel (2018), Conjecture 4.1](https://arxiv.org/abs/1807.02140v1) and identifies the heavy tail they observed numerically. The [matrix argument](early/weyl/char.md) proves the characteristic-polynomial case under the indicated entry hypotheses and explains how the independent-root case follows from O'Rourke and Williams.
 
-For [complex Ginibre matrices](early/weyl/ginibre.md), the empirical fluctuation limit has tail $\Pr(|W|>t)\sim1/(2t^4)$. This contradicts the numerical Gaussian prediction **after** Conjecture 4.2. The numbered conjecture concerns independent roots. See [scope and sources](early/weyl/PRIOR.md).
+For [complex Ginibre matrices](early/weyl/ginibre.md), the empirical fluctuation limit has tail $\Pr(|W|>t)\sim1/(2t^4)$. This contradicts the numerical Gaussian prediction **after** Conjecture 4.2. The numbered conjecture concerns independent roots. A [microscopic entire-function limit](early/weyl/universal.md) extends the tail law to a class of non-Gaussian matrices matching four moments. See [scope and sources](early/weyl/PRIOR.md).
 
 ## 142. Sequential couplings and the union-closed sets problem
 
@@ -669,6 +669,10 @@ The [reversible construction](early/union/PROOF.md) limits the full union entrop
 ## 143. Extreme gaps of random walks
 
 The [sharp total variation rate](early/walkgaps/PROOF.md) answers the optimality question of [Pitman and Tang](https://arxiv.org/abs/2007.13991v2). For centered walks with finite positive variance the rate is $\Theta(n^{-1/2})$ for each fixed number of gaps and each fixed positive window, including increment laws with ties. The proof uses the larger of the two endpoint heights in their nested coupling. See [source notes](early/walkgaps/PRIOR.md).
+
+## 144. Repetitions and discrete frame energies
+
+The [row bound and stability argument](early/frames/PROOF.md) give the minimum sum of absolute inner products for every size and dimension, and prove [Glazyrin–Park Conjecture 5.2](https://arxiv.org/abs/1901.06096v3) on repeated regular simplices and equiangular tight frames. For Conjecture 5.1 the gap to exponent two has order $1/k$ uniformly in dimension and excess. The exact transition remains open here. See [source notes](early/frames/SOURCES.md).
 
 ## Reproduction and overlap checks
 
