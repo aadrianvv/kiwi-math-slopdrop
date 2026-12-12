@@ -28,6 +28,21 @@ exact match from a separately checked lemma or a restricted version. Use no
 computation explicitly. Run `lake build` and inspect the theorem's
 `#print axioms` output before marking it verified.
 
+## R011 constant unions and intersections
+
+[`acz_union` and `acz_intersection`](KiwiLean/R011Union.lean) give the sharp
+maximum for every admissible size. [`acz_equality`, `acz_small_equality` and
+`zero_equality`](KiwiLean/R011Equality.lean) classify the extremizers in the
+intersection formulation. [The proof](../results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/lean-proof.md) replaces the
+original entropy argument and numerical search with counting and exact
+binomial comparisons.
+
+```bash
+export MATHLIB_CACHE_DIR="$PWD/.lake/mathlib-cache"
+lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/R011*.lean | sort -u)
+bash replays/check-r011.sh
+```
+
 ## R052 large holes
 
 The [four statements](KiwiLean/R052.lean) cover the entire ranked entry.

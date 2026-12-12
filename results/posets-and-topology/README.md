@@ -9,7 +9,7 @@
 | # | Result | ID | Status | ✓ |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 1. Signature results** (2) | | | |
-| **3.** | [The Ahlswede–Cai–Zhang constant union conjecture and equality cases](../../results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md) | R011 | 🖥️ | [✓](../../review/PRIOR-WORK.md#novelty-r011) |
+| **3.** | [The Ahlswede–Cai–Zhang constant union conjecture and equality cases](../../results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md) | R011 | ✅ | [✓](../../review/PRIOR-WORK.md#novelty-r011) |
 | **7.** | [Sharp rates for linear extension counts at every comparability density](../../projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) | P6a | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p6a) |
 | | **Tier 3. Distinguished results** (2) | | | |
 | **24.** | [Relative asymptotics for both extremes of linear extension counts](../../projects/linear-extensions-and-order-polytopes/p6b-relative-asymptotics.md) | P6b | ⚙️ | [✓](../../review/PRIOR-WORK.md#novelty-p6b) |

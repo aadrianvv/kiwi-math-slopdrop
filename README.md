@@ -50,7 +50,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 <tr><th>⬜</th><th>🟡</th><th>🟢</th><th>✅</th></tr>
 </thead>
 <tbody>
-<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>10</b></td><td align="right">9</td><td align="right">0</td><td align="right">0</td><td align="right">1</td></tr>
+<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>10</b></td><td align="right">8</td><td align="right">0</td><td align="right">0</td><td align="right">2</td></tr>
 <tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>10</b></td><td align="right">9</td><td align="right">0</td><td align="right">0</td><td align="right">1</td></tr>
 <tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>25</b></td><td align="right">24</td><td align="right">0</td><td align="right">0</td><td align="right">1</td></tr>
 <tr><td><a href="#t4-flagships">4.&nbsp;Flagships</a></td><td align="right"><b>52</b></td><td align="right">44</td><td align="right">1</td><td align="right">0</td><td align="right">7</td></tr>
@@ -64,7 +64,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 <tr><td><a href="#t12-focused-refinements">12.&nbsp;Focused&nbsp;refinements</a></td><td align="right"><b>27</b></td><td align="right">26</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t13-narrow-exact-results">13.&nbsp;Narrow&nbsp;exact&nbsp;results</a></td><td align="right"><b>15</b></td><td align="right">15</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t14-companions-and-limited-advances">14.&nbsp;Companions&nbsp;and&nbsp;limited&nbsp;advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Total</b></td><td align="right"><b>450</b></td><td align="right">375</td><td align="right">21</td><td align="right">5</td><td align="right">49</td></tr>
+<tr><td><b>Total</b></td><td align="right"><b>450</b></td><td align="right">374</td><td align="right">21</td><td align="right">5</td><td align="right">50</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -90,7 +90,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 | | <a name="t1-signature-results"></a>**Tier 1. Signature results** (10) | | | |
 | **1.** | [Sharp log powers for increasing subsequences in centered walks](projects/monotone-subsequences-of-walks/p5a-centered-walks.md) | P5a | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p5a) |
 | **2.** | [Asymptotics for graphical partitions and dominance probabilities](results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md) | R007 | ⚙️ | [✓](review/PRIOR-WORK.md#novelty-r007) |
-| **3.** | [The Ahlswede–Cai–Zhang constant union conjecture and equality cases](results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md) | R011 | 🖥️ | [✓](review/PRIOR-WORK.md#novelty-r011) |
+| **3.** | [The Ahlswede–Cai–Zhang constant union conjecture and equality cases](results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md) | R011 | ✅ | [✓](review/PRIOR-WORK.md#novelty-r011) |
 | **4.** | [A leading constant for real-root avoidance in iid Kac polynomials](self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md) | R033 | ⬜ | [✓](review/PRIOR-WORK.md#novelty-r033) |
 | **4.** | [Valtr’s large-hole conjecture in even dimensions](results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md) | R052 | ✅ | [✓](review/PRIOR-WORK.md#novelty-r052) |
 | **6.** | [A universal subsequence exponent for walks with fixed covariance](projects/monotone-subsequences-of-walks/p5d-fixed-covariance.md) | P5d | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p5d) |
