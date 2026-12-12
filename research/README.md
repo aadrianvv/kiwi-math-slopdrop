@@ -226,6 +226,20 @@ The [stopping-time argument](algebranew/hitting.md) gives joint asymptotic indep
 
 The [finite optimization](extremal26/PROOF.md) extends Wave 32.3 to every fixed $k\ge5$, giving the leading term up to $O_k(1)$. For instance the proposed metric dimension of $J(n,5)$ is $251n/628+O(1)$. The optimization can grow rapidly with $k$.
 
+## 40. Discrepancy and Poisson correlations
+
+The [construction](dynamics26/PROOF.md) proposes an answer to Tan–Zhang–Zhou, Open Problem 6.1. Requiring all fixed Poisson correlation orders, even uniformly in the shifts, leaves the best star discrepancy constant unchanged. The value of that constant remains unknown.
+
+A separate [counterexample](dynamics26/INHOMOGENEOUS.md) answers two questions of Tang–Zhou. Here convergence is pointwise at every nonzero shift. At a chosen shift the normalized counts have infinite limsup for every weaker power scale.
+
+## 41. Finite weighted adjacency spread
+
+The [finite classification](spectral26/PROOF.md) addresses Hou–Lu §8 using their graphon calculations. For each fixed weight strictly between zero and one it identifies every extremal graph for sufficiently large orders, including selection between the two patterns at coexistence. The order threshold is ineffective. The earlier graphon classification by He is credited in the proof.
+
+## 42. Symmetric rendezvous
+
+The [deadline bounds](stoch26/PROOF.md) give limiting optimal failure probability of order $\delta^2$ at $(4-\delta)n$ visits as $\delta\downarrow0$. The [compression argument](stoch26/compression.md) gives computability of the limiting mean and deadline values, without evaluating them in closed form. The [search notes](stoch26/PRIOR.md) identify earlier results of Long and others.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
@@ -241,6 +255,7 @@ python3 research/newprob/check.py
 python3 research/algebranew/check.py
 python3 research/algebranew/check_window.py
 python3 research/algebranew/check_hitting.py
+python3 research/spectral26/verify.py
 python3 research/matroid/check_panzer.py
 python3 research/words/check.py
 python3 research/folded-cubes/checks/replay.py

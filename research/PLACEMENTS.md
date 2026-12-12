@@ -19,6 +19,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Joint Smith laws at a stopping time](algebranew/hitting.md) | Joint independence for sparse graph matrix pencils at connectivity, including the clock, with a parity correction at two. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
+| 2 | [Optimal star discrepancy with Poisson correlations](dynamics26/PROOF.md) | Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 4 | [First-order Mahler numbers](transcendence/PROOF.md) | Rationality and base independence in the affine inhomogeneous case. |
@@ -28,11 +29,13 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 5 | [Neighbourly codes](topology/PROOF.md) | Proposed sharp bound and uniqueness at all weights, extending known finite ranges. |
 | 6 | [Definite curvature](geometry-next/definite-all-dimensions.md) | Sharp local $2n-3$ coplanarity in all ambient dimensions starting at four. |
 | 6 | [Separated translates](horizon/separated.md) | Logarithmic separation suffices. Almost all cyclic patterns qualify for the one-family bound. |
+| 6 | [Weighted adjacency spread](spectral26/PROOF.md) | Classification for every fixed weight at sufficiently large order, with finite selection and a transition expansion. |
 | 7 | [Cyclic pattern avoidance](enumeration/PROOF.md) | Growth constant, exponential asymptotics by parity and positive limiting proportions. |
 | 7 | [Tamari rowmotion](dynamics/PROOF.md) | Piecewise-linear conjugacy, classical finite order and a birational lift. General convergence at every real point remains open. |
 | 8 | [Chip-firing maximum periods](fresh/PROOF.md) | Two conjectured factorial orders fail. Sharp leading logarithms. |
 | 8 | [Sumset races](additive/quadratic/subquadratic.md) | Upper and lower estimates within a factor of order $\sqrt{\log H}$. |
 | 8 | [Eulerian orientations](asymptotic/Eulerian-orientations.md) | Correct order, leaving the sharp constant open. |
+| 8 | [Symmetric rendezvous at the deadline](stoch26/PROOF.md) | Matching quadratic orders of failure just below the four-tour threshold. |
 | 9 | [Online carpooling](external/carpooling.md) | Sharp all-horizon discrepancy under adaptive laws comparable to uniform. |
 | 9 | [Terminal discrepancy](external/terminal.md) | Two-sided comparison for fixed sparsities at every failure probability up to $1/n$. |
 | 10 | [Carousel tournaments](newstructure/PROOF.md) | Universal constant-factor estimate for all host sizes. Exact optimality remains open. |
@@ -49,11 +52,13 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 14 | [Binary extension complexity](polyhedral/PROOF.md) | Dimension 31 and complexity 52 with a square costing at most 103. Lee already reports binary non-additivity. |
 | 15 | [One repeated modulus](numbers/quadratic.md) | Sharp quadratic upper envelope and near-equality rigidity. |
 | 15 | [Multipartite sandpiles](algebranew/multipartite.md) | Singhal’s conjecture for at least three equal parts, also unequal sizes bounded away from half with uniformly balanced weights. |
+| 15 | [Inhomogeneous Poisson correlations](dynamics26/INHOMOGENEOUS.md) | Simultaneous microscopic limits at every nonzero shift with divergence along subsequences at every weaker power scale for a chosen shift. |
 | 16 | [Seaweed log-concavity](enumeration/MIDDLE.md) | All interior indices at once for sufficiently large sizes. |
 | 17 | [Border probabilities](words/PROOF.md) | Joint algebraic independence across border sets and alphabets. |
 | 17 | [Many periods on one graph](fresh/timer.md) | Every even period through an exponential bound at one chip total and bounded bandwidth. |
 | 18 | [Panzer’s two identities](matroid/panzer-47.md) | Full Speyer polynomials for both graph families. |
 | 19 | [Binary permanent modulo eight](algebra/mod-eight.md) | Limiting law by rank deficit and first possible bit at fixed deficit. |
+| 19 | [Rendezvous strategy compression](stoch26/compression.md) | Two-sided effective convergence rates and computability of the limiting mean and deadline values. |
 | 20 | [Chip-firing stabilization](fresh/stability.md) | Eventual set stabilization and an exact minimum at every lower threshold. |
 | 21 | [Cayley tree packings](asymptotic/Cayley-packing.md) | Relative equivalent for all sublinear list sizes and logarithmic estimates through maximum density. |
 | 22 | [Conditional invariant-set counts](permutations/multiplicity.md) | Phase limits and a sharp heavy-tail order. |
