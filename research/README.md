@@ -674,6 +674,10 @@ The [sharp total variation rate](early/walkgaps/PROOF.md) answers the optimality
 
 The [row bound and stability argument](early/frames/PROOF.md) give the minimum sum of absolute inner products for every size and dimension, and prove [Glazyrin–Park Conjecture 5.2](https://arxiv.org/abs/1901.06096v3) on repeated regular simplices and equiangular tight frames. For Conjecture 5.1 the gap to exponent two has order $1/k$ uniformly in dimension and excess. The exact transition remains open here. See [source notes](early/frames/SOURCES.md).
 
+## 145. Missing primes of central binomial coefficients
+
+The [Poisson limit](early/nondivisor/PROOF.md) gives a phase-dependent distribution for the least nondivisor in [Erdős #731](https://www.erdosproblems.com/731), also in typical short intervals. [Li](https://arxiv.org/abs/2606.29062v2) had already resolved the dyadically regular formulation. The new claim concerns the bounded-window law and a correction to the April heuristic reported by Li. See the [priority notes](early/nondivisor/PRIOR.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.

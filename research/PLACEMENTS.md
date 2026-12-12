@@ -59,6 +59,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Pairing roots and critical points](early/weyl/PROOF.md) | Weyl and [random matrix](early/weyl/char.md) cases of Kabluchko–Seidel 4.1 under explicit moment and entry hypotheses, with a Weyl fluctuation law. Independent roots follow from O’Rourke–Williams. |
 | 1 | [Complex Ginibre critical point fluctuations](early/weyl/ginibre.md) | Exact fourth-power tail in place of the Gaussian law suggested after Kabluchko–Seidel 4.2, with a [four-moment functional extension](early/weyl/universal.md). |
 | 1 | [Balanced repetitions and frame energies](early/frames/PROOF.md) | Absolute inner products in all dimensions, the order of the transition gap in Glazyrin–Park 5.1, and both parts of 5.2 including arbitrary equiangular tight frames. |
+| 1 | [Missing primes of central binomial coefficients](early/nondivisor/PROOF.md) | Phase-dependent Poisson limit and typical short intervals for Erdős #731, beyond Li’s tightness and nonconcentration result. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 2 | [Optimal star discrepancy with Poisson correlations](dynamics26/PROOF.md) | Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. |
