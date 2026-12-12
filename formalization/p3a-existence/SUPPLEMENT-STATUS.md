@@ -1,6 +1,6 @@
 # P3a supplement: finite digit states and radial recurrences
 
-This checkpoint proves the prescribed-constant criterion in both directions. The finite-excess effectiveness and least-onset classification are not finished, so the ranked P3a badge is unchanged.
+This checkpoint proves the prescribed-constant criterion in both directions. The least-residue extraction and least-onset classification are not finished, so the ranked P3a badge is unchanged.
 
 For actual normalized positive-weight representations with a positive eventually constant count, Lean checks:
 
@@ -23,4 +23,4 @@ These results use only the ordinary Lean axioms. To also replay the supplement c
 - [Polynomial weighted ratio](proof/P3aMahlerWeightedPolynomial.lean) and [integral product bound](proof/MahlerIntegralProduct.lean): the formal identity clears all denominators, and an integral product satisfying the individual sharp bounds has exponent zero or one whenever it equals an integral power of the base. The leading-term extraction connects these two facts in the actual series.
 
 - [Full prescribed-constant criterion](proof/P3aFullConstants.lean): for every positive common-base list of distinct powers containing 1 and at least one other weight, the base-prime and off-base valuation conditions are both necessary and simultaneously sufficient. The [off-base proof](proof/P3aActualOffBasePrimes.lean) extracts the exact weighted product at primitive roots, proves the numerator multiplicities lie in the prescribed semigroup, and sums them over the prime powers.
-- [Finite-memory test](proof/CoverMemorySoundWitness.lean): bounded saturation computes reachability and detects nonempty zero-cost cycles in the cost-budget graph. The graph's local count agrees with the actual Boolean cover count, and every cover of the prescribed excess is accepted. Reconstruction of a cover from an accepted execution remains to be linked.
+- [Finite-memory test](proof/CoverMemorySoundWitness.lean): bounded saturation computes reachability and detects nonempty zero-cost cycles in the cost-budget graph. The graph's local count agrees with the actual Boolean cover count, and every cover of the prescribed excess is accepted. [The reverse construction](proof/CoverMemoryDecode.lean) unfolds an accepting path and cycle into an actual cover of exactly that excess. Thus membership at any prescribed excess is decidable; extracting the least cost across each entire residue class is not yet linked.
