@@ -1,0 +1,29 @@
+diff --git a/ArithmeticHeights/GramCovolume.lean b/ArithmeticHeights/GramCovolume.lean
+index 6318554..feab39b 100644
+--- a/ArithmeticHeights/GramCovolume.lean
++++ b/ArithmeticHeights/GramCovolume.lean
+@@ -9,0 +10 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
++import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+diff --git a/ArithmeticHeights/PrekopaLeindler.lean b/ArithmeticHeights/PrekopaLeindler.lean
+index e35815c..f1bc113 100644
+--- a/ArithmeticHeights/PrekopaLeindler.lean
++++ b/ArithmeticHeights/PrekopaLeindler.lean
+@@ -103 +103 @@ open MeasureTheory Set Pointwise
+-theorem ENNReal.geom_mean_le_arith_mean2_weighted {w₁ w₂ : ℝ} (hw₁ : 0 ≤ w₁) (hw₂ : 0 ≤ w₂)
++theorem ENNReal.geom_mean_le_arith_mean2_weighted_p3aLocal {w₁ w₂ : ℝ} (hw₁ : 0 ≤ w₁) (hw₂ : 0 ≤ w₂)
+@@ -411 +411 @@ private theorem Real.prekopaLeindler_of_le {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
+-  have hAM := ENNReal.geom_mean_le_arith_mean2_weighted ha.le hb.le hab
++  have hAM := ENNReal.geom_mean_le_arith_mean2_weighted_p3aLocal ha.le hb.le hab
+diff --git a/ArithmeticHeights/SUnitTheorem.lean b/ArithmeticHeights/SUnitTheorem.lean
+index 5c96a6b..30c16b9 100644
+--- a/ArithmeticHeights/SUnitTheorem.lean
++++ b/ArithmeticHeights/SUnitTheorem.lean
+@@ -9,0 +10 @@ public import Mathlib.LinearAlgebra.FreeModule.PID
++import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
+diff --git a/DiophantineApproximation/ModuleCovolume.lean b/DiophantineApproximation/ModuleCovolume.lean
+index 0413440..0b7579a 100644
+--- a/DiophantineApproximation/ModuleCovolume.lean
++++ b/DiophantineApproximation/ModuleCovolume.lean
+@@ -207 +207 @@ theorem exists_integral_pseudoBasis (Λ : Submodule (𝓞 K) (ι → K)) (hΛ :
+-    simp
++    rw [FractionalIdeal.coeIdeal_bot,mul_zero]

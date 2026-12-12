@@ -22,6 +22,8 @@ so tuples are **ordered** and entries may repeat. "Eventually a positive constan
 
 Symbols used below: $`F(z)=\sum_{a\in A-\min A}z^a`$; $`P`$ the numerator of the representation series; $`U`$ the nontorsion part, $`H=F/U`$; $`e(n)`$, $`e_R(n)`$ Euler exponents; $`S`$ the finite set of relevant primes, $`m=|S|`$; $`\mathbf x=(x_p)_{p\in S}`$; $`D(\mathbf x)=\sum_i\mathbf x^{v(k_i)}`$, $`d=D(\mathbf 1)`$; $`E,E_R`$ the valuation generating series; $`s_n`$ the order of $`P`$ (equivalently of $`R`$) at a primitive $`n`$-th root of unity, $`n>1`$, and $`s_1=-1`$; $`f(n)`$ the radial orders of Section 1. Further expansions of the most compressed steps are collected in the section *Reviewer's expansions* at the end.
 
+The full positive-weight existence classification below is [kernel-checked in Lean](../../formalization/p3a-existence/README.md), including the singleton case. This does not mark the separate constants/onset supplement or automaticity corollary as fully formalized.
+
 ## Theorem
 
 Let $`d\ge2`$ and let $`k_1,\ldots,k_d`$ be positive integers, with repetitions allowed. There exists an infinite set $`A\subseteq\mathbb Z_{>0}`$ such that the finite number of ordered representations $`n=\sum_i k_i a_i`$, $`a_i\in A`$, is eventually a positive constant if and only if the weights are distinct powers of one integer $`b\ge2`$ and their exponent set tiles a finite cyclic group by translation. The exponent set contains zero. Here a tile means that its sums with some complement give every residue exactly once. For $`d=1`$ the admissible weight is 1.

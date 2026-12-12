@@ -28,6 +28,10 @@ exact match from a separately checked lemma or a restricted version. Use no
 computation explicitly. Run `lake build` and inspect the theorem's
 `#print axioms` output before marking it verified.
 
+## P3a positive weights
+
+The positive-weight existence classification checks in both directions, with the singleton boundary case. The [separate replay](p3a-existence/README.md) pins the external Lean library used for the S-unit theorem. It does not claim full Lean coverage of the attainable-constants or onset supplement.
+
 ## Full integration replay
 
 Run from this directory. The scope register covers both Lean tracks, including
