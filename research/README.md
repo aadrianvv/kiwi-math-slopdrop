@@ -280,6 +280,16 @@ The [series test](early/secretary/PROOF.md) addresses [Gnedin, 2007, §3](https:
 
 The [binary partition argument](early/periods/PROOF.md) proposes a relative asymptotic for the counts studied by Guibas and Odlyzko in 1981. The leading asymptotic for their logarithms was already proved by Rivals, Sweering and Wang. The new estimate includes a phase-dependent series. Whether it is constant remains open. The draft also gives a two-word asymptotic and distributional consequences for a uniformly chosen period set.
 
+## 52. Quantitative Helly bounds from 2016
+
+[Averkov et al., Questions 1 and 2](https://arxiv.org/abs/1602.07839) concern arbitrary discrete sets and lattices respectively. The [planar proof](geom26/plane.md) gives sublinear growth for any discrete planar set of finite Helly number. Its argument constructs arbitrarily large empty convex polygons by stabilizing finite configurations. The [lattice estimate](geom26/uniform.md) gives the proposed uniform bound $C2^d k^{(d-1)/(d+1)}$ for $d\ge2$ through $\log k\le d^3/(1000\log d)$. Both general questions remain open.
+
+## 53. Two extensions of the classical counting and stopping problems
+
+For [secretary losses with divergent risk](early/secretary/growth.md) and $\log q(r)=o(r)$, an integral controls the optimal growth for each information class. For example $q(r)=\exp(r/\log r)$ at large ranks gives $\log V_n=n^{1/e+o(1)}$. This is a further question prompted by §50.
+
+For [uniform period sets](early/periods/oscillation.md), a three-valued statistic obtained by descending to successive borders has no limiting distribution. The rational check distinguishes two phases. This is a consequence of §51 and does not settle whether the aggregate counting factor is constant.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
@@ -298,6 +308,7 @@ python3 research/algebranew/check_hitting.py
 python3 research/spectral26/verify.py
 python3 research/geom26/check.py
 python3 research/early/periods/check.py
+python3 research/early/periods/oscillation.py
 python3 research/matroid/check_panzer.py
 python3 research/words/check.py
 python3 research/folded-cubes/checks/replay.py

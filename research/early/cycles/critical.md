@@ -10,6 +10,8 @@ $$
 $$
 This means that adjoining a vertex of degree $2n+m$ to $K_{4n-2}$ forces one of the two targets under every coloring, and degree one smaller can fail. The proof does not cover $m=n$.
 
+For a related result on odd rims, see [Liu and Chen, Star-Critical Ramsey Numbers of Cycles Versus Wheels](https://doi.org/10.1007/s00373-021-02343-4). The rims here have even length throughout.
+
 ## Structure proof
 
 Applying the cycle Ramsey bound inside a blue neighborhood as before gives minimum red degree at least $2n-1-m\ge n$. If the red graph is 2-connected, §§2–4 of the cycle–wheel proof give a forbidden cycle or wheel. Indeed every argument there still works on $4n-2$ vertices. In the short-link test $5n-10>4n-2$, the clusters cover at least $.999(4n-2)$ vertices, the exceptional set costs at most $.001(4n-2)$ in the degree sum, and all comparisons with $2n$ have linear slack.

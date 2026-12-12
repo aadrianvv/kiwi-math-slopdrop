@@ -29,6 +29,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 4 | [First-order Mahler numbers](transcendence/PROOF.md) | Rationality and base independence in the affine inhomogeneous case. |
 | 4 | [Bipartite sandpile groups](algebranew/PROOF.md) | Remaining prime 2 case of FKSW Conjecture 1.3, joint law with degree residues and a determinacy obstruction. |
 | 4 | [Johnson metric dimension](extremal26/PROOF.md) | Leading coefficient with bounded error for every fixed subset size. Includes the explicit five-subset case. |
+| 4 | [Planar discrete Helly numbers](geom26/plane.md) | Sublinear quantitative Helly numbers for every discrete planar set with finite Helly number. Higher dimensions remain open. |
 | 5 | [Even cycles with leaves](graphs/PROOF.md) | Exact diagonal Ramsey formula for all covered cycle lengths and leaf counts. |
 | 5 | [Neighbourly codes](topology/PROOF.md) | Proposed sharp bound and uniqueness at all weights, extending known finite ranges. |
 | 5 | [Period sets of words](early/periods/PROOF.md) | A relative asymptotic for the Guibas–Odlyzko counts via binary partitions, with a continuous periodic factor and limit laws. |
@@ -59,6 +60,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 15 | [One repeated modulus](numbers/quadratic.md) | Sharp quadratic upper envelope and near-equality rigidity. |
 | 15 | [Multipartite sandpiles](algebranew/multipartite.md) | Singhal’s conjecture for at least three equal parts, also unequal sizes bounded away from half with uniformly balanced weights. |
 | 15 | [Inhomogeneous Poisson correlations](dynamics26/INHOMOGENEOUS.md) | Simultaneous microscopic limits at every nonzero shift with divergence along subsequences at every weaker power scale for a chosen shift. |
+| 15 | [Divergence rates for secretary losses](early/secretary/growth.md) | A common integral asymptotic for the three information classes whenever the logarithmic loss is sublinear and the finiteness test fails. |
 | 16 | [Seaweed log-concavity](enumeration/MIDDLE.md) | All interior indices at once for sufficiently large sizes. |
 | 17 | [Border probabilities](words/PROOF.md) | Joint algebraic independence across border sets and alphabets. |
 | 17 | [Many periods on one graph](fresh/timer.md) | Every even period through an exponential bound at one chip total and bounded bandwidth. |
@@ -70,6 +72,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 20 | [Chip-firing stabilization](fresh/stability.md) | Eventual set stabilization and an exact minimum at every lower threshold. |
 | 21 | [Cayley tree packings](asymptotic/Cayley-packing.md) | Relative equivalent for all sublinear list sizes and logarithmic estimates through maximum density. |
 | 22 | [Conditional invariant-set counts](permutations/multiplicity.md) | Phase limits and a sharp heavy-tail order. |
+| 23 | [Uniform quantitative lattice Helly bound](geom26/uniform.md) | A two-exponent slicing argument extends the joint dimension and point-count range for the conjectured inequality. |
 | 24 | [Sparse matching residues](algebra/sparser.md) | Uniformity under a weaker density hypothesis. |
 | 26 | [Prime-power colorful partitions](colorful-next/digit-packets.md) | Sufficient conditions covering infinite new profiles. |
 | 27 | [Alzer–Berg boundary](newanalysis/PROOF.md) | Strict concavity by interval arithmetic and a separate analytic proof of the sharp supporting line. |
