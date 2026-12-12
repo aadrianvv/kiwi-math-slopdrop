@@ -82,3 +82,5 @@ $$
  \le\frac{H(L/4)}{L}.
 $$
 Send $L\to\infty$ at fixed $B$, then $B\to\infty$. Both bounds tend to $K(1)/4$ by [the orthant limit](../ranks/rare.md#4-separating-windows). Since $V_N(m)\le\binom{N+m}m$ by inversion vectors, $N^4p_N\to0$. Apply [the transfer inequality (1)](inversion.md) and finally send $T$ to infinity. This proves the claimed equivalent.
+
+For $m/N\to c>0$ finite, the [linear budget argument](linear.md) replaces $K(1)$ by $h^4K(h)$ with $h=1/(1+2c)$.

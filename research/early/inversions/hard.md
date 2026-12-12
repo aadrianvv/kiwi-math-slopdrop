@@ -4,7 +4,7 @@ Keep the notation $b_m(N),\mu_N,\sigma_N,J$ of [the central result](inversion.md
 
 1. If $d/\sigma_N\to\infty$ and $d=o(N^2)$, then $b_m(N)\sim d^2/(8J\sigma_N^2)$.
 2. If $m/N^2\to\alpha\in(0,1/4)$, then $b_m(N)/N\to\mathcal E(\alpha)\in(0,\infty)$, given by the variational problem in §2.
-3. If $1\le m=o(N^2)$, then $b_m(N)\asymp N^3/(N+m)$ with absolute constants. For $1\le m=o(N)$ we obtain $b_m(N)\sim N^2/4$ in §4. At $m=1$ the classical ordered-chamber exponent is $N(N-1)/4$.
+3. If $1\le m=o(N^2)$, then $b_m(N)\asymp N^3/(N+m)$ with absolute constants. For $1\le m=o(N)$ we obtain $b_m(N)\sim N^2/4$ in §4. For $m/N\to a\in(0,\infty)$ the limit of $b_m(N)/N^2$ is $F(a)$, and for $m/N\to\infty$ with $m=o(N^2)$ we get $b_m(N)\sim C_*N^3/m$. See §§5–6 for these limits and variational formulas. At $m=1$ the classical ordered-chamber exponent is $N(N-1)/4$.
 
 We use the Gaussian variational characterization from the [rank argument](../ranks/ranks.md), with $\gamma$ denoting standard Gaussian measure on the line. The energy identity below uses the standard killed Dirichlet form on an open Lipschitz domain, the closure of the gradient form on smooth compactly supported functions. The principal eigenfunction $F\ge0$, extended by zero to the whole space, satisfies
 $$
@@ -90,7 +90,7 @@ $$
       \frac12\int_0^1\int |f_s'(x)|^2\,d\gamma(x)ds,
  \qquad \pi(ds,dx)=ds\, f_s(x)^2\gamma(dx),                          \tag{1}
 $$
-where $f_s$ are nonnegative normalized Gaussian Sobolev functions for almost all $s$ and candidates without such densities have infinite energy. The infimum is finite: use sufficiently many equal successive groups of $s$ and put each group's density on its own compact interval in increasing order. Only pairs within groups can contribute. It is positive: if energy tends to zero then the spectral gap gives convergence of $f_s$ to one in integrated squared norm by nonnegativity and normalization, hence $\mathcal I\to1/4$ by total variation.
+where $f_s$ are nonnegative normalized Gaussian Sobolev functions for almost all $s$ and candidates without such densities have infinite energy. To see finiteness, use sufficiently many equal successive groups of $s$ and put each group's density on its own compact interval in increasing order. Only pairs within groups can contribute. For positivity, observe that if energy tends to zero then the spectral gap gives convergence of $f_s$ to one in integrated squared norm by nonnegativity and normalization, hence $\mathcal I\to1/4$ by total variation.
 
 ### Upper bound
 
@@ -188,3 +188,148 @@ $$
        \left(\frac12-\frac{y^2}8-\frac{\pi^2(j/L)^2}2\right)_+dy,
 $$
 by Riemann summation with $y=x/\sqrt N$. Replacing the sum divided by $L$ by its integral over $j/L\ge0$ costs $O(1/L)$ by monotonicity. The resulting double integral is $1/4$, by polar coordinates after scaling the two variables by $1/2$ and $\pi$. Since $m=o(N)$, taking $N\to\infty$ and then $L\to\infty$ gives the lower bound.
+
+## 5. Exact limits for linear and intermediate sparse budgets
+
+There exist a function $F:(0,\infty)\to(0,\infty)$ and a constant $C_*\in(0,\infty)$ such that
+$$
+ \begin{array}{ll}
+ b_m(N)/N^2\to F(a), & m/N\to a\in(0,\infty),\\
+ b_m(N)\sim C_* N^3/m,& m/N\to\infty,\quad m/N^2\to0.
+ \end{array}
+$$
+In particular $F$ is continuous, $F(0+)=1/4$ and $a F(a)\to C_*$ as $a\to\infty$. The constant also has the characterization
+$$
+                 C_*=\lim_{\alpha\downarrow0}\alpha\mathcal E(\alpha)
+$$
+in terms of the one-coordinate variational problem (1). These last assertions follow from the limits by diagonal selection using §§2 and 4. For example, given $\alpha_j\downarrow0$, choose $N_j$ large enough for $\alpha_jN_j\to\infty$ and for $b_{\lfloor\alpha_j N_j^2\rfloor}(N_j)/N_j$ to be within $1/j$ of $\mathcal E(\alpha_j)$.
+
+Here is the proof. In the first regime put $R=1$. In the second put $R=m/N$ and $a=1$. Thus
+$$
+             D=N/R\to\infty,\qquad m/(NR)\to a.
+$$
+Changing variables in the Gaussian conjugation of §4 to $u_i=\sqrt D X_i$ gives
+$$
+ e=\frac{b_m(N)+N/4}{ND}
+   =\frac1N\int\left(\frac12|\nabla\psi|^2+
+             \sum_i V(u_i/D)|\psi|^2\right)du,\qquad V(y)=y^2/8,       \tag{2}
+$$
+where $\psi$ now denotes the normalized rescaled wave function. By §3, $e$ stays bounded above and away from zero in either regime with fixed $a$. We will transfer the lower limit of $e$ along any sequence to an upper bound along every other sequence in the same regime with the same $a$. Use primes for the former, called the source, and no primes for the latter, called the target.
+
+### Two cell estimates
+
+For a normalized function $v$ on $(0,L)^n$ consider particles sampled with density $|v|^2$. No boundary condition is imposed. Write $E=\frac12\int |\nabla v|^2$ and let $J_v$ be their expected number of inversions, in label order. With absolute constants,
+$$
+            1\lesssim\frac{1+J_v/n}{n}\left(1+L\sqrt{E/n}\right).
+                                                                  \tag{3}
+$$
+Indeed, take $k=\lceil 32(1+J_v/n)\rceil$. If $k\ge n/16$ the inequality holds at once. Otherwise use the prediction intervals of §3 with $n$ in place of $N$. The expected number of rank errors of size at least $k$ is at most $2J_v/k\le n/16$. The sum of the central interval lengths is at most $(2k+1)L$ deterministically. Thus a uniform index has probability bounded below of being central and inside its predicted interval of length $O(kL/n)$. On a slice use
+$$
+         \|w\|_\infty^2\le L^{-1}\|w\|_2^2+2\|w\|_2\|w'\|_2,
+$$
+then integrate and average as in §3 to get (3).
+
+Second, given $0<\eta<1/10$, we can change $v$ into a normalized function with zero trace on every outside face of the **same** cube by a common increasing coordinate change. All pair order probabilities are preserved and its kinetic energy is at most
+$$
+                    (1+C\eta)E+C_\eta n/L^2.                       \tag{4}
+$$
+For one coordinate take $q(x)=\min(1,(\operatorname{dist}(x,\{0,L\})/(\eta L))^{3/4})$, and set $y=\int_0^x dt/q(t)$. Replace $w(x)$ by $\sqrt{q(x)}w(x)$ in the $y$ variable, an isometry. The trace is zero at both ends. The integral of the squared new derivative is
+$$
+        \int_0^L |q w'+q'w/2|^2 dx .
+$$
+Here $\int|q'|^2\le C/(\eta L)$, so the slice estimate above and Young's inequality bound this by $(1+C\eta)\|w'\|_2^2+C_\eta L^{-2}\|w\|_2^2$. The new interval has length $(1+6\eta)L$. Compressing it back to length $L$ costs a factor $(1+6\eta)^2$ in kinetic energy. Tensoring these isometries yields (4), first for smooth functions and then by density.
+
+We will use also the following elementary marginalization. If some coordinates are dropped, replacing a wave function by the square root of the marginal density of the remaining coordinates does not increase the kinetic energy in any remaining coordinate. This follows by differentiation of the Hilbert-space norm in the dropped variables. It preserves any zero outside trace in a remaining coordinate, by the same argument applied after extension by zero.
+
+### Preparing source cells
+
+Fix small $\eta>0$. Choose $L$ large enough that the last error in (4) is at most $\eta n$. Partition the source line into intervals of length $L$. Under $|\psi'|^2$ (prime indicating the source), condition on each particle's interval. In each interval take the square root of the conditional marginal density, keeping the labels in their original relative order, and translate to $(0,L)$. Thus each interval carries a probability law of cell states $(n,v)$, including the empty cell. The sum of the expected occupancies is $N'$. The sum of expected cell kinetic energies is at most the source kinetic energy by restriction and marginalization. The sum of expected within-cell inversion counts is at most $m'$ since these pairs are disjoint subsets of all pairs. These are inequalities in expectation only, which is enough here.
+
+Replace by empty states all cells outside $[-TD',TD']$ (including partial boundary cells), choosing $T$ sufficiently large. The expected lost mass is at most $\eta^2N'$ by the potential bound in (2) for large $D'$. We may also replace all states having $n>KR'$ by empty states at an additional expected loss at most $\eta^2 N'$ for sufficiently large fixed $K$. In fact states with $J_v>A nR'$ contribute mass at most $m'/(AR')$. Choose $A$ large first. On the other discarded states (3) implies $E/n\ge c(K/(LA))^2$ for $K$ sufficiently large compared to $A\ge1$, so their mass is controlled by the total kinetic energy. Finally apply (4) to every remaining state. This preserves intra-cell inversions and increases the total expected kinetic energy by $O(\eta N')$, with constants depending at most on a common bound for $e'$.
+
+### Sampling the target cells
+
+Take source systems along a subsequence realizing their lower limit. For every target system take a sufficiently far source along it so that $D'\ge D$ and $R'\ge R$. This is possible in both regimes. In the macroscopic variable $u/D$ partition $[-T,T]$ into finitely many intervals of equal length $h$ so small that $V$ oscillates by at most $\eta$ on each. Use the same partition in $u'/D'$. Assign cells by their centers, retaining only whole cells inside the respective outer windows. In each block the counts of available cells (including empty ones) are $hD/L+O(1)$ and $hD'/L+O(1)$.
+
+Independently for each target cell choose a uniform source cell in its block and draw its prepared state. Retain each of the $n$ particles independently with probability
+$$
+                          p=(1-\eta)R/R'.
+$$
+Take the marginal square root and relabel in relative order. This multiplies occupancy in expectation by $p$, kinetic energy by at most $p$, and expected inversions by exactly $p^2$. If the new size exceeds $K_1 R$, set the state to empty. Choose $K_1$ sufficiently large that this costs at most $\eta^2 N$ in total expected occupancy. Indeed the binomial second moment is at most $np(1+KR)$, so the lost expectation per state is at most $np(1+K)/K_1$ for $R\ge1$.
+
+Write $M$ for the resulting total size, $J$ for the sum of the states' expected inversion counts, and $H$ for total kinetic plus potential energy in their target positions. With expectations over these independent choices, for large target systems,
+$$
+ \begin{split}
+ (1-\eta-4\eta^2)N&\le\mathbf E M\le (1-\eta+o(1))N,\\
+ \mathbf E J &\le ((1-\eta)^2 a+o(1))NR,\\
+ \mathbf E H &\le (e'+O(\eta)+o(1))N .
+ \end{split}                                                     \tag{5}
+$$
+Indeed the sampling factor for sums is $(1+o(1))D/D'$ in every block. Multiplying it by $pN'$ gives $(1-\eta+o(1))N$, and multiplying by $p^2m'$ gives the second line. In moving potential terms from source to target the per-particle change is bounded by $\eta+o(1)$ from the block choice and the vanishing macroscopic cell width. This applies also to changes of position within the same cell in (4).
+
+There are $O_{T,L}(D)$ independent states with sizes at most $K_1 R$ and expected inversion counts at most $K_1^2 R^2$. Hence $(M-\mathbf E M)/N$ and $(J-\mathbf E J)/(NR)$ tend to zero in probability by the variance bound. Condition on both errors being at most $\eta^2\min(1,a)$ in absolute value. The probability tends to one, so by nonnegativity one can choose a deterministic outcome in this event with $H\le(e'+O(\eta)+o(1))N$.
+
+### Filling the gap and enforcing the constraint
+
+There are between zero and $(\eta+6\eta^2)N$ missing particles for sufficiently large systems. Insert extra cells of unit length at a cell boundary nearest zero, translating cells on the right to make space. Put the missing particles in groups of size at most $\lfloor R\rfloor$, using one cell per group with independent copies of a fixed normalized smooth bump supported inside. The displacement in macroscopic units is $O(\eta)+O(1/D)$, so the increase in old potential energy is $O(\eta N)+o(N)$ by Cauchy–Schwarz and (5). The new particles cost $O(\eta N)$ energy. Give all cells successive labels in spatial order, keeping the relative labels within each. Take the product of the cell wave functions extended by zero. Its total kinetic plus potential energy is at most $(e'+O(\eta)+o(1))N$.
+
+All cross-cell inversions are excluded. The extra groups contribute zero inversions for $R=1$ and at most $(\eta+6\eta^2)NR/2$ for $R\to\infty$, when $a=1$. By (5) with the chosen errors, the expected inversion count under the squared product is thus at most $m-c_a\eta NR$ for small fixed $\eta$ and large systems. We still have to enforce a hard bound.
+
+Use a smooth $0\le\chi\le1$ equal to one on $[0,\infty)$ and zero on $(-\infty,-\delta]$, with $|\chi'|\le C/\delta$. Replace the within-cell inversion count by the sum of $\chi(u_i-u_j)$ over the corresponding pairs $i<j$. The increase in expectation is at most $C\delta K_1 NR$, by the slice bound $\|w\|_\infty^2\le2\|w\|_2\|w'\|_2$ on the line for each first coordinate, summing over at most $K_1R$ partners and applying Cauchy–Schwarz using the total kinetic bound. Fix $\delta$ so small this uses at most a quarter of the slack. The smoothed count divided by $NR$ has variance $O(1/D)$ with constants fixed, again by independence of the cells and their size bounds. Multiply the product by a smooth cutoff of this normalized count, equal to one up to $m/(NR)-c_a\eta/2$ and zero from $m/(NR)-c_a\eta/4$ onwards. The resulting squared norm tends to one, and derivatives hitting the cutoff have total squared norm $O(1/N)$ since each coordinate derivative is $O(1/N)$. The result is a valid Dirichlet trial function. Indeed on the product of the open cell intervals the cutoff ensures the survival constraint even counting ties, and the original product has zero outside trace. Approximating it in Sobolev norm by smooth compactly supported functions there and multiplying by the same cutoff gives interior tests.
+
+The Rayleigh quotient in (2) gives $\limsup e\le\liminf e'+O(\eta)$. All constants in this final error are independent of $\eta$ (the other parameters were fixed before the system sizes went to infinity). Sending $\eta\downarrow0$ proves the two limits.
+
+## 6. Variational formulas without particle limits
+
+### Linear budgets
+
+Use a finite partition of a bounded macroscopic interval, with zero densities outside it. Choose a common $L>0$. On each block prescribe a finite probability mixture of cell states $(n,v)$, $n\ge1$ and $v$ normalized in $H^1_0((0,L)^n)$ in the sense $\|v\|_2=1$, also allowing the empty state. Use the cell quantities $E,J_v$ of §5, zero in the empty state. With piecewise constant densities
+$$
+             (\rho,k,j)=\mathbf E(n,E,J_v)/L
+$$
+define the value $\int_{\mathbb R}(k+\rho V)\,dy$. Then $F(a)$ is the infimum of these values under $\int\rho=1$ and $\int j\le a$.
+
+For the upper bound on $F(a)$, repeat the sampling proof of §5 with $R=1$, using the specified mixture directly in each cell according to its macroscopic center. The sums of expected counts, energy and inversions divided by $N$ converge to the displayed integrals by Riemann summation. The cell populations are uniformly bounded. Thinning at $1-\eta$ and then filling in single particles as there gives the bound on taking $\eta\downarrow0$.
+
+For the reverse bound use the prepared states of §5 from systems with $R'=1$ and thin at $1-\eta$ to ensure $\int j\le a$. Take one block of width $L/N'$ per source cell at its rescaled location. There are finitely many cells and the mixtures may be made finite. Indeed for any common occupancy $n$, replace the random state by the square root of the mixture of its squared densities, retaining the relative label order. This preserves $J_v$ in expectation and does not increase energy, by the Hilbert-space norm inequality. The missing mass $q=1-\int\rho$ is $O(\eta)$. The value is at most $e'+O(\eta)+o(1)$ by the cell estimates and vanishing potential oscillation. To fill the missing mass with the same $L\ge1$, use a block of length $qL/\lfloor L\rfloor$ at zero with $\lfloor L\rfloor$ particles in ordered disjoint unit intervals in each cell using fixed smooth bump functions. Translate the blocks to the right of zero to make space. The cost is $O(q)$ as in §5 and no inversions are added. This gives the reverse bound on taking limits.
+
+### Intermediate budgets
+
+Use probability laws $\pi(ds,dx)=ds\,u_s(x)^2dx$ on $[0,1]^2$ with uniform first marginal, $u_s\ge0$ in $H^1_0(0,1)$ for almost every $s$, and finite kinetic energy $T(\pi)=\tfrac12\int\int |u_s'(x)|^2 dx\,ds$. Put
+$$
+ g=\inf_{\pi} \mathcal I(\pi)^2 T(\pi).
+$$
+Then
+$$
+ C_*=\inf_{\rho\ge0,\ \int_{\mathbb R}\rho=1}
+         \left\{g\left(\int_{\mathbb R}\rho^{5/3}\right)^3
+                         +\int_{\mathbb R}\rho(y)V(y)\,dy\right\}.       \tag{6}
+$$
+In particular $g>0$ since $C_*>0$.
+
+To prove this, use $C_*=\lim_{\alpha\downarrow0}\alpha\mathcal E(\alpha)$. In (1) conjugate by $\sqrt\varphi$ then rescale to $y=\sqrt\alpha x$. Thus $\alpha\mathcal E(\alpha)+\alpha/4$ is the infimum of
+$$
+                \alpha^2 T(\nu)+\int V(y)d\nu(s,y)
+$$
+over laws as above on $[0,1]\times\mathbb R$ with $\mathcal I(\nu)\le\alpha$. The identity follows by the same integration by parts as in §4, with the energy and second moment finite by Gaussian Sobolev approximation or the entropy bound.
+
+Take near minimizers with bounded displayed cost. Partition the $y$-axis into intervals of fixed length $\ell$. On each interval of mass $r>0$ take the conditional joint law, transforming its first coordinate by its own conditional distribution function. This preserves the order almost surely and makes that coordinate uniform since its law is absolutely continuous. Its conditional quantile recovers the old coordinate almost surely. Thus the mass-weighted sum of these conditional kinetic energies is the original kinetic energy, by restricting the square roots and renormalizing. Write $I$ for the conditional inversion probability in each cell. We have $\sum r^2 I\le\alpha$, and $I>0$ by the overlap argument of §2. Use the one-coordinate change (4) on each cell with $L=\ell$, then rescale to unit length. The change preserves $I$. Hence
+$$
+  (1+C\eta)\alpha^2 T(\nu)+C_\eta\alpha^2/\ell^2
+       \ \ge\ g\sum\frac{r\alpha^2}{\ell^2 I^2}
+       \ \ge\ g\left(\sum r^{5/3}\ell^{-2/3}\right)^3 .
+$$
+The second step is Hölder with $\sum r^2 I/\alpha\le1$. For the density equal to $r/\ell$ in each cell, the last expression equals the first term of (6), and its potential integral differs from the original by $O(\ell+\ell^2)$ using the bounded second moment. Let $\alpha\downarrow0$, then $\ell,\eta\downarrow0$ for the lower bound.
+
+For the upper bound it suffices to take $\rho$ constant on finitely many bounded intervals and zero elsewhere, by truncation, averaging and normalization. On each positive block write $\rho$ for its value, $S=\int\rho^{5/3}$ and $b=\rho^{2/3}/S$. Fix a unit trial law $\pi$ for $g$ with $I=\mathcal I(\pi)>0$. Partition each block into equal cells of length at most $\alpha b/(\rho I)$, rounding the required number upwards, so the lengths are asymptotic to this bound. Give each cell of length $\ell$ mass $r=\ell\rho$, and place a copy of $\pi$ in it with its first coordinate scaled to a subinterval of length $r$ in $[0,1]$. Assign these subintervals successively in spatial order. The total inversion probability is $\sum r^2 I\le\alpha\sum r b=\alpha$. The potential term tends to $\int\rho V$ and the scaled kinetic term tends to
+$$
+     I^2 T(\pi)\int \rho^3/b^2=I^2 T(\pi) S^3 ,
+$$
+since each copy costs $\alpha^2 r T(\pi)/\ell^2$. Taking infima proves (6).
+
+The outer minimum in (6) can be taken explicitly. For
+$$
+ R^4=\frac{16000g}{81\pi^2},\qquad
+ \rho_0(y)=\frac{8}{3\pi R}(1-y^2/R^2)_+^{3/2},
+$$
+we have $\int\rho_0=1$, $\int y^2\rho_0=R^2/6$ and $(\int\rho_0^{5/3})^3=1000/(243\pi^2 R^2)$ by beta integrals. The functional is convex. Its first variation at this density is $5g(\int\rho_0^{5/3})^2\rho_0(y)^{2/3}+y^2/8$, equal to $R^2/8$ on the support and at least that elsewhere. The supporting tangent inequality integrated against any competing density of mass one proves optimality. Thus $C_*=R^2/24=5\sqrt{10g}/(27\pi)$. The inner constant $g$ remains variational.

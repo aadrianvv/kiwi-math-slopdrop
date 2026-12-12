@@ -4,7 +4,7 @@ Keep the notation of [the central proof](inversion.md). Let $p_N$ denote the pro
 $$
              \log b_m(N)\sim\log p_N.
 $$
-In the moderate range $z=o(\sqrt N)$ both logarithms are equivalent to $-z^2/2$. This gives the logarithmic rate only. Complete reversal admits a more precise equivalent.
+In the moderate range $z=o(\sqrt N)$ both logarithms are equivalent to $-z^2/2$. This gives the logarithmic rate only. The [Gaussian equivalent](relative.md) improves this for $z=o((N/\log^3 N)^{1/4})$. There are also equivalents for [complete reversal](reversal.md) and [linear budgets near reversal](linear.md).
 
 Write $P_N$ for the stationary probability that the threshold is attained anywhere in the unit time interval. Certainly $P_N\ge p_N$. By the transfer inequality, once $P_N\to0$, $b_m(N)\asymp P_N$.
 
