@@ -65,6 +65,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 3 | [The high-density booksize profile](early/densebooks/PROOF.md) | First correction throughout high-density Turán intervals and [exact limiting value](early/densebooks/EXACT.md) above threshold through $w\le1-\epsilon$ for sufficiently large $r$. |
 | 3 | [Avoiding the bottom ranks](early/laggard/bottom.md) | Every $k=o(n)$ and fixed variance ratio $\rho$, with a [first correction](early/laggard/crossover.md) of $(\log k)/(\pi\rho^{3/2}k)$ for the limiting constants. |
 | 3 | [Splitting near an absorbing endpoint](early/fractional/splitting.md) | Boundary equivalent, power saving and successful exit-time limit, including every fixed real moment. |
+| 3 | [Extremal extension counts at sparse edge counts](early/extensions/components.md) | Bounded exceptional components, classification and eventual periodic factors for the maximum with few incomparabilities and minimum with few comparabilities. |
 | 4 | [First-order Mahler numbers](transcendence/PROOF.md) | Rationality and base independence in the affine inhomogeneous case. |
 | 4 | [Bipartite sandpile groups](algebranew/PROOF.md) | Remaining prime 2 case of FKSW Conjecture 1.3, joint law with degree residues and a determinacy obstruction. |
 | 4 | [Johnson metric dimension](extremal26/PROOF.md) | Leading coefficient with bounded error for every fixed subset size. Includes the explicit five-subset case. |
@@ -109,6 +110,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 12 | [Random interval orders](early/extensions/interval.md) | Almost sure normalized root $1/4$ for the 2016 question on independent endpoints. |
 | 12 | [Weighted constant cross intersections](early/acz/weighted.md) | Sharp product and equality classification in terms of the minimum cardinality realizing the prescribed sum among all subsets. |
 | 12 | [Majority persistence](early/ranks/majority.md) | One-dimensional variational rate for fixed fractions and a sharp moderate-deviation coefficient. |
+| 12 | [Fishburn’s prescribed antichain](early/extensions/antichain.md) | Exponential rate of failure for every fixed size via a finite variational problem, evaluated for triples. The finite optimization remains open. |
 | 14 | [Coplanarity thresholds](extremal/six.md) | Five and six points forced in ambient dimension five. |
 | 14 | [Binary extension complexity](polyhedral/PROOF.md) | Dimension 31 and complexity 52 with a square costing at most 103. Lee already reports binary non-additivity. |
 | 14 | [Metric quadratic discrepancy](early/quadratics/PROOF.md) | Simultaneous lower coefficients and shifted windows in any fixed dimension. Two-sided bounds up to logarithms for arbitrary prescribed perturbations with [one](early/quadratics/onereal.md) or [two](early/quadratics/perturbation.md) random coefficients. |

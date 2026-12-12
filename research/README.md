@@ -506,6 +506,14 @@ The [exit theorem](early/fractional/splitting.md) gives the fractional Brownian 
 
 The [two-sided proof](early/fractional/bilateral.md) strengthens known exponents to equivalents with power savings for fractional Brownian motion and its integral. For the [three arcsine functionals](early/fractional/arcsine.md) the probability of a value below $x$ is $c x^{1-H}(1+O(x^\delta))$. We obtain density estimates for the time of the maximum and last zero, and a relative local limit for the grid maximum time. See the [comparison with earlier results](early/fractional/bilateral-prior.md).
 
+## 106. Sparse comparability and incomparability graphs
+
+For [Fishburn and Trotter (1992)](https://doi.org/10.1016/0012-365X(92)90036-F) the [component theorem](early/extensions/components.md) treats the maximum number of linear extensions with few incomparable pairs. It also treats the minimum with few comparable pairs. For linearly many such pairs a bounded exceptional set suffices to classify all optimizers. The enumeration bound is theoretical. See the [earlier sparse regime](early/extensions/linear.md) and [source notes](early/extensions/component-prior.md).
+
+## 107. Forcing a prescribed order on an antichain
+
+The [entropy proof](early/extensions/antichain.md) treats the failure probability in [Fishburn's antichain problem](https://doi.org/10.1023/A:1006191313973) up to polynomial factors for every fixed antichain size. For three marked points and $N$ additional points the minimum failure probability is $(4/(3\sqrt3))^{N+O(\log N)}$. See the [scope and priority notes](early/extensions/component-prior.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
