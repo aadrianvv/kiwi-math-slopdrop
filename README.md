@@ -51,7 +51,7 @@ Rigorous pruning, prior-art/scope triage, and repository organization and docume
 <tbody>
 <tr><td><a href="RANKING.md#band-1">1. Flagships</a></td><td align="right"><b>10</b></td><td align="right">0</td><td align="right">2</td><td align="right">0</td><td align="right">8</td></tr>
 <tr><td><a href="RANKING.md#band-2">2. Major advances</a></td><td align="right"><b>28</b></td><td align="right">8</td><td align="right">3</td><td align="right">0</td><td align="right">17</td></tr>
-<tr><td><a href="RANKING.md#band-3">3. Strong general results</a></td><td align="right"><b>40</b></td><td align="right">21</td><td align="right">2</td><td align="right">2</td><td align="right">15</td></tr>
+<tr><td><a href="RANKING.md#band-3">3. Strong general results</a></td><td align="right"><b>40</b></td><td align="right">20</td><td align="right">2</td><td align="right">2</td><td align="right">16</td></tr>
 <tr><td><a href="RANKING.md#band-4">4. Strong scoped advances</a></td><td align="right"><b>21</b></td><td align="right">12</td><td align="right">6</td><td align="right">1</td><td align="right">2</td></tr>
 <tr><td><a href="RANKING.md#band-5">5. Strong specialized results</a></td><td align="right"><b>22</b></td><td align="right">21</td><td align="right">0</td><td align="right">0</td><td align="right">1</td></tr>
 <tr><td><a href="RANKING.md#band-6">6. Substantial contributions</a></td><td align="right"><b>39</b></td><td align="right">34</td><td align="right">2</td><td align="right">1</td><td align="right">2</td></tr>
@@ -60,7 +60,7 @@ Rigorous pruning, prior-art/scope triage, and repository organization and docume
 <tr><td><a href="RANKING.md#band-9">9. Focused refinements</a></td><td align="right"><b>29</b></td><td align="right">28</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="RANKING.md#band-10">10. Narrow exact results</a></td><td align="right"><b>14</b></td><td align="right">14</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="RANKING.md#band-11">11. Companions and limited advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>All ranked contributions</b></td><td align="right"><b>266</b></td><td align="right">193</td><td align="right">22</td><td align="right">5</td><td align="right">46</td></tr>
+<tr><td><b>All ranked contributions</b></td><td align="right"><b>266</b></td><td align="right">192</td><td align="right">22</td><td align="right">5</td><td align="right">47</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -145,7 +145,7 @@ One line per ranked contribution: 241 standalone entries and 25 contribution gro
 | **59.** [The sharp worst-case norm of a compressed random permutation](results/analysis-probability-and-optimization/wave-42-6-random-permutation-compression/PROOF.md) | W42.6 | ✅ | [✓](review/reports/wave-42-6.md) |
 | **59.** [A uniform additive constant in online component stopping on trees](results/graphs-and-algorithms/wave-32-7-lason-online-tree-components-constant/PROOF.md) | W32.7 | ⬜ | [✓](review/reports/wave-32-7.md) |
 | **59.** [Log-free Omega(H^(3/2)) lower and O(H^2) upper bounds on sumset-race diameter](partials/audit-b8-sumset-race-diameter-bounds/PROOF.md) | A·B8 | ⬜ | [✓](review/reports/audit-b8.md) |
-| **59.** [Low-rank Speyer positivity through five; cubic through six](projects/speyer-g-polynomial-and-panzer-n2/proofs/low-rank.md) | P2c | ⚙️ | [✓](review/reports/p2c.md) |
+| **59.** [Low-rank Speyer positivity through five; cubic through six](projects/speyer-g-polynomial-and-panzer-n2/proofs/low-rank.md) | P2c | ✅ | [✓](review/reports/p2c.md) |
 | **63.** [The Feigenbaum empirical spectral distribution has a continuous limit](results/graphs-and-algorithms/wave-11-f-feigenbaum-spectral-limit/PROOF.md) | W11.F | ✅ | [✓](review/reports/wave-11-f.md) |
 | **63.** [The leading logarithm of the number of minimally strong digraphs](partials/wave-46-8-minimally-strong-digraph-log-asymptotics/PROOF.md) | W46.8 | ⚙️ | [✓](review/reports/wave-46-8.md) |
 | **63.** [First-cut obstructions for colorful convex partitions](projects/colorful-convex-partitions/06-three-group-obstruction-and-dimension-lift.md) | P1c | 🖥️ | [✓](review/reports/p1c.md) |
@@ -426,7 +426,7 @@ The second command runs every bundled Python check once with no arguments and re
 | ID | Project | Target Problem | Core Scope | Status |
 |---|---|---|---|:---:|
 | [**P1**](projects/colorful-convex-partitions/README.md) | **[Colorful Convex Partitions (Holmsen–Kynčl–Valculescu)](projects/colorful-convex-partitions/README.md)** | [Holmsen–Kynčl–Valculescu (2016), Conj. 3 (arXiv:1602.02264)](https://arxiv.org/abs/1602.02264) | Prime-group existence for all feasible finite profiles, new 3D coverage regimes, clustered-majority theorem, and exact first-cut binary recursion obstructions. | 🖥️ |
-| [**P2**](projects/speyer-g-polynomial-and-panzer-n2/README.md) | **[Speyer’s g-Polynomial Positivity & Panzer’s N₂ Formulas](projects/speyer-g-polynomial-and-panzer-n2/README.md)** | [Speyer (2006/2009, arXiv:math/0603551); Fink–Shaw–Speyer (2024); Panzer (2025, arXiv:2506.18788)](https://arxiv.org/abs/math/0603551) | Quadratic nonnegativity and connected-minor monotonicity for all matroids, nominal penultimate nonnegativity, proposed rank/corank <= 6 positivity and balanced antepenultimate nonnegativity (full rank-six quartic & balanced local steps pending specialist review), and uniform proofs of Panzer’s N₂ formulas for K_{3,n}, K_{1,1,1,n}, and K_n. | 🖥️ |
+| [**P2**](projects/speyer-g-polynomial-and-panzer-n2/README.md) | **[Speyer’s g-Polynomial Positivity & Panzer’s N₂ Formulas](projects/speyer-g-polynomial-and-panzer-n2/README.md)** | [Speyer (2006/2009, arXiv:math/0603551); Fink–Shaw–Speyer (2024); Panzer (2025, arXiv:2506.18788)](https://arxiv.org/abs/math/0603551) | Quadratic nonnegativity and connected-minor monotonicity for all matroids, nominal penultimate nonnegativity, coefficientwise positivity through nominal degree five and cubic nonnegativity through six, and uniform proofs of Panzer’s N₂ formulas for K_{3,n}, K_{1,1,1,n}, and K_n. The rank-six quartic and balanced antepenultimate remain proposed. | 🖥️ |
 | [**P3**](projects/sarkozy-sos-problem-7-1/README.md) | **[Sárközy–Sós Problem 7.1 (Eventually Constant Ordered Representations)](projects/sarkozy-sos-problem-7-1/README.md)** | [Sárközy–Sós Problem 7.1 (cf. Hegarty 2008, Cilleruelo–Rué 2009, Rué–Spiegel 2020, Táfula 2026)](https://arxiv.org/abs/1802.07597) | Classification of positive coefficient lists in every arity >= 3 with attainable constants and onset algorithm, ordered zero-total existence & sharp large-constant divisor, signed lengths 2–4 outside the named opposite-pair family, and c >= 88 lower bound in the loopless quartic progression. | 🖥️ |
 
 ---

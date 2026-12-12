@@ -1,6 +1,6 @@
 > **Project ID:** `P2` · **Shelf:** Deep Project Packet · **Field:** Posets, set systems and topology
 > **Primary Source:** [Speyer (2006/2009, arXiv:math/0603551); Fink–Shaw–Speyer (2024); Panzer (2025, arXiv:2506.18788)](https://arxiv.org/abs/math/0603551)
-> **Verification Status:** Mixed by result. The full quadratic and nominal penultimate results are checked in Lean 4; see the linked proof rows. Other parts have separate evidence and scope.
+> **Verification Status:** Mixed by result. The full quadratic, nominal penultimate, and low-rank results in the table are checked in Lean 4; see the linked proof rows. Other parts have separate evidence and scope.
 > **Archive note:** The three replay `.zip` archives inside `finite/` (~12 MB compressed) unpack to roughly 59 MB of finite verification logs and catalogues.
 > **Release Scope & Prior-Work Credit (2026-12-09 Literature Review):** Bibliography fixed from earlier mangled arXiv ID to Speyer (arXiv:math/0603551) and Panzer (arXiv:2506.18788 §§3–4). Credits Fink–Shaw–Speyer v2 (arXiv:2411.19521v2), Berget–Fink (arXiv:2412.11759), and Gao–Xie (2026, arXiv:2609.35550) for nominal top, conditional consequences, split matroids, and known small rank/corank. Here d = min(rank, corank); Panzer’s N₂ formulas are prior predictions/computations (our contribution is proposed uniform proofs). Full all-rank Speyer positivity is NOT claimed.
 >
@@ -17,7 +17,7 @@ This edition contains proofs, their necessary lemmas, and a verification record.
 | An exact positive clone-block recursion, hence reduction to clone-free minimal counterexamples | [Interchangeable blocks](proofs/clone-recursion.md) |
 | The quadratic coefficient is nonnegative for every matroid and monotone under connected minors | [Quadratic coefficient](proofs/quadratic.md) · [✅ Lean](../../formalization/KiwiLean/SpeyerP2aFull.lean) |
 | The nominal penultimate coefficient is nonnegative in every rank and corank | [Penultimate coefficient](proofs/penultimate.md) · [✅ Lean](../../formalization/KiwiLean/SpeyerP2bFull.lean) |
-| All coefficients are nonnegative if rank or corank is at most five; the cubic is nonnegative through rank or corank six | [Low-rank consequences](proofs/low-rank.md) |
+| All coefficients are nonnegative if rank or corank is at most five; the cubic is nonnegative through rank or corank six | [Low-rank consequences](proofs/low-rank.md) · [✅ Lean](../../formalization/KiwiLean/SpeyerP2cFull.lean) |
 | **Proposed:** nonnegativity of the remaining quartic in rank or corank six | [Rank-six proof draft and dependency map](rank-six/rank-six-audit-map.md) |
 | **Proposed:** nominal antepenultimate nonnegativity for balanced matroids | [Balanced theorem and proof chain](balanced/README.md) |
 | Crowding gives a zero certificate in every coefficient degree | [Crowding vanishing](proofs/crowding.md) |

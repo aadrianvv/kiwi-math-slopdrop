@@ -2,6 +2,11 @@
 
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/p2c.md)
 
+**Lean 4 (✅):** [`speyer_small_nominal_degree_nonnegative`](../../../formalization/KiwiLean/SpeyerP2cFull.lean)
+checks both clauses below, using the verified nominal penultimate theorem and a direct
+circuit-elimination proof of the rank-six bound. Only `propext`, `Classical.choice`, and
+`Quot.sound` are used. [Replay](../../../formalization/replays/check-speyer-p2c.sh).
+
 ## Statement
 
 Let $`M`$ be a matroid on $`n`$ elements of rank $`r`$ and corank $`c=n-r`$, let $`g_M(t)`$ be Speyer's $`g`$-polynomial (normalised as in Fink–Shaw–Speyer §1; facts (G1)–(G6) of the [quadratic proof](quadratic.md#setup-and-notation)), $`g_i(M)=[t^i]g_M(t)`$, and $`d=\min(r,c)`$.

@@ -13,6 +13,16 @@
 
 To rerun the included symbolic calculation, use `node checks/panzer-n2.mjs` from the packet root. The other replay counts above refer to runs of the previously delivered broader archive; their results were not used as substitutes for the proofs.
 
+## Lean replay of the ranked Speyer theorems
+
+The full [quadratic](../../formalization/KiwiLean/SpeyerP2aFull.lean),
+[nominal penultimate](../../formalization/KiwiLean/SpeyerP2bFull.lean), and
+[low-rank](../../formalization/KiwiLean/SpeyerP2cFull.lean) statements are now available for the
+actual basis-cone g-polynomial. The P2b and P2c headline proofs use only Lean's standard
+axioms and no external finite certificate. See the [proof map and replay commands](../../formalization/SPEYER-P2BC-SCOPE.md).
+The proposed rank-six quartic and balanced antepenultimate statements below are not consequences
+of these formalizations.
+
 ## Completed follow-up checks
 
 - **Proposed (not independently cleared):** See the [rank-six quartic verification update](rank-six/rank-six-verification-update-2026-12-09.md) for the repairs and coverage checks. The integrated proof remains proposed. The discarded four-petal classification is not a premise. The balanced antepenultimate argument remains a separate proposed item, pending specialist review of its local specialization steps.
