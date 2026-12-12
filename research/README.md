@@ -468,6 +468,12 @@ The [occupation argument](early/ranks/occupation.md) and [first correction](earl
 
 The [compact transition proof](early/fractional/FBM.md) addresses [Aurzada and Baumgarten (2013), p. 2](https://arxiv.org/pdf/1301.0424#page=2). It proposes $C_HT^{-(1-H)}(1+O_H(T^{-\delta_H}))$ with $C_H,\delta_H>0$ for every fixed $0<H<1$. Molchan proved the exponent and Mönch already gives the equivalent for $H<1/2$. The [barrier argument](early/fractional/moving.md) includes integer monitoring and subcritical moving boundaries. See [the historical comparison](early/fractional/PRIOR.md).
 
+## 97. Inversions and the first reversal of a particle ordering
+
+The [central-window proof](early/inversions/inversion.md) identifies the limiting persistence exponent in [Ben-Naim (2010), Eqs. (27)–(29)](https://arxiv.org/abs/1010.2563). The proposed circular-cone function is strictly too small at every finite standardized threshold. At $z=-1$ this changes the conclusion about finiteness of the mean passage time for large particle counts. The [lower thresholds](early/inversions/hard.md) include a variational principle and the ordered-chamber equivalent for sublinear inversion budgets. The [upper tail](early/inversions/upper.md) gives a logarithmic equivalent.
+
+For [first reversal](early/inversions/reversal.md) the proposed equivalent for the exponent is $K(1)N^4/(4N!)$ with the orthant constant from §90. A [surface estimate](early/inversions/separate.md) separates the coefficient strictly from (30). A [separate calculation](early/inversions/cone.md) evaluates the circular cone of exactly equal solid angle. See [sources and checks](early/inversions/PRIOR.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.

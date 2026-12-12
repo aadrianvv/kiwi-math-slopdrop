@@ -159,3 +159,5 @@ At $t_*$, the vector of positions divided by $\sqrt{t_*}$ has independent unit-v
 See also the [uniform relative estimate for the orthant](orthant.md) for all times and arbitrary nonnegative starts other than the zero vector.
 
 For the associated occupation problem see [the uniform profile](occupation-profile.md).
+
+The same constant $K(1)$ governs [first reversal of particle order](../inversions/reversal.md). A [test on the faces](../inversions/separate.md) gives $K(1)\ge 1/(\pi^2/2+\pi)$.
