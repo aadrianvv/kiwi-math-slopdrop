@@ -324,7 +324,7 @@ Let $P(n,n)$ be the chance that two independent uniform permutations of $n$ lett
 
 ## 62. Increasing subsequences and monotone restrictions (2014–16)
 
-For Angel, Balka and Peres, Question 5.1, the [occupation estimate](early/walks/PROOF.md) and [refinement](early/walks/extra.md) propose an upper bound $O_X(\sqrt n\log^2 n)$ in expectation. The simple walk has a known lower bound of order $\sqrt n\log n$.
+For Angel, Balka and Peres, Question 5.1, the [occupation estimate](early/walks/PROOF.md) and [refinement](early/walks/extra.md) propose an upper bound $O_X(\sqrt n\log^2 n)$ in expectation. Their simple-walk lower bound has order $\sqrt n\log n$. Section 70 below improves both sides.
 
 For Question 5.2 and the related Brownian questions the [fixed-dimensional argument](early/walks/exponent.md) identifies a common exponent $\gamma_d$ for simple walks and the maximum Hausdorff dimension of a coordinatewise nondecreasing restriction of Brownian motion. The [strict Gaussian gap lemma](early/walks/shear.md) and [block construction](early/walks/universality.md) extend this to all centered walks with a common nonsingular finite covariance, with the exponent depending on the covariance. Strict and weak order give the same exponent. With exponential moments the bounds agree up to powers of $\log n$. The [high-dimensional argument](early/walks/high.md) gives $\gamma_d\sim 1/d$ and matching first-order exponent bounds for general centered walks with identity covariance. The exact values in dimensions $d\ge2$ remain open here. See the [source notes](early/walks/PRIOR.md).
 
@@ -359,6 +359,10 @@ The [envelope argument](early/star/PROOF.md) proposes $c^*>0.06659$, improving t
 ## 69. Curved boundary patches and discrete Helly numbers (2016)
 
 A [partial extension](geom26/curved.md) of the planar argument for Averkov et al., Question 1, treats higher-dimensional polytopes with a positive proportion of separated vertices on smooth uniformly curved patches. For ellipsoids the separation condition after normalization is $n\delta^{d-2}\to\infty$. The unrestricted question in dimensions three and higher remains open.
+
+## 70. Logarithmic corrections for increasing subsequences (2014, 2016)
+
+The [combined result](early/walks/logarithms.md) proposes $L_n=\sqrt n(\log n)^{\theta+o(1)}$ almost surely and the analogous expectation estimate. For the simple walk with weak order $\theta=3/2$ by the [forest construction](early/walks/forest.md) and [occupation estimate](early/walks/clock.md), improving §62. For Gaussian, uniform and Laplace increments we obtain $\theta=3/4$ by [fine-bin counting](early/walks/fine.md) and [sampling the crossings](early/walks/continuous.md). This contradicts the $\sqrt n\log n$ prediction in [Mendonça](https://arxiv.org/abs/1610.02709). The claims leave factors of order $(\log\log n)^{O(1)}$ undetermined. See the [historical notes](early/walks/one-sources.md).
 
 ## Reproduction and overlap checks
 

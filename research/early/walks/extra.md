@@ -1,6 +1,6 @@
 # A refinement to two logarithms
 
-Use the notation of [the walk proof](PROOF.md). We obtain
+The later [clock argument](clock.md) gives an improved bound. Use the notation of [the walk proof](PROOF.md). We obtain
 $$
  \mathbf E L_n\ll_X \sqrt n\,\log^2 n .
 $$

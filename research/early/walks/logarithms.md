@@ -1,0 +1,37 @@
+# The logarithmic powers for increasing subsequences in one-dimensional walks
+
+**Research draft.** Let $S_0=0$ and take a real random walk with iid increments of mean zero and finite positive variance. Let $L_n$ denote the longest weakly increasing subsequence length of $S_0,\ldots,S_{n-1}$. A shift of the observation times by one gives the same distribution by stationary increments. All logarithms are natural.
+
+We propose two different exponents in
+$$
+ L_n=\sqrt n\,(\log n)^{\theta+o(1)}\quad\text{almost surely},
+ \qquad
+ \mathbb E L_n=\sqrt n\,(\log n)^{\theta+o(1)}.
+$$
+
+| Increment law | Proposed $\theta$ | Upper argument | Lower argument |
+|---|---:|---|---|
+| Simple symmetric, or any finite support contained in a multiple of $\mathbb Z$ | $3/2$ | [Monotone occupation](clock.md) | [Ordered forest](forest.md) and the transfer below |
+| Gaussian, Laplace, or any compactly supported law with bounded density | $3/4$ | [Fine bins](fine.md) using the occupation estimate | [Spreading the forest over levels and sampling](continuous.md) |
+
+Here the $o(1)$ in the exponent allows factors bounded above and below by fixed powers of $\log\log n$. The arguments do not give leading constants. The general upper bound with exponent $3/2$ requires only the stated first two moments. The upper bound with exponent $3/4$ holds whenever the density has summable unit-interval essential suprema.
+
+[Angel, Balka and Peres](https://arxiv.org/abs/1407.2860) prove a lower bound of order $\sqrt n\log n$ for the simple walk. The first line improves this and sharpens the answer to their Question 5.1. [Mendonça (2016)](https://arxiv.org/abs/1610.02709) proposed a leading term $(1/e)\sqrt n\log n$ on the basis of simulations with continuous increments. The second line rules this out for all three finite-variance examples in his Table 2, including uniform increments. See the [historical and search notes](one-sources.md).
+
+## Extension to finite support on a lattice through zero
+
+Rescale the support to integers with greatest common divisor one. It has both signs. A possible atom at zero can be dropped for a lower bound. Indeed deleting zero increments gives an independent sequence with the conditioned nonzero law, and with probability tending to one a fixed positive fraction of the increments are nonzero. Any increasing subsequence in the corresponding shorter walk lifts to one of the original walk. We can therefore assume there is no atom at zero.
+
+Use the Brownian coupling of [the continuous lower argument, §2](continuous.md), with the same two-sided exit sampling and the atomic measures $\mu_\pm$. Keep integer units, so the mean time per observation is the positive variance of the increment, denoted by $\sigma^2$. If the steps have absolute value at most $b$, the path between consecutive observations stays within $b$ of the earlier observed position. All observed positions are integers. The skeleton at successive moves of a fixed integer distance $r$ is a simple symmetric walk in units of $r$.
+
+On each selected upward skeleton crossing from $jr$ aim for the **same** observed point $jr$ every time this level occurs. At the first observation strictly after the crossing starts, the displacement from $jr$ is an integer $z$ with $|z|\le2b$. The path has stayed within $2b$ of $jr$ so far. For each of these finitely many $z$ there is a fixed word of allowed increments summing to $-z$. Indeed Bézout gives integer coefficients and there is a zero-sum relation with all coefficients positive, obtained by pairing steps of opposite signs so that each step is used. Add multiples of this relation to achieve nonnegative coefficients. Choose $r$ larger than $3b$ and than every absolute partial position in those words started at $z$ plus $2b$.
+
+Following the corresponding word now has uniformly positive conditional probability. During it the path cannot exit the crossing interval. At the resulting observation at $jr$ it still has probability $1/2$ of exiting upwards. Thus each selected up-step has a uniformly positive conditional chance to supply its target even when we condition on all the skeleton signs, by the same sign-suffix argument as in [§4](continuous.md). No spacing of target observations within a level is needed for weak order.
+
+Use the original terminal allocations from the [forest proof](forest.md) with $w$ the largest power of two below $\eta\sqrt n$ and $N=\lceil Cw^2\rceil$ skeleton steps. Discard if the required excursions do not finish in these $N$ steps. With $C$ large and fixed this gives expected selected count $\gtrsim w(\log w/\log\log w)^{3/2}$ and a deterministic cap at a constant multiple of this quantity. By the preceding paragraph the same statements hold for successful observations. The expected time of the skeleton horizon is $Nr^2$ and the $(n-1)$st observation time exceeds $\sigma^2 n/2$ with probability tending to one. Choose $\eta$ sufficiently small and use Markov's inequality and the cap to discard late output at a cost of at most half the expected score. This proves the matching positive-probability lower bound.
+
+## From positive probability and means to almost sure bounds
+
+In either line of the table, with a fixed positive probability the optimum is at least $c\sqrt n(\log n)^\theta/(\log\log n)^C$. At $n=2^m$, divide the observations into $\lceil(\log m)^2\rceil$ disjoint consecutive blocks of equal length up to rounding. Their internal counts are independent and the full count dominates every one. The probability all fail the lower bound for their size is summable in $m$. Reducing the length in this way costs at most a fixed power of $\log m$.
+
+For the upper bound put $u=\lceil2\mathbb E L_n\rceil$. Stop at the first prefix reaching $u$. Its probability of occurring by the horizon is at most $1/2$. Subsequences split at this index into two parts, and by independence after stopping the remaining count is stochastically bounded by a fresh copy. Hence $\Pr(L_n\ge ju)\le2^{-j}$ by induction. Taking $j=\lceil4\log m\rceil$ is enough for summability. Borel–Cantelli and monotonicity between dyadic sizes prove the assertions.

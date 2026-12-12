@@ -22,6 +22,8 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Multidimensional walks and Brownian restrictions](early/walks/universality.md) | Universal strict and weak exponent for each nonsingular covariance, attained Hausdorff dimension and [high-dimensional equivalent](early/walks/high.md) $1/d$ for identity covariance. |
 | 1 | [Graphical partitions and dominance](early/partitions/PROOF.md) | Pittel’s two rates on the logarithmic scale. A common Gaussian persistence exponent gives both, with one twice the other. |
 | 1 | [Strict bounds for planar monotone restrictions](early/walks/planar-upper.md) | $1/3<\gamma_2<1/2$ for Brownian motion and simple walks. The [lower proof](early/walks/planar-lower.md) improves the greedy construction. Both arguments extend to cone orders. |
+| 1 | [Increasing subsequences of centered walks](early/walks/logarithms.md) | Logarithmic exponent $3/2$ for the weak simple walk, and the same upper exponent at finite variance. Supersedes the previous #2 estimate for the polylogarithmic bound. |
+| 1 | [Increasing subsequences with continuous increments](early/walks/fine.md) | Proposed disproof of Mendonça’s prediction, with [matching exponent](early/walks/continuous.md) $3/4$ for the three original finite-variance examples. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 2 | [Optimal star discrepancy with Poisson correlations](dynamics26/PROOF.md) | Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. |
@@ -29,7 +31,6 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Even cycles versus wheels](early/cycles/PROOF.md) | The exact Ramsey number with any shorter or equal even rim for all sufficiently large cycle lengths. Includes a star-critical result for strictly shorter rims. |
 | 2 | [Large holes in even dimensions](early/holes/valtr.md) | Proposed completion of Valtr’s 2002 conjecture, with a closed-hull extension to bounded unions without general position. |
 | 2 | [Typical discrepancy of random digital nets](early/larcher/uniform.md) | Larcher’s Problem 2 in the finite interpretation, including all confidence levels, prime bases and fixed dimensions at least two. |
-| 2 | [Increasing subsequences of centered walks](early/walks/extra.md) | Angel–Balka–Peres Question 5.1 for finite positive variance, with expectation $O_X(\sqrt n\log^2 n)$. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |
