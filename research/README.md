@@ -542,6 +542,10 @@ For even degree $n$ and independent standard real Gaussian coefficients, the [po
 
 The [comparison proof](early/fractional/order.md) strengthens [Aurzada and Dereich, Theorem 1.4 and Corollaries 1.5–1.6](https://arxiv.org/pdf/1008.0485#page=5). For $n$ integrations the persistence exponent exceeds $3/16$ by order $1/n$ and drops by order $1/n^2$ at the next integration. The proof also gives strict decrease for real orders and separates Riemann–Liouville and fractional Brownian exponents throughout $0<H<1$ except at $H=1/2$. Exact values for higher integer orders remain open. See [prior results and search limitations](early/fractional/order-prior.md).
 
+## 115. The Erdős–Rothschild triangle problem across powers of the deficit
+
+The [entropy formula](early/patterns/PROOF.md) gives a common limit of $8f\gamma(n,f)^2/n^2$ for all $f=n^{a+o(1)}$ outside a countable set of powers $0<a<1$, and identifies the two attainable extremes at each exceptional power. The same finite patterns give a variational exponent for missing pairs in dense bipartite packings of induced matchings. The resulting threshold for $\gamma=o(n/\sqrt f)$ is implicit. This leaves its numerical value, the shapes within later transition windows and the fixed-density question open. See [sources and scope](early/patterns/PRIOR.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
