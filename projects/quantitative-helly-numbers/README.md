@@ -8,12 +8,12 @@ Uniform control in dimension and point count gains value from exact regimes. The
 
 [Supporting notes, data and checks](../../integration/FILES.md#p9)
 
-**✓** links to an AI review. A dash means pending. [Status key](../../README.md#reading-the-tables)
+**✓** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
 | # | Result | ID | Status | ✓ |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 2. Landmark results** (1) | | | |
-| **20.** | [A uniform bound for quantitative lattice Helly numbers](../../projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ⬜ | - |
+| **20.** | [A uniform bound for quantitative lattice Helly numbers](../../projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p9a) |
 | | **Tier 4. Flagships** (2) | | | |
 | **68.** | [Exact quantitative lattice Helly numbers for 2 ≤ k ≤ d + 1](../../projects/quantitative-helly-numbers/p9b-exact-small-counts.md) | P9b | ⬜ | - |
 | **80.** | [Sublinear quantitative Helly bounds at finite planar Helly number](../../projects/quantitative-helly-numbers/p9d-planar-sets.md) | P9d | ⬜ | - |

@@ -52,13 +52,34 @@ def public_id(row):
     return row["project_part"] or row["id"].replace("Wave ", "W").replace("Audit ", "A.")
 
 
-def report_mark(row, prefix):
-    if row["review"] == "PENDING":
-        return "-"
-    if row["review"] not in {"VERIFIED", "VERIFIED-AFTER-REPAIR", "SCOPE-CHANGED"}:
-        raise ValueError(f"Check eligibility for the combined ranking: {row['id']}")
-    report = prefix + row["report"]
-    return f"[✓]({report})"
+def ranking_with_novelty():
+    """Match published assessments by ID and manuscript, independent of proof verdicts."""
+    rows = records("integration/ranking.tsv")
+    notes = (ROOT / "review/PRIOR-WORK.md").read_text(encoding="utf8")
+    assessments = {}
+    pattern = r'<a name="(novelty-[a-z0-9-]+)"></a>\[([^\]]+)\]\(\.\./([^)]+)\)'
+    for anchor, code, path in re.findall(pattern, notes):
+        if code in assessments or anchor != "novelty-" + code.lower().replace(".", "-"):
+            raise ValueError(f"Duplicate or mismatched novelty anchor for {code}")
+        assessments[code] = (path, f"review/PRIOR-WORK.md#{anchor}")
+    for row in rows:
+        code = public_id(row)
+        row["novelty"] = ""
+        if code in assessments:
+            path, link = assessments[code]
+            if path != row["path"]:
+                raise ValueError(f"Novelty assessment refers to another manuscript for {code}")
+            row["novelty"] = link
+        if row["report"]:
+            report = (ROOT / row["report"]).read_text(encoding="utf8")
+            section = report.partition("\n## 5. Prior work\n")[2].split("\n## ", 1)[0].strip()
+            if section:
+                row["novelty"] = row["report"] + "#5-prior-work"
+    return rows
+
+
+def novelty_mark(row, prefix):
+    return f"[✓]({prefix}{row['novelty']})" if row["novelty"] else "-"
 
 
 def row_link(row, prefix):
@@ -72,7 +93,7 @@ def table_row(row, prefix="", detail=""):
     result = f"[{title}]({row_link(row, prefix)})"
     if detail:
         result += " — " + detail.replace("|", r"\|")
-    return f"| **{row['rank']}.** | {result} | {public_id(row)} | {row['status']} | {report_mark(row, prefix)} |"
+    return f"| **{row['rank']}.** | {result} | {public_id(row)} | {row['status']} | {novelty_mark(row, prefix)} |"
 
 
 HEAD = ["| # | Result | ID | Status | ✓ |", "|---:|:---|:---:|:---:|:---:|"]
@@ -126,7 +147,7 @@ def index_page(dest, heading, introduction, entries):
     lines = [f"# {heading}", "",
              f"[Overview]({prefix}README.md) | [Ranking]({prefix}RANKING.md) | "
              f"[Projects]({prefix}projects/README.md) | [Fields]({prefix}README.md#results-by-field)", "",
-             introduction, "", "**✓** links to an AI review. A dash means pending. "
+             introduction, "", "**✓** opens the novelty assessment. **Status** shows proof method and Lean coverage. "
              f"[Status key]({prefix}README.md#reading-the-tables)", ""]
     lines += ranking_table(entries, prefix)
     if dest.startswith("projects/") and (ROOT / dest).is_file():
@@ -147,8 +168,7 @@ def detailed_ranking(rows):
     by_id = {r["id"]: r for r in rows}
     text = re.sub(r"\*\*\d+ mathematical contributions\*\* across \d+ tiers",
                   f"**{len(rows)} mathematical contributions** across {len({r['tier'] for r in rows})} tiers", text)
-    text = re.sub(r"^> \*\*\d+ proposals await.*$", "> " + review_note(rows) + " The order assumes the claims hold.",
-                  text, flags=re.M)
+    text = block(text, "notice", notice())
     tiers = ["| First rank | Tier | Entries |", "|---:|---|---:|"]
     lines = []
     for tier, group in groupby(rows, lambda r: r["tier"]):
@@ -169,10 +189,18 @@ def detailed_ranking(rows):
     path.write_text(block(text, "details", lines), encoding="utf8")
 
 
-def review_note(rows):
-    pending = sum(r["review"] == "PENDING" for r in rows)
-    top = sum(r["review"] == "PENDING" for r in rows[:20])
-    return f"**{pending} proposals await repository review**, including {top} of the top 20."
+def notice():
+    return ["> [!IMPORTANT]",
+            "> **These are proposed proofs.** The ranking assumes the claims hold. "
+            "**✓** links to a literature review assessing novelty, including any known overlap. "
+            "See **Status** for [Lean verification](formalization/SCOPES.md)."]
+
+
+def novelty_summary(rows):
+    reviewed = sum(bool(r["novelty"]) for r in rows)
+    top = sum(bool(r["novelty"]) for r in rows[:20])
+    return (f"**{reviewed} of {len(rows)}** ranked contributions have a linked novelty assessment, "
+            f"including **{top} of the top 20**. **{len(rows)-reviewed}** have no linked assessment.")
 
 
 def manuscript_links(imported):
@@ -230,7 +258,7 @@ def file_index(catalog_paths):
 
 
 def main():
-    rows = records("integration/ranking.tsv")
+    rows = ranking_with_novelty()
     catalog = records("catalog.tsv")
     catalog_paths = {c["id"]: c["path"] for c in catalog}
     expected = Counter(r["catalog_id"] for r in rows)
@@ -350,12 +378,7 @@ def main():
 
     put("projects/README.md", project_index)
     redirect("integration/PROJECTS.md", "the project ranking", "../projects/README.md")
-    counts = Counter(r["review"] for r in rows)
-    pending = counts["PENDING"]
-    reviewed = len(rows) - pending
-    review = [f"**{reviewed}** ranked contributions have AI correctness reports. "
-              f"**{pending}** await review.", "",
-              " | ".join(f"**{n}** {name}" for name, n in counts.most_common() if name != "PENDING")]
+    review = [novelty_summary(rows)]
     path = ROOT / "README.md"
     text = path.read_text(encoding="utf8")
     additions = [r for r in rows if not r["prior_main_rank"]]
@@ -377,15 +400,7 @@ def main():
     text = re.sub(r"^\*\*\d+ ranked contributions.*$",
                   f"**{len(rows)} ranked contributions** comprise **{len(rows)-chapters} standalone entries** "
                   f"and **{chapters} chapters** in **{len(seen)} projects**.", text, flags=re.M)
-    top_pending = sum(r["review"] == "PENDING" for r in rows[:20])
-    notice = ["> [!IMPORTANT]",
-              "> **These are proposed proofs.** The ranking reflects mathematical interest assuming "
-              "the claims hold. A linked **✓** opens an [AI correctness report](#review-status). "
-              "These reports do not constitute peer review."]
-    if top_pending:
-        verb = "awaits" if top_pending == 1 else "await"
-        notice.append(f"> **{top_pending} of the top 20** still {verb} a correctness report.")
-    text = block(text, "notice", notice)
+    text = block(text, "notice", notice())
     for name, body in (("overview", overview), ("rank-bands", tiers), ("ranking", ranking),
                        ("fields", fields), ("projects", projects), ("review-status", review)):
         text = block(text, name, body)

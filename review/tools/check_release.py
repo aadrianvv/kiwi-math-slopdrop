@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 from build_ledger import check_reports, first_reports
-from build_readme import ROOT, public_id, records, FIELDS, comparison_rows, manuscript_links
+from build_readme import ROOT, public_id, records, FIELDS, comparison_rows, manuscript_links, ranking_with_novelty
 
 
 def check_page(name, rows):
@@ -24,9 +24,9 @@ def check_page(name, rows):
         label = re.sub(r"([\[\]|])", r"\\\1", row["contribution"])
         if name == "RANKING.md":
             label = f"**{label}**"
-        expected = "-" if row["review"] == "PENDING" else f"[✓]({prefix}{row['report']})"
+        expected = f"[✓]({prefix}{row['novelty']})" if row["novelty"] else "-"
         if review != expected:
-            raise ValueError(f"{name}: incorrect review mark or report link for {row['id']}")
+            raise ValueError(f"{name}: incorrect novelty tick or assessment link for {row['id']}")
         if (not title.startswith(f"[{label}](")
                 or rank != f"**{row['rank']}.**" or code != public_id(row) or icon != row["status"]
                 or link.resolve() != (ROOT / row["path"].split("#")[0]).resolve()):
@@ -35,7 +35,7 @@ def check_page(name, rows):
 
 def main():
     tracked = set(subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines())
-    rows = records("integration/ranking.tsv")
+    rows = ranking_with_novelty()
     check_reports(rows, first_reports())
     catalog = records("catalog.tsv")
     imported = records("integration/files.tsv")
@@ -62,6 +62,14 @@ def main():
     replays = records("review/replay-additions.tsv")
     if roles != programs or Counter(r["script"] for r in replays) != Counter(programs):
         raise ValueError("Program paths disagree across import, computation register and replay log")
+    ledger = (ROOT / "review/LEDGER.md").read_text(encoding="utf8")
+    ledger_rows = [line for line in ledger.splitlines() if re.match(r"^\| \d+ \| ", line)]
+    if len(ledger_rows) != len(rows):
+        raise ValueError("Rebuild the ledger to reflect the current ranking")
+    for row, line in zip(rows, ledger_rows):
+        mark = f"[✓](../{row['novelty']})" if row["novelty"] else "-"
+        if not line.startswith(f"| {row['rank']} | {public_id(row)} | {mark} | "):
+            raise ValueError(f"Stale ledger rank or novelty assessment for {row['id']}")
     check_page("README.md", rows)
     check_page("RANKING.md", rows)
     for field, folder, _ in FIELDS:

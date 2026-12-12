@@ -8,7 +8,7 @@ Three complementary limit theorems describe the zero cell, typical cell and shap
 
 [Supporting notes, data and checks](../../integration/FILES.md#p17)
 
-**✓** links to an AI review. A dash means pending. [Status key](../../README.md#reading-the-tables)
+**✓** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
 | # | Result | ID | Status | ✓ |
 |---:|:---|:---:|:---:|:---:|

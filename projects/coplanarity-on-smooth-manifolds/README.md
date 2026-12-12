@@ -8,7 +8,7 @@ Forced coplanarity in dimension five complements a local result in higher dimens
 
 [Supporting notes, data and checks](../../integration/FILES.md#p13)
 
-**✓** links to an AI review. A dash means pending. [Status key](../../README.md#reading-the-tables)
+**✓** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
 | # | Result | ID | Status | ✓ |
 |---:|:---|:---:|:---:|:---:|

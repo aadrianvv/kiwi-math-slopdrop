@@ -1,11 +1,10 @@
-# Verification campaign (from December 2026)
+# Literature assessments and proof reports
 
-The [ledger](LEDGER.md) tracks all entries in the [ranking](../RANKING.md). The original campaign produced 266 reports, four now outside the ranking. The additional 188 drafts entered as pending. The [Lean register](../formalization/) tracks formalization separately. Reviews are done by
-independent AI reviewer agents under a human-set brief and a coordinating agent. **An AI
-review is not peer review**: a `VERIFIED` verdict below means that the review described here
-found no remaining gap, nothing stronger.
+**✓ in the ranking means a novelty assessment is available.** It opens the prior-work section of an original report or a result-specific [literature note](PRIOR-WORK.md#leading-results-and-related-work). Reviews can identify overlap, a narrower contribution or uncertain priority. A dash means no assessment is linked.
 
-- [Literature check on the top 20 and 22 related results](PRIOR-WORK.md#leading-results-and-related-work) — references and qualifications for the next review.
+**Status** records the proof method and [Lean verification](../formalization/SCOPES.md). Only ✅ denotes full Lean coverage of the ranked statement. The [ledger](LEDGER.md) separately preserves the original campaign’s proof verdicts. Those AI reports describe what the reviewers checked and do not constitute peer review.
+
+- [Literature check on the top 20 and 22 related results](PRIOR-WORK.md#leading-results-and-related-work) — comparisons, qualifications and search limits.
 - [`LEDGER.md`](LEDGER.md) — one row per result: verdict, scope change, prior-work class,
   replay status, and the evidence report.
 - [`reports/`](reports/) — the evidence, one file per result ID.
@@ -38,9 +37,9 @@ found no remaining gap, nothing stronger.
   — apply the reviewers' requested edits and status icons to the catalog, ranking and
   READMEs, and rebuild the generated parts of the READMEs (overview table, compact ranking,
   field table and review status in the root README; rank order in the folder indexes). After integrating a batch, run
-  `sync_shared.py` and `check_links.py`. The sync command rebuilds both the ledger and the indexes. Use the stable id in [ranking.tsv](../integration/ranking.tsv) for new reports. Resolve scope changes before assigning a tick. The original campaign reports remain unchanged.
+  `sync_shared.py` and `check_links.py`. The sync command rebuilds both the ledger and the indexes. Use the stable id in [ranking.tsv](../integration/ranking.tsv) for new reports. Resolve scope changes before publishing a proof verdict. For literature-only assessments, add a result row to PRIOR-WORK.md with its novelty anchor, public ID and manuscript link, following the existing examples. Rebuild the indexes and ledger. The original campaign reports remain unchanged.
 
-## What each review checks
+## What the original proof reports check
 
 1. **Statement and scope.** The theorem is restated with all quantifiers and compared with
    the question in the source (conventions, indexing, edge cases) and, where a Lean

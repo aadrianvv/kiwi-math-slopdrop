@@ -69,7 +69,7 @@ def main():
             path, header = reports[i]
             verdict = header["verdict"].split()[0]
             if verdict not in {"VERIFIED", "SCOPE-CHANGED", "VERIFIED-AFTER-REPAIR"}:
-                raise ValueError(f"Resolve the scope or remove {code} before publishing a tick")
+                raise ValueError(f"Resolve the scope or remove {code} before publishing a proof verdict")
             row.update(review=verdict, report=path.relative_to(ROOT).as_posix())
         elif row["review"] != "PENDING":
             raise ValueError(f"Missing review report for {code}")

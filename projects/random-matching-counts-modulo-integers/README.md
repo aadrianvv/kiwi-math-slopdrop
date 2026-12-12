@@ -8,7 +8,7 @@ The ring-valued law unifies graphs and hypergraphs. Some extensions depend on th
 
 [Supporting notes, data and checks](../../integration/FILES.md#p14)
 
-**✓** links to an AI review. A dash means pending. [Status key](../../README.md#reading-the-tables)
+**✓** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
 | # | Result | ID | Status | ✓ |
 |---:|:---|:---:|:---:|:---:|
