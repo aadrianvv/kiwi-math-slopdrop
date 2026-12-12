@@ -65,6 +65,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Pach–Tardos cross-intersecting vectors](early/agreements/PROOF.md) | All maximizing pairs are balls for minimum alphabet at least 512, independently of the required number of agreements. Includes a product measure extension, a [second alphabet criterion](early/mixed/PROOF.md) and exact optima with [one nonbinary coordinate](early/mixed/ONE.md) or [many binary coordinates](early/mixed/MANY.md). |
 | 2 | [Ford’s complementary divisor problem](early/ford/complement.md) | Order at $x\asymp yz$ for every fixed multiplicity and $z\ge y^{1+\delta}$, including a parity distinction at fixed powers. |
 | 2 | [Spacing of integrated Brownian persistence exponents](early/fractional/order.md) | Strict decrease, sharp orders for the limiting and successive gaps, and separation from fractional Brownian persistence for all $H\ne1/2$ in $(0,1)$. |
+| 2 | [Sparse relative expanders](early/affine/affine.md) | Sharp size for a range of coefficient bounds, with $(\log p)^{o(1)}$ maps sufficient for an absolute gap. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |
@@ -77,6 +78,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 3 | [Splitting near an absorbing endpoint](early/fractional/splitting.md) | Boundary equivalent, power saving and successful exit-time limit, including every fixed real moment. |
 | 3 | [Extremal extension counts at sparse edge counts](early/extensions/components.md) | Bounded exceptional components, classification and eventual periodic factors for the maximum with few incomparabilities and minimum with few comparabilities. |
 | 3 | [Positive Kostka numbers](early/partitions/kostka.md) | Conditional logarithm of order $n^{7/8}$ in probability, with bounds on all fixed positive moments after normalization. |
+| 3 | [Affine expansion on a prime field](early/affine/PROOF.md) | Sharp spectral and set expansion estimates for short maps, including the distinction between mean and maximum. |
 | 4 | [First-order Mahler numbers](transcendence/PROOF.md) | Rationality and base independence in the affine inhomogeneous case. |
 | 4 | [Bipartite sandpile groups](algebranew/PROOF.md) | Remaining prime 2 case of FKSW Conjecture 1.3, joint law with degree residues and a determinacy obstruction. |
 | 4 | [Johnson metric dimension](extremal26/PROOF.md) | Leading coefficient with bounded error for every fixed subset size. Includes the explicit five-subset case. |

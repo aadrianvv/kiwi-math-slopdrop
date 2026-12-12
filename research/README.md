@@ -566,6 +566,10 @@ The [four-corner proof](early/bruhat/PROOF.md) addresses [Hammett and Pittel (20
 
 The [difference argument](early/necklaces/PROOF.md) addresses [Hofer and Larcher, Remark 5](https://epub.jku.at/obvulioa/content/titleinfo/10338080/full.pdf). It gives matching discrepancy order for all binary constructions of Becher and Carton and the affine family at every prime base. General higher-base necklaces remain open. See [sources and scope](early/necklaces/sources.md).
 
+## 121. Relative expansion by short affine maps
+
+The [full-family proof](early/affine/PROOF.md) addresses [Ma, Tang and Xu, Remark 1.3](https://arxiv.org/abs/2605.13454) with sharp simultaneous and averaged bounds. The [sparse version](early/affine/affine.md) gives the optimal order $\log p/\log K$ for a fixed positive gap in its stated range of short coefficients. In particular $(\log p)^{o(1)}$ maps suffice. This quantifies a question of [Manners (2012)](https://mathoverflow.net/q/91657) after Tao's negative answer for bounded size. The unrestricted optimal number remains open. See [prior comparisons](early/affine/affine-prior.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
