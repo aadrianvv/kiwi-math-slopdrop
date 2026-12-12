@@ -25,6 +25,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Increasing subsequences of centered walks](early/walks/logarithms.md) | Logarithmic exponent $3/2$ for [all lattice laws through zero](early/walks/heavy.md) of finite positive variance and mean zero under weak order, and the same upper exponent at finite variance. Supersedes the previous #2 estimate for the polylogarithmic bound. |
 | 1 | [Increasing subsequences with continuous increments](early/walks/fine.md) | Proposed disproof of Mendonça’s prediction, with [matching exponent](early/walks/continuous.md) $3/4$ for the three original finite-variance examples and [all spread-out laws](early/walks/spread.md) under the same moment hypotheses. |
 | 1 | [Ahlswede–Cai–Zhang constant union conjecture](early/acz/PROOF.md) | Proposed sharp product for all ground sets and intersection sizes with [all equality cases](early/acz/equality.md). Extends Wave 36.3. |
+| 1 | [Linear extensions at every comparability density](early/extensions/entropy.md) | Both extremal exponential rates, general graph polytope volumes and [stability](early/extensions/stability.md). |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 2 | [Optimal star discrepancy with Poisson correlations](dynamics26/PROOF.md) | Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. |
@@ -41,6 +42,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 3 | [Gaps between sums of two squares](early/squares/PROOF.md) | Proposed lower constant $585/578$ in place of $390/449$ by coupling a residue sieve with matchings on prime triples. The order remains open. |
 | 3 | [Equality and stability in Edwards’ book bound](early/regular/STABILITY.md) | Exhaustive extremizers and discrete limiting edge densities, including the full half-degree family and the dense edge-regular classification. |
 | 3 | [Factorial speeds of permutation tuples](early/tuples/PROOF.md) | Proposed answer to Gunby–Pálvölgyi §10, including exponent $10/3$ for four permutations and a limiting exponential factor. |
+| 3 | [Sharp degree bounds for linear extensions](early/extensions/mpi.md) | Finite McDiarmid–Penman–Iliopoulos 12(b), 13(b), including uniqueness, and a separate treatment of the density discrepancy in 12(a). |
 | 4 | [First-order Mahler numbers](transcendence/PROOF.md) | Rationality and base independence in the affine inhomogeneous case. |
 | 4 | [Bipartite sandpile groups](algebranew/PROOF.md) | Remaining prime 2 case of FKSW Conjecture 1.3, joint law with degree residues and a determinacy obstruction. |
 | 4 | [Johnson metric dimension](extremal26/PROOF.md) | Leading coefficient with bounded error for every fixed subset size. Includes the explicit five-subset case. |
@@ -52,6 +54,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 5 | [Even cycles with leaves](graphs/PROOF.md) | Exact diagonal Ramsey formula for all covered cycle lengths and leaf counts. |
 | 5 | [Neighbourly codes](topology/PROOF.md) | Proposed sharp bound and uniqueness at all weights, extending known finite ranges. |
 | 5 | [Period sets of words](early/periods/PROOF.md) | A relative asymptotic for the Guibas–Odlyzko counts via binary partitions, with a continuous periodic factor and limit laws. |
+| 5 | [Typical extension counts of random multidimensional orders](early/extensions/typical.md) | Convergence of the normalized root in all fixed dimensions, sharpening Brightwell’s bounds from 1992. |
 | 6 | [Definite curvature](geometry-next/definite-all-dimensions.md) | Sharp local $2n-3$ coplanarity in all ambient dimensions starting at four. |
 | 6 | [Separated translates](horizon/separated.md) | Logarithmic separation suffices. Almost all cyclic patterns qualify for the one-family bound. |
 | 6 | [Weighted adjacency spread](spectral26/PROOF.md) | Classification for every fixed weight at sufficiently large order, with finite selection and a transition expansion. |
@@ -77,6 +80,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 12 | [First interval above one in symmetric rendezvous](stoch26/after-one.md) | Explicit optimum on a short interval beyond the previously known first round. |
 | 12 | [Three triangle densities at the Edwards book threshold](early/books/PROOF.md) | Stability at the two smaller densities, plus exact classification in the presence of a zero-codegree edge. |
 | 12 | [Gaps for binary quadratic forms](early/forms/PROOF.md) | Uniform in fundamental discriminants up to a power of $\log X$, with a growing gap coefficient for a single genus at typical discriminants. |
+| 12 | [Random interval orders](early/extensions/interval.md) | Almost sure normalized root $1/4$ for the 2016 question on independent endpoints. |
 | 14 | [Coplanarity thresholds](extremal/six.md) | Five and six points forced in ambient dimension five. |
 | 14 | [Binary extension complexity](polyhedral/PROOF.md) | Dimension 31 and complexity 52 with a square costing at most 103. Lee already reports binary non-additivity. |
 | 15 | [One repeated modulus](numbers/quadratic.md) | Sharp quadratic upper envelope and near-equality rigidity. |

@@ -388,6 +388,14 @@ The [long-gap proof](early/walks/heavy.md) and [mixture argument](early/walks/sp
 
 The [composition argument](early/ultra/ultra.md) addresses [Pemantle–Peres §7](https://arxiv.org/abs/1602.02207). It proposes an almost sure exponent and $\mathbf E L_n\asymp n^\beta$ in the ordered-group model. The fair-sign bounds use a [finite lower certificate](early/ultra/certificate.py) and an upper differential inequality for the branching process. The real symmetric stable laws remain a separate question. See [sources](early/ultra/ultra-prior.md).
 
+## 77. Linear extensions and graph polytope volumes (2016–2017)
+
+The [entropy argument](early/extensions/entropy.md) proposes both extremal exponential rates at every fixed interior density of comparable pairs. It also gives sharp bounds for clique relaxations and stable set polytopes of arbitrary graphs. The [stability theorem](early/extensions/stability.md) forces the corresponding extremal patterns up to a vanishing fraction of pair changes. The separate [finite inequalities](early/extensions/mpi.md) give the sharp counts and equality cases for McDiarmid, Penman and Iliopoulos 12(b) and 13(b). Their 13(a) follows. The formula in 12(a) holds at the balanced layered construction’s density $1-1/k$, and fails at the printed $1/k$ for $k>2$. See the [source comparison](early/extensions/PRIOR.md) and [prior ingredients](early/extensions/entropy-priority.md).
+
+## 78. Typical extension counts (1992, 2016)
+
+For intersections of $d$ independent uniform orders the [replication proof](early/extensions/typical.md) gives an almost sure positive limit of $e(P_n)^{1/n}/n^{1-1/d}$, sharpening [Brightwell’s bounds](early/extensions/typical-notes.md). The constant is unspecified. For the independent-endpoint [random interval order](early/extensions/interval.md), the limit of $(e(P_n)/n!)^{1/n}$ is $1/4$ by logarithmic energy. This addresses the last question in [McDiarmid–Penman–Iliopoulos §7](https://arxiv.org/abs/1603.02901).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
@@ -417,6 +425,7 @@ python3 research/early/tuples/check.py
 python3 research/early/threshold/check.py
 python3 research/early/threshold/grid.py
 python3 research/early/ultra/certificate.py
+python3 research/early/extensions/check.py
 python3 research/early/partitions/check.py
 python3 research/early/periods/hierarchy.py
 python3 research/early/squares/check.py
