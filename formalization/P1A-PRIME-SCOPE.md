@@ -26,6 +26,11 @@ toolchain and mathlib revision. Entry: `KiwiLean.P1aPrimePartitions`.
   independence and convex hulls in a finite-dimensional real vector space.
   Strict power-diagram scores also imply disjoint hulls without genericity.
 
+- The fractional Hall reduction and a doubly stochastic matching gadget.
+  Witness and filler slots are distinct; a color gate can accept at most
+  one point. Lean verifies a supporting perfect matching. Its decoding
+  into the required integral assignment is a separate step.
+
 ## Not checked
 
 - Constructing the smoothed site-indexed power diagram, proving its
