@@ -550,6 +550,10 @@ The [entropy formula](early/patterns/PROOF.md) gives a common limit of $8f\gamma
 
 The [iid proof](early/kac-iid/PROOF.md) proposes $C n^{-3/4}$ for centered coefficients and $C n^{-3/8}$ for nonzero mean, with ratio tending to one through even degrees. It assumes positive variance and a finite second moment weighted by $\log^\gamma(2+|a|)$ for some $\gamma>3$. It allows discrete distributions and random drops in degree. The constants can depend on the law. This sharpens the power estimates of [Dembo, Poonen, Shao and Zeitouni](https://arxiv.org/abs/math/0006113) in the iid setting under their moment assumptions. See [sources and scope](early/kac-iid/PRIOR.md), including the application to Poonen and Stoll’s archimedean density. The general normal domain of attraction remains open.
 
+## 117. Fractional integration and small Hurst parameters
+
+The [spectral comparison](early/fractional/abundo.md) contradicts the [Abundo–Pirozzi (2023) prediction](https://doi.org/10.3390/fractalfract7020107) for every integration order $0<\alpha\le1/8$. The [short-interval proof](early/fractional/rough.md) gives order $H^{-2}$ for both Riemann–Liouville and fractional Slepian persistence as $H\downarrow0$, with Slepian-to-Riemann–Liouville ratio tending to $\pi^2/2$. It addresses the bounds of [Molchan (2012)](https://arxiv.org/abs/1203.2446) and [Aurzada and Kilian (2020)](https://arxiv.org/abs/2007.01254). See [scope and credit](early/fractional/order-prior.md#additional-comparisons).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.

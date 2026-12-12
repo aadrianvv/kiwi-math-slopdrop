@@ -86,10 +86,12 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 4 | [High-dimensional grid orders](early/grids/PROOF.md) | Extension counts to $\exp(o(N))$ factors uniformly in the side length and a limiting profile for Cooper’s pits. [Three averages](early/grids/window.md) give unimodality. |
 | 4 | [Combinatorial batch codes with fixed item excess](early/batch/PROOF.md) | Sharp leading correction for all fixed excesses as $k,m-k\to\infty$ and an [eventual exact formula](early/batch/exact.md) for three extra items with $m-k\ge\sqrt{2k}$. [Bounded error](early/batch/sharp.md) through the next term at four and five extra items with sufficient slack. See [prior work](early/batch/PRIOR.md). |
 | 4 | [Cayley tree packings](asymptotic/cayley/PROOF.md) | All-orders expansion below saturation, a joint degree limit and the [linear correction to the logarithm](asymptotic/cayley/endpoint.md) through [maximum packing](asymptotic/cayley/saturation.md). Supersedes the previous #21 estimate. |
+| 4 | [Fractional integration conjecture](early/fractional/abundo.md) | Proposed disproof of Abundo–Pirozzi throughout $0<\alpha\le1/8$, with a quadratic gap from fractional Brownian persistence near $H=1/2$. |
 | 5 | [Even cycles with leaves](graphs/PROOF.md) | Exact diagonal Ramsey formula for all covered cycle lengths and leaf counts. |
 | 5 | [Neighbourly codes](topology/PROOF.md) | Proposed sharp bound and uniqueness at all weights, extending known finite ranges. |
 | 5 | [Period sets of words](early/periods/PROOF.md) | A relative asymptotic for the Guibas–Odlyzko counts via binary partitions, with a continuous periodic factor and limit laws. |
 | 5 | [Typical extension counts of random multidimensional orders](early/extensions/typical.md) | Convergence of the normalized root in all fixed dimensions, sharpening Brightwell’s bounds from 1992. |
+| 5 | [Small-Hurst survival rates](early/fractional/rough.md) | Order $H^{-2}$ for two processes and a limiting ratio of $\pi^2/2$. |
 | 6 | [Definite curvature](geometry-next/definite-all-dimensions.md) | Sharp local $2n-3$ coplanarity in all ambient dimensions starting at four. |
 | 6 | [Separated translates](horizon/separated.md) | Logarithmic separation suffices. Almost all cyclic patterns qualify for the one-family bound. |
 | 6 | [Weighted adjacency spread](spectral26/PROOF.md) | Classification for every fixed weight at sufficiently large order, with finite selection and a transition expansion. |
