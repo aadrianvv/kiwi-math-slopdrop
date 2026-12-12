@@ -478,6 +478,14 @@ For [first reversal](early/inversions/reversal.md) the proposed equivalent for t
 
 The [construction](early/batch/PROOF.md) treats the minimum number of copies of $m+s$ items on $m$ servers when every $k$ distinct items must be retrievable with at most one read per server. It gives the leading correction to $m+k$ for every fixed $s\ge3$ as $k,m-k\to\infty$. For $s=3$, $m-k\ge\sqrt{2k}$ and all sufficiently large $k$, the [exact formula](early/batch/exact.md) is $m+k+\lceil2\sqrt{2(k-1)}\rceil$. For $s\ge4$ with $m-k\ge\sqrt{(s-1)k}$ a [weighted graph reduction](early/batch/four.md) gives the next term, with [bounded error](early/batch/sharp.md) at $s=4,5$. The [historical comparison](early/batch/PRIOR.md) discusses the 2008 question, the 2011 lower bound and remaining uncertainty about a 2026 paper. The [finite check](early/batch/check.py) covers the construction only.
 
+## 99. The Erdős–Rothschild problem for books below the Turán threshold
+
+The [proof](early/deficit/PROOF.md) addresses [Erdős (1988), §10](https://users.renyi.hu/~p_erdos/1988-27.pdf#page=10) and the request to determine $\sigma(c)$ in [Bollobás and Nikiforov, §4](https://arxiv.org/pdf/math/0405080#page=7). Every edge must be in a triangle. At more than $n^2/4-cn$ edges the minimum booksize divided by $n$ first drops below $1/6$ when $c>13/6$. The formula includes a square-root correction already for $2<c\le13/6$. See [prior estimates](early/deficit/PRIOR.md). The fixed-density logarithmic problem remains separate.
+
+## 100. Integrated fractional Brownian motion on the positive half-line
+
+The [strict comparison](early/fractional/IFBM.md) addresses [Molchan and Khokhlov (2002)](https://arxiv.org/abs/math/0212281). The persistence exponent satisfies $\theta(H)>\theta(1-H)$ for $0<H<1/2$. This contradicts the formula $H(1-H)$ and leaves the exact exponent open. The [historical notes](early/fractional/integral-prior.md) distinguish the conclusion from an earlier objection conditional on strict monotonicity in a different parameter.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
