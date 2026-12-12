@@ -8,15 +8,19 @@ The criteria are scope beyond prior work, how much of the source problem is cove
 
 The earlier #2 estimate for the no-four-on-a-circle grid bound is withdrawn. [Two November projects](incidence/boxes.md) already report stronger bounds. This exclusion does not affect the separate higher-dimensional grid flats problem.
 
+The #3 estimate for the ordinary derivative discriminant result is also withdrawn in view of [the 27 November public proof](https://github.com/kolinhuang0427/open-math-results/blob/5697c5af6a422ea6ded896ee2808414308178443/targets/riener-2605.25743-conjHermite/PROOF.md). The [directional extension](analytic/directions.md) is a separate claim. [Lee’s earlier binary example](https://doi.org/10.5281/zenodo.24687463) moves the binary result from #2 to #14 on the strength of the dimension reduction alone.
+
 ## Flagship candidates
 
 | Estimated place | Proposed contribution | Scope |
 |---:|---|---|
 | 1 | [Ehrhart coefficient fluctuations](ehrhart/PROOF.md) | Prescribed values up to common scaling, with face indices and central symmetry. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
-| 3 | [Derivative discriminants](analytic/PROOF.md) | Polynomial Gram factors and sums of squares in every degree. |
+| 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
+| 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 4 | [First-order Mahler numbers](transcendence/PROOF.md) | Rationality and base independence in the affine inhomogeneous case. |
+| 4 | [Bipartite sandpile groups](algebranew/PROOF.md) | Remaining prime 2 case of FKSW Conjecture 1.3, joint law with degree residues and a determinacy obstruction. |
 | 5 | [Even cycles with leaves](graphs/PROOF.md) | Exact diagonal Ramsey formula for all covered cycle lengths and leaf counts. |
 | 5 | [Neighbourly codes](topology/PROOF.md) | Proposed sharp bound and uniqueness at all weights, extending known finite ranges. |
 | 6 | [Definite curvature](geometry-next/definite-all-dimensions.md) | Sharp local $2n-3$ coplanarity in all ambient dimensions starting at four. |
@@ -28,6 +32,7 @@ The earlier #2 estimate for the no-four-on-a-circle grid bound is withdrawn. [Tw
 | 8 | [Eulerian orientations](asymptotic/Eulerian-orientations.md) | Correct order, leaving the sharp constant open. |
 | 9 | [Online carpooling](external/carpooling.md) | Sharp all-horizon discrepancy under adaptive laws comparable to uniform. |
 | 9 | [Terminal discrepancy](external/terminal.md) | Two-sided comparison for fixed sparsities at every failure probability up to $1/n$. |
+| 10 | [Carousel tournaments](newstructure/PROOF.md) | Universal constant-factor estimate for all host sizes. Exact optimality remains open. |
 
 ## Major advance candidates
 
@@ -51,9 +56,11 @@ The earlier #2 estimate for the no-four-on-a-circle grid bound is withdrawn. [Tw
 | 24 | [Sparse matching residues](algebra/sparser.md) | Uniformity under a weaker density hypothesis. |
 | 25 | [Avoiding flats in grids](lowgeometry/PROOF.md) | Logarithmic gain for higher flats including Green 74, with a list-coloring version. |
 | 26 | [Prime-power colorful partitions](colorful-next/digit-packets.md) | Sufficient conditions covering infinite new profiles. |
+| 27 | [Alzer–Berg boundary](newanalysis/PROOF.md) | Strict concavity by interval arithmetic and a separate analytic proof of the sharp supporting line. |
 | 29 | [Unequal leaf counts](graphs/off_diagonal.md) | Further exact Ramsey ranges and a change of extremal construction. |
 | 30 | [Groups of close translates](horizon/close.md) | One-family bound under a local code condition, allowing deletion distance one. |
 | 31 | [Irreducible coverings](numbers/triples.md) | Classification at length $pqr$ and support classification at arbitrary exponents. |
+| 32 | [Equilateral sets near two and four](newgeo/PROOF.md) | Matching dimension orders for every fixed excess. Leading constants remain open. |
 | 33 | [Growing moduli](algebra/sparse.md) | Powers of fixed primes and uniform estimates over arbitrary finite fields. |
 | 34 | [Computing Mahler exponents](transcendence/EFFECTIVE.md) | Arbitrary precision and exact termination above two. |
 | 35 | [Weighted Ehrhart series](polyhedral/fibers.md) | Tests for positivity and compatible triangulations in corank one. |
@@ -70,11 +77,11 @@ The earlier #2 estimate for the no-four-on-a-circle grid bound is withdrawn. [Tw
 | 53 | [Letac, an isolated point](probability/PROOF.md) | Arithmetic progressions with one sufficiently distant point. |
 | 56 | [Matching gaps in layered posets](polyhedral/matching.md) | Overlaps between adjacent boundaries, with multivariate stability and inversion weights. |
 | 58 | [Seaweed tails](enumeration/SEAWEEDS.md) | Asymptotics for fixed index and [fixed defect](enumeration/HIGH.md). |
-| 89 | [Pair-labelled graphs](pairs/PROOF.md) | Limiting density exists, with lower bound 0.0692984375. The clique upper bound is 0.0703125. |
-| 94 | [Subsequence covers by words](cross/words.md) | Linear lower bound increased from $p/500$ to $2p/9$. |
 
 ## Strong scoped advance candidates
 
 | Estimated place | Proposed contribution | Scope |
 |---:|---|---|
+| 89 | [Pair-labelled graphs](pairs/PROOF.md) | Limiting density exists, with lower bound 0.0692984375. The clique upper bound is 0.0703125. |
+| 94 | [Subsequence covers by words](cross/words.md) | Linear lower bound increased from $p/500$ to $2p/9$. |
 | 96 | [Double fundamental bijection](diophantine/period-two.md) | Exact recurrence with auxiliary states, complexity bound and two further counts. |

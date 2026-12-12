@@ -1,6 +1,6 @@
 # Sums of squares for the discriminants of all derivatives
 
-**Research draft, 12 December 2026.** Proposed solution of Conjectures 1.1 and 6.5 of [Riener and Shapiro, v3](https://arxiv.org/abs/2605.25743v3) (RS). No claim of peer review or priority.
+**Research draft, 12 December 2026.** Unranked method note on Conjectures 1.1 and 6.5 of [Riener and Shapiro, v3](https://arxiv.org/abs/2605.25743v3) (RS). Both conjectures and the same Gram row count already appear in [the 27 November public proof](https://github.com/kolinhuang0427/open-math-results/blob/5697c5af6a422ea6ded896ee2808414308178443/targets/riener-2605.25743-conjHermite/PROOF.md). We withdraw our previous placement for the ordinary theorem. The directional extension is considered separately.
 
 Let $P(t)=\prod_{i=1}^n(t-x_i)$ and $2\le r\le n$. Write
 $$
@@ -107,7 +107,7 @@ In a nonnegative square-graph decomposition the highest powers of $x_n$ cannot c
 
 ## Scope and credit
 
-[Sottile and Mukhin's first-derivative question as recorded by Alexandersson and Shapiro](https://arxiv.org/abs/1104.0589) was answered by Sanyal, Sturmfels and Vinzant, *The entropic discriminant*, Corollary 14. Alexandersson and Shapiro's Conjecture 2 asks for square graphs, a stronger property that RS already disproved. RS established the ordinary Hermite factorization through $r=4$ and tabulated the outlier formulas through $r=6$. The pencil and its key action on the square-free monomials are Kummer's Theorem 5.5, equation (2) and Remark 5.7, compressing [Brändén's construction](https://arxiv.org/abs/1204.2997). Kummer's Section 6 proves Wronskian identities. The proposed contribution here is the all-degree Hermite and discriminant application, the explicit incidence and limiting formulas, and the propagation of the square-graph obstruction. The scalar and ordinary matrix arguments are short consequences of Kummer's pencil.
+[Sottile and Mukhin's first-derivative question as recorded by Alexandersson and Shapiro](https://arxiv.org/abs/1104.0589) was answered by Sanyal, Sturmfels and Vinzant, *The entropic discriminant*, Corollary 14. Alexandersson and Shapiro's Conjecture 2 asks for square graphs, a stronger property that RS already disproved. RS established the ordinary Hermite factorization through $r=4$ and tabulated the outlier formulas through $r=6$. The pencil and its key action on the square-free monomials are Kummer's Theorem 5.5, equation (2) and Remark 5.7, compressing [Brändén's construction](https://arxiv.org/abs/1204.2997). Kummer's Section 6 proves Wronskian identities. We retain the detailed formulas, the outlier limit and the propagation argument here for comparison. The scalar and ordinary matrix arguments are short consequences of Kummer's pencil.
 
 ## Finite checks
 

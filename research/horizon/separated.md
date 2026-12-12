@@ -1,6 +1,6 @@
 # Intersections containing translates with a logarithmic separation
 
-**Research draft.** The Chung–Frankl–Graham–Shearer conjecture, as stated in [Ellis, Conjecture 4.1](https://arxiv.org/abs/2107.06371) and discussed by [Fang and Huang, §7](https://arxiv.org/abs/2611.27793v1), asks for a sharp density bound when every pairwise intersection contains a translate of a prescribed set. We propose a sufficient condition involving only overlaps of that set with its translates. The ambient group can be arbitrarily large. This is a partial result.
+**Research draft.** The Chung–Frankl–Graham–Shearer conjecture, as stated in [Ellis, Conjecture 4.1](https://arxiv.org/abs/2107.06371) and discussed by [Fang and Huang, §7](https://arxiv.org/abs/2611.27793v1), asks for a sharp density bound when every pairwise intersection contains a translate of a prescribed set. We propose a sufficient condition involving only overlaps of that set with its translates. The ambient group can be arbitrarily large. This is a partial result. Earlier cases summarized in Fang and Huang, §7 include three-element patterns (Füredi, Griggs, Holzman and Kleitman) and a fixed pattern for infinitely many group sizes (Griggs and Walker).
 
 **Theorem.** Let $E$ be finite and $\mathcal C$ a nonempty collection of distinct $m$-subsets (blocks). For all sufficiently large $m$ assume
 

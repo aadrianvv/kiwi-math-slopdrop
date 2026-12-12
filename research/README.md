@@ -130,7 +130,7 @@ The [probability equivalent](permutations/PROOF.md) addresses [Burnette, Section
 
 ## 17. Discriminants and Hermite matrices of derivatives
 
-The [ordinary Gram factorization](analytic/PROOF.md) proposes [Riener and Shapiro’s Conjectures 1.1 and 6.5](https://arxiv.org/abs/2605.25743v3) for every degree and derivative order. It writes the discriminant as a sum of squares in root differences. It also gives centered outlier formulas and propagates the obstruction to the more restrictive square-graph certificates. The [directional result](analytic/directions.md) treats all derivatives of a definite symmetric pencil in the defining direction, with the second direction anywhere in the closed hyperbolicity cone. Both arguments use [Kummer’s pencil](https://arxiv.org/abs/2008.13452v2).
+The [ordinary Gram factorization](analytic/PROOF.md) is unranked. See [the 27 November public proof](https://github.com/kolinhuang0427/open-math-results/blob/5697c5af6a422ea6ded896ee2808414308178443/targets/riener-2605.25743-conjHermite/PROOF.md) of [Riener and Shapiro’s Conjectures 1.1 and 6.5](https://arxiv.org/abs/2605.25743v3) for every degree and derivative order. It writes the discriminant as a sum of squares in root differences. It also gives centered outlier formulas and propagates the obstruction to the more restrictive square-graph certificates. The [directional result](analytic/directions.md) treats all derivatives of a definite symmetric pencil in the defining direction, with the second direction anywhere in the closed hyperbolicity cone. Both arguments use [Kummer’s pencil](https://arxiv.org/abs/2008.13452v2).
 
 ## 18. Intersecting families
 
@@ -192,9 +192,33 @@ The [sampling and degree argument](pairs/PROOF.md) extends Wave 49.4, giving exi
 
 The [interval and Gram matrix argument](cross/words.md) extends Wave 35.6. For an alphabet of $p$ letters the lower bound rises to $2p/9$. An explicit construction uses $p-1$ words for $p\ge5$.
 
+## 32. Gibbs walks and continued fractions
+
+The [regeneration argument](newnumber/PROOF.md) addresses [Prohaska and Sert, §1.2.1](https://arxiv.org/abs/1907.08090v3) on full shifts. It also gives an exact joint flow criterion for Möbius transforms of bounded-digit continued fractions. Each fixed irrational translate is almost surely Gauss normal for natural Hausdorff measure. The method builds on the comparison repository’s non-bad-approximability proof. Arbitrary stationary ergodic increments remain outside the argument.
+
+## 33. Condorcet elections
+
+The [probability calculation](newprob/PROOF.md) treats independent uniform rankings at all relative growth rates of voters and candidates. With $m$ voters and $n$ candidates tending to infinity and $\log n=o(m)$, the chance of a strict winner is asymptotic to $\sqrt{8\pi\log n}/n$. The draft explains the discrepancy with [Pittel’s Theorem 1.1(b)](https://arxiv.org/abs/2506.20613v5).
+
+## 34. Sandpile groups
+
+The [bipartite proof](algebranew/PROOF.md) addresses the remaining case of [FKSW Conjecture 1.3](https://arxiv.org/abs/2607.08607v1) by separating the moment calculation by rank parity. It relies on [Singhal’s restricted moment estimate](https://arxiv.org/abs/2607.10056v1) and also treats both vectors of degrees modulo each fixed power of two.
+
+## 35. Carousel tournaments
+
+The [coefficient estimate](newstructure/PROOF.md) addresses [Sikora and Kuc’s Question 9.2](https://arxiv.org/abs/2612.14000v1). The result covers all host sizes up to a universal factor. Exact extremality and uniqueness remain open in general.
+
+## 36. Equilateral sets
+
+The [homogeneous comparison](newgeo/PROOF.md) gives matching dimension bounds of order $1/\delta$ for every fixed excess over $n+1$ at $p=2-\delta,4+\delta$. The sharp constants and the general linear upper bound are outside this result.
+
+## 37. Bernstein functions
+
+The [Alzer–Berg boundary argument](newanalysis/PROOF.md) gives strict concavity and a sharp endpoint slope. It uses earlier contact results and a [2,500-box interval verification](newanalysis/verify.py) for the compact range. The endpoint slope proof is analytic.
+
 ## Reproduction and overlap checks
 
-From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy.
+From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
 
 ```sh
 python3 research/extremal/checks/identities.py
@@ -203,6 +227,8 @@ python3 research/fresh/check.py
 python3 research/polyhedral/check.py
 python3 research/polyhedral/check_fibers.py
 python3 research/polyhedral/check_matching.py
+python3 research/newprob/check.py
+python3 research/algebranew/check.py
 python3 research/matroid/check_panzer.py
 python3 research/words/check.py
 python3 research/folded-cubes/checks/replay.py
