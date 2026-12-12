@@ -81,7 +81,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Typical Poisson–Voronoi cell](early/poisson/voronoi.md) | High-dimensional central limit theorem at the exponentially small fluctuation scale, including all fixed positive ratios of distance exponent to section dimension. |
 | 2 | [Poisson cell shape fluctuations](early/poisson/partial.md) | Partial-volume process, joint Gaussian approximation of centroid and trace-free covariance, and a Tracy–Widom law for its largest eigenvalue. |
 | 2 | [Proportional cutsets](early/cutsets/percent.md) | Order $1/n$ for Haines–Shahriari and a [limiting coefficient](early/cutsets/constant.md) characterized by a scalar differential equation. [Priority caveat](early/cutsets/PRIOR.md). |
-| 2 | [Triangle-free multiple covers](early/multicover/PROOF.md) | Parity gap at the zero-rate threshold. The ratio $R(3;2s,s)/s$ oscillates, with limsup four and liminf at most $12/5$. |
+| 2 | [Triangle-free multiple covers](early/multicover/PROOF.md) | Parity gap at the zero-rate threshold. The ratio $R(3;2s,s)/s$ oscillates, with limsup four and [liminf at most $270/113$](early/multicover/stability.md). |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |

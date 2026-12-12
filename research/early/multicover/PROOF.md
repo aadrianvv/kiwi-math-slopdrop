@@ -10,7 +10,7 @@ $$
  \qquad
  n(s,2s)\le 2\left\lfloor\frac{6s^2+4s-2}{5s-1}\right\rfloor+1.
 $$
-Thus the ratio $R(3;2s,s)/s$ has limsup four but liminf at most $12/5$. In particular the asymptotic $(4+o(1))s$ in the sentence following Theorem 1.4 of the linked preprint cannot hold along all integers. The theorem itself and the infinitely many equality cases remain intact.
+Thus the ratio $R(3;2s,s)/s$ has limsup four but liminf at most $12/5$. A [bipartite approximation argument](stability.md) improves the liminf bound to $270/113$. In particular the asymptotic $(4+o(1))s$ in the sentence following Theorem 1.4 of the linked preprint cannot hold along all integers. The theorem itself and the infinitely many equality cases remain intact.
 
 **Proof.** Consider any exact cover of $K_t$, $t\ge2$, by $r$ triangle-free graphs $G_j$ with multiplicity $s$ odd. In each triple of vertices the sum of the numbers of edges of the $G_j$ is $3s$, which is odd. Each graph contributes at most two edges, so at least one contributes exactly one.
 

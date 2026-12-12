@@ -650,7 +650,7 @@ The [uniform threshold](early/cutsets/PROOF.md) addresses Bajnok–Shahriari Con
 
 ## 139. A parity obstruction for triangle-free multiple covers
 
-For [Stein’s 2018 question](https://web.math.princeton.edu/~pds/barbados18/openproblems2018.html), [counting triples](early/multicover/PROOF.md) gives an upper bound on the odd subsequence. It rules out the all-integer reading of a statement following Theorem 1.4 in [Conlon et al., version 2](https://arxiv.org/abs/2305.14132v2). The theorem itself stands.
+For [Stein’s 2018 question](https://web.math.princeton.edu/~pds/barbados18/openproblems2018.html), [counting triples](early/multicover/PROOF.md) and [comparing with cuts](early/multicover/stability.md) give the bound $(270/113)s+O(1)$ on the odd subsequence. It rules out the all-integer reading of a statement following Theorem 1.4 in [Conlon et al., version 2](https://arxiv.org/abs/2305.14132v2). The theorem itself stands.
 
 ## Reproduction and overlap checks
 
