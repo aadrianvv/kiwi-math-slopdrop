@@ -1,9 +1,10 @@
 > **ID:** `Wave 60.3` · **Category:** Self-Posed Follow-Up
 > **Field:** Permutations, words and enumeration · **Source Year:** —
 > **Target / Source:** [Self-posed research target](https://mathoverflow.net/q/463479)
-> **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Scope & Prior-Work Credit:** Credits open-math-agents Lean proof of square limit exp(-2) and Feb 2024 MO heuristics; retained scope is rectangular second term and square -2/s^3 correction.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification Status:** ⚙️ Pure proof; sanity check bundled · Lean 4 not started
+> **Scope & Prior-Work Credit:** Credits the Feb 2024 MO 463479 heuristics (Bradley's Monte Carlo, Das's inclusion–exclusion answer) and the Lean proof of the square limit exp(-2) (Left to Solve / open-math-agents, `proofs/mo-463479.lean`, merged 4 Dec 2026); retained scope is the uniform rectangular two-term asymptotic and the square -2/s^3 correction.
+> **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-60-3.md)
 
 ---
 
@@ -70,3 +71,11 @@ I_{HV}=I_{VH}=4nuv.
 For $`HH`$ count each repeated arc and each of the two orderings of a horizontal two-step chain; for $`HV`$ count each perpendicular corner, four per cell-square. A source overlap alone yields $`B=\sum I_{ab}m_am_b`$ atom pairs; target overlap gives the same number. Subtracting both-overlap pairs gives $`D=2B-\sum I_{ab}^2`$, whose last term only affects second order.
 
 A directed horizontal chain appears $`n(2u-1)`$ times, a vertical chain $`n(2v-1)`$ times, and each of four perpendicular types $`nuv`$ times. Each matched pair of wedges of identical type has a unique compatible vertex map. Thus $`W/2=n^2((2u-1)^2+(2v-1)^2+4u^2v^2)`$ (the order of the two atoms contributes the factor $`2`$). Substitution cancels all $`u^2v^2`$ terms. The remaining contributions equal $`g(u)+g(v)`$; direct expansion at $`z=1`$ gives $`g(1-1/s)=-1/s+O(s^{-2})`$. No independence assumption on adjacent events is made.
+
+## Prior work and what is new (verification campaign, 2026-12)
+
+The question is Bradley's [MathOverflow 463479](https://mathoverflow.net/q/463479) (4 Feb 2024), which asks to estimate $`f(N,M)`$ and shows Monte Carlo values of $`f(N,N)`$ near $`e^{-2}`$; Das's answer (6 Feb 2024) gives an inclusion–exclusion heuristic for the torus version. The square limit $`f(N,N)\to e^{-2}`$ has a Lean proof in the Left to Solve repository `lefttosolve2/open-math-agents` (`proofs/mo-463479.lean`, pull request 165934, merged 4 Dec 2026; statement `statements/mo-463479.lean`). The method here (Bonferroni truncation of factorial moments with a first-order overlap correction) is the classical one for successions and ménage-type problems. What this file adds: the uniform two-term asymptotic for all rectangular grids with the explicit correction $`(g(u)+g(v))/n`$ relative to the exact-mean Poisson term, and the square-case correction $`-2/s^3`$. No earlier source for these was found (negative search result; queries in the review report).
+
+## Reproducibility
+
+The proof uses no computation. `python3 checks/check_grid_counts.py` (needs sympy; about 4 s) recounts $`I_{ab}`$, $`D`$ and $`W`$ by brute force on the 2×2, 2×5, 3×4, 4×4 and 5×7 grids and compares them with the closed forms above, and checks symbolically that the first-order bracket equals $`g(u)+g(v)`$ (with $`D`$ replaced by $`2B`$, the difference being second order) and the square-case expansions. Expected last lines: `first-order coefficient equals g(u)+g(v)`, `square case 2g(1-1/s)/s^2 = 6/s**4 - 2/s**3 + O(...)`, `mu(s,s) = 2(s-1)/(s+1)`. Computation role: SANITY-ONLY.

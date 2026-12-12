@@ -1,4 +1,4 @@
-# Algebra & Coding (12 Results)
+# Algebra & Coding (11 Results)
 
 Results on externally posed problems in **Algebra and coding**. Rows are in the order of the unified [ranking](../../RANKING.md). Open any `PROOF.md` for the full theorem statement, proof, exact scope boundaries, prior-work credits, and links to bundled `supporting/` proofs and `checks/` scripts.
 
@@ -16,7 +16,7 @@ Results on externally posed problems in **Algebra and coding**. Rows are in the 
 | 85 | [**Wave 36.6**](wave-36-6-finite-heisenberg-spherical-growth/PROOF.md) | 2024 | [MathOverflow 466094](https://mathoverflow.net/q/466094) | **[Finite Heisenberg growth polynomials in every dimension](wave-36-6-finite-heisenberg-spherical-growth/PROOF.md)** — MO466094 coefficient questions: all-modulus and all-rank exact finite Heisenberg growth polynomial, symmetric and directed, plus exact symmetric first departure from infinite growth. No zero-distribution claim. | ⚙️ |
 | 99 | [**Wave 3.1**](wave-3-1-minrank-two-projective-line/PROOF.md) | 2012 | [Dau–Skachek–Chee, arXiv:1202.1150](https://arxiv.org/abs/1202.1150) | **[Rank-two index coding over every fixed finite field](wave-3-1-minrank-two-projective-line/PROOF.md)** — Recognizing min-rank exactly two is NP-complete for each fixed nonbinary finite field. The draft identifies min-rank at most two with fair (q+1)-colorability of the directed complement and credits the prior binary theorem. | 🟡 |
 | 122 | [**Wave 50.3**](wave-50-3-xu-yan-t-eight-squares/PROOF.md) | 2026 | [arXiv:2609.18429](https://arxiv.org/abs/2609.18429) | **[Xu–Yan Problem 5.8 has a negative answer](wave-50-3-xu-yan-t-eight-squares/PROOF.md)** — Xu–Yan arXiv:2609.18429 Problem 5.8 answered no: T has an eight-square real bilinear decomposition, proved by an exact rational contraction certificate; rank-seven exclusion not claimed. | 🟢 |
-| 211 | [**Wave 53.4**](wave-53-4-sato-haar-matrix-subgroups/PROOF.md) | 2026 | [MathOverflow 509149](https://mathoverflow.net/q/509149) | **[Exact probability for a p-adic random image with two subgroup constraints](wave-53-4-sato-haar-matrix-subgroups/PROOF.md)** — MO 509149 exact conditional Haar-image probability from flag ranks and counterexample to type/cotype dependence. | ⚙️ |
+| 211 | [**Wave 53.4**](wave-53-4-sato-haar-matrix-subgroups/PROOF.md) | 2026 | [MathOverflow 509149](https://mathoverflow.net/q/509149) | **[Exact probability for a p-adic random image with two subgroup constraints](wave-53-4-sato-haar-matrix-subgroups/PROOF.md)** — MO 509149: exact Haar probability via flag ranks of the image of G/K mod p; counterexample to dependence on type and cotype (also contradicts the closing remark of Woodroofe's MO 499801 answer); per-lattice factor is Friedman–Washington's. | ⚙️ |
 
 ## Also in this field
 

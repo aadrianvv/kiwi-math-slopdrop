@@ -2,6 +2,8 @@
 
 3 December 2026. Working proof, not independently reviewed.
 
+> **Verification campaign note (2026-12):** this is a working proof, not cleared. The rank-six audit map uses it only at rank six. The general-rank statement below has not been reviewed — [report](../../../review/reports/p2g.md).
+
 **Theorem.** Let a simple 3-connected matroid of rank $`r`$ have a rank-three cocircuit $`A`$. For $`X\subseteq E-A`$, take its rank loss after contracting $`A`$. A line of $`A`$ is *exceptional* if it becomes parallel after contracting some such $`X`$ of rank loss one. If even one line of $`A`$ is not exceptional, coefficientwise positivity follows from positivity in ranks strictly less than $`r`$. The proof does not require the exceptional lines to be disjoint or few. The case where every line is exceptional remains open in this approach.
 
 ## 1. Exact linewise formula

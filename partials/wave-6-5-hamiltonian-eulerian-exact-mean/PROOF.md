@@ -3,7 +3,8 @@
 > **Target / Source:** [Dvořák (2019 workshop, re-posed 2025)](https://arxiv.org/abs/2511.02892)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/check_hamiltonian_eulerian_mean.py`](checks/check_hamiltonian_eulerian_mean.py), [`checks/check_hamiltonian_eulerian_second_moment.py`](checks/check_hamiltonian_eulerian_second_moment.py), [`checks/check_hamiltonian_eulerian_triangle_fusion.py`](checks/check_hamiltonian_eulerian_triangle_fusion.py)) · Lean 4 not started
 > **Supporting Proofs:** [`supporting/HAMILTONIAN-EULERIAN-DOUBLED-MATCHINGS.md`](supporting/HAMILTONIAN-EULERIAN-DOUBLED-MATCHINGS.md), [`supporting/HAMILTONIAN-EULERIAN-TRIANGLE-FUSION.md`](supporting/HAMILTONIAN-EULERIAN-TRIANGLE-FUSION.md), [`supporting/HAMILTONIAN-EULERIAN-SECOND-MOMENT.md`](supporting/HAMILTONIAN-EULERIAN-SECOND-MOMENT.md)
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-6-5.md)
 
 ---
 
@@ -51,4 +52,12 @@ The complementary exponent vector 2−α has the same k, so it has the same mean
 
 The graph polynomial/Eulerian correspondence is standard Alon–Tarsi machinery; the candidate contribution is the exact first moment for this particular independent, cyclically oriented model, including its even-order constant. Searches for the exact value and the cyclic convention did not locate the formula. The probability question does not follow from a mean; even a positive bounded mean is compatible with a large zero atom. A second-moment calculation or a direct anti-concentration mechanism for Hamilton-cycle switches would be needed. No claim is made about conditional sampling of edge-disjoint cycles or the uniform simple-graph model.
 
-Exact replay: `python3 check_hamiltonian_eulerian_mean.py` enumerates single-cycle polynomials and uses independence to verify the result through n=7.
+Exact replay: `python3 checks/check_hamiltonian_eulerian_mean.py` enumerates single-cycle polynomials and uses independence to verify the result through n=7.
+
+## Prior work and what is new (verification campaign)
+
+The question is Z. Dvořák's problem 1 in the [2019 Barbados open-problem list](https://sites.google.com/site/sophiespirkl/open-problems/2019-open-problems-for-the-barbados-graph-theory-workshop) (orientation along each cycle; is Pr(EE = EO) = O(1/√n), or o(1)?), restated as Problem 2.1 of *Open problems of the 33rd Workshop on Cycles and Colourings* (ed. A. Onderko, arXiv:2511.02892, 2025), which asks whether the coefficient of $`\prod_v v^2`$ in the graph polynomial is a.a.s. nonzero and remarks that its expected value is zero in the two-Hamiltonian-cycles model (without fixing a sign convention). The coefficient–Eulerian-subgraph correspondence is the Alon–Tarsi method (N. Alon, M. Tarsi, *Colorings and orientations of graphs*, Combinatorica 12 (1992) 125–134). What this writeup adds: the exact mean of the signed count for the cycle orientation of the 2019 formulation, zero for odd n and $`4+4\binom{2s}{s}^{-1}\sum_{j<s}\binom{2j}{j}\to16/3`$ for n = 2s. The supporting files add a second-moment order, a parity (mod 4) lower bound via cycle-plus-triangles fusions (resting on the Fleischner–Stiebitz parity theorem in F. Petrov's formulation, arXiv:1512.06205), and a remark on doubled matchings. A search in December 2026 (Zenodo, web, the problem lists and arXiv:2610.41820, which cites the question) found no earlier computation of these moments; the probability question remains open.
+
+## Reproducibility (verification campaign)
+
+All three scripts use only the Python standard library and finish in under a second each: `checks/check_hamiltonian_eulerian_mean.py` (prints the signed means for n = 3..7), `checks/check_hamiltonian_eulerian_second_moment.py` (exact second moments and ratios, n = 7..10) and `checks/check_hamiltonian_eulerian_triangle_fusion.py` (ends `180 cubes passed including residues 1 and 2.`). The theorem above is a pure proof; the computations are SANITY-ONLY.

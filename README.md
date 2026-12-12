@@ -7,8 +7,8 @@ Maintained by **Adrián Vázquez** ([`@aadrianvv`](https://github.com/aadrianvv)
 > [!IMPORTANT]
 > **Read this before treating anything here as an established theorem:**
 > - These are **proposed proofs**, not peer-reviewed publications. Lean 4 checks are available for selected results; most entries are **not yet formally verified**. See the [exact Lean coverage and replay guide](formalization/SCOPES.md).
-> - **A deep review is under way**, in parallel with the Lean campaign: each result is checked, going down the ranking, for whether the stated theorem is the one the source asks for and the one the proof (or its Lean formalization) establishes, for its prior-work credit against the literature, and for its reproducibility, with a read of the mathematics whose depth depends on how much Lean already covers. On the entries reviewed so far it has mostly confirmed the mathematics and has corrected prior-work credit and citations, so treat credit statements on unreviewed entries with care. [Review status](#review-status) shows how much has been covered. AI review certifies neither human peer review nor mathematical priority.
-> - Across **245 public entries** (3 multi-theorem projects and 242 standalone results), subtle gaps or edge-case slips may still exist. **Counterexamples, gap reports, prior-art references, and Lean 4 formalization PRs are very welcome.**
+> - **A deep review has covered every ranked result once**, in parallel with the Lean campaign: each result was checked for whether the stated theorem is the one the source asks for and the one the proof (or its Lean formalization) establishes, for its prior-work credit against the literature, and for its reproducibility, with a read of the mathematics whose depth depends on how much Lean already covers. It mostly confirmed the mathematics and corrected prior-work credit and citations; it also removed entries whose results were already known, narrowed several claims, found one formula false and left two proposed proofs marked as open. [Review status](#review-status) has the verdicts. AI review certifies neither human peer review nor mathematical priority.
+> - Across **244 public entries** (3 multi-theorem projects and 241 standalone results), subtle gaps or edge-case slips may still exist. **Counterexamples, gap reports, prior-art references, and Lean 4 formalization PRs are very welcome.**
 
 ---
 
@@ -57,8 +57,8 @@ Rigorous pruning, prior-art/scope triage, and repository organization and docume
 <tr><td><a href="RANKING.md#band-6">6. Substantial contributions</a></td><td align="right"><b>39</b></td><td align="right">34</td><td align="right">2</td><td align="right">1</td><td align="right">2</td></tr>
 <tr><td><a href="RANKING.md#band-7">7. Solid scoped contributions</a></td><td align="right"><b>20</b></td><td align="right">15</td><td align="right">4</td><td align="right">1</td><td align="right">0</td></tr>
 <tr><td><a href="RANKING.md#band-8">8. Specialized completions and partials</a></td><td align="right"><b>25</b></td><td align="right">22</td><td align="right">2</td><td align="right">0</td><td align="right">1</td></tr>
-<tr><td><a href="RANKING.md#band-9">9. Focused refinements</a></td><td align="right"><b>29</b></td><td align="right">28</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><a href="RANKING.md#band-10">10. Narrow exact results</a></td><td align="right"><b>14</b></td><td align="right">14</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
+<tr><td><a href="RANKING.md#band-9">9. Focused refinements</a></td><td align="right"><b>28</b></td><td align="right">27</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
+<tr><td><a href="RANKING.md#band-10">10. Narrow exact results</a></td><td align="right"><b>15</b></td><td align="right">15</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="RANKING.md#band-11">11. Companions and limited advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><b>All ranked contributions</b></td><td align="right"><b>266</b></td><td align="right">192</td><td align="right">22</td><td align="right">5</td><td align="right">47</td></tr>
 </tbody>
@@ -203,8 +203,8 @@ One line per ranked contribution: 241 standalone entries and 25 contribution gro
 | **115.** [Generating totally balanced hypergraphs by reverse nest elimination](bijections-and-methods/wave-55-5-generating-totally-balanced-hypergraphs/PROOF.md) | W55.5 | ⚙️ | [✓](review/reports/wave-55-5.md) |
 | **116.** [Convex subgraphs inherit a medico vertex](results/graphs-and-algorithms/wave-22-7-convex-subgraphs-of-kmedian-graphs/PROOF.md) | W22.7 | ✅ | [✓](review/reports/wave-22-7.md) |
 | **117.** [Exact tree (t,r)-broadcast domination beyond path decompositions](results/graphs-and-algorithms/wave-33-3-tree-broadcast-domination-profiles/PROOF.md) | W33.3 | ⚙️ | [✓](review/reports/wave-33-3.md) |
-| **117.** [Stock conditions, supercell rounding and bridge criteria](projects/colorful-convex-partitions/21-remainder-closure.md) | P1e | ⚙️ | – |
-| **117.** [Positivity for structured short-circuit and cocircuit families](projects/speyer-g-polynomial-and-panzer-n2/structured-short-circuit/README.md) | P2f | ⚙️ | – |
+| **117.** [Stock conditions, supercell rounding and bridge criteria](projects/colorful-convex-partitions/21-remainder-closure.md) | P1e | ⚙️ | [✓](review/reports/p1e.md) |
+| **117.** [Positivity for structured short-circuit and cocircuit families](projects/speyer-g-polynomial-and-panzer-n2/structured-short-circuit/README.md) | P2f | ⚙️ | [✓ ✂️](review/reports/p2f.md) |
 | **120.** [A connected (even bounded) poset with more negative Cartan eigenvalues](results/posets-and-topology/wave-37-1-cartan-inertia-negative-majority/PROOF.md) | W37.1 | 🖥️ | [✓](review/reports/wave-37-1.md) |
 | **121.** [Quartic benchmark: bound 88 and structural exclusion](projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-loopless-88-and-eight-cycles.md) | P3e | ⚙️ | [✓](review/reports/p3e.md) |
 | **Band 6 · Substantial contributions** (39) | | | |
@@ -286,15 +286,15 @@ One line per ranked contribution: 241 standalone entries and 25 contribution gro
 | **195.** [Permuted square dot products: alternative ring proof and exact field threshold](results/number-theory-and-additive/wave-48-6-permuted-squares-all-residues/PROOF.md) | W48.6 | 🖥️ | [✓](review/reports/wave-48-6.md) |
 | **195.** [Minimum-swap grouping is NP-complete with one scattered symbol](self-posed/wave-47-5-grouping-one-scattered-symbol/PROOF.md) | W47.5 | ⚙️ | [✓](review/reports/wave-47-5.md) |
 | **197.** [Exact nonrepetitive coloring polynomial for all trees of diameter at most five](partials/wave-12-3-nonrepetitive-diameter-five/PROOF.md) | W12.3 | ⚙️ | [✓](review/reports/wave-12-3.md) |
-| **198.** [Rank-six quartic: proposed completion](projects/speyer-g-polynomial-and-panzer-n2/rank-six/rank-six-audit-map.md) | P2g | ⚙️ | – |
+| **198.** [Rank-six quartic: proposed completion](projects/speyer-g-polynomial-and-panzer-n2/rank-six/rank-six-audit-map.md) | P2g | ⚙️ | [✓ ⚠️](review/reports/p2g.md) |
 | **198.** [Crowding vanishing and the size-excess-two top coefficient](projects/speyer-g-polynomial-and-panzer-n2/proofs/crowding.md) | P2k | ⚙️ | [✓](review/reports/p2k.md) |
 | **198.** [Composite graded fillers and prime-carry congruences](projects/sarkozy-sos-problem-7-1/mixed-sign-composite-graded-fillers.md) | P3f | ⚙️ | [✓](review/reports/p3f.md) |
 | **201.** [A quadratic-time recurrence and an asymptotic for strictly alternating doubled multisets](results/enumerative-combinatorics/wave-33-8-strict-alternating-doubled-multisets/PROOF.md) | W33.8 | ⚙️ | [✓](review/reports/wave-33-8.md) |
 | **201.** [A faster exact recursion for parity-alternating 321- and 123-avoiders](results/enumerative-combinatorics/wave-43-7-parity-alternating-321-avoiders/PROOF.md) | W43.7 | ⚙️ | [✓](review/reports/wave-43-7.md) |
-| **203.** [Balanced antepenultimate proof chain](projects/speyer-g-polynomial-and-panzer-n2/balanced/README.md) | P2h | ⚙️ | – |
-| **203.** [Two-ray, line-color and interface proof tools](projects/speyer-g-polynomial-and-panzer-n2/exact-tools/README.md) | P2i | ⚙️ | – |
-| **203.** [Binary rank-seven quintic in specified triangle patterns](projects/speyer-g-polynomial-and-panzer-n2/rank-seven-conditional/README.md) | P2j | ⚙️ | – |
-| **Band 9 · Focused refinements** (29) | | | |
+| **203.** [Balanced antepenultimate proof chain](projects/speyer-g-polynomial-and-panzer-n2/balanced/README.md) | P2h | ⚙️ | [✓ ⚠️](review/reports/p2h.md) |
+| **203.** [Two-ray, line-color and interface proof tools](projects/speyer-g-polynomial-and-panzer-n2/exact-tools/README.md) | P2i | ⚙️ | [✓](review/reports/p2i.md) |
+| **203.** [Binary rank-seven quintic in specified triangle patterns](projects/speyer-g-polynomial-and-panzer-n2/rank-seven-conditional/README.md) | P2j | 🖥️ | [✓ ✂️](review/reports/p2j.md) |
+| **Band 9 · Focused refinements** (28) | | | |
 | **206.** [A formal-power-series proof of de Bruijn's Stirling coefficient identity](bijections-and-methods/wave-9-1-gessel-de-bruijn-formal-proof/PROOF.md) | W9.1 | ⚙️ | [✓](review/reports/wave-9-1.md) |
 | **207.** [A noninductive proof of the unique-disjointness rectangle bound](bijections-and-methods/wave-10-6-unique-disjointness-noninductive/PROOF.md) | W10.6 | ⚙️ | [✓](review/reports/wave-10-6.md) |
 | **207.** [An involutive proof of the two-antichain proper-merging formula](bijections-and-methods/wave-13-1-antichain-merging-involution/PROOF.md) | W13.1 | ⬜ | [✓](review/reports/wave-13-1.md) |
@@ -314,47 +314,47 @@ One line per ranked contribution: 241 standalone entries and 25 contribution gro
 | **220.** [Reverse-complement windows: parity correction and a sharp exponential count](self-posed/wave-49-3-reverse-complement-window-probability/PROOF.md) | W49.3 | ⬜ | [✓](review/reports/wave-49-3.md) |
 | **220.** [The asymptotic constant 1/8 for 321-avoiding two-level alpha-comb extensions](results/enumerative-combinatorics/wave-32-5-alpha-comb-two-level-321-asymptotic/PROOF.md) | W32.5 | ⚙️ | [✓ ✂️](review/reports/wave-32-5.md) |
 | **224.** [The Hopkins–Weiler hill inequality: when it is strict](results/graphs-and-algorithms/wave-5-5-poset-hill-strictness/PROOF.md) | W5.5 | ⚙️ | [✓](review/reports/wave-5-5.md) |
-| **224.** [A generating function and root obstructions for semipermutation Eulerian numbers](results/enumerative-combinatorics/wave-37-8-semipermutation-eulerian-transform/PROOF.md) | W37.8 | ⚙️ | – |
+| **224.** [A generating function and root obstructions for semipermutation Eulerian numbers](results/enumerative-combinatorics/wave-37-8-semipermutation-eulerian-transform/PROOF.md) | W37.8 | ⚙️ | [✓](review/reports/wave-37-8.md) |
 | **224.** [A direct formula for XOR triples of upper binary intervals](results/number-theory-and-additive/wave-44-2-dyadic-xor-interval-correlation/PROOF.md) | W44.2 | ⬜ | [✓](review/reports/wave-44-2.md) |
-| **224.** [The 132 and 312 occurrence series on (12;1→3)-avoiders](results/enumerative-combinatorics/wave-51-1-fu-yang-arrow-avoider-triple-series/PROOF.md) | W51.1 | ⚙️ | – |
-| **228.** [A linear lower bound for the word version of de Bruijn–Erdős](partials/wave-35-6-de-bruijn-erdos-for-words-linear/PROOF.md) | W35.6 | ⬜ | [✓](review/reports/wave-35-6.md) |
-| **228.** [Dense unlabelled graphs with a prescribed number of components](partials/wave-48-4-dense-unlabelled-graphs-components/PROOF.md) | W48.4 | ⚙️ | [✓](review/reports/wave-48-4.md) |
-| **228.** [Sharp certificate and atlas tradeoffs for product posets](partials/wave-17-4-poset-grid-atlas-tradeoff/PROOF.md) | W17.4 | ⚙️ | – |
-| **228.** [A period-two atom of length twelve (in fact, a pair)](partials/wave-12-2-fundamental-period-two-counterexample/PROOF.md) | W12.2 | 🟡 | [✓](review/reports/wave-12-2.md) |
-| **228.** [The Ahlswede–Cai–Zhang formula for exact cross-intersection sizes 3 through 12](partials/wave-36-3-uniform-cross-intersections-through-twelve/PROOF.md) | W36.3 | 🖥️ | – |
-| **233.** [The extremal and near-extremal cross-exact-one pairs](self-posed/wave-34-5-cross-one-extremizers/PROOF.md) | W34.5 | ⚙️ | – |
-| **233.** [The first correction for a random grid permutation with no preserved adjacency](self-posed/wave-60-3-directed-grid-overlap-sharp-asymptotics/PROOF.md) | W60.3 | ⬜ | – |
-| **Band 10 · Narrow exact results** (14) | | | |
-| **235.** [A fixed transfer for bounded signed displacement, and no higher R-match](results/enumerative-combinatorics/wave-10-7-signed-displacement-no-pop-match/PROOF.md) | W10.7 | ⚙️ | – |
-| **235.** [An exact two-rank formula for the number of odd descent-set counts](results/enumerative-combinatorics/wave-34-3-descent-set-odd-count/PROOF.md) | W34.3 | ⬜ | – |
-| **235.** [The asymptotic for doubly alternating permutations](results/enumerative-combinatorics/wave-34-7-doubly-alternating-asymptotic/PROOF.md) | W34.7 | ⚙️ | – |
-| **235.** [Balanced binary arrays: asymptotic with its first correction](results/enumerative-combinatorics/wave-12-7-six-column-margins/PROOF.md) | W12.7 | ⚙️ | [✓](review/reports/wave-12-7.md) |
-| **239.** [The domination number of C(269;1,12) is 56](results/graphs-and-algorithms/wave-49-8-circulant-jump12-exact-on-4-mod-5/PROOF.md) | W49.8 | 🖥️ | [✓](review/reports/wave-49-8.md) |
-| **239.** [The exact multiset dimension of height-four king strips](results/graphs-and-algorithms/wave-52-5-king-strips-height-four/PROOF.md) | W52.5 | 🖥️ | – |
-| **239.** [A circulant whose nonzero adjacency determinant survives every vertex deletion](results/graphs-and-algorithms/wave-35-7-adjacency-determinant-every-vertex/PROOF.md) | W35.7 | ⬜ | – |
-| **242.** [No single partially ordered pattern counts marked ternary compositions](results/enumerative-combinatorics/wave-10-8-ternary-composition-levels-no-pop/PROOF.md) | W10.8 | ⬜ | – |
-| **243.** [An exact recurrence for Williams's cyclic edge labels](results/enumerative-combinatorics/wave-53-2-williams-cyclic-labelings/PROOF.md) | W53.2 | ⚙️ | – |
-| **243.** [The four-record enumerator of alternating permutations](results/enumerative-combinatorics/wave-56-1-four-records-on-alternating-permutations/PROOF.md) | W56.1 | ⬜ | – |
-| **243.** [Closed-form local multiset dimension of bare theta graphs](results/graphs-and-algorithms/wave-52-4-bicyclic-local-multiset/PROOF.md) | W52.4 | 🖥️ | [✓ ✂️](review/reports/wave-52-4.md) |
-| **243.** [Oppositely nested palettes minimize bipartite list-edge-coloring counts](self-posed/wave-58-2-oppositely-nested-vertex-palettes/PROOF.md) | W58.2 | ⬜ | [✓](review/reports/wave-58-2.md) |
-| **243.** [Packing total coloring of complete multipartite graphs](results/graphs-and-algorithms/wave-24-6-packing-total-cones/PROOF.md) | W24.6 | ⚙️ | [✓ ❌](review/reports/wave-24-6.md) |
-| **248.** [Which composition ideals have the same subword enumerator?](self-posed/wave-32-1-composition-ideal-enumerator-classification/PROOF.md) | W32.1 | ⚙️ | – |
+| **227.** [A linear lower bound for the word version of de Bruijn–Erdős](partials/wave-35-6-de-bruijn-erdos-for-words-linear/PROOF.md) | W35.6 | ⬜ | [✓](review/reports/wave-35-6.md) |
+| **227.** [Dense unlabelled graphs with a prescribed number of components](partials/wave-48-4-dense-unlabelled-graphs-components/PROOF.md) | W48.4 | ⚙️ | [✓](review/reports/wave-48-4.md) |
+| **227.** [Sharp certificate and atlas tradeoffs for product posets](partials/wave-17-4-poset-grid-atlas-tradeoff/PROOF.md) | W17.4 | ⚙️ | [✓](review/reports/wave-17-4.md) |
+| **227.** [A period-two atom of length twelve (in fact, a pair)](partials/wave-12-2-fundamental-period-two-counterexample/PROOF.md) | W12.2 | 🟡 | [✓](review/reports/wave-12-2.md) |
+| **227.** [The Ahlswede–Cai–Zhang formula for exact cross-intersection sizes 3 through 12](partials/wave-36-3-uniform-cross-intersections-through-twelve/PROOF.md) | W36.3 | 🖥️ | [✓](review/reports/wave-36-3.md) |
+| **232.** [The extremal and near-extremal cross-exact-one pairs](self-posed/wave-34-5-cross-one-extremizers/PROOF.md) | W34.5 | ⚙️ | [✓](review/reports/wave-34-5.md) |
+| **232.** [The first correction for a random grid permutation with no preserved adjacency](self-posed/wave-60-3-directed-grid-overlap-sharp-asymptotics/PROOF.md) | W60.3 | ⚙️ | [✓](review/reports/wave-60-3.md) |
+| **Band 10 · Narrow exact results** (15) | | | |
+| **234.** [A fixed transfer for bounded signed displacement, and no higher R-match](results/enumerative-combinatorics/wave-10-7-signed-displacement-no-pop-match/PROOF.md) | W10.7 | ⚙️ | [✓](review/reports/wave-10-7.md) |
+| **234.** [An exact two-rank formula for the number of odd descent-set counts](results/enumerative-combinatorics/wave-34-3-descent-set-odd-count/PROOF.md) | W34.3 | ⚙️ | [✓](review/reports/wave-34-3.md) |
+| **234.** [The asymptotic for doubly alternating permutations](results/enumerative-combinatorics/wave-34-7-doubly-alternating-asymptotic/PROOF.md) | W34.7 | ⚙️ | [✓](review/reports/wave-34-7.md) |
+| **237.** [The domination number of C(269;1,12) is 56](results/graphs-and-algorithms/wave-49-8-circulant-jump12-exact-on-4-mod-5/PROOF.md) | W49.8 | 🖥️ | [✓](review/reports/wave-49-8.md) |
+| **237.** [The exact multiset dimension of height-four king strips](results/graphs-and-algorithms/wave-52-5-king-strips-height-four/PROOF.md) | W52.5 | 🖥️ | [✓](review/reports/wave-52-5.md) |
+| **237.** [A circulant whose nonzero adjacency determinant survives every vertex deletion](results/graphs-and-algorithms/wave-35-7-adjacency-determinant-every-vertex/PROOF.md) | W35.7 | ⚙️ | [✓](review/reports/wave-35-7.md) |
+| **240.** [No single partially ordered pattern counts marked ternary compositions](results/enumerative-combinatorics/wave-10-8-ternary-composition-levels-no-pop/PROOF.md) | W10.8 | ⬜ | [✓](review/reports/wave-10-8.md) |
+| **241.** [An exact recurrence for Williams's cyclic edge labels](results/enumerative-combinatorics/wave-53-2-williams-cyclic-labelings/PROOF.md) | W53.2 | ⚙️ | [✓](review/reports/wave-53-2.md) |
+| **241.** [The four-record enumerator of alternating permutations](results/enumerative-combinatorics/wave-56-1-four-records-on-alternating-permutations/PROOF.md) | W56.1 | ⚙️ | [✓](review/reports/wave-56-1.md) |
+| **241.** [Closed-form local multiset dimension of bare theta graphs](results/graphs-and-algorithms/wave-52-4-bicyclic-local-multiset/PROOF.md) | W52.4 | 🖥️ | [✓ ✂️](review/reports/wave-52-4.md) |
+| **241.** [Oppositely nested palettes minimize bipartite list-edge-coloring counts](self-posed/wave-58-2-oppositely-nested-vertex-palettes/PROOF.md) | W58.2 | ⬜ | [✓](review/reports/wave-58-2.md) |
+| **241.** [Packing total coloring of complete multipartite graphs](results/graphs-and-algorithms/wave-24-6-packing-total-cones/PROOF.md) | W24.6 | ⚙️ | [✓ ❌](review/reports/wave-24-6.md) |
+| **241.** [Balanced binary arrays: asymptotic with its first correction](results/enumerative-combinatorics/wave-12-7-six-column-margins/PROOF.md) | W12.7 | ⚙️ | [✓](review/reports/wave-12-7.md) |
+| **241.** [First-moment asymptotics for 132 and 312 occurrences on (12;1→3)-avoiders](results/enumerative-combinatorics/wave-51-1-fu-yang-arrow-avoider-triple-series/PROOF.md) | W51.1 | ⚙️ | [✓](review/reports/wave-51-1.md) |
+| **248.** [Which composition ideals have the same subword enumerator?](self-posed/wave-32-1-composition-ideal-enumerator-classification/PROOF.md) | W32.1 | ⚙️ | [✓](review/reports/wave-32-1.md) |
 | **Band 11 · Companions and limited advances** (18) | | | |
-| **249.** [Counting connected vertex orderings on split graphs: verification companion](results/graphs-and-algorithms/wave-41-7-sweepout-counting-hardness/PROOF.md) | W41.7 | ⚙️ | – |
+| **249.** [Counting connected vertex orderings on split graphs: verification companion](results/graphs-and-algorithms/wave-41-7-sweepout-counting-hardness/PROOF.md) | W41.7 | ⚙️ | [✓](review/reports/wave-41-7.md) |
 | **250.** [Barriers to local repair](projects/colorful-convex-partitions/19-characteristic-barrier.md) | P1f | 🖥️ | [✓](review/reports/p1f.md) |
 | **251.** [Granvik's odd-column row sums have sixteen or seventeen zeros](results/number-theory-and-additive/wave-57-7-granvik-odd-row-sums/PROOF.md) | W57.7 | ⬜ | [✓](review/reports/wave-57-7.md) |
-| **251.** [Signed Eulerian subgraphs in a union of two directed Hamiltonian cycles](partials/wave-6-5-hamiltonian-eulerian-exact-mean/PROOF.md) | W6.5 | ⚙️ | – |
-| **251.** [Finite extremal obstructions for the distinguishing index](partials/wave-49-7-distinguishing-index-extremal-core/PROOF.md) | W49.7 | 🖥️ | – |
-| **254.** [Exact enumeration of the size-five equal-line-sum triangular arrays](results/enumerative-combinatorics/wave-12-5-triangular-arrays-exact/PROOF.md) | W12.5 | ⬜ | – |
-| **254.** [The STS(9) = AG(2,3) incidence graph has complex minimum semidefinite rank 15](results/graphs-and-algorithms/wave-32-8-deaett-hall-affine-plane-minimum-rank/PROOF.md) | W32.8 | ⚙️ | – |
-| **254.** [The common points of many pencils of lines](results/discrete-geometry-and-tilings/wave-47-1-common-points-of-pencils/PROOF.md) | W47.1 | ⬜ | – |
-| **257.** [The maximum letter at position j of the least necklace rotation](bijections-and-methods/wave-44-7-necklace-fixed-max-position/PROOF.md) | W44.7 | ⚙️ | – |
-| **257.** [The dyadic block formula and the A078121 row identity](bijections-and-methods/wave-50-1-non-squashing-dyadic-row-polynomials/PROOF.md) | W50.1 | ⚙️ | – |
-| **257.** [Real-rooted order polytopes of layered posets with matching gaps (Wave 7 #7)](partials/wave-7-7-graded-poset-matching-gaps-real-roots/PROOF.md) | W7.7 | ⬜ | – |
-| **257.** [Sparse exact-size homology sectors on the square torus](results/posets-and-topology/wave-47-4-sparse-homology-sectors-of-torus/PROOF.md) | W47.4 | ⬜ | – |
+| **251.** [Signed Eulerian subgraphs in a union of two directed Hamiltonian cycles](partials/wave-6-5-hamiltonian-eulerian-exact-mean/PROOF.md) | W6.5 | ⚙️ | [✓](review/reports/wave-6-5.md) |
+| **251.** [Finite extremal obstructions for the distinguishing index](partials/wave-49-7-distinguishing-index-extremal-core/PROOF.md) | W49.7 | 🖥️ | [✓](review/reports/wave-49-7.md) |
+| **254.** [Exact enumeration of the size-five equal-line-sum triangular arrays](results/enumerative-combinatorics/wave-12-5-triangular-arrays-exact/PROOF.md) | W12.5 | ⚙️ | [✓](review/reports/wave-12-5.md) |
+| **254.** [The STS(9) = AG(2,3) incidence graph has complex minimum semidefinite rank 15](results/graphs-and-algorithms/wave-32-8-deaett-hall-affine-plane-minimum-rank/PROOF.md) | W32.8 | ⚙️ | [✓](review/reports/wave-32-8.md) |
+| **254.** [The common points of many pencils of lines](results/discrete-geometry-and-tilings/wave-47-1-common-points-of-pencils/PROOF.md) | W47.1 | ⬜ | [✓](review/reports/wave-47-1.md) |
+| **257.** [The maximum letter at position j of the least necklace rotation](bijections-and-methods/wave-44-7-necklace-fixed-max-position/PROOF.md) | W44.7 | ⚙️ | [✓](review/reports/wave-44-7.md) |
+| **257.** [The dyadic block formula and the A078121 row identity](bijections-and-methods/wave-50-1-non-squashing-dyadic-row-polynomials/PROOF.md) | W50.1 | ⚙️ | [✓](review/reports/wave-50-1.md) |
+| **257.** [Real-rooted order polytopes of layered posets with matching gaps (Wave 7 #7)](partials/wave-7-7-graded-poset-matching-gaps-real-roots/PROOF.md) | W7.7 | ⬜ | [✓](review/reports/wave-7-7.md) |
+| **257.** [Sparse exact-size homology sectors on the square torus](results/posets-and-topology/wave-47-4-sparse-homology-sectors-of-torus/PROOF.md) | W47.4 | ⬜ | [✓](review/reports/wave-47-4.md) |
 | **261.** [The sharp four-special-direction threshold persists over prime-power fields](self-posed/wave-20-5-four-special-directions-prime-powers/PROOF.md) | W20.5 | 🖥️ | [✓](review/reports/wave-20-5.md) |
-| **261.** [Finite-size reversal in the Mallows fixed-point curve](self-posed/wave-49-5-mallows-odd-finite-nonmonotonicity/PROOF.md) | W49.5 | ⬜ | – |
-| **263.** [Complete finite matroid replays](projects/speyer-g-polynomial-and-panzer-n2/finite/AUDIT.md) | P2l | 🖥️ | – |
+| **261.** [Finite-size reversal in the Mallows fixed-point curve](self-posed/wave-49-5-mallows-odd-finite-nonmonotonicity/PROOF.md) | W49.5 | ⬜ | [✓](review/reports/wave-49-5.md) |
+| **263.** [Complete finite matroid replays](projects/speyer-g-polynomial-and-panzer-n2/finite/AUDIT.md) | P2l | 🖥️ | [✓](review/reports/p2l.md) |
 | **263.** [Quartic finite lifts, protected fillers and repair obstructions](projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-universal-clean-lift.md) | P3g | 🖥️ | [✓](review/reports/p3g.md) |
 | **265.** [Integral diagonal forms of powers of the ribbon transition minus identity](self-posed/wave-39-3-ribbon-transition-integral-powers/PROOF.md) | W39.3 | ⚙️ | [✓](review/reports/wave-39-3.md) |
 | **265.** [The V-poset product has nonnegative integer coefficients for all parameters](partials/wave-4-7-v-poset-general-positivity/PROOF.md) | W4.7 | ⚙️ | [✓](review/reports/wave-4-7.md) |
@@ -380,7 +380,7 @@ For specialists: each field page lists that field's results in ranking order wit
 ### Review status
 
 <!-- generated:review-status:begin -->
-**233 of 266** ranked contributions have been reviewed in the verification campaign that started in December 2026. Everything else has only had the pre-release screen.
+**266 of 266** ranked contributions have been reviewed in the verification campaign that started in December 2026. Each has had one review pass.
 
 | Band | Entries | Reviewed |
 |---|---:|---:|
@@ -388,15 +388,15 @@ For specialists: each field page lists that field's results in ranking order wit
 | 2. Major advances | 28 | 28 |
 | 3. Strong general results | 40 | 40 |
 | 4. Strong scoped advances | 21 | 21 |
-| 5. Strong specialized results | 22 | 20 |
+| 5. Strong specialized results | 22 | 22 |
 | 6. Substantial contributions | 39 | 39 |
 | 7. Solid scoped contributions | 20 | 20 |
-| 8. Specialized completions and partials | 25 | 21 |
-| 9. Focused refinements | 29 | 23 |
-| 10. Narrow exact results | 14 | 5 |
-| 11. Companions and limited advances | 18 | 6 |
+| 8. Specialized completions and partials | 25 | 25 |
+| 9. Focused refinements | 28 | 28 |
+| 10. Narrow exact results | 15 | 15 |
+| 11. Companions and limited advances | 18 | 18 |
 
-Verdicts so far: 224 `VERIFIED`, 4 `VERIFIED-AFTER-REPAIR`, 4 `SCOPE-CHANGED`, 1 `REFUTED`. What a review covers, the evidence for each verdict and the limitations: [`review/README.md`](review/README.md) and [`review/LEDGER.md`](review/LEDGER.md).
+Verdicts: 253 `VERIFIED`, 6 `SCOPE-CHANGED`, 4 `VERIFIED-AFTER-REPAIR`, 2 `GAP-OPEN`, 1 `REFUTED`. What a review covers, the evidence for each verdict and the limitations: [`review/README.md`](review/README.md) and [`review/LEDGER.md`](review/LEDGER.md).
 <!-- generated:review-status:end -->
 
 The campaign is an AI review, not peer review. Its protocol is in [`review/README.md`](review/README.md); each reviewed result has an evidence report in [`review/reports/`](review/reports/).

@@ -2,7 +2,8 @@
 > **Field:** Posets, set systems and topology · **Source Year:** 2006
 > **Target / Source:** [Self-posed](https://arxiv.org/abs/math/0608173)
 > **Verification Status:** 🖥️ Computer-assisted proof; computation bundled ([`checks/cross_intersection_small.py`](checks/cross_intersection_small.py)) · Lean 4 not started
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-36-3.md)
 
 ---
 
@@ -18,6 +19,17 @@ asks for all t. Do not book eight solves: this is one substantial
 partial to an unrestricted conjecture. The argument does not re-count
 t=1 (classical and discussed in Wave 34), t=2 (Keevash–Sudakov), or
 the sufficiently large, unspecified t covered by Alon–Lubetzky.
+
+**Statement.** For $`t\ge0`$ and $`n\ge1`$ let $`P_t(n)`$ be the maximum of
+$`|\mathcal A||\mathcal B|`$ over pairs of families
+$`\mathcal A,\mathcal B\subseteq2^{[n]}`$ with $`|A\cap B|=t`$ for all
+$`A\in\mathcal A`$, $`B\in\mathcal B`$. Theorem: for every
+$`3\le t\le12`$ and every $`n\ge1`$,
+$`P_t(n)\le\binom{2t}{t}2^{n-2t}`$, with equality for all
+$`n\ge2t-1`$. This is the Ahlswede–Cai–Zhang conjecture (Adv. Appl.
+Math. 10 (1989) 75–94; stated for $`n\ge2t-1`$ in Keevash–Sudakov,
+J. Combin. Theory Ser. A 113 (2006) 1536–1542, before their
+Theorem 1.2) for these ten values of $`t`$.
 
 ## Deletion and the irreducible core
 
@@ -199,13 +211,32 @@ and choosing freely on all others. This completes the proof.
 
 ## Reproducibility and prior work
 
-Run `python checks/cross_intersection_small.py`. The two Sperner
-slice estimates and deletion reduction are the general part, not
-an inference from finite ground sets.
+Run `python3 checks/cross_intersection_small.py` (standard library
+only; about 0.3 s; exit status 0; it prints the counts of three-set
+configurations for t = 3, …, 12, 102080 in total, and the exact
+maximum product for each finite ground set listed below). The two
+Sperner slice estimates and deletion reduction are the general part,
+not an inference from finite ground sets.
+
+**What rests on the computation (THEOREM-CRITICAL).** Two steps:
+(a) the three-member-family inequality
+$`3\sum_j\binom{o}{t-2j}\binom aj\binom bj\binom cj\le c_t2^n`$
+for $`3\le t\le12`$, $`t\le n\le4t-4`$ and all splits with at
+least two positive groups (exact integer arithmetic, no families
+enumerated); (b) the exact value $`P_t(n)=\binom nt`$ (hence the
+bound) on the finite ground sets $`t\le n\le11`$ for $`t=9,10`$,
+$`11\le n\le13`$ for $`t=11`$ and $`12\le n\le14`$ for $`t=12`$, by
+enumerating all closed bicliques of the compatibility graph. Everything
+else (deletion, the slice-density bounds (i) and (ii), the singleton
+case and the cases $`t\le8`$ and large $`n`$) is proved by hand.
 
 Original: Ahlswede–Cai–Zhang (1989), and formulation in
-[Keevash–Sudakov (2006)](https://people.maths.ox.ac.uk/keevash/papers/x-pairs-journal.pdf),
-which proves t=2 and explicitly suggests small further cases.
+[Keevash–Sudakov (2006)](https://people.maths.ox.ac.uk/keevash/papers/x-pairs-journal.pdf)
+(J. Combin. Theory Ser. A 113, 1536–1542), which proves t=2
+(Theorem 1.2) and remarks in its concluding section that the method
+may verify other small values. The deletion step is their Lemma 2.3
+with $`L=\{t\}`$, and the size bounds for irreducible pairs are a
+slight sharpening of their Lemma 2.1 ($`n\le4t-3`$ there).
 [Alon–Lubetzky](https://arxiv.org/abs/math/0608173) treat sufficiently
 large t, not through an explicit theorem stating these ten values.
 [Melo–Winter](https://arxiv.org/abs/1712.01763) and

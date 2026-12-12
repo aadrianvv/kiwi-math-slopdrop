@@ -1,5 +1,7 @@
 # Exact all-coefficient positivity for dense triangle-free binary rank seven
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/p2l.md). Generation, the covering-list check and all 105 size/degree checks were replayed; see [REPLAY.md](REPLAY.md).
+
 5 December 2026. Finite, computer-assisted proof in a dense range. Every coefficient of $`g_P`$ is nonnegative for every simple triangle-free binary rank-seven matroid with 50–64 elements. There are no larger simple triangle-free examples of rank seven. This establishes exact dense coverage including the cubic and quartic, complementing the existing all-size triangle-free quintic draft and the small-size catalogue.
 
 ## Why these matroids lie in the affine geometry

@@ -1,5 +1,7 @@
 # Closure ledger for the exploratory geometry inventory
 
+> **Verification campaign (2026-12):** VERIFIED (group P1e: rows checked against [15](15-connected-family-reduction.md), [16](16-fractional-three-region-reduction.md), [10b](10b-bridge-reduction.md) and the two-center replay; the first-contact row was reviewed in group P1f) — [report](../../review/reports/p1e.md)
+
 | Entry | Verified scope | Not established |
 |---|---|---|
 | Continuation of bad fair diagrams | [Complete connected-family theorem](15-connected-family-reduction.md), using the diagonal wreath-group quotient to handle labels and a bound on normalized power weights. A hypothetical counterexample gives a connected family of failed witness flows with the stated endpoint concentration restrictions. | That this connected family contains a repairable member, or that excluding one type of isolated bad chart is sufficient. |
@@ -21,3 +23,7 @@ The [exact replay](checks/check-two-center-samples.py) checks this weak-center m
 | 4 and 4 | 8 |
 
 The old search varied point positions with a randomized numerical heuristic. These three exact checks support only the limited report that the retained samples do not refute the weighted-center cut condition.
+
+## Prior work and what is new
+
+This file is a scope ledger, not a theorem. Each row's credit is in the linked note: the continuous fair-partition theorem used for equal shares is [Akopyan–Avvakumov–Karasev, Theorem 7.1](https://arxiv.org/abs/1804.03057) (an appendix result of the published version, Adv. Math. 2026); the binary-tree configuration space and its mod 2 Euler class are in [Karasev–Hubard–Aronov, §5.4 and §6.3](https://arxiv.org/abs/1306.2741); the Hall-type combination of two matchings in the bridge note is the Mendelsohn–Dulmage theorem. The two-center replay is `SANITY-ONLY`: it supports only the sentence in its row. Run from this directory with `python3 checks/check-two-center-samples.py` (standard library, under 1 s); expected output three lines, each reporting 8 exact admissible minor-side masks for the weights 2+6, 3+5 and 4+4. The script asserts the mask count 8 for each weight; it also asserts that no four of the eighteen points are coplanar (a zero plane value at any non-boundary point aborts the run).

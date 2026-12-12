@@ -1,6 +1,10 @@
 # Rank-seven binary quintic: proofs and audit map
 
-**Theorem.** For a binary rank-seven matroid $`P`$, the coefficient $`[t^5]g_P(t)`$ is nonnegative if $`P`$ has at most two triangles, or exactly three triangles and they all contain a common element. No ground-set bound and no restriction on 4-circuits is imposed on this statement. No claim is made here for other three-triangle arrangements, four or more triangles, nonbinary rank seven, or all coefficients of these matroids.
+> **Verification campaign (2026-12):** SCOPE-CHANGED — [report](../../../review/reports/p2j.md)
+
+**Theorem.** For a simple binary rank-seven matroid $`P`$, the coefficient $`[t^5]g_P(t)`$ is nonnegative if $`P`$ has at most two triangles, or exactly three triangles and they all contain a common element.
+
+*Scope (verification campaign, 2026-12).* Every proof note below assumes $`P`$ simple (the "complete" notes say so, and the reduction in step 1 uses that a simple coloop-free component has rank at least two). The statement extends to a non-simple $`P`$ only partly. If $`P`$ is connected, deleting a parallel element does not change $`g_P`$, so $`P`$ may be replaced by its simplification, with triangles counted there. If $`P`$ is disconnected and one component is a parallel class $`U_{1,k}`$ with $`k\ge2`$, the other component $`N`$ has rank six and $`g_5(P)=g_1(U_{1,k})\,g_4(N)=g_4(N)`$. This is the quartic of a binary rank-six matroid. It is covered when the corank of $`N`$ is at most five (top or nominal penultimate coefficient) and, by the [finite catalogue](../finite/AUDIT.md), when $`N`$ has at most 17 elements. Otherwise it is covered only by the **proposed** [rank-six quartic](../rank-six/rank-six-audit-map.md), which the verification campaign found to have open obligations, so that case is not claimed here. The theorem above uses neither the rank-six quartic nor the balanced antepenultimate chain as a premise. No ground-set bound and no restriction on 4-circuits is imposed on this statement. No claim is made here for other three-triangle arrangements, four or more triangles, nonbinary rank seven, or all coefficients of these matroids.
 
 ## Proof order
 
@@ -26,3 +30,11 @@ python verify_speyer_low_score_deletion_contraction_expansion.py
 ```
 
 The first two exercise the high-line choice and the narrower no-four supports, respectively. The third is a 20-element example with 4-circuits through the mark; it verifies the coincident projected coset and cube blockers, not all matroids of that size. The last two test first-attachment and deletion–contraction identities directly.
+
+## Dependencies outside this folder (verification campaign, 2026-12)
+
+* The rank-six quintic used for the marked contraction is the nominal penultimate coefficient (corank at least six) or the top coefficient: [penultimate.md](../proofs/penultimate.md) and Berget–Fink, arXiv:2412.11759, Theorem E. The phrase "rank-six quintic draft" in the notes refers to this.
+* Lower-connectivity reductions use [low-rank.md](../proofs/low-rank.md) (all coefficients for rank at most five) and the Fink–Speyer 2-sum formula (arXiv:1004.2403, Theorem 9.3).
+* The flag expansion is Fink–Shaw–Speyer, arXiv:2411.19521v2, Theorem 3.8 with the corrected sign of Lemma 4.1 (version 2). Top values of strictly balanced matroids are from its §12.
+* The three-common-triangle case below 17 points rests on the finite binary catalogue ([finite/AUDIT.md](../finite/AUDIT.md)). Its 16-point and smaller slices are bundled; the 17-point list is not.
+* Several notes cite exact checkers or companion verifiers (three-ray checker, two-ray replay of 300 cases, single-triangle 24-point witness search) that are not among the files in `shore-checks/`.

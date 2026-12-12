@@ -1,9 +1,10 @@
 > **ID:** `Wave 35.7` · **Category:** Result on Externally Posed Problem
 > **Field:** Graphs, algorithms and games · **Source Year:** 2018
 > **Target / Source:** [MathOverflow 294458](https://mathoverflow.net/q/294458)
-> **Verification Status:** ⬜ Pure proof · Lean 4 not started
+> **Verification Status:** ⚙️ Pure proof; sanity check bundled · Lean 4 not started
 > **Scope & Prior-Work Credit:** [Hold resolved: Cleared as stronger follow-up] Credits Lampe’s 6-vertex seed for original single-vertex question; retained scope is Heinig’s every-vertex deletion identity and minimal circulant order 26 (minimum among circulants, not all graphs).
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-35-7.md)
 
 ---
 
@@ -81,7 +82,7 @@ and connectedness is preserved. The two seeds cover both parities.
 
 ## Exact minimum within circulants (not within all graphs)
 
-The accompanying finite certificate checks every ordinary undirected
+The accompanying finite certificate ([`checks/check_every_vertex_determinant.py`](checks/check_every_vertex_determinant.py), added in the verification campaign; the original search code was not bundled) checks every ordinary undirected
 simple circulant of order at most 26, and shows that 26 is the first
 order with the all-vertices property **among circulants**. At order 26,
 there are twelve successful distance masks in precisely two multiplier
@@ -120,3 +121,11 @@ set, exact determinant, and public proof registries did not locate
 a matching all-vertices solution. The stronger quantifier and the
 all-orders extension should not be counted as a second answer to the
 already solved single-pair existence question. No external post was made.
+
+## Prior work and what is new (verification campaign)
+
+The question is MathOverflow [294458](https://mathoverflow.net/q/294458) (R. Singh, 5 March 2018). N. D. Elkies asked in a comment whether a single graph should work for every deleted vertex; P. Lampe's accepted answer gives the six-vertex pair $`(G,v)`$ used above, and P. Heinig's answer (edited 14 March 2018) determines the two six-vertex examples, states the every-vertex version as an open problem, asks whether the one-vertex property occurs at every order $`n\ge6`$, and reports that about $`10^6`$ random circulants on 11 to 100 vertices gave no every-vertex example, with the expectation that none exists. Ingredients that are standard: the adjugate identity $`\det A_{\widehat i,\widehat i}=\det A\,(A^{-1})_{ii}`$, diagonalization of circulants, and connectivity of the direct product of connected nonbipartite graphs (P. M. Weichsel, *The Kronecker product of graphs*, Proc. Amer. Math. Soc. 13 (1962) 47–52). What this writeup adds: an explicit every-vertex example (a circulant of order 26), the minimality of order 26 among circulants (computer search), infinitely many orders via direct powers, connected one-vertex examples at every order $`n\ge6`$, and the parity obstruction. A search in December 2026 (the MathOverflow thread and its comments, Zenodo, web) found no earlier every-vertex example; the question whether a non-circulant graph of order below 26 has the every-vertex property is not addressed.
+
+## Reproducibility (verification campaign)
+
+`python3 checks/check_every_vertex_determinant.py` (about 1 s; Python with numpy, networkx, sympy) checks the certificate $`AC=10I`$, $`\det A=-12500`$ and all 26 vertex-deleted determinants exactly; searches all circulants of order at most 26 (modular eigenvalue test with three primes $`q\equiv1 \pmod n`$ whose product exceeds the Hadamard bound, so the congruences are decisive, then exact confirmation), finding the property first at order 26 in 12 masks forming two multiplier orbits with different characteristic polynomials; and checks the one-vertex construction for every order 6 to 30. The existence results are pure proofs (computation SANITY-ONLY); the minimality among circulants rests on the search (THEOREM-CRITICAL). Expected last line: `ALL CHECKS PASSED`.

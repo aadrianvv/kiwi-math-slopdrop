@@ -1,4 +1,7 @@
 # Majority replication makes asymptotic balance enough
+
+> **Verification campaign (2026-12):** VERIFIED (targeted read; no Lean) — [register notes](../../review/notes/p1-register-notes.md)
+
 Applies to any saturated stock with a fixed set of minority points, in particular the remaining eight-group stock. It also makes first-cut obstructions persist at arbitrarily large group sizes.
 
 ## Setup
@@ -23,3 +26,13 @@ For a finite quantitative variant, normalize cluster masses by a/a_0. The sum of
 For the known 40-point binary obstruction, a_0=3. If m=floor(a/3), r=a−3m, then among the 24 original A points exactly 8r have m+1 copies. For r=1 or 2 the positive deviation sum after scaling by a/3 is D=16/a; for r=0 it is zero. Consequently one can choose a **single sufficiently small neighborhood radius** so that, for every a≥17 (group size k=a+2≥19), clipping a cluster cannot create a first feasible binary plane cut of any sizes q+(8−q). The exact base audit also has a strict regular eight-group solution. Preserve that solution in every enlargement by distributing the r extra copies among the three original A points in each solution group, and choose the radius small enough for its strict score comparisons. So for every k≥19 there are general-position inputs that really have a complete regular solution but can never start with a single plane, however unbalanced. For a multiple of three the no-cut conclusion holds with the same argument because D=0.
 
 This is an obstruction to binary recursion, not a counterexample to the conjecture.
+
+## Prior work and what is new
+
+- **Not new.** Passing to limits of unit-normal separators of bounded sets, reading positive limiting allocations as weak-side eligibility, and rounding the limiting allocation by integral bipartite flow is the smoothing-and-rounding scheme of [Blagojević–Rote–Steinmeyer–Ziegler, arXiv:1705.03953](https://arxiv.org/abs/1705.03953), §§2–3, also used in the [common rounding step](README.md#two-common-elementary-steps); the Hall-type counting is standard. General position turning weak separation into disjoint hulls is the same step as there.
+- **Overlap inside this edition.** The size transfer of the 40-point obstruction (every k≥19 and every k≡2 mod 3) is also stated in [04](04-no-binary-first-cut.md), via its uneven cloning; the threshold a≥17 is the same (deviation sum 16/a in units of a/3 copies here, 16/3 copies there).
+- **New here.** The approximate-to-exact descent for a fixed finite template with exact minority assignments and o(a) majority error, and its quantitative form (deviation sum D<1 plus deficits below 1−D give a uniform radius). A targeted search (arXiv, Zenodo, MathOverflow; 2026-12) found no earlier statement of it; it is a methodological lemma, not a case of the conjecture.
+
+## Reproducibility
+
+No computation is used by the descent. The persistence paragraph uses the regular 40-point grouping and the no-first-cut certificate of [04](04-no-binary-first-cut.md); from this directory, `python3 checks/colorful-eight-regular-exact-replay-2026-12-05.py` and `python3 checks/colorful-eight-nonhierarchical-exact-replay-2026-12-05.py` (standard library, under 1 s each) print `feasible_count: 0` and the score margin 7131, respectively the 28 separations.

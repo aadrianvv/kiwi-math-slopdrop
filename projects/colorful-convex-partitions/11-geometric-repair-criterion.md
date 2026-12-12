@@ -1,5 +1,7 @@
 # A witness-flow repair by merging the cross-color cells
 
+> **Verification campaign (2026-12):** VERIFIED (a sufficient condition; the separation of the merged support is a hypothesis) — [report](../../review/reports/p1e.md)
+
 This gives a sufficient geometric condition for repairing a bad simultaneous split of the saturated eight-group stock. It reduces the obstruction to whether an explicit set of cells can be coarsened while preserving separation. It does not show that such a coarsening exists on every input.
 
 ## Setup and statement
@@ -25,3 +27,9 @@ B=q-2,\qquad C=q_H+1,\qquad D=q_J+1.
 ```
 
 Because q_H,q_J≥1, each is at most q. This is precisely feasible for q groups with a A points and two distinct minority colors in every group. The chosen cap flow and the separation hypothesis give weak separation of the assigned sets. General position upgrades this to disjoint hulls, and refinement inside S finishes.
+
+## Prior work and what is new
+
+- **Not new.** The combination of the two Hall matchings is the Mendelsohn–Dulmage theorem (Canad. J. Math. 10, 1958); A rounding is network integrality; the weak-separator plus general-position step is the [common rounding step](README.md#two-common-elementary-steps); the counts 4–7 used at n=8 are the three-dimensional count chain (U1–U7 and [02](02-prime-groups.md)).
+- **New here.** The merge criterion (all cross-positive cells inside S, at least one cell of each dominant type, outside count at most r−1, or r when u,v<1/r) and the exact leftover counts (q−2, q_H+1, q_J+1). It is the geometric form of pooling used in [13](13-anchored-pooling-obstruction.md) (one nonsingleton pool). No earlier statement was found (see the report).
+- **Reproducibility.** No computation is used by the proof. The concrete instance in [12](12-geometric-bad-zero-and-repair.md) satisfies the hypotheses with q=5. In the verification campaign the support-level conclusion was tested for every admissible S on random abstract eligibility supports (scratch check, see the report).

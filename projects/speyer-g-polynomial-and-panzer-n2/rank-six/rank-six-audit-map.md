@@ -1,10 +1,26 @@
 # The Speyer polynomial in rank and corank at most six
 
+> **Verification campaign (2026-12):** GAP-OPEN (group P2g; proposed, not cleared) — [report](../../../review/reports/p2g.md)
+
 > **Proposed theorem; full argument not independently cleared.**
 >
 > The [verification update](rank-six-verification-update-2026-12-09.md) records the subsequent mixed-deletion and rank-four seed repairs, signed case coverage and simultaneous-weight checks. The proof map describes a candidate covering the full rank-six quartic, not an independently cleared theorem. Earlier internal checks in Section 5 are historical; finite catalogues are not proofs of the universal statement.
 
 **Proposed theorem.** If the smaller of the rank and corank of a matroid $`M`$ is at most six, then all coefficients of $`g_M`$ are nonnegative. The long part of the proof is degree four at rank six; this map specifies the exact proof chain for that part, rather than relying on early titles announcing an unrestricted result.
+
+## Status of each part (verification campaign, 2026-12)
+
+* **Proved elsewhere in this packet (reviewed):** every coefficient when $`\min(r,c)\le5`$, and, when $`\min(r,c)=6`$, the coefficients $`g_1`$ (Crapo's $`\beta`$), $`g_2`$ ([quadratic](../proofs/quadratic.md)), $`g_3`$ ([low rank](../proofs/low-rank.md)), $`g_5`$ ([nominal penultimate](../proofs/penultimate.md)) and $`g_6`$ ([Berget–Fink, Theorem E](https://arxiv.org/abs/2412.11759)). The reduction of the remaining quartic to simple 3-connected rank six (§1) is correct.
+* **Proposed, not proved:** $`g_4(M)\ge0`$ for $`\min(r,c)=6`$. The proposed proof is the chain of §§2–4. It has the following explicit open obligations.
+  1. *Mixed Chern comparison.* §2 uses $`B(U,V)\ge B(U-e,V-e)+B(U-e,V/e)`$ and the two-witness common-hyperplane comparison. Its source file lists open obligations (i)–(iii) ([mixed-degree note](speyer-all-rank-penultimate-large-cocircuits-2026-12-03.md#1-mixed-degrees-and-two-hyperplanes)): the star factorization of $`\mathcal Q_U`$, the nonnegativity of the resulting mixed degrees, and the pushforward of the right-threshold branch. The [verification update](rank-six-verification-update-2026-12-09.md#mixed-deletion) gives a draft argument, not a checked proof. The campaign tested the inequality numerically on all elementary strong quotients with at most seven elements before contraction (6,074 cases, no failure).
+  2. *One displacement for all receivers.* The spanning-core branches need a single generic displacement that realizes all rank-four receiver comparisons at once; this is the second obligation listed in the same note. The update describes the choices but does not prove it in full.
+  3. *Integrated case analysis.* The drafts cited in §§3–4 (rank-three cocircuit, common hyperplane, rank-five join, actual line, actual point, disjoint blocks) are working drafts. No line-by-line check of them exists, inside or outside this campaign. Of these, the campaign checked in full only the [exclusion of a sole rank-five join](exact-one-rank-five-join-exclusion.md).
+  4. *References.* Some section references do not resolve. The [composite draft](speyer-g-polynomial-proof-drafts-2026-12-03.md) contains only §§6, 7, 9, but its text cites §§1, 2, 4, 8. The "§1" of the fourteen-element note and the "§6 … K=1 actual point" paragraph of the nineteen-element note cited in §4 do not exist under those names; the nearest are "## 2. Reductions …" and "Joint-rank lemma for the actual one-point overlap".
+* The general-rank theorem stated in the [rank-three cocircuit reduction](speyer-rank-three-cocircuit-reduction-2026-12-03.md) (positivity in rank $`r`$ from lower ranks when some line is nonexceptional) is used here only at rank six. As an all-rank statement it is a further unreviewed working claim.
+
+## Prior work and what is new (verification campaign, 2026-12)
+
+Coefficientwise nonnegativity is known for rank or corank at most three (M. Larson, lecture notes on K-theoretic positivity, 2026, Corollary 5.39, via [Fink–Shaw–Speyer v2, Theorem 1.5](https://arxiv.org/abs/2411.19521v2) and $`\omega\ge0`$). It is also known for characteristic-zero representable matroids ([Speyer 2009](https://arxiv.org/abs/math/0603551)), split matroids ([Gao–Xie, arXiv:2609.35550](https://arxiv.org/abs/2609.35550)) and paving matroids ([Wang, arXiv:2609.30597](https://arxiv.org/abs/2609.30597)), and under the connected-contraction hypothesis of Fink–Shaw–Speyer v2, Theorem 1.5. Gao–Xie and Wang (September 2026) both state that the general case is open from rank four on. No statement of the rank-six quartic, or of positivity for $`\min(r,c)\le6`$, was found in the literature, on arXiv or on Zenodo. What this folder adds is a *proposed* proof of the remaining quartic. The binary example in the [prior-art comparison](../PRIORITY.md#rank-six-quartic-explicit-prior-baseline-separation) lies outside the three baselines; its polynomial $`11t+39t^2+49t^3+23t^4+3t^5`$ was recomputed in the campaign.
 
 ## 1. Reduce to the quartic
 

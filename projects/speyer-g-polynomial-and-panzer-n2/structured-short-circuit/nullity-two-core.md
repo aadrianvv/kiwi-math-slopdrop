@@ -1,5 +1,7 @@
 # Positivity when the union of short circuits has nullity at most two
 
+> **Verification campaign (2026-12):** VERIFIED, prior-work credit added (group P2f) — [report](../../../review/reports/p2f.md)
+
 **Theorem.** Let $`U`$ be the union of the circuits of $`M`$ of size smaller than $`r(M)`$. If $`|U|-r_M(U)\le2`$, then every coefficient of $`g_M`$ is nonnegative.
 
 Induct on size. Loops and coloops give zero. In a connected component, or after a parallel deletion, the new short-circuit union is a subset of the old one and its nullity cannot increase. A short circuit after contracting a nonloop lifts to an old short circuit, with or without the contracted point. When contracting a series element $`a\in U`$, the new short circuits are contained in $`U-a`$, which has the old nullity in $`M/a`$. When $`a\notin U`$ and belongs to a series pair, its mate is not in $`U`$ either (a circuit cannot meet that cocircuit in one point); the complementary hyperplane shows that $`a`$ is not in the span of $`U`$. Thus a series contraction in that case also cannot increase the nullity. Use induction, direct-sum multiplicativity and the usual series/parallel identities. We can assume $`M`$ simple, cosimple and connected, and $`r=r(M)\ge5`$, since [the lower ranks are settled](../proofs/low-rank.md).
@@ -35,3 +37,7 @@ Every $`(r-1)`$-subset of $`X`$ is independent because $`X`$ avoids $`D`$; $`X`$
 since $`r\ge5`$. This verifies the fractional certificate.
 
 Thus all cubic and quartic exceptions are paid, and the other degrees were already nonnegative. This proves the claimed all-coefficient positivity by induction.
+
+## Prior work and what is new (verification campaign, 2026-12)
+
+The **positivity** conclusion is covered by known results together with the [forest theorem](forest.md). After simplification, if $`M|U`$ is connected (the case treated above), or if there is at most one short circuit, then no two disjoint cyclic sets with additive rank can both contain a short circuit, so every nonempty cyclic restriction of $`M`$ is connected and [Fink–Shaw–Speyer v2, Theorem 1.5](https://arxiv.org/abs/2411.19521v2) applied to $`M^*`$, with [Berget–Fink, Theorem E](https://arxiv.org/abs/2412.11759), gives $`g_M\ge0`$; see the [register](README.md#prior-work-and-what-is-new-verification-campaign-2026-12). If $`M|U`$ disconnects, there are two disjoint short circuits and the forest theorem applies, as the proof itself says. The argument above is therefore a new proof of a case that was already covered; its new content is the marked deletion–contraction inequality at the chosen mark $`e\in U\setminus D`$.

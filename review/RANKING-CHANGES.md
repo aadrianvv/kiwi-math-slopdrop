@@ -53,11 +53,14 @@ public release carry a notice instead (see [`ZENODO-OVERLAPS.md`](ZENODO-OVERLAP
 | Wave 8.6 | 183 | removed | The entry's bound N^(4k+max(0,⌊(r−1)/2⌋)), d = 9k+r, follows in every dimension from Ghosal–Goenka–Keevash, arXiv:2509.06935 (8 Sep 2025), Thm 1.1 (N^(d/2) for d ≥ 5, N²/(log N)^(1/4) for d = 4). The index line's "sharp order N² in dimension four" had no proof in the entry. Only the explicitness of the construction was not in that paper, and a stronger explicit construction by the same method is in Y. Yu, Zenodo 10.5281/zenodo.24803268 (3 Dec 2026). | [report](pruned/wave-8-6.md) |
 | Wave 24.6 | 188 | 243 (tied), Band 8 → 10 | **Refuted in part.** The entry's formula for cones over paths and cycles, and with it the wheel and fan values and their criticality, is false: the fan F4 has a packing total colouring with 9 colours (claimed 10) and the wheel W5 one with 12 (claimed 13). The complete multipartite value and criticality classification are verified, and the entry is retitled to that part; the bipartite case is in arXiv:2609.10107. | [report](reports/wave-24-6.md) |
 | Wave 58.2 | 179 | 245 (tied), Band 7 → 10 | Self-posed two-sided version of D. Tague, Zenodo 10.5281/zenodo.23018085 (28 Sep 2026), Thm 1.1 and Cor 4.4, which the entry already credited for the one-sided case. The review found that the two-sided statement follows from Tague's theorem by a pendant-vertex reduction, and that the proof is the same uncrossing applied on both sides. Kept, with that credit. | [report](reports/wave-58-2.md) |
+| Wave 53.3 | 243 | removed | The whole theorem (both parities, Sym² of an n-cycle, same conjugating basis) is B. Zhang, Zenodo 10.5281/zenodo.23655610 (created 26 Oct 2026), Thm 1.1. Nothing in the entry goes beyond it. | [report](pruned/wave-53-3.md) |
+| Wave 12.7 | 225 | 242 (tied), Band 9 → 10 | The congruence half is weaker than Bala's congruence, proved in O. Roland’s manuscript (dated 29 Nov 2026; Lean proof merged 2 Dec 2026). Retitled and rescoped to the asymptotic with its 1/n correction, which has no earlier match. | [report](reports/wave-12-7.md) |
+| Wave 51.1 | 224 | 241 (tied, with Wave 12.7), Band 9 → 10 | The headline recurrence for both occurrence series is in Z. He, Zenodo 10.5281/zenodo.24668598 (created 30 Nov 2026, 05:40 UTC), by the same decomposition. Retitled and rescoped to the first-moment asymptotics, which are not in that record. | [report](reports/wave-51-1.md) |
 
 Wave 54.2 was compared at the same time and is unchanged: the record first matched to it
 (Zenodo 10.5281/zenodo.24700832) treats other questions of the same paper.
 
-The ranking now has 267 contributions. Removing seven rows shifts later ranks by up to seven;
+The ranking now has 266 contributions. Removing eight rows shifts later ranks by up to eight;
 no other relative order changed. Report front matter records the rank at the time of review.
 
 

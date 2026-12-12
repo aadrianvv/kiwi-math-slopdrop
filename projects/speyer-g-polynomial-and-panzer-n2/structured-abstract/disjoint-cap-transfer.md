@@ -41,4 +41,6 @@ Fixing a coordinate to 0 or 1 restricts the indicators to deletion or contractio
 \Delta_e(M)=\Delta_e(G)-\sum_P\bigl(\Delta_e(G)-\Delta_e(M_P)\bigr).
 ```
 
+Here, as for the absolute identity, $`\Delta_e`$ is to be read with $`g^\circ`$ in place of $`g`$ in each of its three terms, or with $`g`$ once the component-count parities have been checked to agree across all terms on both faces.
+
 These identities do not determine the sign of the individual differences or show that the geometric branch count formulas in the working drafts compute them.

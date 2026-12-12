@@ -1,4 +1,4 @@
-# Results on Externally Posed Problems (153 Results)
+# Results on Externally Posed Problems (152 Results)
 
 Standalone proposed answers to externally posed problems — and explicitly scoped clauses thereof — from published papers, pre-Q4-2026 arXiv preprints, MathOverflow, Math StackExchange, workshop problem lists, and OEIS/TheoremDB, organized into seven subject folders.
 
@@ -6,8 +6,8 @@ Standalone proposed answers to externally posed problems — and explicitly scop
 
 | Field | Folder | Results | Status Summary |
 |---|---|---:|---|
-| **Permutations, Words & Enumeration** | [`enumerative-combinatorics/`](enumerative-combinatorics/README.md) | 45 | 1 🖥️ · 17 ⚙️ · 12 ⬜ · 5 🟡 · 1 🟢 · 9 ✅ |
-| **Graphs, Algorithms & Games** | [`graphs-and-algorithms/`](graphs-and-algorithms/README.md) | 42 | 4 🖥️ · 13 ⚙️ · 6 ⬜ · 6 🟡 · 2 🟢 · 11 ✅ |
+| **Permutations, Words & Enumeration** | [`enumerative-combinatorics/`](enumerative-combinatorics/README.md) | 45 | 1 🖥️ · 20 ⚙️ · 9 ⬜ · 5 🟡 · 1 🟢 · 9 ✅ |
+| **Graphs, Algorithms & Games** | [`graphs-and-algorithms/`](graphs-and-algorithms/README.md) | 42 | 4 🖥️ · 14 ⚙️ · 5 ⬜ · 6 🟡 · 2 🟢 · 11 ✅ |
 | **Discrete Geometry & Tilings** | [`discrete-geometry-and-tilings/`](discrete-geometry-and-tilings/README.md) | 21 | 4 🖥️ · 4 ⚙️ · 5 ⬜ · 1 🟡 · 7 ✅ |
 | **Posets, Set Systems & Topology** | [`posets-and-topology/`](posets-and-topology/README.md) | 11 | 1 🖥️ · 6 ⬜ · 1 🟡 · 3 ✅ |
 | **Number Theory & Additive Combinatorics** | [`number-theory-and-additive/`](number-theory-and-additive/README.md) | 13 | 1 🖥️ · 3 ⚙️ · 4 ⬜ · 1 🟡 · 1 🟢 · 3 ✅ |

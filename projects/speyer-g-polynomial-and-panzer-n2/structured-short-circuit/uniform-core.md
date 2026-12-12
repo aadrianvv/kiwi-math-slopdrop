@@ -1,5 +1,7 @@
 # Completion: a uniform restriction on the short-circuit union
 
+> **Verification campaign (2026-12):** VERIFIED, prior-work credit added (group P2f) — [report](../../../review/reports/p2f.md)
+
 **Theorem.** Let $`U`$ be the union of the circuits of a matroid $`M`$ whose sizes are less than $`r(M)`$. If the restriction $`M|U`$ is uniform, then every coefficient of $`g_M`$ is nonnegative. There is **no bound on the nullity of $`U`$** or on the number, overlaps, or lengths of its short circuits. This is different from, and complementary to, the earlier theorem for a short-circuit union of nullity at most two.
 
 ## 1. Induction and the mark
@@ -23,3 +25,7 @@ At any defect-one terminal with $`q\ge2`$, a basis of $`F`$ together with $`e`$ 
 Take the fixed cut $`S=U_0`$. The [aligned-interval lemma and banded displacement](aligned-intervals.md) exclude all negative cones simultaneously. The outer Chern cycle is effective on the braid fan, so every remaining transverse term is nonnegative. Degree one is beta deletion–contraction, and induction gives the theorem.
 
 In fact the proof supplies all-degree marked deletion–contraction for every mark in $`U`$ under the stated connected-minor hypotheses, after ordinary simplifications.
+
+## Prior work and what is new (verification campaign, 2026-12)
+
+The **positivity** conclusion of this theorem already follows from known results, by the deduction recorded in the [register](README.md#prior-work-and-what-is-new-verification-campaign-2026-12): after simplification either $`s=1`$ (then $`U`$ is a parallel class and the simplification is paving, covered by [Wang, arXiv:2609.30597](https://arxiv.org/abs/2609.30597)) or $`s\ge2`$, and then no two disjoint cyclic sets with additive rank can both contain a short circuit, since two disjoint short circuits lie in the connected uniform restriction $`M|U`$. Hence every nonempty cyclic restriction of $`M`$ is connected, $`M^*`$ satisfies the hypothesis of [Fink–Shaw–Speyer v2, Theorem 1.5](https://arxiv.org/abs/2411.19521v2) ($`M^*/F`$ connected for every proper flat $`F`$), and nonnegativity of $`\omega`$ for every matroid ([Berget–Fink, arXiv:2412.11759, Theorem E](https://arxiv.org/abs/2412.11759)) gives $`g_{M^*}=g_M\ge0`$. What this note adds is the stronger **marked** statement of its last paragraph: the coefficientwise inequality $`g_M\ge g_{M\setminus e}+g_{M/e}`$ for every mark $`e\in U`$ with both minors connected.

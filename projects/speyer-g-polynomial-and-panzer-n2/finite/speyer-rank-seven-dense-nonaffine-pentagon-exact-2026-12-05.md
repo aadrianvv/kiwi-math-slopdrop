@@ -1,5 +1,7 @@
 # Exact dense nonaffine triangle-free binary rank-seven slice
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/p2l.md). Generation, deduplication and all 196 coefficient checks were replayed; see [REPLAY.md](REPLAY.md).
+
 5 December 2026. Finite computer-assisted result. Every coefficient is strictly positive for every simple rank-seven nonaffine triangle-free binary matroid on 35–40 elements. There are no larger nonaffine matroids in this class, by Geelen's Theorem 1.4. This says nothing by itself about the affine class at those sizes.
 
 ## Exhaustiveness
@@ -12,10 +14,10 @@ At 35 or more points at least two of the seven nonzero quotient slices have size
 
 ## Exact checks
 
-The generating script is `shore-checks/enumerate_speyer_dense_pentagon_cosets.py`. Exact colored point-hyperplane incidence canonicalization gives counts 13, 8, 3, 2, 1, 1 at sizes 35 through 40. The rank-seven integer cyclic-flat scorer `shore-checks/score_speyer_dense_binary_quintic.cpp` was run in each of the seven degrees on each representative. Total: 196 exact checks, with no negative or zero coefficient. At 40 points the coefficient vector is
+The generating script is [`nonaffine/enumerate_speyer_dense_pentagon_cosets.py`](nonaffine/enumerate_speyer_dense_pentagon_cosets.py) (run it as `python3 enumerate_speyer_dense_pentagon_cosets.py 35 OUTDIR`; the deduplicator is [`nonaffine/dedup_speyer_binary_hyperplane_incidence.cpp`](nonaffine/dedup_speyer_binary_hyperplane_incidence.cpp)). Exact colored point-hyperplane incidence canonicalization gives counts 13, 8, 3, 2, 1, 1 at sizes 35 through 40. The rank-seven integer cyclic-flat scorer [`nonaffine/score_speyer_dense_binary_quintic.cpp`](nonaffine/score_speyer_dense_binary_quintic.cpp) was run in each of the seven degrees on each representative. Total: 196 exact checks, with no negative or zero coefficient. At 40 points the coefficient vector is
 
 ```math
 (32024,\, 482808,\, 2229376,\, 4564312,\, 4604965,\, 2219700,\, 400456)
 ```
 
-The representative files and score logs are in `shore-checks/pentagon-dense-work/`. The normalized representatives before deduplication number 39,899; 10,555; 2,090; 290; 25; and 1, respectively. No published classification or count of caps is assumed. The independent largest-slice-first variant in `shore-checks/enumerate_speyer_dense_pentagon_cosets_greedy.py` is intended to lower the cutoff.
+The representative files (`canonical-35.txt` to `canonical-40.txt`) and score logs are in [`nonaffine/`](nonaffine/). The normalized representatives before deduplication number 39,899; 10,555; 2,090; 290; 25; and 1, respectively. No published classification or count of caps is assumed. The independent largest-slice-first variant in [`nonaffine/enumerate_speyer_dense_pentagon_cosets_greedy.py`](nonaffine/enumerate_speyer_dense_pentagon_cosets_greedy.py) is intended to lower the cutoff.

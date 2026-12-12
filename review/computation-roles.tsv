@@ -99,18 +99,18 @@ Wave 46.4	⚙️	review	MIXED: the E(4) example depends on the bundled exact com
 Wave 48.7	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 49.8	🖥️	review	report computation_role THEOREM-CRITICAL (C++ bounded-defect automaton; outside the Python replay baseline)
 Wave 50.4	⚙️	review	MIXED: the bundled enumeration is needed only for n = 3, 5 in Claim 2; otherwise it tests the claims
-Wave 51.1	⚙️	light-pass	the proof text does not use the bundled computation as a step
+Wave 51.1	⚙️	review	report computation_role SANITY-ONLY
 Wave 52.2	🖥️	review	SMT (UNSAT) queries establish the formula
 Wave 52.3	🖥️	review	SMT (UNSAT) queries establish the formula
 Wave 52.4	🖥️	review	Presburger obligations discharged by an SMT solver
-Wave 52.5	🖥️	light-pass	exact finite transfer computation over all labelled states
-Wave 53.2	⚙️	light-pass	the proof text does not use the bundled computation as a step
+Wave 52.5	🖥️	review	report computation_role THEOREM-CRITICAL (C++ certificate; outside the Python replay baseline)
+Wave 53.2	⚙️	review	report computation_role MIXED: the n = 8 count is computed; the recurrence and bounds are proved by hand
 Wave 54.2	⚙️	review	the proof text does not use the bundled computation as a step
 Wave 56.6	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 59.7	🖥️	review	report computation_role THEOREM-CRITICAL (exhaustive minimax for n = 6, 7)
 Wave 5.5	⚙️	review	report computation_role SANITY-ONLY
 Wave 10.1	⚙️	light-pass	the proof text does not use the bundled computation as a step
-Wave 10.7	⚙️	light-pass	the proof text does not use the bundled computation as a step
+Wave 10.7	⚙️	review	report computation_role SANITY-ONLY
 Wave 13.7	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 17.3	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 17.6	⚙️	light-pass	the proof text does not use the bundled computation as a step
@@ -119,36 +119,36 @@ Wave 24.5	⚙️	light-pass	the proof text does not use the bundled computation 
 Wave 24.6	⚙️	review	SANITY-ONLY; the original check tested a weaker statement than the cone formula, which is false
 Wave 32.2	🖥️	review	MIXED: the ordered count 13,140 is used only for the cubic coefficient; the other statements do not depend on it
 Wave 32.5	⚙️	review	the proof text does not use the bundled computation as a step
-Wave 32.8	⚙️	light-pass	the proof text does not use the bundled computation as a step
+Wave 32.8	⚙️	review	report computation_role SANITY-ONLY
 Wave 33.1	🖥️	light-pass	the four counts at n = 7 come from an exhaustive count
 Wave 33.3	⚙️	review	the proof text does not use the bundled computation as a step
 Wave 33.8	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 34.4	⚙️	light-pass	the proof text does not use the bundled computation as a step
-Wave 34.7	⚙️	light-pass	the proof text does not use the bundled computation as a step
-Wave 37.8	⚙️	light-pass	the proof text does not use the bundled computation as a step
-Wave 41.7	⚙️	light-pass	the proof text does not use the bundled computation as a step
-Wave 44.7	⚙️	light-pass	the proof text does not use the bundled computation as a step
-Wave 50.1	⚙️	light-pass	the proof text does not use the bundled computation as a step
+Wave 34.7	⚙️	review	report computation_role SANITY-ONLY
+Wave 37.8	⚙️	review	report computation_role MIXED
+Wave 41.7	⚙️	review	report computation_role SANITY-ONLY
+Wave 44.7	⚙️	review	report computation_role SANITY-ONLY
+Wave 50.1	⚙️	review	report computation_role SANITY-ONLY
 Wave 6.3	⚙️	review	the proof text does not use the bundled computation as a step
 Wave 43.5	⚙️	review	the proof text does not use the bundled computation as a step
 Wave 2.4	🖥️	review	the exact integer chamber certificate (27720 chambers) establishes the bound
 Wave 16.3	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 47.6	⚙️	light-pass	the proof text does not use the bundled computation as a step
-Wave 6.5	⚙️	light-pass	the proof text does not use the bundled computation as a step
-Wave 36.3	🖥️	light-pass	small n are handled by the replay
-Wave 17.4	⚙️	light-pass	the proof text does not use the bundled computation as a step
+Wave 6.5	⚙️	review	report computation_role SANITY-ONLY
+Wave 36.3	🖥️	review	report computation_role MIXED: the computation decides the three-member-family inequality and the exact maxima on small ground sets for t = 9..12; the rest is by hand
+Wave 17.4	⚙️	review	report computation_role SANITY-ONLY
 Wave 15.4	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 16.6	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 49.4	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 54.1	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 18.2	⚙️	review	report computation_role SANITY-ONLY
-Wave 49.7	🖥️	light-pass	the obstruction list comes from enumeration of graphs on up to five vertices
+Wave 49.7	🖥️	review	report computation_role MIXED: τ = 5, σ = 10 and uniqueness at d = δ = 2 rest on the computation
 Wave 55.7	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 48.4	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 14.7	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 4.7	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 43.6	⚙️	light-pass	the proof text does not use the bundled computation as a step
-Wave 34.5	⚙️	light-pass	the proof text does not use the bundled computation as a step
+Wave 34.5	⚙️	review	report computation_role SANITY-ONLY
 Wave 57.6	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 46.6	⚙️	review	the proof text does not use the bundled computation as a step
 Wave 31.6	⚙️	light-pass	the proof text does not use the bundled computation as a step
@@ -158,7 +158,7 @@ Wave 36.2	⚙️	light-pass	the proof text does not use the bundled computation 
 Wave 49.6	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 47.5	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 20.5	🖥️	review	MIXED: characteristic-five and p=7 steps use finite certificates; prime scan checks known work
-Wave 32.1	⚙️	light-pass	the proof text does not use the bundled computation as a step
+Wave 32.1	⚙️	review	report computation_role SANITY-ONLY
 Wave 39.3	⚙️	light-pass	the proof text does not use the bundled computation as a step
 P1a	⚙️	review	report computation_role SANITY-ONLY
 P3a	🖥️	review	report computation_role MIXED
@@ -173,21 +173,29 @@ P1c	🖥️	review	report computation_role THEOREM-CRITICAL
 P3d	⚙️	review	report computation_role SANITY-ONLY
 P2d	🖥️	review	report computation_role THEOREM-CRITICAL (checks/panzer-n2.mjs)
 P2e	⚙️	review	report computation_role SANITY-ONLY (checks/verify-clone-terminal-flat-small.py)
-P1e	⚙️	light-pass	not classified yet; project group awaiting review
-P2f	⚙️	light-pass	not classified yet; project group awaiting review
+P1e	⚙️	review	report computation_role MIXED (no theorem of the group rests on a computation; the two-center check is a sanity check)
+P2f	⚙️	review	report computation_role SANITY-ONLY
 P3e	⚙️	review	report computation_role SANITY-ONLY
-P2g	⚙️	light-pass	not classified yet; project group awaiting review
+P2g	⚙️	review	report computation_role SANITY-ONLY
 P2k	⚙️	review	report computation_role SANITY-ONLY
 P3f	⚙️	review	report computation_role SANITY-ONLY
-P2h	⚙️	light-pass	not classified yet; project group awaiting review
-P2i	⚙️	light-pass	not classified yet; project group awaiting review
-P2j	⚙️	light-pass	not classified yet; project group awaiting review
+P2h	⚙️	review	report computation_role SANITY-ONLY
+P2i	⚙️	review	report computation_role SANITY-ONLY; three replays added by the review in exact-tools/checks/; scripts cited in the notes are not bundled
+P2j	🖥️	review	report computation_role MIXED: the general proof uses the finite catalogue (P2l) below 17 points; shore-checks are sanity checks, 37 of 40 run
 P1f	🖥️	review	report computation_role MIXED
-P2l	🖥️	light-pass	the contribution is the finite matroid computation itself
+P2l	🖥️	review	report computation_role THEOREM-CRITICAL; replayed in review except the full 17-point rank-seven slice (1/256 shard only); see finite/REPLAY.md
 P3g	🖥️	review	report computation_role MIXED: the exact certificates depend on verify_finite_quartics.py
 Wave 37.1	🖥️	review	report computation_role MIXED (exact inertia replay added by the review)
 Wave 40.3	🖥️	review	report computation_role MIXED: the finite check for 8 ≤ n < 80 is a proof step (bundled by the review)
+Wave 11.G	⚙️	review	report computation_role SANITY-ONLY (exhaustive bijection check added by the review)
 Wave 53.4	⚙️	review	SANITY-ONLY: small finite witnesses
+Wave 12.7	⚙️	review	report computation_role SANITY-ONLY (check added by the review)
+Wave 9.1	⚙️	review	report computation_role SANITY-ONLY (check added by the review)
 Wave 12.2	⚙️	review	MIXED: the obstruction is written; exact enumerations have a replay
+Wave 56.1	⚙️	review	report computation_role SANITY-ONLY (check added by the review)
+Wave 60.3	⚙️	review	report computation_role SANITY-ONLY (check added by the review)
+Wave 34.3	⚙️	review	report computation_role MIXED (check added by the review)
+Wave 35.7	⚙️	review	report computation_role MIXED: the minimality-among-circulants remark rests on the replay added by the review; the theorem does not
+Wave 12.5	⚙️	review	report computation_role MIXED (check added by the review)
 Wave 12.3	⚙️	review	SANITY-ONLY: compares the formula to brute-force polynomials
 Wave 46.7	⚙️	review	SANITY-ONLY: compares the bounded formulas to finite enumeration

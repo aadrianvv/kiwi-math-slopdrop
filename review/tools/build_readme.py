@@ -165,8 +165,10 @@ def main():
 
     # --- review status
     done = sum(1 for r in rows if r["id"] in first)
+    tail = ("Each has had one review pass." if done == len(rows)
+            else "Everything else has only had the pre-release screen.")
     S = [f"**{done} of {len(rows)}** ranked contributions have been reviewed in the verification "
-         "campaign that started in December 2026. Everything else has only had the pre-release screen.",
+         "campaign that started in December 2026. " + tail,
          "", "| Band | Entries | Reviewed |", "|---|---:|---:|"]
     for b in sorted(names):
         rs = [r for r in rows if r["band"] == b]
@@ -174,7 +176,7 @@ def main():
     verdicts = {}
     for v, _ in first.values():
         verdicts[v] = verdicts.get(v, 0) + 1
-    S += ["", "Verdicts so far: " + ", ".join(
+    S += ["", ("Verdicts: " if done == len(rows) else "Verdicts so far: ") + ", ".join(
         f"{n} `{v}`" for v, n in sorted(verdicts.items(), key=lambda x: -x[1])) + ". "
         "What a review covers, the evidence for each verdict and the limitations: "
         "[`review/README.md`](review/README.md) and [`review/LEDGER.md`](review/LEDGER.md)."]

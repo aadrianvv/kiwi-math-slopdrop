@@ -14,7 +14,7 @@ There are 3+9t vertices and 27t edges, hence r=r(M)=9t+2 and corank 18t−2.
 
 ## The primal certificate fails at every mark
 
-Fix any e, set N=M∖e, K=M/e, and ask for a real vector z on the old edges with total r+1 and z(F)≤r_N(F) on every proper K-flat. These are exactly the conditions for the universal primal ray test from the companion fractional flat-cover note.
+Fix any e, set N=M∖e, K=M/e, and ask for a real vector z on the old edges with total r+1 and z(F)≤r_N(F) on every proper K-flat. These are exactly the conditions for the universal primal ray test from the companion fractional flat-cover note. (That note is not in this repository. The test is the real relaxation of the certificate in [low-rank.md](../proofs/low-rank.md): there $`z`$ is the indicator of $`I\cup\{a\}`$, of mass $`r+1`$, and the shifted correction function takes the value $`r_N(F)-z(F)`$ on the ray $`1_F`$; nonnegativity on every ray of $`\mathrm{Berg}(K)`$ gives a nonnegative cubic correction against every effective curve.)
 
 For branch i let Fᵢ be all old edges outside that branch. It is a proper K-flat. Indeed, Fᵢ∪{e} is a proper M-flat. If e belongs to another branch, this is the full induced edge set on all hubs and all other branches, with the omitted vertices isolated. If e belongs to branch i and has two private endpoints, it additionally joins just those two isolated vertices, with no other parallel edge. If e belongs to branch i and has a hub endpoint, it additionally joins just one private vertex to the main component. There is only one possible edge between that vertex and the main component, namely e, because each private vertex has exactly one hub neighbor and no private neighbors in other branches. These are all cases. Also r_N(Fᵢ)≤r−9.
 
@@ -32,7 +32,7 @@ Take the 3t chunks, each with e removed if necessary. They partition the old gro
     x(E₀) ≤ 3(3t−1)+2 = 9t−1 < 9t = r−2,
 another contradiction.
 
-At t=4 this gives rank 38, corank 70 and 108 marks. The independent replay script shore-checks/verify_speyer_cubic_all_marks_both_ray_fail.py checks the flat covers and the cyclic-set partition at all marks, without a linear program or numerics. The proof covers all t≥4.
+At t=4 this gives rank 38, corank 70 and 108 marks. The independent replay script shore-checks/verify_speyer_cubic_all_marks_both_ray_fail.py (not bundled in this repository) checks the flat covers and the cyclic-set partition at all marks, without a linear program or numerics. The bundled [checks/verify-mark-obstruction.py](checks/verify-mark-obstruction.py) checks the same covers, the partition and 3-vertex-connectivity at all marks for t = 4 and 5. The proof covers all t≥4.
 
 ## Consequence for induction
 

@@ -1,7 +1,7 @@
 # Verification campaign (from December 2026)
 
 This directory is the ledger of a review of every ranked entry of this repository
-([`RANKING.md`](../RANKING.md), 267 contributions), going down the ranking, in parallel
+([`RANKING.md`](../RANKING.md), 266 contributions), going down the ranking, in parallel
 with the Lean 4 formalization in [`formalization/`](../formalization/). Reviews are done by
 independent AI reviewer agents under a human-set brief and a coordinating agent. **An AI
 review is not peer review**: a `VERIFIED` verdict below means that the review described here

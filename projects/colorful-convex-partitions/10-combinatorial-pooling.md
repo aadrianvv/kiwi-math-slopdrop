@@ -1,4 +1,6 @@
 # The entire weighted Hall obstruction can be repaired by pooling one opposite pair
+
+> **Verification campaign (2026-12):** VERIFIED as a support-level (combinatorial) statement; "repaired" in the title means that the eligibility network becomes feasible, not that the pooled region has a convex hull disjoint from the other groups — [report](../../review/reports/p1e.md)
 The theorem applies to the even tight color stocks in R³. This is a result about rounding a power diagram, not yet a geometric partition theorem for these stocks.
 
 ## Statement
@@ -32,3 +34,9 @@ Otherwise the old deficient subset inside P must contain the full saturated C bu
 Majority A rounds separately by its exact integer per-region capacities. Alternatively, simultaneous pairing via **any** bijection H↔J is trivially feasible at the fractional level: in a pair the total C mass is at most 1+u+1−ru<2; the D argument is identical and the B cap is automatic. This latter operation needs more geometric separation, not less.
 
 The [exact coarsening certificate](checks/colorful-eight-all-coarsenings-exact-replay-2026-12-05.py) distinguishes the two notions of repair: it exhibits a 40-point instance in which no single nontrivial pool of the specified chart, with all other rows left standalone and points required to be support-eligible, gives separated hulls, while 155 separated assignments with multiple pools do exist.
+
+## Prior work and what is new
+
+- **Not new.** Max-flow min-cut for the point–slot network; submodularity of neighbourhood size used for unions of tight sets; the weighted fair division of [09](09-weighted-Hall-localization.md) (Akopyan–Avvakumov–Karasev, [Theorem 7.1](https://arxiv.org/abs/1804.03057)). No priority is claimed for Hall-type repair techniques.
+- **New here.** That one opposite H–J pair always suffices at the support level, for every r≥2 and every weight, including the saturated cases u=1/r or v=1/r. Pooling here is not the geometric pooling repair of [13](13-anchored-pooling-obstruction.md), whose pools must have pairwise disjoint hulls.
+- **Reproducibility.** The proof is by hand. The closing remark rests on `python3 checks/colorful-eight-all-coarsenings-exact-replay-2026-12-05.py` (from this directory; standard library; about 10 s), which is `THEOREM-CRITICAL` for that remark only. Its output lists, per (number of blocks, number of nonsingleton pools), the counts of cell partitions, eligible assignments and separated assignments, totals `4139 271249 155`, then a separate valid 2+3+3 split and eight final groups. Every key with one nonsingleton pool has `separated: 0`. The instance is not the one of [12](12-geometric-bad-zero-and-repair.md) (same eligibility pattern, different coordinates and power scores). The statement of this note was also tested in the verification campaign on random abstract eligibility supports, including the saturated cases (scratch check, see the report).

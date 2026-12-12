@@ -4,7 +4,8 @@
 > **Verification Status:** 🖥️ Computer-assisted proof; computation bundled ([`checks/check_king_fold.py`](checks/check_king_fold.py), [`checks/verify_finite_clumsy_l.py`](checks/verify_finite_clumsy_l.py), [`checks/verify_king4_exact.cpp`](checks/verify_king4_exact.cpp), [`checks/verify_king4_upper.py`](checks/verify_king4_upper.py), [`checks/verify_king_no_three.py`](checks/verify_king_no_three.py)) · Lean 4 not started
 > **Supporting Proofs:** [`supporting/KING-STRIP-FINITE-STATE.md`](supporting/KING-STRIP-FINITE-STATE.md)
 > **Scope & Prior-Work Credit:** Corrected scope: strong product (king strip) P_4 ⊠ P_n, NOT Cartesian P_4 x P_n. Allikvere (2026) covers height 3 and finite height-4 data; retained scope is the all-width-4 formula.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-52-5.md)
 
 ---
 
@@ -66,3 +67,20 @@ For cross-column tests, the first and last masks stay nonempty, and hence the ma
 Compile `checks/verify_king4_exact.cpp` with C++17 and assertions enabled; the min-plus replay is exact integer arithmetic. Run `checks/verify_king4_upper.py` for direct small-case and splice verification. The nearby known height-three result uses a different local transfer: here the floor slope is 1/3, and it is global reflection symmetry of the two cheapest periodic candidates that enforces the increased exceptional residue cost. No assertion relies on enumerating larger and larger boards to guess optimality.
 
 Initial source-ID, height-four exact phrase, proof repository (public formalization and preprint searches), and internal archive comparison found the explicit open target and finite data in Allikvere, but no matching all-width classification. We do not claim independent external checking or absolute priority.
+
+## Prior work and what is new (verification campaign)
+
+The question is the one left open at the end of §19 of Allikvere, arXiv:2607.28813 (v1, 30 July 2026): "Determining $`\dim_m(P_4 \boxtimes P_n)`$ exactly appears to require new ideas and is left open." That paper gives the values for $`4\le n\le 18`$ capped at 6 (row: 6, 5, 5, 5, 5, 5, 6, 5, 6, >6, 6, >6, >6, >6, >6), the bounds $`\lceil n/5\rceil \le \dim_m(P_4\boxtimes P_n) \le n`$ (Theorem 1.4), and the height-three value used for f(3). O. Zelenskiy, I. Kovalska, V. Darmosiuk and Y. Smorzhevsky, *On the multiset dimension of rectangular king grids* (Zenodo record 23509363, created 20 October 2026), prove $`\dim_m(P_h\boxtimes P_n)\ge\lceil n/(h-1)\rceil`$ (their Theorem 1.1), which for h = 4 is already the lower bound $`\lceil n/3\rceil`$ with the correct slope 1/3, and that three landmarks never suffice (their Theorem 1.2); they do not determine the height-four row. Reducing a fixed-height strip to a finite min-plus transfer over column masks is the method Allikvere uses for height three. What this writeup adds: the exact value $`\lfloor n/3\rfloor+2+[n\equiv1 \pmod 3]`$ for every n ≥ 9, i.e. the exact additive constant and the permanent residue-1 excess, by a finite certificate (same-column automaton with periodicity at 24 and 30 masks, plus the reflection argument excluding the two periodic cheap words) and explicit spliceable constructions. A search in December 2026 (arXiv, Zenodo, web) found no earlier exact formula for this row.
+
+## Reproducibility (verification campaign)
+
+The lower bound for n ≥ 9 rests on `checks/verify_king4_exact.cpp` (THEOREM-CRITICAL): the local-minimum and deviant-minimum values for 9 ≤ n ≤ 30 and the +2 repetition of the full cost vector between 24 and 30 masks. The upper bound rests on the explicit witnesses and splices in `checks/verify_king4_upper.py` together with the cross-column argument above (the script checks bases and up to five splices directly; the argument covers all further splices); the values f(4), …, f(8) rest on the exhaustive enumeration in the same script. `checks/check_king_fold.py` and `checks/verify_king_no_three.py` concern the supporting file only; `checks/verify_finite_clumsy_l.py` is only used as a library (its `solver` function) by `verify_king_no_three.py`, and its own command-line modes (`upper`, `1`, `2`, `3`) are not used by this entry or its supporting file.
+
+```
+g++ -std=c++17 -O2 -o verify_king4_exact checks/verify_king4_exact.cpp && ./verify_king4_exact   # ~0.4 s; prints n=9..30 lines and the repetition line
+python3 checks/verify_king4_upper.py                                                            # ~0.2 s; ends "short witness 14 6"
+python3 checks/check_king_fold.py                                                               # ~20 s; supporting file
+python3 checks/verify_king_no_three.py '(> M N)'                                                # ~90 s; prints (-1, '') = UNSAT; needs the Z3 shared library under the name libz3.so.4 on the loader path
+```
+
+Do not compile with `-DNDEBUG`: the checks are `assert` statements.
