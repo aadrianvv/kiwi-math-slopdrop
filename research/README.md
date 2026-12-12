@@ -552,7 +552,7 @@ The [iid proof](early/kac-iid/PROOF.md) proposes $C n^{-3/4}$ for centered coeff
 
 ## 117. Fractional integration and small Hurst parameters
 
-The [spectral comparison](early/fractional/abundo.md) contradicts the [Abundo–Pirozzi (2023) prediction](https://doi.org/10.3390/fractalfract7020107) for every integration order $0<\alpha\le1/8$. The [short-interval proof](early/fractional/rough.md) gives order $H^{-2}$ for both Riemann–Liouville and fractional Slepian persistence as $H\downarrow0$, with Slepian-to-Riemann–Liouville ratio tending to $\pi^2/2$. It addresses the bounds of [Molchan (2012)](https://arxiv.org/abs/1203.2446) and [Aurzada and Kilian (2020)](https://arxiv.org/abs/2007.01254). See [scope and credit](early/fractional/order-prior.md#additional-comparisons).
+The [spectral comparison](early/fractional/abundo.md) contradicts the [Abundo–Pirozzi (2023) prediction](https://doi.org/10.3390/fractalfract7020107) for every integration order $0<\alpha\le1/8$. A [spectral integral and certificate](early/fractional/abundo_sim.md) extend the contradiction through $3/10$, including the simulated order $1/4$. The [short-interval proof](early/fractional/rough.md) gives order $H^{-2}$ for both Riemann–Liouville and fractional Slepian persistence as $H\downarrow0$, with Slepian-to-Riemann–Liouville ratio tending to $\pi^2/2$. It addresses the bounds of [Molchan (2012)](https://arxiv.org/abs/1203.2446) and [Aurzada and Kilian (2020)](https://arxiv.org/abs/2007.01254). See [scope and credit](early/fractional/order-prior.md#additional-comparisons).
 
 ## 118. Typical size of a positive Kostka number
 
@@ -576,6 +576,7 @@ python3 research/ehrhart/check.py
 python3 research/fresh/check.py
 python3 research/early/patterns/kincheck.py
 python3 research/early/mixed/check.py
+python3 research/early/fractional/abundo_check.py
 python3 research/polyhedral/check.py
 python3 research/polyhedral/check_fibers.py
 python3 research/polyhedral/check_matching.py
@@ -634,6 +635,6 @@ python3 research/probability/checks/trinomials.py
 python3 research/probability/checks/four.py
 ```
 
-The six-point Helly result, Alzer–Berg concavity result, two strongest grid estimates, enumeration and three-point probability drafts rely on finite calculations identified in the proofs. The edge-regular check tests the constructions. The partition check compares the Durfee reductions with Havel–Hakimi and direct dominance tests. Other scripts test identities or small instances. None of the scripts verifies an entire mathematical argument.
+The [fractional integration extension](early/fractional/abundo_sim.md) uses the integer checker above with Python 3.11 and assertions enabled. The six-point Helly result, Alzer–Berg concavity result, two strongest grid estimates, enumeration and three-point probability drafts rely on finite calculations identified in the proofs. The edge-regular check tests the constructions. The partition check compares the Durfee reductions with Havel–Hakimi and direct dominance tests. Other scripts test identities or small instances. None of the scripts verifies an entire mathematical argument.
 
 The comparison used [Kiwi at 6e2487a](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/6e2487a6fa9776e64747021a3c648353eadae6fa) and [solved-conjectures at 8b9b411](https://github.com/1337isnot1337/solved-conjectures/tree/8b9b4119de0c37e8c9ba796abcba3d46a1f369ea). Checks vary by topic and include searches in the comparison repository, arXiv, citation indexes and GitHub. Section 14 illustrates the limitations of these searches. Earlier work may cover further claims.

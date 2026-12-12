@@ -62,3 +62,5 @@ $$
 Consequently on any finite grid the two covariance matrices $A,B$ satisfy the hypothesis of (2) with $q=\tan^2(\pi\alpha)$ by integrating against the squared modulus of a trigonometric sum. The first is positive definite on distinct times since $|\widehat g|>0$. Pass to dense grids in (2) and then to the two stationary persistence rates by the [Lamperti correspondence](https://arxiv.org/abs/2007.01254). The rate for fractional Brownian motion is $1-H$ by [Molchan](https://doi.org/10.1007/s002200050669). Thus $1-H\ge\theta(H)/(1+q)$, proving (1).
 
 See the [source comparison](order-prior.md#additional-comparisons).
+
+The [likelihood comparison](abundo_sim.md) with its [integer certificate](abundo_check.py) extends the contradiction to every $0<\alpha\le3/10$.
