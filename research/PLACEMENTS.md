@@ -172,6 +172,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 17 | [Spectral Moore transition](eigen26/PROOF.md) | Exactly twelve worst-case deletions at the threshold, rigidity there and an asymptotic just above it. |
 | 17 | [Small basic periods](early/periods/hierarchy.md) | Successive asymptotic corrections and a conditional exponential law near the next reciprocal cutoff. |
 | 17 | [Nested semi-perfect necklaces](early/necklaces/semi.md) | Primitive examples in every alphabet with both parameters equal and arbitrarily large, excluding concatenated de Bruijn words even after rotation. |
+| 17 | [Covering subspaces meeting a fixed flat](early/qcover/PROOF.md) | Exact cost and classification, higher projection dimensions for $q\ge3$, and a lower bound on how much of a lifted code must change for a strict improvement. |
 | 18 | [Panzer’s two identities](matroid/panzer-47.md) | Full Speyer polynomials for both graph families. |
 | 18 | [Six-point lattice Helly numbers](geom26/PROOF.md) | The additional cases beyond the general construction are the sharp values 20 and 40 in dimensions three and four. |
 | 19 | [Binary permanent modulo eight](algebra/mod-eight.md) | Limiting law by rank deficit and first possible bit at fixed deficit. |

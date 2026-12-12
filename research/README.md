@@ -678,6 +678,10 @@ The [row bound and stability argument](early/frames/PROOF.md) give the minimum s
 
 The [Poisson limit](early/nondivisor/PROOF.md) gives a phase-dependent distribution for the least nondivisor in [Erdős #731](https://www.erdosproblems.com/731), also in typical short intervals. [Li](https://arxiv.org/abs/2606.29062v2) had already resolved the dyadically regular formulation. The new claim concerns the bounded-window law and a correction to the April heuristic reported by Li. See the [priority notes](early/nondivisor/PRIOR.md).
 
+## 146. Covering subspaces meeting a fixed flat
+
+The [weighted incidence proof](early/qcover/PROOF.md) determines the exact cost and equality cases for covering subspaces projecting to dimension at most one. For the lifted rank-metric construction of line covers, any strict improvement must omit at least $q^{2\lfloor k/2\rfloor}/20$ original graphs. The unrestricted covering problem in [Etzion](https://arxiv.org/abs/1111.4319) remains open in general.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
