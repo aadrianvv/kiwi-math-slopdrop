@@ -42,6 +42,12 @@ The [enumeration draft](enumeration/PROOF.md) proposes pure exponential asymptot
 
 The [seaweed theorem](enumeration/MIDDLE.md) proposes strict log-concavity **at every interior index simultaneously for all sufficiently large sizes**. The [low-index](enumeration/SEAWEEDS.md) and [high-index](enumeration/HIGH.md) estimates also give asymptotics for fixed index and fixed defect. The interior argument shows that diagrams without a common cut are exponentially rare for every positive weight per cycle. [Lu's Conjecture 5.5](https://arxiv.org/abs/2610.25547v1) asks for weak log-concavity for every size, including any finite exceptions left by the asymptotic argument.
 
+## 5. Residues of perfect matching counts
+
+For independent edge probabilities bounded away from zero and one, the [matching draft](algebra/PROOF.md) proposes asymptotic uniformity modulo **every fixed integer** for uniform hypergraphs of edge size at least three, and every odd modulus for graphs. It includes arbitrary fixed part profiles, tensor permanents and finite-ring weights subject to an additive character condition. The [supplement](algebra/sparse.md) treats sparse inputs, uniform finite fields of arbitrary size, and growing moduli. For example, for random triples on $3n$ vertices the dense Bernoulli result covers every power of two of size $o(n)$.
+
+The starting points are [Sun, Yang and Zeng](https://arxiv.org/abs/2608.06391v2) and [Kiwi Wave 10.3](../results/algebra-and-coding/wave-10-3-random-bipartite-permanent-mod-3/PROOF.md). The hypergraph result is a proposed extension. We have not located a named conjecture for its full statement.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The first script also needs SymPy (tested with 1.14.0).
@@ -51,6 +57,7 @@ python3 research/extremal/checks/identities.py
 python3 research/folded-cubes/checks/replay.py
 python3 research/additive/checks/rounding.py
 python3 research/enumeration/checks/replay.py
+python3 research/algebra/check.py
 ```
 
 These check algebraic identities and finite instances of the recovery procedures. Each proof stands on its written arguments, including the asymptotic and continuity steps.
