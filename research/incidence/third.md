@@ -1,5 +1,7 @@
 # A third matching gives a lower bound of $13n/6-o(n)$
 
+**Prior work and withdrawal from the estimates.** [Hara's November supplement](https://github.com/renomu/No-Four-on-a-Circle-Problem-in-the-Grid/blob/2181ef8a1fd85602f7910ef985945ee0d103ab62/JCTA_Supplementary_Code/README.md#L20-L36) reports the limiting coefficient $5/2$. [Guo's November theorem statement](https://github.com/VictorZhenyuGuo/The-No-Four-On-A-Circle-Problem/blob/dd5eb7052b864c34cb562bb41c694db080358fc0/LiteralMainTheorems.lean#L70-L72) gives the stronger lower bound $5n/2-O(n/\log n)$ for the same problem. We have not independently verified these proofs. We retain our matching calculations as method notes only and do not claim a new bound.
+
 This supplement uses Sections 1–3 of [the basic argument](PROOF.md). We follow the suggestion in GGGKKP, Remark 6.5, of a third application of their matching lemma. The issue is that admissibility is correlated along a line and among the candidate points for a given bisector. We estimate degree moments by retaining different subsets of the blocking events in each case.
 
 **Claim.** For every $\eta>0$ and all sufficiently large $n$, there are at least $(13/6-\eta)n$ points of $[n]^2$ with no four on a line or circle.

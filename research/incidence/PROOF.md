@@ -1,5 +1,7 @@
 # More than twice the side length in the no-four-on-a-circle problem
 
+**Prior work and withdrawal from the estimates.** [Hara's November supplement](https://github.com/renomu/No-Four-on-a-Circle-Problem-in-the-Grid/blob/2181ef8a1fd85602f7910ef985945ee0d103ab62/JCTA_Supplementary_Code/README.md#L20-L36) reports the limiting coefficient $5/2$. [Guo's November theorem statement](https://github.com/VictorZhenyuGuo/The-No-Four-On-A-Circle-Problem/blob/dd5eb7052b864c34cb562bb41c694db080358fc0/LiteralMainTheorems.lean#L70-L72) gives the stronger lower bound $5n/2-O(n/\log n)$ for the same problem. We have not independently verified these proofs. We retain our matching calculations as method notes only and do not claim a new bound.
+
 **Research draft.** For some absolute $c>0$ and all sufficiently large $n$, there exists a set of at least $(2+c)n$ points of $[n]^2$ with no four on a circle or a straight line.
 
 This concerns the Erdős–Purdy problem. [Ghosal, Goenka, Grebennikov, Keevash, Kwan and Pham](https://arxiv.org/abs/2607.05255v1) (GGGKKP), Theorem 1.5, obtain $(2-o(1))n$. Their Remark 6.5 specifically suggests tracking more information and using inclusion-exclusion to go beyond two. We prove a product formula for the mean number of possible additions after their two matchings. A sparse independent sample and deletion then suffice. We make no claim to the numerical constant suggested in that remark. The upper bound quoted in [Ghosal and Goenka](https://arxiv.org/abs/2609.20447) is $5n/2-3/2$.

@@ -1,5 +1,7 @@
 # A lower bound of $(2+101/297-o(1))n$
 
+**Prior work and withdrawal from the estimates.** [Hara's November supplement](https://github.com/renomu/No-Four-on-a-Circle-Problem-in-the-Grid/blob/2181ef8a1fd85602f7910ef985945ee0d103ab62/JCTA_Supplementary_Code/README.md#L20-L36) reports the limiting coefficient $5/2$. [Guo's November theorem statement](https://github.com/VictorZhenyuGuo/The-No-Four-On-A-Circle-Problem/blob/dd5eb7052b864c34cb562bb41c694db080358fc0/LiteralMainTheorems.lean#L70-L72) gives the stronger lower bound $5n/2-O(n/\log n)$ for the same problem. We have not independently verified these proofs. We retain our matching calculations as method notes only and do not claim a new bound.
+
 We use the first two matchings of [the basic proof](PROOF.md) and the joint moment method of [the third matching](third.md). The present note specifies a new sampling rule and proves the degree estimates it needs. It is independent of the other refinements. A [short exact certificate](verify_boxes.py) checks the finite inequalities below.
 
 **Claim.** For every $\eta>0$ and all sufficiently large $n$, at least $(2+101/297-\eta)n$ grid points can be chosen with no four on a line or circle. In particular this gives more than $2.34n$.

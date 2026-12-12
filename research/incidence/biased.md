@@ -1,5 +1,7 @@
 # Biasing the third matching by the old axis partners
 
+**Prior work and withdrawal from the estimates.** [Hara's November supplement](https://github.com/renomu/No-Four-on-a-Circle-Problem-in-the-Grid/blob/2181ef8a1fd85602f7910ef985945ee0d103ab62/JCTA_Supplementary_Code/README.md#L20-L36) reports the limiting coefficient $5/2$. [Guo's November theorem statement](https://github.com/VictorZhenyuGuo/The-No-Four-On-A-Circle-Problem/blob/dd5eb7052b864c34cb562bb41c694db080358fc0/LiteralMainTheorems.lean#L70-L72) gives the stronger lower bound $5n/2-O(n/\log n)$ for the same problem. We have not independently verified these proofs. We retain our matching calculations as method notes only and do not claim a new bound.
+
 We obtain more than $2.235n$ points for all sufficiently large $n$. This refinement uses [the basic proof](PROOF.md) and [the third matching](third.md), independently of any other choice of weights.
 
 The axis bisectors near the middle of the square have many candidate points. We give somewhat more weight to candidates whose axis bisectors lie farther from the middle. Although this depends on the first two matchings, the same joint moments still work.

@@ -1,5 +1,7 @@
 # A choice of weights giving more than $2.1936n$ points
 
+**Prior work and withdrawal from the estimates.** [Hara's November supplement](https://github.com/renomu/No-Four-on-a-Circle-Problem-in-the-Grid/blob/2181ef8a1fd85602f7910ef985945ee0d103ab62/JCTA_Supplementary_Code/README.md#L20-L36) reports the limiting coefficient $5/2$. [Guo's November theorem statement](https://github.com/VictorZhenyuGuo/The-No-Four-On-A-Circle-Problem/blob/dd5eb7052b864c34cb562bb41c694db080358fc0/LiteralMainTheorems.lean#L70-L72) gives the stronger lower bound $5n/2-O(n/\log n)$ for the same problem. We have not independently verified these proofs. We retain our matching calculations as method notes only and do not claim a new bound.
+
 This is a refinement of [the third matching](third.md). All the joint moment calculations there work unchanged for any deterministic bounded nonnegative weight $w$ provided $a$ is chosen small enough that $q\le1$. We change only $w$ and the estimates in Sections 1 and 2. In general, if the limiting grid mean of $w$ is $W$ and each inner degree sum in Section 2 is at most $(A_0+o(1))an$, the pruning argument with $\beta=aA_0$ gives
 $$
 (2+W/A_0-o(1))n

@@ -106,15 +106,17 @@ for all $T\ge n$ under pair probabilities comparable to uniform, including adapt
 
 The [terminal discrepancy theorem](external/terminal.md) proposes a two-sided equivalence for all fixed sparsities in both the binary and signed models of Wengiel’s Question 3. For $0<\delta\le1/n$ the optimal terminal radius at failure probability $\delta$ has the order of the optimal expected prefix discrepancy over $\lceil1/\delta\rceil$ steps. The rule is existential. The unknown prefix exponent for larger sparsities remains open.
 
-## 14. No four on a circle or line
+## 14. No four on a circle or line · unranked method notes
 
-The [grid proof](incidence/PROOF.md) proposes at least $(2+c)n$ points in the $n$ by $n$ grid for some absolute $c>0$ and all sufficiently large $n$. [Ghosal et al., Theorem 1.5 and Remark 6.5](https://arxiv.org/abs/2607.05255v1) obtained $(2-o(1))n$ and suggested inclusion-exclusion. The proposed advance is a product formula for the average number of eligible additions after two matchings. The optimal constant in the Erdős–Purdy problem remains open.
+**Prior work and withdrawal from the estimates.** [Hara's November supplement](https://github.com/renomu/No-Four-on-a-Circle-Problem-in-the-Grid/blob/2181ef8a1fd85602f7910ef985945ee0d103ab62/JCTA_Supplementary_Code/README.md#L20-L36) reports the limiting coefficient $5/2$. [Guo's November theorem statement](https://github.com/VictorZhenyuGuo/The-No-Four-On-A-Circle-Problem/blob/dd5eb7052b864c34cb562bb41c694db080358fc0/LiteralMainTheorems.lean#L70-L72) gives the stronger lower bound $5n/2-O(n/\log n)$ for the same problem. We have not independently verified these proofs. We retain our matching calculations as method notes only and do not claim a new bound.
+
+The [grid proof](incidence/PROOF.md) proposes at least $(2+c)n$ points in the $n$ by $n$ grid for some absolute $c>0$ and all sufficiently large $n$. [Ghosal et al., Theorem 1.5 and Remark 6.5](https://arxiv.org/abs/2607.05255v1) obtained $(2-o(1))n$ and suggested inclusion-exclusion. The starting point here is a product formula for the average number of eligible additions after two matchings.
 
 The [third matching](incidence/third.md) strengthens this to $(13/6-o(1))n$. It estimates high moments of the admissible degrees conditional on old partners along lines and across perpendicular bisectors. The details of the joint matching tests are the main review priority.
 
 Two further weight choices give [more than $2.1936n$](incidence/sharper.md) and [more than $2.235n$](incidence/biased.md) points. The latter uses the positions of the old partners in the same row and column. Its four degree bounds use a finite rational certificate.
 
-The [strongest grid bound](incidence/boxes.md) gives $(2+101/297-o(1))n$, in particular more than $2.34n$ for large $n$. It uses a table of joint weights for the row and column partners and separate weights on the two diagonals. Its [finite certificate](incidence/verify_boxes.py) proves the numerical estimates.
+The [last matching calculation](incidence/boxes.md) gives $(2+101/297-o(1))n$, in particular more than $2.34n$ for large $n$. It uses a table of joint weights for the row and column partners and separate weights on the two diagonals. Its [finite certificate](incidence/verify_boxes.py) proves the numerical estimates.
 
 ## 15. Disjoint covering systems
 
@@ -154,14 +156,39 @@ The [stack conjugacy](dynamics/PROOF.md) addresses [Adenbaum et al., Conjecture 
 
 The [orientation draft](asymptotic/Eulerian-orientations.md) proposes the optimal order for the minimum number of Eulerian orientations over $d$-regular pseudographs at every fixed even $d\ge4$. The correction to the exponential term has order $\sqrt{n/\log n}$. [Srimani, Verstraëte and Yang, Section 7](https://arxiv.org/abs/2611.29726v1) ask for this as a first step. The explicit constant of Conjecture A remains open.
 
+## 23. Cartesian squares of binary polytopes
+
+[A binary counterexample](polyhedral/PROOF.md) addresses [Liu, §7.3](https://arxiv.org/abs/2611.33631v2). The proposed example has extension complexity 64 and its square admits a formulation with 127 inequalities. This leaves the matroid base polytope case open.
+
+## 24. Disjoint Cayley trees
+
+The [packing estimate](asymptotic/Cayley-packing.md) extends Wave 43.5 to all $k=o(n)$ and adds a logarithmic asymptotic up to maximal packing. The relative error need not tend to zero in the estimate for $k$ proportional to $n$.
+
+## 25. Higher-dimensional grid flats
+
+The [list-coloring proof](lowgeometry/PROOF.md) extends Wave 8.6. For Green 74 it gives $\Omega_d(N^{d/2}(\log N)^{1/4})$ points without three collinear or five coplanar when $d\ge5$. There is still a large gap in the exponent.
+
+## 26. Weighted Ehrhart series
+
+The [fiber argument](polyhedral/fibers.md) extends Wave 15.4. In corank one it characterizes positivity of the reduced numerator and separately classifies compatible triangulations. The general higher-corank case remains open.
+
+## 27. Divisor words
+
+The [short-interval reduction](diophantine/divisor-words.md) extends Wave 60.8. The normalized lower constant rises from $1$ to $1549/1273$ for the maximum and mean, with a corresponding almost-sure estimate. Exact growth remains open.
+
+## 28. Double fundamental bijection
+
+The [counting recurrence](diophantine/period-two.md) extends Wave 12.2 and gives counts 3,256 and 6,063 at sizes 14 and 15. The draft includes instructions for its C++17 replay. The recurrence uses partial injections and leaves the asymptotic growth open.
+
 ## Reproduction and overlap checks
 
-From the repository root, run the following with Python 3.10 or later. The first three and last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy.
+From the repository root, run the following with Python 3.10 or later. The polyhedral check, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy.
 
 ```sh
 python3 research/extremal/checks/identities.py
 python3 research/ehrhart/check.py
 python3 research/fresh/check.py
+python3 research/polyhedral/check.py
 python3 research/matroid/check_panzer.py
 python3 research/words/check.py
 python3 research/folded-cubes/checks/replay.py
@@ -185,4 +212,4 @@ python3 research/probability/checks/four.py
 
 The two strongest grid estimates, enumeration and three-point probability drafts rely on finite calculations identified in the proofs. Other scripts test identities or small instances. None of the scripts verifies an entire mathematical argument.
 
-The comparison used [Kiwi at 6e2487a](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/6e2487a6fa9776e64747021a3c648353eadae6fa) and [solved-conjectures at 8b9b411](https://github.com/1337isnot1337/solved-conjectures/tree/8b9b4119de0c37e8c9ba796abcba3d46a1f369ea). Topic and source searches in the comparison repository, arXiv searches and a check of indexed citations found no matching claims for the proposed advances. Unindexed work and independent recent drafts remain possible.
+The comparison used [Kiwi at 6e2487a](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/6e2487a6fa9776e64747021a3c648353eadae6fa) and [solved-conjectures at 8b9b411](https://github.com/1337isnot1337/solved-conjectures/tree/8b9b4119de0c37e8c9ba796abcba3d46a1f369ea). Checks vary by topic and include searches in the comparison repository, arXiv, citation indexes and GitHub. Section 14 illustrates the limitations of these searches. Earlier work may cover further claims.

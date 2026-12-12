@@ -4,7 +4,9 @@ These are provisional editorial estimates against the [268 pre-session contribut
 
 An entry groups a main theorem with its intermediate bounds, alternative proofs and immediate corollaries. A separately substantial extension can have its own entry. The count measures proposed contributions under that convention. Some address the same problem, and others are self-posed. No position represents a proof audit or a claim of priority.
 
-The criteria are scope beyond prior work, how much of the source problem is covered, and reuse of the method. The ranking assumes the proofs survive review. The highest priorities for further review are the grid moment expansions, external inputs to the Ewens and directional SOS arguments, and the geometric limiting cases in the coplanarity proofs. The [research index](README.md) records the source questions, limitations and checks.
+The criteria are scope beyond prior work, how much of the source problem is covered, and reuse of the method. The ranking assumes the proofs survive review. The highest priorities for further review are external inputs to the Ewens and directional SOS arguments, and the geometric limiting cases in the coplanarity proofs. The [research index](README.md) records the source questions, limitations and checks.
+
+The earlier #2 estimate for the no-four-on-a-circle grid bound is withdrawn. [Two November projects](incidence/boxes.md) already report stronger bounds. This exclusion does not affect the separate higher-dimensional grid flats problem.
 
 ## Flagship candidates
 
@@ -12,7 +14,7 @@ The criteria are scope beyond prior work, how much of the source problem is cove
 |---:|---|---|
 | 1 | [Ehrhart coefficient fluctuations](ehrhart/PROOF.md) | Prescribed values up to common scaling, with face indices and central symmetry. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
-| 2 | [Erdős–Purdy grid constructions](incidence/boxes.md) | More than $2.34n$ points for sufficiently large $n$. The optimal coefficient is unknown. |
+| 2 | [Binary extension complexity](polyhedral/PROOF.md) | A 40-dimensional 0/1 polytope with complexity 64 whose square costs at most 127. |
 | 3 | [Derivative discriminants](analytic/PROOF.md) | Polynomial Gram factors and sums of squares in every degree. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 4 | [First-order Mahler numbers](transcendence/PROOF.md) | Rationality and base independence in the affine inhomogeneous case. |
@@ -44,14 +46,17 @@ The criteria are scope beyond prior work, how much of the source problem is cove
 | 18 | [Panzer’s two identities](matroid/panzer-47.md) | Full Speyer polynomials for both graph families. |
 | 19 | [Binary permanent modulo eight](algebra/mod-eight.md) | Limiting law by rank deficit and first possible bit at fixed deficit. |
 | 20 | [Chip-firing stabilization](fresh/stability.md) | Eventual set stabilization and an exact minimum at every lower threshold. |
+| 21 | [Cayley tree packings](asymptotic/Cayley-packing.md) | Relative equivalent for all sublinear list sizes and logarithmic estimates through maximum density. |
 | 22 | [Conditional invariant-set counts](permutations/multiplicity.md) | Phase limits and a sharp heavy-tail order. |
 | 24 | [Sparse matching residues](algebra/sparser.md) | Uniformity under a weaker density hypothesis. |
+| 25 | [Avoiding flats in grids](lowgeometry/PROOF.md) | Logarithmic gain for higher flats including Green 74, with a list-coloring version. |
 | 26 | [Prime-power colorful partitions](colorful-next/digit-packets.md) | Sufficient conditions covering infinite new profiles. |
 | 29 | [Unequal leaf counts](graphs/off_diagonal.md) | Further exact Ramsey ranges and a change of extremal construction. |
 | 30 | [Groups of close translates](horizon/close.md) | One-family bound under a local code condition, allowing deletion distance one. |
 | 31 | [Irreducible coverings](numbers/triples.md) | Classification at length $pqr$ and support classification at arbitrary exponents. |
 | 33 | [Growing moduli](algebra/sparse.md) | Powers of fixed primes and uniform estimates over arbitrary finite fields. |
 | 34 | [Computing Mahler exponents](transcendence/EFFECTIVE.md) | Arbitrary precision and exact termination above two. |
+| 35 | [Weighted Ehrhart series](polyhedral/fibers.md) | Tests for positivity and compatible triangulations in corank one. |
 | 36 | [Local folded-cube parameter](folded-cubes/local.md) | Order $n^{2/3}$ without a leading constant. |
 
 ## Strong general result candidates
@@ -61,5 +66,12 @@ The criteria are scope beyond prior work, how much of the source problem is cove
 | 39 | [Dimension-four obstruction](extremal/dimension-four.md) | Explicit smooth graph giving $f(4,2)=4$. |
 | 42 | [Laudone’s inequality](enumeration/LAUDONE.md) | All sizes and equality cases via a finite certificate. |
 | 46 | [Letac, three points](probability/spacing-four.md) | Reduced smaller gaps through four. |
+| 52 | [Divisor words](diophantine/divisor-words.md) | Larger lower constant and reductions to short intervals, including almost-sure bounds. |
 | 53 | [Letac, an isolated point](probability/PROOF.md) | Arithmetic progressions with one sufficiently distant point. |
 | 58 | [Seaweed tails](enumeration/SEAWEEDS.md) | Asymptotics for fixed index and [fixed defect](enumeration/HIGH.md). |
+
+## Strong scoped advance candidates
+
+| Estimated place | Proposed contribution | Scope |
+|---:|---|---|
+| 96 | [Double fundamental bijection](diophantine/period-two.md) | Exact recurrence with auxiliary states, complexity bound and two further counts. |
