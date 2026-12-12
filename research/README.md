@@ -544,7 +544,7 @@ The [comparison proof](early/fractional/order.md) strengthens [Aurzada and Derei
 
 ## 115. The Erdős–Rothschild triangle problem across powers of the deficit
 
-The [entropy formula](early/patterns/PROOF.md) gives a common limit of $8f\gamma(n,f)^2/n^2$ for all $f=n^{a+o(1)}$ outside a countable set of powers $0<a<1$, and identifies the two attainable extremes at each exceptional power. The same finite patterns give a variational exponent for missing pairs in dense bipartite packings of induced matchings. The resulting threshold for $\gamma=o(n/\sqrt f)$ is implicit. This leaves its numerical value, the shapes within later transition windows and the fixed-density question open. See [sources and scope](early/patterns/PRIOR.md).
+The [entropy formula](early/patterns/PROOF.md) gives a common limit of $8f\gamma(n,f)^2/n^2$ for all $f=n^{a+o(1)}$ outside a countable set of powers $0<a<1$, and identifies the two attainable extremes at each exceptional power. The same finite patterns give a variational exponent for missing pairs in dense bipartite packings of induced matchings. The resulting threshold for $\gamma=o(n/\sqrt f)$ is implicit. This leaves its numerical value, the shapes within later transition windows and the fixed-density question open. With [linear laws](early/patterns/LINEAR.md), the threshold is exactly $1/2$ by a sharp inequality for complementary subspaces. A [finite certificate](early/patterns/KINSER.md) separates the five-pair inequality from all union substitutions in Kinser's family. See [sources and scope](early/patterns/PRIOR.md) and the [additional comparison](early/patterns/NOVELTY.md).
 
 ## 116. Real-root avoidance for iid coefficients
 
@@ -552,12 +552,14 @@ The [iid proof](early/kac-iid/PROOF.md) proposes $C n^{-3/4}$ for centered coeff
 
 ## Reproduction and overlap checks
 
-From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
+From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
 
 ```sh
 python3 research/extremal/checks/identities.py
 python3 research/ehrhart/check.py
 python3 research/fresh/check.py
+python3 research/early/patterns/kincheck.py
+python3 research/early/mixed/check.py
 python3 research/polyhedral/check.py
 python3 research/polyhedral/check_fibers.py
 python3 research/polyhedral/check_matching.py
