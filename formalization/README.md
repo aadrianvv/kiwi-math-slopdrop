@@ -30,15 +30,15 @@ computation explicitly. Run `lake build` and inspect the theorem's
 
 ## R052 large holes
 
-[`R052.valtr_even`](KiwiLean/R052.lean) checks Valtr’s conjecture for all even
-dimensions at least four. The [deletion argument](../results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/lean-proof.md)
-proves `R052.large_holes` for every finite-dimensional real vector space of
-dimension at least three. Both statements assume general position and count
-all points of the original ambient set when testing a hole.
+The [four statements](KiwiLean/R052.lean) cover the entire ranked entry.
+
+- `valtr_even` gives the conjectured even dimensions. The [deletion proof](../results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/lean-proof.md) proves `large_holes` in general position for every dimension at least three.
+- `valtr_nongeneric` gives the closed-hull result without general position, including the plane. The [ordered proof](../results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/lean-extension.md) uses a second induction on the slope of a linear bound.
+- `valtr_bounded_unions` allows a fixed number of overlapping classes. Each bound counts points of one class, and the hole is empty in the whole union.
 
 ```bash
 export MATHLIB_CACHE_DIR="$PWD/.lake/mathlib-cache"
-lake exe cache get $(awk '/^public import Mathlib\./ {print $NF}' KiwiLean/R052/*.lean | sort -u)
+lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/R052/*.lean | sort -u)
 bash replays/check-r052.sh
 ```
 

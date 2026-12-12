@@ -1,5 +1,7 @@
 # The extension without general position
 
+> ✅ [Lean verification](../../../formalization/KiwiLean/R052.lean) covers both statements below. The [ordered proof](lean-extension.md) includes the planar case directly.
+
 The argument of [the even-dimensional proof](PROOF.md) also extends Valtr's Theorem 6 to all dimensions. The proof also allows a fixed finite number of classes.
 
 **Claim.** Fix $d\ge2,k,n$. Let $P$ be a sufficiently large finite set in $\mathbb R^d$, with at most $k$ other points of $P$ in the closed convex hull of any $d+1$ distinct points of $P$. Then $P$ contains an $n$-hole, without a general position assumption.

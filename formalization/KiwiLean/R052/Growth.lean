@@ -105,27 +105,28 @@ theorem mem_escaped {F A : Finset α} {y : α} : y ∈ escaped H F A ↔
 
 /-- Removing the anchors loses the entire hull of Y, and the same argument
 applies to each subset using only its own witnesses. -/
-theorem growth_drop {X : Finset α} {l r C : ℕ} (g : Growth H X (r+1) C)
+theorem growth_drop_of_witnesses {w : ℕ} {X : Finset α} {l r C : ℕ} (g : Growth H X (r+1) C)
     (u : Uniform (fun T => (H.cl T).card) X l)
     {F A : Finset α} (hf : F.card ≤ q) (hs : F ∪ A ⊆ X)
-    {Y : Finset α} (hy : Y ⊆ escaped H F A) (sep : Disjoint (H.cl Y) (H.cl A)) (hl : q + 2*Y.card ≤ l) :
-    Growth H Y r (q*(q*C*(q+2)^r)) := by
+    {Y : Finset α} (hy : ∀ y ∈ Y, ∃ T ⊆ A, T.card ≤ w ∧ y ∈ H.cl (F ∪ T))
+    (sep : Disjoint (H.cl Y) (H.cl A)) (hl : q + w*Y.card ≤ l) :
+    Growth H Y r (q*(q*C*(q+w)^r)) := by
   classical
   intro S hS pos
-  have pick : ∀ y : S, ∃ T ⊆ A, T.card ≤ 2 ∧ y.val ∈ H.cl (F ∪ T) :=
-    fun y => ((mem_escaped H).mp (hy (hS y.property))).2.2
+  have pick : ∀ y : S, ∃ T ⊆ A, T.card ≤ w ∧ y.val ∈ H.cl (F ∪ T) :=
+    fun y => hy _ (hS y.property)
   choose T ht hb hm using pick
   let B := univ.biUnion T
   have sub : B ⊆ A := biUnion_subset.mpr fun y _ => ht y
-  have bc : B.card ≤ 2*S.card := calc
+  have bc : B.card ≤ w*S.card := calc
     _ ≤ ∑ y : S, (T y).card := card_biUnion_le
-    _ ≤ ∑ _y : S, 2 := sum_le_sum (fun y _ => hb y)
+    _ ≤ ∑ _y : S, w := sum_le_sum (fun y _ => hb y)
     _ = _ := by simp [Nat.mul_comm]
   have inBig : S ⊆ H.cl (F ∪ B) := by
     intro x hx
     let y : S := ⟨x,hx⟩
     exact H.mono (union_subset_union Subset.rfl (subset_biUnion_of_mem T (mem_univ y))) (hm y)
-  have size := card_le_card hS
+  have size := Nat.mul_le_mul_left w (card_le_card hS)
   have unionSize := card_union_le F B
   have rem := remove_block H g u F B ((union_subset_union Subset.rfl sub).trans hs) (by omega)
   have left : (H.cl S).card + (H.cl B).card ≤ (H.cl (F ∪ B)).card := by
@@ -135,13 +136,22 @@ theorem growth_drop {X : Finset α} {l r C : ℕ} (g : Growth H X (r+1) C)
     rw [← card_union_of_disjoint dis]
     exact card_le_card (union_subset (H.trans inBig) (H.mono subset_union_right))
   have p := card_pos.mpr pos
-  have cmp : F.card+B.card ≤ (q+2)*S.card := by
+  have cmp : F.card+B.card ≤ (q+w)*S.card := by
     rw [Nat.add_mul]
     have := Nat.mul_le_mul_left q p
     omega
   calc
     _ ≤ F.card * (q*C*(F.card+B.card)^r) := by omega
-    _ ≤ q * (q*C*((q+2)*S.card)^r) :=
+    _ ≤ q * (q*C*((q+w)*S.card)^r) :=
       Nat.mul_le_mul hf (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left cmp _))
     _ = _ := by rw [mul_pow]; ring
+
+theorem growth_drop {X : Finset α} {l r C : ℕ} (g : Growth H X (r+1) C)
+    (u : Uniform (fun T => (H.cl T).card) X l)
+    {F A : Finset α} (hf : F.card ≤ q) (hs : F ∪ A ⊆ X)
+    {Y : Finset α} (hy : Y ⊆ escaped H F A) (sep : Disjoint (H.cl Y) (H.cl A)) (hl : q + 2*Y.card ≤ l) :
+    Growth H Y r (q*(q*C*(q+2)^r)) := by
+  exact growth_drop_of_witnesses H g u hf hs
+    (fun _ h => ((mem_escaped H).mp (hy h)).2.2) sep hl
+
 end KiwiLean.R052
