@@ -15,7 +15,7 @@ abstract: >-
   A curated collection of AI-assisted mathematical proofs, counterexamples
   and partial results, with literature assessments, computational checks and Lean
   formalizations. The ranking records proposed contributions. Novelty assessments and
-  formal verification are recorded separately.
-license:
-  - CC-BY-4.0
-  - MIT
+  formal verification are recorded separately. The mathematical texts and catalogs
+  are licensed under CC BY 4.0. Code and structured data files are licensed
+  under MIT as detailed in LICENSE.
+license: "CC-BY-4.0"
