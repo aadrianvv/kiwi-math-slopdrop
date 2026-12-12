@@ -89,6 +89,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 3 | [Affine expansion on a prime field](early/affine/PROOF.md) | Sharp spectral and set expansion estimates for short maps, including the distinction between mean and maximum. |
 | 3 | [Minimal strong digraphs](early/digraph/digraph.md) | Linear correction in the log count, a [relative estimate and transition](early/digraph/triangle-fans.md) near the maximum arc count, and an [ordered degree profile](early/digraph/typical.md) for a typical graph. |
 | 3 | [Recovering full information from walk ranks](early/rankwalk/PROOF.md) | The relative-rank and full-information Robbins values have a common Brownian limit. A finite rule approximates it across increment laws. |
+| 3 | [Layered set partition avoidance](early/layered/PROOF.md) | Exponential factor for all layered patterns of defect at least two, relative asymptotic without singleton blocks. |
 | 4 | [First-order Mahler numbers](transcendence/PROOF.md) | Rationality and base independence in the affine inhomogeneous case. |
 | 4 | [Bipartite sandpile groups](algebranew/PROOF.md) | Remaining prime 2 case of FKSW Conjecture 1.3, joint law with degree residues and a determinacy obstruction. |
 | 4 | [Johnson metric dimension](extremal26/PROOF.md) | Leading coefficient with bounded error for every fixed subset size. Includes the explicit five-subset case. |
@@ -101,6 +102,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 4 | [Combinatorial batch codes with fixed item excess](early/batch/PROOF.md) | Sharp leading correction for all fixed excesses as $k,m-k\to\infty$ and an [eventual exact formula](early/batch/exact.md) for three extra items with $m-k\ge\sqrt{2k}$. [Bounded error](early/batch/sharp.md) through the next term at four and five extra items with sufficient slack. See [prior work](early/batch/PRIOR.md). |
 | 4 | [Cayley tree packings](asymptotic/cayley/PROOF.md) | All-orders expansion below saturation, a joint degree limit and the [linear correction to the logarithm](asymptotic/cayley/endpoint.md) through [maximum packing](asymptotic/cayley/saturation.md). Supersedes the previous #21 estimate. |
 | 4 | [Fractional integration conjecture](early/fractional/abundo.md) | Proposed disproof of Abundo–Pirozzi throughout [$0<\alpha\le3/10$](early/fractional/abundo_sim.md), with a quadratic gap from fractional Brownian persistence near $H=1/2$. |
+| 4 | [Small balls in vertex-transitive graphs](early/balls/PROOF.md) | Explicit Cayley graphs answering Pilipczuk, with a uniform asymptotic ball profile and sharp horizon. |
 | 5 | [Even cycles with leaves](graphs/PROOF.md) | Exact diagonal Ramsey formula for all covered cycle lengths and leaf counts. |
 | 5 | [Neighbourly codes](topology/PROOF.md) | Proposed sharp bound and uniqueness at all weights, extending known finite ranges. |
 | 5 | [Period sets of words](early/periods/PROOF.md) | A relative asymptotic for the Guibas–Odlyzko counts via binary partitions, with a continuous periodic factor and limit laws. |

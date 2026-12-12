@@ -628,6 +628,14 @@ The [moment comparison](early/bands/mixtures.md) gives a sharp asymptotic minimu
 
 For the direction raised by [Allaart and Allen (2018)](https://arxiv.org/abs/1811.07096), the [rank argument](early/rankwalk/PROOF.md) reconstructs the Brownian path from its relative orders and proves equality of the asymptotic stopping values. The [source notes](early/rankwalk/PRIOR.md) credit Allen’s earlier Gaussian full-information statement. The approximation algorithm has no claimed efficiency bound.
 
+## 134. Small balls in vertex-transitive graphs
+
+[Pilipczuk’s 2018 problem](https://web.math.princeton.edu/~pds/barbados18/openproblems2018.html) asks for small balls with two exclusions on induced subgraphs. The [Cayley construction](early/balls/PROOF.md) gives ball sizes asymptotic to $n/\log_2^{(r)} n$ through every radius where the final iterated logarithm tends to infinity, at orders $n=2^m$. See the [scope and sources](early/balls/SOURCES.md) for the distinction from the motivating question on $C_5$-free graphs.
+
+## 135. Avoiding layered partitions
+
+The [counting proof](early/layered/PROOF.md) addresses the exponential factor question of [Gunby and Pálvölgyi (2017), §10](https://arxiv.org/abs/1707.07809) for layered patterns with the number of elements minus the number of blocks at least two. When each block has size at least two, the proof gives a relative equivalent via a comparison to words with caps on local multiplicities.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
