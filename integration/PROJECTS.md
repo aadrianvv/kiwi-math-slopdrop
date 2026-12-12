@@ -1,4 +1,4 @@
-# Project ranking · proposal 03
+# Project ranking · proposal 04
 
 [Combined ranking](RANKING.md) · [Chapter map](PLACEMENT.md) · [Full data](ranking.tsv)
 

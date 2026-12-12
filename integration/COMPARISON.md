@@ -1,10 +1,28 @@
-# Decisions in proposal 03
+# Decisions in proposal 04
 
-[Combined ranking](RANKING.md) · [Projects](PROJECTS.md) · [All three orders](ranking.tsv) · [Original comparison of the 188](fable.tsv) · [Proposal 02 notes](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/9ff725d086477dd8d2127e9c291bf0909e8e51a3/integration/COMPARISON.md)
+[Combined ranking](RANKING.md) · [Projects](PROJECTS.md) · [Current and earlier ranks](ranking.tsv) · [Proposal 03](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/bef18e99a29136a644cb8d31ac453661c21a2c26/integration/RANKING.md) · [Original comparison of the 188](fable.tsv) · [Proposal 02 notes](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/9ff725d086477dd8d2127e9c291bf0909e8e51a3/integration/COMPARISON.md)
 
-The interleaving below the first 97 rows in proposal 02 was mechanical. Its exact positions implied comparisons that had never been made. Proposal 03 keeps the band decisions and gives each of T5–T14 a shared competition rank. For example, R049 and Wave 32.3 now share 98= in Major advances. Their order on the page has no mathematical meaning.
+**The first 97 places and every tier assignment are unchanged from proposal 03.** For the remaining 357 contributions, proposal 02 supplies a starting order. The revision compares the scope of the claims, the improvement over cited work and the parts still open. Original ties generally stay together when the comparison gives no reason to split them. We give each new contribution its own place or a small shared rank. These are editorial estimates based on the statements and scope notes.
 
-At the top, T1 grows from five to ten. T2 covers the next ten, and T3 ends at 45. T4 retains the original flagship threshold. The distinction between T1 and T2 is a reading recommendation. T1 gives equal weight to the two resolutions at 2=, and the next pair shares 4=. R024 and R006 share 6=. The top 97 contain 65 distinct ranks, including 30 ties. The ten lower tiers bring the total to 75 distinct combined ranks across 454 contributions.
+The combined list has 284 distinct ranks. Of those, 173 belong to a single entry, 68 to pairs, 29 to triples, 12 to groups of four and two to groups of five. The research-only list has 152 distinct ranks, with no more than three entries per rank. Both lists use competition numbering and allow at most six entries at one position. Historical comparison columns reproduce their sources.
+
+**Continuity with proposal 02.** For each tie, use the midpoint of the places it occupies to measure movement. Of the 357 entries from T5 onward, 327 are within three places of proposal 02 and 353 are within five. The median absolute change is one place.
+
+## Examples of decisions within tiers
+
+| Tier | Combined rank | Reason |
+|---|---|---|
+| T5 | 98, 99= | R049 preserves the optimal discrepancy constant at every fixed correlation order. R051 gives an exact large-cycle Ramsey formula over a range of rim lengths. It shares 99 with Wave 9.6, which gives a sharp leading threshold in a constrained three-color problem. |
+| T5 | 103, 104= | R093 determines the leading coefficient with bounded error for every fixed subset size. Wave 32.3 gets separate credit for triples, including exact values at multiples of 13. The gain in breadth puts R093 just ahead. |
+| T6 | 191=, 196= | The exact inducibility, spiral classification and all-level spectrum results lead the former five-way tie. The Wilf result and P1d require additional restrictions on density or geometry. |
+| T7 | 255, 256 | R172 extends the residue analysis to growing moduli. R162 weakens the density assumption for fixed rings. I give the broader modulus range a small edge. |
+| T8 | 273, 274 | R173 gives arbitrary precision and exact termination above two. R171 improves both bounds on the covering constant, leaving its value open. |
+| T9 | 302, 309 | R175 obtains the order of the local folded-cube parameter in both parities. R178 includes list and linear variants, but its improvement for Green 74 applies only in dimensions 5, 6 and 8. |
+| T10 | 364 | R184 extends the three-point result to reduced gap four. The scope of this extra case puts it at the end of the tier. |
+| T11 | 391= | P2g and P2h have open gaps. Credit for the established reductions places them behind the completed results in the tier. |
+| T12 | 400=, 403= | Wave 14.7 supplies a sharp subgroup bound and classification. For Wave 20.4, credit is limited to positive real specializations after the earlier ordinary and bivariate result. |
+| T13 | 429=, 432= | The seven entries at main rank 241 split into three graph optimization results and four enumeration results. The exact extremal values and classifications lead the recurrences and asymptotic refinements. Only the surviving multipartite statement counts for Wave 24.6. |
+| T14 | 454 | Wave 41.7 moves from 437 to the end because the cited paper already proves the hardness theorem by the same method. Its role here is verification. |
 
 The band guarantee protects all 266 original rows. The ten original flagships were compared individually, and the remaining 256 keep their old bands. The 188 additions all await review. Nineteen precede Wave 3.7, compared with fifteen in proposal 02. This counts contributions. A comparison that adds each draft separately to the old list answers a different question.
 
@@ -12,11 +30,11 @@ The band guarantee protects all 266 original rows. The ten original flagships we
 
 The model tally and earlier proposal column have moved off the reading page. The source and history fields remain in the data. A dagger marks every pending contribution. The old main ranks are shown separately, including ties. No proof, review verdict or formalization status changed.
 
-## Selected decisions
+## Leading entries retained from proposal 03
 
-The two numeric columns are combined ranks in proposals 02 and 03. An equals sign denotes a shared rank. These are impact estimates conditional on the claims surviving review.
+The two numeric columns are combined ranks in proposals 02 and 04. An equals sign denotes a shared rank. These are impact estimates conditional on the claims surviving review.
 
-| ID | Contribution | 02 | 03 | Reason |
+| ID | Contribution | 02 | 04 | Reason |
 |---|---|---|---|---|
 | R052 | [Large holes in even dimensions](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/holes/valtr.md) | 7 | 4= | The remaining even dimensions would complete Valtr’s 2002 conjecture. The bound on points in each simplex is part of the original question. |
 | R020 | [One-sided fractional Brownian survival](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/fractional/FBM.md) | 2 | 9 | Molchan established the exponent. Mönch had the equivalent below H = 1/2. The new equivalent above 1/2 and relative power saving across the range earn this place on their own. |
