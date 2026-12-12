@@ -522,6 +522,10 @@ The [integral formula](early/ford/order.md) gives the order up to constants depe
 
 The [joint law](early/fractional/joint.md) retains the height and final position along with the time of the maximum, with a conditional grid estimate. For the zero bridge the [endpoint argument](early/fractional/bridge.md) gives a maximum-time density asymptotic to $c_H t^{1-2H}$ near zero. See [Delorme and Wiese (2016)](https://arxiv.org/abs/1605.04132) for the perturbative prediction and the end of the proof for the comparison with prior work.
 
+## 110. Agreement of vectors on mixed alphabets
+
+The [weighted prefix argument](early/agreements/PROOF.md) gives [Pach and Tardos, Conjecture 3](https://arxiv.org/abs/1405.2805) for arbitrary numbers of required agreements when every alphabet has at least 512 letters. It characterizes all maximizing pairs in this range. See the [product measure extension](early/agreements/weighted.md) and [prior results](early/agreements/PRIOR.md). Smaller alphabets remain outside the proof.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
