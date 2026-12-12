@@ -1,6 +1,6 @@
 # Session placement estimates
 
-These are provisional editorial estimates against the [268 pre-session contributions](../RANKING.md). Each estimate considers inserting **one contribution at a time** into that list. Several drafts can therefore have the same estimated place. They have no effect on the catalog or official ranking.
+These are provisional editorial estimates against the [268 pre-session contributions](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/6e2487a6fa9776e64747021a3c648353eadae6fa/RANKING.md). Each estimate considers inserting **one contribution at a time** into that list. Several drafts can therefore have the same estimated place. They have no effect on the catalog or official ranking. The [subsequent review on main](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/8f442cbd2b16e3960df9c3d5e67aa454f16c67ce/RANKING.md) reduced its list to 266. We keep the original comparison fixed here.
 
 An entry groups a main theorem with its intermediate bounds, alternative proofs and immediate corollaries. A separately substantial extension can have its own entry. The count measures proposed contributions under that convention. Some address the same problem, and others are self-posed. No position represents a proof audit or a claim of priority.
 

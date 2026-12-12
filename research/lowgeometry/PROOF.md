@@ -31,7 +31,7 @@ f_{\rm lin}(N,d,h,r)\gg N^{d(r-h)/(r-1)}(\log N)^{1/(r-1)}
 $$
 by setting $k=h-1$.
 
-[Ghosal, Goenka and Keevash](https://doi.org/10.1007/s00454-026-00853-7) (GGK), Theorems 1.1 and 1.2, prove the displayed subset bounds without the logarithmic gain. Their discussion after Theorem 1.1 credits Lefmann with logarithmic gains for lines and records stronger special constructions. The main application here is to higher dimensional flats. The key is to impose smaller forbidden sets at the same density threshold and deal separately with flats having many grid points. The [earlier Kiwi partial](../../partials/wave-8-6-grid-no-five-coplanar/supporting/GRID-PRIOR-BASELINE-AND-LIFT-REDUCTION.md) records the random bound for Green's problem.
+[Ghosal, Goenka and Keevash](https://doi.org/10.1007/s00454-026-00853-7) (GGK), Theorems 1.1 and 1.2, prove the displayed subset bounds without the logarithmic gain. Their discussion after Theorem 1.1 credits Lefmann with logarithmic gains for lines and records stronger special constructions. The main application here is to higher dimensional flats. The key is to impose smaller forbidden sets at the same density threshold and deal separately with flats having many grid points. The [earlier Kiwi partial](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/6e2487a6fa9776e64747021a3c648353eadae6fa/partials/wave-8-6-grid-no-five-coplanar/supporting/GRID-PRIOR-BASELINE-AND-LIFT-REDUCTION.md) records the random bound for Green's problem. The [later Kiwi review](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/8f442cbd2b16e3960df9c3d5e67aa454f16c67ce/review/pruned/wave-8-6.md) excluded that partial. The reference point here is GGK.
 
 ## The forbidden sets and the contribution from rich flats
 

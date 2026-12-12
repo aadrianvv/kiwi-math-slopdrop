@@ -166,7 +166,7 @@ The [packing estimate](asymptotic/Cayley-packing.md) extends Wave 43.5 to all $k
 
 ## 25. Higher-dimensional grid flats
 
-The [list-coloring proof](lowgeometry/PROOF.md) extends Wave 8.6. For Green 74 it gives $\Omega_d(N^{d/2}(\log N)^{1/4})$ points without three collinear or five coplanar when $d\ge5$. [Yu](https://doi.org/10.5281/zenodo.24805449) has a stronger construction at $d=7$ and $d\ge9$. The comparison for this specialization favors the present bound at $d=5,6,8$. The general exponent question remains open.
+The [list-coloring proof](lowgeometry/PROOF.md) revisits the problem of the now-excluded Wave 8.6 and compares directly to Ghosal, Goenka and Keevash. For Green 74 it gives $\Omega_d(N^{d/2}(\log N)^{1/4})$ points without three collinear or five coplanar when $d\ge5$. [Yu](https://doi.org/10.5281/zenodo.24805449) has a stronger construction at $d=7$ and $d\ge9$. The comparison for this specialization favors the present bound at $d=5,6,8$. The general exponent question remains open.
 
 ## 26. Weighted Ehrhart series
 
