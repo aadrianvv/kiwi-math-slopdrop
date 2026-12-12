@@ -84,13 +84,36 @@ The [matroid draft](matroid/panzer-47.md) proposes both full polynomial identiti
 
 The [border draft](words/PROOF.md) proposes joint algebraic independence of the limiting probabilities of every realizable exact set of proper border lengths, across all alphabet sizes $q\ge2$. The longest-border probabilities inherit this property. This is a self-posed strengthening of [Wave 44.5](../results/enumerative-combinatorics/wave-44-5-unbordered-word-limit-transcendence/PROOF.md), using multivariate Mahler specialization. The limits and the underlying recurrence were already known.
 
+## 12. Periods of parallel chip-firing
+
+[Two constructions and a maximum principle](fresh/PROOF.md) propose counterexamples to [Ji, Li and Wang, Conjectures 3.8 and 3.13](https://arxiv.org/abs/2407.15889v3). Reversing one or two arcs gives periods exponentially larger than their factorial predictions. For the maxima over orientations the proposed logarithms are $n\log n+O(n)$ on $K_n$ and $2n\log n+O(n)$ on $K_{n,n}$. For a fixed graph the **set** of attainable periods stabilizes at high chip counts, strengthening Conjecture 5.1.
+
+The [minimum-period theorem](fresh/stability.md) gives an exact formula at every threshold when the number of chips can be **at least** that threshold. A monotone iteration constructs schedules attaining the primitive firing-count lower bound. This distinction between an exact total and a lower bound on the total matters for the question following Conjecture 5.1.
+
+## 13. Online carpooling
+
+The [prefix discrepancy draft](external/carpooling.md) proposes the sharp order
+$$
+\min\{n,\log\log n+(\log T/\log n)^{1/3}\}
+$$
+for all $T\ge n$ under pair probabilities comparable to uniform, including adaptive laws. Greedy attains this bound. This covers [Wengiel’s Question 4](https://arxiv.org/abs/2610.34410v1) and extends the time range. The proof uses a convex potential whose value is unchanged by collisions at crowded scores.
+
+## 14. No four on a circle or line
+
+The [grid proof](incidence/PROOF.md) proposes at least $(2+c)n$ points in the $n$ by $n$ grid for some absolute $c>0$ and all sufficiently large $n$. [Ghosal et al., Theorem 1.5 and Remark 6.5](https://arxiv.org/abs/2607.05255v1) obtained $(2-o(1))n$ and suggested inclusion-exclusion. The proposed advance is a product formula for the average number of eligible additions after two matchings. The optimal constant in the Erdős–Purdy problem remains open.
+
+## 15. Disjoint covering systems
+
+The [quadratic bound](numbers/quadratic.md) proposes $n\le(m+1)^2/2$ for the largest modulus occurring $m$ times when all others occur once and the smallest modulus is at least three. The limiting upper envelope $\limsup n/m^2=1/2$ is sharp. A prime above three forces a strict asymptotic gap. [Hashimoto](https://arxiv.org/abs/2603.26043v2) proved finiteness. His Problem 4.1 and Conjecture 4.2 concern **each** multiplicity, which the asymptotic statement leaves open.
+
 ## Reproduction and overlap checks
 
-From the repository root, run the following with Python 3.10 or later. The first two and last two scripts also need SymPy (tested with 1.14.0).
+From the repository root, run the following with Python 3.10 or later. The first three and last two scripts also need SymPy (tested with 1.14.0).
 
 ```sh
 python3 research/extremal/checks/identities.py
 python3 research/ehrhart/check.py
+python3 research/fresh/check.py
 python3 research/matroid/check_panzer.py
 python3 research/words/check.py
 python3 research/folded-cubes/checks/replay.py

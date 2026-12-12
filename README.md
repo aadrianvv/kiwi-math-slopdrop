@@ -1,5 +1,7 @@
 # kiwi-math-slopdrop
 
+> **Research branch** · [Session drafts, open cases and checks](research/README.md) are separate from the catalog and official ranking below.
+
 A curated, carefully pruned public release of AI-assisted proposed proofs, counterexamples, bijections, and partial theorems — primarily in discrete mathematics, enumerative combinatorics, discrete geometry, and adjacent areas.
 
 Maintained by **Adrián Vázquez** ([`@aadrianvv`](https://github.com/aadrianvv)).
