@@ -52,13 +52,15 @@ The starting points are [Sun, Yang and Zeng](https://arxiv.org/abs/2608.06391v2)
 
 The [probability draft](probability/PROOF.md) concerns [Green's Problem 28](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf). For independent finite integer variables whose sum is uniform on its support, it proposes fairness of both variables when one support is a short arithmetic progression plus a sufficiently distant point. For fixed progression length, the spacing can grow almost linearly with the distant point. The proof uses Laurent series, Galois conjugates and the Schinzel–Zassenhaus bound. The general question remains open.
 
+The [three-point theorem](probability/trinomials.md) covers every length when one of the two gaps, after dividing both by their greatest common divisor, is at most three. The proposed new case is reduced gap three. The proof uses an exact finite check and also gives a short alternative for gap two.
+
 ## 7. Ramsey numbers of cycles with leaves
 
 The [graph draft](graphs/PROOF.md) proposes $R(H_{m,k})=2k+2m-1$ for a cycle of length $2m$ with $k$ leaves at one vertex, when $m\ge4$, $k\ge m+1$ and either $k+m$ is even or $k\ge3m-7$. This contradicts the odd-sum prediction of [Low and Kapbasov](https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p221.pdf) in an infinite range and partially answers [Shah's Question 6.1](https://arxiv.org/abs/2612.03131v1). The shorter odd-sum range remains for balanced colorings. A finite classification is used only for $(m,k)=(4,5)$. Review priority goes to the adaptation of the Kostochka–Luo–Zirlin cycle argument.
 
 ## Reproduction and overlap checks
 
-From the repository root, run the following with Python 3.10 or later. The first script also needs SymPy (tested with 1.14.0).
+From the repository root, run the following with Python 3.10 or later. The first and last scripts also need SymPy (tested with 1.14.0).
 
 ```sh
 python3 research/extremal/checks/identities.py
@@ -68,6 +70,7 @@ python3 research/enumeration/checks/replay.py
 python3 research/algebra/check.py
 python3 research/probability/checks/replay.py
 python3 research/graphs/check_four.py
+python3 research/probability/checks/trinomials.py
 ```
 
 These check algebraic identities and finite instances of the recovery procedures. Each proof stands on its written arguments, including the asymptotic and continuity steps.

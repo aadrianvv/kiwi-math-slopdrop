@@ -25,6 +25,8 @@ There is no bound on the size or diameter of the support of $Y$.
 For $D=1$ the result treats every fixed spacing $b$ for all sufficiently large
 $n$, and allows $b$ to grow almost linearly with $n$. For $b=1$ the length of
 the progression can grow as a small constant times $\log n$.
+For reduced spacing three, [a separate argument](trinomials.md) removes
+the size restriction entirely in the three-point case.
 
 ## Context and scope
 
