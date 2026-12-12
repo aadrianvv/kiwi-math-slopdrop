@@ -8,7 +8,7 @@ $$
  \mathbb E H={}&4\binom r3(3/4)^n+16\binom r5(5/8)^n
                     +64\binom r7(35/64)^n+O((1/2+o(1))^n),\\
  \Pr(H>0)={}&4\binom r3(3/4)^n
-       +\left[16\binom r5-48\binom r4\right](5/8)^n
+       +\left[16\binom r5-48\binom r4\right]\,(5/8)^n
        +O(n^{15}(9/16)^n).
 \end{aligned}
 $$
