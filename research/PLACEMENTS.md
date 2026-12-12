@@ -21,6 +21,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 2 | [Optimal star discrepancy with Poisson correlations](dynamics26/PROOF.md) | Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. |
+| 2 | [Quantitative lattice Helly numbers for every $2\le k\le d+1$](geom26/general.md) | A single construction attains Dong’s upper bound in this whole range. Earlier exact results cover $k\le5$. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 4 | [First-order Mahler numbers](transcendence/PROOF.md) | Rationality and base independence in the affine inhomogeneous case. |
@@ -60,7 +61,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 17 | [Many periods on one graph](fresh/timer.md) | Every even period through an exponential bound at one chip total and bounded bandwidth. |
 | 17 | [Spectral Moore transition](eigen26/PROOF.md) | Exactly twelve worst-case deletions at the threshold, rigidity there and an asymptotic just above it. |
 | 18 | [Panzer’s two identities](matroid/panzer-47.md) | Full Speyer polynomials for both graph families. |
-| 18 | [Six-point lattice Helly numbers](geom26/PROOF.md) | Exact values in all dimensions, including sharpness of Dong’s charging bound from dimension five onward. |
+| 18 | [Six-point lattice Helly numbers](geom26/PROOF.md) | The additional cases beyond the general construction are the sharp values 20 and 40 in dimensions three and four. |
 | 19 | [Binary permanent modulo eight](algebra/mod-eight.md) | Limiting law by rank deficit and first possible bit at fixed deficit. |
 | 19 | [Rendezvous strategy compression](stoch26/compression.md) | Two-sided effective convergence rates and computability of the limiting mean and deadline values. |
 | 20 | [Chip-firing stabilization](fresh/stability.md) | Eventual set stabilization and an exact minimum at every lower threshold. |

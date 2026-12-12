@@ -1,5 +1,7 @@
 # The six-point lattice Helly number in every dimension
 
+The [general construction](general.md) now gives a shorter proof for $d\ge5$. The low-dimensional bounds and certificates below are still needed.
+
 **Proposed theorem.** For every $d\ge1$,
 $$
 g(\mathbb Z^d,6)=c(\mathbb Z^d,6)=

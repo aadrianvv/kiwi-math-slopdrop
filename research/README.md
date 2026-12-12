@@ -260,6 +260,14 @@ The [color class rounding argument](poly26/PROOF.md) gives a partial result with
 
 The [parity bounds and polytopes](geom26/PROOF.md) extend the five-point work of Wave 2.6. For exactly six points the proposed lattice Helly numbers are $2,8,20,40$ in dimensions one through four and $2^{d+1}+14$ for $d\ge5$. Dong’s general upper bound and the known planar case are credited in the proof. The low-dimensional certificates use integer arithmetic.
 
+## 48. A uniform construction for quantitative lattice Helly numbers
+
+The [ordered sign construction](geom26/general.md) attains Dong’s upper bound in all dimensions $d\ge k-1$ for every $k\ge2$. The resulting formula is
+$$
+ c(\mathbb Z^d,k)=g(\mathbb Z^d,k)=2^{d+1}+\binom{k}{3}-k.
+$$
+The proposed new range begins at $k=6$. This single construction supersedes the five-dimensional table and its lift in §47. The lower-dimensional results of that section are separate. No claim is made for all $k>d+1$.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
