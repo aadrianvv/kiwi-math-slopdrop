@@ -49,7 +49,7 @@ if [ "${3:-}" = --supplement ]; then
     cp "../../KiwiLean/$module.lean" "KiwiLean/$module.lean"
   done
   python3 replay_public_p3a.py KiwiLean.P3aConstants
-  python3 replay_closure.py ExactP3aMahlerRatio ExactP3aFiniteKernel MahlerFiniteBooleanTest P3aRadialTorsionJoint WeightedCoverSupport CoverExcessAccounting BasePrimeExcess P3aActualBasePrimes MahlerStateRootOrders P3aActualIntegralMultipliers MahlerIteratedRootFixing MahlerIntegralProduct P3aMahlerWeightedPolynomial P3aFullConstants CoverMemoryDecode
+  python3 replay_closure.py ExactP3aMahlerRatio ExactP3aFiniteKernel MahlerFiniteBooleanTest P3aRadialTorsionJoint WeightedCoverSupport CoverExcessAccounting BasePrimeExcess P3aActualBasePrimes MahlerStateRootOrders P3aActualIntegralMultipliers MahlerIteratedRootFixing MahlerIntegralProduct P3aMahlerWeightedPolynomial P3aFullConstants CoverExcessFoldDecision
   bash replay_upstream.sh ExactP3aMahlerRatio.lean
   bash replay_upstream.sh ExactP3aFiniteKernel.lean
   bash replay_upstream.sh MahlerFiniteBooleanTest.lean
@@ -65,4 +65,6 @@ if [ "${3:-}" = --supplement ]; then
   bash replay_upstream.sh P3aMahlerWeightedPolynomial.lean
   bash replay_upstream.sh P3aFullConstants.lean
   bash replay_upstream.sh CoverMemoryDecode.lean
+  bash replay_upstream.sh CoverExcessLeastResidues.lean
+  bash replay_upstream.sh CoverExcessFoldDecision.lean
 fi
