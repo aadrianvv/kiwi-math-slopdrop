@@ -111,6 +111,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 9 | [Online carpooling](external/carpooling.md) | Sharp all-horizon discrepancy under adaptive laws comparable to uniform. |
 | 9 | [Terminal discrepancy](external/terminal.md) | Two-sided comparison for fixed sparsities at every failure probability up to $1/n$. |
 | 9 | [Hypercube rook packings](early/rooks/PROOF.md) | Sawhney–Stoner Conjectures 24 and 25, with the sharp leading constant for all splits of a fixed total radius. |
+| 9 | [Ordinary graph perfect matchings modulo eight](algebra/HAFNIAN.md) | Complete limiting law by binary nullity for $G(N,1/2)$, sharp deterministic divisibility and selected [higher bits](algebra/HAFNIAN-HIGH.md). |
 | 10 | [Carousel tournaments](newstructure/PROOF.md) | Universal constant-factor estimate for all host sizes. Exact optimality remains open. |
 
 ## Major advance candidates

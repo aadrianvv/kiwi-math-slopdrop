@@ -54,6 +54,8 @@ The starting points are [Sun, Yang and Zeng](https://arxiv.org/abs/2608.06391v2)
 
 For a uniform binary square matrix, the [permanent modulo eight](algebra/mod-eight.md) has a proposed exact limiting law conditional on the rank deficit over $\mathbb F_2$. At deficit four the limiting probability of residue four is $(1-2^{-18})/2$, and all the remaining probability lies at zero. The same draft gives the distribution of the first potentially nonzero bit at each fixed deficit. [Its appendix](algebra/mod-eight.md) contains a separate replay for 2,500 finite identities.
 
+For ordinary $G(N,1/2)$ on even $N$, the [hafnian argument](algebra/HAFNIAN.md) proposes the complete limiting law of the number of perfect matchings modulo eight. At binary nullity eight the mass at four is $(1-2^{-35})/2$, and the remaining mass is at zero. The deterministic bound $2^{\lceil d/4\rceil}$ dividing the count is best possible at every even binary nullity $d$. See the [high bits](algebra/HAFNIAN-HIGH.md) and [prior results](algebra/HAFNIAN-PRIOR.md).
+
 ## 6. Special cases of Letac's fairness question
 
 The [probability draft](probability/PROOF.md) concerns [Green's Problem 28](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf). For independent finite integer variables whose sum is uniform on its support, it proposes fairness of both variables when one support is a short arithmetic progression plus a sufficiently distant point. For fixed progression length, the spacing can grow almost linearly with the distant point. The proof uses Laurent series, Galois conjugates and the Schinzel–Zassenhaus bound. The general question remains open.
@@ -582,6 +584,8 @@ python3 research/ehrhart/check.py
 python3 research/fresh/check.py
 python3 research/early/patterns/kincheck.py
 python3 research/early/mixed/check.py
+python3 research/algebra/hafcheck.py
+python3 research/early/necklaces/semi-check.py
 python3 research/early/fractional/abundo_check.py
 python3 research/polyhedral/check.py
 python3 research/polyhedral/check_fibers.py
