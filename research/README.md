@@ -24,7 +24,7 @@ The [disk-bundle argument](geometry-next/seven-definite.md) and [generic polynom
 
 The [folded-cube draft](folded-cubes/PROOF.md) proposes
 $\beta(F_n)\sim\Psi(F_n)\sim 2n/\log_2 n$.
-Both even-to-odd ratios tend to one, contrary to the prediction of two in [Lü and Ye, Question 7.2](https://arxiv.org/abs/2012.00396v2). The key step is recovering signs of absolute measurements using low-degree interpolation modulo powers of two, followed by recovery of sparse missing readings. The previous [Kiwi partial](../partials/wave-16-8-folded-cube-doubly-resolving/PROOF.md) has upper constant four. The local parameter's ratio and the proposed additive gap remain unresolved here. Review priority goes to the simultaneous quantifier over inputs in the random construction.
+Both even-to-odd ratios tend to one, contrary to the prediction of two in [Lü and Ye, Question 7.2](https://arxiv.org/abs/2012.00396v2). The key step is recovering signs of absolute measurements using low-degree interpolation modulo powers of two, followed by recovery of sparse missing readings. The previous [Kiwi partial](../partials/wave-16-8-folded-cube-doubly-resolving/PROOF.md) has upper constant four. The [local parameter proof](folded-cubes/local.md) gives $\varphi(F_n)=\Theta(n^{2/3})$ by discrepancy rounding and double sampling. Its parity ratio and the proposed additive gap remain unresolved here. Review priority goes to the simultaneous quantifier over inputs in the random construction.
 
 ## 3. Diameter of sumset races
 
@@ -38,7 +38,7 @@ The [earlier draft](additive/race-diameter.md) gives the weaker lower bound $H^{
 
 ## 4. Cyclic pattern avoidance and seaweed meanders
 
-The [enumeration draft](enumeration/PROOF.md) proposes pure exponential asymptotics by parity for cyclic permutations avoiding 132 and 213. The computable growth constant lies strictly between 1.322 and 1.34. The limiting proportion of balanced permutations at even sizes and the limiting proportion ending in a singleton are positive. This would answer [Huang's Problem and Conjecture 5.1](https://arxiv.org/abs/1808.08462v2) and [Laudone's Question 4.13](https://arxiv.org/abs/2607.21466v1). A finite rational computation is part of the proof.
+The [enumeration draft](enumeration/PROOF.md) proposes pure exponential asymptotics by parity for cyclic permutations avoiding 132 and 213. The computable growth constant lies strictly between 1.322 and 1.34. The limiting proportion of balanced permutations at even sizes and the limiting proportion ending in a singleton are positive. This would answer [Huang's Problem and Conjecture 5.1](https://arxiv.org/abs/1808.08462v2) and [Laudone's Question 4.13](https://arxiv.org/abs/2607.21466v1). A finite rational computation is part of the proof. A [further certificate](enumeration/LAUDONE.md) proves the proposed inequality of Laudone’s Conjecture 4.12 for every size, with equality only at 3 and 5.
 
 The [seaweed theorem](enumeration/MIDDLE.md) proposes strict log-concavity **at every interior index simultaneously for all sufficiently large sizes**. The [low-index](enumeration/SEAWEEDS.md) and [high-index](enumeration/HIGH.md) estimates also give asymptotics for fixed index and fixed defect. The interior argument shows that diagrams without a common cut are exponentially rare for every positive weight per cycle. [Lu's Conjecture 5.5](https://arxiv.org/abs/2610.25547v1) asks for weak log-concavity for every size, including any finite exceptions left by the asymptotic argument.
 
@@ -67,6 +67,7 @@ python3 research/extremal/checks/identities.py
 python3 research/folded-cubes/checks/replay.py
 python3 research/additive/checks/rounding.py
 python3 research/enumeration/checks/replay.py
+python3 research/enumeration/checks/laudone.py
 python3 research/algebra/check.py
 python3 research/probability/checks/replay.py
 python3 research/graphs/check_four.py

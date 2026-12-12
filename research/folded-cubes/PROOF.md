@@ -17,7 +17,7 @@ $$
 In particular **both** $\beta(F_{2j})/\beta(F_{2j-1})$ and
 $\Psi(F_{2j})/\Psi(F_{2j-1})$ **tend to 1**. The authors predicted 2
 for each. We also obtain $\varphi(F_n)=O(n^{2/3}\log n)$ for their
-local parameter (defined after Lemma 2.1).
+local parameter (defined after Lemma 2.1). The [companion proof](local.md) improves this to the sharp order $\Theta(n^{2/3})$.
 
 Equivalently, one can recover any unknown sign vector up to global sign
 from $(2+o(1))n/\log_2 n$ nonadaptive measurements
