@@ -1,8 +1,10 @@
 cff-version: 1.2.0
 type: dataset
 title: kiwi-math-slopdrop
+version: "v2.0.0"
+doi: "10.5281/zenodo.25137867"
 message: >-
-  Use this citation for the collection. For a particular contribution, also
+  Use this citation for the v2.0.0 archive. For a particular contribution, also
   give its stable ID, manuscript title and a link pinned to the commit you read.
 authors:
   - family-names: Vázquez

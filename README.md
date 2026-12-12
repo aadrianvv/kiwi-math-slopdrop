@@ -1,8 +1,10 @@
 # kiwi-math-slopdrop
 
+[![DOI for all versions](https://zenodo.org/badge/DOI/10.5281/zenodo.25137866.svg)](https://doi.org/10.5281/zenodo.25137866)
+
 AI-assisted proofs, counterexamples and partial results in discrete mathematics, probability, number theory and geometry. Maintained by **Adrián Vázquez** ([`@aadrianvv`](https://github.com/aadrianvv)).
 
-**[All results by rank](#all-results-by-rank) | [Results by field](#results-by-field) | [Projects](#project-ranking) | [Review status](#review-status) | [Detailed ranking](RANKING.md) | [Cite](#citation)**
+**[All results by rank](#all-results-by-rank) | [Results by field](#results-by-field) | [Projects](#project-ranking) | [Review status](#review-status) | [Detailed ranking](RANKING.md) | [Cite](#how-to-cite)**
 
 <!-- generated:notice:begin -->
 > [!IMPORTANT]
@@ -635,11 +637,28 @@ The December research campaign is labelled **Astra 6.3**. Campaign names describ
 
 ---
 
-## Citation
+## How to cite
 
-Adrián Vázquez (2026). *[kiwi-math-slopdrop](https://github.com/aadrianvv/kiwi-math-slopdrop)*. GitHub. [Citation metadata](CITATION.cff)
+For the **v2.0.0 release**, cite the archived version on Zenodo.
 
-For an individual result, include its title, stable ID and a permalink to the version you used. Open the manuscript on GitHub and press **Y** to pin the URL to that commit. Ranks can change.
+> Vázquez, A. (2026). *kiwi-math-slopdrop* (v2.0.0). Zenodo. [https://doi.org/10.5281/zenodo.25137867](https://doi.org/10.5281/zenodo.25137867)
+
+```bibtex
+@misc{vazquez_2026_25137867,
+  author       = {Vázquez, Adrián},
+  title        = {{kiwi-math-slopdrop}},
+  year         = {2026},
+  howpublished = {Zenodo, v2.0.0},
+  doi          = {10.5281/zenodo.25137867},
+  url          = {https://doi.org/10.5281/zenodo.25137867}
+}
+```
+
+For **one result**, include its stable ID, manuscript title and a permalink to the version you read. Open the manuscript on GitHub and press **Y** to pin the URL to that commit. Ranks can change.
+
+For the **collection as a whole**, use [10.5281/zenodo.25137866](https://doi.org/10.5281/zenodo.25137866). This DOI always points to the latest archived release.
+
+[Citation metadata](CITATION.cff) | [Zenodo BibTeX export](https://zenodo.org/records/25137867/export/bibtex)
 
 ## License
 
