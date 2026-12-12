@@ -28,5 +28,5 @@
 | **392.** | [Three explicit descent-preserving bijections for Catalan words](../bijections-and-methods/wave-11-g-catalan-2018-descent-bijections/PROOF.md) | W11.G | ⚙️ | [✓](../review/reports/wave-11-g.md) |
 | **392.** | [Lattice polygons as lattice points in double pyramids](../bijections-and-methods/wave-52-7-polygon-lattice-double-pyramids/PROOF.md) | W52.7 | ⚙️ | [✓](../review/reports/wave-52-7.md) |
 | | **Tier 14. Companions and limited advances** (2) | | | |
-| **441.** | [The maximum letter at position j of the least necklace rotation](../bijections-and-methods/wave-44-7-necklace-fixed-max-position/PROOF.md) | W44.7 | ⚙️ | [✓](../review/reports/wave-44-7.md) |
-| **441.** | [The dyadic block formula and the A078121 row identity](../bijections-and-methods/wave-50-1-non-squashing-dyadic-row-polynomials/PROOF.md) | W50.1 | ⚙️ | [✓](../review/reports/wave-50-1.md) |
+| **440.** | [The maximum letter at position j of the least necklace rotation](../bijections-and-methods/wave-44-7-necklace-fixed-max-position/PROOF.md) | W44.7 | ⚙️ | [✓](../review/reports/wave-44-7.md) |
+| **440.** | [The dyadic block formula and the A078121 row identity](../bijections-and-methods/wave-50-1-non-squashing-dyadic-row-polynomials/PROOF.md) | W50.1 | ⚙️ | [✓](../review/reports/wave-50-1.md) |

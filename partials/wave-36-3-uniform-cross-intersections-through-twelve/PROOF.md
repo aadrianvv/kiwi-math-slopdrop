@@ -1,6 +1,6 @@
 > **ID:** `Wave 36.3` · **Category:** Partial Theorem
-> **Field:** Posets, set systems and topology · **Source Year:** 2006
-> **Target / Source:** [Self-posed](https://arxiv.org/abs/math/0608173)
+> **Field:** Posets, set systems and topology · **Source Year:** 1989
+> **Target / Source:** [Ahlswede, Cai and Zhang (1989), §4](https://noah.nrw/ubbihs/download/pdf/5110281). This reviewed special case is counted under [R011](../../results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md). The review covers only the range below.
 > **Verification Status:** 🖥️ Computer-assisted proof; computation bundled ([`checks/cross_intersection_small.py`](checks/cross_intersection_small.py)) · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-36-3.md)

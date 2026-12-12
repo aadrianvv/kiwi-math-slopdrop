@@ -1,5 +1,7 @@
 # The sandpile law in the connectivity window
 
+[Jung, Lee and Yu](https://arxiv.org/abs/2603.12879) establish the group law above the connectivity threshold on the complete host. [Shen](https://arxiv.org/abs/2609.01413) treats nonsymmetric finite-field matrices when $n\alpha-\log n\to\infty$. Here the window allows isolated vertices with nonvanishing probability, and we track their count jointly with the finite part.
+
 **Research draft, 12 December 2026.** The proposed law separates the effect of isolated vertices from the limiting finite group. The host can have deterministic missing edges. No computer calculation is needed.
 
 ## 1. Statement

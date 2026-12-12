@@ -4,6 +4,10 @@ To keep **`kiwi-math-slopdrop`** high-signal and honest, large portions of the r
 
 ---
 
+## Reports outside the combined ranking
+
+P2g and P2h have open proof gaps. Counterexamples refute the cone formulas in W24.6, and the surviving multipartite result remains unranked. W36.3 is a reviewed special case counted under R011. The [four reports and reasons](integration/COMPARISON.md#unranked-entries) remain available along with the proofs.
+
 ## 1. Prior-art & earlier public-repo overlaps (omitted completely)
 - **30 earlier `FlareZ123/sniper` overlaps** (committed before our corresponding private drafts):
   `Wave 6.1`, `15.1`, `15.2`, `18.5`, `25.1`, `25.6`, `26.4`, `29.8`, `30.5`, `31.4`, `33.4`, `33.5`, `33.6`, `37.5`, `38.5`, `38.6`, `38.7`, `38.8`, `39.1`, `39.2`, `39.7`, `40.4`, `40.8`, `41.5`, `43.1`, `50.5`, `58.5`, `59.1`, `59.4`, `59.8`.

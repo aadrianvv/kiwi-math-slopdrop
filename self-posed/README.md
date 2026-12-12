@@ -13,7 +13,7 @@
 | | **Tier 2. Landmark results** (1) | | | |
 | **18.** | [A leading constant for Gaussian Kac polynomials with no real roots](../self-posed/r031-finite-gaussian-kac-polynomials/PROOF.md) | R031 | ⬜ | - |
 | | **Tier 3. Distinguished results** (1) | | | |
-| **23.** | [Prescribing Ehrhart coefficient fluctuations and face indices together](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) | R001 | ⚙️ | - |
+| **22.** | [Prescribing Ehrhart coefficient fluctuations and face indices together](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) | R001 | ⚙️ | - |
 | | **Tier 5. Major advances** (2) | | | |
 | **124.** | [Sharp product bounds for constant weighted cross-intersections](../self-posed/r136-weighted-constant-cross-intersections/PROOF.md) | R136 | 🖥️ | - |
 | **166.** | [Fluctuations of distinct palindromes and squares in random words](../self-posed/r109-distinct-palindromes-and-squares/PROOF.md) | R109 | ⬜ | - |
@@ -58,12 +58,12 @@
 | **405.** | [The full fixed-point law of a nearly increasing permutation](../self-posed/wave-31-6-near-increasing-fixed-point-law/PROOF.md) | W31.6 | ⚙️ | [✓](../review/reports/wave-31-6.md) |
 | **405.** | [Strongly balanced graphs of logarithmic girth at fixed sparse density](../self-posed/wave-48-3-many-strongly-balanced-graphs/PROOF.md) | W48.3 | ⬜ | [✓](../review/reports/wave-48-3.md) |
 | **405.** | [A sharp count and parity correction for reverse-complement windows](../self-posed/wave-49-3-reverse-complement-window-probability/PROOF.md) | W49.3 | ⬜ | [✓](../review/reports/wave-49-3.md) |
-| **417.** | [The extremal and near-extremal cross-exact-one pairs](../self-posed/wave-34-5-cross-one-extremizers/PROOF.md) | W34.5 | ⚙️ | [✓](../review/reports/wave-34-5.md) |
-| **417.** | [The first correction for grid permutations preserving no adjacency](../self-posed/wave-60-3-directed-grid-overlap-sharp-asymptotics/PROOF.md) | W60.3 | ⚙️ | [✓](../review/reports/wave-60-3.md) |
+| **416.** | [The extremal and near-extremal cross-exact-one pairs](../self-posed/wave-34-5-cross-one-extremizers/PROOF.md) | W34.5 | ⚙️ | [✓](../review/reports/wave-34-5.md) |
+| **416.** | [The first correction for grid permutations preserving no adjacency](../self-posed/wave-60-3-directed-grid-overlap-sharp-asymptotics/PROOF.md) | W60.3 | ⚙️ | [✓](../review/reports/wave-60-3.md) |
 | | **Tier 13. Narrow exact results** (2) | | | |
-| **427.** | [Minimizing bipartite list-edge-coloring counts by opposite nesting](../self-posed/wave-58-2-oppositely-nested-vertex-palettes/PROOF.md) | W58.2 | ⬜ | [✓](../review/reports/wave-58-2.md) |
-| **433.** | [Which composition ideals have the same subword enumerator?](../self-posed/wave-32-1-composition-ideal-enumerator-classification/PROOF.md) | W32.1 | ⚙️ | [✓](../review/reports/wave-32-1.md) |
+| **426.** | [Minimizing bipartite list-edge-coloring counts by opposite nesting](../self-posed/wave-58-2-oppositely-nested-vertex-palettes/PROOF.md) | W58.2 | ⬜ | [✓](../review/reports/wave-58-2.md) |
+| **432.** | [Which composition ideals have the same subword enumerator?](../self-posed/wave-32-1-composition-ideal-enumerator-classification/PROOF.md) | W32.1 | ⚙️ | [✓](../review/reports/wave-32-1.md) |
 | | **Tier 14. Companions and limited advances** (3) | | | |
-| **445.** | [The sharp four-special-direction threshold over prime-power fields](../self-posed/wave-20-5-four-special-directions-prime-powers/PROOF.md) | W20.5 | 🖥️ | [✓](../review/reports/wave-20-5.md) |
-| **445.** | [Finite-size reversal in the Mallows fixed-point curve](../self-posed/wave-49-5-mallows-odd-finite-nonmonotonicity/PROOF.md) | W49.5 | ⬜ | [✓](../review/reports/wave-49-5.md) |
-| **449.** | [Integral diagonal forms for powers of the shifted ribbon transition](../self-posed/wave-39-3-ribbon-transition-integral-powers/PROOF.md) | W39.3 | ⚙️ | [✓](../review/reports/wave-39-3.md) |
+| **444.** | [The sharp four-special-direction threshold over prime-power fields](../self-posed/wave-20-5-four-special-directions-prime-powers/PROOF.md) | W20.5 | 🖥️ | [✓](../review/reports/wave-20-5.md) |
+| **444.** | [Finite-size reversal in the Mallows fixed-point curve](../self-posed/wave-49-5-mallows-odd-finite-nonmonotonicity/PROOF.md) | W49.5 | ⬜ | [✓](../review/reports/wave-49-5.md) |
+| **448.** | [Integral diagonal forms for powers of the shifted ribbon transition](../self-posed/wave-39-3-ribbon-transition-integral-powers/PROOF.md) | W39.3 | ⚙️ | [✓](../review/reports/wave-39-3.md) |

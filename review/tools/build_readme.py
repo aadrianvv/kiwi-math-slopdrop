@@ -5,6 +5,9 @@ import re
 from collections import Counter
 from itertools import groupby
 from pathlib import Path
+from urllib.parse import unquote
+
+from check_links import links
 
 ROOT = Path(__file__).resolve().parents[2]
 FIELDS = [  # catalog field, results/ subfolder, display name
@@ -172,6 +175,36 @@ def review_note(rows):
     return f"**{pending} proposals await repository review**, including {top} of the top 20."
 
 
+def manuscript_links(imported):
+    """Locate local links in the current text while preserving the original blob map."""
+    for item in imported:
+        path = ROOT / item["path"]
+        if path.suffix != ".md":
+            continue
+        for number, line in enumerate(path.read_text(encoding="utf8").splitlines(), 1):
+            for link in links(line):
+                name = unquote(link.partition("#")[0])
+                base = ROOT if name.startswith("/") else path.parent
+                dest = base / name.lstrip("/") if name else path
+                yield dict(path=item["path"], line=str(number), link=link,
+                           target=dest.resolve().relative_to(ROOT).as_posix())
+
+
+def comparison_rows(rows):
+    """Keep the original estimates and refresh the current columns by stable ID."""
+    estimates = {item["id"]: item for item in records("integration/fable.tsv")}
+    for row in rows:
+        item = estimates.pop(row["id"], None)
+        if item is None:
+            continue
+        for key in ("contribution", "rank", "tie_size", "tier_name", "research_only_rank", "research_tie_size"):
+            item[key] = row[key]
+        item["source"] = row["path"]
+        yield item
+    if estimates:
+        raise ValueError(f"Unmatched historical estimates: {sorted(estimates)}")
+
+
 def file_index(catalog_paths):
     """Make supplementary notes and scripts reachable even without a citation in the proof."""
     imported = records("integration/files.tsv")
@@ -191,6 +224,8 @@ def file_index(catalog_paths):
             name = dest.relative_to(path.parent)
             lines.append(f"- [`{name}`](../{dest}) — {item['role']}")
     put("integration/FILES.md", lines)
+    put("integration/links.tsv", ["path\tline\tlink\ttarget",
+                                  *("\t".join(r.values()) for r in manuscript_links(imported))])
     return keys
 
 
@@ -331,6 +366,9 @@ def main():
         placement.append(f"| {row['rank']} | {public_id(row)} | [{title}](../{row['path']}) "
                          f"| [{folder.name}](../{folder}/) |")
     put("integration/PLACEMENT.md", placement)
+    comparison = list(comparison_rows(rows))
+    put("integration/fable.tsv", ["\t".join(comparison[0]),
+                                  *("\t".join(r.values()) for r in comparison)])
     chapters = sum(r["shelf"] == "projects" for r in rows)
     text = re.sub(r"^\*\*\d+ ranked contributions.*$",
                   f"**{len(rows)} ranked contributions** comprise **{len(rows)-chapters} standalone entries** "

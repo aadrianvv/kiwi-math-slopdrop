@@ -16,7 +16,7 @@ $$
 
 Here the $o(1)$ in the exponent allows factors bounded above and below by fixed powers of $\log\log n$. The arguments do not give leading constants. The general upper bound with exponent $3/2$ requires only the stated first two moments. The upper bound with exponent $3/4$ holds whenever the density has summable unit-interval essential suprema.
 
-[Angel, Balka and Peres](https://arxiv.org/abs/1407.2860) prove a lower bound of order $\sqrt n\log n$ for the simple walk. The first line improves this and sharpens the answer to their Question 5.1. [Mendonça (2016)](https://arxiv.org/abs/1610.02709) proposed a leading term $(1/e)\sqrt n\log n$ on the basis of simulations with continuous increments. The second line rules this out for all three finite-variance examples in his Table 2, including uniform increments. See the [historical and search notes](supporting/walks/one-sources.md).
+[Angel, Balka and Peres](https://arxiv.org/abs/1407.2860) prove a lower bound of order $\sqrt n\log n$ for the simple walk. The first line improves this and sharpens the answer to their Question 5.1. [Mendonça (2016)](https://arxiv.org/abs/1610.02709) proposed a leading term $(1/e)\sqrt n\log n$ on the basis of simulations with continuous increments. The second line rules this out for all three finite-variance examples in his Table 2, including uniform increments. The proposed powers also differ from the single logarithm fitted in later simulations, including for the simple walk. See the [historical and search notes](supporting/walks/one-sources.md).
 
 ## Sharp orders in expectation and probability
 

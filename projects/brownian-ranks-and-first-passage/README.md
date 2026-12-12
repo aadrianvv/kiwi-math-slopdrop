@@ -13,8 +13,8 @@ Rank persistence and the laggard exponent correct different predictions. The rar
 | # | Result | ID | Status | ✓ |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 2. Landmark results** (2) | | | |
-| **13.** | [Scaling limits for Brownian rank persistence and leadership](../../projects/brownian-ranks-and-first-passage/p10c-rank-persistence.md) | P10c | ⬜ | - |
-| **14.** | [The Brownian laggard exponent has a larger constant than predicted](../../projects/brownian-ranks-and-first-passage/p10a-laggard.md) | P10a | 🖥️ | - |
+| **11.** | [The Brownian laggard exponent has a larger constant than predicted](../../projects/brownian-ranks-and-first-passage/p10a-laggard.md) | P10a | 🖥️ | - |
+| **14.** | [Scaling limits for Brownian rank persistence and leadership](../../projects/brownian-ranks-and-first-passage/p10c-rank-persistence.md) | P10c | ⬜ | - |
 | | **Tier 3. Distinguished results** (3) | | | |
 | **32.** | [The survival exponent for avoiding a high-dimensional orthant](../../projects/brownian-ranks-and-first-passage/p10d-orthant-hitting.md) | P10d | ⬜ | - |
 | **37.** | [Inversions of diffusing particles violate the predicted scaling law](../../projects/brownian-ranks-and-first-passage/p10g-inversions.md) | P10g | ⬜ | - |

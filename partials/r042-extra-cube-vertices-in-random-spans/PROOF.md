@@ -1,4 +1,4 @@
-# Extra sign vectors in random spans through codimension two
+# Higher-order terms for extra sign vectors through codimension two
 
 Take independent uniform $v_1,\ldots,v_r\in\{-1,1\}^n$. Let $H$ count the **antipodal pairs** of sign vectors in their real span other than the sampled pairs. We use $(c+o(1))^n$ as an error bound meaning $O_\eta((c+\eta)^n)$ for every fixed $\eta>0$. All bounds below are uniform in the indicated ranges of $r$.
 
@@ -12,7 +12,7 @@ $$
        +O(n^{15}(9/16)^n).
 \end{aligned}
 $$
-In particular this gives the sharp Kalai–Linial–Odlyzko asymptotic through $r=n-2$. The endpoint $r=n-1$ is **not** proved here. See [the prior-work discussion](PRIOR.md) for a previous claim covering that endpoint and the status of its proof.
+Odlyzko and then Kahn, Komlós and Szemerédi obtained the leading probability term, the latter for $r\le n-C$ with $C$ sufficiently large. Here the probability expansion includes the second term, the expectation includes three terms and both reach $r=n-2$. The endpoint $r=n-1$ is **not** proved here. See [the prior-work discussion](PRIOR.md) for a previous claim covering that endpoint and the status of its proof.
 
 **Theorem 2.** For $1\le r\le n-1$ the probability of linear dependence is
 $$
@@ -20,7 +20,7 @@ $$
                   \left(\frac{\binom{2a}a}{2^{2a}}\right)^n
              +O((1/4+o(1))^n).
 $$
-In particular the four leading exponential orders of rank deficiency in the rectangular case are explicit. This is the counterpart of the first four terms proposed for square matrices by [Arratia and DeSalvo](https://arxiv.org/abs/1105.2834). The key point is the same error bound for the event that **any minimal dependent subset** other than the listed types occurs. This permits adjoining another random vertex and summing over the cube even when the initial vectors are dependent.
+[Xie, Theorem 7](https://arxiv.org/abs/2609.29756v2) gives the leading dependence term through $r=n-1$. Theorem 2 adds three exponential orders. This is the counterpart of the first four terms proposed for square matrices by [Arratia and DeSalvo](https://arxiv.org/abs/1105.2834). The key point is the same error bound for the event that **any minimal dependent subset** other than the listed types occurs. This permits adjoining another random vertex and summing over the cube even when the initial vectors are dependent.
 
 ## 1. An input from inversion of randomness
 

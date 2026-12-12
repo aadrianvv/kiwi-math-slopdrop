@@ -2,19 +2,18 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**54 contributions** across all shelves, including 15 standalone results and 20 project chapters.
+**53 contributions** across all shelves, including 15 standalone results and 20 project chapters.
 
 **✓** links to an AI review. A dash means pending. [Status key](../../README.md#reading-the-tables)
 
 | # | Result | ID | Status | ✓ |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 1. Signature results** (2) | | | |
-| **2.** | [The Ahlswede–Cai–Zhang constant union conjecture and equality cases](../../results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md) | R011 | 🖥️ | - |
-| **10.** | [Sharp rates for linear extension counts at every comparability density](../../projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) | P6a | ⬜ | - |
-| | **Tier 2. Landmark results** (1) | | | |
-| **18.** | [Fishburn–Trotter extremizers with linearly many comparable pairs](../../projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md) | P6c | ⚙️ | - |
-| | **Tier 3. Distinguished results** (1) | | | |
-| **25.** | [Relative asymptotics for both extremes of linear extension counts](../../projects/linear-extensions-and-order-polytopes/p6b-relative-asymptotics.md) | P6b | ⚙️ | - |
+| **3.** | [The Ahlswede–Cai–Zhang constant union conjecture and equality cases](../../results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md) | R011 | 🖥️ | - |
+| **7.** | [Sharp rates for linear extension counts at every comparability density](../../projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) | P6a | ⬜ | - |
+| | **Tier 3. Distinguished results** (2) | | | |
+| **24.** | [Relative asymptotics for both extremes of linear extension counts](../../projects/linear-extensions-and-order-polytopes/p6b-relative-asymptotics.md) | P6b | ⚙️ | - |
+| **26.** | [Fishburn–Trotter extremizers for linear counts above 2n − 3](../../projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md) | P6c | ⚙️ | - |
 | | **Tier 4. Flagships** (8) | | | |
 | **52.** | [Pach–Tardos cross-intersection extremizers for large alphabets](../../partials/r061-pach-tardos-cross-intersecting-vectors/PROOF.md) | R061 | ⚙️ | - |
 | **58.** | [Speyer’s quadratic coefficient in every rank](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/quadratic.md) | P2a | ✅ | [✓](../../review/reports/p2a.md) |
@@ -63,14 +62,13 @@
 | **384.** | [Crowding vanishing and the size-excess-two top coefficient](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/crowding.md) | P2k | ⚙️ | [✓](../../review/reports/p2k.md) |
 | **389.** | [Two-ray, line-color and interface proof tools](../../projects/speyer-g-polynomial-and-panzer-n2/exact-tools/README.md) | P2i | ⚙️ | [✓](../../review/reports/p2i.md) |
 | **389.** | [Binary rank-seven quintic in specified triangle patterns](../../projects/speyer-g-polynomial-and-panzer-n2/rank-seven-conditional/README.md) | P2j | 🖥️ | [✓](../../review/reports/p2j.md) |
-| | **Tier 12. Focused refinements** (5) | | | |
+| | **Tier 12. Focused refinements** (4) | | | |
 | **392.** | [A noninductive proof of the unique-disjointness rectangle bound](../../bijections-and-methods/wave-10-6-unique-disjointness-noninductive/PROOF.md) | W10.6 | ⚙️ | [✓](../../review/reports/wave-10-6.md) |
 | **392.** | [An involutive proof of the two-antichain proper-merging formula](../../bijections-and-methods/wave-13-1-antichain-merging-involution/PROOF.md) | W13.1 | ⬜ | [✓](../../review/reports/wave-13-1.md) |
 | **412.** | [Sharp certificate and atlas tradeoffs for product posets](../../partials/wave-17-4-poset-grid-atlas-tradeoff/PROOF.md) | W17.4 | ⚙️ | [✓](../../review/reports/wave-17-4.md) |
-| **415.** | [The Ahlswede–Cai–Zhang formula for intersection sizes 3 to 12](../../partials/wave-36-3-uniform-cross-intersections-through-twelve/PROOF.md) | W36.3 | 🖥️ | [✓](../../review/reports/wave-36-3.md) |
-| **417.** | [The extremal and near-extremal cross-exact-one pairs](../../self-posed/wave-34-5-cross-one-extremizers/PROOF.md) | W34.5 | ⚙️ | [✓](../../review/reports/wave-34-5.md) |
+| **416.** | [The extremal and near-extremal cross-exact-one pairs](../../self-posed/wave-34-5-cross-one-extremizers/PROOF.md) | W34.5 | ⚙️ | [✓](../../review/reports/wave-34-5.md) |
 | | **Tier 14. Companions and limited advances** (4) | | | |
-| **441.** | [Real-rooted order polytopes of layered posets with matching gaps](../../partials/wave-7-7-graded-poset-matching-gaps-real-roots/PROOF.md) | W7.7 | ⬜ | [✓](../../review/reports/wave-7-7.md) |
-| **441.** | [Sparse exact-size homology sectors on the square torus](../../results/posets-and-topology/wave-47-4-sparse-homology-sectors-of-torus/PROOF.md) | W47.4 | ⬜ | [✓](../../review/reports/wave-47-4.md) |
-| **447.** | [Complete finite matroid replays](../../projects/speyer-g-polynomial-and-panzer-n2/finite/AUDIT.md) | P2l | 🖥️ | [✓](../../review/reports/p2l.md) |
-| **449.** | [The V-poset product has nonnegative integer coefficients](../../partials/wave-4-7-v-poset-general-positivity/PROOF.md) | W4.7 | ⚙️ | [✓](../../review/reports/wave-4-7.md) |
+| **440.** | [Real-rooted order polytopes of layered posets with matching gaps](../../partials/wave-7-7-graded-poset-matching-gaps-real-roots/PROOF.md) | W7.7 | ⬜ | [✓](../../review/reports/wave-7-7.md) |
+| **440.** | [Sparse exact-size homology sectors on the square torus](../../results/posets-and-topology/wave-47-4-sparse-homology-sectors-of-torus/PROOF.md) | W47.4 | ⬜ | [✓](../../review/reports/wave-47-4.md) |
+| **446.** | [Complete finite matroid replays](../../projects/speyer-g-polynomial-and-panzer-n2/finite/AUDIT.md) | P2l | 🖥️ | [✓](../../review/reports/p2l.md) |
+| **448.** | [The V-poset product has nonnegative integer coefficients](../../partials/wave-4-7-v-poset-general-positivity/PROOF.md) | W4.7 | ⚙️ | [✓](../../review/reports/wave-4-7.md) |

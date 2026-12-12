@@ -1,5 +1,7 @@
 # The exponents for graphical partitions and dominance
 
+[Pittel](https://arxiv.org/abs/1603.00923) also bounds the probability of dominance between a partition and its conjugate. [Melczer, Michelen and Mukherjee](https://arxiv.org/abs/2003.12872) give polynomial upper bounds for the graphicality and comparability probabilities. [Pak and Panova](https://doi.org/10.5802/alco.413) discuss the remaining gap for dominance. [Balister, Donderwinkel, Groenland, Johnston and Scott](https://arxiv.org/abs/2301.07022) fix the number of vertices and vary the degree sum. They list the fixed-sum asymptotic considered here as open.
+
 Let $p(n)$ be the probability that a uniform integer partition of $n$ is a simple graph degree sequence, and $r(n)$ the probability that two independent uniform partitions of $n$ are comparable in dominance order. Let $G$ be the centered stationary Gaussian process of covariance
 $$
  R(t)=(1+|t|/2)e^{-|t|/2},\qquad

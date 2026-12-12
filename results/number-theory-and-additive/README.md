@@ -11,10 +11,10 @@
 | | **Tier 1. Signature results** (1) | | | |
 | **8.** | [Growth exponents in Erdős 983(ii) on prime supports](../../projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) | P16a | ⬜ | - |
 | | **Tier 2. Landmark results** (1) | | | |
-| **14.** | [Star discrepancy lower bounds for digital nets in every fixed base](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) | P15c | ⬜ | - |
+| **16.** | [Sharp discrepancy for digital nets and sequences of bounded quality](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) | P15c | ⬜ | - |
 | | **Tier 3. Distinguished results** (4) | | | |
 | **21.** | [Ford’s interval-divisor conjecture fails at eleven divisors](../../projects/divisors-in-intervals/p11a-eleven-divisors.md) | P11a | ⬜ | - |
-| **24.** | [Sárközy–Sós 7.1 on constant weighted representation counts](../../projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) | P3a | ✅ | [✓](../../review/reports/p3a.md) |
+| **23.** | [Sárközy–Sós 7.1 on constant weighted representation counts](../../projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) | P3a | ✅ | [✓](../../review/reports/p3a.md) |
 | **34.** | [Counting integers with a fixed number of divisors in long intervals](../../projects/divisors-in-intervals/p11b-long-intervals.md) | P11b | ⬜ | - |
 | **39.** | [A larger lower bound for gaps between sums of two squares](../../partials/r078-gaps-between-sums-of-two-squares/PROOF.md) | R078 | ⚙️ | - |
 | | **Tier 4. Flagships** (6) | | | |
@@ -71,5 +71,5 @@
 | | **Tier 12. Focused refinements** (1) | | | |
 | **409.** | [A direct formula for XOR triples of upper binary intervals](../../results/number-theory-and-additive/wave-44-2-dyadic-xor-interval-correlation/PROOF.md) | W44.2 | ⬜ | [✓](../../review/reports/wave-44-2.md) |
 | | **Tier 14. Companions and limited advances** (2) | | | |
-| **435.** | [Granvik's odd-column row sums have sixteen or seventeen zeros](../../results/number-theory-and-additive/wave-57-7-granvik-odd-row-sums/PROOF.md) | W57.7 | ⬜ | [✓](../../review/reports/wave-57-7.md) |
-| **447.** | [Quartic finite lifts, protected fillers and repair obstructions](../../projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-universal-clean-lift.md) | P3g | 🖥️ | [✓](../../review/reports/p3g.md) |
+| **434.** | [Granvik's odd-column row sums have sixteen or seventeen zeros](../../results/number-theory-and-additive/wave-57-7-granvik-odd-row-sums/PROOF.md) | W57.7 | ⬜ | [✓](../../review/reports/wave-57-7.md) |
+| **446.** | [Quartic finite lifts, protected fillers and repair obstructions](../../projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-universal-clean-lift.md) | P3g | 🖥️ | [✓](../../review/reports/p3g.md) |

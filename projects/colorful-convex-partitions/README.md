@@ -23,7 +23,7 @@ Prime-group profiles and further composite cases give a substantial partial resu
 | | **Tier 8. Strong specialized results** (1) | | | |
 | **292.** | [Stock conditions, supercell rounding and bridge criteria](../../projects/colorful-convex-partitions/21-remainder-closure.md) | P1e | ⚙️ | [✓](../../review/reports/p1e.md) |
 | | **Tier 14. Companions and limited advances** (1) | | | |
-| **434.** | [Barriers to local repair](../../projects/colorful-convex-partitions/19-characteristic-barrier.md) | P1f | 🖥️ | [✓](../../review/reports/p1f.md) |
+| **433.** | [Barriers to local repair](../../projects/colorful-convex-partitions/19-characteristic-barrier.md) | P1f | 🖥️ | [✓](../../review/reports/p1f.md) |
 
 ---
 

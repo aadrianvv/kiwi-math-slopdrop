@@ -5,7 +5,7 @@ $$
  I_H(t)=\int_0^t B_H(u)\,du,\qquad
  \Pr\{I_H(t)\le1,\ 0\le t\le T\}=T^{-\theta(H)+o(1)}.
 $$
-We disprove the [Molchan–Khokhlov conjecture (2002 preprint)](https://arxiv.org/abs/math/0212281) that $\theta(H)=H(1-H)$ on $(0,1)$.
+[Molchan and Khokhlov](https://arxiv.org/abs/math/0212281) proposed $\theta(H)=H(1-H)$. [Molchan (2025)](https://arxiv.org/abs/2509.10265v1) argued against this formula under a strict monotonicity assumption. We prove strict asymmetry directly, without that assumption, and quantify the failure of the formula near $1/2$. See the [comparison of hypotheses](supporting/fractional/integral-prior.md).
 
 **Theorem.** For every $0<H<1/2$,
 $$

@@ -10,11 +10,11 @@
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 1. Signature results** (1) | | | |
 | **4.** | [Valtr’s large-hole conjecture in even dimensions](../../results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md) | R052 | ⬜ | - |
-| | **Tier 2. Landmark results** (1) | | | |
-| **20.** | [Every period sequence is realized by a convex rational polytope](../../results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md) | W3.7 | ✅ | [✓](../../review/reports/wave-3-7.md) |
-| | **Tier 3. Distinguished results** (2) | | | |
-| **21.** | [A uniform bound for quantitative lattice Helly numbers](../../projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ⬜ | - |
-| **23.** | [Prescribing Ehrhart coefficient fluctuations and face indices together](../../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) | R001 | ⚙️ | - |
+| | **Tier 2. Landmark results** (2) | | | |
+| **19.** | [Every period sequence is realized by a convex rational polytope](../../results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md) | W3.7 | ✅ | [✓](../../review/reports/wave-3-7.md) |
+| **20.** | [A uniform bound for quantitative lattice Helly numbers](../../projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ⬜ | - |
+| | **Tier 3. Distinguished results** (1) | | | |
+| **22.** | [Prescribing Ehrhart coefficient fluctuations and face indices together](../../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) | R001 | ⚙️ | - |
 | | **Tier 4. Flagships** (9) | | | |
 | **46.** | [Prime-group colorful partition theorem](../../projects/colorful-convex-partitions/02-prime-groups.md) | P1a | 🟡 | [✓](../../review/reports/p1a.md) |
 | **64.** | [Six coplanar points on smooth manifolds in dimension five](../../projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) | P13a | ⚙️ | - |
@@ -77,6 +77,6 @@
 | **398.** | [Sharp linear bounds for equilateral subgroups of geodesic tori](../../partials/wave-14-7-equilateral-torus-subgroups/PROOF.md) | W14.7 | ⚙️ | [✓](../../review/reports/wave-14-7.md) |
 | **401.** | [Exposed weight fibers: positivity is equivalent to being a join](../../partials/wave-15-4-weighted-ehrhart-exposed-fibers/PROOF.md) | W15.4 | ⚙️ | [✓](../../review/reports/wave-15-4.md) |
 | | **Tier 14. Companions and limited advances** (3) | | | |
-| **434.** | [Barriers to local repair](../../projects/colorful-convex-partitions/19-characteristic-barrier.md) | P1f | 🖥️ | [✓](../../review/reports/p1f.md) |
-| **438.** | [The common points of many pencils of lines](../../results/discrete-geometry-and-tilings/wave-47-1-common-points-of-pencils/PROOF.md) | W47.1 | ⬜ | [✓](../../review/reports/wave-47-1.md) |
-| **445.** | [The sharp four-special-direction threshold over prime-power fields](../../self-posed/wave-20-5-four-special-directions-prime-powers/PROOF.md) | W20.5 | 🖥️ | [✓](../../review/reports/wave-20-5.md) |
+| **433.** | [Barriers to local repair](../../projects/colorful-convex-partitions/19-characteristic-barrier.md) | P1f | 🖥️ | [✓](../../review/reports/p1f.md) |
+| **437.** | [The common points of many pencils of lines](../../results/discrete-geometry-and-tilings/wave-47-1-common-points-of-pencils/PROOF.md) | W47.1 | ⬜ | [✓](../../review/reports/wave-47-1.md) |
+| **444.** | [The sharp four-special-direction threshold over prime-power fields](../../self-posed/wave-20-5-four-special-directions-prime-powers/PROOF.md) | W20.5 | 🖥️ | [✓](../../review/reports/wave-20-5.md) |

@@ -9,9 +9,9 @@
 | # | Result | ID | Status | ✓ |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 2. Landmark results** (1) | | | |
-| **11.** | [The sandpile group law at the random graph connectivity threshold](../../projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md) | P8a | ⚙️ | - |
+| **13.** | [The sandpile group law at the random graph connectivity threshold](../../projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md) | P8a | ⚙️ | - |
 | | **Tier 3. Distinguished results** (3) | | | |
-| **25.** | [Joint Smith laws when the last isolated vertex disappears](../../projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md) | P8b | ⚙️ | - |
+| **24.** | [Joint Smith laws when the last isolated vertex disappears](../../projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md) | P8b | ⚙️ | - |
 | **28.** | [The Sylow 2-subgroup of a random bipartite sandpile group](../../projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md) | P8d | ⚙️ | - |
 | **37.** | [How many edge additions decorrelate a random sandpile group?](../../projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md) | P8c | ⚙️ | - |
 | | **Tier 4. Flagships** (5) | | | |
@@ -56,4 +56,4 @@
 | | **Tier 12. Focused refinements** (1) | | | |
 | **396.** | [Exact p-adic image probability under two subgroup constraints](../../results/algebra-and-coding/wave-53-4-sato-haar-matrix-subgroups/PROOF.md) | W53.4 | ⚙️ | [✓](../../review/reports/wave-53-4.md) |
 | | **Tier 14. Companions and limited advances** (1) | | | |
-| **449.** | [Integral diagonal forms for powers of the shifted ribbon transition](../../self-posed/wave-39-3-ribbon-transition-integral-powers/PROOF.md) | W39.3 | ⚙️ | [✓](../../review/reports/wave-39-3.md) |
+| **448.** | [Integral diagonal forms for powers of the shifted ribbon transition](../../self-posed/wave-39-3-ribbon-transition-integral-powers/PROOF.md) | W39.3 | ⚙️ | [✓](../../review/reports/wave-39-3.md) |

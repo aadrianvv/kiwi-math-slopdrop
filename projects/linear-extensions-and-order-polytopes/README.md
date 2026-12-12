@@ -13,11 +13,10 @@ Both density extremals and the sparse Fishburn–Trotter regime, with a connecti
 | # | Result | ID | Status | ✓ |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 1. Signature results** (1) | | | |
-| **10.** | [Sharp rates for linear extension counts at every comparability density](../../projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) | P6a | ⬜ | - |
-| | **Tier 2. Landmark results** (1) | | | |
-| **18.** | [Fishburn–Trotter extremizers with linearly many comparable pairs](../../projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md) | P6c | ⚙️ | - |
-| | **Tier 3. Distinguished results** (1) | | | |
-| **25.** | [Relative asymptotics for both extremes of linear extension counts](../../projects/linear-extensions-and-order-polytopes/p6b-relative-asymptotics.md) | P6b | ⚙️ | - |
+| **7.** | [Sharp rates for linear extension counts at every comparability density](../../projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) | P6a | ⬜ | - |
+| | **Tier 3. Distinguished results** (2) | | | |
+| **24.** | [Relative asymptotics for both extremes of linear extension counts](../../projects/linear-extensions-and-order-polytopes/p6b-relative-asymptotics.md) | P6b | ⚙️ | - |
+| **26.** | [Fishburn–Trotter extremizers for linear counts above 2n − 3](../../projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md) | P6c | ⚙️ | - |
 | | **Tier 4. Flagships** (3) | | | |
 | **73.** | [Typical linear extension counts of random multidimensional orders](../../projects/linear-extensions-and-order-polytopes/p6f-random-orders.md) | P6f | ⬜ | - |
 | **82.** | [Sharp degree bounds for the number of linear extensions](../../projects/linear-extensions-and-order-polytopes/p6d-degree-bounds.md) | P6d | ⚙️ | - |

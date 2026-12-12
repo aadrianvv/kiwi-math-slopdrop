@@ -11,14 +11,14 @@
 | | **Tier 1. Signature results** (5) | | | |
 | **1.** | [Sharp log powers for increasing subsequences in centered walks](../../projects/monotone-subsequences-of-walks/p5a-centered-walks.md) | P5a | ⬜ | - |
 | **4.** | [A leading constant for real-root avoidance in iid Kac polynomials](../../self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md) | R033 | ⬜ | - |
-| **6.** | [A disproof of the Molchan–Khokhlov persistence conjecture](../../projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md) | P4b | ⬜ | - |
 | **6.** | [A universal subsequence exponent for walks with fixed covariance](../../projects/monotone-subsequences-of-walks/p5d-fixed-covariance.md) | P5d | ⬜ | - |
 | **9.** | [A power-saving asymptotic for one-sided fractional Brownian survival](../../projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) | P4a | ⬜ | - |
+| **10.** | [Strict dimension bounds for monotone sets of planar Brownian motion](../../projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md) | P5e | ⬜ | - |
 | | **Tier 2. Landmark results** (5) | | | |
-| **11.** | [Strict dimension bounds for monotone sets of planar Brownian motion](../../projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md) | P5e | ⬜ | - |
-| **13.** | [Scaling limits for Brownian rank persistence and leadership](../../projects/brownian-ranks-and-first-passage/p10c-rank-persistence.md) | P10c | ⬜ | - |
-| **14.** | [The Brownian laggard exponent has a larger constant than predicted](../../projects/brownian-ranks-and-first-passage/p10a-laggard.md) | P10a | 🖥️ | - |
-| **17.** | [Extra cube vertices in random spans down to codimension two](../../partials/r042-extra-cube-vertices-in-random-spans/PROOF.md) | R042 | ⬜ | - |
+| **11.** | [The Brownian laggard exponent has a larger constant than predicted](../../projects/brownian-ranks-and-first-passage/p10a-laggard.md) | P10a | 🖥️ | - |
+| **12.** | [Unconditional strict asymmetry in Molchan–Khokhlov persistence](../../projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md) | P4b | ⬜ | - |
+| **14.** | [Scaling limits for Brownian rank persistence and leadership](../../projects/brownian-ranks-and-first-passage/p10c-rank-persistence.md) | P10c | ⬜ | - |
+| **17.** | [Higher-order terms for extra cube vertices in random spans](../../partials/r042-extra-cube-vertices-in-random-spans/PROOF.md) | R042 | ⬜ | - |
 | **18.** | [A leading constant for Gaussian Kac polynomials with no real roots](../../self-posed/r031-finite-gaussian-kac-polynomials/PROOF.md) | R031 | ⬜ | - |
 | | **Tier 3. Distinguished results** (12) | | | |
 | **27.** | [Three continuous walks contradict Mendonça’s subsequence prediction](../../projects/monotone-subsequences-of-walks/p5b-continuous-increments.md) | P5b | ⬜ | - |

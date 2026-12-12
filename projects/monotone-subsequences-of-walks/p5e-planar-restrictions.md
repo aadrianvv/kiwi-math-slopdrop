@@ -4,7 +4,7 @@
 $$
  \overline{\dim}_{\rm M} E\le \tfrac12-\eta.
 $$
-This strengthens the elementary one-coordinate bound in [Balka and Peres, Question 1.10](https://arxiv.org/abs/1406.2789) and [Angel, Balka, Máthé and Peres, Question 1.8](https://arxiv.org/abs/1504.04789). We give no useful numerical value for the improvement.
+The one-coordinate upper bound $1/2$ follows from [Balka and Peres, Theorem 1.2](https://arxiv.org/abs/1406.2789) and, for upper Minkowski dimension, [Angel, Balka, Máthé and Peres, Corollary 1.4](https://arxiv.org/abs/1504.04789). Their Questions 1.10 and 1.8 respectively ask for the optimal dimension. We give no useful numerical value for the improvement.
 
 Rotate the coordinates to $X=(B_1+B_2)/\sqrt2$ and $Y=(B_1-B_2)/\sqrt2$, again independent standard Brownian motions. On $E$, $X$ is nondecreasing and $Y=f(X)$ for a $1$-Lipschitz function extended to the whole line. We may close $E$ by continuity. The argument works simultaneously for every such $E$.
 

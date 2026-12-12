@@ -23,11 +23,11 @@ projects/random-matching-counts-modulo-integers/p14e-growing-moduli.md	3	p14a-ma
 projects/random-matching-counts-modulo-integers/p14d-sparse-inputs.md	3	p14e-growing-moduli.md	projects/random-matching-counts-modulo-integers/p14e-growing-moduli.md
 projects/random-matching-counts-modulo-integers/p14d-sparse-inputs.md	3	p14a-matching-residues.md	projects/random-matching-counts-modulo-integers/p14a-matching-residues.md
 projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md	138	supporting/algebranew/check.py	projects/random-sandpiles-and-smith-laws/supporting/algebranew/check.py
-projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md	31	p8a-connectivity-window.md	projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md
-projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md	60	p8a-connectivity-window.md#3-concentration-near-a-single-coset	projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md
-projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md	134	p8d-bipartite-groups.md#4-determinacy-on-a-single-rank-parity	projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md
-projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md	140	p8a-connectivity-window.md	projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md
-projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md	148	supporting/algebranew/check_hitting.py	projects/random-sandpiles-and-smith-laws/supporting/algebranew/check_hitting.py
+projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md	33	p8a-connectivity-window.md	projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md
+projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md	62	p8a-connectivity-window.md#3-concentration-near-a-single-coset	projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md
+projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md	136	p8d-bipartite-groups.md#4-determinacy-on-a-single-rank-parity	projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md
+projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md	142	p8a-connectivity-window.md	projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md
+projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md	150	supporting/algebranew/check_hitting.py	projects/random-sandpiles-and-smith-laws/supporting/algebranew/check_hitting.py
 projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md	3	p8d-bipartite-groups.md	projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md
 projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md	88	p8a-connectivity-window.md	projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md
 projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md	3	p8b-smith-laws.md	projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md
@@ -37,9 +37,9 @@ projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md	85	p8b-smith-laws
 projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md	87	p8b-smith-laws.md#5-determinacy-and-the-stopping-time	projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md
 projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md	98	supporting/algebranew/check_hitting.py	projects/random-sandpiles-and-smith-laws/supporting/algebranew/check_hitting.py
 projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md	102	p8b-smith-laws.md#credit-and-scope	projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md
-projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md	29	p8d-bipartite-groups.md	projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md
-projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md	29	p8e-multipartite-groups.md	projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md
-projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md	123	supporting/algebranew/check_window.py	projects/random-sandpiles-and-smith-laws/supporting/algebranew/check_window.py
+projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md	31	p8d-bipartite-groups.md	projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md
+projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md	31	p8e-multipartite-groups.md	projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md
+projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md	125	supporting/algebranew/check_window.py	projects/random-sandpiles-and-smith-laws/supporting/algebranew/check_window.py
 results/graphs-and-algorithms/r101-cayley-tree-packings/Cayley-packing.md	3	../../../partials/wave-43-5-disjoint-cayley-trees-uniform-asymptotics/PROOF.md	partials/wave-43-5-disjoint-cayley-trees-uniform-asymptotics/PROOF.md
 results/graphs-and-algorithms/r101-cayley-tree-packings/Cayley-packing.md	3	PROOF.md	results/graphs-and-algorithms/r101-cayley-tree-packings/PROOF.md
 results/graphs-and-algorithms/r101-cayley-tree-packings/cayley/DEGREES.md	3	../PROOF.md	results/graphs-and-algorithms/r101-cayley-tree-packings/PROOF.md
@@ -72,6 +72,7 @@ partials/r118-tamari-rowmotion/order.md	13	PROOF.md	partials/r118-tamari-rowmoti
 partials/r118-tamari-rowmotion/order.md	17	PROOF.md	partials/r118-tamari-rowmotion/PROOF.md
 partials/r118-tamari-rowmotion/order.md	49	check.py	partials/r118-tamari-rowmotion/check.py
 results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PRIOR.md	3	equality.md	results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/equality.md
+results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PRIOR.md	7	../../../review/reports/wave-36-3.md	review/reports/wave-36-3.md
 results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md	11	../../../self-posed/r136-weighted-constant-cross-intersections/PROOF.md	self-posed/r136-weighted-constant-cross-intersections/PROOF.md
 results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md	11	equality.md	results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/equality.md
 results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md	13	../../../partials/wave-36-3-uniform-cross-intersections-through-twelve/PROOF.md	partials/wave-36-3-uniform-cross-intersections-through-twelve/PROOF.md
@@ -257,6 +258,7 @@ projects/divisors-in-intervals/p11b-long-intervals.md	95	supporting/ford/fixed.m
 projects/divisors-in-intervals/supporting/ford/transition.md	3	precise.md	projects/divisors-in-intervals/supporting/ford/precise.md
 projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md	99	supporting/fractional/moving.md	projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/moving.md
 projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md	99	supporting/fractional/PRIOR.md	projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/PRIOR.md
+projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md	8	supporting/fractional/integral-prior.md	projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/integral-prior.md
 projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md	149	supporting/fractional/integral-prior.md	projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/integral-prior.md
 projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/PRIOR.md	3	../../p4a-one-sided-survival.md	projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md
 projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/PRIOR.md	3	moving.md	projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/moving.md
@@ -358,7 +360,7 @@ projects/linear-extensions-and-order-polytopes/p6i-grid-orders.md	24	supporting/
 projects/linear-extensions-and-order-polytopes/p6i-grid-orders.md	24	supporting/grids/PRIOR.md	projects/linear-extensions-and-order-polytopes/supporting/grids/PRIOR.md
 projects/linear-extensions-and-order-polytopes/supporting/grids/window.md	3	../../p6i-grid-orders.md	projects/linear-extensions-and-order-polytopes/p6i-grid-orders.md
 results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/nongeneric.md	3	PROOF.md	results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md
-results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md	65	nongeneric.md	results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/nongeneric.md
+results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md	67	nongeneric.md	results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/nongeneric.md
 projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md	19	supporting/hybrid/sources.md	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/hybrid/sources.md
 projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md	149	supporting/hybrid/composite.md	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/hybrid/composite.md
 projects/discrepancy-of-digital-and-hybrid-sequences/supporting/hybrid/composite.md	3	../../p15d-p15e-hybrid-discrepancy.md	projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md
@@ -401,6 +403,7 @@ projects/brownian-ranks-and-first-passage/supporting/inversions/upper.md	17	hard
 self-posed/r033-real-root-avoidance-with-iid-coefficients/PRIOR.md	8	../r031-finite-gaussian-kac-polynomials/blocks.md	self-posed/r031-finite-gaussian-kac-polynomials/blocks.md
 self-posed/r033-real-root-avoidance-with-iid-coefficients/PRIOR.md	8	../r031-finite-gaussian-kac-polynomials/PRIOR.md	self-posed/r031-finite-gaussian-kac-polynomials/PRIOR.md
 self-posed/r033-real-root-avoidance-with-iid-coefficients/PRIOR.md	12	../r031-finite-gaussian-kac-polynomials/PRIOR.md#further-comparison-on-12-december-2026	self-posed/r031-finite-gaussian-kac-polynomials/PRIOR.md
+self-posed/r033-real-root-avoidance-with-iid-coefficients/PRIOR.md	14	../r031-finite-gaussian-kac-polynomials/PRIOR.md#earlier-predictions-for-finite-degree	self-posed/r031-finite-gaussian-kac-polynomials/PRIOR.md
 self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md	14	../r031-finite-gaussian-kac-polynomials/blocks.md	self-posed/r031-finite-gaussian-kac-polynomials/blocks.md
 self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md	14	PRIOR.md	self-posed/r033-real-root-avoidance-with-iid-coefficients/PRIOR.md
 self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md	20	../r031-finite-gaussian-kac-polynomials/PROOF.md	self-posed/r031-finite-gaussian-kac-polynomials/PROOF.md
@@ -474,6 +477,7 @@ partials/r073-triangle-free-multiple-covers/stability.md	51	PROOF.md	partials/r0
 projects/discrepancy-of-digital-and-hybrid-sequences/p15f-perfect-necklaces.md	110	supporting/necklaces/sources.md	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/necklaces/sources.md
 projects/discrepancy-of-digital-and-hybrid-sequences/p15g-semi-perfect-necklaces.md	124	supporting/necklaces/semi-prior.md	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/necklaces/semi-prior.md
 projects/discrepancy-of-digital-and-hybrid-sequences/p15g-semi-perfect-necklaces.md	124	supporting/necklaces/semi-check.py	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/necklaces/semi-check.py
+projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md	3	supporting/netlower/sources.md	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/netlower/sources.md
 projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md	98	supporting/netlower/sources.md	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/netlower/sources.md
 projects/discrepancy-of-digital-and-hybrid-sequences/supporting/netlower/sources.md	3	../../p15c-discrepancy-lower-bounds.md	projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md
 results/number-theory-and-additive/r046-missing-primes-of-central-binomial-coefficients/PROOF.md	16	PRIOR.md	results/number-theory-and-additive/r046-missing-primes-of-central-binomial-coefficients/PRIOR.md
@@ -481,7 +485,7 @@ self-posed/r163-mean-collision-probability-of-permutation-orders/PROOF.md	3	cycl
 self-posed/r163-mean-collision-probability-of-permutation-orders/PROOF.md	3	PRIOR.md	self-posed/r163-mean-collision-probability-of-permutation-orders/PRIOR.md
 self-posed/r163-mean-collision-probability-of-permutation-orders/cycles.md	3	PROOF.md	self-posed/r163-mean-collision-probability-of-permutation-orders/PROOF.md
 self-posed/r109-distinct-palindromes-and-squares/PROOF.md	24	PRIOR.md	self-posed/r109-distinct-palindromes-and-squares/PRIOR.md
-results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md	14	equivalent.md	results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/equivalent.md
+results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md	16	equivalent.md	results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/equivalent.md
 results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/equivalent.md	3	PROOF.md	results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md
 results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/equivalent.md	14	PROOF.md#2-durfee-coordinates-and-the-final-block	results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md
 results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/equivalent.md	28	PROOF.md#4-joining-the-scales	results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md
@@ -689,6 +693,10 @@ projects/prime-supports-and-deletion-thresholds/supporting/support/PRIORITY.md	1
 projects/prime-supports-and-deletion-thresholds/supporting/support/PRIORITY.md	17	moderate.md	projects/prime-supports-and-deletion-thresholds/supporting/support/moderate.md
 projects/prime-supports-and-deletion-thresholds/supporting/support/PRIORITY.md	17	dense.md	projects/prime-supports-and-deletion-thresholds/supporting/support/dense.md
 projects/prime-supports-and-deletion-thresholds/supporting/support/PRIORITY.md	17	quantile.md	projects/prime-supports-and-deletion-thresholds/supporting/support/quantile.md
+projects/prime-supports-and-deletion-thresholds/supporting/support/PRIORITY.md	21	sharp.md	projects/prime-supports-and-deletion-thresholds/supporting/support/sharp.md
+projects/prime-supports-and-deletion-thresholds/supporting/support/PRIORITY.md	21	threshold.md	projects/prime-supports-and-deletion-thresholds/supporting/support/threshold.md
+projects/prime-supports-and-deletion-thresholds/supporting/support/PRIORITY.md	21	crossover.md	projects/prime-supports-and-deletion-thresholds/supporting/support/crossover.md
+projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md	5	supporting/support/PRIORITY.md#possible-overlap-on-small-excess	projects/prime-supports-and-deletion-thresholds/supporting/support/PRIORITY.md
 projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md	25	supporting/support/sharp.md	projects/prime-supports-and-deletion-thresholds/supporting/support/sharp.md
 projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md	29	supporting/support/moderate.md	projects/prime-supports-and-deletion-thresholds/supporting/support/moderate.md
 projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md	29	supporting/support/critical.md	projects/prime-supports-and-deletion-thresholds/supporting/support/critical.md
@@ -752,6 +760,7 @@ projects/prime-supports-and-deletion-thresholds/supporting/support/tilted.md	110
 projects/prime-supports-and-deletion-thresholds/supporting/support/transition-prior.md	5	alteration.md	projects/prime-supports-and-deletion-thresholds/supporting/support/alteration.md
 projects/prime-supports-and-deletion-thresholds/supporting/support/transition-prior.md	7	tilted.md	projects/prime-supports-and-deletion-thresholds/supporting/support/tilted.md
 projects/prime-supports-and-deletion-thresholds/supporting/support/transition-prior.md	9	global.md	projects/prime-supports-and-deletion-thresholds/supporting/support/global.md
+projects/prime-supports-and-deletion-thresholds/supporting/support/transition-prior.md	11	PRIORITY.md#possible-overlap-on-small-excess	projects/prime-supports-and-deletion-thresholds/supporting/support/PRIORITY.md
 projects/prime-supports-and-deletion-thresholds/supporting/support/transition.md	3	dense.md	projects/prime-supports-and-deletion-thresholds/supporting/support/dense.md
 projects/prime-supports-and-deletion-thresholds/supporting/support/upper-end.md	3	quantile.md	projects/prime-supports-and-deletion-thresholds/supporting/support/quantile.md
 projects/prime-supports-and-deletion-thresholds/supporting/support/window.md	3	alteration.md	projects/prime-supports-and-deletion-thresholds/supporting/support/alteration.md

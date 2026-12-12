@@ -11,7 +11,7 @@ The positive-weight necessity theorem and attainable constants lead. Signed case
 | # | Result | ID | Status | ✓ |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (1) | | | |
-| **24.** | [Sárközy–Sós 7.1 on constant weighted representation counts](../../projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) | P3a | ✅ | [✓](../../review/reports/p3a.md) |
+| **23.** | [Sárközy–Sós 7.1 on constant weighted representation counts](../../projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) | P3a | ✅ | [✓](../../review/reports/p3a.md) |
 | | **Tier 5. Major advances** (2) | | | |
 | **149.** | [Zero-total forms: existence criterion and sharp divisor](../../projects/sarkozy-sos-problem-7-1/01-ordered-total-zero.md) | P3b | ⚙️ | [✓](../../review/reports/p3b.md) |
 | **168.** | [Signed lists of lengths two through four](../../projects/sarkozy-sos-problem-7-1/mixed-sign-arity-four.md) | P3c | ⚙️ | [✓](../../review/reports/p3c.md) |
@@ -22,7 +22,7 @@ The positive-weight necessity theorem and attainable constants lead. Signed case
 | | **Tier 11. Specialized completions and partials** (1) | | | |
 | **384.** | [Composite graded fillers and prime-carry congruences](../../projects/sarkozy-sos-problem-7-1/mixed-sign-composite-graded-fillers.md) | P3f | ⚙️ | [✓](../../review/reports/p3f.md) |
 | | **Tier 14. Companions and limited advances** (1) | | | |
-| **447.** | [Quartic finite lifts, protected fillers and repair obstructions](../../projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-universal-clean-lift.md) | P3g | 🖥️ | [✓](../../review/reports/p3g.md) |
+| **446.** | [Quartic finite lifts, protected fillers and repair obstructions](../../projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-universal-clean-lift.md) | P3g | 🖥️ | [✓](../../review/reports/p3g.md) |
 
 ---
 

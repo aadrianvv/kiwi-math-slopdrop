@@ -17,3 +17,5 @@ The [sharper comparison](start-scale.md) uses the sum of the standardized nonneg
 ## Occupation time
 
 For the [occupation estimate](occupation.md) and [full profile](../../p10e-occupation-times.md) compare [Meyre and Werner (1995), Theorem 2](https://doi.org/10.1007/BF01200504) as quoted by [Humbert and Raschel, p. 3](https://arxiv.org/pdf/2411.17023#page=3). See also [Bass and Burdzy (1996)](https://doi.org/10.1214/EJP.v1-3). [Nakayama (1997)](https://doi.org/10.3792/pjaa.73.26) treats small occupation in cones. We could verify only metadata and a summary for that paper, so overlap at fixed dimension remains unresolved. No matching uniform profile was identified. The full fixed-dimensional distribution is left open.
+
+**Cone comparison.** Ben-Naim and Krapivsky already give the cone lower bound by spherical isoperimetry in [§VII](https://arxiv.org/abs/1009.0239) and discuss the numerical discrepancy in their [survey](https://arxiv.org/abs/1306.2990). P10c proposes the scaling limits and strict separation in the origin problem. [Molchan](https://arxiv.org/abs/2003.01550) studies the different regime of a single leader.

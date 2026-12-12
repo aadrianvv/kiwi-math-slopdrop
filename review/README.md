@@ -1,10 +1,11 @@
 # Verification campaign (from December 2026)
 
-The [ledger](LEDGER.md) tracks all entries in the [ranking](../RANKING.md). The original campaign produced 266 reports, three now outside the ranking. The additional 188 drafts entered as pending. The [Lean register](../formalization/) tracks formalization separately. Reviews are done by
+The [ledger](LEDGER.md) tracks all entries in the [ranking](../RANKING.md). The original campaign produced 266 reports, four now outside the ranking. The additional 188 drafts entered as pending. The [Lean register](../formalization/) tracks formalization separately. Reviews are done by
 independent AI reviewer agents under a human-set brief and a coordinating agent. **An AI
 review is not peer review**: a `VERIFIED` verdict below means that the review described here
 found no remaining gap, nothing stronger.
 
+- [Literature check on the top 20 and 22 related results](PRIOR-WORK.md#leading-results-and-related-work) — references and qualifications for the next review.
 - [`LEDGER.md`](LEDGER.md) — one row per result: verdict, scope change, prior-work class,
   replay status, and the evidence report.
 - [`reports/`](reports/) — the evidence, one file per result ID.

@@ -1,6 +1,6 @@
-# Star discrepancy of every digital net up to doubly logarithmic factors
+# Star discrepancy of linear digital nets and sequences
 
-We address [Larcher (2014), Open Problem 17](https://arxiv.org/abs/1407.2380), which asks for the exponent two in the discrepancy of every two-dimensional binary digital sequence, or the full bound at least for a class of such sequences. We obtain the full bound for **all** digital $(t,d)$-sequences of fixed $t$, and a lower bound losing only a power of $\log\log N$ for arbitrary generating matrices. The latter loss remains open here.
+We address [Larcher (2014), Open Problem 17](https://arxiv.org/abs/1407.2380), which asks for the exponent two in the discrepancy of every two-dimensional binary digital sequence, or the full bound at least for a class of such sequences. We address the **class alternative** by obtaining the full bound for digital $(t,d)$-sequences of fixed $t$ over a fixed finite field, allowing every fixed digital shift. For arbitrary linear generating matrices a power of $\log\log N$ is still lost. The proof uses linearity over the field. It makes no claim for unrestricted point sets or for digit maps depending on previous outputs. See the [comparison with earlier classes](supporting/netlower/sources.md).
 
 **Theorem.** Fix a prime power $q$ and $s\ge3$. Let $P$ consist of $q^m$ digital points in $[0,1)^s$, counted with multiplicity, from arbitrary generating matrices over $\mathbb F_q$. Let $t$ be the least quality parameter of the first $m$ digits. Then
 $$

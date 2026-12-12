@@ -1,6 +1,6 @@
 # The linear regime of the Fishburn–Trotter problem
 
-[Fishburn and Trotter (1992), §5, p.40](https://trotter.math.gatech.edu/papers/76.pdf#page=16) ask whether the optimal patterns for the largest number of linear extensions with exactly $m=an+b$ comparable pairs are similar for all large $n$, and how to describe them. Their Theorem 1 shows that every maximizer is a semiorder. We give explicit eventual patterns. We do not give an effective onset. [Fishburn (1999)](https://doi.org/10.1023/A:1006466932096) identifies the optimizers for $m\le 2n-3$.
+[Fishburn and Trotter (1992), §5, p.40](https://trotter.math.gatech.edu/papers/76.pdf#page=16) ask whether the optimal patterns for the largest number of linear extensions with exactly $m=an+b$ comparable pairs are similar for all large $n$, and how to describe them. Their Theorem 1 shows that every maximizer is a semiorder. We give explicit eventual patterns. We do not give an effective onset. [Fishburn (1999)](https://doi.org/10.1023/A:1006466932096) covers $m\le 2n-3$ according to the published abstract. In the notation below this includes every $0<a<2$ eventually, and $a=2$ with $b\le-3$. The extension concerns $a>2$ and $a=2$ with $b\ge-2$. We include the earlier range to give one classification.
 
 **Proposed theorem.** Fix $a>0,b$ with $m=an+b$ integral for infinitely many positive integers $n$, hence $a,b$ are rational. Write $r=\lceil a\rceil$. For all sufficiently large admissible $n$, the maximum divided by $n!$ is of order $n^{-r}$. The following rules describe all maximizers up to isomorphism.
 

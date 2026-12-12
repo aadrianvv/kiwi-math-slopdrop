@@ -12,9 +12,10 @@ Complementary-index asymmetry and a power-saving survival law address distinct q
 
 | # | Result | ID | Status | ✓ |
 |---:|:---|:---:|:---:|:---:|
-| | **Tier 1. Signature results** (2) | | | |
-| **6.** | [A disproof of the Molchan–Khokhlov persistence conjecture](../../projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md) | P4b | ⬜ | - |
+| | **Tier 1. Signature results** (1) | | | |
 | **9.** | [A power-saving asymptotic for one-sided fractional Brownian survival](../../projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) | P4a | ⬜ | - |
+| | **Tier 2. Landmark results** (1) | | | |
+| **12.** | [Unconditional strict asymmetry in Molchan–Khokhlov persistence](../../projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md) | P4b | ⬜ | - |
 | | **Tier 3. Distinguished results** (3) | | | |
 | **28.** | [Endpoint asymptotics for three fractional Brownian arcsine laws](../../projects/fractional-brownian-persistence-and-conditioning/p4e-arcsine-laws.md) | P4e | ⬜ | - |
 | **32.** | [A fractional Brownian meander for discrete and continuous barriers](../../projects/fractional-brownian-persistence-and-conditioning/p4c-meander.md) | P4c | ⬜ | - |

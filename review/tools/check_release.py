@@ -5,7 +5,7 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
-from build_readme import ROOT, public_id, records, FIELDS
+from build_readme import ROOT, public_id, records, FIELDS, comparison_rows, manuscript_links
 
 
 def check_page(name, rows):
@@ -19,7 +19,11 @@ def check_page(name, rows):
         rank, result = line[2:].split(" | ", 1)
         title, code, icon, review = result[:-2].rsplit(" | ", 3)
         link = (ROOT / name).parent / title.split("](", 1)[1].split(")", 1)[0].split("#")[0]
-        if (rank != f"**{row['rank']}.**" or code != public_id(row) or icon != row["status"]
+        label = re.sub(r"([\[\]|])", r"\\\1", row["contribution"])
+        if name == "RANKING.md":
+            label = f"**{label}**"
+        if (not title.startswith(f"[{label}](")
+                or rank != f"**{row['rank']}.**" or code != public_id(row) or icon != row["status"]
                 or link.resolve() != (ROOT / row["path"].split("#")[0]).resolve()
                 or (review == "-") != (row["review"] == "PENDING")):
             raise ValueError(f"{name}: inconsistent entry for {row['id']}")
@@ -30,6 +34,10 @@ def main():
     rows = records("integration/ranking.tsv")
     catalog = records("catalog.tsv")
     imported = records("integration/files.tsv")
+    if records("integration/links.tsv") != list(manuscript_links(imported)):
+        raise ValueError("Stale manuscript link map. Run build_readme.py")
+    if records("integration/fable.tsv") != list(comparison_rows(rows)):
+        raise ValueError("Stale current ranks or titles in the historical comparison. Run build_readme.py")
     paths = [item["path"] for item in imported]
     if len(paths) != len(set(paths)):
         raise ValueError("Duplicate import path")

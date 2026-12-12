@@ -4,7 +4,7 @@
 
 ## Reading the collection
 
-A contribution is a ranked statement or group of statements. A catalog entry is a standalone contribution or an entire project. The combined release starts with 346 standalone contributions and 105 chapters across 17 projects. Two chapters on hybrid discrepancy use different sections of one manuscript.
+A contribution is a ranked statement or group of statements. A catalog entry is a standalone contribution or an entire project. The combined release starts with 345 standalone contributions and 105 chapters across 17 projects. Two chapters on hybrid discrepancy use different sections of one manuscript.
 
 - [ranking.tsv](ranking.tsv) drives the public ranking. The id column is the stable key. The public tables prefer the project chapter code, then a short wave, audit or research ID. The path and report columns are relative to the repository root.
 - [project-order.tsv](project-order.tsv) ranks projects independently of chapter count. A project connects proofs that share methods or questions about one object. P16 covers two regimes of the same prime-support function. R031 and R033 are separate results with reciprocal links.
@@ -15,9 +15,9 @@ A contribution is a ranked statement or group of statements. A catalog entry is 
 
 The original collection comes from commit `20be85c9a0e9e6b47c184e6e82b37381409c58fa`. The additional manuscripts come from `20ebe00c78675f5a0b2d9b1590d378f3c042030f`. GPT-6.2 and Astra 6.3 label the two campaigns. Individual authorship or model versions cannot be inferred from a campaign label.
 
-[files.tsv](files.tsv) maps the 481 imported files back to their original paths and Git blob IDs. It covers 187 primary manuscripts, 223 supporting files and 71 programs. The original blob IDs predate local link and path rewrites. [links.tsv](links.tsv) records the local manuscript links at import. The three old campaign indexes and nine files from withdrawn work are outside the active proof tree. R129 gives the notation it needs from the ordinary Hermite construction and credits prior work. The original private drafts remain excluded.
+[files.tsv](files.tsv) maps the 481 imported files back to their original paths and Git blob IDs. It covers 187 primary manuscripts, 223 supporting files and 71 programs. The original blob IDs predate local link and path rewrites. [links.tsv](links.tsv) tracks the current local links and line numbers in those manuscripts. The index builder regenerates this map after edits. The three old campaign indexes and nine files from withdrawn work are outside the active proof tree. R129 gives the notation it needs from the ordinary Hermite construction and credits prior work. The original private drafts remain excluded.
 
-[fable.tsv](fable.tsv) records the historical comparison of the 188 additions. Its proposed placements against the earlier collection considered one insertion at a time. Use the root ranking for the current order. Historical review reports and editorial discussions may cite older ranks.
+[fable.tsv](fable.tsv) records the historical comparison of the 188 additions. Its original estimates considered one insertion at a time. The unprefixed ranks, tie sizes, titles, tiers and paths follow the combined ranking. Use the root ranking for the current order. Historical review reports and editorial discussions may cite older ranks.
 
 ## Maintaining the indexes
 

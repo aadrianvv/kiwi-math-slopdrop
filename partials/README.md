@@ -2,14 +2,14 @@
 
 [Overview](../README.md) | [Ranking](../RANKING.md) | [Projects](../projects/README.md) | [Fields](../README.md#results-by-field)
 
-**83 contributions** in overall rank order.
+**82 contributions** in overall rank order.
 
 **✓** links to an AI review. A dash means pending. [Status key](../README.md#reading-the-tables)
 
 | # | Result | ID | Status | ✓ |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 2. Landmark results** (1) | | | |
-| **17.** | [Extra cube vertices in random spans down to codimension two](../partials/r042-extra-cube-vertices-in-random-spans/PROOF.md) | R042 | ⬜ | - |
+| **17.** | [Higher-order terms for extra cube vertices in random spans](../partials/r042-extra-cube-vertices-in-random-spans/PROOF.md) | R042 | ⬜ | - |
 | | **Tier 3. Distinguished results** (1) | | | |
 | **39.** | [A larger lower bound for gaps between sums of two squares](../partials/r078-gaps-between-sums-of-two-squares/PROOF.md) | R078 | ⚙️ | - |
 | | **Tier 4. Flagships** (4) | | | |
@@ -85,7 +85,7 @@
 | **376.** | [A limiting density for Wiesner’s pair-labelled graphs](../partials/r185-pair-labelled-graphs/PROOF.md) | R185 | ⬜ | - |
 | **383.** | [Nonrepetitive coloring polynomials for trees of diameter at most five](../partials/wave-12-3-nonrepetitive-diameter-five/PROOF.md) | W12.3 | ⚙️ | [✓](../review/reports/wave-12-3.md) |
 | **388.** | [A lower bound of two ninths for de Bruijn–Erdős words](../partials/r187-subsequence-covers-by-words/PROOF.md) | R187 | ⬜ | - |
-| | **Tier 12. Focused refinements** (11) | | | |
+| | **Tier 12. Focused refinements** (10) | | | |
 | **398.** | [Periodic mixtures for every rectangular rotation coding](../partials/wave-55-7-rectangle-coding-periodic-mixtures/PROOF.md) | W55.7 | ⚙️ | [✓](../review/reports/wave-55-7.md) |
 | **398.** | [Short exchanges for even extremal path partitions](../partials/wave-16-7-even-extremal-path-partitions/PROOF.md) | W16.7 | ⬜ | [✓](../review/reports/wave-16-7.md) |
 | **398.** | [Sharp linear bounds for equilateral subgroups of geodesic tori](../partials/wave-14-7-equilateral-torus-subgroups/PROOF.md) | W14.7 | ⚙️ | [✓](../review/reports/wave-14-7.md) |
@@ -96,11 +96,10 @@
 | **412.** | [Dense unlabelled graphs with a prescribed number of components](../partials/wave-48-4-dense-unlabelled-graphs-components/PROOF.md) | W48.4 | ⚙️ | [✓](../review/reports/wave-48-4.md) |
 | **412.** | [Sharp certificate and atlas tradeoffs for product posets](../partials/wave-17-4-poset-grid-atlas-tradeoff/PROOF.md) | W17.4 | ⚙️ | [✓](../review/reports/wave-17-4.md) |
 | **415.** | [A period-two atom of length twelve (in fact, a pair)](../partials/wave-12-2-fundamental-period-two-counterexample/PROOF.md) | W12.2 | 🟡 | [✓](../review/reports/wave-12-2.md) |
-| **415.** | [The Ahlswede–Cai–Zhang formula for intersection sizes 3 to 12](../partials/wave-36-3-uniform-cross-intersections-through-twelve/PROOF.md) | W36.3 | 🖥️ | [✓](../review/reports/wave-36-3.md) |
 | | **Tier 13. Narrow exact results** (1) | | | |
-| **425.** | [Counting fixed points of the double fundamental bijection](../partials/r188-double-fundamental-bijection/PROOF.md) | R188 | ⚙️ | - |
+| **424.** | [Counting fixed points of the double fundamental bijection](../partials/r188-double-fundamental-bijection/PROOF.md) | R188 | ⚙️ | - |
 | | **Tier 14. Companions and limited advances** (4) | | | |
-| **435.** | [Signed Eulerian subgraphs of two directed Hamiltonian cycles](../partials/wave-6-5-hamiltonian-eulerian-exact-mean/PROOF.md) | W6.5 | ⚙️ | [✓](../review/reports/wave-6-5.md) |
-| **435.** | [Finite extremal obstructions for the distinguishing index](../partials/wave-49-7-distinguishing-index-extremal-core/PROOF.md) | W49.7 | 🖥️ | [✓](../review/reports/wave-49-7.md) |
-| **441.** | [Real-rooted order polytopes of layered posets with matching gaps](../partials/wave-7-7-graded-poset-matching-gaps-real-roots/PROOF.md) | W7.7 | ⬜ | [✓](../review/reports/wave-7-7.md) |
-| **449.** | [The V-poset product has nonnegative integer coefficients](../partials/wave-4-7-v-poset-general-positivity/PROOF.md) | W4.7 | ⚙️ | [✓](../review/reports/wave-4-7.md) |
+| **434.** | [Signed Eulerian subgraphs of two directed Hamiltonian cycles](../partials/wave-6-5-hamiltonian-eulerian-exact-mean/PROOF.md) | W6.5 | ⚙️ | [✓](../review/reports/wave-6-5.md) |
+| **434.** | [Finite extremal obstructions for the distinguishing index](../partials/wave-49-7-distinguishing-index-extremal-core/PROOF.md) | W49.7 | 🖥️ | [✓](../review/reports/wave-49-7.md) |
+| **440.** | [Real-rooted order polytopes of layered posets with matching gaps](../partials/wave-7-7-graded-poset-matching-gaps-real-roots/PROOF.md) | W7.7 | ⬜ | [✓](../review/reports/wave-7-7.md) |
+| **448.** | [The V-poset product has nonnegative integer coefficients](../partials/wave-4-7-v-poset-general-positivity/PROOF.md) | W4.7 | ⚙️ | [✓](../review/reports/wave-4-7.md) |

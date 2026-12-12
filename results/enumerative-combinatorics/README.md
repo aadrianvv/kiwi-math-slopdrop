@@ -90,20 +90,20 @@
 | **412.** | [A linear lower bound for the word version of de Bruijn–Erdős](../../partials/wave-35-6-de-bruijn-erdos-for-words-linear/PROOF.md) | W35.6 | ⬜ | [✓](../../review/reports/wave-35-6.md) |
 | **412.** | [Dense unlabelled graphs with a prescribed number of components](../../partials/wave-48-4-dense-unlabelled-graphs-components/PROOF.md) | W48.4 | ⚙️ | [✓](../../review/reports/wave-48-4.md) |
 | **415.** | [A period-two atom of length twelve (in fact, a pair)](../../partials/wave-12-2-fundamental-period-two-counterexample/PROOF.md) | W12.2 | 🟡 | [✓](../../review/reports/wave-12-2.md) |
-| **417.** | [The first correction for grid permutations preserving no adjacency](../../self-posed/wave-60-3-directed-grid-overlap-sharp-asymptotics/PROOF.md) | W60.3 | ⚙️ | [✓](../../review/reports/wave-60-3.md) |
+| **416.** | [The first correction for grid permutations preserving no adjacency](../../self-posed/wave-60-3-directed-grid-overlap-sharp-asymptotics/PROOF.md) | W60.3 | ⚙️ | [✓](../../review/reports/wave-60-3.md) |
 | | **Tier 13. Narrow exact results** (10) | | | |
-| **419.** | [Bounded signed displacement admits no higher R-match](../../results/enumerative-combinatorics/wave-10-7-signed-displacement-no-pop-match/PROOF.md) | W10.7 | ⚙️ | [✓](../../review/reports/wave-10-7.md) |
-| **419.** | [An exact two-rank formula for the number of odd descent-set counts](../../results/enumerative-combinatorics/wave-34-3-descent-set-odd-count/PROOF.md) | W34.3 | ⚙️ | [✓](../../review/reports/wave-34-3.md) |
-| **419.** | [The asymptotic for doubly alternating permutations](../../results/enumerative-combinatorics/wave-34-7-doubly-alternating-asymptotic/PROOF.md) | W34.7 | ⚙️ | [✓](../../review/reports/wave-34-7.md) |
-| **425.** | [Counting fixed points of the double fundamental bijection](../../partials/r188-double-fundamental-bijection/PROOF.md) | R188 | ⚙️ | - |
-| **426.** | [No single poset pattern counts marked ternary compositions](../../results/enumerative-combinatorics/wave-10-8-ternary-composition-levels-no-pop/PROOF.md) | W10.8 | ⬜ | [✓](../../review/reports/wave-10-8.md) |
-| **429.** | [An exact recurrence for Williams's cyclic edge labels](../../results/enumerative-combinatorics/wave-53-2-williams-cyclic-labelings/PROOF.md) | W53.2 | ⚙️ | [✓](../../review/reports/wave-53-2.md) |
-| **429.** | [The four-record enumerator of alternating permutations](../../results/enumerative-combinatorics/wave-56-1-four-records-on-alternating-permutations/PROOF.md) | W56.1 | ⚙️ | [✓](../../review/reports/wave-56-1.md) |
-| **429.** | [Balanced binary arrays: asymptotic with its first correction](../../results/enumerative-combinatorics/wave-12-7-six-column-margins/PROOF.md) | W12.7 | ⚙️ | [✓](../../review/reports/wave-12-7.md) |
-| **429.** | [Mean counts of 132 and 312 patterns in (12;1→3)-avoiders](../../results/enumerative-combinatorics/wave-51-1-fu-yang-arrow-avoider-triple-series/PROOF.md) | W51.1 | ⚙️ | [✓](../../review/reports/wave-51-1.md) |
-| **433.** | [Which composition ideals have the same subword enumerator?](../../self-posed/wave-32-1-composition-ideal-enumerator-classification/PROOF.md) | W32.1 | ⚙️ | [✓](../../review/reports/wave-32-1.md) |
+| **418.** | [Bounded signed displacement admits no higher R-match](../../results/enumerative-combinatorics/wave-10-7-signed-displacement-no-pop-match/PROOF.md) | W10.7 | ⚙️ | [✓](../../review/reports/wave-10-7.md) |
+| **418.** | [An exact two-rank formula for the number of odd descent-set counts](../../results/enumerative-combinatorics/wave-34-3-descent-set-odd-count/PROOF.md) | W34.3 | ⚙️ | [✓](../../review/reports/wave-34-3.md) |
+| **418.** | [The asymptotic for doubly alternating permutations](../../results/enumerative-combinatorics/wave-34-7-doubly-alternating-asymptotic/PROOF.md) | W34.7 | ⚙️ | [✓](../../review/reports/wave-34-7.md) |
+| **424.** | [Counting fixed points of the double fundamental bijection](../../partials/r188-double-fundamental-bijection/PROOF.md) | R188 | ⚙️ | - |
+| **425.** | [No single poset pattern counts marked ternary compositions](../../results/enumerative-combinatorics/wave-10-8-ternary-composition-levels-no-pop/PROOF.md) | W10.8 | ⬜ | [✓](../../review/reports/wave-10-8.md) |
+| **428.** | [An exact recurrence for Williams's cyclic edge labels](../../results/enumerative-combinatorics/wave-53-2-williams-cyclic-labelings/PROOF.md) | W53.2 | ⚙️ | [✓](../../review/reports/wave-53-2.md) |
+| **428.** | [The four-record enumerator of alternating permutations](../../results/enumerative-combinatorics/wave-56-1-four-records-on-alternating-permutations/PROOF.md) | W56.1 | ⚙️ | [✓](../../review/reports/wave-56-1.md) |
+| **428.** | [Balanced binary arrays: asymptotic with its first correction](../../results/enumerative-combinatorics/wave-12-7-six-column-margins/PROOF.md) | W12.7 | ⚙️ | [✓](../../review/reports/wave-12-7.md) |
+| **428.** | [Mean counts of 132 and 312 patterns in (12;1→3)-avoiders](../../results/enumerative-combinatorics/wave-51-1-fu-yang-arrow-avoider-triple-series/PROOF.md) | W51.1 | ⚙️ | [✓](../../review/reports/wave-51-1.md) |
+| **432.** | [Which composition ideals have the same subword enumerator?](../../self-posed/wave-32-1-composition-ideal-enumerator-classification/PROOF.md) | W32.1 | ⚙️ | [✓](../../review/reports/wave-32-1.md) |
 | | **Tier 14. Companions and limited advances** (4) | | | |
-| **438.** | [Exact enumeration of the size-five equal-line-sum triangular arrays](../../results/enumerative-combinatorics/wave-12-5-triangular-arrays-exact/PROOF.md) | W12.5 | ⚙️ | [✓](../../review/reports/wave-12-5.md) |
-| **441.** | [The maximum letter at position j of the least necklace rotation](../../bijections-and-methods/wave-44-7-necklace-fixed-max-position/PROOF.md) | W44.7 | ⚙️ | [✓](../../review/reports/wave-44-7.md) |
-| **441.** | [The dyadic block formula and the A078121 row identity](../../bijections-and-methods/wave-50-1-non-squashing-dyadic-row-polynomials/PROOF.md) | W50.1 | ⚙️ | [✓](../../review/reports/wave-50-1.md) |
-| **445.** | [Finite-size reversal in the Mallows fixed-point curve](../../self-posed/wave-49-5-mallows-odd-finite-nonmonotonicity/PROOF.md) | W49.5 | ⬜ | [✓](../../review/reports/wave-49-5.md) |
+| **437.** | [Exact enumeration of the size-five equal-line-sum triangular arrays](../../results/enumerative-combinatorics/wave-12-5-triangular-arrays-exact/PROOF.md) | W12.5 | ⚙️ | [✓](../../review/reports/wave-12-5.md) |
+| **440.** | [The maximum letter at position j of the least necklace rotation](../../bijections-and-methods/wave-44-7-necklace-fixed-max-position/PROOF.md) | W44.7 | ⚙️ | [✓](../../review/reports/wave-44-7.md) |
+| **440.** | [The dyadic block formula and the A078121 row identity](../../bijections-and-methods/wave-50-1-non-squashing-dyadic-row-polynomials/PROOF.md) | W50.1 | ⚙️ | [✓](../../review/reports/wave-50-1.md) |
+| **444.** | [Finite-size reversal in the Mallows fixed-point curve](../../self-posed/wave-49-5-mallows-odd-finite-nonmonotonicity/PROOF.md) | W49.5 | ⬜ | [✓](../../review/reports/wave-49-5.md) |

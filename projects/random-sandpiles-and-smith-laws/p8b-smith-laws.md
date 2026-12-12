@@ -2,6 +2,8 @@
 
 **Research draft, 12 December 2026.** Proposed result, unrefereed. The graph supplies both its adjacency matrix and all of the diagonal perturbations below. The sampling time can depend on the entire edge process.
 
+For the parity correction at the prime two see [Mészáros, §8, Lemmas 8.11–8.12](https://arxiv.org/abs/1806.03736), crediting Wood. The point here is the joint law of several pencils from one graph, including at the random hitting time.
+
 ## 1. Statement
 
 Attach independent uniform $[0,1]$ clocks to the edges of the complete graph on $n$ vertices. Include each edge when its clock rings. Stop at the first time $\tau$ with no isolated vertices. Let $A$ be the adjacency matrix at that time and $D$ the diagonal degree matrix. Fix finitely many triples $(p_i,a_i,b_i)$ with $p_i$ prime and $a_i,b_i$ integers. Impose two restrictions.

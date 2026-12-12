@@ -9,7 +9,7 @@
 | # | Result | ID | Status | ✓ |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 2. Landmark results** (1) | | | |
-| **16.** | [The Erdős–Rothschild book problem with a linear edge deficit](../../projects/extremal-booksize/p7a-linear-deficit.md) | P7a | ⬜ | - |
+| **15.** | [The Erdős–Rothschild book problem with a linear edge deficit](../../projects/extremal-booksize/p7a-linear-deficit.md) | P7a | ⬜ | - |
 | | **Tier 3. Distinguished results** (1) | | | |
 | **45.** | [The first transitions in the Erdős–Rothschild booksize problem](../../projects/extremal-booksize/p7b-transitions.md) | P7b | ⬜ | - |
 | | **Tier 4. Flagships** (6) | | | |
@@ -112,13 +112,13 @@
 | **405.** | [A sharp count and parity correction for reverse-complement windows](../../self-posed/wave-49-3-reverse-complement-window-probability/PROOF.md) | W49.3 | ⬜ | [✓](../../review/reports/wave-49-3.md) |
 | **409.** | [The Hopkins–Weiler hill inequality: when it is strict](../../results/graphs-and-algorithms/wave-5-5-poset-hill-strictness/PROOF.md) | W5.5 | ⚙️ | [✓](../../review/reports/wave-5-5.md) |
 | | **Tier 13. Narrow exact results** (5) | | | |
-| **422.** | [The domination number of C(269;1,12) is 56](../../results/graphs-and-algorithms/wave-49-8-circulant-jump12-exact-on-4-mod-5/PROOF.md) | W49.8 | 🖥️ | [✓](../../review/reports/wave-49-8.md) |
-| **422.** | [The exact multiset dimension of height-four king strips](../../results/graphs-and-algorithms/wave-52-5-king-strips-height-four/PROOF.md) | W52.5 | 🖥️ | [✓](../../review/reports/wave-52-5.md) |
-| **422.** | [A circulant that stays nonsingular after any vertex deletion](../../results/graphs-and-algorithms/wave-35-7-adjacency-determinant-every-vertex/PROOF.md) | W35.7 | ⚙️ | [✓](../../review/reports/wave-35-7.md) |
-| **427.** | [Closed-form local multiset dimension of bare theta graphs](../../results/graphs-and-algorithms/wave-52-4-bicyclic-local-multiset/PROOF.md) | W52.4 | 🖥️ | [✓](../../review/reports/wave-52-4.md) |
-| **427.** | [Minimizing bipartite list-edge-coloring counts by opposite nesting](../../self-posed/wave-58-2-oppositely-nested-vertex-palettes/PROOF.md) | W58.2 | ⬜ | [✓](../../review/reports/wave-58-2.md) |
+| **421.** | [The domination number of C(269;1,12) is 56](../../results/graphs-and-algorithms/wave-49-8-circulant-jump12-exact-on-4-mod-5/PROOF.md) | W49.8 | 🖥️ | [✓](../../review/reports/wave-49-8.md) |
+| **421.** | [The exact multiset dimension of height-four king strips](../../results/graphs-and-algorithms/wave-52-5-king-strips-height-four/PROOF.md) | W52.5 | 🖥️ | [✓](../../review/reports/wave-52-5.md) |
+| **421.** | [A circulant that stays nonsingular after any vertex deletion](../../results/graphs-and-algorithms/wave-35-7-adjacency-determinant-every-vertex/PROOF.md) | W35.7 | ⚙️ | [✓](../../review/reports/wave-35-7.md) |
+| **426.** | [Closed-form local multiset dimension of bare theta graphs](../../results/graphs-and-algorithms/wave-52-4-bicyclic-local-multiset/PROOF.md) | W52.4 | 🖥️ | [✓](../../review/reports/wave-52-4.md) |
+| **426.** | [Minimizing bipartite list-edge-coloring counts by opposite nesting](../../self-posed/wave-58-2-oppositely-nested-vertex-palettes/PROOF.md) | W58.2 | ⬜ | [✓](../../review/reports/wave-58-2.md) |
 | | **Tier 14. Companions and limited advances** (4) | | | |
-| **435.** | [Signed Eulerian subgraphs of two directed Hamiltonian cycles](../../partials/wave-6-5-hamiltonian-eulerian-exact-mean/PROOF.md) | W6.5 | ⚙️ | [✓](../../review/reports/wave-6-5.md) |
-| **435.** | [Finite extremal obstructions for the distinguishing index](../../partials/wave-49-7-distinguishing-index-extremal-core/PROOF.md) | W49.7 | 🖥️ | [✓](../../review/reports/wave-49-7.md) |
-| **438.** | [Complex minimum semidefinite rank 15 for the STS(9) incidence graph](../../results/graphs-and-algorithms/wave-32-8-deaett-hall-affine-plane-minimum-rank/PROOF.md) | W32.8 | ⚙️ | [✓](../../review/reports/wave-32-8.md) |
-| **451.** | [Verifying split-graph hardness for connected vertex orderings](../../results/graphs-and-algorithms/wave-41-7-sweepout-counting-hardness/PROOF.md) | W41.7 | ⚙️ | [✓](../../review/reports/wave-41-7.md) |
+| **434.** | [Signed Eulerian subgraphs of two directed Hamiltonian cycles](../../partials/wave-6-5-hamiltonian-eulerian-exact-mean/PROOF.md) | W6.5 | ⚙️ | [✓](../../review/reports/wave-6-5.md) |
+| **434.** | [Finite extremal obstructions for the distinguishing index](../../partials/wave-49-7-distinguishing-index-extremal-core/PROOF.md) | W49.7 | 🖥️ | [✓](../../review/reports/wave-49-7.md) |
+| **437.** | [Complex minimum semidefinite rank 15 for the STS(9) incidence graph](../../results/graphs-and-algorithms/wave-32-8-deaett-hall-affine-plane-minimum-rank/PROOF.md) | W32.8 | ⚙️ | [✓](../../review/reports/wave-32-8.md) |
+| **450.** | [Verifying split-graph hardness for connected vertex orderings](../../results/graphs-and-algorithms/wave-41-7-sweepout-counting-hardness/PROOF.md) | W41.7 | ⚙️ | [✓](../../review/reports/wave-41-7.md) |

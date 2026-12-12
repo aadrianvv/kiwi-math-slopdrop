@@ -1,5 +1,7 @@
 # Large holes in even-dimensional k-convex point sets
 
+[Bárány and Károlyi, Theorem 14 and discussion](https://www.renyi.hu/~barany/cikkek/85.pdf) explain the obstacle to extending the odd-dimensional triangulation argument. A check of higher-dimensional hole papers from 2019–2026 included [Conlon and Lim](https://arxiv.org/abs/2108.07087) on hole-free supersets and [Balko, Scheucher and Valtr](https://arxiv.org/abs/2111.12533) on random sets. Neither gives the even-dimensional guarantee for $k$-convex sets considered here.
+
 Pavel Valtr, [A Sufficient Condition for the Existence of Large Empty Convex Polygons](https://doi.org/10.1007/s00454-002-2898-x), *Discrete & Computational Geometry* 28 (2002), 671–682, conjectures immediately after Theorem 2 on page 672 that his theorem holds in every dimension $d\ge2$. He proves it in the plane and in every odd dimension $d\ge3$. We give a proposed proof for the remaining dimensions.
 
 **Theorem.** Fix $d=2m\ge4$, $k\ge0$ and $n$. Every sufficiently large finite set $P\subset\mathbb R^d$ in general position such that each simplex on $d+1$ points of $P$ contains at most $k$ further points of $P$ contains an $n$-hole. That is, there are $n$ points in convex position whose convex hull contains no further point of $P$.

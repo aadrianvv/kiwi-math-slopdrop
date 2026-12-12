@@ -12,8 +12,8 @@ Uniform control in dimension and point count gains value from exact regimes. The
 
 | # | Result | ID | Status | ✓ |
 |---:|:---|:---:|:---:|:---:|
-| | **Tier 3. Distinguished results** (1) | | | |
-| **21.** | [A uniform bound for quantitative lattice Helly numbers](../../projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ⬜ | - |
+| | **Tier 2. Landmark results** (1) | | | |
+| **20.** | [A uniform bound for quantitative lattice Helly numbers](../../projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ⬜ | - |
 | | **Tier 4. Flagships** (2) | | | |
 | **68.** | [Exact quantitative lattice Helly numbers for 2 ≤ k ≤ d + 1](../../projects/quantitative-helly-numbers/p9b-exact-small-counts.md) | P9b | ⬜ | - |
 | **80.** | [Sublinear quantitative Helly bounds at finite planar Helly number](../../projects/quantitative-helly-numbers/p9d-planar-sets.md) | P9d | ⬜ | - |

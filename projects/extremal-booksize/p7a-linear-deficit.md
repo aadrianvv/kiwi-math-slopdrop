@@ -1,6 +1,6 @@
 # The Erdős–Rothschild book problem at a linear edge deficit
 
-Let $\gamma(n,c)$ be the minimum booksize (maximum edge codegree) among simple graphs on $n$ vertices with **every edge in a triangle** and more than $n^2/4-cn$ edges. We determine the function $\sigma(c)$ asked for in [Bollobás and Nikiforov, §4, pp. 7–8](https://arxiv.org/pdf/math/0405080#page=7), following [Erdős (1988), pp. 90–91](https://users.renyi.hu/~p_erdos/1988-27.pdf#page=10). We also obtain a second term, which can occur even when the leading coefficient stays constant.
+Let $\gamma(n,c)$ be the minimum booksize (maximum edge codegree) among simple graphs on $n$ vertices with **every edge in a triangle** and more than $n^2/4-cn$ edges. We determine the function $\sigma(c)$ asked for in [Bollobás and Nikiforov, §4, pp. 7–8](https://arxiv.org/pdf/math/0405080#page=7), following [Erdős (1988), pp. 90–91](https://users.renyi.hu/~p_erdos/1988-27.pdf#page=10). Erdős credits the near-extremal square-array construction to a modification of an argument of Alon. We also obtain a second term, which can occur even when the leading coefficient stays constant.
 
 For positive integers $r$ define
 $$

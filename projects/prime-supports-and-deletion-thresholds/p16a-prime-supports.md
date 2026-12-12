@@ -2,7 +2,7 @@
 
 In [Erdős, *Some applications of graph theory to number theory* (1970)](https://users.renyi.hu/~p_erdos/1970-20.pdf), pp. 138–144, let $f(k,n)$ be the least $r$ such that every set of $k$ distinct positive integers at most $n$ contains more than $r$ integers supported on a common set of $r$ primes. We will obtain an upper bound with an exact number of primes independent of the family. A small witness need not obviously extend to a prescribed larger size.
 
-Erdős treats $k=\pi(n)+1$ with Straus, as well as $k\sim cn$. On p. 144 just after (31) he asks about $\pi(n)+1<k=o(n)$. This is [Erdős problem 983, general part](https://www.erdosproblems.com/983).
+Erdős treats $k=\pi(n)+1$ with Straus, as well as $k\sim cn$. On p. 144 just after (31) he asks about $\pi(n)+1<k=o(n)$. This is [Erdős problem 983, general part](https://www.erdosproblems.com/983). Priority for some companion estimates at and below the cube-root scale [remains unresolved](supporting/support/PRIORITY.md#possible-overlap-on-small-excess).
 
 Put $t=k-\pi(n)$. For $t=n^{\theta+o(1)}$, $0\le\theta\le1$, define
 $$
