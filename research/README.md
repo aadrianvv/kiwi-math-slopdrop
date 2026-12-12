@@ -414,7 +414,7 @@ The [grid proof](early/grids/PROOF.md) proposes a uniform asymptotic for the log
 
 ## 83. Uniform quadratic discrepancy and fixed perturbations
 
-The [uniform metric estimate](early/quadratics/PROOF.md) addresses the shifted-window problem studied by [Chen and Shparlinski](https://arxiv.org/abs/1903.07330). For almost every quadratic coefficient, arbitrary linear and constant terms are allowed simultaneously, with $ND_N\ll\sqrt N(\log N)^d$ in dimension $d$. In one dimension, for each fixed sequence $c_n$, the drafts give upper and lower bounds within logarithms of $\sqrt N$ for all large $N$ for [a random quadratic plus $c_n$](early/quadratics/perturbation.md), even with [only the leading coefficient random](early/quadratics/onereal.md). See [scope and priority](early/quadratics/sources.md).
+The [uniform metric estimate](early/quadratics/PROOF.md) addresses the shifted-window problem studied by [Chen and Shparlinski](https://arxiv.org/abs/1903.07330). For almost every quadratic coefficient, arbitrary linear and constant terms are allowed simultaneously, with $ND_N\ll\sqrt N(\log N)^d$ in dimension $d$. In one dimension, for each fixed sequence $c_n$, the drafts give upper and lower bounds within logarithms of $\sqrt N$ for all large $N$ for [a random quadratic plus $c_n$](early/quadratics/perturbation.md), even with [only the leading coefficient random](early/quadratics/onereal.md). [Harmonic selection](early/quadratics/harmonics.md) reduces the lower-bound losses. The [optimization argument](early/quadratics/harmonic-optimum.md) concerns those estimates alone. See [scope and priority](early/quadratics/sources.md).
 
 ## 84. Avoiding leadership among Brownian walkers
 
