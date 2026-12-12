@@ -56,3 +56,5 @@ $$
  f(\pi(n)+t,n)\le f(\pi(n)+t',n)\ll e^{D'}\ll\sqrt{LJ}\asymp Q\log Q.
 $$
 This argument includes the boundary where the upper estimate of [the critical window](alteration.md) no longer applies. If $U\le\sqrt{LJ}$, pass to a subsequence with $U/\sqrt{LJ}\to c\in(0,1]$ in this last case. The [transition equivalent](alteration.md) gives $f\asymp Q$. The preceding $U=o(\sqrt{LJ})$ case proves the same assertion when the limit is zero.
+
+See [the inner-window estimates](window.md) for the residual gap and the [restricted-reservoir theorem](reservoir-obstruction.md) for a limitation on one way of closing it. The latter does not determine the unrestricted constant.
