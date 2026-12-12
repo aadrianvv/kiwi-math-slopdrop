@@ -322,6 +322,12 @@ For [Larcher’s Problems 2–3](https://arxiv.org/abs/1407.2380), the [digital 
 
 Let $P(n,n)$ be the chance that two independent uniform permutations of $n$ letters have equal order. The [dyadic argument](early/orders/PROOF.md) proposes a constant plus $O_\epsilon(X^{-1/2+\epsilon})$ for the mean of $n^2P(n,n)$ over $n\le X$. [Godin’s original conjecture](https://mathoverflow.net/q/230276) was disproved in 2018. We count only the quantitative refinement. The qualitative law can also be obtained from [Beker’s estimates](https://arxiv.org/abs/2605.15063).
 
+## 62. Increasing subsequences and monotone restrictions (2014–16)
+
+For Angel, Balka and Peres, Question 5.1, the [occupation estimate](early/walks/PROOF.md) and [refinement](early/walks/extra.md) propose an upper bound $O_X(\sqrt n\log^2 n)$ in expectation. The simple walk has a known lower bound of order $\sqrt n\log n$.
+
+For Question 5.2 and the related Brownian questions the [fixed-dimensional argument](early/walks/exponent.md) identifies a common exponent $\gamma_d$ for simple walks and the maximum Hausdorff dimension of a coordinatewise nondecreasing restriction of Brownian motion. The [high-dimensional argument](early/walks/high.md) gives $\gamma_d\sim 1/d$ and matching first-order exponent bounds for general centered walks with identity covariance. The exact values in dimensions $d\ge2$ remain open here. See the [source notes](early/walks/PRIOR.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.

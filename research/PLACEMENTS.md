@@ -19,6 +19,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Joint Smith laws at a stopping time](algebranew/hitting.md) | Joint independence for sparse graph matrix pencils at connectivity, including the clock, with a parity correction at two. |
 | 1 | [Arithmetic decorrelation after exact edge additions](algebranew/refresh.md) | Every diverging gap suffices for fixed observations over a subquadratic horizon. A finite-gap sandpile moment detects the remaining dependence. |
 | 1 | [Uniform quantitative lattice Helly bound](geom26/all.md) | Proposed answer to Averkov et al., Question 2, for all dimensions and counts. Supersedes the partial estimate previously at #23. |
+| 1 | [Multidimensional walks and Brownian restrictions](early/walks/high.md) | Common exponent for simple walks and the maximum Hausdorff dimension, with high-dimensional equivalent $1/d$. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 2 | [Optimal star discrepancy with Poisson correlations](dynamics26/PROOF.md) | Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. |
@@ -26,6 +27,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Even cycles versus wheels](early/cycles/PROOF.md) | The exact Ramsey number with any shorter or equal even rim for all sufficiently large cycle lengths. Includes a star-critical result for strictly shorter rims. |
 | 2 | [Large holes in even dimensions](early/holes/valtr.md) | Proposed completion of Valtr’s 2002 conjecture, with a closed-hull extension to bounded unions without general position. |
 | 2 | [Typical discrepancy of random digital nets](early/larcher/uniform.md) | Larcher’s Problem 2 in the finite interpretation, including all confidence levels, prime bases and fixed dimensions at least two. |
+| 2 | [Increasing subsequences of centered walks](early/walks/extra.md) | Angel–Balka–Peres Question 5.1 for finite positive variance, with expectation $O_X(\sqrt n\log^2 n)$. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |
