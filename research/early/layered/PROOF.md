@@ -7,7 +7,7 @@ $$
  B_n=(n!)^{1-1/d}\big((d a)^{1/d}+o(1)\big)^n,
  \qquad a=\prod_{i:r_i>0}\frac{(r_i/d)^{r_i}}{r_i!}.                  \tag{1}
 $$
-When all $r_i\ge1$ we give a relative equivalent below. In this case the argument also shows that almost every avoider avoids even if the labels of the groups in an occurrence need not be distinct.
+When all $r_i\ge1$ we give a relative equivalent below. The [general relative equivalent](singletons.md) includes singleton blocks. In the case below the argument also shows that almost every avoider avoids even if the labels of the groups in an occurrence need not be distinct.
 
 ## 1. The capped count
 

@@ -634,15 +634,15 @@ For the direction raised by [Allaart and Allen (2018)](https://arxiv.org/abs/181
 
 ## 135. Avoiding layered partitions
 
-The [counting proof](early/layered/PROOF.md) addresses the exponential factor question of [Gunby and Pálvölgyi (2017), §10](https://arxiv.org/abs/1707.07809) for layered patterns with the number of elements minus the number of blocks at least two. When each block has size at least two, the proof gives a relative equivalent via a comparison to words with caps on local multiplicities.
+The [counting proof](early/layered/PROOF.md) addresses the exponential factor question of [Gunby and Pálvölgyi (2017), §10](https://arxiv.org/abs/1707.07809) for layered patterns with the number of elements minus the number of blocks at least two. The [extended relative equivalent](early/layered/singletons.md) includes singleton blocks and is invariant under reordering the layers.
 
 ## 136. Volumes of high-dimensional Poisson cells
 
-The [zero-cell analysis](early/poisson/poisson.md) treats the variance ranges left open in [Hörrmann et al. (2014), Corollary 3.16](https://arxiv.org/abs/1403.8017) and identifies a lognormal transition. A [linear-exponent argument](early/poisson/voronoi.md) gives a Gaussian limit for the volume of the typical Poisson–Voronoi cell. The [literature notes](early/poisson/poisson-prior.md) credit previous variance estimates.
+The [zero-cell analysis](early/poisson/poisson.md) treats the variance ranges left open in [Hörrmann et al. (2014), Corollary 3.16](https://arxiv.org/abs/1403.8017) and identifies a lognormal transition. A [linear-exponent argument](early/poisson/voronoi.md) gives a Gaussian limit for the volume of the typical Poisson–Voronoi cell. The [shape extension](early/poisson/partial.md) gives partial-volume limits and a joint approximation of centroid and trace-free covariance by a Gaussian vector and a Gaussian orthogonal ensemble matrix. The [literature notes](early/poisson/poisson-prior.md) credit previous variance estimates.
 
 ## 137. Supermarket queues in heavy traffic
 
-For [Eschenfeldt and Gamarnik (2016), §3](https://arxiv.org/abs/1610.03522), the [stationary estimates](early/queues/PROOF.md) give the short-queue limits and the shifted profile with the lattice correction. The [Gaussian limit](early/queues/CLT.md) for the total number of jobs has an explicit phase-dependent scaling. See the [scope and sources](early/queues/PRIOR.md) for previous traffic regimes.
+For [Eschenfeldt and Gamarnik (2016), §3](https://arxiv.org/abs/1610.03522), the [stationary estimates](early/queues/PROOF.md) give the short-queue limits and the shifted profile with the lattice correction. The [Gaussian limit](early/queues/CLT.md) for the total number of jobs has an explicit phase-dependent scaling. The [stationary profile](early/queues/profile.md) fluctuates along one direction, with an Ornstein–Uhlenbeck limit for the total on a longer time scale. See the [scope and sources](early/queues/PRIOR.md) for previous traffic regimes.
 
 ## Reproduction and overlap checks
 

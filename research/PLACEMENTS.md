@@ -53,7 +53,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Zeros of random harmonic polynomials](early/liwei/harmonic.md) | Equal-degree Li–Wei variance has order $n^2\log n$, contradicting the 2014 conjecture. [Matching upper bound](early/liwei/harmonic-upper.md). |
 | 1 | [Hamming weights in arbitrary affine bases](early/bands/mixtures.md) | Gaussian mixtures, [attainable limits](early/bands/converse.md), sharp central overlap and the square-root deficit case of Green’s Hamming-ball question for all fixed numbers of bases. |
 | 1 | [Poisson zero-cell transition](early/poisson/poisson.md) | Missing variance regimes in Corollary 3.16 of Hörrmann et al., with Gaussian, lognormal and vanishing limits across a logarithmic window. |
-| 1 | [Fixed-choice supermarket queues](early/queues/PROOF.md) | Sharp expected Wasserstein error, exact condition for convergence, relative short-queue estimates and [Gaussian fluctuations](early/queues/CLT.md) throughout heavy traffic with diverging spare capacity. |
+| 1 | [Fixed-choice supermarket queues](early/queues/PROOF.md) | Sharp expected Wasserstein error, exact condition for convergence, relative short-queue estimates and [Gaussian fluctuations](early/queues/CLT.md) with a [slow diffusion limit](early/queues/profile.md) throughout heavy traffic with diverging spare capacity. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 2 | [Optimal star discrepancy with Poisson correlations](dynamics26/PROOF.md) | Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. |
@@ -78,6 +78,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Random perturbations of a planar center](early/cycles/cycles.md) | Two conjectures of Lundberg and a [two-term mean](early/cycles/beyond.md) for positive perturbations in disks of radius greater than one. |
 | 2 | [Extremal tanglegrams](early/tangle/arbitrary.md) | Linear order of the minimum crossing deficit for every size. Supersedes the power-of-two result at #15. |
 | 2 | [Typical Poisson–Voronoi cell](early/poisson/voronoi.md) | High-dimensional central limit theorem at the exponentially small fluctuation scale, including all fixed positive ratios of distance exponent to section dimension. |
+| 2 | [Poisson cell shape fluctuations](early/poisson/partial.md) | Partial-volume process, joint Gaussian approximation of centroid and trace-free covariance, and a Tracy–Widom law for its largest eigenvalue. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |
@@ -93,7 +94,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 3 | [Affine expansion on a prime field](early/affine/PROOF.md) | Sharp spectral and set expansion estimates for short maps, including the distinction between mean and maximum. |
 | 3 | [Minimal strong digraphs](early/digraph/digraph.md) | Linear correction in the log count, a [relative estimate and transition](early/digraph/triangle-fans.md) near the maximum arc count, and an [ordered degree profile](early/digraph/typical.md) for a typical graph. |
 | 3 | [Recovering full information from walk ranks](early/rankwalk/PROOF.md) | The relative-rank and full-information Robbins values have a common Brownian limit. A finite rule approximates it across increment laws. |
-| 3 | [Layered set partition avoidance](early/layered/PROOF.md) | Exponential factor for all layered patterns of defect at least two, relative asymptotic without singleton blocks. |
+| 3 | [Layered set partition avoidance](early/layered/PROOF.md) | [Relative asymptotic](early/layered/singletons.md) for all layered patterns of defect at least two, invariant under layer permutations. |
 | 4 | [First-order Mahler numbers](transcendence/PROOF.md) | Rationality and base independence in the affine inhomogeneous case. |
 | 4 | [Bipartite sandpile groups](algebranew/PROOF.md) | Remaining prime 2 case of FKSW Conjecture 1.3, joint law with degree residues and a determinacy obstruction. |
 | 4 | [Johnson metric dimension](extremal26/PROOF.md) | Leading coefficient with bounded error for every fixed subset size. Includes the explicit five-subset case. |
