@@ -40,7 +40,7 @@ Rigorous pruning, prior-art/scope triage, and repository organization and docume
 </table>
 <!-- generated:overview:end -->
 
-**Lean status by rank band.** This table counts the 267 ranked contributions, including the 25 groups from the three projects. It reflects whole-entry badges, not the number of individual clauses checked.
+**Lean status by rank band.** This table counts the 266 ranked contributions, including the 25 groups from the three projects. It reflects whole-entry badges, not the number of individual clauses checked.
 
 <!-- generated:rank-bands:begin -->
 <table>
@@ -50,7 +50,7 @@ Rigorous pruning, prior-art/scope triage, and repository organization and docume
 </thead>
 <tbody>
 <tr><td><a href="RANKING.md#band-1">1. Flagships</a></td><td align="right"><b>10</b></td><td align="right">0</td><td align="right">2</td><td align="right">0</td><td align="right">8</td></tr>
-<tr><td><a href="RANKING.md#band-2">2. Major advances</a></td><td align="right"><b>28</b></td><td align="right">9</td><td align="right">3</td><td align="right">0</td><td align="right">16</td></tr>
+<tr><td><a href="RANKING.md#band-2">2. Major advances</a></td><td align="right"><b>28</b></td><td align="right">8</td><td align="right">3</td><td align="right">0</td><td align="right">17</td></tr>
 <tr><td><a href="RANKING.md#band-3">3. Strong general results</a></td><td align="right"><b>40</b></td><td align="right">21</td><td align="right">2</td><td align="right">2</td><td align="right">15</td></tr>
 <tr><td><a href="RANKING.md#band-4">4. Strong scoped advances</a></td><td align="right"><b>21</b></td><td align="right">12</td><td align="right">6</td><td align="right">1</td><td align="right">2</td></tr>
 <tr><td><a href="RANKING.md#band-5">5. Strong specialized results</a></td><td align="right"><b>22</b></td><td align="right">21</td><td align="right">0</td><td align="right">0</td><td align="right">1</td></tr>
@@ -60,7 +60,7 @@ Rigorous pruning, prior-art/scope triage, and repository organization and docume
 <tr><td><a href="RANKING.md#band-9">9. Focused refinements</a></td><td align="right"><b>29</b></td><td align="right">28</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="RANKING.md#band-10">10. Narrow exact results</a></td><td align="right"><b>14</b></td><td align="right">14</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="RANKING.md#band-11">11. Companions and limited advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>All ranked contributions</b></td><td align="right"><b>266</b></td><td align="right">194</td><td align="right">22</td><td align="right">5</td><td align="right">45</td></tr>
+<tr><td><b>All ranked contributions</b></td><td align="right"><b>266</b></td><td align="right">193</td><td align="right">22</td><td align="right">5</td><td align="right">46</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -76,7 +76,7 @@ The first three all mean that Lean formalization has not started; both tables ab
 
 ### All results by rank
 
-One line per ranked contribution: 242 standalone entries and 25 contribution groups from the three projects. Sources, scope and prior-work credit for each are in [`RANKING.md`](RANKING.md); bands carry more weight than small differences in rank.
+One line per ranked contribution: 241 standalone entries and 25 contribution groups from the three projects. Sources, scope and prior-work credit for each are in [`RANKING.md`](RANKING.md); bands carry more weight than small differences in rank.
 
 <!-- generated:ranking:begin -->
 | Result | ID | St. | Rev. |
@@ -102,7 +102,7 @@ One line per ranked contribution: 242 standalone entries and 25 contribution gro
 | **17.** [Equality of binary linear-code weight enumerators is C_=P-complete](results/algebra-and-coding/wave-41-8-binary-weight-enumerator-equality/PROOF.md) | W41.8 | 🟡 | [✓](review/reports/wave-41-8.md) |
 | **17.** [A negative answer to Elizalde–Noy Question 7.2](results/enumerative-combinatorics/wave-5-6-consecutive-avoidance-not-entire/PROOF.md) | W5.6 | ✅ | [✓](review/reports/wave-5-6.md) |
 | **17.** [Exact minimum degree-6 monomial cover for all n (Merino et al. Conj. 5.6)](results/discrete-geometry-and-tilings/audit-2-3-sextic-minimum-monomial-covers/PROOF.md) | A·2.3 | ✅ | [✓](review/reports/audit-2-3.md) |
-| **20.** [Speyer’s nominal penultimate coefficient in every rank](projects/speyer-g-polynomial-and-panzer-n2/proofs/penultimate.md) | P2b | ⚙️ | [✓](review/reports/p2b.md) |
+| **20.** [Speyer’s nominal penultimate coefficient in every rank](projects/speyer-g-polynomial-and-panzer-n2/proofs/penultimate.md) | P2b | ✅ | [✓](review/reports/p2b.md) |
 | **21.** [Exact iff onset for monic p-adic polynomial root-count stabilization (MO 515610 Q2)](results/algebra-and-coding/audit-a3-monic-padic-root-stabilization/PROOF.md) | A·A3 | ✅ | [✓](review/reports/audit-a3.md) |
 | **21.** [The zero-radius forest theorem and an exact singleton law](results/analysis-probability-and-optimization/wave-51-2-berzunza-ojeda-janson-zero-radius-forests/PROOF.md) | W51.2 | ✅ | [✓](review/reports/wave-51-2.md) |
 | **23.** [A diameter bound for multicolored Sperner simplices](results/posets-and-topology/wave-4-5-sperner-multicolor-proof/PROOF.md) | W4.5 | ✅ | [✓](review/reports/wave-4-5.md) |
@@ -441,4 +441,4 @@ Out of courtesy to authors of very recent preprints (Oct–Dec 2026, `arXiv:2610
 
 Proofs and text are released under **CC BY 4.0**; code and verification scripts under **MIT**. The full terms are in [`LICENSE`](LICENSE).
 
-For full transparency, [`METHODOLOGY.md`](METHODOLOGY.md) describes how the results were generated and triaged, [`EXCLUSIONS.md`](EXCLUSIONS.md) lists everything omitted, and [`catalog.tsv`](catalog.tsv) is a single machine-readable index of all 252 public entries.
+For full transparency, [`METHODOLOGY.md`](METHODOLOGY.md) describes how the results were generated and triaged, [`EXCLUSIONS.md`](EXCLUSIONS.md) lists everything omitted, and [`catalog.tsv`](catalog.tsv) is a single machine-readable index of all 244 public entries.

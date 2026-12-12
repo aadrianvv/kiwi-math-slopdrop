@@ -26,7 +26,7 @@ Entries in this field that are filed in other folders (partial theorems, self-po
 | Rank | ID | Result | Folder | Status | Review |
 |---:|---|---|---|:---:|:---:|
 | 7 | P2a | [Speyer’s quadratic coefficient in every rank](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/quadratic.md) | `projects/` | ✅ | [✓](../../review/reports/p2a.md) |
-| 20 | P2b | [Speyer’s nominal penultimate coefficient in every rank](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/penultimate.md) | `projects/` | ⚙️ | [✓](../../review/reports/p2b.md) |
+| 20 | P2b | [Speyer’s nominal penultimate coefficient in every rank](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/penultimate.md) | `projects/` | ✅ | [✓](../../review/reports/p2b.md) |
 | 59 | P2c | [Low-rank Speyer positivity through five; cubic through six](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/low-rank.md) | `projects/` | ⚙️ | [✓](../../review/reports/p2c.md) |
 | 72 | P2d | [Panzer’s second invariant for three graph families](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/panzer-n2.md) | `projects/` | 🖥️ | [✓](../../review/reports/p2d.md) |
 | 72 | P2e | [Clone-block, terminal-block and ordinary-flat identities](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/clone-recursion.md) | `projects/` | ⚙️ | [✓](../../review/reports/p2e.md) |
