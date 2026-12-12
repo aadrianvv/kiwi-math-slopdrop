@@ -96,6 +96,12 @@ def small_seaweeds(limit=8):
     for _ in range(limit):
         result = indecomp + mul(result, indecomp, dy=1)
     assert result == all_pairs
+    if limit >= 5:
+        assert [indecomp[n, 0] for n in range(1, 6)] == [1, 2, 6, 14, 34]
+    for n in range(2, limit + 1):
+        assert indecomp[n, n - 2] == 2  # defect one
+        assert all(all_pairs[n, j]**2 > all_pairs[n, j-1]*all_pairs[n, j+1]
+                   for j in range(1, n-1))
     print("All indices verified through size", limit)
 
 

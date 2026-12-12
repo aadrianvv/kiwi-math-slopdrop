@@ -40,7 +40,7 @@ The [earlier draft](additive/race-diameter.md) gives the weaker lower bound $H^{
 
 The [enumeration draft](enumeration/PROOF.md) proposes pure exponential asymptotics by parity for cyclic permutations avoiding 132 and 213. The computable growth constant lies strictly between 1.322 and 1.34. The limiting proportion of balanced permutations at even sizes and the limiting proportion ending in a singleton are positive. This would answer [Huang's Problem and Conjecture 5.1](https://arxiv.org/abs/1808.08462v2) and [Laudone's Question 4.13](https://arxiv.org/abs/2607.21466v1). A finite rational computation is part of the proof.
 
-The [seaweed companion](enumeration/SEAWEEDS.md) gives asymptotics at every fixed index and eventual strict log-concavity for indices up to a small positive fraction of the size. It uses the same decomposition at neighboring cuts.
+The [seaweed theorem](enumeration/MIDDLE.md) proposes strict log-concavity **at every interior index simultaneously for all sufficiently large sizes**. The [low-index](enumeration/SEAWEEDS.md) and [high-index](enumeration/HIGH.md) estimates also give asymptotics for fixed index and fixed defect. The interior argument shows that diagrams without a common cut are exponentially rare for every positive weight per cycle. [Lu's Conjecture 5.5](https://arxiv.org/abs/2610.25547v1) asks for weak log-concavity for every size, including any finite exceptions left by the asymptotic argument.
 
 ## Reproduction and overlap checks
 
