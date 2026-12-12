@@ -49,7 +49,7 @@ if [ "${3:-}" = --supplement ]; then
     cp "../../KiwiLean/$module.lean" "KiwiLean/$module.lean"
   done
   python3 replay_public_p3a.py KiwiLean.P3aConstants
-  python3 replay_closure.py ExactP3aMahlerRatio ExactP3aFiniteKernel MahlerFiniteBooleanTest P3aRadialTorsionJoint WeightedCoverSupport CoverExcessAccounting BasePrimeExcess P3aActualBasePrimes MahlerStateRootOrders P3aActualIntegralMultipliers MahlerIteratedRootFixing MahlerIntegralProduct P3aMahlerWeightedPolynomial P3aFullConstants CoverExcessFoldDecision P3aOnsetCandidateNumerators P3aOnsetShift P3aMahlerEffectivePrefix P3aOnsetUniqueness
+  python3 replay_closure.py ExactP3aMahlerRatio ExactP3aFiniteKernel MahlerFiniteBooleanTest P3aRadialTorsionJoint WeightedCoverSupport CoverExcessAccounting BasePrimeExcess P3aActualBasePrimes MahlerStateRootOrders P3aActualIntegralMultipliers MahlerIteratedRootFixing MahlerIntegralProduct P3aMahlerWeightedPolynomial P3aFullConstants CoverExcessFoldDecision P3aOnsetCandidateNumerators P3aOnsetShift P3aMahlerEffectivePrefix P3aOnsetUniqueness P3aOnsetCertificateSufficiency P3aOnsetReconstruct
   bash replay_upstream.sh ExactP3aMahlerRatio.lean
   bash replay_upstream.sh ExactP3aFiniteKernel.lean
   bash replay_upstream.sh MahlerFiniteBooleanTest.lean
@@ -71,4 +71,6 @@ if [ "${3:-}" = --supplement ]; then
   bash replay_upstream.sh P3aOnsetShift.lean
   bash replay_upstream.sh P3aMahlerEffectivePrefix.lean
   bash replay_upstream.sh P3aOnsetUniqueness.lean
+  bash replay_upstream.sh P3aOnsetCertificateSufficiency.lean
+  bash replay_upstream.sh P3aOnsetReconstruct.lean
 fi
