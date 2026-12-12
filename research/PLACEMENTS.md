@@ -25,6 +25,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Quantitative lattice Helly numbers for every $2\le k\le d+1$](geom26/general.md) | A single construction attains Dong’s upper bound in this whole range. Earlier exact results cover $k\le5$. |
 | 2 | [Even cycles versus wheels](early/cycles/PROOF.md) | The exact Ramsey number with any shorter or equal even rim for all sufficiently large cycle lengths. Includes a star-critical result for strictly shorter rims. |
 | 2 | [Large holes in even dimensions](early/holes/valtr.md) | Proposed completion of Valtr’s 2002 conjecture, with a closed-hull extension to bounded unions without general position. |
+| 2 | [Typical discrepancy of random digital nets](early/larcher/uniform.md) | Larcher’s Problem 2 in the finite interpretation, including all confidence levels, prime bases and fixed dimensions at least two. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |
@@ -34,6 +35,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 4 | [Johnson metric dimension](extremal26/PROOF.md) | Leading coefficient with bounded error for every fixed subset size. Includes the explicit five-subset case. |
 | 4 | [Planar discrete Helly numbers](geom26/plane.md) | Sublinear quantitative Helly numbers for every discrete planar set with finite Helly number. Higher dimensions remain open. |
 | 4 | [Diagonal wheel Ramsey bound](early/wheels/PROOF.md) | Leading upper coefficient six for wheels of rim length $2n$, down from eight. The known lower coefficient is five. |
+| 4 | [Typical discrepancy of polynomial lattices](early/larcher/digital.md) | Larcher’s Problem 3 for arbitrary monic moduli and unit generators in fixed dimensions at least two, with probability tending to one. |
 | 5 | [Even cycles with leaves](graphs/PROOF.md) | Exact diagonal Ramsey formula for all covered cycle lengths and leaf counts. |
 | 5 | [Neighbourly codes](topology/PROOF.md) | Proposed sharp bound and uniqueness at all weights, extending known finite ranges. |
 | 5 | [Period sets of words](early/periods/PROOF.md) | A relative asymptotic for the Guibas–Odlyzko counts via binary partitions, with a continuous periodic factor and limit laws. |
@@ -80,6 +82,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 21 | [Cayley tree packings](asymptotic/Cayley-packing.md) | Relative equivalent for all sublinear list sizes and logarithmic estimates through maximum density. |
 | 22 | [Conditional invariant-set counts](permutations/multiplicity.md) | Phase limits and a sharp heavy-tail order. |
 | 24 | [Sparse matching residues](algebra/sparser.md) | Uniformity under a weaker density hypothesis. |
+| 24 | [Mean collision probability of permutation orders](early/orders/PROOF.md) | A power saving for the normalized mean. The qualitative law follows from Beker’s estimates. |
 | 26 | [Prime-power colorful partitions](colorful-next/digit-packets.md) | Sufficient conditions covering infinite new profiles. |
 | 27 | [Alzer–Berg boundary](newanalysis/PROOF.md) | Strict concavity by interval arithmetic and a separate analytic proof of the sharp supporting line. |
 | 29 | [Unequal leaf counts](graphs/off_diagonal.md) | Further exact Ramsey ranges and a change of extremal construction. |

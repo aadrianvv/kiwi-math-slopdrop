@@ -314,6 +314,14 @@ For $W_{2n}=K_1+C_{2n}$, the [neighborhood argument](early/wheels/PROOF.md) prop
 
 The [expansion](early/periods/hierarchy.md) refines §51 by counting sets with a given quotient $\lfloor n/p\rfloor$ for basic period $p$. For each fixed $j\ge2$, conditional on $p\le n/j$, the period concentrates just above $n/(j+1)$ with an exponential limit after scaling. This is a distributional extension of the classical problem.
 
+## 60. Discrepancy of digital nets and polynomial lattices (2014)
+
+For [Larcher’s Problems 2–3](https://arxiv.org/abs/1407.2380), the [digital argument](early/larcher/digital.md) proposes the typical lower bound $ND^*\gg_{q,d}m^{d-1}\log m$ at $N=q^m$ for fixed prime base $q$ and dimension $d\ge2$. For random matrices we also give a [bound uniform in the confidence parameter](early/larcher/uniform.md). We interpret Problem 2 with one sample size per matrix size. For polynomial lattices the typical estimate holds uniformly over monic degree-$m$ moduli. The [real lattice argument](early/larcher/PROOF.md) concerning Problem 1 supplies the pair-counting method. Its priority is uncertain because [an earlier paper](https://doi.org/10.1090/spmj/1886) could not be fully checked. We leave that result unranked. See the [literature notes](early/larcher/sources.md).
+
+## 61. Averaging the permutation order collision probability (2016)
+
+Let $P(n,n)$ be the chance that two independent uniform permutations of $n$ letters have equal order. The [dyadic argument](early/orders/PROOF.md) proposes a constant plus $O_\epsilon(X^{-1/2+\epsilon})$ for the mean of $n^2P(n,n)$ over $n\le X$. [Godin’s original conjecture](https://mathoverflow.net/q/230276) was disproved in 2018. We count only the quantitative refinement. The qualitative law can also be obtained from [Beker’s estimates](https://arxiv.org/abs/2605.15063).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
@@ -336,6 +344,7 @@ python3 research/early/periods/oscillation.py
 python3 research/early/books/check.py
 python3 research/early/periods/hierarchy.py
 python3 research/early/squares/check.py
+python3 research/early/larcher/check.py
 python3 research/matroid/check_panzer.py
 python3 research/words/check.py
 python3 research/folded-cubes/checks/replay.py
