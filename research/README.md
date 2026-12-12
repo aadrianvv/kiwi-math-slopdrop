@@ -268,6 +268,18 @@ $$
 $$
 The proposed new range begins at $k=6$. This single construction supersedes the five-dimensional table and its lift in §47. The lower-dimensional results of that section are separate. No claim is made for all $k>d+1$.
 
+## 49. Large even cycles versus even rims
+
+The [Ramsey proof](early/cycles/PROOF.md) proposes $R(C_{2n},K_1+C_{2m})=4n-1$ simultaneously for $2\le m\le n$ and all sufficiently large $n$. This covers the large diagonal case attributed to Surahmat, Baskoro and Tomescu (2008). The threshold is ineffective in practice. For $m<n$ a [structural argument](early/cycles/critical.md) gives star-critical value $2n+m$ in the added-edge convention.
+
+## 50. Secretary problems with rank-dependent losses
+
+The [series test](early/secretary/PROOF.md) addresses [Gnedin, 2007, §3](https://arxiv.org/abs/0705.2976). For nondecreasing nonnegative losses $q$, finite Poisson risk and bounded optimal risks in finite samples are both equivalent to $\sum_{r\ge1}r^{-2}\log(1+q(r))<\infty$. Rank rules, memoryless rules and full-information rules share the criterion. Their optimal values can differ. The [literature notes](early/secretary/PRIOR.md) explain the older rank-rule obstruction.
+
+## 51. Counting period sets of words
+
+The [binary partition argument](early/periods/PROOF.md) proposes a relative asymptotic for the counts studied by Guibas and Odlyzko in 1981. The leading asymptotic for their logarithms was already proved by Rivals, Sweering and Wang. The new estimate includes a phase-dependent series. Whether it is constant remains open. The draft also gives a two-word asymptotic and distributional consequences for a uniformly chosen period set.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
@@ -285,6 +297,7 @@ python3 research/algebranew/check_window.py
 python3 research/algebranew/check_hitting.py
 python3 research/spectral26/verify.py
 python3 research/geom26/check.py
+python3 research/early/periods/check.py
 python3 research/matroid/check_panzer.py
 python3 research/words/check.py
 python3 research/folded-cubes/checks/replay.py
