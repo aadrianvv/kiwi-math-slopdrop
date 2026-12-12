@@ -1,5 +1,7 @@
 # The lower tail of Brownian orthant occupation
 
+**Scope.** We make no priority claim for the fixed-dimensional equivalent (2). [Nakayama (1997)](https://doi.org/10.3792/pjaa.73.26) studies this problem for cones. The [available summary](https://zbmath.org/0884.60073) does not give the precise asymptotic. See [the comparison](PRIOR.md) for the distinction from the uniform estimate.
+
 Let $B_1,\ldots,B_N$ be independent standard Brownian motions from zero. Let
 $$
      A_N=\int_0^1\mathbf1_{\{B_i(t)>0\ \forall i\}}\,dt,

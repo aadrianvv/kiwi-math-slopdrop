@@ -27,6 +27,22 @@ In the first 49 proposals considered for placement, 18 were estimated in the fla
 * [The sandpile window](algebranew/window.md) uses the Fourier framework of [Jung, Lee and Yu](https://arxiv.org/abs/2603.12879). The proposed extension retains exceptional labels in the additive connectivity window and permits deterministic missing edges.
 * [The Alzer–Berg draft](newanalysis/PROOF.md) addresses strict concavity and a sharp slope. Its opening paragraph credits earlier contact and boundary results. Its interval computation is required for strict concavity.
 
+## Later checks on the older targets
+
+These are scope changes or credits within entries. They do not add another withdrawal to the two in the original table.
+
+| Topic | What predates or overlaps the draft | Scope retained for review |
+|---|---|---|
+| [Ford’s divisor intervals](early/ford/PRIORITY.md) | The bounds in Nicolae’s review of de la Bretèche (2008) already imply failure of polynomial dependence at ten divisors. Combined with Ford, they give the order for each fixed $x=z^a$ with $a>\max(2,r-1)$. The full chapter was unavailable. | Dependence on $x$ itself at eleven divisors, the transition near the square, and the [complementary range](early/ford/complement-prior.md) under its stated restrictions. |
+| [Gaussian and iid Kac polynomials](early/kac/PRIOR.md) | The infinite series gap constant was known. Matuzas also treats stationary crossings near dimension two. His finite zero-count estimates allow a factor $n^{o(1)}$. | A positive finite limit after normalization for finite polynomials, subject to the hypotheses in the [Gaussian](early/kac/PROOF.md) and [iid](early/kac-iid/PROOF.md) drafts. |
+| [Cross-agreement](early/mixed/PRIOR.md) | Matsumoto and Tokushige (1989) give the binary optimum. No separate placement for the binary calculation. | The large-alphabet theorem, boundary criterion and two mixed-alphabet regimes. |
+| [Cayley trees](asymptotic/cayley/ADDENDUM.md) | Exact counting formulas already exist. | Growing-list asymptotics, including the correction to the logarithm at maximum packing. |
+| [Brownian survival](early/fractional/PRIOR.md) | Mönch already gives the one-sided equivalent below $H=1/2$. | The smoother range and the power error, subject to the hypotheses of the draft. |
+| [Orthant occupation](early/ranks/PRIOR.md) | Nakayama's fixed-dimensional scope remains unresolved. | The large-dimensional uniform profile. |
+| [Booksize](early/patterns/diagonal.md) | The marked matching extraction follows also from a stronger fractional coloring theorem. The proof here is elementary. | Reciprocal-integer limits, a finite entropy lower bound and their transition consequences. |
+
+These comparisons concern individual statements. A search without a match does not establish priority, and proof review remains separate.
+
 ## Partial results retained
 
 The [index](README.md) describes the scope of each draft. In particular the sharp constant for Eulerian orientations, the limiting density in [Wiesner’s problem](pairs/PROOF.md), the exact minimum for [subsequence covers](cross/words.md), the exponent in [Green 74](lowgeometry/PROOF.md), and the exact extremizers in [carousel inducibility](newstructure/PROOF.md) remain unsettled by these drafts. The Wiesner proof gives a three-class counterexample to one attempted intermediate inequality. It does not refute the candidate sharp bound.

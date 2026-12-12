@@ -6,6 +6,8 @@ $$
 $$
 We propose a replacement for the polynomial in [Ford's conjecture](PROOF.md). The answer uses a bounded list of elementary integrals over polytopes of bounded dimension, with bounds depending on $r$. It keeps the parameter $\log x/\log z$. There are no sums over primes or integers up to the input parameters in the formula.
 
+**Earlier ranges.** At fixed $x=z^a$ with $a>\max(2,r-1)$ the order is already implied by earlier estimates. See the [detailed comparison](PRIORITY.md) for what is covered, including the obstruction to polynomial dependence at ten divisors.
+
 Put
 $$
  Y=\log y,\quad L=\log z,\quad u=\log x/L,\quad \rho=Y/L,\quad

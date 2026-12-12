@@ -488,7 +488,7 @@ The [strict comparison](early/fractional/IFBM.md) addresses [Molchan and Khokhlo
 
 ## 101. Exactly eleven divisors in a long interval
 
-The [counterexample](early/ford/PROOF.md) addresses [Ford (2008), final remarks of §5, p. 399](https://arxiv.org/pdf/math/0401223#page=33). For $y=(\log\log z)^{100}$ the normalized count $H_{11}(x,y,z)/x$ at $x=z^4$ exceeds that at $x=z^2$ by a factor asymptotic to a positive constant times $\log\log z$. The [extension](early/ford/family.md) covers every multiplicity $3\cdot2^k-1$ with $k\ge2$. See the [constants](early/ford/precise.md) and the [comparison with prior work](early/ford/PRIORITY.md).
+The [reviewed 2008 estimates of de la Bretèche](early/ford/PRIORITY.md) already imply failure of polynomial dependence at ten divisors. The stronger [eleven-divisor counterexample](early/ford/PROOF.md) addresses [Ford (2008), final remarks of §5, p. 399](https://arxiv.org/pdf/math/0401223#page=33). For $y=(\log\log z)^{100}$ the normalized count $H_{11}(x,y,z)/x$ at $x=z^4$ exceeds that at $x=z^2$ by a factor asymptotic to a positive constant times $\log\log z$. The [extension](early/ford/family.md) covers every multiplicity $3\cdot2^k-1$ with $k\ge2$. See the [constants](early/ford/precise.md) and the [comparison with prior work](early/ford/PRIORITY.md).
 
 ## 102. Fractional Brownian conditioning
 
@@ -516,7 +516,7 @@ The [entropy proof](early/extensions/antichain.md) treats the failure probabilit
 
 ## 108. An order formula in the range of Ford’s conjecture
 
-The [integral formula](early/ford/order.md) gives the order up to constants depending on $r$ for every fixed $r$ when $y^{10}\le z\le\sqrt x$ and $y$ is sufficiently large. The [evaluation rules](early/ford/fixed.md) remove the integrals and give two explicit monomial lists at fixed powers, one for the square and one for all fixed higher powers. The proof uses [transfer to a fixed power](early/ford/largea.md) and a [reciprocal mass estimate](early/ford/mass.md). For $y=(\log\log z)^A$ with $A\ge3r+3$, the [finite criterion](early/ford/criterion.md) detects a gap in exponents between $x=z^2$ and every fixed higher power. For eleven divisors the [transition formula](early/ford/transition.md) resolves the narrow range above the square. See the [priority and scope notes](early/ford/PRIORITY.md).
+The [integral formula](early/ford/order.md) gives the order up to constants depending on $r$ for every fixed $r$ when $y^{10}\le z\le\sqrt x$ and $y$ is sufficiently large. The [evaluation rules](early/ford/fixed.md) remove the integrals and give two explicit monomial lists at fixed powers, one for the square and one for all fixed higher powers. The proof uses [transfer to a fixed power](early/ford/largea.md) and a [reciprocal mass estimate](early/ford/mass.md). For $y=(\log\log z)^A$ with $A\ge3r+3$, the [finite criterion](early/ford/criterion.md) detects a gap in exponents between $x=z^2$ and every fixed higher power. For eleven divisors the [transition formula](early/ford/transition.md) resolves the narrow range above the square. For $x=z^a$ with fixed $a>\max(2,r-1)$ the order already follows by combining Ford and de la Bretèche. See the [priority and scope notes](early/ford/PRIORITY.md).
 
 ## 109. The height and time of a fractional Brownian maximum
 
