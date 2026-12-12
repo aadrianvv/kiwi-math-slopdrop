@@ -43,7 +43,6 @@ Wave 2.5	🖥️	light-pass	curvature of the 64-vertex counterexample computed b
 Wave 42.6	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 48.6	🖥️	light-pass	finite certificate: enumeration over primes up to 37
 Wave 56.7	🖥️	light-pass	sign certificate for 6 <= n <= 129
-Wave 54.7	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 44.1	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 53.1	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 55.8	⚙️	light-pass	the proof text does not use the bundled computation as a step
@@ -103,15 +102,14 @@ Wave 50.4	⚙️	light-pass	the proof text does not use the bundled computation 
 Wave 51.1	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 52.2	🖥️	light-pass	SMT (UNSAT) queries establish the formula
 Wave 52.3	🖥️	light-pass	SMT (UNSAT) queries establish the formula
-Wave 52.4	🖥️	light-pass	Presburger obligations discharged by an SMT solver
+Wave 52.4	🖥️	review	Presburger obligations discharged by an SMT solver
 Wave 52.5	🖥️	light-pass	exact finite transfer computation over all labelled states
 Wave 53.2	⚙️	light-pass	the proof text does not use the bundled computation as a step
-Wave 54.2	⚙️	light-pass	the proof text does not use the bundled computation as a step
+Wave 54.2	⚙️	review	the proof text does not use the bundled computation as a step
 Wave 56.6	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 59.7	🖥️	review	report computation_role THEOREM-CRITICAL (exhaustive minimax for n = 6, 7)
 Wave 5.5	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 10.1	⚙️	light-pass	the proof text does not use the bundled computation as a step
-Wave 10.5	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 10.7	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 13.7	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 17.3	⚙️	light-pass	the proof text does not use the bundled computation as a step
@@ -120,7 +118,7 @@ Wave 24.3	⚙️	review	report computation_role SANITY-ONLY
 Wave 24.5	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 24.6	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 32.2	🖥️	light-pass	the ordered count 13,140 used in the result is computed by the replay
-Wave 32.5	⚙️	light-pass	the proof text does not use the bundled computation as a step
+Wave 32.5	⚙️	review	the proof text does not use the bundled computation as a step
 Wave 32.8	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 33.1	🖥️	light-pass	the four counts at n = 7 come from an exhaustive count
 Wave 33.3	⚙️	review	the proof text does not use the bundled computation as a step
@@ -153,7 +151,6 @@ Wave 43.6	⚙️	light-pass	the proof text does not use the bundled computation 
 Wave 34.5	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 57.6	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 46.6	⚙️	review	the proof text does not use the bundled computation as a step
-Wave 19.3	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 31.6	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 51.8	⚙️	light-pass	the proof text does not use the bundled computation as a step
 Wave 43.8	⚙️	light-pass	the proof text does not use the bundled computation as a step

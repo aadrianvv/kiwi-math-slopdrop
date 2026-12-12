@@ -62,8 +62,17 @@ def assertions(placements):
             joint.append(f'(=> {within(x,y,(ZERO,X,ZERO,Y))} {disj(within(x,y,b) for b in boxes)})')
     return joint
 
+def _libz3():
+    # Verification campaign (2026-12): the pip package z3-solver ships libz3.so
+    # inside the z3 module, not a system libz3.so.4; fall back to it.
+    try:
+        return C.CDLL('libz3.so.4')
+    except OSError:
+        import os,z3
+        return C.CDLL(os.path.join(os.path.dirname(z3.__file__),'lib','libz3.so'))
+
 def solver(data,ms):
-    z=C.CDLL('libz3.so.4')
+    z=_libz3()
     P=C.c_void_p
     def f(name,res,*args):
         fun=getattr(z,name)

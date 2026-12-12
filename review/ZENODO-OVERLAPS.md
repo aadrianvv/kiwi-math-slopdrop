@@ -20,8 +20,8 @@ The initial public-release snapshot is timestamped 10 December 2026, 07:26 UTC. 
 
 | Other work made public | Handling | Entries so far (verified against the other work) |
 |---|---|---|
-| Before 2 December 2026 | Removed if the entry adds nothing to the earlier work; otherwise rescoped, credited and moved down ([log](RANKING-CHANGES.md)) | Removed: Wave 2.3, Wave 11.C (Gao–Kitaev 2019). Rescoped: Wave 20.4, Wave 13.4. Still to be compared with the PDFs: Wave 52.4, 54.7, 56.2, 10.5, 32.5, 54.2, 19.3 |
-| 2 December to 10 December 2026, 07:26 UTC | "Independent overlapping work" notice in the proof file; `PARALLEL-WORK` in the report | Wave 1.1, 5.6, 15.3, 15.7, 41.6, 45.7, 53.1 (Z. He); Wave 33.1 (T. Newton); Wave 16.2 (Blanco et al. II, arXiv:2612.09987) |
+| Before 2 December 2026 | Removed if the entry adds nothing to the earlier work; otherwise rescoped, credited and moved down ([log](RANKING-CHANGES.md)) | Removed: Wave 2.3, 54.7, 56.2, 10.5 (Z. He); Wave 19.3 (B. Zuo, Zenodo 10.5281/zenodo.24554683, 26 Nov 2026); Wave 11.C (Gao–Kitaev 2019). Rescoped: Wave 20.4, 13.4, 52.4, 32.5 (the record for 32.5 is 10.5281/zenodo.24700781). Compared and found not to overlap: Wave 54.2 ([comparison](notes/zenodo-compare-pre-dec2.md)) |
+| 2 December to 10 December 2026, 07:26 UTC | "Independent overlapping work" notice in the proof file; `PARALLEL-WORK` in the report | Wave 1.1, 5.6, 15.3, 15.7, 41.6, 45.7, 53.1 (Z. He); Wave 34.4 (Z. He); Wave 33.1 (T. Newton); Wave 16.2 (Blanco et al. II, arXiv:2612.09987) |
 | After 10 December 2026, 07:26 UTC | Cited as a later record; classification unchanged | Wave 3.7, 36.4, 42.2 (records created 08:00–08:01 UTC); Wave 59.2, 27.8, 22.7 |
 
 The notices are listed in [`overlap-notices.tsv`](overlap-notices.tsv) and written by
@@ -29,8 +29,8 @@ The notices are listed in [`overlap-notices.tsv`](overlap-notices.tsv) and writt
 FlareZ123/sniper (8 December 2026) from before the campaign; it is unchanged. Candidates in
 tables A to C that have not been compared with the PDF get no notice until their review confirms
 the overlap. The historical A/B tables below use an earlier screening cutoff, 9 December 2026 at 12:21 UTC. The release classification uses the dates in the table above.
-Ranks in those tables are the ranks of 11 December 2026; Wave 2.3 has since been removed and
-later ranks have shifted.
+Ranks in those tables are the ranks of 11 December 2026; six entries have since been removed
+(Wave 2.3, 11.C, 54.7, 56.2, 10.5, 19.3) and later ranks have shifted.
 
 ## Verified against the PDFs (as of 11 December 2026)
 

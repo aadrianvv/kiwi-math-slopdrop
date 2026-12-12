@@ -4,6 +4,7 @@
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/strong_avoidance_lift.py`](checks/strong_avoidance_lift.py)) · Lean 4 not started
 > **Scope & Prior-Work Credit:** Credits source §7 for k=2 order-12 example 53827614; retained scope is the all-k extension.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-54-2.md)
 
 ---
 
@@ -52,7 +53,9 @@ Except in the fixed block $`(0,1,0)`$, use the interior map
 
 It maps bijectively to the target block with the correct shape.
 Both macro- and micro-maps return to the start in three steps
-away from the exceptional fixed block. The fixed block has all
+away from the exceptional fixed block.
+
+> **Verification campaign note.** The exterior map has two fixed blocks, $`(0,1,0)`$ and $`(1,0,1)`$. The second one, of shape $`(k-2)^3`$, uses the ordinary interior map $`(i,j,h)\mapsto(h,k-3-i,k-3-j)`$, whose cube is the identity, so the sentence above remains true and the order is $`\mathrm{lcm}(3,12)=12`$. The fixed block has all
 three side lengths 2, hence eight points. On it use the order-12
 seed in its lexicographic ordering. The lifted permutation
 therefore has order exactly 12.
@@ -82,3 +85,14 @@ order $`r`$ be lifted to every $`k>q`$ with order
 $`\mathrm{lcm}(3,r)`$: put $`w(0)=q`$ in place of 2. At
 least one exterior three-cycle exists and its blocks are nonempty.
 This corollary is part of the proof, not another counted question.
+
+## Prior work and what is new (verification campaign)
+
+- **Source.** Burcroff–Defant, *Pattern-avoiding permutation powers*, arXiv:1907.09451v2, §7, Question 7.1: "Does there exist a permutation $`\pi\in\mathrm{SAv}_{k^3}(\mathrm{id}_{k+1})`$ of order greater than 4 for every $`k\ge2`$? More generally, what are the orders of the elements of $`\mathrm{SAv}_{k^3}(\mathrm{id}_{k+1})`$?" ($`\mathrm{SAv}`$: $`\pi`$ and $`\pi^2`$ both avoid the pattern.) The same section gives the order-12 element $`53827614\in\mathrm{SAv}_8(123)`$ and the order-3 permutations $`\zeta_k`$; their §3 constructions have order 4.
+- **What is new here.** An element of order exactly 12 in $`\mathrm{SAv}_{k^3}(\mathrm{id}_{k+1})`$ for every $`k\ge2`$ (first sentence of Question 7.1), by a weighted three-block lift of the $`k=2`$ seed.
+- **Related, not overlapping.** Z. He, Zenodo [10.5281/zenodo.24700832](https://doi.org/10.5281/zenodo.24700832) (record created 1 December 2026) treats Conjecture 7.3 (finiteness of order spectra under all-power avoidance of $`23\cdots(t+1)1`$) and Question 7.2 ($`\Xi(2341)`$) of the same section; it does not consider $`\mathrm{SAv}_{k^3}(\mathrm{id}_{k+1})`$ or Question 7.1. No other work on Question 7.1 was found (report §5).
+
+## Reproducibility (verification campaign)
+
+- **Role.** `SANITY-ONLY`: the proof is a general construction; the script builds the lift for $`2\le k\le26`$ and checks exact order 12 and that $`\pi`$ and $`\pi^2`$ have longest increasing subsequence exactly $`k`$.
+- **Command.** `python3 results/graphs-and-algorithms/wave-54-2-strong-avoidance-order-12/checks/strong_avoidance_lift.py` (standard library; about 0.1 s). Expected output: `Exact order 12 and both LIS lengths k verified for every 2 <= k <= 26.`

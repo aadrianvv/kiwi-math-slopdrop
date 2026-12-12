@@ -44,6 +44,15 @@ public release carry a notice instead (see [`ZENODO-OVERLAPS.md`](ZENODO-OVERLAP
 | Wave 11.C | 113 | removed | The formula and its proof are Gao–Kitaev, Electron. J. Combin. 26(3) P3.26 (2019), Thm 2.5; only a bijective rereading of that proof was specific to the entry. | [report](pruned/wave-11-c.md) |
 | Wave 13.4 | 36 | 85 (tied), Band 2 → 4 | A sortability criterion and exact per-length counts for every depth, and a series for unlimited depth, are in Z. He, Zenodo 10.5281/zenodo.24668448 (created 30 Nov 2026). The algebraic generating function and the automaton at every fixed depth are not in that record and are what the entry retains. | [report](reports/wave-13-4.md), [comparison](notes/zenodo-compare-reviewed.md) |
 | Wave 20.4 | 42 | 219 (tied), Band 3 → 9 | Both clauses of the source's Question 8.17 are Theorem 1 of Z. He, Zenodo 10.5281/zenodo.24700524 (created 1 Dec 2026), by the same method. The entry is retitled and keeps only its Section 4: non-D-finiteness of F(x, y0) for every fixed real y0 > 0. | [report](reports/wave-20-4.md), [comparison](notes/zenodo-compare-reviewed.md) |
+| Wave 54.7 | 183 | removed | The product formula for equal run lengths is in Z. He, Zenodo 10.5281/zenodo.24700487 (created 1 Dec 2026); only a recursion for odd profiles, which the entry itself did not claim as a result, was extra. | [comparison](notes/zenodo-compare-pre-dec2.md) |
+| Wave 56.2 | 242 | removed | Z. He, Zenodo 10.5281/zenodo.24668530 (created 30 Nov 2026) has a stronger recognition result for the same problem. | [comparison](notes/zenodo-compare-pre-dec2.md) |
+| Wave 10.5 | 250 | removed | The same exact enumeration, by the same method, is in Z. He, Zenodo 10.5281/zenodo.24668602 (created 30 Nov 2026). | [comparison](notes/zenodo-compare-pre-dec2.md) |
+| Wave 19.3 | 226 | removed | The same asymptotic theorem, together with an exact sign pattern, is in B. Zuo, Zenodo 10.5281/zenodo.24554683 (created 26 Nov 2026). | [comparison](notes/zenodo-compare-pre-dec2.md) |
+| Wave 52.4 | 182 | 246 (tied), Band 7 → 10 | The source problem (intersecting-cycle bicyclic graphs with attached trees) is answered in Z. He, Zenodo 10.5281/zenodo.24669976 (created 30 Nov 2026). The entry is retitled and keeps the closed-form classification of bare theta graphs by branch lengths. | [report](reports/wave-52-4.md), [comparison](notes/zenodo-compare-pre-dec2.md) |
+| Wave 32.5 | 194 | 223 (tied), Band 8 → 9 | The growth constant 27/4 is Theorem 3 of Z. He, Zenodo 10.5281/zenodo.24700781 (created 1 Dec 2026). The entry is retitled and keeps the asymptotic constant 1/8. | [report](reports/wave-32-5.md), [comparison](notes/zenodo-compare-pre-dec2.md) |
 
-The ranking now has 272 contributions. Removing two rows shifts every later rank by one or two;
+Wave 54.2 was compared at the same time and is unchanged: the record first matched to it
+(Zenodo 10.5281/zenodo.24700832) treats other questions of the same paper.
+
+The ranking now has 268 contributions. Removing six rows shifts later ranks by up to six;
 no other relative order changed. Report front matter records the rank at the time of review.

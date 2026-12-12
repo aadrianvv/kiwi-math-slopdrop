@@ -40,7 +40,11 @@ To keep **`kiwi-math-slopdrop`** high-signal and honest, large portions of the r
 ## 3a. Removed after release by the verification campaign (December 2026)
 - `Wave 2.3` (rowmotion homomesy on trapezoids; removed 12 Dec 2026): the same theorem, in a stronger form, is Theorem 1 of Z. He, Zenodo `10.5281/zenodo.24668302` (30 Nov 2026).
 - `Wave 11.C` (bijection for P_k avoiders; removed 12 Dec 2026): the formula and its proof are Gao–Kitaev, Electron. J. Combin. 26(3) P3.26 (2019), Thm 2.5.
-- Rescoped and moved down the ranking at the same time, with credit to the earlier work: `Wave 13.4` and `Wave 20.4`. Details: [`review/RANKING-CHANGES.md`](review/RANKING-CHANGES.md); the review reports of the removed entries are kept in [`review/pruned/`](review/pruned/).
+- `Wave 54.7` (flattened Stirling permutations with equal run lengths; removed 12 Dec 2026): the same product formula is in Z. He, Zenodo `10.5281/zenodo.24700487` (1 Dec 2026).
+- `Wave 56.2` (recognizing Rubey pipe-dream tableaux; removed 12 Dec 2026): a stronger recognition result is in Z. He, Zenodo `10.5281/zenodo.24668530` (30 Nov 2026).
+- `Wave 10.5` (four-rotation pattern chains; removed 12 Dec 2026): the same enumeration, by the same method, is in Z. He, Zenodo `10.5281/zenodo.24668602` (30 Nov 2026).
+- `Wave 19.3` (self-posed asymptotics of low Ehrhart coefficients of polygons; removed 12 Dec 2026): the same asymptotic theorem, with an exact sign pattern, is in B. Zuo, Zenodo `10.5281/zenodo.24554683` (26 Nov 2026).
+- Rescoped and moved down the ranking at the same time, with credit to the earlier work: `Wave 13.4`, `Wave 20.4`, `Wave 52.4` and `Wave 32.5`. Details: [`review/RANKING-CHANGES.md`](review/RANKING-CHANGES.md); the review reports of `Wave 2.3` and `Wave 11.C` are kept in [`review/pruned/`](review/pruned/), and the comparison behind the other four removals is [`review/notes/zenodo-compare-pre-dec2.md`](review/notes/zenodo-compare-pre-dec2.md).
 
 ---
 

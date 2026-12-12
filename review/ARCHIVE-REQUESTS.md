@@ -90,9 +90,9 @@ the role of the script (does the proof rely on it, or is it exploratory?).
 | Wave 55.8 | `checks/dyck-multi-avoidance.py` | exits 2: argument `pattern` required |
 | Wave 52.2 | `checks/verify_finite_clumsy_l.py` | exits 2: argument `mode` required |
 | Wave 52.3 | `checks/verify_finite_clumsy_t.py` | exits 2: argument `mode` required |
-| Wave 52.4 | `checks/verify_bicyclic_theta.py`, `checks/verify_finite_clumsy_l.py` | exit 2: argument `mode` required. Is the second file (an L-polyomino script) meant to be in this entry? |
+| Wave 52.4 | `checks/verify_bicyclic_theta.py`, `checks/verify_finite_clumsy_l.py` | **Resolved by the review (12 Dec 2026):** the script takes a mode (`upper`, `I` or `II`), now documented in the proof file; the second file is the helper it loads. The review also made its loader fall back to the `libz3.so` of the pip `z3` module. |
 | Wave 52.5 | `checks/verify_finite_clumsy_l.py` | exits 2: argument `mode` required. Same question. |
-| Wave 52.5 | `checks/verify_king_no_three.py` | `OSError: libz3.so.4` not found (the pip `z3-solver` package does not provide it). Can it use the `z3` Python module instead? |
+| Wave 52.5 | `checks/verify_king_no_three.py` | `OSError: libz3.so.4` not found (the pip `z3-solver` package does not provide it). Can it use the `z3` Python module instead? The loader fallback added to Wave 52.4's helper may fix this one too; not tried. |
 | Audit 2.3 | `checks/covers-sextic-screen.py` | `IndexError` at start (missing argument?). The review found the proof does not use this exploratory screen. |
 | Wave 59.7 | `checks/tree-diameter-prufer.py` | `IndexError` at start (missing argument?). **Resolved by the review:** run `python3 checks/tree-diameter-prufer.py 6` (documented in `checks/REPLAY.md`). |
 | Wave 16.2 | `checks/replay_pancake_overlap.py` | still running at 150 s. What is the expected runtime? |
@@ -314,10 +314,16 @@ The log is [`RANKING-CHANGES.md`](RANKING-CHANGES.md); the public record is sect
 | Wave 11.C | Removed (folder `bijections-and-methods/wave-11-c-pk-ordered-holes-tiling-bijection/` deleted; report kept in `review/pruned/`) | Same. |
 | Wave 20.4 | Retitled and rescoped to its Section 4 (every fixed y0 > 0); rank 42 → 219 | A formalization should target the Section 4 statement, and say so in `formalization/SCOPES.md`. |
 | Wave 13.4 | Credit to an earlier record added; rank 36 → 85 | Nothing beyond the new rank. |
+| Wave 54.7, 56.2, 10.5 | Removed (folders under `results/enumerative-combinatorics/` deleted: `wave-54-7-flattened-equal-stirling-runs/`, `wave-56-2-recognizing-rubey-pipe-dream-tableaux/`, `wave-10-5-four-rotation-chains-rational/`) | Drop any link, catalog row or formalization target for them. |
+| Wave 19.3 | Removed (folder `self-posed/wave-19-3-polygon-ehrhart-low-coefficient-asymptotics/` deleted); the earlier work is B. Zuo, Zenodo 10.5281/zenodo.24554683 (26 Nov 2026) | Same. |
+| Wave 52.4 | Retitled "Closed-form local multiset dimension of bare theta graphs" and rescoped to that classification; rank 182 → 246. Its check script now runs from a clean checkout. | A formalization should target the bare-theta statement. |
+| Wave 32.5 | Retitled "The asymptotic constant 1/8 for 321-avoiding two-level alpha-comb extensions"; rank 194 → 223 | A formalization should target the asymptotic equivalent, not the growth rate alone. |
+| Wave 54.2 | Compared and unchanged (one credit sentence added) | Nothing. |
 
-The ranking has 272 contributions and the catalog 250 entries. Every rank after 36 has changed by
-up to three places: take ranks from `RANKING.md`, never from an older copy. To remove or move
+The ranking has 268 contributions and the catalog 246 entries. Every rank after 36 has changed by
+up to seven places: take ranks from `RANKING.md`, never from an older copy. To remove or move
 an entry use `python3 review/tools/rerank.py`, then `build_ledger.py` and `build_readme.py`.
-Seven more entries (Wave 52.4, 54.7, 56.2, 10.5, 32.5, 54.2, 19.3) are being compared with
-earlier records and may be removed or rescoped the same way; hold formalization of those.
+The comparison behind the last seven rows is
+[`notes/zenodo-compare-pre-dec2.md`](notes/zenodo-compare-pre-dec2.md). Later reviews may find
+more entries of this kind; they will be added to this table.
 

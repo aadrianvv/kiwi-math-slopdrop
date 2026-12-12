@@ -427,5 +427,20 @@
    "Prior fixed-shape theorem and thresholds in other tree laws credited.",
    "Fixed-shape theorem and size-only avoider counts are Wang–Huang (2025); GW analogue Cai–Devroye (2017)."
   ]
+ },
+ "Wave 52.4": {
+  "scope_summary": "Closed-form local multiset dimension of bare theta graphs: for a nonbipartite theta with branch lengths a <= b <= c the value is 3 exactly when a=b and c-a is odd, or b=c=a+1, and 2 otherwise. The full answer to the bicyclic question (figure eights, attached trees, the height test) is in He, Zenodo 10.5281/zenodo.24669976 (30 Nov 2026).",
+  "credit_and_scope_notes": "Alfarisi et al. 2023 Problem 3.1 / Farhan et al. 2026 Problem 17 (intersecting-cycle bicyclic graphs with attached trees) is answered in He, Zenodo 10.5281/zenodo.24669976 (created 30 Nov 2026), Theorem 1: values 1 and 2 for bipartite graphs and figure eights, and an exact pair test on core distances and tree heights for theta cores. Specific here: the closed-form classification of bare nonbipartite theta cores by their branch lengths."
+ },
+ "Wave 32.5": {
+  "scope_summary": "Asymptotic equivalent for 321-avoiding linear extensions of the tooth-length-2 alpha comb (OEIS A234282): a_s ~ binom(3s,s)/8 ~ sqrt(3)/(16 sqrt(pi s)) (27/4)^s, the constant is the product of two boundary-survival probabilities 1/4 and 1/2. The growth constant 27/4 alone is in He, Zenodo 10.5281/zenodo.24700781 (1 Dec 2026).",
+  "credit_and_scope_notes": "Uses Defant (2016) Thm 3.3 (width-two bijection) and Thm 3.4 (growth bounds). The growth constant 27/4 at tooth length 2 is Theorem 3 of He, Zenodo 10.5281/zenodo.24700781 (created 1 Dec 2026), which also counts all alpha combs by flagged determinants; the beta-comb growth is in He, Zenodo 10.5281/zenodo.24700783. Specific here: the asymptotic constant 1/8, a_s ~ binom(3s,s)/8."
+ },
+ "Wave 54.2": {
+  "credit_append": "He, Zenodo 10.5281/zenodo.24700832 (1 Dec 2026) treats Conjecture 7.3 and Question 7.2 of the same section (all-power avoidance), not Question 7.1."
+ },
+ "Wave 34.4": {
+  "credit_and_scope_notes": "Odd-k double sum: Dror (MO 419169), Lean record on Left to Solve (29 Nov 2026). The same pointwise sign theorem, with the bounds 1 and 4, equality at k = 1, 2, 4 and sharpness, is in Z. He, Zenodo 10.5281/zenodo.25030156 (created 10 Dec 2026, 03:11 UTC), for any reflection-invariant measure and with a different proof.",
+  "scope_summary": "Dror MO419169 pointwise clause: the convolution of odd cosine powers on Z/kZ has exactly the sign of cos(2πz/k), for every k; combinatorial kernel-lemma proof. The same theorem is in He (Zenodo, Dec 2026)."
  }
 }

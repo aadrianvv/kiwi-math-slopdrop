@@ -3,6 +3,8 @@
 > **Target / Source:** [MathOverflow 419169](https://mathoverflow.net/q/419169)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/discrete_cosine_sign.py`](checks/discrete_cosine_sign.py)) · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED; the same pointwise theorem, in a more general form and with a different proof, is in Z. He, Zenodo 10.5281/zenodo.25030156 (created 10 Dec 2026, 03:11 UTC) — [report](../../../review/reports/wave-34-4.md)
+> **Independent overlapping work.** This result was also obtained independently by Zixuan He ([Zenodo 10.5281/zenodo.25030156](https://doi.org/10.5281/zenodo.25030156)) as part of a large-scale rapid publication campaign preceding the public release of this collection. The present proof was developed independently under a research workflow prioritizing mathematical review, reproducibility, and formal verification over speed of publication.
 
 ---
 
@@ -23,6 +25,11 @@ integers a,b,
 \mathrm{sgn}\big(\sum_{x\in\mathbb Z/k\mathbb Z}
 f_a(x) f_b(z-x)\big)=\mathrm{sgn}\cos(2\pi z/k).
 ```
+
+Here the convolution is zero exactly when $`\cos(2\pi z/k)=0`$ (only possible for
+$`4\mid k`$). Dror's edit prints the multiplier as $`\cos(z)`$; it is read here as
+$`\cos(2\pi z/k)`$, the only reading under which the claim holds (literally in radians it
+fails already for $`k=3`$, $`a=b=1`$, $`z=1`$, where the convolution is $`-3/4`$).
 
 ## 1. An antiperiodic kernel lemma
 
@@ -90,3 +97,38 @@ strict for k>1 and the even bound strict for k>4, because the
 z=0 component then already receives a positive contribution from
 an index with 0<|cos|<1. The exceptional k=1,2,4 are equalities
 by direct evaluation.
+
+## Prior work and what is new
+
+- The double-sum inequality (bound 1 for odd $`k`$) is Dror's own, proved combinatorially and
+  stated in the source; a Lean formalization of that double sum for odd $`k`$ is recorded on
+  [Left to Solve](https://lefttosolve.com/p/mo-419169) (29 Nov 2026), where it is classified as
+  a known result. The even bound 4 is Dror's conjecture in a comment on the source.
+- **The pointwise sign theorem is also in** Z. He, "Pointwise signs of odd cosine convolutions
+  under reflection", Zenodo, [10.5281/zenodo.25030156](https://doi.org/10.5281/zenodo.25030156),
+  dated 10 December 2026: for any finite reflection-invariant measure $`\mu`$ on the circle,
+  $`C(\theta)=\int\cos^au\cos^b(\theta-u)\,d\mu(u)`$ satisfies $`C(\theta)\cos\theta\ge0`$, with
+  exactly the sign and zeros of $`\cos\theta`$ when $`\int\cos^{a+b}d\mu>0`$; counting measure on
+  the $`k`$-th roots of unity gives the statement above for every $`k`$. He's proof expands
+  $`\cos(\theta-u)=\cos\theta\cos u+\sin\theta\sin u`$ and uses reflection to kill the odd
+  powers of $`\sin u`$, leaving a sum of terms with even exponents. The same note derives the
+  bounds 1 and 4, the equality cases $`k=1,2,4`$ and the sharpness as the exponents tend to
+  infinity, and notes that the literal multiplier $`\cos(z)`$ is false. He's record was created
+  on 10 December 2026 at 03:11 UTC, before this collection's public release.
+
+Comparison. In both: the pointwise sign with the same zeros for every $`k`$, the bounds 1
+and 4, equality exactly at $`k=1,2,4`$, and sharpness as the exponents tend to infinity. Only in
+He's note: the statement for an arbitrary reflection-invariant finite measure, and the
+trigonometric-expansion proof. Only in this entry: the combinatorial proof through the
+antiperiodic kernel lemma of §1 (an injection of wrapped pairs into ordinary pairs), which
+also gives the quantitative lower bound $`F(j)G(0)`$ for the centered kernel sum.
+
+## Reproducibility
+
+`python3 results/analysis-probability-and-optimization/wave-34-4-discrete-cosine-convolution-sign/checks/discrete_cosine_sign.py`
+(Python 3 standard library, about 0.6 s) checks the kernel lemma's bound $`\ge F(j)G(0)`$ in
+exact integer arithmetic for random nonincreasing weights ($`m\le12`$,
+$`2m+1\le K\le2m+7`$), and the sign statement in floating point for $`k\le47`$ and odd
+$`a,b\le15`$ (cosine zeros set exactly). Expected output:
+`19110 exact antiperiodic weight checks; 72192 trigonometric checks passed.` The proof does not
+use it (SANITY-ONLY).
