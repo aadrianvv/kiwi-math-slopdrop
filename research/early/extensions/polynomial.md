@@ -126,3 +126,5 @@ $$
 The limiting coefficient is strictly positive, so $n u=o(1)$. Thus saturation requires an integer in $[n b_n,n b_n+o(1)]$. Irrational rotation also supplies a subsequence with fractional part tending to $1/2$, along which both ratios stay bounded away from one. Together with the preceding saturation subsequence this proves nonconvergence. $\square$
 
 For the complete relative estimates see [the three-or-more-part formula](profile.md), [the two-part formula](two.md), [the reciprocal endpoints](reciprocal.md) and [the source notes](prefactor-prior.md).
+
+For $0<p\le1/2$ see also the [exact eventual optimizer lists](exact.md) for the two complementary objectives.

@@ -131,3 +131,5 @@ $$
 For $\theta<1/3$ there is a constant-factor version. Instead take $P=c_1 n^{1/3}$, $N=c_2 n^{1/3}/\log n$ rounded down with $c_1$ sufficiently large and $c_2$ sufficiently small. Take $t=N$ and argue as above, now with $m=2N$, so the number of chains required is $\gg m$. This gives $f(k,n)\asymp\sqrt n/\log n$ for the entire range $1\le t\le c_2 n^{1/3}/\log n$.
 
 Separately, [the near-full threshold](near-full.md) gives the asymptotic deletion cost for each fixed allowed support size and a divergence criterion for $k=n-o(n)$.
+
+At $A=\pi(n^{1/3})$ and $S=\pi(\sqrt n)$ the [threshold result](threshold.md) gives $f=o(S)$ precisely when $z=t/A\to\infty$. The [crossover argument](crossover.md) gives $f=S z^{-9/4+o(1)}$ for diverging $z\le n^{2/15}$.
