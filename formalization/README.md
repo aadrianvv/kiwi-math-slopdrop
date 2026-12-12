@@ -28,6 +28,20 @@ exact match from a separately checked lemma or a restricted version. Use no
 computation explicitly. Run `lake build` and inspect the theorem's
 `#print axioms` output before marking it verified.
 
+## R052 large holes
+
+[`R052.valtr_even`](KiwiLean/R052.lean) checks Valtr’s conjecture for all even
+dimensions at least four. The [deletion argument](../results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/lean-proof.md)
+proves `R052.large_holes` for every finite-dimensional real vector space of
+dimension at least three. Both statements assume general position and count
+all points of the original ambient set when testing a hole.
+
+```bash
+export MATHLIB_CACHE_DIR="$PWD/.lake/mathlib-cache"
+lake exe cache get $(awk '/^public import Mathlib\./ {print $NF}' KiwiLean/R052/*.lean | sort -u)
+bash replays/check-r052.sh
+```
+
 ## P3a positive weights
 
 The positive-weight existence classification checks in both directions, with the singleton boundary case. The [separate replay](p3a-existence/README.md) pins the external Lean library used for the S-unit theorem. Run it with `--supplement` to check the full ranked claim, including the prescribed-constant criterion, the general least-onset procedure with every minimizing set, and the three exact dyadic examples with uniqueness.

@@ -360,7 +360,11 @@ projects/linear-extensions-and-order-polytopes/p6i-grid-orders.md	24	supporting/
 projects/linear-extensions-and-order-polytopes/p6i-grid-orders.md	24	supporting/grids/PRIOR.md	projects/linear-extensions-and-order-polytopes/supporting/grids/PRIOR.md
 projects/linear-extensions-and-order-polytopes/supporting/grids/window.md	3	../../p6i-grid-orders.md	projects/linear-extensions-and-order-polytopes/p6i-grid-orders.md
 results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/nongeneric.md	3	PROOF.md	results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md
-results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md	67	nongeneric.md	results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/nongeneric.md
+results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md	3	lean-proof.md	results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/lean-proof.md
+results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md	3	../../../formalization/KiwiLean/R052.lean	formalization/KiwiLean/R052.lean
+results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md	3	nongeneric.md	results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/nongeneric.md
+results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md	3	../../../formalization/SCOPES.md	formalization/SCOPES.md
+results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md	69	nongeneric.md	results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/nongeneric.md
 projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md	19	supporting/hybrid/sources.md	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/hybrid/sources.md
 projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md	149	supporting/hybrid/composite.md	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/hybrid/composite.md
 projects/discrepancy-of-digital-and-hybrid-sequences/supporting/hybrid/composite.md	3	../../p15d-p15e-hybrid-discrepancy.md	projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md
