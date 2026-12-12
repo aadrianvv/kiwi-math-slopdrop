@@ -27,7 +27,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Ahlswede–Cai–Zhang constant union conjecture](early/acz/PROOF.md) | Proposed sharp product for all ground sets and intersection sizes with [all equality cases](early/acz/equality.md). Extends Wave 36.3. |
 | 1 | [Linear extensions at every comparability density](early/extensions/entropy.md) | Both extremal exponential rates, general graph polytope volumes and [stability](early/extensions/stability.md). |
 | 1 | [Limiting law for recursive separable subsequences](early/ultra/limit.md) | Every sign bias, including the Pemantle–Peres walk. A [shared almost sure limit](early/ultra/coupling.md) for tree growth and sampling from its permuton at every bias. |
-| 1 | [The Brownian laggard exponent](early/laggard/laggard.md) | A Brown–Resnick formula for $\gamma_N\sim C(\log N)/N$, with $6/5\le C\le17/10$, contradicting the predicted coefficient one. |
+| 1 | [The Brownian laggard exponent](early/laggard/laggard.md) | A Brown–Resnick formula for $\gamma_N\sim C(\log N)/N$, with [certified estimates](early/laggard/trials.md) $1.422036\le C\le1.449329$, contradicting the predicted coefficient one. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 2 | [Optimal star discrepancy with Poisson correlations](dynamics26/PROOF.md) | Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. |
@@ -63,6 +63,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 6 | [Separated translates](horizon/separated.md) | Logarithmic separation suffices. Almost all cyclic patterns qualify for the one-family bound. |
 | 6 | [Weighted adjacency spread](spectral26/PROOF.md) | Classification for every fixed weight at sufficiently large order, with finite selection and a transition expansion. |
 | 6 | [One-sided consecutive gaps on a circle](early/gaps/PROOF.md) | Matching logarithmic orders for both differences in the 1949 problem, including a sharp one-sided moment extension. The qualitative conjectures and the ratio estimate were already proved by Korsky. |
+| 6 | [Cooper’s one-window question](early/grids/single.md) | For square grids every deterministic sublinear window leaves a probability bounded away from zero of nonunimodality. |
 | 7 | [Cyclic pattern avoidance](enumeration/PROOF.md) | Growth constant, exponential asymptotics by parity and positive limiting proportions. |
 | 7 | [Tamari rowmotion](dynamics/PROOF.md) | Piecewise-linear conjugacy, classical finite order and a birational lift. General convergence at every real point remains open. |
 | 8 | [Chip-firing maximum periods](fresh/PROOF.md) | Two conjectured factorial orders fail. Sharp leading logarithms. |

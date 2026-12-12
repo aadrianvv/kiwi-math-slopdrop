@@ -19,7 +19,7 @@ $$
  \frac{\sigma}{N^2}\sum_{k=0}^{N-1}p_k\,\delta_{k/N}
  \ \longrightarrow\ \tfrac12\phi(\Phi^{-1}(t))\,dt \quad (0<t<1).      \tag{1}
 $$
-In particular, moving averages over a suitable window of length $o(N)$ have, after multiplying by $\sigma/N$, the displayed limiting profile uniformly. Three successive averages over the same short interval give an actually unimodal sequence with high probability. This addresses Cooper's question about the sequence of pits. We do not settle exact unimodality after one unweighted interval average.
+In particular, moving averages over a suitable window of length $o(N)$ have, after multiplying by $\sigma/N$, the displayed limiting profile uniformly. Three successive averages over the same short interval give an actually unimodal sequence with high probability. This addresses Cooper's question about the sequence of pits. Exact unimodality after one average remains open here for growing dimension. The [square case](single.md) gives a counterexample to the general question.
 
 See the [quantitative supplement](window.md) for an explicit radius and the [historical notes](PRIOR.md) for scope.
 

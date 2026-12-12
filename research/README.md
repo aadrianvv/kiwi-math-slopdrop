@@ -410,7 +410,7 @@ For the 1994 booksize function, the [complement argument](early/turanjump/PROOF.
 
 ## 82. High-dimensional grids and the choices at each step
 
-The [grid proof](early/grids/PROOF.md) proposes a uniform asymptotic for the logarithm of the number of linear extensions of $[m]^d$ as $d\to\infty$, even when $m$ grows arbitrarily fast. The profile of the number of available choices in a random extension addresses [Cooper's 2006 question](https://arxiv.org/abs/math/0602509). A [quantitative window](early/grids/window.md) gives exact unimodality with high probability after three interval averages. After one average the draft gives convergence to a strictly concave profile and leaves exact unimodality open. See [sources](early/grids/PRIOR.md).
+The [grid proof](early/grids/PROOF.md) proposes a uniform asymptotic for the logarithm of the number of linear extensions of $[m]^d$ as $d\to\infty$, even when $m$ grows arbitrarily fast. The profile of the number of available choices in a random extension addresses [Cooper's 2006 question](https://arxiv.org/abs/math/0602509). A [quantitative window](early/grids/window.md) gives exact unimodality with high probability after three interval averages. After one average the high-dimensional draft gives convergence to a strictly concave profile and leaves exact unimodality open in growing dimension. Separately, a [negative answer on squares](early/grids/single.md) shows that in dimension two no deterministic width $W=o(m^2)$ gives unimodality with high probability. See [sources](early/grids/PRIOR.md).
 
 ## 83. Uniform quadratic discrepancy and fixed perturbations
 
@@ -418,7 +418,7 @@ The [uniform metric estimate](early/quadratics/PROOF.md) addresses the shifted-w
 
 ## 84. Avoiding leadership among Brownian walkers
 
-The [laggard proof](early/laggard/laggard.md) concerns a tagged walker avoiding first place among $N$ independent Brownian walkers. It proposes $\gamma_N\sim C(\log N)/N$ for the survival exponent, identifying $C$ through the expected number of extremal paths of a Brown–Resnick process. The [lower](early/laggard/laggard-lower.md) and [upper](early/laggard/laggard-upper.md) bounds $6/5\le C\le17/10$ would correct the leading coefficient in the [2002 prediction, Eq. (11)](https://arxiv.org/pdf/cond-mat/0210501#page=6). See [scope and priority](early/laggard/laggard-prior.md).
+The [laggard proof](early/laggard/laggard.md) concerns a tagged walker avoiding first place among $N$ independent Brownian walkers. It proposes $\gamma_N\sim C(\log N)/N$ for the survival exponent, identifying $C$ through the expected number of extremal paths of a Brown–Resnick process. The [lower](early/laggard/laggard-lower.md) and [upper](early/laggard/laggard-upper.md) bounds $6/5\le C\le17/10$ would correct the leading coefficient in the [2002 prediction, Eq. (11)](https://arxiv.org/pdf/cond-mat/0210501#page=6). The [twelve-rival bounds](early/laggard/trials.md) give $1.422036\le C\le1.449329$ by [exact integration](early/laggard/check.py) of two polynomial tests. See [scope and priority](early/laggard/laggard-prior.md).
 
 ## Reproduction and overlap checks
 
@@ -451,6 +451,8 @@ python3 research/early/threshold/grid.py
 python3 research/early/ultra/certificate.py
 python3 research/early/extensions/check.py
 python3 research/early/grids/check.py
+python3 research/early/grids/check_single.py
+python3 research/early/laggard/check.py
 python3 research/early/partitions/check.py
 python3 research/early/periods/hierarchy.py
 python3 research/early/squares/check.py

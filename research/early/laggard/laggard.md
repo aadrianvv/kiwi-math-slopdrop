@@ -12,7 +12,7 @@ $$
 $$
 This concerns the one-sided avoidance of the leading rank. The event that the original leader retains the lead has a different exponent.
 
-The [lower](laggard-lower.md) and [upper](laggard-upper.md) estimates using the two nearest rivals give $6/5\le C\le17/10$. The [historical notes](laggard-prior.md) identify the known extremal-count functional and distinguish the prediction from a proved theorem.
+The [lower](laggard-lower.md) and [upper](laggard-upper.md) estimates using the two nearest rivals give $6/5\le C\le17/10$. A [twelve-rival variational estimate](trials.md) sharpens this to $1.422036\le C\le1.449329$. The [historical notes](laggard-prior.md) identify the known extremal-count functional and distinguish the prediction from a proved theorem.
 
 ## 1. The constant
 
