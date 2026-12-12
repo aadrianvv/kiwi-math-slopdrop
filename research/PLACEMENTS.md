@@ -28,6 +28,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Linear extensions at every comparability density](early/extensions/entropy.md) | Both extremal exponential rates, general graph polytope volumes and [stability](early/extensions/stability.md). |
 | 1 | [Limiting law for recursive separable subsequences](early/ultra/limit.md) | Every sign bias, including the Pemantle–Peres walk. A [shared almost sure limit](early/ultra/coupling.md) for tree growth and sampling from its permuton at every bias. |
 | 1 | [The Brownian laggard exponent](early/laggard/laggard.md) | A Brown–Resnick formula for $\gamma_N\sim C(\log N)/N$, with [certified estimates](early/laggard/trials.md) $1.422036\le C\le1.449329$, contradicting the predicted coefficient one. |
+| 1 | [Erdős 983(ii), prime supports](early/support/PROOF.md) | Proposed growth exponent on every polynomial excess scale and [sharp equivalence](early/support/sharp.md) for excess $o(n^{1/3}/\log n)$. A full equivalent remains open. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 2 | [Optimal star discrepancy with Poisson correlations](dynamics26/PROOF.md) | Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. |

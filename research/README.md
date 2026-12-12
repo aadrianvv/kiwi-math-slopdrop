@@ -424,6 +424,10 @@ The [laggard proof](early/laggard/laggard.md) concerns a tagged walker avoiding 
 
 For [Sawhney and Stoner's Question 5.2](https://ajc.maths.uq.edu.au/pdf/77/ajc_v77_p009.pdf#page=22) the [construction](early/rooks/covering.md) and [six-vertex certificate](early/rooks/flags.md) narrow the published interval from about $[0.583567,0.707107]$ to $[0.66885591165,0.706262468]$. The [elementary lower estimate](early/rooks/lower.md) gives $3/5$ without computation. This is partial progress on covering, separate from the packing conjectures in §79.
 
+## 86. Erdős and Straus on common prime supports
+
+[Erdős (1970), p. 144](https://users.renyi.hu/~p_erdos/1970-20.pdf) asks for estimates of the smallest $r$ for which every $k$-element subset of $[n]$ has more than $r$ members supported on some $r$ primes. For $k=\pi(n)+n^{\theta+o(1)}=o(n)$ the [main proof](early/support/PROOF.md) proposes the exact polynomial exponent, including a change of formula at $\theta=7/15$. The [small-excess supplement](early/support/sharp.md) gives $f\sim2\pi(\sqrt n)$ when $k-\pi(n)=o(n^{1/3}/\log n)$, with stronger errors further inside that range. This is progress on [Erdős 983(ii)](https://www.erdosproblems.com/983). The general asymptotic equivalent remains open. See the [priority discussion](early/support/PRIORITY.md) on the previously known excess-one case.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.

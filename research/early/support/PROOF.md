@@ -1,0 +1,119 @@
+# The polynomial scale of the Erdős–Straus prime-support problem
+
+In [Erdős, *Some applications of graph theory to number theory* (1970)](https://users.renyi.hu/~p_erdos/1970-20.pdf), pp. 138–144, let $f(k,n)$ be the least $r$ such that every set of $k$ distinct positive integers at most $n$ contains more than $r$ integers supported on a common set of $r$ primes. We will obtain an upper bound with an exact number of primes independent of the family. A small witness need not obviously extend to a prescribed larger size.
+
+Erdős treats $k=\pi(n)+1$ with Straus, as well as $k\sim cn$. On p. 144 just after (31) he asks about $\pi(n)+1<k=o(n)$. This is [Erdős problem 983, general part](https://www.erdosproblems.com/983).
+
+Put $t=k-\pi(n)$. For $t=n^{\theta+o(1)}$, $0\le\theta\le1$, define
+$$
+ D(\theta)=\sup_{r\ge3,\ r\in\mathbb Z}
+       \frac{1-1/r-\theta}{r-2}.
+$$
+We prove
+$$
+ f(k,n)=n^{B(\theta)+o(1)},\qquad k=o(n),
+$$
+where
+$$
+ B(\theta)=
+ \begin{cases}
+ 1/2&0\le\theta\le1/3,\\
+ \max\{(5-9\theta)/4,D(\theta)\}&1/3<\theta<1/2,\\
+ D(\theta)&1/2\le\theta\le1.
+ \end{cases}
+$$
+Here $D=2/3-\theta$ up to $\theta=7/12$. The two terms in the middle cross at $7/15$. All boundary values follow by continuity and monotonicity in $k$, so in upper and lower bounds we can assume $t=\lfloor n^\theta\rfloor$ away from boundaries. The $\theta=1$ lower bound is trivial by taking a family without 1. For $1\le t=o(n^{1/3}/\log n)$, the [sharp leading term](sharp.md) is $f(\pi(n)+t,n)\sim2\pi(\sqrt n)$.
+
+The estimate gives the polynomial exponent throughout the range. It leaves the general asymptotic equivalent in the stronger formulation of part (ii) open. See [sources and priority](PRIORITY.md).
+
+## Two graph facts
+
+An edge family has *excess* equal to its size minus its number of vertices. Graphs may have loops and repeated edges. A bicycle here means a connected subgraph of positive excess.
+
+On $v$ vertices with $e\ge v+u$, $u>0$, there is a bicycle of at most
+$$
+ C(1+v/u)\log(2v)
+$$
+edges. Prune leaves and isolated vertices and discard cycle components. This leaves minimum degree two, with average degree at least $2+2u/v$. Start with a uniform directed edge and at each step choose uniformly among continuations other than the reverse. The uniform directed edge law is stationary. For $l$ steps after the initial edge the conditional path entropy given that initial edge is at least $l\log(1+2u/v)$, by convexity of $d\log(d-1)$ and degree bias. Hence some initial edge has at least $(1+2u/v)^l$ possible paths. If every radius-$l+1$ ball were a tree or unicyclic, the number would be at most $3v$ for a fixed initial edge. Indeed for any endpoint there is at most one simple tree route, and if a unique cycle is used its direction and total length determine the traversal, including full turns. Choose $l$ just large enough to contradict this. A breadth-first tree and two extra edges yield the claimed bicycle using the root paths to their endpoints.
+
+Consequently, in graphs with $e\ge2v$ and size polynomial in $n$, any desired number $s$ of units of excess with $s\log n=o(e)$ can be found using $O(s\log n)$ edges. Repeatedly remove only edges of a short bicycle. Excesses of edge-disjoint subgraphs add as lower bounds even if vertices coincide.
+
+## A thinning lemma for prime supports
+
+Consider $\gg n^\theta$ labelled sets of primes (repetitions allowed) with product at most $n^2$, each prime at most $n^{\theta-\eta}$, for fixed $\eta>0$. For each set sort $a_i=\log_n p_i$ in decreasing order, padding by zeros. Suppose for some $0<b<\theta$, with uniform strict slack,
+$$
+ (a_1+a_2)/2 + \sum_{i\ge3}(a_i-b)_+ <\theta.                 \tag{1}
+$$
+We can find $O(n^b\log n)$ labels with excess over the size of the union of their supports at least $n^b$, provided the slack still holds after replacing $a_i$ by $\max(a_i,b)$ for the first two positions.
+
+Include every prime up to $n^b$ in a reservoir, together with two dummy symbols. Sort the remaining positions into exponent bins of sufficiently small constant width and pigeonhole a common profile with $\gg n^\theta$ labels. Write $A_1,A_2$ for the first two upper bin endpoints, using $b$ for missing positions, and $F$ for $\sum_{i\ge3}(A_i-b)$ over the remaining positions above the cutoff. We still have
+$$
+ \theta-F>(A_1+A_2)/2,\qquad \theta>A_1\ge A_2\ge b.
+$$
+Treat the first two primes as endpoints (use dummies if absent). In every later position $i$, independently include each prime in its bin with probability $n^{b-A_i}$, where $A_i$ is the upper endpoint. A label survives when all later primes were chosen at their respective positions, with common probability $p=n^{-F}$. The reservoir including all chosen subsets has size $O(n^b)$ outside a probability $\exp(-\Omega(n^b))$, by Chernoff. At a first endpoint with $d\ge2$ incident labels let $Z$ count survivors. Harris's inequality for the decreasing events of nonsurvival gives
+$$
+ \mathbf E(Z-1)_+\ge dp-1+(1-p)^d\gg dp\min(1,dp).
+$$
+The final bound follows by summing $p[1-(1-p)^j]$ for $0\le j<d$. At least half the labels have degree $d\gg n^{\theta-A_1}$. Pair survivors disjointly at each first endpoint. Since $\lfloor Z/2\rfloor\ge(Z-1)_+/2$, the expected pair count is
+$$
+ \gg n^{\theta-F}\min(1,n^{\theta-F-A_1})\gg n^{A_2+\epsilon}
+$$
+for some $\epsilon>0$. We may truncate to polynomially many labels in advance, so such a count is attainable with the reservoir size bound. Each pair is now a graph edge between the two second endpoints, on $O(n^{A_2})$ vertices. Apply the graph fact for $s=\lceil n^b\rceil+|\text{reservoir}|$. Lifting each edge costs at most one additional first endpoint and gains one label. This proves the lemma.
+
+## Upper bounds
+
+For $\theta<1/3$, the classical bound $2\pi(\sqrt n)+1$ of Erdős–Straus suffices. Suppose first $1/3<\theta<1/2$. Fix sufficiently small $\epsilon>0$ and then $0<\eta\ll\epsilon$. Call primes above $n^{\theta-\eta}$ large, those above $\sqrt n$ huge. An integer contains at most two distinct large primes. If $\gg t$ integers have none, apply the lemma with $b=D(\theta)+\epsilon$. Indeed, for $r\ge3$ positions above $b$, the left side in (1) is at most
+$$
+ (1-1/r)\sum_{i=1}^r a_i-(r-2)b\le1-1/r-(r-2)b,
+$$
+since the largest two dominate the average. For fewer positions the maximum exponent bound supplies slack, also with padding.
+
+For the other case, form a graph on all large primes. Two large primes give an ordinary edge, one gives a terminal (a half-edge on its unique vertex). The sum of ordinary edges and terminals minus vertices is at least $t/2$, taking fewer than $t/2$ integers with no large prime. The remaining primes on ordinary edges are all at most $n^q$, $q=1-2\theta+2\eta$. Every huge vertex has no huge neighbor.
+
+First consider the total positive excess of the ordinary graph, summed componentwise. If at least $t/4$, repeatedly extract short bicycles until obtaining more than $n^q$ units. In applying the graph fact to positive-excess components one can bound the number of vertices by $O(\sqrt n+u)$ after pruning leaves, where $u$ is the remaining total positive excess. Indeed all remaining huge vertices have degree at least two and form an independent set, hence are at most half the edge count. Each extracted bicycle therefore costs $O(n^{1/2-\theta}\log n)$ edges if $u\gg t$. Retain the vertices and remove just one cycle edge of each bicycle. Then in reverse order each bicycle adds excess at least one if its intersection with the current union is a pseudoforest. Choose each bicycle minimal by inclusion so that every proper subgraph is a pseudoforest. Its deleted edge guarantees proper intersection. Deleting a single edge lowers total positive excess by at most one. Since $q<\theta$, this works. The resulting union pays for all $n^q$ smaller primes with total cost $n^{q+1/2-\theta+o(1)}$.
+
+Otherwise each tree component with $h$ terminals contributes $h-1$, each non-tree component contributes $h$ in addition to its ordinary excess. We obtain $\gg t$ edge-disjoint objects, each either a path joining two terminals or a terminal joined to a cycle by a path, including the terminal edges. Pair terminals on a spanning tree from leaves upwards, passing at most one unpaired terminal up each edge. In a non-tree component having just one terminal use a path to a cycle. This obtains at least a third of the required contribution. Keep $\asymp t$ such objects. Their total lengths are $O(\sqrt n+t)$. The union is a forest plus at most one extra edge per component, and has at most twice the number of objects in leaves. Hence the number of huge vertices of degree at least two is at most half the number of ordinary edges, and other huge vertices number $O(t)$ including isolated terminal sites. This proves the claimed total length. Keep a positive proportion of lengths $O(n^{1/2-\theta})$.
+
+Each object has exactly one more integer than large vertices and, apart from primes up to $n^q$, charges only a union of two terminal supports, each of product at most $n^{1-\theta+\eta}$. Apply the lemma to these unions with
+$$
+ b=(3-5\theta)/4+\epsilon.
+$$
+Here $q<b$. For $r\ge4$ positions above $b$ the left side in (1) is at most
+$$
+ 2(1-\theta+\eta)(1-1/r)-(r-2)b.
+$$
+At $r=4$ this is strictly less than $\theta$, and it decreases thereafter since $b>2(1-\theta+\eta)/20$. For $r=3$ some two exponents have sum at most $1-\theta+\eta$, hence $a_2+a_3\le1-\theta+\eta$. Thus
+$$
+ (a_1+a_2)/2+a_3-b\le(\theta-\eta)/2+3(1-\theta+\eta)/4-b<\theta.
+$$
+Lifting the objects costs $O(n^{b+1/2-\theta}\log n)$ integers. The surplus remains $\gg n^b$ after paying for primes up to $n^q$. In the previous bicycle case take $2\lceil n^q\rceil$ units instead of merely more than $n^q$, retaining polynomial surplus as well.
+
+For $1/2<\theta<1$ there are at least $t$ integers in excess of the number of distinct primes above $\sqrt n$ used. Keep integers without such a prime as individual labels. For each such prime pair its incident integers disjointly and keep each pair as a label supported on the remaining primes. This produces at least $t/2$ labels. Each product of supporting primes is at most $n$, and lifting a pair gains one integer at a cost of at most one additional prime. With $0<\eta<\theta-1/2$, the direct application of the lemma with $b=D(\theta)+\epsilon$ therefore works as before.
+
+### Obtaining one prescribed number of primes
+
+For the classical upper bound let $s=\pi(\sqrt n)$. Include these $s$ primes and $s+1$ more, giving priority to primes occurring at least twice, followed by those occurring once. If $s+1$ repeated primes above $\sqrt n$ were used this supports at least $2s+2$ integers, and otherwise every omitted prime costs at most one integer.
+
+In the improved range fix $r=\lceil n^{B(\theta)+2\epsilon}\rceil$ with $B+2\epsilon<1/2$. The constructions supply a subfamily of $o(r)$ integers with surplus at least $2n^\delta$ for sufficiently small fixed $\delta>0$. Include all primes up to $n^\delta$. If at least $r$ primes above $n^{1-\delta}$ occur in the original set, we can pad to exactly $r$ primes, gaining at least one new supported integer per additional prime.
+
+Otherwise the number of distinct primes above $\sqrt n$ occurring is $o(n/\log n)$. Hence the pairing argument of the preceding paragraph gives $\gg n/\log n$ disjoint labels. Apply that argument repeatedly with a fixed auxiliary exponent $\theta'$ sufficiently close to one and fixed $0<b'<B(\theta)/3$ satisfying $b'>D(\theta')$. Each step selects disjoint unused integers, at most $O(n^{b'}\log n)$, with surplus at least $n^{b'}$. Stop upon passing $r$ integers. This takes at least $r/O(n^{b'}\log n)$ steps, so the accumulated surplus dominates the overshoot, and the supporting primes can be padded arbitrarily to $r$. This proves the common-size upper bound.
+
+## Lower bounds
+
+For fixed $r\ge3$, take a pool of $N\asymp n^{1/r}/\log n$ primes below $n^{1/r}$, and on this pool choose $m=N+t$ distinct uniform random $r$-subsets. Use their products as integers and include all primes outside the pool. For $\theta>1/3$ we have $m\asymp n^\theta$. The probability of some $s$ pool vertices supporting at least $s+1$ products is at most
+$$
+ {N\choose s}{m\choose s+1}(s/N)^{r(s+1)}
+ \le \left( C_r m s^{r-2}/N^{r-1} \right)^{s+1}.
+$$
+This uses sampling without replacement. Summing to $s\le n^{(1-1/r-\theta)/(r-2)-\epsilon}$ gives $o(1)$. The outside primes cannot improve the excess. This yields $D(\theta)$.
+
+For the remaining lower bound let $1/3\le\theta<1/2$. Set $P=C n^\theta\log n$ with a large constant $C$. Use $N\asymp(n/P)^{1/2}/\log n$ pool primes below $(n/P)^{1/2}$, and choose $m=N+t$ random 4-subsets as above. We have $m\asymp n^\theta$. With positive probability no $s\le c(N^3/m)^{1/2}$ vertices support $s+1$ chosen sets, by summing the same geometric bound with small $c>0$.
+
+Replace each chosen quadruple by a chain of integers. Split it into two pairs. The first integer is the product of the first pair and a new prime in $(P/2,P]$, the last is defined likewise from the second pair and another such prime. Join these two new primes by a path of prime products using $\asymp \sqrt n/(m\log n)$ internal vertices per chain drawn from primes in $(\sqrt n/2,\sqrt n]$. All added primes are private and distinct, possible by the prime number theorem. Every integer is at most $n$. Each chain contributes one more integer than private primes. Including every prime up to $n$ outside the pool and the private sets gives the required cardinality.
+
+In a subfamily of positive excess minimal by inclusion, each used prime occurs at least twice, since otherwise deleting an incident integer preserves positive excess. Thus every chain used is used in full, and the number of complete chains exceeds the number of their pool vertices. The number of supporting primes required is consequently
+$$
+ \gg (N^3/m)^{1/2}\frac{\sqrt n}{m\log n}
+ = n^{(5-9\theta)/4+o(1)}.
+$$
+For $\theta<1/3$ there is a constant-factor version. Instead take $P=c_1 n^{1/3}$, $N=c_2 n^{1/3}/\log n$ rounded down with $c_1$ sufficiently large and $c_2$ sufficiently small. Take $t=N$ and argue as above, now with $m=2N$, so the number of chains required is $\gg m$. This gives $f(k,n)\asymp\sqrt n/\log n$ for the entire range $1\le t\le c_2 n^{1/3}/\log n$.
