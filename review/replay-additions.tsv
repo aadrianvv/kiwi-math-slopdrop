@@ -1,0 +1,72 @@
+exit	script	seconds	last_line
+0	partials/r036-towers-of-boolean-cubes/boundary.py	0.0	4 232 6
+0	partials/r036-towers-of-boolean-cubes/check.py	0.5	verified posets 7
+0	partials/r036-towers-of-boolean-cubes/four.py	7.9	Internal pairs, end pairs, possible tight ends: 18794 47 1
+0	partials/r061-pach-tardos-cross-intersecting-vectors/mixed/check.py	0.6	All 225 cases passed
+0	partials/r073-triangle-free-multiple-covers/check.py	0.0	10 [10, 0, -10, 0, -2, 0, 2, 0, -2, 0, 2, 0]
+0	partials/r078-gaps-between-sums-of-two-squares/check.py	0.1	Dyadic residues, odd local factors, and modulus cost checked: 578/585
+0	partials/r088-minimal-strong-digraphs/check.cpp	1.6	n=6 1296 9270 13530 3600 120
+0	partials/r118-tamari-rowmotion/check.py	1.1	250 PL and 250 exact positive rational tests passed
+0	partials/r120-sumset-races/checks/rounding.py	0.3	194304 roundings, 9551 strictly up, 9420 strictly down
+0	partials/r120-sumset-races/quadratic/check_subquadratic.py	0.4	97200 endpoint checks, 1497 differential checks
+0	partials/r130-folded-cube-measurements/checks/replay.py	0.4	Calibration profiles checked 512
+0	partials/r140-binary-extension-complexity/check.py	1.8	Wedge facets 62, vertices 1600, binary coordinates 34 before restricting to 31
+0	partials/r164-star-discrepancy-constant/check.py	0.0	Verified c* > 0.06659 by rational arithmetic for the proposed split.
+0	partials/r171-two-direction-rook-covers/checkcover.py	0.5	19228 4492125 1748/2475
+0	partials/r171-two-direction-rook-covers/verify_flags.py	1.9	405264 13377118233/20000000000 0.66885591165
+0	partials/r174-weighted-ehrhart-series/check_fibers.py	0.3	Projected octahedra checked by reduced denominator degree {4: 556, 5: 69}
+0	partials/r181-matching-gaps-in-layered-posets/check_matching.py	1.1	42 weighted comparisons with direct linear-extension enumeration
+0	partials/r183-letac-an-isolated-point/checks/replay.py	0.1	Numerical majorants verified.
+0	partials/r183-letac-an-isolated-point/checks/trinomials.py	2.8	Spacing 3, common-zero tests passed: 15408
+0	partials/r184-letac-three-points/checks/four.py	7.9	Spacing 4, common-zero tests passed: 88122
+0	partials/r188-double-fundamental-bijection/period_two.cpp	3.0	13 2 1747
+0	projects/brownian-ranks-and-first-passage/supporting/laggard/check.py	13.8	Outward rounded to millionths: 1422036 1449329
+0	projects/coplanarity-on-smooth-manifolds/supporting/extremal/checks/identities.py	0.8	One-direction limit -a**2*c*x**4 + 4*a*b*d*x**4 + 2*a*d*x**3 + c*x**2 + d*x**4
+0	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/larcher/check.py	0.3	Dimension 4 checked at [4, 6]
+0	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/necklaces/semi-check.py	2.9	Passed 2 16
+0	projects/extremal-booksize/supporting/books/check.py	0.0	Three densities and triangle enlargements checked
+0	projects/extremal-booksize/supporting/booksize/check.py	0.2	Checked 21 row optimizations and 42 integer grid envelopes.
+0	projects/extremal-booksize/supporting/patterns/kincheck.py	1.1	All union substitutions satisfy the Kinser inequalities.
+0	projects/extremal-booksize/supporting/regular/check.py	0.5	Checked 6 tripartite graphs, 42 grid blow-ups and 27 J(a,b) graphs.
+0	projects/extremal-booksize/supporting/threshold/check.py	0.0	Checked 20 constructions with surplus 9 h^2
+0	projects/extremal-booksize/supporting/threshold/grid.py	0.2	Verified all 43 grid identities with integer arithmetic.
+0	projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/abundo_check.py	2.6	1/4 323/250 integral on [0,10] below 89/500
+0	projects/linear-extensions-and-order-polytopes/supporting/extensions/check.py	6.7	7 96428
+0	projects/linear-extensions-and-order-polytopes/supporting/extensions/resonance.py	0.9	Profile comparisons passed: 9/10, 5/6, ratio 27/25.
+0	projects/linear-extensions-and-order-polytopes/supporting/extensions/sparse_check.py	1.2	12 208012 1048320 544320
+0	projects/linear-extensions-and-order-polytopes/supporting/extensions/switch_check.py	0.2	Exact strict ratio tests 33739
+0	projects/linear-extensions-and-order-polytopes/supporting/grids/check.py	1.1	4 2 16 24024 816816
+0	projects/linear-extensions-and-order-polytopes/supporting/grids/check_single.py	0.6	6 1671643033734960 924 135800
+0	projects/monotone-subsequences-of-walks/supporting/ultra/certificate.py	0.3	160009878 160000000
+0	projects/monotone-subsequences-of-walks/supporting/ultra/profile_check.py	13.5	verified grid points 11526
+0	projects/quantitative-helly-numbers/supporting/geom26/check.py	0.6	PASS: dimension 4, 40 vertices, 6 nonvertices
+0	projects/random-matching-counts-modulo-integers/supporting/algebra/check.py	0.4	Passed 2325 double-fusion comparisons and 150 pairs of bilinear expansions.
+0	projects/random-matching-counts-modulo-integers/supporting/algebra/hafcheck.py	17.0	16 12 500
+0	projects/random-sandpiles-and-smith-laws/supporting/algebranew/check.py	3.9	(2, 4) 8 normalized patterns 2048 constant 64
+0	projects/random-sandpiles-and-smith-laws/supporting/algebranew/check_hitting.py	0.3	F_3: 72 cosets tested for each of 36 pencils
+0	projects/random-sandpiles-and-smith-laws/supporting/algebranew/check_window.py	0.4	18 exact Fourier and 54 weighted isolation checks passed
+0	projects/speyer-g-polynomial-and-panzer-n2/supporting/matroid/check_panzer.py	0.4	PASS n=6, s=1, 254 cyclic flats
+0	results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/check.py	0.4	Cycle cases checked: 176
+0	results/analysis-probability-and-optimization/r076-condorcet-winner-probability/check.py	2.3	1000 exact slice checks passed
+0	results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/check.py	1.5	Sizes 1 to 18: 361844 ordered pairs, 192030 with unequal Durfee sides, 148448 with the first dominating the second
+0	results/enumerative-combinatorics/r080-factorial-speeds-of-permutation-tuples/check.py	0.2	4 55681
+0	results/enumerative-combinatorics/r106-period-sets-of-words/check.py	0.6	Checks passed through length 18 [1, 1, 2, 3, 4, 6, 8, 10, 13, 17, 21, 27, 30, 37, 47, 57, 62, 75, 87]
+0	results/enumerative-combinatorics/r106-period-sets-of-words/oscillation.py	0.0	3/2 1020064 1020065 in units of 10^(-7)
+0	results/enumerative-combinatorics/r117-cyclic-pattern-avoidance/checks/replay.py	4.0	Cyclic and last-singleton counts verified through size 13
+0	results/enumerative-combinatorics/r177-laudones-inequality/checks/laudone.py	4.4	All certificate inequalities hold.
+0	results/graphs-and-algorithms/r101-cayley-tree-packings/cayley/verify.py	3.1	Coefficient identities verified.
+0	results/graphs-and-algorithms/r104-even-cycles-with-leaves/check_four.py	3.4	|V|=8   triples=70   quadruples=35
+0	results/graphs-and-algorithms/r112-weighted-adjacency-spread/verify.py	0.1	Phase brackets passed
+0	results/graphs-and-algorithms/r119-chip-firing-maximum-periods/check.py	2.7	Checked schedules on all 1606 strongly connected digraphs of order 4.
+0	results/graphs-and-algorithms/r161-clique-coloring-one-bend-grid-paths/check.py	0.2	203 partitions, 609 grid drawings, 2430 color assignments checked
+0	results/number-theory-and-additive/r142-one-repeated-modulus/check.py	0.9	(4, 9) 164269 common-3 families
+0	results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/check.py	23.3	No feasible parameters for 9 <= t <= 255.
+0	results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/equal_small.py	15.9	7 [128, 6832, 11130, 868, 2, 2, 2, 1]
+0	results/posets-and-topology/r041-boolean-cutset-thresholds/check.py	3.0	mesh = 8000  ODE estimate 2.6067565
+0	results/posets-and-topology/r075-clique-intersecting-hypergraphs/check.py	7.2	6 4 32767
+0	self-posed/r001-ehrhart-coefficient-fluctuations/check.py	1.2	full rational ranks for periods 2 through 30
+0	self-posed/r136-weighted-constant-cross-intersections/weighted_check.py	4.9	6 210 696032 134138
+0	self-posed/r149-border-probabilities/check.py	0.3	lambda_2(10) = 0.000975777344131688076604
+0	self-posed/r150-many-periods-on-one-graph/timer_check.py	0.6	Depth 4: periods 61 through 185
+0	self-posed/r152-small-basic-periods/hierarchy.py	0.9	All chain counts agree for n=1,...,19
+0	self-posed/r166-alzer-berg-boundary/verify.py	66.7	PASS

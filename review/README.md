@@ -1,8 +1,6 @@
 # Verification campaign (from December 2026)
 
-This directory is the ledger of a review of every ranked entry of this repository
-([`RANKING.md`](../RANKING.md), 266 contributions), going down the ranking, in parallel
-with the Lean 4 formalization in [`formalization/`](../formalization/). Reviews are done by
+The [ledger](LEDGER.md) tracks all entries in the [ranking](../RANKING.md). The original campaign produced 266 reports, three now outside the ranking. The additional 188 drafts entered as pending. The [Lean register](../formalization/) tracks formalization separately. Reviews are done by
 independent AI reviewer agents under a human-set brief and a coordinating agent. **An AI
 review is not peer review**: a `VERIFIED` verdict below means that the review described here
 found no remaining gap, nothing stronger.
@@ -21,9 +19,10 @@ found no remaining gap, nothing stronger.
 - [`ARCHIVE-REQUESTS.md`](ARCHIVE-REQUESTS.md) — material the original proof-development
   agent is asked to supply: unbundled replays, dropped or replaced references, scripts
   that do not run as shipped.
-- [`computation-roles.tsv`](computation-roles.tsv) — for every entry with bundled code, whether
+- [`computation-roles.tsv`](computation-roles.tsv) — for the original entries with bundled code, whether
   the proof depends on the computation (🖥️) or the code is a check the proof does not
   need (⚙️), and whether that comes from a review report or from a light reading.
+- [Additional computation roles](../integration/computation-roles.tsv) and [replay results](replay-additions.tsv) cover the imported programs. The latter records an execution check, with no mathematical verdict.
 - [`MOVES-2026-12.tsv`](MOVES-2026-12.tsv) — old and new location of the 115 entries moved out
   of the former `slop-corner/` shelf. [`tools/check_links.py`](tools/check_links.py) checks
   every relative link.
@@ -37,8 +36,8 @@ found no remaining gap, nothing stronger.
 - [`tools/sync_shared.py`](tools/sync_shared.py) and [`tools/build_readme.py`](tools/build_readme.py)
   — apply the reviewers' requested edits and status icons to the catalog, ranking and
   READMEs, and rebuild the generated parts of the READMEs (overview table, compact ranking,
-  field table and review status in the root README; rank order in the folder indexes). After integrating a batch run, in order:
-  `sync_shared.py`, `build_ledger.py`, `build_readme.py`.
+  field table and review status in the root README; rank order in the folder indexes). After integrating a batch, run
+  `sync_shared.py` and `check_links.py`. The sync command rebuilds both the ledger and the indexes. Use the stable id in [ranking.tsv](../integration/ranking.tsv) for new reports. Resolve scope changes before assigning a tick. The original campaign reports remain unchanged.
 
 ## What each review checks
 

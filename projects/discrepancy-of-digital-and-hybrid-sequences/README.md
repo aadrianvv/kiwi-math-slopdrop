@@ -1,0 +1,26 @@
+# P15. Discrepancy of digital and hybrid sequences
+
+[Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
+
+**Project rank 7** — 7 chapters.
+
+The arbitrary-matrix lower bound and finite confidence estimates cover different aspects of digital discrepancy.
+
+[Supporting notes, data and checks](../../integration/FILES.md#p15)
+
+**✓** links to an AI review. A dash means pending. [Status key](../../README.md#reading-the-tables)
+
+| # | Result | ID | Status | ✓ |
+|---:|:---|:---:|:---:|:---:|
+| | **Tier 2. Landmark results** (1) | | | |
+| **14.** | [Star discrepancy lower bounds for digital nets in every fixed base](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) | P15c | ⬜ | - |
+| | **Tier 4. Flagships** (1) | | | |
+| **70.** | [Typical star discrepancy of random digital nets over prime fields](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15a-random-digital-nets.md) | P15a | ⬜ | - |
+| | **Tier 5. Major advances** (2) | | | |
+| **107.** | [An integral test for Halton–Kronecker discrepancy](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md) | P15d | ⬜ | - |
+| **111.** | [Typical discrepancy of polynomial lattices with arbitrary monic moduli](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15b-polynomial-lattices.md) | P15b | ⚙️ | - |
+| | **Tier 6. Strong general results** (2) | | | |
+| **173.** | [Sharp discrepancy bounds for binary nested perfect necklaces](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15f-perfect-necklaces.md) | P15f | ⬜ | - |
+| **201.** | [Improved discrepancy bounds for Hammersley–lattice point sets](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md#5-a-finite-corollary) | P15e | ⬜ | - |
+| | **Tier 7. Strong scoped advances** (1) | | | |
+| **260.** | [Nested semi-perfect necklaces that fail perfection only at the top](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15g-semi-perfect-necklaces.md) | P15g | ⚙️ | - |

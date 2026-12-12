@@ -1,3 +1,34 @@
+# P1. Colorful convex partitions
+
+[Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
+
+**Project rank 13** — 7 chapters.
+
+Prime-group profiles and further composite cases give a substantial partial result. The general composite problem remains.
+
+[Supporting notes, data and checks](../../integration/FILES.md#p1)
+
+**✓** links to an AI review. A dash means pending. [Status key](../../README.md#reading-the-tables)
+
+| # | Result | ID | Status | ✓ |
+|---:|:---|:---:|:---:|:---:|
+| | **Tier 4. Flagships** (1) | | | |
+| **46.** | [Prime-group colorful partition theorem](../../projects/colorful-convex-partitions/02-prime-groups.md) | P1a | 🟡 | [✓](../../review/reports/p1a.md) |
+| | **Tier 5. Major advances** (1) | | | |
+| **168.** | [Composite group counts in three dimensions](../../projects/colorful-convex-partitions/README.md#theorem-register) | P1b | 🖥️ | [✓](../../review/reports/p1b.md) |
+| | **Tier 6. Strong general results** (3) | | | |
+| **196.** | [Clustered-majority theorem](../../projects/colorful-convex-partitions/01-clustered-majority.md) | P1d | ⚙️ | [✓](../../review/reports/p1d.md) |
+| **210.** | [First-cut obstructions for colorful convex partitions](../../projects/colorful-convex-partitions/06-three-group-obstruction-and-dimension-lift.md) | P1c | 🖥️ | [✓](../../review/reports/p1c.md) |
+| **230.** | [Prime-power colorful partitions by splitting a color into digit packets](../../projects/colorful-convex-partitions/p1g-prime-power-partitions.md) | P1g | ⬜ | - |
+| | **Tier 8. Strong specialized results** (1) | | | |
+| **292.** | [Stock conditions, supercell rounding and bridge criteria](../../projects/colorful-convex-partitions/21-remainder-closure.md) | P1e | ⚙️ | [✓](../../review/reports/p1e.md) |
+| | **Tier 14. Companions and limited advances** (1) | | | |
+| **434.** | [Barriers to local repair](../../projects/colorful-convex-partitions/19-characteristic-barrier.md) | P1f | 🖥️ | [✓](../../review/reports/p1f.md) |
+
+---
+
+<!-- original project guide -->
+
 > **Project ID:** `P1` · **Shelf:** Deep Project Packet · **Field:** Discrete geometry and tilings
 > **Primary Source:** [Holmsen–Kynčl–Valculescu (2016), Conj. 3 (arXiv:1602.02264)](https://arxiv.org/abs/1602.02264)
 > **Verification Status:** 🖥️ Computer-assisted in part; computations bundled inside packet · Lean 4 not started

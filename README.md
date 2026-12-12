@@ -4,10 +4,10 @@ A curated, carefully pruned public release of AI-assisted proposed proofs, count
 
 Maintained by **Adrián Vázquez** ([`@aadrianvv`](https://github.com/aadrianvv)).
 
-**[All results by rank](#all-results-by-rank) | [Results by field](#results-by-field) | [Projects](#project-ranking) | [Review status](#review-status) | [Detailed ranking](integration/RANKING.md)**
+**[All results by rank](#all-results-by-rank) | [Results by field](#results-by-field) | [Projects](#project-ranking) | [Review status](#review-status) | [Detailed ranking](RANKING.md)**
 
 > [!IMPORTANT]
-> **These are proposed proofs.** **263 ranked contributions** have repository AI review reports. The other **188** await review, including **19 of the top 20**. Repository review is separate from peer review and [Lean verification](formalization/SCOPES.md).
+> **These are proposed proofs.** **263 ranked contributions** have repository AI review reports. **188 proposals await repository review**, including 19 of the top 20. Repository review is separate from peer review and [Lean verification](formalization/SCOPES.md).
 >
 > Counterexamples, gap reports, earlier references and formalization contributions are welcome.
 
@@ -71,7 +71,7 @@ Maintained by **Adrián Vázquez** ([`@aadrianvv`](https://github.com/aadrianvv)
 
 **✓** links to a completed review. A dash means the review is pending. [Original computation roles](review/computation-roles.tsv) | [Additional computation roles](integration/computation-roles.tsv)
 
-**IDs** follow the original codes for waves (W3.7), audits (A.C3) and project chapters (P5a). New standalone contributions use R codes. Tied results share a rank, as in 1, 2, 2, 4. [Ranking and scope notes](integration/RANKING.md) | [Full data](integration/ranking.tsv)
+**IDs** follow the original codes for waves (W3.7), audits (A.C3) and project chapters (P5a). New standalone contributions use R codes. Tied results share a rank, as in 1, 2, 2, 4. [Ranking and scope notes](RANKING.md) | [Full data](integration/ranking.tsv)
 
 ---
 
@@ -81,216 +81,216 @@ Maintained by **Adrián Vázquez** ([`@aadrianvv`](https://github.com/aadrianvv)
 | # | Result | ID | Status | ✓ |
 |---:|:---|:---:|:---:|:---:|
 | | <a name="t1-signature-results"></a>**Tier 1. Signature results** (10) | | | |
-| **1.** | [Sharp log powers for increasing subsequences in centered walks](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/walks/logarithms.md) | P5a | ⬜ | - |
-| **2.** | [Asymptotics for graphical partitions and dominance probabilities](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/partitions/PROOF.md) | R007 | ⚙️ | - |
-| **2.** | [The Ahlswede–Cai–Zhang constant union conjecture and equality cases](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/acz/PROOF.md) | R011 | 🖥️ | - |
-| **4.** | [A leading constant for real-root avoidance in iid Kac polynomials](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/kac-iid/PROOF.md) | R033 | ⬜ | - |
-| **4.** | [Valtr’s large-hole conjecture in even dimensions](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/holes/valtr.md) | R052 | ⬜ | - |
-| **6.** | [A disproof of the Molchan–Khokhlov persistence conjecture](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/fractional/IFBM.md) | P4b | ⬜ | - |
-| **6.** | [A universal subsequence exponent for walks with fixed covariance](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/walks/universality.md) | P5d | ⬜ | - |
-| **8.** | [Growth exponents in Erdős 983(ii) on prime supports](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/support/PROOF.md) | P16a | ⬜ | - |
-| **9.** | [A power-saving asymptotic for one-sided fractional Brownian survival](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/fractional/FBM.md) | P4a | ⬜ | - |
-| **10.** | [Sharp rates for linear extension counts at every comparability density](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/extensions/entropy.md) | P6a | ⬜ | - |
+| **1.** | [Sharp log powers for increasing subsequences in centered walks](projects/monotone-subsequences-of-walks/p5a-centered-walks.md) | P5a | ⬜ | - |
+| **2.** | [Asymptotics for graphical partitions and dominance probabilities](results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md) | R007 | ⚙️ | - |
+| **2.** | [The Ahlswede–Cai–Zhang constant union conjecture and equality cases](results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md) | R011 | 🖥️ | - |
+| **4.** | [A leading constant for real-root avoidance in iid Kac polynomials](self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md) | R033 | ⬜ | - |
+| **4.** | [Valtr’s large-hole conjecture in even dimensions](results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md) | R052 | ⬜ | - |
+| **6.** | [A disproof of the Molchan–Khokhlov persistence conjecture](projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md) | P4b | ⬜ | - |
+| **6.** | [A universal subsequence exponent for walks with fixed covariance](projects/monotone-subsequences-of-walks/p5d-fixed-covariance.md) | P5d | ⬜ | - |
+| **8.** | [Growth exponents in Erdős 983(ii) on prime supports](projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) | P16a | ⬜ | - |
+| **9.** | [A power-saving asymptotic for one-sided fractional Brownian survival](projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) | P4a | ⬜ | - |
+| **10.** | [Sharp rates for linear extension counts at every comparability density](projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) | P6a | ⬜ | - |
 | | <a name="t2-landmark-results"></a>**Tier 2. Landmark results** (10) | | | |
-| **11.** | [Strict dimension bounds for monotone sets of planar Brownian motion](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/walks/planar-upper.md) | P5e | ⬜ | - |
-| **11.** | [The sandpile group law at the random graph connectivity threshold](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/algebranew/window.md) | P8a | ⚙️ | - |
-| **13.** | [Scaling limits for Brownian rank persistence and leadership](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/ranks/ranks.md) | P10c | ⬜ | - |
-| **14.** | [Star discrepancy lower bounds for digital nets in every fixed base](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/netlower/general.md) | P15c | ⬜ | - |
-| **14.** | [The Brownian laggard exponent has a larger constant than predicted](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/laggard/laggard.md) | P10a | 🖥️ | - |
-| **16.** | [The Erdős–Rothschild book problem with a linear edge deficit](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/deficit/PROOF.md) | P7a | ⬜ | - |
-| **17.** | [Extra cube vertices in random spans down to codimension two](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/cubespan/PROOF.md) | R042 | ⬜ | - |
-| **18.** | [Fishburn–Trotter extremizers with linearly many comparable pairs](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/extensions/sparse.md) | P6c | ⚙️ | - |
-| **18.** | [A leading constant for Gaussian Kac polynomials with no real roots](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/kac/PROOF.md) | R031 | ⬜ | - |
+| **11.** | [Strict dimension bounds for monotone sets of planar Brownian motion](projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md) | P5e | ⬜ | - |
+| **11.** | [The sandpile group law at the random graph connectivity threshold](projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md) | P8a | ⚙️ | - |
+| **13.** | [Scaling limits for Brownian rank persistence and leadership](projects/brownian-ranks-and-first-passage/p10c-rank-persistence.md) | P10c | ⬜ | - |
+| **14.** | [Star discrepancy lower bounds for digital nets in every fixed base](projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) | P15c | ⬜ | - |
+| **14.** | [The Brownian laggard exponent has a larger constant than predicted](projects/brownian-ranks-and-first-passage/p10a-laggard.md) | P10a | 🖥️ | - |
+| **16.** | [The Erdős–Rothschild book problem with a linear edge deficit](projects/extremal-booksize/p7a-linear-deficit.md) | P7a | ⬜ | - |
+| **17.** | [Extra cube vertices in random spans down to codimension two](partials/r042-extra-cube-vertices-in-random-spans/PROOF.md) | R042 | ⬜ | - |
+| **18.** | [Fishburn–Trotter extremizers with linearly many comparable pairs](projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md) | P6c | ⚙️ | - |
+| **18.** | [A leading constant for Gaussian Kac polynomials with no real roots](self-posed/r031-finite-gaussian-kac-polynomials/PROOF.md) | R031 | ⬜ | - |
 | **20.** | [Every period sequence is realized by a convex rational polytope](results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md) | W3.7 | ✅ | [✓](review/reports/wave-3-7.md) |
 | | <a name="t3-distinguished-results"></a>**Tier 3. Distinguished results** (25) | | | |
-| **21.** | [A uniform bound for quantitative lattice Helly numbers](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/geom26/all.md) | P9a | ⬜ | - |
-| **21.** | [Ford’s interval-divisor conjecture fails at eleven divisors](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/ford/PROOF.md) | P11a | ⬜ | - |
-| **23.** | [Prescribing Ehrhart coefficient fluctuations and face indices together](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/ehrhart/PROOF.md) | R001 | ⚙️ | - |
+| **21.** | [A uniform bound for quantitative lattice Helly numbers](projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ⬜ | - |
+| **21.** | [Ford’s interval-divisor conjecture fails at eleven divisors](projects/divisors-in-intervals/p11a-eleven-divisors.md) | P11a | ⬜ | - |
+| **23.** | [Prescribing Ehrhart coefficient fluctuations and face indices together](self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) | R001 | ⚙️ | - |
 | **24.** | [Sárközy–Sós 7.1 on constant weighted representation counts](projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) | P3a | ✅ | [✓](review/reports/p3a.md) |
-| **25.** | [Joint Smith laws when the last isolated vertex disappears](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/algebranew/hitting.md) | P8b | ⚙️ | - |
-| **25.** | [Relative asymptotics for both extremes of linear extension counts](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/extensions/polynomial.md) | P6b | ⚙️ | - |
-| **27.** | [Three continuous walks contradict Mendonça’s subsequence prediction](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/walks/fine.md) | P5b | ⬜ | - |
-| **28.** | [The Sylow 2-subgroup of a random bipartite sandpile group](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/algebranew/PROOF.md) | P8d | ⚙️ | - |
-| **28.** | [Endpoint asymptotics for three fractional Brownian arcsine laws](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/fractional/arcsine.md) | P4e | ⬜ | - |
-| **30.** | [Pairing roots and critical points of Weyl and random matrix polynomials](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/weyl/PROOF.md) | P12a | ⬜ | - |
-| **31.** | [Non-Gaussian fluctuations of complex Ginibre critical points](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/weyl/ginibre.md) | P12b | ⬜ | - |
-| **32.** | [The survival exponent for avoiding a high-dimensional orthant](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/ranks/rare.md) | P10d | ⬜ | - |
-| **32.** | [A fractional Brownian meander for discrete and continuous barriers](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/fractional/meander.md) | P4c | ⬜ | - |
-| **34.** | [Counting integers with a fixed number of divisors in long intervals](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/ford/order.md) | P11b | ⬜ | - |
-| **35.** | [A subsequence limit law for recursive separable permutations](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/ultra/limit.md) | P5g | ⬜ | - |
-| **35.** | [Zero-count variance of order n² log n in the equal-degree Li–Wei model](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/liwei/harmonic.md) | R037 | ⬜ | - |
-| **37.** | [How many edge additions decorrelate a random sandpile group?](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/algebranew/refresh.md) | P8c | ⚙️ | - |
-| **37.** | [Inversions of diffusing particles violate the predicted scaling law](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/inversions/inversion.md) | P10g | ⬜ | - |
-| **39.** | [A larger lower bound for gaps between sums of two squares](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/squares/PROOF.md) | R078 | ⚙️ | - |
-| **40.** | [Fractional Brownian excursions and the density near an absorbing wall](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/fractional/wall.md) | P4d | ⬜ | - |
-| **41.** | [The Brownian sheet constant in strong Bruhat comparability](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/bruhat/PROOF.md) | R034 | ⬜ | - |
-| **42.** | [Sharp asymptotics for the number of distinct period sets of words](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/periods/PROOF.md) | R106 | ⚙️ | - |
-| **43.** | [Increasing subsequence growth in the Pemantle–Peres walk](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/ultra/ultra.md) | P5f | 🖥️ | - |
-| **43.** | [The first reversal of Brownian particle order in large populations](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/inversions/reversal.md) | P10h | ⬜ | - |
-| **45.** | [The first transitions in the Erdős–Rothschild booksize problem](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/transitions/PROOF.md) | P7b | ⬜ | - |
+| **25.** | [Joint Smith laws when the last isolated vertex disappears](projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md) | P8b | ⚙️ | - |
+| **25.** | [Relative asymptotics for both extremes of linear extension counts](projects/linear-extensions-and-order-polytopes/p6b-relative-asymptotics.md) | P6b | ⚙️ | - |
+| **27.** | [Three continuous walks contradict Mendonça’s subsequence prediction](projects/monotone-subsequences-of-walks/p5b-continuous-increments.md) | P5b | ⬜ | - |
+| **28.** | [The Sylow 2-subgroup of a random bipartite sandpile group](projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md) | P8d | ⚙️ | - |
+| **28.** | [Endpoint asymptotics for three fractional Brownian arcsine laws](projects/fractional-brownian-persistence-and-conditioning/p4e-arcsine-laws.md) | P4e | ⬜ | - |
+| **30.** | [Pairing roots and critical points of Weyl and random matrix polynomials](projects/random-polynomial-critical-points/p12a-root-pairing.md) | P12a | ⬜ | - |
+| **31.** | [Non-Gaussian fluctuations of complex Ginibre critical points](projects/random-polynomial-critical-points/p12b-ginibre-fluctuations.md) | P12b | ⬜ | - |
+| **32.** | [The survival exponent for avoiding a high-dimensional orthant](projects/brownian-ranks-and-first-passage/p10d-orthant-hitting.md) | P10d | ⬜ | - |
+| **32.** | [A fractional Brownian meander for discrete and continuous barriers](projects/fractional-brownian-persistence-and-conditioning/p4c-meander.md) | P4c | ⬜ | - |
+| **34.** | [Counting integers with a fixed number of divisors in long intervals](projects/divisors-in-intervals/p11b-long-intervals.md) | P11b | ⬜ | - |
+| **35.** | [A subsequence limit law for recursive separable permutations](projects/monotone-subsequences-of-walks/p5g-separable-permutations.md) | P5g | ⬜ | - |
+| **35.** | [Zero-count variance of order n² log n in the equal-degree Li–Wei model](results/analysis-probability-and-optimization/r037-zeros-of-random-harmonic-polynomials/PROOF.md) | R037 | ⬜ | - |
+| **37.** | [How many edge additions decorrelate a random sandpile group?](projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md) | P8c | ⚙️ | - |
+| **37.** | [Inversions of diffusing particles violate the predicted scaling law](projects/brownian-ranks-and-first-passage/p10g-inversions.md) | P10g | ⬜ | - |
+| **39.** | [A larger lower bound for gaps between sums of two squares](partials/r078-gaps-between-sums-of-two-squares/PROOF.md) | R078 | ⚙️ | - |
+| **40.** | [Fractional Brownian excursions and the density near an absorbing wall](projects/fractional-brownian-persistence-and-conditioning/p4d-excursions.md) | P4d | ⬜ | - |
+| **41.** | [The Brownian sheet constant in strong Bruhat comparability](results/enumerative-combinatorics/r034-strong-bruhat-comparability/PROOF.md) | R034 | ⬜ | - |
+| **42.** | [Sharp asymptotics for the number of distinct period sets of words](results/enumerative-combinatorics/r106-period-sets-of-words/PROOF.md) | R106 | ⚙️ | - |
+| **43.** | [Increasing subsequence growth in the Pemantle–Peres walk](projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) | P5f | 🖥️ | - |
+| **43.** | [The first reversal of Brownian particle order in large populations](projects/brownian-ranks-and-first-passage/p10h-reversal.md) | P10h | ⬜ | - |
+| **45.** | [The first transitions in the Erdős–Rothschild booksize problem](projects/extremal-booksize/p7b-transitions.md) | P7b | ⬜ | - |
 | | <a name="t4-flagships"></a>**Tier 4. Flagships** (52) | | | |
 | **46.** | [Prime-group colorful partition theorem](projects/colorful-convex-partitions/02-prime-groups.md) | P1a | 🟡 | [✓](review/reports/p1a.md) |
-| **47.** | [An entropy formula linking minimum booksize to induced matchings](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/patterns/PROOF.md) | P7c | ⚙️ | - |
-| **47.** | [Square-root growth just above the Erdős book threshold](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/threshold/PROOF.md) | P7d | 🖥️ | - |
-| **49.** | [The residue law for perfect matching counts in random hypergraphs](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/algebra/PROOF.md) | P14a | ⚙️ | - |
+| **47.** | [An entropy formula linking minimum booksize to induced matchings](projects/extremal-booksize/p7c-entropy.md) | P7c | ⚙️ | - |
+| **47.** | [Square-root growth just above the Erdős book threshold](projects/extremal-booksize/p7d-square-root-law.md) | P7d | 🖥️ | - |
+| **49.** | [The residue law for perfect matching counts in random hypergraphs](projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | - |
 | **50.** | [The permanent of a random bipartite graph is uniform modulo 3](results/algebra-and-coding/wave-10-3-random-bipartite-permanent-mod-3/PROOF.md) | W10.3 | ✅ | [✓](review/reports/wave-10-3.md) |
-| **51.** | [Balanced repetitions minimize the sum of absolute inner products](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/frames/PROOF.md) | R045 | ⬜ | - |
-| **52.** | [Pach–Tardos cross-intersection extremizers for large alphabets](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/agreements/PROOF.md) | R061 | ⚙️ | - |
+| **51.** | [Balanced repetitions minimize the sum of absolute inner products](results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/PROOF.md) | R045 | ⬜ | - |
+| **52.** | [Pach–Tardos cross-intersection extremizers for large alphabets](partials/r061-pach-tardos-cross-intersecting-vectors/PROOF.md) | R061 | ⚙️ | - |
 | **53.** | [Uniform cycle asymptotics over all nontrivial descent sets](results/enumerative-combinatorics/wave-50-8-elizalde-troyka-uniform-cycle-descents/PROOF.md) | W50.8 | ✅ | [✓](review/reports/wave-50-8.md) |
 | **53.** | [The 213-to-123 rewrite on Young-diagram transversals is confluent](results/enumerative-combinatorics/wave-41-4-stankova-213-123-confluence/PROOF.md) | W41.4 | ✅ | [✓](review/reports/wave-41-4.md) |
-| **55.** | [Higher integration lowers the Brownian persistence exponent](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/fractional/order.md) | P4h | ⬜ | - |
-| **55.** | [The time of the maximum of a fractional Brownian bridge](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/fractional/bridge.md) | P4g | ⬜ | - |
-| **55.** | [Two-sided survival for fractional Brownian motion and its integral](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/fractional/bilateral.md) | P4f | ⬜ | - |
+| **55.** | [Higher integration lowers the Brownian persistence exponent](projects/fractional-brownian-persistence-and-conditioning/p4h-persistence-gaps.md) | P4h | ⬜ | - |
+| **55.** | [The time of the maximum of a fractional Brownian bridge](projects/fractional-brownian-persistence-and-conditioning/p4g-bridge-maximum.md) | P4g | ⬜ | - |
+| **55.** | [Two-sided survival for fractional Brownian motion and its integral](projects/fractional-brownian-persistence-and-conditioning/p4f-two-sided-survival.md) | P4f | ⬜ | - |
 | **58.** | [Speyer’s quadratic coefficient in every rank](projects/speyer-g-polynomial-and-panzer-n2/proofs/quadratic.md) | P2a | ✅ | [✓](review/reports/p2a.md) |
-| **59.** | [Equality cases and stability in Edwards’ book bound](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/regular/STABILITY.md) | P7f | ⚙️ | - |
-| **60.** | [Heavy-traffic fluctuations of fixed-choice supermarket queues](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/queues/PROOF.md) | R040 | ⬜ | - |
-| **60.** | [Poisson extremes on the inner boundary of a planar random walk](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/boundary/PROOF.md) | R035 | ⬜ | - |
-| **62.** | [Jumps in minimum booksize above higher Turán thresholds](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/turanjump/PROOF.md) | P7e | ⬜ | - |
-| **62.** | [Exact uniform cutset thresholds in truncated Boolean lattices](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/cutsets/PROOF.md) | R041 | ⬜ | - |
-| **64.** | [Six coplanar points on smooth manifolds in dimension five](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/extremal/six.md) | P13a | ⚙️ | - |
+| **59.** | [Equality cases and stability in Edwards’ book bound](projects/extremal-booksize/p7f-edwards-stability.md) | P7f | ⚙️ | - |
+| **60.** | [Heavy-traffic fluctuations of fixed-choice supermarket queues](results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/PROOF.md) | R040 | ⬜ | - |
+| **60.** | [Poisson extremes on the inner boundary of a planar random walk](results/analysis-probability-and-optimization/r035-extreme-visits-on-the-range-boundary/PROOF.md) | R035 | ⬜ | - |
+| **62.** | [Jumps in minimum booksize above higher Turán thresholds](projects/extremal-booksize/p7e-turan-thresholds.md) | P7e | ⬜ | - |
+| **62.** | [Exact uniform cutset thresholds in truncated Boolean lattices](results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md) | R041 | ⬜ | - |
+| **64.** | [Six coplanar points on smooth manifolds in dimension five](projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) | P13a | ⚙️ | - |
 | **65.** | [Transcendence of the limiting probability of an unbordered word](results/enumerative-combinatorics/wave-44-5-unbordered-word-limit-transcendence/PROOF.md) | W44.5 | ✅ | [✓](review/reports/wave-44-5.md) |
-| **66.** | [Gaussian mixtures for Hamming weights in different affine bases](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/bands/mixtures.md) | R038 | ⬜ | - |
-| **66.** | [Counting divisors in the complementary range of Ford’s problem](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/ford/complement.md) | P11c | ⬜ | - |
-| **68.** | [A finiteness criterion for rank losses in the secretary problem](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/secretary/PROOF.md) | R077 | ⬜ | - |
-| **68.** | [Exact quantitative lattice Helly numbers for 2 ≤ k ≤ d + 1](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/geom26/general.md) | P9b | ⬜ | - |
-| **70.** | [Typical star discrepancy of random digital nets over prime fields](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/larcher/uniform.md) | P15a | ⬜ | - |
-| **71.** | [Exit probabilities for fractional Brownian motion near a boundary](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/fractional/splitting.md) | P4i | ⬜ | - |
-| **71.** | [Lundberg’s conjectures on random perturbations of a planar center](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/cycles/cycles.md) | R068 | ⬜ | - |
-| **73.** | [Sharp size bounds for sparse relative expanders over prime fields](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/affine/affine.md) | R064 | ⬜ | - |
-| **73.** | [Typical linear extension counts of random multidimensional orders](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/extensions/typical.md) | P6f | ⬜ | - |
-| **75.** | [Singhal’s sandpile conjecture for three or more equal parts](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/algebranew/multipartite.md) | P8e | ⬜ | - |
-| **76.** | [Oscillating exponents for increasing subsequences of random walks](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/walks/oscillation.md) | P5c | ⬜ | - |
-| **77.** | [A Poisson law for missing primes of central binomial coefficients](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/nondivisor/PROOF.md) | R046 | ⬜ | - |
-| **78.** | [Brownian occupation times in a high-dimensional orthant](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/ranks/occupation-profile.md) | P10e | ⬜ | - |
-| **78.** | [Minimum booksize across high-density Turán intervals](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/densebooks/PROOF.md) | P7g | ⬜ | - |
-| **80.** | [Sublinear quantitative Helly bounds at finite planar Helly number](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/geom26/plane.md) | P9d | ⬜ | - |
+| **66.** | [Gaussian mixtures for Hamming weights in different affine bases](partials/r038-hamming-weights-in-arbitrary-affine-bases/PROOF.md) | R038 | ⬜ | - |
+| **66.** | [Counting divisors in the complementary range of Ford’s problem](projects/divisors-in-intervals/p11c-complementary-range.md) | P11c | ⬜ | - |
+| **68.** | [A finiteness criterion for rank losses in the secretary problem](results/analysis-probability-and-optimization/r077-finiteness-in-rank-dependent-optimal-stopping/PROOF.md) | R077 | ⬜ | - |
+| **68.** | [Exact quantitative lattice Helly numbers for 2 ≤ k ≤ d + 1](projects/quantitative-helly-numbers/p9b-exact-small-counts.md) | P9b | ⬜ | - |
+| **70.** | [Typical star discrepancy of random digital nets over prime fields](projects/discrepancy-of-digital-and-hybrid-sequences/p15a-random-digital-nets.md) | P15a | ⬜ | - |
+| **71.** | [Exit probabilities for fractional Brownian motion near a boundary](projects/fractional-brownian-persistence-and-conditioning/p4i-exit-probabilities.md) | P4i | ⬜ | - |
+| **71.** | [Lundberg’s conjectures on random perturbations of a planar center](results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/PROOF.md) | R068 | ⬜ | - |
+| **73.** | [Sharp size bounds for sparse relative expanders over prime fields](partials/r064-sparse-relative-expanders/PROOF.md) | R064 | ⬜ | - |
+| **73.** | [Typical linear extension counts of random multidimensional orders](projects/linear-extensions-and-order-polytopes/p6f-random-orders.md) | P6f | ⬜ | - |
+| **75.** | [Singhal’s sandpile conjecture for three or more equal parts](projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md) | P8e | ⬜ | - |
+| **76.** | [Oscillating exponents for increasing subsequences of random walks](projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md) | P5c | ⬜ | - |
+| **77.** | [A Poisson law for missing primes of central binomial coefficients](results/number-theory-and-additive/r046-missing-primes-of-central-binomial-coefficients/PROOF.md) | R046 | ⬜ | - |
+| **78.** | [Brownian occupation times in a high-dimensional orthant](projects/brownian-ranks-and-first-passage/p10e-occupation-times.md) | P10e | ⬜ | - |
+| **78.** | [Minimum booksize across high-density Turán intervals](projects/extremal-booksize/p7g-high-density.md) | P7g | ⬜ | - |
+| **80.** | [Sublinear quantitative Helly bounds at finite planar Helly number](projects/quantitative-helly-numbers/p9d-planar-sets.md) | P9d | ⬜ | - |
 | **81.** | [The local Ehrhart polynomial of a lattice polytope of large width](results/discrete-geometry-and-tilings/wave-1-1-nill-local-ehrhart-proof/PROOF.md) | W1.1 | ✅ | [✓](review/reports/wave-1-1.md) |
-| **82.** | [Condorcet winner probabilities as voters and candidates grow](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/newprob/PROOF.md) | R076 | ⚙️ | - |
-| **82.** | [Sharp degree bounds for the number of linear extensions](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/extensions/mpi.md) | P6d | ⚙️ | - |
-| **84.** | [Proportional cutsets of order 1/n on every Boolean lattice level](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/cutsets/percent.md) | R072 | ⚙️ | - |
-| **84.** | [The typical logarithm of a positive Kostka number has order n⁷⁄⁸](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/partitions/kostka.md) | R086 | ⬜ | - |
-| **86.** | [Brownian survival exponents for avoiding the bottom ranks](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/laggard/bottom.md) | P10b | ⬜ | - |
-| **87.** | [A logarithmic transition in the volume of Poisson zero cells](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/poisson/poisson.md) | P17a | ⬜ | - |
-| **87.** | [A volume central limit theorem for the typical Poisson–Voronoi cell](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/poisson/voronoi.md) | P17b | ⬜ | - |
-| **89.** | [Gibbs walks and joint equidistribution of irrational translates](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/newnumber/PROOF.md) | R048 | ⬜ | - |
-| **89.** | [Full-chain maximizers from towers of two- and three-dimensional cubes](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/towers/PROOF.md) | R036 | 🖥️ | - |
-| **91.** | [Extremal linear extensions with few comparable or incomparable pairs](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/extensions/components.md) | P6e | ⬜ | - |
-| **91.** | [Exact minimum booksize on intervals of edge densities](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/booksize/PROOF.md) | P7h | ⚙️ | - |
-| **93.** | [Sharp one-sided bounds for consecutive gaps on a circle](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/gaps/PROOF.md) | R113 | ⬜ | - |
-| **93.** | [Gaussian and Tracy–Widom limits for Poisson cell shapes](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/poisson/partial.md) | P17c | ⬜ | - |
+| **82.** | [Condorcet winner probabilities as voters and candidates grow](results/analysis-probability-and-optimization/r076-condorcet-winner-probability/PROOF.md) | R076 | ⚙️ | - |
+| **82.** | [Sharp degree bounds for the number of linear extensions](projects/linear-extensions-and-order-polytopes/p6d-degree-bounds.md) | P6d | ⚙️ | - |
+| **84.** | [Proportional cutsets of order 1/n on every Boolean lattice level](results/posets-and-topology/r072-proportional-cutsets/PROOF.md) | R072 | ⚙️ | - |
+| **84.** | [The typical logarithm of a positive Kostka number has order n⁷⁄⁸](results/enumerative-combinatorics/r086-positive-kostka-numbers/PROOF.md) | R086 | ⬜ | - |
+| **86.** | [Brownian survival exponents for avoiding the bottom ranks](projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) | P10b | ⬜ | - |
+| **87.** | [A logarithmic transition in the volume of Poisson zero cells](projects/high-dimensional-poisson-cells/p17a-zero-cell.md) | P17a | ⬜ | - |
+| **87.** | [A volume central limit theorem for the typical Poisson–Voronoi cell](projects/high-dimensional-poisson-cells/p17b-typical-cell.md) | P17b | ⬜ | - |
+| **89.** | [Gibbs walks and joint equidistribution of irrational translates](results/number-theory-and-additive/r048-gibbs-walks-and-irrational-translates/PROOF.md) | R048 | ⬜ | - |
+| **89.** | [Full-chain maximizers from towers of two- and three-dimensional cubes](partials/r036-towers-of-boolean-cubes/PROOF.md) | R036 | 🖥️ | - |
+| **91.** | [Extremal linear extensions with few comparable or incomparable pairs](projects/linear-extensions-and-order-polytopes/p6e-sparse-orders.md) | P6e | ⬜ | - |
+| **91.** | [Exact minimum booksize on intervals of edge densities](projects/extremal-booksize/p7h-exact-intervals.md) | P7h | ⚙️ | - |
+| **93.** | [Sharp one-sided bounds for consecutive gaps on a circle](results/number-theory-and-additive/r113-one-sided-consecutive-gaps-on-a-circle/PROOF.md) | R113 | ⬜ | - |
+| **93.** | [Gaussian and Tracy–Widom limits for Poisson cell shapes](projects/high-dimensional-poisson-cells/p17c-shape-fluctuations.md) | P17c | ⬜ | - |
 | **95.** | [The permutohedron uniquely optimizes Hilbert distortion](results/discrete-geometry-and-tilings/wave-36-5-permutohedron-optimal-euclidean-distortion/PROOF.md) | W36.5 | ✅ | [✓](review/reports/wave-36-5.md) |
-| **95.** | [A disproof of Abundo–Pirozzi’s fractional integration conjecture](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/fractional/abundo.md) | P4j | 🖥️ | - |
-| **95.** | [Rational irrationality exponents for first-order Mahler equations](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/transcendence/PROOF.md) | R091 | ⬜ | - |
+| **95.** | [A disproof of Abundo–Pirozzi’s fractional integration conjecture](projects/fractional-brownian-persistence-and-conditioning/p4j-fractional-integration.md) | P4j | 🖥️ | - |
+| **95.** | [Rational irrationality exponents for first-order Mahler equations](results/number-theory-and-additive/r091-first-order-mahler-numbers/PROOF.md) | R091 | ⬜ | - |
 | | <a name="t5-major-advances"></a>**Tier 5. Major advances** (73) | | | |
-| **98.** | [Optimal star discrepancy with Poisson correlations of every fixed order](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/dynamics26/PROOF.md) | R049 | ⬜ | - |
+| **98.** | [Optimal star discrepancy with Poisson correlations of every fixed order](results/number-theory-and-additive/r049-optimal-star-discrepancy-with-poisson-correlations/PROOF.md) | R049 | ⬜ | - |
 | **99.** | [The odd-cycle Ramsey number with at most two colour changes](results/graphs-and-algorithms/wave-9-6-odd-few-color-cycle-full-proof/PROOF.md) | W9.6 | ✅ | [✓](review/reports/wave-9-6.md) |
-| **99.** | [Ramsey numbers for large even cycles versus even-rimmed wheels](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/cycles/PROOF.md) | R051 | ⬜ | - |
-| **101.** | [New factorial growth rates for classes of permutation tuples](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/tuples/PROOF.md) | R080 | ⚙️ | - |
-| **102.** | [A Brownian limit for the crossing deficit of random tanglegrams](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/tangle/PROOF.md) | R067 | ⬜ | - |
-| **103.** | [The leading term of Johnson graph metric dimension at fixed weight](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/extremal26/PROOF.md) | R093 | ⬜ | - |
+| **99.** | [Ramsey numbers for large even cycles versus even-rimmed wheels](results/graphs-and-algorithms/r051-even-cycles-versus-wheels/PROOF.md) | R051 | ⬜ | - |
+| **101.** | [New factorial growth rates for classes of permutation tuples](results/enumerative-combinatorics/r080-factorial-speeds-of-permutation-tuples/PROOF.md) | R080 | ⚙️ | - |
+| **102.** | [A Brownian limit for the crossing deficit of random tanglegrams](results/graphs-and-algorithms/r067-random-tanglegram-crossing-number/PROOF.md) | R067 | ⬜ | - |
+| **103.** | [The leading term of Johnson graph metric dimension at fixed weight](results/graphs-and-algorithms/r093-johnson-metric-dimension/PROOF.md) | R093 | ⬜ | - |
 | **104.** | [The sharp metric dimension coefficient 8/13 for Johnson triples](results/graphs-and-algorithms/wave-32-3-drera-spiga-johnson-triples/PROOF.md) | W32.3 | ✅ | [✓](review/reports/wave-32-3.md) |
 | **104.** | [The least first value of a random longest increasing subsequence](results/enumerative-combinatorics/wave-36-4-lis-first-value-limit/PROOF.md) | W36.4 | 🟡 | [✓](review/reports/wave-36-4.md) |
-| **106.** | [Sharp convergence rates for extreme gaps of a random walk](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/walkgaps/PROOF.md) | R116 | ⬜ | - |
-| **107.** | [An integral test for Halton–Kronecker discrepancy](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/hybrid/PROOF.md) | P15d | ⬜ | - |
-| **108.** | [The maximum size of a neighbourly code and its equality cases](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/topology/PROOF.md) | R105 | ⬜ | - |
+| **106.** | [Sharp convergence rates for extreme gaps of a random walk](results/analysis-probability-and-optimization/r116-extreme-gaps-of-random-walks/PROOF.md) | R116 | ⬜ | - |
+| **107.** | [An integral test for Halton–Kronecker discrepancy](projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md) | P15d | ⬜ | - |
+| **108.** | [The maximum size of a neighbourly code and its equality cases](results/discrete-geometry-and-tilings/r105-neighbourly-codes/PROOF.md) | R105 | ⬜ | - |
 | **109.** | [The interval Schur conjecture fails at four colors](results/number-theory-and-additive/wave-51-7-aragao-chapman-ortega-souza-interval-schur/PROOF.md) | W51.7 | ✅ | [✓](review/reports/wave-51-7.md) |
-| **110.** | [Walk ranks recover full information in Robbins’ problem](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/rankwalk/PROOF.md) | R089 | ⬜ | - |
-| **111.** | [Sharp bounds for clique-intersecting uniform hypergraphs](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/horizon/PROOF.md) | R075 | ⚙️ | - |
-| **111.** | [Typical discrepancy of polynomial lattices with arbitrary monic moduli](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/larcher/digital.md) | P15b | ⚙️ | - |
+| **110.** | [Walk ranks recover full information in Robbins’ problem](results/analysis-probability-and-optimization/r089-recovering-full-information-from-walk-ranks/PROOF.md) | R089 | ⬜ | - |
+| **111.** | [Sharp bounds for clique-intersecting uniform hypergraphs](results/posets-and-topology/r075-clique-intersecting-hypergraphs/PROOF.md) | R075 | ⚙️ | - |
+| **111.** | [Typical discrepancy of polynomial lattices with arbitrary monic moduli](projects/discrepancy-of-digital-and-hybrid-sequences/p15b-polynomial-lattices.md) | P15b | ⚙️ | - |
 | **113.** | [Integer realizations of sumset-intersection spectra containing 1](results/number-theory-and-additive/wave-55-6-arbitrary-sumset-intersection-spectra-in-z/PROOF.md) | W55.6 | ✅ | [✓](review/reports/wave-55-6.md) |
-| **114.** | [Counting linear extensions of high-dimensional grids](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/grids/PROOF.md) | P6i | ⚙️ | - |
-| **115.** | [Sharp expansion bounds for short affine maps on a prime field](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/affine/PROOF.md) | R087 | ⬜ | - |
+| **114.** | [Counting linear extensions of high-dimensional grids](projects/linear-extensions-and-order-polytopes/p6i-grid-orders.md) | P6i | ⚙️ | - |
+| **115.** | [Sharp expansion bounds for short affine maps on a prime field](results/algebra-and-coding/r087-affine-expansion-on-a-prime-field/PROOF.md) | R087 | ⬜ | - |
 | **116.** | [Nonpolytopality of Novik–Zheng Λ spheres beyond the cross-polytope](results/posets-and-topology/wave-14-4-lambda-sphere-nonpolytopality/PROOF.md) | W14.4 | ✅ | [✓](review/reports/wave-14-4.md) |
-| **117.** | [Sharp packing densities for higher-dimensional rooks](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/rooks/PROOF.md) | R125 | ⬜ | - |
-| **118.** | [Riemann–Liouville persistence as the Hurst index tends to zero](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/fractional/rough.md) | P4k | ⬜ | - |
-| **119.** | [A limit on sequential entropy arguments for union-closed sets](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/union/PROOF.md) | R074 | ⬜ | - |
-| **120.** | [Diagonal Ramsey numbers of even cycles with leaves at one vertex](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/graphs/PROOF.md) | R104 | ⚙️ | - |
+| **117.** | [Sharp packing densities for higher-dimensional rooks](results/graphs-and-algorithms/r125-hypercube-rook-packings/PROOF.md) | R125 | ⬜ | - |
+| **118.** | [Riemann–Liouville persistence as the Hurst index tends to zero](projects/fractional-brownian-persistence-and-conditioning/p4k-rough-endpoint.md) | P4k | ⬜ | - |
+| **119.** | [A limit on sequential entropy arguments for union-closed sets](partials/r074-sequential-union-entropy-barrier/PROOF.md) | R074 | ⬜ | - |
+| **120.** | [Diagonal Ramsey numbers of even cycles with leaves at one vertex](results/graphs-and-algorithms/r104-even-cycles-with-leaves/PROOF.md) | R104 | ⚙️ | - |
 | **121.** | [Equality of binary linear-code weight enumerators is C_=P-complete](results/algebra-and-coding/wave-41-8-binary-weight-enumerator-equality/PROOF.md) | W41.8 | 🟡 | [✓](review/reports/wave-41-8.md) |
 | **121.** | [A negative answer to Elizalde–Noy Question 7.2](results/enumerative-combinatorics/wave-5-6-consecutive-avoidance-not-entire/PROOF.md) | W5.6 | ✅ | [✓](review/reports/wave-5-6.md) |
 | **121.** | [Exact minimum degree-six monomial covers for every n](results/discrete-geometry-and-tilings/audit-2-3-sextic-minimum-monomial-covers/PROOF.md) | A.2.3 | ✅ | [✓](review/reports/audit-2-3.md) |
-| **124.** | [Sharp product bounds for constant weighted cross-intersections](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/acz/weighted.md) | R136 | 🖥️ | - |
-| **125.** | [Prime-support deletion thresholds near full density](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/support/near-full.md) | P16b | ⬜ | - |
-| **126.** | [Packing disjoint Cayley trees at positive density](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/asymptotic/cayley/PROOF.md) | R101 | ⚙️ | - |
+| **124.** | [Sharp product bounds for constant weighted cross-intersections](self-posed/r136-weighted-constant-cross-intersections/PROOF.md) | R136 | 🖥️ | - |
+| **125.** | [Prime-support deletion thresholds near full density](projects/prime-supports-and-deletion-thresholds/p16b-deletion-thresholds.md) | P16b | ⬜ | - |
+| **126.** | [Packing disjoint Cayley trees at positive density](results/graphs-and-algorithms/r101-cayley-tree-packings/PROOF.md) | R101 | ⚙️ | - |
 | **127.** | [Speyer’s nominal penultimate coefficient in every rank](projects/speyer-g-polynomial-and-panzer-n2/proofs/penultimate.md) | P2b | ✅ | [✓](review/reports/p2b.md) |
-| **128.** | [A sharper diagonal Ramsey bound for wheels with even rims](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/wheels/PROOF.md) | R095 | ⬜ | - |
-| **129.** | [Large chip-firing periods from one or two reversed arcs](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/fresh/PROOF.md) | R119 | ⚙️ | - |
-| **129.** | [Sharp local coplanarity bounds at points of definite curvature](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/geometry-next/definite-all-dimensions.md) | P13c | ⬜ | - |
-| **131.** | [Sharp asymptotics for batch codes with a fixed excess of items](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/batch/PROOF.md) | R100 | ⚙️ | - |
+| **128.** | [A sharper diagonal Ramsey bound for wheels with even rims](partials/r095-diagonal-wheel-ramsey-bound/PROOF.md) | R095 | ⬜ | - |
+| **129.** | [Large chip-firing periods from one or two reversed arcs](results/graphs-and-algorithms/r119-chip-firing-maximum-periods/PROOF.md) | R119 | ⚙️ | - |
+| **129.** | [Sharp local coplanarity bounds at points of definite curvature](projects/coplanarity-on-smooth-manifolds/p13c-definite-curvature.md) | P13c | ⬜ | - |
+| **131.** | [Sharp asymptotics for batch codes with a fixed excess of items](results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/PROOF.md) | R100 | ⚙️ | - |
 | **132.** | [Exact onset of root-count stabilization for monic p-adic polynomials](results/algebra-and-coding/audit-a3-monic-padic-root-stabilization/PROOF.md) | A.A3 | ✅ | [✓](review/reports/audit-a3.md) |
 | **132.** | [The zero-radius forest theorem and an exact singleton law](results/analysis-probability-and-optimization/wave-51-2-berzunza-ojeda-janson-zero-radius-forests/PROOF.md) | W51.2 | ✅ | [✓](review/reports/wave-51-2.md) |
-| **134.** | [A subquadratic construction for integer sumset races](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/additive/quadratic/subquadratic.md) | R120 | ⚙️ | - |
-| **135.** | [The minimum number of Eulerian orientations up to a constant factor](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/asymptotic/Eulerian-orientations.md) | R121 | ⬜ | - |
-| **136.** | [Optimal nonadaptive sign measurements on the folded cube](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/folded-cubes/PROOF.md) | R130 | ⚙️ | - |
-| **137.** | [Nonrepetitive chromatic roots are dense in the complex plane](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/thue/DENSITY.md) | R066 | ⬜ | - |
-| **138.** | [Three triangle densities at the Edwards book threshold](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/books/PROOF.md) | P7i | ⚙️ | - |
+| **134.** | [A subquadratic construction for integer sumset races](partials/r120-sumset-races/PROOF.md) | R120 | ⚙️ | - |
+| **135.** | [The minimum number of Eulerian orientations up to a constant factor](results/graphs-and-algorithms/r121-eulerian-orientations/PROOF.md) | R121 | ⬜ | - |
+| **136.** | [Optimal nonadaptive sign measurements on the folded cube](partials/r130-folded-cube-measurements/PROOF.md) | R130 | ⚙️ | - |
+| **137.** | [Nonrepetitive chromatic roots are dense in the complex plane](results/graphs-and-algorithms/r066-nonrepetitive-chromatic-roots/PROOF.md) | R066 | ⬜ | - |
+| **138.** | [Three triangle densities at the Edwards book threshold](projects/extremal-booksize/p7i-triangle-densities.md) | P7i | ⚙️ | - |
 | **139.** | [A diameter bound for multicolored Sperner simplices](results/posets-and-topology/wave-4-5-sperner-multicolor-proof/PROOF.md) | W4.5 | ✅ | [✓](review/reports/wave-4-5.md) |
 | **139.** | [Planar drawings can require arbitrarily many disjoint convex curves](results/discrete-geometry-and-tilings/wave-15-7-disjoint-convex-curve-support/PROOF.md) | W15.7 | ⚙️ | [✓](review/reports/wave-15-7.md) |
 | **139.** | [Ku’s grid-density conjectures and a torus counterexample](results/discrete-geometry-and-tilings/wave-20-8-monochromatic-grid-density-conjectures/PROOF.md) | W20.8 | 🟡 | [✓](review/reports/wave-20-8.md) |
-| **142.** | [Small balls and no large anticomplete pairs in vertex-transitive graphs](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/balls/PROOF.md) | R103 | ⬜ | - |
-| **143.** | [A parity gap for triangle-free multiple covers at the zero-rate threshold](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/multicover/PROOF.md) | R073 | ⚙️ | - |
-| **144.** | [Counting minimal strong digraphs through the linear term](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/digraph/digraph.md) | R088 | ⚙️ | - |
-| **144.** | [The extremal tanglegram crossing deficit is linear at every size](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/tangle/arbitrary.md) | R069 | ⬜ | - |
-| **146.** | [The exponential growth constant for random interval orders](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/extensions/interval.md) | P6g | ⬜ | - |
-| **147.** | [Exponential growth of cyclic reverse layered permutations](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/enumeration/PROOF.md) | R117 | 🖥️ | - |
-| **148.** | [Persistence of a positive majority of Brownian particles](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/ranks/majority.md) | P10f | ⬜ | - |
+| **142.** | [Small balls and no large anticomplete pairs in vertex-transitive graphs](results/graphs-and-algorithms/r103-small-balls-in-vertex-transitive-graphs/PROOF.md) | R103 | ⬜ | - |
+| **143.** | [A parity gap for triangle-free multiple covers at the zero-rate threshold](partials/r073-triangle-free-multiple-covers/PROOF.md) | R073 | ⚙️ | - |
+| **144.** | [Counting minimal strong digraphs through the linear term](partials/r088-minimal-strong-digraphs/PROOF.md) | R088 | ⚙️ | - |
+| **144.** | [The extremal tanglegram crossing deficit is linear at every size](results/graphs-and-algorithms/r069-extremal-tanglegrams/PROOF.md) | R069 | ⬜ | - |
+| **146.** | [The exponential growth constant for random interval orders](projects/linear-extensions-and-order-polytopes/p6g-interval-orders.md) | P6g | ⬜ | - |
+| **147.** | [Exponential growth of cyclic reverse layered permutations](results/enumerative-combinatorics/r117-cyclic-pattern-avoidance/PROOF.md) | R117 | 🖥️ | - |
+| **148.** | [Persistence of a positive majority of Brownian particles](projects/brownian-ranks-and-first-passage/p10f-majority.md) | P10f | ⬜ | - |
 | **149.** | [Sharp simultaneous Ehrhart lower bounds in high dimensions](partials/audit-b10-tsuchiya-ehrhart-simultaneous-asymptotic/PROOF.md) | A.B10 | ⚙️ | [✓](review/reports/audit-b10.md) |
 | **149.** | [Strict unimodality of labelled triangle-free graph counts for large n](partials/audit-a6-triangle-free-eventual-unimodality/PROOF.md) | A.A6 | ⚙️ | [✓](review/reports/audit-a6.md) |
 | **149.** | [The five-point quantitative lattice Helly number in every dimension](partials/wave-2-6-helly-five-all-dimensions/PROOF.md) | W2.6 | ✅ | [✓](review/reports/wave-2-6.md) |
 | **149.** | [Zero-total forms: existence criterion and sharp divisor](projects/sarkozy-sos-problem-7-1/01-ordered-total-zero.md) | P3b | ⚙️ | [✓](review/reports/p3b.md) |
-| **153.** | [Piecewise-linear and birational rowmotion on alt ν-Tamari lattices](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/dynamics/PROOF.md) | R118 | ⚙️ | - |
-| **154.** | [Sharp online carpooling discrepancy at all time horizons](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/external/carpooling.md) | R123 | ⬜ | - |
+| **153.** | [Piecewise-linear and birational rowmotion on alt ν-Tamari lattices](partials/r118-tamari-rowmotion/PROOF.md) | R118 | ⚙️ | - |
+| **154.** | [Sharp online carpooling discrepancy at all time horizons](results/analysis-probability-and-optimization/r123-online-carpooling/PROOF.md) | R123 | ⬜ | - |
 | **155.** | [The exact C₄-free extremal number on 70 vertices is 301](results/graphs-and-algorithms/wave-39-8-c4-free-extremal-70-vertices/PROOF.md) | W39.8 | ✅ | [✓](review/reports/wave-39-8.md) |
-| **156.** | [Perfect matching counts modulo eight in random graphs](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/algebra/HAFNIAN.md) | P14b | ⚙️ | - |
-| **157.** | [Moving averages can fail unimodality in random grid extensions](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/grids/single.md) | P6j | ⚙️ | - |
-| **157.** | [The probability of a prescribed antichain order in a linear extension](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/extensions/antichain.md) | P6h | ⬜ | - |
+| **156.** | [Perfect matching counts modulo eight in random graphs](projects/random-matching-counts-modulo-integers/p14b-graph-matchings.md) | P14b | ⚙️ | - |
+| **157.** | [Moving averages can fail unimodality in random grid extensions](projects/linear-extensions-and-order-polytopes/p6j-moving-averages.md) | P6j | ⚙️ | - |
+| **157.** | [The probability of a prescribed antichain order in a linear extension](projects/linear-extensions-and-order-polytopes/p6h-antichain-orders.md) | P6h | ⬜ | - |
 | **159.** | [Exact invariant triangulation denominator for two regular simplexes](results/discrete-geometry-and-tilings/wave-19-1-product-simplex-exact-triangulation-denominator/PROOF.md) | W19.1 | ✅ | [✓](review/reports/wave-19-1.md) |
 | **159.** | [Every exposed red cherry is optimal](results/graphs-and-algorithms/wave-54-6-convex-grabbing-greedy/PROOF.md) | W54.6 | ✅ | [✓](review/reports/wave-54-6.md) |
-| **161.** | [Panzer’s two identities for Speyer polynomials of graphs](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/matroid/panzer-47.md) | P2m | ⚙️ | - |
+| **161.** | [Panzer’s two identities for Speyer polynomials of graphs](projects/speyer-g-polynomial-and-panzer-n2/p2m-panzer-identities.md) | P2m | ⚙️ | - |
 | **162.** | [Minimum monochromatic four-cycle packings at even plane orders](partials/wave-7-1-monochromatic-c4-exact-even-plane-orders/PROOF.md) | W7.1 | ⚙️ | [✓](review/reports/wave-7-1.md) |
 | **162.** | [Exact quadratic Steiner sparsifiers at bounded treewidth](partials/wave-5-7-steiner-sparsifiers-bounded-treewidth/PROOF.md) | W5.7 | ✅ | [✓](review/reports/wave-5-7.md) |
-| **164.** | [Large gaps for binary quadratic forms with varying discriminant](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/forms/PROOF.md) | R134 | ⬜ | - |
+| **164.** | [Large gaps for binary quadratic forms with varying discriminant](partials/r134-gaps-for-binary-quadratic-forms/PROOF.md) | R134 | ⬜ | - |
 | **165.** | [Exact law for the number of patterns in a random permutation](results/enumerative-combinatorics/wave-24-3-random-permutation-pattern-law/PROOF.md) | W24.3 | ⚙️ | [✓](review/reports/wave-24-3.md) |
-| **166.** | [Relative asymptotics for avoiding layered set partitions](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/layered/PROOF.md) | R090 | ⬜ | - |
-| **166.** | [Fluctuations of distinct palindromes and squares in random words](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/palindrome/PROOF.md) | R109 | ⬜ | - |
+| **166.** | [Relative asymptotics for avoiding layered set partitions](results/enumerative-combinatorics/r090-layered-set-partition-avoidance/PROOF.md) | R090 | ⬜ | - |
+| **166.** | [Fluctuations of distinct palindromes and squares in random words](self-posed/r109-distinct-palindromes-and-squares/PROOF.md) | R109 | ⬜ | - |
 | **168.** | [PSD zero forcing for Steiner triple system incidence graphs](results/graphs-and-algorithms/wave-32-6-deaett-hall-steiner-psd-zero-forcing/PROOF.md) | W32.6 | ✅ | [✓](review/reports/wave-32-6.md) |
 | **168.** | [Composite group counts in three dimensions](projects/colorful-convex-partitions/README.md#theorem-register) | P1b | 🖥️ | [✓](review/reports/p1b.md) |
 | **168.** | [Signed lists of lengths two through four](projects/sarkozy-sos-problem-7-1/mixed-sign-arity-four.md) | P3c | ⚙️ | [✓](review/reports/p3c.md) |
 | | <a name="t6-strong-general-results"></a>**Tier 6. Strong general results** (64) | | | |
 | **171.** | [Every K2,3-free graph with a medico vertex is a partial cube](results/graphs-and-algorithms/wave-27-8-k-median-partial-cube-embedding/PROOF.md) | W27.8 | ✅ | [✓](review/reports/wave-27-8.md) |
 | **171.** | [Classifying triplets in random ordered hypermatchings](results/graphs-and-algorithms/wave-51-6-dudek-grytczuk-przybylo-rucinski-nonharmonious-triples/PROOF.md) | W51.6 | ⬜ | [✓](review/reports/wave-51-6.md) |
-| **173.** | [Sharp discrepancy bounds for binary nested perfect necklaces](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/necklaces/PROOF.md) | P15f | ⬜ | - |
-| **174.** | [Periodic asymptotics for invariant sets of Ewens permutations](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/permutations/PROOF.md) | R131 | ⬜ | - |
-| **175.** | [Quadratic failure near the symmetric rendezvous threshold](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/stoch26/PROOF.md) | R122 | ⬜ | - |
+| **173.** | [Sharp discrepancy bounds for binary nested perfect necklaces](projects/discrepancy-of-digital-and-hybrid-sequences/p15f-perfect-necklaces.md) | P15f | ⬜ | - |
+| **174.** | [Periodic asymptotics for invariant sets of Ewens permutations](results/enumerative-combinatorics/r131-ewens-invariant-sets/PROOF.md) | R131 | ⬜ | - |
+| **175.** | [Quadratic failure near the symmetric rendezvous threshold](partials/r122-symmetric-rendezvous-at-the-deadline/PROOF.md) | R122 | ⬜ | - |
 | **176.** | [Negative coefficients for m > 4 in Andrews–El Bachraoui Problem 1](results/number-theory-and-additive/audit-1-1-andrews-el-bachraoui-open-problem-1/PROOF.md) | A.1.1 | 🟢 | [✓](review/reports/audit-1-1.md) |
-| **177.** | [Intersections containing translates with logarithmic separation](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/horizon/separated.md) | R111 | ⬜ | - |
-| **178.** | [Extremal graphs for weighted adjacency spread](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/spectral26/PROOF.md) | R112 | 🖥️ | - |
+| **177.** | [Intersections containing translates with logarithmic separation](partials/r111-separated-translates/PROOF.md) | R111 | ⬜ | - |
+| **178.** | [Extremal graphs for weighted adjacency spread](results/graphs-and-algorithms/r112-weighted-adjacency-spread/PROOF.md) | R112 | 🖥️ | - |
 | **179.** | [Minimum clumsy-packing density for connected mixed palettes](results/discrete-geometry-and-tilings/audit-a4-connected-clumsy-palette-density/PROOF.md) | A.A4 | ✅ | [✓](review/reports/audit-a4.md) |
 | **179.** | [Manin matrix varieties are reducible and not Cohen–Macaulay](results/algebra-and-coding/wave-36-1-manin-variety-two-components/PROOF.md) | W36.1 | ⚙️ | [✓](review/reports/wave-36-1.md) |
-| **181.** | [Algebraic independence of limiting border probabilities for words](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/words/PROOF.md) | R149 | ⚙️ | - |
-| **182.** | [Uniform metric bounds for quadratic discrepancy in fixed dimension](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/quadratics/PROOF.md) | R141 | ⬜ | - |
+| **181.** | [Algebraic independence of limiting border probabilities for words](self-posed/r149-border-probabilities/PROOF.md) | R149 | ⚙️ | - |
+| **182.** | [Uniform metric bounds for quadratic discrepancy in fixed dimension](partials/r141-metric-quadratic-discrepancy/PROOF.md) | R141 | ⬜ | - |
 | **183.** | [Escape from singularity in the incremental random-matrix walk](results/analysis-probability-and-optimization/wave-42-2-random-matrix-walk-singularity/PROOF.md) | W42.2 | ⚙️ | [✓](review/reports/wave-42-2.md) |
 | **183.** | [Counterexamples to the normalized curvature–diameter conjecture](results/graphs-and-algorithms/wave-2-5-curvature-counterexample-hypercube-blowups/PROOF.md) | W2.5 | ✅ | [✓](review/reports/wave-2-5.md) |
 | **183.** | [Unweighted determinant minors fail the Sperner property](results/posets-and-topology/audit-d7-determinant-sperner-mo288872/PROOF.md) | A.D7 | ✅ | [✓](review/reports/audit-d7.md) |
-| **186.** | [From expected prefix discrepancy to terminal failure probabilities](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/external/terminal.md) | R124 | ⬜ | - |
+| **186.** | [From expected prefix discrepancy to terminal failure probabilities](results/analysis-probability-and-optimization/r124-terminal-discrepancy/PROOF.md) | R124 | ⬜ | - |
 | **187.** | [A sphere whose canonical 2-stacked filling is not a topological ball](results/posets-and-topology/wave-3-8-stacked-filling-double-suspension-counterexample/PROOF.md) | W3.8 | ⬜ | [✓](review/reports/wave-3-8.md) |
 | **187.** | [Exact positions of the unique Erdős–Szekeres subsequence](results/enumerative-combinatorics/wave-45-3-unique-erdos-szekeres-positions/PROOF.md) | W45.3 | ✅ | [✓](review/reports/wave-45-3.md) |
 | **187.** | [The binomial-basis coefficients of nested binomials are log-concave](results/enumerative-combinatorics/wave-59-2-nested-binomial-log-concavity/PROOF.md) | W59.2 | ✅ | [✓](review/reports/wave-59-2.md) |
-| **190.** | [Sharp bounds for disjoint coverings with one repeated modulus](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/numbers/quadratic.md) | R142 | ⚙️ | - |
+| **190.** | [Sharp bounds for disjoint coverings with one repeated modulus](results/number-theory-and-additive/r142-one-repeated-modulus/PROOF.md) | R142 | ⚙️ | - |
 | **191.** | [The unrestricted inducibility of Q4 is 1/2](results/graphs-and-algorithms/wave-4-3-q4-unrestricted-inducibility/PROOF.md) | W4.3 | ✅ | [✓](review/reports/wave-4-3.md) |
 | **191.** | [The escaping local limits of every Fermat spiral](results/discrete-geometry-and-tilings/wave-14-2-fermat-spiral-chabauty-limits/PROOF.md) | W14.2 | ⚙️ | [✓](review/reports/wave-14-2.md) |
 | **191.** | [Simple adjacency spectrum of Feigenbaum graphs at all levels n >= 2](results/graphs-and-algorithms/audit-2-5-feigenbaum-simple-spectrum/PROOF.md) | A.2.5 | ✅ | [✓](review/reports/audit-2-5.md) |
-| **194.** | [Divergence rates for optimal expected rank loss in secretary problems](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/secretary/growth.md) | R145 | ⬜ | - |
-| **195.** | [Microscopic Poisson statistics can miss anomalies at larger scales](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/dynamics26/INHOMOGENEOUS.md) | R144 | ⬜ | - |
+| **194.** | [Divergence rates for optimal expected rank loss in secretary problems](self-posed/r145-divergence-rates-for-secretary-losses/PROOF.md) | R145 | ⬜ | - |
+| **195.** | [Microscopic Poisson statistics can miss anomalies at larger scales](results/number-theory-and-additive/r144-inhomogeneous-poisson-correlations/PROOF.md) | R144 | ⬜ | - |
 | **196.** | [Arithmetic-free quartic threshold for Wilf (draft)](partials/wave-1-5-wilf-quartic-bound-draft/PROOF.md) | W1.5 | ⬜ | [✓](review/reports/wave-1-5.md) |
 | **196.** | [Clustered-majority theorem](projects/colorful-convex-partitions/01-clustered-majority.md) | P1d | ⚙️ | [✓](review/reports/p1d.md) |
 | **198.** | [Real-rooted descents of (n−4)-stack-sortable permutations](results/enumerative-combinatorics/wave-56-7-real-rooted-n-minus-4-stack-sortable/PROOF.md) | W56.7 | ✅ | [✓](review/reports/wave-56-7.md) |
-| **199.** | [SOS-hyperbolicity of derivatives of definite symmetric pencils](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/analytic/directions.md) | R129 | ⬜ | - |
+| **199.** | [SOS-hyperbolicity of derivatives of definite symmetric pencils](self-posed/r129-directional-hermite-matrices/PROOF.md) | R129 | ⬜ | - |
 | **200.** | [Two asymptotic regimes for Stanley’s alternating-block subsequences](results/analysis-probability-and-optimization/wave-60-7-mo210098-stanley-crossover/PROOF.md) | W60.7 | ⚙️ | [✓](review/reports/wave-60-7.md) |
-| **201.** | [Improved discrepancy bounds for Hammersley–lattice point sets](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/hybrid/PROOF.md#5-a-finite-corollary) | P15e | ⬜ | - |
+| **201.** | [Improved discrepancy bounds for Hammersley–lattice point sets](projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md#5-a-finite-corollary) | P15e | ⬜ | - |
 | **202.** | [No uniform single-direction recurrence for the LIS array](results/enumerative-combinatorics/wave-53-7-lis-bivariate-nonholonomic/PROOF.md) | W53.7 | ⬜ | [✓](review/reports/wave-53-7.md) |
 | **202.** | [The sharp constant 81215/144144 for closed-neighborhood maxima](self-posed/audit-c3-closed-neighborhood-maxima-sharp-constant/PROOF.md) | A.C3 | ✅ | [✓](review/reports/audit-c3.md) |
-| **204.** | [Strict log-concavity across the seaweed index range for large sizes](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/enumeration/MIDDLE.md) | R148 | ⚙️ | - |
-| **205.** | [Sharp intersection bounds for typical uniform hypergraph targets](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/horizon/patterns.md) | R128 | ⬜ | - |
+| **204.** | [Strict log-concavity across the seaweed index range for large sizes](partials/r148-seaweed-log-concavity/PROOF.md) | R148 | ⚙️ | - |
+| **205.** | [Sharp intersection bounds for typical uniform hypergraph targets](self-posed/r128-typical-hypergraph-targets/PROOF.md) | R128 | ⬜ | - |
 | **206.** | [The sharp worst-case norm of a compressed random permutation](results/analysis-probability-and-optimization/wave-42-6-random-permutation-compression/PROOF.md) | W42.6 | ✅ | [✓](review/reports/wave-42-6.md) |
 | **206.** | [A uniform additive constant in online component stopping on trees](results/graphs-and-algorithms/wave-32-7-lason-online-tree-components-constant/PROOF.md) | W32.7 | ⬜ | [✓](review/reports/wave-32-7.md) |
 | **206.** | [Log-free bounds for the diameter of sumset races](partials/audit-b8-sumset-race-diameter-bounds/PROOF.md) | A.B8 | ⬜ | [✓](review/reports/audit-b8.md) |
@@ -298,91 +298,91 @@ Maintained by **Adrián Vázquez** ([`@aadrianvv`](https://github.com/aadrianvv)
 | **210.** | [The Feigenbaum empirical spectral distribution has a continuous limit](results/graphs-and-algorithms/wave-11-f-feigenbaum-spectral-limit/PROOF.md) | W11.F | ✅ | [✓](review/reports/wave-11-f.md) |
 | **210.** | [The leading logarithm of the number of minimally strong digraphs](partials/wave-46-8-minimally-strong-digraph-log-asymptotics/PROOF.md) | W46.8 | ⚙️ | [✓](review/reports/wave-46-8.md) |
 | **210.** | [First-cut obstructions for colorful convex partitions](projects/colorful-convex-partitions/06-three-group-obstruction-and-dimension-lift.md) | P1c | 🖥️ | [✓](review/reports/p1c.md) |
-| **213.** | [The optimal symmetric rendezvous curve for deadlines just above one](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/stoch26/after-one.md) | R132 | ⬜ | - |
-| **214.** | [Exact covering numbers for subspaces meeting a fixed flat](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/qcover/PROOF.md) | R154 | ⬜ | - |
+| **213.** | [The optimal symmetric rendezvous curve for deadlines just above one](partials/r132-first-interval-above-one-in-symmetric-rendezvous/PROOF.md) | R132 | ⬜ | - |
+| **214.** | [Exact covering numbers for subspaces meeting a fixed flat](partials/r154-covering-subspaces-meeting-a-fixed-flat/PROOF.md) | R154 | ⬜ | - |
 | **215.** | [Exact planar specialty for every exceptional edge count](results/graphs-and-algorithms/wave-45-5-planar-specialty-question-24/PROOF.md) | W45.5 | 🟢 | [✓](review/reports/wave-45-5.md) |
 | **216.** | [Avoiding abstract squares with planar constraint graphs](results/enumerative-combinatorics/wave-51-3-grytczuk-pawlik-pleszczynski-planar-abstract-squares/PROOF.md) | W51.3 | ⚙️ | [✓](review/reports/wave-51-3.md) |
-| **217.** | [Carousel tournament inducibility within a universal factor](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/newstructure/PROOF.md) | R127 | ⬜ | - |
-| **218.** | [The exact six-point lattice Helly number in every dimension](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/geom26/PROOF.md) | P9c | 🖥️ | - |
+| **217.** | [Carousel tournament inducibility within a universal factor](partials/r127-carousel-tournaments/PROOF.md) | R127 | ⬜ | - |
+| **218.** | [The exact six-point lattice Helly number in every dimension](projects/quantitative-helly-numbers/p9c-six-points.md) | P9c | 🖥️ | - |
 | **219.** | [A classification and character formula for the anchored factorizations](results/algebra-and-coding/wave-60-6-mo228710-anchored-factorizations/PROOF.md) | W60.6 | 🟡 | [✓](review/reports/wave-60-6.md) |
 | **219.** | [Minimum spanning-tree leaf covers via separator coloring](results/graphs-and-algorithms/wave-45-8-spanning-tree-leaf-cover/PROOF.md) | W45.8 | ⚙️ | [✓](review/reports/wave-45-8.md) |
 | **219.** | [A criterion for all triples of prefix reversals](results/enumerative-combinatorics/wave-16-2-pancake-prefix-reversal-full-test/PROOF.md) | W16.2 | 🟡 | [✓](review/reports/wave-16-2.md) |
 | **219.** | [The sharp one-third translate packing bound for solvable groups](self-posed/wave-42-1-prescribed-size-solvable-group-tiling/PROOF.md) | W42.1 | ✅ | [✓](review/reports/wave-42-1.md) |
-| **223.** | [The limiting law of a random binary permanent modulo eight](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/algebra/mod-eight.md) | P14c | ⬜ | - |
+| **223.** | [The limiting law of a random binary permanent modulo eight](projects/random-matching-counts-modulo-integers/p14c-binary-permanent.md) | P14c | ⬜ | - |
 | **224.** | [Mixed-sign existence criteria in arbitrary arity](projects/sarkozy-sos-problem-7-1/05-signed-families.md) | P3d | ⚙️ | [✓](review/reports/p3d.md) |
 | **224.** | [Panzer’s second invariant for three graph families](projects/speyer-g-polynomial-and-panzer-n2/proofs/panzer-n2.md) | P2d | 🖥️ | [✓](review/reports/p2d.md) |
 | **224.** | [Clone-block, terminal-block and ordinary-flat identities](projects/speyer-g-polynomial-and-panzer-n2/proofs/clone-recursion.md) | P2e | ⚙️ | [✓](review/reports/p2e.md) |
-| **227.** | [Twelve edge deletions at the spectral Moore bipartiteness threshold](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/eigen26/PROOF.md) | R151 | ⬜ | - |
-| **228.** | [Computing limiting values in symmetric rendezvous](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/stoch26/compression.md) | R158 | ⬜ | - |
+| **227.** | [Twelve edge deletions at the spectral Moore bipartiteness threshold](partials/r151-spectral-moore-transition/PROOF.md) | R151 | ⬜ | - |
+| **228.** | [Computing limiting values in symmetric rendezvous](partials/r158-rendezvous-strategy-compression/PROOF.md) | R158 | ⬜ | - |
 | **229.** | [Minimum bases and extremizers for coloopless paving matroids](self-posed/wave-49-1-coloopless-paving-extremal-bases/PROOF.md) | W49.1 | ✅ | [✓](review/reports/wave-49-1.md) |
-| **230.** | [Prime-power colorful partitions by splitting a color into digit packets](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/colorful-next/digit-packets.md) | P1g | ⬜ | - |
-| **231.** | [Two-clique-coloring one-bend grid paths is NP-complete](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/cliquegrid/PROOF.md) | R161 | ⚙️ | - |
+| **230.** | [Prime-power colorful partitions by splitting a color into digit packets](projects/colorful-convex-partitions/p1g-prime-power-partitions.md) | P1g | ⬜ | - |
+| **231.** | [Two-clique-coloring one-bend grid paths is NP-complete](results/graphs-and-algorithms/r161-clique-coloring-one-bend-grid-paths/PROOF.md) | R161 | ⚙️ | - |
 | **232.** | [Chu proof packet: precise combined scope](results/number-theory-and-additive/wave-2-1-chu-scope-audit/PROOF.md) | W2.1 | ⬜ | [✓](review/reports/wave-2-1.md) |
 | **232.** | [A uniform genus bound for deformed monotone Hurwitz interlacing](partials/wave-16-6-monotone-hurwitz-uniform-genus/PROOF.md) | W16.6 | ⚙️ | [✓](review/reports/wave-16-6.md) |
 | **234.** | [An invertible bipartite graph whose permanent resists one edit](results/algebra-and-coding/wave-10-4-dense-permanent-one-edit-counterexample/PROOF.md) | W10.4 | ✅ | [✓](review/reports/wave-10-4.md) |
 | | <a name="t7-strong-scoped-advances"></a>**Tier 7. Strong scoped advances** (32) | | | |
 | **235.** | [A regular irreducible CIS graph need not be vertex-transitive](results/graphs-and-algorithms/wave-33-2-dobson-regular-cis-counterexample/PROOF.md) | W33.2 | 🟡 | [✓](review/reports/wave-33-2.md) |
-| **236.** | [Counting period sets of words with small least period](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/periods/hierarchy.md) | R152 | ⚙️ | - |
+| **236.** | [Counting period sets of words with small least period](self-posed/r152-small-basic-periods/PROOF.md) | R152 | ⚙️ | - |
 | **237.** | [The logarithmic correction to alternating-permutation embeddings](results/analysis-probability-and-optimization/wave-31-8-online-embedding-alternating-asymptotic/PROOF.md) | W31.8 | ⚙️ | [✓](review/reports/wave-31-8.md) |
 | **237.** | [Counting word-trees for arbitrary words](results/enumerative-combinatorics/wave-53-1-chapuy-word-trees/PROOF.md) | W53.1 | ✅ | [✓](review/reports/wave-53-1.md) |
-| **239.** | [When the simplex bound for equilateral sets fails near two and four](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/newgeo/PROOF.md) | R170 | ⬜ | - |
+| **239.** | [When the simplex bound for equilateral sets fails near two and four](partials/r170-equilateral-sets-near-two-and-four/PROOF.md) | R170 | ⬜ | - |
 | **240.** | [A finite commutative medial magma with no large row matching](results/algebra-and-coding/wave-38-1-medial-magma-matching-counterexample/PROOF.md) | W38.1 | 🟡 | [✓](review/reports/wave-38-1.md) |
-| **241.** | [Exponentially many even chip-firing periods on one graph](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/fresh/timer.md) | R150 | ⚙️ | - |
-| **241.** | [The smallest parallel chip-firing period above a chip threshold](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/fresh/stability.md) | R159 | ⚙️ | - |
+| **241.** | [Exponentially many even chip-firing periods on one graph](self-posed/r150-many-periods-on-one-graph/PROOF.md) | R150 | ⚙️ | - |
+| **241.** | [The smallest parallel chip-firing period above a chip threshold](results/graphs-and-algorithms/r159-chip-firing-stabilization/PROOF.md) | R159 | ⚙️ | - |
 | **243.** | [One extra colour can multiply recolouring diameter by a linear factor](results/graphs-and-algorithms/wave-33-7-cambie-unbounded-recolouring-jump/PROOF.md) | W33.7 | ⬜ | [✓](review/reports/wave-33-7.md) |
 | **243.** | [Almost every binary shuffle square has many roots](results/enumerative-combinatorics/wave-51-4-datko-pawlik-roots-of-binary-shuffle-squares/PROOF.md) | W51.4 | ⬜ | [✓](review/reports/wave-51-4.md) |
 | **245.** | [Finite Heisenberg growth polynomials in every dimension](results/algebra-and-coding/wave-36-6-finite-heisenberg-spherical-growth/PROOF.md) | W36.6 | ⚙️ | [✓](review/reports/wave-36-6.md) |
 | **245.** | [The exact sign of the rectangle-partition Wronskian](results/enumerative-combinatorics/wave-44-1-partition-wronskian-exact-sign/PROOF.md) | W44.1 | 🟡 | [✓](review/reports/wave-44-1.md) |
 | **245.** | [Exact counts for simultaneous Dyck subsequence avoidance](results/enumerative-combinatorics/wave-55-8-multiple-dyck-subsequence-avoidance/PROOF.md) | W55.8 | ⚙️ | [✓](review/reports/wave-55-8.md) |
 | **245.** | [Algebraic generating functions at every finite pop-stack depth](partials/wave-13-4-all-finite-depth-pop-stack-gf/PROOF.md) | W13.4 | ✅ | [✓](review/reports/wave-13-4.md) |
-| **249.** | [The one-dimensional star discrepancy constant exceeds 0.06659](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/star/PROOF.md) | R164 | 🖥️ | - |
+| **249.** | [The one-dimensional star discrepancy constant exceeds 0.06659](partials/r164-star-discrepancy-constant/PROOF.md) | R164 | 🖥️ | - |
 | **250.** | [Monotone path lengths on any product of simplices are log-concave](results/discrete-geometry-and-tilings/wave-55-1-product-simplex-log-concavity/PROOF.md) | W55.1 | ⬜ | [✓](review/reports/wave-55-1.md) |
 | **251.** | [Inverse theorem for restricted products in biordered groups](self-posed/wave-45-6-biordered-restricted-products/PROOF.md) | W45.6 | ⚙️ | [✓](review/reports/wave-45-6.md) |
 | **251.** | [An exponential saving for half-length cycles in cubic graphs](results/graphs-and-algorithms/wave-44-8-cubic-half-cycle-exponential-saving/PROOF.md) | W44.8 | ⚙️ | [✓](review/reports/wave-44-8.md) |
-| **253.** | [A binary polytope whose Cartesian square saves an inequality](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/polyhedral/PROOF.md) | R140 | ⚙️ | - |
+| **253.** | [A binary polytope whose Cartesian square saves an inequality](partials/r140-binary-extension-complexity/PROOF.md) | R140 | ⚙️ | - |
 | **254.** | [Polynomial-time exact probability of graphical IID degree tuples](self-posed/wave-43-8-weighted-graphical-degree-count/PROOF.md) | W43.8 | ⚙️ | [✓](review/reports/wave-43-8.md) |
-| **255.** | [Random hypergraph matching counts with growing moduli](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/algebra/sparse.md) | P14e | ⬜ | - |
-| **256.** | [Matching counts modulo fixed rings in sparser random hypergraphs](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/algebra/sparser.md) | P14d | ⬜ | - |
+| **255.** | [Random hypergraph matching counts with growing moduli](projects/random-matching-counts-modulo-integers/p14e-growing-moduli.md) | P14e | ⬜ | - |
+| **256.** | [Matching counts modulo fixed rings in sparser random hypergraphs](projects/random-matching-counts-modulo-integers/p14d-sparse-inputs.md) | P14d | ⬜ | - |
 | **257.** | [The exact finite-grid Jensen stability constants](results/analysis-probability-and-optimization/wave-60-1-exact-jensen-stability-on-finite-grids/PROOF.md) | W60.1 | 🟡 | [✓](review/reports/wave-60-1.md) |
 | **257.** | [Palindromicity and root counterexamples for nested binomials](results/enumerative-combinatorics/wave-57-5-nested-binomial-polynomial-conjectures/PROOF.md) | W57.5 | 🟡 | [✓](review/reports/wave-57-5.md) |
 | **259.** | [The asymptotic clause of Caro–Lauri–Zarb Problem 7](results/graphs-and-algorithms/wave-9-2-degree-monotone-asymptotic-proof/PROOF.md) | W9.2 | ⬜ | [✓](review/reports/wave-9-2.md) |
-| **260.** | [Nested semi-perfect necklaces that fail perfection only at the top](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/necklaces/semi.md) | P15g | ⚙️ | - |
+| **260.** | [Nested semi-perfect necklaces that fail perfection only at the top](projects/discrepancy-of-digital-and-hybrid-sequences/p15g-semi-perfect-necklaces.md) | P15g | ⚙️ | - |
 | **261.** | [All dominant coloring profiles of two-width Ferrers boards](partials/wave-41-2-two-width-ferrers-all-color-profiles/PROOF.md) | W41.2 | ⚙️ | [✓](review/reports/wave-41-2.md) |
-| **262.** | [Strict concavity of the Alzer–Berg Bernstein boundary](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/newanalysis/PROOF.md) | R166 | 🖥️ | - |
+| **262.** | [Strict concavity of the Alzer–Berg Bernstein boundary](self-posed/r166-alzer-berg-boundary/PROOF.md) | R166 | 🖥️ | - |
 | **263.** | [Chromatic numbers of circulants with an arithmetic pair of jumps](self-posed/wave-40-3-circulants-arithmetic-pair-chromatic/PROOF.md) | W40.3 | 🖥️ | [✓](review/reports/wave-40-3.md) |
-| **264.** | [The conditional count of invariant sets of Ewens permutations](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/permutations/multiplicity.md) | R160 | ⬜ | - |
+| **264.** | [The conditional count of invariant sets of Ewens permutations](self-posed/r160-conditional-invariant-set-counts/PROOF.md) | R160 | ⬜ | - |
 | **265.** | [The proposed 2n−4 distance-query optimum fails at six vertices](results/graphs-and-algorithms/wave-59-7-tree-diameter-distance-query-optimality-counterexample/PROOF.md) | W59.7 | 🟢 | [✓](review/reports/wave-59-7.md) |
 | **266.** | [Rank-two index coding over every fixed finite field](results/algebra-and-coding/wave-3-1-minrank-two-projective-line/PROOF.md) | W3.1 | 🟡 | [✓](review/reports/wave-3-1.md) |
 | | <a name="t8-strong-specialized-results"></a>**Tier 8. Strong specialized results** (31) | | | |
 | **267.** | [Words without adjacent ones in high-rate Reed–Muller cosets](partials/wave-46-2-reed-muller-runlength-high-rate/PROOF.md) | W46.2 | ⬜ | [✓](review/reports/wave-46-2.md) |
-| **268.** | [A power saving for the mean probability of equal permutation orders](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/orders/PROOF.md) | R163 | ⬜ | - |
+| **268.** | [A power saving for the mean probability of equal permutation orders](self-posed/r163-mean-collision-probability-of-permutation-orders/PROOF.md) | R163 | ⬜ | - |
 | **269.** | [A bijection for strong digraphs and cycles of tournaments](bijections-and-methods/wave-10-2-gessel-strong-digraph-cycle-bijection/PROOF.md) | W10.2 | ⚙️ | [✓](review/reports/wave-10-2.md) |
 | **269.** | [A growing number of missing sums under a matching deletion](results/number-theory-and-additive/wave-1-2-ouyang-logarithmic-missing-sums/PROOF.md) | W1.2 | ⬜ | [✓](review/reports/wave-1-2.md) |
 | **269.** | [Every real number is an attainable limiting derangement proportion](results/enumerative-combinatorics/wave-15-3-derangement-proportion-interval/PROOF.md) | W15.3 | ⚙️ | [✓](review/reports/wave-15-3.md) |
 | **272.** | [Disjoint positional additive factors of the integers](results/number-theory-and-additive/wave-36-8-disjoint-positional-additive-factors/PROOF.md) | W36.8 | ⚙️ | [✓](review/reports/wave-36-8.md) |
-| **273.** | [Computing Mahler irrationality exponents above two](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/transcendence/EFFECTIVE.md) | R173 | ⬜ | - |
-| **274.** | [Sharper bounds for covering a cube with two-direction rooks](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/rooks/flags.md) | R171 | 🖥️ | - |
+| **273.** | [Computing Mahler irrationality exponents above two](bijections-and-methods/r173-computing-mahler-exponents/PROOF.md) | R173 | ⬜ | - |
+| **274.** | [Sharper bounds for covering a cube with two-direction rooks](partials/r171-two-direction-rook-covers/PROOF.md) | R171 | 🖥️ | - |
 | **275.** | [Mellit's ULU = NU: an elementary Bruhat-cell count](bijections-and-methods/wave-34-2-mellit-ulu-nu/PROOF.md) | W34.2 | ⬜ | [✓](review/reports/wave-34-2.md) |
 | **275.** | [The exact spectrum of smooth unit-edge lattice polygons](results/discrete-geometry-and-tilings/wave-47-3-smooth-unit-edge-polygon-spectrum/PROOF.md) | W47.3 | 🖥️ | [✓](review/reports/wave-47-3.md) |
 | **275.** | [Eventual unimodality for iterated pyramids](results/discrete-geometry-and-tilings/wave-55-2-iterated-pyramid-eventual-unimodality/PROOF.md) | W55.2 | ⬜ | [✓](review/reports/wave-55-2.md) |
 | **275.** | [Logarithmically many shattered parts can be necessary](results/posets-and-topology/wave-46-3-shattered-partition-log-lower-bound/PROOF.md) | W46.3 | ⬜ | [✓](review/reports/wave-46-3.md) |
 | **275.** | [The exact worst boundary-box ratio for order polytopes](results/posets-and-topology/wave-47-2-order-polytope-boundary-box-ratio/PROOF.md) | W47.2 | ⬜ | [✓](review/reports/wave-47-2.md) |
-| **280.** | [Ramsey numbers for even cycles with unequal leaf counts](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/graphs/off_diagonal.md) | R167 | ⬜ | - |
-| **281.** | [Four coplanar points are optimal in ambient dimension four](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/extremal/dimension-four.md) | P13b | ⚙️ | - |
+| **280.** | [Ramsey numbers for even cycles with unequal leaf counts](partials/r167-unequal-leaf-counts/PROOF.md) | R167 | ⬜ | - |
+| **281.** | [Four coplanar points are optimal in ambient dimension four](projects/coplanarity-on-smooth-manifolds/p13b-dimension-four.md) | P13b | ⚙️ | - |
 | **282.** | [A simplex–matrix bijection for the classical parking-function polytope](bijections-and-methods/wave-7-4-parking-function-simplex-matrix-bijection/PROOF.md) | W7.4 | ⬜ | [✓](review/reports/wave-7-4.md) |
 | **283.** | [Signed Poisson estimates for fixed points and forbidden adjacencies](self-posed/wave-41-1-bounded-degree-adjacency-joint-law/PROOF.md) | W41.1 | ⬜ | [✓](review/reports/wave-41-1.md) |
-| **284.** | [Laudone’s penultimate-singleton inequality at every size](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/enumeration/LAUDONE.md) | R177 | 🖥️ | - |
+| **284.** | [Laudone’s penultimate-singleton inequality at every size](results/enumerative-combinatorics/r177-laudones-inequality/PROOF.md) | R177 | 🖥️ | - |
 | **285.** | [Regular polygons in centered polygonal grids](results/discrete-geometry-and-tilings/wave-52-6-centered-n-gon-regular-subpolygons/PROOF.md) | W52.6 | ⬜ | [✓](review/reports/wave-52-6.md) |
 | **286.** | [Representative map spanning trees are NP-hard for triangular regions](results/graphs-and-algorithms/wave-15-6-representative-map-spanning-trees/PROOF.md) | W15.6 | ⬜ | [✓](review/reports/wave-15-6.md) |
 | **287.** | [Positive alternating prefixes are strongly NP-complete](results/graphs-and-algorithms/wave-43-2-positive-alternating-prefixes/PROOF.md) | W43.2 | ⚙️ | [✓](review/reports/wave-43-2.md) |
-| **288.** | [Classifying irreducible exact covering systems of length pqr](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/numbers/triples.md) | R169 | ⚙️ | - |
+| **288.** | [Classifying irreducible exact covering systems of length pqr](self-posed/r169-irreducible-coverings/PROOF.md) | R169 | ⚙️ | - |
 | **289.** | [Generating totally balanced hypergraphs by reverse nest elimination](bijections-and-methods/wave-55-5-generating-totally-balanced-hypergraphs/PROOF.md) | W55.5 | ⚙️ | [✓](review/reports/wave-55-5.md) |
-| **290.** | [Positivity tests for weighted Ehrhart series in corank one](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/polyhedral/fibers.md) | R174 | ⚙️ | - |
+| **290.** | [Positivity tests for weighted Ehrhart series in corank one](partials/r174-weighted-ehrhart-series/PROOF.md) | R174 | ⚙️ | - |
 | **291.** | [Convex subgraphs inherit a medico vertex](results/graphs-and-algorithms/wave-22-7-convex-subgraphs-of-kmedian-graphs/PROOF.md) | W22.7 | ✅ | [✓](review/reports/wave-22-7.md) |
 | **292.** | [Exact tree (t,r)-broadcast domination beyond path decompositions](results/graphs-and-algorithms/wave-33-3-tree-broadcast-domination-profiles/PROOF.md) | W33.3 | ⚙️ | [✓](review/reports/wave-33-3.md) |
 | **292.** | [Stock conditions, supercell rounding and bridge criteria](projects/colorful-convex-partitions/21-remainder-closure.md) | P1e | ⚙️ | [✓](review/reports/p1e.md) |
 | **292.** | [Positivity for structured short-circuit and cocircuit families](projects/speyer-g-polynomial-and-panzer-n2/structured-short-circuit/README.md) | P2f | ⚙️ | [✓](review/reports/p2f.md) |
-| **295.** | [Intersections containing groups of close translates](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/horizon/close.md) | R168 | ⬜ | - |
+| **295.** | [Intersections containing groups of close translates](partials/r168-groups-of-close-translates/PROOF.md) | R168 | ⬜ | - |
 | **296.** | [A bounded poset with more negative Cartan eigenvalues](results/posets-and-topology/wave-37-1-cartan-inertia-negative-majority/PROOF.md) | W37.1 | 🖥️ | [✓](review/reports/wave-37-1.md) |
 | **297.** | [Quartic benchmark: bound 88 and structural exclusion](projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-loopless-88-and-eight-cycles.md) | P3e | ⚙️ | [✓](review/reports/p3e.md) |
 | | <a name="t9-substantial-contributions"></a>**Tier 9. Substantial contributions** (46) | | | |
@@ -390,14 +390,14 @@ Maintained by **Adrián Vázquez** ([`@aadrianvv`](https://github.com/aadrianvv)
 | **298.** | [The robust line-graph inequality fails, minimally at five vertices](results/graphs-and-algorithms/wave-51-5-bacso-patkos-tuza-vizer-robust-line-graph/PROOF.md) | W51.5 | 🟡 | [✓](review/reports/wave-51-5.md) |
 | **300.** | [Gaussian convex-hull intersection probabilities in the plane and space](partials/wave-59-6-planar-gaussian-radon-concavity/PROOF.md) | W59.6 | 🖥️ | [✓](review/reports/wave-59-6.md) |
 | **300.** | [Sublinear doubly resolving sets for folded hypercubes](partials/wave-16-8-folded-cube-doubly-resolving/PROOF.md) | W16.8 | ⚙️ | [✓](review/reports/wave-16-8.md) |
-| **302.** | [The local parameter of the folded cube has order n²⁄³](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/folded-cubes/local.md) | R175 | ⬜ | - |
+| **302.** | [The local parameter of the folded cube has order n²⁄³](partials/r175-local-folded-cube-parameter/PROOF.md) | R175 | ⬜ | - |
 | **303.** | [The sharp exponential rate of the two-path Manhattan determinant](partials/wave-43-6-manhattan-determinant-entropy/PROOF.md) | W43.6 | ⚙️ | [✓](review/reports/wave-43-6.md) |
 | **303.** | [The exact shortest length of a 4-permutation-avoiding word](results/enumerative-combinatorics/wave-42-5-four-permutation-avoiding-words/PROOF.md) | W42.5 | ⚙️ | [✓](review/reports/wave-42-5.md) |
 | **303.** | [A sublinear grid coloring avoiding two constant diagonals](partials/wave-46-5-grid-no-equal-diagonals/PROOF.md) | W46.5 | ⬜ | [✓](review/reports/wave-46-5.md) |
 | **306.** | [Counterexamples to joint position-number extremality](results/graphs-and-algorithms/wave-41-3-sparse-general-monophonic-position/PROOF.md) | W41.3 | 🟡 | [✓](review/reports/wave-41-3.md) |
 | **306.** | [Exact planar line-cover numbers: dodecahedron 9, icosahedron 15](results/discrete-geometry-and-tilings/wave-58-3-platonic-line-cover-numbers/PROOF.md) | W58.3 | 🖥️ | [✓](review/reports/wave-58-3.md) |
 | **306.** | [Exact constants for fractional-part and nearest-integer sums](results/number-theory-and-additive/wave-37-3-weighted-fractional-and-nearest-sums/PROOF.md) | W37.3 | ⚙️ | [✓](review/reports/wave-37-3.md) |
-| **309.** | [A logarithmic gain for avoiding affine and linear flats in grids](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/lowgeometry/PROOF.md) | R178 | ⬜ | - |
+| **309.** | [A logarithmic gain for avoiding affine and linear flats in grids](partials/r178-avoiding-flats-in-grids/PROOF.md) | R178 | ⬜ | - |
 | **310.** | [Prescribing iterated conditional tail means with an entire MGF](results/analysis-probability-and-optimization/wave-37-4-prescribed-conditional-tail-means/PROOF.md) | W37.4 | ⬜ | [✓](review/reports/wave-37-4.md) |
 | **310.** | [Covariance and concentration of powers in random words](results/analysis-probability-and-optimization/wave-44-4-covariance-of-word-powers/PROOF.md) | W44.4 | ⬜ | [✓](review/reports/wave-44-4.md) |
 | **310.** | [Domatically perfect three-dimensional path grids](partials/wave-54-3-3d-domatically-perfect-grids/PROOF.md) | W54.3 | 🖥️ | [✓](review/reports/wave-54-3.md) |
@@ -406,31 +406,31 @@ Maintained by **Adrián Vázquez** ([`@aadrianvv`](https://github.com/aadrianvv)
 | **315.** | [A determinant formula for words without repeated bigrams](results/enumerative-combinatorics/wave-41-6-bigram-trail-determinant/PROOF.md) | W41.6 | ⚙️ | [✓](review/reports/wave-41-6.md) |
 | **316.** | [A p-adic limit for normalized Fourier permanents at prime powers](self-posed/wave-48-5-cyclic-fourier-permanent-padic/PROOF.md) | W48.5 | ⚙️ | [✓](review/reports/wave-48-5.md) |
 | **316.** | [No finite-period Gaussian Ehrhart rule for odd-denominator squares](self-posed/wave-47-7-gaussian-square-no-finite-period/PROOF.md) | W47.7 | ⚙️ | [✓](review/reports/wave-47-7.md) |
-| **318.** | [Balanced gamma vectors for graded posets with few levels](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/poly26/PROOF.md) | R179 | ⬜ | - |
+| **318.** | [Balanced gamma vectors for graded posets with few levels](partials/r179-balanced-gamma-vectors-of-graded-posets/PROOF.md) | R179 | ⬜ | - |
 | **319.** | [One-pass near-optimal packing of disjoint subsequences](self-posed/wave-48-1-disjoint-subsequence-quantitative/PROOF.md) | W48.1 | ⬜ | [✓](review/reports/wave-48-1.md) |
 | **320.** | [The Archer–Laudone factor-of-three period equivalence is false](results/enumerative-combinatorics/wave-33-1-archer-laudone-fundamental-period/PROOF.md) | W33.1 | ✅ | [✓](review/reports/wave-33-1.md) |
 | **320.** | [Exact dyadic row maxima of Stern polynomials at positive arguments](results/number-theory-and-additive/wave-13-7-stern-polynomial-row-maxima/PROOF.md) | W13.7 | ⚙️ | [✓](review/reports/wave-13-7.md) |
 | **320.** | [Which long diagonals force concurrence in a projective cube?](results/discrete-geometry-and-tilings/wave-45-7-cube-diagonal-concurrence/PROOF.md) | W45.7 | ⚙️ | [✓](review/reports/wave-45-7.md) |
 | **323.** | [A fixed symmetric power determines the permutation’s cycle type](self-posed/wave-29-5-recovering-permutation-cycles-from-symmetric-powers/PROOF.md) | W29.5 | ⬜ | [✓](review/reports/wave-29-5.md) |
 | **323.** | [Balancing signs enlarges mixed sumsets of same-step progressions](self-posed/wave-26-2-two-progressions-mixed-fold-monotonicity/PROOF.md) | W26.2 | ⚙️ | [✓](review/reports/wave-26-2.md) |
-| **325.** | [Divisor words and gaps between ultrafriable integers](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/diophantine/divisor-words.md) | R180 | ⬜ | - |
+| **325.** | [Divisor words and gaps between ultrafriable integers](partials/r180-divisor-words/PROOF.md) | R180 | ⬜ | - |
 | **326.** | [A uniform asymptotic for ordered edge-disjoint Cayley trees](partials/wave-43-5-disjoint-cayley-trees-uniform-asymptotics/PROOF.md) | W43.5 | ⚙️ | [✓](review/reports/wave-43-5.md) |
 | **326.** | [Poisson windows for each fixed cycle rank in square-box percolation](partials/wave-47-8-percolation-fixed-cycle-rank-poisson/PROOF.md) | W47.8 | ⬜ | [✓](review/reports/wave-47-8.md) |
 | **326.** | [D-finiteness changes at four identical compressed turns](self-posed/wave-36-2-grid-path-four-turns/PROOF.md) | W36.2 | ⚙️ | [✓](review/reports/wave-36-2.md) |
 | **326.** | [Minimum volume and second-dilation bounds for empty simplices](self-posed/wave-51-8-empty-simplex-second-dilate-minimum/PROOF.md) | W51.8 | ⚙️ | [✓](review/reports/wave-51-8.md) |
 | **330.** | [The exact clumsy free packing number of every L-polyomino](results/discrete-geometry-and-tilings/wave-52-2-finite-free-l-classification/PROOF.md) | W52.2 | 🖥️ | [✓](review/reports/wave-52-2.md) |
 | **330.** | [The exact clumsy free packing number of every T-polyomino](results/discrete-geometry-and-tilings/wave-52-3-finite-free-t-classification/PROOF.md) | W52.3 | 🖥️ | [✓](review/reports/wave-52-3.md) |
-| **332.** | [Real stability for layered posets with overlapping matching gaps](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/polyhedral/matching.md) | R181 | ⚙️ | - |
+| **332.** | [Real stability for layered posets with overlapping matching gaps](partials/r181-matching-gaps-in-layered-posets/PROOF.md) | R181 | ⚙️ | - |
 | **333.** | [The XOR-quotient orbit diverges exactly for even divisors](results/number-theory-and-additive/wave-60-4-xor-quotient-dynamics/PROOF.md) | W60.4 | ✅ | [✓](review/reports/wave-60-4.md) |
 | **333.** | [Exact minimum cyclic-swap distance in near-linear time](bijections-and-methods/wave-35-4-circular-adjacent-swap-distance/PROOF.md) | W35.4 | ⚙️ | [✓](review/reports/wave-35-4.md) |
 | **333.** | [Face numbers of comb order polytopes by iterated pyramids](bijections-and-methods/wave-45-1-comb-order-polytope-face-lattice/PROOF.md) | W45.1 | ⬜ | [✓](review/reports/wave-45-1.md) |
-| **336.** | [Letac’s question for short progressions with one distant point](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/probability/PROOF.md) | R183 | 🖥️ | - |
+| **336.** | [Letac’s question for short progressions with one distant point](partials/r183-letac-an-isolated-point/PROOF.md) | R183 | 🖥️ | - |
 | **337.** | [Uniform asymptotics for the linear tail of random LIS length](results/enumerative-combinatorics/wave-12-8-linear-lis-tail/PROOF.md) | W12.8 | ⬜ | [✓](review/reports/wave-12-8.md) |
 | **337.** | [A uniform Hankel positivity window for long forbidden patterns](partials/wave-6-3-stieltjes-positivity-long-patterns/PROOF.md) | W6.3 | ⚙️ | [✓](review/reports/wave-6-3.md) |
 | **337.** | [The largest caterpillar in a uniform unlabelled tree](partials/wave-47-6-caterpillar-deletion-crt/PROOF.md) | W47.6 | ⚙️ | [✓](review/reports/wave-47-6.md) |
 | **337.** | [Robust chromatic numbers with prescribed factor values](results/graphs-and-algorithms/wave-56-6-robust-chromatic-prescribed-unions/PROOF.md) | W56.6 | ⚙️ | [✓](review/reports/wave-56-6.md) |
 | **337.** | [The smallest missing fringe subtree in a uniform unordered tree](self-posed/wave-46-6-universal-fringe-coverage-unordered-trees/PROOF.md) | W46.6 | ⚙️ | [✓](review/reports/wave-46-6.md) |
-| **342.** | [Asymptotics for seaweeds of fixed index or fixed defect](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/enumeration/SEAWEEDS.md) | R182 | ⬜ | - |
+| **342.** | [Asymptotics for seaweeds of fixed index or fixed defect](partials/r182-seaweed-tails/PROOF.md) | R182 | ⬜ | - |
 | **343.** | [The greedy one-common-bit sequence is a permutation](results/enumerative-combinatorics/wave-60-2-one-common-bit-greedy-permutation/PROOF.md) | W60.2 | ⬜ | [✓](review/reports/wave-60-2.md) |
 | | <a name="t10-solid-scoped-contributions"></a>**Tier 10. Solid scoped contributions** (21) | | | |
 | **344.** | [Stronger obstructions for divisor-word witnesses](partials/wave-60-8-mo372973-divisor-word-growth/PROOF.md) | W60.8 | ⬜ | [✓](review/reports/wave-60-8.md) |
@@ -453,7 +453,7 @@ Maintained by **Adrián Vázquez** ([`@aadrianvv`](https://github.com/aadrianvv)
 | **360.** | [The exact lattice-point spectrum of a rotated integer-side square](results/discrete-geometry-and-tilings/wave-46-4-rotated-square-lattice-spectrum/PROOF.md) | W46.4 | ⚙️ | [✓](review/reports/wave-46-4.md) |
 | **362.** | [Inverse-Gray sequence graphs are planar with treewidth at most three](self-posed/wave-57-6-inverse-gray-sequence-graph-planarity/PROOF.md) | W57.6 | ⚙️ | [✓](review/reports/wave-57-6.md) |
 | **362.** | [Toroidal ribbon height parity is controlled by Fourier twists](self-posed/wave-49-6-toroidal-ribbon-height-parity/PROOF.md) | W49.6 | ⚙️ | [✓](review/reports/wave-49-6.md) |
-| **364.** | [Letac’s three-point problem with smaller reduced gap four](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/probability/spacing-four.md) | R184 | 🖥️ | - |
+| **364.** | [Letac’s three-point problem with smaller reduced gap four](partials/r184-letac-three-points/PROOF.md) | R184 | 🖥️ | - |
 | | <a name="t11-specialized-completions-and-partials"></a>**Tier 11. Specialized completions and partials** (26) | | | |
 | **365.** | [Noncomplete graphs with all prescribed neighborhood color classes](results/graphs-and-algorithms/wave-46-1-neighborhood-color-class/PROOF.md) | W46.1 | 🟡 | [✓](review/reports/wave-46-1.md) |
 | **366.** | [A domination bound for identifying codes beyond trees](results/graphs-and-algorithms/wave-24-5-identifying-codes-bipartite-domination/PROOF.md) | W24.5 | ⚙️ | [✓](review/reports/wave-24-5.md) |
@@ -466,11 +466,11 @@ Maintained by **Adrián Vázquez** ([`@aadrianvv`](https://github.com/aadrianvv)
 | **373.** | [The sharp fixed-size error for two-sided permutation-subset orbits](results/enumerative-combinatorics/wave-13-6-two-sided-permutation-orbit-asymptotics/PROOF.md) | W13.6 | ⬜ | [✓](review/reports/wave-13-6.md) |
 | **373.** | [Mean crossword rook counts through intermediate density](results/enumerative-combinatorics/wave-32-2-sparse-crossword-rooks-supercritical/PROOF.md) | W32.2 | 🖥️ | [✓](review/reports/wave-32-2.md) |
 | **373.** | [Exact enumeration and growth of binary simultaneous cores](results/enumerative-combinatorics/wave-46-7-dyadic-simultaneous-core-counts/PROOF.md) | W46.7 | ⚙️ | [✓](review/reports/wave-46-7.md) |
-| **376.** | [A limiting density for Wiesner’s pair-labelled graphs](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/pairs/PROOF.md) | R185 | ⬜ | - |
+| **376.** | [A limiting density for Wiesner’s pair-labelled graphs](partials/r185-pair-labelled-graphs/PROOF.md) | R185 | ⬜ | - |
 | **377.** | [Crown gamma vectors cannot be face vectors of flag complexes](results/posets-and-topology/wave-17-6-crown-gamma-complex-obstruction/PROOF.md) | W17.6 | 🟡 | [✓](review/reports/wave-17-6.md) |
 | **377.** | [Order 12 for every size in Burcroff–Defant Question 7.1](results/graphs-and-algorithms/wave-54-2-strong-avoidance-order-12/PROOF.md) | W54.2 | ⚙️ | [✓](review/reports/wave-54-2.md) |
 | **377.** | [A sharper first-moment exponent for LIS multiplicity](results/enumerative-combinatorics/wave-37-2-lis-multiplicity-upper-exponent/PROOF.md) | W37.2 | ⬜ | [✓](review/reports/wave-37-2.md) |
-| **380.** | [A curvature criterion for the discrete quantitative Helly problem](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/geom26/curved.md) | P9e | ⬜ | - |
+| **380.** | [A curvature criterion for the discrete quantitative Helly problem](projects/quantitative-helly-numbers/p9e-curvature.md) | P9e | ⬜ | - |
 | **381.** | [Permuted square dot products over rings and the exact field threshold](results/number-theory-and-additive/wave-48-6-permuted-squares-all-residues/PROOF.md) | W48.6 | 🖥️ | [✓](review/reports/wave-48-6.md) |
 | **381.** | [Minimum-swap grouping is NP-complete with one scattered symbol](self-posed/wave-47-5-grouping-one-scattered-symbol/PROOF.md) | W47.5 | ⚙️ | [✓](review/reports/wave-47-5.md) |
 | **383.** | [Nonrepetitive coloring polynomials for trees of diameter at most five](partials/wave-12-3-nonrepetitive-diameter-five/PROOF.md) | W12.3 | ⚙️ | [✓](review/reports/wave-12-3.md) |
@@ -478,7 +478,7 @@ Maintained by **Adrián Vázquez** ([`@aadrianvv`](https://github.com/aadrianvv)
 | **384.** | [Composite graded fillers and prime-carry congruences](projects/sarkozy-sos-problem-7-1/mixed-sign-composite-graded-fillers.md) | P3f | ⚙️ | [✓](review/reports/p3f.md) |
 | **386.** | [A quadratic-time recurrence for alternating doubled multisets](results/enumerative-combinatorics/wave-33-8-strict-alternating-doubled-multisets/PROOF.md) | W33.8 | ⚙️ | [✓](review/reports/wave-33-8.md) |
 | **386.** | [A faster exact recursion for parity-alternating 321- and 123-avoiders](results/enumerative-combinatorics/wave-43-7-parity-alternating-321-avoiders/PROOF.md) | W43.7 | ⚙️ | [✓](review/reports/wave-43-7.md) |
-| **388.** | [A lower bound of two ninths for de Bruijn–Erdős words](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/cross/words.md) | R187 | ⬜ | - |
+| **388.** | [A lower bound of two ninths for de Bruijn–Erdős words](partials/r187-subsequence-covers-by-words/PROOF.md) | R187 | ⬜ | - |
 | **389.** | [Two-ray, line-color and interface proof tools](projects/speyer-g-polynomial-and-panzer-n2/exact-tools/README.md) | P2i | ⚙️ | [✓](review/reports/p2i.md) |
 | **389.** | [Binary rank-seven quintic in specified triangle patterns](projects/speyer-g-polynomial-and-panzer-n2/rank-seven-conditional/README.md) | P2j | 🖥️ | [✓](review/reports/p2j.md) |
 | | <a name="t12-focused-refinements"></a>**Tier 12. Focused refinements** (28) | | | |
@@ -517,7 +517,7 @@ Maintained by **Adrián Vázquez** ([`@aadrianvv`](https://github.com/aadrianvv)
 | **422.** | [The domination number of C(269;1,12) is 56](results/graphs-and-algorithms/wave-49-8-circulant-jump12-exact-on-4-mod-5/PROOF.md) | W49.8 | 🖥️ | [✓](review/reports/wave-49-8.md) |
 | **422.** | [The exact multiset dimension of height-four king strips](results/graphs-and-algorithms/wave-52-5-king-strips-height-four/PROOF.md) | W52.5 | 🖥️ | [✓](review/reports/wave-52-5.md) |
 | **422.** | [A circulant that stays nonsingular after any vertex deletion](results/graphs-and-algorithms/wave-35-7-adjacency-determinant-every-vertex/PROOF.md) | W35.7 | ⚙️ | [✓](review/reports/wave-35-7.md) |
-| **425.** | [Counting fixed points of the double fundamental bijection](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/diophantine/period-two.md) | R188 | ⚙️ | - |
+| **425.** | [Counting fixed points of the double fundamental bijection](partials/r188-double-fundamental-bijection/PROOF.md) | R188 | ⚙️ | - |
 | **426.** | [No single poset pattern counts marked ternary compositions](results/enumerative-combinatorics/wave-10-8-ternary-composition-levels-no-pop/PROOF.md) | W10.8 | ⬜ | [✓](review/reports/wave-10-8.md) |
 | **427.** | [Closed-form local multiset dimension of bare theta graphs](results/graphs-and-algorithms/wave-52-4-bicyclic-local-multiset/PROOF.md) | W52.4 | 🖥️ | [✓](review/reports/wave-52-4.md) |
 | **427.** | [Minimizing bipartite list-edge-coloring counts by opposite nesting](self-posed/wave-58-2-oppositely-nested-vertex-palettes/PROOF.md) | W58.2 | ⬜ | [✓](review/reports/wave-58-2.md) |
@@ -556,13 +556,13 @@ Each field covers both collections, including project chapters, partial results 
 <!-- generated:fields:begin -->
 | Field | Results | Methods | Partials | Self-posed | Project groups | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| [**Permutations, Words & Enumeration**](integration/fields/enumerative-combinatorics.md) | 54 | 7 | 10 | 14 | 1 | **86** |
-| [**Graphs, Algorithms & Games**](integration/fields/graphs-and-algorithms.md) | 55 | 2 | 26 | 9 | 9 | **101** |
-| [**Discrete Geometry & Tilings**](integration/fields/discrete-geometry-and-tilings.md) | 23 | 3 | 10 | 5 | 18 | **59** |
-| [**Posets, Set Systems & Topology**](integration/fields/posets-and-topology.md) | 15 | 3 | 12 | 4 | 20 | **54** |
-| [**Number Theory & Additive Combinatorics**](integration/fields/number-theory-and-additive.md) | 20 | 1 | 10 | 3 | 18 | **52** |
-| [**Algebra & Coding**](integration/fields/algebra-and-coding.md) | 13 | 1 | 7 | 6 | 11 | **38** |
-| [**Analysis, Probability & Optimization**](integration/fields/analysis-probability-and-optimization.md) | 20 | 0 | 8 | 5 | 28 | **61** |
+| [**Permutations, Words & Enumeration**](results/enumerative-combinatorics/README.md) | 54 | 7 | 10 | 14 | 1 | **86** |
+| [**Graphs, Algorithms & Games**](results/graphs-and-algorithms/README.md) | 55 | 2 | 26 | 9 | 9 | **101** |
+| [**Discrete Geometry & Tilings**](results/discrete-geometry-and-tilings/README.md) | 23 | 3 | 10 | 5 | 18 | **59** |
+| [**Posets, Set Systems & Topology**](results/posets-and-topology/README.md) | 15 | 3 | 12 | 4 | 20 | **54** |
+| [**Number Theory & Additive Combinatorics**](results/number-theory-and-additive/README.md) | 20 | 1 | 10 | 3 | 18 | **52** |
+| [**Algebra & Coding**](results/algebra-and-coding/README.md) | 13 | 1 | 7 | 6 | 11 | **38** |
+| [**Analysis, Probability & Optimization**](results/analysis-probability-and-optimization/README.md) | 20 | 0 | 8 | 5 | 28 | **61** |
 | **Total** | 200 | 17 | 83 | 46 | 105 | **451** |
 <!-- generated:fields:end -->
 
@@ -570,28 +570,28 @@ Each field covers both collections, including project chapters, partial results 
 
 ### Project ranking
 
-Project titles open the full chapter lists. The final column links to the leading proof. See [the project comparisons](integration/PROJECTS.md) for the reasoning behind the order.
+Project titles open the full chapter lists. The final column links to the leading proof. See [the project comparisons](projects/README.md) for the reasoning behind the order.
 
 <!-- generated:projects:begin -->
 | Project | ID | Chapters | Highest rank |
 |---|---|---:|---:|
-| **1.** [**Monotone subsequences of walks**](integration/projects/P5.md) | [P5](integration/projects/P5.md) | 7 | [P5a](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/walks/logarithms.md) (#1) |
-| **2.** [**Fractional Brownian persistence and conditioning**](integration/projects/P4.md) | [P4](integration/projects/P4.md) | 11 | [P4b](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/fractional/IFBM.md) (#6) |
-| **3.** [**Linear extensions and order polytopes**](integration/projects/P6.md) | [P6](integration/projects/P6.md) | 10 | [P6a](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/extensions/entropy.md) (#10) |
-| **4.** [**Random sandpiles and Smith laws**](integration/projects/P8.md) | [P8](integration/projects/P8.md) | 5 | [P8a](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/algebranew/window.md) (#11) |
-| **4.** [**Brownian ranks and first passage**](integration/projects/P10.md) | [P10](integration/projects/P10.md) | 8 | [P10c](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/ranks/ranks.md) (#13) |
-| **6.** [**Extremal booksize**](integration/projects/P7.md) | [P7](integration/projects/P7.md) | 9 | [P7a](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/deficit/PROOF.md) (#16) |
-| **7.** [**Prime supports and deletion thresholds**](integration/projects/P16.md) | [P16](integration/projects/P16.md) | 2 | [P16a](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/support/PROOF.md) (#8) |
-| **7.** [**Discrepancy of digital and hybrid sequences**](integration/projects/P15.md) | [P15](integration/projects/P15.md) | 7 | [P15c](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/netlower/general.md) (#14) |
-| **9.** [**Sárközy–Sós representation counts**](integration/projects/P3.md) | [P3](integration/projects/P3.md) | 7 | [P3a](projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) (#24) |
-| **10.** [**Divisors in intervals**](integration/projects/P11.md) | [P11](integration/projects/P11.md) | 3 | [P11a](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/ford/PROOF.md) (#21) |
-| **10.** [**Quantitative Helly numbers**](integration/projects/P9.md) | [P9](integration/projects/P9.md) | 5 | [P9a](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/geom26/all.md) (#21) |
-| **12.** [**Random polynomial critical points**](integration/projects/P12.md) | [P12](integration/projects/P12.md) | 2 | [P12a](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/weyl/PROOF.md) (#30) |
-| **13.** [**Random matching counts modulo integers**](integration/projects/P14.md) | [P14](integration/projects/P14.md) | 5 | [P14a](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/algebra/PROOF.md) (#49) |
-| **13.** [**Colorful convex partitions**](integration/projects/P1.md) | [P1](integration/projects/P1.md) | 7 | [P1a](projects/colorful-convex-partitions/02-prime-groups.md) (#46) |
-| **15.** [**Speyer coefficients and Panzer identities**](integration/projects/P2.md) | [P2](integration/projects/P2.md) | 11 | [P2a](projects/speyer-g-polynomial-and-panzer-n2/proofs/quadratic.md) (#58) |
-| **16.** [**High dimensional Poisson cells**](integration/projects/P17.md) | [P17](integration/projects/P17.md) | 3 | [P17a](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/poisson/poisson.md) (#87) |
-| **16.** [**Coplanarity on smooth manifolds**](integration/projects/P13.md) | [P13](integration/projects/P13.md) | 3 | [P13a](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/extremal/six.md) (#64) |
+| **1.** [**Monotone subsequences of walks**](projects/monotone-subsequences-of-walks/README.md) | [P5](projects/monotone-subsequences-of-walks/README.md) | 7 | [P5a](projects/monotone-subsequences-of-walks/p5a-centered-walks.md) (#1) |
+| **2.** [**Fractional Brownian persistence and conditioning**](projects/fractional-brownian-persistence-and-conditioning/README.md) | [P4](projects/fractional-brownian-persistence-and-conditioning/README.md) | 11 | [P4b](projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md) (#6) |
+| **3.** [**Linear extensions and order polytopes**](projects/linear-extensions-and-order-polytopes/README.md) | [P6](projects/linear-extensions-and-order-polytopes/README.md) | 10 | [P6a](projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) (#10) |
+| **4.** [**Random sandpiles and Smith laws**](projects/random-sandpiles-and-smith-laws/README.md) | [P8](projects/random-sandpiles-and-smith-laws/README.md) | 5 | [P8a](projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md) (#11) |
+| **4.** [**Brownian ranks and first passage**](projects/brownian-ranks-and-first-passage/README.md) | [P10](projects/brownian-ranks-and-first-passage/README.md) | 8 | [P10c](projects/brownian-ranks-and-first-passage/p10c-rank-persistence.md) (#13) |
+| **6.** [**Extremal booksize**](projects/extremal-booksize/README.md) | [P7](projects/extremal-booksize/README.md) | 9 | [P7a](projects/extremal-booksize/p7a-linear-deficit.md) (#16) |
+| **7.** [**Prime supports and deletion thresholds**](projects/prime-supports-and-deletion-thresholds/README.md) | [P16](projects/prime-supports-and-deletion-thresholds/README.md) | 2 | [P16a](projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) (#8) |
+| **7.** [**Discrepancy of digital and hybrid sequences**](projects/discrepancy-of-digital-and-hybrid-sequences/README.md) | [P15](projects/discrepancy-of-digital-and-hybrid-sequences/README.md) | 7 | [P15c](projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) (#14) |
+| **9.** [**Sárközy–Sós representation counts**](projects/sarkozy-sos-problem-7-1/README.md) | [P3](projects/sarkozy-sos-problem-7-1/README.md) | 7 | [P3a](projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) (#24) |
+| **10.** [**Divisors in intervals**](projects/divisors-in-intervals/README.md) | [P11](projects/divisors-in-intervals/README.md) | 3 | [P11a](projects/divisors-in-intervals/p11a-eleven-divisors.md) (#21) |
+| **10.** [**Quantitative Helly numbers**](projects/quantitative-helly-numbers/README.md) | [P9](projects/quantitative-helly-numbers/README.md) | 5 | [P9a](projects/quantitative-helly-numbers/p9a-uniform-bound.md) (#21) |
+| **12.** [**Random polynomial critical points**](projects/random-polynomial-critical-points/README.md) | [P12](projects/random-polynomial-critical-points/README.md) | 2 | [P12a](projects/random-polynomial-critical-points/p12a-root-pairing.md) (#30) |
+| **13.** [**Random matching counts modulo integers**](projects/random-matching-counts-modulo-integers/README.md) | [P14](projects/random-matching-counts-modulo-integers/README.md) | 5 | [P14a](projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) (#49) |
+| **13.** [**Colorful convex partitions**](projects/colorful-convex-partitions/README.md) | [P1](projects/colorful-convex-partitions/README.md) | 7 | [P1a](projects/colorful-convex-partitions/02-prime-groups.md) (#46) |
+| **15.** [**Speyer coefficients and Panzer identities**](projects/speyer-g-polynomial-and-panzer-n2/README.md) | [P2](projects/speyer-g-polynomial-and-panzer-n2/README.md) | 11 | [P2a](projects/speyer-g-polynomial-and-panzer-n2/proofs/quadratic.md) (#58) |
+| **16.** [**High dimensional Poisson cells**](projects/high-dimensional-poisson-cells/README.md) | [P17](projects/high-dimensional-poisson-cells/README.md) | 3 | [P17a](projects/high-dimensional-poisson-cells/p17a-zero-cell.md) (#87) |
+| **16.** [**Coplanarity on smooth manifolds**](projects/coplanarity-on-smooth-manifolds/README.md) | [P13](projects/coplanarity-on-smooth-manifolds/README.md) | 3 | [P13a](projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) (#64) |
 <!-- generated:projects:end -->
 
 ---
@@ -606,14 +606,14 @@ These counts cover ranked contributions only. [Three entries were set aside afte
 
 ### Replaying the checks
 
-For the original collection, install the dependencies and run the replay script in a clean checkout. Use a separate output file to keep the recorded baseline intact.
+To replay the Python checks, install the dependencies and run the replay script in a clean checkout. Use a separate output file to keep the recorded baseline intact.
 
 ~~~bash
 python3 -m pip install -r review/requirements.txt
 bash review/tools/replay_all.sh /tmp/kiwi-replay.tsv
 ~~~
 
-Compare the output with the [original baseline](review/replay-baseline.tsv) and [archive requests](review/ARCHIVE-REQUESTS.md). A successful run only records that a script finished. For December work, follow the instructions in the linked drafts. The combined replay audit is pending.
+Compare the output with the [original baseline](review/replay-baseline.tsv) and [archive requests](review/ARCHIVE-REQUESTS.md). A successful run only records that a script finished. The [additional checks](integration/computation-roles.tsv) include two C++ programs. Their build commands are in the corresponding drafts.
 
 ---
 
@@ -623,7 +623,7 @@ I started running experiments to test new AI models' capabilities on open mathem
 
 Rigorous pruning, prior-art/scope triage, and repository organization and documentation were performed with **Gemini 4 Neon** (backed by dedicated literature and hold-resolution reviews), followed by strict multi-pass pre-release scrutiny by a **Dot (GPT-6.2)** agent (mathematical correctness and live replay verification across all 3 projects and the 134 standalone entries then on the main shelf) to verify the correctness and integrity of the repository. Earlier work I contributed under `@aadrianvv` to Cinna Davis's [`1337isnot1337/solved-conjectures`](https://github.com/1337isnot1337/solved-conjectures) is **not** copied or double-counted in this repository.
 
-The December research campaign is labelled **Astra 6.3**. Campaign names describe the collections. The [combined release plan](integration/README.md) records provenance and proposed paths. On this branch, the [original catalog](catalog.tsv) and [original ranking](RANKING.md) still describe the earlier release. New titles link to the [frozen December drafts](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research).
+The December research campaign is labelled **Astra 6.3**. Campaign names describe the collections. The [catalog](catalog.tsv) groups related chapters into projects. The [source map](integration/README.md) records the release history and [prior-work notes](review/PRIOR-WORK.md) explain changes in scope.
 
 ---
 

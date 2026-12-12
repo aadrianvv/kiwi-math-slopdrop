@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Build the combined README from integration/ranking.tsv and integration/PROJECTS.md.
-
-The original folder indexes still use RANKING.md, catalog.tsv and the review reports.
-Run python3 review/tools/build_readme.py from the repository root.
-"""
+"""Build the ranking, project guides, field and shelf indexes and root README."""
 import csv
 import re
 from collections import Counter
@@ -30,29 +26,15 @@ COLLECTIONS = [  # label, folder
 LEAN = ["🟡", "🟢", "✅"]
 
 
-def front(p):
-    t = p.read_text(encoding="utf8")
-    m = re.match(r"---\n(.*?)\n---", t, re.S)
-    return dict(l.split(":", 1) for l in m.group(1).split("\n") if ":" in l) if m else {}
+def records(name):
+    with (ROOT / name).open(encoding="utf8", newline="") as f:
+        return list(csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE))
 
 
-def ranking():
-    rows, band, names = [], 0, {}
-    for l in (ROOT / "RANKING.md").read_text(encoding="utf8").split("\n"):
-        m = re.match(r"## Band (\d+)", l)
-        if m:
-            band = int(m.group(1)); continue
-        m = re.match(r"\| \d+ \| \[(.+?)\]\(#band-(\d+)\) \|", l)
-        if m:
-            names[int(m.group(2))] = m.group(1); continue
-        if not band:
-            continue
-        c = [x.strip() for x in l.split("|")]
-        if len(c) < 7 or not c[1].isdigit():
-            continue
-        m = re.match(r"\[\*\*(.+?)\*\*\]\(([^)]+)\)", c[4])
-        rows.append(dict(band=band, rank=int(c[1]), id=c[2], title=m.group(1), path=m.group(2), icon=c[-2]))
-    return rows, names
+def put(name, lines):
+    path = ROOT / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf8")
 
 
 def block(text, name, body):
@@ -72,12 +54,12 @@ def report_mark(row, prefix):
         return "-"
     if row["review"] not in {"VERIFIED", "VERIFIED-AFTER-REPAIR", "SCOPE-CHANGED"}:
         raise ValueError(f"Check eligibility for the combined ranking: {row['id']}")
-    report = prefix + "review/reports/" + row["report"].rsplit("/", 1)[-1]
+    report = prefix + row["report"]
     return f"[✓]({report})"
 
 
 def row_link(row, prefix):
-    return row["source"] if row["review"] == "PENDING" else prefix + row["proposed_path"]
+    return prefix + row["path"]
 
 
 def table_row(row, prefix="", detail=""):
@@ -95,7 +77,7 @@ STATUS = {"⬜", "⚙️", "🖥️", *LEAN}
 
 
 def public_text(text, by_id):
-    return re.sub(r"\bR\d{3}\b", lambda m: public_id(by_id[m[0]]), text)
+    return re.sub(r"\bR\d{3}\b", lambda m: public_id(by_id[m[0]]) if m[0] in by_id else m[0], text)
 
 
 def ranking_table(rows, prefix="", anchors=False):
@@ -136,22 +118,34 @@ def tier_summary(rows):
     return table + ["</tbody>", "</table>"]
 
 
-def write_index(folder, slug, heading, introduction, entries):
-    dest = ROOT / "integration" / folder
-    dest.mkdir(exist_ok=True)
+def index_page(dest, heading, introduction, entries):
+    prefix = "../" * (len(Path(dest).parts) - 1)
     lines = [f"# {heading}", "",
-             "[Overview](../../README.md) | [Ranking](../RANKING.md) | [Projects](../PROJECTS.md) | "
-             "[Fields](../../README.md#results-by-field)", "", introduction, "",
-             "**Status** shows proof status. **✓** links to an AI review where available. "
-             "A dash means pending. [Key](../../README.md#reading-the-tables)", ""]
-    lines += ranking_table(entries, "../../")
-    (dest / f"{slug}.md").write_text("\n".join(lines) + "\n", encoding="utf8")
+             f"[Overview]({prefix}README.md) | [Ranking]({prefix}RANKING.md) | "
+             f"[Projects]({prefix}projects/README.md) | [Fields]({prefix}README.md#results-by-field)", "",
+             introduction, "", "**✓** links to an AI review. A dash means pending. "
+             f"[Status key]({prefix}README.md#reading-the-tables)", ""]
+    lines += ranking_table(entries, prefix)
+    if dest.startswith("projects/") and (ROOT / dest).is_file():
+        guide = (ROOT / dest).read_text(encoding="utf8")
+        marker = "<!-- original project guide -->"
+        if marker in guide:
+            lines += ["", "---", "", marker, "", guide.split(marker, 1)[1].strip()]
+    put(dest, lines)
+
+
+def redirect(previous, title, relative):
+    put(previous, [f"# {title}", "", f"[Open {title}]({relative})"])
 
 
 def detailed_ranking(rows):
-    path = ROOT / "integration/RANKING.md"
+    path = ROOT / "RANKING.md"
     text = path.read_text(encoding="utf8")
     by_id = {r["id"]: r for r in rows}
+    text = re.sub(r"\*\*\d+ mathematical contributions\*\* across \d+ tiers",
+                  f"**{len(rows)} mathematical contributions** across {len({r['tier'] for r in rows})} tiers", text)
+    text = re.sub(r"^> \*\*\d+ proposals await.*$", "> " + review_note(rows) + " The order assumes the claims hold.",
+                  text, flags=re.M)
     tiers = ["| First rank | Tier | Entries |", "|---:|---|---:|"]
     lines = []
     for tier, group in groupby(rows, lambda r: r["tier"]):
@@ -164,24 +158,67 @@ def detailed_ranking(rows):
             related = r["related_id"]
             if related:
                 other = by_id[related]
-                detail += f" [See {public_id(other)}]({row_link(other, '../')})."
-            lines.append(table_row(r, "../", detail))
+                detail += f" [See {public_id(other)}]({row_link(other, '')})."
+            lines.append(table_row(r, "", detail))
         lines.append("")
     tiers.append(f"| | **Total** | **{len(rows)}** |")
     text = block(text, "tiers", tiers)
     path.write_text(block(text, "details", lines), encoding="utf8")
 
 
-def combined_overview():
-    """Render the integration snapshot. A project can contain rows from both campaigns."""
-    with (ROOT / "integration/ranking.tsv").open(encoding="utf8", newline="") as f:
-        rows = list(csv.DictReader(f, delimiter="\t"))
+def review_note(rows):
+    pending = sum(r["review"] == "PENDING" for r in rows)
+    top = sum(r["review"] == "PENDING" for r in rows[:20])
+    return f"**{pending} proposals await repository review**, including {top} of the top 20."
+
+
+def file_index(catalog_paths):
+    """Make supplementary notes and scripts reachable even without a citation in the proof."""
+    imported = records("integration/files.tsv")
+    keys = {f["catalog_id"] for f in imported}
+    lines = ["# Manuscripts and supporting files", "",
+             "[Ranking](../RANKING.md) | [Provenance](README.md) | [Original paths and hashes](files.tsv)", "",
+             "Files from the Astra 6.3 collection are grouped by catalog entry. "
+             "The main link in each heading opens the project guide or standalone proof."]
+    for key in sorted(keys, key=lambda x: (x[0], int(x[1:]))):
+        if key not in catalog_paths:
+            continue
+        path = Path(catalog_paths[key])
+        lines += ["", f"## [{key}](../{path})", ""]
+        files = [f for f in imported if f["catalog_id"] == key]
+        for item in sorted(files, key=lambda f: (f["role"] != "Primary", f["path"])):
+            dest = Path(item["path"])
+            name = dest.relative_to(path.parent)
+            lines.append(f"- [`{name}`](../{dest}) — {item['role']}")
+    put("integration/FILES.md", lines)
+    return keys
+
+
+def main():
+    rows = records("integration/ranking.tsv")
+    catalog = records("catalog.tsv")
+    catalog_paths = {c["id"]: c["path"] for c in catalog}
+    expected = Counter(r["catalog_id"] for r in rows)
+    if len(catalog_paths) != len(catalog) or expected != {c["id"]: int(c["contributions"]) for c in catalog}:
+        raise ValueError("Check catalog membership and chapter counts")
+    for row in rows:
+        path = row["path"].split("#")[0]
+        if not (ROOT / path).is_file() or not path.startswith(row["shelf"] + "/"):
+            raise ValueError(f"Missing or misplaced proof: {path}")
+        dest = catalog_paths[row["catalog_id"]]
+        if row["shelf"] == "projects":
+            if not Path(path).is_relative_to(Path(dest).parent):
+                raise ValueError(f"Check project path for {row['id']}")
+        elif dest != path:
+            raise ValueError(f"Catalog path mismatch for {row['id']}")
     if not rows or any(not r["id"] for r in rows) or len({r["id"] for r in rows}) != len(rows):
         raise ValueError("Missing or duplicate contribution IDs")
     if {r["field"] for r in rows} != {field for field, _, _ in FIELDS}:
         raise ValueError("Check field names against the integration ranking")
     if {r["shelf"] for r in rows} != {shelf for _, shelf in COLLECTIONS}:
         raise ValueError("Check collection names against the integration ranking")
+    if [int(r["tier"]) for r in rows] != sorted(int(r["tier"]) for r in rows):
+        raise ValueError("Tiers must be ordered")
     for subset, rank, size in ((rows, "rank", "tie_size"),
                                ([r for r in rows if r["research_only_rank"]],
                                 "research_only_rank", "research_tie_size")):
@@ -199,6 +236,7 @@ def combined_overview():
         if r["status"] not in STATUS or bool(r["report"]) != (r["review"] != "PENDING"):
             raise ValueError(f"Check proof status and review for {r['id']}")
 
+    imported = file_index(catalog_paths)
     overview = [
         "<table>", "<thead>",
         '<tr><th rowspan="2" align="left">Collection</th><th colspan="3">Catalog entries</th>'
@@ -218,108 +256,95 @@ def combined_overview():
     tiers = tier_summary(rows)
     ranking = ranking_table(rows, anchors=True)
     detailed_ranking(rows)
+    redirect("integration/RANKING.md", "the detailed ranking", "../RANKING.md")
+    results = ["# Results on externally posed problems", "",
+               "The counts below cover standalone results. Each field index also lists work on the other shelves.",
+               "", "| Field | Standalone results | All contributions |", "|---|---:|---:|"]
+    for title, shelf in COLLECTIONS:
+        if shelf not in {"results", "projects"}:
+            group = [r for r in rows if r["shelf"] == shelf]
+            index_page(f"{shelf}/README.md", title, f"**{len(group)} contributions** in overall rank order.", group)
 
     fields = ["| Field | Results | Methods | Partials | Self-posed | Project groups | Total |",
               "|---|---:|---:|---:|---:|---:|---:|"]
     for field, folder, title in FIELDS + [("", "", "**Total**")]:
         entries = [r for r in rows if not field or r["field"] == field]
         counts = Counter(r["shelf"] for r in entries)
-        name = f"[**{title}**](integration/fields/{folder}.md)" if field else title
+        name = f"[**{title}**](results/{folder}/README.md)" if field else title
         if field:
-            intro = (f"**{len(entries)} contributions** including {counts['projects']} project chapters. "
-                     f"[Original field index](../../results/{folder}/README.md)")
-            write_index("fields", folder, title, intro, entries)
+            dest = f"results/{folder}/README.md"
+            intro = (f"**{len(entries)} contributions** across all shelves, including "
+                     f"{counts['results']} standalone results and {counts['projects']} project chapters.")
+            index_page(dest, title, intro, entries)
+            redirect(f"integration/fields/{folder}.md", title, "../../" + dest)
+        label = f"[{title}]({folder}/README.md)" if field else title
+        results.append(f"| {label} | {counts['results']} | {len(entries)} |")
         fields.append(f"| {name} | {counts['results']} | {counts['bijections-and-methods']} | "
                       f"{counts['partials']} | {counts['self-posed']} | {counts['projects']} | **{len(entries)}** |")
 
     projects = ["| Project | ID | Chapters | Highest rank |", "|---|---|---:|---:|"]
-    order = (ROOT / "integration/PROJECTS.md").read_text(encoding="utf8")
-    with (ROOT / "catalog.tsv").open(encoding="utf8") as catalog:
-        legacy = {r["id"]: r["path"] for r in csv.DictReader(catalog, delimiter="\t")}
+    put("results/README.md", results)
+    project_index = ["# Project ranking", "", "[Overview](../README.md) | [All results](../RANKING.md)", "",
+                     "Each project is ranked as a whole. The strongest chapter is linked separately. "
+                     "Chapter counts carry no independent weight.", "",
+                     "| Rank | ID | Project | Chapters | Highest rank | Reason |", "|---:|---|---|---:|---|---|"]
     seen = set()
-    for line in order.splitlines():
-        if not re.match(r"^\| \d+ \| \[P\d+\]", line):
-            continue
-        rank, project, name, size, highest, reason = line.strip("|").strip().split(" | ")
-        key = project.split("]")[0][1:]
-        title = name.split("]")[0].strip("[*")
+    for project in records("integration/project-order.tsv"):
+        key, rank, title = project["id"], project["rank"], project["title"]
         entries = [r for r in rows if r["catalog_id"] == key]
-        if (not entries or key in seen or int(size) != len(entries)
-                or highest.split("]")[0][1:] != public_id(entries[0])):
-            raise ValueError(f"Check project row for {key}")
+        if key in seen or not entries or not rank.isdigit():
+            raise ValueError(f"Check project order for {key}")
         seen.add(key)
-        intro = f"**Project rank {rank}** — {size} chapters.\n\n{reason}"
-        if key in legacy:
-            intro += f"\n\n[Original project guide](../../{legacy[key]})"
-        write_index("projects", key, f"{key}. {title}", intro, entries)
+        size = len(entries)
+        dest = catalog_paths[key]
+        intro = f"**Project rank {rank}** — {size} chapters.\n\n{project['reason']}"
+        if key in imported:
+            intro += f"\n\n[Supporting notes, data and checks](../../integration/FILES.md#{key.lower()})"
+        index_page(dest, f"{key}. {title}", intro, entries)
+        redirect(f"integration/projects/{key}.md", title, "../../" + dest)
         first = entries[0]
-        dest = f"integration/projects/{key}.md"
+        relative = dest.removeprefix("projects/")
+        proof = first["path"].removeprefix("projects/")
+        project_index.append(f"| {rank} | [{key}]({relative}) | [**{title}**]({relative}) | {size} | "
+                             f"[{public_id(first)}]({proof}) (#{first['rank']}) | {project['reason']} |")
         link = f"[{public_id(first)}]({row_link(first, '')}) (#{first['rank']})"
         projects.append(f"| **{rank}.** [**{title}**]({dest}) | [{key}]({dest}) | "
                         f"{size} | {link} |")
     if seen != {r["catalog_id"] for r in rows if r["shelf"] == "projects"}:
         raise ValueError("Project index does not match the ranking")
 
+    put("projects/README.md", project_index)
+    redirect("integration/PROJECTS.md", "the project ranking", "../projects/README.md")
     counts = Counter(r["review"] for r in rows)
     review = [" | ".join(f"**{n}** {name}" for name, n in counts.most_common() if name != "PENDING")]
     path = ROOT / "README.md"
     text = path.read_text(encoding="utf8")
+    additions = [r for r in rows if not r["prior_main_rank"]]
+    placement = ["# Research additions", "", "[Full ranking](../RANKING.md) | [All files](FILES.md) | "
+                 "[Project ranking](../projects/README.md)", "",
+                 f"**{len(additions)} contributions** in overall rank order. "
+                 "The final column opens the local folder containing the manuscript.", "",
+                 "| Rank | ID | Proof | Folder |", "|---:|---|---|---|"]
+    for row in additions:
+        folder = Path(row["path"]).parent
+        title = row["contribution"].replace("|", r"\|")
+        placement.append(f"| {row['rank']} | {public_id(row)} | [{title}](../{row['path']}) "
+                         f"| [{folder.name}](../{folder}/) |")
+    put("integration/PLACEMENT.md", placement)
+    chapters = sum(r["shelf"] == "projects" for r in rows)
+    text = re.sub(r"^\*\*\d+ ranked contributions.*$",
+                  f"**{len(rows)} ranked contributions** comprise **{len(rows)-chapters} standalone entries** "
+                  f"and **{chapters} chapters** in **{len(seen)} projects**.", text, flags=re.M)
+    text = re.sub(r"^> \*\*These are proposed proofs.*$",
+                  f"> **These are proposed proofs.** **{len(rows)-counts['PENDING']} ranked contributions** "
+                  "have repository AI review reports. " + review_note(rows) +
+                  " Repository review is separate from peer review and [Lean verification](formalization/SCOPES.md).",
+                  text, flags=re.M)
     for name, body in (("overview", overview), ("rank-bands", tiers), ("ranking", ranking),
                        ("fields", fields), ("projects", projects), ("review-status", review)):
         text = block(text, name, body)
     path.write_text(text, encoding="utf8")
-    print(f"Combined README rebuilt with {len(rows)} contributions and {len(seen)} projects")
-
-
-def main():
-    rows, _ = ranking()
-    lines = (ROOT / "catalog.tsv").read_text(encoding="utf8").split("\n")
-    col = {h: i for i, h in enumerate(lines[0].split("\t"))}
-    cat = [l.split("\t") for l in lines[1:] if l]
-    field = {c[col["id"]]: c[col["field"]] for c in cat}
-    rank = {r["id"]: r["rank"] for r in rows}
-    first = {}
-    for p in (ROOT / "review/reports").glob("*.md"):
-        f = front(p); first[f["id"].strip()] = (f.get("verdict", "").split()[0], p.name)
-
-    def mark(i, prefix=""):
-        if i not in first:
-            return "–"
-        v, name = first[i]
-        s = "✓"
-        if v != "VERIFIED":
-            s += {"VERIFIED-AFTER-REPAIR": " 🔧", "SCOPE-CHANGED": " ✂️", "GAP-OPEN": " ⚠️", "REFUTED": " ❌"}.get(v, " " + v)
-        return f"[{s}]({prefix}review/reports/{name})"
-
-    def fld(i):
-        return field.get(i) or field.get(i[:2], "")
-
-    combined_overview()
-
-    # --- folder READMEs: rank cell and row order; field pages: entries filed elsewhere
-    row = re.compile(r"^\| \d+ \| (\[\*\*([^*]+)\*\*\].*)$")
-    folders = [ROOT / "partials/README.md", ROOT / "self-posed/README.md", ROOT / "bijections-and-methods/README.md"]
-    folders += [ROOT / "results" / folder / "README.md" for _, folder, _ in FIELDS]
-    for q in folders:
-        L = q.read_text(encoding="utf8").split("\n")
-        ent = sorted(((rank[m.group(2)], m.group(2), m.group(1)) for m in map(row.match, L) if m))
-        out, placed = [], False
-        for l in L:
-            if row.match(l):
-                if not placed:
-                    out += [f"| {r} | {rest}" for r, _, rest in ent]; placed = True
-                continue
-            out.append(l)
-        t = "\n".join(out)
-        for f, folder, disp in FIELDS:
-            if q.parent.name == folder and "generated:also-in-field:begin" in t:
-                other = [r for r in rows if fld(r["id"]) == f and not r["path"].startswith(f"results/{folder}/")]
-                B = ["| Rank | ID | Result | Folder | Status | Review |", "|---:|---|---|---|:---:|:---:|"]
-                B += [f"| {r['rank']} | {r['id']} | [{r['title']}](../../{r['path']}) | `{r['path'].split('/')[0]}/` | "
-                      f"{r['icon']} | {mark(r['id'], '../../')} |" for r in other]
-                t = block(t, "also-in-field", B)
-        q.write_text(t, encoding="utf8")
-    print(f"Original folder indexes refreshed: {len(folders)}")
+    print(f"Generated {len(rows)} contributions, {len(catalog)} catalog entries and {len(seen)} projects")
 
 
 if __name__ == "__main__":

@@ -1,3 +1,33 @@
+# P3. Sárközy–Sós representation counts
+
+[Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
+
+**Project rank 9** — 7 chapters.
+
+The positive-weight necessity theorem and attainable constants lead. Signed cases add scope under distinct restrictions.
+
+**✓** links to an AI review. A dash means pending. [Status key](../../README.md#reading-the-tables)
+
+| # | Result | ID | Status | ✓ |
+|---:|:---|:---:|:---:|:---:|
+| | **Tier 3. Distinguished results** (1) | | | |
+| **24.** | [Sárközy–Sós 7.1 on constant weighted representation counts](../../projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) | P3a | ✅ | [✓](../../review/reports/p3a.md) |
+| | **Tier 5. Major advances** (2) | | | |
+| **149.** | [Zero-total forms: existence criterion and sharp divisor](../../projects/sarkozy-sos-problem-7-1/01-ordered-total-zero.md) | P3b | ⚙️ | [✓](../../review/reports/p3b.md) |
+| **168.** | [Signed lists of lengths two through four](../../projects/sarkozy-sos-problem-7-1/mixed-sign-arity-four.md) | P3c | ⚙️ | [✓](../../review/reports/p3c.md) |
+| | **Tier 6. Strong general results** (1) | | | |
+| **224.** | [Mixed-sign existence criteria in arbitrary arity](../../projects/sarkozy-sos-problem-7-1/05-signed-families.md) | P3d | ⚙️ | [✓](../../review/reports/p3d.md) |
+| | **Tier 8. Strong specialized results** (1) | | | |
+| **297.** | [Quartic benchmark: bound 88 and structural exclusion](../../projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-loopless-88-and-eight-cycles.md) | P3e | ⚙️ | [✓](../../review/reports/p3e.md) |
+| | **Tier 11. Specialized completions and partials** (1) | | | |
+| **384.** | [Composite graded fillers and prime-carry congruences](../../projects/sarkozy-sos-problem-7-1/mixed-sign-composite-graded-fillers.md) | P3f | ⚙️ | [✓](../../review/reports/p3f.md) |
+| | **Tier 14. Companions and limited advances** (1) | | | |
+| **447.** | [Quartic finite lifts, protected fillers and repair obstructions](../../projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-universal-clean-lift.md) | P3g | 🖥️ | [✓](../../review/reports/p3g.md) |
+
+---
+
+<!-- original project guide -->
+
 > **Project ID:** `P3` · **Shelf:** Deep Project Packet · **Field:** Number theory and additive combinatorics
 > **Primary Source:** [Sárközy–Sós Problem 7.1 (cf. Hegarty 2008, Cilleruelo–Rué 2009, Rué–Spiegel 2020, Táfula 2026)](https://arxiv.org/abs/1802.07597)
 > **Verification Status:** 🖥️ Computer-assisted in part, with computations bundled inside the packet. Lean 4 verifies the [full P3a positive-weight existence classification](../../formalization/p3a-existence/README.md), the two-way classification of prescribed constants, the least-onset procedure listing all minimizers, and the three exact onset examples with uniqueness. [Lean scope](../../formalization/SCOPES.md).

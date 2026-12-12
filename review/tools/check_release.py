@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Check that the published tables, proof files and replay paths agree in a clean checkout."""
+import re
+import subprocess
+from collections import Counter
+from pathlib import Path
+
+from build_readme import ROOT, public_id, records, FIELDS
+
+
+def check_page(name, rows):
+    text = (ROOT / name).read_text(encoding="utf8")
+    if name == "README.md":
+        text = text.split("<!-- generated:ranking:begin -->")[1].split("<!-- generated:ranking:end -->")[0]
+    lines = [line for line in text.splitlines() if re.match(r"^\| \*\*\d+\.\*\* \| \[", line)]
+    if len(lines) != len(rows):
+        raise ValueError(f"{name}: expected {len(rows)} rows, got {len(lines)}")
+    for line, row in zip(lines, rows):
+        rank, result = line[2:].split(" | ", 1)
+        title, code, icon, review = result[:-2].rsplit(" | ", 3)
+        link = (ROOT / name).parent / title.split("](", 1)[1].split(")", 1)[0].split("#")[0]
+        if (rank != f"**{row['rank']}.**" or code != public_id(row) or icon != row["status"]
+                or link.resolve() != (ROOT / row["path"].split("#")[0]).resolve()
+                or (review == "-") != (row["review"] == "PENDING")):
+            raise ValueError(f"{name}: inconsistent entry for {row['id']}")
+
+
+def main():
+    tracked = set(subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines())
+    rows = records("integration/ranking.tsv")
+    catalog = records("catalog.tsv")
+    imported = records("integration/files.tsv")
+    paths = [item["path"] for item in imported]
+    if len(paths) != len(set(paths)):
+        raise ValueError("Duplicate import path")
+    ids = {r["id"]: r for r in rows}
+    for item in imported:
+        for key in filter(None, item["primary_ids"].split(", ")):
+            if key in ids and ids[key]["path"].split("#")[0] != item["path"]:
+                raise ValueError(f"Incorrect primary manuscript for {key}")
+    for record in rows + catalog:
+        paths.append(record["path"].split("#")[0])
+    paths += [r["report"] for r in rows if r["report"]]
+    for name in paths:
+        if name not in tracked or not (ROOT / name).is_file():
+            raise ValueError(f"Missing tracked file: {name}")
+    programs = {f["path"] for f in imported if f["role"] == "Code"}
+    roles = {p for item in records("integration/computation-roles.tsv") for p in item["scripts"].split(" | ")}
+    replays = records("review/replay-additions.tsv")
+    if roles != programs or Counter(r["script"] for r in replays) != Counter(programs):
+        raise ValueError("Program paths disagree across import, computation register and replay log")
+    check_page("README.md", rows)
+    check_page("RANKING.md", rows)
+    for field, folder, _ in FIELDS:
+        check_page(f"results/{folder}/README.md", [r for r in rows if r["field"] == field])
+    for c in catalog:
+        if c["shelf"] == "projects":
+            check_page(c["path"], [r for r in rows if r["catalog_id"] == c["id"]])
+    for shelf in ("partials", "self-posed", "bijections-and-methods"):
+        check_page(shelf + "/README.md", [r for r in rows if r["shelf"] == shelf])
+    print(f"Checked {len(rows)} ranked contributions, {len(catalog)} catalog entries and {len(programs)} programs")
+
+
+if __name__ == "__main__":
+    main()
