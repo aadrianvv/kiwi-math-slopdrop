@@ -1,12 +1,22 @@
-# Decisions in proposal 04
+# Decisions in proposal 05
 
 [Combined ranking](RANKING.md) · [Projects](PROJECTS.md) · [Current and earlier ranks](ranking.tsv) · [Proposal 03](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/bef18e99a29136a644cb8d31ac453661c21a2c26/integration/RANKING.md) · [Original comparison of the 188](fable.tsv) · [Proposal 02 notes](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/9ff725d086477dd8d2127e9c291bf0909e8e51a3/integration/COMPARISON.md)
+
+## Project order and companion results
+
+All 454 contribution ranks and the 14 tier boundaries match [proposal 04](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/95cb0db888ace9e89d5248a7246816f71c11e23f/integration/RANKING.md). The [project comparison](PROJECTS.md) moves P10 from sixth to joint fourth with P8. P7 moves to sixth. P10 addresses distinct predictions about origin ranks and avoiding leadership. P7 has its own breadth, including equality cases and higher Turán thresholds. Its eight chapters in the first 97 share more of their underlying extremal problem.
+
+**R001 stays at 23 and R010 at 27.** The relevant comparison is the extra conclusion each draft contributes. Wave 3.7 prescribes periods. R001 asks which coefficient fluctuations can occur with exact face indices, gives a classification up to a common scale and addresses simultaneous period collapse. In contrast, the [walk overview](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/walks/logarithms.md) uses R010’s upper bound in its own continuous case. R010 receives credit for that argument and the direct test of the published prediction. The general growth law counts once.
+
+**P3a stays at 24.** The [project’s priority notes](../projects/sarkozy-sos-problem-7-1/PRIORITY.md) distinguish the higher-arity necessity and constant spectrum from earlier binary and digit constructions. The [Li–Ma abstract](https://arxiv.org/abs/1108.5832) requires a positive prime power dividing the smallest weight. This cannot apply directly to a list containing 1. The onset algorithm remains part of the proof record and carries no separate weight here. This comparison does not establish priority.
+
+## Continuity with earlier proposals
 
 **The first 97 places and every tier assignment are unchanged from proposal 03.** For the remaining 357 contributions, proposal 02 supplies a starting order. The revision compares the scope of the claims, the improvement over cited work and the parts still open. Original ties generally stay together when the comparison gives no reason to split them. We give each new contribution its own place or a small shared rank. These are editorial estimates based on the statements and scope notes.
 
 The combined list has 284 distinct ranks. Of those, 173 belong to a single entry, 68 to pairs, 29 to triples, 12 to groups of four and two to groups of five. The research-only list has 152 distinct ranks, with no more than three entries per rank. Both lists use competition numbering and allow at most six entries at one position. Historical comparison columns reproduce their sources.
 
-**Continuity with proposal 02.** For each tie, use the midpoint of the places it occupies to measure movement. Of the 357 entries from T5 onward, 327 are within three places of proposal 02 and 353 are within five. The median absolute change is one place.
+**Continuity with proposal 02.** For each tie, use the midpoint of the places it occupies to measure movement. Of the 357 entries from T5 onward, 327 are within three places of proposal 02 and 353 are within five. The median absolute change is one place. Filtering to the original 266 rows, the old numerical rank decreases at three adjacent transitions in display order. Across all pairs, 27 strictly ordered pairs reverse, ignoring ties in either order.
 
 ## Examples of decisions within tiers
 
@@ -30,11 +40,11 @@ The band guarantee protects all 266 original rows. The ten original flagships we
 
 The model tally and earlier proposal column have moved off the reading page. The source and history fields remain in the data. A dagger marks every pending contribution. The old main ranks are shown separately, including ties. No proof, review verdict or formalization status changed.
 
-## Leading entries retained from proposal 03
+## Leading contributions
 
-The two numeric columns are combined ranks in proposals 02 and 04. An equals sign denotes a shared rank. These are impact estimates conditional on the claims surviving review.
+The two numeric columns are combined ranks in proposals 02 and 05. An equals sign denotes a shared rank. These are impact estimates conditional on the claims surviving review.
 
-| ID | Contribution | 02 | 04 | Reason |
+| ID | Contribution | 02 | 05 | Reason |
 |---|---|---|---|---|
 | R052 | [Large holes in even dimensions](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/holes/valtr.md) | 7 | 4= | The remaining even dimensions would complete Valtr’s 2002 conjecture. The bound on points in each simplex is part of the original question. |
 | R020 | [One-sided fractional Brownian survival](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/fractional/FBM.md) | 2 | 9 | Molchan established the exponent. Mönch had the equivalent below H = 1/2. The new equivalent above 1/2 and relative power saving across the range earn this place on their own. |
@@ -43,9 +53,9 @@ The two numeric columns are combined ranks in proposals 02 and 04. An equals sig
 | R019 | [Fishburn–Trotter linear regime](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/extensions/sparse.md) | 28 | 18= | Gives eventual maximizers throughout the linear regime and bounds the candidate list at nearby edge counts. |
 | R031 | [Finite Gaussian Kac polynomials](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/kac/PROOF.md) | 21 | 18= | Gives a prefactor for finite Gaussian polynomials with quantitative variance hypotheses, plus a stationary prefactor theorem. The logarithmic exponent was known. |
 | Wave 3.7 | [Every period sequence is realized by a convex rational polytope](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20be85c9a0e9e6b47c184e6e82b37381409c58fa/results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md) | 16 | 20 | Resolves the period-sequence question for convex rational polytopes. He also stated the theorem using another construction. The grafting method is reused in R001. |
-| R001 | [Ehrhart coefficient fluctuations](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/ehrhart/PROOF.md) | 43 | 23 | Beyond Wave 3.7, prescribes the admissible fluctuations up to one common scale with exact face indices and central symmetry. The polynomial part remains free. |
-| P3a | [Sárközy–Sós Problem 7.1: when positive weights give constant representation counts](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20be85c9a0e9e6b47c184e6e82b37381409c58fa/projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) | 18 | 24 | The two-weight cases and part of sufficiency have precedents. Necessity across arities, the attainable constants and least-onset algorithm still give a broad classification for positive weights. |
-| R010 | [Increasing subsequences with continuous increments](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/walks/fine.md) | 20 | 27 | The continuous-increment argument overturns a specific prediction. I credit the general sharp-order theorem once under R009, so the companion sits lower here. |
+| R001 | [Ehrhart coefficient fluctuations](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/ehrhart/PROOF.md) | 43 | 23 | Beyond the periods in Wave 3.7, classifies admissible fluctuations up to common scaling with prescribed face indices and optional central symmetry. The polynomial part and least scale remain open. |
+| P3a | [Sárközy–Sós Problem 7.1: when positive weights give constant representation counts](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20be85c9a0e9e6b47c184e6e82b37381409c58fa/projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) | 18 | 24 | The main advance is necessity for positive weights in higher arity, together with the attainable constants. Binary existence and much of the digit construction have precedents. |
+| R010 | [Increasing subsequences with continuous increments](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/walks/fine.md) | 20 | 27 | The fine-bin argument refutes Mendonça’s prediction for three continuous laws. R009 already uses that argument, so the sharp general law receives credit only there. |
 | R043 | [Pairing roots and critical points](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/weyl/PROOF.md) | 44 | 30 | Covers Weyl and random-matrix cases of Kabluchko–Seidel 4.1 under stated hypotheses and adds Weyl fluctuations. Independent roots have prior work. |
 | R044 | [Complex Ginibre critical point fluctuations](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/weyl/ginibre.md) | 32 | 31 | The fourth-power tail overturns a numerical prediction for Ginibre matrices following Conjecture 4.2. The numbered conjecture concerns independent roots. |
 | R106 | [Period sets of words](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research/early/periods/PROOF.md) | 64 | 42 | A relative asymptotic for the Guibas–Odlyzko counts captures periodic fluctuations and yields limit laws. |

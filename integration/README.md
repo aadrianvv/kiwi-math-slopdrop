@@ -1,8 +1,8 @@
-# Kiwi · combined release proposal 04
+# Kiwi · combined release proposal 05
 
-**12 December 2026** · [All 454 contributions](RANKING.md) · [17 projects](PROJECTS.md) · [Where the 188 additions go](PLACEMENT.md) · [What changed](COMPARISON.md) · [Fable comparison](fable.tsv)
+**12 December 2026** · [Combined README](../README.md) · [All 454 contributions](RANKING.md) · [17 projects](PROJECTS.md) · [Where the 188 additions go](PLACEMENT.md) · [What changed](COMPARISON.md) · [Fable comparison](fable.tsv)
 
-This branch stages a decision about organization and ranking. It leaves the root catalog, proofs, review ledger, Lean files and official ranking as they stood on [main at 20be85c](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/20be85c9a0e9e6b47c184e6e82b37381409c58fa). All new proof links point to the [frozen research snapshot](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research). This is an editorial proposal for comparison before migration.
+The [repository README](../README.md) now displays the combined ranking, project order and review coverage. It leaves the root catalog, proofs, review ledger, Lean files and official ranking as they stood on [main at 20be85c](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/20be85c9a0e9e6b47c184e6e82b37381409c58fa). All new proof links point to the [frozen research snapshot](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research). The proof directories have yet to migrate.
 
 ## The catalog
 
@@ -36,9 +36,9 @@ Ranks measure mathematical scope conditional on the proofs holding up. The top c
 
 ## Release sequence
 
-1. The initial comparison by ID is complete. Resolve the outstanding judgments in the [comparison notes](COMPARISON.md) and agree on the combined order.
+1. The initial comparison by ID is complete. The [comparison notes](COMPARISON.md) explain the project order and the latest decisions.
 2. On the integration branch, import the selected source snapshot using the file map. Create project indexes and standalone proof folders, adjust links and replay commands, preserve source history, update the catalog, and regenerate the public indexes. Reconcile any further main changes before merging.
-3. Leave the 12 private drafts out. They already have no catalog rows. Remove their overview row, dedicated README section and corresponding generator output from the new presentation. Preserve the old hash commitments through Git history, without publishing private content. Include all 188 current proposals regardless of the quarter of cited work. Keep attribution and overlap notes. The older withdrawals in the research history have no new ranking rows.
+3. Leave the 12 private drafts out. They already have no catalog rows. Their overview row and dedicated section have been removed from the combined README and its generator. Preserve the old hash commitments through Git history, without publishing private content. Include all 188 current proposals regardless of the quarter of cited work. Keep attribution and overlap notes. The older withdrawals in the research history have no new ranking rows.
 4. Before merge, check identifiers, catalog totals, links and runnable paths. Make sure the review tooling can display pending rows without inventing reports. Merge the collection with its pending status visible. Then start the full mathematical, prior-work and replay review on main, with corrections recorded by ID. Keep the separate Lean coverage register.
 
 ## Files for the decision
@@ -47,3 +47,7 @@ Ranks measure mathematical scope conditional on the proofs holding up. The top c
 - [fable.tsv](fable.tsv) matches all 188 research IDs to Fable’s tiers, tied research ranks and estimated single-entry placements against main. The proposal 01 and 02 columns preserve the earlier orders. The current rank counts all 454 contributions. The research-only rank counts just the 188 additions, retaining ties. Each tie size includes the row itself. An equals sign after a Fable position marks a tie.
 - [files.tsv](files.tsv) assigns every tracked research file an owner and a proposed destination with the Git blob ID. There are 187 distinct primary files because R055 and R146 use different sections of one file. Twelve archive paths refer to three research indexes and nine files from two superseded lines of work. These are unrelated to the 12 withheld private drafts. Keep this archive on the research branch or as pinned historical links, outside the active proof tree.
 - [links.tsv](links.tsv) records proposed relative Markdown link rewrites for the migration. Historical method references use pinned URLs. Scripts, prose paths and heading anchors still need checks against the migrated tree.
+
+## Rebuilding the overview
+
+Run `python3 review/tools/build_readme.py` at the repository root. The combined README uses [ranking.tsv](ranking.tsv) for contributions and [PROJECTS.md](PROJECTS.md) for project order. Until the migration, the original field and folder indexes still use the original catalog and ranking.
