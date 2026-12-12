@@ -69,6 +69,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Digital net discrepancy lower bounds](early/netlower/general.md) | Sharp for bounded quality in fixed base, and the conjectured logarithmic power up to iterated logarithms for arbitrary linear generating matrices. |
 | 2 | [Nonrepetitive chromatic roots](early/thue/DENSITY.md) | Density in the whole complex plane already for trees of diameter at most five. Diameter four has a uniform zero-free region. |
 | 2 | [Random tanglegram crossing number](early/tangle/PROOF.md) | Leading fraction, correction of order $n^{3/2}\log n$ and a Brownian excursion limit in the uniform model. |
+| 2 | [Random perturbations of a planar center](early/cycles/cycles.md) | Two conjectures of Lundberg and a [two-term mean](early/cycles/beyond.md) for positive perturbations in disks of radius greater than one. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |

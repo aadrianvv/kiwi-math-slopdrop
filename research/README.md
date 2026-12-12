@@ -596,6 +596,10 @@ The [C++17 checker](early/digraph/check.cpp) compares direct enumeration with th
 
 The [random crossing number](early/tangle/PROOF.md) refines the 2016 order estimate of Czabarka, Székely and Wagner. The correction after optimizing both layouts has a limit law given by two independent Brownian excursion areas. A [deterministic construction](early/tangle/extremal.md) with Walsh matrices removes the logarithmic factor in the extremal deficit for powers of two. See [sources and scope](early/tangle/PRIOR.md).
 
+## 126. Limit cycles of randomly perturbed centers
+
+The [fixed disk argument](early/cycles/cycles.md) gives exponential moments in a coupling and the critical asymptotic for the limiting series, addressing two conjectures of [Lundberg (2020)](https://arxiv.org/abs/2007.00724v1). The [extension](early/cycles/beyond.md) counts actual limit cycles at and beyond radius one under an explicit smallness condition. The [literature notes](early/cycles/cycles-prior.md) separate this from earlier work on bifurcating cycles.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
