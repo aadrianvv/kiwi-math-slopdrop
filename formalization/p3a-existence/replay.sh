@@ -37,3 +37,10 @@ bash replay_upstream.sh -o KiwiLean/P3aCoverPeriod.olean KiwiLean/P3aCoverPeriod
 python3 replay_closure.py SingleMassDirection P3aSingleWeight
 bash replay_upstream.sh SingleMassDirection.lean
 bash replay_upstream.sh P3aSingleWeight.lean
+
+if [ "${3:-}" = --supplement ]; then
+  python3 replay_closure.py ExactP3aMahlerRatio ExactP3aFiniteKernel MahlerFiniteBooleanTest
+  bash replay_upstream.sh ExactP3aMahlerRatio.lean
+  bash replay_upstream.sh ExactP3aFiniteKernel.lean
+  bash replay_upstream.sh MahlerFiniteBooleanTest.lean
+fi

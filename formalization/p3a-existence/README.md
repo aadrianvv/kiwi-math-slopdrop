@@ -21,3 +21,6 @@ The script compiles the necessary import closure of the pinned [Subspace Theorem
 No compiled artifacts or Git history are included.
 
 This separate replay is not part of the default KiwiLean build.
+
+See the [supplement checkpoint](SUPPLEMENT-STATUS.md) for the finite digit-state
+results used toward the constants and onset proofs.
