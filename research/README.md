@@ -416,6 +416,10 @@ The [grid proof](early/grids/PROOF.md) proposes a uniform asymptotic for the log
 
 The [uniform metric estimate](early/quadratics/PROOF.md) addresses the shifted-window problem studied by [Chen and Shparlinski](https://arxiv.org/abs/1903.07330). For almost every quadratic coefficient, arbitrary linear and constant terms are allowed simultaneously, with $ND_N\ll\sqrt N(\log N)^d$ in dimension $d$. In one dimension, for each fixed sequence $c_n$, the drafts give upper and lower bounds within logarithms of $\sqrt N$ for all large $N$ for [a random quadratic plus $c_n$](early/quadratics/perturbation.md), even with [only the leading coefficient random](early/quadratics/onereal.md). See [scope and priority](early/quadratics/sources.md).
 
+## 84. Avoiding leadership among Brownian walkers
+
+The [laggard proof](early/laggard/laggard.md) concerns a tagged walker avoiding first place among $N$ independent Brownian walkers. It proposes $\gamma_N\sim C(\log N)/N$ for the survival exponent, identifying $C$ through the expected number of extremal paths of a Brown–Resnick process. The [lower](early/laggard/laggard-lower.md) and [upper](early/laggard/laggard-upper.md) bounds $6/5\le C\le17/10$ would correct the leading coefficient in the [2002 prediction, Eq. (11)](https://arxiv.org/pdf/cond-mat/0210501#page=6). See [scope and priority](early/laggard/laggard-prior.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
