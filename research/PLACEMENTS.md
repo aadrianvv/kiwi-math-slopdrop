@@ -158,6 +158,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 19 | [Rendezvous strategy compression](stoch26/compression.md) | Two-sided effective convergence rates and computability of the limiting mean and deadline values. |
 | 20 | [Chip-firing stabilization](fresh/stability.md) | Eventual set stabilization and an exact minimum at every lower threshold. |
 | 22 | [Conditional invariant-set counts](permutations/multiplicity.md) | Phase limits and a sharp heavy-tail order. |
+| 23 | [Clique coloring one-bend grid paths](early/cliquegrid/PROOF.md) | NP-complete with two colors and #P-complete to count even with one orientation and a supplied representation. |
 | 24 | [Sparse matching residues](algebra/sparser.md) | Uniformity under a weaker density hypothesis. |
 | 24 | [Mean collision probability of permutation orders](early/orders/PROOF.md) | A power saving for the normalized mean. The qualitative law follows from Beker’s estimates. |
 | 24 | [Star discrepancy constant](early/star/PROOF.md) | Proposed lower bound $c^*>0.06659$ for arbitrary one-dimensional sequences. The best value remains unknown. |

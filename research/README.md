@@ -608,6 +608,10 @@ The [boundary argument](early/boundary/PROOF.md) treats [Okada’s 2016 Open Pro
 
 For [Johnson–Leader–Russell (2013)](https://arxiv.org/abs/1309.4643), the [two/three inequality](early/towers/PROOF.md) and [three/four inequality](early/towers/four.md) characterize all equality cases. The [intervening sizes](early/towers/add.md) and [boundary cases](early/towers/boundary.md) give exact maxima through $1+7n/3$ for both Questions 1 and 8. The [literature notes](early/towers/PRIOR.md) credit prior counterexamples to the general conjectures. Two finite calculations support the proofs. Reproduction commands appear at the end of the first note.
 
+## 129. Clique coloring grid paths
+
+The [one-orientation construction](early/cliquegrid/PROOF.md) addresses the two-color complexity question in [Bonomo, Mazzoleni and Stein (2016)](https://arxiv.org/abs/1602.06723). The three-color question remains open here. The [source notes](early/cliquegrid/SOURCES.md) credit previous subcubic hardness and describe the [optional drawing check](early/cliquegrid/check.py).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
