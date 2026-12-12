@@ -296,7 +296,7 @@ The [one-sided proof](early/gaps/PROOF.md) proposes the sharp order $\log r$ for
 
 ## 55. The Erdős book problem (1962) and the Edwards threshold
 
-The [gap theorem](early/books/PROOF.md) proposes that a graph with at least $\lfloor n^2/4\rfloor$ edges, a triangle and at most $(1/6+o(1))n$ triangles on any one edge has just three possible limiting triangle counts divided by $n^3$, namely $4/432$, $5/432$ and $6/432$. The first two force approximate blow-ups of the triangular prism and the complement of the icosahedron respectively. This is a structural refinement of a classical theorem. The draft does not classify the family at the highest density.
+The [gap theorem](early/books/PROOF.md) proposes that a graph with at least $\lfloor n^2/4\rfloor$ edges, a triangle and at most $(1/6+o(1))n$ triangles on any one edge has just three possible limiting triangle counts divided by $n^3$, namely $4/432$, $5/432$ and $6/432$. The first two force approximate blow-ups of the triangular prism and the complement of the icosahedron respectively. This is a structural refinement of a classical theorem. Section 65 adds the family at the highest density.
 
 ## 56. Empty convex polytopes in even dimensions (2002)
 
@@ -335,6 +335,10 @@ For Question 5.2 and the related Brownian questions the [fixed-dimensional argum
 ## 64. Gaps between values of binary quadratic forms (1982, 2018)
 
 The [cofactor and ramified-prime sieve](early/forms/PROOF.md) refines the discriminant dependence in the Richards and Dietmann–Elsholtz line of work. For a single genus of typical fundamental discriminant $-D$ it gives a gap in $[X,2X]$ of length at least $(\log D)^{\log 2-1/2-o(1)}\log X$ up to constants, uniformly for $D\le(\log X)^C$. This does not improve the order in $X$ for fixed discriminant.
+
+## 65. Edwards’ book bound (1977) and edge-regular graphs (2004)
+
+The [dense proof](early/regular/PROOF.md) and [boundary proof](early/regular/BOUNDARY.md) propose a classification at $n=3(d-\lambda)$ for edge-regular graphs of degree $d\ge n/2$ with positive codegree $\lambda$. Combined with §55 this gives a [finite list of equality patterns](early/regular/EQUALITY.md) for Edwards’ bound. The [stability extension](early/regular/STABILITY.md) forces every limiting density $2m/n^2$ at near equality to be $1/2$, $2/3$ or $2(s-1)/(3s)$ for an integer $s\ge5$, with $o(n^2)$ edits to a corresponding pattern. This gives no quantitative edit rate. The older literature is incompletely accessible.
 
 ## Reproduction and overlap checks
 

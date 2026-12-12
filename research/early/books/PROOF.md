@@ -8,7 +8,7 @@ $$
 $$
 Along any subsequence converging to the first or second value the graph differs by $o(n^2)$ edges from an equitable blow-up of the triangular prism or of the complement of the icosahedron, respectively. All three values occur, even with more than $n^2/4$ edges.
 
-**Exact version.** If $6\mid n$, $e(G)\ge n^2/4$, $b(G)\le n/6$ and $t(G)>0$, then either every edge lies in $n/6$ triangles, or $G$ is one of the first two balanced blow-ups. In particular this gives the full classification when $n\equiv6\pmod{12}$, when only the prism occurs. The case with every edge in exactly $n/6$ triangles belongs to the literature on [edge-regular graphs](https://zbmath.org/6172670). We make no classification or priority claim for that case.
+**Exact version.** If $6\mid n$, $e(G)\ge n^2/4$, $b(G)\le n/6$ and $t(G)>0$, then either every edge lies in $n/6$ triangles, or $G$ is one of the first two balanced blow-ups. In particular this gives the full classification when $n\equiv6\pmod{12}$, when only the prism occurs. The case with every edge in exactly $n/6$ triangles belongs to the literature on [edge-regular graphs](https://zbmath.org/6172670). The subsequent [boundary argument](../regular/BOUNDARY.md) proposes the remaining classification, and the [stability proof](../regular/STABILITY.md) handles the largest limiting triangle density.
 
 ## 1. Reduction to equality
 

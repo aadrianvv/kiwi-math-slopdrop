@@ -33,6 +33,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |
 | 3 | [Gaps between sums of two squares](early/squares/PROOF.md) | Proposed lower constant $585/578$ in place of $390/449$ by coupling a residue sieve with matchings on prime triples. The order remains open. |
+| 3 | [Equality and stability in Edwards’ book bound](early/regular/STABILITY.md) | Exhaustive extremizers and discrete limiting edge densities, including the full half-degree family and the dense edge-regular classification. |
 | 4 | [First-order Mahler numbers](transcendence/PROOF.md) | Rationality and base independence in the affine inhomogeneous case. |
 | 4 | [Bipartite sandpile groups](algebranew/PROOF.md) | Remaining prime 2 case of FKSW Conjecture 1.3, joint law with degree residues and a determinacy obstruction. |
 | 4 | [Johnson metric dimension](extremal26/PROOF.md) | Leading coefficient with bounded error for every fixed subset size. Includes the explicit five-subset case. |
