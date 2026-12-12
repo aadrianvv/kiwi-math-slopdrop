@@ -36,6 +36,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 6 | [Definite curvature](geometry-next/definite-all-dimensions.md) | Sharp local $2n-3$ coplanarity in all ambient dimensions starting at four. |
 | 6 | [Separated translates](horizon/separated.md) | Logarithmic separation suffices. Almost all cyclic patterns qualify for the one-family bound. |
 | 6 | [Weighted adjacency spread](spectral26/PROOF.md) | Classification for every fixed weight at sufficiently large order, with finite selection and a transition expansion. |
+| 6 | [One-sided consecutive gaps on a circle](early/gaps/PROOF.md) | Matching logarithmic orders for both differences in the 1949 problem, including a sharp one-sided moment extension. The qualitative conjectures and the ratio estimate were already proved by Korsky. |
 | 7 | [Cyclic pattern avoidance](enumeration/PROOF.md) | Growth constant, exponential asymptotics by parity and positive limiting proportions. |
 | 7 | [Tamari rowmotion](dynamics/PROOF.md) | Piecewise-linear conjugacy, classical finite order and a birational lift. General convergence at every real point remains open. |
 | 8 | [Chip-firing maximum periods](fresh/PROOF.md) | Two conjectured factorial orders fail. Sharp leading logarithms. |
@@ -55,6 +56,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 11 | [Folded-cube measurements](folded-cubes/PROOF.md) | Sharp leading constants for two dimensions and parity limits. |
 | 12 | [Ewens invariant sets](permutations/PROOF.md) | Periodic equivalent in the iterated limit. Genuine oscillation outside a locally finite exceptional set. |
 | 12 | [First interval above one in symmetric rendezvous](stoch26/after-one.md) | Explicit optimum on a short interval beyond the previously known first round. |
+| 12 | [Three triangle densities at the Edwards book threshold](early/books/PROOF.md) | Stability at the two smaller densities, plus exact classification in the presence of a zero-codegree edge. |
 | 14 | [Coplanarity thresholds](extremal/six.md) | Five and six points forced in ambient dimension five. |
 | 14 | [Binary extension complexity](polyhedral/PROOF.md) | Dimension 31 and complexity 52 with a square costing at most 103. Lee already reports binary non-additivity. |
 | 15 | [One repeated modulus](numbers/quadratic.md) | Sharp quadratic upper envelope and near-equality rigidity. |

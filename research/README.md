@@ -282,13 +282,21 @@ The [binary partition argument](early/periods/PROOF.md) proposes a relative asym
 
 ## 52. Quantitative Helly bounds from 2016
 
-[Averkov et al., Questions 1 and 2](https://arxiv.org/abs/1602.07839) concern arbitrary discrete sets and lattices respectively. The [planar proof](geom26/plane.md) gives sublinear growth for any discrete planar set of finite Helly number. Its argument constructs arbitrarily large empty convex polygons by stabilizing finite configurations. The [lattice estimate](geom26/uniform.md) gives the proposed uniform bound $C2^d k^{(d-1)/(d+1)}$ for $d\ge2$ through $\log k\le d^3/(1000\log d)$. Both general questions remain open.
+[Averkov et al., Questions 1 and 2](https://arxiv.org/abs/1602.07839) concern arbitrary discrete sets and lattices respectively. The [planar proof](geom26/plane.md) gives sublinear growth for any discrete planar set of finite Helly number. Its argument constructs arbitrarily large empty convex polygons by stabilizing finite configurations. A [finite proof](geom26/effective.md) also gives a recursively computable threshold. The [lattice estimate](geom26/uniform.md) gives the proposed uniform bound $C2^d k^{(d-1)/(d+1)}$ for $d\ge2$ through $\log k\le d^3/(1000\log d)$. Both general questions remain open.
 
 ## 53. Two extensions of the classical counting and stopping problems
 
 For [secretary losses with divergent risk](early/secretary/growth.md) and $\log q(r)=o(r)$, an integral controls the optimal growth for each information class. For example $q(r)=\exp(r/\log r)$ at large ranks gives $\log V_n=n^{1/e+o(1)}$. This is a further question prompted by §50.
 
 For [uniform period sets](early/periods/oscillation.md), a three-valued statistic obtained by descending to successive borders has no limiting distribution. The rational check distinguishes two phases. This is a consequence of §51 and does not settle whether the aggregate counting factor is constant.
+
+## 54. Consecutive gaps on a circle (1949)
+
+The [one-sided proof](early/gaps/PROOF.md) proposes the sharp order $\log r$ for the excess in the longest span and the deficit in the shortest span in the de Bruijn–Erdős problem. [Korsky](https://arxiv.org/abs/2609.07196v2) proved divergence with order at least $\sqrt{\log r}$ for these two quantities and settled the order for the ratio. The draft combines a moving interval estimate with a positive Riesz product. The [moment extension](early/gaps/moments.md) gives the sharp order $\min(\sqrt{p\log r},\log r)$ for every one-sided $L^p$ error in the count and span models, averaging over a block of prefixes. Two reported forum proofs could not be checked.
+
+## 55. The Erdős book problem (1962) and the Edwards threshold
+
+The [gap theorem](early/books/PROOF.md) proposes that a graph with at least $\lfloor n^2/4\rfloor$ edges, a triangle and at most $(1/6+o(1))n$ triangles on any one edge has just three possible limiting triangle counts divided by $n^3$, namely $4/432$, $5/432$ and $6/432$. The first two force approximate blow-ups of the triangular prism and the complement of the icosahedron respectively. This is a structural refinement of a classical theorem. The draft does not classify the family at the highest density.
 
 ## Reproduction and overlap checks
 
@@ -309,6 +317,7 @@ python3 research/spectral26/verify.py
 python3 research/geom26/check.py
 python3 research/early/periods/check.py
 python3 research/early/periods/oscillation.py
+python3 research/early/books/check.py
 python3 research/matroid/check_panzer.py
 python3 research/words/check.py
 python3 research/folded-cubes/checks/replay.py
