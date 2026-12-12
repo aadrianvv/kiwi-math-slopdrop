@@ -578,6 +578,16 @@ The [full-family proof](early/affine/PROOF.md) addresses [Ma, Tang and Xu, Remar
 
 For [Larcher (2014), Open Problem 17](https://arxiv.org/abs/1407.2380), the [first-difference proof](early/netlower/general.md) gives the sharp order for the class of digital sequences with bounded quality parameter. For arbitrary linear generating matrices in dimension $d\ge2$ it proposes $ND_N^*\gg(\log N/(\log\log N)^2)^d$ infinitely often. The iterated-logarithm loss in this general case remains. See the [distinction from adaptive digit constructions](early/netlower/sources.md).
 
+## 123. Minimal strong digraphs
+
+For [Galvin’s 2020 question](https://mathoverflow.net/q/368346) the [counting argument](early/digraph/digraph.md) sharpens [Wave 46.8](../partials/wave-46-8-minimally-strong-digraph-log-asymptotics/PROOF.md) to
+$$
+ \log A_n=2n\log n-2n\log\log n+(\log 2-2)n+o(n).
+$$
+The [block decomposition](early/digraph/triangle-fans.md) gives a relative equivalent for deficit $r=2n-2-m\le(2-\epsilon)\log n$ and a change of dominant structure at $2\log n$. Above that transition, the [typical graph](early/digraph/typical.md) has an ordered set of high-degree vertices. In the unrestricted model, their joint degree profile converges after scaling to the uniform law along a line segment. A relative equivalent for the unrestricted count is still open here.
+
+The [C++17 checker](early/digraph/check.cpp) compares direct enumeration with the block formula at every arc count through six vertices, including the first case with two nontrivial blocks. It also checks the totals against [OEIS A130768](https://oeis.org/A130768).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
