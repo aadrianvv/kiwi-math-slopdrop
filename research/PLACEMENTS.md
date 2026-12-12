@@ -39,6 +39,9 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 1 | [Erdős–Rothschild linear edge deficit](early/deficit/PROOF.md) | The entire limiting booksize function, its square-root correction and bounded error for fixed $c>0$, plus the sharp leading constant for growing deficits $f=o(n^{2/3})$. |
 | 1 | [Molchan–Khokhlov integrated persistence](early/fractional/IFBM.md) | Strict asymmetry for every complementary pair and a disproof at every point sufficiently near $1/2$ apart from $1/2$ itself. See [the earlier conditional argument](early/fractional/integral-prior.md). |
 | 1 | [Ford’s interval-divisor conjecture at eleven divisors](early/ford/PROOF.md) | No estimate depending on the divisor interval alone works up to constants for the normalized count. [Leading constants](early/ford/precise.md) at two scales and [priority qualification](early/ford/PRIORITY.md). |
+| 1 | [Fractional Brownian meander](early/fractional/meander.md) | Common limiting path law for continuous and discrete barriers and every fixed inverse exponential power, with a separate unscaled limit. |
+| 1 | [Absorbing wall and excursion](early/fractional/wall.md) | Two-endpoint equivalent at arbitrary relative speeds and the Zoia–Rosso–Majumdar endpoint prediction for fractional Brownian motion. |
+| 1 | [Fractional Brownian arcsine laws](early/fractional/arcsine.md) | Endpoint equivalents for three distribution functions, two density estimates and a relative grid local limit for the maximum time. |
 | 2 | [Random hypergraph matching counts](algebra/PROOF.md) | Every fixed modulus for uniformity at least three, odd moduli for graphs. |
 | 2 | [Gibbs walks and irrational translates](newnumber/PROOF.md) | Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. |
 | 2 | [Optimal star discrepancy with Poisson correlations](dynamics26/PROOF.md) | Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. |
@@ -51,6 +54,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Ultra-fat-tailed subsequences](early/ultra/ultra.md) | Pemantle–Peres exponent for the ordered-group walk, two-sided mean bounds and [certified bounds](early/ultra/profile.md) $0.7155\le\beta\le0.7160$. Includes recursive separable permutations. |
 | 2 | [Booksize jumps at higher Turán thresholds](early/turanjump/PROOF.md) | Exact limiting function on intervals above every sufficiently large fixed Turán index, with a jump of $(6+O(1/r))/r^4$ and stability. |
 | 2 | [Brownian orthant occupation](early/ranks/occupation-profile.md) | Uniform profile through order $\beta$ on the log probability scale, with a large-dimension expansion of the small-occupation coefficient. Fixed-dimensional priority unresolved. |
+| 2 | [Two-sided persistence](early/fractional/bilateral.md) | Equivalents with power savings for fractional Brownian motion and its integral, including moving barriers and integer sampling. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |
@@ -60,6 +64,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 3 | [Sharp degree bounds for linear extensions](early/extensions/mpi.md) | Finite McDiarmid–Penman–Iliopoulos 12(b), 13(b), including uniqueness, and a separate treatment of the density discrepancy in 12(a). |
 | 3 | [The high-density booksize profile](early/densebooks/PROOF.md) | First correction throughout high-density Turán intervals and [exact limiting value](early/densebooks/EXACT.md) above threshold through $w\le1-\epsilon$ for sufficiently large $r$. |
 | 3 | [Avoiding the bottom ranks](early/laggard/bottom.md) | Every $k=o(n)$ and fixed variance ratio $\rho$, with a [first correction](early/laggard/crossover.md) of $(\log k)/(\pi\rho^{3/2}k)$ for the limiting constants. |
+| 3 | [Splitting near an absorbing endpoint](early/fractional/splitting.md) | Boundary equivalent, power saving and successful exit-time limit, including every fixed real moment. |
 | 4 | [First-order Mahler numbers](transcendence/PROOF.md) | Rationality and base independence in the affine inhomogeneous case. |
 | 4 | [Bipartite sandpile groups](algebranew/PROOF.md) | Remaining prime 2 case of FKSW Conjecture 1.3, joint law with degree residues and a determinacy obstruction. |
 | 4 | [Johnson metric dimension](extremal26/PROOF.md) | Leading coefficient with bounded error for every fixed subset size. Includes the explicit five-subset case. |

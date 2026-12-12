@@ -490,6 +490,22 @@ The [strict comparison](early/fractional/IFBM.md) addresses [Molchan and Khokhlo
 
 The [counterexample](early/ford/PROOF.md) addresses [Ford (2008), final remarks of §5, p. 399](https://arxiv.org/pdf/math/0401223#page=33). For $y=(\log\log z)^{100}$ the normalized count $H_{11}(x,y,z)/x$ at $x=z^4$ exceeds that at $x=z^2$ by a factor asymptotic to a positive constant times $\log\log z$. The [extension](early/ford/family.md) covers every multiplicity $3\cdot2^k-1$ with $k\ge2$. See the [constants](early/ford/precise.md) and the [comparison with prior work](early/ford/PRIORITY.md).
 
+## 102. Fractional Brownian conditioning
+
+The [meander proof](early/fractional/meander.md) addresses [Aurzada, Buck and Kilian (2019 preprint)](https://arxiv.org/abs/1907.07608v2). Conditioning above a vanishing negative barrier and weighting by any fixed inverse power of the exponential integral give the same rescaled path limit. Section 1 gives an elementary objection to the limit law printed in their v2 preprint. See the [version and priority notes](early/fractional/conditioning-prior.md).
+
+## 103. Endpoint near an absorbing wall
+
+The [two-endpoint estimate](early/fractional/wall.md) gives the fractional Brownian case of [Zoia, Rosso and Majumdar (2008 preprint)](https://arxiv.org/abs/0811.1951). It also gives an excursion limit when both endpoints of a surviving bridge approach zero at arbitrary relative rates.
+
+## 104. Which boundary comes first?
+
+The [exit theorem](early/fractional/splitting.md) gives the fractional Brownian case of [Majumdar, Rosso and Zoia (2009 preprint)](https://arxiv.org/abs/0911.3815). From $x$ near zero the probability of hitting one first is asymptotic to $c_Hx^{(1-H)/H}$, with relative power saving. The proof gives a limiting conditional exit time in total variation.
+
+## 105. Two-sided persistence and generalized arcsine laws
+
+The [two-sided proof](early/fractional/bilateral.md) strengthens known exponents to equivalents with power savings for fractional Brownian motion and its integral. For the [three arcsine functionals](early/fractional/arcsine.md) the probability of a value below $x$ is $c x^{1-H}(1+O(x^\delta))$. We obtain density estimates for the time of the maximum and last zero, and a relative local limit for the grid maximum time. See the [comparison with earlier results](early/fractional/bilateral-prior.md).
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The polyhedral checks, the first three scripts and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check uses NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
