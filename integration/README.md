@@ -1,0 +1,47 @@
+# Kiwi · combined release proposal 01
+
+**12 December 2026** · [All 454 positions](RANKING.md) · [Where the 188 additions go](PLACEMENT.md) · [Data for Fable](fable.tsv)
+
+This branch stages a decision about organization and ranking. It leaves the root catalog, proofs, review ledger, Lean files and official ranking as they stood on [main at 20be85c](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/20be85c9a0e9e6b47c184e6e82b37381409c58fa). All new proof links point to the [frozen research snapshot](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/20ebe00c78675f5a0b2d9b1590d378f3c042030f/research). This is an editorial proposal for comparison before migration.
+
+## The catalog
+
+Keep the seven existing fields. Group work sharing technical foundations into projects. Give each independently posed question its own proof directory when a common project would add little. Keep the 188 contribution IDs for the comparison, including the ones that share a catalog record.
+
+| Collection | Current catalog | New records | Proposed catalog |
+|---|---:|---:|---:|
+| Multi-theorem projects | 3 | 14 | 17 |
+| Externally posed results | 152 | 49 | 201 |
+| Partial results | 42 | 41 | 83 |
+| Self-posed follow-ups | 31 | 15 | 46 |
+| Bijections and methods | 16 | 1 | 17 |
+| **Total** | **244** | **120** | **364** |
+
+The 347 standalone records each have one ranking row. The 17 projects have 107 ranking rows between them, including 25 existing groups, 80 in the new projects and two additions to P1 and P2. That gives 454 rows. These are editorial units. Several concern the same open question.
+
+**Examples of the boundary.** Place the prime-power partition argument under P1 and the Panzer identities under P2. Keep the earlier five-point lattice result in its original location and cross-link P9. Keep the triangle-cover separation with R073, since it sharpens the same construction. R042 belongs in partials even at rank eight because the hyperplane case remains open. R046 belongs with external results on the distribution question, with credit to Li for the earlier regular-scale result. R074 restricts a proof method for Frankl's conjecture. The conjecture itself remains open.
+
+## How to read the ranking
+
+Ranks measure mathematical scope conditional on the proofs holding up. The top choices prioritize how much of a longstanding target is resolved, the improvement over the best credited earlier result, and whether an idea works beyond one example. A full classification can outrank a highly technical special case. A substantial partial result can outrank a complete solution of narrower scope. The first 20 rows give individual reasons.
+
+The prior main ranking provides the baseline for the 266 original rows. Most retain their relative order, with ties split to give Fable a unique position for every ID. The first research estimates compared each proposal separately to an older snapshot. Those estimates are superseded here. This order places the 188 alongside one another and the existing results. Small within-tier differences are judgment calls. This pass did not re-referee all 454 proofs.
+
+- **Campaign** records the source collection. The original release describes its proof work as primarily GPT-6.2. Astra 6.3 is the maintainer's label for the December research campaign. Neither label certifies the exact model used for an individual proof. Record verified model data separately if run logs become available. Subsequent repair, review and Lean authorship belong in their own histories.
+- **Evidence** is separate from editorial rank. The current ledger has a report for each of the 266 existing contributions. Keep its adverse findings visible. P2g and P2h have open gaps. For Wave 24.6 the earlier cone, wheel and fan claims were refuted and only the surviving multipartite result gets credit. All 188 additions start as pending for the repository review and have no claimed Lean coverage. The status column in the data preserves earlier symbols as defined in the [original ranking](../RANKING.md).
+- **IDs** stay fixed if scores change. The R numbers record row order in the frozen research placement table. A local project label such as P4a is an alias for the same row. Use R020 as the join key even if the chapter moves. A project with material from both campaigns should show both labels, with the individual label on each contribution.
+- **Related claims** need distinct statements. For example, credit R009 with the sharp order and general transfer results, and R010 with the continuous examples and the prediction they contradict. R043 addresses pairing while R044 concerns the fluctuation law. During review, consolidate entries if their claimed differences prove illusory. Keep the old identifiers as aliases in that case.
+
+## Release sequence
+
+1. Compare the two proposed orders by ID. Adjudicate large movements and tier changes by reading the two scope statements side by side. Keep a short record of the final reasons.
+2. On the integration branch, import the selected source snapshot using the file map. Create project indexes and standalone proof folders, adjust links and replay commands, preserve source history, update the catalog, and regenerate the public indexes. Reconcile any further main changes before merging.
+3. Leave the 12 private drafts out. They already have no catalog rows. Remove their overview row, dedicated README section and corresponding generator output from the new presentation. Preserve the old hash commitments through Git history, without publishing private content. Include all 188 current proposals regardless of the quarter of cited work. Keep attribution and overlap notes. The older withdrawals in the research history have no new ranking rows.
+4. Before merge, check identifiers, catalog totals, links and runnable paths. Make sure the review tooling can display pending rows without inventing reports. Merge the collection with its pending status visible. Then start the full mathematical, prior-work and replay review on main, with corrections recorded by ID. Keep the separate Lean coverage register.
+
+## Files for the decision
+
+- [ranking.tsv](ranking.tsv) has the stable ID, exact rank, tier, title, campaign, old main rank, field, proposed shelf, catalog ID, local project part, review, status, proposed path, pinned source, report, selected related ID, scope and top-20 rationale.
+- [fable.tsv](fable.tsv) contains the same IDs in title order with links and blank rank and comment columns. Supply positions 1 through 454 once each for a full comparison. A partial opinion can use any subset with its comparison scope stated. Use the ID column to align results.
+- [files.tsv](files.tsv) assigns every tracked research file an owner and a proposed destination with the Git blob ID. There are 187 distinct primary files because R055 and R146 use different sections of one file. Twelve archive paths refer to three research indexes and nine files from two superseded lines of work. These are unrelated to the 12 withheld private drafts. Keep this archive on the research branch or as pinned historical links, outside the active proof tree.
+- [links.tsv](links.tsv) records proposed relative Markdown link rewrites for the migration. Historical method references use pinned URLs. Scripts, prose paths and heading anchors still need checks against the migrated tree.
