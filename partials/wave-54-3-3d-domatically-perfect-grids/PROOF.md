@@ -4,6 +4,7 @@
 > **Verification Status:** 🖥️ Computer-assisted proof; computation bundled ([`checks/domating-grid-tiles.py`](checks/domating-grid-tiles.py), [`checks/domating_grid_3d.py`](checks/domating_grid_3d.py)) · Lean 4 not started
 > **Scope & Prior-Work Credit:** Complete classification in 3D only (Matsumoto Problem 5.1; domatically full vs. domatically perfect distinguished; general d open).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-54-3.md)
 
 ---
 
@@ -114,3 +115,24 @@ proof-repository searches found no previous all-sides
 three-dimensional classification. The general proof is an
 unbounded tiling argument plus the separate infinite tube
 lower bound; small finite witnesses are explicitly replayable.
+
+## Prior work and what is new
+
+- **Source.** N. Matsumoto, *Domatically perfect graphs*, AKCE Int. J. Graphs Comb. 17(1) (2020) 242–251, doi:10.1016/j.akcej.2019.06.008. A graph of order $`n`$ is domatically perfect if $`d(G)=n/\gamma(G)`$. (The verification campaign could not open the full text; the statement of Problem 5.1 and of Theorem 3.4 is as reported by this entry.)
+- **Standard ingredients.** $`d(G)\le\delta(G)+1`$ and $`\gamma(G)\le n/d(G)`$; unions of dominating sets of tiles dominate the whole grid. Since $`P_2\square P_2\square P_c=C_4\square P_c`$ is a cylinder, the value $`\gamma=c`$ in the case $`a=b=2`$ falls within the computed domination numbers of cylinders $`C_m\square P_n`$ for small $`m`$ (attributed to Žerovnik for $`m\le11`$ and Crevals for $`m\le30`$ in the recent cylinder-domination literature; the campaign did not open those sources); the layer argument above is a direct proof. Searches (see the review report) found no earlier determination of the domatically perfect three-dimensional grids.
+- **What this writeup adds.** The complete list of domatically perfect $`P_a\square P_b\square P_c`$ ($`2\le a\le b\le c`$), via the layer-counting lower bound for $`a=b=2`$, a finite tile library with certified dominating sets, and exact domination numbers of the three exceptional boxes.
+
+## Reproducibility
+
+Role: **THEOREM-CRITICAL.** The proof depends on (i) the 20 literal dominating sets in `checks/domating-grid-tiles.py` (size at most, and for 17 tiles strictly below, a quarter of the volume), (ii) the three domatic 4-colourings of $`(2,3,4)`$, $`(2,4,4)`$, $`(2,4,5)`$, and (iii) the exhaustive branch-and-bound showing that these three boxes have no dominating set of size $`6-1`$, $`8-1`$, $`10-1`$. `checks/domating_grid_3d.py` checks all three; it asserts that the tile library is exactly the set of tiles used in the tiling argument.
+
+```
+python3 checks/domating_grid_3d.py
+# expected (about 0.3 s, standard library only):
+# (2, 3, 4) exact gamma 6 exact domatic 4, lower-bound states 172
+# (2, 4, 4) exact gamma 8 exact domatic 4, lower-bound states 2077
+# (2, 4, 5) exact gamma 10 exact domatic 4, lower-bound states 24253
+# 20 literal dominating tiles and all three exact lower-bound replays passed
+```
+
+`checks/domating-grid-tiles.py` is a data file (it defines `DOMINATING_TILES` and prints nothing).

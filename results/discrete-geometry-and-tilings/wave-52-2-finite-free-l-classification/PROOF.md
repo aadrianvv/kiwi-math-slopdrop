@@ -3,6 +3,8 @@
 > **Target / Source:** [Miller–O’Connor–Shank (2024), PUMP J. Undergrad. Res., Q4.3](https://journals.calstate.edu/pump/article/download/3638/3429/#page=18)
 > **Verification Status:** 🖥️ Computer-assisted proof; computation bundled ([`checks/verify_finite_clumsy_l.py`](checks/verify_finite_clumsy_l.py)) · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Scope & Prior-Work Credit:** Answers Miller–O’Connor–Shank Question 4.3 in full (all 1 ≤ a ≤ b). Their Lemma 3.9, Theorems 3.10–3.11 and Corollary 3.12 give c ≥ 2, c(a,a) = 2, c ≤ 5 and c(1,b) ≤ 4; the classification itself is new here as far as the searches recorded in the review found.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-52-2.md)
 
 ---
 
@@ -10,7 +12,7 @@
 
 ## Statement
 
-Let 1≤a≤b. In the square board with side n=a+b+1, pack disjoint translates and quarter-turns, not reflections, of the L with arm lengths a+1,b+1. Let c(a,b) be the smallest number of tiles in a maximal packing. This is [Miller–O’Connor–Shank (2024), Question 4.3](https://doi.org/10.46787/pump.v7i0.3638). We obtain the following complete, computer-assisted classification:
+Let 1≤a≤b. In the square board with side n=a+b+1, pack disjoint translates and quarter-turns, not reflections, of the L with arm lengths a+1,b+1. Let c(a,b) be the smallest number of tiles in a maximal packing. This is [Miller–O’Connor–Shank (2024), Question 4.3](https://doi.org/10.46787/pump.v7i0.3638) (PUMP J. Undergrad. Res. 7 (2024) 51–68; same numbering in [arXiv:2203.06675v1](https://arxiv.org/abs/2203.06675), §4.2), which asks for which a,b the clumsy free packing number $`cp^{free}(L_{a,b})`$ equals 2, 3, 4 and 5. Their $`L_{a,b}`$ has legs of a+1 and b+1 cells, 0 < a ≤ b, and is packed on the n×n board with n = |L| = a+b+1; free packing allows rotations by multiples of 90° and no reflections; a free packing is a disjoint placement on the board to which no further rotated translate can be added, and $`cp^{free}`$ is the least size of such a packing. Here c(a,b) = $`cp^{free}(L_{a,b})`$. We obtain the following complete, computer-assisted classification:
 
 - c=2 if b≤a+1, or if (a,b)=(1,3).
 - c=3 otherwise if b≤2a+2, or if (a,b)=(1,5).
@@ -68,6 +70,23 @@ There are one, four, and ten orientation queries, respectively, and all are UNSA
 
 ## Reproduction and limits
 
-Run `checks/verify_finite_clumsy_l.py upper` and the same script with modes `1`, `2`, `3`. It loads libz3 and generates quantifier-free linear integer arithmetic (QF_LIA); `--artifacts DIRECTORY` also emits solver-agnostic SMT-LIB files. Repeat all four commands with `--dual` for the complementary critical-anchor encoding. Both encodings return UNSAT for all 22 queries. An independent enumerator on actual cell subsets checked all 406 pairs through b=28; an interval-union sweep confirms the upper templates for all 21,660 tested pairs with a≤120 and b≤240. The bounded tests are not the all-parameter proof; the finite logical reduction and exact UNSAT checks are. This is not a hand proof or a formalized proof; the numerical claims rely on the solver for the listed arithmetic obligations.
+**Role of the computation: THEOREM-CRITICAL.** The 22 UNSAT results are the proof of both the upper and the lower bounds; nothing in the text replaces them.
+
+Run `checks/verify_finite_clumsy_l.py upper` and the same script with modes `1`, `2`, `3`. It loads libz3 and generates quantifier-free linear integer arithmetic (QF_LIA); `--artifacts DIRECTORY` also emits solver-agnostic SMT-LIB files. Repeat all four commands with `--dual` for the complementary critical-anchor encoding. Both encodings return UNSAT for all 22 queries. An enumerator on actual cell subsets checked all 406 pairs through b=28, and an interval-union sweep confirms the upper templates for all 21,660 tested pairs with a≤120 and b≤240 (neither of these two programs is bundled; the verification campaign re-checked the formula by a separate cell-level search on every board with n = a+b+1 ≤ 13, 36 pairs, all agreeing). The bounded tests are not the all-parameter proof; the finite logical reduction and exact UNSAT checks are. This is not a hand proof or a formalized proof; the numerical claims rely on the solver for the listed arithmetic obligations.
 
 Initial exact-question, title, source-ID, author and proof-repository checks found the 2022 preprint and 2024 publication with the question still posed, and did not locate the full classification elsewhere. The previous-wave archive similarly had no matching result. No publication priority or external review is claimed.
+
+**Replay (verification campaign, 2026-12).** Dependencies: Python 3 and Z3 (`pip install z3-solver`, which ships `libz3.so`; the script also accepts a system `libz3.so.4`). From this directory:
+
+```
+for m in upper 1 2 3; do python3 checks/verify_finite_clumsy_l.py $m; python3 checks/verify_finite_clumsy_l.py $m --dual; done
+```
+
+Each line of output is `<query name> -1` (−1 is Z3's code for UNSAT); any other result raises an error and a nonzero exit. Expected: 7 `upper-*` lines, then 1, 4 and 10 `lower-*` lines, in each encoding; about 3 s in total with z3-solver 5.5. The mode argument is required (without it the script exits with a usage error).
+
+## Prior work and what is new
+
+- Source: E. Miller, M. O’Connor, N. Shank, *Clumsy packing of polyominoes in finite space*, PUMP J. Undergrad. Res. 7 (2024) 51–68, doi:10.46787/pump.v7i0.3638 (arXiv:2203.06675, March 2022). Used here: the definitions, Lemma 3.9 (c ≥ 2, re-proved here by the t = 1 query), Theorem 3.10 (c(a,a) = 2), Theorem 3.11 (c ≤ 5), Corollary 3.12 (c(1,b) ≤ 4) and the three-tile packing of $`L_{3,6}`$ with the conjectured values c(3,6) = 3, c(2,7) = 4 (§3.2). Question 4.3 is open in both versions.
+- A Lean 4 formalization of Sections 2–3 of the arXiv version (Google DeepMind, *formal-papers-2022*, folder `arxiv/2203.06675`, indexed 2 Dec 2026) proves the paper's theorems and notes that the five-piece construction of Theorem 3.11 works only for 2 ≤ a < b; its README says the open Questions 4.1–4.5 are not formalized. It does not contain the classification.
+- Background: clumsy packings of dominoes (Gyárfás–Lehel–Tuza, Discrete Math. 71 (1988) 33–46) and of polyominoes in the infinite grid (Walzer–Axenovich–Ueckerdt, Comput. Geom. 47 (2014) 52–60) concern other boards and densities, not this finite question.
+- New here: the complete answer to Question 4.3 — the values are 2, 3 and 4 with the exact regions above, and 5 never occurs — by a reduction of maximality to finitely many affine integer conditions (critical-anchor lemma) and 22 parametric UNSAT checks. Searches of arXiv, OpenAlex/Semantic Scholar citations of the source and Zenodo (December 2026) found no other treatment of the question.

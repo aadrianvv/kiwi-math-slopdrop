@@ -1,8 +1,9 @@
 > **ID:** `Wave 55.4` · **Category:** Requested Proof, Bijection or Algorithm
 > **Field:** Discrete geometry and tilings · **Source Year:** 2023
-> **Target / Source:** [Bokowski / Deza–Shtogrin (1999) — simple-incidence irregular dodecahedral tilings](https://arxiv.org/abs/math/9906035)
+> **Target / Source:** [RavenclawPrefect, MathOverflow 475104 (2024; from Math.SE 4772622, 2023)](https://mathoverflow.net/questions/475104/what-tools-can-show-that-possibly-irregular-dodecahedra-do-not-fill-space); statement asserted in [Deza–Shtogrin (1999), §3 remark (iii)](https://arxiv.org/abs/math/9906035)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Scope & Prior-Work Credit:** [Moved to Proofs/Methods] Credits Deza–Shtogrin (1999 §3(iii)) for anticipating non-simple Euclidean dodecahedral tilings; retained contribution is the explicit spherical-remetrization proof for simple incidence (not a first verdict).
+> **Scope & Prior-Work Credit:** [Moved to Proofs/Methods] Cells need not be congruent. The statement is asserted without proof by Deza–Shtogrin (1999, §3 remark (iii): a tiling of Euclidean 3-space by combinatorial dodecahedra is “non-simple, of course”), and a 120-cell covering argument is sketched in Achim Krause's MathOverflow comment (2024); retained contribution is the explicit spherical-remetrization proof for simple incidence (not a first verdict).
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-55-4.md)
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
 
 ---
@@ -38,3 +39,11 @@ Finally the new length metric is complete: subdivide the regular spherical dodec
 ## Scope of the argument
 
 This supplies a systematic metric criterion: if a locally finite, face-to-face manifold complex can be remetrized with compact spherical cells drawn from finitely many isometry types, compatible face metrics, total edge angles $`2\pi`$, and topologically spherical vertex links, it is compact in dimension three. The second-dimensional analogue uses regular spherical polygons whose corner angles sum to $`2\pi`$. The specific idea of using the 120-cell combinatorics was already suggested by the question and by Achim Krause's comment on a possible covering. The argument here replaces the combinatorial extension of a covering by local spherical charts and metric completeness; those general geometric tools are standard.
+
+## Prior work and what is new
+
+- The statement is asserted in M. Deza and M. I. Shtogrin, *Three, four and five-dimensional fullerenes*, Southeast Asian Bull. Math. 23 (1999) 1–10, [arXiv:math/9906035](https://arxiv.org/abs/math/9906035), §3 remark (iii): there is a tiling of Euclidean 3-space by polyhedra isomorphic to the dodecahedron, “non-simple, of course”; remark (i) of the same section recalls (citing Bokowski 1995) that the boundary of the 120-cell is the unique simple equifacetted 3-sphere with dodecahedral facets. No proof of the Euclidean statement is given there.
+- The same paper (§2) proves the planar analogue (a 3-valent tiling of the plane by pentagons and hexagons has at most six pentagons) by giving every face the metric of a regular polygon and applying Alexandrov's theorem on nonnegatively curved metrics; the argument above is the three-dimensional, positively curved version of this remetrization.
+- On the source thread (MathOverflow 475104, no answers), Achim Krause's comment of 15 Jul 2024 sketches the combinatorial proof: such a complex covers the boundary of the 120-cell, which is simply connected. The regular spherical dodecahedron with dihedral angle 2π/3 is the cell of the 120-cell {5,3,3} (Coxeter, *Regular Polytopes*).
+- Standard tools used: Bridson–Haefliger, *Metric Spaces of Non-Positive Curvature*, Theorem I.7.19 (an $`M_\kappa`$-simplicial complex with finitely many shapes is a complete geodesic space), and the Bonnet–Myers theorem.
+- New here: a written-out proof of the asserted statement for convex, not necessarily congruent, cells that avoids the 120-cell, with local finiteness derived from the stated incidences.

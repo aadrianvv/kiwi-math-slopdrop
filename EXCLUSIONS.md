@@ -44,9 +44,11 @@ To keep **`kiwi-math-slopdrop`** high-signal and honest, large portions of the r
 - `Wave 56.2` (recognizing Rubey pipe-dream tableaux; removed 12 Dec 2026): a stronger recognition result is in Z. He, Zenodo `10.5281/zenodo.24668530` (30 Nov 2026).
 - `Wave 10.5` (four-rotation pattern chains; removed 12 Dec 2026): the same enumeration, by the same method, is in Z. He, Zenodo `10.5281/zenodo.24668602` (30 Nov 2026).
 - `Wave 19.3` (self-posed asymptotics of low Ehrhart coefficients of polygons; removed 12 Dec 2026): the same asymptotic theorem, with an exact sign pattern, is in B. Zuo, Zenodo `10.5281/zenodo.24554683` (26 Nov 2026).
-- Rescoped and moved down the ranking at the same time, with credit to the earlier work: `Wave 13.4`, `Wave 20.4`, `Wave 52.4` and `Wave 32.5`. Details: [`review/RANKING-CHANGES.md`](review/RANKING-CHANGES.md); the review reports of `Wave 2.3` and `Wave 11.C` are kept in [`review/pruned/`](review/pruned/), and the comparison behind the other four removals is [`review/notes/zenodo-compare-pre-dec2.md`](review/notes/zenodo-compare-pre-dec2.md).
+- `Wave 8.6` (grid sets with no five coplanar points; removed 12 Dec 2026): its lower bound is weaker in every dimension than Theorem 1.1 of Ghosal–Goenka–Keevash, arXiv:2509.06935 (Sep 2025; Discrete Comput. Geom. 2026), and the "sharp order N² in dimension four" in its index line was not proved in the entry.
+- Rescoped and moved down the ranking at the same time, with credit to the earlier work: `Wave 13.4`, `Wave 20.4`, `Wave 52.4` and `Wave 32.5`. Details: [`review/RANKING-CHANGES.md`](review/RANKING-CHANGES.md); the review reports of `Wave 2.3`, `Wave 11.C` and `Wave 8.6` are kept in [`review/pruned/`](review/pruned/), and the comparison behind the other four removals is [`review/notes/zenodo-compare-pre-dec2.md`](review/notes/zenodo-compare-pre-dec2.md).
 
 ---
+- **Wave 53.3:** Removed. Bohao Zhang’s [26 October 2026 report, Theorem 1.1](https://doi.org/10.5281/zenodo.23655610) already establishes the symmetric-square conjugacy and cyclotomic characteristic polynomial for the same matrix. [Review](review/pruned/wave-53-3.md).
 
 ## 4. Items narrowed and demoted before release (5 items)
 Rather than stretch narrow residuals as headline solves, these 5 items were narrowed before release, with explicit credit to the overlapping prior work. They were first placed in a secondary shelf (`slop-corner/`); in December 2026 that shelf was merged into the main folders and the unified [ranking](RANKING.md), where each sits according to what it still adds:

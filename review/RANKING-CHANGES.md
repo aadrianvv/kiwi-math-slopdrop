@@ -50,9 +50,23 @@ public release carry a notice instead (see [`ZENODO-OVERLAPS.md`](ZENODO-OVERLAP
 | Wave 19.3 | 226 | removed | The same asymptotic theorem, together with an exact sign pattern, is in B. Zuo, Zenodo 10.5281/zenodo.24554683 (created 26 Nov 2026). | [comparison](notes/zenodo-compare-pre-dec2.md) |
 | Wave 52.4 | 182 | 246 (tied), Band 7 → 10 | The source problem (intersecting-cycle bicyclic graphs with attached trees) is answered in Z. He, Zenodo 10.5281/zenodo.24669976 (created 30 Nov 2026). The entry is retitled and keeps the closed-form classification of bare theta graphs by branch lengths. | [report](reports/wave-52-4.md), [comparison](notes/zenodo-compare-pre-dec2.md) |
 | Wave 32.5 | 194 | 223 (tied), Band 8 → 9 | The growth constant 27/4 is Theorem 3 of Z. He, Zenodo 10.5281/zenodo.24700781 (created 1 Dec 2026). The entry is retitled and keeps the asymptotic constant 1/8. | [report](reports/wave-32-5.md), [comparison](notes/zenodo-compare-pre-dec2.md) |
+| Wave 8.6 | 183 | removed | The entry's bound N^(4k+max(0,⌊(r−1)/2⌋)), d = 9k+r, follows in every dimension from Ghosal–Goenka–Keevash, arXiv:2509.06935 (8 Sep 2025), Thm 1.1 (N^(d/2) for d ≥ 5, N²/(log N)^(1/4) for d = 4). The index line's "sharp order N² in dimension four" had no proof in the entry. Only the explicitness of the construction was not in that paper, and a stronger explicit construction by the same method is in Y. Yu, Zenodo 10.5281/zenodo.24803268 (3 Dec 2026). | [report](pruned/wave-8-6.md) |
+| Wave 24.6 | 188 | 243 (tied), Band 8 → 10 | **Refuted in part.** The entry's formula for cones over paths and cycles, and with it the wheel and fan values and their criticality, is false: the fan F4 has a packing total colouring with 9 colours (claimed 10) and the wheel W5 one with 12 (claimed 13). The complete multipartite value and criticality classification are verified, and the entry is retitled to that part; the bipartite case is in arXiv:2609.10107. | [report](reports/wave-24-6.md) |
+| Wave 58.2 | 179 | 245 (tied), Band 7 → 10 | Self-posed two-sided version of D. Tague, Zenodo 10.5281/zenodo.23018085 (28 Sep 2026), Thm 1.1 and Cor 4.4, which the entry already credited for the one-sided case. The review found that the two-sided statement follows from Tague's theorem by a pendant-vertex reduction, and that the proof is the same uncrossing applied on both sides. Kept, with that credit. | [report](reports/wave-58-2.md) |
 
 Wave 54.2 was compared at the same time and is unchanged: the record first matched to it
 (Zenodo 10.5281/zenodo.24700832) treats other questions of the same paper.
 
-The ranking now has 268 contributions. Removing six rows shifts later ranks by up to six;
+The ranking now has 267 contributions. Removing seven rows shifts later ranks by up to seven;
 no other relative order changed. Report front matter records the rank at the time of review.
+
+
+## Final scope edits in this batch
+
+| ID | Before | After | Reason |
+|---|---:|---:|---|
+| Wave 53.3 | 243 | removed | The same theorem is Zhang’s October report, Theorem 1.1. [Review](pruned/wave-53-3.md) |
+| Wave 12.7 | 224 | 235 (tied) | Bala’s stronger congruences are prior work. Only the asymptotic and the explicit first correction remain; grouped with another narrow asymptotic result. [Review](reports/wave-12-7.md) |
+| Wave 54.1 | 183 | 183 | The title now identifies the linear error, not the previously known quadratic error. The overlap notice distinguishes the preprint’s scope. [Review](reports/wave-54-1.md) |
+
+This leaves 266 ranked contributions.

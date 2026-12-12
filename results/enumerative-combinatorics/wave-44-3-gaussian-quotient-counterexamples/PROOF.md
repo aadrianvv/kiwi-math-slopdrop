@@ -4,10 +4,27 @@
 > **Verification Status:** 🟢 Lean 4 checks the full symbolic family; Lean plus a separate exact integer-polynomial replay checks the strict-comparison witness. [Lean scope](../../../formalization/SCOPES.md).
 > **Scope & Prior-Work Credit:** Infinite q^3 counterexample family to the exact normalized Gaussian quotient in MO 430710. Earlier small-case checks mentioned in prose were previously run and are not bundled as executables.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-44-3.md)
 
 ---
 
 # Dividing a nonnegative difference of Gaussian products can create a negative coefficient
+
+## Statement
+
+For polynomials $`U,V\in\mathbb Z[q]`$ write $`U\ge V`$ if every coefficient of $`U-V`$ is
+nonnegative; $`\binom{n}{k}_q=[n]_q!/([k]_q![n-k]_q!)`$. Amdeberhan's question
+([MathOverflow 430710](https://mathoverflow.net/q/430710), 18 September 2022; no answers as of
+December 2026): if $`F=\binom AB_q\ge f=\binom ab_q`$, $`G=\binom DE_q\ge g=\binom de_q`$, $`FG`$
+and $`fg`$ have equal degree, and $`F/g`$ and $`f/G`$ are polynomials, is
+$`(FG-fg)/(Gg)=F/g-f/G\ge0`$?
+
+**Theorem.** No. (a) For every positive integer $`b`$ with $`b\bmod 3\in\{1,2\}`$,
+$`b\bmod4\in\{2,3\}`$, $`b\bmod5\in\{3,4\}`$ (e.g. $`b\equiv14\pmod{60}`$; smallest $`b=14`$), the
+choice $`F=f=\binom{b+2}{2}_q`$, $`G=\binom42_q`$, $`g=\binom51_q`$ satisfies all hypotheses and
+$`[q^3]\,(FG-fg)/(Gg)=-1`$. (b) With the same $`G,g`$ and $`F=\binom{27}{13}_q`$, $`f=\binom{33}{7}_q`$,
+all hypotheses hold with $`F\ne f`$, $`G\ne g`$ (both comparisons strict somewhere), and again
+$`[q^3]\,(FG-fg)/(Gg)=-1`$.
 
 **Answer to [Amdeberhan's 2022 question](https://mathoverflow.net/questions/430710/inequality-on-polynomials): no.** Use Gaussian binomials
 
@@ -47,8 +64,22 @@ The cyclotomic multiplicity formula above, now replacing 2,b by 13,14 or 7,26, g
 ## Reproducing the Lean and exact arithmetic checks
 
 - In `formalization/`, run `lake env lean -j1 -DwarningAsError=true KiwiLean/Wave44_3.lean`. The symbolic family is kernel-checked for all the listed residue classes.
-- From this packet, run `python3 checks/verify_strict_certificate.py`. It checks the finite premises of `StrictCertificate` by exact integer arithmetic: two factorial product identities, both monic divisions, degree, and low and componentwise coefficient comparisons. Lean derives the cubic coefficient from those premises.
+- From this packet, run `python3 checks/verify_strict_certificate.py` (Python 3.10+, standard library; about 0.05 s; expected output `Wave 44.3: all strict-certificate premises passed (183 coefficients).`). This computation is theorem-critical for part (b) only; part (a) uses no computation outside Lean. It checks the finite premises of `StrictCertificate` by exact integer arithmetic: two factorial product identities, both monic divisions, degree, and low and componentwise coefficient comparisons. Lean derives the cubic coefficient from those premises.
 
 ## Prior and scope
 
 The published question permits equality in either coefficientwise hypothesis, so the symbolic family alone answers it. The source comments mentioned empirical positivity but no counterexample. No matching answer was located in exact-ID, concrete-parameter and public proof-registry searches. Gatzweiler–Krattenthaler and [arXiv:2611.38489](https://arxiv.org/abs/2611.38489) concern positivity of a **single** polynomial quotient in a different same-upper-index setting, not the normalized difference here. No claim is made to contradict those results, or to priority without further checking.
+
+## Prior work and what is new
+
+The question is T. Amdeberhan's (MathOverflow 430710, 2022); its comments (an
+exhaustive search over rows below 50 by the commenter Wolfgang) report only numerical evidence
+for positivity, and it has no answer. It is related to, but not a special case of, the
+Gaussian-polynomial inequalities studied by T. Amdeberhan and D. Callan, *Gaussian inequality*,
+[arXiv:2304.03395](https://arxiv.org/abs/2304.03395) (Vessenes/Bergeron/Zanello conjectures).
+Positivity of a single quotient $`\binom nk_q/\binom n\ell_q`$ is the conjecture of
+M. Gatzweiler and C. Krattenthaler, [arXiv:2502.06032](https://arxiv.org/abs/2502.06032), proved by
+S. Yang and Y. Zhong, [arXiv:2611.38489](https://arxiv.org/abs/2611.38489); neither concerns the
+normalized difference here. The cyclotomic multiplicity count for Gaussian binomials is standard.
+No earlier counterexample or answer was found; the counterexamples and the residue-class family
+are what this writeup adds.

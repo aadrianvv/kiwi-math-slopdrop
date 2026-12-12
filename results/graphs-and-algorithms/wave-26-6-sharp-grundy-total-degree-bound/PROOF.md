@@ -2,8 +2,10 @@
 > **Field:** Graphs, algorithms and games · **Source Year:** 2016
 > **Target / Source:** [Brešar et al., Grundy total domination number, arXiv:1601.07525 §9 Problem 1 (published version)](https://arxiv.org/abs/1601.07525)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/check_sharp_grundy_degree.py`](checks/check_sharp_grundy_degree.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** Exact criterion and fixed-slack algorithm (prior upper bound, skew-forcing/matching machinery, and the equivalent degree-one special case of Theorem 4.2 in arXiv:1601.07525 are credited).
+> **Scope & Prior-Work Credit:** Exact criterion and fixed-slack algorithm (prior upper bound, skew-forcing/matching machinery, and the equivalent degree-one special case of Theorem 4.2 in arXiv:1601.07525 are credited). The same criterion, recognition algorithm and certificates are in Z. He, Zenodo 10.5281/zenodo.25029815 (created 2026-12-10 02:26 UTC); the component and bipartite bounds and the fixed-slack algorithm are not in that note.
+> **Independent overlapping work.** This result was also obtained independently by Zixuan He ([Zenodo 10.5281/zenodo.25029815](https://doi.org/10.5281/zenodo.25029815)) as part of a large-scale rapid publication campaign preceding the public release of this collection. The present proof was developed independently under a research workflow prioritizing mathematical review, reproducibility, and formal verification over speed of publication.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-26-6.md)
 
 ---
 
@@ -23,4 +25,24 @@ A nonempty set $`F`$ is a **skew fort** when every vertex has either zero or at 
 
 **One algorithm for each fixed slack.** For any integer $`s\ge0`$, deciding whether $`\gamma_{\mathrm{gr}}^t(G)\ge n-\delta+1-s`$ is polynomial for fixed $`s`$, with at most $`n^{s+1}`$ branching nodes up to a factor depending only on $`s`$. Charge a step with $`h`$ newly covered vertices a cost $`h-1`$; the total cost is $`n-\ell`$ for any completed sequence of length $`\ell`$. Try each first vertex of degree at most $`\delta+s`$, deducting its cost from the budget $`\delta-1+s`$. The remaining budget is at most $`s`$. On any branch greedily exhaust singleton steps, then try each neighborhood with at least two uncovered vertices whose cost fits the budget. Greedy singleton steps cannot spoil feasibility: after firing one, replay any completion, skipping actions whose residual becomes empty. Each surviving action costs no more than before and the replay still covers everything. If the greedy action itself was in the completion, it becomes one of the skipped actions; if some other action's footprint becomes empty, it too can be skipped. Thus free closures are valid at every node and only positive-cost nodes branch.
 
-**Prior-art boundary.** The original upper bound is prior, as are skew zero-forcing closure and the correspondence with uniquely restricted matchings in a bipartite graph; cf. [Brešar et al., Grundy dominating sequences and zero forcing sets](https://doi.org/10.1016/j.disopt.2017.08.002) and [Burgess et al., Hypergraph burning, matchings, and zero forcing](https://doi.org/10.1016/j.tcs.2025.115529). We apply these ideas at the first footprint to derive the specific minimum-degree fort criterion, certifying recognition, and fixed-slack algorithm, not a new general skew-zero-forcing equivalence. Targeted searches did not locate an equivalent resolution of 2016 Problem 1. The proof is short, especially in light of earlier forcing work, so no priority or magnitude claim is made.
+## Prior work and what is new
+
+- **Source.** B. Brešar, M. A. Henning, D. F. Rall, *Total dominating sequences in graphs*, Discrete Math. 339 (2016) 1665–1676 (arXiv:1601.07525). Proposition 2.4 is the bound $`\gamma_{\mathrm{gr}}^t(G)\le n-\delta(G)+1`$; §9 Problem 1: "Characterize the graphs G of order n for which $`\gamma_{\mathrm{gr}}^t(G)=n-\delta(G)+1`$." Theorem 4.2 characterizes $`\gamma_{\mathrm{gr}}^t=n`$ (the case $`\delta=1`$).
+- **Skew zero forcing.** J. C.-H. Lin, *Zero forcing number, Grundy domination number, and their variants*, Linear Algebra Appl. 563 (2019) 240–254, Theorem 2.2(3): $`Z_-(G)=n-\gamma_{\mathrm{gr}}^t(G)`$, where $`Z_-`$ is the skew zero forcing number. The bound $`Z_-(G)\ge\delta(G)-1`$ (equivalent to Proposition 2.4) is Remark 9.63 of Hogben–Lin–Shader, *Inverse Problems and Zero Forcing for Graphs* (AMS, 2022), as cited in Curtis–Flagg–Hogben, arXiv:2406.05509. The skew forts above are the obstructions to skew forcing, and the unique-matching formulation of forcing chronologies is treated in general by Bonato–Jones–Marbach–Mishura–Zhang, TCS 1056 (2025) 115529 (arXiv:2412.04389). So Problem 1 asks for the graphs with $`Z_-(G)=\delta(G)-1`$, and the criterion is the observation that such a skew forcing set must be a minimum-degree neighbourhood with one vertex removed.
+- **The same theorem is in** Z. He, *A minimum-neighbourhood test for extremal total dominating sequences*, Zenodo, doi:10.5281/zenodo.25029815 (record created 2026-12-10 02:26 UTC): Theorems 1–2 (the peeling criterion from $`V\setminus N(v)`$ for a minimum-degree $`v`$, order independence, the obstruction sets $`|N(u)\cap F|\ne1`$), Proposition 4 (the $`O(n(n+m))`$ algorithm with positive and negative certificates) and Proposition 5 ($`\delta\ge2`$ forces connected and nonbipartite). That note also has a permanent-one (unique-matching) certificate for every $`\delta`$ and the remark that for $`\delta=1`$ a single leaf trial decides.
+- **What is only in this writeup.** The bound $`n-\sum_j(\delta_j-1)`$ over components with its equality case, the bound $`n-\delta_X-\delta_Y+2`$ for connected bipartite graphs, and the fixed-slack algorithm deciding $`\gamma_{\mathrm{gr}}^t(G)\ge n-\delta+1-s`$ with $`O(n^{s+1})`$ branching nodes.
+
+The original section follows.
+
+### Prior-art boundary (original text)
+
+**Prior-art boundary.** The original upper bound is prior, as are skew zero-forcing closure and the correspondence with uniquely restricted matchings in a bipartite graph; cf. [Brešar et al., Grundy dominating sequences and zero forcing sets](https://doi.org/10.1016/j.disopt.2017.07.001) and [Bonato–Jones–Marbach–Mishura–Zhang, Hypergraph burning, matchings, and zero forcing](https://doi.org/10.1016/j.tcs.2025.115529). We apply these ideas at the first footprint to derive the specific minimum-degree fort criterion, certifying recognition, and fixed-slack algorithm, not a new general skew-zero-forcing equivalence. Targeted searches did not locate an equivalent resolution of 2016 Problem 1. The proof is short, especially in light of earlier forcing work, so no priority or magnitude claim is made.
+
+## Reproducibility
+
+Role: **SANITY-ONLY** — the proofs use no computation. `checks/check_sharp_grundy_degree.py` computes $`\gamma_{\mathrm{gr}}^t`$ by exhaustive search on all 28,263 labelled isolate-free graphs with $`2\le n\le6`$ and compares it with the fixed-slack search (greedy singleton closure plus branching on positive-cost steps) at slack $`s=0,1,2`$; slack 0 is the equality criterion.
+
+```
+python3 checks/check_sharp_grundy_degree.py
+# expected: 28263 labeled isolate-free graphs, exact optima vs criteria at slack 0,1,2   (about 1 s)
+```

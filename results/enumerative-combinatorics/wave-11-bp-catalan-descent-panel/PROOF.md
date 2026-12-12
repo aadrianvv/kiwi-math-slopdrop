@@ -3,10 +3,41 @@
 > **Target / Source:** [Troyka, Permutation Patterns 2025, last slide](https://sites.cs.st-andrews.ac.uk/pp25/program/slides/troyka.pdf#page=34)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Scope & Prior-Work Credit:** Answers the descent question on the last slide of Troyka's PP2025 talk: for every nonempty finite set of word patterns the Catalan-word class has a rational generating function in size and descent number. The univariate statement is Troyka–Vatter's (announced in the same talk, no preprint located); the panel encoding and its regularity are Albert–Brignall–Ruškuc–Vatter (2019). The descent refinement, via a regular test for original-position order on the panel encoding, is what this writeup adds.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-11-bp.md)
 
 ---
 
 # Descent-refined rationality for every finitely based proper Catalan-word class
+
+## Statement
+
+A *Catalan word* (positive convention) of size $`n`$ is a word
+$`w=w_1\cdots w_n`$ over $`\{1,2,\dots\}`$ with $`w_1=1`$ and
+$`w_{i+1}\le w_i+1`$ for $`1\le i<n`$; the empty word is the Catalan word
+of size 0. (The source uses the equivalent zero-based convention
+$`w_1=0`$; subtract 1 from every letter.) A word $`w`$ *contains* the
+word pattern $`p=p_1\cdots p_\ell`$ if some subsequence
+$`w_{i_1}\cdots w_{i_\ell}`$, $`i_1<\dots<i_\ell`$, is order-isomorphic to
+$`p`$ (for all $`a,b`$: $`w_{i_a}<w_{i_b}`$ iff $`p_a<p_b`$ and
+$`w_{i_a}=w_{i_b}`$ iff $`p_a=p_b`$); otherwise it *avoids* $`p`$. For a set
+$`R`$ of words, $`\mathcal C(R)`$ is the set of Catalan words avoiding every
+element of $`R`$, and $`\mathrm{des}(w)=\#\{i<n: w_i>w_{i+1}\}`$.
+
+**Claim.** For every nonempty finite set $`R`$ of nonempty words,
+$`F_R(x,y)=\sum_{w\in\mathcal C(R)}x^{|w|}y^{\mathrm{des}(w)}`$ is a rational
+function of $`x,y`$. The same holds with additional variables marking the
+maximum letter, the last letter, and the numbers of positions satisfying
+finitely many fixed unary first-order formulas in the signature
+(position order, letter order and equality).
+
+**Source question** (Troyka, *The number of Catalan words avoiding a
+finite set of patterns has a rational generating function*, Permutation
+Patterns 2025, 7 June 2025, slide "Further questions"): "Can our proof of
+rationality be adapted to prove the rationality of the bivariate
+generating function tracking descent number?" The claim answers it
+affirmatively for every nonempty finite basis, which is the setting of the
+univariate theorem on the preceding slides.
 
 **Exact source question:** [Troyka's 7 June 2025 Permutation Patterns
 talk, last slide](https://sites.cs.st-andrews.ac.uk/pp25/program/slides/troyka.pdf#page=34)
@@ -143,3 +174,47 @@ proof covering all finite nonempty forbidden sets, not just small
 patterns or bounded heights. It makes no claim about arbitrary WQO
 subclasses with infinite bases, an effective small degree bound, or
 the separate pattern extremality conjecture on the same slide.
+
+## Prior work and what is new
+
+- **Univariate theorem.** For every nonempty finite $`R`$, $`\mathcal C(R)`$
+  has a rational generating function: J. Troyka and V. Vatter, announced
+  in Troyka's Permutation Patterns 2025 talk (slides 29–33, "T. & Vatter
+  2025+"); no preprint was located on arXiv or Zenodo (December 2026).
+  The talk also gives the infinite antichain and the reduction
+  $`\mathcal C(R)\subseteq\mathcal C((012\cdots a)^b)`$ used in the first
+  paragraph above. The univariate rationality conjecture for single
+  patterns is attributed there to Baril, Mansour, Ramírez and Shattuck
+  (preprint 2024, as cited in the talk; not located).
+- **Panel encoding.** M. H. Albert, R. Brignall, N. Ruškuc, V. Vatter,
+  *Rationality for subclasses of 321-avoiding permutations*, European J.
+  Combin. 78 (2019) 44–72, [arXiv:1602.00672](https://arxiv.org/abs/1602.00672):
+  the languages $`L_c^\infty`$ (words with the small ascent condition
+  avoiding all shifts of $`(12\cdots c)^c`$, §4), the encoding
+  $`\eta_c`$ and its inverse split map (§§5–6, Observation 5.1,
+  Proposition 6.1), and regularity of $`L^\eta_c`$ (Proposition 6.3).
+- **Logic-to-automata step.** Closure of "regular on marked strings"
+  predicates under Boolean operations and projection is the standard
+  Büchi–Elgot–Trakhtenbrot construction (first-order/monadic second-order
+  definable sets of strings are regular).
+- **Special cases with descents.** Explicit bivariate (size, descents)
+  generating functions are known for single patterns of length at most 3
+  (J.-L. Baril, S. Kirgizov, V. Vajnovszki, Discrete Math. 341 (2018)
+  2608–2615, [arXiv:1803.06706](https://arxiv.org/abs/1803.06706)), for
+  pairs of relations (J.-L. Baril, J. L. Ramírez, Adv. Appl. Math. 149
+  (2023) 102551, [arXiv:2302.12741](https://arxiv.org/abs/2302.12741)) and,
+  per the talk, for single patterns of length 4 (Baril–Mansour–Ramírez–Shattuck).
+  Rationality of these special series is consistent with the claim.
+
+**What this writeup adds:** a regular test, on the panel encoding, of the
+original left-to-right order of a bounded number of marked letters (the
+encoding is entry-to-entry but scrambles positions), which makes every
+first-order-definable unary statistic, in particular the descent
+indicator, trackable; hence rationality of the descent-refined series for
+every nonempty finite basis.
+
+## Reproducibility
+
+The argument is a pure existence proof; there is no bundled computation
+and none is needed (`computation_role: NONE`). No explicit automaton or
+degree bound is given.

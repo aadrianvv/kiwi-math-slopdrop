@@ -3,6 +3,7 @@
 > **Target / Source:** [Self-posed research target](https://mathoverflow.net/q/444770)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-49-3.md)
 
 ---
 
@@ -52,3 +53,9 @@ Indeed, condition on $`B_F`$, subtract bad neighbors by the union bound, and div
 ## Scope and precedent
 
 The original thread's comment as written gives the smaller forbidden length also for even $`k`$, which is correct only when coincident windows are included. Its exact-count approach and reduction via alternate flips are credited, along with standard local-lemma conditioning and dependence-graph ideas; our claim is the specific uniform asymptotic and parity clarification. [Rubinchik–Shur](https://arxiv.org/abs/1505.08043), §§4–5, analyzes individual forbidden words in a calculation about expected distinct palindromes, not simultaneous exclusion of every palindrome at a length. Prior Poisson approximations for rare reflection events exist; the main advance here is the logarithmic error uniform in $`n`$, not the qualitative Poisson regime. Searches using the forum ID and reflection/avoidance terminology found no matching signed-off proof of that exact bound, not a proof of novelty. No claim to a new transfer-matrix method.
+
+## Prior work and what is new (verification campaign)
+
+Source: MathOverflow [444770](https://mathoverflow.net/q/444770) (Zhen Li, April 2023). In the comments, Claude Chaunier reduces the problem to avoiding factors $`u\overline u`$ with $`|u|=\ell`$ for $`k\in\{2\ell-1,2\ell\}`$ and M. Alekseyev proposes the De Bruijn-graph transfer matrix; the only answer (user "1001") converts self-reverse-complement factors into palindromes by flipping alternate letters, takes forbidden length $`2\lceil k/2\rceil`$, and proves $`f_\ell(n)=2^{n(1-2^{-\ell+o(\ell)})+O(2^\ell)}`$. All of this is credited above. For distinct windows and even $`k`$ the forbidden length is $`k+2`$, not $`k`$ (the thread's value is right when a window may be compared with itself); this was confirmed by brute force in the verification campaign. The two-sided conditional-probability estimate is the standard induction of the Lovász local lemma with a matching lower bound, in the spirit of L. Lu and L. A. Székely, [arXiv:0905.3983](https://arxiv.org/abs/0905.3983). What this writeup adds: the parity correction and the explicit uniform bound $`|\log(F_{q,L}(n)/q^n)+Mp|\le8MLp^2`$ (and its two-length version), which sharpens the answer's exponent $`1-2^{-\ell+o(\ell)}`$ to $`\log q-q^{-r}+O(rq^{-2r})`$. A search in December 2026 (arXiv, OEIS, Zenodo, the DNA secondary-structure-avoidance literature, which forbids non-overlapping reverse-complement pairs and is a different constraint) found no earlier statement of this bound.
+
+**Reproducibility.** The proof uses no computation and none is bundled. The verification campaign checked the reduction by brute force for $`k\le7`$, $`n\le14`$ under both conventions, and evaluated $`\log(F_{q,L}(n)/q^n)`$ exactly by the transfer matrix for $`(q,L)\in\{(2,16),(2,17),(3,10),(3,11),(20,4),(20,5),(40,2),(40,3)\}`$ and the two-length cases $`(20;4,5)`$, $`(2;20,21)`$ up to $`n=3000`$: the error $`|\log(F/q^n)+Mp|`$ was between 0.8% and 3.2% of the stated bound in every case (see the review report).

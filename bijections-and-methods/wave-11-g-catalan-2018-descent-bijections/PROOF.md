@@ -1,9 +1,10 @@
 > **ID:** `Wave 11.G` · **Category:** Requested Proof, Bijection or Algorithm
 > **Field:** Permutations, words and enumeration · **Source Year:** 2018
 > **Target / Source:** [Baril–Kirgizov–Vajnovszki, Descent Distribution on Catalan Words, §4](https://kirgizov.link/publications/bkv.pdf#page=15)
-> **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Scope & Prior-Work Credit:** Equidistributions for the three classical avoidance pairs (001,012), (102,201), (101,120) are known; retained contribution is the requested bijections.
+> **Verification Status:** ⚙️ Pure proof; sanity check bundled · Lean 4 not started
+> **Scope & Prior-Work Credit:** The three length/descent equidistributions are Baril–Kirgizov–Vajnovszki's (Discrete Math. 341 (2018), Theorems 4, 7, 8); the contribution is the explicit bijections they ask for in §4. The 001/012 and 101/120 maps follow the source's own first-return decompositions; the 102/201 map needs a rearrangement.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-11-g.md)
 
 ---
 
@@ -15,6 +16,8 @@ descents, between the avoidance classes in the pairs
 $`001,012`$; $`102,201`$; and $`101,120`$. Enumerative equality
 and the first-return recurrences below are prior. The new
 claim is a direct reversible construction for each pair.
+
+**Statement.** A Catalan word is $`w_1\cdots w_n`$ with $`w_1=0`$ and $`0\le w_{i+1}\le w_i+1`$; $`w`$ contains a pattern $`p`$ (here of length three, letters $`0,1,2`$) if some subsequence $`w_{i_1}w_{i_2}w_{i_3}`$ satisfies $`w_{i_r}<w_{i_s}`$, $`=`$, $`>`$ exactly when $`p_r<p_s`$, $`=`$, $`>`$; $`\mathrm{des}(w)=\#\{i:w_i>w_{i+1}\}`$. Source question ([Baril–Kirgizov–Vajnovszki, *Descent distribution on Catalan words avoiding a pattern of length at most three*, Discrete Math. 341 (2018) 2608–2615, arXiv:1803.06706](https://arxiv.org/abs/1803.06706), §4 "Final remarks"): by their Theorems 4, 7 and 8, for each $`n`$ and $`k`$ the Catalan words of length $`n`$ with $`k`$ descents avoiding $`p`$ and those avoiding $`q`$ are equinumerous for $`(p,q)=(001,012),(102,201),(101,120)`$, and "a natural question that arises is to find a constructive bijection between the two sets". **Claim:** the maps below ($`001\to012`$, $`\Phi:101\to120`$, $`\Psi:102\to201`$) are bijections $`C_n(p)\to C_n(q)`$ preserving the number of descents, for every $`n\ge0`$.
 
 Use zero-based Catalan words, and write $`u^+=u+1`$
 (letterwise), so every nonempty word has the unique first-return
@@ -102,14 +105,38 @@ The nonconstant binary case has precisely
 $`\mathrm{des}(u)+1+\mathrm{des}(b)+[b\ne\epsilon]`$
 descents on both sides.
 
-## Prior-work distinction
+## Prior work and what is new
 
-The 2018 article proves equality of the bivariate series, not
-these maps. [Baril–González–Ramírez (2024), §4.2](https://jl.baril.u-bourgogne.fr/BGR.pdf#page=6)
+The 2018 article proves equality of the bivariate series by first-return
+functional equations (its Theorems 4, 7, 8, whose grammars are used above),
+not by these maps. [Baril–González–Ramírez, *Last symbol distribution in pattern avoiding Catalan words*, Math. Comput. Sci. 18 (2024), art. 1, §4.2](https://jl.baril.u-bourgogne.fr/BGR.pdf#page=6)
 gives a composition bijection for 001-avoiders by **last letter**;
-it does not assert these three size/descent maps. The 2023
-ordered-pair-of-relations paper
-(https://doi.org/10.1016/j.aam.2023.102551) gives maps on other,
-often multiple-pattern, classes, not the three singleton avoidance
-equivalences in §4 of the 2018 article in the sections checked.
-Priority is not certified.
+it does not assert these three size/descent maps. [Baril–Ramírez, *Descent distribution on Catalan words avoiding ordered pairs of relations*, Adv. Appl. Math. 149 (2023) 102551](https://doi.org/10.1016/j.aam.2023.102551)
+gives descent-preserving maps on other, mostly multiple-pattern, classes, not the three
+single-pattern equivalences of §4 of the 2018 article. Baril–Mansour–Ramírez–Shattuck,
+*Catalan words avoiding a pattern of length four*, Contrib. Discrete Math. 21(2) (2026) 19–56
+([doi:10.55016/g3gszf44](https://doi.org/10.55016/g3gszf44)), §2, define as an auxiliary step a
+recursive bijection between Catalan words with no two equal adjacent letters avoiding 213
+and 312 (1-based, i.e. 102 and 201 here); it is not stated to preserve descents and is a
+different map from $`\Psi`$. No earlier explicit descent-preserving bijection for any of the
+three pairs was found (searches in the [review report](../../review/reports/wave-11-g.md)).
+What this writeup adds: the three explicit maps. The $`001\to012`$ and $`101\to120`$ maps are
+the bijections induced by the source's own first-return decompositions (for 101/120 the
+two grammars differ only by exchanging the children); the $`102\to201`$ map $`\Psi`$, where the
+grammars differ, is the substantive construction.
+
+## Reproducibility
+
+The proofs above are self-contained. A sanity check,
+[`checks/check_bijections.py`](checks/check_bijections.py) (standard library only), enumerates
+all Catalan words of length $`n\le N`$, implements the three maps exactly as defined above
+(and $`\Phi^{-1}`$), and checks that each map sends $`C_n(p)`$ into $`C_n(q)`$, preserves
+descents, is injective, and has image of size $`|C_n(q)|`$:
+
+```
+python3 checks/check_bijections.py      # n <= 11, ~2 s
+python3 checks/check_bijections.py 13   # n <= 13, ~20 s
+```
+
+Every line ends in `bijective, des-preserving`; the class sizes are $`2^{n-1}`$,
+$`F_{2n-1}`$ and $`(3^{n-1}+1)/2`$ as in the source. Role: SANITY-ONLY.

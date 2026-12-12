@@ -22,6 +22,8 @@ def notice(r, lean):
     if r["campaign"] == "yes":
         who += (" as part of a large-scale rapid publication campaign preceding the public"
                 " release of this collection")
+    if r.get("scope"):
+        return f"{HEAD} There is partial overlap with {who}. {r['scope']}"
     s = (f"{HEAD} This result was also obtained independently by {who}. The present proof was"
          " developed independently under a research workflow prioritizing mathematical review,"
          " reproducibility, and formal verification over speed of publication.")
@@ -46,6 +48,8 @@ def main():
         d = f"{int(t[8:10])} {MONTH[t[5:7]]} {t[:4]}"
         note = (f"Independent overlapping work: {r['who']}, {r['ref']} (made public {d}, before this"
                 " collection's public release). Notice in the proof file.")
+        if r.get("scope"):
+            note = f"Partial overlap: {r['who']} (made public {d}). {r['scope']}"
         if c[col["parallel_note"]] != note:
             c[col["parallel_note"]] = note; cat[idx[r["id"]]] = "\t".join(c); print(f"catalog {r['id']}: parallel_note")
         p = ROOT / c[col["path"]]

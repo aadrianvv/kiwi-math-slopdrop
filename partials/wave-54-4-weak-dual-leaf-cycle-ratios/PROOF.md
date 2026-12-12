@@ -4,6 +4,7 @@
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Scope & Prior-Work Credit:** Credits source §5 path/star/broom duals; retained scope is the joint fixed-leaf asymptotic outside inherited cases.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-54-4.md)
 
 ---
 
@@ -195,3 +196,9 @@ Odd sets containing the hub but not that leaf still number
 $`\Theta_\ell(N^\ell)`$. Even sets containing the hub must include
 the whole marked arm, so there are $`O_\ell(N^{\ell-1})`$ of those,
 and even sets missing the hub contribute at most $`O_\ell(N^2)`$.
+
+## Prior work and what is new
+
+- **Source.** A. Higashitani and N. Matsumoto, *The ratio of the numbers of odd and even cycles in outerplanar graphs*, Discrete Math. 346(4) (2023) 113285, arXiv [2105.02361](https://arxiv.org/abs/2105.02361). §5 (Concluding remarks): "It is a natural open problem to evaluate the ratio for 2-connected outerplanar graphs with other dual trees. In particular, it is of interest to evaluate the ratio using the number of leaves of a dual tree." Their results used or matched here: the cycle–subtree correspondence (proof of Theorem 3.1); Theorem 3.2 ($`c_o/c_e\le`$ number of odd chords when $`\partial G`$ is even and an even chord exists); Proposition 2.1(2), whose graphs $`L_m`$ have a path as weak dual and $`c_e/c_o=(m-1)/2`$, i.e. the case $`\ell=2`$ of the lower bound $`c_e/c_o=\Omega(N^{\lfloor\ell/2\rfloor})`$; Propositions 3.3–3.4 (path and star duals).
+- **Standard ingredients.** A subtree of a tree is determined by its leaf set, and a tree with $`\ell`$ leaves has $`O_\ell(N^\ell)`$ subtrees; the even-interval count via prefix parities. These are elementary and not credited to a specific source.
+- **What this writeup adds.** For every fixed number $`\ell\ge2`$ of weak-dual leaves: the exact growth orders $`\Theta_\ell(N^{\ell-2})`$ and $`\Theta_\ell(N^{\lfloor\ell/2\rfloor})`$ of the two maximal ratios (upper bounds by injections on marked subtrees, matching spider and double-spider constructions), the leading constant $`2/\ell^{\ell-1}`$ of the first for $`\ell\ge3`$, and the $`\Theta(N)`$ order of the first when the outer face is even. Not addressed: the leading constant of $`\max c_e/c_o`$, exact finite maxima, and bounds for individual dual trees. No later work on the leaf-count question was found (verification campaign, December 2026).

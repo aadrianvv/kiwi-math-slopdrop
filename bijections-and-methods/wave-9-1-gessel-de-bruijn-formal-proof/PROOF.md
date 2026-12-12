@@ -1,15 +1,18 @@
 > **ID:** `Wave 9.1` · **Category:** Requested Proof, Bijection or Algorithm
 > **Field:** Permutations, words and enumeration · **Source Year:** 2022
-> **Target / Source:** [Gessel, ECA 2022 S3I8, question 1](https://people.brandeis.edu/~gessel/homepage/papers/miki2.pdf#page=6)
-> **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Scope & Prior-Work Credit:** Identity is classical (Gessel); retained contribution is the requested formal Gaussian-coefficient proof.
+> **Target / Source:** [Gessel, ECA 2022 S3I8, question 1](https://ecajournal.haifa.ac.il/Volume2022/ECA2022_S3I8.pdf#page=3)
+> **Verification Status:** ⚙️ Pure proof; sanity check bundled · Lean 4 not started
+> **Scope & Prior-Work Credit:** The identity is de Bruijn's (*Asymptotic Methods in Analysis*, p. 71), quoted by Gessel; the contribution is the requested purely formal proof (formal Gaussian moments plus a unit-shift uniqueness argument). The same proof route is outlined in a public task description of 1 Dec 2026 and written out in a later Zenodo record (see Prior work).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-9-1.md)
 
 ---
 
 # A formal-power-series proof of de Bruijn's Stirling coefficient identity
 
-**Wave 9 #1, complete proof draft, not externally reviewed.** The identity is classical; the target is Gessel's request for a proof using formal power series only. See [Gessel, On Miki's identity, equation (12)](https://people.brandeis.edu/~gessel/homepage/papers/miki2.pdf#page=6) and [Gessel's problem slides](https://people.brandeis.edu/~gessel/homepage/slides/Enum%20comb%20probs%20slides.pdf#page=63).
+**Wave 9 #1, complete proof draft, not externally reviewed.** The identity is classical; the target is Gessel's request for a proof using formal power series only. See [T. Mansour, Interview with Ira Gessel, *Enumerative Combinatorics and Applications* 2:2 (2022), Interview #S3I8, p. 3, problem (1)](https://ecajournal.haifa.ac.il/Volume2022/ECA2022_S3I8.pdf#page=3) and [Gessel's slides *Problems in Enumerative Combinatorics*, "A Bernoulli number identity", pp. 62–64](https://people.brandeis.edu/~gessel/homepage/slides/Enum%20comb%20probs%20slides.pdf#page=62).
+
+**Statement (the source's question).** Gessel (interview, problem (1)): let $`\sum_{n\ge1} v_n x^n/n!`$ be the compositional inverse of $`\sqrt{2x-2\log(1+x)}`$ and $`B(x)=\sum_{k\ge2}B_k x^{k-1}/(k(k-1))`$; "by computing the asymptotic expansion for the gamma function in two different ways, de Bruijn showed that $`\sum_{k\ge0}2^{-k}v_{2k+1}x^k/k!=e^{B(x)}`$. Is there a formal power series proof?" Conventions below: the square root is the branch with linear coefficient $`+1`$; $`B_k`$ are defined by $`u/(e^u-1)=\sum B_k u^k/k!`$ (the sum defining $`B(x)`$ starts at $`k=2`$, so the sign of $`B_1`$ is irrelevant). **Theorem.** The displayed identity holds in $`\mathbb{Q}[[x]]`$, and the proof below uses only operations on formal power series over $`\mathbb{Q}`$ (a linear functional on polynomials, substitution, formal exp/log, formal differentiation, and coefficientwise polynomial identities in an auxiliary parameter). (An earlier version of this file cited Gessel's paper *On Miki's identity for Bernoulli numbers*, eq. (12), as a source; that paper does not contain this identity.)
 
 Let u(z) be the unique formal series with linear coefficient 1 satisfying u(z)^2=2(z−log(1+z)); write its compositional inverse as v(y)=Σ v_j y^j/j!. Put B(x)=Σ_{j≥2} B_j x^(j−1)/(j(j−1)), with Bernoulli numbers from u/(e^u−1). The claim is
 
@@ -69,4 +72,20 @@ Write n=x^(−1) as formal notation and b(n)=B(1/n). Its second derivative in n 
 
 This is exactly the second derivative of (n+1/2)log(1+1/n)−1. Both undifferentiated series have zero terms in n^0 and all positive powers, so the second derivative is injective on their space and they coincide. Thus B satisfies (*). Finally if two solutions of (*) with constant term zero differ first at a x^k, k≥1, the difference of the two left-hand sides begins at k a x^(k+1); it cannot be zero. Therefore log J=B, proving the claimed identity.
 
-**Scope and prior work.** This is a proof of the requested formal identity, not a new identity, new asymptotic expansion, or claim of priority. The polynomial-moment functional is standard. Exact-phrase searches and Gessel's published question were consulted; priority of this particular algebraic proof still needs cross-checking against more recent formal and saddle-point literature.
+## Prior work and what is new
+
+- **The identity** is not new: it is de Bruijn's, *Asymptotic Methods in Analysis* (North-Holland 1958; Dover 1981), p. 71 (location given by Gessel, [MathOverflow answer 471184](https://mathoverflow.net/a/471184), May 2024), obtained by expanding $`\Gamma`$ asymptotically in two ways. Lagrange-inversion formulas for the coefficients $`v_{2k+1}`$ as Stirling coefficients are in Brassesco–Méndez, *The asymptotic expansion for the factorial and Lagrange inversion formula*, [arXiv:1002.3894](https://arxiv.org/abs/1002.3894), and Paris, [arXiv:1405.3423](https://arxiv.org/abs/1405.3423); in both the identification with the Bernoulli exponential goes through the analytic Stirling expansion.
+- **Ingredients that are standard:** the Gaussian moment functional $`E`$ with $`E[(\partial_z-z)F]=0`$ (Wick/Stein identity); the fact that the Stirling–Bernoulli series solves the unit-shift equation coming from $`\Gamma(n+1)=n\Gamma(n)`$ (§3 is a formal version of this classical computation); uniqueness of normalised solutions of the shift equation.
+- **What this writeup adds:** a proof of de Bruijn's identity entirely inside $`\mathbb{Q}[z][[t]]`$, answering Gessel's question: the formal change of variables of §1, the identification $`I=J(t^2)`$ via the inverse root, and the exact affine substitution of §2 giving the shift equation $`(*)`$ for the inverse-series side without any asymptotics.
+- **Same proof route elsewhere.** A public research-task description, [the-omega-institute/trureturing issue #37958](https://github.com/the-omega-institute/trureturing/issues/37958) (opened 1 Dec 2026), outlines the same route (Gaussian moment functional, change-of-variable rule, inverse-root substitution, affine shift $`t\mapsto t/(1+t)`$, Bernoulli shift, uniqueness) and reports unpublished Lean declarations; it contains no written proof. A full write-up of the same proof is in Z. He, *A purely formal proof of de Bruijn's Bernoulli identity for inverse series*, Zenodo [10.5281/zenodo.25029518](https://doi.org/10.5281/zenodo.25029518), a later record (created 10 Dec 2026, 23:13 UTC, after this collection's public release; single version).
+- No earlier formal-power-series proof was found (searches recorded in the [review report](../../review/reports/wave-9-1.md)).
+
+## Reproducibility
+
+The proof uses no computation. A sanity check, [`checks/check_de_bruijn_identity.py`](checks/check_de_bruijn_identity.py) (exact rational arithmetic, standard library plus `sympy.bernoulli`), computes the inverse series and verifies both the identity and the shift equation $`(*)`$ through $`x^{13}`$:
+
+```
+python3 checks/check_de_bruijn_identity.py
+```
+
+Expected output (under one second): two lines ending in `True`, and the coefficients `1, 1/12, 1/288, -139/51840, -571/2488320, …` (the Stirling coefficients). Role: SANITY-ONLY.

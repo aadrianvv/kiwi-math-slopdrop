@@ -4,6 +4,7 @@
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-53-8.md)
 ---
 
 # 53.08 | Which graded sets admit a symmetric interval enumerator?
@@ -18,6 +19,8 @@ statement** in a classification valid for arbitrary finite sets and
 show exactly when our constructed polynomial has the stronger lift.
 We do not claim the general three-variable problem or the $`\nu`$-Tamari
 Conjecture 3.
+
+> **Verification campaign note (scope).** Problem 2 (arXiv:2604.00245v1, §5.2, p. 26) asks for a partial order on the triangular Dyck paths of $`\lambda`$ whose interval polynomial (32) is symmetric and Schur positive, and the authors add at once: "what we actually want is for the polynomial to be equal to some Schur positive function $`A_\lambda`$ expanded in $`(q,t,1)`$". The order constructed below is a rooted tree built from the statistic alone; it uses no relation between the paths. It satisfies the literal two-variable wording of Problem 2. It does not meet the authors' stated aim: its polynomial has only one-row Schur terms, while $`A_{(2,1)}=s_3+s_{11}`$ (eq. (31)) gives $`A_{(2,1)}(q,t,1)`$ a term $`s_{11}(q,t)`$; for $`\lambda=(2,1)`$ the area counts are $`(m_0,\dots,m_3)=(1,2,1,1)`$, so by the last section no Schur-positive lift exists at all.
 
 **Theorem.** Let $`X\ne\varnothing`$ be finite and give it a statistic
 $`\sigma:X\to\mathbb Z_{\ge0}`$. Let $`m_j=|\sigma^{-1}(j)|`$.
@@ -97,3 +100,9 @@ $`\lambda`$ has more than one removable corner, $`m_0=1<m_1`$
 for a sim-sym tableau. Thus this same tree construction cannot be
 promoted to the stronger form even on ordinary small examples.
 This obstruction concerns our polynomial, not all partial orders.
+
+## Prior work and what is new
+
+- Source: L. Le Mogne and V. Pons, *Deficit and $`(q,t)`$-symmetry in triangular partitions*, [arXiv:2604.00245](https://arxiv.org/abs/2604.00245) (v1, 31 Mar 2026), Problem 2 and the note after it; Proposition 5.4 there shows that the $`\nu`$-Tamari order fails for $`\lambda=(4,3,1)`$ on every sim-sym tableau. Definitions used: triangular Dyck paths of $`\lambda`$ are the subpartitions $`\mu\subseteq\lambda`$, $`\mathrm{area}_\lambda(\mu)=|\lambda|-|\mu|`$ (§2.3), and $`\theta`$ is sim-sym when $`A_\theta(q,t)=A_\lambda(q,t)`$ (Def. 3.8), which is symmetric.
+- Ingredients: the branching rule $`s_\lambda(x_1,\dots,x_{n-1},1)=\sum_{\mu}s_\mu(x_1,\dots,x_{n-1})`$ over $`\mu`$ interlacing $`\lambda`$ (standard; e.g. Macdonald, *Symmetric functions and Hall polynomials*, I.5) and the linear independence of Schur polynomials in two variables.
+- What this note adds: the existence criterion for an arbitrary graded finite set, the explicit tree order and its Schur expansion, and the criterion $`m_0\ge m_1\ge\cdots`$ for a Schur-positive lift of that polynomial. All are elementary. No later work on Problem 2 was found.

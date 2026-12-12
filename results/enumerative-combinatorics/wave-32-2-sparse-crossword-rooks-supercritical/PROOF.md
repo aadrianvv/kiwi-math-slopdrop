@@ -2,14 +2,26 @@
 > **Field:** Permutations, words and enumeration · **Source Year:** 2026
 > **Target / Source:** [arXiv:2609.03081 Q4.3](https://arxiv.org/abs/2609.03081)
 > **Verification Status:** 🖥️ Computer-assisted proof; computation bundled ([`checks/crossword_sparse_second_order.py`](checks/crossword_sparse_second_order.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** Credits Chengyu Li’s bounded k/sqrt(n) window and -27/50 constant; retained scope is uniform intermediate density (sqrt(n) << k << n) and cubic coefficient.
+> **Scope & Prior-Work Credit:** Answers, on the logarithmic scale, the clause "n ≪ k ≪ n²" of Lewis–Won Question 4.3 (log M ~ k log(n²/k)), and extends A. C. Li's sparse estimates (Zenodo [10.5281/zenodo.22554171](https://doi.org/10.5281/zenodo.22554171), Sept 2026: relative sandwich e^{±Ck²/n} for k ≤ cn, the constant −27/50 and the limit for k/√n → λ < ∞) to a uniform second-order expansion for 1 ≤ k ≤ cn (−27/50 is Li's), a cubic coefficient 9279/61250 (computer-assisted triple count), a variational rate at small linear density, the first-order k = Θ(n) asymptotic and existence (not evaluation) of the dense rate.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-32-2.md)
 
 ---
 
 # Mean crossword rook counts from dilute corrections to intermediate density
 
 **Scope.** Complete intermediate-regime clause, on the logarithmic scale, and substantial sparse-regime refinements to Lewis–Won, [Question 4.3](https://arxiv.org/html/2609.03081#S4.SS3). Extends the sparse estimate of Alex Chengyu Li ([preprint, Zenodo](https://doi.org/10.5281/zenodo.22554171), §§2–4) beyond its bounded $`k/\sqrt n`$ window. The constant $`-27/50`$ and its bounded-window interpretation are due to Li; this draft proves uniform extension and error control, not a new value for that constant. The fixed positive black fraction has a variational rate in the last section, not an explicit evaluation.
+
+## Source question and summary of what is proved
+
+A *crossword grid* is an $`n\times n`$ array of black and white cells; a *word* is a maximal run of white cells in a row (across) or column (down); a *complete rook placement* is a set of white cells meeting every word exactly once. Write $`T(n,k)`$ for the number of pairs (grid with exactly $`k`$ black cells, complete placement on it) and $`M(n,k)=T(n,k)/\binom{n^2}{k}`$ for the mean number of placements of a uniformly random grid with $`k`$ black cells. Lewis and Won ([arXiv:2609.03081](https://arxiv.org/abs/2609.03081), §4.3, Question 4.3 and the paragraph after it) ask for the expected number of placements, note that $`M(n,k)\sim n!(n/36)^k`$ should hold for fixed $`k`$ and perhaps for $`k=o(\sqrt n)`$, and ask "What is the average number of rook placements in this regime [$`k=o(n)`$]? What can be said when $`n\ll k\ll n^2`$ or when $`k=\Theta(n^2)`$?" This file proves:
+
+1. (Theorem below) for an absolute $`c>0`$ and uniformly in $`1\le k\le cn`$, $`\log\bigl(M(n,k)/(n!(n/36)^k)\bigr)=-\tfrac{27k^2}{50n}+O(k/n+k^2/n^{3/2}+k^3/n^2)`$, and the same for the number $`A(n,k)`$ of ASMs with $`k`$ entries $`-1`$ normalized by $`n!n^{3k}/(36^kk!)`$;
+2. the third-order refinement with cubic coefficient $`9279/61250`$ (uses the computer count 13,140);
+3. a variational formula for $`\lim n^{-1}\log\bigl(M(n,k)/(n!(n/36)^k)\bigr)`$ when $`k/n\to\lambda`$ with $`\lambda`$ in a small interval $`(0,c)`$;
+4. $`\log M(n,k)\sim k\log(n^2/k)`$ whenever $`k/n\to\infty`$ and $`k/n^2\to0`$ (the source's clause $`n\ll k\ll n^2`$, on the logarithmic scale);
+5. $`\log M(n,k)=(n+k)\log n+O(n)`$ uniformly for $`\lambda_-n\le k\le\lambda_+n`$;
+6. for $`k/n^2\to\rho\in[0,1]`$, existence of $`\lim n^{-2}\log M(n,k)=s(\rho)-H(\rho)`$ with $`s`$ the concave majorant of finite-board data; $`s`$ is not evaluated.
 
 ## Theorem
 
@@ -89,9 +101,11 @@ The lower-bound sum is the matching partition function $`Z_k`$ of the complete g
 
 proves the theorem.
 
-## Prior and verification
+## Prior work and what is new
 
-Li proves the $`e^{O(k^2/n)}`$ relative sandwich, the $`k=o(\sqrt n)`$ equivalent, and the limit with coefficient $`-27/50`$ for $`k/\sqrt n\to\lambda<\infty`$, using component decomposition and the same two leading weights. The exact coefficient with a uniform remainder for unbounded $`k/\sqrt n`$ is not in that preprint (checked §§1, 3–4). The distinct arguments above are normalization by the true all-cross count, keeping the boundary penalty for *every* irregular single in the upper bound, and estimating the full lower assembly by a matching partition recurrence. Related initial-fixed-$`k`$ ASM counting and component tools are not new here. Other crossword result claimants (IsItSolved, trureturing, Davis, OpenVersions) address different questions or restricted configurations in the searches located. Priority is not certified.
+*Credits (verification campaign).* A. C. Li, "Uniform Sparse Asymptotics for Crossword Rook Placements", Zenodo [10.5281/zenodo.22554171](https://doi.org/10.5281/zenodo.22554171) (v1, created 6 Sept 2026): Theorem 1.1 ($`e^{-Ck^2/n}\le A/D,\ T/D\le e^{Ck^2/n}`$ for $`1\le k\le cn`$, and $`M\sim n!(n/36)^k`$ for $`k=o(\sqrt n)`$), Theorem 1.2 (limit $`e^{-27\lambda^2/50}`$ for $`k/\sqrt n\to\lambda<\infty`$), Lemma 4.1 ($`a_{5,2}=44`$), the marked row–column component decomposition, and Proposition 5.4 (existence probability at fixed density). Lewis–Won [arXiv:2609.03081](https://arxiv.org/abs/2609.03081), Proposition 3.1: ASMs with $`-1`$s at the black cells are exactly the complete placements on sparse grids with no boundary black cell; this is what makes every lower-bound configuration below (crosses, doubles, triples, diamonds) a valid grid-placement pair. The fixed-$`k`$ asymptotic $`A(n,k)\sim n!n^{3k}/(36^kk!)`$ via contracted ASMs is due to Cori, Duchon and Le Gac (ALEA 2010 slides, cited by Li as Le Gac 2011; not opened by the campaign). *What this writeup adds:* the exact coefficient of $`k^2/n`$ with a uniform remainder for all $`1\le k\le cn`$ (Li has only $`\Theta(k^2/n)`$ there), the cubic coefficient, the small-linear-density rate, the $`n\ll k\ll n^2`$ and $`k=\Theta(n)`$ asymptotics and the dense-rate existence statement; none of these is in Li's note or in the source.
+
+*Original paragraph.* Li proves the $`e^{O(k^2/n)}`$ relative sandwich, the $`k=o(\sqrt n)`$ equivalent, and the limit with coefficient $`-27/50`$ for $`k/\sqrt n\to\lambda<\infty`$, using component decomposition and the same two leading weights. The exact coefficient with a uniform remainder for unbounded $`k/\sqrt n`$ is not in that preprint (checked §§1, 3–4). The distinct arguments above are normalization by the true all-cross count, keeping the boundary penalty for *every* irregular single in the upper bound, and estimating the full lower assembly by a matching partition recurrence. Related initial-fixed-$`k`$ ASM counting and component tools are not new here. Other crossword result claimants (IsItSolved, trureturing, Davis, OpenVersions) address different questions or restricted configurations in the searches located. Priority is not certified.
 
 ## Third-order extension and the $`n^{2/3}`$ scaling limit
 
@@ -106,7 +120,7 @@ The uniform expansion can be sharpened to
 
 In particular the equivalent retaining both exponential terms holds for $`k=o(n^{3/4})`$. When $`k/n^{2/3}\to\lambda<\infty`$, the mean divided by $`n!(n/36)^k e^{-27k^2/(50n)}`$ tends to $`e^{(9279/61250)\lambda^3}`$. This also holds for the ASM count with normalization $`n!n^{3k}/(36^k k!)`$.
 
-**Triple activity.** For $`h=3,D=2`$ one has $`\ell=\delta=0`$ and $`u=v=7`$. The ordered count is 13,140, computed by the finite, exact replay in $`\texttt{Checks/crossword\_sparse\_second\_order.py}`$ in two ways. The first enumerates alternating row vectors with partial column sums in $`\{0,1\}`$ and final column sums one. The second runs backward through interlacing subsets for each row's cumulative column sums; a deletion between consecutive subsets counts one minus. The two enumerators independently filter for three minuses and connected support. These are exhaustive finite sums defining the constant, with no numerical cutoff in the theorem. Thus the normalized triple activity is
+**Triple activity.** For $`h=3,D=2`$ one has $`\ell=\delta=0`$ and $`u=v=7`$. The ordered count is 13,140, computed by the finite, exact replay in [`checks/crossword_sparse_second_order.py`](checks/crossword_sparse_second_order.py) in two ways. The first enumerates alternating row vectors with partial column sums in $`\{0,1\}`$ and final column sums one. The second runs backward through interlacing subsets for each row's cumulative column sums; a deletion between consecutive subsets counts one minus. The two enumerators independently filter for three minuses and connected support. These are exhaustive finite sums defining the constant, with no numerical cutoff in the theorem. Thus the normalized triple activity is
 
 ```math
 \eta=\frac{13140\cdot36^3}{(7!)^2}=\frac{5913}{245}.
@@ -285,3 +299,24 @@ For any fixed $`0<\lambda_-\le\lambda_+<\infty`$, uniformly for $`\lambda_- n\le
 The word-length upper bound used for the intermediate regime proves the upper inequality. For the lower, choose a fixed diamond of size $`m=2t+1`$ whose number $`a=t^2`$ of negatives satisfies $`a/m>2\lambda_+`$. Put $`s=\lfloor k/a\rfloor`$, so $`ms<n/2`$, and inflate by $`s`$ as in the intermediate-regime construction. At most $`a-1`$ remaining blacks fit in a reserved diagonal block of constant side (depending only on $`a`$), via the exact ASM filler. Use a third, all-white diagonal block of side $`v=n-ms-O(1)`$, and let it have any ordinary permutation of rooks. Off-diagonal cells are white; no new words appear by the same gluing argument. Thus
 $`\log T\ge(m+2a)\log(s!)+\log(v!)=(n+2k)\log n+O_{\lambda_-,\lambda_+}(n)`$
 because $`s,v=\Theta(n)`$. The binomial denominator has logarithm $`k\log n+O_{\lambda_-,\lambda_+}(n)`$, giving the result. Determining the order-$`n`$ correction for arbitrary positive $`k/n`$, outside the small-linear analysis above, is not asserted.
+
+## Reproducibility
+
+Role of the computation: **MIXED**. The count 13,140 of connected $`7\times7`$ ASMs with three entries $`-1`$ is **THEOREM-CRITICAL** for the third-order extension (it fixes $`\eta=5913/245`$ and the cubic coefficient $`9279/61250`$). The main Theorem uses only $`a_{5,2}=44`$, which is also proved by hand above (and is Li's Lemma 4.1). The other blocks of the script are **SANITY-ONLY**: the crossword/ASM identity $`\sum_{\text{sparse interior }B}|\mathrm{RP}(G_B)|=A(n,h)`$ for $`2\le n\le 6`$, $`h\le2`$; a sympy series check that the small-linear-density rate expands as $`-\tfrac{27}{50}x^2+\tfrac{9279}{61250}x^3`$, consistent with the sparse expansion; and a final block ("skew-merged obstruction template counts") that does not concern this entry.
+
+```
+cd results/enumerative-combinatorics/wave-32-2-sparse-crossword-rooks-supercritical
+python3 checks/crossword_sparse_second_order.py
+```
+
+Dependencies: Python ≥ 3.10 (`int.bit_count`), `sympy`. Runtime about 7 s. Expected output (all assertions pass, exit 0):
+
+```
+Connected clean counts: 1 44 pair activity: 99/25
+Independent 7x7 connected triple counts: [13140, 13140] triple activity: 5913/245 cubic coefficient: 9279/61250
+Verified crossword/ASM aggregate identity: 1187 grids
+Independent series expansion of the linear-density rate: 9279*x**3/61250 - 27*x**2/50
+Extreme-minimal skew-merged obstruction template counts: [5, 17, 5, 16, 5, 16, 28, 34]
+```
+
+The two enumerators of the theorem-critical count are exhaustive and exact: `asms(7,3)` generates every $`7\times7`$ matrix whose rows alternate $`+1,-1,\dots,+1`$ with partial column sums in $`\{0,1\}`$ and final column sums $`1`$ (that is, every ASM) with exactly three $`-1`$s; `triangles(7,3)` generates the same set independently from monotone-triangle (interlacing) data; `connected` tests connectivity of the row–column support graph.

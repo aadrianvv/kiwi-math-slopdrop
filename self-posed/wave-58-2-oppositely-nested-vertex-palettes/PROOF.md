@@ -2,7 +2,9 @@
 > **Field:** Graphs, algorithms and games · **Source Year:** —
 > **Target / Source:** [Self-posed research target](https://mathoverflow.net/q/516673)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
+> **Scope & Prior-Work Credit:** Two-sided extension of D. Tague's nested-minimizer theorem for one-sided exact lists (Zenodo 10.5281/zenodo.23018085, 28 Sep 2026, Thm. 1.1 and Cor. 4.4; MO 516673). The compression and its fiber argument are Tague's uncrossing applied on both sides, and the statement also follows from Tague's theorem by a pendant-vertex reduction (see Prior work).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED (the statement is a short consequence of Tague's 2026 theorem, see Prior work) — [report](../../review/reports/wave-58-2.md)
 
 ---
 
@@ -71,12 +73,36 @@ strictly decreases whenever a compression changes a palette. Applying
 any available nontrivial compression until no such pair remains gives
 initial and final segments as stated, independent of the order used.
 
-## Prior-work boundary
+## Prior work and what is new
 
-[Tague's MathOverflow question MO516673](https://mathoverflow.net/q/516673)
-states the exact-degree, one-sided theorem with a proof linked, and
-[his companion Lean repository](https://github.com/DMDTague/ExactListEdgeLabelings)
-formalizes one-sided uncrossing and nested minimizers. The elementary
+- **Tague's theorem.** D. Tague, *Exact list-edge labelings of bipartite
+  multigraphs: uncrossing, nested minimizers, and a 2-factor criterion for
+  equality*, Zenodo [10.5281/zenodo.23018085](https://doi.org/10.5281/zenodo.23018085)
+  (v1.0.0, created 28 Sep 2026), Theorem 1.1: with lists only on the left,
+  $`|L_x|=\deg x`$, the count is minimized by nested lists; Corollary 4.4
+  extends uncrossing monotonicity to lists of size $`\ge\deg x`$ ("slack").
+  His uncrossing of the supports of two labels $`a,b`$ into $`A\cup B`$ and
+  $`A\cap B`$ is exactly the $`X`$-side compression above, and his Lemma 4.1
+  (paths, even cycles, the left–left path with counts $`0`$ or $`1`$ versus
+  $`0`$) is the fiber argument above restricted to one side. The question
+  is posted as [MathOverflow 516673](https://mathoverflow.net/q/516673)
+  (4 Nov 2026), and the Lean formalization as Zenodo
+  [10.5281/zenodo.23017269](https://doi.org/10.5281/zenodo.23017269).
+- **Reduction to Tague's theorem.** The two-sided statement also follows
+  from Tague's Theorem 1.1 with Corollary 4.4. If some $`s_x<\deg x`$ every
+  count is zero. Otherwise, for each $`y\in Y`$ add a new left vertex
+  $`z_y`$ joined to $`y`$ by $`K-s_y`$ parallel edges, with exact list
+  $`[K]\setminus L_y`$. These edges use up exactly the colors outside
+  $`L_y`$ at $`y`$, so every two-sided assignment $`L`$ has
+  $`N(L)\prod_y(K-s_y)!`$ admissible one-sided labelings of the enlarged
+  graph (left lists $`L_x`$ with slack, and $`[K]\setminus L_y`$). Tague's
+  minimizer for the enlarged graph is the nested system determined by the
+  list sizes $`s_x`$ and $`K-s_y`$: final segments of $`[K]`$; reversing
+  the colors, this is $`L_x=[s_x]`$ and $`L_y=\{K-s_y+1,\ldots,K\}`$,
+  i.e. the oppositely nested assignment.
+- **What this writeup adds.** The explicit two-sided statement with a
+  common palette $`[K]`$ and arbitrary sizes, a direct proof by two-sided
+  compression, and the single-step equality criterion. The elementary
 two-color reconfiguration technique is classical. Our scope is the
 simultaneous two-sided minimization at fixed palette size, with arbitrary
 local sizes; we neither claim the posted one-sided theorem as new nor

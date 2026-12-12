@@ -2,12 +2,28 @@
 > **Field:** Permutations, words and enumeration · **Source Year:** 2022
 > **Target / Source:** [Giuliani–Lipták–Masillo (ICTCS 2022)](https://ceur-ws.org/Vol-3284/4242.pdf)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/check-binary-clustered-conjectures.py`](checks/check-binary-clustered-conjectures.py), [`checks/check-binary-clustered-trimming.py`](checks/check-binary-clustered-trimming.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** Credits ICTCS 2022 for ascending/single-b cases; retained scope is full binary classification and qualitative fixed-k finiteness.
+> **Scope & Prior-Work Credit:** Proves Conjectures 1–3 of Giuliani–Lipták–Masillo (ICTCS 2022) for binary fully clustered words (Conjecture 3 for n ≥ 4; it is false at n = 3). The ascending and single-b cases, the minimum nice position and Propositions 6–7 are the source's; reflection, central witnesses and the missing-position arguments are new here. The fixed-k finiteness of their Conjecture 4 is **not** proved in this file (the "companion finiteness note" mentioned below is not in the repository).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** SCOPE-CHANGED (Conjecture 4 removed from the claimed scope; one step completed) — [report](../../../review/reports/wave-50-4.md)
 
 ---
 
 # The first three binary nice-position conjectures
+
+## Statement
+
+Alphabet $`a<b`$, sentinel $`\$`$ smaller than both. For a word $`w=w_0\cdots w_{n-1}`$ and
+$`0\le i\le n`$, position $`i`$ is *nice* if the word obtained by inserting $`\$`$ before
+$`w_i`$ (at the end if $`i=n`$) is the Burrows–Wheeler transform of some word $`v\$`$;
+equivalently (Likhomanov–Shur), its standard permutation (position $`\mapsto`$ stable rank) is a
+single $`(n+1)`$-cycle. A binary word is *fully clustered* if it is $`a^{s}b^{n-s}`$ or
+$`b^{r}a^{n-r}`$ with $`1\le s,r\le n-1`$ (both letters used; there are $`2n-2`$ such words).
+$`H_n(k)`$ is the number of these words with exactly $`k`$ nice positions. Giuliani–Lipták–Masillo
+(ICTCS 2022, §4.2) conjecture: (C1) $`H_n(1)=n`$ for all $`n`$; (C2) $`H_n(2)=0`$ for even
+$`n\ge 8`$ and $`H_n(2)=1`$ for odd $`n`$; (C3) $`H_n(\lceil n/2\rceil)=2`$ for every $`n`$; and
+(C4) for each $`k\ge3`$ only finitely many fully clustered binary words have exactly $`k`$ nice
+positions. **This file proves C1 for $`n\ge2`$, C2 as stated, and C3 for $`n\ge4`$ in the
+stronger form below; C3 fails at $`n=3`$; C4 is not addressed here.**
 
 **Result.** For fully clustered binary words of length n that use both letters:
 
@@ -15,7 +31,7 @@
 2. Exactly one word has two nice positions when n≥3 is odd, namely b^((n+1)/2) a^((n−1)/2). No word has two nice positions when n≥8 is even.
 3. For n≥5 the maximum number of nice positions is ceil(n/2), attained only by the two descending words with respectively 2 and n−1 b's.
 
-These answer Conjectures 1–3 of [Giuliani–Lipták–Masillo, ICTCS 2022](https://ceur-ws.org/Vol-3284/4242.pdf) in their substantive ranges as a single result. With the convention used in their count, n=1 has no word using both letters, so the all-n notation in Conjectures 1 and 2 begins at the relevant binary lengths. Conjecture 3's literal every-n claim fails at n=3: only bba has two nice positions. It holds at n=2 and n=4 as well (at n=2 both words have just one nice position). The authors already present short-length data, so tiny-case exceptions are not a separate novelty claim. The companion finiteness note also proves the separately stated qualitative Conjecture 4.
+These answer Conjectures 1–3 of [Giuliani–Lipták–Masillo, ICTCS 2022](https://ceur-ws.org/Vol-3284/4242.pdf) in their substantive ranges as a single result. With the convention used in their count, n=1 has no word using both letters, so the all-n notation in Conjectures 1 and 2 begins at the relevant binary lengths. Conjecture 3's literal every-n claim fails at n=3: only bba has two nice positions. It holds at n=2 and n=4 as well (at n=2 both words have just one nice position). The authors already present short-length data, so tiny-case exceptions are not a separate novelty claim. The companion finiteness note also proves the separately stated qualitative Conjecture 4. *(Verification campaign: that note is not in the repository, so Conjecture 4 is outside the scope of this entry.)*
 
 ## 1. Two descriptions of the sentinel permutation
 
@@ -47,7 +63,9 @@ It remains to consider d=d'=1 for odd n, where {1,n} is already nice. For D=1, r
 
 ## 4. Exactly which words maximize the number of nice positions
 
-The sign condition implies |S_r|≤ceil(n/2), and the source already verifies attainment by r=2 and r=n−1. The ascending words and r=1 are not maximal for n≥5. To rule out all other r, it suffices to find a missing position of the required parity, in the following cases.
+The sign condition implies |S_r|≤ceil(n/2), and the source already verifies attainment by r=2 and r=n−1.
+
+> **Completed step (verification campaign).** The source justifies attainment by $`r=2`$ only by a sketch, so here is the check with the tools of §2. By reflection ($`N-2=n-1`$) it suffices to treat $`r=2`$, where $`d=\gcd(n,2)`$ is nice by §1 and positions of the other parity are not. Let $`i\ge3`$ have the parity of $`d`$, and $`I=[2,i]`$; then $`P_{(2,i)}`$ is $`i\mapsto2`$, $`k\mapsto k+1`$ $`(2\le k<i)`$. $`R_2`$ has one cycle ($`N`$ odd) or the two parity classes ($`N`$ even); $`I`$ meets all of them. Its first return $`T`$ to $`I`$ is $`k\mapsto k-2`$ for $`4\le k\le i`$, $`T(3)=i`$ and $`T(2)=i-1`$ (from 3 the orbit passes $`1`$, $`N-1`$ and descends through the class of $`i`$; from 2 it passes $`0`$, $`N-2`$ and descends through the class of $`i-1`$, in both parities of $`N`$). Hence $`T\circ P`$ sends $`k\mapsto k-1`$ for $`3\le k\le i-1`$, $`2\mapsto i`$, $`i\mapsto i-1`$: a single cycle on $`I`$, so $`R_2P_{(2,i)}`$ is an $`N`$-cycle and $`i`$ is nice. (For $`n`$ even also $`i=2`$: $`P`$ is the identity and $`R_2`$ is an $`N`$-cycle.) Thus every position of the parity of $`d`$ in $`[1,n]`$ is nice, giving $`\lceil n/2\rceil`$ positions. The ascending words and r=1 are not maximal for n≥5. To rule out all other r, it suffices to find a missing position of the required parity, in the following cases.
 
 **Even n.** By reflection choose r even. The candidates are then even, and if all are nice we must have min S_r=2. Here r≠2,n−1 means 4≤r≤n−2. As N is odd, either D≥3 or D=1. If D≥3, position r is not nice (its interval has only one point). For D=1 consider i=r±2. The two intervals have length 3, so their R_r first returns are the same oriented 3-cycle under translation. The P cycles have opposite orientations. One is the inverse of the first return and its product is the identity, not a 3-cycle. Thus at least one of the eligible positions is missing.
 
@@ -58,3 +76,40 @@ There remains D=2 with r even. The two intervals for i=r±5 have length 6. If bo
 ## Replay and novelty
 
 checks/check-binary-clustered-conjectures.py uses the inverse stable permutation of each explicitly sorted sentinel word for 173,800 position comparisons through length 80. The general proofs do not depend on these tests except for the directly reproducible n=3 and n=5 boundary evaluations in Claim 2. Earlier results credited above are the individual extreme families, first nice position, and two witnesses when gcd>1; the reflection, central witnesses and forced missing interior positions are the steps that close the conjectures. Giuliani's later thesis §5.6.2 restates all three conjectures. No matching solution located in the original article, thesis, exact-title/phrase literature searches, prior wave archive or the LeftToSolve public PR search. Conjectures 1–3 get one published-source slot; the ternary classification studied in 50.02 does not answer any of them.
+
+## Prior work and what is new
+
+- Source: S. Giuliani, Zs. Lipták, F. Masillo, *When a dollar in a fully clustered word makes a
+  BWT*, ICTCS 2022, CEUR-WS Vol. 3284, [paper 4242](https://ceur-ws.org/Vol-3284/4242.pdf):
+  Conjectures 1–4 (§4.2); Lemma 5 and Propositions 4–5 (ascending words and $`ba^{n-1}`$ have one
+  nice position; $`\gcd`$ of run lengths is nice), Proposition 6 ($`c`$ and $`c+2`$ nice when
+  $`c=\gcd>1`$; stated there without proof, proved as Proposition 33 of S. Giuliani's PhD thesis,
+  University of Verona, 2023, [§5.6](https://iris.univr.it/bitstream/11562/1105526/1/thesis-SG.pdf)),
+  Proposition 7 ($`h(b^{j+1}a^j)=2`$).
+- Characterisation used throughout: a word with one $`\$`$ is a BWT image of a $`\$`$-terminated
+  word iff its standard permutation is cyclic (Likhomanov–Shur, CSR 2011, as quoted in the
+  source); nice positions: Giuliani–Lipták–Rizzi, *When a dollar makes a BWT*,
+  [arXiv:1908.09125](https://arxiv.org/abs/1908.09125) (cited as [22] in the source).
+- The thesis (§5.6.2) restates Conjectures 1–4 as open and adds Conjecture 5 (smallest nice
+  position). No later proof of Conjectures 1–3 was found (searches in the review report).
+
+**What this writeup adds:** the rotation/interval-cycle description of the augmented permutation,
+the reflection $`S_{N-r}=N-S_r`$, the central witnesses $`r\pm(D-1)`$, and the first-return
+arguments excluding positions, which together settle Conjectures 1–3 (with the $`n=3`$
+exception to Conjecture 3).
+
+## Reproducibility
+
+Python 3 standard library only. From this directory:
+
+```
+python3 checks/check-binary-clustered-conjectures.py   # 173800 independent binary rank comparisons passed  (~1 s)
+python3 checks/check-binary-clustered-trimming.py      # 83092 trimming checks and 11544 large-gcd checks passed  (~1 s)
+```
+
+The first script computes nice positions by sorting the sentinel-augmented word for
+$`2\le n\le80`$ and asserts Claims 1–3 together with the identities of §§1–2. It is
+`SANITY-ONLY` except for $`n=3,5`$ in Claim 2, which the proof takes from it
+(theorem-critical, and also checkable by hand). The second script tests lemmas of the
+unbundled Conjecture 4 note (one-cycle positions for rational rotation orbits, $`N\le100`$);
+the proof in this file does not use it.

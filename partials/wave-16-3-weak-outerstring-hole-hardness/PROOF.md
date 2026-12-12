@@ -4,6 +4,7 @@
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/replay_weak_outerstring_hardness.py`](checks/replay_weak_outerstring_hardness.py)) · Lean 4 not started
 > **Supporting Proofs:** [`supporting/WEAK-OUTERSTRING-XP.md`](supporting/WEAK-OUTERSTRING-XP.md)
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED-AFTER-REPAIR — [report](../../review/reports/wave-16-3.md)
 
 ---
 
@@ -27,7 +28,20 @@ model including arbitrary boundary contacts.
 
 Start with the W[1]-hard, geometrically given unit-disk independent set
 problem parameterized by desired size $`k`$, on rational centers
-([Marx, Theorem 2](https://www.cs.bme.hu/~dmarx/papers/marx-esa2005.pdf)).
+([Marx, ESA 2005, Theorem 3](https://www.cs.bme.hu/~dmarx/papers/marx-esa2005.pdf);
+Theorem 1 there is the unit-square version).
+
+> **Repair (verification campaign).** Marx's disks are *open* and of *diameter* 1, so two
+> of them intersect iff their centres are at distance $`<1`$, and non-intersecting pairs may
+> be at distance exactly 1. The construction below needs closed radius-1 disks, adjacent iff
+> the centre distance is $`\le2`$, with every nonedge at distance $`>2`$. Convert as follows.
+> Let $`D_{\max}^2`$ be the largest squared centre distance below 1 (rational), and put
+> $`D'=(1+D_{\max}^2)/2`$, rational with $`D_{\max}<D'<1`$. Multiplying all centres by $`2/D'`$
+> sends distances $`<1`$ to distances $`\le2`$ and distances $`\ge1`$ to distances $`>2`$, so the
+> closed radius-1 disks on the scaled rational centres have the same intersection graph, and
+> the parameter $`k`$ is unchanged (if no pair is at distance $`<1`$, take $`D'=1/2`$). Below,
+> "disk" means these closed radius-1 disks.
+
 Use the half-open axis-parallel unit grid for assignment of centers.
 Color its cells by both indices modulo four. Any two centers in
 distinct cells of one color have distance at least three, so if more
@@ -118,6 +132,28 @@ graph exactly $`H`$. Keep the requested independent set size $`k`$
 unchanged. The construction is polynomial with $`h\le 16(k-1)`$,
 which proves the parameterized hardness claim.
 
+## Prior work and what is new
+
+Source: R. Barish, *Independent Set for Outer-String Graphs in a Polygon With Holes*, in
+*Open Problems from CCCG 2024* (36th Canadian Conference on Computational Geometry,
+St. Catharines, July 2024), proceedings p. 170. Barish defines $`h`$-weak-outerstring graphs
+(polygonal strings inside a polygon with $`h`$ holes, each having a point on the outer
+boundary or on a hole boundary) and asks, in the real RAM model, for an FPT algorithm for
+maximum independent set with parameters depending on $`h`$ "in an interesting way", and the
+same for recognition. The theorem above is a conditional negative answer for the
+optimization question in the standard (Turing/rational-input) model, for supplied
+representations; recognition is not addressed. Prior ingredients: Marx's W[1]-hardness of
+independent set in unit-disk graphs (ESA 2005, Theorem 3), the thin-neighbourhood
+conversion of connected sets to strings (e.g. Janson–Uzzell, *On string graph limits and the
+structure of a typical string graph*, Appendix A, Lemma A.2), and, for the companion XP
+algorithm, the Keil–Mitchell–Pradhan–Vatshelle $`O(s^3)`$ outerstring algorithm (Comput.
+Geom. 60 (2017) 19–25). A related but different problem, maximum independent families of
+visibility segments among polygons, is in XP by the number of holes with FPT left open
+(Brötzner–Ganian–Hamm–Klute–Parada, WADS 2025, LIPIcs 349, paper 11, Theorem 12).
+Searches of arXiv, Zenodo and the web for weak-outerstring graphs and Barish's question
+found no other treatment. What is new: the bounded-hole reduction
+($`h\le16(k-1)`$) giving W[1]-hardness in $`h+k`$, and the $`N^{O(h)}`$ algorithm of the companion.
+
 ## Scope audit
 Marx's geometric independent-set hardness and the conversion of
 connected sets to strings by thin neighborhoods are prior ingredients;
@@ -127,3 +163,20 @@ and optimization or decision, not graph recognition. Search by
 Barish, the quoted question, weak outerstring terminology, and hole
 parameter did not locate the same reduction. Priority remains
 provisional. The XP upper bound is included with separate proof.
+
+## Reproducibility
+
+Computation role: SANITY-ONLY (the reduction is proved in the text; the script tests the
+geometric construction on small instances).
+
+```
+python3 checks/replay_weak_outerstring_hardness.py
+```
+
+Standard library only (exact `fractions` arithmetic); runtime about 2–4 s. Expected output:
+`70 exact disk models; 244 edge marks and 488 rational obstacle-avoiding routes verified`.
+On 70 seeded random sets of at most 6 rational centres (closed radius-1 convention) it builds
+the polygons $`K_u`$, checks that adjacent pairs share the chosen mark in both interiors and
+that nonadjacent pairs are separated, and checks rational routes from each anchor on its
+cell hole to each of its marks that stay inside $`K_u`$ and avoid all hole squares. It uses
+straight detours instead of the triangulation roadmap and does not build the final strings.

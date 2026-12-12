@@ -5,10 +5,15 @@
 > **Supporting Proofs:** [`supporting/04-directed-p4-six-templates.md`](supporting/04-directed-p4-six-templates.md), [`supporting/04n-directed-p4-one-extra-type.md`](supporting/04n-directed-p4-one-extra-type.md)
 > **Scope & Prior-Work Credit:** Credits Choi et al. (2020 v2) for 6/31 lower construction and T_3-free 24/125; retained scope is the upper bound for <=7-vertex templates under arbitrary substitutions.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-2-4.md)
 
 ---
 
 # Up to seven vertices per substitution template
+
+**Statement (added in the verification campaign).** An oriented graph is an *iterated substitution with templates of order at most 7* if it is a single vertex, or is obtained from an oriented graph $`T`$ on $`m\le7`$ vertices (the template) by replacing each vertex $`i`$ of $`T`$ by such an iterated substitution $`G_i`$, with every arc (resp. non-adjacency) $`ij`$ of $`T`$ becoming all arcs from $`G_i`$ to $`G_j`$ (resp. no arcs between them). Templates may differ at every node. **Theorem.** Every such oriented graph on $`n`$ vertices contains at most $`n^4/124`$ induced copies of the directed path $`\vec P_4`$ (three arcs $`a\to b\to c\to d`$ and no other adjacencies), so its induced $`\vec P_4`$ density is at most $`24/124+o(1)=6/31+o(1)`$. Since degenerate nodes can be split into two-vertex templates, the class contains every oriented graph whose modular decomposition has all prime quotients of order at most 7. The value $`6/31`$ is attained by the balanced iterated blow-up of $`\vec C_5`$, which belongs to the class.
+
+**Relation to the source.** [Choi–Lidický–Pfender, *Inducibility of directed paths*, Discrete Math. 343 (2020) 112015, arXiv 1811.03747](https://arxiv.org/abs/1811.03747), Conjecture 1 with $`k=4`$, asserts $`I(\vec P_4)=4!/(5^3-1)=6/31`$ over **all** oriented graphs, with the iterated blow-up of $`\vec C_5`$ extremal. This file proves the upper bound only inside the class above; Conjecture 1 for $`k=4`$ remains open (best known upper bound $`\approx0.19356`$ by flag algebras, CLP §4; $`\approx0.193552`$ in Bożyk–Grzesik–Kielak, Discrete Math. 345 (2022) 112874, arXiv 2010.11664).
 
 The bound 6/31 of 04 extends to arbitrary iterated substitutions
 with oriented templates on at most **seven** vertices.
@@ -76,3 +81,30 @@ run in this directory:
   g++ -O3 -std=c++17 04d-directed-p4-seven-canonical.cpp -o can
   ./can >04d-directed-p4-seven-canonical.log
   python 04i-directed-p4-seven-verify.py
+
+## Prior work and what is new
+
+- **Target and lower bound.** Conjecture 1 and the iterated $`\vec C_5`$ construction giving $`6/31`$ are Choi–Lidický–Pfender (arXiv 1811.03747, §1 and §4); they prove the $`\vec T_3`$-free version (their Theorem 3). Bożyk–Grzesik–Kielak (arXiv 2010.11664) list $`\vec P_4`$ among the open four-vertex cases.
+- **Method ingredients.** The reduction of the count on an iterated substitution to a weighted inequality on the template, using that the underlying $`P_4`$ has no nontrivial module, is the standard way of analysing iterated blow-ups; the merging of a pair of weights that never share a hyperedge is a Zykov-type symmetrisation step.
+- **What this writeup adds.** The weighted inequality $`124E+\sum x_i^4\le1`$ for every oriented template on at most seven vertices (six-vertex case in [`supporting/04-directed-p4-six-templates.md`](supporting/04-directed-p4-six-templates.md) by hand plus an exhaustive classification; seven-vertex case by the exact certificate below), hence the conjectured bound for the whole class above. No earlier statement of the bound for a class of iterated substitutions with templates beyond the $`\vec C_5`$ blow-ups themselves was found (verification campaign, December 2026). The one-extra-type statement of [`supporting/04n-directed-p4-one-extra-type.md`](supporting/04n-directed-p4-one-extra-type.md) is a separate special construction.
+
+## Reproducibility
+
+All four C++ programs and the verifier are **THEOREM-CRITICAL** (the proof is the computation): 04 classifies the six-vertex full-shadow masks used in the supporting proof; 04b and 04d produce the eleven maximal seven-vertex masks; 04i certifies every ordered chamber of those masks in exact integer arithmetic, reading the masks from the log and the AM–GM witnesses from `04h-directed-p4-seven-amgm-witnesses.json`. 04m is needed only for the one-extra-type statement of `supporting/04n`.
+
+Run in a scratch copy of `checks/` (04b writes an intermediate file `04b-directed-p4-seven-masks.txt` that 04d reads):
+
+```
+g++ -O3 -std=c++17 04-directed-p4-six-templates.cpp -o six && ./six
+g++ -O3 -std=c++17 04b-directed-p4-seven-scout.cpp -o seven && ./seven
+g++ -O3 -std=c++17 04d-directed-p4-seven-canonical.cpp -o can && ./can > 04d-directed-p4-seven-canonical.log
+python3 04i-directed-p4-seven-verify.py
+g++ -O3 -std=c++17 04m-directed-p4-invasion-exact.cpp -o inv && ./inv
+```
+
+Expected output (g++ 13.3, Python 3 with NumPy; each step under 1 s):
+- `./six`: `Full-shadow labeled masks: 705; maximal labeled masks: 150` and the two types A and B of the supporting file;
+- `./seven`: `Unlabeled oriented six-vertex parents: 21480; stored exact seven-vertex full-shadow masks: 3733` (21480 is the number of oriented graphs on six vertices, OEIS A001174);
+- `./can`: a log byte-identical to the bundled `04d-directed-p4-seven-canonical.log` (138 classes, 11 maximal);
+- verifier: `Verified chambers: 27720 (nonnegative, merge, AM–GM): [26916, 790, 14]`;
+- `./inv`: `max 504 (15 maximizers)`.

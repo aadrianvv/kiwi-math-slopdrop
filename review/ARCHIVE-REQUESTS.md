@@ -85,11 +85,11 @@ the role of the script (does the proof rely on it, or is it exploratory?).
 
 | Entry | Script | What happens |
 |---|---|---|
-| Wave 35.3 | `checks/restricted_permutations_tracks.py` | exits 2: "provide n or --check" |
+| Wave 35.3 | `checks/restricted_permutations_tracks.py` | **Resolved by the review (12 Dec 2026):** run with `--check`; the command is now in the proof file. |
 | Wave 55.5 | `checks/generate_totally_balanced.py` | exits 2: argument `n` required. **Resolved by the review:** run `python3 checks/generate_totally_balanced.py <n>` (documented in PROOF.md). |
 | Wave 55.8 | `checks/dyck-multi-avoidance.py` | exits 2: argument `pattern` required |
-| Wave 52.2 | `checks/verify_finite_clumsy_l.py` | exits 2: argument `mode` required |
-| Wave 52.3 | `checks/verify_finite_clumsy_t.py` | exits 2: argument `mode` required |
+| Wave 52.2 | `checks/verify_finite_clumsy_l.py` | **Resolved by the review (12 Dec 2026):** the mode argument is documented in the proof file, and the loader now falls back to the `libz3.so` of the pip `z3` module. |
+| Wave 52.3 | `checks/verify_finite_clumsy_t.py` | **Resolved by the review (12 Dec 2026):** as for Wave 52.2. |
 | Wave 52.4 | `checks/verify_bicyclic_theta.py`, `checks/verify_finite_clumsy_l.py` | **Resolved by the review (12 Dec 2026):** the script takes a mode (`upper`, `I` or `II`), now documented in the proof file; the second file is the helper it loads. The review also made its loader fall back to the `libz3.so` of the pip `z3` module. |
 | Wave 52.5 | `checks/verify_finite_clumsy_l.py` | exits 2: argument `mode` required. Same question. |
 | Wave 52.5 | `checks/verify_king_no_three.py` | `OSError: libz3.so.4` not found (the pip `z3-solver` package does not provide it). Can it use the `z3` Python module instead? The loader fallback added to Wave 52.4's helper may fix this one too; not tried. |
@@ -252,6 +252,47 @@ Items the reviewers could not settle from the repository or from the open web.
 | Wave 43.5 | **Unsupported clause removed.** The catalog, ranking and folder index said "linear-density log-count within O_epsilon(n) of the universal upper bound". No version of the proof file states or proves this, and the file's error term at k = n/100 is of order n², not O(n). The clause was dropped and the entry's verdict is `SCOPE-CHANGED`. If the archive holds a proof of a linear-density statement, supply it as a separate file for review; otherwise confirm the removal. |
 | Wave 28.6 | For d = 1 the upper bound is a special case of Henrion–Safey El Din, arXiv:2609.20544, Thm 1 (September 2026), now credited. Confirm or contest. |
 | Wave 46.6 | The fixed-shape theorem, the avoider equation and its dependence on the shape size only are Wang–Huang, arXiv:2507.16730 (2025), which the file did not cite before. Confirm or contest. |
+| Wave 13.2 | The proof describes a replay of the bijection for n ≤ 7 that is not bundled. Supply it if it exists. |
+| Wave 34.8 | The same 3×5 witness pair and negative answer are in Z. He, Zenodo 10.5281/zenodo.25030476 (created 10 Dec 2026, 03:23 UTC); the entry now carries the overlap notice. Supply the archive timestamp of its first draft. |
+| Wave 26.6 | The same criterion, algorithm and certificates are in Z. He, Zenodo 10.5281/zenodo.25029815 (created 10 Dec 2026, 02:26 UTC); the entry now carries the overlap notice. Supply the archive timestamp of its first draft. The review also corrected a DOI and the authors of two citations; confirm. |
+| Wave 54.3 | The source of Problem 5.1 could not be opened by the review. Confirm that the problem is about path grids with at least three factors, with the definition the entry uses. |
+| Wave 41.3 | The supporting minimum-order companion is the source's own Thm 2.7 / Cor. 2.9 and is now credited as such; confirm or contest. |
+| Wave 55.4 | The source is now given as MathOverflow 475104 (2024), where the question is asked, and "congruent" is dropped from the scope line: the proof does not use congruence. The statement is asserted without proof in Deza–Shtogrin (1999), so the entry is an alternative proof. Confirm or contest. |
+| Wave 46.4 | The generic minimum and maximum are already computed exactly by a program on OEIS A354702 (13 Nov 2026), now credited. Confirm or contest. |
+| Wave 49.6 | The Left to Solve pull-request link could not be opened from the review environment. |
+| Wave 10.1 | The same question is answered by an equivalent formula in Z. He, Zenodo 10.5281/zenodo.24859268 (created 5 Dec 2026, 10:13 UTC); the entry now carries the overlap notice. Supply the archive timestamp of its first draft. |
+| Wave 58.2 | The two-sided theorem follows from Tague's September 2026 theorem (Zenodo 10.5281/zenodo.23018085) by a pendant-vertex reduction, which the review wrote into the proof file; rank 179 → 246. Confirm or contest. |
+| Wave 54.5 | The citation "Smirnov, *Deletion and palette size in the domatic number game*, §6" could not be located anywhere (arXiv, Zenodo, web); it is still in the file. Supply a link, or confirm it should go. The union parity lemmas the entry rests on are English–Swan, arXiv:2603.13522 (March 2026), now credited. |
+| Wave 17.3 | The credit to "the Omega Institute's later tracked induced-host double-star and odd-cycle results" could not be traced and was removed; the original sentence is quoted in the review report. Supply a source to have it restored. |
+| Wave 16.3 | **Proof step repaired.** The reduction cited Marx (ESA 2005) "Theorem 2"; it is Theorem 3, and it is stated for open unit-diameter disks. The review added the rescaling to closed radius-1 disks that the reduction needs. Confirm. |
+| Wave 50.4 | **Unsupported clause removed.** The header and catalog claimed Conjecture 4 (finiteness at each fixed k) from a "companion finiteness note" that is not in the repository or its history; `checks/check-binary-clustered-trimming.py` refers to it too. The scope is now Conjectures 1–3. Supply the note to have Conjecture 4 reviewed and restored. The review also wrote out the proof that r = 2 attains ⌈n/2⌉, which the entry had left to a sketch in the source. |
+| Wave 13.6 | **Proof step repaired.** One bound was off by a factor N², which left the k = 3 case unproved; fixed with the source's Lemma 3.2. Confirm. Also: the same sharp rate is Theorem 1 of Z. He, Zenodo 10.5281/zenodo.24806653 (v1.0, created 4 Dec 2026, 01:20 UTC); the entry now carries the overlap notice. Supply the archive timestamp of its first draft. |
+| Wave 11.B' | The univariate theorem is credited to a Troyka–Vatter talk (Permutation Patterns 2025); no preprint could be located. Supply a reference if the archive has one. |
+| Wave 40.2 | Two credits could not be traced and were replaced: "Wave 39's … explicit height-four example" and "Arévalo's finite census … through 15 elements". The original wording is in the review report. Supply their sources to have them restored. |
+| Wave 42.3 | The replay described in the "Checks and prior art" paragraph is not bundled. Supply it if it exists. |
+| Wave 10.6 | The text cited arXiv:1706.06994 as "Frankl–Kupavskii"; it is Girão–Snyder, now corrected. The source link now points to the Barbados 2016 problem list. Confirm. |
+| Wave 45.1 | The source link now points to MathOverflow 498714, where the recurrence is asked about, instead of the OEIS wiki page. The proof is a short corollary of published pyramid and product rules for order polytopes (Freij-Hollanti–Lundström 2024; Lundström–Saud Maia Leite 2026), now credited. Confirm or contest. |
+| Wave 53.8 | The constructed order meets the literal wording of Problem 2 of arXiv:2604.00245 but not the authors' stated aim (equality with A_λ(q,t,1)), which fails at λ = (2,1); the file and the scope line now say so. Confirm or contest. |
+| Wave 17.6 | Lean covers only the six-element crown. Suggested wording for its `formalization/SCOPES.md` row (yours to apply): "Lean: for the six-element crown, γ = (1,6,9,1) and no coherent choice of matchings is flag. The prose extends this to all crowns and to arbitrary flag complexes (not in Lean)." |
+| Wave 55.7 | The same phase-averaged theorem, by the same method, is Theorem 1 of Z. He, Zenodo 10.5281/zenodo.24768075 (created 3 Dec 2026, 09:30 UTC); the entry now carries the overlap notice. Supply the archive timestamp of its first draft. |
+| Wave 14.7 | The review could not open Wood, Trans. AMS 354 (2002) 1007–1026, which may already classify the constant Lee/Euclidean-weight modules over Z/NZ. Someone with access should check whether it contains the mixed-modulus classification or the π²/4 bound. The citation arXiv:2112.06635 was corrected to Byrne–Weger. The source link now points to the Oberwolfach report. |
+| Wave 15.4 | The source is now given as §6 of De Loera–Valencia–Villarreal–Wang, which poses the question, instead of "Self-posed". The 3D scans mentioned in the text are not bundled (not needed for the theorem). |
+| Wave 12.3 | The index line claimed results on roots that are not in the file; removed from the scope. The replay the text cited was not bundled; the review added a brute-force check (133 trees). The header's source link is a Google Sites mirror; the Princeton page is the one the review could open. |
+| Wave 54.4 | The index line said sharp constants are not addressed, but the file proves the odd/even leading constant; the scope line now says so. |
+| Wave 44.2 | The same count, in a single closed form, is in Z. He, Zenodo 10.5281/zenodo.25034121 (created 10 Dec 2026, 05:38 UTC); the entry now carries the overlap notice. The rearrangement companion is Huczynska–Rakhmonov–Yip, arXiv:2609.07855 (Sep 2026), now credited. Supply the archive timestamp of the first draft. The replay described in the text is not bundled. |
+| Wave 57.7 | The zero characterization and finiteness are also in the Left to Solve Lean record mo-501319 (PR #177295, opened 2 Dec, merged 5 Dec 2026), which the entry already credited; it now carries the overlap notice. The review could not read exact times from GitHub. Supply them, and the archive timestamp of the first draft. |
+| Wave 45.4 | The sharp exponent equals Shparlinski's 2007 upper exponent (Inform. Process. Lett. 103), which the file did not cite; now credited. The replays described under "Replays" are not bundled. |
+| Wave 49.4 | Listed under "Analysis, probability and optimization"; the reviewer reads it as extremal graph theory. Classification only; yours to change or keep. |
+| Wave 37.2 | A stronger bound (0.8436 against the entry's 1.067) by the same method is in Z. He, Zenodo 10.5281/zenodo.25026330 (created 10 Dec 2026, 00:47 UTC), and a weaker strict improvement already follows from Pittel, arXiv:2505.05365v2 (2025). The entry now carries the overlap notice. Supply the archive timestamp of its first draft. |
+| Wave 43.7 | The same recurrence, with a weaker (9/5)^n bound, is in Z. He, Zenodo 10.5281/zenodo.24981967 (created 8 Dec 2026, 17:10 UTC); the entry now carries the overlap notice. Supply the archive timestamp of its first draft. |
+| Wave 46.7 | The recursion and the value 1233 were a public Lean target on Left to Solve (mo-402670, statement of 29 Nov 2026) and were proved there in Lean on 6–7 Dec (PR #215173). The entry now carries the overlap notice and its scope names the growth law and the single-core version as what is new. Supply the archive timestamp of its first draft. |
+| Wave 32.2 | It extends A. C. Li, Zenodo 10.5281/zenodo.22554171 (Sep 2026), whose results are now credited precisely; the scope line was rewritten. Confirm or contest. |
+| Wave 47.5 | A Garey–Johnson citation was corrected from Theorem 4.3 to 4.4. |
+| Wave 16.7 | The replay described in the text ("2,116 complete multipartite profiles … 2,200 clique-remainder packing instances") is not bundled. Supply it or mark the sentence "not bundled". |
+| Wave 18.2 | The entry said a universal multiplicative constant was open; Z. He, Zenodo 10.5281/zenodo.24914222 (7 Dec 2026) proves the upper bound 32. The remark is corrected and the record credited; the 4/3 obstruction is not in that record, so there is no overlap notice. Confirm or contest. |
+| Wave 5.5 | The same strictness theorem is Thm 1 of Z. He, Zenodo 10.5281/zenodo.25035390 (created 10 Dec 2026, 06:24 UTC); the entry now carries the overlap notice. Supply the archive timestamp of its first draft. |
+| Wave 48.3 | The even-order strictly balanced growth rate is Hershko–Zhukovskii, arXiv 2405.09146, Thm 2.1, now credited; the entry's own part is odd orders, strict strong balance and logarithmic girth. Confirm or contest. |
+| Wave 49.8 | The "secondary replay" for n = 269 (root-of-unity triple enumeration) is described but not bundled. The theorem-critical C++ check is bundled but is outside `review/replay-baseline.tsv` and `replay_all.sh`, which cover Python only; its command is in the entry's report. |
 | Wave 31.8 | The text mentions a size-250 search that is not bundled; it is now marked "not bundled" in the file. Supply it if it exists. |
 | Wave 2.1 | The exact-set replay scripts for notes 01b–01e, cited in the old note, are not bundled. Supply them or mark the sentence "not bundled". |
 | Audit 1.1 | `formalization/SCOPES.md` calls the Poisson-summation premise a "published input"; the reviewer reads it as a standard identity. Wording only; yours to change or keep. |
@@ -319,11 +360,13 @@ The log is [`RANKING-CHANGES.md`](RANKING-CHANGES.md); the public record is sect
 | Wave 52.4 | Retitled "Closed-form local multiset dimension of bare theta graphs" and rescoped to that classification; rank 182 → 246. Its check script now runs from a clean checkout. | A formalization should target the bare-theta statement. |
 | Wave 32.5 | Retitled "The asymptotic constant 1/8 for 321-avoiding two-level alpha-comb extensions"; rank 194 → 223 | A formalization should target the asymptotic equivalent, not the growth rate alone. |
 | Wave 54.2 | Compared and unchanged (one credit sentence added) | Nothing. |
+| Wave 8.6 | Removed (folder `partials/wave-8-6-grid-no-five-coplanar/` deleted; report kept in `review/pruned/`). Its bound is weaker than Ghosal–Goenka–Keevash (arXiv:2509.06935, 2025), and the dimension-four N² construction its index line claimed is not in the entry. | Drop any link, catalog row or formalization target for it. If the archive has the dimension-four construction, supply it; note that an explicit Ω(N²) construction is in Y. Yu, Zenodo 10.5281/zenodo.24805449 (4 Dec 2026). |
+| Wave 58.2 | Credit sharpened; rank 179 → 245 | Nothing beyond the new rank. |
+| Wave 24.6 | **Refuted in part.** The cone, wheel and fan formulas are false (F4 needs 9 colours, not 10; W5 12, not 13; `checks/counterexamples_cone.py`). Retitled "Packing total coloring of complete multipartite graphs", which is the part that is verified; rank 188 → 243. | Do not formalize the cone, wheel or fan statements. If a corrected cone formula is wanted, it needs a new proof; exact values found by the review: fans 2n+1 for 2 ≤ n ≤ 11, wheels 2n+3 except 2n+2 at n = 5, 8, 11. |
 
-The ranking has 268 contributions and the catalog 246 entries. Every rank after 36 has changed by
+The ranking has 267 contributions and the catalog 245 entries. Every rank after 36 has changed by
 up to seven places: take ranks from `RANKING.md`, never from an older copy. To remove or move
 an entry use `python3 review/tools/rerank.py`, then `build_ledger.py` and `build_readme.py`.
 The comparison behind the last seven rows is
 [`notes/zenodo-compare-pre-dec2.md`](notes/zenodo-compare-pre-dec2.md). Later reviews may find
 more entries of this kind; they will be added to this table.
-

@@ -3,6 +3,7 @@
 > **Target / Source:** [MathOverflow 432230](https://mathoverflow.net/q/432230)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/check-caterpillar-deletion.py`](checks/check-caterpillar-deletion.py)) · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-47-6.md)
 
 ---
 
@@ -22,6 +23,7 @@ where $`T`$ is the rooted unlabelled tree series and $`\rho`$ its radius, with $
 ```
 
 The factor $`2b/\sqrt{\mu}`$ is approximately 3.975307493630.
+With this normalization $`\mathbb{E}D_e=\tfrac23\sqrt{2\pi}=\tfrac43\sqrt{\pi/2}\approx1.671086`$: $`2D_e`$ is the diameter of Aldous's CRT, the limit of $`n^{-1/2}`$ times the diameter of a uniform labelled tree, whose mean is $`\tfrac43\sqrt{2\pi}`$ (Szekeres 1983; Aldous 1991; see M. Wang, *Height and diameter of Brownian tree*, Electron. Commun. Probab. 2015, [arXiv:1503.05014](https://arxiv.org/abs/1503.05014), and the table of Broutin–Flajolet). Hence $`\mathbb{E}C_n=n-\kappa\sqrt n+o(\sqrt n)`$ with $`\kappa=\tfrac{8b}{3}\sqrt{\pi/(2\mu)}\approx6.6431`$ *(value of $`\mathbb{E}D_e`$ and $`\kappa`$ added in the verification campaign)*.
 Thus the displayed correction to $`n`$ has explicit positive coefficient, not just order $`\sqrt n`$. The exact finite mean and the deterministic degree-weighted path identity were already represented by an orbit-weighted rooted-tree statistic in [public Lean PR 209032](https://github.com/lefttosolve2/open-math-agents/pull/209032); no priority on that mean identity is asserted. The new part is the distributional limit and the first nontrivial asymptotic term, not a closed finite-$`n`$ expression.
 
 ## Deterministic path identity
@@ -56,6 +58,28 @@ For expectation a tight remainder alone is insufficient. Here is a separate seco
 
 The same asymptotic mean holds conditional on the tree being non-caterpillar, a second mean displayed in the original post. Indeed every unlabelled caterpillar is encoded by a spine and a sequence of positive sizes (the spine vertices together with their attached leaves), so their number is at most the $`2^{n-1}`$ compositions of $`n`$. The total number of free trees grows as a positive constant times $`\rho^{-n}n^{-5/2}`$ (see the enumeration in [Stufler, §9](https://arxiv.org/abs/1412.6333)), and $`2\rho<1`$. Therefore the conditioning event excludes an exponentially small fraction, and its effect on the expectation is exponentially small times $`n`$.
 
-## Prior and scope
+## Prior work and what is new
+
+The source (MO 432230, 11 Oct 2022) asks for $`\mathbb{E}C_n`$ and has no answer. The finite identity "$`\mathbb{E}C_n`$ equals an orbit-weighted rooted-tree mean" is the Lean-checked solution of the Left to Solve problem `mo-432230` (pull request 209032 of `lefttosolve2/open-math-agents`, credited there on 6 December 2026); that page states no asymptotics. The scaling limit of Pólya trees and its constant $`\sqrt\mu/2`$ (Le Gall normalization) are Panagiotou–Stufler, Theorem 1.1 and (5.8) (first proved by Haas–Miermont, Ann. Probab. 2012), the height tail is their Theorem 1.2, and the free-tree coupling and Lemmas 9.3–9.7 are Stufler, *The continuum random tree is the scaling limit of unlabelled unrooted trees* (arXiv:1412.6333). What this writeup adds: the path identity $`M=2+\max_P\sum(\deg-1)`$, the concentration $`M(A_n)=b\,\mathrm{diam}(A_n)+O(n^{2/5})`$, hence the distributional limit of $`M_n/\sqrt n`$ and the $`\sqrt n`$ term of $`\mathbb{E}C_n`$ (also conditional on non-caterpillars).
 
 The original finite-size question and the earlier finite identity are credited separately. Searched the exact source ID, statistic name, weighted Pólya diameter and known public Lean proofs; no matching limiting theorem located. The CRT and sampling inputs are explicitly cited and prior; the new step is the degree-weighted extremal path estimate and its integrability transfer. This is a proof draft, not a peer-review or priority claim.
+
+## Reproducibility
+
+Computation role: the theorem (with the constant written as a series) does not use the
+computation; the decimal values of $`\rho, b, \mu`$ and $`2b/\sqrt\mu`$ come from the script.
+
+```
+python3 checks/check-caterpillar-deletion.py
+```
+
+Standard library only; runtime about 0.1 s. Expected output:
+
+```
+201 unlabelled free trees: exhaustive subset optimum agrees with weighted path maximum.
+rho=0.338321856899, b=2.191837403197, mu=1.216004561824, CRT scale=3.975307493630
+```
+
+The first line checks the path identity against brute-force search over all connected
+induced subsets for every free tree with at most 10 vertices; the second evaluates the
+constants from the rooted-tree counts (OEIS A000081, 90 terms, $`j<40`$ in the sums).

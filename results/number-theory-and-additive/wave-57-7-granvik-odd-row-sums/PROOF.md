@@ -2,8 +2,10 @@
 > **Field:** Number theory and additive combinatorics · **Source Year:** 2025
 > **Target / Source:** [MathOverflow 501319](https://mathoverflow.net/q/501319)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Scope & Prior-Work Credit:** Credits Dec 9 Lean PR #177295 (zero characterization & finiteness) and Sep 28 MO comment (symbolic column formula); retained scope is the distinct parity-filtered row formula and 16/17 or conditional refinements.
+> **Scope & Prior-Work Credit:** The zero characterization ($`O(n)=0`$ iff $`n\equiv2\pmod4`$ and $`n\ne ab+bc+ca`$) and finiteness of the zeros are also proved in Lean in the Left to Solve record mo-501319 (reduction PR #177295 opened 2 Dec 2026, merged 5 Dec; record closed 9 Dec 2026). The $`(m,p)=(-1,1)`$ column generating function is Peter Taylor's MathOverflow comment of 28 Sep 2026. Retained: the explicit parity-filtered representation formula (through Bringmann–Lovejoy's overpartition rank theorem), the exact 16-or-17 count via Borwein–Choi, and the general $`(m,p)`$ column formulas.
+> **Independent overlapping work.** This result was also obtained independently by the Left to Solve project ([Lean record mo-501319](https://lefttosolve.com/p/mo-501319)). The present proof was developed independently under a research workflow prioritizing mathematical review, reproducibility, and formal verification over speed of publication.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-57-7.md)
 
 ---
 
@@ -145,6 +147,15 @@ Indexed searches for the question, the sequence, the rank difference,
 and public Lean and GitHub sources found no earlier proof of that bridge.
 The recurrence and representation counts also agree through n=2,000;
 that replay corroborates rather than replaces the proof.
+
+### Prior work and what is new (verification campaign)
+
+- **Zero characterization, parallel work.** The Left to Solve record [mo-501319](https://lefttosolve.com/p/mo-501319) formalizes the source's two questions in Lean. Its reduction R1 (pull request #177295, opened 2 Dec 2026, merged 5 Dec 2026) splits them into H1, $`O(n)=0\iff n\equiv2\pmod 4\wedge n`$ not represented, and H2, finiteness of the non-represented $`n\equiv2\pmod4`$. Both are recorded as proved, and the record was closed on 9 Dec 2026. That record gives no explicit formula for $`O(n)`$.
+- **Array interpretation.** M. Martinez Jaime's comment of 27 Nov 2026 in [OEIS A389524](https://oeis.org/A389524) identifies $`T(n,k)`$ as $`\sum(-1)^{m-1}s`$ over partitions of $`n`$ into $`m`$ distinct parts with largest part $`k`$ and smallest part $`s`$, and proves the row-sum divisor conjecture. It does not treat the odd-column sums.
+- **Representation results.** The 18 small non-represented numbers, at most one more (above $`10^{11}`$), and none under GRH are J. M. Borwein and K.-K. S. Choi, Experiment. Math. 9 (2000) 153–158 (OEIS A025052). The identity for $`r_3`$ is E. T. Mortenson, Bull. London Math. Soc. 49 (2017) 770–783, Theorem 1.2 and Corollaries 6.3–6.4 (after Andrews and Crandall). The overpartition identity is K. Bringmann and J. Lovejoy, *Overpartitions and class numbers of binary quadratic forms*, arXiv:0712.0631, Theorem 1.1(i). Its coefficients $`1,2,-4,8,-10,\dots`$ are OEIS A153181.
+- **New here:** the identity $`O(n)=\tau(n)/2+\alpha(n)/4`$ with the overpartition rank difference $`\alpha`$, and the resulting closed formula $`O(n)=\mathbf1_{n\text{ odd}}\tau(n)-\mathbf1_{4\mid n}\tau(n/4)+(-1)^{n+1}R(n)`$. This formula proves the zero criterion directly and, with Borwein–Choi, gives exactly 16 or 17 zeros (exactly 16 under GRH). Also new: the general $`(m,p)`$ column and bivariate generating functions and the column asymptotics of §4.
+
+*Sanity check (verification campaign, not bundled; the proof uses no computation).* $`O(n)`$ was computed from the recurrence for $`n\le1500`$. It agrees with the closed formula and with $`\tfrac12\tau(n)+(-1)^{n+1}(4H(n)+r_3(n)/12)`$ (Hurwitz class numbers from reduced forms) for every $`n`$, and its zeros up to 1500 are exactly the 16 listed. The column and bivariate generating functions of §4 match the recurrence symbolically in $`m,p`$ for $`n,k\le9`$ and $`n,k\le6`$. The column asymptotic was checked numerically at $`n=3000`$ for $`(m,p)=(1,1),(2,3)`$, $`2\le k\le5`$ (ratios $`1-O(1/n)`$). The packet's own replay (agreement through $`n=2000`$) is not bundled.
 
 ## 4. Symbolic formulas for the edit's two-parameter array
 

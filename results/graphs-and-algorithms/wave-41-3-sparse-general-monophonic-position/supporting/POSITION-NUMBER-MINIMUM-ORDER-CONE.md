@@ -1,5 +1,7 @@
 # Minimum order for prescribed position numbers near the diagonal
 
+> **Verification campaign (2026-12) — prior-work note:** the theorem below is contained in Tuite–Thomas–Chandran, *On some extremal position problems for graphs*, Ars Math. Contemp. 25 (2025) #P1.09 (arXiv:2106.06827), Theorem 2.7 and Corollary 2.9: for $`3\le a<b\le2a`$, $`\mu(a,b)=b+2`$ and a graph with $`(\mathrm{mp},\mathrm{gp})=(a,b)`$ and order $`n`$ exists if and only if $`n\ge b+2`$; the case $`(a,b)=(2,3)`$ (cycles, $`n\ge5`$) is also there. Their lower bound (Lemma 2.6) is the one-spare-vertex argument, and their graph $`\mathrm{Mas}(r,s)`$ (Lemma 2.5, range $`2b/3\le a<b`$) is essentially the two-hub construction below. This file is therefore an alternative write-up of a known result, on a smaller range. See [the review report](../../../../review/reports/wave-41-3.md).
+
 Companion to 41.03, not a second credited complete answer. The source [Thomas–Chandran–Tuite–Di Stefano, Problem 5.2](https://arxiv.org/html/2012.10330#S5.Thmproblem2) asks for all orders supporting mp=a and gp=b. We determine every order when 0<d=b−a≤a/2, but not for all (a,b).
 
 **Theorem.** For 2≤a<b≤3a/2, a connected graph of order n with (mp,gp)=(a,b) exists exactly when n≥b+2. The necessity also holds if disconnected graphs are allowed.

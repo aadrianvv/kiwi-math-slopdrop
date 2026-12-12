@@ -1,4 +1,4 @@
-id	who	ref	url	published_utc	campaign
+id	who	ref	url	published_utc	campaign	scope
 Wave 1.1	Zixuan He	Zenodo 10.5281/zenodo.24858577	https://doi.org/10.5281/zenodo.24858577	2026-12-05 09:51	yes
 Wave 5.6	Zixuan He	Zenodo 10.5281/zenodo.25035614	https://doi.org/10.5281/zenodo.25035614	2026-12-10 06:27	yes
 Wave 15.7	Zixuan He	Zenodo 10.5281/zenodo.25036636	https://doi.org/10.5281/zenodo.25036636	2026-12-10 07:04	yes
@@ -9,3 +9,15 @@ Wave 41.6	Zixuan He	Zenodo 10.5281/zenodo.25030142	https://doi.org/10.5281/zenod
 Wave 33.1	Tony Newton	Zenodo 10.5281/zenodo.24876832	https://doi.org/10.5281/zenodo.24876832	2026-12-05 22:26	no
 Wave 45.7	Zixuan He	Zenodo 10.5281/zenodo.25026090	https://doi.org/10.5281/zenodo.25026090	2026-12-10 00:45	yes
 Wave 34.4	Zixuan He	Zenodo 10.5281/zenodo.25030156	https://doi.org/10.5281/zenodo.25030156	2026-12-10 03:11	yes
+Wave 34.8	Zixuan He	Zenodo 10.5281/zenodo.25030476	https://doi.org/10.5281/zenodo.25030476	2026-12-10 03:23	yes
+Wave 26.6	Zixuan He	Zenodo 10.5281/zenodo.25029815	https://doi.org/10.5281/zenodo.25029815	2026-12-10 02:26	yes
+Wave 10.1	Zixuan He	Zenodo 10.5281/zenodo.24859268	https://doi.org/10.5281/zenodo.24859268	2026-12-05 10:13	yes
+Wave 13.6	Zixuan He	Zenodo 10.5281/zenodo.24806653	https://doi.org/10.5281/zenodo.24806653	2026-12-04 01:20	yes
+Wave 55.7	Zixuan He	Zenodo 10.5281/zenodo.24768075	https://doi.org/10.5281/zenodo.24768075	2026-12-03 09:30	yes
+Wave 44.2	Zixuan He	Zenodo 10.5281/zenodo.25034121	https://doi.org/10.5281/zenodo.25034121	2026-12-10 05:38	yes
+Wave 57.7	the Left to Solve project	Lean record mo-501319	https://lefttosolve.com/p/mo-501319	2026-12-05	no
+Wave 37.2	Zixuan He	Zenodo 10.5281/zenodo.25026330	https://doi.org/10.5281/zenodo.25026330	2026-12-10 00:47	yes
+Wave 43.7	Zixuan He	Zenodo 10.5281/zenodo.24981967	https://doi.org/10.5281/zenodo.24981967	2026-12-08 17:10	yes
+Wave 46.7	the Left to Solve project	Lean record mo-402670	https://lefttosolve.com/p/mo-402670	2026-12-06	no
+Wave 5.5	Zixuan He	Zenodo 10.5281/zenodo.25035390	https://doi.org/10.5281/zenodo.25035390	2026-12-10 06:24	yes
+Wave 54.1	M. Öztürk	preprint "Permutation length of semimagic matrices modulo m"	https://github.com/MstfOztrk/semimagic-permutation-length	2026-12-06 14:50	no	The preprint gives the leading term and a quadratic modulus error; this entry improves the error to linear.

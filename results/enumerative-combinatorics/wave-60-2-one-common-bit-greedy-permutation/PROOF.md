@@ -4,12 +4,13 @@
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Scope & Prior-Work Credit:** The statement is not new: OEIS A226077 has asserted the permutation property in a comment, without proof or reference, since 26 May 2013 (R. Zumkeller; inverse A226093). This entry supplies a written proof, with the stronger finite-test-set statement, beyond the OEIS / TheoremDB numerical evidence.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-60-2.md)
 
 ---
 
 # The greedy one-common-bit sequence is a permutation
 
-**Target:** [TheoremDB P2458](https://theoremdb.org/statements/P2458/), the 2013 sequence [OEIS A226077](https://oeis.org/A226077). Start at $`1`$ and at each step choose the least unused positive integer sharing exactly one binary $`1`$-bit with the current term. **Every positive integer occurs.** In fact, for every nonempty finite set $`S`$ of bit positions, infinitely many terms have exactly one bit in $`S`$.
+**Target:** [TheoremDB P2458](https://theoremdb.org/statements/P2458/), the 2013 sequence [OEIS A226077](https://oeis.org/A226077). Start at $`1`$ and at each step choose the least unused positive integer sharing exactly one binary $`1`$-bit with the current term. (Precisely: $`a_1=1`$ and $`a_{n+1}`$ is the least positive integer not in $`\{a_1,\dots,a_n\}`$ whose binary support meets that of $`a_n`$ in exactly one position; bits are the positions $`0,1,2,\dots`$ of the binary expansion.) **Every positive integer occurs.** In fact, for every nonempty finite set $`S`$ of bit positions, infinitely many terms have exactly one bit in $`S`$.
 
 Call an integer a *test* for a state if it shares exactly one $`1`$-bit with that state. Greedy choice gives an elementary forcing principle: **an omitted integer can be a test for only finitely many terms**. Each successful test would force the next term to be smaller than the omitted integer, and those smaller terms cannot repeat. The sequence runs forever, because adjoining a fresh high bit to a chosen bit of the current term gives infinitely many possible successors before exclusions.
 
@@ -35,6 +36,10 @@ Finally, the infinite distinct sequence has infinitely many bit-length records. 
 
 Taking $`S`$ to be the binary support of an allegedly omitted integer contradicts the forcing principle, proving surjectivity. Injectivity is built into the rule. All arguments work for any positive starting term (or any finite set of pre-used terms, with surjectivity onto the remaining terms). No finite search is needed for the proof.
 
-## Prior and scope
+## Prior work and what is new
 
-The permutation property is not a new statement. The OEIS entry itself carries the comment "Permutation of the natural numbers with inverse A226093", signed Reinhard Zumkeller, 26 May 2013, and the sequence is listed in the OEIS index of permutations of the natural numbers; A226093 is defined as the inverse permutation. The comment is stated as fact, with no proof, reference or link to one in either entry (as read on 9 December 2026). What this entry adds is a written proof, together with the stronger statement on finite test sets and the remark on arbitrary starting terms. It should be cited as a proof of a recorded OEIS assertion, not as the resolution of a question the OEIS presents as open.
+The permutation property is not a new statement. The OEIS entry ([A226077](https://oeis.org/A226077), submitted by Paul Tek, 25 May 2013) carries the comment "Permutation of the natural numbers with inverse A226093", signed Reinhard Zumkeller, 26 May 2013, and the sequence is listed in the OEIS index of permutations of the natural numbers; [A226093](https://oeis.org/A226093) is defined as the inverse permutation. The comment is stated as fact, with no proof, reference or link to one in either entry (re-read on 11 December 2026). [TheoremDB P2458](https://theoremdb.org/statements/P2458/) (snapshot of 24 July 2026) lists surjectivity as open, with the infinitude of the sequence proved and the first million terms covering 1 to 523,262; it notes that the short surjectivity argument for the disjoint-support analogue [A109812](https://oeis.org/A109812) does not carry over. What this entry adds is a written proof, together with the stronger statement on finite test sets and the remark on arbitrary starting terms. Searches of arXiv, Zenodo, OEIS and the web (December 2026; see the review report) found no earlier proof. It should be cited as a proof of a recorded OEIS assertion, not as the resolution of a question the OEIS presents as open.
+
+## Reproducibility
+
+Computation role: none. The proof uses no computation and no script is bundled.

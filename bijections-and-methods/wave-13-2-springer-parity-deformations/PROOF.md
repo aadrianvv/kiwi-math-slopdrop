@@ -2,8 +2,9 @@
 > **Field:** Permutations, words and enumeration · **Source Year:** 2024
 > **Target / Source:** [Han–Kitaev–Zhang, arXiv:2408.12865, §7](https://arxiv.org/abs/2408.12865)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Scope & Prior-Work Credit:** Credits Chen–Li–Lin–Yan (2025) for unweighted Springer bijections; retained scope is the two requested weighted parity statistics (archived check log not bundled as executable).
+> **Scope & Prior-Work Credit:** Retained: one pair of complementary label-count statistics on reverse-complement-fixed up-down permutations whose joint EGF is 1/(cos y − sin x), giving the two middle series of Han–Kitaev–Zhang's §7 question. The permutation-to-snake map is Chen–Li–Lin–Yan, arXiv:2501.00335, Thm 3.2; the first and fourth series are Josuat-Vergès's sign-change and record/cycle models on snakes. A later record (Z. He, Zenodo 10.5281/zenodo.25066098, created 10 Dec 2026, 18:27 UTC, after this collection's public release) also proves the joint EGF, with a different local operation. The n ≤ 7 replay mentioned at the end is not bundled.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-13-2.md)
 
 ---
 
@@ -20,6 +21,22 @@ the two middle series
 ```
 
 It transports complementary letter counts from a two-type block model.
+
+**Statement.** Let $`\mathcal R_n`$ be the up-down permutations $`\pi`$ of $`[2n]`$
+($`\pi_1<\pi_2>\pi_3<\cdots`$) with $`\pi_{2n+1-i}=2n+1-\pi_i`$ for all $`i`$, so that
+$`\sum_n\#\mathcal R_n t^n/n!=1/(\cos t-\sin t)`$ (Springer numbers; Han–Kitaev–Zhang,
+Callan's conjecture). The construction below gives a bijection from $`\mathcal R_n`$ to
+alternating sequences of A and B blocks on the label set $`[n]`$; with $`X(\pi)`$ the number of
+labels in A blocks and $`Y(\pi)=n-X(\pi)`$ the number in B blocks,
+
+```math
+\sum_{n\ge0}\sum_{\pi\in\mathcal R_n}\frac{x^{X(\pi)}y^{Y(\pi)}}{n!}=\frac1{\cos y-\sin x},
+```
+
+so $`X`$ has distribution $`1/(\cos t-\sin qt)`$ and $`Y`$ has distribution
+$`1/(\cos qt-\sin t)`$. The statistics are defined through the recursive bijection, not by a
+closed description on $`\pi`$; whether that is the kind of "meaning" the source asks for is a
+judgment.
 The two other deformations have pre-existing sign-change and cycle
 models on equinumerous signed objects; see the screening note. We
 make no new priority claim about them.
@@ -170,3 +187,16 @@ Finite replay verifies the nontrivial middle-deformation bijection
 on 27,808 objects through n=7, including the empty snake: every
 image is distinct, the inverse recovers the original, and the
 coefficient counts agree with the displayed EGF.
+(Verification campaign: this replay is not bundled with the entry and was not re-run; 27,808 is
+$`\sum_{n\le7}S_n`$. The proof above does not depend on it.)
+
+## Prior work and what is new
+
+- **Source.** Han, Kitaev and Zhang, *Distribution of maxima and minima statistics on alternating permutations, Springer numbers, and avoidance of flat POPs*, J. Combin. Theory Ser. A 213 (2025) 106034, [arXiv:2408.12865](https://arxiv.org/abs/2408.12865), §7 (Concluding remarks), ask whether their interpretation of the Springer numbers by $`\mathcal R_n`$ can give the meaning of $`q`$ in $`1/(\cos t-q\sin t)`$, $`1/(\cos t-\sin qt)`$, $`1/(\cos qt-\sin t)`$ and $`(\cos t-\sin t)^{-q}`$; they note that the first appears in earlier work.
+- **Snake map.** The correspondence between $`\mathcal R_n`$ and positive-first type B snakes (first half, reversed, signed) is Theorem 3.2 of S. Chen, Y. Li, Z. Lin and S. H. F. Yan, *Bijections around Springer numbers*, [arXiv:2501.00335](https://arxiv.org/abs/2501.00335) (2024), up to the down-up/up-down convention.
+- **First and fourth series.** On snakes, the sign-change statistic gives $`\sec z/(1-t\tan z)`$ in M. Josuat-Vergès, *Enumeration of snakes and cycle-alternating permutations*, Australas. J. Combin. 60(3) (2014) 279–305, [arXiv:1011.0929](https://arxiv.org/abs/1011.0929), Theorem 3.4 and (38); $`(\cos z-t\sin z)^{-a}`$ with a cycle statistic is his (53) and Theorem 3.17. The extremum split is the unweighted decomposition of Han–Kitaev–Zhang. The tangent/secant identities in Steps 1–3 are classical (cuts at the maximum or minimum, André).
+- **What is new.** The local encodings, the streaming map $`T^*\to(AB)^*(1+A)`$ and hence a single pair of complementary label counts realising both middle series. Searches of arXiv, Zenodo, OEIS and the web (December 2026; see the review report) found no earlier statistics for the middle two series. A later record, Z. He, *Complementary Springer statistics on reverse-complementary permutations*, Zenodo [10.5281/zenodo.25066098](https://doi.org/10.5281/zenodo.25066098) (created 10 Dec 2026, 18:27 UTC, after this collection's public release), proves the same joint generating function for complementary label counts on $`\mathcal R_n`$ by a different least-label operation and block decomposition, and also writes out the first and fourth statistics with the references above.
+
+## Reproducibility
+
+Computation role: none. The proof is bijective and generating-function based; no script is bundled (see the note above about the unbundled replay).

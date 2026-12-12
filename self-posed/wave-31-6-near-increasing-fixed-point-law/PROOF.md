@@ -2,14 +2,15 @@
 > **Field:** Permutations, words and enumeration · **Source Year:** 2026
 > **Target / Source:** [Erickson (May 2026), nearly increasing permutations (arXiv:2605.00378)](https://arxiv.org/abs/2605.00378)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/near_increasing_fixed_points.py`](checks/near_increasing_fixed_points.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** Source corrected to Erickson May 2026 (arXiv:2605.00378); bogus host segment 2611.00399 removed. Retained scope: distributional fixed-point extension.
+> **Scope & Prior-Work Credit:** Source: Erickson, arXiv:2605.00378 (Theorem 1.5, Problems 1.6–1.7). The mean (Problem 1.6) for every shape, the tableau comparison and the subset sampler are in the Wallis note iis:2611.00399 (isitsolved.com journal, 29 Nov 2026). Retained scope: the full limit law of the fixed-point fraction (squared Beta) and the growing-defect Rayleigh regime.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-31-6.md)
 
 ---
 
 # The full fixed-point law of a nearly increasing permutation
 
-**Classification:** self-posed distributional extension of Erickson arXiv:2605.00378. His mean question (Problems 1.6–1.7 in v2) was already answered by the [Wallis-limit paper and Lean receipt](https://isitsolved.com/journal/[companion page, not an arXiv ID]/the-wallis-limit-for-fixed-points-in-nearly-increasing); the tableau comparison used below is from that paper. We do not count that mean result or the separate request for exact arbitrary-shape marginal matrices.
+**Classification:** self-posed distributional extension of Erickson arXiv:2605.00378. His mean question (Problem 1.6; unchanged in v3 of 2 Dec 2026) was already answered by the Wallis note [*The Wallis limit for fixed points in nearly increasing permutations*, isitsolved.com journal iis:2611.00399 (posted 29 Nov 2026), Theorem 1, with a Lean receipt for its direct proof](https://isitsolved.com/journal/2611.00399/the-wallis-limit-for-fixed-points-in-nearly-increasing); the tableau comparison and the subset sampler used below are from that note. We do not count that mean result or the separate request for exact arbitrary-shape marginal matrices.
 
 Let $`P`$ be a uniform permutation of Robinson–Schensted shape $`(n-m,\mu)`$, for any $`\mu\vdash m`$ with $`\mu_1\le n-m`$, and $`F=\#\{i:P(i)=i\}`$. The conclusions are uniform in the tail shape and therefore also hold conditional just on $`\mathrm{LIS}(P)=n-m`$.
 
@@ -74,8 +75,18 @@ $`\mathbb E[T_\ell\mid\ell]\le\mathbb E\sqrt{E/\ell}=O(m^{-1/2})`$. The conditio
 
 on $`\ell\ge m/2`$, using $`|\sqrt{1-e^{-z}}-\sqrt z|\le C z^{3/2}`$ for $`z\ge0`$ and the bounded derivative of $`u^{-1/2}`$ for $`u\in[1/2,1]`$. Taking expectations gives $`O(m/n+1/m)`$. This proves the claimed bound and asymptotic. The earlier Wallis mean is recovered by integrating the survival function, $`\int_0^1(1-x^2)^m\,dx=(2m)!!/(2m+1)!!`$; it is not credited here as new.
 
-## Prior scope
+## Prior work and what is new
 
-The published paper computes hook/2-row/rectangle marginal matrices and asks for arbitrary shapes; this note gives a distribution of the total fixed-point count in the nearly increasing regime, not all entries of those matrices. The prior formalized mean theorem supplies the useful tableau comparison and subset construction. The new steps are the hook-ratio control, handling overlaps without a rare-collision assumption, exact mixed binomial/closed beta law, and the growing-defect Rayleigh regime. Preliminary targeted searches found no identical distributional statement; proof and priority are not independently certified.
+- **Source.** W. Q. Erickson, *Explicit marginal distributions for permutations with prescribed Robinson–Schensted shape*, [arXiv:2605.00378](https://arxiv.org/abs/2605.00378) (v1 1 May 2026, v3 2 Dec 2026): Theorem 1.5 (mean fixed-point proportion → $`W_{2m+1}=(2m)!!/(2m+1)!!`$ for hooks and two-row shapes), Problem 1.6 (same mean conditional on $`\mathrm{LIS}=n-m`$), Problem 1.7 (conceptual explanation, "perhaps in terms of Beta functions"). The published paper also computes hook/two-row/rectangle marginal matrices and asks for arbitrary shapes; this note does not give those matrices.
+- **Mean, tableau comparison, sampler.** The Wallis note iis:2611.00399 (link above; PDF created 28 Nov 2026, posted 29 Nov 2026 05:54 UTC) proves, for every shape $`(n-m,\mu)`$ and for $`\mathrm{LIS}=n-m`$, $`|\mathbb E\,|\mathrm{Fix}|/n-4^m/((2m+1)\binom{2m}{m})|\le(3m^2+4m)/n`$, using exactly the comparison $`|F-D|\le 2m`$ of §1, the subset sampler of §1 with an $`O(m^2/n)`$ union bound, and a marked balanced word for the mean. It contains no distributional statement.
+- **What this writeup adds:** the exact hook-ratio acceptance probability ($`O(m/n)`$ instead of $`O(m^2/n)`$); the exact law of the proxy $`D^\circ`$ for overlapping subsets (hypergeometric mixture of binomials with success parameter $`T_\ell`$, $`T_\ell^2\sim\mathrm{Beta}(1,\ell)`$); hence the limit law $`\Pr[T_m\le x]=1-(1-x^2)^m`$ for fixed $`m`$ (whose mean is the Wallis value, giving a Beta-function explanation in the sense of Problem 1.7) and the Wasserstein-1 Rayleigh limit with explicit rate for $`m\to\infty`$, $`m=o(n^{2/3})`$. No earlier statement of the limit law was found (searches in the [review report](../../review/reports/wave-31-6.md)).
 
-**Replay.** checks/near_increasing_fixed_points.py tests all 181,271 subset pairs in its finite parameter grid against the rational beta-mixture masses, and reproduces the deterministic shape transfer and hook ratios on 46,233 permutations in 66 shapes through order 8.
+## Reproducibility
+
+[`checks/near_increasing_fixed_points.py`](checks/near_increasing_fixed_points.py) (Python 3 standard library) checks (i) the exact proxy law of §2 against brute force over all ordered pairs of $`m`$-subsets for $`n\le12`$, $`m\le3`$ and $`n\le10`$, $`m=4`$ (181,271 pairs, rational arithmetic), and (ii) $`|F-D|\le2m`$ and the hook-ratio identity of §1 for all 46,233 permutations of order $`\le8`$ (66 shapes):
+
+```
+python3 checks/near_increasing_fixed_points.py
+```
+
+Expected output (under one second): `181271 subset pairs across exact conditional mass functions` and `(46233, 66) permutations and shapes for independent RSK and hook checks`. Role: SANITY-ONLY (the proof does not use the computation).

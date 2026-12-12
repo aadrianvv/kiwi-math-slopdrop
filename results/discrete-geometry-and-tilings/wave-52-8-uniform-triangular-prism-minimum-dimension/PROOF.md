@@ -4,6 +4,7 @@
 > **Verification Status:** ✅ Lean 4 checked. The integer-lattice dimension threshold and the 3D/4D height-ratio classification are checked. [Lean scope and replay](../../../formalization/SCOPES.md).
 > **Scope & Prior-Work Credit:** Credits Feb 2021 MSE answer (no Z^3, constructs Z^5) and Mar 2021 comment announcing no Z^4 without posted proof; retained scope is the written Z^4 exclusion and norm criterion.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-52-8.md)
 
 ---
 
@@ -54,5 +55,7 @@ is a norm, since 3=Norm(sqrt(-3)), rational t²=Norm(t), and norms are multiplic
 Conversely, if 2T=Norm(γ)>0, choose the plane vector u corresponding to z=sqrt(-3)/γ under the rational linear isomorphism a+bζ↦(a,b,−a−b). Its squared norm is 2 Norm(z)=3/T. Multiplication by ζ in this plane rotates by 60°, so take the base edges corresponding to z and ζz. Take height vector (1,1,1); its squared norm is 3, making the required ratio T. This constructs a rational (hence lattice up to dilation) prism in three dimensions. Finally, writing γ=s+r sqrt(-3) gives Norm(γ)=s²+3r², exactly the four-dimensional criterion.
 
 ## Source and novelty boundaries
+
+**Precise credits (verification campaign).** Dimension three and the five-dimensional example: answer 4040124 by RavenclawPrefect (25 Feb 2021) to the source question, via a cross product and Legendre's three-square theorem. Nonexistence in dimension four: asserted without proof in a comment by cnikbesku on the question (6 Mar 2021, "In $`\mathbb{Z}^4`$, there is no solution too"); a June 2021 request for the write-up went unanswered. The same user's [MSE 4046005](https://math.stackexchange.com/q/4046005) (2 Mar 2021) asks for a decision procedure for rational zeros of quaternary forms, i.e. the Hasse–Minkowski route to the four-dimensional case. General background: every finite set with rational squared distances spanning $`\mathbb{R}^d`$ embeds in $`\mathbb{Q}^{d+3}`$ ([MO 385361](https://mathoverflow.net/q/385361), answers of YCor and W. Sawin, 2021), which gives dimension six here, not five or four.
 
 Known: the 2021 three-dimensional obstruction for the uniform case, the five-dimensional witness, and an unproved assertion about dimension four in the discussion. The rational quaternion/orthogonal normalization proves that missing case and yields the stronger dimension-three-versus-four and height-ratio classification. Searches of the question ID, author wording, mathematical preprint and formal proof repositories, hidden discussion comments retrieved via the Stack Exchange API, and the prior-wave archive located no matching published proof or ratio theorem. The whole proof is analytic.

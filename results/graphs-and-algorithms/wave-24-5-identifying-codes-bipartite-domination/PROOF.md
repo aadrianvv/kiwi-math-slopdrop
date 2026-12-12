@@ -3,6 +3,7 @@
 > **Target / Source:** [Discrete Mathematics, DOI 10.1016/j.disc.2025.114826, Problem 3](https://doi.org/10.1016/j.disc.2025.114826)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/check_05_bipartite_identifying_codes.py`](checks/check_05_bipartite_identifying_codes.py)) · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-24-5.md)
 
 ---
 
@@ -42,3 +43,19 @@ These facts show all non-code vertices are dominated, and that on either side of
 The case $`C_4`$ illustrates why the hypothesis cannot just be ignored: its two open-twin pairs cannot both be separated by any two-vertex code, and a three-vertex code works, while $`\gamma(C_4)=2`$. ∎
 
 **Scope and prior-art check.** The same paper cites the earlier bounds $`n-s`$ (where s is the number of supports) and $`(n+\ell)/2`$ for the stated bipartite class; neither gives $`n-\gamma`$ when the domination number exceeds both s and $`(n-\ell)/2`$. E.g. paths show the former comparison can be strict; the proof above uses the interior bipartition plus local exchanges. Earlier exact corona formulas are separate examples, and a fully general twin-permitting classification has not been established here. An exhaustive small screen found $`P_4,C_4`$ as the only exceptions on the tested bipartite sizes, but it does not certify the conjecture that there are no others. A targeted publication and indexed public repository search did not surface this class theorem; priority remains provisional.
+
+## Prior work and what is new
+
+- **Source.** D. Chakraborty, F. Foucaud, M. A. Henning, T. Lehtilä, *Identifying codes in graphs of given maximum degree: Characterizing trees*, Discrete Math. 349(2) (2026) 114826, arXiv [2403.13172](https://arxiv.org/abs/2403.13172). Theorem 8 is the tree case of the theorem above ($`\gamma_{\mathrm{ID}}(T)\le n-\gamma(T)`$ for trees $`T\ne P_4`$, $`n\ge3`$); Problem 3 (p. 19 of the journal version) asks for larger classes, "for example some subclass of bipartite graphs containing all trees".
+- **Hypothesis class.** "Connected bipartite, no twins of degree at least 2" is exactly the class of F. Foucaud and T. Lehtilä, *Revisiting and improving upper bounds for identifying codes*, SIAM J. Discrete Math. 36(4) (2022) 2619–2634, arXiv [2204.05250](https://arxiv.org/abs/2204.05250), Theorem 6, which proves $`\gamma_{\mathrm{ID}}(G)\le (n+\ell)/2`$ there ($`\ell`$ = number of leaves); their Lemma 4 gives $`n-s`$ for connected bipartite graphs other than $`P_4`$.
+- **What is immediate from these.** For graphs of the class with no leaves (in particular the minimum-degree-two examples mentioned in the Target paragraph, such as $`C_6`$), Foucaud–Lehtilä Theorem 6 gives $`\gamma_{\mathrm{ID}}\le n/2`$, and Ore's bound $`\gamma\le n/2`$ then gives $`\gamma_{\mathrm{ID}}+\gamma\le n`$; that subclass is not new. In general the theorem is *not* a consequence of the two earlier bounds: already among trees on at most 13 vertices there are 240 (e.g. the 9-vertex spider with legs of lengths 1, 2, 5, where $`n-\gamma=5`$ but both earlier bounds give 6) where $`\min\{n-s,\lfloor (n+\ell)/2\rfloor\}>n-\gamma`$.
+- **Analogue.** For locating-dominating sets, Chakraborty–Foucaud–Henning–Laihonen (Electron. J. Combin. 2026, arXiv [2610.03131](https://arxiv.org/abs/2610.03131)) prove $`\gamma+\gamma^{\mathrm{LD}}\le n`$ for every isolate-free graph; that paper mentions the identifying-code inequality only for trees.
+- **What this writeup adds.** Theorem 8 of the source extended from trees to all connected bipartite graphs without open twins of degree at least two (except $`P_4`$), by a direct construction (interior bipartition $`Z`$ of $`W`$ plus a local leaf exchange) rather than the source's induction. No earlier statement of the bipartite version was found (verification campaign, December 2026).
+
+## Reproducibility
+
+- **Role of the computation:** SANITY-ONLY. The proof above is complete without it.
+- **Command:** `python3 checks/check_05_bipartite_identifying_codes.py` (pure Python 3, no dependencies; about 0.5 s).
+- **Expected output:** `24324 constructed identifying codes and matching-size dominating sets; 4 labeled P4 exceptions; 14081 nonleaf-twin cases excluded`.
+- **What it checks:** for every labelled connected bipartite graph with a fixed bipartition of part sizes $`a\le b\le 4`$ ($`a+b\ge3`$) satisfying the twin hypothesis, it builds the proof's code $`C`$ and the set $`S\cup Z`$ and asserts $`|C|+|S\cup Z|=n`$, that $`C`$ is an identifying code and that $`S\cup Z`$ dominates; it also asserts the isolated-edge structure used for the exchange. It does not cover graphs with a part of size above 4.
+- The "exhaustive small screen" mentioned in the Scope paragraph (only $`P_4`$, $`C_4`$ fail without the twin hypothesis) is not bundled and was not replayed.

@@ -3,13 +3,17 @@
 > **Target / Source:** [Archer–Laudone (2024 preprint/2025 journal), Question 6](https://arxiv.org/pdf/2407.06338#page=20)
 > **Verification Status:** 🟡 Partial Lean 4 coverage of this entry. Two atoms at lengths 12 and 13 are checked; a hybrid checks strictness at 12, not the infinite extension. [Lean scope and replay](../../formalization/SCOPES.md).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-12-2.md)
 
 ---
 
 # A period-two atom of length twelve (in fact, a pair)
 
 **Source:** [Archer–Laudone, 2024 preprint, §6, Question 6.1 and
-Proposition 6.2](https://arxiv.org/pdf/2407.06338#page=20), published 2025.
+Proposition 6.2](https://arxiv.org/pdf/2407.06338#page=20), published 2025
+as Question 33 and Proposition 34 of K. Archer and R. Laudone, *Pattern avoidance and the
+fundamental bijection*, Electron. J. Combin. 32(4) (2025) #P4.19,
+[doi:10.37236/13748](https://doi.org/10.37236/13748).
 Their map $`\theta`$ erases the parentheses in cycle form with each
 cycle starting at its largest value and the cycles sorted by increasing
 maximum. Let $`f_n=\#\{\pi\in S_n:\theta^2(\pi)=\pi\}`$.
@@ -74,3 +78,24 @@ prefix maxima are strictly above the corresponding proper prefix
 lengths; the other starts with 13. Thus this adds a further
 term $`2f_{n-13}`$ for $`n\ge13`$. The exact replay finds
 just this pair of atoms at 13, so $`f_{13}=1747`$.
+
+## Prior work and what is new
+
+The lower bound, the reduction to direct-sum atoms (θ acts atom by atom and preserves
+indecomposability, the source's Lemma 2.1), the atoms of sizes 1, 2, 4, 9 and the values
+$`f_n`$ for $`n\le11`$ are Archer–Laudone's; they write that the inequality may be sharp and
+that this would follow if no atoms of size $`\ge10`$ existed. This writeup adds the two atom
+pairs of sizes 12 and 13, hence the strengthened inequality and strictness for every
+$`n\ge12`$, and the exact values $`f_{12}=937`$, $`f_{13}=1747`$. No earlier record of these atoms
+or values was found (arXiv, OEIS: no sequence with the source's values, Zenodo). Z. He's Zenodo
+note [10.5281/zenodo.25033302](https://doi.org/10.5281/zenodo.25033302) (created 10 Dec 2026)
+gives a general coefficient-extraction formula for $`\#\{\theta^k(w)=w\}`$ but no values,
+atoms or statement about sharpness; it is a different result. The exact enumeration asked in
+Question 6.1 is not solved here.
+
+## Reproducibility
+
+Exhaustive replay: [`checks/count_theta2_fixed.cpp`](checks/count_theta2_fixed.cpp), commands and
+expected output in [`checks/REPLAY.md`](checks/REPLAY.md) (added in the verification campaign). The
+headline needs only the two displayed atoms (checked by hand above and in Lean); the exact values
+and the uniqueness of the atom pairs at 12 and 13 rest on that computation.

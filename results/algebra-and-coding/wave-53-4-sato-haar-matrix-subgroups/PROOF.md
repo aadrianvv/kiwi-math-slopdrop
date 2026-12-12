@@ -1,8 +1,9 @@
 > **ID:** `Wave 53.4` · **Category:** Result on Externally Posed Problem
 > **Field:** Algebra and coding · **Source Year:** 2026
 > **Target / Source:** [MathOverflow 509149](https://mathoverflow.net/q/509149)
-> **Verification Status:** ⬜ Pure proof · Lean 4 not started
+> **Verification Status:** ⚙️ Pure proof; sanity check bundled · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-53-4.md)
 
 ---
 
@@ -121,6 +122,9 @@ only type and cotype, not the underlying Cohen–Lenstra law.
 
 The finite replay enumerates every homomorphism in the two examples at
 $`p=2,3,5`$, and in small mixed-exponent and repeated-exponent tests.
+(*Verification campaign:* that replay was not bundled with the entry. A replay written in
+review is [`checks/check_flag_rank_formula.py`](checks/check_flag_rank_formula.py); see the
+Reproducibility section at the end.)
 With $`G=\Lambda`$ and $`K=0`$, the subgroup condition is vacuous and
 the main formula specializes to the usual finite-rank Haar law.
 
@@ -146,3 +150,31 @@ respectively $`p^3`$ and 0 kernels. Thus the counts of disjoint subgroups
 are different even though $`D,E,D/E`$ have identical types. This is the
 same flag-rank proof and counterexample, not an additional solve in the
 wave tally.
+
+## Prior work and what is new (verification campaign)
+
+- The factor $`|A|^{-n}\prod_{k=1}^n(1-p^{-k})`$ for the event $`\mathrm{im}(M)=L`$ of a fixed
+  lattice $`L`$ with $`\Lambda/L\simeq A`$, and its specialization (for $`K=0`$, $`G=\Lambda`$) to
+  $`\frac{1}{|\mathrm{Aut}A|}\prod_{k=1}^{n}(1-p^{-k})\prod_{k=n-\ell+1}^{n}(1-p^{-k})`$, are the
+  standard finite-$`n`$ Cohen–Lenstra computation (Friedman–Washington; see e.g. Cheong–Huang,
+  arXiv:1812.11728). Counting lattices as kernels of surjections and the Nakayama reduction
+  $`\phi(H)=A\iff\phi(H)+pA=A`$ are standard.
+- For the dual counting problem, R. Woodroofe's answer to MO 499801 (30 Sep 2025) gives a
+  Möbius-inversion formula over the subgroups between $`H+pG`$ and $`G`$. Its closing remark
+  ("Unless I'm mistaken, $`g(G)`$ depends only on $`G`$ and $`G/H`$") is contradicted by the
+  counterexample above: $`Q`$ and $`Q/H_i`$ have the same types for $`i=1,2`$, but the numbers of
+  index-$`p^2`$ subgroups $`L`$ with $`L+H_i=Q`$ are $`p^3`$ and $`0`$.
+- **What this entry adds:** the closed formula for Sato's probability through the flag ranks
+  $`d_i`$, and the example showing that the type of $`H`$ and of $`Q/H`$ (and, dually, of
+  $`D,E,D/E`$) do not determine the answer. No earlier source with either was found (searches
+  in the review report). The remark on left multiplication answers the transitivity question
+  only for the action on matrices as written; whether the stabilizer acts transitively on the
+  admissible image lattices is not addressed.
+
+## Reproducibility (verification campaign)
+
+The proof does not use computation (role: SANITY-ONLY). `python3 checks/check_flag_rank_formula.py`
+(pure Python 3, exact arithmetic, about 12 s) compares the boxed formula with an exact
+enumeration of all $`2\times2`$ matrices mod $`p^e`$ in 19 cases ($`p=2,3`$; with and without
+$`\mathbb Z_p`$ summands in $`Q`$; cyclic and non-cyclic targets), and checks the counterexample
+for $`p=2,3,5`$ by enumerating $`\mathrm{Hom}(Q,A)`$ directly. Expected last line: `all checks passed`.

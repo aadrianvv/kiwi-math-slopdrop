@@ -3,6 +3,7 @@
 > **Target / Source:** Self-posed research target
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/inverse-gray-sequence-graph-replay.py`](checks/inverse-gray-sequence-graph-replay.py)) · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-57-6.md)
 
 ---
 
@@ -22,7 +23,7 @@ The reflected Gray recurrence says
 I(L+j)=2L-1-I(j) \quad (0 \le j<L),
 ```
 
-while values in the left copy are all less than L. This follows, for example, by taking the cumulative XOR parities of the binary digits: adding the leading bit complements each lower inverse-Gray bit and places a one in the leading position. Restriction to j<R preserves the reversal of lower-value order. Chronological order joins c to d, and value order joins b to e; the right-value path then runs in its reversed direction, ending at d. Thus the open graph is exactly the union of the two copies with bridges cd and be. Its new ports are a,d,f.
+while values in the left copy are all less than L. (This is standard: $`I`$ is XOR-linear, $`I(m\oplus n)=I(m)\oplus I(n)`$ (OEIS [A006068](https://oeis.org/A006068)), and $`I(L)=2L-1`$, so $`I(L+j)=(2L-1)\oplus I(j)=2L-1-I(j)`$ for $`I(j)<L`$.) This follows, for example, by taking the cumulative XOR parities of the binary digits: adding the leading bit complements each lower inverse-Gray bit and places a one in the leading position. Restriction to j<R preserves the reversal of lower-value order. Chronological order joins c to d, and value order joins b to e; the right-value path then runs in its reversed direction, ending at d. Thus the open graph is exactly the union of the two copies with bridges cd and be. Its new ports are a,d,f.
 
 ## A planar width-three completion
 
@@ -41,5 +42,13 @@ H_9 has a K4 minor with branch sets `{0,1,2,3,4,8}, {5}, {6}, {7}`. H_9 is a min
 ```
 
 At N≤3 the underlying simple graph is K_N.
+
+## Prior work and what is new
+
+The graph is the 4-regular "sequence graph" of Korssjoen, Li, Steinerberger, Tripathi and Zhang (arXiv:2012.04625, §1.2), applied to the inverse Gray sequence A006068 that they draw in §2.12 (Figure 12) without stating a conjecture about it. Chowdhury, Clement and Horwitz ([arXiv:2511.00311](https://arxiv.org/abs/2511.00311)) embed the sequence graphs of Kronecker sequences in the torus and of the van der Corput sequence in the Chamanara surface; they do not treat the Gray sequence. The recurrence $`I(L+j)=2L-1-I(j)`$ is standard. No earlier statement of planarity or of the treewidth of the inverse-Gray sequence graph was found (searches in the review report). New here: planarity of every prefix graph and its exact treewidth $`\min(N-1,3)`$.
+
+## Reproducibility
+
+The planarity and the upper bound are proved by the facial gluing argument; the six $`K_4`$ branch-set certificates for the lower bound are small finite checks (hand-checkable) that the script also verifies. Run `python3 checks/inverse-gray-sequence-graph-replay.py` (Python 3, standard library; about 10–15 s). Expected last line, exit 0: `All 300 exact graph and width certificates plus six K4 minor certificates passed.`
 
 `python checks/inverse-gray-sequence-graph-replay.py` independently sorts literal values and compares 300 prefixes to the gluing recursion, then checks the corresponding tree-decomposition bags and the six K4 certificates. The planarity proof is the facial gluing above, not a heuristic layout. Novelty checks found prior inverse-Gray recurrences (including a Lean dossier) and sequence-graph embeddings for Kronecker and van der Corput orderings, but no matching planarity or width result for this inverse-Gray graph. No previous wave target overlapped.

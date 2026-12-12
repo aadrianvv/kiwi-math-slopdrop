@@ -4,6 +4,7 @@
 > **Verification Status:** 🖥️ Computer-assisted proof; computation bundled ([`checks/check_four_special_char5_rank2.py`](checks/check_four_special_char5_rank2.py), [`checks/check_four_special_prime.py`](checks/check_four_special_prime.py)) · Lean 4 not started
 > **Scope & Prior-Work Credit:** Credits Wang (Sep 2026 v2, prime-field classification) and Adriaensen–Csajbók–Weiner (Prop. 4.3, trace-lift existence); retained scope is higher-characteristic exclusion and structural reduction.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-20-5.md)
 
 ---
 
@@ -11,7 +12,14 @@
 
 **Theorem (full proof draft of the extension target).** Let $`p\ge5`$ be prime and $`h\ge1`$. There is an ordinary point set with exactly four non-equidistributed directions in $`\mathrm{AG}(2,p^h)`$ if and only if $`p\in\{5,7,11,13,17\}`$. Moreover, no finite translation plane of characteristic $`p\ge19`$ has such a set. For fixed k≥4, no finite translation plane of characteristic $`p\ge(2k+1)^2`$ has an ordinary point set with exactly k non-equidistributed directions.
 
-This answers a precise existence version of Wang's [Section 9, item 3](https://arxiv.org/abs/2609.20495) suggestion to study the prime-power case. The exact prime-field threshold and its five exceptional primes were already proved by Wang. We do not count that as our result. A structural description in the Desarguesian case for p≥5 is given below; affine-equivalence counts and small-characteristic structural classification are not claimed.
+*Conventions (verification campaign).* A direction is special (non-equidistributed) for $`S`$ if
+the lines of that parallel class do not all meet $`S`$ in the same number of points; "ordinary"
+means a set, not a multiset; $`\mathrm{AG}(2,p^h)`$ is the Desarguesian plane. The "if" direction
+(existence for $`p\in\{5,7,11,13,17\}`$) is Wang's prime-field sets lifted by the trace map
+(Adriaensen–Csajbók–Weiner, Prop. 4.3); the "only if" direction and the translation-plane
+statements are proved in §§1–3 using Wang's prime-field theorem $`T_4=17`$ at the last step.
+
+This answers a precise existence version of Wang's [§8 "Concluding remarks", item 3 of v2](https://arxiv.org/abs/2609.20495) (originally cited as "Section 9, item 3") suggestion to study the prime-power case. The exact prime-field threshold and its five exceptional primes were already proved by Wang. We do not count that as our result. A structural description in the Desarguesian case for p≥5 is given below; affine-equivalence counts and small-characteristic structural classification are not claimed.
 
 ## 1. Radon reconstruction and additive degree
 
@@ -100,4 +108,28 @@ Conversely, these additions preserve the four directions: all other occupancies 
 
 - [Ghidelli–Kiss–Somlai, Theorem 1.3 and §6](https://arxiv.org/abs/2609.21779): prime-field nonexistence for a smaller range and the independent-projections second moment. [Adriaensen–Szőnyi–Weiner](https://arxiv.org/abs/2411.19201) study additive-degree restrictions for mod-special projections over extension fields. The argument here includes its needed degree lemma from scratch for the projected residue modulus $`q`$.
 - [Wang, arXiv:2609.20495](https://arxiv.org/abs/2609.20495): exact prime-field classification and $`T_4=17`$, not ours; the existing companion replay independently reproduces the prime-field boundary, including the same $`p=17`$ witness.
+- (verification campaign) [Adriaensen–Szőnyi–Weiner, Theorem 1.7](https://arxiv.org/abs/2411.19201) is the degree bound $`\deg\le k-2`$ for projection functions of multisets with $`k`$ (mod-)special directions in Desarguesian $`\mathrm{AG}(2,q)`$; §1 reproves the needed residue-modulus version in every translation plane. The existence half of the theorem is exactly Wang's sets lifted by [Adriaensen–Csajbók–Weiner, Prop. 4.3](https://arxiv.org/abs/2609.40023) (lift from $`\mathrm{AG}(2,p)`$ to $`\mathrm{AG}(2,p^h)`$). Wang's $`T_4=17`$ (Corollary 1.3) is computer-assisted for $`19\le p<2048`$; the bundled `checks/check_four_special_prime.py` together with bound (2) for $`D=2`$ (four variances sum to more than $`1/4`$ once $`p\ge67`$) gives an independent check of the prime-field boundary.
+- (verification campaign) For prime fields ($`h=1`$) the general-$`k`$ gap of §2 is also in Z. He, *Sharp prime thresholds for five, six and seven special directions*, Zenodo 24801357 (record created 3 December 2026), which proves $`p\le4k^2`$ for every prime admitting exactly $`k\ge4`$ special directions by the same Weil-variance method; the translation-plane and prime-power version is only here.
 - Candidate new results: the improved large-characteristic gap for all translation planes, the rank-one reduction in characteristic ≥5, and the sharp threshold across all Desarguesian extension fields (with the upper exclusion in all translation planes). Not peer-reviewed or priority-certified.
+
+## Reproducibility (verification campaign)
+
+Both scripts are pure Python 3 (standard library), run from this directory, and finish in well
+under a second:
+
+- `python3 checks/check_four_special_prime.py` — for each prime $`5\le p\le61`$, exhausts the
+  normalized four-quadratic profiles ($`H_4=t s^2`$, $`t`$ a square-class representative, the
+  other three forced by the relations of §3 with a common vertex, $`\lambda\in\{2,\dots,p-1\}`$,
+  all means $`m`$ and constants) and tests the mean, variance and Booleanity conditions; valid
+  profiles exist exactly for $`p=5,7,11,13,17`$. It also checks the exact minima $`6/121`$, $`8/169`$
+  and the $`p=7`$ rank-two minimum $`152/2401`$ used in §3. Expected last line:
+  `PASS: rank-two variance at characteristic 7`.
+- `python3 checks/check_four_special_char5_rank2.py` — the characteristic-5 rank-two exclusion
+  of §3 (160 normal forms, 2,544 variance-compatible constant tuples, no Boolean sum) and the
+  rank 1–3 variance minima $`4/125`$, $`36/625`$, $`44/625`$. Expected last line:
+  `PASS: exact characteristic-5 variance minima in ranks 1–3`.
+
+Role: the headline existence/nonexistence statement uses no bundled computation beyond Wang's
+cited theorem; the characteristic-5 enumeration and the exact $`p=7`$ rank-two value are
+theorem-critical for the structural reduction in characteristics 5 and 7; the prime-field scan is
+an independent check of Wang's threshold.

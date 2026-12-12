@@ -3,12 +3,16 @@
 > **Target / Source:** [MathOverflow 247107](https://mathoverflow.net/q/247107)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/check_strict_alternating_doubled.py`](checks/check_strict_alternating_doubled.py)) · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Scope & Prior-Work Credit:** Answers MO 247107 (strict up-down words on {1,1,2,2,…,n,n}, OEIS A275801) with a tridiagonal recurrence / J-fraction and the asymptotic a_n ~ e^{-1/2} 2^{-n} E_{2n}. Terms: Rubey, Alekseyev (OEIS A275801, b-file to n = 70). The weak-inequality conventions (A005799, A275829; Stanley 2006 Thm 7.3, Gessel) are different sequences.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-33-8.md)
 
 ---
 
 # A quadratic-time recurrence and an asymptotic for strictly alternating doubled multisets
 
 **Public enumerative question answered in full.** [MathOverflow 247107](https://mathoverflow.net/questions/247107/number-of-updown-sequences-of-1-1-2-2-cdots-n-n), asked in 2016, requests an explicit formula or recurrence for strict up-down arrangements of 1,1,2,2,...,n,n. We give a tridiagonal recurrence of quadratic arithmetic cost, its Jacobi continued fraction, and an asymptotic equivalent with leading ratio e^(−1/2). The weak-inequality variant is not the sequence under consideration.
+
+**Statement.** Let $`a_n`$ be the number of words $`w_1\cdots w_{2n}`$ using each of $`1,\dots,n`$ exactly twice with $`w_1<w_2>w_3<\cdots>w_{2n-1}<w_{2n}`$ (all inequalities strict), $`a_0=1`$ (OEIS A275801: 1, 0, 1, 4, 53, 936, …). Then (i) $`a_n=b_{n,0}`$ for the tridiagonal recurrence below, equivalently $`\sum a_nx^n`$ is the J-fraction with level weights $`4j^2`$ and $`\lambda_j=j^2(2j-1)^2`$; (ii) $`a_n=2^{-n}E_{2n}\,(e^{-1/2}+O(1/n))`$ with $`E_{2n}`$ the secant numbers. The source (MO 247107, 2016) asks "Is there any explicit formula known or any recursion formula?"; it has no answer.
 
 Let a_n count the requested words, with a_0=1. Put b_(0,0)=1 and b_(0,j)=0 for j>0. All negative subscripts are zero. Then
     b_(n+1,j) = j(2j−1)b_(n,j−1) + 4j² b_(n,j)
@@ -48,6 +52,21 @@ This bounds every ordered operator word containing r multiplications by V by
     C B^r 2^(−(n−r)) (2n−2r)! ρ^(−2n+2r)
 at t=0. Multiplication costs B in this scale; differentiation only increases d. Divide the sum of these bounds for r≥1 by 2^(−n)(2n)!ρ^(−2n). For r≤n/2 use binom(n,r)≤n^r/r! and (2n−2r)!/(2n)!≤n^(−2r), giving O(1/n) after summation. For r>n/2 use (2n−2r)!≤n! and bound the binomial sum by (1+2Bρ²)^n, which is negligible after multiplication by n!/(2n)!. The dominant term therefore has the stated asymptotic and error.
 
-## Prior and scope
+## Prior work and what is new
+
+*Verification campaign.* The MO thread (comments only) has the first terms (Rubey) and the counts to $`n=50`$ (Alekseyev, OEIS A275801, b-file to $`n=70`$); Rubey notes that the symmetric-function formulas of Gessel ("Symmetric functions and P-recursiveness") and Stanley ("Alternating permutations and symmetric functions", [arXiv:math/0603520](https://arxiv.org/abs/math/0603520), Theorem 7.3) allow equality at every second relation, so they do not count strict words. The open-math-agents / Left to Solve target `mo-247107` defines the answer by a memoized enumeration and is marked there as not answering the question. No recurrence, continued fraction or asymptotic for A275801 was found in OEIS, arXiv, Zenodo or the thread; the J-fraction, the recurrence and the $`e^{-1/2}`$ asymptotic are new here.
+
+*Original section.*
 
 The initial terms and extensive numeric counts are due to Rubey/Alekseyev and logged in OEIS A275801. Known formulas for the one-sided weak condition (A005799) or two-sided weak condition (A275829) do not count the strict words. [Left to Solve's MathOverflow 247107 record](https://lefttosolve.com/p/mo-247107) explicitly marks the earlier Lean program as a restatement via remaining-multiplicity enumeration rather than a new formula. The tridiagonal recurrence uses only O(n²) arithmetic operations and O(n) stored entries, independent of enumerating multiplicity vectors. Exact target, OEIS, matching coefficient, and agent/GitHub searches located no prior equivalent recurrence or asymptotic. The earlier finite counts and basic enumeration are not claimed as new.
+
+## Reproducibility
+
+Role: **SANITY-ONLY** (both results are proved in the text).
+
+```
+cd results/enumerative-combinatorics/wave-33-8-strict-alternating-doubled-multisets
+python3 checks/check_strict_alternating_doubled.py
+```
+
+Python 3 standard library; under 1 s. It compares the recurrence with an independent brute-force count for $`n\le7`$ and with the OEIS terms for $`n\le12`$, and prints $`a_n2^n/E_{2n}`$ and $`n(a_n2^n/E_{2n}-e^{-1/2})`$ for $`n=20,50,100,150`$ (expected: ratios 0.60420, 0.60560, 0.60606, 0.60622 and scaled errors near $`-0.0467`$, consistent with an $`O(1/n)`$ error; final line "Seven independent exact subset-multiset replays and twelve OEIS terms agreed."). The verification campaign also checked the recurrence against the full OEIS b-file ($`n\le70`$) and verified with sympy the change of variables $`z=\tan t`$ and the conjugation $`L=u^{-1}(D^2/2+V)u`$.

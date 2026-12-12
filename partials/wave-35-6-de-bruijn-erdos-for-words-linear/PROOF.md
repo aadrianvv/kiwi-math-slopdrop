@@ -3,6 +3,7 @@
 > **Target / Source:** [MathOverflow 511038](https://mathoverflow.net/q/511038)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-35-6.md)
 
 ---
 
@@ -16,6 +17,15 @@ once there. We show that at least $`p/500`$ words are needed for $`p\ge3`$.
 Together with the published construction of $`p-1`$ words for $`p\ge5`$,
 this determines the asymptotic order, $`\Theta(p)`$. The exact minimum
 and optimal constant remain open in this work.
+
+**Statement.** Let $`p\ge3`$ and let $`F`$ be a family of $`m`$ words over a
+$`p`$-letter alphabet, each of length at most $`p`$, such that for every
+ordered pair $`(x,y)`$ of letters (including $`x=y`$) exactly one word of
+$`F`$ contains $`xy`$ as a (not necessarily contiguous) subsequence; the
+word may contain it more than once. Then $`p\le500m`$, i.e. $`m\ge p/500`$.
+With the construction of $`p-1`$ words for every $`p\ge5`$ (Chow's
+MathOverflow answer, below), the minimum $`m(p)`$ is $`\Theta(p)`$. The source
+asks for a minimal family; only its order of growth is determined here.
 
 ## 1. Supports and occurrence intervals
 
@@ -157,12 +167,24 @@ gives $`t^2\le\mathrm{rank}(Y)\|Y\|_F^2\le(2m+1)26t`$.
 Consequently $`q\le 8t+1\le 208(2m+1)+1`$. Adding at most $`m`$
 letters of support size two and using $`m\ge3`$ yields $`p\le500m`$.
 
-**Prior-art boundary.** [Huynh's public answer](https://mathoverflow.net/questions/511038/is-there-a-de-bruijn-erdos-theorem-for-words/511059)
-gives an $`\Omega(\sqrt p)`$ lower bound via distinct one-or-two
-intersecting supports. [The $`p-1`$ upper construction](https://mathoverflow.net/questions/511038/is-there-a-de-bruijn-erdos-theorem-for-words/511112)
-is separate and credited there. Targeted searches by post ID, exact
-title, asymptotic claim, and public proof repositories did not locate
-a matching linear lower bound. The improvement here relies on
-the actual interval orders and repeated-letter homes, not only on
-support intersections. The exact minimization requested in the body
-of the original post is not solved.
+## Prior work and what is new
+
+- [Huynh's MathOverflow answer](https://mathoverflow.net/a/511061) (7 May 2026)
+  proves $`|A_x\cap A_y|\in\{1,2\}`$, that the supports $`A_x`$ are distinct
+  (his Claim 1; §1 proves it by a different length count), and
+  $`m=\Omega(\sqrt p)`$ via the Frankl–Wilson bound. An edit of that answer
+  made on 11 Dec 2026 (after this collection's public release; a later
+  record) adds $`m=\Omega(p^{2/3})`$; this is weaker than the linear bound here.
+- [martin's answer](https://mathoverflow.net/a/511059) gives $`p`$ words for
+  $`p\ge3`$ (stated for $`p\ge4`$), and
+  [Chow's answer](https://mathoverflow.net/a/511112) (8 May 2026) gives $`p-1`$
+  words for $`p\ge5`$; Peter Taylor's comments on the question give the exact
+  minima for $`p\le5`$ by exhaustive search.
+- The matrix $`K`$, the interval decomposition and the rank–Frobenius
+  (Cauchy–Schwarz) argument of §§2–4 are not taken from a located source.
+  Targeted searches (MathOverflow thread including all answers and comments,
+  arXiv, Zenodo, web) did not locate a linear lower bound; this writeup adds
+  $`m\ge p/500`$ and hence the order $`\Theta(p)`$. The exact minimum asked in
+  the question is not solved.
+
+No computation is used; the argument is a pure proof.

@@ -3,6 +3,7 @@
 > **Target / Source:** [Fokam Souop–Bitjoka, arXiv:2608.30894, Conj. 13 / Problem 1](https://arxiv.org/abs/2608.30894)
 > **Verification Status:** 🟡 Partial Lean 4 coverage of this entry. Five-vertex insertion-only uniqueness refuted by a star and broom tie; the two-sided edit result is not formalized. [Lean scope and replay](../../../formalization/SCOPES.md).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-17-3.md)
 
 ---
 
@@ -119,16 +120,53 @@ where the last inequality uses n≥4 and d≥2. The cycle construction
 sharing three edges attains $`2n-7`$. Dividing by n−1 gives the
 runner-up value claimed above.
 
-## Priority limit
+## Prior work and what is new
 
-The degree bound, both star values, and the two complement
-reductions are credited to the source. The fixed-order Cayley
-edit question is distinct from the same authors' later induced
-embedding into a group of variable order (arXiv:2611.38607),
-and from the Omega Institute's later tracked induced-host
-double-star and odd-cycle results. Targeted searches for the
-source conjecture, the exact odd-degree obstruction, and
-the edit extremum/runner-up across preprints and public
-agent-proof repositories did not locate an equivalent
-correction or classification. This is a draft and not a
-priority certificate.
+Source: R. Fokam Souop and L. Bitjoka, *The Cayley Completion of a Graph*,
+[arXiv:2608.30894](https://arxiv.org/abs/2608.30894) (v1, 31 Aug 2026). Credited to the
+source: the definitions of $`\gamma^+`$ and $`\gamma_\triangle`$ (with connected hosts,
+Convention 23), $`\gamma^+\le n/2-1`$ with the star attaining it and the reduction of
+uniqueness to trees with no proper host (Theorem 12 and the paragraph after it), the hosts
+$`K_n`$ minus a perfect matching and $`K_n`$ minus a Hamiltonian cycle, and
+$`\gamma_\triangle(K_{1,q})=(2q-3)/q`$ (Theorem 8). Conjecture 13 asserts that the star is the
+unique maximizer of both invariants for $`n\ge4`$; Problem 1 asks for a proof. The source's
+census statement that the star is the unique maximizer for $`n\le7`$ is contradicted at
+$`n=5,7`$ by the broom.
+
+The even-order step (the complement of a non-star tree on $`n\ge4`$ vertices has a perfect
+matching) is also a special case of the packing theorem of B. Bollobás and S. E. Eldridge,
+*Packings of graphs and applications to computational complexity*, J. Combin. Theory Ser. B
+25 (1978) 105–124: graphs with maximum degrees at most $`n-2`$ and at most $`2n-3`$ edges in
+total pack unless they form one of seven exceptional pairs, none of which contains a tree;
+here the edge total is $`(n-1)+n/2\le 2n-3`$. The odd-order step uses Pósa's criterion
+(L. Pósa, *A theorem concerning Hamilton lines*, Magyar Tud. Akad. Mat. Kutató Int. Közl. 7
+(1962) 225–226).
+
+What this writeup adds: the parity obstruction showing that the broom ties the star for
+every odd $`n\ge5`$ (so the $`\gamma^+`$ half of Conjecture 13 is false for odd $`n`$ and true
+for even $`n`$), the exact list of $`\gamma^+`$ maximizers, the proof of the
+$`\gamma_\triangle`$ half for all $`n\ge4`$, and the runner-up value for $`n\ge7`$. The same
+authors' later papers on induced embeddings ([arXiv:2611.38607](https://arxiv.org/abs/2611.38607),
+[arXiv:2611.38617](https://arxiv.org/abs/2611.38617), 28 Nov 2026) concern a different
+invariant and do not revisit Conjecture 13. Searches of arXiv, Zenodo and the web found no
+other treatment of the conjecture.
+
+## Reproducibility
+
+Computation role: SANITY-ONLY (all claims are proved in the text; Lean independently
+certifies the $`n=5`$ tie).
+
+```
+python3 checks/replay_cayley_extremizers.py
+```
+
+Standard library only; runtime about 0.5–2 s. Expected output:
+`22 exact tree/Cayley host censuses; 1260 complement matching, Hamiltonicity, or Pósa profile replays`.
+For every tree on 4–7 vertices it computes $`\gamma^+`$ and $`\gamma_\triangle`$ exactly over all
+abelian groups of that order (cyclic, and the Klein group at 4) with connected hosts, and
+asserts that the $`\gamma^+`$ maximizers are the star (even $`n`$) or the star and the broom
+(odd $`n`$), that only the star attains the edit value $`2n-5`$, and that the broom has edit
+cost $`2n-7`$ at $`n=7`$. For 30 random trees of each order $`8\le n<50`$ it checks the
+complement-matching criterion (even $`n`$), Hamiltonicity of the complement (odd
+$`n\le21`$) or the Pósa degree profile (odd $`n>21`$). Non-tree graphs are covered only by the
+written argument.

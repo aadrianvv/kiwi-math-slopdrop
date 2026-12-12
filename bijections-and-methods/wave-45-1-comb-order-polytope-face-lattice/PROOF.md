@@ -1,10 +1,11 @@
 > **ID:** `Wave 45.1` · **Category:** Requested Proof, Bijection or Algorithm
 > **Field:** Posets, set systems and topology · **Source Year:** 2025
-> **Target / Source:** [MathOverflow 498714](https://oeis.org/wiki/User:Natalia_L._Skirrow/Stirlingtopes)
+> **Target / Source:** [MathOverflow 498714](https://mathoverflow.net/questions/498714/stirling-number-lattice-polytope) (Skirrow's comment of 5 Nov 2025, pointing to her [OEIS wiki note](https://oeis.org/wiki/User:Natalia_L._Skirrow/Stirlingtopes))
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Scope & Prior-Work Credit:** Credits Skirrow’s experimental recurrence; retained contribution is the proof and arbitrary-poset-tooth extension.
+> **Scope & Prior-Work Credit:** Credits Skirrow’s experimental recurrence; retained contribution is the proof and arbitrary-poset-tooth extension, a short corollary of the published pyramid and product rules for order polytopes (Freij-Hollanti–Lundström 2024; Lundström–Saud Maia Leite 2026).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-45-1.md)
 ---
 
 # Face numbers of comb order polytopes by iterated pyramids
@@ -30,3 +31,9 @@ V_m=(1+z)(2+z)V_{m-1}-(1+z)^2,\qquad V_0=1+z.
 This is their empirical recurrence, now proved for every m. The data in the note concerning other vertex-deleted polytopes are not needed or claimed.
 
 **Audit scope.** The order-polytope construction and the pyramid/product identities are standard tools. The requested verification and the arbitrary-tooth face-lattice formula are what this note provides. The [related Bernoulli/Ehrhart paper](https://arxiv.org/abs/2605.24586) treats a different enumeration; [Zhong](https://arxiv.org/abs/2611.11259) addresses support enumerators of preorder polytopes, not these face recurrences. No earlier proof of Skirrow's exact recurrence was located in the scoped source / author / public agent repository searches. Do not classify as a new solved conjecture on Stirling Ehrhart polynomials.
+
+## Prior work and what is new
+
+- **Question.** Sam Hopkins asked in [MO 498714](https://mathoverflow.net/questions/498714/stirling-number-lattice-polytope) (Aug 2025) for a lattice polytope with Ehrhart polynomial $`S(m+t+1,t+1)`$; R. Stanley answered with the order and chain polytopes of the comb poset, and I. Gessel pointed to S. Park, *P-partitions and q-Stirling numbers*, J. Combin. Theory Ser. A 68 (1994) 33–52. On 5 Nov 2025 Natalia Skirrow commented that she had found a linear recurrence for the f-vectors experimentally and asked for a reference. Her [OEIS wiki note](https://oeis.org/wiki/User:Natalia_L._Skirrow/Stirlingtopes) states the recurrence $`f(d,k)=2f(d-1,k)+3f(d-1,k-1)+f(d-1,k-2)-(1,2,1)[k]`$ (fitted from polymake data for $`d\le 8`$) and the resulting closed form $`\sum_k f(d,k)y^k=\bigl((1+y)^2+y((1+y)(2+y))^{d+1}\bigr)/(1+3y+y^2)`$; both are conjectural there. Both follow from the formula above.
+- **Ingredients (all known).** The order polytope and its vertices (indicator vectors of filters) are from R. P. Stanley, *Two poset polytopes*, Discrete Comput. Geom. 1 (1986) 9–23. That adjoining a new minimum (or maximum) to a poset takes a pyramid over the order polytope, with f-polynomial multiplied by $`1+t`$, is stated in T. Lundström and L. Saud Maia Leite, *Order polytopes of crown posets*, Eur. J. Combin. 133 (2026) 104304, [arXiv:2504.05123](https://arxiv.org/abs/2504.05123), §6, Prop. 6.1 and eq. (6.1) (citing Haase–Kohl–Tsuchiya, SIAM J. Discrete Math. 34 (2020), Lemma 7.3); it is also the case $`A=\{\mathrm{pt}\}`$ of Corollary 1 of R. Freij-Hollanti and T. Lundström, *f-vector inequalities for order and chain polytopes*, Math. Scand. 130 (2024) 467–486, [arXiv:2312.13890](https://arxiv.org/abs/2312.13890), whose §5 also records $`\mathcal O(P\sqcup Q)=\mathcal O(P)\times\mathcal O(Q)`$ and the product formula for f-polynomials. Combs are built from a point by exactly these two operations, so the displayed formula is a direct consequence of these published rules.
+- **What this note adds.** The explicit iterated-pyramid formula for combs with arbitrary teeth, and from it a proof of Skirrow's recurrence and closed form. No earlier written statement of either was found (searches recorded in the review report). The Ehrhart statement for the comb (Stanley's answer, Park 1994) is not claimed.
