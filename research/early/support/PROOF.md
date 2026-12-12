@@ -38,6 +38,8 @@ $$
 $$
 The second term comes from pairs of products with a common large prime and disjoint small supports. The general asymptotic equivalent for $f$ itself in part (ii) remains open. See [sources and priority](PRIORITY.md).
 
+A [uniform approximation](global.md) now gives an explicit estimate within a factor $O(\log f)$ throughout part (ii). The [critical range](alteration.md) includes the rest of the leading constant for $U/W\to c$ with fixed $0<c<\sqrt 2$, and the [supercritical proof](tilted.md) uses tilted sampling of prime factors. See the [additional source notes](transition-prior.md).
+
 ## Two graph facts
 
 An edge family has *excess* equal to its size minus its number of vertices. Graphs may have loops and repeated edges. A bicycle here means a connected subgraph of positive excess.
