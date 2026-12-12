@@ -6,15 +6,12 @@ Write $H_{m,k}$ for a $2m$-cycle with $k$ new leaves attached to a single vertex
 
 **Theorem.** For integers $m\ge4$ and $k\ge m+1$,
 $$
-R(H_{m,k})=2k+2m-1
-\qquad\text{if } k+m\text{ is even or } k\ge 3m-7.
+R(H_{m,k})=2k+2m-1.
 $$
 
 The single pair $(m,k)=(4,5)$ uses the finite supplement below. The proof for all other pairs is independent of computation.
 
-In fact the upper bound holds throughout $k\ge m+1$ for every colouring in which some vertex has unequal colour degrees.
-
-[Low and Kapbasov, Conjecture 4.2](https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p221.pdf) predict the star number $R(K_{1,k+m})$ for $k\ge m$. This is $2k+2m-1$ for $k+m$ even and $2k+2m$ for $k+m$ odd. [Shah, Theorem 1.1 and Question 6.1](https://arxiv.org/abs/2612.03131v1) disproves the odd-sum prediction for $m=3$ and asks if the smaller value holds for every $m\ge4$, $k\ge m$ of odd sum. The theorem gives a positive answer for all sufficiently many leaves, uniformly with a linear threshold. It leaves the shorter odd-sum range open, as well as $k=m$ and the small-leaf branch of the original conjecture. Shah's split around a centre and subsequent use of a blue cycle motivate the proof.
+[Low and Kapbasov, Conjecture 4.2](https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p221.pdf) predict the star number $R(K_{1,k+m})$ for $k\ge m$. This is $2k+2m-1$ for $k+m$ even and $2k+2m$ for $k+m$ odd. [Shah, Theorem 1.1 and Question 6.1](https://arxiv.org/abs/2612.03131v1) disproves the odd-sum prediction for $m=3$ and asks if the smaller value holds for every $m\ge4$, $k\ge m$ of odd sum. The theorem answers that question affirmatively throughout its range, since odd sum here forces $k\ge m+1$. The boundary $k=m$ and the small-leaf branch of the original conjecture are outside the claim. Shah's split around a centre and subsequent use of a blue cycle motivate the proof.
 
 ## Lower bound and balanced colourings
 
@@ -22,13 +19,31 @@ Put $h=k+m-1$. Two red cliques of size $h$ with blue edges between them give the
 
 Consider now a colouring of $K_{2h+1}$. A cycle of one colour with a vertex having at least $k$ neighbours of that colour off it suffices.
 
-Suppose first every vertex has degree $h$ in each colour. The handshake lemma forces $h$ even, so the hypotheses give $k\ge 3m-7$. At a fixed vertex $v$ let $A,B$ be its red and blue neighbourhoods. Counting the edges between them by summing red degrees on $B$ and blue degrees on $A$ gives
+Suppose first every vertex has degree $h$ in each colour. At a fixed vertex $v$ let $A,B$ be its red and blue neighbourhoods. Counting the edges between them by summing red degrees on $B$ and blue degrees on $A$ gives
 $$
 e_R(B)+e_B(A)=h^2/2.
 $$
-After a colour exchange, the red graph on $B$ has average degree at least $h/2\ge 2m-4$. By the Erdős–Gallai path theorem it has a path on $2m-3$ vertices. Each endpoint has a red neighbour in $A$, since its red degree is $h$ and $v$ is blue to it. If the two neighbours can be chosen distinct, they close the path through $v$, leaving $h-2\ge k$ red neighbours of $v$ unused.
+After a colour exchange, the red graph on $B$ has average degree at least $h/2\ge m$. A longest red path in $B$ has $s\ge m+1$ vertices by the Erdős–Gallai path theorem. We seek a red path on $2m-1$ vertices outside $v$, ending on both sides in $A$ and containing at least $m$ vertices of $B$. Closing through $v$ gives the cycle and leaves at least $h-(m-1)=k$ spare red neighbours of $v$.
+
+**Long path.** If $s\ge2m-3$, take a subpath on $2m-3$ vertices in $B$. Each endpoint has a red neighbour in $A$, since its red degree is $h$ and $v$ is blue to it. If the two neighbours can be chosen distinct, add them at the ends to finish.
 
 Otherwise both endpoints have the same unique red neighbour $a$ in $A$ and are red to all other vertices of $B$. Call a vertex of $B$ special if it has a red neighbour in $A$ different from $a$. Some special vertex exists, since otherwise $a$ is red to all of $B$ and to $v$. If the path contains a special vertex, close it to a cycle using the edge between its two universal endpoints. Open this cycle by deleting an edge between a special and a non-special vertex, which exists since the original endpoints are non-special. If no path vertex is special, prepend any special vertex and discard the final vertex. In either case the new path has one special and one non-special endpoint. They permit distinct red neighbours in $A$ as required.
+
+**Short path.** Suppose $m+1\le s\le2m-4$ and write the longest path as $x_1,\ldots,x_s$. Reserve a red neighbour $a\in A$ of $x_2$. Greedily extend on the right, now using either set but avoiding $v,a$, to a red path $x_1,\ldots,x_L$ with $L=2m-2$. This works since at length $j<L$ at most $j-1+2<h$ red neighbours of the last vertex are forbidden.
+
+If the final vertex is in $A$, prepend an unused red neighbour of $x_1$ in $A$ and finish. Indeed $x_1$ has at least $h-s+1$ red neighbours in $A$ by maximality of the original path, and at most $L-s$ have been used. This step also works after any reordering of the extension that leaves the initial path in place.
+
+Suppose $b=x_L\in B$. If $b$ has a red neighbour $a'\in A$ outside the path with $a'\ne a$, use
+$$
+a,x_2,\ldots,x_L,a'.
+$$
+The reserved vertex allows us to discard $x_1$ while retaining at least $s-1\ge m$ vertices of $B$.
+
+Otherwise rotate the extension as follows. In the original path on $s$ vertices, $b$ cannot have a red edge to either endpoint or to two consecutive vertices, since each would yield a longer path in $B$. Thus $b$ has at most $\lfloor(s-1)/2\rfloor$ red neighbours there and at most $h-s-1$ more within $B$. At least $s+1-\lfloor(s-1)/2\rfloor$ red neighbours lie in $A$. Except possibly for $a$, they all occur in the extension $x_{s+1},\ldots,x_L$. More than half of the $L-s$ positions are therefore occupied by such neighbours, since $L-s\le m-3<s$. Each has a successor since $x_L=b$. Some such $x_i$ has successor $x_{i+1}\in A$, as otherwise their distinct successors would all be in $B$. The red path
+$$
+x_1,\ldots,x_i,b,x_{L-1},\ldots,x_{i+1}
+$$
+ends in $A$, reducing to the earlier case. This completes the balanced proof.
 
 ## Bipartite cycle tools
 

@@ -56,7 +56,7 @@ The [three-point theorem](probability/trinomials.md) covers every length when on
 
 ## 7. Ramsey numbers of cycles with leaves
 
-The [graph draft](graphs/PROOF.md) proposes $R(H_{m,k})=2k+2m-1$ for a cycle of length $2m$ with $k$ leaves at one vertex, when $m\ge4$, $k\ge m+1$ and either $k+m$ is even or $k\ge3m-7$. This contradicts the odd-sum prediction of [Low and Kapbasov](https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p221.pdf) in an infinite range and partially answers [Shah's Question 6.1](https://arxiv.org/abs/2612.03131v1). The shorter odd-sum range remains for balanced colorings. A finite classification is used only for $(m,k)=(4,5)$. Review priority goes to the adaptation of the Kostochka–Luo–Zirlin cycle argument.
+The [graph draft](graphs/PROOF.md) proposes $R(H_{m,k})=2k+2m-1$ for a cycle of length $2m$ with $k$ leaves at one vertex, for **all** $m\ge4$ and $k\ge m+1$. This contradicts the odd-sum prediction of [Low and Kapbasov](https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p221.pdf) in an infinite range and answers [Shah's Question 6.1](https://arxiv.org/abs/2612.03131v1). The balanced case uses a longest path and a rotation after reserving a neighbor of its second vertex. The boundary $k=m$ is outside Shah’s question and remains open here. A finite classification is used only for $(m,k)=(4,5)$. Review priority goes to the adaptation of the Kostochka–Luo–Zirlin cycle argument.
 
 ## Reproduction and overlap checks
 
