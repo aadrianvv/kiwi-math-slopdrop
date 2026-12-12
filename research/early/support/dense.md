@@ -91,3 +91,5 @@ $$
  (1+\epsilon)r+20s+a\lceil(R+1)/s\rceil \le R
 $$
 for large $n$, by $r\sim h$, $R\sim4(1+3\epsilon)h$ and $a/s<3/4$. Padding to exactly $R$ finishes the proof.
+
+The [grouping argument](transition.md) extends the equivalent through $c=(2\sqrt2+\sqrt6)/4$ and gives matching order for every fixed $0<c<\sqrt2$.

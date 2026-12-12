@@ -37,4 +37,6 @@ Discard squares of large primes throughout. Numbers with no large prime left are
 
 ## Explicit form
 
-If $\log(n/t)/J\to c\ge0$, then $f(k,n)\sim aJ$ where $a\ge1$ solves $a\log a-a+1=c$. Indeed for fixed $z>1$, the moment sum $\sum_{m\le n}z^{\omega(m)}\le n\prod_{p\le n}(1+(z-1)/p)$ bounds the upper tail at $zJ$ by $n\exp(-(z\log z-z+1)J+O_z(1))$. For the reverse estimate take $m=\lceil zJ\rceil$ in the prime construction above, using reciprocal sum $J-o(J)$ and Stirling's formula. For $c=0$ use also normal order.
+Under the standing assumption $t\le(1-\eta)n$, if $\log(n/t)/J\to c\ge0$, then $f(k,n)\sim aJ$ where $a\ge1$ solves $a\log a-a+1=c$. Indeed for fixed $z>1$, the moment sum $\sum_{m\le n}z^{\omega(m)}\le n\prod_{p\le n}(1+(z-1)/p)$ bounds the upper tail at $zJ$ by $n\exp(-(z\log z-z+1)J+O_z(1))$. For the reverse estimate take $m=\lceil zJ\rceil$ in the prime construction above, using reciprocal sum $J-o(J)$ and Stirling's formula. For $c=0$ use also normal order.
+
+The [upper endpoint argument](upper-end.md) goes all the way to $k/n\to1$ whenever the quantile diverges.

@@ -32,7 +32,7 @@ $$
  \qquad(\pi(n)<k=o(n)).
 $$
 * For $U=O(J)$ and $t=o(n)$, the [quantile theorem](quantile.md) locates $f$ within $O(\log J)$ of the $t$th largest value of $\omega$ on $[n]$. In particular when $U/J\to c\ge0$, we have $f\sim aJ$ with $a\ge1$ and $a\log a-a+1=c$.
-* For $J=o(U)$ and $\limsup U/W<1/2$, the [dense equivalent](dense.md) gives
+* For $J=o(U)$ and $\limsup U/W\le (2\sqrt2+\sqrt6)/4$, the [dense equivalent](dense.md) and [transition refinement](transition.md) give
 $$
  f\sim\max\left\{\frac{U}{\log(U/J)},\frac{4U}{\log U}\right\}.
 $$
