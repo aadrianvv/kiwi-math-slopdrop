@@ -44,12 +44,13 @@ def test_columns():
 
 
 def test_signs():
-    # A toy cutoff keeping the top two digits on 4-subsets and one on 3-subsets.
-    k, t, degree = 4, 2, 3
-    columns = [column(k, subset, j) for subset in range(1 << k)
-               for j in range(2, subset.bit_count())]
+    # Keep two high digits on each of three overlapping supports.
+    # All offsets are even, as they must be on an even-dimensional cube.
+    k, t, degree = 5, 3, 4
+    columns = [column(k, subset, j) for subset in (15, 23, 31)
+               for j in range(subset.bit_count() - 2, subset.bit_count())]
     rng = Random(107)
-    offsets = [rng.randrange(-9, 10) for _ in range(1 << k)]
+    offsets = [2 * rng.randrange(-5, 6) for _ in range(1 << k)]
     seen = set()
     ambiguities = 0
     for signs in product([-1, 1], repeat=len(columns)):

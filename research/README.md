@@ -1,0 +1,43 @@
+# Research drafts · 12 December 2026
+
+These are AI-assisted proposals on `work-research`. They have had an internal mathematical review and finite checks. They have no Lean certification or external peer review. They are outside the public catalog and ranking.
+
+## 1. Coplanar points on smooth submanifolds
+
+[Green, Problem 73](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=35) asks whether sufficiently high ambient dimension forces five coplanar points on a smooth codimension-two submanifold. [Sarkar](https://arxiv.org/abs/2610.14032) proves this for all $n\ge6$ and gets six points for $n\ge7$. He also discusses earlier results of Makeev and Karasev–Volovikov. The large-dimension question was already answered.
+
+**Proposed advance.** The least ambient dimension forcing five points is **five**, and the same threshold holds for **six**. The assertions are local in every nonempty open patch. No prescribed shape is imposed.
+
+| Draft | Result or method |
+|---|---|
+| [Dimension four](extremal/dimension-four.md) | $f(4,2)=4$. A radial quartic perturbation of complex squaring rules out five points. |
+| [Five points](extremal/PROOF.md) | A shorter proof in dimension five for $C^3$ graphs using conic interpolation and an odd root of a determinant. |
+| [Six points](extremal/six.md) | A stronger smooth result. The extra interpolation condition uses a moving set of six nodes. A persistent triple root requires a separate weighted Taylor expansion. |
+| [Higher dimensions](extremal/higher-dimensions.md) | At least $2\lceil(n-2)/2\rceil$ points for $n\ge7$, or $2n-4$ when a normal Hessian is definite. This extends Sarkar's star-shaped section method. |
+| [Upper bound](extremal/upper-bound.md) | An explicit polynomial graph gives $f(n,2)\le2n-2$ for $n\ge5$, including planes projecting onto lines. |
+
+In particular the remaining range in ambient dimension five is $6\le f(5,2)\le8$. Review priority goes to the degeneracies of the Hessian pencil in Sections 4–5 of the six-point proof and uniformity over limiting planes in dimension four.
+
+## 2. Optimal nonadaptive measurements on folded cubes
+
+The [folded-cube draft](folded-cubes/PROOF.md) proposes
+$\beta(F_n)\sim\Psi(F_n)\sim 2n/\log_2 n$.
+Both even-to-odd ratios tend to one, contrary to the prediction of two in [Lü and Ye, Question 7.2](https://arxiv.org/abs/2012.00396v2). The key step is recovering signs of absolute measurements using low-degree interpolation modulo powers of two, followed by recovery of sparse missing readings. The previous [Kiwi partial](../partials/wave-16-8-folded-cube-doubly-resolving/PROOF.md) has upper constant four. The local parameter's ratio and the proposed additive gap remain unresolved here. Review priority goes to the simultaneous quantifier over inputs in the random construction.
+
+## 3. Diameter of sumset races
+
+The [sumset draft](additive/race-diameter.md) proposes $\nu(H)\gg H^{9/5}$ for [Fox, Kravitz and Zhang's diameter problem](https://arxiv.org/abs/2506.05691). The [earlier bounds](../partials/audit-b8-sumset-race-diameter-bounds/PROOF.md) are $H^{3/2}\ll\nu(H)\ll H^2$. The new argument puts frequently repeated summands into a planar lattice model, then retains only certain endpoints in each residue class to reconstruct the late sumset sizes. The exact order remains open. Review priority goes to the cyclic progression argument and the two uses of small-sumset counting.
+
+## Reproduction and overlap checks
+
+From the repository root, run the following with Python 3.10 or later. The first script also needs SymPy (tested with 1.14.0).
+
+```sh
+python3 research/extremal/checks/identities.py
+python3 research/folded-cubes/checks/replay.py
+python3 research/additive/checks/rounding.py
+```
+
+These check algebraic identities and finite instances of the recovery procedures. Each proof stands on its written arguments, including the asymptotic and continuity steps.
+
+The comparison used [Kiwi at 6e2487a](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/6e2487a6fa9776e64747021a3c648353eadae6fa) and [solved-conjectures at 8b9b411](https://github.com/1337isnot1337/solved-conjectures/tree/8b9b4119de0c37e8c9ba796abcba3d46a1f369ea). Topic and source searches in the comparison repository, arXiv searches and a check of indexed citations found no matching claims for the proposed advances. Unindexed work and independent recent drafts remain possible.
