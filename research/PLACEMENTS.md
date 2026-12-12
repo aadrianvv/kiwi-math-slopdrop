@@ -84,6 +84,7 @@ The #3 estimate for the ordinary derivative discriminant result is also withdraw
 | 2 | [Proportional cutsets](early/cutsets/percent.md) | Order $1/n$ for Haines–Shahriari and a [limiting coefficient](early/cutsets/constant.md) characterized by a scalar differential equation. [Priority caveat](early/cutsets/PRIOR.md). |
 | 2 | [Triangle-free multiple covers](early/multicover/PROOF.md) | Parity gap at the zero-rate threshold. The ratio $R(3;2s,s)/s$ oscillates, with limsup four and [liminf at most $270/113$](early/multicover/stability.md). A [separation from codes](early/multicover/SEPARATION.md) at $r=2s-1$. |
 | 2 | [Weyl roots and critical points](early/weyl/PROOF.md) | Weyl case of Kabluchko–Seidel 4.1 and an explicit heavy-tailed fluctuation law for iid coefficients of finite positive variance. |
+| 2 | [Sequential union-entropy barrier](early/union/PROOF.md) | No uniform multiplicative gain above $0.383052$ for full union entropy with a slowly growing list of preassigned orders. Leaves Frankl’s conjecture open. |
 | 3 | [Clique-intersecting hypergraphs](horizon/PROOF.md) | Sharp size, cross-family inequality and uniqueness at large clique size. |
 | 3 | [Condorcet winner probability](newprob/PROOF.md) | Relative asymptotic for every joint growth rate, both parities, and a limiting vulnerability law. |
 | 3 | [Finiteness in rank-dependent optimal stopping](early/secretary/PROOF.md) | One necessary and sufficient series test across three information classes in finite and Poisson models, answering two questions of Gnedin. |

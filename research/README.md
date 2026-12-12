@@ -660,6 +660,10 @@ The [random span argument](early/cubespan/PROOF.md) gives the first two exponent
 
 The [local limit calculation](early/weyl/PROOF.md) proves the Weyl case of [Kabluchko and Seidel (2018), Conjecture 4.1](https://arxiv.org/abs/1807.02140v1) and identifies the heavy tail they observed numerically. See [scope and sources](early/weyl/PRIOR.md).
 
+## 142. Sequential couplings and the union-closed sets problem
+
+The [reversible construction](early/union/PROOF.md) limits the full union entropy achievable by adaptive sequential couplings of general uniform inputs. It allows a prescribed list of orders and, locally, batches of growing size. See the [two-variable optimization](early/union/optimization.md) and [scope notes](early/union/PRIOR.md). The examples are not union-closed.
+
 ## Reproduction and overlap checks
 
 From the repository root, run the following with Python 3.10 or later. The Cayley packing verifier, the polyhedral checks, the identity and Ehrhart checks, the fresh check and the last two scripts also need SymPy (tested with 1.14.0). The subquadratic construction check and the Kinser certificate use NumPy. For the Alzer–Berg certificate run `python3 research/newanalysis/verify.py` with `python-flint==0.9.0` and assertions enabled.
