@@ -149,6 +149,8 @@ Thus $\int f_R/f_R(0)>|K|$. For $\lambda<1$ sufficiently close to one, $f_R(x/\l
 
 The same argument works for every even $N\ge128$, with constants allowed to depend on $N$. When $N\equiv 2\pmod4$, rotate $\omega$ by $\theta/2$ so that no denominator vanishes. The cosine arguments in the coefficient formula become $(j-1)\theta$ and $j\theta$, so the bound for $|j|\le8$ still holds. It also gives counterexamples in every higher dimension by taking products with intervals and their normalized tent functions. The result is a strict lower bound, not an evaluation of the exact Turán constant.
 
+The [companion proof](OPEN-DENSE.md) strengthens this to open-dense failure in each dimension $d\ge2$.
+
 ## References
 
 1. M. N. Kolountzakis and Sz. Gy. Révész, [On a problem of Turán about positive definite functions](https://arxiv.org/pdf/math/0204086#page=2), §0, especially the discussion of non-Turán domains on p. 2.
