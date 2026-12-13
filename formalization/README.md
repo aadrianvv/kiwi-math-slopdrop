@@ -75,7 +75,7 @@ reuses P5a and requires no regularity or bound on the density.
 bash replays/check-p5b.sh
 ```
 
-## P5d fixed-covariance walk exponents (partial)
+## P5d fixed-covariance walk exponents
 
 [The cell count](KiwiLean/P5d/CellCount.lean) is the maximum number of
 time cells with a single compatible monotone selection on a continuous path.
@@ -112,9 +112,14 @@ and the corresponding almost-sure and mean exponent bounds.
 checks the stated $O(\log m/m)$ error for the continuous cells and the strict
 and weak integer Gaussian samples. [The Gaussian walk theorem](KiwiLean/P5d/GaussianLogLog.lean)
 checks the $O(\log\log n)$ error for both orders in expectation and almost
-surely for Gaussian increments. The unrestricted exponential-moment
-strengthening (in particular its log-log rate for signed-axis walks) is not
-included in this checkpoint.
+surely for Gaussian increments. [The exponential-moment theorem](KiwiLean/P5d/ExponentialRate.lean)
+now proves the same log-log rate under the general local exponential-moment
+hypothesis, with a [signed-axis specialization](KiwiLean/P5d/SimpleLogLog.lean).
+The proof uses [finite Gaussian replacement](../projects/monotone-subsequences-of-walks/supporting/walks/finite-replacement.md),
+not a strong-coupling hypothesis. [The full ranked statement](KiwiLean/P5d/FullFixedCovariance.lean)
+combines these conclusions and establishes attainment for both Hausdorff
+and upper Minkowski dimension. Companion results about other cone orders,
+continuity moduli and projections are outside this badge.
 [Covariance invariance](KiwiLean/P5d/CanonicalBrownian.lean) checks that
 the comparison law depends only on the increment covariance matrix.
 [Finite Gaussian expectations](KiwiLean/P5d/FiniteGaussian.lean) identify
