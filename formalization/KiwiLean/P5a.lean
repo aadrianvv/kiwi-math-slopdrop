@@ -31,10 +31,21 @@ import KiwiLean.P5a.DriftSharp
 import KiwiLean.P5a.DriftForest
 import KiwiLean.P5a.OffspringBand
 
-/-! The relation between mean and sample-path exponents holds for any iid
-real walk. For fair unit steps we prove the sharp lower bound on
-the mean. The upper argument and extensions to other laws are partial. -/
+import KiwiLean.P5a.ABPQuestion
+import KiwiLean.P5a.LatticeSelector
+import KiwiLean.P5a.SpreadOrder
+
+/-! Sharp logarithmic orders for centered walks, with separate lattice
+and spread-out hypotheses exactly where the lower bounds need them. -/
 namespace KiwiLean.P5a
+
+#print axioms CenteredWalk.sharp_upper
+#print axioms CenteredWalk.abp_upper
+#print axioms SimpleWalk.abp_lower
+#print axioms CenteredWalk.lattice_sharp
+#print axioms Renewal.spread_out_rates
+#print axioms Renewal.density_rates
+#print axioms Replay.selector
 
 #print axioms Unread.fresh
 #print axioms QueryPlan.reward_law

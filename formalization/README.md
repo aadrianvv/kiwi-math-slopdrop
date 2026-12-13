@@ -28,89 +28,29 @@ exact match from a separately checked lemma or a restricted version. Use no
 computation explicitly. Run `lake build` and inspect the theorem's
 `#print axioms` output before marking it verified.
 
-## P5a increasing subsequences in walks
+## P5a sharp logarithmic orders for increasing subsequences in walks
 
-For any iid real increments, [the transfer theorem](KiwiLean/P5a/Transfer.lean)
-takes a logarithmic exponent for the mean to the same exponent almost surely.
-The [first-passage estimate](KiwiLean/P5a/Blocks.lean) also gives
-[tightness in both directions](KiwiLean/P5a/Mean.lean) relative to the mean.
-[Sign symmetry](KiwiLean/P5a/Symmetry.lean) alone gives a lower bound of √n.
+[The Lean entry point](KiwiLean/P5a.lean) covers the original weak-order
+statement on the first $n$ positions, including time zero:
 
-[The sharp upper theorem](KiwiLean/P5a/FineSharp.lean) gives an expected-length
-upper bound of order $\sqrt n (\log n)^{3/2}$ for arbitrary centered
-walks of finite positive variance. It gives the stronger upper bound
-$\sqrt n (\log n)^{3/4}$ for laws admitting a summable density envelope.
-[The spread-out upper theorem](KiwiLean/P5a/SpreadUpper.lean) extends the
-$3/4$ upper exponent to any centered finite-positive-variance law for
-which some convolution power has a nonzero absolutely continuous part.
-Neither theorem supplies the matching spread-out lower bound.
-[The probability threshold](KiwiLean/P5a/ABPQuestion.lean) checks that the
-bound with logarithmic exponent above $3/2$ holds with probability
-tending to one, and that no exponent below $3/2$ works for the simple
-walk. For that walk [the sharp mean order and almost-sure logarithmic
-exponent](KiwiLean/P5a/SimpleSharp.lean) also check.
+- [Universal upper bound](KiwiLean/P5a/FineSharp.lean): mean order at most
+  $\sqrt n (\log n)^{3/2}$ for any centered iid real increments of finite
+  positive variance.
+- [Lattice-through-zero law](KiwiLean/P5a/LatticeSelector.lean): sharp mean
+  order $\sqrt n (\log n)^{3/2}$ for arbitrary real lattice spacing,
+  including a possible atom at zero.
+- [Spread-out law](KiwiLean/P5a/SpreadOrder.lean): sharp mean order
+  $\sqrt n (\log n)^{3/4}$ when some convolution power has a nonzero
+  absolutely continuous component. No density regularity is assumed.
+- Both sharp orders include tightness in both directions and the
+  almost-sure and mean logarithmic exponents. The [ABP probability
+  threshold](KiwiLean/P5a/ABPQuestion.lean) includes all exponents above
+  $3/2$ and the simple-walk obstruction below $3/2$.
 
-```bash
-lake build KiwiLean.P5a.ABPQuestion KiwiLean.P5a.SpreadUpper
-```
-
-The [spread-out lower reduction](KiwiLean/P5a/SpreadLower.lean) transfers a
-lower estimate for bounded-density laws to centered finite-variance laws
-having an absolutely continuous component in some convolution power.
-It checks the random observation clock, renewal moments, and density
-bound. A separate [event-clock construction](KiwiLean/P5a/EventCrossing.lean)
-checks the fair exit law for an actual stopped process driven by an iid tape,
-and the [shared event cost](KiwiLean/P5a/EventCost.lean) checks the conditional
-cost and finite telescoping bounds for coupled clocks.
-[The bounded-density window estimates](KiwiLean/P5a/TinyWalk.lean) check
-the central lower and uniform upper interval-mass bounds, with no minimum
-positive interval width. [The dual event-clock coupling](KiwiLean/P5a/DualUniform.lean)
-checks a simultaneous realization of the original walk and its fair
-sign word. [The lower-order transfer](KiwiLean/P5a/LaunchOrder.lean)
-checks both mean bounds, tightness and the almost-sure logarithmic
-exponent for spread-out laws **conditional on the finite fair-word
-selection property**. This assumption is not discharged here; the
-general lattice lower bound is also not asserted by this module.
-
-For **simple symmetric walks**, [SimpleWalk.sharp_lower](KiwiLean/P5a/SimpleLower.lean)
-proves that the expected longest weakly increasing subsequence among the
-first n positions is at least c √n (log n)^(3/2) for some c > 0 and all
-sufficiently large n. This uses only independence and the fair unit-step law.
-
-* The [split gain](KiwiLean/P5a/Loss.lean) and [second moment](KiwiLean/P5a/VarianceRegime.lean)
-  account for failed splits. [Freshness of allocated trees](KiwiLean/P5a/AllocatedFresh.lean)
-  lets the children use the same score function as the parent.
-* [Stacking independent rows](KiwiLean/P5a/StackLaw.lean) gives exactly the
-  truncated Galton–Watson law. The [forest comparison](KiwiLean/P5a/ForestSplit.lean)
-  supplies the local estimates for the [dyadic iteration](KiwiLean/P5a/IterationDyadic.lean).
-* [Signed contours](KiwiLean/P5a/SignAverage.lean) pair a path with its
-  reflection. [Depth and duration bounds](KiwiLean/P5a/ForestCutoff.lean)
-  control the cost of dropping unfinished forests.
-
-For **every centered iid walk of finite positive variance**,
-[CenteredWalk.log_cube_upper](KiwiLean/P5a/LogCube.lean) gives an upper
-bound C √n (log n)³ on the mean. The [range bound](KiwiLean/P5a/WalkMaximum.lean)
-and the [probability estimates](KiwiLean/P5a/PathBounds.lean) allow the
-argument to use one deterministic spatial interval per time scale.
-
-For **increments with a density whose unit-interval essential suprema are
-summable**, [CenteredWalk.density_upper](KiwiLean/P5a/FinePower.lean)
-improves the mean upper bound to C √n (log n)^(3/2). The proof halves
-the log power in a fixed-interval occupation estimate. It combines
-[conditional bin probabilities](KiwiLean/P5a/FineConditional.lean),
-[a union bound over ordered words](KiwiLean/P5a/FineUnion.lean) and
-[clamping the translated schedules](KiwiLean/P5a/FineClamp.lean).
-
-The [fine-level estimates](KiwiLean/P5a/FineMean.lean) would give both
-the universal upper power 3/2 and the density upper power 3/4. Lean verifies
-the [correction identity](KiwiLean/P5a/ClockCorrectionFine.lean),
-[simultaneous comparison of dense intervals](KiwiLean/P5a/DenseComparison.lean),
-[variance for moving targets on a fixed grid](KiwiLean/P5a/MovingGrouped.lean),
-[encoding of sparse choices](KiwiLean/P5a/SparseSelection.lean) and
-[scan residual bounds](KiwiLean/P5a/SparseScanCode.lean). The combined
-policy estimates and the general lattice and spread-out lower bounds
-are separate from these fine-level modules. The spread-out upper bound
-is proved above.
+[The finite fair-word selector](KiwiLean/P5a/RecordSelector.lean) discharges
+the shared assumption of the lower-bound transfers. No critical unit
+constant, leading constant, or almost-sure constant-factor estimate is
+claimed.
 
 ```bash
 lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P5a/*.lean | sort -u)

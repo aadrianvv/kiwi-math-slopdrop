@@ -4,9 +4,15 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
-lake build KiwiLean.P5a
-printf '%s\0' KiwiLean/P5a/*.lean KiwiLean/P5a.lean |
-    lake env xargs -0 -P "${REPLAY_JOBS:-1}" -n 1 lean -j1 -DwarningAsError=true | tee -a "$log"
+files=(KiwiLean/P5a/*.lean KiwiLean/P5a.lean)
+modules=()
+for f in "${files[@]}"; do
+    m="${f%.lean}"
+    modules+=("${m//\//.}")
+done
+lake build "${modules[@]}"
+printf '%s\0' "${files[@]}" |
+    lake env xargs -0 -P "${REPLAY_JOBS:-1}" -n 1 lean -j1 -DwarningAsError=true -Dpp.fullNames=true | tee -a "$log"
 python3 - "$log" <<'PY'
 import re
 import sys
@@ -14,6 +20,13 @@ from pathlib import Path
 
 reports = re.findall(r"'([^']+)' depends on axioms:\s*\[([^]]*)\]", Path(sys.argv[1]).read_text())
 required = {
+    "KiwiLean.P5a.CenteredWalk.sharp_upper",
+    "KiwiLean.P5a.CenteredWalk.abp_upper",
+    "KiwiLean.P5a.SimpleWalk.abp_lower",
+    "KiwiLean.P5a.CenteredWalk.lattice_sharp",
+    "KiwiLean.P5a.Renewal.spread_out_rates",
+    "KiwiLean.P5a.Renewal.density_rates",
+    "KiwiLean.P5a.Replay.selector",
     "KiwiLean.P5a.ClockLaw.moving_comparison",
     "KiwiLean.P5a.ClockLaw.moving_grid_variance",
     "KiwiLean.P5a.ClockLaw.maxOccupation_le_root",

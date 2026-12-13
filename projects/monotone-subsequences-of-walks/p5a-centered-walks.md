@@ -72,98 +72,15 @@ The two classes do not exhaust all centered laws; for some singular laws the log
 
 ## Reproducibility
 
-The mathematical argument requires no external numerical computation (`computation_role: NONE`). The Lean replay below checks part of the proof.
+The proof requires no external numerical computation (`computation_role: NONE`).
 
-## Partial Lean verification
-
-The [transfer theorem](../../formalization/KiwiLean/P5a/Transfer.lean)
-works for any iid real increments. Write $M_n=\mathbb E L_n$. Almost surely,
-for all sufficiently large $n$,
-$$
- M_n\le400(\log\log n)L_n,\qquad L_n\le400(\log\log n)M_n.
-$$
-Consequently, whenever $\log(M_n/\sqrt n)/\log\log n$ has a limit, so does
-the corresponding sample statistic, with the same limit.
-
-For a short proof of tightness relative to $M_n$, let $p(u)=\Pr(L_n\ge u)$.
-[Stopping at the first prefix](../../formalization/KiwiLean/P5a/Blocks.lean)
-with $u$ selected observations gives $p(u+v)\le p(u)p(v)$ for positive
-integers $u,v$. Summing over $v$ yields $M_n\le u+p(u)M_n$. Thus
-$\Pr(L_n<u)M_n\le u$. With Markov's inequality this bounds the tails
-of both ratios. The [finite-sample bounds](../../formalization/KiwiLean/P5a/Scale.lean)
-use disjoint blocks and subadditivity of $M_n$ to make both tails geometric
-before applying Borel–Cantelli.
-
-The [replay](../../formalization/replays/check-p5a.sh) also checks
-[predictable clock comparisons](../../formalization/KiwiLean/P5a/BernsteinClock.lean)
-and [independent tree band estimates](../../formalization/KiwiLean/P5a/OffspringBand.lean).
-The [simple symmetric lower bound](../../formalization/KiwiLean/P5a/SimpleLower.lean)
-now gives $\mathbb E L_n\ge c\sqrt n(\log n)^{3/2}$ for all sufficiently large $n$.
-For all centered iid increments with finite positive variance, Lean also
-proves an [upper bound](../../formalization/KiwiLean/P5a/LogCube.lean)
-of $C\sqrt n(\log n)^3$. At a squared dyadic horizon the
-[maximum displacement estimate](../../formalization/KiwiLean/P5a/WalkMaximum.lean)
-puts the path inside a fixed centered interval with probability at least
-$7/8$. Intersecting with the clock comparison event and the lower-tail
-estimate relative to the mean gives the bound without integrating over
-random root intervals. See also the
-[sample-path consequences](../../formalization/KiwiLean/P5a/PathBounds.lean).
-
-For a density with summable unit-interval essential suprema, the
-[Lean fine-bin argument](../../formalization/KiwiLean/P5a/FinePower.lean)
-halves the log power in the occupation bound. In particular it proves
-$\mathbb E L_n\le C\sqrt n(\log n)^{3/2}$ unconditionally in this class.
-A single fixed interval still suffices. Pad the interval by one dyadic
-level and [clamp](../../formalization/KiwiLean/P5a/FineClamp.lean)
-every translated schedule to it. On the localization event this only
-increases the clock score, since $K$ decreases away from zero on each
-half-line. This controls the total conditional hit probability for each
-[ordered word of fine bins](../../formalization/KiwiLean/P5a/FineUnion.lean).
-
-To reach the sharper upper power $3/2$, the
-[remaining estimates](../../formalization/KiwiLean/P5a/FineMean.lean)
-concern the fine levels, starting at $\lceil(\log n)^{1/4}\rceil$.
-The [coarse bound](../../formalization/KiwiLean/P5a/FineLevels.lean)
-allows this later start by absorbing a quadratic term. Lean proves
-the [dense comparison](../../formalization/KiwiLean/P5a/DenseComparison.lean)
-for coded spatial choices and ordered intervals chosen after observing
-the path. This gives the [moving-target variance estimate](../../formalization/KiwiLean/P5a/MovingGrouped.lean)
-on each fixed spatial grid. Completing the fine-level estimates would also give the upper
-power $3/4$ under the density hypothesis. The extensions of
-the lower bound to general lattice and spread-out increments and the
-spread-out upper bound also remain open in Lean.
-
-For the [nested queries](supporting/sharpwalk/lower.md), the
-[Lean construction](../../formalization/KiwiLean/P5a/QueryCount.lean)
-uses a fixed number of rows and ranks per cell at each scale. The starting
-rank moves with the profile, so the answers still determine where to look
-next. [Disjointness](../../formalization/KiwiLean/P5a/BandPlan.lean)
-along the realized sequence of queries suffices. Changing only the values
-in the next band cannot affect earlier answers. Summing over the possible
-transcripts shows that the next band has its original independent law.
-
-The [gain estimate](../../formalization/KiwiLean/P5a/Grid.lean) uses the
-same array for querying and for the stopped recursion of the active counts.
-With $w=ka$ and $h$ rounds, the expected sum of positive query answers on
-the event that **all** profiles pass the count test is at least
-$h\sqrt{wm\delta}/192$ when the explicit failure bound is at most $1/2048$.
-This common event is used only to bound the contribution of the queries.
-The actual split uses the count test on the chosen profile. For every
-unqueried rank, changing that rank's own tree leaves its reservation
-decision unchanged. Its centered contribution therefore has mean zero
-before imposing the test. The [loss on failure](../../formalization/KiwiLean/P5a/Loss.lean)
-is controlled by the second moment of the sum over the entire grid.
-The [allocated trees](../../formalization/KiwiLean/P5a/AllocatedFresh.lean)
-retain their independent law given their starting rank and number on success.
-
-The [forest proof](../../formalization/KiwiLean/P5a/ForestSplit.lean)
-caps the score at a fixed multiple of the width, with the same multiple
-at all depths of the iteration. For the passage to a walk, give each
-tree an excursion sign and compare the path with its reflection. Every
-selected vertex belongs to a positive excursion in one of the two paths.
-The [signed contours](../../formalization/KiwiLean/P5a/SignAverage.lean)
-give disjoint prefix events for forests with the same number of roots.
-Summing their probabilities recovers the forest law on completed trees.
-A [cutoff estimate](../../formalization/KiwiLean/P5a/ForestCutoff.lean)
-controls both the chance of reaching the depth cutoff and the chance
-of exceeding the walk horizon before then.
+[Lean replay](../../formalization/replays/check-p5a.sh) checks the
+[universal upper bound](../../formalization/KiwiLean/P5a/FineSharp.lean),
+both [lattice](../../formalization/KiwiLean/P5a/LatticeSelector.lean)
+and [spread-out](../../formalization/KiwiLean/P5a/SpreadOrder.lean)
+sharp orders, the normalized tightness bounds and almost-sure logarithmic
+exponents, and the [ABP probability threshold](../../formalization/KiwiLean/P5a/ABPQuestion.lean).
+The [finite fair-word selector](../../formalization/KiwiLean/P5a/RecordSelector.lean)
+discharges the last hypothesis shared by the lower-bound arguments.
+See the [formalization guide](../../formalization/README.md#p5a-sharp-logarithmic-orders-for-increasing-subsequences-in-walks)
+for the scope and replay commands.
