@@ -51,10 +51,20 @@ sufficiently large n. This uses only independence and the fair unit-step law.
   reflection. [Depth and duration bounds](KiwiLean/P5a/ForestCutoff.lean)
   control the cost of dropping unfinished forests.
 
-The general upper argument includes [predictable comparisons](KiwiLean/P5a/BernsteinClock.lean)
-and a [conditional tree estimate](KiwiLean/P5a/UpperTree.lean). Constructing
-the policies, verifying their costs and controlling the endpoints remain open.
-The lower bounds for general lattice and spread-out laws also remain open.
+For **every centered iid walk of finite positive variance**,
+[CenteredWalk.log_cube_upper](KiwiLean/P5a/LogCube.lean) gives an upper
+bound C √n (log n)³ on the mean. The [range bound](KiwiLean/P5a/WalkMaximum.lean)
+and the [probability estimates](KiwiLean/P5a/PathBounds.lean) allow the
+argument to use one deterministic spatial interval per time scale.
+
+The [reduction to fine levels](KiwiLean/P5a/FineMean.lean) isolates what
+is needed for the sharp upper bound with power 3/2. Lean verifies the
+[correction identity](KiwiLean/P5a/ClockCorrectionFine.lean), the
+[code length for a dense scan](KiwiLean/P5a/DenseScan.lean) and
+[moving-target martingale bounds](KiwiLean/P5a/MovingMartingale.lean).
+The simultaneous policy estimates still need to be established, including
+the cost for sparse selections. The lower bounds for general lattice and
+spread-out laws and the sharper spread-out upper bound remain open.
 
 ```bash
 lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P5a/*.lean | sort -u)

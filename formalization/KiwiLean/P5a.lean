@@ -1,3 +1,12 @@
+import KiwiLean.P5a.FineMean
+import KiwiLean.P5a.PathBounds
+import KiwiLean.P5a.ClockCorrectionFine
+import KiwiLean.P5a.DenseScanReplay
+import KiwiLean.P5a.DenseScanOccupation
+import KiwiLean.P5a.PolicyCodeBudget
+import KiwiLean.P5a.MovingPiecesVariance
+import KiwiLean.P5a.MovingMartingale
+import KiwiLean.P5a.BernsteinCode
 import KiwiLean.P5a.SimpleLower
 import KiwiLean.P5a.GraftTruncate
 import KiwiLean.P5a.Grid
@@ -60,6 +69,27 @@ namespace KiwiLean.P5a
 #print axioms Forest.signed_sum_mean
 #print axioms SimpleWalk.forest_comparison
 #print axioms SimpleWalk.sharp_lower
+#print axioms IID.maxPosition_tail
+#print axioms IID.dyadic_localization
+#print axioms ClockLaw.uniform_interval
+#print axioms ClockGrid.IntervalComparison.preliminary
+#print axioms CenteredWalk.log_cube_upper
+#print axioms SimpleWalk.probability_lower
+#print axioms SimpleWalk.ae_lower
+#print axioms CenteredWalk.probability_upper
+#print axioms CenteredWalk.ae_upper
+#print axioms ClockGrid.occupation_of_fine
+#print axioms CenteredWalk.upper_of_fine
+#print axioms ClockGrid.canonical_correction_error
+#print axioms ClockGrid.canonicalFineControl
+#print axioms DenseScan.Valid.code_length
+#print axioms DenseScan.Valid.target_records
+#print axioms PolicyCode.sparse_length
+#print axioms PolicyCode.dense_length
+#print axioms ClockLaw.moving_weight
+#print axioms MovingPieces.variance_sum_dyadic
+#print axioms MovingVariance.moving_variance
+#print axioms bernstein_code_event
 #print axioms IID.reach_add
 #print axioms IID.lower_tail
 #print axioms IID.upper_tail

@@ -74,9 +74,23 @@ The [replay](../../formalization/replays/check-p5a.sh) also checks
 and [independent tree band estimates](../../formalization/KiwiLean/P5a/OffspringBand.lean).
 The [simple symmetric lower bound](../../formalization/KiwiLean/P5a/SimpleLower.lean)
 now gives $\mathbb E L_n\ge c\sqrt n(\log n)^{3/2}$ for all sufficiently large $n$.
-The [upper iteration](../../formalization/KiwiLean/P5a/UpperTree.lean)
-still requires local estimates. The extensions of the lower bound to
-general lattice and spread-out increments remain open in Lean.
+For all centered iid increments with finite positive variance, Lean also
+proves an [upper bound](../../formalization/KiwiLean/P5a/LogCube.lean)
+of $C\sqrt n(\log n)^3$. At a squared dyadic horizon the
+[maximum displacement estimate](../../formalization/KiwiLean/P5a/WalkMaximum.lean)
+puts the path inside a fixed centered interval with probability at least
+$7/8$. Intersecting with the clock comparison event and the lower-tail
+estimate relative to the mean gives the bound without integrating over
+random root intervals. See also the
+[sample-path consequences](../../formalization/KiwiLean/P5a/PathBounds.lean).
+
+To reach the sharper upper power $3/2$, the
+[remaining estimates](../../formalization/KiwiLean/P5a/FineMean.lean)
+concern the fine levels, starting at $\lceil(\log n)^{1/4}\rceil$.
+The [coarse bound](../../formalization/KiwiLean/P5a/FineLevels.lean)
+allows this later start by absorbing a quadratic term. The extensions of
+the lower bound to general lattice and spread-out increments and the
+spread-out upper bound also remain open in Lean.
 
 For the [nested queries](supporting/sharpwalk/lower.md), the
 [Lean construction](../../formalization/KiwiLean/P5a/QueryCount.lean)
