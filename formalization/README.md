@@ -132,6 +132,23 @@ lake build KiwiLean.P5d.ResidualTail KiwiLean.P5d.DisjointBlocks KiwiLean.P5d.Ta
 lake build KiwiLean.P5d.DyadicLaw
 ```
 
+## P5e ordered line-segment exclusions (partial)
+
+[Ordered hits](KiwiLean/P5e/OrderedLimit.lean) satisfy a uniform bound that
+passes from Gaussian walk meshes to continuous paths. The
+[planar Gaussian law](KiwiLean/P5e/WienerMesh.lean) therefore rules out
+order-preserving tracking of any straight segment with positive horizontal
+length, almost surely. The [adaptive extension](KiwiLean/P5e/AdaptiveTail.lean)
+also rules out arbitrarily fine approximate tracking with varying meshes,
+origins and directions when the geometric parameters stay bounded and the
+horizontal length stays bounded away from zero. These statements concern
+ordered segment tracking, not the full monotone-subsequence theorem.
+
+```bash
+lake build KiwiLean.P5e.AdaptiveTail
+lake env lean -DwarningAsError=true KiwiLean/P5e/AdaptiveTail.lean
+```
+
 ## P6a linear extension rates
 
 [The two limits](KiwiLean/P6a.lean) hold at every fixed interior density.
