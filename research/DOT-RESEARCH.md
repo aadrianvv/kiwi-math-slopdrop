@@ -12,6 +12,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Montgomery–Vorhauer: random polynomial products](montgomery-vorhauer-product-norms/PROOF.md) | Mean coefficient-norm ratios and a conditional-model Gaussian limit. |
 | [Montgomery: weighted power sums](montgomery-weighted-power-sums/PROOF.md) | Counterexamples with a matching order of loss for nonnegative weights. |
 | [Veech: vanishing Riemann sums](veech-riemann-sums/PROOF.md) | One nonzero even function for all Hölder exponents below 1/2; no endpoint claim. |
+| [Bárány: lattice-polytope area, count and limit shapes](lattice-affine-area/PROOF.md) | Affine-area asymptotics for counts and maximal vertex numbers in all dimensions, and sharp minimum-surface-area asymptotics. |
 | [Turán: centrally symmetric convex bodies](turan-convex-counterexample/PROOF.md) | Strict counterexample for the continuous support-constrained problem, with a regular 128-gon and no computer-dependent steps. |
 | [Bos–Levenberg–Waldron: Dubiner versus intrinsic distance](dubiner-intrinsic-gap/PROOF.md) | Counterexample to equality, exact linear tests, and sharp distortion on centrally symmetric convex bodies. |
 | [Baran: polynomial gradients and convex bodies](baran-convex-bodies/PROOF.md) | Exact convex-body gradient bound and [interior equilibrium density for general real compact sets](baran-convex-bodies/GENERAL-COMPACTA.md). |
