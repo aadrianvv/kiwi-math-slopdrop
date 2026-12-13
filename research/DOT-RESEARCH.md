@@ -31,6 +31,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Pikhurko–Spencer–Verbitsky: alternation gaps](first-order-alternation-gaps/PROOF.md) | No recursive depth bound between any two adjacent fixed quantifier-alternation levels, even with finite comparison graphs. |
 | [Łuczak: computing the logical depth of a graph](luczak-logical-depth/PROOF.md) | Undecidability for both finite and arbitrary competitors, with opposite threshold complexities, already for connected asymmetric subcubic inputs. |
 | [Grohe: transitive closure and pure Datalog](grohe-tc-datalog/PROOF.md) | A Boolean query on uncolored simple graphs is expressible in both formalisms but not in positive existential transitive closure logic. |
+| [Zeume–Harwath: order-invariant two-variable logic](order-invariant-fo2/PROOF.md) | Every globally order-invariant two-variable sentence has an order-free first-order equivalent on finite structures. No claim for arbitrary promise classes. |
 | [Pikhurko–Verbitsky: shortest first-order graph descriptions](first-order-graph-length/PROOF.md) | Sharp typical and worst-case lengths, including the tradeoff with quantifier depth and variable width. |
 | [Woods: MSO on random mappings](woods-mso-mappings/PROOF.md) | Complete polynomial-rate spectrum with effective rational powers and logarithms. |
 | [Lynch: sparse first-order probabilities](lynch-extended-convergence/PROOF.md) | Full expansions, with separate treatment of exponentially rare sentences. |
