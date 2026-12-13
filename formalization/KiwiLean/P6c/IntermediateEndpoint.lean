@@ -106,4 +106,157 @@ theorem intermediate_endpoint_gap (D F : ℝ) (hD : 0 < D) (hD' : D < 1)
     (hgap.trans_le (hbal.trans hb))
 
 #print axioms intermediate_endpoint_gap
+
+private theorem geometric_increment_bound (q : ℝ) (hq : 1 ≤ q) (n : ℕ) :
+    q^n-1 ≤ (n:ℝ)*(q-1)*q^n := by
+  have hq₀ : 0 ≤ q := by linarith
+  have hq₁ : 0 ≤ q-1 := by linarith
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have H := mul_le_mul_of_nonneg_right ih hq₀
+    have H' := mul_nonneg hq₁ (sub_nonneg.mpr (one_le_pow₀ hq : 1 ≤ q^(n+1)))
+    rw [pow_succ] at H' ⊢
+    push_cast
+    nlinarith only [H,H']
+
+private theorem geometric_chord_mul (q : ℝ) (hq : 1 ≤ q) (t s : ℕ) (hts : t ≤ s) :
+    (s:ℝ)*(q^t-1) ≤ (t:ℝ)*(q^s-1) := by
+  induction s,hts using Nat.le_induction with
+  | base => rfl
+  | succ s hts ih =>
+    have H := (geometric_increment_bound q hq t).trans
+      (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hq hts)
+        (mul_nonneg (by positivity) (sub_nonneg.mpr hq)))
+    rw [pow_succ]
+    push_cast
+    nlinarith only [H,ih]
+
+/-- The discrete geometric chord averaged over any nonempty finite space.
+The sole mean hypothesis is the exact initial-run mean for a uniform permutation. -/
+theorem finite_geometric_run_bound {Ω : Type} [Fintype Ω] [Nonempty Ω]
+    (T : Ω → ℕ) (q : ℝ) (hq : 1 ≤ q) (s r : ℕ) (hs : 0 < s) (hsr : s < r)
+    (hT : ∀ ω, T ω ≤ s)
+    (hmean : (∑ ω, (T ω:ℝ)) / Fintype.card Ω = (s:ℝ)/((r:ℝ)-s+1)) :
+    (∑ ω, q^(T ω)) / Fintype.card Ω ≤ (1+q^s)/2 := by
+  classical
+  have hsR : (0:ℝ) < s := by exact_mod_cast hs
+  have hn : (0:ℝ) < Fintype.card Ω := by exact_mod_cast Fintype.card_pos
+  have hrR : (s:ℝ) + 1 ≤ r := by exact_mod_cast Nat.succ_le_of_lt hsr
+  have hh (ω : Ω) : q^(T ω) ≤ 1 + ((T ω:ℝ)/(s:ℝ))*(q^s-1) := by
+    have H := geometric_chord_mul q hq (T ω) s (hT ω)
+    have H' : ((T ω:ℝ)/(s:ℝ))*(q^s-1)*(s:ℝ) = (T ω:ℝ)*(q^s-1) := by
+      field_simp
+    apply le_of_mul_le_mul_right _ hsR
+    rw [add_mul,one_mul,H']
+    nlinarith only [H]
+  have hsum : (∑ ω, q^(T ω)) ≤ Fintype.card Ω +
+      (∑ ω, (T ω:ℝ)) / (s:ℝ)*(q^s-1) := by
+    calc
+      _ ≤ ∑ ω, (1+((T ω:ℝ)/(s:ℝ))*(q^s-1)) := Finset.sum_le_sum (fun ω _ ↦ hh ω)
+      _ = _ := by
+        rw [Finset.sum_add_distrib,← Finset.sum_mul,← Finset.sum_div]
+        simp
+  have hm := (div_eq_div_iff hn.ne' (by linarith : (r:ℝ)-s+1 ≠ 0)).mp hmean
+  have hmax : (∑ ω, (T ω:ℝ)) / (s:ℝ) ≤ (Fintype.card Ω:ℝ)/2 := by
+    apply (div_le_div_iff₀ hsR (by norm_num : (0:ℝ)<2)).mpr
+    have hs0 : 0 ≤ (∑ ω, (T ω:ℝ)) := Finset.sum_nonneg (fun _ _ ↦ by positivity)
+    nlinarith only [hm,mul_nonneg hs0 (show (0:ℝ) ≤ (r:ℝ)-s-1 by linarith)]
+  apply (div_le_iff₀ hn).mpr
+  have H := mul_le_mul_of_nonneg_right hmax (sub_nonneg.mpr (one_le_pow₀ hq : 1 ≤ q^s))
+  linarith
+#print axioms finite_geometric_run_bound
+
+/-- In a uniform family of weak compositions the expected size of every
+gap is the total divided by the number of gaps. -/
+theorem weakComposition_mean (s : ℕ) {I : Type} [Fintype I] [DecidableEq I] (i : I) :
+    let C := {g : I → Fin (s+1) // ∑ j, (g j).val = s}
+    (∑ g : C, ((g.val i).val:ℝ)) / Fintype.card C = (s:ℝ)/Fintype.card I := by
+  classical
+  let C := {g : I → Fin (s+1) // ∑ j, (g j).val = s}
+  let v (g : C) (j : I) : ℝ := ((g.val j).val:ℝ)
+  let gi : I → Fin (s+1) := fun j ↦ if j=i then ⟨s,Nat.lt_succ_self _⟩ else 0
+  have hgi : (∑ j, (gi j).val) = s := by
+    calc
+      _ = ∑ j : I, (if j=i then s else 0) := by
+        apply Finset.sum_congr rfl
+        intro j _
+        by_cases h : j=i <;> simp [gi,h]
+      _ = _ := by simp
+  let _ : Nonempty C := ⟨⟨gi,hgi⟩⟩
+  let _ : Nonempty I := ⟨i⟩
+  have hCn : (Fintype.card C:ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
+  have hIn : (Fintype.card I:ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
+  have hem (j : I) : (∑ g : C, v g j) = ∑ g : C, v g i := by
+    let π : I ≃ I := Equiv.swap i j
+    let move (g : C) : C := ⟨g.val ∘ π, by
+      exact (Equiv.sum_comp π (fun k : I ↦ (g.val k).val)).trans g.property⟩
+    have H : Function.Involutive move := by
+      intro g
+      apply Subtype.ext
+      funext k
+      simp [move,π,Function.comp_apply]
+    let E : C ≃ C := ⟨move,move,H,H⟩
+    have h := Equiv.sum_comp E (fun g : C ↦ v g i)
+    have Hval (g : C) : v (E g) i = v g j := by
+      change ((g.val (Equiv.swap i j i)).val:ℝ) = _
+      rw [Equiv.swap_apply_left]
+    simpa only [Hval] using h
+  change (∑ g : C, v g i) / Fintype.card C = (s:ℝ)/Fintype.card I
+  apply (div_eq_div_iff hCn hIn).mpr
+  calc
+    _ = ∑ j : I, ∑ g : C, v g i := by simp [mul_comm]
+    _ = ∑ j : I, ∑ g : C, v g j := Finset.sum_congr rfl (fun j _ ↦ (hem j).symm)
+    _ = ∑ g : C, ∑ j : I, v g j := Finset.sum_comm
+    _ = _ := by
+      have H (g : C) : (∑ j : I, v g j) = s := by
+        simpa [v] using congrArg (fun n : ℕ ↦ (n:ℝ)) g.property
+      simp [H,mul_comm]
+
+#print axioms weakComposition_mean
+
+/-- The uniform gap model at each intermediate vertex loses to the balanced
+vertex. This does not assume the gap mean or a continuous approximation. -/
+theorem weakComposition_intermediate_loses (D : ℝ) (hD : 0 < D) (hD' : D < 1)
+    (s r : ℕ) (hs : 2 ≤ s) (hsr : s < r) :
+    let I := Fin (r-s+1)
+    let C := {g : I → Fin (s+1) // ∑ j, (g j).val = s}
+    (∑ g : C, (1-D/(s:ℝ))⁻¹ ^ (g.val 0).val) / Fintype.card C <
+      (1-D/(r:ℝ))⁻¹ ^ r := by
+  classical
+  let I := Fin (r-s+1)
+  let C := {g : I → Fin (s+1) // ∑ j, (g j).val = s}
+  let i : I := 0
+  let gi : I → Fin (s+1) := fun j ↦ if j=i then ⟨s,Nat.lt_succ_self _⟩ else 0
+  have hgi : (∑ j, (gi j).val) = s := by
+    calc
+      _ = ∑ j : I, (if j=i then s else 0) := by
+        apply Finset.sum_congr rfl
+        intro j _
+        by_cases h : j=i <;> simp [gi,h]
+      _ = _ := by rw [Finset.sum_ite_eq']; simp
+  let _ : Nonempty C := ⟨⟨gi,hgi⟩⟩
+  let T (g : C) := (g.val i).val
+  let q := (1-D/(s:ℝ))⁻¹
+  have hsR : (0:ℝ) < s := by exact_mod_cast (show 0<s by omega)
+  have hDs : 0 < 1-D/(s:ℝ) := by
+    apply sub_pos.mpr
+    apply (div_lt_one hsR).mpr
+    exact hD'.trans_le (by exact_mod_cast (show 1≤s by omega))
+  have hq : 1 ≤ q := by
+    change 1 ≤ (1-D/(s:ℝ))⁻¹
+    rw [← one_div,le_div_iff₀ hDs,one_mul]
+    exact sub_le_self _ (div_nonneg hD.le hsR.le)
+  have H := weakComposition_mean s i
+  have hcard : (Fintype.card I:ℝ) = (r:ℝ)-s+1 := by
+    dsimp [I]
+    rw [Fintype.card_fin,Nat.cast_succ,Nat.cast_sub hsr.le]
+  have hmean : (∑ ω, (T ω:ℝ)) / Fintype.card C = (s:ℝ)/((r:ℝ)-s+1) := by
+    rw [← hcard]
+    exact H
+  exact intermediate_endpoint_gap D _ hD hD' s r hs hsr
+    (finite_geometric_run_bound T q hq s r (by omega) hsr
+      (fun ω ↦ Nat.le_of_lt_succ (ω.val i).isLt) hmean)
+
+#print axioms weakComposition_intermediate_loses
 end KiwiLean.P6c
