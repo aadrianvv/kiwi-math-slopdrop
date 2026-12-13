@@ -16,6 +16,12 @@ for infinitely many $N$. With a bounded quality parameter the lower bound is $\g
 
 Compare [Levin I](https://arxiv.org/abs/1505.06610), [Levin II](https://arxiv.org/abs/1505.04975) and [Pillichshammer (2019), §3.2](https://arxiv.org/abs/1904.10346) on separation and admissibility hypotheses. We also decompose boxes ending at a sample string by first differing digits. Our proof finds blocks where almost all positions can be independently prescribed, eliminates the remaining positions by conditional expectation, and detects a signed contribution by differencing across a critical volume. We need no separation hypothesis.
 
+The [Lean formalization](../../formalization/KiwiLean/P15c.lean) proves the net and sequence bounds. In §4 it uses a finite Fourier projection. For $S_i(z)=\sum_{j=0}^{i-1}z^j$ and $|z|=1$, the identity $S_n=S_{n+i}-z^nS_i$ gives
+$$
+ h\max_{n\le h}|S_n|^2\le4\sum_{i<2h}|S_i|^2.
+$$
+Average over all $N$th roots of unity with $N$ large enough to separate the relevant sums. Orthogonality bounds the second moment of the maximum by $O(h)$. Bounding the other $s-2$ factors by $h$ gives the required $O(h^{s-1})$. See the [kernel estimate](../../formalization/KiwiLean/P15c/FourierKernel.lean) and [projection](../../formalization/KiwiLean/P15c/Fourier.lean).
+
 ## Setup
 
 Index the points by $n\in\mathbb F_q^m$. Their first $m$ digits in coordinate $j$ are obtained by evaluating linear forms $c_{j,r}$ at $n$ and then using fixed bijections of $\mathbb F_q$ with $0,\ldots,q-1$, possibly different at each position. The parameter $t$ is the least integer in $[0,m]$ such that all forms from coordinate prefixes of lengths $a_1,\ldots,a_s$ with $|a|=\sum_j a_j\le m-t$ are linearly independent.

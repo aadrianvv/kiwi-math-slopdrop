@@ -11,7 +11,7 @@
 | | **Tier 1. Signature results** (1) | | | |
 | **8.** | [Growth exponents in Erdős 983(ii) on prime supports](../../projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) | P16a | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p16a) |
 | | **Tier 2. Landmark results** (1) | | | |
-| **16.** | [Sharp discrepancy for digital nets and sequences of bounded quality](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) | P15c | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p15c) |
+| **16.** | [Sharp discrepancy for digital nets and sequences of bounded quality](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) | P15c | ✅ | [✓](../../review/PRIOR-WORK.md#novelty-p15c) |
 | | **Tier 3. Distinguished results** (4) | | | |
 | **21.** | [Ford’s interval-divisor conjecture fails at eleven divisors](../../projects/divisors-in-intervals/p11a-eleven-divisors.md) | P11a | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p11a) |
 | **23.** | [Sárközy–Sós 7.1 on constant weighted representation counts](../../projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) | P3a | ✅ | [✓](../../review/reports/p3a.md#5-prior-work) |

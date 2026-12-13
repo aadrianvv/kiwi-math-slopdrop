@@ -491,7 +491,10 @@ projects/discrepancy-of-digital-and-hybrid-sequences/p15f-perfect-necklaces.md	1
 projects/discrepancy-of-digital-and-hybrid-sequences/p15g-semi-perfect-necklaces.md	124	supporting/necklaces/semi-prior.md	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/necklaces/semi-prior.md
 projects/discrepancy-of-digital-and-hybrid-sequences/p15g-semi-perfect-necklaces.md	124	supporting/necklaces/semi-check.py	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/necklaces/semi-check.py
 projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md	3	supporting/netlower/sources.md	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/netlower/sources.md
-projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md	98	supporting/netlower/sources.md	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/netlower/sources.md
+projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md	19	../../formalization/KiwiLean/P15c.lean	formalization/KiwiLean/P15c.lean
+projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md	23	../../formalization/KiwiLean/P15c/FourierKernel.lean	formalization/KiwiLean/P15c/FourierKernel.lean
+projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md	23	../../formalization/KiwiLean/P15c/Fourier.lean	formalization/KiwiLean/P15c/Fourier.lean
+projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md	104	supporting/netlower/sources.md	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/netlower/sources.md
 projects/discrepancy-of-digital-and-hybrid-sequences/supporting/netlower/sources.md	3	../../p15c-discrepancy-lower-bounds.md	projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md
 results/number-theory-and-additive/r046-missing-primes-of-central-binomial-coefficients/PROOF.md	16	PRIOR.md	results/number-theory-and-additive/r046-missing-primes-of-central-binomial-coefficients/PRIOR.md
 self-posed/r163-mean-collision-probability-of-permutation-orders/PROOF.md	3	cycles.md	self-posed/r163-mean-collision-probability-of-permutation-orders/cycles.md

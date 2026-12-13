@@ -51,7 +51,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 </thead>
 <tbody>
 <tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>10</b></td><td align="right">8</td><td align="right">0</td><td align="right">0</td><td align="right">2</td></tr>
-<tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>10</b></td><td align="right">8</td><td align="right">0</td><td align="right">0</td><td align="right">2</td></tr>
+<tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>10</b></td><td align="right">7</td><td align="right">0</td><td align="right">0</td><td align="right">3</td></tr>
 <tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>25</b></td><td align="right">24</td><td align="right">0</td><td align="right">0</td><td align="right">1</td></tr>
 <tr><td><a href="#t4-flagships">4.&nbsp;Flagships</a></td><td align="right"><b>52</b></td><td align="right">44</td><td align="right">1</td><td align="right">0</td><td align="right">7</td></tr>
 <tr><td><a href="#t5-major-advances">5.&nbsp;Major&nbsp;advances</a></td><td align="right"><b>73</b></td><td align="right">53</td><td align="right">3</td><td align="right">0</td><td align="right">17</td></tr>
@@ -64,7 +64,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 <tr><td><a href="#t12-focused-refinements">12.&nbsp;Focused&nbsp;refinements</a></td><td align="right"><b>27</b></td><td align="right">26</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t13-narrow-exact-results">13.&nbsp;Narrow&nbsp;exact&nbsp;results</a></td><td align="right"><b>15</b></td><td align="right">15</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t14-companions-and-limited-advances">14.&nbsp;Companions&nbsp;and&nbsp;limited&nbsp;advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Total</b></td><td align="right"><b>450</b></td><td align="right">373</td><td align="right">21</td><td align="right">5</td><td align="right">51</td></tr>
+<tr><td><b>Total</b></td><td align="right"><b>450</b></td><td align="right">372</td><td align="right">21</td><td align="right">5</td><td align="right">52</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -104,7 +104,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 | **13.** | [The sandpile group law at the random graph connectivity threshold](projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md) | P8a | ⚙️ | [✓](review/PRIOR-WORK.md#novelty-p8a) |
 | **14.** | [Scaling limits for Brownian rank persistence and leadership](projects/brownian-ranks-and-first-passage/p10c-rank-persistence.md) | P10c | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p10c) |
 | **15.** | [The Erdős–Rothschild book problem with a linear edge deficit](projects/extremal-booksize/p7a-linear-deficit.md) | P7a | ✅ | [✓](review/PRIOR-WORK.md#novelty-p7a) |
-| **16.** | [Sharp discrepancy for digital nets and sequences of bounded quality](projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) | P15c | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p15c) |
+| **16.** | [Sharp discrepancy for digital nets and sequences of bounded quality](projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) | P15c | ✅ | [✓](review/PRIOR-WORK.md#novelty-p15c) |
 | **17.** | [Higher-order terms for extra cube vertices in random spans](partials/r042-extra-cube-vertices-in-random-spans/PROOF.md) | R042 | ⬜ | [✓](review/PRIOR-WORK.md#novelty-r042) |
 | **18.** | [A leading constant for Gaussian Kac polynomials with no real roots](self-posed/r031-finite-gaussian-kac-polynomials/PROOF.md) | R031 | ⬜ | [✓](review/PRIOR-WORK.md#novelty-r031) |
 | **19.** | [Every period sequence is realized by a convex rational polytope](results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md) | W3.7 | ✅ | [✓](review/reports/wave-3-7.md#5-prior-work) |

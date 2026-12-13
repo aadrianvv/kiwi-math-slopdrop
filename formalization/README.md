@@ -28,6 +28,19 @@ exact match from a separately checked lemma or a restricted version. Use no
 computation explicitly. Run `lake build` and inspect the theorem's
 `#print axioms` output before marking it verified.
 
+## P15c digital discrepancy
+
+[The four statements](KiwiLean/P15c.lean) cover nets of least quality t, nets
+with arbitrary generators and both corresponding sequence bounds. The star
+discrepancy is in count units. Fixed permutations of the digits include
+digital shifts. The [Fourier argument](KiwiLean/P15c/FourierKernel.lean)
+uses a finite sum over roots of unity and a second-moment bound.
+
+```bash
+lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P15c/*.lean | sort -u)
+bash replays/check-p15c.sh
+```
+
 ## P7a extremal booksize
 
 [The Lean statements](KiwiLean/P7a.lean) give the sharp fixed-deficit formula and the
