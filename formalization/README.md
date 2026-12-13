@@ -141,12 +141,17 @@ the [pair-polytope volume bound](KiwiLean/P6b/PairSweepTheorem.lean), which is
 parts now give the candidate bounds for both actual poset extrema.
 The [factorial upper estimate](KiwiLean/P6b/SpreadUpper.lean) checks the
 large-class correction under its explicit mass and collision hypotheses.
-Matching asymptotic upper bounds for arbitrary configurations and the
-eventual optimizer lists remain outside this formalization.
+For the two-part converse, the [localized mixed-edge estimate](KiwiLean/P6b/TwoPartLocalized.lean)
+accounts for all tested edges after restoring the factorial normalization.
+[The midpoint shuffle estimate](KiwiLean/P6b/ShuffleRealization.lean) checks that
+almost all masks respect all sparse cross-comparisons simultaneously, with
+an explicit bound on the mass lost after forcing fixed slots.
+Matching asymptotic bounds for arbitrary configurations and the eventual
+optimizer lists remain outside this formalization.
 
 ```bash
 lake build KiwiLean.P6b.SharpWitness KiwiLean.P6b.IrrationalNonconvergence KiwiLean.P6b.Reciprocal
-lake build KiwiLean.P6b.TwoPartMaxima KiwiLean.P6b.TwoPartEdgeCost KiwiLean.P6b.ProfileLower
+lake build KiwiLean.P6b.TwoPartMaxima KiwiLean.P6b.TwoPartLocalized KiwiLean.P6b.ProfileLower KiwiLean.P6b.ShuffleRealization
 ```
 
 ## P6c Fishburn–Trotter extremizers
