@@ -329,8 +329,10 @@ projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival
 projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md	101	supporting/fractional/PRIOR.md	projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/PRIOR.md
 projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md	108	supporting/fractional/moving.md	projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/moving.md
 projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md	3	../../review/reports/r024.md	review/reports/r024.md
-projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md	10	supporting/fractional/integral-prior.md	projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/integral-prior.md
-projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md	151	supporting/fractional/integral-prior.md	projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/integral-prior.md
+projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md	5	../../formalization/KiwiLean/P4b/FullIntegratedPersistence.lean	formalization/KiwiLean/P4b/FullIntegratedPersistence.lean
+projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md	5	../../formalization/replays/check-p4b.sh	formalization/replays/check-p4b.sh
+projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md	12	supporting/fractional/integral-prior.md	projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/integral-prior.md
+projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md	153	supporting/fractional/integral-prior.md	projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/integral-prior.md
 projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/PRIOR.md	3	../../p4a-one-sided-survival.md	projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md
 projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/PRIOR.md	3	moving.md	projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/moving.md
 projects/fractional-brownian-persistence-and-conditioning/p4j-fractional-integration.md	3	p4h-persistence-gaps.md	projects/fractional-brownian-persistence-and-conditioning/p4h-persistence-gaps.md

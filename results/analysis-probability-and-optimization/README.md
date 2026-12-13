@@ -16,7 +16,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **10.** | [Strict dimension bounds for monotone sets of planar Brownian motion](../../projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md) | P5e | ✅ | [✓](../../review/reports/r008.md#5-prior-work) |
 | | **Tier 2. Landmark results** (5) | | | |
 | **11.** | [The Brownian laggard exponent has a larger constant than predicted](../../projects/brownian-ranks-and-first-passage/p10a-laggard.md) | P10a | 🖥️ | [✓](../../review/reports/r014.md#5-prior-work) |
-| **12.** | [Unconditional strict asymmetry in Molchan–Khokhlov persistence](../../projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md) | P4b | ⬜ | [✓](../../review/reports/r024.md#5-prior-work) |
+| **12.** | [Unconditional strict asymmetry in Molchan–Khokhlov persistence](../../projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md) | P4b | ✅ | [✓](../../review/reports/r024.md#5-prior-work) |
 | **14.** | [Scaling limits for Brownian rank persistence and leadership](../../projects/brownian-ranks-and-first-passage/p10c-rank-persistence.md) | P10c | ⬜ | [✓](../../review/reports/r016.md#5-prior-work) |
 | **17.** | [Higher-order terms for extra cube vertices in random spans](../../partials/r042-extra-cube-vertices-in-random-spans/PROOF.md) | R042 | ⬜ | [✓](../../review/reports/r042.md#5-prior-work) |
 | **18.** | [A leading constant for Gaussian Kac polynomials with no real roots](../../self-posed/r031-finite-gaussian-kac-polynomials/PROOF.md) | R031 | ⬜ | [✓](../../review/reports/r031.md#5-prior-work) |

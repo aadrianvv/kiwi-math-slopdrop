@@ -2,6 +2,8 @@
 
 > **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r024.md)
 
+> **Lean:** [Full theorem](../../formalization/KiwiLean/P4b/FullIntegratedPersistence.lean) · [Replay](../../formalization/replays/check-p4b.sh). The proof includes existence of continuous fractional Brownian motion at each Hurst index and checks the rate for actual integrated paths at the weak barrier 1. It checks the Brownian midpoint directly, adapting the tilt-parameter maximizer method of [Dembo–Ding–Gao, §3](https://arxiv.org/abs/1205.5596) to integrated Brownian paths. The midpoint exponent is classical ([Sinai](https://doi.org/10.1007/BF01036528)); it is not assumed by the Lean proof.
+
 Let $B_H$ denote standard fractional Brownian motion with Hurst index $0<H<1$, and put
 $$
  I_H(t)=\int_0^t B_H(u)\,du,\qquad
