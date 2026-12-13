@@ -57,14 +57,23 @@ bound C √n (log n)³ on the mean. The [range bound](KiwiLean/P5a/WalkMaximum.l
 and the [probability estimates](KiwiLean/P5a/PathBounds.lean) allow the
 argument to use one deterministic spatial interval per time scale.
 
-The [reduction to fine levels](KiwiLean/P5a/FineMean.lean) isolates what
-is needed for the sharp upper bound with power 3/2. Lean verifies the
-[correction identity](KiwiLean/P5a/ClockCorrectionFine.lean), the
-[code length for a dense scan](KiwiLean/P5a/DenseScan.lean) and
-[moving-target martingale bounds](KiwiLean/P5a/MovingMartingale.lean).
-The simultaneous policy estimates still need to be established, including
-the cost for sparse selections. The lower bounds for general lattice and
-spread-out laws and the sharper spread-out upper bound remain open.
+For **increments with a density whose unit-interval essential suprema are
+summable**, [CenteredWalk.density_upper](KiwiLean/P5a/FinePower.lean)
+improves the mean upper bound to C √n (log n)^(3/2). The proof halves
+the log power in a fixed-interval occupation estimate. It combines
+[conditional bin probabilities](KiwiLean/P5a/FineConditional.lean),
+[a union bound over ordered words](KiwiLean/P5a/FineUnion.lean) and
+[clamping the translated schedules](KiwiLean/P5a/FineClamp.lean).
+
+The [fine-level estimates](KiwiLean/P5a/FineMean.lean) would give both
+the universal upper power 3/2 and the density upper power 3/4. Lean verifies
+the [correction identity](KiwiLean/P5a/ClockCorrectionFine.lean),
+[simultaneous comparison of dense intervals](KiwiLean/P5a/DenseComparison.lean),
+[variance for moving targets on a fixed grid](KiwiLean/P5a/MovingGrouped.lean),
+[encoding of sparse choices](KiwiLean/P5a/SparseSelection.lean) and
+[scan residual bounds](KiwiLean/P5a/SparseScanCode.lean). The combined
+policy estimates, general lattice and spread-out lower bounds and
+the upper bound for general spread-out increments remain open.
 
 ```bash
 lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P5a/*.lean | sort -u)

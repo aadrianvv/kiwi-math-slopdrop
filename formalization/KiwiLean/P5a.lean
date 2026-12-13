@@ -1,3 +1,12 @@
+import KiwiLean.P5a.MovingGrouped
+import KiwiLean.P5a.FinePower
+import KiwiLean.P5a.ClockSeparationLoss
+import KiwiLean.P5a.DenseComparison
+import KiwiLean.P5a.SparseSelection
+import KiwiLean.P5a.SparseScanCode
+import KiwiLean.P5a.SparseLeavesTime
+import KiwiLean.P5a.ScanBudget
+import KiwiLean.P5a.FineUnion
 import KiwiLean.P5a.FineMean
 import KiwiLean.P5a.PathBounds
 import KiwiLean.P5a.ClockCorrectionFine
@@ -90,6 +99,28 @@ namespace KiwiLean.P5a
 #print axioms MovingPieces.variance_sum_dyadic
 #print axioms MovingVariance.moving_variance
 #print axioms bernstein_code_event
+#print axioms ClockLaw.dense_comparison
+#print axioms ClockLaw.moving_policy_code
+#print axioms DenseScan.Valid.realized_variance
+#print axioms ClockGrid.SplitErrors.adjacent_separation
+#print axioms ClockGrid.CutControl.adjacent_loss
+#print axioms SparseGrid.describe_length
+#print axioms SparseGrid.recovered_density
+#print axioms SparseGrid.selected_label
+#print axioms SparseScan.code_length_of_errors
+#print axioms ScanBudget.eventually_sum_le
+#print axioms FineBins.exists_envelope_of_density_scale
+#print axioms FineBins.Envelope.conditional
+#print axioms FineBins.exists_lis_word
+#print axioms FineBins.lis_union_clock
+#print axioms ClockLaw.maxOccupation_le_root
+#print axioms ClockLaw.fine_mean_bound
+#print axioms ClockLaw.fine_power
+#print axioms CenteredWalk.density_of_occupation
+#print axioms CenteredWalk.density_upper
+#print axioms CenteredWalk.density_of_fine
+#print axioms ClockLaw.moving_comparison
+#print axioms ClockLaw.moving_grid_variance
 #print axioms IID.reach_add
 #print axioms IID.lower_tail
 #print axioms IID.upper_tail

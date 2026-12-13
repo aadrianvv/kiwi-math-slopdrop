@@ -84,11 +84,27 @@ estimate relative to the mean gives the bound without integrating over
 random root intervals. See also the
 [sample-path consequences](../../formalization/KiwiLean/P5a/PathBounds.lean).
 
+For a density with summable unit-interval essential suprema, the
+[Lean fine-bin argument](../../formalization/KiwiLean/P5a/FinePower.lean)
+halves the log power in the occupation bound. In particular it proves
+$\mathbb E L_n\le C\sqrt n(\log n)^{3/2}$ unconditionally in this class.
+A single fixed interval still suffices. Pad the interval by one dyadic
+level and [clamp](../../formalization/KiwiLean/P5a/FineClamp.lean)
+every translated schedule to it. On the localization event this only
+increases the clock score, since $K$ decreases away from zero on each
+half-line. This controls the total conditional hit probability for each
+[ordered word of fine bins](../../formalization/KiwiLean/P5a/FineUnion.lean).
+
 To reach the sharper upper power $3/2$, the
 [remaining estimates](../../formalization/KiwiLean/P5a/FineMean.lean)
 concern the fine levels, starting at $\lceil(\log n)^{1/4}\rceil$.
 The [coarse bound](../../formalization/KiwiLean/P5a/FineLevels.lean)
-allows this later start by absorbing a quadratic term. The extensions of
+allows this later start by absorbing a quadratic term. Lean proves
+the [dense comparison](../../formalization/KiwiLean/P5a/DenseComparison.lean)
+for coded spatial choices and ordered intervals chosen after observing
+the path. This gives the [moving-target variance estimate](../../formalization/KiwiLean/P5a/MovingGrouped.lean)
+on each fixed spatial grid. Completing the fine-level estimates would also give the upper
+power $3/4$ under the density hypothesis. The extensions of
 the lower bound to general lattice and spread-out increments and the
 spread-out upper bound also remain open in Lean.
 
