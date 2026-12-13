@@ -62,7 +62,12 @@ bound. A separate [event-clock construction](KiwiLean/P5a/EventCrossing.lean)
 checks the fair exit law for an actual stopped process driven by an iid tape,
 and the [shared event cost](KiwiLean/P5a/EventCost.lean) checks the conditional
 cost and finite telescoping bounds for coupled clocks.
-The global bounded-density lower estimate itself is not yet formalized.
+[The bounded-density window estimates](KiwiLean/P5a/TinyWalk.lean) check
+the central lower and uniform upper interval-mass bounds, with no minimum
+positive interval width. [The dual event-clock coupling](KiwiLean/P5a/DualUniform.lean)
+checks a simultaneous realization of the original walk and its fair
+sign word. These are inputs to the lower argument; the global
+bounded-density lower estimate itself is not yet formalized.
 
 For **simple symmetric walks**, [SimpleWalk.sharp_lower](KiwiLean/P5a/SimpleLower.lean)
 proves that the expected longest weakly increasing subsequence among the
@@ -100,8 +105,9 @@ the [correction identity](KiwiLean/P5a/ClockCorrectionFine.lean),
 [variance for moving targets on a fixed grid](KiwiLean/P5a/MovingGrouped.lean),
 [encoding of sparse choices](KiwiLean/P5a/SparseSelection.lean) and
 [scan residual bounds](KiwiLean/P5a/SparseScanCode.lean). The combined
-policy estimates, general lattice and spread-out lower bounds and
-the upper bound for general spread-out increments remain open.
+policy estimates and the general lattice and spread-out lower bounds
+are separate from these fine-level modules. The spread-out upper bound
+is proved above.
 
 ```bash
 lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P5a/*.lean | sort -u)
