@@ -162,6 +162,11 @@ private theorem goodRank_card : Fintype.card (GoodRank (V := V)) = KiwiLean.P6a.
     · exact Subtype.ext rfl
   exact Fintype.card_congr (Equiv.ofBijective f ⟨hf,hs⟩)
 
+theorem rankExtension_card :
+    Nat.card {e : V ≃ Fin (Fintype.card V) // StrictMono e} = KiwiLean.P6a.extensions V := by
+  rw [Nat.card_eq_fintype_card (α := GoodRank (V := V))]
+  exact goodRank_card
+
 /-- Number of comparable unordered pairs, counted once with the smaller
 element first. -/
 def comparisonCount (V : Type) [Fintype V] [PartialOrder V] : ℕ :=
