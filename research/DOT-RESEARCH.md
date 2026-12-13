@@ -14,7 +14,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Veech: vanishing Riemann sums](veech-riemann-sums/PROOF.md) | One nonzero even function for all Hölder exponents below 1/2; no endpoint claim. |
 | [Aldous–Angel–Berestycki: online spanning trees](online-mst/PROOF.md) | Common limiting optimal cost in both models, finite variational formula with certified error, and explicit bounds. |
 | [Bárány: lattice-polytope area, count and limit shapes](lattice-affine-area/PROOF.md) | Affine-area asymptotics for counts and maximal vertex numbers in all dimensions, and sharp minimum-surface-area asymptotics. |
-| [Turán: centrally symmetric convex bodies](turan-convex-counterexample/PROOF.md) | Continuous counterexample on a regular 128-gon, and [open-dense failure in every dimension at least two](turan-convex-counterexample/OPEN-DENSE.md). |
+| [Turán: centrally symmetric convex bodies](turan-convex-counterexample/PROOF.md) | Continuous counterexamples on a regular 128-gon and [the specifically posed regular octagon](turan-convex-counterexample/OCTAGON.md), and [open-dense failure in every dimension at least two](turan-convex-counterexample/OPEN-DENSE.md). |
 | [Bos–Levenberg–Waldron: Dubiner versus intrinsic distance](dubiner-intrinsic-gap/PROOF.md) | Counterexample to equality, exact linear tests, and sharp distortion on centrally symmetric convex bodies. |
 | [Baran: polynomial gradients and convex bodies](baran-convex-bodies/PROOF.md) | Exact convex-body gradient bound and [interior equilibrium density for general real compact sets](baran-convex-bodies/GENERAL-COMPACTA.md). |
 | [Kalai: acyclicity of a neutral voting rule](kalai-acyclic/PROOF.md) | Counterexample to majority maximization in the stated model. |
