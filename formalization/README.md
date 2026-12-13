@@ -144,7 +144,7 @@ lake env lean -DwarningAsError=true KiwiLean/P5d/IIDUpper.lean
 bash replays/check-p5d.sh
 ```
 
-## P5e strict planar bounds (partial)
+## P5e strict planar and cone bounds
 
 [Ordered hits](KiwiLean/P5e/OrderedLimit.lean) satisfy a uniform bound that
 passes from Gaussian walk meshes to continuous paths. The
@@ -215,26 +215,23 @@ that a single compact strictly ordered set attains this exponent as both
 Hausdorff and upper Minkowski dimension, and maximizes both dimensions
 among all weakly monotone sets.
 
-### General cones: strict upper bound
+### General cones and the explicit wedge formula
 
-[The cone cover](KiwiLean/P5e/ConeUpper.lean) transfers the planar argument to
-every fixed closed convex pointed cone with nonempty interior in dimension
-at least two and positive definite Brownian covariance.
-[The cone exponent](KiwiLean/P5e/ConeExponentUpper.lean) verifies the strict
-upper bound below one half for the limit of expected dyadic cell counts.
-[The walk transfer](KiwiLean/P5e/ConeWalkUpper.lean) verifies the weak upper
-rate and the resulting almost-sure and mean identification for both
-orders conditional on the sharp strict lower rate. The lower bound above
-the greedy cone-exit exponent is not included.
-
-```bash
-lake build KiwiLean.P5e.ConeExponentUpper KiwiLean.P5e.ConeWalkUpper
-lake env lean -DwarningAsError=true KiwiLean/P5e/ConeExponentUpper.lean
-```
+[The cone interval](KiwiLean/P5e/ConeRanked.lean) applies to every closed
+convex pointed cone with nonempty interior in dimension at least two and
+positive definite Brownian covariance. Lean checks the attained first
+Dirichlet eigenvalue of the whitened exterior and the two-sided exit powers.
+For the original cone order, the limiting expected dyadic cell-count
+exponent lies strictly above the greedy exit exponent and below one half.
+[The wedge specialization](KiwiLean/P5e/WedgeRanked.lean) evaluates the
+greedy exponent in terms of the whitened aperture. The separate
+[cone walk transfer](KiwiLean/P5e/ConeWalkUpper.lean) is conditional on a sharp
+strict lower rate, and is not asserted unconditionally here.
 
 ```bash
+bash replays/check-p5e.sh --full       # whole ranked entry and explicit wedge formula
 bash replays/check-p5e.sh --exact      # exact planar walks and attained dimensions
-bash replays/check-p5e.sh              # Brownian bounds and direct walk lower powers
+bash replays/check-p5e.sh --direct     # Brownian bounds and direct walk lower powers
 bash replays/check-p5e.sh --brownian   # Brownian lower-bound closure only
 ```
 

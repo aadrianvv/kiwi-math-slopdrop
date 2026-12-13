@@ -98,16 +98,16 @@ Let $K$ be a fixed closed convex pointed cone of nonempty interior in dimension 
 
 ## Reproducibility
 
-The proof uses no numerical computation.
-[Lean verifies the strict upper covering bound](../../formalization/KiwiLean/P5e/StandardUpper.lean)
-simultaneously for all standard planar Brownian monotone restrictions on one
-full-measure event. [The planar endpoints](../../formalization/KiwiLean/P5e/PlanarBounds.lean)
-verify the strict interval for the Brownian expected cell-count exponent,
-and a lower power above $1/3$ for strict and weak subsequences of centered iid
-walks with covariance $c I_2$, $c>0$, in expectation and almost surely.
-The [upper-rate transfer](../../formalization/KiwiLean/P5e/PlanarWalkUpper.lean)
-gives an upper power below $1/2$ for the same walks. The identification with
-the exact walk exponent, attainment of maximal dimension, and the general-cone
-extension are not included in this Lean replay.
+The entire ranked theorem is kernel-checked in
+[FullPlanarRestrictions](../../formalization/KiwiLean/P5e/FullPlanarRestrictions.lean).
+The planar proof includes both strict gaps, a compact strict attainer and the
+Hausdorff and upper Minkowski maxima, and the exact strict and weak walk
+exponents (for expectations and almost surely). The
+[cone interval](../../formalization/KiwiLean/P5e/ConeRanked.lean) uses the
+actual first Dirichlet eigenvalue on the spherical exterior of the whitened
+cone, with two-sided survival powers and the Brownian mean-cell limit for the
+original order. The [wedge corollary](../../formalization/KiwiLean/P5e/WedgeRanked.lean)
+includes the explicit aperture formula. This does not claim general-cone walk
+or dimension identifications beyond the ranked Brownian mean-cell inequality.
 
-Run `bash replays/check-p5e.sh` from the `formalization/` directory.
+Run `bash replays/check-p5e.sh --full` from the `formalization/` directory.

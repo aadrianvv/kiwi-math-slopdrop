@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
-# Replay only the specified planar endpoints and their local import closure.
+# Replay the selected P5e endpoints and their full local import closure.
 # --brownian: gamma(I₂) > 1/3.
-# --direct (default): also gamma(I₂) < 1/2 and strict walk lower powers.
+# --direct: also gamma(I₂) < 1/2 and strict walk lower powers.
 # --exact: adds exact isotropic walk laws and attained Brownian dimensions.
-# None of these modes asserts general cone bounds.
+# --full (default): also the general cone cell interval, the classical first
+# eigenvalue and the planar aperture formula. No general-cone walk transfer.
+# P5E_FINGERPRINT_ONLY=1 checks source fingerprints and skips Lean.
+# Optionally pin the aggregate source digest with P5E_SOURCE_SHA.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-mode="${1:---direct}"
-if (( $# > 1 )); then echo 'Usage: check-p5e.sh [--brownian|--direct|--exact]' >&2; exit 2; fi
+mode="${1:---full}"
+if (( $# > 1 )); then echo 'Usage: check-p5e.sh [--brownian|--direct|--exact|--full]' >&2; exit 2; fi
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
@@ -18,12 +21,13 @@ from pathlib import Path
 mode = sys.argv[1]
 work = Path(__file__).parent
 options = {
+    "--full": (["FullPlanarRestrictions", "WedgeRanked"], "e60fd853fcb100ba5528bf808d52fc3666b6941869a70a0171a95f01955e4c1f"),
     "--brownian": (["PlanarLower"], "f94ddfbb6207e98faba907abf838f6bede00bd633eaa0f7d4921e4d63ed00c80"),
     "--exact": (["PlanarBounds", "PlanarWalkExponent", "PlanarDimensionMaxima"], "63bce7d8d5611a9f1577882160545fa8272354a63bf91944e9c6444e40d97473"),
     "--direct": (["PlanarBounds"], "9727f8ea8e23e578672177053bbc5c11b610cd55ec269f64fb89d9d92330fbb8"),
 }
 if mode not in options:
-    raise SystemExit("Expected --brownian, --direct or --exact")
+    raise SystemExit("Expected --brownian, --direct, --exact or --full")
 targets, expected_names = options[mode]
 roots = ["KiwiLean.P5e." + x for x in targets]
 def digest(text):
@@ -37,6 +41,30 @@ for file, expected in {
     print(f"{file} SHA256={actual}")
     if actual != expected:
         raise SystemExit(f"Unreviewed toolchain or dependency change: {file}")
+def scope_signature(module, theorem):
+    f = Path("KiwiLean/P5e") / (module + ".lean")
+    text = f.read_text(encoding="utf-8")
+    # Include the ambient variables and imports that can affect elaboration.
+    ambient = re.split(r"^theorem\s+", text, maxsplit=1, flags=re.M)[0]
+    m = re.search(r"^theorem\s+" + re.escape(theorem) + r"(?=\s)(.*?)\s*:=\s*by\b", text, re.M | re.S)
+    if not m or re.search(r"^(?:theorem|lemma|def)\s+", m[1], re.M):
+        raise SystemExit(f"Cannot identify the public statement of {module}.{theorem}")
+    return digest(" ".join((ambient + "\n" + m[0]).split()))
+
+if mode == "--full":
+    # Pin the five reviewed statements independently of changes to their proofs.
+    checked_scopes = {
+        ("FullPlanarRestrictions", "full_planar_restrictions"): "6be4be3892404b774ac7fdd860e6cc895e3124575d4d9e1ff0a89761f7b56b6f",
+        ("FullPlanarRestrictions", "standard_planar_gaps"): "3e9f41b8d0486bd5a50fd56f9a8a09a549510aaa62df131f4c657dc378bbeeeb",
+        ("ConeRanked", "ranked_interval"): "c2384250db0a123380cb024db35a0be3d382f64a8a09e2c273fd9c9b8b5ebe67",
+        ("ConeRanked", "spectral_exit"): "c486b70a172b81958f9d416758e24c8c4854a1653623baa9330ffc6af0a31449",
+        ("WedgeRanked", "wedge_interval"): "062ff2fdc566162fc9e3a1cf87608641fad2baade7c3cb5cb7d69fd04901147a",
+    }
+    for (module, theorem), expected in checked_scopes.items():
+        if scope_signature(module, theorem) != expected:
+            raise SystemExit(f"Review changed endpoint: {module}.{theorem}")
+    print("Reviewed scopes: " + ", ".join(t for _, t in checked_scopes))
+
 sources = {}
 def visit(name):
     if name in sources:
@@ -79,9 +107,20 @@ if mode != "--brownian":
     required += ["standard_planar_gamma_bounds", "standard_planar_walk_lower",
                  "standard_planar_simple_lower", "Bonus.stop_certificates",
                  "Bonus.stop_walk_powers", "Bonus.stop_simple_power"]
-if mode == "--exact":
+if mode in {"--exact", "--full"}:
     required += ["standard_planar_gap", "isotropic_limits", "isotropic_gamma",
                  "simple_limits", "standard_planar_dimension_maxima"]
+if mode == "--full":
+    required += [
+        "standard_planar_gaps", "full_planar_restrictions",
+        "Cone.Caps.ballMode", "Cone.Caps.BallMode.price", "Cone.Mesh.sphereMean_iff_harmonic",
+        "Cone.Mesh.HarmonicPrice.range", "Cone.Mesh.HarmonicPrice.exit_power",
+        "Cone.Mesh.HarmonicPrice.classical_first", "KBonus.strict_growth",
+        "KOrder.growth", "KOrder.exponent_lt_half", "KOrder.interval_of_exit_power",
+        "KOrder.whiteCone_image", "KOrder.exponent_whiten", "KOrder.covariant_interval",
+        "KOrder.spectral_exit", "KOrder.ranked_interval",
+        "Wedge.wedge_price", "Wedge.wedge_eigenvalue", "Wedge.wedge_interval",
+    ]
 audit = work / "Endpoints.lean"
 audit.write_text("".join("import " + root + "\n" for root in roots) +
                  "".join("#print axioms KiwiLean.P5e." + n + "\n" for n in required))
