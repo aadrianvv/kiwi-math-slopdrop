@@ -1,0 +1,21 @@
+# Research drafts on dot-research
+
+These manuscripts are candidates for independent mathematical and priority review, not changes to the ranked release. A finite check is an ancillary test unless the proof explicitly uses an exhaustive certificate. The results are grouped by mathematical question rather than by number of files.
+
+| Draft | Scope |
+|---|---|
+| [Bárány: random points in convex position](barany-convex-position/PROOF.md) | Leading asymptotic and conditioned hull shape in fixed dimension. |
+| [Bonnet: Poisson cells with many facets](bonnet-poisson-cells/PROOF.md) | Isotropic spherical shape and linear term in the log probability, not a sharp remainder. |
+| [Bukh–Zhou: IID permutation LCS](bukh-zhou-lcs/PROOF.md) | Counterexample to the square-root lower bound; [recursive refinement](bukh-zhou-lcs/REFINEMENT.md) gives exponent (3−√5)/2, not the optimal exponent. |
+| [Montgomery: weighted power sums](montgomery-weighted-power-sums/PROOF.md) | Counterexamples with a matching order of loss for nonnegative weights. |
+| [Veech: vanishing Riemann sums](veech-riemann-sums/PROOF.md) | One nonzero even function for all Hölder exponents below 1/2; no endpoint claim. |
+| [Baran: polynomial gradients and convex bodies](baran-convex-bodies/PROOF.md) | Exact interior gradient bound at a prescribed value, asymptotically in degree. |
+| [Kalai: acyclicity of a neutral voting rule](kalai-acyclic/PROOF.md) | Counterexample to majority maximization in the stated model. |
+| [Lynch: sparse first-order probabilities](lynch-extended-convergence/PROOF.md) | Full expansions, with separate treatment of exponentially rare sentences. |
+| [Lynch: monadic probabilities on random regular graphs](lynch-regular-mso/PROOF.md) | Arbitrary computable probability profiles up to stage repetitions when degree is at least three. |
+| [Courcelle: circular orders](courcelle-cyclic-orders/PROOF.md) | Nondefinability in vertex-set MSO. The tuple-incidence result is unaffected. |
+| [Nathanson: additive representation profiles](nathanson-countable-pairs/PROOF.md) | The countable pair theorem, [higher orders](nathanson-countable-pairs/HIGHER-ORDERS.md), [arbitrary infinite groups](nathanson-countable-pairs/INFINITE-GROUPS.md), and [countable cancellative semigroups](nathanson-countable-pairs/cancellative-orders.md). |
+| [Pure O-sequences of type two](pure-o-type-two/PROOF.md) | Unimodality in arbitrary codimension, with a [sharpness example](pure-o-type-two/SHARP-THRESHOLD.md) at type three. |
+| [Révész: discrete Chebyshev incircle problem](revesz-incircle/PROOF.md) | Exact fixed-point limit and quantitative error. |
+
+The imported [Hutchcroft–Münch notes](hutchcroft-munch/README.md) include proposed restricted results and counterexamples to proof strategies. They do **not** solve unrestricted pointwise diffusion.
