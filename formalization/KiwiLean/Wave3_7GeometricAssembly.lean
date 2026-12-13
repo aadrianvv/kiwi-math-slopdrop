@@ -1,6 +1,8 @@
 import KiwiLean.Wave3_7ChartCut
 import KiwiLean.Wave3_7ChartGraft
 import Mathlib.Data.List.OfFn
+import Mathlib.Analysis.Convex.Exposed
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-! Assemble a prescribed finite list of caps and strict cuts on disjoint
 charts of one integral host. The subtraction from the penultimate cuts
@@ -48,6 +50,8 @@ theorem realize_graft_and_cut_requests_with_charts
         let t := apex (.inl i)
         let O := {x | chartHeight L D.height x < chartLevel L t D.height D.baseHeight}
         K ∩ O = (L.place t '' graftCap D.height D.freeRegion D.baseHeight) ∩ O) ∧
+      (∀ i : Fin cuts.length, IsExposed ℝ K ((chart (.inr i)).place (apex (.inr i)) ''
+        graftSection (cutHeightOn J p) (closedOrthant J) (cuts.get i))) ∧
       ∃ B : ℚ[X], ∀ k : ℕ, 0 < k → ((dilatedLattice k K).ncard : ℚ) = B.eval (k : ℚ) +
         (grafts.map fun g => ((dilatedLattice k g.1).ncard : ℚ)).sum -
           (cuts.map fun m => (Nat.card (StrictCut (Fintype.card J) p (m*k)) : ℚ)).sum := by
@@ -105,7 +109,7 @@ theorem realize_graft_and_cut_requests_with_charts
   obtain ⟨hKc,hKr,hKsub,C,hgrafts⟩ := graft_family_count
     h₀ graftList gd P hPc hPr hsub local_eq anchor haP (above ha fun i => hfar (.inl i))
   obtain ⟨A,hA⟩ := h₀.count
-  refine ⟨graftFamily graftList P,hKc,hKr,hKsub.trans hsub,?_,?_,A+C,?_⟩
+  refine ⟨graftFamily graftList P,hKc,hKr,hKsub.trans hsub,?_,?_,?_,A+C,?_⟩
   · intro x hx hxN
     apply graftFamily_keeps graftList (hkeep x hx (by
       intro c hc
@@ -119,6 +123,61 @@ theorem realize_graft_and_cut_requests_with_charts
     rw [hh]
     congr 1
     exact chart_cap_eq ..
+  · intro i
+    let s := cs i
+    let H := cutHeightOn J p
+    let F := (chart (.inr i)).place (apex (.inr i)) ''
+        graftSection H (closedOrthant J) (cuts.get i)
+    let G := graftFamily graftList P
+    have low {x : J → ℝ} (hx : x ∈ G) :
+        (s.offset:ℝ) ≤ H ((s.chart.place s.apex).symm x) :=
+      ((mem_cutFamily_iff cutList P₀ x).mp (hKsub hx)).2 s (List.mem_ofFn.mpr ⟨i,rfl⟩)
+    have hF {x : J → ℝ} (hx : x ∈ F) :
+        x ∈ G ∧ H ((s.chart.place s.apex).symm x) = (s.offset:ℝ) := by
+      obtain ⟨y,hy,rfl⟩ := hx
+      have hyN : (s.chart.place s.apex) y ∈ s.neighborhood := ⟨y,⟨hy.1,hy.2.le⟩,rfl⟩
+      have hh : H ((s.chart.place s.apex).symm ((s.chart.place s.apex) y)) = (s.offset:ℝ) := by
+        rw [AffineEquiv.symm_apply_apply]
+        exact hy.2
+      have hP : (s.chart.place s.apex) y ∈ P := by
+        apply (mem_cutFamily_iff cutList P₀ _).mpr
+        refine ⟨s.inside hyN,?_⟩
+        intro c hc
+        obtain ⟨j,rfl⟩ := List.mem_ofFn.mp hc
+        by_cases hji : j = i
+        · subst j
+          exact hh.ge
+        · exact ((cs j).cut_keeps (P := P₀) Subset.rfl ⟨s.inside hyN,
+            fun hn ↦ disjoint_left.mp (hdisj (.inr i) (.inr j)
+              (fun he ↦ hji (Sum.inr.inj he).symm)) hyN hn⟩).2
+      refine ⟨graftFamily_keeps graftList hP (above (s.inside hyN) ?_),hh⟩
+      intro j hn
+      exact disjoint_left.mp (hdisj (.inr i) (.inl j) (by simp)) hyN hn
+    have coord (x : J → ℝ) : H ((s.chart.place s.apex).symm x) =
+        chartHeight s.chart H x - chartHeight s.chart H (castPoint s.apex) := by
+      rw [s.chart.place_symm_apply]
+      exact map_sub (chartHeight s.chart H) _ _
+    let f := LinearMap.toContinuousLinearMap (-chartHeight s.chart H)
+    have order (x y : J → ℝ) : f y ≤ f x ↔
+        H ((s.chart.place s.apex).symm x) ≤ H ((s.chart.place s.apex).symm y) := by
+      rw [coord,coord]
+      change -chartHeight s.chart H y ≤ -chartHeight s.chart H x ↔ _
+      rw [neg_le_neg_iff,sub_le_sub_iff_right]
+    change IsExposed ℝ G F
+    intro hn
+    obtain ⟨y,hy⟩ := hn
+    refine ⟨f,?_⟩
+    ext x; constructor
+    · intro hx
+      refine ⟨(hF hx).1,fun z hz ↦ (order x z).mpr ?_⟩
+      rw [(hF hx).2]
+      exact low hz
+    · rintro ⟨hx,hxmax⟩
+      have eq : H ((s.chart.place s.apex).symm x) = (s.offset:ℝ) :=
+        le_antisymm (((order x y).mp (hxmax y (hF hy).1)).trans_eq (hF hy).2) (low hx)
+      obtain ⟨z,hz,rfl⟩ := s.cover (hsub (hKsub hx))
+      rw [AffineEquiv.symm_apply_apply] at eq
+      exact ⟨z,⟨hz,eq⟩,rfl⟩
   · intro k hk
     have heG : (graftList.map fun s => s.capCount k).sum =
         (grafts.map fun g => ((dilatedLattice k g.1).ncard : ℚ)).sum := by
@@ -162,7 +221,7 @@ theorem realize_graft_and_cut_requests
       ∃ B : ℚ[X], ∀ k : ℕ, 0 < k → ((dilatedLattice k K).ncard : ℚ) = B.eval (k : ℚ) +
         (grafts.map fun g => ((dilatedLattice k g.1).ncard : ℚ)).sum -
           (cuts.map fun m => (Nat.card (StrictCut (Fintype.card J) p (m*k)) : ℚ)).sum := by
-  obtain ⟨K,hKc,hKr,hKsub,hkeep,_,B,hB⟩ := realize_graft_and_cut_requests_with_charts
+  obtain ⟨K,hKc,hKr,hKsub,hkeep,_,_,B,hB⟩ := realize_graft_and_cut_requests_with_charts
     P₀ h₀ hconv grafts cuts p hp hM chart apex cover inside hdisj anchor ha hfar
   exact ⟨K,hKc,hKr,hKsub,hkeep,B,hB⟩
 

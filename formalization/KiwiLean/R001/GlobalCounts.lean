@@ -1,4 +1,6 @@
-import KiwiLean.R001.AssemblyCounts
+import KiwiLean.R001.TaggedAssembly
+import KiwiLean.R001.ReindexWitness
+import KiwiLean.R001.CutIndex
 import KiwiLean.Wave3_7Realization
 
 /-! Convex realization of the prescribed centered functions at positive dilations.
@@ -43,10 +45,10 @@ private theorem local_request (J : Type*) [Fintype J] (d : ℕ) (hJ : Fintype.ca
     (m : ℕ → ℕ) (hm : 0 < m d) (v : Profile)
     (hv : v ∈ lowerCapProfiles (d+1) m ∪ cutProfiles d (m d)) :
     ∃ (gs : List (GraftRequest J)) (cs : List ℕ) (Q : ℚ[X]),
-      (∀ a ∈ cs, 0 < a) ∧ ∀ k, 0 < k →
+      (∀ a ∈ cs, 0 < a) ∧ (v ∈ lowerCapProfiles (d+1) m → cs = []) ∧ ∀ k, 0 < k →
         netCount J (m d) k gs cs = Q.eval (k:ℚ) + profileEval d k v := by
-  rcases hv with hv | hv
-  · obtain ⟨i,hi,E,he,rfl⟩ := hv
+  by_cases hvL : v ∈ lowerCapProfiles (d+1) m
+  · obtain ⟨i,hi,E,he,rfl⟩ := hvL
     let n := d+1-i-2
     change ActualCapData n i (m i) E at he
     obtain ⟨p,U,a,b,S,hp,_,hU,ha,_,_,hez,hew⟩ := he
@@ -58,7 +60,7 @@ private theorem local_request (J : Type*) [Fintype J] (d : ℕ) (hJ : Fintype.ca
       simp [WedgeAxis,hJ,n]; omega)
     let G : GraftRequest J :=
       ⟨_, (prepare_wedge_graft n i q p U a hq hp hU ha).some.reindex e⟩
-    refine ⟨[G],[], S + E 0, by simp, ?_⟩
+    refine ⟨[G],[], S + E 0, by simp, fun _ ↦ rfl, ?_⟩
     intro k hk
     simp only [netCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,add_zero,sub_zero]
     simp only [G, coordImage_count]
@@ -66,10 +68,10 @@ private theorem local_request (J : Type*) [Fintype J] (d : ℕ) (hJ : Fintype.ca
     rw [show (Nat.card (Wedge (n+1) q p U (a*k) (fun _ : Fin i ↦ 1)
       (fun _ ↦ 1)):ℚ) = _ from hew k,
       residue_eval d k E (fun t j hj ↦ (hez t j (by omega)).trans (hez 0 j (by omega)).symm), eval_add, add_assoc]
-  · obtain ⟨r,hr,rfl⟩ := hv
+  · obtain ⟨r,hr,rfl⟩ := hv.resolve_left hvL
     have hrm := (mem_Ico.mp hr).2
     let E := signedCutPolynomial d (m d) r
-    refine ⟨[],[m d-r],E 0,by simpa using (show 0 < m d-r by omega),?_⟩
+    refine ⟨[],[m d-r],E 0,by simpa using (show 0 < m d-r by omega),fun h ↦ False.elim (hvL h),?_⟩
     intro k _
     simp [netCount,hJ, ← signedCut_eval d (m d) r k hm]
     exact residue_eval d k E (fun t j hj ↦ signedCut_above d (m d) r t j hj)
@@ -100,21 +102,24 @@ private theorem all_requests (J : Type*) [Fintype J] (d : ℕ)
     (l : List (ℕ × Profile))
     (hl : ∀ t ∈ l, t.2 ∈ lowerCapProfiles (d+1) m ∪ cutProfiles d (m d)) :
     ∃ (gs : List (GraftRequest J)) (cs : List ℕ) (Q : ℚ[X]),
-      (∀ a ∈ cs, 0 < a) ∧ ∀ k, 0 < k →
+      (∀ a ∈ cs, 0 < a) ∧ ( (∀ t ∈ l, t.2 ∈ lowerCapProfiles (d+1) m) → cs = []) ∧ ∀ k, 0 < k →
         netCount J (m d) k gs cs = Q.eval (k:ℚ) +
           profileEval d k ((l.map fun t ↦ (t.1:ℚ) • t.2).sum) := by
   induction l with
-  | nil => exact ⟨[],[],0,by simp,by simp [netCount,profileEval]⟩
+  | nil => exact ⟨[],[],0,by simp,fun _ ↦ rfl,by simp [netCount,profileEval]⟩
   | cons t l ih =>
-    obtain ⟨gs,cs,Q,hcs,hQ⟩ := ih (fun a ha ↦ hl a (List.mem_cons_of_mem _ ha))
-    obtain ⟨gs',cs',Q',hcs',hQ'⟩ :=
+    obtain ⟨gs,cs,Q,hcs,hcs0,hQ⟩ := ih (fun a ha ↦ hl a (List.mem_cons_of_mem _ ha))
+    obtain ⟨gs',cs',Q',hcs',hcs0',hQ'⟩ :=
       local_request J d hJ m hm t.2 (hl t List.mem_cons_self)
-    refine ⟨copies t.1 gs' ++ gs, copies t.1 cs' ++ cs, C (t.1:ℚ) * Q' + Q, ?_, ?_⟩
+    refine ⟨copies t.1 gs' ++ gs, copies t.1 cs' ++ cs, C (t.1:ℚ) * Q' + Q, ?_, ?_, ?_⟩
     · intro a ha
       rcases List.mem_append.mp ha with ha | ha
       · obtain ⟨xs,hxs,hax⟩ := List.mem_flatten.mp (show a ∈ (List.replicate t.1 cs').flatten from ha)
         exact hcs' a ((List.mem_replicate.mp hxs).2 ▸ hax)
       · exact hcs a ha
+    · intro hall
+      rw [hcs0' (hall t List.mem_cons_self),hcs0 (fun u hu ↦ hall u (List.mem_cons_of_mem _ hu))]
+      simp [copies]
     · intro k hk
       have hnet : netCount J (m d) k (copies t.1 gs' ++ gs) (copies t.1 cs' ++ cs) =
           (t.1:ℚ) * netCount J (m d) k gs' cs' + netCount J (m d) k gs cs := by
@@ -142,7 +147,7 @@ theorem convex_count_prescription (d : ℕ) (hd : 0 < d)
   obtain ⟨D,l,hD,hl,he⟩ := allLocalCounts_integral d m hm chain target hperiod hzero
     hhigh c hc hfacet
   have hJ : Fintype.card (HostAxis (d-1)) = d+1 := by simp [HostAxis]; omega
-  obtain ⟨gs,cs,Q,hcs,hQ⟩ := all_requests (HostAxis (d-1)) d hJ m (hm d) l hl
+  obtain ⟨gs,cs,Q,hcs,_,hQ⟩ := all_requests (HostAxis (d-1)) d hJ m (hm d) l hl
   obtain ⟨K,B,hK,hcv,ho,hB⟩ := realize_requests (d-1) gs cs (m d) (hm d) hcs
   refine ⟨K,B+Q,D,hK,hcv,ho,hD,?_⟩
   intro k hk
@@ -153,6 +158,202 @@ theorem convex_count_prescription (d : ℕ) (hd : 0 < d)
   unfold netCount at hnet
   unfold profileEval at hnet
   linarith
+
+/-- A literal cap marker retains a face, not just its periodic count. -/
+private def IsMarker {J : Type*} [Fintype J] (g : GraftRequest J) (i p : ℕ) : Prop :=
+  let D := g.2
+  ∃ F : Set (J → ℝ),
+    IsExposed ℝ (graftCap D.height D.freeRegion D.baseHeight) F ∧ IsClosed F ∧
+    (∀ x ∈ F, D.height x < D.baseHeight) ∧
+    Module.finrank ℝ (affineSpan ℝ F).direction = i ∧
+    ∀ k : ℕ, 0 < k → (
+      (∃ z : J → ℤ, castPoint z ∈ affineSpan ℝ ((fun x ↦ (k:ℝ) • x) '' F)) ↔ p ∣ k)
+
+private theorem local_marker (J : Type*) [Fintype J] (d i p : ℕ) (hJ : Fintype.card J = d+1)
+    (hi : i < d) (hp : 2 ≤ p) (E : ℕ → ℚ[X]) (hE : UnitCapData (d+1-i-2) i p E) :
+    ∃ (g : GraftRequest J) (Q : ℚ[X]), IsMarker g i p ∧
+      ∀ k : ℕ, 0 < k → ((dilatedLattice k g.1).ncard:ℚ) =
+        Q.eval (k:ℚ) + profileEval d k (ofResidues E) := by
+  let n := d+1-i-2
+  let e : WedgeAxis (n+1) i ≃ J := Fintype.equivOfCardEq (by simp [WedgeAxis,hJ,n]; omega)
+  obtain ⟨D,F,hf,hfc,hlt,hdim,hidx⟩ := unit_wedge_witness n i p hp e
+  obtain ⟨_,hez,S,hew⟩ := hE
+  refine ⟨⟨_,D⟩,S + E 0,⟨F,hf,hfc,hlt,hdim,hidx⟩,?_⟩
+  intro k hk
+  rw [coordImage_count,← wedge_scaled_count _ _ _ _ _ _ _ hk (by decide : 0 < (1:ℕ)) (by decide : 0 < (1:ℕ))]
+  simp only [one_mul]
+  rw [show (Nat.card (Wedge (n+1) 1 p 1 k (fun _ : Fin i ↦ 1) (fun _ ↦ 1)):ℚ) = _ from hew k,
+      residue_eval d k E (fun t j hj ↦ (hez t j (by omega)).trans (hez 0 j (by omega)).symm),eval_add,add_assoc]
+
+private theorem all_markers (J : Type*) [Fintype J] (d : ℕ) (hJ : Fintype.card J = d+1)
+    (m : ℕ → ℕ) (I : List ℕ) (E : ℕ → ℕ → ℚ[X])
+    (hI : ∀ i ∈ I, i < d ∧ 2 ≤ m i ∧ UnitCapData (d+1-i-2) i (m i) (E i)) :
+    ∃ (gs : List (GraftRequest J)) (Q : ℚ[X]),
+      (∀ i ∈ I, ∃ g ∈ gs, IsMarker g i (m i)) ∧
+      ∀ k : ℕ, 0 < k →
+        (gs.map fun g ↦ ((dilatedLattice k g.1).ncard:ℚ)).sum =
+          Q.eval (k:ℚ) + profileEval d k ((I.map fun i ↦ ofResidues (E i)).sum) := by
+  induction I with
+  | nil => exact ⟨[],0,by simp,by simp [profileEval]⟩
+  | cons i I ih =>
+    obtain ⟨gs,Q,hw,hQ⟩ := ih (fun j hj ↦ hI j (List.mem_cons_of_mem _ hj))
+    obtain ⟨hi,hp,hE⟩ := hI i List.mem_cons_self
+    obtain ⟨g,A,hg,hA⟩ := local_marker J d i (m i) hJ hi hp (E i) hE
+    refine ⟨g::gs,A+Q,?_,?_⟩
+    · intro j hj
+      rcases List.mem_cons.mp hj with rfl | hj
+      · exact ⟨g,List.mem_cons_self,hg⟩
+      · obtain ⟨g',hg',h⟩ := hw j hj
+        exact ⟨g',List.mem_cons_of_mem _ hg',h⟩
+    · intro k hk
+      simp only [List.map_cons,List.sum_cons,eval_add,profileEval_add,hA k hk,hQ k hk]
+      ring
+
+private theorem strict_cut_list (d p : ℕ) (hp : 0 < p) (R : List ℕ) (mult : ℕ → ℕ)
+    (hR : ∀ r ∈ R, r < p) :
+    let cs := R.flatMap (fun r ↦ List.replicate (mult r) (p-r))
+    (∀ a ∈ cs, 0 < a) ∧
+    ∃ Q : ℚ[X], ∀ k : ℕ,
+      -(cs.map fun a ↦ (Nat.card (StrictCut (d+1) p (a*k)):ℚ)).sum =
+        Q.eval (k:ℚ) + profileEval d k ((R.map fun r ↦
+          (mult r:ℚ) • ofResidues (signedCutPolynomial d p r)).sum) := by
+  induction R with
+  | nil => exact ⟨by simp,0,by simp [profileEval]⟩
+  | cons r R ih =>
+    obtain ⟨hpos,Q,hQ⟩ := ih (fun j hj ↦ hR j (List.mem_cons_of_mem _ hj))
+    have hr := hR r List.mem_cons_self
+    let E := signedCutPolynomial d p r
+    refine ⟨?_, C (mult r:ℚ) * E 0 + Q, ?_⟩
+    · intro a ha
+      simp only [List.flatMap_cons,List.mem_append] at ha
+      rcases ha with ha | ha
+      · have he := (List.mem_replicate.mp ha).2
+        omega
+      · exact hpos a ha
+    · intro k
+      have hs : -(Nat.card (StrictCut (d+1) p ((p-r)*k)):ℚ) =
+          (E 0).eval (k:ℚ) + profileEval d k (ofResidues E) := by
+        rw [← signedCut_eval d p r k hp]
+        exact residue_eval d k E (fun t j hj ↦ signedCut_above d p r t j hj)
+      simp only [List.flatMap_cons,List.map_append,List.map_replicate,List.sum_append,
+        List.sum_replicate,nsmul_eq_mul,List.map_cons,List.sum_cons,eval_add,eval_mul,
+        eval_C,profileEval_add,profileEval_smul]
+      rw [neg_add,hQ k]
+      have hsm := congrArg (fun z : ℚ ↦ (mult r:ℚ)*z) hs
+      dsimp only [E] at hsm
+      linarith only [hsm]
+
+/-- One polytope simultaneously realizes all coefficient fluctuations and has
+a face forcing each prescribed lower index, and a facet for every positive
+sawtooth weight. This does not yet rule out additional index obstructions. -/
+theorem convex_count_with_index_witnesses (d : ℕ) (hd : 0 < d)
+    (m : ℕ → ℕ) (hm : ∀ j, 0 < m j)
+    (chain : ∀ j i, j ≤ i → m i ∣ m j)
+    (target : Profile) (hperiod : ∀ j, Function.Periodic (target j) (m j))
+    (hzero : ∀ j, target j 0 = 0) (hhigh : ∀ j, d < j → target j = 0)
+    (c : ℕ → ℚ) (hc : ∀ r ∈ Ico 1 (m d), 0 ≤ c r)
+    (hfacet : ∀ k, target d k = -∑ r ∈ Ico 1 (m d), c r * facetFraction (m d) r k) :
+    ∃ (K : Set (HostAxis (d-1) → ℝ)) (B : ℚ[X]) (N : ℕ),
+      IsRationalPolytope K ∧ Convex ℝ K ∧ (interior K).Nonempty ∧ 0 < N ∧
+      (∀ k : ℕ, 0 < k → ((dilatedLattice k K).ncard:ℚ) = B.eval (k:ℚ) +
+        (N:ℚ) * (∑ j ∈ range (d+1), (k:ℚ)^j * target j k)) ∧
+      (∀ i < d, 2 ≤ m i →
+        ∃ F : Set (HostAxis (d-1) → ℝ), IsExposed ℝ K F ∧
+          Module.finrank ℝ (affineSpan ℝ F).direction = i ∧
+          ∀ k : ℕ, 0 < k → (
+            (∃ z : HostAxis (d-1) → ℤ, castPoint z ∈ affineSpan ℝ
+              ((fun x ↦ (k:ℝ) • x) '' F)) ↔ m i ∣ k)) ∧
+      ∀ r ∈ Ico 1 (m d), 0 < c r →
+        ∃ F : Set (HostAxis (d-1) → ℝ), IsExposed ℝ K F ∧
+          Module.finrank ℝ (affineSpan ℝ F).direction = d ∧
+          ∀ k : ℕ, 0 < k → (
+            (∃ z : HostAxis (d-1) → ℤ, castPoint z ∈ affineSpan ℝ
+              ((fun x ↦ (k:ℝ) • x) '' F)) ↔ m d ∣ r*k) := by
+  classical
+  let J := HostAxis (d-1)
+  have hJ : Fintype.card J = d+1 := by simp [J,HostAxis]; omega
+  obtain ⟨N₀,D,mult,E,l,hC,hD,hmult,hE,hl,hidentity⟩ :=
+    tagged_assembly d m hm chain target hperiod hzero hhigh c hc hfacet
+  let I := (range d).filter (fun i ↦ 2 ≤ m i)
+  let R := Ico 1 (m d)
+  obtain ⟨gs,cs₀,Q,_,hempty,hQ⟩ := all_requests J d hJ m (hm d) l
+    (fun t ht ↦ Or.inl (hl t ht))
+  have hQ' := hempty hl
+  subst cs₀
+  obtain ⟨ms,A,hMs,hA⟩ := all_markers J d hJ m I.toList E (by
+    intro i hi
+    have hi' : i ∈ I := mem_toList.mp hi
+    exact ⟨mem_range.mp (mem_filter.mp hi').1,(mem_filter.mp hi').2,hE i hi'⟩)
+  let cs := R.toList.flatMap (fun r ↦ List.replicate (mult r) (m d-r))
+  have h := strict_cut_list d (m d) (hm d) R.toList mult
+    (fun r hr ↦ (mem_Ico.mp (mem_toList.mp hr)).2)
+  obtain ⟨hpos,S,hS⟩ := h
+  have ha (a : ℕ) (ha : a ∈ copies D cs) : 0 < a := by
+    obtain ⟨xs,hxs,hax⟩ := List.mem_flatten.mp ha
+    apply hpos a
+    change a ∈ cs
+    rw [← (List.mem_replicate.mp hxs).2]
+    exact hax
+  obtain ⟨K,B,hK,hcv,ho,hB,hfacets,hw⟩ := realize_requests_preserves_witnesses (d-1)
+    (gs ++ copies D ms) (copies D cs) (m d) (hm d) ha
+  refine ⟨K,B+Q+C (D:ℚ)*(A+S),D*N₀,hK,hcv,ho,Nat.mul_pos hD hC,?_,?_,?_⟩
+  · intro k hk
+    have hg := hQ k hk
+    simp only [netCount,List.map_nil,List.sum_nil,sub_zero] at hg
+    have ht := hA k hk
+    have hs := hS k
+    rw [Finset.sum_map_toList] at ht hs
+    have hprofiles := congrArg (profileEval d k) hidentity
+    rw [profileEval_add,profileEval_smul,profileEval_smul,profileEval_add] at hprofiles
+    have hcount := hB k hk
+    simp only [List.map_append,List.sum_append,copies_sum] at hcount
+    change ((dilatedLattice k K).ncard:ℚ) = _ at hcount
+    rw [show Fintype.card (HostAxis (d-1)) = d+1 from hJ] at hcount
+    rw [hg,ht] at hcount
+    simp only [eval_add,eval_mul,eval_C]
+    change _ = _ + _ * profileEval d k target
+    linarith only [hcount,hprofiles,congrArg (fun z : ℚ ↦ (D:ℚ)*z) hs]
+  · intro i hi hp
+    have hiI : i ∈ I := mem_filter.mpr ⟨mem_range.mpr hi,hp⟩
+    obtain ⟨g,hg,hmark⟩ := hMs i (mem_toList.mpr hiI)
+    have hgc : g ∈ copies D ms :=
+      List.mem_flatten.mpr ⟨ms,List.mem_replicate.mpr ⟨hD.ne',rfl⟩,hg⟩
+    obtain ⟨s,hs⟩ := List.mem_iff_get.mp
+      (List.mem_append_right gs hgc : g ∈ gs ++ copies D ms)
+    rw [← hs] at hmark
+    obtain ⟨F,hF,hclosed,hbelow,hdim,hidx⟩ := hmark
+    obtain ⟨G,hG,hGdim,hGidx⟩ := hw s F hF hclosed hbelow
+    exact ⟨G,hG,hGdim.trans hdim,fun k hk ↦ (hGidx k).trans (hidx k hk)⟩
+
+  · intro r hr hrpos
+    have hrm := (mem_Ico.mp hr).2
+    have hrpos' := (hmult r hr).mpr hrpos
+    have hmem : m d-r ∈ cs := by
+      exact List.mem_flatMap.mpr ⟨r,mem_toList.mpr hr,
+        List.mem_replicate.mpr ⟨hrpos'.ne',rfl⟩⟩
+    have hcopy : m d-r ∈ copies D cs :=
+      List.mem_flatten.mpr ⟨cs,List.mem_replicate.mpr ⟨hD.ne',rfl⟩,hmem⟩
+    obtain ⟨j,hj⟩ := List.mem_iff_get.mp hcopy
+    obtain ⟨L,t,hF⟩ := hfacets j
+    rw [hj] at hF
+    let F := graftSection (cutHeightOn J (m d)) (closedOrthant J) ((m d-r:ℕ):ℝ)
+    have hM : 0 < m d-r := by omega
+    let _ : Nonempty J := Fintype.card_pos_iff.mp (by omega)
+    refine ⟨L.place t '' F,hF,?_,?_⟩
+    · rw [placed_face_finrank]
+      exact (cutSection_finrank (J := J) (m d) (m d-r) (hm d) hM ).trans (by rw [hJ]; omega)
+    · intro k hk
+      rw [placed_span_index_iff, cutSection_span_index_iff (J := J) (m d) (m d-r) k (hm d) hk]
+      have hsum : (m d-r)*k + r*k = m d*k := by rw [← Nat.add_mul,Nat.sub_add_cancel hrm.le]
+      have hdiv : m d ∣ (m d-r)*k + r*k := hsum.symm ▸ (dvd_mul_right (m d) k)
+      constructor
+      · intro h
+        simpa using Nat.dvd_sub hdiv h
+      · intro h
+        rw [add_comm] at hdiv
+        simpa using Nat.dvd_sub hdiv h
+
+#print axioms convex_count_with_index_witnesses
 
 #print axioms convex_count_prescription
 end
