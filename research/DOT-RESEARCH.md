@@ -72,6 +72,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Durand–Jones–Makowsky–More: the factorial jump in labelled counts](labelled-count-factorial-jump/PROOF.md) | The [full classification](labelled-count-factorial-jump/FACTORIAL-SPEEDS.md) gives all labelled counting MSO growth exponents below 1 on the n log n scale, exact templates, and modular periodicity in every arity. The nth-prime sequence cannot be a labelled count. |
 | [Abdollahi: adjacency determinants at the binary Hadamard scale](adjacency-determinant-interval/PROOF.md) | Connected graphs realize every parity-admissible determinant in an interval sharp through the linear logarithmic term. Their largest inverse entry reaches the same scale. The full determinant spectrum remains open. |
 | [Kurylenko: thin lattice simplices](kurylenko-thin-simplices/PROOF.md) | Resolves Question 1.4 and Conjectures 1.5, 1.6 and 2.17 by a character identity and a cycle argument. These claims concern simplices, not all thin polytopes. |
+| [Gardner: homothetic returns of intersection bodies](gardner-homothetic-intersection/PROOF.md) | A translation branch produces nonballs; the full near-ball classification and the small-relative-displacement classification for convex inputs distinguish even top-order iterates. Arbitrary displacement remains open. |
 
 The imported [Hutchcroft–Münch notes](hutchcroft-munch/README.md) include proposed restricted results and counterexamples to proof strategies. They do **not** solve unrestricted pointwise diffusion.
 
