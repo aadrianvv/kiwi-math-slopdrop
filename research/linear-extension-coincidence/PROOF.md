@@ -1,4 +1,4 @@
-# Comparing linear extensions in height two and testing equality in the generalized Stanley inequality
+# Linear-extension coincidences in height two and the equality cases of Stanley and Alexandrov–Fenchel
 
 *Research draft, 13 December 2026. For independent review.*
 
@@ -12,6 +12,8 @@ Let $e(P)$ be the number of linear extensions of a finite poset $P$. The **heigh
 4. For each fixed $k\ge2$, does equality hold in the generalized Stanley inequality for a specified element with $k$ other elements pinned to specified positions?
 
 The first assertion proves the conjecture immediately before Theorem 12.4 of Chan and Pak [1, §12.4], which asks for completeness under Turing reductions. Their earlier result [2] rules out membership in the polynomial hierarchy unless it collapses. The height-two classification needs no assumption on which integers occur as extension counts in height two. The earlier evaluation hardness for this class [4] does not itself give a comparison reduction. We do not preserve the separate permutation-poset restriction in [2]. The fourth assertion proves Chan and Pak's Conjecture 10.1 in [3], which asks for completeness for sufficiently large $k$, and reaches the exact threshold $k=2$ given their polynomial-time results for $k\le1$. The last step from relative extension counts to the generalized Stanley inequality uses their reductions [3, Theorem 7.1 and Lemma 4.3].
+
+Section 6 proves completeness for Alexandrov–Fenchel equality on TU-polytopes, even with only three distinct polytopes. It uses a direct coordinate-projection reduction from assertion 3.
 
 The core construction uses neither an oracle for counting extensions nor a reduction from the hardness of computing $e(P)$. It realizes a signed Boolean count by a difference of two order-polytope volumes. Its sign is preserved as well: the corresponding strict comparisons in the first three problems are $\mathsf{PP}$-complete.
 
@@ -172,7 +174,63 @@ By (4) this vanishes exactly when $f=g$. For larger fixed $k$, append $k-2$ top 
 
 All four problems are in $\mathsf C_{=}\mathsf P$: an extension is a polynomially checkable permutation, and products are counted by pairs of witnesses. For strict comparison in the first three problems use the characterization of $\mathsf{PP}$ by $f>g$ and the positive multipliers of Section 4. $\square$
 
-By the further reduction to mixed volumes in [3, §5], this also gives $\mathsf C_{=}\mathsf P$-hardness, hence coNP-hardness, of the Alexandrov–Fenchel equality test on their polytope instances. We make no membership claim for general mixed-volume equality. The almost-completeness conjecture for the set of numbers of extensions of height-two posets [2, Conjecture 5.17] remains a separate question.
+The almost-completeness conjecture for the set of numbers of extensions of height-two posets [2, Conjecture 5.17] remains a separate question.
+
+## 6. Alexandrov–Fenchel equality with three distinct polytopes
+
+In the terminology of [3, §§1.1, 3.8], a TU-polytope is a nonempty bounded polytope given by inequalities $Ax\le b$, where $A$ is totally unimodular and $b$ is integral. Lower-dimensional polytopes are allowed. Use the normalization in [3, (2.1)], so that $V(P,\ldots,P)=\operatorname{vol}_d(P)$ in ambient dimension $d$. We write $R[j]$ for $j$ repeated arguments.
+
+**Theorem.** Testing equality in the Alexandrov–Fenchel inequality for TU-polytopes is $\mathsf C_{=}\mathsf P$-complete under polynomial-time many-one reductions. Hardness holds already for three distinct polytopes, in the form
+
+$$
+V(K,L,R[d-2])^2=V(K,K,R[d-2])\,V(L,L,R[d-2]),
+$$
+
+where $K,L$ are coordinate unit squares and $R$ is a height-two poset's order polytope embedded in a coordinate hyperplane. This answers the three-polytope question of Chan and Pak [3, §10.8].
+
+**Hardness.** Use the poset $Q$ and its minimal elements $z_0,z_1$ from (4). Put $n=|Q|$, $d=n+1$, and let $O\subset\mathbb R^n$ be the order polytope of $Q$: coordinates range from zero to one and $x_p\le x_q$ for $p\le_Q q$. Write $S_i=[0,e_{z_i}]$ for the unit coordinate segment in the direction of $z_i$. Set
+
+$$
+R=O\times\{0\},\qquad K=S_0\times[0,1],\qquad L=S_1\times[0,1].
+$$
+
+These have polynomial-size TU descriptions. Indeed the order inequalities form a transposed directed incidence matrix and all remaining rows are signed coordinate vectors.
+
+Let $a_i$ be the $(n-1)$-volume of the projection of $O$ forgetting $z_i$. This projection is exactly the order polytope of $Q-z_i$, since any admissible coordinates there extend by putting $x_{z_i}=0$. Thus $a_i=e(Q-z_i)/(n-1)!$.
+
+For positive $r,s,t$ we have
+
+$$
+\operatorname{vol}_d(rR+sK+tL)
+=(s+t)\operatorname{vol}_n(rO+sS_0+tS_1).
+$$
+
+The coefficient of $r^{n-1}$ in the last $n$-volume is $s a_0+t a_1$: it is linear in $s,t$ by homogeneity, and adding a coordinate segment increases the volume by its length times the corresponding projected volume, by slicing each fiber. Therefore the coefficient of $r^{n-1}$ on the left is $(s+t)(s a_0+t a_1)$. The multinomial factors for $st,s^2,t^2$ are $d(d-1),d(d-1)/2,d(d-1)/2$, respectively. Consequently the three mixed volumes, in their displayed order, are
+
+$$
+\frac{a_0+a_1}{d(d-1)},\qquad
+\frac{2a_0}{d(d-1)},\qquad
+\frac{2a_1}{d(d-1)} .
+$$
+
+Equality holds if and only if $a_0=a_1$, as desired.
+
+**Membership.** For any $d$ input TU-polytopes $P_1,\ldots,P_d$ in $\mathbb R^d$, all vertices are integral by Cramer's rule. Write $P_S=\sum_{i\in S}P_i$, with $P_\varnothing=\{0\}$. By the multivariate Ehrhart theorem [5, Theorem 2.3 and §2],
+
+$$
+d!\,V(P_1,\ldots,P_d)
+=\sum_{S\subseteq[d]}(-1)^{d-|S|}|P_S\cap\mathbb Z^d|. \tag{5}
+$$
+
+Indeed $|\mathbb Z^d\cap\sum_i t_iP_i|$ is polynomial for nonnegative integer $t_i$, of total degree at most $d$. Its homogeneous part of degree $d$ is the ambient volume polynomial, by ordinary Ehrhart theory along integer rays; both vanish in that degree if the sum has dimension below $d$. The alternating sum selects precisely the coefficient of $t_1\cdots t_d$.
+
+The right side of (5) belongs to $\mathsf{GapP}$, the class of differences of two $\#\mathsf P$ functions. Count pairs $(S,y)$ with $y\in\mathbb Z^d\cap P_S$ according to the indicated sign. Every vertex coordinate of a summand has absolute value at most $d\max(1,\|b\|_\infty)$ by the cofactor formula, so all candidate points have polynomial-bit unique encodings in a common bounding box. Membership of $y$ in $P_S$ is deterministic polynomial time by rational linear programming: ask for **real** $x_i\in P_i$ with $\sum_{i\in S}x_i=y$. Decompositions are not counted. Validity of the TU descriptions, including nonemptiness and boundedness, can likewise be checked in polynomial time [3, §3.8].
+
+Since $\mathsf{GapP}$ is closed under products and differences, multiplying the Alexandrov–Fenchel defect by $(d!)^2$ gives a $\mathsf{GapP}$ function. Its zero test belongs to $\mathsf C_{=}\mathsf P$. The proof allows rational right sides as well if a common positive integer denominator is first cleared by dilating every polytope by that factor. No membership conclusion for arbitrary rational constraint matrices is needed. $\square$
+
+## Replay
+
+The accompanying [script](verify-height-two-extensions.py) checks the conditional transfer identities on eleven small formulas, including repeated literals and contradictory clauses. It constructs multiplicities by Boolean Möbius inversion, evaluates all four raw matrix entries and checks their ratio by an independent product over coordinate gaps. It also checks the two deleted-vertex weights, signs and cancellation. The replay uses integer and rational arithmetic throughout; it checks the integrand, not a full enumeration of extensions.
 
 ## References
 
@@ -180,7 +238,5 @@ By the further reduction to mixed volumes in [3, §5], this also gives $\mathsf 
 2. S. H. Chan and I. Pak, [*Computational complexity of counting coincidences*](https://doi.org/10.1016/j.tcs.2024.114776), Theoretical Computer Science **1015** (2024), 114776. [Preprint](https://arxiv.org/abs/2308.10214).
 3. S. H. Chan and I. Pak, [*Equality cases of the Alexandrov–Fenchel inequality are not in the polynomial hierarchy*](https://doi.org/10.1017/fmp.2024.20), Forum of Mathematics, Pi **12** (2024), e21. [Conjecture 10.1, p. 32](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S2050508624000209#page=32).
 4. S. Dittmer and I. Pak, [*Counting linear extensions of restricted posets*](https://arxiv.org/abs/1802.06312), Electronic Journal of Combinatorics **27** (2020), P4.48.
+5. C. Haase, M. Juhnke-Kubitzke, R. Sanyal and T. Theobald, [*Mixed Ehrhart polynomials*](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v24i1p10), Electronic Journal of Combinatorics **24** (2017), P1.10. [Theorem 2.3](https://www.math.uni-frankfurt.de/~theobald/publications/mixedehrhart3.pdf#page=3).
 
-## Finite check
-
-[`python verify-height-two-extensions.py`](verify-height-two-extensions.py) independently evaluates the fixed-coordinate transfer identities with exact arithmetic. It checks the integrand, not a purported enumeration of the full posets.
