@@ -1,4 +1,6 @@
 import Mathlib
+import KiwiLean.P6c.TwoLayerCount
+import KiwiLean.P6c.StructurePack
 
 /-! Exact feasible nested neighborhoods for every prescribed degree vector,
 and bounded top-up of sparse degree sums. -/
@@ -70,5 +72,55 @@ theorem canonicalNeighbors_card {A : Type} (N : ℕ) (d : A → ℕ) (a : A) (h 
 
 #print axioms top_up_degrees
 #print axioms canonicalNeighbors_card
+
+/-- The comparison count of a two-layer family is the sum of its
+neighborhood degrees, without any nesting assumption. -/
+theorem layer_comparisons_eq_sum_degrees {A B : Type} [Fintype A] [Fintype B]
+    [DecidableEq A] [DecidableEq B] (N : A → Finset B) :
+    @comparisonCount (B ⊕ A) _ (layerOrder N) = ∑ a, (N a).card := by
+  classical
+  let _ : PartialOrder (B ⊕ A) := layerOrder N
+  let E := Structure.edges (Finset.univ : Finset (B ⊕ A))
+  have HE : comparisonCount (B ⊕ A) = E.card := Structure.edges_univ.symm
+  let f : (Σ a : A, ↥(N a)) → ↥E := fun q ↦
+    ⟨(.inl q.2.val,.inr q.1), Structure.mem_edges.mpr
+      ⟨mem_univ _,mem_univ _,lt_of_le_of_ne q.2.property Sum.inl_ne_inr⟩⟩
+  have hf : Function.Injective f := by
+    rintro ⟨a,b⟩ ⟨a',b'⟩ h
+    have H := congrArg Subtype.val h
+    have Ha : a=a' := Sum.inr.inj (congrArg Prod.snd H)
+    subst a'
+    have Hb : b=b' := Subtype.ext (Sum.inl.inj (congrArg Prod.fst H))
+    subst b'
+    rfl
+  have hs : Function.Surjective f := by
+    rintro ⟨⟨b | a,b' | a'⟩,h⟩
+    · have hlt := (Structure.mem_edges.mp h).2.2
+      have hh := hlt.le
+      change b=b' at hh
+      subst b'
+      exact False.elim (lt_irrefl _ hlt)
+    · exact ⟨⟨a',⟨b,(Structure.mem_edges.mp h).2.2.le⟩⟩,rfl⟩
+    · have hf : False := (Structure.mem_edges.mp h).2.2.le
+      exact hf.elim
+    · have hlt := (Structure.mem_edges.mp h).2.2
+      have hh := hlt.le
+      change a=a' at hh
+      subst a'
+      exact False.elim (lt_irrefl _ hlt)
+  have hc := Fintype.card_congr (Equiv.ofBijective f ⟨hf,hs⟩)
+  rw [Fintype.card_sigma] at hc
+  simp only [Fintype.card_coe] at hc
+  exact HE.trans hc.symm
+
+/-- At every degree vector within capacity, the canonical nested family is
+a real competitor with exactly the requested total number of comparisons. -/
+theorem canonicalNeighbors_exact_comparisons {A : Type} [Fintype A] [DecidableEq A]
+    (N : ℕ) (d : A → ℕ) (h : ∀ a, d a ≤ N) :
+    @comparisonCount (Fin N ⊕ A) _ (layerOrder (canonicalNeighbors N d)) = ∑ a, d a := by
+  rw [layer_comparisons_eq_sum_degrees]
+  exact Finset.sum_congr rfl fun a _ ↦ canonicalNeighbors_card N d a (h a)
+
+#print axioms canonicalNeighbors_exact_comparisons
 end
 end KiwiLean.P6c
