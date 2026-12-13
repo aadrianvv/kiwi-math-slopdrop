@@ -147,7 +147,7 @@ lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P6
 bash replays/check-p6a.sh
 ```
 
-## P6b relative linear-extension asymptotics (partial)
+## P6b relative linear-extension asymptotics
 
 [The rounded poset constructions](KiwiLean/P6b/FloorParts.lean) satisfy the
 finite density thresholds for both extrema, and Lean checks their
@@ -217,14 +217,18 @@ checks the ratio $27/25$ at $p=17/25$ along $n\equiv3\pmod5$.
 The [missing-edge minimum and equality case](KiwiLean/P6b/ExactOrderEquality.lean)
 now check, as do [attainment and the complete minimum value formula at
 reciprocal densities](KiwiLean/P6b/ExactMinimumValues.lean).
-The complete eventual optimizer lists for both objectives are not asserted here.
+[The exact sorted lists](KiwiLean/P6b/ExactLists.lean) check both optimal
+values, all winning ties, and the structural recipes for every fixed
+$0<p\le1/2$ and all sufficiently large $n$. The
+[exact-count version](KiwiLean/P6b/ExactLevels.lean) compares directly at
+the two rounded comparison levels. [The nonstar remainder](KiwiLean/P6b/ExactNonstarRemainder.lean)
+and [the full fan counts](KiwiLean/P6b/ExactFanEquality.lean) discharge
+the counting estimates used in the upper optimizer theorem. The
+result gives the original eventual classification, not an effective
+onset in $n$.
 
 ```bash
-lake build KiwiLean.P6b.SharpWitness KiwiLean.P6b.IrrationalNonconvergence KiwiLean.P6b.Reciprocal
-lake build KiwiLean.P6b.TwoPartMaxima KiwiLean.P6b.TwoPartLocalized KiwiLean.P6b.ProfileLimits KiwiLean.P6b.ShuffleUniform KiwiLean.P6b.IncomparabilityStar
-lake build KiwiLean.P6b.ExactLocalization KiwiLean.P6b.ExactWordInversion KiwiLean.P6b.ExactWordAssignment
-lake build KiwiLean.P6b.TwoPartResonance
-lake build KiwiLean.P6b.ExactMinimumValues
+bash replays/check-p6b.sh
 ```
 
 ## P6c Fishburn–Trotter extremizers
