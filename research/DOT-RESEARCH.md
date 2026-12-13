@@ -17,6 +17,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Bos–Levenberg–Waldron: Dubiner versus intrinsic distance](dubiner-intrinsic-gap/PROOF.md) | Counterexample to equality, exact linear tests, and sharp distortion on centrally symmetric convex bodies. |
 | [Baran: polynomial gradients and convex bodies](baran-convex-bodies/PROOF.md) | Exact convex-body gradient bound and [interior equilibrium density for general real compact sets](baran-convex-bodies/GENERAL-COMPACTA.md). |
 | [Kalai: acyclicity of a neutral voting rule](kalai-acyclic/PROOF.md) | Counterexample to majority maximization in the stated model. |
+| [Pikhurko–Verbitsky: shortest first-order graph descriptions](first-order-graph-length/PROOF.md) | Sharp typical and worst-case lengths, including the tradeoff with quantifier depth and variable width. |
 | [Woods: MSO on random mappings](woods-mso-mappings/PROOF.md) | Complete polynomial-rate spectrum with effective rational powers and logarithms. |
 | [Lynch: sparse first-order probabilities](lynch-extended-convergence/PROOF.md) | Full expansions, with separate treatment of exponentially rare sentences. |
 | [Lynch: monadic probabilities on random regular graphs](lynch-regular-mso/PROOF.md) | Arbitrary computable probability profiles up to stage repetitions when degree is at least three. |
