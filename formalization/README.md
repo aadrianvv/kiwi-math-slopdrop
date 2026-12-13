@@ -103,11 +103,15 @@ finite density thresholds for both extrema, and Lean checks their
 [first-order rounding-phase exponent](KiwiLean/P6b/RoundingPhase.lean).
 The [finite near-multipartite upper bound](KiwiLean/P6b/ChamberCover.lean)
 uses integer mesh counting and an explicit permutation-tail bound.
+[The asymptotic near-multipartite bound](KiwiLean/P6b/MultipartiteAsymptotic.lean)
+and the [one- and two-vertex deletion estimates](KiwiLean/P6b/DeletionProfile.lean)
+are checked. The [mesh fiber bounds](KiwiLean/P6b/ReinsertionFiber.lean) bound
+the contribution outside the exceptional projected set.
 The unrestricted upper bound and the full multiplicative formulas are not
 yet formalized.
 
 ```bash
-lake build KiwiLean.P6b.FloorEntropy KiwiLean.P6b.RoundingPhase KiwiLean.P6b.ChamberCover
+lake build KiwiLean.P6b.FloorEntropy KiwiLean.P6b.RoundingPhase KiwiLean.P6b.MultipartiteAsymptotic KiwiLean.P6b.DeletionProfile KiwiLean.P6b.ReinsertionFiber
 ```
 
 ## P6c Fishburn–Trotter extremizers
