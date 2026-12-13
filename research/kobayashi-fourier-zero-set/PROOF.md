@@ -137,3 +137,5 @@ Inclusion of the original complex zero sets implies inclusion of the zeros of $G
 1. G. Bianchi, [The covariogram and Fourier–Laplace transform in $\mathbb C^n$](https://arxiv.org/pdf/1312.7816#page=2), Problem 2, attributing the question to T. Kobayashi (1986).
 2. G. Bianchi, [The covariogram problem](https://people.dimai.unifi.it/bianchi/lavori/covariogram_survey14.pdf#page=22), Problem 3.24.
 3. S. Chen, [Solutions to Bianchi's covariogram problem and Kobayashi's Fourier zero-set problem for $C^2_+$ convex bodies](https://hexagonmath.org/pdf/2611.00679v2#page=3), Theorem 1.3, preprint (2026).
+
+The independent [planar proof](PLANE.md) removes the polytopal hypothesis in dimension two.
