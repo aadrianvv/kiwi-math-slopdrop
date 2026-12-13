@@ -40,4 +40,4 @@ $$
    = E_Y(s+1)+I(s+1)-E_Y(s)-I(s).
 $$
 
-The uncorrected proof used $E_Y(s)$ comparable to the number of vertices of $Y$ in that layer. The sorting proof only gives $I(s)\le D|Y\cap B(o,s-1)|$ by counting initial bits below the cut. In particular it does not yield a bound by the size of the individual layer. Nor does it give compatibility of the corrected weights for nested hereditary sets. The [bounded-flow criterion](../bounded-flow.md) removes the compatibility issue. A degree-only bound on the weights remains missing.
+The uncorrected proof used $E_Y(s)$ comparable to the number of vertices of $Y$ in that layer. The sorting proof only gives $I(s)\le D|Y\cap B(o,s-1)|$ by counting initial bits below the cut. In particular it does not yield a bound by the size of the individual layer. A uniform per-edge bound would suffice by [the bounded-flow criterion](../bounded-flow.md), applied with weights $w_Y(v,w)=1+a(v,w)$. The criterion allows unrelated choices for different hereditary sets.

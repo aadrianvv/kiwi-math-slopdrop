@@ -16,6 +16,7 @@ The polynomial upper bound on volumes, with a prefactor at radius one, is due to
 | [All simple graphs of maximum degree four](trees/degree4.md) | A separate argument counts shortest paths to families of targets. Triangles are allowed. |
 | [Individual spheres](harnack/trianglefree.md) | An alternative triangle-free proof compares individual layers and gives an annular estimate. |
 | [Additional classes with triangles](extensions.md) | Twin vertices, an edge curvature condition, or an auxiliary coupling. |
+| [Restrictions on short cycles](coupling/short-incidences.md) | The weight bound holds if no edge belongs both to a triangle and to a four- or five-cycle. |
 | [Localized exceptions](local.md) | It suffices to find a proportionally large ball without exceptional edges inside each proper ball. |
 | [Poincaré inequality](harnack/poincare.md) | A consequence whenever the uniform doubling and diffusion estimates hold. |
 
@@ -24,3 +25,9 @@ The polynomial upper bound on volumes, with a prefactor at radius one, is due to
 A [seven-vertex example](lit/triangle-obstruction.md) breaks the drift comparison. An [eleven-vertex example](lit/flat-obstruction.md) breaks the weak threshold even along an edge of zero curvature. Both concern the method only.
 
 [Sorting exterior incidences](harnack/incidence.md) restores the comparison by adding positive integer weights on outward edges. [The bounded-flow argument](bounded-flow.md) proves that a degree-only bound on these weights, even with separate choices for each hereditary set, would suffice for the general conjecture. That bound is unproved.
+
+## Finite checks
+
+Run `python3 check.py` from this directory. The script verifies all 27 transport certificates in the two examples by rational arithmetic, checks the failed comparisons, and searches the integer weights for every root and nonempty hereditary set. Weights in $\{1,2\}$ suffice for both graphs.
+
+For a larger test, download the [NetworkX graph atlas](https://raw.githubusercontent.com/networkx/networkx/main/networkx/generators/atlas.dat.gz) and run `python3 check_atlas.py atlas.dat.gz` with NumPy and SciPy installed. The tested archive has SHA-256 `73fc416df0164923607751cb759f4ae81deb5f6550bf25be59c86de3b747e41d`. Of the connected simple graphs on three through seven vertices in the atlas, 820 satisfy the curvature test. Among their 137,429 choices of root and nonempty hereditary set, 137,397 admit unit weights and the other 32 admit weights in $\{1,2\}$. This calculation gives no bound for larger graphs.
