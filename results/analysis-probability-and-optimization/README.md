@@ -9,7 +9,7 @@
 | # | Result | ID | Status | ✓ |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 1. Signature results** (5) | | | |
-| **1.** | [Sharp log powers for increasing subsequences in centered walks](../../projects/monotone-subsequences-of-walks/p5a-centered-walks.md) | P5a | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p5a) |
+| **1.** | [Sharp log powers for increasing subsequences in centered walks](../../projects/monotone-subsequences-of-walks/p5a-centered-walks.md) | P5a | 🟡 | [✓](../../review/PRIOR-WORK.md#novelty-p5a) |
 | **4.** | [A leading constant for real-root avoidance in iid Kac polynomials](../../self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md) | R033 | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-r033) |
 | **6.** | [A universal subsequence exponent for walks with fixed covariance](../../projects/monotone-subsequences-of-walks/p5d-fixed-covariance.md) | P5d | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p5d) |
 | **9.** | [A power-saving asymptotic for one-sided fractional Brownian survival](../../projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) | P4a | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p4a) |

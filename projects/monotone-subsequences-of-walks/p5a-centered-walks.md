@@ -48,3 +48,31 @@ Use the original terminal allocations from the [forest proof](supporting/walks/f
 In either line of the table, with a fixed positive probability the optimum is at least $c\sqrt n(\log n)^\theta/(\log\log n)^C$. At $n=2^m$, divide the observations into $\lceil(\log m)^2\rceil$ disjoint consecutive blocks of equal length up to rounding. Their internal counts are independent and the full count dominates every one. The probability all fail the lower bound for their size is summable in $m$. Reducing the length in this way costs at most a fixed power of $\log m$.
 
 For the upper bound put $u=\lceil2\mathbb E L_n\rceil$. Stop at the first prefix reaching $u$. Its probability of occurring by the horizon is at most $1/2$. Subsequences split at this index into two parts, and by independence after stopping the remaining count is stochastically bounded by a fresh copy. Hence $\Pr(L_n\ge ju)\le2^{-j}$ by induction. Taking $j=\lceil4\log m\rceil$ is enough for summability. Borel–Cantelli and monotonicity between dyadic sizes prove the assertions.
+
+## Partial Lean verification
+
+The [transfer theorem](../../formalization/KiwiLean/P5a/Transfer.lean)
+works for any iid real increments. Write $M_n=\mathbb E L_n$. Almost surely,
+for all sufficiently large $n$,
+$$
+ M_n\le400(\log\log n)L_n,\qquad L_n\le400(\log\log n)M_n.
+$$
+Consequently, whenever $\log(M_n/\sqrt n)/\log\log n$ has a limit, so does
+the corresponding sample statistic, with the same limit.
+
+For a short proof of tightness relative to $M_n$, let $p(u)=\Pr(L_n\ge u)$.
+[Stopping at the first prefix](../../formalization/KiwiLean/P5a/Blocks.lean)
+with $u$ selected observations gives $p(u+v)\le p(u)p(v)$ for positive
+integers $u,v$. Summing over $v$ yields $M_n\le u+p(u)M_n$. Thus
+$\Pr(L_n<u)M_n\le u$. With Markov's inequality this bounds the tails
+of both ratios. The [finite-sample bounds](../../formalization/KiwiLean/P5a/Scale.lean)
+use disjoint blocks and subadditivity of $M_n$ to make both tails geometric
+before applying Borel–Cantelli.
+
+The [replay](../../formalization/replays/check-p5a.sh) also checks
+[predictable clock comparisons](../../formalization/KiwiLean/P5a/BernsteinClock.lean)
+and [independent tree band estimates](../../formalization/KiwiLean/P5a/OffspringBand.lean).
+The [upper](../../formalization/KiwiLean/P5a/UpperTree.lean) and
+[lower](../../formalization/KiwiLean/P5a/IterationDyadic.lean) iterations have
+explicit hypotheses on local estimates. In particular, the sharp mean orders
+with exponents $3/2$ and $3/4$ remain unproved in Lean.

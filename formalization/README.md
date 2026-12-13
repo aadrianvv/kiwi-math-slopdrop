@@ -28,6 +28,28 @@ exact match from a separately checked lemma or a restricted version. Use no
 computation explicitly. Run `lake build` and inspect the theorem's
 `#print axioms` output before marking it verified.
 
+## P5a increasing subsequences in walks
+
+For any iid real increments, [the transfer theorem](KiwiLean/P5a/Transfer.lean)
+takes a logarithmic exponent for the mean to the same exponent almost surely.
+The [first-passage estimate](KiwiLean/P5a/Blocks.lean) also gives
+[tightness in both directions](KiwiLean/P5a/Mean.lean) relative to the mean.
+[Sign symmetry](KiwiLean/P5a/Symmetry.lean) alone gives a lower bound of √n.
+
+The [predictable comparisons](KiwiLean/P5a/BernsteinClock.lean) use the walk's
+natural filtration. The [upper bound on a tree](KiwiLean/P5a/UpperTree.lean)
+still needs a construction of the policies with the claimed costs and
+the endpoint bounds. On the lower side [independent bands](KiwiLean/P5a/OffspringBand.lean)
+have the required gain, and the [dyadic iteration](KiwiLean/P5a/IterationDyadic.lean)
+converts local bounds to the 3/2 power. The local estimates for adaptive
+queries and their realization in walks remain to be proved, as do the
+sharp mean orders for the two classes of laws.
+
+```bash
+lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P5a/*.lean | sort -u)
+bash replays/check-p5a.sh
+```
+
 ## P6a linear extension rates
 
 [The two limits](KiwiLean/P6a.lean) hold at every fixed interior density.

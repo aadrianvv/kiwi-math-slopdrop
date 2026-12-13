@@ -937,6 +937,14 @@ projects/monotone-subsequences-of-walks/p5a-centered-walks.md	32	p5c-oscillating
 projects/monotone-subsequences-of-walks/p5a-centered-walks.md	38	supporting/walks/continuous.md	projects/monotone-subsequences-of-walks/supporting/walks/continuous.md
 projects/monotone-subsequences-of-walks/p5a-centered-walks.md	42	supporting/walks/continuous.md	projects/monotone-subsequences-of-walks/supporting/walks/continuous.md
 projects/monotone-subsequences-of-walks/p5a-centered-walks.md	44	supporting/walks/forest.md	projects/monotone-subsequences-of-walks/supporting/walks/forest.md
+projects/monotone-subsequences-of-walks/p5a-centered-walks.md	54	../../formalization/KiwiLean/P5a/Transfer.lean	formalization/KiwiLean/P5a/Transfer.lean
+projects/monotone-subsequences-of-walks/p5a-centered-walks.md	64	../../formalization/KiwiLean/P5a/Blocks.lean	formalization/KiwiLean/P5a/Blocks.lean
+projects/monotone-subsequences-of-walks/p5a-centered-walks.md	68	../../formalization/KiwiLean/P5a/Scale.lean	formalization/KiwiLean/P5a/Scale.lean
+projects/monotone-subsequences-of-walks/p5a-centered-walks.md	72	../../formalization/replays/check-p5a.sh	formalization/replays/check-p5a.sh
+projects/monotone-subsequences-of-walks/p5a-centered-walks.md	73	../../formalization/KiwiLean/P5a/BernsteinClock.lean	formalization/KiwiLean/P5a/BernsteinClock.lean
+projects/monotone-subsequences-of-walks/p5a-centered-walks.md	74	../../formalization/KiwiLean/P5a/OffspringBand.lean	formalization/KiwiLean/P5a/OffspringBand.lean
+projects/monotone-subsequences-of-walks/p5a-centered-walks.md	75	../../formalization/KiwiLean/P5a/UpperTree.lean	formalization/KiwiLean/P5a/UpperTree.lean
+projects/monotone-subsequences-of-walks/p5a-centered-walks.md	76	../../formalization/KiwiLean/P5a/IterationDyadic.lean	formalization/KiwiLean/P5a/IterationDyadic.lean
 projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md	10	supporting/walks/rotation.md	projects/monotone-subsequences-of-walks/supporting/walks/rotation.md
 projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md	14	supporting/walks/clock.md	projects/monotone-subsequences-of-walks/supporting/walks/clock.md
 projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md	14	p5a-centered-walks.md	projects/monotone-subsequences-of-walks/p5a-centered-walks.md
