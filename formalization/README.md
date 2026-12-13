@@ -66,8 +66,11 @@ cost and finite telescoping bounds for coupled clocks.
 the central lower and uniform upper interval-mass bounds, with no minimum
 positive interval width. [The dual event-clock coupling](KiwiLean/P5a/DualUniform.lean)
 checks a simultaneous realization of the original walk and its fair
-sign word. These are inputs to the lower argument; the global
-bounded-density lower estimate itself is not yet formalized.
+sign word. [The lower-order transfer](KiwiLean/P5a/LaunchOrder.lean)
+checks both mean bounds, tightness and the almost-sure logarithmic
+exponent for spread-out laws **conditional on the finite fair-word
+selection property**. This assumption is not discharged here; the
+general lattice lower bound is also not asserted by this module.
 
 For **simple symmetric walks**, [SimpleWalk.sharp_lower](KiwiLean/P5a/SimpleLower.lean)
 proves that the expected longest weakly increasing subsequence among the
