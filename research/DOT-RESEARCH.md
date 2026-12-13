@@ -58,6 +58,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Pure O-sequences of type two](pure-o-type-two/PROOF.md) | Unimodality in arbitrary codimension, with a [sharpness example](pure-o-type-two/SHARP-THRESHOLD.md) at type three. |
 | [Révész: discrete Chebyshev incircle problem](revesz-incircle/PROOF.md) | Exact fixed-point limit and quantitative error. |
 | [Yule–Harding maximum agreement subtrees](yule-harding-agreement-subtrees/PROOF.md) | A computable exponent between 0.477 and 0.494 controls the expectation and almost-sure size up to polylogarithmic factors. Uniform binary tree shapes are not covered. |
+| [Pikhurko’s sublattice barycentric constant](pikhurko-sublattice-barycentric/PROOF.md) | The sharp 2001 formula holds for all lattice simplices containing an interior sublattice point, in every dimension and for every sublattice scale. The arbitrary-polytope asymmetry question remains open. |
 
 The imported [Hutchcroft–Münch notes](hutchcroft-munch/README.md) include proposed restricted results and counterexamples to proof strategies. They do **not** solve unrestricted pointwise diffusion.
 
