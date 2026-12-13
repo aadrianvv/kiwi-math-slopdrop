@@ -8,10 +8,10 @@ Pairing and fluctuation laws separate the conjectured behavior of roots from a n
 
 [Supporting notes, data and checks](../../integration/FILES.md#p12)
 
-**✓** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
+A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
-| # | Result | ID | Status | ✓ |
+| # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (2) | | | |
-| **30.** | [Pairing roots and critical points of Weyl and random matrix polynomials](../../projects/random-polynomial-critical-points/p12a-root-pairing.md) | P12a | ⬜ | - |
-| **31.** | [Non-Gaussian fluctuations of complex Ginibre critical points](../../projects/random-polynomial-critical-points/p12b-ginibre-fluctuations.md) | P12b | ⬜ | - |
+| **30.** | [Pairing roots and critical points of Weyl and random matrix polynomials](../../projects/random-polynomial-critical-points/p12a-root-pairing.md) | P12a | ⬜ | [✓](../../review/reports/r043.md#5-prior-work) |
+| **31.** | [Non-Gaussian fluctuations of complex Ginibre critical points](../../projects/random-polynomial-critical-points/p12b-ginibre-fluctuations.md) | P12b | ⬜ | [✓](../../review/reports/r044.md#5-prior-work) |

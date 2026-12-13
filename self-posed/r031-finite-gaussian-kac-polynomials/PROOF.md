@@ -1,5 +1,7 @@
 # A leading constant for no real roots of Gaussian Kac polynomials
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r031.md)
+
 Let
 $$
      P_n(x)=\sum_{j=0}^n \sigma_j \xi_j x^j,\qquad
@@ -77,3 +79,9 @@ All three conditions of the comparison theorem are verified. The probability of 
 The same argument gives equivalents with positive finite constants on $[0,1]$, $[1,\infty)$ and $[0,\infty)$, with respective exponents $b_\alpha,b_0,b_\alpha+b_0$. Use the corresponding subset of the four constraints and condition only the matching reference noises, leaving the others free. The argument on these positive intervals works also for odd degrees as only the positive sign is used in the polynomial argument. A translation can then affect powers of either parity and still increases the tests. The middle group can have four coefficients in this case.
 
 See the [iid extension](../r033-real-root-avoidance-with-iid-coefficients/PROOF.md) for discrete coefficients and nonzero means under a logarithmic moment assumption.
+
+## Prior work and what is new
+
+The exponent in (1) is known. [Dembo and Mukherjee (Ann. Probab. 2015), Theorem 1.3](https://arxiv.org/abs/1208.2382) prove $n^{-2b_\alpha-2b_0+o(1)}$ for regularly varying variances, and the same exponents $b_\alpha$, $b_0$, $b_\alpha+b_0$ on $[0,1]$, $(1,\infty)$ and $[0,\infty)$. [Dembo, Poonen, Shao and Zeitouni (J. Amer. Math. Soc. 2002), Theorem 1.1](https://arxiv.org/abs/math/0006113) identify the stationary $\operatorname{sech}(t/2)$ process for unit weights. [FitzGerald, Tribe and Zaboronski, (17)–(21) and Proposition 5](https://arxiv.org/pdf/2107.14504#page=14) give $b_0=3/16$. Their Corollary 6 at $p=1/2$ gives the leading constant for the stationary $\operatorname{sech}(t/2)$ process and for the gap of the infinite Gaussian power series. For finite polynomials they give only the logarithmic exponent. The pure power law with a constant was predicted heuristically by [Schehr and Majumdar (2008), (56)](https://arxiv.org/abs/0803.4396) and [Poplavskyi and Schehr (2018), (3)](https://arxiv.org/abs/1806.11275). The pairing of the four end regions and the reduction to stationary processes follow the logarithmic-level arguments of these papers. What this writeup adds is the convergence of $n^{2b_\alpha+2b_0}\Pr(P_n\text{ has no real root})$ to a finite positive constant for finite polynomials. It also adds the endpoint theorem of [blocks.md](blocks.md), which gives $Z_T\sim ce^{-bT}$ for positive, exponentially decaying moving-average kernels. For the $\operatorname{sech}(t/2)$ kernel that stationary constant was already known from FitzGerald–Tribe–Zaboronski. A later record, [Matuzas, Zenodo 10.5281/zenodo.25131036](https://doi.org/10.5281/zenodo.25131036) (created 2026-12-12 16:54 UTC, after this draft became public), contains a stationary equivalent for correlation $\operatorname{sech}^{d/2}(t/2)$ with $d$ near 2, Corollary 3.1 with $k=0$. For finite polynomials it states that the prefactor remains open. Further sources are in [PRIOR.md](PRIOR.md).
+
+**Reproducibility.** The proof uses no computation, and none is bundled.

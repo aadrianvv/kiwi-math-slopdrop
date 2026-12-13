@@ -4,18 +4,18 @@
 
 **52 contributions** across all shelves, including 20 standalone results and 18 project chapters.
 
-**✓** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
+A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
-| # | Result | ID | Status | ✓ |
+| # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 1. Signature results** (1) | | | |
-| **8.** | [Growth exponents in Erdős 983(ii) on prime supports](../../projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) | P16a | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p16a) |
+| **8.** | [Growth exponents in Erdős 983(ii) on prime supports](../../projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) | P16a | ⬜ | [✓](../../review/reports/r015.md#5-prior-work) |
 | | **Tier 2. Landmark results** (1) | | | |
-| **16.** | [Sharp discrepancy for digital nets and sequences of bounded quality](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) | P15c | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p15c) |
+| **16.** | [Sharp discrepancy for digital nets and sequences of bounded quality](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) | P15c | ⬜ | [✓](../../review/reports/r065.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (4) | | | |
-| **21.** | [Ford’s interval-divisor conjecture fails at eleven divisors](../../projects/divisors-in-intervals/p11a-eleven-divisors.md) | P11a | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p11a) |
+| **21.** | [Ford’s interval-divisor conjecture fails at eleven divisors](../../projects/divisors-in-intervals/p11a-eleven-divisors.md) | P11a | ⬜ | [✓](../../review/reports/r025.md#5-prior-work) |
 | **23.** | [Sárközy–Sós 7.1 on constant weighted representation counts](../../projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) | P3a | ✅ | [✓](../../review/reports/p3a.md#5-prior-work) |
-| **34.** | [Counting integers with a fixed number of divisors in long intervals](../../projects/divisors-in-intervals/p11b-long-intervals.md) | P11b | ⬜ | - |
+| **34.** | [Counting integers with a fixed number of divisors in long intervals](../../projects/divisors-in-intervals/p11b-long-intervals.md) | P11b | ⬜ | [✓](../../review/reports/r029.md#5-prior-work) |
 | **39.** | [A larger lower bound for gaps between sums of two squares](../../partials/r078-gaps-between-sums-of-two-squares/PROOF.md) | R078 | ⚙️ | - |
 | | **Tier 4. Flagships** (6) | | | |
 | **66.** | [Counting divisors in the complementary range of Ford’s problem](../../projects/divisors-in-intervals/p11c-complementary-range.md) | P11c | ⬜ | - |

@@ -60,7 +60,7 @@ def main():
          "See [`README.md`](README.md) for the vocabulary.", ""]
     done = len(active.intersection(first))
     L += [novelty_summary(rows), "",
-          "The **✓** column opens the literature assessment. "
+          "A ✓ in the **Rev.** column opens the literature assessment. "
           "For formal verification see the [Lean register](../formalization/SCOPES.md).", "",
           f"The original campaign also recorded AI proof verdicts for {done} ranked entries. "
           "These verdicts are independent of the novelty tick.", ""]
@@ -73,7 +73,7 @@ def main():
           "that the Lean statement is the stated theorem), `Lean + read` (Lean covers part; the rest "
           "was read) or `targeted read` (the steps most likely to fail were checked in full, the rest "
           "read for coherence).", ""]
-    L += ["| Rank | ID | ✓ | AI proof verdict | Correctness basis | Scope change | Prior work | Replay (role) | Open gaps | Evidence |",
+    L += ["| Rank | ID | Rev. | AI proof verdict | Correctness basis | Scope change | Prior work | Replay (role) | Open gaps | Evidence |",
           "|---:|---|:---:|---|---|---|---|---|---:|---|"]
     for row in rows:
         rank, i, code = row["rank"], row["id"], public_id(row)

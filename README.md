@@ -8,7 +8,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 
 <!-- generated:notice:begin -->
 > [!IMPORTANT]
-> **These are proposed proofs.** The ranking assumes the claims hold. **✓** links to a literature review assessing novelty, including any known overlap. See **Status** for [Lean verification](formalization/SCOPES.md).
+> **These are proposed proofs.** The ranking assumes the claims hold. A ✓ in **Rev.** links to a literature review assessing novelty, including any known overlap. See **Status** for [Lean verification](formalization/SCOPES.md).
 <!-- generated:notice:end -->
 
 ## Research highlights
@@ -76,7 +76,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 - ⬜ Written proof without bundled checks — ⚙️ Written proof with supplementary checks — 🖥️ A proof step relies on computation or a certificate
 - 🟡 Partial Lean 4 — 🟢 Partial Lean 4 with computer checks completing the argument — ✅ Full Lean 4 coverage
 
-**✓** opens the literature assessment for that result. A dash means no assessment is linked. [Original computation roles](review/computation-roles.tsv) | [Additional computation roles](integration/computation-roles.tsv)
+A ✓ in **Rev.** opens the literature assessment for that result. A dash means no assessment is linked. [Original computation roles](review/computation-roles.tsv) | [Additional computation roles](integration/computation-roles.tsv)
 
 **IDs** follow the original codes for waves (W3.7), audits (A.C3) and project chapters (P5a). New standalone contributions use R codes. Tied results share a rank, as in 1, 2, 2, 4. [Ranking and scope notes](RANKING.md) | [Full data](integration/ranking.tsv)
 
@@ -85,49 +85,49 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 ### All results by rank
 
 <!-- generated:ranking:begin -->
-| # | Result | ID | Status | ✓ |
+| # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | <a name="t1-signature-results"></a>**Tier 1. Signature results** (10) | | | |
-| **1.** | [Sharp log powers for increasing subsequences in centered walks](projects/monotone-subsequences-of-walks/p5a-centered-walks.md) | P5a | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p5a) |
-| **2.** | [Asymptotics for graphical partitions and dominance probabilities](results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md) | R007 | ⚙️ | [✓](review/PRIOR-WORK.md#novelty-r007) |
-| **3.** | [The Ahlswede–Cai–Zhang constant union conjecture and equality cases](results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md) | R011 | ✅ | [✓](review/PRIOR-WORK.md#novelty-r011) |
-| **4.** | [A leading constant for real-root avoidance in iid Kac polynomials](self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md) | R033 | ⬜ | [✓](review/PRIOR-WORK.md#novelty-r033) |
-| **4.** | [Valtr’s large-hole conjecture in even dimensions](results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md) | R052 | ✅ | [✓](review/PRIOR-WORK.md#novelty-r052) |
-| **6.** | [A universal subsequence exponent for walks with fixed covariance](projects/monotone-subsequences-of-walks/p5d-fixed-covariance.md) | P5d | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p5d) |
-| **7.** | [Sharp rates for linear extension counts at every comparability density](projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) | P6a | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p6a) |
-| **8.** | [Growth exponents in Erdős 983(ii) on prime supports](projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) | P16a | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p16a) |
-| **9.** | [A power-saving asymptotic for one-sided fractional Brownian survival](projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) | P4a | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p4a) |
-| **10.** | [Strict dimension bounds for monotone sets of planar Brownian motion](projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md) | P5e | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p5e) |
+| **1.** | [Sharp log powers for increasing subsequences in centered walks](projects/monotone-subsequences-of-walks/p5a-centered-walks.md) | P5a | ⬜ | [✓](review/reports/r009.md#5-prior-work) |
+| **2.** | [Asymptotics for graphical partitions and dominance probabilities](results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md) | R007 | ⚙️ | [✓](review/reports/r007.md#5-prior-work) |
+| **3.** | [The Ahlswede–Cai–Zhang constant union conjecture and equality cases](results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md) | R011 | ✅ | [✓](review/reports/r011.md#5-prior-work) |
+| **4.** | [A leading constant for real-root avoidance in iid Kac polynomials](self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md) | R033 | ⬜ | [✓](review/reports/r033.md#5-prior-work) |
+| **4.** | [Valtr’s large-hole conjecture in even dimensions](results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md) | R052 | ✅ | [✓](review/reports/r052.md#5-prior-work) |
+| **6.** | [A universal subsequence exponent for walks with fixed covariance](projects/monotone-subsequences-of-walks/p5d-fixed-covariance.md) | P5d | ⬜ | [✓](review/reports/r006.md#5-prior-work) |
+| **7.** | [Sharp rates for linear extension counts at every comparability density](projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) | P6a | ⬜ | [✓](review/reports/r012.md#5-prior-work) |
+| **8.** | [Growth exponents in Erdős 983(ii) on prime supports](projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) | P16a | ⬜ | [✓](review/reports/r015.md#5-prior-work) |
+| **9.** | [A power-saving asymptotic for one-sided fractional Brownian survival](projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) | P4a | ⬜ | [✓](review/reports/r020.md#5-prior-work) |
+| **10.** | [Strict dimension bounds for monotone sets of planar Brownian motion](projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md) | P5e | ⬜ | [✓](review/reports/r008.md#5-prior-work) |
 | | <a name="t2-landmark-results"></a>**Tier 2. Landmark results** (10) | | | |
-| **11.** | [The Brownian laggard exponent has a larger constant than predicted](projects/brownian-ranks-and-first-passage/p10a-laggard.md) | P10a | 🖥️ | [✓](review/PRIOR-WORK.md#novelty-p10a) |
-| **12.** | [Unconditional strict asymmetry in Molchan–Khokhlov persistence](projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md) | P4b | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p4b) |
-| **13.** | [The sandpile group law at the random graph connectivity threshold](projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md) | P8a | ⚙️ | [✓](review/PRIOR-WORK.md#novelty-p8a) |
-| **14.** | [Scaling limits for Brownian rank persistence and leadership](projects/brownian-ranks-and-first-passage/p10c-rank-persistence.md) | P10c | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p10c) |
-| **15.** | [The Erdős–Rothschild book problem with a linear edge deficit](projects/extremal-booksize/p7a-linear-deficit.md) | P7a | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p7a) |
-| **16.** | [Sharp discrepancy for digital nets and sequences of bounded quality](projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) | P15c | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p15c) |
-| **17.** | [Higher-order terms for extra cube vertices in random spans](partials/r042-extra-cube-vertices-in-random-spans/PROOF.md) | R042 | ⬜ | [✓](review/PRIOR-WORK.md#novelty-r042) |
-| **18.** | [A leading constant for Gaussian Kac polynomials with no real roots](self-posed/r031-finite-gaussian-kac-polynomials/PROOF.md) | R031 | ⬜ | [✓](review/PRIOR-WORK.md#novelty-r031) |
+| **11.** | [The Brownian laggard exponent has a larger constant than predicted](projects/brownian-ranks-and-first-passage/p10a-laggard.md) | P10a | 🖥️ | [✓](review/reports/r014.md#5-prior-work) |
+| **12.** | [Unconditional strict asymmetry in Molchan–Khokhlov persistence](projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md) | P4b | ⬜ | [✓](review/reports/r024.md#5-prior-work) |
+| **13.** | [The sandpile group law at the random graph connectivity threshold](projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md) | P8a | ⚙️ | [✓](review/reports/r002.md#5-prior-work) |
+| **14.** | [Scaling limits for Brownian rank persistence and leadership](projects/brownian-ranks-and-first-passage/p10c-rank-persistence.md) | P10c | ⬜ | [✓](review/reports/r016.md#5-prior-work) |
+| **15.** | [The Erdős–Rothschild book problem with a linear edge deficit](projects/extremal-booksize/p7a-linear-deficit.md) | P7a | ⬜ | [✓](review/reports/r023.md#5-prior-work) |
+| **16.** | [Sharp discrepancy for digital nets and sequences of bounded quality](projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) | P15c | ⬜ | [✓](review/reports/r065.md#5-prior-work) |
+| **17.** | [Higher-order terms for extra cube vertices in random spans](partials/r042-extra-cube-vertices-in-random-spans/PROOF.md) | R042 | ⬜ | [✓](review/reports/r042.md#5-prior-work) |
+| **18.** | [A leading constant for Gaussian Kac polynomials with no real roots](self-posed/r031-finite-gaussian-kac-polynomials/PROOF.md) | R031 | ⬜ | [✓](review/reports/r031.md#5-prior-work) |
 | **19.** | [Every period sequence is realized by a convex rational polytope](results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md) | W3.7 | ✅ | [✓](review/reports/wave-3-7.md#5-prior-work) |
-| **20.** | [A uniform bound for quantitative lattice Helly numbers](projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p9a) |
+| **20.** | [A uniform bound for quantitative lattice Helly numbers](projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ⬜ | [✓](review/reports/r005.md#5-prior-work) |
 | | <a name="t3-distinguished-results"></a>**Tier 3. Distinguished results** (25) | | | |
-| **21.** | [Ford’s interval-divisor conjecture fails at eleven divisors](projects/divisors-in-intervals/p11a-eleven-divisors.md) | P11a | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p11a) |
-| **22.** | [Prescribing Ehrhart coefficient fluctuations and face indices together](self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) | R001 | ⚙️ | [✓](review/PRIOR-WORK.md#novelty-r001) |
+| **21.** | [Ford’s interval-divisor conjecture fails at eleven divisors](projects/divisors-in-intervals/p11a-eleven-divisors.md) | P11a | ⬜ | [✓](review/reports/r025.md#5-prior-work) |
+| **22.** | [Prescribing Ehrhart coefficient fluctuations and face indices together](self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) | R001 | ⚙️ | [✓](review/reports/r001.md#5-prior-work) |
 | **23.** | [Sárközy–Sós 7.1 on constant weighted representation counts](projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) | P3a | ✅ | [✓](review/reports/p3a.md#5-prior-work) |
-| **24.** | [Joint Smith laws when the last isolated vertex disappears](projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md) | P8b | ⚙️ | [✓](review/PRIOR-WORK.md#novelty-p8b) |
-| **24.** | [Relative asymptotics for both extremes of linear extension counts](projects/linear-extensions-and-order-polytopes/p6b-relative-asymptotics.md) | P6b | ⚙️ | [✓](review/PRIOR-WORK.md#novelty-p6b) |
-| **26.** | [Fishburn–Trotter extremizers for linear counts above 2n − 3](projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md) | P6c | ⚙️ | [✓](review/PRIOR-WORK.md#novelty-p6c) |
-| **27.** | [Three continuous walks contradict Mendonça’s subsequence prediction](projects/monotone-subsequences-of-walks/p5b-continuous-increments.md) | P5b | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p5b) |
-| **28.** | [The Sylow 2-subgroup of a random bipartite sandpile group](projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md) | P8d | ⚙️ | [✓](review/PRIOR-WORK.md#novelty-p8d) |
-| **28.** | [Endpoint asymptotics for three fractional Brownian arcsine laws](projects/fractional-brownian-persistence-and-conditioning/p4e-arcsine-laws.md) | P4e | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p4e) |
-| **30.** | [Pairing roots and critical points of Weyl and random matrix polynomials](projects/random-polynomial-critical-points/p12a-root-pairing.md) | P12a | ⬜ | - |
-| **31.** | [Non-Gaussian fluctuations of complex Ginibre critical points](projects/random-polynomial-critical-points/p12b-ginibre-fluctuations.md) | P12b | ⬜ | - |
-| **32.** | [The survival exponent for avoiding a high-dimensional orthant](projects/brownian-ranks-and-first-passage/p10d-orthant-hitting.md) | P10d | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p10d) |
-| **32.** | [A fractional Brownian meander for discrete and continuous barriers](projects/fractional-brownian-persistence-and-conditioning/p4c-meander.md) | P4c | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p4c) |
-| **34.** | [Counting integers with a fixed number of divisors in long intervals](projects/divisors-in-intervals/p11b-long-intervals.md) | P11b | ⬜ | - |
-| **35.** | [A subsequence limit law for recursive separable permutations](projects/monotone-subsequences-of-walks/p5g-separable-permutations.md) | P5g | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p5g) |
-| **35.** | [Zero-count variance of order n² log n in the equal-degree Li–Wei model](results/analysis-probability-and-optimization/r037-zeros-of-random-harmonic-polynomials/PROOF.md) | R037 | ⬜ | - |
-| **37.** | [How many edge additions decorrelate a random sandpile group?](projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md) | P8c | ⚙️ | [✓](review/PRIOR-WORK.md#novelty-p8c) |
-| **37.** | [Inversions of diffusing particles violate the predicted scaling law](projects/brownian-ranks-and-first-passage/p10g-inversions.md) | P10g | ⬜ | - |
+| **24.** | [Joint Smith laws when the last isolated vertex disappears](projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md) | P8b | ⚙️ | [✓](review/reports/r003.md#5-prior-work) |
+| **24.** | [Relative asymptotics for both extremes of linear extension counts](projects/linear-extensions-and-order-polytopes/p6b-relative-asymptotics.md) | P6b | ⚙️ | [✓](review/reports/r018.md#5-prior-work) |
+| **26.** | [Fishburn–Trotter extremizers for linear counts above 2n − 3](projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md) | P6c | ⚙️ | [✓](review/reports/r019.md#5-prior-work) |
+| **27.** | [Three continuous walks contradict Mendonça’s subsequence prediction](projects/monotone-subsequences-of-walks/p5b-continuous-increments.md) | P5b | ⬜ | [✓](review/reports/r010.md#5-prior-work) |
+| **28.** | [The Sylow 2-subgroup of a random bipartite sandpile group](projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md) | P8d | ⚙️ | [✓](review/reports/r092.md#5-prior-work) |
+| **28.** | [Endpoint asymptotics for three fractional Brownian arcsine laws](projects/fractional-brownian-persistence-and-conditioning/p4e-arcsine-laws.md) | P4e | ⬜ | [✓](review/reports/r028.md#5-prior-work) |
+| **30.** | [Pairing roots and critical points of Weyl and random matrix polynomials](projects/random-polynomial-critical-points/p12a-root-pairing.md) | P12a | ⬜ | [✓](review/reports/r043.md#5-prior-work) |
+| **31.** | [Non-Gaussian fluctuations of complex Ginibre critical points](projects/random-polynomial-critical-points/p12b-ginibre-fluctuations.md) | P12b | ⬜ | [✓](review/reports/r044.md#5-prior-work) |
+| **32.** | [The survival exponent for avoiding a high-dimensional orthant](projects/brownian-ranks-and-first-passage/p10d-orthant-hitting.md) | P10d | ⬜ | [✓](review/reports/r017.md#5-prior-work) |
+| **32.** | [A fractional Brownian meander for discrete and continuous barriers](projects/fractional-brownian-persistence-and-conditioning/p4c-meander.md) | P4c | ⬜ | [✓](review/reports/r026.md#5-prior-work) |
+| **34.** | [Counting integers with a fixed number of divisors in long intervals](projects/divisors-in-intervals/p11b-long-intervals.md) | P11b | ⬜ | [✓](review/reports/r029.md#5-prior-work) |
+| **35.** | [A subsequence limit law for recursive separable permutations](projects/monotone-subsequences-of-walks/p5g-separable-permutations.md) | P5g | ⬜ | [✓](review/reports/r013.md#5-prior-work) |
+| **35.** | [Zero-count variance of order n² log n in the equal-degree Li–Wei model](results/analysis-probability-and-optimization/r037-zeros-of-random-harmonic-polynomials/PROOF.md) | R037 | ⬜ | [✓](review/reports/r037.md#5-prior-work) |
+| **37.** | [How many edge additions decorrelate a random sandpile group?](projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md) | P8c | ⚙️ | [✓](review/reports/r004.md#5-prior-work) |
+| **37.** | [Inversions of diffusing particles violate the predicted scaling law](projects/brownian-ranks-and-first-passage/p10g-inversions.md) | P10g | ⬜ | [✓](review/reports/r021.md#5-prior-work) |
 | **39.** | [A larger lower bound for gaps between sums of two squares](partials/r078-gaps-between-sums-of-two-squares/PROOF.md) | R078 | ⚙️ | - |
 | **40.** | [Fractional Brownian excursions and the density near an absorbing wall](projects/fractional-brownian-persistence-and-conditioning/p4d-excursions.md) | P4d | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p4d) |
 | **41.** | [The Brownian sheet constant in strong Bruhat comparability](results/enumerative-combinatorics/r034-strong-bruhat-comparability/PROOF.md) | R034 | ⬜ | - |
@@ -607,7 +607,7 @@ Project titles open the full chapter lists. The final column links to the leadin
 **Literature and novelty**
 
 <!-- generated:review-status:begin -->
-**303 of 450** ranked contributions have a linked novelty assessment, including **20 of the top 20**. **147** have no linked assessment.
+**308 of 450** ranked contributions have a linked novelty assessment, including **20 of the top 20**. **142** have no linked assessment.
 <!-- generated:review-status:end -->
 
 A ✓ records a search for earlier work. It can lead to a known special case, a competing result or an unresolved priority question. The [literature notes](review/PRIOR-WORK.md#leading-results-and-related-work) describe the depth and limits of the searches. The [ledger](review/LEDGER.md) also preserves the original proof reports. AI assessments do not establish priority or constitute peer review.

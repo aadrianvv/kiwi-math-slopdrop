@@ -8,9 +8,9 @@ Forced coplanarity in dimension five complements a local result in higher dimens
 
 [Supporting notes, data and checks](../../integration/FILES.md#p13)
 
-**✓** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
+A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
-| # | Result | ID | Status | ✓ |
+| # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 4. Flagships** (1) | | | |
 | **64.** | [Six coplanar points on smooth manifolds in dimension five](../../projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) | P13a | ⚙️ | - |

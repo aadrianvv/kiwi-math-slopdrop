@@ -2,6 +2,8 @@
 
 Research proposal, 12 December 2026. Use the complete graph clock process, time $\tau$ of disappearance of isolated vertices, pencils and laws of [the joint Smith theorem](p8b-smith-laws.md). Observe the graph at $\tau$ and after exactly $m_1,m_1+m_2,\ldots,m_1+\cdots+m_r$ additional edges in clock order. The gaps are deterministic. If the graph runs out of edges keep it complete.
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r004.md)
+
 **Theorem.** Suppose $r$ is fixed, $\sum m_j=o(n^2)$ and $\min m_j\to\infty$. At each observation take a fixed list of primary cokernels as in the joint Smith theorem. The restrictions on residues apply **within** an observation only. The joint law of all these groups and $\tau$ has total variation distance $o(1)$ from the product of the stated individual group laws and the true law of $\tau$. The same holds starting at the first connected time.
 
 In particular the same prime and the same matrix may be tested repeatedly. There is no lower bound on the rate of divergence. The result concerns the unconditional joint distribution, without revealing the initial graph.
@@ -9,7 +11,7 @@ In particular the same prime and the same matrix may be tested repeatedly. There
 **Fixed gap.** For the sandpile group at one prime $p$, no fixed gap $m\ge0$ gives independence. Write $Z_j$ for the number of homomorphisms to $\mathbb F_p$ from the sandpile module after $j$ further edges. Conditional on $n\tau-\log n$ belonging to any fixed nondegenerate bounded interval,
 $$
  \mathbb E Z_0,\ \mathbb E Z_m\ \longrightarrow 2,\qquad
- \mathbb E Z_0 Z_m\longrightarrow 4+2(p-1)p^{-m}.                    \tag{1}
+ \mathbb E Z_0 Z_m\longrightarrow 4+2(p-1)p^{-m}.                    \qquad(1)
 $$
 This moment assertion uses the isolate stopping time. The obstruction to product convergence transfers to the connectivity stopping time by coupling.
 
@@ -42,11 +44,11 @@ Use the joint Smith proof's product label space $T$, including **all** observati
 $$
  V(x)=\prod_{w\ne v} e(-Q_b(x_w))
  \frac1h\sum_{x_v\in T} e\left(-Q_b(x_v)+F(x_v,x_u)
-     +\sum_{j=1}^r\sum_{ab\text{ in block }j} F_j(x_a,x_b)\right).   \tag{2}
+     +\sum_{j=1}^r\sum_{ab\text{ in block }j} F_j(x_a,x_b)\right).   \qquad(2)
 $$
 It is bounded by $h$. Write $Z$ for the product of all the Hom counts. We claim, uniformly over regular lists,
 $$
- \mathbb E[Z\mid J=0]=\frac1{h_L}\sum_C \mathbb E_{C} V+o(1),         \tag{3}
+ \mathbb E[Z\mid J=0]=\frac1{h_L}\sum_C \mathbb E_{C} V+o(1),         \qquad(3)
 $$
 where $J$ counts initial core isolates, $C$ ranges over the compatible cosets of size $h$ for $F$ in §3 of the joint Smith proof, and the core labels under $\mathbb E_C$ are independent uniform on $C$. We impose no vertex phase condition on $C$ at this stage. Distinct pairs of residues are unnecessary here.
 
@@ -92,11 +94,24 @@ For (1), use two copies of the Laplacian with targets $\mathbb F_p$, one at each
 
 There are four split directions from the coordinate subspaces with zero form, each with average one. The other $p-1$ lines have both coordinates active, and their annihilators do too. The second coordinate of the vector and that of the character are independent uniform scalars. For the full plane with any of its $p-1$ nonzero alternating forms the character's second scalar is a nonzero multiple of the vector's first, again giving independence. In both cases the average is $p^{-2}\sum_{a,b} e(ab/p)=1/p$. This gives the mixed moment in (1). For a single target at either time the two directions each contribute one.
 
-Finally these particular moments transfer from the substitute to the true experiment. Adding an edge is a rank-one update modulo $p$, so $Z_m\le p^m Z_0$ by nullity, using $Z_0=p^{\operatorname{nullity}(D-A)-1}$. All fixed moments of $Z_0$ are bounded uniformly on the compact window by the single-time Hom argument applied to powers of $\mathbb F_p$, also on the regular hosts of the substitute. In the double-isolate case the last edge forms a separate $K_2$ and the remaining core is conditioned on no isolates, adding just one free sandpile coordinate. These bounds imply uniform integrability, so the total variation comparison suffices.
+Finally these particular moments transfer from the substitute to the true experiment. Adding an edge is a rank-one update modulo $p$, so $Z_m\le p^m Z_0$ by nullity, using $Z_0=p^{\mathrm{nullity}(D-A)-1}$. All fixed moments of $Z_0$ are bounded uniformly on the compact window by the single-time Hom argument applied to powers of $\mathbb F_p$, also on the regular hosts of the substitute. In the double-isolate case the last edge forms a separate $K_2$ and the remaining core is conditioned on no isolates, adding just one free sandpile coordinate. These bounds imply uniform integrability, so the total variation comparison suffices.
 For unconditional nonindependence, the same rank bound gives $|\log_p Z_m-\log_p Z_0|\le m$ deterministically. Each marginal has the original limit. Indeed, for the later observation alone and arbitrary target, the only update phase is the full compatible phase so the same coset proof applies. Independent limiting laws put positive probability on the trivial group paired with $\mathbb F_p^{m+1}$, since both admit perfect symmetric pairings. Their log counts differ by $m+1$, an impossibility.
 
 The [finite check](supporting/algebranew/check_hitting.py) also enumerates the split and nonsplit directions at two and three and checks their second-coordinate phase distributions.
 
+## Prior work and what is new
+
+*Added by the verification campaign (December 2026).*
+
+- The starting point is the joint Smith theorem of this project ([P8b](p8b-smith-laws.md)), with its Fourier and isotropic-coset framework from [Jung, Lee and Yu, arXiv:2603.12879](https://arxiv.org/abs/2603.12879) and the determinacy results of [Wood, arXiv:1402.5149](https://arxiv.org/abs/1402.5149) cited there.
+- The closest known result is the analogous dichotomy for Haar-random non-symmetric $p$-adic matrices: [J. Lee, "Joint distribution of the cokernels of random $p$-adic matrices", arXiv:2201.09572](https://arxiv.org/abs/2201.09572), Theorem 1.3 (= Theorem 4.1) shows that $\mathrm{cok}(A)$ and $\mathrm{cok}(A+B_n)$ become independent when $n-\log_p n-r_p(\mathrm{cok}\,B_n)\to\infty$ (the rank of $B_n$ modulo $p$ minus $\log_p n$ diverges), and Lemma 4.4 shows that independence fails when the rank of $B_n$ modulo $p$ stays bounded. Here the perturbation is a random rank-$m$ update by $m$ edges of a sparse graph Laplacian (and other pencils), the base matrix is not Haar, and any diverging $m$ suffices.
+- Markov-chain views of cokernels under bordering or conditioning on submatrices are in [Lvov, arXiv:2408.06492](https://arxiv.org/abs/2408.06492) and [Lvov, arXiv:2609.10894](https://arxiv.org/abs/2609.10894); joint laws along matrix products are in [Nguyen and Van Peski, arXiv:2209.14957](https://arxiv.org/abs/2209.14957). None treats a random graph process.
+- **New here:** joint asymptotic independence of the cokernels at the hitting time and after any diverging deterministic numbers of further edges (horizon $o(n^2)$), and the explicit fixed-gap mixed moment (1) showing that a bounded gap never decorrelates. No earlier statement of either was found (searches recorded in the review report); this is a negative search result, not a priority claim.
+
+## Reproducibility
+
+The proof uses no computation. [`supporting/algebranew/check_hitting.py`](supporting/algebranew/check_hitting.py) (sanity only) enumerates, at $p=2,3$, the $2p+2$ directions of §4 and asserts that four have trivial second-coordinate phase and $2(p-1)$ have the phase distribution of a product of two independent uniform scalars, i.e. average $1/p$. Run `python3 projects/random-sandpiles-and-smith-laws/supporting/algebranew/check_hitting.py` from the repository root (Python 3, standard library only); it exits 0 in under a second, printing `F_2: 60 cosets tested for each of 6 pencils` and `F_3: 72 cosets tested for each of 36 pencils`.
+
 ## Scope of the search
 
-The [stopping-time references](p8b-smith-laws.md#credit-and-scope) cover the starting point. Searches for sandpile groups and cokernels in random graph processes on arXiv, GitHub repository readmes and DataCite did not locate the exact-update theorem or the fixed-gap formula. Some indexing services rejected or throttled queries. We make no priority guarantee. The result gives no uniform rate as the number of observations grows.
+The [stopping-time references](p8b-smith-laws.md#prior-work-and-what-is-new) cover the starting point. Searches for sandpile groups and cokernels in random graph processes on arXiv, GitHub repository readmes and DataCite did not locate the exact-update theorem or the fixed-gap formula. Some indexing services rejected or throttled queries. We make no priority guarantee. The result gives no uniform rate as the number of observations grows.

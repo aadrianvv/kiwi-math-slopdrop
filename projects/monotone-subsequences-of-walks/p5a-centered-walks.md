@@ -1,5 +1,7 @@
 # The logarithmic powers for increasing subsequences in one-dimensional walks
 
+> **Verification campaign (2026-12):** VERIFIED (targeted read; the exact-order upper bound in `supporting/sharpwalk/upper.md` and the general-law extensions were read for coherence only) — [report](../../review/reports/r009.md)
+
 **Research draft.** Let $S_0=0$ and take a real random walk with iid increments of mean zero and finite positive variance. Let $L_n$ denote the longest weakly increasing subsequence length of $S_0,\ldots,S_{n-1}$. A shift of the observation times by one gives the same distribution by stationary increments. All logarithms are natural.
 
 We propose two different exponents in
@@ -16,7 +18,7 @@ $$
 
 Here the $o(1)$ in the exponent allows factors bounded above and below by fixed powers of $\log\log n$. The arguments do not give leading constants. The general upper bound with exponent $3/2$ requires only the stated first two moments. The upper bound with exponent $3/4$ holds whenever the density has summable unit-interval essential suprema.
 
-[Angel, Balka and Peres](https://arxiv.org/abs/1407.2860) prove a lower bound of order $\sqrt n\log n$ for the simple walk. The first line improves this and sharpens the answer to their Question 5.1. [Mendonça (2016)](https://arxiv.org/abs/1610.02709) proposed a leading term $(1/e)\sqrt n\log n$ on the basis of simulations with continuous increments. The second line rules this out for all three finite-variance examples in his Table 2, including uniform increments. The proposed powers also differ from the single logarithm fitted in later simulations, including for the simple walk. See the [historical and search notes](supporting/walks/one-sources.md).
+[Angel, Balka and Peres](https://arxiv.org/abs/1407.2860) prove a lower bound of order $\sqrt n\log n$ for the simple walk (their Theorem 2) and the upper bound $\mathbb E L_n\le n^{1/2+o(1)}$ for every centered walk of finite variance (their Theorem 1). The first line improves this lower bound. The general upper bound answers their Question 5.1 affirmatively, with any constant $a>3/2$, for every centered walk of finite positive variance, and the table identifies the logarithmic power. [Mendonça (2016)](https://arxiv.org/abs/1610.02709) proposed a leading term $(1/e)\sqrt n\log n$ on the basis of simulations with continuous increments. The second line rules this out for all three finite-variance examples in his Table 2, including uniform increments. The proposed powers also differ from the single logarithm fitted in later simulations, including for the simple walk. See the [historical and search notes](supporting/walks/one-sources.md).
 
 ## Sharp orders in expectation and probability
 
@@ -48,3 +50,26 @@ Use the original terminal allocations from the [forest proof](supporting/walks/f
 In either line of the table, with a fixed positive probability the optimum is at least $c\sqrt n(\log n)^\theta/(\log\log n)^C$. At $n=2^m$, divide the observations into $\lceil(\log m)^2\rceil$ disjoint consecutive blocks of equal length up to rounding. Their internal counts are independent and the full count dominates every one. The probability all fail the lower bound for their size is summable in $m$. Reducing the length in this way costs at most a fixed power of $\log m$.
 
 For the upper bound put $u=\lceil2\mathbb E L_n\rceil$. Stop at the first prefix reaching $u$. Its probability of occurring by the horizon is at most $1/2$. Subsequences split at this index into two parts, and by independence after stopping the remaining count is stochastically bounded by a fresh copy. Hence $\Pr(L_n\ge ju)\le2^{-j}$ by induction. Taking $j=\lceil4\log m\rceil$ is enough for summability. Borel–Cantelli and monotonicity between dyadic sizes prove the assertions.
+
+## Statement (added in the verification campaign)
+
+Let $X_1,X_2,\ldots$ be iid real random variables with $\mathbb E X_1=0$ and $0<\operatorname{Var}X_1<\infty$, let $S_0=0$, $S_t=X_1+\cdots+X_t$, and let $L_n$ be the largest $L$ for which there are indices $0\le i_1<\cdots<i_L\le n-1$ with $S_{i_1}\le S_{i_2}\le\cdots\le S_{i_L}$ (weak increase, the convention of Angel, Balka and Peres). Put $\theta=3/2$ if the law of $X_1$ is supported in $h\mathbb Z$ for some $h>0$, and $\theta=3/4$ if some convolution power of the law has a nonzero absolutely continuous component. Then, with constants depending on the law:
+
+1. $c\sqrt n(\log n)^\theta\le\mathbb E L_n\le C\sqrt n(\log n)^\theta$ for all large $n$, and $L_n/(\sqrt n(\log n)^\theta)$ and its reciprocal are tight ([upper.md](supporting/sharpwalk/upper.md), [lower.md](supporting/sharpwalk/lower.md), [extensions.md](supporting/sharpwalk/extensions.md), [P5b](p5b-continuous-increments.md)).
+2. Almost surely $L_n=\sqrt n(\log n)^{\theta+o(1)}$, by the two arguments of the last section above.
+3. For every centered law of finite positive variance, $\mathbb E L_n\le C\sqrt n(\log n)^{3/2}$ ([upper.md](supporting/sharpwalk/upper.md)); with the $(\log\log n)^{O(1)}$ loss this is [clock.md](supporting/walks/clock.md).
+
+The two classes do not exhaust all centered laws; for some singular laws the logarithmic exponent oscillates ([P5c](p5c-oscillating-exponents.md)). No leading constant is claimed. For strict increase the lattice case is trivial (the length is at most the range, of order $\sqrt n$), so the lattice clause concerns weak increase only.
+
+**Source question.** [Angel, Balka and Peres, arXiv:1407.2860v3](https://arxiv.org/abs/1407.2860), §5, p. 17, Question 5.1: for a random walk with zero mean and finite positive variance, is there a constant $a$ such that $L_n\le\sqrt n\log^a n$ with probability $1-o(1)$, and does this hold at least for the simple random walk? (Question 1 on p. 4 of v1.) Item 3 with Markov's inequality answers it affirmatively for every such walk and every $a>3/2$; the simple walk shows that no $a<3/2$ works in general.
+
+## Prior work and what is new (added in the verification campaign)
+
+* [Angel, Balka and Peres](https://arxiv.org/abs/1407.2860) (Math. Proc. Cambridge Philos. Soc. 163 (2017) 173–185, [DOI](https://doi.org/10.1017/S0305004116000797)) prove $\mathbb E L_n\le n^{1/2+o(1)}$ for centered finite-variance walks (Theorem 1) and $\mathbb E L_n\ge c\sqrt n\log n$ for the simple walk (Theorem 2), and pose Question 5.1. They note that their lower bound argument is specific to the simple walk.
+* [Mendonça](https://arxiv.org/abs/1610.02709) (J. Phys. A 50 (2017) 08LT02), Eq. (10) on p. 8 of v2 and Table 2 (uniform, Laplace and Gaussian increments), conjectures $L_n\sim e^{-1}\sqrt n\ln n+\tfrac12\sqrt n$ from simulations; [Mendonça, Schawe and Hartmann](https://arxiv.org/abs/1907.00486), Eq. (6), restate it for $\mathbb E L_n$. The 3/4 line contradicts it for those three laws. [Mendonça and Freire](https://arxiv.org/abs/2603.29047) (Physica A 697 (2026) 131732) fit $\sqrt n(a+b\log n)$ for the simple walk; their Fig. 4(a) shows $\langle L_n\rangle/(\sqrt n\log n)$ still increasing with $\log n$ over the simulated range, which is compatible with the power $3/2$ but does not test it.
+* Standard ingredients used without proof or with short proofs: the exponential (Freedman-type) martingale inequality ([clock.md](supporting/walks/clock.md) (4)); the correspondence between positive excursions of the simple walk and Galton–Watson trees with geometric offspring law (Harris, Trans. Amer. Math. Soc. 73 (1952)); the randomized two-point Skorokhod embedding, choosing the exit pair $(a,b)$ with law proportional to $(a+b)\mu_+(da)\mu_-(db)$ (Breiman 1968 and Hall 1968; see [Obłój, Probab. Surveys 1 (2004)](https://arxiv.org/abs/math/0401114), §3.4); the central and local limit theorems for densities.
+* **What is new here**, as far as the searches recorded in the [review report](../../review/reports/r009.md) show: the first polylogarithmic upper bound, $\mathbb E L_n\ll\sqrt n(\log n)^{3/2}$ for every centered finite-variance walk (the occupation-clock and concave-potential argument); the matching lower bound for the simple walk and all lattice laws through zero (the ordered-forest construction and its multi-scale refinement); and the different power $3/4$ for spread-out laws (fine bins and the Brownian coupling). No earlier or parallel work with these statements was found.
+
+## Reproducibility
+
+The proofs use no computation and the project bundles none for this part (`computation_role: NONE`).

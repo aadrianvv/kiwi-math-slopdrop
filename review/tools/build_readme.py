@@ -96,7 +96,7 @@ def table_row(row, prefix="", detail=""):
     return f"| **{row['rank']}.** | {result} | {public_id(row)} | {row['status']} | {novelty_mark(row, prefix)} |"
 
 
-HEAD = ["| # | Result | ID | Status | ✓ |", "|---:|:---|:---:|:---:|:---:|"]
+HEAD = ["| # | Result | ID | Status | Rev. |", "|---:|:---|:---:|:---:|:---:|"]
 STATUS = {"⬜", "⚙️", "🖥️", *LEAN}
 
 
@@ -147,7 +147,7 @@ def index_page(dest, heading, introduction, entries):
     lines = [f"# {heading}", "",
              f"[Overview]({prefix}README.md) | [Ranking]({prefix}RANKING.md) | "
              f"[Projects]({prefix}projects/README.md) | [Fields]({prefix}README.md#results-by-field)", "",
-             introduction, "", "**✓** opens the novelty assessment. **Status** shows proof method and Lean coverage. "
+             introduction, "", "A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. "
              f"[Status key]({prefix}README.md#reading-the-tables)", ""]
     lines += ranking_table(entries, prefix)
     if dest.startswith("projects/") and (ROOT / dest).is_file():
@@ -192,7 +192,7 @@ def detailed_ranking(rows):
 def notice():
     return ["> [!IMPORTANT]",
             "> **These are proposed proofs.** The ranking assumes the claims hold. "
-            "**✓** links to a literature review assessing novelty, including any known overlap. "
+            "A ✓ in **Rev.** links to a literature review assessing novelty, including any known overlap. "
             "See **Status** for [Lean verification](formalization/SCOPES.md)."]
 
 

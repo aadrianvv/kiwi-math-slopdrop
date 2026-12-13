@@ -4,6 +4,8 @@
 
 **Research draft, 12 December 2026.** The proposed law separates the effect of isolated vertices from the limiting finite group. The host can have deterministic missing edges. No computer calculation is needed.
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r002.md)
+
 ## 1. Statement
 
 Let $G_n$ be any simple graph on $n$ vertices with minimum degree at least $(1/2+\epsilon)n$ for fixed $\epsilon>0$. Retain each host edge independently with probability $q=q_n\le1/2$. Write $d_v$ for the host degrees and assume only
@@ -123,3 +125,30 @@ Indeed the remaining graph must have no isolates. For $q=o(1)$ this agrees to un
 **Scope.** This proof uses finite-prime-set convergence throughout. It gives no global law on all primes or assertion of a canonical pairing distribution. Searches for critical-window and deterministic-host sandpile results, including the JLY preprint, related arXiv listings, GitHub and Zenodo, revealed no matching theorem. These checks do not establish priority.
 
 [Supplementary check](supporting/algebranew/check_window.py) compares (2) for $H=\mathbb Z/2$ with direct Laplacian enumeration for complete hosts and hosts missing a matching on four through six vertices. It also checks the exact deletion identity underlying (3) for $r=1,2,3$ on each input.
+
+## Prior work and what is new
+
+*Added in the verification campaign (December 2026); see the [review report](../../review/reports/r002.md), section 5.*
+
+Ingredients that are not new:
+
+- **The limiting law and the moment method.** Wood, *The distribution of sandpile groups of random graphs*, J. Amer. Math. Soc. 30 (2017), [arXiv:1402.5149](https://arxiv.org/abs/1402.5149): Theorem 1.1 (the symmetric law, constant $q$), Theorem 1.2 (surjection moments $|\wedge^2 G|$), Theorem 8.3 (moments $|\wedge^2 G|$ determine the laws of $X\otimes\mathbb Z/a\mathbb Z$, for random finitely generated abelian groups), Corollaries 9.1–9.2 (finite prime sets, independence over primes). Section 5 uses Theorem 8.3 with Wood's $G(n,1/2)$ model as the comparison sequence.
+- **The Fourier/Hom-moment framework.** Jung, Lee and Yu, *Sharp threshold for universality of cokernels of classical random matrix models over the p-adic integers*, [arXiv:2603.12879](https://arxiv.org/abs/2603.12879) (March 2026): Hom-moments instead of Sur-moments, the main term counted by maximal isotropic subgroups (their Section 3), and the entropy-type error analysis (their Section 4). Their Theorems 1.7 and 1.10 give Wood's law for $G(n,\beta_n)$ with $\beta_n\in[c\log n/n,1-c\log n/n]$, $c>1$; their Remark 1.8 relates the threshold to connectivity and their Section 5 (Proposition 5.1) shows failure at $c=1$ through zero columns. For the complete host and $q=c\log n/n\le1/2$ with $c>1$ one has $\lambda_n\to0$, so the Theorem above contains their Theorem 1.7 in that range.
+- **Isolated vertices and connectivity.** The Poisson limit of the number of isolated vertices and $\Pr(\text{connected})\to e^{-e^{-c}}$ at $q=(\log n+c)/n$ are classical (Erdős–Rényi; see Bollobás, *Random Graphs*, 2nd ed., Theorem 7.3, as cited by Jung–Lee–Yu). For random subgraphs of hosts with minimum degree at least $(1/2+\epsilon)n$, Johansson, *On Hamilton cycles in Erdős–Rényi subgraphs of large graphs*, Random Structures Algorithms 57 (2020), [arXiv:1811.03501](https://arxiv.org/abs/1811.03501), proves the corresponding hitting-time and threshold statements for Hamiltonicity (see also Krivelevich, Lee and Sudakov, [arXiv:1201.2202](https://arxiv.org/abs/1201.2202)); the connectivity part of the Theorem is of the same kind and is not claimed as new here.
+- **Additive endpoints in neighbouring models.** Shen, [arXiv:2609.01413](https://arxiv.org/abs/2609.01413), proves universality under $n\alpha_n-\log n\to+\infty$ for nonsymmetric matrices over $\mathbb F_p$ (rational canonical forms), resolving the additive endpoint left open by Lee, [arXiv:2511.13070](https://arxiv.org/abs/2511.13070) ($c>1$); Shen, [arXiv:2612.14187](https://arxiv.org/abs/2612.14187) (9 December 2026), treats additive thresholds for $p$-adic root statistics. Neither treats symmetric matrices, Laplacians or the window $\lambda_n=O(1)$. Non-identically balanced (nonsymmetric) models appear in Lee and Park, [arXiv:2606.02180](https://arxiv.org/abs/2606.02180). Nguyen and Wood, [arXiv:2210.08526](https://arxiv.org/abs/2210.08526), list sparse random graphs as an open direction in their concluding remarks.
+
+What this writeup adds: the joint limit of the isolated set and the finite-prime part of the sandpile group throughout the additive window $\lambda_n=O(1)$, including the endpoint $\lambda_n\to0$ that Jung–Lee–Yu's $c>1$ condition does not reach, with the isolated vertices asymptotically independent of a Wood-distributed finite part; and the extension from the complete host to arbitrary deterministic hosts of minimum degree $(1/2+\epsilon)n$, for which Section 3 replaces the complete-host counting by a pruning argument. No earlier statement of these was found (searches recorded in the report); this is a negative search result, not a priority claim.
+
+## Reproducibility
+
+*Added in the verification campaign.* The proof uses no computation. The bundled script is a sanity check only (`SANITY-ONLY`): it verifies the exact finite-$n$ identity (2) for $H=\mathbb Z/2$ and the exact deletion identity behind (3) for $r=1,2,3$, on $K_n$ and on $K_n$ minus a matching, $n=4,5,6$, edge probabilities $1/2,1/3,1/5$, in exact integer arithmetic. It does not test any limit.
+
+```
+python3 projects/random-sandpiles-and-smith-laws/supporting/algebranew/check_window.py
+```
+
+Python 3, standard library only. Expected output, in about 0.3 s:
+
+```
+18 exact Fourier and 54 weighted isolation checks passed
+```

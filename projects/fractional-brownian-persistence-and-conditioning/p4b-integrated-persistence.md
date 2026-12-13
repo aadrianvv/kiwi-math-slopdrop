@@ -1,5 +1,7 @@
 # The one-sided persistence exponent of integrated fractional Brownian motion is asymmetric
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r024.md)
+
 Let $B_H$ denote standard fractional Brownian motion with Hurst index $0<H<1$, and put
 $$
  I_H(t)=\int_0^t B_H(u)\,du,\qquad
@@ -147,3 +149,14 @@ $$
 with an absolute $d>0$ small enough to ensure $R_B(ut)\ge R_A(t)$ there, whenever both parameters are sufficiently close to $1/2$ depending on $L$. On $t>L$ the possible deficit is at most $C\eta e^{-\lambda t}$ by (3). Thus (8) holds for $\epsilon=C'\eta e^{-(\lambda-\kappa)L}$ by (6), with $C'$ independent of $L$. Fix $L$ so large that $(1-C_J\epsilon)u\ge1+\delta/2$. Now (9) gives $\theta(A)-\theta(B)\ge \theta(B)\delta/2$, and $\theta(B)$ stays bounded below near $1/2$ by continuity. This proves the claimed local decrease and (1).
 
 See the [source comparison](supporting/fractional/integral-prior.md) for the conditional objection already raised in 2025.
+
+## Prior work and what is new
+
+* **Source question.** The one-sided hypothesis $`\theta(H)=H(1-H)`$ is hypothesis (3b) of [Molchan and Khokhlov, arXiv:math/0310413, p. 3](https://arxiv.org/pdf/math/0310413#page=3), first proposed in [arXiv:math/0212281](https://arxiv.org/abs/math/0212281) (J. Stat. Phys. 114, 2004), and restated as "Hypothesis" in [Molchan (2018), §1](https://arxiv.org/abs/1806.04949).
+* **Known ingredients.** The Lamperti identification of $`\theta(H)`$ with the stationary exponent, the existence of that exponent and $`\theta(1/2)=1/4`$ are standard ([Molchan 2018, §2](https://arxiv.org/abs/1806.04949); [Aurzada and Kilian, §1–2, (8)](https://arxiv.org/abs/2007.01254)). The covariance (2) is Molchan's (3.1). The non-strict inequalities $`\theta(H)\ge\theta(1-H)`$ and $`R_H\le R_{1-H}`$ for $`H<1/2`$ are [Molchan 2018, Propositions 1(a) and 2(a)](https://arxiv.org/abs/1806.04949); continuity of $`\theta`$ is [Aurzada and Kilian, Theorem 1](https://arxiv.org/abs/2007.01254). Slepian's inequality and Prékopa's log-concavity theorem are classical. A continuity-in-measure estimate of the same kind as (7), with a non-explicit modulus, is [Feldheim, Feldheim and Mukherjee, arXiv:2112.04820, Lemma 1.3 and Theorem 4](https://arxiv.org/abs/2112.04820).
+* **Conditional earlier refutation.** [Molchan, arXiv:2509.10265](https://arxiv.org/abs/2509.10265) (v1 12 September 2025 to v12 14 November 2026) proves the identity $`e(\alpha,H)=e(\alpha+2H-1,1-H)`$ and that $`\alpha\mapsto e(\alpha,H)`$ is non-increasing (Statement 1.3), and states in Consequence 1.4 (v12) that the hypothesis is ruled out *under the assumption* that this function is strictly decreasing; the abstract says the hypothesis is dispelled. No proof of that strictness is given there.
+* **What this writeup adds.** An unconditional proof of the strict inequality $`\theta(H)>\theta(1-H)`$ for all $`0<H<1/2`$, local Lipschitz continuity of $`\theta`$, and a linear strict decrease near $`1/2`$, which shows that $`\theta(H)\ne H(1-H)`$ at every $`H\ne1/2`$ in a neighbourhood of $`1/2`$. The new steps are the strict covariance bound (4)–(5), the linear exponent-loss bound (7), and the time-dilation argument of §4. It does not prove strict monotonicity of Molchan's $`e(\alpha,H)`$ in $`\alpha`$, and it does not decide the sign of $`\theta(H)-H(1-H)`$ away from $`1/2`$.
+
+## Reproducibility
+
+The proof uses no computation (computation role: none). The verification campaign recomputed (2), the series expansion of §2, the expansion at zero, (4), (5) and (6) numerically as a sanity check; that check is not bundled and the proof does not depend on it.

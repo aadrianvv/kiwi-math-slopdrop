@@ -4,12 +4,12 @@
 
 **86 contributions** across all shelves, including 54 standalone results and 1 project chapters.
 
-**✓** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
+A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
-| # | Result | ID | Status | ✓ |
+| # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 1. Signature results** (1) | | | |
-| **2.** | [Asymptotics for graphical partitions and dominance probabilities](../../results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md) | R007 | ⚙️ | [✓](../../review/PRIOR-WORK.md#novelty-r007) |
+| **2.** | [Asymptotics for graphical partitions and dominance probabilities](../../results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md) | R007 | ⚙️ | [✓](../../review/reports/r007.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (2) | | | |
 | **41.** | [The Brownian sheet constant in strong Bruhat comparability](../../results/enumerative-combinatorics/r034-strong-bruhat-comparability/PROOF.md) | R034 | ⬜ | - |
 | **42.** | [Sharp asymptotics for the number of distinct period sets of words](../../results/enumerative-combinatorics/r106-period-sets-of-words/PROOF.md) | R106 | ⚙️ | - |

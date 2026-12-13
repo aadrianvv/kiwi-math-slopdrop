@@ -1,5 +1,7 @@
 # A power-saving asymptotic for one-sided fractional Brownian survival
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r020.md)
+
 Let $0<H<1$ and let $B_H$ be the centered Gaussian process on $[0,\infty)$ with continuous paths and covariance
 $$
      \tfrac12(t^{2H}+s^{2H}-|t-s|^{2H}).
@@ -94,6 +96,15 @@ $$
      =T^{-\theta}\left(\langle h,f\rangle\langle g,1\rangle+
                             O_H(T^{-\delta})\right).
 $$
-The leading product is finite and strictly positive. Finally the exponent theorem of Molchan, or the two-sided logarithmic estimates of [Aurzada, Theorem 1](https://arxiv.org/pdf/1101.5072#page=2), gives $\theta=1-H$. This proves (1).
+The leading product is finite and strictly positive. Finally the exponent theorem of [Molchan (1999)](https://doi.org/10.1007/s002200050669), or the two-sided logarithmic estimates of [Aurzada, Theorem 1](https://arxiv.org/pdf/1101.5072#page=2), gives $\theta=1-H$. This proves (1).
 
 See the [extension to moving barriers and integer observations](supporting/fractional/moving.md) and [the scope and priority discussion](supporting/fractional/PRIOR.md).
+
+## Prior work and what is new
+
+* **Exponent and earlier bounds.** [Molchan (1999), Comm. Math. Phys. 205, 97–111](https://doi.org/10.1007/s002200050669) proved that the exponent is $1-H$, with $e^{\pm k\sqrt{\log T}}$ losses. [Aurzada (2011), Theorem 1](https://arxiv.org/pdf/1101.5072#page=2) reduced these to powers of $\log T$. [Aurzada, Guillotin-Plantard and Pène, Theorem 12, p. 13](https://arxiv.org/pdf/1606.00236#page=13) gave $cT^{-(1-H)}(\log T)^{-1/(2H)}\le p\le CT^{-(1-H)}$ for $1/2<H<1$. [Aurzada and Baumgarten (2013), p. 2](https://arxiv.org/pdf/1301.0424#page=2) record $p(T)\asymp T^{-(1-H)}$ as open.
+* **The rough range.** [Mönch, arXiv:2607.21374v2, Theorem B, (2.21)–(2.22), p. 5](https://arxiv.org/pdf/2607.21374v2#page=5) (v1 23 July 2026) proves $p(T)=(C_H+o(1))T^{-(1-H)}$ for $0<H<1/2$, with an explicit formula for $C_H$. For $H<1/2$ the equivalent in (1) is therefore known; (1) adds the relative remainder $O(T^{-\delta_H})$ there, but not a formula for $C_H$. At $H=1/2$ (1) is the reflection principle.
+* **Ingredients that are not new.** The stationary log-time (Lamperti) covariance is classical (see e.g. [Krug (1998), Markov Process. Relat. Fields 4, 509–516, zbMATH 1275424](https://zbmath.org/1275424)). Identifying a persistence rate with the leading eigenvalue of a killed transition operator is the approach of [Aurzada, Mukherjee and Zeitouni, arXiv:1703.06447](https://arxiv.org/abs/1703.06447) for Markov chains. The Jentzsch–Krein–Rutman theorem for compact operators with positive kernels, the Feldman–Hájek criterion for Gaussian densities and Cameron–Martin shifts are used as standard tools.
+* **What this writeup adds.** A compact Markov realization of the log-time process for every $0<H<1$, including the mixed-sign case $H>1/2$ via two filtered coordinates, a strictly positive Hilbert–Schmidt killed semigroup, and from it the equivalent with a positive constant and a relative power saving. For $1/2<H<1$ this also gives $p(T)\asymp T^{-(1-H)}$, which was not in the literature found by the campaign review. The [supporting note](supporting/fractional/moving.md) extends this to integer observations and barriers $\lvert b(t)\rvert\le Ct^{H-\epsilon}$ observed from time one.
+
+**Reproducibility.** The proof uses no computation and none is bundled.

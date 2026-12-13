@@ -1,6 +1,8 @@
 # A logarithmic variance enhancement for random harmonic polynomials
 
-Let $P,Q$ be independent copies of $\sum_{k=0}^n \sqrt{\binom nk} a_k z^k$ with independent standard circular complex Gaussian coefficients. Let $N$ be the number of zeros in $\mathbb C$ of $P+\overline Q$. In the equal-degree Li–Wei model, [Hauenstein, Lerario, Lundberg and Mehta (2014), p. 3 and §2.2](https://arxiv.org/pdf/1406.5523#page=3) conjectured $\operatorname{Var}N=\Theta(n^2)$.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r037.md)
+
+Let $P,Q$ be independent copies of $\sum_{k=0}^n \sqrt{\binom nk} a_k z^k$ with independent standard circular complex Gaussian coefficients. Let $N$ be the number of zeros in $\mathbb C$ of $P+\overline Q$. In the equal-degree Li–Wei model, [Hauenstein, Lerario, Lundberg and Mehta (2014), p. 3 and §2.2](https://arxiv.org/pdf/1406.5523#page=3) conjectured $\operatorname{Var}N=\Theta(n^2)$. (Their model takes $q$ with the binomial weights of its own degree $m$; this is the case $m=n$. The common scale of the coefficients does not affect $N$.)
 
 **Theorem.** For an absolute $c>0$ and all sufficiently large $n$,
 $$
@@ -82,3 +84,11 @@ $$
                    \asymp \sqrt n\log n.
 $$
 Cauchy–Schwarz proves the variance bound.
+
+## Prior work and what is new
+
+The model and the mean $\mathbf EN\sim\pi n^{3/2}/4$ are due to [Li and Wei (2009)](https://doi.org/10.1090/S0002-9939-08-09555-5) (as recalled in equation (4) of the 2014 paper); the one-point intensity $nL/2$ above integrates to this mean. The conjecture $\operatorname{Var}N=\Theta(n^2)$ for $m=n$ was made from certified computations (1000 trials per degree) by [Hauenstein, Lerario, Lundberg and Mehta](https://arxiv.org/abs/1406.5523) (p. 3 and §2.2; Experimental Mathematics 24 (2015), 133–141). The one- and two-point Kac–Rice formulas, the Hermite (Wiener chaos) expansion $\mathbf E H_4(X)H_4(X')=24\rho^4$, and the Bézout bound $n^2$ on the number of isolated zeros (recalled on p. 1 of the 2014 paper, with [Wilmshurst, Proc. Amer. Math. Soc. 126 (1998), 2077–2081](https://doi.org/10.1090/S0002-9939-98-04315-9)) are standard and used as such. A search on 12 December 2026 (arXiv, the works citing the 2014 paper, Zenodo, web) found no earlier computation of the order of this variance; see the [literature notes](harmonic-prior.md). What this writeup adds: the lower bound $\operatorname{Var}N\ge cn^2\log n$, by correlating $N$ with a fourth-chaos functional with radial weight $|z|$ on $1\le|z|\le n^{1/4}$, and the matching upper bound $O(n^2\log n)$ in the [companion](harmonic-upper.md). Together they show that the variance has order $n^2\log n$, so the conjectured $\Theta(n^2)$ does not hold.
+
+## Reproducibility
+
+The proof uses no computation and the folder has no code. The algebraic constants ($J=3a^2-3ab-\tfrac38b^2$, the $\chi_3$ moments $3/2$ and $45/8$, the average $9/128$, and $\int A^4d\sigma=1/(2n+1)$) were rechecked symbolically in the verification campaign; see the [review report](../../../review/reports/r037.md).

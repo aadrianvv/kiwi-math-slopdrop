@@ -4,9 +4,9 @@
 
 **17 contributions** in overall rank order.
 
-**✓** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../README.md#reading-the-tables)
+A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../README.md#reading-the-tables)
 
-| # | Result | ID | Status | ✓ |
+| # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 8. Strong specialized results** (5) | | | |
 | **269.** | [A bijection for strong digraphs and cycles of tournaments](../bijections-and-methods/wave-10-2-gessel-strong-digraph-cycle-bijection/PROOF.md) | W10.2 | ⚙️ | [✓](../review/reports/wave-10-2.md#5-prior-work) |

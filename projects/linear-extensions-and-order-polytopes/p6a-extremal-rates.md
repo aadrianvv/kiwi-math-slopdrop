@@ -1,5 +1,7 @@
 # Sharp exponential rates for linear extensions at all comparability densities
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r012.md)
+
 For a fixed $0<\delta<1$ and a poset $P$ on $n$ elements, let $e(P)$ count linear extensions and $m(P)$ comparable unordered pairs. As in [McDiarmid, Penman and Iliopoulos, §1 and §7](https://arxiv.org/pdf/1603.02901v3), put
 $$
  f^+(n,\delta)=\max_{m(P)\ge\delta\binom n2}e(P),
@@ -18,6 +20,21 @@ See the [finite degree inequalities and exact equality cases](p6d-degree-bounds.
 For relative errors tending to zero, see [the sharp volume upper bound](p6b-relative-asymptotics.md), [reciprocal densities](supporting/extensions/reciprocal.md), [three or more unequal parts](supporting/extensions/profile.md), [two unequal parts](supporting/extensions/two.md) and [additional sources](supporting/extensions/prefactor-prior.md). Together they give multiplicative asymptotics for both extrema at every fixed interior density.
 
 All logarithms are natural. Let $h(x)$, $0<x\le 1$, denote the minimum Shannon entropy of a finite probability vector of collision probability $x$, meaning the sum of its squared masses.
+
+## Statement
+
+*(Added in the verification campaign; it collects what the sections below prove.)* Posets are finite, $e(P)$ is the number of linear extensions of $P$ and $m(P)$ the number of comparable unordered pairs. For a graph $G$ on $n$ vertices, $K(G)$ is the clique-constrained body and $S(G)$ the stable set polytope defined in the section "From entropy to a graph", and $|\cdot|$ is volume. $h$ is given explicitly by (1).
+
+1. **Posets.** For every fixed $0<\delta<1$, with $f^\pm$ as above (the definitions of McDiarmid, Penman and Iliopoulos, arXiv:1603.02901v3, p. 2),
+```math
+ \lim_{n\to\infty}\Big(\frac{f^+(n,\delta)}{n!}\Big)^{1/n}=e^{-h(1-\delta)},
+ \qquad
+ \lim_{n\to\infty} f^-(n,\delta)^{1/n}=e^{h(\delta)}.
+```
+2. **Graphs.** For every graph $G$ on $n$ vertices and every $x\in K(G)$, $-\frac1n\sum_i\log x_i\ge h(1-2|E(G)|/n^2)$. If $0<p<1$ and $\limsup_n(1-2|E(G_n)|/n^2)\le p$, then $\limsup_n|K(G_n)|^{1/n}\le e^{-h(p)}$, which is (4). Consequently, for any graphs $G_n$ with $|E(G_n)|/\binom n2\to\delta\in(0,1)$, $\limsup|K(G_n)|^{1/n}\le e^{-h(1-\delta)}$ and $\liminf(n!\,|K(G_n)|)^{1/n}\ge e^{h(\delta)}$. The same bounds hold with $S(G_n)$ in place of $K(G_n)$, and all four are attained by comparability graphs.
+3. **Source conjectures.** Since $h(1/k)=\log k$, Conjecture 13(a) of McDiarmid, Penman and Iliopoulos (arXiv v3, §7, p. 18) holds. Their Conjecture 12(a), $(f^+(n,1/k)/n!)^{1/n}\to1-1/k$, holds for $k=2$; for $k\ge3$ the limit at density $1/k$ is $e^{-h(1-1/k)}<1-1/k$ (for $k=3$, about $0.597$), while the value $1-\delta$ is the limit at the density $\delta=1-1/k$ of their balanced antichain example $\tilde A(n,k)$. The parts (b) of both conjectures (exact extremality) are not addressed here.
+
+Stability (which near-extremal posets and graphs occur) is in the supporting note [stability.md](supporting/extensions/stability.md), not in this file.
 
 ## The scalar inequality
 
@@ -157,3 +174,17 @@ To attain the upper rate, take the probability masses of (1) at fixed $0<x<1-\de
 In particular $h(p)=-\log p$ exactly when $1/p$ is integral by equality in Jensen. Thus Conjecture 13(a) holds, and the expression in Conjecture 12(a) holds at the balanced antichain example's density $1-1/k$, but at its printed density $1/k$ only for $k=2$.
 
 In the separate regime of a linear number of comparisons see [the Fishburn–Trotter problem](p6c-fishburn-trotter.md).
+
+## Prior work and what is new
+
+*(Added in the verification campaign.)*
+
+- **Source.** C. McDiarmid, D. Penman and V. Iliopoulos, [Linear extensions and comparable pairs in partial orders](https://doi.org/10.1007/s11083-017-9439-y), *Order* 35 (2018) 403–420, [arXiv:1603.02901](https://arxiv.org/abs/1603.02901). Their Theorem 1 gives only constants $c_1(\delta)<(f^+(n,\delta)/n!)^{1/n}<c_2(\delta)$ and $c_3(\delta)<f^-(n,\delta)^{1/n}<c_4(\delta)$. §7 of v3 (p. 18) asks whether the $c_i(\delta)$ can be improved, states Conjectures 12 and 13 for $\delta=1/k$, and suggests studying clique-polytope volumes for other graph classes. The parameter slip in 12(a) is described in [PRIOR.md](supporting/extensions/PRIOR.md).
+- **Scalar inequality (1).** That the minimum Shannon entropy at a given index of coincidence (collision probability) is attained by $k$ equal masses and one smaller mass, i.e. a mixture of the uniform distributions on $k$ and $k+1$ points, is due to P. Harremoës and F. Topsøe, [Inequalities between entropy and index of coincidence derived from information diagrams](https://doi.org/10.1109/18.959272), *IEEE Trans. Inf. Theory* 47 (2001) 2944–2960; it is restated as Theorem 1 of P. Harremoës, [Joint range of Rényi entropies](https://arxiv.org/abs/0904.2477) (arXiv v1, 2009; Kybernetika). The proof of (1) given here is a short self-contained one.
+- **Volume identities (5).** $e(P)/n!=|K(G)|=|S(G)|$ for the comparability graph is Stanley's chain-polytope theorem, R. P. Stanley, [Two poset polytopes](https://doi.org/10.1007/BF02187680), *Discrete Comput. Geom.* 1 (1986) 9–23. The inequality $|K||K^\circ|\ge1/n!$ for anti-blocking bodies is J. Saint-Raymond, *Sur le volume des corps convexes symétriques*, Séminaire d'Initiation à l'Analyse (1980/81); it is stated as Theorem 4.1 of S. Artstein-Avidan, S. Sadovsky and R. Sanyal, [Geometric inequalities for anti-blocking bodies](https://arxiv.org/abs/2008.10394). The same combination (Stanley's chain polytope, the anti-blocking dual of a stable set polytope, and Saint-Raymond's inequality) is the geometric proof of Sidorenko's inequality $e(P)e(\bar P)\ge n!$ by B. Bollobás, G. Brightwell and A. Sidorenko, [Geometrical techniques for estimating numbers of linear extensions](https://doi.org/10.1006/eujc.1999.0299), *European J. Combin.* 20 (1999) 329–335, as presented in §6 of Artstein-Avidan, Sadovsky and Sanyal.
+- **Containers.** The hypergraph container method is due to J. Balogh, R. Morris and W. Samotij, [arXiv:1204.6530](https://arxiv.org/abs/1204.6530), and D. Saxton and A. Thomason, [arXiv:1204.6595](https://arxiv.org/abs/1204.6595). Only a weak dense version is needed, and it is proved directly above.
+- **What is new here.** No earlier work determining these limits was found (searches recorded in the [review report](../../review/reports/r012.md)). The new steps are the mixture inequality (2), its application to a random tight clique, which gives the sharp edge-density bound $-\frac1n\sum_i\log x_i\ge h(1-2|E(G)|/n^2)$ on $K(G)$ for every graph, and the conversion of this pointwise bound into the volume bound (4) by quantized clique hypergraphs, containers and sampling of bounded induced subgraphs. Together with the known identities (5) these give both exponential rates at every fixed interior density, confirm Conjecture 13(a), and evaluate the rate in Conjecture 12(a).
+
+## Reproducibility
+
+No computation is used in the proof (computation role: none). The proof is entirely analytic and nothing needs to be replayed.

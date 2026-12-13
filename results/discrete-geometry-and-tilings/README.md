@@ -4,17 +4,17 @@
 
 **59 contributions** across all shelves, including 23 standalone results and 18 project chapters.
 
-**✓** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
+A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
-| # | Result | ID | Status | ✓ |
+| # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 1. Signature results** (1) | | | |
-| **4.** | [Valtr’s large-hole conjecture in even dimensions](../../results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md) | R052 | ✅ | [✓](../../review/PRIOR-WORK.md#novelty-r052) |
+| **4.** | [Valtr’s large-hole conjecture in even dimensions](../../results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md) | R052 | ✅ | [✓](../../review/reports/r052.md#5-prior-work) |
 | | **Tier 2. Landmark results** (2) | | | |
 | **19.** | [Every period sequence is realized by a convex rational polytope](../../results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md) | W3.7 | ✅ | [✓](../../review/reports/wave-3-7.md#5-prior-work) |
-| **20.** | [A uniform bound for quantitative lattice Helly numbers](../../projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p9a) |
+| **20.** | [A uniform bound for quantitative lattice Helly numbers](../../projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ⬜ | [✓](../../review/reports/r005.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (1) | | | |
-| **22.** | [Prescribing Ehrhart coefficient fluctuations and face indices together](../../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) | R001 | ⚙️ | [✓](../../review/PRIOR-WORK.md#novelty-r001) |
+| **22.** | [Prescribing Ehrhart coefficient fluctuations and face indices together](../../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) | R001 | ⚙️ | [✓](../../review/reports/r001.md#5-prior-work) |
 | | **Tier 4. Flagships** (9) | | | |
 | **46.** | [Prime-group colorful partition theorem](../../projects/colorful-convex-partitions/02-prime-groups.md) | P1a | 🟡 | [✓](../../review/reports/p1a.md#5-prior-work) |
 | **64.** | [Six coplanar points on smooth manifolds in dimension five](../../projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) | P13a | ⚙️ | - |

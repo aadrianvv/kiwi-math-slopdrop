@@ -4,12 +4,12 @@
 
 **82 contributions** in overall rank order.
 
-**✓** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../README.md#reading-the-tables)
+A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../README.md#reading-the-tables)
 
-| # | Result | ID | Status | ✓ |
+| # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 2. Landmark results** (1) | | | |
-| **17.** | [Higher-order terms for extra cube vertices in random spans](../partials/r042-extra-cube-vertices-in-random-spans/PROOF.md) | R042 | ⬜ | [✓](../review/PRIOR-WORK.md#novelty-r042) |
+| **17.** | [Higher-order terms for extra cube vertices in random spans](../partials/r042-extra-cube-vertices-in-random-spans/PROOF.md) | R042 | ⬜ | [✓](../review/reports/r042.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (1) | | | |
 | **39.** | [A larger lower bound for gaps between sums of two squares](../partials/r078-gaps-between-sums-of-two-squares/PROOF.md) | R078 | ⚙️ | - |
 | | **Tier 4. Flagships** (4) | | | |

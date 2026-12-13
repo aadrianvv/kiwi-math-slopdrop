@@ -2,6 +2,8 @@
 
 Research draft, 12 December 2026. This argument uses a restricted moment theorem of Singhal. The new step for the conjecture is to retain degree parity **inside** that moment computation. Section 3 gives a stronger result retaining both degree vectors. Section 5 shows why knowing the rank distribution separately would be insufficient.
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r092.md)
+
 ## 1. Statement
 
 Let $1/2<\alpha\le1$, $m=\lceil\alpha n\rceil$, $N=n+m$. Take the Laplacian $L$ of the complete bipartite graph with independent identically distributed edge weights in $\mathbb Z_2$, each parity having positive probability, with a fixed law. Put
@@ -82,7 +84,7 @@ $$
  B(g,h)=(\phi_g-\phi_0)(h)=-(\psi_h-\psi_0)(g),
  \qquad B(g,g)=(\psi_0-\phi_0)(g).
 $$
-Thus $B$ is biadditive and its diagonal is additive, equivalently $B(g,h)=-B(h,g)$. Conversely any such form and arbitrary $\phi_0$ reconstruct the pattern. The forms number $M(H)$ since they are characters of the tensor square modulo $g\otimes h+h\otimes g$ (S Section 2.2).
+Thus $B$ is biadditive and its diagonal is additive, equivalently $B(g,h)=-B(h,g)$. Conversely any such form and arbitrary $\phi_0$ reconstruct the pattern. The forms number $M(H)$ since they are characters of the tensor square modulo $g\otimes h+h\otimes g$ (S Section 2.2 defines this quotient $\Delta^2H$ and notes $|\Delta^2H|=M(H)$ at $p=2$; the resulting count $|H|\,|\Delta^2H|$ of patterns is S Proposition 4.1(2), proved in S Section 4.2).
 
 Multiplying (3) after averaging by $|H|^{N-1}$ now proves (2), since $|\mathcal D|=|R|^{N-1}$. For trivial $H$ all patterns have constant degree character as asserted.
 
@@ -130,6 +132,24 @@ $$
 Indeed for $k=0$ the prefactor vanishes. For $k\ge1$ the entire series $C(z)=\sum c_t z^t$ satisfies $C(z)=(1-z)C(qz)$ by its coefficient recursion, so $C(2^{k-1})=0$. Induction over subgroups gives zero surjection moments too.
 
 FKSW (1.1) gives $\nu(A_{t,j})\gg_j q^{\binom{t+1}2}$ for each fixed $j\ge1$, since the partition $(j,1^t)$ has $n(\lambda)=\binom{t+1}2$ and size $t+j$. Meanwhile $q^t|c_t|\ll q^{\binom{t+1}2}$. Consequently arbitrary sufficiently small finite linear combinations of the $\sigma_j$ may be added to $\nu$ while preserving nonnegativity. They are linearly independent by their distinct higher exponents. This explains the need for the extra information extracted in Section 2.
+
+## Prior work and what is new
+
+- **Source.** The theorem is the $p=2$ case of [FKSW, Conjecture 1.3](https://arxiv.org/abs/2607.08607v1) (posed for every prime $p$, $1/p<\alpha\le1$, $0<u<1$; the $p=2$ law is $2^{l(\lambda)-1}P^{\rm Sym}_{\infty,2}(\lambda)$, equal to $\nu$ above). The two laws $\nu_0,\nu_1$ are the endpoint members $\alpha=\pm1$ of the family $P^{M,(1)}_{2,\alpha}$ of FKSW Section 1.5, whose common moments are FKSW Theorem 1.10.
+- **Imported from [Singhal (S)](https://arxiv.org/abs/2607.10056v1)** (arXiv v1, 11 July 2026, ε-balanced weights, which at $p=2$ means both parities have positive probability): the restricted moments (Proposition 2.3, valid for all $p$, with Lemma 9.8 for $\Pr(E)\to1$); the main-term estimate for codes uniformly in the degree-parity vector (Proposition 6.2); the exact rank-parity identity (Proposition 7.2); the pattern count (Proposition 4.1(2)). S proves the odd-prime case (Theorems 1.4 and 1.7) and the 2-rank law (Theorems 1.6 and 1.8, via Proposition 2.6 and Corollary 2.12 of Wood's ICM survey, arXiv:2301.09687, as cited by S), and states on p. 10 that it could not decide whether these data determine the law at $p=2$. The Fourier set-up of Section 3 follows S Sections 2.4–2.5 and Wood (arXiv:1402.5149).
+- **Fixed-parity determinacy.** [Mészáros, Theorem 8.7 and Lemma 8.3(1)](https://arxiv.org/abs/1806.03736v4) proves the analogous determinacy for odd rank (moments $2^{r(H)}|\wedge^2H|$, groups of exponent dividing $a$), by interpolating with an entire function vanishing at $2^j$ for odd $j>b_1$. Section 4 gives a self-contained Jensen-formula version for either parity.
+- **Section 5** uses Euler's identity $\sum_t c_t z^t=(z;q)_\infty$ (the $q$-binomial theorem).
+- **What is new here.** Splitting Singhal's restricted moment by the degree-parity vector, so that each rank parity separately has moments $M(H)$, and the fixed-parity determinacy for both parities, which together prove the $p=2$ case; the joint law with all degree residues modulo $2^a$ (Section 3); and the construction of Section 5 showing that the moments and the whole rank law do not determine the group law, which answers the question raised on S p. 10 in the negative. No earlier statement of these was found (see the review report).
+
+## Reproducibility
+
+The proof does not use computation; `supporting/algebranew/check.py` is a sanity check (role ⚙️). Run from the repository root with Python 3 and the standard library only:
+
+```
+python3 projects/random-sandpiles-and-smith-laws/supporting/algebranew/check.py
+```
+
+It prints fifteen lines `<moduli> <degree modulus> normalized patterns <#> constant <#>`, the last being `(2, 4) 8 normalized patterns 2048 constant 64`, and exits 0 (about 2–4 s). Each `constant` value equals $|H|\,M(H)$, the count of Section 3 after removing the common degree character.
 
 ## Scope of the checks
 

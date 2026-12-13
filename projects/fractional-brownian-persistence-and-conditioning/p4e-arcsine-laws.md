@@ -1,5 +1,7 @@
 # Endpoint laws for three fractional Brownian functionals
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r028.md)
+
 Let $B$ be standard fractional Brownian motion of index $0<H<1$ on $[0,1]$. Put
 $$
      M=\arg\max_{[0,1]} B,\qquad
@@ -109,6 +111,18 @@ $$
  x^{-H}(B(1-x+xt)-B(1-x))=W(t)+r(t)V,\qquad 0\le t\le1,
 $$
 where $W$ is independent of $V$. The left side has the law of $B$ on $[0,1]$. By the covariance formula $\|r\|_\infty=O(x^{1-H}+x^H)$ since $(1-x+xt)^{2H}-(1-x)^{2H}=O(x)$. The event of a zero is exactly that $-V$ belongs to the range of $x^H W/(\sigma+x^H r)$. For small $x$ the denominator is uniformly positive. The expected range length of $W/(\sigma+x^H r)$ differs from that of $B$ by $O(x^{1-H}+x^H)$, by the above coupling in expected supremum norm, and its supremum norm has uniformly bounded third moment. Integrating the normal density over the random interval therefore gives the probability formula by Taylor's theorem at zero and symmetry. For the density, $1-2Q(t)$ is concave in $t=-\log(1-x)$, so take difference quotients with step $t^{1+\delta/2}$ using the probability formula with error exponent $\delta$, reducing the exponent if necessary.
+
+## Prior work and what is new
+
+* **Exponent and logarithmic bounds.** For all three functionals the exponent $`1-H`$ is [Molchan, 1999, Theorem 2](https://doi.org/10.1007/s002200050669), with bounds $`x^{1-H}e^{\pm c\sqrt{|\log x|}}`$ as quoted in [Aurzada and Baumgarten, 2013, p. 10](https://arxiv.org/pdf/1301.0424#page=10). Their Proposition 8, (20)–(23), improves these to $`x^{1-H}|\log x|^{\pm c}`$, and their (24) is the last-zero/sign-persistence identity used in §2.
+* **Scaling predictions.** [Delorme and Wiese, 2015](https://arxiv.org/abs/1507.06238), [Sadhu, Delorme and Wiese, 2017](https://arxiv.org/abs/1706.01675) and [Sadhu and Wiese, 2021, §IV, Eqs. (36)–(38) and (51)–(56)](https://arxiv.org/abs/2103.09032) predict, by perturbation theory and scaling, densities of order $`x^{-H}`$ at $`0`$ for all three times and of order $`(1-x)^{H-1}`$ at $`1`$ for the last zero. The results above prove these endpoint powers.
+* **The argmax density.** A spectral-type representation of the argmax density for self-similar processes with stationary increments, with bounds on it and its derivatives, is in [Shen, arXiv:1604.04645, Theorems 3.5–3.6 and Remark 3.8](https://arxiv.org/abs/1604.04645). Uniqueness of the maximiser is classical ([Kim and Pollard, 1990, Lemma 2.6](https://doi.org/10.1214/aos/1176347498), as cited by Aurzada and Baumgarten). §1 gives a short proof. [Mönch, arXiv:2607.21374v2](https://arxiv.org/abs/2607.21374) studies the local structure at the maximiser for $`H<1/2`$ but gives no endpoint law for its location.
+* **Method.** The proofs use the killed-semigroup spectral analysis of the [one-sided](p4a-one-sided-survival.md) and [two-sided](p4f-two-sided-survival.md) chapters. The double-test exponent one comes from [Aurzada and Buck, Theorem 1](https://arxiv.org/pdf/1710.05777#page=3). The occupation-density proof uses a Gaussian change of measure under a time reparametrization and an integration by parts in the time-change direction.
+* **What is new here.** No earlier match was found for: the equivalents $`c_Ux^{1-H}(1+O(x^\delta))`$ with a power saving, the corresponding density equivalents, the spectral formula (3) for $`f_M`$ with the relative grid local limit (4), the smoothness of $`f_A`$ with differentiated asymptotics, and the last-zero law at the endpoint $`1`$ with the explicit constant $`D_H`$. The constants $`c_U`$ are not identified.
+
+## Reproducibility
+
+The proofs use no computation and no checks are bundled.
 
 See the [source comparison](supporting/fractional/bilateral-prior.md).
 

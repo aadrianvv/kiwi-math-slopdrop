@@ -1,5 +1,7 @@
 # The polynomial scale of the Erdős–Straus prime-support problem
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r015.md)
+
 In [Erdős, *Some applications of graph theory to number theory* (1970)](https://users.renyi.hu/~p_erdos/1970-20.pdf), pp. 138–144, let $f(k,n)$ be the least $r$ such that every set of $k$ distinct positive integers at most $n$ contains more than $r$ integers supported on a common set of $r$ primes. We will obtain an upper bound with an exact number of primes independent of the family. A small witness need not obviously extend to a prescribed larger size.
 
 Erdős treats $k=\pi(n)+1$ with Straus, as well as $k\sim cn$. On p. 144 just after (31) he asks about $\pi(n)+1<k=o(n)$. This is [Erdős problem 983, general part](https://www.erdosproblems.com/983). Priority for some companion estimates at and below the cube-root scale [remains unresolved](supporting/support/PRIORITY.md#possible-overlap-on-small-excess).
@@ -23,6 +25,8 @@ $$
  \end{cases}
 $$
 Here $D=2/3-\theta$ up to $\theta=7/12$. The two terms in the middle cross at $7/15$. All boundary values follow by continuity and monotonicity in $k$, so in upper and lower bounds we can assume $t=\lfloor n^\theta\rfloor$ away from boundaries. The $\theta=1$ lower bound is trivial by taking a family without 1. For $1\le t=o(n^{1/3}/\log n)$, the [sharp leading term](supporting/support/sharp.md) is $f(\pi(n)+t,n)\sim2\pi(\sqrt n)$.
+
+**Precise statement.** Here $f(k,n)$ is taken in Erdős's convention (1970, p. 138), which is also that of the Formal Conjectures statement: the least $r$ such that every $A\subseteq\{1,\dots,n\}$ with $|A|=k$ has a set of exactly $r$ primes supporting more than $r$ elements of $A$. The theorem asserts: for every sequence $k=k(n)$ with $\pi(n)<k=o(n)$ and $\log t/\log n\to\theta\in[0,1]$, where $t=k-\pi(n)$, we have $\log f(k,n)/\log n\to B(\theta)$. The upper bounds below produce exactly $r$ primes, and each lower-bound family admits no set of at most $s$ primes supporting more of its elements than primes. Hence the same statement holds for the minimum-support reading $\max_A\min\{|S|:|A[S]|>|S|\}$ used in the forum discussion of problem 983.
 
 The following supplements go beyond polynomial exponents. Put $L=\log n$, $J=\log L$, $U=\log(n/t)$ and $W=\sqrt{LJ}$.
 
@@ -137,3 +141,19 @@ Separately, [the near-full threshold](p16b-deletion-thresholds.md) gives the asy
 At $A=\pi(n^{1/3})$ and $S=\pi(\sqrt n)$ the [threshold result](supporting/support/threshold.md) gives $f=o(S)$ precisely when $z=t/A\to\infty$. The [crossover argument](supporting/support/crossover.md) gives $f=S z^{-9/4+o(1)}$ for diverging $z\le n^{2/15}$.
 
 The upper and lower bounds there differ by at most a constant times $\log z$. For $v=\log_n(t\log n)$ in $[7/15,1-\epsilon]$, the [remaining polynomial scales](supporting/support/later-scales.md) satisfy $n^{D(v)}/\log n\ll_\epsilon f\ll_\epsilon n^{D(v)}$.
+
+## Prior work and what is new
+
+*Source and known endpoints.* The definition, the case $k=\pi(n)+1$ (joint with Straus, (10)), the case $k\sim cn$ ((11), proved via (23) and (31)) and the invitation to study $\pi(x)+1<k=o(x)$ (p. 144, after (31)) are in [Erdős 1970](https://users.renyi.hu/~p_erdos/1970-20.pdf). The upper bound $2\pi(\sqrt n)+1$ and monotonicity in $k$ are also Erdős–Straus; together they give the upper half of the case $\theta\le1/3$. The alternating ordering of primes used in [the sharp supplement](supporting/support/sharp.md) is theirs (pp. 139–140).
+
+*Ingredients.* The short-bicycle bound is a version of the irregular Moore bound of N. Alon, S. Hoory and N. Linial, *The Moore bound for irregular graphs*, Graphs Combin. 18 (2002), 53–57. The thinning lemma uses Harris's correlation inequality for decreasing events (T. E. Harris, 1960). The random $r$-subset lower bound is the standard first-moment count for small Hall obstructions in random uniform hypergraphs; compare the batch-code papers of [Balachandran and Bhattacharya](https://arxiv.org/abs/1206.1996) and [Bujtás and Tuza](https://arxiv.org/abs/1309.6506). Paths of semiprimes closed by singleton primes also appear in the forum exposition of part (i) (Sothanaphan, [post of 19 May 2026](https://www.erdosproblems.com/forum/thread/983)).
+
+*Earlier estimates in the same range.* Woett's forum post of 8 October 2025 in [the problem thread](https://www.erdosproblems.com/forum/thread/983) asserts $f(k,n)=(4+o(1))\sqrt n/\log n$ for all $\pi(n)<k<(3/2+o(1))n/\log n$. That would give $B(\theta)=1/2$ for every $\theta<1$ and contradicts the upper bound proved here for $\theta>1/3$. Its modified family contains, for two consecutive edges $pq,qs$ of the Erdős–Straus polygon, the five integers $pq,qs,2p,2q,2s$ on the four primes $2,p,q,s$, so its lower bound fails. The note linked in Liam Price's forum post of 30 April 2026 (GPT-5.5 Pro, *A Sharp Hall Obstruction*) gives, as described in [the source notes](supporting/support/PRIORITY.md), lower bounds of order $\sqrt n/(t\log n)$, i.e. exponent $1/2-\theta$, which is weaker than $B(\theta)$ for $\theta>0$.
+
+*Possible parallel work.* Search excerpts describe a working draft by M. Guillabert and C. Camelo dated 5 December 2026 (GitHub repository `max-otc/crx-erdos-983`, unreachable in December 2026). According to these excerpts it claims $f(\pi(n)+s,n)\sim2\pi(\sqrt n)$ if and only if $s=o(\pi(n^{1/3}))$, together with constant-factor bounds at $s=\pi(n^{1/3})$. That would cover the [small-excess equivalent](supporting/support/sharp.md) and part of the [threshold](supporting/support/threshold.md). The excerpts do not mention the polynomial exponent for $\theta>1/3$.
+
+*What is new here.* The exponent $B(\theta)$ for $1/3<\theta\le1$ (both the $(5-9\theta)/4$ chain branch and the $D(\theta)$ hypergraph branch, with matching upper bounds from the thinning lemma), and the order $f\asymp\sqrt n/\log n$ throughout $1\le t\le c\,n^{1/3}/\log n$. No earlier determination of these was found.
+
+## Reproducibility
+
+The proof uses no computation, and none is bundled.
