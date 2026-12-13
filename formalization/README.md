@@ -779,12 +779,13 @@ quantitative Helly bound to a vertex estimate for lattice polytopes.
 [Integral slices](KiwiLean/P9a/LatticeSlice.lean) and [parity](KiwiLean/P9a/LatticeParity.lean)
 supply the finite combinatorial steps. [The uniform induction](KiwiLean/P9a/UniformReduction.lean)
 derives the claimed bound for all positive dimensions and point counts
-from two geometric inputs: a total-point vertex estimate whose coefficient
-is eventually at most $2^d$, and an eventual polynomial-factor bound on
-the number of parallel lattice layers. Those geometric inputs are not
-established in this Lean checkpoint.
+from a total-point vertex estimate and a bound on parallel lattice layers.
+[The polynomial width theorem](KiwiLean/P9a/PolynomialWidth.lean) checks
+the latter directly: all $L$ lattice points lie on at most
+$17d^4 L^{1/d}$ parallel lattice hyperplanes. The remaining Lean input is
+the total-point vertex estimate with coefficient eventually at most $2^d$.
 
 ```bash
-lake build KiwiLean.P9a.UniformReduction
-lake env lean -DwarningAsError=true KiwiLean/P9a/UniformReduction.lean
+lake build KiwiLean.P9a.PolynomialWidth
+lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 ```
