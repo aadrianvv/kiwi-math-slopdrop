@@ -15,7 +15,7 @@ open Finset Function
 
 variable {V : Type} [Fintype V] {m : ℕ}
 
-private lemma resample (i : Fin m) (F : (Fin m → V) → ℝ) :
+lemma resample (i : Fin m) (F : (Fin m → V) → ℝ) :
     (Fintype.card V : ℝ) * (∑ f, F f) =
       ∑ f : Fin m → V, ∑ v : V, F (update f i v) := by
   let s (p : (Fin m → V) × V) := (update p.1 i p.2, p.1 i)

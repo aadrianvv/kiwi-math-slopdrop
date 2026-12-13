@@ -56,18 +56,21 @@ private theorem layer_sum {x : ℝ} (hx : 0 < x) {n : ℕ} (hn : 0 < n) (k : ℕ
 
 variable {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
 
-/-- A feasible apex and lower bounds on all coordinate facets give a
-lower bound on the grid counts of the entire graph. -/
-theorem grid_pyramid {G : SimpleGraph V} {x : V → ℝ}
-    (hx : ∀ i, 0 < x i) (hf : Feasible G x) {a : V → ℝ} (ha : ∀ i, 0 ≤ a i)
-    (hl : ∀ i, GridLower (dropVertex G i) (a i)) :
-    GridLower G ((∑ i, x i * a i) / Fintype.card V) := by
-  unfold GridLower at hl
+/-- Transfer lower bounds on the counts on the facets to the total count.
+This argument works for both clique and stable-set polytopes. -/
+theorem pyramid_count_lower {x a : V → ℝ} (hx : ∀ i, 0 < x i) (ha : ∀ i, 0 ≤ a i)
+    {C : V → ℕ → ℕ} {D : ℕ → ℕ} (hm : ∀ i, Monotone (C i))
+    (hpyr : ∀ k L : ℕ, (∑ i, ∑ t ∈ range (⌊(k:ℝ)*x i⌋₊+1),
+      C i (k - ⌊(t:ℝ)/x i⌋₊ + L)) ≤ D (k+L+Fintype.card V))
+    (hl : ∀ i, ∃ L : ℕ, ∀ k : ℕ,
+      a i * (k:ℝ)^Fintype.card {j : V // j ≠ i} ≤ (C i (k+L):ℝ)) :
+    ∃ L : ℕ, ∀ k : ℕ, ((∑ i, x i * a i) / Fintype.card V) * (k:ℝ)^Fintype.card V ≤
+      (D (k+L):ℝ) := by
   choose L hL using hl
   let M := univ.sup L
   refine ⟨M + Fintype.card V, fun k ↦ ?_⟩
   rw [← Nat.add_assoc]
-  refine le_trans ?_ (Nat.cast_le.mpr (pyramid hx hf k M))
+  refine le_trans ?_ (Nat.cast_le.mpr (hpyr k M))
   rw [div_eq_mul_inv, sum_mul, sum_mul, Nat.cast_sum]
   apply sum_le_sum
   intro i _
@@ -83,7 +86,16 @@ theorem grid_pyramid {G : SimpleGraph V} {x : V → ℝ}
       apply sum_le_sum
       intro t _
       rw [← hc]
-      refine (hL i _).trans (Nat.cast_le.mpr (card_le_card (grid_mono _ ?_)))
-      exact Nat.add_le_add_left hi _
+      exact (hL i _).trans (Nat.cast_le.mpr (hm i (Nat.add_le_add_left hi _)))
+
+/-- A feasible apex and lower bounds on all coordinate facets give a
+lower bound on the grid counts of the entire graph. -/
+theorem grid_pyramid {G : SimpleGraph V} {x : V → ℝ}
+    (hx : ∀ i, 0 < x i) (hf : Feasible G x) {a : V → ℝ} (ha : ∀ i, 0 ≤ a i)
+    (hl : ∀ i, GridLower (dropVertex G i) (a i)) :
+    GridLower G ((∑ i, x i * a i) / Fintype.card V) := by
+  exact pyramid_count_lower (C := fun i k ↦ (grid (dropVertex G i) k).card)
+    (D := fun k ↦ (grid G k).card) hx ha
+    (fun _ _ _ h ↦ card_le_card (grid_mono _ h)) (pyramid hx hf) hl
 
 end KiwiLean.P6a

@@ -25,9 +25,10 @@ All logarithms are natural. Let $h(x)$, $0<x\le 1$, denote the minimum Shannon e
 at every fixed interior density. It includes the [entropy minimum and its
 attainment](../../formalization/KiwiLean/P6a/Entropy.lean) and the [bounds
 for clique polytopes of arbitrary graphs](../../formalization/KiwiLean/P6a/GraphRates.lean).
-The [replay](../../formalization/replays/check-p6a.sh) covers these results.
-Stability and the statements about stable-set hulls for general graphs
-remain separate.
+The [stable-set bounds](../../formalization/KiwiLean/P6a/StableVolume.lean)
+use the [convex hull of independent-set indicators](../../formalization/KiwiLean/P6a/StableGridHull.lean).
+The [replay](../../formalization/replays/check-p6a.sh) also checks
+[stability](supporting/extensions/stability.md#the-finite-lean-proof).
 
 The formal proof counts points on a mesh of width $1/k$. For a
 clique polytope, [the inner and outer cube counts](../../formalization/KiwiLean/P6a/GridVolume.lean)
@@ -40,8 +41,8 @@ Add $\lfloor t x_j/x_i\rfloor+1$ to every other coordinate $j$.
 The resulting vector $z$ has $z_i/x_i$ as its unique minimum normalized
 coordinate, so different sections give disjoint images. The additive
 grid enlargement is bounded in terms of the dimension and disappears
-in the limit. This yields $n!|K(G)||K(\overline G)|\ge1$, which suffices
-for the lower extremal rate.
+in the limit. Applying the same injection to the stable-set grid on the
+complement gives the stronger product bound $n!|K(G)||S(\overline G)|\ge1$.
 
 ## The scalar inequality
 

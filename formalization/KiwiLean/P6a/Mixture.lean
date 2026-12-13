@@ -154,46 +154,42 @@ private lemma reduce (h : ℝ → ℝ) (x : ι → ℝ) (hs : 2 < s.card)
   · rw [sum_add_distrib, ← mul_sum, he, mul_zero, add_zero, hsum]
   · simp only [add_mul, mul_assoc, sum_add_distrib, ← mul_sum, heh, mul_zero, add_zero]
 
-variable (two : ∀ a b t : ℝ, 0 < a → a ≤ b → b ≤ 1 → 0 ≤ t → t ≤ 1 →
-  h (b - t^2 * (b - a)) ≤ t * h a + (1 - t) * h b)
-
-include two in
-private lemma small (hx : ∀ i ∈ s, x i ∈ Set.Ioc (0 : ℝ) 1)
-    (hp : ∀ i ∈ s, 0 ≤ p i) (hs : ∑ i ∈ s, p i = 1) (hc : s.card ≤ 2) :
-    h (pair s x p p) ≤ ∑ i ∈ s, p i * h (x i) := by
-  rcases Nat.eq_zero_or_pos s.card with hz | hz
-  · simp [card_eq_zero.mp hz] at hs
-  by_cases he : s.card = 1
-  · obtain ⟨i, rfl⟩ := card_eq_one.mp he
-    simp only [sum_singleton] at hs
-    simp [pair, hs]
-  obtain ⟨i, j, hij, hpair, hle⟩ :
-      ∃ i j, i ≠ j ∧ s = {i,j} ∧ x i ≤ x j := by
-    obtain ⟨i, j, hne, hpair⟩ := card_eq_two.mp (show s.card = 2 by omega)
-    rcases le_total (x i) (x j) with h | h
-    · exact ⟨i, j, hne, hpair, h⟩
-    · exact ⟨j, i, hne.symm, hpair.trans (pair_comm ..), h⟩
-  have hi : i ∈ s := by simp [hpair]
-  have hj : j ∈ s := by simp [hpair]
-  have hpj := hp j hj
-  simp [hpair, hij] at hs
-  have ht := two (x i) (x j) (p i) (hx i hi).1 hle (hx j hj).2 (hp i hi) (by linarith)
-  have heq : pair s x p p = x j - (p i)^2 * (x j - x i) := by
-    simp [pair, hpair, hij, max_eq_right hle, max_eq_left hle,
-      show p j = 1 - p i by linarith]
-    ring
-  rw [heq]
-  simpa [hpair, hij, show p j = 1 - p i by linarith] using ht
-
-include two in
-private lemma induction_step (anti : AntitoneOn h (Set.Ioc 0 1))
+/-- Collapse a law to two atoms while preserving the mean of an arbitrary
+observable and not increasing the expected maximum of two iid samples. -/
+theorem reduce_to_two (h : ℝ → ℝ) (s : Finset ι) (x p : ι → ℝ)
     (hx : ∀ i ∈ s, x i ∈ Set.Ioc (0 : ℝ) 1)
     (hp : ∀ i ∈ s, 0 ≤ p i) (hs : ∑ i ∈ s, p i = 1) :
-    h (pair s x p p) ≤ ∑ i ∈ s, p i * h (x i) := by
+    ∃ a b t : ℝ, 0 < a ∧ a ≤ b ∧ b ≤ 1 ∧ 0 ≤ t ∧ t ≤ 1 ∧
+      t * h a + (1-t) * h b = ∑ i ∈ s, p i * h (x i) ∧
+      b - t^2 * (b-a) ≤ ∑ i ∈ s, ∑ j ∈ s, p i * p j * max (x i) (x j) := by
+  rw [← pair_eq]
   induction s using Finset.strongInductionOn generalizing p with
   | _ s ih =>
     rcases le_or_gt s.card 2 with hc | hc
-    · exact small two hx hp hs hc
+    · rcases Nat.eq_zero_or_pos s.card with hz | hz
+      · simp [card_eq_zero.mp hz] at hs
+      by_cases he : s.card = 1
+      · obtain ⟨i, rfl⟩ := card_eq_one.mp he
+        simp only [sum_singleton] at hs
+        have hi := hx i (mem_singleton_self _)
+        refine ⟨x i, x i, 1, hi.1, le_rfl, hi.2, zero_le_one, le_rfl, ?_, ?_⟩ <;>
+          simp [pair, hs]
+      obtain ⟨i, j, hij, hpair, hle⟩ :
+          ∃ i j, i ≠ j ∧ s = {i,j} ∧ x i ≤ x j := by
+        obtain ⟨i, j, hne, hpair⟩ := card_eq_two.mp (show s.card = 2 by omega)
+        rcases le_total (x i) (x j) with h | h
+        · exact ⟨i, j, hne, hpair, h⟩
+        · exact ⟨j, i, hne.symm, hpair.trans (pair_comm ..), h⟩
+      have hi : i ∈ s := by simp [hpair]
+      have hj : j ∈ s := by simp [hpair]
+      have hpj := hp j hj
+      simp [hpair, hij] at hs
+      refine ⟨x i, x j, p i, (hx i hi).1, hle, (hx j hj).2, hp i hi, by linarith, ?_, ?_⟩
+      · simp [hpair, hij, show p j = 1 - p i by linarith]
+      · apply le_of_eq
+        simp [pair, hpair, hij, max_eq_right hle, max_eq_left hle,
+          show p j = 1 - p i by linarith]
+        ring
     obtain ⟨q, hq, hsum, hmean, hpair, j, hj, hz⟩ := reduce h x hc hp hs
     have erase (f : ι → ℝ) :
         ∑ i ∈ s.erase j, q i * f i = ∑ i ∈ s, q i * f i := by
@@ -204,10 +200,11 @@ private lemma induction_step (anti : AntitoneOn h (Set.Ioc 0 1))
       unfold pair
       rw [erase]
       exact sum_congr rfl fun i _ => congrArg (q i * ·) (erase _)
-    have hi := ih (s.erase j) (erase_ssubset hj)
+    have hi := ih (s.erase j) (erase_ssubset hj) q
       (fun i hi => hx i (mem_erase.mp hi).2) (fun i hi => hq i (mem_erase.mp hi).2) hsum'
     rw [hpair', erase, hmean] at hi
-    exact (anti (pair_mem hx hq hsum) (pair_mem hx hp hs) hpair).trans hi
+    obtain ⟨a,b,t,ha,hab,hb,ht,ht',he,hl⟩ := hi
+    exact ⟨a,b,t,ha,hab,hb,ht,ht',he,hl.trans hpair⟩
 
 end Mixture
 
@@ -220,8 +217,13 @@ theorem mixture {h : ℝ → ℝ} (anti : AntitoneOn h (Set.Ioc 0 1))
     (hx : ∀ i ∈ s, x i ∈ Set.Ioc (0 : ℝ) 1)
     (hp : ∀ i ∈ s, 0 ≤ p i) (hs : ∑ i ∈ s, p i = 1) :
     h (∑ i ∈ s, ∑ j ∈ s, p i * p j * max (x i) (x j)) ≤ ∑ i ∈ s, p i * h (x i) := by
-  rw [← Mixture.pair_eq]
-  exact Mixture.induction_step two anti hx hp hs
+  obtain ⟨a,b,t,ha,hab,hb,ht,ht',he,hl⟩ := Mixture.reduce_to_two h s x p hx hp hs
+  rw [← Mixture.pair_eq] at hl ⊢
+  have hm := Mixture.pair_mem hx hp hs
+  have ha' : a ≤ b - t^2 * (b-a) := by
+    linarith only [mul_le_mul_of_nonneg_right (pow_le_one₀ ht ht' (n := 2)) (sub_nonneg.mpr hab)]
+  exact (anti ⟨ha.trans_le ha', hl.trans hm.2⟩ hm hl).trans
+    ((two a b t ha hab hb ht ht').trans_eq he)
 
 end
 end KiwiLean.P6a

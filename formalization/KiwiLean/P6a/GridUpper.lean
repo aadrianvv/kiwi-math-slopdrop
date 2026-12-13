@@ -65,7 +65,7 @@ theorem gridUpper_of_cover {A : Finset (V → ℝ)} {b : ℝ}
     (hs.trans_lt (lt_add_of_pos_right b hε))] with k hk he
   exact (grid_count_cover hk hcover hpos).trans he.le
 
-private lemma polynomial_exp (K : ℕ) {ε : ℝ} (hε : 0 < ε) :
+lemma polynomial_exp (K : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ n : ℕ in atTop, ((n:ℝ)+1)^K ≤ exp ((n:ℝ)*ε) := by
   have h := (isLittleO_pow_exp_pos_mul_atTop K hε).bound (exp_pos (-ε))
   have hn := tendsto_atTop_add_const_right atTop (1:ℝ) tendsto_natCast_atTop_atTop

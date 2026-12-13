@@ -12,9 +12,9 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
     {x : V → ℝ} {w : Finset V → ℝ} {S T : Finset V}
 
-private def collision (x : V → ℝ) (S : Finset V) := ∑ i ∈ S, x i ^ 2
+def collision (x : V → ℝ) (S : Finset V) := ∑ i ∈ S, x i ^ 2
 
-private lemma collision_mem (l : TightLaw G x w) (hS : S ∈ support w) :
+lemma collision_mem (l : TightLaw G x w) (hS : S ∈ support w) :
     collision x S ∈ Set.Ioc (0 : ℝ) 1 := by
   have ht := (l.tight S (mem_filter.mp hS).2).2
   have hs : S.Nonempty := by
@@ -29,7 +29,7 @@ private lemma collision_mem (l : TightLaw G x w) (hS : S ∈ support w) :
 
 variable [DecidableRel G.Adj]
 
-private def absent (G : SimpleGraph V) [DecidableRel G.Adj] (i j : V) : ℝ :=
+def absent (G : SimpleGraph V) [DecidableRel G.Adj] (i j : V) : ℝ :=
   if ¬ G.Adj i j then 1 else 0
 
 private def overlap (G : SimpleGraph V) [DecidableRel G.Adj] (x : V → ℝ)
@@ -46,7 +46,7 @@ private lemma overlap_comm (G : SimpleGraph V) [DecidableRel G.Adj] (x : V → �
 
 /-- Insert i into the part of the clique adjacent to i. Tightness implies
 the remaining vertices carry at least the mass of i. -/
-private lemma outside (l : TightLaw G x w) (hT : T ∈ support w) (i : V) :
+lemma outside (l : TightLaw G x w) (hT : T ∈ support w) (i : V) :
     x i ≤ ∑ j ∈ T, x j * absent G i j := by
   obtain ⟨cl, ht⟩ := l.tight T (mem_filter.mp hT).2
   let A := T.filter (G.Adj i)
@@ -106,7 +106,7 @@ private lemma density_le (G : SimpleGraph V) [DecidableRel G.Adj] [Nonempty V] :
 
 /-- The expected maximum of two clique collision probabilities is at most
 the nonadjacency density. -/
-private lemma average_max [Nonempty V] (l : TightLaw G x w) :
+lemma average_max [Nonempty V] (l : TightLaw G x w) :
     let m := ∑ S ∈ support w, ∑ T ∈ support w,
       w S * w T * max (collision x S) (collision x T)
     0 < m ∧ m ≤ density G := by
@@ -123,6 +123,19 @@ private lemma average_max [Nonempty V] (l : TightLaw G x w) :
     exact mul_le_mul_of_nonneg_left (max_le (overlap_ge l S hT) h)
       (mul_nonneg (l.nonneg S) (l.nonneg T))
 
+omit [DecidableRel G.Adj] in
+/-- The expected profile evaluated at clique collision is bounded by the
+normalized negative log product of the primal vector. -/
+lemma average_profile {h : ℝ → ℝ} (l : TightLaw G x w) (p : Scalar.Profile h) :
+    (∑ S ∈ support w, w S * h (collision x S)) ≤
+      -(∑ i, log (x i)) / (Fintype.card V : ℝ) := by
+  rw [neg_div, ← l.support_average (fun i => log (x i)), ← sum_neg_distrib]
+  refine sum_le_sum fun S hS => ?_
+  rw [← mul_neg]
+  exact mul_le_mul_of_nonneg_left
+    (p.entropy_finset S x (fun i _ => (l.pos i).le) (l.tight S (mem_filter.mp hS).2).2)
+    (l.nonneg S)
+
 /-- The entropy of a random tight clique bounds the log product. -/
 theorem sum_log [Nonempty V] {h : ℝ → ℝ} (p : Scalar.Profile h) (l : TightLaw G x w) :
     ∑ i, log (x i) ≤ -(Fintype.card V : ℝ) * h (density G) := by
@@ -130,14 +143,7 @@ theorem sum_log [Nonempty V] {h : ℝ → ℝ} (p : Scalar.Profile h) (l : Tight
   have h₁ := p.anti ⟨hm, hd.trans (density_le G)⟩ ⟨hm.trans_le hd, density_le G⟩ hd
   have h₂ := p.mixture (support w) (collision x) w (fun _ hS => collision_mem l hS)
     (fun S _ => l.nonneg S) l.support_sum
-  have h₃ : (∑ S ∈ support w, w S * h (collision x S)) ≤
-      -(∑ i, log (x i)) / (Fintype.card V : ℝ) := by
-    rw [neg_div, ← l.support_average (fun i => log (x i)), ← sum_neg_distrib]
-    refine sum_le_sum fun S hS => ?_
-    rw [← mul_neg]
-    exact mul_le_mul_of_nonneg_left
-      (p.entropy_finset S x (fun i _ => (l.pos i).le) (l.tight S (mem_filter.mp hS).2).2)
-      (l.nonneg S)
+  have h₃ := l.average_profile p
   have hn : 0 < (Fintype.card V : ℝ) := Nat.cast_pos.mpr Fintype.card_pos
   have h₄ := (le_div_iff₀ hn).mp ((h₁.trans h₂).trans h₃)
   linarith only [h₄]

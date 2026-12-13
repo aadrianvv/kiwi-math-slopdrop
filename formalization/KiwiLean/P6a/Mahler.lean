@@ -86,26 +86,35 @@ private lemma grid_zero_dim (G : SimpleGraph V) (hn : Fintype.card V = 0) : Grid
   rw [hn, pow_zero, one_mul]
   exact Nat.one_le_cast.mpr (card_pos.mpr ⟨_, he⟩)
 
-private lemma by_dimension
+/-- Dimension induction for the clique grid paired with a second grid.
+The dual apex only needs to be a marginal vector of a tight clique law. -/
+theorem mahler_of_dual
+    (L : ∀ {W : Type} [Fintype W] [DecidableEq W], SimpleGraph W → ℝ → Prop)
+    (hz : ∀ {W : Type} [Fintype W] [DecidableEq W] (H : SimpleGraph W),
+      Fintype.card W = 0 → L H 1)
+    (hpyr : ∀ {W : Type} [Fintype W] [DecidableEq W] [Nonempty W]
+      {H : SimpleGraph W} {u v b : W → ℝ} {μ : Finset W → ℝ},
+      TightLaw H u μ → (∀ i, v i = ∑ S, if i ∈ S then μ S else 0) →
+      (∀ i, 0 < v i) → (∀ i, 0 ≤ b i) → (∀ i, L (dropVertex Hᶜ i) (b i)) →
+      L Hᶜ ((∑ i, v i * b i) / Fintype.card W))
     (n : ℕ) (hn : Fintype.card V = n) (G : SimpleGraph V) :
-    ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ GridLower G a ∧ GridLower Gᶜ b ∧
+    ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ GridLower G a ∧ L Gᶜ b ∧
       1 ≤ ((Fintype.card V).factorial : ℝ) * a * b := by
   induction n generalizing V with
   | zero =>
     exact ⟨1, 1, zero_le_one, zero_le_one, grid_zero_dim G hn,
-      grid_zero_dim Gᶜ hn, by simp [hn]⟩
+      hz Gᶜ hn, by simp [hn]⟩
   | succ n ih =>
     have : Nonempty V := Fintype.card_pos_iff.mp (by omega)
     obtain ⟨x, y, w, l, hm, hy, hxy, _⟩ := exists_optimal_dual G
     have section_estimate (i : V) :
         ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ GridLower (dropVertex G i) a ∧
-          GridLower (dropVertex Gᶜ i) b ∧
+          L (dropVertex Gᶜ i) b ∧
           1 ≤ ((Fintype.card V - 1).factorial : ℝ) * a * b := by
       have h := ih (V := {j : V // j ≠ i}) ((card_drop i).trans (by omega)) (dropVertex G i)
       rwa [complement_drop, card_drop] at h
     choose a b ha hb hA hB hprod using section_estimate
-    have hF := l.compl_feasible hm
-    refine ⟨_, _, ?_, ?_, grid_pyramid l.pos l.feasible ha hA, grid_pyramid hy hF hb hB,
+    refine ⟨_, _, ?_, ?_, grid_pyramid l.pos l.feasible ha hA, hpyr l hm hy hb hB,
       pyramid_product l.pos hy hxy ha hb hprod⟩
     · exact div_nonneg (sum_nonneg fun i _ => mul_nonneg (l.pos i).le (ha i)) (Nat.cast_nonneg _)
     · exact div_nonneg (sum_nonneg fun i _ => mul_nonneg (hy i).le (hb i)) (Nat.cast_nonneg _)
@@ -115,7 +124,8 @@ be chosen with product at least the reciprocal factorial. -/
 theorem grid_mahler (G : SimpleGraph V) :
     ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ GridLower G a ∧ GridLower Gᶜ b ∧
       1 ≤ ((Fintype.card V).factorial : ℝ) * a * b :=
-  by_dimension _ rfl G
+  mahler_of_dual (@GridLower) (@grid_zero_dim)
+    (fun l hm hy hb hB => grid_pyramid hy (l.compl_feasible hm) hb hB) _ rfl G
 
 end
 end KiwiLean.P6a

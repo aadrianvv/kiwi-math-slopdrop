@@ -67,36 +67,37 @@ private lemma quadratic (hk : 0 < k) (ht : 0 < t) (hu : 0 ≤ u) :
 /-- The secant estimate within one branch. The quadratic remainder can
 be absorbed using 1-t ≤ -log t and t-u ≤ t(1-u). -/
 private lemma local_slope (hk : 0 < k) (ht : t ∈ Ioo (0 : ℝ) 1) (hu : 0 ≤ u)
-    (hut : u ≤ t) :
-    (1-t)*(H k t - H k u) ≤ (k+t)*(X k u - X k t)*(-log t) := by
+    (hut : u < t) :
+    (1-t)*(H k t - H k u) < (k+t)*(X k u - X k t)*(-log t) := by
   have ht0 := ht.1
   have ht1 := sub_nonneg.mpr ht.2.le
-  have htu := sub_nonneg.mpr hut
-  have hl : 1-t ≤ -log t := by linarith only [log_le_sub_one_of_pos ht0]
+  have htu := sub_pos.mpr hut
+  have hl : 1-t < -log t := by linarith only [log_lt_sub_one_of_pos ht0 ht.2.ne]
   have hw : t-u ≤ t*(1-u) := by linarith only [mul_nonneg hu ht1]
-  have hr : (1-t)*(k*(t-u)^2/(t*(k+u)^2)) ≤ k*(t-u)*(1-u)*(-log t)/(k+u)^2 := by
-    have h := mul_le_mul hl hw htu (ht1.trans hl)
+  have hr : (1-t)*(k*(t-u)^2/(t*(k+u)^2)) < k*(t-u)*(1-u)*(-log t)/(k+u)^2 := by
+    have h := (mul_lt_mul_of_pos_right hl htu).trans_le
+      (mul_le_mul_of_nonneg_left hw (ht1.trans hl.le))
     field_simp
-    linarith only [mul_le_mul_of_nonneg_left h htu]
-  refine (mul_le_mul_of_nonneg_left (quadratic hk ht0 hu) ht1).trans ?_
+    linarith only [h]
+  refine (mul_le_mul_of_nonneg_left (quadratic hk ht0 hu) ht1).trans_lt ?_
   rw [mul_add]
-  refine (add_le_add le_rfl hr).trans_eq ?_
+  refine (add_lt_add_right hr _).trans_eq ?_
   unfold X
   field_simp
   ring
 
 /-- The slope estimate (3), multiplied by 1-t to avoid division. -/
-lemma Profile.slope (p : Profile h) {n : ℕ} (hn : 1 ≤ n) (ht : t ∈ Ioo (0 : ℝ) 1)
-    (hb : b ∈ Ioc (0 : ℝ) 1) (hxb : X n t ≤ b) :
-    (1-t)*(H n t - h b) ≤ (n+t)*(b-X n t)*(-log t) := by
+lemma Profile.slope_lt (p : Profile h) {n : ℕ} (hn : 1 ≤ n) (ht : t ∈ Ioo (0 : ℝ) 1)
+    (hb : b ∈ Ioc (0 : ℝ) 1) (hxb : X n t < b) :
+    (1-t)*(H n t - h b) < (n+t)*(b-X n t)*(-log t) := by
   have hn' : 0 < (n : ℝ) := Nat.cast_pos.mpr hn
   rcases le_or_gt b (1/(n:ℝ)) with h | hg
   · have ht' : t ∈ Icc (0 : ℝ) 1 := ⟨ht.1.le, ht.2.le⟩
-    obtain ⟨u, hu, rfl⟩ := param hn' ⟨(X_mem hn' ht').1.trans hxb, h⟩
-    have hut : u ≤ t := le_of_not_gt (fun hl => hxb.not_gt (X_anti hn' ht' hu hl))
+    obtain ⟨u, hu, rfl⟩ := param hn' ⟨(X_mem hn' ht').1.trans hxb.le, h⟩
+    have hut : u < t := lt_of_not_ge (fun hl => hxb.not_ge ((X_anti hn').antitoneOn ht' hu hl))
     rw [p n hn u hu]
     exact local_slope hn' ht hu.1 hut
-  have h₀ := local_slope hn' ht le_rfl ht.1.le
+  have h₀ := local_slope hn' ht le_rfl ht.1
   rw [X_zero, H_zero] at h₀
   have hlog := log_le_sub_one_of_pos (mul_pos hn' hb.1)
   rw [log_mul hn'.ne' hb.1.ne'] at hlog
@@ -109,5 +110,12 @@ lemma Profile.slope (p : Profile h) {n : ℕ} (hn : 1 ≤ n) (ht : t ∈ Ioo (0 
       (add_pos hn' ht.1).le
   linarith only [h₀, mul_le_mul_of_nonneg_left h₁ (sub_nonneg.mpr ht.2.le),
     mul_le_mul_of_nonneg_right h₂ (sub_nonneg.mpr hg.le)]
+
+lemma Profile.slope (p : Profile h) {n : ℕ} (hn : 1 ≤ n) (ht : t ∈ Ioo (0 : ℝ) 1)
+    (hb : b ∈ Ioc (0 : ℝ) 1) (hxb : X n t ≤ b) :
+    (1-t)*(H n t - h b) ≤ (n+t)*(b-X n t)*(-log t) := by
+  rcases hxb.eq_or_lt with rfl | hl
+  · rw [p n hn t ⟨ht.1.le, ht.2.le⟩, sub_self, sub_self, mul_zero, mul_zero, zero_mul]
+  exact (p.slope_lt hn ht hb hl).le
 
 end KiwiLean.P6a.Scalar

@@ -15,10 +15,12 @@ noncomputable section
 
 variable {V : Type} [Fintype V] [DecidableEq V]
 
-/-- Every point of the fine grid has a coarse quotient vector and a
-remainder vector whose entries are smaller than `d`. -/
-theorem grid_cover_count (G : SimpleGraph V) {j k d : ℕ} (hd : 0 < d) (hk : k ≤ d*j) :
-    (grid G k).card ≤ (grid G j).card * d^(Fintype.card V) := by
+namespace Mesh
+
+/-- Cover a fine grid by boxes of side d indexed by a coarse grid. -/
+theorem cover_count {P Q : Finset (V → ℕ)} {d : ℕ} (hd : 0 < d)
+    (hq : ∀ z ∈ P, (fun i => z i / d) ∈ Q) :
+    P.card ≤ Q.card * d^(Fintype.card V) := by
   let q (z : V → ℕ) (i : V) := z i / d
   let r (z : V → ℕ) (i : V) := z i % d
   let R := Fintype.piFinset (fun _ : V => range d)
@@ -26,13 +28,8 @@ theorem grid_cover_count (G : SimpleGraph V) {j k d : ℕ} (hd : 0 < d) (hk : k 
   rw [← hc, ← card_product]
   apply card_le_card_of_injOn (fun z => (q z,r z))
   · intro z hz
-    refine mem_product.mpr ⟨mem_grid.mpr ?_, Fintype.mem_piFinset.mpr
+    refine mem_product.mpr ⟨hq z hz, Fintype.mem_piFinset.mpr
       fun _ => mem_range.mpr (Nat.mod_lt _ hd)⟩
-    intro S hS
-    apply Nat.le_of_mul_le_mul_left _ hd
-    rw [mul_sum]
-    exact (sum_le_sum (fun i _ => Nat.mul_div_le (z i) d)).trans
-      ((mem_grid.mp hz S hS).trans hk)
   · intro z _ w _ he
     obtain ⟨heq,her⟩ := Prod.mk.inj he
     funext i
@@ -40,10 +37,16 @@ theorem grid_cover_count (G : SimpleGraph V) {j k d : ℕ} (hd : 0 < d) (hk : k 
       z i = d * q z i + r z i := (Nat.div_add_mod _ _).symm
       _ = w i := by rw [heq,her]; exact Nat.div_add_mod _ _
 
-private theorem grid_normalized_bound (G : SimpleGraph V) {j k : ℕ}
+variable {n : ℕ} {c : ℕ → ℕ} {v : ℝ}
+
+/-- The counting inequality needed to compare meshes of different scales. -/
+def Cover (n : ℕ) (c : ℕ → ℕ) : Prop :=
+  ∀ ⦃j k d : ℕ⦄, 0 < d → k ≤ d*j → c k ≤ c j * d^n
+
+private theorem normalized_bound (hc : Cover n c) {j k : ℕ}
     (hj : 0 < j) (hk : 0 < k) :
-    ((grid G k).card:ℝ) / (k:ℝ)^Fintype.card V ≤
-      ((grid G j).card:ℝ) * (1/(j:ℝ) + 1/(k:ℝ))^Fintype.card V := by
+    (c k:ℝ) / (k:ℝ)^n ≤
+      (c j:ℝ) * (1/(j:ℝ) + 1/(k:ℝ))^n := by
   have hk' : (0:ℝ) < k := Nat.cast_pos.mpr hk
   let d := k/j+1
   have hkd : k ≤ d*j := by
@@ -57,18 +60,15 @@ private theorem grid_normalized_bound (G : SimpleGraph V) {j k : ℕ}
     rw [Nat.cast_add,Nat.cast_one,add_div]
     refine add_le_add (le_trans (div_le_div_of_nonneg_right Nat.cast_div_le hk'.le) ?_) le_rfl
     rw [div_right_comm,div_self hk'.ne']
-  have hu : ((grid G k).card:ℝ) ≤ ((grid G j).card:ℝ) * (d:ℝ)^Fintype.card V := by
-    exact_mod_cast grid_cover_count G (Nat.succ_pos _) hkd
+  have hu : (c k:ℝ) ≤ (c j:ℝ) * (d:ℝ)^n := by
+    exact_mod_cast hc (Nat.succ_pos _) hkd
   apply (div_le_div_of_nonneg_right hu (by positivity)).trans
   rw [mul_div_assoc,← div_pow]
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hd _) (by positivity)
 
-/-- Grid volume of the nonnegative clique polytope. -/
-def gridVolume (G : SimpleGraph V) : ℝ :=
-  limUnder atTop (fun k : ℕ => ((grid G k).card : ℝ) / (k:ℝ)^(Fintype.card V))
-
-private theorem grid_tendsto_inf (G : SimpleGraph V) :
-    let f := fun k : ℕ => ((grid G k).card : ℝ) / (k:ℝ)^(Fintype.card V)
+/-- The normalized counts tend to their infimum over positive meshes. -/
+theorem tendsto_inf (hc : Cover n c) :
+    let f := fun k : ℕ => (c k : ℝ) / (k:ℝ)^n
     Tendsto f atTop (𝓝 (sInf (f '' Set.Ioi 0))) := by
   intro f
   have hne : (f '' Set.Ioi 0).Nonempty := ⟨f 1,1,by simp,rfl⟩
@@ -86,10 +86,73 @@ private theorem grid_tendsto_inf (G : SimpleGraph V) :
     obtain ⟨_,⟨j,hj,rfl⟩,hjb⟩ := exists_lt_of_csInf_lt hne hb
     have h := (tendsto_const_nhds (x := 1/(j:ℝ))).add
       ((tendsto_const_nhds (x := (1:ℝ))).div_atTop tendsto_natCast_atTop_atTop)
-    have ht := (h.pow (Fintype.card V)).const_mul ((grid G j).card:ℝ)
+    have ht := (h.pow n).const_mul (c j:ℝ)
     rw [add_zero, div_pow, one_pow, ← mul_div_assoc, mul_one] at ht
     filter_upwards [eventually_gt_atTop 0,ht.eventually_lt_const hjb] with k hk hu
-    exact (grid_normalized_bound G hj hk).trans_lt hu
+    exact (normalized_bound hc hj hk).trans_lt hu
+
+/-- A fixed additive shift of the grid parameter does not change the limit. -/
+theorem shift (htend : Tendsto (fun k : ℕ => (c k : ℝ) / (k:ℝ)^n) atTop (𝓝 v)) (L : ℕ) :
+    Tendsto (fun k : ℕ => (c (k+L) : ℝ) / (k:ℝ)^n) atTop
+      (𝓝 v) := by
+  have ht := (tendsto_const_nhds (x := (1:ℝ))).add
+    ((tendsto_const_nhds (x := (L:ℝ))).div_atTop tendsto_natCast_atTop_atTop)
+  have h := (htend.comp (tendsto_add_atTop_nat L)).mul (ht.pow n)
+  rw [add_zero,one_pow,mul_one] at h
+  refine h.congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with k hk
+  have hk' : (0:ℝ) < k := Nat.cast_pos.mpr hk
+  have hkl : (0:ℝ) < (↑(k+L:ℕ) : ℝ) := by positivity
+  simp only [Function.comp_apply]
+  rw [← show ((↑(k+L:ℕ):ℝ)/k) = 1+(L:ℝ)/k by rw [Nat.cast_add,add_div,div_self hk'.ne'],
+    div_pow,← mul_div_assoc,div_mul_cancel₀ _ (pow_pos hkl _).ne']
+
+/-- Sandwich inner mesh counts between the outer counts at k−n and k. -/
+theorem inner_limit {b : ℕ → ℕ}
+    (htend : Tendsto (fun k : ℕ => (c k : ℝ) / (k:ℝ)^n) atTop (𝓝 v))
+    (hl : ∀ k, n ≤ k → c (k-n) ≤ b k) (hu : ∀ k, b k ≤ c k) :
+    Tendsto (fun k : ℕ => (b k : ℝ) / (k:ℝ)^n) atTop (𝓝 v) := by
+  have ht := (tendsto_const_nhds (x := (1:ℝ))).sub
+    ((tendsto_const_nhds (x := (n:ℝ))).div_atTop tendsto_natCast_atTop_atTop)
+  have h := (htend.comp (tendsto_sub_atTop_nat n)).mul (ht.pow n)
+  rw [sub_zero,one_pow,mul_one] at h
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' h htend ?_
+    (Eventually.of_forall fun k => div_le_div_of_nonneg_right
+      (Nat.cast_le.mpr (hu k)) (by positivity))
+  filter_upwards [eventually_gt_atTop n] with k hk
+  have hk' : (0:ℝ) < k := Nat.cast_pos.mpr (Nat.zero_lt_of_lt hk)
+  have hkn : (0:ℝ) < (↑(k-n:ℕ) : ℝ) := Nat.cast_pos.mpr (Nat.sub_pos_of_lt hk)
+  simp only [Function.comp_apply]
+  rw [← show ((↑(k-n:ℕ):ℝ)/k) = 1-(n:ℝ)/k by
+      rw [Nat.cast_sub hk.le,sub_div,div_self hk'.ne'],div_pow,← mul_div_assoc,
+      div_mul_cancel₀ _ (pow_pos hkn n).ne']
+  exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (hl k hk.le))
+    (by positivity)
+
+end Mesh
+
+/-- Every point of the fine grid has a coarse quotient vector and a
+remainder vector whose entries are smaller than `d`. -/
+theorem grid_cover_count (G : SimpleGraph V) {j k d : ℕ} (hd : 0 < d) (hk : k ≤ d*j) :
+    (grid G k).card ≤ (grid G j).card * d^(Fintype.card V) := by
+  apply Mesh.cover_count hd
+  intro z hz
+  apply mem_grid.mpr
+  intro S hS
+  apply Nat.le_of_mul_le_mul_left _ hd
+  rw [mul_sum]
+  exact (sum_le_sum (fun i _ => Nat.mul_div_le (z i) d)).trans
+    ((mem_grid.mp hz S hS).trans hk)
+
+/-- Grid volume of the nonnegative clique polytope. -/
+def gridVolume (G : SimpleGraph V) : ℝ :=
+  limUnder atTop (fun k : ℕ => ((grid G k).card : ℝ) / (k:ℝ)^(Fintype.card V))
+
+private theorem grid_tendsto_inf (G : SimpleGraph V) :
+    let f := fun k : ℕ => ((grid G k).card : ℝ) / (k:ℝ)^(Fintype.card V)
+    Tendsto f atTop (𝓝 (sInf (f '' Set.Ioi 0))) := by
+  apply Mesh.tendsto_inf
+  exact fun _ _ _ hd hk => grid_cover_count G hd hk
 
 theorem gridVolume_limit (G : SimpleGraph V) :
     Tendsto (fun k : ℕ => ((grid G k).card : ℝ) / (k:ℝ)^(Fintype.card V)) atTop
@@ -117,17 +180,7 @@ theorem gridVolume_le_grid (G : SimpleGraph V) {j : ℕ} (hj : 0 < j) :
 theorem gridVolume_shift (G : SimpleGraph V) (L : ℕ) :
     Tendsto (fun k : ℕ => ((grid G (k+L)).card : ℝ) / (k:ℝ)^(Fintype.card V)) atTop
       (𝓝 (gridVolume G)) := by
-  have ht := (tendsto_const_nhds (x := (1:ℝ))).add
-    ((tendsto_const_nhds (x := (L:ℝ))).div_atTop tendsto_natCast_atTop_atTop)
-  have h := ((gridVolume_limit G).comp (tendsto_add_atTop_nat L)).mul (ht.pow (Fintype.card V))
-  rw [add_zero,one_pow,mul_one] at h
-  refine h.congr' ?_
-  filter_upwards [eventually_gt_atTop 0] with k hk
-  have hk' : (0:ℝ) < k := Nat.cast_pos.mpr hk
-  have hkl : (0:ℝ) < (↑(k+L:ℕ) : ℝ) := by positivity
-  simp only [Function.comp_apply]
-  rw [← show ((↑(k+L:ℕ):ℝ)/k) = 1+(L:ℝ)/k by rw [Nat.cast_add,add_div,div_self hk'.ne'],
-    div_pow,← mul_div_assoc,div_mul_cancel₀ _ (pow_pos hkl _).ne']
+  exact Mesh.shift (gridVolume_limit G) L
 
 theorem GridLower.le_volume {G : SimpleGraph V} {a : ℝ} (ha : GridLower G a) :
     a ≤ gridVolume G := by
@@ -162,24 +215,8 @@ theorem grid_sub_inner (G : SimpleGraph V) {k : ℕ} (hk : Fintype.card V ≤ k)
 theorem gridInner_limit (G : SimpleGraph V) :
     Tendsto (fun k : ℕ => ((gridInner G k).card : ℝ) / (k:ℝ)^(Fintype.card V)) atTop
       (𝓝 (gridVolume G)) := by
-  classical
-  let n := Fintype.card V
-  have ht := (tendsto_const_nhds (x := (1:ℝ))).sub
-    ((tendsto_const_nhds (x := (n:ℝ))).div_atTop tendsto_natCast_atTop_atTop)
-  have h := ((gridVolume_limit G).comp (tendsto_sub_atTop_nat n)).mul (ht.pow n)
-  rw [sub_zero,one_pow,mul_one] at h
-  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' h (gridVolume_limit G) ?_
-    (Eventually.of_forall fun k => div_le_div_of_nonneg_right
-      (Nat.cast_le.mpr (card_le_card (filter_subset _ _))) (by positivity))
-  filter_upwards [eventually_gt_atTop n] with k hk
-  have hk' : (0:ℝ) < k := Nat.cast_pos.mpr (Nat.zero_lt_of_lt hk)
-  have hkn : (0:ℝ) < (↑(k-n:ℕ) : ℝ) := Nat.cast_pos.mpr (Nat.sub_pos_of_lt hk)
-  simp only [Function.comp_apply]
-  rw [← show ((↑(k-n:ℕ):ℝ)/k) = 1-(n:ℝ)/k by
-      rw [Nat.cast_sub hk.le,sub_div,div_self hk'.ne'],div_pow,← mul_div_assoc,
-      div_mul_cancel₀ _ (pow_pos hkn n).ne']
-  exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (card_le_card (grid_sub_inner G hk.le)))
-    (by positivity)
+  exact Mesh.inner_limit (gridVolume_limit G)
+    (fun _ hk => card_le_card (grid_sub_inner G hk)) (fun _ => card_le_card (filter_subset _ _))
 
 end
 end KiwiLean.P6a

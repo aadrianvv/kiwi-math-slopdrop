@@ -1,3 +1,4 @@
+import KiwiLean.P6a.PolytopeStability
 import KiwiLean.P6a.GraphRates
 import KiwiLean.P6a.Rates
 import KiwiLean.P6a.Universal
@@ -63,5 +64,15 @@ theorem extremal_rates :
 #print axioms volume_extensions
 #print axioms volume_product
 #print axioms graph_rates
+#print axioms Scalar.Profile.positive_masses
+#print axioms Scalar.Profile.entropy_unique
+#print axioms mem_stablePolytope
+#print axioms mem_stablePolytope_compGraph
+#print axioms stableInner_limit
+#print axioms stable_volume_extensions
+#print axioms stable_volume_product
+#print axioms stable_graph_rates
+#print axioms graph_polytope_stability
+#print axioms poset_stability
 
 end KiwiLean.P6a

@@ -55,3 +55,35 @@ Here are details of passing back to $G_n$. In its complement the density of indu
 For completeness a graph with $o(n^3)$ induced three-vertex paths can be edited to a disjoint union of cliques at cost $o(n^2)$. Remove $o(n)$ vertices that occur in more than $\epsilon n^2$ such paths, choosing $\epsilon\downarrow0$ sufficiently slowly. In the remaining graph while some vertex has degree at least $\sqrt\epsilon n$, take its closed neighborhood as one clique and remove it. Filling its missing edges and deleting edges from it to the remainder costs at most $\epsilon n^2$, since each change witnesses a distinct induced path containing the chosen vertex. There are at most $1/\sqrt\epsilon$ steps. Delete the remaining edges and isolate the initially removed vertices. This proves the edit estimate. The limiting degree law now forces the claimed part sizes. Indeed vertices in cliques of size below half the smallest limiting proportion times $n$ have total mass $o(1)$, and the remaining bounded number of clique sizes and their multiplicities are determined in the limit by the degree law. Absorb the $o(n)$ exceptional vertices arbitrarily.
 
 Finally the lower rate transfers by polarity as in (5), which forces the upper rate on the complement, also under a one-sided density hypothesis. If a poset is close in comparability graph to disjoint cliques, orient each clique according to a fixed linear extension to obtain the chain statement. For the upper rate, take two independent uniform vertices from each of two distinct parts. With probability $1-o(1)$ each within-part pair is incomparable and all cross pairs are comparable. Transitivity forces a common orientation across those pairs. Thus two independent cross pairs agree in direction with probability $1-o(1)$, so one direction occurs on all but $o(n^2)$ pairs. The majority directions between the bounded number of parts form a total order, as seen by choosing one typical representative of each part simultaneously. This proves the ordered-layer statement.
+
+## The finite Lean proof
+
+The checked [graph theorem](../../../../formalization/KiwiLean/P6a/PolytopeStability.lean)
+and [poset theorem](../../../../formalization/KiwiLean/P6a/PosetStability.lean)
+give a common density and rate tolerance and a size threshold for every
+requested error $\epsilon>0$. Each part proportion is within $\epsilon$
+of its target, and at most $\epsilon n^2$ **ordered** pairs disagree.
+One may take any optimal mass vector with positive entries.
+
+The formal proof avoids passing to a limit of distributions of cliques.
+Let $d_i$ be the fraction of vertices compatible with $i$, and let $x$
+be the positive optimal vector. For an edge $ij$, the mass in a tight
+clique compatible with at least one of $i,j$ is at least $x_i+x_j$.
+Indeed the other vertices of that clique extend the edge to a clique.
+Averaging gives the following [bound on induced paths](../../../../formalization/KiwiLean/P6a/PathDefect.lean)
+in the complement, counting both orders of the endpoints.
+$$
+ \frac{\#\text{paths}}{n^3}\le
+ \frac2n\sum_i(d_i-x_i).
+$$
+The [finite mixture estimate](../../../../formalization/KiwiLean/P6a/MixtureStability.lean)
+makes the right side small near equality.
+
+Two statistics pass through the box and sample argument. These are the
+path density and the regularized mean $-n^{-1}\sum_i\log(d_i+\tau)$
+for fixed $\tau>0$. Removing paths gives a first partition, possibly
+with many tiny parts. The [mass stability lemma](../../../../formalization/KiwiLean/P6a/MassStability.lean)
+groups those parts into the required proportions. The increase in the sum
+of squared proportions counts exactly the extra ordered pairs changed by
+merging, as a fraction of $n^2$. Finally [transitivity](../../../../formalization/KiwiLean/P6a/Orientation.lean)
+controls the orientations of the layers.

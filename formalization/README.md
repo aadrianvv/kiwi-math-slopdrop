@@ -33,8 +33,10 @@ computation explicitly. Run `lake build` and inspect the theorem's
 [The two limits](KiwiLean/P6a.lean) hold at every fixed interior density.
 [Mesh counts](KiwiLean/P6a/GridVolume.lean) give the clique-polytope volume.
 [Discrete pyramids](KiwiLean/P6a/Pyramid.lean) give a volume product bound
-for a graph and its complement. The stability theorem and the general
-stable-set hull statements are outside this formalization.
+for a clique polytope and the complementary [stable-set polytope](KiwiLean/P6a/StableVolume.lean).
+The [graph](KiwiLean/P6a/PolytopeStability.lean) and
+[poset](KiwiLean/P6a/PosetStability.lean) stability theorems use finite
+tolerances for edit distance and part proportions at every interior density.
 
 ```bash
 lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P6a/*.lean | sort -u)

@@ -14,6 +14,16 @@ from pathlib import Path
 
 reports = re.findall(r"'([^']+)' depends on axioms:\s*\[([^]]*)\]", Path(sys.argv[1]).read_text())
 required = {
+    "KiwiLean.P6a.Scalar.Profile.positive_masses",
+    "KiwiLean.P6a.Scalar.Profile.entropy_unique",
+    "KiwiLean.P6a.mem_stablePolytope",
+    "KiwiLean.P6a.mem_stablePolytope_compGraph",
+    "KiwiLean.P6a.stableInner_limit",
+    "KiwiLean.P6a.stable_volume_extensions",
+    "KiwiLean.P6a.stable_volume_product",
+    "KiwiLean.P6a.stable_graph_rates",
+    "KiwiLean.P6a.graph_polytope_stability",
+    "KiwiLean.P6a.poset_stability",
     "KiwiLean.P6a.upper_rate",
     "KiwiLean.P6a.lower_rate",
     "KiwiLean.P6a.extremal_rates",

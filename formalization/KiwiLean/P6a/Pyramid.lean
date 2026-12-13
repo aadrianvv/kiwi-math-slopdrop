@@ -15,15 +15,15 @@ namespace Pyramid
 
 variable {V : Type} [DecidableEq V] {x : V → ℝ}
 
-private abbrev Input (V : Type) := Σ i : V, Σ _ : ℕ, ({j : V // j ≠ i} → ℕ)
+abbrev Input (V : Type) := Σ i : V, Σ _ : ℕ, ({j : V // j ≠ i} → ℕ)
 
-private def extend (i : V) (w : {j : V // j ≠ i} → ℕ) (j : V) :=
+def extend (i : V) (w : {j : V // j ≠ i} → ℕ) (j : V) :=
   if h : j ≠ i then w ⟨j,h⟩ else 0
 
-private def point (x : V → ℝ) (i : V) (t : ℕ) (w : {j : V // j ≠ i} → ℕ) (j : V) :=
+def point (x : V → ℝ) (i : V) (t : ℕ) (w : {j : V // j ≠ i} → ℕ) (j : V) :=
   if j = i then t else extend i w j + ⌊(t:ℝ) / x i * x j⌋₊ + 1
 
-private def encode (x : V → ℝ) (v : Input V) :=
+def encode (x : V → ℝ) (v : Input V) :=
   point x v.1 v.2.1 v.2.2
 
 private lemma strict_min (hx : ∀ i, 0 < x i) (i : V) (t : ℕ)
@@ -34,7 +34,7 @@ private lemma strict_min (hx : ∀ i, 0 < x i) (i : V) (t : ℕ)
   linarith only [Nat.lt_floor_add_one ((t:ℝ) / x i * x j),
     Nat.cast_nonneg (α := ℝ) (extend i w j)]
 
-private lemma injective (hx : ∀ i, 0 < x i) : Function.Injective (encode x) := by
+lemma injective (hx : ∀ i, 0 < x i) : Function.Injective (encode x) := by
   rintro ⟨i,t,w⟩ ⟨j,u,v⟩ h
   change point x i t w = point x j u v at h
   have he : i = j := by

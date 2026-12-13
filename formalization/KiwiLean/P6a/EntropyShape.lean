@@ -68,14 +68,16 @@ private lemma no_triple {p : ι → ℝ} (hn : ∀ i, 0 ≤ p i) (hs : ∑ i, p 
   have hsquare : (∑ i, y i^2) = ∑ i, p i^2 := by linarith only [hq, he (fun x => x^2)]
   linarith only [hmax y hpos hmass hsquare, he (fun x => x * log x), hl]
 
-/-- Every law can be replaced at fixed collision probability by one with
-k equal positive entries and at most one smaller positive entry. -/
-theorem shape (hn : ∀ i, 0 ≤ z i) (hs : ∑ i, z i = 1) :
-    ∃ (k : ℕ) (a b : ℝ), 1 ≤ k ∧ 0 < a ∧ 0 ≤ b ∧ b ≤ a ∧
-      k*a+b = 1 ∧ k*a^2+b^2 = ∑ i, z i^2 ∧
-      (∑ i, z i * log (z i)) ≤ k*(a * log a) + b * log b := by
+/-- A maximizing vector has k equal positive entries a and at most
+one other positive entry b, strictly smaller than a. The identity
+for arbitrary test functions determines all nonzero multiplicities. -/
+theorem optimal_shape {p : ι → ℝ} (hp : ∀ i, 0 ≤ p i) (hm : ∑ i, p i = 1)
+    (hmax : ∀ y : ι → ℝ, (∀ i, 0 ≤ y i) → (∑ i, y i) = 1 →
+      (∑ i, y i ^ 2) = ∑ i, p i ^ 2 →
+      (∑ i, y i * log (y i)) ≤ ∑ i, p i * log (p i)) :
+    ∃ (k : ℕ) (a b : ℝ), 1 ≤ k ∧ 0 < a ∧ 0 ≤ b ∧ b < a ∧
+      ∀ f : ℝ → ℝ, f 0 = 0 → ∑ i, f (p i) = k * f a + f b := by
   classical
-  obtain ⟨p, hp, hm, hq, hl, hmax⟩ := maximize hn hs
   obtain ⟨j, hj⟩ : ∃ j, 0 < p j := by
     by_contra! h
     have := sum_eq_zero (s := univ) (f := p) (fun i _ => le_antisymm (h i) (hp i))
@@ -95,11 +97,11 @@ theorem shape (hn : ∀ i, 0 ≤ z i) (hs : ∑ i, z i = 1) :
     · exact no_triple hp hm hmax (Ne.symm hne) hl₁ h hr₂
     · exact no_triple hp hm hmax hne hr₁ h hl₂
   obtain ⟨b, hb, hba, hsmall⟩ :
-      ∃ b : ℝ, 0 ≤ b ∧ b ≤ a ∧ ∀ f : ℝ → ℝ, f 0 = 0 → ∑ l ∈ S, f (p l) = f b := by
+      ∃ b : ℝ, 0 ≤ b ∧ b < a ∧ ∀ f : ℝ → ℝ, f 0 = 0 → ∑ l ∈ S, f (p l) = f b := by
     rcases Nat.eq_zero_or_pos S.card with h0 | h1
-    · exact ⟨0, le_rfl, ha.le, fun f hf => by simp [card_eq_zero.mp h0, hf]⟩
+    · exact ⟨0, le_rfl, ha, fun f hf => by simp [card_eq_zero.mp h0, hf]⟩
     obtain ⟨l, hl⟩ := card_eq_one.mp (le_antisymm hS h1)
-    exact ⟨p l, hp _, hi _ (mem_univ _), fun f _ => by simp [hl]⟩
+    exact ⟨p l, hp _, (mem_filter.mp (show l ∈ S by simp [hl])).2.2, fun f _ => by simp [hl]⟩
   have he (f : ℝ → ℝ) (hf : f 0 = 0) : ∑ l, f (p l) = M.card * f a + f b := by
     rw [← hsmall f hf, ← nsmul_eq_mul, ← sum_const]
     unfold M S
@@ -112,7 +114,17 @@ theorem shape (hn : ∀ i, 0 ≤ z i) (hs : ∑ i, z i = 1) :
       simp [h]
     · change p l < a at h
       simp [hl, h, h.ne]
-  exact ⟨M.card, a, b, hk, ha, hb, hba, (he (fun x => x) rfl).symm.trans hm,
+  exact ⟨M.card, a, b, hk, ha, hb, hba, he⟩
+
+/-- Every law can be replaced at fixed collision probability by one with
+k equal positive entries and at most one smaller positive entry. -/
+theorem shape (hn : ∀ i, 0 ≤ z i) (hs : ∑ i, z i = 1) :
+    ∃ (k : ℕ) (a b : ℝ), 1 ≤ k ∧ 0 < a ∧ 0 ≤ b ∧ b ≤ a ∧
+      k*a+b = 1 ∧ k*a^2+b^2 = ∑ i, z i^2 ∧
+      (∑ i, z i * log (z i)) ≤ k*(a * log a) + b * log b := by
+  obtain ⟨p, hp, hm, hq, hl, hmax⟩ := maximize hn hs
+  obtain ⟨k, a, b, hk, ha, hb, hba, he⟩ := optimal_shape hp hm hmax
+  exact ⟨k, a, b, hk, ha, hb, hba.le, (he (fun x => x) rfl).symm.trans hm,
     (he (fun x => x^2) (by simp)).symm.trans hq,
     hl.trans_eq (he (fun x => x * log x) (by simp))⟩
 

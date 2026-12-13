@@ -22,7 +22,7 @@ variable {h : ℝ → ℝ} {p ε δ η : ℝ} {m R : ℕ}
 
 /-- The two exceptional events each have probability at most η. Elsewhere
 the sum of logarithms is at most -c, and it never exceeds zero. -/
-private lemma mean_le {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω]
+lemma mean_le {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω]
     (P Q : Finset Ω) (u : Ω → ℝ) {c : ℝ} (hc : 0 ≤ c)
     (hP : (P.card : ℝ) / Fintype.card Ω ≤ η)
     (hQ : (Q.card : ℝ) / Fintype.card Ω ≤ η)
@@ -43,7 +43,7 @@ private lemma mean_le {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω]
   rw [div_le_iff₀ hn] at hP hQ ⊢
   linarith only [hsum,mul_le_mul_of_nonneg_right hP hc,mul_le_mul_of_nonneg_right hQ hc]
 
-private lemma parameters (H : Scalar.Profile h) (hp : 0 < p) (hp' : p < 1) (hε : 0 < ε) :
+lemma parameters (H : Scalar.Profile h) (hp : 0 < p) (hp' : p < 1) (hε : 0 < ε) :
     ∃ δ η : ℝ, 0 < δ ∧ 0 < η ∧ p+2*δ ∈ Set.Ioc (0:ℝ) 1 ∧
       0 ≤ h (p+2*δ) ∧ -h (p+2*δ) + 2*η*h (p+2*δ) + ε/4 ≤ -h p + ε := by
   obtain ⟨d,hd,hcont⟩ := Metric.continuousWithinAt_iff.mp
@@ -59,7 +59,7 @@ private lemma parameters (H : Scalar.Profile h) (hp : 0 < p) (hp' : p < 1) (hε 
   have he : η * (8 * (h (p+2*δ)+1)) = ε := div_mul_cancel₀ _ (by positivity)
   exact ⟨δ,η,hδ,hη,hx,hn,by linarith only [he,hη,hc.1,hε]⟩
 
-private lemma parameters_discrete (hδ : 0 < δ) (hη : 0 < η) (hε : 0 < ε) :
+lemma parameters_discrete (hδ : 0 < δ) (hη : 0 < η) (hε : 0 < ε) :
     ∃ (m R : ℕ) (ζ : ℝ), 0 < m ∧ 0 < R ∧ 0 < ζ ∧
       6 / ((m:ℝ)*δ^2) ≤ η ∧ (∑ r ∈ Icc 1 m, (m:ℝ)^r) * ζ ≤ η ∧
       log (1+(m:ℝ)/R) ≤ ε/4 := by
@@ -82,16 +82,16 @@ private lemma parameters_discrete (hδ : 0 < δ) (hη : 0 < η) (hε : 0 < ε) :
 variable {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
 
 omit [DecidableEq V] in
-private lemma positive_density (G : SimpleGraph V) [DecidableRel G.Adj] : 0 < density G := by
+lemma positive_density (G : SimpleGraph V) [DecidableRel G.Adj] : 0 < density G := by
   obtain ⟨v⟩ := ‹Nonempty V›
   exact div_pos (Nat.cast_pos.mpr (card_pos.mpr
     ⟨(v,v),mem_filter.mpr ⟨mem_univ _,G.irrefl⟩⟩)) (by positivity)
 
-private def normalize (m R : ℕ) (a : V → ℝ) (i : V) : ℝ :=
+def normalize (m R : ℕ) (a : V → ℝ) (i : V) : ℝ :=
   (a i + 1/(R:ℝ)) / (1 + (m:ℝ)/R)
 
 omit [Fintype V] [DecidableEq V] [Nonempty V] in
-private lemma normalize_mem (hm : 0 < m) (hR : 0 < R) {a : V → ℝ}
+lemma normalize_mem (hm : 0 < m) (hR : 0 < R) {a : V → ℝ}
     (ha : ∀ i, 0 ≤ a i ∧ a i ≤ 1) (i : V) :
     0 < normalize m R a i ∧ normalize m R a i ≤ 1 := by
   unfold normalize
@@ -100,7 +100,7 @@ private lemma normalize_mem (hm : 0 < m) (hR : 0 < R) {a : V → ℝ}
   exact add_le_add (ha i).2 (div_le_div_of_nonneg_right (Nat.one_le_cast.mpr hm) (by positivity))
 
 omit [Fintype V] [DecidableEq V] [Nonempty V] in
-private lemma normalize_feasible {G : SimpleGraph (Fin m)} {a : V → ℝ}
+lemma normalize_feasible {G : SimpleGraph (Fin m)} {a : V → ℝ}
     {f : Fin m → V} (hf : Feasible G (a ∘ f)) :
     Feasible G (normalize m R a ∘ f) := by
   intro S hs
@@ -154,7 +154,7 @@ private lemma log_estimate {ζ : ℝ} (H : Scalar.Profile h) {G : SimpleGraph V}
   exact ht.trans_eq (by ring)
 
 omit [DecidableEq V] in
-private lemma unscale {a : V → ℝ} (ha : ∀ i, 0 ≤ a i ∧ a i ≤ 1) (hR : 0 < R)
+lemma unscale {a : V → ℝ} (ha : ∀ i, 0 ≤ a i ∧ a i ≤ 1) (hR : 0 < R)
     {B C : ℝ} (hm : (∑ i, log (normalize m R a i)) / Fintype.card V ≤ B)
     (hl : log (1+(m:ℝ)/R) ≤ C) :
     (∏ i, (a i + 1/(R:ℝ))) ≤ exp ((Fintype.card V:ℝ) * (B + C)) := by
