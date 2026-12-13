@@ -180,3 +180,5 @@ Let $\epsilon\downarrow0$. This and (8) prove the exact-area assertion. Finally 
 
 This proof treats affine lattice equivalence in the plane, not higher-dimensional volume classes, not fixed point counts, and not a relative asymptotic with lower-order factors. In particular it does not assert which of the two regimes in (3) gives the larger supremum.
 
+
+The [arithmetic companion](ROW-EXCESS.md) proves that the row regime gives a strictly larger constant than the planar approximation, and establishes the typical minimum lattice-width scale.
