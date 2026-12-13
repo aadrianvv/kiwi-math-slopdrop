@@ -754,3 +754,20 @@ two at the square and fourth-power endpoints, and rule out any interval-only
 order in Ford's range. The prime estimates come from the pinned
 PrimeNumberTheoremAnd dependency. Run `bash replays/check-p11a.sh` from
 `formalization/` to replay the proof and check the axioms.
+
+## P9a: uniform quantitative lattice Helly bound (partial)
+
+[The finite-family reduction](KiwiLean/P9a/LatticeHelly.lean) reduces the
+quantitative Helly bound to a vertex estimate for lattice polytopes.
+[Integral slices](KiwiLean/P9a/LatticeSlice.lean) and [parity](KiwiLean/P9a/LatticeParity.lean)
+supply the finite combinatorial steps. [The uniform induction](KiwiLean/P9a/UniformReduction.lean)
+derives the claimed bound for all positive dimensions and point counts
+from two geometric inputs: a total-point vertex estimate whose coefficient
+is eventually at most $2^d$, and an eventual polynomial-factor bound on
+the number of parallel lattice layers. Those geometric inputs are not
+established in this Lean checkpoint.
+
+```bash
+lake build KiwiLean.P9a.UniformReduction
+lake env lean -DwarningAsError=true KiwiLean/P9a/UniformReduction.lean
+```
