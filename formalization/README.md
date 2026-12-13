@@ -208,7 +208,24 @@ almost surely, with this same exponent, including signed-axis walks.
 [Planar dimension maxima](KiwiLean/P5e/PlanarDimensionMaxima.lean) checks
 that a single compact strictly ordered set attains this exponent as both
 Hausdorff and upper Minkowski dimension, and maximizes both dimensions
-among all weakly monotone sets. The general-cone extension is not included.
+among all weakly monotone sets.
+
+### General cones: strict upper bound
+
+[The cone cover](KiwiLean/P5e/ConeUpper.lean) transfers the planar argument to
+every fixed closed convex pointed cone with nonempty interior in dimension
+at least two and positive definite Brownian covariance.
+[The cone exponent](KiwiLean/P5e/ConeExponentUpper.lean) verifies the strict
+upper bound below one half for the limit of expected dyadic cell counts.
+[The walk transfer](KiwiLean/P5e/ConeWalkUpper.lean) verifies the weak upper
+rate and the resulting almost-sure and mean identification for both
+orders conditional on the sharp strict lower rate. The lower bound above
+the greedy cone-exit exponent is not included.
+
+```bash
+lake build KiwiLean.P5e.ConeExponentUpper KiwiLean.P5e.ConeWalkUpper
+lake env lean -DwarningAsError=true KiwiLean/P5e/ConeExponentUpper.lean
+```
 
 ```bash
 bash replays/check-p5e.sh --exact      # exact planar walks and attained dimensions
