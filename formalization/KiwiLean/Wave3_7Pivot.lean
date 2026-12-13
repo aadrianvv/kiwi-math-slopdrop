@@ -110,7 +110,7 @@ private theorem hilbert_step (n : ℕ) :
   rw [map_mul,map_add,← C_eq_natCast,C_1]
   ring
 
-private theorem hilbert_coeff_pos (n j : ℕ) (hj : j ≤ n) :
+theorem hilbert_coeff_pos (n j : ℕ) (hj : j ≤ n) :
     0 < (preHilbertPoly ℚ n 0).coeff j := by
   induction n generalizing j with
   | zero =>
