@@ -14,7 +14,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **19.** | [Every period sequence is realized by a convex rational polytope](../../results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md) | W3.7 | ✅ | [✓](../../review/reports/wave-3-7.md#5-prior-work) |
 | **20.** | [A uniform bound for quantitative lattice Helly numbers](../../projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ⬜ | [✓](../../review/reports/r005.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (1) | | | |
-| **22.** | [Prescribing Ehrhart coefficient fluctuations and face indices together](../../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) | R001 | ⚙️ | [✓](../../review/reports/r001.md#5-prior-work) |
+| **22.** | [Prescribing Ehrhart coefficient fluctuations and face indices together](../../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) | R001 | ✅ | [✓](../../review/reports/r001.md#5-prior-work) |
 | | **Tier 4. Flagships** (9) | | | |
 | **46.** | [Prime-group colorful partition theorem](../../projects/colorful-convex-partitions/02-prime-groups.md) | P1a | 🟡 | [✓](../../review/reports/p1a.md#5-prior-work) |
 | **64.** | [Six coplanar points on smooth manifolds in dimension five](../../projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) | P13a | ⚙️ | - |

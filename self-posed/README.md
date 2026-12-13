@@ -13,7 +13,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 2. Landmark results** (1) | | | |
 | **18.** | [A leading constant for Gaussian Kac polynomials with no real roots](../self-posed/r031-finite-gaussian-kac-polynomials/PROOF.md) | R031 | ⬜ | [✓](../review/reports/r031.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (1) | | | |
-| **22.** | [Prescribing Ehrhart coefficient fluctuations and face indices together](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) | R001 | ⚙️ | [✓](../review/reports/r001.md#5-prior-work) |
+| **22.** | [Prescribing Ehrhart coefficient fluctuations and face indices together](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) | R001 | ✅ | [✓](../review/reports/r001.md#5-prior-work) |
 | | **Tier 5. Major advances** (2) | | | |
 | **124.** | [Sharp product bounds for constant weighted cross-intersections](../self-posed/r136-weighted-constant-cross-intersections/PROOF.md) | R136 | 🖥️ | [✓](../review/PRIOR-WORK.md#novelty-r136) |
 | **166.** | [Fluctuations of distinct palindromes and squares in random words](../self-posed/r109-distinct-palindromes-and-squares/PROOF.md) | R109 | ⬜ | - |

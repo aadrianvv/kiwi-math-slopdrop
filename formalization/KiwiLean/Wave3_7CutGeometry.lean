@@ -16,17 +16,20 @@ def cutHeightOn (J : Type*) [Fintype J] (p : ℕ) : (J → ℝ) →ₗ[ℝ] ℝ 
 
 variable (J : Type*) [Fintype J]
 
-private theorem cut_section_rational (p M : ℕ) (hp : 0<p) (hM : 0<M) :
-    IsRationalPolytope (graftSection (cutHeightOn J p) (closedOrthant J) M) := by
-  classical
-  let V (t j : J) : ℚ := if t=j then (M:ℚ)/p else 0
+def cutVertex [DecidableEq J] (p M : ℕ) (t j : J) : ℚ :=
+  if t=j then (M:ℚ)/p else 0
+
+theorem cutSection_hull [DecidableEq J] (p M : ℕ) (hp : 0<p) (hM : 0<M) :
+    graftSection (cutHeightOn J p) (closedOrthant J) M =
+      convexHull ℝ (Set.range fun t => rationalPoint (cutVertex J p M t)) := by
+  let V := cutVertex J p M
   let A : ℝ := (M:ℝ)/p
   have pp : (0:ℝ)<p := by exact_mod_cast hp
   have mp : (0:ℝ)<M := by exact_mod_cast hM
   have ap : 0<A := div_pos mp pp
   have pa : (p:ℝ)*A=M := by dsimp [A]; field_simp
   have hv (t j : J) : rationalPoint (V t) j = if t=j then A else 0 := by
-    by_cases h : t=j <;> simp [rationalPoint,V,h,A]
+    by_cases h : t=j <;> simp [rationalPoint,V,cutVertex,h,A]
   have eq : graftSection (cutHeightOn J p) (closedOrthant J) M =
       convexHull ℝ (Set.range fun t => rationalPoint (V t)) := by
     apply Set.Subset.antisymm
@@ -45,14 +48,20 @@ private theorem cut_section_rational (p M : ℕ) (hp : 0<p) (hM : 0<M) :
     · apply convexHull_min
       · rintro _ ⟨t,rfl⟩
         refine ⟨fun j => ?_,?_⟩
-        · dsimp [rationalPoint,V]; split <;> positivity
+        · dsimp [rationalPoint,V,cutVertex]; split <;> positivity
         · change cutHeightOn J p (rationalPoint (V t)) = (M:ℝ)
           simpa [hv] using pa
       · intro x hx y hy s t hs ht hst
         refine ⟨fun j => add_nonneg (mul_nonneg hs (hx.1 j)) (mul_nonneg ht (hy.1 j)),?_⟩
         change cutHeightOn J p (s • x+t • y) = (M:ℝ)
         rw [map_add,map_smul,map_smul,hx.2,hy.2,smul_eq_mul,smul_eq_mul,← add_mul,hst,one_mul]
-  rw [eq]; exact isRationalPolytope_of_vertex_range V
+  exact eq
+
+private theorem cut_section_rational (p M : ℕ) (hp : 0<p) (hM : 0<M) :
+    IsRationalPolytope (graftSection (cutHeightOn J p) (closedOrthant J) M) := by
+  classical
+  rw [cutSection_hull J p M hp hM]
+  exact isRationalPolytope_of_vertex_range _
 
 private def removed (p M : ℕ) := closedOrthant J ∩ {x | cutHeightOn J p x < M}
 

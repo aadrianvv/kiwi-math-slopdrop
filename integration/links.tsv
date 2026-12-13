@@ -1146,9 +1146,12 @@ projects/random-polynomial-critical-points/supporting/weyl/universal.md	19	../..
 projects/random-polynomial-critical-points/supporting/weyl/universal.md	61	../../p12a-root-pairing.md	projects/random-polynomial-critical-points/p12a-root-pairing.md
 projects/random-polynomial-critical-points/supporting/weyl/universal.md	66	../../p12b-ginibre-fluctuations.md	projects/random-polynomial-critical-points/p12b-ginibre-fluctuations.md
 self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md	5	../../review/reports/r001.md	review/reports/r001.md
-self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md	28	../../results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md	results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md
-self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md	87	../../results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md	results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md
-self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md	95	../../results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md	results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md
+self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md	7	../../formalization/KiwiLean/R001/FullCharacterization.lean	formalization/KiwiLean/R001/FullCharacterization.lean
+self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md	8	../../formalization/KiwiLean/R001/PeriodSpectrum.lean	formalization/KiwiLean/R001/PeriodSpectrum.lean
+self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md	9	../../formalization/replays/check-r001.sh	formalization/replays/check-r001.sh
+self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md	32	../../results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md	results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md
+self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md	91	../../results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md	results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md
+self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md	99	../../results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md	results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md
 partials/r182-seaweed-tails/HIGH.md	3	PROOF.md	partials/r182-seaweed-tails/PROOF.md
 partials/r182-seaweed-tails/HIGH.md	56	PROOF.md	partials/r182-seaweed-tails/PROOF.md
 partials/r182-seaweed-tails/HIGH.md	74	PROOF.md	partials/r182-seaweed-tails/PROOF.md

@@ -504,6 +504,17 @@ multiplicity result and the exact dyadic adjacency description are checked
 without an external replay premise. See the [proof packet](../results/graphs-and-algorithms/audit-2-5-feigenbaum-simple-spectrum/PROOF.md).
 
 
+## R001: prescribed Ehrhart fluctuations and face indices
+
+[The characterization](KiwiLean/R001/FullCharacterization.lean) checks both
+directions in every dimension at least two for the actual lattice counts.
+It includes the common integer scale, exact face indices, and existence with
+origin symmetry. The [period spectrum](KiwiLean/R001/PeriodSpectrum.lean)
+also checks every attainable least period and the componentwise minimal
+suffix-LCM indices. Run `bash replays/check-r001.sh` from `formalization/`.
+The ordinary polynomial part and the least achievable scale are not claimed.
+
+
 ## P11a: Ford's eleven-divisor endpoint separation
 
 [The Lean statements](KiwiLean/P11a/Main.lean) obtain logarithmic powers one and
