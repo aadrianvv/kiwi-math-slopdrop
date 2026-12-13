@@ -12,6 +12,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Montgomery–Vorhauer: random polynomial products](montgomery-vorhauer-product-norms/PROOF.md) | Mean coefficient-norm ratios and a conditional-model Gaussian limit. |
 | [Montgomery: weighted power sums](montgomery-weighted-power-sums/PROOF.md) | Counterexamples with a matching order of loss for nonnegative weights. |
 | [Veech: vanishing Riemann sums](veech-riemann-sums/PROOF.md) | One nonzero even function for all Hölder exponents below 1/2; no endpoint claim. |
+| [Aldous–Diaconis: stationary left Hammersley process](left-hammersley/PROOF.md) | Explicit Bessel determinant density, direct balance, and no finite Markov order in particle index. |
 | [Aldous–Angel–Berestycki: online spanning trees](online-mst/PROOF.md) | Common limiting optimal cost in both models, finite variational formula with certified error, and explicit bounds. |
 | [Bárány: lattice-polytope area, count and limit shapes](lattice-affine-area/PROOF.md) | Affine-area asymptotics for counts and maximal vertex numbers in all dimensions, and sharp minimum-surface-area asymptotics. |
 | [Turán: centrally symmetric convex bodies](turan-convex-counterexample/PROOF.md) | Continuous counterexamples on a regular 128-gon and [the specifically posed regular octagon](turan-convex-counterexample/OCTAGON.md), and [open-dense failure in every dimension at least two](turan-convex-counterexample/OPEN-DENSE.md). |
