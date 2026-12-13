@@ -16,7 +16,7 @@ In particular $\lambda_n(\beta)\sim\Lambda$ whenever $n^2\beta\to\infty$, includ
 $$
 \sim \frac{\sqrt n}{2\sqrt b}.
 $$
-This answers the order question on p. 4 of the notes, where the relaxation-time bounds have orders $\sqrt n$ and $n$. We also describe the smaller-scale crossover $n^2\beta\to b\in[0,\infty)$. These statements concern relaxation, not total-variation mixing.
+This answers the order question on p. 4 of the notes, where the relaxation-time bounds have orders $\sqrt n$ and $n$. We also describe the smaller-scale crossover $n^2\beta\to b\in[0,\infty)$. These statements concern relaxation. A separate [companion](MIXING.md) proves the total-variation mixing order.
 
 The count-chain spectral-gap equality used here was already **stated** for a family containing this model by [Granovsky and Erlihson, p. 26, “Spectral gap”](https://arxiv.org/pdf/0711.0503#page=26); their parameters are $a=0$, $b=2/n$, $\phi(1,1)=\beta$. Their displayed two-sided estimate on p. 27 specializes to $\beta+2/n$ and $\beta+2(n-1)/n$. Their formula (2.43) is formulated for particular initial distributions. For clarity we prove the equality below for the full generator on size multisets, without any initial-law restriction. Our primary claim here is the **uniform sharp estimate and its consequences**, not priority for the equality or the one-dimensional positive-vector comparison method.
 
@@ -52,7 +52,7 @@ Here $h_{r+2}\ge h_r/4$, $h_{r-1}\le2h_r$ wherever needed. Nonnegative-coordinat
 
 ## 2. A reversible lift, not a pathwise lumping
 
-Use the nonempty sets $S$ of marked edges of an $n$-cycle (equivalently, cyclic cut positions). At size $s$ add each unmarked position at rate $\beta$ and remove each marked position at rate $(s-1)/n$. Denote this generator by $L$. It is reversible with weight $(\beta n)^s/(s-1)!$ for each individual set. Let $\Phi(S)$ record the multiset of lengths of the $s$ cyclic gaps, counting one full gap of length $n$ for a single mark.
+As in Aldous’s notes, use the nonempty sets $S$ of marked edges of an $n$-cycle (equivalently, cyclic cut positions). At size $s$ add each unmarked position at rate $\beta$ and remove each marked position at rate $(s-1)/n$. Denote this generator by $L$. It is reversible with weight $(\beta n)^s/(s-1)!$ for each individual set. Let $\Phi(S)$ record the multiset of lengths of the $s$ cyclic gaps, counting one full gap of length $n$ for a single mark.
 
 At stationarity, conditional on gap multiset, the cyclic ordering of the gaps is uniform in the following precise sense. Mark one of the $s$ cuts uniformly as root and read clockwise. Each rooted composition with the specified parts and each choice of root position determine one rooted configuration. The law of the resulting ordered tuple is therefore that of a uniformly shuffled multiset. The pushforward weight is proportional to $(\beta n)^s/\prod_j m_j!$, since there are $n(s-1)!/\prod_j m_j!$ cut sets with multiplicities $m_j$.
 
