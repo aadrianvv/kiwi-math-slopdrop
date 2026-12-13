@@ -90,6 +90,20 @@ lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P5
 bash replays/check-p5a.sh
 ```
 
+## P5d fixed-covariance walk exponents (partial)
+
+[The cell count](KiwiLean/P5d/CellCount.lean) is the maximum number of
+time cells with a single compatible monotone selection on a continuous path.
+Its superlevel sets are closed. [The second-moment bound](KiwiLean/P5d/CellMoment.lean)
+transfers the upper bound along weakly convergent path laws, and the
+[discrete block estimate](KiwiLean/P5d/DiscreteBlocks.lean) relates these
+counts to increasing subsequences on a walk grid. This does not yet
+establish weak convergence for the walk law or the claimed common exponent.
+
+```bash
+lake build KiwiLean.P5d.CellMoment KiwiLean.P5d.DiscreteBlocks
+```
+
 ## P6a linear extension rates
 
 [The two limits](KiwiLean/P6a.lean) hold at every fixed interior density.
