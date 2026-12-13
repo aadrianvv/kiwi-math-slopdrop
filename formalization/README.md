@@ -74,6 +74,13 @@ The [subcritical upper bound](KiwiLean/P16a/GlobalSubcritical.lean) reaches
 log(n/t) ≤ √(log n log log n). The [tilted bound](KiwiLean/P16a/TiltedUpper.lean)
 covers log t ≥ 0.505 log n and uses the same witness size for singles and pairs.
 
+The [global theorem](KiwiLean/P16a/GlobalUpper.lean) combines these estimates
+with the crossover bound. For every positive excess t = o(n) it gives
+Q ≪ f ≪ Q min{log Q, log(2 + t/π(∛n))}. The [corollary](KiwiLean/P16a/LogFactor.lean)
+states the error directly as a factor O(log f). The key [graph lemma](KiwiLean/P16a/Forest.lean)
+finds s units of excess in a graph with v vertices and v + u edges using
+at most 1000s(1 + v/u) log(2 + u/s) edges when 1 ≤ s ≤ u/4.
+
 The [small-excess result](KiwiLean/P16a/SharpEquivalent.lean) uses
 [PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea)
 at its Lean 4.35.0 release. Only the pairing of the large primes requires

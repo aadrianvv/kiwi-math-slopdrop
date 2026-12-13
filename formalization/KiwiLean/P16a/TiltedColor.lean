@@ -24,7 +24,7 @@ private lemma prime_bound {J L x r : ℝ} (hL : L = exp J) (hr : 0 < r)
     log_exp, log_exp]
   linarith [log_le_sub_one_of_pos hr, log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 10)]
 
-private lemma bound {X D E : ℝ} {k m v : ℕ} (hk : 0 < k) (hv : 0 < v)
+lemma color_bound {X D E : ℝ} {k m v : ℕ} (hk : 0 < k) (hv : 0 < v)
     (hm : exp X ≤ (m:ℝ)/k) (ha : (v:ℝ) ≤ exp E)
     (h₁ : D ≤ X) (h₂ : D+E ≤ 2*X) :
     exp (D-100) ≤ colorBound m v k := by
@@ -73,7 +73,7 @@ theorem color {L J d A B M : ℝ} {r k m v w R ℓ : ℕ}
   have hscale : B/(100*d) = 2*(B/(200*d)) := by field_simp; ring
   have hv' := ha.trans (prime_bound hL hr₀ (by linarith))
   have hc : exp (B-J+M-100) ≤ colorBound m v k :=
-    bound hk hv hm hv' (by linarith) (by linarith)
+    color_bound hk hv hm hv' (by linarith) (by linarith)
   refine ⟨?_, ?_, le_trans ?_ hc, le_trans ?_ hc⟩
   · unfold ρ
     linarith [add_one_le_exp (1+B/(200*d))]

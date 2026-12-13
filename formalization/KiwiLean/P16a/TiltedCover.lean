@@ -23,8 +23,8 @@ theorem probability {L d : ℝ} {r p : ℕ} (hd : 1 ≤ d)
 
 /-- Cover at least half the indices by small reservoirs, each of which
 also contains every prime below the cutoff. The reference X may be chosen independently of n. -/
-theorem cover_at {ι : Type*} :
-    ∀ᶠ n : ℕ in atTop, ∀ (d X : ℝ) (r : ℕ),
+theorem cover_at :
+    ∀ᶠ n : ℕ in atTop, ∀ {ι : Type*} (d X : ℝ) (r : ℕ),
       let L := log n
       let J := log L
       let w := d+10000
@@ -39,7 +39,7 @@ theorem cover_at {ι : Type*} :
           ∃ (c : ι → Fin k) (tail : Fin k → Finset ℕ), (∀ j, (tail j).card ≤ 5*M) ∧
             ∀ i ∈ F, T i ∪ Nat.primesLE ⌊exp w⌋₊ ⊆ tail (c i) := by
   have ht := tendsto_log_atTop.comp (tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop (R := ℝ)))
-  filter_upwards [tilted_mean_at, ht.eventually_ge_atTop 2] with n hm hj d X r
+  filter_upwards [tilted_mean_at, ht.eventually_ge_atTop 2] with n hm hj ι d X r
   change 2 ≤ log (log n) at hj
   dsimp only
   intro hd hd' hr E T q hT hbig hs hq hq' hl
@@ -84,7 +84,7 @@ theorem cover {ι : Type*} :
         ∃ F ⊆ E, E.card ≤ 2*F.card ∧ ∃ k : ℕ, 0 < k ∧ (k:ℝ) ≤ 10/q ∧
           ∃ (c : ι → Fin k) (tail : Fin k → Finset ℕ), (∀ j, (tail j).card ≤ 5*M) ∧
             ∀ i ∈ F, T i ∪ Nat.primesLE ⌊exp w⌋₊ ⊆ tail (c i) := by
-  filter_upwards [cover_at (ι := ι)] with n h d r
-  exact h d (log n) r
+  filter_upwards [cover_at] with n h d r
+  exact @h ι d (log n) r
 
 end KiwiLean.P16a.Tilted

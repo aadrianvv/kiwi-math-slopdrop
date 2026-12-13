@@ -11,8 +11,8 @@ open scoped Nat.Prime
 /-- A fixed auxiliary excess exponent suffices for all target sizes.
 The auxiliary witness squared fits below the smallest target, and the
 largest target still leaves enough terms for the auxiliary thinning. -/
-theorem uniform_padding :
-    ∀ᶠ n : ℕ in atTop, ∀ (k : ℕ) (b : ℝ), π n ≤ k → 1/6 ≤ b → b ≤ 3/5 →
+theorem uniform_padding_cross :
+    ∀ᶠ n : ℕ in atTop, ∀ (k : ℕ) (b : ℝ), π n ≤ k → 0.14 ≤ b → b ≤ 3/5 →
       (∀ A ⊆ Icc 1 n, A.card = k →
         ∃ X ⊆ A, (X.biUnion Nat.primeFactors).card + π ⌊(n:ℝ)^((1:ℝ)/20)⌋₊ < X.card ∧
           X.card ≤ ⌊(n:ℝ)^b⌋₊) → f k n ≤ ⌊(n:ℝ)^b⌋₊ := by
@@ -22,7 +22,7 @@ theorem uniform_padding :
     linarith only [hr', show 0 ≤ 1/(r:ℝ) by positivity]
   have ha := Growth.floor (show 0 < (99:ℝ)/100 by norm_num)
   have hy := Growth.floor (show 0 < (1:ℝ)/20 by norm_num)
-  have hmin := Growth.floor (show 0 < (1:ℝ)/6 by norm_num)
+  have hmin := Growth.floor (show 0 < (0.14:ℝ) by norm_num)
   have hmax := Growth.floor (show 0 < (3:ℝ)/5 by norm_num)
   obtain ⟨δ,hδ,_,hstep⟩ := pair_thinning.small ha (by norm_num) (by norm_num)
     (hD.trans_lt (by norm_num : (1:ℝ)/100 < 1/20)) (by norm_num)
@@ -39,5 +39,13 @@ theorem uniform_padding :
   · intro B hB hc
     obtain ⟨X,hX,hgain,hsize⟩ := H B hB hc
     exact ⟨X,hX,hsize,by omega⟩
+
+theorem uniform_padding :
+    ∀ᶠ n : ℕ in atTop, ∀ (k : ℕ) (b : ℝ), π n ≤ k → 1/6 ≤ b → b ≤ 3/5 →
+      (∀ A ⊆ Icc 1 n, A.card = k →
+        ∃ X ⊆ A, (X.biUnion Nat.primeFactors).card + π ⌊(n:ℝ)^((1:ℝ)/20)⌋₊ < X.card ∧
+          X.card ≤ ⌊(n:ℝ)^b⌋₊) → f k n ≤ ⌊(n:ℝ)^b⌋₊ := by
+  filter_upwards [uniform_padding_cross] with n h k b hk hlo hhi
+  exact h k b hk (by linarith) hhi
 
 end KiwiLean.P16a
