@@ -107,12 +107,14 @@ structure PreparedOrthantGraft (Q : Set (J → ℝ)) where
   cornerIntegral : IsIntegralPolytope (graftCorner height (closedOrthant J) cutHeight)
   sectionIntegral : IsIntegralPolytope (graftSection height (closedOrthant J) cutHeight)
   capNonempty : (graftCap height freeRegion baseHeight).Nonempty
+  placement : ∃ (L : LatticeLinearEquiv J) (t : J → ℤ),
+    L.place t '' Q = graftCap height freeRegion baseHeight
   count : ∀ k : ℕ, 0 < k → (dilatedLattice k (graftCap height freeRegion baseHeight)).ncard =
     (dilatedLattice k Q).ncard
 
 /-- Fit a strict cap into a lattice orthant, choosing an integral cut
 section past the cap and past all supporting constraints on the upper part. -/
-theorem prepare_orthant_graft
+theorem prepare_orthant_graft_with_chart
     (normal : (J → ℝ) →ₗ[ℝ] ℝ) (f : I → (J → ℝ) →ₗ[ℝ] ℝ) (b : I → ℝ)
     (hZ : ∀ z : J → ℤ, ∃ d : ℤ, normal (castPoint z) = (d : ℝ))
     (u : J → ℤ) (j : J) (hunit : u j = 1)
@@ -120,7 +122,11 @@ theorem prepare_orthant_graft
     (hQ : IsRationalPolytope (graftCap normal (nonbaseRegion f b) 0))
     (hF : IsIntegralPolytope (graftBase normal (nonbaseRegion f b) 0))
     (hnQ : (graftCap normal (nonbaseRegion f b) 0).Nonempty) :
-    Nonempty (PreparedOrthantGraft (graftCap normal (nonbaseRegion f b) 0)) := by
+    ∃ (D : PreparedOrthantGraft (graftCap normal (nonbaseRegion f b) 0))
+      (L : LatticeLinearEquiv J) (t : J → ℤ),
+      L.place t '' graftCap normal (nonbaseRegion f b) 0 =
+        graftCap D.height D.freeRegion D.baseHeight ∧
+      ∀ x, D.height (L.place t x) = D.baseHeight + normal x := by
   classical
   let Q := graftCap normal (nonbaseRegion f b) 0
   let F := graftBase normal (nonbaseRegion f b) 0
@@ -211,7 +217,8 @@ theorem prepare_orthant_graft
     cornerIntegral := hcorner
     sectionIntegral := hsection
     capNonempty := eqQ ▸ hnQ.image _
-    count := ?_ }⟩
+    placement := ⟨L,t,eqQ⟩
+    count := ?_ }, L, t, eqQ, ?_⟩
   · intro x hx
     exact ⟨ht (eqQ ▸ hx),hx.2.trans hab.le⟩
   · intro x hx i
@@ -222,6 +229,26 @@ theorem prepare_orthant_graft
   · intro k hk
     rw [← eqQ]
     exact L.place_count t Q hk
+
+  · intro x
+    change h (L.place t x) = a + normal x
+    rw [L.place_apply,map_add]
+    change a + normal (L.real (L.real.symm x)) = _
+    rw [LinearEquiv.apply_symm_apply]
+
+/-- Count-only projection of the chart-bearing construction. -/
+theorem prepare_orthant_graft
+    (normal : (J → ℝ) →ₗ[ℝ] ℝ) (f : I → (J → ℝ) →ₗ[ℝ] ℝ) (b : I → ℝ)
+    (hZ : ∀ z : J → ℤ, ∃ d : ℤ, normal (castPoint z) = (d : ℝ))
+    (u : J → ℤ) (j : J) (hunit : u j = 1)
+    (hopen : ∀ i, f i (castPoint u) < 0) (hnopen : 0 < normal (castPoint u))
+    (hQ : IsRationalPolytope (graftCap normal (nonbaseRegion f b) 0))
+    (hF : IsIntegralPolytope (graftBase normal (nonbaseRegion f b) 0))
+    (hnQ : (graftCap normal (nonbaseRegion f b) 0).Nonempty) :
+    Nonempty (PreparedOrthantGraft (graftCap normal (nonbaseRegion f b) 0)) := by
+  obtain ⟨D, -, -, -, -⟩ := prepare_orthant_graft_with_chart normal f b hZ u j hunit
+    hopen hnopen hQ hF hnQ
+  exact ⟨D⟩
 
 end Placement
 

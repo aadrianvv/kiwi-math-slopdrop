@@ -28,7 +28,7 @@ def requestedNeighborhood (grafts : List (Σ Q : Set (J → ℝ), PreparedOrthan
 /-- With disjoint fitted corner charts in a common lattice host, a convex
 rational polytope realizes the exact prescribed signed list of counts,
 modulo an ordinary polynomial. Every unused host point is retained. -/
-theorem realize_graft_and_cut_requests
+theorem realize_graft_and_cut_requests_with_charts
     (P₀ : Set (J → ℝ)) (h₀ : IsIntegralPolytope P₀) (hconv : Convex ℝ P₀)
     (grafts : List (Σ Q : Set (J → ℝ), PreparedOrthantGraft Q))
     (cuts : List ℕ) (p : ℕ) (hp : 0 < p) (hM : ∀ i : Fin cuts.length, 0 < cuts.get i)
@@ -42,6 +42,12 @@ theorem realize_graft_and_cut_requests
     (hfar : ∀ s, anchor ∉ requestedNeighborhood grafts cuts p chart apex s) :
     ∃ K : Set (J → ℝ), Convex ℝ K ∧ IsRationalPolytope K ∧ K ⊆ P₀ ∧
       (∀ x ∈ P₀, (∀ s, x ∉ requestedNeighborhood grafts cuts p chart apex s) → x ∈ K) ∧
+      (∀ i : Fin grafts.length,
+        let D := (grafts.get i).2
+        let L := chart (.inl i)
+        let t := apex (.inl i)
+        let O := {x | chartHeight L D.height x < chartLevel L t D.height D.baseHeight}
+        K ∩ O = (L.place t '' graftCap D.height D.freeRegion D.baseHeight) ∩ O) ∧
       ∃ B : ℚ[X], ∀ k : ℕ, 0 < k → ((dilatedLattice k K).ncard : ℚ) = B.eval (k : ℚ) +
         (grafts.map fun g => ((dilatedLattice k g.1).ncard : ℚ)).sum -
           (cuts.map fun m => (Nat.card (StrictCut (Fintype.card J) p (m*k)) : ℚ)).sum := by
@@ -99,13 +105,20 @@ theorem realize_graft_and_cut_requests
   obtain ⟨hKc,hKr,hKsub,C,hgrafts⟩ := graft_family_count
     h₀ graftList gd P hPc hPr hsub local_eq anchor haP (above ha fun i => hfar (.inl i))
   obtain ⟨A,hA⟩ := h₀.count
-  refine ⟨graftFamily graftList P,hKc,hKr,hKsub.trans hsub,?_,A+C,?_⟩
+  refine ⟨graftFamily graftList P,hKc,hKr,hKsub.trans hsub,?_,?_,A+C,?_⟩
   · intro x hx hxN
     apply graftFamily_keeps graftList (hkeep x hx (by
       intro c hc
       obtain ⟨i,rfl⟩ := List.mem_ofFn.mp hc
       exact hxN (.inr i)))
     exact above hx (fun i => hxN (.inl i))
+  · intro i
+    have hh := graftFamily_lower graftList gd hPc hsub
+      (fun s hs ↦ (local_eq s hs).symm ▸ inter_subset_left) (gs i) (List.mem_ofFn.mpr ⟨i,rfl⟩)
+    change graftFamily graftList P ∩ {x | (gs i).h x < (gs i).a} = _
+    rw [hh]
+    congr 1
+    exact chart_cap_eq ..
   · intro k hk
     have heG : (graftList.map fun s => s.capCount k).sum =
         (grafts.map fun g => ((dilatedLattice k g.1).ncard : ℚ)).sum := by
@@ -131,6 +144,29 @@ theorem realize_graft_and_cut_requests
         simp only [Function.comp_def] at hCut
         linarith only [hCut])
 
+/-- The count-only formulation of the same simultaneous construction. -/
+theorem realize_graft_and_cut_requests
+    (P₀ : Set (J → ℝ)) (h₀ : IsIntegralPolytope P₀) (hconv : Convex ℝ P₀)
+    (grafts : List (Σ Q : Set (J → ℝ), PreparedOrthantGraft Q))
+    (cuts : List ℕ) (p : ℕ) (hp : 0 < p) (hM : ∀ i : Fin cuts.length, 0 < cuts.get i)
+    (chart : Fin grafts.length ⊕ Fin cuts.length → LatticeLinearEquiv J)
+    (apex : Fin grafts.length ⊕ Fin cuts.length → J → ℤ)
+    (cover : ∀ s, P₀ ⊆ (chart s).place (apex s) '' closedOrthant J)
+    (inside : ∀ s, requestedNeighborhood grafts cuts p chart apex s ⊆ P₀)
+    (hdisj : ∀ s t, s ≠ t → Disjoint (requestedNeighborhood grafts cuts p chart apex s)
+      (requestedNeighborhood grafts cuts p chart apex t))
+    (anchor : J → ℝ) (ha : anchor ∈ P₀)
+    (hfar : ∀ s, anchor ∉ requestedNeighborhood grafts cuts p chart apex s) :
+    ∃ K : Set (J → ℝ), Convex ℝ K ∧ IsRationalPolytope K ∧ K ⊆ P₀ ∧
+      (∀ x ∈ P₀, (∀ s, x ∉ requestedNeighborhood grafts cuts p chart apex s) → x ∈ K) ∧
+      ∃ B : ℚ[X], ∀ k : ℕ, 0 < k → ((dilatedLattice k K).ncard : ℚ) = B.eval (k : ℚ) +
+        (grafts.map fun g => ((dilatedLattice k g.1).ncard : ℚ)).sum -
+          (cuts.map fun m => (Nat.card (StrictCut (Fintype.card J) p (m*k)) : ℚ)).sum := by
+  obtain ⟨K,hKc,hKr,hKsub,hkeep,_,B,hB⟩ := realize_graft_and_cut_requests_with_charts
+    P₀ h₀ hconv grafts cuts p hp hM chart apex cover inside hdisj anchor ha hfar
+  exact ⟨K,hKc,hKr,hKsub,hkeep,B,hB⟩
+
+#print axioms realize_graft_and_cut_requests_with_charts
 #print axioms realize_graft_and_cut_requests
 end
 end KiwiLean.Wave3_7

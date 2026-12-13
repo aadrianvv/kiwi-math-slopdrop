@@ -16,6 +16,11 @@ private def axes (R : Type*) [CommRing R] (e : J ≃ K) : (J → R) ≃ₗ[R] (K
 private theorem axes_apply {R : Type*} [CommRing R] (e : J ≃ K) (x : J → R) (k : K) :
     axes R e x k = x (e.symm k) := rfl
 
+private theorem axes_symm_apply {R : Type*} [CommRing R] (e : J ≃ K) (y : K → R) (j : J) :
+    (axes R e).symm y j = y (e j) := by
+  have h := congrFun ((axes R e).apply_symm_apply y) (e j)
+  simpa only [axes_apply,e.symm_apply_apply] using h
+
 private theorem image_eq (e : J ≃ K) (P : Set (J → ℝ)) : coordImage e P = axes ℝ e '' P := by
   ext y; constructor
   · intro h
@@ -23,6 +28,44 @@ private theorem image_eq (e : J ≃ K) (P : Set (J → ℝ)) : coordImage e P = 
   · rintro ⟨x,h,rfl⟩
     change (fun j => axes ℝ e x (e j)) ∈ P
     simpa [axes_apply] using h
+
+/-- Permuting axes transports the same chart over all three coefficient rings. -/
+def LatticeLinearEquiv.reindex (L : LatticeLinearEquiv J) (e : J ≃ K) :
+    LatticeLinearEquiv K where
+  integer := (axes ℤ e).symm.trans (L.integer.trans (axes ℤ e))
+  rational := (axes ℚ e).symm.trans (L.rational.trans (axes ℚ e))
+  real := (axes ℝ e).symm.trans (L.real.trans (axes ℝ e))
+  int_cast := by
+    intro z
+    have h : (axes ℝ e).symm (castPoint z) = castPoint ((axes ℤ e).symm z) := by
+      ext j
+      simp only [axes_symm_apply,castPoint]
+    change axes ℝ e (L.real ((axes ℝ e).symm (castPoint z))) = _
+    rw [h,L.int_cast]
+    rfl
+  rat_cast := by
+    intro z
+    have h : (axes ℝ e).symm (rationalPoint z) = rationalPoint ((axes ℚ e).symm z) := by
+      ext j
+      simp only [axes_symm_apply,rationalPoint]
+    change axes ℝ e (L.real ((axes ℝ e).symm (rationalPoint z))) = _
+    rw [h,L.rat_cast]
+    rfl
+
+theorem LatticeLinearEquiv.place_reindex (L : LatticeLinearEquiv J) (e : J ≃ K)
+    (t : J → ℤ) (x : K → ℝ) :
+    (L.reindex e).place (axes ℤ e t) x = axes ℝ e (L.place t ((axes ℝ e).symm x)) := by
+  rw [LatticeLinearEquiv.place_apply,LatticeLinearEquiv.place_apply,map_add]
+  rfl
+
+theorem coordImage_place (L : LatticeLinearEquiv J) (e : J ≃ K) (t : J → ℤ)
+    (Q : Set (J → ℝ)) :
+    (L.reindex e).place (axes ℤ e t) '' coordImage e Q = coordImage e (L.place t '' Q) := by
+  rw [image_eq e Q, image_eq]
+  rw [image_image, image_image]
+  congr 1
+  funext x
+  rw [L.place_reindex,LinearEquiv.symm_apply_apply]
 
 theorem coordImage_rational (e : J ≃ K) {P : Set (J → ℝ)} (hp : IsRationalPolytope P) :
     IsRationalPolytope (coordImage e P) := by
@@ -72,7 +115,7 @@ def PreparedOrthantGraft.reindex (e : J ≃ K) {Q} (D : PreparedOrthantGraft Q) 
     ext y; exact and_congr_left (fun _ => ort y)
   refine ⟨h,?_,D.baseHeight,D.cutHeight,coordImage e D.freeRegion,D.separated,
     ?_,?_,?_,eqcap ▸ coordImage_rational e D.capRational,eqbase ▸ coordImage_integral e D.baseIntegral,
-    eqcorner ▸ coordImage_integral e D.cornerIntegral,eqsec ▸ coordImage_integral e D.sectionIntegral,?_,?_⟩
+    eqcorner ▸ coordImage_integral e D.cornerIntegral,eqsec ▸ coordImage_integral e D.sectionIntegral,?_,?_,?_⟩
   · intro _ j
     rw [gh]
     have eq : (fun t => (Pi.single j 1 : K → ℝ) (e t)) = Pi.single (e.symm j) 1 := by
@@ -89,6 +132,8 @@ def PreparedOrthantGraft.reindex (e : J ≃ K) {Q} (D : PreparedOrthantGraft Q) 
   · intro x hx
     exact D.retainedInFree ⟨(ort x).mp hx.1,hx.2⟩
   · rw [eqcap,image_eq]; exact D.capNonempty.image _
+  · obtain ⟨L,t,ht⟩ := D.placement
+    exact ⟨L.reindex e,axes ℤ e t,by rw [coordImage_place,ht,eqcap]⟩
   · intro k hk; rw [eqcap,coordImage_count,coordImage_count,D.count k hk]
 
 #print axioms PreparedOrthantGraft.reindex

@@ -55,8 +55,11 @@ private theorem as_base (n i a p U m : ℕ) :
 with first horizontal coordinate 1 for every positive numerator a. Hence each
 individual cap in the signed-count theorem can be fitted without any hypothesis
 on U beyond positivity. -/
-theorem prepare_wedge_graft (n i a p U m : ℕ) (ha : 0<a) (hp : 2≤p) (hU : 0<U) (hm : 0<m) :
-    Nonempty (PreparedOrthantGraft (wedgeBody (n+1) i a p U m)) := by
+theorem prepare_wedge_graft_with_chart (n i a p U m : ℕ) (ha : 0<a) (hp : 2≤p) (hU : 0<U) (hm : 0<m) :
+    ∃ (D : PreparedOrthantGraft (wedgeBody (n+1) i a p U m))
+      (L : LatticeLinearEquiv (WedgeAxis (n+1) i)) (t : WedgeAxis (n+1) i → ℤ),
+      L.place t '' wedgeBody (n+1) i a p U m = graftCap D.height D.freeRegion D.baseHeight ∧
+      ∀ x, D.height (L.place t x) = D.baseHeight - x (.inr none) := by
   let J := WedgeAxis (n+1) i
   let S : ℤ := a*(n+1:ℕ)+1
   let z : J → ℤ := Sum.elim (fun _ => 1) (fun u => u.elim (-S) (fun _ => 1))
@@ -79,7 +82,7 @@ theorem prepare_wedge_graft (n i a p U m : ℕ) (ha : 0<a) (hp : 2≤p) (hU : 0<
       have hS : (1:ℝ)≤(S:ℝ) := by dsimp [S]; push_cast; nlinarith [Nat.cast_nonneg (α := ℝ) a, Nat.cast_nonneg (α := ℝ) n]
       nlinarith only [h,hS]
   rw [← as_cap]
-  apply prepare_orthant_graft (normal (n+1) i) _ _ (fun x => ⟨-x (.inr none),by simp [normal,castPoint]⟩)
+  apply prepare_orthant_graft_with_chart (normal (n+1) i) _ _ (fun x => ⟨-x (.inr none),by simp [normal,castPoint]⟩)
     z (.inl 0) rfl hh (by simpa [normal,castPoint,z] using sp)
   · rw [as_cap]; exact wedgeBody_rational _ _ _ _ _ _ ha (by omega) hU hm
   · rw [as_base]; exact wedgeBase_integral _ _ _ _ _ _ ha hU hm
@@ -89,6 +92,13 @@ theorem prepare_wedge_graft (n i a p U m : ℕ) (ha : 0<a) (hp : 2≤p) (hU : 0<
       simp; positivity
     · intro j; change (0:ℝ)+(p:ℝ)*0 ≤ ((1+a)*m:ℕ); simp; positivity
 
+/-- Count-only projection, with the original signature. -/
+theorem prepare_wedge_graft (n i a p U m : ℕ) (ha : 0<a) (hp : 2≤p) (hU : 0<U) (hm : 0<m) :
+    Nonempty (PreparedOrthantGraft (wedgeBody (n+1) i a p U m)) := by
+  obtain ⟨D, -, -, -, -⟩ := prepare_wedge_graft_with_chart n i a p U m ha hp hU hm
+  exact ⟨D⟩
+
+#print axioms prepare_wedge_graft_with_chart
 #print axioms prepare_wedge_graft
 end
 end KiwiLean.Wave3_7
