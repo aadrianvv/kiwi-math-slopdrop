@@ -1,5 +1,7 @@
 # A polynomial improvement for twins over large alphabets
 
+**Update:** The [stronger common construction](APPLICATIONS.md) improves the exponent here; this version is retained for comparison.
+
 Companion application of the Bukh–Zhou counterexample. Research draft,
 13 December 2026; proposed proof, pending independent review.
 

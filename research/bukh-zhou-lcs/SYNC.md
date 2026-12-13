@@ -1,5 +1,7 @@
 # Synchronization strings over a subquadratic alphabet
 
+**Update:** The [stronger common construction](APPLICATIONS.md) improves the exponent here; this version is retained for comparison.
+
 Companion application of the Bukh–Zhou counterexample and the twins
 construction. Research draft, 13 December 2026; proposed proof,
 pending independent review.
