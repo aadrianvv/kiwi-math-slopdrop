@@ -50,7 +50,17 @@ puts the choice of $r$ before the family. The [replay script](../../formalizatio
 checks this result and the [uniform estimate](../../formalization/KiwiLean/P16a/Uniform.lean)
 $|\log f-LB(T/L)|\le 200000J$ for every admissible $t$ and all sufficiently
 large $n$. This gives the equivalent $U^2/(4L)$ for $\log f$ when
-$W=o(U)$ and $U=o(L)$.
+$W=o(U)$ and $U=o(L)$. The [full logarithmic equivalent](../../formalization/KiwiLean/P16a/LogEquivalent.lean)
+allows arbitrary $\pi(n)<k=o(n)$, even if $U/W$ has no limit.
+
+For the transition upper bound, the [reservoir argument](../../formalization/KiwiLean/P16a/ReservoirCover.lean)
+conditions on selecting all primes of one prescribed set. This increases the
+expected size by at most the size of that set. Markov's inequality then
+leaves a positive fraction of its inclusion probability in reservoirs of
+bounded size. The [lower construction](../../formalization/KiwiLean/P16a/CriticalPool.lean)
+takes one prime from each of several disjoint intervals with evenly spaced
+logarithmic cutoffs. The spacings cancel in the logarithm of the product,
+and the primes are automatically distinct.
 
 In the uniform upper bound, [the color count](../../formalization/KiwiLean/P16a/UniformDirectCount.lean)
 weights tuples of bucket indices by a product of reciprocal weights.

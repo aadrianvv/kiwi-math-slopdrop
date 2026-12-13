@@ -1,3 +1,4 @@
+import KiwiLean.P16a.LogEquivalent
 import KiwiLean.P16a.Uniform
 import KiwiLean.P16a.Moderate
 import KiwiLean.P16a.Lower
@@ -48,6 +49,8 @@ theorem moderate_equivalent
       (fun n => log ((n:ℝ) / t n)^2 / (4 * log n)) :=
   moderate_equivalent_of_uniform_log uniform_log ht hlo hhi
 
+#print axioms prime_support_log
+#print axioms log_equivalent
 #print axioms uniform_log
 #print axioms moderate_equivalent
 #print axioms prime_support_exponent

@@ -50,7 +50,9 @@ excess, with a prescribed witness size uniform in the input family. The
 [collection lemma](KiwiLean/P16a/Collection.lean) lets later thinning retain
 a surplus even when the bicycles overlap. The [uniform estimate](KiwiLean/P16a/Uniform.lean)
 also allows the exponent to vary with n. It implies the moderate-deviation
-equivalent above the transition scale.
+equivalent above the transition scale. The [full logarithmic equivalent](KiwiLean/P16a/LogEquivalent.lean)
+also covers the transition and all smaller values of log(n/t). The theorem
+`prime_support_log` needs only π(n) < k eventually and k/n → 0.
 
 ```bash
 lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P16a/*.lean | sort -u)
