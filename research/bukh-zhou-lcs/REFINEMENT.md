@@ -1,5 +1,7 @@
 # Recursive refinement: an exponent below $0.382$
 
+**Update:** The [sharp-order proof](SHARP.md) reaches the optimal power (1/3), superseding the upper exponent below.
+
 Companion to the Bukh–Zhou counterexample. This is a quantitative
 improvement of the same result, not a second problem.
 

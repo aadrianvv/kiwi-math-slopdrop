@@ -1,5 +1,7 @@
 # A counterexample to the Bukh–Zhou random-permutation conjecture
 
+**Update:** The [sharp-order proof](SHARP.md) matches the known (n^{1/3}) lower bound. This earlier construction is retained for comparison.
+
 Research draft, 13 December 2026. Proposed proof, pending independent review.
 
 ## Statement
