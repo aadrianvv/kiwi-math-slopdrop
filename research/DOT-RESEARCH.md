@@ -57,6 +57,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Kaibel–Pfetsch: exact face totals](kaibel-pfetsch-face-totals/PROOF.md) | C=P-completeness even in pure codimension two; no unconditional exclusion from NP. Also [coincidence](kaibel-pfetsch-face-totals/COINCIDENCE.md) and [verification of a supplied vector](kaibel-pfetsch-face-totals/SUPPLIED-VECTOR.md), now also [under a bipartite one-rank promise](kaibel-pfetsch-face-totals/BIPARTITE-ONE-RANK.md). |
 | [Pure O-sequences of type two](pure-o-type-two/PROOF.md) | Unimodality in arbitrary codimension, with a [sharpness example](pure-o-type-two/SHARP-THRESHOLD.md) at type three. |
 | [Révész: discrete Chebyshev incircle problem](revesz-incircle/PROOF.md) | Exact fixed-point limit and quantitative error. |
+| [Yule–Harding maximum agreement subtrees](yule-harding-agreement-subtrees/PROOF.md) | A computable exponent between 0.477 and 0.494 controls the expectation and almost-sure size up to polylogarithmic factors. Uniform binary tree shapes are not covered. |
 
 The imported [Hutchcroft–Münch notes](hutchcroft-munch/README.md) include proposed restricted results and counterexamples to proof strategies. They do **not** solve unrestricted pointwise diffusion.
 
