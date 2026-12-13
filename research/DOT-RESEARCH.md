@@ -12,6 +12,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Montgomery–Vorhauer: random polynomial products](montgomery-vorhauer-product-norms/PROOF.md) | Mean coefficient-norm ratios and a conditional-model Gaussian limit. |
 | [Montgomery: weighted power sums](montgomery-weighted-power-sums/PROOF.md) | Counterexamples with a matching order of loss for nonnegative weights. |
 | [Veech: vanishing Riemann sums](veech-riemann-sums/PROOF.md) | One nonzero even function for all Hölder exponents below 1/2; no endpoint claim. |
+| [Aldous–Diaconis: central patience-sorting piles](central-patience-piles/PROOF.md) | The published mean prediction is true; the variance is at least order square root of the input length, refuting the printed variance clause. |
 | [Aldous–Diaconis: stationary left Hammersley process](left-hammersley/PROOF.md) | Explicit Bessel determinant density, direct balance, and no finite Markov order in particle index. |
 | [Aldous–Angel–Berestycki: online spanning trees](online-mst/PROOF.md) | Common limiting optimal cost in both models, finite variational formula with certified error, and explicit bounds. |
 | [Bárány: lattice-polytope area, count and limit shapes](lattice-affine-area/PROOF.md) | Affine-area asymptotics for counts and maximal vertex numbers in all dimensions, and sharp minimum-surface-area asymptotics. |
