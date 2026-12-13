@@ -1,3 +1,7 @@
+import KiwiLean.P5a.Grid
+import KiwiLean.P5a.TentAllocation
+import KiwiLean.P5a.OccupationGlobal
+import KiwiLean.P5a.Concatenate
 import KiwiLean.P5a.Transfer
 import KiwiLean.P5a.Symmetry
 import KiwiLean.P5a.BernsteinClock
@@ -12,6 +16,28 @@ real walk. The sharp mean orders remain to be proved. The other imports
 cover individual steps in the clock and forest arguments. -/
 namespace KiwiLean.P5a
 
+#print axioms Unread.fresh
+#print axioms QueryPlan.reward_law
+#print axioms QueryPlan.retained_gain
+#print axioms Query.band.unique
+#print axioms Query.band.grid_reservation
+#print axioms Query.allocated_support
+#print axioms Query.Schedule.recorded
+#print axioms Query.Schedule.disjoint
+#print axioms Query.cells_card_lower
+#print axioms Query.Window.nested_gain
+#print axioms Query.Window.successful_gain
+#print axioms Query.Window.chosen_error
+#print axioms Query.Window.failure
+#print axioms Query.profile_grid_energy
+#print axioms Query.allocatedDensity_energy
+#print axioms Forest.Realized.score_le
+#print axioms Forest.score_allocate
+#print axioms stopped_endpoint_tail
+#print axioms stopped_tent_failure
+#print axioms exists_lis_clock_bound
+#print axioms ordered_blockClock_le_occupation
+#print axioms maxOccupation_localized
 #print axioms IID.reach_add
 #print axioms IID.lower_tail
 #print axioms IID.upper_tail

@@ -945,6 +945,10 @@ projects/monotone-subsequences-of-walks/p5a-centered-walks.md	73	../../formaliza
 projects/monotone-subsequences-of-walks/p5a-centered-walks.md	74	../../formalization/KiwiLean/P5a/OffspringBand.lean	formalization/KiwiLean/P5a/OffspringBand.lean
 projects/monotone-subsequences-of-walks/p5a-centered-walks.md	75	../../formalization/KiwiLean/P5a/UpperTree.lean	formalization/KiwiLean/P5a/UpperTree.lean
 projects/monotone-subsequences-of-walks/p5a-centered-walks.md	76	../../formalization/KiwiLean/P5a/IterationDyadic.lean	formalization/KiwiLean/P5a/IterationDyadic.lean
+projects/monotone-subsequences-of-walks/p5a-centered-walks.md	80	supporting/sharpwalk/lower.md	projects/monotone-subsequences-of-walks/supporting/sharpwalk/lower.md
+projects/monotone-subsequences-of-walks/p5a-centered-walks.md	81	../../formalization/KiwiLean/P5a/QueryCount.lean	formalization/KiwiLean/P5a/QueryCount.lean
+projects/monotone-subsequences-of-walks/p5a-centered-walks.md	84	../../formalization/KiwiLean/P5a/BandPlan.lean	formalization/KiwiLean/P5a/BandPlan.lean
+projects/monotone-subsequences-of-walks/p5a-centered-walks.md	89	../../formalization/KiwiLean/P5a/Grid.lean	formalization/KiwiLean/P5a/Grid.lean
 projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md	10	supporting/walks/rotation.md	projects/monotone-subsequences-of-walks/supporting/walks/rotation.md
 projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md	14	supporting/walks/clock.md	projects/monotone-subsequences-of-walks/supporting/walks/clock.md
 projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md	14	p5a-centered-walks.md	projects/monotone-subsequences-of-walks/p5a-centered-walks.md

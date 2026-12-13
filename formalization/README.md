@@ -41,9 +41,19 @@ natural filtration. The [upper bound on a tree](KiwiLean/P5a/UpperTree.lean)
 still needs a construction of the policies with the claimed costs and
 the endpoint bounds. On the lower side [independent bands](KiwiLean/P5a/OffspringBand.lean)
 have the required gain, and the [dyadic iteration](KiwiLean/P5a/IterationDyadic.lean)
-converts local bounds to the 3/2 power. The local estimates for adaptive
-queries and their realization in walks remain to be proved, as do the
+converts local bounds to the 3/2 power. The full split moments and their
+realization in walks remain to be proved, as do the
 sharp mean orders for the two classes of laws.
+
+The [adaptive construction](KiwiLean/P5a/Grid.lean) now uses fixed-size
+rectangles in each query band. For a countable transcript, [freshness](KiwiLean/P5a/Fresh.lean)
+follows by changing only the selected coordinates. The [gain](KiwiLean/P5a/Nested.lean)
+survives deletion of a failure event of probability at most 1/2048, without
+any independence assumption on failure. The [allocation bound](KiwiLean/P5a/TentAllocation.lean)
+controls the deterministic part of the squared deviation. [Concatenation](KiwiLean/P5a/Concatenate.lean)
+embeds the forest score into the walk whenever its positive excursions
+are realized. The law and duration of the excursions still need to be linked
+to this construction.
 
 ```bash
 lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P5a/*.lean | sort -u)

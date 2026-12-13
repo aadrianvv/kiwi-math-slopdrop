@@ -76,3 +76,22 @@ The [upper](../../formalization/KiwiLean/P5a/UpperTree.lean) and
 [lower](../../formalization/KiwiLean/P5a/IterationDyadic.lean) iterations have
 explicit hypotheses on local estimates. In particular, the sharp mean orders
 with exponents $3/2$ and $3/4$ remain unproved in Lean.
+
+For the [nested queries](supporting/sharpwalk/lower.md), the
+[Lean construction](../../formalization/KiwiLean/P5a/QueryCount.lean)
+uses a fixed number of rows and ranks per cell at each scale. The starting
+rank moves with the profile, so the answers still determine where to look
+next. [Disjointness](../../formalization/KiwiLean/P5a/BandPlan.lean)
+along the realized sequence of queries suffices. Changing only the values
+in the next band cannot affect earlier answers. Summing over the possible
+transcripts shows that the next band has its original independent law.
+
+The [gain estimate](../../formalization/KiwiLean/P5a/Grid.lean) uses the
+same array for querying and for the stopped recursion of the active counts.
+With $w=ka$ and $h$ rounds, the expected sum of positive query answers on
+the event that **all** profiles pass the count test is at least
+$h\sqrt{wm\delta}/192$ when the explicit failure bound is at most $1/2048$.
+This common event is used only to bound the contribution of the queries.
+Conditioning the allocated forests on it would require a separate independence
+argument. The contribution of the unqueried ranks and the passage from
+the joint count estimates to the full forest law remain open in Lean.
