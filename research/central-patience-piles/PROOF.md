@@ -146,3 +146,5 @@ The positive mean constant in §2 allows any fixed $\beta<\theta\log(2/\theta)$ 
 
 
 The [shape companion](SHAPE.md) proves the distinct 1993 conjecture in every finite $L^p$.
+
+The separate [uniform shape theorem](UNIFORM.md) gives exponential tails simultaneously over all piles and observation times.
