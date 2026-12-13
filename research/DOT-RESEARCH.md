@@ -73,6 +73,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Abdollahi: adjacency determinants at the binary Hadamard scale](adjacency-determinant-interval/PROOF.md) | Connected graphs realize every parity-admissible determinant in an interval sharp through the linear logarithmic term. Their largest inverse entry reaches the same scale. The full determinant spectrum remains open. |
 | [Kurylenko: thin lattice simplices](kurylenko-thin-simplices/PROOF.md) | Resolves Question 1.4 and Conjectures 1.5, 1.6 and 2.17 by a character identity and a cycle argument. These claims concern simplices, not all thin polytopes. |
 | [Gardner: homothetic returns of intersection bodies](gardner-homothetic-intersection/PROOF.md) | A translation branch produces nonballs; the full near-ball classification and the small-relative-displacement classification for convex inputs distinguish even top-order iterates. Arbitrary displacement remains open. |
+| [Gardner: the Sobolev threshold for radial differences](gardner-sobolev-intersection-threshold/PROOF.md) | The decomposition holds above the sharp Sobolev threshold but fails at its endpoint. This is a regularity refinement, not a first negative answer to Problem 8.5. |
 
 The imported [Hutchcroft–Münch notes](hutchcroft-munch/README.md) include proposed restricted results and counterexamples to proof strategies. They do **not** solve unrestricted pointwise diffusion.
 
