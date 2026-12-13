@@ -351,3 +351,5 @@ The two constants are obtained by the same transfer mechanism but need not be ex
 
 
 The exact-volume leading-order bounds used for context are due to I. Bárány, [*A note on the number of lattice polytopes*](https://www.renyi.hu/~barany/cikkek/130.pdf), and the alternative argument of Bárány–Yuan cited above. They give the order of magnitude; the present assertion gives the limiting constant.
+
+The [point-statistics companion](POINT-STATISTICS.md) gives exact lattice-point-count asymptotics, the fixed-dimensional quantitative Helly asymptotic, and the Cai–Zhang–Liu limits for real affine classes.
