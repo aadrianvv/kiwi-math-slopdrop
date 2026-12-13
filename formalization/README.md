@@ -53,6 +53,9 @@ also allows the exponent to vary with n. It implies the moderate-deviation
 equivalent above the transition scale. The [full logarithmic equivalent](KiwiLean/P16a/LogEquivalent.lean)
 also covers the transition and all smaller values of log(n/t). The theorem
 `prime_support_log` needs only π(n) < k eventually and k/n → 0.
+The [quantile theorem](KiwiLean/P16a/Quantile.lean) bounds f directly using the
+t-th largest number of distinct prime factors. The [explicit equivalent](KiwiLean/P16a/QuantileEquivalent.lean)
+includes the endpoint where log(n/t) is little-o of log log n.
 
 ```bash
 lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P16a/*.lean | sort -u)

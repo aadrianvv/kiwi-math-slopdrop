@@ -62,6 +62,16 @@ takes one prime from each of several disjoint intervals with evenly spaced
 logarithmic cutoffs. The spacings cancel in the logarithm of the product,
 and the primes are automatically distinct.
 
+The [quantile theorem](../../formalization/KiwiLean/P16a/Quantile.lean)
+gives $r-1\le f\le r+1+\lceil\log_2(4r)\rceil$ and the
+[explicit equivalent](../../formalization/KiwiLean/P16a/QuantileEquivalent.lean)
+gives $f\sim aJ$. In the formal proof, tuples of selected large primes
+determine an integer together with its cofactor even when the cofactor
+shares primes with the tuple. With at most one large prime, we count
+pairs of small prime supports. Both arguments allow arbitrary multiplicities,
+so we only discard integers with too many distinct small prime factors
+after truncating the upper tail of $\omega$.
+
 In the uniform upper bound, [the color count](../../formalization/KiwiLean/P16a/UniformDirectCount.lean)
 weights tuples of bucket indices by a product of reciprocal weights.
 The cost of a nonzero index is absorbed separately at that position.

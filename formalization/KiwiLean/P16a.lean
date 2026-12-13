@@ -1,3 +1,4 @@
+import KiwiLean.P16a.QuantileEquivalent
 import KiwiLean.P16a.LogEquivalent
 import KiwiLean.P16a.Uniform
 import KiwiLean.P16a.Moderate
@@ -51,6 +52,9 @@ theorem moderate_equivalent
 
 #print axioms prime_support_log
 #print axioms log_equivalent
+#print axioms quantile
+#print axioms quantile_equivalent
+#print axioms le_omegaQuantile
 #print axioms uniform_log
 #print axioms moderate_equivalent
 #print axioms prime_support_exponent
