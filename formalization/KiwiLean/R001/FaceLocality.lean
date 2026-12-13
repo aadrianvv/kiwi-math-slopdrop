@@ -1,5 +1,6 @@
 import KiwiLean.Wave3_7LatticePoly
 import Mathlib.Analysis.Convex.Exposed
+import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 
@@ -14,8 +15,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- At a point in the unchanged open region, an exposing functional also
 maximizes on the original convex body. The original exposed face is
 contained in the affine span of the new exposed face. -/
-theorem exposed_locality {H K O : Set E} (hH : Convex ℝ H) (hKH : K ⊆ H)
-    (hO : IsOpen O) (hkeep : H ∩ O ⊆ K) {x : E} (hx : x ∈ K) (hxO : x ∈ O)
+theorem exposed_locality_of_mem {H K O : Set E} (hH : Convex ℝ H)
+    (hO : IsOpen O) (hkeep : H ∩ O ⊆ K) {x : E} (hx : x ∈ K) (hxH : x ∈ H) (hxO : x ∈ O)
     (L : E →L[ℝ] ℝ) (hxmax : ∀ y ∈ K, L y ≤ L x) :
     (∀ y ∈ H, L y ≤ L x) ∧
       {y ∈ H | L y = L x} ⊆ affineSpan ℝ {y ∈ K | L y = L x} := by
@@ -30,7 +31,7 @@ theorem exposed_locality {H K O : Set E} (hH : Convex ℝ H) (hKH : K ⊆ H)
     have ht : 0 < t := by dsimp [t]; positivity
     have ht1 : t < 1 := (min_le_right ..).trans_lt (by norm_num)
     have htε : t < ε := (min_le_left ..).trans_lt (by linarith)
-    refine ⟨t,ht,ht1,hkeep ⟨hH.add_smul_sub_mem (hKH hx) hy ⟨ht.le,ht1.le⟩, he ?_⟩⟩
+    refine ⟨t,ht,ht1,hkeep ⟨hH.add_smul_sub_mem hxH hy ⟨ht.le,ht1.le⟩, he ?_⟩⟩
     simpa [Real.dist_eq, abs_of_pos ht] using htε
   have maxH (y : E) (hy : y ∈ H) : L y ≤ L x := by
     obtain ⟨t,ht,_,hp⟩ := pick y hy
@@ -53,6 +54,62 @@ theorem exposed_locality {H K O : Set E} (hH : Convex ℝ H) (hKH : K ⊆ H)
   change y-x+x ∈ A at hyA
   change y ∈ A
   simpa only [sub_add_cancel] using hyA
+
+/-- At a point in the unchanged open region of a cut, the original face
+lies in the affine span of the remaining exposed face. -/
+theorem exposed_locality {H K O : Set E} (hH : Convex ℝ H) (hKH : K ⊆ H)
+    (hO : IsOpen O) (hkeep : H ∩ O ⊆ K) {x : E} (hx : x ∈ K) (hxO : x ∈ O)
+    (L : E →L[ℝ] ℝ) (hxmax : ∀ y ∈ K, L y ≤ L x) :
+    (∀ y ∈ H, L y ≤ L x) ∧
+      {y ∈ H | L y = L x} ⊆ affineSpan ℝ {y ∈ K | L y = L x} :=
+  exposed_locality_of_mem hH hO hkeep hx (hKH hx) hxO L hxmax
+
+/-- A closed exposed face of a local piece remains exposed in a convex
+global body if the two bodies agree in an open neighborhood of that face. -/
+theorem exposed_of_local_agreement {B K F O : Set E} (hK : Convex ℝ K)
+    (hF : IsExposed ℝ B F) (hclosed : IsClosed F) (hO : IsOpen O) (hFO : F ⊆ O)
+    (hagree : B ∩ O = K ∩ O) : IsExposed ℝ K F := by
+  intro hn
+  obtain ⟨x,hx⟩ := hn
+  obtain ⟨L,hFL⟩ := hF ⟨x,hx⟩
+  have hxB : x ∈ B := hF.subset hx
+  have hxO := hFO hx
+  have hxK : x ∈ K := (hagree ▸ (show x ∈ B ∩ O from ⟨hxB,hxO⟩)).1
+  have hmaxB : ∀ y ∈ B, L y ≤ L x := (hFL ▸ hx).2
+  have back : K ∩ O ⊆ B := fun y hy ↦ (hagree.symm ▸ hy).1
+  have hmaxK := (exposed_locality_of_mem hK hO back hxB hxK hxO L hmaxB).1
+  let G := {y ∈ K | L y = L x}
+  have eqB : F = {y ∈ B | L y = L x} := by
+    ext y
+    constructor
+    · intro hy
+      have hyB := hF.subset hy
+      exact ⟨hyB,le_antisymm (hmaxB y hyB) ((hFL ▸ hy).2 x hxB)⟩
+    · intro hy
+      rw [hFL]
+      exact ⟨hy.1,fun t ht ↦ (hmaxB t ht).trans_eq hy.2.symm⟩
+  have hsub : F ⊆ G := by
+    intro y hy
+    have h := eqB ▸ hy
+    exact ⟨(hagree ▸ (show y ∈ B ∩ O from ⟨h.1,hFO hy⟩)).1,h.2⟩
+  have hlocal : G ∩ O ⊆ F := by
+    rintro y ⟨hy,hyO⟩
+    rw [eqB]
+    exact ⟨back ⟨hy.1,hyO⟩,hy.2⟩
+  have hcon : IsPreconnected G :=
+    (hK.inter (convex_hyperplane L.toLinearMap.isLinear (L x))).isPreconnected
+  have hg : G ⊆ F := by
+    intro y hy
+    by_contra hnF
+    have hcover : G ⊆ O ∪ Fᶜ := fun t _ ↦ em (t ∈ F) |>.elim
+      (fun ht ↦ Or.inl (hFO ht)) Or.inr
+    obtain ⟨z,hz,hzO,hzF⟩ := hcon O Fᶜ hO hclosed.isOpen_compl hcover
+      ⟨x,hsub hx,hxO⟩ ⟨y,hy,hnF⟩
+    exact hzF (hlocal ⟨hz,hzO⟩)
+  refine ⟨L, (Subset.antisymm hsub hg).trans ?_⟩
+  ext y
+  exact ⟨fun hy ↦ ⟨hy.1,fun t ht ↦ (hmaxK t ht).trans_eq hy.2.symm⟩,
+    fun hy ↦ ⟨hy.1,le_antisymm (hmaxK y hy.1) (hy.2 x hxK)⟩⟩
 
 open KiwiLean.Wave3_7
 
@@ -110,6 +167,7 @@ theorem subset_single_site {X I : Type*} [TopologicalSpace X] [Finite I]
   · exact hzW (mem_iUnion.mpr ⟨⟨j,he⟩,hj⟩)
 
 #print axioms exposed_locality
+#print axioms exposed_of_local_agreement
 #print axioms affineSpan_exposed_lattice
 #print axioms subset_single_site
 end KiwiLean.R001
