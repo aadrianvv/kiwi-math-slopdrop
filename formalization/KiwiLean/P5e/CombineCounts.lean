@@ -31,5 +31,38 @@ theorem absorb_polynomial (ha : a < d) (hb : b < d) (hA : 0 ≤ A) (hB : 0 ≤ B
   rw [mul_assoc,add_mul]
   exact add_le_add (mul_le_mul_of_nonneg_left he hA) (mul_le_mul_of_nonneg_left hs hB)
 
+/-- Counting a union of one exceptional family and the cells charged
+to finitely many spatial squares. The statement allows overlapping charges. -/
+theorem charged_union {ι α : Type*} [DecidableEq ι] [DecidableEq α]
+    (cells sparse : Finset ι) (cover : Finset α) (fiber : α → Finset ι)
+    (Q : ℝ) (h : cells ⊆ sparse ∪ cover.biUnion fiber)
+    (hq : ∀ j ∈ cover, ((fiber j).card:ℝ) ≤ Q) :
+    (cells.card:ℝ) ≤ sparse.card + cover.card * Q := by
+  have hc : (cells.card:ℝ) ≤ sparse.card + ∑ j ∈ cover, ((fiber j).card:ℝ) := by
+    exact_mod_cast (Finset.card_le_card h).trans <|
+      (Finset.card_union_le _ _).trans (Nat.add_le_add_left Finset.card_biUnion_le _)
+  have he := Finset.sum_le_sum hq
+  rw [Finset.sum_const,nsmul_eq_mul] at he
+  exact hc.trans (add_le_add_right he _)
+
+/-- The quantitative joining step for the last time-scale count.
+The sparse exponent and the spatial exponent can be different. -/
+theorem join_exponents {ι α : Type*} [DecidableEq ι] [DecidableEq α]
+    (cells sparse : ℕ → Finset ι) (cover : ℕ → Finset α) (fiber : ℕ → α → Finset ι)
+    {C : ℝ} (ha : a < d) (hb : b < d) (hA : 0 ≤ A) (hB : 0 ≤ B) (hC : 0 ≤ C)
+    (h : ∀ᶠ n in atTop, cells n ⊆ sparse n ∪ (cover n).biUnion (fiber n) ∧
+      ((sparse n).card:ℝ) ≤ A * exp (a*n) ∧ ((cover n).card:ℝ) ≤ B * exp (b*n) ∧
+      ∀ j ∈ cover n, ((fiber n j).card:ℝ) ≤ C * n^k) :
+    ∃ c < d, ∀ᶠ n in atTop, ((cells n).card:ℝ) ≤ (A+B*C) * exp (c*n) := by
+  obtain ⟨c,hc,he⟩ := absorb_polynomial (k := k) ha hb hA (mul_nonneg hB hC)
+  refine ⟨c,hc,?_⟩
+  filter_upwards [h,he] with n hn hne
+  obtain ⟨hu,hs,hcover,hf⟩ := hn
+  refine (charged_union _ _ _ _ _ hu hf).trans ?_
+  refine (add_le_add hs (mul_le_mul_of_nonneg_right hcover (by positivity))).trans ?_
+  convert hne using 1
+  ring
+
 #print axioms absorb_polynomial
+#print axioms join_exponents
 end KiwiLean.P5e.Branching

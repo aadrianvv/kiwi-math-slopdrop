@@ -172,10 +172,15 @@ checks the simultaneous Section 2 bound: almost surely, all sufficiently
 deep lineages have at most one exceptional level per ten levels.
 [The small-branching count](KiwiLean/P5e/SmallBranching.lean) checks the
 sparse side of Section 4, including that the remaining paths have many
-large regular levels. These pieces do not prove the full dimension theorem.
+large regular levels. [The spatial count](KiwiLean/P5e/TileTail.lean)
+checks a strict exponential saving for dyadic cells with many bend-or-gap
+ancestors. [Witness separation](KiwiLean/P5e/SideSpan.lean) and
+[segment forcing](KiwiLean/P5e/TileRealization.lean) check local pieces of
+the geometric transfer. These pieces do not prove the full dimension theorem.
 
 ```bash
 lake build KiwiLean.P5e.SegmentTest KiwiLean.P5e.VisitTail KiwiLean.P5e.RegularLineage KiwiLean.P5e.CombineCounts
+lake build KiwiLean.P5e.TileTail KiwiLean.P5e.TileRealization KiwiLean.P5e.SideSpan
 lake env lean -DwarningAsError=true KiwiLean/P5e/SegmentTest.lean
 lake env lean -DwarningAsError=true KiwiLean/P5e/VisitTail.lean
 ```
