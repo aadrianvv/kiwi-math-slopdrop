@@ -151,8 +151,13 @@ and cap assumptions. [The clipped duration estimate](KiwiLean/P5e/HorizonThresho
 controls the time budget under a cubic-scale duration tail.
 [The continuation bound](KiwiLean/P5e/RestartComposition.lean) combines
 a stopped prefix with an exit condition that depends on the stopping
-position, assuming the stated product law. These components do not yet
-prove the strict lower bound for Brownian motion.
+position, assuming the stated product law. [Uniform tube support](KiwiLean/P5e/TubeSupport.lean)
+gives a positive probability, uniform over planar target paths with a fixed
+Lipschitz bound, that the actual standard Wiener path stays inside a prescribed
+tube. [The finite-horizon transfer](KiwiLean/P5e/HorizonRate.lean) gives an
+exponent inequality once the required sequence of finite mean lower bounds
+is provided. These components do not yet prove the strict Brownian lower
+bound; the stopping-time and cone-exit estimates are separate.
 
 ## P6a linear extension rates
 
