@@ -18,7 +18,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Weinstein: finite-variable model minimality](weinstein-k-smallness/PROOF.md) | coNP-completeness for each fixed k ≥ 3; no categoricity claim. |
 | [Courcelle: circular orders](courcelle-cyclic-orders/PROOF.md) | Nondefinability in vertex-set MSO. The tuple-incidence result is unaffected. |
 | [Nathanson: additive representation profiles](nathanson-countable-pairs/PROOF.md) | The countable pair theorem, [higher orders](nathanson-countable-pairs/HIGHER-ORDERS.md), [arbitrary infinite groups](nathanson-countable-pairs/INFINITE-GROUPS.md), and [countable cancellative semigroups](nathanson-countable-pairs/cancellative-orders.md). |
-| [Kaibel–Pfetsch: exact face totals](kaibel-pfetsch-face-totals/PROOF.md) | C=P-completeness even in pure codimension two; no unconditional exclusion from NP. |
+| [Kaibel–Pfetsch: exact face totals](kaibel-pfetsch-face-totals/PROOF.md) | C=P-completeness even in pure codimension two; no unconditional exclusion from NP. See also [coincidence of entire face vectors](kaibel-pfetsch-face-totals/COINCIDENCE.md). |
 | [Pure O-sequences of type two](pure-o-type-two/PROOF.md) | Unimodality in arbitrary codimension, with a [sharpness example](pure-o-type-two/SHARP-THRESHOLD.md) at type three. |
 | [Révész: discrete Chebyshev incircle problem](revesz-incircle/PROOF.md) | Exact fixed-point limit and quantitative error. |
 
