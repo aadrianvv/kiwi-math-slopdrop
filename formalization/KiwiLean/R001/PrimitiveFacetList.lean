@@ -60,6 +60,9 @@ structure PrimitiveFacetList {J : Type*} [Fintype J] (P : Set (J → ℝ)) where
   span_face : ∀ i, ∃ x ∈ P, realHeight (row i) x = (height i:ℝ) ∧
     affineSpan ℝ {y | y ∈ P ∧ realHeight (row i) y = (height i:ℝ)} =
       AffineSubspace.mk' x (realHeight (row i)).ker
+  different_faces : ∀ i j, i ≠ j →
+    {x | x ∈ P ∧ realHeight (row i) x = (height i:ℝ)} ≠
+      {x | x ∈ P ∧ realHeight (row j) x = (height j:ℝ)}
 
 theorem primitive_facet_list_exists {J : Type*} [Fintype J] {P : Set (J → ℝ)}
     (hP : IsRationalPolytope P) (hI : (interior P).Nonempty) :
@@ -74,7 +77,7 @@ theorem primitive_facet_list_exists {J : Type*} [Fintype J] {P : Set (J → ℝ)
       realHeight (a i) x = ((s i * b i:ℚ):ℝ) ↔ halfspaceRow (A i) x = (b i:ℝ) := by
     rw [hscale,Rat.cast_mul]
     exact mul_right_inj' (by exact_mod_cast (hpos i).ne')
-  refine ⟨⟨m,a,fun i ↦ s i*b i,hsurj,?_,?_⟩⟩
+  refine ⟨⟨m,a,fun i ↦ s i*b i,hsurj,?_,?_,?_⟩⟩
   · ext x
     rw [hm]
     change (∀ i, ∑ j, (A i j : ℝ) * x j ≤ (b i : ℝ)) ↔
@@ -84,7 +87,7 @@ theorem primitive_facet_list_exists {J : Type*} [Fintype J] {P : Set (J → ℝ)
     rw [← halfspaceRow_apply,hscale,Rat.cast_mul]
     exact (mul_le_mul_iff_right₀ (by exact_mod_cast hpos i)).symm
   · intro i
-    obtain ⟨x,hx,_,ht,hspan⟩ := hs i
+    obtain ⟨x,hx,_,ht,hspan,_⟩ := hs i
     refine ⟨x,hx,(heq i x).mpr ht,?_⟩
     have hker : (realHeight (a i)).ker = (halfspaceRow (A i)).ker := by
       ext y
@@ -92,6 +95,13 @@ theorem primitive_facet_list_exists {J : Type*} [Fintype J] {P : Set (J → ℝ)
       have hn : (s i:ℝ) ≠ 0 := by exact_mod_cast (hpos i).ne'
       simp [hn]
     simp only [heq,hker,hspan]
+  · intro i j hij he
+    obtain ⟨x,hx,_,hxi,_,hxx⟩ := hs i
+    have hm : x ∈ {y | y ∈ P ∧ realHeight (a i) y = ((s i*b i:ℚ):ℝ)} :=
+      ⟨hx,(heq i x).mpr hxi⟩
+    rw [he] at hm
+    exact (hxx j hij.symm).ne ((heq j x).mp hm.2)
+
 
 theorem realHeight_cast_int {J : Type*} [Fintype J] (f : (J → ℤ) →ₗ[ℤ] ℤ)
     (hf : Function.Surjective f) (z : J → ℤ) : realHeight f (castPoint z) = (f z:ℝ) := by

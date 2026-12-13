@@ -137,7 +137,8 @@ theorem RationalHalfspaces.spanning_faces {J : Type*} [Fintype J]
       (∀ y, y ∈ S ↔ ∀ i, ∑ j, (A i j : ℝ) * y j ≤ (b i : ℝ)) ∧
       ∀ i, ∃ x ∈ S, halfspaceRow (A i) ≠ 0 ∧ halfspaceRow (A i) x = (b i : ℝ) ∧
         affineSpan ℝ {y | y ∈ S ∧ halfspaceRow (A i) y = (b i : ℝ)} =
-          AffineSubspace.mk' x (halfspaceRow (A i)).ker := by
+          AffineSubspace.mk' x (halfspaceRow (A i)).ker ∧
+        (∀ j ≠ i, halfspaceRow (A j) x < (b j : ℝ)) := by
   obtain ⟨m,A,b,h,r⟩ := hS.irredundant
   obtain ⟨p,hp⟩ := hInt
   let a (i : Fin m) := halfspaceRow (A i)
@@ -169,7 +170,7 @@ theorem RationalHalfspaces.spanning_faces {J : Type*} [Fintype J]
   have hq' (j) (hj : j ≠ i) : a j q ≤ (b j : ℝ) := by simpa [a] using hq j hj
   have hqi' : (b i : ℝ) < a i q := by simpa [a] using hqi
   obtain ⟨x,hx,hxS⟩ := isolated_tight_point a (fun j ↦ (b j : ℝ)) i p q hs hq' hqi'
-  refine ⟨x,(he x).mpr ?_,?_,hx,?_⟩
+  refine ⟨x,(he x).mpr ?_,?_,hx,?_,hxS⟩
   · intro j
     by_cases hj : j=i
     · rw [hj,hx]
