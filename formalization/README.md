@@ -28,6 +28,19 @@ exact match from a separately checked lemma or a restricted version. Use no
 computation explicitly. Run `lake build` and inspect the theorem's
 `#print axioms` output before marking it verified.
 
+## P16a prime supports
+
+[The exponent theorem](KiwiLean/P16a.lean) covers the full polynomial range of the
+excess, with a prescribed witness size uniform in the input family. The
+[collection lemma](KiwiLean/P16a/Collection.lean) lets later thinning retain
+a surplus even when the bicycles overlap. The finer estimates in the
+supplements remain outside this formalization.
+
+```bash
+lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P16a/*.lean | sort -u)
+bash replays/check-p16a.sh
+```
+
 ## P15c digital discrepancy
 
 [The four statements](KiwiLean/P15c.lean) cover nets of least quality t, nets

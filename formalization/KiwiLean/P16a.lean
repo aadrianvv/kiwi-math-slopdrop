@@ -1,0 +1,45 @@
+import KiwiLean.P16a.Lower
+import KiwiLean.P16a.Middle
+
+/-! # The polynomial scale of the Erdős–Straus prime-support problem
+
+The witness size in `f` is uniform in the choice of the family. The statement
+allows arbitrary variation of the positive excess on subpolynomial scales. -/
+namespace KiwiLean.P16a
+open Filter Real Topology
+open scoped Nat.Prime
+
+variable {θ : ℝ} {t : ℕ → ℕ}
+
+/-- The full range, including the endpoints, with just the eventual strict
+upper bound on the size of the family. -/
+theorem exponent (ht : Growth t θ) (hz : θ ≤ 1) (hk : ∀ᶠ n in atTop, π n + t n < n) :
+    Growth (fun n ↦ f (π n + t n) n) (B θ) := by
+  rcases le_or_gt θ (1/3) with ha|ha
+  · exact small_excess ht ha
+  apply growth_of_upper ht hk
+  intro b hb
+  rcases le_or_gt θ (1/2) with hh|hh
+  · obtain ⟨c,hc,hc'⟩ := exists_between (lt_min hb ((B_lt_half ha).trans (by norm_num : (1:ℝ)/2 < 1)))
+    obtain ⟨hcb,hc₁⟩ := lt_min_iff.mp hc'
+    filter_upwards [middle_excess_upper ht ha hh hc hc₁, eventually_ge_atTop 1] with n hn hn'
+    exact hn.trans (Nat.floor_mono (rpow_le_rpow_of_exponent_le (by exact_mod_cast hn') hcb.le))
+  · rw [B_eq_D (by linarith)] at hb
+    exact high_excess_upper ht hh hz hb
+
+/-- Erdős 983(ii), polynomial exponents for k=π(n)+t(n) with k=o(n). -/
+theorem prime_support_exponent (ht : Growth t θ) (hz : θ ≤ 1)
+    (hk : Tendsto (fun n : ℕ ↦ ((π n + t n : ℕ) : ℝ) / n) atTop (𝓝 0)) :
+    Growth (fun n ↦ f (π n + t n) n) (B θ) := by
+  apply exponent ht hz
+  filter_upwards [hk.eventually (gt_mem_nhds zero_lt_one), eventually_gt_atTop 0] with n h hn
+  exact_mod_cast (div_lt_one (Nat.cast_pos.mpr hn : (0:ℝ) < n)).mp h
+
+#print axioms prime_support_exponent
+#print axioms exponent
+#print axioms B_piecewise
+#print axioms D_eq_term_iff
+#print axioms B_eq_chain
+#print axioms B_eq_three
+
+end KiwiLean.P16a

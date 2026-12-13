@@ -50,7 +50,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 <tr><th>⬜</th><th>🟡</th><th>🟢</th><th>✅</th></tr>
 </thead>
 <tbody>
-<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>10</b></td><td align="right">8</td><td align="right">0</td><td align="right">0</td><td align="right">2</td></tr>
+<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>10</b></td><td align="right">7</td><td align="right">1</td><td align="right">0</td><td align="right">2</td></tr>
 <tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>10</b></td><td align="right">7</td><td align="right">0</td><td align="right">0</td><td align="right">3</td></tr>
 <tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>25</b></td><td align="right">24</td><td align="right">0</td><td align="right">0</td><td align="right">1</td></tr>
 <tr><td><a href="#t4-flagships">4.&nbsp;Flagships</a></td><td align="right"><b>52</b></td><td align="right">44</td><td align="right">1</td><td align="right">0</td><td align="right">7</td></tr>
@@ -64,7 +64,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 <tr><td><a href="#t12-focused-refinements">12.&nbsp;Focused&nbsp;refinements</a></td><td align="right"><b>27</b></td><td align="right">26</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t13-narrow-exact-results">13.&nbsp;Narrow&nbsp;exact&nbsp;results</a></td><td align="right"><b>15</b></td><td align="right">15</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t14-companions-and-limited-advances">14.&nbsp;Companions&nbsp;and&nbsp;limited&nbsp;advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Total</b></td><td align="right"><b>450</b></td><td align="right">372</td><td align="right">21</td><td align="right">5</td><td align="right">52</td></tr>
+<tr><td><b>Total</b></td><td align="right"><b>450</b></td><td align="right">371</td><td align="right">22</td><td align="right">5</td><td align="right">52</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -95,7 +95,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 | **4.** | [Valtr’s large-hole conjecture in even dimensions](results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md) | R052 | ✅ | [✓](review/PRIOR-WORK.md#novelty-r052) |
 | **6.** | [A universal subsequence exponent for walks with fixed covariance](projects/monotone-subsequences-of-walks/p5d-fixed-covariance.md) | P5d | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p5d) |
 | **7.** | [Sharp rates for linear extension counts at every comparability density](projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) | P6a | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p6a) |
-| **8.** | [Growth exponents in Erdős 983(ii) on prime supports](projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) | P16a | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p16a) |
+| **8.** | [Growth exponents in Erdős 983(ii) on prime supports](projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) | P16a | 🟡 | [✓](review/PRIOR-WORK.md#novelty-p16a) |
 | **9.** | [A power-saving asymptotic for one-sided fractional Brownian survival](projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) | P4a | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p4a) |
 | **10.** | [Strict dimension bounds for monotone sets of planar Brownian motion](projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md) | P5e | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p5e) |
 | | <a name="t2-landmark-results"></a>**Tier 2. Landmark results** (10) | | | |

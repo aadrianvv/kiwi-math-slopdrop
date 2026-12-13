@@ -40,6 +40,28 @@ The second term comes from pairs of products with a common large prime and disjo
 
 A [uniform approximation](supporting/support/global.md) now gives an explicit estimate within a factor $O(\log f)$ throughout part (ii). The [critical range](supporting/support/alteration.md) includes the rest of the leading constant for $U/W\to c$ with fixed $0<c<\sqrt 2$, and the [supercritical proof](supporting/support/tilted.md) uses tilted sampling of prime factors. See the [additional source notes](supporting/support/transition-prior.md).
 
+## Lean verification of the polynomial exponent
+
+[The Lean theorem](../../formalization/KiwiLean/P16a.lean) proves the displayed
+polynomial law for all $0\le\theta\le1$, including the transition points.
+The proof of `exponent` only requires $k<n$ eventually. The definition of
+[the least witness size](../../formalization/KiwiLean/P16a/Support.lean)
+puts the choice of $r$ before the family. The [replay script](../../formalization/replays/check-p16a.sh)
+checks this result. The finer estimates in the supplements are separate.
+
+The [middle range](../../formalization/KiwiLean/P16a/Middle.lean) uses one
+graph for integers with either one or two large prime factors. A single
+large prime gives a loop. Select a minimal positive-excess edge set and
+delete just one of its edges before the next selection. Any subcollection
+of the selected edge sets has excess at least its cardinality. To see this,
+add the chosen sets back in reverse order. Each overlaps the later union
+in a proper subset, whose excess is nonpositive by minimality.
+[This argument](../../formalization/KiwiLean/P16a/Collection.lean) allows
+the selected edge sets to overlap. Each contains at most two loops, so
+[thinning the loop supports](../../formalization/KiwiLean/P16a/Loops.lean)
+pays for the small primes on those loops. The other small primes all lie
+in a single pool that is charged once.
+
 ## Two graph facts
 
 An edge family has *excess* equal to its size minus its number of vertices. Graphs may have loops and repeated edges. A bicycle here means a connected subgraph of positive excess.
