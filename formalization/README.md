@@ -36,6 +36,12 @@ The [first-passage estimate](KiwiLean/P5a/Blocks.lean) also gives
 [tightness in both directions](KiwiLean/P5a/Mean.lean) relative to the mean.
 [Sign symmetry](KiwiLean/P5a/Symmetry.lean) alone gives a lower bound of √n.
 
+The [spread-out lower reduction](KiwiLean/P5a/SpreadLower.lean) transfers a
+lower estimate for bounded-density laws to centered finite-variance laws
+having an absolutely continuous component in some convolution power.
+It checks the random observation clock, renewal moments, and density
+bound. It does not prove the bounded-density lower estimate itself.
+
 For **simple symmetric walks**, [SimpleWalk.sharp_lower](KiwiLean/P5a/SimpleLower.lean)
 proves that the expected longest weakly increasing subsequence among the
 first n positions is at least c √n (log n)^(3/2) for some c > 0 and all
