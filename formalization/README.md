@@ -121,12 +121,15 @@ one-sided limit bounds. The [sharp graph witnesses](KiwiLean/P6b/SharpWitness.le
 attain the graph upper constant. For irrational small-part mass, there is a
 [common subsequence](KiwiLean/P6b/IrrationalExtrema.lean) on which both
 normalized poset extrema tend to one. In particular, the upper extremum has
-limit superior one and the lower extremum has limit inferior one. This does
-not prove nonconvergence, the exact nonzero rounding-phase formulas, the
+limit superior one and the lower extremum has limit inferior one. Lean
+also [rules out convergence](KiwiLean/P6b/IrrationalNonconvergence.lean):
+at half-integer phase, the sharp graph bound is uniformly unattainable
+because saturation would force the small part too close to an integer.
+This does not prove the exact nonzero rounding-phase formulas, the
 reciprocal cases, or the eventual optimizer lists.
 
 ```bash
-lake build KiwiLean.P6b.SharpWitness KiwiLean.P6b.IrrationalExtrema
+lake build KiwiLean.P6b.SharpWitness KiwiLean.P6b.IrrationalNonconvergence
 ```
 
 ## P6c Fishburn–Trotter extremizers
