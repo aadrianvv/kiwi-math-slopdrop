@@ -45,6 +45,8 @@ A [finite-radius rigidity estimate](coupling/gradient-rigidity.md) bounds the La
 
 A local alternative that retains the hereditary layering can repair the drift comparison on retained vertices by subtracting the transition mass of missing same-layer neighbors. Reinjecting that mass locally at the receiving vertices need not preserve monotonicity: on a cycle with seven vertices in cyclic order, root $0$ and retained set $\{0,1,2,3\}$, the outward edge $5\to4$ has neither endpoint in the retained set. Neither endpoint has a parent in it, whereas the horizontal inflows are $0$ and $1/2$, respectively. Reweighting actual parental inflow cannot repair that comparison. This obstructs one local modification, not pointwise diffusion.
 
+An [exact drift reduction](coupling/exact-drift-and-edge-obstruction.md) makes the local drift constant over the ball. The same note shows why a positive subinvariant weight on all transported edges cannot be assumed: the product of a seven-cycle and a three-vertex path has an absorbing set of horizontal edge directions receiving positive mass from outside it.
+
 ## Finite checks
 
 Run `python3 check.py` from this directory. The script verifies all 27 transport certificates in the two examples by rational arithmetic, checks the failed comparisons, and searches the integer weights for every root and nonempty hereditary set. Weights in $\{1,2\}$ suffice for both graphs.
