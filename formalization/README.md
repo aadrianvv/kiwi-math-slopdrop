@@ -117,11 +117,16 @@ the contribution outside the exceptional projected set.
 upper bound on each open density branch. It uses both deletion inequalities
 to rule out internal edges in the selected records. [The leading poset
 scales](KiwiLean/P6b/Leading.lean) then give both polynomial factors and the
-one-sided limit bounds. The exact rounding-phase formulas, reciprocal
-densities, and eventual optimizer lists are not yet formalized.
+one-sided limit bounds. The [sharp graph witnesses](KiwiLean/P6b/SharpWitness.lean)
+attain the graph upper constant. For irrational small-part mass, there is a
+[common subsequence](KiwiLean/P6b/IrrationalExtrema.lean) on which both
+normalized poset extrema tend to one. In particular, the upper extremum has
+limit superior one and the lower extremum has limit inferior one. This does
+not prove nonconvergence, the exact nonzero rounding-phase formulas, the
+reciprocal cases, or the eventual optimizer lists.
 
 ```bash
-lake build KiwiLean.P6b.Leading
+lake build KiwiLean.P6b.SharpWitness KiwiLean.P6b.IrrationalExtrema
 ```
 
 ## P6c Fishburn–Trotter extremizers
