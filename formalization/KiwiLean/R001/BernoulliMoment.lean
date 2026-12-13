@@ -1,8 +1,9 @@
 import KiwiLean.R001.CharacterSpan
+import KiwiLean.R001.OddHurwitz
 import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 import Mathlib.NumberTheory.LSeries.Nonvanishing
 
-/-! The even Bernoulli character moments for the weighted Ehrhart caps. -/
+/-! The Bernoulli character moments and the rational residue span for the weighted Ehrhart caps. -/
 
 namespace KiwiLean.R001
 
@@ -136,5 +137,197 @@ theorem bernoulliEven_moment_ne_zero (χ : DirichletCharacter ℂ N) (hχ : χ.E
   rw [LFunction_even_sample _ m hm, hz, mul_zero]
 
 #print axioms bernoulliEven_moment_ne_zero
+
+
+/-- The degree-one sample with the midpoint convention at the sole discontinuity. -/
+noncomputable def sawtoothSample (x : ZMod N) : ℚ :=
+  (x.val : ℚ) / N - 1/2 + if x = 0 then 1/2 else 0
+
+private noncomputable def ramp (x : ZMod N) : ℂ := (x.val : ℂ) / N
+
+private noncomputable def spike (a x : ZMod N) : ℂ := if x = a then 1 else 0
+
+private theorem ramp_sub (hN : 1 < N) (x : ZMod N) :
+    ramp (x + 1) - ramp x = (1 : ℂ) / N - spike (-1) x := by
+  have hn : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
+  have he : (-1 : ZMod N).val + 1 = N := by
+    obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne N)
+    subst N
+    rw [ZMod.val_neg_one]
+  by_cases hx : x = -1
+  · subst x
+    simp only [neg_add_cancel, ramp, ZMod.val_zero, Nat.cast_zero, zero_div, zero_sub, spike,
+      ite_true]
+    have h' : (↑((-1 : ZMod N).val) : ℂ) + 1 = N := by exact_mod_cast he
+    field_simp [hn]
+    linear_combination -h'
+  · have hlt : x.val + 1 < N := by
+      have hh := x.val_lt
+      by_contra! h
+      have : x.val = (-1 : ZMod N).val := by omega
+      exact hx (ZMod.val_injective N this)
+    have hval : (x + 1).val = x.val + 1 := by
+      rw [ZMod.val_add, ZMod.val_one'' (by omega), Nat.mod_eq_of_lt hlt]
+    simp only [ramp, hval, Nat.cast_add, Nat.cast_one, spike, ite_eq_right hx, sub_zero]
+    ring
+
+private theorem dft_spike (a k : ZMod N) :
+    ZMod.dft (spike a) k = ZMod.stdAddChar (-(a * k)) := by
+  simp [ZMod.dft_apply, smul_eq_mul, spike, mul_ite]
+
+private theorem dft_const_nonzero (c : ℂ) (k : ZMod N) (hk : k ≠ 0) :
+    ZMod.dft (fun _ : ZMod N ↦ c) k = 0 := by
+  have hw : ZMod.stdAddChar k ≠ 1 := by
+    rw [← (ZMod.stdAddChar (N := N)).map_zero_eq_one]
+    exact fun h ↦ hk (ZMod.injective_stdAddChar h)
+  have hh := dft_shift (fun _ : ZMod N ↦ c) 1 k
+  rw [one_mul] at hh
+  exact eq_zero_of_mul_eq_self_left hw hh.symm
+
+private theorem dft_ramp (hN : 1 < N) (k : ZMod N) (hk : k ≠ 0) :
+    ZMod.dft (ramp (N := N)) k =
+      ZMod.stdAddChar k / (1 - ZMod.stdAddChar k) := by
+  have hw : ZMod.stdAddChar k ≠ 1 := by
+    rw [← (ZMod.stdAddChar (N := N)).map_zero_eq_one]
+    exact fun h ↦ hk (ZMod.injective_stdAddChar h)
+  have he : (fun x : ZMod N ↦ ramp (x+1)) - ramp =
+      (fun _ : ZMod N ↦ (1 : ℂ)/N) - spike (-1) := funext (ramp_sub hN)
+  have hh := congrArg (fun f : ZMod N → ℂ ↦ ZMod.dft f k) he
+  simp only [map_sub, Pi.sub_apply, dft_shift, one_mul, dft_const_nonzero _ k hk,
+    dft_spike, neg_mul, one_mul, neg_neg, zero_sub] at hh
+  apply (eq_div_iff (sub_ne_zero.mpr (Ne.symm hw))).mpr
+  linear_combination -hh
+
+/-- At every nonzero frequency the midpoint sawtooth has the exact cotangent transform. -/
+theorem dft_sawtooth (hN : 1 < N) (k : ZMod N) (hk : k ≠ 0) :
+    ZMod.dft (fun x ↦ (sawtoothSample x : ℂ)) k =
+      Complex.I * cot (π * ((k.val : ℂ) / N)) / 2 := by
+  have hw : ZMod.stdAddChar k ≠ 1 := by
+    rw [← (ZMod.stdAddChar (N := N)).map_zero_eq_one]
+    exact fun h ↦ hk (ZMod.injective_stdAddChar h)
+  have he : (fun x : ZMod N ↦ (sawtoothSample x : ℂ)) =
+      ramp - (fun _ : ZMod N ↦ 1/2) + (1/2 : ℂ) • spike 0 := by
+    funext x
+    simp only [sawtoothSample, ramp, spike, Rat.cast_add, Rat.cast_sub, Rat.cast_div,
+      Rat.cast_natCast, Rat.cast_one, Rat.cast_ofNat, Pi.add_apply, Pi.sub_apply, Pi.smul_apply,
+      smul_eq_mul]
+    split <;> simp
+  rw [he, map_add, map_sub, map_smul]
+  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
+    dft_const_nonzero _ k hk, dft_spike, zero_mul, neg_zero, AddChar.map_zero_eq_one,
+    sub_zero, mul_one, dft_ramp hN k hk, cot_pi_eq_exp_ratio]
+  have harg : 2 * π * I * ((k.val : ℂ) / N) = 2 * π * I * (k.val : ℂ) / N := by ring
+  have hstd : exp (2 * π * I * (k.val : ℂ) / N) = ZMod.stdAddChar k := by
+    rw [ZMod.stdAddChar_apply, ZMod.toCircle_apply]
+  rw [harg, hstd]
+  field_simp [sub_ne_zero.mpr (Ne.symm hw), I_ne_zero]
+  ring
+
+#print axioms dft_sawtooth
+
+
+/-- The odd sawtooth hits every odd character. Pairing the Hurwitz series gives
+the boundary formula at one without assuming absolute convergence there. -/
+theorem sawtooth_moment_ne_zero (hN : 1 < N) (χ : DirichletCharacter ℂ N) (hχ : χ.Odd) :
+    orbitMoment χ (primitiveDFT (fun x ↦ (↑(exactOrder sawtoothSample x) : ℂ))) ≠ 0 := by
+  let : Fact (1 < N) := ⟨hN⟩
+  have he (u : G) : primitiveDFT (fun x ↦ (↑(exactOrder sawtoothSample x) : ℂ)) u =
+      ZMod.dft (fun x ↦ (sawtoothSample x : ℂ)) (u : ZMod N) := by
+    change ZMod.dft (fun x ↦ (↑(exactOrder sawtoothSample x) : ℂ)) _ = _
+    rw [dft_rational_exactOrder, ite_eq_left ((fullOrder_iff_unit _).mpr u.isUnit)]
+  have hi : (χ⁻¹).Odd := by
+    change χ⁻¹ (-1) = -1
+    rw [MulChar.inv_apply_eq_inv']
+    simp [show χ (-1) = -1 from hχ]
+  have hv (u : G) : χ (↑u⁻¹ : ZMod N) = χ⁻¹ (u : ZMod N) := by
+    rw [MulChar.inv_apply, Ring.inverse_unit]
+  simp only [orbitMoment, he, charProfile, hv]
+  rw [sum_units_eq (fun a ↦ χ⁻¹ a * ZMod.dft (fun x ↦ (sawtoothSample x : ℂ)) a)
+    (fun a ha ↦ by rw [MulChar.map_nonunit _ ha, zero_mul])]
+  have hterms (a : ZMod N) :
+      χ⁻¹ a * ZMod.dft (fun x ↦ (sawtoothSample x : ℂ)) a =
+      (I / π) * (χ⁻¹ a * HurwitzZeta.hurwitzZetaOdd (ZMod.toAddCircle a) 1) := by
+    by_cases ha : a = 0
+    · rw [ha, MulChar.map_nonunit _ (not_isUnit_zero), zero_mul, zero_mul, mul_zero]
+    · have hpos : (0 : ℝ) < N := by exact_mod_cast NeZero.pos N
+      have ha' : (a.val : ℝ) / N ∈ Set.Ioo 0 1 :=
+        ⟨div_pos (by exact_mod_cast Nat.pos_of_ne_zero ((ZMod.val_eq_zero a).not.mpr ha)) hpos,
+        (div_lt_one hpos).mpr (by exact_mod_cast a.val_lt)⟩
+      rw [dft_sawtooth hN a ha, ZMod.toAddCircle_apply, hurwitzOdd_at_one_eq_cot _ ha']
+      have hπ : (π : ℂ) ≠ 0 := ofReal_ne_zero.mpr Real.pi_ne_zero
+      push_cast
+      field_simp [hπ]
+  simp only [hterms, ← Finset.mul_sum]
+  have hne : χ⁻¹ ≠ 1 := by
+    intro heq
+    have hc : χ⁻¹ (-1 : ZMod N) = -1 := hi
+    have hc' : (1 : DirichletCharacter ℂ N) (-1) = 1 :=
+      MulChar.one_apply (isUnit_one.neg)
+    rw [heq, hc'] at hc
+    have hh := congrArg Complex.re hc
+    norm_num at hh
+  have hL := DirichletCharacter.LFunction_apply_one_ne_zero (χ := χ⁻¹) hne
+  change ZMod.LFunction (χ⁻¹ : DirichletCharacter ℂ N) 1 ≠ 0 at hL
+  rw [ZMod.LFunction_def_odd hi.to_fun] at hL
+  exact mul_ne_zero (div_ne_zero I_ne_zero (ofReal_ne_zero.mpr Real.pi_ne_zero))
+    (right_ne_zero_of_mul hL)
+
+#print axioms sawtooth_moment_ne_zero
+
+private theorem sawtooth_as_bernoulli (x : ZMod N) :
+    (sawtoothSample x : ℂ) = (bernoulliSample 1 x : ℂ) + (1/2 : ℂ) * spike 0 x := by
+  simp only [sawtoothSample, bernoulliSample, Polynomial.bernoulli_one, Polynomial.eval_sub,
+    Polynomial.eval_X, Polynomial.eval_C, Rat.cast_add, Rat.cast_sub, Rat.cast_inv,
+    Rat.cast_div, Rat.cast_natCast, Rat.cast_ofNat, spike, one_div]
+  split <;> simp
+
+/-- The actual, unmodified Bernoulli polynomial of degree one has the same
+nonzero odd character moments as its midpoint version. -/
+theorem bernoulliOne_moment_ne_zero (hN : 1 < N) (χ : DirichletCharacter ℂ N) (hχ : χ.Odd) :
+    orbitMoment χ (primitiveDFT (fun x ↦ (↑(exactOrder (bernoulliSample 1) x) : ℂ))) ≠ 0 := by
+  have hne : χ⁻¹ ≠ 1 := by
+    intro heq
+    have hc : χ⁻¹ (-1 : ZMod N) = -1 := by
+      rw [MulChar.inv_apply_eq_inv']
+      simp [show χ (-1) = -1 from hχ]
+    have hc' : (1 : DirichletCharacter ℂ N) (-1) = 1 :=
+      MulChar.one_apply (isUnit_one.neg)
+    rw [heq, hc'] at hc
+    have hh := congrArg Complex.re hc
+    norm_num at hh
+  have hz : (∑ u : G, charProfile χ u⁻¹) = 0 := by
+    have hv (u : G) : charProfile χ u⁻¹ = χ⁻¹ (u : ZMod N) := by
+      change χ (↑u⁻¹ : ZMod N) = χ⁻¹ (u : ZMod N)
+      rw [MulChar.inv_apply, Ring.inverse_unit]
+    simp only [hv]
+    rw [sum_units_eq (χ⁻¹ : DirichletCharacter ℂ N) (fun a ha ↦ MulChar.map_nonunit _ ha)]
+    exact MulChar.sum_eq_zero_of_ne_one hne
+  have he (f : ZMod N → ℚ) (u : G) :
+      primitiveDFT (fun x ↦ (↑(exactOrder f x) : ℂ)) u =
+        ZMod.dft (fun x ↦ (f x : ℂ)) (u : ZMod N) := by
+    change ZMod.dft (fun x ↦ (↑(exactOrder f x) : ℂ)) _ = _
+    rw [dft_rational_exactOrder, ite_eq_left ((fullOrder_iff_unit _).mpr u.isUnit)]
+  have hs : (fun x : ZMod N ↦ (sawtoothSample x : ℂ)) =
+      (fun x ↦ (bernoulliSample 1 x : ℂ)) + (1/2 : ℂ) • spike 0 :=
+    funext sawtooth_as_bernoulli
+  have hold := sawtooth_moment_ne_zero hN χ hχ
+  simp only [orbitMoment, he, hs, map_add, map_smul, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+    dft_spike, zero_mul, neg_zero, AddChar.map_zero_eq_one, mul_one, mul_add, Finset.sum_add_distrib,
+    ← Finset.sum_mul, hz, zero_mul, add_zero] at hold
+  simpa only [orbitMoment, he] using hold
+
+/-- The first two actual Bernoulli polynomial samples, under unit dilations,
+span the full rational exact-order space. -/
+theorem actual_bernoulli_pair_spans (hN : 1 < N) (g : ZMod N → ℚ) :
+    exactOrder g ∈ Submodule.span ℚ (Set.range (fun p : Bool × G ↦
+      exactOrder (fun x ↦ bernoulliSample (if p.1 then 1 else 2) ((p.2 : ZMod N) * x)))) := by
+  apply exactOrder_mem_span_of_moments (F := fun b : Bool ↦
+    bernoulliSample (if b then 1 else 2))
+  intro χ
+  rcases χ.even_or_odd with h | h
+  · exact ⟨false, by simpa using bernoulliEven_moment_ne_zero χ h 1 (by decide)⟩
+  · exact ⟨true, by simpa using bernoulliOne_moment_ne_zero hN χ h⟩
+
+#print axioms actual_bernoulli_pair_spans
 
 end KiwiLean.R001
