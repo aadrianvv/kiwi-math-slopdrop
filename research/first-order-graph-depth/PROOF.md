@@ -240,3 +240,5 @@ The total number of markers and the maximum label depth are both $O_\epsilon(L)$
 2. O. Pikhurko and O. Verbitsky, [*Logical complexity of graphs: a survey*](https://arxiv.org/abs/1003.4865), Contemporary Mathematics **558** (2011), 129–180, [§8, p. 175](https://pikhurko.github.io/E/PikhurkoVerbitsky11cm.pdf#page=47). Its parameter $\delta$ is $1-\epsilon$ here.
 3. T. Bohman, A. Frieze, T. Łuczak, O. Pikhurko, C. Smyth, J. Spencer and O. Verbitsky, [*First-order definability of trees and sparse random graphs*](https://doi.org/10.1017/S0963548306008376), Combinatorics, Probability and Computing **16** (2007), 375–400. The constant-average-degree regime is different from the one treated here.
 4. T. Hershko and M. Zhukovskii, [*First order distinguishability of sparse random graphs*](https://arxiv.org/abs/2405.09146). Distinguishing two independent samples is different from defining one sample against **every** nonisomorphic graph, as required here.
+
+The [rational-exponent companion](RATIONAL-DEPTH.md) proves the stronger iterated-logarithmic bound with at most three quantifier alternations.
