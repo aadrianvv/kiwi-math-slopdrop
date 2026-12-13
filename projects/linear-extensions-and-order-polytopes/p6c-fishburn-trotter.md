@@ -1,6 +1,8 @@
 # The linear regime of the Fishburn–Trotter problem
 
 > **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r019.md)
+>
+> **Lean (✅):** [Affine theorem and all maximizing patterns](../../formalization/KiwiLean/P6c.lean), using only standard axioms. [Replay](../../formalization/replays/check-p6c.sh). This does not cover the separate [uniform companion](supporting/extensions/linear.md).
 
 [Fishburn and Trotter (1992), §5, p.40](https://trotter.math.gatech.edu/papers/76.pdf#page=16) ask whether the optimal patterns for the largest number of linear extensions with exactly $m=an+b$ comparable pairs are similar for all large $n$, and how to describe them. Their Theorem 1 shows that every maximizer is a semiorder. We give explicit eventual patterns. We do not give an effective onset. [Fishburn (1999)](https://doi.org/10.1023/A:1006466932096) covers $m\le 2n-3$ according to its zbMATH review, [Zbl 0968.06001](https://zbmath.org/0968.06001) (“the authors specify $M_n(k)$ for all $k\le 2n-3$”); the full paper was not available to us. In the notation below this includes every $0<a<2$ eventually, and $a=2$ with $b\le-3$. The extension concerns $a>2$ and $a=2$ with $b\ge-2$. We include the earlier range to give one classification.
 

@@ -95,6 +95,18 @@ lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P6
 bash replays/check-p6a.sh
 ```
 
+## P6c Fishburn–Trotter extremizers
+
+[The affine classification](KiwiLean/P6c.lean) checks attainment, the
+two-sided order $n^{-r}$ of the maximum divided by $n!$, and all maximizing
+orders at exact comparison counts $m=an+b$. Lean handles the complete join
+(with its exact maximum), the fixed shortfall, and the noninteger slope.
+The separate uniform companion for varying comparison counts is not covered.
+
+```bash
+./replays/check-p6c.sh
+```
+
 ## P16a prime supports
 
 [The exponent theorem](KiwiLean/P16a.lean) covers the full polynomial range of the

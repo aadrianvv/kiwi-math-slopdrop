@@ -258,10 +258,13 @@ projects/linear-extensions-and-order-polytopes/supporting/extensions/reciprocal.
 projects/linear-extensions-and-order-polytopes/supporting/extensions/reciprocal.md	25	stability.md	projects/linear-extensions-and-order-polytopes/supporting/extensions/stability.md
 projects/linear-extensions-and-order-polytopes/supporting/extensions/sparse-prior.md	3	../../p6c-fishburn-trotter.md	projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md
 projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md	3	../../review/reports/r019.md	review/reports/r019.md
-projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md	22	../../review/reports/r019.md	review/reports/r019.md
-projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md	108	supporting/extensions/sparse-prior.md	projects/linear-extensions-and-order-polytopes/supporting/extensions/sparse-prior.md
-projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md	108	supporting/extensions/sparse_check.py	projects/linear-extensions-and-order-polytopes/supporting/extensions/sparse_check.py
-projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md	112	supporting/extensions/linear.md	projects/linear-extensions-and-order-polytopes/supporting/extensions/linear.md
+projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md	5	../../formalization/KiwiLean/P6c.lean	formalization/KiwiLean/P6c.lean
+projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md	5	../../formalization/replays/check-p6c.sh	formalization/replays/check-p6c.sh
+projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md	5	supporting/extensions/linear.md	projects/linear-extensions-and-order-polytopes/supporting/extensions/linear.md
+projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md	24	../../review/reports/r019.md	review/reports/r019.md
+projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md	110	supporting/extensions/sparse-prior.md	projects/linear-extensions-and-order-polytopes/supporting/extensions/sparse-prior.md
+projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md	110	supporting/extensions/sparse_check.py	projects/linear-extensions-and-order-polytopes/supporting/extensions/sparse_check.py
+projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md	114	supporting/extensions/linear.md	projects/linear-extensions-and-order-polytopes/supporting/extensions/linear.md
 projects/linear-extensions-and-order-polytopes/supporting/extensions/stability.md	3	../../p6a-extremal-rates.md	projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md
 projects/linear-extensions-and-order-polytopes/supporting/extensions/stability.md	61	../../../../formalization/KiwiLean/P6a/PolytopeStability.lean	formalization/KiwiLean/P6a/PolytopeStability.lean
 projects/linear-extensions-and-order-polytopes/supporting/extensions/stability.md	62	../../../../formalization/KiwiLean/P6a/PosetStability.lean	formalization/KiwiLean/P6a/PosetStability.lean
