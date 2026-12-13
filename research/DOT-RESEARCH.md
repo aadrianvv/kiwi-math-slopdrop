@@ -29,6 +29,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Kim–Pikhurko–Spencer–Verbitsky: sparse random graph depth](first-order-graph-depth/PROOF.md) | Logarithmic first-order definition depth throughout the full polynomial-degree range, and [sharp iterated-logarithmic depth with three alternations at fixed rational exponents](first-order-graph-depth/RATIONAL-DEPTH.md). |
 | [Pikhurko–Spencer–Verbitsky: alternation gaps](first-order-alternation-gaps/PROOF.md) | No recursive depth bound between any two adjacent fixed quantifier-alternation levels, even with finite comparison graphs. |
 | [Łuczak: computing the logical depth of a graph](luczak-logical-depth/PROOF.md) | Undecidability for both finite and arbitrary competitors, with opposite threshold complexities, already for connected asymmetric subcubic inputs. |
+| [Grohe: transitive closure and pure Datalog](grohe-tc-datalog/PROOF.md) | A Boolean query on uncolored simple graphs is expressible in both formalisms but not in positive existential transitive closure logic. |
 | [Pikhurko–Verbitsky: shortest first-order graph descriptions](first-order-graph-length/PROOF.md) | Sharp typical and worst-case lengths, including the tradeoff with quantifier depth and variable width. |
 | [Woods: MSO on random mappings](woods-mso-mappings/PROOF.md) | Complete polynomial-rate spectrum with effective rational powers and logarithms. |
 | [Lynch: sparse first-order probabilities](lynch-extended-convergence/PROOF.md) | Full expansions, with separate treatment of exponentially rare sentences. |
