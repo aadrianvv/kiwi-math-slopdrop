@@ -97,7 +97,8 @@ private theorem LFunction_dft_even_ne_zero (χ : DirichletCharacter ℂ N) (hχ 
     (mul_ne_zero two_ne_zero (mul_ne_zero (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero))
       (mul_ne_zero hN hL)))
 
-private theorem sum_units_eq (f : ZMod N → ℂ) (h : ∀ a, ¬IsUnit a → f a = 0) :
+/-- The sum of a function supported on units can be taken over the units. -/
+theorem sum_units_eq (f : ZMod N → ℂ) (h : ∀ a, ¬IsUnit a → f a = 0) :
     (∑ u : G, f (u : ZMod N)) = ∑ a : ZMod N, f a := by
   classical
   let e : G ≃ {a : ZMod N // IsUnit a} :=
