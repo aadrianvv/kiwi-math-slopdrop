@@ -165,7 +165,12 @@ fixed number of prescribed slots, for either chain. For exact optimizer
 classification, Lean checks the [incomparability equality case](KiwiLean/P6b/IncomparabilityStar.lean):
 at least one incomparable pair and exactly one more extension than
 incomparable pairs force a star, with the distinguished point incomparable
-to a consecutive segment of the remaining chain.
+to a consecutive segment of the remaining chain. The same file checks
+the comparison-star equality in the corresponding upper bound.
+[Uniform directions between almost completely joined layers](KiwiLean/P6b/MissingDirection.lean)
+and the [finite strict comparison with the missing-star candidate](KiwiLean/P6b/ExactStarEnvelope.lean)
+are also checked. The latter takes the per-size word counts and the
+nonstar remainder bound as hypotheses.
 Matching asymptotic bounds for arbitrary configurations and the full
 eventual optimizer lists remain outside this formalization.
 

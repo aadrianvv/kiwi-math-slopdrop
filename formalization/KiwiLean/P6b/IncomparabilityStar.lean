@@ -51,6 +51,28 @@ theorem extensions_incomparability_equality
       exact (hc a b hh).elim ha hb
   · exact ⟨fun hbc ↦ hac (hab.trans_lt hbc),fun hcb ↦ hcd (hcb.trans_le hbd)⟩
 
+open Classical in
+theorem extensions_by_comparabilities :
+    extensions V*((compGraph V).edgeFinset.card+1) ≤ (Fintype.card V).factorial := by
+  classical
+  have H := (clique_le_pair (compGraph V)).trans (pairVolume_bound (compGraph V))
+  rw [volume_extensions,div_le_div_iff₀ (by positivity) (by positivity)] at H
+  simp only [one_mul] at H
+  exact_mod_cast H
+
+open Classical in
+theorem extensions_comparability_equality
+    (hn : ∃ a b, (compGraph V).Adj a b)
+    (he : extensions V*((compGraph V).edgeFinset.card+1) = (Fintype.card V).factorial) :
+    ∃ c : V, ∀ x y : V, x < y → x = c ∨ y = c := by
+  classical
+  have h : gridVolume (compGraph V) = 1 / (((compGraph V).edgeFinset.card:ℝ)+1) := by
+    rw [volume_extensions,div_eq_div_iff (by positivity) (by positivity),one_mul]
+    exact_mod_cast he
+  obtain ⟨c,hc⟩ := clique_volume_equality_star (compGraph V) hn h
+  exact ⟨c,fun x y h ↦ hc x y (Or.inl h)⟩
+
+#print axioms extensions_comparability_equality
 #print axioms extensions_ge_incomparabilities
 #print axioms extensions_incomparability_equality
 end
