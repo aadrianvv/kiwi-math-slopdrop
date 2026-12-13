@@ -182,3 +182,5 @@ This proof treats affine lattice equivalence in the plane, not higher-dimensiona
 
 
 The [arithmetic companion](ROW-EXCESS.md) proves that the row regime gives a strictly larger constant than the planar approximation, and establishes the typical minimum lattice-width scale.
+
+The [scalar and cardinality companion](SCALAR-AND-CARDINALITY.md) reduces the constant to a one-dimensional maximum and proves the Liu–Zong limits for exact numbers of lattice points and centrally symmetric polygons.
