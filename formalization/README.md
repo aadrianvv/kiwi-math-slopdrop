@@ -202,11 +202,16 @@ verify $1/3<\gamma_2<1/2$ for the Brownian expected cell-count exponent.
 They also verify a power above $1/3$ for strict and weak subsequences in
 centered iid isotropic walks, in expectation and almost surely, including
 an explicit signed-axis specialization. The power bound does not require
-the sharp P5d comparison. Exact identification of the walk exponent, the
-attainment of the Brownian dimensions, and the general-cone extension
-remain outside this replay.
+the sharp P5d comparison. With that comparison, [the exact walk transfer](KiwiLean/P5e/PlanarWalkExponent.lean)
+now identifies the strict and weak walk exponents, in expectation and
+almost surely, with this same exponent, including signed-axis walks.
+[Planar dimension maxima](KiwiLean/P5e/PlanarDimensionMaxima.lean) checks
+that a single compact strictly ordered set attains this exponent as both
+Hausdorff and upper Minkowski dimension, and maximizes both dimensions
+among all weakly monotone sets. The general-cone extension is not included.
 
 ```bash
+bash replays/check-p5e.sh --exact      # exact planar walks and attained dimensions
 bash replays/check-p5e.sh              # Brownian bounds and direct walk lower powers
 bash replays/check-p5e.sh --brownian   # Brownian lower-bound closure only
 ```

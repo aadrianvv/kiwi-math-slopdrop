@@ -2,11 +2,12 @@
 # Replay only the specified planar endpoints and their local import closure.
 # --brownian: gamma(I₂) > 1/3.
 # --direct (default): also gamma(I₂) < 1/2 and strict walk lower powers.
-# None of these modes asserts general cone bounds or dimension attainment.
+# --exact: adds exact isotropic walk laws and attained Brownian dimensions.
+# None of these modes asserts general cone bounds.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 mode="${1:---direct}"
-if (( $# > 1 )); then echo 'Usage: check-p5e.sh [--brownian|--direct]' >&2; exit 2; fi
+if (( $# > 1 )); then echo 'Usage: check-p5e.sh [--brownian|--direct|--exact]' >&2; exit 2; fi
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
@@ -18,10 +19,11 @@ mode = sys.argv[1]
 work = Path(__file__).parent
 options = {
     "--brownian": (["PlanarLower"], "f94ddfbb6207e98faba907abf838f6bede00bd633eaa0f7d4921e4d63ed00c80"),
+    "--exact": (["PlanarBounds", "PlanarWalkExponent", "PlanarDimensionMaxima"], "63bce7d8d5611a9f1577882160545fa8272354a63bf91944e9c6444e40d97473"),
     "--direct": (["PlanarBounds"], "9727f8ea8e23e578672177053bbc5c11b610cd55ec269f64fb89d9d92330fbb8"),
 }
 if mode not in options:
-    raise SystemExit("Expected --brownian or --direct")
+    raise SystemExit("Expected --brownian, --direct or --exact")
 targets, expected_names = options[mode]
 roots = ["KiwiLean.P5e." + x for x in targets]
 def digest(text):
@@ -77,6 +79,9 @@ if mode != "--brownian":
     required += ["standard_planar_gamma_bounds", "standard_planar_walk_lower",
                  "standard_planar_simple_lower", "Bonus.stop_certificates",
                  "Bonus.stop_walk_powers", "Bonus.stop_simple_power"]
+if mode == "--exact":
+    required += ["standard_planar_gap", "isotropic_limits", "isotropic_gamma",
+                 "simple_limits", "standard_planar_dimension_maxima"]
 audit = work / "Endpoints.lean"
 audit.write_text("".join("import " + root + "\n" for root in roots) +
                  "".join("#print axioms KiwiLean.P5e." + n + "\n" for n in required))
