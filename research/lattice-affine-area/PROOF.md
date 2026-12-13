@@ -323,3 +323,5 @@ Equation (20) and continuity of surface area give $S(L)\ge\sigma_d r_*^m$. This 
 
 The constants in (8) are lattice constants. No identification with constants for independent random points or a closed form in dimensions $d\ge3$ is claimed.
 
+
+The [unrestricted-volume companion](VOLUME.md) treats the count and minimum-volume constants without imposing a fixed ambient body or a uniform aspect-ratio bound.
