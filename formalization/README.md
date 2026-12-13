@@ -205,13 +205,18 @@ boundedly many internal edges, sublinearly many missing cross-edges, and
 at least one of these two counts is zero. The [inversion recovery
 and single-boundary star argument](KiwiLean/P6b/ExactWordInversion.lean)
 and [prescribed assignment count](KiwiLean/P6b/ExactWordAssignment.lean)
-are checked steps towards the exact local comparison. The full two-part
-phase theorem and eventual optimizer lists are not asserted here.
+are checked steps towards the exact local comparison. For $1/2<p<1$,
+[the full two-part phase theorem](KiwiLean/P6b/TwoPartLimits.lean)
+checks both poset extrema and the attained graph maximum, with the
+distinct phase factors. The [resonance example](KiwiLean/P6b/TwoPartResonance.lean)
+checks the ratio $27/25$ at $p=17/25$ along $n\equiv3\pmod5$.
+The complete eventual optimizer lists are not asserted here.
 
 ```bash
 lake build KiwiLean.P6b.SharpWitness KiwiLean.P6b.IrrationalNonconvergence KiwiLean.P6b.Reciprocal
 lake build KiwiLean.P6b.TwoPartMaxima KiwiLean.P6b.TwoPartLocalized KiwiLean.P6b.ProfileLimits KiwiLean.P6b.ShuffleUniform KiwiLean.P6b.IncomparabilityStar
 lake build KiwiLean.P6b.ExactLocalization KiwiLean.P6b.ExactWordInversion KiwiLean.P6b.ExactWordAssignment
+lake build KiwiLean.P6b.TwoPartResonance
 ```
 
 ## P6c Fishburn–Trotter extremizers
