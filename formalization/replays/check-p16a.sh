@@ -14,6 +14,8 @@ from pathlib import Path
 
 reports = re.findall(r"'([^']+)' depends on axioms:\s*\[([^]]*)\]", Path(sys.argv[1]).read_text())
 required = {
+    "KiwiLean.P16a.sharp_equivalent",
+    "KiwiLean.P16a.sharp_error",
     "KiwiLean.P16a.quantile",
     "KiwiLean.P16a.quantile_equivalent",
     "KiwiLean.P16a.le_omegaQuantile",

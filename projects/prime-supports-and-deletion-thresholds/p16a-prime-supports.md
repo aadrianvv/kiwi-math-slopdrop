@@ -72,6 +72,14 @@ pairs of small prime supports. Both arguments allow arbitrary multiplicities,
 so we only discard integers with too many distinct small prime factors
 after truncating the upper tail of $\omega$.
 
+At small excess, [the Lean proof](../../formalization/KiwiLean/P16a/SharpEquivalent.lean)
+includes the error estimate for each nonnegative integer $A$. It uses
+[finite permutation bounds](../../formalization/KiwiLean/P16a/SharpPermutation.lean)
+with $1024t\le N$ and $N-64t$ as the expansion threshold. To
+[pair the large primes](../../formalization/KiwiLean/P16a/SharpPair.lean)
+it compares differences of Chebyshev's $\theta$ at the endpoints, using
+the error estimate from `MediumPNT` in the PrimeNumberTheoremAnd library.
+
 In the uniform upper bound, [the color count](../../formalization/KiwiLean/P16a/UniformDirectCount.lean)
 weights tuples of bucket indices by a product of reciprocal weights.
 The cost of a nonzero index is absorbed separately at that position.

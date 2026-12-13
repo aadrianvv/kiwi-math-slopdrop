@@ -57,8 +57,14 @@ The [quantile theorem](KiwiLean/P16a/Quantile.lean) bounds f directly using the
 t-th largest number of distinct prime factors. The [explicit equivalent](KiwiLean/P16a/QuantileEquivalent.lean)
 includes the endpoint where log(n/t) is little-o of log log n.
 
+The [small-excess result](KiwiLean/P16a/SharpEquivalent.lean) uses
+[PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea)
+at its Lean 4.35.0 release. Only the pairing of the large primes requires
+`MediumPNT`. That import brings in additional Mathlib modules, so the
+following build uses the full Mathlib cache.
+
 ```bash
-lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P16a/*.lean | sort -u)
+lake exe cache get
 bash replays/check-p16a.sh
 ```
 

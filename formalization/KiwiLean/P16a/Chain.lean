@@ -39,8 +39,9 @@ private lemma terminal {D : Finset ℕ} {p : ℕ}
 
 private lemma exists_path (hP : P ⊆ Nat.primesLE U)
     (ha : ∀ i, A i ⊆ P) (hc : ∀ i, (A i).card = 4)
-    (hb : Function.Injective b) (hb' : ∀ p, (b p).Prime ∧ b p ∉ P ∧ b p ≤ Nat.sqrt n)
+    (hb : Function.Injective b) (hb' : ∀ p, (b p).Prime ∧ b p ∉ P ∧ b p ≤ n)
     (hw : ∀ i, b (i, 0) ≤ W ∧ b (i, Fin.last (l+1)) ≤ W)
+    (hadj : ∀ i (j : Fin (l+1)), b (i,j.castSucc) * b (i,j.succ) ≤ n)
     (hn : U^2 * W ≤ n) :
     ∃ C, Path n A b C := by
   have hD (i) : ∃ D ⊆ A i, D.card = 2 :=
@@ -81,8 +82,12 @@ private lemma exists_path (hP : P ⊆ Nat.primesLE U)
     let z : Fin (l+2) := ⟨j.val, by omega⟩
     have h₁ := hb' (i,a)
     have h₂ := hb' (i,z)
-    refine ⟨b (i,a) * b (i,z), mem_Icc.mpr ⟨Nat.mul_pos h₁.1.pos h₂.1.pos,
-      (Nat.mul_le_mul h₁.2.2 h₂.2.2).trans (Nat.sqrt_le n)⟩, ?_, by omega, by omega⟩
+    let k : Fin (l+1) := ⟨j.val-1, by omega⟩
+    have hz : k.succ = z := Fin.ext (by simp only [k, z, Fin.val_succ]; omega)
+    have hbound := hadj i k
+    rw [hz] at hbound
+    refine ⟨b (i,a) * b (i,z), mem_Icc.mpr ⟨Nat.mul_pos h₁.1.pos h₂.1.pos, hbound⟩,
+      ?_, by omega, by omega⟩
     intro u k
     rw [Nat.primeFactors_mul h₁.1.ne_zero h₂.1.ne_zero, h₁.1.primeFactors, h₂.1.primeFactors,
       mem_union, mem_singleton, mem_singleton, hb.eq_iff, hb.eq_iff, Prod.mk.injEq, Prod.mk.injEq]
@@ -259,16 +264,17 @@ end Chain
 open Chain in
 /-- Each pool quadruple is replaced by a chain on l+2 private primes.
 A support of size at most L(l+2) has nonpositive surplus. -/
-theorem chain_lower_succ {m l t L n U W : ℕ} {P : Finset ℕ} {A : Fin m → Finset ℕ}
+theorem chain_lower_adjacent {m l t L n U W : ℕ} {P : Finset ℕ} {A : Fin m → Finset ℕ}
     {b : Fin m × Fin (l+2) → ℕ}
     (ht : 0 < t) (hm : m = P.card + t) (hP : P ⊆ Nat.primesLE U)
     (ha : ∀ i, A i ⊆ P) (hc : ∀ i, (A i).card = 4)
     (hs : ∀ S ⊆ P, S.card ≤ L → #{i | A i ⊆ S} ≤ S.card)
-    (hb : Function.Injective b) (hb' : ∀ p, (b p).Prime ∧ b p ∉ P ∧ b p ≤ Nat.sqrt n)
+    (hb : Function.Injective b) (hb' : ∀ p, (b p).Prime ∧ b p ∉ P ∧ b p ≤ n)
     (hw : ∀ i, b (i, 0) ≤ W ∧ b (i, Fin.last (l+1)) ≤ W)
+    (hadj : ∀ i (j : Fin (l+1)), b (i,j.castSucc) * b (i,j.succ) ≤ n)
     (hn : U^2 * W ≤ n) :
     L * (l+2) + 1 ≤ f (π n + t) n := by
-  obtain ⟨C,H⟩ := exists_path hP ha hc hb hb' hw hn
+  obtain ⟨C,H⟩ := exists_path hP ha hc hb hb' hw hadj hn
   let R := univ.image b ∪ P
   let X := univ.image C ∪ (Nat.primesLE n \ R)
   have hd : Disjoint (univ.image b) P := by
@@ -284,7 +290,7 @@ theorem chain_lower_succ {m l t L n U W : ℕ} {P : Finset ℕ} {A : Fin m → F
     intro x hx
     rcases mem_union.mp hx with hx | hx
     · obtain ⟨p, _, rfl⟩ := mem_image.mp hx
-      exact Nat.mem_primesLE.mpr ⟨(hb' p).2.2.trans (Nat.sqrt_le_self n), (hb' p).1⟩
+      exact Nat.mem_primesLE.mpr ⟨(hb' p).2.2, (hb' p).1⟩
     · obtain ⟨hle, hpr⟩ := Nat.mem_primesLE.mp (hP hx)
       exact Nat.mem_primesLE.mpr ⟨hle.trans hu, hpr⟩
   have hX : X ⊆ Icc 1 n := by
@@ -310,6 +316,22 @@ theorem chain_lower_succ {m l t L n U W : ℕ} {P : Finset ℕ} {A : Fin m → F
   obtain ⟨Q,hq,_,hbad⟩ := f_spec (show π n < π n + t by omega) X hX hx
   have hsmall : Q.card ≤ L * (l+2) := hq.trans_le (Nat.le_of_lt_succ h)
   exact hbad.not_ge ((count_all H hb hd ha hs Q hsmall).trans_eq hq)
+
+/-- Primes up to the square root automatically satisfy the adjacency bound. -/
+theorem chain_lower_succ {m l t L n U W : ℕ} {P : Finset ℕ} {A : Fin m → Finset ℕ}
+    {b : Fin m × Fin (l+2) → ℕ}
+    (ht : 0 < t) (hm : m = P.card + t) (hP : P ⊆ Nat.primesLE U)
+    (ha : ∀ i, A i ⊆ P) (hc : ∀ i, (A i).card = 4)
+    (hs : ∀ S ⊆ P, S.card ≤ L → #{i | A i ⊆ S} ≤ S.card)
+    (hb : Function.Injective b) (hb' : ∀ p, (b p).Prime ∧ b p ∉ P ∧ b p ≤ Nat.sqrt n)
+    (hw : ∀ i, b (i, 0) ≤ W ∧ b (i, Fin.last (l+1)) ≤ W)
+    (hn : U^2 * W ≤ n) :
+    L * (l+2) + 1 ≤ f (π n + t) n := by
+  refine chain_lower_adjacent ht hm hP ha hc hs hb ?_ hw ?_ hn
+  · intro p
+    exact ⟨(hb' p).1, (hb' p).2.1, (hb' p).2.2.trans (Nat.sqrt_le_self n)⟩
+  · intro i j
+    exact (Nat.mul_le_mul (hb' _).2.2 (hb' _).2.2).trans (Nat.sqrt_le n)
 
 /-- The chain bound in multiplicative form. -/
 theorem chain_lower {m l t L n U W : ℕ} {P : Finset ℕ} {A : Fin m → Finset ℕ}
