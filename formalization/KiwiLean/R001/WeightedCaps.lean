@@ -26,26 +26,26 @@ private theorem eval_upperPoly (n p U k : ℕ) :
   rw [div_eq_mul_inv, mul_comm ((p : ℚ)⁻¹)]
 
 private theorem weighted_given (n i a p U : ℕ) [NeZero p] (ha : 0 < a) (hU : 0 < U)
-    (Q : ℚ[X]) (r : ZMod p → ℚ)
+    (Q : ℚ[X]) (r : ZMod p → ℚ) (w : ℕ)
     (hb : ∀ k, (Nat.card (Cap (n+1) a p U k) : ℚ) = Q.eval (k : ℚ) + r (k : ZMod p)) :
     ∃ S : ℚ[X], ∃ E : ℕ → ℚ[X],
       (∀ k, E (k+p)=E k) ∧ (∀ k j, i < j → (E k).coeff j = 0) ∧
       (∀ k, (E k).coeff i = r (k : ZMod p)) ∧
-      ∀ k, (Nat.card (Wedge (n+1) a p U k (fun _ : Fin i ↦ 1) (fun _ ↦ U)) : ℚ) =
+      ∀ k, (Nat.card (Wedge (n+1) a p U k (fun _ : Fin i ↦ 1) (fun _ ↦ w)) : ℚ) =
         S.eval (k : ℚ) + (E k).eval (k : ℚ) := by
   have hr (k : ℕ) : r ((↑(k+p)) : ZMod p) = r (k : ZMod p) := by simp [Nat.cast_add]
   simpa using wedge_given_cap (n+1) a p U ha (NeZero.pos p) hU Q
-    (fun k ↦ r (k : ZMod p)) hr hb i (fun _ ↦ 1) (fun _ ↦ U)
+    (fun k ↦ r (k : ZMod p)) hr hb i (fun _ ↦ 1) (fun _ ↦ w)
 
 /-- The plus-cap cube fibers have exactly the desired top residue and no
 fluctuations of higher degree. -/
-theorem weightedPlus_split (n i p U : ℕ) [NeZero p] (hU : 0 < U) :
+theorem weightedPlus_split (n i p U : ℕ) [NeZero p] (hU : 0 < U) (w : ℕ := U) :
     ∃ S : ℚ[X], ∃ E : ℕ → ℚ[X],
       (∀ k, E (k+p)=E k) ∧ (∀ k j, i < j → (E k).coeff j = 0) ∧
       (∀ k, (E k).coeff i = plusCapResidue n U (k : ZMod p)) ∧
-      ∀ k, (Nat.card (Wedge (n+1) 1 p U k (fun _ : Fin i ↦ 1) (fun _ ↦ U)) : ℚ) =
+      ∀ k, (Nat.card (Wedge (n+1) 1 p U k (fun _ : Fin i ↦ 1) (fun _ ↦ w)) : ℚ) =
         S.eval (k : ℚ) + (E k).eval (k : ℚ) := by
-  apply weighted_given n i 1 p U (by decide) hU (upperPoly (n+1) p U) (plusCapResidue n U)
+  apply weighted_given n i 1 p U (by decide) hU (upperPoly (n+1) p U) (plusCapResidue n U) w
   intro k
   rw [positive_cap_formula (n+1) p U k (NeZero.pos p) hU, eval_upperPoly]
   simp only [plusCapResidue, capResiduePlus, ZMod.val_natCast, sub_eq_add_neg]
@@ -59,15 +59,15 @@ private theorem eval_hostPoly (n U k : ℕ) :
   rw [← Nat.cast_mul, preHilbertPoly_eq_choose_add_sub ℚ (n+2) (Nat.zero_le _), Nat.sub_zero]
 
 /-- Exactly the same cube-fiber machinery applies to the minus cap: the
-slope is pU, and the width at the rational apex is one. -/
-theorem weightedMinus_split (n i p U : ℕ) [NeZero p] (hU : 0 < U) (hP : 2 ≤ p*U) :
+height-slope is a multiple of p, and the width at the rational apex is one. -/
+theorem weightedMinus_split (n i p U : ℕ) [NeZero p] (hU : 0 < U) (hP : 2 ≤ p*U) (w : ℕ := U) :
     ∃ S : ℚ[X], ∃ E : ℕ → ℚ[X],
       (∀ k, E (k+p)=E k) ∧ (∀ k j, i < j → (E k).coeff j = 0) ∧
       (∀ k, (E k).coeff i = minusCapResidue n U (k : ZMod p)) ∧
-      ∀ k, (Nat.card (Wedge (n+1) (p*U-1) p U k (fun _ : Fin i ↦ 1) (fun _ ↦ U)) : ℚ) =
+      ∀ k, (Nat.card (Wedge (n+1) (p*U-1) p U k (fun _ : Fin i ↦ 1) (fun _ ↦ w)) : ℚ) =
         S.eval (k : ℚ) + (E k).eval (k : ℚ) := by
   apply weighted_given n i (p*U-1) p U (by omega) hU
-    (hostPoly n U + upperPoly n p U - upperPoly (n+1) p U) (minusCapResidue n U)
+    (hostPoly n U + upperPoly n p U - upperPoly (n+1) p U) (minusCapResidue n U) w
   intro k
   rw [complementary_cap_formula n p U k (NeZero.pos p) hU hP]
   simp only [eval_sub, eval_add, eval_hostPoly, eval_upperPoly, minusCapResidue,
@@ -76,14 +76,14 @@ theorem weightedMinus_split (n i p U : ℕ) [NeZero p] (hU : 0 < U) (hP : 2 ≤ 
 /-- Dilation by a unit representative implements the residue permutation
 by an actual positive integer dilation, with the expected degree factor. -/
 theorem weightedCapTwist_split (n i p U : ℕ) [NeZero p] (hp : 2 ≤ p) (hU : 0 < U)
-    (b : Bool) (u : (ZMod p)ˣ) :
+    (b : Bool) (u : (ZMod p)ˣ) (w : ℕ := U) :
     ∃ a : ℕ, 0 < a ∧ (a : ZMod p) = (u : ZMod p) ∧
     ∃ S : ℚ[X], ∃ E : ℕ → ℚ[X],
       (∀ k, E (k+p)=E k) ∧ (∀ k j, i < j → (E k).coeff j = 0) ∧
       (∀ k, (E k).coeff i = (a : ℚ)^i *
         (if b then minusCapResidue n U else plusCapResidue n U) ((u : ZMod p) * (k : ZMod p))) ∧
       ∀ k, (Nat.card (Wedge (n+1) (if b then p*U-1 else 1) p U (a*k)
-        (fun _ : Fin i ↦ 1) (fun _ ↦ U)) : ℚ) = S.eval (k : ℚ) + (E k).eval (k : ℚ) := by
+        (fun _ : Fin i ↦ 1) (fun _ ↦ w)) : ℚ) = S.eval (k : ℚ) + (E k).eval (k : ℚ) := by
   let a := (u : ZMod p).val
   have ha : (a : ZMod p) = (u : ZMod p) := ZMod.natCast_zmod_val _
   have ha0 : 0 < a := by
@@ -100,11 +100,11 @@ theorem weightedCapTwist_split (n i p U : ℕ) [NeZero p] (hp : 2 ≤ p) (hU : 0
         (∀ k, E (k+p)=E k) ∧ (∀ k j, i < j → (E k).coeff j = 0) ∧
         (∀ k, (E k).coeff i = r (k : ZMod p)) ∧
         ∀ k, (Nat.card (Wedge (n+1) (if b then p*U-1 else 1) p U k
-          (fun _ : Fin i ↦ 1) (fun _ ↦ U)) : ℚ) =
+          (fun _ : Fin i ↦ 1) (fun _ ↦ w)) : ℚ) =
           S.eval (k : ℚ) + (E k).eval (k : ℚ) := by
     cases b
-    · exact weightedPlus_split n i p U hU
-    · exact weightedMinus_split n i p U hU hP
+    · exact weightedPlus_split n i p U hU w
+    · exact weightedMinus_split n i p U hU hP w
   let T := C (a : ℚ) * X
   refine ⟨a,ha0,ha,S.comp T,(fun k ↦ (E (a*k)).comp T),?_,?_,?_,?_⟩
   · intro k
