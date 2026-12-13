@@ -1,3 +1,5 @@
+import KiwiLean.P5a.SimpleLower
+import KiwiLean.P5a.GraftTruncate
 import KiwiLean.P5a.Grid
 import KiwiLean.P5a.TentAllocation
 import KiwiLean.P5a.OccupationGlobal
@@ -12,8 +14,8 @@ import KiwiLean.P5a.DriftForest
 import KiwiLean.P5a.OffspringBand
 
 /-! The relation between mean and sample-path exponents holds for any iid
-real walk. The sharp mean orders remain to be proved. The other imports
-cover individual steps in the clock and forest arguments. -/
+real walk. For fair unit steps we prove the sharp lower bound on
+the mean. The upper argument and extensions to other laws are partial. -/
 namespace KiwiLean.P5a
 
 #print axioms Unread.fresh
@@ -38,6 +40,26 @@ namespace KiwiLean.P5a
 #print axioms exists_lis_clock_bound
 #print axioms ordered_blockClock_le_occupation
 #print axioms maxOccupation_localized
+#print axioms Query.Window.keep_congr
+#print axioms Query.Window.sum_child
+#print axioms Query.unread_noise
+#print axioms Query.Regime.excess
+#print axioms Query.Regime.mean
+#print axioms Query.Regime.child_variance
+#print axioms Query.Window.allocation_integral
+#print axioms Query.Window.expected_child_scores_le_stack
+#print axioms Query.SplitComparison.localBounds
+#print axioms Forest.treeLaw_generation
+#print axioms Forest.forestLaw_graft
+#print axioms Forest.stack_law
+#print axioms Forest.scored_forest
+#print axioms Forest.split_comparison
+#print axioms Forest.sharp_lower
+#print axioms Forest.forest_cutoff
+#print axioms Forest.signedContour_same_path
+#print axioms Forest.signed_sum_mean
+#print axioms SimpleWalk.forest_comparison
+#print axioms SimpleWalk.sharp_lower
 #print axioms IID.reach_add
 #print axioms IID.lower_tail
 #print axioms IID.upper_tail

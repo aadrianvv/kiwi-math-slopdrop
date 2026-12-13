@@ -72,10 +72,11 @@ before applying Borel–Cantelli.
 The [replay](../../formalization/replays/check-p5a.sh) also checks
 [predictable clock comparisons](../../formalization/KiwiLean/P5a/BernsteinClock.lean)
 and [independent tree band estimates](../../formalization/KiwiLean/P5a/OffspringBand.lean).
-The [upper](../../formalization/KiwiLean/P5a/UpperTree.lean) and
-[lower](../../formalization/KiwiLean/P5a/IterationDyadic.lean) iterations have
-explicit hypotheses on local estimates. In particular, the sharp mean orders
-with exponents $3/2$ and $3/4$ remain unproved in Lean.
+The [simple symmetric lower bound](../../formalization/KiwiLean/P5a/SimpleLower.lean)
+now gives $\mathbb E L_n\ge c\sqrt n(\log n)^{3/2}$ for all sufficiently large $n$.
+The [upper iteration](../../formalization/KiwiLean/P5a/UpperTree.lean)
+still requires local estimates. The extensions of the lower bound to
+general lattice and spread-out increments remain open in Lean.
 
 For the [nested queries](supporting/sharpwalk/lower.md), the
 [Lean construction](../../formalization/KiwiLean/P5a/QueryCount.lean)
@@ -92,6 +93,22 @@ With $w=ka$ and $h$ rounds, the expected sum of positive query answers on
 the event that **all** profiles pass the count test is at least
 $h\sqrt{wm\delta}/192$ when the explicit failure bound is at most $1/2048$.
 This common event is used only to bound the contribution of the queries.
-Conditioning the allocated forests on it would require a separate independence
-argument. The contribution of the unqueried ranks and the passage from
-the joint count estimates to the full forest law remain open in Lean.
+The actual split uses the count test on the chosen profile. For every
+unqueried rank, changing that rank's own tree leaves its reservation
+decision unchanged. Its centered contribution therefore has mean zero
+before imposing the test. The [loss on failure](../../formalization/KiwiLean/P5a/Loss.lean)
+is controlled by the second moment of the sum over the entire grid.
+The [allocated trees](../../formalization/KiwiLean/P5a/AllocatedFresh.lean)
+retain their independent law given their starting rank and number on success.
+
+The [forest proof](../../formalization/KiwiLean/P5a/ForestSplit.lean)
+caps the score at a fixed multiple of the width, with the same multiple
+at all depths of the iteration. For the passage to a walk, give each
+tree an excursion sign and compare the path with its reflection. Every
+selected vertex belongs to a positive excursion in one of the two paths.
+The [signed contours](../../formalization/KiwiLean/P5a/SignAverage.lean)
+give disjoint prefix events for forests with the same number of roots.
+Summing their probabilities recovers the forest law on completed trees.
+A [cutoff estimate](../../formalization/KiwiLean/P5a/ForestCutoff.lean)
+controls both the chance of reaching the depth cutoff and the chance
+of exceeding the walk horizon before then.

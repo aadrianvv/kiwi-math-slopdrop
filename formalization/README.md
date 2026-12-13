@@ -36,24 +36,25 @@ The [first-passage estimate](KiwiLean/P5a/Blocks.lean) also gives
 [tightness in both directions](KiwiLean/P5a/Mean.lean) relative to the mean.
 [Sign symmetry](KiwiLean/P5a/Symmetry.lean) alone gives a lower bound of √n.
 
-The [predictable comparisons](KiwiLean/P5a/BernsteinClock.lean) use the walk's
-natural filtration. The [upper bound on a tree](KiwiLean/P5a/UpperTree.lean)
-still needs a construction of the policies with the claimed costs and
-the endpoint bounds. On the lower side [independent bands](KiwiLean/P5a/OffspringBand.lean)
-have the required gain, and the [dyadic iteration](KiwiLean/P5a/IterationDyadic.lean)
-converts local bounds to the 3/2 power. The full split moments and their
-realization in walks remain to be proved, as do the
-sharp mean orders for the two classes of laws.
+For **simple symmetric walks**, [SimpleWalk.sharp_lower](KiwiLean/P5a/SimpleLower.lean)
+proves that the expected longest weakly increasing subsequence among the
+first n positions is at least c √n (log n)^(3/2) for some c > 0 and all
+sufficiently large n. This uses only independence and the fair unit-step law.
 
-The [adaptive construction](KiwiLean/P5a/Grid.lean) now uses fixed-size
-rectangles in each query band. For a countable transcript, [freshness](KiwiLean/P5a/Fresh.lean)
-follows by changing only the selected coordinates. The [gain](KiwiLean/P5a/Nested.lean)
-survives deletion of a failure event of probability at most 1/2048, without
-any independence assumption on failure. The [allocation bound](KiwiLean/P5a/TentAllocation.lean)
-controls the deterministic part of the squared deviation. [Concatenation](KiwiLean/P5a/Concatenate.lean)
-embeds the forest score into the walk whenever its positive excursions
-are realized. The law and duration of the excursions still need to be linked
-to this construction.
+* The [split gain](KiwiLean/P5a/Loss.lean) and [second moment](KiwiLean/P5a/VarianceRegime.lean)
+  account for failed splits. [Freshness of allocated trees](KiwiLean/P5a/AllocatedFresh.lean)
+  lets the children use the same score function as the parent.
+* [Stacking independent rows](KiwiLean/P5a/StackLaw.lean) gives exactly the
+  truncated Galton–Watson law. The [forest comparison](KiwiLean/P5a/ForestSplit.lean)
+  supplies the local estimates for the [dyadic iteration](KiwiLean/P5a/IterationDyadic.lean).
+* [Signed contours](KiwiLean/P5a/SignAverage.lean) pair a path with its
+  reflection. [Depth and duration bounds](KiwiLean/P5a/ForestCutoff.lean)
+  control the cost of dropping unfinished forests.
+
+The general upper argument includes [predictable comparisons](KiwiLean/P5a/BernsteinClock.lean)
+and a [conditional tree estimate](KiwiLean/P5a/UpperTree.lean). Constructing
+the policies, verifying their costs and controlling the endpoints remain open.
+The lower bounds for general lattice and spread-out laws also remain open.
 
 ```bash
 lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P5a/*.lean | sort -u)
