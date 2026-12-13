@@ -38,7 +38,7 @@ The [first-passage estimate](KiwiLean/P5a/Blocks.lean) also gives
 
 [The sharp upper theorem](KiwiLean/P5a/FineSharp.lean) gives an expected-length
 upper bound of order $\sqrt n (\log n)^{3/2}$ for arbitrary centered
-finite-variance walks. It gives the stronger upper bound
+walks of finite positive variance. It gives the stronger upper bound
 $\sqrt n (\log n)^{3/4}$ for laws admitting a summable density envelope.
 This does not complete the matching general lower bound or the sharper
 upper bound under the general spread-out hypothesis.
@@ -182,12 +182,15 @@ the comparison-star equality in the corresponding upper bound.
 and the [finite strict comparison with the missing-star candidate](KiwiLean/P6b/ExactStarEnvelope.lean)
 are also checked. The latter takes the per-size word counts and the
 nonstar remainder bound as hypotheses.
-Matching asymptotic bounds for arbitrary configurations and the full
-eventual optimizer lists remain outside this formalization.
+For three or more parts, [the full phase limits](KiwiLean/P6b/ProfileLimits.lean)
+now check the matching upper bounds over arbitrary configurations. With the
+explicit phase factor, both poset extrema and the attained graph maximum
+have the stated asymptotic equivalents. The full two-part phase theorem
+and eventual optimizer lists remain outside this formalization.
 
 ```bash
 lake build KiwiLean.P6b.SharpWitness KiwiLean.P6b.IrrationalNonconvergence KiwiLean.P6b.Reciprocal
-lake build KiwiLean.P6b.TwoPartMaxima KiwiLean.P6b.TwoPartLocalized KiwiLean.P6b.ProfileLower KiwiLean.P6b.ShuffleUniform KiwiLean.P6b.IncomparabilityStar
+lake build KiwiLean.P6b.TwoPartMaxima KiwiLean.P6b.TwoPartLocalized KiwiLean.P6b.ProfileLimits KiwiLean.P6b.ShuffleUniform KiwiLean.P6b.IncomparabilityStar
 ```
 
 ## P6c Fishburn–Trotter extremizers
