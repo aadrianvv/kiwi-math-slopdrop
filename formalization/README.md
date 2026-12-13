@@ -42,9 +42,14 @@ walks of finite positive variance. It gives the stronger upper bound
 $\sqrt n (\log n)^{3/4}$ for laws admitting a summable density envelope.
 This does not complete the matching general lower bound or the sharper
 upper bound under the general spread-out hypothesis.
+[The probability threshold](KiwiLean/P5a/ABPQuestion.lean) checks that the
+bound with logarithmic exponent above $3/2$ holds with probability
+tending to one, and that no exponent below $3/2$ works for the simple
+walk. For that walk [the sharp mean order and almost-sure logarithmic
+exponent](KiwiLean/P5a/SimpleSharp.lean) also check.
 
 ```bash
-lake build KiwiLean.P5a.FineSharp
+lake build KiwiLean.P5a.ABPQuestion
 ```
 
 The [spread-out lower reduction](KiwiLean/P5a/SpreadLower.lean) transfers a
