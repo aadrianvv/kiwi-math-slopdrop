@@ -62,6 +62,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Haber–Shelah: sparse random-graph arithmetic](haber-shelah-sparse-arithmetic/PROOF.md) | Unary equicardinality canonically defines full-vertex arithmetic at polynomial densities, ruling out modular limits in the full-universe Hamiltonicity language in the sparse regime. |
 | [Erdős #1100: coprime consecutive divisors](erdos-1100-consecutive-divisors/PROOF.md) | The earlier uniform exponent improves to log₂(1.872); this drops the squarefree exponential base from 1.88988… to 1.872. The exact extremal growth remains open. |
 | [Alon–Vũ: anti-Hadamard matrices at every order](anti-hadamard-all-orders/PROOF.md) | The sharp linear correction −n holds in the base-two logarithm of the largest inverse entry for both binary and sign matrices at all large orders. Consecutive binary determinant values reach the same logarithmic scale. |
+| [Gardner: injective extension of the intersection body operator](gardner-injective-intersection-body/PROOF.md) | Under the usual intersection-body covariance and agreement on symmetric inputs, a continuous injective extension exists in dimensions at least three, and is impossible in dimension two. The workshop wording is ambiguous. |
 
 The imported [Hutchcroft–Münch notes](hutchcroft-munch/README.md) include proposed restricted results and counterexamples to proof strategies. They do **not** solve unrestricted pointwise diffusion.
 
