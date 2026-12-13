@@ -17,6 +17,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Lynch: monadic probabilities on random regular graphs](lynch-regular-mso/PROOF.md) | Arbitrary computable probability profiles up to stage repetitions when degree is at least three. |
 | [Weinstein: finite-variable model minimality](weinstein-k-smallness/PROOF.md) | coNP-completeness for each fixed k ≥ 3; no categoricity claim. |
 | [Courcelle: circular orders](courcelle-cyclic-orders/PROOF.md) | Nondefinability in vertex-set MSO. The tuple-incidence result is unaffected. |
+| [Nathanson–Sárközy: sparse subbases](nathanson-sarkozy-sparse-subbases/PROOF.md) | Square-root-times-log bound under regular density, not merely lower asymptotic density. |
 | [Nathanson: additive representation profiles](nathanson-countable-pairs/PROOF.md) | The countable pair theorem, [higher orders](nathanson-countable-pairs/HIGHER-ORDERS.md), [arbitrary infinite groups](nathanson-countable-pairs/INFINITE-GROUPS.md), and [countable cancellative semigroups](nathanson-countable-pairs/cancellative-orders.md). |
 | [Kaibel–Pfetsch: exact face totals](kaibel-pfetsch-face-totals/PROOF.md) | C=P-completeness even in pure codimension two; no unconditional exclusion from NP. Also [coincidence](kaibel-pfetsch-face-totals/COINCIDENCE.md) and [verification of a supplied vector](kaibel-pfetsch-face-totals/SUPPLIED-VECTOR.md). |
 | [Pure O-sequences of type two](pure-o-type-two/PROOF.md) | Unimodality in arbitrary codimension, with a [sharpness example](pure-o-type-two/SHARP-THRESHOLD.md) at type three. |
