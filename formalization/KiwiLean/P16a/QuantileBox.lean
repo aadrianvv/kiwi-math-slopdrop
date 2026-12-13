@@ -19,7 +19,7 @@ noncomputable section
 namespace QuantileBox
 
 /-- Jensen for a nonnegative function and a natural exponent. -/
-private lemma jensen {α : Type} {S : Finset α} (hs : S.Nonempty)
+lemma jensen {α : Type} {S : Finset α} (hs : S.Nonempty)
     {f : α → ℝ} (hf : ∀ i ∈ S, 0 ≤ f i) (n : ℕ) :
     (𝔼 i ∈ S, f i)^n ≤ 𝔼 i ∈ S, (f i)^n := by
   let m := 𝔼 i ∈ S, f i
@@ -59,7 +59,7 @@ private lemma split_expect {α : Type} (S : Fin (d+1) → Finset α)
   · intro h
     exact ⟨by simpa using h 0,fun j => by simpa using h j.succ⟩
 
-private def draws (s : ℕ) (S : Finset ℕ) : Finset (Fin s → ℕ) :=
+def draws (s : ℕ) (S : Finset ℕ) : Finset (Fin s → ℕ) :=
   Fintype.piFinset fun _ => S
 
 private def score (f : (Fin d → ℕ) → ℝ) (x : Fin d → Fin s → ℕ) : ℝ :=
@@ -110,13 +110,13 @@ private lemma score_bound (s : ℕ) (S : Fin d → Finset ℕ) (hs : ∀ i, (S i
     refine expect_le_expect fun a _ => (ih T (fun i => hs _) (G a) (hG a)).trans ?_
     exact le_of_eq (expect_congr rfl fun x _ => (score_cons f a x).symm)
 
-private def bad (x : Fin s → ℕ) : ℝ := if Function.Injective x then 0 else 1
+def bad (x : Fin s → ℕ) : ℝ := if Function.Injective x then 0 else 1
 
 private lemma bad_nonneg (x : Fin s → ℕ) : 0 ≤ bad x := by unfold bad; split <;> norm_num
 
 /-- At each new draw there are at most s forbidden values from the
 previous s draws. -/
-private lemma repeat_bound {S : Finset ℕ} (hS : S.Nonempty) (s : ℕ) :
+lemma repeat_bound {S : Finset ℕ} (hS : S.Nonempty) (s : ℕ) :
     (𝔼 x ∈ draws s S, bad x) ≤ ((s:ℝ)*(s-1)/2) / S.card := by
   have hc : 0 < (S.card:ℝ) := Nat.cast_pos.mpr (card_pos.mpr hS)
   induction s with

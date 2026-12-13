@@ -48,7 +48,7 @@ private theorem room {C D : ℝ} (_hC : 0 < C) (_hD : 0 < D) :
       linarith only [hh,h₁,h₂,one_le_pow₀ hj (n := 7)])).trans_eq
         (exp_log (Nat.cast_pos.mpr hn))
 
-private lemma label {x n : ℕ} {X : ℝ} (hn : 2 ≤ n) (hx : x ≤ n)
+lemma label {x n : ℕ} {X : ℝ} (hn : 2 ≤ n) (hx : x ≤ n)
     (h : (x.primeFactors.filter (fun p : ℕ => X < (p:ℝ))).card ≤ 1) :
     ∃ p ∈ Nat.primesLE n,
       x.primeFactors ⊆ insert p (x.primeFactors.filter fun q : ℕ => (q:ℝ) ≤ X) := by

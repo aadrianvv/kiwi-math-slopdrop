@@ -72,6 +72,12 @@ pairs of small prime supports. Both arguments allow arbitrary multiplicities,
 so we only discard integers with too many distinct small prime factors
 after truncating the upper tail of $\omega$.
 
+For $J=o(U)$ and $U=o(W)$ the [dense equivalent](../../formalization/KiwiLean/P16a/DenseEquivalent.lean)
+uses a moment bound on the number of distinct primes below $\exp(CU)$.
+This avoids bounding the size of the cofactor in the one-large-prime case.
+With at least two large primes, a [rectangle](../../formalization/KiwiLean/P16a/DenseRectangle.lean)
+with one sufficiently large fixed side suffices.
+
 At small excess, [the Lean proof](../../formalization/KiwiLean/P16a/SharpEquivalent.lean)
 includes the error estimate for each nonnegative integer $A$. It uses
 [finite permutation bounds](../../formalization/KiwiLean/P16a/SharpPermutation.lean)

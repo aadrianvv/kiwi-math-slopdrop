@@ -1,3 +1,4 @@
+import KiwiLean.P16a.DenseEquivalent
 import KiwiLean.P16a.SharpEquivalent
 import KiwiLean.P16a.QuantileEquivalent
 import KiwiLean.P16a.LogEquivalent
@@ -58,6 +59,7 @@ theorem moderate_equivalent
 #print axioms le_omegaQuantile
 #print axioms sharp_equivalent
 #print axioms sharp_error
+#print axioms dense_equivalent
 #print axioms uniform_log
 #print axioms moderate_equivalent
 #print axioms prime_support_exponent
