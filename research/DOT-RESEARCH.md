@@ -60,6 +60,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Yule–Harding maximum agreement subtrees](yule-harding-agreement-subtrees/PROOF.md) | A computable exponent between 0.477 and 0.494 controls the expectation and almost-sure size up to polylogarithmic factors. Uniform binary tree shapes are not covered. |
 | [Pikhurko’s sublattice barycentric constant](pikhurko-sublattice-barycentric/PROOF.md) | The sharp 2001 formula holds for all lattice simplices containing an interior sublattice point, in every dimension and for every sublattice scale. The arbitrary-polytope asymmetry question remains open. |
 | [Haber–Shelah: sparse random-graph arithmetic](haber-shelah-sparse-arithmetic/PROOF.md) | Unary equicardinality canonically defines full-vertex arithmetic at polynomial densities, ruling out modular limits in the full-universe Hamiltonicity language in the sparse regime. |
+| [Erdős #1100: coprime consecutive divisors](erdos-1100-consecutive-divisors/PROOF.md) | The 1989 squarefree exponent extends to all integers and improves from base 1.88988… to 1.872 on squarefree inputs; the exact extremal growth remains open. |
 
 The imported [Hutchcroft–Münch notes](hutchcroft-munch/README.md) include proposed restricted results and counterexamples to proof strategies. They do **not** solve unrestricted pointwise diffusion.
 
