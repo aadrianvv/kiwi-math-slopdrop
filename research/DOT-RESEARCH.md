@@ -69,6 +69,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Higashitani: optimal linear Cayley codimension](cayley-codimension/PROOF.md) | Codimension is at most 4s−2 at Ehrhart degree s. A binary-code family attains (4−o(1))s even for simplices and refutes the proposed coefficient 17/6. The width-one question is not addressed. |
 | [Alon–Kleitman–Pomerance–Saks–Seymour: positive discrepancy in uniform hypergraphs](uniform-hypergraph-discrepancy/PROOF.md) | Sharp two-term logarithmic asymptotics for the minimum edge count with no perfectly balanced 2-coloring, and for exact binary-system denominators at every argument. |
 | [Bramson–Burdzy–Kendall: shy reflected Brownian coupling](shy-reflected-brownian-coupling/PROOF.md) | A smooth bounded connected Euclidean domain admits a shy co-adapted coupling but none arising from a fixed rigid symmetry or even a fixed deterministic state map. |
+| [Durand–Jones–Makowsky–More: the factorial jump in labelled counts](labelled-count-factorial-jump/PROOF.md) | Arbitrary fixed relational MSO classes have exact exponential-polynomial counts or at least the sharp factorial-scale lower bound on infinitely many orders. The nth-prime sequence cannot be a labelled count. |
 
 The imported [Hutchcroft–Münch notes](hutchcroft-munch/README.md) include proposed restricted results and counterexamples to proof strategies. They do **not** solve unrestricted pointwise diffusion.
 
