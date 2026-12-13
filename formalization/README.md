@@ -87,6 +87,10 @@ the sampled integer Gaussian walk with finite-dimensional Gaussian
 integrals. [The two-sided transfer](KiwiLean/P5d/TwoSided.lean) proves both
 walk exponent limits conditional on the sharp Gaussian gap certificates;
 the sharpness hypothesis itself is still open in Lean.
+[The clustering estimate](KiwiLean/P5d/ClusterTail.lean) and
+[the coupled-mean bound](KiwiLean/P5d/CoupledMean.lean) control intermediate
+terms for that estimate. [The oscillation estimate](KiwiLean/P5d/GaussianExcursion.lean)
+bounds between-grid deviations under the continuous comparison law.
 
 ```bash
 lake build KiwiLean.P5d.CellMoment KiwiLean.P5d.DiscreteBlocks
@@ -138,6 +142,17 @@ lake build KiwiLean.P5e.StandardUpper KiwiLean.P5e.PlanarWalkUpper
 lake env lean -DwarningAsError=true KiwiLean/P5e/SegmentTest.lean
 lake env lean -DwarningAsError=true KiwiLean/P5e/VisitTail.lean
 ```
+
+### Planar lower-bound components (partial)
+
+[The finite insertion bound](KiwiLean/P5e/BonusGroups.lean) gives probability
+at least `(1/16)^32` for 32 successful blocks under the stated iid, reward,
+and cap assumptions. [The clipped duration estimate](KiwiLean/P5e/HorizonThreshold.lean)
+controls the time budget under a cubic-scale duration tail.
+[The continuation bound](KiwiLean/P5e/RestartComposition.lean) combines
+a stopped prefix with an exit condition that depends on the stopping
+position, assuming the stated product law. These components do not yet
+prove the strict lower bound for Brownian motion.
 
 ## P6a linear extension rates
 
