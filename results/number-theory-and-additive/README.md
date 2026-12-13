@@ -9,7 +9,7 @@
 | # | Result | ID | Status | ✓ |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 1. Signature results** (1) | | | |
-| **8.** | [Growth exponents in Erdős 983(ii) on prime supports](../../projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) | P16a | 🟡 | [✓](../../review/PRIOR-WORK.md#novelty-p16a) |
+| **8.** | [Growth exponents in Erdős 983(ii) on prime supports](../../projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) | P16a | ✅ | [✓](../../review/PRIOR-WORK.md#novelty-p16a) |
 | | **Tier 2. Landmark results** (1) | | | |
 | **16.** | [Sharp discrepancy for digital nets and sequences of bounded quality](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) | P15c | ✅ | [✓](../../review/PRIOR-WORK.md#novelty-p15c) |
 | | **Tier 3. Distinguished results** (4) | | | |
