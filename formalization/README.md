@@ -160,10 +160,15 @@ fixed box and makes the probability arbitrarily small as tolerance shrinks.
 [The square-visit bound](KiwiLean/P5e/VisitTail.lean) controls occupied time
 cells simultaneously over all spatial squares, with a squared logarithm
 and arbitrarily high polynomial tail decay. These are the two path
-estimates in Section 1, not the full dimension theorem.
+estimates in Section 1. [The regular-lineage theorem](KiwiLean/P5e/RegularLineage.lean)
+checks the simultaneous Section 2 bound: almost surely, all sufficiently
+deep lineages have at most one exceptional level per ten levels.
+[The small-branching count](KiwiLean/P5e/SmallBranching.lean) checks the
+sparse side of Section 4, including that the remaining paths have many
+large regular levels. These pieces do not prove the full dimension theorem.
 
 ```bash
-lake build KiwiLean.P5e.SegmentTest KiwiLean.P5e.VisitTail
+lake build KiwiLean.P5e.SegmentTest KiwiLean.P5e.VisitTail KiwiLean.P5e.RegularLineage KiwiLean.P5e.CombineCounts
 lake env lean -DwarningAsError=true KiwiLean/P5e/SegmentTest.lean
 lake env lean -DwarningAsError=true KiwiLean/P5e/VisitTail.lean
 ```
