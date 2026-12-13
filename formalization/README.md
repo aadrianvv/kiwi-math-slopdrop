@@ -40,7 +40,11 @@ The [spread-out lower reduction](KiwiLean/P5a/SpreadLower.lean) transfers a
 lower estimate for bounded-density laws to centered finite-variance laws
 having an absolutely continuous component in some convolution power.
 It checks the random observation clock, renewal moments, and density
-bound. It does not prove the bounded-density lower estimate itself.
+bound. A separate [event-clock construction](KiwiLean/P5a/EventCrossing.lean)
+checks the fair exit law for an actual stopped process driven by an iid tape,
+and the [shared event cost](KiwiLean/P5a/EventCost.lean) checks the conditional
+cost and finite telescoping bounds for coupled clocks.
+The global bounded-density lower estimate itself is not yet formalized.
 
 For **simple symmetric walks**, [SimpleWalk.sharp_lower](KiwiLean/P5a/SimpleLower.lean)
 proves that the expected longest weakly increasing subsequence among the
