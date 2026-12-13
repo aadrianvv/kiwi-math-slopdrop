@@ -171,17 +171,20 @@ theorem integrate_const_top_phase (h : ℚ) (hh : 0 < h) (d : ℕ) (A : ℚ)
           ∑ i ∈ range (d+1), F i n*(n:ℚ)^i)) ∧
       (∀ k : ℤ, (E k).natDegree ≤ d+2 ∧
         (E k).coeff (d+2) = A*(h^(d+2)/(d+2:ℕ))) ∧
-      ∀ k k₀ : ℤ, (E k).coeff (d+1) - (E k₀).coeff (d+1) =
-        A*h^(d+1)*(Int.fract (h*k₀) - Int.fract (h*k)) := by
-  obtain ⟨L,B,hL,hLd,_⟩ := integrate_periodic_profile h hh d F s hs
+      (∀ k k₀ : ℤ, (E k).coeff (d+1) - (E k₀).coeff (d+1) =
+        A*h^(d+1)*(Int.fract (h*k₀) - Int.fract (h*k))) ∧
+      ∀ t : ℤ, (∃ z : ℤ, h*t = (z:ℚ)) →
+        (∀ i ≤ d, ∃ z : ℤ, h*t/(s i:ℚ) = (z:ℚ)) →
+        Function.Periodic E t := by
+  obtain ⟨L,B,hL,hLd,hLp⟩ := integrate_periodic_profile h hh d F s hs
   have hp : (C A*X^(d+1) : ℚ[X]).natDegree ≤ d+1 := by
     exact natDegree_mul_le.trans (by simp)
   have hc : (C A*X^(d+1) : ℚ[X]).coeff (d+1) = A := by
     rw [coeff_C_mul,coeff_X_pow_self,mul_one]
-  obtain ⟨H,hH,_,hHd,hHphase⟩ :=
+  obtain ⟨H,hH,hHp,hHd,hHphase⟩ :=
     one_residue_finite_calculus_with_phase h hh 1 0 (d+1) (by decide)
       (C A*X^(d+1)) hp
-  refine ⟨fun k ↦ H k + L k,?_,?_,?_⟩
+  refine ⟨fun k ↦ H k + L k,?_,?_,?_,?_⟩
   · intro k
     rw [eval_add,hH,hL,Finset.sum_add_distrib]
     congr 1
@@ -195,6 +198,19 @@ theorem integrate_const_top_phase (h : ℚ) (hh : 0 < h) (d : ℕ) (A : ℚ)
   · intro k k₀
     rw [coeff_add,coeff_add,(hLd k).2,(hLd k₀).2,add_sub_add_right_eq_sub]
     simpa only [hc,slicePhase,Nat.cast_zero,sub_zero,Nat.cast_one,div_one] using hHphase k k₀
+  · intro t ht hs' k
+    change H (k+t) + L (k+t) = H k + L k
+    have hh' : H (k+t) = H k := hHp t (by simpa using ht) k
+    rw [hh']
+    congr 1
+    ext j
+    by_cases hj : j ≤ d
+    · exact hLp j hj t (fun i _ hi ↦ hs' i hi) k
+    · by_cases he : j = d+1
+      · rw [he,(hLd (k+t)).2,(hLd k).2]
+      · have hb : d+1 < j := by omega
+        rw [coeff_eq_zero_of_natDegree_lt ((hLd (k+t)).1.trans_lt hb),
+          coeff_eq_zero_of_natDegree_lt ((hLd k).1.trans_lt hb)]
 
 #print axioms integrate_const_top_phase
 #print axioms integrate_periodic_profile
