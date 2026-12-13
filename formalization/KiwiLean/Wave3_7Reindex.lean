@@ -10,10 +10,10 @@ variable {J K : Type*}
 def coordImage (e : J ≃ K) (P : Set (J → ℝ)) : Set (K → ℝ) :=
   {y | (fun j => y (e j)) ∈ P}
 
-private def axes (R : Type*) [CommRing R] (e : J ≃ K) : (J → R) ≃ₗ[R] (K → R) :=
+def axes (R : Type*) [CommRing R] (e : J ≃ K) : (J → R) ≃ₗ[R] (K → R) :=
   LinearEquiv.piCongrLeft' R (fun _ => R) e
 
-private theorem axes_apply {R : Type*} [CommRing R] (e : J ≃ K) (x : J → R) (k : K) :
+theorem axes_apply {R : Type*} [CommRing R] (e : J ≃ K) (x : J → R) (k : K) :
     axes R e x k = x (e.symm k) := rfl
 
 private theorem axes_symm_apply {R : Type*} [CommRing R] (e : J ≃ K) (y : K → R) (j : J) :
@@ -21,7 +21,7 @@ private theorem axes_symm_apply {R : Type*} [CommRing R] (e : J ≃ K) (y : K �
   have h := congrFun ((axes R e).apply_symm_apply y) (e j)
   simpa only [axes_apply,e.symm_apply_apply] using h
 
-private theorem image_eq (e : J ≃ K) (P : Set (J → ℝ)) : coordImage e P = axes ℝ e '' P := by
+theorem coordImage_eq_image (e : J ≃ K) (P : Set (J → ℝ)) : coordImage e P = axes ℝ e '' P := by
   ext y; constructor
   · intro h
     exact ⟨fun j => y (e j),h,by ext k; simp [axes_apply]⟩
@@ -61,7 +61,7 @@ theorem LatticeLinearEquiv.place_reindex (L : LatticeLinearEquiv J) (e : J ≃ K
 theorem coordImage_place (L : LatticeLinearEquiv J) (e : J ≃ K) (t : J → ℤ)
     (Q : Set (J → ℝ)) :
     (L.reindex e).place (axes ℤ e t) '' coordImage e Q = coordImage e (L.place t '' Q) := by
-  rw [image_eq e Q, image_eq]
+  rw [coordImage_eq_image e Q, coordImage_eq_image]
   rw [image_image, image_image]
   congr 1
   funext x
@@ -72,7 +72,7 @@ theorem coordImage_rational (e : J ≃ K) {P : Set (J → ℝ)} (hp : IsRational
   classical
   obtain ⟨V,rfl⟩ := hp
   refine ⟨V.image (axes ℚ e),?_⟩
-  rw [image_eq,← LinearEquiv.coe_coe,LinearMap.image_convexHull,Finset.coe_image,image_image,image_image]
+  rw [coordImage_eq_image,← LinearEquiv.coe_coe,LinearMap.image_convexHull,Finset.coe_image,image_image,image_image]
   rfl
 
 theorem coordImage_integral (e : J ≃ K) {P : Set (J → ℝ)} (hp : IsIntegralPolytope P) :
@@ -80,7 +80,7 @@ theorem coordImage_integral (e : J ≃ K) {P : Set (J → ℝ)} (hp : IsIntegral
   classical
   obtain ⟨V,rfl⟩ := hp
   refine ⟨V.image (axes ℤ e),?_⟩
-  rw [image_eq,← LinearEquiv.coe_coe,LinearMap.image_convexHull,Finset.coe_image,image_image,image_image]
+  rw [coordImage_eq_image,← LinearEquiv.coe_coe,LinearMap.image_convexHull,Finset.coe_image,image_image,image_image]
   rfl
 
 theorem coordImage_count (e : J ≃ K) (P : Set (J → ℝ)) (k : ℕ) :
@@ -126,12 +126,12 @@ def PreparedOrthantGraft.reindex (e : J ≃ K) {Q} (D : PreparedOrthantGraft Q) 
       · have ht : t≠e.symm j := fun ht => hj (e.eq_symm_apply.mp ht)
         simp [hj,ht]
     rw [eq]; exact D.heightPositive _
-  · rw [image_eq]; exact D.freeConvex.linear_image (axes ℝ e).toLinearMap
+  · rw [coordImage_eq_image]; exact D.freeConvex.linear_image (axes ℝ e).toLinearMap
   · intro x hx
     rw [eqcorner]; exact D.capInCorner hx
   · intro x hx
     exact D.retainedInFree ⟨(ort x).mp hx.1,hx.2⟩
-  · rw [eqcap,image_eq]; exact D.capNonempty.image _
+  · rw [eqcap,coordImage_eq_image]; exact D.capNonempty.image _
   · obtain ⟨L,t,ht⟩ := D.placement
     exact ⟨L.reindex e,axes ℤ e t,by rw [coordImage_place,ht,eqcap]⟩
   · intro k hk; rw [eqcap,coordImage_count,coordImage_count,D.count k hk]
