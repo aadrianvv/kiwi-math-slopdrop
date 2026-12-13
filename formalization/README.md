@@ -84,7 +84,11 @@ dimension remain outside this formalization.
 the comparison law depends only on the increment covariance matrix.
 [Finite Gaussian expectations](KiwiLean/P5d/FiniteGaussian.lean) identify
 the sampled integer Gaussian walk with finite-dimensional Gaussian
-integrals. [The two-sided transfer](KiwiLean/P5d/TwoSided.lean) proves both
+integrals. [Covariance continuity of the path law](KiwiLean/P5d/CovarianceLaw.lean)
+and [the finite-gap semicontinuity lemmas](KiwiLean/P5d/GapContinuity.lean)
+are checked separately. [Coupling comparison](KiwiLean/P5d/StrongCompare.lean)
+does not establish the existence of a strong coupling.
+[The two-sided transfer](KiwiLean/P5d/TwoSided.lean) proves both
 walk exponent limits conditional on the sharp Gaussian gap certificates;
 the sharpness hypothesis itself is still open in Lean.
 [The clustering estimate](KiwiLean/P5d/ClusterTail.lean) and
@@ -157,7 +161,12 @@ Lipschitz bound, that the actual standard Wiener path stays inside a prescribed
 tube. [The finite-horizon transfer](KiwiLean/P5e/HorizonRate.lean) gives an
 exponent inequality once the required sequence of finite mean lower bounds
 is provided. These components do not yet prove the strict Brownian lower
-bound; the stopping-time and cone-exit estimates are separate.
+bound. [The eventwise restart law](KiwiLean/P5e/RestartStop.lean)
+gives the exact product on a finite successful stopping event, and
+[the normalized window law](KiwiLean/P5e/RestartWindow.lean) handles
+its time scaling. [The finite certificate criterion](KiwiLean/P5e/DirectCertificate.lean)
+separates walk lower powers from exact exponent identification.
+The cone-exit estimates and final assembly remain separate.
 
 ## P6a linear extension rates
 
