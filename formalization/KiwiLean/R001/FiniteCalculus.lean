@@ -216,17 +216,31 @@ theorem falling_factorial_expansion (P : ℚ[X]) (k : ℕ) (hk : P.natDegree ≤
 /-- Integrating an arbitrary polynomial on one residue class yields a
 periodic polynomial. Its top degree and leading coefficient are tracked
 even when the nominal top coefficient of the input vanishes. -/
-theorem one_residue_finite_calculus (slope : ℚ) (hslope : 0 < slope)
+theorem one_residue_finite_calculus_with_phase (slope : ℚ) (hslope : 0 < slope)
     (s r d : ℕ) (hr : r < s) (P : ℚ[X]) (hP : P.natDegree ≤ d) :
     ∃ E : ℤ → ℚ[X],
       (∀ k : ℕ, (E k).eval (k:ℚ) =
         ∑ j ∈ range (slicePrefixLength slope s r k), P.eval (j:ℚ)) ∧
       (∀ t : ℤ, (∃ z : ℤ, slope*t/(s:ℚ) = (z:ℚ)) → Function.Periodic E t) ∧
       (∀ k : ℤ, (E k).natDegree ≤ d+1 ∧ (E k).coeff (d+1) =
-        P.coeff d * ((slope/(s:ℚ))^(d+1)/(d+1:ℕ))) := by
+        P.coeff d * ((slope/(s:ℚ))^(d+1)/(d+1:ℕ))) ∧
+      (∀ k k₀ : ℤ, (E k).coeff d - (E k₀).coeff d =
+        P.coeff d * (slope/(s:ℚ))^d *
+          (slicePhase slope s r k₀ - slicePhase slope s r k)) := by
   obtain ⟨w,hw⟩ := falling_factorial_expansion P d hP
   let E (k : ℤ) := ∑ e ∈ range (d+1), C (w e) * slicePrefixPolynomial slope s r e k
-  refine ⟨E,?_,?_,?_⟩
+  have hW : P.coeff d = w d := by
+    rw [hw,finsetSum_coeff,Finset.sum_eq_single d]
+    · rw [coeff_C_mul]
+      have hB : (descPochhammer ℚ d).coeff d = 1 := by
+        simpa only [leadingCoeff,descPochhammer_natDegree] using (monic_descPochhammer ℚ d).leadingCoeff
+      rw [hB,mul_one]
+    · intro e he hne
+      have hed : e < d := by have := mem_range.mp he; omega
+      rw [coeff_C_mul,coeff_eq_zero_of_natDegree_lt (by rwa [descPochhammer_natDegree]),mul_zero]
+    · intro hh
+      exact False.elim (hh (mem_range.mpr (by omega)))
+  refine ⟨E,?_,?_,?_,?_⟩
   · intro k
     simp only [E,eval_finsetSum,eval_mul,eval_C,slicePrefixPolynomial_eval slope hslope.le _ _ _ _ hr]
     conv_rhs => rw [hw]
@@ -241,17 +255,6 @@ theorem one_residue_finite_calculus (slope : ℚ) (hslope : 0 < slope)
     have hs : 0 < s := by omega
     have deg (e : ℕ) : (slicePrefixPolynomial slope s r e k).natDegree = e+1 :=
       (slicePrefixPolynomial_top slope hslope s r e hs k).1
-    have hW : P.coeff d = w d := by
-      rw [hw,finsetSum_coeff,Finset.sum_eq_single d]
-      · rw [coeff_C_mul]
-        have hB : (descPochhammer ℚ d).coeff d = 1 := by
-          simpa only [leadingCoeff,descPochhammer_natDegree] using (monic_descPochhammer ℚ d).leadingCoeff
-        rw [hB,mul_one]
-      · intro e he hne
-        have hed : e < d := by have := mem_range.mp he; omega
-        rw [coeff_C_mul,coeff_eq_zero_of_natDegree_lt (by rwa [descPochhammer_natDegree]),mul_zero]
-      · intro hh
-        exact False.elim (hh (mem_range.mpr (by omega)))
     constructor
     · apply natDegree_le_iff_coeff_eq_zero.mpr
       intro n hn
@@ -266,6 +269,39 @@ theorem one_residue_finite_calculus (slope : ℚ) (hslope : 0 < slope)
       · intro hh
         exact False.elim (hh (mem_range.mpr (by omega)))
 
+  · intro k k₀
+    have hs : 0 < s := by omega
+    rw [show (E k).coeff d = _ from finsetSum_coeff ..,
+      show (E k₀).coeff d = _ from finsetSum_coeff ..,← sum_sub_distrib,Finset.sum_eq_single d]
+    · rw [coeff_C_mul,coeff_C_mul,← mul_sub,slicePrefixPolynomial_second_difference slope hslope s r d hs,
+        hW]
+      ring
+    · intro e he hne
+      have hh := mem_range.mp he
+      simp only [coeff_C_mul]
+      by_cases hde : e+1 = d
+      · rw [← hde,(slicePrefixPolynomial_top slope hslope s r e hs k).2,
+          (slicePrefixPolynomial_top slope hslope s r e hs k₀).2,sub_self]
+      · have hd : e+1 < d := by omega
+        rw [coeff_eq_zero_of_natDegree_lt (by rwa [(slicePrefixPolynomial_top slope hslope s r e hs k).1]),
+          coeff_eq_zero_of_natDegree_lt (by rwa [(slicePrefixPolynomial_top slope hslope s r e hs k₀).1]),
+          mul_zero,sub_self]
+    · intro hh
+      exact False.elim (hh (mem_range.mpr (by omega)))
+
+/-- The degree-tracking projection of the same residue calculation. -/
+theorem one_residue_finite_calculus (slope : ℚ) (hslope : 0 < slope)
+    (s r d : ℕ) (hr : r < s) (P : ℚ[X]) (hP : P.natDegree ≤ d) :
+    ∃ E : ℤ → ℚ[X],
+      (∀ k : ℕ, (E k).eval (k:ℚ) =
+        ∑ j ∈ range (slicePrefixLength slope s r k), P.eval (j:ℚ)) ∧
+      (∀ t : ℤ, (∃ z : ℤ, slope*t/(s:ℚ) = (z:ℚ)) → Function.Periodic E t) ∧
+      (∀ k : ℤ, (E k).natDegree ≤ d+1 ∧ (E k).coeff (d+1) =
+        P.coeff d * ((slope/(s:ℚ))^(d+1)/(d+1:ℕ))) := by
+  obtain ⟨E,hE,hper,htop,_⟩ := one_residue_finite_calculus_with_phase slope hslope s r d hr P hP
+  exact ⟨E,hE,hper,htop⟩
+
+#print axioms one_residue_finite_calculus_with_phase
 #print axioms one_residue_finite_calculus
 
 #print axioms slicePrefixPolynomial_second_difference
