@@ -1,5 +1,7 @@
 # A uniform bound on the restricted order of a basis
 
+> **Priority correction (13 December 2026).** Leo Gao’s [27 November submission](https://erdosproblemaday.com/submission/npeqxy) predates this draft and explicitly claims the same uniform restricted-order bound, with a Lean proof reported in its packet. The tracker says the argument looks sound but did not build that file. We retain our independent proof as a comparison note, not a new solution to Question 3(ii). Priority for the finite single-interval criterion is still being checked.
+
 **Research draft.** This is a proposed answer to [Erdős and Graham, *On bases with an exact order*, Acta Arithmetica 37 (1980), 201–207, p. 206, Question 3(ii)](https://www.renyi.hu/~p_erdos/1980-22.pdf#page=6), the uniform-boundedness question in [Erdős Problem 338](https://www.erdosproblems.com/338). It does not answer Question 3(iii), which asks when the two orders are equal.
 
 For a set \(A\) of positive integers, let \(S_h(A)\) be the sums of at most \(h\) terms, with repetitions allowed, and let \(R_h(A)\) be the corresponding sums of distinct terms. Both sets include the empty sum \(0\). Write \(\Sigma(A)=\bigcup_{h\ge0}R_h(A)\). The ordinary and restricted orders are the respective least \(h\) for which \(S_h(A)\) and \(R_h(A)\) contain all sufficiently large integers, with value \(\infty\) if no such \(h\) exists. Including or removing \(0\) in \(A\) does not affect these definitions.

@@ -29,7 +29,6 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Lynch: monadic probabilities on random regular graphs](lynch-regular-mso/PROOF.md) | Arbitrary computable probability profiles up to stage repetitions when degree is at least three. |
 | [Weinstein: finite-variable model minimality](weinstein-k-smallness/PROOF.md) | coNP-completeness for each fixed k ≥ 3; no categoricity claim. |
 | [Courcelle: circular orders](courcelle-cyclic-orders/PROOF.md) | Nondefinability in vertex-set MSO. The tuple-incidence result is unaffected. |
-| [Erdős–Graham: restricted order of additive bases](erdos-338-restricted-order/PROOF.md) | A bound in terms of ordinary order alone, plus a bounded-modulus criterion; the equality classification is not claimed. |
 | [Nathanson–Sárközy: sparse subbases](nathanson-sarkozy-sparse-subbases/PROOF.md) | Square-root-times-log bound under regular density and [sharp density thresholds for the full power staircase](nathanson-sarkozy-sparse-subbases/THRESHOLDS.md). |
 | [Nathanson: additive representation profiles](nathanson-countable-pairs/PROOF.md) | The countable pair theorem, [higher orders](nathanson-countable-pairs/HIGHER-ORDERS.md), [arbitrary infinite groups](nathanson-countable-pairs/INFINITE-GROUPS.md), and [countable cancellative semigroups](nathanson-countable-pairs/cancellative-orders.md). |
 | [Chan–Pak: concise Littlewood–Richardson coefficients](concise-littlewood-richardson/PROOF.md) | Every positive integer is realized at polylogarithmic unary size; the sharp worst-case scale follows using a prime-denominator continued-fraction theorem. |
@@ -41,3 +40,5 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Révész: discrete Chebyshev incircle problem](revesz-incircle/PROOF.md) | Exact fixed-point limit and quantitative error. |
 
 The imported [Hutchcroft–Münch notes](hutchcroft-munch/README.md) include proposed restricted results and counterexamples to proof strategies. They do **not** solve unrestricted pointwise diffusion.
+
+The [Erdős–Graham #338 comparison note](erdos-338-restricted-order/PROOF.md) is not counted above: Leo Gao’s earlier submission already claims the same uniform-order conclusion. Priority for the finite criterion remains under review.
