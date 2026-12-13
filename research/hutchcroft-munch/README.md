@@ -24,7 +24,11 @@ The polynomial upper bound on volumes, with a prefactor at radius one, is due to
 
 A [seven-vertex example](lit/triangle-obstruction.md) breaks the drift comparison. An [eleven-vertex example](lit/flat-obstruction.md) breaks the weak threshold even along an edge of zero curvature. Both concern the method only.
 
-[Sorting exterior incidences](harnack/incidence.md) restores the comparison by adding positive integer weights on outward edges. [The bounded-flow argument](bounded-flow.md) proves that a degree-only bound on these weights, even with separate choices for each hereditary set, would suffice for the general conjecture. That bound is unproved.
+[Sorting exterior incidences](harnack/incidence.md) restores the comparison by adding positive integer weights on outward edges. [A bounded cap would suffice](bounded-flow.md), but **the required uniform bound is false**.
+
+In the [staircase example](trees/seam.md), a single diagonal in a graph of maximum degree four creates a shortcut. Every shortest path to a large wedge follows the same initial path of length $L$. On the resulting hereditary set, the smallest possible upper bound on weights normalized to be at least one is $1+3L/7$ for real weights and $L+1$ for integers. Relative doubling fails on these sets. The ambient graph still satisfies the conjecture.
+
+There is also a [finite version](coupling/finite-seam.md). Run `python3 coupling/finite_seam.py` to check its representative curvature calculation using integer arithmetic.
 
 ## Finite checks
 

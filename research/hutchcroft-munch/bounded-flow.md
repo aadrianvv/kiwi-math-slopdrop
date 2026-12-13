@@ -1,6 +1,6 @@
 # A sufficient bounded-flow criterion for pointwise diffusion
 
-**Conditional result.** This reduces the general problem to a uniform bound that we have not proved. Different hereditary sets may use unrelated weights. The [incidence sorting lemma](harnack/incidence.md) supplies the qualitative part of the hypothesis.
+**Conditional result.** The sufficient condition below holds in [some classes](coupling/short-incidences.md), but [a degree-four example](trees/seam.md) disproves it in general. Different hereditary sets may use unrelated weights. The [incidence sorting lemma](harnack/incidence.md) supplies the qualitative part of the hypothesis.
 
 Use the simple-graph assumptions and notation of [the main draft](pointwise-diffusion.md), allowing triangles. In particular $f$ is distance from a root $o$, arrows point from a layer to the next, $\pi(v)=\deg(v)$, and a hereditary set contains all parents of all its vertices. We use the uniform polynomial growth bound $|B(v,n)|\le P_D(n)$ of [Ding, Liu and Zhou](https://arxiv.org/abs/2612.15157).
 
@@ -74,4 +74,4 @@ $$
 $$
 Small radii follow from the degree bound since a nonempty hereditary set contains the root. Depth zero is the empty set. This proves the induction. Take $A=B(o,2r)$, use the uniform depth bound, and finish as in Sections 4–5 of the main draft.
 
-**What remains.** Taking $w_U=1+a_U$ from the incidence sorting lemma yields the required integral monotone drift. We do not know a degree-only upper bound for these weights, or whether another choice always achieves one. A failure of this sufficient criterion would not refute the original conjecture.
+**Limitation.** The incidence sorting lemma yields integral monotone drift with $w_U=1+a_U$. The [staircase example](trees/seam.md) shows that even the best possible choice of weights can require an arbitrarily high cap for fixed degree. The obstruction comes from demanding relative doubling on every hereditary set in the induction. The original question concerns ambient balls.
