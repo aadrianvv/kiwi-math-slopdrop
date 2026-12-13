@@ -139,3 +139,5 @@ Inclusion of the original complex zero sets implies inclusion of the zeros of $G
 3. S. Chen, [Solutions to Bianchi's covariogram problem and Kobayashi's Fourier zero-set problem for $C^2_+$ convex bodies](https://hexagonmath.org/pdf/2611.00679v2#page=3), Theorem 1.3, preprint (2026).
 
 The independent [planar proof](PLANE.md) removes the polytopal hypothesis in dimension two.
+
+The separate [central symmetry theorem](SYMMETRY.md) handles an arbitrary centrally symmetric body against an unrestricted competitor in every dimension, and characterizes symmetry by the zero set itself.
