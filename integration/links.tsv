@@ -287,6 +287,8 @@ projects/divisors-in-intervals/supporting/ford/PRIORITY.md	37	../../p11a-eleven-
 projects/divisors-in-intervals/p11a-eleven-divisors.md	3	../../review/reports/r025.md	review/reports/r025.md
 projects/divisors-in-intervals/p11a-eleven-divisors.md	15	supporting/ford/PRIORITY.md#the-polynomial-obstruction-at-ten-divisors-is-implicit-in-prior-work	projects/divisors-in-intervals/supporting/ford/PRIORITY.md
 projects/divisors-in-intervals/p11a-eleven-divisors.md	92	supporting/ford/PRIORITY.md#the-polynomial-obstruction-at-ten-divisors-is-implicit-in-prior-work	projects/divisors-in-intervals/supporting/ford/PRIORITY.md
+projects/divisors-in-intervals/p11a-eleven-divisors.md	95	../../formalization/KiwiLean/P11a/Main.lean	formalization/KiwiLean/P11a/Main.lean
+projects/divisors-in-intervals/p11a-eleven-divisors.md	95	../../formalization/replays/check-p11a.sh	formalization/replays/check-p11a.sh
 projects/divisors-in-intervals/p11a-eleven-divisors.md	97	supporting/ford/precise.md	projects/divisors-in-intervals/supporting/ford/precise.md
 projects/divisors-in-intervals/p11a-eleven-divisors.md	97	supporting/ford/PRIORITY.md	projects/divisors-in-intervals/supporting/ford/PRIORITY.md
 projects/divisors-in-intervals/p11a-eleven-divisors.md	99	supporting/ford/family.md	projects/divisors-in-intervals/supporting/ford/family.md

@@ -426,3 +426,12 @@ edge, and the level-one triangle exception. It proves both pivot cases by
 dyadic elimination, then applies the real spectral theorem. The root
 multiplicity result and the exact dyadic adjacency description are checked
 without an external replay premise. See the [proof packet](../results/graphs-and-algorithms/audit-2-5-feigenbaum-simple-spectrum/PROOF.md).
+
+
+## P11a: Ford's eleven-divisor endpoint separation
+
+[The Lean statements](KiwiLean/P11a/Main.lean) obtain logarithmic powers one and
+two at the square and fourth-power endpoints, and rule out any interval-only
+order in Ford's range. The prime estimates come from the pinned
+PrimeNumberTheoremAnd dependency. Run `bash replays/check-p11a.sh` from
+`formalization/` to replay the proof and check the axioms.
