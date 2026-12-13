@@ -16,13 +16,14 @@ def staircase(size):
     return adj
 
 
-def transport_slack(adj, x, y):
+def transport_slack(adj, x, y, lazy=True):
     """Minimum assignment cost subtracted from the common mass denominator."""
-    denominator = lcm(2 * len(adj[x]), 2 * len(adj[y]))
+    scale = 2 if lazy else 1
+    denominator = scale * lcm(len(adj[x]), len(adj[y]))
 
     def counts(v):
-        return [denominator // 2] + [
-            denominator // (2 * len(adj[v]))] * len(adj[v])
+        return [denominator // 2 if lazy else 0] + [
+            denominator // (scale * len(adj[v]))] * len(adj[v])
 
     def distance(u, v):
         if u == v:
@@ -51,13 +52,13 @@ def transport_slack(adj, x, y):
     return denominator - minimum(tuple(counts(y))), denominator
 
 
-def verify(size=12):
+def verify(size=12, lazy=True):
     adj = staircase(size)
     result = Counter()
     for x in sorted(adj):
         for y in sorted(adj[x]):
             if x < y:
-                slack, denominator = transport_slack(adj, x, y)
+                slack, denominator = transport_slack(adj, x, y, lazy)
                 if slack < 0:
                     raise ValueError(f'negative curvature at {x}, {y}')
                 result[slack, denominator] += 1
@@ -67,4 +68,7 @@ def verify(size=12):
 
 
 if __name__ == '__main__':
+    print("Half-lazy walk")
     verify()
+    print("Nonlazy walk")
+    verify(lazy=False)

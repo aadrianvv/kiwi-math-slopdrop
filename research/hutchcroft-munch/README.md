@@ -18,6 +18,7 @@ The polynomial upper bound on volumes, with a prefactor at radius one, is due to
 | [Additional classes with triangles](extensions.md) | Twin vertices, an edge curvature condition, or an auxiliary coupling. |
 | [Restrictions on short cycles](coupling/short-incidences.md) | The weight bound holds if no edge belongs both to a triangle and to a four- or five-cycle. |
 | [Localized exceptions](local.md) | It suffices to find a proportionally large ball without exceptional edges inside each proper ball. |
+| [Several starting vertices](stationary/sources.md) | A local test for distance from a finite set can give diffusion even when every ball contains exceptional edges. |
 | [Poincaré inequality](harnack/poincare.md) | A consequence whenever the uniform doubling and diffusion estimates hold. |
 
 ## Where the general proof stops
@@ -29,6 +30,8 @@ A [seven-vertex example](lit/triangle-obstruction.md) breaks the drift compariso
 In the [staircase example](trees/seam.md), a single diagonal in a graph of maximum degree four creates a shortcut. Every shortest path to a large wedge follows the same initial path of length $L$. On the resulting hereditary set, the smallest possible upper bound on weights normalized to be at least one is $1+3L/7$ for real weights and $L+1$ for integers. Relative doubling fails on these sets. The ambient graph still satisfies the conjecture.
 
 There is also a [finite version](coupling/finite-seam.md). Run `python3 coupling/finite_seam.py` to check its representative curvature calculation using integer arithmetic.
+
+[Products of staircases](coupling/product-seam.md) show that allowing any fixed number of extra steps, independent of the degree, cannot restore the comparison for all intervals between two vertices. The same examples rule out uniformly bounded perturbations of the radial function for this purpose. Their ambient walks are diffusive.
 
 ## Finite checks
 
