@@ -1,3 +1,4 @@
+import KiwiLean.P16a.Transition
 import KiwiLean.P16a.DenseEquivalent
 import KiwiLean.P16a.SharpEquivalent
 import KiwiLean.P16a.QuantileEquivalent
@@ -60,6 +61,9 @@ theorem moderate_equivalent
 #print axioms sharp_equivalent
 #print axioms sharp_error
 #print axioms dense_equivalent
+#print axioms transition_equivalent
+#print axioms transition_upper
+#print axioms alteration_branch
 #print axioms uniform_log
 #print axioms moderate_equivalent
 #print axioms prime_support_exponent

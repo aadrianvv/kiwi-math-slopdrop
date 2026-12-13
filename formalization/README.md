@@ -62,6 +62,11 @@ log log n ≪ log(n/t) ≪ √(log n log log n), where both comparisons here
 mean little-o. Its two lower bounds come from a single prime-factor level
 and from paired products sharing a prime.
 
+The [transition theorem](KiwiLean/P16a/Transition.lean) proves both
+branches of the leading constant for each fixed 0 < c < √2.
+The upper bound groups full prime powers into two blocks. The lower
+bound uses deletion of overloaded sets in a random sample.
+
 The [small-excess result](KiwiLean/P16a/SharpEquivalent.lean) uses
 [PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea)
 at its Lean 4.35.0 release. Only the pairing of the large primes requires

@@ -78,6 +78,15 @@ This avoids bounding the size of the cofactor in the one-large-prime case.
 With at least two large primes, a [rectangle](../../formalization/KiwiLean/P16a/DenseRectangle.lean)
 with one sufficiently large fixed side suffices.
 
+The [transition equivalent](../../formalization/KiwiLean/P16a/Transition.lean)
+covers every fixed $0<c<\sqrt2$. For the upper bound we group integers
+by the exact number of prime factors and
+[keep whole prime powers](../../formalization/KiwiLean/P16a/TransitionBlocks.lean)
+when forming the two blocks. This avoids a separate estimate for the radical.
+For the second lower bound, a set of $s$ primes has at most $2^s$ subsets.
+This count suffices in the [deletion argument](../../formalization/KiwiLean/P16a/AlterationRandom.lean)
+for a fixed transition constant.
+
 At small excess, [the Lean proof](../../formalization/KiwiLean/P16a/SharpEquivalent.lean)
 includes the error estimate for each nonnegative integer $A$. It uses
 [finite permutation bounds](../../formalization/KiwiLean/P16a/SharpPermutation.lean)
