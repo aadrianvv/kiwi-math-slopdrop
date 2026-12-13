@@ -1,5 +1,7 @@
 # The optimal linear coefficient for Cayley decompositions
 
+The separate [width-one theorem](WIDTH-ONE.md) reaches the sharp threshold for a decomposition with at least two summands, not the length bound considered here.
+
 ## Result and conventions
 
 Let $P$ be an $n$-dimensional lattice polytope, with Ehrhart $h^*$-degree
