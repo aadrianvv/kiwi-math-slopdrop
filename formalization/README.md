@@ -196,12 +196,20 @@ nonstar remainder bound as hypotheses.
 For three or more parts, [the full phase limits](KiwiLean/P6b/ProfileLimits.lean)
 now check the matching upper bounds over arbitrary configurations. With the
 explicit phase factor, both poset extrema and the attained graph maximum
-have the stated asymptotic equivalents. The full two-part phase theorem
-and eventual optimizer lists remain outside this formalization.
+have the stated asymptotic equivalents. For $0<p\le1/2$,
+[exact optimizer localization](KiwiLean/P6b/ExactLocalization.lean)
+now checks the near-saturation reduction for both objectives: there are
+boundedly many internal edges, sublinearly many missing cross-edges, and
+at least one of these two counts is zero. The [inversion recovery
+and single-boundary star argument](KiwiLean/P6b/ExactWordInversion.lean)
+and [prescribed assignment count](KiwiLean/P6b/ExactWordAssignment.lean)
+are checked steps towards the exact local comparison. The full two-part
+phase theorem and eventual optimizer lists are not asserted here.
 
 ```bash
 lake build KiwiLean.P6b.SharpWitness KiwiLean.P6b.IrrationalNonconvergence KiwiLean.P6b.Reciprocal
 lake build KiwiLean.P6b.TwoPartMaxima KiwiLean.P6b.TwoPartLocalized KiwiLean.P6b.ProfileLimits KiwiLean.P6b.ShuffleUniform KiwiLean.P6b.IncomparabilityStar
+lake build KiwiLean.P6b.ExactLocalization KiwiLean.P6b.ExactWordInversion KiwiLean.P6b.ExactWordAssignment
 ```
 
 ## P6c Fishburn–Trotter extremizers
