@@ -10,7 +10,7 @@ open scoped Topology
 
 namespace DenseTail
 
-private lemma moment_tail {n t : ℕ} (ht : 0 < t) (hn : 0 < n)
+lemma moment_tail {n t : ℕ} (ht : 0 < t) (hn : 0 < n)
     (P : Finset ℕ) {z b : ℝ} (hz : 1 < z)
     (hcost : log ((n:ℝ)/t) + log 10 + (z-1)*(∑ p ∈ P, (p:ℝ)⁻¹) ≤ b*log z) :
     (#{x ∈ Icc 1 n | b < ((x.primeFactors ∩ P).card:ℝ)}:ℝ) ≤ (t:ℝ)/10 := by

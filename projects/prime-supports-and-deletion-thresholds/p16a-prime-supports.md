@@ -93,6 +93,14 @@ proves $Q\ll f$ uniformly for $1\le t\le n/2$, using the $Q$ defined in
 $t$ to $t\log n$ in the exponent accounts for the prime count at the
 cutoffs in the chain and pool constructions.
 
+The [upper bound for $U\le W$](../../formalization/KiwiLean/P16a/GlobalSubcritical.lean)
+also holds uniformly. The [tilted proof](../../formalization/KiwiLean/P16a/TiltedUpper.lean)
+uses a single distribution for each number $r$ of unreserved primes.
+The inclusion weight at $p$ decays exponentially in $|\log p-L/r|/(16r)$.
+It suffices to cover half the labels, since pairing two colors then
+recovers a graph with enough edges. This avoids paying a logarithmic
+factor to cover the last labels.
+
 At small excess, [the Lean proof](../../formalization/KiwiLean/P16a/SharpEquivalent.lean)
 includes the error estimate for each nonnegative integer $A$. It uses
 [finite permutation bounds](../../formalization/KiwiLean/P16a/SharpPermutation.lean)

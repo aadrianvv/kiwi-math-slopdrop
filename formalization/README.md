@@ -70,6 +70,9 @@ bound uses deletion of overloaded sets in a random sample.
 The [global lower bound](KiwiLean/P16a/GlobalLower.lean) is uniform
 for 1 ≤ t ≤ n/2. It uses the shifted exponent evaluated at log(t log n)/log n,
 capped at 1, and both dense contributions.
+The [subcritical upper bound](KiwiLean/P16a/GlobalSubcritical.lean) reaches
+log(n/t) ≤ √(log n log log n). The [tilted bound](KiwiLean/P16a/TiltedUpper.lean)
+covers log t ≥ 0.505 log n and uses the same witness size for singles and pairs.
 
 The [small-excess result](KiwiLean/P16a/SharpEquivalent.lean) uses
 [PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea)
