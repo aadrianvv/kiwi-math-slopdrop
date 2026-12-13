@@ -11,12 +11,12 @@ noncomputable section
 
 variable {J K : Type*} [Fintype J] [Fintype K]
 
-private def projectScaled (R : Type*) [CommRing R] (a : R) :
+def projectScaled (R : Type*) [CommRing R] (a : R) :
     (Option K → R) →ₗ[R] K → R :=
   LinearMap.pi (fun i ↦ a • LinearMap.proj (some i))
 
 
-private theorem projectAfter_rational
+theorem projectAfter_rational
     (e : (J → ℤ) ≃ₗ[ℤ] Option K → ℤ) (a : ℚ)
     {F : Set (J → ℝ)} (hF : IsRationalPolytope F) :
     IsRationalPolytope (projectScaled ℝ (a:ℝ) '' (extendIntegralEquiv ℝ e '' F)) := by
@@ -92,20 +92,16 @@ theorem primitive_normalized_base (f : (J → ℤ) →ₗ[ℤ] ℤ) (hf : Functi
       change L x (some j) = (h:ℝ)*((h:ℝ)⁻¹ * L x (some j))
       rw [← mul_assoc,mul_inv_cancel₀ hR,one_mul]
 
-/-- For an actual primitive rational support form, both pyramid counts
-reduce exactly to the same lower-dimensional rational polytope. -/
-theorem primitive_pyramid_counts (f : (J → ℤ) →ₗ[ℤ] ℤ) (hf : Function.Surjective f)
-    (F : Set (J → ℝ)) (hF : IsRationalPolytope F) (h : ℚ) (hh : 0 < h)
-    (hplane : ∀ x ∈ F, realHeight f x = (h:ℝ)) :
-    ∃ (d : ℕ) (Q : Set (Fin d → ℝ)), Fintype.card J = d+1 ∧ IsRationalPolytope Q ∧
-      ∀ k : ℕ, 0 < k →
-        (dilatedLattice k (radialPiece F (Icc 0 1))).ncard =
-          1 + ∑ n ∈ Finset.Icc 1 (⌊(k:ℝ)*(h:ℝ)⌋.toNat), (dilatedLattice n Q).ncard ∧
-        (dilatedLattice k (radialPiece F (Ico 0 1))).ncard =
-          1 + ∑ n ∈ Finset.Ico 1 (⌈(k:ℝ)*(h:ℝ)⌉.toNat), (dilatedLattice n Q).ncard := by
-  obtain ⟨d,e,Q,hc,hQ,he⟩ := primitive_normalized_base f hf F hF h hh hplane
-  refine ⟨d,Q,hc,hQ,?_⟩
-  intro k hk
+/-- Evaluate both pyramid counts using a specified normalized chart. -/
+theorem pyramid_counts_of_chart (e : (J → ℤ) ≃ₗ[ℤ] Option K → ℤ)
+    (F : Set (J → ℝ)) (Q : Set (K → ℝ)) (h : ℚ) (hh : 0 < h)
+    (hQ : IsRationalPolytope Q)
+    (he : extendIntegralEquiv ℝ e '' F = embedBase (h:ℝ) '' Q)
+    (k : ℕ) (hk : 0 < k) :
+    (dilatedLattice k (radialPiece F (Icc 0 1))).ncard =
+      1 + ∑ n ∈ Finset.Icc 1 (⌊(k:ℝ)*(h:ℝ)⌋.toNat), (dilatedLattice n Q).ncard ∧
+    (dilatedLattice k (radialPiece F (Ico 0 1))).ncard =
+      1 + ∑ n ∈ Finset.Ico 1 (⌈(k:ℝ)*(h:ℝ)⌉.toNat), (dilatedLattice n Q).ncard := by
   have hop : (0:ℝ) < h := by exact_mod_cast hh
   have hfinite (n : ℕ) (hn : 0 < n) := rational_dilatedLattice_finite Q hQ n hn
   have heq (T : Set ℝ) :
@@ -120,6 +116,22 @@ theorem primitive_pyramid_counts (f : (J → ℤ) →ₗ[ℤ] ℤ) (hf : Functio
     rw [he]
   exact ⟨(heq _).trans (closed_pyramid_count Q h hop k hk hfinite),
     (heq _).trans (open_base_pyramid_count Q h hop k hk hfinite)⟩
+
+/-- For an actual primitive rational support form, both pyramid counts
+reduce exactly to the same lower-dimensional rational polytope. -/
+theorem primitive_pyramid_counts (f : (J → ℤ) →ₗ[ℤ] ℤ) (hf : Function.Surjective f)
+    (F : Set (J → ℝ)) (hF : IsRationalPolytope F) (h : ℚ) (hh : 0 < h)
+    (hplane : ∀ x ∈ F, realHeight f x = (h:ℝ)) :
+    ∃ (d : ℕ) (Q : Set (Fin d → ℝ)), Fintype.card J = d+1 ∧ IsRationalPolytope Q ∧
+      ∀ k : ℕ, 0 < k →
+        (dilatedLattice k (radialPiece F (Icc 0 1))).ncard =
+          1 + ∑ n ∈ Finset.Icc 1 (⌊(k:ℝ)*(h:ℝ)⌋.toNat), (dilatedLattice n Q).ncard ∧
+        (dilatedLattice k (radialPiece F (Ico 0 1))).ncard =
+          1 + ∑ n ∈ Finset.Ico 1 (⌈(k:ℝ)*(h:ℝ)⌉.toNat), (dilatedLattice n Q).ncard := by
+  obtain ⟨d,e,Q,hc,hQ,he⟩ := primitive_normalized_base f hf F hF h hh hplane
+  refine ⟨d,Q,hc,hQ,?_⟩
+  intro k hk
+  exact pyramid_counts_of_chart e F Q h hh hQ he k hk
 
 #print axioms primitive_normalized_base
 #print axioms primitive_pyramid_counts
