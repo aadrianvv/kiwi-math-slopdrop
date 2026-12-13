@@ -265,3 +265,5 @@ By (9)–(10) the lower test now applies, giving $c\ge F_\gamma(\mathbf e_1)=2-\
 
 **A calculation-free alternative for a slightly weaker lower bound.** Take $F=2m-\beta r^2$ where $r=\mathbb E x_I=\sum_i z_i$, $\beta=1-\sqrt3/2$. For pairs of small sizes not overflowing the drop is $2(d_{ij}-\beta r)$, and for a small size paired with infinity it is the same expression. Overflow adds $2/(i+j)-2\beta r\le2/K$. The positive-part square, averaged with the factor $1/4$, is therefore at most $\mathbb E(d_{IJ}-\beta r)^2+5/K$, even including the extra nonnegative square for $(\infty,\infty)$. Since $\mathbb E d_{IJ}\ge 3r/2$ and $q\le r^2/4$, this expectation is at most $2m+(1/4-3\beta+\beta^2)r^2=F$. The lower test alone gives $c\ge 1+\sqrt3/2$.
 
+
+The [scope and audit note](AUDIT.md) also proves the starting-profile claim in §2.3 of the 2008 draft.
