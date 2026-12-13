@@ -99,8 +99,15 @@ Let $K$ be a fixed closed convex pointed cone of nonempty interior in dimension 
 ## Reproducibility
 
 The proof uses no numerical computation.
-[Lean verifies the strict upper bound](../../formalization/KiwiLean/P5e/StandardUpper.lean)
-for all standard planar Brownian monotone restrictions on one
-full-measure event, and [the upper-rate transfer](../../formalization/KiwiLean/P5e/PlanarWalkUpper.lean)
-for centered iid walks of covariance $cI_2$, $c>0$. The lower bound
-and the cone extension are not formalized here.
+[Lean verifies the strict upper covering bound](../../formalization/KiwiLean/P5e/StandardUpper.lean)
+simultaneously for all standard planar Brownian monotone restrictions on one
+full-measure event. [The planar endpoints](../../formalization/KiwiLean/P5e/PlanarBounds.lean)
+verify the strict interval for the Brownian expected cell-count exponent,
+and a lower power above $1/3$ for strict and weak subsequences of centered iid
+walks with covariance $c I_2$, $c>0$, in expectation and almost surely.
+The [upper-rate transfer](../../formalization/KiwiLean/P5e/PlanarWalkUpper.lean)
+gives an upper power below $1/2$ for the same walks. The identification with
+the exact walk exponent, attainment of maximal dimension, and the general-cone
+extension are not included in this Lean replay.
+
+Run `bash replays/check-p5e.sh` from the `formalization/` directory.

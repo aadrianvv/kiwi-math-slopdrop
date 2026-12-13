@@ -121,7 +121,7 @@ lake build KiwiLean.P5d.IIDUpper KiwiLean.P5d.FiniteGaussian KiwiLean.P5d.TwoSid
 lake env lean -DwarningAsError=true KiwiLean/P5d/IIDUpper.lean
 ```
 
-## P5e strict planar upper bound (partial)
+## P5e strict planar bounds (partial)
 
 [Ordered hits](KiwiLean/P5e/OrderedLimit.lean) satisfy a uniform bound that
 passes from Gaussian walk meshes to continuous paths. The
@@ -155,8 +155,7 @@ now discharges the geometric decomposition and proves the strict upper
 bound simultaneously for all monotone restrictions, as well as
 $\gamma_2<1/2$. [The walk upper bound](KiwiLean/P5e/PlanarWalkUpper.lean)
 gives the corresponding eventual power bound for every centered iid
-walk of covariance $c I_2$, $c>0$. The strict lower bound and the
-general-cone extension are not covered by this formalization.
+walk of covariance $c I_2$, $c>0$.
 
 ```bash
 lake build KiwiLean.P5e.SegmentTest KiwiLean.P5e.VisitTail KiwiLean.P5e.RegularLineage KiwiLean.P5e.CombineCounts
@@ -165,7 +164,7 @@ lake env lean -DwarningAsError=true KiwiLean/P5e/SegmentTest.lean
 lake env lean -DwarningAsError=true KiwiLean/P5e/VisitTail.lean
 ```
 
-### Planar lower-bound components (partial)
+### Planar lower bound and walk lower powers
 
 [The finite insertion bound](KiwiLean/P5e/BonusGroups.lean) gives probability
 at least `(1/16)^32` for 32 successful blocks under the stated iid, reward,
@@ -176,15 +175,23 @@ a stopped prefix with an exit condition that depends on the stopping
 position, assuming the stated product law. [Uniform tube support](KiwiLean/P5e/TubeSupport.lean)
 gives a positive probability, uniform over planar target paths with a fixed
 Lipschitz bound, that the actual standard Wiener path stays inside a prescribed
-tube. [The finite-horizon transfer](KiwiLean/P5e/HorizonRate.lean) gives an
-exponent inequality once the required sequence of finite mean lower bounds
-is provided. These components do not yet prove the strict Brownian lower
-bound. [The eventwise restart law](KiwiLean/P5e/RestartStop.lean)
-gives the exact product on a finite successful stopping event, and
-[the normalized window law](KiwiLean/P5e/RestartWindow.lean) handles
-its time scaling. [The finite certificate criterion](KiwiLean/P5e/DirectCertificate.lean)
-separates walk lower powers from exact exponent identification.
-The cone-exit estimates and final assembly remain separate.
+tube. [The finite-horizon transfer](KiwiLean/P5e/HorizonRate.lean)
+converts the stopped reward estimates into an exponent inequality.
+[The stopped-path assembly](KiwiLean/P5e/PlanarLower.lean) supplies the
+required estimates, including the planar cone exit tail and the compact
+entrance estimate. [The planar endpoints](KiwiLean/P5e/PlanarBounds.lean)
+verify $1/3<\gamma_2<1/2$ for the Brownian expected cell-count exponent.
+They also verify a power above $1/3$ for strict and weak subsequences in
+centered iid isotropic walks, in expectation and almost surely, including
+an explicit signed-axis specialization. The power bound does not require
+the sharp P5d comparison. Exact identification of the walk exponent, the
+attainment of the Brownian dimensions, and the general-cone extension
+remain outside this replay.
+
+```bash
+bash replays/check-p5e.sh              # Brownian bounds and direct walk lower powers
+bash replays/check-p5e.sh --brownian   # Brownian lower-bound closure only
+```
 
 ## P6a linear extension rates
 
