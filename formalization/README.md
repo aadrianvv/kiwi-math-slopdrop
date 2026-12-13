@@ -176,11 +176,16 @@ large regular levels. [The spatial count](KiwiLean/P5e/TileTail.lean)
 checks a strict exponential saving for dyadic cells with many bend-or-gap
 ancestors. [Witness separation](KiwiLean/P5e/SideSpan.lean) and
 [segment forcing](KiwiLean/P5e/TileRealization.lean) check local pieces of
-the geometric transfer. These pieces do not prove the full dimension theorem.
+the geometric transfer. [The two-grid spatial cover](KiwiLean/P5e/TileCover.lean)
+checks a strict exponent saving for charged points, and
+[the metric-covering conclusion](KiwiLean/P5e/TimeCover.lean) transfers a
+sparse-time-or-spatial-charge decomposition to the all-small-radius covering
+bound of exponent below one half. The decomposition for every monotone
+restriction, the lower bound and the cone extension are not asserted here.
 
 ```bash
 lake build KiwiLean.P5e.SegmentTest KiwiLean.P5e.VisitTail KiwiLean.P5e.RegularLineage KiwiLean.P5e.CombineCounts
-lake build KiwiLean.P5e.TileTail KiwiLean.P5e.TileRealization KiwiLean.P5e.SideSpan
+lake build KiwiLean.P5e.TileCover KiwiLean.P5e.TimeCover KiwiLean.P5e.TileRealization KiwiLean.P5e.SideSpan
 lake env lean -DwarningAsError=true KiwiLean/P5e/SegmentTest.lean
 lake env lean -DwarningAsError=true KiwiLean/P5e/VisitTail.lean
 ```
