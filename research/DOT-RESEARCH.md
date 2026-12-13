@@ -9,6 +9,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Bukh–Zhou: IID permutation LCS](bukh-zhou-lcs/PROOF.md) | Counterexample to the square-root lower bound; the [sharp order is \(n^{1/3}\)](bukh-zhou-lcs/SHARP.md). Also a [sharp large-alphabet order for twins in words](bukh-zhou-lcs/ENDPOINT.md). |
 | [Synchronization strings](bukh-zhou-lcs/ENDPOINT.md) | Sharp alphabet order Θ(ε⁻³ᐟ²) for arbitrary lengths, with a [Las Vegas polynomial-time construction](bukh-zhou-lcs/ENDPOINT_ALGORITHM.md). |
 | [Efimov–Gaál–Révész: doubly positive functions](doubly-positive-intervals/PROOF.md) | Sharp centered and translated interval comparisons for every length. |
+| [Montgomery–Vorhauer: random polynomial products](montgomery-vorhauer-product-norms/PROOF.md) | Mean coefficient-norm ratios and a conditional-model Gaussian limit. |
 | [Montgomery: weighted power sums](montgomery-weighted-power-sums/PROOF.md) | Counterexamples with a matching order of loss for nonnegative weights. |
 | [Veech: vanishing Riemann sums](veech-riemann-sums/PROOF.md) | One nonzero even function for all Hölder exponents below 1/2; no endpoint claim. |
 | [Baran: polynomial gradients and convex bodies](baran-convex-bodies/PROOF.md) | Exact convex-body gradient bound and [interior equilibrium density for general real compact sets](baran-convex-bodies/GENERAL-COMPACTA.md). |
