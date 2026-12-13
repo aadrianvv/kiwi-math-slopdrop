@@ -1,5 +1,7 @@
 # Integer observations and moving boundaries
 
+> **Lean:** [Exact physical-time statements](../../../../formalization/KiwiLean/P4a/MovingSurvival.lean). The last partial interval is checked even when it contains no observation. The positive leading constants use a uniform Cameron–Martin comparison with the level-one survival probability, rather than a separate finite-prefix argument.
+
 Use [the Markov realization of fractional Brownian motion](../../p4a-one-sided-survival.md). Suppose $b:[1,\infty)\to\mathbb R$ is continuous, or given only at the positive integers for integer observations. Assume
 $$
                   |b(t)|\le C t^{H-\epsilon}\qquad(t\ge1)

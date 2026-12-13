@@ -13,7 +13,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 1. Signature results** (1) | | | |
-| **9.** | [A power-saving asymptotic for one-sided fractional Brownian survival](../../projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) | P4a | ⬜ | [✓](../../review/reports/r020.md#5-prior-work) |
+| **9.** | [A power-saving asymptotic for one-sided fractional Brownian survival](../../projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) | P4a | ✅ | [✓](../../review/reports/r020.md#5-prior-work) |
 | | **Tier 2. Landmark results** (1) | | | |
 | **12.** | [Unconditional strict asymmetry in Molchan–Khokhlov persistence](../../projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md) | P4b | ✅ | [✓](../../review/reports/r024.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (3) | | | |

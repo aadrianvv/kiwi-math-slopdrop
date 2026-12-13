@@ -2,6 +2,8 @@
 
 > **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r020.md)
 
+> **Lean:** [Continuous level-one theorem](../../formalization/KiwiLean/P4a/OneSided.lean) · [Moving barriers and integer observations](../../formalization/KiwiLean/P4a/MovingSurvival.lean) · [Replay](../../formalization/replays/check-p4a.sh). The replay checks the original Gaussian path laws, the positive leading constants, and the relative power-saving errors for every Hurst index in the open interval.
+
 Let $0<H<1$ and let $B_H$ be the centered Gaussian process on $[0,\infty)$ with continuous paths and covariance
 $$
      \tfrac12(t^{2H}+s^{2H}-|t-s|^{2H}).
@@ -107,4 +109,4 @@ See the [extension to moving barriers and integer observations](supporting/fract
 * **Ingredients that are not new.** The stationary log-time (Lamperti) covariance is classical (see e.g. [Krug (1998), Markov Process. Relat. Fields 4, 509–516, zbMATH 1275424](https://zbmath.org/1275424)). Identifying a persistence rate with the leading eigenvalue of a killed transition operator is the approach of [Aurzada, Mukherjee and Zeitouni, arXiv:1703.06447](https://arxiv.org/abs/1703.06447) for Markov chains. The Jentzsch–Krein–Rutman theorem for compact operators with positive kernels, the Feldman–Hájek criterion for Gaussian densities and Cameron–Martin shifts are used as standard tools.
 * **What this writeup adds.** A compact Markov realization of the log-time process for every $0<H<1$, including the mixed-sign case $H>1/2$ via two filtered coordinates, a strictly positive Hilbert–Schmidt killed semigroup, and from it the equivalent with a positive constant and a relative power saving. For $1/2<H<1$ this also gives $p(T)\asymp T^{-(1-H)}$, which was not in the literature found by the campaign review. The [supporting note](supporting/fractional/moving.md) extends this to integer observations and barriers $\lvert b(t)\rvert\le Ct^{H-\epsilon}$ observed from time one.
 
-**Reproducibility.** The proof uses no computation and none is bundled.
+**Reproducibility.** The mathematical argument uses no numerical computation. The bundled Lean replay checks the complete theorem and both extensions.
