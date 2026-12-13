@@ -40,8 +40,10 @@ The [first-passage estimate](KiwiLean/P5a/Blocks.lean) also gives
 upper bound of order $\sqrt n (\log n)^{3/2}$ for arbitrary centered
 walks of finite positive variance. It gives the stronger upper bound
 $\sqrt n (\log n)^{3/4}$ for laws admitting a summable density envelope.
-This does not complete the matching general lower bound or the sharper
-upper bound under the general spread-out hypothesis.
+[The spread-out upper theorem](KiwiLean/P5a/SpreadUpper.lean) extends the
+$3/4$ upper exponent to any centered finite-positive-variance law for
+which some convolution power has a nonzero absolutely continuous part.
+Neither theorem supplies the matching spread-out lower bound.
 [The probability threshold](KiwiLean/P5a/ABPQuestion.lean) checks that the
 bound with logarithmic exponent above $3/2$ holds with probability
 tending to one, and that no exponent below $3/2$ works for the simple
@@ -49,7 +51,7 @@ walk. For that walk [the sharp mean order and almost-sure logarithmic
 exponent](KiwiLean/P5a/SimpleSharp.lean) also check.
 
 ```bash
-lake build KiwiLean.P5a.ABPQuestion
+lake build KiwiLean.P5a.ABPQuestion KiwiLean.P5a.SpreadUpper
 ```
 
 The [spread-out lower reduction](KiwiLean/P5a/SpreadLower.lean) transfers a
