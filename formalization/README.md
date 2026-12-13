@@ -113,11 +113,17 @@ time cells with a single compatible monotone selection on a continuous path.
 Its superlevel sets are closed. [The second-moment bound](KiwiLean/P5d/CellMoment.lean)
 transfers the upper bound along weakly convergent path laws, and the
 [discrete block estimate](KiwiLean/P5d/DiscreteBlocks.lean) relates these
-counts to increasing subsequences on a walk grid. This does not yet
-establish weak convergence for the walk law or the claimed common exponent.
+counts to increasing subsequences on a walk grid. The [first-crossing
+estimate](KiwiLean/P5d/ResidualTail.lean) pays a single factor two over all
+mesh blocks. The [finite-word estimates](KiwiLean/P5d/DisjointBlocks.lean)
+give geometric decay for failure across disjoint iid blocks, and the
+[geometric tail bounds](KiwiLean/P5d/TailMoment.lean) bound second moments
+and maxima. The walk-to-Brownian convergence and the common exponent
+are not asserted by these modules.
 
 ```bash
 lake build KiwiLean.P5d.CellMoment KiwiLean.P5d.DiscreteBlocks
+lake build KiwiLean.P5d.ResidualTail KiwiLean.P5d.DisjointBlocks KiwiLean.P5d.TailMoment
 ```
 
 ## P6a linear extension rates
