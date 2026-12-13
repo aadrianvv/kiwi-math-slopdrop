@@ -9,11 +9,11 @@ namespace KiwiLean.P11a
 open Finset Filter Asymptotics
 open scoped BigOperators Topology
 
-private noncomputable def err : ℝ := 2 * (Real.log 4 + 6 + Mertens.E₁)
+noncomputable def upperMassError : ℝ := 2 * (Real.log 4 + 6 + Mertens.E₁)
 
-private theorem err_nonneg : 0 ≤ err := by
+theorem upperMassError_nonneg : 0 ≤ upperMassError := by
   have H := (abs_nonneg _).trans (primeMass_error (a := 2) (b := 2) le_rfl le_rfl)
-  simpa [err] using (le_div_iff₀ (Real.log_pos (by norm_num : (1 : ℝ) < 2))).mp H
+  simpa [upperMassError] using (le_div_iff₀ (Real.log_pos (by norm_num : (1 : ℝ) < 2))).mp H
 
 private theorem tendsto_L : Tendsto L atTop atTop :=
   Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
@@ -53,7 +53,7 @@ theorem upper_low_mass :
 
 theorem upper_medium_mass :
     ∀ᶠ z : ℕ in atTop,
-      primeMass ((z : ℝ) ^ eta z) z ≤ (30 + err) * Real.log (J z) := by
+      primeMass ((z : ℝ) ^ eta z) z ≤ (30 + upperMassError) * Real.log (J z) := by
   filter_upwards [etaL_ge_J_eventually, tendsto_J.eventually (eventually_ge_atTop 2),
     tendsto_logJ.eventually (eventually_ge_atTop 1), eventually_gt_atTop (1 : ℕ)] with z hηL hJ hlog hz
   have hzR : (1 : ℝ) < z := by exact_mod_cast hz
@@ -71,11 +71,11 @@ theorem upper_medium_mass :
   have hlogη : Real.log (eta z) = -(30 * Real.log (J z)) := by
     simp [eta, Real.log_pow]
   rw [hlogη, neg_neg] at H
-  have hE : err / (eta z * L z) ≤ err * Real.log (J z) := by
+  have hE : upperMassError / (eta z * L z) ≤ upperMassError * Real.log (J z) := by
     calc
-      _ ≤ err / 1 := div_le_div_of_nonneg_left err_nonneg (by norm_num) (by linarith)
-      _ ≤ _ := by rw [div_one]; nlinarith [mul_nonneg err_nonneg (show 0 ≤ Real.log (J z) - 1 by linarith)]
-  change |primeMass ((z : ℝ) ^ eta z) z - 30 * Real.log (J z)| ≤ err / (eta z * L z) at H
+      _ ≤ upperMassError / 1 := div_le_div_of_nonneg_left upperMassError_nonneg (by norm_num) (by linarith)
+      _ ≤ _ := by rw [div_one]; nlinarith [mul_nonneg upperMassError_nonneg (show 0 ≤ Real.log (J z) - 1 by linarith)]
+  change |primeMass ((z : ℝ) ^ eta z) z - 30 * Real.log (J z)| ≤ upperMassError / (eta z * L z) at H
   have Hu := (abs_le.mp H).2
   linarith
 
@@ -83,7 +83,7 @@ theorem upper_medium_mass :
 this upper bound, which also applies to the small subinterval. -/
 theorem upper_middle_mass :
     ∀ᶠ z : ℕ in atTop,
-      primeMass (cutoff z) z ≤ (1 + |Real.log (Real.log 2)| + err / Real.log 2) * J z := by
+      primeMass (cutoff z) z ≤ (1 + |Real.log (Real.log 2)| + upperMassError / Real.log 2) * J z := by
   filter_upwards [tendsto_J.eventually (eventually_ge_atTop 2),
     eventually_ge_atTop (2 : ℕ)] with z hJ hz
   have hy : (2 : ℝ) ≤ cutoff z := by
@@ -100,13 +100,13 @@ theorem upper_middle_mass :
     unfold primeMass
     exact sum_le_sum_of_subset_of_nonneg hsub (by intros; positivity)
   have H := (abs_le.mp (primeMass_error (a := 2) le_rfl hzR)).2
-  change primeMass 2 z - (J z - Real.log (Real.log 2)) ≤ err / Real.log 2 at H
-  have hC : 0 ≤ |Real.log (Real.log 2)| + err / Real.log 2 := by
-    exact add_nonneg (abs_nonneg _) (div_nonneg err_nonneg (Real.log_pos (by norm_num)).le)
+  change primeMass 2 z - (J z - Real.log (Real.log 2)) ≤ upperMassError / Real.log 2 at H
+  have hC : 0 ≤ |Real.log (Real.log 2)| + upperMassError / Real.log 2 := by
+    exact add_nonneg (abs_nonneg _) (div_nonneg upperMassError_nonneg (Real.log_pos (by norm_num)).le)
   nlinarith [neg_abs_le (Real.log (Real.log 2)), mul_nonneg hC (show 0 ≤ J z - 1 by linarith)]
 
 theorem upper_high_mass :
-    ∀ᶠ z : ℕ in atTop, primeMass z ((z : ℝ)^4) ≤ Real.log 4 + err := by
+    ∀ᶠ z : ℕ in atTop, primeMass z ((z : ℝ)^4) ≤ Real.log 4 + upperMassError := by
   filter_upwards [tendsto_L.eventually (eventually_ge_atTop 1),
     eventually_ge_atTop (2 : ℕ)] with z hL hz
   have hzR : (2 : ℝ) ≤ z := by exact_mod_cast hz
@@ -114,17 +114,17 @@ theorem upper_high_mass :
     (z := (z : ℝ)) (s := 1) (t := 4) (by linarith) (by norm_num)
     (by norm_num) (by simpa only [Real.rpow_one] using hzR))).2
   rw [Real.rpow_one, div_one, one_mul] at H
-  have hh : err / L z ≤ err := by
+  have hh : upperMassError / L z ≤ upperMassError := by
     simpa only [div_one] using
-      div_le_div_of_nonneg_left err_nonneg (by norm_num : (0 : ℝ) < 1) hL
-  have HH : primeMass z ((z : ℝ) ^ 4) - Real.log 4 ≤ err / L z := by
-    norm_num [err, L, Real.rpow_natCast] at H ⊢
+      div_le_div_of_nonneg_left upperMassError_nonneg (by norm_num : (0 : ℝ) < 1) hL
+  have HH : primeMass z ((z : ℝ) ^ 4) - Real.log 4 ≤ upperMassError / L z := by
+    norm_num [upperMassError, L, Real.rpow_natCast] at H ⊢
     exact H
   linarith
 
 theorem upper_top_mass :
     ∀ᶠ z : ℕ in atTop, primeMass ((z : ℝ) ^ (1 - 20 * eta z)) z ≤
-      (40 + 2 * err) * eta z := by
+      (40 + 2 * upperMassError) * eta z := by
   filter_upwards [etaL_ge_J_eventually, tendsto_L.eventually (eventually_ge_atTop 4),
     tendsto_J.eventually (eventually_ge_atTop 40),
     eventually_ge_atTop (2 : ℕ)] with z hηL hL hJ hz
@@ -150,10 +150,10 @@ theorem upper_top_mass :
     linarith
   have H := primeMass_top_exception (by linarith : (1 : ℝ) < z) hη hη' h₂
   have hE : 1 / L z ≤ eta z := (div_le_iff₀ hL0).mpr (by linarith)
-  have he := mul_le_mul_of_nonneg_left hE (show 0 ≤ 2 * err by linarith [err_nonneg])
+  have he := mul_le_mul_of_nonneg_left hE (show 0 ≤ 2 * upperMassError by linarith [upperMassError_nonneg])
   change primeMass ((z : ℝ) ^ (1 - 20 * eta z)) z ≤
     40 * eta z + 4 * (Real.log 4 + 6 + Mertens.E₁) / L z at H
-  dsimp [err] at he ⊢
+  dsimp [upperMassError] at he ⊢
   linarith [show 4 * (Real.log 4 + 6 + Mertens.E₁) / L z =
     (2 * (2 * (Real.log 4 + 6 + Mertens.E₁))) * (1 / L z) by ring]
 
