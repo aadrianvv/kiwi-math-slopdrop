@@ -98,4 +98,9 @@ Let $K$ be a fixed closed convex pointed cone of nonempty interior in dimension 
 
 ## Reproducibility
 
-The proof uses no computation, and no scripts are bundled for this part.
+The proof uses no numerical computation.
+[Lean verifies the strict upper bound](../../formalization/KiwiLean/P5e/StandardUpper.lean)
+for all standard planar Brownian monotone restrictions on one
+full-measure event, and [the upper-rate transfer](../../formalization/KiwiLean/P5e/PlanarWalkUpper.lean)
+for centered iid walks of covariance $cI_2$, $c>0$. The lower bound
+and the cone extension are not formalized here.

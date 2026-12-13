@@ -95,7 +95,7 @@ lake build KiwiLean.P5d.IIDUpper KiwiLean.P5d.FiniteGaussian KiwiLean.P5d.TwoSid
 lake env lean -DwarningAsError=true KiwiLean/P5d/IIDUpper.lean
 ```
 
-## P5e ordered line-segment exclusions (partial)
+## P5e strict planar upper bound (partial)
 
 [Ordered hits](KiwiLean/P5e/OrderedLimit.lean) satisfy a uniform bound that
 passes from Gaussian walk meshes to continuous paths. The
@@ -123,12 +123,18 @@ the geometric transfer. [The two-grid spatial cover](KiwiLean/P5e/TileCover.lean
 checks a strict exponent saving for charged points, and
 [the metric-covering conclusion](KiwiLean/P5e/TimeCover.lean) transfers a
 sparse-time-or-spatial-charge decomposition to the all-small-radius covering
-bound of exponent below one half. The decomposition for every monotone
-restriction, the lower bound and the cone extension are not asserted here.
+bound of exponent below one half.
+[The standard planar upper theorem](KiwiLean/P5e/StandardUpper.lean)
+now discharges the geometric decomposition and proves the strict upper
+bound simultaneously for all monotone restrictions, as well as
+$\gamma_2<1/2$. [The walk upper bound](KiwiLean/P5e/PlanarWalkUpper.lean)
+gives the corresponding eventual power bound for every centered iid
+walk of covariance $c I_2$, $c>0$. The strict lower bound and the
+general-cone extension are not covered by this formalization.
 
 ```bash
 lake build KiwiLean.P5e.SegmentTest KiwiLean.P5e.VisitTail KiwiLean.P5e.RegularLineage KiwiLean.P5e.CombineCounts
-lake build KiwiLean.P5e.TileCover KiwiLean.P5e.TimeCover KiwiLean.P5e.TileRealization KiwiLean.P5e.SideSpan
+lake build KiwiLean.P5e.StandardUpper KiwiLean.P5e.PlanarWalkUpper
 lake env lean -DwarningAsError=true KiwiLean/P5e/SegmentTest.lean
 lake env lean -DwarningAsError=true KiwiLean/P5e/VisitTail.lean
 ```

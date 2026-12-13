@@ -1087,6 +1087,8 @@ projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md	91	supporting
 projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md	91	supporting/walks/PRIOR.md	projects/monotone-subsequences-of-walks/supporting/walks/PRIOR.md
 projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md	95	supporting/walks/wedge.md	projects/monotone-subsequences-of-walks/supporting/walks/wedge.md
 projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md	97	../../review/reports/r008.md	review/reports/r008.md
+projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md	102	../../formalization/KiwiLean/P5e/StandardUpper.lean	formalization/KiwiLean/P5e/StandardUpper.lean
+projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md	104	../../formalization/KiwiLean/P5e/PlanarWalkUpper.lean	formalization/KiwiLean/P5e/PlanarWalkUpper.lean
 projects/monotone-subsequences-of-walks/supporting/walks/rotation.md	14	../../p5a-centered-walks.md	projects/monotone-subsequences-of-walks/p5a-centered-walks.md
 projects/monotone-subsequences-of-walks/supporting/walks/rotation.md	14	../../p5c-oscillating-exponents.md	projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md
 projects/monotone-subsequences-of-walks/supporting/walks/rotation.md	30	../../p5b-continuous-increments.md	projects/monotone-subsequences-of-walks/p5b-continuous-increments.md
