@@ -113,11 +113,15 @@ uses integer mesh counting and an explicit permutation-tail bound.
 and the [one- and two-vertex deletion estimates](KiwiLean/P6b/DeletionProfile.lean)
 are checked. The [mesh fiber bounds](KiwiLean/P6b/ReinsertionFiber.lean) bound
 the contribution outside the exceptional projected set.
-The unrestricted upper bound and the full multiplicative formulas are not
-yet formalized.
+[The sharp graph theorem](KiwiLean/P6b/SharpGraph.lean) checks the global
+upper bound on each open density branch. It uses both deletion inequalities
+to rule out internal edges in the selected records. [The leading poset
+scales](KiwiLean/P6b/Leading.lean) then give both polynomial factors and the
+one-sided limit bounds. The exact rounding-phase formulas, reciprocal
+densities, and eventual optimizer lists are not yet formalized.
 
 ```bash
-lake build KiwiLean.P6b.FloorEntropy KiwiLean.P6b.RoundingPhase KiwiLean.P6b.MultipartiteAsymptotic KiwiLean.P6b.DeletionProfile KiwiLean.P6b.ReinsertionFiber
+lake build KiwiLean.P6b.Leading
 ```
 
 ## P6c Fishburn–Trotter extremizers
