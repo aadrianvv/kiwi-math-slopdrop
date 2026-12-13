@@ -6,8 +6,8 @@ These manuscripts are candidates for independent mathematical and priority revie
 |---|---|
 | [Bárány: random points in convex position](barany-convex-position/PROOF.md) | Leading asymptotic and conditioned hull shape in fixed dimension. |
 | [Bonnet: Poisson cells with many facets](bonnet-poisson-cells/PROOF.md) | Isotropic spherical shape and linear term in the log probability, not a sharp remainder. |
-| [Bukh–Zhou: IID permutation LCS](bukh-zhou-lcs/PROOF.md) | Counterexample to the square-root lower bound; the [sharp order is \(n^{1/3}\)](bukh-zhou-lcs/SHARP.md). Also a [stronger upper bound for twins in words](bukh-zhou-lcs/APPLICATIONS.md). |
-| [Synchronization strings](bukh-zhou-lcs/APPLICATIONS.md) | Alphabet exponent about 1.552 for arbitrary lengths, versus the known lower exponent 1.5, with a [Las Vegas polynomial-time construction](bukh-zhou-lcs/APPLICATIONS_ALGORITHM.md). |
+| [Bukh–Zhou: IID permutation LCS](bukh-zhou-lcs/PROOF.md) | Counterexample to the square-root lower bound; the [sharp order is \(n^{1/3}\)](bukh-zhou-lcs/SHARP.md). Also a [stronger upper bound for twins in words](bukh-zhou-lcs/SUPERBLOCKS.md). |
+| [Synchronization strings](bukh-zhou-lcs/SUPERBLOCKS.md) | Alphabet exponent about 1.512 for arbitrary lengths, versus the known lower exponent 1.5. The earlier 1.552 bound has a [Las Vegas polynomial-time construction](bukh-zhou-lcs/APPLICATIONS_ALGORITHM.md). |
 | [Efimov–Gaál–Révész: doubly positive functions](doubly-positive-intervals/PROOF.md) | Sharp centered and translated interval comparisons for every length. |
 | [Montgomery: weighted power sums](montgomery-weighted-power-sums/PROOF.md) | Counterexamples with a matching order of loss for nonnegative weights. |
 | [Veech: vanishing Riemann sums](veech-riemann-sums/PROOF.md) | One nonzero even function for all Hölder exponents below 1/2; no endpoint claim. |
