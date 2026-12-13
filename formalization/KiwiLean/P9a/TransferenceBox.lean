@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Algebra.Module.ZLattice.Basic
+import Mathlib.MeasureTheory.Group.GeometryOfNumbers
+import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.LinearAlgebra.Determinant
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-! A coordinate version of Minkowski's convex body theorem and the
 reciprocal determinant calculation for a dual basis. -/

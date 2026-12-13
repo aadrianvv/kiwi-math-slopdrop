@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import KiwiLean.P9a.LatticeParity
 
 /-! The total-count bound automatically controls both the dense regime and

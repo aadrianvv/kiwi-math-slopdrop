@@ -1,3 +1,5 @@
+import Mathlib.LinearAlgebra.Dimension.Localization
+import Mathlib.LinearAlgebra.FreeModule.PID
 import KiwiLean.P9a.LatticeHelly
 
 /-! Every nonempty integral level of a nonzero integer linear form carries an

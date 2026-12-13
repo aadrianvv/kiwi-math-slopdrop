@@ -51,7 +51,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 </thead>
 <tbody>
 <tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>10</b></td><td align="right">3</td><td align="right">1</td><td align="right">0</td><td align="right">6</td></tr>
-<tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>10</b></td><td align="right">7</td><td align="right">0</td><td align="right">0</td><td align="right">3</td></tr>
+<tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>10</b></td><td align="right">6</td><td align="right">0</td><td align="right">0</td><td align="right">4</td></tr>
 <tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>25</b></td><td align="right">19</td><td align="right">0</td><td align="right">0</td><td align="right">6</td></tr>
 <tr><td><a href="#t4-flagships">4.&nbsp;Flagships</a></td><td align="right"><b>52</b></td><td align="right">44</td><td align="right">1</td><td align="right">0</td><td align="right">7</td></tr>
 <tr><td><a href="#t5-major-advances">5.&nbsp;Major&nbsp;advances</a></td><td align="right"><b>73</b></td><td align="right">53</td><td align="right">3</td><td align="right">0</td><td align="right">17</td></tr>
@@ -64,7 +64,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 <tr><td><a href="#t12-focused-refinements">12.&nbsp;Focused&nbsp;refinements</a></td><td align="right"><b>27</b></td><td align="right">26</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t13-narrow-exact-results">13.&nbsp;Narrow&nbsp;exact&nbsp;results</a></td><td align="right"><b>15</b></td><td align="right">15</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t14-companions-and-limited-advances">14.&nbsp;Companions&nbsp;and&nbsp;limited&nbsp;advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Total</b></td><td align="right"><b>450</b></td><td align="right">362</td><td align="right">22</td><td align="right">5</td><td align="right">61</td></tr>
+<tr><td><b>Total</b></td><td align="right"><b>450</b></td><td align="right">361</td><td align="right">22</td><td align="right">5</td><td align="right">62</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -108,7 +108,7 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **17.** | [Higher-order terms for extra cube vertices in random spans](partials/r042-extra-cube-vertices-in-random-spans/PROOF.md) | R042 | ⬜ | [✓](review/reports/r042.md#5-prior-work) |
 | **18.** | [A leading constant for Gaussian Kac polynomials with no real roots](self-posed/r031-finite-gaussian-kac-polynomials/PROOF.md) | R031 | ⬜ | [✓](review/reports/r031.md#5-prior-work) |
 | **19.** | [Every period sequence is realized by a convex rational polytope](results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md) | W3.7 | ✅ | [✓](review/reports/wave-3-7.md#5-prior-work) |
-| **20.** | [A uniform bound for quantitative lattice Helly numbers](projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ⬜ | [✓](review/reports/r005.md#5-prior-work) |
+| **20.** | [A uniform bound for quantitative lattice Helly numbers](projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ✅ | [✓](review/reports/r005.md#5-prior-work) |
 | | <a name="t3-distinguished-results"></a>**Tier 3. Distinguished results** (25) | | | |
 | **21.** | [Ford’s interval-divisor conjecture fails at eleven divisors](projects/divisors-in-intervals/p11a-eleven-divisors.md) | P11a | ✅ | [✓](review/reports/r025.md#5-prior-work) |
 | **22.** | [Prescribing Ehrhart coefficient fluctuations and face indices together](self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) | R001 | ✅ | [✓](review/reports/r001.md#5-prior-work) |

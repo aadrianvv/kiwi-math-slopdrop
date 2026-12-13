@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-! A single shifted induction replaces the separate induction on two
 exponents. At most one extra unit is charged per occupied hyperplane. -/

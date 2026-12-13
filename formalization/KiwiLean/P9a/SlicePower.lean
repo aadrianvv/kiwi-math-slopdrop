@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Convex.Jensen
+import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 import KiwiLean.P9a.LatticeSlice
 
 /-! Quantitative slicing in both the total and nonvertex normalizations. -/

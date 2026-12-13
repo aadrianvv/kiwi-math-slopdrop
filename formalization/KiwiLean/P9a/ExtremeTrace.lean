@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Analysis.Convex.KreinMilman
+import Mathlib.Analysis.Convex.Topology
+import Mathlib.Order.Preorder.Finite
+import Mathlib.Tactic.ByContra
 
 /-! Convex traces on a finite ground set admit one-point extensions.
 The original convex constraints need not be open or closed. -/

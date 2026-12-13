@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Normed.Module.Convex
 import KiwiLean.P9a.WidthFrame
 
 /-! Width normalization, including polytopes whose affine span is proper.

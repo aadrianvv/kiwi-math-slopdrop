@@ -12,7 +12,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **4.** | [Valtr’s large-hole conjecture in even dimensions](../../results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md) | R052 | ✅ | [✓](../../review/reports/r052.md#5-prior-work) |
 | | **Tier 2. Landmark results** (2) | | | |
 | **19.** | [Every period sequence is realized by a convex rational polytope](../../results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md) | W3.7 | ✅ | [✓](../../review/reports/wave-3-7.md#5-prior-work) |
-| **20.** | [A uniform bound for quantitative lattice Helly numbers](../../projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ⬜ | [✓](../../review/reports/r005.md#5-prior-work) |
+| **20.** | [A uniform bound for quantitative lattice Helly numbers](../../projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ✅ | [✓](../../review/reports/r005.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (1) | | | |
 | **22.** | [Prescribing Ehrhart coefficient fluctuations and face indices together](../../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) | R001 | ✅ | [✓](../../review/reports/r001.md#5-prior-work) |
 | | **Tier 4. Flagships** (9) | | | |
