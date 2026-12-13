@@ -78,6 +78,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Batyrev and Haase–Nill–Payne: sharp logarithmic volume at fixed Ehrhart degree](ehrhart-degree-volume/PROOF.md) | The sharp Sylvester leading logarithmic scale holds in unrestricted dimension, uniformly in the leading coefficient. Earlier finiteness is credited; the exact volume maximum remains open. |
 | [Erdős–Graham #349: the parity criterion for geometric floors](erdos-349-geometric-floors/PROOF.md) | Below √2, parity controls completeness outside an exceptional set whose every fixed-parameter section has packing dimension zero. This extends the prior metric range but does not classify all parameters. |
 | [Laskowski–Terry: minimum hereditary speeds in finite relational languages](laskowski-terry-restricted-bell/PROOF.md) | Restricted Bell numbers give the sharp eventual speed at the penultimate threshold, and the proof classifies equality, including named elements. Inclusion-minimal classes are not claimed. |
+| [AIM Mahler workshop: centroid-body iteration under one reflection](centroid-iteration-reflection/PROOF.md) | Global convergence to the ball in Banach–Mazur distance with just one linear reflection, without regularity assumptions. The unrestricted iteration question remains open. |
 
 The imported [Hutchcroft–Münch notes](hutchcroft-munch/README.md) include proposed restricted results and counterexamples to proof strategies. They do **not** solve unrestricted pointwise diffusion.
 
