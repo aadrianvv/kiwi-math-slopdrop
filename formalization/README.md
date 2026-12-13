@@ -95,6 +95,21 @@ lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P6
 bash replays/check-p6a.sh
 ```
 
+## P6b relative linear-extension asymptotics (partial)
+
+[The rounded poset constructions](KiwiLean/P6b/FloorParts.lean) satisfy the
+finite density thresholds for both extrema, and Lean checks their
+[relative Stirling estimate](KiwiLean/P6b/FloorEntropy.lean) and the
+[first-order rounding-phase exponent](KiwiLean/P6b/RoundingPhase.lean).
+The [finite near-multipartite upper bound](KiwiLean/P6b/ChamberCover.lean)
+uses integer mesh counting and an explicit permutation-tail bound.
+The unrestricted upper bound and the full multiplicative formulas are not
+yet formalized.
+
+```bash
+lake build KiwiLean.P6b.FloorEntropy KiwiLean.P6b.RoundingPhase KiwiLean.P6b.ChamberCover
+```
+
 ## P6c Fishburn–Trotter extremizers
 
 [The affine classification](KiwiLean/P6c.lean) checks attainment, the
