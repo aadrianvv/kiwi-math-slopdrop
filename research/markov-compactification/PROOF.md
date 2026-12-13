@@ -219,3 +219,5 @@ $$
 $$
 Choose $b_m$ by $G_m(1)=2$, giving $b_m\to\log2$. The traces diverge at each $t<1/2$ but converge to $1+2e^{-(\log2)t}>1$ at every $t>1/2$. This is not the stated cutoff and admits no subsequence satisfying (1). Indeed every diagonal density equals the trace by transitivity, so ordinary finite-valued sampled convergence on all positive times also fails. The theorem uses the actual trace bound, not a purported dichotomy for arbitrary normalized sequences.
 
+
+The [converse and identification companion](CONVERSE.md) realizes all permissible lost-rate multisets by irreducible uniform finite chains and proves uniqueness up to measure-preserving isomorphism.
