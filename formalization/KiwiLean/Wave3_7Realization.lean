@@ -8,7 +8,8 @@ namespace KiwiLean.Wave3_7
 open Finset Set Polynomial
 noncomputable section
 
-private theorem realize_requests (d : ℕ) (grafts : List (GraftRequest (HostAxis d)))
+/-- Place a finite list of prepared grafts and positive-offset cuts on one lattice host. -/
+theorem realize_requests (d : ℕ) (grafts : List (GraftRequest (HostAxis d)))
     (cuts : List ℕ) (p : ℕ) (hp : 0<p) (hm : ∀ m ∈ cuts, 0<m) :
     ∃ (K : Set (HostAxis d → ℝ)) (B : ℚ[X]), IsRationalPolytope K ∧ Convex ℝ K ∧
       (interior K).Nonempty ∧ ∀ k : ℕ, 0<k →
