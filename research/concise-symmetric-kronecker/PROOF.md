@@ -11,7 +11,7 @@ $$
 g_s(\lambda)=k,\qquad |\lambda|\le C\bigl(1+\log k\bigr)^6 .
 $$
 
-This proves Chan and Pak's Conjecture 5.28 [1, p. 13]. The restriction to three identical partitions is essential to the question: the parsimonious reductions for unrestricted Kronecker coefficients [2] do not impose this symmetry. We use the exterior-power approach to Kronecker coefficients, but allow repeated scalar weights to evaluate a few small auxiliary multiplicities. The large contributions come from edge colorings of prisms.
+This proves Chan and Pak's Conjecture 5.28 [1, p. 13]. The restriction to three identical partitions is essential to the question: the argument for unrestricted coefficients [1, §4.3 and Example 5.27] does not impose this symmetry, and large examples [3] do not by themselves realize prescribed values. We use the exterior-power approach to Kronecker coefficients [2, §§2–3], but allow repeated scalar weights to evaluate a few small auxiliary multiplicities. Lemma 1 is the standard extremal-weight argument; compare [4, Lemma 2.1], with the sign of the scalar weights reversed. The large contributions come from edge colorings of prisms.
 
 ## 1. A minimum-weight construction
 
@@ -108,7 +108,7 @@ By rotation the same formula works with any distinguished axis.
 | 8 | $(8,4,1,1,1,1)$ | 5 | 68 |
 | 10 | $(9,5,1,1,1,1,1,1)$ | 5 | 162 |
 
-For precision, one algorithm to evaluate (1)–(2) is to loop over all weakly decreasing positive lists of the indicated sums, using the empty list for zero. For $c_{P,Q}^R$ return zero if $P\not\subseteq R$ or $|P|+|Q|\ne |R|$. Otherwise fill $R/P$ in reading order (top to bottom, right to left), trying every label $i$ with remaining content $Q_i$, strictly larger than its upper neighbor and at most its right neighbor whenever present. Reject a choice if the running label counts cease to be weakly decreasing; count the completed fillings. This exhausts the Littlewood–Richardson rule. The [accompanying script](verify-concise-symmetric-kronecker.py) replays this table and also checks it using character sums.
+For precision, one algorithm to evaluate (1)–(2) is to loop over all weakly decreasing positive lists of the indicated sums, using the empty list for zero. For $c_{P,Q}^R$ return zero if $P\not\subseteq R$ or $|P|+|Q|\ne |R|$. Otherwise fill $R/P$ in reading order (top to bottom, right to left), trying every label $i$ with remaining content $Q_i$, strictly larger than its upper neighbor and at most its right neighbor whenever present. Reject a choice if the running label counts cease to be weakly decreasing; count the completed fillings. This exhausts the Littlewood–Richardson rule. The accompanying script `verify-concise-symmetric-kronecker.py` replays this table and also checks it using character sums.
 
 Now place a sector at $x$ and another at $-x$, forming one **paired component** with weights $\{x,-2x,-x,2x\}$. In addition to the two sector triples the only new triples are permutations of $(0,x,-x)$ and $(0,-2x,2x)$. Suppose the latter type is used $a$ times, and the former $c$ times, counting exterior degrees. The first sector then uses $3b-a$ internal factors, because the total degree at $-2x$ is $3b$. Its total degree at $x$ forces
 $$
@@ -154,5 +154,7 @@ Altogether $\dim V=O((1+\log k)^2)$ by Lemma 3, since all sectors have bounded d
 ## References
 
 1. S. H. Chan and I. Pak, [*Computational complexity of counting coincidences*](https://doi.org/10.1016/j.tcs.2024.114776), Theoretical Computer Science **1015** (2024), 114776. [Example 5.2](https://arxiv.org/pdf/2308.10214#page=9), [Conjecture 5.28](https://arxiv.org/pdf/2308.10214#page=13).
-2. C. Ikenmeyer, K. D. Mulmuley and M. Walter, *On vanishing of Kronecker coefficients*, computational complexity **26** (2017), 949–992. [Preprint](https://arxiv.org/abs/1507.02955).
+2. C. Ikenmeyer, K. D. Mulmuley and M. Walter, [*On vanishing of Kronecker coefficients*](https://doi.org/10.1007/s00037-017-0158-y), computational complexity **26** (2017), 949–992. [Preprint](https://arxiv.org/abs/1507.02955).
+3. I. Pak and G. Panova, [*Bounds on Kronecker coefficients via contingency tables*](https://doi.org/10.1016/j.laa.2020.05.005), Linear Algebra and its Applications **602** (2020), 157–178.
+4. V. Nwabuisi, [*All Kronecker Coefficients Are Cubic Plethysm Coefficients*](https://hexagonmath.org/pdf/2611.01341v3#page=3), 2026 preprint, Lemma 2.1.
 
