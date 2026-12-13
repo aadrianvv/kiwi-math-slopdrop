@@ -68,6 +68,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Dawar–Kopczyński: exact spectra with planarity forced](dawar-kopczynski-forced-planar-spectra/PROOF.md) | The two higher-memory machine classes admit exact spectra in uncolored adjacency logic, with every finite model connected, planar, bipartite, and subcubic. No class equality or infinite-model claim. |
 | [Higashitani: optimal linear Cayley codimension](cayley-codimension/PROOF.md) | Codimension is at most 4s−2 at Ehrhart degree s. A binary-code family attains (4−o(1))s even for simplices and refutes the proposed coefficient 17/6. The width-one question is not addressed. |
 | [Alon–Kleitman–Pomerance–Saks–Seymour: positive discrepancy in uniform hypergraphs](uniform-hypergraph-discrepancy/PROOF.md) | Sharp two-term logarithmic asymptotics for the minimum edge count with no perfectly balanced 2-coloring, and for exact binary-system denominators at every argument. |
+| [Bramson–Burdzy–Kendall: shy reflected Brownian coupling](shy-reflected-brownian-coupling/PROOF.md) | A smooth bounded connected Euclidean domain admits a shy co-adapted coupling but none arising from a fixed rigid symmetry or even a fixed deterministic state map. |
 
 The imported [Hutchcroft–Münch notes](hutchcroft-munch/README.md) include proposed restricted results and counterexamples to proof strategies. They do **not** solve unrestricted pointwise diffusion.
 
