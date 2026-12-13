@@ -214,13 +214,17 @@ are checked steps towards the exact local comparison. For $1/2<p<1$,
 checks both poset extrema and the attained graph maximum, with the
 distinct phase factors. The [resonance example](KiwiLean/P6b/TwoPartResonance.lean)
 checks the ratio $27/25$ at $p=17/25$ along $n\equiv3\pmod5$.
-The complete eventual optimizer lists are not asserted here.
+The [missing-edge minimum and equality case](KiwiLean/P6b/ExactOrderEquality.lean)
+now check, as do [attainment and the complete minimum value formula at
+reciprocal densities](KiwiLean/P6b/ExactMinimumValues.lean).
+The complete eventual optimizer lists for both objectives are not asserted here.
 
 ```bash
 lake build KiwiLean.P6b.SharpWitness KiwiLean.P6b.IrrationalNonconvergence KiwiLean.P6b.Reciprocal
 lake build KiwiLean.P6b.TwoPartMaxima KiwiLean.P6b.TwoPartLocalized KiwiLean.P6b.ProfileLimits KiwiLean.P6b.ShuffleUniform KiwiLean.P6b.IncomparabilityStar
 lake build KiwiLean.P6b.ExactLocalization KiwiLean.P6b.ExactWordInversion KiwiLean.P6b.ExactWordAssignment
 lake build KiwiLean.P6b.TwoPartResonance
+lake build KiwiLean.P6b.ExactMinimumValues
 ```
 
 ## P6c Fishburn–Trotter extremizers
