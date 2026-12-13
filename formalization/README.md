@@ -160,12 +160,18 @@ accounts for all tested edges after restoring the factorial normalization.
 [The midpoint shuffle estimate](KiwiLean/P6b/ShuffleRealization.lean) checks that
 almost all masks respect all sparse cross-comparisons simultaneously, with
 an explicit bound on the mass lost after forcing fixed slots.
-Matching asymptotic bounds for arbitrary configurations and the eventual
-optimizer lists remain outside this formalization.
+[The forcing bound](KiwiLean/P6b/ShuffleUniform.lean) is uniform for any
+fixed number of prescribed slots, for either chain. For exact optimizer
+classification, Lean checks the [incomparability equality case](KiwiLean/P6b/IncomparabilityStar.lean):
+at least one incomparable pair and exactly one more extension than
+incomparable pairs force a star, with the distinguished point incomparable
+to a consecutive segment of the remaining chain.
+Matching asymptotic bounds for arbitrary configurations and the full
+eventual optimizer lists remain outside this formalization.
 
 ```bash
 lake build KiwiLean.P6b.SharpWitness KiwiLean.P6b.IrrationalNonconvergence KiwiLean.P6b.Reciprocal
-lake build KiwiLean.P6b.TwoPartMaxima KiwiLean.P6b.TwoPartLocalized KiwiLean.P6b.ProfileLower KiwiLean.P6b.ShuffleRealization
+lake build KiwiLean.P6b.TwoPartMaxima KiwiLean.P6b.TwoPartLocalized KiwiLean.P6b.ProfileLower KiwiLean.P6b.ShuffleUniform KiwiLean.P6b.IncomparabilityStar
 ```
 
 ## P6c Fishburn–Trotter extremizers
