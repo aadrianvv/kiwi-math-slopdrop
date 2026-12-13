@@ -71,6 +71,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Bramson–Burdzy–Kendall: shy reflected Brownian coupling](shy-reflected-brownian-coupling/PROOF.md) | A smooth bounded connected Euclidean domain admits a shy co-adapted coupling but none arising from a fixed rigid symmetry or even a fixed deterministic state map. |
 | [Durand–Jones–Makowsky–More: the factorial jump in labelled counts](labelled-count-factorial-jump/PROOF.md) | Arbitrary fixed relational MSO classes have exact exponential-polynomial counts or at least the sharp factorial-scale lower bound on infinitely many orders. The nth-prime sequence cannot be a labelled count. |
 | [Abdollahi: adjacency determinants at the binary Hadamard scale](adjacency-determinant-interval/PROOF.md) | Connected graphs realize every parity-admissible determinant in an interval sharp through the linear logarithmic term. Their largest inverse entry reaches the same scale. The full determinant spectrum remains open. |
+| [Kurylenko: thin lattice simplices](kurylenko-thin-simplices/PROOF.md) | Resolves Question 1.4 and Conjectures 1.5, 1.6 and 2.17 by a character identity and a cycle argument. These claims concern simplices, not all thin polytopes. |
 
 The imported [Hutchcroft–Münch notes](hutchcroft-munch/README.md) include proposed restricted results and counterexamples to proof strategies. They do **not** solve unrestricted pointwise diffusion.
 
