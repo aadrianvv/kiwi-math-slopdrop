@@ -91,15 +91,13 @@ end DenseFirst
 
 open DenseFirst
 
-/-- At deficits J ≪ U ≪ √(LJ), the squarefree construction realizes
-the first term U/log(U/J) up to arbitrarily small relative loss. -/
-theorem dense_first_lower {t : ℕ → ℕ}
-    (ht : ∀ᶠ n : ℕ in atTop, 1 ≤ t n ∧ t n ≤ n)
-    (hlo : (fun n : ℕ => log (log n)) =o[atTop] (fun n => log ((n:ℝ) / t n)))
-    (hhi : (fun n : ℕ => log ((n:ℝ) / t n)) =o[atTop] (fun n => √(log n * log (log n)))) :
-    ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, (1-ε) *
-      (log ((n:ℝ)/t n) / log (log ((n:ℝ)/t n) / log (log n))) ≤ (f (π n+t n) n:ℝ) := by
-  intro ε hε
+/-- A fixed target accuracy only needs a fixed lower bound on U/J.
+The supply estimate permits all U up to the transition scale. -/
+theorem dense_first_uniform (ε : ℝ) (hε : 0 < ε) :
+    ∃ D : ℝ, 2 ≤ D ∧ ∀ᶠ n : ℕ in atTop, ∀ t : ℕ, 1 ≤ t → t ≤ n →
+      let U := log ((n:ℝ)/t)
+      let J := log (log n)
+      D*J ≤ U → U ≤ √(log n*J) → (1-ε)*(U/log (U/J)) ≤ (f (π n+t) n:ℝ) := by
   let e := min ε (1/2)
   have he : 0 < e := lt_min hε (by norm_num)
   have he' : e ≤ 1/2 := min_le_right _ _
@@ -109,28 +107,26 @@ theorem dense_first_lower {t : ℕ → ℕ}
       ((tendsto_log_atTop.eventually_ge_atTop _).and
         (Dense.eventually_log_linear (by norm_num)))
   obtain ⟨B,hB⟩ := eventually_atTop.1 hx
-  let D := max B 1
-  have hd : 0 < D := zero_lt_one.trans_le (le_max_right ..)
+  let D := max B (max (4/e) 2)
+  have hd : 4/e ≤ D := (le_max_left ..).trans (le_max_right ..)
+  refine ⟨D, le_trans (le_max_right ..) (le_max_right ..), ?_⟩
   have hJ := tendsto_log_atTop.comp (tendsto_log_atTop.comp
     (tendsto_natCast_atTop_atTop (R := ℝ)))
-  filter_upwards [ht, DenseFirst.supply, eventually_gt_atTop 1,
+  filter_upwards [DenseFirst.supply, eventually_gt_atTop 1,
     hJ.eventually_ge_atTop 1,hJ.eventually_ge_atTop (8 * exp 2),
-    hJ.eventually_ge_atTop (log 2 - log (log 2/8)),
-    hlo.bound (inv_pos.mpr hd),hlo.bound (show 0 < e/4 by positivity),
-    hhi.bound zero_lt_one] with n ht' hs hn hj hj' hc h₁ h₂ h₃
-  let J := log (log n)
-  let U := log ((n:ℝ)/t n)
+    hJ.eventually_ge_atTop (log 2 - log (log 2/8))] with n hs hn hj hj' hc
+  intro t htn htle U J h₁ h₃
   let w := log (U/J)
   change 1 ≤ J at hj
   change 8 * exp 2 ≤ J at hj'
-  obtain ⟨htn,htle⟩ := ht'
-  have htpos : 0 < (t n:ℝ) := Nat.cast_pos.mpr htn
+  have htpos : 0 < (t:ℝ) := Nat.cast_pos.mpr htn
   have hn' : 1 < (n:ℝ) := by exact_mod_cast hn
   have hj₀ := zero_lt_one.trans_le hj
   have hu : 0 ≤ U := log_nonneg ((one_le_div htpos).mpr (Nat.cast_le.mpr htle))
-  rw [norm_eq_abs,norm_eq_abs,abs_of_pos hj₀,abs_of_nonneg hu] at h₁ h₂
-  rw [norm_eq_abs,norm_eq_abs,abs_of_nonneg hu,abs_of_nonneg (sqrt_nonneg _),one_mul] at h₃
-  have hD : D ≤ U/J := (le_div_iff₀ hj₀).mpr ((le_inv_mul_iff₀ hd).mp h₁)
+  have hD : D ≤ U/J := (le_div_iff₀ hj₀).mpr h₁
+  have h₂ : J ≤ e/4*U := by
+    linarith only [mul_le_mul_of_nonneg_right ((div_le_iff₀ he).mp hd) hj₀.le,
+      mul_le_mul_of_nonneg_left h₁ he.le]
   obtain ⟨hw,hw',hwsmall⟩ := hB (U/J) ((le_max_left ..).trans hD)
   have hw₀ : 0 < w := zero_lt_one.trans_le hw
   have hbig : 2*J ≤ (1-e)*(U/w) := by
@@ -158,5 +154,24 @@ theorem dense_first_lower {t : ℕ → ℕ}
   refine (mul_le_mul_of_nonneg_right (sub_le_sub_left (min_le_left ε (1/2)) 1)
     (div_nonneg hu hw₀.le)).trans (hk'.le.trans ?_)
   exact_mod_cast hnat
+
+/-- At deficits J ≪ U ≪ √(LJ), the squarefree construction realizes
+the first term U/log(U/J) up to arbitrarily small relative loss. -/
+theorem dense_first_lower {t : ℕ → ℕ}
+    (ht : ∀ᶠ n : ℕ in atTop, 1 ≤ t n ∧ t n ≤ n)
+    (hlo : (fun n : ℕ => log (log n)) =o[atTop] (fun n => log ((n:ℝ) / t n)))
+    (hhi : (fun n : ℕ => log ((n:ℝ) / t n)) =o[atTop] (fun n => √(log n * log (log n)))) :
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, (1-ε) *
+      (log ((n:ℝ)/t n) / log (log ((n:ℝ)/t n) / log (log n))) ≤ (f (π n+t n) n:ℝ) := by
+  intro ε hε
+  obtain ⟨D,hD,hs⟩ := dense_first_uniform ε hε
+  have hd : 0 < D := by linarith
+  filter_upwards [ht,hs,hlo.bound (inv_pos.mpr hd),hhi.bound zero_lt_one]
+    with n ht' hs' h₁ h₂
+  have hu := log_nonneg ((one_le_div (Nat.cast_pos.mpr ht'.1 : (0:ℝ) < t n)).mpr
+    (Nat.cast_le.mpr ht'.2))
+  rw [norm_eq_abs,norm_eq_abs,abs_of_nonneg hu] at h₁
+  rw [norm_eq_abs,norm_eq_abs,abs_of_nonneg hu,abs_of_nonneg (sqrt_nonneg _),one_mul] at h₂
+  exact hs' _ ht'.1 ht'.2 ((le_inv_mul_iff₀ hd).mp ((le_abs_self _).trans h₁)) h₂
 
 end KiwiLean.P16a

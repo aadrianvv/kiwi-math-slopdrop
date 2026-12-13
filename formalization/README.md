@@ -67,6 +67,10 @@ branches of the leading constant for each fixed 0 < c < √2.
 The upper bound groups full prime powers into two blocks. The lower
 bound uses deletion of overloaded sets in a random sample.
 
+The [global lower bound](KiwiLean/P16a/GlobalLower.lean) is uniform
+for 1 ≤ t ≤ n/2. It uses the shifted exponent evaluated at log(t log n)/log n,
+capped at 1, and both dense contributions.
+
 The [small-excess result](KiwiLean/P16a/SharpEquivalent.lean) uses
 [PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea)
 at its Lean 4.35.0 release. Only the pairing of the large primes requires

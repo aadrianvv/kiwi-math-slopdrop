@@ -41,7 +41,7 @@ private lemma product_budget {n t b : ℕ} {u δ : ℝ}
   linarith only [hid,h₂,hb, mul_le_mul_of_nonneg_left h₁ (Nat.cast_nonneg (α := ℝ) b),
     mul_le_mul_of_nonneg_left hb' hd.le]
 
-private lemma finite_estimate {n t : ℕ} {u ε δ : ℝ}
+lemma finite_estimate {n t : ℕ} {u ε δ : ℝ}
     (hn : 1 < (n:ℝ)) (ht : 1 ≤ (t:ℝ)) (hid : u = log ((n:ℝ)/t))
     (hu : 1 ≤ u) (hl : 1 ≤ log u) (hul : 2*u ≤ log n)
     (hd : 0 < δ) (hd' : δ ≤ 1/4) (hde : 2*δ ≤ ε)

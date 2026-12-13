@@ -87,6 +87,12 @@ For the second lower bound, a set of $s$ primes has at most $2^s$ subsets.
 This count suffices in the [deletion argument](../../formalization/KiwiLean/P16a/AlterationRandom.lean)
 for a fixed transition constant.
 
+The [global lower bound](../../formalization/KiwiLean/P16a/GlobalLower.lean)
+proves $Q\ll f$ uniformly for $1\le t\le n/2$, using the $Q$ defined in
+[the global approximation](supporting/support/global.md). The shift from
+$t$ to $t\log n$ in the exponent accounts for the prime count at the
+cutoffs in the chain and pool constructions.
+
 At small excess, [the Lean proof](../../formalization/KiwiLean/P16a/SharpEquivalent.lean)
 includes the error estimate for each nonnegative integer $A$. It uses
 [finite permutation bounds](../../formalization/KiwiLean/P16a/SharpPermutation.lean)
