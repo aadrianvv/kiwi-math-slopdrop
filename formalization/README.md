@@ -173,9 +173,9 @@ controls the time budget under a cubic-scale duration tail.
 [The continuation bound](KiwiLean/P5e/RestartComposition.lean) combines
 a stopped prefix with an exit condition that depends on the stopping
 position, assuming the stated product law. [Uniform tube support](KiwiLean/P5e/TubeSupport.lean)
-gives a positive probability, uniform over planar target paths with a fixed
-Lipschitz bound, that the actual standard Wiener path stays inside a prescribed
-tube. [The finite-horizon transfer](KiwiLean/P5e/HorizonRate.lean)
+gives a positive probability, uniform over planar target paths starting at zero
+with a fixed Lipschitz bound, that the actual standard Wiener path stays inside
+a prescribed tube. [The finite-horizon transfer](KiwiLean/P5e/HorizonRate.lean)
 converts the stopped reward estimates into an exponent inequality.
 [The stopped-path assembly](KiwiLean/P5e/PlanarLower.lean) supplies the
 required estimates, including the planar cone exit tail and the compact
