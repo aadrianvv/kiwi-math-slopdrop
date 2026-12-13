@@ -125,11 +125,13 @@ limit superior one and the lower extremum has limit inferior one. Lean
 also [rules out convergence](KiwiLean/P6b/IrrationalNonconvergence.lean):
 at half-integer phase, the sharp graph bound is uniformly unattainable
 because saturation would force the small part too close to an integer.
-This does not prove the exact nonzero rounding-phase formulas, the
-reciprocal cases, or the eventual optimizer lists.
+At [reciprocal densities](KiwiLean/P6b/ReciprocalLimits.lean) $p=1/k$, $k\ge 2$,
+both extremal ratios converge to one with the stated sharp normalizer.
+The exact nonzero rounding-phase formulas away from reciprocal densities
+and the eventual optimizer lists remain outside this formalization.
 
 ```bash
-lake build KiwiLean.P6b.SharpWitness KiwiLean.P6b.IrrationalNonconvergence
+lake build KiwiLean.P6b.SharpWitness KiwiLean.P6b.IrrationalNonconvergence KiwiLean.P6b.ReciprocalLimits
 ```
 
 ## P6c Fishburn–Trotter extremizers
