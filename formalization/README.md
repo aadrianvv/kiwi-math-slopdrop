@@ -121,15 +121,19 @@ mesh blocks. The [finite-word estimates](KiwiLean/P5d/DisjointBlocks.lean)
 give geometric decay for failure across disjoint iid blocks, and the
 [geometric tail bounds](KiwiLean/P5d/TailMoment.lean) bound second moments
 and maxima. [The dyadic invariance theorem](KiwiLean/P5d/DyadicLaw.lean)
-now checks weak convergence of the actual polygonal walk laws to a
-supplied continuous Gaussian mesh law with matching covariance, together
-with the fixed-scale second-moment upper bound. The common exponent and
-construction of that limiting law are not asserted by these modules.
+checks weak convergence of the actual polygonal walk laws and a
+fixed-scale second-moment upper bound.
+[Existence and uniqueness](KiwiLean/P5d/BrownianExistence.lean) now construct
+the covariance-matched continuous Gaussian comparison law on path space
+directly from the walk assumptions; no supplied path law is needed.
+The common subsequence exponent and attained dimension remain outside
+this formalization.
 
 ```bash
 lake build KiwiLean.P5d.CellMoment KiwiLean.P5d.DiscreteBlocks
 lake build KiwiLean.P5d.ResidualTail KiwiLean.P5d.DisjointBlocks KiwiLean.P5d.TailMoment
-lake build KiwiLean.P5d.DyadicLaw
+lake build KiwiLean.P5d.BrownianExistence
+lake env lean -DwarningAsError=true KiwiLean/P5d/BrownianExistence.lean
 ```
 
 ## P5e ordered line-segment exclusions (partial)
