@@ -129,13 +129,19 @@ limit superior one and the lower extremum has limit inferior one. Lean
 also [rules out convergence](KiwiLean/P6b/IrrationalNonconvergence.lean):
 at half-integer phase, the sharp graph bound is uniformly unattainable
 because saturation would force the small part too close to an integer.
-At [reciprocal densities](KiwiLean/P6b/ReciprocalLimits.lean) $p=1/k$, $k\ge 2$,
-both extremal ratios converge to one with the stated sharp normalizer.
-The exact nonzero rounding-phase formulas away from reciprocal densities
-and the eventual optimizer lists remain outside this formalization.
+At [reciprocal densities](KiwiLean/P6b/Reciprocal.lean) $p=1/k$, $k\ge 2$,
+both extremal ratios and the normalized graph maximum converge to one with
+the stated sharp normalizer. For two parts, [the finite candidate
+constructions](KiwiLean/P6b/TwoPartCandidates.lean) and the [loss bound for
+selected edges](KiwiLean/P6b/TwoPartEdgeCost.lean) are checked. The latter uses
+the [pair-polytope volume bound](KiwiLean/P6b/PairSweepTheorem.lean), which is
+[strict for disjoint edges](KiwiLean/P6b/PairSweepStrict.lean).
+The exact nonzero rounding-phase formulas and eventual optimizer lists
+remain outside this formalization.
 
 ```bash
-lake build KiwiLean.P6b.SharpWitness KiwiLean.P6b.IrrationalNonconvergence KiwiLean.P6b.ReciprocalLimits
+lake build KiwiLean.P6b.SharpWitness KiwiLean.P6b.IrrationalNonconvergence KiwiLean.P6b.Reciprocal
+lake build KiwiLean.P6b.TwoPartCandidates KiwiLean.P6b.TwoPartEdgeCost
 ```
 
 ## P6c Fishburn–Trotter extremizers
