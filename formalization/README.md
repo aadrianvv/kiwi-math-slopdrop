@@ -96,8 +96,14 @@ directly from the walk assumptions. [The exponent upper bound](KiwiLean/P5d/IIDU
 starts only from the walk assumptions and checks that the Brownian
 expected cell counts have a limiting exponent. That exponent bounds
 both weak and strict walk subsequence counts from above, in expectation
-and almost surely. A matching lower bound and the attained Brownian
-dimension remain outside this formalization.
+and almost surely. [The matching lower transfer](KiwiLean/P5d/GainAssembly.lean)
+now constructs the sharp Gaussian gap certificates from the walk
+assumptions. [The fixed-covariance theorem](KiwiLean/P5d/CanonicalExponent.lean)
+proves equality of the strict and weak walk exponents with the Brownian
+cell-count exponent, in expectation and almost surely, for every centered
+iid walk with finite second moments and positive-definite covariance. The
+attained Brownian dimension and the high-dimensional equivalent are not
+included in this checkpoint.
 [Covariance invariance](KiwiLean/P5d/CanonicalBrownian.lean) checks that
 the comparison law depends only on the increment covariance matrix.
 [Finite Gaussian expectations](KiwiLean/P5d/FiniteGaussian.lean) identify
@@ -107,8 +113,8 @@ and [the finite-gap semicontinuity lemmas](KiwiLean/P5d/GapContinuity.lean)
 are checked separately. [Coupling comparison](KiwiLean/P5d/StrongCompare.lean)
 does not establish the existence of a strong coupling.
 [The two-sided transfer](KiwiLean/P5d/TwoSided.lean) proves both
-walk exponent limits conditional on the sharp Gaussian gap certificates;
-the sharpness hypothesis itself is still open in Lean.
+walk exponent limits from the sharp Gaussian gap certificates,
+which the matching lower transfer now supplies.
 [The clustering estimate](KiwiLean/P5d/ClusterTail.lean) and
 [the coupled-mean bound](KiwiLean/P5d/CoupledMean.lean) control intermediate
 terms for that estimate. [The oscillation estimate](KiwiLean/P5d/GaussianExcursion.lean)
@@ -119,6 +125,8 @@ lake build KiwiLean.P5d.CellMoment KiwiLean.P5d.DiscreteBlocks
 lake build KiwiLean.P5d.ResidualTail KiwiLean.P5d.DisjointBlocks KiwiLean.P5d.TailMoment
 lake build KiwiLean.P5d.IIDUpper KiwiLean.P5d.FiniteGaussian KiwiLean.P5d.TwoSided
 lake env lean -DwarningAsError=true KiwiLean/P5d/IIDUpper.lean
+lake build KiwiLean.P5d.CanonicalExponent
+lake env lean -DwarningAsError=true KiwiLean/P5d/CanonicalExponent.lean
 ```
 
 ## P5e strict planar bounds (partial)
