@@ -11,7 +11,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Efimov–Gaál–Révész: doubly positive functions](doubly-positive-intervals/PROOF.md) | Sharp centered and translated interval comparisons for every length. |
 | [Montgomery: weighted power sums](montgomery-weighted-power-sums/PROOF.md) | Counterexamples with a matching order of loss for nonnegative weights. |
 | [Veech: vanishing Riemann sums](veech-riemann-sums/PROOF.md) | One nonzero even function for all Hölder exponents below 1/2; no endpoint claim. |
-| [Baran: polynomial gradients and convex bodies](baran-convex-bodies/PROOF.md) | Exact interior gradient bound at a prescribed value, asymptotically in degree. |
+| [Baran: polynomial gradients and convex bodies](baran-convex-bodies/PROOF.md) | Exact convex-body gradient bound and [interior equilibrium density for general real compact sets](baran-convex-bodies/GENERAL-COMPACTA.md). |
 | [Kalai: acyclicity of a neutral voting rule](kalai-acyclic/PROOF.md) | Counterexample to majority maximization in the stated model. |
 | [Lynch: sparse first-order probabilities](lynch-extended-convergence/PROOF.md) | Full expansions, with separate treatment of exponentially rare sentences. |
 | [Lynch: monadic probabilities on random regular graphs](lynch-regular-mso/PROOF.md) | Arbitrary computable probability profiles up to stage repetitions when degree is at least three. |
