@@ -1,5 +1,10 @@
 # A uniform order formula for fixed multiplicity in long intervals
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r029.md)
+
+**Statement.** For $1\le y<z\le x$ let $\tau(n;y,z)=\#\{d\mid n:y<d\le z\}$ and
+$H_r(x,y,z)=\#\{n\le x:\tau(n;y,z)=r\}$. Kevin Ford, [*The distribution of integers with a divisor in a given interval*, Ann. of Math. 168 (2008), 367–433](https://arxiv.org/pdf/math/0401223), asks in open problem (ii) of §1.6 for the order of $H_r(x,y,z)$ when $r\ge2$ and $z\ge y^C$, and in the Remarks at the end of §5 (p. 399) says that it should be possible to determine it for $y^{10}\le z\le x^{1/2}$ and fixed $r$, conjecturing a polynomial form. The theorem below gives, for each fixed $r\ge1$ and all $y\ge y_0(r)$, a two-sided estimate $H_r(x,y,z)\asymp_r x\,\Phi_r/\log z$ uniformly in that whole range, where $\Phi_r=B$ for $z<y^{100(r+2)}$ and $\Phi_r$ is the right side of (2) otherwise. It does not give an asymptotic formula.
+
 Fix an integer $r\ge1$. Let $y$ be sufficiently large in terms of $r$ and
 $$
                   y^{10}\le z\le\sqrt x.
@@ -93,3 +98,11 @@ The bands around $s_k^*=1,\lambda$ become bands around ordinary sums $u-1,u-\lam
 Summing the upper estimates over all retained $a,d$, and for the lower estimates over $a$ and the restricted choices of $d$ with primes in $(y,2y]$, gives (2). In the lower direction we only construct actual examples and need no exclusions on $c$ beyond roughness. The independent lower bound by a constant times $B$ absorbs the additive errors, since the integral sum is bounded by a constant times the normalized count plus $O_r(B)$. This completes the proof.
 
 The [evaluation rules](supporting/ford/fixed.md) eliminate all integrals. At fixed powers $x=z^u$ the answer reduces to two lists of monomials, one for $u=2$ and one common to every fixed $u>2$. The final section there gives a bounded calculation uniform in $u$ as well.
+
+## Prior work and what is new
+
+* The problem and the range are Ford's (open problem (ii) of §1.6 and the Remarks at the end of §5 of the Annals paper cited above). The proof uses as black boxes Ford's Theorem 1 ($H(x,y,z)\asymp x$ for $z\ge y^2$), Theorem 4 (the case $r=1$), Theorem 5, (1.6) (the range $10y\le z\le y^C$, here with $C=100(r+2)$ and $C=10(r+2)$) and (1.7) (the lower bound $\gg_r xB/L$), and Lemma 2.3 (rough numbers in intervals). The [transfer estimate](supporting/ford/largea.md) also uses the prime number theorem in intervals $(T-T^{3/4},T]$ (Ingham's exponent suffices). The remaining estimates are the prime number theorem and Mertens' estimates.
+* R. de la Bretèche, *Entiers ayant exactement $r$ diviseurs dans un intervalle donné*, in *Anatomy of integers*, CRM Proc. Lecture Notes 46 (2008), 19–45 ([doi:10.1090/crmp/046/02](https://doi.org/10.1090/crmp/046/02), [Zbl 1186.11058](https://zbmath.org/?q=an:1186.11058)) studies the same function. As reported in the zbMATH review (the full text was not consulted), he proves $H_r(x,y,z)\asymp_r x\,\mathfrak S_r(y,z)/\log z$ with $\mathfrak S_r=\sum_{r=sv-u}\sigma_{u,v}(y)(\log\log z-\log\log y)^{v_2(s)}$, where $\sigma_{u,v}(y)$ is $A_{v,u}(y)$ in the notation here; the upper bound needs $z\ge y^{2r+4}$ and $x\ge y^{r+1}z^{\max(1,r-1)}\log z$, the lower bound $z\ge y^{8r+9}$ and $x\ge z^{\max(2,r-1)}$. His terms with $s\ge2$ are those of the fixed-power rule for $u>2$ in the [evaluation rules](supporting/ford/fixed.md). Combined with Ford's Theorems 4–5 this already gives the order at every fixed $x=z^a$ with $a>\max(2,r-1)$ (see the [priority note](supporting/ford/PRIORITY.md)).
+* **What this note adds:** a single two-sided order, with constants depending only on $r$, throughout $y^{10}\le z\le\sqrt x$, uniformly in $u=\log x/\log z\ge2$. This includes the range $z^2\le x<y^{r+1}z^{r-1}\log z$ not covered by the bounds above for $r\ge3$, and the uniform behaviour as $u\downarrow2$. The order is expressed through bounded-dimensional integrals; the [evaluation rules](supporting/ford/fixed.md) turn them into finite lists of monomials.
+
+**Reproducibility.** The proof uses no computation and none is bundled.

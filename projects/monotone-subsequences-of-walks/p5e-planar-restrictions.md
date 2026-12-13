@@ -1,5 +1,22 @@
 # A strict upper bound for monotone restrictions of planar Brownian motion
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r008.md)
+
+## Statement
+
+Let $B=(B_1,B_2)$ be standard planar Brownian motion on $[0,1]$. Call $E\subseteq[0,1]$ *monotone* if both coordinates are nondecreasing on $E$, that is $B_i(s)\le B_i(t)$ for $i=1,2$ and all $s<t$ in $E$. Let $\gamma_2$ be the exponent of the [exponent note](supporting/walks/exponent.md): almost surely $\gamma_2=\max_E\dim_{\rm H}E=\max_E\overline{\dim}_{\rm M}E$ over monotone $E$, and by the [fixed-covariance theorem (P5d)](p5d-fixed-covariance.md) $\gamma_2=\lim_n\log L_n/\log n$ almost surely, where $L_n$ is the longest coordinatewise nondecreasing (or strictly increasing) subsequence of the first $n$ positions of the planar simple random walk, or of any centered planar walk with covariance a positive multiple of $I_2$.
+
+The ranked claim is $1/3<\gamma_2<1/2$. It consists of the following parts.
+
+1. **Upper bound (this file).** There is an absolute $\eta>0$ such that almost surely every monotone $E$ has $\overline{\dim}_{\rm M}E\le1/2-\eta$. Hence $\gamma_2\le1/2-\eta$.
+2. **Lower bound ([planar-lower.md](supporting/walks/planar-lower.md)).** There is an absolute $\epsilon>0$ with $\gamma_2\ge(1+\epsilon)/3$.
+3. **Walks.** Parts 1 and 2 pass to the walk exponent only through the identification of $\gamma_2$ with the walk exponent in P5d. That part is reviewed separately (R006).
+4. **Cones (last section and [wedge.md](supporting/walks/wedge.md)).** For a closed convex pointed cone $K\subset\mathbb R^d$ with nonempty interior and $\Sigma>0$, one has $p/2<\gamma_K(\Sigma)<1/2$. Here $p/2$ is the greedy cone-exit exponent defined in wedge.md, and the gaps depend on $K$ and $\Sigma$.
+
+No numerical value of $\eta$ or $\epsilon$ is obtained. The source questions ([Balka and Peres, Question 1.10](https://arxiv.org/abs/1406.2789); [Angel, Balka, Máthé and Peres, Question 1.8](https://arxiv.org/abs/1504.04789)) ask for the value of $\gamma_d$, which remains open. The parts above show that neither known benchmark ($1/3$ from [Angel, Balka, Máthé and Peres, Theorem 1.7](https://arxiv.org/abs/1504.04789), and $1/2$) is the answer when $d=2$. The lower bound also answers the question "Can this be improved?" about the greedy exponent $c_2=1/3$ in [Angel, Balka and Peres, Question 5.2 (v3, p. 17)](https://arxiv.org/pdf/1407.2860v3) in the affirmative, through the transfer in part 3.
+
+## Proof of the upper bound
+
 **Proposed theorem.** For some absolute $\eta>0$, almost surely every set $E\subset[0,1]$ on which standard planar Brownian motion is coordinatewise nondecreasing satisfies
 $$
  \overline{\dim}_{\rm M} E\le \tfrac12-\eta.
@@ -72,3 +89,13 @@ Together the two counts give a uniform bound $O(R^{(1-\kappa')n})$ for some $\ka
 In the rotated planar argument one may replace the Lipschitz constant one by any fixed $M\ge1$. In §1 cover slopes in $[-M,M]$ by the same endpoint rounding. In §3 use $2M^2-s_I^2$ and choose $2^{-h}<\delta/(8M)$. In §4 replace the visits test by squares of side $M/R$ (a fixed number of the former squares suffice, increasing $R$ as necessary). The witness errors in the last approximation are at most $(M+2)\delta L$, so decrease $\delta$ correspondingly. The final graph cover costs only a constant factor more.
 
 Let $K$ be a fixed closed convex pointed cone of nonempty interior in dimension $d\ge2$ and let $\Sigma$ be positive definite. Whiten the Brownian motion, transforming the cone to $\Sigma^{-1/2}K$. Project onto an orthonormal pair with first direction strictly positive on the transformed cone away from zero. By compactness on the spherical section this coordinate dominates a positive multiple of the norm of every cone increment. The planar projection is standard Brownian motion, with the second coordinate on any ordered set a Lipschitz function of the nondecreasing first coordinate. We conclude that $\gamma_K(\Sigma)<1/2$ for the [common exponent](p5d-fixed-covariance.md), with a gap allowed to depend on the cone and covariance. Together with the [greedy improvement](supporting/walks/wedge.md) this gives a strict interval for each fixed cone. See the [priority notes](supporting/walks/PRIOR.md).
+
+## Prior work and what is new
+
+- **Source and benchmarks.** The question is [Balka and Peres, Question 1.10](https://arxiv.org/abs/1406.2789) and [Angel, Balka, Máthé and Peres (ABMP), Question 1.8](https://arxiv.org/abs/1504.04789). The upper benchmark $1/2$ follows from Balka and Peres, Theorem 1.2 (Hausdorff dimension, one coordinate), and from ABMP, Corollary 1.4 with Hurst index $1/2$ (upper Minkowski dimension). The lower benchmark $1/3$ is ABMP, Theorem 1.7. It is obtained from the greedy construction of [Angel, Balka and Peres, Theorem 3 and Lemma 4.2](https://arxiv.org/abs/1407.2860), who also pose the walk question (Question 5.2, v3 p. 17). ABMP, end of §7, remark that the greedy argument gives the cone-exit exponent in higher dimensions. That exponent is the $p/2$ of [wedge.md](supporting/walks/wedge.md).
+- **Classical ingredients used here.** These are the logarithmic annulus-hitting probability for planar Brownian motion (§1), the Green-function bound for visits (§1), reflection-principle oscillation bounds, the Borel–Cantelli lemma, and the exit asymptotics of Brownian motion from wedges and cones. The lower-bound note uses the wedge case of angle $3\pi/2$, exponent $1/3$, through the explicit conformal map. For general cones the asymptotics are due to DeBlassie (1987) and [Bañuelos and Smits (1997)](https://doi.org/10.1007/s004400050111), as stated in [Denisov and Wachtel (2015), p. 3](https://arxiv.org/abs/1110.1254).
+- **What is new.** The searches recorded in the [review report](../../review/reports/r008.md) found no earlier improvement of either benchmark. This includes arXiv, Zenodo, the OpenAlex lists of works citing the three source papers, and web searches. The writeup adds the strict upper bound $\overline{\dim}_{\rm M}\le1/2-\eta$. It is proved by a uniform "no ordered segment" estimate and a multiscale bend-or-gap count for Lipschitz graphs. It also adds the strict improvement $(1+\epsilon)/3$ of the greedy lower bound, obtained by inserting skipped excursions with clipped rewards, and the extension of both bounds to cone orders.
+
+## Reproducibility
+
+The proof uses no computation, and no scripts are bundled for this part.

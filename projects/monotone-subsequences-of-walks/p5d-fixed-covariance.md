@@ -1,6 +1,10 @@
 # A universal exponent for walks with the same covariance
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r006.md)
+
 Consider a walk $S$ in dimension $d\ge2$ with iid increments of mean zero and finite positive definite covariance matrix $\Sigma$. No further moment or lattice assumption is imposed unless specified. Write $L_n^-$ and $L_n^+$ for the longest strictly and weakly increasing subsequences of the first $n$ positions, starting with time zero. Strict means a strict increase in every coordinate. Define $a_m$ and $\gamma=\gamma(\Sigma)$ by the [Brownian cell count](supporting/walks/exponent.md) with covariance $\Sigma$.
+
+*Definitions spelled out (verification campaign).* Let $B$ be Brownian motion on $[0,1]$ with covariance $\Sigma$ per unit time. For $m\ge0$ let $A_m(B)$ be the largest number of distinct closed dyadic cells of length $2^{-m}$ from which one can choose one time each, in increasing order, so that the chosen values are coordinatewise nondecreasing (adjacent cells may use their common endpoint twice). Put $a_m=\mathbb E A_m(B)$ and $\gamma(\Sigma)=\lim_m m^{-1}\log_2 a_m$; the limit exists and equals $\inf_{k\ge1}k^{-1}\log_2(C_0(k+1)a_k)$ by the submultiplicativity argument of the exponent note, which uses only scaling and independent increments and so applies to every $\Sigma$. A walk subsequence is weakly increasing if $S_{i_1}\le S_{i_2}\le\cdots$ coordinatewise with $i_1<i_2<\cdots$, and strictly increasing if every coordinate increases strictly; $L_n^\pm$ are taken over $S_0,\ldots,S_{n-1}$. The source questions are [Angel, Balka and Peres, Question 5.2](https://arxiv.org/abs/1407.2860) (v3, p. 17: order of magnitude of the weakly increasing LIS of the $d$-dimensional *simple* walk, $d\ge2$; whether the greedy exponent $c_2=1/3$ can be improved; whether an upper exponent $C_d\to0$ exists) and [Balka and Peres, Question 1.10](https://arxiv.org/abs/1406.2789) = [Angel, Balka, Máthé and Peres, Question 1.8](https://arxiv.org/abs/1504.04789) (the supremal Hausdorff dimension of sets on which standard $d$-dimensional Brownian motion is coordinatewise nondecreasing). The theorem below identifies the walk exponent with that Brownian dimension for every nonsingular $\Sigma$ and shows that the supremum is attained, but does not evaluate it in any fixed dimension; only the sub-question $C_d\to0$ is answered outright, by the high-dimensional note.
 
 **Proposed theorem.** For either choice of order,
 $$
@@ -27,7 +31,7 @@ The counting, dimension, upper transfer and disjoint-interval arguments in the [
 $$
  \limsup_{j\to\infty}j^{-1}\log_2 b_j^+\le\gamma,\qquad
  a_m\ge 2^{m\gamma}/(C(m+1)).
- \tag{1}
+ \qquad(1)
 $$
 The second bound follows from the infimum formula there. Both discrete counts satisfy the same geometric tail estimate by the stopping argument, so the probability of reaching half the mean is bounded below by an absolute constant $c>0$.
 
@@ -35,7 +39,7 @@ Use the [strict Gaussian gap lemma](supporting/walks/shear.md), writing $N=2^m$.
 
 To check the lemma in this generality, the planar density bound acquires a factor $1/\sqrt{\det\Sigma_{[2]}}$ for the leading two-by-two submatrix, and the displacement constants depend on the marginal variances. With $A=\mathbf1\mathbf1^\top$ and $T_s=I+sA$, the independent Haar coefficients have covariance $T_s\Sigma T_s^\top$. Writing $Y=T_s^{-1}Z_\nu$, differentiation of the Gaussian log density gives
 $$
- D_\nu=-\operatorname{tr}(T_s^{-1}A)+Y^\top\Sigma^{-1}T_s^{-1}A Y.
+ D_\nu=-\mathrm{tr}(T_s^{-1}A)+Y^\top\Sigma^{-1}T_s^{-1}A Y.
 $$
 This has mean zero and a uniform exponential tail since $Y$ has law $N(0,\Sigma)$ and $T_s^{-1}$ is bounded. The proof, including the expectation comparison for the gap optimum $F$, now applies with constants depending on $\Sigma$.
 
@@ -56,18 +60,18 @@ Iterating at fixed $m$ for all sufficiently large $j$ gives
 $$
  \liminf_{j\to\infty}\frac{\log_2 b_j^-}j
  \ge \frac{\log_2 a_m-12\log_2 m-O_\Sigma(1)}{m+u}.
- \tag{2}
+ \qquad(2)
 $$
 Sending $m$ to infinity and using (1) proves the expectation limits. The disjoint-interval argument in the exponent note proves almost sure convergence. Since the left side in (2) is now known to equal $\gamma\le1$, we obtain
 $$
  \frac{2^{m\gamma}}{C(m+1)}\le a_m\le C_\Sigma m^{13}2^{m\gamma}.
- \tag{3}
+ \qquad(3)
 $$
 For the Gaussian integer counts the lower bound follows up to a further factor $O_\Sigma(m^{12})$ from the strict gap lemma and the upper bound follows from inclusion in the Brownian cells.
 
 ## A polylogarithmic factor with exponential moments
 
-Use [Zaitsev's strong approximation, Corollary 2](https://arxiv.org/pdf/math/0304373), applying an invertible linear change for the coupling and undoing it before any order comparisons. With probability tending to one the maximum error in sup norm between $S_j$ and the Gaussian walk $B(j)$ through $N$ is at most $m^{3/2}$, since it is almost surely $O(\log N)$. Thus the strict gap event still yields a strict walk chain with probability at least $p/2$ for large $m$. This gives $b_m^-\gg_\Sigma a_m/m^{12}$.
+Use [Zaitsev's strong approximation, Corollary 2](https://arxiv.org/pdf/math/0304373) (ICM 2002 survey, p. 110; the result is from Zaitsev, *ESAIM: Probability and Statistics* 2 (1998) 41–108, and gives an infinite coupling with Gaussian summands of covariance $\mathrm{cov}\,\xi$ and error $O(\log n)$ almost surely under a finite exponential moment in a neighbourhood of zero), applying an invertible linear change for the coupling and undoing it before any order comparisons. With probability tending to one the maximum error in sup norm between $S_j$ and the Gaussian walk $B(j)$ through $N$ is at most $m^{3/2}$, since it is almost surely $O(\log N)$. Thus the strict gap event still yields a strict walk chain with probability at least $p/2$ for large $m$. This gives $b_m^-\gg_\Sigma a_m/m^{12}$.
 
 For the converse use the same coupling and the high-probability planar occupancy event in the gap lemma. Start from any maximizing weak chain of the walk. Greedily thin it so consecutive retained positions are at sup distance at least $m^5$, as in that lemma. The loss is at most a factor $C_\Sigma m^{12}$ since each discarded group lies within sup distance $m^5+m^{3/2}$ of its retained center in the first two Gaussian coordinates. Apply $T_{m^{-3}}$ to the retained walk positions to produce gaps at least $m^2$. The corresponding sheared Gaussian positions then have gaps at least $m^2/2$ for large $m$. Thus on this event
 $$
@@ -110,7 +114,7 @@ These conclusions, apart from the specific high-dimensional estimate, extend to 
 
 There is a unit vector $v$ in the interior of both $K$ and its dual. Indeed the compact convex hull of $K\cap S^{d-1}$ excludes zero by pointedness. Its point $z$ of minimum norm satisfies $z\cdot x\ge\|z\|^2$ on the spherical section. Perturb $z$ slightly towards an interior point of $K$ and normalize. Consequently for $x\in K$ the map $T_s=I+s vv^\top$ satisfies
 $$
- \operatorname{dist}(T_s x,K^c)\ge c_K s\|x\| .
+ \mathrm{dist}(T_s x,K^c)\ge c_K s\|x\| .
 $$
 This follows by adding to $x$ a ball about $s(v\cdot x)v$ contained in $K$. Margins add under addition of increments by the same ball argument, so deletion preserves any fixed gap requirement.
 
@@ -121,14 +125,27 @@ $$
  |\log g_m(\Sigma_1)-\log g_m(\Sigma_2)|\ll \delta m^2 .
 $$
 Indeed, for covariance $V$ and derivative $H$ along the segment, the score of one Gaussian coefficient $Z$ is
-$(Z^\top V^{-1}HV^{-1}Z-\operatorname{tr}(V^{-1}H))/2$.
+$(Z^\top V^{-1}HV^{-1}Z-\mathrm{tr}(V^{-1}H))/2$.
 It has exponential tails at scale $\delta$ and the same deletion inequality holds for the weak optimum. The finite estimate for $g_m$ now bounds the difference of the exponents by $O(\delta m+(\log m)/m)$. Taking $m$ of order $\sqrt{\log(1/\delta)/\delta}$ gives a modulus $O(\sqrt{\delta\log(1/\delta)})$ as $\delta\downarrow0$.
 
 ## Arbitrarily slow losses on the compact set
 
 In the construction above the logarithmic loss in the lower modulus can be made arbitrarily slow, with the same control on the upper modulus. For any fixed nondecreasing function $\psi:[1,\infty)\to[1,\infty)$ tending to infinity, almost surely there is a compact attainer $E$ such that for $s<t$ in $E$ and $h=t-s$,
 $$
- c\sqrt h/\psi(1/h)\le\operatorname{dist}(B(t)-B(s),K^c)
+ c\sqrt h/\psi(1/h)\le\mathrm{dist}(B(t)-B(s),K^c)
  \le\|B(t)-B(s)\|\le C\sqrt h\,\psi(1/h).
 $$
 Choose $m_i\to\infty$ sufficiently slowly that $m_0\le m_i\le m_0+\sqrt i$ and $2^{m_i/2}\le\psi(2^{i-1})$ eventually. The mass argument still applies since $m_{j+1}=o(j)$. On each parent also impose an oscillation bound $C_0$ times the square root of the parent length. By Brownian scaling take $C_0$ large enough to reduce the success probability by at most $p/8$ and increase the subtrial constant to make failure of the descendant test at most $p/8$. Thus the induction still works. At the first split in a parent of length $L$, nonconsecutive blocks give $L/2^{m_i}\le h\le L\le 2^{1-i}$. The margin is at least a constant times $\sqrt{L/2^{m_i}}$ and the oscillation at most $C_0\sqrt L$, giving the two bounds after absorbing finitely many early levels into the constants. The final rescaling to a smaller successful interval only increases the allowable factor $\psi(1/h)$.
+
+## Prior work and what is new
+
+*Added by the verification campaign (2026-12); see the [review report](../../review/reports/r006.md).*
+
+- **Source questions.** [Angel, Balka and Peres, Question 5.2](https://arxiv.org/abs/1407.2860) (v3, p. 17; Math. Proc. Cambridge Philos. Soc. 2017) asks for the order of magnitude of the coordinatewise weakly increasing LIS of the $d$-dimensional simple walk, records the greedy lower exponent $c_2=1/3$ (their §4), and asks for an upper exponent $C_d\to0$. [Balka and Peres, Question 1.10](https://arxiv.org/abs/1406.2789) (C. R. Math. 2014) and [Angel, Balka, Máthé and Peres, Question 1.8](https://arxiv.org/abs/1504.04789) (Trans. AMS 2018) ask for the supremal Hausdorff dimension of sets on which $d$-dimensional Brownian motion is coordinatewise nondecreasing; the latter proves $\ge1/3$ for $d=2$ (Theorem 1.7) and $\le1/2$ (Corollary 1.4; Hausdorff version Balka–Peres Theorem 1.2).
+- **Ingredients that are not new.** Submultiplicativity/Fekete-type existence of an exponent, the stopping-time geometric tail, Paley–Zygmund, Donsker's theorem and Portmanteau, the mass distribution principle, Gaussian score (likelihood-derivative) identities after an orthogonal Haar transform, and the multidimensional KMT-type strong approximation of [Zaitsev, Corollary 2](https://arxiv.org/pdf/math/0304373) (from Zaitsev, ESAIM P&S 1998; Einmahl, J. Multivariate Anal. 1989, under smoothness conditions). The identity-covariance weak-order case of the Brownian characterization and the walk upper bound are in the project's own [exponent note](supporting/walks/exponent.md); the strict-gap Gaussian chain is the project's [gap lemma](supporting/walks/shear.md).
+- **What this writeup adds.** For every nonsingular covariance and both strict and weak coordinatewise order: existence of the walk exponent almost surely and in mean with no moment assumption beyond the covariance, its identification with the attained maximal Hausdorff (and upper Minkowski) dimension of strictly or weakly increasing Brownian restrictions, the finite Gaussian characterization with error $O(\log m/m)$, the $O(\log\log n)$ refinement under exponential moments, and the cone-order, continuity and slow-loss extensions. With the [high-dimensional note](supporting/walks/high.md) this gives $\gamma(I_d)\sim1/d$, answering the $C_d\to0$ sub-question of Question 5.2. The fixed-dimensional values asked for in the source questions are not determined here.
+- **Search result.** The campaign's search (arXiv, Zenodo, OpenAlex citers of the three source papers, MathOverflow, web; December 2026) found no earlier or parallel work stating the existence of the walk exponent or its identification with the Brownian dimension. This is a negative search result, not a priority claim.
+
+## Reproducibility
+
+No computation is used or bundled; the argument is purely analytic (computation role: none).

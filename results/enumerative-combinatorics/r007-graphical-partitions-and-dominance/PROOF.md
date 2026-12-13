@@ -1,6 +1,8 @@
 # The exponents for graphical partitions and dominance
 
-[Pittel](https://arxiv.org/abs/1603.00923) also bounds the probability of dominance between a partition and its conjugate. [Melczer, Michelen and Mukherjee](https://arxiv.org/abs/2003.12872) give polynomial upper bounds for the graphicality and comparability probabilities. [Pak and Panova](https://doi.org/10.5802/alco.413) discuss the remaining gap for dominance. [Balister, Donderwinkel, Groenland, Johnston and Scott](https://arxiv.org/abs/2301.07022) fix the number of vertices and vary the degree sum. They list the fixed-sum asymptotic considered here as open.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r007.md)
+
+[Pittel](https://arxiv.org/abs/1603.00923) also bounds the probability of dominance between a partition and its conjugate. [Melczer, Michelen and Mukherjee](https://arxiv.org/abs/2003.12872) give polynomial upper bounds for the graphicality and comparability probabilities. [Pak and Robichaux, §9.2](https://doi.org/10.5802/alco.413) note that the bounds for dominance remain far apart. [Balister, Donderwinkel, Groenland, Johnston and Scott](https://arxiv.org/abs/2301.07022) fix the number of vertices and vary the degree sum. They list the fixed-sum asymptotic considered here as open.
 
 Let $p(n)$ be the probability that a uniform integer partition of $n$ is a simple graph degree sequence, and $r(n)$ the probability that two independent uniform partitions of $n$ are comparable in dominance order. Let $G$ be the centered stationary Gaussian process of covariance
 $$
@@ -119,3 +121,20 @@ Multiplying the probabilities and dividing by the probability of the $a$ size co
 ## Comparison
 
 The graphicality rate was also studied numerically by [Wang and Purvis (2018)](https://doi.org/10.1109/CSCI46756.2018.00037). The polynomial upper bounds in Melczer, Michelen and Mukherjee already exclude the slower rates suggested in some earlier work. [Levy](https://arxiv.org/abs/2510.00007) studies restrictions on the parts. The above proposal concerns unrestricted uniform partitions. Literature checks included both comparison repositories, arXiv, Crossref, DataCite including dissertations, GitHub README searches and Zenodo. Some citation searches were rate limited. No matching exponent identification surfaced in these checks, which do not establish priority.
+
+## Prior work and what is new
+
+*Added in the verification campaign (2026-12).* The question is [Pittel (2016), p. 3](https://arxiv.org/pdf/1603.00923v1#page=3) (published in Adv. Math. 330 (2018)), who proves the upper bound $`e^{-0.11\log n/\log\log n}`$ for both probabilities and notes that it also bounds the probability that a partition dominates its conjugate. [Melczer, Michelen and Mukherjee](https://arxiv.org/abs/2003.12872) (IMRN 2021) prove $`p(n),r(n)\le Cn^{-0.0033}`$ and pose Problems 15 and 16; Erdős and Richmond (Combinatorica 13 (1993)) proved $`p(2n)\ge cn^{-1/2}`$. The ingredients used here are credited as follows: the Durfee form of the Erdős–Gallai criterion is [Melczer et al., Lemma 1](https://arxiv.org/abs/2003.12872); the KMT coupling and the comparison of the low rows and columns with a Brownian functional and a Gaussian process follow the framework of Melczer et al. (§2 there); the exponent $`1/4`$ for integrated Brownian motion is Sinai's, as recalled by [Aurzada and Kilian](https://arxiv.org/abs/2007.01254v2); Slepian's inequality, Harris's inequality and the existence of persistence exponents for stationary Gaussian processes with nonnegative correlations are standard. As of 2025, [Pak and Robichaux, §9.2](https://doi.org/10.5802/alco.413) and [Balister et al., §6](https://arxiv.org/abs/2301.07022) still describe the rates as open.
+
+What this writeup adds: the identification of both exponents with the persistence rate $`\theta`$ of the stationary process with covariance $`R`$, with matching upper and lower bounds (Durfee coordinates under Boltzmann sampling, which cover the whole logarithmic range, together with a final block that imposes the exact sizes), and the bounds $`1/(4\sqrt3)\le\theta\le1/4`$. No closed form for $`\theta`$ is given. The strengthening to equivalents with positive constants (the claim in the ranking) is in [equivalent.md](equivalent.md). That proof uses the endpoint theorem of the separate draft [blocks.md](../../../self-posed/r031-finite-gaussian-kac-polynomials/blocks.md), applied to the kernel $`2^{-1/2}e^{-|x|/2}`$, which is not smooth at the origin; equivalent.md §2 explains why the proof of that theorem still applies.
+
+## Reproducibility
+
+*Added in the verification campaign (2026-12).* The proof does not depend on any computation. [check.py](check.py) is a `SANITY-ONLY` finite check of the Durfee reductions: for every partition of sizes 1 to 30 it checks the array formulas for cumulative rows and columns, and checks the Durfee form of the Erdős–Gallai test against an independent Havel–Hakimi test. For all ordered pairs of partitions of sizes 1 to 18 it checks that the row and column comparisons through the larger Durfee side are equivalent to dominance. Run `python3 check.py` (Python 3, standard library only, do not use `-O`); it takes about one second and prints
+
+```
+Sizes 1 to 30: 28628 shapes, 6087 graphical
+Sizes 1 to 18: 361844 ordered pairs, 192030 with unequal Durfee sides, 148448 with the first dominating the second
+```
+
+The count of 6087 graphical partitions equals the sum of the terms of OEIS [A000569](https://oeis.org/A000569) for even sizes 2 to 30. The asymptotic and probabilistic estimates are not tested by any computation.

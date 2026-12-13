@@ -8,18 +8,18 @@ Complementary-index asymmetry and a power-saving survival law address distinct q
 
 [Supporting notes, data and checks](../../integration/FILES.md#p4)
 
-**✓** links to an AI review. A dash means pending. [Status key](../../README.md#reading-the-tables)
+A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
-| # | Result | ID | Status | ✓ |
+| # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 1. Signature results** (1) | | | |
-| **9.** | [A power-saving asymptotic for one-sided fractional Brownian survival](../../projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) | P4a | ⬜ | - |
+| **9.** | [A power-saving asymptotic for one-sided fractional Brownian survival](../../projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) | P4a | ⬜ | [✓](../../review/reports/r020.md#5-prior-work) |
 | | **Tier 2. Landmark results** (1) | | | |
-| **12.** | [Unconditional strict asymmetry in Molchan–Khokhlov persistence](../../projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md) | P4b | ⬜ | - |
+| **12.** | [Unconditional strict asymmetry in Molchan–Khokhlov persistence](../../projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md) | P4b | ⬜ | [✓](../../review/reports/r024.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (3) | | | |
-| **28.** | [Endpoint asymptotics for three fractional Brownian arcsine laws](../../projects/fractional-brownian-persistence-and-conditioning/p4e-arcsine-laws.md) | P4e | ⬜ | - |
-| **32.** | [A fractional Brownian meander for discrete and continuous barriers](../../projects/fractional-brownian-persistence-and-conditioning/p4c-meander.md) | P4c | ⬜ | - |
-| **40.** | [Fractional Brownian excursions and the density near an absorbing wall](../../projects/fractional-brownian-persistence-and-conditioning/p4d-excursions.md) | P4d | ⬜ | - |
+| **28.** | [Endpoint asymptotics for three fractional Brownian arcsine laws](../../projects/fractional-brownian-persistence-and-conditioning/p4e-arcsine-laws.md) | P4e | ⬜ | [✓](../../review/reports/r028.md#5-prior-work) |
+| **32.** | [A fractional Brownian meander for discrete and continuous barriers](../../projects/fractional-brownian-persistence-and-conditioning/p4c-meander.md) | P4c | ⬜ | [✓](../../review/reports/r026.md#5-prior-work) |
+| **40.** | [Fractional Brownian excursions and the density near an absorbing wall](../../projects/fractional-brownian-persistence-and-conditioning/p4d-excursions.md) | P4d | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p4d) |
 | | **Tier 4. Flagships** (5) | | | |
 | **55.** | [Higher integration lowers the Brownian persistence exponent](../../projects/fractional-brownian-persistence-and-conditioning/p4h-persistence-gaps.md) | P4h | ⬜ | - |
 | **55.** | [The time of the maximum of a fractional Brownian bridge](../../projects/fractional-brownian-persistence-and-conditioning/p4g-bridge-maximum.md) | P4g | ⬜ | - |

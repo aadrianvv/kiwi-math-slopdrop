@@ -1,5 +1,7 @@
 # The large-population laggard exponent
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r014.md)
+
 Let $N$ independent standard Brownian walkers start at distinct points of the line. A tagged walker, initially last, must never take the lead. Reflecting if necessary, take the rightmost walker as leader. Denote by $\gamma_N$ the power exponent of the probability of avoiding leadership up to time $t$, meaning this probability is $t^{-\gamma_N+o(1)}$ as $t\to\infty$ at fixed $N$.
 
 [Ben-Avraham, Johnson, Monaco, Krapivsky and Redner (2002), §V, Eq. (11)](https://arxiv.org/pdf/cond-mat/0210501#page=6) predict
@@ -132,5 +134,21 @@ $$
  H(L)\ge1+L/2+\eta p\lfloor L/4\rfloor/2 .
 $$
 This proves $2c_*>1$ and completes (1).
+
+## Prior work and what is new
+
+The problem and the coefficient-one prediction are from [ben-Avraham, Johnson, Monaco, Krapivsky and Redner (2002/2003), abstract and §V, Eqs. (7)–(11), p. 6](https://arxiv.org/pdf/cond-mat/0210501#page=6), where the authors "argue" by a moving-wall approximation with a Gaussian ansatz that $\gamma_N\sim N^{-1}\ln N$. The same leading term appears in [Ben-Naim and Krapivsky (2010), Eq. (32), p. 8](https://arxiv.org/pdf/1009.0239#page=8) from the cone approximation, and in [Krapivsky (2020), p. 3](https://arxiv.org/pdf/2009.13661#page=3). These are heuristic predictions, not theorems or posed conjectures. Rigorous large-$N$ results exist for the complementary leader problem (the initial leader stays in the lead), for example [Li and Shao (2001)](https://doi.org/10.1007/PL00008796) and [Molchan (2020)](https://arxiv.org/abs/2003.01550); they do not cover the laggard. The ingredients are classical: the [Brown–Resnick process](https://doi.org/10.1017/S0021900200105261) (1977) and its Poisson-path construction, the spectral theory of the Ornstein–Uhlenbeck semigroup, and Gaussian hypercontractivity (Nelson). The functional $H(L)$ is the expected number of extremal functions of the Brown–Resnick process on $[0,L]$, by [Oesting, Schlather and Zhou, Lemma 4.7, p. 18](https://arxiv.org/pdf/1310.1813#page=18); no closed form or numerical value of its linear growth rate was found in the literature.
+
+What this writeup adds: the identification $\gamma_N\sim C\log N/N$ with $C=2\lim_L H(L)/L$, the proof that $C>1$ (so the predicted coefficient one is wrong), and computer-certified bounds $1.422036\le C\le1.449329$. A campaign search found no earlier proof of any of these (details and queries in the [review report](../../review/reports/r014.md)). More context is in the [historical notes](supporting/laggard/laggard-prior.md).
+
+## Reproducibility
+
+The theorem $\gamma_N\sim C\log N/N$ with $1<C<\infty$ (§§1–5) uses no computation. The numerical interval $1.422036\le C\le1.449329$ depends on the exact rational computation in [check.py](supporting/laggard/check.py) (role: theorem-critical for the interval only), which evaluates the variational bounds of [trials.md](supporting/laggard/trials.md) from the integer coefficient files [test.txt](supporting/laggard/test.txt) and [field.txt](supporting/laggard/field.txt). From the repository root, with Python 3.10 or later and the standard library only:
+
+```
+python3 projects/brownian-ranks-and-first-passage/supporting/laggard/check.py
+```
+
+Expected output, in about 10–15 seconds: `Outward rounded to millionths: 1422036 1449329`, exit code 0 (the script ends with an assertion that $1.422<$ lower $<$ upper $<1.450$). Do not run it with `python3 -O`, which disables the assertions; the script refuses this.
 
 For avoiding $k=o(n)$ bottom ranks with general tag diffusivity see [the rank extension](p10b-bottom-ranks.md) and [the large-$k$ correction](supporting/laggard/crossover.md).

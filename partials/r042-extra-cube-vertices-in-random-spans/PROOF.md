@@ -1,5 +1,7 @@
 # Higher-order terms for extra sign vectors through codimension two
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r042.md)
+
 Take independent uniform $v_1,\ldots,v_r\in\{-1,1\}^n$. Let $H$ count the **antipodal pairs** of sign vectors in their real span other than the sampled pairs. We use $(c+o(1))^n$ as an error bound meaning $O_\eta((c+\eta)^n)$ for every fixed $\eta>0$. All bounds below are uniform in the indicated ranges of $r$.
 
 **Theorem 1.** For $1\le r\le n-2$,
@@ -21,6 +23,17 @@ $$
              +O((1/4+o(1))^n).
 $$
 [Xie, Theorem 7](https://arxiv.org/abs/2609.29756v2) gives the leading dependence term through $r=n-1$. Theorem 2 adds three exponential orders. This is the counterpart of the first four terms proposed for square matrices by [Arratia and DeSalvo](https://arxiv.org/abs/1105.2834). The key point is the same error bound for the event that **any minimal dependent subset** other than the listed types occurs. This permits adjoining another random vertex and summing over the cube even when the initial vectors are dependent.
+
+**Source questions.** The probability in Theorem 1 is the failure probability in the Kalai–Linial–Odlyzko conjecture, stated in [Xie, §1.3, p. 3](https://arxiv.org/pdf/2609.29756v2#page=3): the span of $v_1,\ldots,v_r$ contains no sign vector other than $\pm v_1,\ldots,\pm v_r$ with probability $1-o(1)$ up to $r=n-1$, and the failure probability is asymptotic to $4\binom r3(3/4)^n$. Theorem 1 proves this asymptotic with a second term for $r\le n-2$ only. The leading term of Theorem 2 is the Kahn–Komlós–Szemerédi conjecture that their Corollary 4(a) holds up to $r=n-1$, settled in [Xie, §1.6, Theorem 7, p. 5](https://arxiv.org/pdf/2609.29756v2#page=5). In both theorems the matrices are $n\times r$ with independent uniform $\pm1$ entries, $n\to\infty$, and the implied constants do not depend on $r$.
+
+## Prior work and what is new
+
+* **Known ingredients.** The leading term $4\binom r3(3/4)^n$ of $\Pr(H>0)$ is due to Odlyzko (1988) for $r\le n-10n/\log n$ and to [Kahn, Komlós and Szemerédi (1995), Corollary 4(b)](https://doi.org/10.1090/S0894-0347-1995-1260107-2) for $r\le n-C$. Odlyzko's estimate as restated in [Irmatov, (1.1), p. 2](https://arxiv.org/pdf/2405.05082v1#page=2) already places the next correction at order $r^4(5/8)^n$. [Irmatov (2024), Theorem 1.2](https://arxiv.org/pdf/2405.05082v1#page=3) claims the leading asymptotic through $r=n-1$ with error $O((5/8+o(1))^n)$; [Xie, §1.3](https://arxiv.org/pdf/2609.29756v2#page=3) states that he does not see how that proof gives the asymptotic, and [irmatov.md](irmatov.md) gives a counterexample to its intermediate bound (2.18). The leading dependence term $2\binom r2 2^{-n}$ with error $O(2^{-n}e^{-cn})$ for $r\le n-1$ is [Xie, Theorem 7](https://arxiv.org/pdf/2609.29756v2#page=5). The templates $11,1111,1^6,1^8$ and rates $1/2,3/8,5/16,35/128$ are those of [Arratia and DeSalvo, Conjecture 1](https://arxiv.org/pdf/1105.2834#page=3) for square matrices. Input (1) is assembled from [Tikhomirov, §§4–5](https://arxiv.org/pdf/1812.09016v4#page=26) (Corollary 4.3, Lemmas 5.1, 5.3, 5.6, Corollary 5.5); the kernel-after-deleting-rows step resembles [Jain, Sah and Sawhney, *Rank deficiency of random matrices*](https://arxiv.org/abs/2103.02467). The bound $\binom94/2^9$ is the Erdős–Littlewood–Offord bound (Sperner), and the remaining tools (compressible/incompressible splitting, nets, Bonferroni) are standard.
+* **What this writeup adds.** The bound $O((1/4+o(1))^n)$ for minimal dependences of $n\times(n-1)$ sign matrices other than equal-coefficient relations on at most eight columns; from it, the four-term expansion of Theorem 2 for $r\le n-1$, the three-term expansion of $\mathbb E H$, and the two-term expansion of $\Pr(H>0)$ with explicit coefficient $16\binom r5-48\binom r4$, uniformly for $r\le n-2$. For $n-C<r\le n-2$ even the leading term of $\Pr(H>0)$ had no accepted proof before (apart from Irmatov's disputed claim). The endpoint $r=n-1$ remains open here. A fuller discussion is in [PRIOR.md](PRIOR.md).
+
+## Reproducibility
+
+The proof uses no computation and the folder bundles none. The finite per-coordinate probabilities of §5 ($5/8$ for coherent triple pairs, at most $9/16$ for every other pair and every threefold intersection, and the count $48\binom r4$) can be checked by exhaustive enumeration over $\{-1,1\}^r$ for small $r$; the verification campaign did so for $r=6,7$ as a sanity check (see the report).
 
 ## 1. An input from inversion of randomness
 

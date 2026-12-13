@@ -8,9 +8,9 @@ The ring-valued law unifies graphs and hypergraphs. Some extensions depend on th
 
 [Supporting notes, data and checks](../../integration/FILES.md#p14)
 
-**✓** links to an AI review. A dash means pending. [Status key](../../README.md#reading-the-tables)
+A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
-| # | Result | ID | Status | ✓ |
+| # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 4. Flagships** (1) | | | |
 | **49.** | [The residue law for perfect matching counts in random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | - |

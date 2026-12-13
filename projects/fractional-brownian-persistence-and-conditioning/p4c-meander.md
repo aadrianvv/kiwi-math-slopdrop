@@ -1,5 +1,7 @@
 # The fractional Brownian meander and inverse exponential penalization
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r026.md)
+
 Let $B$ be standard fractional Brownian motion of Hurst parameter $0<H<1$, and put $\theta=1-H$. Write
 $$
  X_T(t)=T^{-H}B(Tt),\quad 0\le t\le1,\qquad
@@ -25,7 +27,7 @@ $$
 $$
 for fixed $\epsilon>0$ and large $T$. Outside that event, if $\min X_T\le-\epsilon$, then $I_T\ge e^{\epsilon T^H/2}$ by using a unit interval containing the minimizer. Also $I_T^{-1}\le\exp(\sup_{[0,1]}B)$ has bounded second moment. By Cauchy–Schwarz and [Molchan's classical equivalent](https://doi.org/10.1007/s002200050669) $\mathbf E I_T^{-1}\sim H\,\mathbf E[\sup_{[0,1]}B]\,T^{-\theta}$, the weighted probability of this negative excursion tends to zero. The proposed density gives positive mass, for example, to $B(1/2)<-2\epsilon$ and $B(1)>0$.
 
-The issue in §3, steps 2–3 of the preprint is interchanging differentiation with expectation for a moving indicator. Almost sure local constancy at a fixed time does not dominate its difference quotients. The bound given there controls the derivative of the other factor. The same issue is visible for $\mathbf1_{\{U<t\}}$ and a uniform $U$ on $[0,1]$. Our comparison concerns the cited version.
+The issue in §3, steps 2–3 of the preprint is interchanging differentiation with expectation for a moving indicator. Almost sure local constancy at a fixed time does not dominate its difference quotients. The bound given there controls the derivative of the other factor. The same issue is visible for $\mathbf1_{\{U<t\}}$ and a uniform $U$ on $[0,1]$. Our comparison concerns the cited version. Version v1 (17 July 2019) states the same Theorem 2.1 with the same argument. The journal version ([Stochastic Process. Appl. 130(11) (2020) 6625–6637](https://doi.org/10.1016/j.spa.2020.06.004)) was not compared; its Crossref record lists no correction (checked 12 December 2026).
 
 ## 2. The terminal law
 
@@ -81,3 +83,16 @@ $$
 Indeed the remaining normalized probability converges in $L^2(\mu)$ to $f_r\langle g,1\rangle$ by the same proof starting at $r$. This gives total variation convergence since the initial weight is bounded. The laws are consistent and define a continuous process on the half-line. The prefix and any fixed rescaled terminal window are asymptotically independent by the same rank-one product formula with a bounded prefix test inserted.
 
 See also the [historical notes](supporting/fractional/conditioning-prior.md).
+
+## Prior work and what is new
+
+- **Source and setting.** The three conditionings (1)–(3) and the question are those of [Aurzada, Buck and Kilian, arXiv:1907.07608](https://arxiv.org/abs/1907.07608), published in [Stochastic Process. Appl. 130 (2020) 6625–6637](https://doi.org/10.1016/j.spa.2020.06.004). Their Theorem 2.1 states a limit for (3) with $p=1$. §1 above explains why the law printed there cannot be that limit.
+- **The case $H=1/2$.** Under conditioning (1) the limit is the Brownian meander ([Durrett, Iglehart and Miller, Ann. Probab. 5 (1977) 117–129](https://doi.org/10.1214/aop/1176995895)). The unscaled limit (2) is the three-dimensional Bessel process started at $1$ and shifted by $-1$, as recalled in the source. The theorem above contains these classical facts as its case $H=1/2$.
+- **Normalizations.** [Molchan (1999), Statement 1](https://doi.org/10.1007/s002200050669) gives $\mathbf E I_T^{-1}\sim H\,\mathbf E[\sup_{[0,1]}B]\,T^{-\theta}$. This is used in §1 and is restated in the source and in [Mönch, arXiv:2607.21374v2, Remark 2.3](https://arxiv.org/pdf/2607.21374v2#page=5). For case 1 the power-saving normalization is the [one-sided theorem](p4a-one-sided-survival.md), and for case 2 it is the [moving-boundary note](supporting/fractional/moving.md).
+- **Method.** The Markov realization, the spectral gap of the killed operator and the block-product estimates are those of the [one-sided theorem](p4a-one-sided-survival.md) and [moving.md](supporting/fractional/moving.md). The new ingredients are the comparison of the weights $e^{-xI_T}$ with the survival indicator from block $m_x$ onwards, the integration in $x$, and the tightness estimate at time zero.
+- **Related but different.** [Mönch, Theorems A and B](https://arxiv.org/pdf/2607.21374v2#page=4) constructs local laws at the maximum for $H<1/2$, including hard-wall laws obtained by conditioning on a nonpositive path near the maximizer. Those are local tangent laws, not the macroscopic meander here.
+- **What is new here.** For every $0<H<1$: one limiting law $\mathcal M_H$ for the rescaled path under continuous or integer-time conditioning above $-1$ or above a slowly moving barrier, and under every inverse power $I_T^{-p}$; the normalizations $cT^{-\theta}(1+O(T^{-\delta}))$, in particular for $\mathbf E I_T^{-p}$ with $p\ne1$; total variation convergence away from time zero; strict positivity of the limit; and the unscaled limit under conditioning (1). For $p=1$ the result replaces the limit stated in the source.
+
+## Reproducibility
+
+The proof uses no computation, and no script is bundled.

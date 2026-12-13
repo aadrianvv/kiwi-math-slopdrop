@@ -1,5 +1,8 @@
 # The exact cross-intersection product bound for every intersection size
 
+> ✅ **Lean verification.** The [alternative proof](lean-proof.md) gives the [sharp constant-union and intersection products](../../../formalization/KiwiLean/R011Union.lean) and [all equality cases](../../../formalization/KiwiLean/R011.lean) using only the standard axioms. The [Lean replay](../../../formalization/replays/check-r011.sh) is independent of the finite computation in the original proof below.
+
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r011.md)
 **Proposed theorem.** Let $0\le t\le n$ and let $\mathcal A,\mathcal B$ be two families of subsets of $[n]$ such that $|A\cap B|=t$ for every cross pair. Put $c_j=\binom{2j}{j}/4^j$ for $j\ge0$. The maximum product $|\mathcal A||\mathcal B|$ is
 $$
  \max_{0\le m\le n-t}2^m\binom{n-m}{t}
@@ -42,7 +45,7 @@ $$
  9/16&6\le j\le7,\\
  17/32&j=8,\\
  33/64&j\ge9 .
- \end{cases}                                                     \tag{1}
+ \end{cases}\qquad(1)
 $$
 In particular $g<25/64$.
 
@@ -142,3 +145,21 @@ The second follows from $\ln x\le x-1$ and $\ln2>2/3$. Swap families so $2\le r\
 ## 5. Small ground sets
 
 This proves the upper bound $2^n c_t$ for every $t$. It remains to obtain $\binom nt$ when $t\le n<2t-1$. Induct on $t$. At each $i\in[n]$ restrict both families to members containing $i$ and remove $i$ from those members. The resulting families have constant intersection $t-1$ on $n-1\le2(t-1)-1$ points. Their product is at most $\binom{n-1}{t-1}$ by induction (at the endpoint the two formulas coincide). Summing counts every pair exactly $t$ times and yields $|\mathcal A||\mathcal B|\le\binom nt$. The family consisting only of $[n]$ against the full $t$th level attains it. $\square$
+
+## Prior work and what is new
+
+*Added in the verification campaign (2026-12).*
+
+- **Source.** R. Ahlswede, N. Cai, Z. Zhang, *A general 4-words inequality with consequences for 2-way communication complexity*, Adv. Appl. Math. 10 (1989) 75–94: the conjecture $`M^*(\mu,\delta,n)=\max_{0\le m\le\delta}2^m\binom{n-m}{\delta-m}`$ (Section 4, p. 81), with $`M^*(\mu,\delta,n)`$ the largest $`|\mathcal A||\mathcal B|`$ under constant union $`\delta`$ ((3.10)–(3.11), p. 80). Complementing both families gives the displayed formula with $`t=n-\delta`$, for every $`n`$. [Alon and Lubetzky](https://arxiv.org/abs/math/0608173) and Keevash–Sudakov restate only the range $`n\ge 2t`$ (resp. $`n\ge 2t-1`$), so the clause $`\binom nt`$ for $`t\le n<2t-1`$ is part of the original conjecture but not of those restatements.
+- **Known cases.** $`t=0,1`$: the bounds $`2^n`$ and $`2^{n-1}`$ of [Frankl and Rödl](https://doi.org/10.1090/S0002-9947-1987-0871675-6) (also Remark 1 of the 1989 paper), as recounted by Alon–Lubetzky. $`t=2`$: [Keevash and Sudakov](https://doi.org/10.1016/j.jcta.2005.10.008), J. Combin. Theory Ser. A 113 (2006) 1536–1542, Theorem 1.2. All $`t\ge\ell_0`$ for an unspecified $`\ell_0`$, with the complete list of extremal pairs: Alon and Lubetzky, Combinatorica 29 (2009) 389–431, Theorem 1.1; their Section 7 asks for all $`t`$. $`3\le t\le 12`$ (bound only): the repository's [Wave 36.3](../../../partials/wave-36-3-uniform-cross-intersections-through-twelve/PROOF.md). The case $`t=1`$ of the classification is also in [Wave 34.5](../../../self-posed/wave-34-5-cross-one-extremizers/PROOF.md).
+- **Ingredients that are not new.** The strict-majority deletion of Section 1 is the reducible-pair step of Keevash–Sudakov (Lemma 2.3 there), as used in Wave 36.3; the three-member analysis and the affine-slice caps (1) are those of Wave 36.3; orthogonal real affine hulls of the two families, exposing groups of pivot variables, and Sperner/two-level bounds are the framework of Alon–Lubetzky. The equality list in the [supplement](equality.md) is the list of Alon–Lubetzky, Theorem 1.1, (4)–(5).
+- **What this writeup adds.** The entropy-deficit and forcing-probability bookkeeping of Sections 2–3 (bounds (2)–(6)), which with an explicit analytic argument for $`t\ge256`$ and an exact rational check for $`9\le t\le255`$ proves the bound for every $`t`$; the exact value $`\binom nt`$ for $`t\le n<2t-1`$; and the equality classification for the values of $`t`$ not covered by Alon–Lubetzky. No earlier or parallel work proving the conjecture for all $`t`$ was found in the campaign's search (arXiv, Zenodo, MathOverflow, OpenAlex citations of Alon–Lubetzky, web search; December 2026).
+
+## Reproducibility
+
+*Added in the verification campaign (2026-12).* Python 3.10 or later, standard library only; run from this folder.
+
+| Command | Role | Expected output | Runtime |
+|---|---|---|---|
+| `python3 check.py` | **THEOREM-CRITICAL**: rules out every parameter tuple for $`9\le t\le255`$ by (1)–(6), with exact rationals, keeping equality cases (also used by the equality supplement and by [R136](../../../self-posed/r136-weighted-constant-cross-intersections/PROOF.md)) | `No feasible parameters for 9 <= t <= 255.` | about 16 s |
+| `python3 equal_small.py` | SANITY-ONLY: enumerates all maximizing pairs for $`0\le t\le n\le7`$, asserts the product bound and compares with the predicted classification | eight lines, the last `7 [128, 6832, 11130, 868, 2, 2, 2, 1]` | about 13 s |

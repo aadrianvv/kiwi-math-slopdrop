@@ -1,5 +1,7 @@
 # The polynomial scale of the Erdős–Straus prime-support problem
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r015.md)
+
 In [Erdős, *Some applications of graph theory to number theory* (1970)](https://users.renyi.hu/~p_erdos/1970-20.pdf), pp. 138–144, let $f(k,n)$ be the least $r$ such that every set of $k$ distinct positive integers at most $n$ contains more than $r$ integers supported on a common set of $r$ primes. We will obtain an upper bound with an exact number of primes independent of the family. A small witness need not obviously extend to a prescribed larger size.
 
 Erdős treats $k=\pi(n)+1$ with Straus, as well as $k\sim cn$. On p. 144 just after (31) he asks about $\pi(n)+1<k=o(n)$. This is [Erdős problem 983, general part](https://www.erdosproblems.com/983). Priority for some companion estimates at and below the cube-root scale [remains unresolved](supporting/support/PRIORITY.md#possible-overlap-on-small-excess).
@@ -24,6 +26,8 @@ $$
 $$
 Here $D=2/3-\theta$ up to $\theta=7/12$. The two terms in the middle cross at $7/15$. All boundary values follow by continuity and monotonicity in $k$, so in upper and lower bounds we can assume $t=\lfloor n^\theta\rfloor$ away from boundaries. The $\theta=1$ lower bound is trivial by taking a family without 1. For $1\le t=o(n^{1/3}/\log n)$, the [sharp leading term](supporting/support/sharp.md) is $f(\pi(n)+t,n)\sim2\pi(\sqrt n)$.
 
+**Precise statement.** Here $f(k,n)$ is taken in Erdős's convention (1970, p. 138), which is also that of the Formal Conjectures statement: the least $r$ such that every $A\subseteq\{1,\dots,n\}$ with $|A|=k$ has a set of exactly $r$ primes supporting more than $r$ elements of $A$. The theorem asserts: for every sequence $k=k(n)$ with $\pi(n)<k=o(n)$ and $\log t/\log n\to\theta\in[0,1]$, where $t=k-\pi(n)$, we have $\log f(k,n)/\log n\to B(\theta)$. The upper bounds below produce exactly $r$ primes, and each lower-bound family admits no set of at most $s$ primes supporting more of its elements than primes. Hence the same statement holds for the minimum-support reading $\max_A\min\{|S|:|A[S]|>|S|\}$ used in the forum discussion of problem 983.
+
 The following supplements go beyond polynomial exponents. Put $L=\log n$, $J=\log L$, $U=\log(n/t)$ and $W=\sqrt{LJ}$.
 
 * A [uniform estimate](supporting/support/moderate.md) gives $\log f=L B(\log t/L)+O(J)$. The [transition analysis](supporting/support/critical.md) sharpens this to
@@ -39,6 +43,64 @@ $$
 The second term comes from pairs of products with a common large prime and disjoint small supports. The general asymptotic equivalent for $f$ itself in part (ii) remains open. See [sources and priority](supporting/support/PRIORITY.md).
 
 A [uniform approximation](supporting/support/global.md) now gives an explicit estimate within a factor $O(\log f)$ throughout part (ii). The [critical range](supporting/support/alteration.md) includes the rest of the leading constant for $U/W\to c$ with fixed $0<c<\sqrt 2$, and the [supercritical proof](supporting/support/tilted.md) uses tilted sampling of prime factors. See the [additional source notes](supporting/support/transition-prior.md).
+
+## Lean verification of the polynomial exponent
+
+[The Lean theorem](../../formalization/KiwiLean/P16a.lean) proves the displayed
+polynomial law for all $0\le\theta\le1$, including the transition points.
+The proof of `exponent` only requires $k<n$ eventually. The definition of
+[the least witness size](../../formalization/KiwiLean/P16a/Support.lean)
+puts the choice of $r$ before the family. The [replay script](../../formalization/replays/check-p16a.sh)
+checks this result and the [uniform estimate](../../formalization/KiwiLean/P16a/Uniform.lean)
+$|\log f-LB(T/L)|\le 200000J$ for every admissible $t$ and all sufficiently
+large $n$. This gives the equivalent $U^2/(4L)$ for $\log f$ when
+$W=o(U)$ and $U=o(L)$. The [full logarithmic equivalent](../../formalization/KiwiLean/P16a/LogEquivalent.lean)
+allows arbitrary $\pi(n)<k=o(n)$, even if $U/W$ has no limit.
+
+For the transition upper bound, the [reservoir argument](../../formalization/KiwiLean/P16a/ReservoirCover.lean)
+conditions on selecting all primes of one prescribed set. This increases the
+expected size by at most the size of that set. Markov's inequality then
+leaves a positive fraction of its inclusion probability in reservoirs of
+bounded size. The [lower construction](../../formalization/KiwiLean/P16a/CriticalPool.lean)
+takes one prime from each of several disjoint intervals with evenly spaced
+logarithmic cutoffs. The spacings cancel in the logarithm of the product,
+and the primes are automatically distinct.
+
+The [quantile theorem](../../formalization/KiwiLean/P16a/Quantile.lean)
+gives $r-1\le f\le r+1+\lceil\log_2(4r)\rceil$ and the
+[explicit equivalent](../../formalization/KiwiLean/P16a/QuantileEquivalent.lean)
+gives $f\sim aJ$. In the formal proof, tuples of selected large primes
+determine an integer together with its cofactor even when the cofactor
+shares primes with the tuple. With at most one large prime, we count
+pairs of small prime supports. Both arguments allow arbitrary multiplicities,
+so we only discard integers with too many distinct small prime factors
+after truncating the upper tail of $\omega$.
+
+At small excess, [the Lean proof](../../formalization/KiwiLean/P16a/SharpEquivalent.lean)
+includes the error estimate for each nonnegative integer $A$. It uses
+[finite permutation bounds](../../formalization/KiwiLean/P16a/SharpPermutation.lean)
+with $1024t\le N$ and $N-64t$ as the expansion threshold. To
+[pair the large primes](../../formalization/KiwiLean/P16a/SharpPair.lean)
+it compares differences of Chebyshev's $\theta$ at the endpoints, using
+the error estimate from `MediumPNT` in the PrimeNumberTheoremAnd library.
+
+In the uniform upper bound, [the color count](../../formalization/KiwiLean/P16a/UniformDirectCount.lean)
+weights tuples of bucket indices by a product of reciprocal weights.
+The cost of a nonzero index is absorbed separately at that position.
+Only the two leading entries need to be fixed by pigeonholing.
+
+The [middle range](../../formalization/KiwiLean/P16a/Middle.lean) uses one
+graph for integers with either one or two large prime factors. A single
+large prime gives a loop. Select a minimal positive-excess edge set and
+delete just one of its edges before the next selection. Any subcollection
+of the selected edge sets has excess at least its cardinality. To see this,
+add the chosen sets back in reverse order. Each overlaps the later union
+in a proper subset, whose excess is nonpositive by minimality.
+[This argument](../../formalization/KiwiLean/P16a/Collection.lean) allows
+the selected edge sets to overlap. Each contains at most two loops, so
+[thinning the loop supports](../../formalization/KiwiLean/P16a/Loops.lean)
+pays for the small primes on those loops. The other small primes all lie
+in a single pool that is charged once.
 
 ## Two graph facts
 
@@ -137,3 +199,19 @@ Separately, [the near-full threshold](p16b-deletion-thresholds.md) gives the asy
 At $A=\pi(n^{1/3})$ and $S=\pi(\sqrt n)$ the [threshold result](supporting/support/threshold.md) gives $f=o(S)$ precisely when $z=t/A\to\infty$. The [crossover argument](supporting/support/crossover.md) gives $f=S z^{-9/4+o(1)}$ for diverging $z\le n^{2/15}$.
 
 The upper and lower bounds there differ by at most a constant times $\log z$. For $v=\log_n(t\log n)$ in $[7/15,1-\epsilon]$, the [remaining polynomial scales](supporting/support/later-scales.md) satisfy $n^{D(v)}/\log n\ll_\epsilon f\ll_\epsilon n^{D(v)}$.
+
+## Prior work and what is new
+
+*Source and known endpoints.* The definition, the case $k=\pi(n)+1$ (joint with Straus, (10)), the case $k\sim cn$ ((11), proved via (23) and (31)) and the invitation to study $\pi(x)+1<k=o(x)$ (p. 144, after (31)) are in [Erdős 1970](https://users.renyi.hu/~p_erdos/1970-20.pdf). The upper bound $2\pi(\sqrt n)+1$ and monotonicity in $k$ are also Erdős–Straus; together they give the upper half of the case $\theta\le1/3$. The alternating ordering of primes used in [the sharp supplement](supporting/support/sharp.md) is theirs (pp. 139–140).
+
+*Ingredients.* The short-bicycle bound is a version of the irregular Moore bound of N. Alon, S. Hoory and N. Linial, *The Moore bound for irregular graphs*, Graphs Combin. 18 (2002), 53–57. The thinning lemma uses Harris's correlation inequality for decreasing events (T. E. Harris, 1960). The random $r$-subset lower bound is the standard first-moment count for small Hall obstructions in random uniform hypergraphs; compare the batch-code papers of [Balachandran and Bhattacharya](https://arxiv.org/abs/1206.1996) and [Bujtás and Tuza](https://arxiv.org/abs/1309.6506). Paths of semiprimes closed by singleton primes also appear in the forum exposition of part (i) (Sothanaphan, [post of 19 May 2026](https://www.erdosproblems.com/forum/thread/983)).
+
+*Earlier estimates in the same range.* Woett's forum post of 8 October 2025 in [the problem thread](https://www.erdosproblems.com/forum/thread/983) asserts $f(k,n)=(4+o(1))\sqrt n/\log n$ for all $\pi(n)<k<(3/2+o(1))n/\log n$. That would give $B(\theta)=1/2$ for every $\theta<1$ and contradicts the upper bound proved here for $\theta>1/3$. Its modified family contains, for two consecutive edges $pq,qs$ of the Erdős–Straus polygon, the five integers $pq,qs,2p,2q,2s$ on the four primes $2,p,q,s$, so its lower bound fails. The note linked in Liam Price's forum post of 30 April 2026 (GPT-5.5 Pro, *A Sharp Hall Obstruction*) gives, as described in [the source notes](supporting/support/PRIORITY.md), lower bounds of order $\sqrt n/(t\log n)$, i.e. exponent $1/2-\theta$, which is weaker than $B(\theta)$ for $\theta>0$.
+
+*Possible parallel work.* Search excerpts describe a working draft by M. Guillabert and C. Camelo dated 5 December 2026 (GitHub repository `max-otc/crx-erdos-983`, unreachable in December 2026). According to these excerpts it claims $f(\pi(n)+s,n)\sim2\pi(\sqrt n)$ if and only if $s=o(\pi(n^{1/3}))$, together with constant-factor bounds at $s=\pi(n^{1/3})$. That would cover the [small-excess equivalent](supporting/support/sharp.md) and part of the [threshold](supporting/support/threshold.md). The excerpts do not mention the polynomial exponent for $\theta>1/3$.
+
+*What is new here.* The exponent $B(\theta)$ for $1/3<\theta\le1$ (both the $(5-9\theta)/4$ chain branch and the $D(\theta)$ hypergraph branch, with matching upper bounds from the thinning lemma), and the order $f\asymp\sqrt n/\log n$ throughout $1\le t\le c\,n^{1/3}/\log n$. No earlier determination of these was found.
+
+## Reproducibility
+
+The proof uses no computation, and none is bundled.

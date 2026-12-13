@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Apply reviewer-requested edits to the data, then regenerate the indexes and ledger."""
 from build_readme import records, public_id, main as build
-from build_ledger import front, main as ledger
+from build_ledger import check_reports, first_reports, main as ledger
 import json, re
 from pathlib import Path
 
@@ -17,7 +17,8 @@ def main():
         for ln in rp.read_text(encoding="utf8").split("\n")[1:]:
             if ln:
                 f = ln.split("\t"); icons[f[0]] = f[1]
-    gear = {f["id"] for f in map(front, (ROOT / "review/reports").glob("*.md"))
+    reports = first_reports()
+    gear = {f["id"] for _, f in reports.values()
             if GEAR in f.get("status_change", "") or f.get("replay", "").startswith("ADDED")}
     lines = (ROOT / "catalog.tsv").read_text(encoding="utf8").split("\n")
     hdr = lines[0].split("\t")
@@ -60,7 +61,6 @@ def main():
             c[col["status"]] = want; log.append(f"catalog {i}: status -> {want}")
         lines[n] = "\t".join(c)
     catalog = {c[0]: c for c in (line.split("\t") for line in lines[1:] if line)}
-    reports = {f["id"]: (p, f) for p in (ROOT / "review/reports").glob("*.md") if (f := front(p)).get("id")}
     rows = records("integration/ranking.tsv")
     for row in rows:
         i = row["id"]
@@ -69,7 +69,7 @@ def main():
             path, header = reports[i]
             verdict = header["verdict"].split()[0]
             if verdict not in {"VERIFIED", "SCOPE-CHANGED", "VERIFIED-AFTER-REPAIR"}:
-                raise ValueError(f"Resolve the scope or remove {code} before publishing a tick")
+                raise ValueError(f"Resolve the scope or remove {code} before publishing a proof verdict")
             row.update(review=verdict, report=path.relative_to(ROOT).as_posix())
         elif row["review"] != "PENDING":
             raise ValueError(f"Missing review report for {code}")
@@ -86,6 +86,7 @@ def main():
             row[key] = row[key].replace(*u["ranking_replace"])
         if "ranking_append" in u and u["ranking_append"] not in row[key]:
             row[key] += " " + u["ranking_append"]
+    check_reports(rows, reports)
     (ROOT / "catalog.tsv").write_text("\n".join(lines), encoding="utf8")
     fields = list(rows[0])
     output = ["\t".join(fields)] + ["\t".join(r[k] for k in fields) for r in rows]

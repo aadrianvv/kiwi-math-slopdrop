@@ -1,5 +1,15 @@
 # Polynomial factors for extremal linear extensions
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r018.md)
+
+**Notation (added in the verification campaign).** For a poset $P$ on $n$ elements, $e(P)$ is its number of linear extensions and $m(P)$ its number of comparable unordered pairs. As in [McDiarmid, Penman and Iliopoulos, §1](https://arxiv.org/pdf/1603.02901v1#page=2),
+$$
+ f^+(n,\delta)=\max_{m(P)\ge\delta\binom n2}e(P),\qquad f^-(n,\delta)=\min_{m(P)\le\delta\binom n2}e(P).
+$$
+For a graph $G$ on $n$ vertices, $K(G)\subset[0,1]^n$ is the body of nonnegative labels whose sum over every clique is at most one, and $p_G=1-2|E(G)|/n^2$ is the proportion of ordered nonadjacent pairs, the diagonal included (so a complete multipartite graph with part proportions $x_i$ has $p_G=\sum_i x_i^2$). By Stanley's transfer $e(P)/n!=|K(\text{comparability graph of }P)|$. A poset with $m(P)\ge(1-p)\binom n2$ has comparability graph with $p_G\le p_n:=p+(1-p)/n$, and one with $m(P)\le p\binom n2$ has incomparability graph with $p_G\le p_n$.
+
+**What this entry establishes, and where.** This file proves (1), the sharpness of (1), the two-sided order-of-magnitude estimates (2) with their one-sided limits, and the irrational-phase statement, for every fixed $p$ strictly between consecutive reciprocals $1/k<p<1/(k-1)$, $k\ge2$. The complete multiplicative asymptotics (an explicit $(1+o(1))$ formula, including the rounding phase) are proved in supporting notes that build on §§1–3 here: [three or more parts](supporting/extensions/profile.md), [two parts](supporting/extensions/two.md) (where the corrections for $f^+$ and $f^-$ differ: at $p=17/25$, along $n\equiv3\pmod 5$, $f^+(n,1-p)f^-(n,p)/n!\to27/25$), and [the reciprocal densities $p=1/k$](supporting/extensions/reciprocal.md). The [exact eventual optimizer lists](supporting/extensions/exact.md) for $0<p\le1/2$ (all sufficiently large $n$, no effective threshold) are a further supporting note. All of it rests on the exponential rate and the [stability theorem](supporting/extensions/stability.md) of [the all-density rate](p6a-extremal-rates.md).
+
 Use the notation of [the all-density rate](p6a-extremal-rates.md) and its [stability theorem](supporting/extensions/stability.md). The underlying question is the rate problem of [McDiarmid, Penman and Iliopoulos, §7](https://arxiv.org/pdf/1603.02901v1#page=16). In this supplement $p$ is in an open interval
 $$
  1/k<p<1/(k-1),\qquad k\ge2.
@@ -128,3 +138,19 @@ The limiting coefficient is strictly positive, so $n u=o(1)$. Thus saturation re
 For the complete relative estimates see [the three-or-more-part formula](supporting/extensions/profile.md), [the two-part formula](supporting/extensions/two.md), [the reciprocal endpoints](supporting/extensions/reciprocal.md) and [the source notes](supporting/extensions/prefactor-prior.md).
 
 For $0<p\le1/2$ see also the [exact eventual optimizer lists](supporting/extensions/exact.md) for the two complementary objectives.
+
+## Prior work and what is new
+
+*(Added in the verification campaign, December 2026.)* The question is the rate problem of [McDiarmid, Penman and Iliopoulos (arXiv 1603.02901, Order 35 (2018) 403–420), §7](https://arxiv.org/pdf/1603.02901v1#page=16), who bound $(f^+(n,\delta)/n!)^{1/n}$ and $f^-(n,\delta)^{1/n}$ between non-matching constants and ask whether the constants $c_i(\delta)$ can be improved; they do not ask for polynomial or constant factors. The exponential rates $e^{-H}$ and the stability theorem used throughout are this project's own [P6a](p6a-extremal-rates.md) and its [stability note](supporting/extensions/stability.md). Credited ingredients: Stanley's identification of $e(P)/n!$ with the chain-polytope volume (Discrete Comput. Geom. 1 (1986)); the polarity inequality for anti-blocking bodies (Saint-Raymond), as used in P6a; the Dirichlet integral; Stirling's formula; and, in the supporting notes, the volume recurrence of [Lee and Ju (arXiv 1507.07623), Theorem 2.3](https://arxiv.org/pdf/1507.07623#page=2) behind the bound $1/(h+1)$ for $h$ pair constraints, and [Fishburn and Trotter (1992), Theorem 2](https://trotter.math.gatech.edu/papers/76.pdf) (the star is the unique maximizer with fewer than $n$ comparable pairs) in the exact optimizer lists.
+
+What this writeup adds: the polynomial factor $n^{(k-1)/2}$ and the constant $C(p)$ in the sharp general-graph bound (1), the order-of-magnitude asymptotics (2) for both extrema, and the non-convergence at irrational $b(p)$; the supporting notes add the full $(1+o(1))$ formulas with their rounding phase, the differing two-part corrections, the reciprocal densities and the exact eventual optimizers. A search of arXiv, the web and Zenodo in December 2026 (see the [review report](../../review/reports/r018.md)) found no earlier work with prefactors or constant factors for these extrema at fixed density.
+
+## Reproducibility
+
+The proofs use no computation. The bundled [`resonance.py`](supporting/extensions/resonance.py) is a sanity check only: it counts linear extensions of the two constructions of the $p=17/25$ example exactly for $n=8,13,18,23$ and checks the finite candidate arithmetic behind the multipliers $9/10$, $5/6$ and the ratio $27/25$ for $n=53,103,203,503$. It does not optimize over posets. Run from the repository root with Python 3.10 or later and no extra packages:
+
+```
+python3 projects/linear-extensions-and-order-polytopes/supporting/extensions/resonance.py
+```
+
+Expected last line `Profile comparisons passed: 9/10, 5/6, ratio 27/25.`; runtime under one second.

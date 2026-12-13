@@ -28,6 +28,102 @@ exact match from a separately checked lemma or a restricted version. Use no
 computation explicitly. Run `lake build` and inspect the theorem's
 `#print axioms` output before marking it verified.
 
+## P6a linear extension rates
+
+[The two limits](KiwiLean/P6a.lean) hold at every fixed interior density.
+[Mesh counts](KiwiLean/P6a/GridVolume.lean) give the clique-polytope volume.
+[Discrete pyramids](KiwiLean/P6a/Pyramid.lean) give a volume product bound
+for a clique polytope and the complementary [stable-set polytope](KiwiLean/P6a/StableVolume.lean).
+The [graph](KiwiLean/P6a/PolytopeStability.lean) and
+[poset](KiwiLean/P6a/PosetStability.lean) stability theorems use finite
+tolerances for edit distance and part proportions at every interior density.
+
+```bash
+lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P6a/*.lean | sort -u)
+bash replays/check-p6a.sh
+```
+
+## P16a prime supports
+
+[The exponent theorem](KiwiLean/P16a.lean) covers the full polynomial range of the
+excess, with a prescribed witness size uniform in the input family. The
+[collection lemma](KiwiLean/P16a/Collection.lean) lets later thinning retain
+a surplus even when the bicycles overlap. The [uniform estimate](KiwiLean/P16a/Uniform.lean)
+also allows the exponent to vary with n. It implies the moderate-deviation
+equivalent above the transition scale. The [full logarithmic equivalent](KiwiLean/P16a/LogEquivalent.lean)
+also covers the transition and all smaller values of log(n/t). The theorem
+`prime_support_log` needs only π(n) < k eventually and k/n → 0.
+The [quantile theorem](KiwiLean/P16a/Quantile.lean) bounds f directly using the
+t-th largest number of distinct prime factors. The [explicit equivalent](KiwiLean/P16a/QuantileEquivalent.lean)
+includes the endpoint where log(n/t) is little-o of log log n.
+
+The [small-excess result](KiwiLean/P16a/SharpEquivalent.lean) uses
+[PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea)
+at its Lean 4.35.0 release. Only the pairing of the large primes requires
+`MediumPNT`. That import brings in additional Mathlib modules, so the
+following build uses the full Mathlib cache.
+
+```bash
+lake exe cache get
+bash replays/check-p16a.sh
+```
+
+## P15c digital discrepancy
+
+[The four statements](KiwiLean/P15c.lean) cover nets of least quality t, nets
+with arbitrary generators and both corresponding sequence bounds. The star
+discrepancy is in count units. Fixed permutations of the digits include
+digital shifts. The [Fourier argument](KiwiLean/P15c/FourierKernel.lean)
+uses a finite sum over roots of unity and a second-moment bound.
+
+```bash
+lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P15c/*.lean | sort -u)
+bash replays/check-p15c.sh
+```
+
+## P7a extremal booksize
+
+[The Lean statements](KiwiLean/P7a.lean) give the sharp fixed-deficit formula and the
+growing-deficit asymptotic. The [finite argument](../projects/extremal-booksize/supporting/deficit/lean.md)
+uses a single cutoff and a membership count to avoid a subsequence extraction.
+The [two-sided bound](KiwiLean/P7a/Fixed.lean) also covers the weak edge threshold.
+
+```bash
+lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P7a/*.lean | sort -u)
+bash replays/check-p7a.sh
+```
+
+## R011 constant unions and intersections
+
+[`acz_union` and `acz_intersection`](KiwiLean/R011Union.lean) give the sharp
+maximum for every admissible size. [`acz_equality`, `acz_small_equality` and
+`zero_equality`](KiwiLean/R011Equality.lean) classify the extremizers in the
+intersection formulation. [`R011.lean`](KiwiLean/R011.lean) gives the equivalent
+maximum over the free-coordinate count and the equality criterion in both
+formulations. [The proof](../results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/lean-proof.md) replaces the
+original entropy argument and numerical search with counting and exact
+binomial comparisons.
+
+```bash
+export MATHLIB_CACHE_DIR="$PWD/.lake/mathlib-cache"
+lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/R011*.lean | sort -u)
+bash replays/check-r011.sh
+```
+
+## R052 large holes
+
+The [four statements](KiwiLean/R052.lean) cover the entire ranked entry.
+
+- `valtr_even` gives the conjectured even dimensions. The [deletion proof](../results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/lean-proof.md) proves `large_holes` in general position for every dimension at least three.
+- `valtr_nongeneric` gives the closed-hull result without general position, including the plane. The [ordered proof](../results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/lean-extension.md) uses a second induction on the slope of a linear bound.
+- `valtr_bounded_unions` allows a fixed number of overlapping classes. Each bound counts points of one class, and the hole is empty in the whole union.
+
+```bash
+export MATHLIB_CACHE_DIR="$PWD/.lake/mathlib-cache"
+lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/R052/*.lean | sort -u)
+bash replays/check-r052.sh
+```
+
 ## P3a positive weights
 
 The positive-weight existence classification checks in both directions, with the singleton boundary case. The [separate replay](p3a-existence/README.md) pins the external Lean library used for the S-unit theorem. Run it with `--supplement` to check the full ranked claim, including the prescribed-constant criterion, the general least-onset procedure with every minimizing set, and the three exact dyadic examples with uniqueness.

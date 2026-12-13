@@ -1,5 +1,7 @@
 # The Erdős–Rothschild book problem at a linear edge deficit
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r023.md)
+
 Let $\gamma(n,c)$ be the minimum booksize (maximum edge codegree) among simple graphs on $n$ vertices with **every edge in a triangle** and more than $n^2/4-cn$ edges. We determine the function $\sigma(c)$ asked for in [Bollobás and Nikiforov, §4, pp. 7–8](https://arxiv.org/pdf/math/0405080#page=7), following [Erdős (1988), pp. 90–91](https://users.renyi.hu/~p_erdos/1988-27.pdf#page=10). Erdős credits the near-extremal square-array construction to a modification of an argument of Alon. We also obtain a second term, which can occur even when the leading coefficient stays constant.
 
 For positive integers $r$ define
@@ -29,6 +31,8 @@ $$
          \qquad(f\to\infty,\ f=o(n^{2/3})).                          \tag{2}
 $$
 
+Both (1) and (2) are [proved in Lean](../../formalization/KiwiLean/P7a.lean). The [finite version of §3](supporting/deficit/lean.md) gives a single counting argument for the reciprocal and nonreciprocal cases.
+
 ## 1. Constructions
 
 For the baseline $n/6+O(1)$ use twelve independent cells of sizes $n/12+O(1)$ in a $3\times4$ array with edges between different rows and different columns. Every edge has two common neighbor cells. The edge count is $n^2/4+O(1)$ since the base graph is regular.
@@ -57,7 +61,7 @@ for a sufficiently large fixed $C$. This proves the upper bound in (1).
 
 ## 2. A bipartite core
 
-Write $b$ for the booksize, $m$ for the edge count and $T$ for the number of triangles. We use the elementary inequality
+Write $b$ for the booksize, $m$ for the edge count and $T$ for the number of triangles. We use the elementary inequality (it is inequality (8) of [Bollobás and Nikiforov, Corollary 2](https://arxiv.org/pdf/math/0405080#page=4))
 $$
        (6b-n)T\ge b\left(\sum_v d(v)^2-nm\right).                    \tag{3}
 $$
@@ -126,7 +130,7 @@ Combining with (6) gives $h\le\sqrt{an}/k+O(1)$, the last contradiction. The sub
 
 ## 4. Growing deficits
 
-For $f\to\infty$ and $f=o(n^{2/3})$ set $k=\lfloor\sqrt{2f}\rfloor$, $r=k^2$. The construction with $k$ groups on each side has at least $\lfloor(n-r)^2/4\rfloor+k(n-r)>n^2/4-fn$ edges and booksize at most $\max\{1,\lceil(n-r)/(2k)\rceil\}$ since each old edge belongs to exactly one rectangle. This proves the upper bound in (2).
+For $f\to\infty$ and $f=o(n^{2/3})$ set $k=\lfloor\sqrt{2f}\rfloor$, $r=k^2$. The construction with $k$ groups on each side (this is [Bollobás and Nikiforov, Example 8 and (16)](https://arxiv.org/pdf/math/0405080#page=8)) has at least $\lfloor(n-r)^2/4\rfloor+k(n-r)>n^2/4-fn$ edges and booksize at most $\max\{1,\lceil(n-r)/(2k)\rceil\}$ since each old edge belongs to exactly one rectangle. This proves the upper bound in (2).
 
 For the lower bound assume $b\le n/\sqrt f$, so §2 applies. Choose $t$ with $f=o(t)$ and $t=o(n/\sqrt f)$, possible by the assumption on $f$. Remove from consideration all vertices in $A,B$ missing more than $t$ opposite vertices. There are $O(fn/t)=o(n)$ such vertices. The remaining present crossing edges number $(1+o(1))n^2/4$. Each is covered by a rectangle meeting both remaining sides. For each of these $r'$ useful rectangles, **both original sides** have size at most $b+t$ by the book bound at a remaining neighbor on each side. Its vertex has degree at most $2(b+t)+s=o(n)$. Hence (4) gives $r'\le (2+o(1))f$ and
 $$
@@ -135,3 +139,13 @@ $$
 This proves (2).
 
 See the [source statements and earlier estimates](supporting/deficit/PRIOR.md).
+
+## Prior work and what is new
+
+* **Source question.** [Bollobás and Nikiforov, §4, p. 7](https://arxiv.org/pdf/math/0405080#page=7) define $\gamma(n,f)$ with the strict inequality $m>\max\{n^2/4-f(n)n,0\}$, define $\sigma(c)=\lim_n\gamma(n,c)/n$ and write "Erdős asked how large $\sigma(c)$ is". Their reference for this ("[7], p. 91") mixes two Erdős papers: p. 91 is in [Erdős (1988), §10, pp. 90–91](https://users.renyi.hu/~p_erdos/1988-27.pdf#page=10), which proves $\gamma(n,c)\ge c_1(c)n$ and asks only, in general terms, to "improve the estimates for $h(n;c)$". The precise question about $\sigma(c)$ is therefore Bollobás and Nikiforov's formulation.
+* **Known ingredients.** Inequality (3) is Bollobás and Nikiforov's (8). The twelve-cell baseline is the case $s=4$ of the graphs $H_{s,t}$ of [Erdős, Faudree and Rousseau, as given in Bollobás and Nikiforov, Example 4](https://arxiv.org/pdf/math/0405080#page=5). The square-array construction is Erdős's (1988, p. 91, credited there to a modification of an argument of Alon) and, with $k=\lfloor\sqrt{2f}\rfloor$, is Bollobás and Nikiforov's Example 8, which gives the upper bound in (2). Bollobás and Nikiforov's Theorem 7 gives $\sigma(c)\ge1/(12c+6)$ and $\sigma(c)\to1/6$ as $c\to0$; their [Theorem 9](https://arxiv.org/pdf/math/0405080#page=9) gives the lower bound in (2) when $f(n)<n^{c_0}$ for a fixed $c_0<2/5$. [Potechin, Theorem 1.3 and Corollaries 1.4–1.5](https://arxiv.org/pdf/1412.1838#page=2) gives $\gamma(n,f)=\Theta(n/\sqrt f)$ for $f=\Theta(n^{a})$, $a\le2/3$, by the same skeleton as §2 and §4: vertices of degree above $2n/5$ form a bipartite core, at most $O(f)$ vertices have low degree, and the core edges are counted through triangles at low-degree vertices.
+* **What this writeup adds.** The exact value $\sigma(c)=q/2$ for every fixed $c>0$, with the second term $-L\sqrt n$ and an $O_c(1)$ error; the rectangle-covering constructions for non-square $r$ (the cyclic lists of §1) and for unequal sides; the exact lower-bound analysis of §3 through (5)–(7) and the reciprocal case. For growing deficits it proves the sharp constant in (2) on the whole range $f\to\infty$, $f=o(n^{2/3})$, where previously the constant was known only below a fixed power $n^{c_0}$, $c_0<2/5$, and the order was known up to $n^{2/3}$. No earlier determination of $\sigma(c)$ for any fixed $c>0$ was found (searches recorded in the [review report](../../review/reports/r023.md)).
+
+## Reproducibility
+
+The proof uses no computation (computation role: none). The verification campaign checked the piecewise form of $Q_r$, the cyclic covering of §1 for all $k\le24$, the threshold $c=13/6$, and built the constructions of §1 for $n=1400$ ($c=3$, $r=14$; and the square-root case $c=2.1$, $k=3$, $r=12$) to confirm edge counts and booksizes; these checks are described in the report, are not bundled, and the proof does not depend on them.

@@ -8,9 +8,9 @@ Three complementary limit theorems describe the zero cell, typical cell and shap
 
 [Supporting notes, data and checks](../../integration/FILES.md#p17)
 
-**✓** links to an AI review. A dash means pending. [Status key](../../README.md#reading-the-tables)
+A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
-| # | Result | ID | Status | ✓ |
+| # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 4. Flagships** (3) | | | |
 | **87.** | [A logarithmic transition in the volume of Poisson zero cells](../../projects/high-dimensional-poisson-cells/p17a-zero-cell.md) | P17a | ⬜ | - |

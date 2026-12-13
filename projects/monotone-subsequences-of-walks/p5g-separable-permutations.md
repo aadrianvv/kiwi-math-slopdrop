@@ -1,5 +1,7 @@
 # A limiting law at every sign bias
 
+> **Verification campaign (2026-12):** VERIFIED (targeted read; §§1–4 here and §§1–4 of the [almost sure supplement](supporting/ultra/coupling.md) read in full; the continuity of the divergence time in §2 checked as sketched; the [fair-sign supplement](supporting/ultra/fair.md) read for coherence only) — [report](../../review/reports/r013.md)
+
 Fix $0<p<1$. Use the [recursive separable model](p5f-ultra-fat-tails.md) with positive sign probability $p$, score $L_n$ and exponent $\beta=\beta(p)$. In particular $p=1/2$ gives the relative order of the Pemantle–Peres ultra-fat-tailed walk.
 
 **Proposed theorem.** There is a strictly positive nonconstant random variable $D_p$ such that
@@ -7,6 +9,8 @@ $$
  n^{-\beta} L_n\ \longrightarrow\ D_p
 $$
 in distribution and in all positive moments. In particular $\mathbf E L_n\sim (\mathbf E D_p)n^\beta$. For a [shared almost sure limit](supporting/ultra/coupling.md) at every bias in the growing tree and its sampled limiting permuton, see the supplement. The proof does not identify a closed form for the leading constant.
+
+*Conventions.* Here $L_n$ is the length of the longest increasing subsequence of the random recursive separable permutation $\sigma^{(n),p}$ of [Féray and Rivera-Lopez](https://arxiv.org/abs/2306.04278) (§1.1 there): start from the permutation $1$ and, $n-1$ times, replace a uniformly chosen point by two adjacent points, in increasing order with probability $p$ and in decreasing order otherwise. By [Féray–Rivera-Lopez, Proposition 1.7](https://arxiv.org/pdf/2306.04278#page=6) this is also the law of $n$ iid points sampled from their random recursive separable permuton. The exponent $\beta(p)\in(0,1]$ is the limit of $\log\mathbf E L_n/\log n$, which exists with $\mathbf E L_n\asymp n^\beta$ by §2 of the [exponent proof](p5f-ultra-fat-tails.md). The theorem is not asked in the sources: [Pemantle and Peres, §7](https://arxiv.org/pdf/1602.02207#page=11) ask only for existence of the exponent, and [Adhikari, Borga, Budzinski, Da Silva and Sénizergues, §1.3, p.8](https://arxiv.org/pdf/2506.19123#page=8) suggest studying the longest increasing subsequence of this model.
 
 The idea is to compare possible limiting laws via increasing convex order. Strict improvement at fixed thresholds comes from the sum and maximum operations. Uniform improvement at large thresholds comes from comparing the times at which exponential moments diverge.
 
@@ -116,3 +120,11 @@ $$
 where $U$ is uniform on $[0,1]$, the primed variables are copies, and $\mathcal A$ selects sum with probability $p$ and maximum otherwise, all independently. Indeed both child sizes tend to infinity in probability and are conditionally independent in their internal randomness given the split. For a positive constant the maximum branch would be strictly smaller with positive probability.
 
 See also the [fair-sign coupling proof](supporting/ultra/fair.md), which gives a convergence rate in continuous time and almost sure convergence on the recursive permutation growth space and for nested iid samples of the random permuton. Its last paragraph explains why almost sure convergence fails in the original infinite walk coupling.
+
+## Prior work and what is new
+
+The model, its split recursion, sampling consistency and permuton are those of [Féray and Rivera-Lopez (2023)](https://arxiv.org/abs/2306.04278) (Theorem 1.2, Propositions 1.6, 1.7, 3.10, 4.2); at $p=1/2$ it is the relative order of the ultra-fat-tailed walk of [Pemantle and Peres (2017)](https://arxiv.org/abs/1602.02207), whose Proposition 4.1 is the split recursion. The existence of $\beta$ and the two-sided bound $\mathbf E L_n\asymp n^\beta$ with exponential tails are taken from the [exponent proof](p5f-ultra-fat-tails.md) (part P5f of this project). The closest published result is [Adhikari, Borga, Budzinski, Da Silva and Sénizergues (2025), Theorem 1.1](https://arxiv.org/abs/2506.19123): almost sure convergence of $\mathrm{LIS}/n^{\alpha}$ to a nondeterministic positive limit, measurable in the permuton, for the *Brownian* separable permutons, a different model (Féray–Rivera-Lopez, Proposition 1.3, show the two permuton laws are singular); they name the recursive model as a direction in their §1.3. Their proof goes through an exact determination of the exponent; the argument here does not identify $\beta$ and instead compares the possible limit laws in increasing convex order, with strictness from the moment blow-up times (2)–(4). Standard tools used: the Hardy–Littlewood–Karamata Tauberian theorem for power series (Feller, *An Introduction to Probability Theory and Its Applications* II, §XIII.5; Bingham–Goldie–Teugels, *Regular Variation*, Theorem 1.7.1), increasing convex order (Shaked–Shanthikumar, *Stochastic Orders*, §4.A) and, in the supplement, the Efron–Stein inequality and martingale convergence. No earlier statement of a limit law for $L_n/n^{\beta}$ in the recursive separable model was found (searches recorded in the verification report). What this writeup adds: convergence in law and in all moments of $L_n/n^\beta$ at every bias $0<p<1$, a positive nonconstant limit satisfying the displayed distributional fixed-point identity, and, in the [supplement](supporting/ultra/coupling.md), a common almost sure limit for the growing permutations and for nested samples of their limiting permuton.
+
+## Reproducibility
+
+No computation is used. The proof relies on §§1–2 of the [exponent proof](p5f-ultra-fat-tails.md), which are themselves free of computation (the integer certificate there is needed only for $\beta>5/7$, which this proof does not use; the [fair-sign supplement](supporting/ultra/fair.md) does use it).

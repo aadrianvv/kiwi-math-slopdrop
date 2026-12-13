@@ -60,11 +60,11 @@ The combined list has 289 distinct ranks. Of those, 186 belong to a single entry
 | T13 | 426, 428 | The six retained entries at main rank 241 split into two graph optimization results and four enumeration results. The exact extremal values and classifications lead the recurrences and asymptotic refinements. |
 | T14 | 450 | W41.7 remains at the end because the cited paper already proves the hardness theorem by the same method. Its role here is verification. |
 
-The band guarantee applies to the 262 retained original rows. The ten original flagships were compared individually, and the remaining 252 keep their old bands. The 188 additions all await review. Eighteen precede W3.7, compared with fifteen in proposal 02. This counts contributions. A comparison that adds each draft separately to the old list answers a different question.
+The band guarantee applies to the 262 retained original rows. The ten original flagships were compared individually, and the remaining 252 keep their old bands. The [literature assessment](../review/PRIOR-WORK.md#leading-results-and-related-work) covers 41 additions and W3.7. Eighteen precede W3.7, compared with fifteen in proposal 02. This counts contributions. A comparison that adds each draft separately to the old list answers a different question.
 
 **How much of the old disagreement was counting?** Grouping chapters by catalog ID reduces the earlier comparison above W3.7 from 42 versus 15 rows to 18 versus 12 records. The current 18 rows ahead of W3.7 represent 14 records. Catalog IDs give a reproducible proxy for breadth, although one project can cover several independent questions.
 
-The model tally and earlier proposal column have moved off the reading page. The source and history fields remain in the data. A dash in the review column marks a pending contribution. The old main ranks are shown separately, including ties. No proof, review verdict or formalization status changed.
+The model tally and earlier proposal column have moved off the reading page. The source and history fields remain in the data. A dash in the ✓ column means no novelty assessment is linked. The old main ranks are shown separately, including ties. No proof, review verdict or formalization status changed.
 
 ## Leading contributions
 

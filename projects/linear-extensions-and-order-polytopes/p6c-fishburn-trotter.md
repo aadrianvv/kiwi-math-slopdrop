@@ -1,10 +1,12 @@
 # The linear regime of the Fishburn–Trotter problem
 
-[Fishburn and Trotter (1992), §5, p.40](https://trotter.math.gatech.edu/papers/76.pdf#page=16) ask whether the optimal patterns for the largest number of linear extensions with exactly $m=an+b$ comparable pairs are similar for all large $n$, and how to describe them. Their Theorem 1 shows that every maximizer is a semiorder. We give explicit eventual patterns. We do not give an effective onset. [Fishburn (1999)](https://doi.org/10.1023/A:1006466932096) covers $m\le 2n-3$ according to the published abstract. In the notation below this includes every $0<a<2$ eventually, and $a=2$ with $b\le-3$. The extension concerns $a>2$ and $a=2$ with $b\ge-2$. We include the earlier range to give one classification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r019.md)
+
+[Fishburn and Trotter (1992), §5, p.40](https://trotter.math.gatech.edu/papers/76.pdf#page=16) ask whether the optimal patterns for the largest number of linear extensions with exactly $m=an+b$ comparable pairs are similar for all large $n$, and how to describe them. Their Theorem 1 shows that every maximizer is a semiorder. We give explicit eventual patterns. We do not give an effective onset. [Fishburn (1999)](https://doi.org/10.1023/A:1006466932096) covers $m\le 2n-3$ according to its zbMATH review, [Zbl 0968.06001](https://zbmath.org/0968.06001) (“the authors specify $M_n(k)$ for all $k\le 2n-3$”); the full paper was not available to us. In the notation below this includes every $0<a<2$ eventually, and $a=2$ with $b\le-3$. The extension concerns $a>2$ and $a=2$ with $b\ge-2$. We include the earlier range to give one classification.
 
 **Proposed theorem.** Fix $a>0,b$ with $m=an+b$ integral for infinitely many positive integers $n$, hence $a,b$ are rational. Write $r=\lceil a\rceil$. For all sufficiently large admissible $n$, the maximum divided by $n!$ is of order $n^{-r}$. The following rules describe all maximizers up to isomorphism.
 
-* If $a=r$ and $c=b+r^2\ge0$, the exact maximum is $r!(n-r)!/(c+1)$. The orders are ordinal sums of lower centers, the $n-r$ leaves, and upper centers. On the $r$ centers together and on the leaves the two induced orders are an antichain and a star of $c$ comparisons with all other points isolated, in either order. The empty star denotes no comparisons.
+* If $a=r$ and $c=b+r^2\ge0$, the exact maximum is $r!(n-r)!/(c+1)$. The orders are ordinal sums of lower centers, the $n-r$ leaves, and upper centers. On the $r$ centers together and on the leaves the two induced orders are an antichain and a star of $c$ comparisons with all other points isolated, in either order. The empty star denotes no comparisons. A star on the centers is possible only when $c\le r-1$; for $c\ge r$ the star lies on the leaves.
 * If $r-1<a<r$, or $a=r$ and $b+r^2<0$, up to duality the winning orders have $r$ incomparable bottom points with nested sets of successors in the remaining $n-r$ independent points, and no other relations. When $a=r$ the degrees are as equal as possible, giving a unique order up to duality and isomorphism. For $r-1<a<r$ put $D=r-a$. Compare
 $$
  F_1=1+\frac{D}{r(1-D)},\qquad F_r=(1-D/r)^{-r}.
@@ -14,6 +16,10 @@ If $F_1>F_r$, take $r-1$ degrees equal to $N=n-r$ and the remaining degree equal
 Here $m$ is exact, with no rounding. All nonintegral parameters are restricted to admissible orders. If one instead uses $m=\lfloor an+b\rfloor$ with rational $a,b$, the result applies separately on each residue class modulo the denominator of $a$, by adjusting $b$.
 
 The case $a=0$ and constant nonnegative integer $b$ already follows from the sparse star theorem of Fishburn and Trotter.
+
+## Prior work and what is new
+
+The problem, the semiorder reduction (Theorem 1, credited there to Trotter) and the star theorem for $m<n$ (Theorem 2) are in [Fishburn and Trotter (1992)](https://doi.org/10.1016/0012-365X(92)90036-F), which also settles $m=n$ and $m=n+1$ for large $n$; the rules below agree with those cases ($(n-1,1)$, and $(n-1,2)$, $(n-1,1,1)$ in their standard format). [Fishburn (1999)](https://doi.org/10.1023/A:1006466932096) determines all maximizers for $m\le 2n-3$ according to its zbMATH review, so for $0<a<2$, and for $a=2$ with $b\le-3$, the theorem here is an eventual re-derivation of known results; this includes the $F_1$ versus $F_r$ switch for $r=2$, which must appear in that paper if its classification is complete (we could not compare). What this writeup adds is the eventual classification for $a>2$ and for $a=2$, $b\ge-2$, with the exact maximum $r!(n-r)!/(c+1)$ in the complete-join case and the vertex comparison of the nested integral $W$ for $r-1<a<r$. No later work on this question was found (searches of December 2026 in the [review report](../../review/reports/r019.md)).
 
 ## Extracting the large degrees
 
@@ -100,5 +106,7 @@ If $F_1>F_r$, the first vertex is eventually strictly best, and it has integer d
 ## Scope and finite checks
 
 See the [source comparison](supporting/extensions/sparse-prior.md). The [finite check](supporting/extensions/sparse_check.py) enumerates the standard semiorder vectors of Fishburn and Trotter, p. 27, through $n=12$, counting extensions by deleting minimal elements. It also checks the displayed nested integral for all such two-layer vectors with at most four nonempty successor sets and the classical star values for $m<n$. These checks illustrate why the assertion is eventual. At $n=12$, $m=3n-6=30$, the maximum is $1\,048\,320$ whereas the eventual construction gives $544\,320$. No finite threshold is inferred from this computation.
+
+*Replay (verification campaign).* The check is sanity-only: the proof does not use it. From the repository root, `python3 projects/linear-extensions-and-order-polytopes/supporting/extensions/sparse_check.py` (Python 3 standard library, about 1 s) ends with the line `12 208012 1048320 544320`; it raises if Python runs with `-O`.
 
 The [uniform classification](supporting/extensions/linear.md) extends the result to all $0\le m\le Cn$ simultaneously, for fixed $C$. It includes the additional switch when $m-r(n-r)$ grows on the square-root scale.

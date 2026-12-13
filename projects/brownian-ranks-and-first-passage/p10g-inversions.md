@@ -1,5 +1,7 @@
 # Persistence of the inversion number
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r021.md)
+
 Start $N$ independent standard Brownian particles in increasing order and put
 $$
  I(t)=\sum_{i<j}\mathbf1_{\{X_i(t)>X_j(t)\}},\qquad
@@ -88,3 +90,11 @@ $$
 By symmetry, (1) bounds $\Xi(-z)$ between the negative logarithm of the complementary probability divided by $T+4$ and by $T$. First send $z\to\infty$, then $T\to\infty$, completing the proof.
 
 For thresholds outside the central window see the [lower regimes](supporting/inversions/hard.md), [upper regimes](supporting/inversions/upper.md) and [full reversal and its neighborhoods](p10h-reversal.md). See also [the source comparison](supporting/inversions/PRIOR.md).
+
+## Prior work and what is new
+
+* **Source.** [E. Ben-Naim (2010), *On the mixing of diffusing particles*, Phys. Rev. E 82, 061103](https://arxiv.org/abs/1010.2563): scaling variable $z=(m-\langle m\rangle)/\sigma$ with the steady-state mean (4) and variance (8) of the Mahonian law, the scaling form (27), the cone prediction $D_{2\beta}(-z)=0$ in (28) with $\beta(0)=1/2$, $\beta(-1)=1$, the tails (29), and the statements after Fig. 6 that simulations "strongly suggest" the cone scaling function is exact and that the mean passage time at $z=-1$ is infinite. [Ben-Naim and Krapivsky, arXiv:1306.2990](https://arxiv.org/abs/1306.2990), Eq. (51) and the discussion of Fig. 13, state that "the cone approximation predicts the exact scaling function". Both papers also state (Ben-Naim 2010, §VII) that the circular cone gives rigorous lower bounds for the exponents at every finite $N$ (Faber–Krahn type isoperimetry); granting convergence of the finite-$N$ cone values to (28), this already gives the non-strict inequality $\Xi(-z)\ge\Lambda(-z)$ once the limit exists.
+* **Ingredients that are not new.** The Hoeffding projection of Kendall's statistic onto single observations, Sheppard's quadrant formula, the triangular-array central limit theorem, Slepian's inequality, Gross's logarithmic Sobolev inequality, Pickands' theorem ([Michna, arXiv:0904.3832, Theorem 4](https://arxiv.org/abs/0904.3832)) with the classical value $H_1=1$, and the classical ordered-chamber exponent $N(N-1)/4$. The dimension-free transfer (1), the Gaussian energy comparison and the lattice transfer are taken from [the rank proof](p10c-rank-persistence.md).
+* **What this writeup adds.** A proof that the large-$N$ limit of the exponents in the central window exists and equals the persistence rate $\Xi(-z)$ of the Gaussian process with covariance $(6/\pi)\arcsin(e^{-|s|/2}/2)$; the strict bound $\Xi\ge\Lambda/J$ with $J\approx0.9692$, so the predicted function (28) is strictly too small everywhere and the mean passage time at $z=-1$ is finite for large $N$; the corrected tail constants $z^2/(8J)$ and $(\sqrt3/\pi)z\varphi(z)$ in place of (29); and, in the supporting notes, the lower-threshold regimes, the logarithmic upper tail and the relative Gaussian equivalent. The campaign review found no earlier proof of these statements (searches recorded in the [review report](../../review/reports/r021.md)).
+
+**Reproducibility.** The proof uses no computation and none is bundled. The constants $J\approx0.96920$, $1/(2J)\approx0.5159$ and $R'(0)=-\sqrt3/\pi$ were recomputed independently during the review.

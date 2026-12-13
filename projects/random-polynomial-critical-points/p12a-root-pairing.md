@@ -1,5 +1,7 @@
 # Nearest critical points of Weyl polynomials
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r043.md)
+
 For iid real or complex coefficients with $0<\mathbb E|X-\mathbb E X|^2<\infty$ write
 $$
  P_n(z)=\sum_{k=0}^n X_k(\sqrt n z)^k/\sqrt{k!}.
@@ -20,6 +22,16 @@ $$
  |z|^2\sqrt n\big(n(z-c)-1/\bar z\big),
 $$
 with limiting law $-U V/\bar U$, equal in distribution to $V$ by rotation invariance. These consequences follow by continuous mapping away from $U=0$.
+
+## Statement and scope
+
+Kabluchko and Seidel (arXiv:1807.02140v1, §4, pp. 7–9) consider three models with zeros asymptotically uniform on the unit disk: (a) $n$ independent uniform roots, (b) the Weyl polynomial above, (c) $\det(A_n-z\sqrt n)$ for an $n\times n$ matrix with iid entries. For each zero $Z_{k,n}$ let $\zeta_{k,n}$ be a nearest critical point. Their Conjecture 4.1 states that, "for all three models, under appropriate moment conditions", the measure $\nu_n$ with atoms $1/(n(Z_{k,n}-\zeta_{k,n}))$, normalised to a probability measure, converges in probability (in the weak topology) to the uniform law on the unit disk. Their Conjecture 4.2 is the Gaussian law of the marks $d_{k,n}$ of their (13) for model (a) only; after it they report that simulations suggest a heavy-tailed, non-normal limit for Weyl polynomials.
+
+What is established for P12a:
+
+- **Model (b), this file.** The theorem displayed at the top, for iid real or complex coefficients with $0<\mathbb E|X-\mathbb EX|^2<\infty$ (no other moment, density or mean condition). It gives Conjecture 4.1 for model (b) in the stronger joint form $(z,1/[n(z-c)])\to(U,\bar U)$, and the $\sqrt n$-scale fluctuation law $V$; explicitly $\Pr(|V|>r)=(1+2r^2)^{-2}$, so $\mathbb E|V|^2=1/2$ and $\mathbb E|V|^4=\infty$.
+- **Model (c), [companion note](supporting/weyl/char.md).** Conjecture 4.1 in the joint form $(z,R(z))\to(U,\bar U)$ for real iid entries, or complex iid entries with independent symmetric real and imaginary parts of variance $1/2$, in both cases centered with finite moments of all orders. This uses the bulk universality theorems of Maltsev–Osman (arXiv:2310.11429v5, Thm 2.2, (2.18)) and Osman (arXiv:2402.04071v3, Thm 2.2, (2.15)) as black boxes. No fluctuation law is claimed for model (c) here; for complex Ginibre see [P12b](p12b-ginibre-fluctuations.md).
+- **Model (a).** Conjectures 4.1 and 4.2 follow directly from O'Rourke and Williams (arXiv:1810.06781v1, Theorem 2.9; Theorem 2.8 in v3) by the short argument in the [companion note](supporting/weyl/char.md); no novelty is claimed for this case.
 
 ## Local fields
 
@@ -68,3 +80,17 @@ $$
 because each of at most $n$ roots is covered with probability at most $1/n$. Thus the counts and their product, whose expectation is $\mathbb E B_n^2\le1$, are uniformly integrable. Indeed each nonnegative variable converges in law to a variable of expectation one, forcing convergence of first moments by truncation. Consequently $\mathbb E B_n\to1$. By domination the test sums and their product converge in expectation. Hence $\mathbb E_u S_n(u)$ converges in mean square to $\mathbb E\phi(U,V)$ by the two independent limiting windows. The difference between this average and the desired normalized empirical integral is at most $\|\phi\|_\infty(1-B_n)$, tending to zero in mean. The same count argument applied to the multiple-root count in the window, which tends locally to zero, proves the negligible fraction assertion. A countable convergence-determining class gives weak convergence in probability.
 
 See the companion proofs for [iid matrices and independent roots](supporting/weyl/char.md) and [complex Ginibre fluctuations](p12b-ginibre-fluctuations.md).
+
+## Prior work and what is new
+
+- **Source of the question.** [Kabluchko and Seidel](https://arxiv.org/abs/1807.02140v1), §4: Conjecture 4.1 (all three models), Conjecture 4.2 (independent roots) and the remark after it on a heavy-tailed Weyl limit. Their Theorem 2.2 gives the fluctuation of the critical point next to one prescribed root in model (a).
+- **Independent roots.** [O'Rourke and Williams](https://arxiv.org/abs/1810.06781v1), Theorem 2.9 (Theorem 2.8 in v3), locate and give joint Gaussian fluctuations for the critical points next to several prescribed roots; model (a) of both conjectures follows from it.
+- **Pairing heuristics and conditional pairing.** [Dennis and Hannay](https://arxiv.org/abs/nlin/0209056) derive by a mean-field electrostatic argument, ignoring fluctuations, that in the chaotic analytic function and the Ginibre characteristic polynomial each zero far from the origin has a saddle at distance about $1/|z|$ radially inwards (unscaled coordinates); this is the leading-order content of Conjecture 4.1 for models (b), (c), without proof. [Hanin](https://arxiv.org/abs/1207.4734v1) computes zero–critical point correlations for Hermitian Gaussian (Shiffman–Zelditch) polynomials, and [Hanin](https://arxiv.org/abs/1305.6105v1) proves pairing for random polynomials and random meromorphic functions conditioned to vanish at a fixed point.
+- **Closest global result.** [Feng, arXiv:2606.09712](https://arxiv.org/abs/2606.09712) (June 2026) proves an empirical law of nearest zero–critical point distances for the Gaussian SU(2) polynomial, at leading order only and for a different model; it does not treat Weyl polynomials or random matrices.
+- **Tools.** Local convergence to the Gaussian entire function, Hurwitz's theorem and the (marked) Kac–Rice formula for Gaussian analytic functions are standard (see Hough, Krishnapur, Peres and Virág, *Zeros of Gaussian Analytic Functions and Determinantal Point Processes*, AMS 2009). Model (c) rests on the bulk universality of [Maltsev and Osman](https://arxiv.org/abs/2310.11429v5) and [Osman](https://arxiv.org/abs/2402.04071v3) and on the circular law (Tao–Vu).
+
+**What this writeup adds.** A proof of Conjecture 4.1 for Weyl polynomials under a finite second moment only, in the joint form with the root position, together with the identification of the $\sqrt n$-scale limit $V$ with density $4/(\pi(1+2|v|^2)^3)$ of the marks that Kabluchko and Seidel observed numerically to be heavy-tailed; and, in the companion note, a proof of Conjecture 4.1 for characteristic polynomials of iid matrices with all moments finite (complex case: independent symmetric components). The averaging step (uniform integrability from $B_n\le1$) avoids any moment bound on local zero counts. No earlier proof of either case was found (searches listed in the [review report](../../review/reports/r043.md)); this is a negative search result, not a priority claim.
+
+## Reproducibility
+
+The proof uses no computation, and nothing is bundled. Role: none.

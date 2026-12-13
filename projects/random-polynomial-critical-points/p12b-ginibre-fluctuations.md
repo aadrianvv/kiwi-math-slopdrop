@@ -1,5 +1,7 @@
 # Non-Gaussian fluctuations for complex Ginibre critical points
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r044.md)
+
 Let $A_n$ have independent standard complex Gaussian entries with $\mathbf E|A_{ij}|^2=1$. At every eigenvalue $z$ of $A_n/\sqrt n$ let $c$ denote its nearest characteristic-polynomial critical point, with any measurable tie rule. We prove weak convergence in probability
 $$
  \frac1n\sum_z\delta_{\left(z,\,\sqrt n\left(\frac1{n(z-c)}-\bar z\right)\right)}
@@ -20,7 +22,7 @@ $$
  K_n(v,w)=\sum_{j=0}^{n-1}\phi_j(v)\overline{\phi_j(w)},\qquad
  \phi_j(v)=\frac{v^j e^{-|v|^2/2}}{\sqrt{\pi j!}} .
 $$
-Write $K_\infty$ for the infinite series. We use standard determinantal process facts (see Hough, Krishnapur, Peres and Virág, *Zeros of Gaussian Analytic Functions and Determinantal Point Processes*, Chapters 4–5). The joint density follows from the complex Ginibre eigenvalue density by the Vandermonde determinant. The factorial intensities are the corresponding kernel determinants. Given one or two distinct tagged particles, the remaining process is determinantal with projection obtained by subtracting the projection onto the span of their kernel vectors. This reduced Palm formula follows immediately by dividing the joint intensities by the tag intensity and taking a Schur complement. These conditional laws describe uniformly chosen labels of the exchangeable points.
+Write $K_\infty$ for the infinite series. We use standard determinantal process facts (see Hough, Krishnapur, Peres and Virág, *Zeros of Gaussian Analytic Functions and Determinantal Point Processes*, Chapter 4 and §6.4; for Palm kernels of determinantal processes, Shirai and Takahashi, J. Funct. Anal. 205 (2003), as stated in [Osada and Shirai, Proposition 3.1](https://arxiv.org/abs/1406.3913v2)). The joint density follows from the complex Ginibre eigenvalue density by the Vandermonde determinant. The factorial intensities are the corresponding kernel determinants. Given one or two distinct tagged particles, the remaining process is determinantal with projection obtained by subtracting the projection onto the span of their kernel vectors. This reduced Palm formula follows immediately by dividing the joint intensities by the tag intensity and taking a Schur complement. These conditional laws describe uniformly chosen labels of the exchangeable points.
 
 Let $\mathcal X^0$ be the reduced Palm process at zero for $K_\infty$. Its intensity is $(1-e^{-|v|^2})/\pi$. Choose a smooth radial cutoff $\chi$ equal to one on the unit disk and zero outside radius two, with values in $[0,1]$. Define
 $$
@@ -96,8 +98,14 @@ Now let $r=t^{-3/4}$. For $\mathcal X^0$ the expected number $N_u$ of points of 
 
 Thus $\Pr(|W|>t)$ lies between the probabilities of a point inside $(t+b_t)^{-1}$ and inside $(t-b_t)^{-1}$, up to $o(t^{-4})$. Both are asymptotic to $1/(2t^4)$ by the first two factorial moments. This proves the theorem.
 
-## Scope
+## Prior work and what is new
+
+*Credits added by the verification campaign.* The limit field $W$ is, up to complex conjugation, the drift of the infinite Ginibre interacting Brownian motion at a tagged particle: [Osada (Probab. Theory Related Fields 2012), (2.13) and Lemma 7.2 (2)–(3)](https://arxiv.org/abs/1004.0301v2) shows that $\sum_{|x-y|<r}(x-y)/|x-y|^2$ converges in $L^2$ under the Ginibre Palm measure at $x$ as $r\to\infty$, and his Theorem 6.1 identifies it with the logarithmic derivative of the Ginibre field. Since $(x-y)/|x-y|^2=\overline{1/(x-y)}$, the existence of $W$ in §1–2 (with a smooth instead of a sharp cutoff) is that statement at $x=0$; §2 reproves it with a variance bound. In physics, the same quantity is the electric microfield at a test charge in the two-dimensional one-component plasma at $\Gamma=2$, whose distribution was studied by approximation schemes and Monte Carlo in [Alastuey, Iglesias, Lebowitz and Levesque, Phys. Rev. A 30 (1984) 2537](https://doi.org/10.1103/PhysRevA.30.2537) (abstract only consulted). For polynomials with independent uniform roots the analogue of the theorem has a Gaussian limit at scale $\sqrt{n/\log n}$ ([O'Rourke and Williams](https://arxiv.org/abs/1810.06781v3); see the [companion note](supporting/weyl/char.md)). What this note adds: the identification of the nearest-critical-point marks of complex Ginibre characteristic polynomials at bulk eigenvalues with this Palm field at scale $\sqrt n$, the empirical limit law, the exact tail $\Pr(|W|>t)\sim 1/(2t^4)$, and hence that no normalization gives the Gaussian limit suggested after Kabluchko–Seidel's Conjecture 4.2 for this model. The campaign found no earlier statement of the fluctuation law or of the tail.
 
 [Dennis and Hannay (2002)](https://arxiv.org/abs/nlin/0209056) use an electrostatic approximation to study surplus saddle intensity. That density difference and the displacement fluctuation tail above are different statistics. The Ginibre field and Palm process are classical. We propose the empirical fluctuation law and its exact tail here. Additional searches of both repositories, DataCite, zbMATH, GitHub README results and Zenodo using Ginibre, electric field, logarithmic derivative, pairing, critical points and Palm turned up no matching law. These searches are incomplete.
 
 The [functional comparison proof](supporting/weyl/universal.md) extends the fluctuation law to independent entries matching the first four complex Gaussian moments in real coordinates under explicit tail and independence conditions.
+
+## Reproducibility
+
+The proof is analytic and uses no computation (status ⬜). The verification campaign checked the integrated kernel identity of §2 numerically (exact coefficient expansion and quadrature, $n=5,20,60$); that check is not bundled and the proof does not depend on it.

@@ -1,5 +1,7 @@
 # The lower tail of the origin ranks and hitting a high-dimensional orthant
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r017.md)
+
 Use the [origin problem](p10c-rank-persistence.md). Failure occurs as soon as the number of positive coordinates is at most $m=n-1$. Put
 $$
  p_N=\Pr(\operatorname{Bin}(N,1/2)\le m),\qquad
@@ -16,6 +18,8 @@ $$
               \beta_1(N)\sim K(1)\,N^2 2^{-N}.
 $$
 The corresponding first spherical Dirichlet eigenvalue is asymptotic to $2K(1)N^3 2^{-N}$ by the standard cone relation $\lambda_1=2\beta(2\beta+N-2)$. See [Humbert and Raschel, Theorem 1](https://arxiv.org/abs/2411.17023) for earlier bounds on this eigenvalue. The exponential rate in $N$ was already known. The equivalent and the full rank range are the targets here.
+
+*Statement in full (verification campaign).* Let $B_1,\dots,B_N$ be independent standard Brownian motions started at a fixed point with at least $n\ge1$ positive coordinates. The survival exponent $\beta_n(N)$ is defined by $\Pr\{\text{at least } n \text{ of } B_1(s),\dots,B_N(s) \text{ are positive for all } s\le t\}=t^{-\beta_n(N)+o(1)}$ as $t\to\infty$ at fixed $N$; it does not depend on the interior starting point ([P10c, §1](p10c-rank-persistence.md#1-a-dimension-free-transfer)). Put $m=n-1$. The theorem concerns any sequence $(N,m)$ with $N\to\infty$, $h=1-2m/N>0$, $D=Nh^2\to\infty$ and $h\to h_0\in[0,1]$; equivalently $(N/2-m)/\sqrt N\to\infty$, the whole lower tail beyond the $\sqrt N$ window treated in [P10c](p10c-rank-persistence.md). The constant is $K(h_0)=\lim_{L\to\infty}H(L)/L\in(0,\infty)$, with $H$ given by (3) for $h_0>0$ and by (4) for $h_0=0$, so $K(0)=4\mathcal H_{1/2}/\pi^2$ with $\mathcal H_{1/2}=\lim_{T\to\infty}T^{-1}\mathbf E\exp\sup_{t\le T}(\sqrt2B_{1/4}(t)-\sqrt t)$ the Pickands constant of index $1/2$. No continuity of $K$ in $h_0$ is claimed. The case $n=1$ is the first time all coordinates are negative (open or closed orthant give the same time almost surely), the problem of [Humbert and Raschel, (1)](https://arxiv.org/pdf/2411.17023#page=1), whose exponent $p_N/2$ in their (2) is $\beta_1(N)$. In the source's notation [Ben-Naim and Krapivsky (2010), §V](https://arxiv.org/abs/1009.0239), $\beta_n(N)$ is the exponent of $S_n(t)$, and the regime here is $z=(n-N/2)/\sqrt N\to-\infty$ jointly with $N$; for $n=1$ the source's cone approximation predicts $\beta_1\sim e^{-CN}$ with $C=-\ln\sin\tfrac12\approx0.735$ (its Eq. (21)).
 
 ## 1. Short windows
 
@@ -161,3 +165,11 @@ See also the [uniform relative estimate for the orthant](supporting/ranks/orthan
 For the associated occupation problem see [the uniform profile](p10e-occupation-times.md).
 
 The same constant $K(1)$ governs [first reversal of particle order](p10h-reversal.md). A [test on the faces](supporting/inversions/separate.md) gives $K(1)\ge 1/(\pi^2/2+\pi)$.
+
+## Prior work and what is new
+
+* **Orthant case.** [Humbert and Raschel, *On the first hitting time of a high-dimensional orthant*, arXiv:2411.17023, Theorem 1 and Corollary 2](https://arxiv.org/pdf/2411.17023#page=2), Electron. Commun. Probab. 30 (2025), [doi:10.1214/25-ECP688](https://doi.org/10.1214/25-ECP688), prove $\log\lambda_1/N\to\log\tfrac12$ and $cN2^{-N}\le\lambda_1\le CN^3 2^{-N}$ for the Dirichlet eigenvalue of the complement of the orthant on the sphere, and $p_N\sim\lambda_1/N$. In the notation here this is $c'2^{-N}\le\beta_1(N)\le C'N^22^{-N}$. The theorem above shows that their upper order is the true one and identifies the limiting coefficient $K(1)$. Their introduction (p. 3) lists the joint limit $N,t\to\infty$ as an open problem; §5 treats it for deterministic starts in a fixed compact subset of $(0,\infty)$, and the [supporting orthant note](supporting/ranks/orthant.md) for all nonnegative starts. Their Theorem 1 already shows that the rate $C=-\ln\sin\tfrac12$ of the cone prediction (21) of [Ben-Naim and Krapivsky (2010)](https://arxiv.org/abs/1009.0239) is not the true rate $\ln2$.
+* **Ingredients that are not new.** The cone relation $\lambda_1=2\beta(2\beta+N-2)$ is (3) of Humbert and Raschel, from [Bañuelos and Smits (1997)](https://doi.org/10.1007/s004400050111) and DeBlassie (1987). The sign-change probability $q$ is Sheppard's quadrant formula; the limit (4) is the classical Pickands constant of index $1/2$ ([Pickands (1969)](https://doi.org/10.1090/S0002-9947-1969-0250367-X)); Bernstein's and the bounded-differences inequalities, Pinsker's inequality and Fekete's subadditivity lemma are standard. The transfer between exponents and finite-time stationary survival is [P10c, §1](p10c-rank-persistence.md#1-a-dimension-free-transfer).
+* **What this writeup adds.** The equivalent $\beta_n(N)\sim K(h_0)D^2p_N$ throughout the lower tail of the origin problem, with $K(h_0)$ given by a Poisson cloud of sign-changing Brownian paths for $h_0>0$ and by $4/\pi^2$ times the Pickands constant $\mathcal H_{1/2}$ for $h_0=0$; in particular $\beta_1(N)\sim K(1)N^22^{-N}$ and $\lambda_1\sim2K(1)N^32^{-N}$ for the orthant; and the joint time–dimension limit (8). The campaign review found no earlier statement of these equivalents (searches in the [report](../../review/reports/r017.md#5-prior-work)). The value of $K(1)$ is not determined.
+
+**Reproducibility.** The proof uses no computation and none is bundled.
