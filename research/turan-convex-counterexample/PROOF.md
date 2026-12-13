@@ -151,6 +151,8 @@ The same argument works for every even $N\ge128$, with constants allowed to depe
 
 The [companion proof](OPEN-DENSE.md) strengthens this to open-dense failure in each dimension $d\ge2$.
 
+The [complete planar classification](ALL-POLYGONS.md) covers every centrally symmetric convex polygon: equality holds exactly for parallelograms and centrally symmetric hexagons.
+
 ## References
 
 1. M. N. Kolountzakis and Sz. Gy. Révész, [On a problem of Turán about positive definite functions](https://arxiv.org/pdf/math/0204086#page=2), §0, especially the discussion of non-Turán domains on p. 2.
