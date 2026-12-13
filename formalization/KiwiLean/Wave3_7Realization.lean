@@ -23,6 +23,7 @@ theorem realize_requests_with_charts (d : ℕ) (grafts : List (GraftRequest (Hos
       (∀ i : Fin cuts.length, ∃ (L : LatticeLinearEquiv (HostAxis d)) (t : HostAxis d → ℤ),
         IsExposed ℝ K (L.place t '' graftSection (cutHeightOn (HostAxis d) p)
           (closedOrthant (HostAxis d)) (cuts.get i))) ∧
+      Nonempty (RequestTrace grafts cuts p K) ∧
       ∀ k : ℕ, 0<k →
       ((dilatedLattice k K).ncard:ℚ) = B.eval (k:ℚ) +
         (grafts.map fun g => ((dilatedLattice k g.1).ncard:ℚ)).sum -
@@ -66,14 +67,14 @@ theorem realize_requests_with_charts (d : ℕ) (grafts : List (GraftRequest (Hos
   have outside {x} (hx : x∈G) (s : I) :
       x ∉ requestedNeighborhood grafts cuts p chart apex s :=
     fun h => Set.disjoint_left.mp (hdis (idx s)) hx (incl s h)
-  obtain ⟨K,hcv,hr,_,hkeep,hsites,hfacets,B,hB⟩ := realize_graft_and_cut_requests_with_charts P
+  obtain ⟨K,hcv,hr,_,hkeep,hsites,hfacets,htrace,B,hB⟩ := realize_graft_and_cut_requests_with_charts P
     (lowerChainHost_integral ..) (lowerChainHost_convex ..) grafts cuts p hp
     (fun i => hm _ (List.get_mem ..)) chart apex (fun s => lowerChainHost_in_orthant d N T (site s))
     inside disjoint x₀ (hG hx₀) (outside hx₀)
   have gsub : G⊆K := fun x hx => hkeep x (hG hx) (outside hx)
   exact ⟨K,B,fun i => chart (.inl i),fun i => apex (.inl i),
     hr,hcv,⟨x₀,interior_maximal gsub hopen hx₀⟩,hsites,
-    fun i => ⟨chart (.inr i),apex (.inr i),hfacets i⟩,hB⟩
+    (fun i => ⟨chart (.inr i),apex (.inr i),hfacets i⟩),htrace,hB⟩
 
 /-- Count-only projection of the same disjoint assembly. -/
 theorem realize_requests (d : ℕ) (grafts : List (GraftRequest (HostAxis d)))
@@ -83,7 +84,7 @@ theorem realize_requests (d : ℕ) (grafts : List (GraftRequest (HostAxis d)))
       ((dilatedLattice k K).ncard:ℚ) = B.eval (k:ℚ) +
         (grafts.map fun g => ((dilatedLattice k g.1).ncard:ℚ)).sum -
         (cuts.map fun m => (Nat.card (StrictCut (Fintype.card (HostAxis d)) p (m*k)):ℚ)).sum := by
-  obtain ⟨K,B,_,_,hr,hcv,hint,_,_,hB⟩ := realize_requests_with_charts d grafts cuts p hp hm
+  obtain ⟨K,B,_,_,hr,hcv,hint,_,_,_,hB⟩ := realize_requests_with_charts d grafts cuts p hp hm
   exact ⟨K,B,hr,hcv,hint,hB⟩
 
 #print axioms realize_requests_with_charts

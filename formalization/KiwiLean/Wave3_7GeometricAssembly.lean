@@ -1,5 +1,5 @@
 import KiwiLean.Wave3_7ChartCut
-import KiwiLean.Wave3_7ChartGraft
+import KiwiLean.Wave3_7GeneratorTrace
 import Mathlib.Data.List.OfFn
 import Mathlib.Analysis.Convex.Exposed
 import Mathlib.Topology.Algebra.Module.FiniteDimension
@@ -27,6 +27,31 @@ def requestedNeighborhood (grafts : List (Σ Q : Set (J → ℝ), PreparedOrthan
     (chart (.inr i)).place (apex (.inr i)) ''
       graftCorner (cutHeightOn J p) (closedOrthant J) (cuts.get i)
 
+/-- Geometric provenance of a realization on one integral host. The positions
+in the two request lists identify all potentially nonintegral generators. -/
+structure RequestTrace
+    (grafts : List (Σ Q : Set (J → ℝ), PreparedOrthantGraft Q)) (cuts : List ℕ)
+    (p : ℕ) (K : Set (J → ℝ)) where
+  host : Set (J → ℝ)
+  chart : Fin grafts.length ⊕ Fin cuts.length → LatticeLinearEquiv J
+  apex : Fin grafts.length ⊕ Fin cuts.length → J → ℤ
+  integral : IsIntegralPolytope host
+  subset : K ⊆ host
+  disjoint : ∀ s t, s ≠ t → Disjoint (requestedNeighborhood grafts cuts p chart apex s)
+    (requestedNeighborhood grafts cuts p chart apex t)
+  keep : ∀ x ∈ host, (∀ s, x ∉ requestedNeighborhood grafts cuts p chart apex s) → x ∈ K
+  cap_near : ∀ i : Fin grafts.length,
+    let g := (grafts.get i).2
+    (chart (.inl i)).place (apex (.inl i)) '' graftCap g.height g.freeRegion g.baseHeight ⊆
+      requestedNeighborhood grafts cuts p chart apex (.inl i)
+  generated : ∀ A : Set (J → ℝ), range (castPoint (J := J)) ⊆ A →
+    (∀ i : Fin grafts.length,
+      let g := (grafts.get i).2
+      GeneratedIn ((chart (.inl i)).place (apex (.inl i)) '' graftCap g.height g.freeRegion g.baseHeight) A) →
+    (∀ i : Fin cuts.length, GeneratedIn ((chart (.inr i)).place (apex (.inr i)) ''
+      graftSection (cutHeightOn J p) (closedOrthant J) (cuts.get i)) A) →
+    GeneratedIn K A
+
 /-- With disjoint fitted corner charts in a common lattice host, a convex
 rational polytope realizes the exact prescribed signed list of counts,
 modulo an ordinary polynomial. Every unused host point is retained. -/
@@ -52,6 +77,7 @@ theorem realize_graft_and_cut_requests_with_charts
         K ∩ O = (L.place t '' graftCap D.height D.freeRegion D.baseHeight) ∩ O) ∧
       (∀ i : Fin cuts.length, IsExposed ℝ K ((chart (.inr i)).place (apex (.inr i)) ''
         graftSection (cutHeightOn J p) (closedOrthant J) (cuts.get i))) ∧
+      Nonempty (RequestTrace grafts cuts p K) ∧
       ∃ B : ℚ[X], ∀ k : ℕ, 0 < k → ((dilatedLattice k K).ncard : ℚ) = B.eval (k : ℚ) +
         (grafts.map fun g => ((dilatedLattice k g.1).ncard : ℚ)).sum -
           (cuts.map fun m => (Nat.card (StrictCut (Fintype.card J) p (m*k)) : ℚ)).sum := by
@@ -109,7 +135,7 @@ theorem realize_graft_and_cut_requests_with_charts
   obtain ⟨hKc,hKr,hKsub,C,hgrafts⟩ := graft_family_count
     h₀ graftList gd P hPc hPr hsub local_eq anchor haP (above ha fun i => hfar (.inl i))
   obtain ⟨A,hA⟩ := h₀.count
-  refine ⟨graftFamily graftList P,hKc,hKr,hKsub.trans hsub,?_,?_,?_,A+C,?_⟩
+  refine ⟨graftFamily graftList P,hKc,hKr,hKsub.trans hsub,?_,?_,?_,?_,A+C,?_⟩
   · intro x hx hxN
     apply graftFamily_keeps graftList (hkeep x hx (by
       intro c hc
@@ -178,6 +204,34 @@ theorem realize_graft_and_cut_requests_with_charts
       obtain ⟨z,hz,rfl⟩ := s.cover (hsub (hKsub hx))
       rw [AffineEquiv.symm_apply_apply] at eq
       exact ⟨z,⟨hz,eq⟩,rfl⟩
+  · refine ⟨{
+      host := P₀
+      chart := chart
+      apex := apex
+      integral := h₀
+      subset := hKsub.trans hsub
+      disjoint := hdisj
+      keep := ?_
+      cap_near := ?_
+      generated := ?_ }⟩
+    · intro x hx hxN
+      apply graftFamily_keeps graftList (hkeep x hx (by
+        intro c hc
+        obtain ⟨i,rfl⟩ := List.mem_ofFn.mp hc
+        exact hxN (.inr i)))
+      exact above hx (fun i => hxN (.inl i))
+    · intro i
+      exact image_mono (grafts.get i).2.capInCorner
+    · intro W hW hCg hCs
+      have hPg : GeneratedIn P W := cutFamily_generators h₀ hconv cutList cd W hW (by
+        intro t ht
+        obtain ⟨i,rfl⟩ := List.mem_ofFn.mp ht
+        exact hCs i)
+      apply graftFamily_generators graftList gd W hW hPc hsub hPg
+        (fun s hs ↦ (local_eq s hs).symm ▸ inter_subset_left)
+      intro s hs
+      obtain ⟨i,rfl⟩ := List.mem_ofFn.mp hs
+      exact (chart_cap_eq ..).symm ▸ hCg i
   · intro k hk
     have heG : (graftList.map fun s => s.capCount k).sum =
         (grafts.map fun g => ((dilatedLattice k g.1).ncard : ℚ)).sum := by
@@ -221,7 +275,7 @@ theorem realize_graft_and_cut_requests
       ∃ B : ℚ[X], ∀ k : ℕ, 0 < k → ((dilatedLattice k K).ncard : ℚ) = B.eval (k : ℚ) +
         (grafts.map fun g => ((dilatedLattice k g.1).ncard : ℚ)).sum -
           (cuts.map fun m => (Nat.card (StrictCut (Fintype.card J) p (m*k)) : ℚ)).sum := by
-  obtain ⟨K,hKc,hKr,hKsub,hkeep,_,_,B,hB⟩ := realize_graft_and_cut_requests_with_charts
+  obtain ⟨K,hKc,hKr,hKsub,hkeep,_,_,_,B,hB⟩ := realize_graft_and_cut_requests_with_charts
     P₀ h₀ hconv grafts cuts p hp hM chart apex cover inside hdisj anchor ha hfar
   exact ⟨K,hKc,hKr,hKsub,hkeep,B,hB⟩
 

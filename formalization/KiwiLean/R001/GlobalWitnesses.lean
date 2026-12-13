@@ -32,6 +32,7 @@ theorem realize_requests_preserves_witnesses (d : ℕ) (grafts : List (GraftRequ
       (∀ i : Fin cuts.length, ∃ (L : LatticeLinearEquiv (HostAxis d)) (t : HostAxis d → ℤ),
         IsExposed ℝ K (L.place t '' graftSection (cutHeightOn (HostAxis d) p)
           (closedOrthant (HostAxis d)) (cuts.get i))) ∧
+      Nonempty (RequestTrace grafts cuts p K) ∧
       ∀ i : Fin grafts.length,
         let D := (grafts.get i).2
         ∀ F : Set (HostAxis d → ℝ),
@@ -44,8 +45,8 @@ theorem realize_requests_preserves_witnesses (d : ℕ) (grafts : List (GraftRequ
                 ((fun x ↦ (k:ℝ) • x) '' E)) ↔
               (∃ z : HostAxis d → ℤ, castPoint z ∈ affineSpan ℝ
                 ((fun x ↦ (k:ℝ) • x) '' F)) := by
-  obtain ⟨K,B,L,t,hK,hcv,hi,hsite,hcuts,hB⟩ := realize_requests_with_charts d grafts cuts p hp hm
-  refine ⟨K,B,hK,hcv,hi,hB,hcuts,?_⟩
+  obtain ⟨K,B,L,t,hK,hcv,hi,hsite,hcuts,htrace,hB⟩ := realize_requests_with_charts d grafts cuts p hp hm
+  refine ⟨K,B,hK,hcv,hi,hB,hcuts,htrace,?_⟩
   intro i
   dsimp only
   intro F hF hclosed hbelow
