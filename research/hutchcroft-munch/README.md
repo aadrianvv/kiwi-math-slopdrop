@@ -43,7 +43,7 @@ The [79-regular example](doubling/regular-seam.md) shows that the obstruction pe
 
 A [finite-radius rigidity estimate](coupling/gradient-rigidity.md) bounds the Laplacian at a vertex by the gradient dissipation of routed optimal couplings on nearby edges. A parabolic variance identity is also available. Transferring this all-directions estimate to dissipation along one transported-edge process is **not proved**.
 
-A local alternative that retains the hereditary layering can repair the drift comparison on retained vertices by subtracting the transition mass of missing same-layer neighbors. Reinjecting that mass locally at the receiving vertices need not preserve monotonicity: on a cycle with seven vertices in cyclic order, root (0) and retained set ({0,1,2,3}), the outward edge (5\to4) has neither endpoint in the retained set. Neither endpoint has a parent in it, whereas the horizontal inflows are (0) and (1/2), respectively. Reweighting actual parental inflow cannot repair that comparison. This obstructs one local modification, not pointwise diffusion.
+A local alternative that retains the hereditary layering can repair the drift comparison on retained vertices by subtracting the transition mass of missing same-layer neighbors. Reinjecting that mass locally at the receiving vertices need not preserve monotonicity: on a cycle with seven vertices in cyclic order, root $0$ and retained set $\{0,1,2,3\}$, the outward edge $5\to4$ has neither endpoint in the retained set. Neither endpoint has a parent in it, whereas the horizontal inflows are $0$ and $1/2$, respectively. Reweighting actual parental inflow cannot repair that comparison. This obstructs one local modification, not pointwise diffusion.
 
 ## Finite checks
 
