@@ -137,11 +137,18 @@ expected cell counts have a limiting exponent. That exponent bounds
 both weak and strict walk subsequence counts from above, in expectation
 and almost surely. A matching lower bound and the attained Brownian
 dimension remain outside this formalization.
+[Covariance invariance](KiwiLean/P5d/CanonicalBrownian.lean) checks that
+the comparison law depends only on the increment covariance matrix.
+[Finite Gaussian expectations](KiwiLean/P5d/FiniteGaussian.lean) identify
+the sampled integer Gaussian walk with finite-dimensional Gaussian
+integrals. [The two-sided transfer](KiwiLean/P5d/TwoSided.lean) proves both
+walk exponent limits conditional on the sharp Gaussian gap certificates;
+the sharpness hypothesis itself is still open in Lean.
 
 ```bash
 lake build KiwiLean.P5d.CellMoment KiwiLean.P5d.DiscreteBlocks
 lake build KiwiLean.P5d.ResidualTail KiwiLean.P5d.DisjointBlocks KiwiLean.P5d.TailMoment
-lake build KiwiLean.P5d.IIDUpper
+lake build KiwiLean.P5d.IIDUpper KiwiLean.P5d.FiniteGaussian KiwiLean.P5d.TwoSided
 lake env lean -DwarningAsError=true KiwiLean/P5d/IIDUpper.lean
 ```
 
