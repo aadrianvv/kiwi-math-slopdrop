@@ -24,6 +24,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Baran: polynomial gradients and convex bodies](baran-convex-bodies/PROOF.md) | Exact convex-body gradient bound and [interior equilibrium density for general real compact sets](baran-convex-bodies/GENERAL-COMPACTA.md). |
 | [Kalai: acyclicity of a neutral voting rule](kalai-acyclic/PROOF.md) | Counterexample to majority maximization in the stated model. |
 | [Kim–Pikhurko–Spencer–Verbitsky: sparse random graph depth](first-order-graph-depth/PROOF.md) | Logarithmic first-order definition depth throughout the full polynomial-degree range, and [sharp iterated-logarithmic depth with three alternations at fixed rational exponents](first-order-graph-depth/RATIONAL-DEPTH.md). |
+| [Pikhurko–Spencer–Verbitsky: alternation gaps](first-order-alternation-gaps/PROOF.md) | No recursive depth bound between any two adjacent fixed quantifier-alternation levels, even with finite comparison graphs. |
 | [Pikhurko–Verbitsky: shortest first-order graph descriptions](first-order-graph-length/PROOF.md) | Sharp typical and worst-case lengths, including the tradeoff with quantifier depth and variable width. |
 | [Woods: MSO on random mappings](woods-mso-mappings/PROOF.md) | Complete polynomial-rate spectrum with effective rational powers and logarithms. |
 | [Lynch: sparse first-order probabilities](lynch-extended-convergence/PROOF.md) | Full expansions, with separate treatment of exponentially rare sentences. |
