@@ -36,6 +36,17 @@ The [first-passage estimate](KiwiLean/P5a/Blocks.lean) also gives
 [tightness in both directions](KiwiLean/P5a/Mean.lean) relative to the mean.
 [Sign symmetry](KiwiLean/P5a/Symmetry.lean) alone gives a lower bound of √n.
 
+[The sharp upper theorem](KiwiLean/P5a/FineSharp.lean) gives an expected-length
+upper bound of order $\sqrt n (\log n)^{3/2}$ for arbitrary centered
+finite-variance walks. It gives the stronger upper bound
+$\sqrt n (\log n)^{3/4}$ for laws admitting a summable density envelope.
+This does not complete the matching general lower bound or the sharper
+upper bound under the general spread-out hypothesis.
+
+```bash
+lake build KiwiLean.P5a.FineSharp
+```
+
 The [spread-out lower reduction](KiwiLean/P5a/SpreadLower.lean) transfers a
 lower estimate for bounded-density laws to centered finite-variance laws
 having an absolutely continuous component in some convolution power.
