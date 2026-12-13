@@ -101,8 +101,19 @@ now constructs the sharp Gaussian gap certificates from the walk
 assumptions. [The fixed-covariance theorem](KiwiLean/P5d/CanonicalExponent.lean)
 proves equality of the strict and weak walk exponents with the Brownian
 cell-count exponent, in expectation and almost surely, for every centered
-iid walk with finite second moments and positive-definite covariance. The
-attained Brownian dimension and the high-dimensional equivalent are not
+iid walk with finite second moments and positive-definite covariance.
+[Compact attainment](KiwiLean/P5d/AttainedExponent.lean) checks that the
+same exponent is the greatest Hausdorff dimension for strict and weak
+Brownian restrictions, attained by one compact set with each coordinate
+strictly increasing. [The high-dimensional theorem](KiwiLean/P5d/HighDimension.lean)
+checks $d\gamma(I_d)\to1$, including a realization of the signed-axis walk
+and the corresponding almost-sure and mean exponent bounds.
+[Finite Gaussian approximation](KiwiLean/P5d/CanonicalApproximation.lean)
+checks the stated $O(\log m/m)$ error for the continuous cells and the strict
+and weak integer Gaussian samples. [The Gaussian walk theorem](KiwiLean/P5d/GaussianLogLog.lean)
+checks the $O(\log\log n)$ error for both orders in expectation and almost
+surely for Gaussian increments. The unrestricted exponential-moment
+strengthening (in particular its log-log rate for signed-axis walks) is not
 included in this checkpoint.
 [Covariance invariance](KiwiLean/P5d/CanonicalBrownian.lean) checks that
 the comparison law depends only on the increment covariance matrix.
@@ -125,8 +136,7 @@ lake build KiwiLean.P5d.CellMoment KiwiLean.P5d.DiscreteBlocks
 lake build KiwiLean.P5d.ResidualTail KiwiLean.P5d.DisjointBlocks KiwiLean.P5d.TailMoment
 lake build KiwiLean.P5d.IIDUpper KiwiLean.P5d.FiniteGaussian KiwiLean.P5d.TwoSided
 lake env lean -DwarningAsError=true KiwiLean/P5d/IIDUpper.lean
-lake build KiwiLean.P5d.CanonicalExponent
-lake env lean -DwarningAsError=true KiwiLean/P5d/CanonicalExponent.lean
+bash replays/check-p5d.sh
 ```
 
 ## P5e strict planar bounds (partial)
