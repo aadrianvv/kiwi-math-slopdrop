@@ -136,12 +136,17 @@ constructions](KiwiLean/P6b/TwoPartCandidates.lean) and the [loss bound for
 selected edges](KiwiLean/P6b/TwoPartEdgeCost.lean) are checked. The latter uses
 the [pair-polytope volume bound](KiwiLean/P6b/PairSweepTheorem.lean), which is
 [strict for disjoint edges](KiwiLean/P6b/PairSweepStrict.lean).
-The exact nonzero rounding-phase formulas and eventual optimizer lists
-remain outside this formalization.
+[Phase constructions](KiwiLean/P6b/TwoPartMaxima.lean) for two parts and
+[profile constructions](KiwiLean/P6b/ProfileLower.lean) for three or more
+parts now give the candidate bounds for both actual poset extrema.
+The [factorial upper estimate](KiwiLean/P6b/SpreadUpper.lean) checks the
+large-class correction under its explicit mass and collision hypotheses.
+Matching asymptotic upper bounds for arbitrary configurations and the
+eventual optimizer lists remain outside this formalization.
 
 ```bash
 lake build KiwiLean.P6b.SharpWitness KiwiLean.P6b.IrrationalNonconvergence KiwiLean.P6b.Reciprocal
-lake build KiwiLean.P6b.TwoPartCandidates KiwiLean.P6b.TwoPartEdgeCost
+lake build KiwiLean.P6b.TwoPartMaxima KiwiLean.P6b.TwoPartEdgeCost KiwiLean.P6b.ProfileLower
 ```
 
 ## P6c Fishburn–Trotter extremizers
