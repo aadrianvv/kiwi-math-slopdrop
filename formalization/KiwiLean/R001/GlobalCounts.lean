@@ -267,7 +267,7 @@ private theorem strict_cut_list (d p : ℕ) (hp : 0 < p) (R : List ℕ) (mult : 
 a face forcing each prescribed lower index, and a facet for every positive
 sawtooth weight. Conversely, every face meets the lattice in its affine
 span at every multiple of the requested index of its dimension. -/
-theorem convex_count_with_index_witnesses (d : ℕ) (hd : 0 < d)
+theorem convex_count_with_index_witnesses_mode (b : Bool) (d : ℕ) (hd : 0 < d)
     (m : ℕ → ℕ) (hm : ∀ j, 0 < m j)
     (chain : ∀ j i, j ≤ i → m i ∣ m j)
     (target : Profile) (hperiod : ∀ j, Function.Periodic (target j) (m j))
@@ -276,6 +276,7 @@ theorem convex_count_with_index_witnesses (d : ℕ) (hd : 0 < d)
     (hfacet : ∀ k, target d k = -∑ r ∈ Ico 1 (m d), c r * facetFraction (m d) r k) :
     ∃ (K : Set (HostAxis (d-1) → ℝ)) (B : ℚ[X]) (N : ℕ),
       IsRationalPolytope K ∧ Convex ℝ K ∧ (interior K).Nonempty ∧ 0 < N ∧
+      (b = true → ∃ w : HostAxis (d-1) → ℤ, centralReflect (2 • w) '' K = K) ∧
       (∀ k : ℕ, 0 < k → ((dilatedLattice k K).ncard:ℚ) = B.eval (k:ℚ) +
         (N:ℚ) * (∑ j ∈ range (d+1), (k:ℚ)^j * target j k)) ∧
       (∀ i < d, 2 ≤ m i →
@@ -320,9 +321,11 @@ theorem convex_count_with_index_witnesses (d : ℕ) (hd : 0 < d)
     change a ∈ cs
     rw [← (List.mem_replicate.mp hxs).2]
     exact hax
-  obtain ⟨K,B,hK,hcv,ho,hB,hfacets,⟨trace⟩,hw⟩ := realize_requests_preserves_witnesses (d-1)
+  obtain ⟨K,B,hK,hcv,ho,hsym,hB,hfacets,⟨trace⟩,hw⟩ := realize_requests_preserves_witnesses_mode b (d-1)
     (gs ++ copies D ms) (copies D cs) (m d) (hm d) ha
-  refine ⟨K,B+Q+C (D:ℚ)*(A+S),D*N₀,hK,hcv,ho,Nat.mul_pos hD hC,?_,?_,?_,?_⟩
+  let multGeom := geometryMultiplicity b
+  refine ⟨K,B+C (multGeom:ℚ)*(Q+C (D:ℚ)*(A+S)),multGeom*(D*N₀),
+    hK,hcv,ho,Nat.mul_pos (geometryMultiplicity_pos b) (Nat.mul_pos hD hC),hsym,?_,?_,?_,?_⟩
   · intro k hk
     have hg := hQ k hk
     simp only [netCount,List.map_nil,List.sum_nil,sub_zero] at hg
@@ -335,10 +338,18 @@ theorem convex_count_with_index_witnesses (d : ℕ) (hd : 0 < d)
     simp only [List.map_append,List.sum_append,copies_sum] at hcount
     change ((dilatedLattice k K).ncard:ℚ) = _ at hcount
     rw [show Fintype.card (HostAxis (d-1)) = d+1 from hJ] at hcount
-    rw [hg,ht] at hcount
-    simp only [eval_add,eval_mul,eval_C]
+    have combo :
+        (gs.map fun g ↦ ((dilatedLattice k g.1).ncard:ℚ)).sum +
+          (D:ℚ)*(ms.map fun g ↦ ((dilatedLattice k g.1).ncard:ℚ)).sum -
+          (D:ℚ)*(cs.map fun m' ↦ (Nat.card (StrictCut (d+1) (m d) (m'*k)):ℚ)).sum =
+        Q.eval (k:ℚ) + (D:ℚ)*(A.eval (k:ℚ) + S.eval (k:ℚ)) + ((D*N₀:ℕ):ℚ)*profileEval d k target := by
+      rw [hg,ht]
+      linarith only [hprofiles,congrArg (fun z : ℚ ↦ (D:ℚ)*z) hs]
+    rw [hcount,combo]
+    simp only [eval_add,eval_mul,eval_C,Nat.cast_mul]
     change _ = _ + _ * profileEval d k target
-    linarith only [hcount,hprofiles,congrArg (fun z : ℚ ↦ (D:ℚ)*z) hs]
+    dsimp only [multGeom]
+    ring
   · intro i hi hp
     have hiI : i ∈ I := mem_filter.mpr ⟨mem_range.mpr hi,hp⟩
     obtain ⟨g,hg,hmark⟩ := hMs i (mem_toList.mpr hiI)
@@ -380,11 +391,11 @@ theorem convex_count_with_index_witnesses (d : ℕ) (hd : 0 < d)
         simpa using Nat.dvd_sub hdiv h
 
   · intro j hj F hF hn hdim k hk
-    let G := gs ++ copies D ms
+    let G := doubledIf b (gs ++ copies D ms)
     have hg : ∀ a : Fin G.length, HasCapGenerators d m (G.get a) := by
       intro a
       have ha' : G.get a ∈ G := List.get_mem ..
-      rcases List.mem_append.mp ha' with hm' | hm'
+      rcases List.mem_append.mp ((mem_doubledIf b _ _).mp ha') with hm' | hm'
       · exact hgs _ hm'
       · obtain ⟨xs,hxs,hx⟩ := List.mem_flatten.mp hm'
         exact hms _ ((List.mem_replicate.mp hxs).2 ▸ hx)
@@ -393,13 +404,48 @@ theorem convex_count_with_index_witnesses (d : ℕ) (hd : 0 < d)
     let cap (a : Fin G.length) : CapGenerators (G.get a).1 (dim a) (den a) :=
       (hg a).choose_spec.2.choose_spec.2.some
     let _ : Nonempty J := Fintype.card_pos_iff.mp (by omega)
-    apply trace_upper_index G (copies D cs) (m d) (hm d) ha trace dim den cap hF hn k
+    apply trace_upper_index G (doubledIf b (copies D cs)) (m d) (hm d)
+      (fun a h ↦ ha a ((mem_doubledIf b _ _).mp h)) trace dim den cap hF hn k
     · intro a hle
       exact (hg a).choose_spec.2.choose_spec.1.trans
         ((chain j (dim a) (hdim ▸ hle)).trans hk)
     · intro _ _
       exact (chain j d hj).trans hk
 
+/-- The non-symmetry mode, retaining the original interface. -/
+theorem convex_count_with_index_witnesses (d : ℕ) (hd : 0 < d)
+    (m : ℕ → ℕ) (hm : ∀ j, 0 < m j)
+    (chain : ∀ j i, j ≤ i → m i ∣ m j)
+    (target : Profile) (hperiod : ∀ j, Function.Periodic (target j) (m j))
+    (hzero : ∀ j, target j 0 = 0) (hhigh : ∀ j, d < j → target j = 0)
+    (c : ℕ → ℚ) (hc : ∀ r ∈ Ico 1 (m d), 0 ≤ c r)
+    (hfacet : ∀ k, target d k = -∑ r ∈ Ico 1 (m d), c r * facetFraction (m d) r k) :
+    ∃ (K : Set (HostAxis (d-1) → ℝ)) (B : ℚ[X]) (N : ℕ),
+      IsRationalPolytope K ∧ Convex ℝ K ∧ (interior K).Nonempty ∧ 0 < N ∧
+      (∀ k : ℕ, 0 < k → ((dilatedLattice k K).ncard:ℚ) = B.eval (k:ℚ) +
+        (N:ℚ) * (∑ j ∈ range (d+1), (k:ℚ)^j * target j k)) ∧
+      (∀ i < d, 2 ≤ m i →
+        ∃ F : Set (HostAxis (d-1) → ℝ), IsExposed ℝ K F ∧
+          Module.finrank ℝ (affineSpan ℝ F).direction = i ∧
+          ∀ k : ℕ, 0 < k → (
+            (∃ z : HostAxis (d-1) → ℤ, castPoint z ∈ affineSpan ℝ
+              ((fun x ↦ (k:ℝ) • x) '' F)) ↔ m i ∣ k)) ∧
+      (∀ r ∈ Ico 1 (m d), 0 < c r →
+        ∃ F : Set (HostAxis (d-1) → ℝ), IsExposed ℝ K F ∧
+          Module.finrank ℝ (affineSpan ℝ F).direction = d ∧
+          ∀ k : ℕ, 0 < k → (
+            (∃ z : HostAxis (d-1) → ℤ, castPoint z ∈ affineSpan ℝ
+              ((fun x ↦ (k:ℝ) • x) '' F)) ↔ m d ∣ r*k)) ∧
+      ∀ i ≤ d, ∀ F : Set (HostAxis (d-1) → ℝ),
+        IsExposed ℝ K F → F.Nonempty →
+        Module.finrank ℝ (affineSpan ℝ F).direction = i →
+        ∀ k : ℕ, m i ∣ k → ∃ z : HostAxis (d-1) → ℤ, castPoint z ∈ affineSpan ℝ
+          ((fun x ↦ (k:ℝ) • x) '' F) := by
+  obtain ⟨K,B,N,hK,hcv,hi,hN,_,hcount,h1,h2,h3⟩ :=
+    convex_count_with_index_witnesses_mode false d hd m hm chain target hperiod hzero hhigh c hc hfacet
+  exact ⟨K,B,N,hK,hcv,hi,hN,hcount,h1,h2,h3⟩
+
+#print axioms convex_count_with_index_witnesses_mode
 #print axioms convex_count_with_index_witnesses
 
 #print axioms convex_count_prescription

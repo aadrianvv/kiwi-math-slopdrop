@@ -1,5 +1,6 @@
 import KiwiLean.Wave3_7ChartCut
 import KiwiLean.Wave3_7GeneratorTrace
+import KiwiLean.Wave3_7SymmetricPatches
 import Mathlib.Data.List.OfFn
 import Mathlib.Analysis.Convex.Exposed
 import Mathlib.Topology.Algebra.Module.FiniteDimension
@@ -27,6 +28,16 @@ def requestedNeighborhood (grafts : List (Σ Q : Set (J → ℝ), PreparedOrthan
     (chart (.inr i)).place (apex (.inr i)) ''
       graftCorner (cutHeightOn J p) (closedOrthant J) (cuts.get i)
 
+/-- The allowed set in a request's local coordinates, prior to placement. -/
+def requestedPatch (grafts : List (Σ Q : Set (J → ℝ), PreparedOrthantGraft Q))
+    (cuts : List ℕ) (p : ℕ) : Fin grafts.length ⊕ Fin cuts.length → Set (J → ℝ)
+  | .inl i =>
+    let g := (grafts.get i).2
+    graftCap g.height g.freeRegion g.baseHeight ∪
+      graftConnector g.height (closedOrthant J) g.freeRegion g.baseHeight g.cutHeight ∪
+      {x | (g.cutHeight:ℝ) ≤ g.height x}
+  | .inr i => {x | (cuts.get i : ℝ) ≤ cutHeightOn J p x}
+
 /-- Geometric provenance of a realization on one integral host. The positions
 in the two request lists identify all potentially nonintegral generators. -/
 structure RequestTrace
@@ -40,6 +51,8 @@ structure RequestTrace
   disjoint : ∀ s t, s ≠ t → Disjoint (requestedNeighborhood grafts cuts p chart apex s)
     (requestedNeighborhood grafts cuts p chart apex t)
   keep : ∀ x ∈ host, (∀ s, x ∉ requestedNeighborhood grafts cuts p chart apex s) → x ∈ K
+  mem_iff : ∀ x : J → ℝ, x ∈ K ↔ x ∈ host ∧ ∀ s,
+    x ∈ (chart s).place (apex s) '' requestedPatch grafts cuts p s
   cap_near : ∀ i : Fin grafts.length,
     let g := (grafts.get i).2
     (chart (.inl i)).place (apex (.inl i)) '' graftCap g.height g.freeRegion g.baseHeight ⊆
@@ -51,6 +64,32 @@ structure RequestTrace
     (∀ i : Fin cuts.length, GeneratedIn ((chart (.inr i)).place (apex (.inr i)) ''
       graftSection (cutHeightOn J p) (closedOrthant J) (cuts.get i)) A) →
     GeneratedIn K A
+
+/-- If the placed patches occur in reflected pairs on a reflection-invariant
+host, the actual assembled polytope is reflection-invariant. -/
+theorem RequestTrace.reflect_invariant
+    {grafts : List (Σ Q : Set (J → ℝ), PreparedOrthantGraft Q)} {cuts : List ℕ}
+    {p : ℕ} {K : Set (J → ℝ)} (trace : RequestTrace grafts cuts p K)
+    (v : J → ℤ) (hhost : centralReflect v '' trace.host = trace.host)
+    (hpairs : ∀ s, ∃ t,
+      centralReflect v '' ((trace.chart s).place (trace.apex s) '' requestedPatch grafts cuts p s) =
+        (trace.chart t).place (trace.apex t) '' requestedPatch grafts cuts p t) :
+    centralReflect v '' K = K := by
+  have inv := centralReflect_involutive v
+  have keep (x : J → ℝ) (hx : x ∈ K) : centralReflect v x ∈ K := by
+    obtain ⟨hxH,hxP⟩ := (trace.mem_iff x).mp hx
+    apply (trace.mem_iff _).mpr
+    refine ⟨hhost ▸ mem_image_of_mem _ hxH,?_⟩
+    intro s
+    obtain ⟨t,ht⟩ := hpairs s
+    obtain ⟨y,hy,hyx⟩ := ht.symm ▸ hxP t
+    rwa [← hyx,inv]
+  ext x
+  constructor
+  · rintro ⟨y,hy,rfl⟩
+    exact keep y hy
+  · intro hx
+    exact ⟨_,keep x hx,inv x⟩
 
 /-- With disjoint fitted corner charts in a common lattice host, a convex
 rational polytope realizes the exact prescribed signed list of counts,
@@ -77,7 +116,7 @@ theorem realize_graft_and_cut_requests_with_charts
         K ∩ O = (L.place t '' graftCap D.height D.freeRegion D.baseHeight) ∩ O) ∧
       (∀ i : Fin cuts.length, IsExposed ℝ K ((chart (.inr i)).place (apex (.inr i)) ''
         graftSection (cutHeightOn J p) (closedOrthant J) (cuts.get i))) ∧
-      Nonempty (RequestTrace grafts cuts p K) ∧
+      (∃ tr : RequestTrace grafts cuts p K, tr.host = P₀ ∧ tr.chart = chart ∧ tr.apex = apex) ∧
       ∃ B : ℚ[X], ∀ k : ℕ, 0 < k → ((dilatedLattice k K).ncard : ℚ) = B.eval (k : ℚ) +
         (grafts.map fun g => ((dilatedLattice k g.1).ncard : ℚ)).sum -
           (cuts.map fun m => (Nat.card (StrictCut (Fintype.card J) p (m*k)) : ℚ)).sum := by
@@ -212,14 +251,47 @@ theorem realize_graft_and_cut_requests_with_charts
       subset := hKsub.trans hsub
       disjoint := hdisj
       keep := ?_
+      mem_iff := ?_
       cap_near := ?_
-      generated := ?_ }⟩
+      generated := ?_ },rfl,rfl,rfl⟩
     · intro x hx hxN
       apply graftFamily_keeps graftList (hkeep x hx (by
         intro c hc
         obtain ⟨i,rfl⟩ := List.mem_ofFn.mp hc
         exact hxN (.inr i)))
       exact above hx (fun i => hxN (.inl i))
+    · intro x
+      have hh := graftFamily_mem_iff graftList gd hPc hsub
+        (fun s hs ↦ (local_eq s hs).symm ▸ inter_subset_left) anchor haP
+        (above ha fun i ↦ hfar (.inl i)) x
+      rw [hh,mem_cutFamily_iff]
+      have hcap (i : Fin grafts.length) : (gs i).patch =
+          (chart (.inl i)).place (apex (.inl i)) '' requestedPatch grafts cuts p (.inl i) :=
+        (grafts.get i).2.patch_chart ..
+      have hcut (i : Fin cuts.length) :
+          ((cuts.get i:ℕ):ℝ) ≤ cutHeightOn J p (((chart (.inr i)).place (apex (.inr i))).symm x) ↔
+            x ∈ (chart (.inr i)).place (apex (.inr i)) '' requestedPatch grafts cuts p (.inr i) := by
+        let e := (chart (.inr i)).place (apex (.inr i))
+        constructor
+        · intro hx
+          exact ⟨e.symm x,hx,e.apply_symm_apply x⟩
+        · rintro ⟨y,hy,rfl⟩
+          change ((cuts.get i:ℕ):ℝ) ≤ cutHeightOn J p y at hy
+          simpa only [AffineEquiv.symm_apply_apply] using hy
+      constructor
+      · rintro ⟨⟨hx,hhc⟩,hhg⟩
+        refine ⟨hx,?_⟩
+        rintro (i | i)
+        · exact hcap i ▸ hhg (gs i) (List.mem_ofFn.mpr ⟨i,rfl⟩)
+        · exact (hcut i).mp (hhc (cs i) (List.mem_ofFn.mpr ⟨i,rfl⟩))
+      · rintro ⟨hx,hall⟩
+        refine ⟨⟨hx,?_⟩,?_⟩
+        · intro c hc
+          obtain ⟨i,rfl⟩ := List.mem_ofFn.mp hc
+          exact (hcut i).mpr (hall (.inr i))
+        · intro g hg
+          obtain ⟨i,rfl⟩ := List.mem_ofFn.mp hg
+          exact (hcap i).symm ▸ hall (.inl i)
     · intro i
       exact image_mono (grafts.get i).2.capInCorner
     · intro W hW hCg hCs

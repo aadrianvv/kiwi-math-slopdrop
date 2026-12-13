@@ -39,7 +39,7 @@ theorem chart_cap_eq (L : LatticeLinearEquiv J) (t : J → ℤ)
     rw [chartHeight_apply]
     exact add_le_add_left (show h y ≤ _ from hy.2) _
 
-private theorem chart_base_eq (L : LatticeLinearEquiv J) (t : J → ℤ)
+theorem chart_base_eq (L : LatticeLinearEquiv J) (t : J → ℤ)
     (h : (J → ℝ) →ₗ[ℝ] ℝ) (R : Set (J → ℝ)) (a : ℝ) :
     graftBase (chartHeight L h) (L.place t '' R) (chartLevel L t h a) =
       L.place t '' graftBase h R a := by
@@ -77,7 +77,7 @@ private theorem chart_corner_eq (L : LatticeLinearEquiv J) (t : J → ℤ)
     rw [chartHeight_apply]
     exact add_le_add_left (show h y ≤ _ from hy.2) _
 
-private theorem chart_section_eq (L : LatticeLinearEquiv J) (t : J → ℤ)
+theorem chart_section_eq (L : LatticeLinearEquiv J) (t : J → ℤ)
     (h : (J → ℝ) →ₗ[ℝ] ℝ) (b : ℝ) {P : Set (J → ℝ)}
     (cover : P ⊆ L.place t '' closedOrthant J)
     (inside : L.place t '' graftCorner h (closedOrthant J) b ⊆ P) :

@@ -62,7 +62,7 @@ def AllFacesMeetLattice {J : Type*} (K : Set (J → ℝ)) (i k : ℕ) : Prop :=
 functions, on a convex rational polytope without a symmetry requirement.
 Here the ambient dimension is d+1, the leading index is 1, and the active
 fractional denominators of the sawtooth sum have lcm equal to m d. -/
-theorem convex_prescription_exact_indices (d : ℕ) (hd : 0 < d)
+theorem convex_prescription_exact_indices_mode (b : Bool) (d : ℕ) (hd : 0 < d)
     (m : ℕ → ℕ) (hm : ∀ j, 0 < m j) (htop : m (d+1) = 1)
     (chain : ∀ j i, j ≤ i → m i ∣ m j)
     (target : Profile) (hperiod : ∀ j, Function.Periodic (target j) (m j))
@@ -73,12 +73,13 @@ theorem convex_prescription_exact_indices (d : ℕ) (hd : 0 < d)
       (fun r ↦ m d / (m d).gcd r) = m d) :
     ∃ (K : Set (HostAxis (d-1) → ℝ)) (B : ℚ[X]) (N : ℕ),
       IsRationalPolytope K ∧ Convex ℝ K ∧ (interior K).Nonempty ∧ 0 < N ∧
+      (b = true → ∃ w : HostAxis (d-1) → ℤ, centralReflect (2 • w) '' K = K) ∧
       (∀ k : ℕ, 0 < k → ((dilatedLattice k K).ncard:ℚ) = B.eval (k:ℚ) +
         (N:ℚ) * (∑ j ∈ range (d+1), (k:ℚ)^j * target j k)) ∧
       ∀ i ≤ d+1, ∀ k : ℕ, 0 < k → (AllFacesMeetLattice K i k ↔ m i ∣ k) := by
-  obtain ⟨K,B,N,hK,hcv,hi,hN,hcount,hw,hcut,hupper⟩ :=
-    convex_count_with_index_witnesses d hd m hm chain target hperiod hzero hhigh c hc hfacet
-  refine ⟨K,B,N,hK,hcv,hi,hN,hcount,?_⟩
+  obtain ⟨K,B,N,hK,hcv,hi,hN,hsym,hcount,hw,hcut,hupper⟩ :=
+    convex_count_with_index_witnesses_mode b d hd m hm chain target hperiod hzero hhigh c hc hfacet
+  refine ⟨K,B,N,hK,hcv,hi,hN,hsym,hcount,?_⟩
   intro i hi k hk
   by_cases ht : i = d+1
   · subst i
@@ -105,6 +106,26 @@ theorem convex_prescription_exact_indices (d : ℕ) (hd : 0 < d)
     · have eq : m i = 1 := by have := hm i; omega
       exact eq ▸ one_dvd k
 
+/-- The non-symmetry mode, retaining the original interface. -/
+theorem convex_prescription_exact_indices (d : ℕ) (hd : 0 < d)
+    (m : ℕ → ℕ) (hm : ∀ j, 0 < m j) (htop : m (d+1) = 1)
+    (chain : ∀ j i, j ≤ i → m i ∣ m j)
+    (target : Profile) (hperiod : ∀ j, Function.Periodic (target j) (m j))
+    (hzero : ∀ j, target j 0 = 0) (hhigh : ∀ j, d < j → target j = 0)
+    (c : ℕ → ℚ) (hc : ∀ r ∈ Finset.Ico 1 (m d), 0 ≤ c r)
+    (hfacet : ∀ k, target d k = -∑ r ∈ Finset.Ico 1 (m d), c r * facetFraction (m d) r k)
+    (hactive : ((Finset.Ico 1 (m d)).filter (fun r ↦ 0 < c r)).lcm
+      (fun r ↦ m d / (m d).gcd r) = m d) :
+    ∃ (K : Set (HostAxis (d-1) → ℝ)) (B : ℚ[X]) (N : ℕ),
+      IsRationalPolytope K ∧ Convex ℝ K ∧ (interior K).Nonempty ∧ 0 < N ∧
+      (∀ k : ℕ, 0 < k → ((dilatedLattice k K).ncard:ℚ) = B.eval (k:ℚ) +
+        (N:ℚ) * (∑ j ∈ range (d+1), (k:ℚ)^j * target j k)) ∧
+      ∀ i ≤ d+1, ∀ k : ℕ, 0 < k → (AllFacesMeetLattice K i k ↔ m i ∣ k) := by
+  obtain ⟨K,B,N,hK,hcv,hi,hN,_,hcount,hidx⟩ :=
+    convex_prescription_exact_indices_mode false d hd m hm htop chain target hperiod hzero hhigh c hc hfacet hactive
+  exact ⟨K,B,N,hK,hcv,hi,hN,hcount,hidx⟩
+
+#print axioms convex_prescription_exact_indices_mode
 #print axioms convex_prescription_exact_indices
 end
 end KiwiLean.R001

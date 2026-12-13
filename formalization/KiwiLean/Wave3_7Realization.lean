@@ -74,7 +74,7 @@ theorem realize_requests_with_charts (d : ℕ) (grafts : List (GraftRequest (Hos
   have gsub : G⊆K := fun x hx => hkeep x (hG hx) (outside hx)
   exact ⟨K,B,fun i => chart (.inl i),fun i => apex (.inl i),
     hr,hcv,⟨x₀,interior_maximal gsub hopen hx₀⟩,hsites,
-    (fun i => ⟨chart (.inr i),apex (.inr i),hfacets i⟩),htrace,hB⟩
+    (fun i => ⟨chart (.inr i),apex (.inr i),hfacets i⟩),⟨htrace.choose⟩,hB⟩
 
 /-- Count-only projection of the same disjoint assembly. -/
 theorem realize_requests (d : ℕ) (grafts : List (GraftRequest (HostAxis d)))
