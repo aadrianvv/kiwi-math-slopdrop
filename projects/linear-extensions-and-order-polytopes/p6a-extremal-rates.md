@@ -19,6 +19,30 @@ For relative errors tending to zero, see [the sharp volume upper bound](p6b-rela
 
 All logarithms are natural. Let $h(x)$, $0<x\le 1$, denote the minimum Shannon entropy of a finite probability vector of collision probability $x$, meaning the sum of its squared masses.
 
+## Lean verification of the extremal rates
+
+[The Lean theorem](../../formalization/KiwiLean/P6a.lean) proves both limits
+at every fixed interior density. It includes the [entropy minimum and its
+attainment](../../formalization/KiwiLean/P6a/Entropy.lean) and the [bounds
+for clique polytopes of arbitrary graphs](../../formalization/KiwiLean/P6a/GraphRates.lean).
+The [replay](../../formalization/replays/check-p6a.sh) covers these results.
+Stability and the statements about stable-set hulls for general graphs
+remain separate.
+
+The formal proof counts points on a mesh of width $1/k$. For a
+clique polytope, [the inner and outer cube counts](../../formalization/KiwiLean/P6a/GridVolume.lean)
+divided by $k^n$ converge to the same value. The [Stanley map](../../formalization/KiwiLean/P6a/Stanley.lean)
+is a bijection on each mesh. To prove the lower bound we use
+[discrete pyramids](../../formalization/KiwiLean/P6a/Pyramid.lean) for
+$G$ and its complement. Given a positive feasible vector $x$, a point
+from the section omitting $i$ is lifted to height $t$ in coordinate $i$.
+Add $\lfloor t x_j/x_i\rfloor+1$ to every other coordinate $j$.
+The resulting vector $z$ has $z_i/x_i$ as its unique minimum normalized
+coordinate, so different sections give disjoint images. The additive
+grid enlargement is bounded in terms of the dimension and disappears
+in the limit. This yields $n!|K(G)||K(\overline G)|\ge1$, which suffices
+for the lower extremal rate.
+
 ## The scalar inequality
 
 On $[1/(k+1),1/k]$ with $k\ge1$, the minimum is attained by $k$ equal entries and one possibly smaller one. More precisely, for $0\le t\le1$,

@@ -28,6 +28,19 @@ exact match from a separately checked lemma or a restricted version. Use no
 computation explicitly. Run `lake build` and inspect the theorem's
 `#print axioms` output before marking it verified.
 
+## P6a linear extension rates
+
+[The two limits](KiwiLean/P6a.lean) hold at every fixed interior density.
+[Mesh counts](KiwiLean/P6a/GridVolume.lean) give the clique-polytope volume.
+[Discrete pyramids](KiwiLean/P6a/Pyramid.lean) give a volume product bound
+for a graph and its complement. The stability theorem and the general
+stable-set hull statements are outside this formalization.
+
+```bash
+lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P6a/*.lean | sort -u)
+bash replays/check-p6a.sh
+```
+
 ## P16a prime supports
 
 [The exponent theorem](KiwiLean/P16a.lean) covers the full polynomial range of the

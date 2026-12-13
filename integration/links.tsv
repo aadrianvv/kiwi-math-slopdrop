@@ -185,7 +185,14 @@ projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md	18	supporti
 projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md	18	supporting/extensions/profile.md	projects/linear-extensions-and-order-polytopes/supporting/extensions/profile.md
 projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md	18	supporting/extensions/two.md	projects/linear-extensions-and-order-polytopes/supporting/extensions/two.md
 projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md	18	supporting/extensions/prefactor-prior.md	projects/linear-extensions-and-order-polytopes/supporting/extensions/prefactor-prior.md
-projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md	159	p6c-fishburn-trotter.md	projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md
+projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md	24	../../formalization/KiwiLean/P6a.lean	formalization/KiwiLean/P6a.lean
+projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md	26	../../formalization/KiwiLean/P6a/Entropy.lean	formalization/KiwiLean/P6a/Entropy.lean
+projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md	27	../../formalization/KiwiLean/P6a/GraphRates.lean	formalization/KiwiLean/P6a/GraphRates.lean
+projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md	28	../../formalization/replays/check-p6a.sh	formalization/replays/check-p6a.sh
+projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md	33	../../formalization/KiwiLean/P6a/GridVolume.lean	formalization/KiwiLean/P6a/GridVolume.lean
+projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md	34	../../formalization/KiwiLean/P6a/Stanley.lean	formalization/KiwiLean/P6a/Stanley.lean
+projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md	36	../../formalization/KiwiLean/P6a/Pyramid.lean	formalization/KiwiLean/P6a/Pyramid.lean
+projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md	183	p6c-fishburn-trotter.md	projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md
 projects/linear-extensions-and-order-polytopes/supporting/extensions/exact.md	3	../../p6b-relative-asymptotics.md	projects/linear-extensions-and-order-polytopes/p6b-relative-asymptotics.md
 projects/linear-extensions-and-order-polytopes/supporting/extensions/exact.md	3	profile.md	projects/linear-extensions-and-order-polytopes/supporting/extensions/profile.md
 projects/linear-extensions-and-order-polytopes/supporting/extensions/exact.md	3	reciprocal.md	projects/linear-extensions-and-order-polytopes/supporting/extensions/reciprocal.md
