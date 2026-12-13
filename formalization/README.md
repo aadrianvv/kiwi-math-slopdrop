@@ -125,15 +125,18 @@ checks weak convergence of the actual polygonal walk laws and a
 fixed-scale second-moment upper bound.
 [Existence and uniqueness](KiwiLean/P5d/BrownianExistence.lean) now construct
 the covariance-matched continuous Gaussian comparison law on path space
-directly from the walk assumptions; no supplied path law is needed.
-The common subsequence exponent and attained dimension remain outside
-this formalization.
+directly from the walk assumptions. [The exponent upper bound](KiwiLean/P5d/IIDUpper.lean)
+starts only from the walk assumptions and checks that the Brownian
+expected cell counts have a limiting exponent. That exponent bounds
+both weak and strict walk subsequence counts from above, in expectation
+and almost surely. A matching lower bound and the attained Brownian
+dimension remain outside this formalization.
 
 ```bash
 lake build KiwiLean.P5d.CellMoment KiwiLean.P5d.DiscreteBlocks
 lake build KiwiLean.P5d.ResidualTail KiwiLean.P5d.DisjointBlocks KiwiLean.P5d.TailMoment
-lake build KiwiLean.P5d.BrownianExistence
-lake env lean -DwarningAsError=true KiwiLean/P5d/BrownianExistence.lean
+lake build KiwiLean.P5d.IIDUpper
+lake env lean -DwarningAsError=true KiwiLean/P5d/IIDUpper.lean
 ```
 
 ## P5e ordered line-segment exclusions (partial)
