@@ -148,12 +148,18 @@ order-preserving tracking of any straight segment with positive horizontal
 length, almost surely. The [adaptive extension](KiwiLean/P5e/AdaptiveTail.lean)
 also rules out arbitrarily fine approximate tracking with varying meshes,
 origins and directions when the geometric parameters stay bounded and the
-horizontal length stays bounded away from zero. These statements concern
-ordered segment tracking, not the full monotone-subsequence theorem.
+horizontal length stays bounded away from zero.
+[The segment probability bound](KiwiLean/P5e/SegmentTest.lean) removes the
+fixed box and makes the probability arbitrarily small as tolerance shrinks.
+[The square-visit bound](KiwiLean/P5e/VisitTail.lean) controls occupied time
+cells simultaneously over all spatial squares, with a squared logarithm
+and arbitrarily high polynomial tail decay. These are the two path
+estimates in Section 1, not the full dimension theorem.
 
 ```bash
-lake build KiwiLean.P5e.AdaptiveTail
-lake env lean -DwarningAsError=true KiwiLean/P5e/AdaptiveTail.lean
+lake build KiwiLean.P5e.SegmentTest KiwiLean.P5e.VisitTail
+lake env lean -DwarningAsError=true KiwiLean/P5e/SegmentTest.lean
+lake env lean -DwarningAsError=true KiwiLean/P5e/VisitTail.lean
 ```
 
 ## P6a linear extension rates
