@@ -10,7 +10,7 @@ public import KiwiLean.P16a.ThinBounds
 namespace KiwiLean.P16a
 open Finset Filter Bicycle
 
-private lemma collection_length {v n s : ℕ} {e w : ℝ} (hs : 0 < s) (hv : 2*v ≤ n)
+lemma collection_length {v n s : ℕ} {e w : ℝ} (hs : 0 < s) (hv : 2*v ≤ n)
     (he : s+v ≤ s * ⌊(n:ℝ)^e⌋₊) (hn : Thin.Large 0 (w-e) n) :
     16 * (1 + (v:ℝ)/s) * Real.log (2*v) ≤ (n:ℝ)^w := by
   have hn' := hn.pos

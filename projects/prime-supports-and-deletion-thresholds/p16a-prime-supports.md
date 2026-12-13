@@ -47,7 +47,15 @@ polynomial law for all $0\le\theta\le1$, including the transition points.
 The proof of `exponent` only requires $k<n$ eventually. The definition of
 [the least witness size](../../formalization/KiwiLean/P16a/Support.lean)
 puts the choice of $r$ before the family. The [replay script](../../formalization/replays/check-p16a.sh)
-checks this result. The finer estimates in the supplements are separate.
+checks this result and the [uniform estimate](../../formalization/KiwiLean/P16a/Uniform.lean)
+$|\log f-LB(T/L)|\le 200000J$ for every admissible $t$ and all sufficiently
+large $n$. This gives the equivalent $U^2/(4L)$ for $\log f$ when
+$W=o(U)$ and $U=o(L)$.
+
+In the uniform upper bound, [the color count](../../formalization/KiwiLean/P16a/UniformDirectCount.lean)
+weights tuples of bucket indices by a product of reciprocal weights.
+The cost of a nonzero index is absorbed separately at that position.
+Only the two leading entries need to be fixed by pigeonholing.
 
 The [middle range](../../formalization/KiwiLean/P16a/Middle.lean) uses one
 graph for integers with either one or two large prime factors. A single

@@ -46,8 +46,9 @@ bash replays/check-p6a.sh
 [The exponent theorem](KiwiLean/P16a.lean) covers the full polynomial range of the
 excess, with a prescribed witness size uniform in the input family. The
 [collection lemma](KiwiLean/P16a/Collection.lean) lets later thinning retain
-a surplus even when the bicycles overlap. The finer estimates in the
-supplements remain outside this formalization.
+a surplus even when the bicycles overlap. The [uniform estimate](KiwiLean/P16a/Uniform.lean)
+also allows the exponent to vary with n. It implies the moderate-deviation
+equivalent above the transition scale.
 
 ```bash
 lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P16a/*.lean | sort -u)

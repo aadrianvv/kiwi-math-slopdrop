@@ -5,9 +5,8 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
 lake build KiwiLean.P16a
-for file in KiwiLean/P16a/*.lean KiwiLean/P16a.lean; do
-    lake env lean -j1 -DwarningAsError=true "$file" | tee -a "$log"
-done
+printf '%s\0' KiwiLean/P16a/*.lean KiwiLean/P16a.lean |
+    lake env xargs -0 -P "${REPLAY_JOBS:-1}" -n 1 lean -j1 -DwarningAsError=true | tee -a "$log"
 python3 - "$log" <<'PY'
 import re
 import sys
@@ -15,6 +14,8 @@ from pathlib import Path
 
 reports = re.findall(r"'([^']+)' depends on axioms:\s*\[([^]]*)\]", Path(sys.argv[1]).read_text())
 required = {
+    "KiwiLean.P16a.uniform_log",
+    "KiwiLean.P16a.moderate_equivalent",
     "KiwiLean.P16a.prime_support_exponent",
     "KiwiLean.P16a.exponent",
     "KiwiLean.P16a.B_piecewise",

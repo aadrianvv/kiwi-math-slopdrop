@@ -22,9 +22,10 @@ private theorem image_floor_bound {E : Finset ι} {x : ι → ℕ} {u : ℝ}
 
 /-- All profiles satisfying the padded thinning criterion with margin `η`
 are handled by the same threshold. The later positions need no ordering. -/
-theorem eventually_thin_buckets (J : ℕ) (hb : 0 < b) (hθ : θ ≤ 1) (hδ : 0 < δ)
-    (hmargin : (2*(J:ℝ)+4)*δ ≤ η) :
-    ∀ᶠ n : ℕ in atTop, ∀ (E : Finset ι) (P : ι → Finset ℕ) (x y : ι → ℕ)
+theorem thin_buckets_of_large (J : ℕ) (hb : 0 < b) (hθ : θ ≤ 1) (hδ : 0 < δ)
+    (hmargin : (2*(J:ℝ)+4)*δ ≤ η)
+    {n : ℕ} (hn : Thin.Large J δ n) :
+    ∀ (E : Finset ι) (P : ι → Finset ℕ) (x y : ι → ℕ)
       (p : ι → Fin J → ℕ) (α β : ℝ) (a : Fin J → ℝ),
       β ≤ α → α ≤ θ-η → thinningCost univ a α β b ≤ θ-η →
       (n:ℝ)^(θ-δ) ≤ E.card →
@@ -34,7 +35,6 @@ theorem eventually_thin_buckets (J : ℕ) (hb : 0 < b) (hθ : θ ≤ 1) (hδ : 0
       (∀ i ∈ E, P i ⊆ {x i,y i} ∪ Icc 1 ⌊(n:ℝ)^b⌋₊ ∪ univ.image (p i)) →
       ∃ A ⊆ E, (A.biUnion P).card + ⌊(n:ℝ)^b⌋₊ ≤ A.card ∧
         (A.card:ℝ) ≤ (n:ℝ)^(b+δ) := by
-  filter_upwards [Thin.eventually_large J hδ] with n hn
   intro E P x y p α β a hβα hα hcost he hx hy hp hs
   let X := max α b
   let Y := max β b
@@ -102,5 +102,22 @@ theorem eventually_thin_buckets (J : ℕ) (hb : 0 < b) (hθ : θ ≤ 1) (hδ : 0
   refine ⟨A,hA,hgain,hsize.trans (hn.cost b hw ?_)⟩
   exact hw'.trans ((rpow_le_rpow_of_exponent_le hn.one
     (by linarith only [hxy,hxθ,hθ,hδ,hδ'] : Y+δ ≤ 1)).trans_eq (rpow_one _))
+
+/-- All profiles satisfying the padded thinning criterion with margin `η`
+are handled by the same threshold. The later positions need no ordering. -/
+theorem eventually_thin_buckets (J : ℕ) (hb : 0 < b) (hθ : θ ≤ 1) (hδ : 0 < δ)
+    (hmargin : (2*(J:ℝ)+4)*δ ≤ η) :
+    ∀ᶠ n : ℕ in atTop, ∀ (E : Finset ι) (P : ι → Finset ℕ) (x y : ι → ℕ)
+      (p : ι → Fin J → ℕ) (α β : ℝ) (a : Fin J → ℝ),
+      β ≤ α → α ≤ θ-η → thinningCost univ a α β b ≤ θ-η →
+      (n:ℝ)^(θ-δ) ≤ E.card →
+      (∀ i ∈ E, 1 ≤ x i ∧ (x i:ℝ) ≤ (n:ℝ)^(α+δ)) →
+      (∀ i ∈ E, 1 ≤ y i ∧ (y i:ℝ) ≤ (n:ℝ)^(β+δ)) →
+      (∀ i ∈ E, ∀ j, 1 ≤ p i j ∧ (p i j:ℝ) ≤ (n:ℝ)^(a j+δ)) →
+      (∀ i ∈ E, P i ⊆ {x i,y i} ∪ Icc 1 ⌊(n:ℝ)^b⌋₊ ∪ univ.image (p i)) →
+      ∃ A ⊆ E, (A.biUnion P).card + ⌊(n:ℝ)^b⌋₊ ≤ A.card ∧
+        (A.card:ℝ) ≤ (n:ℝ)^(b+δ) := by
+  filter_upwards [Thin.eventually_large J hδ] with n hn
+  exact thin_buckets_of_large J hb hθ hδ hmargin hn
 
 end KiwiLean.P16a

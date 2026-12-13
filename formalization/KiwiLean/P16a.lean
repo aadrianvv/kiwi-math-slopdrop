@@ -1,3 +1,5 @@
+import KiwiLean.P16a.Uniform
+import KiwiLean.P16a.Moderate
 import KiwiLean.P16a.Lower
 import KiwiLean.P16a.Middle
 
@@ -35,6 +37,19 @@ theorem prime_support_exponent (ht : Growth t θ) (hz : θ ≤ 1)
   filter_upwards [hk.eventually (gt_mem_nhds zero_lt_one), eventually_gt_atTop 0] with n h hn
   exact_mod_cast (div_lt_one (Nat.cast_pos.mpr hn : (0:ℝ) < n)).mp h
 
+open Asymptotics in
+/-- Uniform logarithmic control gives the equivalent above the transition scale. -/
+theorem moderate_equivalent
+    {t : ℕ → ℕ} (ht : ∀ᶠ n : ℕ in atTop, 1 ≤ t n ∧ π n + t n < n)
+    (hlo : (fun n : ℕ => √(log n * log (log n))) =o[atTop]
+      (fun n => log ((n:ℝ) / t n)))
+    (hhi : (fun n : ℕ => log ((n:ℝ) / t n)) =o[atTop] (fun n => log n)) :
+    (fun n : ℕ => log (f (π n + t n) n)) ~[atTop]
+      (fun n => log ((n:ℝ) / t n)^2 / (4 * log n)) :=
+  moderate_equivalent_of_uniform_log uniform_log ht hlo hhi
+
+#print axioms uniform_log
+#print axioms moderate_equivalent
 #print axioms prime_support_exponent
 #print axioms exponent
 #print axioms B_piecewise
