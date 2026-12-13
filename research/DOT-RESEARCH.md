@@ -12,6 +12,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Montgomery–Vorhauer: random polynomial products](montgomery-vorhauer-product-norms/PROOF.md) | Mean coefficient-norm ratios and a conditional-model Gaussian limit. |
 | [Montgomery: weighted power sums](montgomery-weighted-power-sums/PROOF.md) | Counterexamples with a matching order of loss for nonnegative weights. |
 | [Veech: vanishing Riemann sums](veech-riemann-sums/PROOF.md) | One nonzero even function for all Hölder exponents below 1/2; no endpoint claim. |
+| [Bos–Levenberg–Waldron: Dubiner versus intrinsic distance](dubiner-intrinsic-gap/PROOF.md) | Counterexample to equality, exact linear tests, and sharp distortion on centrally symmetric convex bodies. |
 | [Baran: polynomial gradients and convex bodies](baran-convex-bodies/PROOF.md) | Exact convex-body gradient bound and [interior equilibrium density for general real compact sets](baran-convex-bodies/GENERAL-COMPACTA.md). |
 | [Kalai: acyclicity of a neutral voting rule](kalai-acyclic/PROOF.md) | Counterexample to majority maximization in the stated model. |
 | [Lynch: sparse first-order probabilities](lynch-extended-convergence/PROOF.md) | Full expansions, with separate treatment of exponentially rare sentences. |
