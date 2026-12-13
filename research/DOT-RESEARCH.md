@@ -6,7 +6,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 |---|---|
 | [Bárány: random points in convex position](barany-convex-position/PROOF.md) | Leading asymptotic and conditioned hull shape in fixed dimension. |
 | [Bonnet: Poisson cells with many facets](bonnet-poisson-cells/PROOF.md) | Isotropic spherical shape and linear term in the log probability, not a sharp remainder. |
-| [Bukh–Zhou: IID permutation LCS](bukh-zhou-lcs/PROOF.md) | Counterexample to the square-root lower bound; [recursive refinement](bukh-zhou-lcs/REFINEMENT.md) gives exponent (3−√5)/2, not the optimal exponent. |
+| [Bukh–Zhou: IID permutation LCS](bukh-zhou-lcs/PROOF.md) | Counterexample to the square-root lower bound; [recursive refinement](bukh-zhou-lcs/REFINEMENT.md) gives exponent (3−√5)/2, not the optimal exponent. Also a [stronger upper bound for twins in words](bukh-zhou-lcs/TWINS.md). |
 | [Montgomery: weighted power sums](montgomery-weighted-power-sums/PROOF.md) | Counterexamples with a matching order of loss for nonnegative weights. |
 | [Veech: vanishing Riemann sums](veech-riemann-sums/PROOF.md) | One nonzero even function for all Hölder exponents below 1/2; no endpoint claim. |
 | [Baran: polynomial gradients and convex bodies](baran-convex-bodies/PROOF.md) | Exact interior gradient bound at a prescribed value, asymptotically in degree. |
