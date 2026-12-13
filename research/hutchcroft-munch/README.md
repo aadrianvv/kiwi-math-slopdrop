@@ -1,0 +1,26 @@
+# Hutchcroft–Münch pointwise diffusion
+
+**Research drafts, 13 December 2026. The general conjecture remains open in these notes.** The arguments have had internal checks only. They are unranked, have no Lean verification, and make no claim of priority.
+
+The question is [Hutchcroft and Münch, Conjecture 5.1](https://arxiv.org/abs/2512.03968v1), also [Zhou, Conjecture 1.2](https://arxiv.org/abs/2607.27162). Under nonnegative half-lazy Ollivier–Ricci curvature and a degree bound $D$, does every starting vertex satisfy
+$$
+\mathbb E_o[d(o,X_n)^2]\le C_D n?
+$$
+The polynomial upper bound on volumes, with a prefactor at radius one, is due to [Bai, Cheng and Hua](https://arxiv.org/abs/2612.08697), with further results by [Ding, Liu and Zhou](https://arxiv.org/abs/2612.15157). The stronger estimate sought here compares the volume of a ball to that of a ball of half the radius at the same center.
+
+## Proposed proofs
+
+| Scope | Argument |
+| --- | --- |
+| [Triangle-free graphs of any bounded degree](pointwise-diffusion.md) | A recursion on sets closed under taking parents gives uniform volume doubling and both lazy and ordinary pointwise diffusion. |
+| [All simple graphs of maximum degree four](trees/degree4.md) | A separate argument counts shortest paths to families of targets. Triangles are allowed. |
+| [Individual spheres](harnack/trianglefree.md) | An alternative triangle-free proof compares individual layers and gives an annular estimate. |
+| [Additional classes with triangles](extensions.md) | Twin vertices, an edge curvature condition, or an auxiliary coupling. |
+| [Localized exceptions](local.md) | It suffices to find a proportionally large ball without exceptional edges inside each proper ball. |
+| [Poincaré inequality](harnack/poincare.md) | A consequence whenever the uniform doubling and diffusion estimates hold. |
+
+## Where the general proof stops
+
+A [seven-vertex example](lit/triangle-obstruction.md) breaks the drift comparison. An [eleven-vertex example](lit/flat-obstruction.md) breaks the weak threshold even along an edge of zero curvature. Both concern the method only.
+
+[Sorting exterior incidences](harnack/incidence.md) restores the comparison by adding positive integer weights on outward edges. [The bounded-flow argument](bounded-flow.md) proves that a degree-only bound on these weights, even with separate choices for each hereditary set, would suffice for the general conjecture. That bound is unproved.
