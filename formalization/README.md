@@ -28,6 +28,58 @@ exact match from a separately checked lemma or a restricted version. Use no
 computation explicitly. Run `lake build` and inspect the theorem's
 `#print axioms` output before marking it verified.
 
+## P5a increasing subsequences in walks
+
+For any iid real increments, [the transfer theorem](KiwiLean/P5a/Transfer.lean)
+takes a logarithmic exponent for the mean to the same exponent almost surely.
+The [first-passage estimate](KiwiLean/P5a/Blocks.lean) also gives
+[tightness in both directions](KiwiLean/P5a/Mean.lean) relative to the mean.
+[Sign symmetry](KiwiLean/P5a/Symmetry.lean) alone gives a lower bound of √n.
+
+For **simple symmetric walks**, [SimpleWalk.sharp_lower](KiwiLean/P5a/SimpleLower.lean)
+proves that the expected longest weakly increasing subsequence among the
+first n positions is at least c √n (log n)^(3/2) for some c > 0 and all
+sufficiently large n. This uses only independence and the fair unit-step law.
+
+* The [split gain](KiwiLean/P5a/Loss.lean) and [second moment](KiwiLean/P5a/VarianceRegime.lean)
+  account for failed splits. [Freshness of allocated trees](KiwiLean/P5a/AllocatedFresh.lean)
+  lets the children use the same score function as the parent.
+* [Stacking independent rows](KiwiLean/P5a/StackLaw.lean) gives exactly the
+  truncated Galton–Watson law. The [forest comparison](KiwiLean/P5a/ForestSplit.lean)
+  supplies the local estimates for the [dyadic iteration](KiwiLean/P5a/IterationDyadic.lean).
+* [Signed contours](KiwiLean/P5a/SignAverage.lean) pair a path with its
+  reflection. [Depth and duration bounds](KiwiLean/P5a/ForestCutoff.lean)
+  control the cost of dropping unfinished forests.
+
+For **every centered iid walk of finite positive variance**,
+[CenteredWalk.log_cube_upper](KiwiLean/P5a/LogCube.lean) gives an upper
+bound C √n (log n)³ on the mean. The [range bound](KiwiLean/P5a/WalkMaximum.lean)
+and the [probability estimates](KiwiLean/P5a/PathBounds.lean) allow the
+argument to use one deterministic spatial interval per time scale.
+
+For **increments with a density whose unit-interval essential suprema are
+summable**, [CenteredWalk.density_upper](KiwiLean/P5a/FinePower.lean)
+improves the mean upper bound to C √n (log n)^(3/2). The proof halves
+the log power in a fixed-interval occupation estimate. It combines
+[conditional bin probabilities](KiwiLean/P5a/FineConditional.lean),
+[a union bound over ordered words](KiwiLean/P5a/FineUnion.lean) and
+[clamping the translated schedules](KiwiLean/P5a/FineClamp.lean).
+
+The [fine-level estimates](KiwiLean/P5a/FineMean.lean) would give both
+the universal upper power 3/2 and the density upper power 3/4. Lean verifies
+the [correction identity](KiwiLean/P5a/ClockCorrectionFine.lean),
+[simultaneous comparison of dense intervals](KiwiLean/P5a/DenseComparison.lean),
+[variance for moving targets on a fixed grid](KiwiLean/P5a/MovingGrouped.lean),
+[encoding of sparse choices](KiwiLean/P5a/SparseSelection.lean) and
+[scan residual bounds](KiwiLean/P5a/SparseScanCode.lean). The combined
+policy estimates, general lattice and spread-out lower bounds and
+the upper bound for general spread-out increments remain open.
+
+```bash
+lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P5a/*.lean | sort -u)
+bash replays/check-p5a.sh
+```
+
 ## P6a linear extension rates
 
 [The two limits](KiwiLean/P6a.lean) hold at every fixed interior density.
@@ -56,6 +108,30 @@ also covers the transition and all smaller values of log(n/t). The theorem
 The [quantile theorem](KiwiLean/P16a/Quantile.lean) bounds f directly using the
 t-th largest number of distinct prime factors. The [explicit equivalent](KiwiLean/P16a/QuantileEquivalent.lean)
 includes the endpoint where log(n/t) is little-o of log log n.
+
+The [dense equivalent](KiwiLean/P16a/DenseEquivalent.lean) handles
+log log n ≪ log(n/t) ≪ √(log n log log n), where both comparisons here
+mean little-o. Its two lower bounds come from a single prime-factor level
+and from paired products sharing a prime.
+
+The [transition theorem](KiwiLean/P16a/Transition.lean) proves both
+branches of the leading constant for each fixed 0 < c < √2.
+The upper bound groups full prime powers into two blocks. The lower
+bound uses deletion of overloaded sets in a random sample.
+
+The [global lower bound](KiwiLean/P16a/GlobalLower.lean) is uniform
+for 1 ≤ t ≤ n/2. It uses the shifted exponent evaluated at log(t log n)/log n,
+capped at 1, and both dense contributions.
+The [subcritical upper bound](KiwiLean/P16a/GlobalSubcritical.lean) reaches
+log(n/t) ≤ √(log n log log n). The [tilted bound](KiwiLean/P16a/TiltedUpper.lean)
+covers log t ≥ 0.505 log n and uses the same witness size for singles and pairs.
+
+The [global theorem](KiwiLean/P16a/GlobalUpper.lean) combines these estimates
+with the crossover bound. For every positive excess t = o(n) it gives
+Q ≪ f ≪ Q min{log Q, log(2 + t/π(∛n))}. The [corollary](KiwiLean/P16a/LogFactor.lean)
+states the error directly as a factor O(log f). The key [graph lemma](KiwiLean/P16a/Forest.lean)
+finds s units of excess in a graph with v vertices and v + u edges using
+at most 1000s(1 + v/u) log(2 + u/s) edges when 1 ≤ s ≤ u/4.
 
 The [small-excess result](KiwiLean/P16a/SharpEquivalent.lean) uses
 [PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea)

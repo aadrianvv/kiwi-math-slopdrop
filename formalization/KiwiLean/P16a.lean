@@ -1,3 +1,9 @@
+import KiwiLean.P16a.LogFactor
+import KiwiLean.P16a.TiltedUpper
+import KiwiLean.P16a.GlobalSubcritical
+import KiwiLean.P16a.GlobalLower
+import KiwiLean.P16a.Transition
+import KiwiLean.P16a.DenseEquivalent
 import KiwiLean.P16a.SharpEquivalent
 import KiwiLean.P16a.QuantileEquivalent
 import KiwiLean.P16a.LogEquivalent
@@ -6,7 +12,7 @@ import KiwiLean.P16a.Moderate
 import KiwiLean.P16a.Lower
 import KiwiLean.P16a.Middle
 
-/-! # The polynomial scale of the Erdős–Straus prime-support problem
+/-! # Global estimates for the Erdős–Straus prime-support problem
 
 The witness size in `f` is uniform in the choice of the family. The statement
 allows arbitrary variation of the positive excess on subpolynomial scales. -/
@@ -58,6 +64,20 @@ theorem moderate_equivalent
 #print axioms le_omegaQuantile
 #print axioms sharp_equivalent
 #print axioms sharp_error
+#print axioms dense_equivalent
+#print axioms transition_equivalent
+#print axioms transition_upper
+#print axioms alteration_branch
+#print axioms global_lower
+#print axioms global_lower_uniform
+#print axioms tilted_upper
+#print axioms tilted_compare
+#print axioms global_subcritical
+#print axioms crossover_upper
+#print axioms forest_excess
+#print axioms global_upper_uniform
+#print axioms global_approximation
+#print axioms within_log_f
 #print axioms uniform_log
 #print axioms moderate_equivalent
 #print axioms prime_support_exponent

@@ -9,7 +9,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 1. Signature results** (1) | | | |
-| **8.** | [Growth exponents in Erdős 983(ii) on prime supports](../../projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) | P16a | 🟡 | [✓](../../review/reports/r015.md#5-prior-work) |
+| **8.** | [Growth exponents in Erdős 983(ii) on prime supports](../../projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) | P16a | ✅ | [✓](../../review/reports/r015.md#5-prior-work) |
 | | **Tier 2. Landmark results** (1) | | | |
 | **16.** | [Sharp discrepancy for digital nets and sequences of bounded quality](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) | P15c | ✅ | [✓](../../review/reports/r065.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (4) | | | |

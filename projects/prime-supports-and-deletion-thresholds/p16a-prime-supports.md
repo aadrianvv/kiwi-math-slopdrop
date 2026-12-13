@@ -44,7 +44,7 @@ The second term comes from pairs of products with a common large prime and disjo
 
 A [uniform approximation](supporting/support/global.md) now gives an explicit estimate within a factor $O(\log f)$ throughout part (ii). The [critical range](supporting/support/alteration.md) includes the rest of the leading constant for $U/W\to c$ with fixed $0<c<\sqrt 2$, and the [supercritical proof](supporting/support/tilted.md) uses tilted sampling of prime factors. See the [additional source notes](supporting/support/transition-prior.md).
 
-## Lean verification of the polynomial exponent
+## Lean verification of the exponent and uniform estimates
 
 [The Lean theorem](../../formalization/KiwiLean/P16a.lean) proves the displayed
 polynomial law for all $0\le\theta\le1$, including the transition points.
@@ -75,6 +75,50 @@ shares primes with the tuple. With at most one large prime, we count
 pairs of small prime supports. Both arguments allow arbitrary multiplicities,
 so we only discard integers with too many distinct small prime factors
 after truncating the upper tail of $\omega$.
+
+For $J=o(U)$ and $U=o(W)$ the [dense equivalent](../../formalization/KiwiLean/P16a/DenseEquivalent.lean)
+uses a moment bound on the number of distinct primes below $\exp(CU)$.
+This avoids bounding the size of the cofactor in the one-large-prime case.
+With at least two large primes, a [rectangle](../../formalization/KiwiLean/P16a/DenseRectangle.lean)
+with one sufficiently large fixed side suffices.
+
+The [transition equivalent](../../formalization/KiwiLean/P16a/Transition.lean)
+covers every fixed $0<c<\sqrt2$. For the upper bound we group integers
+by the exact number of prime factors and
+[keep whole prime powers](../../formalization/KiwiLean/P16a/TransitionBlocks.lean)
+when forming the two blocks. This avoids a separate estimate for the radical.
+For the second lower bound, a set of $s$ primes has at most $2^s$ subsets.
+This count suffices in the [deletion argument](../../formalization/KiwiLean/P16a/AlterationRandom.lean)
+for a fixed transition constant.
+
+The [global lower bound](../../formalization/KiwiLean/P16a/GlobalLower.lean)
+proves $Q\ll f$ uniformly for $1\le t\le n/2$, using the $Q$ defined in
+[the global approximation](supporting/support/global.md). The shift from
+$t$ to $t\log n$ in the exponent accounts for the prime count at the
+cutoffs in the chain and pool constructions.
+
+The [upper bound for $U\le W$](../../formalization/KiwiLean/P16a/GlobalSubcritical.lean)
+also holds uniformly. The [tilted proof](../../formalization/KiwiLean/P16a/TiltedUpper.lean)
+uses a single distribution for each number $r$ of unreserved primes.
+The inclusion weight at $p$ decays exponentially in $|\log p-L/r|/(16r)$.
+It suffices to cover half the labels, since pairing two colors then
+recovers a graph with enough edges. This avoids paying a logarithmic
+factor to cover the last labels.
+
+The [crossover proof](../../formalization/KiwiLean/P16a/GlobalUpper.lean)
+uses a [forest exploration](../../formalization/KiwiLean/P16a/Forest.lean)
+to save a logarithm when the target excess is large. In a multigraph with
+$v$ vertices and $v+u$ edges, we can obtain any excess $1\le s\le u/4$
+using at most $1000s(1+v/u)\log(2+u/s)$ edges. We start with enough
+edges to obtain the desired excess or reach at least $4sv/u$ vertices.
+In the second case we grow a forest from all reached vertices at once.
+When enough extra edges appear, we keep just the paths to their endpoints.
+This gives a depth bound involving $u/s$ even when $v$ is much larger.
+
+Together these estimates prove $Q\ll f\ll Q\min\{\log Q,\log(2+z)\}$
+with absolute constants. The [final corollary](../../formalization/KiwiLean/P16a/LogFactor.lean)
+gives $f\ll Q\log f$ directly. An asymptotic equivalent for $f$ throughout
+the full range remains open.
 
 At small excess, [the Lean proof](../../formalization/KiwiLean/P16a/SharpEquivalent.lean)
 includes the error estimate for each nonnegative integer $A$. It uses

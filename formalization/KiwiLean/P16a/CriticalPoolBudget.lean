@@ -19,7 +19,7 @@ private theorem log_cost (hc : 0 < c) :
   filter_upwards [(center_large hc).eventually_gt_atTop 0] with L hm
   rw [log_mul (by norm_num) hm.ne',add_div]
 
-private theorem supply_cost (hc : 0 < c) :
+theorem supply_cost (hc : 0 < c) :
     Tendsto (fun L => (log 2 + arity c L * log (64*center c L)) / W L)
       atTop (𝓝 (1/c)) := by
   have hh := (w_large.const_div_atTop (log 2)).add ((arity_scale hc).mul (log_cost hc))
@@ -30,7 +30,7 @@ private theorem supply_cost (hc : 0 < c) :
   have hw := w_pos hL
   field_simp
 
-private theorem pool_cost (hc : 0 < c) :
+theorem pool_cost (hc : 0 < c) :
     Tendsto (fun L => (center c L + arity c L + 1)/W L) atTop (𝓝 (c/2)) := by
   have hh := ((center_scale hc).add (arity_small hc)).add (w_large.const_div_atTop 1)
   simp only [add_zero,← add_div] at hh

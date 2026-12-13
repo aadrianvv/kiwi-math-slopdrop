@@ -13,7 +13,7 @@ noncomputable section
 
 /-- Count each sequence of k distinct primes with product weight and
 divide by k! to forget the ordering. -/
-private lemma weight_sharp {P : Finset ℕ} {k : ℕ} {A : ℝ} (ha : 0 < A)
+lemma weight_sharp {P : Finset ℕ} {k : ℕ} {A : ℝ} (ha : 0 < A)
     (hh : ∀ S ⊆ P, S.card ≤ k → A ≤ ∑ p ∈ P \ S, (p:ℝ)⁻¹) :
     A^k / k.factorial ≤ ∑ S ∈ P.powersetCard k, weight S := by
   induction k with
@@ -35,7 +35,7 @@ private lemma weight_sharp {P : Finset ℕ} {k : ℕ} {A : ℝ} (ha : 0 < A)
 
 /-- Each deleted prime above the fixed cutoff B costs at most 1/B.
 All smaller primes together only cost a constant. -/
-private lemma after_deletion {R B : ℕ} {S : Finset ℕ}
+lemma after_deletion {R B : ℕ} {S : Finset ℕ}
     (hb : 0 < (B:ℝ)) (hs : S ⊆ Nat.primesLE R) :
     Dense.harmonic R ≤ (∑ p ∈ Nat.primesLE R \ S, (p:ℝ)⁻¹) +
       Dense.harmonic B + S.card / (B:ℝ) := by
@@ -58,7 +58,7 @@ private lemma after_deletion {R B : ℕ} {S : Finset ℕ}
 
 /-- Passing to the integer cutoff for the prime pool costs a bounded
 amount in the double logarithm. -/
-private lemma harmonic_floor {Y : ℝ} (hy : 2*log 2 < Y) :
+lemma harmonic_floor {Y : ℝ} (hy : 2*log 2 < Y) :
     log Y - log 2 - 1 ≤ Dense.harmonic ⌊exp Y⌋₊ := by
   let R := ⌊exp Y⌋₊
   have h₂ := log_pos (show (1:ℝ) < 2 by norm_num)
@@ -121,7 +121,7 @@ private lemma mass_available {z a : ℝ} (hz : 1 < z) (ha : 0 < a) (ha' : a < 1)
   change a * J ≤ ∑ p ∈ Nat.primesLE ⌊exp Y⌋₊ \ S, (p:ℝ)⁻¹
   linarith only [harmonic_floor hy',hey,hsmall,hdelete,hcost,hconst,heq,mul_pos he hj]
 
-private lemma pool_small {n k : ℕ} {Y : ℝ} (hn : 1 < (n:ℝ))
+lemma pool_small {n k : ℕ} {Y : ℝ} (hn : 1 < (n:ℝ))
     (hy : Y ≤ log n / 4) (hk : k * Y ≤ log n / 4)
     (hz : 8 ≤ exp (log n / 4)) (hz₂ : 8 / log 2 ≤ exp (log n / 4))
     (hl : log n ≤ exp (log n / 4)) :

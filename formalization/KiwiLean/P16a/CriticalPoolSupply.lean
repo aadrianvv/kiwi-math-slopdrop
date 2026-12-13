@@ -72,10 +72,10 @@ private lemma extend_injective {P Q : Finset ℕ} {X : Finset (Finset ℕ)}
 /-- At step j the next cutoff is exp(μ + 2j + 1 - r). Their logarithms
 sum to rμ. Each prime set is selected outside all earlier sets, whose total
 size is bounded by the geometric increase in cutoffs. -/
-theorem pool_supply {n r : ℕ} {μ : ℝ} (hn : 0 < n) (hr : 2 ≤ r)
+theorem pool_supply_sharp {n r : ℕ} {μ : ℝ} (hn : 0 < n) (hr : 2 ≤ r)
     (hμ : 512 ≤ μ) (hrμ : 2*(r:ℝ) ≤ μ) (hL : (r:ℝ)*μ ≤ log n) :
     ∃ (P : Finset ℕ) (X : Finset (Finset ℕ)), P ⊆ Nat.primesLE n ∧
-      (P.card:ℝ) ≤ exp (μ+r+1) ∧ X ⊆ P.powersetCard r ∧
+      (P.card:ℝ) ≤ exp (μ+r+1) / (32*μ) ∧ X ⊆ P.powersetCard r ∧
       (∀ A ∈ X, (∏ p ∈ A, p) ≤ n) ∧ exp ((r:ℝ)*μ) / (64*μ)^r ≤ X.card := by
   let x (j : ℕ) := μ + 2*(j:ℝ) + 1 - r
   let y (j : ℕ) := (j:ℝ)*(μ+j-r)
@@ -130,9 +130,18 @@ theorem pool_supply {n r : ℕ} {μ : ℝ} (hn : 0 < n) (hr : 2 ≤ r)
   rw [show y r = (r:ℝ)*μ by unfold y; ring] at hc hprod
   refine ⟨P,X,hP,?_,hX,?_,hc⟩
   · rw [show x r = μ+r+1 by unfold x; ring] at hp
-    exact hp.trans (div_le_self (exp_pos _).le (by linarith))
+    exact hp
   intro A hA
   exact (Nat.cast_le (α := ℝ)).mp
     ((hprod A hA).trans ((le_log_iff_exp_le (by positivity)).mp hL))
+
+/-- A simpler estimate obtained by dropping the denominator in the pool bound. -/
+theorem pool_supply {n r : ℕ} {μ : ℝ} (hn : 0 < n) (hr : 2 ≤ r)
+    (hμ : 512 ≤ μ) (hrμ : 2*(r:ℝ) ≤ μ) (hL : (r:ℝ)*μ ≤ log n) :
+    ∃ (P : Finset ℕ) (X : Finset (Finset ℕ)), P ⊆ Nat.primesLE n ∧
+      (P.card:ℝ) ≤ exp (μ+r+1) ∧ X ⊆ P.powersetCard r ∧
+      (∀ A ∈ X, (∏ p ∈ A, p) ≤ n) ∧ exp ((r:ℝ)*μ) / (64*μ)^r ≤ X.card := by
+  obtain ⟨P,X,hP,hp,hX,hprod,hc⟩ := pool_supply_sharp hn hr hμ hrμ hL
+  exact ⟨P,X,hP,hp.trans (div_le_self (exp_pos _).le (by linarith)),hX,hprod,hc⟩
 
 end KiwiLean.P16a.Critical

@@ -10,6 +10,7 @@ above U. Integers with a single such prime are represented by loops. -/
 @[expose] public section
 namespace KiwiLean.P16a
 open Finset Bicycle
+open scoped Nat.Prime
 
 variable {A B : Finset ℕ} {a b : ℕ → ℕ} {n U u x p : ℕ}
 
@@ -167,20 +168,29 @@ theorem huge_count (H : MiddleGraph A n U a b) (hB : B ⊆ A)
   exact card_nsmul_le_sum R (fun p => (I p).card) 2
     (fun p hp => hdeg p (mem_sdiff.mp hp).1)
 
-/-- The small vertices contribute at most the square root cutoff. The huge
-ones contribute at most half the labels. -/
+/-- There are at most π(√n) small vertices, and the huge vertices
+contribute at most half the labels. -/
+theorem vertex_bound_prime (H : MiddleGraph A n U a b) (hB : B ⊆ A)
+    (he : B.card = (vertices a b B).card + u)
+    (hdeg : ∀ p ∈ vertices a b B, 2 ≤ (incident a b B {p}).card) :
+    (vertices a b B).card ≤ 2 * π n.sqrt + u := by
+  have hc : (vertices a b B ∩ Nat.primesLE n.sqrt).card ≤ π n.sqrt :=
+    (card_le_card inter_subset_right).trans_eq (Nat.primesLE_card_eq_primeCounting _)
+  have := H.huge_count hB hdeg
+  have := card_inter_add_card_sdiff (vertices a b B) (Nat.primesLE n.sqrt)
+  omega
+
+lemma count_le_cutoff (v : ℕ) : π v ≤ v := by
+  have hs : Nat.primesLE v ⊆ Icc 1 v := fun _ h =>
+    mem_Icc.mpr ⟨(Nat.prime_of_mem_primesLE h).pos,Nat.le_of_mem_primesLE h⟩
+  simpa [Nat.primesLE_card_eq_primeCounting,Nat.card_Icc] using card_le_card hs
+
 theorem vertex_bound (H : MiddleGraph A n U a b) (hB : B ⊆ A)
     (he : B.card = (vertices a b B).card + u)
     (hdeg : ∀ p ∈ vertices a b B, 2 ≤ (incident a b B {p}).card) :
     (vertices a b B).card ≤ 2 * n.sqrt + u := by
-  have hs : vertices a b B ∩ Nat.primesLE n.sqrt ⊆ Icc 1 n.sqrt := by
-    intro p hp
-    obtain ⟨hle,hp'⟩ := Nat.mem_primesLE.mp (mem_inter.mp hp).2
-    exact mem_Icc.mpr ⟨hp'.pos,hle⟩
-  have hc := card_le_card hs
-  rw [Nat.card_Icc] at hc
-  have := H.huge_count hB hdeg
-  have := card_inter_add_card_sdiff (vertices a b B) (Nat.primesLE n.sqrt)
+  have := H.vertex_bound_prime hB he hdeg
+  have := count_le_cutoff n.sqrt
   omega
 
 /-- Extract an inclusion-minimal subfamily meeting the prescribed excess. -/
@@ -205,13 +215,21 @@ theorem minimal (hex : (vertices a b A).card + u ≤ A.card) :
     have := card_erase_add_one hx
     omega
 
+theorem reduce_prime (H : MiddleGraph A n U a b) (hex : (vertices a b A).card + u ≤ A.card) :
+    ∃ B ⊆ A, B.card = (vertices a b B).card + u ∧
+      (vertices a b B).card ≤ 2 * π n.sqrt + u ∧
+      ∀ p ∈ vertices a b B, 2 ≤ (incident a b B {p}).card := by
+  obtain ⟨B,hB,he,hmin⟩ := minimal hex
+  have hd := degree_two he.ge hmin
+  exact ⟨B,hB,he,H.vertex_bound_prime hB he hd,hd⟩
+
 theorem reduce (H : MiddleGraph A n U a b) (hex : (vertices a b A).card + u ≤ A.card) :
     ∃ B ⊆ A, B.card = (vertices a b B).card + u ∧
       (vertices a b B).card ≤ 2 * n.sqrt + u ∧
       ∀ p ∈ vertices a b B, 2 ≤ (incident a b B {p}).card := by
-  obtain ⟨B,hB,he,hmin⟩ := minimal hex
-  have hd := degree_two he.ge hmin
-  exact ⟨B,hB,he,H.vertex_bound hB he hd,hd⟩
+  obtain ⟨B,hB,he,hv,hd⟩ := H.reduce_prime hex
+  have := count_le_cutoff n.sqrt
+  exact ⟨B,hB,he,by omega,hd⟩
 
 end MiddleGraph
 end KiwiLean.P16a
