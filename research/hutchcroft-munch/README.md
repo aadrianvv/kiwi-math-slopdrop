@@ -21,6 +21,10 @@ The polynomial upper bound on volumes, with a prefactor at radius one, is due to
 | [Several starting vertices](stationary/sources.md) | A local test for distance from a finite set can give diffusion even when every ball contains exceptional edges. |
 | [Poincaré inequality](harnack/poincare.md) | A consequence whenever the uniform doubling and diffusion estimates hold. |
 
+## An equivalent local question
+
+The [fixed-center estimates](stationary/local-duality.md) reduce the remaining question to finding one nonempty finite set inside every ball $B(o,R)$ whose number of edges to its complement divided by its degree measure is at most $C_D/R$. They also give an equivalent finite optimization problem. Can a 1-Lipschitz function have expected one-step increase larger than $C_D/R$ at **every** vertex of the ball? A uniform negative answer would prove the conjecture. The equivalence alone supplies no such bound.
+
 ## Where the general proof stops
 
 A [seven-vertex example](lit/triangle-obstruction.md) breaks the drift comparison. An [eleven-vertex example](lit/flat-obstruction.md) breaks the weak threshold even along an edge of zero curvature. Both concern the method only.
@@ -32,6 +36,8 @@ In the [staircase example](trees/seam.md), a single diagonal in a graph of maxim
 There is also a [finite version](coupling/finite-seam.md). Run `python3 coupling/finite_seam.py` to check its representative curvature calculation using integer arithmetic.
 
 [Products of staircases](coupling/product-seam.md) show that allowing any fixed number of extra steps, independent of the degree, cannot restore the comparison for all intervals between two vertices. The same examples rule out uniformly bounded perturbations of the radial function for this purpose. Their ambient walks are diffusive.
+
+The [79-regular example](doubling/regular-seam.md) shows that the obstruction persists even when every vertex has the same degree. Its Cartesian powers give a linear lower bound in the degree for a related comparison of spheres. The construction uses a [finite matching check](doubling/check_regular.py).
 
 ## Finite checks
 
