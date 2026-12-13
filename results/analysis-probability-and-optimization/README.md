@@ -21,7 +21,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **17.** | [Higher-order terms for extra cube vertices in random spans](../../partials/r042-extra-cube-vertices-in-random-spans/PROOF.md) | R042 | ⬜ | [✓](../../review/reports/r042.md#5-prior-work) |
 | **18.** | [A leading constant for Gaussian Kac polynomials with no real roots](../../self-posed/r031-finite-gaussian-kac-polynomials/PROOF.md) | R031 | ⬜ | [✓](../../review/reports/r031.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (12) | | | |
-| **27.** | [Three continuous walks contradict Mendonça’s subsequence prediction](../../projects/monotone-subsequences-of-walks/p5b-continuous-increments.md) | P5b | ⬜ | [✓](../../review/reports/r010.md#5-prior-work) |
+| **27.** | [Three continuous walks contradict Mendonça’s subsequence prediction](../../projects/monotone-subsequences-of-walks/p5b-continuous-increments.md) | P5b | ✅ | [✓](../../review/reports/r010.md#5-prior-work) |
 | **28.** | [Endpoint asymptotics for three fractional Brownian arcsine laws](../../projects/fractional-brownian-persistence-and-conditioning/p4e-arcsine-laws.md) | P4e | ⬜ | [✓](../../review/reports/r028.md#5-prior-work) |
 | **30.** | [Pairing roots and critical points of Weyl and random matrix polynomials](../../projects/random-polynomial-critical-points/p12a-root-pairing.md) | P12a | ⬜ | [✓](../../review/reports/r043.md#5-prior-work) |
 | **31.** | [Non-Gaussian fluctuations of complex Ginibre critical points](../../projects/random-polynomial-critical-points/p12b-ginibre-fluctuations.md) | P12b | ⬜ | [✓](../../review/reports/r044.md#5-prior-work) |

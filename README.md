@@ -52,7 +52,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 <tbody>
 <tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>10</b></td><td align="right">4</td><td align="right">1</td><td align="right">0</td><td align="right">5</td></tr>
 <tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>10</b></td><td align="right">7</td><td align="right">0</td><td align="right">0</td><td align="right">3</td></tr>
-<tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>25</b></td><td align="right">20</td><td align="right">0</td><td align="right">0</td><td align="right">5</td></tr>
+<tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>25</b></td><td align="right">19</td><td align="right">0</td><td align="right">0</td><td align="right">6</td></tr>
 <tr><td><a href="#t4-flagships">4.&nbsp;Flagships</a></td><td align="right"><b>52</b></td><td align="right">44</td><td align="right">1</td><td align="right">0</td><td align="right">7</td></tr>
 <tr><td><a href="#t5-major-advances">5.&nbsp;Major&nbsp;advances</a></td><td align="right"><b>73</b></td><td align="right">53</td><td align="right">3</td><td align="right">0</td><td align="right">17</td></tr>
 <tr><td><a href="#t6-strong-general-results">6.&nbsp;Strong&nbsp;general&nbsp;results</a></td><td align="right"><b>64</b></td><td align="right">44</td><td align="right">2</td><td align="right">2</td><td align="right">16</td></tr>
@@ -64,7 +64,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 <tr><td><a href="#t12-focused-refinements">12.&nbsp;Focused&nbsp;refinements</a></td><td align="right"><b>27</b></td><td align="right">26</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t13-narrow-exact-results">13.&nbsp;Narrow&nbsp;exact&nbsp;results</a></td><td align="right"><b>15</b></td><td align="right">15</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t14-companions-and-limited-advances">14.&nbsp;Companions&nbsp;and&nbsp;limited&nbsp;advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Total</b></td><td align="right"><b>450</b></td><td align="right">364</td><td align="right">22</td><td align="right">5</td><td align="right">59</td></tr>
+<tr><td><b>Total</b></td><td align="right"><b>450</b></td><td align="right">363</td><td align="right">22</td><td align="right">5</td><td align="right">60</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -116,7 +116,7 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **24.** | [Joint Smith laws when the last isolated vertex disappears](projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md) | P8b | ⚙️ | [✓](review/reports/r003.md#5-prior-work) |
 | **24.** | [Relative asymptotics for both extremes of linear extension counts](projects/linear-extensions-and-order-polytopes/p6b-relative-asymptotics.md) | P6b | ✅ | [✓](review/reports/r018.md#5-prior-work) |
 | **26.** | [Fishburn–Trotter extremizers for linear counts above 2n − 3](projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md) | P6c | ✅ | [✓](review/reports/r019.md#5-prior-work) |
-| **27.** | [Three continuous walks contradict Mendonça’s subsequence prediction](projects/monotone-subsequences-of-walks/p5b-continuous-increments.md) | P5b | ⬜ | [✓](review/reports/r010.md#5-prior-work) |
+| **27.** | [Three continuous walks contradict Mendonça’s subsequence prediction](projects/monotone-subsequences-of-walks/p5b-continuous-increments.md) | P5b | ✅ | [✓](review/reports/r010.md#5-prior-work) |
 | **28.** | [The Sylow 2-subgroup of a random bipartite sandpile group](projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md) | P8d | ⚙️ | [✓](review/reports/r092.md#5-prior-work) |
 | **28.** | [Endpoint asymptotics for three fractional Brownian arcsine laws](projects/fractional-brownian-persistence-and-conditioning/p4e-arcsine-laws.md) | P4e | ⬜ | [✓](review/reports/r028.md#5-prior-work) |
 | **30.** | [Pairing roots and critical points of Weyl and random matrix polynomials](projects/random-polynomial-critical-points/p12a-root-pairing.md) | P12a | ⬜ | [✓](review/reports/r043.md#5-prior-work) |

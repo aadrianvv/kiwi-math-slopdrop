@@ -12,6 +12,13 @@ $$
 $$
 This includes the centered Gaussian, uniform and Laplace laws studied by [Mendonça, equation (10) of v2](https://arxiv.org/abs/1610.02709) and discussed in [Mendonça, Schawe and Hartmann, equation (6)](https://arxiv.org/abs/1907.00486). In particular $L_n/(\sqrt n\log n)\to0$ in mean and probability, contradicting the proposed asymptotic. The [continuous lower construction](supporting/walks/continuous.md) gives the matching logarithmic exponent in those three examples. The simple symmetric walk instead has exponent $3/2$ for the logarithmic correction under weak order. The latter observation alone would not test a conjecture about continuous increments.
 
+**Lean verification.** The [ranked proof](../../formalization/KiwiLean/P5b/Ranked.lean)
+and [canonical iid models](../../formalization/KiwiLean/P5b/Models.lean)
+verify the three laws and the strict-order refutation. Lean derives the
+stronger mean order $\sqrt n(\log n)^{3/4}$ from P5a by ruling out ties;
+it does not re-formalize the original fine-bin proof below. Replay with
+[`check-p5b.sh`](../../formalization/replays/check-p5b.sh).
+
 ## Proof of (1)
 
 Use the notation and scaling of the [clock proof](supporting/walks/clock.md). The density condition survives any fixed nonzero rescaling. For a fine bin $B$ of length $1/M$ in $[z,z+1)$, $z\in\mathbb Z$, one has

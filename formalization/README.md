@@ -57,6 +57,24 @@ lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P5
 bash replays/check-p5a.sh
 ```
 
+## P5b strict subsequences of continuous walks
+
+[The ranked Lean theorems](KiwiLean/P5b/Ranked.lean) cover centered Gaussian,
+symmetric uniform and centered Laplace increments at every positive
+parameter. For the strict LIS through positions $S_0,\ldots,S_{n-1}$, the
+mean order is exactly $\sqrt n (\log n)^{3/4}$. The normalized score for
+Mendonça's two-term prediction tends to zero in expectation, in probability
+and almost surely. [The canonical iid models](KiwiLean/P5b/Models.lean)
+instantiate all three laws without supplied walk hypotheses.
+
+[The no-ties theorem](KiwiLean/P5b/Strict.lean) identifies strict and weak
+lengths at all horizons almost surely. [The general density comparison](KiwiLean/P5b/Comparison.lean)
+reuses P5a and requires no regularity or bound on the density.
+
+```bash
+bash replays/check-p5b.sh
+```
+
 ## P5d fixed-covariance walk exponents (partial)
 
 [The cell count](KiwiLean/P5d/CellCount.lean) is the maximum number of
