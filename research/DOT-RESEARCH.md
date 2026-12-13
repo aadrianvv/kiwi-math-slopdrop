@@ -76,6 +76,7 @@ These manuscripts are candidates for independent mathematical and priority revie
 | [Gardner: the Sobolev threshold for radial differences](gardner-sobolev-intersection-threshold/PROOF.md) | The decomposition holds above the sharp Sobolev threshold but fails at its endpoint. This is a regularity refinement, not a first negative answer to Problem 8.5. |
 | [Raigorodskii: uniform hypergraph colorings with fixed slack](raigorodskii-fixed-slack-colorings/PROOF.md) | Sharp two-term asymptotics for every fixed number of colors and additive slack; the governing arithmetic parameter is the largest least nondivisor in a short interval. Growing slack is not covered. |
 | [Batyrev and Haase–Nill–Payne: sharp logarithmic volume at fixed Ehrhart degree](ehrhart-degree-volume/PROOF.md) | The sharp Sylvester leading logarithmic scale holds in unrestricted dimension, uniformly in the leading coefficient. Earlier finiteness is credited; the exact volume maximum remains open. |
+| [Erdős–Graham #349: the parity criterion for geometric floors](erdos-349-geometric-floors/PROOF.md) | Below √2, parity controls completeness outside an exceptional set whose every fixed-parameter section has packing dimension zero. This extends the prior metric range but does not classify all parameters. |
 
 The imported [Hutchcroft–Münch notes](hutchcroft-munch/README.md) include proposed restricted results and counterexamples to proof strategies. They do **not** solve unrestricted pointwise diffusion.
 
