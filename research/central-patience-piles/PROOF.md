@@ -144,3 +144,5 @@ Equivalently, all successful blocks can have their binary choices hidden simulta
 
 The positive mean constant in §2 allows any fixed $\beta<\theta\log(2/\theta)$ with $\beta>0$, completing the proof.
 
+
+The [shape companion](SHAPE.md) proves the distinct 1993 conjecture in every finite $L^p$.
