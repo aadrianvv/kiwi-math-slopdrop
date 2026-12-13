@@ -12,9 +12,9 @@ f(n)\ll \tau(n)^{\log_2(234/125)}.
 $$
 In particular, $g(k)\ll 1.872^k$.
 
-[Erdős and Tenenbaum, *Sur les fonctions arithmétiques liées aux diviseurs consécutifs*, J. Number Theory **31** (1989), 285–311, p. 287, (1.6) and the sentences immediately following](https://www.renyi.hu/~p_erdos/1989-37.pdf#page=3), obtained the exponent $\log_2 3-2/3$ for squarefree $n$ and suggested that such an estimate should persist for arbitrary $n$. We prove this extension first, then improve the exponent even in the squarefree case. There the old base is $3\cdot 2^{-2/3}=1.88988\ldots$. The sharp growth of $g(k)$, the remaining extremal question in [Erdős Problem 1100](https://www.erdosproblems.com/1100), is not determined here.
+[Erdős and Tenenbaum, *Sur les fonctions arithmétiques liées aux diviseurs consécutifs*, J. Number Theory **31** (1989), 285–311, p. 287, (1.6)](https://www.renyi.hu/~p_erdos/1989-37.pdf#page=3), obtained the exponent $\log_2 3-2/3$ for squarefree $n$ and suggested extending it to arbitrary $n$. This extension is **already known**. [Tenenbaum, *Une inégalité de Hilbert pour les diviseurs*, Indag. Math. **2** (1991), 105–114, Theorem 2](https://tenenb.perso.math.cnrs.fr/PPP/Hilbert.pdf#page=2), proved an all-integer bound $3\tau(n)^{1-c}$ with $c=1/(2+36\log(3/2))$ (natural logarithm) for a broader class defined by regular injections. [De la Bretèche, *Sur une classe de fonctions arithmétiques liées aux diviseurs d’un entier*, Indag. Math. **11** (2000), 437–452](https://doi.org/10.1016/S0019-3577(00)80008-7), established the exponent $\log_2 3-2/3$ for that entire class and its optimality in that generality. Section 1 gives a short reproof of the known bound. The improvement in Sections 2–3 uses disjointness of the original consecutive gaps under a common dilation, not merely the injections. It lowers the squarefree base from $3\cdot 2^{-2/3}=1.88988\ldots$ to $1.872$. The sharp growth of $g(k)$, the remaining extremal question in [Erdős Problem 1100](https://www.erdosproblems.com/1100), is not determined here.
 
-## 1. Three injections and the all-integer extension
+## 1. Three injections: a reproof of the known bound
 
 Let $\mathcal P$ be the set of good pairs $(d,e)=(d_i,d_{i+1})$ counted by $f(n)$. Each of the maps
 $$
