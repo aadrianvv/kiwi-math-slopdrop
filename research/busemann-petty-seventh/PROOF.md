@@ -161,3 +161,13 @@ Use \(\kappa_{n-1}/\kappa_n\sim\sqrt{n/(2\pi)}\) and \(\kappa_n^{1/n}\sim\sqrt{2
  L_K\ge \frac{\kappa_n^{-1/n}}{\sqrt{n+2}}\ \longrightarrow\ (2\pi e)^{-1/2}.
 \]
 The ball itself has \(\beta=n\kappa_n\), proving (2) and the stated necessary condition for near-minimizers.
+
+### The isotropic constant alone does not characterize near-minimizers
+
+The necessary condition on \(L_K\) in Theorem 2 is not sufficient. For a Cartesian product \(K=C\times E\) with both factors of positive dimension, the surface measure is supported on the two factor subspaces. On a normal from one factor the surface area element and central section both gain exactly the volume of the other factor. Thus
+\[
+  \frac{\beta(C\times E)}{\kappa_{n-1}}
+   =\frac{\beta(C)}{\kappa_{\dim C-1}}
+      +\frac{\beta(E)}{\kappa_{\dim E-1}}.
+\]
+Take \(C=[-1,1]^k\) and \(E=B_2^{n-k}\). The cube summand is \(2k\) and the ball summand is \((n-k)\kappa_{n-k}/\kappa_{n-k-1}\). If \(k=o(n)\), then \(L_K\to(2\pi e)^{-1/2}\), since after making both factors isotropic \(\log L_K\) is the dimension-weighted average of the two log constants. Nevertheless, for \(k/\sqrt n\to a\in(0,\infty)\) the normalized area tends to \(1+a\sqrt{2/\pi}\), and for \(\sqrt n\ll k\ll n\) it diverges. Near-minimal \(L_K\) therefore does not force near-minimal area.
