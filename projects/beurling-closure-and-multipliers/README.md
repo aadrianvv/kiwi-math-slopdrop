@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 11** — 2 chapters.
+**Project rank 12** — 2 chapters.
 
 Two separate questions from Beurling share one counterexample weight. The independent semigroup criterion supports the closure chapter.
 
