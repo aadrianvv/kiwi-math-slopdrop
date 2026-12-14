@@ -1485,3 +1485,10 @@ results/posets-and-topology/r455-thomas-binary-reducts/GRID.md	34	TRACE-LEMMAS.m
 results/analysis-probability-and-optimization/r456-olevskii-bounded-orthonormal/PROOF.md	3	../../../review/reports/r456.md	review/reports/r456.md
 results/analysis-probability-and-optimization/r457-lebedev-u-products/PROOF.md	3	../../../review/reports/r457.md	review/reports/r457.md
 results/analysis-probability-and-optimization/r458-lebedev-endpoint-decay/PROOF.md	3	../../../review/reports/r458.md	review/reports/r458.md
+results/graphs-and-algorithms/r433-online-ultrametric-embedding/PROOF.md	3	../../../review/reports/r433.md	review/reports/r433.md
+results/graphs-and-algorithms/r433-online-ultrametric-embedding/NO-HORIZON.md	3	PROOF.md	results/graphs-and-algorithms/r433-online-ultrametric-embedding/PROOF.md
+results/graphs-and-algorithms/r433-online-ultrametric-embedding/ALPHA-TREES.md	16	NO-HORIZON.md	results/graphs-and-algorithms/r433-online-ultrametric-embedding/NO-HORIZON.md
+results/graphs-and-algorithms/r433-online-ultrametric-embedding/ALPHA-TREES.md	16	PROOF.md	results/graphs-and-algorithms/r433-online-ultrametric-embedding/PROOF.md
+results/graphs-and-algorithms/r434-offline-ultrametric-distortion/PROOF.md	3	../../../review/reports/r434.md	review/reports/r434.md
+results/graphs-and-algorithms/r440-spread-free-line-distortion/PROOF.md	3	../../../review/reports/r440.md	review/reports/r440.md
+results/analysis-probability-and-optimization/r429-lewis-linear-accessibility/PROOF.md	3	../../../review/reports/r429.md	review/reports/r429.md
