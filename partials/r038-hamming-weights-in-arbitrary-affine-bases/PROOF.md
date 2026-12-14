@@ -1,14 +1,22 @@
 # Gaussian mixtures for weights in different bases
 
-Fix $K$. For each $n$, choose $K$ arbitrary bases of $\mathbb F_2^n$ and a translate for each. Let $H_i$ be the Hamming weight of a uniform random point in the $i$-th translated coordinate system. Then **every weak subsequential limit of the vectors**
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r038.md). This is an internal review of a proposed proof, not a formal verification or external peer review.
+
+Fix a positive integer $K$. For each $n$, choose $K$ arbitrary bases of $\mathbb F_2^n$ and a translate for each. Let $H_i$ be the Hamming weight of a uniform random point in the $i$-th translated coordinate system. Then **every weak subsequential limit of the vectors**
 $$
  ((n-2H_i)/\sqrt n)_{i=1}^K
 $$
 **is a mixture of centered Gaussian vectors with correlation matrices as covariances**. Singular covariances are allowed. A [converse construction](converse.md) describes exactly which limits are attainable. See [sources and scope](PRIOR.md).
 
-In particular for each $c>0$, uniformly over all choices, a positive fraction depending only on $K,c$ of points have $|H_i-n/2|<c\sqrt n$ simultaneously for all $i$, for all large $n$. Hence if finitely many balls of radius at most $n/2-c\sqrt n$ in arbitrary affine coordinate systems cover the whole space together with a set $S$, then every element belongs to $S+S$, indeed with $\gg_{K,c}2^n$ representations. To see the last statement, apply the simultaneous result to the original balls and all their translates by the target element. More generally the intersection of any fixed number of translates of $S$ has positive density.
+In particular for each $c>0$, uniformly over all choices, a positive fraction depending only on $K,c$ of points have $|H_i-n/2|<c\sqrt n$ simultaneously for all $i$, for all large $n$. Hence for all sufficiently large $n$, if $K$ balls of radius at most $n/2-c\sqrt n$ in arbitrary affine coordinate systems cover the whole space together with a set $S$, then every element belongs to $S+S$, indeed with $\gg_{K,c}2^n$ representations. To see the last statement, apply the simultaneous result to the original balls and all their translates by the target element. More generally the intersection of any fixed number of translates of $S$ has positive density.
 
-This concerns the Hamming-ball case of Green's Problem 53. Compare [Covering $\mathbb F_2^n$ with Hamming Balls, June 2026](https://arxiv.org/abs/2606.07918), Theorem 1, which handles two balls with the much smaller radius deficit 7.
+## Prior work and scope
+
+[Green's Problem 53](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=26) asks whether some cell in any partition has its pairwise sumset containing a coset of bounded codimension. The Hamming-ball case in the comments motivates this partial result. The literal example of three balls with deficit $\sqrt n$ is not the advance: for that radius each ball has density at most $1/4$ by Chebyshev's inequality.
+
+[Jaber and Kumar, Theorem 1](https://arxiv.org/pdf/2606.07918#page=2) already prove $S+S=\mathbb F_2^n$ for two balls plus $S$ at radius $r<n/2-7$, which also implies noncovering by three such balls. For two balls our radius condition $r\le n/2-c\sqrt n$ is more restrictive. Here we allow **any fixed number** of balls, with **every fixed** $c>0$, and obtain uniform positive proportions, not just existence. The number of balls needed for such a cover without $S$ therefore tends to infinity. We do not give a sharp growth rate for that number (compare [their §1.2](https://arxiv.org/pdf/2606.07918#page=3)), handle constant deficit for general $K$, or resolve arbitrary partitions.
+
+The principal statements are the limit-law description, its [converse](converse.md) and the sharp overlap formula below. These allow arbitrary dependencies between the bases. The limit need not be jointly Gaussian: for example take sign coordinates $Z_1,\ldots,Z_n$ from one basis, and $Z_1,Z_1 Z_2,\ldots,Z_1 Z_n$ from the other. The pair of normalized sums tends to $(G,\xi G)$, where $G$ is standard normal and $\xi$ an independent fair sign.
 
 ## A counting lemma
 
