@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 18** — 7 chapters.
+**Project rank 19** — 7 chapters.
 
 The positive-weight necessity theorem and attainable constants lead. Signed cases add scope under distinct restrictions.
 
@@ -11,18 +11,18 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (1) | | | |
-| **84.** | [Sárközy–Sós 7.1 on constant weighted representation counts](../../projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) | P3a | ✅ | [✓](../../review/reports/p3a.md#5-prior-work) |
+| **88.** | [Sárközy–Sós 7.1 on constant weighted representation counts](../../projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) | P3a | ✅ | [✓](../../review/reports/p3a.md#5-prior-work) |
 | | **Tier 5. Major advances** (2) | | | |
-| **302.** | [Zero-total forms: existence criterion and sharp divisor](../../projects/sarkozy-sos-problem-7-1/01-ordered-total-zero.md) | P3b | ⚙️ | [✓](../../review/reports/p3b.md#5-prior-work) |
-| **320.** | [Signed lists of lengths two through four](../../projects/sarkozy-sos-problem-7-1/mixed-sign-arity-four.md) | P3c | ⚙️ | [✓](../../review/reports/p3c.md#5-prior-work) |
+| **306.** | [Zero-total forms: existence criterion and sharp divisor](../../projects/sarkozy-sos-problem-7-1/01-ordered-total-zero.md) | P3b | ⚙️ | [✓](../../review/reports/p3b.md#5-prior-work) |
+| **324.** | [Signed lists of lengths two through four](../../projects/sarkozy-sos-problem-7-1/mixed-sign-arity-four.md) | P3c | ⚙️ | [✓](../../review/reports/p3c.md#5-prior-work) |
 | | **Tier 6. Strong general results** (1) | | | |
-| **396.** | [Mixed-sign existence criteria in arbitrary arity](../../projects/sarkozy-sos-problem-7-1/05-signed-families.md) | P3d | ⚙️ | [✓](../../review/reports/p3d.md#5-prior-work) |
+| **400.** | [Mixed-sign existence criteria in arbitrary arity](../../projects/sarkozy-sos-problem-7-1/05-signed-families.md) | P3d | ⚙️ | [✓](../../review/reports/p3d.md#5-prior-work) |
 | | **Tier 8. Strong specialized results** (1) | | | |
-| **509.** | [Quartic benchmark: bound 88 and structural exclusion](../../projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-loopless-88-and-eight-cycles.md) | P3e | ⚙️ | [✓](../../review/reports/p3e.md#5-prior-work) |
+| **513.** | [Quartic benchmark: bound 88 and structural exclusion](../../projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-loopless-88-and-eight-cycles.md) | P3e | ⚙️ | [✓](../../review/reports/p3e.md#5-prior-work) |
 | | **Tier 11. Specialized completions and partials** (1) | | | |
-| **618.** | [Composite graded fillers and prime-carry congruences](../../projects/sarkozy-sos-problem-7-1/mixed-sign-composite-graded-fillers.md) | P3f | ⚙️ | [✓](../../review/reports/p3f.md#5-prior-work) |
+| **622.** | [Composite graded fillers and prime-carry congruences](../../projects/sarkozy-sos-problem-7-1/mixed-sign-composite-graded-fillers.md) | P3f | ⚙️ | [✓](../../review/reports/p3f.md#5-prior-work) |
 | | **Tier 14. Companions and limited advances** (1) | | | |
-| **685.** | [Quartic finite lifts, protected fillers and repair obstructions](../../projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-universal-clean-lift.md) | P3g | 🖥️ | [✓](../../review/reports/p3g.md#5-prior-work) |
+| **689.** | [Quartic finite lifts, protected fillers and repair obstructions](../../projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-universal-clean-lift.md) | P3g | 🖥️ | [✓](../../review/reports/p3g.md#5-prior-work) |
 
 ---
 

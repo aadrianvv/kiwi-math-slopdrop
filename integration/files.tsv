@@ -554,3 +554,8 @@ results/posets-and-topology/r437-cameron-primitive-labelled-growth/PROOF.md	rese
 results/analysis-probability-and-optimization/r438-fa1f-profile-speed/PROOF.md	research/fa1f-ergodicity/PROFILE.md	R438	Primary	R438	cb3186247f2099f0e06facb32cbcb3aa0ccc7491
 results/analysis-probability-and-optimization/r438-fa1f-profile-speed/SPEED.md	research/fa1f-ergodicity/SPEED.md	R438	Supplement		5a9e7751fabe363eab84dc30fb07b9e4280a67eb
 results/analysis-probability-and-optimization/r438-fa1f-profile-speed/DRIFT-ESTIMATES.md	research/fa1f-ergodicity/PROOF.md	R438	Supplement		5660c7f738b1af956dcfbf2ee623316a386fcf24
+results/analysis-probability-and-optimization/r441-polynomial-second-order/PROOF.md	research/polynomial-second-order/PROOF.md	R441	Primary	R441	da16a0df4640fee87c3d02040fa3e7f37644b646
+projects/beurling-closure-and-multipliers/CLOSURE.md	research/beurling-closure-polynomials/PROOF.md	P28	Primary	R442	d21e0f445a96cb8c0e6cad36c04058dc86249c01
+projects/beurling-closure-and-multipliers/SEMIGROUP.md	research/beurling-closure-polynomials/SEMIGROUP.md	P28	Supplement		4ca9538304e657f943407f4cddd367739b8e2ff3
+projects/beurling-closure-and-multipliers/MULTIPLIERS.md	research/beurling-closure-polynomials/MULTIPLIERS.md	P28	Primary	R443	5be4b1e99cf620f0ca83110abd74fa0cd1b0a359
+results/analysis-probability-and-optimization/r444-stechkin-half-line/PROOF.md	research/stechkin-half-line/PROOF.md	R444	Primary	R444	533f65baf8f678e899df89f796199f99467005da

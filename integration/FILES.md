@@ -311,6 +311,12 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`PRIME-FORMS.md`](../projects/cameron-orbit-algebras/PRIME-FORMS.md) — Primary
 - [`TRANSITIVE.md`](../projects/cameron-orbit-algebras/TRANSITIVE.md) — Primary
 
+## [P28](../projects/beurling-closure-and-multipliers/README.md)
+
+- [`CLOSURE.md`](../projects/beurling-closure-and-multipliers/CLOSURE.md) — Primary
+- [`MULTIPLIERS.md`](../projects/beurling-closure-and-multipliers/MULTIPLIERS.md) — Primary
+- [`SEMIGROUP.md`](../projects/beurling-closure-and-multipliers/SEMIGROUP.md) — Supplement
+
 ## [R001](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md)
 
 - [`PROOF.md`](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) — Primary
@@ -1023,3 +1029,11 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r438-fa1f-profile-speed/PROOF.md) — Primary
 - [`DRIFT-ESTIMATES.md`](../results/analysis-probability-and-optimization/r438-fa1f-profile-speed/DRIFT-ESTIMATES.md) — Supplement
 - [`SPEED.md`](../results/analysis-probability-and-optimization/r438-fa1f-profile-speed/SPEED.md) — Supplement
+
+## [R441](../results/analysis-probability-and-optimization/r441-polynomial-second-order/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r441-polynomial-second-order/PROOF.md) — Primary
+
+## [R444](../results/analysis-probability-and-optimization/r444-stechkin-half-line/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r444-stechkin-half-line/PROOF.md) — Primary
