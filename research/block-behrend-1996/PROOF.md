@@ -23,7 +23,7 @@ then $A=\bigcup_j (T_j,T_j H_j]\cap\mathbb Z_{>1}$ is Behrend. In fact the subse
 
 For example, if $1<c_1\le T_{j+1}/T_j\le c_2$ and $H_j=1+j^{-b}$, the series in (2) is comparable to the harmonic series. This gives the equality case of the geometric-block example in [Erdős, *Some unconventional problems in number theory* (1979), pp. 77–78](https://www.numdam.org/item/AST_1979__61__73_0.pdf#page=6), with the two-sided ratio interpretation clarified in Tenenbaum’s Corollary 2. [Tenenbaum’s later survey, §5.2](https://tenenb.perso.math.cnrs.fr/PPP/Erdos-100.pdf#page=16) likewise records the strict-exponent cases. The earlier Erdős–Hall–Tenenbaum result for the constant-width family $T_j=\exp(j^\lambda)$, $H_j=2$ already includes its own endpoint, as noted immediately after the conjecture in the 1996 paper. Open or half-open block ends make no difference here since the proof uses shorter interior intervals. We do **not** give a general characterization for arbitrary sequences as in [Erdős Problem 691](https://www.erdosproblems.com/691).
 
-The [packing companion](PACKING.md) gives an exact two-sided criterion for regular short blocks and refines the geometric equality case.
+The [packing companion](PACKING.md) gives an exact two-sided criterion for regular short blocks and refines the geometric equality case. A [separate companion](LACUNARY.md) gives an exact criterion in the logarithmically lacunary regime.
 
 ## 1. Logarithmic scales
 
