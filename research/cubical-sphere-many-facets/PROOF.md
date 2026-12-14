@@ -1,6 +1,6 @@
 # Cubical spheres with order n^{3/2} facets from branched surfaces
 
-Research draft. Proposed proof, pending external review.
+Research draft. Proposed proof, pending external review. The later [quadratic construction](QUADRATIC.md) improves the exponent here; this proof is retained as a separate shorter approach.
 
 **Theorem.** For every fixed $d\ge 3$, for all sufficiently large $n$ there is a cubical $d$-sphere with at most $n$ vertices and at least $c_d n^{3/2}$ facets, with $c_d>0$ independent of $n$.
 
