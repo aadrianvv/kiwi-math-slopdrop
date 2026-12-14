@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 18** — 3 chapters.
+**Project rank 19** — 3 chapters.
 
 Three complementary limit theorems describe the zero cell, typical cell and shape fluctuations in high dimension.
 
@@ -13,6 +13,6 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 4. Flagships** (3) | | | |
-| **130.** | [A logarithmic transition in the volume of Poisson zero cells](../../projects/high-dimensional-poisson-cells/p17a-zero-cell.md) | P17a | ⬜ | [✓](../../review/reports/r039.md#5-prior-work) |
-| **130.** | [A volume central limit theorem for the typical Poisson–Voronoi cell](../../projects/high-dimensional-poisson-cells/p17b-typical-cell.md) | P17b | ⬜ | [✓](../../review/reports/r070.md#5-prior-work) |
-| **136.** | [Gaussian and Tracy–Widom limits for Poisson cell shapes](../../projects/high-dimensional-poisson-cells/p17c-shape-fluctuations.md) | P17c | ⬜ | [✓](../../review/reports/r071.md#5-prior-work) |
+| **132.** | [A logarithmic transition in the volume of Poisson zero cells](../../projects/high-dimensional-poisson-cells/p17a-zero-cell.md) | P17a | ⬜ | [✓](../../review/reports/r039.md#5-prior-work) |
+| **132.** | [A volume central limit theorem for the typical Poisson–Voronoi cell](../../projects/high-dimensional-poisson-cells/p17b-typical-cell.md) | P17b | ⬜ | [✓](../../review/reports/r070.md#5-prior-work) |
+| **138.** | [Gaussian and Tracy–Widom limits for Poisson cell shapes](../../projects/high-dimensional-poisson-cells/p17c-shape-fluctuations.md) | P17c | ⬜ | [✓](../../review/reports/r071.md#5-prior-work) |
