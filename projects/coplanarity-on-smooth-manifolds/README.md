@@ -13,8 +13,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 4. Flagships** (1) | | | |
-| **81.** | [Six coplanar points on smooth manifolds in dimension five](../../projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) | P13a | ⚙️ | - |
+| **87.** | [Six coplanar points on smooth manifolds in dimension five](../../projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) | P13a | ⚙️ | - |
 | | **Tier 5. Major advances** (1) | | | |
-| **146.** | [Sharp local coplanarity bounds at points of definite curvature](../../projects/coplanarity-on-smooth-manifolds/p13c-definite-curvature.md) | P13c | ⬜ | - |
+| **152.** | [Sharp local coplanarity bounds at points of definite curvature](../../projects/coplanarity-on-smooth-manifolds/p13c-definite-curvature.md) | P13c | ⬜ | - |
 | | **Tier 8. Strong specialized results** (1) | | | |
-| **298.** | [Four coplanar points are optimal in ambient dimension four](../../projects/coplanarity-on-smooth-manifolds/p13b-dimension-four.md) | P13b | ⚙️ | - |
+| **304.** | [Four coplanar points are optimal in ambient dimension four](../../projects/coplanarity-on-smooth-manifolds/p13b-dimension-four.md) | P13b | ⚙️ | - |
