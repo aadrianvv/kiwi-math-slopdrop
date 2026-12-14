@@ -150,6 +150,10 @@ At equality the unique arriving clock is present at the completion by the stated
 At times $4k$, waiting data not yet started agree with the nominal waiting data, and the difference due to service already started is bounded by one per old station. Between these samples only boundedly many events can occur per station, because times are integral and the network is finite. The extra clock backlogs are bounded by the largest nominal duration, and the delay stations have at most one job each. Thus boundedness is unchanged. Routes remain finite and nilpotent. A nominal load $\rho<1$ becomes $(1+\rho)/2<1$ at an old server, while each added delay station has load at most half the old station's nominal load. The conversion keeps all times positive integers for service and requires no external arrivals at zero.
 
 
+## Strengthening
+
+The [empty-start companion](EMPTY-START.md) shows that the initial state can be empty, every service can be unit length, and only one external period needs to vary.
+
 ## Independent finite replay
 
 From this directory, run `python3 check.py` (standard library only). The replay executes a halting and a looping program in explicit event networks, checks exact loads and acyclic routes, compares frame counts against the recurrence, and compares a prefix of the converted network’s starts against the scaled schedule. It is a cross-check of the construction, not an exhaustive decision procedure or a premise of the proof.
