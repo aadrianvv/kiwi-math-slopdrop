@@ -2,6 +2,8 @@
 
 Research draft. Proposed proof, pending independent review. This is the positive result accompanying the [counterexample to Kátai's conjectures](PROOF.md).
 
+**Priority check open.** Earlier work by [Shamoyan on invariant subspaces in a disk algebra (1980), Theorem 2.2](https://arar.sci.am/Content/111318/download/#page=8) and related ideal-localization results may cover this synthesis statement. This draft is not counted as a novel theorem pending the exact comparison.
+
 ## 1. Statement and scope
 
 Let $L(n)\ge1$ be nondecreasing for positive integers $n$ and $L(n)=n^{o(1)}$. Put $\psi(0)=0$, $\psi(n)=\sqrt n/L(n)$ for $n\ge1$. Suppose $\psi$ is eventually nondecreasing and, for some $\lambda>1$,

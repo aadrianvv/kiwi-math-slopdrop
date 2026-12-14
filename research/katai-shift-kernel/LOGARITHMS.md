@@ -2,6 +2,8 @@
 
 Research draft. Proposed proof, pending independent review. This accompanies the [counterexample and elementary square-root result](PROOF.md). The sharper positive argument here is independent of that proof.
 
+**Priority check open.** Earlier work by [Shamoyan on invariant subspaces in a disk algebra (1980), Theorem 2.2](https://arar.sci.am/Content/111318/download/#page=8) and related ideal-localization results may cover this synthesis statement. This draft is not counted as a novel theorem pending the exact comparison.
+
 ## 1. Statement
 
 Let $L_0=1$,
