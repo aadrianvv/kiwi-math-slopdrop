@@ -1,11 +1,19 @@
 # A uniform finite version of Larcher's Open Problem 2
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r053.md). This is an internal review of a proposed proof, not a formal verification or external peer review.
+
 In the random matrix model of [the digital proof](p15b-polynomial-lattices.md), for every fixed prime $q$ and $d\ge2$ there exists $B=B(q,d)>0$ such that **simultaneously for all $m\ge2$ and $0<\delta<1$**,
 $$
  \Pr\{ND^*\ge \delta B m^{d-1}\log m\}\ge 1-\delta,
  \qquad N=q^m.
 $$
 This gives the finite-net interpretation of [Larcher, Open Problem 2](https://arxiv.org/abs/1407.2380), since ordinary discrepancy dominates star discrepancy and the logarithmic factors agree up to constants. The phrase “for infinitely many $N$” in the question is incompatible with fixing the matrix size $m$ and taking $N=q^m$.
+
+Here $D^*$ is normalized by $N$ and counts sample points with multiplicity. The confidence statement is a family of bounds on the distribution at each size, not a single draw working for all parameters. In dimension one an invertible matrix gives a full grid with $ND^*=1$, and its probability stays bounded away from zero, so the analogue is false.
+
+## Prior work and scope
+
+[Larcher, p. 7, Theorem 2.8 and Open Problem 2](https://arxiv.org/pdf/1407.2380#page=7) gives the corresponding finite-matrix upper estimate and asks for a lower estimate. The use of Walsh functions and rare relations follows the metrical approach of [Larcher and Pillichshammer, Theorem 2](https://arxiv.org/pdf/1302.4251#page=3). Their statement is for infinitely many prefixes of almost every **infinite sequence**; that does not specify the probability at the fixed net size $q^m$. Here §1 of the [digital proof](p15b-polynomial-lattices.md) adds separated resonances, and the high-moment argument below covers the small confidence parameters. Neither the Walsh method itself nor a result for infinite sequences is claimed here.
 
 For $\delta\ge m^{-1/10}$ this follows for large $m$ from §2 of the digital proof. Indeed, the layer failures cost $O(m^{-1/4}\log m)$ by Chebyshev, the conflicts cost $O(m^{-1/3}(\log m)^2)$, and the row rank failure costs $O(q^{-m/4})$. Below that range a single resonance will suffice. Throughout, constants may depend on $q,d$.
 
