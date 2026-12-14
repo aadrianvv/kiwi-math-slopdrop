@@ -492,3 +492,13 @@ results/algebra-and-coding/r401-gorenstein-hilbert-projections/PROOF.md	research
 results/algebra-and-coding/r402-codimension-four-unimodality/PROOF.md	research/codimension-four-unimodality/UNIMODALITY.md	R402	Primary	R402	d6b702e93be17ebdd1698465db03c1612377c318
 results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/PROOF.md	research/riesz-convex-bodies/PROOF.md	R403	Primary	R403	5f591eaf4f46d57a47af7f054ecf042b43a1a979
 results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/FACETS.md	research/riesz-convex-bodies/FACETS.md	R403	Supplement		335225e5502f849aaa0f20db199fed003d26ff67
+results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/PROOF.md	research/percolation-polar-sets/NEAR-CRITICAL.md	R404	Primary	R404	7d02c668a46c409141ecbc5e323a39b2f85d7bb0
+results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/VOLUME.md	research/percolation-polar-sets/VOLUME.md	R404	Supplement		fd1e37cf7ee45574be7ce1a4837d6cfe9bc2649c
+results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/FISHER.md	research/percolation-polar-sets/FISHER.md	R404	Supplement		a7bbacbbaaaa715d8b568192b9ecdd760af16e50
+results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/SHORTCUTS.md	research/percolation-polar-sets/SHORTCUTS.md	R404	Supplement		84447a986047ee5d0be3f2aeb13685ff6f129464
+results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/FOUR-ARM.md	research/percolation-polar-sets/MINKOWSKI.md	R404	Supplement		259a697046fbd8c1b47d9db64ed78f5e1d12eef6
+results/analysis-probability-and-optimization/r405-analytic-invariant-jordan-curves/PROOF.md	research/invariant-analytic-jordan/FULL-HOMEO.md	R405	Primary	R405	46e87d0b4d24875e01ee8658073b38cc3c311949
+results/analysis-probability-and-optimization/r405-analytic-invariant-jordan-curves/ALGEBRAIC-HOMEO.md	research/invariant-analytic-jordan/ALGEBRAIC-HOMEO.md	R405	Supplement		8c563189b9c3e736a946333cb146bdbcdd24dffa
+results/analysis-probability-and-optimization/r406-eremenko-three-rays/PROOF.md	research/eremenko-three-rays/PROOF.md	R406	Primary	R406	d77c784d4ac42a9e9d6dbd8e576a085114945317
+results/analysis-probability-and-optimization/r406-eremenko-three-rays/SECTOR.md	research/eremenko-three-rays/SECTOR.md	R406	Supplement		ae5f8149b916a70da4edd951faa900438fb30bb1
+results/analysis-probability-and-optimization/r409-olevskii-uniform-fourier-homeomorphisms/PROOF.md	research/olevskii-u-homeomorphisms/PROOF.md	R409	Primary	R409	fd176206c022753f0a9724b51b638a704ac99eeb

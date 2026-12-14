@@ -880,3 +880,25 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/PROOF.md) — Primary
 - [`FACETS.md`](../results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/FACETS.md) — Supplement
+
+## [R404](../results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/PROOF.md) — Primary
+- [`FISHER.md`](../results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/FISHER.md) — Supplement
+- [`FOUR-ARM.md`](../results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/FOUR-ARM.md) — Supplement
+- [`SHORTCUTS.md`](../results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/SHORTCUTS.md) — Supplement
+- [`VOLUME.md`](../results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/VOLUME.md) — Supplement
+
+## [R405](../results/analysis-probability-and-optimization/r405-analytic-invariant-jordan-curves/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r405-analytic-invariant-jordan-curves/PROOF.md) — Primary
+- [`ALGEBRAIC-HOMEO.md`](../results/analysis-probability-and-optimization/r405-analytic-invariant-jordan-curves/ALGEBRAIC-HOMEO.md) — Supplement
+
+## [R406](../results/analysis-probability-and-optimization/r406-eremenko-three-rays/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r406-eremenko-three-rays/PROOF.md) — Primary
+- [`SECTOR.md`](../results/analysis-probability-and-optimization/r406-eremenko-three-rays/SECTOR.md) — Supplement
+
+## [R409](../results/analysis-probability-and-optimization/r409-olevskii-uniform-fourier-homeomorphisms/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r409-olevskii-uniform-fourier-homeomorphisms/PROOF.md) — Primary
