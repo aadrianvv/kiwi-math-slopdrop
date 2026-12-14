@@ -1,5 +1,7 @@
 # Eventual unimodality in codimension four, uniformly in the initial degree
 
+> **HOLD: the stated threshold is not established.** The linear polar step in §3 has an indexing error. With $D=e-i$ and the polar Hilbert function $c$ of socle degree $e-1$, the difference is $a_{D+1}-a_D=c_{i-1}-c_i+b_{D+1}-b_D$, which the displayed induction does not control at its claimed threshold. The draft below is preserved for repair and should not be cited as a proof. This also holds for the squarefree and domain consequences.
+
 Research draft. Proposed proof, pending independent review.
 
 Let $S=K[X_0,X_1,X_2,X_3]$ over a field of characteristic zero, $A=S/I$ a standard graded Artinian Gorenstein algebra of socle degree $e$, $a_i=\dim_K A_i$, and $m=\min\{i:I_i\ne0\}$. We allow linear relations.

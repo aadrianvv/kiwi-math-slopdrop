@@ -1,5 +1,7 @@
 # Linear socle range for a squarefree equation
 
+> **HOLD: the stated threshold is not established.** The linear polar step in §3 has an indexing error. With $D=e-i$ and the polar Hilbert function $c$ of socle degree $e-1$, the difference is $a_{D+1}-a_D=c_{i-1}-c_i+b_{D+1}-b_D$, which the displayed induction does not control at its claimed threshold. The draft below is preserved for repair and should not be cited as a proof. This also holds for the squarefree and domain consequences.
+
 Research companion to [eventual unimodality](PROOF.md), pending independent review. This strengthens the growth range under a different hypothesis on one equation; it is not a separate solution of the unrestricted codimension-four problem.
 
 In the same notation, suppose $I$ contains a nonzero **squarefree** homogeneous equation $F$ of degree $m$. Here $m$ need not be the initial degree. We claim
