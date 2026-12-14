@@ -548,3 +548,9 @@ results/posets-and-topology/r430-braunfeld-rate-two/PROOF.md	research/braunfeld-
 results/discrete-geometry-and-tilings/r431-balanced-colored-lefschetz/PROOF.md	research/balanced-colored-lefschetz/PROOF.md	R431	Primary	R431	f5a5dce20b84de5d1335a1026e254c7610f07633
 results/discrete-geometry-and-tilings/r432-cubical-quadratic-facets/PROOF.md	research/cubical-sphere-many-facets/QUADRATIC.md	R432	Primary	R432	a1215e6a2415ec1feebc2db7c1f5e5247428d509
 results/analysis-probability-and-optimization/r428-brownian-net-bubbles/PROOF.md	research/brownian-net-bubbles/PROOF.md	R428	Primary	R428	5836190b02b3b4c0faaecd76b0912eacd59b64f1
+projects/cameron-orbit-algebras/PRIME-FORMS.md	research/cameron-strongly-entire/PROOF.md	P27	Primary	R435	1ea72c49a4534d3b3689375cc2d0992921681f64
+projects/cameron-orbit-algebras/TRANSITIVE.md	research/cameron-strongly-entire/TRANSITIVE.md	P27	Primary	R436	0a75aea223787116c0a3fb41e441982295a21a4c
+results/posets-and-topology/r437-cameron-primitive-labelled-growth/PROOF.md	research/labelled-orbit-spectrum/PRIMITIVE.md	R437	Primary	R437	a5cc99001d82deefecdc04590168a627afd89915
+results/analysis-probability-and-optimization/r438-fa1f-profile-speed/PROOF.md	research/fa1f-ergodicity/PROFILE.md	R438	Primary	R438	cb3186247f2099f0e06facb32cbcb3aa0ccc7491
+results/analysis-probability-and-optimization/r438-fa1f-profile-speed/SPEED.md	research/fa1f-ergodicity/SPEED.md	R438	Supplement		5a9e7751fabe363eab84dc30fb07b9e4280a67eb
+results/analysis-probability-and-optimization/r438-fa1f-profile-speed/DRIFT-ESTIMATES.md	research/fa1f-ergodicity/PROOF.md	R438	Supplement		5660c7f738b1af956dcfbf2ee623316a386fcf24

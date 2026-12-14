@@ -306,6 +306,11 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`MODIFIED-G.md`](../projects/rigidity-and-middle-stresses/MODIFIED-G.md) — Supplement
 - [`STRESSES.md`](../projects/rigidity-and-middle-stresses/STRESSES.md) — Supplement
 
+## [P27](../projects/cameron-orbit-algebras/README.md)
+
+- [`PRIME-FORMS.md`](../projects/cameron-orbit-algebras/PRIME-FORMS.md) — Primary
+- [`TRANSITIVE.md`](../projects/cameron-orbit-algebras/TRANSITIVE.md) — Primary
+
 ## [R001](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md)
 
 - [`PROOF.md`](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) — Primary
@@ -1008,3 +1013,13 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R432](../results/discrete-geometry-and-tilings/r432-cubical-quadratic-facets/PROOF.md)
 
 - [`PROOF.md`](../results/discrete-geometry-and-tilings/r432-cubical-quadratic-facets/PROOF.md) — Primary
+
+## [R437](../results/posets-and-topology/r437-cameron-primitive-labelled-growth/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r437-cameron-primitive-labelled-growth/PROOF.md) — Primary
+
+## [R438](../results/analysis-probability-and-optimization/r438-fa1f-profile-speed/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r438-fa1f-profile-speed/PROOF.md) — Primary
+- [`DRIFT-ESTIMATES.md`](../results/analysis-probability-and-optimization/r438-fa1f-profile-speed/DRIFT-ESTIMATES.md) — Supplement
+- [`SPEED.md`](../results/analysis-probability-and-optimization/r438-fa1f-profile-speed/SPEED.md) — Supplement
