@@ -6,6 +6,8 @@ Companion to [the clean-priority construction](PROOF.md). Section references bel
 
 **Strengthening.** Undecidability still holds with every initial queue empty. Indeed there is a fixed finite network and controller, with all numerical data fixed **except the period of one external stream**, on which stability from the empty state is undecidable as this integer period varies. Every external stream may have its first arrival strictly between time zero and its own period. We are not claiming undecidability on a single instance with *every* parameter fixed, or resolving the separate universal-quantifier problem over all initial states.
 
+The [growth-rate corollary](GROWTH.md) sharpens the nonhalting case to total backlog of order the square root of time.
+
 ## 1. Four turns build the ordinary zero encoding
 
 Keep the two deposit lanes of §5. In frames 0 and 1 issue no commands and ignore the apparent joint high-empty tests. In particular the first packet on lane $d=0$ is held by its first blocker, not sent early; it is available for the normal or postponed delivery in frame 2. The packet on lane $d=2$ first reaches its modulator in frame 2 for nominal delivery in frame 4. To keep all initial delays below one period, move the start of **only the second-blocker probe progression for $d=2$** from frame 4 to frame 0, still every four frames. Its extra blocker finds no packet and clears by phase $K+1$ of frame 1, before the first packet or first blocker on that lane. Thus no local packets have been delivered by the start of frame 2. Logic and wire classes are initialized empty as in §§4–6.
