@@ -13,7 +13,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 4. Flagships** (1) | | | |
-| **81.** | [The residue law for perfect matching counts in random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | - |
+| **81.** | [The residue law for perfect matching counts in random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | [✓](../../review/reports/r047.md#5-prior-work) |
 | | **Tier 5. Major advances** (1) | | | |
 | **190.** | [Perfect matching counts modulo eight in random graphs](../../projects/random-matching-counts-modulo-integers/p14b-graph-matchings.md) | P14b | ⚙️ | - |
 | | **Tier 6. Strong general results** (1) | | | |

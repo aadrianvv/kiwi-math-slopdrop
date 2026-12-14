@@ -18,7 +18,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **39.** | [Sárközy–Sós 7.1 on constant weighted representation counts](../../projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) | P3a | ✅ | [✓](../../review/reports/p3a.md#5-prior-work) |
 | **51.** | [The lower tail and continuity of the Hall–Tenenbaum dyadic divisor law](../../results/number-theory-and-additive/r207-hall-tenenbaum-dyadic-divisor-law/PROOF.md) | R207 | ⬜ | [✓](../../review/reports/r207.md#5-prior-work) |
 | **59.** | [Counting integers with a fixed number of divisors in long intervals](../../projects/divisors-in-intervals/p11b-long-intervals.md) | P11b | ⬜ | [✓](../../review/reports/r029.md#5-prior-work) |
-| **65.** | [A larger lower bound for gaps between sums of two squares](../../partials/r078-gaps-between-sums-of-two-squares/PROOF.md) | R078 | ⚙️ | - |
+| **65.** | [A larger lower bound for gaps between sums of two squares](../../partials/r078-gaps-between-sums-of-two-squares/PROOF.md) | R078 | ⚙️ | [✓](../../review/reports/r078.md#5-prior-work) |
 | | **Tier 4. Flagships** (8) | | | |
 | **75.** | [Hall–Tenenbaum’s fixed-interval exponent for the complex divisor function](../../results/number-theory-and-additive/r197-complex-divisor-exponent/PROOF.md) | R197 | ⬜ | [✓](../../review/reports/r197.md#5-prior-work) |
 | **77.** | [Exact multiplicities of divisors in fixed-ratio intervals](../../projects/divisors-in-intervals/p11d-fixed-ratio.md) | P11d | ⬜ | [✓](../../review/reports/r214.md#5-prior-work) |

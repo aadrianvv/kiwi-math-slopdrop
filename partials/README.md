@@ -11,7 +11,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 2. Landmark results** (1) | | | |
 | **29.** | [Higher-order terms for extra cube vertices in random spans](../partials/r042-extra-cube-vertices-in-random-spans/PROOF.md) | R042 | ⬜ | [✓](../review/reports/r042.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (1) | | | |
-| **65.** | [A larger lower bound for gaps between sums of two squares](../partials/r078-gaps-between-sums-of-two-squares/PROOF.md) | R078 | ⚙️ | - |
+| **65.** | [A larger lower bound for gaps between sums of two squares](../partials/r078-gaps-between-sums-of-two-squares/PROOF.md) | R078 | ⚙️ | [✓](../review/reports/r078.md#5-prior-work) |
 | | **Tier 4. Flagships** (4) | | | |
 | **84.** | [Pach–Tardos cross-intersection extremizers for large alphabets](../partials/r061-pach-tardos-cross-intersecting-vectors/PROOF.md) | R061 | ⚙️ | - |
 | **100.** | [Gaussian mixtures for Hamming weights in different affine bases](../partials/r038-hamming-weights-in-arbitrary-affine-bases/PROOF.md) | R038 | ⬜ | - |

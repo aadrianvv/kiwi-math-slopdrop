@@ -17,7 +17,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **48.** | [The Sylow 2-subgroup of a random bipartite sandpile group](../../projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md) | P8d | ⚙️ | [✓](../../review/reports/r092.md#5-prior-work) |
 | **63.** | [How many edge additions decorrelate a random sandpile group?](../../projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md) | P8c | ⚙️ | [✓](../../review/reports/r004.md#5-prior-work) |
 | | **Tier 4. Flagships** (5) | | | |
-| **81.** | [The residue law for perfect matching counts in random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | - |
+| **81.** | [The residue law for perfect matching counts in random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | [✓](../../review/reports/r047.md#5-prior-work) |
 | **82.** | [The permanent of a random bipartite graph is uniform modulo 3](../../results/algebra-and-coding/wave-10-3-random-bipartite-permanent-mod-3/PROOF.md) | W10.3 | ✅ | [✓](../../review/reports/wave-10-3.md#5-prior-work) |
 | **100.** | [Gaussian mixtures for Hamming weights in different affine bases](../../partials/r038-hamming-weights-in-arbitrary-affine-bases/PROOF.md) | R038 | ⬜ | - |
 | **107.** | [Sharp size bounds for sparse relative expanders over prime fields](../../partials/r064-sparse-relative-expanders/PROOF.md) | R064 | ⬜ | - |
