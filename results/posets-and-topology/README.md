@@ -13,64 +13,64 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **9.** | [The Ahlswede–Cai–Zhang constant union conjecture and equality cases](../../results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md) | R011 | ✅ | [✓](../../review/reports/r011.md#5-prior-work) |
 | **13.** | [Sharp rates for linear extension counts at every comparability density](../../projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) | P6a | ✅ | [✓](../../review/reports/r012.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (3) | | | |
-| **40.** | [Relative asymptotics for both extremes of linear extension counts](../../projects/linear-extensions-and-order-polytopes/p6b-relative-asymptotics.md) | P6b | ✅ | [✓](../../review/reports/r018.md#5-prior-work) |
-| **46.** | [Fishburn–Trotter extremizers for linear counts above 2n − 3](../../projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md) | P6c | ✅ | [✓](../../review/reports/r019.md#5-prior-work) |
-| **58.** | [A growth gap and unlabelled antichains in homogeneous binary structures](../../results/posets-and-topology/r211-homogeneous-binary-growth-antichains/PROOF.md) | R211 | ⬜ | [✓](../../review/reports/r211.md#5-prior-work) |
+| **41.** | [Relative asymptotics for both extremes of linear extension counts](../../projects/linear-extensions-and-order-polytopes/p6b-relative-asymptotics.md) | P6b | ✅ | [✓](../../review/reports/r018.md#5-prior-work) |
+| **47.** | [Fishburn–Trotter extremizers for linear counts above 2n − 3](../../projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md) | P6c | ✅ | [✓](../../review/reports/r019.md#5-prior-work) |
+| **60.** | [A growth gap and unlabelled antichains in homogeneous binary structures](../../results/posets-and-topology/r211-homogeneous-binary-growth-antichains/PROOF.md) | R211 | ⬜ | [✓](../../review/reports/r211.md#5-prior-work) |
 | | **Tier 4. Flagships** (8) | | | |
-| **84.** | [Pach–Tardos cross-intersection extremizers for large alphabets](../../partials/r061-pach-tardos-cross-intersecting-vectors/PROOF.md) | R061 | ⚙️ | [✓](../../review/reports/r061.md#5-prior-work) |
-| **91.** | [Speyer’s quadratic coefficient in every rank](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/quadratic.md) | P2a | ✅ | [✓](../../review/reports/p2a.md#5-prior-work) |
-| **96.** | [Exact uniform cutset thresholds in truncated Boolean lattices](../../results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md) | R041 | ⬜ | - |
-| **107.** | [Typical linear extension counts of random multidimensional orders](../../projects/linear-extensions-and-order-polytopes/p6f-random-orders.md) | P6f | ⬜ | - |
-| **116.** | [Sharp degree bounds for the number of linear extensions](../../projects/linear-extensions-and-order-polytopes/p6d-degree-bounds.md) | P6d | ⚙️ | - |
-| **118.** | [Proportional cutsets of order 1/n on every Boolean lattice level](../../results/posets-and-topology/r072-proportional-cutsets/PROOF.md) | R072 | ⚙️ | - |
-| **123.** | [Full-chain maximizers from towers of two- and three-dimensional cubes](../../partials/r036-towers-of-boolean-cubes/PROOF.md) | R036 | 🖥️ | - |
-| **125.** | [Extremal linear extensions with few comparable or incomparable pairs](../../projects/linear-extensions-and-order-polytopes/p6e-sparse-orders.md) | P6e | ⬜ | - |
+| **87.** | [Pach–Tardos cross-intersection extremizers for large alphabets](../../partials/r061-pach-tardos-cross-intersecting-vectors/PROOF.md) | R061 | ⚙️ | [✓](../../review/reports/r061.md#5-prior-work) |
+| **94.** | [Speyer’s quadratic coefficient in every rank](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/quadratic.md) | P2a | ✅ | [✓](../../review/reports/p2a.md#5-prior-work) |
+| **99.** | [Exact uniform cutset thresholds in truncated Boolean lattices](../../results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md) | R041 | ⬜ | - |
+| **110.** | [Typical linear extension counts of random multidimensional orders](../../projects/linear-extensions-and-order-polytopes/p6f-random-orders.md) | P6f | ⬜ | - |
+| **119.** | [Sharp degree bounds for the number of linear extensions](../../projects/linear-extensions-and-order-polytopes/p6d-degree-bounds.md) | P6d | ⚙️ | - |
+| **121.** | [Proportional cutsets of order 1/n on every Boolean lattice level](../../results/posets-and-topology/r072-proportional-cutsets/PROOF.md) | R072 | ⚙️ | - |
+| **126.** | [Full-chain maximizers from towers of two- and three-dimensional cubes](../../partials/r036-towers-of-boolean-cubes/PROOF.md) | R036 | 🖥️ | - |
+| **128.** | [Extremal linear extensions with few comparable or incomparable pairs](../../projects/linear-extensions-and-order-polytopes/p6e-sparse-orders.md) | P6e | ⬜ | - |
 | | **Tier 5. Major advances** (11) | | | |
-| **145.** | [Sharp bounds for clique-intersecting uniform hypergraphs](../../results/posets-and-topology/r075-clique-intersecting-hypergraphs/PROOF.md) | R075 | ⚙️ | - |
-| **148.** | [Counting linear extensions of high-dimensional grids](../../projects/linear-extensions-and-order-polytopes/p6i-grid-orders.md) | P6i | ⚙️ | - |
-| **150.** | [Nonpolytopality of Novik–Zheng Λ spheres beyond the cross-polytope](../../results/posets-and-topology/wave-14-4-lambda-sphere-nonpolytopality/PROOF.md) | W14.4 | ✅ | [✓](../../review/reports/wave-14-4.md#5-prior-work) |
-| **153.** | [A limit on sequential entropy arguments for union-closed sets](../../partials/r074-sequential-union-entropy-barrier/PROOF.md) | R074 | ⬜ | - |
-| **158.** | [Sharp product bounds for constant weighted cross-intersections](../../self-posed/r136-weighted-constant-cross-intersections/PROOF.md) | R136 | 🖥️ | [✓](../../review/PRIOR-WORK.md#novelty-r136) |
-| **161.** | [Speyer’s nominal penultimate coefficient in every rank](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/penultimate.md) | P2b | ✅ | [✓](../../review/reports/p2b.md#5-prior-work) |
-| **173.** | [A diameter bound for multicolored Sperner simplices](../../results/posets-and-topology/wave-4-5-sperner-multicolor-proof/PROOF.md) | W4.5 | ✅ | [✓](../../review/reports/wave-4-5.md#5-prior-work) |
-| **180.** | [The exponential growth constant for random interval orders](../../projects/linear-extensions-and-order-polytopes/p6g-interval-orders.md) | P6g | ⬜ | - |
-| **186.** | [Piecewise-linear and birational rowmotion on alt ν-Tamari lattices](../../partials/r118-tamari-rowmotion/PROOF.md) | R118 | ⚙️ | - |
-| **190.** | [Moving averages can fail unimodality in random grid extensions](../../projects/linear-extensions-and-order-polytopes/p6j-moving-averages.md) | P6j | ⚙️ | - |
-| **190.** | [The probability of a prescribed antichain order in a linear extension](../../projects/linear-extensions-and-order-polytopes/p6h-antichain-orders.md) | P6h | ⬜ | - |
+| **148.** | [Sharp bounds for clique-intersecting uniform hypergraphs](../../results/posets-and-topology/r075-clique-intersecting-hypergraphs/PROOF.md) | R075 | ⚙️ | - |
+| **151.** | [Counting linear extensions of high-dimensional grids](../../projects/linear-extensions-and-order-polytopes/p6i-grid-orders.md) | P6i | ⚙️ | - |
+| **153.** | [Nonpolytopality of Novik–Zheng Λ spheres beyond the cross-polytope](../../results/posets-and-topology/wave-14-4-lambda-sphere-nonpolytopality/PROOF.md) | W14.4 | ✅ | [✓](../../review/reports/wave-14-4.md#5-prior-work) |
+| **156.** | [A limit on sequential entropy arguments for union-closed sets](../../partials/r074-sequential-union-entropy-barrier/PROOF.md) | R074 | ⬜ | - |
+| **161.** | [Sharp product bounds for constant weighted cross-intersections](../../self-posed/r136-weighted-constant-cross-intersections/PROOF.md) | R136 | 🖥️ | [✓](../../review/PRIOR-WORK.md#novelty-r136) |
+| **164.** | [Speyer’s nominal penultimate coefficient in every rank](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/penultimate.md) | P2b | ✅ | [✓](../../review/reports/p2b.md#5-prior-work) |
+| **176.** | [A diameter bound for multicolored Sperner simplices](../../results/posets-and-topology/wave-4-5-sperner-multicolor-proof/PROOF.md) | W4.5 | ✅ | [✓](../../review/reports/wave-4-5.md#5-prior-work) |
+| **183.** | [The exponential growth constant for random interval orders](../../projects/linear-extensions-and-order-polytopes/p6g-interval-orders.md) | P6g | ⬜ | - |
+| **189.** | [Piecewise-linear and birational rowmotion on alt ν-Tamari lattices](../../partials/r118-tamari-rowmotion/PROOF.md) | R118 | ⚙️ | - |
+| **193.** | [Moving averages can fail unimodality in random grid extensions](../../projects/linear-extensions-and-order-polytopes/p6j-moving-averages.md) | P6j | ⚙️ | - |
+| **193.** | [The probability of a prescribed antichain order in a linear extension](../../projects/linear-extensions-and-order-polytopes/p6h-antichain-orders.md) | P6h | ⬜ | - |
 | | **Tier 6. Strong general results** (7) | | | |
-| **210.** | [Intersections containing translates with logarithmic separation](../../partials/r111-separated-translates/PROOF.md) | R111 | ⬜ | - |
-| **216.** | [Unweighted determinant minors fail the Sperner property](../../results/posets-and-topology/audit-d7-determinant-sperner-mo288872/PROOF.md) | A.D7 | ✅ | [✓](../../review/reports/audit-d7.md#5-prior-work) |
-| **220.** | [A sphere whose canonical 2-stacked filling is not a topological ball](../../results/posets-and-topology/wave-3-8-stacked-filling-double-suspension-counterexample/PROOF.md) | W3.8 | ⬜ | [✓](../../review/reports/wave-3-8.md#5-prior-work) |
-| **238.** | [Sharp intersection bounds for typical uniform hypergraph targets](../../self-posed/r128-typical-hypergraph-targets/PROOF.md) | R128 | ⬜ | - |
-| **239.** | [Low-rank Speyer positivity through five; cubic through six](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/low-rank.md) | P2c | ✅ | [✓](../../review/reports/p2c.md#5-prior-work) |
-| **257.** | [Panzer’s second invariant for three graph families](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/panzer-n2.md) | P2d | 🖥️ | [✓](../../review/reports/p2d.md#5-prior-work) |
-| **257.** | [Clone-block, terminal-block and ordinary-flat identities](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/clone-recursion.md) | P2e | ⚙️ | [✓](../../review/reports/p2e.md#5-prior-work) |
+| **213.** | [Intersections containing translates with logarithmic separation](../../partials/r111-separated-translates/PROOF.md) | R111 | ⬜ | - |
+| **219.** | [Unweighted determinant minors fail the Sperner property](../../results/posets-and-topology/audit-d7-determinant-sperner-mo288872/PROOF.md) | A.D7 | ✅ | [✓](../../review/reports/audit-d7.md#5-prior-work) |
+| **223.** | [A sphere whose canonical 2-stacked filling is not a topological ball](../../results/posets-and-topology/wave-3-8-stacked-filling-double-suspension-counterexample/PROOF.md) | W3.8 | ⬜ | [✓](../../review/reports/wave-3-8.md#5-prior-work) |
+| **241.** | [Sharp intersection bounds for typical uniform hypergraph targets](../../self-posed/r128-typical-hypergraph-targets/PROOF.md) | R128 | ⬜ | - |
+| **242.** | [Low-rank Speyer positivity through five; cubic through six](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/low-rank.md) | P2c | ✅ | [✓](../../review/reports/p2c.md#5-prior-work) |
+| **260.** | [Panzer’s second invariant for three graph families](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/panzer-n2.md) | P2d | 🖥️ | [✓](../../review/reports/p2d.md#5-prior-work) |
+| **260.** | [Clone-block, terminal-block and ordinary-flat identities](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/clone-recursion.md) | P2e | ⚙️ | [✓](../../review/reports/p2e.md#5-prior-work) |
 | | **Tier 8. Strong specialized results** (5) | | | |
-| **309.** | [Logarithmically many shattered parts can be necessary](../../results/posets-and-topology/wave-46-3-shattered-partition-log-lower-bound/PROOF.md) | W46.3 | ⬜ | [✓](../../review/reports/wave-46-3.md#5-prior-work) |
-| **309.** | [The exact worst boundary-box ratio for order polytopes](../../results/posets-and-topology/wave-47-2-order-polytope-boundary-box-ratio/PROOF.md) | W47.2 | ⬜ | [✓](../../review/reports/wave-47-2.md#5-prior-work) |
-| **326.** | [Positivity for structured short-circuit and cocircuit families](../../projects/speyer-g-polynomial-and-panzer-n2/structured-short-circuit/README.md) | P2f | ⚙️ | [✓](../../review/reports/p2f.md#5-prior-work) |
-| **329.** | [Intersections containing groups of close translates](../../partials/r168-groups-of-close-translates/PROOF.md) | R168 | ⬜ | - |
-| **330.** | [A bounded poset with more negative Cartan eigenvalues](../../results/posets-and-topology/wave-37-1-cartan-inertia-negative-majority/PROOF.md) | W37.1 | 🖥️ | [✓](../../review/reports/wave-37-1.md#5-prior-work) |
+| **312.** | [Logarithmically many shattered parts can be necessary](../../results/posets-and-topology/wave-46-3-shattered-partition-log-lower-bound/PROOF.md) | W46.3 | ⬜ | [✓](../../review/reports/wave-46-3.md#5-prior-work) |
+| **312.** | [The exact worst boundary-box ratio for order polytopes](../../results/posets-and-topology/wave-47-2-order-polytope-boundary-box-ratio/PROOF.md) | W47.2 | ⬜ | [✓](../../review/reports/wave-47-2.md#5-prior-work) |
+| **329.** | [Positivity for structured short-circuit and cocircuit families](../../projects/speyer-g-polynomial-and-panzer-n2/structured-short-circuit/README.md) | P2f | ⚙️ | [✓](../../review/reports/p2f.md#5-prior-work) |
+| **332.** | [Intersections containing groups of close translates](../../partials/r168-groups-of-close-translates/PROOF.md) | R168 | ⬜ | - |
+| **333.** | [A bounded poset with more negative Cartan eigenvalues](../../results/posets-and-topology/wave-37-1-cartan-inertia-negative-majority/PROOF.md) | W37.1 | 🖥️ | [✓](../../review/reports/wave-37-1.md#5-prior-work) |
 | | **Tier 9. Substantial contributions** (3) | | | |
-| **352.** | [Balanced gamma vectors for graded posets with few levels](../../partials/r179-balanced-gamma-vectors-of-graded-posets/PROOF.md) | R179 | ⬜ | - |
-| **366.** | [Real stability for layered posets with overlapping matching gaps](../../partials/r181-matching-gaps-in-layered-posets/PROOF.md) | R181 | ⚙️ | - |
-| **367.** | [Face numbers of comb order polytopes by iterated pyramids](../../bijections-and-methods/wave-45-1-comb-order-polytope-face-lattice/PROOF.md) | W45.1 | ⬜ | [✓](../../review/reports/wave-45-1.md#5-prior-work) |
+| **355.** | [Balanced gamma vectors for graded posets with few levels](../../partials/r179-balanced-gamma-vectors-of-graded-posets/PROOF.md) | R179 | ⬜ | - |
+| **369.** | [Real stability for layered posets with overlapping matching gaps](../../partials/r181-matching-gaps-in-layered-posets/PROOF.md) | R181 | ⚙️ | - |
+| **370.** | [Face numbers of comb order polytopes by iterated pyramids](../../bijections-and-methods/wave-45-1-comb-order-polytope-face-lattice/PROOF.md) | W45.1 | ⬜ | [✓](../../review/reports/wave-45-1.md#5-prior-work) |
 | | **Tier 10. Solid scoped contributions** (2) | | | |
-| **382.** | [Every lattice of height at most three has a left-linear NCI construction](../../self-posed/wave-40-2-height-three-lattices-left-linear-nci/PROOF.md) | W40.2 | ⚙️ | [✓](../../review/reports/wave-40-2.md#5-prior-work) |
-| **390.** | [Superpolynomially many inputs in balanced upper-set recursion](../../results/posets-and-topology/wave-42-3-balanced-poset-memoization/PROOF.md) | W42.3 | ⬜ | [✓](../../review/reports/wave-42-3.md#5-prior-work) |
+| **385.** | [Every lattice of height at most three has a left-linear NCI construction](../../self-posed/wave-40-2-height-three-lattices-left-linear-nci/PROOF.md) | W40.2 | ⚙️ | [✓](../../review/reports/wave-40-2.md#5-prior-work) |
+| **393.** | [Superpolynomially many inputs in balanced upper-set recursion](../../results/posets-and-topology/wave-42-3-balanced-poset-memoization/PROOF.md) | W42.3 | ⬜ | [✓](../../review/reports/wave-42-3.md#5-prior-work) |
 | | **Tier 11. Specialized completions and partials** (5) | | | |
-| **406.** | [Which graded sets admit a symmetric interval enumerator?](../../results/posets-and-topology/wave-53-8-schur-positive-interval-posets/PROOF.md) | W53.8 | ⬜ | [✓](../../review/reports/wave-53-8.md#5-prior-work) |
-| **411.** | [Crown gamma vectors cannot be face vectors of flag complexes](../../results/posets-and-topology/wave-17-6-crown-gamma-complex-obstruction/PROOF.md) | W17.6 | 🟡 | [✓](../../review/reports/wave-17-6.md#5-prior-work) |
-| **418.** | [Crowding vanishing and the size-excess-two top coefficient](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/crowding.md) | P2k | ⚙️ | [✓](../../review/reports/p2k.md#5-prior-work) |
-| **423.** | [Two-ray, line-color and interface proof tools](../../projects/speyer-g-polynomial-and-panzer-n2/exact-tools/README.md) | P2i | ⚙️ | [✓](../../review/reports/p2i.md#5-prior-work) |
-| **423.** | [Binary rank-seven quintic in specified triangle patterns](../../projects/speyer-g-polynomial-and-panzer-n2/rank-seven-conditional/README.md) | P2j | 🖥️ | [✓](../../review/reports/p2j.md#5-prior-work) |
+| **409.** | [Which graded sets admit a symmetric interval enumerator?](../../results/posets-and-topology/wave-53-8-schur-positive-interval-posets/PROOF.md) | W53.8 | ⬜ | [✓](../../review/reports/wave-53-8.md#5-prior-work) |
+| **414.** | [Crown gamma vectors cannot be face vectors of flag complexes](../../results/posets-and-topology/wave-17-6-crown-gamma-complex-obstruction/PROOF.md) | W17.6 | 🟡 | [✓](../../review/reports/wave-17-6.md#5-prior-work) |
+| **421.** | [Crowding vanishing and the size-excess-two top coefficient](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/crowding.md) | P2k | ⚙️ | [✓](../../review/reports/p2k.md#5-prior-work) |
+| **426.** | [Two-ray, line-color and interface proof tools](../../projects/speyer-g-polynomial-and-panzer-n2/exact-tools/README.md) | P2i | ⚙️ | [✓](../../review/reports/p2i.md#5-prior-work) |
+| **426.** | [Binary rank-seven quintic in specified triangle patterns](../../projects/speyer-g-polynomial-and-panzer-n2/rank-seven-conditional/README.md) | P2j | 🖥️ | [✓](../../review/reports/p2j.md#5-prior-work) |
 | | **Tier 12. Focused refinements** (4) | | | |
-| **426.** | [A noninductive proof of the unique-disjointness rectangle bound](../../bijections-and-methods/wave-10-6-unique-disjointness-noninductive/PROOF.md) | W10.6 | ⚙️ | [✓](../../review/reports/wave-10-6.md#5-prior-work) |
-| **426.** | [An involutive proof of the two-antichain proper-merging formula](../../bijections-and-methods/wave-13-1-antichain-merging-involution/PROOF.md) | W13.1 | ⬜ | [✓](../../review/reports/wave-13-1.md#5-prior-work) |
-| **446.** | [Sharp certificate and atlas tradeoffs for product posets](../../partials/wave-17-4-poset-grid-atlas-tradeoff/PROOF.md) | W17.4 | ⚙️ | [✓](../../review/reports/wave-17-4.md#5-prior-work) |
-| **450.** | [The extremal and near-extremal cross-exact-one pairs](../../self-posed/wave-34-5-cross-one-extremizers/PROOF.md) | W34.5 | ⚙️ | [✓](../../review/reports/wave-34-5.md#5-prior-work) |
+| **429.** | [A noninductive proof of the unique-disjointness rectangle bound](../../bijections-and-methods/wave-10-6-unique-disjointness-noninductive/PROOF.md) | W10.6 | ⚙️ | [✓](../../review/reports/wave-10-6.md#5-prior-work) |
+| **429.** | [An involutive proof of the two-antichain proper-merging formula](../../bijections-and-methods/wave-13-1-antichain-merging-involution/PROOF.md) | W13.1 | ⬜ | [✓](../../review/reports/wave-13-1.md#5-prior-work) |
+| **449.** | [Sharp certificate and atlas tradeoffs for product posets](../../partials/wave-17-4-poset-grid-atlas-tradeoff/PROOF.md) | W17.4 | ⚙️ | [✓](../../review/reports/wave-17-4.md#5-prior-work) |
+| **453.** | [The extremal and near-extremal cross-exact-one pairs](../../self-posed/wave-34-5-cross-one-extremizers/PROOF.md) | W34.5 | ⚙️ | [✓](../../review/reports/wave-34-5.md#5-prior-work) |
 | | **Tier 14. Companions and limited advances** (4) | | | |
-| **474.** | [Real-rooted order polytopes of layered posets with matching gaps](../../partials/wave-7-7-graded-poset-matching-gaps-real-roots/PROOF.md) | W7.7 | ⬜ | [✓](../../review/reports/wave-7-7.md#5-prior-work) |
-| **474.** | [Sparse exact-size homology sectors on the square torus](../../results/posets-and-topology/wave-47-4-sparse-homology-sectors-of-torus/PROOF.md) | W47.4 | ⬜ | [✓](../../review/reports/wave-47-4.md#5-prior-work) |
-| **480.** | [Complete finite matroid replays](../../projects/speyer-g-polynomial-and-panzer-n2/finite/AUDIT.md) | P2l | 🖥️ | [✓](../../review/reports/p2l.md#5-prior-work) |
-| **482.** | [The V-poset product has nonnegative integer coefficients](../../partials/wave-4-7-v-poset-general-positivity/PROOF.md) | W4.7 | ⚙️ | [✓](../../review/reports/wave-4-7.md#5-prior-work) |
+| **477.** | [Real-rooted order polytopes of layered posets with matching gaps](../../partials/wave-7-7-graded-poset-matching-gaps-real-roots/PROOF.md) | W7.7 | ⬜ | [✓](../../review/reports/wave-7-7.md#5-prior-work) |
+| **477.** | [Sparse exact-size homology sectors on the square torus](../../results/posets-and-topology/wave-47-4-sparse-homology-sectors-of-torus/PROOF.md) | W47.4 | ⬜ | [✓](../../review/reports/wave-47-4.md#5-prior-work) |
+| **483.** | [Complete finite matroid replays](../../projects/speyer-g-polynomial-and-panzer-n2/finite/AUDIT.md) | P2l | 🖥️ | [✓](../../review/reports/p2l.md#5-prior-work) |
+| **485.** | [The V-poset product has nonnegative integer coefficients](../../partials/wave-4-7-v-poset-general-positivity/PROOF.md) | W4.7 | ⚙️ | [✓](../../review/reports/wave-4-7.md#5-prior-work) |
