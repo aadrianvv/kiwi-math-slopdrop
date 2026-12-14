@@ -13,6 +13,6 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 4. Flagships** (3) | | | |
-| **87.** | [A logarithmic transition in the volume of Poisson zero cells](../../projects/high-dimensional-poisson-cells/p17a-zero-cell.md) | P17a | ⬜ | - |
-| **87.** | [A volume central limit theorem for the typical Poisson–Voronoi cell](../../projects/high-dimensional-poisson-cells/p17b-typical-cell.md) | P17b | ⬜ | - |
-| **93.** | [Gaussian and Tracy–Widom limits for Poisson cell shapes](../../projects/high-dimensional-poisson-cells/p17c-shape-fluctuations.md) | P17c | ⬜ | - |
+| **91.** | [A logarithmic transition in the volume of Poisson zero cells](../../projects/high-dimensional-poisson-cells/p17a-zero-cell.md) | P17a | ⬜ | - |
+| **91.** | [A volume central limit theorem for the typical Poisson–Voronoi cell](../../projects/high-dimensional-poisson-cells/p17b-typical-cell.md) | P17b | ⬜ | - |
+| **97.** | [Gaussian and Tracy–Widom limits for Poisson cell shapes](../../projects/high-dimensional-poisson-cells/p17c-shape-fluctuations.md) | P17c | ⬜ | - |

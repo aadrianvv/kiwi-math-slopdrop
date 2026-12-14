@@ -62,7 +62,7 @@ def main():
     L += [novelty_summary(rows), "",
           "A ✓ in the **Rev.** column opens the literature assessment. "
           "For formal verification see the [Lean register](../formalization/SCOPES.md).", "",
-          f"The original campaign also recorded AI proof verdicts for {done} ranked entries. "
+          f"AI proof verdicts are recorded for {done} ranked entries. "
           "These verdicts are independent of the novelty tick.", ""]
     from collections import Counter
     c = Counter(f[1].get("verdict", "?").split()[0] for i, f in first.items() if i in active)
