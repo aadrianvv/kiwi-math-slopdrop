@@ -70,3 +70,4 @@ exit	script	seconds	last_line
 0	self-posed/r150-many-periods-on-one-graph/timer_check.py	0.6	Depth 4: periods 61 through 185
 0	self-posed/r152-small-basic-periods/hierarchy.py	0.9	All chain counts agree for n=1,...,19
 0	self-posed/r166-alzer-berg-boundary/verify.py	66.7	PASS
+0	results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/checks/general.py	3.7	t = 2 : upper millionths 528280 16199

@@ -850,3 +850,33 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 
 - [`PROOF.md`](../partials/r188-double-fundamental-bijection/PROOF.md) — Primary
 - [`period_two.cpp`](../partials/r188-double-fundamental-bijection/period_two.cpp) — Code
+
+## [R398](../results/analysis-probability-and-optimization/r398-triangular-one-arm/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r398-triangular-one-arm/PROOF.md) — Primary
+- [`CARDY.md`](../results/analysis-probability-and-optimization/r398-triangular-one-arm/CARDY.md) — Supplement
+- [`DIAMETER.md`](../results/analysis-probability-and-optimization/r398-triangular-one-arm/DIAMETER.md) — Supplement
+
+## [R399](../results/graphs-and-algorithms/r399-translinear-merge-width/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r399-translinear-merge-width/PROOF.md) — Primary
+
+## [R400](../results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/PROOF.md) — Primary
+- [`FIXED-COUNTS.md`](../results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/FIXED-COUNTS.md) — Supplement
+- [`checks/general.out`](../results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/checks/general.out) — Supplement
+- [`checks/general.py`](../results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/checks/general.py) — Code
+
+## [R401](../results/algebra-and-coding/r401-gorenstein-hilbert-projections/PROOF.md)
+
+- [`PROOF.md`](../results/algebra-and-coding/r401-gorenstein-hilbert-projections/PROOF.md) — Primary
+
+## [R402](../results/algebra-and-coding/r402-codimension-four-unimodality/PROOF.md)
+
+- [`PROOF.md`](../results/algebra-and-coding/r402-codimension-four-unimodality/PROOF.md) — Primary
+
+## [R403](../results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/PROOF.md) — Primary
+- [`FACETS.md`](../results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/FACETS.md) — Supplement

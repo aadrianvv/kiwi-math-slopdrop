@@ -2,69 +2,72 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**49 contributions** across all shelves, including 21 standalone results and 11 project chapters.
+**51 contributions** across all shelves, including 23 standalone results and 11 project chapters.
 
 A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
+| | **Tier 1. Signature results** (2) | | | |
+| **4.** | [Exact projections of Gorenstein Hilbert vectors](../../results/algebra-and-coding/r401-gorenstein-hilbert-projections/PROOF.md) | R401 | ⬜ | [✓](../../review/reports/r401.md#5-prior-work) |
+| **4.** | [Gorenstein Hilbert functions in codimension four are unimodal](../../results/algebra-and-coding/r402-codimension-four-unimodality/PROOF.md) | R402 | ⬜ | [✓](../../review/reports/r402.md#5-prior-work) |
 | | **Tier 2. Landmark results** (2) | | | |
-| **21.** | [Optimal alphabet order for synchronization strings](../../results/algebra-and-coding/r209-synchronization-string-alphabet/PROOF.md) | R209 | ⬜ | [✓](../../review/reports/r209.md#5-prior-work) |
-| **23.** | [The sandpile group law at the random graph connectivity threshold](../../projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md) | P8a | ⚙️ | [✓](../../review/reports/r002.md#5-prior-work) |
+| **27.** | [Optimal alphabet order for synchronization strings](../../results/algebra-and-coding/r209-synchronization-string-alphabet/PROOF.md) | R209 | ⬜ | [✓](../../review/reports/r209.md#5-prior-work) |
+| **29.** | [The sandpile group law at the random graph connectivity threshold](../../projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md) | P8a | ⚙️ | [✓](../../review/reports/r002.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (5) | | | |
-| **37.** | [Anti-Hadamard matrices and consecutive binary determinants at every order](../../results/algebra-and-coding/r210-anti-hadamard-all-orders/PROOF.md) | R210 | ⚙️ | [✓](../../review/reports/r210.md#5-prior-work) |
-| **52.** | [Joint Smith laws when the last isolated vertex disappears](../../projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md) | P8b | ⚙️ | [✓](../../review/reports/r003.md#5-prior-work) |
-| **67.** | [The Sylow 2-subgroup of a random bipartite sandpile group](../../projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md) | P8d | ⚙️ | [✓](../../review/reports/r092.md#5-prior-work) |
-| **84.** | [Unimodality of type-two pure O-sequences and the sharp type threshold](../../results/algebra-and-coding/r229-pure-o-type-two/PROOF.md) | R229 | ⚙️ | [✓](../../review/reports/r229.md#5-prior-work) |
-| **98.** | [How many edge additions decorrelate a random sandpile group?](../../projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md) | P8c | ⚙️ | [✓](../../review/reports/r004.md#5-prior-work) |
+| **43.** | [Anti-Hadamard matrices and consecutive binary determinants at every order](../../results/algebra-and-coding/r210-anti-hadamard-all-orders/PROOF.md) | R210 | ⚙️ | [✓](../../review/reports/r210.md#5-prior-work) |
+| **58.** | [Joint Smith laws when the last isolated vertex disappears](../../projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md) | P8b | ⚙️ | [✓](../../review/reports/r003.md#5-prior-work) |
+| **73.** | [The Sylow 2-subgroup of a random bipartite sandpile group](../../projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md) | P8d | ⚙️ | [✓](../../review/reports/r092.md#5-prior-work) |
+| **90.** | [Unimodality of type-two pure O-sequences and the sharp type threshold](../../results/algebra-and-coding/r229-pure-o-type-two/PROOF.md) | R229 | ⚙️ | [✓](../../review/reports/r229.md#5-prior-work) |
+| **104.** | [How many edge additions decorrelate a random sandpile group?](../../projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md) | P8c | ⚙️ | [✓](../../review/reports/r004.md#5-prior-work) |
 | | **Tier 4. Flagships** (9) | | | |
-| **129.** | [A near-linear determinant bound for Graver elements](../../self-posed/r265-graver-determinant-bound/PROOF.md) | R265 | ⬜ | [✓](../../review/reports/r265.md#5-prior-work) |
-| **133.** | [Connected graph determinants and small adjacency eigenvalues](../../results/algebra-and-coding/r231-connected-graph-determinant-and-small-eigenvalues/PROOF.md) | R231 | ⚙️ | [✓](../../review/reports/r231.md#5-prior-work) |
-| **136.** | [Polynomial threshold weights: leading logarithms and degree increases](../../results/algebra-and-coding/r314-polynomial-threshold-weights/PROOF.md) | R314 | ⚙️ | [✓](../../review/reports/r314.md#5-prior-work) |
-| **145.** | [The residue law for perfect matching counts in random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | [✓](../../review/reports/r047.md#5-prior-work) |
-| **146.** | [The permanent of a random bipartite graph is uniform modulo 3](../../results/algebra-and-coding/wave-10-3-random-bipartite-permanent-mod-3/PROOF.md) | W10.3 | ✅ | [✓](../../review/reports/wave-10-3.md#5-prior-work) |
-| **164.** | [The Stanley depth of the edge ideal of every complete graph](../../results/algebra-and-coding/r269-stanley-depth-two/PROOF.md) | R269 | ⚙️ | [✓](../../review/reports/r269.md#5-prior-work) |
-| **176.** | [Gaussian mixtures for Hamming weights in different affine bases](../../partials/r038-hamming-weights-in-arbitrary-affine-bases/PROOF.md) | R038 | ⬜ | [✓](../../review/reports/r038.md#5-prior-work) |
-| **183.** | [Sharp size bounds for sparse relative expanders over prime fields](../../partials/r064-sparse-relative-expanders/PROOF.md) | R064 | ⬜ | [✓](../../review/reports/r064.md#5-prior-work) |
-| **186.** | [Singhal’s sandpile conjecture for three or more equal parts](../../projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md) | P8e | ⬜ | [✓](../../review/reports/r143.md#5-prior-work) |
+| **135.** | [A near-linear determinant bound for Graver elements](../../self-posed/r265-graver-determinant-bound/PROOF.md) | R265 | ⬜ | [✓](../../review/reports/r265.md#5-prior-work) |
+| **139.** | [Connected graph determinants and small adjacency eigenvalues](../../results/algebra-and-coding/r231-connected-graph-determinant-and-small-eigenvalues/PROOF.md) | R231 | ⚙️ | [✓](../../review/reports/r231.md#5-prior-work) |
+| **142.** | [Polynomial threshold weights: leading logarithms and degree increases](../../results/algebra-and-coding/r314-polynomial-threshold-weights/PROOF.md) | R314 | ⚙️ | [✓](../../review/reports/r314.md#5-prior-work) |
+| **151.** | [The residue law for perfect matching counts in random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | [✓](../../review/reports/r047.md#5-prior-work) |
+| **152.** | [The permanent of a random bipartite graph is uniform modulo 3](../../results/algebra-and-coding/wave-10-3-random-bipartite-permanent-mod-3/PROOF.md) | W10.3 | ✅ | [✓](../../review/reports/wave-10-3.md#5-prior-work) |
+| **170.** | [The Stanley depth of the edge ideal of every complete graph](../../results/algebra-and-coding/r269-stanley-depth-two/PROOF.md) | R269 | ⚙️ | [✓](../../review/reports/r269.md#5-prior-work) |
+| **182.** | [Gaussian mixtures for Hamming weights in different affine bases](../../partials/r038-hamming-weights-in-arbitrary-affine-bases/PROOF.md) | R038 | ⬜ | [✓](../../review/reports/r038.md#5-prior-work) |
+| **189.** | [Sharp size bounds for sparse relative expanders over prime fields](../../partials/r064-sparse-relative-expanders/PROOF.md) | R064 | ⬜ | [✓](../../review/reports/r064.md#5-prior-work) |
+| **192.** | [Singhal’s sandpile conjecture for three or more equal parts](../../projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md) | P8e | ⬜ | [✓](../../review/reports/r143.md#5-prior-work) |
 | | **Tier 5. Major advances** (9) | | | |
-| **223.** | [Concise diagonal Kronecker coefficients](../../results/algebra-and-coding/r241-concise-diagonal-kronecker/PROOF.md) | R241 | 🖥️ | [✓](../../review/reports/r241.md#5-prior-work) |
-| **230.** | [Concise Littlewood–Richardson coefficients](../../results/algebra-and-coding/r240-concise-littlewood-richardson/PROOF.md) | R240 | ⚙️ | [✓](../../review/reports/r240.md#5-prior-work) |
-| **232.** | [Sharp expansion bounds for short affine maps on a prime field](../../results/algebra-and-coding/r087-affine-expansion-on-a-prime-field/PROOF.md) | R087 | ⬜ | [✓](../../review/reports/r087.md#5-prior-work) |
-| **238.** | [Equality of binary linear-code weight enumerators is C_=P-complete](../../results/algebra-and-coding/wave-41-8-binary-weight-enumerator-equality/PROOF.md) | W41.8 | 🟡 | [✓](../../review/reports/wave-41-8.md#5-prior-work) |
-| **248.** | [Sharp asymptotics for batch codes with a fixed excess of items](../../results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/PROOF.md) | R100 | ⚙️ | - |
-| **249.** | [Exact onset of root-count stabilization for monic p-adic polynomials](../../results/algebra-and-coding/audit-a3-monic-padic-root-stabilization/PROOF.md) | A.A3 | ✅ | [✓](../../review/reports/audit-a3.md#5-prior-work) |
-| **272.** | [Perfect matching counts modulo eight in random graphs](../../projects/random-matching-counts-modulo-integers/p14b-graph-matchings.md) | P14b | ⚙️ | - |
-| **277.** | [Panzer’s two identities for Speyer polynomials of graphs](../../projects/speyer-g-polynomial-and-panzer-n2/p2m-panzer-identities.md) | P2m | ⚙️ | - |
-| **305.** | [Partial draft: The exact three-row Heller constant and eventual quasi-linearity of simple column counts](../../partials/r363-rank-three-modular-column-numbers/PROOF.md) | R363 | 🖥️ | - |
+| **229.** | [Concise diagonal Kronecker coefficients](../../results/algebra-and-coding/r241-concise-diagonal-kronecker/PROOF.md) | R241 | 🖥️ | [✓](../../review/reports/r241.md#5-prior-work) |
+| **236.** | [Concise Littlewood–Richardson coefficients](../../results/algebra-and-coding/r240-concise-littlewood-richardson/PROOF.md) | R240 | ⚙️ | [✓](../../review/reports/r240.md#5-prior-work) |
+| **238.** | [Sharp expansion bounds for short affine maps on a prime field](../../results/algebra-and-coding/r087-affine-expansion-on-a-prime-field/PROOF.md) | R087 | ⬜ | [✓](../../review/reports/r087.md#5-prior-work) |
+| **244.** | [Equality of binary linear-code weight enumerators is C_=P-complete](../../results/algebra-and-coding/wave-41-8-binary-weight-enumerator-equality/PROOF.md) | W41.8 | 🟡 | [✓](../../review/reports/wave-41-8.md#5-prior-work) |
+| **254.** | [Sharp asymptotics for batch codes with a fixed excess of items](../../results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/PROOF.md) | R100 | ⚙️ | - |
+| **255.** | [Exact onset of root-count stabilization for monic p-adic polynomials](../../results/algebra-and-coding/audit-a3-monic-padic-root-stabilization/PROOF.md) | A.A3 | ✅ | [✓](../../review/reports/audit-a3.md#5-prior-work) |
+| **278.** | [Perfect matching counts modulo eight in random graphs](../../projects/random-matching-counts-modulo-integers/p14b-graph-matchings.md) | P14b | ⚙️ | - |
+| **283.** | [Panzer’s two identities for Speyer polynomials of graphs](../../projects/speyer-g-polynomial-and-panzer-n2/p2m-panzer-identities.md) | P2m | ⚙️ | - |
+| **311.** | [Partial draft: The exact three-row Heller constant and eventual quasi-linearity of simple column counts](../../partials/r363-rank-three-modular-column-numbers/PROOF.md) | R363 | 🖥️ | - |
 | | **Tier 6. Strong general results** (10) | | | |
-| **314.** | [Manin matrix varieties are reducible and not Cohen–Macaulay](../../results/algebra-and-coding/wave-36-1-manin-variety-two-components/PROOF.md) | W36.1 | ⚙️ | [✓](../../review/reports/wave-36-1.md#5-prior-work) |
-| **335.** | [SOS-hyperbolicity of derivatives of definite symmetric pencils](../../self-posed/r129-directional-hermite-matrices/PROOF.md) | R129 | ⬜ | - |
-| **340.** | [Strict log-concavity across the seaweed index range for large sizes](../../partials/r148-seaweed-log-concavity/PROOF.md) | R148 | ⚙️ | - |
-| **350.** | [Exact covering numbers for subspaces meeting a fixed flat](../../partials/r154-covering-subspaces-meeting-a-fixed-flat/PROOF.md) | R154 | ⬜ | - |
-| **355.** | [A classification and character formula for the anchored factorizations](../../results/algebra-and-coding/wave-60-6-mo228710-anchored-factorizations/PROOF.md) | W60.6 | 🟡 | [✓](../../review/reports/wave-60-6.md#5-prior-work) |
-| **355.** | [The sharp one-third translate packing bound for solvable groups](../../self-posed/wave-42-1-prescribed-size-solvable-group-tiling/PROOF.md) | W42.1 | ✅ | [✓](../../review/reports/wave-42-1.md#5-prior-work) |
-| **359.** | [The limiting law of a random binary permanent modulo eight](../../projects/random-matching-counts-modulo-integers/p14c-binary-permanent.md) | P14c | ⬜ | - |
-| **365.** | [Minimum bases and extremizers for coloopless paving matroids](../../self-posed/wave-49-1-coloopless-paving-extremal-bases/PROOF.md) | W49.1 | ✅ | [✓](../../review/reports/wave-49-1.md#5-prior-work) |
-| **370.** | [An invertible bipartite graph whose permanent resists one edit](../../results/algebra-and-coding/wave-10-4-dense-permanent-one-edit-counterexample/PROOF.md) | W10.4 | ✅ | [✓](../../review/reports/wave-10-4.md#5-prior-work) |
-| **376.** | [Partial draft: An initial interval of absolute tournament Pfaffians](../../partials/r349-seidel-tournament-pfaffians/PROOF.md) | R349 | ⚙️ | - |
+| **320.** | [Manin matrix varieties are reducible and not Cohen–Macaulay](../../results/algebra-and-coding/wave-36-1-manin-variety-two-components/PROOF.md) | W36.1 | ⚙️ | [✓](../../review/reports/wave-36-1.md#5-prior-work) |
+| **341.** | [SOS-hyperbolicity of derivatives of definite symmetric pencils](../../self-posed/r129-directional-hermite-matrices/PROOF.md) | R129 | ⬜ | - |
+| **346.** | [Strict log-concavity across the seaweed index range for large sizes](../../partials/r148-seaweed-log-concavity/PROOF.md) | R148 | ⚙️ | - |
+| **356.** | [Exact covering numbers for subspaces meeting a fixed flat](../../partials/r154-covering-subspaces-meeting-a-fixed-flat/PROOF.md) | R154 | ⬜ | - |
+| **361.** | [A classification and character formula for the anchored factorizations](../../results/algebra-and-coding/wave-60-6-mo228710-anchored-factorizations/PROOF.md) | W60.6 | 🟡 | [✓](../../review/reports/wave-60-6.md#5-prior-work) |
+| **361.** | [The sharp one-third translate packing bound for solvable groups](../../self-posed/wave-42-1-prescribed-size-solvable-group-tiling/PROOF.md) | W42.1 | ✅ | [✓](../../review/reports/wave-42-1.md#5-prior-work) |
+| **365.** | [The limiting law of a random binary permanent modulo eight](../../projects/random-matching-counts-modulo-integers/p14c-binary-permanent.md) | P14c | ⬜ | - |
+| **371.** | [Minimum bases and extremizers for coloopless paving matroids](../../self-posed/wave-49-1-coloopless-paving-extremal-bases/PROOF.md) | W49.1 | ✅ | [✓](../../review/reports/wave-49-1.md#5-prior-work) |
+| **376.** | [An invertible bipartite graph whose permanent resists one edit](../../results/algebra-and-coding/wave-10-4-dense-permanent-one-edit-counterexample/PROOF.md) | W10.4 | ✅ | [✓](../../review/reports/wave-10-4.md#5-prior-work) |
+| **382.** | [Partial draft: An initial interval of absolute tournament Pfaffians](../../partials/r349-seidel-tournament-pfaffians/PROOF.md) | R349 | ⚙️ | - |
 | | **Tier 7. Strong scoped advances** (6) | | | |
-| **397.** | [A finite commutative medial magma with no large row matching](../../results/algebra-and-coding/wave-38-1-medial-magma-matching-counterexample/PROOF.md) | W38.1 | 🟡 | [✓](../../review/reports/wave-38-1.md#5-prior-work) |
-| **402.** | [Finite Heisenberg growth polynomials in every dimension](../../results/algebra-and-coding/wave-36-6-finite-heisenberg-spherical-growth/PROOF.md) | W36.6 | ⚙️ | [✓](../../review/reports/wave-36-6.md#5-prior-work) |
-| **409.** | [Inverse theorem for restricted products in biordered groups](../../self-posed/wave-45-6-biordered-restricted-products/PROOF.md) | W45.6 | ⚙️ | [✓](../../review/reports/wave-45-6.md#5-prior-work) |
-| **413.** | [Random hypergraph matching counts with growing moduli](../../projects/random-matching-counts-modulo-integers/p14e-growing-moduli.md) | P14e | ⬜ | - |
-| **414.** | [Matching counts modulo fixed rings in sparser random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14d-sparse-inputs.md) | P14d | ⬜ | - |
-| **424.** | [Rank-two index coding over every fixed finite field](../../results/algebra-and-coding/wave-3-1-minrank-two-projective-line/PROOF.md) | W3.1 | 🟡 | [✓](../../review/reports/wave-3-1.md#5-prior-work) |
+| **403.** | [A finite commutative medial magma with no large row matching](../../results/algebra-and-coding/wave-38-1-medial-magma-matching-counterexample/PROOF.md) | W38.1 | 🟡 | [✓](../../review/reports/wave-38-1.md#5-prior-work) |
+| **408.** | [Finite Heisenberg growth polynomials in every dimension](../../results/algebra-and-coding/wave-36-6-finite-heisenberg-spherical-growth/PROOF.md) | W36.6 | ⚙️ | [✓](../../review/reports/wave-36-6.md#5-prior-work) |
+| **415.** | [Inverse theorem for restricted products in biordered groups](../../self-posed/wave-45-6-biordered-restricted-products/PROOF.md) | W45.6 | ⚙️ | [✓](../../review/reports/wave-45-6.md#5-prior-work) |
+| **419.** | [Random hypergraph matching counts with growing moduli](../../projects/random-matching-counts-modulo-integers/p14e-growing-moduli.md) | P14e | ⬜ | - |
+| **420.** | [Matching counts modulo fixed rings in sparser random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14d-sparse-inputs.md) | P14d | ⬜ | - |
+| **430.** | [Rank-two index coding over every fixed finite field](../../results/algebra-and-coding/wave-3-1-minrank-two-projective-line/PROOF.md) | W3.1 | 🟡 | [✓](../../review/reports/wave-3-1.md#5-prior-work) |
 | | **Tier 8. Strong specialized results** (2) | | | |
-| **443.** | [Words without adjacent ones in high-rate Reed–Muller cosets](../../partials/wave-46-2-reed-muller-runlength-high-rate/PROOF.md) | W46.2 | ⬜ | [✓](../../review/reports/wave-46-2.md#5-prior-work) |
-| **451.** | [Mellit's ULU = NU: an elementary Bruhat-cell count](../../bijections-and-methods/wave-34-2-mellit-ulu-nu/PROOF.md) | W34.2 | ⬜ | [✓](../../review/reports/wave-34-2.md#5-prior-work) |
+| **449.** | [Words without adjacent ones in high-rate Reed–Muller cosets](../../partials/wave-46-2-reed-muller-runlength-high-rate/PROOF.md) | W46.2 | ⬜ | [✓](../../review/reports/wave-46-2.md#5-prior-work) |
+| **457.** | [Mellit's ULU = NU: an elementary Bruhat-cell count](../../bijections-and-methods/wave-34-2-mellit-ulu-nu/PROOF.md) | W34.2 | ⬜ | [✓](../../review/reports/wave-34-2.md#5-prior-work) |
 | | **Tier 9. Substantial contributions** (3) | | | |
-| **483.** | [Xu–Yan Problem 5.8 has a negative answer](../../results/algebra-and-coding/wave-50-3-xu-yan-t-eight-squares/PROOF.md) | W50.3 | 🟢 | [✓](../../review/reports/wave-50-3.md#5-prior-work) |
-| **501.** | [A p-adic limit for normalized Fourier permanents at prime powers](../../self-posed/wave-48-5-cyclic-fourier-permanent-padic/PROOF.md) | W48.5 | ⚙️ | [✓](../../review/reports/wave-48-5.md#5-prior-work) |
-| **527.** | [Asymptotics for seaweeds of fixed index or fixed defect](../../partials/r182-seaweed-tails/PROOF.md) | R182 | ⬜ | - |
+| **489.** | [Xu–Yan Problem 5.8 has a negative answer](../../results/algebra-and-coding/wave-50-3-xu-yan-t-eight-squares/PROOF.md) | W50.3 | 🟢 | [✓](../../review/reports/wave-50-3.md#5-prior-work) |
+| **507.** | [A p-adic limit for normalized Fourier permanents at prime powers](../../self-posed/wave-48-5-cyclic-fourier-permanent-padic/PROOF.md) | W48.5 | ⚙️ | [✓](../../review/reports/wave-48-5.md#5-prior-work) |
+| **533.** | [Asymptotics for seaweeds of fixed index or fixed defect](../../partials/r182-seaweed-tails/PROOF.md) | R182 | ⬜ | - |
 | | **Tier 11. Specialized completions and partials** (1) | | | |
-| **565.** | [Linear modulus error for semimagic permutation length](../../partials/wave-54-1-semimagic-quadratic-modulus-error/PROOF.md) | W54.1 | ⚙️ | [✓](../../review/reports/wave-54-1.md#5-prior-work) |
+| **571.** | [Linear modulus error for semimagic permutation length](../../partials/wave-54-1-semimagic-quadratic-modulus-error/PROOF.md) | W54.1 | ⚙️ | [✓](../../review/reports/wave-54-1.md#5-prior-work) |
 | | **Tier 12. Focused refinements** (1) | | | |
-| **597.** | [Exact p-adic image probability under two subgroup constraints](../../results/algebra-and-coding/wave-53-4-sato-haar-matrix-subgroups/PROOF.md) | W53.4 | ⚙️ | [✓](../../review/reports/wave-53-4.md#5-prior-work) |
+| **603.** | [Exact p-adic image probability under two subgroup constraints](../../results/algebra-and-coding/wave-53-4-sato-haar-matrix-subgroups/PROOF.md) | W53.4 | ⚙️ | [✓](../../review/reports/wave-53-4.md#5-prior-work) |
 | | **Tier 14. Companions and limited advances** (1) | | | |
-| **651.** | [Integral diagonal forms for powers of the shifted ribbon transition](../../self-posed/wave-39-3-ribbon-transition-integral-powers/PROOF.md) | W39.3 | ⚙️ | [✓](../../review/reports/wave-39-3.md#5-prior-work) |
+| **657.** | [Integral diagonal forms for powers of the shifted ribbon transition](../../self-posed/wave-39-3-ribbon-transition-integral-powers/PROOF.md) | W39.3 | ⚙️ | [✓](../../review/reports/wave-39-3.md#5-prior-work) |
