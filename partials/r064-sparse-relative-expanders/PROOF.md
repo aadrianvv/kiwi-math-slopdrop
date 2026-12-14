@@ -1,5 +1,7 @@
 # Sparse relative expanders on a prime field
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r064.md). This is an internal review of a proposed proof, not a formal verification or external peer review.
+
 Let $p$ be prime and $L=\log p$. For affine maps $x\mapsto ax+b$ of $\mathbb F_p$ with $1\le |a|\le K,\ |b|\le K$, call a nonempty family $\mathcal S$ expanding with gap $c$ if
 $$
  \frac1{|\mathcal S|}\sum_{g\in\mathcal S}\|f\circ g-f\|_2^2\ge c\|f\|_2^2
@@ -19,7 +21,11 @@ In particular a family of size
 $\exp(O((\log\log p)^{2/3}(\log\log\log p)^{1/3}))=(\log p)^{o(1)}$
 suffices with all coefficients $p^{o(1)}$. The theorem leaves open the optimal order for unrestricted coefficients.
 
-This is a growing-size version of [Manners's question (2012)](https://mathoverflow.net/q/91657). [Tao's answer](https://mathoverflow.net/a/91675) rules out bounded size. For the full collection of short maps see [Ma, Tang and Xu (May 2026)](https://arxiv.org/abs/2605.13454) on Green's Problem 90. The lower bound below is a direct Følner construction. The main point is the upper bound. We use a forest of products of primes, with branches chosen so that one dilation can test divisibility at many scales.
+## Prior work and scope
+
+[Manners (2012)](https://mathoverflow.net/questions/91657/is-it-known-that-f-p-times-ltimes-f-p-f-p-is-not-a-relative-expander-fa) asked about bounded-size sets and a positive relative Kazhdan constant. [Tao's answer](https://mathoverflow.net/questions/91657/is-it-known-that-f-p-times-ltimes-f-p-f-p-is-not-a-relative-expander-fa/91675) gives the negative answer by amenability. The qualitative bounded-size question is not new. Here we optimize the number of distinct maps under a coefficient restriction, using an average of squared displacements. A positive average gap implies a positive maximum-displacement bound, while the obstruction below actually controls every map. No expansion claim is made for the full Cayley graph of the affine group: its multiplicative quotient is not being tested.
+
+[Ma, Tang and Xu, Theorem 1.2](https://arxiv.org/pdf/2605.13454#page=1) give the threshold for simultaneous almost invariance under **all** short maps. This rules out a constant gap even for a subfamily when $K=o(\log p)$, but does not optimize subfamily size. Their Fourier and valuation estimates provide the background. The [full-family estimates](../../results/algebra-and-coding/r087-affine-expansion-on-a-prime-field/PROOF.md) study uniform sampling over all short maps and the maximum over them. Here the principal step is a forest of prime products in which a single dilation can test divisibility at many scales.
 
 ## The size obstruction
 

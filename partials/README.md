@@ -15,8 +15,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 4. Flagships** (4) | | | |
 | **92.** | [Pach–Tardos cross-intersection extremizers for large alphabets](../partials/r061-pach-tardos-cross-intersecting-vectors/PROOF.md) | R061 | ⚙️ | [✓](../review/reports/r061.md#5-prior-work) |
 | **109.** | [Gaussian mixtures for Hamming weights in different affine bases](../partials/r038-hamming-weights-in-arbitrary-affine-bases/PROOF.md) | R038 | ⬜ | [✓](../review/reports/r038.md#5-prior-work) |
-| **116.** | [Sharp size bounds for sparse relative expanders over prime fields](../partials/r064-sparse-relative-expanders/PROOF.md) | R064 | ⬜ | - |
-| **132.** | [Full-chain maximizers from towers of two- and three-dimensional cubes](../partials/r036-towers-of-boolean-cubes/PROOF.md) | R036 | 🖥️ | - |
+| **116.** | [Sharp size bounds for sparse relative expanders over prime fields](../partials/r064-sparse-relative-expanders/PROOF.md) | R064 | ⬜ | [✓](../review/reports/r064.md#5-prior-work) |
+| **132.** | [Full-chain maximizers from towers of two- and three-dimensional cubes](../partials/r036-towers-of-boolean-cubes/PROOF.md) | R036 | 🖥️ | [✓](../review/reports/r036.md#5-prior-work) |
 | | **Tier 5. Major advances** (12) | | | |
 | **162.** | [A limit on sequential entropy arguments for union-closed sets](../partials/r074-sequential-union-entropy-barrier/PROOF.md) | R074 | ⬜ | - |
 | **171.** | [A sharper diagonal Ramsey bound for wheels with even rims](../partials/r095-diagonal-wheel-ramsey-bound/PROOF.md) | R095 | ⬜ | - |

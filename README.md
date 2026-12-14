@@ -203,7 +203,7 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **100.** | [The packing-minima transference conjecture fails at every interior index](results/discrete-geometry-and-tilings/r217-packing-minima-transference/PROOF.md) | R217 | ⬜ | [✓](review/reports/r217.md#5-prior-work) |
 | **101.** | [Equality cases and stability in Edwards’ book bound](projects/extremal-booksize/p7f-edwards-stability.md) | P7f | ⚙️ | [✓](review/reports/r079.md#5-prior-work) |
 | **102.** | [The stationary heavy-traffic law of a fully saturated input-queued switch](projects/input-queued-switches/stationary-heavy-traffic/PROOF.md) | P18b | ⬜ | [✓](review/reports/r230.md#5-prior-work) |
-| **103.** | [Heavy-traffic fluctuations of fixed-choice supermarket queues](results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/PROOF.md) | R040 | ⬜ | - |
+| **103.** | [Heavy-traffic fluctuations of fixed-choice supermarket queues](results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/PROOF.md) | R040 | ⬜ | [✓](review/reports/r040.md#5-prior-work) |
 | **103.** | [Poisson extremes on the inner boundary of a planar random walk](results/analysis-probability-and-optimization/r035-extreme-visits-on-the-range-boundary/PROOF.md) | R035 | ⬜ | [✓](review/reports/r035.md#5-prior-work) |
 | **105.** | [Jumps in minimum booksize above higher Turán thresholds](projects/extremal-booksize/p7e-turan-thresholds.md) | P7e | ⬜ | [✓](review/reports/r057.md#5-prior-work) |
 | **105.** | [Exact uniform cutset thresholds in truncated Boolean lattices](results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md) | R041 | ⬜ | [✓](review/reports/r041.md#5-prior-work) |
@@ -216,26 +216,26 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **113.** | [Typical star discrepancy of random digital nets over prime fields](projects/discrepancy-of-digital-and-hybrid-sequences/p15a-random-digital-nets.md) | P15a | ⬜ | [✓](review/reports/r053.md#5-prior-work) |
 | **114.** | [Exit probabilities for fractional Brownian motion near a boundary](projects/fractional-brownian-persistence-and-conditioning/p4i-exit-probabilities.md) | P4i | ⬜ | [✓](review/reports/r084.md#5-prior-work) |
 | **114.** | [Lundberg’s conjectures on random perturbations of a planar center](results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/PROOF.md) | R068 | ⬜ | [✓](review/reports/r068.md#5-prior-work) |
-| **116.** | [Sharp size bounds for sparse relative expanders over prime fields](partials/r064-sparse-relative-expanders/PROOF.md) | R064 | ⬜ | - |
-| **116.** | [Typical linear extension counts of random multidimensional orders](projects/linear-extensions-and-order-polytopes/p6f-random-orders.md) | P6f | ⬜ | - |
-| **118.** | [Singhal’s sandpile conjecture for three or more equal parts](projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md) | P8e | ⬜ | - |
+| **116.** | [Sharp size bounds for sparse relative expanders over prime fields](partials/r064-sparse-relative-expanders/PROOF.md) | R064 | ⬜ | [✓](review/reports/r064.md#5-prior-work) |
+| **116.** | [Typical linear extension counts of random multidimensional orders](projects/linear-extensions-and-order-polytopes/p6f-random-orders.md) | P6f | ⬜ | [✓](review/reports/r107.md#5-prior-work) |
+| **118.** | [Singhal’s sandpile conjecture for three or more equal parts](projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md) | P8e | ⬜ | [✓](review/reports/r143.md#5-prior-work) |
 | **119.** | [Oscillating exponents for increasing subsequences of random walks](projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md) | P5c | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p5c) |
 | **120.** | [A Poisson law for missing primes of central binomial coefficients](results/number-theory-and-additive/r046-missing-primes-of-central-binomial-coefficients/PROOF.md) | R046 | ⬜ | [✓](review/reports/r046.md#5-prior-work) |
 | **121.** | [Brownian occupation times in a high-dimensional orthant](projects/brownian-ranks-and-first-passage/p10e-occupation-times.md) | P10e | ⬜ | [✓](review/reports/r058.md#5-prior-work) |
-| **121.** | [Minimum booksize across high-density Turán intervals](projects/extremal-booksize/p7g-high-density.md) | P7g | ⬜ | - |
+| **121.** | [Minimum booksize across high-density Turán intervals](projects/extremal-booksize/p7g-high-density.md) | P7g | ⬜ | [✓](review/reports/r082.md#5-prior-work) |
 | **123.** | [Sublinear quantitative Helly bounds at finite planar Helly number](projects/quantitative-helly-numbers/p9d-planar-sets.md) | P9d | ⬜ | [✓](review/reports/r094.md#5-prior-work) |
 | **124.** | [The local Ehrhart polynomial of a lattice polytope of large width](results/discrete-geometry-and-tilings/wave-1-1-nill-local-ehrhart-proof/PROOF.md) | W1.1 | ✅ | [✓](review/reports/wave-1-1.md#5-prior-work) |
 | **125.** | [Condorcet winner probabilities as voters and candidates grow](results/analysis-probability-and-optimization/r076-condorcet-winner-probability/PROOF.md) | R076 | ⚙️ | - |
-| **125.** | [Sharp degree bounds for the number of linear extensions](projects/linear-extensions-and-order-polytopes/p6d-degree-bounds.md) | P6d | ⚙️ | - |
-| **127.** | [Proportional cutsets of order 1/n on every Boolean lattice level](results/posets-and-topology/r072-proportional-cutsets/PROOF.md) | R072 | ⚙️ | - |
+| **125.** | [Sharp degree bounds for the number of linear extensions](projects/linear-extensions-and-order-polytopes/p6d-degree-bounds.md) | P6d | ⚙️ | [✓](review/reports/r081.md#5-prior-work) |
+| **127.** | [Proportional cutsets of order 1/n on every Boolean lattice level](results/posets-and-topology/r072-proportional-cutsets/PROOF.md) | R072 | ⚙️ | [✓](review/reports/r072.md#5-prior-work) |
 | **127.** | [The typical logarithm of a positive Kostka number has order n⁷⁄⁸](results/enumerative-combinatorics/r086-positive-kostka-numbers/PROOF.md) | R086 | ⬜ | [✓](review/PRIOR-WORK.md#novelty-r086) |
 | **129.** | [Brownian survival exponents for avoiding the bottom ranks](projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) | P10b | ⬜ | [✓](review/reports/r083.md#5-prior-work) |
 | **130.** | [A logarithmic transition in the volume of Poisson zero cells](projects/high-dimensional-poisson-cells/p17a-zero-cell.md) | P17a | ⬜ | [✓](review/reports/r039.md#5-prior-work) |
 | **130.** | [A volume central limit theorem for the typical Poisson–Voronoi cell](projects/high-dimensional-poisson-cells/p17b-typical-cell.md) | P17b | ⬜ | [✓](review/reports/r070.md#5-prior-work) |
 | **132.** | [Gibbs walks and joint equidistribution of irrational translates](results/number-theory-and-additive/r048-gibbs-walks-and-irrational-translates/PROOF.md) | R048 | ⬜ | [✓](review/reports/r048.md#5-prior-work) |
-| **132.** | [Full-chain maximizers from towers of two- and three-dimensional cubes](partials/r036-towers-of-boolean-cubes/PROOF.md) | R036 | 🖥️ | - |
-| **134.** | [Extremal linear extensions with few comparable or incomparable pairs](projects/linear-extensions-and-order-polytopes/p6e-sparse-orders.md) | P6e | ⬜ | - |
-| **134.** | [Exact minimum booksize on intervals of edge densities](projects/extremal-booksize/p7h-exact-intervals.md) | P7h | ⚙️ | - |
+| **132.** | [Full-chain maximizers from towers of two- and three-dimensional cubes](partials/r036-towers-of-boolean-cubes/PROOF.md) | R036 | 🖥️ | [✓](review/reports/r036.md#5-prior-work) |
+| **134.** | [Extremal linear extensions with few comparable or incomparable pairs](projects/linear-extensions-and-order-polytopes/p6e-sparse-orders.md) | P6e | ⬜ | [✓](review/reports/r085.md#5-prior-work) |
+| **134.** | [Exact minimum booksize on intervals of edge densities](projects/extremal-booksize/p7h-exact-intervals.md) | P7h | ⚙️ | [✓](review/reports/r097.md#5-prior-work) |
 | **136.** | [Sharp one-sided bounds for consecutive gaps on a circle](results/number-theory-and-additive/r113-one-sided-consecutive-gaps-on-a-circle/PROOF.md) | R113 | ⬜ | [✓](review/reports/r113.md#5-prior-work) |
 | **136.** | [Gaussian and Tracy–Widom limits for Poisson cell shapes](projects/high-dimensional-poisson-cells/p17c-shape-fluctuations.md) | P17c | ⬜ | [✓](review/reports/r071.md#5-prior-work) |
 | **138.** | [The permutohedron uniquely optimizes Hilbert distortion](results/discrete-geometry-and-tilings/wave-36-5-permutohedron-optimal-euclidean-distortion/PROOF.md) | W36.5 | ✅ | [✓](review/reports/wave-36-5.md#5-prior-work) |
@@ -259,7 +259,7 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **154.** | [Typical discrepancy of polynomial lattices with arbitrary monic moduli](projects/discrepancy-of-digital-and-hybrid-sequences/p15b-polynomial-lattices.md) | P15b | ⚙️ | [✓](review/reports/r096.md#5-prior-work) |
 | **156.** | [Integer realizations of sumset-intersection spectra containing 1](results/number-theory-and-additive/wave-55-6-arbitrary-sumset-intersection-spectra-in-z/PROOF.md) | W55.6 | ✅ | [✓](review/reports/wave-55-6.md#5-prior-work) |
 | **157.** | [Counting linear extensions of high-dimensional grids](projects/linear-extensions-and-order-polytopes/p6i-grid-orders.md) | P6i | ⚙️ | - |
-| **158.** | [Sharp expansion bounds for short affine maps on a prime field](results/algebra-and-coding/r087-affine-expansion-on-a-prime-field/PROOF.md) | R087 | ⬜ | - |
+| **158.** | [Sharp expansion bounds for short affine maps on a prime field](results/algebra-and-coding/r087-affine-expansion-on-a-prime-field/PROOF.md) | R087 | ⬜ | [✓](review/reports/r087.md#5-prior-work) |
 | **159.** | [Nonpolytopality of Novik–Zheng Λ spheres beyond the cross-polytope](results/posets-and-topology/wave-14-4-lambda-sphere-nonpolytopality/PROOF.md) | W14.4 | ✅ | [✓](review/reports/wave-14-4.md#5-prior-work) |
 | **160.** | [Sharp packing densities for higher-dimensional rooks](results/graphs-and-algorithms/r125-hypercube-rook-packings/PROOF.md) | R125 | ⬜ | - |
 | **161.** | [Riemann–Liouville persistence as the Hurst index tends to zero](projects/fractional-brownian-persistence-and-conditioning/p4k-rough-endpoint.md) | P4k | ⬜ | - |
@@ -662,7 +662,7 @@ Project titles open the full chapter lists. The final column links to the leadin
 **Literature and novelty**
 
 <!-- generated:review-status:begin -->
-**386 of 493** ranked contributions have a linked novelty assessment, including **20 of the top 20**. **107** have no linked assessment.
+**397 of 493** ranked contributions have a linked novelty assessment, including **20 of the top 20**. **96** have no linked assessment.
 <!-- generated:review-status:end -->
 
 A ✓ records a search for earlier work. It can lead to a known special case, a competing result or an unresolved priority question. The [literature notes](review/PRIOR-WORK.md#leading-results-and-related-work) describe the depth and limits of the searches. The [ledger](review/LEDGER.md) also preserves the original proof reports. AI assessments do not establish priority or constitute peer review.

@@ -20,11 +20,11 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **92.** | [Pach–Tardos cross-intersection extremizers for large alphabets](../../partials/r061-pach-tardos-cross-intersecting-vectors/PROOF.md) | R061 | ⚙️ | [✓](../../review/reports/r061.md#5-prior-work) |
 | **99.** | [Speyer’s quadratic coefficient in every rank](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/quadratic.md) | P2a | ✅ | [✓](../../review/reports/p2a.md#5-prior-work) |
 | **105.** | [Exact uniform cutset thresholds in truncated Boolean lattices](../../results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md) | R041 | ⬜ | [✓](../../review/reports/r041.md#5-prior-work) |
-| **116.** | [Typical linear extension counts of random multidimensional orders](../../projects/linear-extensions-and-order-polytopes/p6f-random-orders.md) | P6f | ⬜ | - |
-| **125.** | [Sharp degree bounds for the number of linear extensions](../../projects/linear-extensions-and-order-polytopes/p6d-degree-bounds.md) | P6d | ⚙️ | - |
-| **127.** | [Proportional cutsets of order 1/n on every Boolean lattice level](../../results/posets-and-topology/r072-proportional-cutsets/PROOF.md) | R072 | ⚙️ | - |
-| **132.** | [Full-chain maximizers from towers of two- and three-dimensional cubes](../../partials/r036-towers-of-boolean-cubes/PROOF.md) | R036 | 🖥️ | - |
-| **134.** | [Extremal linear extensions with few comparable or incomparable pairs](../../projects/linear-extensions-and-order-polytopes/p6e-sparse-orders.md) | P6e | ⬜ | - |
+| **116.** | [Typical linear extension counts of random multidimensional orders](../../projects/linear-extensions-and-order-polytopes/p6f-random-orders.md) | P6f | ⬜ | [✓](../../review/reports/r107.md#5-prior-work) |
+| **125.** | [Sharp degree bounds for the number of linear extensions](../../projects/linear-extensions-and-order-polytopes/p6d-degree-bounds.md) | P6d | ⚙️ | [✓](../../review/reports/r081.md#5-prior-work) |
+| **127.** | [Proportional cutsets of order 1/n on every Boolean lattice level](../../results/posets-and-topology/r072-proportional-cutsets/PROOF.md) | R072 | ⚙️ | [✓](../../review/reports/r072.md#5-prior-work) |
+| **132.** | [Full-chain maximizers from towers of two- and three-dimensional cubes](../../partials/r036-towers-of-boolean-cubes/PROOF.md) | R036 | 🖥️ | [✓](../../review/reports/r036.md#5-prior-work) |
+| **134.** | [Extremal linear extensions with few comparable or incomparable pairs](../../projects/linear-extensions-and-order-polytopes/p6e-sparse-orders.md) | P6e | ⬜ | [✓](../../review/reports/r085.md#5-prior-work) |
 | | **Tier 5. Major advances** (11) | | | |
 | **154.** | [Sharp bounds for clique-intersecting uniform hypergraphs](../../results/posets-and-topology/r075-clique-intersecting-hypergraphs/PROOF.md) | R075 | ⚙️ | - |
 | **157.** | [Counting linear extensions of high-dimensional grids](../../projects/linear-extensions-and-order-polytopes/p6i-grid-orders.md) | P6i | ⚙️ | - |
