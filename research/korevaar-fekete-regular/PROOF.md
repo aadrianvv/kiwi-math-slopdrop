@@ -22,6 +22,8 @@ The corresponding gradient error is at most $C'\operatorname{length}(\Gamma)/(n\
 
 The proof uses an order property of maximizers, and comparison with the equally spaced harmonic-angle grid anchored at the point of largest displacement. No particular number of points on each side, inclusion of vertices, uniqueness or exact symmetry of the maximizer is assumed.
 
+The [strong asymptotics companion](STRONG.md) uses this discrepancy bound to determine the exterior correction, microscopic bulk profile and interpolation norm.
+
 ## 1. Harmonic angles and the sign of a mixed derivative
 
 Use normalized harmonic angle $t\in\mathbb R/\mathbb Z$ so that $\gamma(t)=\phi^{-1}(e^{2\pi it})$ and $d\mu$ corresponds to $dt$. Rotate and translate so that the corner parameters are $c\in m^{-1}\mathbb Z$. The exterior Schwarz–Christoffel formula gives, for capacity one,
