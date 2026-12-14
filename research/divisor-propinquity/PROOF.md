@@ -1,5 +1,7 @@
 1:# A tight normal scale for the propinquity of divisors
-30:## 1. Two covering facts
+30:The [exceptional-set companion](EXCEPTIONAL.md) determines the logarithmic exponent for integers having no two divisors within a fixed multiplicative ratio.
+
+## 1. Two covering facts
 48:## 2. From integers to independent small-prime exponents
 65:## 3. Shells, labels and cost estimates
 103:## 4. A simultaneous upper estimate on the small-prime part
