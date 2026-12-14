@@ -14,7 +14,7 @@ Let $f(1)<f(2)<\cdots$ enumerate
 $$
 \{2^i:i\ge0\}\ \cup\ \{2^{2^j}+1:j\ge0\}.
 $$
-After any finite deletion, some full tail of powers $2^i$ with $i\ge b\ge1$ survives. Choose $2^b-1$ surviving terms of the second kind with $2^j\ge b$. Each is $1\bmod 2^b$, so their subset sums supply a fixed nonnegative representative of every residue. Every integer above the largest of the representatives is the sum of its representative and a nonnegative multiple of $2^b$, supplied independently by binary expansion. Thus $f$ is strongly complete.
+Strong completeness here is an instance of [S. A. Burr and P. Erdős, *Completeness properties of perturbed sequences*, J. Number Theory 13 (1981), Theorem 3.8, p. 454](https://users.renyi.hu/~p_erdos/1981-02.pdf#page=9), which allows arbitrary infinitely many odd terms alongside all sufficiently large powers of two. For this choice the proof is immediate. After any finite deletion, some full tail of powers $2^i$ with $i\ge b\ge1$ survives. Choose $2^b-1$ surviving terms of the second kind with $2^j\ge b$. Each is $1\bmod 2^b$, so their subset sums supply a fixed nonnegative representative of every residue. Every integer above the largest of the representatives is the sum of its representative and a nonnegative multiple of $2^b$, supplied independently by binary expansion. Thus $f$ is strongly complete.
 
 Now put $s_n=f(n)+1/n$, also strictly increasing. A sum of distinct $s_n$ giving an integer at most $x$ uses only indices up to
 $$
