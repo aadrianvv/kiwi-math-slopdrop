@@ -13,8 +13,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (5) | | | |
-| **80.** | [The fifth Busemann–Petty problem in large dimensions and for block symmetries](../../projects/busemann-petty-section-rigidity/FIFTH.md) | P31a | ⬜ | [✓](../../review/reports/r459.md#5-prior-work) |
-| **80.** | [The sharp Busemann–Petty cone minimax in sufficiently large dimension](../../projects/busemann-petty-section-rigidity/SIXTH.md) | P31b | ⬜ | [✓](../../review/reports/r460.md#5-prior-work) |
-| **80.** | [The seventh Busemann–Petty minimum in large dimensions and its three-dimensional obstruction](../../projects/busemann-petty-section-rigidity/SEVENTH.md) | P31c | ⬜ | [✓](../../review/reports/r461.md#5-prior-work) |
-| **80.** | [The eighth Busemann–Petty problem in large dimensions and for block symmetries](../../projects/busemann-petty-section-rigidity/EIGHTH.md) | P31d | ⬜ | [✓](../../review/reports/r462.md#5-prior-work) |
-| **95.** | [A direct section-data volume bound at the sharp Sobolev order](../../projects/busemann-petty-section-rigidity/THIRD.md) | P31e | ⬜ | [✓](../../review/reports/r463.md#5-prior-work) |
+| **83.** | [The fifth Busemann–Petty problem in large dimensions and for block symmetries](../../projects/busemann-petty-section-rigidity/FIFTH.md) | P31a | ⬜ | [✓](../../review/reports/r459.md#5-prior-work) |
+| **83.** | [The sharp Busemann–Petty cone minimax in sufficiently large dimension](../../projects/busemann-petty-section-rigidity/SIXTH.md) | P31b | ⬜ | [✓](../../review/reports/r460.md#5-prior-work) |
+| **83.** | [The seventh Busemann–Petty minimum in large dimensions and its three-dimensional obstruction](../../projects/busemann-petty-section-rigidity/SEVENTH.md) | P31c | ⬜ | [✓](../../review/reports/r461.md#5-prior-work) |
+| **83.** | [The eighth Busemann–Petty problem in large dimensions and for block symmetries](../../projects/busemann-petty-section-rigidity/EIGHTH.md) | P31d | ⬜ | [✓](../../review/reports/r462.md#5-prior-work) |
+| **98.** | [A direct section-data volume bound at the sharp Sobolev order](../../projects/busemann-petty-section-rigidity/THIRD.md) | P31e | ⬜ | [✓](../../review/reports/r463.md#5-prior-work) |
