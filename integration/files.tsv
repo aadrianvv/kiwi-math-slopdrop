@@ -502,3 +502,6 @@ results/analysis-probability-and-optimization/r405-analytic-invariant-jordan-cur
 results/analysis-probability-and-optimization/r406-eremenko-three-rays/PROOF.md	research/eremenko-three-rays/PROOF.md	R406	Primary	R406	d77c784d4ac42a9e9d6dbd8e576a085114945317
 results/analysis-probability-and-optimization/r406-eremenko-three-rays/SECTOR.md	research/eremenko-three-rays/SECTOR.md	R406	Supplement		ae5f8149b916a70da4edd951faa900438fb30bb1
 results/analysis-probability-and-optimization/r409-olevskii-uniform-fourier-homeomorphisms/PROOF.md	research/olevskii-u-homeomorphisms/PROOF.md	R409	Primary	R409	fd176206c022753f0a9724b51b638a704ac99eeb
+projects/monadic-nip-orbits/EXPONENTIAL.md	research/labelled-orbit-spectrum/EXPONENTIAL.md	P25	Primary	R407	06dc424487643473f75f325ebaee65ea20b47053
+projects/monadic-nip-orbits/PATCHES.md	research/labelled-orbit-spectrum/PATCHES.md	P25	Supplement		45bf39e21846cc1fdfacca45a4f67edf12142d15
+projects/monadic-nip-orbits/UNBOUNDED.md	research/labelled-orbit-spectrum/UNBOUNDED.md	P25	Primary	R408	a89ecbaaa48e76205be2fe962ae5fbaa7b5d8a7e

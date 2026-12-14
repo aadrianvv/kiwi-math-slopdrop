@@ -1336,3 +1336,6 @@ results/analysis-probability-and-optimization/r405-analytic-invariant-jordan-cur
 results/analysis-probability-and-optimization/r406-eremenko-three-rays/PROOF.md	3	../../../review/reports/r406.md	review/reports/r406.md
 results/analysis-probability-and-optimization/r406-eremenko-three-rays/SECTOR.md	3	PROOF.md	results/analysis-probability-and-optimization/r406-eremenko-three-rays/PROOF.md
 results/analysis-probability-and-optimization/r409-olevskii-uniform-fourier-homeomorphisms/PROOF.md	3	../../../review/reports/r409.md	review/reports/r409.md
+projects/monadic-nip-orbits/EXPONENTIAL.md	3	PATCHES.md	projects/monadic-nip-orbits/PATCHES.md
+projects/monadic-nip-orbits/UNBOUNDED.md	3	EXPONENTIAL.md	projects/monadic-nip-orbits/EXPONENTIAL.md
+projects/monadic-nip-orbits/UNBOUNDED.md	3	PATCHES.md	projects/monadic-nip-orbits/PATCHES.md
