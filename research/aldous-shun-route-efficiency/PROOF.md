@@ -25,7 +25,7 @@ R_{\rm opt}(L_\beta)\asymp R_\beta^{\rm junc}\asymp R_\beta
      \asymp\beta^2.
 \tag{2}
 $$
-In particular $R_{\rm opt}(L)\asymp L^{-4/3}$ as $L\to\infty$. The curve is convex, continuous and strictly decreasing on $L_{\rm ST}<L<\infty$, where $L_{\rm ST}$ is the normalized Euclidean Steiner tree constant of Aldous–Shun §5.3. The same infimum holds if translation ergodicity is required. We do not claim a formula for the full curve or a limiting ratio. [A companion argument](GAP.md) gives a strict factor gap for graph routes.
+In particular $R_{\rm opt}(L)\asymp L^{-4/3}$ as $L\to\infty$. The curve is convex, continuous and strictly decreasing on $L_{\rm ST}<L<\infty$, where $L_{\rm ST}$ is the normalized Euclidean Steiner tree constant of Aldous–Shun §5.3. The same infimum holds if translation ergodicity is required. We do not claim a formula for the full curve. [One companion](GAP.md) gives a strict factor gap for graph routes; [directed Poisson patches](LIMIT.md) and the [parabolic-lens limit](BETA-LIMIT.md) give leading equivalents and a limiting ratio in the graph-route convention.
 
 ## 1. Density and a local path estimate
 
