@@ -2,7 +2,7 @@
 
 Research draft. Proposed proof, pending independent review. This is the positive result accompanying the [counterexample to Kátai's conjectures](PROOF.md).
 
-**Priority check open.** Earlier work by [Shamoyan on invariant subspaces in a disk algebra (1980), Theorem 2.2](https://arar.sci.am/Content/111318/download/#page=8) and related ideal-localization results may cover this synthesis statement. This draft is not counted as a novel theorem pending the exact comparison.
+**Prior result, retained as an alternative proof.** The positive regular-weight synthesis statements follow from [F. A. Shamoyan, *Division theorems and closed ideals in algebras of analytic functions with a majorant of finite growth* (1980), pp. 328, 330, Theorem 2.2](https://arar.sci.am/Content/111318/file_0.pdf#page=6); see also [S. A. Apresjan, Theorem C](https://www.mathnet.ru/links/90883f106e0397bda25ddf9bf2a577ad/sm2550_eng.pdf#page=5). For decay with denominator $L_d$, use the inductive growth algebra with majorant $\varphi(x)=x/L_{d+1}(x)^2$, adjusted on a bounded interval. Its closed ideals are determined by zero multiplicities since $\int_1^\infty dx/(xL_{d+1}(x))=\infty$. Bounded-coefficient generating functions lie in that algebra, polynomials are dense, and Cauchy’s estimate bounds the coefficients in each step by $\exp(O(\sqrt n/L_{d+1}(n)))$, so the sequence pairing is continuous there. Apply the result to the closure of the principal ideal. The weaker denominators in the other notes are covered as well. The negative unrestricted answer is implicit in classical model-space theory. No novelty or ranking is claimed.
 
 ## 1. Statement and scope
 
