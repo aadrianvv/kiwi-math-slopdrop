@@ -73,3 +73,4 @@ exit	script	seconds	last_line
 0	results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/checks/general.py	3.7	t = 2 : upper millionths 528280 16199
 0	results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py	7.8	[('collar barrier', 13430), ('collar polynomial', 260), ('fractional', 5156), ('gamma', 13683), ('pairs', 18879), ('spline', 40)]
 0	results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-low-orders.py	3.3	[('fractional', 240), ('spline', 10)]
+0	results/discrete-geometry-and-tilings/r413-sharp-block-slicing/check_coefficients.py	0.1	8 99 968

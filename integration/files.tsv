@@ -531,3 +531,12 @@ projects/rigidity-and-middle-stresses/ITERATION.md	research/nevo-missing-faces-r
 projects/rigidity-and-middle-stresses/AFFINE.md	research/nevo-missing-faces-rigidity/NATURAL-MIDDLE.md	P26	Primary	R420	825c332cdc9d369cea47ba2f820025f2e4627f46
 projects/rigidity-and-middle-stresses/STRESSES.md	research/nevo-missing-faces-rigidity/STRESSES.md	P26	Supplement		c633d4d7e0d4adabf0ea4ba279cd5d517388f49c
 results/posets-and-topology/r418-cameron-orbital-growth-limits/PROOF.md	research/labelled-orbit-spectrum/LIMITS.md	R418	Primary	R418	01a5a9aab13c9a669e28487a8428d81020773954
+results/analysis-probability-and-optimization/r421-turan-erod-finite-power-width/PROOF.md	research/glazyrina-revesz-all/WIDTH.md	R421	Primary	R421	648292f2df6ed1b796256afd4e7a896b27c2624b
+results/analysis-probability-and-optimization/r421-turan-erod-finite-power-width/TRANSITION.md	research/glazyrina-revesz-all/TRANSITION.md	R421	Supplement		955e85262c4de2e415838d2bd29d9134ae159e75
+results/analysis-probability-and-optimization/r422-percolation-pivotal-spectral-singularity/PROOF.md	research/percolation-polar-sets/SINGULARITY.md	R422	Primary	R422	4ea67fe6036c8e93032907c2d21d6180880d7a94
+results/discrete-geometry-and-tilings/r415-fary-redei-outer-symmetry/PROOF.md	research/fary-redei-order/PROOF.md	R415	Primary	R415	a3f4107abef113cc7b0d1990b45c9b3498f427ad
+results/discrete-geometry-and-tilings/r415-fary-redei-outer-symmetry/UNBALANCED.md	research/fary-redei-order/UNBALANCED.md	R415	Supplement		194f936f570d817b50d84e281d342cc898cbb5eb
+results/discrete-geometry-and-tilings/r415-fary-redei-outer-symmetry/FIXED-EXCESS.md	research/fary-redei-order/FIXED-EXCESS.md	R415	Supplement		f616f2d9b5c945d1a9b783b9531c43d365b40baa
+results/discrete-geometry-and-tilings/r413-sharp-block-slicing/PROOF.md	research/sharp-cube-free-axis/MANY.md	R413	Primary	R413	2db0b0a9f7ee74b5efdc7ee0abc4b7d03d1110a1
+results/discrete-geometry-and-tilings/r413-sharp-block-slicing/ONE-BLOCK.md	research/sharp-cube-free-axis/PROOF.md	R413	Supplement		4ce95574aae338bc82aaa9243199e4c8d1978734
+results/discrete-geometry-and-tilings/r413-sharp-block-slicing/check_coefficients.py	research/sharp-cube-free-axis/check_coefficients.py	R413	Code		19e52baeb94691bc434f5f060a2b4ddeaf3ebb8b
