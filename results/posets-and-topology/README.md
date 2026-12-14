@@ -17,7 +17,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **46.** | [Fishburn–Trotter extremizers for linear counts above 2n − 3](../../projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md) | P6c | ✅ | [✓](../../review/reports/r019.md#5-prior-work) |
 | **58.** | [A growth gap and unlabelled antichains in homogeneous binary structures](../../results/posets-and-topology/r211-homogeneous-binary-growth-antichains/PROOF.md) | R211 | ⬜ | [✓](../../review/reports/r211.md#5-prior-work) |
 | | **Tier 4. Flagships** (8) | | | |
-| **84.** | [Pach–Tardos cross-intersection extremizers for large alphabets](../../partials/r061-pach-tardos-cross-intersecting-vectors/PROOF.md) | R061 | ⚙️ | - |
+| **84.** | [Pach–Tardos cross-intersection extremizers for large alphabets](../../partials/r061-pach-tardos-cross-intersecting-vectors/PROOF.md) | R061 | ⚙️ | [✓](../../review/reports/r061.md#5-prior-work) |
 | **91.** | [Speyer’s quadratic coefficient in every rank](../../projects/speyer-g-polynomial-and-panzer-n2/proofs/quadratic.md) | P2a | ✅ | [✓](../../review/reports/p2a.md#5-prior-work) |
 | **96.** | [Exact uniform cutset thresholds in truncated Boolean lattices](../../results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md) | R041 | ⬜ | - |
 | **107.** | [Typical linear extension counts of random multidimensional orders](../../projects/linear-extensions-and-order-polytopes/p6f-random-orders.md) | P6f | ⬜ | - |

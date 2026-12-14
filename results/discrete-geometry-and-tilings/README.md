@@ -32,8 +32,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **78.** | [Prime-group colorful partition theorem](../../projects/colorful-convex-partitions/02-prime-groups.md) | P1a | 🟡 | [✓](../../review/reports/p1a.md#5-prior-work) |
 | **92.** | [The packing-minima transference conjecture fails at every interior index](../../results/discrete-geometry-and-tilings/r217-packing-minima-transference/PROOF.md) | R217 | ⬜ | [✓](../../review/reports/r217.md#5-prior-work) |
 | **98.** | [Six coplanar points on smooth manifolds in dimension five](../../projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) | P13a | ⚙️ | - |
-| **102.** | [Exact quantitative lattice Helly numbers for 2 ≤ k ≤ d + 1](../../projects/quantitative-helly-numbers/p9b-exact-small-counts.md) | P9b | ⬜ | - |
-| **114.** | [Sublinear quantitative Helly bounds at finite planar Helly number](../../projects/quantitative-helly-numbers/p9d-planar-sets.md) | P9d | ⬜ | - |
+| **102.** | [Exact quantitative lattice Helly numbers for 2 ≤ k ≤ d + 1](../../projects/quantitative-helly-numbers/p9b-exact-small-counts.md) | P9b | ⬜ | [✓](../../review/reports/r050.md#5-prior-work) |
+| **114.** | [Sublinear quantitative Helly bounds at finite planar Helly number](../../projects/quantitative-helly-numbers/p9d-planar-sets.md) | P9d | ⬜ | [✓](../../review/reports/r094.md#5-prior-work) |
 | **115.** | [The local Ehrhart polynomial of a lattice polytope of large width](../../results/discrete-geometry-and-tilings/wave-1-1-nill-local-ehrhart-proof/PROOF.md) | W1.1 | ✅ | [✓](../../review/reports/wave-1-1.md#5-prior-work) |
 | **121.** | [A logarithmic transition in the volume of Poisson zero cells](../../projects/high-dimensional-poisson-cells/p17a-zero-cell.md) | P17a | ⬜ | - |
 | **121.** | [A volume central limit theorem for the typical Poisson–Voronoi cell](../../projects/high-dimensional-poisson-cells/p17b-typical-cell.md) | P17b | ⬜ | - |

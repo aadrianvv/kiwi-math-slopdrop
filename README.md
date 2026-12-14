@@ -184,13 +184,13 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **81.** | [The residue law for perfect matching counts in random hypergraphs](projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | [✓](review/reports/r047.md#5-prior-work) |
 | **82.** | [The permanent of a random bipartite graph is uniform modulo 3](results/algebra-and-coding/wave-10-3-random-bipartite-permanent-mod-3/PROOF.md) | W10.3 | ✅ | [✓](review/reports/wave-10-3.md#5-prior-work) |
 | **83.** | [Balanced repetitions minimize the sum of absolute inner products](results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/PROOF.md) | R045 | ⬜ | [✓](review/reports/r045.md#5-prior-work) |
-| **84.** | [Pach–Tardos cross-intersection extremizers for large alphabets](partials/r061-pach-tardos-cross-intersecting-vectors/PROOF.md) | R061 | ⚙️ | - |
+| **84.** | [Pach–Tardos cross-intersection extremizers for large alphabets](partials/r061-pach-tardos-cross-intersecting-vectors/PROOF.md) | R061 | ⚙️ | [✓](review/reports/r061.md#5-prior-work) |
 | **85.** | [Character separation versus positive-definite separation](results/analysis-probability-and-optimization/r216-positive-definite-separation/PROOF.md) | R216 | ⬜ | [✓](review/reports/r216.md#5-prior-work) |
 | **86.** | [Uniform cycle asymptotics over all nontrivial descent sets](results/enumerative-combinatorics/wave-50-8-elizalde-troyka-uniform-cycle-descents/PROOF.md) | W50.8 | ✅ | [✓](review/reports/wave-50-8.md#5-prior-work) |
 | **86.** | [The 213-to-123 rewrite on Young-diagram transversals is confluent](results/enumerative-combinatorics/wave-41-4-stankova-213-123-confluence/PROOF.md) | W41.4 | ✅ | [✓](review/reports/wave-41-4.md#5-prior-work) |
-| **88.** | [Higher integration lowers the Brownian persistence exponent](projects/fractional-brownian-persistence-and-conditioning/p4h-persistence-gaps.md) | P4h | ⬜ | - |
-| **88.** | [The time of the maximum of a fractional Brownian bridge](projects/fractional-brownian-persistence-and-conditioning/p4g-bridge-maximum.md) | P4g | ⬜ | - |
-| **88.** | [Two-sided survival for fractional Brownian motion and its integral](projects/fractional-brownian-persistence-and-conditioning/p4f-two-sided-survival.md) | P4f | ⬜ | - |
+| **88.** | [Higher integration lowers the Brownian persistence exponent](projects/fractional-brownian-persistence-and-conditioning/p4h-persistence-gaps.md) | P4h | ⬜ | [✓](review/reports/r063.md#5-prior-work) |
+| **88.** | [The time of the maximum of a fractional Brownian bridge](projects/fractional-brownian-persistence-and-conditioning/p4g-bridge-maximum.md) | P4g | ⬜ | [✓](review/reports/r060.md#5-prior-work) |
+| **88.** | [Two-sided survival for fractional Brownian motion and its integral](projects/fractional-brownian-persistence-and-conditioning/p4f-two-sided-survival.md) | P4f | ⬜ | [✓](review/reports/r059.md#5-prior-work) |
 | **91.** | [Speyer’s quadratic coefficient in every rank](projects/speyer-g-polynomial-and-panzer-n2/proofs/quadratic.md) | P2a | ✅ | [✓](review/reports/p2a.md#5-prior-work) |
 | **92.** | [The packing-minima transference conjecture fails at every interior index](results/discrete-geometry-and-tilings/r217-packing-minima-transference/PROOF.md) | R217 | ⬜ | [✓](review/reports/r217.md#5-prior-work) |
 | **93.** | [Equality cases and stability in Edwards’ book bound](projects/extremal-booksize/p7f-edwards-stability.md) | P7f | ⚙️ | - |
@@ -203,7 +203,7 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **100.** | [Gaussian mixtures for Hamming weights in different affine bases](partials/r038-hamming-weights-in-arbitrary-affine-bases/PROOF.md) | R038 | ⬜ | - |
 | **100.** | [Counting divisors in the complementary range of Ford’s problem](projects/divisors-in-intervals/p11c-complementary-range.md) | P11c | ⬜ | - |
 | **102.** | [A finiteness criterion for rank losses in the secretary problem](results/analysis-probability-and-optimization/r077-finiteness-in-rank-dependent-optimal-stopping/PROOF.md) | R077 | ⬜ | - |
-| **102.** | [Exact quantitative lattice Helly numbers for 2 ≤ k ≤ d + 1](projects/quantitative-helly-numbers/p9b-exact-small-counts.md) | P9b | ⬜ | - |
+| **102.** | [Exact quantitative lattice Helly numbers for 2 ≤ k ≤ d + 1](projects/quantitative-helly-numbers/p9b-exact-small-counts.md) | P9b | ⬜ | [✓](review/reports/r050.md#5-prior-work) |
 | **104.** | [Typical star discrepancy of random digital nets over prime fields](projects/discrepancy-of-digital-and-hybrid-sequences/p15a-random-digital-nets.md) | P15a | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p15a) |
 | **105.** | [Exit probabilities for fractional Brownian motion near a boundary](projects/fractional-brownian-persistence-and-conditioning/p4i-exit-probabilities.md) | P4i | ⬜ | - |
 | **105.** | [Lundberg’s conjectures on random perturbations of a planar center](results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/PROOF.md) | R068 | ⬜ | - |
@@ -211,16 +211,16 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **107.** | [Typical linear extension counts of random multidimensional orders](projects/linear-extensions-and-order-polytopes/p6f-random-orders.md) | P6f | ⬜ | - |
 | **109.** | [Singhal’s sandpile conjecture for three or more equal parts](projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md) | P8e | ⬜ | - |
 | **110.** | [Oscillating exponents for increasing subsequences of random walks](projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md) | P5c | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p5c) |
-| **111.** | [A Poisson law for missing primes of central binomial coefficients](results/number-theory-and-additive/r046-missing-primes-of-central-binomial-coefficients/PROOF.md) | R046 | ⬜ | - |
-| **112.** | [Brownian occupation times in a high-dimensional orthant](projects/brownian-ranks-and-first-passage/p10e-occupation-times.md) | P10e | ⬜ | - |
+| **111.** | [A Poisson law for missing primes of central binomial coefficients](results/number-theory-and-additive/r046-missing-primes-of-central-binomial-coefficients/PROOF.md) | R046 | ⬜ | [✓](review/reports/r046.md#5-prior-work) |
+| **112.** | [Brownian occupation times in a high-dimensional orthant](projects/brownian-ranks-and-first-passage/p10e-occupation-times.md) | P10e | ⬜ | [✓](review/reports/r058.md#5-prior-work) |
 | **112.** | [Minimum booksize across high-density Turán intervals](projects/extremal-booksize/p7g-high-density.md) | P7g | ⬜ | - |
-| **114.** | [Sublinear quantitative Helly bounds at finite planar Helly number](projects/quantitative-helly-numbers/p9d-planar-sets.md) | P9d | ⬜ | - |
+| **114.** | [Sublinear quantitative Helly bounds at finite planar Helly number](projects/quantitative-helly-numbers/p9d-planar-sets.md) | P9d | ⬜ | [✓](review/reports/r094.md#5-prior-work) |
 | **115.** | [The local Ehrhart polynomial of a lattice polytope of large width](results/discrete-geometry-and-tilings/wave-1-1-nill-local-ehrhart-proof/PROOF.md) | W1.1 | ✅ | [✓](review/reports/wave-1-1.md#5-prior-work) |
 | **116.** | [Condorcet winner probabilities as voters and candidates grow](results/analysis-probability-and-optimization/r076-condorcet-winner-probability/PROOF.md) | R076 | ⚙️ | - |
 | **116.** | [Sharp degree bounds for the number of linear extensions](projects/linear-extensions-and-order-polytopes/p6d-degree-bounds.md) | P6d | ⚙️ | - |
 | **118.** | [Proportional cutsets of order 1/n on every Boolean lattice level](results/posets-and-topology/r072-proportional-cutsets/PROOF.md) | R072 | ⚙️ | - |
 | **118.** | [The typical logarithm of a positive Kostka number has order n⁷⁄⁸](results/enumerative-combinatorics/r086-positive-kostka-numbers/PROOF.md) | R086 | ⬜ | [✓](review/PRIOR-WORK.md#novelty-r086) |
-| **120.** | [Brownian survival exponents for avoiding the bottom ranks](projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) | P10b | ⬜ | - |
+| **120.** | [Brownian survival exponents for avoiding the bottom ranks](projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) | P10b | ⬜ | [✓](review/reports/r083.md#5-prior-work) |
 | **121.** | [A logarithmic transition in the volume of Poisson zero cells](projects/high-dimensional-poisson-cells/p17a-zero-cell.md) | P17a | ⬜ | - |
 | **121.** | [A volume central limit theorem for the typical Poisson–Voronoi cell](projects/high-dimensional-poisson-cells/p17b-typical-cell.md) | P17b | ⬜ | - |
 | **123.** | [Gibbs walks and joint equidistribution of irrational translates](results/number-theory-and-additive/r048-gibbs-walks-and-irrational-translates/PROOF.md) | R048 | ⬜ | - |
@@ -651,7 +651,7 @@ Project titles open the full chapter lists. The final column links to the leadin
 **Literature and novelty**
 
 <!-- generated:review-status:begin -->
-**348 of 484** ranked contributions have a linked novelty assessment, including **20 of the top 20**. **136** have no linked assessment.
+**357 of 484** ranked contributions have a linked novelty assessment, including **20 of the top 20**. **127** have no linked assessment.
 <!-- generated:review-status:end -->
 
 A ✓ records a search for earlier work. It can lead to a known special case, a competing result or an unresolved priority question. The [literature notes](review/PRIOR-WORK.md#leading-results-and-related-work) describe the depth and limits of the searches. The [ledger](review/LEDGER.md) also preserves the original proof reports. AI assessments do not establish priority or constitute peer review.

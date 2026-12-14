@@ -13,7 +13,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 3. Distinguished results** (1) | | | |
 | **65.** | [A larger lower bound for gaps between sums of two squares](../partials/r078-gaps-between-sums-of-two-squares/PROOF.md) | R078 | ⚙️ | [✓](../review/reports/r078.md#5-prior-work) |
 | | **Tier 4. Flagships** (4) | | | |
-| **84.** | [Pach–Tardos cross-intersection extremizers for large alphabets](../partials/r061-pach-tardos-cross-intersecting-vectors/PROOF.md) | R061 | ⚙️ | - |
+| **84.** | [Pach–Tardos cross-intersection extremizers for large alphabets](../partials/r061-pach-tardos-cross-intersecting-vectors/PROOF.md) | R061 | ⚙️ | [✓](../review/reports/r061.md#5-prior-work) |
 | **100.** | [Gaussian mixtures for Hamming weights in different affine bases](../partials/r038-hamming-weights-in-arbitrary-affine-bases/PROOF.md) | R038 | ⬜ | - |
 | **107.** | [Sharp size bounds for sparse relative expanders over prime fields](../partials/r064-sparse-relative-expanders/PROOF.md) | R064 | ⬜ | - |
 | **123.** | [Full-chain maximizers from towers of two- and three-dimensional cubes](../partials/r036-towers-of-boolean-cubes/PROOF.md) | R036 | 🖥️ | - |

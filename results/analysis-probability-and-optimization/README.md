@@ -43,18 +43,18 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **76.** | [Korevaar’s square problem and optimal Fekete arc discrepancy](../../results/analysis-probability-and-optimization/r198-korevaar-fekete-discrepancy/PROOF.md) | R198 | ⬜ | [✓](../../review/reports/r198.md#5-prior-work) |
 | **83.** | [Balanced repetitions minimize the sum of absolute inner products](../../results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/PROOF.md) | R045 | ⬜ | [✓](../../review/reports/r045.md#5-prior-work) |
 | **85.** | [Character separation versus positive-definite separation](../../results/analysis-probability-and-optimization/r216-positive-definite-separation/PROOF.md) | R216 | ⬜ | [✓](../../review/reports/r216.md#5-prior-work) |
-| **88.** | [Higher integration lowers the Brownian persistence exponent](../../projects/fractional-brownian-persistence-and-conditioning/p4h-persistence-gaps.md) | P4h | ⬜ | - |
-| **88.** | [The time of the maximum of a fractional Brownian bridge](../../projects/fractional-brownian-persistence-and-conditioning/p4g-bridge-maximum.md) | P4g | ⬜ | - |
-| **88.** | [Two-sided survival for fractional Brownian motion and its integral](../../projects/fractional-brownian-persistence-and-conditioning/p4f-two-sided-survival.md) | P4f | ⬜ | - |
+| **88.** | [Higher integration lowers the Brownian persistence exponent](../../projects/fractional-brownian-persistence-and-conditioning/p4h-persistence-gaps.md) | P4h | ⬜ | [✓](../../review/reports/r063.md#5-prior-work) |
+| **88.** | [The time of the maximum of a fractional Brownian bridge](../../projects/fractional-brownian-persistence-and-conditioning/p4g-bridge-maximum.md) | P4g | ⬜ | [✓](../../review/reports/r060.md#5-prior-work) |
+| **88.** | [Two-sided survival for fractional Brownian motion and its integral](../../projects/fractional-brownian-persistence-and-conditioning/p4f-two-sided-survival.md) | P4f | ⬜ | [✓](../../review/reports/r059.md#5-prior-work) |
 | **94.** | [Heavy-traffic fluctuations of fixed-choice supermarket queues](../../results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/PROOF.md) | R040 | ⬜ | - |
 | **94.** | [Poisson extremes on the inner boundary of a planar random walk](../../results/analysis-probability-and-optimization/r035-extreme-visits-on-the-range-boundary/PROOF.md) | R035 | ⬜ | - |
 | **102.** | [A finiteness criterion for rank losses in the secretary problem](../../results/analysis-probability-and-optimization/r077-finiteness-in-rank-dependent-optimal-stopping/PROOF.md) | R077 | ⬜ | - |
 | **105.** | [Exit probabilities for fractional Brownian motion near a boundary](../../projects/fractional-brownian-persistence-and-conditioning/p4i-exit-probabilities.md) | P4i | ⬜ | - |
 | **105.** | [Lundberg’s conjectures on random perturbations of a planar center](../../results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/PROOF.md) | R068 | ⬜ | - |
 | **110.** | [Oscillating exponents for increasing subsequences of random walks](../../projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md) | P5c | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p5c) |
-| **112.** | [Brownian occupation times in a high-dimensional orthant](../../projects/brownian-ranks-and-first-passage/p10e-occupation-times.md) | P10e | ⬜ | - |
+| **112.** | [Brownian occupation times in a high-dimensional orthant](../../projects/brownian-ranks-and-first-passage/p10e-occupation-times.md) | P10e | ⬜ | [✓](../../review/reports/r058.md#5-prior-work) |
 | **116.** | [Condorcet winner probabilities as voters and candidates grow](../../results/analysis-probability-and-optimization/r076-condorcet-winner-probability/PROOF.md) | R076 | ⚙️ | - |
-| **120.** | [Brownian survival exponents for avoiding the bottom ranks](../../projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) | P10b | ⬜ | - |
+| **120.** | [Brownian survival exponents for avoiding the bottom ranks](../../projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) | P10b | ⬜ | [✓](../../review/reports/r083.md#5-prior-work) |
 | **129.** | [A disproof of Abundo–Pirozzi’s fractional integration conjecture](../../projects/fractional-brownian-persistence-and-conditioning/p4j-fractional-integration.md) | P4j | 🖥️ | - |
 | | **Tier 5. Major advances** (6) | | | |
 | **140.** | [Sharp convergence rates for extreme gaps of a random walk](../../results/analysis-probability-and-optimization/r116-extreme-gaps-of-random-walks/PROOF.md) | R116 | ⬜ | - |
