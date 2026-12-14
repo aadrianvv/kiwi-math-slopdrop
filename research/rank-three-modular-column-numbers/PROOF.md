@@ -12,6 +12,8 @@ The key is a uniform geometric restriction: up to an integral unimodular change 
 
 ## 1. Lower benchmarks and lattice normalization
 
+The unrestricted lower benchmark below is the rank-three case of the general construction of [Lee, Paat, Stallknecht and Xu](https://doi.org/10.1287/moor.2022.1339); see [Averkov and Schymura, equation (2)](https://link.springer.com/article/10.1007/s10107-023-01964-2) for the stated bound. We spell out this specialization and use it in both settings.
+
 For every $\Delta\ge1$ consider
 $$
 0,\qquad \pm(k,0,0)\ (1\le k\le\Delta),\qquad
