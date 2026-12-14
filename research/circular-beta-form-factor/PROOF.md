@@ -52,6 +52,8 @@ with convergence of variances, using $\widehat f(m)=\int_0^{2\pi} f(t)e^{-imt}\,
 * The classical values are not claimed as new. [Forrester–Shen, §3.3, especially (3.21)](https://arxiv.org/pdf/2505.09865#page=14) give the classical finite-size formulas, with $V_{m,n}=2\pi S_{n,\beta}(m)$. In particular at $\beta=4,r=1$, $C_1=\pi$, and (2) gives the known leading coefficient $1/4$ of $n\log(n/(1+|k|))$ from the digamma difference. [Jiang–Matsumoto, Proposition 2](https://arxiv.org/pdf/1102.4123#page=7) also gives the logarithmic order at $m=n$.
 * We use the Jack moment formula of [Jiang–Matsumoto (JM), §§4–5](https://arxiv.org/pdf/1102.4123#page=11) and their fixed-polynomial CLT. For $\beta\le2$ a stronger exponential-moment result for $H^{1/2}$ tests is proved by [Gorbunov, Corollary 1.3](https://arxiv.org/pdf/2510.15172#page=3), who also discusses Lambert's $\beta=4$ obstruction. The new positive range in (4) is $2<\beta<4$. Neither failure of a Laplace-transform limit nor blowup of a variance alone implies non-tightness.
 
+A [separate companion](CRYSTALLINE.md) gives joint random field limits at the supercritical peaks, including their dependence on the low traces.
+
 ## 2. Two exact sums on partitions
 
 Use partitions $\lambda\vdash m$ of length at most $n$, with column heights $h_j=\lambda'_j$. For a box $b=(i,j)$ set
