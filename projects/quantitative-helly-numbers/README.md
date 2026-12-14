@@ -12,7 +12,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
-| | **Tier 3. Distinguished results** (1) | | | |
+| | **Tier 2. Landmark results** (1) | | | |
 | **28.** | [A uniform bound for quantitative lattice Helly numbers](../../projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ✅ | [✓](../../review/reports/r005.md#5-prior-work) |
 | | **Tier 4. Flagships** (2) | | | |
 | **78.** | [Exact quantitative lattice Helly numbers for 2 ≤ k ≤ d + 1](../../projects/quantitative-helly-numbers/p9b-exact-small-counts.md) | P9b | ⬜ | - |

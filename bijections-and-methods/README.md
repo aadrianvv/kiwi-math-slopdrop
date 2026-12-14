@@ -8,13 +8,13 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
-| | **Tier 8. Strong specialized results** (4) | | | |
+| | **Tier 8. Strong specialized results** (5) | | | |
 | **279.** | [A bijection for strong digraphs and cycles of tournaments](../bijections-and-methods/wave-10-2-gessel-strong-digraph-cycle-bijection/PROOF.md) | W10.2 | ⚙️ | [✓](../review/reports/wave-10-2.md#5-prior-work) |
 | **283.** | [Computing Mahler irrationality exponents above two](../bijections-and-methods/r173-computing-mahler-exponents/PROOF.md) | R173 | ⬜ | - |
 | **285.** | [Mellit's ULU = NU: an elementary Bruhat-cell count](../bijections-and-methods/wave-34-2-mellit-ulu-nu/PROOF.md) | W34.2 | ⬜ | [✓](../review/reports/wave-34-2.md#5-prior-work) |
 | **292.** | [A simplex–matrix bijection for the classical parking-function polytope](../bijections-and-methods/wave-7-4-parking-function-simplex-matrix-bijection/PROOF.md) | W7.4 | ⬜ | [✓](../review/reports/wave-7-4.md#5-prior-work) |
-| | **Tier 9. Substantial contributions** (3) | | | |
 | **299.** | [Generating totally balanced hypergraphs by reverse nest elimination](../bijections-and-methods/wave-55-5-generating-totally-balanced-hypergraphs/PROOF.md) | W55.5 | ⚙️ | [✓](../review/reports/wave-55-5.md#5-prior-work) |
+| | **Tier 9. Substantial contributions** (2) | | | |
 | **343.** | [Exact minimum cyclic-swap distance in near-linear time](../bijections-and-methods/wave-35-4-circular-adjacent-swap-distance/PROOF.md) | W35.4 | ⚙️ | [✓](../review/reports/wave-35-4.md#5-prior-work) |
 | **343.** | [Face numbers of comb order polytopes by iterated pyramids](../bijections-and-methods/wave-45-1-comb-order-polytope-face-lattice/PROOF.md) | W45.1 | ⬜ | [✓](../review/reports/wave-45-1.md#5-prior-work) |
 | | **Tier 10. Solid scoped contributions** (3) | | | |

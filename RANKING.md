@@ -18,27 +18,27 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 <!-- generated:tiers:begin -->
 | First rank | Tier | Entries |
 |---:|---|---:|
-| 1 | [**1. Signature results**](#tier-1) | 10 |
-| 11 | [**2. Landmark results**](#tier-2) | 10 |
-| 21 | [**3. Distinguished results**](#tier-3) | 26 |
-| 47 | [**4. Flagships**](#tier-4) | 52 |
-| 99 | [**5. Major advances**](#tier-5) | 72 |
-| 171 | [**6. Strong general results**](#tier-6) | 66 |
-| 237 | [**7. Strong scoped advances**](#tier-7) | 30 |
-| 267 | [**8. Strong specialized results**](#tier-8) | 31 |
-| 298 | [**9. Substantial contributions**](#tier-9) | 48 |
-| 346 | [**10. Solid scoped contributions**](#tier-10) | 19 |
-| 365 | [**11. Specialized completions and partials**](#tier-11) | 26 |
-| 391 | [**12. Focused refinements**](#tier-12) | 28 |
-| 419 | [**13. Narrow exact results**](#tier-13) | 15 |
-| 434 | [**14. Companions and limited advances**](#tier-14) | 27 |
+| 1 | [**1. Signature results**](#tier-1) | 15 |
+| 16 | [**2. Landmark results**](#tier-2) | 13 |
+| 29 | [**3. Distinguished results**](#tier-3) | 25 |
+| 54 | [**4. Flagships**](#tier-4) | 54 |
+| 108 | [**5. Major advances**](#tier-5) | 73 |
+| 181 | [**6. Strong general results**](#tier-6) | 64 |
+| 245 | [**7. Strong scoped advances**](#tier-7) | 32 |
+| 277 | [**8. Strong specialized results**](#tier-8) | 31 |
+| 308 | [**9. Substantial contributions**](#tier-9) | 46 |
+| 354 | [**10. Solid scoped contributions**](#tier-10) | 21 |
+| 375 | [**11. Specialized completions and partials**](#tier-11) | 26 |
+| 401 | [**12. Focused refinements**](#tier-12) | 27 |
+| 428 | [**13. Narrow exact results**](#tier-13) | 15 |
+| 443 | [**14. Companions and limited advances**](#tier-14) | 18 |
 | | **Total** | **460** |
 <!-- generated:tiers:end -->
 
 <!-- generated:details:begin -->
 ## Tier 1
 
-**Signature results** — 10 contributions  | [Back to tiers](#tiers)
+**Signature results** — 15 contributions  | [Back to tiers](#tiers)
 
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
@@ -52,30 +52,23 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **8.** | [**The Ahlswede–Cai–Zhang constant union conjecture and equality cases**](results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md) — Extends the earlier range in [W36.3](partials/wave-36-3-uniform-cross-intersections-through-twelve/PROOF.md) and gives equality cases at every admissible size. Frankl–Rödl, Keevash–Sudakov, and Alon–Lubetzky resolved earlier ranges. The original proof has a report; the independent Lean proof covers the full ranked claim. | R011 | ✅ | [✓](review/reports/r011.md#5-prior-work) |
 | **9.** | [**A leading constant for real-root avoidance in iid Kac polynomials**](self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md) — Converts an exponent into a positive prefactor for even degrees, including discrete coefficient laws under a logarithmic moment condition. The noncentered exponent differs. [See R031](self-posed/r031-finite-gaussian-kac-polynomials/PROOF.md). | R033 | ⬜ | [✓](review/reports/r033.md#5-prior-work) |
 | **9.** | [**Valtr’s large-hole conjecture in even dimensions**](results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md) — The remaining even dimensions would complete Valtr’s 2002 conjecture. The bound on points in each simplex is part of the original question. | R052 | ✅ | [✓](review/reports/r052.md#5-prior-work) |
-
-## Tier 2
-
-**Landmark results** — 10 contributions  | [Back to tiers](#tiers)
-
-| # | Result | ID | Status | Rev. |
-|---:|:---|:---:|:---:|:---:|
 | **11.** | [**A universal subsequence exponent for walks with fixed covariance**](projects/monotone-subsequences-of-walks/p5d-fixed-covariance.md) — A common exponent connects monotone walk subsequences to Brownian restrictions for nonsingular covariance, with an attained dimension. | P5d | ✅ | [✓](review/reports/r006.md#5-prior-work) |
 | **12.** | [**Sharp rates for linear extension counts at every comparability density**](projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) — Both extremal rates at every fixed interior density address the questions of McDiarmid, Penman and Iliopoulos. The draft also gives stability and graph-polytope applications. | P6a | ✅ | [✓](review/reports/r012.md#5-prior-work) |
 | **13.** | [**Growth exponents in Erdős 983(ii) on prime supports**](projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) — The polynomial exponent addresses Erdős 983(ii). A full equivalent remains open. Possible overlap on small excess and the crossover is unresolved. | P16a | ✅ | [✓](review/reports/r015.md#5-prior-work) |
 | **14.** | [**A power-saving asymptotic for one-sided fractional Brownian survival**](projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) — Molchan established the exponent. Mönch had the equivalent below H = 1/2. The new equivalent above 1/2 and relative power saving across the range earn this place on their own. | P4a | ✅ | [✓](review/reports/r020.md#5-prior-work) |
-| **15.** | [**Sharp frequency-cutoff bounds for Ornstein’s mixed derivative and Korn’s inequality**](results/analysis-probability-and-optimization/r194-ornstein-korn-cutoff/PROOF.md) — Improves both ends of the previous planar estimates. At cutoff $N$, the optimal $L^1$ constants for the planar mixed derivative and for Korn’s inequality in each fixed dimension $d\ge 2$ grow like $\log N/\log\log N$ up to constant factors. | R194 | ⬜ | [✓](review/reports/r194.md#5-prior-work) |
-| **16.** | [**Strict dimension bounds for monotone sets of planar Brownian motion**](projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md) — Strict lower and upper bounds move the planar exponent away from both natural benchmarks. P5d supplies a general framework. | P5e | ✅ | [✓](review/reports/r008.md#5-prior-work) |
+| **15.** | [**Strict dimension bounds for monotone sets of planar Brownian motion**](projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md) — Strict lower and upper bounds move the planar exponent away from both natural benchmarks. P5d supplies a general framework. | P5e | ✅ | [✓](review/reports/r008.md#5-prior-work) |
+
+## Tier 2
+
+**Landmark results** — 13 contributions  | [Back to tiers](#tiers)
+
+| # | Result | ID | Status | Rev. |
+|---:|:---|:---:|:---:|:---:|
+| **16.** | [**Sharp frequency-cutoff bounds for Ornstein’s mixed derivative and Korn’s inequality**](results/analysis-probability-and-optimization/r194-ornstein-korn-cutoff/PROOF.md) — Improves both ends of the previous planar estimates. At cutoff $N$, the optimal $L^1$ constants for the planar mixed derivative and for Korn’s inequality in each fixed dimension $d\ge 2$ grow like $\log N/\log\log N$ up to constant factors. | R194 | ⬜ | [✓](review/reports/r194.md#5-prior-work) |
 | **17.** | [**The classical covering product can be superexponentially small**](results/discrete-geometry-and-tilings/r195-classical-covering-product/PROOF.md) — Refutes the conjectured $(n+1)/2^n$ lower bound and every fixed-base exponential lower bound for the classical covering minima. The counterexamples already occur for ellipsoids on the integer lattice. | R195 | ⬜ | [✓](review/reports/r195.md#5-prior-work) |
 | **18.** | [**The Brownian laggard exponent has a larger constant than predicted**](projects/brownian-ranks-and-first-passage/p10a-laggard.md) — A limiting constant separated from one changes a published leading coefficient. The argument also supplies certified bounds. | P10a | 🖥️ | [✓](review/reports/r014.md#5-prior-work) |
 | **19.** | [**Unconditional strict asymmetry in Molchan–Khokhlov persistence**](projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md) — Molchan proved a weak comparison and later gave a conditional refutation. This draft proposes unconditional strictness and a quantitative bound near $1/2$. | P4b | ✅ | [✓](review/reports/r024.md#5-prior-work) |
 | **20.** | [**Which compact sets support the classical Müntz criterion?**](results/analysis-probability-and-optimization/r196-muntz-null-classification/PROOF.md) — Classifies the compact sets in Erdélyi’s question by positive Lebesgue measure. On every compact null subset of the nonnegative half-line, integer powers with arbitrarily small reciprocal sum have dense span with the constant, even after finitely many deletions. | R196 | ⬜ | [✓](review/reports/r196.md#5-prior-work) |
-
-## Tier 3
-
-**Distinguished results** — 26 contributions  | [Back to tiers](#tiers)
-
-| # | Result | ID | Status | Rev. |
-|---:|:---|:---:|:---:|:---:|
 | **21.** | [**The sandpile group law at the random graph connectivity threshold**](projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md) — Jung, Lee and Yu tied the threshold to connectivity. The new claim tracks isolates and the finite group together inside the window and allows deterministic dense hosts. | P8a | ⚙️ | [✓](review/reports/r002.md#5-prior-work) |
 | **22.** | [**Scaling limits for Brownian rank persistence and leadership**](projects/brownian-ranks-and-first-passage/p10c-rank-persistence.md) — Ben-Naim and Krapivsky gave a cone lower bound and numerical evidence of a gap. The draft proposes both scaling limits and a strict gap for origin crossings. | P10c | ⬜ | [✓](review/reports/r016.md#5-prior-work) |
 | **23.** | [**The Erdős–Rothschild book problem with a linear edge deficit**](projects/extremal-booksize/p7a-linear-deficit.md) — Determines the whole linear-deficit function with a square-root correction and bounded error for fixed c. Other deficit scales receive separate credit. | P7a | ✅ | [✓](review/reports/r023.md#5-prior-work) |
@@ -84,6 +77,13 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **26.** | [**A leading constant for Gaussian Kac polynomials with no real roots**](self-posed/r031-finite-gaussian-kac-polynomials/PROOF.md) — Gives a prefactor for finite Gaussian polynomials with quantitative variance hypotheses, plus a stationary prefactor theorem. The logarithmic exponent was known. [See R033](self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md). | R031 | ⬜ | [✓](review/reports/r031.md#5-prior-work) |
 | **27.** | [**Every period sequence is realized by a convex rational polytope**](results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md) — Resolves the period-sequence question for convex rational polytopes. He also stated the theorem using another construction. The grafting method is reused in R001. | W3.7 | ✅ | [✓](review/reports/wave-3-7.md#5-prior-work) |
 | **28.** | [**A uniform bound for quantitative lattice Helly numbers**](projects/quantitative-helly-numbers/p9a-uniform-bound.md) — Averkov and coauthors established the exponent for each fixed dimension. The proposed bound uses one absolute constant when both dimension and point count vary. [See W2.6](partials/wave-2-6-helly-five-all-dimensions/PROOF.md). | P9a | ✅ | [✓](review/reports/r005.md#5-prior-work) |
+
+## Tier 3
+
+**Distinguished results** — 25 contributions  | [Back to tiers](#tiers)
+
+| # | Result | ID | Status | Rev. |
+|---:|:---|:---:|:---:|:---:|
 | **29.** | [**Ford’s interval-divisor conjecture fails at eleven divisors**](projects/divisors-in-intervals/p11a-eleven-divisors.md) — Earlier estimates already obstruct Ford’s polynomial form. At eleven divisors, the draft rules out any interval-only order by comparing two upper endpoints. [See P11b](projects/divisors-in-intervals/p11b-long-intervals.md). | P11a | ✅ | [✓](review/reports/r025.md#5-prior-work) |
 | **30.** | [**Prescribing Ehrhart coefficient fluctuations and face indices together**](self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) — Beyond the periods in Wave 3.7, classifies admissible fluctuations up to common scaling with prescribed face indices and optional central symmetry. The polynomial part and least scale remain open. [See W3.7](results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md). | R001 | ✅ | [✓](review/reports/r001.md#5-prior-work) |
 | **31.** | [**Sárközy–Sós 7.1 on constant weighted representation counts**](projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) — The main advance is necessity for positive weights in higher arity, together with the attainable constants. Binary existence and much of the digit construction have precedents. Disproves Rué–Spiegel's Conjecture 5.1 (e.g. (1,2,32) has eventual constant 4); the digit-tiling sufficiency overlaps Kiss–Sándor and Táfula. | P3a | ✅ | [✓](review/reports/p3a.md#5-prior-work) |
@@ -102,22 +102,22 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **43.** | [**Zero-count variance of order n² log n in the equal-degree Li–Wei model**](results/analysis-probability-and-optimization/r037-zeros-of-random-harmonic-polynomials/PROOF.md) — The logarithmic factor in the variance contradicts a quadratic prediction for equal degrees. | R037 | ⬜ | [✓](review/reports/r037.md#5-prior-work) |
 | **45.** | [**How many edge additions decorrelate a random sandpile group?**](projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md) — Identifies the diverging gap needed for decorrelation and explains why a fixed gap behaves differently. | P8c | ⚙️ | [✓](review/reports/r004.md#5-prior-work) |
 | **45.** | [**Inversions of diffusing particles violate the predicted scaling law**](projects/brownian-ranks-and-first-passage/p10g-inversions.md) — A strict separation from the predicted scaling function changes the finite-mean passage criterion. | P10g | ⬜ | [✓](review/reports/r021.md#5-prior-work) |
-
-## Tier 4
-
-**Flagships** — 52 contributions  | [Back to tiers](#tiers)
-
-| # | Result | ID | Status | Rev. |
-|---:|:---|:---:|:---:|:---:|
 | **47.** | [**A larger lower bound for gaps between sums of two squares**](partials/r078-gaps-between-sums-of-two-squares/PROOF.md) — The lower constant crosses one for a classical gap problem. Neither optimality nor the order of the largest gap follows. | R078 | ⚙️ | - |
 | **48.** | [**Fractional Brownian excursions and the density near an absorbing wall**](projects/fractional-brownian-persistence-and-conditioning/p4d-excursions.md) — Endpoint asymptotics at two independent speeds provide a stringent test of the absorbing-wall prediction. [See P4a](projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md). | P4d | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p4d) |
 | **49.** | [**The Brownian sheet constant in strong Bruhat comparability**](results/enumerative-combinatorics/r034-strong-bruhat-comparability/PROOF.md) — A Brownian sheet constant controls the decay of Bruhat comparability, with a separation for typical principal ideals. | R034 | ⬜ | - |
-| **50.** | [**Hall–Tenenbaum’s fixed-interval exponent for the complex divisor function**](results/number-theory-and-additive/r197-complex-divisor-exponent/PROOF.md) — Matches Hall’s upper exponent $0.941190945\ldots$ in natural density on every fixed positive interval away from zero. This determines the infimum, not whether the strict inequality holds at that exponent. | R197 | ⬜ | [✓](review/reports/r197.md#5-prior-work) |
-| **51.** | [**Sharp asymptotics for the number of distinct period sets of words**](results/enumerative-combinatorics/r106-period-sets-of-words/PROOF.md) — A relative asymptotic for the Guibas–Odlyzko counts captures periodic fluctuations and yields limit laws. | R106 | ⚙️ | - |
-| **52.** | [**Increasing subsequence growth in the Pemantle–Peres walk**](projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) — Identifies the Pemantle–Peres exponent for the ordered-group walk with two-sided bounds and a narrow certified interval. | P5f | 🖥️ | [✓](review/PRIOR-WORK.md#novelty-p5f) |
-| **52.** | [**The first reversal of Brownian particle order in large populations**](projects/brownian-ranks-and-first-passage/p10h-reversal.md) — The first-reversal asymptotic separates the coefficient from the 2010 prediction and gives a different order for the circular cone. | P10h | ⬜ | - |
-| **54.** | [**Korevaar’s square problem and optimal Fekete arc discrepancy**](results/analysis-probability-and-optimization/r198-korevaar-fekete-discrepancy/PROOF.md) — Gives the requested $O(1/n)$ potential rate off the square’s boundary. The proof bounds arc-count discrepancy by an absolute constant on every regular polygon with at least four sides. | R198 | ⬜ | [✓](review/reports/r198.md#5-prior-work) |
-| **55.** | [**The first transitions in the Erdős–Rothschild booksize problem**](projects/extremal-booksize/p7b-transitions.md) — The first critical window and further growing-deficit ranges go beyond the fixed linear scale in P7a. | P7b | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p7b) |
+| **50.** | [**Sharp asymptotics for the number of distinct period sets of words**](results/enumerative-combinatorics/r106-period-sets-of-words/PROOF.md) — A relative asymptotic for the Guibas–Odlyzko counts captures periodic fluctuations and yields limit laws. | R106 | ⚙️ | - |
+| **51.** | [**Increasing subsequence growth in the Pemantle–Peres walk**](projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) — Identifies the Pemantle–Peres exponent for the ordered-group walk with two-sided bounds and a narrow certified interval. | P5f | 🖥️ | [✓](review/PRIOR-WORK.md#novelty-p5f) |
+| **51.** | [**The first reversal of Brownian particle order in large populations**](projects/brownian-ranks-and-first-passage/p10h-reversal.md) — The first-reversal asymptotic separates the coefficient from the 2010 prediction and gives a different order for the circular cone. | P10h | ⬜ | - |
+| **53.** | [**The first transitions in the Erdős–Rothschild booksize problem**](projects/extremal-booksize/p7b-transitions.md) — The first critical window and further growing-deficit ranges go beyond the fixed linear scale in P7a. | P7b | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p7b) |
+
+## Tier 4
+
+**Flagships** — 54 contributions  | [Back to tiers](#tiers)
+
+| # | Result | ID | Status | Rev. |
+|---:|:---|:---:|:---:|:---:|
+| **54.** | [**Hall–Tenenbaum’s fixed-interval exponent for the complex divisor function**](results/number-theory-and-additive/r197-complex-divisor-exponent/PROOF.md) — Matches Hall’s upper exponent $0.941190945\ldots$ in natural density on every fixed positive interval away from zero. This determines the infimum, not whether the strict inequality holds at that exponent. | R197 | ⬜ | [✓](review/reports/r197.md#5-prior-work) |
+| **55.** | [**Korevaar’s square problem and optimal Fekete arc discrepancy**](results/analysis-probability-and-optimization/r198-korevaar-fekete-discrepancy/PROOF.md) — Gives the requested $O(1/n)$ potential rate off the square’s boundary. The proof bounds arc-count discrepancy by an absolute constant on every regular polygon with at least four sides. | R198 | ⬜ | [✓](review/reports/r198.md#5-prior-work) |
 | **56.** | [**Prime-group colorful partition theorem**](projects/colorful-convex-partitions/02-prime-groups.md) — All feasible finite profiles for prime group counts in the theorem’s stated dimension and size range; includes a regular power-diagram formulation under stronger genericity. The composite case remains open. | P1a | 🟡 | [✓](review/reports/p1a.md#5-prior-work) |
 | **57.** | [**An entropy formula linking minimum booksize to induced matchings**](projects/extremal-booksize/p7c-entropy.md) — Reciprocal-integer positive limits outside countably many powers, both attainable extremes at jumps, and a common implicit threshold via induced matching packings. A sharp subspace inequality evaluates the threshold for linear laws only. | P7c | ⚙️ | [✓](review/PRIOR-WORK.md#novelty-p7c) |
 | **57.** | [**Square-root growth just above the Erdős book threshold**](projects/extremal-booksize/p7d-square-root-law.md) — Leading increment $\sqrt u/3$ for $1\ll u=m-n^2/4\ll n^2$ and an exact template test for $0<u=o(n^{4/3})$. | P7d | 🖥️ | [✓](review/PRIOR-WORK.md#novelty-p7d) |
@@ -161,13 +161,6 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **96.** | [**Brownian survival exponents for avoiding the bottom ranks**](projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) — Every $k=o(n)$ and fixed variance ratio $\rho$, with a first correction of $(\log k)/(\pi\rho^{3/2}k)$ for the limiting constants. | P10b | ⬜ | - |
 | **97.** | [**A logarithmic transition in the volume of Poisson zero cells**](projects/high-dimensional-poisson-cells/p17a-zero-cell.md) — Missing variance regimes in Corollary 3.16 of Hörrmann et al., with Gaussian, lognormal and vanishing limits across a logarithmic window. | P17a | ⬜ | - |
 | **97.** | [**A volume central limit theorem for the typical Poisson–Voronoi cell**](projects/high-dimensional-poisson-cells/p17b-typical-cell.md) — High-dimensional central limit theorem at the exponentially small fluctuation scale, including all fixed positive ratios of distance exponent to section dimension. | P17b | ⬜ | - |
-
-## Tier 5
-
-**Major advances** — 72 contributions  | [Back to tiers](#tiers)
-
-| # | Result | ID | Status | Rev. |
-|---:|:---|:---:|:---:|:---:|
 | **99.** | [**Gibbs walks and joint equidistribution of irrational translates**](results/number-theory-and-additive/r048-gibbs-walks-and-irrational-translates/PROOF.md) — Equidistribution for Hölder Gibbs increments and a joint criterion for bounded continued fractions. | R048 | ⬜ | - |
 | **99.** | [**Full-chain maximizers from towers of two- and three-dimensional cubes**](partials/r036-towers-of-boolean-cubes/PROOF.md) — Johnson–Leader–Russell at sizes three and four, adjacent mixed towers and exact set-family and poset maxima through $1+7n/3$. | R036 | 🖥️ | - |
 | **101.** | [**Extremal linear extensions with few comparable or incomparable pairs**](projects/linear-extensions-and-order-polytopes/p6e-sparse-orders.md) — Bounded exceptional components, classification and eventual periodic factors for the maximum with few incomparabilities and minimum with few comparabilities. | P6e | ⬜ | - |
@@ -177,6 +170,13 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **105.** | [**The permutohedron uniquely optimizes Hilbert distortion**](results/discrete-geometry-and-tilings/wave-36-5-permutohedron-optimal-euclidean-distortion/PROOF.md) — MO467768 Q1: the standard permutohedron is the unique optimal Euclidean embedding up to similarity, with exact distortion sqrt(3n(n−1)/(2(n+1))) for all n≥2. | W36.5 | ✅ | [✓](review/reports/wave-36-5.md#5-prior-work) |
 | **105.** | [**A disproof of Abundo–Pirozzi’s fractional integration conjecture**](projects/fractional-brownian-persistence-and-conditioning/p4j-fractional-integration.md) — Proposed disproof of Abundo–Pirozzi throughout $0<\alpha\le3/10$, with a quadratic gap from fractional Brownian persistence near $H=1/2$. | P4j | 🖥️ | - |
 | **105.** | [**Rational irrationality exponents for first-order Mahler equations**](results/number-theory-and-additive/r091-first-order-mahler-numbers/PROOF.md) — Rationality and base independence in the affine inhomogeneous case. | R091 | ⬜ | - |
+
+## Tier 5
+
+**Major advances** — 73 contributions  | [Back to tiers](#tiers)
+
+| # | Result | ID | Status | Rev. |
+|---:|:---|:---:|:---:|:---:|
 | **108.** | [**Optimal star discrepancy with Poisson correlations of every fixed order**](results/number-theory-and-additive/r049-optimal-star-discrepancy-with-poisson-correlations/PROOF.md) — Retains the optimal limsup constant even with all fixed orders uniformly in the shift vectors. | R049 | ⬜ | - |
 | **109.** | [**The odd-cycle Ramsey number with at most two colour changes**](results/graphs-and-algorithms/wave-9-6-odd-few-color-cycle-full-proof/PROOF.md) — Find the leading odd-cycle Ramsey threshold for three edge colors when the cycle can have at most two color changes. — The threshold is (3/2+o(1))n for odd n. The source supplies the lower bound; a nonbipartite reduced-graph matching argument supplies the upper bound. | W9.6 | ✅ | [✓](review/reports/wave-9-6.md#5-prior-work) |
 | **109.** | [**Ramsey numbers for large even cycles versus even-rimmed wheels**](results/graphs-and-algorithms/r051-even-cycles-versus-wheels/PROOF.md) — The exact Ramsey number with any shorter or equal even rim for all sufficiently large cycle lengths. Includes a star-critical result for strictly shorter rims. | R051 | ⬜ | - |
@@ -240,13 +240,6 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **167.** | [**The probability of a prescribed antichain order in a linear extension**](projects/linear-extensions-and-order-polytopes/p6h-antichain-orders.md) — Exponential rate of failure for every fixed size via a finite variational problem, evaluated for triples. The finite optimization remains open. | P6h | ⬜ | - |
 | **169.** | [**Exact invariant triangulation denominator for two regular simplexes**](results/discrete-geometry-and-tilings/wave-19-1-product-simplex-exact-triangulation-denominator/PROOF.md) — Computes the exact invariant triangulation denominator for products of two regular simplices, with an unbounded gap over the group exponent. Refutes only the first clause of Stapledon’s question, not the separate effectiveness clause. | W19.1 | ✅ | [✓](review/reports/wave-19-1.md#5-prior-work) |
 | **169.** | [**Every exposed red cherry is optimal**](results/graphs-and-algorithms/wave-54-6-convex-grabbing-greedy/PROOF.md) — Proves the two equivalent greedy conjectures for the convex-grabbing game. A weighted minimax inequality makes every legal maximum-reward move optimal and bounds the loss of other moves. | W54.6 | ✅ | [✓](review/reports/wave-54-6.md#5-prior-work) |
-
-## Tier 6
-
-**Strong general results** — 66 contributions  | [Back to tiers](#tiers)
-
-| # | Result | ID | Status | Rev. |
-|---:|:---|:---:|:---:|:---:|
 | **171.** | [**Panzer’s two identities for Speyer polynomials of graphs**](projects/speyer-g-polynomial-and-panzer-n2/p2m-panzer-identities.md) — Full Speyer polynomials for both graph families. [See P2d](projects/speyer-g-polynomial-and-panzer-n2/proofs/panzer-n2.md). | P2m | ⚙️ | - |
 | **172.** | [**Minimum monochromatic four-cycle packings at even plane orders**](partials/wave-7-1-monochromatic-c4-exact-even-plane-orders/PROOF.md) — Determine the minimum of $\eta_{C_4}(G)+\eta_{C_4}(\overline G)$ on $n$ vertices; $\eta$ is the maximum number of edge-disjoint copies. — Proved the sharp unrestricted second-order asymptotic for the worst packing leave and an exact value q²(q²+q−1)/8 at n=q²+q+1 for all sufficiently large powers of two q (threshold not computed). The exact number for arbitrary finite n remains open. | W7.1 | ⚙️ | [✓](review/reports/wave-7-1.md#5-prior-work) |
 | **172.** | [**Exact quadratic Steiner sparsifiers at bounded treewidth**](partials/wave-5-7-steiner-sparsifiers-bounded-treewidth/PROOF.md) — must every unweighted plane graph with a simple outer boundary of size k have an O(k²)-edge subgraph preserving a minimum Steiner tree for every boundary subset, or is a superquadratic example possible? — Proved an O(k²)-edge sparsifier at every bounded treewidth, tight already at width three. Arbitrary plane graphs remain outside the proof. | W5.7 | ✅ | [✓](review/reports/wave-5-7.md#5-prior-work) |
@@ -257,6 +250,13 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **178.** | [**PSD zero forcing for Steiner triple system incidence graphs**](results/graphs-and-algorithms/wave-32-6-deaett-hall-steiner-psd-zero-forcing/PROOF.md) — Deaett-Hall Q5.1: exact positive semidefinite zero forcing and treewidth for every Steiner triple system incidence graph. | W32.6 | ✅ | [✓](review/reports/wave-32-6.md#5-prior-work) |
 | **178.** | [**Composite group counts in three dimensions**](projects/colorful-convex-partitions/README.md#theorem-register) — The theorem register gives the exact covered counts and sizes, including twice-primes and several composites; new beyond BRSZ 2019 Thm 4 and Kano–Kynčl Thm 4 for single-heavy palettes (k≥4) and five-color rainbow palettes (k=3). It is not a theorem for every composite count. | P1b | 🖥️ | [✓](review/reports/p1b.md#5-prior-work) |
 | **178.** | [**Signed lists of lengths two through four**](projects/sarkozy-sos-problem-7-1/mixed-sign-arity-four.md) — The short-list existence classification for mixed-sign lists, with the opposite-pair quartic family $`(a,a,-b,-b)`$, $`a\ge2`$, still unresolved. Exact constants for $`(a,-b)`$, $`(1,1,-3)`$ and $`\pm(1,1,-2)`$; the binary constants are essentially known (Hegarty 2008, Nathanson 2007). | P3c | ⚙️ | [✓](review/reports/p3c.md#5-prior-work) |
+
+## Tier 6
+
+**Strong general results** — 64 contributions  | [Back to tiers](#tiers)
+
+| # | Result | ID | Status | Rev. |
+|---:|:---|:---:|:---:|:---:|
 | **181.** | [**Every K2,3-free graph with a medico vertex is a partial cube**](results/graphs-and-algorithms/wave-27-8-k-median-partial-cube-embedding/PROOF.md) — Affirmative answer to Hellmuth–Thekkumpadan Puthiyaveedu (2023) Problem 2: every K_{2,3}-free graph with a medico vertex embeds isometrically into a hypercube (partial cube) via an explicit coordinate labeling; same theorem in He, Zenodo 10.5281/zenodo.25067709 (10 Dec 2026, after this collection's public release). (Separate Dec 2026 arXiv:2612.06800 Problem 5.2 section omitted under Q4 courtesy policy.) | W27.8 | ✅ | [✓](review/reports/wave-27-8.md#5-prior-work) |
 | **181.** | [**Classifying triplets in random ordered hypermatchings**](results/graphs-and-algorithms/wave-51-6-dudek-grytczuk-przybylo-rucinski-nonharmonious-triples/PROOF.md) — Dudek–Grytczuk–Przybyło–Ruciński arXiv:2601.13906 §2.1 #3: full all-r triplet classification, original nonharmonious conjecture generalized, and both all-harmonious exponents. | W51.6 | ⬜ | [✓](review/reports/wave-51-6.md#5-prior-work) |
 | **183.** | [**Sharp discrepancy bounds for binary nested perfect necklaces**](projects/discrepancy-of-digital-and-hybrid-sequences/p15f-perfect-necklaces.md) — Hofer–Larcher for the entire binary family and affine constructions in every prime base. | P15f | ⬜ | - |
@@ -313,13 +313,6 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **234.** | [**Mixed-sign existence criteria in arbitrary arity**](projects/sarkozy-sos-problem-7-1/05-signed-families.md) — For admissible mixed-sign lists with divisor $`C_0=1`$ (which includes distinct coefficients and coprime sign totals), every sufficiently large constant is attainable; ordered-count extension of Hegarty's class-count theorems. No general mixed-sign classification. | P3d | ⚙️ | [✓](review/reports/p3d.md#5-prior-work) |
 | **234.** | [**Panzer’s second invariant for three graph families**](projects/speyer-g-polynomial-and-panzer-n2/proofs/panzer-n2.md) — Uniform proofs for complete graphs and the two multipartite families in the packet, not discovery of the predicted formulas. | P2d | 🖥️ | [✓](review/reports/p2d.md#5-prior-work) |
 | **234.** | [**Clone-block, terminal-block and ordinary-flat identities**](projects/speyer-g-polynomial-and-panzer-n2/proofs/clone-recursion.md) — Positive clone recursion and separate all-degree signed identities grouped as reusable proof machinery; each is not a distinct positivity solve. | P2e | ⚙️ | [✓](review/reports/p2e.md#5-prior-work) |
-
-## Tier 7
-
-**Strong scoped advances** — 30 contributions  | [Back to tiers](#tiers)
-
-| # | Result | ID | Status | Rev. |
-|---:|:---|:---:|:---:|:---:|
 | **237.** | [**Twelve edge deletions at the spectral Moore bipartiteness threshold**](partials/r151-spectral-moore-transition/PROOF.md) — Exactly twelve worst-case deletions at the threshold, rigidity there and an asymptotic just above it. | R151 | ⬜ | - |
 | **238.** | [**Computing limiting values in symmetric rendezvous**](partials/r158-rendezvous-strategy-compression/PROOF.md) — Two-sided effective convergence rates and computability of the limiting mean and deadline values. [See R122](partials/r122-symmetric-rendezvous-at-the-deadline/PROOF.md). | R158 | ⬜ | - |
 | **239.** | [**Minimum bases and extremizers for coloopless paving matroids**](self-posed/wave-49-1-coloopless-paving-extremal-bases/PROOF.md) — MathOverflow 412516 follow-up: minimum bases and extremizers for coloopless paving matroids at any fixed rank and large order, via exact constant-weight packing; rank three sharp all orders n>=5. | W49.1 | ✅ | [✓](review/reports/wave-49-1.md#5-prior-work) |
@@ -328,6 +321,13 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **242.** | [**Chu proof packet: precise combined scope**](results/number-theory-and-additive/wave-2-1-chu-scope-audit/PROOF.md) — Completes the two unequal-step exception families left by Kumar–Mohan–Pandey (2026), with separate arguments for ordering and nested spans. Chu’s equal-step case and the previously covered unequal-step cases are credited. | W2.1 | ⬜ | [✓](review/reports/wave-2-1.md#5-prior-work) |
 | **242.** | [**A uniform genus bound for deformed monotone Hurwitz interlacing**](partials/wave-16-6-monotone-hurwitz-uniform-genus/PROOF.md) — Partial result: uniform real-rootedness once the transposition length satisfies r ≥ 100d log(10d), and strict adjacent interlacing when both polynomials satisfy that threshold. The small-genus range remains open. | W16.6 | ⚙️ | [✓](review/reports/wave-16-6.md#5-prior-work) |
 | **244.** | [**An invertible bipartite graph whose permanent resists one edit**](results/algebra-and-coding/wave-10-4-dense-permanent-one-edit-counterexample/PROOF.md) — Full counterexample to Thomassé Barbados 2016 Q25: balanced bipartition with min degree n-3, biadjacency matrix invertible mod 3, and no single-entry edit making permanent nonzero mod 3. | W10.4 | ✅ | [✓](review/reports/wave-10-4.md#5-prior-work) |
+
+## Tier 7
+
+**Strong scoped advances** — 32 contributions  | [Back to tiers](#tiers)
+
+| # | Result | ID | Status | Rev. |
+|---:|:---|:---:|:---:|:---:|
 | **245.** | [**A regular irreducible CIS graph need not be vertex-transitive**](results/graphs-and-algorithms/wave-33-2-dobson-regular-cis-counterexample/PROOF.md) — Dobson-Hujdurovic-Milanic-Verret Q6.3: infinite regular irreducible CIS counterexamples to vertex transitivity. | W33.2 | 🟡 | [✓](review/reports/wave-33-2.md#5-prior-work) |
 | **246.** | [**Counting period sets of words with small least period**](self-posed/r152-small-basic-periods/PROOF.md) — Successive asymptotic corrections and a conditional exponential law near the next reciprocal cutoff. [See R106](results/enumerative-combinatorics/r106-period-sets-of-words/PROOF.md). | R152 | ⚙️ | - |
 | **247.** | [**The logarithmic correction to alternating-permutation embeddings**](results/analysis-probability-and-optimization/wave-31-8-online-embedding-alternating-asymptotic/PROOF.md) — Altschuler–Dubroff–Tikhomirov Conjecture 1.10(1): explicit alternating online embedding constant 0.488319742189..., plus logarithmic second term and periodic-block extension; minimizer clauses 2–3 open. | W31.8 | ⚙️ | [✓](review/reports/wave-31-8.md#5-prior-work) |
@@ -350,13 +350,6 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **264.** | [**Polynomial-time exact probability of graphical IID degree tuples**](self-posed/wave-43-8-weighted-graphical-degree-count/PROOF.md) — Exact self-posed follow-up to MO518376: polynomial-time weighted mass of realizable labelled degree tuples, for any fixed number of possibly different rational die laws, on ordinary or bipartite graphs. Ordinary D6 and unrestricted equal-weight cases already known (D6 also in He, Zenodo 10.5281/zenodo.24767679). | W43.8 | ⚙️ | [✓](review/reports/wave-43-8.md#5-prior-work) |
 | **265.** | [**Random hypergraph matching counts with growing moduli**](projects/random-matching-counts-modulo-integers/p14e-growing-moduli.md) — Powers of fixed primes and uniform estimates over arbitrary finite fields. | P14e | ⬜ | - |
 | **266.** | [**Matching counts modulo fixed rings in sparser random hypergraphs**](projects/random-matching-counts-modulo-integers/p14d-sparse-inputs.md) — Uniformity under a weaker density hypothesis. | P14d | ⬜ | - |
-
-## Tier 8
-
-**Strong specialized results** — 31 contributions  | [Back to tiers](#tiers)
-
-| # | Result | ID | Status | Rev. |
-|---:|:---|:---:|:---:|:---:|
 | **267.** | [**The exact finite-grid Jensen stability constants**](results/analysis-probability-and-optimization/wave-60-1-exact-jensen-stability-on-finite-grids/PROOF.md) — TheoremDB P2550 denominator-256 Jensen stability constant exactly 1; classify all finite uniform grids by exact doubling-orbit dual and sharp witnesses. | W60.1 | 🟡 | [✓](review/reports/wave-60-1.md#5-prior-work) |
 | **267.** | [**Palindromicity and root counterexamples for nested binomials**](results/enumerative-combinatorics/wave-57-5-nested-binomial-polynomial-conjectures/PROOF.md) — Classifies shifted palindromicity and gives infinite counterexamples to even-parameter real-rootedness and shifted log-concavity. The separate unshifted clause is Wave 59.2, not a second credit here. | W57.5 | 🟡 | [✓](review/reports/wave-57-5.md#5-prior-work) |
 | **269.** | [**The asymptotic clause of Caro–Lauri–Zarb Problem 7**](results/graphs-and-algorithms/wave-9-2-degree-monotone-asymptotic-proof/PROOF.md) — Proves the asymptotic clause h(n,5) = 7n/6 + O(1): a new lower-bound argument matches Caro–Lauri–Zarb’s upper construction. The exact finite values remain open. | W9.2 | ⬜ | [✓](review/reports/wave-9-2.md#5-prior-work) |
@@ -367,6 +360,13 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **274.** | [**The conditional count of invariant sets of Ewens permutations**](self-posed/r160-conditional-invariant-set-counts/PROOF.md) — Phase limits and a sharp heavy-tail order. [See R131](results/enumerative-combinatorics/r131-ewens-invariant-sets/PROOF.md). | R160 | ⬜ | - |
 | **275.** | [**The proposed 2n−4 distance-query optimum fails at six vertices**](results/graphs-and-algorithms/wave-59-7-tree-diameter-distance-query-optimality-counterexample/PROOF.md) — MO479713 explicit 2n-4 optimality proposal refuted: f_A(6)=7 with independent upper/lower replays, and f_A(7)=9 (C++ replay), each one below 2n-4; all-n formula open; complete initial sweep provably cannot improve. | W59.7 | 🟢 | [✓](review/reports/wave-59-7.md#5-prior-work) |
 | **276.** | [**Rank-two index coding over every fixed finite field**](results/algebra-and-coding/wave-3-1-minrank-two-projective-line/PROOF.md) — Recognizing min-rank exactly two is NP-complete for each fixed nonbinary finite field. The draft identifies min-rank at most two with fair (q+1)-colorability of the directed complement and credits the prior binary theorem. The fixed-field statement was asserted without proof by Maleki–Cadambe–Jafar (2012/2014); this entry supplies the proof. | W3.1 | 🟡 | [✓](review/reports/wave-3-1.md#5-prior-work) |
+
+## Tier 8
+
+**Strong specialized results** — 31 contributions  | [Back to tiers](#tiers)
+
+| # | Result | ID | Status | Rev. |
+|---:|:---|:---:|:---:|:---:|
 | **277.** | [**Words without adjacent ones in high-rate Reed–Muller cosets**](partials/wave-46-2-reed-muller-runlength-high-rate/PROOF.md) — At limiting lower rate above 0.7067198, no-consecutive-ones words are asymptotically equidistributed among all Reed–Muller cosets, uniformly over coordinate orderings. Arbitrary-rate and general finite counts remain open. | W46.2 | ⬜ | [✓](review/reports/wave-46-2.md#5-prior-work) |
 | **278.** | [**A power saving for the mean probability of equal permutation orders**](self-posed/r163-mean-collision-probability-of-permutation-orders/PROOF.md) — A power saving for the normalized mean. The qualitative law follows from Beker’s estimates. | R163 | ⬜ | - |
 | **279.** | [**A bijection for strong digraphs and cycles of tournaments**](bijections-and-methods/wave-10-2-gessel-strong-digraph-cycle-bijection/PROOF.md) — Give a combinatorial explanation of the strong-digraph/strong-tournament cycle identity (AGGL eq. (16)). — An explicit Garsia–Milne involution-principle bijection, composing the classical tournament-condensation and source-component (Robinson; de Panafieu–Dovgal) cancellations; unweighted case only, descent refinement (18) not treated. Also Gessel ECA interview Q2. | W10.2 | ⚙️ | [✓](review/reports/wave-10-2.md#5-prior-work) |
@@ -388,13 +388,6 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **295.** | [**Regular polygons in centered polygonal grids**](results/discrete-geometry-and-tilings/wave-52-6-centered-n-gon-regular-subpolygons/PROOF.md) — Kagey 2021 forum question /4082065: centered n-gon contains a regular k-gon iff k divides n, or n=3,k=6 and layers at least two; sparse cyclotomic rigidity handles translated polygons. | W52.6 | ⬜ | [✓](review/reports/wave-52-6.md#5-prior-work) |
 | **296.** | [**Representative map spanning trees are NP-hard for triangular regions**](results/graphs-and-algorithms/wave-15-6-representative-map-spanning-trees/PROOF.md) — Transfers known unrestricted Euclidean 2-GMST hardness to the stated point-contact map model via a convex fan of triangular regions. No hardness claim for side-sharing-only contact or bounded contact multiplicity. | W15.6 | ⬜ | [✓](review/reports/wave-15-6.md#5-prior-work) |
 | **297.** | [**Positive alternating prefixes are strongly NP-complete**](results/graphs-and-algorithms/wave-43-2-positive-alternating-prefixes/PROOF.md) — MathOverflow 508213 (Rempe): strong NP-completeness of strictly positive reflected alternating prefixes ending at zero; reduction preserves unary length. Different from ordinary-prefix variant 508186. | W43.2 | ⚙️ | [✓](review/reports/wave-43-2.md#5-prior-work) |
-
-## Tier 9
-
-**Substantial contributions** — 48 contributions  | [Back to tiers](#tiers)
-
-| # | Result | ID | Status | Rev. |
-|---:|:---|:---:|:---:|:---:|
 | **298.** | [**Classifying irreducible exact covering systems of length pqr**](self-posed/r169-irreducible-coverings/PROOF.md) — Classification at length $pqr$ and support classification at arbitrary exponents. | R169 | ⚙️ | - |
 | **299.** | [**Generating totally balanced hypergraphs by reverse nest elimination**](bijections-and-methods/wave-55-5-generating-totally-balanced-hypergraphs/PROOF.md) — MO494933 complete requested generator with labeled amortized polynomial enumeration plus optional unlabeled labels and SVG incidence diagrams. | W55.5 | ⚙️ | [✓](review/reports/wave-55-5.md#5-prior-work) |
 | **300.** | [**Positivity tests for weighted Ehrhart series in corank one**](partials/r174-weighted-ehrhart-series/PROOF.md) — Tests for positivity and compatible triangulations in corank one. [See W15.4](partials/wave-15-4-weighted-ehrhart-exposed-fibers/PROOF.md). | R174 | ⚙️ | - |
@@ -405,6 +398,13 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **305.** | [**Intersections containing groups of close translates**](partials/r168-groups-of-close-translates/PROOF.md) — One-family bound under a local code condition, allowing deletion distance one. | R168 | ⬜ | - |
 | **306.** | [**A bounded poset with more negative Cartan eigenvalues**](results/posets-and-topology/wave-37-1-cartan-inertia-negative-majority/PROOF.md) — Gives bounded counterexamples, a product family, and exact inertia for a fourth power of the PG(2,3) incidence poset (269,960 negative vs. 187,016 positive eigenvalues). The ordinary negative answer to Q1 is separately credited to the 39-element formalized counterexample; Q2 and Q3 are open in this packet. | W37.1 | 🖥️ | [✓](review/reports/wave-37-1.md#5-prior-work) |
 | **307.** | [**Quartic benchmark: bound 88 and structural exclusion**](projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-loopless-88-and-eight-cycles.md) — Lower bound and eight-edge exclusion under the stated loopless residual hypotheses; no existence result for the benchmark (2,2,−3,−3). | P3e | ⚙️ | [✓](review/reports/p3e.md#5-prior-work) |
+
+## Tier 9
+
+**Substantial contributions** — 46 contributions  | [Back to tiers](#tiers)
+
+| # | Result | ID | Status | Rev. |
+|---:|:---|:---:|:---:|:---:|
 | **308.** | [**Xu–Yan Problem 5.8 has a negative answer**](results/algebra-and-coding/wave-50-3-xu-yan-t-eight-squares/PROOF.md) — Xu–Yan arXiv:2609.18429 Problem 5.8 answered no: T has an eight-square real bilinear decomposition, proved by an exact rational contraction certificate; rank-seven exclusion not claimed. | W50.3 | 🟢 | [✓](review/reports/wave-50-3.md#5-prior-work) |
 | **308.** | [**The robust line-graph inequality fails, minimally at five vertices**](results/graphs-and-algorithms/wave-51-5-bacso-patkos-tuza-vizer-robust-line-graph/PROOF.md) — Bacsó–Patkós–Tuza–Vizer Problem 4(ii) negative: vertex-minimal K5 counterexample (3 versus 2), unbounded regular bipartite gaps; a negative answer is already implicit in the source's own bounds at K9, so the new content is minimality and exact regular values. Equality classes answer 4(i) in the same slot. Companion: union coefficient in Theorem 5(iv) improved from 2k+1 to k. | W51.5 | 🟡 | [✓](review/reports/wave-51-5.md#5-prior-work) |
 | **310.** | [**Gaussian convex-hull intersection probabilities in the plane and space**](partials/wave-59-6-planar-gaussian-radon-concavity/PROOF.md) — Are Gaussian convex-hull intersection probabilities log-concave in the split size? — Proved strict ordinary concavity (hence log-concavity) of Gaussian hull-intersection probabilities in split size for dimensions two and three and n≥d+4. The smaller log-concavity regimes were prior; arbitrary dimension remains open. | W59.6 | 🖥️ | [✓](review/reports/wave-59-6.md#5-prior-work) |
@@ -443,13 +443,6 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **343.** | [**The XOR-quotient orbit diverges exactly for even divisors**](results/number-theory-and-additive/wave-60-4-xor-quotient-dynamics/PROOF.md) — OEIS A182418 divisor-six XOR-quotient orbit diverges; exact even-odd dichotomy and all periodic seeds for even divisors; all proofs analytic. | W60.4 | ✅ | [✓](review/reports/wave-60-4.md#5-prior-work) |
 | **343.** | [**Exact minimum cyclic-swap distance in near-linear time**](bijections-and-methods/wave-35-4-circular-adjacent-swap-distance/PROOF.md) — Riazanov MO290208: proof of the asker's shortest-arc method and an O(n log n) exact distance (free rotation and fixed target) via a displacement-histogram sweep. Polynomial solvability (Jerrum 1985) and diameters were already known. | W35.4 | ⚙️ | [✓](review/reports/wave-35-4.md#5-prior-work) |
 | **343.** | [**Face numbers of comb order polytopes by iterated pyramids**](bijections-and-methods/wave-45-1-comb-order-polytope-face-lattice/PROOF.md) — Proof of Skirrow's experimental f-vector recurrence for the Stirling comb order polytope (MO 498714), and an iterated-pyramid formula for combs with arbitrary teeth; a short corollary of the published pyramid and product rules for order polytopes. Original Stirling Ehrhart realization is already known and not claimed. | W45.1 | ⬜ | [✓](review/reports/wave-45-1.md#5-prior-work) |
-
-## Tier 10
-
-**Solid scoped contributions** — 19 contributions  | [Back to tiers](#tiers)
-
-| # | Result | ID | Status | Rev. |
-|---:|:---|:---:|:---:|:---:|
 | **346.** | [**Letac’s question for short progressions with one distant point**](partials/r183-letac-an-isolated-point/PROOF.md) — Short progressions with one sufficiently distant point. Yu already treats steps dividing that point. [See R184](partials/r184-letac-three-points/PROOF.md). | R183 | 🖥️ | - |
 | **347.** | [**Uniform asymptotics for the linear tail of random LIS length**](results/enumerative-combinatorics/wave-12-8-linear-lis-tail/PROOF.md) — Uniform two-term far-right linear LIS tail T(N,L) with relative correction 2m/L^2 - m^2/L^3 + O_eps(N^-2) (including +3/(4n) in OEIS A269021 normalization). | W12.8 | ⬜ | [✓](review/reports/wave-12-8.md#5-prior-work) |
 | **347.** | [**A uniform Hankel positivity window for long forbidden patterns**](partials/wave-6-3-stieltjes-positivity-long-patterns/PROOF.md) — For long avoided patterns, proved positivity of the two relevant finite Hankel truncations through dimension (1/(2 log 3)−ε)m log m. Finite positivity does not establish a Stieltjes measure for every avoidance class. | W6.3 | ⚙️ | [✓](review/reports/wave-6-3.md#5-prior-work) |
@@ -458,6 +451,13 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **347.** | [**The smallest missing fringe subtree in a uniform unordered tree**](self-posed/wave-46-6-universal-fringe-coverage-unordered-trees/PROOF.md) — Exact quantitative follow-up to MO496514: in uniform unordered no-unary trees counted by n leaves, the last size for universal fringe coverage concentrates on at most two adjacent integers around log_(1/rho)(alpha*n/log n). Fixed-shape theorem and size-only avoider counts are Wang–Huang (2025); GW analogue Cai–Devroye (2017). | W46.6 | ⚙️ | [✓](review/reports/wave-46-6.md#5-prior-work) |
 | **352.** | [**Asymptotics for seaweeds of fixed index or fixed defect**](partials/r182-seaweed-tails/PROOF.md) — Asymptotics for fixed index and fixed defect. | R182 | ⬜ | - |
 | **353.** | [**The greedy one-common-bit sequence is a permutation**](results/enumerative-combinatorics/wave-60-2-one-common-bit-greedy-permutation/PROOF.md) — Proof that the greedy one-common-bit sequence (OEIS A226077 / TheoremDB P2458) is a permutation, a property the OEIS entry has asserted without proof since 2013; infinitely many terms intersect each finite nonempty test support in exactly one bit. | W60.2 | ⬜ | [✓](review/reports/wave-60-2.md#5-prior-work) |
+
+## Tier 10
+
+**Solid scoped contributions** — 21 contributions  | [Back to tiers](#tiers)
+
+| # | Result | ID | Status | Rev. |
+|---:|:---|:---:|:---:|:---:|
 | **354.** | [**Stronger obstructions for divisor-word witnesses**](partials/wave-60-8-mo372973-divisor-word-growth/PROOF.md) — Ilkka Tormä MO372973 (2020) improves both maximum and mean log lower bounds to m log m minus O(m) with explicit constants; typical uniform word lower bound half m log m minus m log log m; exact orders remain open. | W60.8 | ⬜ | [✓](review/reports/wave-60-8.md#5-prior-work) |
 | **355.** | [**Four inputs do not determine the domatic-game union invariants**](results/graphs-and-algorithms/wave-54-5-domatic-union-invariants/PROOF.md) — Hartnell–Rall Problem 6.4 fully negative for both starters: same four inputs, both outputs different; built on English–Swan's union parity lemmas; exact winning palettes for clique unions. | W54.5 | 🟡 | [✓](review/reports/wave-54-5.md#5-prior-work) |
 | **355.** | [**Convex polyomino projections do not determine rook polynomials**](results/enumerative-combinatorics/wave-34-8-rook-polynomial-projections/PROOF.md) — MO491249: ordered projections do not determine the ordinary rook polynomial of convex polyominoes (same witnesses as He's Zenodo note of 10 Dec 2026); exact classification of the board dimensions admitting a counterexample. | W34.8 | 🟡 | [✓](review/reports/wave-34-8.md#5-prior-work) |
@@ -469,13 +469,6 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **361.** | [**The one-hole classification for weights on an arithmetic progression**](results/number-theory-and-additive/wave-48-7-consecutive-weight-spectra/PROOF.md) — MathOverflow 316143 refuted even with normalized weights; exact consecutive-weight spectrum classification identifies the unique midpoint-hole family; on progressions the counterexamples are (m−1,m,…,m,m+1) for every m≥2 with #A=n≥4, and (1,…,1,2) with #A=n+1. | W48.7 | 🟡 | [✓](review/reports/wave-48-7.md#5-prior-work) |
 | **361.** | [**Descent rationality for finitely based proper Catalan-word classes**](results/enumerative-combinatorics/wave-11-bp-catalan-descent-panel/PROOF.md) — Does Catalan-word pattern-avoidance rationality persist after marking descents? — Yes for every nonempty finite basis, via a regular original-order test on the ABRV panel encoding. Univariate theorem: Troyka–Vatter (talk, PP2025). | W11.B' | ⬜ | [✓](review/reports/wave-11-bp.md#5-prior-work) |
 | **361.** | [**The first three binary nice-position conjectures**](results/enumerative-combinatorics/wave-50-4-binary-clustered-nice-position-counts/PROOF.md) — Giuliani–Lipták–Masillo ICTCS 2022 binary Conjectures 1–3: exact counts of fully clustered binary words with one and two nice positions, and the two maximisers of the nice-position count (n ≥ 4; Conjecture 3 is false at n = 3). Conjecture 4 (fixed-k finiteness) is not proved here. | W50.4 | ⚙️ | [✓](review/reports/wave-50-4.md#5-prior-work) |
-
-## Tier 11
-
-**Specialized completions and partials** — 26 contributions  | [Back to tiers](#tiers)
-
-| # | Result | ID | Status | Rev. |
-|---:|:---|:---:|:---:|:---:|
 | **365.** | [**Loss of positivity after dividing a difference of Gaussian products**](results/enumerative-combinatorics/wave-44-3-gaussian-quotient-counterexamples/PROOF.md) — MathOverflow 430710: symbolic infinite counterexample family to normalized Gaussian-product difference positivity, with q^3 coefficient -1; also an explicit witness where both input coefficientwise comparisons are strict. | W44.3 | 🟢 | [✓](review/reports/wave-44-3.md#5-prior-work) |
 | **366.** | [**Local complexity of triangle-seeded Ammann–Beenker iterates**](results/discrete-geometry-and-tilings/wave-53-5-ammann-beenker-uniform-flc/PROOF.md) — Uniform finite local complexity of Ammann–Beenker iterates from arbitrary triangle seeds (MO 516231), extending the Pisot argument of Frank–Robinson to non-admitted seeds. | W53.5 | ⬜ | [✓](review/reports/wave-53-5.md#5-prior-work) |
 | **366.** | [**The exact extremizers for Cayley completion and Cayley edit distance**](results/graphs-and-algorithms/wave-17-3-cayley-completion-extremizers/PROOF.md) — Are the path/star Cayley-tree edit extremizers unique? — The stated Cayley edit uniqueness question is answered, while insertion-only uniqueness is refuted by odd-order ties. The result is for the tree clauses, not arbitrary graph pairs. | W17.3 | 🟡 | [✓](review/reports/wave-17-3.md#5-prior-work) |
@@ -486,6 +479,13 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **372.** | [**Inverse-Gray sequence graphs are planar with treewidth at most three**](self-posed/wave-57-6-inverse-gray-sequence-graph-planarity/PROOF.md) — Self-posed inverse-Gray sequence graph theorem all prefixes planar and exact treewidth min(N-1,3) via three-terminal facial gluing | W57.6 | ⚙️ | [✓](review/reports/wave-57-6.md#5-prior-work) |
 | **372.** | [**Toroidal ribbon height parity is controlled by Fourier twists**](self-posed/wave-49-6-toroidal-ribbon-height-parity/PROOF.md) — MathOverflow 350931 toroidal follow-up: exact prime-power ribbon height-parity criterion, odd witnesses when both dimensions are multiples of any odd length, and general Fourier obstruction. Prior planar proof and 3x3 toroidal refutation credited. | W49.6 | ⚙️ | [✓](review/reports/wave-49-6.md#5-prior-work) |
 | **374.** | [**Letac’s three-point problem with smaller reduced gap four**](partials/r184-letac-three-points/PROOF.md) — Smaller reduced gap four. Kenjaev already treats gap three. | R184 | 🖥️ | - |
+
+## Tier 11
+
+**Specialized completions and partials** — 26 contributions  | [Back to tiers](#tiers)
+
+| # | Result | ID | Status | Rev. |
+|---:|:---|:---:|:---:|:---:|
 | **375.** | [**Noncomplete graphs with all prescribed neighborhood color classes**](results/graphs-and-algorithms/wave-46-1-neighborhood-color-class/PROOF.md) — MathOverflow 445777 (class H, Sept 2023 edit): the complements of the Andrásfai graphs on 6r−1 vertices, r≥2, are noncomplete members, with chromatic number 3r; Lean checks the 11-vertex case. | W46.1 | 🟡 | [✓](review/reports/wave-46-1.md#5-prior-work) |
 | **376.** | [**A domination bound for identifying codes beyond trees**](results/graphs-and-algorithms/wave-24-5-identifying-codes-bipartite-domination/PROOF.md) — Chakraborty–Foucaud–Henning–Lehtilä Problem 3: γ_ID + γ ≤ n extended from trees to connected bipartite graphs without nonleaf open twins (Foucaud–Lehtilä's class), except P4; direct construction; unrestricted bipartite classification open. | W24.5 | ⚙️ | [✓](review/reports/wave-24-5.md#5-prior-work) |
 | **377.** | [**Up to seven vertices per substitution template**](partials/wave-2-4-directed-p4-seven-templates/PROOF.md) — Directed P4 density at most 6/31 for every iterated substitution with templates of order at most seven, by an exact integer chamber certificate; the unrestricted Choi–Lidický–Pfender conjecture remains open. | W2.4 | 🖥️ | [✓](review/reports/wave-2-4.md#5-prior-work) |
@@ -502,13 +502,6 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **387.** | [**Order 12 for every size in Burcroff–Defant Question 7.1**](results/graphs-and-algorithms/wave-54-2-strong-avoidance-order-12/PROOF.md) — Burcroff–Defant Question 7.1 first sentence; order-12 strong avoider for every k >= 2; general order spectrum remains open. | W54.2 | ⚙️ | [✓](review/reports/wave-54-2.md#5-prior-work) |
 | **387.** | [**A sharper first-moment exponent for LIS multiplicity**](results/enumerative-combinatorics/wave-37-2-lis-multiplicity-upper-exponent/PROOF.md) — MO510595: explicit improvement limsup log E M_n / sqrt n <= 4-4log2-0.16 via insertion-rectangle vacancies; a stronger bound by the same method is in a parallel Zenodo note, and a weaker improvement follows from Pittel (2025). Lower bound and limit law not treated. | W37.2 | ⬜ | [✓](review/reports/wave-37-2.md#5-prior-work) |
 | **390.** | [**A curvature criterion for the discrete quantitative Helly problem**](projects/quantitative-helly-numbers/p9e-curvature.md) — Partial extension of the planar reduction to separated samples on uniformly curved patches, with weaker spacing on ellipsoids. | P9e | ⬜ | - |
-
-## Tier 12
-
-**Focused refinements** — 28 contributions  | [Back to tiers](#tiers)
-
-| # | Result | ID | Status | Rev. |
-|---:|:---|:---:|:---:|:---:|
 | **391.** | [**Permuted square dot products over rings and the exact field threshold**](results/number-theory-and-additive/wave-48-6-permuted-squares-all-residues/PROOF.md) — MathOverflow 316699: second proof of She–Luo's theorem (all odd moduli m ≥ 11) using at most three swaps plus an exact certificate for 73 small moduli; for odd finite fields the square dot products cover F_q exactly when q ≥ 11 (Sun's field conjecture fails only at q = 5, 7). | W48.6 | 🖥️ | [✓](review/reports/wave-48-6.md#5-prior-work) |
 | **391.** | [**Minimum-swap grouping is NP-complete with one scattered symbol**](self-posed/wave-47-5-grouping-one-scattered-symbol/PROOF.md) — MathOverflow 358849 follow-up: minimum arbitrary-swap grouping remains NP-complete even if only one symbol is split across runs. Exact FPT algorithm for alphabet size included. Prior unrestricted-scope reduction credited and excluded from new published solves. | W47.5 | ⚙️ | [✓](review/reports/wave-47-5.md#5-prior-work) |
 | **393.** | [**Nonrepetitive coloring polynomials for trees of diameter at most five**](partials/wave-12-3-nonrepetitive-diameter-five/PROOF.md) — Sivaraman (2017), Barbados nonrepetitive-colouring problem (d), compute the nonrepetitive chromatic polynomial of trees. — Exact partition formula for every tree of diameter at most five (unbounded order and degree). Larger diameters, the 4-colourability consequence and root questions are not addressed. | W12.3 | ⚙️ | [✓](review/reports/wave-12-3.md#5-prior-work) |
@@ -519,6 +512,13 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **398.** | [**A lower bound of two ninths for de Bruijn–Erdős words**](partials/r187-subsequence-covers-by-words/PROOF.md) — Linear lower bound increased from $p/500$ to $2p/9$. [See W35.6](partials/wave-35-6-de-bruijn-erdos-for-words-linear/PROOF.md). | R187 | ⬜ | - |
 | **399.** | [**Two-ray, line-color and interface proof tools**](projects/speyer-g-polynomial-and-panzer-n2/exact-tools/README.md) — Exact localization formulas, a cubic-method obstruction and conditional abstract gluing tools. Not a general coefficient positivity theorem. | P2i | ⚙️ | [✓](review/reports/p2i.md#5-prior-work) |
 | **399.** | [**Binary rank-seven quintic in specified triangle patterns**](projects/speyer-g-polynomial-and-panzer-n2/rank-seven-conditional/README.md) — Simple binary rank-seven matroids with at most two triangles or three concurrent triangles, any size; uses the finite catalogue below 17 points; non-simple inputs only where the rank-six quartic is known; unrestricted rank seven is not claimed. | P2j | 🖥️ | [✓](review/reports/p2j.md#5-prior-work) |
+
+## Tier 12
+
+**Focused refinements** — 27 contributions  | [Back to tiers](#tiers)
+
+| # | Result | ID | Status | Rev. |
+|---:|:---|:---:|:---:|:---:|
 | **401.** | [**A formal-power-series proof of de Bruijn's Stirling coefficient identity**](bijections-and-methods/wave-9-1-gessel-de-bruijn-formal-proof/PROOF.md) — The requested formal derivation of de Bruijn’s known identity, using Gaussian moments and an affine shift. A 1 Dec public issue outlines the route; the later full note postdates release. | W9.1 | ⚙️ | [✓](review/reports/wave-9-1.md#5-prior-work) |
 | **402.** | [**A noninductive proof of the unique-disjointness rectangle bound**](bijections-and-methods/wave-10-6-unique-disjointness-noninductive/PROOF.md) — Find a noninductive proof of the unique-disjointness inequality. — A direct proof of the requested known inequality is given; no new inequality is credited. Open problems from workshop. | W10.6 | ⚙️ | [✓](review/reports/wave-10-6.md#5-prior-work) |
 | **402.** | [**An involutive proof of the two-antichain proper-merging formula**](bijections-and-methods/wave-13-1-antichain-merging-involution/PROOF.md) — Give a direct combinatorial proof of the published proper-antichain-merging formula. — A labeled sign-reversing involution with inverse gives the requested proof; the enumerative formula itself is prior. https://hmuehle.github.io/en/main_en.html ; enumeration already in paper. | W13.1 | ⬜ | [✓](review/reports/wave-13-1.md#5-prior-work) |
@@ -537,13 +537,6 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **415.** | [**Strongly balanced graphs of logarithmic girth at fixed sparse density**](self-posed/wave-48-3-many-strongly-balanced-graphs/PROOF.md) — MathOverflow 428224 follow-up: sharp log count in the strictly strongly balanced Hamiltonian class with logarithmic girth, both parities; prior Hershko–Zhukovskii growth rate on even orders credited. | W48.3 | ⬜ | [✓](review/reports/wave-48-3.md#5-prior-work) |
 | **415.** | [**A sharp count and parity correction for reverse-complement windows**](self-posed/wave-49-3-reverse-complement-window-probability/PROOF.md) — MathOverflow 444770 follow-up: corrected distinct-window parity, sharp uniform logarithmic palindrome-avoidance asymptotic and two consecutive lengths; existing exact counting method credited. | W49.3 | ⬜ | [✓](review/reports/wave-49-3.md#5-prior-work) |
 | **415.** | [**The constant 1/8 for 321-avoiding two-level alpha-comb extensions**](results/enumerative-combinatorics/wave-32-5-alpha-comb-two-level-321-asymptotic/PROOF.md) — Asymptotic equivalent for 321-avoiding linear extensions of the tooth-length-2 alpha comb (OEIS A234282): a_s ~ binom(3s,s)/8 ~ sqrt(3)/(16 sqrt(pi s)) (27/4)^s, the constant is the product of two boundary-survival probabilities 1/4 and 1/2. The growth constant 27/4 alone is in He, Zenodo 10.5281/zenodo.24700781 (1 Dec 2026). | W32.5 | ⚙️ | [✓](review/reports/wave-32-5.md#5-prior-work) |
-
-## Tier 13
-
-**Narrow exact results** — 15 contributions  | [Back to tiers](#tiers)
-
-| # | Result | ID | Status | Rev. |
-|---:|:---|:---:|:---:|:---:|
 | **419.** | [**The Hopkins–Weiler hill inequality: when it is strict**](results/graphs-and-algorithms/wave-5-5-poset-hill-strictness/PROOF.md) — Hopkins–Weiler (Order 2016), remark after Conjecture 7: the hill-pattern inequality Av(A) ≤ Av(B) is strict exactly for posets with an induced R1 or R2 (same theorem in He's Zenodo note of 10 Dec 2026); the weak inequality is Deng's (Nov 2026). | W5.5 | ⚙️ | [✓](review/reports/wave-5-5.md#5-prior-work) |
 | **419.** | [**Generating functions and roots of semipermutation Eulerian numbers**](results/enumerative-combinatorics/wave-37-8-semipermutation-eulerian-transform/PROOF.md) — Explicit fixed-k OGF and joint EGF transforms of Alekseyev/Sawin semipermutation counts (MO 489302), plus variance obstruction for k >= 2 and defect-2/3 real-rootedness classification. | W37.8 | ⚙️ | [✓](review/reports/wave-37-8.md#5-prior-work) |
 | **419.** | [**A direct formula for XOR triples of upper binary intervals**](results/number-theory-and-additive/wave-44-2-dyadic-xor-interval-correlation/PROOF.md) — MathOverflow 484868: direct dyadic-shell formula for XOR triples of upper binary intervals (the same count is in He's Zenodo note of 10 Dec 2026), with an O(n²)-term formula for arbitrary intervals and a base-p difference formula; the extremal companion is Huczynska–Rakhmonov–Yip's rearrangement theorem. | W44.2 | ⬜ | [✓](review/reports/wave-44-2.md#5-prior-work) |
@@ -553,19 +546,19 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **425.** | [**A period-two atom of length twelve (in fact, a pair)**](partials/wave-12-2-fundamental-period-two-counterexample/PROOF.md) — Archer–Laudone (2024 preprint/2025 journal), Question 6.1 and Prop. 6.2, count all permutations fixed by two fundamental-bijection iterations; is their lower bound exact? — Refuted the proposed lower-bound sharpness by explicit indecomposable atoms and infinite strictness extensions. Exact enumeration of the fixed points of the double fundamental bijection remains open. | W12.2 | 🟡 | [✓](review/reports/wave-12-2.md#5-prior-work) |
 | **426.** | [**The extremal and near-extremal cross-exact-one pairs**](self-posed/wave-34-5-cross-one-extremizers/PROOF.md) — Exhaustive l=1 classification of cross-1 hypercube extremizers (crediting Melo–Winter 2019 3/4 gap and Alon–Lubetzky 2006 prototypes). | W34.5 | ⚙️ | [✓](review/reports/wave-34-5.md#5-prior-work) |
 | **426.** | [**The first correction for grid permutations preserving no adjacency**](self-posed/wave-60-3-directed-grid-overlap-sharp-asymptotics/PROOF.md) — MO463479-related uniform two-term rectangular directed-grid avoidance asymptotic; first exact-mean square correction is -2/s^3; leading limit already public Lean. | W60.3 | ⚙️ | [✓](review/reports/wave-60-3.md#5-prior-work) |
+
+## Tier 13
+
+**Narrow exact results** — 15 contributions  | [Back to tiers](#tiers)
+
+| # | Result | ID | Status | Rev. |
+|---:|:---|:---:|:---:|:---:|
 | **428.** | [**Bounded signed displacement admits no higher R-match**](results/enumerative-combinatorics/wave-10-7-signed-displacement-no-pop-match/PROOF.md) — Yap–Wehlau–Zaguia §8: a finite transfer matrix (rational generating function) for permutations with all prefix sums of signed displacements at most k, for every k; and for no k >= 3 does the count equal #Av_n(R_ℓ) for all n (matches exist only for k <= 2, with ℓ = k+2). | W10.7 | ⚙️ | [✓](review/reports/wave-10-7.md#5-prior-work) |
 | **428.** | [**An exact two-rank formula for the number of odd descent-set counts**](results/enumerative-combinatorics/wave-34-3-descent-set-odd-count/PROOF.md) — Stanley MO 419698: an exact two-rank GF(2) formula for the number of descent sets with odd class size, valid for every n (removes two middle Boolean ranks from the summation); recomputes the known value f(63). | W34.3 | ⚙️ | [✓](review/reports/wave-34-3.md#5-prior-work) |
 | **428.** | [**The asymptotic for doubly alternating permutations**](results/enumerative-combinatorics/wave-34-7-doubly-alternating-asymptotic/PROOF.md) — Stanley MO486548 explicit addendum asymptotic for doubly alternating permutations with two correction orders; main distinct-pair problem excluded. | W34.7 | ⚙️ | [✓](review/reports/wave-34-7.md#5-prior-work) |
 | **431.** | [**The domination number of C(269;1,12) is 56**](results/graphs-and-algorithms/wave-49-8-circulant-jump12-exact-on-4-mod-5/PROOF.md) — TheoremDB P3844 whole statement: domination number 56 for C(269;1,12), theorem gamma=(n+11)/5 for n>=164 congruent to 4 modulo 5 via a finite exact bounded-defect automaton. | W49.8 | 🖥️ | [✓](review/reports/wave-49-8.md#5-prior-work) |
 | **431.** | [**The exact multiset dimension of height-four king strips**](results/graphs-and-algorithms/wave-52-5-king-strips-height-four/PROOF.md) — Exact multiset dimension f(n) = floor(n/3) + 2 + [n = 1 mod 3] for height-4 king strips (strong product P_4 ⊠ P_n, Allikvere 2026 §19). | W52.5 | 🖥️ | [✓](review/reports/wave-52-5.md#5-prior-work) |
 | **431.** | [**A circulant that stays nonsingular after any vertex deletion**](results/graphs-and-algorithms/wave-35-7-adjacency-determinant-every-vertex/PROOF.md) — Answer to Heinig’s every-vertex deletion follow-up on MO 294458: minimal circulant order 26 (C_26(1,3,5,6,8) and C_26(3,4,7,8,9), det -12500), plus all-orders single-vertex companion crediting Lampe’s seed. | W35.7 | ⚙️ | [✓](review/reports/wave-35-7.md#5-prior-work) |
-
-## Tier 14
-
-**Companions and limited advances** — 27 contributions  | [Back to tiers](#tiers)
-
-| # | Result | ID | Status | Rev. |
-|---:|:---|:---:|:---:|:---:|
 | **434.** | [**Counting fixed points of the double fundamental bijection**](partials/r188-double-fundamental-bijection/PROOF.md) — Cardinality and bit-complexity bounds for the second iterate. He already gives a general recurrence. [See W12.2](partials/wave-12-2-fundamental-period-two-counterexample/PROOF.md). | R188 | ⚙️ | - |
 | **435.** | [**No single poset pattern counts marked ternary compositions**](results/enumerative-combinatorics/wave-10-8-ternary-composition-levels-no-pop/PROOF.md) — No single finite partially ordered pattern has the marked ternary-composition counts under any fixed additive size shift: at size four, matching 14 avoiders would require a poset with 10 linear extensions, which is impossible. | W10.8 | ⬜ | [✓](review/reports/wave-10-8.md#5-prior-work) |
 | **436.** | [**Closed-form local multiset dimension of bare theta graphs**](results/graphs-and-algorithms/wave-52-4-bicyclic-local-multiset/PROOF.md) — Closed-form local multiset dimension of bare theta graphs: for a nonbipartite theta with branch lengths a <= b <= c the value is 3 exactly when a=b and c-a is odd, or b=c=a+1, and 2 otherwise. The full answer to the bicyclic question (figure eights, attached trees, the height test) is in He, Zenodo 10.5281/zenodo.24669976 (30 Nov 2026). | W52.4 | 🖥️ | [✓](review/reports/wave-52-4.md#5-prior-work) |
@@ -575,6 +568,13 @@ One ranking of **460 mathematical contributions** across 14 tiers. A title opens
 | **438.** | [**Balanced binary arrays: asymptotic with its first correction**](results/enumerative-combinatorics/wave-12-7-six-column-margins/PROOF.md) — Proves Kotesovec’s asymptotic for OEIS A172572 and the first relative correction −145/(288n) by a lattice Edgeworth expansion. The congruences are prior work. | W12.7 | ⚙️ | [✓](review/reports/wave-12-7.md#5-prior-work) |
 | **438.** | [**Mean counts of 132 and 312 patterns in (12;1→3)-avoiders**](results/enumerative-combinatorics/wave-51-1-fu-yang-arrow-avoider-triple-series/PROOF.md) — Fu–Yang §6 occurrence series on (12;1→3)-avoiders: first-moment asymptotics, E[#132] ~ K n^(5/2) against E[#312] ~ K' n^(3/2). The coefficient recurrence for both series that the file also derives is in He's Zenodo note of 30 Nov 2026 and is not claimed; no closed form. | W51.1 | ⚙️ | [✓](review/reports/wave-51-1.md#5-prior-work) |
 | **442.** | [**Which composition ideals have the same subword enumerator?**](self-posed/wave-32-1-composition-ideal-enumerator-classification/PROOF.md) — Classifies when two composition ideals have equal refined subword enumerators (recursive signature test) and equal binary rank polynomials, and proves rank-unimodality for binary hosts with at most one run of ones of length at least three (split identity from Zhang–Zhang Nov 2026; (2,1)^m case in Yonezu, Zenodo, Nov 2026). | W32.1 | ⚙️ | [✓](review/reports/wave-32-1.md#5-prior-work) |
+
+## Tier 14
+
+**Companions and limited advances** — 18 contributions  | [Back to tiers](#tiers)
+
+| # | Result | ID | Status | Rev. |
+|---:|:---|:---:|:---:|:---:|
 | **443.** | [**Barriers to local repair**](projects/colorful-convex-partitions/19-characteristic-barrier.md) — Local-cloning characteristic barrier, contact-only repair obstruction, and anchored examples. These delimit proof methods and do not refute existence. | P1f | 🖥️ | [✓](review/reports/p1f.md#5-prior-work) |
 | **444.** | [**Granvik's odd-column row sums have sixteen or seventeen zeros**](results/number-theory-and-additive/wave-57-7-granvik-odd-row-sums/PROOF.md) — MO501319 parity-filtered representation formula for every odd-column row sum; exactly 16 or 17 zeros and exactly 16 under GRH; symbolic column formula also answered without double-counting. | W57.7 | ⬜ | [✓](review/reports/wave-57-7.md#5-prior-work) |
 | **444.** | [**Signed Eulerian subgraphs of two directed Hamiltonian cycles**](partials/wave-6-5-hamiltonian-eulerian-exact-mean/PROOF.md) — after orienting two independently uniform Hamiltonian cycles consistently and taking their directed union, does the probability that even and odd Eulerian subgraphs balance tend to zero? — Computed the parity-imbalance first moment (even n tends to 16/3, odd n is zero) and special mod-four sufficient conditions. The probability of exact balance is unresolved. | W6.5 | ⚙️ | [✓](review/reports/wave-6-5.md#5-prior-work) |
