@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 25** — 7 chapters.
+**Project rank 26** — 7 chapters.
 
 Prime-group profiles and further composite cases give a substantial partial result. The general composite problem remains.
 
@@ -13,17 +13,17 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 4. Flagships** (1) | | | |
-| **186.** | [Prime-group colorful partition theorem](../../projects/colorful-convex-partitions/02-prime-groups.md) | P1a | 🟡 | [✓](../../review/reports/p1a.md#5-prior-work) |
+| **189.** | [Prime-group colorful partition theorem](../../projects/colorful-convex-partitions/02-prime-groups.md) | P1a | 🟡 | [✓](../../review/reports/p1a.md#5-prior-work) |
 | | **Tier 5. Major advances** (1) | | | |
-| **331.** | [Composite group counts in three dimensions](../../projects/colorful-convex-partitions/README.md#theorem-register) | P1b | 🖥️ | [✓](../../review/reports/p1b.md#5-prior-work) |
+| **334.** | [Composite group counts in three dimensions](../../projects/colorful-convex-partitions/README.md#theorem-register) | P1b | 🖥️ | [✓](../../review/reports/p1b.md#5-prior-work) |
 | | **Tier 6. Strong general results** (3) | | | |
-| **379.** | [Clustered-majority theorem](../../projects/colorful-convex-partitions/01-clustered-majority.md) | P1d | ⚙️ | [✓](../../review/reports/p1d.md#5-prior-work) |
-| **393.** | [First-cut obstructions for colorful convex partitions](../../projects/colorful-convex-partitions/06-three-group-obstruction-and-dimension-lift.md) | P1c | 🖥️ | [✓](../../review/reports/p1c.md#5-prior-work) |
-| **413.** | [Prime-power colorful partitions by splitting a color into digit packets](../../projects/colorful-convex-partitions/p1g-prime-power-partitions.md) | P1g | ⬜ | - |
+| **382.** | [Clustered-majority theorem](../../projects/colorful-convex-partitions/01-clustered-majority.md) | P1d | ⚙️ | [✓](../../review/reports/p1d.md#5-prior-work) |
+| **396.** | [First-cut obstructions for colorful convex partitions](../../projects/colorful-convex-partitions/06-three-group-obstruction-and-dimension-lift.md) | P1c | 🖥️ | [✓](../../review/reports/p1c.md#5-prior-work) |
+| **416.** | [Prime-power colorful partitions by splitting a color into digit packets](../../projects/colorful-convex-partitions/p1g-prime-power-partitions.md) | P1g | ⬜ | - |
 | | **Tier 8. Strong specialized results** (1) | | | |
-| **515.** | [Stock conditions, supercell rounding and bridge criteria](../../projects/colorful-convex-partitions/21-remainder-closure.md) | P1e | ⚙️ | [✓](../../review/reports/p1e.md#5-prior-work) |
+| **518.** | [Stock conditions, supercell rounding and bridge criteria](../../projects/colorful-convex-partitions/21-remainder-closure.md) | P1e | ⚙️ | [✓](../../review/reports/p1e.md#5-prior-work) |
 | | **Tier 14. Companions and limited advances** (1) | | | |
-| **683.** | [Barriers to local repair](../../projects/colorful-convex-partitions/19-characteristic-barrier.md) | P1f | 🖥️ | [✓](../../review/reports/p1f.md#5-prior-work) |
+| **686.** | [Barriers to local repair](../../projects/colorful-convex-partitions/19-characteristic-barrier.md) | P1f | 🖥️ | [✓](../../review/reports/p1f.md#5-prior-work) |
 
 ---
 

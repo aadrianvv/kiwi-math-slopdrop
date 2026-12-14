@@ -323,6 +323,14 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`UNIFORM.md`](../projects/convex-floating-body-rigidity/UNIFORM.md) — Primary
 - [`SMALL-CAPS.md`](../projects/convex-floating-body-rigidity/SMALL-CAPS.md) — Supplement
 
+## [P30](../projects/eulerian-circuit-excursions/README.md)
+
+- [`CUBE.md`](../projects/eulerian-circuit-excursions/CUBE.md) — Primary
+- [`TORI.md`](../projects/eulerian-circuit-excursions/TORI.md) — Primary
+- [`COUNTS.md`](../projects/eulerian-circuit-excursions/COUNTS.md) — Supplement
+- [`LONGEST.md`](../projects/eulerian-circuit-excursions/LONGEST.md) — Supplement
+- [`SPACINGS.md`](../projects/eulerian-circuit-excursions/SPACINGS.md) — Supplement
+
 ## [R001](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md)
 
 - [`PROOF.md`](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) — Primary
@@ -1065,3 +1073,7 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R452](../results/discrete-geometry-and-tilings/r452-gardner-star-perimeters-lipschitz/PROOF.md)
 
 - [`PROOF.md`](../results/discrete-geometry-and-tilings/r452-gardner-star-perimeters-lipschitz/PROOF.md) — Primary
+
+## [R454](../results/analysis-probability-and-optimization/r454-cbrw-palm-lineages/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r454-cbrw-palm-lineages/PROOF.md) — Primary

@@ -569,3 +569,9 @@ projects/convex-floating-body-rigidity/SMALL-CAPS.md	research/floating-homothety
 projects/convex-floating-body-rigidity/BLOCKS.md	research/floating-homothety-higher/BLOCKS.md	P29	Primary	R450	61d0d1a52b1286bc37c2895a803a524fe4a2a414
 results/discrete-geometry-and-tilings/r451-spherical-polygon-angles/PROOF.md	research/spherical-polygon-angles/PROOF.md	R451	Primary	R451	88b26d746a6887a73f43dedfab6f5351abd3f1eb
 results/discrete-geometry-and-tilings/r452-gardner-star-perimeters-lipschitz/PROOF.md	research/gardner-star-section-perimeters/PROOF.md	R452	Primary	R452	83bbaa253560368fe4cc232a49de9aff28f4b081
+projects/eulerian-circuit-excursions/TORI.md	research/eulerian-torus/PROOF.md	P30	Primary	R453	c17bfa4f9eadbe27b66dc797deee2e7b64e97df4
+projects/eulerian-circuit-excursions/COUNTS.md	research/eulerian-torus/COUNTS.md	P30	Supplement		6544732dc11f1f8f8184896c1ab0dd230779ee37
+projects/eulerian-circuit-excursions/SPACINGS.md	research/eulerian-torus/SPACINGS.md	P30	Supplement		0d235698814393968ecba7470154b0e55ba507ee
+projects/eulerian-circuit-excursions/CUBE.md	research/eulerian-cube/PROOF.md	P30	Primary	R425	37838beea4629b98899ecb958ab25bcdb242fc2e
+projects/eulerian-circuit-excursions/LONGEST.md	research/eulerian-cube/LONGEST.md	P30	Supplement		251293245bab27e9a89bae643e1c6a9b21bfc725
+results/analysis-probability-and-optimization/r454-cbrw-palm-lineages/PROOF.md	research/cbrw-lineages/PROOF.md	R454	Primary	R454	78ef451beb0c435426359fe42de198a872e328f9
