@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**74 contributions** across all shelves, including 31 standalone results and 30 project chapters.
+**76 contributions** across all shelves, including 31 standalone results and 32 project chapters.
 
 A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
@@ -24,7 +24,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **26.** | [Optimal queue-size scaling for input-queued switches with arbitrary traffic](../../results/analysis-probability-and-optimization/r223-input-switch-optimal-scaling/PROOF.md) | R223 | ⬜ | [✓](../../review/reports/r223.md#5-prior-work) |
 | **29.** | [Higher-order terms for extra cube vertices in random spans](../../partials/r042-extra-cube-vertices-in-random-spans/PROOF.md) | R042 | ⬜ | [✓](../../review/reports/r042.md#5-prior-work) |
 | **30.** | [A leading constant for Gaussian Kac polynomials with no real roots](../../self-posed/r031-finite-gaussian-kac-polynomials/PROOF.md) | R031 | ⬜ | [✓](../../review/reports/r031.md#5-prior-work) |
-| | **Tier 3. Distinguished results** (18) | | | |
+| | **Tier 3. Distinguished results** (19) | | | |
 | **34.** | [Undecidability in one fixed dimension for saturated linear dynamics](../../results/analysis-probability-and-optimization/r201-matrix-saturation-undecidability/PROOF.md) | R201 | ⚙️ | [✓](../../review/reports/r201.md#5-prior-work) |
 | **35.** | [Undecidable queueing stability with infinite buffers and positive service times](../../results/analysis-probability-and-optimization/r224-clean-priority-stability/PROOF.md) | R224 | ⚙️ | [✓](../../review/reports/r224.md#5-prior-work) |
 | **37.** | [The endpoint trace inequality for solenoidal charges](../../results/analysis-probability-and-optimization/r221-solenoidal-endpoint-trace/PROOF.md) | R221 | ⬜ | [✓](../../review/reports/r221.md#5-prior-work) |
@@ -43,51 +43,53 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **73.** | [Fractional Brownian excursions and the density near an absorbing wall](../../projects/fractional-brownian-persistence-and-conditioning/p4d-excursions.md) | P4d | ⬜ | [✓](../../review/reports/r027.md#5-prior-work) |
 | **77.** | [Increasing subsequence growth in the Pemantle–Peres walk](../../projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) | P5f | 🖥️ | [✓](../../review/PRIOR-WORK.md#novelty-p5f) |
 | **77.** | [The first reversal of Brownian particle order in large populations](../../projects/brownian-ranks-and-first-passage/p10h-reversal.md) | P10h | ⬜ | [✓](../../review/reports/r022.md#5-prior-work) |
-| | **Tier 4. Flagships** (17) | | | |
-| **82.** | [Korevaar’s square problem and optimal Fekete arc discrepancy](../../results/analysis-probability-and-optimization/r198-korevaar-fekete-discrepancy/PROOF.md) | R198 | ⬜ | [✓](../../review/reports/r198.md#5-prior-work) |
-| **90.** | [Balanced repetitions minimize the sum of absolute inner products](../../results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/PROOF.md) | R045 | ⬜ | [✓](../../review/reports/r045.md#5-prior-work) |
-| **93.** | [Character separation versus positive-definite separation](../../results/analysis-probability-and-optimization/r216-positive-definite-separation/PROOF.md) | R216 | ⬜ | [✓](../../review/reports/r216.md#5-prior-work) |
-| **96.** | [Higher integration lowers the Brownian persistence exponent](../../projects/fractional-brownian-persistence-and-conditioning/p4h-persistence-gaps.md) | P4h | ⬜ | [✓](../../review/reports/r063.md#5-prior-work) |
-| **96.** | [The time of the maximum of a fractional Brownian bridge](../../projects/fractional-brownian-persistence-and-conditioning/p4g-bridge-maximum.md) | P4g | ⬜ | [✓](../../review/reports/r060.md#5-prior-work) |
-| **96.** | [Two-sided survival for fractional Brownian motion and its integral](../../projects/fractional-brownian-persistence-and-conditioning/p4f-two-sided-survival.md) | P4f | ⬜ | [✓](../../review/reports/r059.md#5-prior-work) |
-| **102.** | [The stationary heavy-traffic law of a fully saturated input-queued switch](../../projects/input-queued-switches/stationary-heavy-traffic/PROOF.md) | P18b | ⬜ | [✓](../../review/reports/r230.md#5-prior-work) |
-| **103.** | [Heavy-traffic fluctuations of fixed-choice supermarket queues](../../results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/PROOF.md) | R040 | ⬜ | [✓](../../review/reports/r040.md#5-prior-work) |
-| **103.** | [Poisson extremes on the inner boundary of a planar random walk](../../results/analysis-probability-and-optimization/r035-extreme-visits-on-the-range-boundary/PROOF.md) | R035 | ⬜ | [✓](../../review/reports/r035.md#5-prior-work) |
-| **111.** | [A finiteness criterion for rank losses in the secretary problem](../../results/analysis-probability-and-optimization/r077-finiteness-in-rank-dependent-optimal-stopping/PROOF.md) | R077 | ⬜ | [✓](../../review/reports/r077.md#5-prior-work) |
-| **114.** | [Exit probabilities for fractional Brownian motion near a boundary](../../projects/fractional-brownian-persistence-and-conditioning/p4i-exit-probabilities.md) | P4i | ⬜ | [✓](../../review/reports/r084.md#5-prior-work) |
-| **114.** | [Lundberg’s conjectures on random perturbations of a planar center](../../results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/PROOF.md) | R068 | ⬜ | [✓](../../review/reports/r068.md#5-prior-work) |
-| **119.** | [Oscillating exponents for increasing subsequences of random walks](../../projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md) | P5c | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p5c) |
-| **121.** | [Brownian occupation times in a high-dimensional orthant](../../projects/brownian-ranks-and-first-passage/p10e-occupation-times.md) | P10e | ⬜ | [✓](../../review/reports/r058.md#5-prior-work) |
-| **125.** | [Condorcet winner probabilities as voters and candidates grow](../../results/analysis-probability-and-optimization/r076-condorcet-winner-probability/PROOF.md) | R076 | ⚙️ | - |
-| **129.** | [Brownian survival exponents for avoiding the bottom ranks](../../projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) | P10b | ⬜ | [✓](../../review/reports/r083.md#5-prior-work) |
-| **138.** | [A disproof of Abundo–Pirozzi’s fractional integration conjecture](../../projects/fractional-brownian-persistence-and-conditioning/p4j-fractional-integration.md) | P4j | 🖥️ | [✓](../../review/reports/r102.md#5-prior-work) |
+| **80.** | [Deterministic cycles and waiting-time limits for renewal polling with large switch-overs](../../projects/cyclic-polling-laws/renewal-large-switchovers/PROOF.md) | P20b | ⬜ | [✓](../../review/reports/r235.md#5-prior-work) |
+| | **Tier 4. Flagships** (18) | | | |
+| **83.** | [Korevaar’s square problem and optimal Fekete arc discrepancy](../../results/analysis-probability-and-optimization/r198-korevaar-fekete-discrepancy/PROOF.md) | R198 | ⬜ | [✓](../../review/reports/r198.md#5-prior-work) |
+| **91.** | [Balanced repetitions minimize the sum of absolute inner products](../../results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/PROOF.md) | R045 | ⬜ | [✓](../../review/reports/r045.md#5-prior-work) |
+| **94.** | [Character separation versus positive-definite separation](../../results/analysis-probability-and-optimization/r216-positive-definite-separation/PROOF.md) | R216 | ⬜ | [✓](../../review/reports/r216.md#5-prior-work) |
+| **97.** | [Higher integration lowers the Brownian persistence exponent](../../projects/fractional-brownian-persistence-and-conditioning/p4h-persistence-gaps.md) | P4h | ⬜ | [✓](../../review/reports/r063.md#5-prior-work) |
+| **97.** | [The time of the maximum of a fractional Brownian bridge](../../projects/fractional-brownian-persistence-and-conditioning/p4g-bridge-maximum.md) | P4g | ⬜ | [✓](../../review/reports/r060.md#5-prior-work) |
+| **97.** | [Two-sided survival for fractional Brownian motion and its integral](../../projects/fractional-brownian-persistence-and-conditioning/p4f-two-sided-survival.md) | P4f | ⬜ | [✓](../../review/reports/r059.md#5-prior-work) |
+| **103.** | [The stationary heavy-traffic law of a fully saturated input-queued switch](../../projects/input-queued-switches/stationary-heavy-traffic/PROOF.md) | P18b | ⬜ | [✓](../../review/reports/r230.md#5-prior-work) |
+| **104.** | [Joint queue-length transforms for gated and one-limited polling](../../projects/cyclic-polling-laws/gated-one-limited/PROOF.md) | P20a | ⬜ | [✓](../../review/reports/r234.md#5-prior-work) |
+| **105.** | [Heavy-traffic fluctuations of fixed-choice supermarket queues](../../results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/PROOF.md) | R040 | ⬜ | [✓](../../review/reports/r040.md#5-prior-work) |
+| **105.** | [Poisson extremes on the inner boundary of a planar random walk](../../results/analysis-probability-and-optimization/r035-extreme-visits-on-the-range-boundary/PROOF.md) | R035 | ⬜ | [✓](../../review/reports/r035.md#5-prior-work) |
+| **113.** | [A finiteness criterion for rank losses in the secretary problem](../../results/analysis-probability-and-optimization/r077-finiteness-in-rank-dependent-optimal-stopping/PROOF.md) | R077 | ⬜ | [✓](../../review/reports/r077.md#5-prior-work) |
+| **116.** | [Exit probabilities for fractional Brownian motion near a boundary](../../projects/fractional-brownian-persistence-and-conditioning/p4i-exit-probabilities.md) | P4i | ⬜ | [✓](../../review/reports/r084.md#5-prior-work) |
+| **116.** | [Lundberg’s conjectures on random perturbations of a planar center](../../results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/PROOF.md) | R068 | ⬜ | [✓](../../review/reports/r068.md#5-prior-work) |
+| **121.** | [Oscillating exponents for increasing subsequences of random walks](../../projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md) | P5c | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p5c) |
+| **123.** | [Brownian occupation times in a high-dimensional orthant](../../projects/brownian-ranks-and-first-passage/p10e-occupation-times.md) | P10e | ⬜ | [✓](../../review/reports/r058.md#5-prior-work) |
+| **127.** | [Condorcet winner probabilities as voters and candidates grow](../../results/analysis-probability-and-optimization/r076-condorcet-winner-probability/PROOF.md) | R076 | ⚙️ | [✓](../../review/reports/r076.md#5-prior-work) |
+| **131.** | [Brownian survival exponents for avoiding the bottom ranks](../../projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) | P10b | ⬜ | [✓](../../review/reports/r083.md#5-prior-work) |
+| **140.** | [A disproof of Abundo–Pirozzi’s fractional integration conjecture](../../projects/fractional-brownian-persistence-and-conditioning/p4j-fractional-integration.md) | P4j | 🖥️ | [✓](../../review/reports/r102.md#5-prior-work) |
 | | **Tier 5. Major advances** (6) | | | |
-| **149.** | [Sharp convergence rates for extreme gaps of a random walk](../../results/analysis-probability-and-optimization/r116-extreme-gaps-of-random-walks/PROOF.md) | R116 | ⬜ | - |
-| **153.** | [Walk ranks recover full information in Robbins’ problem](../../results/analysis-probability-and-optimization/r089-recovering-full-information-from-walk-ranks/PROOF.md) | R089 | ⬜ | - |
-| **161.** | [Riemann–Liouville persistence as the Hurst index tends to zero](../../projects/fractional-brownian-persistence-and-conditioning/p4k-rough-endpoint.md) | P4k | ⬜ | - |
-| **175.** | [The zero-radius forest theorem and an exact singleton law](../../results/analysis-probability-and-optimization/wave-51-2-berzunza-ojeda-janson-zero-radius-forests/PROOF.md) | W51.2 | ✅ | [✓](../../review/reports/wave-51-2.md#5-prior-work) |
-| **191.** | [Persistence of a positive majority of Brownian particles](../../projects/brownian-ranks-and-first-passage/p10f-majority.md) | P10f | ⬜ | - |
-| **196.** | [Sharp online carpooling discrepancy at all time horizons](../../results/analysis-probability-and-optimization/r123-online-carpooling/PROOF.md) | R123 | ⬜ | - |
+| **151.** | [Sharp convergence rates for extreme gaps of a random walk](../../results/analysis-probability-and-optimization/r116-extreme-gaps-of-random-walks/PROOF.md) | R116 | ⬜ | - |
+| **155.** | [Walk ranks recover full information in Robbins’ problem](../../results/analysis-probability-and-optimization/r089-recovering-full-information-from-walk-ranks/PROOF.md) | R089 | ⬜ | - |
+| **163.** | [Riemann–Liouville persistence as the Hurst index tends to zero](../../projects/fractional-brownian-persistence-and-conditioning/p4k-rough-endpoint.md) | P4k | ⬜ | - |
+| **177.** | [The zero-radius forest theorem and an exact singleton law](../../results/analysis-probability-and-optimization/wave-51-2-berzunza-ojeda-janson-zero-radius-forests/PROOF.md) | W51.2 | ✅ | [✓](../../review/reports/wave-51-2.md#5-prior-work) |
+| **193.** | [Persistence of a positive majority of Brownian particles](../../projects/brownian-ranks-and-first-passage/p10f-majority.md) | P10f | ⬜ | - |
+| **198.** | [Sharp online carpooling discrepancy at all time horizons](../../results/analysis-probability-and-optimization/r123-online-carpooling/PROOF.md) | R123 | ⬜ | - |
 | | **Tier 6. Strong general results** (8) | | | |
-| **217.** | [Quadratic failure near the symmetric rendezvous threshold](../../partials/r122-symmetric-rendezvous-at-the-deadline/PROOF.md) | R122 | ⬜ | - |
-| **225.** | [Escape from singularity in the incremental random-matrix walk](../../results/analysis-probability-and-optimization/wave-42-2-random-matrix-walk-singularity/PROOF.md) | W42.2 | ⚙️ | [✓](../../review/reports/wave-42-2.md#5-prior-work) |
-| **228.** | [From expected prefix discrepancy to terminal failure probabilities](../../results/analysis-probability-and-optimization/r124-terminal-discrepancy/PROOF.md) | R124 | ⬜ | - |
-| **236.** | [Divergence rates for optimal expected rank loss in secretary problems](../../self-posed/r145-divergence-rates-for-secretary-losses/PROOF.md) | R145 | ⬜ | - |
-| **242.** | [Two asymptotic regimes for Stanley’s alternating-block subsequences](../../results/analysis-probability-and-optimization/wave-60-7-mo210098-stanley-crossover/PROOF.md) | W60.7 | ⚙️ | [✓](../../review/reports/wave-60-7.md#5-prior-work) |
-| **248.** | [The sharp worst-case norm of a compressed random permutation](../../results/analysis-probability-and-optimization/wave-42-6-random-permutation-compression/PROOF.md) | W42.6 | ✅ | [✓](../../review/reports/wave-42-6.md#5-prior-work) |
-| **255.** | [The optimal symmetric rendezvous curve for deadlines just above one](../../partials/r132-first-interval-above-one-in-symmetric-rendezvous/PROOF.md) | R132 | ⬜ | - |
-| **270.** | [Computing limiting values in symmetric rendezvous](../../partials/r158-rendezvous-strategy-compression/PROOF.md) | R158 | ⬜ | - |
+| **219.** | [Quadratic failure near the symmetric rendezvous threshold](../../partials/r122-symmetric-rendezvous-at-the-deadline/PROOF.md) | R122 | ⬜ | - |
+| **227.** | [Escape from singularity in the incremental random-matrix walk](../../results/analysis-probability-and-optimization/wave-42-2-random-matrix-walk-singularity/PROOF.md) | W42.2 | ⚙️ | [✓](../../review/reports/wave-42-2.md#5-prior-work) |
+| **230.** | [From expected prefix discrepancy to terminal failure probabilities](../../results/analysis-probability-and-optimization/r124-terminal-discrepancy/PROOF.md) | R124 | ⬜ | - |
+| **238.** | [Divergence rates for optimal expected rank loss in secretary problems](../../self-posed/r145-divergence-rates-for-secretary-losses/PROOF.md) | R145 | ⬜ | - |
+| **244.** | [Two asymptotic regimes for Stanley’s alternating-block subsequences](../../results/analysis-probability-and-optimization/wave-60-7-mo210098-stanley-crossover/PROOF.md) | W60.7 | ⚙️ | [✓](../../review/reports/wave-60-7.md#5-prior-work) |
+| **250.** | [The sharp worst-case norm of a compressed random permutation](../../results/analysis-probability-and-optimization/wave-42-6-random-permutation-compression/PROOF.md) | W42.6 | ✅ | [✓](../../review/reports/wave-42-6.md#5-prior-work) |
+| **257.** | [The optimal symmetric rendezvous curve for deadlines just above one](../../partials/r132-first-interval-above-one-in-symmetric-rendezvous/PROOF.md) | R132 | ⬜ | - |
+| **272.** | [Computing limiting values in symmetric rendezvous](../../partials/r158-rendezvous-strategy-compression/PROOF.md) | R158 | ⬜ | - |
 | | **Tier 7. Strong scoped advances** (3) | | | |
-| **279.** | [The logarithmic correction to alternating-permutation embeddings](../../results/analysis-probability-and-optimization/wave-31-8-online-embedding-alternating-asymptotic/PROOF.md) | W31.8 | ⚙️ | [✓](../../review/reports/wave-31-8.md#5-prior-work) |
-| **300.** | [The exact finite-grid Jensen stability constants](../../results/analysis-probability-and-optimization/wave-60-1-exact-jensen-stability-on-finite-grids/PROOF.md) | W60.1 | 🟡 | [✓](../../review/reports/wave-60-1.md#5-prior-work) |
-| **305.** | [Strict concavity of the Alzer–Berg Bernstein boundary](../../self-posed/r166-alzer-berg-boundary/PROOF.md) | R166 | 🖥️ | - |
+| **281.** | [The logarithmic correction to alternating-permutation embeddings](../../results/analysis-probability-and-optimization/wave-31-8-online-embedding-alternating-asymptotic/PROOF.md) | W31.8 | ⚙️ | [✓](../../review/reports/wave-31-8.md#5-prior-work) |
+| **302.** | [The exact finite-grid Jensen stability constants](../../results/analysis-probability-and-optimization/wave-60-1-exact-jensen-stability-on-finite-grids/PROOF.md) | W60.1 | 🟡 | [✓](../../review/reports/wave-60-1.md#5-prior-work) |
+| **307.** | [Strict concavity of the Alzer–Berg Bernstein boundary](../../self-posed/r166-alzer-berg-boundary/PROOF.md) | R166 | 🖥️ | - |
 | | **Tier 9. Substantial contributions** (6) | | | |
-| **343.** | [Gaussian convex-hull intersection probabilities in the plane and space](../../partials/wave-59-6-planar-gaussian-radon-concavity/PROOF.md) | W59.6 | 🖥️ | [✓](../../review/reports/wave-59-6.md#5-prior-work) |
-| **353.** | [Prescribing iterated conditional tail means with an entire MGF](../../results/analysis-probability-and-optimization/wave-37-4-prescribed-conditional-tail-means/PROOF.md) | W37.4 | ⬜ | [✓](../../review/reports/wave-37-4.md#5-prior-work) |
-| **353.** | [Covariance and concentration of powers in random words](../../results/analysis-probability-and-optimization/wave-44-4-covariance-of-word-powers/PROOF.md) | W44.4 | ⬜ | [✓](../../review/reports/wave-44-4.md#5-prior-work) |
-| **353.** | [Sharp convergence rates for asymmetric Stengle interval problems](../../self-posed/wave-28-6-sharp-stengle-rates-asymmetric-odd-boundaries/PROOF.md) | W28.6 | ⬜ | [✓](../../review/reports/wave-28-6.md#5-prior-work) |
-| **369.** | [A uniform asymptotic for ordered edge-disjoint Cayley trees](../../partials/wave-43-5-disjoint-cayley-trees-uniform-asymptotics/PROOF.md) | W43.5 | ⚙️ | [✓](../../review/reports/wave-43-5.md#5-prior-work) |
-| **369.** | [Poisson windows for each fixed cycle rank in square-box percolation](../../partials/wave-47-8-percolation-fixed-cycle-rank-poisson/PROOF.md) | W47.8 | ⬜ | [✓](../../review/reports/wave-47-8.md#5-prior-work) |
+| **345.** | [Gaussian convex-hull intersection probabilities in the plane and space](../../partials/wave-59-6-planar-gaussian-radon-concavity/PROOF.md) | W59.6 | 🖥️ | [✓](../../review/reports/wave-59-6.md#5-prior-work) |
+| **355.** | [Prescribing iterated conditional tail means with an entire MGF](../../results/analysis-probability-and-optimization/wave-37-4-prescribed-conditional-tail-means/PROOF.md) | W37.4 | ⬜ | [✓](../../review/reports/wave-37-4.md#5-prior-work) |
+| **355.** | [Covariance and concentration of powers in random words](../../results/analysis-probability-and-optimization/wave-44-4-covariance-of-word-powers/PROOF.md) | W44.4 | ⬜ | [✓](../../review/reports/wave-44-4.md#5-prior-work) |
+| **355.** | [Sharp convergence rates for asymmetric Stengle interval problems](../../self-posed/wave-28-6-sharp-stengle-rates-asymmetric-odd-boundaries/PROOF.md) | W28.6 | ⬜ | [✓](../../review/reports/wave-28-6.md#5-prior-work) |
+| **371.** | [A uniform asymptotic for ordered edge-disjoint Cayley trees](../../partials/wave-43-5-disjoint-cayley-trees-uniform-asymptotics/PROOF.md) | W43.5 | ⚙️ | [✓](../../review/reports/wave-43-5.md#5-prior-work) |
+| **371.** | [Poisson windows for each fixed cycle rank in square-box percolation](../../partials/wave-47-8-percolation-fixed-cycle-rank-poisson/PROOF.md) | W47.8 | ⬜ | [✓](../../review/reports/wave-47-8.md#5-prior-work) |
 | | **Tier 12. Focused refinements** (2) | | | |
-| **439.** | [The pointwise sign of the odd-power cosine convolution](../../results/analysis-probability-and-optimization/wave-34-4-discrete-cosine-convolution-sign/PROOF.md) | W34.4 | ⚙️ | [✓](../../review/reports/wave-34-4.md#5-prior-work) |
-| **446.** | [Pair-labelled graphs with small local nonedge matchings](../../partials/wave-49-4-pair-labelled-graph-edge-bounds/PROOF.md) | W49.4 | ⚙️ | [✓](../../review/reports/wave-49-4.md#5-prior-work) |
+| **441.** | [The pointwise sign of the odd-power cosine convolution](../../results/analysis-probability-and-optimization/wave-34-4-discrete-cosine-convolution-sign/PROOF.md) | W34.4 | ⚙️ | [✓](../../review/reports/wave-34-4.md#5-prior-work) |
+| **448.** | [Pair-labelled graphs with small local nonedge matchings](../../partials/wave-49-4-pair-labelled-graph-edge-bounds/PROOF.md) | W49.4 | ⚙️ | [✓](../../review/reports/wave-49-4.md#5-prior-work) |
