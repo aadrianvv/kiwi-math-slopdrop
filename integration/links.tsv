@@ -1339,3 +1339,15 @@ results/analysis-probability-and-optimization/r409-olevskii-uniform-fourier-home
 projects/monadic-nip-orbits/EXPONENTIAL.md	3	PATCHES.md	projects/monadic-nip-orbits/PATCHES.md
 projects/monadic-nip-orbits/UNBOUNDED.md	3	EXPONENTIAL.md	projects/monadic-nip-orbits/EXPONENTIAL.md
 projects/monadic-nip-orbits/UNBOUNDED.md	3	PATCHES.md	projects/monadic-nip-orbits/PATCHES.md
+results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/PROOF.md	3	../../../review/reports/r410.md	review/reports/r410.md
+results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/SUPPORT.md	3	PROOF.md	results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/PROOF.md
+results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/SUPPORT.md	3	../r416-percolation-spectral-clustering/PROOF.md	results/analysis-probability-and-optimization/r416-percolation-spectral-clustering/PROOF.md
+results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/MINKOWSKI.md	3	PROOF.md	results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/PROOF.md
+results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/MINKOWSKI.md	3	SUPPORT.md	results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/SUPPORT.md
+results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/MINKOWSKI.md	3	../r398-triangular-one-arm/PROOF.md	results/analysis-probability-and-optimization/r398-triangular-one-arm/PROOF.md
+results/analysis-probability-and-optimization/r414-percolation-polar-sets/PROOF.md	3	../../../review/reports/r414.md	review/reports/r414.md
+results/analysis-probability-and-optimization/r414-percolation-polar-sets/PROOF.md	5	CAPACITY.md	results/analysis-probability-and-optimization/r414-percolation-polar-sets/CAPACITY.md
+results/analysis-probability-and-optimization/r414-percolation-polar-sets/PROOF.md	9	CAPACITY.md	results/analysis-probability-and-optimization/r414-percolation-polar-sets/CAPACITY.md
+results/analysis-probability-and-optimization/r414-percolation-polar-sets/PROOF.md	41	CAPACITY.md	results/analysis-probability-and-optimization/r414-percolation-polar-sets/CAPACITY.md
+results/analysis-probability-and-optimization/r414-percolation-polar-sets/PROOF.md	52	CAPACITY.md	results/analysis-probability-and-optimization/r414-percolation-polar-sets/CAPACITY.md
+results/analysis-probability-and-optimization/r416-percolation-spectral-clustering/PROOF.md	3	../../../review/reports/r416.md	review/reports/r416.md
