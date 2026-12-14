@@ -6,7 +6,7 @@
 $$
 \boxed{\qquad z\ll\nu(z)\ll z\qquad (0<z<1).\qquad}
 $$
-In particular the density exists at every threshold. The tail statement gives the order, not an asymptotic constant.
+In particular the density exists at every threshold. The tail statement in this draft gives the order. The separate [exact-tail companion](EXACT-TAIL.md) proposes a leading constant.
 
 R. R. Hall and G. Tenenbaum, *Divisors* (1988), Chapter 4, established existence of the limiting law. [G. Tenenbaum, *Some of Erdős’ unconventional problems in number theory, thirty-four years later* (2013), author version pp. 6–7, (15)](https://tenenb.perso.math.cnrs.fr/PPP/Erdos-100.pdf#page=7) records the bounds $z/\sqrt{\log(2/z)}\ll\nu(z)\ll z\log(2/z)$, asks to improve them and determine any discontinuities, and proves continuity at $1$. Our result addresses these two follow-up questions, not the original zero-limit conjecture in [Erdős Problem 448](https://www.erdosproblems.com/448), already disproved by [Erdős and Tenenbaum (1981)](https://tenenb.perso.math.cnrs.fr/PPP/structure-div.pdf). For comparison [Uyar's 2026 formalization note](https://aliuyar.dev/math/hall-tenenbaum-erdos-448-lean4/) concerns the earlier existence and upper-bound results. Switching to intervals $(2^k,2^{k+1}]$ does not change the law, as checked below.
 
