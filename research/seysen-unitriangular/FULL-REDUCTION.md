@@ -11,7 +11,7 @@ $$
 $$
  \boxed{\qquad S(B)\le C n^{1441} .\qquad}
 $$
-In particular the alternative measure $\sum_i\|b_i\|^2\|b_i^*\|^2$ is polynomially bounded as well. The [quantitative companion](EXPONENT-30.md) reduces the exponent to 30. The present text uses larger constants to illustrate the argument. The theorem is existential and does not assert a polynomial-time algorithm.
+In particular the alternative measure $\sum_i\|b_i\|^2\|b_i^*\|^2$ is polynomially bounded as well. The [quantitative companion](EXPONENT-30.md) reduces the exponent to 30 directly, and gives exponent 23 up to a polylogarithmic factor using the reverse Minkowski theorem. The present text uses larger constants to illustrate the argument. The theorem is existential and does not assert a polynomial-time algorithm.
 
 This addresses the [question on p. 5 of Bennett, Dadush and Stephens-Davidowitz][BDS5] whether a polynomial bound is possible, in place of [Seysen's][Sey] $n^{O(\log n)}$. We follow their separation into two problems. The companion [Polynomial conditioning for upper unitriangular matrices modulo integer shears](PROOF.md) supplies the triangular part. Here we find a flag with polynomial Gram–Schmidt decay, the other part. We give all details of the latter argument.
 

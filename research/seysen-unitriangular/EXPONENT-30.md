@@ -31,3 +31,17 @@ Use $B=32\sigma^{-3}$ for the first peel of each pair. The same choice $B'=(a_v/
 For each stable factor start at $\sigma_0=(n+1)^{-1}$ instead of $(n+1)^{-2}$. The normalized factor and its dual still have mass at most two: the shell estimate in §4 is bounded by $1+\sum_{j\ge1} 5^{nj}e^{-\pi j^2(n+1)^2}\le2$. Thus the recursive radius is at least $(n+1)^{-1}\exp(-2\sum_{j=1}^n1/j)\gg n^{-3}$. At a paired step $a_v\asymp \sigma^{-3}\sqrt h\ll n^{19/2}$ and $a_w\asymp a_v$, while the bounded-rank steps give lengths between constants times $\sigma$ and $\sigma^{-1}$. It follows that all lengths in each normalized stable factor lie in $[c n^{-19/2},C n^{19/2}]$.
 
 The stable-factor scales are nondecreasing. As in (15) the concatenated Gram–Schmidt lengths consequently have $\max_{a\le b}g_a/g_b\ll n^{19}$. The [same integer-shear construction](PROOF.md) multiplies the bound by at most $4n(n+1)^{10}$, giving the asserted exponent $30$. $\square$
+
+
+## A further bound using the reverse Minkowski theorem
+
+One can sharpen the conclusion to
+$$
+ \max_i\|b_i\|\,\|b_i^*\|\ll n^{23}(\log(n+2))^6 .
+$$
+For this version cite [Regev–Stephens-Davidowitz, Theorem 1.2 and Proposition 2.5(i)](https://arxiv.org/abs/1611.05979). A normalized stable factor and its dual are both stable, so both Gaussian mass bounds hold at the common starting radius
+$\sigma_0=\min\{2^{-13},1/[10(\log(n+2)+2)]\}$.
+
+In the modified peeling lemma, replace $\sigma\le1/h$ by $\sigma\le\min\{2^{-13},1/\log(h+2)\}$. The cutoff $2^{-13}$ ensures that the log-convex interpolation (6) has $M\ge52$ and the exponent $0.51h$ still works. The shell estimates, lower bound on $Z$, noncentral interval and changes of basis remain as above: they used only that $\sigma$ is bounded by a sufficiently small absolute constant there. In the central interval the error from $\theta_{X/B}(L^*)$ is now $O(\exp[-c\sigma^{-4}])$ by (5), which is $O(h^{-2})$ since $\sigma\le1/\log(h+2)$. This suffices in the displayed expectation bound. Both caps on $\sigma$ are preserved as rank decreases, since the radius decreases and the permitted upper bound increases.
+
+The smallest radius over the recursion is then $\gg n^{-2}/\log(n+2)$. Replace the normalized bounds on Gram–Schmidt lengths by $[c n^{-13/2}(\log(n+2))^{-3}, C n^{13/2}(\log(n+2))^{3}]$, since the large peeled lengths are $O(\sigma^{-3}\sqrt h)$ and the matched lengths contribute their reciprocals. Thus the ratio bound is $O(n^{13}(\log(n+2))^{6})$, and the same integer shears give the conclusion. This is a refinement in the same proof, not another conjecture resolution.
