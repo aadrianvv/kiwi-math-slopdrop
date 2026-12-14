@@ -15,4 +15,4 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 1. Signature results** (1) | | | |
 | **14.** | [Growth exponents in Erdős 983(ii) on prime supports](../../projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) | P16a | ✅ | [✓](../../review/reports/r015.md#5-prior-work) |
 | | **Tier 5. Major advances** (1) | | | |
-| **188.** | [Prime-support deletion thresholds near full density](../../projects/prime-supports-and-deletion-thresholds/p16b-deletion-thresholds.md) | P16b | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p16b) |
+| **194.** | [Prime-support deletion thresholds near full density](../../projects/prime-supports-and-deletion-thresholds/p16b-deletion-thresholds.md) | P16b | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p16b) |
