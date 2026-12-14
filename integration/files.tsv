@@ -544,3 +544,7 @@ results/analysis-probability-and-optimization/r424-brownian-web-cuts/PROOF.md	re
 results/analysis-probability-and-optimization/r426-kcip-low-density-mixing/PROOF.md	research/kcip-mixing/PROOF.md	R426	Primary	R426	750b312f75138b0e1d159d982cf586a470a6ea01
 results/analysis-probability-and-optimization/r426-kcip-low-density-mixing/PROFILE.md	research/kcip-mixing/PROFILE.md	R426	Supplement		671417f78f5ebc02b778ebdda19e26b5e101b6d0
 results/analysis-probability-and-optimization/r427-brownian-net-generator/PROOF.md	research/brownian-net-generator/PROOF.md	R427	Primary	R427	c21017fef3faf66cc330cf1e13868740078c2c4b
+results/posets-and-topology/r430-braunfeld-rate-two/PROOF.md	research/braunfeld-rate-two/PROOF.md	R430	Primary	R430	c27e09f5cd5a4628c134d45c06b5befd909a6641
+results/discrete-geometry-and-tilings/r431-balanced-colored-lefschetz/PROOF.md	research/balanced-colored-lefschetz/PROOF.md	R431	Primary	R431	f5a5dce20b84de5d1335a1026e254c7610f07633
+results/discrete-geometry-and-tilings/r432-cubical-quadratic-facets/PROOF.md	research/cubical-sphere-many-facets/QUADRATIC.md	R432	Primary	R432	a1215e6a2415ec1feebc2db7c1f5e5247428d509
+results/analysis-probability-and-optimization/r428-brownian-net-bubbles/PROOF.md	research/brownian-net-bubbles/PROOF.md	R428	Primary	R428	5836190b02b3b4c0faaecd76b0912eacd59b64f1
