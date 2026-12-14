@@ -1,5 +1,7 @@
 # Fluctuations, the slow diffusion, and the first correction in the supermarket model
 
+**Overlap correction.** R040 already gives the [scalar Gaussian limit](../../results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/CLT.md), the [rank-one profile and slow Ornstein–Uhlenbeck limit](../../results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/profile.md) with replacement. This draft overlaps those results. Its proposed extensions are moment convergence for the profile, an explicit first-order lattice-periodic bias, and the extension to sampling without replacement.
+
 **Research draft; companion to [the stationary profile proof](PROOF.md).**
 Use the model and all the notation of that proof. In particular
 $\epsilon=1-\lambda\to0$, $b=n\epsilon\to\infty$,

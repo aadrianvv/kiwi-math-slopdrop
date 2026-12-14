@@ -1,5 +1,7 @@
 # The stationary short-queue profile and the lattice window in the supermarket model
 
+**Overlap correction.** The with-replacement stationary profile, relative error bound and main consequences were already in this repository’s [R040](../../results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/PROOF.md). This manuscript is retained for comparison and as a self-contained basis for the [companion](FLUCTUATIONS.md); it is not counted as a new solution.
+
 **Research draft.** We address the stationary conjecture following
 Theorem 5 in §3 of
 [Eschenfeldt and Gamarnik (2016)](https://arxiv.org/pdf/1610.03522)
