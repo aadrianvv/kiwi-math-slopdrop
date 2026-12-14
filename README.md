@@ -467,7 +467,7 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **361.** | [Classifying triplets in random ordered hypermatchings](results/graphs-and-algorithms/wave-51-6-dudek-grytczuk-przybylo-rucinski-nonharmonious-triples/PROOF.md) | W51.6 | ⬜ | [✓](review/reports/wave-51-6.md#5-prior-work) |
 | **363.** | [Sharp discrepancy bounds for binary nested perfect necklaces](projects/discrepancy-of-digital-and-hybrid-sequences/p15f-perfect-necklaces.md) | P15f | ⬜ | - |
 | **364.** | [Periodic asymptotics for invariant sets of Ewens permutations](results/enumerative-combinatorics/r131-ewens-invariant-sets/PROOF.md) | R131 | ⬜ | - |
-| **365.** | [Quadratic failure near the symmetric rendezvous threshold](partials/r122-symmetric-rendezvous-at-the-deadline/PROOF.md) | R122 | ⬜ | - |
+| **365.** | [Quadratic failure near the symmetric rendezvous threshold](partials/r122-symmetric-rendezvous-at-the-deadline/PROOF.md) | R122 | ⬜ | [✓](review/reports/r122.md#5-prior-work) |
 | **366.** | [Negative coefficients for m > 4 in Andrews–El Bachraoui Problem 1](results/number-theory-and-additive/audit-1-1-andrews-el-bachraoui-open-problem-1/PROOF.md) | A.1.1 | 🟢 | [✓](review/reports/audit-1-1.md#5-prior-work) |
 | **367.** | [Intersections containing translates with logarithmic separation](partials/r111-separated-translates/PROOF.md) | R111 | ⬜ | - |
 | **368.** | [Extremal graphs for weighted adjacency spread](results/graphs-and-algorithms/r112-weighted-adjacency-spread/PROOF.md) | R112 | 🖥️ | - |
@@ -483,7 +483,7 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **377.** | [Exact positions of the unique Erdős–Szekeres subsequence](results/enumerative-combinatorics/wave-45-3-unique-erdos-szekeres-positions/PROOF.md) | W45.3 | ✅ | [✓](review/reports/wave-45-3.md#5-prior-work) |
 | **377.** | [The binomial-basis coefficients of nested binomials are log-concave](results/enumerative-combinatorics/wave-59-2-nested-binomial-log-concavity/PROOF.md) | W59.2 | ✅ | [✓](review/reports/wave-59-2.md#5-prior-work) |
 | **380.** | [Sharp simplex covering with collinear interior points and a weighted projection counterexample](results/discrete-geometry-and-tilings/r236-css-simplex-covering/PROOF.md) | R236 | ⬜ | [✓](review/reports/r236.md#5-prior-work) |
-| **381.** | [Sharp bounds for disjoint coverings with one repeated modulus](results/number-theory-and-additive/r142-one-repeated-modulus/PROOF.md) | R142 | ⚙️ | - |
+| **381.** | [Sharp bounds for disjoint coverings with one repeated modulus](results/number-theory-and-additive/r142-one-repeated-modulus/PROOF.md) | R142 | ⚙️ | [✓](review/reports/r142.md#5-prior-work) |
 | **382.** | [The unrestricted inducibility of Q4 is 1/2](results/graphs-and-algorithms/wave-4-3-q4-unrestricted-inducibility/PROOF.md) | W4.3 | ✅ | [✓](review/reports/wave-4-3.md#5-prior-work) |
 | **382.** | [The escaping local limits of every Fermat spiral](results/discrete-geometry-and-tilings/wave-14-2-fermat-spiral-chabauty-limits/PROOF.md) | W14.2 | ⚙️ | [✓](review/reports/wave-14-2.md#5-prior-work) |
 | **382.** | [Simple adjacency spectrum of Feigenbaum graphs at all levels n >= 2](results/graphs-and-algorithms/audit-2-5-feigenbaum-simple-spectrum/PROOF.md) | A.2.5 | ✅ | [✓](review/reports/audit-2-5.md#5-prior-work) |
@@ -506,7 +506,7 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **401.** | [The Feigenbaum empirical spectral distribution has a continuous limit](results/graphs-and-algorithms/wave-11-f-feigenbaum-spectral-limit/PROOF.md) | W11.F | ✅ | [✓](review/reports/wave-11-f.md#5-prior-work) |
 | **401.** | [The leading logarithm of the number of minimally strong digraphs](partials/wave-46-8-minimally-strong-digraph-log-asymptotics/PROOF.md) | W46.8 | ⚙️ | [✓](review/reports/wave-46-8.md#5-prior-work) |
 | **401.** | [First-cut obstructions for colorful convex partitions](projects/colorful-convex-partitions/06-three-group-obstruction-and-dimension-lift.md) | P1c | 🖥️ | [✓](review/reports/p1c.md#5-prior-work) |
-| **404.** | [The optimal symmetric rendezvous curve for deadlines just above one](partials/r132-first-interval-above-one-in-symmetric-rendezvous/PROOF.md) | R132 | ⬜ | - |
+| **404.** | [The optimal symmetric rendezvous curve for deadlines just above one](partials/r132-first-interval-above-one-in-symmetric-rendezvous/PROOF.md) | R132 | ⬜ | [✓](review/reports/r132.md#5-prior-work) |
 | **405.** | [Exact covering numbers for subspaces meeting a fixed flat](partials/r154-covering-subspaces-meeting-a-fixed-flat/PROOF.md) | R154 | ⬜ | - |
 | **406.** | [Exact planar specialty for every exceptional edge count](results/graphs-and-algorithms/wave-45-5-planar-specialty-question-24/PROOF.md) | W45.5 | 🟢 | [✓](review/reports/wave-45-5.md#5-prior-work) |
 | **407.** | [Avoiding abstract squares with planar constraint graphs](results/enumerative-combinatorics/wave-51-3-grytczuk-pawlik-pleszczynski-planar-abstract-squares/PROOF.md) | W51.3 | ⚙️ | [✓](review/reports/wave-51-3.md#5-prior-work) |
@@ -539,7 +539,7 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **434.** | [Draft: Maximal failure of total-variation convergence in a stable two-server queue](results/analysis-probability-and-optimization/r354-fcfs-foss-total-variation/PROOF.md) | R354 | ⬜ | - |
 | **435.** | [Partial draft: The sharp load-only guarantee for joining the shortest queue](partials/r355-foss-jsq/PROOF.md) | R355 | ⚙️ | - |
 | **436.** | [Draft: The sharp asymptotic price of Haar seeding for growing random balls](results/analysis-probability-and-optimization/r356-aldous-growing-balls-haar/PROOF.md) | R356 | ⬜ | - |
-| **437.** | [Draft: Sharp concentration at every minimizing law for growing random balls](results/analysis-probability-and-optimization/r357-aldous-optimal-seed-concentration/PROOF.md) | R357 | ⬜ | - |
+| **437.** | [Sharp concentration at every minimizing law for growing random balls](results/analysis-probability-and-optimization/r357-aldous-optimal-seed-concentration/PROOF.md) | R357 | ⬜ | [✓](review/reports/r357.md#5-prior-work) |
 | **438.** | [Draft: A minimal prime graph with nonminimal prime age](results/posets-and-topology/r358-oudrar-pouzet-zaguia-singular-prime/PROOF.md) | R358 | ⬜ | - |
 | **439.** | [Partial draft: Moments below 4.1 for gaps between squarefree numbers](partials/r359-squarefree-gap-moments/PROOF.md) | R359 | ⬜ | - |
 | **440.** | [Draft: A restricted Johnson–Mehl cover-time law for rectangular boxes](results/analysis-probability-and-optimization/r360-restricted-johnson-mehl-box/PROOF.md) | R360 | ⬜ | - |
@@ -633,7 +633,7 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **526.** | [Intersections containing groups of close translates](partials/r168-groups-of-close-translates/PROOF.md) | R168 | ⬜ | - |
 | **527.** | [A bounded poset with more negative Cartan eigenvalues](results/posets-and-topology/wave-37-1-cartan-inertia-negative-majority/PROOF.md) | W37.1 | 🖥️ | [✓](review/reports/wave-37-1.md#5-prior-work) |
 | **528.** | [Quartic benchmark: bound 88 and structural exclusion](projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-loopless-88-and-eight-cycles.md) | P3e | ⚙️ | [✓](review/reports/p3e.md#5-prior-work) |
-| **529.** | [Draft: The higher-dimensional Sylvester convex-position asymptotic](results/discrete-geometry-and-tilings/r321-barany-convex-position/PROOF.md) | R321 | ⬜ | - |
+| **529.** | [The higher-dimensional Sylvester convex-position asymptotic](results/discrete-geometry-and-tilings/r321-barany-convex-position/PROOF.md) | R321 | ⬜ | [✓](review/reports/r321.md#5-prior-work) |
 | **530.** | [Draft: Spherical limit shapes for isotropic Poisson cells with many facets](results/discrete-geometry-and-tilings/r322-bonnet-poisson-cells/PROOF.md) | R322 | ⬜ | - |
 | **531.** | [Draft: Sharp integral comparisons for nonnegative positive-definite functions](results/analysis-probability-and-optimization/r323-doubly-positive-intervals/PROOF.md) | R323 | ⬜ | - |
 | **532.** | [Draft: Averages and Gaussian fluctuations of coefficient norms of random polynomial products](results/analysis-probability-and-optimization/r324-montgomery-vorhauer-product-norms/PROOF.md) | R324 | ⬜ | - |
@@ -689,7 +689,7 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **577.** | [The smallest missing fringe subtree in a uniform unordered tree](self-posed/wave-46-6-universal-fringe-coverage-unordered-trees/PROOF.md) | W46.6 | ⚙️ | [✓](review/reports/wave-46-6.md#5-prior-work) |
 | **582.** | [Asymptotics for seaweeds of fixed index or fixed defect](partials/r182-seaweed-tails/PROOF.md) | R182 | ⬜ | - |
 | **583.** | [The greedy one-common-bit sequence is a permutation](results/enumerative-combinatorics/wave-60-2-one-common-bit-greedy-permutation/PROOF.md) | W60.2 | ⬜ | [✓](review/reports/wave-60-2.md#5-prior-work) |
-| **584.** | [Draft: Centrally symmetric three-polytope types without stationary volume product](results/discrete-geometry-and-tilings/r350-kuperberg-mahler-critical-points/PROOF.md) | R350 | ⬜ | - |
+| **584.** | [Centrally symmetric three-polytope types without stationary volume product](results/discrete-geometry-and-tilings/r350-kuperberg-mahler-critical-points/PROOF.md) | R350 | ⬜ | [✓](review/reports/r350.md#5-prior-work) |
 | **585.** | [Draft: An online batch strategy with optimal long-run cost](results/analysis-probability-and-optimization/r361-online-batch-clearing/PROOF.md) | R361 | ⬜ | - |
 | **586.** | [Partial draft: Tight BAR data need not determine stability or state-space collapse](partials/r378-bar-separation/PROOF.md) | R378 | ⬜ | - |
 | **587.** | [Partial draft: The first nonpositive Taylor coefficient at fixed factor count and total exponent](partials/r379-hall-positive-run/PROOF.md) | R379 | ⬜ | - |
@@ -888,7 +888,7 @@ Project titles open the full chapter lists. The final column links to the leadin
 **Literature and novelty**
 
 <!-- generated:review-status:begin -->
-**531 of 708** ranked contributions have a linked novelty assessment, including **20 of the top 20**. **177** have no linked assessment.
+**537 of 708** ranked contributions have a linked novelty assessment, including **20 of the top 20**. **171** have no linked assessment.
 <!-- generated:review-status:end -->
 
 A ✓ records a search for earlier work. It can lead to a known special case, a competing result or an unresolved priority question. The [literature notes](review/PRIOR-WORK.md#leading-results-and-related-work) describe the depth and limits of the searches. The [ledger](review/LEDGER.md) also preserves the original proof reports. AI assessments do not establish priority or constitute peer review.

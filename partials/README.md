@@ -37,14 +37,14 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **356.** | [Partial draft: Canonical arithmetic from unary equicardinality on sparse random graphs](../partials/r343-haber-shelah-sparse-arithmetic/PROOF.md) | R343 | ⬜ | - |
 | **360.** | [Partial draft: The exact three-row Heller constant and eventual quasi-linearity of simple column counts](../partials/r363-rank-three-modular-column-numbers/PROOF.md) | R363 | 🖥️ | - |
 | | **Tier 6. Strong general results** (24) | | | |
-| **365.** | [Quadratic failure near the symmetric rendezvous threshold](../partials/r122-symmetric-rendezvous-at-the-deadline/PROOF.md) | R122 | ⬜ | - |
+| **365.** | [Quadratic failure near the symmetric rendezvous threshold](../partials/r122-symmetric-rendezvous-at-the-deadline/PROOF.md) | R122 | ⬜ | [✓](../review/reports/r122.md#5-prior-work) |
 | **367.** | [Intersections containing translates with logarithmic separation](../partials/r111-separated-translates/PROOF.md) | R111 | ⬜ | - |
 | **372.** | [Uniform metric bounds for quadratic discrepancy in fixed dimension](../partials/r141-metric-quadratic-discrepancy/PROOF.md) | R141 | ⬜ | - |
 | **387.** | [Arithmetic-free quartic threshold for Wilf (draft)](../partials/wave-1-5-wilf-quartic-bound-draft/PROOF.md) | W1.5 | ⬜ | [✓](../review/reports/wave-1-5.md#5-prior-work) |
 | **395.** | [Strict log-concavity across the seaweed index range for large sizes](../partials/r148-seaweed-log-concavity/PROOF.md) | R148 | ⚙️ | - |
 | **397.** | [Log-free bounds for the diameter of sumset races](../partials/audit-b8-sumset-race-diameter-bounds/PROOF.md) | A.B8 | ⬜ | [✓](../review/reports/audit-b8.md#5-prior-work) |
 | **401.** | [The leading logarithm of the number of minimally strong digraphs](../partials/wave-46-8-minimally-strong-digraph-log-asymptotics/PROOF.md) | W46.8 | ⚙️ | [✓](../review/reports/wave-46-8.md#5-prior-work) |
-| **404.** | [The optimal symmetric rendezvous curve for deadlines just above one](../partials/r132-first-interval-above-one-in-symmetric-rendezvous/PROOF.md) | R132 | ⬜ | - |
+| **404.** | [The optimal symmetric rendezvous curve for deadlines just above one](../partials/r132-first-interval-above-one-in-symmetric-rendezvous/PROOF.md) | R132 | ⬜ | [✓](../review/reports/r132.md#5-prior-work) |
 | **405.** | [Exact covering numbers for subspaces meeting a fixed flat](../partials/r154-covering-subspaces-meeting-a-fixed-flat/PROOF.md) | R154 | ⬜ | - |
 | **408.** | [Carousel tournament inducibility within a universal factor](../partials/r127-carousel-tournaments/PROOF.md) | R127 | ⬜ | - |
 | **418.** | [Twelve edge deletions at the spectral Moore bipartiteness threshold](../partials/r151-spectral-moore-transition/PROOF.md) | R151 | ⬜ | - |
