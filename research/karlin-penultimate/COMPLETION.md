@@ -226,15 +226,15 @@ $$
 $$
 Indeed $t_c(2-d_c)=H(k+1)/(2k+1)$, so $F_0\le2.1\sqrt{k/H}$. For $r\ge50$, $D\ge0.98(n^2-k^2)$ and $d_c\ge k(k+1)/(2n^2)$, so in (13) the square root bounding the prefactor of $E(t_c)$ is at most $2.1/\sqrt{kH}$.
 
-### A small-order check
+### An analytic small-order bound
 
-For $3\le k\le5$, $12\le n\le80$ we instead use the bound $|Y|<1/5$ on the central region. Here are the precise finite tests, using the idea of Shadrin's Lemma 7.3. Every $x$ there lies between adjacent roots $\xi'\le x\le\xi$ of $T_n^{(k+1)}$. Their gap is at most one: this is immediate for equal signs or if one root is zero. For a pair straddling zero, symmetry and the equation at zero give $\sum_\xi 1/\xi^2=n^2-(k+1)^2$ over all $r-1$ roots, so the nearest positive root has square at most $1/(n+k+1)$. Now apply nodal comparison to $f(x+\lambda(y-\xi))$ with $\lambda=(1+x)/(1+\xi)$, and likewise to $\xi'$ with $\lambda=(1-x)/(1-\xi')$. Both rescalings are admissible on $[-1,1]$, and the smaller reciprocal dilation is at most $1+(\xi-\xi')/2\le3/2$ by weighted averaging.
+For $3\le k\le5$ and $n-k\ge6$ we have $|Y|<1/5$ throughout the central region. Every $x$ there lies between adjacent roots $\xi'\le x\le\xi$ of $T_n^{(k+1)}$. Their gap is at most one: this is immediate for equal signs or if one root is zero. For a pair straddling zero, symmetry and the equation at zero give $\sum_\xi 1/\xi^2=n^2-(k+1)^2$ over all $r-1$ roots, so the nearest positive root has square at most $1/(n+k+1)$. Now apply nodal comparison to $f(x+\lambda(y-\xi))$ with $\lambda=(1+x)/(1+\xi)$, and likewise to $\xi'$ with $\lambda=(1-x)/(1-\xi')$. Both rescalings are admissible on $[-1,1]$, and the smaller reciprocal dilation is at most $1+(\xi-\xi')/2\le3/2$ by weighted averaging.
 
-Put $q(x)=T_n^{(k)}(x)$, and use the same increasing energy $q^2+(1-x^2)(q')^2/(n^2-k^2)$ on $[0,1]$, even by parity. At
+By [Naidenov–Nikolov–Shadrin, Theorem 1.3](https://arxiv.org/pdf/1710.06120#page=3), the magnitude of the largest interior critical value of $T_n^{(k)}$, divided by $D_k=T_n^{(k)}(1)$, is at most
 $$
- x_0=1-c_k/n^2,\qquad (c_3,c_4,c_5)=(23,31,40)
+ \frac{1}{2k+1}\left(\frac{5}{k+5}\right)^2\frac{2+\sqrt{10}}5 .
 $$
-the replay checks that all Taylor coefficients of $q'$ at $x_0$ are positive, so $x_0$ lies past the last root. It checks that the energy there times $(3/2)^{2k}$ is less than $D_k^2/25$, as required.
+After nodal comparison and dilation, multiply this bound by $(3/2)^k$. Replacing $(2+\sqrt{10})/5$ by $1033/1000$ gives respective bounds below $0.195,0.180,0.179$, each strictly below $1/5$. The finite proof uses $1/5$ for $12\le n\le80$ and $3\le k\le5$.
 
 ## 5. Endpoint tests on the half-line
 
@@ -483,7 +483,7 @@ For every $7\le n<256$, $3\le k\le n-4$, $\min(k,n-k)<50$, the replay computes a
 
 * For $n\ge16$, $n\le80$, $r\le7$, take $b$ from (5) capped at $0.39,0.42,0.46$ according as $n<20$, $20\le n<50$, $n\ge50$, except that $(n,r)=(16,4)$ uses $b=0.39$. Set $d_0=0.999b$ for $r=4$ and $0.8b$ otherwise. Check (4) and the derivative-root test of §2. To check the latter, put $y_i=\min(b,2\sin^2(i\theta))-d_0/2$ for $0\le i\le n-2$. The elementary symmetric polynomials of degrees $0,\ldots,r-1$ of these signed numbers are the coefficients at degrees $n-1,\ldots,k$ of $P_b(d_0/2-X)$. The code computes these symmetric polynomials for **lower** rounded values of $y_i$ by multiplying $\prod(1+y_i X)$ up through degree $r-1$. Their strict positivity makes the $k$th derivative in $X$ positive for $X\ge0$ for the polynomial with those rounded roots, hence gives the required root comparison for the true roots by monotonicity from §2.
 * Otherwise, for $n\ge16$ and $k\ge25$ take the first choice in (5), checking $n(2b)^{n-1}<1$. In both collar cases the additional near estimate is the **second** entry of (9) plus (10).
-* For $k\ge25$ use (11) as an additional central estimate. For $3\le k\le5$ and $12\le n\le80$ check the bound $1/5$ in §4. In detail, the integer recurrence in function `nodal` computes the coefficients of $h^n T_n((g+X)/h)$, $h=n^2$, $g=h-c_k$. If $w,z$ are its $k$th and $(k+1)$st derivatives at zero then $w=h^{n-k}q(x_0)$, $z=h^{n-k-1}q'(x_0)$, giving exactly the energy comparison there.
+* For $k\ge25$ use (11) as an additional central estimate. For $3\le k\le5$ and $12\le n\le80$ use the analytic bound $1/5$ from §4.
 
 **Lower bounds.** For $7\le n\le15$ first try the same triples as in [the third terminal order proof](N-MINUS-THREE.md). For the triple $u<v<w$ in units of $10^{-6}$, form
 $$
@@ -509,6 +509,5 @@ Run `python3 checks/karlin-finite.py` with assertions enabled. The replay gives:
 | First strict success: (18) | 5,156 |
 | Additional collar checks by polynomial | 260 |
 | Additional collar checks by barrier | 13,430 |
-| Additional small-order nodal energy checks | 207 |
 
 In particular every residual pair has a strict contradiction to (3). Together with §6 this proves (2)'s strict comparison, hence (1) by the cases cited in §1.

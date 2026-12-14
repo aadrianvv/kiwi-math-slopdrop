@@ -118,26 +118,6 @@ def spline(n):
     assert (hi-lo)*2**(n-1) < 2*(32*10**6)**n
 
 # h^n T_n((g+X)/h)
-def nodal(n,k,D):
-    h=n*n
-    g=h-{3:23,4:31,5:40}[k]
-    u,v=[1],[g,1]
-    for _ in range(2,n+1):
-        w=[0]*(len(v)+1)
-        for i,z in enumerate(v):
-            w[i]+=2*g*z
-            w[i+1]+=2*z
-        for i,z in enumerate(u):
-            w[i]-=h*h*z
-        u,v=v,w
-    assert min(v[k+1:])>0
-    d=n*n-k*k
-    w=factorial(k)*v[k]
-    z=factorial(k+1)*v[k+1]
-    assert 25*9**k*(w*w*d+(h*h-g*g)*z*z)<4**k*(D*h**(n-k))**2*d
-    count['central nodal']+=1
-    return frac(1,5)
-
 def collar(n,k,r,A,s):
     b=frac(7,10)*A/(1+A/2)
     if n<=80 and r<=7:
@@ -178,7 +158,7 @@ def upper(n,k,r,A,s,D):
         near=small(near,frac(2,2*k+1)*(1+beta*t)*decay(rel(2)*t)+small(q,w))
     cen=frac(3,2*k+1)
     if 12<=n<=80 and k<=5:
-        cen=small(cen,nodal(n,k,D))
+        cen=small(cen,frac(1,5))
     if k>=25:
         z=1-(1-frac(k*(k+1),n*n)).root()
         t=B*z
