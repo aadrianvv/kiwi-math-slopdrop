@@ -17,8 +17,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **12.** | [A universal subsequence exponent for walks with fixed covariance](../../projects/monotone-subsequences-of-walks/p5d-fixed-covariance.md) | P5d | ✅ | [✓](../../review/reports/r006.md#5-prior-work) |
 | **16.** | [Strict dimension bounds for monotone sets of planar Brownian motion](../../projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md) | P5e | ✅ | [✓](../../review/reports/r008.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (3) | | | |
-| **52.** | [Three continuous walks contradict Mendonça’s subsequence prediction](../../projects/monotone-subsequences-of-walks/p5b-continuous-increments.md) | P5b | ✅ | [✓](../../review/reports/r010.md#5-prior-work) |
-| **66.** | [A subsequence limit law for recursive separable permutations](../../projects/monotone-subsequences-of-walks/p5g-separable-permutations.md) | P5g | ⬜ | [✓](../../review/reports/r013.md#5-prior-work) |
-| **77.** | [Increasing subsequence growth in the Pemantle–Peres walk](../../projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) | P5f | 🖥️ | [✓](../../review/PRIOR-WORK.md#novelty-p5f) |
+| **53.** | [Three continuous walks contradict Mendonça’s subsequence prediction](../../projects/monotone-subsequences-of-walks/p5b-continuous-increments.md) | P5b | ✅ | [✓](../../review/reports/r010.md#5-prior-work) |
+| **68.** | [A subsequence limit law for recursive separable permutations](../../projects/monotone-subsequences-of-walks/p5g-separable-permutations.md) | P5g | ⬜ | [✓](../../review/reports/r013.md#5-prior-work) |
+| **80.** | [Increasing subsequence growth in the Pemantle–Peres walk](../../projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) | P5f | 🖥️ | [✓](../../review/PRIOR-WORK.md#novelty-p5f) |
 | | **Tier 4. Flagships** (1) | | | |
-| **121.** | [Oscillating exponents for increasing subsequences of random walks](../../projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md) | P5c | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p5c) |
+| **126.** | [Oscillating exponents for increasing subsequences of random walks](../../projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md) | P5c | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p5c) |
