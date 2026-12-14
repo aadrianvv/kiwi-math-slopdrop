@@ -1088,3 +1088,15 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`PROOF.md`](../results/posets-and-topology/r455-thomas-binary-reducts/PROOF.md) — Primary
 - [`GRID.md`](../results/posets-and-topology/r455-thomas-binary-reducts/GRID.md) — Supplement
 - [`TRACE-LEMMAS.md`](../results/posets-and-topology/r455-thomas-binary-reducts/TRACE-LEMMAS.md) — Supplement
+
+## [R456](../results/analysis-probability-and-optimization/r456-olevskii-bounded-orthonormal/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r456-olevskii-bounded-orthonormal/PROOF.md) — Primary
+
+## [R457](../results/analysis-probability-and-optimization/r457-lebedev-u-products/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r457-lebedev-u-products/PROOF.md) — Primary
+
+## [R458](../results/analysis-probability-and-optimization/r458-lebedev-endpoint-decay/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r458-lebedev-endpoint-decay/PROOF.md) — Primary

@@ -13,5 +13,5 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (2) | | | |
-| **80.** | [Excursion counts and spacings in Eulerian circuits on transient tori](../../projects/eulerian-circuit-excursions/TORI.md) | P30a | ⬜ | [✓](../../review/reports/r453.md#5-prior-work) |
-| **154.** | [Shortest and longest root excursions in Eulerian circuits on the cube](../../projects/eulerian-circuit-excursions/CUBE.md) | P30b | ⬜ | [✓](../../review/reports/r425.md#5-prior-work) |
+| **81.** | [Excursion counts and spacings in Eulerian circuits on transient tori](../../projects/eulerian-circuit-excursions/TORI.md) | P30a | ⬜ | [✓](../../review/reports/r453.md#5-prior-work) |
+| **156.** | [Shortest and longest root excursions in Eulerian circuits on the cube](../../projects/eulerian-circuit-excursions/CUBE.md) | P30b | ⬜ | [✓](../../review/reports/r425.md#5-prior-work) |

@@ -580,3 +580,6 @@ results/posets-and-topology/r439-labelled-orbit-growth-spectrum/STRUCTURE.md	res
 results/posets-and-topology/r455-thomas-binary-reducts/PROOF.md	research/walsberg-binary-trace/THOMAS.md	R455	Primary	R455	7f3c7b398521cfae88e6301d3ea990f7b58dd3b6
 results/posets-and-topology/r455-thomas-binary-reducts/GRID.md	research/walsberg-binary-trace/GRID.md	R455	Supplement		e542e74dbff4a24ae4b133a007def40ae6be9cdb
 results/posets-and-topology/r455-thomas-binary-reducts/TRACE-LEMMAS.md	research/walsberg-binary-trace/PROOF.md	R455	Supplement		91edcfc894ef987205a0c5829a2249e820856a9e
+results/analysis-probability-and-optimization/r456-olevskii-bounded-orthonormal/PROOF.md	research/olevskii-bounded-orthonormal/PROOF.md	R456	Primary	R456	fe85c137af8ea9ab85ca58e712dba360c714fb4f
+results/analysis-probability-and-optimization/r457-lebedev-u-products/PROOF.md	research/lebedev-u-products/PROOF.md	R457	Primary	R457	202d650cb1f329bdd5d568ee1ce8e7830c1259a5
+results/analysis-probability-and-optimization/r458-lebedev-endpoint-decay/PROOF.md	research/lebedev-endpoint-decay/PROOF.md	R458	Primary	R458	8ffa9ed2b0387f12800ade980dd27fca872a74af

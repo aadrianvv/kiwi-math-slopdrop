@@ -15,4 +15,4 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 2. Landmark results** (1) | | | |
 | **47.** | [Dimension-only small-cap rigidity for convex floating bodies](../../projects/convex-floating-body-rigidity/UNIFORM.md) | P29a | ⬜ | [✓](../../review/reports/r449.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (1) | | | |
-| **89.** | [All-cut floating-body rigidity with orthogonal block symmetries](../../projects/convex-floating-body-rigidity/BLOCKS.md) | P29b | ⬜ | [✓](../../review/reports/r450.md#5-prior-work) |
+| **90.** | [All-cut floating-body rigidity with orthogonal block symmetries](../../projects/convex-floating-body-rigidity/BLOCKS.md) | P29b | ⬜ | [✓](../../review/reports/r450.md#5-prior-work) |
