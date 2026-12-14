@@ -1,6 +1,6 @@
 # Fourier control of the fixed-ratio divisor profiles
 
-**Companion to [A phase asymptotic for divisors in a fixed-ratio interval](PROOF.md)** (Part I). Proposed proof, pending independent review. All notation of Part I applies. We bound the possible oscillations in its asymptotic, without assuming that they are present.
+**Companion to [A phase asymptotic for divisors in a fixed-ratio interval](PROOF.md)** (Part I). Proposed proof, pending independent review. All notation of Part I applies. We bound the possible oscillations in its asymptotic, without assuming that they are present. The positive-hit kernel in §3 is also the kernel of [Green–Sawhney’s 2025 multiplication-table announcement](https://publications.mfo.de/bitstream/handle/mfo/4400/OWR_2025_51.pdf?sequence=1#page=25); its near-constancy there predates this draft. Here the kernel and its marked analogues are applied to the natural-density profiles of Part I, not claimed for the multiplication table.
 
 For a one-periodic function write $\overline F=\int_0^1 F(t)\,dt$. For every fixed $w>0$ we have
 $$
