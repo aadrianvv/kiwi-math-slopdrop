@@ -1,0 +1,5 @@
+cyclic words: {'AAB': -6, 'AAAB': -10, 'AAAAB': -14, 'AABAB': 10, 'AABABAB': -14}
+t = 1 : winding and Fourier bounds passed
+t = 1 : upper millionths 190505 9185
+t = 2 : winding and Fourier bounds passed
+t = 2 : upper millionths 528280 16199
