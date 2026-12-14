@@ -1044,6 +1044,11 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`DRIFT-ESTIMATES.md`](../results/analysis-probability-and-optimization/r438-fa1f-profile-speed/DRIFT-ESTIMATES.md) — Supplement
 - [`SPEED.md`](../results/analysis-probability-and-optimization/r438-fa1f-profile-speed/SPEED.md) — Supplement
 
+## [R439](../results/posets-and-topology/r439-labelled-orbit-growth-spectrum/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r439-labelled-orbit-growth-spectrum/PROOF.md) — Primary
+- [`STRUCTURE.md`](../results/posets-and-topology/r439-labelled-orbit-growth-spectrum/STRUCTURE.md) — Supplement
+
 ## [R441](../results/analysis-probability-and-optimization/r441-polynomial-second-order/PROOF.md)
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r441-polynomial-second-order/PROOF.md) — Primary
@@ -1077,3 +1082,9 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R454](../results/analysis-probability-and-optimization/r454-cbrw-palm-lineages/PROOF.md)
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r454-cbrw-palm-lineages/PROOF.md) — Primary
+
+## [R455](../results/posets-and-topology/r455-thomas-binary-reducts/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r455-thomas-binary-reducts/PROOF.md) — Primary
+- [`GRID.md`](../results/posets-and-topology/r455-thomas-binary-reducts/GRID.md) — Supplement
+- [`TRACE-LEMMAS.md`](../results/posets-and-topology/r455-thomas-binary-reducts/TRACE-LEMMAS.md) — Supplement
