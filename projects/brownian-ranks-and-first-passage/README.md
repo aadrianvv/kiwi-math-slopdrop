@@ -13,14 +13,14 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 2. Landmark results** (2) | | | |
-| **28.** | [The Brownian laggard exponent has a larger constant than predicted](../../projects/brownian-ranks-and-first-passage/p10a-laggard.md) | P10a | 🖥️ | [✓](../../review/reports/r014.md#5-prior-work) |
-| **34.** | [Scaling limits for Brownian rank persistence and leadership](../../projects/brownian-ranks-and-first-passage/p10c-rank-persistence.md) | P10c | ⬜ | [✓](../../review/reports/r016.md#5-prior-work) |
+| **30.** | [The Brownian laggard exponent has a larger constant than predicted](../../projects/brownian-ranks-and-first-passage/p10a-laggard.md) | P10a | 🖥️ | [✓](../../review/reports/r014.md#5-prior-work) |
+| **36.** | [Scaling limits for Brownian rank persistence and leadership](../../projects/brownian-ranks-and-first-passage/p10c-rank-persistence.md) | P10c | ⬜ | [✓](../../review/reports/r016.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (3) | | | |
-| **95.** | [The survival exponent for avoiding a high-dimensional orthant](../../projects/brownian-ranks-and-first-passage/p10d-orthant-hitting.md) | P10d | ⬜ | [✓](../../review/reports/r017.md#5-prior-work) |
-| **108.** | [Inversions of diffusing particles violate the predicted scaling law](../../projects/brownian-ranks-and-first-passage/p10g-inversions.md) | P10g | ⬜ | [✓](../../review/reports/r021.md#5-prior-work) |
-| **119.** | [The first reversal of Brownian particle order in large populations](../../projects/brownian-ranks-and-first-passage/p10h-reversal.md) | P10h | ⬜ | [✓](../../review/reports/r022.md#5-prior-work) |
+| **97.** | [The survival exponent for avoiding a high-dimensional orthant](../../projects/brownian-ranks-and-first-passage/p10d-orthant-hitting.md) | P10d | ⬜ | [✓](../../review/reports/r017.md#5-prior-work) |
+| **110.** | [Inversions of diffusing particles violate the predicted scaling law](../../projects/brownian-ranks-and-first-passage/p10g-inversions.md) | P10g | ⬜ | [✓](../../review/reports/r021.md#5-prior-work) |
+| **121.** | [The first reversal of Brownian particle order in large populations](../../projects/brownian-ranks-and-first-passage/p10h-reversal.md) | P10h | ⬜ | [✓](../../review/reports/r022.md#5-prior-work) |
 | | **Tier 4. Flagships** (2) | | | |
-| **199.** | [Brownian occupation times in a high-dimensional orthant](../../projects/brownian-ranks-and-first-passage/p10e-occupation-times.md) | P10e | ⬜ | [✓](../../review/reports/r058.md#5-prior-work) |
-| **208.** | [Brownian survival exponents for avoiding the bottom ranks](../../projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) | P10b | ⬜ | [✓](../../review/reports/r083.md#5-prior-work) |
+| **201.** | [Brownian occupation times in a high-dimensional orthant](../../projects/brownian-ranks-and-first-passage/p10e-occupation-times.md) | P10e | ⬜ | [✓](../../review/reports/r058.md#5-prior-work) |
+| **210.** | [Brownian survival exponents for avoiding the bottom ranks](../../projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) | P10b | ⬜ | [✓](../../review/reports/r083.md#5-prior-work) |
 | | **Tier 5. Major advances** (1) | | | |
-| **275.** | [Persistence of a positive majority of Brownian particles](../../projects/brownian-ranks-and-first-passage/p10f-majority.md) | P10f | ⬜ | - |
+| **277.** | [Persistence of a positive majority of Brownian particles](../../projects/brownian-ranks-and-first-passage/p10f-majority.md) | P10f | ⬜ | - |

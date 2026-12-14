@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 20** — 5 chapters.
+**Project rank 21** — 5 chapters.
 
 The ring-valued law unifies graphs and hypergraphs. Some extensions depend on the same mixing argument.
 
@@ -13,11 +13,11 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 4. Flagships** (1) | | | |
-| **155.** | [The residue law for perfect matching counts in random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | [✓](../../review/reports/r047.md#5-prior-work) |
+| **157.** | [The residue law for perfect matching counts in random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | [✓](../../review/reports/r047.md#5-prior-work) |
 | | **Tier 5. Major advances** (1) | | | |
-| **282.** | [Perfect matching counts modulo eight in random graphs](../../projects/random-matching-counts-modulo-integers/p14b-graph-matchings.md) | P14b | ⚙️ | - |
+| **284.** | [Perfect matching counts modulo eight in random graphs](../../projects/random-matching-counts-modulo-integers/p14b-graph-matchings.md) | P14b | ⚙️ | - |
 | | **Tier 6. Strong general results** (1) | | | |
-| **369.** | [The limiting law of a random binary permanent modulo eight](../../projects/random-matching-counts-modulo-integers/p14c-binary-permanent.md) | P14c | ⬜ | - |
+| **371.** | [The limiting law of a random binary permanent modulo eight](../../projects/random-matching-counts-modulo-integers/p14c-binary-permanent.md) | P14c | ⬜ | - |
 | | **Tier 7. Strong scoped advances** (2) | | | |
-| **423.** | [Random hypergraph matching counts with growing moduli](../../projects/random-matching-counts-modulo-integers/p14e-growing-moduli.md) | P14e | ⬜ | - |
-| **424.** | [Matching counts modulo fixed rings in sparser random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14d-sparse-inputs.md) | P14d | ⬜ | - |
+| **425.** | [Random hypergraph matching counts with growing moduli](../../projects/random-matching-counts-modulo-integers/p14e-growing-moduli.md) | P14e | ⬜ | - |
+| **426.** | [Matching counts modulo fixed rings in sparser random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14d-sparse-inputs.md) | P14d | ⬜ | - |

@@ -7,8 +7,8 @@ The counts below cover standalone results. Each field index also lists work on t
 | [Permutations, Words & Enumeration](enumerative-combinatorics/README.md) | 59 | 92 |
 | [Graphs, Algorithms & Games](graphs-and-algorithms/README.md) | 70 | 120 |
 | [Discrete Geometry & Tilings](discrete-geometry-and-tilings/README.md) | 58 | 108 |
-| [Posets, Set Systems & Topology](posets-and-topology/README.md) | 28 | 69 |
+| [Posets, Set Systems & Topology](posets-and-topology/README.md) | 28 | 71 |
 | [Number Theory & Additive Combinatorics](number-theory-and-additive/README.md) | 40 | 86 |
 | [Algebra & Coding](algebra-and-coding/README.md) | 23 | 51 |
 | [Analysis, Probability & Optimization](analysis-probability-and-optimization/README.md) | 75 | 137 |
-| **Total** | 353 | 663 |
+| **Total** | 353 | 665 |

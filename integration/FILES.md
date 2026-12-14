@@ -292,6 +292,12 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`p17c-shape-fluctuations.md`](../projects/high-dimensional-poisson-cells/p17c-shape-fluctuations.md) — Primary
 - [`supporting/poisson/poisson-prior.md`](../projects/high-dimensional-poisson-cells/supporting/poisson/poisson-prior.md) — Notes or data
 
+## [P25](../projects/monadic-nip-orbits/README.md)
+
+- [`EXPONENTIAL.md`](../projects/monadic-nip-orbits/EXPONENTIAL.md) — Primary
+- [`UNBOUNDED.md`](../projects/monadic-nip-orbits/UNBOUNDED.md) — Primary
+- [`PATCHES.md`](../projects/monadic-nip-orbits/PATCHES.md) — Supplement
+
 ## [R001](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md)
 
 - [`PROOF.md`](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) — Primary
