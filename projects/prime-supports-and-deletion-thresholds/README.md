@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 8** — 2 chapters.
+**Project rank 9** — 2 chapters.
 
 The cross-scale estimate for Erdős 983(ii) carries most of the weight. The deletion threshold addresses a related question.
 

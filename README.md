@@ -32,7 +32,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 
 ## Release Overview
 
-**492 ranked contributions** comprise **384 standalone entries** and **108 chapters** in **18 projects**.
+**492 ranked contributions** comprise **382 standalone entries** and **110 chapters** in **19 projects**.
 
 <!-- generated:overview:begin -->
 <table>
@@ -41,12 +41,12 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 <tr><th>Original<br>by GPT-6.2</th><th>Added<br>by Astra 6.3</th><th>Total</th></tr>
 </thead>
 <tbody>
-<tr><td><a href="#project-ranking"><b>Deep multi-theorem projects</b></a></td><td align="right">3</td><td align="right">15</td><td align="right"><b>18</b></td><td align="right">108</td></tr>
-<tr><td><a href="results/README.md"><b>Results on externally posed problems</b></a></td><td align="right">151</td><td align="right">87</td><td align="right"><b>238</b></td><td align="right">238</td></tr>
+<tr><td><a href="#project-ranking"><b>Deep multi-theorem projects</b></a></td><td align="right">3</td><td align="right">16</td><td align="right"><b>19</b></td><td align="right">110</td></tr>
+<tr><td><a href="results/README.md"><b>Results on externally posed problems</b></a></td><td align="right">151</td><td align="right">85</td><td align="right"><b>236</b></td><td align="right">236</td></tr>
 <tr><td><a href="bijections-and-methods/README.md"><b>Requested proofs, bijections and algorithms</b></a></td><td align="right">16</td><td align="right">1</td><td align="right"><b>17</b></td><td align="right">17</td></tr>
 <tr><td><a href="partials/README.md"><b>Partial theorems</b></a></td><td align="right">40</td><td align="right">42</td><td align="right"><b>82</b></td><td align="right">82</td></tr>
 <tr><td><a href="self-posed/README.md"><b>Self-posed follow-ups</b></a></td><td align="right">31</td><td align="right">16</td><td align="right"><b>47</b></td><td align="right">47</td></tr>
-<tr><td><a href="#all-results-by-rank"><b>Total</b></a></td><td align="right">241</td><td align="right">161</td><td align="right"><b>402</b></td><td align="right">492</td></tr>
+<tr><td><a href="#all-results-by-rank"><b>Total</b></a></td><td align="right">241</td><td align="right">160</td><td align="right"><b>401</b></td><td align="right">492</td></tr>
 </tbody>
 </table>
 <!-- generated:overview:end -->
@@ -616,12 +616,12 @@ Each field covers both collections, including project chapters, partial results 
 |---|---:|---:|---:|---:|---:|---:|
 | [**Permutations, Words & Enumeration**](results/enumerative-combinatorics/README.md) | 56 | 7 | 10 | 15 | 1 | **89** |
 | [**Graphs, Algorithms & Games**](results/graphs-and-algorithms/README.md) | 56 | 2 | 26 | 9 | 9 | **102** |
-| [**Discrete Geometry & Tilings**](results/discrete-geometry-and-tilings/README.md) | 37 | 3 | 9 | 5 | 18 | **72** |
+| [**Discrete Geometry & Tilings**](results/discrete-geometry-and-tilings/README.md) | 35 | 3 | 9 | 5 | 20 | **72** |
 | [**Posets, Set Systems & Topology**](results/posets-and-topology/README.md) | 17 | 3 | 11 | 4 | 20 | **55** |
 | [**Number Theory & Additive Combinatorics**](results/number-theory-and-additive/README.md) | 25 | 1 | 11 | 3 | 19 | **59** |
 | [**Algebra & Coding**](results/algebra-and-coding/README.md) | 17 | 1 | 7 | 6 | 11 | **42** |
 | [**Analysis, Probability & Optimization**](results/analysis-probability-and-optimization/README.md) | 30 | 0 | 8 | 5 | 30 | **73** |
-| **Total** | 238 | 17 | 82 | 47 | 108 | **492** |
+| **Total** | 236 | 17 | 82 | 47 | 110 | **492** |
 <!-- generated:fields:end -->
 
 ---
@@ -635,22 +635,23 @@ Project titles open the full chapter lists. The final column links to the leadin
 |---|---|---:|---:|
 | **1.** [**Monotone subsequences of walks**](projects/monotone-subsequences-of-walks/README.md) | [P5](projects/monotone-subsequences-of-walks/README.md) | 7 | [P5a](projects/monotone-subsequences-of-walks/p5a-centered-walks.md) (#3) |
 | **2.** [**Fractional Brownian persistence and conditioning**](projects/fractional-brownian-persistence-and-conditioning/README.md) | [P4](projects/fractional-brownian-persistence-and-conditioning/README.md) | 11 | [P4a](projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) (#15) |
-| **3.** [**Linear extensions and order polytopes**](projects/linear-extensions-and-order-polytopes/README.md) | [P6](projects/linear-extensions-and-order-polytopes/README.md) | 10 | [P6a](projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) (#13) |
-| **4.** [**Random sandpiles and Smith laws**](projects/random-sandpiles-and-smith-laws/README.md) | [P8](projects/random-sandpiles-and-smith-laws/README.md) | 5 | [P8a](projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md) (#23) |
-| **4.** [**Brownian ranks and first passage**](projects/brownian-ranks-and-first-passage/README.md) | [P10](projects/brownian-ranks-and-first-passage/README.md) | 8 | [P10a](projects/brownian-ranks-and-first-passage/p10a-laggard.md) (#19) |
-| **6.** [**Input-queued switches: scheduling and heavy traffic**](projects/input-queued-switches/README.md) | [P18](projects/input-queued-switches/README.md) | 2 | [R223](results/analysis-probability-and-optimization/r223-input-switch-optimal-scaling/PROOF.md) (#26) |
-| **7.** [**Extremal booksize**](projects/extremal-booksize/README.md) | [P7](projects/extremal-booksize/README.md) | 9 | [P7a](projects/extremal-booksize/p7a-linear-deficit.md) (#27) |
-| **8.** [**Prime supports and deletion thresholds**](projects/prime-supports-and-deletion-thresholds/README.md) | [P16](projects/prime-supports-and-deletion-thresholds/README.md) | 2 | [P16a](projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) (#14) |
-| **8.** [**Discrepancy of digital and hybrid sequences**](projects/discrepancy-of-digital-and-hybrid-sequences/README.md) | [P15](projects/discrepancy-of-digital-and-hybrid-sequences/README.md) | 7 | [P15c](projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) (#28) |
-| **10.** [**Sárközy–Sós representation counts**](projects/sarkozy-sos-problem-7-1/README.md) | [P3](projects/sarkozy-sos-problem-7-1/README.md) | 7 | [P3a](projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) (#43) |
-| **11.** [**Divisors in intervals**](projects/divisors-in-intervals/README.md) | [P11](projects/divisors-in-intervals/README.md) | 4 | [P11a](projects/divisors-in-intervals/p11a-eleven-divisors.md) (#33) |
-| **11.** [**Quantitative Helly numbers**](projects/quantitative-helly-numbers/README.md) | [P9](projects/quantitative-helly-numbers/README.md) | 5 | [P9a](projects/quantitative-helly-numbers/p9a-uniform-bound.md) (#32) |
-| **13.** [**Random polynomial critical points**](projects/random-polynomial-critical-points/README.md) | [P12](projects/random-polynomial-critical-points/README.md) | 2 | [P12a](projects/random-polynomial-critical-points/p12a-root-pairing.md) (#56) |
-| **14.** [**Random matching counts modulo integers**](projects/random-matching-counts-modulo-integers/README.md) | [P14](projects/random-matching-counts-modulo-integers/README.md) | 5 | [P14a](projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) (#87) |
-| **14.** [**Colorful convex partitions**](projects/colorful-convex-partitions/README.md) | [P1](projects/colorful-convex-partitions/README.md) | 7 | [P1a](projects/colorful-convex-partitions/02-prime-groups.md) (#84) |
-| **16.** [**Speyer coefficients and Panzer identities**](projects/speyer-g-polynomial-and-panzer-n2/README.md) | [P2](projects/speyer-g-polynomial-and-panzer-n2/README.md) | 11 | [P2a](projects/speyer-g-polynomial-and-panzer-n2/proofs/quadratic.md) (#98) |
-| **17.** [**High dimensional Poisson cells**](projects/high-dimensional-poisson-cells/README.md) | [P17](projects/high-dimensional-poisson-cells/README.md) | 3 | [P17a](projects/high-dimensional-poisson-cells/p17a-zero-cell.md) (#129) |
-| **17.** [**Coplanarity on smooth manifolds**](projects/coplanarity-on-smooth-manifolds/README.md) | [P13](projects/coplanarity-on-smooth-manifolds/README.md) | 3 | [P13a](projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) (#106) |
+| **3.** [**Random convex hulls: variance and asymptotic expansions**](projects/random-convex-hulls/README.md) | [P19](projects/random-convex-hulls/README.md) | 2 | [R191](results/discrete-geometry-and-tilings/r191-barany-reitzner-variance/PROOF.md) (#4) |
+| **4.** [**Linear extensions and order polytopes**](projects/linear-extensions-and-order-polytopes/README.md) | [P6](projects/linear-extensions-and-order-polytopes/README.md) | 10 | [P6a](projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) (#13) |
+| **5.** [**Random sandpiles and Smith laws**](projects/random-sandpiles-and-smith-laws/README.md) | [P8](projects/random-sandpiles-and-smith-laws/README.md) | 5 | [P8a](projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md) (#23) |
+| **5.** [**Brownian ranks and first passage**](projects/brownian-ranks-and-first-passage/README.md) | [P10](projects/brownian-ranks-and-first-passage/README.md) | 8 | [P10a](projects/brownian-ranks-and-first-passage/p10a-laggard.md) (#19) |
+| **7.** [**Input-queued switches: scheduling and heavy traffic**](projects/input-queued-switches/README.md) | [P18](projects/input-queued-switches/README.md) | 2 | [R223](results/analysis-probability-and-optimization/r223-input-switch-optimal-scaling/PROOF.md) (#26) |
+| **8.** [**Extremal booksize**](projects/extremal-booksize/README.md) | [P7](projects/extremal-booksize/README.md) | 9 | [P7a](projects/extremal-booksize/p7a-linear-deficit.md) (#27) |
+| **9.** [**Prime supports and deletion thresholds**](projects/prime-supports-and-deletion-thresholds/README.md) | [P16](projects/prime-supports-and-deletion-thresholds/README.md) | 2 | [P16a](projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) (#14) |
+| **9.** [**Discrepancy of digital and hybrid sequences**](projects/discrepancy-of-digital-and-hybrid-sequences/README.md) | [P15](projects/discrepancy-of-digital-and-hybrid-sequences/README.md) | 7 | [P15c](projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) (#28) |
+| **11.** [**Sárközy–Sós representation counts**](projects/sarkozy-sos-problem-7-1/README.md) | [P3](projects/sarkozy-sos-problem-7-1/README.md) | 7 | [P3a](projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) (#43) |
+| **12.** [**Divisors in intervals**](projects/divisors-in-intervals/README.md) | [P11](projects/divisors-in-intervals/README.md) | 4 | [P11a](projects/divisors-in-intervals/p11a-eleven-divisors.md) (#33) |
+| **12.** [**Quantitative Helly numbers**](projects/quantitative-helly-numbers/README.md) | [P9](projects/quantitative-helly-numbers/README.md) | 5 | [P9a](projects/quantitative-helly-numbers/p9a-uniform-bound.md) (#32) |
+| **14.** [**Random polynomial critical points**](projects/random-polynomial-critical-points/README.md) | [P12](projects/random-polynomial-critical-points/README.md) | 2 | [P12a](projects/random-polynomial-critical-points/p12a-root-pairing.md) (#56) |
+| **15.** [**Random matching counts modulo integers**](projects/random-matching-counts-modulo-integers/README.md) | [P14](projects/random-matching-counts-modulo-integers/README.md) | 5 | [P14a](projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) (#87) |
+| **15.** [**Colorful convex partitions**](projects/colorful-convex-partitions/README.md) | [P1](projects/colorful-convex-partitions/README.md) | 7 | [P1a](projects/colorful-convex-partitions/02-prime-groups.md) (#84) |
+| **17.** [**Speyer coefficients and Panzer identities**](projects/speyer-g-polynomial-and-panzer-n2/README.md) | [P2](projects/speyer-g-polynomial-and-panzer-n2/README.md) | 11 | [P2a](projects/speyer-g-polynomial-and-panzer-n2/proofs/quadratic.md) (#98) |
+| **18.** [**High dimensional Poisson cells**](projects/high-dimensional-poisson-cells/README.md) | [P17](projects/high-dimensional-poisson-cells/README.md) | 3 | [P17a](projects/high-dimensional-poisson-cells/p17a-zero-cell.md) (#129) |
+| **18.** [**Coplanarity on smooth manifolds**](projects/coplanarity-on-smooth-manifolds/README.md) | [P13](projects/coplanarity-on-smooth-manifolds/README.md) | 3 | [P13a](projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) (#106) |
 <!-- generated:projects:end -->
 
 ---

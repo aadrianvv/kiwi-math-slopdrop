@@ -1,19 +1,20 @@
 rank	id	title	reason
 1	P5	Monotone subsequences of walks	The sharp one-dimensional orders and the multidimensional correspondence stand independently. The oscillating examples also show the limit of the first theorem.
 2	P4	Fractional Brownian persistence and conditioning	Complementary-index asymmetry and a power-saving survival law address distinct questions. Conditioning and endpoint laws strengthen the case without multiplying the credit for the method.
-3	P6	Linear extensions and order polytopes	Both density extremals and the sparse Fishburn–Trotter regime, with a connection to graph volumes, cover substantially different scales.
-4	P8	Random sandpiles and Smith laws	The threshold group law extends to joint laws at a stopping time. The bipartite case adds the missing prime.
-4	P10	Brownian ranks and first passage	Rank persistence and the laggard exponent correct different predictions. The rare-event analysis of orthant hitting adds a separate regime.
-6	P18	Input-queued switches: scheduling and heavy traffic	The optimal policy bound lets size and load vary together. The stationary law instead fixes the switch size and the MaxWeight policy, and takes the load to one.
-7	P7	Extremal booksize	The deficit transitions, Edwards equality cases and higher Turán thresholds go beyond one formula. Several chapters nevertheless build on the same booksize estimates.
-8	P16	Prime supports and deletion thresholds	The cross-scale estimate for Erdős 983(ii) carries most of the weight. The deletion threshold addresses a related question.
-8	P15	Discrepancy of digital and hybrid sequences	The arbitrary-matrix lower bound and finite confidence estimates cover different aspects of digital discrepancy.
-10	P3	Sárközy–Sós representation counts	The positive-weight necessity theorem and attainable constants lead. Signed cases add scope under distinct restrictions.
-11	P11	Divisors in intervals	A counterexample at eleven divisors, replacement estimates for long windows, and exact multiplicity profiles for fixed ratios.
-11	P9	Quantitative Helly numbers	Uniform control in dimension and point count gains value from exact regimes. The exact general function remains unknown here.
-13	P12	Random polynomial critical points	Pairing and fluctuation laws separate the conjectured behavior of roots from a numerical Gaussian prediction.
-14	P14	Random matching counts modulo integers	The ring-valued law unifies graphs and hypergraphs. Some extensions depend on the same mixing argument.
-14	P1	Colorful convex partitions	Prime-group profiles and further composite cases give a substantial partial result. The general composite problem remains.
-16	P2	Speyer coefficients and Panzer identities	Quadratic positivity in all ranks and special graph identities have independent value.
-17	P17	High dimensional Poisson cells	Three complementary limit theorems describe the zero cell, typical cell and shape fluctuations in high dimension.
-17	P13	Coplanarity on smooth manifolds	Forced coplanarity in dimension five complements a local result in higher dimensions and an explicit four-dimensional example.
+3	P19	Random convex hulls: variance and asymptotic expansions	Wet-part bounds give the order of the variances for every convex body. For a fixed polytope, the expansion identifies their leading constants and lower logarithmic terms.
+4	P6	Linear extensions and order polytopes	Both density extremals and the sparse Fishburn–Trotter regime, with a connection to graph volumes, cover substantially different scales.
+5	P8	Random sandpiles and Smith laws	The threshold group law extends to joint laws at a stopping time. The bipartite case adds the missing prime.
+5	P10	Brownian ranks and first passage	Rank persistence and the laggard exponent correct different predictions. The rare-event analysis of orthant hitting adds a separate regime.
+7	P18	Input-queued switches: scheduling and heavy traffic	The optimal policy bound lets size and load vary together. The stationary law instead fixes the switch size and the MaxWeight policy, and takes the load to one.
+8	P7	Extremal booksize	The deficit transitions, Edwards equality cases and higher Turán thresholds go beyond one formula. Several chapters nevertheless build on the same booksize estimates.
+9	P16	Prime supports and deletion thresholds	The cross-scale estimate for Erdős 983(ii) carries most of the weight. The deletion threshold addresses a related question.
+9	P15	Discrepancy of digital and hybrid sequences	The arbitrary-matrix lower bound and finite confidence estimates cover different aspects of digital discrepancy.
+11	P3	Sárközy–Sós representation counts	The positive-weight necessity theorem and attainable constants lead. Signed cases add scope under distinct restrictions.
+12	P11	Divisors in intervals	A counterexample at eleven divisors, replacement estimates for long windows, and exact multiplicity profiles for fixed ratios.
+12	P9	Quantitative Helly numbers	Uniform control in dimension and point count gains value from exact regimes. The exact general function remains unknown here.
+14	P12	Random polynomial critical points	Pairing and fluctuation laws separate the conjectured behavior of roots from a numerical Gaussian prediction.
+15	P14	Random matching counts modulo integers	The ring-valued law unifies graphs and hypergraphs. Some extensions depend on the same mixing argument.
+15	P1	Colorful convex partitions	Prime-group profiles and further composite cases give a substantial partial result. The general composite problem remains.
+17	P2	Speyer coefficients and Panzer identities	Quadratic positivity in all ranks and special graph identities have independent value.
+18	P17	High dimensional Poisson cells	Three complementary limit theorems describe the zero cell, typical cell and shape fluctuations in high dimension.
+18	P13	Coplanarity on smooth manifolds	Forced coplanarity in dimension five complements a local result in higher dimensions and an explicit four-dimensional example.

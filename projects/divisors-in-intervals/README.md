@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 11** — 4 chapters.
+**Project rank 12** — 4 chapters.
 
 A counterexample at eleven divisors, replacement estimates for long windows, and exact multiplicity profiles for fixed ratios.
 

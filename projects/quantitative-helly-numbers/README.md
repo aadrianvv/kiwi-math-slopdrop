@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 11** — 5 chapters.
+**Project rank 12** — 5 chapters.
 
 Uniform control in dimension and point count gains value from exact regimes. The exact general function remains unknown here.
 

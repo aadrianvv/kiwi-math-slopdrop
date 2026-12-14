@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 6** — 2 chapters.
+**Project rank 7** — 2 chapters.
 
 The optimal policy bound lets size and load vary together. The stationary law instead fixes the switch size and the MaxWeight policy, and takes the load to one.
 

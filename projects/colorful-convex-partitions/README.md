@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 14** — 7 chapters.
+**Project rank 15** — 7 chapters.
 
 Prime-group profiles and further composite cases give a substantial partial result. The general composite problem remains.
 
