@@ -107,7 +107,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **516.** | [Regular polygons in centered polygonal grids](../../results/discrete-geometry-and-tilings/wave-52-6-centered-n-gon-regular-subpolygons/PROOF.md) | W52.6 | ⬜ | [✓](../../review/reports/wave-52-6.md#5-prior-work) |
 | **521.** | [Positivity tests for weighted Ehrhart series in corank one](../../partials/r174-weighted-ehrhart-series/PROOF.md) | R174 | ⚙️ | - |
 | **523.** | [Stock conditions, supercell rounding and bridge criteria](../../projects/colorful-convex-partitions/21-remainder-closure.md) | P1e | ⚙️ | [✓](../../review/reports/p1e.md#5-prior-work) |
-| **529.** | [Draft: The higher-dimensional Sylvester convex-position asymptotic](../../results/discrete-geometry-and-tilings/r321-barany-convex-position/PROOF.md) | R321 | ⬜ | - |
+| **529.** | [The higher-dimensional Sylvester convex-position asymptotic](../../results/discrete-geometry-and-tilings/r321-barany-convex-position/PROOF.md) | R321 | ⬜ | [✓](../../review/reports/r321.md#5-prior-work) |
 | **530.** | [Draft: Spherical limit shapes for isotropic Poisson cells with many facets](../../results/discrete-geometry-and-tilings/r322-bonnet-poisson-cells/PROOF.md) | R322 | ⬜ | - |
 | **534.** | [Draft: Tverberg numbers in point-separable convexity spaces](../../results/discrete-geometry-and-tilings/r275-tverberg-s3/PROOF.md) | R275 | ⬜ | - |
 | | **Tier 9. Substantial contributions** (9) | | | |
@@ -119,7 +119,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **566.** | [Minimum volume and second-dilation bounds for empty simplices](../../self-posed/wave-51-8-empty-simplex-second-dilate-minimum/PROOF.md) | W51.8 | ⚙️ | [✓](../../review/reports/wave-51-8.md#5-prior-work) |
 | **570.** | [The exact clumsy free packing number of every L-polyomino](../../results/discrete-geometry-and-tilings/wave-52-2-finite-free-l-classification/PROOF.md) | W52.2 | 🖥️ | [✓](../../review/reports/wave-52-2.md#5-prior-work) |
 | **570.** | [The exact clumsy free packing number of every T-polyomino](../../results/discrete-geometry-and-tilings/wave-52-3-finite-free-t-classification/PROOF.md) | W52.3 | 🖥️ | [✓](../../review/reports/wave-52-3.md#5-prior-work) |
-| **584.** | [Draft: Centrally symmetric three-polytope types without stationary volume product](../../results/discrete-geometry-and-tilings/r350-kuperberg-mahler-critical-points/PROOF.md) | R350 | ⬜ | - |
+| **584.** | [Centrally symmetric three-polytope types without stationary volume product](../../results/discrete-geometry-and-tilings/r350-kuperberg-mahler-critical-points/PROOF.md) | R350 | ⬜ | [✓](../../review/reports/r350.md#5-prior-work) |
 | | **Tier 10. Solid scoped contributions** (4) | | | |
 | **595.** | [The specified dodecahedral tiling of Euclidean space is impossible](../../bijections-and-methods/wave-55-4-dodecahedral-tiling-spherical-remetricization/PROOF.md) | W55.4 | ⬜ | [✓](../../review/reports/wave-55-4.md#5-prior-work) |
 | **606.** | [Local complexity of triangle-seeded Ammann–Beenker iterates](../../results/discrete-geometry-and-tilings/wave-53-5-ammann-beenker-uniform-flc/PROOF.md) | W53.5 | ⬜ | [✓](../../review/reports/wave-53-5.md#5-prior-work) |

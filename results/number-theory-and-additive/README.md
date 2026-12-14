@@ -56,7 +56,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **363.** | [Sharp discrepancy bounds for binary nested perfect necklaces](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15f-perfect-necklaces.md) | P15f | ⬜ | - |
 | **366.** | [Negative coefficients for m > 4 in Andrews–El Bachraoui Problem 1](../../results/number-theory-and-additive/audit-1-1-andrews-el-bachraoui-open-problem-1/PROOF.md) | A.1.1 | 🟢 | [✓](../../review/reports/audit-1-1.md#5-prior-work) |
 | **372.** | [Uniform metric bounds for quadratic discrepancy in fixed dimension](../../partials/r141-metric-quadratic-discrepancy/PROOF.md) | R141 | ⬜ | - |
-| **381.** | [Sharp bounds for disjoint coverings with one repeated modulus](../../results/number-theory-and-additive/r142-one-repeated-modulus/PROOF.md) | R142 | ⚙️ | - |
+| **381.** | [Sharp bounds for disjoint coverings with one repeated modulus](../../results/number-theory-and-additive/r142-one-repeated-modulus/PROOF.md) | R142 | ⚙️ | [✓](../../review/reports/r142.md#5-prior-work) |
 | **386.** | [Microscopic Poisson statistics can miss anomalies at larger scales](../../results/number-theory-and-additive/r144-inhomogeneous-poisson-correlations/PROOF.md) | R144 | ⬜ | [✓](../../review/reports/r144.md#5-prior-work) |
 | **387.** | [Arithmetic-free quartic threshold for Wilf (draft)](../../partials/wave-1-5-wilf-quartic-bound-draft/PROOF.md) | W1.5 | ⬜ | [✓](../../review/reports/wave-1-5.md#5-prior-work) |
 | **392.** | [Improved discrepancy bounds for Hammersley–lattice point sets](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md#5-a-finite-corollary) | P15e | ⬜ | - |

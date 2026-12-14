@@ -131,18 +131,18 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **342.** | [Draft: A common variational limit for online random-weight spanning trees](../../results/analysis-probability-and-optimization/r325-online-mst/PROOF.md) | R325 | 🖥️ | - |
 | **358.** | [Draft: A shy reflected Brownian coupling with no fixed rigid realization](../../results/analysis-probability-and-optimization/r346-shy-reflected-brownian-coupling/PROOF.md) | R346 | ⚙️ | - |
 | | **Tier 6. Strong general results** (15) | | | |
-| **365.** | [Quadratic failure near the symmetric rendezvous threshold](../../partials/r122-symmetric-rendezvous-at-the-deadline/PROOF.md) | R122 | ⬜ | - |
+| **365.** | [Quadratic failure near the symmetric rendezvous threshold](../../partials/r122-symmetric-rendezvous-at-the-deadline/PROOF.md) | R122 | ⬜ | [✓](../../review/reports/r122.md#5-prior-work) |
 | **373.** | [Escape from singularity in the incremental random-matrix walk](../../results/analysis-probability-and-optimization/wave-42-2-random-matrix-walk-singularity/PROOF.md) | W42.2 | ⚙️ | [✓](../../review/reports/wave-42-2.md#5-prior-work) |
 | **376.** | [From expected prefix discrepancy to terminal failure probabilities](../../results/analysis-probability-and-optimization/r124-terminal-discrepancy/PROOF.md) | R124 | ⬜ | - |
 | **385.** | [Divergence rates for optimal expected rank loss in secretary problems](../../self-posed/r145-divergence-rates-for-secretary-losses/PROOF.md) | R145 | ⬜ | - |
 | **391.** | [Two asymptotic regimes for Stanley’s alternating-block subsequences](../../results/analysis-probability-and-optimization/wave-60-7-mo210098-stanley-crossover/PROOF.md) | W60.7 | ⚙️ | [✓](../../review/reports/wave-60-7.md#5-prior-work) |
 | **397.** | [The sharp worst-case norm of a compressed random permutation](../../results/analysis-probability-and-optimization/wave-42-6-random-permutation-compression/PROOF.md) | W42.6 | ✅ | [✓](../../review/reports/wave-42-6.md#5-prior-work) |
-| **404.** | [The optimal symmetric rendezvous curve for deadlines just above one](../../partials/r132-first-interval-above-one-in-symmetric-rendezvous/PROOF.md) | R132 | ⬜ | - |
+| **404.** | [The optimal symmetric rendezvous curve for deadlines just above one](../../partials/r132-first-interval-above-one-in-symmetric-rendezvous/PROOF.md) | R132 | ⬜ | [✓](../../review/reports/r132.md#5-prior-work) |
 | **419.** | [Computing limiting values in symmetric rendezvous](../../partials/r158-rendezvous-strategy-compression/PROOF.md) | R158 | ⬜ | - |
 | **434.** | [Draft: Maximal failure of total-variation convergence in a stable two-server queue](../../results/analysis-probability-and-optimization/r354-fcfs-foss-total-variation/PROOF.md) | R354 | ⬜ | - |
 | **435.** | [Partial draft: The sharp load-only guarantee for joining the shortest queue](../../partials/r355-foss-jsq/PROOF.md) | R355 | ⚙️ | - |
 | **436.** | [Draft: The sharp asymptotic price of Haar seeding for growing random balls](../../results/analysis-probability-and-optimization/r356-aldous-growing-balls-haar/PROOF.md) | R356 | ⬜ | - |
-| **437.** | [Draft: Sharp concentration at every minimizing law for growing random balls](../../results/analysis-probability-and-optimization/r357-aldous-optimal-seed-concentration/PROOF.md) | R357 | ⬜ | - |
+| **437.** | [Sharp concentration at every minimizing law for growing random balls](../../results/analysis-probability-and-optimization/r357-aldous-optimal-seed-concentration/PROOF.md) | R357 | ⬜ | [✓](../../review/reports/r357.md#5-prior-work) |
 | **440.** | [Draft: A restricted Johnson–Mehl cover-time law for rectangular boxes](../../results/analysis-probability-and-optimization/r360-restricted-johnson-mehl-box/PROOF.md) | R360 | ⬜ | - |
 | **444.** | [Draft: Power costs and start-up losses in fully dynamic matching on the line](../../results/analysis-probability-and-optimization/r366-dynamic-spatial-matching-powers/PROOF.md) | R366 | ⬜ | - |
 | **446.** | [Partial draft: Blumenthal rigidity at unramified endpoints and under double transitivity](../../partials/r395-blumenthal-maximum-modulus/PROOF.md) | R395 | ⬜ | - |
