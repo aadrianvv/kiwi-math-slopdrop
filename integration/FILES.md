@@ -940,10 +940,22 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`POLYLOG.md`](../results/graphs-and-algorithms/r412-fixed-host-metric-embedding/POLYLOG.md) — Supplement
 - [`TREE-HOST.md`](../results/graphs-and-algorithms/r412-fixed-host-metric-embedding/TREE-HOST.md) — Supplement
 
+## [R413](../results/discrete-geometry-and-tilings/r413-sharp-block-slicing/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r413-sharp-block-slicing/PROOF.md) — Primary
+- [`ONE-BLOCK.md`](../results/discrete-geometry-and-tilings/r413-sharp-block-slicing/ONE-BLOCK.md) — Supplement
+- [`check_coefficients.py`](../results/discrete-geometry-and-tilings/r413-sharp-block-slicing/check_coefficients.py) — Code
+
 ## [R414](../results/analysis-probability-and-optimization/r414-percolation-polar-sets/PROOF.md)
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r414-percolation-polar-sets/PROOF.md) — Primary
 - [`CAPACITY.md`](../results/analysis-probability-and-optimization/r414-percolation-polar-sets/CAPACITY.md) — Supplement
+
+## [R415](../results/discrete-geometry-and-tilings/r415-fary-redei-outer-symmetry/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r415-fary-redei-outer-symmetry/PROOF.md) — Primary
+- [`FIXED-EXCESS.md`](../results/discrete-geometry-and-tilings/r415-fary-redei-outer-symmetry/FIXED-EXCESS.md) — Supplement
+- [`UNBALANCED.md`](../results/discrete-geometry-and-tilings/r415-fary-redei-outer-symmetry/UNBALANCED.md) — Supplement
 
 ## [R416](../results/analysis-probability-and-optimization/r416-percolation-spectral-clustering/PROOF.md)
 
@@ -958,3 +970,12 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R418](../results/posets-and-topology/r418-cameron-orbital-growth-limits/PROOF.md)
 
 - [`PROOF.md`](../results/posets-and-topology/r418-cameron-orbital-growth-limits/PROOF.md) — Primary
+
+## [R421](../results/analysis-probability-and-optimization/r421-turan-erod-finite-power-width/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r421-turan-erod-finite-power-width/PROOF.md) — Primary
+- [`TRANSITION.md`](../results/analysis-probability-and-optimization/r421-turan-erod-finite-power-width/TRANSITION.md) — Supplement
+
+## [R422](../results/analysis-probability-and-optimization/r422-percolation-pivotal-spectral-singularity/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r422-percolation-pivotal-spectral-singularity/PROOF.md) — Primary

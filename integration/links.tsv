@@ -1386,3 +1386,13 @@ projects/rigidity-and-middle-stresses/ITERATION.md	73	MODIFIED-G.md	projects/rig
 projects/rigidity-and-middle-stresses/ITERATION.md	87	RIGIDITY.md	projects/rigidity-and-middle-stresses/RIGIDITY.md
 projects/rigidity-and-middle-stresses/AFFINE.md	3	../../review/reports/r420.md	review/reports/r420.md
 results/posets-and-topology/r418-cameron-orbital-growth-limits/PROOF.md	3	../../../review/reports/r418.md	review/reports/r418.md
+results/analysis-probability-and-optimization/r421-turan-erod-finite-power-width/PROOF.md	3	../../../review/reports/r421.md	review/reports/r421.md
+results/analysis-probability-and-optimization/r421-turan-erod-finite-power-width/TRANSITION.md	3	PROOF.md	results/analysis-probability-and-optimization/r421-turan-erod-finite-power-width/PROOF.md
+results/analysis-probability-and-optimization/r422-percolation-pivotal-spectral-singularity/PROOF.md	3	../../../review/reports/r422.md	review/reports/r422.md
+results/analysis-probability-and-optimization/r422-percolation-pivotal-spectral-singularity/PROOF.md	9	../r414-percolation-polar-sets/CAPACITY.md	results/analysis-probability-and-optimization/r414-percolation-polar-sets/CAPACITY.md
+results/analysis-probability-and-optimization/r422-percolation-pivotal-spectral-singularity/PROOF.md	9	../r414-percolation-polar-sets/PROOF.md	results/analysis-probability-and-optimization/r414-percolation-polar-sets/PROOF.md
+results/discrete-geometry-and-tilings/r415-fary-redei-outer-symmetry/PROOF.md	3	../../../review/reports/r415.md	review/reports/r415.md
+results/discrete-geometry-and-tilings/r415-fary-redei-outer-symmetry/UNBALANCED.md	3	PROOF.md	results/discrete-geometry-and-tilings/r415-fary-redei-outer-symmetry/PROOF.md
+results/discrete-geometry-and-tilings/r413-sharp-block-slicing/PROOF.md	3	../../../review/reports/r413.md	review/reports/r413.md
+results/discrete-geometry-and-tilings/r413-sharp-block-slicing/PROOF.md	5	ONE-BLOCK.md	results/discrete-geometry-and-tilings/r413-sharp-block-slicing/ONE-BLOCK.md
+results/discrete-geometry-and-tilings/r413-sharp-block-slicing/ONE-BLOCK.md	124	check_coefficients.py	results/discrete-geometry-and-tilings/r413-sharp-block-slicing/check_coefficients.py
