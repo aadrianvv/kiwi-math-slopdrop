@@ -27,7 +27,7 @@ $$
 \mathbb E\!\left[\frac{1_{\mathcal A}}{\mathcal H}\right]\in(0,\infty).
 }
 $$
-The integrand is defined to be zero off $\mathcal A$. In particular $\mathcal H>0$ almost surely on $\mathcal A$. We give an expectation formula, not a numerical evaluation.
+The integrand is defined to be zero off $\mathcal A$. In particular $\mathcal H>0$ almost surely on $\mathcal A$. We give an expectation formula, not a numerical evaluation. See the [changing-base clarification](CHANGING-BASE.md) for all fixed logarithmic widths and their joint tails.
 
 The normalization comes from tilting at one **maximizing shell**. The past then carries twice the usual point intensity. We prove that in this regime microscopic occupied intervals converge in measure to the random subsum set, not just in Hausdorff distance. The untilted future contributes normalized translates of that set. All limits below concern the prime model of Part I; no rare-event uniformity of the transfer from integers is needed.
 
