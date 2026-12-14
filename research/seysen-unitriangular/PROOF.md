@@ -16,7 +16,7 @@ $$
 $$
 In fact, for each input $U$ there is an explicit right multiplier $Z\in N_n(\mathbb Z)$ such that $UZ$ is the product of two unipotents whose deviations from the identity square to zero, with the indicated bound on the product and its inverse.
 
-This is the upper unitriangular part of Seysen reduction. It does not by itself give polynomial Seysen condition numbers for arbitrary lattices: there is a separate Gram–Schmidt length problem, explained in §3.
+This is the upper unitriangular part of Seysen reduction. It does not by itself give polynomial Seysen condition numbers for arbitrary lattices: there is a separate Gram–Schmidt length problem, explained in §3. The separate [full-reduction draft](FULL-REDUCTION.md) supplies a candidate proof of that length bound, and then combines it with this theorem.
 
 ## 1. Two interleaved square-zero factors
 
@@ -84,7 +84,7 @@ $$
  n S'(W)^2\cdot \max_{a\le i\le b}g_a/g_b
  \ \le\ 4n(n+1)^{10}\eta.
 $$
-Indeed the primal column uses only rows $\le i$ of $W$ and the dual uses only indices $\ge i$ of row $i$ of $W^{-1}$, scaled reciprocally. This is the usual separation of the two parts in [Bennett, Dadush and Stephens-Davidowitz, Theorem 2.16](https://arxiv.org/pdf/1605.03613#page=11). The argument gives a polynomial result whenever $\eta$ is polynomial, but does not produce such a Gram–Schmidt flag in general. In particular the [general open question on their page 5](https://arxiv.org/pdf/1605.03613#page=5) is not claimed solved by this theorem.
+Indeed the primal column uses only rows $\le i$ of $W$ and the dual uses only indices $\ge i$ of row $i$ of $W^{-1}$, scaled reciprocally. This is the usual separation of the two parts in [Bennett, Dadush and Stephens-Davidowitz, Theorem 2.16](https://arxiv.org/pdf/1605.03613#page=11). The argument gives a polynomial result whenever $\eta$ is polynomial, but does not produce such a Gram–Schmidt flag in general. In particular the [general open question on their page 5](https://arxiv.org/pdf/1605.03613#page=5) is not claimed solved by this theorem alone.
 
 The proof is an arithmetic construction, using fractional parts. We make no claim here about bit complexity. The accompanying [exact rational replay](verify.py) checks 135 inputs through dimension 16; the proof above is independent of computation.
 
