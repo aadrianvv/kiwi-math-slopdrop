@@ -145,3 +145,7 @@ Rescale \(K\) homothetically so the gauge Gaussian \(\mu(dx)=e^{-F(x)}dx/Z_F\), 
                    =2\log\frac{\kappa_n^2}{|K||K^\circ|}.
 \]
 Indeed expand both entropies and subtract the squared coupling cost, then take the supremum over couplings. Relative entropy decreases under the direction map; hence (1) and the cited logarithmic Poincaré bound give (2). Finally \(dU_K/d\sigma=\rho_K^n/\int\rho_K^n\,d\sigma\). Polar integration identifies \(\|U_K-\sigma\|_{\rm TV}\) with the uniform-law total variation distance in the corollary, so use Pinsker's inequality.
+
+### Affine form
+
+The deficit is invariant under the dual change \((\mu,\nu)\mapsto(T_\#\mu,(T^{-t})_\#\nu)\) for any invertible \(T\). Indeed, its expansion uses the sum of differential entropies, whose logarithmic determinant terms cancel, and the supremum of \(\mathbb E\langle X,Y\rangle\) over couplings, which the dual change preserves. Thus a centered full-dimensional log-concave \(\mu\) with covariance \(\Sigma\) satisfies the same estimate with \(D(\mu\Vert N(0,\Sigma))\) on the left and the Poincaré constant of the whitened law \((\Sigma^{-1/2})_\#\mu\) on the right, with the original deficit \(\mathfrak d(\mu,\nu)\).
