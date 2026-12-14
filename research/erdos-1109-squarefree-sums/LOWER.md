@@ -25,13 +25,13 @@ Primes are denoted by \(p,r\). We use the prime number theorem and its elementar
 \]
 Let \(\mathcal Q\) be the squarefree positive integers \(q\le R\) all of whose prime factors exceed \(P\), including 1.
 
-Start with odd integers in \([1,N]\). For each odd prime \(p\le P\), forbid residue zero modulo \(p^2\); partition the remaining residues into pairs \(\{z,-z\}\) and permit one member of each pair by a fair independent choice, independently also across primes. Retain vertices permitted everywhere. Write \(s=\#\{2<p\le P:p\text{ prime}\}\), \(\delta=2^{-s}\), \(c_*=\tfrac12\prod_{2<p\le P}(1-p^{-2})\gg1\). For \(q\in\mathcal Q\) and a class \(a\bmod q^2\), write \(T\) for its number of retained vertices. Then
+Start with integers congruent to 1 modulo 4 in \([1,N]\). For each odd prime \(p\le P\), forbid residue zero modulo \(p^2\); partition the remaining residues into pairs \(\{z,-z\}\) and permit one member of each pair by a fair independent choice, independently also across primes. Retain vertices permitted everywhere. Write \(s=\#\{2<p\le P:p\text{ prime}\}\), \(\delta=2^{-s}\), \(c_*=\tfrac14\prod_{2<p\le P}(1-p^{-2})\gg1\). For \(q\in\mathcal Q\) and a class \(a\bmod q^2\), write \(T\) for its number of retained vertices. Then
 \[
  \mathbb E T=\delta(c_*N/q^2+O(2^s)),\qquad
  \mathbb E(T\mid x\text{ retained})=\delta(c_*N/q^2+O(4^s))
  \tag{2}
 \]
-for every initially eligible \(x\) (odd and not zero modulo the small prime squares). Indeed, in the conditional expectation the factor for \(y\), apart from \(\delta\) and oddness, is the product over these odd primes of
+for every initially eligible \(x\) (1 modulo 4 and not zero modulo the small prime squares). Indeed, in the conditional expectation the factor for \(y\), apart from \(\delta\) and the restriction to 1 modulo 4, is the product over these odd primes of
 \[
  1-1_{y\equiv0}+1_{y\equiv x}-1_{y\equiv -x}
  \qquad\pmod{p^2}.
@@ -46,7 +46,7 @@ Consequently, with probability \(1-o(1)\), **all** these counts are between \(1/
  \sum_{v\equiv a\bmod q^2}w_0(v)\le 8/q^2\quad(q\in\mathcal Q).
  \tag{3}
 \]
-All doubles in \(V\) are now squarefree. All pair sums avoid small prime squares, including 4.
+All doubles in \(V\) are now squarefree. All pair sums avoid small prime squares, including 4 since both summands are 1 modulo 4.
 
 ## 2. The weighted process and barriers
 
