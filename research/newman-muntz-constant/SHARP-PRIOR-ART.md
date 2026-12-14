@@ -1,0 +1,7 @@
+# Source and scope
+
+The exact uniform factor four was conjectured by [Borwein–Erdélyi, *The (L_p) version of Newman's inequality for lacunary polynomials*, after Theorem 2.1 (1996)](https://people.tamu.edu/~terdelyi/papers-online/Lpnewman.pdf#page=2) and in [*Newman's inequality for Müntz polynomials on positive intervals*, after Theorem 1.1 (1996)](https://people.tamu.edu/~terdelyi/papers-online/positive.pdf#page=2). The cited earlier bounds are Newman's factor 11 and Frappier's 8.29. The shifted ordinary Chebyshev polynomials give the classical lower sequence approaching four. It is the general upper bound that is established here.
+
+The [repository's earlier six-constant and diffuse-spectrum argument](PROOF.md) is superseded as an upper bound for the full uniform problem. The earlier packet also treated restricted spectra at factor four. This proof has no restriction on the spacing or relative scale of the nonnegative exponents. The key step is the strict second-derivative comparison at each root of each intermediate level and its integral; it does not rely on the previous determinant comparison.
+
+The result concerns the weighted supremum derivative on ([0,1]), not an optimal constant for positive subintervals or (L_p) norms other than the supremum. Targeted searches for earlier proofs of the exact uniform factor four, including recent preprints and public AI-mathematics collections, did not locate an earlier exact match. This is not a referee report.
