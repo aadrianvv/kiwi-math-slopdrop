@@ -13,7 +13,7 @@ $$
 $$
 In particular the expansions converge absolutely and uniformly. For a finite list of $d$ real functions one may arrange
 $$
-\|f_i\circ h\|_{A_\Phi}\le C d^2\|f_i\|_\infty\qquad (1\le i\le d).
+\|f_i\circ h\|_{A_\Phi}\le C d\|f_i\|_\infty\qquad (1\le i\le d).
 $$
 Here $C$ is absolute. On the other hand there is a **compact** family of continuous real functions for which no uniformly bounded complete orthonormal system and no common homeomorphism can have this property.
 
@@ -34,23 +34,34 @@ $$
 
 **Pattern lemma.** One uniformly bounded complete system $\Phi$ as above affords every such pattern realizations with arbitrarily small $t>0$ and
 $$
-\|G_i\|_{A_\Phi}\le C d^2,\qquad
+\|G_i\|_{A_\Phi}\le C d,\qquad
 \|\mathbf1_{E_s}\|_{A_\Phi}\le C m.
 \tag{1}
 $$
 Every dyadic step function has finite expansion in $\Phi$.
 
-**Choice of lengths.** Put $r=\operatorname{rank}A$. For $r>0$, select $r$ independent columns, then $r$ pivot rows maximizing the absolute determinant in these columns. Every row is a linear combination of the pivots with coefficients of absolute value at most one, by Cramer's rule; this remains true across all columns since the selected ones span the column space. Give slot $s$ length
+**Choice of lengths.** Put $r=\operatorname{rank}A$. For $r>0$, select $r$ independent columns and let $a_s\in\mathbb R^r$ be the vector in row $s$ restricted to these columns. We use the elementary determinant-optimal design argument. Choose probability weights $p_s$ maximizing
 $$
-|E_s|=t\left(\frac1{2m}+\frac{\mathbf1_{\{s\ {\rm pivot}\}}}{2r}\right).
+\det M,\qquad M=\sum_s p_s a_s a_s^\top.
 $$
-For $r=0$ use equal lengths $t/m$. Taking $t=2mr\,2^{-q}$ for $r>0$, or $t=m\,2^{-q}$ for $r=0$, makes all lengths dyadic and as small as desired. Starting at each fixed cut place the prescribed slots outwards on its two sides. For $q$ large this gives disjoint windows in $(0,1)$.
+A maximizer exists by compactness and is positive definite at the matrix level since the rows span. Differentiating $\log\det((1-u)M+u a_s a_s^\top)$ at $u=0$ from the right gives $a_s^\top M^{-1}a_s-r\le0$. Choose rational probability weights $q_s$ approximating $\tfrac12(p_s+1/m)$ so closely that $q_s\ge1/(4m)$ and
+$$
+\sum_s q_s a_s a_s^\top\succeq M/4
+$$
+in positive semidefinite order. This is possible by continuity since at the unrounded weights the difference from $M/4$ is positive definite. For $r=0$ take uniform weights.
 
-Let $V$ be the span of the $G_i$ and $W$ the span of all the slot indicators. For $g\in V$ with $r>0$ the maximum value in modulus is at most $r$ times the maximum on the pivots. Thus
+Give slot $s$ length $t q_s$, with $t$ the common denominator times $2^{-k}$ for sufficiently large $k$. This makes all lengths dyadic and as small as desired. Starting at each fixed cut place the prescribed slots outwards on its two sides. For $k$ large this gives disjoint windows in $(0,1)$.
+
+Let $V$ be the span of the $G_i$ and $W$ the span of all the slot indicators. Each real $g\in V$ for $r>0$ has values $a_s^\top x$ on the slots for some $x\in\mathbb R^r$. Hence
 $$
-\|g\|_\infty\le \sqrt{2}\, r^{3/2}t^{-1/2}\|g\|_2\quad(g\in V),
+|a_s^\top x|^2\le(a_s^\top M^{-1}a_s)(x^\top Mx)
+\le 4r\sum_j q_j |a_j^\top x|^2.
+$$
+For elements of $W$ use just the minimum slot length. Thus
+$$
+\|g\|_\infty\le 2\sqrt{r/t}\,\|g\|_2\quad(g\in V),
 \qquad
-\|g\|_\infty\le (2m/t)^{1/2}\|g\|_2\quad(g\in W).
+\|g\|_\infty\le 2\sqrt{m/t}\,\|g\|_2\quad(g\in W).
 \tag{2}
 $$
 
@@ -60,7 +71,7 @@ Begin with $1$. Suppose the system already constructed spans $\mathcal D_L$, wit
 $$
 \|P_Lg\|_2\le\sqrt L\,\|g\|_1\le\sqrt{Lt}\,\|g\|_2.
 $$
-Consequently $Q=I-P_L$ is injective on $W$ with $\|Qg\|_2\ge\|g\|_2/2$ and $\|Qg\|_\infty\le2\|g\|_\infty$. Choose a power of two $D>L$ such that $W\subset\mathcal D_D$. Choose a real orthonormal basis of $\mathcal D_D\ominus\mathcal D_L$ adapted first to $QV$, then to $QW$: its first $r$ directions span $QV$ and its first $m$ span $QW$. By (2) each of the first $r$ directions has supremum norm at most $C r^{3/2}/\sqrt t$ and each of the first $m$ at most $C\sqrt{m/t}$.
+Consequently $Q=I-P_L$ is injective on $W$ with $\|Qg\|_2\ge\|g\|_2/2$ and $\|Qg\|_\infty\le2\|g\|_\infty$. Choose a power of two $D>L$ such that $W\subset\mathcal D_D$. Choose a real orthonormal basis of $\mathcal D_D\ominus\mathcal D_L$ adapted first to $QV$, then to $QW$: its first $r$ directions span $QV$ and its first $m$ span $QW$. By (2) each of the first $r$ directions has supremum norm at most $C\sqrt{r/t}$ and each of the first $m$ at most $C\sqrt{m/t}$.
 
 For **each** direction $v$ of this finite basis, let $M$ be the least power of two with $M\ge\|v\|_\infty^2$; use a fresh disjoint group of $M-1$ unused Walsh functions with indices $\ge D$. Mix $v$ and these helpers by an orthogonal matrix of order $M$ with constant first column $M^{-1/2}$: the remaining columns are the normalized step differences on the dyadic subblocks of $\{1,\ldots,M\}$ (zero outside a block, opposite signs on its halves). In each row the absolute sum of the latter entries is
 $\sum_{j=1}^{\log_2 M}2^{-j/2}<3$.
@@ -70,11 +81,11 @@ For $g\in W$ the helpers have zero inner product with $g$. A direction $v$ there
 $$
 \sqrt M\,|\langle Qg,v\rangle|\le\sqrt{2}\,\|v\|_\infty|\langle Qg,v\rangle|
 $$
-to the coefficient sum in its group. Each $G_i$ has $L^2$ norm at most $\sqrt t$ and uses only the first $r$ directions, so the new groups contribute at most $C(r^{3/2}/\sqrt t)\sqrt r\,\sqrt t=C r^2$, with zero contribution for $r=0$. Each slot indicator similarly costs at most $C\sqrt{m/t}\sqrt m\,\sqrt t=Cm$. The old elements contribute at most $5Lt$ to either estimate. All future elements are perpendicular to $\mathcal D_{L'}$.
+to the coefficient sum in its group. Each $G_i$ has $L^2$ norm at most $\sqrt t$ and uses only the first $r$ directions, so the new groups contribute at most $C\sqrt{r/t}\sqrt r\,\sqrt t=C r$, with zero contribution for $r=0$. Each slot indicator similarly costs at most $C\sqrt{m/t}\sqrt m\,\sqrt t=Cm$. The old elements contribute at most $5Lt$ to either estimate. All future elements are perpendicular to $\mathcal D_{L'}$.
 
 There are only countably many patterns. List each infinitely often, requiring $t\to0$, and use the extension just proved. The increasing dyadic spaces exhaust all dyadic step functions, which are dense in $L^2$. This proves the lemma.
 
-**Exact real values.** In (1) the $m\times d$ table of desired entries can actually be arbitrary real numbers in $[-1,1]$. Round each entry within $m^{-3}$ to a rational in that interval and use the rounded pattern to place the slots. On these very slots the exact real functions differ by sums of $m$ indicators with multipliers at most $m^{-3}$ in absolute value. This costs at most $C/m$ by (1). Thus the same bound $C d^2$ holds without any countability restriction on the desired values. It is essential that the slots may be chosen *after* the table is specified.
+**Exact real values.** In (1) the $m\times d$ table of desired entries can actually be arbitrary real numbers in $[-1,1]$. Round each entry within $m^{-3}$ to a rational in that interval and use the rounded pattern to place the slots. On these very slots the exact real functions differ by sums of $m$ indicators with multipliers at most $m^{-3}$ in absolute value. This costs at most $C/m$ by (1). Thus the same bound $C d$ holds without any countability restriction on the desired values. It is essential that the slots may be chosen *after* the table is specified.
 
 ## 2. A common homeomorphism
 
@@ -98,17 +109,17 @@ b_i=\begin{cases}
 $$
 Its entries have absolute value at most one by the preceding oscillation bound for the old functions. Apply the exact-real pattern lemma with $d=j$, choosing the total width so small that the windows avoid every old domain mark and leave a nonempty interval around each interior mark within its old cell. Each shortened old cell keeps its mark; each slot is a new cell, with an interior dyadic mark paired to its assigned image point.
 
-The change of the $i$-th step function is exactly $b_i$ times the realized pattern column, and costs at most $Cj^2 b_i$. No error is passed to later stages. The marks preserve order and satisfy the new oscillation requirement.
+The change of the $i$-th step function is exactly $b_i$ times the realized pattern column, and costs at most $Cj b_i$. No error is passed to later stages. The marks preserve order and satisfy the new oscillation requirement.
 
 **Limit.** Both marked sets become dense by construction. Their increasing bijection extends to an increasing homeomorphism $h$ of $[0,1]$ fixing both ends: the extension by suprema can have no jump by image density and no constant interval by domain density and strict order on marks. On an interval between consecutive marks of stage $j$, the step approximation uses one of the two endpoint image values. Thus for $j\ge i$ it differs uniformly from $f_i\circ h$ by at most $\delta_j$. The endpoint interpretation on the circle agrees since $f_i(0)=f_i(1)$.
 
 For a fixed $i$, each individual step approximation has finite expansion; after stage $i$ the total cost of changes is at most
 $$
-\sum_{j>i}(\delta_j+Cj^2\delta_{j-1})<\infty.
+\sum_{j>i}(\delta_j+Cj\delta_{j-1})<\infty.
 $$
 The coefficient sums for $f_i\circ h$ are therefore finite, by uniform convergence and lower semicontinuity of the coefficient sum. Moreover, summing the finite expansions of the changes shows equality of the resulting absolutely and uniformly convergent expansions with the continuous targets everywhere, since the chosen right-continuous representatives realize all dyadic step identities pointwise on $[0,1)$. Applying the construction to the real and imaginary parts gives the complex statement.
 
-For a fixed finite family, first normalize every nonzero function to supremum norm $1$. Activate all $d$ functions from the start, using oscillation thresholds $2\delta_j$ and $b_i=2\delta_{j-1}$ for all $i$ at stage $j$. The initial step function is a constant of modulus at most $1$, since the endpoint values agree. The resulting bound is $1+\sum_{j\ge1}(\delta_j+C d^2\delta_{j-1})\le C'd^2$, giving the stated estimate by scaling.
+For a fixed finite family, first normalize every nonzero function to supremum norm $1$. Activate all $d$ functions from the start, using oscillation thresholds $2\delta_j$ and $b_i=2\delta_{j-1}$ for all $i$ at stage $j$. The initial step function is a constant of modulus at most $1$, since the endpoint values agree. The resulting bound is $1+\sum_{j\ge1}(\delta_j+C d\delta_{j-1})\le C'd$, giving the stated estimate by scaling.
 
 ## 3. Compact families need not work
 
