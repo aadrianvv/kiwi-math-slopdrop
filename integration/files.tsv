@@ -559,3 +559,8 @@ projects/beurling-closure-and-multipliers/CLOSURE.md	research/beurling-closure-p
 projects/beurling-closure-and-multipliers/SEMIGROUP.md	research/beurling-closure-polynomials/SEMIGROUP.md	P28	Supplement		4ca9538304e657f943407f4cddd367739b8e2ff3
 projects/beurling-closure-and-multipliers/MULTIPLIERS.md	research/beurling-closure-polynomials/MULTIPLIERS.md	P28	Primary	R443	5be4b1e99cf620f0ca83110abd74fa0cd1b0a359
 results/analysis-probability-and-optimization/r444-stechkin-half-line/PROOF.md	research/stechkin-half-line/PROOF.md	R444	Primary	R444	533f65baf8f678e899df89f796199f99467005da
+results/analysis-probability-and-optimization/r445-olevskii-fourier-signs/PROOF.md	research/olevskii-fourier-signs/PROOF.md	R445	Primary	R445	7d03742946e44a0dddfbe5442c59ee6fd76f5070
+results/analysis-probability-and-optimization/r447-sharp-nikolskii-complex/PROOF.md	research/sharp-nikolskii-complex/PROOF.md	R447	Primary	R447	04ef8f749a037b46881c61f02ec995eb2fa7728a
+results/analysis-probability-and-optimization/r447-sharp-nikolskii-complex/LOG-WEIGHTS.md	research/sharp-nikolskii-complex/LOG-WEIGHTS.md	R447	Supplement		f5fdb09a022bdcd1e71462bfe06db76c1dd50af9
+results/analysis-probability-and-optimization/r447-sharp-nikolskii-complex/CRITICAL-FOUR.md	research/sharp-nikolskii-complex/CRITICAL-FOUR.md	R447	Supplement		667ae3e7ad12509c5a7698d1eb37f3b6eb35c2c7
+results/analysis-probability-and-optimization/r446-lebedev-half-sobolev/PROOF.md	research/lebedev-half-sobolev/PROOF.md	R446	Primary	R446	053ac0d3506597fadf2406cba21ace25f7006fab
