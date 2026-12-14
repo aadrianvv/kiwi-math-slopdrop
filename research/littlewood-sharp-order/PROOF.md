@@ -17,7 +17,7 @@ $$
  A_{n,h}\lesssim_h n^{\Pi(t)}.
  \tag{1}
 $$
-For $0<h\le1$ this is a two-sided estimate up to constants depending only on $h$. In particular Littlewood's original quantity satisfies
+For $0<h\le1$ this note proves a two-sided estimate up to constants depending only on $h$; the [all-moments companion](ALL-MOMENTS.md) supplies the remaining lower bound. In particular Littlewood's original quantity satisfies
 $$
  \boxed{\displaystyle c n^{B_b(1)}\le A_{n,1}\le C n^{B_b(1)}}.
  \tag{2}
@@ -231,4 +231,4 @@ On disks accounting for at least half the total $\sum r_i^t$, the mean area erro
 $$
  A_{\lceil C_\epsilon L\rceil,h}\gtrsim_h \mathcal P_t(L)\gtrsim_h L^\beta .
 $$
-Taking $L=n/C_\epsilon$ for sufficiently large integer $n$ and using $P(z)=z$ for bounded $n$ completes the lower bound. The argument in (13) uses the sign of $a$ and this proof does not assert the matching endpoint lower bound for $1<h<2$.
+Taking $L=n/C_\epsilon$ for sufficiently large integer $n$ and using $P(z)=z$ for bounded $n$ completes the lower bound. The argument in (13) uses the sign of $a$; for the matching lower bound when $1<h<2$, see [the separate conformal-circle proof](ALL-MOMENTS.md).
