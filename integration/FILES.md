@@ -298,6 +298,14 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`UNBOUNDED.md`](../projects/monadic-nip-orbits/UNBOUNDED.md) — Primary
 - [`PATCHES.md`](../projects/monadic-nip-orbits/PATCHES.md) — Supplement
 
+## [P26](../projects/rigidity-and-middle-stresses/README.md)
+
+- [`AFFINE.md`](../projects/rigidity-and-middle-stresses/AFFINE.md) — Primary
+- [`RIGIDITY.md`](../projects/rigidity-and-middle-stresses/RIGIDITY.md) — Primary
+- [`ITERATION.md`](../projects/rigidity-and-middle-stresses/ITERATION.md) — Supplement
+- [`MODIFIED-G.md`](../projects/rigidity-and-middle-stresses/MODIFIED-G.md) — Supplement
+- [`STRESSES.md`](../projects/rigidity-and-middle-stresses/STRESSES.md) — Supplement
+
 ## [R001](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md)
 
 - [`PROOF.md`](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) — Primary
@@ -946,3 +954,7 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/PROOF.md) — Primary
 - [`CONSTRUCTION.md`](../results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/CONSTRUCTION.md) — Supplement
 - [`ENDPOINT.md`](../results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/ENDPOINT.md) — Supplement
+
+## [R418](../results/posets-and-topology/r418-cameron-orbital-growth-limits/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r418-cameron-orbital-growth-limits/PROOF.md) — Primary

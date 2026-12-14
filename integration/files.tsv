@@ -525,3 +525,9 @@ results/graphs-and-algorithms/r412-fixed-host-metric-embedding/LINE-POWER.md	res
 results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/PROOF.md	research/eremenko-polynomial-deficiencies/SPECTRUM.md	R417	Primary	R417	ce7bb85bd7f7a2518ebfc610aa6339bb6806870b
 results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/ENDPOINT.md	research/eremenko-polynomial-deficiencies/ENDPOINT.md	R417	Supplement		ee00931473a161ba6648196a48b8ca8c47ce2c55
 results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/CONSTRUCTION.md	research/eremenko-polynomial-deficiencies/PROOF.md	R417	Supplement		cbed5cc219f6a22fac273e519a9f7a305003f79b
+projects/rigidity-and-middle-stresses/RIGIDITY.md	research/nevo-missing-faces-rigidity/PROOF.md	P26	Primary	R419	7ec7721380b0c3004c0d7cebc3f107ad480c6369
+projects/rigidity-and-middle-stresses/MODIFIED-G.md	research/nevo-missing-faces-rigidity/MODIFIED-G.md	P26	Supplement		89989759d0c5a08af21ce1b5c43791c441fd2bc9
+projects/rigidity-and-middle-stresses/ITERATION.md	research/nevo-missing-faces-rigidity/ITERATION.md	P26	Supplement		a7325904b8f7fb826615bb226882295c83ac5701
+projects/rigidity-and-middle-stresses/AFFINE.md	research/nevo-missing-faces-rigidity/NATURAL-MIDDLE.md	P26	Primary	R420	825c332cdc9d369cea47ba2f820025f2e4627f46
+projects/rigidity-and-middle-stresses/STRESSES.md	research/nevo-missing-faces-rigidity/STRESSES.md	P26	Supplement		c633d4d7e0d4adabf0ea4ba279cd5d517388f49c
+results/posets-and-topology/r418-cameron-orbital-growth-limits/PROOF.md	research/labelled-orbit-spectrum/LIMITS.md	R418	Primary	R418	01a5a9aab13c9a669e28487a8428d81020773954
