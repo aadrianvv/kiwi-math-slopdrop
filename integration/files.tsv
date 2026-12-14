@@ -564,3 +564,8 @@ results/analysis-probability-and-optimization/r447-sharp-nikolskii-complex/PROOF
 results/analysis-probability-and-optimization/r447-sharp-nikolskii-complex/LOG-WEIGHTS.md	research/sharp-nikolskii-complex/LOG-WEIGHTS.md	R447	Supplement		f5fdb09a022bdcd1e71462bfe06db76c1dd50af9
 results/analysis-probability-and-optimization/r447-sharp-nikolskii-complex/CRITICAL-FOUR.md	research/sharp-nikolskii-complex/CRITICAL-FOUR.md	R447	Supplement		667ae3e7ad12509c5a7698d1eb37f3b6eb35c2c7
 results/analysis-probability-and-optimization/r446-lebedev-half-sobolev/PROOF.md	research/lebedev-half-sobolev/PROOF.md	R446	Primary	R446	053ac0d3506597fadf2406cba21ace25f7006fab
+projects/convex-floating-body-rigidity/UNIFORM.md	research/floating-homothety-higher/UNIFORM.md	P29	Primary	R449	61937297ee4c8c0555a6fa90e111bad74ee85662
+projects/convex-floating-body-rigidity/SMALL-CAPS.md	research/floating-homothety-higher/SMALL-CAPS.md	P29	Supplement		4d2003edbc7bfda9ae0462be1ab4f23d990b8e1e
+projects/convex-floating-body-rigidity/BLOCKS.md	research/floating-homothety-higher/BLOCKS.md	P29	Primary	R450	61d0d1a52b1286bc37c2895a803a524fe4a2a414
+results/discrete-geometry-and-tilings/r451-spherical-polygon-angles/PROOF.md	research/spherical-polygon-angles/PROOF.md	R451	Primary	R451	88b26d746a6887a73f43dedfab6f5351abd3f1eb
+results/discrete-geometry-and-tilings/r452-gardner-star-perimeters-lipschitz/PROOF.md	research/gardner-star-section-perimeters/PROOF.md	R452	Primary	R452	83bbaa253560368fe4cc232a49de9aff28f4b081

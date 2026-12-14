@@ -317,6 +317,12 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`MULTIPLIERS.md`](../projects/beurling-closure-and-multipliers/MULTIPLIERS.md) — Primary
 - [`SEMIGROUP.md`](../projects/beurling-closure-and-multipliers/SEMIGROUP.md) — Supplement
 
+## [P29](../projects/convex-floating-body-rigidity/README.md)
+
+- [`BLOCKS.md`](../projects/convex-floating-body-rigidity/BLOCKS.md) — Primary
+- [`UNIFORM.md`](../projects/convex-floating-body-rigidity/UNIFORM.md) — Primary
+- [`SMALL-CAPS.md`](../projects/convex-floating-body-rigidity/SMALL-CAPS.md) — Supplement
+
 ## [R001](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md)
 
 - [`PROOF.md`](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) — Primary
@@ -1051,3 +1057,11 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r447-sharp-nikolskii-complex/PROOF.md) — Primary
 - [`CRITICAL-FOUR.md`](../results/analysis-probability-and-optimization/r447-sharp-nikolskii-complex/CRITICAL-FOUR.md) — Supplement
 - [`LOG-WEIGHTS.md`](../results/analysis-probability-and-optimization/r447-sharp-nikolskii-complex/LOG-WEIGHTS.md) — Supplement
+
+## [R451](../results/discrete-geometry-and-tilings/r451-spherical-polygon-angles/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r451-spherical-polygon-angles/PROOF.md) — Primary
+
+## [R452](../results/discrete-geometry-and-tilings/r452-gardner-star-perimeters-lipschitz/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r452-gardner-star-perimeters-lipschitz/PROOF.md) — Primary

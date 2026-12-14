@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 11** — 2 chapters.
+**Project rank 12** — 2 chapters.
 
 Strong entirety and polynomiality are separate algebraic questions about orbit algebras. The two chapters retain their separate scopes and source credits.
 
@@ -13,5 +13,5 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 2. Landmark results** (2) | | | |
-| **49.** | [Prime linear forms in orbit algebras](../../projects/cameron-orbit-algebras/PRIME-FORMS.md) | P27a | ⬜ | [✓](../../review/reports/r435.md#5-prior-work) |
-| **49.** | [Polynomiality for transitive orbit algebras](../../projects/cameron-orbit-algebras/TRANSITIVE.md) | P27b | ⬜ | [✓](../../review/reports/r436.md#5-prior-work) |
+| **50.** | [Prime linear forms in orbit algebras](../../projects/cameron-orbit-algebras/PRIME-FORMS.md) | P27a | ⬜ | [✓](../../review/reports/r435.md#5-prior-work) |
+| **50.** | [Polynomiality for transitive orbit algebras](../../projects/cameron-orbit-algebras/TRANSITIVE.md) | P27b | ⬜ | [✓](../../review/reports/r436.md#5-prior-work) |
