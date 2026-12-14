@@ -13,10 +13,10 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 2. Landmark results** (1) | | | |
-| **21.** | [The sandpile group law at the random graph connectivity threshold](../../projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md) | P8a | ⚙️ | [✓](../../review/reports/r002.md#5-prior-work) |
+| **22.** | [The sandpile group law at the random graph connectivity threshold](../../projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md) | P8a | ⚙️ | [✓](../../review/reports/r002.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (3) | | | |
-| **32.** | [Joint Smith laws when the last isolated vertex disappears](../../projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md) | P8b | ⚙️ | [✓](../../review/reports/r003.md#5-prior-work) |
-| **36.** | [The Sylow 2-subgroup of a random bipartite sandpile group](../../projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md) | P8d | ⚙️ | [✓](../../review/reports/r092.md#5-prior-work) |
-| **45.** | [How many edge additions decorrelate a random sandpile group?](../../projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md) | P8c | ⚙️ | [✓](../../review/reports/r004.md#5-prior-work) |
+| **34.** | [Joint Smith laws when the last isolated vertex disappears](../../projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md) | P8b | ⚙️ | [✓](../../review/reports/r003.md#5-prior-work) |
+| **39.** | [The Sylow 2-subgroup of a random bipartite sandpile group](../../projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md) | P8d | ⚙️ | [✓](../../review/reports/r092.md#5-prior-work) |
+| **50.** | [How many edge additions decorrelate a random sandpile group?](../../projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md) | P8c | ⚙️ | [✓](../../review/reports/r004.md#5-prior-work) |
 | | **Tier 4. Flagships** (1) | | | |
-| **85.** | [Singhal’s sandpile conjecture for three or more equal parts](../../projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md) | P8e | ⬜ | - |
+| **92.** | [Singhal’s sandpile conjecture for three or more equal parts](../../projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md) | P8e | ⬜ | - |
