@@ -1,21 +1,19 @@
 # Eventual unimodality in codimension four, uniformly in the initial degree
 
-> **HOLD: the stated threshold is not established.** The linear polar step in §3 has an indexing error. With $D=e-i$ and the polar Hilbert function $c$ of socle degree $e-1$, the difference is $a_{D+1}-a_D=c_{i-1}-c_i+b_{D+1}-b_D$, which the displayed induction does not control at its claimed threshold. The draft below is preserved for repair and should not be cited as a proof. This also holds for the squarefree and domain consequences.
-
-Research draft. Proposed proof, pending independent review.
+Corrected research draft, pending independent review. The earlier version used the wrong index in the linear-polar induction. It did not establish the claimed whole-vector quadratic socle threshold. Here we keep a quadratic **step** threshold and prove eventual unimodality with a separate early-step argument.
 
 Let $S=K[X_0,X_1,X_2,X_3]$ over a field of characteristic zero, $A=S/I$ a standard graded Artinian Gorenstein algebra of socle degree $e$, $a_i=\dim_K A_i$, and $m=\min\{i:I_i\ne0\}$. We allow linear relations.
 
 **Theorem.** For every $1\le i\le\lfloor e/2\rfloor$,
 $$
- e-i\ \ge\ \binom m2-1
+ i\ge\binom m2-1\quad\text{or}\quad 2e\ge(m+4)i+4m
  \qquad\Longrightarrow\qquad
  a_i\ge a_{i-1}.
  \tag{1}
 $$
-In particular **every** such algebra with $e\ge m(m-1)-3$ has a unimodal Hilbert function.
+In particular **every** such algebra with $2e\ge(m+4)\binom m2+4m$ has a unimodal Hilbert function.
 
-This is partial progress on the codimension-four question recorded by [Migliore–Nagel–Zanello, p. 2](https://arxiv.org/pdf/math/0703901#page=2), including the references there to Stanley (1996, p. 66) and Valla (1998, Problem 2.19). It is not the stronger SI-sequence assertion, nor a resolution without a numerical hypothesis. [Migliore–Nagel–Zanello, Theorems 3.3 and 4.1](https://arxiv.org/pdf/math/0703901#page=12) give unimodality under a small-value condition $a_s\le2s^2+1$ at some positive $s$ with $s+1<e/2$, and the stronger SI property if $a_4\le33$. [Seo–Srinivasan](https://arxiv.org/abs/1011.2732) prove unimodality for $m\le4$. Here the permitted initial degree grows without bound, with no condition on the remaining generators. The asymptotic result in [Migliore–Nagel–Zanello, *Bounds and asymptotic minimal growth*, arXiv:0801.1569](https://arxiv.org/abs/0801.1569) fixes an early cutoff degree as the socle grows; it does not cover the entire first half in the regime stated here.
+This is partial progress on the codimension-four question recorded by [Migliore–Nagel–Zanello, p. 2](https://arxiv.org/pdf/math/0703901#page=2), including the references there to Stanley (1996, p. 66) and Valla (1998, Problem 2.19). It is not the stronger SI-sequence assertion, nor a resolution without a numerical hypothesis. [Migliore–Nagel–Zanello, Theorems 3.3 and 4.1](https://arxiv.org/pdf/math/0703901#page=12) give unimodality under a small-value condition $a_s\le2s^2+1$ at some positive $s$ with $s+1<e/2$, and the stronger SI property if $a_4\le33$. [Seo–Srinivasan](https://arxiv.org/abs/1011.2732) prove unimodality for $m\le4$. Here the permitted initial degree grows without bound, with no condition on the remaining generators.
 
 We use the familiar polar/hyperplane strategy. The key is that a general plane section with too little expansion forces a small restriction on one of the original surface components. We keep the component multiplicities in the plane calculation, and then estimate the **global** dimension on the selected surface by differentiating with respect to the cutting plane.
 
@@ -104,21 +102,38 @@ Summing gives (4).
 
 ## 3. The polar induction
 
-We prove (1) by induction on $e$. The cases $i=1$ or $i<m$ are immediate. Suppose $i\ge2$, $m\le i$, $D=e-i\ge i$ and $D\ge\binom m2-1$. Assume $a_i<a_{i-1}$. For the same general $L$ as in §2 denote by $b$ the Hilbert function of $A/LA$, and by $c$ that of $S/(I:L)$. The latter is Gorenstein of socle degree $e-1$: the perfect functional for $A$ is simply precomposed with multiplication by $L$. Its initial degree is at most $m$, as $I\subseteq I:L$. Induction applies to $c_{i-1}\ge c_{i-2}$, since the complementary index $D$ has not changed.
+We prove (1) by induction on $e$. The cases $i=1$ or $i<m$ are immediate. Suppose $i\ge2$, $m\le i$, $D=e-i\ge i$ and one of the two hypotheses in (1). Write $F\in I_m$ for a fixed nonzero equation. Assume $a_i<a_{i-1}$. 
 
-The exact sequence for $L$ gives $a_j=c_{j-1}+b_j$. Applying this at $D,D+1$ and using both Gorenstein symmetries,
+**Component reduction.** If $P\mid F$ is a nonconstant irreducible factor of degree $r$ and $S/(I,P)$ does not decrease at $i$, this contradicts the drop. Indeed $P\in I$ is immediate. Otherwise $S/(I:P)$ is Gorenstein of socle degree $e-r$ (precompose the perfect functional with multiplication by $P$). It contains the equation $F/P$ of positive degree $m-r$ in its defining ideal. The increment of its shifted Hilbert function at $i$ is nonnegative by induction at $i-r$, or equals $1$ if $i=r$. In fact $2(i-r)\le e-r$, and the respective tests in (1) persist:
 $$
- 0<a_{i-1}-a_i=a_{D+1}-a_D=c_{i-2}-c_{i-1}+b_{D+1}-b_D .
+ \binom m2-\binom{m-r}2\ge r,\qquad
+ (m+4)i+4m-2r\ge (m-r+4)(i-r)+4(m-r).
 $$
-Thus $b_{D+1}>b_D$. The Hilbert function of the degree-$m$ plane hypersurface grows by $m$ from $D$ to $D+1$. As $I_D$ and $I_{D+1}$ already contain all corresponding multiples of $F$, and the image at $D+1$ contains $U+xU+yU$, we get $\delta<m$.
+Both tests become only easier if the actual initial degree is smaller. The exact sequence for multiplying by $P$ gives the contradiction. In particular, we may assume $I_i\not\subseteq(P)$ for each irreducible factor of $F$.
+
+**Linear polar.** Write $b$ for the Hilbert function of $A/LA$ with $L$ general, and $c$ for that of $S/(I:L)$, Gorenstein of socle degree $e-1$. The exact sequence gives $a_j=c_{j-1}+b_j$. The two useful identities, by symmetry, are
+$$
+ a_{i-1}-a_i
+ =a_{D+1}-a_D=c_{i-1}-c_i+b_{D+1}-b_D
+ = b_{D+1}-b_i.
+ \tag{6}
+$$
+
+**Early steps.** We give this argument for any available equation $F$ of degree $m$, even if not minimal, assuming $I_i\not\subseteq(P)$ for every irreducible factor $P$ of $F$. We claim a drop is impossible if $2e\ge(m+4)i+4m$. Iterate general linear polars, choosing the new linear form general for the current algebra. After $t$ steps the socle degree is $e_t=e-t$, complementary index $D_t=e_t-i$, and the ideal contains the original $I$. In particular every noncontainment just stated persists.
+
+As long as $D_t-i\ge m$ and there is still a drop at $i$, apply (6) to the current algebra. If $b_{D_t+1}>b_{D_t}$, the plane expansion $\delta$ of §1 at degree $D_t$ is less than $m$: the plane hypersurface Hilbert function grows by $m$ and the restricted ideal modulo $F$ grows by at least $\delta$. Then §2, (4), gives $q=0$ and the current degree-$i$ ideal is contained in $(P)$ for a factor of $F$, impossible. Therefore $b_{D_t}\ge b_{D_t+1}>b_i$. By Macaulay growth $b_i\ge i+1$, since a value at most $i$ in degree $i$ cannot increase in any later degree. Thus $b_{D_t}\ge i+2$, and (6) says the drop persists in the new polar at the **same** index $i$. Also the current dimension in degree $i$ goes down by $b_{D_t}$: indeed $a_i=a_{D_t}=c_{D_t-1}+b_{D_t}=c_i+b_{D_t}$.
+
+This iteration can be run for $e-2i-m+1$ steps, more than $m(i+1)/2$ under the early-step hypothesis. But the original dimension in degree $i$ is at most $m\binom{i+2}2$ by the single equation $F$ (sum at most $m$ consecutive three-variable dimensions). A loss of at least $i+2$ per step is impossible. This proves the early-step claim.
+
+**Late steps.** Now suppose $i\ge\binom m2-1$. For the first general linear polar, $c_{i-1}\le c_i$ by induction at the same index $i$ when $2i<e$, or by symmetry when $2i=e$. Indeed $I:L$ contains $F$. Therefore (6) yields $b_{D+1}>b_D$, so again the expansion in the plane at $D$ satisfies $\delta<m$.
 
 Now select $P$ as in §2. The Hilbert function of $S/(I,P)$ does not decrease at $i$. In fact its increment is at least
 $$
  \dim R_i-\dim R_{i-1}-\dim T
  \ \ge\ r\left(i-\frac{r-3}{2}\right)-r\binom q2-q,
- \tag{6}
+ \tag{7}
 $$
-using $i\ge m\ge r$. If $q=0$ this is positive. Otherwise $m\ge2$, $1\le q=\delta-s\le m-1-s$. To check that (6) is nonnegative it suffices that
+using $i\ge m\ge r$. If $q=0$ this is positive. Otherwise $m\ge2$, $1\le q=\delta-s\le m-1-s$. To check that (7) is nonnegative it suffices that
 $$
  D\ge s+\binom q2+q/r+(r-3)/2.
 $$
@@ -127,11 +142,11 @@ $$
  (r-1)\left(\frac{m-1}{r}-\frac12\right)\ge0.
 $$
 
-Finally use the exact sequence for $P$. If $P\in I$ the preceding nondecrease already contradicts the supposed drop. Otherwise $S/(I:P)$ is Gorenstein of socle degree $e-r$ and initial degree at most $m$; the contribution of this polar to the increment of $a$ is its increment at $i-r$. That increment is nonnegative by induction since $e-r-(i-r)=D$ and $2(i-r)\le e-r$, or is $1$ if $i=r$ using zero in degree $-1$. This contradiction proves (1). Since $e-i\ge\lceil e/2\rceil$ in the first half, symmetry gives the stated unimodality criterion.
+This contradicts the component reduction and finishes (1). The whole-vector conclusion follows by using the early-step criterion whenever the late-step one is unavailable, then symmetry.
 
 ## 4. Scope check
 
-For example, fix $m\ge5$ and $e\ge m(m-1)-3$. There exist Artinian Gorenstein quotients with
+For example, fix $m\ge5$ and $2e\ge(m+4)\binom m2+4m$. There exist Artinian Gorenstein quotients with
 $$
  a_j=\binom{j+3}{3}-\binom{j-m+3}{3}\quad(0\le j\le\lfloor e/2\rfloor),
 $$

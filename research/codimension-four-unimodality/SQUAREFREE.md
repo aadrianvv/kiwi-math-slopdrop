@@ -1,16 +1,14 @@
-# Linear socle range for a squarefree equation
+# Linear step and quadratic socle ranges for a squarefree equation
 
-> **HOLD: the stated threshold is not established.** The linear polar step in §3 has an indexing error. With $D=e-i$ and the polar Hilbert function $c$ of socle degree $e-1$, the difference is $a_{D+1}-a_D=c_{i-1}-c_i+b_{D+1}-b_D$, which the displayed induction does not control at its claimed threshold. The draft below is preserved for repair and should not be cited as a proof. This also holds for the squarefree and domain consequences.
-
-Research companion to [eventual unimodality](PROOF.md), pending independent review. This strengthens the growth range under a different hypothesis on one equation; it is not a separate solution of the unrestricted codimension-four problem.
+Corrected research companion to [eventual unimodality](PROOF.md), pending independent review. The earlier version had a linear-polar indexing error and did not establish a linear whole-vector threshold. This version strengthens the step and eventual growth ranges under a different hypothesis on one equation; it is not a separate solution of the unrestricted codimension-four problem.
 
 In the same notation, suppose $I$ contains a nonzero **squarefree** homogeneous equation $F$ of degree $m$. Here $m$ need not be the initial degree. We claim
 $$
- 1\le i\le\lfloor e/2\rfloor,\qquad e-i\ge 6m
+ 1\le i\le\lfloor e/2\rfloor,\qquad (i\ge 6m\ \text{or}\ 2e\ge(m+4)i+4m)
  \ \Longrightarrow\ a_i\ge a_{i-1}.
  \tag{1}
 $$
-In particular the Hilbert function is unimodal whenever $e\ge12m-1$. Geometric squarefreeness is meant; a reducible equation is allowed. The assumptions do not constrain other generators.
+In particular the Hilbert function is unimodal whenever $e\ge3m^2+14m$. Geometric squarefreeness is meant; a reducible equation is allowed. The assumptions do not constrain other generators.
 
 The method combines the component test of [PROOF](PROOF.md) with two kernel-degree estimates. We include these estimates here, since applying separate square-matrix estimates to the two restricted kernels would not yield the required bound.
 
@@ -55,7 +53,12 @@ Indeed multiplication by $Y^{k-j}$ in $S/(P,\ell)$ is injective for general $Y$,
 
 ## 3. Choosing a factor and the two kernels
 
-Induct on $e$ with the **same** equation $F$, which remains available in every polar ideal below. Assume a drop at $i$ in (1); $i=1$ is immediate, so take $i\ge2$. Put $D=e-i$ and $s=D-i$. Exactly as in §3 of [PROOF](PROOF.md), the general linear polar is covered by induction at $i-1$ since the complementary index remains $D$. Consequently the Hilbert function of $A/\ell A$ strictly increases from $D$ to $D+1$.
+Induct on $e$ with squarefree equations of all degrees. Assume a drop at $i$ in (1); $i=1$ is immediate, so take $i\ge2$. Put $D=e-i$ and $s=D-i$. If $I_i$ is contained in $(P)$ for some irreducible factor $P$ of $F$, then $S/(I,P)$ does not decrease at $i$ since it agrees with $S/(P)$ through that degree. Use the component reduction in §3 of [PROOF](PROOF.md). If $P\notin I$, the polar ideal $I:P$ contains the squarefree equation $F/P$ of degree $m-r>0$, $r=\deg P$. Induction applies at $i-r$ when $i>r$, since $i\ge6m$ implies $i-r\ge6(m-r)$ and the alternative inequality is preserved as in that reduction. The shifted increment is $1$ if $i=r$ and zero if $i<r$. Thus such containment is impossible.
+
+The early-step argument in §3 of [PROOF](PROOF.md), using this noncontainment for the original ideal, proves the assertion whenever $2e\ge(m+4)i+4m$. Hence we may assume $i\ge6m$. The general linear polar still has the equation $F$, so its Hilbert function $c$ satisfies $c_{i-1}\le c_i$ by induction at the same index $i$ if $2i<e$, or by symmetry if $2i=e$. Hence the general plane quotient has $b_{D+1}>b_D$, since
+$$
+ 0<a_{i-1}-a_i=c_{i-1}-c_i+b_{D+1}-b_D .
+$$
 
 Use the plane setup of §§1–2 of [PROOF](PROOF.md), now writing $\ell$ for the cutting plane. Let $U$ and $U^+$ be the images of $I_D,I_{D+1}$ on the plane modulo $f=F|_{\ell=0}$ in the common affine coordinates. We have
 $$
@@ -68,10 +71,7 @@ $$
 $$
 where $h=P|_{\ell=0}$ in plane coordinates. In particular $u_{D+1}\le ra$. Also $u_i\le r\max(0,a-s)$: as in §2 there, multiply the image in degree $i$ by $1,\ldots,x^s$ to land in the image in degree $D$, and use the rank-$r$ expansion after multiplying by the $\lambda_\nu$. Here and below all generality conditions can be imposed for every factor before this selection.
 
-If $s\ge a$, (4) of [PROOF](PROOF.md) shows $I_i\subseteq (P)$. Thus $S/(I,P)$ has no decrease at $i$, and the exact sequence for $P$ finishes as in that proof: the shifted polar term at $i-r$ is nondecreasing by induction when $i>r$, gives $1$ if $i=r$ and is zero when $i<r$, unless $P\in I$, when there is no polar term. Hence we may assume
-$$
- 0\le s<a.
-$$
+If $s\ge a$, (4) of [PROOF](PROOF.md) would give $I_i\subseteq (P)$, already excluded. Hence $0\le s<a$.
 
 Apply (2) to multiplication $M:A_{i-1}\to A_i$ by $\ell$. Distinguish columns spanning $(0:P)_{i-1}$ in $A$, and rows spanning $(A/PA)_i^*$ in the target dual, choosing adapted constant bases. The first space identifies with $(A/PA)_{D+1}^*$ by Gorenstein duality. The two kernels in (2) are precisely the families in (4) for $k=D+1,i$, respectively, by the transpose of multiplication. These identifications are fixed linear embeddings, so preserve Plücker degrees. Write $T_j$ for the image of $I_j$ in $S/(P)$.
 
@@ -107,6 +107,6 @@ since $D\ge6(a+1)$ and $a\ge1$. This contradicts (5) and proves (1).
 
 ## 5. A domain consequence
 
-In particular, take a characteristic-zero standard graded Gorenstein **domain** of codimension four, given in a minimal polynomial presentation, with least equation degree $m$ and $h$-polynomial degree $e\ge12m-1$. Its $h$-vector is unimodal. This addresses just this range of [Stanley's domain conjecture as quoted by Migliore–Nagel–Zanello, Conjecture 1.1](https://arxiv.org/pdf/math/0703901#page=2).
+In particular, take a characteristic-zero standard graded Gorenstein **domain** of codimension four, given in a minimal polynomial presentation, with least equation degree $m$ and $h$-polynomial degree $e\ge3m^2+14m$. Its $h$-vector is unimodal. This addresses just this range of [Stanley's domain conjecture as quoted by Migliore–Nagel–Zanello, Conjecture 1.1](https://arxiv.org/pdf/math/0703901#page=2).
 
 Indeed a nonzero equation of least degree in the homogeneous prime ideal is irreducible over the base field, hence geometrically squarefree in characteristic zero. After passing to the algebraic closure, cut by as many general linear forms as the dimension of the graded ring, leaving four polynomial variables. The equation remains nonzero and squarefree: by Bertini, each reduced irreducible hypersurface component has reduced general linear section, distinct components remain distinct by dimension, and a general cutting space is not contained in the equation. No lower-degree relation can arise in the resulting polynomial presentation, since its ideal is the image of the original one. The cutting forms are a homogeneous system of parameters, hence a regular sequence by Cohen–Macaulayness. Thus the Artinian Gorenstein reduction has Hilbert series equal to the original $h$-polynomial and socle degree $e$. Apply (1).
