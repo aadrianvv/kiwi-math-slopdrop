@@ -156,9 +156,12 @@ partials/r042-extra-cube-vertices-in-random-spans/PROOF.md	3	../../review/report
 partials/r042-extra-cube-vertices-in-random-spans/PROOF.md	17	PRIOR.md	partials/r042-extra-cube-vertices-in-random-spans/PRIOR.md
 partials/r042-extra-cube-vertices-in-random-spans/PROOF.md	31	irmatov.md	partials/r042-extra-cube-vertices-in-random-spans/irmatov.md
 partials/r042-extra-cube-vertices-in-random-spans/PROOF.md	32	PRIOR.md	partials/r042-extra-cube-vertices-in-random-spans/PRIOR.md
-results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md	94	width.md	results/posets-and-topology/r041-boolean-cutset-thresholds/width.md
-results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md	94	../r072-proportional-cutsets/PROOF.md	results/posets-and-topology/r072-proportional-cutsets/PROOF.md
-results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md	94	PRIOR.md	results/posets-and-topology/r041-boolean-cutset-thresholds/PRIOR.md
+results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md	3	../../../review/reports/r041.md	review/reports/r041.md
+results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md	19	width.md	results/posets-and-topology/r041-boolean-cutset-thresholds/width.md
+results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md	21	PRIOR.md	results/posets-and-topology/r041-boolean-cutset-thresholds/PRIOR.md
+results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md	104	width.md	results/posets-and-topology/r041-boolean-cutset-thresholds/width.md
+results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md	104	../r072-proportional-cutsets/PROOF.md	results/posets-and-topology/r072-proportional-cutsets/PROOF.md
+results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md	104	PRIOR.md	results/posets-and-topology/r041-boolean-cutset-thresholds/PRIOR.md
 results/posets-and-topology/r072-proportional-cutsets/constant.md	3	PROOF.md	results/posets-and-topology/r072-proportional-cutsets/PROOF.md
 results/posets-and-topology/r072-proportional-cutsets/constant.md	51	../r041-boolean-cutset-thresholds/PROOF.md	results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md
 results/posets-and-topology/r072-proportional-cutsets/constant.md	99	../r041-boolean-cutset-thresholds/check.py	results/posets-and-topology/r041-boolean-cutset-thresholds/check.py
@@ -1250,6 +1253,8 @@ projects/speyer-g-polynomial-and-panzer-n2/p2m-panzer-identities.md	10	proofs/pa
 projects/speyer-g-polynomial-and-panzer-n2/p2m-panzer-identities.md	101	supporting/matroid/check_panzer.py	projects/speyer-g-polynomial-and-panzer-n2/supporting/matroid/check_panzer.py
 projects/speyer-g-polynomial-and-panzer-n2/p2m-panzer-identities.md	105	proofs/panzer-n2.md	projects/speyer-g-polynomial-and-panzer-n2/proofs/panzer-n2.md
 self-posed/r166-alzer-berg-boundary/PROOF.md	66	verify.py	self-posed/r166-alzer-berg-boundary/verify.py
+results/number-theory-and-additive/r048-gibbs-walks-and-irrational-translates/PROOF.md	3	../../../review/reports/r048.md	review/reports/r048.md
+results/number-theory-and-additive/r048-gibbs-walks-and-irrational-translates/PROOF.md	127	../../../review/reports/r048.md	review/reports/r048.md
 partials/r185-pair-labelled-graphs/PROOF.md	9	../wave-49-4-pair-labelled-graph-edge-bounds/PROOF.md	partials/wave-49-4-pair-labelled-graph-edge-bounds/PROOF.md
 results/enumerative-combinatorics/r131-ewens-invariant-sets/PROOF.md	33	../../../self-posed/r160-conditional-invariant-set-counts/PROOF.md	self-posed/r160-conditional-invariant-set-counts/PROOF.md
 self-posed/r160-conditional-invariant-set-counts/PROOF.md	3	../../results/enumerative-combinatorics/r131-ewens-invariant-sets/PROOF.md	results/enumerative-combinatorics/r131-ewens-invariant-sets/PROOF.md
@@ -1273,5 +1278,6 @@ partials/r132-first-interval-above-one-in-symmetric-rendezvous/PROOF.md	3	../r12
 partials/r132-first-interval-above-one-in-symmetric-rendezvous/PROOF.md	202	../r122-symmetric-rendezvous-at-the-deadline/PRIOR.md	partials/r122-symmetric-rendezvous-at-the-deadline/PRIOR.md
 partials/r158-rendezvous-strategy-compression/PROOF.md	3	../r122-symmetric-rendezvous-at-the-deadline/PROOF.md	partials/r122-symmetric-rendezvous-at-the-deadline/PROOF.md
 bijections-and-methods/r173-computing-mahler-exponents/PROOF.md	3	../../results/number-theory-and-additive/r091-first-order-mahler-numbers/PROOF.md	results/number-theory-and-additive/r091-first-order-mahler-numbers/PROOF.md
-results/number-theory-and-additive/r091-first-order-mahler-numbers/PROOF.md	11	../../../bijections-and-methods/r173-computing-mahler-exponents/PROOF.md	bijections-and-methods/r173-computing-mahler-exponents/PROOF.md
+results/number-theory-and-additive/r091-first-order-mahler-numbers/PROOF.md	3	../../../review/reports/r091.md	review/reports/r091.md
+results/number-theory-and-additive/r091-first-order-mahler-numbers/PROOF.md	17	../../../bijections-and-methods/r173-computing-mahler-exponents/PROOF.md	bijections-and-methods/r173-computing-mahler-exponents/PROOF.md
 self-posed/r149-border-probabilities/PROOF.md	3	../../results/enumerative-combinatorics/wave-44-5-unbordered-word-limit-transcendence/PROOF.md	results/enumerative-combinatorics/wave-44-5-unbordered-word-limit-transcendence/PROOF.md
