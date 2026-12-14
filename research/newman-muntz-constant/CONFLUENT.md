@@ -33,3 +33,28 @@ $$
 Thus $\|G_j\|_\infty\le1+o(1)$. Pass to a subsequence in the bounded fast coefficient vectors and in $G_j(0)$. On compact intervals $G_j$ tends in $C^1$ to a constant and $F_j$ tends in $C^1$ to an exponential polynomial with the positive limiting exponents and their multiplicities. The limit $P_*$ has $\|P_*\|_\infty\le1$, sum $S=1$, and $P_*'(0)=4$, contradicting Section 1. This proves the gap.
 
 [Protasov, *Generalized Markov–Bernstein inequalities and stability of dynamical systems*](https://arxiv.org/abs/2209.12250) treats repeated exponents and an extremal problem under a box constraint on the spectrum; the normalization here is its sum, and a constant term is allowed.
+
+## 3. A sharp correction for separated spectra
+
+For distinct exponents $0=\lambda_0<\lambda_1<\cdots<\lambda_n$, write
+$\delta=\min_{1\le j\le n}(\lambda_j-\lambda_{j-1})$. The exact improvement
+$$
+ \|P'\|_\infty\le (4S-2n\delta)\|P\|_\infty
+$$
+holds on the half-line in exponential coordinates. Equality holds for the extremal function when the exponents are $0,\delta,\ldots,n\delta$: take $P(t)=C_n(2e^{-\delta t}-1)$, with $C_n$ the ordinary Chebyshev polynomial.
+
+To prove the bound, take the intermediate-level functions $f_i,h_i$ of [§3](SHARP.md#3-a-level-set-trace-bound), and for $0<\epsilon<\delta$ substitute
+$$
+ F_i(t)=f_i(t)-\frac{e^{\epsilon(t-x_i)}-1}{\epsilon}h_i(t).
+$$
+Its native and shifted frequencies interlace in increasing exponent order:
+$-\lambda_n,-\lambda_n+\epsilon,-\lambda_{n-1},\dots,-\lambda_1+\epsilon,0$.
+The $n$ shifted coefficients alternate in sign, from the alternating coefficients of $h_i$. Each pair of consecutive shifted coefficients has one intervening native coefficient: there is exactly one variation between the forced opposite signs, irrespective of the intervening sign. The two outside native coefficients add at most two variations. Thus there are at most $n+1$ zeros and the other level roots and the double root at $x_i$ exhaust the count. The quotient $F_i/h_i$ is positive near $+\infty$: after removing common zeros, $f_i/h_i$ is positive to the right of $x_i$, and its leading growth is a positive multiple of $e^{\lambda_1 t}$ because $T(\infty)\ne y$. This dominates the comparison function of frequency $\epsilon$. The exact double zero therefore gives
+$$
+ \frac{T''(x_i)}{T'(x_i)} > 2h_i'(x_i)+\epsilon .
+$$
+Sum, integrate over $-1<y<1$, and let $\epsilon\uparrow\delta$. Translation and the real-part argument again give the supremum derivative bound.
+
+## 4. The exact factors with one or two positive terms
+
+The fixed-length factor is two for $N=1$, since the alternant with exponent $a>0$ is $2e^{-at}-1$. For $N=2$ it is $e$, attained in the confluent case $\operatorname{span}(1,e^{-at},te^{-at})$. For distinct $0<a<b$, the alternant has value one at both endpoints, so it equals $1-C(e^{-at}-e^{-bt})$ where $C$ is twice the reciprocal of the maximum of the parenthesis. Writing $r=b/a$, that maximum is $(1-1/r)r^{-1/(r-1)}$. Thus the endpoint norm relative to $S=a+b$ is $2r^{r/(r-1)}/(1+r)$. It decreases for $r>1$ because $\log r\ge2(r-1)/(r+1)$, and tends to $e$ as $r\downarrow1$. For the coincident pair, the alternant $1-2e at\, e^{-at}$ gives exactly $e$. These small cases are consequences of the endpoint characterization, not independent problem entries.
