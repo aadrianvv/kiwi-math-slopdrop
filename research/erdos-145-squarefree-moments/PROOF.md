@@ -1,6 +1,6 @@
-# Moments below 4.07 for gaps between squarefree numbers
+# Moments below 4.1 for gaps between squarefree numbers
 
-**Research draft. Proposed proof, pending specialist review.** Let $s_1<s_2<\cdots$ be the positive squarefree integers and $d_h$ the density of $n$ such that $n,n+h$ are consecutive squarefree integers. For every $0\le\alpha<4.07$,
+**Research draft. Proposed proof, pending specialist review.** Let $s_1<s_2<\cdots$ be the positive squarefree integers and $d_h$ the density of $n$ such that $n,n+h$ are consecutive squarefree integers. For every $0\le\alpha<4.1$,
 
 $$
  \lim_{X\to\infty}\frac1X\sum_{s_i\le X}(s_{i+1}-s_i)^\alpha
@@ -16,7 +16,7 @@ The key is to count **pairs of different gaps sharing a triple of primes**, inst
 For a sufficiently large power of two $H$, let $G(x,H)$ count consecutive gaps in $(H,2H]$ with both endpoints in $(x/2,x]$. We prove the uniform estimate
 
 $$
- G(x,H)\ll_\epsilon x H^{-4.07+\epsilon}\qquad(\epsilon>0). \tag{1}
+ G(x,H)\ll_\epsilon x H^{-4.1+\epsilon}\qquad(\epsilon>0). \tag{1}
 $$
 
 By the maximum-gap bound of Filaseta and Trifonov (as in Chan, §2), we can assume $H\ll x^{1/5}\log x$. Each gap supplies the first $H$ nonsquarefree integers in its interior as a window $(n,n+H]$; these windows are disjoint.
@@ -36,19 +36,20 @@ $$
 
 assigned positions. Fix such a band, $P_0/2\le P\le H^5$, and write $N$ for the number of these windows assigned to it, breaking ties arbitrarily. Each assigned position has the form $p^2q$ with $P\le p<2P$; call $p$ a mark and $q$ its cofactor.
 
-If $x\ge P^8$, count all quadruples of marks in a window. There are $O(P^4 H^3)$ choices for their primes and the three positive offsets from the smallest position. By the Chinese remainder theorem the smallest position then has at most $1+x/P^8\ll x/P^8$ possibilities. Each window contributes $\gg s^4$ quadruples and none are repeated across windows. Hence
+If $x\ge P^4 H^{3.1}$, count all quadruples of marks in a window. There are $O(P^4 H^3)$ choices for their primes and the three positive offsets from the smallest position. By the Chinese remainder theorem the smallest position then has at most $1+x/P^8$ possibilities. Each window contributes $\gg s^4$ quadruples and none are repeated across windows. Hence
 
 $$
- N\ll xH^3/(P^4s^4)\ll xH^{-5}(\log H)^4.
+ N\ll P^4 H^3(1+x/P^8)/s^4\ll (P^4/H+x/(HP^4))(\log H)^4
+  \ll xH^{-4.1}(\log H)^4.
 $$
 
-Hereafter $x<P^8$, so
+Hereafter $x<P^4H^{3.1}$, so
 
 $$
- H^5/(\log H)^5\ll x\le H^{40}.
+ H^5/(\log H)^5\ll x\le H^{23.1}.
 $$
 
-Uniformly in this range, a divisor function of an integer $\le x$ and any fixed power of $\log H$ are $H^{o(1)}$. Write $U\preccurlyeq V$ if $U\ll_\epsilon H^\epsilon V$ for every $\epsilon>0$, thereby suppressing such factors. Our aim for each band is $N\preccurlyeq xH^{-4.07}$, enough for (1) on summing over bands. All finite decimal exponents are exact. Put
+Uniformly in this range, a divisor function of an integer $\le x$ and any fixed power of $\log H$ are $H^{o(1)}$. Write $U\preccurlyeq V$ if $U\ll_\epsilon H^\epsilon V$ for every $\epsilon>0$, thereby suppressing such factors. Our aim for each band is $N\preccurlyeq xH^{-4.1}$, enough for (1) on summing over bands. All finite decimal exponents are exact. Put
 
 $$
  \Delta=H/x,\qquad M=xH/P^4,\qquad V=xH^2/P^6.
@@ -56,7 +57,7 @@ $$
 
 ### Restrictions from derivative estimates
 
-For $r=5,8$ the Huxley–Sargos bound (Proposition 2 of Chan), applied to $f(u)=n/u^2$ on $[P,2P]$ with $\delta=H/P^2$, gives
+For $r=5,7$ the Huxley–Sargos bound (Proposition 2 of Chan), applied to $f(u)=n/u^2$ on $[P,2P]$ with $\delta=H/P^2$, gives
 
 $$
  \#\{u\in[P,2P)\cap\mathbb Z:\|n/u^2\|\le\delta\}
@@ -67,10 +68,10 @@ $$
 
 Indeed $|f^{(j)}|\asymp x/P^{j+2}$ for $j=r-1,r$, and $\delta<1/4$. The norm denotes distance to the nearest integer; every mark of the window starting at $n$ would be counted.
 
-For $P\le H^{1.05}$ take $r=8$. Since $x<P^8$ the first term is at most $P^{17/18}$, the second is $H^{1/21}P^{19/21}$, and the third is $\ll PH^{-4/7}(\log H)^{5/7}$. All are $o(s)$, so there are no such windows. For $P\le H^{1.21}$ take $r=5$ as in Chan (24). The second and third terms, $H^{1/6}P^{2/3}$ and $P(H/x)^{1/4}$, are $o(s)$, so if $N>0$ then $x^{1/15}P^{8/15}\gg s$. In particular,
+For $P\le H^{1.07}$ take $r=7$. Since $x<P^4H^{3.1}$ the first term is at most $H^{3.1/28}P^{23/28}$, the second is $H^{1/15}P^{13/15}$, and the third is $\ll PH^{-2/3}(\log H)^{5/6}$. All are $o(s)$ since $3.1+23(1.07)<28$ and $1+13(1.07)<15$, so there are no such windows. For $P\le H^{1.10}$ take $r=5$ as in Chan (24). The second and third terms, $H^{1/6}P^{2/3}$ and $P(H/x)^{1/4}$, are $o(s)$, so if $N>0$ then $x^{1/15}P^{8/15}\gg s$. In particular,
 
 $$
- x\gg H^{15}P^{-8}(\log H)^{-15}\quad(P\le H^{1.21},\ N>0). \tag{2}
+ x\gg H^{15}P^{-8}(\log H)^{-15}\quad(P\le H^{1.10},\ N>0). \tag{2}
 $$
 
 ## 2. Geometry of cofactor vectors
@@ -94,7 +95,7 @@ Indeed in dimension two the section of the tube has area $O(M)$, using in the pl
 
 ## 3. A local estimate for plane normals
 
-Write $k=P/H$ and $R=H^{2.07}/P$. For triples of primes $p,p+d,p+e$ with $0<d<e\le L$ having dimension two in §2, we will prove
+Write $k=P/H$ and $R=H^{2.1}/P$. For triples of primes $p,p+d,p+e$ with $0<d<e\le L$ having dimension two in §2, we will prove
 
 $$
  \sum A^{-j}\preccurlyeq P L^2/R^j \tag{4}
@@ -102,8 +103,8 @@ $$
 
 in the following two ranges:
 
-* $j=1$, $H^{1.05}<P\le H^{1.07}$, $L\asymp k\log H$;
-* $j=2$, $H^{1.07}\le P\le H^{1.263}$, $L\asymp k^2(\log H)^2$.
+* $j=1$, $H^{1.07}<P\le H^{1.10}$, $L\asymp k\log H$;
+* $j=2$, $H^{1.10}\le P\le H^{1.26}$, $L\asymp k^2(\log H)^2$.
 
 The terms with $A\ge R$ already suffice for this bound since there are $O(PL^2)$ possible prime triples. For the others work in a dyadic range $B\le A<2B$, $B\le R$. Introduce the integers
 
@@ -176,89 +177,94 @@ $$
  2D_0 a_2=(Cp+F)\frac{(p+d)^2}{3p^2+2p(d+e)+de}+O(B\Delta P^2).
 $$
 
-Indeed $C_i(p)/i=(2p+i)/(p+i)^2$, so the difference of these ratios for $d,e$ has numerator $(e-d)(3p^2+2p(d+e)+de)$ over denominator $(p+d)^2(p+e)^2$. Expanding the last fraction in the displayed equation as $1/3+(4d-2e)/(9p)+O(L^2/P^2)$ and using $C\ll BL^2/P$, $F\ll BL^3/P$ yields
+Indeed $C_i(p)/i=(2p+i)/(p+i)^2$, so the difference of these ratios for $d,e$ has numerator $(e-d)(3p^2+2p(d+e)+de)$ over denominator $(p+d)^2(p+e)^2$. Write
 
 $$
- |18D_0 a_2 -3Cp-3F-(4d-2e)C|\ll E,\qquad
- E=1+R L^4/P^2+R\Delta P^2. \tag{6}
+ U(p)=\frac{(p+d)^2}{3p^2+2p(d+e)+de}
+ =\frac13+\frac{4d-2e}{9p}+O(L^2/P^2).
 $$
 
-Here the right side is uniform for all $B\le R$. Note that $L^2=o(P)$, $R\Delta P^2=o(1)$ and
+The derivative of the remainder is $O(L^2/P^3)$, by the same Taylor expansion in $1/p$ of this rational function, with $d,e$ fixed. Since $|C|\ll BL^2/P$ and $|F|\ll BL^3/P$, setting
 
 $$
- E\preccurlyeq 1+P^5 H^{-5.93}.
+ W(p)=9(Cp+F)U(p)-3Cp-3F-(4d-2e)C,\qquad E_B=1+BL^4/P^2,
 $$
 
-**Case $C\ne0$.** For fixed $d,e,b,t$, (6) restricts $p$ modulo $D_0$ to $O(E+\gcd(3C,D_0))$ residue classes. In fact the error on the left is integral before the absolute value; only one residue class of errors modulo the gcd is allowed, and each allowed error gives at most that gcd many classes of $p$. As $D_0\le L^2=o(P)$, the count of $p$ in $[P,2P)$ is therefore $\ll(P/D_0)(E+\gcd(3C,D_0))$.
+gives $|W(p)|\ll E_B$ and $|W'(p)|\ll E_B/P$. The equation is therefore
 
-For fixed $b,d,e$, as $t$ varies the nonzero $C$ are distinct with $|C|\ll BL^2/P$. For $Y\ge1$,
+$$
+ 18D_0 a_2-3Cp-3F-(4d-2e)C=W(p)+O(B\Delta P^2). \tag{6}
+$$
+
+Note that $L^2=o(P)$ and $B\Delta P^2\le R\Delta P^2=o(1)$ in both ranges.
+
+**Case $C\ne0$.** Fix $d,e,b,t$. Divide $[P,2P]$ into $O(E_B)$ intervals of length at most $P/E_B$. On each, $W(p)$ varies by $O(1)$, so (6) leaves only $O(1)$ possible integers on the left. Each such value restricts $p$ modulo $D_0$ to at most $\gcd(3C,D_0)$ residue classes. Hence the number of possible $p$ in all intervals is
+
+$$
+ \ll (P/D_0+E_B)\gcd(3C,D_0)
+ \le (P/D_0)(1+E_B L^2/P)\gcd(3C,D_0)
+$$
+
+up to an absolute constant. For fixed $b,d,e$, as $t$ varies the nonzero $C$ are distinct with $|C|\ll BL^2/P$. For $Y\ge1$,
 
 $$
  \sum_{1\le c\le Y}\gcd(3c,D_0)\le 3Y\tau(D_0)
 $$
 
-by summing over divisors. Thus summing the residue estimate over $t$, over the $O(BL/P)$ **nonzero** choices of $b$, and over $d,e$, and dividing by $B$, bounds the sum of $1/A$ from this dyadic range by
+by summing over divisors. Thus summing over $t$, over the $O(BL/P)$ **nonzero** choices of $b$, and over $d,e$, and dividing by $B^j$, bounds this contribution to (4) by
 
 $$
- \preccurlyeq \frac1B\frac{BL}P\frac{BL^2}P
-       \sum_{0<d<e\le L}\frac{P}{d(e-d)}E
- \preccurlyeq \frac{BL^3}P E.
+ \preccurlyeq \frac1{B^j}\frac{BL}P\frac{BL^2}P
+       \sum_{0<d<e\le L}\frac{P}{d(e-d)}(1+E_B L^2/P)
+ \preccurlyeq B^{2-j}\frac{L^3}P(1+R L^6/P^3).
 $$
 
-There is no need to count possible normals again at fixed $p,d,e$, as there is only one primitive plane normal up to sign.
+Here $\sum 1/[d(e-d)]\ll(\log H)^2$. There is no need to count possible normals again at fixed $p,d,e$, as there is only one primitive plane normal up to sign.
 
-**Case $C=0$.** Now $t$ is fixed by $b,e$, and $F=be^2/2$. By (6), $12D_0 a_2=be^2+r$ for some integer $|r|\ll E$. For fixed $b,e,r$ with $be^2+r\ne0$, its divisors determine $D_0$ up to $H^{o(1)}$ choices and each $D_0$ permits at most two $d$. For a zero right side one has $e\ll \sqrt E$ since $b\ne0$, so at most $O(E)$ pairs $d,e$ for each $b$. There are therefore $\preccurlyeq LE$ pairs $d,e$ per $b$. Counting $p$ trivially and dividing by $B$ gives a contribution $\preccurlyeq L^2 E$.
-
-Together, the last two estimates bound the sum of $1/A$ in each dyadic range with $b\ne0$ by $\preccurlyeq L^2(1+BL/P)E$. Since (5) now implies $B\gg P/L$, division by $B$ gives the corresponding bound for $1/A^2$. Thus the total contribution from $b\ne0$ to (4) is
-
-$$
- \preccurlyeq
- \begin{cases}
- L^2(1+R L/P) E,&j=1,\\
- L^2(L/P) E,&j=2 .
- \end{cases} \tag{6a}
-$$
+**Case $C=0$.** Now $t$ is fixed by $b,e$, and $F=be^2/2$. By (6), $12D_0 a_2=be^2+r$ for some integer $|r|\ll E_B$. For fixed $b,e,r$ with $be^2+r\ne0$, its divisors determine $D_0$ up to $H^{o(1)}$ choices and each $D_0$ permits at most two $d$. For a zero right side one has $e\ll \sqrt{E_B}$ since $b\ne0$, so at most $O(E_B)$ pairs $d,e$ for each $b$. There are therefore $\preccurlyeq LE_B$ pairs $d,e$ per $b$. Counting $p$ trivially and dividing by $B^j$ gives a contribution $\preccurlyeq B^{1-j}L^2 E_B$. In particular when $j=2$ this is $\preccurlyeq (L^3/P)(1+L^3/P)$ because $B\gg P/L$ by (5).
 
 ### 3.3. Verification of the exponents
 
-For $j=1$ we have $E\preccurlyeq1$ and $1+RL/P\preccurlyeq 1+H^{0.07}/k\ll H^{0.02}$, whereas $P/R=k^2 H^{-0.07}\ge H^{0.03}$. Thus (5a) and (6a) give (4).
+For $j=1$ we have $L\asymp k\log H$ and $E_B\preccurlyeq1$. The sum of (5a) and the two bounds from §3.2, over all dyadic ranges, is $\preccurlyeq L^2(1+R L/P)$. Now $1+RL/P\preccurlyeq 1+H^{0.1}/k\ll H^{0.03}$, whereas $P/R=k^2 H^{-0.1}\ge H^{0.04}$. This proves (4) for $j=1$.
 
-For $j=2$ we have $P/R^2=k^4 H^{-0.14}/P$. After dividing (5a) and (6a) by $L^2$, it suffices to check
-
-$$
- k^8/P^2+(k^2/P)(1+P^5H^{-5.93})\ll k^4 H^{-0.14}/P .
-$$
-
-Indeed on dividing the three terms by the right side we get, respectively,
+For $j=2$ we have $P/R^2=k^4 H^{-0.2}/P$. The sum of all the bounds is
 
 $$
- P^3 H^{-3.86},\qquad H^{0.14}/k^2,\qquad P^3 H^{-3.79},
+ \preccurlyeq L^2\left(\frac{L^4}{P^2}+\frac{L}P+\frac{R L^7}{P^4}\right).
 $$
 
-all bounded since $H^{1.07}\le P\le H^{1.263}$. This proves (4).
+Dividing the three terms inside parentheses by $P/R^2$ and using $L\asymp k^2(\log H)^2$, the ratios are bounded up to $H^{o(1)}$ by, respectively,
+
+$$
+ P^3 H^{-3.8},\qquad H^{0.2}/k^2,\qquad P^6 H^{-7.7}.
+$$
+
+All are bounded since $H^{1.10}\le P\le H^{1.26}$. This proves (4).
 
 ### 3.4. The smallest remaining band
 
-If $H^{1.05}<P\le H^{1.07}$, partition the band into $\lfloor s/6\rfloor$ boxes of width $L\asymp k\log H$. Each window contributes $\gg s$ triples of marks in common boxes: the boxes containing at most two account for at most $s/3$ marks, and $\binom{j}{3}\ge j/3$ for $j\ge3$. There are $O(PL^2)$ possible prime triples. Combining §2 and (4) with $j=1$ and dividing by the number of triples per window gives
+If $H^{1.07}<P\le H^{1.10}$, partition the band into $\lfloor s/6\rfloor$ boxes of width $L\asymp k\log H$. Each window contributes $\gg s$ triples of marks in common boxes: the boxes containing at most two account for at most $s/3$ marks, and $\binom{j}{3}\ge j/3$ for $j\ge3$. There are $O(PL^2)$ possible prime triples. Combining §2 and (4) with $j=1$ and dividing by the number of triples per window gives
 
 $$
  N\preccurlyeq\frac{PL^2(H+V+M/R)}s
- \preccurlyeq \frac{P^3}{H^2}+\frac{x}{HP^3}+\frac{x}{H^{4.07}} .
+ \preccurlyeq \frac{P^3}{H^2}+\frac{x}{HP^3}+\frac{x}{H^{4.1}} .
 $$
 
-The first term is at most $H^{1.21}$, whereas $x\gg H^{6.44}(\log H)^{-15}$ by (2). The second term suffices since $P\ge H^{1.05}$. We have proved the desired bound here.
+The first term is at most $H^{1.30}$, whereas $x\gg H^{6.2}(\log H)^{-15}$ by (2). The second term suffices since $P\ge H^{1.07}$. We have proved the desired bound here.
 
-## 4. Intermediate primes: $H^{1.07}\le P\le H^{1.695}$
+## 4. Intermediate primes: $H^{1.10}\le P\le H^{1.80}$
+
+In this section suppose additionally that **either** $P\le H^{1.65}$ **or** $x\ge H^{1.9}P^2$. The remaining case will be covered in §5.
 
 ### 4.1. Shared primes
 
-Write $\mathcal P_i$ for the set of marks in window $i$. We may assume $N>xH^{-4.07}$. For ordered pairs of different windows let $t_{ij}=|\mathcal P_i\cap\mathcal P_j|$ and set $T=s^2/(8P)$. By Cauchy–Schwarz on the frequencies of primes,
+Write $\mathcal P_i$ for the set of marks in window $i$. We may assume $N>xH^{-4.1}$. For ordered pairs of different windows let $t_{ij}=|\mathcal P_i\cap\mathcal P_j|$ and set $T=s^2/(8P)$. By Cauchy–Schwarz on the frequencies of primes,
 
 $$
  \sum_{i\ne j}t_{ij}\ge (Ns)^2/(2P)-NH\ge 3N^2T
 $$
 
-for large $H$, as $N\ge H^{0.93-o(1)}$ and $T\ge H^{0.305-o(1)}$. Discard the pairs with $t_{ij}<T$, losing at most $N^2T$.
+for large $H$, as $N\ge H^{0.90-o(1)}$ and $T\ge H^{0.20-o(1)}$. Discard the pairs with $t_{ij}<T$, losing at most $N^2T$.
 
 For each common prime $p$ consider the ratio $r=q_{jp}/q_{ip}$ of its two cofactors. Discard a pair if some one ratio occurs at least $t_{ij}/2$ times. We prove that this costs $o(N^2T)$ in the sum of $t_{ij}$.
 
@@ -290,7 +296,7 @@ $$
  \sum_j\deg(j)\preccurlyeq B N^{5/4}.
 $$
 
-Each directed edge carries $t_{ij}\ll H/B$, so the total loss over all dyadic graphs is $\preccurlyeq H N^{5/4}=o(N^2T)$; indeed $(P/H)/N^{3/4}\le H^{0.695-0.6975+o(1)}$.
+Each directed edge carries $t_{ij}\ll H/B$, so the total loss over all dyadic graphs is $\preccurlyeq H N^{5/4}=o(N^2T)$; indeed if $P\le H^{1.65}$ then $(P/H)/N^{3/4}\le H^{0.65-0.675+o(1)}$, while for $P>H^{1.65}$ our extra assumption gives $N>P^2 H^{-2.2}$, so $(P/H)/N^{3/4}\le H^{0.65}/\sqrt P\le H^{-0.175}$.
 
 **Independent collisions.** Any ratio occurring at least twice has reduced denominator at most $H$, as it divides a nonzero difference of positions in window $i$. There is at most one such repeated ratio per pair, because any two are within $O(\Delta)$ of $n_j/n_i$ and $\Delta H^2=o(1)$. Thus for every remaining pair we can retain at least $t_{ij}/2$ shared primes on which the ratios are all distinct. Over the remaining pairs the sum of the $t_{ij}$ is $\gg N^2T$.
 
@@ -308,28 +314,28 @@ $$
 
 such collisions with all three primes in one box. Indeed per remaining pair, boxes with at most two retained primes account for at most $T/8$ primes, and the others give $\gg t_{ij}$ triples.
 
-For $H^{1.07}\le P\le H^{1.263}$ apply the local count (7a). By §2 and (4) with $j=2$ the independent collisions can arise only in dimensions two or three, and so
+For $H^{1.10}\le P\le H^{1.26}$ apply the local count (7a). By §2 and (4) with $j=2$ the independent collisions can arise only in dimensions two or three, and so
 
 $$
  N^2 T \preccurlyeq PL^2(M^2/R^2+V^2)
- \preccurlyeq \frac{x^2}{P H^{6.14}}+\frac{x^2}{P^7}
- \ll \frac{x^2}{P H^{6.14}}.
+ \preccurlyeq \frac{x^2}{P H^{6.2}}+\frac{x^2}{P^7}
+ \ll \frac{x^2}{P H^{6.2}}.
 $$
 
-Here the last comparison uses $P^6\ge H^{6.42}$. As $T=s^2/(8P)$, we get $N\preccurlyeq x H^{-4.07}$ as required.
+Here the last comparison uses $P^6\ge H^{6.60}$. As $T=s^2/(8P)$, we get $N\preccurlyeq x H^{-4.1}$ as required.
 
 ### 4.2. A weighted bound for planes
 
-Suppose now that $H^{1.263}\le P\le H^{1.695}$. Over all prime triples in the band that have dimension two in §2 we claim
+Suppose now that $H^{1.26}\le P\le H^{1.80}$. Over all prime triples in the band that have dimension two in §2 we claim
 
 $$
- \sum \frac1{A^2}\preccurlyeq \frac{P^5}{H^{4.14}}. \tag{8}
+ \sum \frac1{A^2}\preccurlyeq \frac{P^5}{H^{4.2}}. \tag{8}
 $$
 
-Put $R=H^{2.07}/P$. For $A\ge R$ use the trivial $O(P^3/R^2)$. For $A<R$ consider a dyadic range $B\le A<2B$. Reorder the coordinates so $|a_1|\ge |a_2|\ge |a_3|$. By (3), $|a_1|\asymp |a_2|\asymp B$ since the entries of $\mathbf v$ are between $1/4$ and 1. If $a_3=0$, then
+Put $R=H^{2.1}/P$. For $A\ge R$ use the trivial $O(P^3/R^2)$. For $A<R$ consider a dyadic range $B\le A<2B$. Reorder the coordinates so $|a_1|\ge |a_2|\ge |a_3|$. By (3), $|a_1|\asymp |a_2|\asymp B$ since the entries of $\mathbf v$ are between $1/4$ and 1. If $a_3=0$, then
 
 $$
- |a_1p_2^2+a_2p_1^2|\ll R\Delta P^2=H^{3.07} P/x=o(1).
+ |a_1p_2^2+a_2p_1^2|\ll R\Delta P^2=H^{3.1} P/x=o(1).
 $$
 
 The resulting exact equality forces $p_1^2\mid a_1$, impossible as $0<|a_1|<R<P^2$. Thus write $m=|a_3|\ge1$.
@@ -337,7 +343,7 @@ The resulting exact equality forces $p_1^2\mid a_1$, impossible as $0<|a_1|<R<P^
 For each fixed normal the number of prime triples satisfying (3) is
 
 $$
- \ll P+P^{8/3}\sqrt{\Delta B/m}. \tag{9}
+ \ll P+P^{5/2}\sqrt{\Delta B/m}. \tag{9}
 $$
 
 To prove this, set $t=p_1/p_3$ and $y=p_2/p_3$, both in $[1/2,2]$. Condition (3) gives $|y-f(t)|\ll\Delta$ with
@@ -354,40 +360,48 @@ $$
 
 Partition this interval into $O(P)$ intervals of length at most $\kappa/P$ for a small absolute $\kappa>0$. All points in any one are collinear: for any three, the determinant of their rows $(t,y,1)$ is $O(\kappa^3/P^3+\kappa\Delta/P)$ by subtracting a tangent line. This is less than $1/(8P^3)$ for small enough $\kappa$ and large $H$, because $\Delta P^2=o(1)$; any nonzero determinant has size at least $1/(8P^3)$. The points have distinct $t$ coordinates, since the reduced fraction $p_1/p_3$ determines $p_1,p_3$, and the allowed $y$-interval is shorter than $1/p_3$.
 
-Singleton intervals cost $O(P)$ points. The other intervals give at most $O(P)$ distinct lines, each having a primitive integer equation of coefficient length $Q$ (Euclidean norm). For any one such line $y=\ell(t)$, the set $|f(t)-\ell(t)|\ll\Delta$ lies in at most two intervals of length $O(\sqrt{\Delta B/m})$. Indeed on each side of a possible zero of $f'-\ell'$ the derivative has constant sign and changes at rate at least a constant times $m/B$ in absolute value, so the change in function value over length $w$ is $\gg w^2 m/B$. The corresponding points have Euclidean diameter $O(\sqrt{\Delta B/m})$ per interval by the bound on $f'$. Any two distinct rational points from the triples on this line are separated by $\gg Q/P^2$: the cross product of their integer lifts $(p_1,p_2,p_3)$ is a nonzero integral multiple of the primitive equation vector, and its length is at most a constant times $P^2$ times their distance in the bounded chart. Thus the line contributes $\ll 1+P^2\sqrt{\Delta B/m}/Q$ points. The sum of $1/Q$ over $O(P)$ distinct lines is $O(P^{2/3})$, by counting $O(U^3)$ integer coefficient vectors of length at most $U$ up to $U=P^{1/3}$ and bounding the rest trivially. This proves (9).
+Singleton intervals cost $O(P)$ points. The other intervals give at most $O(P)$ distinct lines, each having a primitive integer equation of coefficient length $Q$ (Euclidean norm). For any one such line $y=\ell(t)$, the set $|f(t)-\ell(t)|\ll\Delta$ lies in at most two intervals of length $O(\sqrt{\Delta B/m})$. Indeed on each side of a possible zero of $f'-\ell'$ the derivative has constant sign and changes at rate at least a constant times $m/B$ in absolute value, so the change in function value over length $w$ is $\gg w^2 m/B$. The corresponding points have Euclidean diameter $O(\sqrt{\Delta B/m})$ per interval by the bound on $f'$. Any two distinct rational points from the triples on this line are separated by $\gg Q/P^2$: the cross product of their integer lifts $(p_1,p_2,p_3)$ is a nonzero integral multiple of the primitive equation vector, and its length is at most a constant times $P^2$ times their distance in the bounded chart. Thus the line contributes $\ll 1+P^2\sqrt{\Delta B/m}/Q$ points. We have the improved line count
+
+$$
+ \sum_{\text{distinct lines}}1/Q\ll P^{1/2}.
+$$
+
+Indeed each line comes from two points in one interval of length $\kappa/P$. By their separation $\gg Q/P^2$ and the bound on $f'$, their horizontal distance is also $\gg Q/P^2$ since $\Delta P^2=o(1)$. Their slope $s_0$ is bounded and differs from some $f'(\tau)$ in this interval by $O(\Delta P^2/Q)$, by the secant mean value theorem. Write the primitive line equation $a t+b' y+c'=0$. At fixed $a,b'$ with $\max(|a|,|b'|)\le Y\le P^{1/2}$, we have $Q\asymp |b'|$, since the slope $s_0=-a/b'$ and the intercept are bounded. The intercept $-c'/b'$ is within $O(1/P+\Delta)$ of $f(\tau)-s_0\tau$. All possible $\tau$ for that fixed $a,b'$ satisfy $|f'(\tau)-s_0|\ll\Delta P^2/|b'|$. Since $f'$ is monotone this estimate holds between any two such $\tau$, so the oscillation of $f(\tau)-s_0\tau$ is $O(\Delta P^2/|b'|)$. Multiplying the combined errors by $|b'|$ gives $O(1)$; hence there are only $O(1)$ possible integers $c'$ for those $a,b'$. Thus $O(Y^2)$ lines have $Q\le Y$ for $Y\le P^{1/2}$. Dyadic summation up to $P^{1/2}$, and the trivial $O(P)$ line count thereafter, give the assertion. This proves (9).
 
 There are $O(B^2)$ possible normals at each fixed $m\le2B$, and $\sum_{m\le2B}\sqrt{B/m}\ll B$. Dividing the sum of (9) by $B^2$ and summing dyadic ranges yields
 
 $$
- \sum_{A<R}1/A^2\ll R(P+P^{8/3}\sqrt\Delta)
- \ll H^{2.07}+H^{0.07}P^{5/3}(\log H)^{5/2}
- \preccurlyeq P^5/H^{4.14}
+ \sum_{A<R}1/A^2\ll R(P+P^{5/2}\sqrt\Delta)
+ \ll H^{2.1}+H^{0.1}P^{3/2}(\log H)^{5/2}
+ \preccurlyeq P^5/H^{4.2}
 $$
 
-since $P\ge H^{1.263}$, $5(1.263)>6.21$ and $(10/3)(1.263)=4.21$. This proves (8).
+since $P\ge H^{1.26}$, $5(1.26)=6.3$ and $(7/2)(1.26)>4.3$. This proves (8).
 
 ### 4.3. Completing the collision count
 
 The independent pairs in (7) arise only in dimensions two or three. Their number by §2 and (8) is
 
 $$
- \preccurlyeq M^2 P^5/H^{4.14}+P^3 V^2
- \ll \frac{x^2}{H^{2.14}P^3}
+ \preccurlyeq M^2 P^5/H^{4.2}+P^3 V^2
+ \ll \frac{x^2}{H^{2.2}P^3}
 $$
 
-since $P\ge H^{1.263}$. Comparing with (7), using $T\asymp H^2/(P\log^2 H)$, gives $N\preccurlyeq x/H^{4.07}$ as required.
+since $P\ge H^{1.26}$. Comparing with (7), using $T\asymp H^2/(P\log^2 H)$, gives $N\preccurlyeq x/H^{4.1}$ as required.
 
-## 5. Large primes: $P\ge H^{1.695}$
+## 5. Large primes and the remaining intermediate band
 
-First suppose $x\ge H^{2.07}P^2$. For any fixed $\xi>0$, each window contains $\gg s^2$ pairs of marks with cofactor gcd at most $H^\xi$, since for each cofactor $q$ the number of bad partners is at most $2H^{1-\xi}\tau(q)=o(s)$. Indeed a common divisor $d$ divides the nonzero difference of positions, and there are at most $2H/d$ positions divisible by any $d\le H$. For each fixed prime pair §2 gives $\ll M+H^\xi$ cofactor pairs. Consequently
+Here $P\ge H^{1.65}$, and we assume **either** $P\ge H^{1.80}$ **or** $x\le H^{1.9}P^2$.
+
+First suppose $x\ge H^{2.1}P^2$. For any fixed $\xi>0$, each window contains $\gg s^2$ pairs of marks with cofactor gcd at most $H^\xi$, since for each cofactor $q$ the number of bad partners is at most $2H^{1-\xi}\tau(q)=o(s)$. Indeed a common divisor $d$ divides the nonzero difference of positions, and there are at most $2H/d$ positions divisible by any $d\le H$. For each fixed prime pair §2 gives $\ll M+H^\xi$ cofactor pairs. Consequently
 
 $$
  N\ll P^2(M+H^\xi)/s^2
  \ll (\log H)^2\left(\frac{x}{HP^2}+H^\xi\frac{P^2}{H^2}\right)
- \ll (\log H)^2 xH^{-4.07+\xi}.
+ \ll (\log H)^2 xH^{-4.1+\xi}.
 $$
 
-This suffices since $\xi>0$ is arbitrary. Now suppose $x<H^{2.07}P^2$. Partition the band into $\lfloor s/6\rfloor$ boxes of width $L\asymp P\log H/H=o(P)$. For a pair of marks $p,p+d$ in a box let $a,a-e$ be their two cofactors in that order. Then $0<d\le L$ and
+This suffices since $\xi>0$ is arbitrary. Now suppose $x<H^{2.1}P^2$. Partition the band into $\lfloor s/6\rfloor$ boxes of width $L\asymp P\log H/H=o(P)$. For a pair of marks $p,p+d$ in a box let $a,a-e$ be their two cofactors in that order. Then $0<d\le L$ and
 
 $$
  |d(2p+d)a-e(p+d)^2|\le H.
@@ -411,7 +425,7 @@ $$
  2e/d=8a/(2p+3d)
 $$
 
-would be integral, but its right side is strictly decreasing with variation $\ll xL/P^4\ll H^{1.07}\log H/P=o(1)$ over $1\le d\le L$, using $x<H^{2.07}P^2$. Hence at most one such partner exists for each first mark. In every box containing $j\ge3$ marks, at least $\binom j2-(j-1)\ge j/3$ pairs have $t>0$. The boxes with fewer marks account for at most $s/3$ marks, so each window supplies $\gg s$ positive-$t$ pairs.
+would be integral, but its right side is strictly decreasing with variation $\ll xL/P^4\ll H^{1.1}\log H/P=o(1)$ over $1\le d\le L$, using $x<H^{2.1}P^2$. Hence at most one such partner exists for each first mark. In every box containing $j\ge3$ marks, at least $\binom j2-(j-1)\ge j/3$ pairs have $t>0$. The boxes with fewer marks account for at most $s/3$ marks, so each window supplies $\gg s$ positive-$t$ pairs.
 
 For fixed $d,e$ write $g=\gcd(d,e)$. Put
 
@@ -439,7 +453,18 @@ $$
                   =\frac{P m^2}{D T^2}.
 $$
 
-Each $(j,z)$ determines $p,t$ and thus $a$ and the window. We bound their count by
+Each $(j,z)$ determines $p,t$ and thus $a$ and the window. Their count is trivially $\ll (T/m)(1+W)\ll T+H/d$ by the interval length and $T\gg m$. If $x\le H^{1.9}P^2$ this already suffices: writing $Q=x/P^2$, summing over $d\le L$, $1\le e\ll dQ/P$ gives
+
+$$
+ Ns\ll \frac{Q^2 L^5}{P^3}+\frac{Q H L}P
+ \preccurlyeq \frac{x^2}{P^2 H^5}+\frac{x}{P^2}.
+$$
+
+Division by $s$ gives $N\preccurlyeq x H^{-4.1}$ since $x\le H^{1.9}P^2$ and $P\ge H^{1.65}$.
+
+### 5.1. The final transition
+
+It remains to consider $P\ge H^{1.80}$ and $H^{1.9}P^2<x<H^{2.1}P^2$. For fixed $d,e$ we bound the number of $(j,z)$ by
 
 $$
  \ll \left(1+(ed)^{1/3}+H/d\right)
@@ -454,32 +479,32 @@ $$
 
 This proves (11), since $(T/m)\lambda^{1/3}=(ed/4)^{1/3}$ and $(T/m)W=H/(4d)$.
 
-Finally write $Q=x/P^2<H^{2.07}$ and recall $k=P/H\ge H^{0.695}$. Since $d\ll k\log H$ and $1\le e\ll dQ/P$, we have
+Finally write $Q=x/P^2<H^{2.1}$ and recall $k=P/H\ge H^{0.80}$. Since $d\ll k\log H$ and $1\le e\ll dQ/P$, we have
 
 $$
- W/\lambda=T/(k m^2)\ll (Q/H^2)(\log H)^3\preccurlyeq H^{0.07}.
+ W/\lambda=T/(k m^2)\ll (Q/H^2)(\log H)^3\preccurlyeq H^{0.1}.
 $$
 
 The sum of $1+(ed)^{1/3}$ over $d,e$ is $\preccurlyeq(kQ/H)^{4/3}$, by $e\ll (Q/H)\log H$ and $ed\ge1$. The sum of $H/d$ over the same ranges is $\preccurlyeq Q$ by using $e\ll dQ/P$. Dividing the sum of (11) by $s$ yields
 
 $$
- N\preccurlyeq H^{-1+0.035}
+ N\preccurlyeq H^{-1+0.05}
      \left((kQ/H)^{4/3}+Q\right)
- \ll Qk^2 H^{-2.07}=xH^{-4.07}.
+ \ll Qk^2 H^{-2.1}=xH^{-4.1}.
 $$
 
-Indeed the ratio of the first term to $Qk^2 H^{-2.07}$ is
-$H^{1.105-4/3}Q^{1/3}k^{-2/3}\le H^{-1/600}$, and the ratio of the second is $H^{1.105}/k^2\le H^{-0.285}$. Summing the band estimates and including the original large-square exception proves (1).
+Indeed the ratio of the first term to $Qk^2 H^{-2.1}$ is
+$H^{1.15-4/3}Q^{1/3}k^{-2/3}\le H^{-1/60}$, and the ratio of the second is $H^{1.15}/k^2\le H^{-0.45}$. Summing the band estimates and including the original large-square exception proves (1).
 
 ## 6. Passing to the limit
 
 For fixed $h$ the density $d_h$ exists: replace squarefreeness throughout $[n,n+h]$ by avoidance of $p^2$ for $p\le y$. The resulting event is periodic, and the upper density of discrepancies is at most $(h+1)\sum_{p>y}p^{-2}$ by counting multiples up to $X+h$ and then taking $X\to\infty$. Also $d_1\ge 1-2\sum_p p^{-2}>0$.
 
-Partition $(0,X]$ into dyadic intervals $(x/2,x]$ with $x=X/2^j$. The gaps crossing their boundaries, including the last gap over $X$, contribute $O_\alpha(1+X^{\alpha/5}(\log(2X))^{\alpha+1})=o(X)$ by the squarefree gap bound, since only $O(\log(2X))$ boundaries above 1 occur and at most one gap crosses each. For all other gaps, choosing $0<\epsilon<4.07-\alpha$, by (1) and $\sum_j X/2^j=2X$ their normalized contribution from lengths greater than a large dyadic $Y$ is
+Partition $(0,X]$ into dyadic intervals $(x/2,x]$ with $x=X/2^j$. The gaps crossing their boundaries, including the last gap over $X$, contribute $O_\alpha(1+X^{\alpha/5}(\log(2X))^{\alpha+1})=o(X)$ by the squarefree gap bound, since only $O(\log(2X))$ boundaries above 1 occur and at most one gap crosses each. For all other gaps, choosing $0<\epsilon<4.1-\alpha$, by (1) and $\sum_j X/2^j=2X$ their normalized contribution from lengths greater than a large dyadic $Y$ is
 
 $$
  \ll_{\alpha,\epsilon}\sum_{\substack{H\ge Y\\ H\ {\rm dyadic}}}
- H^{\alpha-4.07+\epsilon}=o_{Y\to\infty}(1).
+ H^{\alpha-4.1+\epsilon}=o_{Y\to\infty}(1).
 $$
 
 Taking $X\to\infty$ at fixed $Y$, then $Y\to\infty$, proves convergence of the series and the claimed formula. The same limit holds with the convention $s_{i+1}\le X$.
