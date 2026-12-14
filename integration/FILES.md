@@ -1022,6 +1022,10 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r428-brownian-net-bubbles/PROOF.md) — Primary
 
+## [R429](../results/analysis-probability-and-optimization/r429-lewis-linear-accessibility/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r429-lewis-linear-accessibility/PROOF.md) — Primary
+
 ## [R430](../results/posets-and-topology/r430-braunfeld-rate-two/PROOF.md)
 
 - [`PROOF.md`](../results/posets-and-topology/r430-braunfeld-rate-two/PROOF.md) — Primary
@@ -1033,6 +1037,16 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R432](../results/discrete-geometry-and-tilings/r432-cubical-quadratic-facets/PROOF.md)
 
 - [`PROOF.md`](../results/discrete-geometry-and-tilings/r432-cubical-quadratic-facets/PROOF.md) — Primary
+
+## [R433](../results/graphs-and-algorithms/r433-online-ultrametric-embedding/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r433-online-ultrametric-embedding/PROOF.md) — Primary
+- [`ALPHA-TREES.md`](../results/graphs-and-algorithms/r433-online-ultrametric-embedding/ALPHA-TREES.md) — Supplement
+- [`NO-HORIZON.md`](../results/graphs-and-algorithms/r433-online-ultrametric-embedding/NO-HORIZON.md) — Supplement
+
+## [R434](../results/graphs-and-algorithms/r434-offline-ultrametric-distortion/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r434-offline-ultrametric-distortion/PROOF.md) — Primary
 
 ## [R437](../results/posets-and-topology/r437-cameron-primitive-labelled-growth/PROOF.md)
 
@@ -1048,6 +1062,10 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 
 - [`PROOF.md`](../results/posets-and-topology/r439-labelled-orbit-growth-spectrum/PROOF.md) — Primary
 - [`STRUCTURE.md`](../results/posets-and-topology/r439-labelled-orbit-growth-spectrum/STRUCTURE.md) — Supplement
+
+## [R440](../results/graphs-and-algorithms/r440-spread-free-line-distortion/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r440-spread-free-line-distortion/PROOF.md) — Primary
 
 ## [R441](../results/analysis-probability-and-optimization/r441-polynomial-second-order/PROOF.md)
 
