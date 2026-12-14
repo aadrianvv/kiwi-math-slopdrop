@@ -22,10 +22,10 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **88.** | [The residue law for perfect matching counts in random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | [✓](../../review/reports/r047.md#5-prior-work) |
 | **89.** | [The permanent of a random bipartite graph is uniform modulo 3](../../results/algebra-and-coding/wave-10-3-random-bipartite-permanent-mod-3/PROOF.md) | W10.3 | ✅ | [✓](../../review/reports/wave-10-3.md#5-prior-work) |
 | **109.** | [Gaussian mixtures for Hamming weights in different affine bases](../../partials/r038-hamming-weights-in-arbitrary-affine-bases/PROOF.md) | R038 | ⬜ | [✓](../../review/reports/r038.md#5-prior-work) |
-| **116.** | [Sharp size bounds for sparse relative expanders over prime fields](../../partials/r064-sparse-relative-expanders/PROOF.md) | R064 | ⬜ | - |
-| **118.** | [Singhal’s sandpile conjecture for three or more equal parts](../../projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md) | P8e | ⬜ | - |
+| **116.** | [Sharp size bounds for sparse relative expanders over prime fields](../../partials/r064-sparse-relative-expanders/PROOF.md) | R064 | ⬜ | [✓](../../review/reports/r064.md#5-prior-work) |
+| **118.** | [Singhal’s sandpile conjecture for three or more equal parts](../../projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md) | P8e | ⬜ | [✓](../../review/reports/r143.md#5-prior-work) |
 | | **Tier 5. Major advances** (6) | | | |
-| **158.** | [Sharp expansion bounds for short affine maps on a prime field](../../results/algebra-and-coding/r087-affine-expansion-on-a-prime-field/PROOF.md) | R087 | ⬜ | - |
+| **158.** | [Sharp expansion bounds for short affine maps on a prime field](../../results/algebra-and-coding/r087-affine-expansion-on-a-prime-field/PROOF.md) | R087 | ⬜ | [✓](../../review/reports/r087.md#5-prior-work) |
 | **164.** | [Equality of binary linear-code weight enumerators is C_=P-complete](../../results/algebra-and-coding/wave-41-8-binary-weight-enumerator-equality/PROOF.md) | W41.8 | 🟡 | [✓](../../review/reports/wave-41-8.md#5-prior-work) |
 | **174.** | [Sharp asymptotics for batch codes with a fixed excess of items](../../results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/PROOF.md) | R100 | ⚙️ | - |
 | **175.** | [Exact onset of root-count stabilization for monic p-adic polynomials](../../results/algebra-and-coding/audit-a3-monic-padic-root-stabilization/PROOF.md) | A.A3 | ✅ | [✓](../../review/reports/audit-a3.md#5-prior-work) |

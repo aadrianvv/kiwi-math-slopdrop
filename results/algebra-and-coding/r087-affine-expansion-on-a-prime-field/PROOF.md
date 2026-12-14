@@ -1,5 +1,7 @@
 # The spectral gap and edge expansion of short affine maps on a prime field
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r087.md). This is an internal review of a proposed proof, not a formal verification or external peer review.
+
 Let $p$ be a large prime, $2\le K<p$, and let $g$ be uniform on the list
 $$
  x\longmapsto ax+b\quad(1\le |a|\le K,\ |b|\le K)
@@ -31,7 +33,13 @@ $$
 $$
 For each set bound one may require $|A|=\lfloor p/2\rfloor$. All constants are absolute. Thus almost invariance on average is possible precisely when $K\le(\log p)^{1+o(1)}$, while simultaneous almost invariance requires $K=o(\log p)$. At $K\sim\log p$ the averaged gap and conductance both have order $1/\log\log p$ despite the constant worst-map obstruction.
 
-The simultaneous qualitative question is [Green, Problem 90](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf), solved by [Ma, Tang and Xu (13 May 2026)](https://arxiv.org/abs/2605.13454). Their Remark 1.3 asks for sharp quantitative dependence. We use the same broad ideas of a Fourier measure on frequencies and a small family of affine maps, with a different lower bound from base expansions and a weighted choice of exponents for the average. We have not located the precise averaged question in older sources. The related [Manners question of 19 March 2012](https://mathoverflow.net/q/91657) concerns relative expansion for *bounded* generating sets. [Tao's answer](https://mathoverflow.net/a/91675) explains why that fails by amenability.
+## Prior work and scope
+
+The simultaneous qualitative question is [Green, Problem 90](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=42). [Ma, Tang and Xu, Theorem 1.2](https://arxiv.org/pdf/2605.13454#page=1) already solved it, with nonzero slopes. The estimate for $h_{\max}$ here gives the sharp order of dependence asked for in [their Remark 1.3](https://arxiv.org/pdf/2605.13454#page=2). The averaged estimates address a separate question. The integers $a,b$ are sampled before reduction modulo $p$, so coincidences count with multiplicity.
+
+We use their Fourier-mass and prime-valuation perspective ([§2](https://arxiv.org/pdf/2605.13454#page=3)), as well as the idea of prime-exponent boxes and independent random seeds ([§3](https://arxiv.org/pdf/2605.13454#page=8)). Here the base-$a$ translation argument preserves the linear set cost and works slope by slope. The constructions use different widths for the averaged bounds and a rare-mark test in place of a majority vote. We do not claim novelty for the qualitative threshold or for the valuation method.
+
+[Manners's question](https://mathoverflow.net/questions/91657/is-it-known-that-f-p-times-ltimes-f-p-f-p-is-not-a-relative-expander-fa) concerns bounded-size subsets, answered negatively by [Tao](https://mathoverflow.net/questions/91657/is-it-known-that-f-p-times-ltimes-f-p-f-p-is-not-a-relative-expander-fa/91675). The [sparse construction](../../../partials/r064-sparse-relative-expanders/PROOF.md) varies the choice of the family and is not the full-list optimization studied here.
 
 ## A frequency budget from base expansions
 
