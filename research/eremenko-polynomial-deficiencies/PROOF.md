@@ -22,6 +22,8 @@ $$
 $$
 can diverge for **every** $\epsilon>0$. Indeed, take constant targets in (1); the terms for them are bounded below by a positive multiple of $(\log(k+1))^{-1-\epsilon}$, and no deficiency at a finite value can be one because there are other positive finite deficiencies.
 
+The same example gives $\sum_a\delta(a,f)^{1/A}=\infty$ by comparison with the harmonic series. This also answers the power-summability question recorded alongside the logarithmic one in [Drasin's 1994 ICM survey, p. 831](https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1994.2/ICM1994.2.ocr.pdf#page=127).
+
 Eremenko already disproved Arakelyan's original conjecture by a self-similar construction with an exponential lower bound. [Russakovskii (1996), Theorem 2 and remark on p. 440](https://doi.org/10.1215/ijm/1255986017), used $\bar\partial$ approximation for moving targets and noted how to obtain the exponential bound there. The change here is geometric: at each generation there are **two independent copies of the full projection**, so one exponential cost in depth buys exponentially many different labels. We prove the entire-function assertion directly. We also give the annular version in [Eremenko (2008), Problem 3](https://www.math.purdue.edu/~eremenko/dvi/potvd.pdf#page=2). This does not determine the optimal power or match the Lewis–Wu bound.
 
 ## 1. The repeated projection
