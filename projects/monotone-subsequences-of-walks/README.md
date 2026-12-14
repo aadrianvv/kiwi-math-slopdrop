@@ -21,4 +21,4 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **62.** | [A subsequence limit law for recursive separable permutations](../../projects/monotone-subsequences-of-walks/p5g-separable-permutations.md) | P5g | ⬜ | [✓](../../review/reports/r013.md#5-prior-work) |
 | **73.** | [Increasing subsequence growth in the Pemantle–Peres walk](../../projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) | P5f | 🖥️ | [✓](../../review/PRIOR-WORK.md#novelty-p5f) |
 | | **Tier 4. Flagships** (1) | | | |
-| **113.** | [Oscillating exponents for increasing subsequences of random walks](../../projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md) | P5c | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p5c) |
+| **114.** | [Oscillating exponents for increasing subsequences of random walks](../../projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md) | P5c | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p5c) |

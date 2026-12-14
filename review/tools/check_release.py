@@ -7,6 +7,7 @@ from pathlib import Path
 
 from build_ledger import check_reports, first_reports
 from build_readme import ROOT, public_id, records, FIELDS, comparison_rows, manuscript_links, ranking_with_novelty
+from build_readme import validate_proof_paths
 
 
 def check_page(name, rows):
@@ -38,6 +39,7 @@ def main():
     rows = ranking_with_novelty()
     check_reports(rows, first_reports())
     catalog = records("catalog.tsv")
+    validate_proof_paths(rows, {entry["id"]: entry["path"] for entry in catalog})
     imported = records("integration/files.tsv")
     if records("integration/links.tsv") != list(manuscript_links(imported)):
         raise ValueError("Stale manuscript link map. Run build_readme.py")
@@ -51,6 +53,7 @@ def main():
         for key in filter(None, item["primary_ids"].split(", ")):
             if key in ids and ids[key]["path"].split("#")[0] != item["path"]:
                 raise ValueError(f"Incorrect primary manuscript for {key}")
+    paths.append("integration/retained-chapters.tsv")
     for record in rows + catalog:
         paths.append(record["path"].split("#")[0])
     paths += [r["report"] for r in rows if r["report"]]

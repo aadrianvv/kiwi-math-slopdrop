@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the ranking, project guides, field and shelf indexes and root README."""
 import csv
+import posixpath
 import re
 from collections import Counter
 from itertools import groupby
@@ -257,6 +258,41 @@ def file_index(catalog_paths):
     return keys
 
 
+def validate_proof_paths(rows, catalog_paths):
+    """Allow a project to keep a ranked result at its existing stable URL."""
+    sizes = Counter(row["catalog_id"] for row in rows)
+    kept = {}
+    for item in records("integration/retained-chapters.tsv"):
+        if set(item) != {"id", "project", "path"} or not all(item.values()):
+            raise ValueError("Malformed retained chapter record")
+        code, key, path = item["id"], item["project"], item["path"]
+        if (code in kept or not re.fullmatch(r"R[0-9]+", code)
+                or not re.fullmatch(r"P[0-9]+", key) or sizes[key] < 2):
+            raise ValueError(f"Check retained chapter {code} in {key}")
+        kept[code] = (key, path)
+
+    folders = {name: slug for name, slug, _ in FIELDS}
+    for row in rows:
+        code, key = row["id"], row["catalog_id"]
+        path = row["path"].split("#")[0]
+        dest = catalog_paths[key]
+        if (Path(path).is_absolute() or ".." in Path(path).parts
+                or (ROOT / path).resolve() != ROOT / path or not (ROOT / path).is_file()):
+            raise ValueError(f"Missing or misplaced proof: {path}")
+        if code in kept:
+            pattern = rf"results/{folders.get(row['field'], '')}/{code.lower()}(?:-[a-z0-9]+)+/PROOF\.md"
+            if (kept.pop(code) != (key, row["path"]) or row["shelf"] != "projects"
+                    or row["field"] not in folders or not re.fullmatch(pattern, row["path"])):
+                raise ValueError(f"Check retained chapter for {code}")
+        elif row["shelf"] == "projects":
+            if not path.startswith("projects/") or not Path(path).is_relative_to(Path(dest).parent):
+                raise ValueError(f"Check project path for {code}")
+        elif not path.startswith(row["shelf"] + "/") or dest != path:
+            raise ValueError(f"Catalog path mismatch for {code}")
+    if kept:
+        raise ValueError(f"Unreferenced retained chapters: {sorted(kept)}")
+
+
 def main():
     rows = ranking_with_novelty()
     catalog = records("catalog.tsv")
@@ -264,16 +300,7 @@ def main():
     expected = Counter(r["catalog_id"] for r in rows)
     if len(catalog_paths) != len(catalog) or expected != {c["id"]: int(c["contributions"]) for c in catalog}:
         raise ValueError("Check catalog membership and chapter counts")
-    for row in rows:
-        path = row["path"].split("#")[0]
-        if not (ROOT / path).is_file() or not path.startswith(row["shelf"] + "/"):
-            raise ValueError(f"Missing or misplaced proof: {path}")
-        dest = catalog_paths[row["catalog_id"]]
-        if row["shelf"] == "projects":
-            if not Path(path).is_relative_to(Path(dest).parent):
-                raise ValueError(f"Check project path for {row['id']}")
-        elif dest != path:
-            raise ValueError(f"Catalog path mismatch for {row['id']}")
+    validate_proof_paths(rows, catalog_paths)
     if not rows or any(not r["id"] for r in rows) or len({r["id"] for r in rows}) != len(rows):
         raise ValueError("Missing or duplicate contribution IDs")
     if {r["field"] for r in rows} != {field for field, _, _ in FIELDS}:
@@ -367,7 +394,7 @@ def main():
         redirect(f"integration/projects/{key}.md", title, "../../" + dest)
         first = entries[0]
         relative = dest.removeprefix("projects/")
-        proof = first["path"].removeprefix("projects/")
+        proof = posixpath.relpath(first["path"], "projects")
         project_index.append(f"| {rank} | [{key}]({relative}) | [**{title}**]({relative}) | {size} | "
                              f"[{public_id(first)}]({proof}) (#{first['rank']}) | {project['reason']} |")
         link = f"[{public_id(first)}]({row_link(first, '')}) (#{first['rank']})"
