@@ -575,3 +575,8 @@ projects/eulerian-circuit-excursions/SPACINGS.md	research/eulerian-torus/SPACING
 projects/eulerian-circuit-excursions/CUBE.md	research/eulerian-cube/PROOF.md	P30	Primary	R425	37838beea4629b98899ecb958ab25bcdb242fc2e
 projects/eulerian-circuit-excursions/LONGEST.md	research/eulerian-cube/LONGEST.md	P30	Supplement		251293245bab27e9a89bae643e1c6a9b21bfc725
 results/analysis-probability-and-optimization/r454-cbrw-palm-lineages/PROOF.md	research/cbrw-lineages/PROOF.md	R454	Primary	R454	78ef451beb0c435426359fe42de198a872e328f9
+results/posets-and-topology/r439-labelled-orbit-growth-spectrum/PROOF.md	research/labelled-orbit-spectrum/GOLDEN.md	R439	Primary	R439	d4c41fa9c4a6532c7351dfd85db4a17ebc051eff
+results/posets-and-topology/r439-labelled-orbit-growth-spectrum/STRUCTURE.md	research/labelled-orbit-spectrum/PROOF.md	R439	Supplement		84ecfe1bdf8f591237c64c2546232da0583403af
+results/posets-and-topology/r455-thomas-binary-reducts/PROOF.md	research/walsberg-binary-trace/THOMAS.md	R455	Primary	R455	7f3c7b398521cfae88e6301d3ea990f7b58dd3b6
+results/posets-and-topology/r455-thomas-binary-reducts/GRID.md	research/walsberg-binary-trace/GRID.md	R455	Supplement		e542e74dbff4a24ae4b133a007def40ae6be9cdb
+results/posets-and-topology/r455-thomas-binary-reducts/TRACE-LEMMAS.md	research/walsberg-binary-trace/PROOF.md	R455	Supplement		91edcfc894ef987205a0c5829a2249e820856a9e
