@@ -1,6 +1,6 @@
 # Order-$n$ boundary oscillation on every compact convex domain
 
-Research draft. This addresses [Glazyrina and Révész, Conjecture 1 (2015 preprint, p. 30)](https://arxiv.org/pdf/1512.08268#page=30), in the precise all-$q$ formulation of [their polygon paper, §5, Conjecture 1](https://arxiv.org/pdf/2407.18404#page=18). The latter gives the polygonal result; see also its Theorems D, F and H for the known sup-norm, general logarithmic-loss and local depth estimates. The proof below uses a limiting supporting face and a transfer of mass to the opposite branch near its endpoint. It gives no absolute width-over-squared-diameter constant as in the separate Conjecture 2.
+Research draft. This addresses [Glazyrina and Révész, Conjecture 1 (2015 preprint, p. 30)](https://arxiv.org/pdf/1512.08268#page=30), in the precise all-$q$ formulation of [their polygon paper, §5, Conjecture 1](https://arxiv.org/pdf/2407.18404#page=18). The latter gives the polygonal result; see also its Theorems D, F and H for the known sup-norm, general logarithmic-loss and local depth estimates. The proof below uses a limiting supporting face and a transfer of mass to the opposite branch near its endpoint. For a separate argument that also proves the absolute width-over-squared-diameter estimate of Conjecture 2, see [WIDTH.md](WIDTH.md).
 
 ## Theorem
 
