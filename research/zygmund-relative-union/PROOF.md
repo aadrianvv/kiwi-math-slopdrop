@@ -6,6 +6,8 @@ Let $\mathbb T=\mathbb R/2\pi\mathbb Z$ with normalized Lebesgue measure. For a 
 
 The question used here is the countable-union question in [Kahane, *Sets of uniqueness and sets of multiplicity*, §7, p. 60 (2002)](https://www.impan.pl/shop/en/publication/transaction/download/product/91848#page=6) and [Kahane, *Studia Math.* 149 (2002), p. 195](https://www.impan.pl/shop/publication/transaction/download/product/90684#page=5), attributed there to [Zygmund (1926)](https://doi.org/10.1007/BF01216766). We use the question as formulated by Kahane, not an independent transcription of the original. The [correction](https://www.impan.pl/shop/publication/transaction/download/product/89318) concerns the proof in the latter paper about full-measure sets, not a result we use.
 
+**Priority and scope.** [Körner, *On the theorem of Ivašev–Musatov II*, Theorem 1.2′ (1978)](https://www.numdam.org/item/10.5802/aif.705.pdf#page=3) already gives a negative answer to the literal union question: for his convex envelope all nonzero admissible distributions have full support on the circle, so two closed arcs cover it. The result below instead makes the union a **proper nowhere-dense** set supporting a nonzero admissible distribution. See also the [positive singular measure companion](POSITIVE.md).
+
 **Theorem.** There is a positive, strictly decreasing, convex sequence $\epsilon_n\to0$ satisfying
 $$
  \sum_{n\ge1}\frac{\log(1/\epsilon_n)}{n^2}<\infty ,
