@@ -13,10 +13,20 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 
 ## Research highlights
 
-- **[Increasing subsequences of random walks](projects/monotone-subsequences-of-walks/p5a-centered-walks.md)** — How long is the longest nondecreasing subsequence of a random walk? The draft predicts growth like √n times a power of log *n*, with exponent 3/2 for simple symmetric walks and 3/4 for Gaussian walks.
-- **[Graphical partitions and dominance](results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/equivalent.md)** — Let *p* be the chance that a uniform partition of an even integer is the degree sequence of a simple graph. The draft predicts that two independent partitions are comparable in dominance order with probability asymptotic to a constant times *p*².
-- **[The Ahlswede–Cai–Zhang conjecture](results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md)** — Suppose every set in one family meets every set in another in exactly *t* elements. The draft proposes the maximum product of their sizes for every *t* and classifies all pairs attaining it.
-- **[Sárközy–Sós Problem 7.1](projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md)** — Can a weighted sum represent every sufficiently large integer in exactly four ways? The answer is yes for weights (1, 2, 32). The [Lean proof](formalization/p3a-existence/README.md) checks the general classification for positive weights and the possible constants.
+**Proposed proofs with linked literature reviews**
+
+- **[A polynomial bound for reducing a lattice and its dual at once](results/discrete-geometry-and-tilings/r189-seysen-polynomial-reduction/PROOF.md).** Every Euclidean lattice would have a basis whose lengths, multiplied by those of the corresponding dual vectors, are bounded by a polynomial in the dimension. The earlier general bound was quasipolynomial. This is an existence result, not a polynomial-time algorithm.
+- **[The Abraham–Bonnet–Kubiś conjecture](results/posets-and-topology/r190-abk-wqo-decomposition/PROOF.md).** Every well-quasi-order would split into countably many better-quasi-orders, in ZFC and with no cardinality restriction.
+- **[The Bárány–Reitzner variance conjecture](results/discrete-geometry-and-tilings/r191-barany-reitzner-variance/PROOF.md).** For random convex hulls in any convex body, the thin layer of small caps near the boundary would determine the order of the volume and face-count variances, in every dimension $d\ge 2$.
+- **[The sharp finite bound behind Erdős #786](results/number-theory-and-additive/r199-erdos-786-finite-product-density/PROOF.md).** How much of $[N]$ can you keep if equal products of distinct factors must use equally many factors? The proposed optimum is about **82.85%**; near-extremizers are close to Tao’s construction.
+- **[An optimal alphabet for synchronization strings](results/algebra-and-coding/r209-synchronization-string-alphabet/PROOF.md).** A deterministic construction would match the known alphabet lower bound, $\Theta(\epsilon^{-3/2})$, for arbitrarily long strings used to handle insertions and deletions.
+
+**Fully checked in Lean 4**
+
+- ✅ **[Increasing subsequences of random walks](projects/monotone-subsequences-of-walks/p5a-centered-walks.md).** The sharp scale is $\sqrt n$ times a logarithmic power: **3/2** for the simple symmetric walk and **3/4** for Gaussian increments.
+- ✅ **[The Ahlswede–Cai–Zhang conjecture](results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md).** If every set in one family meets every set in another in exactly $t$ elements, Lean verifies the largest possible product of family sizes and all equality cases.
+- ✅ **[Valtr’s large-hole conjecture](results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md).** In the remaining even dimensions, a sufficiently large point set in general position contains an arbitrarily large empty convex set, provided each simplex on its points contains at most a fixed number of other points.
+- ✅ **[Sárközy–Sós on constant representation counts](projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md).** The positive weights that give a constant number of representations of every sufficiently large integer are classified by cyclic tilings. Weights $(1,2,32)$ can give exactly four representations.
 
 ---
 
