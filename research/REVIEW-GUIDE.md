@@ -64,3 +64,5 @@ Selected drafts from the December 13–14 research round. This is a review queue
 **Remaining displayed Laurent forms:** [Halburd (37a,b)](polynomial-second-order/AP-LOWER-INVERSE.md) proposes exact pointwise finite-branching classification for the normalized quadratic and cubic equations as printed. A genuine inverse cube is impossible in the quadratic form, and in the cubic form leaves only the centered square-Painlevé-II transform. The ordinary no-pole cases are classical. Together with AP-QUINTIC-INVERSE this treats the three displayed forms, not all Laurent ODEs.
 
 **Uniform primitive orbit-growth gap:** [After the binary-tree rate](braunfeld-rate-two/UNIFORM.md) excludes every primitive lower root rate from (2.483…, 5/2], conditional on P, Gap and Endpoint. The proof redoes the infinite-fibre reductions at the larger cutoff, including the unrooted matching projection. No sharp next cutoff is claimed.
+
+**Crossover check:** [Direct FA‑1f cycle simulation](fa1f-ergodicity/CROSSOVER-CHECK.md) independently checks the time scaling of DENSITY, with finite-q bias distinct from sampling errors. This is not a proof.
