@@ -66,3 +66,5 @@ Selected drafts from the December 13–14 research round. This is a review queue
 **Uniform primitive orbit-growth gap:** [After the binary-tree rate](braunfeld-rate-two/UNIFORM.md) excludes every primitive lower root rate from (2.483…, 5/2], conditional on P, Gap and Endpoint. The proof redoes the infinite-fibre reductions at the larger cutoff, including the unrooted matching projection. No sharp next cutoff is claimed.
 
 **Crossover check:** [Direct FA‑1f cycle simulation](fa1f-ergodicity/CROSSOVER-CHECK.md) independently checks the time scaling of DENSITY, with finite-q bias distinct from sampling errors. This is not a proof.
+
+**New problem family, independent of FA‑1f:** [Brownian-net generator core](brownian-net-generator/PROOF.md) answers the generator and well-posed martingale problem asked in Sun–Swart §1.11 and sharpened in Swart’s Banff notes. It gives a smooth integrated void-test core, with explicit killed heat and collision flux terms, on both ordinary closed sets and the full compactified state space. The interval duality is prior; the new part is the operator core, graph closure and uniqueness. Draft pending external review.
