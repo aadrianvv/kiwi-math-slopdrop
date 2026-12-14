@@ -1037,3 +1037,17 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R444](../results/analysis-probability-and-optimization/r444-stechkin-half-line/PROOF.md)
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r444-stechkin-half-line/PROOF.md) — Primary
+
+## [R445](../results/analysis-probability-and-optimization/r445-olevskii-fourier-signs/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r445-olevskii-fourier-signs/PROOF.md) — Primary
+
+## [R446](../results/analysis-probability-and-optimization/r446-lebedev-half-sobolev/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r446-lebedev-half-sobolev/PROOF.md) — Primary
+
+## [R447](../results/analysis-probability-and-optimization/r447-sharp-nikolskii-complex/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r447-sharp-nikolskii-complex/PROOF.md) — Primary
+- [`CRITICAL-FOUR.md`](../results/analysis-probability-and-optimization/r447-sharp-nikolskii-complex/CRITICAL-FOUR.md) — Supplement
+- [`LOG-WEIGHTS.md`](../results/analysis-probability-and-optimization/r447-sharp-nikolskii-complex/LOG-WEIGHTS.md) — Supplement
