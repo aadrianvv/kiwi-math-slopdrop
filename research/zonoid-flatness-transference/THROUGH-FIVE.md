@@ -27,6 +27,8 @@ $$
 $$
 in precisely these dimensions. In fact (2) fails in every larger dimension. This obstruction is to our auxiliary estimate only, **not** to (1).
 
+The one-dimensional statement is immediate. The two-dimensional symmetric bound and its equality cases were already given by [Averkov–Wagner, Theorem 2.4](https://arxiv.org/pdf/1003.4365#page=4). The argument below treats those cases uniformly with dimensions three through five.
+
 ## 2. Compatible quadratic forms
 
 For a positive semidefinite matrix $R$ with rational kernel, write $R[x]=x^t R x$ and
