@@ -70,6 +70,8 @@ Even **before** allowing for losses the nominal offered deposit rate per side is
 
 If the machine halts then all phase lengths are uniformly bounded, including the finite prehalt part. The batches, two gate queues and delay queues are bounded by the phase calculation. Every other station has bounded occupancy by its schedule. Hence the total population is bounded. If it does not halt, the step component undergoes infinitely many increments. Its high batches are unbounded, also at strictly positive times just after their release. The triplet is stable exactly in the halting case, proving the theorem.
 
+The [positive-service companion](POSITIVE.md) removes zero service times. It retains zero-capacity loss gates.
+
 ## Finite memory replay
 
 Run `python3 check_batch.py` to replay the crossed FIFO memory under 100 random choices of admissible deposit commands and simultaneous-event order. It checked 94,276 high starts against (1). The replay supplies the requested deposits to the memory; the circuit realization of those commands is the analytic proof in Section 3, not part of this finite test.
