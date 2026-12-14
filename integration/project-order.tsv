@@ -8,7 +8,7 @@ rank	id	title	reason
 7	P16	Prime supports and deletion thresholds	The cross-scale estimate for Erdős 983(ii) carries most of the weight. The deletion threshold addresses a related question.
 7	P15	Discrepancy of digital and hybrid sequences	The arbitrary-matrix lower bound and finite confidence estimates cover different aspects of digital discrepancy.
 9	P3	Sárközy–Sós representation counts	The positive-weight necessity theorem and attainable constants lead. Signed cases add scope under distinct restrictions.
-10	P11	Divisors in intervals	A counterexample at eleven divisors is paired with replacement estimates that recover the missing dependence.
+10	P11	Divisors in intervals	A counterexample at eleven divisors, replacement estimates for long windows, and exact multiplicity profiles for fixed ratios.
 10	P9	Quantitative Helly numbers	Uniform control in dimension and point count gains value from exact regimes. The exact general function remains unknown here.
 12	P12	Random polynomial critical points	Pairing and fluctuation laws separate the conjectured behavior of roots from a numerical Gaussian prediction.
 13	P14	Random matching counts modulo integers	The ring-valued law unifies graphs and hypergraphs. Some extensions depend on the same mixing argument.
