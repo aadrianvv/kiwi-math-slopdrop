@@ -295,7 +295,9 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [P25](../projects/monadic-nip-orbits/README.md)
 
 - [`EXPONENTIAL.md`](../projects/monadic-nip-orbits/EXPONENTIAL.md) — Primary
+- [`MONADIC-THOMAS.md`](../projects/monadic-nip-orbits/MONADIC-THOMAS.md) — Primary
 - [`UNBOUNDED.md`](../projects/monadic-nip-orbits/UNBOUNDED.md) — Primary
+- [`HOMOGENIZATION.md`](../projects/monadic-nip-orbits/HOMOGENIZATION.md) — Supplement
 - [`PATCHES.md`](../projects/monadic-nip-orbits/PATCHES.md) — Supplement
 
 ## [P26](../projects/rigidity-and-middle-stresses/README.md)
@@ -1132,3 +1134,17 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R458](../results/analysis-probability-and-optimization/r458-lebedev-endpoint-decay/PROOF.md)
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r458-lebedev-endpoint-decay/PROOF.md) — Primary
+
+## [R464](../results/analysis-probability-and-optimization/r464-brezis-hearing-degree/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r464-brezis-hearing-degree/PROOF.md) — Primary
+
+## [R465](../results/analysis-probability-and-optimization/r465-percolation-rough-quad-mean-tail/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r465-percolation-rough-quad-mean-tail/PROOF.md) — Primary
+- [`TAIL.md`](../results/analysis-probability-and-optimization/r465-percolation-rough-quad-mean-tail/TAIL.md) — Supplement
+
+## [R466](../results/number-theory-and-additive/r466-katai-gaussian-shifted-congruences/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r466-katai-gaussian-shifted-congruences/PROOF.md) — Primary
+- [`NUMBER-FIELDS.md`](../results/number-theory-and-additive/r466-katai-gaussian-shifted-congruences/NUMBER-FIELDS.md) — Supplement

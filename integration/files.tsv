@@ -600,3 +600,10 @@ projects/busemann-petty-section-rigidity/EIGHTH.md	research/busemann-petty-eight
 projects/busemann-petty-section-rigidity/EIGHTH-BLOCKS.md	research/busemann-petty-fifth-two-blocks/EIGHTH.md	P31	Supplement		83b38734447702866f361065fbc8fed6bedf0640
 projects/busemann-petty-section-rigidity/ENTROPY-SUPPORT.md	research/symmetrized-talagrand-stability/PROOF.md	P31	Supplement		bb357c654cd3867ca3723c939343509a367197b9
 projects/busemann-petty-section-rigidity/THIRD.md	research/busemann-petty-third/PROOF.md	P31	Primary	R463	8f62ba62e8537abea2ad730be9a922b01966cc4d
+results/analysis-probability-and-optimization/r465-percolation-rough-quad-mean-tail/PROOF.md	research/percolation-polar-sets/MEAN.md	R465	Primary	R465	e861d198fa35862192f378f5a115d58f4a386e54
+results/analysis-probability-and-optimization/r465-percolation-rough-quad-mean-tail/TAIL.md	research/percolation-polar-sets/TAIL.md	R465	Supplement		3c8d73c221a015377e4952e7c23892a61cc4fa41
+results/analysis-probability-and-optimization/r464-brezis-hearing-degree/PROOF.md	research/brezis-hearing-degree/TRANSLATED-WAVES.md	R464	Primary	R464	35e93b5fc7f5c5f8170553224e0c7c9a01c2ebe5
+projects/monadic-nip-orbits/MONADIC-THOMAS.md	research/labelled-orbit-spectrum/MONADIC-THOMAS.md	P25	Primary	R467	f768f5dd8bb13ca9a19ddcfec1917ce7aa239f8b
+projects/monadic-nip-orbits/HOMOGENIZATION.md	research/labelled-orbit-spectrum/HOMOGENIZATION.md	P25	Supplement		3673f8db3098d3a1c3b30efe267a66680ac8c00d
+results/number-theory-and-additive/r466-katai-gaussian-shifted-congruences/PROOF.md	research/katai-styer-finite-support/GAUSSIAN.md	R466	Primary	R466	b2e8628652a5e215b4b817811f8b0b73b8060f3c
+results/number-theory-and-additive/r466-katai-gaussian-shifted-congruences/NUMBER-FIELDS.md	research/katai-styer-finite-support/NUMBER-FIELDS.md	R466	Supplement		0cc001c3cd0c9bcb0a486d59ba6f2bee76b1965b
