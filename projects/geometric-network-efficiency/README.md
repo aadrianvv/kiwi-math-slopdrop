@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 16** — 3 chapters.
+**Project rank 17** — 3 chapters.
 
 Two sharp length bounds control every pair of terminals, for arbitrary configurations and for grids. A third theorem determines the cost of small mean route excess at each distance in stationary Poisson networks.
 
@@ -11,10 +11,10 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (1) | | | |
-| **149.** | [The stretch–length exponent for Steiner networks is 3/4](../../projects/geometric-network-efficiency/stretch-length/PROOF.md) | P22a | ⬜ | [✓](../../review/reports/r247.md#5-prior-work) |
+| **154.** | [The stretch–length exponent for Steiner networks is 3/4](../../projects/geometric-network-efficiency/stretch-length/PROOF.md) | P22a | ⬜ | [✓](../../review/reports/r247.md#5-prior-work) |
 | | **Tier 4. Flagships** (2) | | | |
-| **226.** | [The route-efficiency frontier and Poisson β-skeletons](../../projects/geometric-network-efficiency/route-efficiency/PROOF.md) | P22c | ⬜ | [✓](../../review/reports/r249.md#5-prior-work) |
-| **231.** | [Sharp weight of Euclidean grid spanners](../../projects/geometric-network-efficiency/grid-spanners/PROOF.md) | P22b | ⬜ | [✓](../../review/reports/r248.md#5-prior-work) |
+| **231.** | [The route-efficiency frontier and Poisson β-skeletons](../../projects/geometric-network-efficiency/route-efficiency/PROOF.md) | P22c | ⬜ | [✓](../../review/reports/r249.md#5-prior-work) |
+| **236.** | [Sharp weight of Euclidean grid spanners](../../projects/geometric-network-efficiency/grid-spanners/PROOF.md) | P22b | ⬜ | [✓](../../review/reports/r248.md#5-prior-work) |
 
 ---
 

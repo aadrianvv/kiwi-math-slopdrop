@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 10** — 2 chapters.
+**Project rank 11** — 2 chapters.
 
 The two Aldous–Yu questions use different graph families and scaling regimes: transient fixed-dimensional tori and growing-dimensional Hamming cubes.
 
@@ -13,5 +13,5 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (2) | | | |
-| **82.** | [Excursion counts and spacings in Eulerian circuits on transient tori](../../projects/eulerian-circuit-excursions/TORI.md) | P30a | ⬜ | [✓](../../review/reports/r453.md#5-prior-work) |
-| **158.** | [Shortest and longest root excursions in Eulerian circuits on the cube](../../projects/eulerian-circuit-excursions/CUBE.md) | P30b | ⬜ | [✓](../../review/reports/r425.md#5-prior-work) |
+| **86.** | [Excursion counts and spacings in Eulerian circuits on transient tori](../../projects/eulerian-circuit-excursions/TORI.md) | P30a | ⬜ | [✓](../../review/reports/r453.md#5-prior-work) |
+| **163.** | [Shortest and longest root excursions in Eulerian circuits on the cube](../../projects/eulerian-circuit-excursions/CUBE.md) | P30b | ⬜ | [✓](../../review/reports/r425.md#5-prior-work) |
