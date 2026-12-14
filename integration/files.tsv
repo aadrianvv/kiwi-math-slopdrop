@@ -480,3 +480,15 @@ bijections-and-methods/r173-computing-mahler-exponents/PROOF.md	research/transce
 results/number-theory-and-additive/r091-first-order-mahler-numbers/PROOF.md	research/transcendence/PROOF.md	R091	Primary	R091	c2a2e296c223b2ef0f3ddcf68fb3fda952e3bfcb
 self-posed/r149-border-probabilities/PROOF.md	research/words/PROOF.md	R149	Primary	R149	7584e76c98007e6b9c9c52b0fd56a6d86cad1608
 self-posed/r149-border-probabilities/check.py	research/words/check.py	R149	Code		0d644261e6bd7a8bba752dcacb15aef9e83a146e
+results/analysis-probability-and-optimization/r398-triangular-one-arm/PROOF.md	research/percolation-polar-sets/ONE-ARM.md	R398	Primary	R398	8a9754be3ae22c136d9065685220cf32bbb60792
+results/analysis-probability-and-optimization/r398-triangular-one-arm/CARDY.md	research/percolation-polar-sets/CARDY.md	R398	Supplement		3ea1b5e1becb7c17ce6dd78cb2c820ef8c6cf650
+results/analysis-probability-and-optimization/r398-triangular-one-arm/DIAMETER.md	research/percolation-polar-sets/DIAMETER.md	R398	Supplement		1c6154ad8957a09f1ff907add5669348a7da2e0c
+results/graphs-and-algorithms/r399-translinear-merge-width/PROOF.md	research/translinear-merge-width/MERGE.md	R399	Primary	R399	f7340db87bf9b3ed09784bf6532978f3829276a1
+results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/PROOF.md	research/goldberg-one-two/GENERAL-A2.md	R400	Primary	R400	8d756061e04610ebb5e5fef975873f125109fae6
+results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/FIXED-COUNTS.md	research/goldberg-one-two/PROOF.md	R400	Supplement		54413c6543b2a40c11883e7c7d77f7999c9437fe
+results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/checks/general.py	research/goldberg-one-two/checks/general.py	R400	Code		5e65c59066db470ea4923cfd410a3780e3ffc550
+results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/checks/general.out	research/goldberg-one-two/checks/general.out	R400	Supplement		a045449d8655ca7a671117c1c716664e5d50e7d9
+results/algebra-and-coding/r401-gorenstein-hilbert-projections/PROOF.md	research/gorenstein-hilbert-projections/PROJECTIONS.md	R401	Primary	R401	36d66b90b21d1764967b2ab6930feb72781796f0
+results/algebra-and-coding/r402-codimension-four-unimodality/PROOF.md	research/codimension-four-unimodality/UNIMODALITY.md	R402	Primary	R402	d6b702e93be17ebdd1698465db03c1612377c318
+results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/PROOF.md	research/riesz-convex-bodies/PROOF.md	R403	Primary	R403	5f591eaf4f46d57a47af7f054ecf042b43a1a979
+results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/FACETS.md	research/riesz-convex-bodies/FACETS.md	R403	Supplement		335225e5502f849aaa0f20db199fed003d26ff67

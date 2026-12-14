@@ -65,3 +65,4 @@ R181	⚙️	partials/r181-matching-gaps-in-layered-posets/check_matching.py	Supp
 R183	🖥️	partials/r183-letac-an-isolated-point/checks/replay.py | partials/r183-letac-an-isolated-point/checks/trinomials.py	The three-point extension uses exact polynomial gcd tests.
 R184	🖥️	partials/r184-letac-three-points/checks/four.py	The reduced-gap-four case relies on the exact common-root test.
 R188	⚙️	partials/r188-double-fundamental-bijection/period_two.cpp	Implementation for counting examples. Complexity bounds follow from the algorithm.
+R400	🖥️	results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/checks/general.py	Theorem-critical finite word, winding and strict rational barrier certificates.
