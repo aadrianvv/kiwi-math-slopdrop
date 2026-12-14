@@ -10,5 +10,5 @@ The counts below cover standalone results. Each field index also lists work on t
 | [Posets, Set Systems & Topology](posets-and-topology/README.md) | 17 | 55 |
 | [Number Theory & Additive Combinatorics](number-theory-and-additive/README.md) | 24 | 58 |
 | [Algebra & Coding](algebra-and-coding/README.md) | 16 | 41 |
-| [Analysis, Probability & Optimization](analysis-probability-and-optimization/README.md) | 29 | 70 |
-| **Total** | 235 | 487 |
+| [Analysis, Probability & Optimization](analysis-probability-and-optimization/README.md) | 28 | 71 |
+| **Total** | 234 | 488 |
