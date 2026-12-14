@@ -5,7 +5,7 @@
 **Status** records the proof method and [Lean verification](../formalization/SCOPES.md). Only ✅ denotes full Lean coverage of the ranked statement. The [ledger](LEDGER.md) separately preserves the original campaign’s proof verdicts. Those AI reports describe what the reviewers checked and do not constitute peer review.
 
 - [Literature check on the top 20 and 22 related results](PRIOR-WORK.md#leading-results-and-related-work) — comparisons, qualifications and search limits.
-- [`LEDGER.md`](LEDGER.md) — one row per result: verdict, scope change, prior-work class,
+- [`LEDGER.md`](LEDGER.md) — one row per ranked result except explicitly unreviewed drafts: verdict, scope change, prior-work class,
   replay status, and the evidence report.
 - [`reports/`](reports/) — the evidence, one file per result ID.
 - [`second-reads/`](second-reads/) — three additional independent reads made early in the
