@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 10** — 7 chapters.
+**Project rank 11** — 7 chapters.
 
 The arbitrary-matrix lower bound and finite confidence estimates cover different aspects of digital discrepancy.
 
@@ -15,12 +15,12 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 2. Landmark results** (1) | | | |
 | **28.** | [Sharp discrepancy for digital nets and sequences of bounded quality](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) | P15c | ✅ | [✓](../../review/reports/r065.md#5-prior-work) |
 | | **Tier 4. Flagships** (1) | | | |
-| **148.** | [Typical star discrepancy of random digital nets over prime fields](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15a-random-digital-nets.md) | P15a | ⬜ | [✓](../../review/reports/r053.md#5-prior-work) |
+| **155.** | [Typical star discrepancy of random digital nets over prime fields](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15a-random-digital-nets.md) | P15a | ⬜ | [✓](../../review/reports/r053.md#5-prior-work) |
 | | **Tier 5. Major advances** (2) | | | |
-| **187.** | [An integral test for Halton–Kronecker discrepancy](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md) | P15d | ⬜ | - |
-| **193.** | [Typical discrepancy of polynomial lattices with arbitrary monic moduli](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15b-polynomial-lattices.md) | P15b | ⚙️ | [✓](../../review/reports/r096.md#5-prior-work) |
+| **194.** | [An integral test for Halton–Kronecker discrepancy](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md) | P15d | ⬜ | - |
+| **200.** | [Typical discrepancy of polynomial lattices with arbitrary monic moduli](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15b-polynomial-lattices.md) | P15b | ⚙️ | [✓](../../review/reports/r096.md#5-prior-work) |
 | | **Tier 6. Strong general results** (2) | | | |
-| **256.** | [Sharp discrepancy bounds for binary nested perfect necklaces](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15f-perfect-necklaces.md) | P15f | ⬜ | - |
-| **285.** | [Improved discrepancy bounds for Hammersley–lattice point sets](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md#5-a-finite-corollary) | P15e | ⬜ | - |
+| **263.** | [Sharp discrepancy bounds for binary nested perfect necklaces](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15f-perfect-necklaces.md) | P15f | ⬜ | - |
+| **292.** | [Improved discrepancy bounds for Hammersley–lattice point sets](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md#5-a-finite-corollary) | P15e | ⬜ | - |
 | | **Tier 7. Strong scoped advances** (1) | | | |
-| **345.** | [Nested semi-perfect necklaces that fail perfection only at the top](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15g-semi-perfect-necklaces.md) | P15g | ⚙️ | - |
+| **352.** | [Nested semi-perfect necklaces that fail perfection only at the top](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15g-semi-perfect-necklaces.md) | P15g | ⚙️ | - |

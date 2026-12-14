@@ -16,7 +16,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **23.** | [The sandpile group law at the random graph connectivity threshold](../../projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md) | P8a | ⚙️ | [✓](../../review/reports/r002.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (3) | | | |
 | **48.** | [Joint Smith laws when the last isolated vertex disappears](../../projects/random-sandpiles-and-smith-laws/p8b-smith-laws.md) | P8b | ⚙️ | [✓](../../review/reports/r003.md#5-prior-work) |
-| **58.** | [The Sylow 2-subgroup of a random bipartite sandpile group](../../projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md) | P8d | ⚙️ | [✓](../../review/reports/r092.md#5-prior-work) |
-| **82.** | [How many edge additions decorrelate a random sandpile group?](../../projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md) | P8c | ⚙️ | [✓](../../review/reports/r004.md#5-prior-work) |
+| **59.** | [The Sylow 2-subgroup of a random bipartite sandpile group](../../projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md) | P8d | ⚙️ | [✓](../../review/reports/r092.md#5-prior-work) |
+| **84.** | [How many edge additions decorrelate a random sandpile group?](../../projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md) | P8c | ⚙️ | [✓](../../review/reports/r004.md#5-prior-work) |
 | | **Tier 4. Flagships** (1) | | | |
-| **153.** | [Singhal’s sandpile conjecture for three or more equal parts](../../projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md) | P8e | ⬜ | [✓](../../review/reports/r143.md#5-prior-work) |
+| **160.** | [Singhal’s sandpile conjecture for three or more equal parts](../../projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md) | P8e | ⬜ | [✓](../../review/reports/r143.md#5-prior-work) |

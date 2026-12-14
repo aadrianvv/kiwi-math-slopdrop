@@ -3,3 +3,5 @@ R223	P18	results/analysis-probability-and-optimization/r223-input-switch-optimal
 R191	P19	results/discrete-geometry-and-tilings/r191-barany-reitzner-variance/PROOF.md
 R215	P19	results/discrete-geometry-and-tilings/r215-random-polytope-flag-expansions/PROOF.md
 R285	P19	results/discrete-geometry-and-tilings/r285-random-hull-affine-limits/PROOF.md
+R212	P23	results/analysis-probability-and-optimization/r212-uniform-binary-agreement-subtrees/PROOF.md
+R290	P23	results/analysis-probability-and-optimization/r290-yule-harding-agreement-subtrees/PROOF.md
