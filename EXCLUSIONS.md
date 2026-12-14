@@ -6,7 +6,7 @@ To keep **`kiwi-math-slopdrop`** high-signal and honest, large portions of the r
 
 ## Reports outside the combined ranking
 
-P2g and P2h have open proof gaps. Counterexamples refute the cone formulas in W24.6, and the surviving multipartite result remains unranked. W36.3 is a reviewed special case counted under R011. The [four reports and reasons](integration/COMPARISON.md#unranked-entries) remain available along with the proofs.
+P2g and P2h have open proof gaps. Counterexamples refute the cone formulas in W24.6, and the surviving multipartite result remains unranked. W36.3 is a reviewed special case counted under R011. W2.6 is a historical verification of a theorem already proved by Dong, with its [Lean-checked proof and certificates](partials/wave-2-6-helly-five-all-dimensions/PROOF.md) retained. The [reports and reasons](integration/COMPARISON.md#unranked-entries) remain available along with the proofs.
 
 ## 1. Prior-art & earlier public-repo overlaps (omitted completely)
 - **30 earlier `FlareZ123/sniper` overlaps** (committed before our corresponding private drafts):

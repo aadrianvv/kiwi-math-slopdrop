@@ -6,7 +6,7 @@ read: first
 date: 2026-12-10
 verdict: VERIFIED
 scope_change: none
-prior_work: NEW-EXTENSION — extends Averkov et al. 2017 (k≤4 all d) and Chestnut–Hildebrand–Zenklusen 2018 (d=2, k=5) to k=5 in all d≥3
+prior_work: KNOWN-RESULT — Dong, Paper 28, Theorem 1, both quantities in all positive dimensions (credit updated 2026-12-14)
 replay: ADDED-PASS
 computation_role: MIXED
 status_change: none
@@ -14,16 +14,16 @@ math_repairs: 0
 open_gaps: 0
 confidence: high
 depends_on: Averkov et al. Thm 2 (recurrence), Thm 5 (c(Z^d,4)=2^(d+1)), Lemma 9; supporting files 06 and 06h of the same entry
-summary: c(Z^d,5) = 2, 7, 18, 2^(d+1)+5 (d≥4) is correct: the parity/XOR upper bound, the d=3 refinement, the 37-vertex d=4 witness and the opposite-orthant lift all check; d=1,2 are prior.
+summary: The five-point values are known; the verification includes a different four-dimensional witness and local replay.
 ---
 
 ## 1. Statement reviewed
 
 Definitions as in Averkov, González Merino, Henze, Paschke, Weltge (arXiv:1602.07839,
-opened; Adv. Appl. Math. 89 (2017)): $c(S,k)$ = least $t$ such that whenever finitely many
+opened; numbering in v1): $c(S,k)$ = least $t$ such that whenever finitely many
 convex sets have exactly $k$ common points of $S$, some $\le t$ of them do;
 $g(S,k)=\max|\mathrm{vert}P|$ over lattice polytopes with exactly $k$ nonvertex lattice
-points. (Note: the fifth author is M. Henze, not Schymura.) Claim:
+points. The [published version](https://doi.org/10.1016/j.aam.2017.04.003) lists M. Schymura in place of M. Henze. Claim:
 $g(\mathbb Z^d,5)=c(\mathbb Z^d,5)=2,7,18$ for $d=1,2,3$ and $2^{d+1}+5$ for $d\ge4$.
 Via Theorem 2 (5) and Theorem 5, $c(\mathbb Z^d,5)=\max\{2^{d+1}-1,g_d(5)\}$ for $d\ge2$.
 
@@ -99,14 +99,11 @@ $37+32(2^r-1)=2^{d+1}+5$ recomputed. I added one sentence justifying the layer s
 
 ## 5. Prior work
 
-Queries: arXiv API (abs "quantitative Helly", all "quantitative Doignon",
-"Doignon-Bell-Scarf"), web search for exact $c(\mathbb Z^3,5)$ / $k=5$ values, zbMATH
-lookups. Found: Averkov et al. (k≤4 all d; $d=2$, $k\le30$), Chestnut et al. ($c(2,5)=7$
-by hand), the 2020 boxes paper (arXiv:2008.06013, different question). No determination
-for $d\ge3$. Which values are prior: **2** (d=1, elementary/Averkov), **7** (d=2: Chestnut
-et al. Lemma 5.2 + Averkov Fig. 3). **18** and $2^{d+1}+5$ are not found in the
-literature. The entry's original credit line named only Averkov Fig. 3 for $d=2$; I added
-Chestnut–Hildebrand–Zenklusen. Classification NEW-EXTENSION.
+**Credit correction, 14 December 2026: KNOWN-RESULT.** The original 10 December search of arXiv, the web and zbMATH missed [Horace Dong, Paper 28, Theorem 1](https://github.com/Horace-Maxwell/ai4math-results/blob/6334a95f2e0c2396f492f3476c1d4ce80e4106ab/papers/quantitative-helly-five/note.tex). It states both exact values in **every positive dimension**, including $18$ in dimension three and $2^{d+1}+5$ from dimension four on. The [release commit](https://github.com/Horace-Maxwell/ai4math-results/commit/6334a95f2e0c2396f492f3476c1d4ce80e4106ab) is dated 23 November 2026; a Zenodo metadata search for “quantitative Helly” also returned [record 24660445](https://zenodo.org/records/24660445), created 29 November 2026 at 18:59:40 UTC. The source of the theorem comparison is the paper itself. The planar case was earlier still: Chestnut–Hildebrand–Zenklusen, Lemma 5.2 and Figure 1, and Averkov et al., Figure 3. The line is elementary.
+
+The two arguments overlap substantially. Both use parity classes, lattice midpoints, the same 18 lattice points in dimension three and a lift with two 16-point empty subpolytopes over opposite orthants. Dong's charging proposition counts midpoint triples for all lattice points; this writeup also uses explicit XOR cases on vertices. In dimension four the five vertices $2e_j-e_i$ have doubled-coordinate multiplicities $(4,1,0,0,0)$ in Dong's list but $(1,1,1,1,1)$ here. A lattice equivalence of the polytopes would permute their five nonvertex points $e_i$, an affine basis, and therefore preserve these multiplicities.
+
+Dong's [definitions](https://github.com/Horace-Maxwell/ai4math-results/blob/6334a95f2e0c2396f492f3476c1d4ce80e4106ab/lean/Research/TaskT/HellyFive/Challenge.lean) and [proof endpoints](https://github.com/Horace-Maxwell/ai4math-results/blob/6334a95f2e0c2396f492f3476c1d4ce80e4106ab/lean/Research/TaskT/HellyFive/Proof.lean) cover both the least Helly bound and the greatest vertex count. Finite positive indexed families there and finite types [here](../../formalization/KiwiLean/Wave2_6Helly.lean) are equivalent for this question: an empty family in a positive dimension cannot have exactly five common lattice points. The [local endpoint](../../formalization/KiwiLean/Wave2_6AllDimensions.lean) combines both claims. This follow-up compared the statements and proof methods; it did not recompile either Lean project. The local [scope record](../../formalization/SCOPES.md) and [replay](../../formalization/replays/check-wave2-6.sh) document separate verification, not a new theorem or a first formalization.
 
 ## 6. Reproducibility
 
@@ -138,10 +135,4 @@ Computation role: MIXED.
 
 ## 8. Open gaps and coordinator requests
 
-No open gaps. Requested catalog.tsv `credit_and_scope_notes` for Wave 2.6:
-
-> c(Z^2,5)=7 is due to Chestnut–Hildebrand–Zenklusen (SIAM J. DM 2018, Lemma 5.2) and Averkov et al. (2017, Fig. 3); d=1 is elementary; the recurrence and c(Z^d,4)=2^(d+1) are Averkov et al. Thms. 2 and 5. Retained scope: the exact k=5 values for d≥3 (18 for d=3, 2^(d+1)+5 for d≥4); other k unclaimed.
-
-Optionally the catalog `source` column could read "Averkov, González Merino, Henze,
-Paschke, Weltge (2016 preprint; Adv. Appl. Math. 2017)". The ⚙️ status stays (the d=3
-lower bound is a theorem-critical exact certificate).
+No open proof gaps. The earlier credit recommendation is superseded by §5. Keep the proof, certificates and ✅ verification as historical material, outside the novel-result count. The rank in this report's original header is historical.
