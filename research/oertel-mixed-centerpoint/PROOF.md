@@ -19,6 +19,8 @@ Here $\log$ is natural. No lower bound on the width or the number of slices is r
 
 [Oertel's 2014 thesis, Conjecture 4.1.20](https://www.research-collection.ethz.ch/server/api/core/bitstreams/a066348d-9975-48cd-bbb7-caf9fb0a554a/content#page=85) asks for $\alpha_d 2^{-n}$. **The theorem does not give that sharp constant.** It gives a positive bound independent of $d$ for each fixed $n$, with exponential dependence on $n$. Compare the general mixed Helly bound $1/(2^n(d+1))$ in [Basu–Oertel, *Centerpoints: A Link between Optimization and Convex Geometry*, Corollary 3.4](https://doi.org/10.1137/16M1092908); one may take the better of the two bounds. For large-projection results see [Cristi–Salas](https://doi.org/10.1007/s10107-026-02391-9) and [Cheng–Basu, *Linear Threshold for Oertel's Conjecture on the Mixed-Integer Volume*](https://arxiv.org/abs/2603.00286), the latter using the $2^{-n}/e$ version. [Cheng–Basu, *A centerpoint theorem for three planar convex bodies*](https://arxiv.org/abs/2609.32953) give the sharp result for three positive slices when $n=1,d=2$.
 
+The [oracle-complexity companion](ORACLE.md) applies this bound to obtain optimal first-order query growth when the number of integer variables is fixed.
+
 ## 1. A balanced collection of fibers
 
 First suppose $C$ is compact. Write $f_z=|C_z|_d$, with zero for empty fibers. By convexity and Brunn–Minkowski, for any two positive-volume fibers indexed by $z,w$ in the same parity class of $\mathbb Z^n$ we have
