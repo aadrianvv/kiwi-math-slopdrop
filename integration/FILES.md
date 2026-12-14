@@ -992,3 +992,19 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R427](../results/analysis-probability-and-optimization/r427-brownian-net-generator/PROOF.md)
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r427-brownian-net-generator/PROOF.md) — Primary
+
+## [R428](../results/analysis-probability-and-optimization/r428-brownian-net-bubbles/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r428-brownian-net-bubbles/PROOF.md) — Primary
+
+## [R430](../results/posets-and-topology/r430-braunfeld-rate-two/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r430-braunfeld-rate-two/PROOF.md) — Primary
+
+## [R431](../results/discrete-geometry-and-tilings/r431-balanced-colored-lefschetz/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r431-balanced-colored-lefschetz/PROOF.md) — Primary
+
+## [R432](../results/discrete-geometry-and-tilings/r432-cubical-quadratic-facets/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r432-cubical-quadratic-facets/PROOF.md) — Primary
