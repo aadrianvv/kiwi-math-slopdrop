@@ -35,6 +35,8 @@ MPC construction in [Löfberg, arXiv:2609.09930](https://arxiv.org/pdf/2609.0993
 we require just a single rational matrix followed by coordinatewise
 saturation.
 
+A standard-library [exact diagnostic](check.py) can be replayed as `python -I check.py`. It checks small examples of the scanner and gates and the layer and timing arithmetic; it does not replace the reduction proof.
+
 ## 1. The starting problem
 
 Use the undecidability of Turing-machine mortality (Hooper,
