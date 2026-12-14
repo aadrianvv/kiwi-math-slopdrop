@@ -66,3 +66,4 @@ R183	🖥️	partials/r183-letac-an-isolated-point/checks/replay.py | partials/r
 R184	🖥️	partials/r184-letac-three-points/checks/four.py	The reduced-gap-four case relies on the exact common-root test.
 R188	⚙️	partials/r188-double-fundamental-bijection/period_two.cpp	Implementation for counting examples. Complexity bounds follow from the algorithm.
 R400	🖥️	results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/checks/general.py	Theorem-critical finite word, winding and strict rational barrier certificates.
+R411	🖥️	results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py | results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-low-orders.py	Exact finite-order and rational spline inequalities; the low-orders replay is redundant.
