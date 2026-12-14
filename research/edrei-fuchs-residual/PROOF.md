@@ -1,6 +1,6 @@
 # No residual deficient values in the near-maximal Edrei–Fuchs regime
 
-Research draft. This uses the [single-crossing estimate](../eremenko-single-crossing/PROOF.md), in a signed planar version explained below. We give the passage to meromorphic functions explicitly.
+Research draft. This uses the [single-crossing estimate](../eremenko-single-crossing/PROOF.md), in a signed planar version explained below. We give the passage to meromorphic functions explicitly. For a version without a designated deficiency near one, see the [general meromorphic draft](MEROMORPHIC.md).
 
 ## 1. Statement and prior scope
 
