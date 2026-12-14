@@ -102,3 +102,9 @@ $$
  \tfrac12\left[D^2-6Da+D+3a^2-9a+2(a+1)s\right]>0
 $$
 since $D\ge6(a+1)$ and $a\ge1$. This contradicts (5) and proves (1).
+
+## 5. A domain consequence
+
+In particular, take a characteristic-zero standard graded Gorenstein **domain** of codimension four, given in a minimal polynomial presentation, with least equation degree $m$ and $h$-polynomial degree $e\ge12m-1$. Its $h$-vector is unimodal. This addresses just this range of [Stanley's domain conjecture as quoted by Migliore–Nagel–Zanello, Conjecture 1.1](https://arxiv.org/pdf/math/0703901#page=2).
+
+Indeed a nonzero equation of least degree in the homogeneous prime ideal is irreducible over the base field, hence geometrically squarefree in characteristic zero. After passing to the algebraic closure, cut by as many general linear forms as the dimension of the graded ring, leaving four polynomial variables. The equation remains nonzero and squarefree: by Bertini, each reduced irreducible hypersurface component has reduced general linear section, distinct components remain distinct by dimension, and a general cutting space is not contained in the equation. No lower-degree relation can arise in the resulting polynomial presentation, since its ideal is the image of the original one. The cutting forms are a homogeneous system of parameters, hence a regular sequence by Cohen–Macaulayness. Thus the Artinian Gorenstein reduction has Hilbert series equal to the original $h$-polynomial and socle degree $e$. Apply (1).
