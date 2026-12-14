@@ -15,13 +15,13 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 2. Landmark results** (1) | | | |
 | **27.** | [The Erdős–Rothschild book problem with a linear edge deficit](../../projects/extremal-booksize/p7a-linear-deficit.md) | P7a | ✅ | [✓](../../review/reports/r023.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (1) | | | |
-| **104.** | [The first transitions in the Erdős–Rothschild booksize problem](../../projects/extremal-booksize/p7b-transitions.md) | P7b | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p7b) |
+| **108.** | [The first transitions in the Erdős–Rothschild booksize problem](../../projects/extremal-booksize/p7b-transitions.md) | P7b | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p7b) |
 | | **Tier 4. Flagships** (6) | | | |
-| **129.** | [An entropy formula linking minimum booksize to induced matchings](../../projects/extremal-booksize/p7c-entropy.md) | P7c | ⚙️ | [✓](../../review/PRIOR-WORK.md#novelty-p7c) |
-| **129.** | [Square-root growth just above the Erdős book threshold](../../projects/extremal-booksize/p7d-square-root-law.md) | P7d | 🖥️ | [✓](../../review/PRIOR-WORK.md#novelty-p7d) |
-| **146.** | [Equality cases and stability in Edwards’ book bound](../../projects/extremal-booksize/p7f-edwards-stability.md) | P7f | ⚙️ | [✓](../../review/reports/r079.md#5-prior-work) |
-| **156.** | [Jumps in minimum booksize above higher Turán thresholds](../../projects/extremal-booksize/p7e-turan-thresholds.md) | P7e | ⬜ | [✓](../../review/reports/r057.md#5-prior-work) |
-| **173.** | [Minimum booksize across high-density Turán intervals](../../projects/extremal-booksize/p7g-high-density.md) | P7g | ⬜ | [✓](../../review/reports/r082.md#5-prior-work) |
-| **188.** | [Exact minimum booksize on intervals of edge densities](../../projects/extremal-booksize/p7h-exact-intervals.md) | P7h | ⚙️ | [✓](../../review/reports/r097.md#5-prior-work) |
+| **137.** | [An entropy formula linking minimum booksize to induced matchings](../../projects/extremal-booksize/p7c-entropy.md) | P7c | ⚙️ | [✓](../../review/PRIOR-WORK.md#novelty-p7c) |
+| **137.** | [Square-root growth just above the Erdős book threshold](../../projects/extremal-booksize/p7d-square-root-law.md) | P7d | 🖥️ | [✓](../../review/PRIOR-WORK.md#novelty-p7d) |
+| **155.** | [Equality cases and stability in Edwards’ book bound](../../projects/extremal-booksize/p7f-edwards-stability.md) | P7f | ⚙️ | [✓](../../review/reports/r079.md#5-prior-work) |
+| **165.** | [Jumps in minimum booksize above higher Turán thresholds](../../projects/extremal-booksize/p7e-turan-thresholds.md) | P7e | ⬜ | [✓](../../review/reports/r057.md#5-prior-work) |
+| **182.** | [Minimum booksize across high-density Turán intervals](../../projects/extremal-booksize/p7g-high-density.md) | P7g | ⬜ | [✓](../../review/reports/r082.md#5-prior-work) |
+| **197.** | [Exact minimum booksize on intervals of edge densities](../../projects/extremal-booksize/p7h-exact-intervals.md) | P7h | ⚙️ | [✓](../../review/reports/r097.md#5-prior-work) |
 | | **Tier 5. Major advances** (1) | | | |
-| **239.** | [Three triangle densities at the Edwards book threshold](../../projects/extremal-booksize/p7i-triangle-densities.md) | P7i | ⚙️ | - |
+| **248.** | [Three triangle densities at the Edwards book threshold](../../projects/extremal-booksize/p7i-triangle-densities.md) | P7i | ⚙️ | - |
