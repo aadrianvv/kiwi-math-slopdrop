@@ -2,7 +2,7 @@
 
 **Proposed partial result.** [Redner (1989), p. 290](https://sites.santafe.edu/~redner/pubs/pdf/PD38-287.pdf#page=4) predicts displacement exponent $2/3$. In the formulation of [Ledger, Tóth and Valkó, *Random walk on the randomly-oriented Manhattan lattice*, Theorem 1.1 and the discussion following it](https://arxiv.org/pdf/1802.01558#page=2), the conjectured annealed mean square is of order $t^{4/3}$; they proved the Laplace bounds corresponding to powers $5/4$ and $3/2$, with the upper bound available pointwise but not the same transfer for the lower. [Bou-Rabee and Peres, *The randomly oriented Manhattan lattice in 2D is transient*](https://arxiv.org/abs/2609.07621) address return rather than these moment exponents. [Nguyen](https://arxiv.org/abs/2608.21701) treats the different critical dimension three.
 
-This model is distinct from the deterministic alternating Manhattan lattice, for which [Holmes and Salisbury give an explicit mean-square formula](https://researchers.ms.unimelb.edu.au/~mholmes1%40unimelb/Manhattan_short.pdf#page=1).
+This model is distinct from the deterministic alternating Manhattan lattice, for which [Beaton and Holmes give an explicit mean-square formula](https://researchers.ms.unimelb.edu.au/~mholmes1%40unimelb/Manhattan_short.pdf#page=1).
 
 We give a pointwise lower bound, improve the all-scale averaged lower exponent to $17/13$ up to logarithms, and attain the conjectural **lower** exponent along a sequence of times. This does not prove the conjectured two-sided growth or a distributional scaling limit.
 
