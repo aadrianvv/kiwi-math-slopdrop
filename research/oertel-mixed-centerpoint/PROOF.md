@@ -21,6 +21,8 @@ Here $\log$ is natural. No lower bound on the width or the number of slices is r
 
 The [oracle-complexity companion](ORACLE.md) applies this bound to obtain optimal first-order query growth when the number of integer variables is fixed.
 
+The [sharp exponential-rate companion](EXPONENTIAL-RATE.md) improves the bound below to a constant times 2^(−n)/(n+2), uniformly in the continuous dimension.
+
 ## 1. A balanced collection of fibers
 
 First suppose $C$ is compact. Write $f_z=|C_z|_d$, with zero for empty fibers. By convexity and Brunn–Minkowski, for any two positive-volume fibers indexed by $z,w$ in the same parity class of $\mathbb Z^n$ we have

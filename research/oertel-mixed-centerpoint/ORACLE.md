@@ -2,6 +2,8 @@
 
 Research draft. Proposed proof, not externally reviewed. This is an application of [mixed-integer centerpoints with a bound independent of the continuous dimension](PROOF.md). The conclusion is about **oracle calls**, not the arithmetic cost of finding a centerpoint or implementing a cutting-plane method in finite precision.
 
+The [sharp exponential-rate companion](EXPONENTIAL-RATE.md) improves the stated upper factor below from (n+2)4^n to (n+2)2^n by the same oracle algorithm.
+
 ## Model and statement
 
 We use the feasible case of [Basu–Jiang–Kerger–Molinaro, *Information Complexity of Mixed-integer Convex Optimization*, Definitions 3–6](https://arxiv.org/pdf/2308.11153#page=2). For $n,d\ge1$, minimize a finite convex $f:\mathbb R^{n+d}\to\mathbb R$ over
