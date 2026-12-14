@@ -13,7 +13,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (2) | | | |
-| **21.** | [Ford’s interval-divisor conjecture fails at eleven divisors](../../projects/divisors-in-intervals/p11a-eleven-divisors.md) | P11a | ✅ | [✓](../../review/reports/r025.md#5-prior-work) |
-| **34.** | [Counting integers with a fixed number of divisors in long intervals](../../projects/divisors-in-intervals/p11b-long-intervals.md) | P11b | ⬜ | [✓](../../review/reports/r029.md#5-prior-work) |
+| **25.** | [Ford’s interval-divisor conjecture fails at eleven divisors](../../projects/divisors-in-intervals/p11a-eleven-divisors.md) | P11a | ✅ | [✓](../../review/reports/r025.md#5-prior-work) |
+| **38.** | [Counting integers with a fixed number of divisors in long intervals](../../projects/divisors-in-intervals/p11b-long-intervals.md) | P11b | ⬜ | [✓](../../review/reports/r029.md#5-prior-work) |
 | | **Tier 4. Flagships** (1) | | | |
-| **66.** | [Counting divisors in the complementary range of Ford’s problem](../../projects/divisors-in-intervals/p11c-complementary-range.md) | P11c | ⬜ | - |
+| **70.** | [Counting divisors in the complementary range of Ford’s problem](../../projects/divisors-in-intervals/p11c-complementary-range.md) | P11c | ⬜ | - |
