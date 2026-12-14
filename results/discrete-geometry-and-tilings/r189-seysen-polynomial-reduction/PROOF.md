@@ -6,6 +6,7 @@
 > **Scope & Prior-Work Credit:** Seysen (1993) gave the quasipolynomial bound. This proof proposes a polynomial existence bound for every Euclidean lattice. It does not claim an optimal exponent or an efficient algorithm.
 > **Epistemic Status:** Proposed AI-assisted proof, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED (AI full read) · [report](../../../review/reports/r189.md)
+> **Quantitative companion:** [For each fixed $`\epsilon>0`$, $`S(B)\le C_\epsilon n^{16+\epsilon}`$](SMALL-PEELS.md) · [separate review](../../../review/notes/r189-small-peels.md)
 
 ---
 
