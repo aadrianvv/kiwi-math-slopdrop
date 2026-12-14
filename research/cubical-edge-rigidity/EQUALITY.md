@@ -2,6 +2,8 @@
 
 Research draft. Proposed proof, pending external review.
 
+**Prior-work distinction.** Folkerts's [6 December Palomar record](https://delphi.science/r/palomar/PALOMAR-2026-12-06-000027) and [Lean statement inventory](https://github.com/caiusfolkerts/cubical_lower_bound/tree/99eebcc7ea45b1bc2638160db1100941a4ff77a9#main-results) establish the numerical bounds and that stacking attains them. The claim under review here is the **converse** in dimension at least five: that equality forces combinatorial stacking. The numerical lower bound and attainment are not novelty claims.
+
 **Theorem.** Let $D\ge5$, $d=D-1$. Let $X$ be a finite pure cubical $d$-complex with the common-face intersection property, ridge-connected facets and vertex links which are simplicial normal pseudomanifolds without boundary. In particular one can take the boundary of a convex cubical $D$-polytope, or a cubical homology $d$-sphere with the usual link conditions. Write $V$ and $E$ for the numbers of vertices and edges. Then
 $$
  2E-(D+1)V+2^D=0

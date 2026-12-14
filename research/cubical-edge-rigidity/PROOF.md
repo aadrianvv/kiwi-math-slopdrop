@@ -2,6 +2,8 @@
 
 Research draft. Proposed proof, pending external review.
 
+**Priority note (14 December 2026).** The numerical edge and higher-face bounds, including the strengthened bipartite inequality for closed cubical homology manifolds and its mod-two sphere specialization, were previously proved and formalized by Caius Folkerts. See the [6 December Palomar record](https://delphi.science/r/palomar/PALOMAR-2026-12-06-000027) and [the pinned Lean statement inventory](https://github.com/caiusfolkerts/cubical_lower_bound/tree/99eebcc7ea45b1bc2638160db1100941a4ff77a9#main-results). We retain this proof as a companion, not as a new solution to Jockusch's conjecture. The specific scope beyond those statements and the facet-augmentation comparison are not ranked pending a side-by-side audit. The proposed converse equality classification in dimension at least five is stated separately in [EQUALITY.md](EQUALITY.md).
+
 ## 1. Statements
 
 **Theorem 1.** Every convex cubical $D$-polytope, $D\ge3$, with $V$ vertices and $E$ edges satisfies
