@@ -1,6 +1,6 @@
 # The critical deficiency exponent and the universal integral means spectrum
 
-Research draft. Companion to [the explicit polynomial construction](PROOF.md). This gives the critical **power** in the decay question, not the endpoint summability at that power.
+Research draft. Companion to [the explicit polynomial construction](PROOF.md). This gives the critical **power** in the decay question; the [endpoint companion](ENDPOINT.md) proves summability at that power.
 
 ## 1. Result
 
