@@ -1,5 +1,7 @@
 # General lattice polytopes: the Sylvester scale up to a factorial
 
+**Priority correction (14 December 2026).** [Liu–Tang–Tao–Zhang posted manuscripts on 20 November 2026](https://github.com/Jinlong-Tang/Zaks-Perles-Wills-Volume-Conjecture/commit/0164bcae0ed695328af3c55733c514e9c6a90724), predating this research branch. Their lattice-simplex manuscript states the same sharp bound and equality classification in dimensions $d\ge4$, and their general-polytope manuscript states the exact bound and rigidity for arbitrary lattice polytopes. This file is retained as an independent comparison draft, **not counted as a novel result**. This notice concerns the overlap of statements, not an external validation of either proof.
+
 Research draft. Here $\operatorname{vol}_d$ is ordinary **Lebesgue** volume for the lattice $\mathbb Z^d$, not normalized volume. Put $s_1=2$, $L_0=1$, $L_i=s_1\cdots s_i$, $s_{i+1}=1+L_i$.
 
 **Theorem.** There is an absolute constant $C$ such that every full-dimensional lattice polytope $P\subset\mathbb R^d$ with $k\ge1$ interior lattice points satisfies
