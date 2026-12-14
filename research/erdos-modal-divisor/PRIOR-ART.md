@@ -1,0 +1,7 @@
+# Source and scope
+
+[Erdős, Astérisque 61 (1979), p. 75](https://www.numdam.org/item/AST_1979__61__73_0.pdf#page=4) raised the modal location question for the (k)-th divisor. [De la Bretèche–Tenenbaum, PLMS 84 (2002), Theorems 1.1 and 1.2](https://tenenb.perso.math.cnrs.fr/PPP/d_k%28n%29.pdf#page=4) already answered the leading location and bounded the modal mass, including a nontrivial range for the coefficient of the third logarithm. They also considered a macroscopic rank window in (3·44) and introduced the primorial, harmonic-prime and recursive rank-calibration construction in §3.4.
+
+This is a refinement, not the first solution of Erdős's original leading-order question. It determines the previously undetermined coefficient of the third logarithm, confines the modal displacement to its new scale on the positive side, identifies a full rate function and optimized leading constant for near-macroscopic rank windows, and proves a sharp worst-rank common-mode asymptotic across a dyadic block. A second-moment argument separates the window maximum from typical exact individual ranks. The exact coefficient of the (O(L)) term for the single-rank maximum is not determined.
+
+Targeted English and French searches and a check of papers citing the 2002 article did not locate an earlier match for these refinements. Standard prime asymptotics and the earlier construction are explicitly distinguished from the new tilted moment and block exchange estimates.
