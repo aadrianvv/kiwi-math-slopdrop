@@ -185,7 +185,14 @@ $$
  (2,-)&28000&15000&4000&300&100&30&10&10&10&10
  \end{array}                                                     \tag{10}
 $$
-Also $|D_0+t|<0.1$, so $D_0=-t$, proving (6) by integration. Here are the full specifications for the interval calculation of this table.
+The interval replay also gives $|D_0+t|<0.1$. Here is an independent analytic check of the integer $D_0=-t$, separating the winding from the numerical bounds on the nonzero coefficients.
+
+On $v=i\theta$, $-\pi\le\theta\le\pi$, the parameter $u=e^{sk\theta}$ is positive. For $s=+1$ the endpoints of $\tau_s$ are $3/5+i\sqrt6/5$ and $27/5+i\sqrt6/5$, in that order; $s=-1$ reverses them. The argument increment of $\tau_s'$ is $-sL$, with $L=\pi-4\arctan(e^{-l})\in(\pi/2,\pi)$, by the formula for $\tau_s'$ below. Also $|\mathfrak q|<0.23$ along the path.
+
+* For $t=1$, the series gives $|\theta_3-1|\le 2(0.23+0.23^4/(1-0.23))<1/2$, so its argument is in $(-\pi/6,\pi/6)$. The endpoint nomes and theta values are conjugate, since the endpoint real parts sum to 6. At the starting endpoint the imaginary part of $2\mathfrak q$ dominates the tail: $\sin(3\pi/5)>1/2$ and $2|\mathfrak q|^4/(1-|\mathfrak q|)<|\mathfrak q|$. Thus the increment of $\arg\theta_3$ is negative. The increment of $\arg\mathcal A_1$ lies in $(-7\pi/3,0)$ and is a multiple of $2\pi$ by periodicity, hence is $-2\pi$.
+* For $t=2$, write $\theta_2=2e^{i\pi\tau_-/4}F(\mathfrak q)$ with $F(q)=1+\sum_{j\ge1}q^{j(j+1)}$. Then $|F-1|<0.06$ and $|4\Delta\arg F|\le 8\arcsin(0.06)<1/2$. Consequently the increment of $\arg\mathcal A_2$ is $L-24\pi/5$ up to an error of magnitude less than $1/2$. Its only possible integer multiple of $2\pi$ is $-4\pi$.
+
+This gives (6) by integration. Here are the full specifications for the interval calculation of the table.
 
 1. At the 24 angles $\theta=2\pi j/24$, $-12\le j\le11$, evaluate $D(i\theta)$ by (4). In detail, with $\alpha=-isk$ use $u=e^{\alpha i\theta}$,
 $$
