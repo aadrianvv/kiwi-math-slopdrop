@@ -1,183 +1,241 @@
-# Asymptotic cancellation modulo one: three arbitrary shifts, four in progression, and an all-length reduction
+# Asymptotic cancellation of shifted additive functions modulo one
 
 Research draft. Proposed proof, pending independent review.
 
-## 1. Scope
+## 1. Statement
 
-Let $\mathbb T=\mathbb R/\mathbb Z$. An additive function $F:\mathbb N\to\mathbb T$ need only satisfy $F(ab)=F(a)+F(b)$ for coprime $a,b$. With distinct nonnegative integer shifts $a_j$, suppose
-$$
- \sum_j F_j(n+a_j)\longrightarrow0\qquad(n\to\infty)                  \tag{1}
-$$
-in the circle. The desired conclusion is
-$$
- F_j(n)=\tau_j\log n+V_j(n),\qquad
- \tau_j\in\mathbb R,\qquad \sum_j\tau_j=0,\qquad
- \sum_j V_j(n+a_j)=0\quad(n\ge1),                                     \tag{2}
-$$
-where $V_j$ are periodic additive functions. For completely additive inputs all $V_j$ will vanish. Conversely (2) implies (1).
+Let $\mathbb T=\mathbb R/\mathbb Z$, write $\|x\|$ for distance to zero there and put $e(x)=\exp(2\pi i x)$. An additive function $F:\mathbb N\to\mathbb T$ satisfies $F(ab)=F(a)+F(b)$ for coprime $a,b$; a completely additive function satisfies this without the coprimality restriction.
 
-**Theorem.** Conclusion (2) holds
-
-* for at most three arbitrary shifts;
-* for four shifts in arithmetic progression;
-* for any number of shifts if the inputs are integer multiples of one additive function, even allowing separate real multiples of $\log n$ and periodic additive terms to be added.
-
-We also give a reduction for **arbitrary** tuples, including simultaneous logarithmic-probability estimates for all the shift moments (§4). This does not establish (2) for arbitrary length.
-
-[Kátai (1991), p.249](https://acta.bibl.u-szeged.hu/15311/1/math_055_fasc_003_004_249-268.pdf#page=1) proposed the asymptotic question for completely additive functions at arbitrary distinct shifts, crediting Wirsing for two terms. Circle-valued completely additive functions lift to real completely additive functions by choosing lifts at primes. [Hao–Kátai–Phong (2014), Conjecture 5.2, p.273](https://ac.inf.elte.hu/Vol_043_2014/doi/267_43.pdf#page=7) ask it for consecutive shifts and ordinary additive functions. In that formulation this proves the conjecture through four terms. The earlier four-term theorem of Kátai and three-term theorem of [Styer (1991), pp.269–270](https://acta.bibl.u-szeged.hu/15312/1/math_055_fasc_003_004_269-286.pdf#page=1) concern **exact** congruences. Our hypothesis is neither exact congruence nor convergence of a real lift.
-
-We may translate the shifts so the least is zero, since this only changes the starting point in (1), and (2) for the translated problem gives the original conclusion. Put $k=1+\max a_j$ and pad with zero functions, writing $F_i$ for the input at shift $i$, $0\le i<k$. Write $E$ for forward shift in $n$, $\Delta_h=E^h-1$, $\Delta=\Delta_1$, and $e(t)=\exp(2\pi i t)$. A limit in logarithmic probability (denoted $\to_{\rm L}$) uses weights proportional to $1/n$ up to $X$, as $X\to\infty$. Such convergence to zero is preserved by any fixed shift or positive integral dilation, by comparison of reciprocals.
-
-## 2. Polynomial phases on a fixed step
-
-We use the following consequence of [Tao–Teräväinen, Theorem 1.2(i)–(iii)](https://arxiv.org/pdf/1708.02610#page=6). If $W_i$ are additive and $\sum_iW_i(n+i)$ tends in logarithmic probability to a constant, take a subsequence of growing cutoffs on which the logarithmic averages
+**Theorem.** Fix any finite set of distinct nonnegative integer shifts $a_j$. Suppose the additive functions $F_j$ satisfy
 $$
- C(d)=\lim_X \mathbb E_{n\le X}^{\log} e\Big(\sum_i W_i(n+id)\Big)
+ \sum_j F_j(n+a_j)\longrightarrow0\qquad(n\to\infty)                    \tag{1}
 $$
-exist for all positive integers $d$. Then for each $\epsilon>0$ there is $M$ with
-$$
- |C(d)|\ge 1-2\epsilon\qquad (d\ge1,\ (d,M)=1).                       \tag{3}
-$$
-Indeed $|C(1)|=1$, excluding identically vanishing correlations. The theorem gives a uniform periodic $\epsilon$-approximant transforming under multiplication by units by a Dirichlet character. Take $M$ a common multiple of its period and the character modulus. A generalized limit on the given subsequence agrees with the displayed limits.
-
-Apply this first with $W_i=F_i$. We recall the cube argument from the [finite-support problem, §5](PROOF.md). Put $Q=k!\prod_{p\le2^{k-1}}p$. Then
-$$
- \Delta_Q^k F_j(n)\to_{\rm L}0\qquad(0\le j<k).                       \tag{4}
-$$
-Indeed put $r_i=Q/(j-i)$ for $i\ne j$. For all subsets $S$ of these other indices, make $d_S=d+\sum_{i\in S}r_i$ positive and coprime to $M$ simultaneously. This is possible by CRT: small primes divide every $r_i$ and at each larger prime at most $2^{k-1}$ residues are forbidden. The phases
-$$
- e\Big(\sum_\ell F_\ell(n-\sum_{i\in S} i r_i+\ell d_S)\Big)
-$$
-have limiting logarithmic $L^2$ distance at most $2\sqrt\epsilon$ from suitable unit constants, since fixed translations preserve the averages. Multiply with alternating signs $(-1)^{k-1-|S|}$ in the exponent. All indices but $j$ cancel by toggling their membership in $S$; the surviving phase is $e(\Delta_Q^{k-1} F_j(n+jd))$. Comparing with its translate by $Q$ and removing the fixed translation gives limiting upper $L^2$ distance of $e(\Delta_Q^k F_j(n))$ from 1 at most $2^{k+1}\sqrt\epsilon$. This proves (4) by arbitrariness of $\epsilon$ and of the starting cutoff sequence from which we selected the subsequence.
-
-## 3. Removing prime-power corrections
-
-Fix $F=F_j$ and a prime $p$. Write $A(v)=F(p^{v+1})-F(p^v)$ for $v\ge0$. Then $A(v_p(n))=F(pn)-F(n)$, so (4) gives $\Delta_Q^k A(v_p(n))\to_{\rm L}0$ with the difference taken in $n$: use $\Delta_{pQ}^k$ at $pn$, a finite sum of translates of $\Delta_Q^k$. Every finite valuation pattern at positive arguments occurs on a progression of positive logarithmic density. Hence
-$$
- \Delta_Q^k A(v_p(n))=0\qquad(n\ge1).                                 \tag{5}
-$$
-In particular for $p\nmid Q$ and $p>k$ the value at any multiple of $p$ equals $A(0)$ by the next $k$ steps. For any $p$, put $b=v_p(Q)$ and restrict (5) to $n=Qt$; the sequence $A(b+v_p(t))$ has vanishing $k$-th difference. Its translate by any $p^h>k$ agrees for $t=1,\ldots,k$ and hence everywhere. Thus $A(v)$ is constant for $v\ge b+h$.
-
-Define $U_j$ to be completely additive with value at each prime the corresponding eventual increment. Then $F_j=U_j+V_j$ with $V_j$ periodic additive: only finitely many primes need corrections, and the correction is eventually constant on their powers. For completely additive inputs there is no correction. This construction is linear and removes any periodic additive input (if $L=p^b L'$ is a period, $p\nmid L'$, the value at $L p^w$ is constant in $w\ge0$ but equals $F(p^{b+w})+F(L')$).
-
-Taking $D$ divisible by $Q$ and all periods gives $\Delta_D^k U_j(n)\to_{\rm L}0$; restricting to $Dn$ and using complete additivity yields
-$$
- \Delta^k U_j(n)\to_{\rm L}0.                                          \tag{6}
-$$
-Consequently the periodic function $\sum_j V_j(n+j)$ has identically vanishing $k$-th difference by (1). After multiplication by a fixed positive integer it is constant. Indeed for a period $L$ the gcd over $\mathbb Q[X]$ of $(X-1)^k$ and $X^L-1$ is $X-1$; clear the denominators in Bézout's identity. Multiply the $U_j$ temporarily by that same integer, denoting the new completely additive functions by $W_j$. Thus $\sum W_j(n+j)$ converges **pointwise** to a constant $c\in\mathbb T$.
-
-## 4. All lengths: the moment reduction
-
-We show that, for some single integer $N\ge1$, the completely additive $H_j=N U_j$ satisfy
+in the circle. Then
 $$
  \begin{gathered}
- \sum_j H_j(n+j)\longrightarrow0\quad\text{pointwise},\\
- G_0:=\sum_j H_j=0\quad\text{identically},\qquad
- \Delta^m G_m(n)\to_{\rm L}0,\quad G_m:=\sum_j j^m H_j
-       \qquad(1\le m<k).
- \end{gathered}\tag{7}
+ F_j(n)=\tau_j\log n+V_j(n),\qquad
+ \tau_j\in\mathbb R,\qquad \sum_j\tau_j=0,\\
+ \sum_j V_j(n+a_j)=0\quad(n\ge1),
+ \end{gathered}                                                        \tag{2}
 $$
-In particular $G_1(n)=\sigma\log n$ for some real $\sigma$ if $k\ge2$, by the following input, also used below:
-$$
- \text{completely additive }J,\quad \Delta J(n)\to_{\rm L}0
- \quad\Longrightarrow\quad J(n)=s\log n\ \ (s\in\mathbb R).             \tag{8}
-$$
-This is [Kátai–Phong, *Multiplicative functions with small increments* (2017), Theorem B, p.107](https://ac.inf.elte.hu/Vol_046_2017/doi/105_46.pdf#page=3) for $B=1$, applied to $e(J)$: boundedness converts the probability limit into their harmonic absolute-mean estimate. We are **not** applying a theorem about ordinary complex higher differences of $e(J)$ to circle differences of $J$.
+with periodic additive $V_j$. For completely additive inputs every $V_j$ vanishes. Conversely (2) implies (1).
 
-For the proof of (7), from any cutoff sequence pass to one on which the laws of the arrays $(W_j(n+t))_{j,t\ge0}$ (with $0\le j<k$) converge, using compactness. By (6), the limiting array is almost surely $(P_j(t))$, with circle-valued polynomials of degree $<k$, meaning real polynomials reduced modulo one. Indeed a sequence with zero $k$-th difference is given by its first $k$ Newton coefficients, which we may lift to real numbers. Thus
-$$
- K(t,d):=\sum_j P_j(t+jd)
-$$
-is also polynomial of total degree $<k$ mod one, for nonnegative integers $t,d$. By stationarity, $K(t,d)$ has the law of $K(0,d)$.
+[Kátai (1991), p.249](https://acta.bibl.u-szeged.hu/15311/1/math_055_fasc_003_004_249-268.pdf#page=1) proposed this asymptotic question for completely additive functions at arbitrary distinct shifts, crediting Wirsing for two terms. Circle-valued completely additive functions lift to real completely additive functions by choosing lifts at primes. [Hao–Kátai–Phong (2014), Conjecture 5.2, p.273](https://ac.inf.elte.hu/Vol_043_2014/doi/267_43.pdf#page=7) ask it for consecutive shifts and ordinary additive functions. These formulations are both covered. The earlier four-term theorem of Kátai and three-term theorem of [Styer (1991), pp.269–270](https://acta.bibl.u-szeged.hu/15312/1/math_055_fasc_003_004_269-286.pdf#page=1) concern **exact** congruences. Our hypothesis is neither exact congruence nor convergence of a real lift.
 
-We claim that for one fixed integer $L\ge1$ depending only on $k$, $L K(0,d_0)$ is deterministic for every $d_0\ge0$. Use two parameters. Put $R=(k^2)!$, $a_i=1+i R$, $A=\prod_i a_i$, $b_\ell=R(1+\ell A)$ for $0\le i,\ell<k$. The pairs $(a_i,b_\ell)$ are primitive. Tensor-product Lagrange interpolation at $(0,0)$ from this grid, for polynomials of degree $<k$ in each variable, has fixed rational weights $c_{i\ell}/L$ with $c_{i\ell}\in\mathbb Z$.
+Pad the input with zeros and use positions $0,\ldots,k-1$. Write $E$ for forward shift in an integer variable, $\Delta_h=E^h-1$, $\Delta=\Delta_1$. A limit in logarithmic probability (denoted $\to_{\rm L}$) uses weights proportional to $1/n$ up to $X$ as $X\to\infty$. Convergence to zero in this sense is preserved by a fixed shift or positive integral dilation by comparison of reciprocals.
 
-Given (3) for the $W_j$, choose $h,g>0$ so that all $d_{i\ell}=d_0+a_i h+b_\ell g$ are coprime to $M$. Each prime $p\le k^2$ forbids just one value of $h\bmod p$, since all pairs reduce to $(1,0)$. At a larger prime at most $k^2$ affine lines in $\mathbb F_p^2$ are forbidden, by primitivity, so again there is a choice. Use CRT. Applying interpolation before reducing modulo one, to the polynomial in $x,y$ formed by substituting $d=d_0+x h+y g$, gives
-$$
- L K(0,d_0)=\sum_{i,\ell} c_{i\ell} K(0,d_{i\ell})\quad\text{in }\mathbb T. \tag{9}
-$$
-Every $e(K(0,d_{i\ell}))$ is within $2\sqrt\epsilon$ in $L^2$ of a constant by (3). Thus the $L^2$ distance of the phase on the left of (9) from a constant is at most $2\sqrt\epsilon\sum_{i,\ell} |c_{i\ell}|$. Letting $\epsilon\downarrow0$ proves determinism.
+The main step is a finite linear dependence principle (§3). Its proof uses an auxiliary stationary process and primes, but the resulting identities are exact and have finite support. They turn approximate first and second difference equations into dilation equations with a contracting inverse. This permits induction on the length without assuming any higher-order Elliott conjecture.
 
-Write $c_d$ for the deterministic values just obtained. Then $L\sum W_j(n)$ tends in logarithmic probability along this subsequence to $c_0$. Replacing $n$ by $qn$ preserves this for any fixed positive integer $q$ (the tail from $X$ to $qX$ has bounded harmonic weight). By complete additivity $L\sum W_j(q)=0$ for every $q$, hence $c_0=0$. Similarly, for $d=q>0$ use the dilation by $q$:
+## 2. From prime constraints to polynomial sequences
+
+We prove a stationary lemma. Fix the number of positions $r\ge1$, and put
 $$
- L\sum W_j(qn+jq)=L\sum W_j(n+j),
+ B=\prod_{p\le 2^{r-1}}p,\qquad Q=r!\, B.
 $$
-so $c_q=c_1=Lc$. The polynomial $L K(0,d)$ has degree $<k$ modulo one, so equality at $d=1,\ldots,k$ to the same constant implies equality at $d=0$ by the $k$-th difference identity. Hence $Lc=0$ and
+Let $(X_j(t),Z)_{0\le j<r,\ t\in\mathbb Z}$ have a law invariant under advancing the sequences by one and replacing $Z$ by $Z+1$, with circle-valued $X_j$ and $Z$ Haar distributed on the profinite integers. Thus residues of $Z$ at distinct primes are independent uniform variables, but we require no independence from the sequences. Put
 $$
- L K(t,d)=0\quad\text{almost surely for all nonnegative }t,d.          \tag{10}
+ R_d(t)=\sum_{j=0}^{r-1}X_j(t+jd).
+$$
+Suppose that for each prime $p$ some fixed $\lambda_p\in\mathbb T$ satisfies
+$$
+ \Pr(Z+t\equiv0\bmod p,\ R_p(t)\ne\lambda_p)\le C/p^2                 \tag{3}
+$$
+for all $t$, with a common $C$. Then almost surely
+$$
+ \Delta_Q^r X_j(t)=0\qquad(0\le j<r,\ t\in\mathbb Z).                  \tag{4}
 $$
 
-To extract (7), lift $P_j(x)$ to $\sum_{r<k}u_{jr}x^r$. By (10) the real polynomial $L\sum P_j(t+jd)$ takes integer values at the integer grid $0\le t,d<k$, so all its ordinary coefficients are rational with denominator dividing a fixed integer depending only on $k$, by grid interpolation. Its coefficient at $t^{r-m}d^m$ is $L\binom rm\sum_j j^m u_{jr}$ for $m\le r<k$. Clearing also the finitely many binomial factors, and using that $\Delta^m x^r$ vanishes for $r<m$ and has integer value at 0 otherwise, gives (7) in this limiting law after a fixed further multiplication. These multipliers are independent of the subsequence, proving (7) on the full sequence.
+### 2.1. Discarding the congruence on a subsequence of prime blocks
 
-## 5. Removing bounded torsion and one-function recurrences
-
-If a completely additive $U$ satisfying (6) is logarithmic after multiplication by a positive integer $m$, it was logarithmic already. Indeed if $mU=s\log n$, then $J=U-(s/m)\log n$ has $mJ=0$ and $\Delta^k J\to_{\rm L}0$. With $D=m k!$, expand $E^D=(1+\Delta)^D$: all $\binom D\ell$ for $1\le\ell<k$ are divisible by $m$, and terms with $\ell\ge k$ tend to zero in logarithmic probability. Thus $\Delta_D J\to_{\rm L}0$; sampling $Dn$ gives $\Delta J\to_{\rm L}0$. Now (8) applies, and a finite-valued logarithm is identically zero. Here and below $t\log n=0$ mod one for all $n$ forces $t=0$ by taking consecutive differences.
-
-We will use a pointwise lemma: if $U$ is completely additive and $P(E)U(n)\to0$ in $\mathbb T$ for a nonzero $P\in\mathbb Z[X]$ with $P(1)=0$, then some positive integer multiple of $U$ is logarithmic.
-
-First, for each $q\ge1$ let $P_q(X)$ be the resultant of $P(Y)$ and $X-Y^q$ in $Y$. Its roots are the $q$-th powers of those of $P$, counted with multiplicity; $P_q(Y^q)$ is divisible by $P(Y)$ over $\mathbb Q$, and $P_q(1)=0$. After clearing denominators this gives $m_q P_q(E^q)U\to0$, and hence $m_q P_q(E)U\to0$ by restriction to $qn$. We may remove any initial $X$-power from $P$ before this argument, as that just shifts the convergence. The common roots of the $P_q$ then consist only of 1. Indeed any common root occurs as a power of one fixed nonzero root infinitely often, hence is a root of unity; taking $q$ divisible by the orders of all root-of-unity roots leaves only 1 among such images. A finite gcd and Bézout over $\mathbb Q$ yield $m\Delta^r U\to0$ for fixed $m,r\ge1$.
-
-Write $J=mU$. For $r=1$ use (8). Otherwise put $b=r-1$ and take a real lift $T(n)$ of $\Delta^b J(n)$ with $T(n+1)-T(n)\to0$, by choosing successive increments in $[-1/2,1/2)$. Since $J(2n)=J(n)+J(2)$,
+This is a version of the prime-residue entropy argument of [Tao–Teräväinen, §3](https://arxiv.org/pdf/1708.02610#page=15). For $H=2^m$ let $\mathcal P_m$ be the primes in $[H,2H)$, $Z_m$ their residue vector and $Z_{<m}$ the earlier vectors. Fix $0<\eta<1/2$, round each $X_j(t)$ to a finite alphabet within $\eta/(4r)$ and take the rounded block $Y_m$ at $1\le t\le 2rH$. Use natural logarithms and set
 $$
- T(n)-\sum_{i=0}^{b}\binom bi T(2n+i)
+ h_m=H^{-1}\mathsf H(Y_m\mid Z_{<m}),\qquad
+ I_m=I(Y_m;Z_m\mid Z_{<m}).
 $$
-is integer-valued. Its increments tend to zero, so it is eventually a constant $z$. Thus
+By conditional subadditivity over the two halves of $Y_{m+1}$ and stationarity (the translation of all conditioning residues is bijective),
 $$
- T(x)=2^{-b} T(\lfloor x/2\rfloor)-2^{-b}z+o(1)
-$$
-for integers $x\to\infty$, and $T(x)\to-z/(2^b-1)$ by contraction. Hence $(2^b-1)\Delta^b J\to0$ and downward induction proves the lemma. In this and the following contractions, an identity after subtracting the fixed point of the form $u(n)=\sum c_i u(\lfloor n/d_i\rfloor)+o(1)$ with $d_i>1$ and $\sum|c_i|<1$ first gives boundedness by induction and then convergence to zero by taking the upper limit of $|u|$.
-
-Return to (7). Modulo functions $s\log n$, we have the two relations $\sum_j H_j=\sum_j j H_j=0$ (with the second vacuous if $k=1$). For at most three nonzero positions, the $H_j$ therefore have the form
-$$
- m H_j=b_j U+s_j\log n,\qquad b_j\in\mathbb Z,\quad s_j\in\mathbb R,      \tag{11}
-$$
-for one completely additive $U$ and fixed $m>0$: solve the two linear equations for any two positions after multiplying by their separation. This form also holds for the proportional inputs of §1 by linearity of the prime-power reduction. If some positive integer multiple of $U$ is logarithmic, so are multiples of all $H_j$. Otherwise $\sum b_j=\sum s_j=0$ by $G_0=0$. Unless all $b_j$ vanish, the first line of (7) gives $P(E)U\to0$ for $P(X)=\sum b_j X^j$, since the logarithmic terms sum to $o(1)$. The pointwise lemma applies. In all cases the torsion argument now shows every $U_j$ logarithmic.
-
-## 6. The four-term lifting argument
-
-If the four positions are $0,d,2d,3d$, sample the first line of (7) at $dn$ and use $G_0=0$ and complete additivity. This gives the same pointwise hypothesis on four **consecutive** shifts for the completely additive $H_{id}$. We can reapply §§2–4 with $k=4$, so relabel after a fixed further multiplication. By (7) and (8) we can add logarithms to positions 0 and 1, opposite in sign, so that both $\sum H_i$ and $\sum iH_i$ are identically zero. This preserves all the limits in (7). Thus
-$$
- (H_0,H_1,H_2,H_3)=(A,-2A+B,A-2B,B)
-$$
-for completely additive $A,B$. Since $G_3-3G_2=6B$, (7) gives $6\Delta^3 B\to_{\rm L}0$. Multiplying by 6 once more, we have
-$$
- \Delta^2 V(n)\to0\quad\text{pointwise},\qquad V(n)=A(n)+B(n+1),
- \qquad \Delta^3 B(n)\to_{\rm L}0.                                     \tag{12}
-$$
-Put $D(m)=B(m+1)-B(m)$ and $\theta(n)=D(2n+1)$. Compare $\Delta_2^2 V(2n)$, which tends to zero, with $\Delta^2 V(n)$. Their difference is $-\Delta^2\theta(n)$, because $A(2n)=A(n)+A(2)$ and $B(2n+1)-B(n+1)=B(2)-\theta(n)$. Hence
-$$
- \Delta^2\theta(n)\longrightarrow0\quad\text{pointwise}.               \tag{13}
+ h_{m+1}\le h_m-H^{-1} I_m,\qquad \sum_m H^{-1} I_m<\infty.
 $$
 
-The exact dilation identities $D(m)=\sum_{j=0}^{q-1}D(qm+j)$ give
+For $p\in\mathcal P_m$, mark $u=1,\ldots,H$ if the rounded sum for $R_p(u)$ has distance $>\eta/2$ from $\lambda_p$. The block reveals these marks. They specify $J_p$ distinct residues $-u\bmod p$, where $J_p$ counts marks. Under the actual law the probability that $Z\bmod p$ lies in this random set is at most $CH/p^2\le C/p$, by (3). If the residue were a fresh uniform value independent of the block, the probability would be
 $$
- \theta(n)=D(6n+3)+D(6n+4)+D(6n+5)=\theta(3n+1)+D(3n+2).
+ \mathbb E J_p/p\ \ge\ \tfrac12\,\Pr(\|R_p(0)-\lambda_p\|>\eta).
 $$
-Taking $n=2t+1,4t$ respectively gives
+Independence of the residue coordinates and conditional entropy subadditivity give $I_m\ge\sum_{p\in\mathcal P_m} I(Y_m;Z\bmod p\mid Z_{<m})$. Each summand is relative entropy against the joint law keeping $(Y_m,Z_{<m})$ but replacing the residue with an independent uniform one. By Pinsker's inequality,
 $$
- \begin{aligned}
- \theta(2t+1)&=\theta(6t+4)+\theta(3t+2),\\
- \theta(4t)&=\theta(12t+1)+\theta(3t)-\theta(6t+1),
- \end{aligned}                                                          \tag{14}
+ I_m\ \ge\ 2\sum_{p\in\mathcal P_m}
+ \left(\tfrac12\Pr(\|R_p(0)-\lambda_p\|>\eta)-C/p\right)_+^2 .
 $$
-where $D(6t+2)=D(3t+1)-D(6t+3)$ in the second line.
+Since $|\mathcal P_m|/H\asymp1/m$, the average over the block of the probabilities on the right has lower limit zero, by Cauchy–Schwarz. Taking arbitrarily small $\eta$ shows that along some $H\to\infty$
+$$
+ \frac1{|\mathcal P_m|}\sum_{p\in\mathcal P_m}
+     \mathbb E |e(R_p(0)-\lambda_p)-1|^2\longrightarrow0.
+$$
+In particular, by stationarity, for
+$$
+ b(d)=\|e(\Delta_Q R_d(0))-1\|_{L^2},
+$$
+the block averages of $b(p)^2$ tend to zero on that subsequence.
 
-Take a real lift $T(n)$ of $\theta(n)$ with $\Delta^2 T(n)\to0$, by lifting initial values and recursively taking the second differences in $[-1/2,1/2)$. Write $u(n)=\Delta T(n)$. Then $u(n+1)-u(n)\to0$. The left side minus the right side of the first line of (14), evaluated with $T$, is integer-valued with second differences tending to zero, so is eventually $at+b$ with $a,b$ integers. Taking first differences gives
-$$
- 2u(2t)-6u(6t)-3u(3t)=a+o(1).
-$$
-Since bounded changes of the argument of $u$ cost $o(1)$, this implies
-$$
- u(x)=\tfrac13 u(\lfloor x/3\rfloor)-\tfrac12 u(\lfloor x/2\rfloor)-a/6+o(1).
-$$
-The absolute coefficient sum is $5/6$, so $u(x)\to-a/7$.
+### 2.2. Transfer to coprime steps
 
-Now $S(n)=7T(n)+an$ lifts $7\theta(n)$ and satisfies $S(n+1)-S(n)\to0$. Both discrepancies in (14) evaluated with $S$ are integers with increments tending to zero, hence eventually constants $c_1,c_2$. Compare the second identity at $t$ with the first at $2t$, replacing arguments differing by bounded amounts at cost $o(1)$. Subtracting gives
+Put $W=\prod_{p<w}p$. Along the same dyadic subsequence,
 $$
- 2 S(6t)-S(3t)=c_2-c_1+o(1).
+ \lim_{w\to\infty}\limsup_H
+ \operatorname{Avg}_{H\le d<2H,\ (d,W)=1} b(d)^2=0.                    \tag{5}
 $$
-Thus $S(x)=S(\lfloor x/2\rfloor)/2+(c_2-c_1)/2+o(1)$, so $S(x)\to c_2-c_1$ and $7D(2n+1)\to0$ in the circle.
+Indeed $b(d)^2=2-2\Re\int\prod_j f_j\circ T^{jd}$, with $T$ the invertible stationary shift and $f_j=e(\Delta_Q X_j(0))$. Use [Frantzikinakis–Host–Kra, *The polynomial multidimensional Szemerédi theorem along shifted primes*, Proposition 3.6, p.10](https://sites.math.northwestern.edu/~kra/papers/primes-poly.pdf#page=10). For each unit $a$ modulo $W$ it permits replacing
+$$
+ \frac{\varphi(W)}{W}\,\mathbf1_{\mathbb P}(Wn+a)\log(Wn+a)
+$$
+by 1 against these products at $d=Wn+a$, in averages from $1$ to $N$, with maximal $L^2$ error over $a$ tending to zero as first $N\to\infty$, then $w\to\infty$. Integrate, subtract the two initial intervals giving the dyadic range and average over unit residues. For fixed $W$ rounding endpoints has negligible effect; the resulting prime weight is $(\log p)/H$, asymptotically the uniform prime weight on this block by the prime number theorem. This proves (5).
 
-For even $m$, both $m-1$ and $m+1$ are odd. Using $\Delta^2 D(m-1)\to_{\rm L}0$ from (12), we conclude $14D(m)\to_{\rm L}0$ on all integers. By (8), $14B$ is logarithmic. Equation (12) now gives $\Delta^2(14A)\to0$ pointwise; the one-function lemma shows a multiple of $A$ logarithmic as well. Undoing the finite multiplications and logarithmic adjustments by §5 proves that all the original completely additive parts $U_j$ are logarithmic.
+### 2.3. A randomized cube with a fixed final step
 
-Finally, in each proved case write $U_j(n)=\tau_j\log n$. The identity $G_0=0$ in (7) forces $\sum_j\tau_j=0$ in $\mathbb R$. Hence $\sum_j V_j(n+j)$ tends to zero and is periodic, so vanishes everywhere. This proves (2).
+Fix $j$. For integers $c_i$ indexed by $i\ne j$, put $h_i=(j-i)c_i$. The elementary cube cancellation gives, for any integer $d$,
+$$
+ \left\|e\left(\left(\prod_{i\ne j}\Delta_{h_i}\right)\Delta_Q X_j(0)\right)-1\right\|_{L^2}
+ \ \le\ \sum_{S\subseteq\{i:i\ne j\}} b\left(d+\sum_{i\in S}c_i\right).     \tag{6}
+$$
+Indeed form the alternating sum of $\Delta_Q R_{d+\sum_{i\in S}c_i}(-\sum_{i\in S}i c_i)$. Toggling $i$ cancels its contribution; for $j$ this is the product of differences based at $jd$. Apply the triangle inequality for products of phases and stationarity.
+
+For $w$ large enough that $B\mid W$, choose $a_i$ independently uniformly among the representatives in $[0,W)$ of multiples of $B$ mod $W$. Expand each factor in a product of $r-1$ copies of $\Delta_Q$ via
+$$
+ \Delta_Q=\Delta_{(j-i)a_i+Q}-E^Q\Delta_{(j-i)a_i}.
+$$
+Each term, apart from a sign and a translation, is as on the left of (6) before taking phases, with the extra final $\Delta_Q$ retained and with
+$$
+ c_i=a_i+\epsilon_i Q/(j-i),\qquad \epsilon_i\in\{0,1\}.
+$$
+For **each term separately** the $c_i$ are still independent uniform multiples of $B$ modulo $W$. Conditional on the $c_i$, choose $d\bmod W$ uniformly among residues for which **all** $d+\sum_{i\in S}c_i$ are units. This is possible: at primes dividing $B$ only zero is forbidden for $d$, and at larger primes at most $2^{r-1}<p$ residues are forbidden. Every corner is marginally uniform among the units modulo $W$. Indeed simultaneous multiplication of the $c_i$ and $d$ by any unit preserves this joint law, and the units act transitively on themselves.
+
+Choose $d$ uniformly in $[H,2H)$ with its given residue. For fixed $w$, each corner step therefore averages $b$ as the uniform coprime average up to $o_{H\to\infty}(1)$: its offset is bounded in terms of $w,r$, and each residue contains $H/W+O(1)$ representatives. By (5), Cauchy–Schwarz and (6), the expected $L^2$ bound for each term goes to zero in the indicated order. Summing the bounds by the same phase triangle inequality (translations cost nothing), the left side for $\Delta_Q^r X_j(0)$ is zero, since the full expanded difference is fixed, independent of the random choices. This includes the empty product when $r=1$. Stationarity and countability give (4).
+
+## 3. A finite linear dependence principle
+
+Keep $r,Q$ as in §2. Introduce formal variables $x_{j,t}$ for $0\le j<r,\ t\in\mathbb Z$, and $y_d$ for positive integers $d$. Use the relations
+$$
+ \sum_{j=0}^{r-1} x_{j,d(m+j)}=y_d\qquad(m\in\mathbb Z,\ d\ge1).          \tag{7}
+$$
+If integers $c_a$ of finite support on the positive integers satisfy
+$$
+ \sum_a c_a a^\ell=0\qquad(0\le\ell<r),
+$$
+then
+$$
+ \sum_a c_a y_{Qa}=0                                                  \tag{8}
+$$
+is a **finite integer linear combination** of (7).
+
+First prove (8) for any assignment of circle values satisfying (7). Take a uniformly sampled integer $n\in[1,N]$ and a subsequential limiting law of the arrays $x_{j,n+t}$ together with $n$ in the profinite integers. By compactness such a law exists, is stationary by the negligible boundary, and has Haar residue marginal. On $Z+t\equiv0\bmod d$ we have $R_d(t)=y_d$ almost surely for every $d$, since these closed constraints hold at the finite stage. In particular (3) holds with $C=0$. By (4) each $X_j(Qs)$ is a polynomial of degree $<r$ in integer $s$ modulo one: choose real lifts of its first $r$ Newton coefficients. Condition on $Z$ divisible by every $Qa$ in (8), an event of positive probability. On that event $y_{Qa}=\sum_j X_j(Qaj)$ for every such $a$, so (8) follows by polynomial annihilation.
+
+Now take the free abelian group on all the variables modulo the subgroup generated by (7). If the left side of (8) were nonzero there, some homomorphism of that group to $\mathbb T$ would detect it. Indeed map its cyclic subgroup nontrivially into $\mathbb T$, and extend one generator at a time, solving any necessary multiplication equation by divisibility of $\mathbb T$. This would contradict the circle assignment result. Membership in the generated subgroup proves the asserted finite identity. No control on the size of this identity is needed.
+
+## 4. Two pointwise dilation deductions
+
+Let $A_0,\ldots,A_{r-1}$ be completely additive into $\mathbb T$ and write
+$$
+ U(n)=\sum_j A_j(n+j),\qquad G(n)=\sum_j A_j(n).
+$$
+We prove:
+$$
+ \begin{array}{ll}
+ \Delta U(n)\to0 &\Longrightarrow\ G(n)=s\log n\text{ for some real }s;\\[2mm]
+ \Delta^2 U(n)\to0 &\Longrightarrow\ b\Delta U(n)\to0
+                   \text{ for some positive integer }b .
+ \end{array}                                                         \tag{9}
+$$
+Both hypotheses concern **pointwise** convergence. Call a sequence slow if its first difference tends to zero; changing its argument by any fixed bounded amount costs $o(1)$.
+
+### 4.1. Transferring the finite identities
+
+Fix any coefficients in (8) and choose a finite representation by (7). Let $L$ be a common multiple of all $d$ occurring in it and of the $Qa$ in (8). Write $N=L\lfloor n/L\rfloor$. Only finitely many arguments are used, so for all large $n$ they are positive.
+
+If $U$ is slow, substitute $x_{j,t}=A_j(N+t)$. The left side of (7) becomes exactly
+$$
+ G(d)+U(N/d+m)=G(d)+U(\lfloor n/d\rfloor)+o(1).
+$$
+Consequently
+$$
+ \sum_a c_a\big[G(a)+U(\lfloor x/a\rfloor)\big]\longrightarrow0
+ \qquad (x\to\infty),                                                \tag{10}
+$$
+where $x=\lfloor n/Q\rfloor$ takes all large integer values and the $G(Q)$ term cancels.
+
+If instead $v=\Delta U$ is slow, substitute $x_{j,t}=\Delta_L A_j(N+t)$. The left side of (7) is now
+$$
+ \Delta_{L/d} U(N/d+m)=(L/d)v(\lfloor n/d\rfloor)+o(1).
+$$
+This gives
+$$
+ \sum_a c_a\frac L{Qa}\,v(\lfloor x/a\rfloor)\longrightarrow0.         \tag{11}
+$$
+In both arguments the replacement errors remain $o(1)$ because the identity is finite and fixed before $n\to\infty$.
+
+### 4.2. Real lifts and contraction
+
+Let $S_q T(x)=T(\lfloor x/q\rfloor)$ for integer $q\ge2$, with small initial values immaterial. A slow circle sequence has a slow real lift by taking successive differences in $[-1/2,1/2)$. For such a lift $T$ any fixed integer polynomial in $S_q$ applied to $T$ is still slow. If its residue modulo one converges, the real sequence converges: the nearest integer to its difference from a fixed lift of the limit is eventually constant by slowness.
+
+We use the elementary implication for real sequences
+$$
+ (S_q-\rho)u(x)\to c,\quad \rho>1
+ \quad\Longrightarrow\quad u(x)\to c/(1-\rho).
+$$
+Indeed after subtracting the fixed point, $u(x)=\rho^{-1}u(\lfloor x/q\rfloor)+o(1)$, first giving boundedness by induction and then zero upper limit of the absolute value. Iterate this for products of factors.
+
+In (11) take $a=2^i$ for $0\le i\le r$ with coefficients $c_{2^i}=[z^i]\prod_{\ell=0}^{r-1}(z-2^\ell)$. They satisfy the annihilation requirements of §3. With $M=L/(Q2^r)$, (11) is
+$$
+ M\prod_{\ell=0}^{r-1}(S_2-2^{\ell+1})v\longrightarrow0\quad\bmod 1.
+$$
+The same expression on a slow real lift tends to an integer. Contraction through all factors shows that the lift tends to a rational number. Clearing its denominator proves the second part of (9).
+
+### 4.3. The root at one
+
+For (10) take $a=q^i$ with coefficients from $P_q(z)=\prod_{\ell=0}^{r-1}(z-q^\ell)$. The term involving $G$ is fixed, so $P_q(S_q)T$ converges in $\mathbb R$ for a slow real lift $T$ of $U$. Contracting through all factors except $S_q-1$ shows that
+$$
+ T(qn)-T(n)\longrightarrow b_q\in\mathbb R
+$$
+for every $q\ge2$. The same holds for the increments by $\log q$ of $f(t)=T(\lfloor e^t\rfloor)$ as $t\to\infty$, by slowness. Let $a=\log 2$ and smooth by $g(t)=a^{-1}\int_0^a f(t+u)\,du$. Then $g(t+\log q)-g(t)\to b_q$, whereas writing this difference as
+$$
+ \frac1a\int_0^{\log q}\big(f(t+a+u)-f(t+u)\big)\,du
+$$
+gives limit $b_2\log q/a$. Thus $b_q=s\log q$ with a common real $s$.
+
+It follows that $T(\lfloor x/d\rfloor)-T(x)\to-s\log d$ for every fixed $d$. Equation (10) now shows that the completely additive $G(d)-s\log d$ is killed by every integer relation of §3, in particular by the $r$-th forward difference at each positive integer. It is therefore given by some real polynomial $P$ of degree $<r$ reduced modulo one. For fixed $q\ge1$, $P(qt)-P(t)-P(q)$ is integer-valued at all positive integers $t$ by complete additivity, hence also at $t=0$ by finite differences. This gives $P(q)\in\mathbb Z$ for every $q$, proving the first part of (9).
+
+## 5. Descending the number of terms
+
+Suppose $\Delta U\to0$ for $U$ as in (9). We claim **some fixed positive integer multiple of each $A_j$ is logarithmic**. This follows by induction on $r$. For $r=1$ it is the first part of (9). In general that part gives $\sum_j A_j(n)=s\log n$. Subtract $s\log n$ from $A_0$; the hypothesis persists and the modified sum of functions is zero. Hence the modified $U$ is $\Delta W$, where $W(n)$ is a sum at the $r-1$ consecutive positions with completely additive coefficients
+$$
+ D_i=\sum_{j>i} A_j\qquad(0\le i<r-1).
+$$
+Thus $\Delta^2 W\to0$. By the second part of (9), $\Delta(bW)\to0$ for some integer $b>0$. Apply induction to $bW$. Recovering the $A_j$ by differences of the tail sums, and restoring the logarithm, proves the claim.
+
+## 6. Ordinary additivity and removal of torsion
+
+Return to (1). Sample $n$ with the harmonic weights through $X$ and pass to any subsequential limiting law of $F_j(n+t)$ together with the residue coordinate $n$ in the profinite integers. Negative or zero arguments can be filled arbitrarily. The law is stationary with Haar residue marginal by translation of the harmonic weights. It satisfies (3) with $r=k$, $C=k$, and $\lambda_p=\sum_j F_j(p)$. Indeed if $p\mid n+t$ but $p^2$ divides none of $n+t+jp$, then
+$$
+ \sum_j F_j(n+t+jp)
+   =\sum_j F_j(p)+\sum_j F_j((n+t)/p+j),
+$$
+and the last sum tends to zero for each fixed $p,t$ by (1). The exceptional residue classes have total probability at most $k/p^2$. Thus (4) and compactness give
+$$
+ \Delta_Q^k F_j(n)\to_{\rm L}0 \qquad\text{for each }j,                \tag{12}
+$$
+with $Q$ from §2 for $r=k$.
+
+Fix $F=F_j$. For each prime $p$, write $A(v)=F(p^{v+1})-F(p^v)$ for $v\ge0$. Since $A(v_p(n))=F(pn)-F(n)$, (12) implies $\Delta_Q^k A(v_p(n))\to_{\rm L}0$ with differences in $n$: use $\Delta_{pQ}^k$ at $pn$, a finite sum of translates of $\Delta_Q^k$. Each finite pattern of exact valuations at positive arguments occurs on an arithmetic progression of positive logarithmic density. Hence
+$$
+ \Delta_Q^k A(v_p(n))=0\qquad(n\ge1).
+$$
+For $p\nmid Q$ with $p>k$ this means $A$ is constant, since at a multiple of $p$ the next $k$ steps all have valuation zero. For any $p$, put $b=v_p(Q)$ and take $n=Qt$; the sequence $A(b+v_p(t))$ has vanishing $k$-th difference. Its translate by $p^h>k$ agrees for $t=1,\ldots,k$, hence everywhere. Thus $A(v)$ is constant for $v\ge b+h$.
+
+Define $U_j$ to be completely additive with value at each prime the corresponding eventual increment. Then $F_j=U_j+V_j$ with $V_j$ periodic additive: only finitely many primes need corrections, and each correction is eventually constant on the powers of that prime. For completely additive inputs there is no correction. Taking $D$ divisible by $Q$ and all periods gives $\Delta_D^k U_j(n)\to_{\rm L}0$; restricting to $Dn$ and using complete additivity yields
+$$
+ \Delta^k U_j(n)\to_{\rm L}0.                                         \tag{13}
+$$
+By (1) and (13), $\sum_j V_j(n+j)$ is periodic with identically vanishing $k$-th difference. After multiplication by a fixed positive integer it is constant: for a period $L$, the gcd over $\mathbb Q[X]$ of $(X-1)^k$ and $X^L-1$ is $X-1$, so use Bézout and clear denominators. Thus the same multiple of $\sum_j U_j(n+j)$ tends pointwise to a constant, and §5 applies. We obtain $mU_j(n)=s_j\log n$ for some common positive integer $m$ and real $s_j$.
+
+Finally $J(n)=U_j(n)-(s_j/m)\log n$ is completely additive, $mJ=0$, and $\Delta^k J\to_{\rm L}0$. With $D'=m k!$, expand $E^{D'}=(1+\Delta)^{D'}$: all $\binom{D'}{\ell}$ for $1\le\ell<k$ are divisible by $m$, and higher difference terms tend to zero in logarithmic probability. Thus $\Delta_{D'}J\to_{\rm L}0$; sampling $D'n$ gives $\Delta J\to_{\rm L}0$. By [Kátai–Phong, *Multiplicative functions with small increments* (2017), Theorem B, p.107](https://ac.inf.elte.hu/Vol_046_2017/doi/105_46.pdf#page=3) with modulus 1 applied to $e(J)$, we have $J(n)=t\log n$ for some real $t$: boundedness converts the probability limit into their harmonic absolute-mean hypothesis. Since $mJ=0$, $mt\log n$ is integer-valued, and its consecutive differences tend to zero, forcing $t=0$.
+
+Therefore $U_j(n)=\tau_j\log n$. As a fixed multiple of $\sum_j U_j(n+j)$ converges, the corresponding multiple of $(\sum_j\tau_j)\log n$ converges modulo one. Comparing $n$ and $qn$ for each fixed positive integer $q$, and again using consecutive differences of the logarithm, proves $\sum_j\tau_j=0$ in $\mathbb R$. Now (1) gives $\sum_j V_j(n+j)\to0$; by periodicity the sum vanishes everywhere. This proves (2).
