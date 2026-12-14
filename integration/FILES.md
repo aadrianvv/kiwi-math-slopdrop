@@ -908,3 +908,18 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R409](../results/analysis-probability-and-optimization/r409-olevskii-uniform-fourier-homeomorphisms/PROOF.md)
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r409-olevskii-uniform-fourier-homeomorphisms/PROOF.md) — Primary
+
+## [R410](../results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/PROOF.md) — Primary
+- [`MINKOWSKI.md`](../results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/MINKOWSKI.md) — Supplement
+- [`SUPPORT.md`](../results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/SUPPORT.md) — Supplement
+
+## [R414](../results/analysis-probability-and-optimization/r414-percolation-polar-sets/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r414-percolation-polar-sets/PROOF.md) — Primary
+- [`CAPACITY.md`](../results/analysis-probability-and-optimization/r414-percolation-polar-sets/CAPACITY.md) — Supplement
+
+## [R416](../results/analysis-probability-and-optimization/r416-percolation-spectral-clustering/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r416-percolation-spectral-clustering/PROOF.md) — Primary
