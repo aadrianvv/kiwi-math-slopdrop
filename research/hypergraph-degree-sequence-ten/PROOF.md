@@ -6,7 +6,7 @@ Let $C_d=\{0,1\}^d\setminus\{0\}$. The degree sequences of simple hypergraphs on
 $$
  \mathscr Z^d=\sum_{v\in C_d}[0,v].
 $$
-[Bach, Eisenbrand and Pinchasi, Theorem 6 and end of §3](https://arxiv.org/pdf/2305.06732#page=11) give an integer point that is not a degree sequence for $d\ge98$ and ask whether their dimension is minimal. They also report computational experiments for $d\le9$. The following improves their upper bound to ten by a smaller instance of the same exposed-face method, adding a parity obstruction. We do **not** prove minimality.
+[Bach, Eisenbrand and Pinchasi, Theorem 6 and end of §3](https://arxiv.org/pdf/2305.06732#page=11) give an integer point that is not a degree sequence for $d\ge98$ and ask whether their dimension is minimal. They also report computational experiments for $d\le9$. A dimension-17 nonuniform hole already follows by combining [Liu's 16-vertex 3-uniform hole, Proposition 2.2 and Theorem 2.3](https://arxiv.org/pdf/1201.5989#page=2) with the one-vertex lift in [Bach–Eisenbrand–Pinchasi, Lemma 3](https://arxiv.org/pdf/2305.06732#page=11): expose with weights $(-3,1,\ldots,1)$, force the positive generators, and lift each 3-edge with the new vertex. The construction below improves this bound further, to ten, by a smaller instance of the exposed-face method with a parity obstruction. We do **not** prove minimality.
 
 **Theorem.** For every $d\ge10$, $\mathscr Z^d$ has a lattice point that is not a degree sequence.
 
