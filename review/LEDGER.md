@@ -32,8 +32,8 @@ AI proof verdicts are recorded for 308 ranked entries. These verdicts are indepe
 | 12 | P6a | [✓](../review/reports/r012.md#5-prior-work) | `VERIFIED` | full read | none | NO-EARLIER-MATCH — McDiarmid–Penman–Iliopoulos (Order 2018) give only non-sharp constants; scalar step is Harremoës–Topsøe 2001 | NONE-NEEDED (NONE) | 0 | [report](reports/r012.md) |
 | 13 | P16a | [✓](../review/reports/r015.md#5-prior-work) | `VERIFIED` | targeted read | none | NEW-EXTENSION — extends Erdős–Straus 1970 endpoints; Woett 2025 forum estimate contradicted; unread 5 Dec 2026 Guillabert–Camelo draft may overlap companion small-excess results | NONE-NEEDED (NONE) | 0 | [report](reports/r015.md) |
 | 14 | P4a | [✓](../review/reports/r020.md#5-prior-work) | `VERIFIED` | full read | none | NEW-EXTENSION — Mönch arXiv:2607.21374 Thm B (equivalent with o(1), H<1/2 only) | NONE-NEEDED (NONE) | 0 | [report](reports/r020.md) |
-| 15 | R194 | [✓](../review/reports/r194.md#5-prior-work) | `VERIFIED` | full read | none | NO-EARLIER-MATCH — Kazaniecki–Wojciechowski (2024), Cor. 1.1 and p. 902, give the square-root-logarithmic lower and logarithmic upper bounds. | NONE-NEEDED (NONE) | 0 | [report](reports/r194.md) |
-| 16 | P5e | [✓](../review/reports/r008.md#5-prior-work) | `VERIFIED` | full read | none | NO-EARLIER-MATCH — ABMP Thm 1.7 / Cor. 1.4 and Balka–Peres Thm 1.2 give the benchmarks 1/3 and 1/2; Q1.8 / Q1.10 still open | NONE-NEEDED (NONE) | 0 | [report](reports/r008.md) |
+| 15 | P5e | [✓](../review/reports/r008.md#5-prior-work) | `VERIFIED` | full read | none | NO-EARLIER-MATCH — ABMP Thm 1.7 / Cor. 1.4 and Balka–Peres Thm 1.2 give the benchmarks 1/3 and 1/2; Q1.8 / Q1.10 still open | NONE-NEEDED (NONE) | 0 | [report](reports/r008.md) |
+| 16 | R194 | [✓](../review/reports/r194.md#5-prior-work) | `VERIFIED` | full read | none | NO-EARLIER-MATCH — Kazaniecki–Wojciechowski (2024), Cor. 1.1 and p. 902, give the square-root-logarithmic lower and logarithmic upper bounds. | NONE-NEEDED (NONE) | 0 | [report](reports/r194.md) |
 | 17 | R195 | [✓](../review/reports/r195.md#5-prior-work) | `VERIFIED` | full read | base theorem only; no companion imported | NO-EARLIER-MATCH — targeted primary and public-repository comparisons; credited earlier partial results | NONE-NEEDED (NONE) | 0 | [report](reports/r195.md) |
 | 18 | P10a | [✓](../review/reports/r014.md#5-prior-work) | `VERIFIED` | full read | none | NO-EARLIER-MATCH — coefficient-one heuristic of ben-Avraham et al. 2003 Eq. (11); H(L) = expected number of Brown–Resnick extremal functions (Oesting–Schlather–Zhou Lemma 4.7) | PASS (THEOREM-CRITICAL) | 0 | [report](reports/r014.md) |
 | 19 | P4b | [✓](../review/reports/r024.md#5-prior-work) | `VERIFIED` | full read | none | NEW-EXTENSION — strict form of Molchan 2018 Prop. 1(a); Molchan arXiv:2509.10265 refutes only under an unproved strict-monotonicity assumption | NONE-NEEDED (NONE) | 0 | [report](reports/r024.md) |
@@ -67,12 +67,12 @@ AI proof verdicts are recorded for 308 ranked entries. These verdicts are indepe
 | 47 | R078 | - | - |  |  |  |  |  |  |
 | 48 | P4d | [✓](../review/PRIOR-WORK.md#novelty-p4d) | - |  |  |  |  |  |  |
 | 49 | R034 | - | - |  |  |  |  |  |  |
-| 50 | R197 | [✓](../review/reports/r197.md#5-prior-work) | `VERIFIED` | full read | none | NO-EARLIER-MATCH — Hall (1990) gives the upper exponent. Tenenbaum (2005), pp. 2–3, records the question and weaker lower estimates. | NONE-NEEDED (NONE) | 0 | [report](reports/r197.md) |
-| 51 | R106 | - | - |  |  |  |  |  |  |
-| 52 | P5f | [✓](../review/PRIOR-WORK.md#novelty-p5f) | - |  |  |  |  |  |  |
-| 52 | P10h | - | - |  |  |  |  |  |  |
-| 54 | R198 | [✓](../review/reports/r198.md#5-prior-work) | `VERIFIED` | full read | none | NO-EARLIER-MATCH — Korevaar’s Problem 9.12 and the 1996 off-boundary estimates; the square is nonsmooth. | NONE-NEEDED (NONE) | 0 | [report](reports/r198.md) |
-| 55 | P7b | [✓](../review/PRIOR-WORK.md#novelty-p7b) | - |  |  |  |  |  |  |
+| 50 | R106 | - | - |  |  |  |  |  |  |
+| 51 | P5f | [✓](../review/PRIOR-WORK.md#novelty-p5f) | - |  |  |  |  |  |  |
+| 51 | P10h | - | - |  |  |  |  |  |  |
+| 53 | P7b | [✓](../review/PRIOR-WORK.md#novelty-p7b) | - |  |  |  |  |  |  |
+| 54 | R197 | [✓](../review/reports/r197.md#5-prior-work) | `VERIFIED` | full read | none | NO-EARLIER-MATCH — Hall (1990) gives the upper exponent. Tenenbaum (2005), pp. 2–3, records the question and weaker lower estimates. | NONE-NEEDED (NONE) | 0 | [report](reports/r197.md) |
+| 55 | R198 | [✓](../review/reports/r198.md#5-prior-work) | `VERIFIED` | full read | none | NO-EARLIER-MATCH — Korevaar’s Problem 9.12 and the 1996 off-boundary estimates; the square is nonsmooth. | NONE-NEEDED (NONE) | 0 | [report](reports/r198.md) |
 | 56 | P1a | [✓](../review/reports/p1a.md#5-prior-work) | `VERIFIED` | full read | none | NEW-EXTENSION — extends HKV Conj. 3 known cases (BRSZ 2019 Thm 4 for m=d, Kano–Kynčl Thm 4 for k=d, m=d+1) to every m for prime n | ADDED-PASS (SANITY-ONLY) | 0 | [report](reports/p1a.md) |
 | 57 | P7c | [✓](../review/PRIOR-WORK.md#novelty-p7c) | - |  |  |  |  |  |  |
 | 57 | P7d | [✓](../review/PRIOR-WORK.md#novelty-p7d) | - |  |  |  |  |  |  |
