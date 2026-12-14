@@ -18,6 +18,6 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **102.** | [Exact quantitative lattice Helly numbers for 2 ≤ k ≤ d + 1](../../projects/quantitative-helly-numbers/p9b-exact-small-counts.md) | P9b | ⬜ | - |
 | **114.** | [Sublinear quantitative Helly bounds at finite planar Helly number](../../projects/quantitative-helly-numbers/p9d-planar-sets.md) | P9d | ⬜ | - |
 | | **Tier 6. Strong general results** (1) | | | |
-| **252.** | [The exact six-point lattice Helly number in every dimension](../../projects/quantitative-helly-numbers/p9c-six-points.md) | P9c | 🖥️ | - |
+| **251.** | [The exact six-point lattice Helly number in every dimension](../../projects/quantitative-helly-numbers/p9c-six-points.md) | P9c | 🖥️ | - |
 | | **Tier 11. Specialized completions and partials** (1) | | | |
-| **415.** | [A curvature criterion for the discrete quantitative Helly problem](../../projects/quantitative-helly-numbers/p9e-curvature.md) | P9e | ⬜ | - |
+| **414.** | [A curvature criterion for the discrete quantitative Helly problem](../../projects/quantitative-helly-numbers/p9e-curvature.md) | P9e | ⬜ | - |

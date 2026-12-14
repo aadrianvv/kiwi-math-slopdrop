@@ -121,6 +121,4 @@ if any. Finally each e_i is a midpoint of two opposite choices
 e_i+e_j−e_k and e_i+e_k−e_j, hence a nonvertex lattice point. The
 construction has precisely 37 vertices and five nonvertices.
 
-Priority: latest exact-value searches located the planar table and the
-all-dimensional k≤4 theorem, not this dimension-four value. This is a
-draft proof with exact replay, not an external priority or review claim.
+Prior work: [Dong, Paper 28](https://github.com/Horace-Maxwell/ai4math-results/blob/6334a95f2e0c2396f492f3476c1d4ce80e4106ab/papers/quantitative-helly-five/note.tex) already gives the value 37. This witness differs from his; see the [comparison](../PROOF.md#prior-work-and-what-is-distinct-here).

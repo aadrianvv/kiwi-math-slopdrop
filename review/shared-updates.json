@@ -28,7 +28,8 @@
   "credit_and_scope_notes": "Scope is the first clause of Q3.10 (invariant triangulation with vertices in the 1/exp(G) lattice), answered negatively; the second clause (effectiveness of h*_N at the exponent) is not refuted and is proved for this family when H is abelian. Builds on Stapledon Thm 1.5, Cor 1.6, Def 2.24; the N=1 cube counterexample is Santos–Stapledon via Elia–Kim–Supina (Ann. Comb. 2024)."
  },
  "Wave 2.6": {
-  "credit_and_scope_notes": "c(Z^2,5)=7 is due to Chestnut–Hildebrand–Zenklusen (SIAM J. DM 2018, Lemma 5.2) and Averkov et al. (2017, Fig. 3); d=1 is elementary; the recurrence and c(Z^d,4)=2^(d+1) are Averkov et al. Thms. 2 and 5. Retained scope: the exact k=5 values for d≥3 (18 for d=3, 2^(d+1)+5 for d≥4); other k unclaimed."
+  "scope_summary": "Historical verification of the five-point Helly and vertex counts 2, 7, 18 and 2^(d+1)+5 in dimensions 1, 2, 3 and d≥4. The same theorem is in Dong, Paper 28.",
+  "credit_and_scope_notes": "Known result: H. Dong, Paper 28 (23 Nov 2026), proves both five-point quantities for every positive dimension, with Lean files. Dimension one is elementary; the planar value is due to Chestnut–Hildebrand–Zenklusen and Averkov et al. This separate verification includes an inequivalent 37-vertex witness in dimension four. No new exact value is claimed."
  },
  "Wave 20.8": {
   "credit_and_scope_notes": "C5.1 and C5.3 are one transferred question (counted once), settled by Pólya's 1918 toroidal-queens congruence via Ku's Thm 3.8; C5.4 is already false at k=3 as printed (refuted nontrivially at k=6,…,18); qualitative C5.6 high-dimensional limit follows from density Hales–Jewett (Furstenberg–Katznelson 1991; Polymath 2012). Retained scope: modular one-excess/two-hit, exact k=6 torus, and quantitative ternary bounds."
