@@ -92,7 +92,7 @@ $$
 
 Only $s_*$ can effect the transition. A Levi root has pairing with $\alpha_*$ at least $-1$, so cannot jump that far. A degree-one root $\alpha_S$ is sent to degree $|S\setminus[k]|-1$, requiring $a=|S\setminus[k]|\ge3$. Its height is $1+\sum_{i=1}^k(s_i-i)$ for $S=\{s_1<\cdots<s_k\}$, at least $1+a^2\ge10$ by moving the last $a$ elements past $k$. We therefore need at least nine prior reflections and the transition itself. At equality $S=C\cup\{k+1,k+2,k+3\}$, and $s_*\alpha_S=\zeta$. $\square$
 
-For $k=1,2$ the transition and bad pairs are impossible; Lemmas 1 and 3 give $D=F_k$. Below take $k\ge3$.
+The $k=1$ case is immediate, and the full $k=2$ case already follows from Littlewood’s identity recalled on p. 3 of Klivans–Reiner. For $k=1,2$ the transition and bad pairs are impossible; Lemmas 1 and 3 give $D=F_k$. Below take $k\ge3$.
 
 ## 4. The comparison
 
