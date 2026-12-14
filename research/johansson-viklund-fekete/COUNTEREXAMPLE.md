@@ -7,7 +7,7 @@ $$
  Z_{n,\infty}(\eta)=\max_{z_1,\ldots,z_n\in\eta}
                \prod_{i<j}|z_i-z_j|^2.
 $$
-Thus $Z_{n,\infty}(\mathbb T)=n^n$ by Hadamard's inequality and the roots of unity. The conjectured sufficiency of Weil–Petersson regularity for bounded $\limsup$ of $8\log(Z_{n,\infty}(\eta)/n^n)$ fails. This concerns only the zero-temperature statement, not the finite-$\beta$ conjectures.
+Thus $Z_{n,\infty}(\mathbb T)=n^n$ by Hadamard's inequality and the roots of unity. The conjectured sufficiency of Weil–Petersson regularity for bounded $\limsup$ of $8\log(Z_{n,\infty}(\eta)/n^n)$ fails. This concerns only the zero-temperature statement, not the finite-$\beta$ conjectures. The [sharp regularity companion](BESOV.md) identifies which guarantees hold in a dyadic scale of exterior conformal traces.
 
 **Theorem.** There is a unit-capacity Weil–Petersson quasicircle $\eta$ with exterior parametrization in $C^{1,\alpha}$ for every $0<\alpha<1$ and in the angular Sobolev space $H^s(\mathbb T)$ for every $s<2$, for which along a subsequence
 $$
