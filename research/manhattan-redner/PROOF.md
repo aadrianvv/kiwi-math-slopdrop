@@ -89,3 +89,7 @@ The two geometric sums meet at $s=(n A(n))^{2/5}(\log n)^{-4/5}$. Using $m(n)\le
 With one jump rate in each coordinate the position at $t$ is given by the discrete path after an independent $\mathrm{Poisson}(2t)$ number of steps. Since steps have length one, the $L^2$ distance of either coordinate from its value at $\lfloor 2t\rfloor$ steps is $O(\sqrt t)$ for $t\ge1$. By (1) this is negligible relative to its $L^2$ norm. Thus the same moment bounds and limsup conclusion hold in continuous time, as do the comparisons with the averaged second moment and the conditional matching lower assertion. For the Laplace transform restrict the integral to $[0,1/\lambda]$ and bound the exponential below by $e^{-1}$; the averaged bound and $m(n)\le C A(n)$ prove (2).
 
 All conclusions are annealed. In particular no sign assumption on correlations of velocities, nor any inference of pointwise lower growth from a Laplace lower bound alone, is used.
+
+## Exact checks of the score identity
+
+Run `node check-score.js` in this directory. The script enumerates trajectories through nine steps by default, with exact integer weights; it checks (3)'s score and variance identities and coordinate symmetry. The finite check is not used to derive the asymptotic bounds.
