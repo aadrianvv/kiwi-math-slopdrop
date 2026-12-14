@@ -21,9 +21,9 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **55.** | [A fractional Brownian meander for discrete and continuous barriers](../../projects/fractional-brownian-persistence-and-conditioning/p4c-meander.md) | P4c | ⬜ | [✓](../../review/reports/r026.md#5-prior-work) |
 | **67.** | [Fractional Brownian excursions and the density near an absorbing wall](../../projects/fractional-brownian-persistence-and-conditioning/p4d-excursions.md) | P4d | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p4d) |
 | | **Tier 4. Flagships** (5) | | | |
-| **88.** | [Higher integration lowers the Brownian persistence exponent](../../projects/fractional-brownian-persistence-and-conditioning/p4h-persistence-gaps.md) | P4h | ⬜ | - |
-| **88.** | [The time of the maximum of a fractional Brownian bridge](../../projects/fractional-brownian-persistence-and-conditioning/p4g-bridge-maximum.md) | P4g | ⬜ | - |
-| **88.** | [Two-sided survival for fractional Brownian motion and its integral](../../projects/fractional-brownian-persistence-and-conditioning/p4f-two-sided-survival.md) | P4f | ⬜ | - |
+| **88.** | [Higher integration lowers the Brownian persistence exponent](../../projects/fractional-brownian-persistence-and-conditioning/p4h-persistence-gaps.md) | P4h | ⬜ | [✓](../../review/reports/r063.md#5-prior-work) |
+| **88.** | [The time of the maximum of a fractional Brownian bridge](../../projects/fractional-brownian-persistence-and-conditioning/p4g-bridge-maximum.md) | P4g | ⬜ | [✓](../../review/reports/r060.md#5-prior-work) |
+| **88.** | [Two-sided survival for fractional Brownian motion and its integral](../../projects/fractional-brownian-persistence-and-conditioning/p4f-two-sided-survival.md) | P4f | ⬜ | [✓](../../review/reports/r059.md#5-prior-work) |
 | **105.** | [Exit probabilities for fractional Brownian motion near a boundary](../../projects/fractional-brownian-persistence-and-conditioning/p4i-exit-probabilities.md) | P4i | ⬜ | - |
 | **129.** | [A disproof of Abundo–Pirozzi’s fractional integration conjecture](../../projects/fractional-brownian-persistence-and-conditioning/p4j-fractional-integration.md) | P4j | 🖥️ | - |
 | | **Tier 5. Major advances** (1) | | | |
