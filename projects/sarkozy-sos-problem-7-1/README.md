@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 10** — 7 chapters.
+**Project rank 11** — 7 chapters.
 
 The positive-weight necessity theorem and attainable constants lead. Signed cases add scope under distinct restrictions.
 

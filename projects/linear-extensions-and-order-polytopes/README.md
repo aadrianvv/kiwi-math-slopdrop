@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 3** — 10 chapters.
+**Project rank 4** — 10 chapters.
 
 Both density extremals and the sparse Fishburn–Trotter regime, with a connection to graph volumes, cover substantially different scales.
 

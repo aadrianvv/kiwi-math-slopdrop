@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 16** — 11 chapters.
+**Project rank 17** — 11 chapters.
 
 Quadratic positivity in all ranks and special graph identities have independent value.
 

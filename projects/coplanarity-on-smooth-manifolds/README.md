@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 17** — 3 chapters.
+**Project rank 18** — 3 chapters.
 
 Forced coplanarity in dimension five complements a local result in higher dimensions and an explicit four-dimensional example.
 

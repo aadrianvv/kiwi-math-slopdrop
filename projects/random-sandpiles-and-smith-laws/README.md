@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 4** — 5 chapters.
+**Project rank 5** — 5 chapters.
 
 The threshold group law extends to joint laws at a stopping time. The bipartite case adds the missing prime.
 

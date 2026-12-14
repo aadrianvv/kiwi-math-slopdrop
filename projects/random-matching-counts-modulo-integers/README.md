@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 14** — 5 chapters.
+**Project rank 15** — 5 chapters.
 
 The ring-valued law unifies graphs and hypergraphs. Some extensions depend on the same mixing argument.
 

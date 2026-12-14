@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 8** — 7 chapters.
+**Project rank 9** — 7 chapters.
 
 The arbitrary-matrix lower bound and finite confidence estimates cover different aspects of digital discrepancy.
 
