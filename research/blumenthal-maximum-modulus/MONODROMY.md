@@ -101,9 +101,9 @@ Project (2) orthogonally away from $V_Y$. The three remaining vectors are nonzer
 For $n=3$ the projected relation involves three distinct stabilizers and three isomorphic actions. To see the last assertion, none of the three unit vectors can be orthogonal to both others; hence the graph joining nonorthogonal vectors is connected, and adjacent representations are isomorphic. The three stabilizers are conjugate because $k=1$ in the two-orbit argument. Their common conjugacy class has size three, as a point stabilizer in a doubly transitive action of degree three fixes no other point. Star permutes that class, interchanging $H_X$ and $H_{X^*}$, so it fixes $H_{Y^*}$, i.e. $H_Y=H_{Y^*}$. If $V_X\ne V_{X^*}$, projecting away from $V_X$ now forces $H_{X^*}=H_Y$, as before. Otherwise $V_X=V_{X^*}$ and the sum on the left of (2) is a nonzero vector in that irreducible space fixed by $H_Y$. This last possibility needs a separate check below.
 
 In that last case $u_{X^*}=u_{X_j}$ by the coincident-spaces fact, for a branch different from $X$. Write $Z$ for the third branch. Then $H_Z=H_Y=H_{Y^*}$, so $Y=M(Z)$ and $Y^*=N(Z)$ for Möbius functions $M,N$. By (1) and the product formula,
-$
+$$
 M(Z)N(Z)=cT/Z=c\,\frac{P_f(Z)}{Z(d-P_f(Z))}.
-$
+$$
 If $e=2$, the third branch tends at zero to the sole nonzero preimage of $0$ under $P_f$, an unramified point. Both $M$ and $N$ vanish there, impossible since the right side has a simple zero there as a rational function of $Z$. If $e=3$, both $M,N$ vanish at $Z=0$. The right side has a pole of order $h-1\ge1$ at $Z=\infty$, so at least one of $M,N$ also fixes infinity. That one is a scaling, which concludes by the second elementary finish.
 
 ## 5. A sufficient condition
