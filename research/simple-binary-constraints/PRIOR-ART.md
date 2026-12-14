@@ -8,3 +8,7 @@
 - No claim is made about the finite-submodel property, larger relation arity, a universal finite constraint-size bound independent of the structure, or recognizing the correct forbidden list from an arbitrary presentation.
 
 A targeted search did not find an earlier proof of the unrestricted binary finite-constraint or decidability statements. The manuscript has not been independently refereed.
+
+## Finite-submodel companion
+
+The separate [finite-submodel argument](FINITE-SUBMODELS.md) answers the other question on Koponen's p. 3 and supplies a stronger exponential size bound for simultaneous realization of singleton types. The earlier finite-constraint proof did not assert this. The reference comparison includes [Koponen (2009)](https://www.sciencedirect.com/science/article/pii/S0168007208001553), finite submodels under additional independence assumptions, and [Djordjević](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/finite-satisfiability-and-0categorical-structures-with-trivial-dependence/0D3D7AA5EB5DF7C6331589C2135FFD82), related finite satisfiability theorems under extra properties. [Koponen (2026)](https://arxiv.org/abs/2610.16163) characterizes finite model property for countably categorical theories and explicitly distinguishes finite models from finite induced submodels; it does not state the binary-only theorem proved here. The §3 coordinatization used in the companion is Koponen's; the random labelling and conditional survival across blocks address the extra step needed for the finite induced structures.
