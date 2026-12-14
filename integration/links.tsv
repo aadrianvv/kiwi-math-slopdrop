@@ -817,7 +817,8 @@ projects/monotone-subsequences-of-walks/supporting/sharpwalk/upper.md	13	../walk
 projects/monotone-subsequences-of-walks/supporting/sharpwalk/upper.md	21	../walks/clock.md	projects/monotone-subsequences-of-walks/supporting/walks/clock.md
 projects/monotone-subsequences-of-walks/supporting/sharpwalk/upper.md	38	../walks/clock.md	projects/monotone-subsequences-of-walks/supporting/walks/clock.md
 projects/monotone-subsequences-of-walks/supporting/sharpwalk/upper.md	203	../walks/clock.md	projects/monotone-subsequences-of-walks/supporting/walks/clock.md
-partials/r078-gaps-between-sums-of-two-squares/PROOF.md	84	check.py	partials/r078-gaps-between-sums-of-two-squares/check.py
+partials/r078-gaps-between-sums-of-two-squares/PROOF.md	3	../../review/reports/r078.md	review/reports/r078.md
+partials/r078-gaps-between-sums-of-two-squares/PROOF.md	112	check.py	partials/r078-gaps-between-sums-of-two-squares/check.py
 partials/r164-star-discrepancy-constant/PROOF.md	116	check.py	partials/r164-star-discrepancy-constant/check.py
 partials/r164-star-discrepancy-constant/PROOF.md	116	sources.md	partials/r164-star-discrepancy-constant/sources.md
 projects/prime-supports-and-deletion-thresholds/supporting/support/PRIORITY.md	3	sharp.md	projects/prime-supports-and-deletion-thresholds/supporting/support/sharp.md

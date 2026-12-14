@@ -164,14 +164,14 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **62.** | [Optimal linear Cayley codimension and the width-one threshold](results/discrete-geometry-and-tilings/r202-linear-cayley-codimension/PROOF.md) | R202 | ⬜ | [✓](review/reports/r202.md#5-prior-work) |
 | **63.** | [How many edge additions decorrelate a random sandpile group?](projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md) | P8c | ⚙️ | [✓](review/reports/r004.md#5-prior-work) |
 | **63.** | [Inversions of diffusing particles violate the predicted scaling law](projects/brownian-ranks-and-first-passage/p10g-inversions.md) | P10g | ⬜ | [✓](review/reports/r021.md#5-prior-work) |
-| **65.** | [A larger lower bound for gaps between sums of two squares](partials/r078-gaps-between-sums-of-two-squares/PROOF.md) | R078 | ⚙️ | - |
+| **65.** | [A larger lower bound for gaps between sums of two squares](partials/r078-gaps-between-sums-of-two-squares/PROOF.md) | R078 | ⚙️ | [✓](review/reports/r078.md#5-prior-work) |
 | **66.** | [Unlabelled induced-subgraph well-quasi-ordering implies monadic dependence](results/graphs-and-algorithms/r208-unlabelled-wqo-monadic-dependence/PROOF.md) | R208 | ⬜ | [✓](review/reports/r208.md#5-prior-work) |
 | **67.** | [Fractional Brownian excursions and the density near an absorbing wall](projects/fractional-brownian-persistence-and-conditioning/p4d-excursions.md) | P4d | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p4d) |
-| **68.** | [The Brownian sheet constant in strong Bruhat comparability](results/enumerative-combinatorics/r034-strong-bruhat-comparability/PROOF.md) | R034 | ⬜ | - |
-| **69.** | [Sharp asymptotics for the number of distinct period sets of words](results/enumerative-combinatorics/r106-period-sets-of-words/PROOF.md) | R106 | ⚙️ | - |
+| **68.** | [The Brownian sheet constant in strong Bruhat comparability](results/enumerative-combinatorics/r034-strong-bruhat-comparability/PROOF.md) | R034 | ⬜ | [✓](review/reports/r034.md#5-prior-work) |
+| **69.** | [Sharp asymptotics for the number of distinct period sets of words](results/enumerative-combinatorics/r106-period-sets-of-words/PROOF.md) | R106 | ⚙️ | [✓](review/reports/r106.md#5-prior-work) |
 | **70.** | [Generic failure of positive Crofton measures for Busemann hypersurface area](results/discrete-geometry-and-tilings/r204-generic-crofton/PROOF.md) | R204 | ⬜ | [✓](review/reports/r204.md#5-prior-work) |
 | **71.** | [Increasing subsequence growth in the Pemantle–Peres walk](projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) | P5f | 🖥️ | [✓](review/PRIOR-WORK.md#novelty-p5f) |
-| **71.** | [The first reversal of Brownian particle order in large populations](projects/brownian-ranks-and-first-passage/p10h-reversal.md) | P10h | ⬜ | - |
+| **71.** | [The first reversal of Brownian particle order in large populations](projects/brownian-ranks-and-first-passage/p10h-reversal.md) | P10h | ⬜ | [✓](review/reports/r022.md#5-prior-work) |
 | **73.** | [The first transitions in the Erdős–Rothschild booksize problem](projects/extremal-booksize/p7b-transitions.md) | P7b | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p7b) |
 | | <a name="t4-flagships"></a>**Tier 4. Flagships** (58) | | | |
 | **74.** | [Sharp Wills coefficients and Ehrhart’s enclosing-box bound](results/discrete-geometry-and-tilings/r203-sharp-wills-coefficients/PROOF.md) | R203 | ⬜ | [✓](review/reports/r203.md#5-prior-work) |
@@ -181,9 +181,9 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **78.** | [Prime-group colorful partition theorem](projects/colorful-convex-partitions/02-prime-groups.md) | P1a | 🟡 | [✓](review/reports/p1a.md#5-prior-work) |
 | **79.** | [An entropy formula linking minimum booksize to induced matchings](projects/extremal-booksize/p7c-entropy.md) | P7c | ⚙️ | [✓](review/PRIOR-WORK.md#novelty-p7c) |
 | **79.** | [Square-root growth just above the Erdős book threshold](projects/extremal-booksize/p7d-square-root-law.md) | P7d | 🖥️ | [✓](review/PRIOR-WORK.md#novelty-p7d) |
-| **81.** | [The residue law for perfect matching counts in random hypergraphs](projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | - |
+| **81.** | [The residue law for perfect matching counts in random hypergraphs](projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | [✓](review/reports/r047.md#5-prior-work) |
 | **82.** | [The permanent of a random bipartite graph is uniform modulo 3](results/algebra-and-coding/wave-10-3-random-bipartite-permanent-mod-3/PROOF.md) | W10.3 | ✅ | [✓](review/reports/wave-10-3.md#5-prior-work) |
-| **83.** | [Balanced repetitions minimize the sum of absolute inner products](results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/PROOF.md) | R045 | ⬜ | - |
+| **83.** | [Balanced repetitions minimize the sum of absolute inner products](results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/PROOF.md) | R045 | ⬜ | [✓](review/reports/r045.md#5-prior-work) |
 | **84.** | [Pach–Tardos cross-intersection extremizers for large alphabets](partials/r061-pach-tardos-cross-intersecting-vectors/PROOF.md) | R061 | ⚙️ | - |
 | **85.** | [Character separation versus positive-definite separation](results/analysis-probability-and-optimization/r216-positive-definite-separation/PROOF.md) | R216 | ⬜ | [✓](review/reports/r216.md#5-prior-work) |
 | **86.** | [Uniform cycle asymptotics over all nontrivial descent sets](results/enumerative-combinatorics/wave-50-8-elizalde-troyka-uniform-cycle-descents/PROOF.md) | W50.8 | ✅ | [✓](review/reports/wave-50-8.md#5-prior-work) |
@@ -652,7 +652,7 @@ Project titles open the full chapter lists. The final column links to the leadin
 **Literature and novelty**
 
 <!-- generated:review-status:begin -->
-**343 of 485** ranked contributions have a linked novelty assessment, including **20 of the top 20**. **142** have no linked assessment.
+**349 of 485** ranked contributions have a linked novelty assessment, including **20 of the top 20**. **136** have no linked assessment.
 <!-- generated:review-status:end -->
 
 A ✓ records a search for earlier work. It can lead to a known special case, a competing result or an unresolved priority question. The [literature notes](review/PRIOR-WORK.md#leading-results-and-related-work) describe the depth and limits of the searches. The [ledger](review/LEDGER.md) also preserves the original proof reports. AI assessments do not establish priority or constitute peer review.

@@ -14,8 +14,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **44.** | [Factorial jumps and modular periodicity for arbitrary counting MSO classes](../../results/enumerative-combinatorics/r213-labelled-count-factorial-jump/PROOF.md) | R213 | ⬜ | [✓](../../review/reports/r213.md#5-prior-work) |
 | **54.** | [The minimum expected LCS of two IID permutations](../../results/enumerative-combinatorics/r200-bukh-zhou-iid-permutation-lcs/PROOF.md) | R200 | ⬜ | [✓](../../review/reports/r200.md#5-prior-work) |
 | **57.** | [An incidence-treewidth dichotomy for counting permutation patterns](../../self-posed/r220-counting-permutation-patterns-treewidth/PROOF.md) | R220 | ⬜ | [✓](../../review/reports/r220.md#5-prior-work) |
-| **68.** | [The Brownian sheet constant in strong Bruhat comparability](../../results/enumerative-combinatorics/r034-strong-bruhat-comparability/PROOF.md) | R034 | ⬜ | - |
-| **69.** | [Sharp asymptotics for the number of distinct period sets of words](../../results/enumerative-combinatorics/r106-period-sets-of-words/PROOF.md) | R106 | ⚙️ | - |
+| **68.** | [The Brownian sheet constant in strong Bruhat comparability](../../results/enumerative-combinatorics/r034-strong-bruhat-comparability/PROOF.md) | R034 | ⬜ | [✓](../../review/reports/r034.md#5-prior-work) |
+| **69.** | [Sharp asymptotics for the number of distinct period sets of words](../../results/enumerative-combinatorics/r106-period-sets-of-words/PROOF.md) | R106 | ⚙️ | [✓](../../review/reports/r106.md#5-prior-work) |
 | | **Tier 4. Flagships** (4) | | | |
 | **86.** | [Uniform cycle asymptotics over all nontrivial descent sets](../../results/enumerative-combinatorics/wave-50-8-elizalde-troyka-uniform-cycle-descents/PROOF.md) | W50.8 | ✅ | [✓](../../review/reports/wave-50-8.md#5-prior-work) |
 | **86.** | [The 213-to-123 rewrite on Young-diagram transversals is confluent](../../results/enumerative-combinatorics/wave-41-4-stankova-213-123-confluence/PROOF.md) | W41.4 | ✅ | [✓](../../review/reports/wave-41-4.md#5-prior-work) |
