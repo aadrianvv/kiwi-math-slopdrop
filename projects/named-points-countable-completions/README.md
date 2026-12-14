@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 16** — 2 chapters.
+**Project rank 17** — 2 chapters.
 
 A test with two named elements yields arbitrary WQO labels in finite binary signatures. A separate argument transfers the guarded decomposition to countable structures with BQO labels.
 
@@ -11,8 +11,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 4. Flagships** (2) | | | |
-| **148.** | [Better-quasi-ordering of countable completions](../../projects/named-points-countable-completions/pouzet-countable-completion/PROOF.md) | P24b | ⬜ | [✓](../../review/reports/r284.md#5-prior-work) |
-| **159.** | [Two named elements suffice for finite binary signatures](../../projects/named-points-countable-completions/pouzet-two-named-vertices/BINARY.md) | P24a | ⬜ | [✓](../../review/reports/r295.md#5-prior-work) |
+| **152.** | [Better-quasi-ordering of countable completions](../../projects/named-points-countable-completions/pouzet-countable-completion/PROOF.md) | P24b | ⬜ | [✓](../../review/reports/r284.md#5-prior-work) |
+| **163.** | [Two named elements suffice for finite binary signatures](../../projects/named-points-countable-completions/pouzet-two-named-vertices/BINARY.md) | P24a | ⬜ | [✓](../../review/reports/r295.md#5-prior-work) |
 
 ---
 
