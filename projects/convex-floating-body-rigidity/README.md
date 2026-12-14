@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 11** — 2 chapters.
+**Project rank 12** — 2 chapters.
 
 The full-dimensional small-cap theorem and all-cut orthogonal-block theorem give different hypotheses for rigidity. Higher-dimensional negative and local symmetric priority questions are outside this packet.
 
@@ -15,4 +15,4 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 2. Landmark results** (1) | | | |
 | **47.** | [Dimension-only small-cap rigidity for convex floating bodies](../../projects/convex-floating-body-rigidity/UNIFORM.md) | P29a | ⬜ | [✓](../../review/reports/r449.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (1) | | | |
-| **91.** | [All-cut floating-body rigidity with orthogonal block symmetries](../../projects/convex-floating-body-rigidity/BLOCKS.md) | P29b | ⬜ | [✓](../../review/reports/r450.md#5-prior-work) |
+| **96.** | [All-cut floating-body rigidity with orthogonal block symmetries](../../projects/convex-floating-body-rigidity/BLOCKS.md) | P29b | ⬜ | [✓](../../review/reports/r450.md#5-prior-work) |

@@ -589,3 +589,14 @@ results/graphs-and-algorithms/r433-online-ultrametric-embedding/ALPHA-TREES.md	r
 results/graphs-and-algorithms/r434-offline-ultrametric-distortion/PROOF.md	research/ultrametric-distortion/PROOF.md	R434	Primary	R434	7e0d485fe57254d0313a76bf514196b9a1710b12
 results/graphs-and-algorithms/r440-spread-free-line-distortion/PROOF.md	research/graph-line-distortion/WEIGHTED-LINE.md	R440	Primary	R440	9ae7905aedc131f3c7a5592239669d86702b48bb
 results/analysis-probability-and-optimization/r429-lewis-linear-accessibility/PROOF.md	research/lewis-linear-accessibility/PROOF.md	R429	Primary	R429	c28bb7ea81e5c3dc9de91f265c8cc0e2a896e82c
+projects/busemann-petty-section-rigidity/FIFTH.md	research/busemann-petty-fifth/HIGH.md	P31	Primary	R459	34d2b901e9c2528d375a42af09c081a3298c60dd
+projects/busemann-petty-section-rigidity/TWO-BLOCKS.md	research/busemann-petty-fifth-two-blocks/PROOF.md	P31	Supplement		25ce372c35c5d499e3a9e956c31c5f585afd9091
+projects/busemann-petty-section-rigidity/MANY-BLOCKS.md	research/busemann-petty-fifth-two-blocks/MANY-BLOCKS.md	P31	Supplement		930c345335555e164b790bd4bf7a35cf2a55d37b
+projects/busemann-petty-section-rigidity/SIXTH.md	research/busemann-petty-sixth/HIGH.md	P31	Primary	R460	c874855caab9f299b2f67d957c0e2a97d59d35cb
+projects/busemann-petty-section-rigidity/SEVENTH.md	research/busemann-petty-seventh/HIGH.md	P31	Primary	R461	744c9fea38de14b713f12c8999f68b602fe89313
+projects/busemann-petty-section-rigidity/THREE.md	research/busemann-petty-seventh/THREE.md	P31	Supplement		b768bb8d45d69ba4eba2c68e8aa57c9ab00c51d7
+projects/busemann-petty-section-rigidity/SECTION-ESTIMATES.md	research/busemann-petty-second/GENERAL.md	P31	Supplement		457594a9c0f182a2c631d2c312e2d56fe782a6ee
+projects/busemann-petty-section-rigidity/EIGHTH.md	research/busemann-petty-eighth/HIGH.md	P31	Primary	R462	6267e758611c140691e5a700dcb4eb044d565bc9
+projects/busemann-petty-section-rigidity/EIGHTH-BLOCKS.md	research/busemann-petty-fifth-two-blocks/EIGHTH.md	P31	Supplement		83b38734447702866f361065fbc8fed6bedf0640
+projects/busemann-petty-section-rigidity/ENTROPY-SUPPORT.md	research/symmetrized-talagrand-stability/PROOF.md	P31	Supplement		bb357c654cd3867ca3723c939343509a367197b9
+projects/busemann-petty-section-rigidity/THIRD.md	research/busemann-petty-third/PROOF.md	P31	Primary	R463	8f62ba62e8537abea2ad730be9a922b01966cc4d

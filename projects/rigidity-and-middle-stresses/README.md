@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 14** — 2 chapters.
+**Project rank 15** — 2 chapters.
 
 The rigidity and affine reconstruction theorems use related missing-face hypotheses but settle different rank and geometric recovery questions. Overlapping proofs and corollaries are not additional results.
 

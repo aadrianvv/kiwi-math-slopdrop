@@ -331,6 +331,20 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`LONGEST.md`](../projects/eulerian-circuit-excursions/LONGEST.md) — Supplement
 - [`SPACINGS.md`](../projects/eulerian-circuit-excursions/SPACINGS.md) — Supplement
 
+## [P31](../projects/busemann-petty-section-rigidity/README.md)
+
+- [`EIGHTH.md`](../projects/busemann-petty-section-rigidity/EIGHTH.md) — Primary
+- [`FIFTH.md`](../projects/busemann-petty-section-rigidity/FIFTH.md) — Primary
+- [`SEVENTH.md`](../projects/busemann-petty-section-rigidity/SEVENTH.md) — Primary
+- [`SIXTH.md`](../projects/busemann-petty-section-rigidity/SIXTH.md) — Primary
+- [`THIRD.md`](../projects/busemann-petty-section-rigidity/THIRD.md) — Primary
+- [`EIGHTH-BLOCKS.md`](../projects/busemann-petty-section-rigidity/EIGHTH-BLOCKS.md) — Supplement
+- [`ENTROPY-SUPPORT.md`](../projects/busemann-petty-section-rigidity/ENTROPY-SUPPORT.md) — Supplement
+- [`MANY-BLOCKS.md`](../projects/busemann-petty-section-rigidity/MANY-BLOCKS.md) — Supplement
+- [`SECTION-ESTIMATES.md`](../projects/busemann-petty-section-rigidity/SECTION-ESTIMATES.md) — Supplement
+- [`THREE.md`](../projects/busemann-petty-section-rigidity/THREE.md) — Supplement
+- [`TWO-BLOCKS.md`](../projects/busemann-petty-section-rigidity/TWO-BLOCKS.md) — Supplement
+
 ## [R001](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md)
 
 - [`PROOF.md`](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) — Primary

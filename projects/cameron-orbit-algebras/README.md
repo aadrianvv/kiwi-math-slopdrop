@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 13** — 2 chapters.
+**Project rank 14** — 2 chapters.
 
 Strong entirety and polynomiality are separate algebraic questions about orbit algebras. The two chapters retain their separate scopes and source credits.
 

@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 15** — 2 chapters.
+**Project rank 16** — 2 chapters.
 
 The uniform and Yule–Harding models have computable agreement exponents up to logarithmic factors. The proofs use different splitting laws and do not compare the two exponents.
 
@@ -13,7 +13,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 2. Landmark results** (1) | | | |
 | **56.** | [A computable growth exponent for agreement subtrees of independent uniform binary trees](../../results/analysis-probability-and-optimization/r212-uniform-binary-agreement-subtrees/PROOF.md) | R212 | ⬜ | [✓](../../review/reports/r212.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (1) | | | |
-| **134.** | [The computable growth exponent of Yule–Harding agreement subtrees](../../results/analysis-probability-and-optimization/r290-yule-harding-agreement-subtrees/PROOF.md) | R290 | 🖥️ | [✓](../../review/reports/r290.md#5-prior-work) |
+| **139.** | [The computable growth exponent of Yule–Harding agreement subtrees](../../results/analysis-probability-and-optimization/r290-yule-harding-agreement-subtrees/PROOF.md) | R290 | 🖥️ | [✓](../../review/reports/r290.md#5-prior-work) |
 
 ---
 
