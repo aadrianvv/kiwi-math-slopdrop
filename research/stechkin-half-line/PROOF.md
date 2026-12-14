@@ -157,7 +157,7 @@ $$
  \quad (|u|\asymp U)
 \tag{10}
 $$
-using $|z\pm iu|\gtrsim\delta(l+|u|)$ in the combined fractions.
+using $|z\pm iu|\gtrsim\delta(l+|u|)$ in the combined fractions. At least one of the two denominators is also bounded below by a constant times $l+|u|$, since the sum of their squared moduli is $2(l^2+u^2)$.
 
 Split with smooth cutoffs between the three overlapping regions in (6), using smooth dyadic partitions in the indicated distances, with cutoff derivatives bounded by a constant over the piece length. Such partitions are obtained by differences of dilations of one smooth cutoff which equals one near zero. We suppress the common factor $\delta^{-3}$ in the following sums.
 

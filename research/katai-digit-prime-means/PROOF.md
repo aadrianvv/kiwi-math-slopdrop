@@ -45,7 +45,7 @@ the displayed sum instead of product on p.144 of the 2023 paper would
 at $n=q$ imply $g(0)=0$, incompatible with modulus one.
 Even with the product convention, for odd $q$ the function $(-1)^n$
 has prime mean $-1$ and $K_0=0$. The main point here is necessity:
-no further obstruction besides the rational twist is needed.
+no further obstruction besides the rational twist is needed. Rational phases were already explicit in [Kátai (2006), §3, Conjecture 7](https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1511-15.pdf#page=4), which asks a different all-scale zero-mean equivalence. The latter fails literally: for odd $q$, $g(n)=e(n/4)$ has zero prime mean but correlation at $-1/4$ on $(n,q)=1$ has density $\varphi(q)/q$. No general zero-mean equivalence is asserted here. His Conjecture 10 (p. 125) already poses the unit-valued fixed-prime consequence below.
 
 **Fixed-value consequence (Kátai–Phong).** For arbitrary complex-valued
 $q$-multiplicative $g$, if $g(p)=1$ for every prime, then $g(qm)=1$
