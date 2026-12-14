@@ -20,7 +20,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **220.** | [An integral test for Halton–Kronecker discrepancy](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md) | P15d | ⬜ | - |
 | **226.** | [Typical discrepancy of polynomial lattices with arbitrary monic moduli](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15b-polynomial-lattices.md) | P15b | ⚙️ | [✓](../../review/reports/r096.md#5-prior-work) |
 | | **Tier 6. Strong general results** (2) | | | |
-| **289.** | [Sharp discrepancy bounds for binary nested perfect necklaces](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15f-perfect-necklaces.md) | P15f | ⬜ | - |
-| **318.** | [Improved discrepancy bounds for Hammersley–lattice point sets](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md#5-a-finite-corollary) | P15e | ⬜ | - |
+| **308.** | [Sharp discrepancy bounds for binary nested perfect necklaces](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15f-perfect-necklaces.md) | P15f | ⬜ | - |
+| **337.** | [Improved discrepancy bounds for Hammersley–lattice point sets](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md#5-a-finite-corollary) | P15e | ⬜ | - |
 | | **Tier 7. Strong scoped advances** (1) | | | |
-| **378.** | [Nested semi-perfect necklaces that fail perfection only at the top](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15g-semi-perfect-necklaces.md) | P15g | ⚙️ | - |
+| **418.** | [Nested semi-perfect necklaces that fail perfection only at the top](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15g-semi-perfect-necklaces.md) | P15g | ⚙️ | - |

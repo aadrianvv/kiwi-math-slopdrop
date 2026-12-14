@@ -67,9 +67,10 @@ def main():
         raise ValueError("Program paths disagree across import, computation register and replay log")
     ledger = (ROOT / "review/LEDGER.md").read_text(encoding="utf8")
     ledger_rows = [line for line in ledger.splitlines() if re.match(r"^\| \d+ \| ", line)]
-    if len(ledger_rows) != len(rows):
+    expected = [r for r in rows if r["review"]]
+    if len(ledger_rows) != len(expected):
         raise ValueError("Rebuild the ledger to reflect the current ranking")
-    for row, line in zip(rows, ledger_rows):
+    for row, line in zip(expected, ledger_rows):
         mark = f"[✓](../{row['novelty']})" if row["novelty"] else "-"
         if not line.startswith(f"| {row['rank']} | {public_id(row)} | {mark} | "):
             raise ValueError(f"Stale ledger rank or novelty assessment for {row['id']}")

@@ -53,6 +53,29 @@ def public_id(row):
     return row["project_part"] or row["id"].replace("Wave ", "W").replace("Audit ", "A.")
 
 
+DRAFT_NOTICE = "> **Research draft.** Not independently reviewed. No claim of priority or formal verification."
+
+
+def check_draft(row):
+    """Blank review fields are reserved for explicitly marked lower-tier drafts."""
+    draft = row["review"] == ""
+    prefix = "Partial draft: " if row["coverage"] == "partial" else "Draft: "
+    marked = row["contribution"].startswith(("Draft: ", "Partial draft: "))
+    if draft != marked:
+        raise ValueError(f"Inconsistent draft label for {row['id']}")
+    if not draft:
+        return
+    if (row["report"] or row["novelty"] or int(row["tier"]) <= 4
+            or row["status"] not in {"⬜", "⚙️", "🖥️"}
+            or not row["contribution"].startswith(prefix)):
+        raise ValueError(f"Invalid draft scope or review for {row['id']}")
+    path = ROOT / row["path"]
+    if (not path.is_relative_to(ROOT) or path.resolve() != path
+            or not path.is_file() or not re.match(r"^# [^\n]+\n\n" + re.escape(DRAFT_NOTICE) + r"\n",
+                                                   path.read_text(encoding="utf8"))):
+        raise ValueError(f"Missing draft notice for {row['id']}")
+
+
 def ranking_with_novelty():
     """Match published assessments by ID and manuscript, independent of proof verdicts."""
     rows = records("integration/ranking.tsv")
@@ -71,6 +94,7 @@ def ranking_with_novelty():
             if path != row["path"]:
                 raise ValueError(f"Novelty assessment refers to another manuscript for {code}")
             row["novelty"] = link
+        check_draft(row)
         if row["report"]:
             report = (ROOT / row["report"]).read_text(encoding="utf8")
             section = report.partition("\n## 5. Prior work\n")[2].split("\n## ", 1)[0].strip()
@@ -323,7 +347,7 @@ def main():
     if len({public_id(r) for r in rows}) != len(rows):
         raise ValueError("Duplicate public ID")
     for r in rows:
-        if r["status"] not in STATUS or bool(r["report"]) != (r["review"] != "PENDING"):
+        if r["status"] not in STATUS or bool(r["report"]) != (r["review"] not in ("", "PENDING")):
             raise ValueError(f"Check proof status and review for {r['id']}")
 
     imported = file_index(catalog_paths)
