@@ -10,7 +10,15 @@ $$
 $$
 Thus $\log(n!)-\log g(n)=O(\log n\log\log n)$. We do not establish a polynomial gap or determine the order of $g(n)$ up to a constant factor.
 
-The problem goes back to Fukuda (1995) and Ziegler (2000). [Friedland](https://arxiv.org/abs/2608.17127) gave a log-free bound of order $(cn)^{n/2}$ by a different random-polytope method. Fleiner, Kaibel and Rote [1] proved $g(n)=O((n-2)!)$. The construction of Castillo and Ferroni [2, Theorem 1.1] gives $g(n)\ge (n-\lceil 2\log_2 n\rceil-1)!$ for $n\ge10$, and in particular the correct first two terms of $\log g(n)$ with an error $O((\log n)^2)$. We use their idea of encoding a strictly convex sequence on the Hamming layers of a large cube. Instead of one binary encoding per layer, we give each layer two choices. Random ties between these choices give many additional facets. The proof is existential, not an explicit construction of the same kind as [2].
+**Corollary (negative answer to [Castillo and Ferroni, Conjecture 5.1](https://arxiv.org/pdf/2608.27247#page=9)).**
+$$
+ \lim_{n\to\infty}\frac{\log(n!)-\log g(n)}{(\log n)^2}=0,
+$$
+rather than the conjectured strictly positive constant. Indeed the upper bound on $g(n)$ in [1] gives $\log(n!)-\log g(n)\ge2\log n-O(1)$, and the theorem supplies the other direction. It remains open here whether this difference grows faster than $\log n$.
+
+The problem goes back to Fukuda and Ziegler in the 1990s. Fleiner, Kaibel and Rote [1] proved $g(n)=O((n-2)!)$. The construction of Castillo and Ferroni [2, Theorem 1.1] gives $g(n)\ge (n-\lceil 2\log_2 n\rceil-1)!$ for $n\ge10$, and in particular the correct first two terms of $\log g(n)$ with an error $O((\log n)^2)$. We use their idea of encoding a strictly convex sequence on the Hamming layers of a large cube. Instead of one binary encoding per layer, we give each layer two choices. Random ties between these choices give many additional facets. The proof is existential, not an explicit construction of the same kind as [2].
+
+A separate [companion](FACE-FLAG-COUNTS.md) gives simultaneous quantitative comparisons for faces and flags in all dimensions.
 
 ## 1. A random hyperplane lemma
 
