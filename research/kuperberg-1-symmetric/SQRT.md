@@ -23,7 +23,7 @@ with integrals on \((0,1)\), essential suprema and the convention \(\inf\varnoth
    =\lim_n\frac1{\sqrt n}\log\sup_K q_K(c)
    =-2\sqrt{c\,D(c)}.                                             \tag{2}
 \]
-For \(0<c<1/4\), \(D(c)\) is finite and positive. Thus in this range the optimal tail is \(\exp(-(2\sqrt{c D(c)}+o(1))\sqrt n)\). For \(c\ge1/4\), \(D(c)=+\infty\). In particular at exactly \(1/4\) the optimal negative log probability grows faster than \(\sqrt n\) but slower than \(n\), by [the quarter transition](PHASE.md). We do not evaluate its exact growth order there. Formula (1) is a variational constant, not a claimed closed form.
+For \(0<c<1/4\), \(D(c)\) is finite and positive. Thus in this range the optimal tail is \(\exp(-(2\sqrt{c D(c)}+o(1))\sqrt n)\). For \(c\ge1/4\), \(D(c)=+\infty\). In particular at exactly \(1/4\) the optimal negative log probability grows faster than \(\sqrt n\) but slower than \(n\), by [the quarter transition](PHASE.md). The separate [endpoint theorem](ENDPOINT.md) determines the precise order there. Formula (1) is a variational constant, not a claimed closed form.
 
 The crucial issue for the upper bound is uniformity for bodies changing with dimension. We first approximate both bodies of the polar pair by order-statistic balls with log volume cost \(o(\sqrt n)\). Their sorted-coordinate laws are represented by exponential spacings. Bulk ranks concentrate on the faster \(n\) scale, leaving an extremal event at speed \(\sqrt n\) to be priced by just the two terminal scores.
 
