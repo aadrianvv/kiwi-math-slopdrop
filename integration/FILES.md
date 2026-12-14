@@ -979,3 +979,16 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R422](../results/analysis-probability-and-optimization/r422-percolation-pivotal-spectral-singularity/PROOF.md)
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r422-percolation-pivotal-spectral-singularity/PROOF.md) — Primary
+
+## [R424](../results/analysis-probability-and-optimization/r424-brownian-web-cuts/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r424-brownian-web-cuts/PROOF.md) — Primary
+
+## [R426](../results/analysis-probability-and-optimization/r426-kcip-low-density-mixing/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r426-kcip-low-density-mixing/PROOF.md) — Primary
+- [`PROFILE.md`](../results/analysis-probability-and-optimization/r426-kcip-low-density-mixing/PROFILE.md) — Supplement
+
+## [R427](../results/analysis-probability-and-optimization/r427-brownian-net-generator/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r427-brownian-net-generator/PROOF.md) — Primary

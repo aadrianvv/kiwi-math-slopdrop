@@ -540,3 +540,7 @@ results/discrete-geometry-and-tilings/r415-fary-redei-outer-symmetry/FIXED-EXCES
 results/discrete-geometry-and-tilings/r413-sharp-block-slicing/PROOF.md	research/sharp-cube-free-axis/MANY.md	R413	Primary	R413	2db0b0a9f7ee74b5efdc7ee0abc4b7d03d1110a1
 results/discrete-geometry-and-tilings/r413-sharp-block-slicing/ONE-BLOCK.md	research/sharp-cube-free-axis/PROOF.md	R413	Supplement		4ce95574aae338bc82aaa9243199e4c8d1978734
 results/discrete-geometry-and-tilings/r413-sharp-block-slicing/check_coefficients.py	research/sharp-cube-free-axis/check_coefficients.py	R413	Code		19e52baeb94691bc434f5f060a2b4ddeaf3ebb8b
+results/analysis-probability-and-optimization/r424-brownian-web-cuts/PROOF.md	research/brownian-web-cuts/PROOF.md	R424	Primary	R424	8e048ef5a44d8adc10442154d20d556214519adc
+results/analysis-probability-and-optimization/r426-kcip-low-density-mixing/PROOF.md	research/kcip-mixing/PROOF.md	R426	Primary	R426	750b312f75138b0e1d159d982cf586a470a6ea01
+results/analysis-probability-and-optimization/r426-kcip-low-density-mixing/PROFILE.md	research/kcip-mixing/PROFILE.md	R426	Supplement		671417f78f5ebc02b778ebdda19e26b5e101b6d0
+results/analysis-probability-and-optimization/r427-brownian-net-generator/PROOF.md	research/brownian-net-generator/PROOF.md	R427	Primary	R427	c21017fef3faf66cc330cf1e13868740078c2c4b
