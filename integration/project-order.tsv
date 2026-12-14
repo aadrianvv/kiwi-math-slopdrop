@@ -1,7 +1,7 @@
 rank	id	title	reason
 1	P5	Monotone subsequences of walks	The sharp one-dimensional orders and the multidimensional correspondence stand independently. The oscillating examples also show the limit of the first theorem.
 2	P4	Fractional Brownian persistence and conditioning	Complementary-index asymmetry and a power-saving survival law address distinct questions. Conditioning and endpoint laws strengthen the case without multiplying the credit for the method.
-3	P19	Random convex hulls: variance and asymptotic expansions	Wet-part bounds give the order of the variances for every convex body. For a fixed polytope, the expansion identifies their leading constants and lower logarithmic terms.
+3	P19	Random convex hulls: variance and asymptotic expansions	Wet-part bounds hold for every body. Fixed polytopes admit logarithmic expansions. Affine-area limits describe the joint covariance on the power scale, and face-count differences have equivalents in two classes.
 4	P6	Linear extensions and order polytopes	Both density extremals and the sparse Fishburn–Trotter regime, with a connection to graph volumes, cover substantially different scales.
 5	P8	Random sandpiles and Smith laws	The threshold group law extends to joint laws at a stopping time. The bipartite case adds the missing prime.
 5	P10	Brownian ranks and first passage	Rank persistence and the laggard exponent correct different predictions. The rare-event analysis of orthant hitting adds a separate regime.

@@ -13,61 +13,61 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 2. Landmark results** (1) | | | |
 | **30.** | [A leading constant for Gaussian Kac polynomials with no real roots](../self-posed/r031-finite-gaussian-kac-polynomials/PROOF.md) | R031 | ⬜ | [✓](../review/reports/r031.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (3) | | | |
-| **43.** | [Prescribing Ehrhart coefficient fluctuations and face indices together](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) | R001 | ✅ | [✓](../review/reports/r001.md#5-prior-work) |
-| **59.** | [Resonant form factors and the half-Sobolev central limit threshold for the circular beta ensemble](../self-posed/r257-circular-beta-form-factor/PROOF.md) | R257 | ⬜ | [✓](../review/reports/r257.md#5-prior-work) |
-| **66.** | [An incidence-treewidth dichotomy for counting permutation patterns](../self-posed/r220-counting-permutation-patterns-treewidth/PROOF.md) | R220 | ⬜ | [✓](../review/reports/r220.md#5-prior-work) |
+| **45.** | [Prescribing Ehrhart coefficient fluctuations and face indices together](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) | R001 | ✅ | [✓](../review/reports/r001.md#5-prior-work) |
+| **61.** | [Resonant form factors and the half-Sobolev central limit threshold for the circular beta ensemble](../self-posed/r257-circular-beta-form-factor/PROOF.md) | R257 | ⬜ | [✓](../review/reports/r257.md#5-prior-work) |
+| **69.** | [An incidence-treewidth dichotomy for counting permutation patterns](../self-posed/r220-counting-permutation-patterns-treewidth/PROOF.md) | R220 | ⬜ | [✓](../review/reports/r220.md#5-prior-work) |
 | | **Tier 4. Flagships** (1) | | | |
-| **94.** | [A near-linear determinant bound for Graver elements](../self-posed/r265-graver-determinant-bound/PROOF.md) | R265 | ⬜ | [✓](../review/reports/r265.md#5-prior-work) |
+| **99.** | [A near-linear determinant bound for Graver elements](../self-posed/r265-graver-determinant-bound/PROOF.md) | R265 | ⬜ | [✓](../review/reports/r265.md#5-prior-work) |
 | | **Tier 5. Major advances** (2) | | | |
-| **193.** | [Sharp product bounds for constant weighted cross-intersections](../self-posed/r136-weighted-constant-cross-intersections/PROOF.md) | R136 | 🖥️ | [✓](../review/PRIOR-WORK.md#novelty-r136) |
-| **234.** | [Fluctuations of distinct palindromes and squares in random words](../self-posed/r109-distinct-palindromes-and-squares/PROOF.md) | R109 | ⬜ | - |
+| **200.** | [Sharp product bounds for constant weighted cross-intersections](../self-posed/r136-weighted-constant-cross-intersections/PROOF.md) | R136 | 🖥️ | [✓](../review/PRIOR-WORK.md#novelty-r136) |
+| **241.** | [Fluctuations of distinct palindromes and squares in random words](../self-posed/r109-distinct-palindromes-and-squares/PROOF.md) | R109 | ⬜ | - |
 | | **Tier 6. Strong general results** (7) | | | |
-| **249.** | [Algebraic independence of limiting border probabilities for words](../self-posed/r149-border-probabilities/PROOF.md) | R149 | ⚙️ | - |
-| **263.** | [Divergence rates for optimal expected rank loss in secretary problems](../self-posed/r145-divergence-rates-for-secretary-losses/PROOF.md) | R145 | ⬜ | - |
-| **268.** | [SOS-hyperbolicity of derivatives of definite symmetric pencils](../self-posed/r129-directional-hermite-matrices/PROOF.md) | R129 | ⬜ | - |
-| **271.** | [The sharp constant 81215/144144 for closed-neighborhood maxima](../self-posed/audit-c3-closed-neighborhood-maxima-sharp-constant/PROOF.md) | A.C3 | ✅ | [✓](../review/reports/audit-c3.md#5-prior-work) |
-| **274.** | [Sharp intersection bounds for typical uniform hypergraph targets](../self-posed/r128-typical-hypergraph-targets/PROOF.md) | R128 | ⬜ | - |
-| **288.** | [The sharp one-third translate packing bound for solvable groups](../self-posed/wave-42-1-prescribed-size-solvable-group-tiling/PROOF.md) | W42.1 | ✅ | [✓](../review/reports/wave-42-1.md#5-prior-work) |
-| **298.** | [Minimum bases and extremizers for coloopless paving matroids](../self-posed/wave-49-1-coloopless-paving-extremal-bases/PROOF.md) | W49.1 | ✅ | [✓](../review/reports/wave-49-1.md#5-prior-work) |
+| **256.** | [Algebraic independence of limiting border probabilities for words](../self-posed/r149-border-probabilities/PROOF.md) | R149 | ⚙️ | - |
+| **270.** | [Divergence rates for optimal expected rank loss in secretary problems](../self-posed/r145-divergence-rates-for-secretary-losses/PROOF.md) | R145 | ⬜ | - |
+| **275.** | [SOS-hyperbolicity of derivatives of definite symmetric pencils](../self-posed/r129-directional-hermite-matrices/PROOF.md) | R129 | ⬜ | - |
+| **278.** | [The sharp constant 81215/144144 for closed-neighborhood maxima](../self-posed/audit-c3-closed-neighborhood-maxima-sharp-constant/PROOF.md) | A.C3 | ✅ | [✓](../review/reports/audit-c3.md#5-prior-work) |
+| **281.** | [Sharp intersection bounds for typical uniform hypergraph targets](../self-posed/r128-typical-hypergraph-targets/PROOF.md) | R128 | ⬜ | - |
+| **295.** | [The sharp one-third translate packing bound for solvable groups](../self-posed/wave-42-1-prescribed-size-solvable-group-tiling/PROOF.md) | W42.1 | ✅ | [✓](../review/reports/wave-42-1.md#5-prior-work) |
+| **305.** | [Minimum bases and extremizers for coloopless paving matroids](../self-posed/wave-49-1-coloopless-paving-extremal-bases/PROOF.md) | W49.1 | ✅ | [✓](../review/reports/wave-49-1.md#5-prior-work) |
 | | **Tier 7. Strong scoped advances** (7) | | | |
-| **305.** | [Counting period sets of words with small least period](../self-posed/r152-small-basic-periods/PROOF.md) | R152 | ⚙️ | - |
-| **310.** | [Exponentially many even chip-firing periods on one graph](../self-posed/r150-many-periods-on-one-graph/PROOF.md) | R150 | ⚙️ | - |
-| **321.** | [Inverse theorem for restricted products in biordered groups](../self-posed/wave-45-6-biordered-restricted-products/PROOF.md) | W45.6 | ⚙️ | [✓](../review/reports/wave-45-6.md#5-prior-work) |
-| **324.** | [Polynomial-time exact probability of graphical IID degree tuples](../self-posed/wave-43-8-weighted-graphical-degree-count/PROOF.md) | W43.8 | ⚙️ | [✓](../review/reports/wave-43-8.md#5-prior-work) |
-| **332.** | [Strict concavity of the Alzer–Berg Bernstein boundary](../self-posed/r166-alzer-berg-boundary/PROOF.md) | R166 | 🖥️ | - |
-| **333.** | [Chromatic numbers of circulants with an arithmetic pair of jumps](../self-posed/wave-40-3-circulants-arithmetic-pair-chromatic/PROOF.md) | W40.3 | 🖥️ | [✓](../review/reports/wave-40-3.md#5-prior-work) |
-| **334.** | [The conditional count of invariant sets of Ewens permutations](../self-posed/r160-conditional-invariant-set-counts/PROOF.md) | R160 | ⬜ | - |
+| **312.** | [Counting period sets of words with small least period](../self-posed/r152-small-basic-periods/PROOF.md) | R152 | ⚙️ | - |
+| **317.** | [Exponentially many even chip-firing periods on one graph](../self-posed/r150-many-periods-on-one-graph/PROOF.md) | R150 | ⚙️ | - |
+| **328.** | [Inverse theorem for restricted products in biordered groups](../self-posed/wave-45-6-biordered-restricted-products/PROOF.md) | W45.6 | ⚙️ | [✓](../review/reports/wave-45-6.md#5-prior-work) |
+| **331.** | [Polynomial-time exact probability of graphical IID degree tuples](../self-posed/wave-43-8-weighted-graphical-degree-count/PROOF.md) | W43.8 | ⚙️ | [✓](../review/reports/wave-43-8.md#5-prior-work) |
+| **339.** | [Strict concavity of the Alzer–Berg Bernstein boundary](../self-posed/r166-alzer-berg-boundary/PROOF.md) | R166 | 🖥️ | - |
+| **340.** | [Chromatic numbers of circulants with an arithmetic pair of jumps](../self-posed/wave-40-3-circulants-arithmetic-pair-chromatic/PROOF.md) | W40.3 | 🖥️ | [✓](../review/reports/wave-40-3.md#5-prior-work) |
+| **341.** | [The conditional count of invariant sets of Ewens permutations](../self-posed/r160-conditional-invariant-set-counts/PROOF.md) | R160 | ⬜ | - |
 | | **Tier 8. Strong specialized results** (3) | | | |
-| **338.** | [A power saving for the mean probability of equal permutation orders](../self-posed/r163-mean-collision-probability-of-permutation-orders/PROOF.md) | R163 | ⬜ | - |
-| **353.** | [Signed Poisson estimates for fixed points and forbidden adjacencies](../self-posed/wave-41-1-bounded-degree-adjacency-joint-law/PROOF.md) | W41.1 | ⬜ | [✓](../review/reports/wave-41-1.md#5-prior-work) |
-| **358.** | [Classifying irreducible exact covering systems of length pqr](../self-posed/r169-irreducible-coverings/PROOF.md) | R169 | ⚙️ | - |
+| **345.** | [A power saving for the mean probability of equal permutation orders](../self-posed/r163-mean-collision-probability-of-permutation-orders/PROOF.md) | R163 | ⬜ | - |
+| **360.** | [Signed Poisson estimates for fixed points and forbidden adjacencies](../self-posed/wave-41-1-bounded-degree-adjacency-joint-law/PROOF.md) | W41.1 | ⬜ | [✓](../review/reports/wave-41-1.md#5-prior-work) |
+| **365.** | [Classifying irreducible exact covering systems of length pqr](../self-posed/r169-irreducible-coverings/PROOF.md) | R169 | ⚙️ | - |
 | | **Tier 9. Substantial contributions** (9) | | | |
-| **380.** | [Sharp convergence rates for asymmetric Stengle interval problems](../self-posed/wave-28-6-sharp-stengle-rates-asymmetric-odd-boundaries/PROOF.md) | W28.6 | ⬜ | [✓](../review/reports/wave-28-6.md#5-prior-work) |
-| **386.** | [A p-adic limit for normalized Fourier permanents at prime powers](../self-posed/wave-48-5-cyclic-fourier-permanent-padic/PROOF.md) | W48.5 | ⚙️ | [✓](../review/reports/wave-48-5.md#5-prior-work) |
-| **386.** | [No finite-period Gaussian Ehrhart rule for odd-denominator squares](../self-posed/wave-47-7-gaussian-square-no-finite-period/PROOF.md) | W47.7 | ⚙️ | [✓](../review/reports/wave-47-7.md#5-prior-work) |
-| **389.** | [One-pass near-optimal packing of disjoint subsequences](../self-posed/wave-48-1-disjoint-subsequence-quantitative/PROOF.md) | W48.1 | ⬜ | [✓](../review/reports/wave-48-1.md#5-prior-work) |
-| **393.** | [A fixed symmetric power determines the permutation’s cycle type](../self-posed/wave-29-5-recovering-permutation-cycles-from-symmetric-powers/PROOF.md) | W29.5 | ⬜ | [✓](../review/reports/wave-29-5.md#5-prior-work) |
-| **393.** | [Balancing signs enlarges mixed sumsets of same-step progressions](../self-posed/wave-26-2-two-progressions-mixed-fold-monotonicity/PROOF.md) | W26.2 | ⚙️ | [✓](../review/reports/wave-26-2.md#5-prior-work) |
-| **396.** | [D-finiteness changes at four identical compressed turns](../self-posed/wave-36-2-grid-path-four-turns/PROOF.md) | W36.2 | ⚙️ | [✓](../review/reports/wave-36-2.md#5-prior-work) |
-| **396.** | [Minimum volume and second-dilation bounds for empty simplices](../self-posed/wave-51-8-empty-simplex-second-dilate-minimum/PROOF.md) | W51.8 | ⚙️ | [✓](../review/reports/wave-51-8.md#5-prior-work) |
-| **407.** | [The smallest missing fringe subtree in a uniform unordered tree](../self-posed/wave-46-6-universal-fringe-coverage-unordered-trees/PROOF.md) | W46.6 | ⚙️ | [✓](../review/reports/wave-46-6.md#5-prior-work) |
+| **387.** | [Sharp convergence rates for asymmetric Stengle interval problems](../self-posed/wave-28-6-sharp-stengle-rates-asymmetric-odd-boundaries/PROOF.md) | W28.6 | ⬜ | [✓](../review/reports/wave-28-6.md#5-prior-work) |
+| **393.** | [A p-adic limit for normalized Fourier permanents at prime powers](../self-posed/wave-48-5-cyclic-fourier-permanent-padic/PROOF.md) | W48.5 | ⚙️ | [✓](../review/reports/wave-48-5.md#5-prior-work) |
+| **393.** | [No finite-period Gaussian Ehrhart rule for odd-denominator squares](../self-posed/wave-47-7-gaussian-square-no-finite-period/PROOF.md) | W47.7 | ⚙️ | [✓](../review/reports/wave-47-7.md#5-prior-work) |
+| **396.** | [One-pass near-optimal packing of disjoint subsequences](../self-posed/wave-48-1-disjoint-subsequence-quantitative/PROOF.md) | W48.1 | ⬜ | [✓](../review/reports/wave-48-1.md#5-prior-work) |
+| **400.** | [A fixed symmetric power determines the permutation’s cycle type](../self-posed/wave-29-5-recovering-permutation-cycles-from-symmetric-powers/PROOF.md) | W29.5 | ⬜ | [✓](../review/reports/wave-29-5.md#5-prior-work) |
+| **400.** | [Balancing signs enlarges mixed sumsets of same-step progressions](../self-posed/wave-26-2-two-progressions-mixed-fold-monotonicity/PROOF.md) | W26.2 | ⚙️ | [✓](../review/reports/wave-26-2.md#5-prior-work) |
+| **403.** | [D-finiteness changes at four identical compressed turns](../self-posed/wave-36-2-grid-path-four-turns/PROOF.md) | W36.2 | ⚙️ | [✓](../review/reports/wave-36-2.md#5-prior-work) |
+| **403.** | [Minimum volume and second-dilation bounds for empty simplices](../self-posed/wave-51-8-empty-simplex-second-dilate-minimum/PROOF.md) | W51.8 | ⚙️ | [✓](../review/reports/wave-51-8.md#5-prior-work) |
+| **414.** | [The smallest missing fringe subtree in a uniform unordered tree](../self-posed/wave-46-6-universal-fringe-coverage-unordered-trees/PROOF.md) | W46.6 | ⚙️ | [✓](../review/reports/wave-46-6.md#5-prior-work) |
 | | **Tier 10. Solid scoped contributions** (3) | | | |
-| **418.** | [Every lattice of height at most three has a left-linear NCI construction](../self-posed/wave-40-2-height-three-lattices-left-linear-nci/PROOF.md) | W40.2 | ⚙️ | [✓](../review/reports/wave-40-2.md#5-prior-work) |
-| **432.** | [Inverse-Gray sequence graphs are planar with treewidth at most three](../self-posed/wave-57-6-inverse-gray-sequence-graph-planarity/PROOF.md) | W57.6 | ⚙️ | [✓](../review/reports/wave-57-6.md#5-prior-work) |
-| **432.** | [Toroidal ribbon height parity is controlled by Fourier twists](../self-posed/wave-49-6-toroidal-ribbon-height-parity/PROOF.md) | W49.6 | ⚙️ | [✓](../review/reports/wave-49-6.md#5-prior-work) |
+| **425.** | [Every lattice of height at most three has a left-linear NCI construction](../self-posed/wave-40-2-height-three-lattices-left-linear-nci/PROOF.md) | W40.2 | ⚙️ | [✓](../review/reports/wave-40-2.md#5-prior-work) |
+| **439.** | [Inverse-Gray sequence graphs are planar with treewidth at most three](../self-posed/wave-57-6-inverse-gray-sequence-graph-planarity/PROOF.md) | W57.6 | ⚙️ | [✓](../review/reports/wave-57-6.md#5-prior-work) |
+| **439.** | [Toroidal ribbon height parity is controlled by Fourier twists](../self-posed/wave-49-6-toroidal-ribbon-height-parity/PROOF.md) | W49.6 | ⚙️ | [✓](../review/reports/wave-49-6.md#5-prior-work) |
 | | **Tier 11. Specialized completions and partials** (2) | | | |
-| **440.** | [The exact extremizers of prime-field subset parity bias](../self-posed/wave-45-4-parity-bias-exact-extremizers/PROOF.md) | W45.4 | ⬜ | [✓](../review/reports/wave-45-4.md#5-prior-work) |
-| **451.** | [Minimum-swap grouping is NP-complete with one scattered symbol](../self-posed/wave-47-5-grouping-one-scattered-symbol/PROOF.md) | W47.5 | ⚙️ | [✓](../review/reports/wave-47-5.md#5-prior-work) |
+| **447.** | [The exact extremizers of prime-field subset parity bias](../self-posed/wave-45-4-parity-bias-exact-extremizers/PROOF.md) | W45.4 | ⬜ | [✓](../review/reports/wave-45-4.md#5-prior-work) |
+| **458.** | [Minimum-swap grouping is NP-complete with one scattered symbol](../self-posed/wave-47-5-grouping-one-scattered-symbol/PROOF.md) | W47.5 | ⚙️ | [✓](../review/reports/wave-47-5.md#5-prior-work) |
 | | **Tier 12. Focused refinements** (5) | | | |
-| **475.** | [The full fixed-point law of a nearly increasing permutation](../self-posed/wave-31-6-near-increasing-fixed-point-law/PROOF.md) | W31.6 | ⚙️ | [✓](../review/reports/wave-31-6.md#5-prior-work) |
-| **475.** | [Strongly balanced graphs of logarithmic girth at fixed sparse density](../self-posed/wave-48-3-many-strongly-balanced-graphs/PROOF.md) | W48.3 | ⬜ | [✓](../review/reports/wave-48-3.md#5-prior-work) |
-| **475.** | [A sharp count and parity correction for reverse-complement windows](../self-posed/wave-49-3-reverse-complement-window-probability/PROOF.md) | W49.3 | ⬜ | [✓](../review/reports/wave-49-3.md#5-prior-work) |
-| **486.** | [The extremal and near-extremal cross-exact-one pairs](../self-posed/wave-34-5-cross-one-extremizers/PROOF.md) | W34.5 | ⚙️ | [✓](../review/reports/wave-34-5.md#5-prior-work) |
-| **486.** | [The first correction for grid permutations preserving no adjacency](../self-posed/wave-60-3-directed-grid-overlap-sharp-asymptotics/PROOF.md) | W60.3 | ⚙️ | [✓](../review/reports/wave-60-3.md#5-prior-work) |
+| **482.** | [The full fixed-point law of a nearly increasing permutation](../self-posed/wave-31-6-near-increasing-fixed-point-law/PROOF.md) | W31.6 | ⚙️ | [✓](../review/reports/wave-31-6.md#5-prior-work) |
+| **482.** | [Strongly balanced graphs of logarithmic girth at fixed sparse density](../self-posed/wave-48-3-many-strongly-balanced-graphs/PROOF.md) | W48.3 | ⬜ | [✓](../review/reports/wave-48-3.md#5-prior-work) |
+| **482.** | [A sharp count and parity correction for reverse-complement windows](../self-posed/wave-49-3-reverse-complement-window-probability/PROOF.md) | W49.3 | ⬜ | [✓](../review/reports/wave-49-3.md#5-prior-work) |
+| **493.** | [The extremal and near-extremal cross-exact-one pairs](../self-posed/wave-34-5-cross-one-extremizers/PROOF.md) | W34.5 | ⚙️ | [✓](../review/reports/wave-34-5.md#5-prior-work) |
+| **493.** | [The first correction for grid permutations preserving no adjacency](../self-posed/wave-60-3-directed-grid-overlap-sharp-asymptotics/PROOF.md) | W60.3 | ⚙️ | [✓](../review/reports/wave-60-3.md#5-prior-work) |
 | | **Tier 13. Narrow exact results** (2) | | | |
-| **496.** | [Minimizing bipartite list-edge-coloring counts by opposite nesting](../self-posed/wave-58-2-oppositely-nested-vertex-palettes/PROOF.md) | W58.2 | ⬜ | [✓](../review/reports/wave-58-2.md#5-prior-work) |
-| **502.** | [Which composition ideals have the same subword enumerator?](../self-posed/wave-32-1-composition-ideal-enumerator-classification/PROOF.md) | W32.1 | ⚙️ | [✓](../review/reports/wave-32-1.md#5-prior-work) |
+| **503.** | [Minimizing bipartite list-edge-coloring counts by opposite nesting](../self-posed/wave-58-2-oppositely-nested-vertex-palettes/PROOF.md) | W58.2 | ⬜ | [✓](../review/reports/wave-58-2.md#5-prior-work) |
+| **509.** | [Which composition ideals have the same subword enumerator?](../self-posed/wave-32-1-composition-ideal-enumerator-classification/PROOF.md) | W32.1 | ⚙️ | [✓](../review/reports/wave-32-1.md#5-prior-work) |
 | | **Tier 14. Companions and limited advances** (3) | | | |
-| **514.** | [The sharp four-special-direction threshold over prime-power fields](../self-posed/wave-20-5-four-special-directions-prime-powers/PROOF.md) | W20.5 | 🖥️ | [✓](../review/reports/wave-20-5.md#5-prior-work) |
-| **514.** | [Finite-size reversal in the Mallows fixed-point curve](../self-posed/wave-49-5-mallows-odd-finite-nonmonotonicity/PROOF.md) | W49.5 | ⬜ | [✓](../review/reports/wave-49-5.md#5-prior-work) |
-| **518.** | [Integral diagonal forms for powers of the shifted ribbon transition](../self-posed/wave-39-3-ribbon-transition-integral-powers/PROOF.md) | W39.3 | ⚙️ | [✓](../review/reports/wave-39-3.md#5-prior-work) |
+| **521.** | [The sharp four-special-direction threshold over prime-power fields](../self-posed/wave-20-5-four-special-directions-prime-powers/PROOF.md) | W20.5 | 🖥️ | [✓](../review/reports/wave-20-5.md#5-prior-work) |
+| **521.** | [Finite-size reversal in the Mallows fixed-point curve](../self-posed/wave-49-5-mallows-odd-finite-nonmonotonicity/PROOF.md) | W49.5 | ⬜ | [✓](../review/reports/wave-49-5.md#5-prior-work) |
+| **525.** | [Integral diagonal forms for powers of the shifted ribbon transition](../self-posed/wave-39-3-ribbon-transition-integral-powers/PROOF.md) | W39.3 | ⚙️ | [✓](../review/reports/wave-39-3.md#5-prior-work) |
