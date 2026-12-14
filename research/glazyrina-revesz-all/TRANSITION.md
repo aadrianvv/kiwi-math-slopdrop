@@ -20,7 +20,7 @@ We do not assume any interior disk at this scale.
 **Unweighted estimate.** For every $\tau>0$,
 $$
  |\{y\in\Gamma\cap B(x,H/16):|F(y)|\le\tau\sigma\}|
- \le C\sqrt\tau\,H.
+ \le C\tau\,H.
  \tag{2}
 $$
 To see this, set $z_y=y+Hb_y$ and $A_y=\mathbb E|z_y-a|^{-2}$. Then $H A_y\le\operatorname{Re}(b_y F(z_y))$ by support. For $|y-x|\le H/16$, Cauchy–Schwarz gives
@@ -32,7 +32,7 @@ Hence $|F(z_y)|\asymp\kappa\sigma$. Partition the normals of the portion under c
 $$
  b_\xi\cdot(z_y-\xi)\ge H/\sqrt2-H/8\ge H/2 .
 $$
-Thus from the pole $z_y$ the exterior harmonic density on the class is at least $c/H$ by tangent half-plane comparison. The rest of §3 of the width proof applies verbatim with pole $z_y$ and threshold $\tau\sigma$: the disk $B(z_y,H)$ is exterior, so the same boundary-to-pole derivative estimate for the exterior map holds, and $|F(z_y)|\gtrsim\kappa\sigma$. This gives length $O(\sqrt\tau H)$ in each class and proves (2).
+Thus from the pole $z_y$ the exterior harmonic density on the class is at least $c/H$ by tangent half-plane comparison. The rest of §3 of the width proof applies verbatim with pole $z_y$ and threshold $\tau\sigma$: the disk $B(z_y,H)$ is exterior, so the same boundary-to-pole derivative estimate for the exterior map holds, and $|F(z_y)|\gtrsim\kappa\sigma$. This gives length $O(\tau H)$ in each class and proves (2).
 
 **Small and moderate powers, $0<q\le2$.** Let $J$ be a boundary arc starting at $x$ of length $H/100$. Then
 $$

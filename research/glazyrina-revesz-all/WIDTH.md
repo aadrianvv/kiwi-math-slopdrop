@@ -93,7 +93,7 @@ To prove this let $\omega_z$ be harmonic measure in $\operatorname{int}K$ from t
 We prove that at the **same** scale $H$, for every $\tau>0$,
 $$
  \left|\{\xi\in\Gamma\cap B(0,H/16): |F(\xi)|\le\tau w\}\right|
- \ \le\ C\sqrt\tau\,H .
+ \ \le\ C\tau\,H .
  \tag{6}
 $$
 The length bars here denote arc length. For $|\xi|<H/16$ let $b$ be the outward unit normal at $\xi$. The interior disk gives $b\cdot(iH-\xi)\le-H/4$, so $b\cdot(-iH-\xi)\ge H/8$. Thus the exterior tangent half-plane contains the pole $-iH$ at depth at least $H/8$. Since that half-plane lies in the exterior $\Omega=\widehat{\mathbb C}\setminus K$, the Green function comparison now gives a **lower** bound
@@ -123,26 +123,24 @@ The function
 $$
  G(z)=z\Phi'(z) F(\Phi(z))
 $$
-is analytic on the exterior disk with $G(\infty)=1$ and positive real part. Indeed on the circle $z\Phi'(z)$ is a positive multiple of the outward normal, so every term $z\Phi'(z)/(\Phi(z)-a)$ has positive real part there. Hence
+is analytic on the exterior disk with $G(\infty)=1$ and positive real part. Indeed on the circle $z\Phi'(z)$ is a positive multiple of the outward normal, so every term $z\Phi'(z)/(\Phi(z)-a)$ has positive real part there. For any $\lambda>0$, the bounded harmonic function $\operatorname{Re}(\lambda/(\lambda+G))$ is nonnegative, is at least $1/4$ on $|G|\le\lambda$, and at the pole is at most $\lambda/|G(z_0)|$. The harmonic-measure mean-value identity therefore gives
 $$
- \int_\Gamma |G(\Phi^{-1}(\xi))|^{-1/2}\,d\omega(\xi)
- \le\sqrt2\,\operatorname{Re} G(z_0)^{-1/2}
- \le\sqrt2\, |G(z_0)|^{-1/2}
+ \omega\{|G(\Phi^{-1}(\xi))|\le\lambda\}\le 4\lambda/|G(z_0)|.
 $$
-by the positive-real-part branch and harmonicity. On the set in (6), (2) and (8) give $|G(\Phi^{-1}(\xi))|\le C\tau |G(z_0)|/\kappa$. This bounds its harmonic mass by $C'\sqrt\tau$, and (7) proves (6).
+On the set in (6), (2) and (8) give $|G(\Phi^{-1}(\xi))|\le C\tau |G(z_0)|/\kappa$. Take this as $\lambda$ and use (7) to conclude (6).
 
 ## 4. Passing to weighted mass
 
-Return to the original coordinates with diameter one. Write $E_\tau=\{x\in\Gamma:|F(x)|\le\tau w\}$ for $0<\tau\le\delta$. At every $x\in E_\tau$ we have constructed a scale $H_x$ with (5) and (6) in coordinates centered at $x$. Fix $t>0$. For all $x\in E_\tau$ with $|p(x)|^q>t$, take the balls $B(x,H_x/100)$ and extract a disjoint family $B_j$ whose fivefold dilations cover the centers. By (6) the length of $E_\tau$ in $5B_j$ is at most $C\sqrt\tau$ times the radius of $B_j$. Each $B_j$ contains boundary length at least its radius by connectedness and diameter one, and all these boundary points satisfy $C(Mf)^2>t$ by (5). Thus
+Return to the original coordinates with diameter one. Write $E_\tau=\{x\in\Gamma:|F(x)|\le\tau w\}$ for $0<\tau\le\delta$. At every $x\in E_\tau$ we have constructed a scale $H_x$ with (5) and (6) in coordinates centered at $x$. Fix $t>0$. For all $x\in E_\tau$ with $|p(x)|^q>t$, take the balls $B(x,H_x/100)$ and extract a disjoint family $B_j$ whose fivefold dilations cover the centers. By (6) the length of $E_\tau$ in $5B_j$ is at most $C\tau$ times the radius of $B_j$. Each $B_j$ contains boundary length at least its radius by connectedness and diameter one, and all these boundary points satisfy $C(Mf)^2>t$ by (5). Thus
 $$
  \left| E_\tau\cap\{|p|^q>t\}\right|
- \le C\sqrt\tau\,\left|\{C(Mf)^2>t\}\right|.
+ \le C\tau\,\left|\{C(Mf)^2>t\}\right|.
 $$
 Integrating in $t$ and applying the maximal estimate gives
 $$
- \int_{E_\tau}|p|^q\,ds\le C\sqrt\tau \int_\Gamma |p|^q\,ds.
+ \int_{E_\tau}|p|^q\,ds\le C\tau \int_\Gamma |p|^q\,ds.
 $$
-With a larger absolute constant this holds for every $\tau>0$. Under the probability $d\nu=|p|^q ds/\|p\|_q^q$, integration of the bound at $\tau=e^{-s}$ for $s>0$ gives $\int\log^-(|F|/w)\,d\nu\le C$. Jensen yields
+With a larger absolute constant this holds for every $\tau>0$. Under the probability $d\nu=|p|^q ds/\|p\|_q^q$, integration of the bound at $\tau=e^{-s}$ for $s>0$ gives $\int\log^-(|F|/w)\,d\nu\le C$. More generally, for $0<s<1$ the same tail bound gives $\int(|F|/w)^{-s}\,d\nu\le 1+Cs/(1-s)$ by the layer-cake formula. Jensen yields
 $$
  \frac{\|p'\|_q}{nw\|p\|_q}
  =\left(\int (|F|/w)^q\,d\nu\right)^{1/q}
