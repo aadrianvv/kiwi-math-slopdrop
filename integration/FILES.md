@@ -915,6 +915,23 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`MINKOWSKI.md`](../results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/MINKOWSKI.md) — Supplement
 - [`SUPPORT.md`](../results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/SUPPORT.md) — Supplement
 
+## [R411](../results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md) — Primary
+- [`LARGE-ORDERS.md`](../results/analysis-probability-and-optimization/r411-karlin-endpoint/LARGE-ORDERS.md) — Supplement
+- [`N-MINUS-THREE.md`](../results/analysis-probability-and-optimization/r411-karlin-endpoint/N-MINUS-THREE.md) — Supplement
+- [`N-MINUS-TWO.md`](../results/analysis-probability-and-optimization/r411-karlin-endpoint/N-MINUS-TWO.md) — Supplement
+- [`PENULTIMATE.md`](../results/analysis-probability-and-optimization/r411-karlin-endpoint/PENULTIMATE.md) — Supplement
+- [`checks/karlin-finite.py`](../results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py) — Code
+- [`checks/karlin-low-orders.py`](../results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-low-orders.py) — Code
+
+## [R412](../results/graphs-and-algorithms/r412-fixed-host-metric-embedding/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r412-fixed-host-metric-embedding/PROOF.md) — Primary
+- [`LINE-POWER.md`](../results/graphs-and-algorithms/r412-fixed-host-metric-embedding/LINE-POWER.md) — Supplement
+- [`POLYLOG.md`](../results/graphs-and-algorithms/r412-fixed-host-metric-embedding/POLYLOG.md) — Supplement
+- [`TREE-HOST.md`](../results/graphs-and-algorithms/r412-fixed-host-metric-embedding/TREE-HOST.md) — Supplement
+
 ## [R414](../results/analysis-probability-and-optimization/r414-percolation-polar-sets/PROOF.md)
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r414-percolation-polar-sets/PROOF.md) — Primary
@@ -923,3 +940,9 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R416](../results/analysis-probability-and-optimization/r416-percolation-spectral-clustering/PROOF.md)
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r416-percolation-spectral-clustering/PROOF.md) — Primary
+
+## [R417](../results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/PROOF.md) — Primary
+- [`CONSTRUCTION.md`](../results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/CONSTRUCTION.md) — Supplement
+- [`ENDPOINT.md`](../results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/ENDPOINT.md) — Supplement

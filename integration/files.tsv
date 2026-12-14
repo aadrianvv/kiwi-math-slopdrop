@@ -511,3 +511,17 @@ results/analysis-probability-and-optimization/r410-exceptional-percolation-local
 results/analysis-probability-and-optimization/r414-percolation-polar-sets/PROOF.md	research/percolation-polar-sets/POLARS.md	R414	Primary	R414	2aa0ca688b6af531194e68704a041c656f782883
 results/analysis-probability-and-optimization/r414-percolation-polar-sets/CAPACITY.md	research/percolation-polar-sets/CAPACITY.md	R414	Supplement		c5d72e1dad785aa28f0a3ccfd2d330c783721d85
 results/analysis-probability-and-optimization/r416-percolation-spectral-clustering/PROOF.md	research/percolation-polar-sets/CLUSTERING.md	R416	Primary	R416	da71a55a5e467cb1a421114d866af470572c39cb
+results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md	research/karlin-penultimate/COMPLETION.md	R411	Primary	R411	6aab9629ee84d698c851ddff5b287cb758fa9567
+results/analysis-probability-and-optimization/r411-karlin-endpoint/PENULTIMATE.md	research/karlin-penultimate/PROOF.md	R411	Supplement		e70e06a0cdd75c942605f0a97e56afe82b28ce7a
+results/analysis-probability-and-optimization/r411-karlin-endpoint/N-MINUS-TWO.md	research/karlin-penultimate/N-MINUS-TWO.md	R411	Supplement		cfd9d11e71008a6b23a0f4f4a648efabfffbf87e
+results/analysis-probability-and-optimization/r411-karlin-endpoint/N-MINUS-THREE.md	research/karlin-penultimate/N-MINUS-THREE.md	R411	Supplement		2e9913741a35e7c6e0f7c63eb677c618d4298693
+results/analysis-probability-and-optimization/r411-karlin-endpoint/LARGE-ORDERS.md	research/karlin-penultimate/LARGE-ORDERS.md	R411	Supplement		b93b66d571cb99a715cb75d13ad2a5b5d4d782c5
+results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py	research/karlin-penultimate/checks/karlin-finite.py	R411	Code		b4b9b1dec0844fce6acdea51899969db68cf58f7
+results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-low-orders.py	results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-low-orders.py	R411	Code		abbc007607b742766fd08a5290defdf3dd0de298
+results/graphs-and-algorithms/r412-fixed-host-metric-embedding/PROOF.md	research/graph-line-distortion/FIXED-HOST.md	R412	Primary	R412	2d06657b902868c86ab7430d221191e9a94ef524
+results/graphs-and-algorithms/r412-fixed-host-metric-embedding/TREE-HOST.md	research/graph-line-distortion/TREE-HOST.md	R412	Supplement		3aba52f5290fff4261ebbf0587ce80c85e102d76
+results/graphs-and-algorithms/r412-fixed-host-metric-embedding/POLYLOG.md	research/graph-line-distortion/POLYLOG.md	R412	Supplement		321b18ca55632a81be146383c54591b36ff81dfe
+results/graphs-and-algorithms/r412-fixed-host-metric-embedding/LINE-POWER.md	research/graph-line-distortion/PROOF.md	R412	Supplement		351c6ce85ab813a5243a3003d238ca01560a74ec
+results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/PROOF.md	research/eremenko-polynomial-deficiencies/SPECTRUM.md	R417	Primary	R417	ce7bb85bd7f7a2518ebfc610aa6339bb6806870b
+results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/ENDPOINT.md	research/eremenko-polynomial-deficiencies/ENDPOINT.md	R417	Supplement		ee00931473a161ba6648196a48b8ca8c47ce2c55
+results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/CONSTRUCTION.md	research/eremenko-polynomial-deficiencies/PROOF.md	R417	Supplement		cbed5cc219f6a22fac273e519a9f7a305003f79b
