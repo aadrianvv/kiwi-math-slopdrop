@@ -131,3 +131,7 @@ This finishes the induction. At $S=\varnothing$ one has $m=x=n/2$, a lattice poi
 ## Comparison with prior work
 
 [Kahn’s 2001 paper](https://doi.org/10.1017/S0963548301004631) established the total-count bound in the bipartite case, and [Zhao](https://web.mit.edu/yufeiz/www/papers/indep_reg.pdf) extended the bound to all regular graphs, including the generating function at every positive fugacity. Pointwise comparison of generating functions does not give coefficientwise comparison. [Alexander and Mink, Theorem 1.9](https://arxiv.org/html/1308.3242v2) handle small set sizes, including size four for triangle-free graphs. [Watanabe](https://arxiv.org/abs/2610.14892) treats prescribed counts on fibers of bipartite covers under structural restrictions; that does not imply a coefficientwise bound for every regular graph. The present proof uses only residual degree counting and a coefficientwise convex envelope.
+
+## Equality and a finite replay
+
+The [rigidity companion](RIGIDITY.md) gives equality at every set size, with strictness for every nonextremal graph at sizes $4\le t\le n/2$, and explicit deficits in terms of local witnesses. Run `python3 check.py` from this folder for an optional exact replay of the envelope comparisons and selected small graph families. The analytic proof does not rely on those finite tests.
