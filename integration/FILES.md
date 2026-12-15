@@ -292,6 +292,40 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`p17c-shape-fluctuations.md`](../projects/high-dimensional-poisson-cells/p17c-shape-fluctuations.md) — Primary
 - [`supporting/poisson/poisson-prior.md`](../projects/high-dimensional-poisson-cells/supporting/poisson/poisson-prior.md) — Notes or data
 
+## [P19](../projects/random-convex-hulls/README.md)
+
+- [`r550-random-hull-intrinsic-deficit/SECOND-LOG.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/SECOND-LOG.md) — Primary
+- [`r551-random-hull-mixed-gaussian/LOG-CONCAVE.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LOG-CONCAVE.md) — Primary
+- [`r550-random-hull-intrinsic-deficit/APOLLONIAN-SURFACE.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/APOLLONIAN-SURFACE.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/ASPECT.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/ASPECT.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/CRITICAL-LOG.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/CRITICAL-LOG.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/FAST.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/FAST.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/FULL-LOG.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/FULL-LOG.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/GAUSSIAN.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/GAUSSIAN.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/MODERATE.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/MODERATE.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/POLYTOPE.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/POLYTOPE.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/POWER.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/POWER.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/PROOF.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/PROOF.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/RATE.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/RATE.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/TAIL.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/TAIL.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/VARIANCE-ENTROPY.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/VARIANCE-ENTROPY.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/VARIANCE-FAST.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/VARIANCE-FAST.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/VARIANCE-LOG.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/VARIANCE-LOG.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/VARIANCE.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/VARIANCE.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/ZONOID-LOWER.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/ZONOID-LOWER.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/DIRECT-D3.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/DIRECT-D3.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/GRYGIEREK.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/GRYGIEREK.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/LP-PHASE.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LP-PHASE.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/LP-PLANAR-BRIDGE.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LP-PLANAR-BRIDGE.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/LP-SURFACE.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LP-SURFACE.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/LP-TANGENT.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LP-TANGENT.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/MINIMUM.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/MINIMUM.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/MIXED-TV.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/MIXED-TV.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/MOVING-LP.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/MOVING-LP.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/RARE-ABSORPTION.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/RARE-ABSORPTION.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/RARE-LP.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/RARE-LP.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/SMOOTH-TV.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/SMOOTH-TV.md) — Supporting
+
 ## [P25](../projects/monadic-nip-orbits/README.md)
 
 - [`EXPONENTIAL.md`](../projects/monadic-nip-orbits/EXPONENTIAL.md) — Primary
@@ -1467,3 +1501,81 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R548](../results/analysis-probability-and-optimization/r548-ruckle-accumulation-fixed/PROOF.md)
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r548-ruckle-accumulation-fixed/PROOF.md) — Primary
+
+## [R549](../results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/PROOF.md) — Primary
+- [`EDGE-BUDGET.md`](../results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/EDGE-BUDGET.md) — Supporting
+- [`RIGIDITY.md`](../results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/RIGIDITY.md) — Supporting
+- [`check.py`](../results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/check.py) — Code
+- [`check_edge_budget.py`](../results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/check_edge_budget.py) — Code
+
+## [R552](../results/graphs-and-algorithms/r552-upper-matching-catalan-range/ABSOLUTE.md)
+
+- [`ABSOLUTE.md`](../results/graphs-and-algorithms/r552-upper-matching-catalan-range/ABSOLUTE.md) — Primary
+- [`CUBIC.md`](../results/graphs-and-algorithms/r552-upper-matching-catalan-range/CUBIC.md) — Supporting
+- [`LINEAR.md`](../results/graphs-and-algorithms/r552-upper-matching-catalan-range/LINEAR.md) — Supporting
+- [`PROOF.md`](../results/graphs-and-algorithms/r552-upper-matching-catalan-range/PROOF.md) — Supporting
+- [`QUADRATIC.md`](../results/graphs-and-algorithms/r552-upper-matching-catalan-range/QUADRATIC.md) — Supporting
+- [`SPARSE.md`](../results/graphs-and-algorithms/r552-upper-matching-catalan-range/SPARSE.md) — Supporting
+- [`TRANSFER.md`](../results/graphs-and-algorithms/r552-upper-matching-catalan-range/TRANSFER.md) — Supporting
+- [`check.py`](../results/graphs-and-algorithms/r552-upper-matching-catalan-range/check.py) — Code
+
+## [R553](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/SHARP-COVERAGE.md)
+
+- [`SHARP-COVERAGE.md`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/SHARP-COVERAGE.md) — Primary
+- [`ABOVE-SQUARE.md`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/ABOVE-SQUARE.md) — Supporting
+- [`FINITE-GROUPS.md`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/FINITE-GROUPS.md) — Supporting
+- [`INTERNAL-SPLIT.md`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/INTERNAL-SPLIT.md) — Supporting
+- [`LATIN.md`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/LATIN.md) — Supporting
+- [`PROOF.md`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/PROOF.md) — Supporting
+- [`UNRESTRICTED.md`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/UNRESTRICTED.md) — Supporting
+- [`check-internal-split.py`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-internal-split.py) — Code
+- [`check-latin-tensor.js`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-latin-tensor.js) — Code
+- [`check-unrestricted-parity.js`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-unrestricted-parity.js) — Code
+
+## [R554](../results/graphs-and-algorithms/r554-maximum-induced-expander/SPECTRAL-BOUNDARY.md)
+
+- [`SPECTRAL-BOUNDARY.md`](../results/graphs-and-algorithms/r554-maximum-induced-expander/SPECTRAL-BOUNDARY.md) — Primary
+- [`BIT-ROUNDING.md`](../results/graphs-and-algorithms/r554-maximum-induced-expander/BIT-ROUNDING.md) — Supporting
+- [`CAPACITIES.md`](../results/graphs-and-algorithms/r554-maximum-induced-expander/CAPACITIES.md) — Supporting
+- [`CUBIC-SDP.md`](../results/graphs-and-algorithms/r554-maximum-induced-expander/CUBIC-SDP.md) — Supporting
+- [`FAST-PEEL.md`](../results/graphs-and-algorithms/r554-maximum-induced-expander/FAST-PEEL.md) — Supporting
+- [`FAST-SPECTRAL.md`](../results/graphs-and-algorithms/r554-maximum-induced-expander/FAST-SPECTRAL.md) — Supporting
+- [`PROOF.md`](../results/graphs-and-algorithms/r554-maximum-induced-expander/PROOF.md) — Supporting
+- [`SDP2-BOUNDARY.md`](../results/graphs-and-algorithms/r554-maximum-induced-expander/SDP2-BOUNDARY.md) — Supporting
+- [`SQRT-ROUNDING.md`](../results/graphs-and-algorithms/r554-maximum-induced-expander/SQRT-ROUNDING.md) — Supporting
+- [`check-cubic-sdp.py`](../results/graphs-and-algorithms/r554-maximum-induced-expander/check-cubic-sdp.py) — Code
+- [`check-fast-peel.py`](../results/graphs-and-algorithms/r554-maximum-induced-expander/check-fast-peel.py) — Code
+
+## [R555](../results/number-theory-and-additive/r555-lorentz-regular-variation/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r555-lorentz-regular-variation/PROOF.md) — Primary
+
+## [R556](../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/BELOW.md)
+
+- [`BELOW.md`](../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/BELOW.md) — Primary
+- [`CUTOFF.md`](../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/CUTOFF.md) — Supporting
+- [`DENSE.md`](../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/DENSE.md) — Supporting
+- [`ENDPOINT.md`](../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/ENDPOINT.md) — Supporting
+- [`HALF-REPLAY.md`](../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/HALF-REPLAY.md) — Supporting
+- [`HALF.md`](../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/HALF.md) — Supporting
+- [`SPARSE.md`](../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/SPARSE.md) — Supporting
+- [`check-half.py`](../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/check-half.py) — Code
+
+## [R557](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/HALF-EXPONENT.md)
+
+- [`HALF-EXPONENT.md`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/HALF-EXPONENT.md) — Primary
+- [`PROOF.md`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/PROOF.md) — Supporting
+- [`REGULAR-ADDENDUM.md`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/REGULAR-ADDENDUM.md) — Supporting
+- [`REGULAR-HOSTS.md`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/REGULAR-HOSTS.md) — Supporting
+- [`REGULAR.md`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/REGULAR.md) — Supporting
+- [`check-half.py`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-half.py) — Code
+- [`check-host.py`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-host.py) — Code
+- [`check-regular-core.py`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-regular-core.py) — Code
+- [`check-regular.py`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-regular.py) — Code
+- [`check.py`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check.py) — Code
+
+## [R558](../results/analysis-probability-and-optimization/r558-aldous-giant-induced-gap/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r558-aldous-giant-induced-gap/PROOF.md) — Primary
