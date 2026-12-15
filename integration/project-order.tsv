@@ -15,18 +15,20 @@ rank	id	title	reason
 14	P27	Cameron’s orbit-algebra questions	Strong entirety and polynomiality are separate algebraic questions about orbit algebras. The two chapters retain their separate scopes and source credits.
 15	P26	Rigidity and middle stresses with bounded missing faces	The rigidity and affine reconstruction theorems use related missing-face hypotheses but settle different rank and geometric recovery questions. Overlapping proofs and corollaries are not additional results.
 16	P23	Agreement subtrees of random binary trees	The uniform and Yule–Harding models have computable agreement exponents up to logarithmic factors. The proofs use different splitting laws and do not compare the two exponents.
-17	P22	Route quality and total length in geometric networks	Two sharp length bounds control every pair of terminals, for arbitrary configurations and for grids. A third theorem determines the cost of small mean route excess at each distance in stationary Poisson networks.
-18	P16	Prime supports and deletion thresholds	The cross-scale estimate for Erdős 983(ii) carries most of the weight. The deletion threshold addresses a related question.
-18	P15	Discrepancy of digital and hybrid sequences	The arbitrary-matrix lower bound and finite confidence estimates cover different aspects of digital discrepancy.
-20	P21	Well-quasi-ordered graph ages	One well-quasi-ordered graph age can have a superexponential profile and nearly linear clique-width. Another contains Rado’s order and fails better-quasi-ordering.
-21	P24	Named points and countable completions	A test with two named elements yields arbitrary WQO labels in finite binary signatures. A separate argument transfers the guarded decomposition to countable structures with BQO labels.
-22	P3	Sárközy–Sós representation counts	The positive-weight necessity theorem and attainable constants lead. Signed cases add scope under distinct restrictions.
-23	P11	Divisors in intervals	A counterexample at eleven divisors, replacement estimates for long windows, and exact multiplicity profiles for fixed ratios.
-23	P9	Quantitative Helly numbers	Uniform control in dimension and point count gains value from exact regimes. The exact general function remains unknown here.
-25	P20	Joint queue lengths and fluid limits in cyclic polling	One result determines the joint queue-length transforms under mixed service. The other identifies a deterministic cycle and a uniform waiting-time limit under renewal arrivals, and shows where the Poisson branching assumption fails to transfer.
-26	P12	Random polynomial critical points	Pairing and fluctuation laws separate the conjectured behavior of roots from a numerical Gaussian prediction.
-27	P14	Random matching counts modulo integers	The ring-valued law unifies graphs and hypergraphs. Some extensions depend on the same mixing argument.
-27	P1	Colorful convex partitions	Prime-group profiles and further composite cases give a substantial partial result. The general composite problem remains.
-29	P2	Speyer coefficients and Panzer identities	Quadratic positivity in all ranks and special graph identities have independent value.
-30	P17	High dimensional Poisson cells	Three complementary limit theorems describe the zero cell, typical cell and shape fluctuations in high dimension.
-30	P13	Coplanarity on smooth manifolds	Forced coplanarity in dimension five complements a local result in higher dimensions and an explicit four-dimensional example.
+17	P33	Monotonicity of random polytopes	The vertex, simplex and symmetric-cone results vary the number of samples. The separate inclusion theorem varies the sampling body. The statements are complementary and do not assert all face-count monotonicities for arbitrary bodies.
+18	P22	Route quality and total length in geometric networks	Two sharp length bounds control every pair of terminals, for arbitrary configurations and for grids. A third theorem determines the cost of small mean route excess at each distance in stationary Poisson networks.
+19	P16	Prime supports and deletion thresholds	The cross-scale estimate for Erdős 983(ii) carries most of the weight. The deletion threshold addresses a related question.
+19	P15	Discrepancy of digital and hybrid sequences	The arbitrary-matrix lower bound and finite confidence estimates cover different aspects of digital discrepancy.
+21	P21	Well-quasi-ordered graph ages	One well-quasi-ordered graph age can have a superexponential profile and nearly linear clique-width. Another contains Rado’s order and fails better-quasi-ordering.
+22	P32	Exact additive complements: arity and growth	The arity hierarchy and prescribed growth profiles address existential questions. The two completion theorems instead give criteria for an actual given sequence. They share the exact counting-product notion, not eventual uniqueness.
+23	P24	Named points and countable completions	A test with two named elements yields arbitrary WQO labels in finite binary signatures. A separate argument transfers the guarded decomposition to countable structures with BQO labels.
+24	P3	Sárközy–Sós representation counts	The positive-weight necessity theorem and attainable constants lead. Signed cases add scope under distinct restrictions.
+25	P11	Divisors in intervals	A counterexample at eleven divisors, replacement estimates for long windows, and exact multiplicity profiles for fixed ratios.
+25	P9	Quantitative Helly numbers	Uniform control in dimension and point count gains value from exact regimes. The exact general function remains unknown here.
+27	P20	Joint queue lengths and fluid limits in cyclic polling	One result determines the joint queue-length transforms under mixed service. The other identifies a deterministic cycle and a uniform waiting-time limit under renewal arrivals, and shows where the Poisson branching assumption fails to transfer.
+28	P12	Random polynomial critical points	Pairing and fluctuation laws separate the conjectured behavior of roots from a numerical Gaussian prediction.
+29	P14	Random matching counts modulo integers	The ring-valued law unifies graphs and hypergraphs. Some extensions depend on the same mixing argument.
+29	P1	Colorful convex partitions	Prime-group profiles and further composite cases give a substantial partial result. The general composite problem remains.
+31	P2	Speyer coefficients and Panzer identities	Quadratic positivity in all ranks and special graph identities have independent value.
+32	P17	High dimensional Poisson cells	Three complementary limit theorems describe the zero cell, typical cell and shape fluctuations in high dimension.
+32	P13	Coplanarity on smooth manifolds	Forced coplanarity in dimension five complements a local result in higher dimensions and an explicit four-dimensional example.

@@ -13,5 +13,5 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 2. Landmark results** (2) | | | |
-| **57.** | [Prime linear forms in orbit algebras](../../projects/cameron-orbit-algebras/PRIME-FORMS.md) | P27a | ⬜ | [✓](../../review/reports/r435.md#5-prior-work) |
-| **57.** | [Polynomiality for transitive orbit algebras](../../projects/cameron-orbit-algebras/TRANSITIVE.md) | P27b | ⬜ | [✓](../../review/reports/r436.md#5-prior-work) |
+| **60.** | [Prime linear forms in orbit algebras](../../projects/cameron-orbit-algebras/PRIME-FORMS.md) | P27a | ⬜ | [✓](../../review/reports/r435.md#5-prior-work) |
+| **60.** | [Polynomiality for transitive orbit algebras](../../projects/cameron-orbit-algebras/TRANSITIVE.md) | P27b | ⬜ | [✓](../../review/reports/r436.md#5-prior-work) |

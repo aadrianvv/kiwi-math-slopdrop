@@ -267,3 +267,9 @@ By (9)–(10) the lower test now applies, giving $c\ge F_\gamma(\mathbf e_1)=2-\
 
 
 The [starting-forest extension](PROFILES.md) also proves the starting-profile claim in §2.3 of the 2008 draft.
+
+## December 15 companion
+
+[Finite N Rate](FINITE-N-RATE.md)
+
+Adds a uniform $O(n^{-1/9})$ error to the limiting unrestricted optimum evaluated at the empirical starting-forest profile, for uniform single-offer, exponential single-offer and Poisson offers. The exponent is not claimed optimal. The earlier qualitative initial-profile convergence is not a new result here. This does not compare the performance of one online policy across models.
