@@ -11,9 +11,9 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 2. Landmark results** (1) | | | |
-| **56.** | [A computable growth exponent for agreement subtrees of independent uniform binary trees](../../results/analysis-probability-and-optimization/r212-uniform-binary-agreement-subtrees/PROOF.md) | R212 | ⬜ | [✓](../../review/reports/r212.md#5-prior-work) |
+| **57.** | [A computable growth exponent for agreement subtrees of independent uniform binary trees](../../results/analysis-probability-and-optimization/r212-uniform-binary-agreement-subtrees/PROOF.md) | R212 | ⬜ | [✓](../../review/reports/r212.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (1) | | | |
-| **149.** | [The computable growth exponent of Yule–Harding agreement subtrees](../../results/analysis-probability-and-optimization/r290-yule-harding-agreement-subtrees/PROOF.md) | R290 | 🖥️ | [✓](../../review/reports/r290.md#5-prior-work) |
+| **150.** | [The computable growth exponent of Yule–Harding agreement subtrees](../../results/analysis-probability-and-optimization/r290-yule-harding-agreement-subtrees/PROOF.md) | R290 | 🖥️ | [✓](../../review/reports/r290.md#5-prior-work) |
 
 ---
 
