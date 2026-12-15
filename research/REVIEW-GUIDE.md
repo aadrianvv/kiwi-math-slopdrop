@@ -4,7 +4,7 @@
 
 [Bias laws for recursive separable increasing subsequences](recursive-separable-bias/README.md): stationary endpoint asymptotics and profiles, plus an independent finite-size critical-window theorem. No ranking change.
 
-[Spanning-tree spectra from a single dense host](hamilton-deletion-tree-spectra/PROOF.md) · [growing regular degrees](hamilton-deletion-tree-spectra/REGULAR.md): improves the known lower exponent from one-quarter to one-third, even among graphs obtained by deleting Hamilton cycles from one host. These coefficients are lower bounds, not a leading-constant claim. The regular companion has sharp log-count order $\Theta(n\log d)$ for growing degrees at most half the order.
+[Spanning-tree spectra from a single dense host](hamilton-deletion-tree-spectra/PROOF.md) · [growing regular degrees](hamilton-deletion-tree-spectra/REGULAR.md) · [regular host variants](hamilton-deletion-tree-spectra/REGULAR-HOSTS.md): improves the known lower exponent from one-quarter to one-third, even among graphs obtained by deleting Hamilton cycles from one host. These coefficients are lower bounds, not a leading-constant claim. The regular companion has sharp log-count order $\Theta(n\log d)$ for growing degrees at most half the order.
 
 [Exact additive complements under superlogarithmic ratio growth](lacunary-additive-complements/PROOF.md): gives an exact complement even with a density-zero exceptional set of indices, using a small-dimensional torus cell of prescribed index. This is a sufficient condition and does not cover every lacunary sequence.
 
