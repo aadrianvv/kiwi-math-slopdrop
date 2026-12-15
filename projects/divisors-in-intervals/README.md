@@ -13,8 +13,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (2) | | | |
-| **75.** | [Ford’s interval-divisor conjecture fails at eleven divisors](../../projects/divisors-in-intervals/p11a-eleven-divisors.md) | P11a | ✅ | [✓](../../review/reports/r025.md#5-prior-work) |
-| **169.** | [Counting integers with a fixed number of divisors in long intervals](../../projects/divisors-in-intervals/p11b-long-intervals.md) | P11b | ⬜ | [✓](../../review/reports/r029.md#5-prior-work) |
+| **76.** | [Ford’s interval-divisor conjecture fails at eleven divisors](../../projects/divisors-in-intervals/p11a-eleven-divisors.md) | P11a | ✅ | [✓](../../review/reports/r025.md#5-prior-work) |
+| **173.** | [Counting integers with a fixed number of divisors in long intervals](../../projects/divisors-in-intervals/p11b-long-intervals.md) | P11b | ⬜ | [✓](../../review/reports/r029.md#5-prior-work) |
 | | **Tier 4. Flagships** (2) | | | |
-| **223.** | [Exact multiplicities of divisors in fixed-ratio intervals](../../projects/divisors-in-intervals/p11d-fixed-ratio.md) | P11d | ⬜ | [✓](../../review/reports/r214.md#5-prior-work) |
-| **262.** | [Counting divisors in the complementary range of Ford’s problem](../../projects/divisors-in-intervals/p11c-complementary-range.md) | P11c | ⬜ | [✓](../../review/reports/r062.md#5-prior-work) |
+| **227.** | [Exact multiplicities of divisors in fixed-ratio intervals](../../projects/divisors-in-intervals/p11d-fixed-ratio.md) | P11d | ⬜ | [✓](../../review/reports/r214.md#5-prior-work) |
+| **266.** | [Counting divisors in the complementary range of Ford’s problem](../../projects/divisors-in-intervals/p11c-complementary-range.md) | P11c | ⬜ | [✓](../../review/reports/r062.md#5-prior-work) |

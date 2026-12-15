@@ -632,3 +632,15 @@ results/enumerative-combinatorics/r485-kronecker-monomial/PROOF.md	research/kron
 results/analysis-probability-and-optimization/r486-heun-uniform-count/PHASE.md	research/heun-uniform-count/PHASE.md	R486	Primary	R486	dba8d1dd73e061e4792bf0f3c47a31d5c63497cd
 results/analysis-probability-and-optimization/r486-heun-uniform-count/PROOF.md	research/heun-uniform-count/PROOF.md	R486	Supplement		506a6c204ffd9db349036137f06770aa23751e10
 results/analysis-probability-and-optimization/r486-heun-uniform-count/POLYNOMIAL.md	research/heun-uniform-count/POLYNOMIAL.md	R486	Supplement		0229ed33f21ad0235a626891f5e1a533e72f86be
+results/analysis-probability-and-optimization/r487-anderson-weber-adjacent/PROOF.md	research/anderson-weber-adjacent/PROOF.md	R487	Primary	R487	f82871bb02f881d0d50e4dd133d44fd291dd37d9
+results/analysis-probability-and-optimization/r487-anderson-weber-adjacent/check_boards.cpp	research/anderson-weber-adjacent/check_boards.cpp	R487	Code		eafc9b34f74da3228fe086bbddc55786aaf92adb
+results/analysis-probability-and-optimization/r487-anderson-weber-adjacent/check_margins.py	research/anderson-weber-adjacent/check_margins.py	R487	Code		f169ce6380705444349324015b8201201ef93c73
+results/discrete-geometry-and-tilings/r488-cubical-edge-rigidity/EQUALITY.md	research/cubical-edge-rigidity/EQUALITY.md	R488	Primary	R488	18eb2beb4cf96b1e2f11c30c251caf4f97d3801c
+results/discrete-geometry-and-tilings/r488-cubical-edge-rigidity/FOUR.md	research/cubical-edge-rigidity/FOUR.md	R488	Supplement		05e13692c5689ee5391c87bb184d9a6fd8be44fb
+results/discrete-geometry-and-tilings/r488-cubical-edge-rigidity/PROOF.md	research/cubical-edge-rigidity/PROOF.md	R488	Supplement		8b02c5f744e34089297fa2d263d8cb74daca88b7
+results/analysis-probability-and-optimization/r489-zygmund-relative-union/NULL.md	research/zygmund-relative-union/NULL.md	R489	Primary	R489	ab9ca436b7035565acb0006701fb904f7d97954f
+results/analysis-probability-and-optimization/r489-zygmund-relative-union/POSITIVE.md	research/zygmund-relative-union/POSITIVE.md	R489	Supplement		b00f06ff0fb3e6a11b288a082259791e4da1dc89
+results/analysis-probability-and-optimization/r489-zygmund-relative-union/PROOF.md	research/zygmund-relative-union/PROOF.md	R489	Supplement		46a216cef2ea53e2e6ecf5c2396db6c818d09cb1
+results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/PROOF.md	research/kazhdan-lusztig-two-positive/PROOF.md	R490	Primary	R490	3fb9f7ca615ffb3ab5e0c5852b85abecb71f0ecf
+results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/ALL-ORDERS.md	research/kazhdan-lusztig-two-positive/ALL-ORDERS.md	R490	Supplement		943bcfbe326c6ddb5036dff19a00b2c11875beca
+results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/check.py	research/kazhdan-lusztig-two-positive/check.py	R490	Code		06acbe5e4c87ccabd5b6b9ca516440d50f2ce934

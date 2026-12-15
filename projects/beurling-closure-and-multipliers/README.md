@@ -13,5 +13,5 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 2. Landmark results** (2) | | | |
-| **70.** | [Beurling closure without polynomial approximation](../../projects/beurling-closure-and-multipliers/CLOSURE.md) | P28a | ⬜ | [✓](../../review/reports/r442.md#5-prior-work) |
-| **70.** | [Beurling’s proper converting multipliers need not be dense](../../projects/beurling-closure-and-multipliers/MULTIPLIERS.md) | P28b | ⬜ | [✓](../../review/reports/r443.md#5-prior-work) |
+| **71.** | [Beurling closure without polynomial approximation](../../projects/beurling-closure-and-multipliers/CLOSURE.md) | P28a | ⬜ | [✓](../../review/reports/r442.md#5-prior-work) |
+| **71.** | [Beurling’s proper converting multipliers need not be dense](../../projects/beurling-closure-and-multipliers/MULTIPLIERS.md) | P28b | ⬜ | [✓](../../review/reports/r443.md#5-prior-work) |

@@ -1227,3 +1227,27 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`PHASE.md`](../results/analysis-probability-and-optimization/r486-heun-uniform-count/PHASE.md) — Primary
 - [`POLYNOMIAL.md`](../results/analysis-probability-and-optimization/r486-heun-uniform-count/POLYNOMIAL.md) — Supplement
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r486-heun-uniform-count/PROOF.md) — Supplement
+
+## [R487](../results/analysis-probability-and-optimization/r487-anderson-weber-adjacent/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r487-anderson-weber-adjacent/PROOF.md) — Primary
+- [`check_boards.cpp`](../results/analysis-probability-and-optimization/r487-anderson-weber-adjacent/check_boards.cpp) — Code
+- [`check_margins.py`](../results/analysis-probability-and-optimization/r487-anderson-weber-adjacent/check_margins.py) — Code
+
+## [R488](../results/discrete-geometry-and-tilings/r488-cubical-edge-rigidity/EQUALITY.md)
+
+- [`EQUALITY.md`](../results/discrete-geometry-and-tilings/r488-cubical-edge-rigidity/EQUALITY.md) — Primary
+- [`FOUR.md`](../results/discrete-geometry-and-tilings/r488-cubical-edge-rigidity/FOUR.md) — Supplement
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r488-cubical-edge-rigidity/PROOF.md) — Supplement
+
+## [R489](../results/analysis-probability-and-optimization/r489-zygmund-relative-union/NULL.md)
+
+- [`NULL.md`](../results/analysis-probability-and-optimization/r489-zygmund-relative-union/NULL.md) — Primary
+- [`POSITIVE.md`](../results/analysis-probability-and-optimization/r489-zygmund-relative-union/POSITIVE.md) — Supplement
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r489-zygmund-relative-union/PROOF.md) — Supplement
+
+## [R490](../results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/PROOF.md) — Primary
+- [`ALL-ORDERS.md`](../results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/ALL-ORDERS.md) — Supplement
+- [`check.py`](../results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/check.py) — Code
