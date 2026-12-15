@@ -20,7 +20,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **190.** | [Inversions of diffusing particles violate the predicted scaling law](../../projects/brownian-ranks-and-first-passage/p10g-inversions.md) | P10g | ⬜ | [✓](../../review/reports/r021.md#5-prior-work) |
 | **204.** | [The first reversal of Brownian particle order in large populations](../../projects/brownian-ranks-and-first-passage/p10h-reversal.md) | P10h | ⬜ | [✓](../../review/reports/r022.md#5-prior-work) |
 | | **Tier 4. Flagships** (2) | | | |
-| **318.** | [Brownian occupation times in a high-dimensional orthant](../../projects/brownian-ranks-and-first-passage/p10e-occupation-times.md) | P10e | ⬜ | [✓](../../review/reports/r058.md#5-prior-work) |
-| **328.** | [Brownian survival exponents for avoiding the bottom ranks](../../projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) | P10b | ⬜ | [✓](../../review/reports/r083.md#5-prior-work) |
+| **319.** | [Brownian occupation times in a high-dimensional orthant](../../projects/brownian-ranks-and-first-passage/p10e-occupation-times.md) | P10e | ⬜ | [✓](../../review/reports/r058.md#5-prior-work) |
+| **329.** | [Brownian survival exponents for avoiding the bottom ranks](../../projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) | P10b | ⬜ | [✓](../../review/reports/r083.md#5-prior-work) |
 | | **Tier 5. Major advances** (1) | | | |
-| **401.** | [Persistence of a positive majority of Brownian particles](../../projects/brownian-ranks-and-first-passage/p10f-majority.md) | P10f | ⬜ | - |
+| **403.** | [Persistence of a positive majority of Brownian particles](../../projects/brownian-ranks-and-first-passage/p10f-majority.md) | P10f | ⬜ | - |

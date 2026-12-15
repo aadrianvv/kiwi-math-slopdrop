@@ -1415,6 +1415,10 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 
 - [`PROOF.md`](../results/discrete-geometry-and-tilings/r535-barany-elliptic-type/PROOF.md) — Primary
 
+## [R536](../results/analysis-probability-and-optimization/r536-universal-equivalent-series/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r536-universal-equivalent-series/PROOF.md) — Primary
+
 ## [R537](../results/number-theory-and-additive/r537-katai-prime-factor-words/PROOF.md)
 
 - [`PROOF.md`](../results/number-theory-and-additive/r537-katai-prime-factor-words/PROOF.md) — Primary
@@ -1438,3 +1442,28 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R542](../results/number-theory-and-additive/r542-erdos-squarefree-property-q/PROOF.md)
 
 - [`PROOF.md`](../results/number-theory-and-additive/r542-erdos-squarefree-property-q/PROOF.md) — Primary
+
+## [R543](../results/analysis-probability-and-optimization/r543-malmquist-finite-branching/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r543-malmquist-finite-branching/PROOF.md) — Primary
+- [`EXCEPTIONAL.md`](../results/analysis-probability-and-optimization/r543-malmquist-finite-branching/EXCEPTIONAL.md) — Supplement
+
+## [R544](../results/number-theory-and-additive/r544-katai-smooth-neighbors/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r544-katai-smooth-neighbors/PROOF.md) — Primary
+
+## [R545](../results/number-theory-and-additive/r545-erdos-squarefree-infinite-sums/INFINITE.md)
+
+- [`INFINITE.md`](../results/number-theory-and-additive/r545-erdos-squarefree-infinite-sums/INFINITE.md) — Primary
+
+## [R546](../results/posets-and-topology/r546-simon-stable-finite-weight-groups/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r546-simon-stable-finite-weight-groups/PROOF.md) — Primary
+
+## [R547](../results/enumerative-combinatorics/r547-klivans-reiner-positivity/PARTIAL.md)
+
+- [`PARTIAL.md`](../results/enumerative-combinatorics/r547-klivans-reiner-positivity/PARTIAL.md) — Primary
+
+## [R548](../results/analysis-probability-and-optimization/r548-ruckle-accumulation-fixed/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r548-ruckle-accumulation-fixed/PROOF.md) — Primary
