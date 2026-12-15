@@ -18,9 +18,10 @@ the integer translates. Integrating over the unit parameter interval
 covers k periods when the winding length is k times the fibre spacing.
 
 The exchange of the sum and integral is proved on Lebesgue measure using
-the finite sum of the integrals of the nonnegative terms. This file does
-not group an ambient lattice into fibres or prove higher-dimensional
-Poisson summation, the Gaussian mass contraction, or a Seysen bound.
+the finite sum of the integrals of the nonnegative terms. It also handles a
+countable weighted sum over fibres. It does not group an ambient lattice
+into fibres or prove higher-dimensional Poisson summation, the Gaussian
+mass contraction, or a Seysen bound.
 -/
 
 namespace KiwiLean.R189.GaussianWindings
@@ -44,6 +45,33 @@ theorem integerPeriodization_periodic (f : ℝ → ℝ) :
       ring
     _ = _ := (Equiv.addRight (1 : ℤ)).tsum_eq (fun n : ℤ => f (x + (n : ℝ)))
 
+/-- Nonnegative Tonelli with an explicit finite mass for the integrals
+of the terms. The pointwise series is integrable and has that mass. -/
+private theorem integral_of_nonnegative_tsum {ι : Type*} [Countable ι]
+    {μ : Measure ℝ} {term : ι → ℝ → ℝ} {mass : ℝ}
+    (termsIntegrable : ∀ i, Integrable (term i) μ)
+    (termNonnegative : ∀ i x, 0 ≤ term i x)
+    (integralSum : HasSum (fun i => ∫ x, term i x ∂μ) mass) :
+    Integrable (fun x => ∑' i, term i x) μ ∧ (∫ x, ∑' i, term i x ∂μ) = mass := by
+  -- Transfer the finite scalar sum to the extended norms required by Tonelli.
+  have encode (i : ι) :
+      ∫⁻ x, ‖term i x‖ₑ ∂μ = ENNReal.ofReal (∫ x, term i x ∂μ) := by
+    simp_rw [Real.enorm_of_nonneg (termNonnegative i _)]
+    exact (ofReal_integral_eq_lintegral_ofReal (termsIntegrable i)
+      (ae_of_all _ (termNonnegative i))).symm
+  have finiteBudget : (∑' i : ι, ∫⁻ x, ‖term i x‖ₑ ∂μ) ≠ ∞ := by
+    simp_rw [encode]
+    rw [← ENNReal.ofReal_tsum_of_nonneg
+      (fun i => integral_nonneg (termNonnegative i)) integralSum.summable]
+    exact ENNReal.ofReal_ne_top
+  have termMeas (i : ι) : AEStronglyMeasurable (term i) μ := (termsIntegrable i).1
+  refine ⟨⟨(AEMeasurable.tsum (fun i => (termMeas i).aemeasurable)).aestronglyMeasurable, ?_⟩, ?_⟩
+  · change (∫⁻ x, ‖∑' i : ι, term i x‖ₑ ∂μ) < ∞
+    calc
+      _ ≤ ∫⁻ x, ∑' i : ι, ‖term i x‖ₑ ∂μ := lintegral_mono fun _ => enorm_tsum_le_tsum_enorm
+      _ < ∞ := by rwa [lintegral_tsum (fun i => (termMeas i).enorm), lt_top_iff_ne_top]
+  · rw [integral_tsum termMeas finiteBudget, integralSum.tsum_eq]
+
 /-- Tonelli on one cell: the integral of the integer periodization of a
 nonnegative integrable function is its integral over the line. The one-cell
 integral is a genuine integrable Bochner integral, not a default value. -/
@@ -55,34 +83,15 @@ theorem integral_integerPeriodization_one_cell {f : ℝ → ℝ}
   let cellTerm (n : ℤ) (x : ℝ) : ℝ := f (x + n)
   have termsIntegrable (n : ℤ) : Integrable (cellTerm n) μ :=
     ((measurePreserving_add_right volume (n : ℝ)).integrable_comp_of_integrable integrable).restrict
-  have termNonnegative (n : ℤ) (x : ℝ) : 0 ≤ cellTerm n x := nonnegative _
   -- Integer translates of the half-open cell partition the line.
   have cellSum : HasSum (fun n : ℤ => ∫ x, cellTerm n x ∂μ) (∫ x, f x) := by
     simpa only [integral_of_le zero_le_one, cellTerm, μ]
       using integrable.hasSum_intervalIntegral_comp_add_int
-  -- Transfer that finite scalar sum to the extended norms required by Tonelli.
-  have encode (n : ℤ) :
-      ∫⁻ x, ‖cellTerm n x‖ₑ ∂μ = ENNReal.ofReal (∫ x, cellTerm n x ∂μ) := by
-    simp_rw [Real.enorm_of_nonneg (termNonnegative n _)]
-    exact (ofReal_integral_eq_lintegral_ofReal (termsIntegrable n)
-      (ae_of_all _ (termNonnegative n))).symm
-  have finiteBudget : (∑' n : ℤ, ∫⁻ x, ‖cellTerm n x‖ₑ ∂μ) ≠ ∞ := by
-    simp_rw [encode]
-    rw [← ENNReal.ofReal_tsum_of_nonneg
-      (fun n => integral_nonneg (termNonnegative n)) cellSum.summable]
-    exact ENNReal.ofReal_ne_top
-  have termMeas (n : ℤ) : AEStronglyMeasurable (cellTerm n) μ := (termsIntegrable n).1
-  have actualIntegrable : Integrable (integerPeriodization f) μ := by
-    refine ⟨(AEMeasurable.tsum (fun n => (termMeas n).aemeasurable)).aestronglyMeasurable, ?_⟩
-    change (∫⁻ x, ‖∑' n : ℤ, cellTerm n x‖ₑ ∂μ) < ∞
-    calc
-      _ ≤ ∫⁻ x, ∑' n : ℤ, ‖cellTerm n x‖ₑ ∂μ :=
-        lintegral_mono fun _ => enorm_tsum_le_tsum_enorm
-      _ < ∞ := by rwa [lintegral_tsum (fun n => (termMeas n).enorm), lt_top_iff_ne_top]
-  refine ⟨(intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).2 actualIntegrable, ?_⟩
+  obtain ⟨periodizedIntegrable, periodizedIntegral⟩ :=
+    integral_of_nonnegative_tsum termsIntegrable (fun _ _ => nonnegative _) cellSum
+  refine ⟨(intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).2 periodizedIntegrable, ?_⟩
   rw [integral_of_le zero_le_one]
-  change (∫ x, ∑' n : ℤ, cellTerm n x ∂μ) = ∫ x, f x
-  rw [integral_tsum termMeas finiteBudget, cellSum.tsum_eq]
+  exact periodizedIntegral
 
 /-- Every whole number of periods contributes that number times the
 whole-line integral, at any starting offset. Also valid for oriented
@@ -115,7 +124,8 @@ theorem summable_gaussian_translates {a : ℝ} (pos : 0 < a) (x : ℝ) :
     have indexBelowT : (n : ℝ) ≤ t := by
       change (n : ℝ) ≤ ((n + N : ℕ) : ℝ)
       exact_mod_cast Nat.le_add_right n N
-    have tBelowSquare : t ≤ (t / 2) ^ 2 := by nlinarith [mul_nonneg (sub_nonneg.mpr fourBelow) (show 0 ≤ t by linarith)]
+    have tBelowSquare : t ≤ (t / 2) ^ 2 := by
+      nlinarith [mul_nonneg (sub_nonneg.mpr fourBelow) (show 0 ≤ t by linarith)]
     have squareBelow : (t / 2) ^ 2 ≤ (y + t) ^ 2 := by
       nlinarith [mul_nonneg (sub_nonneg.mpr halfBelow)
         (show 0 ≤ y + t + t / 2 by linarith)]
@@ -193,5 +203,53 @@ theorem integral_longitudinal_fibre {width length : ℝ} (widthPos : 0 < width)
   rw [quotient, Real.sqrt_sq (div_nonneg widthPos.le spacingPos.le)]
   dsimp [spacing]
   field_simp
+
+/-- All longitudinal Gaussian windings of one fibre, before averaging. -/
+noncomputable def longitudinalFibre (width length : ℝ) (k : ℕ) (offset τ : ℝ) : ℝ :=
+  ∑' m : ℤ, Real.exp (-(Real.pi / width ^ 2) *
+    (offset + ((m : ℝ) * (length / (k : ℝ))) - τ * length) ^ 2)
+
+/-- The outer Tonelli step in (9): for any countable enumeration of fibres
+with summable nonnegative transverse weights, integrate their total mass
+over the unit window. Each fibre may have a different longitudinal offset,
+but the common factor is `width * k / length`. -/
+theorem integral_weighted_longitudinal_fibres {ι : Type*} [Countable ι]
+    {width length : ℝ} (widthPos : 0 < width) (lengthPos : 0 < length)
+    {k : ℕ} (kPos : 0 < k) (offset weight : ι → ℝ)
+    (nonnegative : ∀ i, 0 ≤ weight i) (summable : Summable weight) :
+    IntervalIntegrable (fun τ => ∑' i, weight i * longitudinalFibre width length k (offset i) τ)
+        volume (-(1 / 2) : ℝ) (1 / 2 : ℝ) ∧
+      (∫ τ in (-(1 / 2) : ℝ)..(1 / 2 : ℝ),
+        ∑' i, weight i * longitudinalFibre width length k (offset i) τ) =
+        (∑' i, weight i) * (width * (k : ℝ) / length) := by
+  let lo : ℝ := -(1 / 2)
+  let hi : ℝ := 1 / 2
+  have loHi : lo ≤ hi := by dsimp [lo, hi]; norm_num
+  let μ : Measure ℝ := volume.restrict (Ioc lo hi)
+  let term (i : ι) (τ : ℝ) : ℝ := weight i * longitudinalFibre width length k (offset i) τ
+  let factor := width * (k : ℝ) / length
+  have factorPos : 0 < factor := div_pos (mul_pos widthPos (Nat.cast_pos.mpr kPos)) lengthPos
+  have fibreMass (i : ι) :
+      (∫ τ in lo..hi, longitudinalFibre width length k (offset i) τ) = factor :=
+    integral_longitudinal_fibre widthPos lengthPos kPos (offset i)
+  have termIntegrable (i : ι) : Integrable (term i) μ := by
+    have fibreIntegrable := intervalIntegrable_of_integral_ne_zero
+      ((fibreMass i).trans_ne factorPos.ne')
+    exact (fibreIntegrable.const_mul (weight i)).1
+  have termNonnegative (i : ι) (τ : ℝ) : 0 ≤ term i τ :=
+    mul_nonneg (nonnegative i) (tsum_nonneg fun _ => (Real.exp_pos _).le)
+  have termMass (i : ι) : (∫ τ, term i τ ∂μ) = weight i * factor := by
+    change (∫ τ in Ioc lo hi, weight i * longitudinalFibre width length k (offset i) τ) =
+      weight i * factor
+    rw [← integral_of_le loHi, intervalIntegral.integral_const_mul, fibreMass]
+  have massesSum : HasSum (fun i => ∫ τ, term i τ ∂μ) ((∑' i, weight i) * factor) := by
+    simp_rw [termMass]
+    exact summable.hasSum.mul_right factor
+  obtain ⟨integrable, equality⟩ :=
+    integral_of_nonnegative_tsum termIntegrable termNonnegative massesSum
+  refine ⟨(intervalIntegrable_iff_integrableOn_Ioc_of_le loHi).2 integrable, ?_⟩
+  change (∫ τ in lo..hi, ∑' i, term i τ) = (∑' i, weight i) * factor
+  rw [integral_of_le loHi]
+  exact equality
 
 end KiwiLean.R189.GaussianWindings
