@@ -109,15 +109,22 @@ private theorem critical_forces_three_positive {a b c x : ℂ} {aw bw cw R : ℝ
       have cp : 0<cw := by linarith
       exact (singleton_incompatible (cu cp) cp (by simpa [az,bz] using moment)).elim
 
-theorem no_critical_minimizer_of_feasible_schiffer_motion
-    {R : ℝ} {f : ℂ → ℂ} {a b c x : ℂ}
-    (marks : MarkedData R f a b c) (minimum : NoBetterCompetitor R)
+/-- A single actual weight system for all the critical points is the
+only stationary input needed by the checked critical exclusion. -/
+def ActiveStationaryWeights (R : ℝ) (f : ℂ→ℂ) (z : Fin 3→ℂ) : Prop :=
+  ∃ w : Active z→ℝ, (∀ i, 0≤w i) ∧ (∑ i, w i=1) ∧
+    (∑ i : Active z, (w i:ℂ)*z i.1=0) ∧
+    ∀ y∈ball (0:ℂ) R, deriv f y=0 →
+      Q (fun i : Active z => z i.1) w R y=0 ∧
+        (deriv (deriv f) y=0 → deriv (Q (fun i : Active z => z i.1) w R) y=0)
+
+theorem no_critical_minimizer_of_active_stationarity
+    {R : ℝ} {f : ℂ → ℂ} {a b c x : ℂ} (marks : MarkedData R f a b c)
     (xIn : x ∈ ball (0:ℂ) R) (xCrit : deriv f x=0)
-    (feasible : FeasibleCriticalMotion R f (markTriple a b c)) : False := by
+    (weights : ActiveStationaryWeights R f (markTriple a b c)) : False := by
   classical
   let z := markTriple a b c
-  obtain ⟨w,nonnegative,mass,moment,stationary⟩ :=
-    weights_of_feasible_critical_motion marks minimum feasible
+  obtain ⟨w,nonnegative,mass,moment,stationary⟩ := weights
   have z0 : z 0=a := rfl
   have z1 : z 1=b := rfl
   have z2 : z 2=c := rfl
@@ -158,6 +165,14 @@ theorem no_critical_minimizer_of_feasible_schiffer_motion
   intro s sIn sCrit
   rw [← transfer]
   exact stationary s sIn sCrit
+
+theorem no_critical_minimizer_of_feasible_schiffer_motion
+    {R : ℝ} {f : ℂ → ℂ} {a b c x : ℂ}
+    (marks : MarkedData R f a b c) (minimum : NoBetterCompetitor R)
+    (xIn : x ∈ ball (0:ℂ) R) (xCrit : deriv f x=0)
+    (feasible : FeasibleCriticalMotion R f (markTriple a b c)) : False :=
+  no_critical_minimizer_of_active_stationarity marks xIn xCrit
+    (weights_of_feasible_critical_motion marks minimum feasible)
 
 /-- The complete distinct-minimizer contradiction with the one clearly exposed
 geometric input. This is not a proof of that input or of minimizer existence. -/
