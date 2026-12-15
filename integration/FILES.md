@@ -48,6 +48,17 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`p5e-planar-restrictions.md`](../projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md) — Primary
 - [`p5f-ultra-fat-tails.md`](../projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) — Primary
 - [`p5g-separable-permutations.md`](../projects/monotone-subsequences-of-walks/p5g-separable-permutations.md) — Primary
+- [`r568-recursive-separable-bias/RARE-POSITIVE.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/RARE-POSITIVE.md) — Primary
+- [`r568-recursive-separable-bias/COMPOUND-POISSON.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/COMPOUND-POISSON.md) — Supporting
+- [`r568-recursive-separable-bias/ENDPOINTS.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/ENDPOINTS.md) — Supporting
+- [`r568-recursive-separable-bias/FINITE-STABLE.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/FINITE-STABLE.md) — Supporting
+- [`r568-recursive-separable-bias/JOINT-SIZES.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/JOINT-SIZES.md) — Supporting
+- [`r568-recursive-separable-bias/MONOTONICITY.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/MONOTONICITY.md) — Supporting
+- [`r568-recursive-separable-bias/NEAR-ONE-FINITE.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/NEAR-ONE-FINITE.md) — Supporting
+- [`r568-recursive-separable-bias/NEAR-ONE-STABLE.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/NEAR-ONE-STABLE.md) — Supporting
+- [`r568-recursive-separable-bias/RARE-DEFECTS.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/RARE-DEFECTS.md) — Supporting
+- [`r568-recursive-separable-bias/README.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/README.md) — Supporting
+- [`r568-recursive-separable-bias/SPARSE-STABLE.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/SPARSE-STABLE.md) — Supporting
 - [`supporting/sharpwalk/PRIOR.md`](../projects/monotone-subsequences-of-walks/supporting/sharpwalk/PRIOR.md) — Notes or data
 - [`supporting/sharpwalk/extensions.md`](../projects/monotone-subsequences-of-walks/supporting/sharpwalk/extensions.md) — Notes or data
 - [`supporting/sharpwalk/fourier.md`](../projects/monotone-subsequences-of-walks/supporting/sharpwalk/fourier.md) — Notes or data
@@ -291,6 +302,116 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`p17b-typical-cell.md`](../projects/high-dimensional-poisson-cells/p17b-typical-cell.md) — Primary
 - [`p17c-shape-fluctuations.md`](../projects/high-dimensional-poisson-cells/p17c-shape-fluctuations.md) — Primary
 - [`supporting/poisson/poisson-prior.md`](../projects/high-dimensional-poisson-cells/supporting/poisson/poisson-prior.md) — Notes or data
+
+## [P19](../projects/random-convex-hulls/README.md)
+
+- [`r550-random-hull-intrinsic-deficit/SECOND-LOG.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/SECOND-LOG.md) — Primary
+- [`r551-random-hull-mixed-gaussian/LOG-CONCAVE.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LOG-CONCAVE.md) — Primary
+- [`r550-random-hull-intrinsic-deficit/APOLLONIAN-SURFACE.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/APOLLONIAN-SURFACE.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/ASPECT.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/ASPECT.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/CRITICAL-LOG.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/CRITICAL-LOG.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/FAST.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/FAST.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/FULL-LOG.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/FULL-LOG.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/GAUSSIAN.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/GAUSSIAN.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/MODERATE.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/MODERATE.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/POLYTOPE.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/POLYTOPE.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/POWER.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/POWER.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/PROOF.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/PROOF.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/RATE.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/RATE.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/TAIL.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/TAIL.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/VARIANCE-ENTROPY.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/VARIANCE-ENTROPY.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/VARIANCE-FAST.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/VARIANCE-FAST.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/VARIANCE-LOG.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/VARIANCE-LOG.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/VARIANCE.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/VARIANCE.md) — Supporting
+- [`r550-random-hull-intrinsic-deficit/ZONOID-LOWER.md`](../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/ZONOID-LOWER.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/DIRECT-D3.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/DIRECT-D3.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/GRYGIEREK.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/GRYGIEREK.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/LP-PHASE.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LP-PHASE.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/LP-PLANAR-BRIDGE.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LP-PLANAR-BRIDGE.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/LP-SURFACE.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LP-SURFACE.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/LP-TANGENT.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LP-TANGENT.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/MINIMUM.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/MINIMUM.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/MIXED-TV.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/MIXED-TV.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/MOVING-LP.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/MOVING-LP.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/RARE-ABSORPTION.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/RARE-ABSORPTION.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/RARE-LP.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/RARE-LP.md) — Supporting
+- [`r551-random-hull-mixed-gaussian/SMOOTH-TV.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/SMOOTH-TV.md) — Supporting
+
+## [P25](../projects/monadic-nip-orbits/README.md)
+
+- [`EXPONENTIAL.md`](../projects/monadic-nip-orbits/EXPONENTIAL.md) — Primary
+- [`MONADIC-THOMAS.md`](../projects/monadic-nip-orbits/MONADIC-THOMAS.md) — Primary
+- [`MSO.md`](../projects/monadic-nip-orbits/MSO.md) — Primary
+- [`UNBOUNDED.md`](../projects/monadic-nip-orbits/UNBOUNDED.md) — Primary
+- [`HOMOGENIZATION.md`](../projects/monadic-nip-orbits/HOMOGENIZATION.md) — Supplement
+- [`PATCHES.md`](../projects/monadic-nip-orbits/PATCHES.md) — Supplement
+- [`RECOGNITION.md`](../projects/monadic-nip-orbits/RECOGNITION.md) — Supplement
+
+## [P26](../projects/rigidity-and-middle-stresses/README.md)
+
+- [`AFFINE.md`](../projects/rigidity-and-middle-stresses/AFFINE.md) — Primary
+- [`RIGIDITY.md`](../projects/rigidity-and-middle-stresses/RIGIDITY.md) — Primary
+- [`ITERATION.md`](../projects/rigidity-and-middle-stresses/ITERATION.md) — Supplement
+- [`MODIFIED-G.md`](../projects/rigidity-and-middle-stresses/MODIFIED-G.md) — Supplement
+- [`STRESSES.md`](../projects/rigidity-and-middle-stresses/STRESSES.md) — Supplement
+
+## [P27](../projects/cameron-orbit-algebras/README.md)
+
+- [`PRIME-FORMS.md`](../projects/cameron-orbit-algebras/PRIME-FORMS.md) — Primary
+- [`TRANSITIVE.md`](../projects/cameron-orbit-algebras/TRANSITIVE.md) — Primary
+
+## [P28](../projects/beurling-closure-and-multipliers/README.md)
+
+- [`CLOSURE.md`](../projects/beurling-closure-and-multipliers/CLOSURE.md) — Primary
+- [`MULTIPLIERS.md`](../projects/beurling-closure-and-multipliers/MULTIPLIERS.md) — Primary
+- [`SEMIGROUP.md`](../projects/beurling-closure-and-multipliers/SEMIGROUP.md) — Supplement
+
+## [P29](../projects/convex-floating-body-rigidity/README.md)
+
+- [`BLOCKS.md`](../projects/convex-floating-body-rigidity/BLOCKS.md) — Primary
+- [`UNIFORM.md`](../projects/convex-floating-body-rigidity/UNIFORM.md) — Primary
+- [`SMALL-CAPS.md`](../projects/convex-floating-body-rigidity/SMALL-CAPS.md) — Supplement
+
+## [P30](../projects/eulerian-circuit-excursions/README.md)
+
+- [`CUBE.md`](../projects/eulerian-circuit-excursions/CUBE.md) — Primary
+- [`TORI.md`](../projects/eulerian-circuit-excursions/TORI.md) — Primary
+- [`COUNTS.md`](../projects/eulerian-circuit-excursions/COUNTS.md) — Supplement
+- [`LONGEST.md`](../projects/eulerian-circuit-excursions/LONGEST.md) — Supplement
+- [`SPACINGS.md`](../projects/eulerian-circuit-excursions/SPACINGS.md) — Supplement
+
+## [P31](../projects/busemann-petty-section-rigidity/README.md)
+
+- [`EIGHTH.md`](../projects/busemann-petty-section-rigidity/EIGHTH.md) — Primary
+- [`FIFTH.md`](../projects/busemann-petty-section-rigidity/FIFTH.md) — Primary
+- [`SEVENTH.md`](../projects/busemann-petty-section-rigidity/SEVENTH.md) — Primary
+- [`SIXTH.md`](../projects/busemann-petty-section-rigidity/SIXTH.md) — Primary
+- [`THIRD.md`](../projects/busemann-petty-section-rigidity/THIRD.md) — Primary
+- [`EIGHTH-BLOCKS.md`](../projects/busemann-petty-section-rigidity/EIGHTH-BLOCKS.md) — Supplement
+- [`ENTROPY-SUPPORT.md`](../projects/busemann-petty-section-rigidity/ENTROPY-SUPPORT.md) — Supplement
+- [`MANY-BLOCKS.md`](../projects/busemann-petty-section-rigidity/MANY-BLOCKS.md) — Supplement
+- [`SECTION-ESTIMATES.md`](../projects/busemann-petty-section-rigidity/SECTION-ESTIMATES.md) — Supplement
+- [`THREE.md`](../projects/busemann-petty-section-rigidity/THREE.md) — Supplement
+- [`TWO-BLOCKS.md`](../projects/busemann-petty-section-rigidity/TWO-BLOCKS.md) — Supplement
+
+## [P32](../projects/exact-additive-completion/README.md)
+
+- [`r564-exact-additive-complement-hierarchy/PROFILES.md`](../projects/exact-additive-completion/r564-exact-additive-complement-hierarchy/PROFILES.md) — Primary
+- [`r565-exact-additive-complement-hierarchy/HIERARCHY.md`](../projects/exact-additive-completion/r565-exact-additive-complement-hierarchy/HIERARCHY.md) — Primary
+- [`r566-lacunary-additive-complements/DIGITS.md`](../projects/exact-additive-completion/r566-lacunary-additive-complements/DIGITS.md) — Primary
+- [`r567-lacunary-additive-complements/ALGEBRAIC.md`](../projects/exact-additive-completion/r567-lacunary-additive-complements/ALGEBRAIC.md) — Primary
+- [`r566-lacunary-additive-complements/PROOF.md`](../projects/exact-additive-completion/r566-lacunary-additive-complements/PROOF.md) — Supporting
+
+## [P33](../projects/random-polytope-monotonicity/README.md)
+
+- [`r560-random-hull-volume-inclusion/PROOF.md`](../projects/random-polytope-monotonicity/r560-random-hull-volume-inclusion/PROOF.md) — Primary
+- [`r561-random-polytope-vertex-monotonicity/PROOF.md`](../projects/random-polytope-monotonicity/r561-random-polytope-vertex-monotonicity/PROOF.md) — Primary
+- [`r562-random-polytope-simplex-faces/SIMPLEX-ALL.md`](../projects/random-polytope-monotonicity/r562-random-polytope-simplex-faces/SIMPLEX-ALL.md) — Primary
+- [`r563-random-polytope-symmetric-cones/SYMMETRIC-CONES.md`](../projects/random-polytope-monotonicity/r563-random-polytope-symmetric-cones/SYMMETRIC-CONES.md) — Primary
+- [`r560-random-hull-volume-inclusion/PLANAR-INCLUSION.md`](../projects/random-polytope-monotonicity/r560-random-hull-volume-inclusion/PLANAR-INCLUSION.md) — Supporting
+- [`r561-random-polytope-vertex-monotonicity/SHARP.md`](../projects/random-polytope-monotonicity/r561-random-polytope-vertex-monotonicity/SHARP.md) — Supporting
+- [`r562-random-polytope-simplex-faces/SIMPLEX-FACETS.md`](../projects/random-polytope-monotonicity/r562-random-polytope-simplex-faces/SIMPLEX-FACETS.md) — Supporting
+- [`r563-random-polytope-symmetric-cones/REAL-PSD.md`](../projects/random-polytope-monotonicity/r563-random-polytope-symmetric-cones/REAL-PSD.md) — Supporting
 
 ## [R001](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md)
 
@@ -850,3 +971,756 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 
 - [`PROOF.md`](../partials/r188-double-fundamental-bijection/PROOF.md) — Primary
 - [`period_two.cpp`](../partials/r188-double-fundamental-bijection/period_two.cpp) — Code
+
+## [R260](../results/analysis-probability-and-optimization/r260-markov-compactification/PROOF.md)
+
+- [`GENERAL-MEASURES.md`](../results/analysis-probability-and-optimization/r260-markov-compactification/GENERAL-MEASURES.md) — Supporting
+- [`NO-COMPACT.md`](../results/analysis-probability-and-optimization/r260-markov-compactification/NO-COMPACT.md) — Supporting
+- [`PATHS.md`](../results/analysis-probability-and-optimization/r260-markov-compactification/PATHS.md) — Supporting
+
+## [R261](../results/analysis-probability-and-optimization/r261-aldous-cayley-metropolis/PROOF.md)
+
+- [`FINITE-SIZE.md`](../results/analysis-probability-and-optimization/r261-aldous-cayley-metropolis/FINITE-SIZE.md) — Supporting
+
+## [R325](../results/analysis-probability-and-optimization/r325-online-mst/PROOF.md)
+
+- [`FINITE-N-RATE.md`](../results/analysis-probability-and-optimization/r325-online-mst/FINITE-N-RATE.md) — Supporting
+
+## [R398](../results/analysis-probability-and-optimization/r398-triangular-one-arm/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r398-triangular-one-arm/PROOF.md) — Primary
+- [`CARDY.md`](../results/analysis-probability-and-optimization/r398-triangular-one-arm/CARDY.md) — Supplement
+- [`DIAMETER.md`](../results/analysis-probability-and-optimization/r398-triangular-one-arm/DIAMETER.md) — Supplement
+
+## [R399](../results/graphs-and-algorithms/r399-translinear-merge-width/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r399-translinear-merge-width/PROOF.md) — Primary
+
+## [R400](../results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/PROOF.md) — Primary
+- [`FIXED-COUNTS.md`](../results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/FIXED-COUNTS.md) — Supplement
+- [`checks/general.out`](../results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/checks/general.out) — Supplement
+- [`checks/general.py`](../results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/checks/general.py) — Code
+
+## [R401](../results/algebra-and-coding/r401-gorenstein-hilbert-projections/PROOF.md)
+
+- [`PROOF.md`](../results/algebra-and-coding/r401-gorenstein-hilbert-projections/PROOF.md) — Primary
+
+## [R402](../results/algebra-and-coding/r402-codimension-four-unimodality/PROOF.md)
+
+- [`PROOF.md`](../results/algebra-and-coding/r402-codimension-four-unimodality/PROOF.md) — Primary
+
+## [R403](../results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/PROOF.md) — Primary
+- [`FACETS.md`](../results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/FACETS.md) — Supplement
+
+## [R404](../results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/PROOF.md) — Primary
+- [`FISHER.md`](../results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/FISHER.md) — Supplement
+- [`FOUR-ARM.md`](../results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/FOUR-ARM.md) — Supplement
+- [`SHORTCUTS.md`](../results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/SHORTCUTS.md) — Supplement
+- [`VOLUME.md`](../results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/VOLUME.md) — Supplement
+
+## [R405](../results/analysis-probability-and-optimization/r405-analytic-invariant-jordan-curves/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r405-analytic-invariant-jordan-curves/PROOF.md) — Primary
+- [`ALGEBRAIC-HOMEO.md`](../results/analysis-probability-and-optimization/r405-analytic-invariant-jordan-curves/ALGEBRAIC-HOMEO.md) — Supplement
+
+## [R406](../results/analysis-probability-and-optimization/r406-eremenko-three-rays/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r406-eremenko-three-rays/PROOF.md) — Primary
+- [`SECTOR.md`](../results/analysis-probability-and-optimization/r406-eremenko-three-rays/SECTOR.md) — Supplement
+
+## [R409](../results/analysis-probability-and-optimization/r409-olevskii-uniform-fourier-homeomorphisms/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r409-olevskii-uniform-fourier-homeomorphisms/PROOF.md) — Primary
+
+## [R410](../results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/PROOF.md) — Primary
+- [`MINKOWSKI.md`](../results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/MINKOWSKI.md) — Supplement
+- [`SUPPORT.md`](../results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/SUPPORT.md) — Supplement
+
+## [R411](../results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md) — Primary
+- [`LARGE-ORDERS.md`](../results/analysis-probability-and-optimization/r411-karlin-endpoint/LARGE-ORDERS.md) — Supplement
+- [`N-MINUS-THREE.md`](../results/analysis-probability-and-optimization/r411-karlin-endpoint/N-MINUS-THREE.md) — Supplement
+- [`N-MINUS-TWO.md`](../results/analysis-probability-and-optimization/r411-karlin-endpoint/N-MINUS-TWO.md) — Supplement
+- [`PENULTIMATE.md`](../results/analysis-probability-and-optimization/r411-karlin-endpoint/PENULTIMATE.md) — Supplement
+- [`checks/karlin-finite.py`](../results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py) — Code
+- [`checks/karlin-low-orders.py`](../results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-low-orders.py) — Code
+
+## [R412](../results/graphs-and-algorithms/r412-fixed-host-metric-embedding/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r412-fixed-host-metric-embedding/PROOF.md) — Primary
+- [`LINE-POWER.md`](../results/graphs-and-algorithms/r412-fixed-host-metric-embedding/LINE-POWER.md) — Supplement
+- [`POLYLOG.md`](../results/graphs-and-algorithms/r412-fixed-host-metric-embedding/POLYLOG.md) — Supplement
+- [`TREE-HOST.md`](../results/graphs-and-algorithms/r412-fixed-host-metric-embedding/TREE-HOST.md) — Supplement
+
+## [R413](../results/discrete-geometry-and-tilings/r413-sharp-block-slicing/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r413-sharp-block-slicing/PROOF.md) — Primary
+- [`ONE-BLOCK.md`](../results/discrete-geometry-and-tilings/r413-sharp-block-slicing/ONE-BLOCK.md) — Supplement
+- [`check_coefficients.py`](../results/discrete-geometry-and-tilings/r413-sharp-block-slicing/check_coefficients.py) — Code
+
+## [R414](../results/analysis-probability-and-optimization/r414-percolation-polar-sets/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r414-percolation-polar-sets/PROOF.md) — Primary
+- [`CAPACITY.md`](../results/analysis-probability-and-optimization/r414-percolation-polar-sets/CAPACITY.md) — Supplement
+
+## [R415](../results/discrete-geometry-and-tilings/r415-fary-redei-outer-symmetry/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r415-fary-redei-outer-symmetry/PROOF.md) — Primary
+- [`FIXED-EXCESS.md`](../results/discrete-geometry-and-tilings/r415-fary-redei-outer-symmetry/FIXED-EXCESS.md) — Supplement
+- [`UNBALANCED.md`](../results/discrete-geometry-and-tilings/r415-fary-redei-outer-symmetry/UNBALANCED.md) — Supplement
+
+## [R416](../results/analysis-probability-and-optimization/r416-percolation-spectral-clustering/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r416-percolation-spectral-clustering/PROOF.md) — Primary
+
+## [R417](../results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/PROOF.md) — Primary
+- [`CONSTRUCTION.md`](../results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/CONSTRUCTION.md) — Supplement
+- [`ENDPOINT.md`](../results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/ENDPOINT.md) — Supplement
+
+## [R418](../results/posets-and-topology/r418-cameron-orbital-growth-limits/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r418-cameron-orbital-growth-limits/PROOF.md) — Primary
+
+## [R421](../results/analysis-probability-and-optimization/r421-turan-erod-finite-power-width/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r421-turan-erod-finite-power-width/PROOF.md) — Primary
+- [`TRANSITION.md`](../results/analysis-probability-and-optimization/r421-turan-erod-finite-power-width/TRANSITION.md) — Supplement
+
+## [R422](../results/analysis-probability-and-optimization/r422-percolation-pivotal-spectral-singularity/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r422-percolation-pivotal-spectral-singularity/PROOF.md) — Primary
+
+## [R424](../results/analysis-probability-and-optimization/r424-brownian-web-cuts/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r424-brownian-web-cuts/PROOF.md) — Primary
+
+## [R426](../results/analysis-probability-and-optimization/r426-kcip-low-density-mixing/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r426-kcip-low-density-mixing/PROOF.md) — Primary
+- [`PROFILE.md`](../results/analysis-probability-and-optimization/r426-kcip-low-density-mixing/PROFILE.md) — Supplement
+
+## [R427](../results/analysis-probability-and-optimization/r427-brownian-net-generator/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r427-brownian-net-generator/PROOF.md) — Primary
+
+## [R428](../results/analysis-probability-and-optimization/r428-brownian-net-bubbles/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r428-brownian-net-bubbles/PROOF.md) — Primary
+
+## [R429](../results/analysis-probability-and-optimization/r429-lewis-linear-accessibility/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r429-lewis-linear-accessibility/PROOF.md) — Primary
+
+## [R430](../results/posets-and-topology/r430-braunfeld-rate-two/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r430-braunfeld-rate-two/PROOF.md) — Primary
+
+## [R431](../results/discrete-geometry-and-tilings/r431-balanced-colored-lefschetz/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r431-balanced-colored-lefschetz/PROOF.md) — Primary
+
+## [R432](../results/discrete-geometry-and-tilings/r432-cubical-quadratic-facets/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r432-cubical-quadratic-facets/PROOF.md) — Primary
+
+## [R433](../results/graphs-and-algorithms/r433-online-ultrametric-embedding/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r433-online-ultrametric-embedding/PROOF.md) — Primary
+- [`ALPHA-TREES.md`](../results/graphs-and-algorithms/r433-online-ultrametric-embedding/ALPHA-TREES.md) — Supplement
+- [`NO-HORIZON.md`](../results/graphs-and-algorithms/r433-online-ultrametric-embedding/NO-HORIZON.md) — Supplement
+
+## [R434](../results/graphs-and-algorithms/r434-offline-ultrametric-distortion/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r434-offline-ultrametric-distortion/PROOF.md) — Primary
+
+## [R437](../results/posets-and-topology/r437-cameron-primitive-labelled-growth/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r437-cameron-primitive-labelled-growth/PROOF.md) — Primary
+
+## [R438](../results/analysis-probability-and-optimization/r438-fa1f-profile-speed/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r438-fa1f-profile-speed/PROOF.md) — Primary
+- [`DRIFT-ESTIMATES.md`](../results/analysis-probability-and-optimization/r438-fa1f-profile-speed/DRIFT-ESTIMATES.md) — Supplement
+- [`SPEED.md`](../results/analysis-probability-and-optimization/r438-fa1f-profile-speed/SPEED.md) — Supplement
+
+## [R439](../results/posets-and-topology/r439-labelled-orbit-growth-spectrum/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r439-labelled-orbit-growth-spectrum/PROOF.md) — Primary
+- [`STRUCTURE.md`](../results/posets-and-topology/r439-labelled-orbit-growth-spectrum/STRUCTURE.md) — Supplement
+
+## [R440](../results/graphs-and-algorithms/r440-spread-free-line-distortion/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r440-spread-free-line-distortion/PROOF.md) — Primary
+
+## [R441](../results/analysis-probability-and-optimization/r441-polynomial-second-order/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r441-polynomial-second-order/PROOF.md) — Primary
+
+## [R444](../results/analysis-probability-and-optimization/r444-stechkin-half-line/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r444-stechkin-half-line/PROOF.md) — Primary
+
+## [R445](../results/analysis-probability-and-optimization/r445-olevskii-fourier-signs/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r445-olevskii-fourier-signs/PROOF.md) — Primary
+
+## [R446](../results/analysis-probability-and-optimization/r446-lebedev-half-sobolev/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r446-lebedev-half-sobolev/PROOF.md) — Primary
+
+## [R447](../results/analysis-probability-and-optimization/r447-sharp-nikolskii-complex/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r447-sharp-nikolskii-complex/PROOF.md) — Primary
+- [`CRITICAL-FOUR.md`](../results/analysis-probability-and-optimization/r447-sharp-nikolskii-complex/CRITICAL-FOUR.md) — Supplement
+- [`LOG-WEIGHTS.md`](../results/analysis-probability-and-optimization/r447-sharp-nikolskii-complex/LOG-WEIGHTS.md) — Supplement
+
+## [R451](../results/discrete-geometry-and-tilings/r451-spherical-polygon-angles/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r451-spherical-polygon-angles/PROOF.md) — Primary
+
+## [R452](../results/discrete-geometry-and-tilings/r452-gardner-star-perimeters-lipschitz/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r452-gardner-star-perimeters-lipschitz/PROOF.md) — Primary
+
+## [R454](../results/analysis-probability-and-optimization/r454-cbrw-palm-lineages/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r454-cbrw-palm-lineages/PROOF.md) — Primary
+
+## [R455](../results/posets-and-topology/r455-thomas-binary-reducts/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r455-thomas-binary-reducts/PROOF.md) — Primary
+- [`GRID.md`](../results/posets-and-topology/r455-thomas-binary-reducts/GRID.md) — Supplement
+- [`TRACE-LEMMAS.md`](../results/posets-and-topology/r455-thomas-binary-reducts/TRACE-LEMMAS.md) — Supplement
+
+## [R456](../results/analysis-probability-and-optimization/r456-olevskii-bounded-orthonormal/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r456-olevskii-bounded-orthonormal/PROOF.md) — Primary
+
+## [R457](../results/analysis-probability-and-optimization/r457-lebedev-u-products/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r457-lebedev-u-products/PROOF.md) — Primary
+
+## [R458](../results/analysis-probability-and-optimization/r458-lebedev-endpoint-decay/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r458-lebedev-endpoint-decay/PROOF.md) — Primary
+
+## [R464](../results/analysis-probability-and-optimization/r464-brezis-hearing-degree/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r464-brezis-hearing-degree/PROOF.md) — Primary
+
+## [R465](../results/analysis-probability-and-optimization/r465-percolation-rough-quad-mean-tail/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r465-percolation-rough-quad-mean-tail/PROOF.md) — Primary
+- [`TAIL.md`](../results/analysis-probability-and-optimization/r465-percolation-rough-quad-mean-tail/TAIL.md) — Supplement
+
+## [R466](../results/number-theory-and-additive/r466-katai-gaussian-shifted-congruences/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r466-katai-gaussian-shifted-congruences/PROOF.md) — Primary
+- [`NUMBER-FIELDS.md`](../results/number-theory-and-additive/r466-katai-gaussian-shifted-congruences/NUMBER-FIELDS.md) — Supplement
+
+## [R468](../results/analysis-probability-and-optimization/r468-bonnet-small-inradius/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r468-bonnet-small-inradius/PROOF.md) — Primary
+- [`RATES.md`](../results/analysis-probability-and-optimization/r468-bonnet-small-inradius/RATES.md) — Supplement
+
+## [R469](../results/analysis-probability-and-optimization/r469-sard-doubling-targets/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r469-sard-doubling-targets/PROOF.md) — Primary
+- [`ARBITRARY-SNOWFLAKES.md`](../results/analysis-probability-and-optimization/r469-sard-doubling-targets/ARBITRARY-SNOWFLAKES.md) — Supplement
+
+## [R470](../results/discrete-geometry-and-tilings/r470-cubical-long-h-positivity/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r470-cubical-long-h-positivity/PROOF.md) — Primary
+
+## [R471](../results/number-theory-and-additive/r471-katai-styer-finite-support/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r471-katai-styer-finite-support/PROOF.md) — Primary
+
+## [R472](../results/analysis-probability-and-optimization/r472-chenavier-small-voronoi-cells/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r472-chenavier-small-voronoi-cells/PROOF.md) — Primary
+
+## [R473](../results/analysis-probability-and-optimization/r473-fractional-sphere-stability/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r473-fractional-sphere-stability/PROOF.md) — Primary
+
+## [R474](../results/discrete-geometry-and-tilings/r474-cubical-g-vector-embedded/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r474-cubical-g-vector-embedded/PROOF.md) — Primary
+
+## [R476](../results/analysis-probability-and-optimization/r476-borcea-extensive-operators/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r476-borcea-extensive-operators/PROOF.md) — Primary
+
+## [R477](../results/posets-and-topology/r477-simple-binary-constraints/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r477-simple-binary-constraints/PROOF.md) — Primary
+
+## [R478](../results/enumerative-combinatorics/r478-schur-plethysm-snp/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r478-schur-plethysm-snp/PROOF.md) — Primary
+
+## [R479](../results/analysis-probability-and-optimization/r479-topological-stability-samples/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r479-topological-stability-samples/PROOF.md) — Primary
+
+## [R480](../results/number-theory-and-additive/r480-weingartner-small-sieve/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r480-weingartner-small-sieve/PROOF.md) — Primary
+
+## [R481](../results/analysis-probability-and-optimization/r481-beurling-radial-cyclicity/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r481-beurling-radial-cyclicity/PROOF.md) — Primary
+
+## [R482](../results/enumerative-combinatorics/r482-king-even-newell-littlewood/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r482-king-even-newell-littlewood/PROOF.md) — Primary
+
+## [R483](../results/posets-and-topology/r483-lachlan-cores-over-equality/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r483-lachlan-cores-over-equality/PROOF.md) — Primary
+
+## [R484](../results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/PROOF.md) — Primary
+- [`check_caps.py`](../results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/check_caps.py) — Code
+
+## [R485](../results/enumerative-combinatorics/r485-kronecker-monomial/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r485-kronecker-monomial/PROOF.md) — Primary
+
+## [R486](../results/analysis-probability-and-optimization/r486-heun-uniform-count/PHASE.md)
+
+- [`PHASE.md`](../results/analysis-probability-and-optimization/r486-heun-uniform-count/PHASE.md) — Primary
+- [`POLYNOMIAL.md`](../results/analysis-probability-and-optimization/r486-heun-uniform-count/POLYNOMIAL.md) — Supplement
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r486-heun-uniform-count/PROOF.md) — Supplement
+
+## [R487](../results/analysis-probability-and-optimization/r487-anderson-weber-adjacent/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r487-anderson-weber-adjacent/PROOF.md) — Primary
+- [`check_boards.cpp`](../results/analysis-probability-and-optimization/r487-anderson-weber-adjacent/check_boards.cpp) — Code
+- [`check_margins.py`](../results/analysis-probability-and-optimization/r487-anderson-weber-adjacent/check_margins.py) — Code
+
+## [R488](../results/discrete-geometry-and-tilings/r488-cubical-edge-rigidity/EQUALITY.md)
+
+- [`EQUALITY.md`](../results/discrete-geometry-and-tilings/r488-cubical-edge-rigidity/EQUALITY.md) — Primary
+- [`FOUR.md`](../results/discrete-geometry-and-tilings/r488-cubical-edge-rigidity/FOUR.md) — Supplement
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r488-cubical-edge-rigidity/PROOF.md) — Supplement
+
+## [R489](../results/analysis-probability-and-optimization/r489-zygmund-relative-union/NULL.md)
+
+- [`NULL.md`](../results/analysis-probability-and-optimization/r489-zygmund-relative-union/NULL.md) — Primary
+- [`POSITIVE.md`](../results/analysis-probability-and-optimization/r489-zygmund-relative-union/POSITIVE.md) — Supplement
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r489-zygmund-relative-union/PROOF.md) — Supplement
+
+## [R490](../results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/PROOF.md) — Primary
+- [`ALL-ORDERS.md`](../results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/ALL-ORDERS.md) — Supplement
+- [`check.py`](../results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/check.py) — Code
+
+## [R491](../results/analysis-probability-and-optimization/r491-fa1f-planar-log/INFINITE.md)
+
+- [`INFINITE.md`](../results/analysis-probability-and-optimization/r491-fa1f-planar-log/INFINITE.md) — Primary
+
+## [R492](../results/analysis-probability-and-optimization/r492-protasov-jungers-step/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r492-protasov-jungers-step/PROOF.md) — Primary
+
+## [R493](../results/discrete-geometry-and-tilings/r493-affine-mean-curvature-three/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r493-affine-mean-curvature-three/PROOF.md) — Primary
+
+## [R494](../results/discrete-geometry-and-tilings/r494-jonasson-difference-body/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r494-jonasson-difference-body/PROOF.md) — Primary
+
+## [R495](../results/enumerative-combinatorics/r495-tesler-asymptotics/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r495-tesler-asymptotics/PROOF.md) — Primary
+- [`CRITICAL-PROFILES.md`](../results/enumerative-combinatorics/r495-tesler-asymptotics/CRITICAL-PROFILES.md) — Supporting
+
+## [R496](../results/discrete-geometry-and-tilings/r496-brannen-two-excess/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r496-brannen-two-excess/PROOF.md) — Primary
+
+## [R497](../results/analysis-probability-and-optimization/r497-markov-distinct-zeros/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r497-markov-distinct-zeros/PROOF.md) — Primary
+
+## [R498](../results/discrete-geometry-and-tilings/r498-schneider-janson-leading/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r498-schneider-janson-leading/PROOF.md) — Primary
+
+## [R499](../results/discrete-geometry-and-tilings/r499-kuperberg-1-symmetric/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r499-kuperberg-1-symmetric/PROOF.md) — Primary
+
+## [R500](../results/analysis-probability-and-optimization/r500-bergweiler-herman-rings/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r500-bergweiler-herman-rings/PROOF.md) — Primary
+
+## [R503](../results/analysis-probability-and-optimization/r503-manhattan-redner/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r503-manhattan-redner/PROOF.md) — Primary
+- [`check-score.js`](../results/analysis-probability-and-optimization/r503-manhattan-redner/check-score.js) — Code
+
+## [R504](../results/posets-and-topology/r504-cameron-involution-orbits/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r504-cameron-involution-orbits/PROOF.md) — Primary
+
+## [R505](../results/posets-and-topology/r505-cameron-primitive-product/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r505-cameron-primitive-product/PROOF.md) — Primary
+- [`primitive-product-output.txt`](../results/posets-and-topology/r505-cameron-primitive-product/primitive-product-output.txt) — Supplement
+- [`verify-primitive-product.py`](../results/posets-and-topology/r505-cameron-primitive-product/verify-primitive-product.py) — Code
+
+## [R508](../results/posets-and-topology/r508-tarzi-cameron-glynn/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r508-tarzi-cameron-glynn/PROOF.md) — Primary
+
+## [R511](../results/number-theory-and-additive/r511-erdos-modal-divisor/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r511-erdos-modal-divisor/PROOF.md) — Primary
+- [`PRIOR-ART.md`](../results/number-theory-and-additive/r511-erdos-modal-divisor/PRIOR-ART.md) — Supplement
+
+## [R512](../results/enumerative-combinatorics/r512-gui-kronecker-sorting/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r512-gui-kronecker-sorting/PROOF.md) — Primary
+
+## [R513](../results/graphs-and-algorithms/r513-hypergraph-degree-sequence-ten/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r513-hypergraph-degree-sequence-ten/PROOF.md) — Primary
+
+## [R514](../results/algebra-and-coding/r514-codimension-three-lefschetz/PROOF.md)
+
+- [`PROOF.md`](../results/algebra-and-coding/r514-codimension-three-lefschetz/PROOF.md) — Primary
+- [`check_quartic.out`](../results/algebra-and-coding/r514-codimension-three-lefschetz/check_quartic.out) — Supplement
+- [`check_quartic.py`](../results/algebra-and-coding/r514-codimension-three-lefschetz/check_quartic.py) — Code
+
+## [R515](../results/discrete-geometry-and-tilings/r515-busemann-petty-tenth-random/RANDOM.md)
+
+- [`RANDOM.md`](../results/discrete-geometry-and-tilings/r515-busemann-petty-tenth-random/RANDOM.md) — Primary
+
+## [R516](../results/number-theory-and-additive/r516-katai-digit-prime-means/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r516-katai-digit-prime-means/PROOF.md) — Primary
+
+## [R517](../results/analysis-probability-and-optimization/r517-turan-hermite-strip/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r517-turan-hermite-strip/PROOF.md) — Primary
+
+## [R518](../results/analysis-probability-and-optimization/r518-hayman-algebroid/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r518-hayman-algebroid/PROOF.md) — Primary
+
+## [R519](../results/analysis-probability-and-optimization/r519-empire-rate-nonmonotonicity/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r519-empire-rate-nonmonotonicity/PROOF.md) — Primary
+
+## [R520](../results/enumerative-combinatorics/r520-hive-motion-lattices/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r520-hive-motion-lattices/PROOF.md) — Primary
+
+## [R521](../results/number-theory-and-additive/r521-katai-subbarao-torus/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r521-katai-subbarao-torus/PROOF.md) — Primary
+
+## [R522](../results/analysis-probability-and-optimization/r522-bojanov-chebyshev-cell/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r522-bojanov-chebyshev-cell/PROOF.md) — Primary
+
+## [R523](../results/analysis-probability-and-optimization/r523-diamond-joint-markov/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r523-diamond-joint-markov/PROOF.md) — Primary
+
+## [R524](../results/analysis-probability-and-optimization/r524-additive-bab-convergence/BAB.md)
+
+- [`BAB.md`](../results/analysis-probability-and-optimization/r524-additive-bab-convergence/BAB.md) — Primary
+
+## [R525](../results/discrete-geometry-and-tilings/r525-busemann-petty-fourth-ball/BALL.md)
+
+- [`BALL.md`](../results/discrete-geometry-and-tilings/r525-busemann-petty-fourth-ball/BALL.md) — Primary
+
+## [R526](../results/number-theory-and-additive/r526-katai-greedy-rigidity/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r526-katai-greedy-rigidity/PROOF.md) — Primary
+
+## [R527](../results/number-theory-and-additive/r527-relative-recurrence/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r527-relative-recurrence/PROOF.md) — Primary
+
+## [R528](../results/analysis-probability-and-optimization/r528-edrei-fuchs-residual/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r528-edrei-fuchs-residual/PROOF.md) — Primary
+- [`SINGLE-CROSSING.md`](../results/analysis-probability-and-optimization/r528-edrei-fuchs-residual/SINGLE-CROSSING.md) — Supplement
+
+## [R529](../results/analysis-probability-and-optimization/r529-percolation-fixed-ratio/FIXED-RATIO.md)
+
+- [`FIXED-RATIO.md`](../results/analysis-probability-and-optimization/r529-percolation-fixed-ratio/FIXED-RATIO.md) — Primary
+
+## [R530](../results/number-theory-and-additive/r530-multiplicative-exact-coincidences/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r530-multiplicative-exact-coincidences/PROOF.md) — Primary
+
+## [R531](../results/discrete-geometry-and-tilings/r531-busemann-petty-fourth-signed/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r531-busemann-petty-fourth-signed/PROOF.md) — Primary
+
+## [R532](../results/number-theory-and-additive/r532-katai-phong-floor-rigidity/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r532-katai-phong-floor-rigidity/PROOF.md) — Primary
+
+## [R533](../results/number-theory-and-additive/r533-katai-mean-shift/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r533-katai-mean-shift/PROOF.md) — Primary
+
+## [R534](../results/analysis-probability-and-optimization/r534-eremenko-single-crossing/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r534-eremenko-single-crossing/PROOF.md) — Primary
+
+## [R535](../results/discrete-geometry-and-tilings/r535-barany-elliptic-type/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r535-barany-elliptic-type/PROOF.md) — Primary
+
+## [R536](../results/analysis-probability-and-optimization/r536-universal-equivalent-series/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r536-universal-equivalent-series/PROOF.md) — Primary
+
+## [R537](../results/number-theory-and-additive/r537-katai-prime-factor-words/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r537-katai-prime-factor-words/PROOF.md) — Primary
+
+## [R538](../results/analysis-probability-and-optimization/r538-lienard-infinite-paths/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r538-lienard-infinite-paths/PROOF.md) — Primary
+
+## [R539](../results/analysis-probability-and-optimization/r539-filipuk-halburd-infinite-paths/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r539-filipuk-halburd-infinite-paths/PROOF.md) — Primary
+
+## [R540](../results/analysis-probability-and-optimization/r540-brezis-critical-divergence/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r540-brezis-critical-divergence/PROOF.md) — Primary
+
+## [R541](../results/number-theory-and-additive/r541-gaussian-quadratic/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r541-gaussian-quadratic/PROOF.md) — Primary
+
+## [R542](../results/number-theory-and-additive/r542-erdos-squarefree-property-q/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r542-erdos-squarefree-property-q/PROOF.md) — Primary
+
+## [R543](../results/analysis-probability-and-optimization/r543-malmquist-finite-branching/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r543-malmquist-finite-branching/PROOF.md) — Primary
+- [`EXCEPTIONAL.md`](../results/analysis-probability-and-optimization/r543-malmquist-finite-branching/EXCEPTIONAL.md) — Supplement
+
+## [R544](../results/number-theory-and-additive/r544-katai-smooth-neighbors/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r544-katai-smooth-neighbors/PROOF.md) — Primary
+
+## [R545](../results/number-theory-and-additive/r545-erdos-squarefree-infinite-sums/INFINITE.md)
+
+- [`INFINITE.md`](../results/number-theory-and-additive/r545-erdos-squarefree-infinite-sums/INFINITE.md) — Primary
+
+## [R546](../results/posets-and-topology/r546-simon-stable-finite-weight-groups/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r546-simon-stable-finite-weight-groups/PROOF.md) — Primary
+
+## [R547](../results/enumerative-combinatorics/r547-klivans-reiner-positivity/PARTIAL.md)
+
+- [`PARTIAL.md`](../results/enumerative-combinatorics/r547-klivans-reiner-positivity/PARTIAL.md) — Primary
+
+## [R548](../results/analysis-probability-and-optimization/r548-ruckle-accumulation-fixed/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r548-ruckle-accumulation-fixed/PROOF.md) — Primary
+
+## [R549](../results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/PROOF.md) — Primary
+- [`EDGE-BUDGET.md`](../results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/EDGE-BUDGET.md) — Supporting
+- [`RIGIDITY.md`](../results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/RIGIDITY.md) — Supporting
+- [`check.py`](../results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/check.py) — Code
+- [`check_edge_budget.py`](../results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/check_edge_budget.py) — Code
+
+## [R552](../results/graphs-and-algorithms/r552-upper-matching-catalan-range/ABSOLUTE.md)
+
+- [`ABSOLUTE.md`](../results/graphs-and-algorithms/r552-upper-matching-catalan-range/ABSOLUTE.md) — Primary
+- [`CUBIC.md`](../results/graphs-and-algorithms/r552-upper-matching-catalan-range/CUBIC.md) — Supporting
+- [`LINEAR.md`](../results/graphs-and-algorithms/r552-upper-matching-catalan-range/LINEAR.md) — Supporting
+- [`PROOF.md`](../results/graphs-and-algorithms/r552-upper-matching-catalan-range/PROOF.md) — Supporting
+- [`QUADRATIC.md`](../results/graphs-and-algorithms/r552-upper-matching-catalan-range/QUADRATIC.md) — Supporting
+- [`SPARSE.md`](../results/graphs-and-algorithms/r552-upper-matching-catalan-range/SPARSE.md) — Supporting
+- [`TRANSFER.md`](../results/graphs-and-algorithms/r552-upper-matching-catalan-range/TRANSFER.md) — Supporting
+- [`check.py`](../results/graphs-and-algorithms/r552-upper-matching-catalan-range/check.py) — Code
+
+## [R553](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/SHARP-COVERAGE.md)
+
+- [`SHARP-COVERAGE.md`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/SHARP-COVERAGE.md) — Primary
+- [`ABOVE-SQUARE.md`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/ABOVE-SQUARE.md) — Supporting
+- [`FINITE-GROUPS.md`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/FINITE-GROUPS.md) — Supporting
+- [`INTERNAL-SPLIT.md`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/INTERNAL-SPLIT.md) — Supporting
+- [`LATIN.md`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/LATIN.md) — Supporting
+- [`PROOF.md`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/PROOF.md) — Supporting
+- [`UNRESTRICTED.md`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/UNRESTRICTED.md) — Supporting
+- [`check-internal-split.py`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-internal-split.py) — Code
+- [`check-latin-tensor.js`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-latin-tensor.js) — Code
+- [`check-unrestricted-parity.js`](../results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-unrestricted-parity.js) — Code
+
+## [R554](../results/graphs-and-algorithms/r554-maximum-induced-expander/SPECTRAL-BOUNDARY.md)
+
+- [`SPECTRAL-BOUNDARY.md`](../results/graphs-and-algorithms/r554-maximum-induced-expander/SPECTRAL-BOUNDARY.md) — Primary
+- [`BIT-ROUNDING.md`](../results/graphs-and-algorithms/r554-maximum-induced-expander/BIT-ROUNDING.md) — Supporting
+- [`CAPACITIES.md`](../results/graphs-and-algorithms/r554-maximum-induced-expander/CAPACITIES.md) — Supporting
+- [`CUBIC-SDP.md`](../results/graphs-and-algorithms/r554-maximum-induced-expander/CUBIC-SDP.md) — Supporting
+- [`FAST-PEEL.md`](../results/graphs-and-algorithms/r554-maximum-induced-expander/FAST-PEEL.md) — Supporting
+- [`FAST-SPECTRAL.md`](../results/graphs-and-algorithms/r554-maximum-induced-expander/FAST-SPECTRAL.md) — Supporting
+- [`PROOF.md`](../results/graphs-and-algorithms/r554-maximum-induced-expander/PROOF.md) — Supporting
+- [`SDP2-BOUNDARY.md`](../results/graphs-and-algorithms/r554-maximum-induced-expander/SDP2-BOUNDARY.md) — Supporting
+- [`SQRT-ROUNDING.md`](../results/graphs-and-algorithms/r554-maximum-induced-expander/SQRT-ROUNDING.md) — Supporting
+- [`check-cubic-sdp.py`](../results/graphs-and-algorithms/r554-maximum-induced-expander/check-cubic-sdp.py) — Code
+- [`check-fast-peel.py`](../results/graphs-and-algorithms/r554-maximum-induced-expander/check-fast-peel.py) — Code
+
+## [R555](../results/number-theory-and-additive/r555-lorentz-regular-variation/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r555-lorentz-regular-variation/PROOF.md) — Primary
+
+## [R556](../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/BELOW.md)
+
+- [`BELOW.md`](../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/BELOW.md) — Primary
+- [`CUTOFF.md`](../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/CUTOFF.md) — Supporting
+- [`DENSE.md`](../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/DENSE.md) — Supporting
+- [`ENDPOINT.md`](../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/ENDPOINT.md) — Supporting
+- [`HALF-REPLAY.md`](../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/HALF-REPLAY.md) — Supporting
+- [`HALF.md`](../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/HALF.md) — Supporting
+- [`SPARSE.md`](../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/SPARSE.md) — Supporting
+- [`check-half.py`](../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/check-half.py) — Code
+
+## [R557](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/HALF-EXPONENT.md)
+
+- [`HALF-EXPONENT.md`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/HALF-EXPONENT.md) — Primary
+- [`PROOF.md`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/PROOF.md) — Supporting
+- [`REGULAR-ADDENDUM.md`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/REGULAR-ADDENDUM.md) — Supporting
+- [`REGULAR-HOSTS.md`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/REGULAR-HOSTS.md) — Supporting
+- [`REGULAR.md`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/REGULAR.md) — Supporting
+- [`check-half.py`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-half.py) — Code
+- [`check-host.py`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-host.py) — Code
+- [`check-regular-core.py`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-regular-core.py) — Code
+- [`check-regular.py`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-regular.py) — Code
+- [`check.py`](../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check.py) — Code
+
+## [R558](../results/analysis-probability-and-optimization/r558-aldous-giant-induced-gap/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r558-aldous-giant-induced-gap/PROOF.md) — Primary
+
+## [R559](../results/discrete-geometry-and-tilings/r559-log-concave-hull-projection-concentration/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r559-log-concave-hull-projection-concentration/PROOF.md) — Primary
+- [`LINDEBERG.md`](../results/discrete-geometry-and-tilings/r559-log-concave-hull-projection-concentration/LINDEBERG.md) — Supporting
+- [`VARIANCE.md`](../results/discrete-geometry-and-tilings/r559-log-concave-hull-projection-concentration/VARIANCE.md) — Supporting
+
+## [R569](../results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/PROOF.md) — Primary
+- [`AFFINE.md`](../results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/AFFINE.md) — Supporting
+- [`MONOTONE.md`](../results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/MONOTONE.md) — Supporting
+- [`MULTIPLICATIVE.md`](../results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/MULTIPLICATIVE.md) — Supporting
+- [`TOTAL-LIFE.md`](../results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/TOTAL-LIFE.md) — Supporting
+
+## [R570](../results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/COLLISION.md)
+
+- [`COLLISION.md`](../results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/COLLISION.md) — Primary
+- [`DOUBLETONS.md`](../results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/DOUBLETONS.md) — Supporting
+- [`EQUIVALENCE.md`](../results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/EQUIVALENCE.md) — Supporting
+- [`LOWER.md`](../results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/LOWER.md) — Supporting
+- [`TRUNCATION.md`](../results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/TRUNCATION.md) — Supporting
+- [`UPPER.md`](../results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/UPPER.md) — Supporting
+
+## [R571](../results/analysis-probability-and-optimization/r571-aldous-stationary-sis/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r571-aldous-stationary-sis/PROOF.md) — Primary
+- [`CONCENTRATION.md`](../results/analysis-probability-and-optimization/r571-aldous-stationary-sis/CONCENTRATION.md) — Supporting
+
+## [R572](../results/analysis-probability-and-optimization/r572-aldous-fill-unsigned-flows/UNSIGNED.md)
+
+- [`UNSIGNED.md`](../results/analysis-probability-and-optimization/r572-aldous-fill-unsigned-flows/UNSIGNED.md) — Primary
+
+## [R573](../results/analysis-probability-and-optimization/r573-aldous-sequential-spectral-estimation/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r573-aldous-sequential-spectral-estimation/PROOF.md) — Primary
+
+## [R574](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/PROOF.md) — Primary
+- [`ALL-INDICES.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/ALL-INDICES.md) — Supporting
+- [`COMPARISON.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/COMPARISON.md) — Supporting
+- [`CONDITIONAL-POINTS.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/CONDITIONAL-POINTS.md) — Supporting
+- [`CRITICAL-LOCAL.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/CRITICAL-LOCAL.md) — Supporting
+- [`FIXED-INDEX.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/FIXED-INDEX.md) — Supporting
+- [`LOWER-MERGE.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/LOWER-MERGE.md) — Supporting
+- [`RECOVERY.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/RECOVERY.md) — Supporting
+- [`SMALL-GAPS.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/SMALL-GAPS.md) — Supporting
+- [`UNIVERSAL-VARIANCE.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/UNIVERSAL-VARIANCE.md) — Supporting
+- [`UPPER-MERGE.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/UPPER-MERGE.md) — Supporting
+
+## [R575](../results/graphs-and-algorithms/r575-cut-polytope-fast-witness/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r575-cut-polytope-fast-witness/PROOF.md) — Primary
+- [`check.py`](../results/graphs-and-algorithms/r575-cut-polytope-fast-witness/check.py) — Code
+
+## [R576](../results/discrete-geometry-and-tilings/r576-soddy-packing-exponent/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r576-soddy-packing-exponent/PROOF.md) — Primary
+- [`check.py`](../results/discrete-geometry-and-tilings/r576-soddy-packing-exponent/check.py) — Code
+
+## [R577](../results/analysis-probability-and-optimization/r577-averaged-cox-mass-stationarity/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r577-averaged-cox-mass-stationarity/PROOF.md) — Primary
+
+## [R578](../results/discrete-geometry-and-tilings/r578-convex-perimeter-curvature-tail/CURVATURE.md)
+
+- [`CURVATURE.md`](../results/discrete-geometry-and-tilings/r578-convex-perimeter-curvature-tail/CURVATURE.md) — Primary
+- [`RIDGE.md`](../results/discrete-geometry-and-tilings/r578-convex-perimeter-curvature-tail/RIDGE.md) — Supporting
+
+## [R579](../results/discrete-geometry-and-tilings/r579-inner-parallel-quermassintegrals/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r579-inner-parallel-quermassintegrals/PROOF.md) — Primary
+- [`CONTACT.md`](../results/discrete-geometry-and-tilings/r579-inner-parallel-quermassintegrals/CONTACT.md) — Supporting
+- [`GAUGE-CONTACT.md`](../results/discrete-geometry-and-tilings/r579-inner-parallel-quermassintegrals/GAUGE-CONTACT.md) — Supporting
+
+## [R580](../results/discrete-geometry-and-tilings/r580-two-scale-cap-overlap/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r580-two-scale-cap-overlap/PROOF.md) — Primary
+- [`GENERIC.md`](../results/discrete-geometry-and-tilings/r580-two-scale-cap-overlap/GENERIC.md) — Supporting
+
+## [R581](../results/discrete-geometry-and-tilings/r581-variational-mean-curvature-trace/TRACE.md)
+
+- [`TRACE.md`](../results/discrete-geometry-and-tilings/r581-variational-mean-curvature-trace/TRACE.md) — Primary
+- [`TRACE-CONVEX.md`](../results/discrete-geometry-and-tilings/r581-variational-mean-curvature-trace/TRACE-CONVEX.md) — Supporting
+- [`TRACE-ENDPOINT.md`](../results/discrete-geometry-and-tilings/r581-variational-mean-curvature-trace/TRACE-ENDPOINT.md) — Supporting
+- [`TRACE-LORENTZ.md`](../results/discrete-geometry-and-tilings/r581-variational-mean-curvature-trace/TRACE-LORENTZ.md) — Supporting
+
+## [R582](../results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/PROOF.md) — Primary
+- [`ADAPTIVE.md`](../results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/ADAPTIVE.md) — Supporting
+- [`EXCESS-TRANSFER.md`](../results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/EXCESS-TRANSFER.md) — Supporting
+- [`INVERSE.md`](../results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/INVERSE.md) — Supporting
+- [`REDUCTION.md`](../results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/REDUCTION.md) — Supporting
+- [`SECOND-DIFFERENCES.md`](../results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/SECOND-DIFFERENCES.md) — Supporting
+
+## [R583](../results/analysis-probability-and-optimization/r583-online-mst-scalar-thresholds/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r583-online-mst-scalar-thresholds/PROOF.md) — Primary

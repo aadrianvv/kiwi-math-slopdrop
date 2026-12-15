@@ -70,3 +70,30 @@ exit	script	seconds	last_line
 0	self-posed/r150-many-periods-on-one-graph/timer_check.py	0.6	Depth 4: periods 61 through 185
 0	self-posed/r152-small-basic-periods/hierarchy.py	0.9	All chain counts agree for n=1,...,19
 0	self-posed/r166-alzer-berg-boundary/verify.py	66.7	PASS
+0	results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/checks/general.py	3.7	t = 2 : upper millionths 528280 16199
+0	results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py	7.8	[('collar barrier', 13430), ('collar polynomial', 260), ('fractional', 5156), ('gamma', 13683), ('pairs', 18879), ('spline', 40)]
+0	results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-low-orders.py	3.3	[('fractional', 240), ('spline', 10)]
+0	results/discrete-geometry-and-tilings/r413-sharp-block-slicing/check_coefficients.py	0.1	8 99 968
+0	results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/check_caps.py	21.4	Passed all 640 cells and both large-n starts.
+0	results/analysis-probability-and-optimization/r487-anderson-weber-adjacent/check_boards.cpp	3.3	min_D*factorial (no full row/col, m=1,...,2n-3): 3600 5760 6480 5760 3600 3360 2784 1152 624
+0	results/analysis-probability-and-optimization/r487-anderson-weber-adjacent/check_margins.py	0.1	checked: 124 minimum at: 7 minimum margin floored in millionths: 1237
+0	results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/check.py	0.0	-0.006259749013 < immanant < -0.006259749012
+0	results/analysis-probability-and-optimization/r503-manhattan-redner/check-score.js	0.1	Verified the score identities, symmetry and bound through 9 steps.
+0	results/posets-and-topology/r505-cameron-primitive-product/verify-primitive-product.py	1.3	size: 6 initial, pass-five, pass-six: 169911 3591 3
+0	results/algebra-and-coding/r514-codimension-three-lefschetz/check_quartic.py	0.1	  degree-7 rank (listed operators only) 15 forced cubic (3, 0, 0)
+0	results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/check.py	22.542	Regular graphs: 22966 independent exposure states: 620518
+0	results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/check_edge_budget.py	3.25	Endpoint constructions: 30
+0	results/graphs-and-algorithms/r552-upper-matching-catalan-range/check.py	11.727	All labeled d>=2 regular graphs n<=8: 46935 additional products: 630 local-test prefixes: 773161
+0	results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-internal-split.py	8.497	split bounds 532440
+0	results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-latin-tensor.js	0.274	[{"model":"S3","frac":0,"tens":864,"colour":42496,"spatial":23808,"point":35712,"fail":0},{"model":"intercalate","frac":192,"tens":864,"colour":42496,"spatial":
+0	results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-unrestricted-parity.js	1.975	{"lo":2,"hi":9,"cases":347480,"spatial":3012832,"pointed":6568356,"colorings":11742688,"failures":0,"omitted":718144}
+0	results/graphs-and-algorithms/r554-maximum-induced-expander/check-cubic-sdp.py	1.511	compressed k=128: H=32896, n has 32900 bits, all checks pass
+0	results/graphs-and-algorithms/r554-maximum-induced-expander/check-fast-peel.py	4.684	constant checks ok
+0	results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/check-half.py	1.172	5 log intervals and 183 positive certificates verified
+0	results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-half.py	13.059	All simultaneous-direction and Hamilton packing checks passed.
+0	results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-host.py	65.594	All regular-host replays passed.
+0	results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-regular-core.py	9.174	Regular simultaneous-direction core checks passed.
+0	results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-regular.py	32.578	All direct regular/co-regular graph replays passed.
+0	results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check.py	8.307	36 exact-cofactor replays passed
+0	results/graphs-and-algorithms/r575-cut-polytope-fast-witness/check.py	2.236	Exhaustive cases [(3, 343), (4, 15625), (5, 59049)] and 7000 seeded higher-order weighted cases passed.
+0	results/discrete-geometry-and-tilings/r576-soddy-packing-exponent/check.py	1.191	(18, 14, 11, 0) 777 (805, 22)

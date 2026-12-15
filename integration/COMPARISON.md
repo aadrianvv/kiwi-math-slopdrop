@@ -4,10 +4,11 @@
 
 ## Unranked entries
 
-Four entries from the original collection are outside the combined ranking. Their sources and review reports remain available. No chapter codes were reassigned.
+The following entries from the original collection are outside the combined ranking. Their sources and review reports remain available. No chapter codes were reassigned.
 
 | ID | Reason |
 |---|---|
+| [W2.6](../review/reports/wave-2-6.md#5-prior-work) | [Dong, Paper 28](https://github.com/Horace-Maxwell/ai4math-results/blob/6334a95f2e0c2396f492f3476c1d4ce80e4106ab/papers/quantitative-helly-five/note.tex) contains the five-point Helly theorem in all dimensions, including formal statements for both extrema. The [local proof](../partials/wave-2-6-helly-five-all-dimensions/PROOF.md) remains available with its ✅ [Lean replay](../formalization/replays/check-wave2-6.sh) and a different four-dimensional witness. |
 | [W36.3](../review/reports/wave-36-3.md) | [R011](../results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md) includes the bound for intersection sizes 3 through 12 and reuses the reductions. The [special case](../partials/wave-36-3-uniform-cross-intersections-through-twelve/PROOF.md) retains its own review. The general theorem awaits review. |
 | [W24.6](../review/reports/wave-24-6.md) | The cone formula fails for a fan on four rim vertices (9 colours suffice, prediction 10) and a wheel on five (12 suffice, prediction 13). The complete multipartite formula and criticality classification survived review. We have left that narrower extension unranked. |
 | [P2g](../review/reports/p2g.md) | The rank-six quartic argument still needs a mixed Chern comparison and two further steps. P2a–P2c already cover the other coefficients. |

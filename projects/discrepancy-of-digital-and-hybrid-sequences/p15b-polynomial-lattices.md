@@ -1,5 +1,7 @@
 # The digital versions of the typical discrepancy bound
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r096.md). This is an internal review of a proposed proof, not a formal verification or external peer review.
+
 This companion to [the rank-one lattice proof](supporting/larcher/PROOF.md) addresses [Larcher (2014), Open Problems 2 and 3](https://arxiv.org/abs/1407.2380), interpreted as finite-net questions with $N=q^m$ as $m\to\infty$. Let $q$ be a fixed prime and $d\ge2$ fixed. For a proportion tending to one of the parameters in **each** model below, the normalized star discrepancy satisfies
 $$
  ND^*\gg_{q,d}m^{d-1}\log m .
@@ -11,6 +13,12 @@ $$
 The [uniform matrix estimate](p15a-random-digital-nets.md) also handles every $m\ge2$ and every confidence parameter simultaneously. Ordinary box discrepancy dominates star discrepancy. For Problem 2 we use the finite-net interpretation because a fixed matrix size has just one sample size $N=q^m$. For Problem 3 the bound here is asymptotic in $m$ for each fixed $d,q$ and fixed confidence level. See the [literature notes](supporting/larcher/sources.md) for scope and priority checks.
 
 Use terminating expansions at ambiguous points. In model 2 work first with truncation and transfer to the untruncated points by displacement. The literal dimension-one analogue fails in model 1 since an invertible matrix occurs with probability bounded away from zero and gives a regular grid. It likewise fails in model 2 with truncation.
+
+## Prior work and scope
+
+In [Larcher, p. 7](https://arxiv.org/pdf/1407.2380#page=7), Theorem 2.9 is an existence **upper** bound and Problem 3 asks for an average-type **lower** bound. The polynomial-lattice statement here concerns every monic modulus at each degree and unit generators over a prime field, with probability tending to one. It is not a claim of uniformity in arbitrarily small confidence parameters as in the [matrix result](p15a-random-digital-nets.md), nor an extension to all prime powers.
+
+[Niederreiter, Theorems 1 and 4](https://dml.cz/bitstream/handle/10338.dmlcz/128322/CzechMathJ_42-1992-1_17.pdf#page=5) already relate discrepancy to the minimal relation size. [Kritzer and Pillichshammer, (1.1) and Theorem 1.1](https://www.dmg.tuwien.ac.at/nfn/PolyR.pdf#page=3) bound a quality parameter from below that enters a discrepancy **upper** bound. The metrical Walsh approach has a precedent in [Larcher and Pillichshammer, Theorem 2 for digital Kronecker sequences](https://arxiv.org/pdf/1302.5267#page=4), concerning infinitely many prefixes of an infinite sequence. The present proof accumulates separated resonances on many scales at the fixed size $N=q^m$. The [real-lattice companion](supporting/larcher/PROOF.md) supplies the pair-counting method, not a separate priority claim.
 
 ## 1. Adding resonant Walsh functions
 

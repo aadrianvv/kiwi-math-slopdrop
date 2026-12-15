@@ -1,0 +1,19 @@
+# Online random-weight spanning trees: starting forests
+
+> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+
+The notation and proof below refer to the [common limit](PROOF.md).
+
+## Source and closely related results
+
+* [David Aldous, online MST open problem](https://www.stat.berkeley.edu/~aldous/Research/OP/online_zeta3.html): first circulated in 2008, page posted in 2018. Asks for convergence of the optimal expected cost and determination of the limiting constant.
+* [Aldous, Angel and Berestycki, draft June 16, 2008](https://www.stat.berkeley.edu/~aldous/Research/OP/Beres2008.pdf), §1: the combinatorial version has iid uniform weights, independently random edge order, irrevocable decisions, and a required spanning tree; the Poisson intensity is per edge one on time × unscaled price. The draft's explicit asymptotic upper 4 is for the Poisson version. It gives a partition recursion, suggests reciprocal components after Corollary 5, and proposes a PDE in §2.3; its numerical estimate is about 1.9. The contribution here is convergence and an effective common value for both models, with an explicit bracket; not a solution to a claim of unique classical PDE solvability.
+* [Frieze and Pegden, arXiv:1605.06072v2](https://arxiv.org/pdf/1605.06072) Theorem 1.6 and §7.1 state a random-order cost bracket with lower 1.38 and upper less than twice zeta(3). Their [2021 corrigendum](https://onlinelibrary.wiley.com/doi/10.1002/rsa.21012) withdraws adversarial-order upper estimates, not the random-order statements. The [2006 adversarial-order paper](https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/abs/on-an-online-spanning-tree-problem-in-randomly-weighted-graphs/8B080752B2AABEBB6D012D077A901DE7) proves constant-order performance against a fair adaptive adversary, not the limit asked for here. The earlier values 4 and 1.368 are not the latest random-order bounds.
+
+## Direct extension: the §2.3 starting-profile claim
+
+For a fixed starting forest on n vertices, only new edges are charged. Use the complete random stream; offers inside the starting components can simply be ignored. If one instead omits those edges, their locations and costs can be independently simulated without changing the optimization. For any sequence of starting forests suppose the fractions of vertices in size-i components converge coordinatewise to $y_i$, where $\sum_i y_i\le1$. In (1) use the initial vector $z_i(0)=y_i/i$ for $i\le K$ and call the value $V_d(y)$. The proof gives the same two-model conclusion and the same squeeze with $c(y),V_d(y)$ in place of $c,V_d$.
+
+Indeed, for each fixed $K$ the initial error in (3) is now $o(1)$ and is absorbed by Gronwall. Discarding $h$ new edges from the completed tree again leaves exactly $h+1$ components, since the entire starting forest is retained. The prefix safety test and tail bounds apply unchanged. Hence (5) and (7) hold simultaneously for all sequences with the given coordinatewise limits. The boundedness argument still works with $V_2(y)\le64$; the upper test of §6 even gives $c(y)\le2$. Thus any two such sequences have optimal expected costs differing by $o(1)$, as requested explicitly at the end of §2.3 of the 2008 draft. No control of the sizes of components carrying escaped mass is assumed.
+
+Every nonnegative profile of total mass at most one occurs as a limit: take $\lfloor n y_i/i\rfloor$ components of size $i\le\lfloor\sqrt n\rfloor$ and one residual component if needed. The fixed-$d$ values are continuous in the first $K$ coordinates uniformly over controls by Gronwall. The squeeze has profile-uniform error, so $c(y)$ is continuous for coordinatewise convergence on that simplex. These observations are consequences of the same proof, not separate research results.

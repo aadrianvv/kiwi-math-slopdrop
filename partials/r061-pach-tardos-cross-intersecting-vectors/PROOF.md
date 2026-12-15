@@ -1,5 +1,7 @@
 # Cross-intersecting vectors over arbitrary sufficiently large alphabets
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r061.md). This is an internal review of a proposed proof, not a formal verification or external peer review.
+
 For $1\le r\le n$, consider $\mathcal A,\mathcal B\subseteq\prod_{i=1}^n[p_i]$ such that every $x\in\mathcal A,y\in\mathcal B$ agree in at least $r$ coordinates. A ball on coordinates $T$ of radius $i$ consists of all vectors differing from a given center in at most $i$ coordinates of $T$, with all coordinates outside $T$ unrestricted.
 
 **Theorem.** If $\min_i p_i\ge512$, every pair maximizing $|\mathcal A||\mathcal B|$ consists of balls on the same coordinates with common center. In particular this proves [Pach–Tardos, Conjecture 3](https://arxiv.org/abs/1405.2805) above an absolute alphabet threshold independent of $r$. Their Theorem 7 has a sufficient threshold $r/2+o(r)$. We make no attempt to optimize 512.
@@ -99,4 +101,12 @@ $$
 $$
 Since $(15/16)^M/4>2(3/4)^M$ for $M\ge64$, multiplying in (6) gives $w(A)w(B)<F_iF_j$, impossible. There are therefore no extra sets. Maximality gives both full balls, the desired contradiction. $\square$
 
-See the [extension to heterogeneous product measures](weighted.md) and [priority notes](PRIOR.md).
+## Prior work and what is new
+
+[Pach and Tardos, Conjecture 3 and Theorems 4, 7, 8](https://arxiv.org/pdf/1405.2805#page=4) ask for a maximizing pair of balls in general and require all maximizers to be such pairs if all alphabets have size at least three. Their threshold in Theorem 7 grows with $r$; their Theorem 8 covers few relevant coordinates. The proof here uses their monotone reduction and marginal bound but obtains an absolute sufficient threshold. It does not settle the general conjecture. See [the prior-work discussion](PRIOR.md) and [the report](../../review/reports/r061.md#5-prior-work).
+
+The same argument applies to [common heterogeneous product measures](weighted.md). A [boundary exchange](mixed/PROOF.md) gives a second sufficient condition for alphabets of size at least three. For [one nonbinary alphabet](mixed/ONE.md) there is a maximizing pair of balls; with [at least $2r$ binary coordinates](mixed/MANY.md), every maximizing pair leaves the nonbinary coordinates free. The [binary argument](mixed/BINARY.md) includes the known Matsumoto–Tokushige optimum, not a separate novelty claim. See also the [mixed-alphabet sources](mixed/PRIOR.md).
+
+## Reproducibility
+
+None of the proofs needs computation. From this directory `python3 mixed/check.py` (Python 3.10 or later, standard library, about one second) checks the one-nonbinary formula by optimizing over four compressed sections for at most eight binary coordinates, five choices of the other alphabet size, and all admissible agreement thresholds. Expected output: `All 225 cases passed`.

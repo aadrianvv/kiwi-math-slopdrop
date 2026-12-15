@@ -1,5 +1,7 @@
 # The exact uniform cutset threshold in truncated Boolean lattices
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r041.md). This is an internal review of a proposed proof, not a formal verification or external peer review.
+
 A cutset of the Boolean lattice on $[n]$ restricted to ranks $m$ through $l$ meets every full chain of these ranks. Write $g_n(m,l)$ for the least possible maximum number of cutset elements on any rank. Put $\Delta_n(k)=\binom nk-\binom n{k-1}$, using zero outside the binomial range.
 
 **Theorem.** For each fixed $m$ and all sufficiently large $n$, simultaneously for $m\le l\le n-m$, put $c=l-m+1$. Then
@@ -10,7 +12,15 @@ $$
  \Delta_{n-1}(m),&l=n-m .
  \end{cases}
 $$
-This settles both parts of [Bajnok and Shahriari, Conjecture 11](https://arxiv.org/abs/1512.02973) and determines the uniform-profile parameter throughout the range of [Bajnok's width conjectures](https://arxiv.org/abs/1512.02978). Width of the whole cutset is a separate constraint. The cases $c\le3$ are their Theorem 1 and Bajnok's Theorem 4, and $m=0$ is immediate. Assume $m\ge1$.
+This gives both formulas of [Bajnok and Shahriari, Conjecture 11](https://arxiv.org/pdf/1512.02973#page=11). Their exact per-rank counts and the budget definition above agree: the minimum rank size is $\binom nm$, a cutset at rank $m$ attains that budget, and any smaller budget can be padded on every rank. Every maximal chain in the restricted lattice extends to one in the full lattice and conversely arises by restriction.
+
+## Prior work and scope
+
+The cases $c\le3$ are [Bajnok and Shahriari, Theorem 1](https://arxiv.org/pdf/1512.02973#page=2) and [Bajnok, Theorem 4](https://arxiv.org/pdf/1512.02978#page=3). The former paper's Corollary 3 also handles $m=1$. The proof below passes from those cases to every fixed $m$, with a threshold for $n$ independent of $l$. The [width proof](width.md) gives Bajnok's Conjecture 3 and the part of his Conjecture 1 with $l<n-m$. The conjectured **width** lower bound at the symmetric endpoint is not asserted; the exact **uniform profile** there is part of the theorem. Bajnok's Theorem 5 already gives the width upper bound for $l\ge 2m$.
+
+**Priority caveat.** A follow-up to the [source notes](PRIOR.md) recovered the [publisher's abstract of Shahriari's 2002 survey](https://www.sciencedirect.com/science/article/abs/pii/S1571065304001039). It discusses both width and rank profiles but states no precise threshold. Its full text has not been checked, so priority remains unresolved.
+
+The case $m=0$ is immediate. Assume $m\ge1$.
 
 ## Colex growth
 
@@ -18,7 +28,7 @@ A rank-$k$ set is blocked if no chain from rank $m$ to it avoids the chosen cuts
 $$
  B_m=w,\qquad B_{k+1}=\min\{\tbinom n{k+1},\,P_k(B_k)+w\},
 $$
-where $P_k(b)$ counts $(k+1)$-sets whose $k$-subsets are all among the first $b$ sets in colex order. We use $w\le\binom nm$. Indeed the Kruskal–Katona theorem maximizes this clique count on a colex initial segment, and those cliques themselves form an initial segment. So placing each new deletion budget immediately after the already blocked initial segment attains the recursion. This is the canonical cutset criterion of Bajnok–Shahriari, §2. A cutset exists iff $B_l=\binom nl$.
+where $P_k(b)$ counts $(k+1)$-sets whose $k$-subsets are all among the first $b$ sets in colex order. We use $w\le\binom nm$. Indeed the Kruskal–Katona theorem maximizes this clique count on a colex initial segment, and those cliques themselves form an initial segment. So placing each new deletion budget immediately after the already blocked initial segment attains the recursion. This is the canonical cutset criterion of [Bajnok–Shahriari, §2](https://arxiv.org/pdf/1512.02973#page=3), who credit Daykin and subsequent corrections. A cutset exists iff $B_l=\binom nl$.
 
 Recall the binomial expansion rule. If $b=\sum_{j=0}^{k-1}\binom{u_j}{k-j}$ with $u_0>\cdots>u_{k-1}\ge1$ and $u_0<n$, then
 $$
@@ -87,7 +97,7 @@ The fixed-height result at $l=2m$ and monotonicity now prove the entire range $2
 
 ## The symmetric endpoint
 
-Bajnok–Shahriari Proposition 7 (the complementary copy construction) gives $g_n(m,n-m)\le g_{n-1}(m,2m)=\Delta_{n-1}(m)$ for large $n$. Suppose a budget one smaller works. Run the canonical colex construction on $[n]$. Through rank $n-m-2$ the construction on $[n-1]$ has not blocked all sets, by the penultimate result just proved. Consequently the construction on $[n]$ has used only sets avoiding $n$ through these ranks. Indeed these sets come first in colex, and the already blocked cliques cannot contain $n$ if every blocked face avoids it.
+[Bajnok–Shahriari, Proposition 7](https://arxiv.org/pdf/1512.02973#page=8) (the complementary copy construction) gives $g_n(m,n-m)\le g_{n-1}(m,2m)=\Delta_{n-1}(m)$ for large $n$. Suppose a budget one smaller works. Run the canonical colex construction on $[n]$. Through rank $n-m-2$ the construction on $[n-1]$ has not blocked all sets, by the penultimate result just proved. Consequently the construction on $[n]$ has used only sets avoiding $n$ through these ranks. Indeed these sets come first in colex, and the already blocked cliques cannot contain $n$ if every blocked face avoids it.
 
 Thus the last two ranks alone must cut all chains containing $n$ throughout. Removing $n$ and complementing in $[n-1]$ gives a two-rank cutset from $m$ to $m+1$, requiring budget $\binom{n-2}m$ by Bajnok–Shahriari Theorem 1. This exceeds $\Delta_{n-1}(m)-1$, a contradiction.
 

@@ -66,12 +66,14 @@ def main():
         i = row["id"]
         code = public_id(row)
         if i in reports:
+            if not row["review"]:
+                raise ValueError(f"Resolve draft status before importing a review for {code}")
             path, header = reports[i]
             verdict = header["verdict"].split()[0]
             if verdict not in {"VERIFIED", "SCOPE-CHANGED", "VERIFIED-AFTER-REPAIR"}:
                 raise ValueError(f"Resolve the scope or remove {code} before publishing a proof verdict")
             row.update(review=verdict, report=path.relative_to(ROOT).as_posix())
-        elif row["review"] != "PENDING":
+        elif row["review"] not in ("", "PENDING"):
             raise ValueError(f"Missing review report for {code}")
         if i in catalog:
             row["status"] = catalog[i][col["status"]]
