@@ -43,3 +43,5 @@ cited, audited, and formalized (including in Lean 4):
    Files inside bundled *.zip archives follow the same dual license by inner
    file extension: CC BY 4.0 for logs, tables, and prose; MIT for code and
    structured data.
+
+Third-party exception: Files under formalization/KiwiLean/ThirdParty/HoBrunnMinkowski/, including the documentation and notices there, are distributed under Apache License, Version 2.0 as described in that subtree's LICENSE and NOTICE. Other repository license terms are unchanged.
