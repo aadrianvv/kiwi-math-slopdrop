@@ -15,96 +15,96 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **61.** | [Sharp discrepancy for digital nets and sequences of bounded quality](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) | P15c | ✅ | [✓](../../review/reports/r065.md#5-prior-work) |
 | **67.** | [Kátai’s shifted congruences for Gaussian integers and number fields](../../results/number-theory-and-additive/r466-katai-gaussian-shifted-congruences/PROOF.md) | R466 | ⬜ | [✓](../../review/reports/r466.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (8) | | | |
-| **73.** | [Ford’s interval-divisor conjecture fails at eleven divisors](../../projects/divisors-in-intervals/p11a-eleven-divisors.md) | P11a | ✅ | [✓](../../review/reports/r025.md#5-prior-work) |
-| **93.** | [Tenenbaum’s log-divisor discrepancy exponent for every positive power](../../results/number-theory-and-additive/r232-tenenbaum-log-divisor-discrepancy/PROOF.md) | R232 | ⬜ | [✓](../../review/reports/r232.md#5-prior-work) |
-| **102.** | [Sharp continued-fraction criteria for the minimum divisor multiple modulo one](../../results/number-theory-and-additive/r315-kerner-tenenbaum-criterion/PROOF.md) | R315 | ⬜ | [✓](../../review/reports/r315.md#5-prior-work) |
-| **104.** | [Sárközy–Sós 7.1 on constant weighted representation counts](../../projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) | P3a | ✅ | [✓](../../review/reports/p3a.md#5-prior-work) |
-| **129.** | [The lower tail and continuity of the Hall–Tenenbaum dyadic divisor law](../../results/number-theory-and-additive/r207-hall-tenenbaum-dyadic-divisor-law/PROOF.md) | R207 | ⬜ | [✓](../../review/reports/r207.md#5-prior-work) |
-| **134.** | [A mixed Poisson law for the closest divisor ratios](../../self-posed/r309-closest-divisor-ratios/PROOF.md) | R309 | ⬜ | [✓](../../review/reports/r309.md#5-prior-work) |
-| **154.** | [Counting integers with a fixed number of divisors in long intervals](../../projects/divisors-in-intervals/p11b-long-intervals.md) | P11b | ⬜ | [✓](../../review/reports/r029.md#5-prior-work) |
-| **161.** | [A larger lower bound for gaps between sums of two squares](../../partials/r078-gaps-between-sums-of-two-squares/PROOF.md) | R078 | ⚙️ | [✓](../../review/reports/r078.md#5-prior-work) |
+| **74.** | [Ford’s interval-divisor conjecture fails at eleven divisors](../../projects/divisors-in-intervals/p11a-eleven-divisors.md) | P11a | ✅ | [✓](../../review/reports/r025.md#5-prior-work) |
+| **95.** | [Tenenbaum’s log-divisor discrepancy exponent for every positive power](../../results/number-theory-and-additive/r232-tenenbaum-log-divisor-discrepancy/PROOF.md) | R232 | ⬜ | [✓](../../review/reports/r232.md#5-prior-work) |
+| **104.** | [Sharp continued-fraction criteria for the minimum divisor multiple modulo one](../../results/number-theory-and-additive/r315-kerner-tenenbaum-criterion/PROOF.md) | R315 | ⬜ | [✓](../../review/reports/r315.md#5-prior-work) |
+| **106.** | [Sárközy–Sós 7.1 on constant weighted representation counts](../../projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) | P3a | ✅ | [✓](../../review/reports/p3a.md#5-prior-work) |
+| **132.** | [The lower tail and continuity of the Hall–Tenenbaum dyadic divisor law](../../results/number-theory-and-additive/r207-hall-tenenbaum-dyadic-divisor-law/PROOF.md) | R207 | ⬜ | [✓](../../review/reports/r207.md#5-prior-work) |
+| **137.** | [A mixed Poisson law for the closest divisor ratios](../../self-posed/r309-closest-divisor-ratios/PROOF.md) | R309 | ⬜ | [✓](../../review/reports/r309.md#5-prior-work) |
+| **157.** | [Counting integers with a fixed number of divisors in long intervals](../../projects/divisors-in-intervals/p11b-long-intervals.md) | P11b | ⬜ | [✓](../../review/reports/r029.md#5-prior-work) |
+| **164.** | [A larger lower bound for gaps between sums of two squares](../../partials/r078-gaps-between-sums-of-two-squares/PROOF.md) | R078 | ⚙️ | [✓](../../review/reports/r078.md#5-prior-work) |
 | | **Tier 4. Flagships** (15) | | | |
-| **187.** | [Hall–Tenenbaum’s fixed-interval exponent for the complex divisor function](../../results/number-theory-and-additive/r197-complex-divisor-exponent/PROOF.md) | R197 | ⬜ | [✓](../../review/reports/r197.md#5-prior-work) |
-| **195.** | [Linear-growth multisets and the exact perturbation threshold for polynomial sequences](../../results/number-theory-and-additive/r250-folkman-burr-subcompleteness/PROOF.md) | R250 | ⬜ | [✓](../../review/reports/r250.md#5-prior-work) |
-| **196.** | [The normal order and limiting law of coprime consecutive divisors](../../results/number-theory-and-additive/r297-coprime-consecutive-divisor-law/PROOF.md) | R297 | ⬜ | [✓](../../review/reports/r297.md#5-prior-work) |
-| **199.** | [Geometric floors: almost-everywhere strong completeness below 1.543689…](../../partials/r228-geometric-floors/PROOF.md) | R228 | 🖥️ | [✓](../../review/reports/r228.md#5-prior-work) |
-| **200.** | [The sharp order of forced tripartite subgraphs in dense coprime graphs](../../results/number-theory-and-additive/r271-coprime-tripartite-size/PROOF.md) | R271 | ⬜ | [✓](../../review/reports/r271.md#5-prior-work) |
-| **204.** | [Superlogarithmically many disjoint representations without a minimal subbasis](../../results/number-theory-and-additive/r296-erdos-nathanson-disjoint-representations/PROOF.md) | R296 | ⬜ | [✓](../../review/reports/r296.md#5-prior-work) |
-| **205.** | [Exact multiplicities of divisors in fixed-ratio intervals](../../projects/divisors-in-intervals/p11d-fixed-ratio.md) | P11d | ⬜ | [✓](../../review/reports/r214.md#5-prior-work) |
-| **209.** | [Power-free prefix return frequencies and sharp uniform tuple length](../../results/number-theory-and-additive/r298-power-free-prefix-returns/PROOF.md) | R298 | ⬜ | [✓](../../review/reports/r298.md#5-prior-work) |
-| **213.** | [Fixed-dimensional Davenport limits and eventual simplex support for Euclidean balls](../../results/number-theory-and-additive/r225-spatial-davenport/PROOF.md) | R225 | ⬜ | [✓](../../review/reports/r225.md#5-prior-work) |
-| **244.** | [Counting divisors in the complementary range of Ford’s problem](../../projects/divisors-in-intervals/p11c-complementary-range.md) | P11c | ⬜ | [✓](../../review/reports/r062.md#5-prior-work) |
-| **248.** | [Typical star discrepancy of random digital nets over prime fields](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15a-random-digital-nets.md) | P15a | ⬜ | [✓](../../review/reports/r053.md#5-prior-work) |
-| **256.** | [A Poisson law for missing primes of central binomial coefficients](../../results/number-theory-and-additive/r046-missing-primes-of-central-binomial-coefficients/PROOF.md) | R046 | ⬜ | [✓](../../review/reports/r046.md#5-prior-work) |
-| **270.** | [Gibbs walks and joint equidistribution of irrational translates](../../results/number-theory-and-additive/r048-gibbs-walks-and-irrational-translates/PROOF.md) | R048 | ⬜ | [✓](../../review/reports/r048.md#5-prior-work) |
-| **274.** | [Sharp one-sided bounds for consecutive gaps on a circle](../../results/number-theory-and-additive/r113-one-sided-consecutive-gaps-on-a-circle/PROOF.md) | R113 | ⬜ | [✓](../../review/reports/r113.md#5-prior-work) |
-| **276.** | [Rational irrationality exponents for first-order Mahler equations](../../results/number-theory-and-additive/r091-first-order-mahler-numbers/PROOF.md) | R091 | ⬜ | [✓](../../review/reports/r091.md#5-prior-work) |
+| **190.** | [Hall–Tenenbaum’s fixed-interval exponent for the complex divisor function](../../results/number-theory-and-additive/r197-complex-divisor-exponent/PROOF.md) | R197 | ⬜ | [✓](../../review/reports/r197.md#5-prior-work) |
+| **198.** | [Linear-growth multisets and the exact perturbation threshold for polynomial sequences](../../results/number-theory-and-additive/r250-folkman-burr-subcompleteness/PROOF.md) | R250 | ⬜ | [✓](../../review/reports/r250.md#5-prior-work) |
+| **199.** | [The normal order and limiting law of coprime consecutive divisors](../../results/number-theory-and-additive/r297-coprime-consecutive-divisor-law/PROOF.md) | R297 | ⬜ | [✓](../../review/reports/r297.md#5-prior-work) |
+| **202.** | [Geometric floors: almost-everywhere strong completeness below 1.543689…](../../partials/r228-geometric-floors/PROOF.md) | R228 | 🖥️ | [✓](../../review/reports/r228.md#5-prior-work) |
+| **203.** | [The sharp order of forced tripartite subgraphs in dense coprime graphs](../../results/number-theory-and-additive/r271-coprime-tripartite-size/PROOF.md) | R271 | ⬜ | [✓](../../review/reports/r271.md#5-prior-work) |
+| **207.** | [Superlogarithmically many disjoint representations without a minimal subbasis](../../results/number-theory-and-additive/r296-erdos-nathanson-disjoint-representations/PROOF.md) | R296 | ⬜ | [✓](../../review/reports/r296.md#5-prior-work) |
+| **208.** | [Exact multiplicities of divisors in fixed-ratio intervals](../../projects/divisors-in-intervals/p11d-fixed-ratio.md) | P11d | ⬜ | [✓](../../review/reports/r214.md#5-prior-work) |
+| **212.** | [Power-free prefix return frequencies and sharp uniform tuple length](../../results/number-theory-and-additive/r298-power-free-prefix-returns/PROOF.md) | R298 | ⬜ | [✓](../../review/reports/r298.md#5-prior-work) |
+| **216.** | [Fixed-dimensional Davenport limits and eventual simplex support for Euclidean balls](../../results/number-theory-and-additive/r225-spatial-davenport/PROOF.md) | R225 | ⬜ | [✓](../../review/reports/r225.md#5-prior-work) |
+| **247.** | [Counting divisors in the complementary range of Ford’s problem](../../projects/divisors-in-intervals/p11c-complementary-range.md) | P11c | ⬜ | [✓](../../review/reports/r062.md#5-prior-work) |
+| **251.** | [Typical star discrepancy of random digital nets over prime fields](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15a-random-digital-nets.md) | P15a | ⬜ | [✓](../../review/reports/r053.md#5-prior-work) |
+| **259.** | [A Poisson law for missing primes of central binomial coefficients](../../results/number-theory-and-additive/r046-missing-primes-of-central-binomial-coefficients/PROOF.md) | R046 | ⬜ | [✓](../../review/reports/r046.md#5-prior-work) |
+| **273.** | [Gibbs walks and joint equidistribution of irrational translates](../../results/number-theory-and-additive/r048-gibbs-walks-and-irrational-translates/PROOF.md) | R048 | ⬜ | [✓](../../review/reports/r048.md#5-prior-work) |
+| **277.** | [Sharp one-sided bounds for consecutive gaps on a circle](../../results/number-theory-and-additive/r113-one-sided-consecutive-gaps-on-a-circle/PROOF.md) | R113 | ⬜ | [✓](../../review/reports/r113.md#5-prior-work) |
+| **279.** | [Rational irrationality exponents for first-order Mahler equations](../../results/number-theory-and-additive/r091-first-order-mahler-numbers/PROOF.md) | R091 | ⬜ | [✓](../../review/reports/r091.md#5-prior-work) |
 | | **Tier 5. Major advances** (13) | | | |
-| **279.** | [Optimal star discrepancy with Poisson correlations of every fixed order](../../results/number-theory-and-additive/r049-optimal-star-discrepancy-with-poisson-correlations/PROOF.md) | R049 | ⬜ | [✓](../../review/reports/r049.md#5-prior-work) |
-| **288.** | [An integral test for Halton–Kronecker discrepancy](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md) | P15d | ⬜ | - |
-| **292.** | [The interval Schur conjecture fails at four colors](../../results/number-theory-and-additive/wave-51-7-aragao-chapman-ortega-souza-interval-schur/PROOF.md) | W51.7 | ✅ | [✓](../../review/reports/wave-51-7.md#5-prior-work) |
-| **294.** | [Typical discrepancy of polynomial lattices with arbitrary monic moduli](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15b-polynomial-lattices.md) | P15b | ⚙️ | [✓](../../review/reports/r096.md#5-prior-work) |
-| **296.** | [Integer realizations of sumset-intersection spectra containing 1](../../results/number-theory-and-additive/wave-55-6-arbitrary-sumset-intersection-spectra-in-z/PROOF.md) | W55.6 | ✅ | [✓](../../review/reports/wave-55-6.md#5-prior-work) |
-| **310.** | [Prime-support deletion thresholds near full density](../../projects/prime-supports-and-deletion-thresholds/p16b-deletion-thresholds.md) | P16b | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p16b) |
-| **319.** | [A subquadratic construction for integer sumset races](../../partials/r120-sumset-races/PROOF.md) | R120 | ⚙️ | - |
-| **334.** | [Zero-total forms: existence criterion and sharp divisor](../../projects/sarkozy-sos-problem-7-1/01-ordered-total-zero.md) | P3b | ⚙️ | [✓](../../review/reports/p3b.md#5-prior-work) |
-| **348.** | [Large gaps for binary quadratic forms with varying discriminant](../../partials/r134-gaps-for-binary-quadratic-forms/PROOF.md) | R134 | ⬜ | - |
-| **352.** | [Signed lists of lengths two through four](../../projects/sarkozy-sos-problem-7-1/mixed-sign-arity-four.md) | P3c | ⚙️ | [✓](../../review/reports/p3c.md#5-prior-work) |
-| **366.** | [Draft: A staircase of density thresholds for sparse additive subbases](../../self-posed/r338-sparse-subbases/PROOF.md) | R338 | ⬜ | - |
-| **367.** | [Partial draft: Prescribed representation counts in abelian groups and cancellative semigroups](../../partials/r341-additive-representation-profiles/PROOF.md) | R341 | ⚙️ | - |
-| **372.** | [Draft: The largest nonzero level of a coprime-additive function](../../results/number-theory-and-additive/r270-erdos-ruzsa-sarkozy-additive-level/PROOF.md) | R270 | ⬜ | - |
+| **282.** | [Optimal star discrepancy with Poisson correlations of every fixed order](../../results/number-theory-and-additive/r049-optimal-star-discrepancy-with-poisson-correlations/PROOF.md) | R049 | ⬜ | [✓](../../review/reports/r049.md#5-prior-work) |
+| **291.** | [An integral test for Halton–Kronecker discrepancy](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md) | P15d | ⬜ | - |
+| **295.** | [The interval Schur conjecture fails at four colors](../../results/number-theory-and-additive/wave-51-7-aragao-chapman-ortega-souza-interval-schur/PROOF.md) | W51.7 | ✅ | [✓](../../review/reports/wave-51-7.md#5-prior-work) |
+| **297.** | [Typical discrepancy of polynomial lattices with arbitrary monic moduli](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15b-polynomial-lattices.md) | P15b | ⚙️ | [✓](../../review/reports/r096.md#5-prior-work) |
+| **299.** | [Integer realizations of sumset-intersection spectra containing 1](../../results/number-theory-and-additive/wave-55-6-arbitrary-sumset-intersection-spectra-in-z/PROOF.md) | W55.6 | ✅ | [✓](../../review/reports/wave-55-6.md#5-prior-work) |
+| **313.** | [Prime-support deletion thresholds near full density](../../projects/prime-supports-and-deletion-thresholds/p16b-deletion-thresholds.md) | P16b | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p16b) |
+| **322.** | [A subquadratic construction for integer sumset races](../../partials/r120-sumset-races/PROOF.md) | R120 | ⚙️ | - |
+| **337.** | [Zero-total forms: existence criterion and sharp divisor](../../projects/sarkozy-sos-problem-7-1/01-ordered-total-zero.md) | P3b | ⚙️ | [✓](../../review/reports/p3b.md#5-prior-work) |
+| **351.** | [Large gaps for binary quadratic forms with varying discriminant](../../partials/r134-gaps-for-binary-quadratic-forms/PROOF.md) | R134 | ⬜ | - |
+| **355.** | [Signed lists of lengths two through four](../../projects/sarkozy-sos-problem-7-1/mixed-sign-arity-four.md) | P3c | ⚙️ | [✓](../../review/reports/p3c.md#5-prior-work) |
+| **369.** | [Draft: A staircase of density thresholds for sparse additive subbases](../../self-posed/r338-sparse-subbases/PROOF.md) | R338 | ⬜ | - |
+| **370.** | [Partial draft: Prescribed representation counts in abelian groups and cancellative semigroups](../../partials/r341-additive-representation-profiles/PROOF.md) | R341 | ⚙️ | - |
+| **375.** | [Draft: The largest nonzero level of a coprime-additive function](../../results/number-theory-and-additive/r270-erdos-ruzsa-sarkozy-additive-level/PROOF.md) | R270 | ⬜ | - |
 | | **Tier 6. Strong general results** (16) | | | |
-| **376.** | [Sharp discrepancy bounds for binary nested perfect necklaces](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15f-perfect-necklaces.md) | P15f | ⬜ | - |
-| **379.** | [Negative coefficients for m > 4 in Andrews–El Bachraoui Problem 1](../../results/number-theory-and-additive/audit-1-1-andrews-el-bachraoui-open-problem-1/PROOF.md) | A.1.1 | 🟢 | [✓](../../review/reports/audit-1-1.md#5-prior-work) |
-| **385.** | [Uniform metric bounds for quadratic discrepancy in fixed dimension](../../partials/r141-metric-quadratic-discrepancy/PROOF.md) | R141 | ⬜ | - |
-| **394.** | [Sharp bounds for disjoint coverings with one repeated modulus](../../results/number-theory-and-additive/r142-one-repeated-modulus/PROOF.md) | R142 | ⚙️ | [✓](../../review/reports/r142.md#5-prior-work) |
-| **399.** | [Microscopic Poisson statistics can miss anomalies at larger scales](../../results/number-theory-and-additive/r144-inhomogeneous-poisson-correlations/PROOF.md) | R144 | ⬜ | [✓](../../review/reports/r144.md#5-prior-work) |
-| **400.** | [Arithmetic-free quartic threshold for Wilf (draft)](../../partials/wave-1-5-wilf-quartic-bound-draft/PROOF.md) | W1.5 | ⬜ | [✓](../../review/reports/wave-1-5.md#5-prior-work) |
-| **405.** | [Improved discrepancy bounds for Hammersley–lattice point sets](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md#5-a-finite-corollary) | P15e | ⬜ | - |
-| **410.** | [Log-free bounds for the diameter of sumset races](../../partials/audit-b8-sumset-race-diameter-bounds/PROOF.md) | A.B8 | ⬜ | [✓](../../review/reports/audit-b8.md#5-prior-work) |
-| **428.** | [Mixed-sign existence criteria in arbitrary arity](../../projects/sarkozy-sos-problem-7-1/05-signed-families.md) | P3d | ⚙️ | [✓](../../review/reports/p3d.md#5-prior-work) |
-| **436.** | [Chu proof packet: precise combined scope](../../results/number-theory-and-additive/wave-2-1-chu-scope-audit/PROOF.md) | W2.1 | ⬜ | [✓](../../review/reports/wave-2-1.md#5-prior-work) |
-| **439.** | [Partial draft: Exceptional slopes for prime pairs on irrational lines](../../partials/r339-prime-pairs-irrational-lines/PROOF.md) | R339 | ⬜ | - |
-| **440.** | [Partial draft: The secondary exponent in Erdős’s cofactor problem](../../partials/r340-cofactor-secondary-exponent/PROOF.md) | R340 | ⬜ | - |
-| **442.** | [Partial draft: A uniform upper exponent for coprime consecutive divisor pairs](../../partials/r344-coprime-divisor-pairs-upper/PROOF.md) | R344 | ⬜ | - |
-| **446.** | [Partial draft: A power gain in the representation excess of square complements](../../partials/r353-square-complement-excess/PROOF.md) | R353 | ⚙️ | - |
-| **452.** | [Partial draft: Moments below 4.1 for gaps between squarefree numbers](../../partials/r359-squarefree-gap-moments/PROOF.md) | R359 | ⬜ | - |
-| **456.** | [Partial draft: Regular variation for harmonic equal-LCM avoidance](../../partials/r365-equal-lcm-regular-variation/PROOF.md) | R365 | ⬜ | - |
+| **379.** | [Sharp discrepancy bounds for binary nested perfect necklaces](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15f-perfect-necklaces.md) | P15f | ⬜ | - |
+| **382.** | [Negative coefficients for m > 4 in Andrews–El Bachraoui Problem 1](../../results/number-theory-and-additive/audit-1-1-andrews-el-bachraoui-open-problem-1/PROOF.md) | A.1.1 | 🟢 | [✓](../../review/reports/audit-1-1.md#5-prior-work) |
+| **388.** | [Uniform metric bounds for quadratic discrepancy in fixed dimension](../../partials/r141-metric-quadratic-discrepancy/PROOF.md) | R141 | ⬜ | - |
+| **397.** | [Sharp bounds for disjoint coverings with one repeated modulus](../../results/number-theory-and-additive/r142-one-repeated-modulus/PROOF.md) | R142 | ⚙️ | [✓](../../review/reports/r142.md#5-prior-work) |
+| **402.** | [Microscopic Poisson statistics can miss anomalies at larger scales](../../results/number-theory-and-additive/r144-inhomogeneous-poisson-correlations/PROOF.md) | R144 | ⬜ | [✓](../../review/reports/r144.md#5-prior-work) |
+| **403.** | [Arithmetic-free quartic threshold for Wilf (draft)](../../partials/wave-1-5-wilf-quartic-bound-draft/PROOF.md) | W1.5 | ⬜ | [✓](../../review/reports/wave-1-5.md#5-prior-work) |
+| **408.** | [Improved discrepancy bounds for Hammersley–lattice point sets](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md#5-a-finite-corollary) | P15e | ⬜ | - |
+| **413.** | [Log-free bounds for the diameter of sumset races](../../partials/audit-b8-sumset-race-diameter-bounds/PROOF.md) | A.B8 | ⬜ | [✓](../../review/reports/audit-b8.md#5-prior-work) |
+| **431.** | [Mixed-sign existence criteria in arbitrary arity](../../projects/sarkozy-sos-problem-7-1/05-signed-families.md) | P3d | ⚙️ | [✓](../../review/reports/p3d.md#5-prior-work) |
+| **439.** | [Chu proof packet: precise combined scope](../../results/number-theory-and-additive/wave-2-1-chu-scope-audit/PROOF.md) | W2.1 | ⬜ | [✓](../../review/reports/wave-2-1.md#5-prior-work) |
+| **442.** | [Partial draft: Exceptional slopes for prime pairs on irrational lines](../../partials/r339-prime-pairs-irrational-lines/PROOF.md) | R339 | ⬜ | - |
+| **443.** | [Partial draft: The secondary exponent in Erdős’s cofactor problem](../../partials/r340-cofactor-secondary-exponent/PROOF.md) | R340 | ⬜ | - |
+| **445.** | [Partial draft: A uniform upper exponent for coprime consecutive divisor pairs](../../partials/r344-coprime-divisor-pairs-upper/PROOF.md) | R344 | ⬜ | - |
+| **449.** | [Partial draft: A power gain in the representation excess of square complements](../../partials/r353-square-complement-excess/PROOF.md) | R353 | ⚙️ | - |
+| **455.** | [Partial draft: Moments below 4.1 for gaps between squarefree numbers](../../partials/r359-squarefree-gap-moments/PROOF.md) | R359 | ⬜ | - |
+| **459.** | [Partial draft: Regular variation for harmonic equal-LCM avoidance](../../partials/r365-equal-lcm-regular-variation/PROOF.md) | R365 | ⬜ | - |
 | | **Tier 7. Strong scoped advances** (8) | | | |
-| **474.** | [The one-dimensional star discrepancy constant exceeds 0.06659](../../partials/r164-star-discrepancy-constant/PROOF.md) | R164 | 🖥️ | - |
-| **475.** | [A linear Hausdorff dimension bound for low-density Erdős–Kalmár bases](../../partials/r222-erdos-kalmar-sublevels/PROOF.md) | R222 | ⬜ | [✓](../../review/reports/r222.md#5-prior-work) |
-| **497.** | [Draft: The endpoint of Tenenbaum’s block Behrend criterion](../../results/number-theory-and-additive/r370-block-behrend-endpoint/PROOF.md) | R370 | ⬜ | - |
-| **503.** | [Draft: The Erdős–Tenenbaum limit for close coprime factors](../../results/number-theory-and-additive/r375-close-coprime-factor-limit/PROOF.md) | R375 | ⬜ | - |
-| **505.** | [Draft: The dyadic divisor limit for reducible polynomial values](../../results/number-theory-and-additive/r376-reducible-polynomial-divisors/PROOF.md) | R376 | ⬜ | - |
-| **506.** | [Draft: A uniform law at the Erdős–Tenenbaum critical width](../../results/number-theory-and-additive/r377-critical-divisor-width/PROOF.md) | R377 | ⬜ | - |
-| **509.** | [Draft: Power blocks in Tenenbaum’s Behrend conjecture](../../results/number-theory-and-additive/r384-power-block-behrend/PROOF.md) | R384 | ⬜ | - |
-| **510.** | [Draft: The Behrend threshold for irrational rotations](../../results/number-theory-and-additive/r386-rotation-behrend-threshold/PROOF.md) | R386 | ⬜ | - |
+| **477.** | [The one-dimensional star discrepancy constant exceeds 0.06659](../../partials/r164-star-discrepancy-constant/PROOF.md) | R164 | 🖥️ | - |
+| **478.** | [A linear Hausdorff dimension bound for low-density Erdős–Kalmár bases](../../partials/r222-erdos-kalmar-sublevels/PROOF.md) | R222 | ⬜ | [✓](../../review/reports/r222.md#5-prior-work) |
+| **500.** | [Draft: The endpoint of Tenenbaum’s block Behrend criterion](../../results/number-theory-and-additive/r370-block-behrend-endpoint/PROOF.md) | R370 | ⬜ | - |
+| **506.** | [Draft: The Erdős–Tenenbaum limit for close coprime factors](../../results/number-theory-and-additive/r375-close-coprime-factor-limit/PROOF.md) | R375 | ⬜ | - |
+| **508.** | [Draft: The dyadic divisor limit for reducible polynomial values](../../results/number-theory-and-additive/r376-reducible-polynomial-divisors/PROOF.md) | R376 | ⬜ | - |
+| **509.** | [Draft: A uniform law at the Erdős–Tenenbaum critical width](../../results/number-theory-and-additive/r377-critical-divisor-width/PROOF.md) | R377 | ⬜ | - |
+| **512.** | [Draft: Power blocks in Tenenbaum’s Behrend conjecture](../../results/number-theory-and-additive/r384-power-block-behrend/PROOF.md) | R384 | ⬜ | - |
+| **513.** | [Draft: The Behrend threshold for irrational rotations](../../results/number-theory-and-additive/r386-rotation-behrend-threshold/PROOF.md) | R386 | ⬜ | - |
 | | **Tier 8. Strong specialized results** (6) | | | |
-| **513.** | [A growing number of missing sums under a matching deletion](../../results/number-theory-and-additive/wave-1-2-ouyang-logarithmic-missing-sums/PROOF.md) | W1.2 | ⬜ | [✓](../../review/reports/wave-1-2.md#5-prior-work) |
-| **516.** | [Disjoint positional additive factors of the integers](../../results/number-theory-and-additive/wave-36-8-disjoint-positional-additive-factors/PROOF.md) | W36.8 | ⚙️ | [✓](../../review/reports/wave-36-8.md#5-prior-work) |
-| **517.** | [Computing Mahler irrationality exponents above two](../../bijections-and-methods/r173-computing-mahler-exponents/PROOF.md) | R173 | ⬜ | [✓](../../review/reports/r173.md#5-prior-work) |
-| **532.** | [Classifying irreducible exact covering systems of length pqr](../../self-posed/r169-irreducible-coverings/PROOF.md) | R169 | ⚙️ | - |
-| **541.** | [Quartic benchmark: bound 88 and structural exclusion](../../projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-loopless-88-and-eight-cycles.md) | P3e | ⚙️ | [✓](../../review/reports/p3e.md#5-prior-work) |
-| **550.** | [Draft: Limit laws for prime factors near their rank](../../results/number-theory-and-additive/r396-ordered-prime-windows/PROOF.md) | R396 | ⬜ | - |
+| **516.** | [A growing number of missing sums under a matching deletion](../../results/number-theory-and-additive/wave-1-2-ouyang-logarithmic-missing-sums/PROOF.md) | W1.2 | ⬜ | [✓](../../review/reports/wave-1-2.md#5-prior-work) |
+| **519.** | [Disjoint positional additive factors of the integers](../../results/number-theory-and-additive/wave-36-8-disjoint-positional-additive-factors/PROOF.md) | W36.8 | ⚙️ | [✓](../../review/reports/wave-36-8.md#5-prior-work) |
+| **520.** | [Computing Mahler irrationality exponents above two](../../bijections-and-methods/r173-computing-mahler-exponents/PROOF.md) | R173 | ⬜ | [✓](../../review/reports/r173.md#5-prior-work) |
+| **535.** | [Classifying irreducible exact covering systems of length pqr](../../self-posed/r169-irreducible-coverings/PROOF.md) | R169 | ⚙️ | - |
+| **544.** | [Quartic benchmark: bound 88 and structural exclusion](../../projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-loopless-88-and-eight-cycles.md) | P3e | ⚙️ | [✓](../../review/reports/p3e.md#5-prior-work) |
+| **553.** | [Draft: Limit laws for prime factors near their rank](../../results/number-theory-and-additive/r396-ordered-prime-windows/PROOF.md) | R396 | ⬜ | - |
 | | **Tier 9. Substantial contributions** (8) | | | |
-| **559.** | [Exact constants for fractional-part and nearest-integer sums](../../results/number-theory-and-additive/wave-37-3-weighted-fractional-and-nearest-sums/PROOF.md) | W37.3 | ⚙️ | [✓](../../review/reports/wave-37-3.md#5-prior-work) |
-| **573.** | [Exact dyadic row maxima of Stern polynomials at positive arguments](../../results/number-theory-and-additive/wave-13-7-stern-polynomial-row-maxima/PROOF.md) | W13.7 | ⚙️ | [✓](../../review/reports/wave-13-7.md#5-prior-work) |
-| **576.** | [Balancing signs enlarges mixed sumsets of same-step progressions](../../self-posed/wave-26-2-two-progressions-mixed-fold-monotonicity/PROOF.md) | W26.2 | ⚙️ | [✓](../../review/reports/wave-26-2.md#5-prior-work) |
-| **586.** | [The XOR-quotient orbit diverges exactly for even divisors](../../results/number-theory-and-additive/wave-60-4-xor-quotient-dynamics/PROOF.md) | W60.4 | ✅ | [✓](../../review/reports/wave-60-4.md#5-prior-work) |
-| **589.** | [Letac’s question for short progressions with one distant point](../../partials/r183-letac-an-isolated-point/PROOF.md) | R183 | 🖥️ | - |
-| **604.** | [Partial draft: Many divisors with no pairwise-coprime consecutive triple](../../partials/r391-coprime-triple-avoidance/PROOF.md) | R391 | ⬜ | - |
-| **605.** | [Partial draft: Long blocks of pairwise-coprime consecutive divisors](../../partials/r393-coprime-divisor-runs/PROOF.md) | R393 | ⬜ | - |
-| **606.** | [Draft: Joint fluctuations of Erdős’s prime and divisor congruence chains](../../results/number-theory-and-additive/r397-congruence-chain-phases/PROOF.md) | R397 | ⬜ | - |
+| **562.** | [Exact constants for fractional-part and nearest-integer sums](../../results/number-theory-and-additive/wave-37-3-weighted-fractional-and-nearest-sums/PROOF.md) | W37.3 | ⚙️ | [✓](../../review/reports/wave-37-3.md#5-prior-work) |
+| **576.** | [Exact dyadic row maxima of Stern polynomials at positive arguments](../../results/number-theory-and-additive/wave-13-7-stern-polynomial-row-maxima/PROOF.md) | W13.7 | ⚙️ | [✓](../../review/reports/wave-13-7.md#5-prior-work) |
+| **579.** | [Balancing signs enlarges mixed sumsets of same-step progressions](../../self-posed/wave-26-2-two-progressions-mixed-fold-monotonicity/PROOF.md) | W26.2 | ⚙️ | [✓](../../review/reports/wave-26-2.md#5-prior-work) |
+| **589.** | [The XOR-quotient orbit diverges exactly for even divisors](../../results/number-theory-and-additive/wave-60-4-xor-quotient-dynamics/PROOF.md) | W60.4 | ✅ | [✓](../../review/reports/wave-60-4.md#5-prior-work) |
+| **592.** | [Letac’s question for short progressions with one distant point](../../partials/r183-letac-an-isolated-point/PROOF.md) | R183 | 🖥️ | - |
+| **607.** | [Partial draft: Many divisors with no pairwise-coprime consecutive triple](../../partials/r391-coprime-triple-avoidance/PROOF.md) | R391 | ⬜ | - |
+| **608.** | [Partial draft: Long blocks of pairwise-coprime consecutive divisors](../../partials/r393-coprime-divisor-runs/PROOF.md) | R393 | ⬜ | - |
+| **609.** | [Draft: Joint fluctuations of Erdős’s prime and divisor congruence chains](../../results/number-theory-and-additive/r397-congruence-chain-phases/PROOF.md) | R397 | ⬜ | - |
 | | **Tier 10. Solid scoped contributions** (3) | | | |
-| **607.** | [Stronger obstructions for divisor-word witnesses](../../partials/wave-60-8-mo372973-divisor-word-growth/PROOF.md) | W60.8 | ⬜ | [✓](../../review/reports/wave-60-8.md#5-prior-work) |
-| **614.** | [The one-hole classification for weights on an arithmetic progression](../../results/number-theory-and-additive/wave-48-7-consecutive-weight-spectra/PROOF.md) | W48.7 | 🟡 | [✓](../../review/reports/wave-48-7.md#5-prior-work) |
-| **627.** | [Letac’s three-point problem with smaller reduced gap four](../../partials/r184-letac-three-points/PROOF.md) | R184 | 🖥️ | - |
+| **610.** | [Stronger obstructions for divisor-word witnesses](../../partials/wave-60-8-mo372973-divisor-word-growth/PROOF.md) | W60.8 | ⬜ | [✓](../../review/reports/wave-60-8.md#5-prior-work) |
+| **617.** | [The one-hole classification for weights on an arithmetic progression](../../results/number-theory-and-additive/wave-48-7-consecutive-weight-spectra/PROOF.md) | W48.7 | 🟡 | [✓](../../review/reports/wave-48-7.md#5-prior-work) |
+| **630.** | [Letac’s three-point problem with smaller reduced gap four](../../partials/r184-letac-three-points/PROOF.md) | R184 | 🖥️ | - |
 | | **Tier 11. Specialized completions and partials** (3) | | | |
-| **636.** | [The exact extremizers of prime-field subset parity bias](../../self-posed/wave-45-4-parity-bias-exact-extremizers/PROOF.md) | W45.4 | ⬜ | [✓](../../review/reports/wave-45-4.md#5-prior-work) |
-| **647.** | [Permuted square dot products over rings and the exact field threshold](../../results/number-theory-and-additive/wave-48-6-permuted-squares-all-residues/PROOF.md) | W48.6 | 🖥️ | [✓](../../review/reports/wave-48-6.md#5-prior-work) |
-| **650.** | [Composite graded fillers and prime-carry congruences](../../projects/sarkozy-sos-problem-7-1/mixed-sign-composite-graded-fillers.md) | P3f | ⚙️ | [✓](../../review/reports/p3f.md#5-prior-work) |
+| **639.** | [The exact extremizers of prime-field subset parity bias](../../self-posed/wave-45-4-parity-bias-exact-extremizers/PROOF.md) | W45.4 | ⬜ | [✓](../../review/reports/wave-45-4.md#5-prior-work) |
+| **650.** | [Permuted square dot products over rings and the exact field threshold](../../results/number-theory-and-additive/wave-48-6-permuted-squares-all-residues/PROOF.md) | W48.6 | 🖥️ | [✓](../../review/reports/wave-48-6.md#5-prior-work) |
+| **653.** | [Composite graded fillers and prime-carry congruences](../../projects/sarkozy-sos-problem-7-1/mixed-sign-composite-graded-fillers.md) | P3f | ⚙️ | [✓](../../review/reports/p3f.md#5-prior-work) |
 | | **Tier 12. Focused refinements** (1) | | | |
-| **678.** | [A direct formula for XOR triples of upper binary intervals](../../results/number-theory-and-additive/wave-44-2-dyadic-xor-interval-correlation/PROOF.md) | W44.2 | ⬜ | [✓](../../review/reports/wave-44-2.md#5-prior-work) |
+| **681.** | [A direct formula for XOR triples of upper binary intervals](../../results/number-theory-and-additive/wave-44-2-dyadic-xor-interval-correlation/PROOF.md) | W44.2 | ⬜ | [✓](../../review/reports/wave-44-2.md#5-prior-work) |
 | | **Tier 14. Companions and limited advances** (2) | | | |
-| **705.** | [Granvik's odd-column row sums have sixteen or seventeen zeros](../../results/number-theory-and-additive/wave-57-7-granvik-odd-row-sums/PROOF.md) | W57.7 | ⬜ | [✓](../../review/reports/wave-57-7.md#5-prior-work) |
-| **717.** | [Quartic finite lifts, protected fillers and repair obstructions](../../projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-universal-clean-lift.md) | P3g | 🖥️ | [✓](../../review/reports/p3g.md#5-prior-work) |
+| **708.** | [Granvik's odd-column row sums have sixteen or seventeen zeros](../../results/number-theory-and-additive/wave-57-7-granvik-odd-row-sums/PROOF.md) | W57.7 | ⬜ | [✓](../../review/reports/wave-57-7.md#5-prior-work) |
+| **720.** | [Quartic finite lifts, protected fillers and repair obstructions](../../projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-universal-clean-lift.md) | P3g | 🖥️ | [✓](../../review/reports/p3g.md#5-prior-work) |

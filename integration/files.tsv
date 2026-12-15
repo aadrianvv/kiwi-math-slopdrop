@@ -607,3 +607,8 @@ projects/monadic-nip-orbits/MONADIC-THOMAS.md	research/labelled-orbit-spectrum/M
 projects/monadic-nip-orbits/HOMOGENIZATION.md	research/labelled-orbit-spectrum/HOMOGENIZATION.md	P25	Supplement		3673f8db3098d3a1c3b30efe267a66680ac8c00d
 results/number-theory-and-additive/r466-katai-gaussian-shifted-congruences/PROOF.md	research/katai-styer-finite-support/GAUSSIAN.md	R466	Primary	R466	b2e8628652a5e215b4b817811f8b0b73b8060f3c
 results/number-theory-and-additive/r466-katai-gaussian-shifted-congruences/NUMBER-FIELDS.md	research/katai-styer-finite-support/NUMBER-FIELDS.md	R466	Supplement		0cc001c3cd0c9bcb0a486d59ba6f2bee76b1965b
+results/analysis-probability-and-optimization/r469-sard-doubling-targets/PROOF.md	research/sard-doubling-targets/PROOF.md	R469	Primary	R469	da81e82ac1de061387089fff2e1477a2cf277b28
+results/analysis-probability-and-optimization/r469-sard-doubling-targets/ARBITRARY-SNOWFLAKES.md	research/sard-doubling-targets/ARBITRARY-SNOWFLAKES.md	R469	Supplement		d5be313d69251225b96fae036dc6697a83c7c787
+results/analysis-probability-and-optimization/r468-bonnet-small-inradius/PROOF.md	research/bonnet-small-inradius/PROOF.md	R468	Primary	R468	3eb827d98a7455cf107d9962f8915c996aac0b35
+results/analysis-probability-and-optimization/r468-bonnet-small-inradius/RATES.md	research/bonnet-small-inradius/RATES.md	R468	Supplement		a3cfa1afff78c1749bda25f51df36a33d9166e45
+results/discrete-geometry-and-tilings/r470-cubical-long-h-positivity/PROOF.md	research/cubical-long-h/PROOF.md	R470	Primary	R470	cf1daa5a095e5353eb014d18328c112493c36969

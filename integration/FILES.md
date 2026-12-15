@@ -1148,3 +1148,17 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 
 - [`PROOF.md`](../results/number-theory-and-additive/r466-katai-gaussian-shifted-congruences/PROOF.md) — Primary
 - [`NUMBER-FIELDS.md`](../results/number-theory-and-additive/r466-katai-gaussian-shifted-congruences/NUMBER-FIELDS.md) — Supplement
+
+## [R468](../results/analysis-probability-and-optimization/r468-bonnet-small-inradius/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r468-bonnet-small-inradius/PROOF.md) — Primary
+- [`RATES.md`](../results/analysis-probability-and-optimization/r468-bonnet-small-inradius/RATES.md) — Supplement
+
+## [R469](../results/analysis-probability-and-optimization/r469-sard-doubling-targets/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r469-sard-doubling-targets/PROOF.md) — Primary
+- [`ARBITRARY-SNOWFLAKES.md`](../results/analysis-probability-and-optimization/r469-sard-doubling-targets/ARBITRARY-SNOWFLAKES.md) — Supplement
+
+## [R470](../results/discrete-geometry-and-tilings/r470-cubical-long-h-positivity/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r470-cubical-long-h-positivity/PROOF.md) — Primary
