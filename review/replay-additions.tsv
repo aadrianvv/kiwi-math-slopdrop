@@ -78,3 +78,5 @@ exit	script	seconds	last_line
 0	results/analysis-probability-and-optimization/r487-anderson-weber-adjacent/check_boards.cpp	3.3	min_D*factorial (no full row/col, m=1,...,2n-3): 3600 5760 6480 5760 3600 3360 2784 1152 624
 0	results/analysis-probability-and-optimization/r487-anderson-weber-adjacent/check_margins.py	0.1	checked: 124 minimum at: 7 minimum margin floored in millionths: 1237
 0	results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/check.py	0.0	-0.006259749013 < immanant < -0.006259749012
+0	results/analysis-probability-and-optimization/r503-manhattan-redner/check-score.js	0.1	Verified the score identities, symmetry and bound through 9 steps.
+0	results/posets-and-topology/r505-cameron-primitive-product/verify-primitive-product.py	1.3	size: 6 initial, pass-five, pass-six: 169911 3591 3
