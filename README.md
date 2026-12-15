@@ -32,7 +32,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 
 ## Release Overview
 
-**732 ranked contributions** comprise **591 standalone entries** and **141 chapters** in **31 projects**.
+**735 ranked contributions** comprise **594 standalone entries** and **141 chapters** in **31 projects**.
 
 <!-- generated:overview:begin -->
 <table>
@@ -42,11 +42,11 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 </thead>
 <tbody>
 <tr><td><a href="#project-ranking"><b>Deep multi-theorem projects</b></a></td><td align="right">3</td><td align="right">28</td><td align="right"><b>31</b></td><td align="right">141</td></tr>
-<tr><td><a href="results/README.md"><b>Results on externally posed problems</b></a></td><td align="right">151</td><td align="right">252</td><td align="right"><b>403</b></td><td align="right">403</td></tr>
+<tr><td><a href="results/README.md"><b>Results on externally posed problems</b></a></td><td align="right">151</td><td align="right">255</td><td align="right"><b>406</b></td><td align="right">406</td></tr>
 <tr><td><a href="bijections-and-methods/README.md"><b>Requested proofs, bijections and algorithms</b></a></td><td align="right">16</td><td align="right">1</td><td align="right"><b>17</b></td><td align="right">17</td></tr>
 <tr><td><a href="partials/README.md"><b>Partial theorems</b></a></td><td align="right">40</td><td align="right">70</td><td align="right"><b>110</b></td><td align="right">110</td></tr>
 <tr><td><a href="self-posed/README.md"><b>Self-posed follow-ups</b></a></td><td align="right">31</td><td align="right">30</td><td align="right"><b>61</b></td><td align="right">61</td></tr>
-<tr><td><a href="#all-results-by-rank"><b>Total</b></a></td><td align="right">241</td><td align="right">381</td><td align="right"><b>622</b></td><td align="right">732</td></tr>
+<tr><td><a href="#all-results-by-rank"><b>Total</b></a></td><td align="right">241</td><td align="right">384</td><td align="right"><b>625</b></td><td align="right">735</td></tr>
 </tbody>
 </table>
 <!-- generated:overview:end -->
@@ -62,8 +62,8 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 <tbody>
 <tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>34</b></td><td align="right">26</td><td align="right">0</td><td align="right">0</td><td align="right">8</td></tr>
 <tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>40</b></td><td align="right">35</td><td align="right">0</td><td align="right">0</td><td align="right">5</td></tr>
-<tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>112</b></td><td align="right">106</td><td align="right">0</td><td align="right">0</td><td align="right">6</td></tr>
-<tr><td><a href="#t4-flagships">4.&nbsp;Flagships</a></td><td align="right"><b>103</b></td><td align="right">95</td><td align="right">1</td><td align="right">0</td><td align="right">7</td></tr>
+<tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>114</b></td><td align="right">108</td><td align="right">0</td><td align="right">0</td><td align="right">6</td></tr>
+<tr><td><a href="#t4-flagships">4.&nbsp;Flagships</a></td><td align="right"><b>104</b></td><td align="right">96</td><td align="right">1</td><td align="right">0</td><td align="right">7</td></tr>
 <tr><td><a href="#t5-major-advances">5.&nbsp;Major&nbsp;advances</a></td><td align="right"><b>95</b></td><td align="right">76</td><td align="right">3</td><td align="right">0</td><td align="right">16</td></tr>
 <tr><td><a href="#t6-strong-general-results">6.&nbsp;Strong&nbsp;general&nbsp;results</a></td><td align="right"><b>86</b></td><td align="right">66</td><td align="right">2</td><td align="right">2</td><td align="right">16</td></tr>
 <tr><td><a href="#t7-strong-scoped-advances">7.&nbsp;Strong&nbsp;scoped&nbsp;advances</a></td><td align="right"><b>51</b></td><td align="right">42</td><td align="right">6</td><td align="right">1</td><td align="right">2</td></tr>
@@ -74,7 +74,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 <tr><td><a href="#t12-focused-refinements">12.&nbsp;Focused&nbsp;refinements</a></td><td align="right"><b>28</b></td><td align="right">27</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t13-narrow-exact-results">13.&nbsp;Narrow&nbsp;exact&nbsp;results</a></td><td align="right"><b>16</b></td><td align="right">16</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t14-companions-and-limited-advances">14.&nbsp;Companions&nbsp;and&nbsp;limited&nbsp;advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Total</b></td><td align="right"><b>732</b></td><td align="right">642</td><td align="right">21</td><td align="right">5</td><td align="right">64</td></tr>
+<tr><td><b>Total</b></td><td align="right"><b>735</b></td><td align="right">645</td><td align="right">21</td><td align="right">5</td><td align="right">64</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -173,7 +173,7 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **72.** | [A uniform bound for quantitative lattice Helly numbers](projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ✅ | [✓](review/reports/r005.md#5-prior-work) |
 | **73.** | [Sharp modulus thresholds for null images in metric targets](results/analysis-probability-and-optimization/r469-sard-doubling-targets/PROOF.md) | R469 | ⬜ | [✓](review/reports/r469.md#5-prior-work) |
 | **74.** | [The uniform order of the half-line Landau–Kolmogorov constants](results/analysis-probability-and-optimization/r444-stechkin-half-line/PROOF.md) | R444 | ⬜ | [✓](review/reports/r444.md#5-prior-work) |
-| | <a name="t3-distinguished-results"></a>**Tier 3. Distinguished results** (112) | | | |
+| | <a name="t3-distinguished-results"></a>**Tier 3. Distinguished results** (114) | | | |
 | **75.** | [Ford’s interval-divisor conjecture fails at eleven divisors](projects/divisors-in-intervals/p11a-eleven-divisors.md) | P11a | ✅ | [✓](review/reports/r025.md#5-prior-work) |
 | **76.** | [Cameron’s sharp primitive labelled orbit-growth bound](results/posets-and-topology/r437-cameron-primitive-labelled-growth/PROOF.md) | R437 | ⬜ | [✓](review/reports/r437.md#5-prior-work) |
 | **77.** | [Undecidability in one fixed dimension for saturated linear dynamics](results/analysis-probability-and-optimization/r201-matrix-saturation-undecidability/PROOF.md) | R201 | ⚙️ | [✓](review/reports/r201.md#5-prior-work) |
@@ -262,587 +262,590 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **160.** | [Two-factor continuous Fourier representations and the Wiener obstruction](results/analysis-probability-and-optimization/r457-lebedev-u-products/PROOF.md) | R457 | ⬜ | [✓](review/reports/r457.md#5-prior-work) |
 | **161.** | [Baran’s pointwise Bernstein problem and the gradient-volume identity](results/analysis-probability-and-optimization/r259-baran-bernstein/PROOF.md) | R259 | ⬜ | [✓](review/reports/r259.md#5-prior-work) |
 | **162.** | [Uniform boundedness on interpolating Blaschke products](results/analysis-probability-and-optimization/r263-blaschke-uniform-boundedness/PROOF.md) | R263 | ⬜ | [✓](review/reports/r263.md#5-prior-work) |
-| **163.** | [Extensive root-majorization operators and their finite-degree orbits](results/analysis-probability-and-optimization/r476-borcea-extensive-operators/PROOF.md) | R476 | ⬜ | [✓](review/reports/r476.md#5-prior-work) |
-| **164.** | [Counting integers with a fixed number of divisors in long intervals](projects/divisors-in-intervals/p11b-long-intervals.md) | P11b | ⬜ | [✓](review/reports/r029.md#5-prior-work) |
-| **165.** | [A subsequence limit law for recursive separable permutations](projects/monotone-subsequences-of-walks/p5g-separable-permutations.md) | P5g | ⬜ | [✓](review/reports/r013.md#5-prior-work) |
-| **165.** | [Zero-count variance of order n² log n in the equal-degree Li–Wei model](results/analysis-probability-and-optimization/r037-zeros-of-random-harmonic-polynomials/PROOF.md) | R037 | ⬜ | [✓](review/reports/r037.md#5-prior-work) |
-| **167.** | [Optimal linear Cayley codimension and the width-one threshold](results/discrete-geometry-and-tilings/r202-linear-cayley-codimension/PROOF.md) | R202 | ⬜ | [✓](review/reports/r202.md#5-prior-work) |
-| **168.** | [The stretch–length exponent for Steiner networks is 3/4](projects/geometric-network-efficiency/stretch-length/PROOF.md) | P22a | ⬜ | [✓](review/reports/r247.md#5-prior-work) |
-| **169.** | [How many edge additions decorrelate a random sandpile group?](projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md) | P8c | ⚙️ | [✓](review/reports/r004.md#5-prior-work) |
-| **169.** | [Inversions of diffusing particles violate the predicted scaling law](projects/brownian-ranks-and-first-passage/p10g-inversions.md) | P10g | ⬜ | [✓](review/reports/r021.md#5-prior-work) |
-| **171.** | [A larger lower bound for gaps between sums of two squares](partials/r078-gaps-between-sums-of-two-squares/PROOF.md) | R078 | ⚙️ | [✓](review/reports/r078.md#5-prior-work) |
-| **172.** | [Unlabelled induced-subgraph well-quasi-ordering implies monadic dependence](results/graphs-and-algorithms/r208-unlabelled-wqo-monadic-dependence/PROOF.md) | R208 | ⬜ | [✓](review/reports/r208.md#5-prior-work) |
-| **173.** | [A well-quasi-ordered graph age containing Rado’s order](projects/wqo-graph-ages/rado/PROOF.md) | P21b | ⬜ | [✓](review/reports/r246.md#5-prior-work) |
-| **174.** | [Fractional Brownian excursions and the density near an absorbing wall](projects/fractional-brownian-persistence-and-conditioning/p4d-excursions.md) | P4d | ⬜ | [✓](review/reports/r027.md#5-prior-work) |
-| **175.** | [The sharp loss in Montgomery’s weighted power-sum problem](results/analysis-probability-and-optimization/r287-montgomery-weighted-power-sums/PROOF.md) | R287 | ⬜ | [✓](review/reports/r287.md#5-prior-work) |
-| **176.** | [Sharp critical rates for the restless-bandit LP gap](self-posed/r281-restless-bandit-jordan/PROOF.md) | R281 | ⬜ | [✓](review/reports/r281.md#5-prior-work) |
-| **177.** | [Cubical g-nonnegativity for cube-subcomplex homology spheres](results/discrete-geometry-and-tilings/r474-cubical-g-vector-embedded/PROOF.md) | R474 | ⬜ | [✓](review/reports/r474.md#5-prior-work) |
-| **178.** | [Shortest and longest root excursions in Eulerian circuits on the cube](projects/eulerian-circuit-excursions/CUBE.md) | P30b | ⬜ | [✓](review/reports/r425.md#5-prior-work) |
-| **179.** | [The Brownian sheet constant in strong Bruhat comparability](results/enumerative-combinatorics/r034-strong-bruhat-comparability/PROOF.md) | R034 | ⬜ | [✓](review/reports/r034.md#5-prior-work) |
-| **180.** | [Sharp asymptotics for the number of distinct period sets of words](results/enumerative-combinatorics/r106-period-sets-of-words/PROOF.md) | R106 | ⚙️ | [✓](review/reports/r106.md#5-prior-work) |
-| **181.** | [Generic failure of positive Crofton measures for Busemann hypersurface area](results/discrete-geometry-and-tilings/r204-generic-crofton/PROOF.md) | R204 | ⬜ | [✓](review/reports/r204.md#5-prior-work) |
-| **182.** | [Increasing subsequence growth in the Pemantle–Peres walk](projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) | P5f | 🖥️ | [✓](review/PRIOR-WORK.md#novelty-p5f) |
-| **182.** | [The first reversal of Brownian particle order in large populations](projects/brownian-ranks-and-first-passage/p10h-reversal.md) | P10h | ⬜ | [✓](review/reports/r022.md#5-prior-work) |
-| **184.** | [The first transitions in the Erdős–Rothschild booksize problem](projects/extremal-booksize/p7b-transitions.md) | P7b | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p7b) |
-| **185.** | [Deterministic cycles and waiting-time limits for renewal polling with large switch-overs](projects/cyclic-polling-laws/renewal-large-switchovers/PROOF.md) | P20b | ⬜ | [✓](review/reports/r235.md#5-prior-work) |
-| **186.** | [The Palm lineage tree of low-density branching and coalescing particles](results/analysis-probability-and-optimization/r454-cbrw-palm-lineages/PROOF.md) | R454 | ⬜ | [✓](review/reports/r454.md#5-prior-work) |
-| | <a name="t4-flagships"></a>**Tier 4. Flagships** (103) | | | |
-| **187.** | [Kuperberg’s filled join: Hanner rigidity and the planar maximum](results/discrete-geometry-and-tilings/r238-kuperberg-filled-join/PROOF.md) | R238 | ⬜ | [✓](review/reports/r238.md#5-prior-work) |
-| **188.** | [Linear tests and sharp intrinsic distortion for the Dubiner distance](results/analysis-probability-and-optimization/r258-dubiner-intrinsic-gap/PROOF.md) | R258 | ⬜ | [✓](review/reports/r258.md#5-prior-work) |
-| **189.** | [A single Steiner symmetrization can enlarge polar volume in every direction](results/discrete-geometry-and-tilings/r276-steiner-polar-volume/PROOF.md) | R276 | ⬜ | [✓](review/reports/r276.md#5-prior-work) |
-| **190.** | [Lewis’s ray accessibility fails for Green superlevels](results/analysis-probability-and-optimization/r429-lewis-linear-accessibility/PROOF.md) | R429 | ⬜ | [✓](review/reports/r429.md#5-prior-work) |
-| **191.** | [Simultaneous endpoint Fourier decay under a common homeomorphism](results/analysis-probability-and-optimization/r458-lebedev-endpoint-decay/PROOF.md) | R458 | ⬜ | [✓](review/reports/r458.md#5-prior-work) |
-| **192.** | [Better-quasi-ordering of countable completions](projects/named-points-countable-completions/pouzet-countable-completion/PROOF.md) | P24b | ⬜ | [✓](review/reports/r284.md#5-prior-work) |
-| **193.** | [Minimum hereditary speeds and the window above the restricted Bell bound](results/posets-and-topology/r303-restricted-bell-hereditary-speeds/PROOF.md) | R303 | ⬜ | [✓](review/reports/r303.md#5-prior-work) |
-| **194.** | [Sharp Wills coefficients and Ehrhart’s enclosing-box bound](results/discrete-geometry-and-tilings/r203-sharp-wills-coefficients/PROOF.md) | R203 | ⬜ | [✓](review/reports/r203.md#5-prior-work) |
-| **195.** | [Multiple unbounded major-road components in a scale-invariant random spatial network](results/analysis-probability-and-optimization/r313-aldous-sirsn-major-roads/PROOF.md) | R313 | ⬜ | [✓](review/reports/r313.md#5-prior-work) |
-| **196.** | [Affine-surface-area covariance and higher differences of expected face counts](results/discrete-geometry-and-tilings/r285-random-hull-affine-limits/PROOF.md) | R285 | ⬜ | [✓](review/reports/r285.md#5-prior-work) |
-| **197.** | [The optimal memoryless rule in Robbins’ expected-rank problem](partials/r311-robbins-optimal-memoryless/PROOF.md) | R311 | 🖥️ | [✓](review/reports/r311.md#5-prior-work) |
-| **198.** | [Hall–Tenenbaum’s fixed-interval exponent for the complex divisor function](results/number-theory-and-additive/r197-complex-divisor-exponent/PROOF.md) | R197 | ⬜ | [✓](review/reports/r197.md#5-prior-work) |
-| **199.** | [Korevaar’s square problem and optimal Fekete arc discrepancy](results/analysis-probability-and-optimization/r198-korevaar-fekete-discrepancy/PROOF.md) | R198 | ⬜ | [✓](review/reports/r198.md#5-prior-work) |
-| **200.** | [Positive circuits from sign discrepancy: the Nill–Padrol conjecture](results/discrete-geometry-and-tilings/r237-nill-padrol-positive-circuits/PROOF.md) | R237 | ⬜ | [✓](review/reports/r237.md#5-prior-work) |
-| **201.** | [Shadow-system rigidity without primal-volume affinity](results/discrete-geometry-and-tilings/r277-shadow-system-rigidity/PROOF.md) | R277 | ⬜ | [✓](review/reports/r277.md#5-prior-work) |
-| **202.** | [Homothetic returns of intersection bodies with small relative displacement](partials/r306-homothetic-intersection-body-returns/PROOF.md) | R306 | ⬜ | [✓](review/reports/r306.md#5-prior-work) |
-| **203.** | [Two named elements suffice for finite binary signatures](projects/named-points-countable-completions/pouzet-two-named-vertices/BINARY.md) | P24a | ⬜ | [✓](review/reports/r295.md#5-prior-work) |
-| **204.** | [A deterministic success-bit protocol for every arrival rate below 1/e](results/analysis-probability-and-optimization/r307-aloha-success-bit/PROOF.md) | R307 | ⬜ | [✓](review/reports/r307.md#5-prior-work) |
-| **205.** | [A near-linear determinant bound for Graver elements](self-posed/r265-graver-determinant-bound/PROOF.md) | R265 | ⬜ | [✓](review/reports/r265.md#5-prior-work) |
-| **206.** | [Linear-growth multisets and the exact perturbation threshold for polynomial sequences](results/number-theory-and-additive/r250-folkman-burr-subcompleteness/PROOF.md) | R250 | ⬜ | [✓](review/reports/r250.md#5-prior-work) |
-| **207.** | [The normal order and limiting law of coprime consecutive divisors](results/number-theory-and-additive/r297-coprime-consecutive-divisor-law/PROOF.md) | R297 | ⬜ | [✓](review/reports/r297.md#5-prior-work) |
-| **208.** | [Sharp Ehrhart coefficient bounds for lattice zonotopes](results/discrete-geometry-and-tilings/r283-sharp-zonotope-ehrhart/PROOF.md) | R283 | ⬜ | [✓](review/reports/r283.md#5-prior-work) |
-| **209.** | [Connected graph determinants and small adjacency eigenvalues](results/algebra-and-coding/r231-connected-graph-determinant-and-small-eigenvalues/PROOF.md) | R231 | ⚙️ | [✓](review/reports/r231.md#5-prior-work) |
-| **210.** | [Geometric floors: almost-everywhere strong completeness below 1.543689…](partials/r228-geometric-floors/PROOF.md) | R228 | 🖥️ | [✓](review/reports/r228.md#5-prior-work) |
-| **211.** | [The sharp order of forced tripartite subgraphs in dense coprime graphs](results/number-theory-and-additive/r271-coprime-tripartite-size/PROOF.md) | R271 | ⬜ | [✓](review/reports/r271.md#5-prior-work) |
-| **212.** | [Polynomial threshold weights: leading logarithms and degree increases](results/algebra-and-coding/r314-polynomial-threshold-weights/PROOF.md) | R314 | ⚙️ | [✓](review/reports/r314.md#5-prior-work) |
-| **213.** | [Sharp logarithmic volume growth at fixed Ehrhart degree](self-posed/r293-ehrhart-degree-volume/PROOF.md) | R293 | ⬜ | [✓](review/reports/r293.md#5-prior-work) |
-| **214.** | [Almost-Lipschitz continuity and relaxation for jets of mixed smoothness](results/analysis-probability-and-optimization/r305-mixed-jet-regularity/PROOF.md) | R305 | ⬜ | [✓](review/reports/r305.md#5-prior-work) |
-| **215.** | [Superlogarithmically many disjoint representations without a minimal subbasis](results/number-theory-and-additive/r296-erdos-nathanson-disjoint-representations/PROOF.md) | R296 | ⬜ | [✓](review/reports/r296.md#5-prior-work) |
-| **216.** | [Exact multiplicities of divisors in fixed-ratio intervals](projects/divisors-in-intervals/p11d-fixed-ratio.md) | P11d | ⬜ | [✓](review/reports/r214.md#5-prior-work) |
-| **217.** | [Prime-group colorful partition theorem](projects/colorful-convex-partitions/02-prime-groups.md) | P1a | 🟡 | [✓](review/reports/p1a.md#5-prior-work) |
-| **218.** | [An entropy formula linking minimum booksize to induced matchings](projects/extremal-booksize/p7c-entropy.md) | P7c | ⚙️ | [✓](review/PRIOR-WORK.md#novelty-p7c) |
-| **218.** | [Square-root growth just above the Erdős book threshold](projects/extremal-booksize/p7d-square-root-law.md) | P7d | 🖥️ | [✓](review/PRIOR-WORK.md#novelty-p7d) |
-| **220.** | [Power-free prefix return frequencies and sharp uniform tuple length](results/number-theory-and-additive/r298-power-free-prefix-returns/PROOF.md) | R298 | ⬜ | [✓](review/reports/r298.md#5-prior-work) |
-| **221.** | [The residue law for perfect matching counts in random hypergraphs](projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | [✓](review/reports/r047.md#5-prior-work) |
-| **222.** | [The permanent of a random bipartite graph is uniform modulo 3](results/algebra-and-coding/wave-10-3-random-bipartite-permanent-mod-3/PROOF.md) | W10.3 | ✅ | [✓](review/reports/wave-10-3.md#5-prior-work) |
-| **223.** | [Balanced repetitions minimize the sum of absolute inner products](results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/PROOF.md) | R045 | ⬜ | [✓](review/reports/r045.md#5-prior-work) |
-| **224.** | [Fixed-dimensional Davenport limits and eventual simplex support for Euclidean balls](results/number-theory-and-additive/r225-spatial-davenport/PROOF.md) | R225 | ⬜ | [✓](review/reports/r225.md#5-prior-work) |
-| **225.** | [A Weil–Petersson quasicircle with unbounded normalized Fekete discriminants](results/analysis-probability-and-optimization/r255-fekete-discriminant/PROOF.md) | R255 | ⬜ | [✓](review/reports/r255.md#5-prior-work) |
-| **226.** | [Prescribing the normality locus of successive derivatives](results/analysis-probability-and-optimization/r288-rubel-maclane-locus/PROOF.md) | R288 | ⬜ | [✓](review/reports/r288.md#5-prior-work) |
-| **227.** | [Pach–Tardos cross-intersection extremizers for large alphabets](partials/r061-pach-tardos-cross-intersecting-vectors/PROOF.md) | R061 | ⚙️ | [✓](review/reports/r061.md#5-prior-work) |
-| **228.** | [Character separation versus positive-definite separation](results/analysis-probability-and-optimization/r216-positive-definite-separation/PROOF.md) | R216 | ⬜ | [✓](review/reports/r216.md#5-prior-work) |
-| **229.** | [A nonsymmetric many-body Santaló inequality from spacelike graphs](self-posed/r317-spacelike-many-body/PROOF.md) | R317 | ⬜ | [✓](review/reports/r317.md#5-prior-work) |
-| **230.** | [Uniform cycle asymptotics over all nontrivial descent sets](results/enumerative-combinatorics/wave-50-8-elizalde-troyka-uniform-cycle-descents/PROOF.md) | W50.8 | ✅ | [✓](review/reports/wave-50-8.md#5-prior-work) |
-| **230.** | [The 213-to-123 rewrite on Young-diagram transversals is confluent](results/enumerative-combinatorics/wave-41-4-stankova-213-123-confluence/PROOF.md) | W41.4 | ✅ | [✓](review/reports/wave-41-4.md#5-prior-work) |
-| **232.** | [Higher integration lowers the Brownian persistence exponent](projects/fractional-brownian-persistence-and-conditioning/p4h-persistence-gaps.md) | P4h | ⬜ | [✓](review/reports/r063.md#5-prior-work) |
-| **232.** | [The time of the maximum of a fractional Brownian bridge](projects/fractional-brownian-persistence-and-conditioning/p4g-bridge-maximum.md) | P4g | ⬜ | [✓](review/reports/r060.md#5-prior-work) |
-| **232.** | [Two-sided survival for fractional Brownian motion and its integral](projects/fractional-brownian-persistence-and-conditioning/p4f-two-sided-survival.md) | P4f | ⬜ | [✓](review/reports/r059.md#5-prior-work) |
-| **235.** | [Speyer’s quadratic coefficient in every rank](projects/speyer-g-polynomial-and-panzer-n2/proofs/quadratic.md) | P2a | ✅ | [✓](review/reports/p2a.md#5-prior-work) |
-| **236.** | [The packing-minima transference conjecture fails at every interior index](results/discrete-geometry-and-tilings/r217-packing-minima-transference/PROOF.md) | R217 | ⬜ | [✓](review/reports/r217.md#5-prior-work) |
-| **237.** | [Equality cases and stability in Edwards’ book bound](projects/extremal-booksize/p7f-edwards-stability.md) | P7f | ⚙️ | [✓](review/reports/r079.md#5-prior-work) |
-| **238.** | [The stationary heavy-traffic law of a fully saturated input-queued switch](projects/input-queued-switches/stationary-heavy-traffic/PROOF.md) | P18b | ⬜ | [✓](review/reports/r230.md#5-prior-work) |
-| **239.** | [Linear-extension coincidences, Stanley equality and three-polytope Alexandrov–Fenchel equality](results/posets-and-topology/r252-linear-extension-coincidences/PROOF.md) | R252 | ⚙️ | [✓](review/reports/r252.md#5-prior-work) |
-| **240.** | [The Stanley depth of the edge ideal of every complete graph](results/algebra-and-coding/r269-stanley-depth-two/PROOF.md) | R269 | ⚙️ | [✓](review/reports/r269.md#5-prior-work) |
-| **241.** | [A sharp square-root counterexample to the conjectured near-L¹ blow-up for differential inequalities](results/analysis-probability-and-optimization/r243-ornstein-sharp-p/PROOF.md) | R243 | ⬜ | [✓](review/reports/r243.md#5-prior-work) |
-| **242.** | [The exact degree-wise relaxation envelope for Metropolis at a geometric time](results/analysis-probability-and-optimization/r261-aldous-cayley-metropolis/PROOF.md) | R261 | ⬜ | [✓](review/reports/r261.md#5-prior-work) |
-| **243.** | [Which prescribed angles occur in spherical polygons?](results/discrete-geometry-and-tilings/r451-spherical-polygon-angles/PROOF.md) | R451 | ⬜ | [✓](review/reports/r451.md#5-prior-work) |
-| **243.** | [A star subbody with the ball’s central-section perimeters](results/discrete-geometry-and-tilings/r452-gardner-star-perimeters-lipschitz/PROOF.md) | R452 | ⬜ | [✓](review/reports/r452.md#5-prior-work) |
-| **245.** | [Joint queue-length transforms for gated and one-limited polling](projects/cyclic-polling-laws/gated-one-limited/PROOF.md) | P20a | ⬜ | [✓](review/reports/r234.md#5-prior-work) |
-| **246.** | [The route-efficiency frontier and Poisson β-skeletons](projects/geometric-network-efficiency/route-efficiency/PROOF.md) | P22c | ⬜ | [✓](review/reports/r249.md#5-prior-work) |
-| **247.** | [Heavy-traffic fluctuations of fixed-choice supermarket queues](results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/PROOF.md) | R040 | ⬜ | [✓](review/reports/r040.md#5-prior-work) |
-| **247.** | [Poisson extremes on the inner boundary of a planar random walk](results/analysis-probability-and-optimization/r035-extreme-visits-on-the-range-boundary/PROOF.md) | R035 | ⬜ | [✓](review/reports/r035.md#5-prior-work) |
-| **249.** | [Jumps in minimum booksize above higher Turán thresholds](projects/extremal-booksize/p7e-turan-thresholds.md) | P7e | ⬜ | [✓](review/reports/r057.md#5-prior-work) |
-| **249.** | [Exact uniform cutset thresholds in truncated Boolean lattices](results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md) | R041 | ⬜ | [✓](review/reports/r041.md#5-prior-work) |
-| **251.** | [Sharp weight of Euclidean grid spanners](projects/geometric-network-efficiency/grid-spanners/PROOF.md) | P22b | ⬜ | [✓](review/reports/r248.md#5-prior-work) |
-| **252.** | [Six coplanar points on smooth manifolds in dimension five](projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) | P13a | ⚙️ | [✓](review/reports/r139.md#5-prior-work) |
-| **253.** | [Transcendence of the limiting probability of an unbordered word](results/enumerative-combinatorics/wave-44-5-unbordered-word-limit-transcendence/PROOF.md) | W44.5 | ✅ | [✓](review/reports/wave-44-5.md#5-prior-work) |
-| **254.** | [Spread-free deterministic line embeddings for arbitrary finite metrics](results/graphs-and-algorithms/r440-spread-free-line-distortion/PROOF.md) | R440 | ⬜ | [✓](review/reports/r440.md#5-prior-work) |
-| **255.** | [Gaussian mixtures for Hamming weights in different affine bases](partials/r038-hamming-weights-in-arbitrary-affine-bases/PROOF.md) | R038 | ⬜ | [✓](review/reports/r038.md#5-prior-work) |
-| **255.** | [Counting divisors in the complementary range of Ford’s problem](projects/divisors-in-intervals/p11c-complementary-range.md) | P11c | ⬜ | [✓](review/reports/r062.md#5-prior-work) |
-| **257.** | [A finiteness criterion for rank losses in the secretary problem](results/analysis-probability-and-optimization/r077-finiteness-in-rank-dependent-optimal-stopping/PROOF.md) | R077 | ⬜ | [✓](review/reports/r077.md#5-prior-work) |
-| **257.** | [Exact quantitative lattice Helly numbers for 2 ≤ k ≤ d + 1](projects/quantitative-helly-numbers/p9b-exact-small-counts.md) | P9b | ⬜ | [✓](review/reports/r050.md#5-prior-work) |
-| **259.** | [Typical star discrepancy of random digital nets over prime fields](projects/discrepancy-of-digital-and-hybrid-sequences/p15a-random-digital-nets.md) | P15a | ⬜ | [✓](review/reports/r053.md#5-prior-work) |
-| **260.** | [Exit probabilities for fractional Brownian motion near a boundary](projects/fractional-brownian-persistence-and-conditioning/p4i-exit-probabilities.md) | P4i | ⬜ | [✓](review/reports/r084.md#5-prior-work) |
-| **260.** | [Lundberg’s conjectures on random perturbations of a planar center](results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/PROOF.md) | R068 | ⬜ | [✓](review/reports/r068.md#5-prior-work) |
-| **262.** | [Sharp size bounds for sparse relative expanders over prime fields](partials/r064-sparse-relative-expanders/PROOF.md) | R064 | ⬜ | [✓](review/reports/r064.md#5-prior-work) |
-| **262.** | [Typical linear extension counts of random multidimensional orders](projects/linear-extensions-and-order-polytopes/p6f-random-orders.md) | P6f | ⬜ | [✓](review/reports/r107.md#5-prior-work) |
-| **264.** | [Kurylenko’s conjectures on thin lattice simplices](results/discrete-geometry-and-tilings/r316-kurylenko-thin-simplices/PROOF.md) | R316 | ⬜ | [✓](review/reports/r316.md#5-prior-work) |
-| **265.** | [Singhal’s sandpile conjecture for three or more equal parts](projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md) | P8e | ⬜ | [✓](review/reports/r143.md#5-prior-work) |
-| **266.** | [Oscillating exponents for increasing subsequences of random walks](projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md) | P5c | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p5c) |
-| **267.** | [A Poisson law for missing primes of central binomial coefficients](results/number-theory-and-additive/r046-missing-primes-of-central-binomial-coefficients/PROOF.md) | R046 | ⬜ | [✓](review/reports/r046.md#5-prior-work) |
-| **268.** | [Brownian occupation times in a high-dimensional orthant](projects/brownian-ranks-and-first-passage/p10e-occupation-times.md) | P10e | ⬜ | [✓](review/reports/r058.md#5-prior-work) |
-| **268.** | [Minimum booksize across high-density Turán intervals](projects/extremal-booksize/p7g-high-density.md) | P7g | ⬜ | [✓](review/reports/r082.md#5-prior-work) |
-| **270.** | [A purely atomic singular inner function in the uniform closure of the continuous ones](results/analysis-probability-and-optimization/r264-stephenson-discrete-singular/PROOF.md) | R264 | ⬜ | [✓](review/reports/r264.md#5-prior-work) |
-| **271.** | [Sublinear quantitative Helly bounds at finite planar Helly number](projects/quantitative-helly-numbers/p9d-planar-sets.md) | P9d | ⬜ | [✓](review/reports/r094.md#5-prior-work) |
-| **272.** | [The local Ehrhart polynomial of a lattice polytope of large width](results/discrete-geometry-and-tilings/wave-1-1-nill-local-ehrhart-proof/PROOF.md) | W1.1 | ✅ | [✓](review/reports/wave-1-1.md#5-prior-work) |
-| **273.** | [Condorcet winner probabilities as voters and candidates grow](results/analysis-probability-and-optimization/r076-condorcet-winner-probability/PROOF.md) | R076 | ⚙️ | [✓](review/reports/r076.md#5-prior-work) |
-| **273.** | [Sharp degree bounds for the number of linear extensions](projects/linear-extensions-and-order-polytopes/p6d-degree-bounds.md) | P6d | ⚙️ | [✓](review/reports/r081.md#5-prior-work) |
-| **275.** | [Proportional cutsets of order 1/n on every Boolean lattice level](results/posets-and-topology/r072-proportional-cutsets/PROOF.md) | R072 | ⚙️ | [✓](review/reports/r072.md#5-prior-work) |
-| **275.** | [The typical logarithm of a positive Kostka number has order n⁷⁄⁸](results/enumerative-combinatorics/r086-positive-kostka-numbers/PROOF.md) | R086 | ⬜ | [✓](review/PRIOR-WORK.md#novelty-r086) |
-| **277.** | [Brownian survival exponents for avoiding the bottom ranks](projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) | P10b | ⬜ | [✓](review/reports/r083.md#5-prior-work) |
-| **278.** | [Chromatic and Tutte equivalence by exact counting reductions](results/graphs-and-algorithms/r253-chromatic-and-tutte-equivalence/PROOF.md) | R253 | ⚙️ | [✓](review/reports/r253.md#5-prior-work) |
-| **279.** | [A logarithmic transition in the volume of Poisson zero cells](projects/high-dimensional-poisson-cells/p17a-zero-cell.md) | P17a | ⬜ | [✓](review/reports/r039.md#5-prior-work) |
-| **279.** | [A volume central limit theorem for the typical Poisson–Voronoi cell](projects/high-dimensional-poisson-cells/p17b-typical-cell.md) | P17b | ⬜ | [✓](review/reports/r070.md#5-prior-work) |
-| **281.** | [Gibbs walks and joint equidistribution of irrational translates](results/number-theory-and-additive/r048-gibbs-walks-and-irrational-translates/PROOF.md) | R048 | ⬜ | [✓](review/reports/r048.md#5-prior-work) |
-| **281.** | [Full-chain maximizers from towers of two- and three-dimensional cubes](partials/r036-towers-of-boolean-cubes/PROOF.md) | R036 | 🖥️ | [✓](review/reports/r036.md#5-prior-work) |
-| **283.** | [Extremal linear extensions with few comparable or incomparable pairs](projects/linear-extensions-and-order-polytopes/p6e-sparse-orders.md) | P6e | ⬜ | [✓](review/reports/r085.md#5-prior-work) |
-| **283.** | [Exact minimum booksize on intervals of edge densities](projects/extremal-booksize/p7h-exact-intervals.md) | P7h | ⚙️ | [✓](review/reports/r097.md#5-prior-work) |
-| **285.** | [Sharp one-sided bounds for consecutive gaps on a circle](results/number-theory-and-additive/r113-one-sided-consecutive-gaps-on-a-circle/PROOF.md) | R113 | ⬜ | [✓](review/reports/r113.md#5-prior-work) |
-| **285.** | [Gaussian and Tracy–Widom limits for Poisson cell shapes](projects/high-dimensional-poisson-cells/p17c-shape-fluctuations.md) | P17c | ⬜ | [✓](review/reports/r071.md#5-prior-work) |
-| **287.** | [The permutohedron uniquely optimizes Hilbert distortion](results/discrete-geometry-and-tilings/wave-36-5-permutohedron-optimal-euclidean-distortion/PROOF.md) | W36.5 | ✅ | [✓](review/reports/wave-36-5.md#5-prior-work) |
-| **287.** | [A disproof of Abundo–Pirozzi’s fractional integration conjecture](projects/fractional-brownian-persistence-and-conditioning/p4j-fractional-integration.md) | P4j | 🖥️ | [✓](review/reports/r102.md#5-prior-work) |
-| **287.** | [Rational irrationality exponents for first-order Mahler equations](results/number-theory-and-additive/r091-first-order-mahler-numbers/PROOF.md) | R091 | ⬜ | [✓](review/reports/r091.md#5-prior-work) |
+| **163.** | [A negative answer to Weingartner’s small-sieve Question 2](results/number-theory-and-additive/r480-weingartner-small-sieve/PROOF.md) | R480 | ⬜ | [✓](review/reports/r480.md#5-prior-work) |
+| **164.** | [Extensive root-majorization operators and their finite-degree orbits](results/analysis-probability-and-optimization/r476-borcea-extensive-operators/PROOF.md) | R476 | ⬜ | [✓](review/reports/r476.md#5-prior-work) |
+| **165.** | [Counting integers with a fixed number of divisors in long intervals](projects/divisors-in-intervals/p11b-long-intervals.md) | P11b | ⬜ | [✓](review/reports/r029.md#5-prior-work) |
+| **166.** | [A subsequence limit law for recursive separable permutations](projects/monotone-subsequences-of-walks/p5g-separable-permutations.md) | P5g | ⬜ | [✓](review/reports/r013.md#5-prior-work) |
+| **166.** | [Zero-count variance of order n² log n in the equal-degree Li–Wei model](results/analysis-probability-and-optimization/r037-zeros-of-random-harmonic-polynomials/PROOF.md) | R037 | ⬜ | [✓](review/reports/r037.md#5-prior-work) |
+| **168.** | [Sharp cyclicity with a strict growth margin for irregular radial weights](results/analysis-probability-and-optimization/r481-beurling-radial-cyclicity/PROOF.md) | R481 | ⬜ | [✓](review/reports/r481.md#5-prior-work) |
+| **169.** | [Optimal linear Cayley codimension and the width-one threshold](results/discrete-geometry-and-tilings/r202-linear-cayley-codimension/PROOF.md) | R202 | ⬜ | [✓](review/reports/r202.md#5-prior-work) |
+| **170.** | [The stretch–length exponent for Steiner networks is 3/4](projects/geometric-network-efficiency/stretch-length/PROOF.md) | P22a | ⬜ | [✓](review/reports/r247.md#5-prior-work) |
+| **171.** | [How many edge additions decorrelate a random sandpile group?](projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md) | P8c | ⚙️ | [✓](review/reports/r004.md#5-prior-work) |
+| **171.** | [Inversions of diffusing particles violate the predicted scaling law](projects/brownian-ranks-and-first-passage/p10g-inversions.md) | P10g | ⬜ | [✓](review/reports/r021.md#5-prior-work) |
+| **173.** | [A larger lower bound for gaps between sums of two squares](partials/r078-gaps-between-sums-of-two-squares/PROOF.md) | R078 | ⚙️ | [✓](review/reports/r078.md#5-prior-work) |
+| **174.** | [Unlabelled induced-subgraph well-quasi-ordering implies monadic dependence](results/graphs-and-algorithms/r208-unlabelled-wqo-monadic-dependence/PROOF.md) | R208 | ⬜ | [✓](review/reports/r208.md#5-prior-work) |
+| **175.** | [A well-quasi-ordered graph age containing Rado’s order](projects/wqo-graph-ages/rado/PROOF.md) | P21b | ⬜ | [✓](review/reports/r246.md#5-prior-work) |
+| **176.** | [Fractional Brownian excursions and the density near an absorbing wall](projects/fractional-brownian-persistence-and-conditioning/p4d-excursions.md) | P4d | ⬜ | [✓](review/reports/r027.md#5-prior-work) |
+| **177.** | [The sharp loss in Montgomery’s weighted power-sum problem](results/analysis-probability-and-optimization/r287-montgomery-weighted-power-sums/PROOF.md) | R287 | ⬜ | [✓](review/reports/r287.md#5-prior-work) |
+| **178.** | [Sharp critical rates for the restless-bandit LP gap](self-posed/r281-restless-bandit-jordan/PROOF.md) | R281 | ⬜ | [✓](review/reports/r281.md#5-prior-work) |
+| **179.** | [Cubical g-nonnegativity for cube-subcomplex homology spheres](results/discrete-geometry-and-tilings/r474-cubical-g-vector-embedded/PROOF.md) | R474 | ⬜ | [✓](review/reports/r474.md#5-prior-work) |
+| **180.** | [Shortest and longest root excursions in Eulerian circuits on the cube](projects/eulerian-circuit-excursions/CUBE.md) | P30b | ⬜ | [✓](review/reports/r425.md#5-prior-work) |
+| **181.** | [The Brownian sheet constant in strong Bruhat comparability](results/enumerative-combinatorics/r034-strong-bruhat-comparability/PROOF.md) | R034 | ⬜ | [✓](review/reports/r034.md#5-prior-work) |
+| **182.** | [Sharp asymptotics for the number of distinct period sets of words](results/enumerative-combinatorics/r106-period-sets-of-words/PROOF.md) | R106 | ⚙️ | [✓](review/reports/r106.md#5-prior-work) |
+| **183.** | [Generic failure of positive Crofton measures for Busemann hypersurface area](results/discrete-geometry-and-tilings/r204-generic-crofton/PROOF.md) | R204 | ⬜ | [✓](review/reports/r204.md#5-prior-work) |
+| **184.** | [Increasing subsequence growth in the Pemantle–Peres walk](projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) | P5f | 🖥️ | [✓](review/PRIOR-WORK.md#novelty-p5f) |
+| **184.** | [The first reversal of Brownian particle order in large populations](projects/brownian-ranks-and-first-passage/p10h-reversal.md) | P10h | ⬜ | [✓](review/reports/r022.md#5-prior-work) |
+| **186.** | [The first transitions in the Erdős–Rothschild booksize problem](projects/extremal-booksize/p7b-transitions.md) | P7b | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p7b) |
+| **187.** | [Deterministic cycles and waiting-time limits for renewal polling with large switch-overs](projects/cyclic-polling-laws/renewal-large-switchovers/PROOF.md) | P20b | ⬜ | [✓](review/reports/r235.md#5-prior-work) |
+| **188.** | [The Palm lineage tree of low-density branching and coalescing particles](results/analysis-probability-and-optimization/r454-cbrw-palm-lineages/PROOF.md) | R454 | ⬜ | [✓](review/reports/r454.md#5-prior-work) |
+| | <a name="t4-flagships"></a>**Tier 4. Flagships** (104) | | | |
+| **189.** | [Kuperberg’s filled join: Hanner rigidity and the planar maximum](results/discrete-geometry-and-tilings/r238-kuperberg-filled-join/PROOF.md) | R238 | ⬜ | [✓](review/reports/r238.md#5-prior-work) |
+| **190.** | [Linear tests and sharp intrinsic distortion for the Dubiner distance](results/analysis-probability-and-optimization/r258-dubiner-intrinsic-gap/PROOF.md) | R258 | ⬜ | [✓](review/reports/r258.md#5-prior-work) |
+| **191.** | [A single Steiner symmetrization can enlarge polar volume in every direction](results/discrete-geometry-and-tilings/r276-steiner-polar-volume/PROOF.md) | R276 | ⬜ | [✓](review/reports/r276.md#5-prior-work) |
+| **192.** | [Lewis’s ray accessibility fails for Green superlevels](results/analysis-probability-and-optimization/r429-lewis-linear-accessibility/PROOF.md) | R429 | ⬜ | [✓](review/reports/r429.md#5-prior-work) |
+| **193.** | [Simultaneous endpoint Fourier decay under a common homeomorphism](results/analysis-probability-and-optimization/r458-lebedev-endpoint-decay/PROOF.md) | R458 | ⬜ | [✓](review/reports/r458.md#5-prior-work) |
+| **194.** | [Better-quasi-ordering of countable completions](projects/named-points-countable-completions/pouzet-countable-completion/PROOF.md) | P24b | ⬜ | [✓](review/reports/r284.md#5-prior-work) |
+| **195.** | [Minimum hereditary speeds and the window above the restricted Bell bound](results/posets-and-topology/r303-restricted-bell-hereditary-speeds/PROOF.md) | R303 | ⬜ | [✓](review/reports/r303.md#5-prior-work) |
+| **196.** | [Sharp Wills coefficients and Ehrhart’s enclosing-box bound](results/discrete-geometry-and-tilings/r203-sharp-wills-coefficients/PROOF.md) | R203 | ⬜ | [✓](review/reports/r203.md#5-prior-work) |
+| **197.** | [Two exact finite-sample tests for topological stability of Fourier spaces](results/analysis-probability-and-optimization/r479-topological-stability-samples/PROOF.md) | R479 | ⬜ | [✓](review/reports/r479.md#5-prior-work) |
+| **198.** | [Multiple unbounded major-road components in a scale-invariant random spatial network](results/analysis-probability-and-optimization/r313-aldous-sirsn-major-roads/PROOF.md) | R313 | ⬜ | [✓](review/reports/r313.md#5-prior-work) |
+| **199.** | [Affine-surface-area covariance and higher differences of expected face counts](results/discrete-geometry-and-tilings/r285-random-hull-affine-limits/PROOF.md) | R285 | ⬜ | [✓](review/reports/r285.md#5-prior-work) |
+| **200.** | [The optimal memoryless rule in Robbins’ expected-rank problem](partials/r311-robbins-optimal-memoryless/PROOF.md) | R311 | 🖥️ | [✓](review/reports/r311.md#5-prior-work) |
+| **201.** | [Hall–Tenenbaum’s fixed-interval exponent for the complex divisor function](results/number-theory-and-additive/r197-complex-divisor-exponent/PROOF.md) | R197 | ⬜ | [✓](review/reports/r197.md#5-prior-work) |
+| **202.** | [Korevaar’s square problem and optimal Fekete arc discrepancy](results/analysis-probability-and-optimization/r198-korevaar-fekete-discrepancy/PROOF.md) | R198 | ⬜ | [✓](review/reports/r198.md#5-prior-work) |
+| **203.** | [Positive circuits from sign discrepancy: the Nill–Padrol conjecture](results/discrete-geometry-and-tilings/r237-nill-padrol-positive-circuits/PROOF.md) | R237 | ⬜ | [✓](review/reports/r237.md#5-prior-work) |
+| **204.** | [Shadow-system rigidity without primal-volume affinity](results/discrete-geometry-and-tilings/r277-shadow-system-rigidity/PROOF.md) | R277 | ⬜ | [✓](review/reports/r277.md#5-prior-work) |
+| **205.** | [Homothetic returns of intersection bodies with small relative displacement](partials/r306-homothetic-intersection-body-returns/PROOF.md) | R306 | ⬜ | [✓](review/reports/r306.md#5-prior-work) |
+| **206.** | [Two named elements suffice for finite binary signatures](projects/named-points-countable-completions/pouzet-two-named-vertices/BINARY.md) | P24a | ⬜ | [✓](review/reports/r295.md#5-prior-work) |
+| **207.** | [A deterministic success-bit protocol for every arrival rate below 1/e](results/analysis-probability-and-optimization/r307-aloha-success-bit/PROOF.md) | R307 | ⬜ | [✓](review/reports/r307.md#5-prior-work) |
+| **208.** | [A near-linear determinant bound for Graver elements](self-posed/r265-graver-determinant-bound/PROOF.md) | R265 | ⬜ | [✓](review/reports/r265.md#5-prior-work) |
+| **209.** | [Linear-growth multisets and the exact perturbation threshold for polynomial sequences](results/number-theory-and-additive/r250-folkman-burr-subcompleteness/PROOF.md) | R250 | ⬜ | [✓](review/reports/r250.md#5-prior-work) |
+| **210.** | [The normal order and limiting law of coprime consecutive divisors](results/number-theory-and-additive/r297-coprime-consecutive-divisor-law/PROOF.md) | R297 | ⬜ | [✓](review/reports/r297.md#5-prior-work) |
+| **211.** | [Sharp Ehrhart coefficient bounds for lattice zonotopes](results/discrete-geometry-and-tilings/r283-sharp-zonotope-ehrhart/PROOF.md) | R283 | ⬜ | [✓](review/reports/r283.md#5-prior-work) |
+| **212.** | [Connected graph determinants and small adjacency eigenvalues](results/algebra-and-coding/r231-connected-graph-determinant-and-small-eigenvalues/PROOF.md) | R231 | ⚙️ | [✓](review/reports/r231.md#5-prior-work) |
+| **213.** | [Geometric floors: almost-everywhere strong completeness below 1.543689…](partials/r228-geometric-floors/PROOF.md) | R228 | 🖥️ | [✓](review/reports/r228.md#5-prior-work) |
+| **214.** | [The sharp order of forced tripartite subgraphs in dense coprime graphs](results/number-theory-and-additive/r271-coprime-tripartite-size/PROOF.md) | R271 | ⬜ | [✓](review/reports/r271.md#5-prior-work) |
+| **215.** | [Polynomial threshold weights: leading logarithms and degree increases](results/algebra-and-coding/r314-polynomial-threshold-weights/PROOF.md) | R314 | ⚙️ | [✓](review/reports/r314.md#5-prior-work) |
+| **216.** | [Sharp logarithmic volume growth at fixed Ehrhart degree](self-posed/r293-ehrhart-degree-volume/PROOF.md) | R293 | ⬜ | [✓](review/reports/r293.md#5-prior-work) |
+| **217.** | [Almost-Lipschitz continuity and relaxation for jets of mixed smoothness](results/analysis-probability-and-optimization/r305-mixed-jet-regularity/PROOF.md) | R305 | ⬜ | [✓](review/reports/r305.md#5-prior-work) |
+| **218.** | [Superlogarithmically many disjoint representations without a minimal subbasis](results/number-theory-and-additive/r296-erdos-nathanson-disjoint-representations/PROOF.md) | R296 | ⬜ | [✓](review/reports/r296.md#5-prior-work) |
+| **219.** | [Exact multiplicities of divisors in fixed-ratio intervals](projects/divisors-in-intervals/p11d-fixed-ratio.md) | P11d | ⬜ | [✓](review/reports/r214.md#5-prior-work) |
+| **220.** | [Prime-group colorful partition theorem](projects/colorful-convex-partitions/02-prime-groups.md) | P1a | 🟡 | [✓](review/reports/p1a.md#5-prior-work) |
+| **221.** | [An entropy formula linking minimum booksize to induced matchings](projects/extremal-booksize/p7c-entropy.md) | P7c | ⚙️ | [✓](review/PRIOR-WORK.md#novelty-p7c) |
+| **221.** | [Square-root growth just above the Erdős book threshold](projects/extremal-booksize/p7d-square-root-law.md) | P7d | 🖥️ | [✓](review/PRIOR-WORK.md#novelty-p7d) |
+| **223.** | [Power-free prefix return frequencies and sharp uniform tuple length](results/number-theory-and-additive/r298-power-free-prefix-returns/PROOF.md) | R298 | ⬜ | [✓](review/reports/r298.md#5-prior-work) |
+| **224.** | [The residue law for perfect matching counts in random hypergraphs](projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | [✓](review/reports/r047.md#5-prior-work) |
+| **225.** | [The permanent of a random bipartite graph is uniform modulo 3](results/algebra-and-coding/wave-10-3-random-bipartite-permanent-mod-3/PROOF.md) | W10.3 | ✅ | [✓](review/reports/wave-10-3.md#5-prior-work) |
+| **226.** | [Balanced repetitions minimize the sum of absolute inner products](results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/PROOF.md) | R045 | ⬜ | [✓](review/reports/r045.md#5-prior-work) |
+| **227.** | [Fixed-dimensional Davenport limits and eventual simplex support for Euclidean balls](results/number-theory-and-additive/r225-spatial-davenport/PROOF.md) | R225 | ⬜ | [✓](review/reports/r225.md#5-prior-work) |
+| **228.** | [A Weil–Petersson quasicircle with unbounded normalized Fekete discriminants](results/analysis-probability-and-optimization/r255-fekete-discriminant/PROOF.md) | R255 | ⬜ | [✓](review/reports/r255.md#5-prior-work) |
+| **229.** | [Prescribing the normality locus of successive derivatives](results/analysis-probability-and-optimization/r288-rubel-maclane-locus/PROOF.md) | R288 | ⬜ | [✓](review/reports/r288.md#5-prior-work) |
+| **230.** | [Pach–Tardos cross-intersection extremizers for large alphabets](partials/r061-pach-tardos-cross-intersecting-vectors/PROOF.md) | R061 | ⚙️ | [✓](review/reports/r061.md#5-prior-work) |
+| **231.** | [Character separation versus positive-definite separation](results/analysis-probability-and-optimization/r216-positive-definite-separation/PROOF.md) | R216 | ⬜ | [✓](review/reports/r216.md#5-prior-work) |
+| **232.** | [A nonsymmetric many-body Santaló inequality from spacelike graphs](self-posed/r317-spacelike-many-body/PROOF.md) | R317 | ⬜ | [✓](review/reports/r317.md#5-prior-work) |
+| **233.** | [Uniform cycle asymptotics over all nontrivial descent sets](results/enumerative-combinatorics/wave-50-8-elizalde-troyka-uniform-cycle-descents/PROOF.md) | W50.8 | ✅ | [✓](review/reports/wave-50-8.md#5-prior-work) |
+| **233.** | [The 213-to-123 rewrite on Young-diagram transversals is confluent](results/enumerative-combinatorics/wave-41-4-stankova-213-123-confluence/PROOF.md) | W41.4 | ✅ | [✓](review/reports/wave-41-4.md#5-prior-work) |
+| **235.** | [Higher integration lowers the Brownian persistence exponent](projects/fractional-brownian-persistence-and-conditioning/p4h-persistence-gaps.md) | P4h | ⬜ | [✓](review/reports/r063.md#5-prior-work) |
+| **235.** | [The time of the maximum of a fractional Brownian bridge](projects/fractional-brownian-persistence-and-conditioning/p4g-bridge-maximum.md) | P4g | ⬜ | [✓](review/reports/r060.md#5-prior-work) |
+| **235.** | [Two-sided survival for fractional Brownian motion and its integral](projects/fractional-brownian-persistence-and-conditioning/p4f-two-sided-survival.md) | P4f | ⬜ | [✓](review/reports/r059.md#5-prior-work) |
+| **238.** | [Speyer’s quadratic coefficient in every rank](projects/speyer-g-polynomial-and-panzer-n2/proofs/quadratic.md) | P2a | ✅ | [✓](review/reports/p2a.md#5-prior-work) |
+| **239.** | [The packing-minima transference conjecture fails at every interior index](results/discrete-geometry-and-tilings/r217-packing-minima-transference/PROOF.md) | R217 | ⬜ | [✓](review/reports/r217.md#5-prior-work) |
+| **240.** | [Equality cases and stability in Edwards’ book bound](projects/extremal-booksize/p7f-edwards-stability.md) | P7f | ⚙️ | [✓](review/reports/r079.md#5-prior-work) |
+| **241.** | [The stationary heavy-traffic law of a fully saturated input-queued switch](projects/input-queued-switches/stationary-heavy-traffic/PROOF.md) | P18b | ⬜ | [✓](review/reports/r230.md#5-prior-work) |
+| **242.** | [Linear-extension coincidences, Stanley equality and three-polytope Alexandrov–Fenchel equality](results/posets-and-topology/r252-linear-extension-coincidences/PROOF.md) | R252 | ⚙️ | [✓](review/reports/r252.md#5-prior-work) |
+| **243.** | [The Stanley depth of the edge ideal of every complete graph](results/algebra-and-coding/r269-stanley-depth-two/PROOF.md) | R269 | ⚙️ | [✓](review/reports/r269.md#5-prior-work) |
+| **244.** | [A sharp square-root counterexample to the conjectured near-L¹ blow-up for differential inequalities](results/analysis-probability-and-optimization/r243-ornstein-sharp-p/PROOF.md) | R243 | ⬜ | [✓](review/reports/r243.md#5-prior-work) |
+| **245.** | [The exact degree-wise relaxation envelope for Metropolis at a geometric time](results/analysis-probability-and-optimization/r261-aldous-cayley-metropolis/PROOF.md) | R261 | ⬜ | [✓](review/reports/r261.md#5-prior-work) |
+| **246.** | [Which prescribed angles occur in spherical polygons?](results/discrete-geometry-and-tilings/r451-spherical-polygon-angles/PROOF.md) | R451 | ⬜ | [✓](review/reports/r451.md#5-prior-work) |
+| **246.** | [A star subbody with the ball’s central-section perimeters](results/discrete-geometry-and-tilings/r452-gardner-star-perimeters-lipschitz/PROOF.md) | R452 | ⬜ | [✓](review/reports/r452.md#5-prior-work) |
+| **248.** | [Joint queue-length transforms for gated and one-limited polling](projects/cyclic-polling-laws/gated-one-limited/PROOF.md) | P20a | ⬜ | [✓](review/reports/r234.md#5-prior-work) |
+| **249.** | [The route-efficiency frontier and Poisson β-skeletons](projects/geometric-network-efficiency/route-efficiency/PROOF.md) | P22c | ⬜ | [✓](review/reports/r249.md#5-prior-work) |
+| **250.** | [Heavy-traffic fluctuations of fixed-choice supermarket queues](results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/PROOF.md) | R040 | ⬜ | [✓](review/reports/r040.md#5-prior-work) |
+| **250.** | [Poisson extremes on the inner boundary of a planar random walk](results/analysis-probability-and-optimization/r035-extreme-visits-on-the-range-boundary/PROOF.md) | R035 | ⬜ | [✓](review/reports/r035.md#5-prior-work) |
+| **252.** | [Jumps in minimum booksize above higher Turán thresholds](projects/extremal-booksize/p7e-turan-thresholds.md) | P7e | ⬜ | [✓](review/reports/r057.md#5-prior-work) |
+| **252.** | [Exact uniform cutset thresholds in truncated Boolean lattices](results/posets-and-topology/r041-boolean-cutset-thresholds/PROOF.md) | R041 | ⬜ | [✓](review/reports/r041.md#5-prior-work) |
+| **254.** | [Sharp weight of Euclidean grid spanners](projects/geometric-network-efficiency/grid-spanners/PROOF.md) | P22b | ⬜ | [✓](review/reports/r248.md#5-prior-work) |
+| **255.** | [Six coplanar points on smooth manifolds in dimension five](projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) | P13a | ⚙️ | [✓](review/reports/r139.md#5-prior-work) |
+| **256.** | [Transcendence of the limiting probability of an unbordered word](results/enumerative-combinatorics/wave-44-5-unbordered-word-limit-transcendence/PROOF.md) | W44.5 | ✅ | [✓](review/reports/wave-44-5.md#5-prior-work) |
+| **257.** | [Spread-free deterministic line embeddings for arbitrary finite metrics](results/graphs-and-algorithms/r440-spread-free-line-distortion/PROOF.md) | R440 | ⬜ | [✓](review/reports/r440.md#5-prior-work) |
+| **258.** | [Gaussian mixtures for Hamming weights in different affine bases](partials/r038-hamming-weights-in-arbitrary-affine-bases/PROOF.md) | R038 | ⬜ | [✓](review/reports/r038.md#5-prior-work) |
+| **258.** | [Counting divisors in the complementary range of Ford’s problem](projects/divisors-in-intervals/p11c-complementary-range.md) | P11c | ⬜ | [✓](review/reports/r062.md#5-prior-work) |
+| **260.** | [A finiteness criterion for rank losses in the secretary problem](results/analysis-probability-and-optimization/r077-finiteness-in-rank-dependent-optimal-stopping/PROOF.md) | R077 | ⬜ | [✓](review/reports/r077.md#5-prior-work) |
+| **260.** | [Exact quantitative lattice Helly numbers for 2 ≤ k ≤ d + 1](projects/quantitative-helly-numbers/p9b-exact-small-counts.md) | P9b | ⬜ | [✓](review/reports/r050.md#5-prior-work) |
+| **262.** | [Typical star discrepancy of random digital nets over prime fields](projects/discrepancy-of-digital-and-hybrid-sequences/p15a-random-digital-nets.md) | P15a | ⬜ | [✓](review/reports/r053.md#5-prior-work) |
+| **263.** | [Exit probabilities for fractional Brownian motion near a boundary](projects/fractional-brownian-persistence-and-conditioning/p4i-exit-probabilities.md) | P4i | ⬜ | [✓](review/reports/r084.md#5-prior-work) |
+| **263.** | [Lundberg’s conjectures on random perturbations of a planar center](results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/PROOF.md) | R068 | ⬜ | [✓](review/reports/r068.md#5-prior-work) |
+| **265.** | [Sharp size bounds for sparse relative expanders over prime fields](partials/r064-sparse-relative-expanders/PROOF.md) | R064 | ⬜ | [✓](review/reports/r064.md#5-prior-work) |
+| **265.** | [Typical linear extension counts of random multidimensional orders](projects/linear-extensions-and-order-polytopes/p6f-random-orders.md) | P6f | ⬜ | [✓](review/reports/r107.md#5-prior-work) |
+| **267.** | [Kurylenko’s conjectures on thin lattice simplices](results/discrete-geometry-and-tilings/r316-kurylenko-thin-simplices/PROOF.md) | R316 | ⬜ | [✓](review/reports/r316.md#5-prior-work) |
+| **268.** | [Singhal’s sandpile conjecture for three or more equal parts](projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md) | P8e | ⬜ | [✓](review/reports/r143.md#5-prior-work) |
+| **269.** | [Oscillating exponents for increasing subsequences of random walks](projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md) | P5c | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p5c) |
+| **270.** | [A Poisson law for missing primes of central binomial coefficients](results/number-theory-and-additive/r046-missing-primes-of-central-binomial-coefficients/PROOF.md) | R046 | ⬜ | [✓](review/reports/r046.md#5-prior-work) |
+| **271.** | [Brownian occupation times in a high-dimensional orthant](projects/brownian-ranks-and-first-passage/p10e-occupation-times.md) | P10e | ⬜ | [✓](review/reports/r058.md#5-prior-work) |
+| **271.** | [Minimum booksize across high-density Turán intervals](projects/extremal-booksize/p7g-high-density.md) | P7g | ⬜ | [✓](review/reports/r082.md#5-prior-work) |
+| **273.** | [A purely atomic singular inner function in the uniform closure of the continuous ones](results/analysis-probability-and-optimization/r264-stephenson-discrete-singular/PROOF.md) | R264 | ⬜ | [✓](review/reports/r264.md#5-prior-work) |
+| **274.** | [Sublinear quantitative Helly bounds at finite planar Helly number](projects/quantitative-helly-numbers/p9d-planar-sets.md) | P9d | ⬜ | [✓](review/reports/r094.md#5-prior-work) |
+| **275.** | [The local Ehrhart polynomial of a lattice polytope of large width](results/discrete-geometry-and-tilings/wave-1-1-nill-local-ehrhart-proof/PROOF.md) | W1.1 | ✅ | [✓](review/reports/wave-1-1.md#5-prior-work) |
+| **276.** | [Condorcet winner probabilities as voters and candidates grow](results/analysis-probability-and-optimization/r076-condorcet-winner-probability/PROOF.md) | R076 | ⚙️ | [✓](review/reports/r076.md#5-prior-work) |
+| **276.** | [Sharp degree bounds for the number of linear extensions](projects/linear-extensions-and-order-polytopes/p6d-degree-bounds.md) | P6d | ⚙️ | [✓](review/reports/r081.md#5-prior-work) |
+| **278.** | [Proportional cutsets of order 1/n on every Boolean lattice level](results/posets-and-topology/r072-proportional-cutsets/PROOF.md) | R072 | ⚙️ | [✓](review/reports/r072.md#5-prior-work) |
+| **278.** | [The typical logarithm of a positive Kostka number has order n⁷⁄⁸](results/enumerative-combinatorics/r086-positive-kostka-numbers/PROOF.md) | R086 | ⬜ | [✓](review/PRIOR-WORK.md#novelty-r086) |
+| **280.** | [Brownian survival exponents for avoiding the bottom ranks](projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) | P10b | ⬜ | [✓](review/reports/r083.md#5-prior-work) |
+| **281.** | [Chromatic and Tutte equivalence by exact counting reductions](results/graphs-and-algorithms/r253-chromatic-and-tutte-equivalence/PROOF.md) | R253 | ⚙️ | [✓](review/reports/r253.md#5-prior-work) |
+| **282.** | [A logarithmic transition in the volume of Poisson zero cells](projects/high-dimensional-poisson-cells/p17a-zero-cell.md) | P17a | ⬜ | [✓](review/reports/r039.md#5-prior-work) |
+| **282.** | [A volume central limit theorem for the typical Poisson–Voronoi cell](projects/high-dimensional-poisson-cells/p17b-typical-cell.md) | P17b | ⬜ | [✓](review/reports/r070.md#5-prior-work) |
+| **284.** | [Gibbs walks and joint equidistribution of irrational translates](results/number-theory-and-additive/r048-gibbs-walks-and-irrational-translates/PROOF.md) | R048 | ⬜ | [✓](review/reports/r048.md#5-prior-work) |
+| **284.** | [Full-chain maximizers from towers of two- and three-dimensional cubes](partials/r036-towers-of-boolean-cubes/PROOF.md) | R036 | 🖥️ | [✓](review/reports/r036.md#5-prior-work) |
+| **286.** | [Extremal linear extensions with few comparable or incomparable pairs](projects/linear-extensions-and-order-polytopes/p6e-sparse-orders.md) | P6e | ⬜ | [✓](review/reports/r085.md#5-prior-work) |
+| **286.** | [Exact minimum booksize on intervals of edge densities](projects/extremal-booksize/p7h-exact-intervals.md) | P7h | ⚙️ | [✓](review/reports/r097.md#5-prior-work) |
+| **288.** | [Sharp one-sided bounds for consecutive gaps on a circle](results/number-theory-and-additive/r113-one-sided-consecutive-gaps-on-a-circle/PROOF.md) | R113 | ⬜ | [✓](review/reports/r113.md#5-prior-work) |
+| **288.** | [Gaussian and Tracy–Widom limits for Poisson cell shapes](projects/high-dimensional-poisson-cells/p17c-shape-fluctuations.md) | P17c | ⬜ | [✓](review/reports/r071.md#5-prior-work) |
+| **290.** | [The permutohedron uniquely optimizes Hilbert distortion](results/discrete-geometry-and-tilings/wave-36-5-permutohedron-optimal-euclidean-distortion/PROOF.md) | W36.5 | ✅ | [✓](review/reports/wave-36-5.md#5-prior-work) |
+| **290.** | [A disproof of Abundo–Pirozzi’s fractional integration conjecture](projects/fractional-brownian-persistence-and-conditioning/p4j-fractional-integration.md) | P4j | 🖥️ | [✓](review/reports/r102.md#5-prior-work) |
+| **290.** | [Rational irrationality exponents for first-order Mahler equations](results/number-theory-and-additive/r091-first-order-mahler-numbers/PROOF.md) | R091 | ⬜ | [✓](review/reports/r091.md#5-prior-work) |
 | | <a name="t5-major-advances"></a>**Tier 5. Major advances** (95) | | | |
-| **290.** | [Optimal star discrepancy with Poisson correlations of every fixed order](results/number-theory-and-additive/r049-optimal-star-discrepancy-with-poisson-correlations/PROOF.md) | R049 | ⬜ | [✓](review/reports/r049.md#5-prior-work) |
-| **291.** | [The odd-cycle Ramsey number with at most two colour changes](results/graphs-and-algorithms/wave-9-6-odd-few-color-cycle-full-proof/PROOF.md) | W9.6 | ✅ | [✓](review/reports/wave-9-6.md#5-prior-work) |
-| **291.** | [Ramsey numbers for large even cycles versus even-rimmed wheels](results/graphs-and-algorithms/r051-even-cycles-versus-wheels/PROOF.md) | R051 | ⬜ | - |
-| **293.** | [New factorial growth rates for classes of permutation tuples](results/enumerative-combinatorics/r080-factorial-speeds-of-permutation-tuples/PROOF.md) | R080 | ⚙️ | - |
-| **294.** | [A Brownian limit for the crossing deficit of random tanglegrams](results/graphs-and-algorithms/r067-random-tanglegram-crossing-number/PROOF.md) | R067 | ⬜ | - |
-| **295.** | [The leading term of Johnson graph metric dimension at fixed weight](results/graphs-and-algorithms/r093-johnson-metric-dimension/PROOF.md) | R093 | ⬜ | - |
-| **296.** | [The sharp metric dimension coefficient 8/13 for Johnson triples](results/graphs-and-algorithms/wave-32-3-drera-spiga-johnson-triples/PROOF.md) | W32.3 | ✅ | [✓](review/reports/wave-32-3.md#5-prior-work) |
-| **296.** | [The least first value of a random longest increasing subsequence](results/enumerative-combinatorics/wave-36-4-lis-first-value-limit/PROOF.md) | W36.4 | 🟡 | [✓](review/reports/wave-36-4.md#5-prior-work) |
-| **298.** | [Sharp convergence rates for extreme gaps of a random walk](results/analysis-probability-and-optimization/r116-extreme-gaps-of-random-walks/PROOF.md) | R116 | ⬜ | - |
-| **299.** | [An integral test for Halton–Kronecker discrepancy](projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md) | P15d | ⬜ | - |
-| **300.** | [The maximum size of a neighbourly code and its equality cases](results/discrete-geometry-and-tilings/r105-neighbourly-codes/PROOF.md) | R105 | ⬜ | - |
-| **301.** | [One-rank verification of simplicial face vectors and bipartite independence polynomials](results/posets-and-topology/r254-simplicial-face-totals/PROOF.md) | R254 | ⚙️ | [✓](review/reports/r254.md#5-prior-work) |
-| **302.** | [Concise diagonal Kronecker coefficients](results/algebra-and-coding/r241-concise-diagonal-kronecker/PROOF.md) | R241 | 🖥️ | [✓](review/reports/r241.md#5-prior-work) |
-| **303.** | [The interval Schur conjecture fails at four colors](results/number-theory-and-additive/wave-51-7-aragao-chapman-ortega-souza-interval-schur/PROOF.md) | W51.7 | ✅ | [✓](review/reports/wave-51-7.md#5-prior-work) |
-| **304.** | [Walk ranks recover full information in Robbins’ problem](results/analysis-probability-and-optimization/r089-recovering-full-information-from-walk-ranks/PROOF.md) | R089 | ⬜ | - |
-| **305.** | [Sharp bounds for clique-intersecting uniform hypergraphs](results/posets-and-topology/r075-clique-intersecting-hypergraphs/PROOF.md) | R075 | ⚙️ | - |
-| **305.** | [Typical discrepancy of polynomial lattices with arbitrary monic moduli](projects/discrepancy-of-digital-and-hybrid-sequences/p15b-polynomial-lattices.md) | P15b | ⚙️ | [✓](review/reports/r096.md#5-prior-work) |
-| **307.** | [Integer realizations of sumset-intersection spectra containing 1](results/number-theory-and-additive/wave-55-6-arbitrary-sumset-intersection-spectra-in-z/PROOF.md) | W55.6 | ✅ | [✓](review/reports/wave-55-6.md#5-prior-work) |
-| **308.** | [Concise numbers of labeled graph realizations](results/enumerative-combinatorics/r239-concise-degree-sequences/PROOF.md) | R239 | ⚙️ | [✓](review/reports/r239.md#5-prior-work) |
-| **309.** | [Concise Littlewood–Richardson coefficients](results/algebra-and-coding/r240-concise-littlewood-richardson/PROOF.md) | R240 | ⚙️ | [✓](review/reports/r240.md#5-prior-work) |
-| **310.** | [Counting linear extensions of high-dimensional grids](projects/linear-extensions-and-order-polytopes/p6i-grid-orders.md) | P6i | ⚙️ | - |
-| **311.** | [Sharp expansion bounds for short affine maps on a prime field](results/algebra-and-coding/r087-affine-expansion-on-a-prime-field/PROOF.md) | R087 | ⬜ | [✓](review/reports/r087.md#5-prior-work) |
-| **312.** | [Nonpolytopality of Novik–Zheng Λ spheres beyond the cross-polytope](results/posets-and-topology/wave-14-4-lambda-sphere-nonpolytopality/PROOF.md) | W14.4 | ✅ | [✓](review/reports/wave-14-4.md#5-prior-work) |
-| **313.** | [Sharp packing densities for higher-dimensional rooks](results/graphs-and-algorithms/r125-hypercube-rook-packings/PROOF.md) | R125 | ⬜ | - |
-| **314.** | [Riemann–Liouville persistence as the Hurst index tends to zero](projects/fractional-brownian-persistence-and-conditioning/p4k-rough-endpoint.md) | P4k | ⬜ | - |
-| **315.** | [A limit on sequential entropy arguments for union-closed sets](partials/r074-sequential-union-entropy-barrier/PROOF.md) | R074 | ⬜ | - |
-| **316.** | [Diagonal Ramsey numbers of even cycles with leaves at one vertex](results/graphs-and-algorithms/r104-even-cycles-with-leaves/PROOF.md) | R104 | ⚙️ | - |
-| **317.** | [Equality of binary linear-code weight enumerators is C_=P-complete](results/algebra-and-coding/wave-41-8-binary-weight-enumerator-equality/PROOF.md) | W41.8 | 🟡 | [✓](review/reports/wave-41-8.md#5-prior-work) |
-| **317.** | [A negative answer to Elizalde–Noy Question 7.2](results/enumerative-combinatorics/wave-5-6-consecutive-avoidance-not-entire/PROOF.md) | W5.6 | ✅ | [✓](review/reports/wave-5-6.md#5-prior-work) |
-| **317.** | [Exact minimum degree-six monomial covers for every n](results/discrete-geometry-and-tilings/audit-2-3-sextic-minimum-monomial-covers/PROOF.md) | A.2.3 | ✅ | [✓](review/reports/audit-2-3.md#5-prior-work) |
-| **320.** | [Sharp product bounds for constant weighted cross-intersections](self-posed/r136-weighted-constant-cross-intersections/PROOF.md) | R136 | 🖥️ | [✓](review/PRIOR-WORK.md#novelty-r136) |
-| **321.** | [Prime-support deletion thresholds near full density](projects/prime-supports-and-deletion-thresholds/p16b-deletion-thresholds.md) | P16b | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p16b) |
-| **322.** | [Packing disjoint Cayley trees at positive density](results/graphs-and-algorithms/r101-cayley-tree-packings/PROOF.md) | R101 | ⚙️ | - |
-| **323.** | [Speyer’s nominal penultimate coefficient in every rank](projects/speyer-g-polynomial-and-panzer-n2/proofs/penultimate.md) | P2b | ✅ | [✓](review/reports/p2b.md#5-prior-work) |
-| **324.** | [A sharper diagonal Ramsey bound for wheels with even rims](partials/r095-diagonal-wheel-ramsey-bound/PROOF.md) | R095 | ⬜ | - |
-| **325.** | [Large chip-firing periods from one or two reversed arcs](results/graphs-and-algorithms/r119-chip-firing-maximum-periods/PROOF.md) | R119 | ⚙️ | - |
-| **325.** | [Sharp local coplanarity bounds at points of definite curvature](projects/coplanarity-on-smooth-manifolds/p13c-definite-curvature.md) | P13c | ⬜ | [✓](review/reports/r110.md#5-prior-work) |
-| **327.** | [Sharp asymptotics for batch codes with a fixed excess of items](results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/PROOF.md) | R100 | ⚙️ | - |
-| **328.** | [Exact onset of root-count stabilization for monic p-adic polynomials](results/algebra-and-coding/audit-a3-monic-padic-root-stabilization/PROOF.md) | A.A3 | ✅ | [✓](review/reports/audit-a3.md#5-prior-work) |
-| **328.** | [The zero-radius forest theorem and an exact singleton law](results/analysis-probability-and-optimization/wave-51-2-berzunza-ojeda-janson-zero-radius-forests/PROOF.md) | W51.2 | ✅ | [✓](review/reports/wave-51-2.md#5-prior-work) |
-| **330.** | [A subquadratic construction for integer sumset races](partials/r120-sumset-races/PROOF.md) | R120 | ⚙️ | - |
-| **331.** | [The minimum number of Eulerian orientations up to a constant factor](results/graphs-and-algorithms/r121-eulerian-orientations/PROOF.md) | R121 | ⬜ | - |
-| **332.** | [Optimal nonadaptive sign measurements on the folded cube](partials/r130-folded-cube-measurements/PROOF.md) | R130 | ⚙️ | - |
-| **333.** | [Nonrepetitive chromatic roots are dense in the complex plane](results/graphs-and-algorithms/r066-nonrepetitive-chromatic-roots/PROOF.md) | R066 | ⬜ | - |
-| **334.** | [Three triangle densities at the Edwards book threshold](projects/extremal-booksize/p7i-triangle-densities.md) | P7i | ⚙️ | - |
-| **335.** | [A diameter bound for multicolored Sperner simplices](results/posets-and-topology/wave-4-5-sperner-multicolor-proof/PROOF.md) | W4.5 | ✅ | [✓](review/reports/wave-4-5.md#5-prior-work) |
-| **335.** | [Planar drawings can require arbitrarily many disjoint convex curves](results/discrete-geometry-and-tilings/wave-15-7-disjoint-convex-curve-support/PROOF.md) | W15.7 | ⚙️ | [✓](review/reports/wave-15-7.md#5-prior-work) |
-| **335.** | [Ku’s grid-density conjectures and a torus counterexample](results/discrete-geometry-and-tilings/wave-20-8-monochromatic-grid-density-conjectures/PROOF.md) | W20.8 | 🟡 | [✓](review/reports/wave-20-8.md#5-prior-work) |
-| **338.** | [Small balls and no large anticomplete pairs in vertex-transitive graphs](results/graphs-and-algorithms/r103-small-balls-in-vertex-transitive-graphs/PROOF.md) | R103 | ⬜ | - |
-| **339.** | [A parity gap for triangle-free multiple covers at the zero-rate threshold](partials/r073-triangle-free-multiple-covers/PROOF.md) | R073 | ⚙️ | - |
-| **340.** | [Counting minimal strong digraphs through the linear term](partials/r088-minimal-strong-digraphs/PROOF.md) | R088 | ⚙️ | - |
-| **340.** | [The extremal tanglegram crossing deficit is linear at every size](results/graphs-and-algorithms/r069-extremal-tanglegrams/PROOF.md) | R069 | ⬜ | - |
-| **342.** | [The exponential growth constant for random interval orders](projects/linear-extensions-and-order-polytopes/p6g-interval-orders.md) | P6g | ⬜ | - |
-| **343.** | [Exponential growth of cyclic reverse layered permutations](results/enumerative-combinatorics/r117-cyclic-pattern-avoidance/PROOF.md) | R117 | 🖥️ | - |
-| **344.** | [Persistence of a positive majority of Brownian particles](projects/brownian-ranks-and-first-passage/p10f-majority.md) | P10f | ⬜ | - |
-| **345.** | [Sharp simultaneous Ehrhart lower bounds in high dimensions](partials/audit-b10-tsuchiya-ehrhart-simultaneous-asymptotic/PROOF.md) | A.B10 | ⚙️ | [✓](review/reports/audit-b10.md#5-prior-work) |
-| **345.** | [Strict unimodality of labelled triangle-free graph counts for large n](partials/audit-a6-triangle-free-eventual-unimodality/PROOF.md) | A.A6 | ⚙️ | [✓](review/reports/audit-a6.md#5-prior-work) |
-| **345.** | [Zero-total forms: existence criterion and sharp divisor](projects/sarkozy-sos-problem-7-1/01-ordered-total-zero.md) | P3b | ⚙️ | [✓](review/reports/p3b.md#5-prior-work) |
-| **348.** | [Piecewise-linear and birational rowmotion on alt ν-Tamari lattices](partials/r118-tamari-rowmotion/PROOF.md) | R118 | ⚙️ | - |
-| **349.** | [Sharp online carpooling discrepancy at all time horizons](results/analysis-probability-and-optimization/r123-online-carpooling/PROOF.md) | R123 | ⬜ | - |
-| **350.** | [The exact C₄-free extremal number on 70 vertices is 301](results/graphs-and-algorithms/wave-39-8-c4-free-extremal-70-vertices/PROOF.md) | W39.8 | ✅ | [✓](review/reports/wave-39-8.md#5-prior-work) |
-| **351.** | [Perfect matching counts modulo eight in random graphs](projects/random-matching-counts-modulo-integers/p14b-graph-matchings.md) | P14b | ⚙️ | - |
-| **352.** | [Moving averages can fail unimodality in random grid extensions](projects/linear-extensions-and-order-polytopes/p6j-moving-averages.md) | P6j | ⚙️ | - |
-| **352.** | [The probability of a prescribed antichain order in a linear extension](projects/linear-extensions-and-order-polytopes/p6h-antichain-orders.md) | P6h | ⬜ | - |
-| **354.** | [Exact invariant triangulation denominator for two regular simplexes](results/discrete-geometry-and-tilings/wave-19-1-product-simplex-exact-triangulation-denominator/PROOF.md) | W19.1 | ✅ | [✓](review/reports/wave-19-1.md#5-prior-work) |
-| **354.** | [Every exposed red cherry is optimal](results/graphs-and-algorithms/wave-54-6-convex-grabbing-greedy/PROOF.md) | W54.6 | ✅ | [✓](review/reports/wave-54-6.md#5-prior-work) |
-| **356.** | [Panzer’s two identities for Speyer polynomials of graphs](projects/speyer-g-polynomial-and-panzer-n2/p2m-panzer-identities.md) | P2m | ⚙️ | - |
-| **357.** | [Minimum monochromatic four-cycle packings at even plane orders](partials/wave-7-1-monochromatic-c4-exact-even-plane-orders/PROOF.md) | W7.1 | ⚙️ | [✓](review/reports/wave-7-1.md#5-prior-work) |
-| **357.** | [Exact quadratic Steiner sparsifiers at bounded treewidth](partials/wave-5-7-steiner-sparsifiers-bounded-treewidth/PROOF.md) | W5.7 | ✅ | [✓](review/reports/wave-5-7.md#5-prior-work) |
-| **359.** | [Large gaps for binary quadratic forms with varying discriminant](partials/r134-gaps-for-binary-quadratic-forms/PROOF.md) | R134 | ⬜ | - |
-| **360.** | [Exact law for the number of patterns in a random permutation](results/enumerative-combinatorics/wave-24-3-random-permutation-pattern-law/PROOF.md) | W24.3 | ⚙️ | [✓](review/reports/wave-24-3.md#5-prior-work) |
-| **361.** | [Relative asymptotics for avoiding layered set partitions](results/enumerative-combinatorics/r090-layered-set-partition-avoidance/PROOF.md) | R090 | ⬜ | - |
-| **361.** | [Fluctuations of distinct palindromes and squares in random words](self-posed/r109-distinct-palindromes-and-squares/PROOF.md) | R109 | ⬜ | - |
-| **363.** | [PSD zero forcing for Steiner triple system incidence graphs](results/graphs-and-algorithms/wave-32-6-deaett-hall-steiner-psd-zero-forcing/PROOF.md) | W32.6 | ✅ | [✓](review/reports/wave-32-6.md#5-prior-work) |
-| **363.** | [Composite group counts in three dimensions](projects/colorful-convex-partitions/README.md#theorem-register) | P1b | 🖥️ | [✓](review/reports/p1b.md#5-prior-work) |
-| **363.** | [Signed lists of lengths two through four](projects/sarkozy-sos-problem-7-1/mixed-sign-arity-four.md) | P3c | ⚙️ | [✓](review/reports/p3c.md#5-prior-work) |
-| **366.** | [Draft: A common variational limit for online random-weight spanning trees](results/analysis-probability-and-optimization/r325-online-mst/PROOF.md) | R325 | 🖥️ | - |
-| **367.** | [Draft: Logarithmic counts of inequivalent convex lattice polygons](results/discrete-geometry-and-tilings/r326-arnold-lattice-polygon-constant/PROOF.md) | R326 | ⬜ | - |
-| **368.** | [Draft: Limit shapes of lattice zonotopes in arbitrary convex containers](results/discrete-geometry-and-tilings/r327-zonotope-limit-shape/PROOF.md) | R327 | ⬜ | - |
-| **369.** | [Draft: Logarithmic first-order depth for random graphs of polynomial average degree](results/graphs-and-algorithms/r328-first-order-graph-depth/PROOF.md) | R328 | ⬜ | - |
-| **370.** | [Draft: Superrecursive gaps at successive alternation levels for graph definitions](results/graphs-and-algorithms/r329-first-order-alternation-gaps/PROOF.md) | R329 | ⬜ | - |
-| **371.** | [Draft: Superrecursive first-order succinctness on subcubic planar graphs](results/graphs-and-algorithms/r330-planar-fo-succinctness/PROOF.md) | R330 | ⬜ | - |
-| **372.** | [Draft: Computing the first-order logical depth of finite graphs](results/graphs-and-algorithms/r331-luczak-logical-depth/PROOF.md) | R331 | ⬜ | - |
-| **373.** | [Draft: Sharp first-order graph description lengths with simultaneous depth and width bounds](results/graphs-and-algorithms/r332-first-order-graph-length/PROOF.md) | R332 | ⬜ | - |
-| **374.** | [Draft: Polynomial probability rates for MSO on random mappings](results/enumerative-combinatorics/r333-woods-mso-mappings/PROOF.md) | R333 | ⬜ | - |
-| **375.** | [Draft: All-order first-order probabilities for sparse relations and random maps](results/posets-and-topology/r334-lynch-extended-convergence/PROOF.md) | R334 | ⬜ | - |
-| **376.** | [Draft: Computable profiles for monadic logic on random regular graphs](results/posets-and-topology/r335-lynch-regular-mso/PROOF.md) | R335 | ⬜ | - |
-| **377.** | [Draft: A staircase of density thresholds for sparse additive subbases](self-posed/r338-sparse-subbases/PROOF.md) | R338 | ⬜ | - |
-| **378.** | [Partial draft: Prescribed representation counts in abelian groups and cancellative semigroups](partials/r341-additive-representation-profiles/PROOF.md) | R341 | ⚙️ | - |
-| **379.** | [Draft: Prescribing subtree counts in subcubic caterpillars of logarithmic order](results/graphs-and-algorithms/r266-concise-subcubic-subtrees/PROOF.md) | R266 | 🖥️ | - |
-| **380.** | [Partial draft: Canonical arithmetic from unary equicardinality on sparse random graphs](partials/r343-haber-shelah-sparse-arithmetic/PROOF.md) | R343 | ⬜ | - |
-| **381.** | [Draft: Forcing planar models in higher-memory first-order spectra](results/graphs-and-algorithms/r345-dawar-kopczynski-forced-planar-spectra/PROOF.md) | R345 | ⬜ | - |
-| **382.** | [Draft: A shy reflected Brownian coupling with no fixed rigid realization](results/analysis-probability-and-optimization/r346-shy-reflected-brownian-coupling/PROOF.md) | R346 | ⚙️ | - |
-| **383.** | [Draft: The largest nonzero level of a coprime-additive function](results/number-theory-and-additive/r270-erdos-ruzsa-sarkozy-additive-level/PROOF.md) | R270 | ⬜ | - |
-| **384.** | [Partial draft: The exact three-row Heller constant and eventual quasi-linearity of simple column counts](partials/r363-rank-three-modular-column-numbers/PROOF.md) | R363 | 🖥️ | - |
+| **293.** | [Optimal star discrepancy with Poisson correlations of every fixed order](results/number-theory-and-additive/r049-optimal-star-discrepancy-with-poisson-correlations/PROOF.md) | R049 | ⬜ | [✓](review/reports/r049.md#5-prior-work) |
+| **294.** | [The odd-cycle Ramsey number with at most two colour changes](results/graphs-and-algorithms/wave-9-6-odd-few-color-cycle-full-proof/PROOF.md) | W9.6 | ✅ | [✓](review/reports/wave-9-6.md#5-prior-work) |
+| **294.** | [Ramsey numbers for large even cycles versus even-rimmed wheels](results/graphs-and-algorithms/r051-even-cycles-versus-wheels/PROOF.md) | R051 | ⬜ | - |
+| **296.** | [New factorial growth rates for classes of permutation tuples](results/enumerative-combinatorics/r080-factorial-speeds-of-permutation-tuples/PROOF.md) | R080 | ⚙️ | - |
+| **297.** | [A Brownian limit for the crossing deficit of random tanglegrams](results/graphs-and-algorithms/r067-random-tanglegram-crossing-number/PROOF.md) | R067 | ⬜ | - |
+| **298.** | [The leading term of Johnson graph metric dimension at fixed weight](results/graphs-and-algorithms/r093-johnson-metric-dimension/PROOF.md) | R093 | ⬜ | - |
+| **299.** | [The sharp metric dimension coefficient 8/13 for Johnson triples](results/graphs-and-algorithms/wave-32-3-drera-spiga-johnson-triples/PROOF.md) | W32.3 | ✅ | [✓](review/reports/wave-32-3.md#5-prior-work) |
+| **299.** | [The least first value of a random longest increasing subsequence](results/enumerative-combinatorics/wave-36-4-lis-first-value-limit/PROOF.md) | W36.4 | 🟡 | [✓](review/reports/wave-36-4.md#5-prior-work) |
+| **301.** | [Sharp convergence rates for extreme gaps of a random walk](results/analysis-probability-and-optimization/r116-extreme-gaps-of-random-walks/PROOF.md) | R116 | ⬜ | - |
+| **302.** | [An integral test for Halton–Kronecker discrepancy](projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md) | P15d | ⬜ | - |
+| **303.** | [The maximum size of a neighbourly code and its equality cases](results/discrete-geometry-and-tilings/r105-neighbourly-codes/PROOF.md) | R105 | ⬜ | - |
+| **304.** | [One-rank verification of simplicial face vectors and bipartite independence polynomials](results/posets-and-topology/r254-simplicial-face-totals/PROOF.md) | R254 | ⚙️ | [✓](review/reports/r254.md#5-prior-work) |
+| **305.** | [Concise diagonal Kronecker coefficients](results/algebra-and-coding/r241-concise-diagonal-kronecker/PROOF.md) | R241 | 🖥️ | [✓](review/reports/r241.md#5-prior-work) |
+| **306.** | [The interval Schur conjecture fails at four colors](results/number-theory-and-additive/wave-51-7-aragao-chapman-ortega-souza-interval-schur/PROOF.md) | W51.7 | ✅ | [✓](review/reports/wave-51-7.md#5-prior-work) |
+| **307.** | [Walk ranks recover full information in Robbins’ problem](results/analysis-probability-and-optimization/r089-recovering-full-information-from-walk-ranks/PROOF.md) | R089 | ⬜ | - |
+| **308.** | [Sharp bounds for clique-intersecting uniform hypergraphs](results/posets-and-topology/r075-clique-intersecting-hypergraphs/PROOF.md) | R075 | ⚙️ | - |
+| **308.** | [Typical discrepancy of polynomial lattices with arbitrary monic moduli](projects/discrepancy-of-digital-and-hybrid-sequences/p15b-polynomial-lattices.md) | P15b | ⚙️ | [✓](review/reports/r096.md#5-prior-work) |
+| **310.** | [Integer realizations of sumset-intersection spectra containing 1](results/number-theory-and-additive/wave-55-6-arbitrary-sumset-intersection-spectra-in-z/PROOF.md) | W55.6 | ✅ | [✓](review/reports/wave-55-6.md#5-prior-work) |
+| **311.** | [Concise numbers of labeled graph realizations](results/enumerative-combinatorics/r239-concise-degree-sequences/PROOF.md) | R239 | ⚙️ | [✓](review/reports/r239.md#5-prior-work) |
+| **312.** | [Concise Littlewood–Richardson coefficients](results/algebra-and-coding/r240-concise-littlewood-richardson/PROOF.md) | R240 | ⚙️ | [✓](review/reports/r240.md#5-prior-work) |
+| **313.** | [Counting linear extensions of high-dimensional grids](projects/linear-extensions-and-order-polytopes/p6i-grid-orders.md) | P6i | ⚙️ | - |
+| **314.** | [Sharp expansion bounds for short affine maps on a prime field](results/algebra-and-coding/r087-affine-expansion-on-a-prime-field/PROOF.md) | R087 | ⬜ | [✓](review/reports/r087.md#5-prior-work) |
+| **315.** | [Nonpolytopality of Novik–Zheng Λ spheres beyond the cross-polytope](results/posets-and-topology/wave-14-4-lambda-sphere-nonpolytopality/PROOF.md) | W14.4 | ✅ | [✓](review/reports/wave-14-4.md#5-prior-work) |
+| **316.** | [Sharp packing densities for higher-dimensional rooks](results/graphs-and-algorithms/r125-hypercube-rook-packings/PROOF.md) | R125 | ⬜ | - |
+| **317.** | [Riemann–Liouville persistence as the Hurst index tends to zero](projects/fractional-brownian-persistence-and-conditioning/p4k-rough-endpoint.md) | P4k | ⬜ | - |
+| **318.** | [A limit on sequential entropy arguments for union-closed sets](partials/r074-sequential-union-entropy-barrier/PROOF.md) | R074 | ⬜ | - |
+| **319.** | [Diagonal Ramsey numbers of even cycles with leaves at one vertex](results/graphs-and-algorithms/r104-even-cycles-with-leaves/PROOF.md) | R104 | ⚙️ | - |
+| **320.** | [Equality of binary linear-code weight enumerators is C_=P-complete](results/algebra-and-coding/wave-41-8-binary-weight-enumerator-equality/PROOF.md) | W41.8 | 🟡 | [✓](review/reports/wave-41-8.md#5-prior-work) |
+| **320.** | [A negative answer to Elizalde–Noy Question 7.2](results/enumerative-combinatorics/wave-5-6-consecutive-avoidance-not-entire/PROOF.md) | W5.6 | ✅ | [✓](review/reports/wave-5-6.md#5-prior-work) |
+| **320.** | [Exact minimum degree-six monomial covers for every n](results/discrete-geometry-and-tilings/audit-2-3-sextic-minimum-monomial-covers/PROOF.md) | A.2.3 | ✅ | [✓](review/reports/audit-2-3.md#5-prior-work) |
+| **323.** | [Sharp product bounds for constant weighted cross-intersections](self-posed/r136-weighted-constant-cross-intersections/PROOF.md) | R136 | 🖥️ | [✓](review/PRIOR-WORK.md#novelty-r136) |
+| **324.** | [Prime-support deletion thresholds near full density](projects/prime-supports-and-deletion-thresholds/p16b-deletion-thresholds.md) | P16b | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p16b) |
+| **325.** | [Packing disjoint Cayley trees at positive density](results/graphs-and-algorithms/r101-cayley-tree-packings/PROOF.md) | R101 | ⚙️ | - |
+| **326.** | [Speyer’s nominal penultimate coefficient in every rank](projects/speyer-g-polynomial-and-panzer-n2/proofs/penultimate.md) | P2b | ✅ | [✓](review/reports/p2b.md#5-prior-work) |
+| **327.** | [A sharper diagonal Ramsey bound for wheels with even rims](partials/r095-diagonal-wheel-ramsey-bound/PROOF.md) | R095 | ⬜ | - |
+| **328.** | [Large chip-firing periods from one or two reversed arcs](results/graphs-and-algorithms/r119-chip-firing-maximum-periods/PROOF.md) | R119 | ⚙️ | - |
+| **328.** | [Sharp local coplanarity bounds at points of definite curvature](projects/coplanarity-on-smooth-manifolds/p13c-definite-curvature.md) | P13c | ⬜ | [✓](review/reports/r110.md#5-prior-work) |
+| **330.** | [Sharp asymptotics for batch codes with a fixed excess of items](results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/PROOF.md) | R100 | ⚙️ | - |
+| **331.** | [Exact onset of root-count stabilization for monic p-adic polynomials](results/algebra-and-coding/audit-a3-monic-padic-root-stabilization/PROOF.md) | A.A3 | ✅ | [✓](review/reports/audit-a3.md#5-prior-work) |
+| **331.** | [The zero-radius forest theorem and an exact singleton law](results/analysis-probability-and-optimization/wave-51-2-berzunza-ojeda-janson-zero-radius-forests/PROOF.md) | W51.2 | ✅ | [✓](review/reports/wave-51-2.md#5-prior-work) |
+| **333.** | [A subquadratic construction for integer sumset races](partials/r120-sumset-races/PROOF.md) | R120 | ⚙️ | - |
+| **334.** | [The minimum number of Eulerian orientations up to a constant factor](results/graphs-and-algorithms/r121-eulerian-orientations/PROOF.md) | R121 | ⬜ | - |
+| **335.** | [Optimal nonadaptive sign measurements on the folded cube](partials/r130-folded-cube-measurements/PROOF.md) | R130 | ⚙️ | - |
+| **336.** | [Nonrepetitive chromatic roots are dense in the complex plane](results/graphs-and-algorithms/r066-nonrepetitive-chromatic-roots/PROOF.md) | R066 | ⬜ | - |
+| **337.** | [Three triangle densities at the Edwards book threshold](projects/extremal-booksize/p7i-triangle-densities.md) | P7i | ⚙️ | - |
+| **338.** | [A diameter bound for multicolored Sperner simplices](results/posets-and-topology/wave-4-5-sperner-multicolor-proof/PROOF.md) | W4.5 | ✅ | [✓](review/reports/wave-4-5.md#5-prior-work) |
+| **338.** | [Planar drawings can require arbitrarily many disjoint convex curves](results/discrete-geometry-and-tilings/wave-15-7-disjoint-convex-curve-support/PROOF.md) | W15.7 | ⚙️ | [✓](review/reports/wave-15-7.md#5-prior-work) |
+| **338.** | [Ku’s grid-density conjectures and a torus counterexample](results/discrete-geometry-and-tilings/wave-20-8-monochromatic-grid-density-conjectures/PROOF.md) | W20.8 | 🟡 | [✓](review/reports/wave-20-8.md#5-prior-work) |
+| **341.** | [Small balls and no large anticomplete pairs in vertex-transitive graphs](results/graphs-and-algorithms/r103-small-balls-in-vertex-transitive-graphs/PROOF.md) | R103 | ⬜ | - |
+| **342.** | [A parity gap for triangle-free multiple covers at the zero-rate threshold](partials/r073-triangle-free-multiple-covers/PROOF.md) | R073 | ⚙️ | - |
+| **343.** | [Counting minimal strong digraphs through the linear term](partials/r088-minimal-strong-digraphs/PROOF.md) | R088 | ⚙️ | - |
+| **343.** | [The extremal tanglegram crossing deficit is linear at every size](results/graphs-and-algorithms/r069-extremal-tanglegrams/PROOF.md) | R069 | ⬜ | - |
+| **345.** | [The exponential growth constant for random interval orders](projects/linear-extensions-and-order-polytopes/p6g-interval-orders.md) | P6g | ⬜ | - |
+| **346.** | [Exponential growth of cyclic reverse layered permutations](results/enumerative-combinatorics/r117-cyclic-pattern-avoidance/PROOF.md) | R117 | 🖥️ | - |
+| **347.** | [Persistence of a positive majority of Brownian particles](projects/brownian-ranks-and-first-passage/p10f-majority.md) | P10f | ⬜ | - |
+| **348.** | [Sharp simultaneous Ehrhart lower bounds in high dimensions](partials/audit-b10-tsuchiya-ehrhart-simultaneous-asymptotic/PROOF.md) | A.B10 | ⚙️ | [✓](review/reports/audit-b10.md#5-prior-work) |
+| **348.** | [Strict unimodality of labelled triangle-free graph counts for large n](partials/audit-a6-triangle-free-eventual-unimodality/PROOF.md) | A.A6 | ⚙️ | [✓](review/reports/audit-a6.md#5-prior-work) |
+| **348.** | [Zero-total forms: existence criterion and sharp divisor](projects/sarkozy-sos-problem-7-1/01-ordered-total-zero.md) | P3b | ⚙️ | [✓](review/reports/p3b.md#5-prior-work) |
+| **351.** | [Piecewise-linear and birational rowmotion on alt ν-Tamari lattices](partials/r118-tamari-rowmotion/PROOF.md) | R118 | ⚙️ | - |
+| **352.** | [Sharp online carpooling discrepancy at all time horizons](results/analysis-probability-and-optimization/r123-online-carpooling/PROOF.md) | R123 | ⬜ | - |
+| **353.** | [The exact C₄-free extremal number on 70 vertices is 301](results/graphs-and-algorithms/wave-39-8-c4-free-extremal-70-vertices/PROOF.md) | W39.8 | ✅ | [✓](review/reports/wave-39-8.md#5-prior-work) |
+| **354.** | [Perfect matching counts modulo eight in random graphs](projects/random-matching-counts-modulo-integers/p14b-graph-matchings.md) | P14b | ⚙️ | - |
+| **355.** | [Moving averages can fail unimodality in random grid extensions](projects/linear-extensions-and-order-polytopes/p6j-moving-averages.md) | P6j | ⚙️ | - |
+| **355.** | [The probability of a prescribed antichain order in a linear extension](projects/linear-extensions-and-order-polytopes/p6h-antichain-orders.md) | P6h | ⬜ | - |
+| **357.** | [Exact invariant triangulation denominator for two regular simplexes](results/discrete-geometry-and-tilings/wave-19-1-product-simplex-exact-triangulation-denominator/PROOF.md) | W19.1 | ✅ | [✓](review/reports/wave-19-1.md#5-prior-work) |
+| **357.** | [Every exposed red cherry is optimal](results/graphs-and-algorithms/wave-54-6-convex-grabbing-greedy/PROOF.md) | W54.6 | ✅ | [✓](review/reports/wave-54-6.md#5-prior-work) |
+| **359.** | [Panzer’s two identities for Speyer polynomials of graphs](projects/speyer-g-polynomial-and-panzer-n2/p2m-panzer-identities.md) | P2m | ⚙️ | - |
+| **360.** | [Minimum monochromatic four-cycle packings at even plane orders](partials/wave-7-1-monochromatic-c4-exact-even-plane-orders/PROOF.md) | W7.1 | ⚙️ | [✓](review/reports/wave-7-1.md#5-prior-work) |
+| **360.** | [Exact quadratic Steiner sparsifiers at bounded treewidth](partials/wave-5-7-steiner-sparsifiers-bounded-treewidth/PROOF.md) | W5.7 | ✅ | [✓](review/reports/wave-5-7.md#5-prior-work) |
+| **362.** | [Large gaps for binary quadratic forms with varying discriminant](partials/r134-gaps-for-binary-quadratic-forms/PROOF.md) | R134 | ⬜ | - |
+| **363.** | [Exact law for the number of patterns in a random permutation](results/enumerative-combinatorics/wave-24-3-random-permutation-pattern-law/PROOF.md) | W24.3 | ⚙️ | [✓](review/reports/wave-24-3.md#5-prior-work) |
+| **364.** | [Relative asymptotics for avoiding layered set partitions](results/enumerative-combinatorics/r090-layered-set-partition-avoidance/PROOF.md) | R090 | ⬜ | - |
+| **364.** | [Fluctuations of distinct palindromes and squares in random words](self-posed/r109-distinct-palindromes-and-squares/PROOF.md) | R109 | ⬜ | - |
+| **366.** | [PSD zero forcing for Steiner triple system incidence graphs](results/graphs-and-algorithms/wave-32-6-deaett-hall-steiner-psd-zero-forcing/PROOF.md) | W32.6 | ✅ | [✓](review/reports/wave-32-6.md#5-prior-work) |
+| **366.** | [Composite group counts in three dimensions](projects/colorful-convex-partitions/README.md#theorem-register) | P1b | 🖥️ | [✓](review/reports/p1b.md#5-prior-work) |
+| **366.** | [Signed lists of lengths two through four](projects/sarkozy-sos-problem-7-1/mixed-sign-arity-four.md) | P3c | ⚙️ | [✓](review/reports/p3c.md#5-prior-work) |
+| **369.** | [Draft: A common variational limit for online random-weight spanning trees](results/analysis-probability-and-optimization/r325-online-mst/PROOF.md) | R325 | 🖥️ | - |
+| **370.** | [Draft: Logarithmic counts of inequivalent convex lattice polygons](results/discrete-geometry-and-tilings/r326-arnold-lattice-polygon-constant/PROOF.md) | R326 | ⬜ | - |
+| **371.** | [Draft: Limit shapes of lattice zonotopes in arbitrary convex containers](results/discrete-geometry-and-tilings/r327-zonotope-limit-shape/PROOF.md) | R327 | ⬜ | - |
+| **372.** | [Draft: Logarithmic first-order depth for random graphs of polynomial average degree](results/graphs-and-algorithms/r328-first-order-graph-depth/PROOF.md) | R328 | ⬜ | - |
+| **373.** | [Draft: Superrecursive gaps at successive alternation levels for graph definitions](results/graphs-and-algorithms/r329-first-order-alternation-gaps/PROOF.md) | R329 | ⬜ | - |
+| **374.** | [Draft: Superrecursive first-order succinctness on subcubic planar graphs](results/graphs-and-algorithms/r330-planar-fo-succinctness/PROOF.md) | R330 | ⬜ | - |
+| **375.** | [Draft: Computing the first-order logical depth of finite graphs](results/graphs-and-algorithms/r331-luczak-logical-depth/PROOF.md) | R331 | ⬜ | - |
+| **376.** | [Draft: Sharp first-order graph description lengths with simultaneous depth and width bounds](results/graphs-and-algorithms/r332-first-order-graph-length/PROOF.md) | R332 | ⬜ | - |
+| **377.** | [Draft: Polynomial probability rates for MSO on random mappings](results/enumerative-combinatorics/r333-woods-mso-mappings/PROOF.md) | R333 | ⬜ | - |
+| **378.** | [Draft: All-order first-order probabilities for sparse relations and random maps](results/posets-and-topology/r334-lynch-extended-convergence/PROOF.md) | R334 | ⬜ | - |
+| **379.** | [Draft: Computable profiles for monadic logic on random regular graphs](results/posets-and-topology/r335-lynch-regular-mso/PROOF.md) | R335 | ⬜ | - |
+| **380.** | [Draft: A staircase of density thresholds for sparse additive subbases](self-posed/r338-sparse-subbases/PROOF.md) | R338 | ⬜ | - |
+| **381.** | [Partial draft: Prescribed representation counts in abelian groups and cancellative semigroups](partials/r341-additive-representation-profiles/PROOF.md) | R341 | ⚙️ | - |
+| **382.** | [Draft: Prescribing subtree counts in subcubic caterpillars of logarithmic order](results/graphs-and-algorithms/r266-concise-subcubic-subtrees/PROOF.md) | R266 | 🖥️ | - |
+| **383.** | [Partial draft: Canonical arithmetic from unary equicardinality on sparse random graphs](partials/r343-haber-shelah-sparse-arithmetic/PROOF.md) | R343 | ⬜ | - |
+| **384.** | [Draft: Forcing planar models in higher-memory first-order spectra](results/graphs-and-algorithms/r345-dawar-kopczynski-forced-planar-spectra/PROOF.md) | R345 | ⬜ | - |
+| **385.** | [Draft: A shy reflected Brownian coupling with no fixed rigid realization](results/analysis-probability-and-optimization/r346-shy-reflected-brownian-coupling/PROOF.md) | R346 | ⚙️ | - |
+| **386.** | [Draft: The largest nonzero level of a coprime-additive function](results/number-theory-and-additive/r270-erdos-ruzsa-sarkozy-additive-level/PROOF.md) | R270 | ⬜ | - |
+| **387.** | [Partial draft: The exact three-row Heller constant and eventual quasi-linearity of simple column counts](partials/r363-rank-three-modular-column-numbers/PROOF.md) | R363 | 🖥️ | - |
 | | <a name="t6-strong-general-results"></a>**Tier 6. Strong general results** (86) | | | |
-| **385.** | [Every K2,3-free graph with a medico vertex is a partial cube](results/graphs-and-algorithms/wave-27-8-k-median-partial-cube-embedding/PROOF.md) | W27.8 | ✅ | [✓](review/reports/wave-27-8.md#5-prior-work) |
-| **385.** | [Classifying triplets in random ordered hypermatchings](results/graphs-and-algorithms/wave-51-6-dudek-grytczuk-przybylo-rucinski-nonharmonious-triples/PROOF.md) | W51.6 | ⬜ | [✓](review/reports/wave-51-6.md#5-prior-work) |
-| **387.** | [Sharp discrepancy bounds for binary nested perfect necklaces](projects/discrepancy-of-digital-and-hybrid-sequences/p15f-perfect-necklaces.md) | P15f | ⬜ | - |
-| **388.** | [Periodic asymptotics for invariant sets of Ewens permutations](results/enumerative-combinatorics/r131-ewens-invariant-sets/PROOF.md) | R131 | ⬜ | - |
-| **389.** | [Quadratic failure near the symmetric rendezvous threshold](partials/r122-symmetric-rendezvous-at-the-deadline/PROOF.md) | R122 | ⬜ | [✓](review/reports/r122.md#5-prior-work) |
-| **390.** | [Negative coefficients for m > 4 in Andrews–El Bachraoui Problem 1](results/number-theory-and-additive/audit-1-1-andrews-el-bachraoui-open-problem-1/PROOF.md) | A.1.1 | 🟢 | [✓](review/reports/audit-1-1.md#5-prior-work) |
-| **391.** | [Intersections containing translates with logarithmic separation](partials/r111-separated-translates/PROOF.md) | R111 | ⬜ | - |
-| **392.** | [Extremal graphs for weighted adjacency spread](results/graphs-and-algorithms/r112-weighted-adjacency-spread/PROOF.md) | R112 | 🖥️ | - |
-| **393.** | [Minimum clumsy-packing density for connected mixed palettes](results/discrete-geometry-and-tilings/audit-a4-connected-clumsy-palette-density/PROOF.md) | A.A4 | ✅ | [✓](review/reports/audit-a4.md#5-prior-work) |
-| **393.** | [Manin matrix varieties are reducible and not Cohen–Macaulay](results/algebra-and-coding/wave-36-1-manin-variety-two-components/PROOF.md) | W36.1 | ⚙️ | [✓](review/reports/wave-36-1.md#5-prior-work) |
-| **395.** | [Algebraic independence of limiting border probabilities for words](self-posed/r149-border-probabilities/PROOF.md) | R149 | ⚙️ | - |
-| **396.** | [Uniform metric bounds for quadratic discrepancy in fixed dimension](partials/r141-metric-quadratic-discrepancy/PROOF.md) | R141 | ⬜ | - |
-| **397.** | [Escape from singularity in the incremental random-matrix walk](results/analysis-probability-and-optimization/wave-42-2-random-matrix-walk-singularity/PROOF.md) | W42.2 | ⚙️ | [✓](review/reports/wave-42-2.md#5-prior-work) |
-| **397.** | [Counterexamples to the normalized curvature–diameter conjecture](results/graphs-and-algorithms/wave-2-5-curvature-counterexample-hypercube-blowups/PROOF.md) | W2.5 | ✅ | [✓](review/reports/wave-2-5.md#5-prior-work) |
-| **397.** | [Unweighted determinant minors fail the Sperner property](results/posets-and-topology/audit-d7-determinant-sperner-mo288872/PROOF.md) | A.D7 | ✅ | [✓](review/reports/audit-d7.md#5-prior-work) |
-| **400.** | [From expected prefix discrepancy to terminal failure probabilities](results/analysis-probability-and-optimization/r124-terminal-discrepancy/PROOF.md) | R124 | ⬜ | - |
-| **401.** | [A sphere whose canonical 2-stacked filling is not a topological ball](results/posets-and-topology/wave-3-8-stacked-filling-double-suspension-counterexample/PROOF.md) | W3.8 | ⬜ | [✓](review/reports/wave-3-8.md#5-prior-work) |
-| **401.** | [Exact positions of the unique Erdős–Szekeres subsequence](results/enumerative-combinatorics/wave-45-3-unique-erdos-szekeres-positions/PROOF.md) | W45.3 | ✅ | [✓](review/reports/wave-45-3.md#5-prior-work) |
-| **401.** | [The binomial-basis coefficients of nested binomials are log-concave](results/enumerative-combinatorics/wave-59-2-nested-binomial-log-concavity/PROOF.md) | W59.2 | ✅ | [✓](review/reports/wave-59-2.md#5-prior-work) |
-| **404.** | [Sharp simplex covering with collinear interior points and a weighted projection counterexample](results/discrete-geometry-and-tilings/r236-css-simplex-covering/PROOF.md) | R236 | ⬜ | [✓](review/reports/r236.md#5-prior-work) |
-| **405.** | [Sharp bounds for disjoint coverings with one repeated modulus](results/number-theory-and-additive/r142-one-repeated-modulus/PROOF.md) | R142 | ⚙️ | [✓](review/reports/r142.md#5-prior-work) |
-| **406.** | [The unrestricted inducibility of Q4 is 1/2](results/graphs-and-algorithms/wave-4-3-q4-unrestricted-inducibility/PROOF.md) | W4.3 | ✅ | [✓](review/reports/wave-4-3.md#5-prior-work) |
-| **406.** | [The escaping local limits of every Fermat spiral](results/discrete-geometry-and-tilings/wave-14-2-fermat-spiral-chabauty-limits/PROOF.md) | W14.2 | ⚙️ | [✓](review/reports/wave-14-2.md#5-prior-work) |
-| **406.** | [Simple adjacency spectrum of Feigenbaum graphs at all levels n >= 2](results/graphs-and-algorithms/audit-2-5-feigenbaum-simple-spectrum/PROOF.md) | A.2.5 | ✅ | [✓](review/reports/audit-2-5.md#5-prior-work) |
-| **409.** | [Divergence rates for optimal expected rank loss in secretary problems](self-posed/r145-divergence-rates-for-secretary-losses/PROOF.md) | R145 | ⬜ | - |
-| **410.** | [Microscopic Poisson statistics can miss anomalies at larger scales](results/number-theory-and-additive/r144-inhomogeneous-poisson-correlations/PROOF.md) | R144 | ⬜ | [✓](review/reports/r144.md#5-prior-work) |
-| **411.** | [Arithmetic-free quartic threshold for Wilf (draft)](partials/wave-1-5-wilf-quartic-bound-draft/PROOF.md) | W1.5 | ⬜ | [✓](review/reports/wave-1-5.md#5-prior-work) |
-| **411.** | [Clustered-majority theorem](projects/colorful-convex-partitions/01-clustered-majority.md) | P1d | ⚙️ | [✓](review/reports/p1d.md#5-prior-work) |
-| **413.** | [Real-rooted descents of (n−4)-stack-sortable permutations](results/enumerative-combinatorics/wave-56-7-real-rooted-n-minus-4-stack-sortable/PROOF.md) | W56.7 | ✅ | [✓](review/reports/wave-56-7.md#5-prior-work) |
-| **414.** | [SOS-hyperbolicity of derivatives of definite symmetric pencils](self-posed/r129-directional-hermite-matrices/PROOF.md) | R129 | ⬜ | - |
-| **415.** | [Two asymptotic regimes for Stanley’s alternating-block subsequences](results/analysis-probability-and-optimization/wave-60-7-mo210098-stanley-crossover/PROOF.md) | W60.7 | ⚙️ | [✓](review/reports/wave-60-7.md#5-prior-work) |
-| **416.** | [Improved discrepancy bounds for Hammersley–lattice point sets](projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md#5-a-finite-corollary) | P15e | ⬜ | - |
-| **417.** | [No uniform single-direction recurrence for the LIS array](results/enumerative-combinatorics/wave-53-7-lis-bivariate-nonholonomic/PROOF.md) | W53.7 | ⬜ | [✓](review/reports/wave-53-7.md#5-prior-work) |
-| **417.** | [The sharp constant 81215/144144 for closed-neighborhood maxima](self-posed/audit-c3-closed-neighborhood-maxima-sharp-constant/PROOF.md) | A.C3 | ✅ | [✓](review/reports/audit-c3.md#5-prior-work) |
-| **419.** | [Strict log-concavity across the seaweed index range for large sizes](partials/r148-seaweed-log-concavity/PROOF.md) | R148 | ⚙️ | - |
-| **420.** | [Sharp intersection bounds for typical uniform hypergraph targets](self-posed/r128-typical-hypergraph-targets/PROOF.md) | R128 | ⬜ | - |
-| **421.** | [The sharp worst-case norm of a compressed random permutation](results/analysis-probability-and-optimization/wave-42-6-random-permutation-compression/PROOF.md) | W42.6 | ✅ | [✓](review/reports/wave-42-6.md#5-prior-work) |
-| **421.** | [A uniform additive constant in online component stopping on trees](results/graphs-and-algorithms/wave-32-7-lason-online-tree-components-constant/PROOF.md) | W32.7 | ⬜ | [✓](review/reports/wave-32-7.md#5-prior-work) |
-| **421.** | [Log-free bounds for the diameter of sumset races](partials/audit-b8-sumset-race-diameter-bounds/PROOF.md) | A.B8 | ⬜ | [✓](review/reports/audit-b8.md#5-prior-work) |
-| **421.** | [Low-rank Speyer positivity through five; cubic through six](projects/speyer-g-polynomial-and-panzer-n2/proofs/low-rank.md) | P2c | ✅ | [✓](review/reports/p2c.md#5-prior-work) |
-| **425.** | [The Feigenbaum empirical spectral distribution has a continuous limit](results/graphs-and-algorithms/wave-11-f-feigenbaum-spectral-limit/PROOF.md) | W11.F | ✅ | [✓](review/reports/wave-11-f.md#5-prior-work) |
-| **425.** | [The leading logarithm of the number of minimally strong digraphs](partials/wave-46-8-minimally-strong-digraph-log-asymptotics/PROOF.md) | W46.8 | ⚙️ | [✓](review/reports/wave-46-8.md#5-prior-work) |
-| **425.** | [First-cut obstructions for colorful convex partitions](projects/colorful-convex-partitions/06-three-group-obstruction-and-dimension-lift.md) | P1c | 🖥️ | [✓](review/reports/p1c.md#5-prior-work) |
-| **428.** | [The optimal symmetric rendezvous curve for deadlines just above one](partials/r132-first-interval-above-one-in-symmetric-rendezvous/PROOF.md) | R132 | ⬜ | [✓](review/reports/r132.md#5-prior-work) |
-| **429.** | [Exact covering numbers for subspaces meeting a fixed flat](partials/r154-covering-subspaces-meeting-a-fixed-flat/PROOF.md) | R154 | ⬜ | - |
-| **430.** | [Exact planar specialty for every exceptional edge count](results/graphs-and-algorithms/wave-45-5-planar-specialty-question-24/PROOF.md) | W45.5 | 🟢 | [✓](review/reports/wave-45-5.md#5-prior-work) |
-| **431.** | [Avoiding abstract squares with planar constraint graphs](results/enumerative-combinatorics/wave-51-3-grytczuk-pawlik-pleszczynski-planar-abstract-squares/PROOF.md) | W51.3 | ⚙️ | [✓](review/reports/wave-51-3.md#5-prior-work) |
-| **432.** | [Carousel tournament inducibility within a universal factor](partials/r127-carousel-tournaments/PROOF.md) | R127 | ⬜ | - |
-| **433.** | [The exact six-point lattice Helly number in every dimension](projects/quantitative-helly-numbers/p9c-six-points.md) | P9c | 🖥️ | - |
-| **434.** | [A classification and character formula for the anchored factorizations](results/algebra-and-coding/wave-60-6-mo228710-anchored-factorizations/PROOF.md) | W60.6 | 🟡 | [✓](review/reports/wave-60-6.md#5-prior-work) |
-| **434.** | [Minimum spanning-tree leaf covers via separator coloring](results/graphs-and-algorithms/wave-45-8-spanning-tree-leaf-cover/PROOF.md) | W45.8 | ⚙️ | [✓](review/reports/wave-45-8.md#5-prior-work) |
-| **434.** | [A criterion for all triples of prefix reversals](results/enumerative-combinatorics/wave-16-2-pancake-prefix-reversal-full-test/PROOF.md) | W16.2 | 🟡 | [✓](review/reports/wave-16-2.md#5-prior-work) |
-| **434.** | [The sharp one-third translate packing bound for solvable groups](self-posed/wave-42-1-prescribed-size-solvable-group-tiling/PROOF.md) | W42.1 | ✅ | [✓](review/reports/wave-42-1.md#5-prior-work) |
-| **438.** | [The limiting law of a random binary permanent modulo eight](projects/random-matching-counts-modulo-integers/p14c-binary-permanent.md) | P14c | ⬜ | - |
-| **439.** | [Mixed-sign existence criteria in arbitrary arity](projects/sarkozy-sos-problem-7-1/05-signed-families.md) | P3d | ⚙️ | [✓](review/reports/p3d.md#5-prior-work) |
-| **439.** | [Panzer’s second invariant for three graph families](projects/speyer-g-polynomial-and-panzer-n2/proofs/panzer-n2.md) | P2d | 🖥️ | [✓](review/reports/p2d.md#5-prior-work) |
-| **439.** | [Clone-block, terminal-block and ordinary-flat identities](projects/speyer-g-polynomial-and-panzer-n2/proofs/clone-recursion.md) | P2e | ⚙️ | [✓](review/reports/p2e.md#5-prior-work) |
-| **442.** | [Twelve edge deletions at the spectral Moore bipartiteness threshold](partials/r151-spectral-moore-transition/PROOF.md) | R151 | ⬜ | - |
-| **443.** | [Computing limiting values in symmetric rendezvous](partials/r158-rendezvous-strategy-compression/PROOF.md) | R158 | ⬜ | - |
-| **444.** | [Minimum bases and extremizers for coloopless paving matroids](self-posed/wave-49-1-coloopless-paving-extremal-bases/PROOF.md) | W49.1 | ✅ | [✓](review/reports/wave-49-1.md#5-prior-work) |
-| **445.** | [Prime-power colorful partitions by splitting a color into digit packets](projects/colorful-convex-partitions/p1g-prime-power-partitions.md) | P1g | ⬜ | - |
-| **446.** | [Two-clique-coloring one-bend grid paths is NP-complete](results/graphs-and-algorithms/r161-clique-coloring-one-bend-grid-paths/PROOF.md) | R161 | ⚙️ | - |
-| **447.** | [Chu proof packet: precise combined scope](results/number-theory-and-additive/wave-2-1-chu-scope-audit/PROOF.md) | W2.1 | ⬜ | [✓](review/reports/wave-2-1.md#5-prior-work) |
-| **447.** | [A uniform genus bound for deformed monotone Hurwitz interlacing](partials/wave-16-6-monotone-hurwitz-uniform-genus/PROOF.md) | W16.6 | ⚙️ | [✓](review/reports/wave-16-6.md#5-prior-work) |
-| **449.** | [An invertible bipartite graph whose permanent resists one edit](results/algebra-and-coding/wave-10-4-dense-permanent-one-edit-counterexample/PROOF.md) | W10.4 | ✅ | [✓](review/reports/wave-10-4.md#5-prior-work) |
-| **450.** | [Partial draft: Exceptional slopes for prime pairs on irrational lines](partials/r339-prime-pairs-irrational-lines/PROOF.md) | R339 | ⬜ | - |
-| **451.** | [Partial draft: The secondary exponent in Erdős’s cofactor problem](partials/r340-cofactor-secondary-exponent/PROOF.md) | R340 | ⬜ | - |
-| **452.** | [Draft: Independent-set counts of caterpillars have density zero](results/graphs-and-algorithms/r267-caterpillar-independent-set-density/PROOF.md) | R267 | ⚙️ | - |
-| **453.** | [Partial draft: A uniform upper exponent for coprime consecutive divisor pairs](partials/r344-coprime-divisor-pairs-upper/PROOF.md) | R344 | ⬜ | - |
-| **454.** | [Partial draft: Uniform hypergraph colorings with fixed additive slack](partials/r348-raigorodskii-fixed-slack-colorings/PROOF.md) | R348 | ⚙️ | - |
-| **455.** | [Partial draft: An initial interval of absolute tournament Pfaffians](partials/r349-seidel-tournament-pfaffians/PROOF.md) | R349 | ⚙️ | - |
-| **456.** | [Draft: Three congruent ellipsoids obstruct simultaneous lattice translation](results/discrete-geometry-and-tilings/r352-malikiosis-simultaneous-translations/PROOF.md) | R352 | ⬜ | - |
-| **457.** | [Partial draft: A power gain in the representation excess of square complements](partials/r353-square-complement-excess/PROOF.md) | R353 | ⚙️ | - |
-| **458.** | [Draft: Maximal failure of total-variation convergence in a stable two-server queue](results/analysis-probability-and-optimization/r354-fcfs-foss-total-variation/PROOF.md) | R354 | ⬜ | - |
-| **459.** | [Partial draft: The sharp load-only guarantee for joining the shortest queue](partials/r355-foss-jsq/PROOF.md) | R355 | ⚙️ | - |
-| **460.** | [Draft: The sharp asymptotic price of Haar seeding for growing random balls](results/analysis-probability-and-optimization/r356-aldous-growing-balls-haar/PROOF.md) | R356 | ⬜ | - |
-| **461.** | [Sharp concentration at every minimizing law for growing random balls](results/analysis-probability-and-optimization/r357-aldous-optimal-seed-concentration/PROOF.md) | R357 | ⬜ | [✓](review/reports/r357.md#5-prior-work) |
-| **462.** | [Draft: A minimal prime graph with nonminimal prime age](results/posets-and-topology/r358-oudrar-pouzet-zaguia-singular-prime/PROOF.md) | R358 | ⬜ | - |
-| **463.** | [Partial draft: Moments below 4.1 for gaps between squarefree numbers](partials/r359-squarefree-gap-moments/PROOF.md) | R359 | ⬜ | - |
-| **464.** | [Draft: A restricted Johnson–Mehl cover-time law for rectangular boxes](results/analysis-probability-and-optimization/r360-restricted-johnson-mehl-box/PROOF.md) | R360 | ⬜ | - |
-| **465.** | [Draft: A finite rational construction of lattice completions](results/discrete-geometry-and-tilings/r362-codenotti-freyer-lattice-completion/PROOF.md) | R362 | ⬜ | - |
-| **466.** | [Partial draft: Universal lattice-point enlargements in the plane and finite bounds in higher dimensions](partials/r364-betke-wills-enlargements/PROOF.md) | R364 | ⬜ | - |
-| **467.** | [Partial draft: Regular variation for harmonic equal-LCM avoidance](partials/r365-equal-lcm-regular-variation/PROOF.md) | R365 | ⬜ | - |
-| **468.** | [Draft: Power costs and start-up losses in fully dynamic matching on the line](results/analysis-probability-and-optimization/r366-dynamic-spatial-matching-powers/PROOF.md) | R366 | ⬜ | - |
-| **469.** | [Draft: Two-colour well-quasi-ordering without heredity](results/graphs-and-algorithms/r367-nonhereditary-two-colour-wqo/PROOF.md) | R367 | ⬜ | - |
-| **470.** | [Partial draft: Blumenthal rigidity at unramified endpoints and under double transitivity](partials/r395-blumenthal-maximum-modulus/PROOF.md) | R395 | ⬜ | - |
+| **388.** | [Every K2,3-free graph with a medico vertex is a partial cube](results/graphs-and-algorithms/wave-27-8-k-median-partial-cube-embedding/PROOF.md) | W27.8 | ✅ | [✓](review/reports/wave-27-8.md#5-prior-work) |
+| **388.** | [Classifying triplets in random ordered hypermatchings](results/graphs-and-algorithms/wave-51-6-dudek-grytczuk-przybylo-rucinski-nonharmonious-triples/PROOF.md) | W51.6 | ⬜ | [✓](review/reports/wave-51-6.md#5-prior-work) |
+| **390.** | [Sharp discrepancy bounds for binary nested perfect necklaces](projects/discrepancy-of-digital-and-hybrid-sequences/p15f-perfect-necklaces.md) | P15f | ⬜ | - |
+| **391.** | [Periodic asymptotics for invariant sets of Ewens permutations](results/enumerative-combinatorics/r131-ewens-invariant-sets/PROOF.md) | R131 | ⬜ | - |
+| **392.** | [Quadratic failure near the symmetric rendezvous threshold](partials/r122-symmetric-rendezvous-at-the-deadline/PROOF.md) | R122 | ⬜ | [✓](review/reports/r122.md#5-prior-work) |
+| **393.** | [Negative coefficients for m > 4 in Andrews–El Bachraoui Problem 1](results/number-theory-and-additive/audit-1-1-andrews-el-bachraoui-open-problem-1/PROOF.md) | A.1.1 | 🟢 | [✓](review/reports/audit-1-1.md#5-prior-work) |
+| **394.** | [Intersections containing translates with logarithmic separation](partials/r111-separated-translates/PROOF.md) | R111 | ⬜ | - |
+| **395.** | [Extremal graphs for weighted adjacency spread](results/graphs-and-algorithms/r112-weighted-adjacency-spread/PROOF.md) | R112 | 🖥️ | - |
+| **396.** | [Minimum clumsy-packing density for connected mixed palettes](results/discrete-geometry-and-tilings/audit-a4-connected-clumsy-palette-density/PROOF.md) | A.A4 | ✅ | [✓](review/reports/audit-a4.md#5-prior-work) |
+| **396.** | [Manin matrix varieties are reducible and not Cohen–Macaulay](results/algebra-and-coding/wave-36-1-manin-variety-two-components/PROOF.md) | W36.1 | ⚙️ | [✓](review/reports/wave-36-1.md#5-prior-work) |
+| **398.** | [Algebraic independence of limiting border probabilities for words](self-posed/r149-border-probabilities/PROOF.md) | R149 | ⚙️ | - |
+| **399.** | [Uniform metric bounds for quadratic discrepancy in fixed dimension](partials/r141-metric-quadratic-discrepancy/PROOF.md) | R141 | ⬜ | - |
+| **400.** | [Escape from singularity in the incremental random-matrix walk](results/analysis-probability-and-optimization/wave-42-2-random-matrix-walk-singularity/PROOF.md) | W42.2 | ⚙️ | [✓](review/reports/wave-42-2.md#5-prior-work) |
+| **400.** | [Counterexamples to the normalized curvature–diameter conjecture](results/graphs-and-algorithms/wave-2-5-curvature-counterexample-hypercube-blowups/PROOF.md) | W2.5 | ✅ | [✓](review/reports/wave-2-5.md#5-prior-work) |
+| **400.** | [Unweighted determinant minors fail the Sperner property](results/posets-and-topology/audit-d7-determinant-sperner-mo288872/PROOF.md) | A.D7 | ✅ | [✓](review/reports/audit-d7.md#5-prior-work) |
+| **403.** | [From expected prefix discrepancy to terminal failure probabilities](results/analysis-probability-and-optimization/r124-terminal-discrepancy/PROOF.md) | R124 | ⬜ | - |
+| **404.** | [A sphere whose canonical 2-stacked filling is not a topological ball](results/posets-and-topology/wave-3-8-stacked-filling-double-suspension-counterexample/PROOF.md) | W3.8 | ⬜ | [✓](review/reports/wave-3-8.md#5-prior-work) |
+| **404.** | [Exact positions of the unique Erdős–Szekeres subsequence](results/enumerative-combinatorics/wave-45-3-unique-erdos-szekeres-positions/PROOF.md) | W45.3 | ✅ | [✓](review/reports/wave-45-3.md#5-prior-work) |
+| **404.** | [The binomial-basis coefficients of nested binomials are log-concave](results/enumerative-combinatorics/wave-59-2-nested-binomial-log-concavity/PROOF.md) | W59.2 | ✅ | [✓](review/reports/wave-59-2.md#5-prior-work) |
+| **407.** | [Sharp simplex covering with collinear interior points and a weighted projection counterexample](results/discrete-geometry-and-tilings/r236-css-simplex-covering/PROOF.md) | R236 | ⬜ | [✓](review/reports/r236.md#5-prior-work) |
+| **408.** | [Sharp bounds for disjoint coverings with one repeated modulus](results/number-theory-and-additive/r142-one-repeated-modulus/PROOF.md) | R142 | ⚙️ | [✓](review/reports/r142.md#5-prior-work) |
+| **409.** | [The unrestricted inducibility of Q4 is 1/2](results/graphs-and-algorithms/wave-4-3-q4-unrestricted-inducibility/PROOF.md) | W4.3 | ✅ | [✓](review/reports/wave-4-3.md#5-prior-work) |
+| **409.** | [The escaping local limits of every Fermat spiral](results/discrete-geometry-and-tilings/wave-14-2-fermat-spiral-chabauty-limits/PROOF.md) | W14.2 | ⚙️ | [✓](review/reports/wave-14-2.md#5-prior-work) |
+| **409.** | [Simple adjacency spectrum of Feigenbaum graphs at all levels n >= 2](results/graphs-and-algorithms/audit-2-5-feigenbaum-simple-spectrum/PROOF.md) | A.2.5 | ✅ | [✓](review/reports/audit-2-5.md#5-prior-work) |
+| **412.** | [Divergence rates for optimal expected rank loss in secretary problems](self-posed/r145-divergence-rates-for-secretary-losses/PROOF.md) | R145 | ⬜ | - |
+| **413.** | [Microscopic Poisson statistics can miss anomalies at larger scales](results/number-theory-and-additive/r144-inhomogeneous-poisson-correlations/PROOF.md) | R144 | ⬜ | [✓](review/reports/r144.md#5-prior-work) |
+| **414.** | [Arithmetic-free quartic threshold for Wilf (draft)](partials/wave-1-5-wilf-quartic-bound-draft/PROOF.md) | W1.5 | ⬜ | [✓](review/reports/wave-1-5.md#5-prior-work) |
+| **414.** | [Clustered-majority theorem](projects/colorful-convex-partitions/01-clustered-majority.md) | P1d | ⚙️ | [✓](review/reports/p1d.md#5-prior-work) |
+| **416.** | [Real-rooted descents of (n−4)-stack-sortable permutations](results/enumerative-combinatorics/wave-56-7-real-rooted-n-minus-4-stack-sortable/PROOF.md) | W56.7 | ✅ | [✓](review/reports/wave-56-7.md#5-prior-work) |
+| **417.** | [SOS-hyperbolicity of derivatives of definite symmetric pencils](self-posed/r129-directional-hermite-matrices/PROOF.md) | R129 | ⬜ | - |
+| **418.** | [Two asymptotic regimes for Stanley’s alternating-block subsequences](results/analysis-probability-and-optimization/wave-60-7-mo210098-stanley-crossover/PROOF.md) | W60.7 | ⚙️ | [✓](review/reports/wave-60-7.md#5-prior-work) |
+| **419.** | [Improved discrepancy bounds for Hammersley–lattice point sets](projects/discrepancy-of-digital-and-hybrid-sequences/p15d-p15e-hybrid-discrepancy.md#5-a-finite-corollary) | P15e | ⬜ | - |
+| **420.** | [No uniform single-direction recurrence for the LIS array](results/enumerative-combinatorics/wave-53-7-lis-bivariate-nonholonomic/PROOF.md) | W53.7 | ⬜ | [✓](review/reports/wave-53-7.md#5-prior-work) |
+| **420.** | [The sharp constant 81215/144144 for closed-neighborhood maxima](self-posed/audit-c3-closed-neighborhood-maxima-sharp-constant/PROOF.md) | A.C3 | ✅ | [✓](review/reports/audit-c3.md#5-prior-work) |
+| **422.** | [Strict log-concavity across the seaweed index range for large sizes](partials/r148-seaweed-log-concavity/PROOF.md) | R148 | ⚙️ | - |
+| **423.** | [Sharp intersection bounds for typical uniform hypergraph targets](self-posed/r128-typical-hypergraph-targets/PROOF.md) | R128 | ⬜ | - |
+| **424.** | [The sharp worst-case norm of a compressed random permutation](results/analysis-probability-and-optimization/wave-42-6-random-permutation-compression/PROOF.md) | W42.6 | ✅ | [✓](review/reports/wave-42-6.md#5-prior-work) |
+| **424.** | [A uniform additive constant in online component stopping on trees](results/graphs-and-algorithms/wave-32-7-lason-online-tree-components-constant/PROOF.md) | W32.7 | ⬜ | [✓](review/reports/wave-32-7.md#5-prior-work) |
+| **424.** | [Log-free bounds for the diameter of sumset races](partials/audit-b8-sumset-race-diameter-bounds/PROOF.md) | A.B8 | ⬜ | [✓](review/reports/audit-b8.md#5-prior-work) |
+| **424.** | [Low-rank Speyer positivity through five; cubic through six](projects/speyer-g-polynomial-and-panzer-n2/proofs/low-rank.md) | P2c | ✅ | [✓](review/reports/p2c.md#5-prior-work) |
+| **428.** | [The Feigenbaum empirical spectral distribution has a continuous limit](results/graphs-and-algorithms/wave-11-f-feigenbaum-spectral-limit/PROOF.md) | W11.F | ✅ | [✓](review/reports/wave-11-f.md#5-prior-work) |
+| **428.** | [The leading logarithm of the number of minimally strong digraphs](partials/wave-46-8-minimally-strong-digraph-log-asymptotics/PROOF.md) | W46.8 | ⚙️ | [✓](review/reports/wave-46-8.md#5-prior-work) |
+| **428.** | [First-cut obstructions for colorful convex partitions](projects/colorful-convex-partitions/06-three-group-obstruction-and-dimension-lift.md) | P1c | 🖥️ | [✓](review/reports/p1c.md#5-prior-work) |
+| **431.** | [The optimal symmetric rendezvous curve for deadlines just above one](partials/r132-first-interval-above-one-in-symmetric-rendezvous/PROOF.md) | R132 | ⬜ | [✓](review/reports/r132.md#5-prior-work) |
+| **432.** | [Exact covering numbers for subspaces meeting a fixed flat](partials/r154-covering-subspaces-meeting-a-fixed-flat/PROOF.md) | R154 | ⬜ | - |
+| **433.** | [Exact planar specialty for every exceptional edge count](results/graphs-and-algorithms/wave-45-5-planar-specialty-question-24/PROOF.md) | W45.5 | 🟢 | [✓](review/reports/wave-45-5.md#5-prior-work) |
+| **434.** | [Avoiding abstract squares with planar constraint graphs](results/enumerative-combinatorics/wave-51-3-grytczuk-pawlik-pleszczynski-planar-abstract-squares/PROOF.md) | W51.3 | ⚙️ | [✓](review/reports/wave-51-3.md#5-prior-work) |
+| **435.** | [Carousel tournament inducibility within a universal factor](partials/r127-carousel-tournaments/PROOF.md) | R127 | ⬜ | - |
+| **436.** | [The exact six-point lattice Helly number in every dimension](projects/quantitative-helly-numbers/p9c-six-points.md) | P9c | 🖥️ | - |
+| **437.** | [A classification and character formula for the anchored factorizations](results/algebra-and-coding/wave-60-6-mo228710-anchored-factorizations/PROOF.md) | W60.6 | 🟡 | [✓](review/reports/wave-60-6.md#5-prior-work) |
+| **437.** | [Minimum spanning-tree leaf covers via separator coloring](results/graphs-and-algorithms/wave-45-8-spanning-tree-leaf-cover/PROOF.md) | W45.8 | ⚙️ | [✓](review/reports/wave-45-8.md#5-prior-work) |
+| **437.** | [A criterion for all triples of prefix reversals](results/enumerative-combinatorics/wave-16-2-pancake-prefix-reversal-full-test/PROOF.md) | W16.2 | 🟡 | [✓](review/reports/wave-16-2.md#5-prior-work) |
+| **437.** | [The sharp one-third translate packing bound for solvable groups](self-posed/wave-42-1-prescribed-size-solvable-group-tiling/PROOF.md) | W42.1 | ✅ | [✓](review/reports/wave-42-1.md#5-prior-work) |
+| **441.** | [The limiting law of a random binary permanent modulo eight](projects/random-matching-counts-modulo-integers/p14c-binary-permanent.md) | P14c | ⬜ | - |
+| **442.** | [Mixed-sign existence criteria in arbitrary arity](projects/sarkozy-sos-problem-7-1/05-signed-families.md) | P3d | ⚙️ | [✓](review/reports/p3d.md#5-prior-work) |
+| **442.** | [Panzer’s second invariant for three graph families](projects/speyer-g-polynomial-and-panzer-n2/proofs/panzer-n2.md) | P2d | 🖥️ | [✓](review/reports/p2d.md#5-prior-work) |
+| **442.** | [Clone-block, terminal-block and ordinary-flat identities](projects/speyer-g-polynomial-and-panzer-n2/proofs/clone-recursion.md) | P2e | ⚙️ | [✓](review/reports/p2e.md#5-prior-work) |
+| **445.** | [Twelve edge deletions at the spectral Moore bipartiteness threshold](partials/r151-spectral-moore-transition/PROOF.md) | R151 | ⬜ | - |
+| **446.** | [Computing limiting values in symmetric rendezvous](partials/r158-rendezvous-strategy-compression/PROOF.md) | R158 | ⬜ | - |
+| **447.** | [Minimum bases and extremizers for coloopless paving matroids](self-posed/wave-49-1-coloopless-paving-extremal-bases/PROOF.md) | W49.1 | ✅ | [✓](review/reports/wave-49-1.md#5-prior-work) |
+| **448.** | [Prime-power colorful partitions by splitting a color into digit packets](projects/colorful-convex-partitions/p1g-prime-power-partitions.md) | P1g | ⬜ | - |
+| **449.** | [Two-clique-coloring one-bend grid paths is NP-complete](results/graphs-and-algorithms/r161-clique-coloring-one-bend-grid-paths/PROOF.md) | R161 | ⚙️ | - |
+| **450.** | [Chu proof packet: precise combined scope](results/number-theory-and-additive/wave-2-1-chu-scope-audit/PROOF.md) | W2.1 | ⬜ | [✓](review/reports/wave-2-1.md#5-prior-work) |
+| **450.** | [A uniform genus bound for deformed monotone Hurwitz interlacing](partials/wave-16-6-monotone-hurwitz-uniform-genus/PROOF.md) | W16.6 | ⚙️ | [✓](review/reports/wave-16-6.md#5-prior-work) |
+| **452.** | [An invertible bipartite graph whose permanent resists one edit](results/algebra-and-coding/wave-10-4-dense-permanent-one-edit-counterexample/PROOF.md) | W10.4 | ✅ | [✓](review/reports/wave-10-4.md#5-prior-work) |
+| **453.** | [Partial draft: Exceptional slopes for prime pairs on irrational lines](partials/r339-prime-pairs-irrational-lines/PROOF.md) | R339 | ⬜ | - |
+| **454.** | [Partial draft: The secondary exponent in Erdős’s cofactor problem](partials/r340-cofactor-secondary-exponent/PROOF.md) | R340 | ⬜ | - |
+| **455.** | [Draft: Independent-set counts of caterpillars have density zero](results/graphs-and-algorithms/r267-caterpillar-independent-set-density/PROOF.md) | R267 | ⚙️ | - |
+| **456.** | [Partial draft: A uniform upper exponent for coprime consecutive divisor pairs](partials/r344-coprime-divisor-pairs-upper/PROOF.md) | R344 | ⬜ | - |
+| **457.** | [Partial draft: Uniform hypergraph colorings with fixed additive slack](partials/r348-raigorodskii-fixed-slack-colorings/PROOF.md) | R348 | ⚙️ | - |
+| **458.** | [Partial draft: An initial interval of absolute tournament Pfaffians](partials/r349-seidel-tournament-pfaffians/PROOF.md) | R349 | ⚙️ | - |
+| **459.** | [Draft: Three congruent ellipsoids obstruct simultaneous lattice translation](results/discrete-geometry-and-tilings/r352-malikiosis-simultaneous-translations/PROOF.md) | R352 | ⬜ | - |
+| **460.** | [Partial draft: A power gain in the representation excess of square complements](partials/r353-square-complement-excess/PROOF.md) | R353 | ⚙️ | - |
+| **461.** | [Draft: Maximal failure of total-variation convergence in a stable two-server queue](results/analysis-probability-and-optimization/r354-fcfs-foss-total-variation/PROOF.md) | R354 | ⬜ | - |
+| **462.** | [Partial draft: The sharp load-only guarantee for joining the shortest queue](partials/r355-foss-jsq/PROOF.md) | R355 | ⚙️ | - |
+| **463.** | [Draft: The sharp asymptotic price of Haar seeding for growing random balls](results/analysis-probability-and-optimization/r356-aldous-growing-balls-haar/PROOF.md) | R356 | ⬜ | - |
+| **464.** | [Sharp concentration at every minimizing law for growing random balls](results/analysis-probability-and-optimization/r357-aldous-optimal-seed-concentration/PROOF.md) | R357 | ⬜ | [✓](review/reports/r357.md#5-prior-work) |
+| **465.** | [Draft: A minimal prime graph with nonminimal prime age](results/posets-and-topology/r358-oudrar-pouzet-zaguia-singular-prime/PROOF.md) | R358 | ⬜ | - |
+| **466.** | [Partial draft: Moments below 4.1 for gaps between squarefree numbers](partials/r359-squarefree-gap-moments/PROOF.md) | R359 | ⬜ | - |
+| **467.** | [Draft: A restricted Johnson–Mehl cover-time law for rectangular boxes](results/analysis-probability-and-optimization/r360-restricted-johnson-mehl-box/PROOF.md) | R360 | ⬜ | - |
+| **468.** | [Draft: A finite rational construction of lattice completions](results/discrete-geometry-and-tilings/r362-codenotti-freyer-lattice-completion/PROOF.md) | R362 | ⬜ | - |
+| **469.** | [Partial draft: Universal lattice-point enlargements in the plane and finite bounds in higher dimensions](partials/r364-betke-wills-enlargements/PROOF.md) | R364 | ⬜ | - |
+| **470.** | [Partial draft: Regular variation for harmonic equal-LCM avoidance](partials/r365-equal-lcm-regular-variation/PROOF.md) | R365 | ⬜ | - |
+| **471.** | [Draft: Power costs and start-up losses in fully dynamic matching on the line](results/analysis-probability-and-optimization/r366-dynamic-spatial-matching-powers/PROOF.md) | R366 | ⬜ | - |
+| **472.** | [Draft: Two-colour well-quasi-ordering without heredity](results/graphs-and-algorithms/r367-nonhereditary-two-colour-wqo/PROOF.md) | R367 | ⬜ | - |
+| **473.** | [Partial draft: Blumenthal rigidity at unramified endpoints and under double transitivity](partials/r395-blumenthal-maximum-modulus/PROOF.md) | R395 | ⬜ | - |
 | | <a name="t7-strong-scoped-advances"></a>**Tier 7. Strong scoped advances** (51) | | | |
-| **471.** | [A regular irreducible CIS graph need not be vertex-transitive](results/graphs-and-algorithms/wave-33-2-dobson-regular-cis-counterexample/PROOF.md) | W33.2 | 🟡 | [✓](review/reports/wave-33-2.md#5-prior-work) |
-| **472.** | [Counting period sets of words with small least period](self-posed/r152-small-basic-periods/PROOF.md) | R152 | ⚙️ | - |
-| **473.** | [The logarithmic correction to alternating-permutation embeddings](results/analysis-probability-and-optimization/wave-31-8-online-embedding-alternating-asymptotic/PROOF.md) | W31.8 | ⚙️ | [✓](review/reports/wave-31-8.md#5-prior-work) |
-| **473.** | [Counting word-trees for arbitrary words](results/enumerative-combinatorics/wave-53-1-chapuy-word-trees/PROOF.md) | W53.1 | ✅ | [✓](review/reports/wave-53-1.md#5-prior-work) |
-| **475.** | [When the simplex bound for equilateral sets fails near two and four](partials/r170-equilateral-sets-near-two-and-four/PROOF.md) | R170 | ⬜ | - |
-| **476.** | [A finite commutative medial magma with no large row matching](results/algebra-and-coding/wave-38-1-medial-magma-matching-counterexample/PROOF.md) | W38.1 | 🟡 | [✓](review/reports/wave-38-1.md#5-prior-work) |
-| **477.** | [Exponentially many even chip-firing periods on one graph](self-posed/r150-many-periods-on-one-graph/PROOF.md) | R150 | ⚙️ | - |
-| **477.** | [The smallest parallel chip-firing period above a chip threshold](results/graphs-and-algorithms/r159-chip-firing-stabilization/PROOF.md) | R159 | ⚙️ | - |
-| **479.** | [One extra colour can multiply recolouring diameter by a linear factor](results/graphs-and-algorithms/wave-33-7-cambie-unbounded-recolouring-jump/PROOF.md) | W33.7 | ⬜ | [✓](review/reports/wave-33-7.md#5-prior-work) |
-| **479.** | [Almost every binary shuffle square has many roots](results/enumerative-combinatorics/wave-51-4-datko-pawlik-roots-of-binary-shuffle-squares/PROOF.md) | W51.4 | ⬜ | [✓](review/reports/wave-51-4.md#5-prior-work) |
-| **481.** | [Finite Heisenberg growth polynomials in every dimension](results/algebra-and-coding/wave-36-6-finite-heisenberg-spherical-growth/PROOF.md) | W36.6 | ⚙️ | [✓](review/reports/wave-36-6.md#5-prior-work) |
-| **481.** | [The exact sign of the rectangle-partition Wronskian](results/enumerative-combinatorics/wave-44-1-partition-wronskian-exact-sign/PROOF.md) | W44.1 | 🟡 | [✓](review/reports/wave-44-1.md#5-prior-work) |
-| **481.** | [Exact counts for simultaneous Dyck subsequence avoidance](results/enumerative-combinatorics/wave-55-8-multiple-dyck-subsequence-avoidance/PROOF.md) | W55.8 | ⚙️ | [✓](review/reports/wave-55-8.md#5-prior-work) |
-| **481.** | [Algebraic generating functions at every finite pop-stack depth](partials/wave-13-4-all-finite-depth-pop-stack-gf/PROOF.md) | W13.4 | ✅ | [✓](review/reports/wave-13-4.md#5-prior-work) |
-| **485.** | [The one-dimensional star discrepancy constant exceeds 0.06659](partials/r164-star-discrepancy-constant/PROOF.md) | R164 | 🖥️ | - |
-| **486.** | [A linear Hausdorff dimension bound for low-density Erdős–Kalmár bases](partials/r222-erdos-kalmar-sublevels/PROOF.md) | R222 | ⬜ | [✓](review/reports/r222.md#5-prior-work) |
-| **487.** | [Monotone path lengths on any product of simplices are log-concave](results/discrete-geometry-and-tilings/wave-55-1-product-simplex-log-concavity/PROOF.md) | W55.1 | ⬜ | [✓](review/reports/wave-55-1.md#5-prior-work) |
-| **488.** | [Inverse theorem for restricted products in biordered groups](self-posed/wave-45-6-biordered-restricted-products/PROOF.md) | W45.6 | ⚙️ | [✓](review/reports/wave-45-6.md#5-prior-work) |
-| **488.** | [An exponential saving for half-length cycles in cubic graphs](results/graphs-and-algorithms/wave-44-8-cubic-half-cycle-exponential-saving/PROOF.md) | W44.8 | ⚙️ | [✓](review/reports/wave-44-8.md#5-prior-work) |
-| **490.** | [A binary polytope whose Cartesian square saves an inequality](partials/r140-binary-extension-complexity/PROOF.md) | R140 | ⚙️ | - |
-| **491.** | [Polynomial-time exact probability of graphical IID degree tuples](self-posed/wave-43-8-weighted-graphical-degree-count/PROOF.md) | W43.8 | ⚙️ | [✓](review/reports/wave-43-8.md#5-prior-work) |
-| **492.** | [Random hypergraph matching counts with growing moduli](projects/random-matching-counts-modulo-integers/p14e-growing-moduli.md) | P14e | ⬜ | - |
-| **493.** | [Matching counts modulo fixed rings in sparser random hypergraphs](projects/random-matching-counts-modulo-integers/p14d-sparse-inputs.md) | P14d | ⬜ | - |
-| **494.** | [The exact finite-grid Jensen stability constants](results/analysis-probability-and-optimization/wave-60-1-exact-jensen-stability-on-finite-grids/PROOF.md) | W60.1 | 🟡 | [✓](review/reports/wave-60-1.md#5-prior-work) |
-| **494.** | [Palindromicity and root counterexamples for nested binomials](results/enumerative-combinatorics/wave-57-5-nested-binomial-polynomial-conjectures/PROOF.md) | W57.5 | 🟡 | [✓](review/reports/wave-57-5.md#5-prior-work) |
-| **496.** | [The asymptotic clause of Caro–Lauri–Zarb Problem 7](results/graphs-and-algorithms/wave-9-2-degree-monotone-asymptotic-proof/PROOF.md) | W9.2 | ⬜ | [✓](review/reports/wave-9-2.md#5-prior-work) |
-| **497.** | [Nested semi-perfect necklaces that fail perfection only at the top](projects/discrepancy-of-digital-and-hybrid-sequences/p15g-semi-perfect-necklaces.md) | P15g | ⚙️ | - |
-| **498.** | [All dominant coloring profiles of two-width Ferrers boards](partials/wave-41-2-two-width-ferrers-all-color-profiles/PROOF.md) | W41.2 | ⚙️ | [✓](review/reports/wave-41-2.md#5-prior-work) |
-| **499.** | [Strict concavity of the Alzer–Berg Bernstein boundary](self-posed/r166-alzer-berg-boundary/PROOF.md) | R166 | 🖥️ | - |
-| **500.** | [Chromatic numbers of circulants with an arithmetic pair of jumps](self-posed/wave-40-3-circulants-arithmetic-pair-chromatic/PROOF.md) | W40.3 | 🖥️ | [✓](review/reports/wave-40-3.md#5-prior-work) |
-| **501.** | [The conditional count of invariant sets of Ewens permutations](self-posed/r160-conditional-invariant-set-counts/PROOF.md) | R160 | ⬜ | - |
-| **502.** | [The proposed 2n−4 distance-query optimum fails at six vertices](results/graphs-and-algorithms/wave-59-7-tree-diameter-distance-query-optimality-counterexample/PROOF.md) | W59.7 | 🟢 | [✓](review/reports/wave-59-7.md#5-prior-work) |
-| **503.** | [Rank-two index coding over every fixed finite field](results/algebra-and-coding/wave-3-1-minrank-two-projective-line/PROOF.md) | W3.1 | 🟡 | [✓](review/reports/wave-3-1.md#5-prior-work) |
-| **504.** | [Draft: Infinite conditional endpoint rank in the stationary left Hammersley process](self-posed/r320-left-hammersley/PROOF.md) | R320 | ⚙️ | - |
-| **505.** | [Partial draft: The weak Hilbert basis inequality in dimension three](partials/r351-weak-hilbert-basis-three/PROOF.md) | R351 | ⬜ | - |
-| **506.** | [Draft: Counterexamples to the Freyer–Henk lattice-translation bound in every dimension at least three](results/discrete-geometry-and-tilings/r368-freyer-henk-translation-counterexamples/PROOF.md) | R368 | ⬜ | - |
-| **507.** | [Draft: A sharp many-picks failure equivalent in the secretary problem](self-posed/r369-secretary-many-picks/PROOF.md) | R369 | ⬜ | - |
-| **508.** | [Draft: The endpoint of Tenenbaum’s block Behrend criterion](results/number-theory-and-additive/r370-block-behrend-endpoint/PROOF.md) | R370 | ⬜ | - |
-| **509.** | [Partial draft: Finite-subset orders in sparse-ray ages](partials/r371-pouzet-age-sparse-rays/PROOF.md) | R371 | ⬜ | - |
-| **510.** | [Partial draft: The exponential rate of mixed-integer centerpoint depth](partials/r273-oertel-mixed-centerpoint/PROOF.md) | R273 | ⬜ | - |
-| **511.** | [Draft: Undecidability of deterministic multiclass FIFO stability](results/analysis-probability-and-optimization/r372-fifo-stability/PROOF.md) | R372 | ⚙️ | - |
-| **512.** | [Draft: Facet counts of binary polytopes from ties in layer encodings](results/discrete-geometry-and-tilings/r373-zero-one-facet-binary-ties/PROOF.md) | R373 | ⬜ | - |
-| **513.** | [Draft: Pattern-free split graphs of unbounded rank-width](results/graphs-and-algorithms/r374-pattern-free-rank-width/PROOF.md) | R374 | ⬜ | - |
-| **514.** | [Draft: The Erdős–Tenenbaum limit for close coprime factors](results/number-theory-and-additive/r375-close-coprime-factor-limit/PROOF.md) | R375 | ⬜ | - |
-| **515.** | [Draft: Uniform finite-size expansion for the circular log-gas structure function](self-posed/r262-log-gas-finite-expansion/PROOF.md) | R262 | ⬜ | - |
-| **516.** | [Draft: The dyadic divisor limit for reducible polynomial values](results/number-theory-and-additive/r376-reducible-polynomial-divisors/PROOF.md) | R376 | ⬜ | - |
-| **517.** | [Draft: A uniform law at the Erdős–Tenenbaum critical width](results/number-theory-and-additive/r377-critical-divisor-width/PROOF.md) | R377 | ⬜ | - |
-| **518.** | [Draft: Stationary heavy traffic for first-buffer-first-served reentrant lines](results/analysis-probability-and-optimization/r380-fbfs-heavy-traffic/PROOF.md) | R380 | ⬜ | - |
-| **519.** | [Draft: Finite second moments for the stationary static-priority BAR limit](results/analysis-probability-and-optimization/r383-sbp-bar-finite-second/PROOF.md) | R383 | ⬜ | - |
-| **520.** | [Draft: Power blocks in Tenenbaum’s Behrend conjecture](results/number-theory-and-additive/r384-power-block-behrend/PROOF.md) | R384 | ⬜ | - |
-| **521.** | [Draft: The Behrend threshold for irrational rotations](results/number-theory-and-additive/r386-rotation-behrend-threshold/PROOF.md) | R386 | ⬜ | - |
+| **474.** | [A regular irreducible CIS graph need not be vertex-transitive](results/graphs-and-algorithms/wave-33-2-dobson-regular-cis-counterexample/PROOF.md) | W33.2 | 🟡 | [✓](review/reports/wave-33-2.md#5-prior-work) |
+| **475.** | [Counting period sets of words with small least period](self-posed/r152-small-basic-periods/PROOF.md) | R152 | ⚙️ | - |
+| **476.** | [The logarithmic correction to alternating-permutation embeddings](results/analysis-probability-and-optimization/wave-31-8-online-embedding-alternating-asymptotic/PROOF.md) | W31.8 | ⚙️ | [✓](review/reports/wave-31-8.md#5-prior-work) |
+| **476.** | [Counting word-trees for arbitrary words](results/enumerative-combinatorics/wave-53-1-chapuy-word-trees/PROOF.md) | W53.1 | ✅ | [✓](review/reports/wave-53-1.md#5-prior-work) |
+| **478.** | [When the simplex bound for equilateral sets fails near two and four](partials/r170-equilateral-sets-near-two-and-four/PROOF.md) | R170 | ⬜ | - |
+| **479.** | [A finite commutative medial magma with no large row matching](results/algebra-and-coding/wave-38-1-medial-magma-matching-counterexample/PROOF.md) | W38.1 | 🟡 | [✓](review/reports/wave-38-1.md#5-prior-work) |
+| **480.** | [Exponentially many even chip-firing periods on one graph](self-posed/r150-many-periods-on-one-graph/PROOF.md) | R150 | ⚙️ | - |
+| **480.** | [The smallest parallel chip-firing period above a chip threshold](results/graphs-and-algorithms/r159-chip-firing-stabilization/PROOF.md) | R159 | ⚙️ | - |
+| **482.** | [One extra colour can multiply recolouring diameter by a linear factor](results/graphs-and-algorithms/wave-33-7-cambie-unbounded-recolouring-jump/PROOF.md) | W33.7 | ⬜ | [✓](review/reports/wave-33-7.md#5-prior-work) |
+| **482.** | [Almost every binary shuffle square has many roots](results/enumerative-combinatorics/wave-51-4-datko-pawlik-roots-of-binary-shuffle-squares/PROOF.md) | W51.4 | ⬜ | [✓](review/reports/wave-51-4.md#5-prior-work) |
+| **484.** | [Finite Heisenberg growth polynomials in every dimension](results/algebra-and-coding/wave-36-6-finite-heisenberg-spherical-growth/PROOF.md) | W36.6 | ⚙️ | [✓](review/reports/wave-36-6.md#5-prior-work) |
+| **484.** | [The exact sign of the rectangle-partition Wronskian](results/enumerative-combinatorics/wave-44-1-partition-wronskian-exact-sign/PROOF.md) | W44.1 | 🟡 | [✓](review/reports/wave-44-1.md#5-prior-work) |
+| **484.** | [Exact counts for simultaneous Dyck subsequence avoidance](results/enumerative-combinatorics/wave-55-8-multiple-dyck-subsequence-avoidance/PROOF.md) | W55.8 | ⚙️ | [✓](review/reports/wave-55-8.md#5-prior-work) |
+| **484.** | [Algebraic generating functions at every finite pop-stack depth](partials/wave-13-4-all-finite-depth-pop-stack-gf/PROOF.md) | W13.4 | ✅ | [✓](review/reports/wave-13-4.md#5-prior-work) |
+| **488.** | [The one-dimensional star discrepancy constant exceeds 0.06659](partials/r164-star-discrepancy-constant/PROOF.md) | R164 | 🖥️ | - |
+| **489.** | [A linear Hausdorff dimension bound for low-density Erdős–Kalmár bases](partials/r222-erdos-kalmar-sublevels/PROOF.md) | R222 | ⬜ | [✓](review/reports/r222.md#5-prior-work) |
+| **490.** | [Monotone path lengths on any product of simplices are log-concave](results/discrete-geometry-and-tilings/wave-55-1-product-simplex-log-concavity/PROOF.md) | W55.1 | ⬜ | [✓](review/reports/wave-55-1.md#5-prior-work) |
+| **491.** | [Inverse theorem for restricted products in biordered groups](self-posed/wave-45-6-biordered-restricted-products/PROOF.md) | W45.6 | ⚙️ | [✓](review/reports/wave-45-6.md#5-prior-work) |
+| **491.** | [An exponential saving for half-length cycles in cubic graphs](results/graphs-and-algorithms/wave-44-8-cubic-half-cycle-exponential-saving/PROOF.md) | W44.8 | ⚙️ | [✓](review/reports/wave-44-8.md#5-prior-work) |
+| **493.** | [A binary polytope whose Cartesian square saves an inequality](partials/r140-binary-extension-complexity/PROOF.md) | R140 | ⚙️ | - |
+| **494.** | [Polynomial-time exact probability of graphical IID degree tuples](self-posed/wave-43-8-weighted-graphical-degree-count/PROOF.md) | W43.8 | ⚙️ | [✓](review/reports/wave-43-8.md#5-prior-work) |
+| **495.** | [Random hypergraph matching counts with growing moduli](projects/random-matching-counts-modulo-integers/p14e-growing-moduli.md) | P14e | ⬜ | - |
+| **496.** | [Matching counts modulo fixed rings in sparser random hypergraphs](projects/random-matching-counts-modulo-integers/p14d-sparse-inputs.md) | P14d | ⬜ | - |
+| **497.** | [The exact finite-grid Jensen stability constants](results/analysis-probability-and-optimization/wave-60-1-exact-jensen-stability-on-finite-grids/PROOF.md) | W60.1 | 🟡 | [✓](review/reports/wave-60-1.md#5-prior-work) |
+| **497.** | [Palindromicity and root counterexamples for nested binomials](results/enumerative-combinatorics/wave-57-5-nested-binomial-polynomial-conjectures/PROOF.md) | W57.5 | 🟡 | [✓](review/reports/wave-57-5.md#5-prior-work) |
+| **499.** | [The asymptotic clause of Caro–Lauri–Zarb Problem 7](results/graphs-and-algorithms/wave-9-2-degree-monotone-asymptotic-proof/PROOF.md) | W9.2 | ⬜ | [✓](review/reports/wave-9-2.md#5-prior-work) |
+| **500.** | [Nested semi-perfect necklaces that fail perfection only at the top](projects/discrepancy-of-digital-and-hybrid-sequences/p15g-semi-perfect-necklaces.md) | P15g | ⚙️ | - |
+| **501.** | [All dominant coloring profiles of two-width Ferrers boards](partials/wave-41-2-two-width-ferrers-all-color-profiles/PROOF.md) | W41.2 | ⚙️ | [✓](review/reports/wave-41-2.md#5-prior-work) |
+| **502.** | [Strict concavity of the Alzer–Berg Bernstein boundary](self-posed/r166-alzer-berg-boundary/PROOF.md) | R166 | 🖥️ | - |
+| **503.** | [Chromatic numbers of circulants with an arithmetic pair of jumps](self-posed/wave-40-3-circulants-arithmetic-pair-chromatic/PROOF.md) | W40.3 | 🖥️ | [✓](review/reports/wave-40-3.md#5-prior-work) |
+| **504.** | [The conditional count of invariant sets of Ewens permutations](self-posed/r160-conditional-invariant-set-counts/PROOF.md) | R160 | ⬜ | - |
+| **505.** | [The proposed 2n−4 distance-query optimum fails at six vertices](results/graphs-and-algorithms/wave-59-7-tree-diameter-distance-query-optimality-counterexample/PROOF.md) | W59.7 | 🟢 | [✓](review/reports/wave-59-7.md#5-prior-work) |
+| **506.** | [Rank-two index coding over every fixed finite field](results/algebra-and-coding/wave-3-1-minrank-two-projective-line/PROOF.md) | W3.1 | 🟡 | [✓](review/reports/wave-3-1.md#5-prior-work) |
+| **507.** | [Draft: Infinite conditional endpoint rank in the stationary left Hammersley process](self-posed/r320-left-hammersley/PROOF.md) | R320 | ⚙️ | - |
+| **508.** | [Partial draft: The weak Hilbert basis inequality in dimension three](partials/r351-weak-hilbert-basis-three/PROOF.md) | R351 | ⬜ | - |
+| **509.** | [Draft: Counterexamples to the Freyer–Henk lattice-translation bound in every dimension at least three](results/discrete-geometry-and-tilings/r368-freyer-henk-translation-counterexamples/PROOF.md) | R368 | ⬜ | - |
+| **510.** | [Draft: A sharp many-picks failure equivalent in the secretary problem](self-posed/r369-secretary-many-picks/PROOF.md) | R369 | ⬜ | - |
+| **511.** | [Draft: The endpoint of Tenenbaum’s block Behrend criterion](results/number-theory-and-additive/r370-block-behrend-endpoint/PROOF.md) | R370 | ⬜ | - |
+| **512.** | [Partial draft: Finite-subset orders in sparse-ray ages](partials/r371-pouzet-age-sparse-rays/PROOF.md) | R371 | ⬜ | - |
+| **513.** | [Partial draft: The exponential rate of mixed-integer centerpoint depth](partials/r273-oertel-mixed-centerpoint/PROOF.md) | R273 | ⬜ | - |
+| **514.** | [Draft: Undecidability of deterministic multiclass FIFO stability](results/analysis-probability-and-optimization/r372-fifo-stability/PROOF.md) | R372 | ⚙️ | - |
+| **515.** | [Draft: Facet counts of binary polytopes from ties in layer encodings](results/discrete-geometry-and-tilings/r373-zero-one-facet-binary-ties/PROOF.md) | R373 | ⬜ | - |
+| **516.** | [Draft: Pattern-free split graphs of unbounded rank-width](results/graphs-and-algorithms/r374-pattern-free-rank-width/PROOF.md) | R374 | ⬜ | - |
+| **517.** | [Draft: The Erdős–Tenenbaum limit for close coprime factors](results/number-theory-and-additive/r375-close-coprime-factor-limit/PROOF.md) | R375 | ⬜ | - |
+| **518.** | [Draft: Uniform finite-size expansion for the circular log-gas structure function](self-posed/r262-log-gas-finite-expansion/PROOF.md) | R262 | ⬜ | - |
+| **519.** | [Draft: The dyadic divisor limit for reducible polynomial values](results/number-theory-and-additive/r376-reducible-polynomial-divisors/PROOF.md) | R376 | ⬜ | - |
+| **520.** | [Draft: A uniform law at the Erdős–Tenenbaum critical width](results/number-theory-and-additive/r377-critical-divisor-width/PROOF.md) | R377 | ⬜ | - |
+| **521.** | [Draft: Stationary heavy traffic for first-buffer-first-served reentrant lines](results/analysis-probability-and-optimization/r380-fbfs-heavy-traffic/PROOF.md) | R380 | ⬜ | - |
+| **522.** | [Draft: Finite second moments for the stationary static-priority BAR limit](results/analysis-probability-and-optimization/r383-sbp-bar-finite-second/PROOF.md) | R383 | ⬜ | - |
+| **523.** | [Draft: Power blocks in Tenenbaum’s Behrend conjecture](results/number-theory-and-additive/r384-power-block-behrend/PROOF.md) | R384 | ⬜ | - |
+| **524.** | [Draft: The Behrend threshold for irrational rotations](results/number-theory-and-additive/r386-rotation-behrend-threshold/PROOF.md) | R386 | ⬜ | - |
 | | <a name="t8-strong-specialized-results"></a>**Tier 8. Strong specialized results** (40) | | | |
-| **522.** | [Words without adjacent ones in high-rate Reed–Muller cosets](partials/wave-46-2-reed-muller-runlength-high-rate/PROOF.md) | W46.2 | ⬜ | [✓](review/reports/wave-46-2.md#5-prior-work) |
-| **523.** | [A power saving for the mean probability of equal permutation orders](self-posed/r163-mean-collision-probability-of-permutation-orders/PROOF.md) | R163 | ⬜ | - |
-| **524.** | [A bijection for strong digraphs and cycles of tournaments](bijections-and-methods/wave-10-2-gessel-strong-digraph-cycle-bijection/PROOF.md) | W10.2 | ⚙️ | [✓](review/reports/wave-10-2.md#5-prior-work) |
-| **524.** | [A growing number of missing sums under a matching deletion](results/number-theory-and-additive/wave-1-2-ouyang-logarithmic-missing-sums/PROOF.md) | W1.2 | ⬜ | [✓](review/reports/wave-1-2.md#5-prior-work) |
-| **524.** | [Every real number is an attainable limiting derangement proportion](results/enumerative-combinatorics/wave-15-3-derangement-proportion-interval/PROOF.md) | W15.3 | ⚙️ | [✓](review/reports/wave-15-3.md#5-prior-work) |
-| **527.** | [Disjoint positional additive factors of the integers](results/number-theory-and-additive/wave-36-8-disjoint-positional-additive-factors/PROOF.md) | W36.8 | ⚙️ | [✓](review/reports/wave-36-8.md#5-prior-work) |
-| **528.** | [Computing Mahler irrationality exponents above two](bijections-and-methods/r173-computing-mahler-exponents/PROOF.md) | R173 | ⬜ | [✓](review/reports/r173.md#5-prior-work) |
-| **529.** | [Sharper bounds for covering a cube with two-direction rooks](partials/r171-two-direction-rook-covers/PROOF.md) | R171 | 🖥️ | - |
-| **530.** | [Mellit's ULU = NU: an elementary Bruhat-cell count](bijections-and-methods/wave-34-2-mellit-ulu-nu/PROOF.md) | W34.2 | ⬜ | [✓](review/reports/wave-34-2.md#5-prior-work) |
-| **530.** | [The exact spectrum of smooth unit-edge lattice polygons](results/discrete-geometry-and-tilings/wave-47-3-smooth-unit-edge-polygon-spectrum/PROOF.md) | W47.3 | 🖥️ | [✓](review/reports/wave-47-3.md#5-prior-work) |
-| **530.** | [Eventual unimodality for iterated pyramids](results/discrete-geometry-and-tilings/wave-55-2-iterated-pyramid-eventual-unimodality/PROOF.md) | W55.2 | ⬜ | [✓](review/reports/wave-55-2.md#5-prior-work) |
-| **530.** | [Logarithmically many shattered parts can be necessary](results/posets-and-topology/wave-46-3-shattered-partition-log-lower-bound/PROOF.md) | W46.3 | ⬜ | [✓](review/reports/wave-46-3.md#5-prior-work) |
-| **530.** | [The exact worst boundary-box ratio for order polytopes](results/posets-and-topology/wave-47-2-order-polytope-boundary-box-ratio/PROOF.md) | W47.2 | ⬜ | [✓](review/reports/wave-47-2.md#5-prior-work) |
-| **535.** | [Ramsey numbers for even cycles with unequal leaf counts](partials/r167-unequal-leaf-counts/PROOF.md) | R167 | ⬜ | - |
-| **536.** | [Four coplanar points are optimal in ambient dimension four](projects/coplanarity-on-smooth-manifolds/p13b-dimension-four.md) | P13b | ⚙️ | [✓](review/reports/r176.md#5-prior-work) |
-| **537.** | [A simplex–matrix bijection for the classical parking-function polytope](bijections-and-methods/wave-7-4-parking-function-simplex-matrix-bijection/PROOF.md) | W7.4 | ⬜ | [✓](review/reports/wave-7-4.md#5-prior-work) |
-| **538.** | [Signed Poisson estimates for fixed points and forbidden adjacencies](self-posed/wave-41-1-bounded-degree-adjacency-joint-law/PROOF.md) | W41.1 | ⬜ | [✓](review/reports/wave-41-1.md#5-prior-work) |
-| **539.** | [Laudone’s penultimate-singleton inequality at every size](results/enumerative-combinatorics/r177-laudones-inequality/PROOF.md) | R177 | 🖥️ | - |
-| **540.** | [Regular polygons in centered polygonal grids](results/discrete-geometry-and-tilings/wave-52-6-centered-n-gon-regular-subpolygons/PROOF.md) | W52.6 | ⬜ | [✓](review/reports/wave-52-6.md#5-prior-work) |
-| **541.** | [Representative map spanning trees are NP-hard for triangular regions](results/graphs-and-algorithms/wave-15-6-representative-map-spanning-trees/PROOF.md) | W15.6 | ⬜ | [✓](review/reports/wave-15-6.md#5-prior-work) |
-| **542.** | [Positive alternating prefixes are strongly NP-complete](results/graphs-and-algorithms/wave-43-2-positive-alternating-prefixes/PROOF.md) | W43.2 | ⚙️ | [✓](review/reports/wave-43-2.md#5-prior-work) |
-| **543.** | [Classifying irreducible exact covering systems of length pqr](self-posed/r169-irreducible-coverings/PROOF.md) | R169 | ⚙️ | - |
-| **544.** | [Generating totally balanced hypergraphs by reverse nest elimination](bijections-and-methods/wave-55-5-generating-totally-balanced-hypergraphs/PROOF.md) | W55.5 | ⚙️ | [✓](review/reports/wave-55-5.md#5-prior-work) |
-| **545.** | [Positivity tests for weighted Ehrhart series in corank one](partials/r174-weighted-ehrhart-series/PROOF.md) | R174 | ⚙️ | - |
-| **546.** | [Convex subgraphs inherit a medico vertex](results/graphs-and-algorithms/wave-22-7-convex-subgraphs-of-kmedian-graphs/PROOF.md) | W22.7 | ✅ | [✓](review/reports/wave-22-7.md#5-prior-work) |
-| **547.** | [Exact tree (t,r)-broadcast domination beyond path decompositions](results/graphs-and-algorithms/wave-33-3-tree-broadcast-domination-profiles/PROOF.md) | W33.3 | ⚙️ | [✓](review/reports/wave-33-3.md#5-prior-work) |
-| **547.** | [Stock conditions, supercell rounding and bridge criteria](projects/colorful-convex-partitions/21-remainder-closure.md) | P1e | ⚙️ | [✓](review/reports/p1e.md#5-prior-work) |
-| **547.** | [Positivity for structured short-circuit and cocircuit families](projects/speyer-g-polynomial-and-panzer-n2/structured-short-circuit/README.md) | P2f | ⚙️ | [✓](review/reports/p2f.md#5-prior-work) |
-| **550.** | [Intersections containing groups of close translates](partials/r168-groups-of-close-translates/PROOF.md) | R168 | ⬜ | - |
-| **551.** | [A bounded poset with more negative Cartan eigenvalues](results/posets-and-topology/wave-37-1-cartan-inertia-negative-majority/PROOF.md) | W37.1 | 🖥️ | [✓](review/reports/wave-37-1.md#5-prior-work) |
-| **552.** | [Quartic benchmark: bound 88 and structural exclusion](projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-loopless-88-and-eight-cycles.md) | P3e | ⚙️ | [✓](review/reports/p3e.md#5-prior-work) |
-| **553.** | [The higher-dimensional Sylvester convex-position asymptotic](results/discrete-geometry-and-tilings/r321-barany-convex-position/PROOF.md) | R321 | ⬜ | [✓](review/reports/r321.md#5-prior-work) |
-| **554.** | [Draft: Spherical limit shapes for isotropic Poisson cells with many facets](results/discrete-geometry-and-tilings/r322-bonnet-poisson-cells/PROOF.md) | R322 | ⬜ | - |
-| **555.** | [Draft: Sharp integral comparisons for nonnegative positive-definite functions](results/analysis-probability-and-optimization/r323-doubly-positive-intervals/PROOF.md) | R323 | ⬜ | - |
-| **556.** | [Draft: Averages and Gaussian fluctuations of coefficient norms of random polynomial products](results/analysis-probability-and-optimization/r324-montgomery-vorhauer-product-norms/PROOF.md) | R324 | ⬜ | - |
-| **557.** | [Draft: Extracting paths by embedding-preserving MSO interpretations](results/graphs-and-algorithms/r381-lopez-path-interpretation/PROOF.md) | R381 | ⬜ | - |
-| **558.** | [Draft: Tverberg numbers in point-separable convexity spaces](results/discrete-geometry-and-tilings/r275-tverberg-s3/PROOF.md) | R275 | ⬜ | - |
-| **559.** | [Draft: The mixed Fourier concentration threshold for pairs of norm balls](self-posed/r387-mixed-fourier-concentration/PROOF.md) | R387 | ⬜ | - |
-| **560.** | [Partial draft: Eventual adjacent-horizon decrease of i.i.d. prophet ratios for capacities two through ten](partials/r389-adjacent-prophet/PROOF.md) | R389 | 🖥️ | - |
-| **561.** | [Draft: Limit laws for prime factors near their rank](results/number-theory-and-additive/r396-ordered-prime-windows/PROOF.md) | R396 | ⬜ | - |
+| **525.** | [Words without adjacent ones in high-rate Reed–Muller cosets](partials/wave-46-2-reed-muller-runlength-high-rate/PROOF.md) | W46.2 | ⬜ | [✓](review/reports/wave-46-2.md#5-prior-work) |
+| **526.** | [A power saving for the mean probability of equal permutation orders](self-posed/r163-mean-collision-probability-of-permutation-orders/PROOF.md) | R163 | ⬜ | - |
+| **527.** | [A bijection for strong digraphs and cycles of tournaments](bijections-and-methods/wave-10-2-gessel-strong-digraph-cycle-bijection/PROOF.md) | W10.2 | ⚙️ | [✓](review/reports/wave-10-2.md#5-prior-work) |
+| **527.** | [A growing number of missing sums under a matching deletion](results/number-theory-and-additive/wave-1-2-ouyang-logarithmic-missing-sums/PROOF.md) | W1.2 | ⬜ | [✓](review/reports/wave-1-2.md#5-prior-work) |
+| **527.** | [Every real number is an attainable limiting derangement proportion](results/enumerative-combinatorics/wave-15-3-derangement-proportion-interval/PROOF.md) | W15.3 | ⚙️ | [✓](review/reports/wave-15-3.md#5-prior-work) |
+| **530.** | [Disjoint positional additive factors of the integers](results/number-theory-and-additive/wave-36-8-disjoint-positional-additive-factors/PROOF.md) | W36.8 | ⚙️ | [✓](review/reports/wave-36-8.md#5-prior-work) |
+| **531.** | [Computing Mahler irrationality exponents above two](bijections-and-methods/r173-computing-mahler-exponents/PROOF.md) | R173 | ⬜ | [✓](review/reports/r173.md#5-prior-work) |
+| **532.** | [Sharper bounds for covering a cube with two-direction rooks](partials/r171-two-direction-rook-covers/PROOF.md) | R171 | 🖥️ | - |
+| **533.** | [Mellit's ULU = NU: an elementary Bruhat-cell count](bijections-and-methods/wave-34-2-mellit-ulu-nu/PROOF.md) | W34.2 | ⬜ | [✓](review/reports/wave-34-2.md#5-prior-work) |
+| **533.** | [The exact spectrum of smooth unit-edge lattice polygons](results/discrete-geometry-and-tilings/wave-47-3-smooth-unit-edge-polygon-spectrum/PROOF.md) | W47.3 | 🖥️ | [✓](review/reports/wave-47-3.md#5-prior-work) |
+| **533.** | [Eventual unimodality for iterated pyramids](results/discrete-geometry-and-tilings/wave-55-2-iterated-pyramid-eventual-unimodality/PROOF.md) | W55.2 | ⬜ | [✓](review/reports/wave-55-2.md#5-prior-work) |
+| **533.** | [Logarithmically many shattered parts can be necessary](results/posets-and-topology/wave-46-3-shattered-partition-log-lower-bound/PROOF.md) | W46.3 | ⬜ | [✓](review/reports/wave-46-3.md#5-prior-work) |
+| **533.** | [The exact worst boundary-box ratio for order polytopes](results/posets-and-topology/wave-47-2-order-polytope-boundary-box-ratio/PROOF.md) | W47.2 | ⬜ | [✓](review/reports/wave-47-2.md#5-prior-work) |
+| **538.** | [Ramsey numbers for even cycles with unequal leaf counts](partials/r167-unequal-leaf-counts/PROOF.md) | R167 | ⬜ | - |
+| **539.** | [Four coplanar points are optimal in ambient dimension four](projects/coplanarity-on-smooth-manifolds/p13b-dimension-four.md) | P13b | ⚙️ | [✓](review/reports/r176.md#5-prior-work) |
+| **540.** | [A simplex–matrix bijection for the classical parking-function polytope](bijections-and-methods/wave-7-4-parking-function-simplex-matrix-bijection/PROOF.md) | W7.4 | ⬜ | [✓](review/reports/wave-7-4.md#5-prior-work) |
+| **541.** | [Signed Poisson estimates for fixed points and forbidden adjacencies](self-posed/wave-41-1-bounded-degree-adjacency-joint-law/PROOF.md) | W41.1 | ⬜ | [✓](review/reports/wave-41-1.md#5-prior-work) |
+| **542.** | [Laudone’s penultimate-singleton inequality at every size](results/enumerative-combinatorics/r177-laudones-inequality/PROOF.md) | R177 | 🖥️ | - |
+| **543.** | [Regular polygons in centered polygonal grids](results/discrete-geometry-and-tilings/wave-52-6-centered-n-gon-regular-subpolygons/PROOF.md) | W52.6 | ⬜ | [✓](review/reports/wave-52-6.md#5-prior-work) |
+| **544.** | [Representative map spanning trees are NP-hard for triangular regions](results/graphs-and-algorithms/wave-15-6-representative-map-spanning-trees/PROOF.md) | W15.6 | ⬜ | [✓](review/reports/wave-15-6.md#5-prior-work) |
+| **545.** | [Positive alternating prefixes are strongly NP-complete](results/graphs-and-algorithms/wave-43-2-positive-alternating-prefixes/PROOF.md) | W43.2 | ⚙️ | [✓](review/reports/wave-43-2.md#5-prior-work) |
+| **546.** | [Classifying irreducible exact covering systems of length pqr](self-posed/r169-irreducible-coverings/PROOF.md) | R169 | ⚙️ | - |
+| **547.** | [Generating totally balanced hypergraphs by reverse nest elimination](bijections-and-methods/wave-55-5-generating-totally-balanced-hypergraphs/PROOF.md) | W55.5 | ⚙️ | [✓](review/reports/wave-55-5.md#5-prior-work) |
+| **548.** | [Positivity tests for weighted Ehrhart series in corank one](partials/r174-weighted-ehrhart-series/PROOF.md) | R174 | ⚙️ | - |
+| **549.** | [Convex subgraphs inherit a medico vertex](results/graphs-and-algorithms/wave-22-7-convex-subgraphs-of-kmedian-graphs/PROOF.md) | W22.7 | ✅ | [✓](review/reports/wave-22-7.md#5-prior-work) |
+| **550.** | [Exact tree (t,r)-broadcast domination beyond path decompositions](results/graphs-and-algorithms/wave-33-3-tree-broadcast-domination-profiles/PROOF.md) | W33.3 | ⚙️ | [✓](review/reports/wave-33-3.md#5-prior-work) |
+| **550.** | [Stock conditions, supercell rounding and bridge criteria](projects/colorful-convex-partitions/21-remainder-closure.md) | P1e | ⚙️ | [✓](review/reports/p1e.md#5-prior-work) |
+| **550.** | [Positivity for structured short-circuit and cocircuit families](projects/speyer-g-polynomial-and-panzer-n2/structured-short-circuit/README.md) | P2f | ⚙️ | [✓](review/reports/p2f.md#5-prior-work) |
+| **553.** | [Intersections containing groups of close translates](partials/r168-groups-of-close-translates/PROOF.md) | R168 | ⬜ | - |
+| **554.** | [A bounded poset with more negative Cartan eigenvalues](results/posets-and-topology/wave-37-1-cartan-inertia-negative-majority/PROOF.md) | W37.1 | 🖥️ | [✓](review/reports/wave-37-1.md#5-prior-work) |
+| **555.** | [Quartic benchmark: bound 88 and structural exclusion](projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-loopless-88-and-eight-cycles.md) | P3e | ⚙️ | [✓](review/reports/p3e.md#5-prior-work) |
+| **556.** | [The higher-dimensional Sylvester convex-position asymptotic](results/discrete-geometry-and-tilings/r321-barany-convex-position/PROOF.md) | R321 | ⬜ | [✓](review/reports/r321.md#5-prior-work) |
+| **557.** | [Draft: Spherical limit shapes for isotropic Poisson cells with many facets](results/discrete-geometry-and-tilings/r322-bonnet-poisson-cells/PROOF.md) | R322 | ⬜ | - |
+| **558.** | [Draft: Sharp integral comparisons for nonnegative positive-definite functions](results/analysis-probability-and-optimization/r323-doubly-positive-intervals/PROOF.md) | R323 | ⬜ | - |
+| **559.** | [Draft: Averages and Gaussian fluctuations of coefficient norms of random polynomial products](results/analysis-probability-and-optimization/r324-montgomery-vorhauer-product-norms/PROOF.md) | R324 | ⬜ | - |
+| **560.** | [Draft: Extracting paths by embedding-preserving MSO interpretations](results/graphs-and-algorithms/r381-lopez-path-interpretation/PROOF.md) | R381 | ⬜ | - |
+| **561.** | [Draft: Tverberg numbers in point-separable convexity spaces](results/discrete-geometry-and-tilings/r275-tverberg-s3/PROOF.md) | R275 | ⬜ | - |
+| **562.** | [Draft: The mixed Fourier concentration threshold for pairs of norm balls](self-posed/r387-mixed-fourier-concentration/PROOF.md) | R387 | ⬜ | - |
+| **563.** | [Partial draft: Eventual adjacent-horizon decrease of i.i.d. prophet ratios for capacities two through ten](partials/r389-adjacent-prophet/PROOF.md) | R389 | 🖥️ | - |
+| **564.** | [Draft: Limit laws for prime factors near their rank](results/number-theory-and-additive/r396-ordered-prime-windows/PROOF.md) | R396 | ⬜ | - |
 | | <a name="t9-substantial-contributions"></a>**Tier 9. Substantial contributions** (56) | | | |
-| **562.** | [Xu–Yan Problem 5.8 has a negative answer](results/algebra-and-coding/wave-50-3-xu-yan-t-eight-squares/PROOF.md) | W50.3 | 🟢 | [✓](review/reports/wave-50-3.md#5-prior-work) |
-| **562.** | [The robust line-graph inequality fails, minimally at five vertices](results/graphs-and-algorithms/wave-51-5-bacso-patkos-tuza-vizer-robust-line-graph/PROOF.md) | W51.5 | 🟡 | [✓](review/reports/wave-51-5.md#5-prior-work) |
-| **564.** | [Gaussian convex-hull intersection probabilities in the plane and space](partials/wave-59-6-planar-gaussian-radon-concavity/PROOF.md) | W59.6 | 🖥️ | [✓](review/reports/wave-59-6.md#5-prior-work) |
-| **564.** | [Sublinear doubly resolving sets for folded hypercubes](partials/wave-16-8-folded-cube-doubly-resolving/PROOF.md) | W16.8 | ⚙️ | [✓](review/reports/wave-16-8.md#5-prior-work) |
-| **566.** | [The local parameter of the folded cube has order n²⁄³](partials/r175-local-folded-cube-parameter/PROOF.md) | R175 | ⬜ | - |
-| **567.** | [The sharp exponential rate of the two-path Manhattan determinant](partials/wave-43-6-manhattan-determinant-entropy/PROOF.md) | W43.6 | ⚙️ | [✓](review/reports/wave-43-6.md#5-prior-work) |
-| **567.** | [The exact shortest length of a 4-permutation-avoiding word](results/enumerative-combinatorics/wave-42-5-four-permutation-avoiding-words/PROOF.md) | W42.5 | ⚙️ | [✓](review/reports/wave-42-5.md#5-prior-work) |
-| **567.** | [A sublinear grid coloring avoiding two constant diagonals](partials/wave-46-5-grid-no-equal-diagonals/PROOF.md) | W46.5 | ⬜ | [✓](review/reports/wave-46-5.md#5-prior-work) |
-| **570.** | [Counterexamples to joint position-number extremality](results/graphs-and-algorithms/wave-41-3-sparse-general-monophonic-position/PROOF.md) | W41.3 | 🟡 | [✓](review/reports/wave-41-3.md#5-prior-work) |
-| **570.** | [Exact planar line-cover numbers: dodecahedron 9, icosahedron 15](results/discrete-geometry-and-tilings/wave-58-3-platonic-line-cover-numbers/PROOF.md) | W58.3 | 🖥️ | [✓](review/reports/wave-58-3.md#5-prior-work) |
-| **570.** | [Exact constants for fractional-part and nearest-integer sums](results/number-theory-and-additive/wave-37-3-weighted-fractional-and-nearest-sums/PROOF.md) | W37.3 | ⚙️ | [✓](review/reports/wave-37-3.md#5-prior-work) |
-| **573.** | [A logarithmic gain for avoiding affine and linear flats in grids](partials/r178-avoiding-flats-in-grids/PROOF.md) | R178 | ⬜ | - |
-| **574.** | [Prescribing iterated conditional tail means with an entire MGF](results/analysis-probability-and-optimization/wave-37-4-prescribed-conditional-tail-means/PROOF.md) | W37.4 | ⬜ | [✓](review/reports/wave-37-4.md#5-prior-work) |
-| **574.** | [Covariance and concentration of powers in random words](results/analysis-probability-and-optimization/wave-44-4-covariance-of-word-powers/PROOF.md) | W44.4 | ⬜ | [✓](review/reports/wave-44-4.md#5-prior-work) |
-| **574.** | [Domatically perfect three-dimensional path grids](partials/wave-54-3-3d-domatically-perfect-grids/PROOF.md) | W54.3 | 🖥️ | [✓](review/reports/wave-54-3.md#5-prior-work) |
-| **574.** | [Sharp convergence rates for asymmetric Stengle interval problems](self-posed/wave-28-6-sharp-stengle-rates-asymmetric-odd-boundaries/PROOF.md) | W28.6 | ⬜ | [✓](review/reports/wave-28-6.md#5-prior-work) |
-| **578.** | [Testing sharpness of the Grundy total domination degree bound](results/graphs-and-algorithms/wave-26-6-sharp-grundy-total-degree-bound/PROOF.md) | W26.6 | ⚙️ | [✓](review/reports/wave-26-6.md#5-prior-work) |
-| **579.** | [A determinant formula for words without repeated bigrams](results/enumerative-combinatorics/wave-41-6-bigram-trail-determinant/PROOF.md) | W41.6 | ⚙️ | [✓](review/reports/wave-41-6.md#5-prior-work) |
-| **580.** | [A p-adic limit for normalized Fourier permanents at prime powers](self-posed/wave-48-5-cyclic-fourier-permanent-padic/PROOF.md) | W48.5 | ⚙️ | [✓](review/reports/wave-48-5.md#5-prior-work) |
-| **580.** | [No finite-period Gaussian Ehrhart rule for odd-denominator squares](self-posed/wave-47-7-gaussian-square-no-finite-period/PROOF.md) | W47.7 | ⚙️ | [✓](review/reports/wave-47-7.md#5-prior-work) |
-| **582.** | [Balanced gamma vectors for graded posets with few levels](partials/r179-balanced-gamma-vectors-of-graded-posets/PROOF.md) | R179 | ⬜ | - |
-| **583.** | [One-pass near-optimal packing of disjoint subsequences](self-posed/wave-48-1-disjoint-subsequence-quantitative/PROOF.md) | W48.1 | ⬜ | [✓](review/reports/wave-48-1.md#5-prior-work) |
-| **584.** | [The Archer–Laudone factor-of-three period equivalence is false](results/enumerative-combinatorics/wave-33-1-archer-laudone-fundamental-period/PROOF.md) | W33.1 | ✅ | [✓](review/reports/wave-33-1.md#5-prior-work) |
-| **584.** | [Exact dyadic row maxima of Stern polynomials at positive arguments](results/number-theory-and-additive/wave-13-7-stern-polynomial-row-maxima/PROOF.md) | W13.7 | ⚙️ | [✓](review/reports/wave-13-7.md#5-prior-work) |
-| **584.** | [Which long diagonals force concurrence in a projective cube?](results/discrete-geometry-and-tilings/wave-45-7-cube-diagonal-concurrence/PROOF.md) | W45.7 | ⚙️ | [✓](review/reports/wave-45-7.md#5-prior-work) |
-| **587.** | [A fixed symmetric power determines the permutation’s cycle type](self-posed/wave-29-5-recovering-permutation-cycles-from-symmetric-powers/PROOF.md) | W29.5 | ⬜ | [✓](review/reports/wave-29-5.md#5-prior-work) |
-| **587.** | [Balancing signs enlarges mixed sumsets of same-step progressions](self-posed/wave-26-2-two-progressions-mixed-fold-monotonicity/PROOF.md) | W26.2 | ⚙️ | [✓](review/reports/wave-26-2.md#5-prior-work) |
-| **589.** | [Divisor words and gaps between ultrafriable integers](partials/r180-divisor-words/PROOF.md) | R180 | ⬜ | - |
-| **590.** | [A uniform asymptotic for ordered edge-disjoint Cayley trees](partials/wave-43-5-disjoint-cayley-trees-uniform-asymptotics/PROOF.md) | W43.5 | ⚙️ | [✓](review/reports/wave-43-5.md#5-prior-work) |
-| **590.** | [Poisson windows for each fixed cycle rank in square-box percolation](partials/wave-47-8-percolation-fixed-cycle-rank-poisson/PROOF.md) | W47.8 | ⬜ | [✓](review/reports/wave-47-8.md#5-prior-work) |
-| **590.** | [D-finiteness changes at four identical compressed turns](self-posed/wave-36-2-grid-path-four-turns/PROOF.md) | W36.2 | ⚙️ | [✓](review/reports/wave-36-2.md#5-prior-work) |
-| **590.** | [Minimum volume and second-dilation bounds for empty simplices](self-posed/wave-51-8-empty-simplex-second-dilate-minimum/PROOF.md) | W51.8 | ⚙️ | [✓](review/reports/wave-51-8.md#5-prior-work) |
-| **594.** | [The exact clumsy free packing number of every L-polyomino](results/discrete-geometry-and-tilings/wave-52-2-finite-free-l-classification/PROOF.md) | W52.2 | 🖥️ | [✓](review/reports/wave-52-2.md#5-prior-work) |
-| **594.** | [The exact clumsy free packing number of every T-polyomino](results/discrete-geometry-and-tilings/wave-52-3-finite-free-t-classification/PROOF.md) | W52.3 | 🖥️ | [✓](review/reports/wave-52-3.md#5-prior-work) |
-| **596.** | [Real stability for layered posets with overlapping matching gaps](partials/r181-matching-gaps-in-layered-posets/PROOF.md) | R181 | ⚙️ | - |
-| **597.** | [The XOR-quotient orbit diverges exactly for even divisors](results/number-theory-and-additive/wave-60-4-xor-quotient-dynamics/PROOF.md) | W60.4 | ✅ | [✓](review/reports/wave-60-4.md#5-prior-work) |
-| **597.** | [Exact minimum cyclic-swap distance in near-linear time](bijections-and-methods/wave-35-4-circular-adjacent-swap-distance/PROOF.md) | W35.4 | ⚙️ | [✓](review/reports/wave-35-4.md#5-prior-work) |
-| **597.** | [Face numbers of comb order polytopes by iterated pyramids](bijections-and-methods/wave-45-1-comb-order-polytope-face-lattice/PROOF.md) | W45.1 | ⬜ | [✓](review/reports/wave-45-1.md#5-prior-work) |
-| **600.** | [Letac’s question for short progressions with one distant point](partials/r183-letac-an-isolated-point/PROOF.md) | R183 | 🖥️ | - |
-| **601.** | [Uniform asymptotics for the linear tail of random LIS length](results/enumerative-combinatorics/wave-12-8-linear-lis-tail/PROOF.md) | W12.8 | ⬜ | [✓](review/reports/wave-12-8.md#5-prior-work) |
-| **601.** | [A uniform Hankel positivity window for long forbidden patterns](partials/wave-6-3-stieltjes-positivity-long-patterns/PROOF.md) | W6.3 | ⚙️ | [✓](review/reports/wave-6-3.md#5-prior-work) |
-| **601.** | [The largest caterpillar in a uniform unlabelled tree](partials/wave-47-6-caterpillar-deletion-crt/PROOF.md) | W47.6 | ⚙️ | [✓](review/reports/wave-47-6.md#5-prior-work) |
-| **601.** | [Robust chromatic numbers with prescribed factor values](results/graphs-and-algorithms/wave-56-6-robust-chromatic-prescribed-unions/PROOF.md) | W56.6 | ⚙️ | [✓](review/reports/wave-56-6.md#5-prior-work) |
-| **601.** | [The smallest missing fringe subtree in a uniform unordered tree](self-posed/wave-46-6-universal-fringe-coverage-unordered-trees/PROOF.md) | W46.6 | ⚙️ | [✓](review/reports/wave-46-6.md#5-prior-work) |
-| **606.** | [Asymptotics for seaweeds of fixed index or fixed defect](partials/r182-seaweed-tails/PROOF.md) | R182 | ⬜ | - |
-| **607.** | [The greedy one-common-bit sequence is a permutation](results/enumerative-combinatorics/wave-60-2-one-common-bit-greedy-permutation/PROOF.md) | W60.2 | ⬜ | [✓](review/reports/wave-60-2.md#5-prior-work) |
-| **608.** | [Centrally symmetric three-polytope types without stationary volume product](results/discrete-geometry-and-tilings/r350-kuperberg-mahler-critical-points/PROOF.md) | R350 | ⬜ | [✓](review/reports/r350.md#5-prior-work) |
-| **609.** | [Draft: An online batch strategy with optimal long-run cost](results/analysis-probability-and-optimization/r361-online-batch-clearing/PROOF.md) | R361 | ⬜ | - |
-| **610.** | [Partial draft: Tight BAR data need not determine stability or state-space collapse](partials/r378-bar-separation/PROOF.md) | R378 | ⬜ | - |
-| **611.** | [Partial draft: The first nonpositive Taylor coefficient at fixed factor count and total exponent](partials/r379-hall-positive-run/PROOF.md) | R379 | ⬜ | - |
-| **612.** | [Draft: Green superlevels can lose linear accessibility in every dimension above two](results/analysis-probability-and-optimization/r382-lewis-linear-accessibility/PROOF.md) | R382 | ⬜ | - |
-| **613.** | [Draft: Arbitrarily slow unbounded treewidth in permutation classes](results/enumerative-combinatorics/r385-opler-permutation-treewidth/PROOF.md) | R385 | ⬜ | - |
-| **614.** | [Partial draft: A one-sided Turán bound on complex curves and nonspanning on rectifiable arcs](partials/r390-turan-arbitrary-arcs/PROOF.md) | R390 | ⬜ | - |
-| **615.** | [Partial draft: Many divisors with no pairwise-coprime consecutive triple](partials/r391-coprime-triple-avoidance/PROOF.md) | R391 | ⬜ | - |
-| **616.** | [Partial draft: Long blocks of pairwise-coprime consecutive divisors](partials/r393-coprime-divisor-runs/PROOF.md) | R393 | ⬜ | - |
-| **617.** | [Draft: Joint fluctuations of Erdős’s prime and divisor congruence chains](results/number-theory-and-additive/r397-congruence-chain-phases/PROOF.md) | R397 | ⬜ | - |
+| **565.** | [Xu–Yan Problem 5.8 has a negative answer](results/algebra-and-coding/wave-50-3-xu-yan-t-eight-squares/PROOF.md) | W50.3 | 🟢 | [✓](review/reports/wave-50-3.md#5-prior-work) |
+| **565.** | [The robust line-graph inequality fails, minimally at five vertices](results/graphs-and-algorithms/wave-51-5-bacso-patkos-tuza-vizer-robust-line-graph/PROOF.md) | W51.5 | 🟡 | [✓](review/reports/wave-51-5.md#5-prior-work) |
+| **567.** | [Gaussian convex-hull intersection probabilities in the plane and space](partials/wave-59-6-planar-gaussian-radon-concavity/PROOF.md) | W59.6 | 🖥️ | [✓](review/reports/wave-59-6.md#5-prior-work) |
+| **567.** | [Sublinear doubly resolving sets for folded hypercubes](partials/wave-16-8-folded-cube-doubly-resolving/PROOF.md) | W16.8 | ⚙️ | [✓](review/reports/wave-16-8.md#5-prior-work) |
+| **569.** | [The local parameter of the folded cube has order n²⁄³](partials/r175-local-folded-cube-parameter/PROOF.md) | R175 | ⬜ | - |
+| **570.** | [The sharp exponential rate of the two-path Manhattan determinant](partials/wave-43-6-manhattan-determinant-entropy/PROOF.md) | W43.6 | ⚙️ | [✓](review/reports/wave-43-6.md#5-prior-work) |
+| **570.** | [The exact shortest length of a 4-permutation-avoiding word](results/enumerative-combinatorics/wave-42-5-four-permutation-avoiding-words/PROOF.md) | W42.5 | ⚙️ | [✓](review/reports/wave-42-5.md#5-prior-work) |
+| **570.** | [A sublinear grid coloring avoiding two constant diagonals](partials/wave-46-5-grid-no-equal-diagonals/PROOF.md) | W46.5 | ⬜ | [✓](review/reports/wave-46-5.md#5-prior-work) |
+| **573.** | [Counterexamples to joint position-number extremality](results/graphs-and-algorithms/wave-41-3-sparse-general-monophonic-position/PROOF.md) | W41.3 | 🟡 | [✓](review/reports/wave-41-3.md#5-prior-work) |
+| **573.** | [Exact planar line-cover numbers: dodecahedron 9, icosahedron 15](results/discrete-geometry-and-tilings/wave-58-3-platonic-line-cover-numbers/PROOF.md) | W58.3 | 🖥️ | [✓](review/reports/wave-58-3.md#5-prior-work) |
+| **573.** | [Exact constants for fractional-part and nearest-integer sums](results/number-theory-and-additive/wave-37-3-weighted-fractional-and-nearest-sums/PROOF.md) | W37.3 | ⚙️ | [✓](review/reports/wave-37-3.md#5-prior-work) |
+| **576.** | [A logarithmic gain for avoiding affine and linear flats in grids](partials/r178-avoiding-flats-in-grids/PROOF.md) | R178 | ⬜ | - |
+| **577.** | [Prescribing iterated conditional tail means with an entire MGF](results/analysis-probability-and-optimization/wave-37-4-prescribed-conditional-tail-means/PROOF.md) | W37.4 | ⬜ | [✓](review/reports/wave-37-4.md#5-prior-work) |
+| **577.** | [Covariance and concentration of powers in random words](results/analysis-probability-and-optimization/wave-44-4-covariance-of-word-powers/PROOF.md) | W44.4 | ⬜ | [✓](review/reports/wave-44-4.md#5-prior-work) |
+| **577.** | [Domatically perfect three-dimensional path grids](partials/wave-54-3-3d-domatically-perfect-grids/PROOF.md) | W54.3 | 🖥️ | [✓](review/reports/wave-54-3.md#5-prior-work) |
+| **577.** | [Sharp convergence rates for asymmetric Stengle interval problems](self-posed/wave-28-6-sharp-stengle-rates-asymmetric-odd-boundaries/PROOF.md) | W28.6 | ⬜ | [✓](review/reports/wave-28-6.md#5-prior-work) |
+| **581.** | [Testing sharpness of the Grundy total domination degree bound](results/graphs-and-algorithms/wave-26-6-sharp-grundy-total-degree-bound/PROOF.md) | W26.6 | ⚙️ | [✓](review/reports/wave-26-6.md#5-prior-work) |
+| **582.** | [A determinant formula for words without repeated bigrams](results/enumerative-combinatorics/wave-41-6-bigram-trail-determinant/PROOF.md) | W41.6 | ⚙️ | [✓](review/reports/wave-41-6.md#5-prior-work) |
+| **583.** | [A p-adic limit for normalized Fourier permanents at prime powers](self-posed/wave-48-5-cyclic-fourier-permanent-padic/PROOF.md) | W48.5 | ⚙️ | [✓](review/reports/wave-48-5.md#5-prior-work) |
+| **583.** | [No finite-period Gaussian Ehrhart rule for odd-denominator squares](self-posed/wave-47-7-gaussian-square-no-finite-period/PROOF.md) | W47.7 | ⚙️ | [✓](review/reports/wave-47-7.md#5-prior-work) |
+| **585.** | [Balanced gamma vectors for graded posets with few levels](partials/r179-balanced-gamma-vectors-of-graded-posets/PROOF.md) | R179 | ⬜ | - |
+| **586.** | [One-pass near-optimal packing of disjoint subsequences](self-posed/wave-48-1-disjoint-subsequence-quantitative/PROOF.md) | W48.1 | ⬜ | [✓](review/reports/wave-48-1.md#5-prior-work) |
+| **587.** | [The Archer–Laudone factor-of-three period equivalence is false](results/enumerative-combinatorics/wave-33-1-archer-laudone-fundamental-period/PROOF.md) | W33.1 | ✅ | [✓](review/reports/wave-33-1.md#5-prior-work) |
+| **587.** | [Exact dyadic row maxima of Stern polynomials at positive arguments](results/number-theory-and-additive/wave-13-7-stern-polynomial-row-maxima/PROOF.md) | W13.7 | ⚙️ | [✓](review/reports/wave-13-7.md#5-prior-work) |
+| **587.** | [Which long diagonals force concurrence in a projective cube?](results/discrete-geometry-and-tilings/wave-45-7-cube-diagonal-concurrence/PROOF.md) | W45.7 | ⚙️ | [✓](review/reports/wave-45-7.md#5-prior-work) |
+| **590.** | [A fixed symmetric power determines the permutation’s cycle type](self-posed/wave-29-5-recovering-permutation-cycles-from-symmetric-powers/PROOF.md) | W29.5 | ⬜ | [✓](review/reports/wave-29-5.md#5-prior-work) |
+| **590.** | [Balancing signs enlarges mixed sumsets of same-step progressions](self-posed/wave-26-2-two-progressions-mixed-fold-monotonicity/PROOF.md) | W26.2 | ⚙️ | [✓](review/reports/wave-26-2.md#5-prior-work) |
+| **592.** | [Divisor words and gaps between ultrafriable integers](partials/r180-divisor-words/PROOF.md) | R180 | ⬜ | - |
+| **593.** | [A uniform asymptotic for ordered edge-disjoint Cayley trees](partials/wave-43-5-disjoint-cayley-trees-uniform-asymptotics/PROOF.md) | W43.5 | ⚙️ | [✓](review/reports/wave-43-5.md#5-prior-work) |
+| **593.** | [Poisson windows for each fixed cycle rank in square-box percolation](partials/wave-47-8-percolation-fixed-cycle-rank-poisson/PROOF.md) | W47.8 | ⬜ | [✓](review/reports/wave-47-8.md#5-prior-work) |
+| **593.** | [D-finiteness changes at four identical compressed turns](self-posed/wave-36-2-grid-path-four-turns/PROOF.md) | W36.2 | ⚙️ | [✓](review/reports/wave-36-2.md#5-prior-work) |
+| **593.** | [Minimum volume and second-dilation bounds for empty simplices](self-posed/wave-51-8-empty-simplex-second-dilate-minimum/PROOF.md) | W51.8 | ⚙️ | [✓](review/reports/wave-51-8.md#5-prior-work) |
+| **597.** | [The exact clumsy free packing number of every L-polyomino](results/discrete-geometry-and-tilings/wave-52-2-finite-free-l-classification/PROOF.md) | W52.2 | 🖥️ | [✓](review/reports/wave-52-2.md#5-prior-work) |
+| **597.** | [The exact clumsy free packing number of every T-polyomino](results/discrete-geometry-and-tilings/wave-52-3-finite-free-t-classification/PROOF.md) | W52.3 | 🖥️ | [✓](review/reports/wave-52-3.md#5-prior-work) |
+| **599.** | [Real stability for layered posets with overlapping matching gaps](partials/r181-matching-gaps-in-layered-posets/PROOF.md) | R181 | ⚙️ | - |
+| **600.** | [The XOR-quotient orbit diverges exactly for even divisors](results/number-theory-and-additive/wave-60-4-xor-quotient-dynamics/PROOF.md) | W60.4 | ✅ | [✓](review/reports/wave-60-4.md#5-prior-work) |
+| **600.** | [Exact minimum cyclic-swap distance in near-linear time](bijections-and-methods/wave-35-4-circular-adjacent-swap-distance/PROOF.md) | W35.4 | ⚙️ | [✓](review/reports/wave-35-4.md#5-prior-work) |
+| **600.** | [Face numbers of comb order polytopes by iterated pyramids](bijections-and-methods/wave-45-1-comb-order-polytope-face-lattice/PROOF.md) | W45.1 | ⬜ | [✓](review/reports/wave-45-1.md#5-prior-work) |
+| **603.** | [Letac’s question for short progressions with one distant point](partials/r183-letac-an-isolated-point/PROOF.md) | R183 | 🖥️ | - |
+| **604.** | [Uniform asymptotics for the linear tail of random LIS length](results/enumerative-combinatorics/wave-12-8-linear-lis-tail/PROOF.md) | W12.8 | ⬜ | [✓](review/reports/wave-12-8.md#5-prior-work) |
+| **604.** | [A uniform Hankel positivity window for long forbidden patterns](partials/wave-6-3-stieltjes-positivity-long-patterns/PROOF.md) | W6.3 | ⚙️ | [✓](review/reports/wave-6-3.md#5-prior-work) |
+| **604.** | [The largest caterpillar in a uniform unlabelled tree](partials/wave-47-6-caterpillar-deletion-crt/PROOF.md) | W47.6 | ⚙️ | [✓](review/reports/wave-47-6.md#5-prior-work) |
+| **604.** | [Robust chromatic numbers with prescribed factor values](results/graphs-and-algorithms/wave-56-6-robust-chromatic-prescribed-unions/PROOF.md) | W56.6 | ⚙️ | [✓](review/reports/wave-56-6.md#5-prior-work) |
+| **604.** | [The smallest missing fringe subtree in a uniform unordered tree](self-posed/wave-46-6-universal-fringe-coverage-unordered-trees/PROOF.md) | W46.6 | ⚙️ | [✓](review/reports/wave-46-6.md#5-prior-work) |
+| **609.** | [Asymptotics for seaweeds of fixed index or fixed defect](partials/r182-seaweed-tails/PROOF.md) | R182 | ⬜ | - |
+| **610.** | [The greedy one-common-bit sequence is a permutation](results/enumerative-combinatorics/wave-60-2-one-common-bit-greedy-permutation/PROOF.md) | W60.2 | ⬜ | [✓](review/reports/wave-60-2.md#5-prior-work) |
+| **611.** | [Centrally symmetric three-polytope types without stationary volume product](results/discrete-geometry-and-tilings/r350-kuperberg-mahler-critical-points/PROOF.md) | R350 | ⬜ | [✓](review/reports/r350.md#5-prior-work) |
+| **612.** | [Draft: An online batch strategy with optimal long-run cost](results/analysis-probability-and-optimization/r361-online-batch-clearing/PROOF.md) | R361 | ⬜ | - |
+| **613.** | [Partial draft: Tight BAR data need not determine stability or state-space collapse](partials/r378-bar-separation/PROOF.md) | R378 | ⬜ | - |
+| **614.** | [Partial draft: The first nonpositive Taylor coefficient at fixed factor count and total exponent](partials/r379-hall-positive-run/PROOF.md) | R379 | ⬜ | - |
+| **615.** | [Draft: Green superlevels can lose linear accessibility in every dimension above two](results/analysis-probability-and-optimization/r382-lewis-linear-accessibility/PROOF.md) | R382 | ⬜ | - |
+| **616.** | [Draft: Arbitrarily slow unbounded treewidth in permutation classes](results/enumerative-combinatorics/r385-opler-permutation-treewidth/PROOF.md) | R385 | ⬜ | - |
+| **617.** | [Partial draft: A one-sided Turán bound on complex curves and nonspanning on rectifiable arcs](partials/r390-turan-arbitrary-arcs/PROOF.md) | R390 | ⬜ | - |
+| **618.** | [Partial draft: Many divisors with no pairwise-coprime consecutive triple](partials/r391-coprime-triple-avoidance/PROOF.md) | R391 | ⬜ | - |
+| **619.** | [Partial draft: Long blocks of pairwise-coprime consecutive divisors](partials/r393-coprime-divisor-runs/PROOF.md) | R393 | ⬜ | - |
+| **620.** | [Draft: Joint fluctuations of Erdős’s prime and divisor congruence chains](results/number-theory-and-additive/r397-congruence-chain-phases/PROOF.md) | R397 | ⬜ | - |
 | | <a name="t10-solid-scoped-contributions"></a>**Tier 10. Solid scoped contributions** (24) | | | |
-| **618.** | [Stronger obstructions for divisor-word witnesses](partials/wave-60-8-mo372973-divisor-word-growth/PROOF.md) | W60.8 | ⬜ | [✓](review/reports/wave-60-8.md#5-prior-work) |
-| **619.** | [Four inputs do not determine the domatic-game union invariants](results/graphs-and-algorithms/wave-54-5-domatic-union-invariants/PROOF.md) | W54.5 | 🟡 | [✓](review/reports/wave-54-5.md#5-prior-work) |
-| **619.** | [Convex polyomino projections do not determine rook polynomials](results/enumerative-combinatorics/wave-34-8-rook-polynomial-projections/PROOF.md) | W34.8 | 🟡 | [✓](review/reports/wave-34-8.md#5-prior-work) |
-| **619.** | [The specified dodecahedral tiling of Euclidean space is impossible](bijections-and-methods/wave-55-4-dodecahedral-tiling-spherical-remetricization/PROOF.md) | W55.4 | ⬜ | [✓](review/reports/wave-55-4.md#5-prior-work) |
-| **622.** | [A direct statistic for the middle two Springer deformations](bijections-and-methods/wave-13-2-springer-parity-deformations/PROOF.md) | W13.2 | ⬜ | [✓](review/reports/wave-13-2.md#5-prior-work) |
-| **622.** | [Exact track algorithms for restricted permutations](bijections-and-methods/wave-35-3-restricted-permutations-track-algorithms/PROOF.md) | W35.3 | ⚙️ | [✓](review/reports/wave-35-3.md#5-prior-work) |
-| **622.** | [Every lattice of height at most three has a left-linear NCI construction](self-posed/wave-40-2-height-three-lattices-left-linear-nci/PROOF.md) | W40.2 | ⚙️ | [✓](review/reports/wave-40-2.md#5-prior-work) |
-| **625.** | [Weak-outerstring independent set is W\[1\]-hard in the number of holes](partials/wave-16-3-weak-outerstring-hole-hardness/PROOF.md) | W16.3 | ⚙️ | [✓](review/reports/wave-16-3.md#5-prior-work) |
-| **625.** | [The one-hole classification for weights on an arithmetic progression](results/number-theory-and-additive/wave-48-7-consecutive-weight-spectra/PROOF.md) | W48.7 | 🟡 | [✓](review/reports/wave-48-7.md#5-prior-work) |
-| **625.** | [Descent rationality for finitely based proper Catalan-word classes](results/enumerative-combinatorics/wave-11-bp-catalan-descent-panel/PROOF.md) | W11.B' | ⬜ | [✓](review/reports/wave-11-bp.md#5-prior-work) |
-| **625.** | [The first three binary nice-position conjectures](results/enumerative-combinatorics/wave-50-4-binary-clustered-nice-position-counts/PROOF.md) | W50.4 | ⚙️ | [✓](review/reports/wave-50-4.md#5-prior-work) |
-| **629.** | [Loss of positivity after dividing a difference of Gaussian products](results/enumerative-combinatorics/wave-44-3-gaussian-quotient-counterexamples/PROOF.md) | W44.3 | 🟢 | [✓](review/reports/wave-44-3.md#5-prior-work) |
-| **630.** | [Local complexity of triangle-seeded Ammann–Beenker iterates](results/discrete-geometry-and-tilings/wave-53-5-ammann-beenker-uniform-flc/PROOF.md) | W53.5 | ⬜ | [✓](review/reports/wave-53-5.md#5-prior-work) |
-| **630.** | [The exact extremizers for Cayley completion and Cayley edit distance](results/graphs-and-algorithms/wave-17-3-cayley-completion-extremizers/PROOF.md) | W17.3 | 🟡 | [✓](review/reports/wave-17-3.md#5-prior-work) |
-| **630.** | [Superpolynomially many inputs in balanced upper-set recursion](results/posets-and-topology/wave-42-3-balanced-poset-memoization/PROOF.md) | W42.3 | ⬜ | [✓](review/reports/wave-42-3.md#5-prior-work) |
-| **630.** | [A polynomial whose unit-distance graph has chromatic number four](results/graphs-and-algorithms/wave-43-3-four-chromatic-polynomial-curve/PROOF.md) | W43.3 | 🖥️ | [✓](review/reports/wave-43-3.md#5-prior-work) |
-| **634.** | [Counting unlabeled graphs without complementary neighborhoods](results/graphs-and-algorithms/wave-10-1-gessel-noncomplementary-unlabeled/PROOF.md) | W10.1 | ⚙️ | [✓](review/reports/wave-10-1.md#5-prior-work) |
-| **634.** | [The exact lattice-point spectrum of a rotated integer-side square](results/discrete-geometry-and-tilings/wave-46-4-rotated-square-lattice-spectrum/PROOF.md) | W46.4 | ⚙️ | [✓](review/reports/wave-46-4.md#5-prior-work) |
-| **636.** | [Inverse-Gray sequence graphs are planar with treewidth at most three](self-posed/wave-57-6-inverse-gray-sequence-graph-planarity/PROOF.md) | W57.6 | ⚙️ | [✓](review/reports/wave-57-6.md#5-prior-work) |
-| **636.** | [Toroidal ribbon height parity is controlled by Fourier twists](self-posed/wave-49-6-toroidal-ribbon-height-parity/PROOF.md) | W49.6 | ⚙️ | [✓](review/reports/wave-49-6.md#5-prior-work) |
-| **638.** | [Letac’s three-point problem with smaller reduced gap four](partials/r184-letac-three-points/PROOF.md) | R184 | 🖥️ | - |
-| **639.** | [Draft: Finite-variable model minimality without counting](results/posets-and-topology/r336-weinstein-k-smallness/PROOF.md) | R336 | ⬜ | - |
-| **640.** | [Draft: MSO cannot recognize extension of two circular orders](results/posets-and-topology/r337-courcelle-cyclic-orders/PROOF.md) | R337 | ⬜ | - |
-| **641.** | [Draft: The Strebel sign functional on the area Bergman space](results/analysis-probability-and-optimization/r388-strebel-sign-functional/PROOF.md) | R388 | 🖥️ | - |
+| **621.** | [Stronger obstructions for divisor-word witnesses](partials/wave-60-8-mo372973-divisor-word-growth/PROOF.md) | W60.8 | ⬜ | [✓](review/reports/wave-60-8.md#5-prior-work) |
+| **622.** | [Four inputs do not determine the domatic-game union invariants](results/graphs-and-algorithms/wave-54-5-domatic-union-invariants/PROOF.md) | W54.5 | 🟡 | [✓](review/reports/wave-54-5.md#5-prior-work) |
+| **622.** | [Convex polyomino projections do not determine rook polynomials](results/enumerative-combinatorics/wave-34-8-rook-polynomial-projections/PROOF.md) | W34.8 | 🟡 | [✓](review/reports/wave-34-8.md#5-prior-work) |
+| **622.** | [The specified dodecahedral tiling of Euclidean space is impossible](bijections-and-methods/wave-55-4-dodecahedral-tiling-spherical-remetricization/PROOF.md) | W55.4 | ⬜ | [✓](review/reports/wave-55-4.md#5-prior-work) |
+| **625.** | [A direct statistic for the middle two Springer deformations](bijections-and-methods/wave-13-2-springer-parity-deformations/PROOF.md) | W13.2 | ⬜ | [✓](review/reports/wave-13-2.md#5-prior-work) |
+| **625.** | [Exact track algorithms for restricted permutations](bijections-and-methods/wave-35-3-restricted-permutations-track-algorithms/PROOF.md) | W35.3 | ⚙️ | [✓](review/reports/wave-35-3.md#5-prior-work) |
+| **625.** | [Every lattice of height at most three has a left-linear NCI construction](self-posed/wave-40-2-height-three-lattices-left-linear-nci/PROOF.md) | W40.2 | ⚙️ | [✓](review/reports/wave-40-2.md#5-prior-work) |
+| **628.** | [Weak-outerstring independent set is W\[1\]-hard in the number of holes](partials/wave-16-3-weak-outerstring-hole-hardness/PROOF.md) | W16.3 | ⚙️ | [✓](review/reports/wave-16-3.md#5-prior-work) |
+| **628.** | [The one-hole classification for weights on an arithmetic progression](results/number-theory-and-additive/wave-48-7-consecutive-weight-spectra/PROOF.md) | W48.7 | 🟡 | [✓](review/reports/wave-48-7.md#5-prior-work) |
+| **628.** | [Descent rationality for finitely based proper Catalan-word classes](results/enumerative-combinatorics/wave-11-bp-catalan-descent-panel/PROOF.md) | W11.B' | ⬜ | [✓](review/reports/wave-11-bp.md#5-prior-work) |
+| **628.** | [The first three binary nice-position conjectures](results/enumerative-combinatorics/wave-50-4-binary-clustered-nice-position-counts/PROOF.md) | W50.4 | ⚙️ | [✓](review/reports/wave-50-4.md#5-prior-work) |
+| **632.** | [Loss of positivity after dividing a difference of Gaussian products](results/enumerative-combinatorics/wave-44-3-gaussian-quotient-counterexamples/PROOF.md) | W44.3 | 🟢 | [✓](review/reports/wave-44-3.md#5-prior-work) |
+| **633.** | [Local complexity of triangle-seeded Ammann–Beenker iterates](results/discrete-geometry-and-tilings/wave-53-5-ammann-beenker-uniform-flc/PROOF.md) | W53.5 | ⬜ | [✓](review/reports/wave-53-5.md#5-prior-work) |
+| **633.** | [The exact extremizers for Cayley completion and Cayley edit distance](results/graphs-and-algorithms/wave-17-3-cayley-completion-extremizers/PROOF.md) | W17.3 | 🟡 | [✓](review/reports/wave-17-3.md#5-prior-work) |
+| **633.** | [Superpolynomially many inputs in balanced upper-set recursion](results/posets-and-topology/wave-42-3-balanced-poset-memoization/PROOF.md) | W42.3 | ⬜ | [✓](review/reports/wave-42-3.md#5-prior-work) |
+| **633.** | [A polynomial whose unit-distance graph has chromatic number four](results/graphs-and-algorithms/wave-43-3-four-chromatic-polynomial-curve/PROOF.md) | W43.3 | 🖥️ | [✓](review/reports/wave-43-3.md#5-prior-work) |
+| **637.** | [Counting unlabeled graphs without complementary neighborhoods](results/graphs-and-algorithms/wave-10-1-gessel-noncomplementary-unlabeled/PROOF.md) | W10.1 | ⚙️ | [✓](review/reports/wave-10-1.md#5-prior-work) |
+| **637.** | [The exact lattice-point spectrum of a rotated integer-side square](results/discrete-geometry-and-tilings/wave-46-4-rotated-square-lattice-spectrum/PROOF.md) | W46.4 | ⚙️ | [✓](review/reports/wave-46-4.md#5-prior-work) |
+| **639.** | [Inverse-Gray sequence graphs are planar with treewidth at most three](self-posed/wave-57-6-inverse-gray-sequence-graph-planarity/PROOF.md) | W57.6 | ⚙️ | [✓](review/reports/wave-57-6.md#5-prior-work) |
+| **639.** | [Toroidal ribbon height parity is controlled by Fourier twists](self-posed/wave-49-6-toroidal-ribbon-height-parity/PROOF.md) | W49.6 | ⚙️ | [✓](review/reports/wave-49-6.md#5-prior-work) |
+| **641.** | [Letac’s three-point problem with smaller reduced gap four](partials/r184-letac-three-points/PROOF.md) | R184 | 🖥️ | - |
+| **642.** | [Draft: Finite-variable model minimality without counting](results/posets-and-topology/r336-weinstein-k-smallness/PROOF.md) | R336 | ⬜ | - |
+| **643.** | [Draft: MSO cannot recognize extension of two circular orders](results/posets-and-topology/r337-courcelle-cyclic-orders/PROOF.md) | R337 | ⬜ | - |
+| **644.** | [Draft: The Strebel sign functional on the area Bergman space](results/analysis-probability-and-optimization/r388-strebel-sign-functional/PROOF.md) | R388 | 🖥️ | - |
 | | <a name="t11-specialized-completions-and-partials"></a>**Tier 11. Specialized completions and partials** (29) | | | |
-| **642.** | [Noncomplete graphs with all prescribed neighborhood color classes](results/graphs-and-algorithms/wave-46-1-neighborhood-color-class/PROOF.md) | W46.1 | 🟡 | [✓](review/reports/wave-46-1.md#5-prior-work) |
-| **643.** | [A domination bound for identifying codes beyond trees](results/graphs-and-algorithms/wave-24-5-identifying-codes-bipartite-domination/PROOF.md) | W24.5 | ⚙️ | [✓](review/reports/wave-24-5.md#5-prior-work) |
-| **644.** | [Up to seven vertices per substitution template](partials/wave-2-4-directed-p4-seven-templates/PROOF.md) | W2.4 | 🖥️ | [✓](review/reports/wave-2-4.md#5-prior-work) |
-| **644.** | [Sharp cycle-parity growth at a fixed weak-dual leaf count](partials/wave-54-4-weak-dual-leaf-cycle-ratios/PROOF.md) | W54.4 | ⬜ | [✓](review/reports/wave-54-4.md#5-prior-work) |
-| **644.** | [Linear modulus error for semimagic permutation length](partials/wave-54-1-semimagic-quadratic-modulus-error/PROOF.md) | W54.1 | ⚙️ | [✓](review/reports/wave-54-1.md#5-prior-work) |
-| **647.** | [The exact extremizers of prime-field subset parity bias](self-posed/wave-45-4-parity-bias-exact-extremizers/PROOF.md) | W45.4 | ⬜ | [✓](review/reports/wave-45-4.md#5-prior-work) |
-| **648.** | [A uniform triangular prism needs five integer coordinates](results/discrete-geometry-and-tilings/wave-52-8-uniform-triangular-prism-minimum-dimension/PROOF.md) | W52.8 | ✅ | [✓](review/reports/wave-52-8.md#5-prior-work) |
-| **649.** | [Which graded sets admit a symmetric interval enumerator?](results/posets-and-topology/wave-53-8-schur-positive-interval-posets/PROOF.md) | W53.8 | ⬜ | [✓](review/reports/wave-53-8.md#5-prior-work) |
-| **650.** | [The sharp fixed-size error for two-sided permutation-subset orbits](results/enumerative-combinatorics/wave-13-6-two-sided-permutation-orbit-asymptotics/PROOF.md) | W13.6 | ⬜ | [✓](review/reports/wave-13-6.md#5-prior-work) |
-| **650.** | [Mean crossword rook counts through intermediate density](results/enumerative-combinatorics/wave-32-2-sparse-crossword-rooks-supercritical/PROOF.md) | W32.2 | 🖥️ | [✓](review/reports/wave-32-2.md#5-prior-work) |
-| **650.** | [Exact enumeration and growth of binary simultaneous cores](results/enumerative-combinatorics/wave-46-7-dyadic-simultaneous-core-counts/PROOF.md) | W46.7 | ⚙️ | [✓](review/reports/wave-46-7.md#5-prior-work) |
-| **653.** | [A limiting density for Wiesner’s pair-labelled graphs](partials/r185-pair-labelled-graphs/PROOF.md) | R185 | ⬜ | - |
-| **654.** | [Crown gamma vectors cannot be face vectors of flag complexes](results/posets-and-topology/wave-17-6-crown-gamma-complex-obstruction/PROOF.md) | W17.6 | 🟡 | [✓](review/reports/wave-17-6.md#5-prior-work) |
-| **654.** | [Order 12 for every size in Burcroff–Defant Question 7.1](results/graphs-and-algorithms/wave-54-2-strong-avoidance-order-12/PROOF.md) | W54.2 | ⚙️ | [✓](review/reports/wave-54-2.md#5-prior-work) |
-| **654.** | [A sharper first-moment exponent for LIS multiplicity](results/enumerative-combinatorics/wave-37-2-lis-multiplicity-upper-exponent/PROOF.md) | W37.2 | ⬜ | [✓](review/reports/wave-37-2.md#5-prior-work) |
-| **657.** | [A curvature criterion for the discrete quantitative Helly problem](projects/quantitative-helly-numbers/p9e-curvature.md) | P9e | ⬜ | - |
-| **658.** | [Permuted square dot products over rings and the exact field threshold](results/number-theory-and-additive/wave-48-6-permuted-squares-all-residues/PROOF.md) | W48.6 | 🖥️ | [✓](review/reports/wave-48-6.md#5-prior-work) |
-| **658.** | [Minimum-swap grouping is NP-complete with one scattered symbol](self-posed/wave-47-5-grouping-one-scattered-symbol/PROOF.md) | W47.5 | ⚙️ | [✓](review/reports/wave-47-5.md#5-prior-work) |
-| **660.** | [Nonrepetitive coloring polynomials for trees of diameter at most five](partials/wave-12-3-nonrepetitive-diameter-five/PROOF.md) | W12.3 | ⚙️ | [✓](review/reports/wave-12-3.md#5-prior-work) |
-| **661.** | [Crowding vanishing and the size-excess-two top coefficient](projects/speyer-g-polynomial-and-panzer-n2/proofs/crowding.md) | P2k | ⚙️ | [✓](review/reports/p2k.md#5-prior-work) |
-| **661.** | [Composite graded fillers and prime-carry congruences](projects/sarkozy-sos-problem-7-1/mixed-sign-composite-graded-fillers.md) | P3f | ⚙️ | [✓](review/reports/p3f.md#5-prior-work) |
-| **663.** | [A quadratic-time recurrence for alternating doubled multisets](results/enumerative-combinatorics/wave-33-8-strict-alternating-doubled-multisets/PROOF.md) | W33.8 | ⚙️ | [✓](review/reports/wave-33-8.md#5-prior-work) |
-| **663.** | [A faster exact recursion for parity-alternating 321- and 123-avoiders](results/enumerative-combinatorics/wave-43-7-parity-alternating-321-avoiders/PROOF.md) | W43.7 | ⚙️ | [✓](review/reports/wave-43-7.md#5-prior-work) |
-| **665.** | [A lower bound of two ninths for de Bruijn–Erdős words](partials/r187-subsequence-covers-by-words/PROOF.md) | R187 | ⬜ | - |
-| **666.** | [Two-ray, line-color and interface proof tools](projects/speyer-g-polynomial-and-panzer-n2/exact-tools/README.md) | P2i | ⚙️ | [✓](review/reports/p2i.md#5-prior-work) |
-| **666.** | [Binary rank-seven quintic in specified triangle patterns](projects/speyer-g-polynomial-and-panzer-n2/rank-seven-conditional/README.md) | P2j | 🖥️ | [✓](review/reports/p2j.md#5-prior-work) |
-| **668.** | [Draft: The asymptotic norm of polynomial extension from an incircle to a triangle](results/analysis-probability-and-optimization/r342-revesz-incircle/PROOF.md) | R342 | ⬜ | - |
-| **669.** | [Draft: The Sobolev threshold for radial differences of intersection bodies](self-posed/r347-gardner-sobolev-intersection-threshold/PROOF.md) | R347 | ⬜ | - |
-| **670.** | [Partial draft: A fixed-factor saving for integer Tverberg numbers in the many-part limit](self-posed/r274-integer-tverberg-leading/PROOF.md) | R274 | ⬜ | - |
+| **645.** | [Noncomplete graphs with all prescribed neighborhood color classes](results/graphs-and-algorithms/wave-46-1-neighborhood-color-class/PROOF.md) | W46.1 | 🟡 | [✓](review/reports/wave-46-1.md#5-prior-work) |
+| **646.** | [A domination bound for identifying codes beyond trees](results/graphs-and-algorithms/wave-24-5-identifying-codes-bipartite-domination/PROOF.md) | W24.5 | ⚙️ | [✓](review/reports/wave-24-5.md#5-prior-work) |
+| **647.** | [Up to seven vertices per substitution template](partials/wave-2-4-directed-p4-seven-templates/PROOF.md) | W2.4 | 🖥️ | [✓](review/reports/wave-2-4.md#5-prior-work) |
+| **647.** | [Sharp cycle-parity growth at a fixed weak-dual leaf count](partials/wave-54-4-weak-dual-leaf-cycle-ratios/PROOF.md) | W54.4 | ⬜ | [✓](review/reports/wave-54-4.md#5-prior-work) |
+| **647.** | [Linear modulus error for semimagic permutation length](partials/wave-54-1-semimagic-quadratic-modulus-error/PROOF.md) | W54.1 | ⚙️ | [✓](review/reports/wave-54-1.md#5-prior-work) |
+| **650.** | [The exact extremizers of prime-field subset parity bias](self-posed/wave-45-4-parity-bias-exact-extremizers/PROOF.md) | W45.4 | ⬜ | [✓](review/reports/wave-45-4.md#5-prior-work) |
+| **651.** | [A uniform triangular prism needs five integer coordinates](results/discrete-geometry-and-tilings/wave-52-8-uniform-triangular-prism-minimum-dimension/PROOF.md) | W52.8 | ✅ | [✓](review/reports/wave-52-8.md#5-prior-work) |
+| **652.** | [Which graded sets admit a symmetric interval enumerator?](results/posets-and-topology/wave-53-8-schur-positive-interval-posets/PROOF.md) | W53.8 | ⬜ | [✓](review/reports/wave-53-8.md#5-prior-work) |
+| **653.** | [The sharp fixed-size error for two-sided permutation-subset orbits](results/enumerative-combinatorics/wave-13-6-two-sided-permutation-orbit-asymptotics/PROOF.md) | W13.6 | ⬜ | [✓](review/reports/wave-13-6.md#5-prior-work) |
+| **653.** | [Mean crossword rook counts through intermediate density](results/enumerative-combinatorics/wave-32-2-sparse-crossword-rooks-supercritical/PROOF.md) | W32.2 | 🖥️ | [✓](review/reports/wave-32-2.md#5-prior-work) |
+| **653.** | [Exact enumeration and growth of binary simultaneous cores](results/enumerative-combinatorics/wave-46-7-dyadic-simultaneous-core-counts/PROOF.md) | W46.7 | ⚙️ | [✓](review/reports/wave-46-7.md#5-prior-work) |
+| **656.** | [A limiting density for Wiesner’s pair-labelled graphs](partials/r185-pair-labelled-graphs/PROOF.md) | R185 | ⬜ | - |
+| **657.** | [Crown gamma vectors cannot be face vectors of flag complexes](results/posets-and-topology/wave-17-6-crown-gamma-complex-obstruction/PROOF.md) | W17.6 | 🟡 | [✓](review/reports/wave-17-6.md#5-prior-work) |
+| **657.** | [Order 12 for every size in Burcroff–Defant Question 7.1](results/graphs-and-algorithms/wave-54-2-strong-avoidance-order-12/PROOF.md) | W54.2 | ⚙️ | [✓](review/reports/wave-54-2.md#5-prior-work) |
+| **657.** | [A sharper first-moment exponent for LIS multiplicity](results/enumerative-combinatorics/wave-37-2-lis-multiplicity-upper-exponent/PROOF.md) | W37.2 | ⬜ | [✓](review/reports/wave-37-2.md#5-prior-work) |
+| **660.** | [A curvature criterion for the discrete quantitative Helly problem](projects/quantitative-helly-numbers/p9e-curvature.md) | P9e | ⬜ | - |
+| **661.** | [Permuted square dot products over rings and the exact field threshold](results/number-theory-and-additive/wave-48-6-permuted-squares-all-residues/PROOF.md) | W48.6 | 🖥️ | [✓](review/reports/wave-48-6.md#5-prior-work) |
+| **661.** | [Minimum-swap grouping is NP-complete with one scattered symbol](self-posed/wave-47-5-grouping-one-scattered-symbol/PROOF.md) | W47.5 | ⚙️ | [✓](review/reports/wave-47-5.md#5-prior-work) |
+| **663.** | [Nonrepetitive coloring polynomials for trees of diameter at most five](partials/wave-12-3-nonrepetitive-diameter-five/PROOF.md) | W12.3 | ⚙️ | [✓](review/reports/wave-12-3.md#5-prior-work) |
+| **664.** | [Crowding vanishing and the size-excess-two top coefficient](projects/speyer-g-polynomial-and-panzer-n2/proofs/crowding.md) | P2k | ⚙️ | [✓](review/reports/p2k.md#5-prior-work) |
+| **664.** | [Composite graded fillers and prime-carry congruences](projects/sarkozy-sos-problem-7-1/mixed-sign-composite-graded-fillers.md) | P3f | ⚙️ | [✓](review/reports/p3f.md#5-prior-work) |
+| **666.** | [A quadratic-time recurrence for alternating doubled multisets](results/enumerative-combinatorics/wave-33-8-strict-alternating-doubled-multisets/PROOF.md) | W33.8 | ⚙️ | [✓](review/reports/wave-33-8.md#5-prior-work) |
+| **666.** | [A faster exact recursion for parity-alternating 321- and 123-avoiders](results/enumerative-combinatorics/wave-43-7-parity-alternating-321-avoiders/PROOF.md) | W43.7 | ⚙️ | [✓](review/reports/wave-43-7.md#5-prior-work) |
+| **668.** | [A lower bound of two ninths for de Bruijn–Erdős words](partials/r187-subsequence-covers-by-words/PROOF.md) | R187 | ⬜ | - |
+| **669.** | [Two-ray, line-color and interface proof tools](projects/speyer-g-polynomial-and-panzer-n2/exact-tools/README.md) | P2i | ⚙️ | [✓](review/reports/p2i.md#5-prior-work) |
+| **669.** | [Binary rank-seven quintic in specified triangle patterns](projects/speyer-g-polynomial-and-panzer-n2/rank-seven-conditional/README.md) | P2j | 🖥️ | [✓](review/reports/p2j.md#5-prior-work) |
+| **671.** | [Draft: The asymptotic norm of polynomial extension from an incircle to a triangle](results/analysis-probability-and-optimization/r342-revesz-incircle/PROOF.md) | R342 | ⬜ | - |
+| **672.** | [Draft: The Sobolev threshold for radial differences of intersection bodies](self-posed/r347-gardner-sobolev-intersection-threshold/PROOF.md) | R347 | ⬜ | - |
+| **673.** | [Partial draft: A fixed-factor saving for integer Tverberg numbers in the many-part limit](self-posed/r274-integer-tverberg-leading/PROOF.md) | R274 | ⬜ | - |
 | | <a name="t12-focused-refinements"></a>**Tier 12. Focused refinements** (28) | | | |
-| **671.** | [A formal-power-series proof of de Bruijn's Stirling coefficient identity](bijections-and-methods/wave-9-1-gessel-de-bruijn-formal-proof/PROOF.md) | W9.1 | ⚙️ | [✓](review/reports/wave-9-1.md#5-prior-work) |
-| **672.** | [A noninductive proof of the unique-disjointness rectangle bound](bijections-and-methods/wave-10-6-unique-disjointness-noninductive/PROOF.md) | W10.6 | ⚙️ | [✓](review/reports/wave-10-6.md#5-prior-work) |
-| **672.** | [An involutive proof of the two-antichain proper-merging formula](bijections-and-methods/wave-13-1-antichain-merging-involution/PROOF.md) | W13.1 | ⬜ | [✓](review/reports/wave-13-1.md#5-prior-work) |
-| **672.** | [Three explicit descent-preserving bijections for Catalan words](bijections-and-methods/wave-11-g-catalan-2018-descent-bijections/PROOF.md) | W11.G | ⚙️ | [✓](review/reports/wave-11-g.md#5-prior-work) |
-| **672.** | [Lattice polygons as lattice points in double pyramids](bijections-and-methods/wave-52-7-polygon-lattice-double-pyramids/PROOF.md) | W52.7 | ⚙️ | [✓](review/reports/wave-52-7.md#5-prior-work) |
-| **676.** | [Exact p-adic image probability under two subgroup constraints](results/algebra-and-coding/wave-53-4-sato-haar-matrix-subgroups/PROOF.md) | W53.4 | ⚙️ | [✓](review/reports/wave-53-4.md#5-prior-work) |
-| **676.** | [The pointwise sign of the odd-power cosine convolution](results/analysis-probability-and-optimization/wave-34-4-discrete-cosine-convolution-sign/PROOF.md) | W34.4 | ⚙️ | [✓](review/reports/wave-34-4.md#5-prior-work) |
-| **678.** | [Periodic mixtures for every rectangular rotation coding](partials/wave-55-7-rectangle-coding-periodic-mixtures/PROOF.md) | W55.7 | ⚙️ | [✓](review/reports/wave-55-7.md#5-prior-work) |
-| **678.** | [Short exchanges for even extremal path partitions](partials/wave-16-7-even-extremal-path-partitions/PROOF.md) | W16.7 | ⬜ | [✓](review/reports/wave-16-7.md#5-prior-work) |
-| **678.** | [Sharp linear bounds for equilateral subgroups of geodesic tori](partials/wave-14-7-equilateral-torus-subgroups/PROOF.md) | W14.7 | ⚙️ | [✓](review/reports/wave-14-7.md#5-prior-work) |
-| **681.** | [Exposed weight fibers: positivity is equivalent to being a join](partials/wave-15-4-weighted-ehrhart-exposed-fibers/PROOF.md) | W15.4 | ⚙️ | [✓](review/reports/wave-15-4.md#5-prior-work) |
-| **681.** | [Non-D-finiteness for weighted (4321,4231)-avoiding involutions](results/enumerative-combinatorics/wave-20-4-involutions-4321-4231-non-d-finite/PROOF.md) | W20.4 | ⬜ | [✓](review/reports/wave-20-4.md#5-prior-work) |
-| **683.** | [Pair-labelled graphs with small local nonedge matchings](partials/wave-49-4-pair-labelled-graph-edge-bounds/PROOF.md) | W49.4 | ⚙️ | [✓](review/reports/wave-49-4.md#5-prior-work) |
-| **683.** | [A 4/3 obstruction to multiplicative equitable coloring](partials/wave-18-2-equitable-block-graph-four-thirds/PROOF.md) | W18.2 | ⚙️ | [✓](review/reports/wave-18-2.md#5-prior-work) |
-| **685.** | [The full fixed-point law of a nearly increasing permutation](self-posed/wave-31-6-near-increasing-fixed-point-law/PROOF.md) | W31.6 | ⚙️ | [✓](review/reports/wave-31-6.md#5-prior-work) |
-| **685.** | [Strongly balanced graphs of logarithmic girth at fixed sparse density](self-posed/wave-48-3-many-strongly-balanced-graphs/PROOF.md) | W48.3 | ⬜ | [✓](review/reports/wave-48-3.md#5-prior-work) |
-| **685.** | [A sharp count and parity correction for reverse-complement windows](self-posed/wave-49-3-reverse-complement-window-probability/PROOF.md) | W49.3 | ⬜ | [✓](review/reports/wave-49-3.md#5-prior-work) |
-| **685.** | [The constant 1/8 for 321-avoiding two-level alpha-comb extensions](results/enumerative-combinatorics/wave-32-5-alpha-comb-two-level-321-asymptotic/PROOF.md) | W32.5 | ⚙️ | [✓](review/reports/wave-32-5.md#5-prior-work) |
-| **689.** | [The Hopkins–Weiler hill inequality: when it is strict](results/graphs-and-algorithms/wave-5-5-poset-hill-strictness/PROOF.md) | W5.5 | ⚙️ | [✓](review/reports/wave-5-5.md#5-prior-work) |
-| **689.** | [Generating functions and roots of semipermutation Eulerian numbers](results/enumerative-combinatorics/wave-37-8-semipermutation-eulerian-transform/PROOF.md) | W37.8 | ⚙️ | [✓](review/reports/wave-37-8.md#5-prior-work) |
-| **689.** | [A direct formula for XOR triples of upper binary intervals](results/number-theory-and-additive/wave-44-2-dyadic-xor-interval-correlation/PROOF.md) | W44.2 | ⬜ | [✓](review/reports/wave-44-2.md#5-prior-work) |
-| **692.** | [A linear lower bound for the word version of de Bruijn–Erdős](partials/wave-35-6-de-bruijn-erdos-for-words-linear/PROOF.md) | W35.6 | ⬜ | [✓](review/reports/wave-35-6.md#5-prior-work) |
-| **692.** | [Dense unlabelled graphs with a prescribed number of components](partials/wave-48-4-dense-unlabelled-graphs-components/PROOF.md) | W48.4 | ⚙️ | [✓](review/reports/wave-48-4.md#5-prior-work) |
-| **692.** | [Sharp certificate and atlas tradeoffs for product posets](partials/wave-17-4-poset-grid-atlas-tradeoff/PROOF.md) | W17.4 | ⚙️ | [✓](review/reports/wave-17-4.md#5-prior-work) |
-| **695.** | [A period-two atom of length twelve (in fact, a pair)](partials/wave-12-2-fundamental-period-two-counterexample/PROOF.md) | W12.2 | 🟡 | [✓](review/reports/wave-12-2.md#5-prior-work) |
-| **696.** | [The extremal and near-extremal cross-exact-one pairs](self-posed/wave-34-5-cross-one-extremizers/PROOF.md) | W34.5 | ⚙️ | [✓](review/reports/wave-34-5.md#5-prior-work) |
-| **696.** | [The first correction for grid permutations preserving no adjacency](self-posed/wave-60-3-directed-grid-overlap-sharp-asymptotics/PROOF.md) | W60.3 | ⚙️ | [✓](review/reports/wave-60-3.md#5-prior-work) |
-| **698.** | [Partial draft: A smaller LP-relative bound for heterogeneous unit-density online knapsack](partials/r392-unit-density-stochastic-knapsack/PROOF.md) | R392 | ⬜ | - |
+| **674.** | [A formal-power-series proof of de Bruijn's Stirling coefficient identity](bijections-and-methods/wave-9-1-gessel-de-bruijn-formal-proof/PROOF.md) | W9.1 | ⚙️ | [✓](review/reports/wave-9-1.md#5-prior-work) |
+| **675.** | [A noninductive proof of the unique-disjointness rectangle bound](bijections-and-methods/wave-10-6-unique-disjointness-noninductive/PROOF.md) | W10.6 | ⚙️ | [✓](review/reports/wave-10-6.md#5-prior-work) |
+| **675.** | [An involutive proof of the two-antichain proper-merging formula](bijections-and-methods/wave-13-1-antichain-merging-involution/PROOF.md) | W13.1 | ⬜ | [✓](review/reports/wave-13-1.md#5-prior-work) |
+| **675.** | [Three explicit descent-preserving bijections for Catalan words](bijections-and-methods/wave-11-g-catalan-2018-descent-bijections/PROOF.md) | W11.G | ⚙️ | [✓](review/reports/wave-11-g.md#5-prior-work) |
+| **675.** | [Lattice polygons as lattice points in double pyramids](bijections-and-methods/wave-52-7-polygon-lattice-double-pyramids/PROOF.md) | W52.7 | ⚙️ | [✓](review/reports/wave-52-7.md#5-prior-work) |
+| **679.** | [Exact p-adic image probability under two subgroup constraints](results/algebra-and-coding/wave-53-4-sato-haar-matrix-subgroups/PROOF.md) | W53.4 | ⚙️ | [✓](review/reports/wave-53-4.md#5-prior-work) |
+| **679.** | [The pointwise sign of the odd-power cosine convolution](results/analysis-probability-and-optimization/wave-34-4-discrete-cosine-convolution-sign/PROOF.md) | W34.4 | ⚙️ | [✓](review/reports/wave-34-4.md#5-prior-work) |
+| **681.** | [Periodic mixtures for every rectangular rotation coding](partials/wave-55-7-rectangle-coding-periodic-mixtures/PROOF.md) | W55.7 | ⚙️ | [✓](review/reports/wave-55-7.md#5-prior-work) |
+| **681.** | [Short exchanges for even extremal path partitions](partials/wave-16-7-even-extremal-path-partitions/PROOF.md) | W16.7 | ⬜ | [✓](review/reports/wave-16-7.md#5-prior-work) |
+| **681.** | [Sharp linear bounds for equilateral subgroups of geodesic tori](partials/wave-14-7-equilateral-torus-subgroups/PROOF.md) | W14.7 | ⚙️ | [✓](review/reports/wave-14-7.md#5-prior-work) |
+| **684.** | [Exposed weight fibers: positivity is equivalent to being a join](partials/wave-15-4-weighted-ehrhart-exposed-fibers/PROOF.md) | W15.4 | ⚙️ | [✓](review/reports/wave-15-4.md#5-prior-work) |
+| **684.** | [Non-D-finiteness for weighted (4321,4231)-avoiding involutions](results/enumerative-combinatorics/wave-20-4-involutions-4321-4231-non-d-finite/PROOF.md) | W20.4 | ⬜ | [✓](review/reports/wave-20-4.md#5-prior-work) |
+| **686.** | [Pair-labelled graphs with small local nonedge matchings](partials/wave-49-4-pair-labelled-graph-edge-bounds/PROOF.md) | W49.4 | ⚙️ | [✓](review/reports/wave-49-4.md#5-prior-work) |
+| **686.** | [A 4/3 obstruction to multiplicative equitable coloring](partials/wave-18-2-equitable-block-graph-four-thirds/PROOF.md) | W18.2 | ⚙️ | [✓](review/reports/wave-18-2.md#5-prior-work) |
+| **688.** | [The full fixed-point law of a nearly increasing permutation](self-posed/wave-31-6-near-increasing-fixed-point-law/PROOF.md) | W31.6 | ⚙️ | [✓](review/reports/wave-31-6.md#5-prior-work) |
+| **688.** | [Strongly balanced graphs of logarithmic girth at fixed sparse density](self-posed/wave-48-3-many-strongly-balanced-graphs/PROOF.md) | W48.3 | ⬜ | [✓](review/reports/wave-48-3.md#5-prior-work) |
+| **688.** | [A sharp count and parity correction for reverse-complement windows](self-posed/wave-49-3-reverse-complement-window-probability/PROOF.md) | W49.3 | ⬜ | [✓](review/reports/wave-49-3.md#5-prior-work) |
+| **688.** | [The constant 1/8 for 321-avoiding two-level alpha-comb extensions](results/enumerative-combinatorics/wave-32-5-alpha-comb-two-level-321-asymptotic/PROOF.md) | W32.5 | ⚙️ | [✓](review/reports/wave-32-5.md#5-prior-work) |
+| **692.** | [The Hopkins–Weiler hill inequality: when it is strict](results/graphs-and-algorithms/wave-5-5-poset-hill-strictness/PROOF.md) | W5.5 | ⚙️ | [✓](review/reports/wave-5-5.md#5-prior-work) |
+| **692.** | [Generating functions and roots of semipermutation Eulerian numbers](results/enumerative-combinatorics/wave-37-8-semipermutation-eulerian-transform/PROOF.md) | W37.8 | ⚙️ | [✓](review/reports/wave-37-8.md#5-prior-work) |
+| **692.** | [A direct formula for XOR triples of upper binary intervals](results/number-theory-and-additive/wave-44-2-dyadic-xor-interval-correlation/PROOF.md) | W44.2 | ⬜ | [✓](review/reports/wave-44-2.md#5-prior-work) |
+| **695.** | [A linear lower bound for the word version of de Bruijn–Erdős](partials/wave-35-6-de-bruijn-erdos-for-words-linear/PROOF.md) | W35.6 | ⬜ | [✓](review/reports/wave-35-6.md#5-prior-work) |
+| **695.** | [Dense unlabelled graphs with a prescribed number of components](partials/wave-48-4-dense-unlabelled-graphs-components/PROOF.md) | W48.4 | ⚙️ | [✓](review/reports/wave-48-4.md#5-prior-work) |
+| **695.** | [Sharp certificate and atlas tradeoffs for product posets](partials/wave-17-4-poset-grid-atlas-tradeoff/PROOF.md) | W17.4 | ⚙️ | [✓](review/reports/wave-17-4.md#5-prior-work) |
+| **698.** | [A period-two atom of length twelve (in fact, a pair)](partials/wave-12-2-fundamental-period-two-counterexample/PROOF.md) | W12.2 | 🟡 | [✓](review/reports/wave-12-2.md#5-prior-work) |
+| **699.** | [The extremal and near-extremal cross-exact-one pairs](self-posed/wave-34-5-cross-one-extremizers/PROOF.md) | W34.5 | ⚙️ | [✓](review/reports/wave-34-5.md#5-prior-work) |
+| **699.** | [The first correction for grid permutations preserving no adjacency](self-posed/wave-60-3-directed-grid-overlap-sharp-asymptotics/PROOF.md) | W60.3 | ⚙️ | [✓](review/reports/wave-60-3.md#5-prior-work) |
+| **701.** | [Partial draft: A smaller LP-relative bound for heterogeneous unit-density online knapsack](partials/r392-unit-density-stochastic-knapsack/PROOF.md) | R392 | ⬜ | - |
 | | <a name="t13-narrow-exact-results"></a>**Tier 13. Narrow exact results** (16) | | | |
-| **699.** | [Bounded signed displacement admits no higher R-match](results/enumerative-combinatorics/wave-10-7-signed-displacement-no-pop-match/PROOF.md) | W10.7 | ⚙️ | [✓](review/reports/wave-10-7.md#5-prior-work) |
-| **699.** | [An exact two-rank formula for the number of odd descent-set counts](results/enumerative-combinatorics/wave-34-3-descent-set-odd-count/PROOF.md) | W34.3 | ⚙️ | [✓](review/reports/wave-34-3.md#5-prior-work) |
-| **699.** | [The asymptotic for doubly alternating permutations](results/enumerative-combinatorics/wave-34-7-doubly-alternating-asymptotic/PROOF.md) | W34.7 | ⚙️ | [✓](review/reports/wave-34-7.md#5-prior-work) |
-| **702.** | [The domination number of C(269;1,12) is 56](results/graphs-and-algorithms/wave-49-8-circulant-jump12-exact-on-4-mod-5/PROOF.md) | W49.8 | 🖥️ | [✓](review/reports/wave-49-8.md#5-prior-work) |
-| **702.** | [The exact multiset dimension of height-four king strips](results/graphs-and-algorithms/wave-52-5-king-strips-height-four/PROOF.md) | W52.5 | 🖥️ | [✓](review/reports/wave-52-5.md#5-prior-work) |
-| **702.** | [A circulant that stays nonsingular after any vertex deletion](results/graphs-and-algorithms/wave-35-7-adjacency-determinant-every-vertex/PROOF.md) | W35.7 | ⚙️ | [✓](review/reports/wave-35-7.md#5-prior-work) |
-| **705.** | [Counting fixed points of the double fundamental bijection](partials/r188-double-fundamental-bijection/PROOF.md) | R188 | ⚙️ | - |
-| **706.** | [No single poset pattern counts marked ternary compositions](results/enumerative-combinatorics/wave-10-8-ternary-composition-levels-no-pop/PROOF.md) | W10.8 | ⬜ | [✓](review/reports/wave-10-8.md#5-prior-work) |
-| **707.** | [Closed-form local multiset dimension of bare theta graphs](results/graphs-and-algorithms/wave-52-4-bicyclic-local-multiset/PROOF.md) | W52.4 | 🖥️ | [✓](review/reports/wave-52-4.md#5-prior-work) |
-| **707.** | [Minimizing bipartite list-edge-coloring counts by opposite nesting](self-posed/wave-58-2-oppositely-nested-vertex-palettes/PROOF.md) | W58.2 | ⬜ | [✓](review/reports/wave-58-2.md#5-prior-work) |
-| **709.** | [An exact recurrence for Williams's cyclic edge labels](results/enumerative-combinatorics/wave-53-2-williams-cyclic-labelings/PROOF.md) | W53.2 | ⚙️ | [✓](review/reports/wave-53-2.md#5-prior-work) |
-| **709.** | [The four-record enumerator of alternating permutations](results/enumerative-combinatorics/wave-56-1-four-records-on-alternating-permutations/PROOF.md) | W56.1 | ⚙️ | [✓](review/reports/wave-56-1.md#5-prior-work) |
-| **709.** | [Balanced binary arrays: asymptotic with its first correction](results/enumerative-combinatorics/wave-12-7-six-column-margins/PROOF.md) | W12.7 | ⚙️ | [✓](review/reports/wave-12-7.md#5-prior-work) |
-| **709.** | [Mean counts of 132 and 312 patterns in (12;1→3)-avoiders](results/enumerative-combinatorics/wave-51-1-fu-yang-arrow-avoider-triple-series/PROOF.md) | W51.1 | ⚙️ | [✓](review/reports/wave-51-1.md#5-prior-work) |
-| **713.** | [Which composition ideals have the same subword enumerator?](self-posed/wave-32-1-composition-ideal-enumerator-classification/PROOF.md) | W32.1 | ⚙️ | [✓](review/reports/wave-32-1.md#5-prior-work) |
-| **714.** | [Partial draft: A factor-six Newman inequality and the sharp diffuse-spectrum limit](partials/r394-newman-muntz-constant/PROOF.md) | R394 | ⬜ | - |
+| **702.** | [Bounded signed displacement admits no higher R-match](results/enumerative-combinatorics/wave-10-7-signed-displacement-no-pop-match/PROOF.md) | W10.7 | ⚙️ | [✓](review/reports/wave-10-7.md#5-prior-work) |
+| **702.** | [An exact two-rank formula for the number of odd descent-set counts](results/enumerative-combinatorics/wave-34-3-descent-set-odd-count/PROOF.md) | W34.3 | ⚙️ | [✓](review/reports/wave-34-3.md#5-prior-work) |
+| **702.** | [The asymptotic for doubly alternating permutations](results/enumerative-combinatorics/wave-34-7-doubly-alternating-asymptotic/PROOF.md) | W34.7 | ⚙️ | [✓](review/reports/wave-34-7.md#5-prior-work) |
+| **705.** | [The domination number of C(269;1,12) is 56](results/graphs-and-algorithms/wave-49-8-circulant-jump12-exact-on-4-mod-5/PROOF.md) | W49.8 | 🖥️ | [✓](review/reports/wave-49-8.md#5-prior-work) |
+| **705.** | [The exact multiset dimension of height-four king strips](results/graphs-and-algorithms/wave-52-5-king-strips-height-four/PROOF.md) | W52.5 | 🖥️ | [✓](review/reports/wave-52-5.md#5-prior-work) |
+| **705.** | [A circulant that stays nonsingular after any vertex deletion](results/graphs-and-algorithms/wave-35-7-adjacency-determinant-every-vertex/PROOF.md) | W35.7 | ⚙️ | [✓](review/reports/wave-35-7.md#5-prior-work) |
+| **708.** | [Counting fixed points of the double fundamental bijection](partials/r188-double-fundamental-bijection/PROOF.md) | R188 | ⚙️ | - |
+| **709.** | [No single poset pattern counts marked ternary compositions](results/enumerative-combinatorics/wave-10-8-ternary-composition-levels-no-pop/PROOF.md) | W10.8 | ⬜ | [✓](review/reports/wave-10-8.md#5-prior-work) |
+| **710.** | [Closed-form local multiset dimension of bare theta graphs](results/graphs-and-algorithms/wave-52-4-bicyclic-local-multiset/PROOF.md) | W52.4 | 🖥️ | [✓](review/reports/wave-52-4.md#5-prior-work) |
+| **710.** | [Minimizing bipartite list-edge-coloring counts by opposite nesting](self-posed/wave-58-2-oppositely-nested-vertex-palettes/PROOF.md) | W58.2 | ⬜ | [✓](review/reports/wave-58-2.md#5-prior-work) |
+| **712.** | [An exact recurrence for Williams's cyclic edge labels](results/enumerative-combinatorics/wave-53-2-williams-cyclic-labelings/PROOF.md) | W53.2 | ⚙️ | [✓](review/reports/wave-53-2.md#5-prior-work) |
+| **712.** | [The four-record enumerator of alternating permutations](results/enumerative-combinatorics/wave-56-1-four-records-on-alternating-permutations/PROOF.md) | W56.1 | ⚙️ | [✓](review/reports/wave-56-1.md#5-prior-work) |
+| **712.** | [Balanced binary arrays: asymptotic with its first correction](results/enumerative-combinatorics/wave-12-7-six-column-margins/PROOF.md) | W12.7 | ⚙️ | [✓](review/reports/wave-12-7.md#5-prior-work) |
+| **712.** | [Mean counts of 132 and 312 patterns in (12;1→3)-avoiders](results/enumerative-combinatorics/wave-51-1-fu-yang-arrow-avoider-triple-series/PROOF.md) | W51.1 | ⚙️ | [✓](review/reports/wave-51-1.md#5-prior-work) |
+| **716.** | [Which composition ideals have the same subword enumerator?](self-posed/wave-32-1-composition-ideal-enumerator-classification/PROOF.md) | W32.1 | ⚙️ | [✓](review/reports/wave-32-1.md#5-prior-work) |
+| **717.** | [Partial draft: A factor-six Newman inequality and the sharp diffuse-spectrum limit](partials/r394-newman-muntz-constant/PROOF.md) | R394 | ⬜ | - |
 | | <a name="t14-companions-and-limited-advances"></a>**Tier 14. Companions and limited advances** (18) | | | |
-| **715.** | [Barriers to local repair](projects/colorful-convex-partitions/19-characteristic-barrier.md) | P1f | 🖥️ | [✓](review/reports/p1f.md#5-prior-work) |
-| **716.** | [Granvik's odd-column row sums have sixteen or seventeen zeros](results/number-theory-and-additive/wave-57-7-granvik-odd-row-sums/PROOF.md) | W57.7 | ⬜ | [✓](review/reports/wave-57-7.md#5-prior-work) |
-| **716.** | [Signed Eulerian subgraphs of two directed Hamiltonian cycles](partials/wave-6-5-hamiltonian-eulerian-exact-mean/PROOF.md) | W6.5 | ⚙️ | [✓](review/reports/wave-6-5.md#5-prior-work) |
-| **716.** | [Finite extremal obstructions for the distinguishing index](partials/wave-49-7-distinguishing-index-extremal-core/PROOF.md) | W49.7 | 🖥️ | [✓](review/reports/wave-49-7.md#5-prior-work) |
-| **719.** | [Exact enumeration of the size-five equal-line-sum triangular arrays](results/enumerative-combinatorics/wave-12-5-triangular-arrays-exact/PROOF.md) | W12.5 | ⚙️ | [✓](review/reports/wave-12-5.md#5-prior-work) |
-| **719.** | [Complex minimum semidefinite rank 15 for the STS(9) incidence graph](results/graphs-and-algorithms/wave-32-8-deaett-hall-affine-plane-minimum-rank/PROOF.md) | W32.8 | ⚙️ | [✓](review/reports/wave-32-8.md#5-prior-work) |
-| **719.** | [The common points of many pencils of lines](results/discrete-geometry-and-tilings/wave-47-1-common-points-of-pencils/PROOF.md) | W47.1 | ⬜ | [✓](review/reports/wave-47-1.md#5-prior-work) |
-| **722.** | [The maximum letter at position j of the least necklace rotation](bijections-and-methods/wave-44-7-necklace-fixed-max-position/PROOF.md) | W44.7 | ⚙️ | [✓](review/reports/wave-44-7.md#5-prior-work) |
-| **722.** | [The dyadic block formula and the A078121 row identity](bijections-and-methods/wave-50-1-non-squashing-dyadic-row-polynomials/PROOF.md) | W50.1 | ⚙️ | [✓](review/reports/wave-50-1.md#5-prior-work) |
-| **722.** | [Real-rooted order polytopes of layered posets with matching gaps](partials/wave-7-7-graded-poset-matching-gaps-real-roots/PROOF.md) | W7.7 | ⬜ | [✓](review/reports/wave-7-7.md#5-prior-work) |
-| **722.** | [Sparse exact-size homology sectors on the square torus](results/posets-and-topology/wave-47-4-sparse-homology-sectors-of-torus/PROOF.md) | W47.4 | ⬜ | [✓](review/reports/wave-47-4.md#5-prior-work) |
-| **726.** | [The sharp four-special-direction threshold over prime-power fields](self-posed/wave-20-5-four-special-directions-prime-powers/PROOF.md) | W20.5 | 🖥️ | [✓](review/reports/wave-20-5.md#5-prior-work) |
-| **726.** | [Finite-size reversal in the Mallows fixed-point curve](self-posed/wave-49-5-mallows-odd-finite-nonmonotonicity/PROOF.md) | W49.5 | ⬜ | [✓](review/reports/wave-49-5.md#5-prior-work) |
-| **728.** | [Complete finite matroid replays](projects/speyer-g-polynomial-and-panzer-n2/finite/AUDIT.md) | P2l | 🖥️ | [✓](review/reports/p2l.md#5-prior-work) |
-| **728.** | [Quartic finite lifts, protected fillers and repair obstructions](projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-universal-clean-lift.md) | P3g | 🖥️ | [✓](review/reports/p3g.md#5-prior-work) |
-| **730.** | [Integral diagonal forms for powers of the shifted ribbon transition](self-posed/wave-39-3-ribbon-transition-integral-powers/PROOF.md) | W39.3 | ⚙️ | [✓](review/reports/wave-39-3.md#5-prior-work) |
-| **730.** | [The V-poset product has nonnegative integer coefficients](partials/wave-4-7-v-poset-general-positivity/PROOF.md) | W4.7 | ⚙️ | [✓](review/reports/wave-4-7.md#5-prior-work) |
-| **732.** | [Verifying split-graph hardness for connected vertex orderings](results/graphs-and-algorithms/wave-41-7-sweepout-counting-hardness/PROOF.md) | W41.7 | ⚙️ | [✓](review/reports/wave-41-7.md#5-prior-work) |
+| **718.** | [Barriers to local repair](projects/colorful-convex-partitions/19-characteristic-barrier.md) | P1f | 🖥️ | [✓](review/reports/p1f.md#5-prior-work) |
+| **719.** | [Granvik's odd-column row sums have sixteen or seventeen zeros](results/number-theory-and-additive/wave-57-7-granvik-odd-row-sums/PROOF.md) | W57.7 | ⬜ | [✓](review/reports/wave-57-7.md#5-prior-work) |
+| **719.** | [Signed Eulerian subgraphs of two directed Hamiltonian cycles](partials/wave-6-5-hamiltonian-eulerian-exact-mean/PROOF.md) | W6.5 | ⚙️ | [✓](review/reports/wave-6-5.md#5-prior-work) |
+| **719.** | [Finite extremal obstructions for the distinguishing index](partials/wave-49-7-distinguishing-index-extremal-core/PROOF.md) | W49.7 | 🖥️ | [✓](review/reports/wave-49-7.md#5-prior-work) |
+| **722.** | [Exact enumeration of the size-five equal-line-sum triangular arrays](results/enumerative-combinatorics/wave-12-5-triangular-arrays-exact/PROOF.md) | W12.5 | ⚙️ | [✓](review/reports/wave-12-5.md#5-prior-work) |
+| **722.** | [Complex minimum semidefinite rank 15 for the STS(9) incidence graph](results/graphs-and-algorithms/wave-32-8-deaett-hall-affine-plane-minimum-rank/PROOF.md) | W32.8 | ⚙️ | [✓](review/reports/wave-32-8.md#5-prior-work) |
+| **722.** | [The common points of many pencils of lines](results/discrete-geometry-and-tilings/wave-47-1-common-points-of-pencils/PROOF.md) | W47.1 | ⬜ | [✓](review/reports/wave-47-1.md#5-prior-work) |
+| **725.** | [The maximum letter at position j of the least necklace rotation](bijections-and-methods/wave-44-7-necklace-fixed-max-position/PROOF.md) | W44.7 | ⚙️ | [✓](review/reports/wave-44-7.md#5-prior-work) |
+| **725.** | [The dyadic block formula and the A078121 row identity](bijections-and-methods/wave-50-1-non-squashing-dyadic-row-polynomials/PROOF.md) | W50.1 | ⚙️ | [✓](review/reports/wave-50-1.md#5-prior-work) |
+| **725.** | [Real-rooted order polytopes of layered posets with matching gaps](partials/wave-7-7-graded-poset-matching-gaps-real-roots/PROOF.md) | W7.7 | ⬜ | [✓](review/reports/wave-7-7.md#5-prior-work) |
+| **725.** | [Sparse exact-size homology sectors on the square torus](results/posets-and-topology/wave-47-4-sparse-homology-sectors-of-torus/PROOF.md) | W47.4 | ⬜ | [✓](review/reports/wave-47-4.md#5-prior-work) |
+| **729.** | [The sharp four-special-direction threshold over prime-power fields](self-posed/wave-20-5-four-special-directions-prime-powers/PROOF.md) | W20.5 | 🖥️ | [✓](review/reports/wave-20-5.md#5-prior-work) |
+| **729.** | [Finite-size reversal in the Mallows fixed-point curve](self-posed/wave-49-5-mallows-odd-finite-nonmonotonicity/PROOF.md) | W49.5 | ⬜ | [✓](review/reports/wave-49-5.md#5-prior-work) |
+| **731.** | [Complete finite matroid replays](projects/speyer-g-polynomial-and-panzer-n2/finite/AUDIT.md) | P2l | 🖥️ | [✓](review/reports/p2l.md#5-prior-work) |
+| **731.** | [Quartic finite lifts, protected fillers and repair obstructions](projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-universal-clean-lift.md) | P3g | 🖥️ | [✓](review/reports/p3g.md#5-prior-work) |
+| **733.** | [Integral diagonal forms for powers of the shifted ribbon transition](self-posed/wave-39-3-ribbon-transition-integral-powers/PROOF.md) | W39.3 | ⚙️ | [✓](review/reports/wave-39-3.md#5-prior-work) |
+| **733.** | [The V-poset product has nonnegative integer coefficients](partials/wave-4-7-v-poset-general-positivity/PROOF.md) | W4.7 | ⚙️ | [✓](review/reports/wave-4-7.md#5-prior-work) |
+| **735.** | [Verifying split-graph hardness for connected vertex orderings](results/graphs-and-algorithms/wave-41-7-sweepout-counting-hardness/PROOF.md) | W41.7 | ⚙️ | [✓](review/reports/wave-41-7.md#5-prior-work) |
 <!-- generated:ranking:end -->
 
 ---
@@ -858,10 +861,10 @@ Each field covers both collections, including project chapters, partial results 
 | [**Graphs, Algorithms & Games**](results/graphs-and-algorithms/README.md) | 74 | 2 | 28 | 9 | 11 | **124** |
 | [**Discrete Geometry & Tilings**](results/discrete-geometry-and-tilings/README.md) | 66 | 3 | 13 | 10 | 33 | **125** |
 | [**Posets, Set Systems & Topology**](results/posets-and-topology/README.md) | 34 | 3 | 12 | 4 | 28 | **81** |
-| [**Number Theory & Additive Combinatorics**](results/number-theory-and-additive/README.md) | 42 | 1 | 21 | 5 | 19 | **88** |
+| [**Number Theory & Additive Combinatorics**](results/number-theory-and-additive/README.md) | 43 | 1 | 21 | 5 | 19 | **89** |
 | [**Algebra & Coding**](results/algebra-and-coding/README.md) | 23 | 1 | 9 | 7 | 11 | **51** |
-| [**Analysis, Probability & Optimization**](results/analysis-probability-and-optimization/README.md) | 104 | 0 | 17 | 11 | 38 | **170** |
-| **Total** | 403 | 17 | 110 | 61 | 141 | **732** |
+| [**Analysis, Probability & Optimization**](results/analysis-probability-and-optimization/README.md) | 106 | 0 | 17 | 11 | 38 | **172** |
+| **Total** | 406 | 17 | 110 | 61 | 141 | **735** |
 <!-- generated:fields:end -->
 
 ---
@@ -889,21 +892,21 @@ Project titles open the full chapter lists. The final column links to the leadin
 | **14.** [**Cameron’s orbit-algebra questions**](projects/cameron-orbit-algebras/README.md) | [P27](projects/cameron-orbit-algebras/README.md) | 2 | [P27a](projects/cameron-orbit-algebras/PRIME-FORMS.md) (#52) |
 | **15.** [**Rigidity and middle stresses with bounded missing faces**](projects/rigidity-and-middle-stresses/README.md) | [P26](projects/rigidity-and-middle-stresses/README.md) | 2 | [P26a](projects/rigidity-and-middle-stresses/RIGIDITY.md) (#24) |
 | **16.** [**Agreement subtrees of random binary trees**](projects/agreement-subtrees/README.md) | [P23](projects/agreement-subtrees/README.md) | 2 | [R212](results/analysis-probability-and-optimization/r212-uniform-binary-agreement-subtrees/PROOF.md) (#57) |
-| **17.** [**Route quality and total length in geometric networks**](projects/geometric-network-efficiency/README.md) | [P22](projects/geometric-network-efficiency/README.md) | 3 | [P22a](projects/geometric-network-efficiency/stretch-length/PROOF.md) (#168) |
+| **17.** [**Route quality and total length in geometric networks**](projects/geometric-network-efficiency/README.md) | [P22](projects/geometric-network-efficiency/README.md) | 3 | [P22a](projects/geometric-network-efficiency/stretch-length/PROOF.md) (#170) |
 | **18.** [**Prime supports and deletion thresholds**](projects/prime-supports-and-deletion-thresholds/README.md) | [P16](projects/prime-supports-and-deletion-thresholds/README.md) | 2 | [P16a](projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) (#27) |
 | **18.** [**Discrepancy of digital and hybrid sequences**](projects/discrepancy-of-digital-and-hybrid-sequences/README.md) | [P15](projects/discrepancy-of-digital-and-hybrid-sequences/README.md) | 7 | [P15c](projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) (#62) |
 | **20.** [**Well-quasi-ordered graph ages**](projects/wqo-graph-ages/README.md) | [P21](projects/wqo-graph-ages/README.md) | 2 | [P21a](projects/wqo-graph-ages/profiles/PROOF.md) (#159) |
-| **21.** [**Named points and countable completions**](projects/named-points-countable-completions/README.md) | [P24](projects/named-points-countable-completions/README.md) | 2 | [P24b](projects/named-points-countable-completions/pouzet-countable-completion/PROOF.md) (#192) |
+| **21.** [**Named points and countable completions**](projects/named-points-countable-completions/README.md) | [P24](projects/named-points-countable-completions/README.md) | 2 | [P24b](projects/named-points-countable-completions/pouzet-countable-completion/PROOF.md) (#194) |
 | **22.** [**Sárközy–Sós representation counts**](projects/sarkozy-sos-problem-7-1/README.md) | [P3](projects/sarkozy-sos-problem-7-1/README.md) | 7 | [P3a](projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) (#108) |
 | **23.** [**Divisors in intervals**](projects/divisors-in-intervals/README.md) | [P11](projects/divisors-in-intervals/README.md) | 4 | [P11a](projects/divisors-in-intervals/p11a-eleven-divisors.md) (#75) |
 | **23.** [**Quantitative Helly numbers**](projects/quantitative-helly-numbers/README.md) | [P9](projects/quantitative-helly-numbers/README.md) | 5 | [P9a](projects/quantitative-helly-numbers/p9a-uniform-bound.md) (#72) |
-| **25.** [**Joint queue lengths and fluid limits in cyclic polling**](projects/cyclic-polling-laws/README.md) | [P20](projects/cyclic-polling-laws/README.md) | 2 | [P20b](projects/cyclic-polling-laws/renewal-large-switchovers/PROOF.md) (#185) |
+| **25.** [**Joint queue lengths and fluid limits in cyclic polling**](projects/cyclic-polling-laws/README.md) | [P20](projects/cyclic-polling-laws/README.md) | 2 | [P20b](projects/cyclic-polling-laws/renewal-large-switchovers/PROOF.md) (#187) |
 | **26.** [**Random polynomial critical points**](projects/random-polynomial-critical-points/README.md) | [P12](projects/random-polynomial-critical-points/README.md) | 2 | [P12a](projects/random-polynomial-critical-points/p12a-root-pairing.md) (#143) |
-| **27.** [**Random matching counts modulo integers**](projects/random-matching-counts-modulo-integers/README.md) | [P14](projects/random-matching-counts-modulo-integers/README.md) | 5 | [P14a](projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) (#221) |
-| **27.** [**Colorful convex partitions**](projects/colorful-convex-partitions/README.md) | [P1](projects/colorful-convex-partitions/README.md) | 7 | [P1a](projects/colorful-convex-partitions/02-prime-groups.md) (#217) |
-| **29.** [**Speyer coefficients and Panzer identities**](projects/speyer-g-polynomial-and-panzer-n2/README.md) | [P2](projects/speyer-g-polynomial-and-panzer-n2/README.md) | 11 | [P2a](projects/speyer-g-polynomial-and-panzer-n2/proofs/quadratic.md) (#235) |
-| **30.** [**High dimensional Poisson cells**](projects/high-dimensional-poisson-cells/README.md) | [P17](projects/high-dimensional-poisson-cells/README.md) | 3 | [P17a](projects/high-dimensional-poisson-cells/p17a-zero-cell.md) (#279) |
-| **30.** [**Coplanarity on smooth manifolds**](projects/coplanarity-on-smooth-manifolds/README.md) | [P13](projects/coplanarity-on-smooth-manifolds/README.md) | 3 | [P13a](projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) (#252) |
+| **27.** [**Random matching counts modulo integers**](projects/random-matching-counts-modulo-integers/README.md) | [P14](projects/random-matching-counts-modulo-integers/README.md) | 5 | [P14a](projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) (#224) |
+| **27.** [**Colorful convex partitions**](projects/colorful-convex-partitions/README.md) | [P1](projects/colorful-convex-partitions/README.md) | 7 | [P1a](projects/colorful-convex-partitions/02-prime-groups.md) (#220) |
+| **29.** [**Speyer coefficients and Panzer identities**](projects/speyer-g-polynomial-and-panzer-n2/README.md) | [P2](projects/speyer-g-polynomial-and-panzer-n2/README.md) | 11 | [P2a](projects/speyer-g-polynomial-and-panzer-n2/proofs/quadratic.md) (#238) |
+| **30.** [**High dimensional Poisson cells**](projects/high-dimensional-poisson-cells/README.md) | [P17](projects/high-dimensional-poisson-cells/README.md) | 3 | [P17a](projects/high-dimensional-poisson-cells/p17a-zero-cell.md) (#282) |
+| **30.** [**Coplanarity on smooth manifolds**](projects/coplanarity-on-smooth-manifolds/README.md) | [P13](projects/coplanarity-on-smooth-manifolds/README.md) | 3 | [P13a](projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) (#255) |
 <!-- generated:projects:end -->
 
 ---
@@ -913,7 +916,7 @@ Project titles open the full chapter lists. The final column links to the leadin
 **Literature and novelty**
 
 <!-- generated:review-status:begin -->
-**561 of 732** ranked contributions have a linked novelty assessment, including **20 of the top 20**. **171** have no linked assessment.
+**564 of 735** ranked contributions have a linked novelty assessment, including **20 of the top 20**. **171** have no linked assessment.
 <!-- generated:review-status:end -->
 
 A ✓ records a search for earlier work. It can lead to a known special case, a competing result or an unresolved priority question. The [literature notes](review/PRIOR-WORK.md#leading-results-and-related-work) describe the depth and limits of the searches. The [ledger](review/LEDGER.md) also preserves the original proof reports. AI assessments do not establish priority or constitute peer review.

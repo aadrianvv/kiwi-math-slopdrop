@@ -1192,3 +1192,15 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R478](../results/enumerative-combinatorics/r478-schur-plethysm-snp/PROOF.md)
 
 - [`PROOF.md`](../results/enumerative-combinatorics/r478-schur-plethysm-snp/PROOF.md) — Primary
+
+## [R479](../results/analysis-probability-and-optimization/r479-topological-stability-samples/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r479-topological-stability-samples/PROOF.md) — Primary
+
+## [R480](../results/number-theory-and-additive/r480-weingartner-small-sieve/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r480-weingartner-small-sieve/PROOF.md) — Primary
+
+## [R481](../results/analysis-probability-and-optimization/r481-beurling-radial-cyclicity/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r481-beurling-radial-cyclicity/PROOF.md) — Primary
