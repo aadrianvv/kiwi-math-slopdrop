@@ -6,6 +6,8 @@
 
 [Spanning-tree spectra from a single dense host](hamilton-deletion-tree-spectra/PROOF.md): improves the known lower exponent from one-quarter to one-third, even among graphs obtained by deleting Hamilton cycles from one host. These coefficients are lower bounds, not a sharp-order claim.
 
+[Exact additive complements under superlogarithmic ratio growth](lacunary-additive-complements/PROOF.md): gives an exact complement even with a density-zero exceptional set of indices, using a small-dimensional torus cell of prescribed index. This is a sufficient condition and does not cover every lacunary sequence.
+
 ## December 13–14 research round
 
 Selected drafts from the December 13–14 research round. This is a review queue, not a change to the repository's ranking or verification marks. Statements below are claims of the linked drafts, not claims of external verification. The companion files for one topic generally strengthen the same contribution.
