@@ -296,9 +296,11 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 
 - [`EXPONENTIAL.md`](../projects/monadic-nip-orbits/EXPONENTIAL.md) — Primary
 - [`MONADIC-THOMAS.md`](../projects/monadic-nip-orbits/MONADIC-THOMAS.md) — Primary
+- [`MSO.md`](../projects/monadic-nip-orbits/MSO.md) — Primary
 - [`UNBOUNDED.md`](../projects/monadic-nip-orbits/UNBOUNDED.md) — Primary
 - [`HOMOGENIZATION.md`](../projects/monadic-nip-orbits/HOMOGENIZATION.md) — Supplement
 - [`PATCHES.md`](../projects/monadic-nip-orbits/PATCHES.md) — Supplement
+- [`RECOGNITION.md`](../projects/monadic-nip-orbits/RECOGNITION.md) — Supplement
 
 ## [P26](../projects/rigidity-and-middle-stresses/README.md)
 
