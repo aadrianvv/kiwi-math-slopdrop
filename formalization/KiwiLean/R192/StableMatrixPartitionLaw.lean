@@ -141,6 +141,31 @@ private theorem charFunDual_readout {X : Type*} [MeasurableSpace X] (P : Measure
 
 variable [Nonempty A]
 
+/-- Full characteristic transform of the canonical matrix, tested by an
+arbitrary continuous real linear functional of all its entries. -/
+theorem canonical_matrix_charFunDual (ν : Measure A) [IsFiniteMeasure ν] {α : ℝ}
+    (hα : 0 < α) (hα₁ : α < 1) (dir : A → ι → ℝ)
+    (dm : ∀ i, Measurable (fun u => dir u i)) (bounded : ∀ u i, |dir u i| ≤ 1)
+    (L : (ι → ι → ℝ) →L[ℝ] ℝ) :
+    charFunDual ((markedCloud ν α).map (canonicalEntries dir)) L =
+      Complex.exp (∫ z, phase (L (fun i j => rankOne dir z i j)) - 1
+        ∂(jumpMeasure α).prod ν) := by
+  let g (z : ℝ × A) := L (rankEntries dir z)
+  have gm : Measurable g := L.continuous.measurable.comp (rankEntries_measurable dir dm)
+  have gb (z : ℝ × A) : ‖g z‖ ≤ ‖L‖ * mark z.1 :=
+    (L.le_opNorm _).trans (mul_le_mul_of_nonneg_left (rankEntries_norm dir bounded z) (norm_nonneg _))
+  have integ := phase_decrement_integrable ν hα hα₁ (norm_nonneg L) gm gb
+  have summation : ∀ᵐ η ∂markedCloud ν α,
+      Summable (fun n => stratumSum g n η) ∧
+        L (canonicalEntries dir η) = ∑' n, stratumSum g n η :=
+    (summable_size_ae ν hα hα₁).mono
+      (fun η h => canonicalTest dir L η (summable_entry dir bounded h))
+  rw [charFunDual_readout _ (measurable_canonicalEntries dir dm)]
+  calc
+    _ = ∫ η, phase (∑' n, stratumSum g n η) ∂markedCloud ν α :=
+      integral_congr_ae (summation.mono (fun _ h => congrArg phase h.2))
+    _ = _ := canonical_cloud_characteristic _ gm integ (summation.mono (fun _ h => h.1))
+
 /-- Equality of the exact matrix entry laws for the anchor-compatible
 band sampler and the original sigma-finite sampler. This removes
 the anchor dependence of the base matrix law. -/
