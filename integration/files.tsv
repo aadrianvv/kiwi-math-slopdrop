@@ -789,3 +789,85 @@ results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-regular-
 results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-regular.py	research/hamilton-deletion-tree-spectra/check-regular.py	R557	Code		40412f5737c243ac2a116dffe4cd75912eefe649
 results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check.py	research/hamilton-deletion-tree-spectra/check.py	R557	Code		21f8265513e87a8deda1a484bb108936de9f4224
 results/analysis-probability-and-optimization/r558-aldous-giant-induced-gap/PROOF.md	research/aldous-giant-induced-gap/PROOF.md	R558	Primary	R558	193222998120a4cf07575320844af52199908d48
+projects/random-polytope-monotonicity/r561-random-polytope-vertex-monotonicity/PROOF.md	research/random-polytope-vertex-monotonicity/PROOF.md	P33	Primary	R561	5fc8b9cca8eeaa131cf57a551911454af4890940
+projects/random-polytope-monotonicity/r561-random-polytope-vertex-monotonicity/SHARP.md	research/random-polytope-vertex-monotonicity/SHARP.md	P33	Supporting		0d19381d6cd725e49e00c3cb62b04a40a1cbb187
+results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/AFFINE.md	research/thorisson-renewal-interval/AFFINE.md	R569	Supporting		98f76db88705c0a8df3c9f9bf7defd80985d23b7
+results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/MONOTONE.md	research/thorisson-renewal-interval/MONOTONE.md	R569	Supporting		4514d357663f10bbfaf9a7e7eb9cab7766e0602c
+results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/MULTIPLICATIVE.md	research/thorisson-renewal-interval/MULTIPLICATIVE.md	R569	Supporting		56d6f65bfa9d058620ff51df20b89b53dffb2d45
+results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/PROOF.md	research/thorisson-renewal-interval/PROOF.md	R569	Primary	R569	708749ab7091e9683d181fc2b9428930de9e2764
+results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/TOTAL-LIFE.md	research/thorisson-renewal-interval/TOTAL-LIFE.md	R569	Supporting		ce5f5ae04c1782691d30c9508b267c30acf1fc59
+results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/ALL-INDICES.md	research/aldous-bayesian-laplacian/ALL-INDICES.md	R574	Supporting		580deb0d2d421f53bf973a0e414b219447ab0935
+results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/COMPARISON.md	research/aldous-bayesian-laplacian/COMPARISON.md	R574	Supporting		2ecd417b04bff45548abf1368a56edeb93c4c255
+results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/CONDITIONAL-POINTS.md	research/aldous-bayesian-laplacian/CONDITIONAL-POINTS.md	R574	Supporting		28cba44ed073a6fc11580fa7c3f409d392bcc1d3
+results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/CRITICAL-LOCAL.md	research/aldous-bayesian-laplacian/CRITICAL-LOCAL.md	R574	Supporting		5bd1b047cdbd0060dc5e4196586e689d707f40b2
+results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/FIXED-INDEX.md	research/aldous-bayesian-laplacian/FIXED-INDEX.md	R574	Supporting		799971a6ed3607101c389857c966996c4c719031
+results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/LOWER-MERGE.md	research/aldous-bayesian-laplacian/LOWER-MERGE.md	R574	Supporting		01c2cfb65f6e2f45701a560126fbaebfa83a1784
+results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/PROOF.md	research/aldous-bayesian-laplacian/PROOF.md	R574	Primary	R574	8519027d3704f328698e49233cbe2db52eea722d
+results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/RECOVERY.md	research/aldous-bayesian-laplacian/RECOVERY.md	R574	Supporting		aecf1b4c6d6b320fb34d0cc0b2dbbe6734770474
+results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/SMALL-GAPS.md	research/aldous-bayesian-laplacian/SMALL-GAPS.md	R574	Supporting		99f70cf7d9cd4b5b353d2d9487714c755f13c15f
+results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/UNIVERSAL-VARIANCE.md	research/aldous-bayesian-laplacian/UNIVERSAL-VARIANCE.md	R574	Supporting		7cbc82d3adc14eea104d89deab33c1e12b6efaa1
+results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/UPPER-MERGE.md	research/aldous-bayesian-laplacian/UPPER-MERGE.md	R574	Supporting		ec696e2c15827d2a5d300c92d1be0020e59341f4
+results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/COLLISION.md	research/aldous-brightwell-coincidence/COLLISION.md	R570	Primary	R570	db3e98b764a6af460548d8444165cf63fab74ed1
+results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/DOUBLETONS.md	research/aldous-brightwell-coincidence/DOUBLETONS.md	R570	Supporting		ff245f0df14d88d2db81313ad5fec5260a36c517
+results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/EQUIVALENCE.md	research/aldous-brightwell-coincidence/EQUIVALENCE.md	R570	Supporting		a5799dd27dbe18566eac0a99ea80bbdee3eb1902
+results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/LOWER.md	research/aldous-brightwell-coincidence/LOWER.md	R570	Supporting		763b56650fceecddb34ed02f31c83bc71db7b2ff
+results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/TRUNCATION.md	research/aldous-brightwell-coincidence/TRUNCATION.md	R570	Supporting		64f29f29a67c743c2e66eebd31d978640d01b5e2
+results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/UPPER.md	research/aldous-brightwell-coincidence/UPPER.md	R570	Supporting		8cc2b0da36e31ff1e8b3f1f86cbf92282c45e2aa
+projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/COMPOUND-POISSON.md	research/recursive-separable-bias/COMPOUND-POISSON.md	P5	Supporting		a4b038cfaf0834ecaded6b3d95ef6e6e8a147082
+projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/ENDPOINTS.md	research/recursive-separable-bias/ENDPOINTS.md	P5	Supporting		a43a96e89ed6ab5dc71debc8c96603daabd6981c
+projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/FINITE-STABLE.md	research/recursive-separable-bias/FINITE-STABLE.md	P5	Supporting		b97c376c52f1a964bcc7aa25f2789b977060ac66
+projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/JOINT-SIZES.md	research/recursive-separable-bias/JOINT-SIZES.md	P5	Supporting		eec1345c8f8972c1e000a16e3624b4359b037feb
+projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/MONOTONICITY.md	research/recursive-separable-bias/MONOTONICITY.md	P5	Supporting		d1bcbc7ff38d6fc65d48c02ac392d2c0b31c1d66
+projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/NEAR-ONE-FINITE.md	research/recursive-separable-bias/NEAR-ONE-FINITE.md	P5	Supporting		d8a89fc6833253cdd3bad62e1692f1c776afca64
+projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/NEAR-ONE-STABLE.md	research/recursive-separable-bias/NEAR-ONE-STABLE.md	P5	Supporting		b197721744a78a76610e5c48e997c3f14768d979
+projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/RARE-DEFECTS.md	research/recursive-separable-bias/RARE-DEFECTS.md	P5	Supporting		24edf9cba8977934d457cb0a63246e659ea6e00c
+projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/RARE-POSITIVE.md	research/recursive-separable-bias/RARE-POSITIVE.md	P5	Primary	R568	c6655f3e4e8a3c4cec132538fa0e0df68525a7f7
+projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/README.md	research/recursive-separable-bias/README.md	P5	Supporting		a0a81728361f3d8402bc44004fed68f1ffdf77b3
+projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/SPARSE-STABLE.md	research/recursive-separable-bias/SPARSE-STABLE.md	P5	Supporting		d8dd0fa084e494fb331820b5f07a4e20ced78b4d
+results/analysis-probability-and-optimization/r577-averaged-cox-mass-stationarity/PROOF.md	research/averaged-cox-mass-stationarity/PROOF.md	R577	Primary	R577	a66d0f33e0b51c2278d46a4d2d0e36cc2ab62e1d
+results/discrete-geometry-and-tilings/r579-inner-parallel-quermassintegrals/CONTACT.md	research/inner-parallel-quermassintegrals/CONTACT.md	R579	Supporting		4aed18d229b8824708b6da6d4dc25fd82c7ec5be
+results/discrete-geometry-and-tilings/r579-inner-parallel-quermassintegrals/GAUGE-CONTACT.md	research/inner-parallel-quermassintegrals/GAUGE-CONTACT.md	R579	Supporting		761ba226868cd93e7713b4d22ab7291b934a240b
+results/discrete-geometry-and-tilings/r579-inner-parallel-quermassintegrals/PROOF.md	research/inner-parallel-quermassintegrals/PROOF.md	R579	Primary	R579	eda16cd6949d73527038997e7b7c2094e33de4f3
+projects/random-polytope-monotonicity/r560-random-hull-volume-inclusion/PLANAR-INCLUSION.md	research/random-hull-volume-inclusion/PLANAR-INCLUSION.md	P33	Supporting		62f9b2338e0af4c282e82d7658d58a2d5b1c5a72
+projects/random-polytope-monotonicity/r560-random-hull-volume-inclusion/PROOF.md	research/random-hull-volume-inclusion/PROOF.md	P33	Primary	R560	bc5b01650368463dbad4d9e0015569eb06a55195
+results/discrete-geometry-and-tilings/r581-variational-mean-curvature-trace/TRACE-CONVEX.md	research/variational-mean-curvature-trace/TRACE-CONVEX.md	R581	Supporting		80c0874c495cd0495ffc8d70f5e90eb62373939f
+results/discrete-geometry-and-tilings/r581-variational-mean-curvature-trace/TRACE-ENDPOINT.md	research/variational-mean-curvature-trace/TRACE-ENDPOINT.md	R581	Supporting		c88a968eed94db10052775eae012276bac85515b
+results/discrete-geometry-and-tilings/r581-variational-mean-curvature-trace/TRACE-LORENTZ.md	research/variational-mean-curvature-trace/TRACE-LORENTZ.md	R581	Supporting		6ed877835284c8145507f32a10e79cb4ca25289c
+results/discrete-geometry-and-tilings/r581-variational-mean-curvature-trace/TRACE.md	research/variational-mean-curvature-trace/TRACE.md	R581	Primary	R581	4793338a89fd29017d51ef137b5d393dd3eb88c5
+results/discrete-geometry-and-tilings/r576-soddy-packing-exponent/PROOF.md	research/soddy-packing-exponent/PROOF.md	R576	Primary	R576	bd63a3e558f31e1814489fb3a131848577af706d
+results/discrete-geometry-and-tilings/r576-soddy-packing-exponent/check.py	research/soddy-packing-exponent/check.py	R576	Code		36c45394e34e35e61b40ed61ac2a9a35e7908f8e
+results/discrete-geometry-and-tilings/r559-log-concave-hull-projection-concentration/LINDEBERG.md	research/log-concave-hull-projection-concentration/LINDEBERG.md	R559	Supporting		037e800e3c46ee306ab57c795915949909b7d591
+results/discrete-geometry-and-tilings/r559-log-concave-hull-projection-concentration/PROOF.md	research/log-concave-hull-projection-concentration/PROOF.md	R559	Primary	R559	276db998ed564a40931ffc361e9da7a0cc784c98
+results/discrete-geometry-and-tilings/r559-log-concave-hull-projection-concentration/VARIANCE.md	research/log-concave-hull-projection-concentration/VARIANCE.md	R559	Supporting		a92b508485873417ea06611c9aa96b5e9da0f0f6
+results/analysis-probability-and-optimization/r571-aldous-stationary-sis/CONCENTRATION.md	research/aldous-stationary-sis/CONCENTRATION.md	R571	Supporting		70d3127abf345dfbbce98b9716a761847f2c208b
+results/analysis-probability-and-optimization/r571-aldous-stationary-sis/PROOF.md	research/aldous-stationary-sis/PROOF.md	R571	Primary	R571	6aaca25db0f1c258bf6685cd145235cfc6496450
+results/analysis-probability-and-optimization/r573-aldous-sequential-spectral-estimation/PROOF.md	research/aldous-sequential-spectral-estimation/PROOF.md	R573	Primary	R573	0888199e2f19b45ace7c2c0ec15f1d31cd77cec4
+results/analysis-probability-and-optimization/r572-aldous-fill-unsigned-flows/UNSIGNED.md	research/aldous-fill-unsigned-flows/UNSIGNED.md	R572	Primary	R572	b7eec261c9f28dfda2ea460e012a8e5548f0d27d
+projects/exact-additive-completion/r564-exact-additive-complement-hierarchy/PROFILES.md	research/exact-additive-complement-hierarchy/PROFILES.md	P32	Primary	R564	61cd324f84abb62be21c5f100c747fc3f43435bc
+projects/exact-additive-completion/r565-exact-additive-complement-hierarchy/HIERARCHY.md	research/exact-additive-complement-hierarchy/HIERARCHY.md	P32	Primary	R565	398b15cd4911ec298827b38edb8e93920e3c6e14
+results/discrete-geometry-and-tilings/r580-two-scale-cap-overlap/GENERIC.md	research/two-scale-cap-overlap/GENERIC.md	R580	Supporting		dc0c20ce85be3aed9653aea6813371214a861118
+results/discrete-geometry-and-tilings/r580-two-scale-cap-overlap/PROOF.md	research/two-scale-cap-overlap/PROOF.md	R580	Primary	R580	f43481a5fbe83ef35cfbeda7f9ff9bd87f28a7d2
+results/discrete-geometry-and-tilings/r578-convex-perimeter-curvature-tail/CURVATURE.md	research/convex-perimeter-curvature-tail/CURVATURE.md	R578	Primary	R578	356a15ffedb75d34668576126fa6033893b565a8
+results/discrete-geometry-and-tilings/r578-convex-perimeter-curvature-tail/RIDGE.md	research/convex-perimeter-curvature-tail/RIDGE.md	R578	Supporting		9b6457dc484f9402dd3a0a3efa2e1f6bd903f79e
+projects/exact-additive-completion/r566-lacunary-additive-complements/DIGITS.md	research/lacunary-additive-complements/DIGITS.md	P32	Primary	R566	a94afce3b56f12323dd788859080a42b2231edf8
+projects/exact-additive-completion/r566-lacunary-additive-complements/PROOF.md	research/lacunary-additive-complements/PROOF.md	P32	Supporting		f4195992656c4a4e63fd5362e300ee05845a6811
+projects/random-polytope-monotonicity/r562-random-polytope-simplex-faces/SIMPLEX-ALL.md	research/random-polytope-simplex-faces/SIMPLEX-ALL.md	P33	Primary	R562	41963de852d48802fe958422e21dd14ad4268da3
+projects/random-polytope-monotonicity/r562-random-polytope-simplex-faces/SIMPLEX-FACETS.md	research/random-polytope-simplex-faces/SIMPLEX-FACETS.md	P33	Supporting		b50f08eb491f10645ee654b665d4d8c740048ab0
+results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/ADAPTIVE.md	research/zonotope-proportional-intrinsic-volumes/ADAPTIVE.md	R582	Supporting		6c3131d331ddf3f4a69b585a5ac7a9b1d36929e7
+results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/EXCESS-TRANSFER.md	research/zonotope-proportional-intrinsic-volumes/EXCESS-TRANSFER.md	R582	Supporting		89f203107b90eb1c3bec12ef297361e210629d6a
+results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/INVERSE.md	research/zonotope-proportional-intrinsic-volumes/INVERSE.md	R582	Supporting		10e55f05fcca43ccfb5bcecd5eb0153a4ceb06ab
+results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/PROOF.md	research/zonotope-proportional-intrinsic-volumes/PROOF.md	R582	Primary	R582	e17551eb5817c177913718a650e2c7f731578d7f
+results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/REDUCTION.md	research/zonotope-proportional-intrinsic-volumes/REDUCTION.md	R582	Supporting		c693ee0d03de90752cb4d30b2c07a0b595dbf96c
+results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/SECOND-DIFFERENCES.md	research/zonotope-proportional-intrinsic-volumes/SECOND-DIFFERENCES.md	R582	Supporting		454a736296f821403c5941d4c052a548b4ae2b93
+projects/random-polytope-monotonicity/r563-random-polytope-symmetric-cones/REAL-PSD.md	research/random-polytope-symmetric-cones/REAL-PSD.md	P33	Supporting		5d74b85f1eefa6d3e55df0f35667b516660fff82
+projects/random-polytope-monotonicity/r563-random-polytope-symmetric-cones/SYMMETRIC-CONES.md	research/random-polytope-symmetric-cones/SYMMETRIC-CONES.md	P33	Primary	R563	3ec8344530cfdac5b64f3faeb5bdbdfc3ee4fe8d
+projects/exact-additive-completion/r567-lacunary-additive-complements/ALGEBRAIC.md	research/lacunary-additive-complements/ALGEBRAIC.md	P32	Primary	R567	0a66e90cabcdd9346297e82cc57dbf7f25218ae3
+results/analysis-probability-and-optimization/r583-online-mst-scalar-thresholds/PROOF.md	research/online-mst-scalar-thresholds/PROOF.md	R583	Primary	R583	addb50588cbacdf620265bbba76b62a5221ace02
+results/graphs-and-algorithms/r575-cut-polytope-fast-witness/PROOF.md	research/cut-polytope-fast-witness/PROOF.md	R575	Primary	R575	2576cc6e99eb9db6b0638a8a573fdb26ec587095
+results/graphs-and-algorithms/r575-cut-polytope-fast-witness/check.py	research/cut-polytope-fast-witness/check.py	R575	Code		712704687b57cd15d17d51d3d9268c725d0161d3
+results/enumerative-combinatorics/r495-tesler-asymptotics/CRITICAL-PROFILES.md	research/tesler-critical-profiles/PROOF.md	R495	Supporting		355c037c2ac57acbd50bf97a5446d2bed35540fb
+results/analysis-probability-and-optimization/r261-aldous-cayley-metropolis/FINITE-SIZE.md	research/stopped-metropolis-gap/FINITE-SIZE.md	R261	Supporting		be68391a45c9ba8570fe2c4b8ba85295cdce2a84
+results/analysis-probability-and-optimization/r260-markov-compactification/GENERAL-MEASURES.md	research/aldous-towsner-feller/PROOF.md	R260	Supporting		ccb3d63b1c6063c173a6be0cc760d981d716587c
+results/analysis-probability-and-optimization/r260-markov-compactification/PATHS.md	research/aldous-towsner-feller/PATHS.md	R260	Supporting		e82cd300a96f635eaace2aa0afdb32983858a9c5
+results/analysis-probability-and-optimization/r260-markov-compactification/NO-COMPACT.md	research/aldous-towsner-feller/NO-COMPACT.md	R260	Supporting		00eaef1d5b50a860e224e3a5752b23add03d6223
+results/analysis-probability-and-optimization/r325-online-mst/FINITE-N-RATE.md	research/online-mst-scalar-thresholds/FINITE-N-RATE.md	R325	Supporting		906385e3af635a5cd758eab492f0fd1b2faef35f

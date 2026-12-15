@@ -231,3 +231,9 @@ $$
 Choose $b_m$ by $G_m(1)=2$, giving $b_m\to\log2$. The traces diverge at each $t<1/2$ but converge to $1+2e^{-(\log2)t}>1$ at every $t>1/2$. This is not the stated cutoff and admits no subsequence satisfying (1). Indeed every diagonal density equals the trace by transitivity, so ordinary finite-valued sampled convergence on all positive times also fails. The theorem uses the actual trace bound, not a purported dichotomy for arbitrary normalized sequences.
 
 The [converse and identification companion](CONVERSE.md) realizes all permissible lost-rate multisets by irreducible uniform finite chains and proves uniqueness up to measure-preserving Borel isomorphism on conull subsets for separated realizations.
+
+## December 15 companion
+
+[General Measures](GENERAL-MEASURES.md) · [Paths](PATHS.md) · [No Compact](NO-COMPACT.md)
+
+Canonical Polish Feller realization for a given symmetric measurable heat-kernel semigroup with positive-time strong L¹ continuity, together with càdlàg quasi-left-continuous paths in that very row topology and a normalized uniformly stationary array limit that has no compact Feller realization even after freely relabeling points. Attach to R260. Copy this source PROOF.md as ROW-SEMIGROUP.md; do not overwrite R260 PROOF.md. Rewrite PATHS/NO-COMPACT references to ROW-SEMIGROUP.md. Existing R260 already proves Polish Feller + càdlàg for sampled limits and trace defects. New scope is the direct arbitrary L¹ kernel regime, quasi-left continuity/topology compatibility, and no compact relabeling—not the older atomless-label obstruction on its own.

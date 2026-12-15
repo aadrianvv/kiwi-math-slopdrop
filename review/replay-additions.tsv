@@ -95,3 +95,5 @@ exit	script	seconds	last_line
 0	results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-regular-core.py	9.174	Regular simultaneous-direction core checks passed.
 0	results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-regular.py	32.578	All direct regular/co-regular graph replays passed.
 0	results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check.py	8.307	36 exact-cofactor replays passed
+0	results/graphs-and-algorithms/r575-cut-polytope-fast-witness/check.py	2.236	Exhaustive cases [(3, 343), (4, 15625), (5, 59049)] and 7000 seeded higher-order weighted cases passed.
+0	results/discrete-geometry-and-tilings/r576-soddy-packing-exponent/check.py	1.191	(18, 14, 11, 0) 777 (805, 22)

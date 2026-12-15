@@ -48,6 +48,17 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`p5e-planar-restrictions.md`](../projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md) — Primary
 - [`p5f-ultra-fat-tails.md`](../projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) — Primary
 - [`p5g-separable-permutations.md`](../projects/monotone-subsequences-of-walks/p5g-separable-permutations.md) — Primary
+- [`r568-recursive-separable-bias/RARE-POSITIVE.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/RARE-POSITIVE.md) — Primary
+- [`r568-recursive-separable-bias/COMPOUND-POISSON.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/COMPOUND-POISSON.md) — Supporting
+- [`r568-recursive-separable-bias/ENDPOINTS.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/ENDPOINTS.md) — Supporting
+- [`r568-recursive-separable-bias/FINITE-STABLE.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/FINITE-STABLE.md) — Supporting
+- [`r568-recursive-separable-bias/JOINT-SIZES.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/JOINT-SIZES.md) — Supporting
+- [`r568-recursive-separable-bias/MONOTONICITY.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/MONOTONICITY.md) — Supporting
+- [`r568-recursive-separable-bias/NEAR-ONE-FINITE.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/NEAR-ONE-FINITE.md) — Supporting
+- [`r568-recursive-separable-bias/NEAR-ONE-STABLE.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/NEAR-ONE-STABLE.md) — Supporting
+- [`r568-recursive-separable-bias/RARE-DEFECTS.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/RARE-DEFECTS.md) — Supporting
+- [`r568-recursive-separable-bias/README.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/README.md) — Supporting
+- [`r568-recursive-separable-bias/SPARSE-STABLE.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/SPARSE-STABLE.md) — Supporting
 - [`supporting/sharpwalk/PRIOR.md`](../projects/monotone-subsequences-of-walks/supporting/sharpwalk/PRIOR.md) — Notes or data
 - [`supporting/sharpwalk/extensions.md`](../projects/monotone-subsequences-of-walks/supporting/sharpwalk/extensions.md) — Notes or data
 - [`supporting/sharpwalk/fourier.md`](../projects/monotone-subsequences-of-walks/supporting/sharpwalk/fourier.md) — Notes or data
@@ -382,6 +393,25 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`SECTION-ESTIMATES.md`](../projects/busemann-petty-section-rigidity/SECTION-ESTIMATES.md) — Supplement
 - [`THREE.md`](../projects/busemann-petty-section-rigidity/THREE.md) — Supplement
 - [`TWO-BLOCKS.md`](../projects/busemann-petty-section-rigidity/TWO-BLOCKS.md) — Supplement
+
+## [P32](../projects/exact-additive-completion/README.md)
+
+- [`r564-exact-additive-complement-hierarchy/PROFILES.md`](../projects/exact-additive-completion/r564-exact-additive-complement-hierarchy/PROFILES.md) — Primary
+- [`r565-exact-additive-complement-hierarchy/HIERARCHY.md`](../projects/exact-additive-completion/r565-exact-additive-complement-hierarchy/HIERARCHY.md) — Primary
+- [`r566-lacunary-additive-complements/DIGITS.md`](../projects/exact-additive-completion/r566-lacunary-additive-complements/DIGITS.md) — Primary
+- [`r567-lacunary-additive-complements/ALGEBRAIC.md`](../projects/exact-additive-completion/r567-lacunary-additive-complements/ALGEBRAIC.md) — Primary
+- [`r566-lacunary-additive-complements/PROOF.md`](../projects/exact-additive-completion/r566-lacunary-additive-complements/PROOF.md) — Supporting
+
+## [P33](../projects/random-polytope-monotonicity/README.md)
+
+- [`r560-random-hull-volume-inclusion/PROOF.md`](../projects/random-polytope-monotonicity/r560-random-hull-volume-inclusion/PROOF.md) — Primary
+- [`r561-random-polytope-vertex-monotonicity/PROOF.md`](../projects/random-polytope-monotonicity/r561-random-polytope-vertex-monotonicity/PROOF.md) — Primary
+- [`r562-random-polytope-simplex-faces/SIMPLEX-ALL.md`](../projects/random-polytope-monotonicity/r562-random-polytope-simplex-faces/SIMPLEX-ALL.md) — Primary
+- [`r563-random-polytope-symmetric-cones/SYMMETRIC-CONES.md`](../projects/random-polytope-monotonicity/r563-random-polytope-symmetric-cones/SYMMETRIC-CONES.md) — Primary
+- [`r560-random-hull-volume-inclusion/PLANAR-INCLUSION.md`](../projects/random-polytope-monotonicity/r560-random-hull-volume-inclusion/PLANAR-INCLUSION.md) — Supporting
+- [`r561-random-polytope-vertex-monotonicity/SHARP.md`](../projects/random-polytope-monotonicity/r561-random-polytope-vertex-monotonicity/SHARP.md) — Supporting
+- [`r562-random-polytope-simplex-faces/SIMPLEX-FACETS.md`](../projects/random-polytope-monotonicity/r562-random-polytope-simplex-faces/SIMPLEX-FACETS.md) — Supporting
+- [`r563-random-polytope-symmetric-cones/REAL-PSD.md`](../projects/random-polytope-monotonicity/r563-random-polytope-symmetric-cones/REAL-PSD.md) — Supporting
 
 ## [R001](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md)
 
@@ -942,6 +972,20 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`PROOF.md`](../partials/r188-double-fundamental-bijection/PROOF.md) — Primary
 - [`period_two.cpp`](../partials/r188-double-fundamental-bijection/period_two.cpp) — Code
 
+## [R260](../results/analysis-probability-and-optimization/r260-markov-compactification/PROOF.md)
+
+- [`GENERAL-MEASURES.md`](../results/analysis-probability-and-optimization/r260-markov-compactification/GENERAL-MEASURES.md) — Supporting
+- [`NO-COMPACT.md`](../results/analysis-probability-and-optimization/r260-markov-compactification/NO-COMPACT.md) — Supporting
+- [`PATHS.md`](../results/analysis-probability-and-optimization/r260-markov-compactification/PATHS.md) — Supporting
+
+## [R261](../results/analysis-probability-and-optimization/r261-aldous-cayley-metropolis/PROOF.md)
+
+- [`FINITE-SIZE.md`](../results/analysis-probability-and-optimization/r261-aldous-cayley-metropolis/FINITE-SIZE.md) — Supporting
+
+## [R325](../results/analysis-probability-and-optimization/r325-online-mst/PROOF.md)
+
+- [`FINITE-N-RATE.md`](../results/analysis-probability-and-optimization/r325-online-mst/FINITE-N-RATE.md) — Supporting
+
 ## [R398](../results/analysis-probability-and-optimization/r398-triangular-one-arm/PROOF.md)
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r398-triangular-one-arm/PROOF.md) — Primary
@@ -1305,6 +1349,7 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R495](../results/enumerative-combinatorics/r495-tesler-asymptotics/PROOF.md)
 
 - [`PROOF.md`](../results/enumerative-combinatorics/r495-tesler-asymptotics/PROOF.md) — Primary
+- [`CRITICAL-PROFILES.md`](../results/enumerative-combinatorics/r495-tesler-asymptotics/CRITICAL-PROFILES.md) — Supporting
 
 ## [R496](../results/discrete-geometry-and-tilings/r496-brannen-two-excess/PROOF.md)
 
@@ -1579,3 +1624,103 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R558](../results/analysis-probability-and-optimization/r558-aldous-giant-induced-gap/PROOF.md)
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r558-aldous-giant-induced-gap/PROOF.md) — Primary
+
+## [R559](../results/discrete-geometry-and-tilings/r559-log-concave-hull-projection-concentration/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r559-log-concave-hull-projection-concentration/PROOF.md) — Primary
+- [`LINDEBERG.md`](../results/discrete-geometry-and-tilings/r559-log-concave-hull-projection-concentration/LINDEBERG.md) — Supporting
+- [`VARIANCE.md`](../results/discrete-geometry-and-tilings/r559-log-concave-hull-projection-concentration/VARIANCE.md) — Supporting
+
+## [R569](../results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/PROOF.md) — Primary
+- [`AFFINE.md`](../results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/AFFINE.md) — Supporting
+- [`MONOTONE.md`](../results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/MONOTONE.md) — Supporting
+- [`MULTIPLICATIVE.md`](../results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/MULTIPLICATIVE.md) — Supporting
+- [`TOTAL-LIFE.md`](../results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/TOTAL-LIFE.md) — Supporting
+
+## [R570](../results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/COLLISION.md)
+
+- [`COLLISION.md`](../results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/COLLISION.md) — Primary
+- [`DOUBLETONS.md`](../results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/DOUBLETONS.md) — Supporting
+- [`EQUIVALENCE.md`](../results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/EQUIVALENCE.md) — Supporting
+- [`LOWER.md`](../results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/LOWER.md) — Supporting
+- [`TRUNCATION.md`](../results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/TRUNCATION.md) — Supporting
+- [`UPPER.md`](../results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/UPPER.md) — Supporting
+
+## [R571](../results/analysis-probability-and-optimization/r571-aldous-stationary-sis/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r571-aldous-stationary-sis/PROOF.md) — Primary
+- [`CONCENTRATION.md`](../results/analysis-probability-and-optimization/r571-aldous-stationary-sis/CONCENTRATION.md) — Supporting
+
+## [R572](../results/analysis-probability-and-optimization/r572-aldous-fill-unsigned-flows/UNSIGNED.md)
+
+- [`UNSIGNED.md`](../results/analysis-probability-and-optimization/r572-aldous-fill-unsigned-flows/UNSIGNED.md) — Primary
+
+## [R573](../results/analysis-probability-and-optimization/r573-aldous-sequential-spectral-estimation/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r573-aldous-sequential-spectral-estimation/PROOF.md) — Primary
+
+## [R574](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/PROOF.md) — Primary
+- [`ALL-INDICES.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/ALL-INDICES.md) — Supporting
+- [`COMPARISON.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/COMPARISON.md) — Supporting
+- [`CONDITIONAL-POINTS.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/CONDITIONAL-POINTS.md) — Supporting
+- [`CRITICAL-LOCAL.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/CRITICAL-LOCAL.md) — Supporting
+- [`FIXED-INDEX.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/FIXED-INDEX.md) — Supporting
+- [`LOWER-MERGE.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/LOWER-MERGE.md) — Supporting
+- [`RECOVERY.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/RECOVERY.md) — Supporting
+- [`SMALL-GAPS.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/SMALL-GAPS.md) — Supporting
+- [`UNIVERSAL-VARIANCE.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/UNIVERSAL-VARIANCE.md) — Supporting
+- [`UPPER-MERGE.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/UPPER-MERGE.md) — Supporting
+
+## [R575](../results/graphs-and-algorithms/r575-cut-polytope-fast-witness/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r575-cut-polytope-fast-witness/PROOF.md) — Primary
+- [`check.py`](../results/graphs-and-algorithms/r575-cut-polytope-fast-witness/check.py) — Code
+
+## [R576](../results/discrete-geometry-and-tilings/r576-soddy-packing-exponent/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r576-soddy-packing-exponent/PROOF.md) — Primary
+- [`check.py`](../results/discrete-geometry-and-tilings/r576-soddy-packing-exponent/check.py) — Code
+
+## [R577](../results/analysis-probability-and-optimization/r577-averaged-cox-mass-stationarity/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r577-averaged-cox-mass-stationarity/PROOF.md) — Primary
+
+## [R578](../results/discrete-geometry-and-tilings/r578-convex-perimeter-curvature-tail/CURVATURE.md)
+
+- [`CURVATURE.md`](../results/discrete-geometry-and-tilings/r578-convex-perimeter-curvature-tail/CURVATURE.md) — Primary
+- [`RIDGE.md`](../results/discrete-geometry-and-tilings/r578-convex-perimeter-curvature-tail/RIDGE.md) — Supporting
+
+## [R579](../results/discrete-geometry-and-tilings/r579-inner-parallel-quermassintegrals/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r579-inner-parallel-quermassintegrals/PROOF.md) — Primary
+- [`CONTACT.md`](../results/discrete-geometry-and-tilings/r579-inner-parallel-quermassintegrals/CONTACT.md) — Supporting
+- [`GAUGE-CONTACT.md`](../results/discrete-geometry-and-tilings/r579-inner-parallel-quermassintegrals/GAUGE-CONTACT.md) — Supporting
+
+## [R580](../results/discrete-geometry-and-tilings/r580-two-scale-cap-overlap/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r580-two-scale-cap-overlap/PROOF.md) — Primary
+- [`GENERIC.md`](../results/discrete-geometry-and-tilings/r580-two-scale-cap-overlap/GENERIC.md) — Supporting
+
+## [R581](../results/discrete-geometry-and-tilings/r581-variational-mean-curvature-trace/TRACE.md)
+
+- [`TRACE.md`](../results/discrete-geometry-and-tilings/r581-variational-mean-curvature-trace/TRACE.md) — Primary
+- [`TRACE-CONVEX.md`](../results/discrete-geometry-and-tilings/r581-variational-mean-curvature-trace/TRACE-CONVEX.md) — Supporting
+- [`TRACE-ENDPOINT.md`](../results/discrete-geometry-and-tilings/r581-variational-mean-curvature-trace/TRACE-ENDPOINT.md) — Supporting
+- [`TRACE-LORENTZ.md`](../results/discrete-geometry-and-tilings/r581-variational-mean-curvature-trace/TRACE-LORENTZ.md) — Supporting
+
+## [R582](../results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/PROOF.md) — Primary
+- [`ADAPTIVE.md`](../results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/ADAPTIVE.md) — Supporting
+- [`EXCESS-TRANSFER.md`](../results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/EXCESS-TRANSFER.md) — Supporting
+- [`INVERSE.md`](../results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/INVERSE.md) — Supporting
+- [`REDUCTION.md`](../results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/REDUCTION.md) — Supporting
+- [`SECOND-DIFFERENCES.md`](../results/discrete-geometry-and-tilings/r582-zonotope-proportional-intrinsic-volumes/SECOND-DIFFERENCES.md) — Supporting
+
+## [R583](../results/analysis-probability-and-optimization/r583-online-mst-scalar-thresholds/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r583-online-mst-scalar-thresholds/PROOF.md) — Primary
