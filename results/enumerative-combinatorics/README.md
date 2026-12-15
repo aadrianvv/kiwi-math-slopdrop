@@ -27,7 +27,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **272.** | [Uniform cycle asymptotics over all nontrivial descent sets](../../results/enumerative-combinatorics/wave-50-8-elizalde-troyka-uniform-cycle-descents/PROOF.md) | W50.8 | ✅ | [✓](../../review/reports/wave-50-8.md#5-prior-work) |
 | **272.** | [The 213-to-123 rewrite on Young-diagram transversals is confluent](../../results/enumerative-combinatorics/wave-41-4-stankova-213-123-confluence/PROOF.md) | W41.4 | ✅ | [✓](../../review/reports/wave-41-4.md#5-prior-work) |
 | **301.** | [Transcendence of the limiting probability of an unbordered word](../../results/enumerative-combinatorics/wave-44-5-unbordered-word-limit-transcendence/PROOF.md) | W44.5 | ✅ | [✓](../../review/reports/wave-44-5.md#5-prior-work) |
-| **327.** | [The typical logarithm of a positive Kostka number has order n⁷⁄⁸](../../results/enumerative-combinatorics/r086-positive-kostka-numbers/PROOF.md) | R086 | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-r086) |
+| **327.** | [The typical logarithm of a positive Kostka number has order n⁷⁄⁸](../../results/enumerative-combinatorics/r086-positive-kostka-numbers/PROOF.md) | R086 | ⬜ | [✓](../../review/reports/r086.md#5-prior-work) |
 | | **Tier 5. Major advances** (9) | | | |
 | **347.** | [New factorial growth rates for classes of permutation tuples](../../results/enumerative-combinatorics/r080-factorial-speeds-of-permutation-tuples/PROOF.md) | R080 | ⚙️ | - |
 | **350.** | [The least first value of a random longest increasing subsequence](../../results/enumerative-combinatorics/wave-36-4-lis-first-value-limit/PROOF.md) | W36.4 | 🟡 | [✓](../../review/reports/wave-36-4.md#5-prior-work) |
