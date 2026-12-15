@@ -369,3 +369,5 @@ Selected drafts from the December 13–14 research round. This is a review queue
 **Critical degree difference:** [A two-map estimate from one gap potential](critical-degree-difference/PROOF.md) proposes uniform continuity of degree on bounded critical $W^{n/p,p}$ sets for every $p>n$, with a stronger small-BMO estimate from a single map’s gap potential. The earlier $p\le n+1$ and all-circle results are credited; the new range is $n\ge2,p>n+1$. Not a directed-distance theorem. Provisional Distinguished.
 
 [Stationary SIS on deterministic paths and marked local limits](aldous-stationary-sis/PROOF.md): adapts a prior SIR path construction to refute the bare full-sequence stationary small-field conjecture, and supplies a sufficient marked-local convergence assumption. The path construction and subsequence mechanism are credited to the earlier work.
+
+[Stationary concentration and subsequential onset](aldous-stationary-sis/CONCENTRATION.md): the companion gives a graph-uniform variance estimate under bounded total incident weight, including dense networks, and a full-sequence criterion under nonexplosive marked local convergence.
