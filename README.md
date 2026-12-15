@@ -303,9 +303,9 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **201.** | [Sharp asymptotics for the number of distinct period sets of words](results/enumerative-combinatorics/r106-period-sets-of-words/PROOF.md) | R106 | ⚙️ | [✓](review/reports/r106.md#5-prior-work) |
 | **202.** | [Generic failure of positive Crofton measures for Busemann hypersurface area](results/discrete-geometry-and-tilings/r204-generic-crofton/PROOF.md) | R204 | ⬜ | [✓](review/reports/r204.md#5-prior-work) |
 | **203.** | [Exact Busemann–Hausdorff area contraction onto most planes of fixed codimension](results/discrete-geometry-and-tilings/r515-busemann-petty-tenth-random/RANDOM.md) | R515 | ⬜ | [✓](review/reports/r515.md#5-prior-work) |
-| **204.** | [Increasing subsequence growth in the Pemantle–Peres walk](projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) | P5f | 🖥️ | [✓](review/PRIOR-WORK.md#novelty-p5f) |
+| **204.** | [Increasing subsequence growth in the Pemantle–Peres walk](projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) | P5f | 🖥️ | [✓](review/reports/r056.md#5-prior-work) |
 | **204.** | [The first reversal of Brownian particle order in large populations](projects/brownian-ranks-and-first-passage/p10h-reversal.md) | P10h | ⬜ | [✓](review/reports/r022.md#5-prior-work) |
-| **206.** | [The first transitions in the Erdős–Rothschild booksize problem](projects/extremal-booksize/p7b-transitions.md) | P7b | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p7b) |
+| **206.** | [The first transitions in the Erdős–Rothschild booksize problem](projects/extremal-booksize/p7b-transitions.md) | P7b | ⬜ | [✓](review/reports/r030.md#5-prior-work) |
 | **207.** | [Digit products with nonzero prime mean](results/number-theory-and-additive/r516-katai-digit-prime-means/PROOF.md) | R516 | ⬜ | [✓](review/reports/r516.md#5-prior-work) |
 | **207.** | [Hermite constructions for Turán’s coefficient-controlled strip questions](results/analysis-probability-and-optimization/r517-turan-hermite-strip/PROOF.md) | R517 | ⬜ | [✓](review/reports/r517.md#5-prior-work) |
 | **209.** | [Deterministic cycles and waiting-time limits for renewal polling with large switch-overs](projects/cyclic-polling-laws/renewal-large-switchovers/PROOF.md) | P20b | ⬜ | [✓](review/reports/r235.md#5-prior-work) |
@@ -355,8 +355,8 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **252.** | [Exact multiplicities of divisors in fixed-ratio intervals](projects/divisors-in-intervals/p11d-fixed-ratio.md) | P11d | ⬜ | [✓](review/reports/r214.md#5-prior-work) |
 | **253.** | [Prime-group colorful partition theorem](projects/colorful-convex-partitions/02-prime-groups.md) | P1a | 🟡 | [✓](review/reports/p1a.md#5-prior-work) |
 | **254.** | [Simultaneous divergence after every nonrotational disk automorphism](results/analysis-probability-and-optimization/r536-universal-equivalent-series/PROOF.md) | R536 | ⬜ | [✓](review/reports/r536.md#5-prior-work) |
-| **255.** | [An entropy formula linking minimum booksize to induced matchings](projects/extremal-booksize/p7c-entropy.md) | P7c | ⚙️ | [✓](review/PRIOR-WORK.md#novelty-p7c) |
-| **255.** | [Square-root growth just above the Erdős book threshold](projects/extremal-booksize/p7d-square-root-law.md) | P7d | 🖥️ | [✓](review/PRIOR-WORK.md#novelty-p7d) |
+| **255.** | [An entropy formula linking minimum booksize to induced matchings](projects/extremal-booksize/p7c-entropy.md) | P7c | ⚙️ | [✓](review/reports/r032.md#5-prior-work) |
+| **255.** | [Square-root growth just above the Erdős book threshold](projects/extremal-booksize/p7d-square-root-law.md) | P7d | 🖥️ | [✓](review/reports/r054.md#5-prior-work) |
 | **257.** | [A degree bound for invariant degenerate Herman rings](results/analysis-probability-and-optimization/r500-bergweiler-herman-rings/PROOF.md) | R500 | ⬜ | [✓](review/reports/r500.md#5-prior-work) |
 | **258.** | [Power-free prefix return frequencies and sharp uniform tuple length](results/number-theory-and-additive/r298-power-free-prefix-returns/PROOF.md) | R298 | ⬜ | [✓](review/reports/r298.md#5-prior-work) |
 | **259.** | [The residue law for perfect matching counts in random hypergraphs](projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | [✓](review/reports/r047.md#5-prior-work) |
@@ -417,7 +417,7 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **314.** | [Prime-power factor words: limit laws, centering, and central-fiber nonuniformity](results/number-theory-and-additive/r537-katai-prime-factor-words/PROOF.md) | R537 | ⬜ | [✓](review/reports/r537.md#5-prior-work) |
 | **314.** | [An infinite admissible obstruction to Erdős’s squarefree shift property](results/number-theory-and-additive/r542-erdos-squarefree-property-q/PROOF.md) | R542 | ⬜ | [✓](review/reports/r542.md#5-prior-work) |
 | **316.** | [Singhal’s sandpile conjecture for three or more equal parts](projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md) | P8e | ⬜ | [✓](review/reports/r143.md#5-prior-work) |
-| **317.** | [Oscillating exponents for increasing subsequences of random walks](projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md) | P5c | ⬜ | [✓](review/PRIOR-WORK.md#novelty-p5c) |
+| **317.** | [Oscillating exponents for increasing subsequences of random walks](projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md) | P5c | ⬜ | [✓](review/reports/r098.md#5-prior-work) |
 | **318.** | [A Poisson law for missing primes of central binomial coefficients](results/number-theory-and-additive/r046-missing-primes-of-central-binomial-coefficients/PROOF.md) | R046 | ⬜ | [✓](review/reports/r046.md#5-prior-work) |
 | **319.** | [Brownian occupation times in a high-dimensional orthant](projects/brownian-ranks-and-first-passage/p10e-occupation-times.md) | P10e | ⬜ | [✓](review/reports/r058.md#5-prior-work) |
 | **319.** | [Minimum booksize across high-density Turán intervals](projects/extremal-booksize/p7g-high-density.md) | P7g | ⬜ | [✓](review/reports/r082.md#5-prior-work) |
@@ -428,7 +428,7 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **324.** | [Sharp degree bounds for the number of linear extensions](projects/linear-extensions-and-order-polytopes/p6d-degree-bounds.md) | P6d | ⚙️ | [✓](review/reports/r081.md#5-prior-work) |
 | **326.** | [Lachlan’s class and model-complete cores over equality](results/posets-and-topology/r483-lachlan-cores-over-equality/PROOF.md) | R483 | ⬜ | [✓](review/reports/r483.md#5-prior-work) |
 | **327.** | [Proportional cutsets of order 1/n on every Boolean lattice level](results/posets-and-topology/r072-proportional-cutsets/PROOF.md) | R072 | ⚙️ | [✓](review/reports/r072.md#5-prior-work) |
-| **327.** | [The typical logarithm of a positive Kostka number has order n⁷⁄⁸](results/enumerative-combinatorics/r086-positive-kostka-numbers/PROOF.md) | R086 | ⬜ | [✓](review/PRIOR-WORK.md#novelty-r086) |
+| **327.** | [The typical logarithm of a positive Kostka number has order n⁷⁄⁸](results/enumerative-combinatorics/r086-positive-kostka-numbers/PROOF.md) | R086 | ⬜ | [✓](review/reports/r086.md#5-prior-work) |
 | **329.** | [Brownian survival exponents for avoiding the bottom ranks](projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) | P10b | ⬜ | [✓](review/reports/r083.md#5-prior-work) |
 | **330.** | [A negative answer to Tarzi’s Cameron–Glynn age-algebra conjecture](results/posets-and-topology/r508-tarzi-cameron-glynn/PROOF.md) | R508 | ⬜ | [✓](review/reports/r508.md#5-prior-work) |
 | **331.** | [Chromatic and Tutte equivalence by exact counting reductions](results/graphs-and-algorithms/r253-chromatic-and-tutte-equivalence/PROOF.md) | R253 | ⚙️ | [✓](review/reports/r253.md#5-prior-work) |

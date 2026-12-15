@@ -20,11 +20,11 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **175.** | [Well-quasi-ordered graph ages with superexponential profiles and nearly linear clique-width](../../projects/wqo-graph-ages/profiles/PROOF.md) | P21a | ⬜ | [✓](../../review/reports/r245.md#5-prior-work) |
 | **193.** | [Unlabelled induced-subgraph well-quasi-ordering implies monadic dependence](../../results/graphs-and-algorithms/r208-unlabelled-wqo-monadic-dependence/PROOF.md) | R208 | ⬜ | [✓](../../review/reports/r208.md#5-prior-work) |
 | **194.** | [A well-quasi-ordered graph age containing Rado’s order](../../projects/wqo-graph-ages/rado/PROOF.md) | P21b | ⬜ | [✓](../../review/reports/r246.md#5-prior-work) |
-| **206.** | [The first transitions in the Erdős–Rothschild booksize problem](../../projects/extremal-booksize/p7b-transitions.md) | P7b | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p7b) |
+| **206.** | [The first transitions in the Erdős–Rothschild booksize problem](../../projects/extremal-booksize/p7b-transitions.md) | P7b | ⬜ | [✓](../../review/reports/r030.md#5-prior-work) |
 | | **Tier 4. Flagships** (9) | | | |
 | **242.** | [A degree-sequence hole for simple hypergraphs in dimension ten](../../results/graphs-and-algorithms/r513-hypergraph-degree-sequence-ten/PROOF.md) | R513 | ⬜ | [✓](../../review/reports/r513.md#5-prior-work) |
-| **255.** | [An entropy formula linking minimum booksize to induced matchings](../../projects/extremal-booksize/p7c-entropy.md) | P7c | ⚙️ | [✓](../../review/PRIOR-WORK.md#novelty-p7c) |
-| **255.** | [Square-root growth just above the Erdős book threshold](../../projects/extremal-booksize/p7d-square-root-law.md) | P7d | 🖥️ | [✓](../../review/PRIOR-WORK.md#novelty-p7d) |
+| **255.** | [An entropy formula linking minimum booksize to induced matchings](../../projects/extremal-booksize/p7c-entropy.md) | P7c | ⚙️ | [✓](../../review/reports/r032.md#5-prior-work) |
+| **255.** | [Square-root growth just above the Erdős book threshold](../../projects/extremal-booksize/p7d-square-root-law.md) | P7d | 🖥️ | [✓](../../review/reports/r054.md#5-prior-work) |
 | **283.** | [Equality cases and stability in Edwards’ book bound](../../projects/extremal-booksize/p7f-edwards-stability.md) | P7f | ⚙️ | [✓](../../review/reports/r079.md#5-prior-work) |
 | **296.** | [Jumps in minimum booksize above higher Turán thresholds](../../projects/extremal-booksize/p7e-turan-thresholds.md) | P7e | ⬜ | [✓](../../review/reports/r057.md#5-prior-work) |
 | **302.** | [Spread-free deterministic line embeddings for arbitrary finite metrics](../../results/graphs-and-algorithms/r440-spread-free-line-distortion/PROOF.md) | R440 | ⬜ | [✓](../../review/reports/r440.md#5-prior-work) |

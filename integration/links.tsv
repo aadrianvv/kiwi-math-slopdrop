@@ -1004,11 +1004,12 @@ projects/extremal-booksize/supporting/transitions/ENTROPY.md	3	../../p7b-transit
 projects/extremal-booksize/supporting/transitions/ENTROPY.md	10	../../p7b-transitions.md#5-a-consequence-for-dense-bipartite-induced-matchings	projects/extremal-booksize/p7b-transitions.md
 projects/extremal-booksize/supporting/transitions/PRIOR.md	3	../../p7a-linear-deficit.md	projects/extremal-booksize/p7a-linear-deficit.md
 projects/extremal-booksize/supporting/transitions/PRIOR.md	5	ENTROPY.md	projects/extremal-booksize/supporting/transitions/ENTROPY.md
-projects/extremal-booksize/p7b-transitions.md	3	supporting/transitions/PRIOR.md	projects/extremal-booksize/supporting/transitions/PRIOR.md
-projects/extremal-booksize/p7b-transitions.md	3	p7a-linear-deficit.md	projects/extremal-booksize/p7a-linear-deficit.md
-projects/extremal-booksize/p7b-transitions.md	43	p7a-linear-deficit.md#2-a-bipartite-core	projects/extremal-booksize/p7a-linear-deficit.md
-projects/extremal-booksize/p7b-transitions.md	165	supporting/transitions/ENTROPY.md	projects/extremal-booksize/supporting/transitions/ENTROPY.md
-projects/extremal-booksize/p7b-transitions.md	165	supporting/transitions/PRIOR.md	projects/extremal-booksize/supporting/transitions/PRIOR.md
+projects/extremal-booksize/p7b-transitions.md	3	../../review/reports/r030.md	review/reports/r030.md
+projects/extremal-booksize/p7b-transitions.md	5	supporting/transitions/PRIOR.md	projects/extremal-booksize/supporting/transitions/PRIOR.md
+projects/extremal-booksize/p7b-transitions.md	5	p7a-linear-deficit.md	projects/extremal-booksize/p7a-linear-deficit.md
+projects/extremal-booksize/p7b-transitions.md	45	p7a-linear-deficit.md#2-a-bipartite-core	projects/extremal-booksize/p7a-linear-deficit.md
+projects/extremal-booksize/p7b-transitions.md	167	supporting/transitions/ENTROPY.md	projects/extremal-booksize/supporting/transitions/ENTROPY.md
+projects/extremal-booksize/p7b-transitions.md	167	supporting/transitions/PRIOR.md	projects/extremal-booksize/supporting/transitions/PRIOR.md
 results/enumerative-combinatorics/r080-factorial-speeds-of-permutation-tuples/PROOF.md	12	PRIORITY.md	results/enumerative-combinatorics/r080-factorial-speeds-of-permutation-tuples/PRIORITY.md
 results/enumerative-combinatorics/r080-factorial-speeds-of-permutation-tuples/PROOF.md	29	check.py	results/enumerative-combinatorics/r080-factorial-speeds-of-permutation-tuples/check.py
 projects/monotone-subsequences-of-walks/supporting/ultra/coupling.md	3	../../p5g-separable-permutations.md	projects/monotone-subsequences-of-walks/p5g-separable-permutations.md
