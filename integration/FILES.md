@@ -1251,3 +1251,23 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`PROOF.md`](../results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/PROOF.md) — Primary
 - [`ALL-ORDERS.md`](../results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/ALL-ORDERS.md) — Supplement
 - [`check.py`](../results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/check.py) — Code
+
+## [R491](../results/analysis-probability-and-optimization/r491-fa1f-planar-log/INFINITE.md)
+
+- [`INFINITE.md`](../results/analysis-probability-and-optimization/r491-fa1f-planar-log/INFINITE.md) — Primary
+
+## [R492](../results/analysis-probability-and-optimization/r492-protasov-jungers-step/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r492-protasov-jungers-step/PROOF.md) — Primary
+
+## [R493](../results/discrete-geometry-and-tilings/r493-affine-mean-curvature-three/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r493-affine-mean-curvature-three/PROOF.md) — Primary
+
+## [R494](../results/discrete-geometry-and-tilings/r494-jonasson-difference-body/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r494-jonasson-difference-body/PROOF.md) — Primary
+
+## [R495](../results/enumerative-combinatorics/r495-tesler-asymptotics/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r495-tesler-asymptotics/PROOF.md) — Primary

@@ -644,3 +644,8 @@ results/analysis-probability-and-optimization/r489-zygmund-relative-union/PROOF.
 results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/PROOF.md	research/kazhdan-lusztig-two-positive/PROOF.md	R490	Primary	R490	3fb9f7ca615ffb3ab5e0c5852b85abecb71f0ecf
 results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/ALL-ORDERS.md	research/kazhdan-lusztig-two-positive/ALL-ORDERS.md	R490	Supplement		943bcfbe326c6ddb5036dff19a00b2c11875beca
 results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/check.py	research/kazhdan-lusztig-two-positive/check.py	R490	Code		06acbe5e4c87ccabd5b6b9ca516440d50f2ce934
+results/analysis-probability-and-optimization/r491-fa1f-planar-log/INFINITE.md	research/kcip-mixing/INFINITE.md	R491	Primary	R491	68332f3a8224122c4a2cf4072fdafeda8584dc81
+results/analysis-probability-and-optimization/r492-protasov-jungers-step/PROOF.md	research/protasov-jungers-step/PROOF.md	R492	Primary	R492	d7ed1023f8b68839ad0601e2762b7787f667265f
+results/discrete-geometry-and-tilings/r493-affine-mean-curvature-three/PROOF.md	research/affine-mean-curvature-three/PROOF.md	R493	Primary	R493	b7c3b59d395429daa77ceb348f7dab1facbe5a56
+results/discrete-geometry-and-tilings/r494-jonasson-difference-body/PROOF.md	research/jonasson-difference-body/PROOF.md	R494	Primary	R494	ab3be002f463ddeed8ea70cc55fcce37c6de5bce
+results/enumerative-combinatorics/r495-tesler-asymptotics/PROOF.md	research/tesler-asymptotics/PROOF.md	R495	Primary	R495	479147dbdda798a05c824866e19567315282dcdd
