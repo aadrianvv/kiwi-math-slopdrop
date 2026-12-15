@@ -6,7 +6,7 @@
 
 [A Polish strong-Feller realization of the Aldous–Towsner limit](aldous-towsner-feller/PROOF.md) · [càdlàg and quasi-left-continuous paths](aldous-towsner-feller/PATHS.md) · [noncompactness example](aldous-towsner-feller/NO-COMPACT.md): a canonical heat-row quotient with joint positive-time total-variation continuity and, in the Hilbert case, continuous densities and pointwise Chapman–Kolmogorov. A literal realization preserving all redundant labels is false, and compactness can fail. The path result uses the same topology.
 
-[Maximum mean width at fixed circumradius for $d+1$ generators](joos-langi-mean-width/PROOF.md): sharp weighted bound and exact hexagon-times-cube extremizer in every dimension. The new range is $d\ge3$ for Joós–Lángi Problem 2 with $k=1$ only; the fixed-volume and fixed-width problems are credited to prior work.
+[Maximum mean width at fixed circumradius for $d+1$ generators](joos-langi-mean-width/PROOF.md): retained as a reference proof only. The exact weighted inequality and equality classification were established in [earlier public work](https://github.com/FlareZ123/sniper/blob/d587f186e9615d18b03c75d1afda0ee2dc8dc296/problems/zonotope-few-generator-isoperimetry/im-results/weighted-circumradius-mean-width-agent10.md); no novelty is claimed.
 
 [A quadratic-time signed Max-Cut witness](cut-polytope-fast-witness/PROOF.md): improves the arithmetic time of a constructive certificate to $O(n^2)$. The sharp bound, equality cases, and cut-polytope inradius theorem are credited as prior, not claimed as new resolutions.
 
