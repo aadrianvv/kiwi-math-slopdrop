@@ -371,3 +371,5 @@ Selected drafts from the December 13–14 research round. This is a review queue
 [Stationary SIS on deterministic paths and marked local limits](aldous-stationary-sis/PROOF.md): adapts a prior SIR path construction to refute the bare full-sequence stationary small-field conjecture, and supplies a sufficient marked-local convergence assumption. The path construction and subsequence mechanism are credited to the earlier work.
 
 [Stationary concentration and subsequential onset](aldous-stationary-sis/CONCENTRATION.md): the companion gives a graph-uniform variance estimate under bounded total incident weight, including dense networks, and a full-sequence criterion under nonexplosive marked local convergence.
+
+[Bayesian Laplacian gaps at logarithmic observation times](aldous-bayesian-laplacian/PROOF.md): exact tree-defect variational profile for high-girth regular bases with asymptotically optimal gap, with an explicit positive-gap collapse threshold and an implicit exact consistency threshold. Not a statement about arbitrary bases or the finite-size critical window.
