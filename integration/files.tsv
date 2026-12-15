@@ -663,3 +663,10 @@ results/posets-and-topology/r505-cameron-primitive-product/PROOF.md	research/cam
 results/posets-and-topology/r505-cameron-primitive-product/primitive-product-output.txt	research/cameron-primitive-product/primitive-product-output.txt	R505	Supplement		ecf9b766eb81d6d05db1022e937fc0edf5d80e3f
 results/posets-and-topology/r505-cameron-primitive-product/verify-primitive-product.py	research/cameron-primitive-product/verify-primitive-product.py	R505	Code		6226718df2616274a9e4752eb68bad7684284afa
 results/posets-and-topology/r508-tarzi-cameron-glynn/PROOF.md	research/tarzi-cameron-glynn/PROOF.md	R508	Primary	R508	5c515d833467261b46fe0663388e9acc04bad100
+results/enumerative-combinatorics/r512-gui-kronecker-sorting/PROOF.md	research/gui-kronecker-sorting/PROOF.md	R512	Primary	R512	00d160fcd431b463ae4af1bc34c4cdbd8cd57684
+results/graphs-and-algorithms/r513-hypergraph-degree-sequence-ten/PROOF.md	research/hypergraph-degree-sequence-ten/PROOF.md	R513	Primary	R513	70769eacb8b2eb119971f70049f432cd5ed56da6
+results/algebra-and-coding/r514-codimension-three-lefschetz/PROOF.md	research/codimension-three-lefschetz/PROOF.md	R514	Primary	R514	a183cb619c3d3937a6015b783ab7395f8bb4e16b
+results/algebra-and-coding/r514-codimension-three-lefschetz/check_quartic.py	research/codimension-three-lefschetz/check_quartic.py	R514	Code		16b9337a672b36e0252e73a39768af9aa70fb0c8
+results/algebra-and-coding/r514-codimension-three-lefschetz/check_quartic.out	research/codimension-three-lefschetz/check_quartic.out	R514	Supplement		898445a3ec61d1d933f80bdd27fb259ef95071d0
+results/number-theory-and-additive/r516-katai-digit-prime-means/PROOF.md	research/katai-digit-prime-means/PROOF.md	R516	Primary	R516	589a2d1acc0c667b0970c3c7c9085ed179532332
+results/analysis-probability-and-optimization/r517-turan-hermite-strip/PROOF.md	research/turan-hermite-strip/PROOF.md	R517	Primary	R517	42bc09baf490ce8d2ef336643fef6064763e7ab3

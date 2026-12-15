@@ -73,3 +73,4 @@ R487	🖥️	results/analysis-probability-and-optimization/r487-anderson-weber-a
 R490	⚙️	results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/check.py	Supplementary exact checks of the enumerated Kazhdan–Lusztig values and small minors.
 R503	⚙️	results/analysis-probability-and-optimization/r503-manhattan-redner/check-score.js	Supplementary exact finite-depth checks of the walk score identities.
 R505	🖥️	results/posets-and-topology/r505-cameron-primitive-product/verify-primitive-product.py	Theorem-critical finite exhaustive verification of primitive orbital types.
+R514	🖥️	results/algebra-and-coding/r514-codimension-three-lefschetz/check_quartic.py	Theorem-critical exact determinant and apolar identities; replay matches the frozen output.
