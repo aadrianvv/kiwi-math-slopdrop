@@ -1,5 +1,6 @@
 import KiwiLean.R193LatticeNormalization
 import KiwiLean.R193EasyProduct
+import KiwiLean.R193PolarCovariance
 
 /-!
 # R193: moderate-volume slicing for an arbitrary full-rank lattice
@@ -7,8 +8,8 @@ import KiwiLean.R193EasyProduct
 Normalize the given lattice, apply the complete standard-grid
 moderate-volume theorem, and pull its actual lattice section back.
 The volume hypothesis and final factor use the original covolume.
-The external reverse-volume bound for the normalized body remains
-explicit; there is no large-volume assertion here.
+Polar volume-product covariance lets us retain the external reverse-volume
+bound in the original coordinates; there is no large-volume assertion here.
 -/
 
 set_option autoImplicit false
@@ -24,6 +25,7 @@ open R193LatticeNormalization (normalizedBody LatticeSpannedIn measureReal_norma
   normalized_body_conditions lattice_slice_of_normalized)
 open R193ProductEndpoint (standardVolumeScale ReverseVolumeProductBound)
 open R193EasyProduct (moderate_volume_standard_lattice_slice)
+open R193PolarCovariance (reverseVolumeProduct_normalized_iff)
 
 variable {n : ℕ}
 
@@ -44,7 +46,7 @@ theorem standardVolumeScale_normalizedBody (K : Set (Space n)) :
 
 /-- All moderate-volume product cases for any full-rank lattice, not
 only for a lattice basis orthonormal in the ambient metric. The
-reverse-volume inequality on the normalized body and its actual polar
+reverse-volume inequality on the original body and its actual polar
 is the sole external quantitative input. -/
 theorem moderate_volume_lattice_slice (K : Set (Space n)) (hn : 2 ≤ n)
     (compact : IsCompact K) (origin : (0 : Space n) ∈ interior K) (convex : Convex ℝ K)
@@ -52,7 +54,7 @@ theorem moderate_volume_lattice_slice (K : Set (Space n)) (hn : 2 ≤ n)
     (spanning : Submodule.span ℝ (K ∩ (L : Set (Space n))) = ⊤)
     (volumeBound : latticeVolumeScale L K ≤ (16 : ℝ)^n)
     (j : ℕ) (positiveCodimension : 1 ≤ j) (properCodimension : j < n)
-    (reverseVolume : ReverseVolumeProductBound (normalizedBody L K)) :
+    (reverseVolume : ReverseVolumeProductBound K) :
     ∃ H : Submodule ℝ (Space n), LatticeSpannedIn L H ∧ Module.finrank ℝ H = n-j ∧
       ((K ∩ (L : Set (Space n))).ncard : ℝ) ≤
         (6 * ((2 : ℝ)^16 * latticeVolumeScale L K))^j *
@@ -62,8 +64,9 @@ theorem moderate_volume_lattice_slice (K : Set (Space n)) (hn : 2 ≤ n)
   have scale := standardVolumeScale_normalizedBody L K
   have cutoff : standardVolumeScale (normalizedBody L K) ≤ (16 : ℝ)^n :=
     scale.trans_le volumeBound
+  have reverseNormalized := (reverseVolumeProduct_normalized_iff L K).mpr reverseVolume
   have selected := moderate_volume_standard_lattice_slice (normalizedBody L K) hn compact' origin'
-    convex' symmetric' spanning' cutoff j positiveCodimension properCodimension reverseVolume
+    convex' symmetric' spanning' cutoff j positiveCodimension properCodimension reverseNormalized
   rw [scale] at selected
   exact lattice_slice_of_normalized L K j _ selected
 
