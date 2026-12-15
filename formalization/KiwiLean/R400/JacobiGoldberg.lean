@@ -63,7 +63,7 @@ private theorem powerSeries_square {q : ℂ} (hq : ‖q‖ < 1) :
     (thetaCoefficient_first _ (by positivity)).mpr ⟨n + 1, rfl⟩
   simp [modeTerm, coeff]
 
-private theorem powerSeries_pronic (t : ℕ) (second : t ≠ 1) (q : ℂ) :
+theorem powerSeries_pronic (t : ℕ) (second : t ≠ 1) (q : ℂ) :
     powerSeries (thetaCoefficient t) q = ∑' n : ℕ, q ^ (n * (n + 1)) := by
   have injective : Function.Injective (fun n : ℕ => n * (n + 1)) := by
     apply StrictMono.injective
@@ -91,14 +91,14 @@ private theorem powerSeries_pronic (t : ℕ) (second : t ≠ 1) (q : ℂ) :
   have term := (thetaCoefficient_second t _ second).mpr ⟨n, rfl⟩
   simp [modeTerm, term]
 
-private def logNome (τ : ℂ) : ℂ := Complex.I * (Real.pi : ℂ) * τ
+def logNome (τ : ℂ) : ℂ := Complex.I * (Real.pi : ℂ) * τ
 
 private theorem logNome_neg {τ : ℂ} (h : τ ∈ upper) : (logNome τ).re < 0 := by
   change 0 < τ.im at h
   have hp := mul_pos Real.pi_pos h
   simpa [logNome, Complex.mul_re, Complex.mul_im] using (neg_lt_zero.mpr hp)
 
-private theorem pronic_bilateral {τ : ℂ} (h : τ ∈ upper) :
+theorem pronic_bilateral {τ : ℂ} (h : τ ∈ upper) :
     bilateralTheta (logNome τ) (exactNome τ) =
       2 * ∑' n : ℕ, exactNome τ ^ (n * (n + 1)) := by
   let L := logNome τ
@@ -133,7 +133,7 @@ private theorem pronic_bilateral {τ : ℂ} (h : τ ∈ upper) :
     ring
   rw [neg, pos, two_mul]
 
-private theorem square_bilateral {τ : ℂ} (h : τ ∈ upper) :
+theorem square_bilateral {τ : ℂ} (h : τ ∈ upper) :
     bilateralTheta (logNome τ) 1 = powerSeries (thetaCoefficient 1) (exactNome τ) := by
   have hq : ‖exactNome τ‖ < 1 := by rw [norm_nome]; exact radius_lt_one h
   rw [powerSeries_square hq]
