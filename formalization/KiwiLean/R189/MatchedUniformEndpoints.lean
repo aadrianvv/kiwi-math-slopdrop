@@ -95,13 +95,12 @@ universe u
 
 /-- The actual coarse two-sided recursion yields one uniformly bounded
 Gram–Schmidt window from the source's initial width and mass invariant. -/
-theorem exists_uniform_gs_basis {E : Type u} [NormedAddCommGroup E]
+theorem exists_uniform_gs_basis_at_common_rank {E : Type u} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
-    (nPos : 0 < finrank ℝ E)
-    (initial : HasMatchedMassInvariant L (1 / ((finrank ℝ E : ℝ)+1)^2)) :
-    HasBoundedGSBasis L (uniformLo (finrank ℝ E)) (uniformHi (finrank ℝ E)) := by
-  let n := finrank ℝ E
+    (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L] (n : ℕ)
+    (nPos : 0 < n) (dimLe : finrank ℝ E ≤ n)
+    (initial : HasMatchedMassInvariant L (1 / ((n : ℝ)+1)^2)) :
+    HasBoundedGSBasis L (uniformLo n) (uniformHi n) := by
   have nOne : (1 : ℝ) ≤ (n : ℝ)+1 := by linarith [(show 0 ≤ (n : ℝ) from Nat.cast_nonneg n)]
   have sPos : 0 < uniformWidth n := by unfold uniformWidth; positivity
   have sOne : uniformWidth n ≤ 1 := by
@@ -143,8 +142,17 @@ theorem exists_uniform_gs_basis {E : Type u} [NormedAddCommGroup E]
       (gaussianNormFloor_pos sPos) floors
     exact ⟨(min_le_right _ _).trans (lo.trans (bounds i).1),
       (bounds i).2.trans (hi.trans (le_max_right _ _))⟩
-  · exact eligible_initial n
+  · exact ⟨dimLe, ∅, Finset.empty_subset _, (PeelRadiusBudget.scaleAt_empty n).symm⟩
   · exact initial
+
+/-- In particular, one can choose the ambient dimension itself. -/
+theorem exists_uniform_gs_basis {E : Type u} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
+    (nPos : 0 < finrank ℝ E)
+    (initial : HasMatchedMassInvariant L (1 / ((finrank ℝ E : ℝ)+1)^2)) :
+    HasBoundedGSBasis L (uniformLo (finrank ℝ E)) (uniformHi (finrank ℝ E)) :=
+  exists_uniform_gs_basis_at_common_rank L _ nPos le_rfl initial
 
 end
 
