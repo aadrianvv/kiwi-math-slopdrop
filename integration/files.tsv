@@ -621,3 +621,6 @@ projects/monadic-nip-orbits/RECOGNITION.md	research/labelled-orbit-spectrum/RECO
 results/posets-and-topology/r477-simple-binary-constraints/PROOF.md	research/simple-binary-constraints/PROOF.md	R477	Primary	R477	6ab44e14db88c7d8e9c9b860faa321712033589e
 results/enumerative-combinatorics/r478-schur-plethysm-snp/PROOF.md	research/schur-plethysm-snp/PROOF.md	R478	Primary	R478	5af4677b660ebc8432c3d802dca9d6a256244a90
 results/analysis-probability-and-optimization/r476-borcea-extensive-operators/PROOF.md	research/borcea-extensive/PROOF.md	R476	Primary	R476	5e0fa594bee6de0f038c83eaa329e7541cf44caf
+results/analysis-probability-and-optimization/r479-topological-stability-samples/PROOF.md	research/topological-stability-samples/PROOF.md	R479	Primary	R479	d31b16087428e0baa7ebb0d24b7d0efeb182b087
+results/number-theory-and-additive/r480-weingartner-small-sieve/PROOF.md	research/weingartner-small-sieve/PROOF.md	R480	Primary	R480	936d8de2e0c6ac430e3c5a603c1550871a7c6784
+results/analysis-probability-and-optimization/r481-beurling-radial-cyclicity/PROOF.md	research/beurling-radial-cyclicity/PROOF.md	R481	Primary	R481	94709d86de895fdb339da77952f0428eb30e737f

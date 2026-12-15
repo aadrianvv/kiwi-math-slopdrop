@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**170 contributions** across all shelves, including 104 standalone results and 38 project chapters.
+**172 contributions** across all shelves, including 106 standalone results and 38 project chapters.
 
 A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
@@ -48,7 +48,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **70.** | [Beurling’s proper converting multipliers need not be dense](../../projects/beurling-closure-and-multipliers/MULTIPLIERS.md) | P28b | ⬜ | [✓](../../review/reports/r443.md#5-prior-work) |
 | **73.** | [Sharp modulus thresholds for null images in metric targets](../../results/analysis-probability-and-optimization/r469-sard-doubling-targets/PROOF.md) | R469 | ⬜ | [✓](../../review/reports/r469.md#5-prior-work) |
 | **74.** | [The uniform order of the half-line Landau–Kolmogorov constants](../../results/analysis-probability-and-optimization/r444-stechkin-half-line/PROOF.md) | R444 | ⬜ | [✓](../../review/reports/r444.md#5-prior-work) |
-| | **Tier 3. Distinguished results** (49) | | | |
+| | **Tier 3. Distinguished results** (50) | | | |
 | **77.** | [Undecidability in one fixed dimension for saturated linear dynamics](../../results/analysis-probability-and-optimization/r201-matrix-saturation-undecidability/PROOF.md) | R201 | ⚙️ | [✓](../../review/reports/r201.md#5-prior-work) |
 | **78.** | [Undecidable queueing stability with infinite buffers and positive service times](../../results/analysis-probability-and-optimization/r224-clean-priority-stability/PROOF.md) | R224 | ⚙️ | [✓](../../review/reports/r224.md#5-prior-work) |
 | **79.** | [A superpolylogarithmic obstruction for triangulation flips and local branch rotations](../../results/analysis-probability-and-optimization/r280-aldous-triangulation-rotation/PROOF.md) | R280 | ⚙️ | [✓](../../review/reports/r280.md#5-prior-work) |
@@ -86,108 +86,110 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **160.** | [Two-factor continuous Fourier representations and the Wiener obstruction](../../results/analysis-probability-and-optimization/r457-lebedev-u-products/PROOF.md) | R457 | ⬜ | [✓](../../review/reports/r457.md#5-prior-work) |
 | **161.** | [Baran’s pointwise Bernstein problem and the gradient-volume identity](../../results/analysis-probability-and-optimization/r259-baran-bernstein/PROOF.md) | R259 | ⬜ | [✓](../../review/reports/r259.md#5-prior-work) |
 | **162.** | [Uniform boundedness on interpolating Blaschke products](../../results/analysis-probability-and-optimization/r263-blaschke-uniform-boundedness/PROOF.md) | R263 | ⬜ | [✓](../../review/reports/r263.md#5-prior-work) |
-| **163.** | [Extensive root-majorization operators and their finite-degree orbits](../../results/analysis-probability-and-optimization/r476-borcea-extensive-operators/PROOF.md) | R476 | ⬜ | [✓](../../review/reports/r476.md#5-prior-work) |
-| **165.** | [A subsequence limit law for recursive separable permutations](../../projects/monotone-subsequences-of-walks/p5g-separable-permutations.md) | P5g | ⬜ | [✓](../../review/reports/r013.md#5-prior-work) |
-| **165.** | [Zero-count variance of order n² log n in the equal-degree Li–Wei model](../../results/analysis-probability-and-optimization/r037-zeros-of-random-harmonic-polynomials/PROOF.md) | R037 | ⬜ | [✓](../../review/reports/r037.md#5-prior-work) |
-| **169.** | [Inversions of diffusing particles violate the predicted scaling law](../../projects/brownian-ranks-and-first-passage/p10g-inversions.md) | P10g | ⬜ | [✓](../../review/reports/r021.md#5-prior-work) |
-| **174.** | [Fractional Brownian excursions and the density near an absorbing wall](../../projects/fractional-brownian-persistence-and-conditioning/p4d-excursions.md) | P4d | ⬜ | [✓](../../review/reports/r027.md#5-prior-work) |
-| **175.** | [The sharp loss in Montgomery’s weighted power-sum problem](../../results/analysis-probability-and-optimization/r287-montgomery-weighted-power-sums/PROOF.md) | R287 | ⬜ | [✓](../../review/reports/r287.md#5-prior-work) |
-| **176.** | [Sharp critical rates for the restless-bandit LP gap](../../self-posed/r281-restless-bandit-jordan/PROOF.md) | R281 | ⬜ | [✓](../../review/reports/r281.md#5-prior-work) |
-| **178.** | [Shortest and longest root excursions in Eulerian circuits on the cube](../../projects/eulerian-circuit-excursions/CUBE.md) | P30b | ⬜ | [✓](../../review/reports/r425.md#5-prior-work) |
-| **182.** | [Increasing subsequence growth in the Pemantle–Peres walk](../../projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) | P5f | 🖥️ | [✓](../../review/PRIOR-WORK.md#novelty-p5f) |
-| **182.** | [The first reversal of Brownian particle order in large populations](../../projects/brownian-ranks-and-first-passage/p10h-reversal.md) | P10h | ⬜ | [✓](../../review/reports/r022.md#5-prior-work) |
-| **185.** | [Deterministic cycles and waiting-time limits for renewal polling with large switch-overs](../../projects/cyclic-polling-laws/renewal-large-switchovers/PROOF.md) | P20b | ⬜ | [✓](../../review/reports/r235.md#5-prior-work) |
-| **186.** | [The Palm lineage tree of low-density branching and coalescing particles](../../results/analysis-probability-and-optimization/r454-cbrw-palm-lineages/PROOF.md) | R454 | ⬜ | [✓](../../review/reports/r454.md#5-prior-work) |
-| | **Tier 4. Flagships** (30) | | | |
-| **188.** | [Linear tests and sharp intrinsic distortion for the Dubiner distance](../../results/analysis-probability-and-optimization/r258-dubiner-intrinsic-gap/PROOF.md) | R258 | ⬜ | [✓](../../review/reports/r258.md#5-prior-work) |
-| **190.** | [Lewis’s ray accessibility fails for Green superlevels](../../results/analysis-probability-and-optimization/r429-lewis-linear-accessibility/PROOF.md) | R429 | ⬜ | [✓](../../review/reports/r429.md#5-prior-work) |
-| **191.** | [Simultaneous endpoint Fourier decay under a common homeomorphism](../../results/analysis-probability-and-optimization/r458-lebedev-endpoint-decay/PROOF.md) | R458 | ⬜ | [✓](../../review/reports/r458.md#5-prior-work) |
-| **195.** | [Multiple unbounded major-road components in a scale-invariant random spatial network](../../results/analysis-probability-and-optimization/r313-aldous-sirsn-major-roads/PROOF.md) | R313 | ⬜ | [✓](../../review/reports/r313.md#5-prior-work) |
-| **197.** | [The optimal memoryless rule in Robbins’ expected-rank problem](../../partials/r311-robbins-optimal-memoryless/PROOF.md) | R311 | 🖥️ | [✓](../../review/reports/r311.md#5-prior-work) |
-| **199.** | [Korevaar’s square problem and optimal Fekete arc discrepancy](../../results/analysis-probability-and-optimization/r198-korevaar-fekete-discrepancy/PROOF.md) | R198 | ⬜ | [✓](../../review/reports/r198.md#5-prior-work) |
-| **204.** | [A deterministic success-bit protocol for every arrival rate below 1/e](../../results/analysis-probability-and-optimization/r307-aloha-success-bit/PROOF.md) | R307 | ⬜ | [✓](../../review/reports/r307.md#5-prior-work) |
-| **214.** | [Almost-Lipschitz continuity and relaxation for jets of mixed smoothness](../../results/analysis-probability-and-optimization/r305-mixed-jet-regularity/PROOF.md) | R305 | ⬜ | [✓](../../review/reports/r305.md#5-prior-work) |
-| **223.** | [Balanced repetitions minimize the sum of absolute inner products](../../results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/PROOF.md) | R045 | ⬜ | [✓](../../review/reports/r045.md#5-prior-work) |
-| **225.** | [A Weil–Petersson quasicircle with unbounded normalized Fekete discriminants](../../results/analysis-probability-and-optimization/r255-fekete-discriminant/PROOF.md) | R255 | ⬜ | [✓](../../review/reports/r255.md#5-prior-work) |
-| **226.** | [Prescribing the normality locus of successive derivatives](../../results/analysis-probability-and-optimization/r288-rubel-maclane-locus/PROOF.md) | R288 | ⬜ | [✓](../../review/reports/r288.md#5-prior-work) |
-| **228.** | [Character separation versus positive-definite separation](../../results/analysis-probability-and-optimization/r216-positive-definite-separation/PROOF.md) | R216 | ⬜ | [✓](../../review/reports/r216.md#5-prior-work) |
-| **232.** | [Higher integration lowers the Brownian persistence exponent](../../projects/fractional-brownian-persistence-and-conditioning/p4h-persistence-gaps.md) | P4h | ⬜ | [✓](../../review/reports/r063.md#5-prior-work) |
-| **232.** | [The time of the maximum of a fractional Brownian bridge](../../projects/fractional-brownian-persistence-and-conditioning/p4g-bridge-maximum.md) | P4g | ⬜ | [✓](../../review/reports/r060.md#5-prior-work) |
-| **232.** | [Two-sided survival for fractional Brownian motion and its integral](../../projects/fractional-brownian-persistence-and-conditioning/p4f-two-sided-survival.md) | P4f | ⬜ | [✓](../../review/reports/r059.md#5-prior-work) |
-| **238.** | [The stationary heavy-traffic law of a fully saturated input-queued switch](../../projects/input-queued-switches/stationary-heavy-traffic/PROOF.md) | P18b | ⬜ | [✓](../../review/reports/r230.md#5-prior-work) |
-| **241.** | [A sharp square-root counterexample to the conjectured near-L¹ blow-up for differential inequalities](../../results/analysis-probability-and-optimization/r243-ornstein-sharp-p/PROOF.md) | R243 | ⬜ | [✓](../../review/reports/r243.md#5-prior-work) |
-| **242.** | [The exact degree-wise relaxation envelope for Metropolis at a geometric time](../../results/analysis-probability-and-optimization/r261-aldous-cayley-metropolis/PROOF.md) | R261 | ⬜ | [✓](../../review/reports/r261.md#5-prior-work) |
-| **245.** | [Joint queue-length transforms for gated and one-limited polling](../../projects/cyclic-polling-laws/gated-one-limited/PROOF.md) | P20a | ⬜ | [✓](../../review/reports/r234.md#5-prior-work) |
-| **247.** | [Heavy-traffic fluctuations of fixed-choice supermarket queues](../../results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/PROOF.md) | R040 | ⬜ | [✓](../../review/reports/r040.md#5-prior-work) |
-| **247.** | [Poisson extremes on the inner boundary of a planar random walk](../../results/analysis-probability-and-optimization/r035-extreme-visits-on-the-range-boundary/PROOF.md) | R035 | ⬜ | [✓](../../review/reports/r035.md#5-prior-work) |
-| **257.** | [A finiteness criterion for rank losses in the secretary problem](../../results/analysis-probability-and-optimization/r077-finiteness-in-rank-dependent-optimal-stopping/PROOF.md) | R077 | ⬜ | [✓](../../review/reports/r077.md#5-prior-work) |
-| **260.** | [Exit probabilities for fractional Brownian motion near a boundary](../../projects/fractional-brownian-persistence-and-conditioning/p4i-exit-probabilities.md) | P4i | ⬜ | [✓](../../review/reports/r084.md#5-prior-work) |
-| **260.** | [Lundberg’s conjectures on random perturbations of a planar center](../../results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/PROOF.md) | R068 | ⬜ | [✓](../../review/reports/r068.md#5-prior-work) |
-| **266.** | [Oscillating exponents for increasing subsequences of random walks](../../projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md) | P5c | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p5c) |
-| **268.** | [Brownian occupation times in a high-dimensional orthant](../../projects/brownian-ranks-and-first-passage/p10e-occupation-times.md) | P10e | ⬜ | [✓](../../review/reports/r058.md#5-prior-work) |
-| **270.** | [A purely atomic singular inner function in the uniform closure of the continuous ones](../../results/analysis-probability-and-optimization/r264-stephenson-discrete-singular/PROOF.md) | R264 | ⬜ | [✓](../../review/reports/r264.md#5-prior-work) |
-| **273.** | [Condorcet winner probabilities as voters and candidates grow](../../results/analysis-probability-and-optimization/r076-condorcet-winner-probability/PROOF.md) | R076 | ⚙️ | [✓](../../review/reports/r076.md#5-prior-work) |
-| **277.** | [Brownian survival exponents for avoiding the bottom ranks](../../projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) | P10b | ⬜ | [✓](../../review/reports/r083.md#5-prior-work) |
-| **287.** | [A disproof of Abundo–Pirozzi’s fractional integration conjecture](../../projects/fractional-brownian-persistence-and-conditioning/p4j-fractional-integration.md) | P4j | 🖥️ | [✓](../../review/reports/r102.md#5-prior-work) |
+| **164.** | [Extensive root-majorization operators and their finite-degree orbits](../../results/analysis-probability-and-optimization/r476-borcea-extensive-operators/PROOF.md) | R476 | ⬜ | [✓](../../review/reports/r476.md#5-prior-work) |
+| **166.** | [A subsequence limit law for recursive separable permutations](../../projects/monotone-subsequences-of-walks/p5g-separable-permutations.md) | P5g | ⬜ | [✓](../../review/reports/r013.md#5-prior-work) |
+| **166.** | [Zero-count variance of order n² log n in the equal-degree Li–Wei model](../../results/analysis-probability-and-optimization/r037-zeros-of-random-harmonic-polynomials/PROOF.md) | R037 | ⬜ | [✓](../../review/reports/r037.md#5-prior-work) |
+| **168.** | [Sharp cyclicity with a strict growth margin for irregular radial weights](../../results/analysis-probability-and-optimization/r481-beurling-radial-cyclicity/PROOF.md) | R481 | ⬜ | [✓](../../review/reports/r481.md#5-prior-work) |
+| **171.** | [Inversions of diffusing particles violate the predicted scaling law](../../projects/brownian-ranks-and-first-passage/p10g-inversions.md) | P10g | ⬜ | [✓](../../review/reports/r021.md#5-prior-work) |
+| **176.** | [Fractional Brownian excursions and the density near an absorbing wall](../../projects/fractional-brownian-persistence-and-conditioning/p4d-excursions.md) | P4d | ⬜ | [✓](../../review/reports/r027.md#5-prior-work) |
+| **177.** | [The sharp loss in Montgomery’s weighted power-sum problem](../../results/analysis-probability-and-optimization/r287-montgomery-weighted-power-sums/PROOF.md) | R287 | ⬜ | [✓](../../review/reports/r287.md#5-prior-work) |
+| **178.** | [Sharp critical rates for the restless-bandit LP gap](../../self-posed/r281-restless-bandit-jordan/PROOF.md) | R281 | ⬜ | [✓](../../review/reports/r281.md#5-prior-work) |
+| **180.** | [Shortest and longest root excursions in Eulerian circuits on the cube](../../projects/eulerian-circuit-excursions/CUBE.md) | P30b | ⬜ | [✓](../../review/reports/r425.md#5-prior-work) |
+| **184.** | [Increasing subsequence growth in the Pemantle–Peres walk](../../projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) | P5f | 🖥️ | [✓](../../review/PRIOR-WORK.md#novelty-p5f) |
+| **184.** | [The first reversal of Brownian particle order in large populations](../../projects/brownian-ranks-and-first-passage/p10h-reversal.md) | P10h | ⬜ | [✓](../../review/reports/r022.md#5-prior-work) |
+| **187.** | [Deterministic cycles and waiting-time limits for renewal polling with large switch-overs](../../projects/cyclic-polling-laws/renewal-large-switchovers/PROOF.md) | P20b | ⬜ | [✓](../../review/reports/r235.md#5-prior-work) |
+| **188.** | [The Palm lineage tree of low-density branching and coalescing particles](../../results/analysis-probability-and-optimization/r454-cbrw-palm-lineages/PROOF.md) | R454 | ⬜ | [✓](../../review/reports/r454.md#5-prior-work) |
+| | **Tier 4. Flagships** (31) | | | |
+| **190.** | [Linear tests and sharp intrinsic distortion for the Dubiner distance](../../results/analysis-probability-and-optimization/r258-dubiner-intrinsic-gap/PROOF.md) | R258 | ⬜ | [✓](../../review/reports/r258.md#5-prior-work) |
+| **192.** | [Lewis’s ray accessibility fails for Green superlevels](../../results/analysis-probability-and-optimization/r429-lewis-linear-accessibility/PROOF.md) | R429 | ⬜ | [✓](../../review/reports/r429.md#5-prior-work) |
+| **193.** | [Simultaneous endpoint Fourier decay under a common homeomorphism](../../results/analysis-probability-and-optimization/r458-lebedev-endpoint-decay/PROOF.md) | R458 | ⬜ | [✓](../../review/reports/r458.md#5-prior-work) |
+| **197.** | [Two exact finite-sample tests for topological stability of Fourier spaces](../../results/analysis-probability-and-optimization/r479-topological-stability-samples/PROOF.md) | R479 | ⬜ | [✓](../../review/reports/r479.md#5-prior-work) |
+| **198.** | [Multiple unbounded major-road components in a scale-invariant random spatial network](../../results/analysis-probability-and-optimization/r313-aldous-sirsn-major-roads/PROOF.md) | R313 | ⬜ | [✓](../../review/reports/r313.md#5-prior-work) |
+| **200.** | [The optimal memoryless rule in Robbins’ expected-rank problem](../../partials/r311-robbins-optimal-memoryless/PROOF.md) | R311 | 🖥️ | [✓](../../review/reports/r311.md#5-prior-work) |
+| **202.** | [Korevaar’s square problem and optimal Fekete arc discrepancy](../../results/analysis-probability-and-optimization/r198-korevaar-fekete-discrepancy/PROOF.md) | R198 | ⬜ | [✓](../../review/reports/r198.md#5-prior-work) |
+| **207.** | [A deterministic success-bit protocol for every arrival rate below 1/e](../../results/analysis-probability-and-optimization/r307-aloha-success-bit/PROOF.md) | R307 | ⬜ | [✓](../../review/reports/r307.md#5-prior-work) |
+| **217.** | [Almost-Lipschitz continuity and relaxation for jets of mixed smoothness](../../results/analysis-probability-and-optimization/r305-mixed-jet-regularity/PROOF.md) | R305 | ⬜ | [✓](../../review/reports/r305.md#5-prior-work) |
+| **226.** | [Balanced repetitions minimize the sum of absolute inner products](../../results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/PROOF.md) | R045 | ⬜ | [✓](../../review/reports/r045.md#5-prior-work) |
+| **228.** | [A Weil–Petersson quasicircle with unbounded normalized Fekete discriminants](../../results/analysis-probability-and-optimization/r255-fekete-discriminant/PROOF.md) | R255 | ⬜ | [✓](../../review/reports/r255.md#5-prior-work) |
+| **229.** | [Prescribing the normality locus of successive derivatives](../../results/analysis-probability-and-optimization/r288-rubel-maclane-locus/PROOF.md) | R288 | ⬜ | [✓](../../review/reports/r288.md#5-prior-work) |
+| **231.** | [Character separation versus positive-definite separation](../../results/analysis-probability-and-optimization/r216-positive-definite-separation/PROOF.md) | R216 | ⬜ | [✓](../../review/reports/r216.md#5-prior-work) |
+| **235.** | [Higher integration lowers the Brownian persistence exponent](../../projects/fractional-brownian-persistence-and-conditioning/p4h-persistence-gaps.md) | P4h | ⬜ | [✓](../../review/reports/r063.md#5-prior-work) |
+| **235.** | [The time of the maximum of a fractional Brownian bridge](../../projects/fractional-brownian-persistence-and-conditioning/p4g-bridge-maximum.md) | P4g | ⬜ | [✓](../../review/reports/r060.md#5-prior-work) |
+| **235.** | [Two-sided survival for fractional Brownian motion and its integral](../../projects/fractional-brownian-persistence-and-conditioning/p4f-two-sided-survival.md) | P4f | ⬜ | [✓](../../review/reports/r059.md#5-prior-work) |
+| **241.** | [The stationary heavy-traffic law of a fully saturated input-queued switch](../../projects/input-queued-switches/stationary-heavy-traffic/PROOF.md) | P18b | ⬜ | [✓](../../review/reports/r230.md#5-prior-work) |
+| **244.** | [A sharp square-root counterexample to the conjectured near-L¹ blow-up for differential inequalities](../../results/analysis-probability-and-optimization/r243-ornstein-sharp-p/PROOF.md) | R243 | ⬜ | [✓](../../review/reports/r243.md#5-prior-work) |
+| **245.** | [The exact degree-wise relaxation envelope for Metropolis at a geometric time](../../results/analysis-probability-and-optimization/r261-aldous-cayley-metropolis/PROOF.md) | R261 | ⬜ | [✓](../../review/reports/r261.md#5-prior-work) |
+| **248.** | [Joint queue-length transforms for gated and one-limited polling](../../projects/cyclic-polling-laws/gated-one-limited/PROOF.md) | P20a | ⬜ | [✓](../../review/reports/r234.md#5-prior-work) |
+| **250.** | [Heavy-traffic fluctuations of fixed-choice supermarket queues](../../results/analysis-probability-and-optimization/r040-fixed-choice-supermarket-queues/PROOF.md) | R040 | ⬜ | [✓](../../review/reports/r040.md#5-prior-work) |
+| **250.** | [Poisson extremes on the inner boundary of a planar random walk](../../results/analysis-probability-and-optimization/r035-extreme-visits-on-the-range-boundary/PROOF.md) | R035 | ⬜ | [✓](../../review/reports/r035.md#5-prior-work) |
+| **260.** | [A finiteness criterion for rank losses in the secretary problem](../../results/analysis-probability-and-optimization/r077-finiteness-in-rank-dependent-optimal-stopping/PROOF.md) | R077 | ⬜ | [✓](../../review/reports/r077.md#5-prior-work) |
+| **263.** | [Exit probabilities for fractional Brownian motion near a boundary](../../projects/fractional-brownian-persistence-and-conditioning/p4i-exit-probabilities.md) | P4i | ⬜ | [✓](../../review/reports/r084.md#5-prior-work) |
+| **263.** | [Lundberg’s conjectures on random perturbations of a planar center](../../results/analysis-probability-and-optimization/r068-random-perturbations-of-a-planar-center/PROOF.md) | R068 | ⬜ | [✓](../../review/reports/r068.md#5-prior-work) |
+| **269.** | [Oscillating exponents for increasing subsequences of random walks](../../projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md) | P5c | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p5c) |
+| **271.** | [Brownian occupation times in a high-dimensional orthant](../../projects/brownian-ranks-and-first-passage/p10e-occupation-times.md) | P10e | ⬜ | [✓](../../review/reports/r058.md#5-prior-work) |
+| **273.** | [A purely atomic singular inner function in the uniform closure of the continuous ones](../../results/analysis-probability-and-optimization/r264-stephenson-discrete-singular/PROOF.md) | R264 | ⬜ | [✓](../../review/reports/r264.md#5-prior-work) |
+| **276.** | [Condorcet winner probabilities as voters and candidates grow](../../results/analysis-probability-and-optimization/r076-condorcet-winner-probability/PROOF.md) | R076 | ⚙️ | [✓](../../review/reports/r076.md#5-prior-work) |
+| **280.** | [Brownian survival exponents for avoiding the bottom ranks](../../projects/brownian-ranks-and-first-passage/p10b-bottom-ranks.md) | P10b | ⬜ | [✓](../../review/reports/r083.md#5-prior-work) |
+| **290.** | [A disproof of Abundo–Pirozzi’s fractional integration conjecture](../../projects/fractional-brownian-persistence-and-conditioning/p4j-fractional-integration.md) | P4j | 🖥️ | [✓](../../review/reports/r102.md#5-prior-work) |
 | | **Tier 5. Major advances** (8) | | | |
-| **298.** | [Sharp convergence rates for extreme gaps of a random walk](../../results/analysis-probability-and-optimization/r116-extreme-gaps-of-random-walks/PROOF.md) | R116 | ⬜ | - |
-| **304.** | [Walk ranks recover full information in Robbins’ problem](../../results/analysis-probability-and-optimization/r089-recovering-full-information-from-walk-ranks/PROOF.md) | R089 | ⬜ | - |
-| **314.** | [Riemann–Liouville persistence as the Hurst index tends to zero](../../projects/fractional-brownian-persistence-and-conditioning/p4k-rough-endpoint.md) | P4k | ⬜ | - |
-| **328.** | [The zero-radius forest theorem and an exact singleton law](../../results/analysis-probability-and-optimization/wave-51-2-berzunza-ojeda-janson-zero-radius-forests/PROOF.md) | W51.2 | ✅ | [✓](../../review/reports/wave-51-2.md#5-prior-work) |
-| **344.** | [Persistence of a positive majority of Brownian particles](../../projects/brownian-ranks-and-first-passage/p10f-majority.md) | P10f | ⬜ | - |
-| **349.** | [Sharp online carpooling discrepancy at all time horizons](../../results/analysis-probability-and-optimization/r123-online-carpooling/PROOF.md) | R123 | ⬜ | - |
-| **366.** | [Draft: A common variational limit for online random-weight spanning trees](../../results/analysis-probability-and-optimization/r325-online-mst/PROOF.md) | R325 | 🖥️ | - |
-| **382.** | [Draft: A shy reflected Brownian coupling with no fixed rigid realization](../../results/analysis-probability-and-optimization/r346-shy-reflected-brownian-coupling/PROOF.md) | R346 | ⚙️ | - |
+| **301.** | [Sharp convergence rates for extreme gaps of a random walk](../../results/analysis-probability-and-optimization/r116-extreme-gaps-of-random-walks/PROOF.md) | R116 | ⬜ | - |
+| **307.** | [Walk ranks recover full information in Robbins’ problem](../../results/analysis-probability-and-optimization/r089-recovering-full-information-from-walk-ranks/PROOF.md) | R089 | ⬜ | - |
+| **317.** | [Riemann–Liouville persistence as the Hurst index tends to zero](../../projects/fractional-brownian-persistence-and-conditioning/p4k-rough-endpoint.md) | P4k | ⬜ | - |
+| **331.** | [The zero-radius forest theorem and an exact singleton law](../../results/analysis-probability-and-optimization/wave-51-2-berzunza-ojeda-janson-zero-radius-forests/PROOF.md) | W51.2 | ✅ | [✓](../../review/reports/wave-51-2.md#5-prior-work) |
+| **347.** | [Persistence of a positive majority of Brownian particles](../../projects/brownian-ranks-and-first-passage/p10f-majority.md) | P10f | ⬜ | - |
+| **352.** | [Sharp online carpooling discrepancy at all time horizons](../../results/analysis-probability-and-optimization/r123-online-carpooling/PROOF.md) | R123 | ⬜ | - |
+| **369.** | [Draft: A common variational limit for online random-weight spanning trees](../../results/analysis-probability-and-optimization/r325-online-mst/PROOF.md) | R325 | 🖥️ | - |
+| **385.** | [Draft: A shy reflected Brownian coupling with no fixed rigid realization](../../results/analysis-probability-and-optimization/r346-shy-reflected-brownian-coupling/PROOF.md) | R346 | ⚙️ | - |
 | | **Tier 6. Strong general results** (15) | | | |
-| **389.** | [Quadratic failure near the symmetric rendezvous threshold](../../partials/r122-symmetric-rendezvous-at-the-deadline/PROOF.md) | R122 | ⬜ | [✓](../../review/reports/r122.md#5-prior-work) |
-| **397.** | [Escape from singularity in the incremental random-matrix walk](../../results/analysis-probability-and-optimization/wave-42-2-random-matrix-walk-singularity/PROOF.md) | W42.2 | ⚙️ | [✓](../../review/reports/wave-42-2.md#5-prior-work) |
-| **400.** | [From expected prefix discrepancy to terminal failure probabilities](../../results/analysis-probability-and-optimization/r124-terminal-discrepancy/PROOF.md) | R124 | ⬜ | - |
-| **409.** | [Divergence rates for optimal expected rank loss in secretary problems](../../self-posed/r145-divergence-rates-for-secretary-losses/PROOF.md) | R145 | ⬜ | - |
-| **415.** | [Two asymptotic regimes for Stanley’s alternating-block subsequences](../../results/analysis-probability-and-optimization/wave-60-7-mo210098-stanley-crossover/PROOF.md) | W60.7 | ⚙️ | [✓](../../review/reports/wave-60-7.md#5-prior-work) |
-| **421.** | [The sharp worst-case norm of a compressed random permutation](../../results/analysis-probability-and-optimization/wave-42-6-random-permutation-compression/PROOF.md) | W42.6 | ✅ | [✓](../../review/reports/wave-42-6.md#5-prior-work) |
-| **428.** | [The optimal symmetric rendezvous curve for deadlines just above one](../../partials/r132-first-interval-above-one-in-symmetric-rendezvous/PROOF.md) | R132 | ⬜ | [✓](../../review/reports/r132.md#5-prior-work) |
-| **443.** | [Computing limiting values in symmetric rendezvous](../../partials/r158-rendezvous-strategy-compression/PROOF.md) | R158 | ⬜ | - |
-| **458.** | [Draft: Maximal failure of total-variation convergence in a stable two-server queue](../../results/analysis-probability-and-optimization/r354-fcfs-foss-total-variation/PROOF.md) | R354 | ⬜ | - |
-| **459.** | [Partial draft: The sharp load-only guarantee for joining the shortest queue](../../partials/r355-foss-jsq/PROOF.md) | R355 | ⚙️ | - |
-| **460.** | [Draft: The sharp asymptotic price of Haar seeding for growing random balls](../../results/analysis-probability-and-optimization/r356-aldous-growing-balls-haar/PROOF.md) | R356 | ⬜ | - |
-| **461.** | [Sharp concentration at every minimizing law for growing random balls](../../results/analysis-probability-and-optimization/r357-aldous-optimal-seed-concentration/PROOF.md) | R357 | ⬜ | [✓](../../review/reports/r357.md#5-prior-work) |
-| **464.** | [Draft: A restricted Johnson–Mehl cover-time law for rectangular boxes](../../results/analysis-probability-and-optimization/r360-restricted-johnson-mehl-box/PROOF.md) | R360 | ⬜ | - |
-| **468.** | [Draft: Power costs and start-up losses in fully dynamic matching on the line](../../results/analysis-probability-and-optimization/r366-dynamic-spatial-matching-powers/PROOF.md) | R366 | ⬜ | - |
-| **470.** | [Partial draft: Blumenthal rigidity at unramified endpoints and under double transitivity](../../partials/r395-blumenthal-maximum-modulus/PROOF.md) | R395 | ⬜ | - |
+| **392.** | [Quadratic failure near the symmetric rendezvous threshold](../../partials/r122-symmetric-rendezvous-at-the-deadline/PROOF.md) | R122 | ⬜ | [✓](../../review/reports/r122.md#5-prior-work) |
+| **400.** | [Escape from singularity in the incremental random-matrix walk](../../results/analysis-probability-and-optimization/wave-42-2-random-matrix-walk-singularity/PROOF.md) | W42.2 | ⚙️ | [✓](../../review/reports/wave-42-2.md#5-prior-work) |
+| **403.** | [From expected prefix discrepancy to terminal failure probabilities](../../results/analysis-probability-and-optimization/r124-terminal-discrepancy/PROOF.md) | R124 | ⬜ | - |
+| **412.** | [Divergence rates for optimal expected rank loss in secretary problems](../../self-posed/r145-divergence-rates-for-secretary-losses/PROOF.md) | R145 | ⬜ | - |
+| **418.** | [Two asymptotic regimes for Stanley’s alternating-block subsequences](../../results/analysis-probability-and-optimization/wave-60-7-mo210098-stanley-crossover/PROOF.md) | W60.7 | ⚙️ | [✓](../../review/reports/wave-60-7.md#5-prior-work) |
+| **424.** | [The sharp worst-case norm of a compressed random permutation](../../results/analysis-probability-and-optimization/wave-42-6-random-permutation-compression/PROOF.md) | W42.6 | ✅ | [✓](../../review/reports/wave-42-6.md#5-prior-work) |
+| **431.** | [The optimal symmetric rendezvous curve for deadlines just above one](../../partials/r132-first-interval-above-one-in-symmetric-rendezvous/PROOF.md) | R132 | ⬜ | [✓](../../review/reports/r132.md#5-prior-work) |
+| **446.** | [Computing limiting values in symmetric rendezvous](../../partials/r158-rendezvous-strategy-compression/PROOF.md) | R158 | ⬜ | - |
+| **461.** | [Draft: Maximal failure of total-variation convergence in a stable two-server queue](../../results/analysis-probability-and-optimization/r354-fcfs-foss-total-variation/PROOF.md) | R354 | ⬜ | - |
+| **462.** | [Partial draft: The sharp load-only guarantee for joining the shortest queue](../../partials/r355-foss-jsq/PROOF.md) | R355 | ⚙️ | - |
+| **463.** | [Draft: The sharp asymptotic price of Haar seeding for growing random balls](../../results/analysis-probability-and-optimization/r356-aldous-growing-balls-haar/PROOF.md) | R356 | ⬜ | - |
+| **464.** | [Sharp concentration at every minimizing law for growing random balls](../../results/analysis-probability-and-optimization/r357-aldous-optimal-seed-concentration/PROOF.md) | R357 | ⬜ | [✓](../../review/reports/r357.md#5-prior-work) |
+| **467.** | [Draft: A restricted Johnson–Mehl cover-time law for rectangular boxes](../../results/analysis-probability-and-optimization/r360-restricted-johnson-mehl-box/PROOF.md) | R360 | ⬜ | - |
+| **471.** | [Draft: Power costs and start-up losses in fully dynamic matching on the line](../../results/analysis-probability-and-optimization/r366-dynamic-spatial-matching-powers/PROOF.md) | R366 | ⬜ | - |
+| **473.** | [Partial draft: Blumenthal rigidity at unramified endpoints and under double transitivity](../../partials/r395-blumenthal-maximum-modulus/PROOF.md) | R395 | ⬜ | - |
 | | **Tier 7. Strong scoped advances** (9) | | | |
-| **473.** | [The logarithmic correction to alternating-permutation embeddings](../../results/analysis-probability-and-optimization/wave-31-8-online-embedding-alternating-asymptotic/PROOF.md) | W31.8 | ⚙️ | [✓](../../review/reports/wave-31-8.md#5-prior-work) |
-| **494.** | [The exact finite-grid Jensen stability constants](../../results/analysis-probability-and-optimization/wave-60-1-exact-jensen-stability-on-finite-grids/PROOF.md) | W60.1 | 🟡 | [✓](../../review/reports/wave-60-1.md#5-prior-work) |
-| **499.** | [Strict concavity of the Alzer–Berg Bernstein boundary](../../self-posed/r166-alzer-berg-boundary/PROOF.md) | R166 | 🖥️ | - |
-| **504.** | [Draft: Infinite conditional endpoint rank in the stationary left Hammersley process](../../self-posed/r320-left-hammersley/PROOF.md) | R320 | ⚙️ | - |
-| **507.** | [Draft: A sharp many-picks failure equivalent in the secretary problem](../../self-posed/r369-secretary-many-picks/PROOF.md) | R369 | ⬜ | - |
-| **511.** | [Draft: Undecidability of deterministic multiclass FIFO stability](../../results/analysis-probability-and-optimization/r372-fifo-stability/PROOF.md) | R372 | ⚙️ | - |
-| **515.** | [Draft: Uniform finite-size expansion for the circular log-gas structure function](../../self-posed/r262-log-gas-finite-expansion/PROOF.md) | R262 | ⬜ | - |
-| **518.** | [Draft: Stationary heavy traffic for first-buffer-first-served reentrant lines](../../results/analysis-probability-and-optimization/r380-fbfs-heavy-traffic/PROOF.md) | R380 | ⬜ | - |
-| **519.** | [Draft: Finite second moments for the stationary static-priority BAR limit](../../results/analysis-probability-and-optimization/r383-sbp-bar-finite-second/PROOF.md) | R383 | ⬜ | - |
+| **476.** | [The logarithmic correction to alternating-permutation embeddings](../../results/analysis-probability-and-optimization/wave-31-8-online-embedding-alternating-asymptotic/PROOF.md) | W31.8 | ⚙️ | [✓](../../review/reports/wave-31-8.md#5-prior-work) |
+| **497.** | [The exact finite-grid Jensen stability constants](../../results/analysis-probability-and-optimization/wave-60-1-exact-jensen-stability-on-finite-grids/PROOF.md) | W60.1 | 🟡 | [✓](../../review/reports/wave-60-1.md#5-prior-work) |
+| **502.** | [Strict concavity of the Alzer–Berg Bernstein boundary](../../self-posed/r166-alzer-berg-boundary/PROOF.md) | R166 | 🖥️ | - |
+| **507.** | [Draft: Infinite conditional endpoint rank in the stationary left Hammersley process](../../self-posed/r320-left-hammersley/PROOF.md) | R320 | ⚙️ | - |
+| **510.** | [Draft: A sharp many-picks failure equivalent in the secretary problem](../../self-posed/r369-secretary-many-picks/PROOF.md) | R369 | ⬜ | - |
+| **514.** | [Draft: Undecidability of deterministic multiclass FIFO stability](../../results/analysis-probability-and-optimization/r372-fifo-stability/PROOF.md) | R372 | ⚙️ | - |
+| **518.** | [Draft: Uniform finite-size expansion for the circular log-gas structure function](../../self-posed/r262-log-gas-finite-expansion/PROOF.md) | R262 | ⬜ | - |
+| **521.** | [Draft: Stationary heavy traffic for first-buffer-first-served reentrant lines](../../results/analysis-probability-and-optimization/r380-fbfs-heavy-traffic/PROOF.md) | R380 | ⬜ | - |
+| **522.** | [Draft: Finite second moments for the stationary static-priority BAR limit](../../results/analysis-probability-and-optimization/r383-sbp-bar-finite-second/PROOF.md) | R383 | ⬜ | - |
 | | **Tier 8. Strong specialized results** (4) | | | |
-| **555.** | [Draft: Sharp integral comparisons for nonnegative positive-definite functions](../../results/analysis-probability-and-optimization/r323-doubly-positive-intervals/PROOF.md) | R323 | ⬜ | - |
-| **556.** | [Draft: Averages and Gaussian fluctuations of coefficient norms of random polynomial products](../../results/analysis-probability-and-optimization/r324-montgomery-vorhauer-product-norms/PROOF.md) | R324 | ⬜ | - |
-| **559.** | [Draft: The mixed Fourier concentration threshold for pairs of norm balls](../../self-posed/r387-mixed-fourier-concentration/PROOF.md) | R387 | ⬜ | - |
-| **560.** | [Partial draft: Eventual adjacent-horizon decrease of i.i.d. prophet ratios for capacities two through ten](../../partials/r389-adjacent-prophet/PROOF.md) | R389 | 🖥️ | - |
+| **558.** | [Draft: Sharp integral comparisons for nonnegative positive-definite functions](../../results/analysis-probability-and-optimization/r323-doubly-positive-intervals/PROOF.md) | R323 | ⬜ | - |
+| **559.** | [Draft: Averages and Gaussian fluctuations of coefficient norms of random polynomial products](../../results/analysis-probability-and-optimization/r324-montgomery-vorhauer-product-norms/PROOF.md) | R324 | ⬜ | - |
+| **562.** | [Draft: The mixed Fourier concentration threshold for pairs of norm balls](../../self-posed/r387-mixed-fourier-concentration/PROOF.md) | R387 | ⬜ | - |
+| **563.** | [Partial draft: Eventual adjacent-horizon decrease of i.i.d. prophet ratios for capacities two through ten](../../partials/r389-adjacent-prophet/PROOF.md) | R389 | 🖥️ | - |
 | | **Tier 9. Substantial contributions** (11) | | | |
-| **564.** | [Gaussian convex-hull intersection probabilities in the plane and space](../../partials/wave-59-6-planar-gaussian-radon-concavity/PROOF.md) | W59.6 | 🖥️ | [✓](../../review/reports/wave-59-6.md#5-prior-work) |
-| **574.** | [Prescribing iterated conditional tail means with an entire MGF](../../results/analysis-probability-and-optimization/wave-37-4-prescribed-conditional-tail-means/PROOF.md) | W37.4 | ⬜ | [✓](../../review/reports/wave-37-4.md#5-prior-work) |
-| **574.** | [Covariance and concentration of powers in random words](../../results/analysis-probability-and-optimization/wave-44-4-covariance-of-word-powers/PROOF.md) | W44.4 | ⬜ | [✓](../../review/reports/wave-44-4.md#5-prior-work) |
-| **574.** | [Sharp convergence rates for asymmetric Stengle interval problems](../../self-posed/wave-28-6-sharp-stengle-rates-asymmetric-odd-boundaries/PROOF.md) | W28.6 | ⬜ | [✓](../../review/reports/wave-28-6.md#5-prior-work) |
-| **590.** | [A uniform asymptotic for ordered edge-disjoint Cayley trees](../../partials/wave-43-5-disjoint-cayley-trees-uniform-asymptotics/PROOF.md) | W43.5 | ⚙️ | [✓](../../review/reports/wave-43-5.md#5-prior-work) |
-| **590.** | [Poisson windows for each fixed cycle rank in square-box percolation](../../partials/wave-47-8-percolation-fixed-cycle-rank-poisson/PROOF.md) | W47.8 | ⬜ | [✓](../../review/reports/wave-47-8.md#5-prior-work) |
-| **609.** | [Draft: An online batch strategy with optimal long-run cost](../../results/analysis-probability-and-optimization/r361-online-batch-clearing/PROOF.md) | R361 | ⬜ | - |
-| **610.** | [Partial draft: Tight BAR data need not determine stability or state-space collapse](../../partials/r378-bar-separation/PROOF.md) | R378 | ⬜ | - |
-| **611.** | [Partial draft: The first nonpositive Taylor coefficient at fixed factor count and total exponent](../../partials/r379-hall-positive-run/PROOF.md) | R379 | ⬜ | - |
-| **612.** | [Draft: Green superlevels can lose linear accessibility in every dimension above two](../../results/analysis-probability-and-optimization/r382-lewis-linear-accessibility/PROOF.md) | R382 | ⬜ | - |
-| **614.** | [Partial draft: A one-sided Turán bound on complex curves and nonspanning on rectifiable arcs](../../partials/r390-turan-arbitrary-arcs/PROOF.md) | R390 | ⬜ | - |
+| **567.** | [Gaussian convex-hull intersection probabilities in the plane and space](../../partials/wave-59-6-planar-gaussian-radon-concavity/PROOF.md) | W59.6 | 🖥️ | [✓](../../review/reports/wave-59-6.md#5-prior-work) |
+| **577.** | [Prescribing iterated conditional tail means with an entire MGF](../../results/analysis-probability-and-optimization/wave-37-4-prescribed-conditional-tail-means/PROOF.md) | W37.4 | ⬜ | [✓](../../review/reports/wave-37-4.md#5-prior-work) |
+| **577.** | [Covariance and concentration of powers in random words](../../results/analysis-probability-and-optimization/wave-44-4-covariance-of-word-powers/PROOF.md) | W44.4 | ⬜ | [✓](../../review/reports/wave-44-4.md#5-prior-work) |
+| **577.** | [Sharp convergence rates for asymmetric Stengle interval problems](../../self-posed/wave-28-6-sharp-stengle-rates-asymmetric-odd-boundaries/PROOF.md) | W28.6 | ⬜ | [✓](../../review/reports/wave-28-6.md#5-prior-work) |
+| **593.** | [A uniform asymptotic for ordered edge-disjoint Cayley trees](../../partials/wave-43-5-disjoint-cayley-trees-uniform-asymptotics/PROOF.md) | W43.5 | ⚙️ | [✓](../../review/reports/wave-43-5.md#5-prior-work) |
+| **593.** | [Poisson windows for each fixed cycle rank in square-box percolation](../../partials/wave-47-8-percolation-fixed-cycle-rank-poisson/PROOF.md) | W47.8 | ⬜ | [✓](../../review/reports/wave-47-8.md#5-prior-work) |
+| **612.** | [Draft: An online batch strategy with optimal long-run cost](../../results/analysis-probability-and-optimization/r361-online-batch-clearing/PROOF.md) | R361 | ⬜ | - |
+| **613.** | [Partial draft: Tight BAR data need not determine stability or state-space collapse](../../partials/r378-bar-separation/PROOF.md) | R378 | ⬜ | - |
+| **614.** | [Partial draft: The first nonpositive Taylor coefficient at fixed factor count and total exponent](../../partials/r379-hall-positive-run/PROOF.md) | R379 | ⬜ | - |
+| **615.** | [Draft: Green superlevels can lose linear accessibility in every dimension above two](../../results/analysis-probability-and-optimization/r382-lewis-linear-accessibility/PROOF.md) | R382 | ⬜ | - |
+| **617.** | [Partial draft: A one-sided Turán bound on complex curves and nonspanning on rectifiable arcs](../../partials/r390-turan-arbitrary-arcs/PROOF.md) | R390 | ⬜ | - |
 | | **Tier 10. Solid scoped contributions** (1) | | | |
-| **641.** | [Draft: The Strebel sign functional on the area Bergman space](../../results/analysis-probability-and-optimization/r388-strebel-sign-functional/PROOF.md) | R388 | 🖥️ | - |
+| **644.** | [Draft: The Strebel sign functional on the area Bergman space](../../results/analysis-probability-and-optimization/r388-strebel-sign-functional/PROOF.md) | R388 | 🖥️ | - |
 | | **Tier 11. Specialized completions and partials** (1) | | | |
-| **668.** | [Draft: The asymptotic norm of polynomial extension from an incircle to a triangle](../../results/analysis-probability-and-optimization/r342-revesz-incircle/PROOF.md) | R342 | ⬜ | - |
+| **671.** | [Draft: The asymptotic norm of polynomial extension from an incircle to a triangle](../../results/analysis-probability-and-optimization/r342-revesz-incircle/PROOF.md) | R342 | ⬜ | - |
 | | **Tier 12. Focused refinements** (3) | | | |
-| **676.** | [The pointwise sign of the odd-power cosine convolution](../../results/analysis-probability-and-optimization/wave-34-4-discrete-cosine-convolution-sign/PROOF.md) | W34.4 | ⚙️ | [✓](../../review/reports/wave-34-4.md#5-prior-work) |
-| **683.** | [Pair-labelled graphs with small local nonedge matchings](../../partials/wave-49-4-pair-labelled-graph-edge-bounds/PROOF.md) | W49.4 | ⚙️ | [✓](../../review/reports/wave-49-4.md#5-prior-work) |
-| **698.** | [Partial draft: A smaller LP-relative bound for heterogeneous unit-density online knapsack](../../partials/r392-unit-density-stochastic-knapsack/PROOF.md) | R392 | ⬜ | - |
+| **679.** | [The pointwise sign of the odd-power cosine convolution](../../results/analysis-probability-and-optimization/wave-34-4-discrete-cosine-convolution-sign/PROOF.md) | W34.4 | ⚙️ | [✓](../../review/reports/wave-34-4.md#5-prior-work) |
+| **686.** | [Pair-labelled graphs with small local nonedge matchings](../../partials/wave-49-4-pair-labelled-graph-edge-bounds/PROOF.md) | W49.4 | ⚙️ | [✓](../../review/reports/wave-49-4.md#5-prior-work) |
+| **701.** | [Partial draft: A smaller LP-relative bound for heterogeneous unit-density online knapsack](../../partials/r392-unit-density-stochastic-knapsack/PROOF.md) | R392 | ⬜ | - |
 | | **Tier 13. Narrow exact results** (1) | | | |
-| **714.** | [Partial draft: A factor-six Newman inequality and the sharp diffuse-spectrum limit](../../partials/r394-newman-muntz-constant/PROOF.md) | R394 | ⬜ | - |
+| **717.** | [Partial draft: A factor-six Newman inequality and the sharp diffuse-spectrum limit](../../partials/r394-newman-muntz-constant/PROOF.md) | R394 | ⬜ | - |
