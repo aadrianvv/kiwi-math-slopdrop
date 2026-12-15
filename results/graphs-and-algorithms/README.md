@@ -55,8 +55,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **374.** | [Minimum monochromatic four-cycle packings at even plane orders](../../partials/wave-7-1-monochromatic-c4-exact-even-plane-orders/PROOF.md) | W7.1 | ⚙️ | [✓](../../review/reports/wave-7-1.md#5-prior-work) |
 | **374.** | [Exact quadratic Steiner sparsifiers at bounded treewidth](../../partials/wave-5-7-steiner-sparsifiers-bounded-treewidth/PROOF.md) | W5.7 | ✅ | [✓](../../review/reports/wave-5-7.md#5-prior-work) |
 | **380.** | [PSD zero forcing for Steiner triple system incidence graphs](../../results/graphs-and-algorithms/wave-32-6-deaett-hall-steiner-psd-zero-forcing/PROOF.md) | W32.6 | ✅ | [✓](../../review/reports/wave-32-6.md#5-prior-work) |
-| **386.** | [Draft: Logarithmic first-order depth for random graphs of polynomial average degree](../../results/graphs-and-algorithms/r328-first-order-graph-depth/PROOF.md) | R328 | ⬜ | - |
-| **387.** | [Draft: Superrecursive gaps at successive alternation levels for graph definitions](../../results/graphs-and-algorithms/r329-first-order-alternation-gaps/PROOF.md) | R329 | ⬜ | - |
+| **386.** | [Logarithmic first-order depth for random graphs of polynomial average degree](../../results/graphs-and-algorithms/r328-first-order-graph-depth/PROOF.md) | R328 | ⬜ | [✓](../../review/reports/r328.md#5-prior-work) |
+| **387.** | [Superrecursive gaps at successive alternation levels for graph definitions](../../results/graphs-and-algorithms/r329-first-order-alternation-gaps/PROOF.md) | R329 | ⬜ | [✓](../../review/reports/r329.md#5-prior-work) |
 | **388.** | [Draft: Superrecursive first-order succinctness on subcubic planar graphs](../../results/graphs-and-algorithms/r330-planar-fo-succinctness/PROOF.md) | R330 | ⬜ | - |
 | **389.** | [Draft: Computing the first-order logical depth of finite graphs](../../results/graphs-and-algorithms/r331-luczak-logical-depth/PROOF.md) | R331 | ⬜ | - |
 | **390.** | [Draft: Sharp first-order graph description lengths with simultaneous depth and width bounds](../../results/graphs-and-algorithms/r332-first-order-graph-length/PROOF.md) | R332 | ⬜ | - |

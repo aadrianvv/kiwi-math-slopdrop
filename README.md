@@ -487,8 +487,8 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **383.** | [Draft: A common variational limit for online random-weight spanning trees](results/analysis-probability-and-optimization/r325-online-mst/PROOF.md) | R325 | 🖥️ | - |
 | **384.** | [Draft: Logarithmic counts of inequivalent convex lattice polygons](results/discrete-geometry-and-tilings/r326-arnold-lattice-polygon-constant/PROOF.md) | R326 | ⬜ | - |
 | **385.** | [Draft: Limit shapes of lattice zonotopes in arbitrary convex containers](results/discrete-geometry-and-tilings/r327-zonotope-limit-shape/PROOF.md) | R327 | ⬜ | - |
-| **386.** | [Draft: Logarithmic first-order depth for random graphs of polynomial average degree](results/graphs-and-algorithms/r328-first-order-graph-depth/PROOF.md) | R328 | ⬜ | - |
-| **387.** | [Draft: Superrecursive gaps at successive alternation levels for graph definitions](results/graphs-and-algorithms/r329-first-order-alternation-gaps/PROOF.md) | R329 | ⬜ | - |
+| **386.** | [Logarithmic first-order depth for random graphs of polynomial average degree](results/graphs-and-algorithms/r328-first-order-graph-depth/PROOF.md) | R328 | ⬜ | [✓](review/reports/r328.md#5-prior-work) |
+| **387.** | [Superrecursive gaps at successive alternation levels for graph definitions](results/graphs-and-algorithms/r329-first-order-alternation-gaps/PROOF.md) | R329 | ⬜ | [✓](review/reports/r329.md#5-prior-work) |
 | **388.** | [Draft: Superrecursive first-order succinctness on subcubic planar graphs](results/graphs-and-algorithms/r330-planar-fo-succinctness/PROOF.md) | R330 | ⬜ | - |
 | **389.** | [Draft: Computing the first-order logical depth of finite graphs](results/graphs-and-algorithms/r331-luczak-logical-depth/PROOF.md) | R331 | ⬜ | - |
 | **390.** | [Draft: Sharp first-order graph description lengths with simultaneous depth and width bounds](results/graphs-and-algorithms/r332-first-order-graph-length/PROOF.md) | R332 | ⬜ | - |
@@ -500,7 +500,7 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **396.** | [Draft: Prescribing subtree counts in subcubic caterpillars of logarithmic order](results/graphs-and-algorithms/r266-concise-subcubic-subtrees/PROOF.md) | R266 | 🖥️ | - |
 | **397.** | [Partial draft: Canonical arithmetic from unary equicardinality on sparse random graphs](partials/r343-haber-shelah-sparse-arithmetic/PROOF.md) | R343 | ⬜ | - |
 | **398.** | [Draft: Forcing planar models in higher-memory first-order spectra](results/graphs-and-algorithms/r345-dawar-kopczynski-forced-planar-spectra/PROOF.md) | R345 | ⬜ | - |
-| **399.** | [Draft: A shy reflected Brownian coupling with no fixed rigid realization](results/analysis-probability-and-optimization/r346-shy-reflected-brownian-coupling/PROOF.md) | R346 | ⚙️ | - |
+| **399.** | [A shy reflected Brownian coupling with no fixed rigid realization](results/analysis-probability-and-optimization/r346-shy-reflected-brownian-coupling/PROOF.md) | R346 | ⚙️ | [✓](review/reports/r346.md#5-prior-work) |
 | **400.** | [Draft: The largest nonzero level of a coprime-additive function](results/number-theory-and-additive/r270-erdos-ruzsa-sarkozy-additive-level/PROOF.md) | R270 | ⬜ | - |
 | **401.** | [Partial draft: The exact three-row Heller constant and eventual quasi-linearity of simple column counts](partials/r363-rank-three-modular-column-numbers/PROOF.md) | R363 | 🖥️ | - |
 | | <a name="t6-strong-general-results"></a>**Tier 6. Strong general results** (86) | | | |
@@ -930,7 +930,7 @@ Project titles open the full chapter lists. The final column links to the leadin
 **Literature and novelty**
 
 <!-- generated:review-status:begin -->
-**578 of 749** ranked contributions have a linked novelty assessment, including **20 of the top 20**. **171** have no linked assessment.
+**581 of 749** ranked contributions have a linked novelty assessment, including **20 of the top 20**. **168** have no linked assessment.
 <!-- generated:review-status:end -->
 
 A ✓ records a search for earlier work. It can lead to a known special case, a competing result or an unresolved priority question. The [literature notes](review/PRIOR-WORK.md#leading-results-and-related-work) describe the depth and limits of the searches. The [ledger](review/LEDGER.md) also preserves the original proof reports. AI assessments do not establish priority or constitute peer review.

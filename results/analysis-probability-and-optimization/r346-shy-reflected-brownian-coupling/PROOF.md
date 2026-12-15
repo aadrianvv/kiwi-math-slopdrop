@@ -1,6 +1,6 @@
 # A shy reflected Brownian coupling with no shy rigid symmetry
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED (internal review) — [report](../../../review/reports/r346.md). This is not peer review or formal verification.
 
 ## Statement
 
@@ -9,7 +9,7 @@ There is a bounded connected open set $D\subset\mathbb R^5$ with smooth boundary
 1. Two normally reflected Brownian motions in $\overline D$, co-adapted in a common filtration and started at deterministic points, can be kept a deterministic positive Euclidean distance apart for all time almost surely.
 2. Every rigid motion preserving $D$ has a fixed point in $D$. No two reflected Brownian motions on this domain linked by one fixed deterministic state map $Y_t=f(X_t)$ can be shy, even without requiring co-adaptation. As usual this covers measurable maps, and it also covers arbitrary maps when the relation holds almost everywhere under a coupling law on path space.
 
-This disproves [Bramson, Burdzy and Kendall, *Annals of Probability* 41 (2013), 744–784, §5.3, Conjecture 2](https://arxiv.org/pdf/1007.3199#page=40) and answers [Burdzy and Kendall's Problem 7](https://sites.math.washington.edu/~burdzy/open_mathjax.php) negatively. The published conjecture asks for the **existence** of a shy coupling realizable using a rigid-motion symmetry, not that every shy coupling must be given by a symmetry. Here the coupling uses more than one symmetry, switched at random times. We exclude every possible shy coupling from a **single fixed** symmetry, and even every fixed deterministic state relation, rather than merely showing that this particular switching rule is not rigid.
+This disproves [Bramson, Burdzy and Kendall, *Annals of Probability* 41 (2013), 744–784, §5.3, Conjecture 2](https://arxiv.org/pdf/1007.3199#page=40) and answers [Burdzy and Kendall's Problem 7](https://sites.math.washington.edu/~burdzy/open_mathjax.php) negatively. The published conjecture asks for the **existence** of a shy coupling realizable using a rigid-motion symmetry, not that every shy coupling must be given by a symmetry. Here the coupling uses more than one symmetry, switched at random times. We exclude every possible shy coupling from a **single fixed** symmetry, and even every fixed deterministic state relation, rather than merely showing that this particular switching rule is not rigid. [Benjamini, Burdzy and Chen, Example 3.9](https://link.springer.com/content/pdf/10.1007/s00440-006-0008-3.pdf#page=18) is the earlier metric-graph antecedent, not a domain with ordinary Euclidean normal reflection.
 
 ## 1. The domain
 
@@ -102,7 +102,7 @@ Reflected Brownian motion on this compact connected smooth domain visits every n
 
 ## 5. Deterministic state maps do not help
 
-We include the argument to address Problem 7 even when the map $f$ is not assumed to be a rigid motion or continuous. The following reasoning works on any bounded connected smooth Euclidean domain $\Omega$. We first consider a measurable state map and then remove even this hypothesis for a coupling law on path space.
+We include the argument to address Problem 7 even when the map $f$ is not assumed to be a rigid motion or continuous. Once a disjointness-preserving isomorphism intertwining the Neumann semigroup is available, its rigid form is known; see [Arendt and Kennedy, Theorem 6.6](https://ems.press/content/serial-article-files/33839#page=36). We derive the intertwiner from the coupling and give a direct proof of the required special case. The following reasoning works on any bounded connected smooth Euclidean domain $\Omega$. We first consider a measurable state map and then remove even this hypothesis for a coupling law on path space.
 
 Let $\pi$ be normalized volume, and let $P_t$ be the normally reflected Brownian semigroup on $\overline\Omega$. We use standard facts of the Neumann heat equation on a smooth compact domain: $P_t$ is self-adjoint on $L^2(\pi)$, has continuous heat kernel at $t>0$, smooths in the interior, and is strongly continuous on $C(\overline\Omega)$. It is compact for positive time, with an orthonormal basis of Neumann eigenfunctions and finite-dimensional generator eigenspaces. Its transition laws converge in total variation to $\pi$; this also follows from the spectral gap after smoothing for one unit of time.
 

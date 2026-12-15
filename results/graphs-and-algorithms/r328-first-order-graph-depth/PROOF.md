@@ -1,6 +1,8 @@
 # Logarithmic first-order depth throughout the polynomial-degree random graph range
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED-AFTER-REPAIR (internal review) — [report](../../../review/reports/r328.md). This is not peer review or formal verification.
+
+> **Research draft.** The unthinned case in Section 4 repairs the boundary case where the first near-return supplies no thinning marker. No claim of formal verification.
 
 We address [Kim–Pikhurko–Spencer–Verbitsky, Conjecture 23](https://pikhurko.github.io/E/KimPikhurkoSpencerVerbitsky05rsa.pdf#page=26), also posed in [Pikhurko–Verbitsky, §8](https://pikhurko.github.io/E/PikhurkoVerbitsky11cm.pdf#page=47). Write $D(G)$ for the least quantifier depth of a first-order sentence defining the simple graph $G$ up to isomorphism. The language has adjacency and equality, **without counting**, constants, or order. The competing graph is not promised to have the same size.
 
@@ -78,7 +80,7 @@ $$
  k_0=0,\quad k_t=\lfloor ta\rfloor\ (1\le t<v),\quad
  k_v=h-1,\qquad b_t=k_t-k_{t-1}-1\ (1\le t\le v).
 $$
-The $b_t$ are nonnegative integers. For the last step use $a-\theta>1$, since $(a-1)\log q=\log g\ge\epsilon L>D_0$. In the same way $h>v$; thus some $b_t$ is positive. We have
+The $b_t$ are nonnegative integers. For the last step use $a-\theta>1$, since $(a-1)\log q=\log g\ge\epsilon L>D_0$. In the same way $h>v$, but this only guarantees that $h\ge v+1$. We have
 $$
  v=O(L),\qquad \sum_t b_t=h-1-v=O(L)
 $$
@@ -106,7 +108,7 @@ $$
 $$
 These bounds, rather than a constant loss per step, allow a growing number of steps.
 
-Let $i$ be the last index with $b_i>0$ and let $r=v-i$. The last $r$ nominal steps multiply the size by $g$ each. Thus
+First suppose $h\ge v+2$, so some $b_t$ is positive. The boundary case $h=v+1$, where all the $b_t$ vanish, will be handled separately in Section 4. Let $i$ be the last index with $b_i>0$ and let $r=v-i$. The last $r$ nominal steps multiply the size by $g$ each. Thus
 $$
  s_i=s_v/g^r,\qquad g^r\le q,\qquad 0\le r\le R:=\lceil1/\epsilon\rceil .
  \tag{6}
@@ -114,6 +116,8 @@ $$
 For $r>0$ the middle bound follows from (4) since $i<v$; for $r=0$ it is automatic. This leaves only a bounded distance to be handled in the fresh part of the graph.
 
 ## 4. Building the pool: exposure and retries
+
+### The thinned case $h\ge v+2$
 
 Reserve one starting marker $u_0$; for each $1\le t\le i$ a private block of $(b_t-1)_+=\max(0,b_t-1)$ markers; a common ordered reserve of $\lceil16L\rceil$ retry markers; and $\lceil K_\epsilon L\rceil$ test markers not used until Section 5. This is $O_\epsilon(L)$ vertices by Section 3. Put $U_0=\{u_0\}$. At step $t$ let $V_t$ be all nonmarkers except the already chosen $U_1,\ldots,U_{t-1}$. Write $N_t=|V_t|$ and $u=|U_{t-1}|$.
 
@@ -181,9 +185,39 @@ $$
  \tag{9}
 $$
 
+### The unthinned case $h=v+1$
+
+Here no positive $b_t$ is available. For example, $p=n^{-1/2}$ gives $a=2$, $v=1$ and $h=2$. Put
+$
+ \lambda=\frac{g^v}{q}=q^\theta\in[e^{-D_0},e^{D_0}],
+ \qquad r=v-1,\qquad i=v+1 .
+$
+Indeed $g=n/q$, and $va=v+1+\theta$. Since $g\ge n^\epsilon$ and $g^v\le e^{D_0}q\le e^{D_0}n^{1-\epsilon}$, we have $v\le R$ for large $n$. In particular $g^r/q=\lambda/g=o(1)$, so the bounds in (6) on $r$ and $g^r$ persist. We require only those bounds, not a nominal value of $s_i$, in what follows.
+
+Reserve two distinct starting markers in addition to the test markers of Section 5. Write $U_0^+,U_0^-$ for the respective singletons, and $U_j=U_j^+\cup U_j^-$. At each step $1\le j\le v$, let $V_j$ be the nonmarkers outside $U_1,\ldots,U_{j-1}$. Reveal the edges from $U_{j-1}$ to $V_j$. Put a vertex of $V_j$ in $U_j^+$ if it has a neighbor in $U_{j-1}^+$ and none in $U_{j-1}^-$; use the opposite test for $U_j^-$. In particular a vertex hitting both stays available. All these sets are definable with the starting markers and the fixed exclusions in depth $O_\epsilon(1)$.
+
+As in the preceding exposure invariant, all edges from $U_{j-1}$ to $V_j$, inside $V_j$, and from the test markers to $V_j$ are fresh just before this step. We claim that simultaneously through step $v$, both frontiers at step $j$ have size $(1+o(1))g^j$ with high probability. Inductively the predecessor sizes $f_\pm$ are $(1+o(1))g^{j-1}$ and $|V_j|=(1-o(1))n$ since $g^v=O(q)=o(n)$. For the plus frontier the conditional success probability at each candidate is
+$
+ \bigl(1-(1-p)^{f_+}\bigr)(1-p)^{f_-}
+      =(1+o(1))p g^{j-1},
+$
+because $p g^{j-1}\le\lambda/g=o(1)$. The same holds with the signs exchanged. The trials for each sign are independent across vertices, though the two signs at a given vertex are exclusive. Each conditional mean is $(1+o(1))g^j$, so relative concentration within $n^{-\epsilon/4}$ of the mean holds with failure probability $\exp(-\Omega(n^{\epsilon/2}))$. This proves the claim by bounded induction. In particular $|V_i|=(1-o(1))n$.
+
+Finally expose the edges from $U_v$ to $V_i$. Take $A$ to consist of the vertices in $V_i$ passing the plus test at this step, and $B=V_i\setminus A$. Given the good preceding history the success probability is
+$
+ (1-e^{-\lambda})e^{-\lambda}+o(1)
+$
+uniformly, since $p\to0$ and $p|U_v^\pm|=\lambda+o(1)$. The function $(1-e^{-t})e^{-t}$ has maximum $1/4$ on the positive axis and a strictly positive minimum $c_*$ on $[e^{-D_0},e^{D_0}]$. Binomial concentration thus gives $c_*n/2\le |A|\le n/3$ and $|B|\ge n/2$ with high probability. Since $q^2/g^r=n/\lambda$, (9) holds also in this case with the smaller lower constant below. Only edges to previously used frontiers have been queried, so the same final freshness and backwards recovery properties hold.
+
+For both cases use (9) with
+$
+ \alpha=\min\{e^{-D_0}/6,c_* e^{-D_0}/2\},\qquad \beta=5e^{D_0}.
+$
+These are absolute constants; in (9) for the thinned case we have merely decreased the lower one. In Sections 5 and 6 we use only the final size bounds (9), $|B|\ge n/2$, $r\le R$, $g^r\le q$, and the exposure and definability properties established above.
+
 ## 5. Independent tests in the fresh graph
 
-Condition on the record at the end of Section 4 with (7). The edges inside $B$, those from $A$ to $B$, and those from the test markers to $A$ are independent and untouched. Expose them in that order.
+Condition on the record at the end of Section 4 with the final size bounds just proved. The edges inside $B$, those from $A$ to $B$, and those from the test markers to $A$ are independent and untouched. Expose them in that order.
 
 For $x\in B$, let $S_x$ be its closed radius-$r$ ball in the graph induced by $B$. With high probability, simultaneously for distinct $x,y\in B$,
 $$
@@ -224,9 +258,9 @@ The markers use independent edge sets, so $K_\epsilon=5/c_2$ suffices to separat
 
 ## 6. Recovering the exposed layers
 
-First, all vertices of $A$ have distinct neighborhoods in $B$ with high probability. Conditional only on the construction record of Section 4 with (7), the failure bound is $n^2 e^{-g/2}$ as in Section 2. Intersect this high-probability event with those in Section 5; no conditional independence after the tests is asserted. This labels $A$ using $B$.
+First, all vertices of $A$ have distinct neighborhoods in $B$ with high probability. Conditional only on the construction record of Section 4 with these final size bounds, the failure bound is $n^2 e^{-g/2}$ as in Section 2. Intersect this high-probability event with those in Section 5; no conditional independence after the tests is asserted. This labels $A$ using $B$.
 
-For each $1\le t<i$, just before step $t+1$ in Section 4, the edges from $U_t$ to $V_{t+1}$ are untouched. On a history with preceding size bounds, $|V_{t+1}|\ge n/2$. Thus the conditional probability of two vertices in $U_t$ having identical neighborhoods in $V_{t+1}$ is at most $n^2 e^{-g/2}$. Summing these bounds over the $O(L)$ steps gives $o(1)$, since $g\ge n^\epsilon$. This estimate is made **before** those edges are used in forming any later layer.
+For each $1\le t<i$, taking $U_t$ to be the union of the two frontiers in the unthinned case, just before step $t+1$ in Section 4, the edges from $U_t$ to $V_{t+1}$ are untouched. On a history with preceding size bounds, $|V_{t+1}|\ge n/2$. Thus the conditional probability of two vertices in $U_t$ having identical neighborhoods in $V_{t+1}$ is at most $n^2 e^{-g/2}$. Summing these bounds over the $O(L)$ steps gives $o(1)$, since $g\ge n^\epsilon$. This estimate is made **before** those edges are used in forming any later layer.
 
 On the simultaneous good event, work backwards from $U_{i-1}$ down to $U_1$. At step $t$ all vertices of
 $$
