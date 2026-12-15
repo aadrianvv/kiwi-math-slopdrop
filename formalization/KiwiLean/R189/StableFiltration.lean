@@ -38,19 +38,27 @@ def HasOrderedScaledGSBasis {E : Type u} [NormedAddCommGroup E] [InnerProductSpa
     ∀ i, 0 < slope i ∧ incoming ≤ slope i ∧
       slope i * lo ≤ gsLength b i ∧ gsLength b i ≤ slope i * hi
 
-/-- Finite least-slope induction on the actual ambient rank. Each
-factor starts with its own normalized minimum bounds, and every
-factor uses the same global rank budget n for the coarse window. -/
-theorem exists_coarse_ordered_scaled_gs_basis (E : Type u)
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+/-- Least-slope induction using a common window for the selected factor
+at each rank. This separates deterministic lattice geometry from the
+choice of Gaussian scales used to construct the factor basis. -/
+theorem exists_ordered_scaled_gs_basis_of_factor_window
+    (n : ℕ) (lo hi : ℝ)
+    (factorWindow : ∀ (F : Type u) [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+      [FiniteDimensional ℝ F] (X : Submodule ℤ F) [DiscreteTopology X] [IsZLattice ℝ X]
+      (P : PrimitivePlane X), 0 < finrank ℝ P.1 → finrank ℝ P.1 ≤ n →
+      (∀ R : PrimitivePlane X, 0 < finrank ℝ R.1 → normalizedSlope X P ≤ normalizedSlope X R) →
+      ∃ r : ℕ, ∃ a : Basis (Fin r) ℤ (latticeIn X P.1), ∀ i,
+        normalizedSlope X P * lo ≤ gsLength a i ∧
+        gsLength a i ≤ normalizedSlope X P * hi)
+    (E : Type u) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
-    (n : ℕ) (dimLe : finrank ℝ E ≤ n) :
-    HasOrderedScaledGSBasis L 0 (uniformLo n) (uniformHi n) := by
+    (dimLe : finrank ℝ E ≤ n) :
+    HasOrderedScaledGSBasis L 0 lo hi := by
   have iterate : ∀ k : ℕ, ∀ (F : Type u) [NormedAddCommGroup F] [InnerProductSpace ℝ F]
       [FiniteDimensional ℝ F], finrank ℝ F = k → k ≤ n →
       ∀ (X : Submodule ℤ F) [DiscreteTopology X] [IsZLattice ℝ X] (incoming : ℝ),
         (∀ P : PrimitivePlane X, 0 < finrank ℝ P.1 → incoming ≤ normalizedSlope X P) →
-        HasOrderedScaledGSBasis X incoming (uniformLo n) (uniformHi n) := by
+        HasOrderedScaledGSBasis X incoming lo hi := by
     intro k
     induction k using Nat.strong_induction_on with
     | h k ih =>
@@ -64,16 +72,8 @@ theorem exists_coarse_ordered_scaled_gs_basis (E : Type u)
         have aPositive : 0 < α := Real.rpow_pos_of_pos (primitiveCovolume_pos X P) _
         have incomingLe : incoming ≤ α := lower P pPositive
         let S := P.1
-        let K := latticeIn X S
-        let : MeasurableSpace S := borel S
-        let : BorelSpace S := ⟨rfl⟩
         have factorBudget : finrank ℝ S ≤ n := (Submodule.finrank_le S).trans (rank.symm ▸ budget)
-        have detPower : ZLattice.covolume K volume = α ^ finrank ℝ S :=
-          (normalizedSlope_pow_eq_covolume X P pPositive).symm
-        obtain ⟨r, a, aBounds⟩ :=
-          exists_scaled_factor_gs_window K n pPositive factorBudget aPositive detPower
-            (minimumSlope_primal_floor X P minimum)
-            (minimumSlope_dual_floor X P pPositive minimum)
+        obtain ⟨r, a, aBounds⟩ := factorWindow F X P pPositive factorBudget minimum
         let Q := quotientLattice X P
         have sumRank : finrank ℝ S + finrank ℝ Sᗮ = k :=
           S.finrank_add_finrank_orthogonal.trans rank
@@ -121,6 +121,27 @@ theorem exists_coarse_ordered_scaled_gs_basis (E : Type u)
   refine iterate (finrank ℝ E) E rfl dimLe L 0 ?_
   intro P _
   exact Real.rpow_nonneg (primitiveCovolume_pos L P).le _
+
+/-- Finite least-slope induction on the actual ambient rank. Each
+factor starts with its own normalized minimum bounds, and every
+factor uses the same global rank budget n for the coarse window. -/
+theorem exists_coarse_ordered_scaled_gs_basis (E : Type u)
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
+    (n : ℕ) (dimLe : finrank ℝ E ≤ n) :
+    HasOrderedScaledGSBasis L 0 (uniformLo n) (uniformHi n) := by
+  apply exists_ordered_scaled_gs_basis_of_factor_window n (uniformLo n) (uniformHi n) _ E L dimLe
+  intro F _ _ _ X _ _ P pPositive factorBudget minimum
+  let S := P.1
+  let K := latticeIn X S
+  let α := normalizedSlope X P
+  let : MeasurableSpace S := borel S
+  let : BorelSpace S := ⟨rfl⟩
+  have aPositive : 0 < α := Real.rpow_pos_of_pos (primitiveCovolume_pos X P) _
+  have detPower : ZLattice.covolume K volume = α ^ finrank ℝ S :=
+    (normalizedSlope_pow_eq_covolume X P pPositive).symm
+  exact exists_scaled_factor_gs_window K n pPositive factorBudget aPositive detPower
+    (minimumSlope_primal_floor X P minimum) (minimumSlope_dual_floor X P pPositive minimum)
 
 /-- Both actual coarse window endpoints are positive. -/
 theorem coarse_window_pos (n : ℕ) : 0 < uniformLo n ∧ 0 < uniformHi n := by
