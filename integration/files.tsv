@@ -612,3 +612,7 @@ results/analysis-probability-and-optimization/r469-sard-doubling-targets/ARBITRA
 results/analysis-probability-and-optimization/r468-bonnet-small-inradius/PROOF.md	research/bonnet-small-inradius/PROOF.md	R468	Primary	R468	3eb827d98a7455cf107d9962f8915c996aac0b35
 results/analysis-probability-and-optimization/r468-bonnet-small-inradius/RATES.md	research/bonnet-small-inradius/RATES.md	R468	Supplement		a3cfa1afff78c1749bda25f51df36a33d9166e45
 results/discrete-geometry-and-tilings/r470-cubical-long-h-positivity/PROOF.md	research/cubical-long-h/PROOF.md	R470	Primary	R470	cf1daa5a095e5353eb014d18328c112493c36969
+results/analysis-probability-and-optimization/r472-chenavier-small-voronoi-cells/PROOF.md	research/chenavier-small-cells/PROOF.md	R472	Primary	R472	76322f7617726f62eaa3dc3f061b3e55aef3d837
+results/analysis-probability-and-optimization/r473-fractional-sphere-stability/PROOF.md	research/fractional-sphere-stability/PROOF.md	R473	Primary	R473	b6b9a02aef388f34760b2323d3c2f57c4e0085f6
+results/discrete-geometry-and-tilings/r474-cubical-g-vector-embedded/PROOF.md	research/cubical-long-h/G-VECTOR.md	R474	Primary	R474	600bd02b28b64e1e11e2da7ae17d39abe3d48972
+results/number-theory-and-additive/r471-katai-styer-finite-support/PROOF.md	research/katai-styer-finite-support/PROOF.md	R471	Primary	R471	cd71a01b3b3be464ae9d1bf480a814fe0734bbdd
