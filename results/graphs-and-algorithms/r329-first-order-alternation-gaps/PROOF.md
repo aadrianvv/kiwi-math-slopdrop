@@ -1,6 +1,7 @@
 # A superrecursive gap at every step of the quantifier alternation hierarchy for graph definitions
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED (internal review) — [report](../../../review/reports/r329.md). This is not peer review or formal verification.
+
 
 For a finite simple graph $G$, let $D_a(G)$ be the minimum quantifier depth of a defining first-order sentence using adjacency and equality, in negation normal form, with at most $a$ changes between existential and universal quantifiers along any branch of the syntax tree. A defining sentence holds precisely on the graphs isomorphic to $G$. No restriction to prenex formulas is made. Write $D(G)$ for the unrestricted minimum.
 

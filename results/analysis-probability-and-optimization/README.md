@@ -144,7 +144,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **361.** | [Persistence of a positive majority of Brownian particles](../../projects/brownian-ranks-and-first-passage/p10f-majority.md) | P10f | ⬜ | - |
 | **366.** | [Sharp online carpooling discrepancy at all time horizons](../../results/analysis-probability-and-optimization/r123-online-carpooling/PROOF.md) | R123 | ⬜ | - |
 | **383.** | [Draft: A common variational limit for online random-weight spanning trees](../../results/analysis-probability-and-optimization/r325-online-mst/PROOF.md) | R325 | 🖥️ | - |
-| **399.** | [Draft: A shy reflected Brownian coupling with no fixed rigid realization](../../results/analysis-probability-and-optimization/r346-shy-reflected-brownian-coupling/PROOF.md) | R346 | ⚙️ | - |
+| **399.** | [A shy reflected Brownian coupling with no fixed rigid realization](../../results/analysis-probability-and-optimization/r346-shy-reflected-brownian-coupling/PROOF.md) | R346 | ⚙️ | [✓](../../review/reports/r346.md#5-prior-work) |
 | | **Tier 6. Strong general results** (15) | | | |
 | **406.** | [Quadratic failure near the symmetric rendezvous threshold](../../partials/r122-symmetric-rendezvous-at-the-deadline/PROOF.md) | R122 | ⬜ | [✓](../../review/reports/r122.md#5-prior-work) |
 | **414.** | [Escape from singularity in the incremental random-matrix walk](../../results/analysis-probability-and-optimization/wave-42-2-random-matrix-walk-singularity/PROOF.md) | W42.2 | ⚙️ | [✓](../../review/reports/wave-42-2.md#5-prior-work) |
