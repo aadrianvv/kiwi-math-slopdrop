@@ -1204,3 +1204,16 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R481](../results/analysis-probability-and-optimization/r481-beurling-radial-cyclicity/PROOF.md)
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r481-beurling-radial-cyclicity/PROOF.md) — Primary
+
+## [R482](../results/enumerative-combinatorics/r482-king-even-newell-littlewood/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r482-king-even-newell-littlewood/PROOF.md) — Primary
+
+## [R483](../results/posets-and-topology/r483-lachlan-cores-over-equality/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r483-lachlan-cores-over-equality/PROOF.md) — Primary
+
+## [R484](../results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/PROOF.md) — Primary
+- [`check_caps.py`](../results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/check_caps.py) — Code

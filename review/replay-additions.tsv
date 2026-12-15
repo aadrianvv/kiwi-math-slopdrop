@@ -74,3 +74,4 @@ exit	script	seconds	last_line
 0	results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py	7.8	[('collar barrier', 13430), ('collar polynomial', 260), ('fractional', 5156), ('gamma', 13683), ('pairs', 18879), ('spline', 40)]
 0	results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-low-orders.py	3.3	[('fractional', 240), ('spline', 10)]
 0	results/discrete-geometry-and-tilings/r413-sharp-block-slicing/check_coefficients.py	0.1	8 99 968
+0	results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/check_caps.py	21.4	Passed all 640 cells and both large-n starts.

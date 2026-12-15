@@ -68,3 +68,4 @@ R188	⚙️	partials/r188-double-fundamental-bijection/period_two.cpp	Implementa
 R400	🖥️	results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/checks/general.py	Theorem-critical finite word, winding and strict rational barrier certificates.
 R411	🖥️	results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py | results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-low-orders.py	Exact finite-order and rational spline inequalities; the low-orders replay is redundant.
 R413	🖥️	results/discrete-geometry-and-tilings/r413-sharp-block-slicing/check_coefficients.py	Theorem-critical finite sign certificates for the one-block proof used by the many-block theorem.
+R484	🖥️	results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/check_caps.py	Theorem-critical rational sign checks for all 640 cells and both large-dimension starts.
