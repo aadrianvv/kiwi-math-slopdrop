@@ -403,3 +403,5 @@ Selected drafts from the December 13–14 research round. This is a review queue
 [The larger near-critical Bayesian small-gap window](aldous-bayesian-laplacian/CRITICAL-LOCAL.md): a one-time annealed reversed-Gumbel point-process law with local mean-one centering across the full stated critical range, and two explicit centering corrections on a subrange. No conditional or joint-time law claimed.
 
 [Exact tails and sample moderate deviations for lower intrinsic volumes](random-hull-intrinsic-deficit/MODERATE.md): for fixed polytopes the joint deficits have an additive rate at every diverging sublinear speed. The [limiting-tail proof](random-hull-intrinsic-deficit/TAIL.md) specifies each variational constant and the unique conditioned face shape. No volume term or linear-speed claim.
+
+[Zonoids below both classical mean-deficit orders](random-hull-intrinsic-deficit/ZONOID-LOWER.md): fixed centrally symmetric examples refute the lower side of Bárány's proposed comparison for every intermediate intrinsic volume, with exact orders for the constructed bodies in both sampling models and for floating bodies. This does not classify the sharp minimum.
