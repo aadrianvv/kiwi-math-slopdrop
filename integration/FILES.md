@@ -1217,3 +1217,13 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 
 - [`PROOF.md`](../results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/PROOF.md) — Primary
 - [`check_caps.py`](../results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/check_caps.py) — Code
+
+## [R485](../results/enumerative-combinatorics/r485-kronecker-monomial/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r485-kronecker-monomial/PROOF.md) — Primary
+
+## [R486](../results/analysis-probability-and-optimization/r486-heun-uniform-count/PHASE.md)
+
+- [`PHASE.md`](../results/analysis-probability-and-optimization/r486-heun-uniform-count/PHASE.md) — Primary
+- [`POLYNOMIAL.md`](../results/analysis-probability-and-optimization/r486-heun-uniform-count/POLYNOMIAL.md) — Supplement
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r486-heun-uniform-count/PROOF.md) — Supplement
