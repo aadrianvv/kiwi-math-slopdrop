@@ -44,8 +44,9 @@ theorem movedSphere_halfDetRatio_lintegral (ν : Measure (DirectionSphere n)) [I
   let M := Matrix (Fin n) (Fin n) ℝ
   let ratio (x : M × M) := halfDetRatio x.1 x.2
   have ratioM : Measurable ratio := by
-    have a : Measurable (fun x : M × M => x.1.det) := continuous_fst.matrix_det.measurable
-    have b : Measurable (fun x : M × M => x.2.det) := continuous_snd.matrix_det.measurable
+    have hd : Measurable (fun x : M => x.det) := continuous_id.matrix_det.measurable
+    have a : Measurable (fun x : M × M => x.1.det) := hd.comp measurable_fst
+    have b : Measurable (fun x : M × M => x.2.det) := hd.comp measurable_snd
     exact (Real.continuous_sqrt.measurable.comp (a.div b)).ennreal_ofReal
   have movedM : Measurable (fun z : SphereCloud n × SphereCloud n =>
       (movedMatrix move z.1, movedMatrix move z.2)) :=

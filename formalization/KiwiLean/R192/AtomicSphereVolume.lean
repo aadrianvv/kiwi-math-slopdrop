@@ -29,9 +29,10 @@ noncomputable section
 variable {n : ℕ}
 
 private theorem measurable_halfRatio :
-    Measurable (fun x : Mat n × Mat n => halfDetRatio x.1 x.2) :=
-  (Real.continuous_sqrt.measurable.comp
-    (continuous_fst.matrix_det.measurable.div continuous_snd.matrix_det.measurable)).ennreal_ofReal
+    Measurable (fun x : Mat n × Mat n => halfDetRatio x.1 x.2) := by
+  have hd : Measurable (fun x : Mat n => x.det) := continuous_id.matrix_det.measurable
+  exact (Real.continuous_sqrt.measurable.comp
+    ((hd.comp measurable_fst).div (hd.comp measurable_snd))).ennreal_ofReal
 
 /-- Equality of the matrix laws suffices to transport the measurable
 half ratio of independent copies, without moment finiteness. -/
