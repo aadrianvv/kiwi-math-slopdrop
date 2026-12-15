@@ -18,11 +18,11 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **114.** | [Relative asymptotics for both extremes of linear extension counts](../../projects/linear-extensions-and-order-polytopes/p6b-relative-asymptotics.md) | P6b | ✅ | [✓](../../review/reports/r018.md#5-prior-work) |
 | **132.** | [Fishburn–Trotter extremizers for linear counts above 2n − 3](../../projects/linear-extensions-and-order-polytopes/p6c-fishburn-trotter.md) | P6c | ✅ | [✓](../../review/reports/r019.md#5-prior-work) |
 | | **Tier 4. Flagships** (3) | | | |
-| **278.** | [Typical linear extension counts of random multidimensional orders](../../projects/linear-extensions-and-order-polytopes/p6f-random-orders.md) | P6f | ⬜ | [✓](../../review/reports/r107.md#5-prior-work) |
-| **289.** | [Sharp degree bounds for the number of linear extensions](../../projects/linear-extensions-and-order-polytopes/p6d-degree-bounds.md) | P6d | ⚙️ | [✓](../../review/reports/r081.md#5-prior-work) |
-| **300.** | [Extremal linear extensions with few comparable or incomparable pairs](../../projects/linear-extensions-and-order-polytopes/p6e-sparse-orders.md) | P6e | ⬜ | [✓](../../review/reports/r085.md#5-prior-work) |
+| **286.** | [Typical linear extension counts of random multidimensional orders](../../projects/linear-extensions-and-order-polytopes/p6f-random-orders.md) | P6f | ⬜ | [✓](../../review/reports/r107.md#5-prior-work) |
+| **297.** | [Sharp degree bounds for the number of linear extensions](../../projects/linear-extensions-and-order-polytopes/p6d-degree-bounds.md) | P6d | ⚙️ | [✓](../../review/reports/r081.md#5-prior-work) |
+| **309.** | [Extremal linear extensions with few comparable or incomparable pairs](../../projects/linear-extensions-and-order-polytopes/p6e-sparse-orders.md) | P6e | ⬜ | [✓](../../review/reports/r085.md#5-prior-work) |
 | | **Tier 5. Major advances** (4) | | | |
-| **327.** | [Counting linear extensions of high-dimensional grids](../../projects/linear-extensions-and-order-polytopes/p6i-grid-orders.md) | P6i | ⚙️ | - |
-| **359.** | [The exponential growth constant for random interval orders](../../projects/linear-extensions-and-order-polytopes/p6g-interval-orders.md) | P6g | ⬜ | - |
-| **369.** | [Moving averages can fail unimodality in random grid extensions](../../projects/linear-extensions-and-order-polytopes/p6j-moving-averages.md) | P6j | ⚙️ | - |
-| **369.** | [The probability of a prescribed antichain order in a linear extension](../../projects/linear-extensions-and-order-polytopes/p6h-antichain-orders.md) | P6h | ⬜ | - |
+| **336.** | [Counting linear extensions of high-dimensional grids](../../projects/linear-extensions-and-order-polytopes/p6i-grid-orders.md) | P6i | ⚙️ | - |
+| **369.** | [The exponential growth constant for random interval orders](../../projects/linear-extensions-and-order-polytopes/p6g-interval-orders.md) | P6g | ⬜ | - |
+| **379.** | [Moving averages can fail unimodality in random grid extensions](../../projects/linear-extensions-and-order-polytopes/p6j-moving-averages.md) | P6j | ⚙️ | - |
+| **379.** | [The probability of a prescribed antichain order in a linear extension](../../projects/linear-extensions-and-order-polytopes/p6h-antichain-orders.md) | P6h | ⬜ | - |

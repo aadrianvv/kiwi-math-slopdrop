@@ -1271,3 +1271,47 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R495](../results/enumerative-combinatorics/r495-tesler-asymptotics/PROOF.md)
 
 - [`PROOF.md`](../results/enumerative-combinatorics/r495-tesler-asymptotics/PROOF.md) — Primary
+
+## [R496](../results/discrete-geometry-and-tilings/r496-brannen-two-excess/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r496-brannen-two-excess/PROOF.md) — Primary
+
+## [R497](../results/analysis-probability-and-optimization/r497-markov-distinct-zeros/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r497-markov-distinct-zeros/PROOF.md) — Primary
+
+## [R498](../results/discrete-geometry-and-tilings/r498-schneider-janson-leading/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r498-schneider-janson-leading/PROOF.md) — Primary
+
+## [R499](../results/discrete-geometry-and-tilings/r499-kuperberg-1-symmetric/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r499-kuperberg-1-symmetric/PROOF.md) — Primary
+
+## [R500](../results/analysis-probability-and-optimization/r500-bergweiler-herman-rings/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r500-bergweiler-herman-rings/PROOF.md) — Primary
+
+## [R503](../results/analysis-probability-and-optimization/r503-manhattan-redner/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r503-manhattan-redner/PROOF.md) — Primary
+- [`check-score.js`](../results/analysis-probability-and-optimization/r503-manhattan-redner/check-score.js) — Code
+
+## [R504](../results/posets-and-topology/r504-cameron-involution-orbits/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r504-cameron-involution-orbits/PROOF.md) — Primary
+
+## [R505](../results/posets-and-topology/r505-cameron-primitive-product/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r505-cameron-primitive-product/PROOF.md) — Primary
+- [`primitive-product-output.txt`](../results/posets-and-topology/r505-cameron-primitive-product/primitive-product-output.txt) — Supplement
+- [`verify-primitive-product.py`](../results/posets-and-topology/r505-cameron-primitive-product/verify-primitive-product.py) — Code
+
+## [R508](../results/posets-and-topology/r508-tarzi-cameron-glynn/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r508-tarzi-cameron-glynn/PROOF.md) — Primary
+
+## [R511](../results/number-theory-and-additive/r511-erdos-modal-divisor/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r511-erdos-modal-divisor/PROOF.md) — Primary
+- [`PRIOR-ART.md`](../results/number-theory-and-additive/r511-erdos-modal-divisor/PRIOR-ART.md) — Supplement

@@ -649,3 +649,17 @@ results/analysis-probability-and-optimization/r492-protasov-jungers-step/PROOF.m
 results/discrete-geometry-and-tilings/r493-affine-mean-curvature-three/PROOF.md	research/affine-mean-curvature-three/PROOF.md	R493	Primary	R493	b7c3b59d395429daa77ceb348f7dab1facbe5a56
 results/discrete-geometry-and-tilings/r494-jonasson-difference-body/PROOF.md	research/jonasson-difference-body/PROOF.md	R494	Primary	R494	ab3be002f463ddeed8ea70cc55fcce37c6de5bce
 results/enumerative-combinatorics/r495-tesler-asymptotics/PROOF.md	research/tesler-asymptotics/PROOF.md	R495	Primary	R495	479147dbdda798a05c824866e19567315282dcdd
+results/discrete-geometry-and-tilings/r496-brannen-two-excess/PROOF.md	research/brannen-two-excess/PROOF.md	R496	Primary	R496	3191a2fb107253311be8d7d8d14928c5bf6865a4
+results/analysis-probability-and-optimization/r497-markov-distinct-zeros/PROOF.md	research/markov-distinct-zeros/PROOF.md	R497	Primary	R497	1fe0f6b6cdb11b698cfb9905eeaffa09a98d6916
+results/discrete-geometry-and-tilings/r498-schneider-janson-leading/PROOF.md	research/schneider-janson-leading/PROOF.md	R498	Primary	R498	0fa0a9adedff46b21cbb2e0c61786f9b2b6dedc3
+results/discrete-geometry-and-tilings/r499-kuperberg-1-symmetric/PROOF.md	research/kuperberg-1-symmetric/PROOF.md	R499	Primary	R499	80a39d6b6a3052e6b2d1e9130c2d1650b4eb92d4
+results/analysis-probability-and-optimization/r500-bergweiler-herman-rings/PROOF.md	research/bergweiler-herman-cycles/PROOF.md	R500	Primary	R500	baf7f66e2ce94592ca825610be7c9a82181198d5
+results/number-theory-and-additive/r511-erdos-modal-divisor/PROOF.md	research/erdos-modal-divisor/PROOF.md	R511	Primary	R511	7dc3454dc659a9461bb05c508de7d9830cae9904
+results/number-theory-and-additive/r511-erdos-modal-divisor/PRIOR-ART.md	research/erdos-modal-divisor/PRIOR-ART.md	R511	Supplement		c71390fb23a4de30d8c3b4f514ba1369dab21146
+results/analysis-probability-and-optimization/r503-manhattan-redner/PROOF.md	research/manhattan-redner/PROOF.md	R503	Primary	R503	0fdc5768b5eca315441a6c7d206d5f354f865d7c
+results/analysis-probability-and-optimization/r503-manhattan-redner/check-score.js	research/manhattan-redner/check-score.js	R503	Code		bcbbb92f189b86613fe893f9a45bd05f32d322ce
+results/posets-and-topology/r504-cameron-involution-orbits/PROOF.md	research/cameron-involution-orbits/PROOF.md	R504	Primary	R504	69bcdf830292eb219207da9351fa4d0e3c66f218
+results/posets-and-topology/r505-cameron-primitive-product/PROOF.md	research/cameron-primitive-product/PROOF.md	R505	Primary	R505	c53cc23b9d9310bd8b0a61057a40723730f69a19
+results/posets-and-topology/r505-cameron-primitive-product/primitive-product-output.txt	research/cameron-primitive-product/primitive-product-output.txt	R505	Supplement		ecf9b766eb81d6d05db1022e937fc0edf5d80e3f
+results/posets-and-topology/r505-cameron-primitive-product/verify-primitive-product.py	research/cameron-primitive-product/verify-primitive-product.py	R505	Code		6226718df2616274a9e4752eb68bad7684284afa
+results/posets-and-topology/r508-tarzi-cameron-glynn/PROOF.md	research/tarzi-cameron-glynn/PROOF.md	R508	Primary	R508	5c515d833467261b46fe0663388e9acc04bad100
