@@ -1,0 +1,16 @@
+R193 vendor source notice: OpenAI's symmetric polar-product embedding
+
+Upstream: OpenAI, "Symplectic Balls in Symmetric Polar Products,"
+September 22, 2026, openai/math at 3344da59991ed94f9ba711217b29c1d760badfa6.
+https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6
+
+Lean origin: lean/OAI/Geometry/PolarProducts/. The retained endpoint is
+OAI.SymmetricPolar.symmetric_polar_embedding in PolarApproximation.lean.
+This directory contains its 25-file dependency closure, not the rest of the
+OpenAI Lean library. Kiwi ports the source to its existing Lean 4.35.0 and
+Mathlib pins without changing the imported theorem's claimed scope.
+
+SOURCE.md records the original file paths, fingerprints, and citation.
+Changes are recorded in the ported files and source-change ledger.
+LICENSE is the unmodified Apache-2.0 license from the upstream Lean directory.
+This downstream notice is for provenance; no endorsement is implied.
