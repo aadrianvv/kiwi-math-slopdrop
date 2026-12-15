@@ -69,39 +69,26 @@ theorem binaryEvaluation_injective [Infinite K] (n : ℕ) :
   intro w
   exact congrFun (LinearMap.mem_ker.mp zero) w
 
-variable {d : ℕ} {ι : Type*} [Fintype ι]
-
-/-- For each degree n, the actual pure transverse tests contribute
-at least (n+1) times the actual binary apolar Hilbert dimension.
-The field-size/characteristic hypotheses enter only through polarization. -/
-theorem pure_transverse_rank [Infinite K] (top : H Vars K d →ₗ[K] K) (s : ℕ)
-    (e : Basis ι K (AlgebraOf top)) (P : ι → MvPolynomial Chart K)
-    (openPoly : MvPolynomial Chart K) (A₀ : Chart → K)
-    (baseOnOpen : MvPolynomial.eval A₀ openPoly ≠ 0)
-    (kills : ∀ x : Chart → K, MvPolynomial.eval x openPoly ≠ 0 →
-      ∀ j, evaluatedVector e P x * chartForms top (annihilatorForm x j) = 0)
-    {n : ℕ} (within : n ≤ d-s) (char : ∀ r, 0 < r → r ≤ n → (r : K) ≠ 0) :
-    (n+1) * binaryHilbert (binaryInverseForm top s (evaluatedVector e P A₀)) n ≤
-      finrank K (jetSpace (ambientTracePolynomial top s e P) A₀ n) := by
+/-- A lower dimension bound for any finite-dimensional subspace
+containing the pure transverse tests. The independent witnesses used
+here all come from these tests, not from other elements of a jet layer. -/
+theorem pure_transverse_rank_of_contains [Infinite K] {k n : ℕ}
+    (F : H (Fin 2) K k →ₗ[K] K) (within : n≤k)
+    (char : ∀ r, 0 < r → r ≤ n → (r : K) ≠ 0)
+    (B : Submodule K ((Chart → K) → K)) [FiniteDimensional K B]
+    (contains : ∀ (h : H (Fin 2) K (k-n)) (q : H (Fin 2) K n),
+      (fun A => F (binaryTest within A h q)) ∈ B) :
+    (n+1)*binaryHilbert F n ≤ finrank K B := by
   classical
-  let k := d-s
-  let F := binaryInverseForm top s (evaluatedVector e P A₀)
   let opposite := k-n
   let r := k-opposite
-  have degreeEq : r=n := by dsimp [r,opposite,k]; omega
+  have degreeEq : r=n := by dsimp [r,opposite]; omega
   let C := degreePairing F opposite
   let L := C.range
-  let T := ambientTracePolynomial top s e P
-  let B := jetSpace T A₀ n
-  let _ : FiniteDimensional K (H Vars K k) :=
-    Module.Finite.iff_fg.mpr (MvPolynomial.homogeneousSubmodule_fg Vars K k)
   let _ : FiniteDimensional K (H (Fin 2) K n) :=
     Module.Finite.iff_fg.mpr (MvPolynomial.homogeneousSubmodule_fg (Fin 2) K n)
   let _ : FiniteDimensional K (H (Fin 2) K opposite) :=
     Module.Finite.iff_fg.mpr (MvPolynomial.homogeneousSubmodule_fg (Fin 2) K opposite)
-  let lower := (jetCoefficient T A₀ n).domRestrict (lowerTests T A₀ n)
-  have lowerRange : lower.range=B := LinearMap.range_domRestrict _ _
-  let _ : FiniteDimensional K B := lowerRange ▸ (inferInstance : FiniteDimensional K lower.range)
   let eL := Module.finBasis K L
   let eQ := Module.finBasis K (H (Fin 2) K n)
   let I := Fin (finrank K (H (Fin 2) K n))
@@ -118,7 +105,7 @@ theorem pure_transverse_rank [Infinite K] (top : H Vars K d →ₗ[K] K) (s : �
       (LinearMap.ker_eq_bot.mpr (powerEvaluation_injective K r (fun m pos le => char m pos (le.trans_eq degreeEq))))
   let test : I × J → B := fun z =>
     ⟨fun A => F (binaryTest within A (Hlift z.2) (eQ z.1)),
-      transverseTest_mem_actual_jets top s e P openPoly A₀ baseOnOpen kills within (Hlift z.2) (eQ z.1)⟩
+      contains (Hlift z.2) (eQ z.1)⟩
   let pullback : B →ₗ[K] (((Fin 2 → K) × (Fin 2 → K)) → K) :=
     (LinearMap.funLeft K K (fun u : (Fin 2 → K) × (Fin 2 → K) => rankOneChart u.1 u.2)).comp B.subtype
   have separation : pullback ∘ test = fun z : I × J => fun u : (Fin 2 → K) × (Fin 2 → K) =>
@@ -149,6 +136,76 @@ theorem pure_transverse_rank [Infinite K] (top : H Vars K d →ₗ[K] K) (s : �
     simpa only [binaryHilbert,grade_finrank] using grade_symmetry F within
   change Fintype.card (I × J) ≤ finrank K B at budget
   simpa only [Fintype.card_prod,I,J,Fintype.card_fin,dimQ,dimL] using budget
+
+
+/-- Just the separated pure-test generators, for combination with
+the nonzero determinant-derivative layers. -/
+def pureDirectionalSpan {k n : ℕ} (F : H (Fin 2) K k →ₗ[K] K) (within : n≤k) :
+    Submodule K ((Chart → K) → K) :=
+  Submodule.span K {v | ∃ (h : H (Fin 2) K (k-n)) (q : H (Fin 2) K n),
+    v = fun A => F (binaryTest within A h q)}
+
+variable {d : ℕ} {ι : Type*} [Fintype ι]
+
+private theorem actualJet_finite (top : H Vars K d →ₗ[K] K) (s : ℕ) (e : Basis ι K (AlgebraOf top))
+    (P : ι → MvPolynomial Chart K) (A₀ : Chart → K) (n : ℕ) :
+    FiniteDimensional K (jetSpace (ambientTracePolynomial top s e P) A₀ n) := by
+  let T := ambientTracePolynomial top s e P
+  let _ : FiniteDimensional K (H Vars K (d-s)) :=
+    Module.Finite.iff_fg.mpr (MvPolynomial.homogeneousSubmodule_fg Vars K (d-s))
+  let lower := (jetCoefficient T A₀ n).domRestrict (lowerTests T A₀ n)
+  have lowerRange : lower.range = jetSpace T A₀ n := LinearMap.range_domRestrict _ _
+  exact lowerRange ▸ (inferInstance : FiniteDimensional K lower.range)
+
+theorem pureDirectionalSpan_le_actual_jetSpace [Infinite K] (top : H Vars K d →ₗ[K] K) (s : ℕ)
+    (e : Basis ι K (AlgebraOf top)) (P : ι → MvPolynomial Chart K)
+    (openPoly : MvPolynomial Chart K) (A₀ : Chart → K)
+    (baseOnOpen : MvPolynomial.eval A₀ openPoly ≠ 0)
+    (kills : ∀ x : Chart → K, MvPolynomial.eval x openPoly ≠ 0 →
+      ∀ j, evaluatedVector e P x * chartForms top (annihilatorForm x j) = 0)
+    {n : ℕ} (within : n ≤ d-s) :
+    pureDirectionalSpan (binaryInverseForm top s (evaluatedVector e P A₀)) within ≤
+      jetSpace (ambientTracePolynomial top s e P) A₀ n := by
+  apply Submodule.span_le.mpr
+  rintro _ ⟨h,q,rfl⟩
+  exact transverseTest_mem_actual_jets top s e P openPoly A₀ baseOnOpen kills within h q
+
+/-- The exact pure span already has the full baseline rank; no mixed
+vectors can be counted in this inequality. -/
+theorem pure_transverse_span_rank [Infinite K] (top : H Vars K d →ₗ[K] K) (s : ℕ)
+    (e : Basis ι K (AlgebraOf top)) (P : ι → MvPolynomial Chart K)
+    (openPoly : MvPolynomial Chart K) (A₀ : Chart → K)
+    (baseOnOpen : MvPolynomial.eval A₀ openPoly ≠ 0)
+    (kills : ∀ x : Chart → K, MvPolynomial.eval x openPoly ≠ 0 →
+      ∀ j, evaluatedVector e P x * chartForms top (annihilatorForm x j) = 0)
+    {n : ℕ} (within : n ≤ d-s) (char : ∀ r, 0 < r → r ≤ n → (r : K) ≠ 0) :
+    (n+1) * binaryHilbert (binaryInverseForm top s (evaluatedVector e P A₀)) n ≤
+      finrank K (pureDirectionalSpan (binaryInverseForm top s (evaluatedVector e P A₀)) within) := by
+  let F := binaryInverseForm top s (evaluatedVector e P A₀)
+  let B := jetSpace (ambientTracePolynomial top s e P) A₀ n
+  let S := pureDirectionalSpan F within
+  let _ : FiniteDimensional K B := actualJet_finite top s e P A₀ n
+  have contained : S ≤ B := pureDirectionalSpan_le_actual_jetSpace top s e P openPoly A₀ baseOnOpen kills within
+  let _ : FiniteDimensional K S := Module.Finite.of_injective (Submodule.inclusion contained)
+    (Submodule.inclusion_injective contained)
+  exact pure_transverse_rank_of_contains F within char S
+    (fun h q => Submodule.subset_span ⟨h,q,rfl⟩)
+
+/-- For each degree n, the actual pure transverse tests contribute
+at least (n+1) times the actual binary apolar Hilbert dimension.
+The field-size/characteristic hypotheses enter only through polarization. -/
+theorem pure_transverse_rank [Infinite K] (top : H Vars K d →ₗ[K] K) (s : ℕ)
+    (e : Basis ι K (AlgebraOf top)) (P : ι → MvPolynomial Chart K)
+    (openPoly : MvPolynomial Chart K) (A₀ : Chart → K)
+    (baseOnOpen : MvPolynomial.eval A₀ openPoly ≠ 0)
+    (kills : ∀ x : Chart → K, MvPolynomial.eval x openPoly ≠ 0 →
+      ∀ j, evaluatedVector e P x * chartForms top (annihilatorForm x j) = 0)
+    {n : ℕ} (within : n ≤ d-s) (char : ∀ r, 0 < r → r ≤ n → (r : K) ≠ 0) :
+    (n+1) * binaryHilbert (binaryInverseForm top s (evaluatedVector e P A₀)) n ≤
+      finrank K (jetSpace (ambientTracePolynomial top s e P) A₀ n) := by
+  let _ := actualJet_finite top s e P A₀ n
+  exact (pure_transverse_span_rank top s e P openPoly A₀ baseOnOpen kills within char).trans
+    (Submodule.finrank_mono (pureDirectionalSpan_le_actual_jetSpace top s e P openPoly A₀ baseOnOpen kills within))
 
 end
 
