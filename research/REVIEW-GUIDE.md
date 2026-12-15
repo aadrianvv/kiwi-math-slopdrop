@@ -10,6 +10,8 @@
 
 [Exact completion for nonstationary algebraic ratios](lacunary-additive-complements/ALGEBRAIC.md): a separate bounded-ratio family, including arbitrary words of prime multipliers from a finite alphabet, with quantified perturbations and density-zero exceptional steps. Not a theorem for all bounded ratios.
 
+[Rare absorption and the conditional random hull](random-hull-mixed-gaussian/RARE-ABSORPTION.md): sharp containment probability at arbitrarily small positive scaled depth with local power-law densities, and a total-variation description of the whole conditioned cloud. This is unpinned, and gives no conditioning theorem at exactly zero depth.
+
 [The sharp scalar-threshold cost of an online spanning tree](online-mst-scalar-thresholds/PROOF.md): exact optimum among predictable common cutoffs, in both models, and a better unrestricted upper bound. The unrestricted convergence theorem is credited as prior, and its exact optimum is not evaluated here.
 
 [Covering a random cyclic set by one progression](random-cyclic-progression-covers/PROOF.md): the exact three-regime asymptotic for unit or nonunit steps, with an explicit critical curve. Only partial implications are claimed for unrestricted Bollobás–Janson–Riordan covers.
