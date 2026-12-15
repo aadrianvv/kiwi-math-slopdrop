@@ -618,3 +618,6 @@ results/discrete-geometry-and-tilings/r474-cubical-g-vector-embedded/PROOF.md	re
 results/number-theory-and-additive/r471-katai-styer-finite-support/PROOF.md	research/katai-styer-finite-support/PROOF.md	R471	Primary	R471	cd71a01b3b3be464ae9d1bf480a814fe0734bbdd
 projects/monadic-nip-orbits/MSO.md	research/labelled-orbit-spectrum/MSO.md	P25	Primary	R475	55f528eba38a3f50a70fe4f745dafa068d363d91
 projects/monadic-nip-orbits/RECOGNITION.md	research/labelled-orbit-spectrum/RECOGNITION.md	P25	Supplement		67ce2118d3b60c4c77d44170b5ae16db2f64bb97
+results/posets-and-topology/r477-simple-binary-constraints/PROOF.md	research/simple-binary-constraints/PROOF.md	R477	Primary	R477	6ab44e14db88c7d8e9c9b860faa321712033589e
+results/enumerative-combinatorics/r478-schur-plethysm-snp/PROOF.md	research/schur-plethysm-snp/PROOF.md	R478	Primary	R478	5af4677b660ebc8432c3d802dca9d6a256244a90
+results/analysis-probability-and-optimization/r476-borcea-extensive-operators/PROOF.md	research/borcea-extensive/PROOF.md	R476	Primary	R476	5e0fa594bee6de0f038c83eaa329e7541cf44caf
