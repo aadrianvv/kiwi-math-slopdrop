@@ -218,6 +218,24 @@ private lemma blockModel_triangleFree (j d : ℕ) (dPositive : 0 < d) : ¬ Trian
   (balancedBlocks_iff_noWitnesses (G := blockModel j d) dPositive
     (blockModel_regular j d)).mp (blockModel_balanced j d) |>.1
 
+
+/-- The canonical graph of exactly `k` disjoint copies of `K_{d,d}`.
+This publicly reuses the same model as the low-degree comparison. -/
+abbrev completeBalancedBlockFamily (k d : ℕ) : SimpleGraph (Fin k × (Fin d ⊕ Fin d)) :=
+  blockModel k d
+
+instance completeBalancedBlockFamilyDecidableAdj (k d : ℕ) :
+    DecidableRel (completeBalancedBlockFamily k d).Adj :=
+  blockModelDecidableAdj k d
+
+theorem completeBalancedBlockFamily_balanced (k d : ℕ) :
+    BalancedBipartiteBlocks (completeBalancedBlockFamily k d) d :=
+  blockModel_balanced k d
+
+theorem completeBalancedBlockFamily_regular (k d : ℕ) :
+    (completeBalancedBlockFamily k d).IsRegularOfDegree d :=
+  blockModel_regular k d
+
 end ReferenceGraph
 
 section Comparison

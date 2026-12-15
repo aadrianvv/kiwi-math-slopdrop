@@ -36,7 +36,9 @@ omit [Fintype V] in
 noncomputable def subsetIndependencePoly (A : Finset V) : ℚ[X] :=
   ∑ T ∈ eligibleSubsets G A, X ^ T.card
 
-private lemma coeff_subsetIndependencePoly_univ (t : ℕ) :
+/-- The coefficient of the entire actual independence polynomial is the
+finite count used by the residual-state argument. -/
+theorem coeff_subsetIndependencePoly_univ (t : ℕ) :
     (subsetIndependencePoly G univ).coeff t = (independentSetCount G t : ℚ) := by
   have fixedSize :
       (eligibleSubsets G univ).filter (fun T => t = T.card) = independentExtensions G ∅ t := by
