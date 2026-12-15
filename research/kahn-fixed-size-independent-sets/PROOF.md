@@ -135,3 +135,5 @@ This finishes the induction. At $S=\varnothing$ one has $m=x=n/2$, a lattice poi
 ## Equality and a finite replay
 
 The [rigidity companion](RIGIDITY.md) gives equality at every set size, with strictness for every nonextremal graph at sizes $4\le t\le n/2$, and explicit deficits in terms of local witnesses. Run `python3 check.py` from this folder for an optional exact replay of the envelope comparisons and selected small graph families. The analytic proof does not rely on those finite tests.
+
+The [edge-budget companion](EDGE-BUDGET.md) extends the same envelope to graphs with maximum degree at most $d$. It gives exact coefficientwise extremizers at edge budgets $kd^2$ and a sharp endpoint at budgets $da$. Its optional finite replay is `python3 check_edge_budget.py`.
