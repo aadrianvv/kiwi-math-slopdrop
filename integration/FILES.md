@@ -1180,3 +1180,15 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R474](../results/discrete-geometry-and-tilings/r474-cubical-g-vector-embedded/PROOF.md)
 
 - [`PROOF.md`](../results/discrete-geometry-and-tilings/r474-cubical-g-vector-embedded/PROOF.md) — Primary
+
+## [R476](../results/analysis-probability-and-optimization/r476-borcea-extensive-operators/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r476-borcea-extensive-operators/PROOF.md) — Primary
+
+## [R477](../results/posets-and-topology/r477-simple-binary-constraints/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/r477-simple-binary-constraints/PROOF.md) — Primary
+
+## [R478](../results/enumerative-combinatorics/r478-schur-plethysm-snp/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r478-schur-plethysm-snp/PROOF.md) — Primary
