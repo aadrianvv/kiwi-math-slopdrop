@@ -8,7 +8,7 @@
 
 [Exact additive complements under superlogarithmic ratio growth](lacunary-additive-complements/PROOF.md): gives an exact complement even with a density-zero exceptional set of indices, using a small-dimensional torus cell of prescribed index. This is a sufficient condition and does not cover every lacunary sequence.
 
-[Joint total-variation Gaussian approximation for random hulls](random-hull-mixed-gaussian/MIXED-TV.md): jointly treats volume and the independent face counts, with uniform covariance bounds over arbitrary bodies, Poisson or fixed-size samples. Builds on R191 and the scalar normal approximation in R285; does not count that scalar calculation as a separate contribution.
+[Joint total-variation Gaussian approximation for random hulls](random-hull-mixed-gaussian/MIXED-TV.md) · [smooth full covariance and rank](random-hull-mixed-gaussian/GRYGIEREK.md): jointly treats volume and the independent face counts, with uniform covariance bounds over arbitrary bodies, Poisson or fixed-size samples. Builds on R191 and the scalar normal approximation in R285; does not count that scalar calculation as a separate contribution.
 
 [Hierarchy and growth profiles of exact additive complements](exact-additive-complement-hierarchy/README.md): proves strictness at every arity and gives simultaneous prescribed slowly varying profiles, answering three questions of Kiss and Sándor. The two proofs are independent.
 

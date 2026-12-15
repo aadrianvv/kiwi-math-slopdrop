@@ -486,3 +486,5 @@ $t(s/t)^a k_a(x,y)=(t/q)^{1-a}(s/v(x))^a\ge1$. Apply (A2) to
 $\mathbf1_{W(t)}$, then Cauchy–Schwarz. Measurability here and for common
 caps of finite tuples follows by minimizing over directions, taking the
 least halfspace of each direction containing the tuple.
+
+For further background, [Ziegler, Theorem 3.3](https://arxiv.org/pdf/1709.02021#page=6) identifies the affine lattice of simplicial face vectors, and [§5, Proposition 5.4](https://arxiv.org/pdf/1709.02021#page=11) uses projective simplex-facet gluing. The abstract lattice and gluing operation are prior. The contribution here is the uniform simultaneous minorization of the continuous and lattice variables and the resulting total-variation bound. See the [smooth covariance companion](GRYGIEREK.md) for a separate theorem about all intrinsic volumes in the smooth Poisson model.
