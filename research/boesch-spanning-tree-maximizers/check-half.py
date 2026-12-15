@@ -1,7 +1,11 @@
 from itertools import product
 from math import comb
+from sys import argv
 from sympy import QQ as Q
 from sympy.polys.rings import ring
+
+assert argv[1:] in ([], ['--endpoint'])
+endpoint = argv[1:] == ['--endpoint']
 
 R, x, y = ring("x,y",Q)
 checks = 0
@@ -94,6 +98,8 @@ def coupled(lo,hi,rmin,s,h):
             F=R.from_dict({(i-e,j):v for (i,j),v in F.terms()})
         positive(F,open_left=(lo==0))
     b=score(1,0,0,0,0,0,0)
+    if endpoint and lo == 0:
+        b -= Q(1,1000)*d*r
     k=score(0,0,0,0,0,0,1)
     pos(b)
     pos(b+r*d*k)
