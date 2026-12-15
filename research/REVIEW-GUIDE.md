@@ -2,7 +2,7 @@
 
 ## December 15 follow-up
 
-[A Polish strong-Feller realization of the Aldous–Towsner limit](aldous-towsner-feller/PROOF.md): a canonical heat-row quotient with joint positive-time total-variation continuity and, in the Hilbert case, continuous densities and pointwise Chapman–Kolmogorov. A literal realization preserving all redundant labels is false. No path claim is included here.
+[A Polish strong-Feller realization of the Aldous–Towsner limit](aldous-towsner-feller/PROOF.md) · [càdlàg and quasi-left-continuous paths](aldous-towsner-feller/PATHS.md) · [noncompactness example](aldous-towsner-feller/NO-COMPACT.md): a canonical heat-row quotient with joint positive-time total-variation continuity and, in the Hilbert case, continuous densities and pointwise Chapman–Kolmogorov. A literal realization preserving all redundant labels is false, and compactness can fail. The path result uses the same topology.
 
 [A degree-uniform initial range in the Upper Matching Conjecture](upper-matching-catalan-range/PROOF.md): the complete-bipartite benchmark holds for every $d$ and $k\le 1+nd/(2(6d-5))$, and the formal coefficient bound also holds outside divisible orders. This is not a full resolution.
 
