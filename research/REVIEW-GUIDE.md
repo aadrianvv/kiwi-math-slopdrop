@@ -14,6 +14,8 @@
 
 [Lorentz’s complement bound below index one](lorentz-regular-variation/PROOF.md): for every unbounded regularly varying count of index below one, some set of that growth forces Lorentz’s logarithmic loss in every cofinite complement. This is worst-case sharp order, not a leading-constant claim or a prime-like result.
 
+[Continuum dual for critical Tesler profiles](tesler-critical-profiles/PROOF.md): estimates the logarithm of the count by a nonlocal functional and gives the fixed-shape limit, including nonflat comparable-to-quadratic profiles. R495’s flat and superquadratic results are prior within this repository.
+
 ## December 13–14 research round
 
 Selected drafts from the December 13–14 research round. This is a review queue, not a change to the repository's ranking or verification marks. Statements below are claims of the linked drafts, not claims of external verification. The companion files for one topic generally strengthen the same contribution.
