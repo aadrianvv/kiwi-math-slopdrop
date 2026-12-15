@@ -1,0 +1,7 @@
+# R193: the selected section is a lattice subspace
+
+This module proves the lattice-subspace assertion in [R193 §2, line 96](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/fbd11aa70792ef21f83c97d8dd8155b7314b6ed3/results/discrete-geometry-and-tilings/r193-sharp-discrete-slicing/PROOF.md#L96). The collision selection provides integer normals spanning \(W\). The theorem shows that the actual real central section \(W^\perp\) itself is spanned by integer vectors.
+
+Take the rational span of the given normal vectors. Coordinatewise casting keeps a rational basis independent over the reals and spans exactly \(W\). The rational orthogonal kernel therefore has dimension \(n-\dim_{\mathbb R}W\). For each vector of a rational kernel basis, multiply by the positive product of its coordinate denominators. The resulting integer vector belongs to \(W^\perp\). These vectors span the whole real kernel: their real span contains the original cast basis vectors by dividing by the same nonzero scalars, and the dimensions agree.
+
+`KiwiLean.R193SectionLattice.centralSection_latticeSpanned` applies directly to the existing normal-span witness `LatticeSpanned W`, with exactly the same `centralSection W`; the previous section dimension and counting inequality need no change. The proof does not assert that the selected generators are an integral basis of the saturated lattice. It does not derive either polar geometry estimate or prove the full upper bound.
