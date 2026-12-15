@@ -10,6 +10,8 @@
 
 [Joint total-variation Gaussian approximation for random hulls](random-hull-mixed-gaussian/MIXED-TV.md): jointly treats volume and the independent face counts, with uniform covariance bounds over arbitrary bodies, Poisson or fixed-size samples. Builds on R191 and the scalar normal approximation in R285; does not count that scalar calculation as a separate contribution.
 
+[Hierarchy and growth profiles of exact additive complements](exact-additive-complement-hierarchy/README.md): proves strictness at every arity and gives simultaneous prescribed slowly varying profiles, answering three questions of Kiss and Sándor. The two proofs are independent.
+
 ## December 13–14 research round
 
 Selected drafts from the December 13–14 research round. This is a review queue, not a change to the repository's ranking or verification marks. Statements below are claims of the linked drafts, not claims of external verification. The companion files for one topic generally strengthen the same contribution.
