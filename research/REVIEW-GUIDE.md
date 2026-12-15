@@ -8,6 +8,8 @@
 
 [Exact additive complements under superlogarithmic ratio growth](lacunary-additive-complements/PROOF.md): gives an exact complement even with a density-zero exceptional set of indices, using a small-dimensional torus cell of prescribed index. This is a sufficient condition and does not cover every lacunary sequence.
 
+[Joint total-variation Gaussian approximation for random hulls](random-hull-mixed-gaussian/MIXED-TV.md): jointly treats volume and the independent face counts, with uniform covariance bounds over arbitrary bodies, Poisson or fixed-size samples. Builds on R191 and the scalar normal approximation in R285; does not count that scalar calculation as a separate contribution.
+
 ## December 13–14 research round
 
 Selected drafts from the December 13–14 research round. This is a review queue, not a change to the repository's ranking or verification marks. Statements below are claims of the linked drafts, not claims of external verification. The companion files for one topic generally strengthen the same contribution.
