@@ -1398,3 +1398,43 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R531](../results/discrete-geometry-and-tilings/r531-busemann-petty-fourth-signed/PROOF.md)
 
 - [`PROOF.md`](../results/discrete-geometry-and-tilings/r531-busemann-petty-fourth-signed/PROOF.md) — Primary
+
+## [R532](../results/number-theory-and-additive/r532-katai-phong-floor-rigidity/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r532-katai-phong-floor-rigidity/PROOF.md) — Primary
+
+## [R533](../results/number-theory-and-additive/r533-katai-mean-shift/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r533-katai-mean-shift/PROOF.md) — Primary
+
+## [R534](../results/analysis-probability-and-optimization/r534-eremenko-single-crossing/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r534-eremenko-single-crossing/PROOF.md) — Primary
+
+## [R535](../results/discrete-geometry-and-tilings/r535-barany-elliptic-type/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r535-barany-elliptic-type/PROOF.md) — Primary
+
+## [R537](../results/number-theory-and-additive/r537-katai-prime-factor-words/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r537-katai-prime-factor-words/PROOF.md) — Primary
+
+## [R538](../results/analysis-probability-and-optimization/r538-lienard-infinite-paths/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r538-lienard-infinite-paths/PROOF.md) — Primary
+
+## [R539](../results/analysis-probability-and-optimization/r539-filipuk-halburd-infinite-paths/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r539-filipuk-halburd-infinite-paths/PROOF.md) — Primary
+
+## [R540](../results/analysis-probability-and-optimization/r540-brezis-critical-divergence/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r540-brezis-critical-divergence/PROOF.md) — Primary
+
+## [R541](../results/number-theory-and-additive/r541-gaussian-quadratic/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r541-gaussian-quadratic/PROOF.md) — Primary
+
+## [R542](../results/number-theory-and-additive/r542-erdos-squarefree-property-q/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r542-erdos-squarefree-property-q/PROOF.md) — Primary

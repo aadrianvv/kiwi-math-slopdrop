@@ -686,3 +686,13 @@ results/analysis-probability-and-optimization/r528-edrei-fuchs-residual/SINGLE-C
 results/analysis-probability-and-optimization/r529-percolation-fixed-ratio/FIXED-RATIO.md	research/percolation-polar-sets/FIXED-RATIO.md	R529	Primary	R529	e62e0b15013be4320a5397de99e967c0847c6468
 results/number-theory-and-additive/r530-multiplicative-exact-coincidences/PROOF.md	research/multiplicative-exact-coincidences/PROOF.md	R530	Primary	R530	c4904987d907b114930bba35853c7104cbcb216e
 results/discrete-geometry-and-tilings/r531-busemann-petty-fourth-signed/PROOF.md	research/busemann-petty-fourth/PROOF.md	R531	Primary	R531	c0b61acc6ca8ec399256ab48dfc64d0b73340a72
+results/number-theory-and-additive/r532-katai-phong-floor-rigidity/PROOF.md	research/katai-phong-floor-rigidity/PROOF.md	R532	Primary	R532	f3144fff472ec02774d7420a07e3d7c454bc54cc
+results/number-theory-and-additive/r533-katai-mean-shift/PROOF.md	research/katai-mean-shift/PROOF.md	R533	Primary	R533	ec9269b3f4077d21c54712ed582fb663de2e033f
+results/analysis-probability-and-optimization/r534-eremenko-single-crossing/PROOF.md	research/eremenko-single-crossing/PROOF.md	R534	Primary	R534	611cb440978ac6610b1803ae4fd2b6fd4a0ac90c
+results/discrete-geometry-and-tilings/r535-barany-elliptic-type/PROOF.md	research/barany-elliptic-type/PROOF.md	R535	Primary	R535	75275c74be5d4168cdf826410fc3ab2e01d663dd
+results/number-theory-and-additive/r537-katai-prime-factor-words/PROOF.md	research/katai-prime-factor-words/PROOF.md	R537	Primary	R537	4df7b6969adb2048650bbd023e6f697b601e052a
+results/analysis-probability-and-optimization/r538-lienard-infinite-paths/PROOF.md	research/lienard-infinite-paths/PROOF.md	R538	Primary	R538	76be7f4fbe4213c2c748c545bd8eaa12b33a74c9
+results/analysis-probability-and-optimization/r539-filipuk-halburd-infinite-paths/PROOF.md	research/filipuk-halburd-infinite-paths/PROOF.md	R539	Primary	R539	c24f6e834e9a4bc3160d74a5e14f5e5ed9fb230f
+results/analysis-probability-and-optimization/r540-brezis-critical-divergence/PROOF.md	research/brezis-critical-divergence/PROOF.md	R540	Primary	R540	fd182ac52965eadb13ba197f475cd76dac8d7aa8
+results/number-theory-and-additive/r541-gaussian-quadratic/PROOF.md	research/gaussian-quadratic/PROOF.md	R541	Primary	R541	963f4768a1614adb218cebb4a6e07f83988cb077
+results/number-theory-and-additive/r542-erdos-squarefree-property-q/PROOF.md	research/erdos-squarefree-property-q/PROOF.md	R542	Primary	R542	ad38346d4eb8a1a5d95c60da17f8b8796319cba8
