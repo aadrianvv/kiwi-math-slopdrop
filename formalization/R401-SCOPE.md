@@ -7,12 +7,14 @@ Ordinary Macaulay growth is supplied by a checked proof, not a hypothesis. The [
 From `formalization/`, with its existing pinned dependencies:
 
 ```sh
-lake build +KiwiLean.R401.GorensteinProjectionProved
+lake build +KiwiLean.R401.GorensteinProjectionProved +KiwiLean.R401.FixedCodimension
 lake env lean --stdin <<'EOF'
-import KiwiLean.R401.GorensteinProjectionProved
+import KiwiLean.R401.FixedCodimension
 #print axioms KiwiLean.R401.GorensteinProjectionProved.exact_two_entry_projection
 #print axioms KiwiLean.R401.GorensteinProjectionProved.simultaneous_endpoint_algebras
+#print axioms KiwiLean.R401.FixedCodimension.leastVector_isLeast
+#print axioms KiwiLean.R401.FixedCodimension.shortVector_classification_all_codimensions
 EOF
 ```
 
-The main statements use only `propext`, `Classical.choice`, and `Quot.sound`. The least-vector and degree-four/five applications follow from the main statements and Hilbert symmetry; this entry point does not separately expose those corollaries or the adjacent-drop results of §7.
+The main statements use only `propext`, `Classical.choice`, and `Quot.sound`. [The fixed-codimension entry point](KiwiLean/R401/FixedCodimension.lean) also proves the pointwise least vector for every positive codimension and socle degree at least two, and classifies the complete Hilbert vectors in socle degrees four and five. Those corollaries use only the same three standard axioms. The separate adjacent-drop results of §7 are not included.
