@@ -17,4 +17,4 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **85.** | [The sharp Busemann–Petty cone minimax in sufficiently large dimension](../../projects/busemann-petty-section-rigidity/SIXTH.md) | P31b | ⬜ | [✓](../../review/reports/r460.md#5-prior-work) |
 | **85.** | [The seventh Busemann–Petty minimum in large dimensions and its three-dimensional obstruction](../../projects/busemann-petty-section-rigidity/SEVENTH.md) | P31c | ⬜ | [✓](../../review/reports/r461.md#5-prior-work) |
 | **85.** | [The eighth Busemann–Petty problem in large dimensions and for block symmetries](../../projects/busemann-petty-section-rigidity/EIGHTH.md) | P31d | ⬜ | [✓](../../review/reports/r462.md#5-prior-work) |
-| **100.** | [A direct section-data volume bound at the sharp Sobolev order](../../projects/busemann-petty-section-rigidity/THIRD.md) | P31e | ⬜ | [✓](../../review/reports/r463.md#5-prior-work) |
+| **101.** | [A direct section-data volume bound at the sharp Sobolev order](../../projects/busemann-petty-section-rigidity/THIRD.md) | P31e | ⬜ | [✓](../../review/reports/r463.md#5-prior-work) |

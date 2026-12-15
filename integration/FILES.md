@@ -1162,3 +1162,19 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R470](../results/discrete-geometry-and-tilings/r470-cubical-long-h-positivity/PROOF.md)
 
 - [`PROOF.md`](../results/discrete-geometry-and-tilings/r470-cubical-long-h-positivity/PROOF.md) — Primary
+
+## [R471](../results/number-theory-and-additive/r471-katai-styer-finite-support/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r471-katai-styer-finite-support/PROOF.md) — Primary
+
+## [R472](../results/analysis-probability-and-optimization/r472-chenavier-small-voronoi-cells/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r472-chenavier-small-voronoi-cells/PROOF.md) — Primary
+
+## [R473](../results/analysis-probability-and-optimization/r473-fractional-sphere-stability/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r473-fractional-sphere-stability/PROOF.md) — Primary
+
+## [R474](../results/discrete-geometry-and-tilings/r474-cubical-g-vector-embedded/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r474-cubical-g-vector-embedded/PROOF.md) — Primary
