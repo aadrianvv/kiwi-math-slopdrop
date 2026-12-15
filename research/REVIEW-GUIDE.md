@@ -12,6 +12,8 @@
 
 [Hierarchy and growth profiles of exact additive complements](exact-additive-complement-hierarchy/README.md): proves strictness at every arity and gives simultaneous prescribed slowly varying profiles, answering three questions of Kiss and Sándor. The two proofs are independent.
 
+[Lorentz’s complement bound below index one](lorentz-regular-variation/PROOF.md): for every unbounded regularly varying count of index below one, some set of that growth forces Lorentz’s logarithmic loss in every cofinite complement. This is worst-case sharp order, not a leading-constant claim or a prime-like result.
+
 ## December 13–14 research round
 
 Selected drafts from the December 13–14 research round. This is a review queue, not a change to the repository's ranking or verification marks. Statements below are claims of the linked drafts, not claims of external verification. The companion files for one topic generally strengthen the same contribution.
