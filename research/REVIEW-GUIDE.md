@@ -439,3 +439,5 @@ Selected drafts from the December 13–14 research round. This is a review queue
 [The strict upper-bound companion](aldous-brightwell-coincidence/UPPER.md) pushes the limsup below the collision first-moment constant by local extension conflicts, without a numerical optimization or a limit theorem.
 
 [Sharp fast intrinsic-volume deficit powers](random-hull-intrinsic-deficit/FAST.md): at bounded eccentricity the fastest power is 2/(d−j+2), realized up to subpower factors by a fixed body for each intermediate j, in both random models and for floating bodies. The generic exponent limit set runs from the sharp slow to the sharp fast power. There is no constant-factor fast asymptotic or uniform lower bound independent of eccentricity.
+
+[The Lorentz-scale extension](variational-mean-curvature-trace/TRACE-LORENTZ.md) characterizes weak and intermediate integrability by a weighted normal difference quotient. It is an extension of the same curvature family, not a separate problem claim.
