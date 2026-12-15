@@ -10,7 +10,7 @@
 
 [Exact completion for nonstationary algebraic ratios](lacunary-additive-complements/ALGEBRAIC.md): a separate bounded-ratio family, including arbitrary words of prime multipliers from a finite alphabet, with quantified perturbations and density-zero exceptional steps. Not a theorem for all bounded ratios.
 
-[Rare absorption and the conditional random hull](random-hull-mixed-gaussian/RARE-ABSORPTION.md) · [conditional surface-area fluctuations](random-hull-mixed-gaussian/RARE-LP.md): sharp containment probability at arbitrarily small positive scaled depth with local power-law densities, and a total-variation description of the whole conditioned cloud. This is unpinned, and gives no conditioning theorem at exactly zero depth.
+[Rare absorption and the conditional random hull](random-hull-mixed-gaussian/RARE-ABSORPTION.md) · [conditional surface-area fluctuations](random-hull-mixed-gaussian/RARE-LP.md) · [moving-target crossover](random-hull-mixed-gaussian/MOVING-LP.md): sharp containment probability at arbitrarily small positive scaled depth with local power-law densities, and a total-variation description of the whole conditioned cloud. This is unpinned, and gives no conditioning theorem at exactly zero depth.
 
 [The sharp scalar-threshold cost of an online spanning tree](online-mst-scalar-thresholds/PROOF.md): exact optimum among predictable common cutoffs, in both models, and a better unrestricted upper bound. The unrestricted convergence theorem is credited as prior, and its exact optimum is not evaluated here.
 
