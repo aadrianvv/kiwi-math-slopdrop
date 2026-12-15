@@ -399,3 +399,5 @@ Selected drafts from the December 13–14 research round. This is a review queue
 [The only multiplicative scale for total renewal lifetime](thorisson-renewal-interval/MULTIPLICATIVE.md): without assuming a relative-age limit or regularity of the scaling function, convergence under any deterministic positive scale forces a regularly varying survival tail of index strictly between −1 and 0, and a scale asymptotic to a positive multiple of inspection time. This does not classify arbitrary affine centering.
 
 [Joint fixed-polytope laws with the Gaussian volume and face-count block](random-hull-intrinsic-deficit/GAUSSIAN.md): for uniform sampling, the non-Gaussian lower intrinsic-volume limits are asymptotically independent of the existing Gaussian block. This is joint weak convergence, not total variation for the augmented vector.
+
+[The larger near-critical Bayesian small-gap window](aldous-bayesian-laplacian/CRITICAL-LOCAL.md): a one-time annealed reversed-Gumbel point-process law with local mean-one centering across the full stated critical range, and two explicit centering corrections on a subrange. No conditional or joint-time law claimed.
