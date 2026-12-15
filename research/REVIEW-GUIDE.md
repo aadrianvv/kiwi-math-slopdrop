@@ -1,5 +1,11 @@
 # Research-branch review guide
 
+## December 15 follow-up
+
+[Bias laws for recursive separable increasing subsequences](recursive-separable-bias/README.md): stationary endpoint asymptotics and profiles, plus an independent finite-size critical-window theorem. No ranking change.
+
+## December 13–14 research round
+
 Selected drafts from the December 13–14 research round. This is a review queue, not a change to the repository's ranking or verification marks. Statements below are claims of the linked drafts, not claims of external verification. The companion files for one topic generally strengthen the same contribution.
 
 | Read first | What the draft claims | Scope or review priority |
