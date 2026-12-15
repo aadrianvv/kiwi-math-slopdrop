@@ -443,3 +443,5 @@ Selected drafts from the December 13–14 research round. This is a review queue
 [The Lorentz-scale extension](variational-mean-curvature-trace/TRACE-LORENTZ.md) characterizes weak and intermediate integrability by a weighted normal difference quotient. It is an extension of the same curvature family, not a separate problem claim.
 
 [The giant induced spectral-gap inference problem](aldous-giant-induced-gap/PROOF.md): a quantitative answer for the ordinary induced, unnormalized Laplacian version of Aldous's medium-time problem. A large empirically well-connected set certifies existence of a possibly different large true set, losing at most twice the discarded fraction and a universal gap factor apart from the confidence term. The inequality holds simultaneously for all observation times without bounded rates or degrees.
+
+[Aspect-ratio crossover](random-hull-intrinsic-deficit/ASPECT.md): allowing the body to vary with n changes the unrestricted infimum. For aspect bounds growing at least as a fixed positive power of n, the two competing deficit terms give matching orders. This is a companion to FAST, not a second answer to Bárány.
