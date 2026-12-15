@@ -2,20 +2,24 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 3** — 3 chapters.
+**Project rank 3** — 5 chapters.
 
 Wet-part bounds hold for every body. Fixed polytopes admit logarithmic expansions. Affine-area limits describe the joint covariance on the power scale, and face-count differences have equivalents in two classes.
+
+[Supporting notes, data and checks](../../integration/FILES.md#p19)
 
 A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
-| | **Tier 1. Signature results** (1) | | | |
+| | **Tier 1. Signature results** (3) | | | |
 | **6.** | [The Bárány–Reitzner wet-part variance conjecture in all dimensions](../../results/discrete-geometry-and-tilings/r191-barany-reitzner-variance/PROOF.md) | R191 | ⬜ | [✓](../../review/reports/r191.md#5-prior-work) |
+| **30.** | [Joint Gaussian approximation for random hulls, including unbounded log-concave laws](../../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LOG-CONCAVE.md) | R551 | ⬜ | [✓](../../review/reports/r551.md#5-prior-work) |
+| **33.** | [Sharp fastest intrinsic-volume approximation by random hulls](../../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/SECOND-LOG.md) | R550 | ⬜ | [✓](../../review/reports/r550.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (1) | | | |
-| **142.** | [Random hulls in fixed polytopes: flag-additive variances and full logarithmic expansions](../../results/discrete-geometry-and-tilings/r215-random-polytope-flag-expansions/PROOF.md) | R215 | ⬜ | [✓](../../review/reports/r215.md#5-prior-work) |
+| **152.** | [Random hulls in fixed polytopes: flag-additive variances and full logarithmic expansions](../../results/discrete-geometry-and-tilings/r215-random-polytope-flag-expansions/PROOF.md) | R215 | ⬜ | [✓](../../review/reports/r215.md#5-prior-work) |
 | | **Tier 4. Flagships** (1) | | | |
-| **224.** | [Affine-surface-area covariance and higher differences of expected face counts](../../results/discrete-geometry-and-tilings/r285-random-hull-affine-limits/PROOF.md) | R285 | ⬜ | [✓](../../review/reports/r285.md#5-prior-work) |
+| **234.** | [Affine-surface-area covariance and higher differences of expected face counts](../../results/discrete-geometry-and-tilings/r285-random-hull-affine-limits/PROOF.md) | R285 | ⬜ | [✓](../../review/reports/r285.md#5-prior-work) |
 
 ---
 

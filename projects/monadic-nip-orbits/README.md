@@ -13,9 +13,9 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 1. Signature results** (2) | | | |
-| **21.** | [Monadic NIP and exponential orbit growth](../../projects/monadic-nip-orbits/EXPONENTIAL.md) | P25a | ⬜ | [✓](../../review/reports/r407.md#5-prior-work) |
-| **33.** | [Labelled well-quasi-ordering for monadically NIP ages](../../projects/monadic-nip-orbits/UNBOUNDED.md) | P25b | ⬜ | [✓](../../review/reports/r408.md#5-prior-work) |
+| **22.** | [Monadic NIP and exponential orbit growth](../../projects/monadic-nip-orbits/EXPONENTIAL.md) | P25a | ⬜ | [✓](../../review/reports/r407.md#5-prior-work) |
+| **37.** | [Labelled well-quasi-ordering for monadically NIP ages](../../projects/monadic-nip-orbits/UNBOUNDED.md) | P25b | ⬜ | [✓](../../review/reports/r408.md#5-prior-work) |
 | | **Tier 2. Landmark results** (1) | | | |
-| **40.** | [A categorical Seese-type MSO dichotomy](../../projects/monadic-nip-orbits/MSO.md) | P25d | ⬜ | [✓](../../review/reports/r475.md#5-prior-work) |
+| **44.** | [A categorical Seese-type MSO dichotomy](../../projects/monadic-nip-orbits/MSO.md) | P25d | ⬜ | [✓](../../review/reports/r475.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (1) | | | |
-| **146.** | [Thomas finiteness for monadically NIP structures](../../projects/monadic-nip-orbits/MONADIC-THOMAS.md) | P25c | ⬜ | [✓](../../review/reports/r467.md#5-prior-work) |
+| **156.** | [Thomas finiteness for monadically NIP structures](../../projects/monadic-nip-orbits/MONADIC-THOMAS.md) | P25c | ⬜ | [✓](../../review/reports/r467.md#5-prior-work) |

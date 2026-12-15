@@ -81,3 +81,17 @@ exit	script	seconds	last_line
 0	results/analysis-probability-and-optimization/r503-manhattan-redner/check-score.js	0.1	Verified the score identities, symmetry and bound through 9 steps.
 0	results/posets-and-topology/r505-cameron-primitive-product/verify-primitive-product.py	1.3	size: 6 initial, pass-five, pass-six: 169911 3591 3
 0	results/algebra-and-coding/r514-codimension-three-lefschetz/check_quartic.py	0.1	  degree-7 rank (listed operators only) 15 forced cubic (3, 0, 0)
+0	results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/check.py	22.542	Regular graphs: 22966 independent exposure states: 620518
+0	results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/check_edge_budget.py	3.25	Endpoint constructions: 30
+0	results/graphs-and-algorithms/r552-upper-matching-catalan-range/check.py	11.727	All labeled d>=2 regular graphs n<=8: 46935 additional products: 630 local-test prefixes: 773161
+0	results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-internal-split.py	8.497	split bounds 532440
+0	results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-latin-tensor.js	0.274	[{"model":"S3","frac":0,"tens":864,"colour":42496,"spatial":23808,"point":35712,"fail":0},{"model":"intercalate","frac":192,"tens":864,"colour":42496,"spatial":
+0	results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-unrestricted-parity.js	1.975	{"lo":2,"hi":9,"cases":347480,"spatial":3012832,"pointed":6568356,"colorings":11742688,"failures":0,"omitted":718144}
+0	results/graphs-and-algorithms/r554-maximum-induced-expander/check-cubic-sdp.py	1.511	compressed k=128: H=32896, n has 32900 bits, all checks pass
+0	results/graphs-and-algorithms/r554-maximum-induced-expander/check-fast-peel.py	4.684	constant checks ok
+0	results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/check-half.py	1.172	5 log intervals and 183 positive certificates verified
+0	results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-half.py	13.059	All simultaneous-direction and Hamilton packing checks passed.
+0	results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-host.py	65.594	All regular-host replays passed.
+0	results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-regular-core.py	9.174	Regular simultaneous-direction core checks passed.
+0	results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-regular.py	32.578	All direct regular/co-regular graph replays passed.
+0	results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check.py	8.307	36 exact-cofactor replays passed

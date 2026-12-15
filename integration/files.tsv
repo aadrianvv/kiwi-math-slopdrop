@@ -704,3 +704,88 @@ results/posets-and-topology/r546-simon-stable-finite-weight-groups/PROOF.md	rese
 results/number-theory-and-additive/r545-erdos-squarefree-infinite-sums/INFINITE.md	research/erdos-1109-squarefree-sums/INFINITE.md	R545	Primary	R545	5fe36c4e78335253b536f04d8e8465b60513c780
 results/enumerative-combinatorics/r547-klivans-reiner-positivity/PARTIAL.md	research/klivans-reiner-positivity/PARTIAL.md	R547	Primary	R547	4dae6181f5fcb63e7f8e8865293da3f87f732489
 results/analysis-probability-and-optimization/r548-ruckle-accumulation-fixed/PROOF.md	research/ruckle-accumulation-fixed/PROOF.md	R548	Primary	R548	b60c524a46dfac4041628afe96a363b0df45f532
+results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/EDGE-BUDGET.md	research/kahn-fixed-size-independent-sets/EDGE-BUDGET.md	R549	Supporting		5bf46b4550b36b30cd523ea59d93b5e7ec86e336
+results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/PROOF.md	research/kahn-fixed-size-independent-sets/PROOF.md	R549	Primary	R549	8a06aa106eb981bc887234ce174bcf48d7b2c893
+results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/RIGIDITY.md	research/kahn-fixed-size-independent-sets/RIGIDITY.md	R549	Supporting		f6867c8f56077e1817e3e957c7ab6e2026d4c4ce
+results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/check.py	research/kahn-fixed-size-independent-sets/check.py	R549	Code		a2794e3dd9ffd37d0629cdf94d4dccdc6bc93154
+results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/check_edge_budget.py	research/kahn-fixed-size-independent-sets/check_edge_budget.py	R549	Code		5bde02b117eedad238274331bd75cfe4be178af4
+results/graphs-and-algorithms/r552-upper-matching-catalan-range/ABSOLUTE.md	research/upper-matching-catalan-range/ABSOLUTE.md	R552	Primary	R552	21f60336d12952db96942429e17e1b409cf8677a
+results/graphs-and-algorithms/r552-upper-matching-catalan-range/CUBIC.md	research/upper-matching-catalan-range/CUBIC.md	R552	Supporting		f8af66689c40d809fce8bb7faa21029a77ba1e6e
+results/graphs-and-algorithms/r552-upper-matching-catalan-range/LINEAR.md	research/upper-matching-catalan-range/LINEAR.md	R552	Supporting		73566693b4e07b2fc18a4d694c5adc9bcf2324e7
+results/graphs-and-algorithms/r552-upper-matching-catalan-range/PROOF.md	research/upper-matching-catalan-range/PROOF.md	R552	Supporting		48b7aa9522a91c18d99407736bb0cbd977182976
+results/graphs-and-algorithms/r552-upper-matching-catalan-range/QUADRATIC.md	research/upper-matching-catalan-range/QUADRATIC.md	R552	Supporting		56f441658b0f5fdce6d3d58f28611e717043e56b
+results/graphs-and-algorithms/r552-upper-matching-catalan-range/SPARSE.md	research/upper-matching-catalan-range/SPARSE.md	R552	Supporting		1861b94f520a8c1d119a6c5fb443920b66087da7
+results/graphs-and-algorithms/r552-upper-matching-catalan-range/TRANSFER.md	research/upper-matching-catalan-range/TRANSFER.md	R552	Supporting		79a96ac26cf61f202ddb8647266d43f6bbdacac4
+results/graphs-and-algorithms/r552-upper-matching-catalan-range/check.py	research/upper-matching-catalan-range/check.py	R552	Code		b63b8af113f673d59e1efde06ef372074f998b4f
+projects/random-convex-hulls/r551-random-hull-mixed-gaussian/DIRECT-D3.md	research/random-hull-mixed-gaussian/DIRECT-D3.md	P19	Supporting		5bf4db3d50b18191d97f29f6fbb29390c66421d4
+projects/random-convex-hulls/r551-random-hull-mixed-gaussian/GRYGIEREK.md	research/random-hull-mixed-gaussian/GRYGIEREK.md	P19	Supporting		c166dd484ad9511db09d8dd9b38adc988a03d999
+projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LOG-CONCAVE.md	research/random-hull-mixed-gaussian/LOG-CONCAVE.md	P19	Primary	R551	57fda534f6ffc4dd545ceec9d41ccc40d42d523e
+projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LP-PHASE.md	research/random-hull-mixed-gaussian/LP-PHASE.md	P19	Supporting		4d35ed00ab23ec7fa5aa1f439a4ee0c4da5edff3
+projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LP-PLANAR-BRIDGE.md	research/random-hull-mixed-gaussian/LP-PLANAR-BRIDGE.md	P19	Supporting		cab6e0d6dc4ef33de48d36c84d7359bbf5434f47
+projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LP-SURFACE.md	research/random-hull-mixed-gaussian/LP-SURFACE.md	P19	Supporting		2864858cb6d31b43fd087c70496ed09996f96b17
+projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LP-TANGENT.md	research/random-hull-mixed-gaussian/LP-TANGENT.md	P19	Supporting		9955300a4d8aad910b8131cc16ef141ef0cea87e
+projects/random-convex-hulls/r551-random-hull-mixed-gaussian/MINIMUM.md	research/random-hull-mixed-gaussian/MINIMUM.md	P19	Supporting		44c17d81652a6aa4a58d8639ffc856a0b59ec3a0
+projects/random-convex-hulls/r551-random-hull-mixed-gaussian/MIXED-TV.md	research/random-hull-mixed-gaussian/MIXED-TV.md	P19	Supporting		171fa1b3e28979bd4e75885f74180f8e1a82c620
+projects/random-convex-hulls/r551-random-hull-mixed-gaussian/MOVING-LP.md	research/random-hull-mixed-gaussian/MOVING-LP.md	P19	Supporting		9cd51f2365a89dadf17241862baa2c988929b3fc
+projects/random-convex-hulls/r551-random-hull-mixed-gaussian/RARE-ABSORPTION.md	research/random-hull-mixed-gaussian/RARE-ABSORPTION.md	P19	Supporting		283287fba95c1576c1a5122fe37be836b5b560ed
+projects/random-convex-hulls/r551-random-hull-mixed-gaussian/RARE-LP.md	research/random-hull-mixed-gaussian/RARE-LP.md	P19	Supporting		ecc00e687d69d56766c6da1257619c822a602266
+projects/random-convex-hulls/r551-random-hull-mixed-gaussian/SMOOTH-TV.md	research/random-hull-mixed-gaussian/SMOOTH-TV.md	P19	Supporting		c029b1fbf3c5189c5643caf4684f16ffba71824c
+projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/APOLLONIAN-SURFACE.md	research/random-hull-intrinsic-deficit/APOLLONIAN-SURFACE.md	P19	Supporting		128a8731b083b7e577bcd04fce4a6b5a38af592a
+projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/ASPECT.md	research/random-hull-intrinsic-deficit/ASPECT.md	P19	Supporting		244fa22fba1a1c222b42f93ef214ee1413475207
+projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/CRITICAL-LOG.md	research/random-hull-intrinsic-deficit/CRITICAL-LOG.md	P19	Supporting		c35a9d1f5bb652e37b992048b5b0ca2f11104a19
+projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/FAST.md	research/random-hull-intrinsic-deficit/FAST.md	P19	Supporting		73cdc2963242ff1b776ee0a9278f0af8c86931d4
+projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/FULL-LOG.md	research/random-hull-intrinsic-deficit/FULL-LOG.md	P19	Supporting		c4af61797ceb3a7d76b3954cfb6c21b8444f7c36
+projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/GAUSSIAN.md	research/random-hull-intrinsic-deficit/GAUSSIAN.md	P19	Supporting		c70c9d54e3d738c4df462041749f745e221d1b42
+projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/MODERATE.md	research/random-hull-intrinsic-deficit/MODERATE.md	P19	Supporting		329f941c26ca57fdf65805d590ed689e6e3f8c79
+projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/POLYTOPE.md	research/random-hull-intrinsic-deficit/POLYTOPE.md	P19	Supporting		3b04b9f95c1fce168c1efa64b12baebf56dc3fe1
+projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/POWER.md	research/random-hull-intrinsic-deficit/POWER.md	P19	Supporting		ad1dd85e9201681070a8fb9fb362d2b896a00b44
+projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/PROOF.md	research/random-hull-intrinsic-deficit/PROOF.md	P19	Supporting		2b7ee23fad0c05748c2fb7a72bf59ccf7dc6441b
+projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/RATE.md	research/random-hull-intrinsic-deficit/RATE.md	P19	Supporting		e7f66bb46e055512fa8ce2a2dc5df418c3ea814b
+projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/SECOND-LOG.md	research/random-hull-intrinsic-deficit/SECOND-LOG.md	P19	Primary	R550	dd862dcae131259f8bacb587d5d526114b77eb18
+projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/TAIL.md	research/random-hull-intrinsic-deficit/TAIL.md	P19	Supporting		c4791e0f12df25966095d0b7988ddd557f27eaac
+projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/VARIANCE-ENTROPY.md	research/random-hull-intrinsic-deficit/VARIANCE-ENTROPY.md	P19	Supporting		7080a117503f3188439b68c41eae8f978df3b15d
+projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/VARIANCE-FAST.md	research/random-hull-intrinsic-deficit/VARIANCE-FAST.md	P19	Supporting		4af23853b9086c051ae2764a295a9d6d687b6ddb
+projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/VARIANCE-LOG.md	research/random-hull-intrinsic-deficit/VARIANCE-LOG.md	P19	Supporting		03213597ddc58ad90fefe20b04c620d46734eff5
+projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/VARIANCE.md	research/random-hull-intrinsic-deficit/VARIANCE.md	P19	Supporting		7dec4a79ada3e60161ff3e0acb8a6ef3bf17f963
+projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/ZONOID-LOWER.md	research/random-hull-intrinsic-deficit/ZONOID-LOWER.md	P19	Supporting		2fb63b97d9d7536ecdb52cdf4affdcb4b476d6e9
+results/number-theory-and-additive/r553-random-cyclic-progression-covers/ABOVE-SQUARE.md	research/random-cyclic-progression-covers/ABOVE-SQUARE.md	R553	Supporting		78beed4603a6b376c1450c6c67934af716f00bbe
+results/number-theory-and-additive/r553-random-cyclic-progression-covers/FINITE-GROUPS.md	research/random-cyclic-progression-covers/FINITE-GROUPS.md	R553	Supporting		0505347a8ef09789029adf025c53c55b40df9819
+results/number-theory-and-additive/r553-random-cyclic-progression-covers/INTERNAL-SPLIT.md	research/random-cyclic-progression-covers/INTERNAL-SPLIT.md	R553	Supporting		267871410201adfc02b142dc85c4bf008f144986
+results/number-theory-and-additive/r553-random-cyclic-progression-covers/LATIN.md	research/random-cyclic-progression-covers/LATIN.md	R553	Supporting		fb489cc2b262e957f8131da7f6b349b731cea699
+results/number-theory-and-additive/r553-random-cyclic-progression-covers/PROOF.md	research/random-cyclic-progression-covers/PROOF.md	R553	Supporting		439c7c21910a93e67667725e6f54e234c10526bc
+results/number-theory-and-additive/r553-random-cyclic-progression-covers/SHARP-COVERAGE.md	research/random-cyclic-progression-covers/SHARP-COVERAGE.md	R553	Primary	R553	92ed5d0cfa761324a0dcd11f73c2ceb45318eeb1
+results/number-theory-and-additive/r553-random-cyclic-progression-covers/UNRESTRICTED.md	research/random-cyclic-progression-covers/UNRESTRICTED.md	R553	Supporting		2dca7a557637070f0b7b8b4f44669a613ced263c
+results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-internal-split.py	research/random-cyclic-progression-covers/check-internal-split.py	R553	Code		20225bc677fd72922667fa72cdf62b799abf6735
+results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-latin-tensor.js	research/random-cyclic-progression-covers/check-latin-tensor.js	R553	Code		267e2eaccab28628b3bfb0ef2f74f0cabfdd355e
+results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-unrestricted-parity.js	research/random-cyclic-progression-covers/check-unrestricted-parity.js	R553	Code		9a6b8047ea40a140e01e13c43ba85a7756be2166
+results/graphs-and-algorithms/r554-maximum-induced-expander/BIT-ROUNDING.md	research/maximum-induced-expander/BIT-ROUNDING.md	R554	Supporting		6fca7205d05c5d3a70b07e3055abc05207bdaef6
+results/graphs-and-algorithms/r554-maximum-induced-expander/CAPACITIES.md	research/maximum-induced-expander/CAPACITIES.md	R554	Supporting		ab2461a3872ae6e6e293c089c714029eadfefe72
+results/graphs-and-algorithms/r554-maximum-induced-expander/CUBIC-SDP.md	research/maximum-induced-expander/CUBIC-SDP.md	R554	Supporting		a7b304d9cdaeb1d3bf2d5d7f670ec30f6215b150
+results/graphs-and-algorithms/r554-maximum-induced-expander/FAST-PEEL.md	research/maximum-induced-expander/FAST-PEEL.md	R554	Supporting		22ac770ef09544b9c6d09fdc7aa894a7934d183c
+results/graphs-and-algorithms/r554-maximum-induced-expander/FAST-SPECTRAL.md	research/maximum-induced-expander/FAST-SPECTRAL.md	R554	Supporting		79400348749896e1fa6398c5493f0eeb8def1201
+results/graphs-and-algorithms/r554-maximum-induced-expander/PROOF.md	research/maximum-induced-expander/PROOF.md	R554	Supporting		3150139869290de3e960494c642055acca614ede
+results/graphs-and-algorithms/r554-maximum-induced-expander/SDP2-BOUNDARY.md	research/maximum-induced-expander/SDP2-BOUNDARY.md	R554	Supporting		bf29878282f86bc70b946a58f095056080408777
+results/graphs-and-algorithms/r554-maximum-induced-expander/SPECTRAL-BOUNDARY.md	research/maximum-induced-expander/SPECTRAL-BOUNDARY.md	R554	Primary	R554	84bd2f3d32ebda99d3ce4c70f23779d6df0c2e78
+results/graphs-and-algorithms/r554-maximum-induced-expander/SQRT-ROUNDING.md	research/maximum-induced-expander/SQRT-ROUNDING.md	R554	Supporting		6804e40b5d03f1ded17d6f3a2c95c08e18e616be
+results/graphs-and-algorithms/r554-maximum-induced-expander/check-cubic-sdp.py	research/maximum-induced-expander/check-cubic-sdp.py	R554	Code		3604069bbd8461fc0d2e943dabadfc4d5084bc69
+results/graphs-and-algorithms/r554-maximum-induced-expander/check-fast-peel.py	research/maximum-induced-expander/check-fast-peel.py	R554	Code		e76bd48ef31f7cdca44ce20e8532a31f1ddc8f32
+results/number-theory-and-additive/r555-lorentz-regular-variation/PROOF.md	research/lorentz-regular-variation/PROOF.md	R555	Primary	R555	c853982ca10e35840ed92c07d1a102e80a3ab642
+results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/BELOW.md	research/boesch-spanning-tree-maximizers/BELOW.md	R556	Primary	R556	c5101f9625ca36638c4bea1c371e58925c891d11
+results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/CUTOFF.md	research/boesch-spanning-tree-maximizers/CUTOFF.md	R556	Supporting		a7e7f99b05a19e417e6ae3dcccd86b9caff320c6
+results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/DENSE.md	research/boesch-spanning-tree-maximizers/DENSE.md	R556	Supporting		4ce820e3d550cfebd64e04c4a8e6437f5f31612a
+results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/ENDPOINT.md	research/boesch-spanning-tree-maximizers/ENDPOINT.md	R556	Supporting		2775d3efb475d88ac17f268f7fcebff79a51d5c3
+results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/HALF-REPLAY.md	research/boesch-spanning-tree-maximizers/HALF-REPLAY.md	R556	Supporting		d3458f527f0a03b8aa3e601e7d0a0e8276c5c2f7
+results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/HALF.md	research/boesch-spanning-tree-maximizers/HALF.md	R556	Supporting		167840879038cd0078c50ee494b28377dee6a3c0
+results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/SPARSE.md	research/boesch-spanning-tree-maximizers/SPARSE.md	R556	Supporting		b179bb7b87ed9c0894d36d3d79747e448a2c2d48
+results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/check-half.py	research/boesch-spanning-tree-maximizers/check-half.py	R556	Code		3c91894c3f66b889adea91f55e6bd74fa42ebc29
+results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/HALF-EXPONENT.md	research/hamilton-deletion-tree-spectra/HALF-EXPONENT.md	R557	Primary	R557	6ed48da6584b4164b6934f33d0e4c50da6a6d910
+results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/PROOF.md	research/hamilton-deletion-tree-spectra/PROOF.md	R557	Supporting		b9e4b7dc4ffb473962515c5252c1cbe2f958c640
+results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/REGULAR-ADDENDUM.md	research/hamilton-deletion-tree-spectra/REGULAR-ADDENDUM.md	R557	Supporting		c02a34639050b0e0998efcd4d9544e8fe4a49b8d
+results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/REGULAR-HOSTS.md	research/hamilton-deletion-tree-spectra/REGULAR-HOSTS.md	R557	Supporting		f6bd1a2cf7573a597217188773f3518ea6ae2b93
+results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/REGULAR.md	research/hamilton-deletion-tree-spectra/REGULAR.md	R557	Supporting		051a9ad023823f13b015e401007c91804d2ef48a
+results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-half.py	research/hamilton-deletion-tree-spectra/check-half.py	R557	Code		676c785eeb797123ebdcd15b8bb8c79ea6d21cfd
+results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-host.py	research/hamilton-deletion-tree-spectra/check-host.py	R557	Code		13e55213e4daf62d7519c90f48f1cc2b3bf791f9
+results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-regular-core.py	research/hamilton-deletion-tree-spectra/check-regular-core.py	R557	Code		33c6d8a8a1b7ba1c15a6bb799f2685cb0b38c139
+results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-regular.py	research/hamilton-deletion-tree-spectra/check-regular.py	R557	Code		40412f5737c243ac2a116dffe4cd75912eefe649
+results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check.py	research/hamilton-deletion-tree-spectra/check.py	R557	Code		21f8265513e87a8deda1a484bb108936de9f4224
+results/analysis-probability-and-optimization/r558-aldous-giant-induced-gap/PROOF.md	research/aldous-giant-induced-gap/PROOF.md	R558	Primary	R558	193222998120a4cf07575320844af52199908d48
