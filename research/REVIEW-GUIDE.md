@@ -4,6 +4,8 @@
 
 [Bias laws for recursive separable increasing subsequences](recursive-separable-bias/README.md): stationary endpoint asymptotics and profiles, plus an independent finite-size critical-window theorem. No ranking change.
 
+[Spanning-tree spectra from a single dense host](hamilton-deletion-tree-spectra/PROOF.md): improves the known lower exponent from one-quarter to one-third, even among graphs obtained by deleting Hamilton cycles from one host. These coefficients are lower bounds, not a sharp-order claim.
+
 ## December 13–14 research round
 
 Selected drafts from the December 13–14 research round. This is a review queue, not a change to the repository's ranking or verification marks. Statements below are claims of the linked drafts, not claims of external verification. The companion files for one topic generally strengthen the same contribution.
