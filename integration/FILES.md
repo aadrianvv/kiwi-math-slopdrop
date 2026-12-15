@@ -1369,3 +1369,32 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R524](../results/analysis-probability-and-optimization/r524-additive-bab-convergence/BAB.md)
 
 - [`BAB.md`](../results/analysis-probability-and-optimization/r524-additive-bab-convergence/BAB.md) — Primary
+
+## [R525](../results/discrete-geometry-and-tilings/r525-busemann-petty-fourth-ball/BALL.md)
+
+- [`BALL.md`](../results/discrete-geometry-and-tilings/r525-busemann-petty-fourth-ball/BALL.md) — Primary
+
+## [R526](../results/number-theory-and-additive/r526-katai-greedy-rigidity/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r526-katai-greedy-rigidity/PROOF.md) — Primary
+
+## [R527](../results/number-theory-and-additive/r527-relative-recurrence/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r527-relative-recurrence/PROOF.md) — Primary
+
+## [R528](../results/analysis-probability-and-optimization/r528-edrei-fuchs-residual/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r528-edrei-fuchs-residual/PROOF.md) — Primary
+- [`SINGLE-CROSSING.md`](../results/analysis-probability-and-optimization/r528-edrei-fuchs-residual/SINGLE-CROSSING.md) — Supplement
+
+## [R529](../results/analysis-probability-and-optimization/r529-percolation-fixed-ratio/FIXED-RATIO.md)
+
+- [`FIXED-RATIO.md`](../results/analysis-probability-and-optimization/r529-percolation-fixed-ratio/FIXED-RATIO.md) — Primary
+
+## [R530](../results/number-theory-and-additive/r530-multiplicative-exact-coincidences/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r530-multiplicative-exact-coincidences/PROOF.md) — Primary
+
+## [R531](../results/discrete-geometry-and-tilings/r531-busemann-petty-fourth-signed/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/r531-busemann-petty-fourth-signed/PROOF.md) — Primary
