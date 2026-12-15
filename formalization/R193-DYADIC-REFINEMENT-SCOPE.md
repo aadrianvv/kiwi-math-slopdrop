@@ -1,0 +1,11 @@
+# R193: dyadic refinement of short lattice vectors
+
+This module formalizes the counting argument behind the first inequality of [(5), R193 §2, lines 75–80](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/fbd11aa70792ef21f83c97d8dd8155b7314b6ed3/results/discrete-geometry-and-tilings/r193-sharp-discrete-slicing/PROOF.md#L75-L80). It is independent of the lower crosspolytope and the later collision-selection module.
+
+In a residue class modulo \(d=2^\ell\), subtract a fixed lattice point and divide the difference by \(d\) in \(\mathbb Z^n\). The division is exact. The classes modulo \(2d\) are exactly the parity classes of these normalized differences. For any real subspace \(V\) that contains the normalized vectors, set \(G=V\cap\mathbb Z^n\). The parity map factors through \(G/2G\); the latter has cardinal \(2^{\operatorname{rank}_{\mathbb Z}G}\). The proof uses an actual integral basis and independence after scalar extension to show that this rank is at most \(\dim_{\mathbb R}V\). It also proves that ambient coordinate congruence agrees with congruence in the saturated sublattice for two points in \(V\).
+
+If the original points lie in \(2R C\), with \(C\) symmetric and convex, each normalized difference lies in \((4R/2^\ell)C\). The proof uses the specific midpoint of the first unscaled point and the negative of the second. The per-level bound is multiplied over the levels. A modulus larger than all coordinate differences separates the finite set, so there is no assumption that the process terminates.
+
+`KiwiLean.R193Dyadic.exists_short_span_dyadic_count` gives the unconditional finite count in terms of actual short-span ranks. With the positive numbers \(a_i\) and their source rank-profile bound supplied, `short_lattice_count_le_minima_product` gives \(\#P\le\prod_i\max(1,8R/a_i)\). To rearrange the product, for each \(i\) take its last occupied level \(m\). There are at most \(m+1\) occupied levels, and \(a_i\le 4R/2^m\) gives \(2^{m+1}\le 8R/a_i\). No logarithm or probability argument is needed for this counting layer.
+
+This module does not supply the successive-minima rank profile, its initial-product estimate, or the sample-size lower bound. It does not prove the full moderate-volume branch, §3, or the full R193 upper theorem.
