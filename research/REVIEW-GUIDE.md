@@ -2,6 +2,8 @@
 
 ## December 15 follow-up
 
+[A degree-uniform initial range in the Upper Matching Conjecture](upper-matching-catalan-range/PROOF.md): the complete-bipartite benchmark holds for every $d$ and $k\le 1+nd/(2(6d-5))$, and the formal coefficient bound also holds outside divisible orders. This is not a full resolution.
+
 [Kahn’s fixed-size independent-set conjecture](kahn-fixed-size-independent-sets/PROOF.md): every set size, every $d$-regular graph on $n$ vertices with $2d\mid n$. Removes the degree-dependent size cutoff, not the divisibility condition. The proof is coefficientwise; it does not address matchings.
 
 [Bias laws for recursive separable increasing subsequences](recursive-separable-bias/README.md): stationary endpoint asymptotics and profiles, plus an independent finite-size critical-window theorem. No ranking change.
