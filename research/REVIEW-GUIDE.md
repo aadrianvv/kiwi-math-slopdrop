@@ -2,6 +2,8 @@
 
 ## December 15 follow-up
 
+[Kahn’s fixed-size independent-set conjecture](kahn-fixed-size-independent-sets/PROOF.md): every set size, every $d$-regular graph on $n$ vertices with $2d\mid n$. Removes the degree-dependent size cutoff, not the divisibility condition. The proof is coefficientwise; it does not address matchings.
+
 [Bias laws for recursive separable increasing subsequences](recursive-separable-bias/README.md): stationary endpoint asymptotics and profiles, plus an independent finite-size critical-window theorem. No ranking change.
 
 [Spanning-tree spectra at coefficient one-half](hamilton-deletion-tree-spectra/HALF-EXPONENT.md) · [one-cycle deletion](hamilton-deletion-tree-spectra/PROOF.md) · [growing regular degrees](hamilton-deletion-tree-spectra/REGULAR.md) · [regular host variants](hamilton-deletion-tree-spectra/REGULAR-HOSTS.md) · [regular coefficient one-sixth](hamilton-deletion-tree-spectra/REGULAR-ADDENDUM.md): improves the known leading lower coefficient from one-quarter to one-half, even in dense balanced bipartite graphs. The one-cycle result separately gives one-third; the half-exponent construction permits several edge-disjoint spanning cycles (paths at odd bipartite order). These coefficients are lower bounds, not a leading-constant claim. The regular companion has sharp log-count order $\Theta(n\log d)$ for growing degrees at most half the order.
