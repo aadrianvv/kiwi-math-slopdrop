@@ -401,3 +401,5 @@ Selected drafts from the December 13–14 research round. This is a review queue
 [Joint fixed-polytope laws with the Gaussian volume and face-count block](random-hull-intrinsic-deficit/GAUSSIAN.md): for uniform sampling, the non-Gaussian lower intrinsic-volume limits are asymptotically independent of the existing Gaussian block. This is joint weak convergence, not total variation for the augmented vector.
 
 [The larger near-critical Bayesian small-gap window](aldous-bayesian-laplacian/CRITICAL-LOCAL.md): a one-time annealed reversed-Gumbel point-process law with local mean-one centering across the full stated critical range, and two explicit centering corrections on a subrange. No conditional or joint-time law claimed.
+
+[Exact tails and sample moderate deviations for lower intrinsic volumes](random-hull-intrinsic-deficit/MODERATE.md): for fixed polytopes the joint deficits have an additive rate at every diverging sublinear speed. The [limiting-tail proof](random-hull-intrinsic-deficit/TAIL.md) specifies each variational constant and the unique conditioned face shape. No volume term or linear-speed claim.
