@@ -2,6 +2,8 @@
 
 ## December 15 follow-up
 
+[Sharp relaxation for a stopped-walk Metropolis target](stopped-metropolis-gap/PROOF.md): exact degree-only envelope for both gap conventions, sharp on large-girth finite Cayley graphs, answering the last item of Aldous’s 2009 question. The earlier nonmonotonicity and comparison counterexamples are credited separately.
+
 [A Polish strong-Feller realization of the Aldous–Towsner limit](aldous-towsner-feller/PROOF.md) · [càdlàg and quasi-left-continuous paths](aldous-towsner-feller/PATHS.md) · [noncompactness example](aldous-towsner-feller/NO-COMPACT.md): a canonical heat-row quotient with joint positive-time total-variation continuity and, in the Hilbert case, continuous densities and pointwise Chapman–Kolmogorov. A literal realization preserving all redundant labels is false, and compactness can fail. The path result uses the same topology.
 
 [Maximum mean width at fixed circumradius for $d+1$ generators](joos-langi-mean-width/PROOF.md): sharp weighted bound and exact hexagon-times-cube extremizer in every dimension. The new range is $d\ge3$ for Joós–Lángi Problem 2 with $k=1$ only; the fixed-volume and fixed-width problems are credited to prior work.
