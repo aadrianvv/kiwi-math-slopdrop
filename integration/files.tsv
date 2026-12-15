@@ -624,3 +624,7 @@ results/analysis-probability-and-optimization/r476-borcea-extensive-operators/PR
 results/analysis-probability-and-optimization/r479-topological-stability-samples/PROOF.md	research/topological-stability-samples/PROOF.md	R479	Primary	R479	d31b16087428e0baa7ebb0d24b7d0efeb182b087
 results/number-theory-and-additive/r480-weingartner-small-sieve/PROOF.md	research/weingartner-small-sieve/PROOF.md	R480	Primary	R480	936d8de2e0c6ac430e3c5a603c1550871a7c6784
 results/analysis-probability-and-optimization/r481-beurling-radial-cyclicity/PROOF.md	research/beurling-radial-cyclicity/PROOF.md	R481	Primary	R481	94709d86de895fdb339da77952f0428eb30e737f
+results/enumerative-combinatorics/r482-king-even-newell-littlewood/PROOF.md	research/king-even-newell-littlewood/PROOF.md	R482	Primary	R482	e53ea009e12580d2ed550440ebbca846e6787351
+results/posets-and-topology/r483-lachlan-cores-over-equality/PROOF.md	research/lachlan-cores-over-equality/PROOF.md	R483	Primary	R483	3ddc750675896906d4880a8c72f6b7926f61cd4a
+results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/PROOF.md	research/sharp-polar-zonoid/PROOF.md	R484	Primary	R484	560bb7f3a8c84473544f80a7b5aa4c6e6bfa6171
+results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/check_caps.py	research/sharp-polar-zonoid/check_caps.py	R484	Code		581ec9c771371c856a9b20217144879132f3849e

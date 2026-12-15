@@ -1569,3 +1569,8 @@ results/analysis-probability-and-optimization/r476-borcea-extensive-operators/PR
 results/analysis-probability-and-optimization/r479-topological-stability-samples/PROOF.md	3	../../../review/reports/r479.md	review/reports/r479.md
 results/number-theory-and-additive/r480-weingartner-small-sieve/PROOF.md	3	../../../review/reports/r480.md	review/reports/r480.md
 results/analysis-probability-and-optimization/r481-beurling-radial-cyclicity/PROOF.md	3	../../../review/reports/r481.md	review/reports/r481.md
+results/enumerative-combinatorics/r482-king-even-newell-littlewood/PROOF.md	3	../../../review/reports/r482.md	review/reports/r482.md
+results/enumerative-combinatorics/r482-king-even-newell-littlewood/PROOF.md	5	../../../review/reports/r482.md	review/reports/r482.md
+results/posets-and-topology/r483-lachlan-cores-over-equality/PROOF.md	3	../../../review/reports/r483.md	review/reports/r483.md
+results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/PROOF.md	3	../../../review/reports/r484.md	review/reports/r484.md
+results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/PROOF.md	5	check_caps.py	results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/check_caps.py
