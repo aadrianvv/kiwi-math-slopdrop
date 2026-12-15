@@ -670,3 +670,11 @@ results/algebra-and-coding/r514-codimension-three-lefschetz/check_quartic.py	res
 results/algebra-and-coding/r514-codimension-three-lefschetz/check_quartic.out	research/codimension-three-lefschetz/check_quartic.out	R514	Supplement		898445a3ec61d1d933f80bdd27fb259ef95071d0
 results/number-theory-and-additive/r516-katai-digit-prime-means/PROOF.md	research/katai-digit-prime-means/PROOF.md	R516	Primary	R516	589a2d1acc0c667b0970c3c7c9085ed179532332
 results/analysis-probability-and-optimization/r517-turan-hermite-strip/PROOF.md	research/turan-hermite-strip/PROOF.md	R517	Primary	R517	42bc09baf490ce8d2ef336643fef6064763e7ab3
+results/discrete-geometry-and-tilings/r515-busemann-petty-tenth-random/RANDOM.md	research/busemann-petty-tenth/RANDOM.md	R515	Primary	R515	2fbbd2028c279c9b8af45d1a6f0e3e8e910db451
+results/analysis-probability-and-optimization/r518-hayman-algebroid/PROOF.md	research/hayman-algebroid/PROOF.md	R518	Primary	R518	2aa1eedf627de9194fe6f3fc316778a917f55c0c
+results/analysis-probability-and-optimization/r519-empire-rate-nonmonotonicity/PROOF.md	research/empire-rate-nonmonotonicity/PROOF.md	R519	Primary	R519	0dc345851ea0815b3a9289bc7bf49d5559488462
+results/enumerative-combinatorics/r520-hive-motion-lattices/PROOF.md	research/hive-motion-lattices/PROOF.md	R520	Primary	R520	b00b6883606ad978040249f8508842ede8c23553
+results/number-theory-and-additive/r521-katai-subbarao-torus/PROOF.md	research/katai-subbarao-torus/PROOF.md	R521	Primary	R521	0d900d86646726cada2689a3a45bb55830e66b34
+results/analysis-probability-and-optimization/r523-diamond-joint-markov/PROOF.md	research/diamond-joint-markov/PROOF.md	R523	Primary	R523	eb7b8a4fb38cd0e2c921ecc44c2dfa2844ee52fb
+results/analysis-probability-and-optimization/r522-bojanov-chebyshev-cell/PROOF.md	research/bojanov-chebyshev-cell/PROOF.md	R522	Primary	R522	77637417a1f355f194bacaed0f1ecec8061d50e5
+results/analysis-probability-and-optimization/r524-additive-bab-convergence/BAB.md	research/fa1f-ergodicity/BAB.md	R524	Primary	R524	8f5bbd48759af9b3ded9a539531494e5ad4bccc8

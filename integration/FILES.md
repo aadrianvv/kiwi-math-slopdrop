@@ -1330,6 +1330,10 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`check_quartic.out`](../results/algebra-and-coding/r514-codimension-three-lefschetz/check_quartic.out) — Supplement
 - [`check_quartic.py`](../results/algebra-and-coding/r514-codimension-three-lefschetz/check_quartic.py) — Code
 
+## [R515](../results/discrete-geometry-and-tilings/r515-busemann-petty-tenth-random/RANDOM.md)
+
+- [`RANDOM.md`](../results/discrete-geometry-and-tilings/r515-busemann-petty-tenth-random/RANDOM.md) — Primary
+
 ## [R516](../results/number-theory-and-additive/r516-katai-digit-prime-means/PROOF.md)
 
 - [`PROOF.md`](../results/number-theory-and-additive/r516-katai-digit-prime-means/PROOF.md) — Primary
@@ -1337,3 +1341,31 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R517](../results/analysis-probability-and-optimization/r517-turan-hermite-strip/PROOF.md)
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r517-turan-hermite-strip/PROOF.md) — Primary
+
+## [R518](../results/analysis-probability-and-optimization/r518-hayman-algebroid/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r518-hayman-algebroid/PROOF.md) — Primary
+
+## [R519](../results/analysis-probability-and-optimization/r519-empire-rate-nonmonotonicity/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r519-empire-rate-nonmonotonicity/PROOF.md) — Primary
+
+## [R520](../results/enumerative-combinatorics/r520-hive-motion-lattices/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r520-hive-motion-lattices/PROOF.md) — Primary
+
+## [R521](../results/number-theory-and-additive/r521-katai-subbarao-torus/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r521-katai-subbarao-torus/PROOF.md) — Primary
+
+## [R522](../results/analysis-probability-and-optimization/r522-bojanov-chebyshev-cell/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r522-bojanov-chebyshev-cell/PROOF.md) — Primary
+
+## [R523](../results/analysis-probability-and-optimization/r523-diamond-joint-markov/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r523-diamond-joint-markov/PROOF.md) — Primary
+
+## [R524](../results/analysis-probability-and-optimization/r524-additive-bab-convergence/BAB.md)
+
+- [`BAB.md`](../results/analysis-probability-and-optimization/r524-additive-bab-convergence/BAB.md) — Primary

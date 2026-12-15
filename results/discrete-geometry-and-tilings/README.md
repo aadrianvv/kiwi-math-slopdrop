@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**132 contributions** across all shelves, including 73 standalone results and 33 project chapters.
+**133 contributions** across all shelves, including 74 standalone results and 33 project chapters.
 
 A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
@@ -23,7 +23,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **66.** | [Fáry–Rédei outer symmetry: global order and sharp fixed-excess bounds](../../results/discrete-geometry-and-tilings/r415-fary-redei-outer-symmetry/PROOF.md) | R415 | ⬜ | [✓](../../review/reports/r415.md#5-prior-work) |
 | **67.** | [Every period sequence is realized by a convex rational polytope](../../results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md) | W3.7 | ✅ | [✓](../../review/reports/wave-3-7.md#5-prior-work) |
 | **73.** | [A uniform bound for quantitative lattice Helly numbers](../../projects/quantitative-helly-numbers/p9a-uniform-bound.md) | P9a | ✅ | [✓](../../review/reports/r005.md#5-prior-work) |
-| | **Tier 3. Distinguished results** (33) | | | |
+| | **Tier 3. Distinguished results** (34) | | | |
 | **83.** | [Quadratic facet growth for cubical spheres](../../results/discrete-geometry-and-tilings/r432-cubical-quadratic-facets/PROOF.md) | R432 | ⬜ | [✓](../../review/reports/r432.md#5-prior-work) |
 | **85.** | [Cubical h-positivity for facewise cube maps](../../results/discrete-geometry-and-tilings/r470-cubical-long-h-positivity/PROOF.md) | R470 | ⬜ | [✓](../../review/reports/r470.md#5-prior-work) |
 | **86.** | [Global convergence of the centroid-body iteration](../../self-posed/r294-centroid-body-iteration/PROOF.md) | R294 | ⬜ | [✓](../../review/reports/r294.md#5-prior-work) |
@@ -44,112 +44,113 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **117.** | [Generic strictness in the convex Turán problem and the converse for zonotopes](../../results/discrete-geometry-and-tilings/r205-generic-turan-convex-bodies/PROOF.md) | R205 | ⬜ | [✓](../../review/reports/r205.md#5-prior-work) |
 | **125.** | [Sylvester volume moments: sharp local simplex maximality and the high-moment theorem](../../results/discrete-geometry-and-tilings/r206-sylvester-volume-moments/PROOF.md) | R206 | ⬜ | [✓](../../review/reports/r206.md#5-prior-work) |
 | **127.** | [Meckes’s random-hull conjecture fails for ordinary simplexes](../../results/discrete-geometry-and-tilings/r278-meckes-random-hulls/PROOF.md) | R278 | ⬜ | [✓](../../review/reports/r278.md#5-prior-work) |
-| **134.** | [An injective extension of the intersection body operator](../../results/discrete-geometry-and-tilings/r304-injective-intersection-body-extension/PROOF.md) | R304 | ⬜ | [✓](../../review/reports/r304.md#5-prior-work) |
-| **135.** | [Kuperberg’s polar inner product with all the symmetries of the cube](../../results/discrete-geometry-and-tilings/r499-kuperberg-1-symmetric/PROOF.md) | R499 | ⬜ | [✓](../../review/reports/r499.md#5-prior-work) |
-| **141.** | [Random hulls in fixed polytopes: flag-additive variances and full logarithmic expansions](../../results/discrete-geometry-and-tilings/r215-random-polytope-flag-expansions/PROOF.md) | R215 | ⬜ | [✓](../../review/reports/r215.md#5-prior-work) |
-| **149.** | [Rogers’s section theorem for star bodies](../../results/discrete-geometry-and-tilings/r302-rogers-star-homothety/PROOF.md) | R302 | ⬜ | [✓](../../review/reports/r302.md#5-prior-work) |
-| **153.** | [Width and antipodal curvature ratios fail to determine bodies in every dimension above three](../../results/discrete-geometry-and-tilings/r301-kobayashi-width-ratio/PROOF.md) | R301 | ⬜ | [✓](../../review/reports/r301.md#5-prior-work) |
-| **155.** | [Nonnegative affine mean curvature characterizes maximality in three-space](../../results/discrete-geometry-and-tilings/r493-affine-mean-curvature-three/PROOF.md) | R493 | ⬜ | [✓](../../review/reports/r493.md#5-prior-work) |
-| **170.** | [A sharp projection-body lower bound for the leading Schneider–Janson coefficient](../../results/discrete-geometry-and-tilings/r498-schneider-janson-leading/PROOF.md) | R498 | ⬜ | [✓](../../review/reports/r498.md#5-prior-work) |
-| **179.** | [Jonasson’s strong difference-body inclusion fails in each dimension at least three](../../results/discrete-geometry-and-tilings/r494-jonasson-difference-body/PROOF.md) | R494 | ⬜ | [✓](../../review/reports/r494.md#5-prior-work) |
-| **186.** | [Optimal linear Cayley codimension and the width-one threshold](../../results/discrete-geometry-and-tilings/r202-linear-cayley-codimension/PROOF.md) | R202 | ⬜ | [✓](../../review/reports/r202.md#5-prior-work) |
-| **187.** | [Sharp projection inequalities with two excess generators](../../results/discrete-geometry-and-tilings/r496-brannen-two-excess/PROOF.md) | R496 | ⬜ | [✓](../../review/reports/r496.md#5-prior-work) |
-| **188.** | [The stretch–length exponent for Steiner networks is 3/4](../../projects/geometric-network-efficiency/stretch-length/PROOF.md) | P22a | ⬜ | [✓](../../review/reports/r247.md#5-prior-work) |
-| **197.** | [Cubical g-nonnegativity for cube-subcomplex homology spheres](../../results/discrete-geometry-and-tilings/r474-cubical-g-vector-embedded/PROOF.md) | R474 | ⬜ | [✓](../../review/reports/r474.md#5-prior-work) |
-| **201.** | [Generic failure of positive Crofton measures for Busemann hypersurface area](../../results/discrete-geometry-and-tilings/r204-generic-crofton/PROOF.md) | R204 | ⬜ | [✓](../../review/reports/r204.md#5-prior-work) |
+| **135.** | [An injective extension of the intersection body operator](../../results/discrete-geometry-and-tilings/r304-injective-intersection-body-extension/PROOF.md) | R304 | ⬜ | [✓](../../review/reports/r304.md#5-prior-work) |
+| **136.** | [Kuperberg’s polar inner product with all the symmetries of the cube](../../results/discrete-geometry-and-tilings/r499-kuperberg-1-symmetric/PROOF.md) | R499 | ⬜ | [✓](../../review/reports/r499.md#5-prior-work) |
+| **142.** | [Random hulls in fixed polytopes: flag-additive variances and full logarithmic expansions](../../results/discrete-geometry-and-tilings/r215-random-polytope-flag-expansions/PROOF.md) | R215 | ⬜ | [✓](../../review/reports/r215.md#5-prior-work) |
+| **150.** | [Rogers’s section theorem for star bodies](../../results/discrete-geometry-and-tilings/r302-rogers-star-homothety/PROOF.md) | R302 | ⬜ | [✓](../../review/reports/r302.md#5-prior-work) |
+| **154.** | [Width and antipodal curvature ratios fail to determine bodies in every dimension above three](../../results/discrete-geometry-and-tilings/r301-kobayashi-width-ratio/PROOF.md) | R301 | ⬜ | [✓](../../review/reports/r301.md#5-prior-work) |
+| **156.** | [Nonnegative affine mean curvature characterizes maximality in three-space](../../results/discrete-geometry-and-tilings/r493-affine-mean-curvature-three/PROOF.md) | R493 | ⬜ | [✓](../../review/reports/r493.md#5-prior-work) |
+| **171.** | [A sharp projection-body lower bound for the leading Schneider–Janson coefficient](../../results/discrete-geometry-and-tilings/r498-schneider-janson-leading/PROOF.md) | R498 | ⬜ | [✓](../../review/reports/r498.md#5-prior-work) |
+| **180.** | [Jonasson’s strong difference-body inclusion fails in each dimension at least three](../../results/discrete-geometry-and-tilings/r494-jonasson-difference-body/PROOF.md) | R494 | ⬜ | [✓](../../review/reports/r494.md#5-prior-work) |
+| **187.** | [Optimal linear Cayley codimension and the width-one threshold](../../results/discrete-geometry-and-tilings/r202-linear-cayley-codimension/PROOF.md) | R202 | ⬜ | [✓](../../review/reports/r202.md#5-prior-work) |
+| **188.** | [Sharp projection inequalities with two excess generators](../../results/discrete-geometry-and-tilings/r496-brannen-two-excess/PROOF.md) | R496 | ⬜ | [✓](../../review/reports/r496.md#5-prior-work) |
+| **189.** | [The stretch–length exponent for Steiner networks is 3/4](../../projects/geometric-network-efficiency/stretch-length/PROOF.md) | P22a | ⬜ | [✓](../../review/reports/r247.md#5-prior-work) |
+| **198.** | [Cubical g-nonnegativity for cube-subcomplex homology spheres](../../results/discrete-geometry-and-tilings/r474-cubical-g-vector-embedded/PROOF.md) | R474 | ⬜ | [✓](../../review/reports/r474.md#5-prior-work) |
+| **202.** | [Generic failure of positive Crofton measures for Busemann hypersurface area](../../results/discrete-geometry-and-tilings/r204-generic-crofton/PROOF.md) | R204 | ⬜ | [✓](../../review/reports/r204.md#5-prior-work) |
+| **203.** | [Exact Busemann–Hausdorff area contraction onto most planes of fixed codimension](../../results/discrete-geometry-and-tilings/r515-busemann-petty-tenth-random/RANDOM.md) | R515 | ⬜ | [✓](../../review/reports/r515.md#5-prior-work) |
 | | **Tier 4. Flagships** (25) | | | |
-| **209.** | [Kuperberg’s filled join: Hanner rigidity and the planar maximum](../../results/discrete-geometry-and-tilings/r238-kuperberg-filled-join/PROOF.md) | R238 | ⬜ | [✓](../../review/reports/r238.md#5-prior-work) |
-| **212.** | [A single Steiner symmetrization can enlarge polar volume in every direction](../../results/discrete-geometry-and-tilings/r276-steiner-polar-volume/PROOF.md) | R276 | ⬜ | [✓](../../review/reports/r276.md#5-prior-work) |
-| **217.** | [Sharp Wills coefficients and Ehrhart’s enclosing-box bound](../../results/discrete-geometry-and-tilings/r203-sharp-wills-coefficients/PROOF.md) | R203 | ⬜ | [✓](../../review/reports/r203.md#5-prior-work) |
-| **220.** | [Affine-surface-area covariance and higher differences of expected face counts](../../results/discrete-geometry-and-tilings/r285-random-hull-affine-limits/PROOF.md) | R285 | ⬜ | [✓](../../review/reports/r285.md#5-prior-work) |
-| **224.** | [Positive circuits from sign discrepancy: the Nill–Padrol conjecture](../../results/discrete-geometry-and-tilings/r237-nill-padrol-positive-circuits/PROOF.md) | R237 | ⬜ | [✓](../../review/reports/r237.md#5-prior-work) |
-| **225.** | [Shadow-system rigidity without primal-volume affinity](../../results/discrete-geometry-and-tilings/r277-shadow-system-rigidity/PROOF.md) | R277 | ⬜ | [✓](../../review/reports/r277.md#5-prior-work) |
-| **226.** | [Homothetic returns of intersection bodies with small relative displacement](../../partials/r306-homothetic-intersection-body-returns/PROOF.md) | R306 | ⬜ | [✓](../../review/reports/r306.md#5-prior-work) |
-| **233.** | [Sharp Ehrhart coefficient bounds for lattice zonotopes](../../results/discrete-geometry-and-tilings/r283-sharp-zonotope-ehrhart/PROOF.md) | R283 | ⬜ | [✓](../../review/reports/r283.md#5-prior-work) |
-| **239.** | [Sharp logarithmic volume growth at fixed Ehrhart degree](../../self-posed/r293-ehrhart-degree-volume/PROOF.md) | R293 | ⬜ | [✓](../../review/reports/r293.md#5-prior-work) |
-| **243.** | [Prime-group colorful partition theorem](../../projects/colorful-convex-partitions/02-prime-groups.md) | P1a | 🟡 | [✓](../../review/reports/p1a.md#5-prior-work) |
-| **257.** | [A nonsymmetric many-body Santaló inequality from spacelike graphs](../../self-posed/r317-spacelike-many-body/PROOF.md) | R317 | ⬜ | [✓](../../review/reports/r317.md#5-prior-work) |
-| **264.** | [The packing-minima transference conjecture fails at every interior index](../../results/discrete-geometry-and-tilings/r217-packing-minima-transference/PROOF.md) | R217 | ⬜ | [✓](../../review/reports/r217.md#5-prior-work) |
-| **271.** | [Which prescribed angles occur in spherical polygons?](../../results/discrete-geometry-and-tilings/r451-spherical-polygon-angles/PROOF.md) | R451 | ⬜ | [✓](../../review/reports/r451.md#5-prior-work) |
-| **271.** | [A star subbody with the ball’s central-section perimeters](../../results/discrete-geometry-and-tilings/r452-gardner-star-perimeters-lipschitz/PROOF.md) | R452 | ⬜ | [✓](../../review/reports/r452.md#5-prior-work) |
-| **274.** | [The route-efficiency frontier and Poisson β-skeletons](../../projects/geometric-network-efficiency/route-efficiency/PROOF.md) | P22c | ⬜ | [✓](../../review/reports/r249.md#5-prior-work) |
-| **280.** | [Sharp weight of Euclidean grid spanners](../../projects/geometric-network-efficiency/grid-spanners/PROOF.md) | P22b | ⬜ | [✓](../../review/reports/r248.md#5-prior-work) |
-| **281.** | [Six coplanar points on smooth manifolds in dimension five](../../projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) | P13a | ⚙️ | [✓](../../review/reports/r139.md#5-prior-work) |
-| **286.** | [Exact quantitative lattice Helly numbers for 2 ≤ k ≤ d + 1](../../projects/quantitative-helly-numbers/p9b-exact-small-counts.md) | P9b | ⬜ | [✓](../../review/reports/r050.md#5-prior-work) |
-| **293.** | [Kurylenko’s conjectures on thin lattice simplices](../../results/discrete-geometry-and-tilings/r316-kurylenko-thin-simplices/PROOF.md) | R316 | ⬜ | [✓](../../review/reports/r316.md#5-prior-work) |
-| **300.** | [Sublinear quantitative Helly bounds at finite planar Helly number](../../projects/quantitative-helly-numbers/p9d-planar-sets.md) | P9d | ⬜ | [✓](../../review/reports/r094.md#5-prior-work) |
-| **301.** | [The local Ehrhart polynomial of a lattice polytope of large width](../../results/discrete-geometry-and-tilings/wave-1-1-nill-local-ehrhart-proof/PROOF.md) | W1.1 | ✅ | [✓](../../review/reports/wave-1-1.md#5-prior-work) |
-| **310.** | [A logarithmic transition in the volume of Poisson zero cells](../../projects/high-dimensional-poisson-cells/p17a-zero-cell.md) | P17a | ⬜ | [✓](../../review/reports/r039.md#5-prior-work) |
-| **310.** | [A volume central limit theorem for the typical Poisson–Voronoi cell](../../projects/high-dimensional-poisson-cells/p17b-typical-cell.md) | P17b | ⬜ | [✓](../../review/reports/r070.md#5-prior-work) |
-| **316.** | [Gaussian and Tracy–Widom limits for Poisson cell shapes](../../projects/high-dimensional-poisson-cells/p17c-shape-fluctuations.md) | P17c | ⬜ | [✓](../../review/reports/r071.md#5-prior-work) |
-| **318.** | [The permutohedron uniquely optimizes Hilbert distortion](../../results/discrete-geometry-and-tilings/wave-36-5-permutohedron-optimal-euclidean-distortion/PROOF.md) | W36.5 | ✅ | [✓](../../review/reports/wave-36-5.md#5-prior-work) |
+| **211.** | [Kuperberg’s filled join: Hanner rigidity and the planar maximum](../../results/discrete-geometry-and-tilings/r238-kuperberg-filled-join/PROOF.md) | R238 | ⬜ | [✓](../../review/reports/r238.md#5-prior-work) |
+| **214.** | [A single Steiner symmetrization can enlarge polar volume in every direction](../../results/discrete-geometry-and-tilings/r276-steiner-polar-volume/PROOF.md) | R276 | ⬜ | [✓](../../review/reports/r276.md#5-prior-work) |
+| **219.** | [Sharp Wills coefficients and Ehrhart’s enclosing-box bound](../../results/discrete-geometry-and-tilings/r203-sharp-wills-coefficients/PROOF.md) | R203 | ⬜ | [✓](../../review/reports/r203.md#5-prior-work) |
+| **223.** | [Affine-surface-area covariance and higher differences of expected face counts](../../results/discrete-geometry-and-tilings/r285-random-hull-affine-limits/PROOF.md) | R285 | ⬜ | [✓](../../review/reports/r285.md#5-prior-work) |
+| **227.** | [Positive circuits from sign discrepancy: the Nill–Padrol conjecture](../../results/discrete-geometry-and-tilings/r237-nill-padrol-positive-circuits/PROOF.md) | R237 | ⬜ | [✓](../../review/reports/r237.md#5-prior-work) |
+| **228.** | [Shadow-system rigidity without primal-volume affinity](../../results/discrete-geometry-and-tilings/r277-shadow-system-rigidity/PROOF.md) | R277 | ⬜ | [✓](../../review/reports/r277.md#5-prior-work) |
+| **229.** | [Homothetic returns of intersection bodies with small relative displacement](../../partials/r306-homothetic-intersection-body-returns/PROOF.md) | R306 | ⬜ | [✓](../../review/reports/r306.md#5-prior-work) |
+| **236.** | [Sharp Ehrhart coefficient bounds for lattice zonotopes](../../results/discrete-geometry-and-tilings/r283-sharp-zonotope-ehrhart/PROOF.md) | R283 | ⬜ | [✓](../../review/reports/r283.md#5-prior-work) |
+| **244.** | [Sharp logarithmic volume growth at fixed Ehrhart degree](../../self-posed/r293-ehrhart-degree-volume/PROOF.md) | R293 | ⬜ | [✓](../../review/reports/r293.md#5-prior-work) |
+| **248.** | [Prime-group colorful partition theorem](../../projects/colorful-convex-partitions/02-prime-groups.md) | P1a | 🟡 | [✓](../../review/reports/p1a.md#5-prior-work) |
+| **263.** | [A nonsymmetric many-body Santaló inequality from spacelike graphs](../../self-posed/r317-spacelike-many-body/PROOF.md) | R317 | ⬜ | [✓](../../review/reports/r317.md#5-prior-work) |
+| **271.** | [The packing-minima transference conjecture fails at every interior index](../../results/discrete-geometry-and-tilings/r217-packing-minima-transference/PROOF.md) | R217 | ⬜ | [✓](../../review/reports/r217.md#5-prior-work) |
+| **279.** | [Which prescribed angles occur in spherical polygons?](../../results/discrete-geometry-and-tilings/r451-spherical-polygon-angles/PROOF.md) | R451 | ⬜ | [✓](../../review/reports/r451.md#5-prior-work) |
+| **279.** | [A star subbody with the ball’s central-section perimeters](../../results/discrete-geometry-and-tilings/r452-gardner-star-perimeters-lipschitz/PROOF.md) | R452 | ⬜ | [✓](../../review/reports/r452.md#5-prior-work) |
+| **282.** | [The route-efficiency frontier and Poisson β-skeletons](../../projects/geometric-network-efficiency/route-efficiency/PROOF.md) | P22c | ⬜ | [✓](../../review/reports/r249.md#5-prior-work) |
+| **288.** | [Sharp weight of Euclidean grid spanners](../../projects/geometric-network-efficiency/grid-spanners/PROOF.md) | P22b | ⬜ | [✓](../../review/reports/r248.md#5-prior-work) |
+| **289.** | [Six coplanar points on smooth manifolds in dimension five](../../projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) | P13a | ⚙️ | [✓](../../review/reports/r139.md#5-prior-work) |
+| **294.** | [Exact quantitative lattice Helly numbers for 2 ≤ k ≤ d + 1](../../projects/quantitative-helly-numbers/p9b-exact-small-counts.md) | P9b | ⬜ | [✓](../../review/reports/r050.md#5-prior-work) |
+| **301.** | [Kurylenko’s conjectures on thin lattice simplices](../../results/discrete-geometry-and-tilings/r316-kurylenko-thin-simplices/PROOF.md) | R316 | ⬜ | [✓](../../review/reports/r316.md#5-prior-work) |
+| **308.** | [Sublinear quantitative Helly bounds at finite planar Helly number](../../projects/quantitative-helly-numbers/p9d-planar-sets.md) | P9d | ⬜ | [✓](../../review/reports/r094.md#5-prior-work) |
+| **309.** | [The local Ehrhart polynomial of a lattice polytope of large width](../../results/discrete-geometry-and-tilings/wave-1-1-nill-local-ehrhart-proof/PROOF.md) | W1.1 | ✅ | [✓](../../review/reports/wave-1-1.md#5-prior-work) |
+| **318.** | [A logarithmic transition in the volume of Poisson zero cells](../../projects/high-dimensional-poisson-cells/p17a-zero-cell.md) | P17a | ⬜ | [✓](../../review/reports/r039.md#5-prior-work) |
+| **318.** | [A volume central limit theorem for the typical Poisson–Voronoi cell](../../projects/high-dimensional-poisson-cells/p17b-typical-cell.md) | P17b | ⬜ | [✓](../../review/reports/r070.md#5-prior-work) |
+| **324.** | [Gaussian and Tracy–Widom limits for Poisson cell shapes](../../projects/high-dimensional-poisson-cells/p17c-shape-fluctuations.md) | P17c | ⬜ | [✓](../../review/reports/r071.md#5-prior-work) |
+| **326.** | [The permutohedron uniquely optimizes Hilbert distortion](../../results/discrete-geometry-and-tilings/wave-36-5-permutohedron-optimal-euclidean-distortion/PROOF.md) | W36.5 | ✅ | [✓](../../review/reports/wave-36-5.md#5-prior-work) |
 | | **Tier 5. Major advances** (10) | | | |
-| **331.** | [The maximum size of a neighbourly code and its equality cases](../../results/discrete-geometry-and-tilings/r105-neighbourly-codes/PROOF.md) | R105 | ⬜ | - |
-| **348.** | [Exact minimum degree-six monomial covers for every n](../../results/discrete-geometry-and-tilings/audit-2-3-sextic-minimum-monomial-covers/PROOF.md) | A.2.3 | ✅ | [✓](../../review/reports/audit-2-3.md#5-prior-work) |
-| **356.** | [Sharp local coplanarity bounds at points of definite curvature](../../projects/coplanarity-on-smooth-manifolds/p13c-definite-curvature.md) | P13c | ⬜ | [✓](../../review/reports/r110.md#5-prior-work) |
-| **367.** | [Planar drawings can require arbitrarily many disjoint convex curves](../../results/discrete-geometry-and-tilings/wave-15-7-disjoint-convex-curve-support/PROOF.md) | W15.7 | ⚙️ | [✓](../../review/reports/wave-15-7.md#5-prior-work) |
-| **367.** | [Ku’s grid-density conjectures and a torus counterexample](../../results/discrete-geometry-and-tilings/wave-20-8-monochromatic-grid-density-conjectures/PROOF.md) | W20.8 | 🟡 | [✓](../../review/reports/wave-20-8.md#5-prior-work) |
-| **377.** | [Sharp simultaneous Ehrhart lower bounds in high dimensions](../../partials/audit-b10-tsuchiya-ehrhart-simultaneous-asymptotic/PROOF.md) | A.B10 | ⚙️ | [✓](../../review/reports/audit-b10.md#5-prior-work) |
-| **386.** | [Exact invariant triangulation denominator for two regular simplexes](../../results/discrete-geometry-and-tilings/wave-19-1-product-simplex-exact-triangulation-denominator/PROOF.md) | W19.1 | ✅ | [✓](../../review/reports/wave-19-1.md#5-prior-work) |
-| **395.** | [Composite group counts in three dimensions](../../projects/colorful-convex-partitions/README.md#theorem-register) | P1b | 🖥️ | [✓](../../review/reports/p1b.md#5-prior-work) |
-| **399.** | [Draft: Logarithmic counts of inequivalent convex lattice polygons](../../results/discrete-geometry-and-tilings/r326-arnold-lattice-polygon-constant/PROOF.md) | R326 | ⬜ | - |
-| **400.** | [Draft: Limit shapes of lattice zonotopes in arbitrary convex containers](../../results/discrete-geometry-and-tilings/r327-zonotope-limit-shape/PROOF.md) | R327 | ⬜ | - |
+| **339.** | [The maximum size of a neighbourly code and its equality cases](../../results/discrete-geometry-and-tilings/r105-neighbourly-codes/PROOF.md) | R105 | ⬜ | - |
+| **356.** | [Exact minimum degree-six monomial covers for every n](../../results/discrete-geometry-and-tilings/audit-2-3-sextic-minimum-monomial-covers/PROOF.md) | A.2.3 | ✅ | [✓](../../review/reports/audit-2-3.md#5-prior-work) |
+| **364.** | [Sharp local coplanarity bounds at points of definite curvature](../../projects/coplanarity-on-smooth-manifolds/p13c-definite-curvature.md) | P13c | ⬜ | [✓](../../review/reports/r110.md#5-prior-work) |
+| **375.** | [Planar drawings can require arbitrarily many disjoint convex curves](../../results/discrete-geometry-and-tilings/wave-15-7-disjoint-convex-curve-support/PROOF.md) | W15.7 | ⚙️ | [✓](../../review/reports/wave-15-7.md#5-prior-work) |
+| **375.** | [Ku’s grid-density conjectures and a torus counterexample](../../results/discrete-geometry-and-tilings/wave-20-8-monochromatic-grid-density-conjectures/PROOF.md) | W20.8 | 🟡 | [✓](../../review/reports/wave-20-8.md#5-prior-work) |
+| **385.** | [Sharp simultaneous Ehrhart lower bounds in high dimensions](../../partials/audit-b10-tsuchiya-ehrhart-simultaneous-asymptotic/PROOF.md) | A.B10 | ⚙️ | [✓](../../review/reports/audit-b10.md#5-prior-work) |
+| **394.** | [Exact invariant triangulation denominator for two regular simplexes](../../results/discrete-geometry-and-tilings/wave-19-1-product-simplex-exact-triangulation-denominator/PROOF.md) | W19.1 | ✅ | [✓](../../review/reports/wave-19-1.md#5-prior-work) |
+| **403.** | [Composite group counts in three dimensions](../../projects/colorful-convex-partitions/README.md#theorem-register) | P1b | 🖥️ | [✓](../../review/reports/p1b.md#5-prior-work) |
+| **407.** | [Draft: Logarithmic counts of inequivalent convex lattice polygons](../../results/discrete-geometry-and-tilings/r326-arnold-lattice-polygon-constant/PROOF.md) | R326 | ⬜ | - |
+| **408.** | [Draft: Limit shapes of lattice zonotopes in arbitrary convex containers](../../results/discrete-geometry-and-tilings/r327-zonotope-limit-shape/PROOF.md) | R327 | ⬜ | - |
 | | **Tier 6. Strong general results** (10) | | | |
-| **425.** | [Minimum clumsy-packing density for connected mixed palettes](../../results/discrete-geometry-and-tilings/audit-a4-connected-clumsy-palette-density/PROOF.md) | A.A4 | ✅ | [✓](../../review/reports/audit-a4.md#5-prior-work) |
-| **436.** | [Sharp simplex covering with collinear interior points and a weighted projection counterexample](../../results/discrete-geometry-and-tilings/r236-css-simplex-covering/PROOF.md) | R236 | ⬜ | [✓](../../review/reports/r236.md#5-prior-work) |
-| **438.** | [The escaping local limits of every Fermat spiral](../../results/discrete-geometry-and-tilings/wave-14-2-fermat-spiral-chabauty-limits/PROOF.md) | W14.2 | ⚙️ | [✓](../../review/reports/wave-14-2.md#5-prior-work) |
-| **443.** | [Clustered-majority theorem](../../projects/colorful-convex-partitions/01-clustered-majority.md) | P1d | ⚙️ | [✓](../../review/reports/p1d.md#5-prior-work) |
-| **457.** | [First-cut obstructions for colorful convex partitions](../../projects/colorful-convex-partitions/06-three-group-obstruction-and-dimension-lift.md) | P1c | 🖥️ | [✓](../../review/reports/p1c.md#5-prior-work) |
-| **465.** | [The exact six-point lattice Helly number in every dimension](../../projects/quantitative-helly-numbers/p9c-six-points.md) | P9c | 🖥️ | - |
-| **477.** | [Prime-power colorful partitions by splitting a color into digit packets](../../projects/colorful-convex-partitions/p1g-prime-power-partitions.md) | P1g | ⬜ | - |
-| **488.** | [Draft: Three congruent ellipsoids obstruct simultaneous lattice translation](../../results/discrete-geometry-and-tilings/r352-malikiosis-simultaneous-translations/PROOF.md) | R352 | ⬜ | - |
-| **497.** | [Draft: A finite rational construction of lattice completions](../../results/discrete-geometry-and-tilings/r362-codenotti-freyer-lattice-completion/PROOF.md) | R362 | ⬜ | - |
-| **498.** | [Partial draft: Universal lattice-point enlargements in the plane and finite bounds in higher dimensions](../../partials/r364-betke-wills-enlargements/PROOF.md) | R364 | ⬜ | - |
+| **433.** | [Minimum clumsy-packing density for connected mixed palettes](../../results/discrete-geometry-and-tilings/audit-a4-connected-clumsy-palette-density/PROOF.md) | A.A4 | ✅ | [✓](../../review/reports/audit-a4.md#5-prior-work) |
+| **444.** | [Sharp simplex covering with collinear interior points and a weighted projection counterexample](../../results/discrete-geometry-and-tilings/r236-css-simplex-covering/PROOF.md) | R236 | ⬜ | [✓](../../review/reports/r236.md#5-prior-work) |
+| **446.** | [The escaping local limits of every Fermat spiral](../../results/discrete-geometry-and-tilings/wave-14-2-fermat-spiral-chabauty-limits/PROOF.md) | W14.2 | ⚙️ | [✓](../../review/reports/wave-14-2.md#5-prior-work) |
+| **451.** | [Clustered-majority theorem](../../projects/colorful-convex-partitions/01-clustered-majority.md) | P1d | ⚙️ | [✓](../../review/reports/p1d.md#5-prior-work) |
+| **465.** | [First-cut obstructions for colorful convex partitions](../../projects/colorful-convex-partitions/06-three-group-obstruction-and-dimension-lift.md) | P1c | 🖥️ | [✓](../../review/reports/p1c.md#5-prior-work) |
+| **473.** | [The exact six-point lattice Helly number in every dimension](../../projects/quantitative-helly-numbers/p9c-six-points.md) | P9c | 🖥️ | - |
+| **485.** | [Prime-power colorful partitions by splitting a color into digit packets](../../projects/colorful-convex-partitions/p1g-prime-power-partitions.md) | P1g | ⬜ | - |
+| **496.** | [Draft: Three congruent ellipsoids obstruct simultaneous lattice translation](../../results/discrete-geometry-and-tilings/r352-malikiosis-simultaneous-translations/PROOF.md) | R352 | ⬜ | - |
+| **505.** | [Draft: A finite rational construction of lattice completions](../../results/discrete-geometry-and-tilings/r362-codenotti-freyer-lattice-completion/PROOF.md) | R362 | ⬜ | - |
+| **506.** | [Partial draft: Universal lattice-point enlargements in the plane and finite bounds in higher dimensions](../../partials/r364-betke-wills-enlargements/PROOF.md) | R364 | ⬜ | - |
 | | **Tier 7. Strong scoped advances** (7) | | | |
-| **507.** | [When the simplex bound for equilateral sets fails near two and four](../../partials/r170-equilateral-sets-near-two-and-four/PROOF.md) | R170 | ⬜ | - |
-| **519.** | [Monotone path lengths on any product of simplices are log-concave](../../results/discrete-geometry-and-tilings/wave-55-1-product-simplex-log-concavity/PROOF.md) | W55.1 | ⬜ | [✓](../../review/reports/wave-55-1.md#5-prior-work) |
-| **522.** | [A binary polytope whose Cartesian square saves an inequality](../../partials/r140-binary-extension-complexity/PROOF.md) | R140 | ⚙️ | - |
-| **537.** | [Partial draft: The weak Hilbert basis inequality in dimension three](../../partials/r351-weak-hilbert-basis-three/PROOF.md) | R351 | ⬜ | - |
-| **538.** | [Draft: Counterexamples to the Freyer–Henk lattice-translation bound in every dimension at least three](../../results/discrete-geometry-and-tilings/r368-freyer-henk-translation-counterexamples/PROOF.md) | R368 | ⬜ | - |
-| **542.** | [Partial draft: The exponential rate of mixed-integer centerpoint depth](../../partials/r273-oertel-mixed-centerpoint/PROOF.md) | R273 | ⬜ | - |
-| **544.** | [Draft: Facet counts of binary polytopes from ties in layer encodings](../../results/discrete-geometry-and-tilings/r373-zero-one-facet-binary-ties/PROOF.md) | R373 | ⬜ | - |
+| **515.** | [When the simplex bound for equilateral sets fails near two and four](../../partials/r170-equilateral-sets-near-two-and-four/PROOF.md) | R170 | ⬜ | - |
+| **527.** | [Monotone path lengths on any product of simplices are log-concave](../../results/discrete-geometry-and-tilings/wave-55-1-product-simplex-log-concavity/PROOF.md) | W55.1 | ⬜ | [✓](../../review/reports/wave-55-1.md#5-prior-work) |
+| **530.** | [A binary polytope whose Cartesian square saves an inequality](../../partials/r140-binary-extension-complexity/PROOF.md) | R140 | ⚙️ | - |
+| **545.** | [Partial draft: The weak Hilbert basis inequality in dimension three](../../partials/r351-weak-hilbert-basis-three/PROOF.md) | R351 | ⬜ | - |
+| **546.** | [Draft: Counterexamples to the Freyer–Henk lattice-translation bound in every dimension at least three](../../results/discrete-geometry-and-tilings/r368-freyer-henk-translation-counterexamples/PROOF.md) | R368 | ⬜ | - |
+| **550.** | [Partial draft: The exponential rate of mixed-integer centerpoint depth](../../partials/r273-oertel-mixed-centerpoint/PROOF.md) | R273 | ⬜ | - |
+| **552.** | [Draft: Facet counts of binary polytopes from ties in layer encodings](../../results/discrete-geometry-and-tilings/r373-zero-one-facet-binary-ties/PROOF.md) | R373 | ⬜ | - |
 | | **Tier 8. Strong specialized results** (10) | | | |
-| **562.** | [The exact spectrum of smooth unit-edge lattice polygons](../../results/discrete-geometry-and-tilings/wave-47-3-smooth-unit-edge-polygon-spectrum/PROOF.md) | W47.3 | 🖥️ | [✓](../../review/reports/wave-47-3.md#5-prior-work) |
-| **562.** | [Eventual unimodality for iterated pyramids](../../results/discrete-geometry-and-tilings/wave-55-2-iterated-pyramid-eventual-unimodality/PROOF.md) | W55.2 | ⬜ | [✓](../../review/reports/wave-55-2.md#5-prior-work) |
-| **568.** | [Four coplanar points are optimal in ambient dimension four](../../projects/coplanarity-on-smooth-manifolds/p13b-dimension-four.md) | P13b | ⚙️ | [✓](../../review/reports/r176.md#5-prior-work) |
-| **569.** | [A simplex–matrix bijection for the classical parking-function polytope](../../bijections-and-methods/wave-7-4-parking-function-simplex-matrix-bijection/PROOF.md) | W7.4 | ⬜ | [✓](../../review/reports/wave-7-4.md#5-prior-work) |
-| **572.** | [Regular polygons in centered polygonal grids](../../results/discrete-geometry-and-tilings/wave-52-6-centered-n-gon-regular-subpolygons/PROOF.md) | W52.6 | ⬜ | [✓](../../review/reports/wave-52-6.md#5-prior-work) |
-| **577.** | [Positivity tests for weighted Ehrhart series in corank one](../../partials/r174-weighted-ehrhart-series/PROOF.md) | R174 | ⚙️ | - |
-| **579.** | [Stock conditions, supercell rounding and bridge criteria](../../projects/colorful-convex-partitions/21-remainder-closure.md) | P1e | ⚙️ | [✓](../../review/reports/p1e.md#5-prior-work) |
-| **585.** | [The higher-dimensional Sylvester convex-position asymptotic](../../results/discrete-geometry-and-tilings/r321-barany-convex-position/PROOF.md) | R321 | ⬜ | [✓](../../review/reports/r321.md#5-prior-work) |
-| **586.** | [Draft: Spherical limit shapes for isotropic Poisson cells with many facets](../../results/discrete-geometry-and-tilings/r322-bonnet-poisson-cells/PROOF.md) | R322 | ⬜ | - |
-| **590.** | [Draft: Tverberg numbers in point-separable convexity spaces](../../results/discrete-geometry-and-tilings/r275-tverberg-s3/PROOF.md) | R275 | ⬜ | - |
+| **570.** | [The exact spectrum of smooth unit-edge lattice polygons](../../results/discrete-geometry-and-tilings/wave-47-3-smooth-unit-edge-polygon-spectrum/PROOF.md) | W47.3 | 🖥️ | [✓](../../review/reports/wave-47-3.md#5-prior-work) |
+| **570.** | [Eventual unimodality for iterated pyramids](../../results/discrete-geometry-and-tilings/wave-55-2-iterated-pyramid-eventual-unimodality/PROOF.md) | W55.2 | ⬜ | [✓](../../review/reports/wave-55-2.md#5-prior-work) |
+| **576.** | [Four coplanar points are optimal in ambient dimension four](../../projects/coplanarity-on-smooth-manifolds/p13b-dimension-four.md) | P13b | ⚙️ | [✓](../../review/reports/r176.md#5-prior-work) |
+| **577.** | [A simplex–matrix bijection for the classical parking-function polytope](../../bijections-and-methods/wave-7-4-parking-function-simplex-matrix-bijection/PROOF.md) | W7.4 | ⬜ | [✓](../../review/reports/wave-7-4.md#5-prior-work) |
+| **580.** | [Regular polygons in centered polygonal grids](../../results/discrete-geometry-and-tilings/wave-52-6-centered-n-gon-regular-subpolygons/PROOF.md) | W52.6 | ⬜ | [✓](../../review/reports/wave-52-6.md#5-prior-work) |
+| **585.** | [Positivity tests for weighted Ehrhart series in corank one](../../partials/r174-weighted-ehrhart-series/PROOF.md) | R174 | ⚙️ | - |
+| **587.** | [Stock conditions, supercell rounding and bridge criteria](../../projects/colorful-convex-partitions/21-remainder-closure.md) | P1e | ⚙️ | [✓](../../review/reports/p1e.md#5-prior-work) |
+| **593.** | [The higher-dimensional Sylvester convex-position asymptotic](../../results/discrete-geometry-and-tilings/r321-barany-convex-position/PROOF.md) | R321 | ⬜ | [✓](../../review/reports/r321.md#5-prior-work) |
+| **594.** | [Draft: Spherical limit shapes for isotropic Poisson cells with many facets](../../results/discrete-geometry-and-tilings/r322-bonnet-poisson-cells/PROOF.md) | R322 | ⬜ | - |
+| **598.** | [Draft: Tverberg numbers in point-separable convexity spaces](../../results/discrete-geometry-and-tilings/r275-tverberg-s3/PROOF.md) | R275 | ⬜ | - |
 | | **Tier 9. Substantial contributions** (9) | | | |
-| **599.** | [The sharp exponential rate of the two-path Manhattan determinant](../../partials/wave-43-6-manhattan-determinant-entropy/PROOF.md) | W43.6 | ⚙️ | [✓](../../review/reports/wave-43-6.md#5-prior-work) |
-| **602.** | [Exact planar line-cover numbers: dodecahedron 9, icosahedron 15](../../results/discrete-geometry-and-tilings/wave-58-3-platonic-line-cover-numbers/PROOF.md) | W58.3 | 🖥️ | [✓](../../review/reports/wave-58-3.md#5-prior-work) |
-| **605.** | [A logarithmic gain for avoiding affine and linear flats in grids](../../partials/r178-avoiding-flats-in-grids/PROOF.md) | R178 | ⬜ | - |
-| **612.** | [No finite-period Gaussian Ehrhart rule for odd-denominator squares](../../self-posed/wave-47-7-gaussian-square-no-finite-period/PROOF.md) | W47.7 | ⚙️ | [✓](../../review/reports/wave-47-7.md#5-prior-work) |
-| **616.** | [Which long diagonals force concurrence in a projective cube?](../../results/discrete-geometry-and-tilings/wave-45-7-cube-diagonal-concurrence/PROOF.md) | W45.7 | ⚙️ | [✓](../../review/reports/wave-45-7.md#5-prior-work) |
-| **622.** | [Minimum volume and second-dilation bounds for empty simplices](../../self-posed/wave-51-8-empty-simplex-second-dilate-minimum/PROOF.md) | W51.8 | ⚙️ | [✓](../../review/reports/wave-51-8.md#5-prior-work) |
-| **626.** | [The exact clumsy free packing number of every L-polyomino](../../results/discrete-geometry-and-tilings/wave-52-2-finite-free-l-classification/PROOF.md) | W52.2 | 🖥️ | [✓](../../review/reports/wave-52-2.md#5-prior-work) |
-| **626.** | [The exact clumsy free packing number of every T-polyomino](../../results/discrete-geometry-and-tilings/wave-52-3-finite-free-t-classification/PROOF.md) | W52.3 | 🖥️ | [✓](../../review/reports/wave-52-3.md#5-prior-work) |
-| **640.** | [Centrally symmetric three-polytope types without stationary volume product](../../results/discrete-geometry-and-tilings/r350-kuperberg-mahler-critical-points/PROOF.md) | R350 | ⬜ | [✓](../../review/reports/r350.md#5-prior-work) |
+| **607.** | [The sharp exponential rate of the two-path Manhattan determinant](../../partials/wave-43-6-manhattan-determinant-entropy/PROOF.md) | W43.6 | ⚙️ | [✓](../../review/reports/wave-43-6.md#5-prior-work) |
+| **610.** | [Exact planar line-cover numbers: dodecahedron 9, icosahedron 15](../../results/discrete-geometry-and-tilings/wave-58-3-platonic-line-cover-numbers/PROOF.md) | W58.3 | 🖥️ | [✓](../../review/reports/wave-58-3.md#5-prior-work) |
+| **613.** | [A logarithmic gain for avoiding affine and linear flats in grids](../../partials/r178-avoiding-flats-in-grids/PROOF.md) | R178 | ⬜ | - |
+| **620.** | [No finite-period Gaussian Ehrhart rule for odd-denominator squares](../../self-posed/wave-47-7-gaussian-square-no-finite-period/PROOF.md) | W47.7 | ⚙️ | [✓](../../review/reports/wave-47-7.md#5-prior-work) |
+| **624.** | [Which long diagonals force concurrence in a projective cube?](../../results/discrete-geometry-and-tilings/wave-45-7-cube-diagonal-concurrence/PROOF.md) | W45.7 | ⚙️ | [✓](../../review/reports/wave-45-7.md#5-prior-work) |
+| **630.** | [Minimum volume and second-dilation bounds for empty simplices](../../self-posed/wave-51-8-empty-simplex-second-dilate-minimum/PROOF.md) | W51.8 | ⚙️ | [✓](../../review/reports/wave-51-8.md#5-prior-work) |
+| **634.** | [The exact clumsy free packing number of every L-polyomino](../../results/discrete-geometry-and-tilings/wave-52-2-finite-free-l-classification/PROOF.md) | W52.2 | 🖥️ | [✓](../../review/reports/wave-52-2.md#5-prior-work) |
+| **634.** | [The exact clumsy free packing number of every T-polyomino](../../results/discrete-geometry-and-tilings/wave-52-3-finite-free-t-classification/PROOF.md) | W52.3 | 🖥️ | [✓](../../review/reports/wave-52-3.md#5-prior-work) |
+| **648.** | [Centrally symmetric three-polytope types without stationary volume product](../../results/discrete-geometry-and-tilings/r350-kuperberg-mahler-critical-points/PROOF.md) | R350 | ⬜ | [✓](../../review/reports/r350.md#5-prior-work) |
 | | **Tier 10. Solid scoped contributions** (4) | | | |
-| **651.** | [The specified dodecahedral tiling of Euclidean space is impossible](../../bijections-and-methods/wave-55-4-dodecahedral-tiling-spherical-remetricization/PROOF.md) | W55.4 | ⬜ | [✓](../../review/reports/wave-55-4.md#5-prior-work) |
-| **662.** | [Local complexity of triangle-seeded Ammann–Beenker iterates](../../results/discrete-geometry-and-tilings/wave-53-5-ammann-beenker-uniform-flc/PROOF.md) | W53.5 | ⬜ | [✓](../../review/reports/wave-53-5.md#5-prior-work) |
-| **666.** | [The exact lattice-point spectrum of a rotated integer-side square](../../results/discrete-geometry-and-tilings/wave-46-4-rotated-square-lattice-spectrum/PROOF.md) | W46.4 | ⚙️ | [✓](../../review/reports/wave-46-4.md#5-prior-work) |
-| **668.** | [Toroidal ribbon height parity is controlled by Fourier twists](../../self-posed/wave-49-6-toroidal-ribbon-height-parity/PROOF.md) | W49.6 | ⚙️ | [✓](../../review/reports/wave-49-6.md#5-prior-work) |
+| **659.** | [The specified dodecahedral tiling of Euclidean space is impossible](../../bijections-and-methods/wave-55-4-dodecahedral-tiling-spherical-remetricization/PROOF.md) | W55.4 | ⬜ | [✓](../../review/reports/wave-55-4.md#5-prior-work) |
+| **670.** | [Local complexity of triangle-seeded Ammann–Beenker iterates](../../results/discrete-geometry-and-tilings/wave-53-5-ammann-beenker-uniform-flc/PROOF.md) | W53.5 | ⬜ | [✓](../../review/reports/wave-53-5.md#5-prior-work) |
+| **674.** | [The exact lattice-point spectrum of a rotated integer-side square](../../results/discrete-geometry-and-tilings/wave-46-4-rotated-square-lattice-spectrum/PROOF.md) | W46.4 | ⚙️ | [✓](../../review/reports/wave-46-4.md#5-prior-work) |
+| **676.** | [Toroidal ribbon height parity is controlled by Fourier twists](../../self-posed/wave-49-6-toroidal-ribbon-height-parity/PROOF.md) | W49.6 | ⚙️ | [✓](../../review/reports/wave-49-6.md#5-prior-work) |
 | | **Tier 11. Specialized completions and partials** (4) | | | |
-| **680.** | [A uniform triangular prism needs five integer coordinates](../../results/discrete-geometry-and-tilings/wave-52-8-uniform-triangular-prism-minimum-dimension/PROOF.md) | W52.8 | ✅ | [✓](../../review/reports/wave-52-8.md#5-prior-work) |
-| **689.** | [A curvature criterion for the discrete quantitative Helly problem](../../projects/quantitative-helly-numbers/p9e-curvature.md) | P9e | ⬜ | - |
-| **701.** | [Draft: The Sobolev threshold for radial differences of intersection bodies](../../self-posed/r347-gardner-sobolev-intersection-threshold/PROOF.md) | R347 | ⬜ | - |
-| **702.** | [Partial draft: A fixed-factor saving for integer Tverberg numbers in the many-part limit](../../self-posed/r274-integer-tverberg-leading/PROOF.md) | R274 | ⬜ | - |
+| **688.** | [A uniform triangular prism needs five integer coordinates](../../results/discrete-geometry-and-tilings/wave-52-8-uniform-triangular-prism-minimum-dimension/PROOF.md) | W52.8 | ✅ | [✓](../../review/reports/wave-52-8.md#5-prior-work) |
+| **697.** | [A curvature criterion for the discrete quantitative Helly problem](../../projects/quantitative-helly-numbers/p9e-curvature.md) | P9e | ⬜ | - |
+| **709.** | [Draft: The Sobolev threshold for radial differences of intersection bodies](../../self-posed/r347-gardner-sobolev-intersection-threshold/PROOF.md) | R347 | ⬜ | - |
+| **710.** | [Partial draft: A fixed-factor saving for integer Tverberg numbers in the many-part limit](../../self-posed/r274-integer-tverberg-leading/PROOF.md) | R274 | ⬜ | - |
 | | **Tier 12. Focused refinements** (4) | | | |
-| **704.** | [Lattice polygons as lattice points in double pyramids](../../bijections-and-methods/wave-52-7-polygon-lattice-double-pyramids/PROOF.md) | W52.7 | ⚙️ | [✓](../../review/reports/wave-52-7.md#5-prior-work) |
-| **710.** | [Periodic mixtures for every rectangular rotation coding](../../partials/wave-55-7-rectangle-coding-periodic-mixtures/PROOF.md) | W55.7 | ⚙️ | [✓](../../review/reports/wave-55-7.md#5-prior-work) |
-| **710.** | [Sharp linear bounds for equilateral subgroups of geodesic tori](../../partials/wave-14-7-equilateral-torus-subgroups/PROOF.md) | W14.7 | ⚙️ | [✓](../../review/reports/wave-14-7.md#5-prior-work) |
-| **713.** | [Exposed weight fibers: positivity is equivalent to being a join](../../partials/wave-15-4-weighted-ehrhart-exposed-fibers/PROOF.md) | W15.4 | ⚙️ | [✓](../../review/reports/wave-15-4.md#5-prior-work) |
+| **712.** | [Lattice polygons as lattice points in double pyramids](../../bijections-and-methods/wave-52-7-polygon-lattice-double-pyramids/PROOF.md) | W52.7 | ⚙️ | [✓](../../review/reports/wave-52-7.md#5-prior-work) |
+| **718.** | [Periodic mixtures for every rectangular rotation coding](../../partials/wave-55-7-rectangle-coding-periodic-mixtures/PROOF.md) | W55.7 | ⚙️ | [✓](../../review/reports/wave-55-7.md#5-prior-work) |
+| **718.** | [Sharp linear bounds for equilateral subgroups of geodesic tori](../../partials/wave-14-7-equilateral-torus-subgroups/PROOF.md) | W14.7 | ⚙️ | [✓](../../review/reports/wave-14-7.md#5-prior-work) |
+| **721.** | [Exposed weight fibers: positivity is equivalent to being a join](../../partials/wave-15-4-weighted-ehrhart-exposed-fibers/PROOF.md) | W15.4 | ⚙️ | [✓](../../review/reports/wave-15-4.md#5-prior-work) |
 | | **Tier 14. Companions and limited advances** (3) | | | |
-| **747.** | [Barriers to local repair](../../projects/colorful-convex-partitions/19-characteristic-barrier.md) | P1f | 🖥️ | [✓](../../review/reports/p1f.md#5-prior-work) |
-| **751.** | [The common points of many pencils of lines](../../results/discrete-geometry-and-tilings/wave-47-1-common-points-of-pencils/PROOF.md) | W47.1 | ⬜ | [✓](../../review/reports/wave-47-1.md#5-prior-work) |
-| **758.** | [The sharp four-special-direction threshold over prime-power fields](../../self-posed/wave-20-5-four-special-directions-prime-powers/PROOF.md) | W20.5 | 🖥️ | [✓](../../review/reports/wave-20-5.md#5-prior-work) |
+| **755.** | [Barriers to local repair](../../projects/colorful-convex-partitions/19-characteristic-barrier.md) | P1f | 🖥️ | [✓](../../review/reports/p1f.md#5-prior-work) |
+| **759.** | [The common points of many pencils of lines](../../results/discrete-geometry-and-tilings/wave-47-1-common-points-of-pencils/PROOF.md) | W47.1 | ⬜ | [✓](../../review/reports/wave-47-1.md#5-prior-work) |
+| **766.** | [The sharp four-special-direction threshold over prime-power fields](../../self-posed/wave-20-5-four-special-directions-prime-powers/PROOF.md) | W20.5 | 🖥️ | [✓](../../review/reports/wave-20-5.md#5-prior-work) |
