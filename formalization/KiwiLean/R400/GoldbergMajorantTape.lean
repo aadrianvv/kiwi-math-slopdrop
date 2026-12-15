@@ -1,4 +1,4 @@
-import KiwiLean.R400.GoldbergNumericTape
+import KiwiLean.R400.CyclicMajorant
 
 /-!
 # R400: a pure-kernel cache interface for one actual majorant cell
@@ -35,13 +35,13 @@ theorem powers_eq_of_prefix {base : PackedMajorantRow} {divisor : ℕ → ℕ}
     · rw [packedPowersUpTo, ih.1, ih.2, step]
     · simp
 
-def harmonicPairs (pPowers : List PackedMajorantRow) (t : ℕ) (lower upper : ℤ) :
+noncomputable def harmonicPairs (pPowers : List PackedMajorantRow) (t : ℕ) (lower upper : ℤ) :
     List (PackedMajorantRow × PackedMajorantRow) :=
   (List.range 10).map fun i =>
     (numericHarmonicRow pPowers t lower upper (i + 1) false,
       numericHarmonicRow pPowers t lower upper (i + 1) true)
 
-def combineMajorant (qPowers : List PackedMajorantRow)
+noncomputable def combineMajorant (qPowers : List PackedMajorantRow)
     (harmonics : List (PackedMajorantRow × PackedMajorantRow)) (D₀ : PackedMajorantRow) :
     PackedMajorantRow :=
   let remainder := scaledCeil (logSeriesRemainder + outerSeriesRemainder)
