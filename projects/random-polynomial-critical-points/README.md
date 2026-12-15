@@ -13,5 +13,5 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (2) | | | |
-| **145.** | [Pairing roots and critical points of Weyl and random matrix polynomials](../../projects/random-polynomial-critical-points/p12a-root-pairing.md) | P12a | ⬜ | [✓](../../review/reports/r043.md#5-prior-work) |
-| **146.** | [Non-Gaussian fluctuations of complex Ginibre critical points](../../projects/random-polynomial-critical-points/p12b-ginibre-fluctuations.md) | P12b | ⬜ | [✓](../../review/reports/r044.md#5-prior-work) |
+| **147.** | [Pairing roots and critical points of Weyl and random matrix polynomials](../../projects/random-polynomial-critical-points/p12a-root-pairing.md) | P12a | ⬜ | [✓](../../review/reports/r043.md#5-prior-work) |
+| **148.** | [Non-Gaussian fluctuations of complex Ginibre critical points](../../projects/random-polynomial-critical-points/p12b-ginibre-fluctuations.md) | P12b | ⬜ | [✓](../../review/reports/r044.md#5-prior-work) |

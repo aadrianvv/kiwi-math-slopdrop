@@ -628,3 +628,7 @@ results/enumerative-combinatorics/r482-king-even-newell-littlewood/PROOF.md	rese
 results/posets-and-topology/r483-lachlan-cores-over-equality/PROOF.md	research/lachlan-cores-over-equality/PROOF.md	R483	Primary	R483	3ddc750675896906d4880a8c72f6b7926f61cd4a
 results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/PROOF.md	research/sharp-polar-zonoid/PROOF.md	R484	Primary	R484	560bb7f3a8c84473544f80a7b5aa4c6e6bfa6171
 results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/check_caps.py	research/sharp-polar-zonoid/check_caps.py	R484	Code		581ec9c771371c856a9b20217144879132f3849e
+results/enumerative-combinatorics/r485-kronecker-monomial/PROOF.md	research/kronecker-monomial/PROOF.md	R485	Primary	R485	56f083ead72a3b304701266247a7617e4ca6b3f1
+results/analysis-probability-and-optimization/r486-heun-uniform-count/PHASE.md	research/heun-uniform-count/PHASE.md	R486	Primary	R486	dba8d1dd73e061e4792bf0f3c47a31d5c63497cd
+results/analysis-probability-and-optimization/r486-heun-uniform-count/PROOF.md	research/heun-uniform-count/PROOF.md	R486	Supplement		506a6c204ffd9db349036137f06770aa23751e10
+results/analysis-probability-and-optimization/r486-heun-uniform-count/POLYNOMIAL.md	research/heun-uniform-count/POLYNOMIAL.md	R486	Supplement		0229ed33f21ad0235a626891f5e1a533e72f86be
