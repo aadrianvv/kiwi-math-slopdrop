@@ -4,7 +4,7 @@
 
 [A Polish strong-Feller realization of the Aldous–Towsner limit](aldous-towsner-feller/PROOF.md) · [càdlàg and quasi-left-continuous paths](aldous-towsner-feller/PATHS.md) · [noncompactness example](aldous-towsner-feller/NO-COMPACT.md): a canonical heat-row quotient with joint positive-time total-variation continuity and, in the Hilbert case, continuous densities and pointwise Chapman–Kolmogorov. A literal realization preserving all redundant labels is false, and compactness can fail. The path result uses the same topology.
 
-[A degree-uniform initial range in the Upper Matching Conjecture](upper-matching-catalan-range/PROOF.md): the complete-bipartite benchmark holds for every $d$ and $k\le 1+nd/(2(6d-5))$, and the formal coefficient bound also holds outside divisible orders. This is not a full resolution.
+[A degree-uniform initial range in the Upper Matching Conjecture](upper-matching-catalan-range/PROOF.md) · [uniform comparison up to a polylogarithmic perfect-end window](upper-matching-catalan-range/TRANSFER.md): the complete-bipartite benchmark holds for every $d$ and $k\le 1+nd/(2(6d-5))$, and the formal coefficient bound also holds outside divisible orders. For divisible orders a separate transfer proof covers $k\le n/2-C\log^4(2+n)$ with absolute $C$; the near-perfect window remains open except for the classical perfect endpoint.
 
 [Kahn’s fixed-size independent-set conjecture](kahn-fixed-size-independent-sets/PROOF.md): every set size, every $d$-regular graph on $n$ vertices with $2d\mid n$. Removes the degree-dependent size cutoff, not the divisibility condition. The proof is coefficientwise; it does not address matchings.
 
