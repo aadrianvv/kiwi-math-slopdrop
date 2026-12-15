@@ -13,8 +13,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 3. Distinguished results** (1) | | | |
 | **189.** | [The stretch–length exponent for Steiner networks is 3/4](../../projects/geometric-network-efficiency/stretch-length/PROOF.md) | P22a | ⬜ | [✓](../../review/reports/r247.md#5-prior-work) |
 | | **Tier 4. Flagships** (2) | | | |
-| **282.** | [The route-efficiency frontier and Poisson β-skeletons](../../projects/geometric-network-efficiency/route-efficiency/PROOF.md) | P22c | ⬜ | [✓](../../review/reports/r249.md#5-prior-work) |
-| **288.** | [Sharp weight of Euclidean grid spanners](../../projects/geometric-network-efficiency/grid-spanners/PROOF.md) | P22b | ⬜ | [✓](../../review/reports/r248.md#5-prior-work) |
+| **288.** | [The route-efficiency frontier and Poisson β-skeletons](../../projects/geometric-network-efficiency/route-efficiency/PROOF.md) | P22c | ⬜ | [✓](../../review/reports/r249.md#5-prior-work) |
+| **294.** | [Sharp weight of Euclidean grid spanners](../../projects/geometric-network-efficiency/grid-spanners/PROOF.md) | P22b | ⬜ | [✓](../../review/reports/r248.md#5-prior-work) |
 
 ---
 

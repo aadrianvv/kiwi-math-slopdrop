@@ -678,3 +678,11 @@ results/number-theory-and-additive/r521-katai-subbarao-torus/PROOF.md	research/k
 results/analysis-probability-and-optimization/r523-diamond-joint-markov/PROOF.md	research/diamond-joint-markov/PROOF.md	R523	Primary	R523	eb7b8a4fb38cd0e2c921ecc44c2dfa2844ee52fb
 results/analysis-probability-and-optimization/r522-bojanov-chebyshev-cell/PROOF.md	research/bojanov-chebyshev-cell/PROOF.md	R522	Primary	R522	77637417a1f355f194bacaed0f1ecec8061d50e5
 results/analysis-probability-and-optimization/r524-additive-bab-convergence/BAB.md	research/fa1f-ergodicity/BAB.md	R524	Primary	R524	8f5bbd48759af9b3ded9a539531494e5ad4bccc8
+results/discrete-geometry-and-tilings/r525-busemann-petty-fourth-ball/BALL.md	research/busemann-petty-fourth/BALL.md	R525	Primary	R525	1f9097dacdf4e34480518595ed382c3b1a34c5b2
+results/number-theory-and-additive/r526-katai-greedy-rigidity/PROOF.md	research/katai-greedy-rigidity/PROOF.md	R526	Primary	R526	db9a44008cdce1b3e7974e219ee6307234cb69ad
+results/number-theory-and-additive/r527-relative-recurrence/PROOF.md	research/relative-recurrence/PROOF.md	R527	Primary	R527	61ebf3b3ca44153632ead92d25ed7a40c6b6b28b
+results/analysis-probability-and-optimization/r528-edrei-fuchs-residual/PROOF.md	research/edrei-fuchs-residual/PROOF.md	R528	Primary	R528	7714eebe33605bcf339a1bfcb4943c494abe5104
+results/analysis-probability-and-optimization/r528-edrei-fuchs-residual/SINGLE-CROSSING.md	research/eremenko-single-crossing/PROOF.md	R528	Supplement		611cb440978ac6610b1803ae4fd2b6fd4a0ac90c
+results/analysis-probability-and-optimization/r529-percolation-fixed-ratio/FIXED-RATIO.md	research/percolation-polar-sets/FIXED-RATIO.md	R529	Primary	R529	e62e0b15013be4320a5397de99e967c0847c6468
+results/number-theory-and-additive/r530-multiplicative-exact-coincidences/PROOF.md	research/multiplicative-exact-coincidences/PROOF.md	R530	Primary	R530	c4904987d907b114930bba35853c7104cbcb216e
+results/discrete-geometry-and-tilings/r531-busemann-petty-fourth-signed/PROOF.md	research/busemann-petty-fourth/PROOF.md	R531	Primary	R531	c0b61acc6ca8ec399256ab48dfc64d0b73340a72
