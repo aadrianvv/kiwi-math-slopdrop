@@ -1315,3 +1315,25 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 
 - [`PROOF.md`](../results/number-theory-and-additive/r511-erdos-modal-divisor/PROOF.md) — Primary
 - [`PRIOR-ART.md`](../results/number-theory-and-additive/r511-erdos-modal-divisor/PRIOR-ART.md) — Supplement
+
+## [R512](../results/enumerative-combinatorics/r512-gui-kronecker-sorting/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/r512-gui-kronecker-sorting/PROOF.md) — Primary
+
+## [R513](../results/graphs-and-algorithms/r513-hypergraph-degree-sequence-ten/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/r513-hypergraph-degree-sequence-ten/PROOF.md) — Primary
+
+## [R514](../results/algebra-and-coding/r514-codimension-three-lefschetz/PROOF.md)
+
+- [`PROOF.md`](../results/algebra-and-coding/r514-codimension-three-lefschetz/PROOF.md) — Primary
+- [`check_quartic.out`](../results/algebra-and-coding/r514-codimension-three-lefschetz/check_quartic.out) — Supplement
+- [`check_quartic.py`](../results/algebra-and-coding/r514-codimension-three-lefschetz/check_quartic.py) — Code
+
+## [R516](../results/number-theory-and-additive/r516-katai-digit-prime-means/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/r516-katai-digit-prime-means/PROOF.md) — Primary
+
+## [R517](../results/analysis-probability-and-optimization/r517-turan-hermite-strip/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/r517-turan-hermite-strip/PROOF.md) — Primary

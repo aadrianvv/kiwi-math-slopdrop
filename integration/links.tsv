@@ -1633,3 +1633,10 @@ results/posets-and-topology/r505-cameron-primitive-product/PROOF.md	5	primitive-
 results/posets-and-topology/r505-cameron-primitive-product/PROOF.md	62	verify-primitive-product.py	results/posets-and-topology/r505-cameron-primitive-product/verify-primitive-product.py
 results/posets-and-topology/r505-cameron-primitive-product/PROOF.md	62	primitive-product-output.txt	results/posets-and-topology/r505-cameron-primitive-product/primitive-product-output.txt
 results/posets-and-topology/r508-tarzi-cameron-glynn/PROOF.md	3	../../../review/reports/r508.md	review/reports/r508.md
+results/enumerative-combinatorics/r512-gui-kronecker-sorting/PROOF.md	3	../../../review/reports/r512.md	review/reports/r512.md
+results/graphs-and-algorithms/r513-hypergraph-degree-sequence-ten/PROOF.md	3	../../../review/reports/r513.md	review/reports/r513.md
+results/algebra-and-coding/r514-codimension-three-lefschetz/PROOF.md	3	../../../review/reports/r514.md	review/reports/r514.md
+results/algebra-and-coding/r514-codimension-three-lefschetz/PROOF.md	114	check_quartic.py	results/algebra-and-coding/r514-codimension-three-lefschetz/check_quartic.py
+results/algebra-and-coding/r514-codimension-three-lefschetz/PROOF.md	114	check_quartic.out	results/algebra-and-coding/r514-codimension-three-lefschetz/check_quartic.out
+results/number-theory-and-additive/r516-katai-digit-prime-means/PROOF.md	3	../../../review/reports/r516.md	review/reports/r516.md
+results/analysis-probability-and-optimization/r517-turan-hermite-strip/PROOF.md	3	../../../review/reports/r517.md	review/reports/r517.md
