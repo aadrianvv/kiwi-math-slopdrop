@@ -696,3 +696,11 @@ results/analysis-probability-and-optimization/r539-filipuk-halburd-infinite-path
 results/analysis-probability-and-optimization/r540-brezis-critical-divergence/PROOF.md	research/brezis-critical-divergence/PROOF.md	R540	Primary	R540	fd182ac52965eadb13ba197f475cd76dac8d7aa8
 results/number-theory-and-additive/r541-gaussian-quadratic/PROOF.md	research/gaussian-quadratic/PROOF.md	R541	Primary	R541	963f4768a1614adb218cebb4a6e07f83988cb077
 results/number-theory-and-additive/r542-erdos-squarefree-property-q/PROOF.md	research/erdos-squarefree-property-q/PROOF.md	R542	Primary	R542	ad38346d4eb8a1a5d95c60da17f8b8796319cba8
+results/analysis-probability-and-optimization/r536-universal-equivalent-series/PROOF.md	research/universal-equivalent-series/PROOF.md	R536	Primary	R536	2f5c3818c26d0c33de39163442e4274d845051d2
+results/analysis-probability-and-optimization/r543-malmquist-finite-branching/PROOF.md	research/malmquist-finite-branching/PROOF.md	R543	Primary	R543	d7f0d737386d459d6fc6d0d6bb9014e0b1a9b7c7
+results/analysis-probability-and-optimization/r543-malmquist-finite-branching/EXCEPTIONAL.md	research/malmquist-finite-branching/EXCEPTIONAL.md	R543	Supplement		8a563f261c218078dd382107e157e44b1eb2a560
+results/number-theory-and-additive/r544-katai-smooth-neighbors/PROOF.md	research/katai-smooth-neighbors/PROOF.md	R544	Primary	R544	bce03fd562863f8707355039a2047f7cce988c22
+results/posets-and-topology/r546-simon-stable-finite-weight-groups/PROOF.md	research/simon-stable-finite-weight-groups/PROOF.md	R546	Primary	R546	1770a673b20c4228bafaa4d35f8b8564222fa295
+results/number-theory-and-additive/r545-erdos-squarefree-infinite-sums/INFINITE.md	research/erdos-1109-squarefree-sums/INFINITE.md	R545	Primary	R545	5fe36c4e78335253b536f04d8e8465b60513c780
+results/enumerative-combinatorics/r547-klivans-reiner-positivity/PARTIAL.md	research/klivans-reiner-positivity/PARTIAL.md	R547	Primary	R547	4dae6181f5fcb63e7f8e8865293da3f87f732489
+results/analysis-probability-and-optimization/r548-ruckle-accumulation-fixed/PROOF.md	research/ruckle-accumulation-fixed/PROOF.md	R548	Primary	R548	b60c524a46dfac4041628afe96a363b0df45f532
