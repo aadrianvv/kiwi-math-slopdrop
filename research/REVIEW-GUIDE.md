@@ -407,3 +407,5 @@ Selected drafts from the December 13–14 research round. This is a review queue
 [Zonoids below both classical mean-deficit orders](random-hull-intrinsic-deficit/ZONOID-LOWER.md): fixed centrally symmetric examples refute the lower side of Bárány's proposed comparison for every intermediate intrinsic volume, with exact orders for the constructed bodies in both sampling models and for floating bodies. This does not classify the sharp minimum.
 
 [Arbitrary affine scaling of a total renewal lifetime](thorisson-renewal-interval/AFFINE.md): allowing centering does not enlarge the infinite-mean class with a nondegenerate limit. A regularly varying interarrival tail of index strictly between −1 and 0 remains necessary, and both scale and center are pinned at the inspection-time order in the stated sense. Extends the multiplicative result, not a separate problem solve.
+
+[Conditional posterior small-eigenvalue laws](aldous-bayesian-laplacian/CONDITIONAL-POINTS.md): for the stated one-time windows, the posterior point-process law converges in probability over the data. Total variation is for finite interval-count vectors only, not for the continuous point-process law.
