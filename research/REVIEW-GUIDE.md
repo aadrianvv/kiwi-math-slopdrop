@@ -21,6 +21,7 @@
 [Exact completion for nonstationary algebraic ratios](lacunary-additive-complements/ALGEBRAIC.md): a separate bounded-ratio family, including arbitrary words of prime multipliers from a finite alphabet, with quantified perturbations and density-zero exceptional steps. Not a theorem for all bounded ratios.
 
 [Mixed Gaussian fluctuations for arbitrary log-concave samples](random-hull-mixed-gaussian/LOG-CONCAVE.md): sharp wet-part variances for missing **sampling probability** and face counts, plus joint rounded-Gaussian total variation, in both sampling models. Unbounded and asymmetric inputs are allowed; Euclidean intrinsic volumes of unbounded sets are not covered.
+- [Sharp minimum wet-part order for log-concave laws](random-hull-mixed-gaussian/MINIMUM.md) proves the universal lower bound matching the prior product-Laplace example; the standalone Macbeath estimate and mean comparisons are credited as prior.
 
 [Rare absorption and the conditional random hull](random-hull-mixed-gaussian/RARE-ABSORPTION.md) · [conditional surface-area fluctuations](random-hull-mixed-gaussian/RARE-LP.md) · [moving-target crossover](random-hull-mixed-gaussian/MOVING-LP.md): sharp containment probability at arbitrarily small positive scaled depth with local power-law densities, and a total-variation description of the whole conditioned cloud. This is unpinned, and gives no conditioning theorem at exactly zero depth.
 
