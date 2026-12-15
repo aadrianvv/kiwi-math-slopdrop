@@ -2,7 +2,7 @@
 
 ## December 15 follow-up
 
-[Sharp relaxation for a stopped-walk Metropolis target](stopped-metropolis-gap/PROOF.md): exact degree-only envelope for both gap conventions, sharp on large-girth finite Cayley graphs, answering the last item of Aldous’s 2009 question. The earlier nonmonotonicity and comparison counterexamples are credited separately.
+[Sharp relaxation for a stopped-walk Metropolis target](stopped-metropolis-gap/PROOF.md) · [finite-size expander crossover](stopped-metropolis-gap/FINITE-SIZE.md): exact degree-only envelope for both gap conventions, sharp on large-girth finite Cayley graphs, answering the last item of Aldous’s 2009 question. The companion gives matching right-gap orders for every stopping parameter on bounded-degree expanders. The earlier nonmonotonicity and comparison counterexamples are credited separately.
 
 [A Polish strong-Feller realization of the Aldous–Towsner limit](aldous-towsner-feller/PROOF.md) · [càdlàg and quasi-left-continuous paths](aldous-towsner-feller/PATHS.md) · [noncompactness example](aldous-towsner-feller/NO-COMPACT.md): a canonical heat-row quotient with joint positive-time total-variation continuity and, in the Hilbert case, continuous densities and pointwise Chapman–Kolmogorov. A literal realization preserving all redundant labels is false, and compactness can fail. The path result uses the same topology.
 
