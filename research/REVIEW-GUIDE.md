@@ -447,3 +447,5 @@ Selected drafts from the December 13–14 research round. This is a review queue
 [Aspect-ratio crossover](random-hull-intrinsic-deficit/ASPECT.md): allowing the body to vary with n changes the unrestricted infimum. For aspect bounds growing at least as a fixed positive power of n, the two competing deficit terms give matching orders. This is a companion to FAST, not a second answer to Bárány.
 
 [Boesch’s almost-regularity question](boesch-spanning-tree-maximizers/DENSE.md): every spanning-tree maximizer is almost regular when its average degree is at least pn for fixed p>1/√2 and n large. Every fixed positive-density regime has bounded degree spread. There is no sharp cutoff or assertion for all edge counts.
+
+[The strict lower-bound companion](aldous-brightwell-coincidence/TRUNCATION.md) puts the normalized liminf of both Aldous–Brightwell maxima strictly above 4^(1/3) using a multiscale witness filter. Its [untruncated overlap calculation](aldous-brightwell-coincidence/LOWER.md) is a supporting argument and not a second result. Neither paper identifies the limit.
