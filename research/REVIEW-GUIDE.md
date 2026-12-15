@@ -451,3 +451,5 @@ Selected drafts from the December 13–14 research round. This is a review queue
 [The strict lower-bound companion](aldous-brightwell-coincidence/TRUNCATION.md) puts the normalized liminf of both Aldous–Brightwell maxima strictly above 4^(1/3) using a multiscale witness filter. Its [untruncated overlap calculation](aldous-brightwell-coincidence/LOWER.md) is a supporting argument and not a second result. Neither paper identifies the limit.
 
 [The cubic obstruction to induced-expander SDP rounding](maximum-induced-expander/CUBIC-SDP.md) shows that the SDP 1 approximation loss cannot be made polynomial in the degree-to-SDP-gap ratio and the logarithm of the inverse size fraction, even on connected cubic graphs with the original output-size slack. It is not a hardness result or a lower bound for all algorithms. An exact route diagnostic accompanies the analytic proof.
+
+[Improved Boesch cutoff](boesch-spanning-tree-maximizers/CUTOFF.md): the almost-regularity conclusion now holds for all large n at average degree at least 3n/5, including the boundary and all edge counts in the range. This strengthens the original p>1/√2 argument without asserting a sharp cutoff.
