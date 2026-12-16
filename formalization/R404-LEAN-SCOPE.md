@@ -82,3 +82,33 @@ products and the terminal whole-plane shell are not proved here.
 ```sh
 lake build +KiwiLean.R404.WindowDiagonal:olean +KiwiLean.R404.InterpolationLimit:olean +KiwiLean.R404.DensityUniqueness:olean +KiwiLean.R404.AffineHistogramTests:olean +KiwiLean.R404.ReservoirEnvelope:olean +KiwiLean.R404.ReservoirPhaseGap:olean
 ```
+
+## From atom tests to the continuous profile; the terminal shell
+
+[Compact test limits](KiwiLean/R404/WindowTestLimits.lean) show that
+interior tent integrals determine a unique profile and remove the need
+to pass to a subsequence. [Affine cell sums](KiwiLean/R404/WindowCellIntegral.lean)
+are checked against the actual window integral.
+[Window atom limits](KiwiLean/R404/WindowAtomLimits.lean) now give
+uniform convergence of the interpolated zeroth profile from convergence
+of its discrete tent tests, controlling both changes of representation.
+[Interior tent coverage](KiwiLean/R404/WindowMeshCover.lean) proves that
+the complete mesh cells inside a compact window eventually cover any
+interior tent and have the requisite cardinal bound. The actual
+percolation weak convergence and full identification of the limiting
+measure are not inferred without an atom-test input.
+
+[Exterior recording](KiwiLean/R404/ReservoirExterior.lean) preserves
+the original product law of hidden sites. The [coupling estimates](KiwiLean/R404/ReservoirCoupling.lean)
+verify the local characteristic gap, including bounded-scale
+consecutive counts. [Countable records](KiwiLean/R404/ReservoirCountable.lean)
+extend the averaging step to the
+[terminal shell](KiwiLean/R404/ReservoirTerminal.lean), without a
+truncated-moment premise or an artificial upper cutoff in the volume
+sum. The actual geometric construction of good records and their
+uniform mass and coupling bounds remain inputs. No full ranked
+formalization is claimed.
+
+```sh
+lake build +KiwiLean.R404.WindowMeshCover:olean +KiwiLean.R404.ReservoirTerminal:olean +KiwiLean.R404.ReservoirExterior:olean
+```
