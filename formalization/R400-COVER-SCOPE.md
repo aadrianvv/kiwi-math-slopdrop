@@ -1,4 +1,29 @@
-# R400: normalized comparison and equality
+# R400: exact holomorphic Goldberg constant and extremizers
+
+[The checked endpoint](optional/r400/KiwiLean/R400/BEGoldberg.lean)
+proves that the unrestricted holomorphic constant A₂ is the exact
+Bergweiler–Eremenko covering parameter μ. It proves attainment and
+the equivalence between being an extremizer and agreeing on the disk
+with a rotation of the covering or its complement. The covering,
+its real symmetry and the strict estimate μ < 1/39 are proved, not
+assumed. This endpoint uses the
+[pinned optional replay](optional/r400/README.md).
+
+[The class](KiwiLean/R400/GoldbergClass.lean) counts every zero and
+one-point with its analytic multiplicity. For a finite marked set
+with positive unequal totals, the [small-radius reduction](KiwiLean/R400/GoldbergSharp.lean)
+applies the existing arithmetic and monodromy proof. If the radius
+is at most 1/39, the two totals must be 1 and 2 in some order.
+[The exact order bridge](KiwiLean/R400/GoldbergCountedOrders.lean)
+then handles both distinct and repeated one-points. The companion
+theorem also gives the fixed-count pseudohyperbolic minimum, including
+the real class, and characterizes every equality case.
+
+This does not certify the displayed decimal approximation, Goldberg's
+separate polynomial identity A₄ = A₂, or values for all prescribed
+pairs of counts.
+
+## Normalized comparison and equality
 
 [The checked comparison](KiwiLean/R400/FixedOppositeRigidity.lean)
 takes analytic pairs with exactly one double zero and one simple
@@ -52,7 +77,3 @@ The squared disk coordinate realizes the two arcs of the harmonic
 comparison. The [rational barrier](KiwiLean/R400/BERealBarrier.lean)
 is at least its center value everywhere on that seam, so the exact
 position of the zero need not be assumed.
-
-This discharges the small-cover premise. The unrestricted ranked
-claim still requires assembling the count reduction and the equality
-classification with this construction.
