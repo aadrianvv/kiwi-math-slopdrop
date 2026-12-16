@@ -1,75 +1,21 @@
-# R191: wet-part variance formalization
+# R191: wet-part variance for arbitrary convex bodies
 
-This is a partial formalization of the [wet-part variance manuscript](../results/discrete-geometry-and-tilings/r191-barany-reitzner-variance/PROOF.md).
+[The Lean entry point](KiwiLean/R191/WetPartVariance.lean) proves both sides of [the manuscript’s equation (1)](../results/discrete-geometry-and-tilings/r191-barany-reitzner-variance/PROOF.md). For each dimension d ≥ 2, a single pair of positive constants and one threshold work for **all** compact convex bodies of volume one, every face index 0 ≤ i < d, and both sampling models. The variance of hull volume has order w(1/n)/n; that of each face count has order n w(1/n). The Poisson intensity may be a noninteger real.
 
-- [Weighted Laplace estimate](KiwiLean/R191/LaplaceSupport.lean) checks
-  (3) for the actual support function of a compact set in positive
-  dimension, including the literal Fourier normalization.
-- [Geometric kernel comparison](KiwiLean/R191/CommonCapKernel.lean),
-  [Gram bound](KiwiLean/R191/LaplaceGram.lean) and
-  [cap incidence moments](KiwiLean/R191/CapIncidence.lean) check (4)–(6).
-  The final two bounds use the real volumes of the actual wet set and
-  cap-partner sets. They do not assume the bilinear operator bound or
-  a postulated cap relation. The extended-real kernel may be infinite
-  at exceptional boundary points.
-- [Tuple bound](KiwiLean/R191/TupleBarycenter.lean) verifies (7) by a
-  measurable barycenter envelope, and [cap measurability](KiwiLean/R191/CapMeasurability.lean)
-  checks measurable common-cap relations.
-- [Efron–Stein](KiwiLean/R191/EfronStein.lean),
-  [overlap moments](KiwiLean/R191/OverlapMoment.lean) and
-  [dyadic variance](KiwiLean/R191/DyadicVariance.lean) give the iid
-  variance reduction and shell summation. The abstract overlap
-  theorem takes explicit geometric witness data, and the dyadic
-  theorem takes the shell estimates and wet-part scale comparison.
+[The expanded statement](KiwiLean/R191/VarianceConjunction.lean) uses ambient Euclidean volume, independent uniform samples, and nonempty exposed faces of the specified affine dimension. The Poisson law is the countable mixture of the corresponding iid image laws under Mathlib’s Poisson weights. The empty hull has zero volume and zero nonempty faces.
 
-The full variance comparison for both statistics on actual binomial and Poisson
-hulls is not yet asserted. Replay the central checked endpoints from
-`formalization/`, with its existing pinned dependencies:
+The proof checks the common-cap operator estimate, derives the wet-scale comparison by testing two wet sets, and proves the visible-facet second moment. Efron–Stein and a Poisson Poincaré inequality give the upper bounds. The known lower bounds are also proved internally: a first-order projection separates wet and deep points for volume, and signed local tests compare two possible tip positions for each face count. No external lower-bound theorem is assumed. The separate conjecture about intersections of covering caps is not a claim of this formalization.
+
+From `formalization/`:
 
 ```sh
-lake build +KiwiLean.R191.CapIncidence:olean +KiwiLean.R191.TupleBarycenter:olean \
-  +KiwiLean.R191.DyadicVariance:olean +KiwiLean.R191.OverlapMoment:olean
+lake build +KiwiLean.R191.WetPartVariance:olean
+lake env lean --stdin <<'LEAN'
+import KiwiLean.R191.WetPartVariance
+#print KiwiLean.R191.WetVarianceBounds
+#check KiwiLean.R191.wet_part_variance
+#print axioms KiwiLean.R191.wet_part_variance
+LEAN
 ```
 
-## Actual binomial upper bounds
-
-[The wet comparison](KiwiLean/R191/WetComparison.lean) is obtained from
-the common-cap bilinear estimate and exact-volume nested subcaps; it is
-not an extra axiom or hypothesis. Together with the geometric volume
-and face gain estimates, this gives [both binomial upper bounds](KiwiLean/R191/BinomialUpper.lean):
-for every dimension at least two, compact convex unit-volume K, and
-sample size at least 4d+1, the volume variance is at most a
-dimension-only constant times w(1/n)/n and every face-count variance
-has the corresponding dimension-only upper bound times n w(1/n).
-
-The lower estimates are not part of these endpoints. No full ranked badge is assigned. Replay with
-`lake build +KiwiLean.R191.BinomialUpper:olean`.
-
-
-## Actual Poisson upper bounds
-
-[The Poisson endpoints](KiwiLean/R191/PoissonUpper.lean) check the same
-two dimension-uniform upper orders for an actual Poisson number of iid
-sample points. They cover every real intensity at least 32d, each face
-coordinate and ambient volume, for compact convex unit-volume K in
-dimension at least two. The proof uses the Poisson law and Poincaré
-inequality, the wet comparison, and the same checked shell-gain
-bounds. The matching volume lower bounds are given below.
-
-Replay with `lake build +KiwiLean.R191.PoissonUpper:olean`.
-
-## Actual volume lower bounds
-
-[Both volume lower bounds](KiwiLean/R191/ActualVolumeLower.lean) check
-the matching wet-part order for the actual binomial and Poisson hull
-volumes. The positive constants and eventual thresholds depend only on
-dimension, not on the compact convex unit-volume body. The argument
-constructs positive-volume patches for wet points using symmetric cores,
-bounds the expected insertion gain by hit-and-avoidance events, and
-takes a first-order variance projection. Conditioning on the Poisson
-sample count gives the real-intensity bound. There are no assumed
-variance or cap-packing inequalities in the final statements.
-
-The face-count lower bounds remain open in Lean, so the complete
-ranked entry is still partial. Replay with
-`lake build +KiwiLean.R191.ActualVolumeLower:olean`.
+The endpoint uses only `propext`, `Classical.choice`, and `Quot.sound`.
