@@ -191,6 +191,7 @@ theorem quotientCoefficientMap_surjective [Fintype σ] (I : Ideal (MvPolynomial 
     rw [ite_eq_right ne]
   · simp
 
+set_option maxSynthPendingDepth 3 in
 /-- Appending one variable replaces each Hilbert entry by a cumulative sum. -/
 theorem addedVariable_finrank [Fintype σ] (I : Ideal (MvPolynomial σ K)) (l : ℕ) :
     finrank K (quotientPiece (addedVariableIdeal I) l) =

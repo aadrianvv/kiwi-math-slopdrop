@@ -69,6 +69,7 @@ theorem binaryEvaluation_injective [Infinite K] (n : ℕ) :
   intro w
   exact congrFun (LinearMap.mem_ker.mp zero) w
 
+set_option maxSynthPendingDepth 3 in
 /-- A lower dimension bound for any finite-dimensional subspace
 containing the pure transverse tests. The independent witnesses used
 here all come from these tests, not from other elements of a jet layer. -/
