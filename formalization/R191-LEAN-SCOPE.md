@@ -42,6 +42,18 @@ sample size at least 4d+1, the volume variance is at most a
 dimension-only constant times w(1/n)/n and every face-count variance
 has the corresponding dimension-only upper bound times n w(1/n).
 
-The lower estimates and Poisson variance comparison are not part of
-these endpoints. No full ranked badge is assigned. Replay with
+The lower estimates are not part of these endpoints. No full ranked badge is assigned. Replay with
 `lake build +KiwiLean.R191.BinomialUpper:olean`.
+
+
+## Actual Poisson upper bounds
+
+[The Poisson endpoints](KiwiLean/R191/PoissonUpper.lean) check the same
+two dimension-uniform upper orders for an actual Poisson number of iid
+sample points. They cover every real intensity at least 32d, each face
+coordinate and ambient volume, for compact convex unit-volume K in
+dimension at least two. The proof uses the Poisson law and Poincaré
+inequality, the wet comparison, and the same checked shell-gain
+bounds. No lower variance bound is claimed.
+
+Replay with `lake build +KiwiLean.R191.PoissonUpper:olean`.
