@@ -28,6 +28,22 @@ rotation and recentering classification at equality. The two
 one-points coalesce in an extremizer. The real version takes the
 appropriate real symmetry of the supplied comparison map.
 
-The construction of that cover and the reduction from the unrestricted
+The construction of the cover at the required small radius and the reduction from the unrestricted
 ranked problem are still separate. Replay this extension with
 `lake build +KiwiLean.R400.FixedCountSharp:olean`.
+
+## Exact construction at the quadrilateral parameter
+
+[The optional covering endpoint](optional/r400/KiwiLean/R400/BEActualCover.lean)
+constructs a real normalized holomorphic covering for some quadrilateral
+parameter (a>1), with the exact defined marked radius and the required
+analytic orders. The ordinary Kiwi modules construct the reflected tile,
+its boundary and cover charts, and prove that the local inverse sections
+give an unramified covering. The only external source used is the
+historical TauCeti Jordan-domain boundary extension, with an explicit
+[credit and pinned replay](optional/r400/README.md). Nothing is vendored
+and the default project has no new dependency.
+
+The construction does not yet prove that this radius is below (1/39).
+It therefore does not discharge the small-cover premise of the checked
+extremal comparison. The unrestricted ranked claim remains partial.
