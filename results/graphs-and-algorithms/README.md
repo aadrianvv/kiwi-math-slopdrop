@@ -9,7 +9,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 1. Signature results** (4) | | | |
-| **11.** | [Translinearity implies bounded merge-width](../../results/graphs-and-algorithms/r399-translinear-merge-width/PROOF.md) | R399 | ⬜ | [✓](../../review/reports/r399.md#5-prior-work) |
+| **11.** | [Translinearity implies bounded merge-width](../../results/graphs-and-algorithms/r399-translinear-merge-width/PROOF.md) | R399 | ✅ | [✓](../../review/reports/r399.md#5-prior-work) |
 | **15.** | [Kahn’s fixed-size conjecture at every divisible order](../../results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/PROOF.md) | R549 | ✅ | [✓](../../review/reports/r549.md#5-prior-work) |
 | **17.** | [Polylogarithmic approximation for embeddings into fixed graph topologies](../../results/graphs-and-algorithms/r412-fixed-host-metric-embedding/PROOF.md) | R412 | ⬜ | [✓](../../review/reports/r412.md#5-prior-work) |
 | **24.** | [An absolute order cutoff for the Upper Matching Conjecture](../../results/graphs-and-algorithms/r552-upper-matching-catalan-range/ABSOLUTE.md) | R552 | ⚙️ | [✓](../../review/reports/r552.md#5-prior-work) |
