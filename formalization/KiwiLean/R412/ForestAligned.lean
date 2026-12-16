@@ -8,6 +8,9 @@ Use the quantifier over implementing schedules in the forest
 search. The exact decoded ruler data are therefore retained by
 an actual passing run with the stated bit bound. The coherent
 minimum is formed after the search has returned this point.
+The downstream invariant retains feasibility and precision;
+provenance under a fixed schedule is kept in the traced theorem,
+so a passing random tape can use the same geometric argument.
 -/
 
 set_option autoImplicit false
@@ -36,7 +39,9 @@ def Reached (y : Point R.sheet.size) (W : History X R.M) : Prop :=
 structure Trial where
   y : Point R.sheet.size
   W : History X R.M
-  reached : R.Reached y W
+  feasible : (R.sheet.matrix R.sheet.indices).feasible y
+  precision : Precision y (solutionBits R.sheet.size (R.sheet.height R.sheet.size)
+    (Tests.blockBits R.enc) (cutBound R.N (Fintype.card X)))
   C : Clock X (J×I×X) R.M R.N R.sheet.size
   O : R.sheet.Aligned R.sheet.indices R.aux R.b y C
   complete : C.Complete W
@@ -47,7 +52,8 @@ structure Trial where
 
 variable {R}
 
-theorem Solved.trial (U : R.Solved) (H : R.Checks) (x : X) : Nonempty R.Trial := by
+theorem Solved.traced_trial (U : R.Solved) (H : R.Checks) (x : X) :
+    ∃ T : R.Trial, R.Reached T.y T.W := by
   obtain ⟨⟨q,hq⟩,lp,ho,hb,hr⟩ := U
   have hn := Fintype.card_pos_iff.mpr (show Nonempty X from ⟨x⟩)
   obtain ⟨p,hp,h⟩ := hq.align (H.schedule x) x (ScaleTable.depth_pos R.b hn)
@@ -61,7 +67,11 @@ theorem Solved.trial (U : R.Solved) (H : R.Checks) (x : X) : Nonempty R.Trial :=
     rw [O.coor,O.values]
     exact hu
   obtain ⟨D,hj⟩ := O.final_choice R.plan H.paths (p y)
-  exact ⟨⟨y,p y,⟨lp,p,ho,hb,hp,he,rfl,hy,hprec⟩,C,O,hw,h0,ht,D,hj⟩⟩
+  exact ⟨⟨y,p y,hy,hprec,C,O,hw,h0,ht,D,hj⟩,lp,p,ho,hb,hp,he,rfl,hy,hprec⟩
+
+theorem Solved.trial (U : R.Solved) (H : R.Checks) (x : X) : Nonempty R.Trial := by
+  obtain ⟨T,_⟩ := U.traced_trial H x
+  exact ⟨T⟩
 
 theorem Trial.small_ball (T : R.Trial) {j : ℕ} {u v : X} (hj : j ≤ R.N)
     (hu : pdist (T.C.delta T.W j) u v < T.C.u j) : T.C.base j u v < 1/4 :=
