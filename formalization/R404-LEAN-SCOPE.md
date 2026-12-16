@@ -112,3 +112,34 @@ formalization is claimed.
 ```sh
 lake build +KiwiLean.R404.WindowMeshCover:olean +KiwiLean.R404.ReservoirTerminal:olean +KiwiLean.R404.ReservoirExterior:olean
 ```
+
+## The triangular site model and identification of local masses
+
+[The product site measure](KiwiLean/R404/TriangularModel.lean) is the
+Bernoulli law on open and closed sites of the triangular graph
+represented on integer pairs. Reachability uses the six triangular
+neighbors. Both the actual origin-cluster size and the cluster radius
+in the basis coordinates are measurable. [The shell bridge](KiwiLean/R404/TriangularShell.lean)
+identifies the whole-plane-connected truncated count on each finite
+shell with that cluster's exact size and specializes both shell bounds.
+[Dyadic decomposition](KiwiLean/R404/TriangularDyadic.lean) splits the
+forward differences of the actual cluster-size masses for n ≥ 2 into
+the finite shells and the terminal shell.
+
+[Normalized tent averaging](KiwiLean/R404/TentApproximation.lean)
+recovers ordinary Lipschitz tests with a uniform error bound. The
+argument uses [Fubini for the actual kernel](KiwiLean/R404/TentFubini.lean)
+and [approximation of interval indicators](KiwiLean/R404/TentBallMeasure.lean).
+[Local window mass identification](KiwiLean/R404/WindowDensityMeasure.lean)
+then proves that a nonnegative continuous profile giving the limiting
+tent integrals integrates to the actual measure of every strictly
+interior interval. No atomlessness is assumed.
+
+The percolation weak convergence, the quantitative radius/tail inputs
+and the construction of good reservoir records remain outside this
+packet. The actual model and local density machinery are checked; the
+full ranked percolation result remains partial.
+
+```sh
+lake build +KiwiLean.R404.TriangularDyadic:olean +KiwiLean.R404.WindowDensityMeasure:olean
+```
