@@ -36,12 +36,20 @@ def select (h : ℕ) (x : X) : Cell X M := (T.padded h x, T.color h (T.padded h 
 theorem mem_select (h : ℕ) (x : X) : x ∈ T.cells h (T.select h x) :=
   mem_filter.mpr ⟨mem_univ _,rfl⟩
 
+/-- Use a self-representing label whenever possible. On arbitrary
+nonempty cells with external labels the fallback choice is as before. -/
+def representative (z y : X) (U : Finset X) : X :=
+  if y ∈ U then y else if hc : U.Nonempty then hc.choose else z
+
 def seed (h : ℕ) (t : Cell X M) :=
-  if hc : (T.cells h t).Nonempty then hc.choose else T.fallback
+  representative T.fallback t.2 (T.cells h t)
 
 theorem seed_mem {h : ℕ} {t : Cell X M} (hc : (T.cells h t).Nonempty) :
     T.seed h t ∈ T.cells h t := by
-  rw [seed,dite_eq_left hc]
+  by_cases ht : t.2 ∈ T.cells h t
+  · rw [seed,representative,ite_eq_left ht]
+    exact ht
+  rw [seed,representative,ite_eq_right ht,dite_eq_left hc]
   exact hc.choose_spec
 
 def climb (j : ℕ) (t : Cell X M) : ℕ → Cell X M
