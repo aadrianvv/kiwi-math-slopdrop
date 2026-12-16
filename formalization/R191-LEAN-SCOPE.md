@@ -22,7 +22,7 @@ This is a partial formalization of the [wet-part variance manuscript](../results
   theorem takes explicit geometric witness data, and the dyadic
   theorem takes the shell estimates and wet-part scale comparison.
 
-The end-to-end variance comparison for actual binomial and Poisson
+The full variance comparison for both statistics on actual binomial and Poisson
 hulls is not yet asserted. Replay the central checked endpoints from
 `formalization/`, with its existing pinned dependencies:
 
@@ -54,6 +54,22 @@ sample points. They cover every real intensity at least 32d, each face
 coordinate and ambient volume, for compact convex unit-volume K in
 dimension at least two. The proof uses the Poisson law and Poincaré
 inequality, the wet comparison, and the same checked shell-gain
-bounds. No lower variance bound is claimed.
+bounds. The matching volume lower bounds are given below.
 
 Replay with `lake build +KiwiLean.R191.PoissonUpper:olean`.
+
+## Actual volume lower bounds
+
+[Both volume lower bounds](KiwiLean/R191/ActualVolumeLower.lean) check
+the matching wet-part order for the actual binomial and Poisson hull
+volumes. The positive constants and eventual thresholds depend only on
+dimension, not on the compact convex unit-volume body. The argument
+constructs positive-volume patches for wet points using symmetric cores,
+bounds the expected insertion gain by hit-and-avoidance events, and
+takes a first-order variance projection. Conditioning on the Poisson
+sample count gives the real-intensity bound. There are no assumed
+variance or cap-packing inequalities in the final statements.
+
+The face-count lower bounds remain open in Lean, so the complete
+ranked entry is still partial. Replay with
+`lake build +KiwiLean.R191.ActualVolumeLower:olean`.
