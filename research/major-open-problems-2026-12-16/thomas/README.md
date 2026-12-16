@@ -1,0 +1,8 @@
+# Reduct finiteness: free amalgamation and nonfree extensions
+
+These are research drafts addressing specified cases of Thomas’s conjecture. They concern closed overgroups, equivalently parameter-free first-order reducts up to interdefinability on the original domain. They do not prove the unrestricted conjecture.
+
+1. [Arbitrary finite relational free-amalgamation ages](thomas-free-all.md), also with [any finite number of independent generic linear orders](thomas-local-sort-general.md).
+2. A transitive free base combined with an independent [generic partial order](thomas-free-generic-poset.md) or an independent [generic equivalence relation](thomas-free-independent-equivalence.md). The [grid proof](thomas-grid-two.md) treats two independent equivalences or a finite nesting chain; the [equivalence systems addendum](thomas-equivalence-systems.md) extends this to every finite implication poset, with no restriction that old tuples stay within classes.
+3. [Countably many copies of one free structure](thomas-wreath-free-complete.md) and [regular finite-depth copy towers](thomas-free-fibre-towers.md), using the [preserved-fibre interval lemma](thomas-wreath-preserved-fibres.md).
+4. [Finite primitive fibres](thomas-primitive-finite-fibres.md) and [finite transitive independent fibre actions](thomas-transitive-finite-fibres.md). The [finite-cover extension](thomas-free-base-finite-covers.md) gives strong splitting and finiteness of the fibre-preserving interval over arbitrary real-point free bases. Conclusions about arbitrary fibre-breaking groups require the conditions stated there. See the [priority discussion](thomas-finite-cover-priority.md) for known overlap and the distinction from earlier finite-cover classifications.
