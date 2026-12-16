@@ -54,3 +54,31 @@ Lipschitz test by at most mesh × mass × Lipschitz constant. The
 density-identification and percolation convergence conclusions are
 still separate. Replay these additions with
 `lake build +KiwiLean.R404.MeasuredShell:olean +KiwiLean.R404.InterpolationModulus:olean +KiwiLean.R404.HistogramTests:olean`.
+
+## Local limits and the finite-reservoir estimate
+
+[Window compactness](KiwiLean/R404/WindowCompactness.lean) gives compact
+families of interpolated profiles on each local window. The
+[countable diagonal argument](KiwiLean/R404/WindowDiagonal.lean)
+extracts one subsequence for every window and difference order.
+[Interpolation limits](KiwiLean/R404/InterpolationLimit.lean) transfer
+those limits to the floored grid. [Tent tests](KiwiLean/R404/DensityUniqueness.lean)
+determine a continuous profile uniquely, and
+[affine histogram tests](KiwiLean/R404/AffineHistogramTests.lean) bound
+the test error from replacing each constant cell by its affine profile.
+Identification with the actual limiting measure remains open here.
+
+[Reservoir records](KiwiLean/R404/ReservoirRecords.lean) factor the
+shell characteristic function on each conditionally independent good
+record. The [phase-gap bound](KiwiLean/R404/ReservoirPhaseGap.lean)
+derives a one-coordinate contraction from a dominated coupling and a
+positive separated phase window. The
+[reservoir shell bound](KiwiLean/R404/ReservoirEnvelope.lean) then
+supplies (9) from this finite-record setup, including quantitative
+control of the bad-record mass, the shell mass and the truncated
+moment. The actual percolation construction of those inputs, exterior
+products and the terminal whole-plane shell are not proved here.
+
+```sh
+lake build +KiwiLean.R404.WindowDiagonal:olean +KiwiLean.R404.InterpolationLimit:olean +KiwiLean.R404.DensityUniqueness:olean +KiwiLean.R404.AffineHistogramTests:olean +KiwiLean.R404.ReservoirEnvelope:olean +KiwiLean.R404.ReservoirPhaseGap:olean
+```
