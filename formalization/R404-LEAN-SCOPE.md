@@ -143,3 +143,16 @@ full ranked percolation result remains partial.
 ```sh
 lake build +KiwiLean.R404.TriangularDyadic:olean +KiwiLean.R404.WindowDensityMeasure:olean
 ```
+
+[The actual shell sum](KiwiLean/R404/TriangularWindowBound.lean)
+now yields equation (10) directly from the typed small and terminal
+shell inputs. [The real-scale theorem](KiwiLean/R404/TriangularRealScale.lean)
+uses the last dyadic scale and tracks the explicit constant factor.
+[Infinite product regrouping](KiwiLean/R404/ReservoirInfiniteProduct.lean)
+and [the triangular hidden-mask theorem](KiwiLean/R404/TriangularHiddenMasks.lean)
+prove conditional independence for the actual site bits in disjoint
+hidden boxes given an exterior-only positive-mass record. Verifying
+that the manuscript's selected geometric records satisfy those
+hypotheses and the moment and coupling bounds is still required.
+
+Replay with `lake build +KiwiLean.R404.TriangularRealScale:olean +KiwiLean.R404.TriangularHiddenMasks:olean`.
