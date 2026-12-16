@@ -12,7 +12,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **4.** | [Exact projections of Gorenstein Hilbert vectors](../../results/algebra-and-coding/r401-gorenstein-hilbert-projections/PROOF.md) | R401 | ✅ | [✓](../../review/reports/r401.md#5-prior-work) |
 | **4.** | [Gorenstein Hilbert functions in codimension four are unimodal](../../results/algebra-and-coding/r402-codimension-four-unimodality/PROOF.md) | R402 | ✅ | [✓](../../review/reports/r402.md#5-prior-work) |
 | | **Tier 2. Landmark results** (2) | | | |
-| **49.** | [Optimal alphabet order for synchronization strings](../../results/algebra-and-coding/r209-synchronization-string-alphabet/PROOF.md) | R209 | ⬜ | [✓](../../review/reports/r209.md#5-prior-work) |
+| **49.** | [Optimal alphabet order for synchronization strings](../../results/algebra-and-coding/r209-synchronization-string-alphabet/PROOF.md) | R209 | 🟡 | [✓](../../review/reports/r209.md#5-prior-work) |
 | **59.** | [The sandpile group law at the random graph connectivity threshold](../../projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md) | P8a | ⚙️ | [✓](../../review/reports/r002.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (6) | | | |
 | **99.** | [Anti-Hadamard matrices and consecutive binary determinants at every order](../../results/algebra-and-coding/r210-anti-hadamard-all-orders/PROOF.md) | R210 | ⚙️ | [✓](../../review/reports/r210.md#5-prior-work) |

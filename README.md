@@ -60,9 +60,9 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 <tr><th>⬜</th><th>🟡</th><th>🟢</th><th>✅</th></tr>
 </thead>
 <tbody>
-<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>38</b></td><td align="right">28</td><td align="right">0</td><td align="right">0</td><td align="right">10</td></tr>
-<tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>51</b></td><td align="right">46</td><td align="right">0</td><td align="right">0</td><td align="right">5</td></tr>
-<tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>153</b></td><td align="right">147</td><td align="right">0</td><td align="right">0</td><td align="right">6</td></tr>
+<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>38</b></td><td align="right">22</td><td align="right">1</td><td align="right">0</td><td align="right">15</td></tr>
+<tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>51</b></td><td align="right">45</td><td align="right">1</td><td align="right">0</td><td align="right">5</td></tr>
+<tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>153</b></td><td align="right">146</td><td align="right">1</td><td align="right">0</td><td align="right">6</td></tr>
 <tr><td><a href="#t4-flagships">4.&nbsp;Flagships</a></td><td align="right"><b>136</b></td><td align="right">128</td><td align="right">1</td><td align="right">0</td><td align="right">7</td></tr>
 <tr><td><a href="#t5-major-advances">5.&nbsp;Major&nbsp;advances</a></td><td align="right"><b>102</b></td><td align="right">83</td><td align="right">3</td><td align="right">0</td><td align="right">16</td></tr>
 <tr><td><a href="#t6-strong-general-results">6.&nbsp;Strong&nbsp;general&nbsp;results</a></td><td align="right"><b>88</b></td><td align="right">68</td><td align="right">2</td><td align="right">2</td><td align="right">16</td></tr>
@@ -74,7 +74,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 <tr><td><a href="#t12-focused-refinements">12.&nbsp;Focused&nbsp;refinements</a></td><td align="right"><b>28</b></td><td align="right">27</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t13-narrow-exact-results">13.&nbsp;Narrow&nbsp;exact&nbsp;results</a></td><td align="right"><b>16</b></td><td align="right">16</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t14-companions-and-limited-advances">14.&nbsp;Companions&nbsp;and&nbsp;limited&nbsp;advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Total</b></td><td align="right"><b>831</b></td><td align="right">739</td><td align="right">21</td><td align="right">5</td><td align="right">66</td></tr>
+<tr><td><b>Total</b></td><td align="right"><b>831</b></td><td align="right">731</td><td align="right">24</td><td align="right">5</td><td align="right">71</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -98,21 +98,21 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | <a name="t1-signature-results"></a>**Tier 1. Signature results** (38) | | | |
-| **1.** | [Polynomial simultaneous reduction of a lattice and its dual](results/discrete-geometry-and-tilings/r189-seysen-polynomial-reduction/PROOF.md) | R189 | ⚙️ | [✓](review/reports/r189.md#5-prior-work) |
-| **2.** | [The Abraham–Bonnet–Kubiś conjecture: every WQO is σ-BQO](results/posets-and-topology/r190-abk-wqo-decomposition/PROOF.md) | R190 | ⬜ | [✓](review/reports/r190.md#5-prior-work) |
+| **1.** | [Polynomial simultaneous reduction of a lattice and its dual](results/discrete-geometry-and-tilings/r189-seysen-polynomial-reduction/PROOF.md) | R189 | ✅ | [✓](review/reports/r189.md#5-prior-work) |
+| **2.** | [The Abraham–Bonnet–Kubiś conjecture: every WQO is σ-BQO](results/posets-and-topology/r190-abk-wqo-decomposition/PROOF.md) | R190 | ✅ | [✓](review/reports/r190.md#5-prior-work) |
 | **3.** | [Sharp log powers for increasing subsequences in centered walks](projects/monotone-subsequences-of-walks/p5a-centered-walks.md) | P5a | ✅ | [✓](review/reports/r009.md#5-prior-work) |
 | **4.** | [Exact projections of Gorenstein Hilbert vectors](results/algebra-and-coding/r401-gorenstein-hilbert-projections/PROOF.md) | R401 | ✅ | [✓](review/reports/r401.md#5-prior-work) |
 | **4.** | [Gorenstein Hilbert functions in codimension four are unimodal](results/algebra-and-coding/r402-codimension-four-unimodality/PROOF.md) | R402 | ✅ | [✓](review/reports/r402.md#5-prior-work) |
 | **6.** | [The Bárány–Reitzner wet-part variance conjecture in all dimensions](results/discrete-geometry-and-tilings/r191-barany-reitzner-variance/PROOF.md) | R191 | ⬜ | [✓](review/reports/r191.md#5-prior-work) |
 | **7.** | [Stauffer’s exact near-critical cluster-size profile](results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/PROOF.md) | R404 | ⬜ | [✓](review/reports/r404.md#5-prior-work) |
-| **8.** | [Minimum volume product for real subspaces of Lᵖ, 1 < p < 2](results/discrete-geometry-and-tilings/r192-lp-subspaces-volume-product/PROOF.md) | R192 | ⬜ | [✓](review/reports/r192.md#5-prior-work) |
+| **8.** | [Minimum volume product for real subspaces of Lᵖ, 1 < p < 2](results/discrete-geometry-and-tilings/r192-lp-subspaces-volume-product/PROOF.md) | R192 | ✅ | [✓](review/reports/r192.md#5-prior-work) |
 | **9.** | [Exponential Riesz bases on convex domains](results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/PROOF.md) | R403 | ⬜ | [✓](review/reports/r403.md#5-prior-work) |
 | **10.** | [Asymptotics for graphical partitions and dominance probabilities](results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md) | R007 | ⚙️ | [✓](review/reports/r007.md#5-prior-work) |
 | **11.** | [Translinearity implies bounded merge-width](results/graphs-and-algorithms/r399-translinear-merge-width/PROOF.md) | R399 | ⬜ | [✓](review/reports/r399.md#5-prior-work) |
-| **12.** | [Sharp order for discrete slicing in every codimension](results/discrete-geometry-and-tilings/r193-sharp-discrete-slicing/PROOF.md) | R193 | ⬜ | [✓](review/reports/r193.md#5-prior-work) |
+| **12.** | [Sharp order for discrete slicing in every codimension](results/discrete-geometry-and-tilings/r193-sharp-discrete-slicing/PROOF.md) | R193 | ✅ | [✓](review/reports/r193.md#5-prior-work) |
 | **13.** | [Triangular one-arm and cluster-diameter asymptotics](results/analysis-probability-and-optimization/r398-triangular-one-arm/PROOF.md) | R398 | ⬜ | [✓](review/reports/r398.md#5-prior-work) |
-| **13.** | [Goldberg’s exact holomorphic constant and extremizers](results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/PROOF.md) | R400 | 🖥️ | [✓](review/reports/r400.md#5-prior-work) |
-| **15.** | [Kahn’s fixed-size conjecture at every divisible order](results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/PROOF.md) | R549 | ⚙️ | [✓](review/reports/r549.md#5-prior-work) |
+| **13.** | [Goldberg’s exact holomorphic constant and extremizers](results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/PROOF.md) | R400 | 🟡 | [✓](review/reports/r400.md#5-prior-work) |
+| **15.** | [Kahn’s fixed-size conjecture at every divisible order](results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/PROOF.md) | R549 | ✅ | [✓](review/reports/r549.md#5-prior-work) |
 | **16.** | [Equal products of distinct factors: sharp finite density and stability](results/number-theory-and-additive/r199-erdos-786-finite-product-density/PROOF.md) | R199 | ⬜ | [✓](review/reports/r199.md#5-prior-work) |
 | **17.** | [Polylogarithmic approximation for embeddings into fixed graph topologies](results/graphs-and-algorithms/r412-fixed-host-metric-embedding/PROOF.md) | R412 | ⬜ | [✓](review/reports/r412.md#5-prior-work) |
 | **18.** | [The Ahlswede–Cai–Zhang constant union conjecture and equality cases](results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md) | R011 | ✅ | [✓](review/reports/r011.md#5-prior-work) |
@@ -147,7 +147,7 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **46.** | [Which cuts factor the Brownian web?](results/analysis-probability-and-optimization/r424-brownian-web-cuts/PROOF.md) | R424 | ⬜ | [✓](review/reports/r424.md#5-prior-work) |
 | **46.** | [Sharp low-density mixing and cutoff profiles on constrained Ising tori](results/analysis-probability-and-optimization/r426-kcip-low-density-mixing/PROOF.md) | R426 | ⬜ | [✓](review/reports/r426.md#5-prior-work) |
 | **48.** | [Strict expected vertex monotonicity and sharp one-point gains in every dimension](projects/random-polytope-monotonicity/r561-random-polytope-vertex-monotonicity/PROOF.md) | R561 | ⬜ | [✓](review/reports/r561.md#5-prior-work) |
-| **49.** | [Optimal alphabet order for synchronization strings](results/algebra-and-coding/r209-synchronization-string-alphabet/PROOF.md) | R209 | ⬜ | [✓](review/reports/r209.md#5-prior-work) |
+| **49.** | [Optimal alphabet order for synchronization strings](results/algebra-and-coding/r209-synchronization-string-alphabet/PROOF.md) | R209 | 🟡 | [✓](review/reports/r209.md#5-prior-work) |
 | **50.** | [Turán–Erőd’s finite-power width conjecture](results/analysis-probability-and-optimization/r421-turan-erod-finite-power-width/PROOF.md) | R421 | ⬜ | [✓](review/reports/r421.md#5-prior-work) |
 | **51.** | [Sharp adaptive coverage for random row sets in fixed Latin squares](results/number-theory-and-additive/r553-random-cyclic-progression-covers/SHARP-COVERAGE.md) | R553 | ⚙️ | [✓](review/reports/r553.md#5-prior-work) |
 | **52.** | [The primitive permutation groups at exponential rate two](results/posets-and-topology/r430-braunfeld-rate-two/PROOF.md) | R430 | ⬜ | [✓](review/reports/r430.md#5-prior-work) |
@@ -259,7 +259,7 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **157.** | [An injective extension of the intersection body operator](results/discrete-geometry-and-tilings/r304-injective-intersection-body-extension/PROOF.md) | R304 | ⬜ | [✓](review/reports/r304.md#5-prior-work) |
 | **158.** | [Kuperberg’s polar inner product with all the symmetries of the cube](results/discrete-geometry-and-tilings/r499-kuperberg-1-symmetric/PROOF.md) | R499 | ⬜ | [✓](review/reports/r499.md#5-prior-work) |
 | **159.** | [The Sylow 2-subgroup of a random bipartite sandpile group](projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md) | P8d | ⚙️ | [✓](review/reports/r092.md#5-prior-work) |
-| **159.** | [Endpoint asymptotics for three fractional Brownian arcsine laws](projects/fractional-brownian-persistence-and-conditioning/p4e-arcsine-laws.md) | P4e | ⬜ | [✓](review/reports/r028.md#5-prior-work) |
+| **159.** | [Endpoint asymptotics for three fractional Brownian arcsine laws](projects/fractional-brownian-persistence-and-conditioning/p4e-arcsine-laws.md) | P4e | 🟡 | [✓](review/reports/r028.md#5-prior-work) |
 | **161.** | [Uniform Heun accessory-parameter count](results/analysis-probability-and-optimization/r486-heun-uniform-count/PHASE.md) | R486 | ⬜ | [✓](review/reports/r486.md#5-prior-work) |
 | **162.** | [Small Poisson–Voronoi cells: volume, shape and a marked Poisson limit](results/analysis-probability-and-optimization/r472-chenavier-small-voronoi-cells/PROOF.md) | R472 | ⬜ | [✓](review/reports/r472.md#5-prior-work) |
 | **163.** | [Sequential spectral estimation at optimal worst-case observation order](results/analysis-probability-and-optimization/r573-aldous-sequential-spectral-estimation/PROOF.md) | R573 | ⬜ | [✓](review/reports/r573.md#5-prior-work) |

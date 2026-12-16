@@ -17,4 +17,19 @@ import KiwiLean.R401.FixedCodimension
 EOF
 ```
 
-The main statements use only `propext`, `Classical.choice`, and `Quot.sound`. [The fixed-codimension entry point](KiwiLean/R401/FixedCodimension.lean) also proves the pointwise least vector for every positive codimension and socle degree at least two, and classifies the complete Hilbert vectors in socle degrees four and five. Those corollaries use only the same three standard axioms. The separate adjacent-drop results of §7 are not included.
+The main statements use only `propext`, `Classical.choice`, and `Quot.sound`. [The fixed-codimension entry point](KiwiLean/R401/FixedCodimension.lean) also proves the pointwise least vector for every positive codimension and socle degree at least two, and classifies the complete Hilbert vectors in socle degrees four and five. Those corollaries use only the same three standard axioms. [The adjacent-drop endpoint](KiwiLean/R401/AdjacentDropProved.lean) separately proves the exact minimum in §7, equation (12), and realizes every allowed drop at or above the threshold. [The first strict-drop formula](KiwiLean/R401/FirstDropClosedFormProved.lean) and [the sharp fully descending-half thresholds](KiwiLean/R401/DescendingHalfProved.lean) are also checked in the same characteristic range. The fully descending statement uses socle degree at least four and constructs one actual algebra at every allowed codimension.
+
+[The simultaneous initial drops](KiwiLean/R401/IntermediateFirstDrop.lean) are also realized at the exact first-drop threshold for every admissible intermediate index.
+
+
+Replay the supplemental endpoints from `formalization/`:
+
+```sh
+lake build +KiwiLean.R401.AdjacentDropProved:olean +KiwiLean.R401.FirstDropClosedFormProved:olean +KiwiLean.R401.DescendingHalfProved:olean
+lake env lean -DwarningAsError=true --error=hasSorry --stdin <<'LEAN'
+import KiwiLean.R401.DescendingHalfProved
+#print axioms KiwiLean.R401.AdjacentDropProved.leastCost_isLeast
+#print axioms KiwiLean.R401.FirstDropClosedFormProved.permits_first_strict_drop_iff
+#print axioms KiwiLean.R401.DescendingHalfProved.descending_half_exists_iff_parity
+LEAN
+```
