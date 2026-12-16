@@ -1,0 +1,5 @@
+Strict native proof checked; inline #print axioms not run for this file. No further launch after pause.
+2026-12-16T16:36:40Z	119	0	--error=hasSorry -o KiwiLean/R412/SectorWitness.olean KiwiLean/R412/SectorWitness.lean
+67f5d918a305a271557c61f082e1498a17ca9ae153cf743303fb3c7b49c465b0  KiwiLean/R412/SectorWitness.lean
+33bb350ad1e5883655bc1c1f56a888e1564ea95d9c7464fa8bff989159fac826  KiwiLean/R412/SectorWitness.olean
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  SectorWitness.log
