@@ -76,16 +76,16 @@ private theorem exterior_of_chart
       zero_im] at above
     exact lt_irrefl _ above
 
-private def unAffine (b₁ b₂ : ℝ) (z : ℂ) : ℂ :=
+def unAffine (b₁ b₂ : ℝ) (z : ℂ) : ℂ :=
   (z - (center b₁ b₂:ℂ)) / (slope b₁ b₂:ℂ)
 
 include h₁ in
-private theorem aff_undo (z : ℂ) : affine b₁ b₂ (unAffine b₁ b₂ z) = z := by
+theorem aff_undo (z : ℂ) : affine b₁ b₂ (unAffine b₁ b₂ z) = z := by
   have nz := ofReal_ne_zero.mpr (slope_pos h₁).ne'
   simp [affine, unAffine, mul_div_cancel₀ _ nz]
 
 include h₁ in
-private theorem undo_aff (z : ℂ) : unAffine b₁ b₂ (affine b₁ b₂ z) = z := by
+theorem undo_aff (z : ℂ) : unAffine b₁ b₂ (affine b₁ b₂ z) = z := by
   have nz := ofReal_ne_zero.mpr (slope_pos h₁).ne'
   rw [unAffine, affine, add_sub_cancel_right, mul_div_cancel_left₀ _ nz]
 

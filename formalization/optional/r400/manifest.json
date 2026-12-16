@@ -1,11 +1,11 @@
 {
-  "scope": "Unconditional existence of a normalized holomorphic covering for some a>1 at the exact BE coveringParameter a; real symmetry, markedRadius, and analytic orders. Does not discharge the strict \u03bc<1/39 comparison or prove unrestricted extremality.",
+  "scope": "Existence of a normalized holomorphic covering for some a>1 at the exact BE coveringParameter a; real symmetry, markedRadius, analytic orders and strict \u03bc<1/39. Does not assert unrestricted extremality.",
   "versions": {
     "lean": "4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
     "TauCeti": "1f9b4414105d86e487a4ac4c3d3397076a44d0d2"
   },
-  "entry": "KiwiLean.R400.BEActualCover",
+  "entry": "KiwiLean.R400.BEActualSmallCover",
   "publicDelta": [
     {
       "path": "formalization/KiwiLean/R400/LambdaCompactReduction.lean",
@@ -804,7 +804,7 @@
     },
     {
       "path": "formalization/KiwiLean/R400/BEOrderedChartFromCompact.lean",
-      "sha256": "6fb2f9523bf94fe8a0a28ae8e5463cdd5008e55dd3253ba5a3aa09deff7a3f72",
+      "sha256": "bdd5c211df0bb413c4d24986371e5c0ff6d73f351dae38efcbbe17b62b1ecb21",
       "module": "KiwiLean.R400.BEOrderedChartFromCompact"
     },
     {
@@ -814,12 +814,12 @@
     },
     {
       "path": "formalization/KiwiLean/R400/BEProperInverse.lean",
-      "sha256": "dadee4000cbe09e28502fb928ad888351ea202e9cae86e66ba18d4c040a4009f",
+      "sha256": "3044ec3c3f549c456f1762b50f5c49fc9fedaec4ae9c750f4d52a6346b4eefb4",
       "module": "KiwiLean.R400.BEProperInverse"
     },
     {
       "path": "formalization/KiwiLean/R400/BETileInverse.lean",
-      "sha256": "5b94c3ad257466d0c53770090cbd9554ead0139d4bfcf2866b4bcfb54770a0ad",
+      "sha256": "4ddee97fc597952be6a1d6e408173a1af845f584cdff886dd9229416e51f6133",
       "module": "KiwiLean.R400.BETileInverse"
     },
     {
@@ -938,9 +938,89 @@
       "module": "KiwiLean.R400.BEChartCover"
     },
     {
+      "path": "formalization/KiwiLean/R400/BESlitDiskInverse.lean",
+      "sha256": "82e17fbfac1daa1f058f52cab21e348c5800d57e2a2c9c7d426ea3bba5cf5c76",
+      "module": "KiwiLean.R400.BESlitDiskInverse"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEClosedInverse.lean",
+      "sha256": "5ec678fa2e5cdc3658adc867f5db86b0dfc20f8fa05fa7434851959d201971b6",
+      "module": "KiwiLean.R400.BEClosedInverse"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMuArithmetic.lean",
+      "sha256": "f4a20e8a7202ae031558420f833afd791a187624971ee42699da596528cef086",
+      "module": "KiwiLean.R400.FixedMuArithmetic"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMuBarrier.lean",
+      "sha256": "e3b280dd7ce7147dd439e3bfa508e1286cb57e6522831be83dc05fbca8173ddb",
+      "module": "KiwiLean.R400.FixedMuBarrier"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMuDomain.lean",
+      "sha256": "99aca86cd617334377f24d1ba2943b2da0c76c27bfb56020da6b1a6cb21d97d7",
+      "module": "KiwiLean.R400.FixedMuDomain"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEModelInverse.lean",
+      "sha256": "abf62bba0297257f80cbf9bc0a1ffbd9faae16efb35f2c9a06283c40c309ebf2",
+      "module": "KiwiLean.R400.BEModelInverse"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEReflectedDisk.lean",
+      "sha256": "bee738ba5fc8667f9dc797688abacbd10c366426c231b3606c1724909b21abef",
+      "module": "KiwiLean.R400.BEReflectedDisk"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMuComparison.lean",
+      "sha256": "af806bd28323042e607f0c3348e8eb80163c6b9297bdb808d3686084e7d55e5b",
+      "module": "KiwiLean.R400.FixedMuComparison"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMuArcChart.lean",
+      "sha256": "0387d85cf23727c708d244133a33458cd6ab2cbfdecbc6be8a7411656611c68a",
+      "module": "KiwiLean.R400.FixedMuArcChart"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMuBEParameter.lean",
+      "sha256": "6d75778744357f4cca2091ec56bab1e6c9d98d68b741c781e7b07b05a2d19ebe",
+      "module": "KiwiLean.R400.FixedMuBEParameter"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMuBoundFromChart.lean",
+      "sha256": "384a9ee4ebfe344e92cddf0d6ec9c26f8247768d58397b495fc667424863e171",
+      "module": "KiwiLean.R400.FixedMuBoundFromChart"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEMobiusArc.lean",
+      "sha256": "9b4a199bc5a7902e130167dd5b355bea35e86243720559bbbad7f721944eba7e",
+      "module": "KiwiLean.R400.BEMobiusArc"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BERealBarrier.lean",
+      "sha256": "dab21fb16d8c5750ae9cb02b37be33bbff1007b1fc364f44a5fec0be7fc90e55",
+      "module": "KiwiLean.R400.BERealBarrier"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEPhaseBound.lean",
+      "sha256": "28d1e48d4579644fb933432d0d2b2ffb9b62160ee3c2b2df572099b6d0ccbc7c",
+      "module": "KiwiLean.R400.BEPhaseBound"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BESmallCover.lean",
+      "sha256": "e2b55c581ade98e8b44b45400855ffab5d498aedf32387aa4782da9ead256061",
+      "module": "KiwiLean.R400.BESmallCover"
+    },
+    {
       "path": "formalization/optional/r400/KiwiLean/R400/BEFromTauCeti.lean",
       "sha256": "f45c47a023016a7defdc5a6748392a0861f881c5d9bd6f6f317f24d915896c67",
       "module": "KiwiLean.R400.BEFromTauCeti"
+    },
+    {
+      "path": "formalization/optional/r400/KiwiLean/R400/BEActualSmallCover.lean",
+      "sha256": "17e769c05b52bfc5832a2781b12367bbc342ba034679f391715a1dcbed9d7831",
+      "module": "KiwiLean.R400.BEActualSmallCover"
     },
     {
       "path": "formalization/optional/r400/KiwiLean/R400/BEActualCover.lean",

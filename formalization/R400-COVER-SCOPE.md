@@ -10,9 +10,8 @@ comparison covers in this radius range are unique.
 
 The comparison derives the punctured lift, the absence of unmarked
 critical points and the required common sheet; none is a separate
-premise. Existence of the comparison cover with the required
-normalization is still an input. This does not certify the exact
-Goldberg constant or the full ranked claim.
+premise. This comparison theorem treats the normalized cover as an input.
+The optional construction below supplies it.
 
 From `formalization/`, with its existing pinned dependencies:
 
@@ -28,8 +27,7 @@ rotation and recentering classification at equality. The two
 one-points coalesce in an extremizer. The real version takes the
 appropriate real symmetry of the supplied comparison map.
 
-The construction of the cover at the required small radius and the reduction from the unrestricted
-ranked problem are still separate. Replay this extension with
+Replay this extension with
 `lake build +KiwiLean.R400.FixedCountSharp:olean`.
 
 ## Exact construction at the quadrilateral parameter
@@ -44,6 +42,17 @@ historical TauCeti Jordan-domain boundary extension, with an explicit
 [credit and pinned replay](optional/r400/README.md). Nothing is vendored
 and the default project has no new dependency.
 
-The construction does not yet prove that this radius is below (1/39).
-It therefore does not discharge the small-cover premise of the checked
-extremal comparison. The unrestricted ranked claim remains partial.
+## Strict comparison with 1/39
+
+[The small-cover endpoint](optional/r400/KiwiLean/R400/BEActualSmallCover.lean)
+constructs a covering with the same properties and proves that its
+parameter is strictly below 1/39. The inverse chart on the closed
+upper half of the model extends across the real seam by reflection.
+The squared disk coordinate realizes the two arcs of the harmonic
+comparison. The [rational barrier](KiwiLean/R400/BERealBarrier.lean)
+is at least its center value everywhere on that seam, so the exact
+position of the zero need not be assumed.
+
+This discharges the small-cover premise. The unrestricted ranked
+claim still requires assembling the count reduction and the equality
+classification with this construction.

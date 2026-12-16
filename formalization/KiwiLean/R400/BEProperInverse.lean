@@ -66,9 +66,9 @@ private theorem above_height {z : ℂ} (hz : z ∈ tile) :
   apply (Real.sqrt_le_iff).mpr
   exact ⟨hi.le, by nlinarith⟩
 
-theorem tile_subset_closure : tile ⊆ closure quadrilateral := by
+theorem epigraph_subset_closure : closedEpigraph ⊆ closure quadrilateral := by
   intro z hz
-  obtain ⟨left, right, high⟩ := above_height hz
+  obtain ⟨left, right, high⟩ := hz
   let x (t : ℝ) := (1-t)*z.re + t
   let y (t : ℝ) := lowerHeight (x t) + (z.im - lowerHeight z.re) + t
   let q (t : ℝ) : ℂ := ⟨x t, y t⟩
@@ -95,6 +95,9 @@ theorem tile_subset_closure : tile ⊆ closure quadrilateral := by
   · unfold x; nlinarith
   · unfold x; nlinarith
   · unfold y; linarith
+
+theorem tile_subset_closure : tile ⊆ closure quadrilateral :=
+  fun _ hz => epigraph_subset_closure (above_height hz)
 
 theorem compactify_target : MapsTo compactify tile (closure compactDomain \ {0}) := by
   intro z hz

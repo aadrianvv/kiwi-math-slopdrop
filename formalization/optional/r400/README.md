@@ -1,6 +1,6 @@
 # R400: actual normalized two-puncture covering
 
-The entry is `KiwiLean.R400.BEActualCover.exists_real_cover`. It proves existence at the exact covering parameter of a conformal quadrilateral. The strict comparison with 1/39 and unrestricted extremality are separate statements.
+The entry is `KiwiLean.R400.BEActualSmallCover.exists_small_real_cover`. It constructs a real normalized covering at the exact parameter of a conformal quadrilateral and proves that this parameter is strictly below 1/39. Unrestricted extremality is a separate statement.
 
 ## Optional dependency and attribution
 
@@ -8,7 +8,7 @@ This proof uses the Jordan-domain boundary extension in [TauCeti, Jordan/UpperHa
 
 ## Reproduction
 
-Use a fresh Kiwi checkout containing this proof. The project keeps its original Lean and Mathlib pins. The two donor-dependent modules `BEFromTauCeti` and `BEActualCover` are isolated under `formalization/optional/r400/` so that neither the default build nor the standard recursive checker imports the provider. `BEChartCover` and its predecessors have no provider import. The project must already have its pinned Lean binaries and mathlib dependencies available.
+Use a fresh Kiwi checkout containing this proof. The project keeps its original Lean and Mathlib pins. The three donor-dependent modules `BEFromTauCeti`, `BEActualCover` and `BEActualSmallCover` are isolated under `formalization/optional/r400/` so that neither the default build nor the standard recursive checker imports the provider. `BESmallCover` and its predecessors have no provider import. The project must already have its pinned Lean binaries and mathlib dependencies available.
 
 Run from the repository root:
 
@@ -26,4 +26,4 @@ lake env bash -c 'export LEAN_PATH="$TAU_STAGE:$LEAN_PATH"; python3 "$PACKET/ser
 lake env python3 "$PACKET/check-kiwi.py" "$REPO"
 ```
 
-The recorded run used an isolated native Lean search path with previously compiled unchanged project prerequisites, then the one-keyword visibility overlay, then the remaining named source files and a fresh top import. The fresh-order script above instead builds the whole Kiwi closure from source. `manifest.json` lists all 186 Kiwi source paths, module names and accepted source hashes; `source-manifest.json` separately covers the 152 TauCeti sources. Only source hashes, not cross-machine artifact hashes, are replay gates. The driver ends by replaying the named endpoint and the axiom audit in `audit-cover.lean`.
+The recorded run used an isolated native Lean search path with previously compiled unchanged project prerequisites, then the one-keyword visibility overlay, then the remaining named source files and a fresh top import. The fresh-order script above instead builds the whole Kiwi closure from source. `manifest.json` lists all 202 Kiwi source paths, module names and accepted source hashes; `source-manifest.json` separately covers the 152 TauCeti sources. Only source hashes, not cross-machine artifact hashes, are replay gates. The driver ends by replaying the named endpoint and the axiom audit in `audit-cover.lean`.

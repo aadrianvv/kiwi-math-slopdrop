@@ -13,13 +13,15 @@ noncomputable section
 /-- An actual compact chart of the BE domain determines the correct
 finite prevertex order and the three side maps, with no supplied
 orientation or separate circular boundary condition. -/
-theorem exists_ordered_chart_with_bottom {f : ℂ → ℂ}
+theorem exists_ordered_chart_full {f : ℂ → ℂ}
     (hc : ContinuousOn f closedUpper) (ha : AnalyticOnNhd ℂ f upperHalf)
     (hi : BijOn f upperHalf compactDomain)
     (hclosed : MapsTo f closedUpper (closure compactDomain \ {0}))
     (hreal : BijOn f {z : ℂ | z.im = 0} (frontier compactDomain \ {0})) :
     ∃ (b₀ b₁ b₂ : ℝ), b₀ < b₁ ∧ b₁ < b₂ ∧
       ∃ chart : OrderedChart b₀ b₁ b₂, chart.chart = undo ∘ f ∧
+        chart.chart (b₁ : ℂ) = 1 ∧ chart.chart (b₂ : ℂ) = 2 ∧
+        (∀ t : ℝ, b₁ < t → t < b₂ → 1 < (chart.chart (t:ℂ)).re ∧ (chart.chart (t:ℂ)).re < 2) ∧
         ∀ t : ℝ, b₁ ≤ t → t ≤ b₂ → (chart.chart (t : ℂ)).im = 0 := by
   let F : ℂ → ℂ := undo ∘ f
   have hn (z : ℂ) (hz : z ∈ closedUpper) : f z ≠ 0 :=
@@ -76,7 +78,7 @@ theorem exists_ordered_chart_with_bottom {f : ℂ → ℂ}
     atLeftCusp := e₀
     left := ?_
     round := ?_
-    right := ?_ }, rfl, ?_⟩
+    right := ?_ }, rfl, e₁, e₂, ?_, ?_⟩
   · intro t ht
     apply coord_left_side (hboundary t)
     have h := mono ht
@@ -96,6 +98,16 @@ theorem exists_ordered_chart_with_bottom {f : ℂ → ℂ}
     change coordinate (F (b₂ : ℂ)) < coordinate (F (t : ℂ)) at h
     simpa only [c₂] using h
   · intro t lo hi
+    have p := mono lo
+    have q := mono hi
+    change coordinate (F (b₁:ℂ)) < coordinate (F (t:ℂ)) at p
+    change coordinate (F (t:ℂ)) < coordinate (F (b₂:ℂ)) at q
+    rw [c₁] at p
+    rw [c₂] at q
+    change 1 < (F (t:ℂ)).re ∧ (F (t:ℂ)).re < 2
+    rw [(coord_flat_side (hboundary t) p q).1]
+    exact ⟨p,q⟩
+  · intro t lo hi
     change (F (t:ℂ)).im = 0
     rcases lo.eq_or_lt with e | lt
     · rw [← e, e₁]; simp
@@ -108,6 +120,18 @@ theorem exists_ordered_chart_with_bottom {f : ℂ → ℂ}
     rw [c₁] at p
     rw [c₂] at q
     exact (coord_flat_side (hboundary t) p q).2
+
+theorem exists_ordered_chart_with_bottom {f : ℂ → ℂ}
+    (hc : ContinuousOn f closedUpper) (ha : AnalyticOnNhd ℂ f upperHalf)
+    (hi : BijOn f upperHalf compactDomain)
+    (hclosed : MapsTo f closedUpper (closure compactDomain \ {0}))
+    (hreal : BijOn f {z : ℂ | z.im = 0} (frontier compactDomain \ {0})) :
+    ∃ (b₀ b₁ b₂ : ℝ), b₀ < b₁ ∧ b₁ < b₂ ∧
+      ∃ chart : OrderedChart b₀ b₁ b₂, chart.chart = undo ∘ f ∧
+        ∀ t : ℝ, b₁ ≤ t → t ≤ b₂ → (chart.chart (t : ℂ)).im = 0 := by
+  obtain ⟨b₀, b₁, b₂, h₀, h₁, F, eq, _, _, _, bottom⟩ :=
+    exists_ordered_chart_full hc ha hi hclosed hreal
+  exact ⟨b₀, b₁, b₂, h₀, h₁, F, eq, bottom⟩
 
 theorem exists_ordered_chart {f : ℂ → ℂ}
     (hc : ContinuousOn f closedUpper) (ha : AnalyticOnNhd ℂ f upperHalf)

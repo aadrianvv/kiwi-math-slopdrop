@@ -34,6 +34,19 @@ structure SquaredArcChart (p : ℂ) (v : ℂ → ℂ) : Prop where
   inner : ∀ z ∈ closedModel, z.re = 1 ∨ (involution z).re = 1 →
     ‖v z‖ = 1 ∧ p.re < (v z).re
 
+/-- Finite arc correspondence, without specifying the zero. -/
+structure ArcChart (p : ℂ) (v : ℂ → ℂ) : Prop where
+  analytic : AnalyticOnNhd ℂ v modelDomain
+  disk : ∀ z ∈ modelDomain, ‖v z‖ < 1
+  continuous : ContinuousOn v closedModel
+  outer : ∀ z ∈ closedModel, z.re = 0 → ‖v z‖ = 1 ∧ (v z).re < p.re
+  inner : ∀ z ∈ closedModel, z.re = 1 ∨ (involution z).re = 1 →
+    ‖v z‖ = 1 ∧ p.re < (v z).re
+
+theorem SquaredArcChart.toArcChart {p : ℂ} {v : ℂ → ℂ}
+    (c : SquaredArcChart p v) : ArcChart p v :=
+  ⟨c.analytic, c.disk, c.continuous, c.outer, c.inner⟩
+
 def arcQuotient (p v : ℂ) : ℂ := conj p * (v - p) / (v - conj p)
 
 theorem arcQuotient_unfold {p v : ℂ} (unit : ‖p‖ = 1) (ne : v ≠ conj p) :
@@ -93,13 +106,13 @@ theorem arcQuotient_circle {p v : ℂ} (unit : ‖p‖ = 1) (circle : ‖v‖ = 
     Complex.mul_re, Complex.conj_re, Complex.conj_im]
   ring
 
-private theorem arcQuotient_zero {p : ℂ} (unit : ‖p‖ = 1) : arcQuotient p 0 = p := by
+theorem arcQuotient_zero {p : ℂ} (unit : ‖p‖ = 1) : arcQuotient p 0 = p := by
   have nz : conj p ≠ 0 := norm_pos_iff.mp (by rw [Complex.norm_conj, unit]; norm_num)
   rw [arcQuotient, zero_sub, zero_sub, mul_neg, neg_div_neg_eq, div_eq_iff nz]
   ring
 
 private theorem chart_ne_conj {p : ℂ} {v : ℂ → ℂ} (unit : ‖p‖ = 1)
-    (chart : SquaredArcChart p v) {z : ℂ} (h : z ∈ closedModel) : v z ≠ conj p := by
+    (chart : ArcChart p v) {z : ℂ} (h : z ∈ closedModel) : v z ≠ conj p := by
   by_cases inside : z ∈ modelDomain
   · exact disk_ne_conj unit (chart.disk z inside)
   · have boundary : z.re = 0 ∨ z.re = 1 ∨ (involution z).re = 1 := by
@@ -113,7 +126,7 @@ private theorem chart_ne_conj {p : ℂ} {v : ℂ → ℂ} (unit : ‖p‖ = 1)
     · exact (chart.inner z h inner).2.ne re.symm
 
 private theorem chart_arcQuotient_ne_zero {p : ℂ} {v : ℂ → ℂ}
-    (unit : ‖p‖ = 1) (chart : SquaredArcChart p v) {z : ℂ} (h : z ∈ closedModel) :
+    (unit : ‖p‖ = 1) (chart : ArcChart p v) {z : ℂ} (h : z ∈ closedModel) :
     arcQuotient p (v z) ≠ 0 := by
   have pNZ : conj p ≠ 0 := norm_pos_iff.mp (by rw [Complex.norm_conj, unit]; norm_num)
   have pv : v z ≠ p := by
@@ -164,8 +177,8 @@ private theorem angle_real_neg {w : ℂ} (im : w.im = 0) (neg : w.re < 0) :
   have ratio : w.re / -w.re = -1 := by field_simp [neg.ne]
   rw [normalizedAngle, n, ratio, Real.arccos_neg_one, inv_mul_cancel₀ Real.pi_ne_zero]
 
-theorem chartDirichlet_data {p : ℂ} {v : ℂ → ℂ} (unit : ‖p‖ = 1)
-    (pUpper : 0 < p.im) (chart : SquaredArcChart p v) :
+theorem chartDirichlet_data_unpointed {p : ℂ} {v : ℂ → ℂ} (unit : ‖p‖ = 1)
+    (pUpper : 0 < p.im) (chart : ArcChart p v) :
     InnerDirichletData (chartDirichlet p v) := by
   constructor
   · intro z hz
@@ -210,6 +223,11 @@ theorem chartDirichlet_data {p : ℂ} {v : ℂ → ℂ} (unit : ‖p‖ = 1)
     rw [re]
     exact div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg (by norm_num) (sub_neg.mpr side))
       (Complex.normSq_pos.mpr (sub_ne_zero.mpr (chart_ne_conj unit chart hz)))
+
+theorem chartDirichlet_data {p : ℂ} {v : ℂ → ℂ} (unit : ‖p‖ = 1)
+    (pUpper : 0 < p.im) (chart : SquaredArcChart p v) :
+    InnerDirichletData (chartDirichlet p v) :=
+  chartDirichlet_data_unpointed unit pUpper chart.toArcChart
 
 theorem chartDirichlet_center {p : ℂ} {v : ℂ → ℂ} (unit : ‖p‖ = 1)
     (chart : SquaredArcChart p v) :
