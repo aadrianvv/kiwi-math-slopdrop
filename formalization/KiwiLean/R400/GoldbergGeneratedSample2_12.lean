@@ -1,0 +1,621 @@
+import KiwiLean.R400.GoldbergFourierSampleTape
+import KiwiLean.R400.FourierTable10
+import KiwiLean.R400.GoldbergFourierThetaStepChecked
+
+/- Kernel-replayed numeric witness. The source of the literal data is untrusted. -/
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxRecDepth 12000
+
+namespace KiwiLean.R400.Generated.Sample2_12
+
+open IntervalReplay FourierCheck SampleD FourierSampleTape
+
+private def g_alpha : Rectangle := ⟨⟨0, 0⟩,
+    ⟨729703663822135667884848015826060951, 729703663822135731546825252584195404⟩⟩
+
+private def g_u : Rectangle := ⟨⟨999999999999999999999999999999999873, 1000000000000000000000000000000000190⟩,
+    ⟨-190, 190⟩⟩
+
+private def g_tau : Rectangle := ⟨⟨2999999999999999899999999999999998361, 3000000000000000100000000000000001792⟩,
+    ⟨2449489742783177999999999999999998285, 2449489742783178200000000000000001716⟩⟩
+
+private def g_d : Rectangle := ⟨⟨-910, 1024⟩,
+    ⟨1787401639803625687041146620097707292, 1787401639803625988921239631260073612⟩⟩
+
+private def g_r : Rectangle := ⟨⟨729703663822135667884848015826060301, 729703663822135731546825252584196055⟩,
+    ⟨-651, 605⟩⟩
+
+private def g_q : Rectangle := ⟨⟨-454960943585537495918932706759474, -454960943585536144955780953449621⟩,
+    ⟨-675481575876655160, 675481575876655196⟩⟩
+
+private def g_theta : Rectangle := ⟨⟨250000413978834687280484411504762278, 250000413978834687282962954424330499⟩,
+    ⟨-1239270942612486, 1239270942612486⟩⟩
+
+private def stage0 : ThetaPartialBox := ⟨⟨⟨0, 0⟩,
+    ⟨0, 0⟩⟩,
+  ⟨⟨0, 0⟩,
+    ⟨0, 0⟩⟩,
+  ⟨⟨1000000000000000000000000000000000000, 1000000000000000000000000000000000000⟩,
+    ⟨0, 0⟩⟩⟩
+
+private def stage1 : ThetaPartialBox := ⟨⟨⟨0, 0⟩,
+    ⟨0, 0⟩⟩,
+  ⟨⟨1000000000000000000000000000000000000, 1000000000000000000000000000000000000⟩,
+    ⟨0, 0⟩⟩,
+  ⟨⟨-454960943585537495918932706759474, -454960943585536144955780953449621⟩,
+    ⟨-675481575876655160, 675481575876655196⟩⟩⟩
+
+private def stage2 : ThetaPartialBox := ⟨⟨⟨0, 0⟩,
+    ⟨0, 0⟩⟩,
+  ⟨⟨1000000000000000000000000000000000000, 1000000000000000000000000000000000000⟩,
+    ⟨0, 0⟩⟩,
+  ⟨⟨206989460188241402682186168814, 206989460188242631953126710770⟩,
+    ⟨-614635470270978, 614635470270978⟩⟩⟩
+
+private def stage3 : ThetaPartialBox := ⟨⟨⟨413978920376482805364372337628, 413978920376485263906253421540⟩,
+    ⟨-1229270940541956, 1229270940541956⟩⟩,
+  ⟨⟨1000000206989460188241402682186168814, 1000000206989460188242631953126710770⟩,
+    ⟨-614635470270978, 614635470270978⟩⟩,
+  ⟨⟨-94172120119503915546431666, -94172120119503076641031116⟩,
+    ⟨-419452700274, 419452700274⟩⟩⟩
+
+private def stage4 : ThetaPartialBox := ⟨⟨⟨413978920376482805364372337628, 413978920376485263906253421540⟩,
+    ⟨-1229270940541956, 1229270940541956⟩⟩,
+  ⟨⟨1000000206989460188241402682186168814, 1000000206989460188242631953126710770⟩,
+    ⟨-614635470270978, 614635470270978⟩⟩,
+  ⟨⟨42844636629019572617090, 42844636629020081509350⟩,
+    ⟨-254446130, 254446130⟩⟩⟩
+
+private def stage5 : ThetaPartialBox := ⟨⟨⟨413978920376482805364372337628, 413978920376485263906253421540⟩,
+    ⟨-1229270940541956, 1229270940541956⟩⟩,
+  ⟨⟨1000000206989460188241402682186168814, 1000000206989460188242631953126710770⟩,
+    ⟨-614635470270978, 614635470270978⟩⟩,
+  ⟨⟨-19492636308318458696, -19492636308318169286⟩,
+    ⟨-144705, 144705⟩⟩⟩
+
+private def stage6 : ThetaPartialBox := ⟨⟨⟨413978920376482805364372337628, 413978920376485263906253421540⟩,
+    ⟨-1229270940541956, 1229270940541956⟩⟩,
+  ⟨⟨1000000206989460188241402682186168814, 1000000206989460188242631953126710770⟩,
+    ⟨-614635470270978, 614635470270978⟩⟩,
+  ⟨⟨8868388207802115, 8868388207802276⟩,
+    ⟨-80, 80⟩⟩⟩
+
+private def stage7 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150318, 413978920376538474235500235196⟩,
+    ⟨-1229270940542436, 1229270940542436⟩⟩,
+  ⟨⟨1000000206989460188250271070393970929, 1000000206989460188251500341334513046⟩,
+    ⟨-614635470271058, 614635470271058⟩⟩,
+  ⟨⟨-4034770267106, -4034770267103⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage8 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150318, 413978920376538474235500235196⟩,
+    ⟨-1229270940542436, 1229270940542436⟩⟩,
+  ⟨⟨1000000206989460188250271070393970929, 1000000206989460188251500341334513046⟩,
+    ⟨-614635470271058, 614635470271058⟩⟩,
+  ⟨⟨1835662886, 1835662889⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage9 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150318, 413978920376538474235500235196⟩,
+    ⟨-1229270940542436, 1229270940542436⟩⟩,
+  ⟨⟨1000000206989460188250271070393970929, 1000000206989460188251500341334513046⟩,
+    ⟨-614635470271058, 614635470271058⟩⟩,
+  ⟨⟨-835156, -835153⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage10 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150318, 413978920376538474235500235196⟩,
+    ⟨-1229270940542436, 1229270940542436⟩⟩,
+  ⟨⟨1000000206989460188250271070393970929, 1000000206989460188251500341334513046⟩,
+    ⟨-614635470271058, 614635470271058⟩⟩,
+  ⟨⟨378, 381⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage11 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150318, 413978920376538474235500235196⟩,
+    ⟨-1229270940542436, 1229270940542436⟩⟩,
+  ⟨⟨1000000206989460188250271070393970929, 1000000206989460188251500341334513046⟩,
+    ⟨-614635470271058, 614635470271058⟩⟩,
+  ⟨⟨-2, 1⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage12 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150318, 413978920376538474235500235196⟩,
+    ⟨-1229270940542436, 1229270940542436⟩⟩,
+  ⟨⟨1000000206989460188250271070393970929, 1000000206989460188251500341334513046⟩,
+    ⟨-614635470271058, 614635470271058⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage13 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150294, 413978920376538474235500235220⟩,
+    ⟨-1229270940542460, 1229270940542460⟩⟩,
+  ⟨⟨1000000206989460188250271070393970927, 1000000206989460188251500341334513048⟩,
+    ⟨-614635470271060, 614635470271060⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage14 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150294, 413978920376538474235500235220⟩,
+    ⟨-1229270940542460, 1229270940542460⟩⟩,
+  ⟨⟨1000000206989460188250271070393970927, 1000000206989460188251500341334513048⟩,
+    ⟨-614635470271060, 614635470271060⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage15 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150294, 413978920376538474235500235220⟩,
+    ⟨-1229270940542460, 1229270940542460⟩⟩,
+  ⟨⟨1000000206989460188250271070393970927, 1000000206989460188251500341334513048⟩,
+    ⟨-614635470271060, 614635470271060⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage16 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150294, 413978920376538474235500235220⟩,
+    ⟨-1229270940542460, 1229270940542460⟩⟩,
+  ⟨⟨1000000206989460188250271070393970927, 1000000206989460188251500341334513048⟩,
+    ⟨-614635470271060, 614635470271060⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage17 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150294, 413978920376538474235500235220⟩,
+    ⟨-1229270940542460, 1229270940542460⟩⟩,
+  ⟨⟨1000000206989460188250271070393970927, 1000000206989460188251500341334513048⟩,
+    ⟨-614635470271060, 614635470271060⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage18 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150294, 413978920376538474235500235220⟩,
+    ⟨-1229270940542460, 1229270940542460⟩⟩,
+  ⟨⟨1000000206989460188250271070393970927, 1000000206989460188251500341334513048⟩,
+    ⟨-614635470271060, 614635470271060⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage19 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150294, 413978920376538474235500235220⟩,
+    ⟨-1229270940542460, 1229270940542460⟩⟩,
+  ⟨⟨1000000206989460188250271070393970927, 1000000206989460188251500341334513048⟩,
+    ⟨-614635470271060, 614635470271060⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage20 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150294, 413978920376538474235500235220⟩,
+    ⟨-1229270940542460, 1229270940542460⟩⟩,
+  ⟨⟨1000000206989460188250271070393970927, 1000000206989460188251500341334513048⟩,
+    ⟨-614635470271060, 614635470271060⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage21 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150254, 413978920376538474235500235260⟩,
+    ⟨-1229270940542500, 1229270940542500⟩⟩,
+  ⟨⟨1000000206989460188250271070393970925, 1000000206989460188251500341334513050⟩,
+    ⟨-614635470271062, 614635470271062⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage22 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150254, 413978920376538474235500235260⟩,
+    ⟨-1229270940542500, 1229270940542500⟩⟩,
+  ⟨⟨1000000206989460188250271070393970925, 1000000206989460188251500341334513050⟩,
+    ⟨-614635470271062, 614635470271062⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage23 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150254, 413978920376538474235500235260⟩,
+    ⟨-1229270940542500, 1229270940542500⟩⟩,
+  ⟨⟨1000000206989460188250271070393970925, 1000000206989460188251500341334513050⟩,
+    ⟨-614635470271062, 614635470271062⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage24 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150254, 413978920376538474235500235260⟩,
+    ⟨-1229270940542500, 1229270940542500⟩⟩,
+  ⟨⟨1000000206989460188250271070393970925, 1000000206989460188251500341334513050⟩,
+    ⟨-614635470271062, 614635470271062⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage25 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150254, 413978920376538474235500235260⟩,
+    ⟨-1229270940542500, 1229270940542500⟩⟩,
+  ⟨⟨1000000206989460188250271070393970925, 1000000206989460188251500341334513050⟩,
+    ⟨-614635470271062, 614635470271062⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage26 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150254, 413978920376538474235500235260⟩,
+    ⟨-1229270940542500, 1229270940542500⟩⟩,
+  ⟨⟨1000000206989460188250271070393970925, 1000000206989460188251500341334513050⟩,
+    ⟨-614635470271062, 614635470271062⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage27 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150254, 413978920376538474235500235260⟩,
+    ⟨-1229270940542500, 1229270940542500⟩⟩,
+  ⟨⟨1000000206989460188250271070393970925, 1000000206989460188251500341334513050⟩,
+    ⟨-614635470271062, 614635470271062⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage28 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150254, 413978920376538474235500235260⟩,
+    ⟨-1229270940542500, 1229270940542500⟩⟩,
+  ⟨⟨1000000206989460188250271070393970925, 1000000206989460188251500341334513050⟩,
+    ⟨-614635470271062, 614635470271062⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage29 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150254, 413978920376538474235500235260⟩,
+    ⟨-1229270940542500, 1229270940542500⟩⟩,
+  ⟨⟨1000000206989460188250271070393970925, 1000000206989460188251500341334513050⟩,
+    ⟨-614635470271062, 614635470271062⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage30 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150254, 413978920376538474235500235260⟩,
+    ⟨-1229270940542500, 1229270940542500⟩⟩,
+  ⟨⟨1000000206989460188250271070393970925, 1000000206989460188251500341334513050⟩,
+    ⟨-614635470271062, 614635470271062⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage31 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150194, 413978920376538474235500235320⟩,
+    ⟨-1229270940542560, 1229270940542560⟩⟩,
+  ⟨⟨1000000206989460188250271070393970923, 1000000206989460188251500341334513052⟩,
+    ⟨-614635470271064, 614635470271064⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage32 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150194, 413978920376538474235500235320⟩,
+    ⟨-1229270940542560, 1229270940542560⟩⟩,
+  ⟨⟨1000000206989460188250271070393970923, 1000000206989460188251500341334513052⟩,
+    ⟨-614635470271064, 614635470271064⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage33 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150194, 413978920376538474235500235320⟩,
+    ⟨-1229270940542560, 1229270940542560⟩⟩,
+  ⟨⟨1000000206989460188250271070393970923, 1000000206989460188251500341334513052⟩,
+    ⟨-614635470271064, 614635470271064⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage34 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150194, 413978920376538474235500235320⟩,
+    ⟨-1229270940542560, 1229270940542560⟩⟩,
+  ⟨⟨1000000206989460188250271070393970923, 1000000206989460188251500341334513052⟩,
+    ⟨-614635470271064, 614635470271064⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage35 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150194, 413978920376538474235500235320⟩,
+    ⟨-1229270940542560, 1229270940542560⟩⟩,
+  ⟨⟨1000000206989460188250271070393970923, 1000000206989460188251500341334513052⟩,
+    ⟨-614635470271064, 614635470271064⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage36 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150194, 413978920376538474235500235320⟩,
+    ⟨-1229270940542560, 1229270940542560⟩⟩,
+  ⟨⟨1000000206989460188250271070393970923, 1000000206989460188251500341334513052⟩,
+    ⟨-614635470271064, 614635470271064⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage37 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150194, 413978920376538474235500235320⟩,
+    ⟨-1229270940542560, 1229270940542560⟩⟩,
+  ⟨⟨1000000206989460188250271070393970923, 1000000206989460188251500341334513052⟩,
+    ⟨-614635470271064, 614635470271064⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage38 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150194, 413978920376538474235500235320⟩,
+    ⟨-1229270940542560, 1229270940542560⟩⟩,
+  ⟨⟨1000000206989460188250271070393970923, 1000000206989460188251500341334513052⟩,
+    ⟨-614635470271064, 614635470271064⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage39 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150194, 413978920376538474235500235320⟩,
+    ⟨-1229270940542560, 1229270940542560⟩⟩,
+  ⟨⟨1000000206989460188250271070393970923, 1000000206989460188251500341334513052⟩,
+    ⟨-614635470271064, 614635470271064⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage40 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150194, 413978920376538474235500235320⟩,
+    ⟨-1229270940542560, 1229270940542560⟩⟩,
+  ⟨⟨1000000206989460188250271070393970923, 1000000206989460188251500341334513052⟩,
+    ⟨-614635470271064, 614635470271064⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage41 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150194, 413978920376538474235500235320⟩,
+    ⟨-1229270940542560, 1229270940542560⟩⟩,
+  ⟨⟨1000000206989460188250271070393970923, 1000000206989460188251500341334513052⟩,
+    ⟨-614635470271064, 614635470271064⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage42 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150194, 413978920376538474235500235320⟩,
+    ⟨-1229270940542560, 1229270940542560⟩⟩,
+  ⟨⟨1000000206989460188250271070393970923, 1000000206989460188251500341334513052⟩,
+    ⟨-614635470271064, 614635470271064⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private def stage43 : ThetaPartialBox := ⟨⟨⟨413978920376536015693619150110, 413978920376538474235500235404⟩,
+    ⟨-1229270940542644, 1229270940542644⟩⟩,
+  ⟨⟨1000000206989460188250271070393970921, 1000000206989460188251500341334513054⟩,
+    ⟨-614635470271066, 614635470271066⟩⟩,
+  ⟨⟨-2, 2⟩,
+    ⟨-2, 2⟩⟩⟩
+
+private theorem transition0 :
+    thetaStep 2 0 g_q stage0 = stage1 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition1 :
+    thetaStep 2 1 g_q stage1 = stage2 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition2 :
+    thetaStep 2 2 g_q stage2 = stage3 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition3 :
+    thetaStep 2 3 g_q stage3 = stage4 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition4 :
+    thetaStep 2 4 g_q stage4 = stage5 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition5 :
+    thetaStep 2 5 g_q stage5 = stage6 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition6 :
+    thetaStep 2 6 g_q stage6 = stage7 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition7 :
+    thetaStep 2 7 g_q stage7 = stage8 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition8 :
+    thetaStep 2 8 g_q stage8 = stage9 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition9 :
+    thetaStep 2 9 g_q stage9 = stage10 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition10 :
+    thetaStep 2 10 g_q stage10 = stage11 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition11 :
+    thetaStep 2 11 g_q stage11 = stage12 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition12 :
+    thetaStep 2 12 g_q stage12 = stage13 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition13 :
+    thetaStep 2 13 g_q stage13 = stage14 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition14 :
+    thetaStep 2 14 g_q stage14 = stage15 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition15 :
+    thetaStep 2 15 g_q stage15 = stage16 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition16 :
+    thetaStep 2 16 g_q stage16 = stage17 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition17 :
+    thetaStep 2 17 g_q stage17 = stage18 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition18 :
+    thetaStep 2 18 g_q stage18 = stage19 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition19 :
+    thetaStep 2 19 g_q stage19 = stage20 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition20 :
+    thetaStep 2 20 g_q stage20 = stage21 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition21 :
+    thetaStep 2 21 g_q stage21 = stage22 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition22 :
+    thetaStep 2 22 g_q stage22 = stage23 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition23 :
+    thetaStep 2 23 g_q stage23 = stage24 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition24 :
+    thetaStep 2 24 g_q stage24 = stage25 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition25 :
+    thetaStep 2 25 g_q stage25 = stage26 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition26 :
+    thetaStep 2 26 g_q stage26 = stage27 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition27 :
+    thetaStep 2 27 g_q stage27 = stage28 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition28 :
+    thetaStep 2 28 g_q stage28 = stage29 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition29 :
+    thetaStep 2 29 g_q stage29 = stage30 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition30 :
+    thetaStep 2 30 g_q stage30 = stage31 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition31 :
+    thetaStep 2 31 g_q stage31 = stage32 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition32 :
+    thetaStep 2 32 g_q stage32 = stage33 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition33 :
+    thetaStep 2 33 g_q stage33 = stage34 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition34 :
+    thetaStep 2 34 g_q stage34 = stage35 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition35 :
+    thetaStep 2 35 g_q stage35 = stage36 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition36 :
+    thetaStep 2 36 g_q stage36 = stage37 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition37 :
+    thetaStep 2 37 g_q stage37 = stage38 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition38 :
+    thetaStep 2 38 g_q stage38 = stage39 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition39 :
+    thetaStep 2 39 g_q stage39 = stage40 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition40 :
+    thetaStep 2 40 g_q stage40 = stage41 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition41 :
+    thetaStep 2 41 g_q stage41 = stage42 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem transition42 :
+    thetaStep 2 42 g_q stage42 = stage43 := by
+  apply thetaPartialBoxes_eq
+  decide +kernel
+
+private theorem firstStage : ThetaTrace 2 g_q 0 stage0 := .zero
+
+private theorem checkedTheta : ThetaTrace 2 g_q 43 stage43 :=
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  .snoc (
+  firstStage) transition0) transition1) transition2) transition3) transition4) transition5) transition6) transition7) transition8) transition9) transition10) transition11) transition12) transition13) transition14) transition15) transition16) transition17) transition18) transition19) transition20) transition21) transition22) transition23) transition24) transition25) transition26) transition27) transition28) transition29) transition30) transition31) transition32) transition33) transition34) transition35) transition36) transition37) transition38) transition39) transition40) transition41) transition42
+
+private def originalGeometry : GeometryBoxes := ⟨g_d, g_r, g_q⟩
+
+private theorem checkedGeometry :
+    geometryBoxes 2 (signedSample 12) = .ok originalGeometry := by
+  apply geometryBoxes_eq_of_parts (alpha := g_alpha) (u := g_u) (tau := g_tau)
+  all_goals decide +kernel
+
+def literalSample : Rectangle := ⟨⟨-4885593495240585398051719749072508576, -4885593495240584385948218671489705808⟩,
+    ⟨-27835452320294546, 27835452320294858⟩⟩
+
+theorem exactOriginalSample :
+    sampleDBox 2 (signedSample 12) = .ok literalSample := by
+  apply sampleDBox_eq_of_trace checkedGeometry (by decide +kernel) checkedTheta (theta := g_theta)
+  all_goals decide +kernel
+
+end KiwiLean.R400.Generated.Sample2_12
