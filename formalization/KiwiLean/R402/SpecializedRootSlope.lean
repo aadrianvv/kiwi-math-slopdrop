@@ -119,6 +119,89 @@ theorem closed_motion_root (base : Chart → K) {q : ChartCoeffs K}
       exact simple.map (Polynomial.mapRingHom (specializeAt base opened))
     exact sep.eval₂_derivative_ne_zero (RingHom.id K) root
 
+/-- The first coefficient in all directions is the same linear
+implicit derivative of the actual localized root. This uses the
+primitive relation and nonzero slope already needed by the finite
+open argument, but not its transverse numerator guard. -/
+theorem specialized_root_first (base : Chart → K) {q : ChartCoeffs K}
+    (opened : MvPolynomial.eval base q ≠ 0) (f : Polynomial (Localization.Away q)) (t : K)
+    (simple : IsCoprime f f.derivative) (root : (f.map (specializeAt base opened)).eval t = 0)
+    (p : Ring5 K)
+    (vanishes : f ∣ (chartSplit p).map (algebraMap (ChartCoeffs K) (Localization.Away q)))
+    (denominator : IsCoprime f ((chartSplit (pderiv 0 p)).map (algebraMap (ChartCoeffs K) (Localization.Away q))))
+    (a : Fin 4 → K) :
+    PowerSeries.coeff 1 (closedMotion base opened f t a) =
+      ∑ i : Fin 4, a i * implicitSlope (closedValue base t) p i.succ := by
+  classical
+  let mapBase := algebraMap (ChartCoeffs K) (Localization.Away q)
+  let φ := specializeAt base opened
+  have specialize : φ.comp mapBase = MvPolynomial.eval base :=
+    RingHom.ext (specializeAt_on_polynomial base opened)
+  have witness (w : Ring5 K) (guard : IsCoprime f ((chartSplit w).map mapBase)) :
+      closedValue base t w ≠ 0 := by
+    have survived := (specialized_root_tests φ f ((chartSplit p).map mapBase) ((chartSplit w).map mapBase)
+      t vanishes guard root).2
+    rw [Polynomial.map_map, specialize, eval_chartSplit] at survived
+    exact survived
+  have nonzero : closedValue base t (pderiv 0 p) ≠ 0 := witness _ denominator
+  let z := closedMotion base opened f t
+  have center (a : Fin 4 → K) : PowerSeries.constantCoeff (z a) = closedValue base t (X 0) := by
+    change PowerSeries.constantCoeff (closedMotion base opened f t a) = (closedValue base t) (X 0)
+    rw [closedMotion, formalRoot_constant]
+    simp [closedValue]
+  have actual (a : Fin 4 → K) : aeval (path (closedValue base t) a (z a)) p = 0 := by
+    let A := a ∘ chartEntry.symm
+    let ψ := formalAt base A opened
+    have formalComp : ψ.comp mapBase = (chartFormalLine base A).toRingHom :=
+      RingHom.ext (formalAt_on_polynomial base A opened)
+    obtain ⟨quotient, equality⟩ := vanishes
+    have same : ((chartSplit p).map (chartFormalLine base A)) = (f.map ψ) * (quotient.map ψ) := by
+      change (chartSplit p).map (chartFormalLine base A).toRingHom = _
+      rw [← formalComp, ← Polynomial.map_map, equality, Polynomial.map_mul]
+    have lifted := closed_motion_root base opened f t simple root a
+    change (f.map ψ).eval (z a) = 0 at lifted
+    rw [← eval_chart_path, same, Polynomial.eval_mul, lifted, zero_mul]
+  exact root_path_first (closedValue base t) p a (z a) (center a) (actual a) nonzero
+
+/-- The four coefficients used by the determinant test describe
+the first root coefficient in every chart direction. -/
+theorem specialized_root_chart_first (base : Chart → K) {q : ChartCoeffs K}
+    (opened : MvPolynomial.eval base q ≠ 0) (f : Polynomial (Localization.Away q)) (t : K)
+    (simple : IsCoprime f f.derivative) (root : (f.map (specializeAt base opened)).eval t = 0)
+    (p : Ring5 K)
+    (vanishes : f ∣ (chartSplit p).map (algebraMap (ChartCoeffs K) (Localization.Away q)))
+    (denominator : IsCoprime f ((chartSplit (pderiv 0 p)).map (algebraMap (ChartCoeffs K) (Localization.Away q))))
+    (A : Chart → K) :
+    PowerSeries.coeff 1 (closedMotion base opened f t (A ∘ chartEntry)) =
+      MvPolynomial.eval A (matrixLinear (rootFirstCoefficients (closedMotion base opened f t))) := by
+  classical
+  have exactFirst := specialized_root_first base opened f t simple root p vanishes denominator
+  have slopes (i : Fin 2 × Fin 2) :
+      rootFirstCoefficients (closedMotion base opened f t) i =
+        implicitSlope (closedValue base t) p (matrixIndex i).succ := by
+    unfold rootFirstCoefficients
+    rw [exactFirst, Finset.sum_eq_single (matrixIndex i)]
+    · simp
+    · intro j _ different
+      simp [different]
+    · simp
+  rw [exactFirst, Fin.sum_univ_four]
+  have e0 : chartEntry 0 = (0, 0) := by decide
+  have e1 : chartEntry 1 = (1, 0) := by decide
+  have e2 : chartEntry 2 = (0, 1) := by decide
+  have e3 : chartEntry 3 = (1, 1) := by decide
+  have m0 : (matrixIndex (0, 0)).succ = (1 : Fin 5) := by decide
+  have m1 : (matrixIndex (1, 0)).succ = (2 : Fin 5) := by decide
+  have m2 : (matrixIndex (0, 1)).succ = (3 : Fin 5) := by decide
+  have m3 : (matrixIndex (1, 1)).succ = (4 : Fin 5) := by decide
+  simp only [Function.comp_apply,e0,e1,e2,e3,matrixLinear,rowLinear,MvPolynomial.eval_add,
+    MvPolynomial.eval_mul,MvPolynomial.eval_C,MvPolynomial.eval_X,slopes,m0,m1,m2,m3,
+    show (0 : Fin 4).succ = (1 : Fin 5) by decide,
+    show (1 : Fin 4).succ = (2 : Fin 5) by decide,
+    show (2 : Fin 4).succ = (3 : Fin 5) by decide,
+    show (3 : Fin 4).succ = (4 : Fin 5) by decide]
+  ring
+
 /-- The finite-open guards suffice to recover a nonzero direction at
 this actual specialized simple root. No dominance or generic-point
 injectivity hypothesis is made on the specialized field. -/
@@ -145,26 +228,10 @@ theorem specialized_determinant_direction (base : Chart → K) {q : ChartCoeffs 
   have nonzero : closedValue base t (pderiv 0 p) ≠ 0 := witness _ denominator
   have tested : closedValue base t (transverseNumerator p row) ≠ 0 := witness _ numerator
   let z := closedMotion base opened f t
-  have center (a : Fin 4 → K) : PowerSeries.constantCoeff (z a) = closedValue base t (X 0) := by
-    change PowerSeries.constantCoeff (closedMotion base opened f t a) = (closedValue base t) (X 0)
-    rw [closedMotion, formalRoot_constant]
-    simp [closedValue]
-  have actual (a : Fin 4 → K) : aeval (path (closedValue base t) a (z a)) p = 0 := by
-    let A := a ∘ chartEntry.symm
-    let ψ := formalAt base A opened
-    have formalComp : ψ.comp mapBase = (chartFormalLine base A).toRingHom :=
-      RingHom.ext (formalAt_on_polynomial base A opened)
-    obtain ⟨quotient, equality⟩ := vanishes
-    have same : ((chartSplit p).map (chartFormalLine base A)) = (f.map ψ) * (quotient.map ψ) := by
-      change (chartSplit p).map (chartFormalLine base A).toRingHom = _
-      rw [← formalComp, ← Polynomial.map_map, equality, Polynomial.map_mul]
-    have lifted := closed_motion_root base opened f t simple root a
-    change (f.map ψ).eval (z a) = 0 at lifted
-    rw [← eval_chart_path, same, Polynomial.eval_mul, lifted, zero_mul]
   have slopes (i : Fin 2 × Fin 2) :
       rootFirstCoefficients z i = implicitSlope (closedValue base t) p (matrixIndex i).succ := by
     unfold rootFirstCoefficients
-    rw [root_path_first (closedValue base t) p _ _ (center _) (actual _) nonzero]
+    rw [specialized_root_first base opened f t simple root p vanishes denominator]
     rw [Finset.sum_eq_single (matrixIndex i)]
     · simp
     · intro j _ different
