@@ -60,7 +60,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 <tr><th>⬜</th><th>🟡</th><th>🟢</th><th>✅</th></tr>
 </thead>
 <tbody>
-<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>38</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">20</td></tr>
+<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>38</b></td><td align="right">16</td><td align="right">0</td><td align="right">0</td><td align="right">22</td></tr>
 <tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>51</b></td><td align="right">45</td><td align="right">1</td><td align="right">0</td><td align="right">5</td></tr>
 <tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>153</b></td><td align="right">146</td><td align="right">1</td><td align="right">0</td><td align="right">6</td></tr>
 <tr><td><a href="#t4-flagships">4.&nbsp;Flagships</a></td><td align="right"><b>136</b></td><td align="right">128</td><td align="right">1</td><td align="right">0</td><td align="right">7</td></tr>
@@ -74,7 +74,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 <tr><td><a href="#t12-focused-refinements">12.&nbsp;Focused&nbsp;refinements</a></td><td align="right"><b>28</b></td><td align="right">27</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t13-narrow-exact-results">13.&nbsp;Narrow&nbsp;exact&nbsp;results</a></td><td align="right"><b>16</b></td><td align="right">16</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t14-companions-and-limited-advances">14.&nbsp;Companions&nbsp;and&nbsp;limited&nbsp;advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Total</b></td><td align="right"><b>831</b></td><td align="right">727</td><td align="right">23</td><td align="right">5</td><td align="right">76</td></tr>
+<tr><td><b>Total</b></td><td align="right"><b>831</b></td><td align="right">725</td><td align="right">23</td><td align="right">5</td><td align="right">78</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -110,7 +110,7 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **10.** | [Asymptotics for graphical partitions and dominance probabilities](results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md) | R007 | ⚙️ | [✓](review/reports/r007.md#5-prior-work) |
 | **11.** | [Translinearity implies bounded merge-width](results/graphs-and-algorithms/r399-translinear-merge-width/PROOF.md) | R399 | ✅ | [✓](review/reports/r399.md#5-prior-work) |
 | **12.** | [Sharp order for discrete slicing in every codimension](results/discrete-geometry-and-tilings/r193-sharp-discrete-slicing/PROOF.md) | R193 | ✅ | [✓](review/reports/r193.md#5-prior-work) |
-| **13.** | [Triangular one-arm and cluster-diameter asymptotics](results/analysis-probability-and-optimization/r398-triangular-one-arm/PROOF.md) | R398 | ⬜ | [✓](review/reports/r398.md#5-prior-work) |
+| **13.** | [Triangular one-arm and cluster-diameter asymptotics](results/analysis-probability-and-optimization/r398-triangular-one-arm/PROOF.md) | R398 | ✅ | [✓](review/reports/r398.md#5-prior-work) |
 | **13.** | [Goldberg’s exact holomorphic constant and extremizers](results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/PROOF.md) | R400 | ✅ | [✓](review/reports/r400.md#5-prior-work) |
 | **15.** | [Kahn’s fixed-size conjecture at every divisible order](results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/PROOF.md) | R549 | ✅ | [✓](review/reports/r549.md#5-prior-work) |
 | **16.** | [Equal products of distinct factors: sharp finite density and stability](results/number-theory-and-additive/r199-erdos-786-finite-product-density/PROOF.md) | R199 | ✅ | [✓](review/reports/r199.md#5-prior-work) |
@@ -121,7 +121,7 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **21.** | [A universal subsequence exponent for walks with fixed covariance](projects/monotone-subsequences-of-walks/p5d-fixed-covariance.md) | P5d | ✅ | [✓](review/reports/r006.md#5-prior-work) |
 | **22.** | [Monadic NIP and exponential orbit growth](projects/monadic-nip-orbits/EXPONENTIAL.md) | P25a | ⬜ | [✓](review/reports/r407.md#5-prior-work) |
 | **23.** | [Analytic Jordan curves preserved by rational maps](results/analysis-probability-and-optimization/r405-analytic-invariant-jordan-curves/PROOF.md) | R405 | ⬜ | [✓](review/reports/r405.md#5-prior-work) |
-| **24.** | [An absolute order cutoff for the Upper Matching Conjecture](results/graphs-and-algorithms/r552-upper-matching-catalan-range/ABSOLUTE.md) | R552 | ⚙️ | [✓](review/reports/r552.md#5-prior-work) |
+| **24.** | [An absolute order cutoff for the Upper Matching Conjecture](results/graphs-and-algorithms/r552-upper-matching-catalan-range/ABSOLUTE.md) | R552 | ✅ | [✓](review/reports/r552.md#5-prior-work) |
 | **25.** | [Sharp rates for linear extension counts at every comparability density](projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) | P6a | ✅ | [✓](review/reports/r012.md#5-prior-work) |
 | **26.** | [Higher generic rigidity without large missing faces](projects/rigidity-and-middle-stresses/RIGIDITY.md) | P26a | ⬜ | [✓](review/reports/r419.md#5-prior-work) |
 | **26.** | [Natural affine reconstruction from middle stresses](projects/rigidity-and-middle-stresses/AFFINE.md) | P26b | ⬜ | [✓](review/reports/r420.md#5-prior-work) |

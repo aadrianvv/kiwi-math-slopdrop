@@ -1,4 +1,4 @@
-"""Fresh strict replay of the marked-Cardy reduction with the pinned provider already built."""
+"""Fresh strict replay of the one-arm and diameter theorem with the pinned provider already built."""
 from pathlib import Path
 import hashlib
 import json
