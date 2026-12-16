@@ -17,7 +17,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 2. Landmark results** (1) | | | |
 | **45.** | [Unconditional strict asymmetry in Molchan–Khokhlov persistence](../../projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md) | P4b | ✅ | [✓](../../review/reports/r024.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (3) | | | |
-| **159.** | [Endpoint asymptotics for three fractional Brownian arcsine laws](../../projects/fractional-brownian-persistence-and-conditioning/p4e-arcsine-laws.md) | P4e | ⬜ | [✓](../../review/reports/r028.md#5-prior-work) |
+| **159.** | [Endpoint asymptotics for three fractional Brownian arcsine laws](../../projects/fractional-brownian-persistence-and-conditioning/p4e-arcsine-laws.md) | P4e | 🟡 | [✓](../../review/reports/r028.md#5-prior-work) |
 | **196.** | [A fractional Brownian meander for discrete and continuous barriers](../../projects/fractional-brownian-persistence-and-conditioning/p4c-meander.md) | P4c | ⬜ | [✓](../../review/reports/r026.md#5-prior-work) |
 | **224.** | [Fractional Brownian excursions and the density near an absorbing wall](../../projects/fractional-brownian-persistence-and-conditioning/p4d-excursions.md) | P4d | ⬜ | [✓](../../review/reports/r027.md#5-prior-work) |
 | | **Tier 4. Flagships** (5) | | | |

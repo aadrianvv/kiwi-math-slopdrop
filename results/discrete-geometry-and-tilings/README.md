@@ -12,7 +12,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **1.** | [Polynomial simultaneous reduction of a lattice and its dual](../../results/discrete-geometry-and-tilings/r189-seysen-polynomial-reduction/PROOF.md) | R189 | ✅ | [✓](../../review/reports/r189.md#5-prior-work) |
 | **6.** | [The Bárány–Reitzner wet-part variance conjecture in all dimensions](../../results/discrete-geometry-and-tilings/r191-barany-reitzner-variance/PROOF.md) | R191 | ⬜ | [✓](../../review/reports/r191.md#5-prior-work) |
 | **8.** | [Minimum volume product for real subspaces of Lᵖ, 1 < p < 2](../../results/discrete-geometry-and-tilings/r192-lp-subspaces-volume-product/PROOF.md) | R192 | ✅ | [✓](../../review/reports/r192.md#5-prior-work) |
-| **12.** | [Sharp order for discrete slicing in every codimension](../../results/discrete-geometry-and-tilings/r193-sharp-discrete-slicing/PROOF.md) | R193 | ⬜ | [✓](../../review/reports/r193.md#5-prior-work) |
+| **12.** | [Sharp order for discrete slicing in every codimension](../../results/discrete-geometry-and-tilings/r193-sharp-discrete-slicing/PROOF.md) | R193 | ✅ | [✓](../../review/reports/r193.md#5-prior-work) |
 | **19.** | [Valtr’s large-hole conjecture in even dimensions](../../results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md) | R052 | ✅ | [✓](../../review/reports/r052.md#5-prior-work) |
 | **26.** | [Higher generic rigidity without large missing faces](../../projects/rigidity-and-middle-stresses/RIGIDITY.md) | P26a | ⬜ | [✓](../../review/reports/r419.md#5-prior-work) |
 | **26.** | [Natural affine reconstruction from middle stresses](../../projects/rigidity-and-middle-stresses/AFFINE.md) | P26b | ⬜ | [✓](../../review/reports/r420.md#5-prior-work) |

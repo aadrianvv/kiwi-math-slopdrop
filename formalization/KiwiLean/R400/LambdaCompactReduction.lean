@@ -42,7 +42,7 @@ private theorem quarter_fourth (τ : ℂ) :
     simp [Complex.mul_re, Complex.mul_im]
   rw [value, mul_pow, ← Real.exp_nat_mul, radius]
   have exponent : (4 : ℝ) * (-(Real.pi / 4) * τ.im) = -Real.pi * τ.im := by ring
-  norm_num only [Nat.cast_ofNat] 
+  norm_num only [Nat.cast_ofNat]
   rw [exponent]
 
 /-- Uniform cusp decay; no condition on the real part of τ. -/
