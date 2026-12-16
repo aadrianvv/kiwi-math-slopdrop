@@ -1,0 +1,12 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+mathlib: 56a005855ea17e0b0958f73ec801ae140b0a1679
+Kiwi source: 0ee2c633484554e3e12ec3b0d008241f59294159
+Manuscript blob: 83b57907a2ada879de128042e863fe505cbbe3c5
+30e2ca44d540a6a5c10134b2107d045680e334cc29f37504673c9bc95c451e27  KiwiLean/R412/Flatten.lean
+Direct check using pinned mathlib and dependency oleans present on LEAN_PATH.
+lean -j1 -DwarningAsError=true --error=hasSorry -o KiwiLean/R412/Flatten.olean KiwiLean/R412/Flatten.lean
+'KiwiLean.R412.Routing.Diagram.Split.flatten' depends on axioms: [propext, Quot.sound]
+'KiwiLean.R412.Routing.Diagram.Split.flatten_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R412.Routing.Diagram.Realizes.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R412.Routing.Diagram.Realizes.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit: 0
