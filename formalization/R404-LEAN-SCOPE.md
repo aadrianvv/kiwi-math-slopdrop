@@ -156,3 +156,21 @@ that the manuscript's selected geometric records satisfy those
 hypotheses and the moment and coupling bounds is still required.
 
 Replay with `lake build +KiwiLean.R404.TriangularRealScale:olean +KiwiLean.R404.TriangularHiddenMasks:olean`.
+
+## Deterministic reservoir gluing and actual finite records
+
+[Triangular walks](KiwiLean/R404/TriangularPaths.lean) check first
+hits of integer layers. The [reservoir geometry](KiwiLean/R404/TriangularReservoirGeometry.lean)
+reroutes paths around certified connected open boundaries and
+splits the actual origin cluster into the exterior cluster and
+attached visible-boundary components. The
+[finite shell decomposition](KiwiLean/R404/TriangularReservoirShell.lean)
+checks both exterior readability of the radius test and equality
+of the actual total volume with visible mass plus wired masses.
+[Actual finite records](KiwiLean/R404/TriangularReservoirRecords.lean)
+then construct the record partition and the shell Fourier product
+under a prescribed exterior-stable exploration. The construction
+does not yet prove that the manuscript's outermost-circuit selection
+has that stability, or the probability and local mass bounds.
+
+Replay with `lake build +KiwiLean.R404.TriangularReservoirRecords:olean`.
