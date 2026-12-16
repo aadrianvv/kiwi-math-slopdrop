@@ -96,3 +96,43 @@ Fix $\delta>0$ small. Along any ray from the origin parameterized by relative ra
 This follows by Chebyshev against $z^2dz$ with decreasing inverse derivative (the inverse is Lipschitz for fixed $\delta$ and large $j$ by the lower bound on forward secant slopes). The radial factor $t^{d-1}$ costs only $1+o(1)$ uniformly. Where $\eta_j\le\delta$, use $\eta_j^3\le\delta\eta_j^2$ pointwise. Combining the rays and then letting $\delta\downarrow0$ proves (7).
 
 Finally (4) and (6) give $E[a_j(a_j-L_j)^2]/(L_jD_j)\le o(1)$, so $E\eta_j^3/E\eta_j^2\ge1-o(1)$. By (7), $\liminf B_j\ge4/3$, exactly the asserted obstruction. This does not exclude arbitrary sequences with fibers near only one end of the limiting interval, nor does it prove all maximizers are products.
+
+## 5. All prism exceptions removed in dimension three
+
+This part uses [the cube isolation theorem, §4](slicing-cross-products.md), only for the last sentence. The planar factor statement itself is independent of it.
+
+**Planar factor conclusion.** In any dimension, if a normalized Hausdorff limit $K$ of symmetric local maxima splits as an orthogonal Cartesian product $Q\times W$ with $\dim Q=2$, then $Q$ is a square. Thus in dimension three, *any* prism limit forces the nearby local maximizers to be parallelepipeds, up to linear equivalence. Equivalently, no sequence of non-parallelepiped symmetric local maximizers in dimension three can approach any prism. Skew products normalize to orthogonal products because the covariances of the independent factors add in complementary subspaces and whitening takes these subspaces to orthogonal ones: concatenate separately whitened factor matrices and observe that the resulting square matrix times its transpose is the identity.
+
+First, $Q$ inherits the affine equalities in (1) for arbitrary continuous normal weights, not just the cone covariance in (2). Indeed use weights $|\nu_Q|w(\nu_Q/|\nu_Q|)$ extended as zero for zero horizontal component, and affine tests of the horizontal point, on the product limit. The vertical-block squared norm integrates to its dimension. Each factor is isotropic.
+
+Here is the classification of any such symmetric planar body. Let $q(y)=|y|^2-4$. On a maximal edge with unit tangent $v$, midpoint $c$ and half-length $l>0$, the normal atom gives zero affine moments of $q$. From $\int_{-l}^l t q(c+tv)\,dt=0$ obtain $c\cdot v=0$, so $c=h\nu$ with $h>0$, and $h^2+l^2/3=4$. At either endpoint $q=2l^2/3>0$. Off the edge interiors $q=0$ for arclength-a.e. point: disintegrate arclength by the outer normal (defined a.e.). The countably many edge normals contribute only their edges up to endpoints, and every other supporting line exposes a singleton, on which the conditional zero mean forces $q=0$.
+
+If there are no edges the boundary is the circle of radius two by continuity. Otherwise, at an edge endpoint there is a small open boundary arc where $q\ge c_0>0$. Every edge meeting this arc has $2l^2/3\ge c_0$, since the maximum of $q$ on an edge is its endpoint value. There are only finitely many such edges by finite perimeter, and their union covers the arc by the preceding a.e. assertion and closedness. Thus another edge abuts that endpoint, necessarily of the same length. Propagation in both directions closes a polygon, because the common lengths are positive and the perimeter finite. It is regular: all apothems and edge lengths agree, all vertices are on the same centered circle, and each edge subtends the same angle in $(0,\pi)$ since the origin is interior. Symmetry makes the number of edges even.
+
+Second, every fixed unit direction inherits the exact second-order segment inequality at the limit. The quantities $q_e=2|\pi_{e^\perp}K|/|K|$ and
+\[
+ A_e=\frac{\int_{\partial K}|\nu\cdot e|xx^\top dS}{2|\pi_{e^\perp}K|}
+\]
+are continuous under this convergence by the same radial change of variables as in §1. Thus §2 gives
+\[
+ q_e^2(2+\|A_e-I\|_F^2)\ge2. \tag{8}
+\]
+For a unit $e$ in the planar factor, both $q_e$ and the test value are exactly the planar quantities: the other block of $A_e$ is the identity and the mixed entries vanish by independence and symmetry.
+
+For a regular even $N$-gon, $N\ge6$, take $e$ **parallel to any one of its edges**. Write $\theta=\pi/N$, $u=\tan^2\theta\le1/3$. Its apothem $h$ and half-edge length $l$ satisfy $l=h\tan\theta$, $h^2=12/(3+u)$, and area is $Nhl$. The projected interval has length $2h$, hence $q_e=4/(Nl)$ and $A_e$ has diagonal entries $C=h^2/3=4/(3+u)$ and $4-C$ (trace four); off-diagonal entries vanish by reflection. Consequently the left side of (8) is
+\[
+ \frac{8}{3\pi^2}\left(\frac{\arctan\sqrt u}{\sqrt u}\right)^2
+ \frac{6u^2+20u+22}{3+u}\le\frac{176}{9\pi^2}<2.
+\]
+Indeed $\arctan\sqrt u/\sqrt u\le1-u/3+u^2/5$ by integrating $1/(1+t^2)\le 1-t^2+t^4$. The difference
+\[
+ (22/3)(3+u)-(1-u/3+u^2/5)^2(6u^2+20u+22)
+ =2u-\frac{176}{45}u^2-\frac{148}{45}u^3-\frac{32}{25}u^4-\frac6{25}u^6
+\]
+is nonnegative since the quotient by $u$ decreases to a positive value at $1/3$. The disk has exactly the limiting value $176/(9\pi^2)$ by continuity (or $q_e=2/\pi$, $C=4/3$). Both cases contradict (8), so only the square remains.
+
+In dimension three $W$ is an interval, so the normalized limiting product is a cube. By [the cross-product rigidity theorem, §§1–4](slicing-cross-products.md) with one-dimensional factors, every sufficiently close body satisfying the Wulff inequalities is a linear image of that cube. This is an isolation statement **modulo affine equivalence**, not literal isolation within the orbit, and does not classify bodies having no prism limit.
+
+### Consequence in dimension three: an inradius gap for local maxima
+
+There is $\delta>0$ such that every isotropic origin-symmetric local maximizer in dimension three other than a parallelepiped has $\min h_K\ge\sqrt3+\delta$. Indeed the area density of any one-dimensional marginal on $[-h,h]$ is even, nonincreasing on $[0,h]$, and has concave square root on the interior by Brunn–Minkowski. Comparing with the uniform density and the density proportional to $(h-|t|)^2$ gives $h^2/10\le1\le h^2/3$: the latter comparison is strict unless the density is uniform, and on $[0,h]$ the ratio to $(h-t)^2$ is nondecreasing by concavity of the square root. Thus the normalized class is compact (outer radius $\le\sqrt{10}$ and inner radius $\ge\sqrt3$; covariance passes to Hausdorff limits). If the claimed gap failed, a subsequence of normalized non-parallelepiped local maxima would converge to an isotropic body with some support $h=\sqrt3$. Its parallel slices normal to that direction have equal area throughout the open interval of heights. By inclusion of interpolated slices, Brunn–Minkowski and its equality characterization, any two interior slices are translates. The translation depends affinely on the height, since inclusion of translates with equal area is equality, and the endpoint slices follow by closure. The mixed covariance entries vanish, so the translation slope is zero. This is exactly a prism limit, contradicting §5. The gap is existential and does not yield the conjectured sharp bound.
