@@ -58,21 +58,20 @@ private theorem restore_factor_window {E : Type u} [NormedAddCommGroup E] [Inner
   exact ⟨mul_le_mul_of_nonneg_left (bWindow i).1 positive.le,
     mul_le_mul_of_nonneg_left (bWindow i).2 positive.le⟩
 
+/- The fixed-beta quantitative family before absorbing the logarithm. -/
 set_option maxHeartbeats 1500000 in
-theorem sharp_polynomial_seysen_of_initialization (initialized : SharpInitialization.{u})
-    {ε : ℝ} (εPositive : 0 < ε) :
+theorem sharp_polylog_seysen_of_initialization (initialized : SharpInitialization.{u})
+    {β : ℝ} (βPositive : 0 < β) (βLe : β ≤ 1 / 10) :
     ∃ C : ℝ, 0 < C ∧
       ∀ (E : Type u) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
       (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L], 0 < finrank ℝ E →
       ∃ b : Basis (Fin (finrank ℝ E)) ℤ L, ∀ i,
-        ‖(b i : E)‖ * ‖dualAmbientBasis b i‖ ≤ C * (finrank ℝ E : ℝ) ^ (16 + ε) := by
-  let β := betaForEpsilon ε
-  have βPositive : 0 < β := betaForEpsilon_pos εPositive
-  have βLe : β ≤ 1 / 10 := betaForEpsilon_le_tenth ε
+        ‖(b i : E)‖ * ‖dualAmbientBasis b i‖ ≤ C * (finrank ℝ E : ℝ) ^ (16 + 4 * β) *
+          (Real.log ((finrank ℝ E : ℝ) + 2)) ^ (2 + 2 / β) := by
   obtain ⟨h₀, _, window⟩ := exists_sharp_basis_window_rank β βPositive βLe
-  obtain ⟨C, Cpos, scalar⟩ := exists_sharp_shear_scalar_epsilon_bound
-    εPositive (sharpWindowConstant_pos β h₀)
-  refine ⟨C, Cpos, ?_⟩
+  let K := sharpWindowConstant β h₀
+  have hK : 0 < K := sharpWindowConstant_pos β h₀
+  refine ⟨4 * (2 : ℝ) ^ 10 * K ^ 2, by positivity, ?_⟩
   intro E _ _ _ L _ _ nPositive
   let n := finrank ℝ E
   let T := sharpWindowT β n h₀
@@ -126,7 +125,48 @@ theorem sharp_polynomial_seysen_of_initialization (initialized : SharpInitializa
       _ = T ^ 2 * (slopes c * (1 / T)) := by field_simp
       _ ≤ _ := mul_le_mul_of_nonneg_left (cert c).2.2.1 (sq_nonneg _)
   obtain ⟨c, hc⟩ := exists_actual_sheared_basis b (sq_nonneg T) ratio
-  exact ⟨c, fun i => (hc i).trans (scalar n nPositive)⟩
+  have scalar := sharp_shear_scalar_le_polylog (β := β) (K := K) nPositive
+  have logExponent : 2 * ((1 + β) / β) = 2 + 2 / β := by
+    field_simp
+    ring
+  rw [logExponent] at scalar
+  exact ⟨c, fun i => (hc i).trans scalar⟩
+
+
+set_option maxHeartbeats 1500000 in
+theorem sharp_polynomial_seysen_of_initialization (initialized : SharpInitialization.{u})
+    {ε : ℝ} (εPositive : 0 < ε) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (E : Type u) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+      (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L], 0 < finrank ℝ E →
+      ∃ b : Basis (Fin (finrank ℝ E)) ℤ L, ∀ i,
+        ‖(b i : E)‖ * ‖dualAmbientBasis b i‖ ≤ C * (finrank ℝ E : ℝ) ^ (16 + ε) := by
+  let β := betaForEpsilon ε
+  have hβ : 0 < β := betaForEpsilon_pos εPositive
+  have hb := betaForEpsilon_le_tenth ε
+  have hsmall : 4 * β ≤ ε / 2 := by
+    have h : β ≤ ε / 8 := min_le_right _ _
+    linarith
+  obtain ⟨C, hC, all⟩ := sharp_polylog_seysen_of_initialization initialized hβ hb
+  obtain ⟨D, hD, logBound⟩ := exists_polylog_le_rank_power
+    (p := 2 + 2 / β) (δ := ε / 2) (by positivity) (by positivity)
+  refine ⟨C * D, mul_pos hC hD, ?_⟩
+  intro E _ _ _ L _ _ hn
+  obtain ⟨b, hb'⟩ := all E L hn
+  refine ⟨b, fun i => (hb' i).trans ?_⟩
+  let x : ℝ := finrank ℝ E
+  have hx : 1 ≤ x := by
+    change (1 : ℝ) ≤ (finrank ℝ E : ℝ)
+    exact_mod_cast (show 1 ≤ finrank ℝ E from hn)
+  have hx0 : 0 < x := zero_lt_one.trans_le hx
+  have hcoeff : 0 ≤ C * x ^ (16 + 4 * β) := mul_nonneg hC.le (Real.rpow_nonneg hx0.le _)
+  calc
+    _ ≤ (C * x ^ (16 + 4 * β)) * (D * x ^ (ε / 2)) :=
+      mul_le_mul_of_nonneg_left (logBound (finrank ℝ E) hn) hcoeff
+    _ = (C * D) * (x ^ (16 + 4 * β) * x ^ (ε / 2)) := by ac_rfl
+    _ = (C * D) * x ^ (16 + 4 * β + ε / 2) := by rw [← Real.rpow_add hx0]
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow_of_exponent_le hx (by linarith)) (mul_nonneg hC.le hD.le)
 
 end
 end KiwiLean.R189.SharpConditionalSeysen
