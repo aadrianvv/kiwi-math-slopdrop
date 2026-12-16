@@ -41,3 +41,25 @@ equal-facet-area argument, central symmetry, planar sufficiency, or the
 separate assertions in [FACETS](../results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/FACETS.md).
 The stationary comparison is still supplied. Replay with
 `lake build +KiwiLean.R403SupportingPlanes:olean`.
+
+## Trace and opposite-facet areas
+
+[The twisted trace theorem](KiwiLean/R403TwistedTrace.lean) checks
+the norm identity from Part I, §5, using two Schwartz tests followed
+by vector-valued Plancherel. It takes the tangent covariance as explicit
+operator data and requires both column integrals finite.
+[The field trace](KiwiLean/R403FieldTrace.lean) obtains the adjoint
+column by duality rather than supplying a trace identity.
+
+[Plane spectral mass](KiwiLean/R403PlaneMass.lean) computes the two
+column energies using the actual patches. Compactness makes both
+finite. [Area balance](KiwiLean/R403AreaBalance.lean) then proves
+that the relatively open patches on the two opposite supporting
+planes have equal tangent Lebesgue volume. It uses explicit
+`Slab.PlaneSystem` data for both orientations: an invariant-space
+inclusion, normal phase, field of exchanges, and tangential
+covariance. Neither the area equality nor the needed trace identity
+is an input. The construction of those data from a Riesz basis and
+central symmetry are still open here; Part II is not claimed.
+
+Replay with `lake build +KiwiLean.R403AreaBalance:olean`.
