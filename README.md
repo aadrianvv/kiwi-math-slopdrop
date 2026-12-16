@@ -60,7 +60,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 <tr><th>⬜</th><th>🟡</th><th>🟢</th><th>✅</th></tr>
 </thead>
 <tbody>
-<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>38</b></td><td align="right">30</td><td align="right">0</td><td align="right">0</td><td align="right">8</td></tr>
+<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>38</b></td><td align="right">28</td><td align="right">0</td><td align="right">0</td><td align="right">10</td></tr>
 <tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>51</b></td><td align="right">46</td><td align="right">0</td><td align="right">0</td><td align="right">5</td></tr>
 <tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>153</b></td><td align="right">147</td><td align="right">0</td><td align="right">0</td><td align="right">6</td></tr>
 <tr><td><a href="#t4-flagships">4.&nbsp;Flagships</a></td><td align="right"><b>136</b></td><td align="right">128</td><td align="right">1</td><td align="right">0</td><td align="right">7</td></tr>
@@ -74,7 +74,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 <tr><td><a href="#t12-focused-refinements">12.&nbsp;Focused&nbsp;refinements</a></td><td align="right"><b>28</b></td><td align="right">27</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t13-narrow-exact-results">13.&nbsp;Narrow&nbsp;exact&nbsp;results</a></td><td align="right"><b>16</b></td><td align="right">16</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t14-companions-and-limited-advances">14.&nbsp;Companions&nbsp;and&nbsp;limited&nbsp;advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Total</b></td><td align="right"><b>831</b></td><td align="right">741</td><td align="right">21</td><td align="right">5</td><td align="right">64</td></tr>
+<tr><td><b>Total</b></td><td align="right"><b>831</b></td><td align="right">739</td><td align="right">21</td><td align="right">5</td><td align="right">66</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -101,8 +101,8 @@ A ✓ in **Rev.** opens the literature assessment for that result. A dash means 
 | **1.** | [Polynomial simultaneous reduction of a lattice and its dual](results/discrete-geometry-and-tilings/r189-seysen-polynomial-reduction/PROOF.md) | R189 | ⚙️ | [✓](review/reports/r189.md#5-prior-work) |
 | **2.** | [The Abraham–Bonnet–Kubiś conjecture: every WQO is σ-BQO](results/posets-and-topology/r190-abk-wqo-decomposition/PROOF.md) | R190 | ⬜ | [✓](review/reports/r190.md#5-prior-work) |
 | **3.** | [Sharp log powers for increasing subsequences in centered walks](projects/monotone-subsequences-of-walks/p5a-centered-walks.md) | P5a | ✅ | [✓](review/reports/r009.md#5-prior-work) |
-| **4.** | [Exact projections of Gorenstein Hilbert vectors](results/algebra-and-coding/r401-gorenstein-hilbert-projections/PROOF.md) | R401 | ⬜ | [✓](review/reports/r401.md#5-prior-work) |
-| **4.** | [Gorenstein Hilbert functions in codimension four are unimodal](results/algebra-and-coding/r402-codimension-four-unimodality/PROOF.md) | R402 | ⬜ | [✓](review/reports/r402.md#5-prior-work) |
+| **4.** | [Exact projections of Gorenstein Hilbert vectors](results/algebra-and-coding/r401-gorenstein-hilbert-projections/PROOF.md) | R401 | ✅ | [✓](review/reports/r401.md#5-prior-work) |
+| **4.** | [Gorenstein Hilbert functions in codimension four are unimodal](results/algebra-and-coding/r402-codimension-four-unimodality/PROOF.md) | R402 | ✅ | [✓](review/reports/r402.md#5-prior-work) |
 | **6.** | [The Bárány–Reitzner wet-part variance conjecture in all dimensions](results/discrete-geometry-and-tilings/r191-barany-reitzner-variance/PROOF.md) | R191 | ⬜ | [✓](review/reports/r191.md#5-prior-work) |
 | **7.** | [Stauffer’s exact near-critical cluster-size profile](results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/PROOF.md) | R404 | ⬜ | [✓](review/reports/r404.md#5-prior-work) |
 | **8.** | [Minimum volume product for real subspaces of Lᵖ, 1 < p < 2](results/discrete-geometry-and-tilings/r192-lp-subspaces-volume-product/PROOF.md) | R192 | ⬜ | [✓](review/reports/r192.md#5-prior-work) |
