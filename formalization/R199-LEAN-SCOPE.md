@@ -1,28 +1,26 @@
-# R199: the parity phase certificate
+# R199: sharp finite density and stability for equal subset products
 
-This is a partial formalization of [the equal-products density and stability theorem](../results/number-theory-and-additive/r199-erdos-786-finite-product-density/PROOF.md).
+The Lean theorem [`KiwiLean.R199.erdos786`](KiwiLean/R199/Erdos786.lean) checks the full ranked statement of [R199](../results/number-theory-and-additive/r199-erdos-786-finite-product-density/PROOF.md).
 
-[The phase certificate](KiwiLean/R199/PhaseCertificate.lean) checks an independent proof of the first mathematical reduction. Assume all equal subset products have the same size parity. Then for each fixed power of the logarithm and each positive exceptional density, all sufficiently large N admit unit-circle prime labels whose completely multiplicative phase is within the specified inverse logarithmic power of −1 on all but that exceptional density of the input set. The size threshold is uniform in the set. This uses finite abelian Fourier inversion, a prime-coordinate restriction, and a large-prime cutoff.
+- The underlying interval is the positive integers from 1 to N. Each subset is a set of distinct factors, and both empty subsets and overlapping pairs are allowed. The empty product is 1.
+- The Hall–Montgomery example uses the strict cutoff $p>N^{1/(1+\sqrt e)}$ and counts prime factors with multiplicity. Lean proves it satisfies the equal-length condition.
+- The example's density and the two extremal densities all converge to the same exact constant α, including the weaker equal-parity problem.
+- The uniform stability statement quantifies over every sufficiently large N and every equal-parity set with density at least α − δ; its symmetric difference with the comparison set has size at most εN. No exact finite-N bound at α, finite uniqueness, or infinite-set conclusion is asserted.
 
-The descent to real signs, sharp density, and stability are not asserted by this source. No full ranked badge is assigned.
+The proof formalizes the reduction from the subset-product condition to multiplicative signs and proves the real-sign estimates directly. It does not take the Granville–Soundararajan spectrum or stability as an input. Tao's lower example and the original Hall–Montgomery constant are credited in the [manuscript](../results/number-theory-and-additive/r199-erdos-786-finite-product-density/PROOF.md).
+
+## Replay
+
+From `formalization/`, with its pinned Lean and Mathlib:
 
 ```sh
-lake build +KiwiLean.R199.PhaseCertificate:olean
+lake build +KiwiLean.R199.Erdos786:olean
+lake env lean -DwarningAsError=true --error=hasSorry KiwiLean/R199/Erdos786.lean
+lake env lean --stdin <<'LEAN'
+import KiwiLean.R199.Erdos786
+#check KiwiLean.R199.erdos786
+#print axioms KiwiLean.R199.erdos786
+LEAN
 ```
 
-## Control of the active primes
-
-[The bounded-phase theorem](KiwiLean/R199/BoundedPhase.lean) adds
-a dimension-free bound on the reciprocal mass of primes whose
-unit-circle labels differ from 1 by more than (log N)⁻⁴. It applies
-to sets of density at least 0.825 with equal subset-product parity
-and at the same time gives approximation to −1 on all but εN
-members for an arbitrary positive ε.
-
-The proof uses first and second divisor moments, synchronized prime
-windows, and a chain of overlapping rotated populations. It does
-not assume the Halász estimate used by the manuscript. The passage
-to real signs and the exact density and stability conclusions are
-still open here.
-
-Replay with `lake build +KiwiLean.R199.BoundedPhase:olean`.
+The theorem uses only `propext`, `Classical.choice`, and `Quot.sound`.

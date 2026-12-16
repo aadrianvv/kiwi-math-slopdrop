@@ -9,7 +9,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 1. Signature results** (2) | | | |
-| **16.** | [Equal products of distinct factors: sharp finite density and stability](../../results/number-theory-and-additive/r199-erdos-786-finite-product-density/PROOF.md) | R199 | ⬜ | [✓](../../review/reports/r199.md#5-prior-work) |
+| **16.** | [Equal products of distinct factors: sharp finite density and stability](../../results/number-theory-and-additive/r199-erdos-786-finite-product-density/PROOF.md) | R199 | ✅ | [✓](../../review/reports/r199.md#5-prior-work) |
 | **29.** | [Growth exponents in Erdős 983(ii) on prime supports](../../projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) | P16a | ✅ | [✓](../../review/reports/r015.md#5-prior-work) |
 | | **Tier 2. Landmark results** (4) | | | |
 | **51.** | [Sharp adaptive coverage for random row sets in fixed Latin squares](../../results/number-theory-and-additive/r553-random-cyclic-progression-covers/SHARP-COVERAGE.md) | R553 | ⚙️ | [✓](../../review/reports/r553.md#5-prior-work) |
