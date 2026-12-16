@@ -16,8 +16,8 @@ namespace KiwiLean.R403.Transfer.Action.Invariant
 
 open Trace
 
-variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
-    [MeasurableSpace X] {μ : Measure X} {a : Action E μ} {η : E}
+variable {E X : Type*} [NormedAddCommGroup E] [MeasurableSpace E]
+    [MeasurableSpace X] {μ : Measure X} {a : Action E μ} {I : Type*} {normal : I → E}
     {L : Type*} [NormedAddCommGroup L] [InnerProductSpace ℝ L]
     [MeasurableSpace L] [BorelSpace L] [FiniteDimensional ℝ L]
     {F : Submodule ℂ (Lp ℂ 2 μ)}
@@ -25,7 +25,7 @@ local notation "H" => Lp ℂ 2 μ
 local notation "adj" => ContinuousLinearMap.adjoint
 
 
-variable (levels : ∀ g : Lp ℂ 2 μ, g ∈ F ↔ ∀ h : ℝ, ∀ᵐ ω ∂μ, g (a.τ (h • η) ω) = g ω)
+variable (levels : ∀ g : Lp ℂ 2 μ, g ∈ F ↔ ∀ h : I, ∀ᵐ ω ∂μ, g (a.τ (normal h) ω) = g ω)
 
 lemma conjugate_moved (y : E) (f : F) :
     ∀ᵐ ω ∂μ, (moved levels y (conjugate levels f) : H) ω = conj ((moved levels y f : H) ω) := by

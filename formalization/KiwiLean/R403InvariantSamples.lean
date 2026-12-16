@@ -27,15 +27,15 @@ variable {F : Submodule ℂ (Lp ℂ 2 μ)}
 
 namespace Invariant
 
-variable [NormedSpace ℝ E] {a : Action E μ} {η : E}
-  (levels : ∀ g : (Lp ℂ 2 μ), g ∈ F ↔ ∀ h : ℝ, ∀ᵐ x ∂μ, g (a.τ (h • η) x) = g x)
+variable {a : Action E μ} {I : Type*} {normal : I → E}
+  (levels : ∀ g : (Lp ℂ 2 μ), g ∈ F ↔ ∀ h : I, ∀ᵐ x ∂μ, g (a.τ (normal h) x) = g x)
 
 include levels in
 theorem compose (f : F) (g : (Lp ℂ 2 μ)) (p : ℂ → ℂ) (hp : ∀ᵐ ω ∂μ, g ω = p ((f : (Lp ℂ 2 μ)) ω)) :
     g ∈ F := by
   apply (levels g).mpr
   intro h
-  filter_upwards [hp, (a.preserving (h • η)).quasiMeasurePreserving.ae hp,
+  filter_upwards [hp, (a.preserving (normal h)).quasiMeasurePreserving.ae hp,
     (levels f).mp f.2 h] with ω ho hp' hf
   rw [hp', hf, ho]
 
@@ -104,7 +104,6 @@ def conjugate (f : F) : F :=
 theorem conjugate_ae (f : F) :
     ∀ᵐ ω ∂μ, (conjugate levels f : (Lp ℂ 2 μ)) ω = conj ((f : (Lp ℂ 2 μ)) ω) := Lp.coeFn_star _
 
-omit [NormedSpace ℝ E] in
 private theorem norm_eq {f g : (Lp ℂ 2 μ)} (he : ∀ᵐ ω ∂μ, ‖f ω‖ = ‖g ω‖) : ‖f‖ = ‖g‖ := by
   rw [Lp.norm_def, Lp.norm_def, eLpNorm_congr_norm_ae
     (Lp.aestronglyMeasurable f) (Lp.aestronglyMeasurable g) he]
@@ -134,7 +133,7 @@ private theorem moved_mem (y : E) (f : F) : a.koopman y (f : (Lp ℂ 2 μ)) ∈ 
   apply (levels _).mpr
   intro h
   filter_upwards [a.coe_koopman y f,
-    (a.preserving (h • η)).quasiMeasurePreserving.ae (a.coe_koopman y f),
+    (a.preserving (normal h)).quasiMeasurePreserving.ae (a.coe_koopman y f),
     (a.preserving y).quasiMeasurePreserving.ae ((levels _).mp f.2 h)] with ω h₁ h₂ h₃
   rw [h₂, ← a.add, add_comm, a.add, h₃, h₁]
 

@@ -27,10 +27,10 @@ set_option maxHeartbeats 2600000 in
 /-- The vectors indexed by i are bounded in the underlying probability
 variable, with bounds allowed to depend on i. Translation of a vector
 by t x gives the full and restricted multiplier fields simultaneously. -/
-theorem packet_data [SeparableSpace F] [CompleteSpace F]
+theorem packet_data_subgroup [SeparableSpace F] [CompleteSpace F]
     (a : Action E μ) (t : L →L[ℝ] E)
-    (hT : ∀ f, Continuous (fun y ↦ a.koopman y f)) (η : E)
-    (levels : ∀ g : H, g ∈ F ↔ ∀ h : ℝ, ∀ᵐ ω ∂μ, g (a.τ (h • η) ω) = g ω)
+    (hT : ∀ f, Continuous (fun y ↦ a.koopman y f)) {I : Type*} (normal : I → E)
+    (levels : ∀ g : H, g ∈ F ↔ ∀ h : I, ∀ᵐ ω ∂μ, g (a.τ (normal h) ω) = g ω)
     (v : F) (hv : ∀ᵐ ω ∂μ, (v : H) ω = 1) : Nonempty (PacketData a F v t) := by
   obtain ⟨d,hd,hb⟩ := samples levels
   let b := fun i x => moved levels (t x) (d i)
@@ -80,5 +80,15 @@ theorem packet_data [SeparableSpace F] [CompleteSpace F]
   · intro u U hu V hV i g
     exact lifted_phase_adjoint (hW i) (hS i) (hf i) (hn i) (hW' i) (hS' i)
       u U hu V hV g
+
+/-- Compatibility wrapper for the normal line in R403 Part I. -/
+theorem packet_data [SeparableSpace F] [CompleteSpace F]
+    (a : Action E μ) (t : L →L[ℝ] E)
+    (hT : ∀ f, Continuous (fun y ↦ a.koopman y f)) (η : E)
+    (levels : ∀ g : H, g ∈ F ↔ ∀ h : ℝ, ∀ᵐ ω ∂μ, g (a.τ (h • η) ω) = g ω)
+    (v : F) (hv : ∀ᵐ ω ∂μ, (v : H) ω = 1) : Nonempty (PacketData a F v t) :=
+  packet_data_subgroup a t hT (fun h : ℝ => h • η) levels v hv
+
+#print axioms packet_data_subgroup
 
 end KiwiLean.R403.Transfer.Action

@@ -18,7 +18,7 @@ namespace KiwiLean.R403.Transfer.Action.Invariant
 open Trace
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
-    [MeasurableSpace X] {μ : Measure X} {a : Action E μ} {η : E}
+    [MeasurableSpace X] {μ : Measure X} {a : Action E μ} {I : Type*} {normal : I → E}
     {L : Type*} [NormedAddCommGroup L] [InnerProductSpace ℝ L]
     [MeasurableSpace L] [BorelSpace L] [FiniteDimensional ℝ L]
     {F : Submodule ℂ (Lp ℂ 2 μ)}
@@ -53,7 +53,7 @@ private theorem transport_bound
   rw [a.norm_koopman]
   exact (D.le_opNorm _).trans_eq (by rw [a.norm_koopman])
 
-variable (levels : ∀ g : Lp ℂ 2 μ, g ∈ F ↔ ∀ h : ℝ, ∀ᵐ ω ∂μ, g (a.τ (h • η) ω) = g ω)
+variable (levels : ∀ g : Lp ℂ 2 μ, g ∈ F ↔ ∀ h : I, ∀ᵐ ω ∂μ, g (a.τ (normal h) ω) = g ω)
 
 omit [MeasurableSpace L] [BorelSpace L] [FiniteDimensional ℝ L] in
 private theorem transport_apply (t : L →L[ℝ] E)
@@ -68,12 +68,13 @@ private theorem transport_apply (t : L →L[ℝ] E)
   rw [h₁, h₂, h₃, ← a.add, neg_add_cancel, a.τ_zero, h₄]
 
 include levels in
+omit [NormedSpace ℝ E] in
 private theorem restrict_multiplier
     {m : F} {D : H →L[ℂ] H} (hD : ∀ g, ∀ᵐ ω ∂μ, D g ω = (m : H) ω * g ω)
     (g : F) : D (g : H) ∈ F := by
   apply (levels _).mpr
   intro h
-  filter_upwards [hD g, (a.preserving (h • η)).quasiMeasurePreserving.ae (hD g),
+  filter_upwards [hD g, (a.preserving (normal h)).quasiMeasurePreserving.ae (hD g),
     (levels _).mp m.2 h, (levels _).mp g.2 h] with ω ho hp hm hg
   rw [hp, hm, hg, ho]
 
