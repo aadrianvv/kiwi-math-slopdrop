@@ -80,9 +80,9 @@ private theorem threshold {J : ℕ} {L : ℝ} (big : 1000 ≤ L) (le : J ≤ L) 
   field_simp
   nlinarith
 
-theorem active_mass_bound :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ N : ℕ in atTop, ∀ f : Phase,
-      DenseAt f N 1 (1/(log N)^6) (18/100) → mass (activePrimes f N) ≤ C := by
+theorem active_mass_at :
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ N : ℕ in atTop, ∀ (f : Phase) (c : ℂ), ‖c‖ = 1 →
+      DenseAt f N c (1/(log N)^6) (18/100) → mass (activePrimes f N) ≤ C := by
   obtain ⟨K, kpos, synced⟩ := exists_synchronized
   let D := 6 + 3*(K:ℝ) + K*K
   have dp : 6 ≤ D := by unfold D; nlinarith [show 0 ≤ (K:ℝ) by positivity]
@@ -100,7 +100,7 @@ theorem active_mass_bound :
   filter_upwards [grow.eventually (eventually_ge_atTop 1000),
     (grow.atTop_div_const pos).eventually (eventually_ge_atTop ((max M 1 : ℕ) : ℝ)),
     eventually_gt_atTop 0] with N big large hn
-  intro f dense
+  intro f z unit dense
   have jm : max M 1 ≤ J N := Nat.le_floor large
   have jp := (le_max_right M 1).trans jm
   have jj := (le_max_left M 1).trans jm
@@ -119,7 +119,7 @@ theorem active_mass_bound :
     apply scales hn jp
     change D * J N * log 3 ≤ log N
     linarith
-  obtain ⟨B, bound, good⟩ := short_prime_control nn dense kpos (ok _ jj)
+  obtain ⟨B, bound, good⟩ := short_prime_control_at nn unit dense kpos (ok _ jj)
     (ok _ (jj.trans (Nat.le_mul_of_pos_left _ kpos))) short
   have sub : activePrimes f N ⊆ B ∪ tail N (J N) := by
     intro p hp
@@ -131,6 +131,14 @@ theorem active_mass_bound :
       exact active.not_ge ((good p (Nat.prime_of_mem_primesLE mem) (le_of_not_gt large) miss).trans
         (threshold big small))
   exact (mass_mono sub).trans ((mass_union_le _ _).trans (add_le_add bound tailBound))
+
+theorem active_mass_bound :
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ N : ℕ in atTop, ∀ f : Phase,
+      DenseAt f N 1 (1/(log N)^6) (18/100) → mass (activePrimes f N) ≤ C := by
+  obtain ⟨C, one, bound⟩ := active_mass_at
+  refine ⟨C, one, ?_⟩
+  filter_upwards [bound] with N h f
+  exact h f 1 norm_one
 
 end
 end KiwiLean.R199

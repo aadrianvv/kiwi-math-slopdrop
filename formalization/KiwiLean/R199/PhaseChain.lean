@@ -3,7 +3,7 @@ import KiwiLean.R199.PhaseRatios
 /-!
 # Chaining adjacent ratios instead of a mean-value theorem
 
-Dense concentration at -1 forces the prime phases to lie near 1,
+Dense concentration at a fixed target forces the prime phases to lie near 1,
 outside bounded reciprocal mass. We compare representations at scales
 whose successive ratios are at most 1.01, starting at 1. Each step
 costs at most four times the original tolerance. The accumulated
@@ -46,8 +46,8 @@ private theorem chain {f : Phase} {X t T H y : ℝ} {w : ℂ}
     linarith [norm_sub_le_norm_sub_add_norm_sub w v 1]
 
 private theorem initial {f : Phase} {X t : ℝ} (pos : 0 < X)
-    (d : DenseAt f X 1 t (18/100)) : Valid f X t 1 1 := by
-  refine ⟨zero_lt_one, norm_one, ?_⟩
+    {c : ℂ} (unit : ‖c‖ = 1) (d : DenseAt f X c t (18/100)) : Valid f X t 1 c := by
+  refine ⟨zero_lt_one, unit, ?_⟩
   rw [div_one]
   exact d.mono pos.le (by norm_num)
 
@@ -60,8 +60,8 @@ private theorem small_scale {H W X : ℝ} (hp : 1 ≤ H) (wp : 1 ≤ W)
   have b : H^3 ≤ H^3*W := le_mul_of_one_le_right (by positivity) wp
   linarith [show 0 ≤ H*H by positivity]
 
-theorem short_prime_control {f : Phase} {X t : ℝ} {K J : ℕ}
-    (xp : 0 < X) (d : DenseAt f X 1 t (18/100))
+theorem short_prime_control_at {f : Phase} {X t : ℝ} {K J : ℕ}
+    (xp : 0 < X) {c : ℂ} (unit : ‖c‖ = 1) (d : DenseAt f X c t (18/100))
     (kpos : 1 ≤ K) (first : Synchronized K J) (second : Synchronized K (K*J))
     (scale : 500*((3:ℝ)^(K*J))^3*3^(K*(K*J)) ≤ X) :
     ∃ B : Finset ℕ, mass B ≤ 120000 ∧
@@ -79,13 +79,14 @@ theorem short_prime_control {f : Phase} {X t : ℝ} {K J : ℕ}
       (zero_le_one.trans rlo) (zero_le_one.trans h1)) (by norm_num)).trans short
   obtain ⟨B, massB, good⟩ := d.restrict xp
   have valid (p : ℕ) (hp : p.Prime) (out : p ∉ B) (small : (p:ℝ) ≤ X) :
-      Valid f X t (p:ℝ) (f.value p) := by
+      Valid f X t (p:ℝ) (c*f.value p) := by
     have e := good p hp small out
-    rw [one_mul, show (18:ℝ)/100+1/200=37/200 by norm_num] at e
-    exact ⟨by exact_mod_cast hp.pos, f.unit p, e⟩
-  have origin := initial xp d
+    rw [show (18:ℝ)/100+1/200=37/200 by norm_num] at e
+    exact ⟨by exact_mod_cast hp.pos, by rw [norm_mul, unit, f.unit, one_mul], e⟩
+  have origin := initial xp unit d
+  have neq : c ≠ 0 := norm_ne_zero_iff.mp (by rw [unit]; exact one_ne_zero)
   have one : Represents f X t H 1 1 :=
-    ⟨1,1,1,1,1,le_rfl,h1,by norm_num,by norm_num,le_rfl,by norm_num,origin,origin,by simp⟩
+    ⟨1,1,1,c,c,le_rfl,h1,by norm_num,by norm_num,le_rfl,by norm_num,origin,origin,(div_self neq).symm⟩
   have supply (y : ℝ) (yl : 1 ≤ y) (yh : y ≤ T) : ∃ w, Represents f X t H y w := by
     have mb : mass B ≤ 240000 := by linarith
     obtain ⟨R,p,q,rl,rh,hp,hq,op,oq,pl,ph,ql,qh⟩ :=
@@ -104,7 +105,8 @@ theorem short_prime_control {f : Phase} {X t : ℝ} {K J : ℕ}
   have px : (p:ℝ) ≤ X := by linarith [limit p 1 pl le le_rfl h1]
   have vp := valid p hp out px
   have repr : Represents f X t H p (f.value p) :=
-    ⟨1,p,1,_,1,le_rfl,h1,by simp,by linarith,le_rfl,by norm_num,vp,origin,by simp⟩
+    ⟨1,p,1,_,c,le_rfl,h1,by simp,by linarith,le_rfl,by norm_num,vp,origin,
+      (mul_div_cancel_left₀ _ neq).symm⟩
   have pow : (3:ℝ) ≤ (101/100)^200 := by
     have e := one_add_mul_le_pow (show (-2:ℝ) ≤ 1/100 by norm_num) 200
     norm_num only [Nat.cast_ofNat] at e
@@ -114,6 +116,15 @@ theorem short_prime_control {f : Phase} {X t : ℝ} {K J : ℕ}
     rw [pow_mul]
     exact le.trans (pow_le_pow_left₀ (by norm_num) pow _)
   simpa only [Nat.cast_mul, Nat.cast_ofNat] using chain one supply step repr pl le (200*J) upper
+
+theorem short_prime_control {f : Phase} {X t : ℝ} {K J : ℕ}
+    (xp : 0 < X) (d : DenseAt f X 1 t (18/100))
+    (kpos : 1 ≤ K) (first : Synchronized K J) (second : Synchronized K (K*J))
+    (scale : 500*((3:ℝ)^(K*J))^3*3^(K*(K*J)) ≤ X) :
+    ∃ B : Finset ℕ, mass B ≤ 120000 ∧
+      ∀ p : ℕ, p.Prime → (p:ℝ) ≤ 3^J → p ∉ B →
+        ‖f.value p - 1‖ ≤ (200*(J:ℝ)+1)*(4*t) :=
+  short_prime_control_at xp norm_one d kpos first second scale
 
 end
 end KiwiLean.R199.PhaseRatios
