@@ -19,3 +19,20 @@ name = "OAIPolarProducts"
 srcDir = "vendor/openai-polar-products"
 roots = ["OAI.Geometry.PolarProducts"]
 globs = ["OAI.Geometry.PolarProducts.+"]
+
+# Optional source port for the sharp R189 endpoint; not a default target.
+[[lean_lib]]
+name = "AnthropicLRRGaussian"
+srcDir = "vendor/anthropic-lrr-gaussian"
+roots = ["PaperDefs", "PaperDetails", "QL", "QLCompat", "QLMeta", "QLStatement"]
+globs = ["PaperDefs.+", "PaperDetails.+", "QL.+", "QLCompat.+", "QLMeta.+", "QLStatement.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, warningAsError = true }
+moreLeanArgs = ["--error=hasSorry", "-j1", "-M4200"]
+
+[[lean_lib]]
+name = "AnthropicLRRCryptoUtil"
+srcDir = "vendor/anthropic-lrr-gaussian"
+roots = ["Crypto", "CryptoDefs", "CryptoMeta"]
+globs = ["Crypto.+", "CryptoDefs.+", "CryptoMeta.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, warningAsError = true, maxHeartbeats = 50000 }
+moreLeanArgs = ["--error=hasSorry", "-j1", "-M4200"]
