@@ -27,7 +27,7 @@ Equivalently use symbols \(a\wedge b\), biadditive and alternating, and kill the
 
 **Theorem 2.** If \(\Gamma\) is dense in \(\mathbb R^2\), two polytopes represent the same class in \(\mathcal P_\Gamma\) if and only if they are equidecomposable by finitely many polytopal pieces and translations in \(\Gamma\). Consequently, for these groups, given equal flag invariants the sole remaining obstruction to such a dissection is the class of their difference in \(W_\Gamma\). The ordinary area together with all the \(\Gamma\)-Hadwiger invariants forms a complete system **if and only if \(D\) is injective**.
 
-The flags have the convention of [Grepstad–Lev, §§5.1–5.2 and §7.1](https://arxiv.org/pdf/1404.0165#page=26), with sums over distinct translates of an affine flag. The lattice result is [Lev–Liu](https://arxiv.org/abs/1804.09920). The algebraic approach is related to the classical description of scissors congruence by oriented chains and the bar complex, as in [Dupont, Chapters 2 and 4](https://webusers.imj-prg.fr/~julien.marche/Ref_GL_GT/Dupont_Scissors_congruences.pdf#page=36). We give elementary proofs, including the cancellation step, since an additive presentation alone need not establish a geometric dissection.
+The flags have the convention of [Grepstad–Lev, §§5.1–5.2 and §7.1](https://arxiv.org/pdf/1404.0165#page=26), with sums over distinct translates of an affine flag. The lattice result is [Lev–Liu](https://arxiv.org/abs/1804.09920). The algebraic approach is related to the classical description of scissors congruence by oriented chains and the bar complex, as in [Dupont, Chapters 2 and 4](https://webusers.imj-prg.fr/~julien.marche/Ref_GL_GT/Dupont_Scissors_congruences.pdf#page=36). We give elementary proofs. Dense cancellation also follows from a known general theorem; see [the priority note](riesz-grepstad-lev-plane-priority.md) for precise comparisons with Dupont, projection tiling coinvariants, and polygonal cancellation.
 
 ## 2. Line chains detect precisely the boundary data
 
@@ -131,7 +131,7 @@ For any \(\Gamma\), a finite sum of symbols whose parallelogram image vanishes h
 
 ## 5. From an additive certificate to a finite polytopal dissection
 
-We give the argument in the plane; the same cancellation argument works in any finite dimension for a dense subgroup.
+We give a direct argument in the plane. Dense cancellation in fact follows from [Kupers et al., Proposition 5.5](https://arxiv.org/pdf/2408.08081#page=33) using their property (Z) for oriented polygon pieces; this part of the proof is not a novelty claim.
 
 Suppose \(\Gamma\) is dense and \(A,B\) have equal classes. Their indicators differ by a finite sum of translated differences of signed integer polygon functions. If their common area is zero the dissection is vacuous; otherwise each has nonempty interior.
 
