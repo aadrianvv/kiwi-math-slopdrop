@@ -2,6 +2,8 @@
 
 Research note, 16 December 2026. A separate lower-cogirth theorem that does not require increasing \(h\)-vectors. No claim to the general conjecture or to priority clearance.
 
+The [linear-width improvement](stanley-dual-paving-linear.md) gives the best bound in this packet.
+
 ## 1. Statement
 
 Let \(M=N^*\) be a rank-\(r\) matroid on \(n=r+m\) elements whose dual \(N\) is paving of rank \(m\ge2\), meaning that all its \((m-1)\)-subsets are independent. Assume \(r\ge1\), and let

@@ -2,6 +2,8 @@
 
 Research note, 16 December 2026. This extends [the return-tower theorem](riesz-tower.md) in totally irrational directions, without assuming positive grading or an integer-frequency basis. The method prescribes sparse resonant frequencies before division by the vertical derivative on a lattice torus.
 
+The [multitile version](riesz-flow-multitile.md) removes the restriction to onefold fundamental domains.
+
 ## Statement
 
 Let A={(x,t):x∈X, α(x)≤t≤β(x)} and Q={(y,v):y∈D, ℓ(y)≤v≤r(y)} be bounded measurable sets with bounded measurable endpoints and positive fibre lengths almost everywhere over X⊂R^p and D⊂R^q. Suppose:
