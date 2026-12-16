@@ -72,17 +72,18 @@ theorem twist_multiplier (D : PacketData a F v t)
   change D.twist i (Q f) = Q (D.twist i f)
   rw [twist_apply,twist_apply, fourier_const_lift hQ, pointwise, ← fourierInv_const_lift hQ]
 
-theorem twist_translation_forward [CompleteSpace E] {l : L →L[ℝ] E} {η : E}
+theorem twist_translation_forward_family [CompleteSpace E] {l : L →L[ℝ] E} {I : Type*}
+    (normal : I → E)
     (D : PacketData a F v ((2 * π) • l))
-    (invariant : ∀ f : F, ∀ h : ℝ, ∀ᵐ ω ∂μ, (f : H) (a.τ (h • η) ω) = (f : H) ω)
-    (y : E) (residual : ∃ c : ℝ, y - l (l.adjoint y) = c • η)
+    (invariant : ∀ f : F, ∀ h : I, ∀ᵐ ω ∂μ, (f : H) (a.τ (normal h) ω) = (f : H) ω)
+    (y : E) (residual : ∃ c : I, y - l (l.adjoint y) = normal c)
     {Y : EndSec L H} (hY : Acts Y (twistedTranslation l a.koopman y)) (i : ℕ) :
     Commute (D.twist i) Y := by
   let q : L := (2 * π)⁻¹ • l.adjoint y
   have shift : MeasurePreserving (fun x : L => x - q) volume volume := by
     simpa only [sub_eq_add_neg] using measurePreserving_add_right (volume : Measure L) (-q)
   obtain ⟨c,hc⟩ := residual
-  have geom (x : L) : ((2 * π) • l) (x - q) + y = c • η + ((2 * π) • l) x := by
+  have geom (x : L) : ((2 * π) • l) (x - q) + y = normal c + ((2 * π) • l) x := by
     have hq : (2 * π) • l q = l (l.adjoint y) := by
       dsimp only [q]
       rw [map_smul,smul_smul,mul_inv_cancel₀ (mul_ne_zero (by norm_num) Real.pi_ne_zero),one_smul]
@@ -115,6 +116,23 @@ theorem twist_translation_forward [CompleteSpace E] {l : L →L[ℝ] E} {η : E}
   change (D.Z i (𝓕 g)) (x - q) = D.M i (x - q) ((𝓕 g : Sections L H) (x - q)) at hzp
   rw [hx,hyg,hyx,twist_apply,fourier_fourierInv_eq,hzp]
   exact fibre x ((𝓕 g : Sections L H) (x - q))
+
+theorem twist_translation_forward [CompleteSpace E] {l : L →L[ℝ] E} {η : E}
+    (D : PacketData a F v ((2 * π) • l))
+    (invariant : ∀ f : F, ∀ h : ℝ, ∀ᵐ ω ∂μ, (f : H) (a.τ (h • η) ω) = (f : H) ω)
+    (y : E) (residual : ∃ c : ℝ, y - l (l.adjoint y) = c • η)
+    {Y : EndSec L H} (hY : Acts Y (twistedTranslation l a.koopman y)) (i : ℕ) :
+    Commute (D.twist i) Y :=
+  twist_translation_forward_family (fun h : ℝ => h • η) D invariant y residual hY i
+
+theorem twist_translation_family [CompleteSpace E] {l : L →L[ℝ] E} {I : Type*}
+    (normal : I → E) (D : PacketData a F v ((2 * π) • l))
+    (invariant : ∀ f : F, ∀ h : I, ∀ᵐ ω ∂μ, (f : H) (a.τ (normal h) ω) = (f : H) ω)
+    (y : E) (residual : ∀ y : E, ∃ c : I, y - l (l.adjoint y) = normal c)
+    {Y : EndSec L H} (hY : Acts Y (twistedTranslation l a.koopman y)) (i : ℕ) :
+    Commute (D.twist i) Y ∧ Commute (star (D.twist i)) Y :=
+  a.twisted_commutation l (W := D.twist i)
+    (fun z _Z hZ => twist_translation_forward_family normal D invariant z (residual z) hZ i) y Y hY
 
 theorem twist_translation [CompleteSpace E] {l : L →L[ℝ] E} {η : E}
     (D : PacketData a F v ((2 * π) • l))
