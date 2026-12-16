@@ -27,7 +27,7 @@ theorem gpsClampClock_val {τ t : ℝ} (ht : t ∈ Icc (τ-1) (τ+1)) :
   change max (τ-1) (min (τ+1) t) = t
   rw [min_eq_right ht.2, max_eq_right ht.1]
 
-theorem tendsto_varying_gps_absolute_clock {S : Type*} [PseudoMetricSpace S]
+theorem tendsto_varying_gps_absolute_clock {τ : ℝ} {S : Type*} [PseudoMetricSpace S]
     (x : ℕ → ℝ → S) (y : ℝ → S) (clock : ℕ → GPSClockWindow τ ≃ GPSClockWindow τ)
     {t : ℕ → ℝ} (ht : Tendsto t atTop (𝓝 τ)) (hy : ContinuousAt y τ)
     (hAlign : ∀ ε > (0 : ℝ), ∀ᶠ n in atTop, ∀ s,

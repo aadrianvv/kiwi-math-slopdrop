@@ -23,7 +23,7 @@ structure ArmPower (p : Set.Icc (0:ℝ) 1) (r K : ℝ) : Prop where
   four : ∀ x : Site, ∀ k : ℕ, 1≤k → (k:ℝ)≤2*r →
     (siteLaw p).real {ω | FourBox ω x k} ≤ K*(k:ℝ)^(-(5/4:ℝ))
   three : ∀ x : Site, ∀ s t : ℕ, 2≤s → s≤t → (t:ℝ)≤2*r →
-    (siteLaw p).real {ω | ThreeAnnulus ω x s t} ≤ K*((s:ℝ)/(t:ℝ))^(1/2:ℝ)
+    (siteLaw p).real {ω | ThreeAnnulus ω x s t} ≤ K*((s:ℝ)/(t:ℝ))^(5/16:ℝ)
 
 def pivotalProb (p : Set.Icc (0:ℝ) 1) (r : ℝ) (x : Site) : ℝ :=
   (siteLaw p).real {ω | armPivotal r x ω}

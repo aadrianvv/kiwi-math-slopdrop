@@ -22,15 +22,15 @@ theorem pivotalSumConstant_nonneg {K : ℝ} (h : 0≤K) : 0≤pivotalSumConstant
   unfold pivotalSumConstant pointwiseConstant bulkLargeConstant bulkSmallConstant
     outerLargeConstant outerSmallConstant bulkSumConstant outerSumConstant
   have cfg : 0≤dyadicCountConstant (5/4) 2 := (dyadicCountConstant_pos (a:=5/4) (b:=2) (by norm_num)).le
-  have e : 0≤dyadicCountConstant (3/4) 1 := (dyadicCountConstant_pos (a:=3/4) (b:=1) (by norm_num)).le
+  have e : 0≤dyadicCountConstant (15/16) 1 := (dyadicCountConstant_pos (a:=15/16) (b:=1) (by norm_num)).le
   positivity
 
 theorem ArmPower.pointwise {p : Set.Icc (0:ℝ) 1} {r K : ℝ} (H : ArmPower p r K)
     (hr : 65536≤r) {x : Site} (hx : x∈euclideanRussoDisk r) :
     pivotalProb p r x≤pointwiseConstant K*(r^(-armExponent)*(bulkDistance x)^(-(5/4:ℝ)) +
-      r^(-armExponent-1/2)*(cutoffDepth r x)^(-(3/4:ℝ))) := by
+      r^(-armExponent-5/16)*(cutoffDepth r x)^(-(15/16:ℝ))) := by
   let I := r^(-armExponent)*(bulkDistance x)^(-(5/4:ℝ))
-  let O := r^(-armExponent-1/2)*(cutoffDepth r x)^(-(3/4:ℝ))
+  let O := r^(-armExponent-5/16)*(cutoffDepth r x)^(-(15/16:ℝ))
   let C := pointwiseConstant K
   have r0 : 0<r := by linarith only [hr]
   have K0 : 0≤K := zero_le_one.trans H.scale

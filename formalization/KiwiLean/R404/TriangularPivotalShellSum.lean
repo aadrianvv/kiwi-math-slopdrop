@@ -5,8 +5,8 @@ import KiwiLean.R404.TriangularPivotalProducts
 /-! # The two weighted sums in the circular Russo estimate
 
 Counting the outer bands by their Euclidean depth is essential:
-the O(r l) site count and the two arm factors give depth^{-3/4},
-not the cruder full-disk count. The bulk box count gives
+the O(r l) site count and the two arm factors give depth^{-15/16},
+leaving the positive dyadic margin 1/16. The bulk box count gives
 distance^{-5/4}. Both sums are now performed at the right power. -/
 
 namespace KiwiLean.R404.Triangular.Pivotal
@@ -19,7 +19,7 @@ def cutoffDepth (r : ℝ) (x : Site) : ℝ := max 1 (r-euclideanRadius x)
 def bulkDistance (x : Site) : ℝ := 1+(latticeDist 0 x:ℝ)
 
 def bulkSumConstant : ℝ := 9*dyadicCountConstant (5/4) 2*(3:ℝ)^(3/4:ℝ)
-def outerSumConstant : ℝ := 440*dyadicCountConstant (3/4) 1
+def outerSumConstant : ℝ := 440*dyadicCountConstant (15/16) 1
 
 theorem bulkSumConstant_pos : 0<bulkSumConstant := by
   unfold bulkSumConstant
@@ -114,53 +114,53 @@ theorem bulk_weight_sum {A : Finset Site} {r : ℝ} (hr : 4≤r)
 
 theorem outer_weight_sum {A : Finset Site} {r : ℝ} (hr : 4≤r)
     (hA : (A : Set Site)⊆euclideanRussoDisk r) :
-    (∑ x∈A, (cutoffDepth r x)^(-(3/4:ℝ)))≤outerSumConstant*r^(5/4:ℝ) := by
+    (∑ x∈A, (cutoffDepth r x)^(-(15/16:ℝ)))≤outerSumConstant*r^(17/16:ℝ) := by
   have bounds (x : Site) (_hx : x∈A) : 1≤cutoffDepth r x ∧ cutoffDepth r x≤r := by
     exact ⟨le_max_left _ _,max_le (by linarith only [hr]) (sub_le_self _ (norm_nonneg _))⟩
-  have h := dyadic_weight_sum A (cutoffDepth r) (a:=3/4) (b:=1) (C:=440*r) (R:=r)
+  have h := dyadic_weight_sum A (cutoffDepth r) (a:=15/16) (b:=1) (C:=440*r) (R:=r)
     (by norm_num) (by norm_num) (by positivity) (by linarith) bounds
     (fun L h₁ _h₂ => by simpa only [Real.rpow_one] using cutoffDepth_count hr h₁ hA)
   norm_num at h
-  change _ ≤ (440*r)*dyadicCountConstant (3/4) 1*r^(1/4:ℝ) at h
-  have eq : r*r^(1/4:ℝ)=r^(5/4:ℝ) := by
+  change _ ≤ (440*r)*dyadicCountConstant (15/16) 1*r^(1/16:ℝ) at h
+  have eq : r*r^(1/16:ℝ)=r^(17/16:ℝ) := by
     conv_lhs => lhs;rw [← Real.rpow_one r]
     rw [← Real.rpow_add (by linarith only [hr] : 0<r)]
     congr 1
     norm_num
   calc
     _ ≤ _ := h
-    _ = 440*dyadicCountConstant (3/4) 1*(r*r^(1/4:ℝ)) := by ring
+    _ = 440*dyadicCountConstant (15/16) 1*(r*r^(1/16:ℝ)) := by ring
     _ = _ := by rw [eq];rfl
 
 theorem sum_from_shell_pointwise {A : Finset Site} {r K : ℝ} (hr : 4≤r) (hk : 0≤K)
     (hA : (A : Set Site)⊆euclideanRussoDisk r) (v : Site → ℝ)
     (h : ∀ x∈A, v x≤K*(r^(-armExponent)*(bulkDistance x)^(-(5/4:ℝ)) +
-      r^(-armExponent-1/2)*(cutoffDepth r x)^(-(3/4:ℝ)))) :
+      r^(-armExponent-5/16)*(cutoffDepth r x)^(-(15/16:ℝ)))) :
     (∑ x∈A, v x)≤K*(bulkSumConstant+outerSumConstant)*r^(3/4-armExponent) := by
   have r0 : 0<r := by linarith only [hr]
   have e₁ : r^(-armExponent)*r^(3/4:ℝ)=r^(3/4-armExponent) := by
     rw [← Real.rpow_add r0]
     congr 1
     ring
-  have e₂ : r^(-armExponent-1/2)*r^(5/4:ℝ)=r^(3/4-armExponent) := by
+  have e₂ : r^(-armExponent-5/16)*r^(17/16:ℝ)=r^(3/4-armExponent) := by
     rw [← Real.rpow_add r0]
     congr 1
     ring
   calc
     _ ≤ ∑ x∈A, K*(r^(-armExponent)*(bulkDistance x)^(-(5/4:ℝ)) +
-        r^(-armExponent-1/2)*(cutoffDepth r x)^(-(3/4:ℝ))) := Finset.sum_le_sum h
+        r^(-armExponent-5/16)*(cutoffDepth r x)^(-(15/16:ℝ))) := Finset.sum_le_sum h
     _ = K*(r^(-armExponent)*(∑ x∈A, (bulkDistance x)^(-(5/4:ℝ))) +
-        r^(-armExponent-1/2)*(∑ x∈A, (cutoffDepth r x)^(-(3/4:ℝ)))) := by
+        r^(-armExponent-5/16)*(∑ x∈A, (cutoffDepth r x)^(-(15/16:ℝ)))) := by
       rw [← Finset.mul_sum]
       congr 1
       rw [Finset.sum_add_distrib,Finset.mul_sum,Finset.mul_sum]
     _ ≤ K*(r^(-armExponent)*(bulkSumConstant*r^(3/4:ℝ)) +
-        r^(-armExponent-1/2)*(outerSumConstant*r^(5/4:ℝ))) := by
+        r^(-armExponent-5/16)*(outerSumConstant*r^(17/16:ℝ))) := by
       exact mul_le_mul_of_nonneg_left
         (add_le_add (mul_le_mul_of_nonneg_left (bulk_weight_sum hr hA) (Real.rpow_nonneg r0.le _))
           (mul_le_mul_of_nonneg_left (outer_weight_sum hr hA) (Real.rpow_nonneg r0.le _))) hk
     _ = K*(bulkSumConstant*(r^(-armExponent)*r^(3/4:ℝ)) +
-        outerSumConstant*(r^(-armExponent-1/2)*r^(5/4:ℝ))) := by ring
+        outerSumConstant*(r^(-armExponent-5/16)*r^(17/16:ℝ))) := by ring
     _ = _ := by rw [e₁,e₂];ring
 
 #print axioms cutoffDepth_count
