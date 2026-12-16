@@ -1,0 +1,2212 @@
+{
+  "scope": "Unrestricted holomorphic Goldberg constant A\u2082 and all its extremizers, with the fixed-count companion. Does not assert a decimal approximation or the separate A\u2084 identity.",
+  "versions": {
+    "lean": "4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "TauCeti": "1f9b4414105d86e487a4ac4c3d3397076a44d0d2"
+  },
+  "entry": "KiwiLean.R400.BEGoldberg",
+  "publicDelta": [],
+  "buildOrder": [
+    {
+      "path": "formalization/KiwiLean/R400/UpperExtremal.lean",
+      "sha256": "0b6d3366e6a8bb40aaa4345cc121b4ae91b10f0d2e9e9f099a2beaedddf70fdd",
+      "module": "KiwiLean.R400.UpperExtremal"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/WordCertificate.lean",
+      "sha256": "29493e0e0b5fdbcaabad1d7553143fe3efd8f4d666d5472694653df0f6d00df9",
+      "module": "KiwiLean.R400.WordCertificate"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/WordTraceArithmetic.lean",
+      "sha256": "5a22bd00772571993e6d5bc33da013d2a491900202af9c9adbfab311abe7f248",
+      "module": "KiwiLean.R400.WordTraceArithmetic"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/JacobiNormalization.lean",
+      "sha256": "19dcc0d590b1a704b8449d88df95fa8134df1db31c36010608cf4507c4aee9cc",
+      "module": "KiwiLean.R400.JacobiNormalization"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FourierStrip.lean",
+      "sha256": "55dedeb43bf53368c5d8abd43959443364f731604ca3650eceaa82b95502f2ab",
+      "module": "KiwiLean.R400.FourierStrip"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/ThetaUniqueness.lean",
+      "sha256": "8fe884e92f4b65184f622b66f2fa4a43c26f5d4caf03ff653f96981235dae2e8",
+      "module": "KiwiLean.R400.ThetaUniqueness"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/JacobiIdentification.lean",
+      "sha256": "d89a354f2a99aa281207620204f0b5f76d4453fe6b92c8d2427678f298ba0fc9",
+      "module": "KiwiLean.R400.JacobiIdentification"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FourierIntervalReplay.lean",
+      "sha256": "896e19cd0d40d7642e3293da19d9cf5ad649645b92b3470bb2bcd0eb02f54112",
+      "module": "KiwiLean.R400.FourierIntervalReplay"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/JacobiProductBound.lean",
+      "sha256": "9415566115a5c7bf7dccbcfa3122992231a40a26e591192bb753089507722a93",
+      "module": "KiwiLean.R400.JacobiProductBound"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FourierSampleD.lean",
+      "sha256": "cd2d97714102c6445a6c879c260940f9aab60a6cd8143bb93a0c594e61226412",
+      "module": "KiwiLean.R400.FourierSampleD"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FourierAlias24.lean",
+      "sha256": "03ebe8e5aae4f39baa88777e1c4bf7d486e24f98b2bf1668d551d1fbd0869cd5",
+      "module": "KiwiLean.R400.FourierAlias24"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FourierTable10.lean",
+      "sha256": "14eefe07d7d9004c1223926ebe397f8e79396601954d7ce2f5829156f4d24e18",
+      "module": "KiwiLean.R400.FourierTable10"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FourierStripHandoff.lean",
+      "sha256": "bfc9004e575dd078e9364e640318a77783504b5ee960ff06b61d9dbfa9723521",
+      "module": "KiwiLean.R400.FourierStripHandoff"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/StripAmplitude.lean",
+      "sha256": "135ee3e467235da5aa147bdfdc7a9e686f0f3618450360e14099c827d170e72f",
+      "module": "KiwiLean.R400.StripAmplitude"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/StripGeometry.lean",
+      "sha256": "2cd75d2f8397e752528a7a054b0f6c1e62cdb28de4a4e5870bfbda8587fadb91",
+      "module": "KiwiLean.R400.StripGeometry"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/JacobiGoldberg.lean",
+      "sha256": "f467469037dd376789b21cb0e113b2c524523b2a6a0bac450c8c8f0f56edf6ab",
+      "module": "KiwiLean.R400.JacobiGoldberg"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/ThetaDoublingDerivative.lean",
+      "sha256": "2be5448f236a0cead02ab37c1c54d03e671bc83be42351111316ae467ad5bc4c",
+      "module": "KiwiLean.R400.ThetaDoublingDerivative"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/ThetaCusp.lean",
+      "sha256": "9d55cb62109f94939a06f88de385745ee066d0713eb6cd64128a7598d8056a9c",
+      "module": "KiwiLean.R400.ThetaCusp"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/ModularLogDerivative.lean",
+      "sha256": "07e38f0ca819e8f3abfe05358a0d6e1cd1352f1895028b078427a6af5e07cb94",
+      "module": "KiwiLean.R400.ModularLogDerivative"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/ThetaDuplication.lean",
+      "sha256": "e883aedaa93854995d76ac2da6b77c45421e8aa0fe67fac015573af4f345d4a1",
+      "module": "KiwiLean.R400.ThetaDuplication"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergThetaDuplication.lean",
+      "sha256": "fdedc25f5658850a4e985698e63679cc3c79f8ff8290180519cdbbc46b2a08df",
+      "module": "KiwiLean.R400.GoldbergThetaDuplication"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/ThetaLambdaLaw.lean",
+      "sha256": "a0649bcec050580019d0eac5484304ccc3464653dc6356ad0ece3a36731f1738",
+      "module": "KiwiLean.R400.ThetaLambdaLaw"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/ThetaLambdaTransforms.lean",
+      "sha256": "3c338490f57941ebf67a7a7de4fe8340d84f81855eb65f5e9177e27ef588e2c1",
+      "module": "KiwiLean.R400.ThetaLambdaTransforms"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LambdaFiniteSymmetries.lean",
+      "sha256": "2dfc0ab702d488e8d8deb380dad0533737c394404f68825fad18a3e8987e96b8",
+      "module": "KiwiLean.R400.LambdaFiniteSymmetries"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LambdaCompactReduction.lean",
+      "sha256": "1c123d4418537906dc6b676313b738248896e1a0516828a65fe4c5408ee6d1a0",
+      "module": "KiwiLean.R400.LambdaCompactReduction"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/CoveringFromCompactDeck.lean",
+      "sha256": "49e1fd53f2ffd4c971eeb461501be6b958c6ed1bff7b94ad2e18476507247071",
+      "module": "KiwiLean.R400.CoveringFromCompactDeck"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/ThetaLambdaCovering.lean",
+      "sha256": "b973dcd19475dc680b2c60ace402cd1a68982a299f27d074c2e757c3dcde2b95",
+      "module": "KiwiLean.R400.ThetaLambdaCovering"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/ThetaDeck.lean",
+      "sha256": "eedac12af9b2ff591e47df6a5fc5dc019ee66f0e0c27ad15a1078777c92c1f89",
+      "module": "KiwiLean.R400.ThetaDeck"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LambdaCuspNome.lean",
+      "sha256": "22d708e71a4c7e35bd00d0a6aa023971f8b6a93d0eb1ab555e16efe8760cc91c",
+      "module": "KiwiLean.R400.LambdaCuspNome"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LambdaMarkedLoops.lean",
+      "sha256": "7df1f4f088967a316b2bbc85587f2a5b258053da473bb1850fa1cfa6b6572e2e",
+      "module": "KiwiLean.R400.LambdaMarkedLoops"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LambdaWordMonodromy.lean",
+      "sha256": "b3e321d51ab7d002a079f5ad1c246321daf07cf3d79e6ec1ebc7e69ae07d2b03",
+      "module": "KiwiLean.R400.LambdaWordMonodromy"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FreeLoopMarking.lean",
+      "sha256": "ebf0c6cd3caf3c796db66b8004c4d7a54da326f07cb3c7c553afc1ab7887079e",
+      "module": "KiwiLean.R400.FreeLoopMarking"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/WordFreeMarkingTransport.lean",
+      "sha256": "67e5fd92910e676c81e1af6e14d33b830f2becce92d681abd7e302486ec159f3",
+      "module": "KiwiLean.R400.WordFreeMarkingTransport"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LoopLogIncrement.lean",
+      "sha256": "a7dd022c5afa105d8c5ba5bb3b5adceabc1d8da27a0cc3482bfa3a506ccd4fab",
+      "module": "KiwiLean.R400.LoopLogIncrement"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LogFourierTransfer.lean",
+      "sha256": "5d907dc7d57388569cdd27f221d8a3f03708f7284040bccd7d17092f8605338a",
+      "module": "KiwiLean.R400.LogFourierTransfer"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LogFourierStripBridge.lean",
+      "sha256": "329d34be5ed6f13e7f987d15eab8d96d8ccf13845056aa3d3abfb1393d9b98c8",
+      "module": "KiwiLean.R400.LogFourierStripBridge"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/PeriodicStripLog.lean",
+      "sha256": "9f750d938cb020208ca2829b11ef6d6e28938d6a5a4a6fea0f4a7b539cde90b6",
+      "module": "KiwiLean.R400.PeriodicStripLog"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSimpleFactor.lean",
+      "sha256": "7d2074bde76c6196ed5c3c4ee0b45da12a01563c668b6666f86802042fd179aa",
+      "module": "KiwiLean.R400.FixedSimpleFactor"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMarkedFactorization.lean",
+      "sha256": "ac70a7955b1589ad0c994cb20d70cc9314fa3b1adb2b23e0c9b6a30d1ea6943a",
+      "module": "KiwiLean.R400.FixedMarkedFactorization"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/CircleDegreeBalance.lean",
+      "sha256": "4eff160b71f3253285b1550d0d1e2243c117d1dd9b1a63ce37c67f4a87d7cead",
+      "module": "KiwiLean.R400.CircleDegreeBalance"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedBoundaryCrossing.lean",
+      "sha256": "134a8988d78f3457f3d7fec6c62894c4e6d5d3c7e5e04a080f915185f3916963",
+      "module": "KiwiLean.R400.FixedBoundaryCrossing"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMarkedWinding.lean",
+      "sha256": "92a6559309c18e52d5ce17c44130512035138f4b83970d402334c2c1a6ee3275",
+      "module": "KiwiLean.R400.FixedMarkedWinding"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedCuspAnchor.lean",
+      "sha256": "6e1dd2e4ffec3b30566226077021f55ed6a1653019ea7ed8a2a7e3e02225fd99",
+      "module": "KiwiLean.R400.FixedCuspAnchor"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedCompactBasedLift.lean",
+      "sha256": "5ecaf1151cea620afdef4e8ed11724b965d1bad3a1f56e02b52e87534ae2291d",
+      "module": "KiwiLean.R400.FixedCompactBasedLift"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedHalfPlaneSchwarz.lean",
+      "sha256": "e8e2f730eadeb16173d3d156a45aa897eb0cb86312629620f82ba39b98355482",
+      "module": "KiwiLean.R400.FixedHalfPlaneSchwarz"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedCompactUpperImages.lean",
+      "sha256": "6db6f7630a5abe321c91bdb76338b97caecfcef920ad58548a7df433bd2efc5e",
+      "module": "KiwiLean.R400.FixedCompactUpperImages"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedBoundaryConstants.lean",
+      "sha256": "bc808b04f358a9eaf711fbdc9010ffc1d0ed1bd02b01c55d27418c593cbd7cf3",
+      "module": "KiwiLean.R400.FixedBoundaryConstants"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedAnnularCoordinate.lean",
+      "sha256": "0b2db3a865eb8e6e245692c770707ae3500b4c3371f0c460030c210fb0ff8688",
+      "module": "KiwiLean.R400.FixedAnnularCoordinate"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedCompactAnnularChart.lean",
+      "sha256": "92c4f33c8dd95602839fe37137a5159586d64fc54a1f3d31c6b840eac4959ba2",
+      "module": "KiwiLean.R400.FixedCompactAnnularChart"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedCountContourBound.lean",
+      "sha256": "c3e55e4a6ff8ea2b7c5c147fe536bff941f1aca23899fc01c26cdde059eda024",
+      "module": "KiwiLean.R400.FixedCountContourBound"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedCountAnalyticLimit.lean",
+      "sha256": "d55d4708b273db7ad1b828dc24101c396435c4c0eee305560a707b336b598bee",
+      "module": "KiwiLean.R400.FixedCountAnalyticLimit"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedCountUnitBounds.lean",
+      "sha256": "2f0b7d030add143ecb402828d468cc230127095aaf5bc68d86ad3939cc03a789",
+      "module": "KiwiLean.R400.FixedCountUnitBounds"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedCountFactorLimit.lean",
+      "sha256": "208e44030eece7c10393f2b1649ab5aea0211dc4fdf24519142593403d2c7439",
+      "module": "KiwiLean.R400.FixedCountFactorLimit"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedAttainedMarkScaling.lean",
+      "sha256": "c6de1977ac123af3d0bf35971f3202a47f720a81eb7f47216fb6a1ab99212566",
+      "module": "KiwiLean.R400.FixedAttainedMarkScaling"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedStationarityFields.lean",
+      "sha256": "9be58dbf880a1d21b44512dc56422011edf06ed273e6c0ea6ff9d734ea563afd",
+      "module": "KiwiLean.R400.FixedStationarityFields"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferInnerPatch.lean",
+      "sha256": "3571e475e5a472fe71c5f27e83bec4b6d76655d86159c01646d7a3ff587cd320",
+      "module": "KiwiLean.R400.FixedSchifferInnerPatch"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferExterior.lean",
+      "sha256": "99b046cb4aa3cf35297bac314db87796e3956869354c5ee5fcda5d93b7d4cb67",
+      "module": "KiwiLean.R400.FixedSchifferExterior"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferTimeTaylor.lean",
+      "sha256": "4db36bfb9bf9dd5a9866a62f7d0fe2f6aca7a4c6007a78ae404a22cdff09d59c",
+      "module": "KiwiLean.R400.FixedSchifferTimeTaylor"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferCollarMatch.lean",
+      "sha256": "74dd741ef8e8a548aa8246d9aef4fc2c7a988644a76fb030934460957500348e",
+      "module": "KiwiLean.R400.FixedSchifferCollarMatch"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferStraighteningControl.lean",
+      "sha256": "9684753e654a1689dd1b52b07d92aa625d6c53e5308556b238c30d312c5a333e",
+      "module": "KiwiLean.R400.FixedSchifferStraighteningControl"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferCollarRegularity.lean",
+      "sha256": "d3ca2694170c0672348e43c5ab02455633bf8a78cd58f1b98ba99a44514a8cd6",
+      "module": "KiwiLean.R400.FixedSchifferCollarRegularity"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferRawSplice.lean",
+      "sha256": "3205ec1ad2a1e427dbf687f4b99fbc11d68ddac3ac14be537517efd031cd220b",
+      "module": "KiwiLean.R400.FixedSchifferRawSplice"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferParametricSplice.lean",
+      "sha256": "cb50ad86420355de62947f649d40e7abf90a6b840cb429181a155d87d07048b3",
+      "module": "KiwiLean.R400.FixedSchifferParametricSplice"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferCauchyMatching.lean",
+      "sha256": "40677902576c14f7ee24ef0ec9e19f902f5684425cc3a2b918834d8789a74ca6",
+      "module": "KiwiLean.R400.FixedSchifferCauchyMatching"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferBufferedMismatch.lean",
+      "sha256": "c42238469acaad2f3a43867a0fd23ee9887095b040815261a693e1e302e482a1",
+      "module": "KiwiLean.R400.FixedSchifferBufferedMismatch"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferFourierNeumann.lean",
+      "sha256": "28a76dad3fdf7846782fb12188ac54a529a0541e875c115b45e9a5588f8e1db7",
+      "module": "KiwiLean.R400.FixedSchifferFourierNeumann"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferFourierCharacters.lean",
+      "sha256": "5637ba84117cbe3a5cdbf1ed74576c52b669d0e2698114b262675a7e725bd939",
+      "module": "KiwiLean.R400.FixedSchifferFourierCharacters"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferWirtinger.lean",
+      "sha256": "04c8b63143223e7cbead3758ac42afa93e5bee668515155effae8ddb5b6d50ad",
+      "module": "KiwiLean.R400.FixedSchifferWirtinger"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferFourierModes.lean",
+      "sha256": "93c86245123685b6736891f273c656b8a45968e30c609177be7286f603aa83a6",
+      "module": "KiwiLean.R400.FixedSchifferFourierModes"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferTorusReadout.lean",
+      "sha256": "f6b620c2cf3bad449a2e54b779ac848ec3f61b292b7139ac18644b6dae3b11f9",
+      "module": "KiwiLean.R400.FixedSchifferTorusReadout"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferPeriodize.lean",
+      "sha256": "82c0b401551109d1440ea4e14031290d388f759126be83f7c3a464b97cc3db5f",
+      "module": "KiwiLean.R400.FixedSchifferPeriodize"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferFourierWeight.lean",
+      "sha256": "9031ebe135c23d9d4c82874e2569db2f20b7c502568501ee73aeda3ec6d838b0",
+      "module": "KiwiLean.R400.FixedSchifferFourierWeight"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferAxisFourier.lean",
+      "sha256": "312b6c009cc00c91fd1a4d2a6ba41c490576aa5634214cc38685c6a2b95fccbd",
+      "module": "KiwiLean.R400.FixedSchifferAxisFourier"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferRectangleFourier.lean",
+      "sha256": "2e1012b8ef7940c6492c9b5de7b8f6dfac61dfee8436c05ea4822fa8d94d63e2",
+      "module": "KiwiLean.R400.FixedSchifferRectangleFourier"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferTorusMoment.lean",
+      "sha256": "4f0d57fb4032d3d871a7fe4f649c85038f5b447c7a522a5c4a84a9a57a9add72",
+      "module": "KiwiLean.R400.FixedSchifferTorusMoment"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferTorusInputBound.lean",
+      "sha256": "fb67c5bfecfc446bbb86a294d650ee803a8a5b62036130e2847fa38acb4c75c2",
+      "module": "KiwiLean.R400.FixedSchifferTorusInputBound"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferSmallSourceChange.lean",
+      "sha256": "836fcf2f370425dc41e0a531e5a2e4117b2159643241f1d1e520732897726aba",
+      "module": "KiwiLean.R400.FixedSchifferSmallSourceChange"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferFourierSolve.lean",
+      "sha256": "b35737f49465a787b00c4f91d474ba20bfa6cc12cabc259a0ceecbc9b2f3ec72",
+      "module": "KiwiLean.R400.FixedSchifferFourierSolve"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferCompactSolve.lean",
+      "sha256": "be75be4f8478be09ea3f06fd62f5c57c6127dc7806e928f265b20b93403382cb",
+      "module": "KiwiLean.R400.FixedSchifferCompactSolve"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferMixedJetProduct.lean",
+      "sha256": "87182dc3e647238902c760553430bff0e1fbcd42c4033d8752248f805d5973cf",
+      "module": "KiwiLean.R400.FixedSchifferMixedJetProduct"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferJointJet.lean",
+      "sha256": "20c6d56469e5393f74f21e38d92b4c648056b692adbce57d11a0a118febd1f91",
+      "module": "KiwiLean.R400.FixedSchifferJointJet"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferScaledAnalyticJet.lean",
+      "sha256": "9eafc6bba83b17a299d6ecdcf4d68205a8c83fd0903e376ae8b4c05ad2fe9c1d",
+      "module": "KiwiLean.R400.FixedSchifferScaledAnalyticJet"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferActualMixedNorm.lean",
+      "sha256": "44672d5304ad92e426a77721ff619dd0c42ade6238a847b7edb2ab3ce5f588d7",
+      "module": "KiwiLean.R400.FixedSchifferActualMixedNorm"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferActualSolve.lean",
+      "sha256": "f37b4c1107835c4ea3e0a1a829315bcbe110985185009b99e1e5ebc277f2f052",
+      "module": "KiwiLean.R400.FixedSchifferActualSolve"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedActiveSeparation.lean",
+      "sha256": "808281bbf7fab2eea1269214df66b38989d5ccc9f68fd68da6f6d945d856a1b8",
+      "module": "KiwiLean.R400.FixedActiveSeparation"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedUnivalentResidues.lean",
+      "sha256": "5c9c83de897485102679cadb2092d9f16c75b55ba84f61df9c94fa8aea88cf09",
+      "module": "KiwiLean.R400.FixedUnivalentResidues"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedUnivalentMarkTrigger.lean",
+      "sha256": "c7aa305c0f4565d419253d14090b54ea5ffdb07b6c6d1c54ccb0c149917569b9",
+      "module": "KiwiLean.R400.FixedUnivalentMarkTrigger"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedThreeMarkSupport.lean",
+      "sha256": "1a2578a12fd279e1de6adda1bdb68628c3bb08de376c2081f7b574eb0c71c8c9",
+      "module": "KiwiLean.R400.FixedThreeMarkSupport"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedDiskRecentering.lean",
+      "sha256": "1c006e7eb825d91f40b165c5011a9740d8d73c6cb6bd452c2e530104ecabeb85",
+      "module": "KiwiLean.R400.FixedDiskRecentering"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedRecenterCompetitor.lean",
+      "sha256": "fba6b7f964385a6ab4d41aafa04a12036294a21262044c5dacf4327f6f6fd07b",
+      "module": "KiwiLean.R400.FixedRecenterCompetitor"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedBoundaryGrowth.lean",
+      "sha256": "6f9f1e1f18dbcb50e0d29584fc27c45b9d4c3e0c055cdd5aee8e09c4b7140c6c",
+      "module": "KiwiLean.R400.FixedBoundaryGrowth"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMajorantOddSeries.lean",
+      "sha256": "b75cd3a308f8ff75748dddb3ce02c80017c72928854151c9884862439526d718",
+      "module": "KiwiLean.R400.FixedMajorantOddSeries"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMajorantLogPulse.lean",
+      "sha256": "6f6696dc621555bd3876e63c52e75ae46b54f42ebe75d61463aede4a701f54bc",
+      "module": "KiwiLean.R400.FixedMajorantLogPulse"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMajorantFunction.lean",
+      "sha256": "bac8107fe59e736263cff6492df5edf4717224d9cadea0c8b5e4ef0c639ccd48",
+      "module": "KiwiLean.R400.FixedMajorantFunction"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMajorantTriangleCoefficients.lean",
+      "sha256": "29be2573afaf366f1bcfa7a90e577df0e5c002ff9cbbbe42b0c09ae92c50b095",
+      "module": "KiwiLean.R400.FixedMajorantTriangleCoefficients"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMajorantTriangleBoundary.lean",
+      "sha256": "b94a5ca3539325d22bb8facb1f37b1aeb366f8e4e16e345732d553c4a2073ac3",
+      "module": "KiwiLean.R400.FixedMajorantTriangleBoundary"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedHarmonicMaximum.lean",
+      "sha256": "107c8b23534c2c2a9a70ce5da82374c5ef6040a54f615661fcb5a563ae1584de",
+      "module": "KiwiLean.R400.FixedHarmonicMaximum"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedPositiveDisk.lean",
+      "sha256": "05c2eb9531bed3cca33d698c94b317b61e3552db1532d8ebbcec0ad548e86a21",
+      "module": "KiwiLean.R400.FixedPositiveDisk"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedLogDerivativeEstimates.lean",
+      "sha256": "ca2bdd18b6fcd7f0acc40dce677a19f5889cb5a5abb895c28cd56d5c71fe09d7",
+      "module": "KiwiLean.R400.FixedLogDerivativeEstimates"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMajorantFromBoundary.lean",
+      "sha256": "659d3957f53d6447cb125a638d646fef96ff5a2a5578641d2503acf9d6629a22",
+      "module": "KiwiLean.R400.FixedMajorantFromBoundary"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMajorantFromMarked.lean",
+      "sha256": "d368d76912844118bc0c7aa1290b1cc6ac02327f243a7473cc1d1de2a5d0ba3b",
+      "module": "KiwiLean.R400.FixedMajorantFromMarked"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMarkedResidueDerivation.lean",
+      "sha256": "9793a8028b11b50bc8b9d7bc0d2157a681db2a926fa45b0f476451bbb4a1707b",
+      "module": "KiwiLean.R400.FixedMarkedResidueDerivation"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedAnnularSchwarzLift.lean",
+      "sha256": "d212227a927514c4242cb4769a112c2e0345911675b33fd5edf36a433a24a322",
+      "module": "KiwiLean.R400.FixedAnnularSchwarzLift"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMajorantFromHempel.lean",
+      "sha256": "a43efe5d6ef165dc208cc684e8f7ead342363ea5cca2010b0fa84572a4aa71fd",
+      "module": "KiwiLean.R400.FixedMajorantFromHempel"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedDividedDifference.lean",
+      "sha256": "4938a3fe2d4c2b8471b4d08bd0860bffafe49d91c3196d0151c47a2abbb283ae",
+      "module": "KiwiLean.R400.FixedDividedDifference"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedComparisonGAnalytic.lean",
+      "sha256": "f14e422b49dea2eca70c159ee7787e2c54ae2ac6c3c58cb34bec0bf18634a042",
+      "module": "KiwiLean.R400.FixedComparisonGAnalytic"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedComparisonGCoefficients.lean",
+      "sha256": "adfc279f882a86b90b4317ed824ee922fd01600226e123f1b3d52e5a51249cc0",
+      "module": "KiwiLean.R400.FixedComparisonGCoefficients"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedComparisonGPositive.lean",
+      "sha256": "ee529a206c067cd70ef0881290de1439e5e9edfc50423b0e41faa8491273e0d2",
+      "module": "KiwiLean.R400.FixedComparisonGPositive"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedUnivalentExclusion.lean",
+      "sha256": "107d1f45de18e12b65d9c465982a032f4a502f9e1a5dac40a63fedbc9e4495f5",
+      "module": "KiwiLean.R400.FixedUnivalentExclusion"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedLocallyUnivalentMinimizer.lean",
+      "sha256": "d7d829000ce22353200e78882b5155414f78d0d9c104951cb13083d01a13d2c0",
+      "module": "KiwiLean.R400.FixedLocallyUnivalentMinimizer"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferStationarity.lean",
+      "sha256": "c9af4280ec6c46123c5bb92c34f78ae80d3ddefa64d7e207fbcabcf46ac05bf9",
+      "module": "KiwiLean.R400.FixedSchifferStationarity"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferAnchored.lean",
+      "sha256": "a3c0ba9b1115b4df6abae433609f0eb45150a20f90eb8bff334071794c9dd265",
+      "module": "KiwiLean.R400.FixedSchifferAnchored"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferAnchoredField.lean",
+      "sha256": "f745913ff4b29ba532c6b7a55cf8387ba3824f19dbb1134548b0543fd8c6c8a4",
+      "module": "KiwiLean.R400.FixedSchifferAnchoredField"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferRawData.lean",
+      "sha256": "e202830d39eb84be7498fc3974caf86d82c156020b9a85204bba51181d98f88e",
+      "module": "KiwiLean.R400.FixedSchifferRawData"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferMarkInverse.lean",
+      "sha256": "285f76de3decaadbb316063527503659d6affa1275b462a25a1776d2b4cf198d",
+      "module": "KiwiLean.R400.FixedSchifferMarkInverse"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferExteriorMarks.lean",
+      "sha256": "d4382d577d4219e7ea1bd8630a91c1363086729b2e5314f42ce615e136a5050a",
+      "module": "KiwiLean.R400.FixedSchifferExteriorMarks"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferRawMarks.lean",
+      "sha256": "f5b06adf3d774eebacc92833a2f00eefe6e418f98519cf9d748859aba44c11fb",
+      "module": "KiwiLean.R400.FixedSchifferRawMarks"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferFourierTransport.lean",
+      "sha256": "f7b9d1e596da6220f59a24d37d64d3827671887ef8407bf538e66b8d7db12041",
+      "module": "KiwiLean.R400.FixedSchifferFourierTransport"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferRoundMarks.lean",
+      "sha256": "38ad6b2a66cc8a722e5f090997bc45801a08d0a22da57d25d6a0abf9fc30edd2",
+      "module": "KiwiLean.R400.FixedSchifferRoundMarks"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferCriticalCollar.lean",
+      "sha256": "400c957654d51729782171ac853a56cab4044a052098aa0706ce88aaa5b4b293",
+      "module": "KiwiLean.R400.FixedSchifferCriticalCollar"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedThetaSmallNome.lean",
+      "sha256": "f9534ae1cbee6fa6cf2c021b871d56a72061cc126e766838a5a8b3869cac0e5b",
+      "module": "KiwiLean.R400.FixedThetaSmallNome"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedThetaReducedBound.lean",
+      "sha256": "ca1be3acc10d78e04d72ebac3175a10c15ac26c17a1c301fa9b46168efcef0e3",
+      "module": "KiwiLean.R400.FixedThetaReducedBound"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedThetaTargetChanges.lean",
+      "sha256": "ec456bb112fbef3ee47a7f5b20e8b804cfc9e4c564659a5e267a0222dd7f7b6a",
+      "module": "KiwiLean.R400.FixedThetaTargetChanges"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedRoundedThetaDensity.lean",
+      "sha256": "33b6f54665586e137cc0f20f80a005dbbb02f668fe67da220c9b795370fd48b3",
+      "module": "KiwiLean.R400.FixedRoundedThetaDensity"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedRoundedMinimizer.lean",
+      "sha256": "e4d11267174750fdfc606cb6772fca53eb5889ea9e6c59053a60c80ebac3823b",
+      "module": "KiwiLean.R400.FixedRoundedMinimizer"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedCriticalLocalization.lean",
+      "sha256": "15483b1e937341f22cadb61cf523c4d9ad5cbcd2393aad43c184f406a3bfb97d",
+      "module": "KiwiLean.R400.FixedCriticalLocalization"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedCriticalContraction.lean",
+      "sha256": "d56658a587ebffe90d290cdb0920fc931f2f86e0fafc04d61266068f7b0f66b8",
+      "module": "KiwiLean.R400.FixedCriticalContraction"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedCriticalWeightBridge.lean",
+      "sha256": "a9e68d7afe63cd09800cb0c4105385b6dd4eb661b91b55b1b7f9ae5de41117fb",
+      "module": "KiwiLean.R400.FixedCriticalWeightBridge"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedCriticalPhase.lean",
+      "sha256": "d547546e8a882e850e7ffe117f42dd128545e0b3f20f0f2147fc96ead02ff911",
+      "module": "KiwiLean.R400.FixedCriticalPhase"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedCriticalExclusion.lean",
+      "sha256": "97b4ebf6cbb7ec023ce3cc38377ef43ad5df4e1f7075780f2f84f5c5d307ada8",
+      "module": "KiwiLean.R400.FixedCriticalExclusion"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedCriticalWithMajorant.lean",
+      "sha256": "fada48b06eb3088992164981bf8a7b2be18b0ebf61f0eff72f42d611e1f4d0f3",
+      "module": "KiwiLean.R400.FixedCriticalWithMajorant"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedStationaryCriticalMinimizer.lean",
+      "sha256": "765d1d5b91ef5788a7f66dc34193e16777cf5b9e885b3172b987c87a9c570378",
+      "module": "KiwiLean.R400.FixedStationaryCriticalMinimizer"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferMinimizer.lean",
+      "sha256": "c2f5527857e85e2802cd9b1220dfd092c95c07194a5c045ae69e28b47f67f097",
+      "module": "KiwiLean.R400.FixedSchifferMinimizer"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferOnePoleMinimizer.lean",
+      "sha256": "8bfaf4ac99894f45d1e06ff804aadb2cc91389f314a54f0eb545c796bfd25ed7",
+      "module": "KiwiLean.R400.FixedSchifferOnePoleMinimizer"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedSchifferActualFeasibility.lean",
+      "sha256": "dc930c1d6341584c89f5823eeba4e07e89af3e1ebfeece04aac9e1aff8d47a7b",
+      "module": "KiwiLean.R400.FixedSchifferActualFeasibility"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedCountAttainment.lean",
+      "sha256": "e2acf1a29bb37741275eae88ece667609980e39c6b033e70be3258d9b35b44a8",
+      "module": "KiwiLean.R400.FixedCountAttainment"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedPseudohyperbolicCenter.lean",
+      "sha256": "41294a7a80e72f11b88194bb4f6f52a78d38a4448a91439666f881e4192d7738",
+      "module": "KiwiLean.R400.FixedPseudohyperbolicCenter"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BERegularSurjective.lean",
+      "sha256": "5e39aae4e9d3a8fe16e4a0771ae87b220b48d1a70ac2efbdfe87b63b0ca62a15",
+      "module": "KiwiLean.R400.BERegularSurjective"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/RealSeamReflection.lean",
+      "sha256": "0a9055be5985769d87acdcefbb98ebd677dfe46eb8c8c2ac36f3131c3bc525d6",
+      "module": "KiwiLean.R400.RealSeamReflection"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/ReflectedSlit.lean",
+      "sha256": "38bb6c52b2e02bc321751feb09fe0efe38fbf0cae8607935599c60184f36fe6b",
+      "module": "KiwiLean.R400.ReflectedSlit"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/ThetaSlitBridge.lean",
+      "sha256": "cc03c9d73259eccbcf1588d16fc50bbd6eaa8d9d1e56f842204a3e2d0c01e005",
+      "module": "KiwiLean.R400.ThetaSlitBridge"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEWallReflection.lean",
+      "sha256": "c1a2e901fabe48c70eae0a86ca3154de744ef634743014555d85943b286fe078",
+      "module": "KiwiLean.R400.BEWallReflection"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BESheetFolding.lean",
+      "sha256": "f38fc6965fc631eb5ee824222cea6a3ebce26affb838970f94bfd828cb36e8f2",
+      "module": "KiwiLean.R400.BESheetFolding"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BESymmetricTile.lean",
+      "sha256": "716f468d42047a58944898b60400c6e14ea7cc3b89ddd5a945b731c716bc55c3",
+      "module": "KiwiLean.R400.BESymmetricTile"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEPuncturedSource.lean",
+      "sha256": "a5099c062f9f1b7ba9ee24b9816e27f97979b1905cbbf3aeaf6d0de2ea37e8e9",
+      "module": "KiwiLean.R400.BEPuncturedSource"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/SimpleSeamZero.lean",
+      "sha256": "951ab4f0ba1827bd30644ba4acefbee7025e7caf13650bc12d17dbf9818e841d",
+      "module": "KiwiLean.R400.SimpleSeamZero"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BECuspCharts.lean",
+      "sha256": "e4eb3b3f49d0cfd0f2b90cf5f3ae441ff5fa69f3d2c9536bc93177c6ce42d464",
+      "module": "KiwiLean.R400.BECuspCharts"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BECuspRates.lean",
+      "sha256": "d2e080aaab5e9a62a316e3d9866076b960b4b00dc3e0de75ff7e4de51c9633f7",
+      "module": "KiwiLean.R400.BECuspRates"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BECompactQuadrilateral.lean",
+      "sha256": "e315aab74154c5b56f95f9201bbe43328dee1aa8aa67881e4e85d2d733faad77",
+      "module": "KiwiLean.R400.BECompactQuadrilateral"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEPerimeterCoordinate.lean",
+      "sha256": "f09ea71508333e13fbc7b96414164285b3befe90c5f27d33ab9cdff381df3b4a",
+      "module": "KiwiLean.R400.BEPerimeterCoordinate"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEJordanBoundary.lean",
+      "sha256": "12f894441c5f83ca5a71e7e446dbbfaee2fa5cdf84ed538ba2209d163ffb57aa",
+      "module": "KiwiLean.R400.BEJordanBoundary"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEFiniteFrontier.lean",
+      "sha256": "fcaa1a36c2ec0efc99ffa42d6112b19c2167b4571125b337918c205a199f38a1",
+      "module": "KiwiLean.R400.BEFiniteFrontier"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEJordanInputs.lean",
+      "sha256": "4164fdf4865cddeb4b9f2b6ca14930208813c7d6ec7bb972a77cc1e7fec76497",
+      "module": "KiwiLean.R400.BEJordanInputs"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEPerimeterSides.lean",
+      "sha256": "c3aa3da6f676fb700ced1e97caaf8d396e7c90181e7272c2089ee44eded85d62",
+      "module": "KiwiLean.R400.BEPerimeterSides"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEFlatOrientation.lean",
+      "sha256": "7f9da6d36abf85916832d4a67b0a4982e84ad55975d9a924f6d5ad4b0622bea0",
+      "module": "KiwiLean.R400.BEFlatOrientation"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEActualRealOrder.lean",
+      "sha256": "9f01f91a81b17f12ea7e5063304efc732a3c9c6e4db717828220686f070ff312",
+      "module": "KiwiLean.R400.BEActualRealOrder"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEOrderedNormalization.lean",
+      "sha256": "a56e758e9dfd1e1f75c7481366cdb98cbf64ff7f75bdb9e6df6a3aad5d5d61a1",
+      "module": "KiwiLean.R400.BEOrderedNormalization"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEOrderedChartFromCompact.lean",
+      "sha256": "bdd5c211df0bb413c4d24986371e5c0ff6d73f351dae38efcbbe17b62b1ecb21",
+      "module": "KiwiLean.R400.BEOrderedChartFromCompact"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BECompactEndsFromAffine.lean",
+      "sha256": "89bb29190138a336225458dfdc5dc751897887a452babbb1f4de72900c4b2a46",
+      "module": "KiwiLean.R400.BECompactEndsFromAffine"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEProperInverse.lean",
+      "sha256": "3044ec3c3f549c456f1762b50f5c49fc9fedaec4ae9c750f4d52a6346b4eefb4",
+      "module": "KiwiLean.R400.BEProperInverse"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BETileInverse.lean",
+      "sha256": "4ddee97fc597952be6a1d6e408173a1af845f584cdff886dd9229416e51f6133",
+      "module": "KiwiLean.R400.BETileInverse"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedCoverUnramified.lean",
+      "sha256": "3acf674f3b6a6bcfec6198faff991790e19db3eaca6d7bf7f66ceaf0b6c9b1d1",
+      "module": "KiwiLean.R400.FixedCoverUnramified"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BESectionRegular.lean",
+      "sha256": "8558ed6c831f378836a5695d50b6f552bf0c58a4236adbfc3ba418381a9aec64",
+      "module": "KiwiLean.R400.BESectionRegular"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BECoveringCriterion.lean",
+      "sha256": "d14a7c00b365335a85b5e93fb969ce84a1eef1ec4d515a110dd5800186b0d506",
+      "module": "KiwiLean.R400.BECoveringCriterion"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LambdaMarkedTransport.lean",
+      "sha256": "79095cbe13cb7a8e6bf6031cebce0dbac49e2fc4e63b88cfb73dedc67b6eef01",
+      "module": "KiwiLean.R400.LambdaMarkedTransport"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/TraceSixLiftEndpoint.lean",
+      "sha256": "0eb0a0fa96d17c82e74d6f273bceccb7408c10a74264cef2db72aa9160cb5c79",
+      "module": "KiwiLean.R400.TraceSixLiftEndpoint"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/TwoOpenCoverLoops.lean",
+      "sha256": "0cdad2996c39fa7c20599e2c728d04644b49781bd46a60660c43db5515e3bb14",
+      "module": "KiwiLean.R400.TwoOpenCoverLoops"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BasedUnitCircleLoops.lean",
+      "sha256": "a95fcb098d23445140dde0eb75f0ec0b1c9f1f941c5484c3a03813e93d06962a",
+      "module": "KiwiLean.R400.BasedUnitCircleLoops"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LambdaCuspInjectivity.lean",
+      "sha256": "eec02cb8563dba9f905106c4849373656d062569b733b151ccdac70055de3b62",
+      "module": "KiwiLean.R400.LambdaCuspInjectivity"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/MarkedWordWinding.lean",
+      "sha256": "a022b7126528a1d3ece496cfa23ce17002608e27f5d34c020f6df53d54225c57",
+      "module": "KiwiLean.R400.MarkedWordWinding"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LocalPunctureCircle.lean",
+      "sha256": "34d2867d808f1da60f810ad615de04ece32ef2c5dc766d5cf7e167a5dd246eca",
+      "module": "KiwiLean.R400.LocalPunctureCircle"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LambdaCuspHomotopy.lean",
+      "sha256": "83ec9724bcda41425b6d6bf050a8364d416f13f6da88607556ad40b8014b5df6",
+      "module": "KiwiLean.R400.LambdaCuspHomotopy"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LocalPunctureMarking.lean",
+      "sha256": "7b24006be3c66df104b4146124c8ad623635ea73af35cc1f6296c64ec5a9709c",
+      "module": "KiwiLean.R400.LocalPunctureMarking"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/OppositePairContour.lean",
+      "sha256": "73394db524d76eb174dbbe8d06166735b3eca9465fa0949962ef7e760d98922c",
+      "module": "KiwiLean.R400.OppositePairContour"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/OppositePairLocalMarking.lean",
+      "sha256": "c3f93e7066c6a6374d86c49ff799e668263cfc89b546ff3688ab2ce082c47d58",
+      "module": "KiwiLean.R400.OppositePairLocalMarking"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/OppositePunctureCylinder.lean",
+      "sha256": "35640b8522833b96169d9cfcc3f0d88494d89a2d9605275b05d7013d27970e3e",
+      "module": "KiwiLean.R400.OppositePunctureCylinder"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/OppositePunctureFundamentalGroup.lean",
+      "sha256": "7f60fe6c13f5384e0708b955f0f2511d7b756e29b559630d3f9d85576911b970",
+      "module": "KiwiLean.R400.OppositePunctureFundamentalGroup"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/OppositePunctureLifting.lean",
+      "sha256": "895ab5db3fabe1a66fe5c2c2106a103b26c6f000058c055844de97963dd7812c",
+      "module": "KiwiLean.R400.OppositePunctureLifting"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/TraceSixCoverLift.lean",
+      "sha256": "c3339823240c1efc12a8b347a56d6a2b003be15d8f9245a067fa03caeebef0f5",
+      "module": "KiwiLean.R400.TraceSixCoverLift"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedOppositeSchwarz.lean",
+      "sha256": "ed85b2b3ca8ea7d1d1fb66dbaf1326d78273ae873a9ec88961742932e410f0ed",
+      "module": "KiwiLean.R400.FixedOppositeSchwarz"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedOppositeRemovableLift.lean",
+      "sha256": "950e0fe44da2f0034abba4c719c5f7f5b943457c5452d461121a5cc71659a495",
+      "module": "KiwiLean.R400.FixedOppositeRemovableLift"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedOppositeAnalyticLift.lean",
+      "sha256": "b7cda6a865df75a08d422ba61bf197a54918352d74151a963c13d7574ef7e967",
+      "module": "KiwiLean.R400.FixedOppositeAnalyticLift"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedOppositeCover.lean",
+      "sha256": "605ccaae6c0a8b44a67318f5a8e461d4f8287b0c4dc9c1e0db6194df30ba3f0e",
+      "module": "KiwiLean.R400.FixedOppositeCover"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEChartCover.lean",
+      "sha256": "22e3c2dc3a729e2abca8dabb019786d8b326546a057a9648bb25724061cd7f50",
+      "module": "KiwiLean.R400.BEChartCover"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BESlitDiskInverse.lean",
+      "sha256": "82e17fbfac1daa1f058f52cab21e348c5800d57e2a2c9c7d426ea3bba5cf5c76",
+      "module": "KiwiLean.R400.BESlitDiskInverse"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEClosedInverse.lean",
+      "sha256": "5ec678fa2e5cdc3658adc867f5db86b0dfc20f8fa05fa7434851959d201971b6",
+      "module": "KiwiLean.R400.BEClosedInverse"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMuArithmetic.lean",
+      "sha256": "f4a20e8a7202ae031558420f833afd791a187624971ee42699da596528cef086",
+      "module": "KiwiLean.R400.FixedMuArithmetic"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMuBarrier.lean",
+      "sha256": "e3b280dd7ce7147dd439e3bfa508e1286cb57e6522831be83dc05fbca8173ddb",
+      "module": "KiwiLean.R400.FixedMuBarrier"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMuDomain.lean",
+      "sha256": "99aca86cd617334377f24d1ba2943b2da0c76c27bfb56020da6b1a6cb21d97d7",
+      "module": "KiwiLean.R400.FixedMuDomain"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEModelInverse.lean",
+      "sha256": "abf62bba0297257f80cbf9bc0a1ffbd9faae16efb35f2c9a06283c40c309ebf2",
+      "module": "KiwiLean.R400.BEModelInverse"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEReflectedDisk.lean",
+      "sha256": "bee738ba5fc8667f9dc797688abacbd10c366426c231b3606c1724909b21abef",
+      "module": "KiwiLean.R400.BEReflectedDisk"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMuComparison.lean",
+      "sha256": "af806bd28323042e607f0c3348e8eb80163c6b9297bdb808d3686084e7d55e5b",
+      "module": "KiwiLean.R400.FixedMuComparison"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMuArcChart.lean",
+      "sha256": "0387d85cf23727c708d244133a33458cd6ab2cbfdecbc6be8a7411656611c68a",
+      "module": "KiwiLean.R400.FixedMuArcChart"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMuBEParameter.lean",
+      "sha256": "6d75778744357f4cca2091ec56bab1e6c9d98d68b741c781e7b07b05a2d19ebe",
+      "module": "KiwiLean.R400.FixedMuBEParameter"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedMuBoundFromChart.lean",
+      "sha256": "384a9ee4ebfe344e92cddf0d6ec9c26f8247768d58397b495fc667424863e171",
+      "module": "KiwiLean.R400.FixedMuBoundFromChart"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEMobiusArc.lean",
+      "sha256": "9b4a199bc5a7902e130167dd5b355bea35e86243720559bbbad7f721944eba7e",
+      "module": "KiwiLean.R400.BEMobiusArc"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BERealBarrier.lean",
+      "sha256": "dab21fb16d8c5750ae9cb02b37be33bbff1007b1fc364f44a5fec0be7fc90e55",
+      "module": "KiwiLean.R400.BERealBarrier"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BEPhaseBound.lean",
+      "sha256": "28d1e48d4579644fb933432d0d2b2ffb9b62160ee3c2b2df572099b6d0ccbc7c",
+      "module": "KiwiLean.R400.BEPhaseBound"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/BESmallCover.lean",
+      "sha256": "e2b55c581ade98e8b44b45400855ffab5d498aedf32387aa4782da9ead256061",
+      "module": "KiwiLean.R400.BESmallCover"
+    },
+    {
+      "path": "formalization/optional/r400/KiwiLean/R400/BEFromTauCeti.lean",
+      "sha256": "f45c47a023016a7defdc5a6748392a0861f881c5d9bd6f6f317f24d915896c67",
+      "module": "KiwiLean.R400.BEFromTauCeti"
+    },
+    {
+      "path": "formalization/optional/r400/KiwiLean/R400/BEActualSmallCover.lean",
+      "sha256": "17e769c05b52bfc5832a2781b12367bbc342ba034679f391715a1dcbed9d7831",
+      "module": "KiwiLean.R400.BEActualSmallCover"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedPairDiameter.lean",
+      "sha256": "db2019de467d22376ba0cabe00fe35383aafca3643d6e7ad1c7d5d8e097fc359",
+      "module": "KiwiLean.R400.FixedPairDiameter"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedPairRotation.lean",
+      "sha256": "2c1c6eb58f7105cfce56e1b7bcdee77d58c2c3d10beea415f31e9a5fa5aad3d7",
+      "module": "KiwiLean.R400.FixedPairRotation"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/DecreasingMatrices.lean",
+      "sha256": "45df73a9a2d5b3030a8b0c1db23fb16459fb7068578ed2bcef55fbf39aef9486",
+      "module": "KiwiLean.R400.DecreasingMatrices"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/NormalizedBlockGrowth.lean",
+      "sha256": "e8c1ad8f32d71c24d876ad31fb460c5f81833a7e0dbe54d4c238f7b168357b8d",
+      "module": "KiwiLean.R400.NormalizedBlockGrowth"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/AlternatingBlockGrowth.lean",
+      "sha256": "d3a2b08d2e5bc77485c9b88122e16c960dee3e3747f8a4775cd507e6cc04326a",
+      "module": "KiwiLean.R400.AlternatingBlockGrowth"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/AlternatingBlockLength.lean",
+      "sha256": "ce5f8884825f04afa3c46c57a63c1377d5177d6d6aa54287b5cb15ceb56b0853",
+      "module": "KiwiLean.R400.AlternatingBlockLength"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GammaTwoGeneration.lean",
+      "sha256": "4d13c4cd63add4a445ed168c7a27fe4dfcada72534ac94bcbc59353f5196c2a8",
+      "module": "KiwiLean.R400.GammaTwoGeneration"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/TraceSixBasedGenerators.lean",
+      "sha256": "41be70b10b9abc047e7373cabb9c47590f50cfd2f1e4f5b986a4add616ed79e5",
+      "module": "KiwiLean.R400.TraceSixBasedGenerators"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LambdaLevelTwo.lean",
+      "sha256": "7ece2b64149365f05d9a00524b326249790c7d1b5670bfc0f3ac46289d64ce90",
+      "module": "KiwiLean.R400.LambdaLevelTwo"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LambdaFibres.lean",
+      "sha256": "ec826b36fcadabd3a608832b22546bb919afa04b676e23e4726273c7788c1127",
+      "module": "KiwiLean.R400.LambdaFibres"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/TraceSixCommonSheet.lean",
+      "sha256": "d246fc27798df6836fac1eb49c5ec1a457ecfde761892d6ae0b1aa39713a3ef0",
+      "module": "KiwiLean.R400.TraceSixCommonSheet"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/HyperbolicDeckCoordinate.lean",
+      "sha256": "ba6ab1f4b98346765efd059d144f8fab2a57b269d630ee61ca81a39ebc653391",
+      "module": "KiwiLean.R400.HyperbolicDeckCoordinate"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/CyclicMajorant.lean",
+      "sha256": "faa33890bc3cdd410d3d53fbf5ee5e8dd5bac2e7519fba322e85f509b7e5132f",
+      "module": "KiwiLean.R400.CyclicMajorant"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LaurentCauchy.lean",
+      "sha256": "8dac3908aa8fdb4196099768374b29aa23451508015d52d4c1ce7b9c59c00da3",
+      "module": "KiwiLean.R400.LaurentCauchy"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LaurentTaylor.lean",
+      "sha256": "b8744e27481c29c5acae35e80a37a35de27a60320f9c7c2a07614394bf6eb45f",
+      "module": "KiwiLean.R400.LaurentTaylor"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/ShiftedLogComposition.lean",
+      "sha256": "6e306a1201d0b3db4af9e7615e2da6cb6725c1e5364efd8045f7dd338332d68f",
+      "module": "KiwiLean.R400.ShiftedLogComposition"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LaurentComposition.lean",
+      "sha256": "96eb0725156960c6c4233a83e6193c918a0319c05129ec52028d88b15401e585",
+      "module": "KiwiLean.R400.LaurentComposition"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LaurentStrip.lean",
+      "sha256": "6d2d5a6f444f2da4fab918a6c3a7c19fad4657e42dda29e23eabcb6c5d333559",
+      "module": "KiwiLean.R400.LaurentStrip"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/StripModeElimination.lean",
+      "sha256": "ff17ff88b0b38752c275c17a04294601f5c6d61cce91c655d629765f305fc289",
+      "module": "KiwiLean.R400.StripModeElimination"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LiftFourierModeBounds.lean",
+      "sha256": "fe68aaa23b88e17f303288cd0383b6c92d55103869e1cb70a31a34e94e0676e1",
+      "module": "KiwiLean.R400.LiftFourierModeBounds"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LiftPCellCaps.lean",
+      "sha256": "77e5067780890fb289abecf5c3b60bfb61fba8fcfb585b3d2af1dc47d9edc361",
+      "module": "KiwiLean.R400.LiftPCellCaps"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LaurentCell.lean",
+      "sha256": "e024111d78ab64a1db401ec5e02e09451a2ac587c96a93c2dade5682300e2c09",
+      "module": "KiwiLean.R400.LaurentCell"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LaurentHBounds.lean",
+      "sha256": "6551da7c29482f4d278461b0f2706b2b227ef0fd8a4574eacde1c797bfd866e2",
+      "module": "KiwiLean.R400.LaurentHBounds"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LaurentReadoutFromLift.lean",
+      "sha256": "d5a29489518e65b2e1b087103f28f0cb21e8ac9bba9660bb5cae4468c697d645",
+      "module": "KiwiLean.R400.LaurentReadoutFromLift"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/TraceRadiusBounds.lean",
+      "sha256": "43273b6318726a2206444b95c6e010db898db7003bea1b5422a777c0fbcc988c",
+      "module": "KiwiLean.R400.TraceRadiusBounds"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/TraceAnnulusFromLift.lean",
+      "sha256": "4ca19613275e708c85c6602f1b30c05ad3941d094ac5f918d6159d1440ebf1c4",
+      "module": "KiwiLean.R400.TraceAnnulusFromLift"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/StripDeckPeriod.lean",
+      "sha256": "ad7e81379b0496dfa6ba210c1674ef385286e28869c0819cd06a981575b466a7",
+      "module": "KiwiLean.R400.StripDeckPeriod"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/StripChart.lean",
+      "sha256": "ec731c6b494b5decf5327a57b6dfec2af7995f1b2d2de37ad1df9038cc7c745d",
+      "module": "KiwiLean.R400.StripChart"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergStripLift.lean",
+      "sha256": "b9871b03d0be1f5f2b13f12203c1c78d723552f6c9d18834d1ae831333e8a071",
+      "module": "KiwiLean.R400.GoldbergStripLift"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/AnnulusMarkedLift.lean",
+      "sha256": "dad41f5cd37abdb638fba293872cd6679c10db0450368e0ef47b5e7174bcfa8c",
+      "module": "KiwiLean.R400.AnnulusMarkedLift"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GlobalWordReduction.lean",
+      "sha256": "413fb9af74294fded275b5e671b16b12c56118be596a00e7bfc6b3a1fa9fff88",
+      "module": "KiwiLean.R400.GlobalWordReduction"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/AlternatingWordDecomposition.lean",
+      "sha256": "a9724bc19f1f7d08746a045183c16b134f3f04b5b77c0514f418f48da0eada55",
+      "module": "KiwiLean.R400.AlternatingWordDecomposition"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GlobalWordReductionClosedLength.lean",
+      "sha256": "21d3fc5a05b881a3ce12cca7ecb38e6c376693a5f160435ee192913b2c1d8b2b",
+      "module": "KiwiLean.R400.GlobalWordReductionClosedLength"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GlobalWordReductionFromAnnulus.lean",
+      "sha256": "14f8179a8d3ca31911ac8ffde6cf14bf6bb9dd3afe03c3fac64bf23a614847fb",
+      "module": "KiwiLean.R400.GlobalWordReductionFromAnnulus"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedOppositeRigidity.lean",
+      "sha256": "e7c7617db7bd470b15853f37528ff3493c69de321fd3e2e96077033520c0d707",
+      "module": "KiwiLean.R400.FixedOppositeRigidity"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedCenteredFactorTransport.lean",
+      "sha256": "2a05cf9f20a6c3e027f1c1645ee1251ffb852fa06cca5393b55528612563ec72",
+      "module": "KiwiLean.R400.FixedCenteredFactorTransport"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedPseudoradiusReduction.lean",
+      "sha256": "d42087292aae101b76b39888093549c393b513a5f74475f34b1654c5bf576f27",
+      "module": "KiwiLean.R400.FixedPseudoradiusReduction"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedCoincidentSharp.lean",
+      "sha256": "372e084ecce702e3027cb0f6e563b5d5f24a959ef860556f7ad63479684fb7dc",
+      "module": "KiwiLean.R400.FixedCoincidentSharp"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedExactOrders.lean",
+      "sha256": "cee5c674427c966327b52c9a8ac945084362b4145bbf776bf2d091128a41e997",
+      "module": "KiwiLean.R400.FixedExactOrders"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/FixedCountSharp.lean",
+      "sha256": "eaa9d71bf671c771124089215581006ee870914719bb6cd88c14bd5f39c435d4",
+      "module": "KiwiLean.R400.FixedCountSharp"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergKernelResidues.lean",
+      "sha256": "0e922dcf6549bea06a4c95727296f5dcd1b21a7409f328705882697a3b5dd379",
+      "module": "KiwiLean.R400.GoldbergKernelResidues"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergKernelDivisor.lean",
+      "sha256": "aa95f2d0e27aeba36ca464e9ff78930f3e5533ed27ab5c0139bf2c9d1e4b87a8",
+      "module": "KiwiLean.R400.GoldbergKernelDivisor"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/MeromorphicNodalFactorization.lean",
+      "sha256": "cb67da88c9ccf65950083d27eed5b23f2ff9dcb73c464cad966214bdb12f3cee",
+      "module": "KiwiLean.R400.MeromorphicNodalFactorization"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergKernelNodalCollar.lean",
+      "sha256": "a607bc0d470db0783da3e5172fc4bf42524a3d7fe38fcd62be5da6065c16f970",
+      "module": "KiwiLean.R400.GoldbergKernelNodalCollar"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/CircleFourierCoefficients.lean",
+      "sha256": "31860ddeb6ea67f24f6a91408cd83357c9a78546d5ff0abbd08f51423965b4bc",
+      "module": "KiwiLean.R400.CircleFourierCoefficients"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/NodalLogPositiveModes.lean",
+      "sha256": "4ffec592e32e5d5567252a0cb6a001fcb908dfeabd1feb36565ff755f9e89edc",
+      "module": "KiwiLean.R400.NodalLogPositiveModes"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/ResidueMoments.lean",
+      "sha256": "edad973934bc44847179ff9eff53e367fdc2eadde165c5626f12ea9bc3eb22c7",
+      "module": "KiwiLean.R400.ResidueMoments"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergKernelModesAndMoments.lean",
+      "sha256": "006b1a8ccc11810d9e49bf23170e4cd946a9d9f4632c8255e7edcb0437a446a5",
+      "module": "KiwiLean.R400.GoldbergKernelModesAndMoments"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergTaylorRemainder.lean",
+      "sha256": "74edaabadbd47dec43dc64852ea6fad5924d984682e4d199e8f1238d9daf8cfa",
+      "module": "KiwiLean.R400.GoldbergTaylorRemainder"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergCubicApproximation.lean",
+      "sha256": "3dfc3b2a5ab17089a98fb0d76317f98f5b57eb3c8f673e95eb0ad43f55975a1a",
+      "module": "KiwiLean.R400.GoldbergCubicApproximation"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergAffineExponentialBound.lean",
+      "sha256": "d0f6f7756cbb560f4f314f3c7e383bd6a24714d7dafb8c6833249b09360ebad9",
+      "module": "KiwiLean.R400.GoldbergAffineExponentialBound"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergAffineApproximation.lean",
+      "sha256": "2c0874300b0e268c57152ff52fe4f03603671eaf8f803d6bf3d918c2cb35e603",
+      "module": "KiwiLean.R400.GoldbergAffineApproximation"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergTraceTenEndgame.lean",
+      "sha256": "ec6a03a14230d3cb33389f8a426b59a1fbca9f33c8e3e16119a123480211b781",
+      "module": "KiwiLean.R400.GoldbergTraceTenEndgame"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergTraceTenWithStripBounds.lean",
+      "sha256": "ad6b018864c44a243d155d08220a5dcbe0455898b3bba31a97ad5f3c007fc41d",
+      "module": "KiwiLean.R400.GoldbergTraceTenWithStripBounds"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergCandidateDilation.lean",
+      "sha256": "d5b28b7bfa8369fa272ab2bf2d70ee0ae5113b656f942e1a562f0c3844a6b14b",
+      "module": "KiwiLean.R400.GoldbergCandidateDilation"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergCountedOrders.lean",
+      "sha256": "cea3d90669a110780f48bd1b27a477ea46c433b235c05eba8e001303b4f67978",
+      "module": "KiwiLean.R400.GoldbergCountedOrders"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergPullback.lean",
+      "sha256": "cbf782144fab2b84144e2faadef8c203c4bfed4149aae90ff77ec040c747a5d1",
+      "module": "KiwiLean.R400.GoldbergPullback"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/TraceTenChartConjugation.lean",
+      "sha256": "cbe9fe7124af9387c4956254a7b91b5952baefd92c330b1d41ad98cbc6aadab7",
+      "module": "KiwiLean.R400.TraceTenChartConjugation"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergMarkedFactorization.lean",
+      "sha256": "5e19b246ad63d58c61f45b0cf6baa8fb9c441bae277f134d3c43b64a4c0b31ce",
+      "module": "KiwiLean.R400.GoldbergMarkedFactorization"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergOrientedMarking.lean",
+      "sha256": "be0e1be159bcf015d0165133045d3ea912c0dbbb5854a92cc54b36fca2c339b9",
+      "module": "KiwiLean.R400.GoldbergOrientedMarking"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergClass.lean",
+      "sha256": "d535bddaba70d66775db77011d25b2c9ca62ee9b71e68c698ef03e5bc098f6b4",
+      "module": "KiwiLean.R400.GoldbergClass"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/RadialStarEnergy.lean",
+      "sha256": "47aed982080378a84a4e59b4c4a64a46f52416e3d47568590664f8b014c1a5a0",
+      "module": "KiwiLean.R400.RadialStarEnergy"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/RadialStarTraceFourteen.lean",
+      "sha256": "942dd6b81f06e7a634ada7c66a8681396814b0b461797dc4d1d9d6dccfe1401b",
+      "module": "KiwiLean.R400.RadialStarTraceFourteen"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/RadialStarTrimmed.lean",
+      "sha256": "ff9ad21fa5a1b45f028ec2e0bf5f9ec63accf1de0e77e38af893f25a397e02fe",
+      "module": "KiwiLean.R400.RadialStarTrimmed"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/RadialStarDomain.lean",
+      "sha256": "75f657e40d0f7a2cc8255aa64c9d0364ef5a30298a6246a5cee76fa9ef6b6923",
+      "module": "KiwiLean.R400.RadialStarDomain"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/RadialStarTiles.lean",
+      "sha256": "e903fd1be1f8289f8aec9278d2ff5e839c2d8d2e2c9f889fe7a5f404cfb79a6b",
+      "module": "KiwiLean.R400.RadialStarTiles"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/RadialStarFlux.lean",
+      "sha256": "7adb7198fe11e24c257113f3e68a90816e535a7789560bf9603921420d6b7b0c",
+      "module": "KiwiLean.R400.RadialStarFlux"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/RadialStarGapFlux.lean",
+      "sha256": "fb76126eaaf1893acf64b406cb6af03a8a9e36d1999399ad7563dadf4f18b574",
+      "module": "KiwiLean.R400.RadialStarGapFlux"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/RadialStarAngles.lean",
+      "sha256": "bd0282663459e4ab67430c8060fd8f631c108c9443f89b887847a2a731e8dfe5",
+      "module": "KiwiLean.R400.RadialStarAngles"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/RadialStarClip.lean",
+      "sha256": "c95bf777d47e0250d45140b52ed2a2569cebbd59776e7c17ee406aa2ed886a99",
+      "module": "KiwiLean.R400.RadialStarClip"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/RadialStarEnergyVariation.lean",
+      "sha256": "80961b7143bd6488b21ed501cec264b1e706e7cc5dfdd5b2a7b1da517755bdaa",
+      "module": "KiwiLean.R400.RadialStarEnergyVariation"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/RadialStarCycle.lean",
+      "sha256": "451c56bff93683d9aad8103c7a39152b1214c70058d9ad73b963dd351d46f5b8",
+      "module": "KiwiLean.R400.RadialStarCycle"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/RadialStarTileEnergy.lean",
+      "sha256": "4d4da419fefc3fce1f90bbde49cc62074ef83c03736804af2148028f097ce830",
+      "module": "KiwiLean.R400.RadialStarTileEnergy"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/RadialStarLift.lean",
+      "sha256": "39748a37964933a82b6a14da8d69502f7973fda5b3c0bb58855966bd3d1063bd",
+      "module": "KiwiLean.R400.RadialStarLift"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/RadialStarTrace14Exclusion.lean",
+      "sha256": "603c9e4b43c03f09bc3cb5189cdf0b33ca45e5b6eb392624663a828d63561adb",
+      "module": "KiwiLean.R400.RadialStarTrace14Exclusion"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LambdaWordExistence.lean",
+      "sha256": "e311d5f121b5b267fe2b5c10a1f30ed447b62bff74a9dafbd98ad37c732a5a25",
+      "module": "KiwiLean.R400.LambdaWordExistence"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/CyclicWordFreeReduction.lean",
+      "sha256": "415ce3f11c799edc8996377083741c3c9ec9e710f178adfa726941607906b842",
+      "module": "KiwiLean.R400.CyclicWordFreeReduction"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergTemplateLog.lean",
+      "sha256": "b21c139915d6ba9cbbf7a14244ce08d77c5f4184e045e8d2f6438f9e7b4af53b",
+      "module": "KiwiLean.R400.GoldbergTemplateLog"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/LaurentStrictReadout.lean",
+      "sha256": "20f2b222259bae2b9e6663d13c339313ed48115bdb006ddaf7f87cd9116522fb",
+      "module": "KiwiLean.R400.LaurentStrictReadout"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergCorrectedCircleLog.lean",
+      "sha256": "a3a82ff16c7fa1d7697a19d9368f7563693cd1e0ee2302bbea1a5c35a6a88afa",
+      "module": "KiwiLean.R400.GoldbergCorrectedCircleLog"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergConnectedTraceTen.lean",
+      "sha256": "99b744ff8422d98bb1415f8d7900fb5628a9285138b34854eaf9ba1d04566cff",
+      "module": "KiwiLean.R400.GoldbergConnectedTraceTen"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergActualMarking.lean",
+      "sha256": "1b34ba9fd8f691624f49a58dd19c5b7a3b6a46f0ac602216a02ee21160b3fbbb",
+      "module": "KiwiLean.R400.GoldbergActualMarking"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergOriginalAnnulusDispatch.lean",
+      "sha256": "8fdc66c543ecb0b4338504c74020b2ec5e8b64013ed98cf2c8fb593ed29ba788",
+      "module": "KiwiLean.R400.GoldbergOriginalAnnulusDispatch"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/RadialStarOriginalDispatch.lean",
+      "sha256": "795e489342c52c145eb93138846221235e7bf7ac9c0be7f0c9eb285578ea9dee",
+      "module": "KiwiLean.R400.RadialStarOriginalDispatch"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergPositiveUnequalCounts.lean",
+      "sha256": "1bdce05cdc6be814bb8f55fff3e043b960787333f1640382d5e6feae4190e98c",
+      "module": "KiwiLean.R400.GoldbergPositiveUnequalCounts"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergFourierLengthCertificate.lean",
+      "sha256": "b57abd8974047887d8f1c0203f82b6afe30c07f43cf05542f576d49b140a1728",
+      "module": "KiwiLean.R400.GoldbergFourierLengthCertificate"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergFourierNumericTape.lean",
+      "sha256": "9e8fb3d44a27c5b3fbc7b4e9d4700f56b5824316836935d202fef97a414ec8c0",
+      "module": "KiwiLean.R400.GoldbergFourierNumericTape"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergFourierSampleTape.lean",
+      "sha256": "6d579843cad19e746ab2c5850d1aecc154fe26e61028be8a272b9b12c5d036bd",
+      "module": "KiwiLean.R400.GoldbergFourierSampleTape"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergFourierThetaStepChecked.lean",
+      "sha256": "c6ae15499ab5f9b4124df664ad762c9919d72704eee6b29e2bcde1b8ff26e643",
+      "module": "KiwiLean.R400.GoldbergFourierThetaStepChecked"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_0.lean",
+      "sha256": "e4b16f3bebe14a9528ad831c1e403fd66a75fbad59e27d3c7018e51b3d49e658",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_0"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_1.lean",
+      "sha256": "fb2baf9671b19975426446d84facad109a922352c9cee15ed3177b0435331b02",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_1"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_2.lean",
+      "sha256": "07727f14bfccc39a68f540ec0708f6c12dfda1974ad33d2cfd4947d193dcbfc7",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_2"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_3.lean",
+      "sha256": "7e6f6d7def28590387c08cc49e61fa6af270ae83b06a2dd72bab4293ba562504",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_3"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_4.lean",
+      "sha256": "516e0221a7017d827948650f34cb26c3b786f95a355fae390b6d3bc8242f4736",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_4"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_5.lean",
+      "sha256": "9c9e950a902c6fbc5c94c7f641fa4bf784ac9f84a951714efa9562fb49ab09d4",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_5"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_6.lean",
+      "sha256": "7d5c1a814a29c29499095eb4911d071e9c8c1bff6ce5b42e0eac140af249eb45",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_6"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_7.lean",
+      "sha256": "9687ecbe0393bcc850a221925e3405f7b4751997b0b0f9bd8dae0e6db5dbed59",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_7"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_8.lean",
+      "sha256": "4a546ea52883dbecada4ca7f3f43f98d13d497507d6d60c59e2ea801e98d65d5",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_8"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_9.lean",
+      "sha256": "92008f8a85c38232fb17705ce8ad49034ebe5e5ad9f3305677e611497677fac5",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_9"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_10.lean",
+      "sha256": "8e1092b1b2f2734220e1faacbe4a511de13d22dff3151462fb622c1e2d02db8b",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_10"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_11.lean",
+      "sha256": "6130b5466f5a538e2aa41366be3b1af9cca74a985f2e49d0f0fce98e0b6d79e8",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_11"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_12.lean",
+      "sha256": "54aa48834143e7b56f2d0c88820dce3f5f44e4c70c3f3c138711f125dd98fb3c",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_12"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_13.lean",
+      "sha256": "4752bd9c0c035f8a8517124ba3ce97f64990270372f86009d794944ecadde90e",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_13"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_14.lean",
+      "sha256": "32e066cb2b9c60a74036805daadbe6f206525eb4d11036f05bbf1171fb13a50d",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_14"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_15.lean",
+      "sha256": "3bf4fbccefecfe8a552bb53faf585b19761f01b4b4416bbccd1753e364305fc1",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_15"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_16.lean",
+      "sha256": "9bb6f49ba574724bda355bcdcfd07cc358fb66532f1d92442de2b8fbe03465e0",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_16"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_17.lean",
+      "sha256": "fae9f8f9fff3b06aa9d050d138a599d29859359ed9886972a593d96942940475",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_17"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_18.lean",
+      "sha256": "681cf2cbdf64e80bbbe4da96c1b0a9cab13dce67af28576071c69305898ed7d9",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_18"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_19.lean",
+      "sha256": "de766ca56edeada95e5352a356588890f7119214db11939841314938c1f3ed99",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_19"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_20.lean",
+      "sha256": "91b00e9b2f1593583e289875cd40a11929d8a9a4298a4a53372c788caeb3d91c",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_20"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_21.lean",
+      "sha256": "7d24ec64daaf4f9f0488818002edcbf24245557001382a858a6fed91fed901be",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_21"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_22.lean",
+      "sha256": "e30494db7642c8bd61f32c03e18401089a9c8809ba41bed7e67b0f2bab8e0f81",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_22"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample1_23.lean",
+      "sha256": "af0f6cc2ccdd4d5ffee986db9992dd74ffaac30f8fe702034e3e76addf31ab42",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample1_23"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSampleTape1.lean",
+      "sha256": "10a39f1a4ca65e14336f5f546d5fa488f7e6725793581f8d7473135ac11abb23",
+      "module": "KiwiLean.R400.GoldbergGeneratedSampleTape1"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseN10.lean",
+      "sha256": "d340e44ce7bc1ace738abf5088d33a552428c2a5b7bc1be8b0f13894c89fb62a",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseN10"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergFourierFold.lean",
+      "sha256": "2dc48e9ad67c840d34fcb96d677c52ea088807f71dd3b09ca1388019ea7fad5a",
+      "module": "KiwiLean.R400.GoldbergFourierFold"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergFourierKernelPieces.lean",
+      "sha256": "57256b7b374b7f00645c86c72469b16d031526619f7196072ecb791f3311d5c0",
+      "module": "KiwiLean.R400.GoldbergFourierKernelPieces"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1N10.lean",
+      "sha256": "f73d9d7fa9827768193b9ea01abf09c25abaf1595f6563dc3424ef22640f1d69",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1N10"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergFourierSigns.lean",
+      "sha256": "278f8a4a373c95cbe6a3335b94e97a2738123a8704d94ed442289c526ed6713b",
+      "module": "KiwiLean.R400.GoldbergFourierSigns"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergFourierPhaseTape.lean",
+      "sha256": "48d6ee33572010c54f9dc8305248deb287f079068c56715990f9dd505e0cfdfc",
+      "module": "KiwiLean.R400.GoldbergFourierPhaseTape"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseP9.lean",
+      "sha256": "bce8538b43a7ad94ca34892618c091cb606c509a1fdbe0cfea4cca399ff9ac7c",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseP9"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseN9.lean",
+      "sha256": "b36db903a46fbd14ff3d1d05efae5318c51a23b81fe68c622f112fbb46ffe09a",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseN9"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1N9.lean",
+      "sha256": "9c7a1fc9ce9b3b3e9fa1617d8ab4a29331604a9945e0b365eaf8b5029da4c486",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1N9"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseP8.lean",
+      "sha256": "4096c09f7b76962380a5b38b9679758ce11ba2ff09483f0b0ea60e1e7467bd4b",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseP8"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseN8.lean",
+      "sha256": "3a09456d692f2e59ecf5455a6cef91b050f96979451e35bd9782281a31e8f795",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseN8"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1N8.lean",
+      "sha256": "7a10db132eae1e969ae7544d3b353b44ae9b12d962abcf3ea20b4a0f2e2f1d14",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1N8"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseP7.lean",
+      "sha256": "c9df15d2709146343f23b8ca985bf58e6d331e179ed238be12e94602bd99b4c7",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseP7"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseN7.lean",
+      "sha256": "8c996088d823391da55e8642fefb245517875dbc78fb63ee5b7684682dca02ec",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseN7"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1N7.lean",
+      "sha256": "07268a8dfef2c142c38c12198201b2eb4ea095b9aec93c0100daac183977fe53",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1N7"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseP6.lean",
+      "sha256": "9903f34ed00ea239808fe2a4c88b8eada1bb9e9255865c25971370f0ad56b8b0",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseP6"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseN6.lean",
+      "sha256": "9549f198e5e332179b82608c388c97f4327a5929a8cc8e66447f6749edf92b39",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseN6"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1N6.lean",
+      "sha256": "1a44cf01455f7f75f199c66f55dcc7b4a6931f4ad19773f4c131165296e82396",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1N6"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseP5.lean",
+      "sha256": "cef07c99cf8f438b23e06cc34fced0b1e270a9b4cce5168cea4b3d8b09479efc",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseP5"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseN5.lean",
+      "sha256": "683882172c40ab5afc4163e5abadb41e364e47f5f4bb9e2489aaed7d314c0174",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseN5"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1N5.lean",
+      "sha256": "b6b8afe3dd4edb3468df6118511a9ef9038ba50c817fe9002bc0a6b3feb00b2d",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1N5"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseP4.lean",
+      "sha256": "6d7e9aa60b28802df6db44642cd9b89ab1b114e8e436b7c8d692f261e872d323",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseP4"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseN4.lean",
+      "sha256": "51a11aa614920af16901db344e30fe7fd7a54a9c5805f157dd47ea7ba0a1770e",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseN4"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1N4.lean",
+      "sha256": "67a897d1da591fe490f23b20f5897569bb59f9335ccd4d01f7125c6a1b048e6f",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1N4"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseP3.lean",
+      "sha256": "9e42dca00e0cecf1a449b5567462b9b70dbdd5fd2980e83f638e5cb870845fbf",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseP3"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseN3.lean",
+      "sha256": "76b6bc426f2a8613254cedcabd14b486b8e09a7f98f17247bbcf29f8f868f415",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseN3"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1N3.lean",
+      "sha256": "a0878dc4419c476f4820422cba4a45c32f2a9b2529f2b03f69264704768699b7",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1N3"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseP2.lean",
+      "sha256": "5879eb4a32edcc808538222500f34c9a972ec77b99e2b9907ae3453d994d848e",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseP2"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseN2.lean",
+      "sha256": "b2b0560dc1412ac9e01f5ea5417acf362bd10f1d82ef75dc4fd95908979a1f54",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseN2"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1N2.lean",
+      "sha256": "d4f6ae6fbea6331bd190fd625be5bdcc39fcb37bceea14c3f986b001e8663e5d",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1N2"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseP1.lean",
+      "sha256": "00575ba80e80213331e68c360070754795227762c6444ea756caed8f68982559",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseP1"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseN1.lean",
+      "sha256": "e021961b1d1632b6b53cde1da9ccdcb18746f7d7262f75a4d0ffb6c3ebb89341",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseN1"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1N1.lean",
+      "sha256": "324e8151cf7fa4f31149f502a90040414288f4e5fc64a2fc47424c5d5d25b725",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1N1"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseP0.lean",
+      "sha256": "5cc46aabb39bf2849ceba06dea1c23f21cedbc1d1206dfc13a767033f4e845d4",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseP0"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1P0.lean",
+      "sha256": "85745e1d6dfbb9cf1552b89ed91c2218fb8b036c862881f3e81f3c3b2192c99f",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1P0"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1P1.lean",
+      "sha256": "66ea0a8fdc5be3c6e15aa03543cbbfae4cfed64307deb9b45566f4d09e8dbc82",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1P1"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1P2.lean",
+      "sha256": "1eaf5e01653743ce53d9a1444f80b3b38a477befd9722a096b641d31b3d40911",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1P2"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1P3.lean",
+      "sha256": "092065e8d894eca063df66894c5c8867fe998b09694fafd927fd746e34047b69",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1P3"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1P4.lean",
+      "sha256": "eb9266cf8d766743813f6944c185f451e64e4fba21d287a35e67e82336d9a853",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1P4"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1P5.lean",
+      "sha256": "57b85765d30f7b5c239e50180deb0ba98b573dc6c438d6ecd65e98f2a2294b0a",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1P5"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1P6.lean",
+      "sha256": "3f824f839e858a65d3c55df133ed19803a573d816107fb1ac417e3900e339407",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1P6"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1P7.lean",
+      "sha256": "756c299698d94d8fe48f66c7b13f42a62eaf2c22a1c0de60216c7693333df850",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1P7"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1P8.lean",
+      "sha256": "4b0d07502a3c9c13c91ff0889dfe2bc085c072f847ad1a50e38df1c60dc7dbbe",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1P8"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1P9.lean",
+      "sha256": "15a81578ac3d64bd52b4a0155a7561f97e03d21f5819c91ee30dec4399d12d79",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1P9"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPhaseP10.lean",
+      "sha256": "1663c1b22f10a6e76d365048247e28aba672fb2c11e51e053d7a25ac97c71d42",
+      "module": "KiwiLean.R400.GoldbergGeneratedPhaseP10"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode1P10.lean",
+      "sha256": "e6d25a62483bd8463e5a5eb2abcc18bfacc974393c67854d3a1d855d46a45a9a",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode1P10"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedFourierCase1.lean",
+      "sha256": "6d33abee28620689c29ae67eaa446bee9494954945e78d17f53cad785c42afb8",
+      "module": "KiwiLean.R400.GoldbergGeneratedFourierCase1"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_0.lean",
+      "sha256": "3a1084e3b35910b2702d0c02fab72126793e11cf43fdc68f0c6a9df15e9f5e76",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_0"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_1.lean",
+      "sha256": "4fe7c59a1412044387052ba6585721a9d3b8f745915430e1119cf1afa44ed2a1",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_1"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_2.lean",
+      "sha256": "d2007df3272fdcc4f7638babd0bc7b0e99101571f66b07fbef1dfe590b370211",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_2"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_3.lean",
+      "sha256": "0be340b41ff4cc59848669ed4bd7037de8bfef4e05f5bed2049a226df4ae0b01",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_3"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_4.lean",
+      "sha256": "303f273acf2ba594263d118ddaff3210bd61045de908a19a3bd4b3be6f76244c",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_4"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_5.lean",
+      "sha256": "88761b72565bf8271eeb600575a9fe5f1e6f806681c53e7ed56ece732a4d7ecc",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_5"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_6.lean",
+      "sha256": "459bd9e6f4482416865de4198d5353d2853b33e38571ec55c13403967a666adf",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_6"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_7.lean",
+      "sha256": "0c199b643197311d9033ae42666a888a9186e6fe25c27c1acd0cd0389698650e",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_7"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_8.lean",
+      "sha256": "9440569908e77a8778e3cae4fb7317f6dbd026391d7a679b13c4d7991f530bb6",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_8"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_9.lean",
+      "sha256": "ac4590d507be1331fdf39572d7f9b88a12ae3e503a1000c17bdc7ff0b7cf0572",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_9"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_10.lean",
+      "sha256": "9221b4892502846ceaa01bcf23d25bb366261aedbf990a8f7fe0e51afb4bd58b",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_10"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_11.lean",
+      "sha256": "95a9862be3fb7456001e8856f0f8461e7d3d26da13336f4d8a954194a13d18e4",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_11"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_12.lean",
+      "sha256": "74399c1a7cfe61c73a13e275299540688b46f7a8a82c092e5caf796ddbebf9d8",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_12"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_13.lean",
+      "sha256": "8f9647426b74f9750102e23e6a85293a1897a2b843ed10f04ade53724e8e0176",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_13"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_14.lean",
+      "sha256": "7debed7c236ad3427c229e91a89d7c7f7076bfcbb68319a6cca9ff056280663e",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_14"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_15.lean",
+      "sha256": "23dbc445be10d06414982d84eb0a2a2a50e50813c78606f34f1d680b5268d5bc",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_15"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_16.lean",
+      "sha256": "de9107ce0d7a4c7f8f63a70a8c8719df37276c495b24e7a7c1f2c544d326d5dc",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_16"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_17.lean",
+      "sha256": "84d86ca6e28e380a71e6ee8a63cbf849bf7c05040fe8cf28e71a2472dedaf12e",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_17"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_18.lean",
+      "sha256": "8c74f52237f4a8821cc4771d2c9e3ef13ca245f99590ff5593ef4a5efa64ee94",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_18"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_19.lean",
+      "sha256": "73985b6086bafce56bd6f34224fb1fcfe6ca596dc00aed4150fbc9e12737d42a",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_19"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_20.lean",
+      "sha256": "5c496aeda1527afd726afbbca71b083b7b699f6996fba309a642b6c1b06d060d",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_20"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_21.lean",
+      "sha256": "3b5fc221e2cd78c95aa4fb8aed393662c278137f77caa8139e1b6f77b85ed924",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_21"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_22.lean",
+      "sha256": "bc3e98a4873d169515cda8592a10b2c5098dfe6b240f2da4b8f3e6e47f2236e6",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_22"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSample2_23.lean",
+      "sha256": "a7dae5204aedc62be1ce491ec657ae4356d21ea4ab51b00d7e9dcd74d259b121",
+      "module": "KiwiLean.R400.GoldbergGeneratedSample2_23"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedSampleTape2.lean",
+      "sha256": "115950061c7f06c2d11540902af6ba22aa400549fa8870e01eb576a3890f3c3c",
+      "module": "KiwiLean.R400.GoldbergGeneratedSampleTape2"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2N10.lean",
+      "sha256": "4f836474f4c8fe9ce3d7e4f4a07ea08e70ab73a198f4ffec636a23f78b079e5f",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2N10"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2N9.lean",
+      "sha256": "708d6050870599d5fa53f3557f521eb001c1c90762c4530ef174df1b5c048012",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2N9"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2N8.lean",
+      "sha256": "0bf5ecb8004c34cd186bdd1355d40db566a337760acf0e7f531ade718de23712",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2N8"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2N7.lean",
+      "sha256": "7293915637ac5397b29b2292aef78bea56cb826aa6550a5dbfe02635a2ff76e9",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2N7"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2N6.lean",
+      "sha256": "0e82ca70e4d3276ec00056feeb416ec114a030bad344c5632f0a3a78de6efd58",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2N6"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2N5.lean",
+      "sha256": "a771e62fb1c16f5afdb408d35aa8ed15ae0d0c80a645149f8025f53918d686cb",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2N5"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2N4.lean",
+      "sha256": "55797588d540f1b094d033434bc25f0dc5dbef8fefa0a2f8a9f3becb4388abb2",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2N4"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2N3.lean",
+      "sha256": "4b09c74128f12d5778085fc0afeb087efbbf685388cb74ad09921065115cd448",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2N3"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2N2.lean",
+      "sha256": "239c22961ddf7d011a00e5ebe070f444f855ff4673c43df84c7b9c06c3317bbb",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2N2"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2N1.lean",
+      "sha256": "10db211aa745194c19b2c307086bab08d13b7a3e6f6923808e9625774a753546",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2N1"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2P0.lean",
+      "sha256": "a9b7646596d5153c363bb164a9011721129f919c10641ca7fda803bcf9992a2a",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2P0"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2P1.lean",
+      "sha256": "6f1414b7ffd5eb542416d63659daaef78775264a662e6c442a493f4900b85166",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2P1"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2P2.lean",
+      "sha256": "45d977534713754b729d0fb07ce87e78097b667ca8500a067439f0bba6e535a0",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2P2"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2P3.lean",
+      "sha256": "a8e51a41f1066022b8b3ca81d82234d77a90c3926c0ed760b02568e3bbf526aa",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2P3"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2P4.lean",
+      "sha256": "9ae7954e8e236e8dd18193077617873eb552d31db2e194776a0d079e20ad3c48",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2P4"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2P5.lean",
+      "sha256": "e342e04b591770132e33ffbb59f8ee1ec27f5ccb08b3375e30727faa22924aab",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2P5"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2P6.lean",
+      "sha256": "480601ea10f2b502cfa4ad5992f2493eb27767bd63928f89cdd9e85c5fc029d0",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2P6"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2P7.lean",
+      "sha256": "50f025a3db3f543f536ea7e4a20afe3361fd505f788ca1e2646e484a3f2aa240",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2P7"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2P8.lean",
+      "sha256": "2f79e9c8ee8a23c2419d3c7b014ecb8a6004747a7d65ad5a744829e5c1018bad",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2P8"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2P9.lean",
+      "sha256": "98e2fe483e715c16069be34737eb029067109afd9a312c863b55add1191fede6",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2P9"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedMode2P10.lean",
+      "sha256": "cd2eb52b0fa22b4bf827df4c5e934b26c9e5d45548b40564d28e91894d5d435f",
+      "module": "KiwiLean.R400.GoldbergGeneratedMode2P10"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedFourierCase2.lean",
+      "sha256": "8c77a8135f9cbda678092134b03f98b7f376b29dce703388b3c4dbcc15776e95",
+      "module": "KiwiLean.R400.GoldbergGeneratedFourierCase2"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergFourierCertificatesClosed.lean",
+      "sha256": "7f9a6f14414e545f9617c0352f5df7b85c4e397a0323d9a3023649a5d38b9008",
+      "module": "KiwiLean.R400.GoldbergFourierCertificatesClosed"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergMajorantEnvelopeGrid.lean",
+      "sha256": "3438ac68664c40b566cb6a4190f6d4aa8cc9fd58d7e41b5a7c5c428f771b552d",
+      "module": "KiwiLean.R400.GoldbergMajorantEnvelopeGrid"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergMajorantEnvelopeRows.lean",
+      "sha256": "bbdb293f46e3630e532c62054c745c8c58fd8fcaf7b365b37b88c82306208e73",
+      "module": "KiwiLean.R400.GoldbergMajorantEnvelopeRows"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergMajorantEnvelopeReadout.lean",
+      "sha256": "e60d88cb13fff67d7559b49c1721a2cfdd06d2c1b1e40fd4f1472c0424aa6551",
+      "module": "KiwiLean.R400.GoldbergMajorantEnvelopeReadout"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergMajorantEnvelopeGuard.lean",
+      "sha256": "318edbd592d64f38cee25f3ce799cc339f0d56361ec5932a3936a2b8c6eca426",
+      "module": "KiwiLean.R400.GoldbergMajorantEnvelopeGuard"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergMajorantNumericTape.lean",
+      "sha256": "0bd3170eb2b5edea41bbe4258e4d91ba6d1fde93377d6811ebe9cbd870d0ef11",
+      "module": "KiwiLean.R400.GoldbergMajorantNumericTape"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergMajorantEnvelopeCell.lean",
+      "sha256": "add92d6b4276ba8b7190a889f8c09ab57c49f17574815838a1ca0161a4997da7",
+      "module": "KiwiLean.R400.GoldbergMajorantEnvelopeCell"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergMajorantEnvelopeTransfer.lean",
+      "sha256": "255a760c2b0541c052a5da938a8c8f8cc1ac8799df3f12bf75c1f30f897c7709",
+      "module": "KiwiLean.R400.GoldbergMajorantEnvelopeTransfer"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/RadixCyclicDigits.lean",
+      "sha256": "ee83b89a844aa011f3a2800816c00ceea2e56034919fc86d4ca40cb295768bbd",
+      "module": "KiwiLean.R400.RadixCyclicDigits"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergPackedConvolution.lean",
+      "sha256": "9f27ee7f43e7bd4a8728f7daa83cfb728148c422c6111e3a34b15340731fde43",
+      "module": "KiwiLean.R400.GoldbergPackedConvolution"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergPackedPowerBounds.lean",
+      "sha256": "dc799ac0537d15dbab4297ca3fcec080a100e10103b97e527ef8a461422b635e",
+      "module": "KiwiLean.R400.GoldbergPackedPowerBounds"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergMajorantTape.lean",
+      "sha256": "a36d282a3c1f18aa456f9afe1f589d91dc5d387f1caf9197af359fc82a8c6a0d",
+      "module": "KiwiLean.R400.GoldbergMajorantTape"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergPackedPowerTape.lean",
+      "sha256": "acf1b325a399ebde4ae5ae75b80bb72b0ba2881f4bbb7ad6312f5f98a689ce14",
+      "module": "KiwiLean.R400.GoldbergPackedPowerTape"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergMajorantKernelPieces.lean",
+      "sha256": "2407c7fd33a55c362ad0945cb91ac114e9bb5c975325f7bff56ca6ba1fe42ea1",
+      "module": "KiwiLean.R400.GoldbergMajorantKernelPieces"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedEnvelopePowersA.lean",
+      "sha256": "2cb2eb8bde7e9a87b14e3b4c8ec93ac392b66973b041a780c6481eaf9fdb6756",
+      "module": "KiwiLean.R400.GoldbergGeneratedEnvelopePowersA"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergMajorantEnvelopeCertificate.lean",
+      "sha256": "0ee42f43ca3ce33dd1e9d7b1463b20f610a4ec72e71f79619173b35ef7e68b34",
+      "module": "KiwiLean.R400.GoldbergMajorantEnvelopeCertificate"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedEnvelopeA.lean",
+      "sha256": "74f032c722792a0c6603e9e42d9876e10505781898d5a7b41e745f5f191d07b1",
+      "module": "KiwiLean.R400.GoldbergGeneratedEnvelopeA"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedEnvelopePowersB.lean",
+      "sha256": "c079fa6e0e2b47f5061da99e5cc23c6d9312ff5a3c0c2e8cb04315331958ca3b",
+      "module": "KiwiLean.R400.GoldbergGeneratedEnvelopePowersB"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedEnvelopeB.lean",
+      "sha256": "49ea1c706e2527f15635362d701e6188f8ca486ad48cb28ae124a2b7049f709f",
+      "module": "KiwiLean.R400.GoldbergGeneratedEnvelopeB"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedEnvelopePowersC.lean",
+      "sha256": "f03cd8fb5c0992f2e232886a7e94c94634563b928cba0a1d19bdde02f09e2cda",
+      "module": "KiwiLean.R400.GoldbergGeneratedEnvelopePowersC"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedEnvelopeC.lean",
+      "sha256": "408fd58f426246b1625556d2f05a5555d5d1447ff3e1bf50aed76c3ed932e1c8",
+      "module": "KiwiLean.R400.GoldbergGeneratedEnvelopeC"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedEnvelopePowersD.lean",
+      "sha256": "64c8de1d88973456e66e8f2d25a0a8c4ba3736431ba6b7c330ced3a8556dd122",
+      "module": "KiwiLean.R400.GoldbergGeneratedEnvelopePowersD"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedEnvelopeD.lean",
+      "sha256": "daa52ae90bb9dcb0501d0998d64c8b0b9ff6d9695f749789c342425daddada93",
+      "module": "KiwiLean.R400.GoldbergGeneratedEnvelopeD"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedPowers64.lean",
+      "sha256": "981cff8a178bbde03681ea0125776e818c5e665c5298f98870a1e7b726578d90",
+      "module": "KiwiLean.R400.GoldbergGeneratedPowers64"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergGeneratedCell1_64.lean",
+      "sha256": "92febc808cd8b988ad0b21b75583043ff825318115efa6320631f2882715d986",
+      "module": "KiwiLean.R400.GoldbergGeneratedCell1_64"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergMajorantCertificatesClosed.lean",
+      "sha256": "3939aa931b1a320c2d224c321072f440f4b41063cfaea1599a73a80d74db0d5e",
+      "module": "KiwiLean.R400.GoldbergMajorantCertificatesClosed"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergRadius39Classification.lean",
+      "sha256": "8d896f0d3323a2160436523383196993c8750a4274ceaf245e2c1adf976b4423",
+      "module": "KiwiLean.R400.GoldbergRadius39Classification"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergSmallUnitDiskCandidate.lean",
+      "sha256": "f8087815a5cd5773f62cdfc2593b8f3747a7ab575296cd7093b9bce28b20cb31",
+      "module": "KiwiLean.R400.GoldbergSmallUnitDiskCandidate"
+    },
+    {
+      "path": "formalization/KiwiLean/R400/GoldbergSharp.lean",
+      "sha256": "1d975b8ee03f348e6dd0d0fe1f53b741bf13eb5be0ca0e53c6b661de5f79756c",
+      "module": "KiwiLean.R400.GoldbergSharp"
+    },
+    {
+      "path": "formalization/optional/r400/KiwiLean/R400/BEGoldberg.lean",
+      "sha256": "b1eb50f4bc418c8a40841c3a6aaee074f71e5a5b465801d93736cd424ff35e09",
+      "module": "KiwiLean.R400.BEGoldberg"
+    },
+    {
+      "path": "formalization/optional/r400/KiwiLean/R400/BEActualCover.lean",
+      "sha256": "e9b7a859c4594c48a0ccb7e4c3a4db3d9f07d8997b13aff737c2c9637a85df04",
+      "module": "KiwiLean.R400.BEActualCover"
+    }
+  ]
+}

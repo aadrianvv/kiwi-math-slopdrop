@@ -45,7 +45,7 @@ private theorem section_image_open (hp : IsLocalHomeomorph p) {U W : Set X}
 
 variable [T2Space E]
 
-private theorem evenlyCovered_of_sections (hp : IsLocalHomeomorph p)
+theorem evenlyCovered_of_sections (hp : IsLocalHomeomorph p)
     {x : X} {U : Set X} (hxU : x ∈ U) (openU : IsOpen U) (connU : IsPreconnected U)
     (sectionExists : ∀ e : E, p e ∈ U → ∃ s : X → E,
       ContinuousOn s U ∧ (∀ y ∈ U, p (s y) = y) ∧ s (p e) = e) :

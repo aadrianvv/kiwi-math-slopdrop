@@ -1,0 +1,1011 @@
+{
+  "rev": "1f9b4414105d86e487a4ac4c3d3397076a44d0d2",
+  "root": "TauCeti.Analysis.Complex.Conformal.Jordan.UpperHalfPlane",
+  "modules": {
+    "TauCeti.Analysis.Calculus.DSlope.Integral": {
+      "sha256": "154a7425748ccb8e3c3ba7bbd66ec195370711953e9f44768fbb2dcab2d89302",
+      "deps": []
+    },
+    "TauCeti.Analysis.Calculus.OneSidedDerivLimit": {
+      "sha256": "41225069afbc593fc65f2b279da1c74e059155fc1b6702164a4acc56a378ba95",
+      "deps": []
+    },
+    "TauCeti.Analysis.Complex.BranchLogRoot": {
+      "sha256": "8afbbbc7de72e5864b7a02c2c97909ad9369dccbf9fca090ec87dd6ae2908466",
+      "deps": []
+    },
+    "TauCeti.Analysis.Complex.Circle": {
+      "sha256": "3623059f596468e7c6c3e79f3ec83b35c1a723f70a13618d1e4d5c82e2e5171c",
+      "deps": []
+    },
+    "TauCeti.Analysis.Complex.Conformal.ArcConstancy": {
+      "sha256": "fa5ecc550d814650578882f55b46398b65240078c9bc0aa825c3a42646ec0024",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.Removability.Circle"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Area": {
+      "sha256": "75af2b97c01df86ffb4943fcd6b652be46f6e265f38fb796f4214101baf6cc83",
+      "deps": []
+    },
+    "TauCeti.Analysis.Complex.Conformal.Biholomorph": {
+      "sha256": "f818412cab0f5601b18f4f549815b481e9c32edf5b52cde8fb7b2a54ea8949cc",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected",
+        "TauCeti.Analysis.Complex.Conformal.Inverse.Function"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.BoundaryCorrespondence": {
+      "sha256": "0a95a3d1d415c1ee490cdaae7d9fdd13f7e4b4293f1083f56adaff7160f4d1c5",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.Biholomorph",
+        "TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Caratheodory": {
+      "sha256": "58051f3a748ed1e32ce2e16af251a5d89d37796a9965143800aa0cbea1e55276",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.Area",
+        "TauCeti.Analysis.Complex.Conformal.Crosscut.Basic",
+        "TauCeti.Analysis.Complex.Conformal.Crosscut.Inside",
+        "TauCeti.Analysis.Complex.Conformal.Crosscut.SmallEnclosure",
+        "TauCeti.Analysis.Complex.Conformal.Jordan.Domain",
+        "TauCeti.Analysis.Complex.Conformal.LocallyConnectedBoundary",
+        "TauCeti.Analysis.Complex.Conformal.RiemannMapping.Existence",
+        "TauCeti.Analysis.Normed.Module.Ball.Cut",
+        "TauCeti.Topology.ClusterSet",
+        "TauCeti.Topology.JordanCurve.Basic",
+        "TauCeti.Topology.MetricSpace.Cut",
+        "TauCeti.Topology.UniformlyLocallyConnected"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.ClusterSet": {
+      "sha256": "563743b891e420de252ddcca4a7eda09e8f97baa1e693a0dd36f789aeb03f8c2",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.BoundaryCorrespondence",
+        "TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected",
+        "TauCeti.Analysis.Convex.ClusterSet",
+        "TauCeti.Topology.ClusterSet",
+        "TauCeti.Topology.Frontier",
+        "TauCeti.Topology.JordanCurve.Subcontinuum"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Crosscut.Basic": {
+      "sha256": "e3dede002e7b628da02a3b1bcc6e9e382f790d41fb6055e87e28cebb89f9f2a7",
+      "deps": [
+        "TauCeti.Analysis.Normed.Module.Ball.Cut",
+        "TauCeti.Topology.Circle.Metric",
+        "TauCeti.Topology.ClusterSet"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Crosscut.EndpointLimit": {
+      "sha256": "5dc277c7e6b346ea118886c86971632d5c272f982c450fcbb90d775b1d99da32",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.Crosscut.Endpoints",
+        "TauCeti.Analysis.Complex.Conformal.Crosscut.Image",
+        "TauCeti.Analysis.Complex.Conformal.LengthArea",
+        "TauCeti.MeasureTheory.Integral.DominatedIncrement",
+        "TauCeti.Topology.Circle.Metric"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Crosscut.Endpoints": {
+      "sha256": "67d6ae907b70d3e286ed8ed6e3e65b1ae84fe1db7ba0111147e3139d54486eb6",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.Crosscut.Basic",
+        "TauCeti.Analysis.SpecialFunctions.Trigonometric.Arccos",
+        "TauCeti.Topology.Circle.Metric"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Crosscut.Image": {
+      "sha256": "363b1505505ed58327e60719a183542a54109c4e3da25c606a828a58eb1a0990",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.ClusterSet",
+        "TauCeti.Analysis.Complex.Conformal.Crosscut.Endpoints",
+        "TauCeti.Analysis.Complex.Conformal.CutDiameter",
+        "TauCeti.Topology.UniformlyLocallyConnected"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Crosscut.Inside": {
+      "sha256": "ab8ecf3de6e1c8fe94237e5a29f6e5c225c3ec189431a34aa3b2ed88cf408e24",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.Crosscut.Basic",
+        "TauCeti.Analysis.Complex.Conformal.Crosscut.Image",
+        "TauCeti.Analysis.Complex.Conformal.Inverse.Function",
+        "TauCeti.Analysis.Contour.Winding.Separation",
+        "TauCeti.Analysis.Normed.Module.FilledHull",
+        "TauCeti.Topology.MetricSpace.Cut"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Crosscut.Path": {
+      "sha256": "5bc75c595c984a76c6276333179ee81a9ab5dc8a786295cb008d10b7ae101f12",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.ClusterSet",
+        "TauCeti.Analysis.Complex.Conformal.Crosscut.EndpointLimit",
+        "TauCeti.Analysis.Complex.Conformal.Crosscut.Endpoints",
+        "TauCeti.Topology.Path.Extend.Ioo"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Crosscut.SmallEnclosure": {
+      "sha256": "8cd33a9775a24efc037ae253271883dfd7d2b376d2f3810063ce5673262e23cb",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.Crosscut.Image",
+        "TauCeti.Analysis.Complex.Conformal.Crosscut.Path",
+        "TauCeti.Analysis.Complex.Conformal.ShortCrosscut",
+        "TauCeti.Topology.Path.Puncture",
+        "TauCeti.Topology.UniformlyLocallyConnected"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.CutDiameter": {
+      "sha256": "4287459559c5f40e0114aaac2c411033287b83b2dd0b613cf2b2f0535c42099b",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected",
+        "TauCeti.Analysis.Normed.Module.DiamFrontier",
+        "TauCeti.Topology.ClusterSet",
+        "TauCeti.Topology.MetricSpace.Cut"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.DiscInjection": {
+      "sha256": "3a3848067b8aa040b9a6ebcecadcf7b932465ab32d13c63ca563338d0aaed6e8",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected",
+        "TauCeti.Analysis.Complex.Conformal.Moebius",
+        "TauCeti.Analysis.Complex.Conformal.SquareRoots"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.ExtremalFamily": {
+      "sha256": "a9b74b863c18640c2c93a67476bde4b58403411b78dcaaddc32258aeb5db0e44",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.DiscInjection",
+        "TauCeti.Analysis.Complex.Conformal.Hurwitz",
+        "TauCeti.Analysis.Complex.Conformal.LocalDegree",
+        "TauCeti.Analysis.Complex.Conformal.Montel.Basic"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Hurwitz": {
+      "sha256": "94a07d36ffe2cc6b960ff795886722cb174d2e2d9436c95bd77c1ed5dd5431de",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.Rouche",
+        "TauCeti.Analysis.Complex.IsolatedZero",
+        "TauCeti.Analysis.Complex.ZeroCount"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected": {
+      "sha256": "a36bb91862a7c3c19142a9de54ae4b66ee683180e2adbfdb83aabca7047c6a5b",
+      "deps": []
+    },
+    "TauCeti.Analysis.Complex.Conformal.Inverse.BoundaryCluster": {
+      "sha256": "f87a545ab78c55a29656b1a240e1c996e2b788644463b471cd1102972b2a47a8",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.Biholomorph",
+        "TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected",
+        "TauCeti.Analysis.Complex.Conformal.MonotoneExtension",
+        "TauCeti.Topology.ClusterSet"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Inverse.Function": {
+      "sha256": "12c6df1da6b5ad49d4fd2da3f2e8717e113d357ef57fa80ce1a7243b909cfde8",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected",
+        "TauCeti.Analysis.Complex.Conformal.LocalDegree"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Jordan.Approach": {
+      "sha256": "77114fc3a1c3570ae62c4d152f726f643fcd3907901f2ee1c0025c38b68fec97",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.Caratheodory",
+        "TauCeti.Analysis.Complex.Conformal.Inverse.BoundaryCluster",
+        "TauCeti.Analysis.Complex.Conformal.Jordan.Domain",
+        "TauCeti.Analysis.Complex.PlaneSeparation.Basic",
+        "TauCeti.Topology.Homeomorph.SetCongr",
+        "TauCeti.Topology.JordanCurve.SmallArc"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Jordan.Domain": {
+      "sha256": "c4ac334379088249213268b33f28ff6d7e41c1f73886c8002c40fe25d88a7389",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.Biholomorph",
+        "TauCeti.Analysis.Complex.Conformal.BoundaryCorrespondence",
+        "TauCeti.Analysis.Complex.Conformal.SimplyConnected",
+        "TauCeti.Analysis.Complex.PlaneSeparation.LocalSeparation",
+        "TauCeti.Topology.FilledHull",
+        "TauCeti.Topology.JordanCurve.Basic",
+        "TauCeti.Topology.UniformlyLocallyConnected"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Jordan.UpperHalfPlane": {
+      "sha256": "9a27f13d74c1205c65e2d81f45d97f4476aec4f25d0b5b86e1cd3e2d7cf1bf51",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.Caratheodory",
+        "TauCeti.Analysis.Complex.Conformal.Jordan.Approach",
+        "TauCeti.Analysis.Complex.Conformal.UpperHalfPlane"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Koebe": {
+      "sha256": "2a4facd5a863372b0ec7c7096ddffd00f43244fb4d0e913f735311dc3bd8e3dc",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.ExtremalFamily",
+        "TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected",
+        "TauCeti.Analysis.Complex.Conformal.Moebius",
+        "TauCeti.Analysis.Complex.Conformal.PseudoHyperbolic",
+        "TauCeti.Analysis.Complex.Conformal.Schwarz"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.LengthArea": {
+      "sha256": "09595680039656bbc5e526abdd8253bd7309680e2591d198351ee571104aac93",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.Area",
+        "TauCeti.MeasureTheory.Integral.CircleLIntegral"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.LocalDegree": {
+      "sha256": "b74fcbe0b906a5edb1995d88e9b5d9fb3fd11f8a6d5c3918bb90a4a4fb1d019d",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.Rouche",
+        "TauCeti.Analysis.Complex.IsolatedZero"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.LocallyConnectedBoundary": {
+      "sha256": "3a981827078e0cffd583d4967eb0938e9b3c475d3c0147acf14bfc5da280f685",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.Jordan.Domain"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Moebius": {
+      "sha256": "eea09e8a30f4fd19c77dcf83768645d33ded32ef45438dee650bd5b28bfbe949",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.PseudoHyperbolic"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.MonotoneExtension": {
+      "sha256": "f59d028f26ffab3a1fb7e9de27febefe60af7ceee3f2c69dd56ab8315a21bee2",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.ArcConstancy",
+        "TauCeti.Analysis.Complex.Conformal.ClusterSet",
+        "TauCeti.Topology.JordanCurve.Monotone"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Montel.Basic": {
+      "sha256": "3c8367b3563e91ec46f61ef275a6deb45c3f86b0a25677410a70196b51b25337",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.Montel.Precompact"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Montel.Precompact": {
+      "sha256": "9e814f957ad8f3e7f4811874fb0afea442d446c0f791049cd454a56cd6f4ba85",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.NormalFamilies",
+        "TauCeti.Topology.ContinuousMap.Ascoli"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.NormalFamilies": {
+      "sha256": "6d9a9b99d40acc95dc404ca1a3b70f2a13ae54c43764b132a8cb2af1d8cf9c03",
+      "deps": []
+    },
+    "TauCeti.Analysis.Complex.Conformal.PseudoHyperbolic": {
+      "sha256": "d4a83c96741e356aa8bd64ae5d882c39257613e75fadeda37383b95fa06aa568",
+      "deps": []
+    },
+    "TauCeti.Analysis.Complex.Conformal.Removability.Basic": {
+      "sha256": "da95716f74c3813f78ffdcdf84cbd6257bd5a0364c808ae2ef39b596f57fa684",
+      "deps": []
+    },
+    "TauCeti.Analysis.Complex.Conformal.Removability.Circle": {
+      "sha256": "94f63d04c43e39b501ea0cebc8daa7b49238910f1c2c6c9f3984e77cd88b8dff",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.Removability.Basic"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.RiemannMapping.Existence": {
+      "sha256": "e4cbc01e7116739dc0237d0f25223a8808d665d12f8e153cf49b22d269faa610",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.Biholomorph",
+        "TauCeti.Analysis.Complex.Conformal.Inverse.Function",
+        "TauCeti.Analysis.Complex.Conformal.Koebe"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Rouche": {
+      "sha256": "bf46e692f0d1cae29edd3753cee2e9f53e8b7974f8bb091b3e811ab8c69eefca",
+      "deps": [
+        "TauCeti.Analysis.Complex.ZeroCount",
+        "TauCeti.Analysis.Contour.Argument.Cycle"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.Schwarz": {
+      "sha256": "0f86e9f52f19c98f41e97a0bc450fb54af34f920b888a8dae81595fc01746f44",
+      "deps": []
+    },
+    "TauCeti.Analysis.Complex.Conformal.ShortCrosscut": {
+      "sha256": "0324e69ea2c0db768ac8156a7dd01064bc17c8511edbcdf06137d8a4c18959bc",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.Crosscut.Basic",
+        "TauCeti.Analysis.Complex.Conformal.LengthArea",
+        "TauCeti.Topology.Circle.Metric"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.SimplyConnected": {
+      "sha256": "0c7e962f9fea3c0c22b6cd3cefa50ef7929e22a4400262f2f5bfc20cc2948520",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.RiemannMapping.Existence",
+        "TauCeti.Analysis.Complex.Conformal.SquareRoots",
+        "TauCeti.Analysis.Contour.Primitive",
+        "TauCeti.Topology.FilledHull"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.SquareRoots": {
+      "sha256": "a6db9535a4853b889ae62c4e9d072ef8e80a064f74ae351168f5784fc206707f",
+      "deps": [
+        "TauCeti.Analysis.Complex.BranchLogRoot",
+        "TauCeti.Analysis.Complex.Conformal.Inverse.Function"
+      ]
+    },
+    "TauCeti.Analysis.Complex.Conformal.UpperHalfPlane": {
+      "sha256": "fb0d51fa13b4746726dbbde3bedd383e2b92261f0bb89fa550d5ff0ba23010ad",
+      "deps": [
+        "TauCeti.Analysis.Complex.Conformal.BoundaryCorrespondence",
+        "TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected",
+        "TauCeti.Analysis.Complex.UpperHalfPlane.Cayley"
+      ]
+    },
+    "TauCeti.Analysis.Complex.ContinuousLog.Basic": {
+      "sha256": "987c01429b275c2817dcb6a19c7f5e6dc0cebd970a77fe9e4b7f6f01246b55f6",
+      "deps": [
+        "TauCeti.Analysis.Normed.Module.FilledHull"
+      ]
+    },
+    "TauCeti.Analysis.Complex.ContinuousLog.Path": {
+      "sha256": "ba705e8877ebe217aeef50c446e951b6621d39bacf890f111d17ab340a3fb5ba",
+      "deps": [
+        "TauCeti.Analysis.Complex.ContinuousLog.Basic"
+      ]
+    },
+    "TauCeti.Analysis.Complex.IsolatedZero": {
+      "sha256": "b0fa8f4e2eab2ddc48a6372401001cbbc407adeeeda82424698434eb9f8a73c1",
+      "deps": []
+    },
+    "TauCeti.Analysis.Complex.PlaneSeparation.Basic": {
+      "sha256": "a962adeadbb1a3f3d291ac7ca1f51c8fb198303d6047cd559694b4a09289411a",
+      "deps": [
+        "TauCeti.Analysis.Complex.ContinuousLog.Basic",
+        "TauCeti.Topology.Connected.LocallyPathConnected",
+        "TauCeti.Topology.ConnectedComponents"
+      ]
+    },
+    "TauCeti.Analysis.Complex.PlaneSeparation.JordanCurve": {
+      "sha256": "ada4c39e473fb85cee1ef1290c084876d883e5fe37c24e2c8c7f2bb8c14a1583",
+      "deps": [
+        "TauCeti.Analysis.Complex.ContinuousLog.Path",
+        "TauCeti.Analysis.Complex.PlaneSeparation.Basic",
+        "TauCeti.Analysis.Normed.Module.FilledHull",
+        "TauCeti.Topology.ConnectedComponents",
+        "TauCeti.Topology.JordanCurve.Separation",
+        "TauCeti.Topology.JordanCurve.SmallArc",
+        "TauCeti.Topology.JordanCurve.Subcontinuum"
+      ]
+    },
+    "TauCeti.Analysis.Complex.PlaneSeparation.LocalSeparation": {
+      "sha256": "62d219571abf2316281110dfa6f0ab64b7cd25f26a312962982f8e723aa3fb86",
+      "deps": [
+        "TauCeti.Analysis.Complex.PlaneSeparation.JordanCurve",
+        "TauCeti.Analysis.Contour.Winding.Separation"
+      ]
+    },
+    "TauCeti.Analysis.Complex.UnitDisc.Basic": {
+      "sha256": "dff33350b8412060d04cb676191d035c65815180c974aaea2c820ec70cdf2e73",
+      "deps": []
+    },
+    "TauCeti.Analysis.Complex.UpperHalfPlane.Cayley": {
+      "sha256": "b3b670854db84b85082079f9906580265bd1d03a4cc569fbbbad52e390f7561c",
+      "deps": [
+        "TauCeti.Analysis.Complex.UnitDisc.Basic"
+      ]
+    },
+    "TauCeti.Analysis.Complex.UpperLogContinuity": {
+      "sha256": "e88dee2954c8133f3bbb8d477bb8cf88c4e497de8b78fa94acda40db5d8ecb53",
+      "deps": []
+    },
+    "TauCeti.Analysis.Complex.ZeroCount": {
+      "sha256": "78bdfa2c96ccfa807ef1a72df441a85c1be744e03079acf65271b3dcd3642e4e",
+      "deps": [
+        "TauCeti.Analysis.Contour.Argument.Divisor"
+      ]
+    },
+    "TauCeti.Analysis.Contour.AbsolutelyContinuous": {
+      "sha256": "9f3b4c192721eb930573f0b0c0a52fe8de86e72172223e0e501b5cf6b3a4025b",
+      "deps": [
+        "TauCeti.Analysis.Contour.PiecewiseC1On",
+        "TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Argument.Cycle": {
+      "sha256": "aa03e9bad71c851b2285f55187c58221197bedb7700b4d747045860ebf0a6488",
+      "deps": [
+        "TauCeti.Analysis.Complex.IsolatedZero",
+        "TauCeti.Analysis.Contour.Residue.Cycle",
+        "TauCeti.Analysis.Contour.Residue.LogDeriv"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Argument.Divisor": {
+      "sha256": "518cb310693a57882f3ce550265359aba2ab145d0e1f6caf001f3256d888690e",
+      "deps": [
+        "TauCeti.Analysis.Contour.Argument.Principle"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Argument.Lift": {
+      "sha256": "ba47db7cadbafd7d7047a4a50db960cac1c9e90b19aa0d064b23afc5f0d036f3",
+      "deps": [
+        "TauCeti.Analysis.Contour.Curve.Distance"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Argument.Principle": {
+      "sha256": "485fb8924df929a42620e97c14de35a203e9f80e07536e378b2b48a63a2f61a8",
+      "deps": [
+        "TauCeti.Analysis.Contour.Cauchy.Goursat",
+        "TauCeti.Analysis.Contour.LogDerivFTC"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Cauchy.Goursat": {
+      "sha256": "0675a0fe9ac934825e4650de71785e95482ca42433f30180020bda1be6a40c83",
+      "deps": []
+    },
+    "TauCeti.Analysis.Contour.Cauchy.IntegralFormula": {
+      "sha256": "7ddc59ee2531633e2956bf5c041b1d23b9c0cb58754bba167ebbab430edff8e8",
+      "deps": [
+        "TauCeti.Analysis.Contour.Dixon.Def"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Basic": {
+      "sha256": "dc0601ad60288858ba207381386933f8e59e34324258cbf71b26a5577d940a9e",
+      "deps": []
+    },
+    "TauCeti.Analysis.Contour.Chord.TangentBound": {
+      "sha256": "834ce7a8d40ce30a377e14138777d21254a69439031966c680c72ff07b15d2ba",
+      "deps": []
+    },
+    "TauCeti.Analysis.Contour.Crossing.Monotonicity": {
+      "sha256": "4dee4fbc1972bc2be8108285bb68aa04f14e6d60399d7ea67f71cccba2e7d1d4",
+      "deps": [
+        "TauCeti.Analysis.Calculus.OneSidedDerivLimit"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Crossing.Windows": {
+      "sha256": "7118e8db6b48fb92002b627d9ffa57bdc28f469696009b75f79b45a108190597",
+      "deps": [
+        "TauCeti.Analysis.Contour.Curve.Distance"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Curve.Approximation": {
+      "sha256": "9f30d03ed647ab8e4d7882491225ebb94440ac80ace7a3b6e52117851f577d47",
+      "deps": []
+    },
+    "TauCeti.Analysis.Contour.Curve.Concat": {
+      "sha256": "c2501fd767bc1eb63e78342377e5d342b301e3e433c02f560fce767f7f3bb993",
+      "deps": [
+        "TauCeti.Analysis.Contour.PiecewiseC1On"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Curve.Distance": {
+      "sha256": "08656d331fae9f754ae8084143cdececd9068f5e27dceab50b745d785845bd0d",
+      "deps": []
+    },
+    "TauCeti.Analysis.Contour.Curve.Integrability": {
+      "sha256": "da2399fe949cac8a651875ad0bab2e92ef358c86268d82c44c85155a7d6eb567",
+      "deps": [
+        "TauCeti.Analysis.Contour.PiecewiseC1On"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Curve.IntegralBound": {
+      "sha256": "dc11ddc95229fbb2914baf5edb3b9eb514615c5dd211ddaf026e7cd310cc46d5",
+      "deps": []
+    },
+    "TauCeti.Analysis.Contour.Dixon.Def": {
+      "sha256": "aa5efccd362221a6abac1e6ed9fc3d4b32311ea5f67eabf7e08ee570f54a406d",
+      "deps": [
+        "TauCeti.Analysis.Contour.Winding.Number.Basic"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Dixon.FunctionDiff": {
+      "sha256": "d6a8999721a196bf7c43afc390b5d517e629431885b325c017a80b13dc9263b9",
+      "deps": [
+        "TauCeti.Analysis.Contour.Dixon.Def",
+        "TauCeti.Analysis.Contour.Dixon.H1Diff",
+        "TauCeti.Analysis.Contour.Dixon.H2.Diff",
+        "TauCeti.Analysis.Contour.Winding.LocallyConstant"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Dixon.H1Diff": {
+      "sha256": "61c360e0305ea51677dc919b4a8e4fe7d247af989be5a5498b294eeaf200a12f",
+      "deps": [
+        "TauCeti.Analysis.Calculus.DSlope.Integral",
+        "TauCeti.Analysis.Contour.Dixon.Def"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Dixon.H2.Bound": {
+      "sha256": "d92559aabc7837fd72a3fb22f34a1662ab7e08f7548cd42a6b8bc3efa6d5bf58",
+      "deps": [
+        "TauCeti.Analysis.Contour.Curve.IntegralBound",
+        "TauCeti.Analysis.Contour.Dixon.Def"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Dixon.H2.Diff": {
+      "sha256": "e94c96605655e56c6c4e801a300d3b09edde07710ec98f45d19f9cc7f99392ee",
+      "deps": [
+        "TauCeti.Analysis.Contour.Curve.Distance",
+        "TauCeti.Analysis.Contour.Dixon.Def"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Dixon.Liouville": {
+      "sha256": "a585156d45546f7ba86a88c3614acc561277634e510a02f89bd043f730251c08",
+      "deps": [
+        "TauCeti.Analysis.Contour.Dixon.Def",
+        "TauCeti.Analysis.Contour.Dixon.FunctionDiff",
+        "TauCeti.Analysis.Contour.Dixon.H2.Bound",
+        "TauCeti.Analysis.Contour.Winding.Vanishing"
+      ]
+    },
+    "TauCeti.Analysis.Contour.ExitTime": {
+      "sha256": "38909b32314bac9b57aae91ae9ec07e73efef6d98a6fb38d348114faf81a9a86",
+      "deps": []
+    },
+    "TauCeti.Analysis.Contour.HigherOrder.Asymptotics": {
+      "sha256": "a0015ec4c983a4f80e1d1a42d887e5007caa64db6bb08d11ad978efb08ba1544",
+      "deps": [
+        "TauCeti.Analysis.Contour.Chord.TangentBound"
+      ]
+    },
+    "TauCeti.Analysis.Contour.HomologyCauchy": {
+      "sha256": "db5f11bf304fde2e3c6ecf8553bbb00817da1bba8ed3884d69a6849ca1a96bc0",
+      "deps": [
+        "TauCeti.Analysis.Contour.Cauchy.IntegralFormula",
+        "TauCeti.Analysis.Contour.Curve.Distance",
+        "TauCeti.Analysis.Contour.Dixon.Def",
+        "TauCeti.Analysis.Contour.Dixon.FunctionDiff",
+        "TauCeti.Analysis.Contour.Dixon.Liouville",
+        "TauCeti.Analysis.Contour.PiecewiseC1On"
+      ]
+    },
+    "TauCeti.Analysis.Contour.LogDerivFTC": {
+      "sha256": "f9761987c008e2a44c380cb02e432f0a8f32eedb1b557a0d55af12346995a271",
+      "deps": [
+        "TauCeti.Analysis.Complex.UpperLogContinuity",
+        "TauCeti.Analysis.Contour.Curve.Integrability",
+        "TauCeti.Analysis.Contour.Winding.Number.Basic"
+      ]
+    },
+    "TauCeti.Analysis.Contour.MeromorphicLaurent": {
+      "sha256": "4d880b9bb33f7fda6acab24ffdf06b7aa7423d043bc450ad1d77da5abbd37012",
+      "deps": [
+        "TauCeti.Analysis.Contour.Residue.Basic"
+      ]
+    },
+    "TauCeti.Analysis.Contour.NullHomologous": {
+      "sha256": "69fc13595221043635f81581b99ba65bd6d8cba570bccfa23e9f2f1c2bc98c70",
+      "deps": [
+        "TauCeti.Analysis.Contour.Winding.Number.Basic"
+      ]
+    },
+    "TauCeti.Analysis.Contour.PerWindow.HigherOrder": {
+      "sha256": "f6b61171d106ef87c3e8955c126901c3956396289e013fca3eba12c92ac26ba2",
+      "deps": [
+        "TauCeti.Analysis.Calculus.OneSidedDerivLimit",
+        "TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Basic",
+        "TauCeti.Analysis.Contour.HigherOrder.Asymptotics",
+        "TauCeti.Analysis.Contour.PiecewiseC1On",
+        "TauCeti.Analysis.Contour.RegularityConditions",
+        "TauCeti.Analysis.Contour.SectorCancellation",
+        "TauCeti.Analysis.Contour.WindowSplitting"
+      ]
+    },
+    "TauCeti.Analysis.Contour.PiecewiseC1On": {
+      "sha256": "ac9aa25d71ece9cb49f26dc39594c1156c2d4e95f39220bdea1c377b7993625a",
+      "deps": []
+    },
+    "TauCeti.Analysis.Contour.PolarPart.Decomposition": {
+      "sha256": "876c6df51cbdad9b1a5b41d9db78f5964debbd10f0f171821058a54d6af60707",
+      "deps": [
+        "TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Basic",
+        "TauCeti.Analysis.Contour.HomologyCauchy",
+        "TauCeti.Analysis.Contour.MeromorphicLaurent"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Primitive": {
+      "sha256": "e8ed7a7b39672daa8d34eaa55cd855458ecf1a5ca0250d20ee2a14f439607583",
+      "deps": [
+        "TauCeti.Analysis.Contour.Curve.Approximation",
+        "TauCeti.Analysis.Contour.Curve.Concat",
+        "TauCeti.Analysis.Contour.Curve.Integrability",
+        "TauCeti.Analysis.Contour.HomologyCauchy",
+        "TauCeti.Analysis.Contour.PiecewiseC1On",
+        "TauCeti.Analysis.Contour.Winding.Number.Basic",
+        "TauCeti.Analysis.Contour.Winding.UnboundedComponent",
+        "TauCeti.Topology.FilledHull"
+      ]
+    },
+    "TauCeti.Analysis.Contour.RegularityConditions": {
+      "sha256": "9c46565c8d761c4848051f6ca091d3479450ca2bde67815ea3b5e02bf9fa6eb5",
+      "deps": [
+        "TauCeti.Analysis.Contour.Argument.Lift",
+        "TauCeti.Analysis.SpecialFunctions.Trigonometric.Angle"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Residue.Basic": {
+      "sha256": "d444a9f2f36e79b38dc5f9a4d94399272a30f0fb45674c7932ffa965aa66b527",
+      "deps": []
+    },
+    "TauCeti.Analysis.Contour.Residue.Cycle": {
+      "sha256": "135ed1a402e27c8f0619209d31c51a1a88d59a4834b15833a844c9b20bc34618",
+      "deps": [
+        "TauCeti.Analysis.Contour.PerWindow.HigherOrder",
+        "TauCeti.Analysis.Contour.PolarPart.Decomposition",
+        "TauCeti.Analysis.Contour.Winding.Number.Basic"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Residue.LogDeriv": {
+      "sha256": "f1d7f96b09fdb1de8bfb99b6ccb392e4bcd7a8d33a42335609ad7a0cbeec5189",
+      "deps": [
+        "TauCeti.Analysis.Contour.Argument.Principle",
+        "TauCeti.Analysis.Contour.Residue.SimplePole"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Residue.SimplePole": {
+      "sha256": "2d51f9802c7a6935c46dc5168045d14f52536e0c301631ba68ea5395e6cfccd9",
+      "deps": [
+        "TauCeti.Analysis.Contour.Residue.Basic"
+      ]
+    },
+    "TauCeti.Analysis.Contour.SectorCancellation": {
+      "sha256": "9a082c0b13758ecf09db2631cce7974e3c3a25e8178f851c0faf148ddc5a9c78",
+      "deps": [
+        "TauCeti.Analysis.Contour.HigherOrder.Asymptotics",
+        "TauCeti.Analysis.Contour.TangentForcing"
+      ]
+    },
+    "TauCeti.Analysis.Contour.TangentForcing": {
+      "sha256": "b297ad8dba04eac977e3e2f1afd2b55cd92f1a321cce2becd75ec82f52209629",
+      "deps": [
+        "TauCeti.Analysis.Contour.Chord.TangentBound",
+        "TauCeti.Analysis.Contour.RegularityConditions"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Basic": {
+      "sha256": "35d83a68b931ec0ad25bf7f812d812ddbad6d89be424912b4b8e1cdad50d7a7a",
+      "deps": [
+        "TauCeti.Analysis.Contour.Winding.Number.AbsolutelyContinuous",
+        "TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Winding.Continuity": {
+      "sha256": "f34519a0dd621876161c4ab8152c249a90339795b991d35462e64570ff60e5dc",
+      "deps": [
+        "TauCeti.Analysis.Contour.Curve.Distance",
+        "TauCeti.Analysis.Contour.Winding.Number.Basic",
+        "TauCeti.Analysis.Contour.Winding.Number.Reverse"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Winding.Integer": {
+      "sha256": "501eac80efffa28588d19aefc30a8e6da4be6768c0d0c09465b8021997976055",
+      "deps": [
+        "TauCeti.Analysis.Contour.AbsolutelyContinuous",
+        "TauCeti.Analysis.Contour.PiecewiseC1On",
+        "TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Basic",
+        "TauCeti.Analysis.Contour.Winding.Number.Basic"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Winding.LocallyConstant": {
+      "sha256": "d6553ae40e74bb0bf3ae7d506556b89c8c4ae0fcbfe06aa32b7752913f8bbe99",
+      "deps": [
+        "TauCeti.Analysis.Contour.Curve.Distance",
+        "TauCeti.Analysis.Contour.PiecewiseC1On",
+        "TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Basic",
+        "TauCeti.Analysis.Contour.Winding.Continuity",
+        "TauCeti.Analysis.Contour.Winding.Number.Basic"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Winding.Number.AbsolutelyContinuous": {
+      "sha256": "2073d1c25071b304d8023378d4f84c85656cf6a2e233f7497bd11bc01e9c7425",
+      "deps": [
+        "TauCeti.Analysis.Contour.Winding.Number.Basic",
+        "TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Winding.Number.Affine": {
+      "sha256": "62d6d96bbcf0a77597b27f4a194cbd5bc7f90d2a7407f944af6edb4d75bfdd73",
+      "deps": [
+        "TauCeti.Analysis.Contour.Winding.Number.Scale",
+        "TauCeti.Analysis.Contour.Winding.Number.Translate"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Winding.Number.Basic": {
+      "sha256": "2a242f8ec5e534c65da4a5b1f3b44c7f83c2c2fa25f34fafee2af2b78a776238",
+      "deps": [
+        "TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Basic"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Winding.Number.Concat": {
+      "sha256": "aa7d1a1bb0c3186cf5ff1eb15aff0bc8538d3871857cd1ee710571a62fff8164",
+      "deps": [
+        "TauCeti.Analysis.Contour.NullHomologous"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Winding.Number.Reverse": {
+      "sha256": "6fcc3c6788be3c6d05ade8d85205d24c3965f7360813199c0ab8591a363ecefc",
+      "deps": [
+        "TauCeti.Analysis.Contour.NullHomologous"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Winding.Number.Scale": {
+      "sha256": "053f464ffa304bf99ae4afb7f159aeb95e4451967d24b78879087bada5d66919",
+      "deps": [
+        "TauCeti.Analysis.Contour.NullHomologous"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Winding.Number.Segment.Formula": {
+      "sha256": "0bfc5070835fb7f394e7747641ea52a8d12713827d747c8cd99c0e86c3ce3a6b",
+      "deps": [
+        "TauCeti.Analysis.Contour.LogDerivFTC",
+        "TauCeti.Analysis.Contour.Winding.Number.Affine"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Winding.Number.Segment.Jump": {
+      "sha256": "f4cc74f3bc8ed80e5d5868e7a418c81a00388e30993384d8a25d12b99419e568",
+      "deps": [
+        "TauCeti.Analysis.Contour.PiecewiseC1On",
+        "TauCeti.Analysis.Contour.Winding.Continuity",
+        "TauCeti.Analysis.Contour.Winding.Integer",
+        "TauCeti.Analysis.Contour.Winding.LocallyConstant",
+        "TauCeti.Analysis.Contour.Winding.Number.Concat",
+        "TauCeti.Analysis.Contour.Winding.Number.Segment.Formula"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Winding.Number.Translate": {
+      "sha256": "cd44aad0641d98b1ba99964e0fc3a17ed9f999c2f83a39d858bc50f5d4055186",
+      "deps": [
+        "TauCeti.Analysis.Contour.NullHomologous"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Winding.Separation": {
+      "sha256": "a61113af31b7b1ad6bfb2178ad24c7e9c9ee7c2420acff2d22c8bfece62d2562",
+      "deps": [
+        "TauCeti.Analysis.Contour.Curve.Approximation",
+        "TauCeti.Analysis.Contour.Winding.LocallyConstant",
+        "TauCeti.Analysis.Contour.Winding.Number.Segment.Jump",
+        "TauCeti.Analysis.Normed.Module.FilledHull"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Winding.UnboundedComponent": {
+      "sha256": "54120d178144e59bde89414242e9d150c6e44f74013782a654e2de6da754b797",
+      "deps": [
+        "TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Basic",
+        "TauCeti.Analysis.Contour.Winding.LocallyConstant",
+        "TauCeti.Analysis.Contour.Winding.Vanishing",
+        "TauCeti.Topology.FilledHull"
+      ]
+    },
+    "TauCeti.Analysis.Contour.Winding.Vanishing": {
+      "sha256": "d5cb4425db4f1b7e25dbeeaf65d783bbd0a0d98ec43f77fa7d9a62c798edb4ac",
+      "deps": [
+        "TauCeti.Analysis.Contour.Curve.IntegralBound",
+        "TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Basic",
+        "TauCeti.Analysis.Contour.Winding.Number.Basic"
+      ]
+    },
+    "TauCeti.Analysis.Contour.WindowSplitting": {
+      "sha256": "8b2431c158992756b872e36624f98bc40627fdf072dc7b9c624fd003059505bf",
+      "deps": [
+        "TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Basic",
+        "TauCeti.Analysis.Contour.Crossing.Monotonicity",
+        "TauCeti.Analysis.Contour.Crossing.Windows",
+        "TauCeti.Analysis.Contour.Curve.Distance",
+        "TauCeti.Analysis.Contour.ExitTime"
+      ]
+    },
+    "TauCeti.Analysis.Convex.ClusterSet": {
+      "sha256": "f7ea58b63d06e6653d7bc4146e87d9ccbbf8b991d442b55173272d357d0cc70d",
+      "deps": [
+        "TauCeti.Topology.ClusterSet"
+      ]
+    },
+    "TauCeti.Analysis.Fourier.Wirtinger": {
+      "sha256": "414e16e6b1e30d03d2cd38f7090bdd3f30b34bd0d9932b08fd39b2aa38822b1e",
+      "deps": []
+    },
+    "TauCeti.Analysis.Normed.Module.Ball": {
+      "sha256": "130dae539e802fbf425bd6a25adbdf9330dba0a79b6c092de3bb1af42b9bc8fc",
+      "deps": []
+    },
+    "TauCeti.Analysis.Normed.Module.Ball.Cut": {
+      "sha256": "0652f7d704b96d297b74309a49f882b9c2387198bb33b3730cfd133f9280a620",
+      "deps": [
+        "TauCeti.Topology.MetricSpace.Cut"
+      ]
+    },
+    "TauCeti.Analysis.Normed.Module.Ball.Exterior": {
+      "sha256": "5e53c4c86269908fc2fc71bf47c685adb68c7beca9734c28fe8d796389d1663a",
+      "deps": []
+    },
+    "TauCeti.Analysis.Normed.Module.Convex": {
+      "sha256": "0d3f1b91a378b6c9415fba7c7cc3f56668114d24fc3ec383904afa301ab0690a",
+      "deps": []
+    },
+    "TauCeti.Analysis.Normed.Module.DiamFrontier": {
+      "sha256": "078a606b5371813308f8e89c166bf1102f99556040a0295b9d35a7567d889ac9",
+      "deps": [
+        "TauCeti.Topology.Frontier"
+      ]
+    },
+    "TauCeti.Analysis.Normed.Module.FilledHull": {
+      "sha256": "8fd628086f486ebffc3d4494f1f31e5020af1c80b830ddbe38017f2f184a00d1",
+      "deps": [
+        "TauCeti.Analysis.Normed.Module.Ball",
+        "TauCeti.Analysis.Normed.Module.Ball.Exterior",
+        "TauCeti.Analysis.Normed.Module.Convex",
+        "TauCeti.Topology.FilledHull"
+      ]
+    },
+    "TauCeti.Analysis.SpecialFunctions.Trigonometric.Angle": {
+      "sha256": "aa354925830d92902d5166756abe9eca7b763ba52314695f20ec9c394b97c8ce",
+      "deps": []
+    },
+    "TauCeti.Analysis.SpecialFunctions.Trigonometric.Arccos": {
+      "sha256": "46acab66ba7d43c0e61d0c7aebfa65a2e93742a6c3eacee2ac4c423e7d604fb8",
+      "deps": []
+    },
+    "TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Basic": {
+      "sha256": "4eb0480dd92ca680c8dd102ed059e55871249e4c236b2850517cffbec37676ad",
+      "deps": [
+        "TauCeti.Topology.MetricSpace.Kuratowski"
+      ]
+    },
+    "TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp": {
+      "sha256": "979feccf6dc79a3645d543f357563a9cd2b88f939d385e12d411700a2210421e",
+      "deps": [
+        "TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Basic"
+      ]
+    },
+    "TauCeti.MeasureTheory.Function.Lp.LIntegralRpow": {
+      "sha256": "6954ce124fb51025e4afe01c0992d2afedfb83740ee5f2835471f09f6f9c4c77",
+      "deps": []
+    },
+    "TauCeti.MeasureTheory.Integral.CircleLIntegral": {
+      "sha256": "65351cf252533fa5e3f71e7ecb6709c18ab1ffab4e7b779763c8d6debca3e1a3",
+      "deps": [
+        "TauCeti.Analysis.Fourier.Wirtinger",
+        "TauCeti.MeasureTheory.Function.Lp.LIntegralRpow"
+      ]
+    },
+    "TauCeti.MeasureTheory.Integral.DominatedIncrement": {
+      "sha256": "1cfaab5137568df00168b9ee33eae9f680b2ee078c79a78fee4c123a2764572f",
+      "deps": []
+    },
+    "TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun": {
+      "sha256": "6d368f3cc901991e0d7d75e6f5dd6c35a89538869cc4dc8b4866a07b691465a5",
+      "deps": [
+        "TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp"
+      ]
+    },
+    "TauCeti.Topology.Circle.Arc": {
+      "sha256": "c9bdb4332a247399478587274fce4e6ff8b5a23be0ad97104f2d518b2869cd01",
+      "deps": []
+    },
+    "TauCeti.Topology.Circle.Metric": {
+      "sha256": "5d807d1e0f55c9a719aaa6341cc43363b681a3771475aefc818aace25175551e",
+      "deps": [
+        "TauCeti.Analysis.SpecialFunctions.Trigonometric.Arccos"
+      ]
+    },
+    "TauCeti.Topology.ClusterSet": {
+      "sha256": "01f1131f0020f2b618014c19456e19e5e42ea4a542c01e02006b611d910e2aa6",
+      "deps": [
+        "TauCeti.Topology.Continuum"
+      ]
+    },
+    "TauCeti.Topology.Connected.LocallyPathConnected": {
+      "sha256": "abe168d62296b570ae613b7c548fc9c49d853f44fd285655178751026c381b59",
+      "deps": []
+    },
+    "TauCeti.Topology.ConnectedComponents": {
+      "sha256": "a0946ae1cd94171bf1ae293458a55c7d5e14476a716dceecb4f211abbaf1e88f",
+      "deps": [
+        "TauCeti.Topology.PathComponent"
+      ]
+    },
+    "TauCeti.Topology.ContinuousMap.Ascoli": {
+      "sha256": "091e299c51e5df9726fe137b53f7c2e145576ff5b7c6f01c5bdcb8c3ccbb35f3",
+      "deps": []
+    },
+    "TauCeti.Topology.Continuum": {
+      "sha256": "a8e636038857b3e11fe106f24d35e359feae764d1a16c262ad0408d0b6586a03",
+      "deps": []
+    },
+    "TauCeti.Topology.FilledHull": {
+      "sha256": "2a882f695ffaf6400f59ff02759f0c0637ba188dcb9dc63d6c27fcc00c39fa99",
+      "deps": [
+        "TauCeti.Topology.ConnectedComponents",
+        "TauCeti.Topology.Frontier"
+      ]
+    },
+    "TauCeti.Topology.Frontier": {
+      "sha256": "7ef137426e8e9b82f9d9cf6be68301dfb5897f1076ad77b097c893332b863da4",
+      "deps": []
+    },
+    "TauCeti.Topology.Homeomorph.SetCongr": {
+      "sha256": "ca5fbacdc8e453babcfa60836cf646cd34ff13ece81329986df68fd381eeea84",
+      "deps": []
+    },
+    "TauCeti.Topology.Homotopy.Path": {
+      "sha256": "56e77fae4d8cab7b31c1fccfc6902bbbdaf5540e98403ecfe0b3b158ca4cc988",
+      "deps": [
+        "TauCeti.Topology.UnitInterval"
+      ]
+    },
+    "TauCeti.Topology.JordanCurve.Basic": {
+      "sha256": "a8228750b1cfad751ec1bca314fc89e3af1048435f40aa9ba065b9329b025347",
+      "deps": [
+        "TauCeti.Analysis.Complex.Circle",
+        "TauCeti.Topology.LocallyConnected"
+      ]
+    },
+    "TauCeti.Topology.JordanCurve.Monotone": {
+      "sha256": "174a35eeafdfdac8769e81d7e6909da633e563b3a7de80e7ebb0bbd7b7346c6c",
+      "deps": [
+        "TauCeti.Topology.JordanCurve.Subcontinuum"
+      ]
+    },
+    "TauCeti.Topology.JordanCurve.Separation": {
+      "sha256": "08e6ed277946c9accbe5d59ae82e845b81a08552884ebe7e54c1234b8bd3f4b1",
+      "deps": [
+        "TauCeti.Topology.JordanCurve.Basic"
+      ]
+    },
+    "TauCeti.Topology.JordanCurve.SmallArc": {
+      "sha256": "a7dc8be4391ad108687f0045831341ef77ead2596140a406d351ee899070ac60",
+      "deps": [
+        "TauCeti.Topology.Circle.Arc",
+        "TauCeti.Topology.Circle.Metric",
+        "TauCeti.Topology.JordanCurve.Separation"
+      ]
+    },
+    "TauCeti.Topology.JordanCurve.Subcontinuum": {
+      "sha256": "dca2a629fc92279bf91574fee58bea553a800de1079691aff1e7774f12392e09",
+      "deps": [
+        "TauCeti.Topology.Circle.Arc",
+        "TauCeti.Topology.JordanCurve.Basic"
+      ]
+    },
+    "TauCeti.Topology.LocallyConnected": {
+      "sha256": "c27b3378c82e59ecc5ea902f0f636e159e9e6dc68a6e700d557ce32a51fda70f",
+      "deps": []
+    },
+    "TauCeti.Topology.MetricSpace.Cut": {
+      "sha256": "1f9d28d6c091e312ebdc53b6a94421207d50a1a177ec493c4fceba4aa4f4873f",
+      "deps": []
+    },
+    "TauCeti.Topology.MetricSpace.Kuratowski": {
+      "sha256": "333b1f4c75bc8cb07617fe9d341f2319b34dfb40e1aaafd5b54f119323b1501f",
+      "deps": []
+    },
+    "TauCeti.Topology.Path.Extend.Ioo": {
+      "sha256": "7df30585dfc1d5fd63edd6f4cbcd480ae7de429b92d8fa172fa1beb4a8744928",
+      "deps": []
+    },
+    "TauCeti.Topology.Path.Puncture": {
+      "sha256": "3752c3392f7a8a493557fb080af40090fb4144124af6cc07c7b93158d334d552",
+      "deps": []
+    },
+    "TauCeti.Topology.PathComponent": {
+      "sha256": "9ec207178d10fa529e38e31f60af425e976a8bfe6ff329db265501b54b8acd25",
+      "deps": [
+        "TauCeti.Topology.Homotopy.Path"
+      ]
+    },
+    "TauCeti.Topology.UniformlyLocallyConnected": {
+      "sha256": "bcb553c87e0ffe3a5381e954f73a3b2f60aeb0ce60ca55de78e62df745ec2758",
+      "deps": [
+        "TauCeti.Topology.LocallyConnected"
+      ]
+    },
+    "TauCeti.Topology.UnitInterval": {
+      "sha256": "172f1cf91b64e0206f2b8b06d35bfcd55012c53f5f05ac0f5f5cb50ba8419306",
+      "deps": []
+    }
+  }
+}
