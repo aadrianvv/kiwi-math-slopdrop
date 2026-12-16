@@ -2,6 +2,8 @@
 
 Research note, 16 December 2026. Partial theorem in unrestricted rank; not the full conjecture.
 
+The [sharpening](stanley-sqrt-cogirth.md) lowers the sufficient threshold further, to \((2r)^{50\sqrt r}\) for all sufficiently large ranks.
+
 ## 1. Statement and sources
 
 Write \(M\) for a finite rank-\(r\) matroid, \(r\ge2\), deleting its loops, with \(n\) elements, cogirth \(c\) (minimum cocircuit size), \(f_i\) independent \(i\)-sets and
