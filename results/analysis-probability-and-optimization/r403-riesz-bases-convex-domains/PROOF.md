@@ -1,6 +1,6 @@
 # Exponential Riesz bases on convex domains: polytopality, symmetry and planar classification
 
-> **Verification campaign (2026-12):** VERIFIED (internal review) — [report](../../../review/reports/r403.md). This is not peer review or formal verification.
+> **Verification campaign (2026-12):** VERIFIED (internal review) — [report](../../../review/reports/r403.md). This internal review is not peer review. The ranked result also has a [separate Lean formalization](../../../formalization/R403-LEAN-SCOPE.md).
 
 Research draft.
 
