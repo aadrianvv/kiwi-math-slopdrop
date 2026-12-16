@@ -1319,7 +1319,9 @@ results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant
 results/algebra-and-coding/r401-gorenstein-hilbert-projections/PROOF.md	3	../../../review/reports/r401.md	review/reports/r401.md
 results/algebra-and-coding/r402-codimension-four-unimodality/PROOF.md	3	../../../review/reports/r402.md	review/reports/r402.md
 results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/PROOF.md	3	../../../review/reports/r403.md	review/reports/r403.md
+results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/PROOF.md	3	../../../formalization/R403-LEAN-SCOPE.md	formalization/R403-LEAN-SCOPE.md
 results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/FACETS.md	3	PROOF.md	results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/PROOF.md
+results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/FACETS.md	3	../../../formalization/R403-LEAN-SCOPE.md	formalization/R403-LEAN-SCOPE.md
 results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/PROOF.md	3	../../../review/reports/r404.md	review/reports/r404.md
 results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/PROOF.md	5	VOLUME.md	results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/VOLUME.md
 results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/PROOF.md	5	FISHER.md	results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/FISHER.md
