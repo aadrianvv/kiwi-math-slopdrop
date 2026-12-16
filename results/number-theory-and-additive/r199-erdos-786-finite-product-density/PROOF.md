@@ -2,7 +2,7 @@
 
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r199.md)
 >
-> Proposed proof. The report distinguishes an author-side AI reread from independent review. No external peer review or Lean verification is claimed.
+> The report distinguishes an author-side AI reread from independent review. The full ranked statement is now [formalized in Lean](../../../formalization/R199-LEAN-SCOPE.md). This is not external peer review.
 
 ## Statement
 
