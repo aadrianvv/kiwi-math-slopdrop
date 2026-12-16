@@ -90,3 +90,21 @@ hypothesis. Neither the basis-to-stationary construction nor
 planar sufficiency is included.
 
 Replay with `lake build +KiwiLean.R403CovariantSymmetry:olean`.
+
+[Translation covariance](KiwiLean/R403TranslationPlane.lean) removes
+the supplied commutations with all cutoffs: shifted scalar spectral
+measures and uniqueness of characteristic functions give the
+commutation with spectral projections from the spectral moments.
+The commutation with the approximate projection follows from the
+original multiplier formula. The underlying action and phase input
+and the main estimate from a Riesz basis remain to be supplied.
+
+[The planar geometric converse](KiwiLean/R403Zonotope.lean) proves
+that every centrally symmetric two-dimensional polygon with
+interior is an actual finite Minkowski sum of segments, up to
+translation. [Edge erosion](KiwiLean/R403EdgeErosion.lean) supplies
+the inductive decomposition. This is the geometric hypothesis
+for planar sufficiency; the analytic Riesz-basis existence theorem
+for zonotopes is not checked in this packet.
+
+Replay with `lake build +KiwiLean.R403TranslationPlane:olean +KiwiLean.R403Zonotope:olean`.
