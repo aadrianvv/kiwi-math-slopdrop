@@ -1,34 +1,32 @@
-# R191: Lean checkpoint
+# R191: wet-part variance formalization
 
-The [incident-moment theorem](KiwiLean/R191/IncidentMoments.lean) checks
-the passage to both bounds in [equation (6)](../results/discrete-geometry-and-tilings/r191-barany-reitzner-variance/PROOF.md#2-the-common-cap-operator).
-It uses the actual integrated degree of a measurable, bounded kernel
-supported on the wet set in both coordinates, and derives its two moment
-bounds with constants A² and A from the supplied bilinear estimate A.
+This is a partial formalization of the [wet-part variance manuscript](../results/discrete-geometry-and-tilings/r191-barany-reitzner-variance/PROOF.md).
 
-This checks the operator-to-moments step only. It does not supply the
-common-cap operator estimate, the random-polytope variance comparison,
-or the full ranked claim.
+- [Weighted Laplace estimate](KiwiLean/R191/LaplaceSupport.lean) checks
+  (3) for the actual support function of a compact set in positive
+  dimension, including the literal Fourier normalization.
+- [Geometric kernel comparison](KiwiLean/R191/CommonCapKernel.lean),
+  [Gram bound](KiwiLean/R191/LaplaceGram.lean) and
+  [cap incidence moments](KiwiLean/R191/CapIncidence.lean) check (4)–(6).
+  The final two bounds use the real volumes of the actual wet set and
+  cap-partner sets. They do not assume the bilinear operator bound or
+  a postulated cap relation. The extended-real kernel may be infinite
+  at exceptional boundary points.
+- [Tuple bound](KiwiLean/R191/TupleBarycenter.lean) verifies (7) by a
+  measurable barycenter envelope, and [cap measurability](KiwiLean/R191/CapMeasurability.lean)
+  checks measurable common-cap relations.
+- [Efron–Stein](KiwiLean/R191/EfronStein.lean),
+  [overlap moments](KiwiLean/R191/OverlapMoment.lean) and
+  [dyadic variance](KiwiLean/R191/DyadicVariance.lean) give the iid
+  variance reduction and shell summation. The abstract overlap
+  theorem takes explicit geometric witness data, and the dyadic
+  theorem takes the shell estimates and wet-part scale comparison.
 
-From `formalization/`, with the pinned toolchain:
+The end-to-end variance comparison for actual binomial and Poisson
+hulls is not yet asserted. Replay the central checked endpoints from
+`formalization/`, with its existing pinned dependencies:
 
 ```sh
-lake build +KiwiLean.R191.IncidentMoments:olean
+lake build +KiwiLean.R191.CapIncidence:olean +KiwiLean.R191.TupleBarycenter:olean \
+  +KiwiLean.R191.DyadicVariance:olean +KiwiLean.R191.OverlapMoment:olean
 ```
-
-Separate checked proof components:
-
-- [Half-plane transfer and Plancherel](KiwiLean/R191/R191Fourier.lean):
-  the damped half-plane estimate and the bridge from the classical
-  Fourier integral to its L² norm. The actual compact-support weighted
-  Laplace bound still needs its transform-specific assembly.
-- [Tonelli factorization](KiwiLean/R191/GramTonelli.lean) and
-  [nonnegative kernel domination](KiwiLean/R191/KernelDomination.lean):
-  the Gram factorization and transfer of the majorant estimate to the
-  real bilinear bound, with possibly infinite majorant values. These do
-  not supply the polar comparison or the transform estimate.
-- [Efron–Stein by deletion](KiwiLean/R191/EfronStein.lean):
-  variance for actual finite iid draws and a measurable, separately
-  bounded statistic of their sample set. Application to random
-  polytopes still requires the hull-statistic hypotheses and the
-  geometric gain estimates.
