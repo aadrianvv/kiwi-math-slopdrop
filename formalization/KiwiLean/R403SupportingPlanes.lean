@@ -223,3 +223,38 @@ theorem paired_support_of_stationary
 #print axioms paired_support_of_stationary
 
 end KiwiLean.R403
+
+namespace KiwiLean.R403
+
+universe u
+
+/-- Expose the finite slab in the actual kernel coordinates of any nonzero
+normal. The distinguished points may lie on lower-dimensional support faces. -/
+theorem exists_support_slab {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {V K : Set E} (hV : V.Finite) (hull : convexHull ℝ V = K)
+    (hK : Convex ℝ K) (ho : (interior K).Nonempty)
+    {f : E →L[ℝ] ℝ} (hf : f ≠ 0) {p q : E} (hp : p ∈ K) (hq : q ∈ K)
+    (hl : ∀ y ∈ K, f p ≤ f y) (hu : ∀ y ∈ K, f y ≤ f q) :
+    ∃ (ι : Type u) (_ : Finite ι) (S : Slab E f.ker ι),
+      S.ClosedDescription K ∧ S.p = p ∧ S.tangent = f.ker.subtypeL ∧
+      S.height = f ∧ S.height (q - p) = S.width := by
+  obtain ⟨c, hc⟩ := ho
+  obtain ⟨G, hfin, hG⟩ := finite_halfspaces hV hull hc
+  have hd : ∃ d, 0 < f d := by
+    by_contra! h
+    apply hf
+    ext x
+    have := h (-x)
+    rw [map_neg] at this
+    exact le_antisymm (h x) (neg_nonpos.mp this)
+  have hpc : f p < f c := by
+    have h : ∀ᶠ y in 𝓝 c, (-f) y ≤ -f p :=
+      (show ∀ᶠ y in 𝓝 c, y ∈ K from mem_interior_iff_mem_nhds.mp hc).mono
+        fun y hy ↦ neg_le_neg (hl y hy)
+    simpa using strict_local (inward_neg hd) h
+  have hpq := hpc.trans_le (hu c (interior_subset hc))
+  exact ⟨transverseWalls f G, (hfin.sep _).to_subtype, supportSlab f G c p q hd hpq,
+    supportSlab_closed hG hK hp hq hl hu hd hpq, rfl, rfl, rfl, map_sub f q p⟩
+
+#print axioms exists_support_slab
+end KiwiLean.R403

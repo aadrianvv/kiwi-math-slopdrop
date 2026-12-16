@@ -63,3 +63,30 @@ is an input. The construction of those data from a Riesz basis and
 central symmetry are still open here; Part II is not claimed.
 
 Replay with `lake build +KiwiLean.R403AreaBalance:olean`.
+
+## From balanced sections to central symmetry
+
+[Closed-section balance](KiwiLean/R403ClosedSections.lean) bridges
+relative open patches and closed supporting sections. The
+[covariant-plane theorem](KiwiLean/R403CovariantPlanes.lean) builds
+the global exchange from the stationary comparison, without a
+supplied measurable field of exchanges. The input still contains
+the pre-exchange twisted commutations, level inclusion and phase
+maps, and the invariant unit atom.
+
+[The finite-hull symmetry theorem](KiwiLean/R403Symmetry.lean)
+takes a compact convex finite hull with interior and balanced
+opposite sections, and proves central symmetry. Its proof obtains
+a volume variation estimate by disjoint strips and uses the
+already bundled, attributed Brunn–Minkowski inequality. The
+equality argument is proved using cut quantiles; neither
+Minkowski uniqueness nor an equality case of Brunn–Minkowski is
+assumed. [The combined result](KiwiLean/R403CovariantSymmetry.lean)
+proves polytopality and central symmetry from the specified
+stationary and covariant data.
+
+This is not yet a proof from the original exponential Riesz-basis
+hypothesis. Neither the basis-to-stationary construction nor
+planar sufficiency is included.
+
+Replay with `lake build +KiwiLean.R403CovariantSymmetry:olean`.
