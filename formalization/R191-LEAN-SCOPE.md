@@ -15,3 +15,20 @@ From `formalization/`, with the pinned toolchain:
 ```sh
 lake build +KiwiLean.R191.IncidentMoments:olean
 ```
+
+Separate checked proof components:
+
+- [Half-plane transfer and Plancherel](KiwiLean/R191/R191Fourier.lean):
+  the damped half-plane estimate and the bridge from the classical
+  Fourier integral to its L² norm. The actual compact-support weighted
+  Laplace bound still needs its transform-specific assembly.
+- [Tonelli factorization](KiwiLean/R191/GramTonelli.lean) and
+  [nonnegative kernel domination](KiwiLean/R191/KernelDomination.lean):
+  the Gram factorization and transfer of the majorant estimate to the
+  real bilinear bound, with possibly infinite majorant values. These do
+  not supply the polar comparison or the transform estimate.
+- [Efron–Stein by deletion](KiwiLean/R191/EfronStein.lean):
+  variance for actual finite iid draws and a measurable, separately
+  bounded statistic of their sample set. Application to random
+  polytopes still requires the hull-statistic hypotheses and the
+  geometric gain estimates.
