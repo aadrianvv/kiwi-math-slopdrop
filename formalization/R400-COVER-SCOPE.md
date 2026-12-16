@@ -19,3 +19,15 @@ From `formalization/`, with its existing pinned dependencies:
 ```sh
 lake build +KiwiLean.R400.FixedOppositeRigidity:olean
 ```
+
+[The fixed-count theorem](KiwiLean/R400/FixedCountSharp.lean)
+extends this to actual maps with one zero and two one-points counted
+with multiplicity. For a supplied small comparison cover it proves
+attainment of the minimum pseudohyperbolic marked radius and the exact
+rotation and recentering classification at equality. The two
+one-points coalesce in an extremizer. The real version takes the
+appropriate real symmetry of the supplied comparison map.
+
+The construction of that cover and the reduction from the unrestricted
+ranked problem are still separate. Replay this extension with
+`lake build +KiwiLean.R400.FixedCountSharp:olean`.
