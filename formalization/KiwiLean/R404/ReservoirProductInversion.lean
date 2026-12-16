@@ -88,7 +88,27 @@ theorem reservoirProduct_inversion_at_mean (c : ι → ℝ) (n : ℕ)
   push_cast
   ring
 
+/-- The enlarged Fourier interval after standardization. The factor
+`s` is the lattice spacing conversion times the standard deviation. -/
+theorem reservoirProduct_inversion_scaled (c : ι → ℝ) (n : ℕ)
+    (hmean : ∑ i,c i = (n:ℝ)) {s : ℝ} (hs : 0 < s) :
+    (s:ℂ) * (reservoirProductMass ν n:ℂ) =
+      (∫ z in (-Real.pi*s)..(Real.pi*s),
+        ∏ i, centeredPhaseMean (ν i) (z/s) (c i)) / ((2*Real.pi:ℝ):ℂ) := by
+  let F (θ : ℝ) := ∏ i, centeredPhaseMean (ν i) θ (c i)
+  have he := reservoirProduct_inversion_at_mean ν c n hmean
+  change (reservoirProductMass ν n:ℂ) = (∫ θ, F θ ∂angleMeasure) / _ at he
+  rw [angleMeasure, ← intervalIntegral.integral_of_le (by linarith [Real.pi_pos] :
+    -Real.pi ≤ Real.pi)] at he
+  have rescale : (∫ z in (-Real.pi*s)..(Real.pi*s), F (z/s)) =
+      (s:ℂ) * ∫ z in (-Real.pi)..Real.pi, F z := by
+    rw [intervalIntegral.integral_comp_div F hs.ne', Complex.real_smul,
+      mul_div_cancel_right₀ _ hs.ne', mul_div_cancel_right₀ _ hs.ne']
+  change _ = (∫ z in (-Real.pi*s)..(Real.pi*s), F (z/s)) / _
+  rw [he,rescale,mul_div_assoc]
+
 #print axioms reservoirProduct_characteristic
 #print axioms reservoirProduct_inversion_at_mean
+#print axioms reservoirProduct_inversion_scaled
 
 end KiwiLean.R404
