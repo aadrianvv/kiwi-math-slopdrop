@@ -35,3 +35,22 @@ Replay the derivative step with
 `lake build +KiwiLean.R404.GridCells:olean +KiwiLean.R404.FlooredVolumeGrid:olean`.
 
 [The floored-grid modulus](KiwiLean/R404/FlooredModulus.lean) also bounds increments uniformly up to the mesh error.
+
+## The shell estimate and tests against the local profile
+
+[Lattice Fourier inversion](KiwiLean/R404/LatticeInversion.lean) checks
+the inversion and its forward-difference multiplier. For an actual
+measurable finite-volume radial shell, [the shell theorem](KiwiLean/R404/MeasuredShell.lean)
+obtains (9) from the explicit exponential characteristic envelope
+and an upper bound on one truncated-count moment. Those inputs are
+not established here; in particular the reservoir envelope used in
+the manuscript is not simply a published percolation theorem.
+
+[Interpolation controls](KiwiLean/R404/InterpolationModulus.lean) give
+the true mesh-window Lipschitz bound, and
+[histogram tests](KiwiLean/R404/HistogramTests.lean) show that
+replacing each lattice atom by a constant-density cell changes a
+Lipschitz test by at most mesh × mass × Lipschitz constant. The
+density-identification and percolation convergence conclusions are
+still separate. Replay these additions with
+`lake build +KiwiLean.R404.MeasuredShell:olean +KiwiLean.R404.InterpolationModulus:olean +KiwiLean.R404.HistogramTests:olean`.
