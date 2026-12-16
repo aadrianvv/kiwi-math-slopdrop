@@ -16,7 +16,7 @@ For every irrational \(\tau>0\) take
 \]
 Equivalently K is the Minkowski sum of \(P_4\) in the \((x,t)\) coordinates and the vertically scaled \(Q_\tau\) in the \((y,t)\) coordinates, with the t-axis **shared**. The shadow of Q is D since summing the three pair inequalities gives \(\|y\|_1\le3/2\).
 
-**Claims.** K and all its facets are centrally symmetric. K has no nonzero segment summand and does not multitile by any lattice. Nevertheless it has an exponential Riesz basis. It admits no simple-quasicrystal exponential Riesz basis in the Grepstad–Lev sense, by the [companion necessity theorem](../simple-spectrum/riesz-simple-full.md) for simple spectra. The lattice obstruction is independent of that theorem. No claim about arbitrary translation multisets is needed.
+**Claims.** K and all its facets are centrally symmetric. K has no nonzero segment summand and does not multitile by any lattice. Nevertheless it has an exponential Riesz basis. It admits no simple-quasicrystal exponential Riesz basis in the Grepstad–Lev sense, by the [companion necessity theorem](../simple-spectrum/riesz-simple-full.md) for simple spectra. The lattice obstruction is independent of that theorem. A [separate argument](riesz-shared-translates.md) rules out arbitrary translative multitiling; it is not used for the positive basis construction or simple-spectrum obstruction.
 
 ## 1. Positive inputs and faces
 
