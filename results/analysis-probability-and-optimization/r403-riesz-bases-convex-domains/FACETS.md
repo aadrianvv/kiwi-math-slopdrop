@@ -1,6 +1,6 @@
 # A second boundary crossing: symmetry of facets and the three-dimensional characterization
 
-Research draft. This is a companion to [the polytopality and symmetry theorem](PROOF.md), referred to as Part I.
+Research draft. This is a companion to [the polytopality and symmetry theorem](PROOF.md), referred to as Part I. The ranked facet theorem and three-dimensional criterion have a [Lean proof with exact scope and replay instructions](../../../formalization/R403-LEAN-SCOPE.md).
 
 **Theorem.** Let $K\subset\mathbb R^d$ be a convex body, $d\ge3$. If $L^2(K)$ admits a Riesz basis of real-frequency exponentials, then $K$ is a centrally symmetric polytope **with centrally symmetric facets**. In dimension three,
 $$

@@ -11,7 +11,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 1. Signature results** (14) | | | |
 | **3.** | [Sharp log powers for increasing subsequences in centered walks](../../projects/monotone-subsequences-of-walks/p5a-centered-walks.md) | P5a | ✅ | [✓](../../review/reports/r009.md#5-prior-work) |
 | **7.** | [Stauffer’s exact near-critical cluster-size profile](../../results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/PROOF.md) | R404 | ⬜ | [✓](../../review/reports/r404.md#5-prior-work) |
-| **9.** | [Exponential Riesz bases on convex domains](../../results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/PROOF.md) | R403 | ⬜ | [✓](../../review/reports/r403.md#5-prior-work) |
+| **9.** | [Exponential Riesz bases on convex domains](../../results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/PROOF.md) | R403 | ✅ | [✓](../../review/reports/r403.md#5-prior-work) |
 | **13.** | [Triangular one-arm and cluster-diameter asymptotics](../../results/analysis-probability-and-optimization/r398-triangular-one-arm/PROOF.md) | R398 | ⬜ | [✓](../../review/reports/r398.md#5-prior-work) |
 | **13.** | [Goldberg’s exact holomorphic constant and extremizers](../../results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/PROOF.md) | R400 | ✅ | [✓](../../review/reports/r400.md#5-prior-work) |
 | **19.** | [A leading constant for real-root avoidance in iid Kac polynomials](../../self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md) | R033 | ⬜ | [✓](../../review/reports/r033.md#5-prior-work) |
