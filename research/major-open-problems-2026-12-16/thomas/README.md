@@ -12,3 +12,4 @@ These are research drafts addressing specified cases of Thomas’s conjecture. T
 8. [Lexicographic products with two infinite graph levels](thomas-lexicographic-free.md) gives exact first-order reduct counts 44 for Rado over Rado and 15 for Henson over Rado. It also gives a finiteness criterion for infinite free fibres over a primitive free quotient.
 9. [Random-poset quotient with Rado fibres](thomas-lexicographic-poset.md) has exactly 44 reducts. Its nonfree order quotient uses the rotation group of the random poset.
 10. [Dense linear order inside graph-indexed rows](thomas-lexicographic-ordered-fibres.md) also has 44 reducts for Rado indices and 15 for Henson indices; the ordered fibres are not a free-amalgamation structure.
+11. [Two marked binary branching leaf levels](thomas-lexicographic-branching.md) have exactly 12 reducts; besides the full symmetric group, two proper closed overgroups forget the original row partition.
