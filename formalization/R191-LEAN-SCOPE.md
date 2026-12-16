@@ -30,3 +30,18 @@ hulls is not yet asserted. Replay the central checked endpoints from
 lake build +KiwiLean.R191.CapIncidence:olean +KiwiLean.R191.TupleBarycenter:olean \
   +KiwiLean.R191.DyadicVariance:olean +KiwiLean.R191.OverlapMoment:olean
 ```
+
+## Actual binomial upper bounds
+
+[The wet comparison](KiwiLean/R191/WetComparison.lean) is obtained from
+the common-cap bilinear estimate and exact-volume nested subcaps; it is
+not an extra axiom or hypothesis. Together with the geometric volume
+and face gain estimates, this gives [both binomial upper bounds](KiwiLean/R191/BinomialUpper.lean):
+for every dimension at least two, compact convex unit-volume K, and
+sample size at least 4d+1, the volume variance is at most a
+dimension-only constant times w(1/n)/n and every face-count variance
+has the corresponding dimension-only upper bound times n w(1/n).
+
+The lower estimates and Poisson variance comparison are not part of
+these endpoints. No full ranked badge is assigned. Replay with
+`lake build +KiwiLean.R191.BinomialUpper:olean`.
