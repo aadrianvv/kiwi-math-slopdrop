@@ -702,3 +702,7 @@
 ### Freyer–Henk’s lattice-count dilation conjecture
 
 [Research manuscript](geometry/freyer-henk-dilation-counterexamples.md): refutes the proposed factor for symmetric convex bodies in every stated dimension and dilation order at least two, and proves that 13 is the sharp factor for doubling in the plane. Not the separate discrete Meyer conjecture. Independent check passed; external review pending.
+
+### Negative Brownian earthworm exponent on a punctured square torus
+
+[Research manuscript](probability/brownian-earthworm-square-torus-exponent.md): computes the strictly negative leading asymptotic of the excursion exponent as the puncture shrinks, distinguishing the finite square torus from the zero exponent in the unbounded planar exterior. This manuscript alone does not assert synchronization of finite-separation trajectories. Independent check passed.
