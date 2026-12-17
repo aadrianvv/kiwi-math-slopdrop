@@ -754,3 +754,7 @@
 [Research manuscript](geometry/kalai-simplex-face-facet-excess.md): proves a simplex-face dimension bound for every polytope with d+k facets, without a simplicity assumption, and the sharp bound when a simple vertex exists. Distinguishes prior few-vertices and simple-case statements. Independent check passed; external review pending.
 
 [Rank-constrained volume sampling and affine-flat companion](geometry/rank-constrained-volume-sampling-affine-coresets.md): gives the stated squared-Frobenius rank-constrained factor and removes the logarithmic loss for affine-flat weak coresets. The higher-flat lower bound matches to first order, not exactly at every size. Independently checked; same coreset research package.
+
+### Eventual independence-polynomial unimodality with small feedback sets
+
+[Research manuscript](graph/independence-unimodality-bounded-feedback-vertices.md): independence coefficients are unimodal for all sufficiently large n-vertex graphs having a feedback vertex set of size at most n^(1/3000), with no maximum-degree restriction. Uses and credits the forest inputs; not a new forest solve or a claim for all finite unicyclic graphs. Independent check passed; external review pending.
