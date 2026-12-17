@@ -838,3 +838,7 @@
 ### Sharp start dependence of Aldous's nearest-unvisited walk
 
 - [Logarithmic start ratio and square-root-logarithmic random-start variation](probability/aldous-nearest-unvisited-start-variability.md). Answers two questions of Aldous (2019): both orders are sharp even on strict weighted outerplanar subcubic graphs. The same ladder simultaneously forces a short and a long route, depending on the start; the earlier tied Hougardy–Wilde route is credited.
+
+### Exact Lu Qi-Keng classification for simplicial logarithmic Reinhardt domains
+
+- [Zero-free if and only if the defining lattice is rectangular](analysis/bergman-simplicial-reinhardt-zero-classification.md). Classifies all bounded domains with a real simplicial logarithmic cone, in every dimension, allowing irrational data. Integral inequalities reduce to a primitive-row determinant test. Prior Hartogs classifications and explicit monomial-polyhedron kernel formulas are credited; non-simplicial domains are not claimed.
