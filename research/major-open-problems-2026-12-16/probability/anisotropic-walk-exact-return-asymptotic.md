@@ -1,8 +1,6 @@
 # Exact on-diagonal local limit for anisotropic walks with finite half-line means
 
-17 December 2026. Research draft, independently proof-checked.
-
-Research manuscript, 17 December 2026; independent cold review requested. Companion to the exact recurrence theorem (same research package). This answers Questions 8 and 9 in [Csáki and Földes, *Some Open Questions About the Anisotropic Random Walks*, Entropy 26 (2024), 1082, p. 10](https://pmc.ncbi.nlm.nih.gov/articles/PMC11675976/pdf/#page=10), and gives a mechanism for the factor of two in their Question 7.
+17 December 2026. Research draft, independently proof-checked. Companion to the exact recurrence theorem (same research package). This answers Questions 8 and 9 in [Csáki and Földes, *Some Open Questions About the Anisotropic Random Walks*, Entropy 26 (2024), 1082, p. 10](https://pmc.ncbi.nlm.nih.gov/articles/PMC11675976/pdf/#page=10), and gives a mechanism for the factor of two in their Question 7.
 
 ## 1. Statement and scope
 
