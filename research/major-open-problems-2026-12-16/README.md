@@ -873,3 +873,7 @@
 
 - [Every vertical-probability profile, including degenerate horizontal conductances](probability/anisotropic-walk-exact-recurrence.md). Answers Csáki–Földes Question 1 and disproves the earlier Csáki–Földes–Révész proposed converse. The criterion is divergence of Σ 1/√(r B(r)), with B(r) the inverse-rate mass through radius r; the Fourier strip argument does not require uniform ellipticity.
 - [Exact origin return asymptotics for finite half-line means](probability/anisotropic-walk-exact-return-asymptotic.md). Answers Questions 8–9 for equal or unequal finite means with nonzero horizontal contribution, even when one side has zero mean horizontal conductance. Explains the half-plane/half-comb factor of two in Question 7; both means at the degenerate endpoint are excluded.
+
+### Aldous’s stochastic-coalescent Feller conjecture is false
+
+- [Strictly positive real-analytic kernel with incompatible finite starting approximations](probability/aldous-stochastic-coalescent-feller-counterexample.md). Answers the 1999 Bernoulli question and the strict-positivity variant suggested in the 1998 ICM. A tail can be made inert or trigger successive mergers at summably short waiting times, causing a fixed gap for the largest mass. This is separate from the positive Feller realization for reversible heat kernels.
