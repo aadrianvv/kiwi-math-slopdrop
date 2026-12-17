@@ -770,3 +770,7 @@
 ### Exact connected Tomescu extremizers in a range of connectivities
 
 [Research manuscript](graph/tomescu-connected-exact-extremizers.md): gives the unique eventual extremizing type for the original k-color problem throughout the stated connectivity interval. The later q-color asymptotic transfer is not counted here; the remaining exact connectivity ranges are open. Independent check passed; external review pending.
+
+### Exact spectral classification of codimension-two normal compressions
+
+[Common algebraic locus and hyperbola test](analysis/normal-compression-algebraic-locus-and-hyperbola.md); [complete codimension-two classification](analysis/normal-compression-complete-codimension-two.md). The spectral-only criteria include the coupled crossed-axis case, repeated values and shared labels. Credits the earlier Ikramov–Elsner and Katsouleas–Maroulas precursors. This is the codimension-two part of Audenaert–Kittaneh Problem 8, not a higher-codimension sufficiency theorem. Independently checked; external review pending.
