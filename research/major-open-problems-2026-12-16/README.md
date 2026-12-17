@@ -632,3 +632,7 @@
 ### Complete and reduced polytopes with at most d+2 vertices
 
 [Research manuscript](geometry/complete-reduced-polytope-contact-criterion.md): the complete-and-reduced implication holds for all full-dimensional pyramids and for all polytopes with at most d+2 vertices, for every gauge in the stated class. Gives a contact criterion and credits the prior reducedness characterization. The general question remains open. Independent check passed; external review pending.
+
+### The first Slepian-zero window is singular to Brownian bridge
+
+[Research manuscript](probability/slepian-first-zero-bridge-singularity.md): a logarithmic terminal sign statistic distinguishes the two path laws almost surely, answering both parts of Pitman–Tang Question 1.2 negatively. This is the first-zero window, not their different bridge embedding. Independent check passed; external review pending.
