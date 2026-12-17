@@ -638,3 +638,7 @@
 [Research manuscript](probability/slepian-first-zero-bridge-singularity.md): a logarithmic terminal sign statistic distinguishes the two path laws almost surely, answering both parts of Pitman–Tang Question 1.2 negatively. This is the first-zero window, not their different bridge embedding. Independent check passed; external review pending.
 
 [Hardy-space companion for integer dilations and finite multiwavelets](analysis/hardy-riesz-integer-multiwavelets-cuntz-index.md): the endpoint obstruction also rules out these systems in the stated integer-base regime. Same research package; no claim for arbitrary real dilations. Independent check passed.
+
+### Stanley–Zanello centered Gaussian-binomial unimodality
+
+[Research manuscript](algebra/stanley-zanello-centered-gaussian-unimodality.md): proves Conjecture 1.1(iv) with one eventual width threshold at each fixed height, simultaneously for all admissible smaller rectangles and shifts. The uniform centered first-difference estimate explains the single exceptional shift. Independent check passed; external review pending.
