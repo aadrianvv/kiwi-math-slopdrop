@@ -1065,3 +1065,7 @@
 ### Sharp reverse almost-orthogonality below the Hilbert exponent
 
 - [Positive Schatten operators for 1<p<2](analysis/carbery-reverse-positive-schatten.md) satisfy a sharp reverse spectral estimate with square-root overlaps and weights prescribed by a Perron eigenvector. The result is not an all-weights inequality or a nonpositive-operator statement; the opposite-direction p>2 theorem is prior and credited. Independently checked in draft; external review pending.
+
+### Sharp ℓq diametral transition of metric polytopes
+
+- [Threshold and extremizers for the metric polytope](geometry/metric-polytope-diametral-phase.md). Below q=log 2/log(3/2), for all sufficiently large n the entire diameter graph is a matching and the Borsuk number is two. At or above that threshold the even-order extremizers are balanced cut pairs, with exponentially large Borsuk number along the specified prime sequence. The prior 2026 xor2k Euclidean refutation of Kalai’s weak Borsuk question is explicitly credited; no new refutation is claimed. Independently checked in draft; external review pending.
