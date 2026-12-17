@@ -830,3 +830,7 @@
 ### Rank-one mixed Hermitian and singular spectra
 
 - [Exact finite factorization test and all unitary orbits](analysis/audenaert-kittaneh-rank-one-singular-spectrum.md). Audenaert–Kittaneh's problem with one scalar-plus-rank-one Hermitian part: real reconstruction, positive-semidefinite uniqueness, and exponentially many inequivalent indefinite realizations with the same data.
+
+### Exact exponential-mean phase transition for Dirichlet block symbols
+
+- [Subcritical limit, logarithmic critical growth, and supercritical power law](analysis/hedenmalm-dirichlet-symbol-power-growth.md). A complete calculation for the canonical block-reflection family in Hedenmalm's 2010 Problem 4, including an explicit norm-below-one symbol with a positive power exponent. The universal optimum remains open.
