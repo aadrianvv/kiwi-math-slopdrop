@@ -902,6 +902,7 @@
 ### Pointwise continuity for positive-definite coset marginals
 
 - [Every coset, on any locally compact abelian group](analysis/borisov-ppd-all-coset-marginals.md). Answers Borisov’s 1999 almost-everywhere-versus-everywhere question, under only integrability on the averaging subgroup. The nonnegative positive-definite coset average is uniformly continuous, and the shifted restrictions vary continuously in L¹.
+- [The exact nonabelian amenability boundary](analysis/borisov-ppd-amenability-threshold.md). A modularly normalized marginal works for closed normal amenable subgroups without unimodularity. Every nonamenable group, tested in a product with C₂, has a divergent opposite fiber despite an integrable identity fiber.
 
 ### Gaussian operations need not preserve extreme positive-definite rays
 
@@ -910,3 +911,4 @@
 ### Common, cut-locally common, and uniformly locally common graphs are distinct
 
 - [Connected explicit witnesses for both strict inclusions](graph-theory/csoka-hubai-lovasz-local-common-separation.md). Answers two questions of Csóka–Hubai–Lovász (2019): one cycle bouquet is cut-locally common but not common; a second is local in supremum norm but not in cut norm. Both counterexamples give explicit colorings, and the proof gives uniform neighborhood inequalities, not only direction-dependent local claims.
+- [All triangle-free cacti with a four-cycle are cut-local](graph-theory/csoka-hubai-lovasz-triangle-free-cactus-cut-local.md). A block-path operator estimate removes the bouquet restriction in the sufficient theorem.
