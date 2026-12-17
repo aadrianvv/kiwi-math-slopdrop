@@ -1033,3 +1033,7 @@
 ### Nonsurjective quartic sphere embeddings into Hilbert-valued L⁴
 
 - [Every such sphere isometry extends linearly, without assuming onto](analysis/quartic-sphere-embeddings-into-l4.md). The binary quadratic rank-one argument gives a finite-dimensional positive-semidefinite square criterion and excludes even nonlinear sphere embeddings of real 2-by-2 Schatten-4 into these targets. This concerns embeddings, not the already solved surjective Tingley problem or other exponents. Independently checked in draft; external review pending.
+
+### Aldous–Yu Euler tours: local laws and cube excursions
+
+- [Determinantal local successor probabilities and short excursions](probability/aldous-yu-euler-tour-local-law-cube.md) give the microscopic torus law in every dimension and a universal Poisson limit for length-two excursions on high-degree vertex-transitive graphs. In the cube, conditional on no length-two excursion the shortest length grows at least linearly in the dimension with high probability. No torus no-mesoscopic theorem or macroscopic law is claimed. Independently checked in draft; external review pending.
