@@ -1107,3 +1107,5 @@
 ### Weighted Steklov inverse spectrum at Fourier degree two
 
 [Draft](analysis/steklov-weighted-circle-quadratic-inverse.md). The weighted perimeter and the first three Steklov zeta invariants determine every positive trigonometric weight of degree at most two, within that class, up to disk conformal reparametrization and reflection. For exact degree two, rotation and reflection suffice; not a theorem for unrestricted smooth weights.
+
+[All-target companion](discrete/hoffman-london-all-target-parity-limits.md) gives exponential convergence of the minimum-to-path ratio separately on both parities for every finite weighted target, including bipartite and disconnected ones. It does not extend the exact minimizer classification or all-orders decision to those cases.
