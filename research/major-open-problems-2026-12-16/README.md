@@ -2,6 +2,8 @@
 
 16 December 2026. These are proof drafts with the scopes below, not changes to the main catalogue or its rankings. Correctness checks and literature priority are separate.
 
+- **[Both halves of the staircase tensor square](algebra/kronecker-refined-saxl.md).** For every sufficiently large staircase, each target occurs in the symmetric and exterior square except the explicit one-sided shapes predicted by Bessenrodt–Bowman. The proof treats every thin target deterministically and uses Nwabuisi’s theorem for the balanced range. It leaves the remaining finite staircase sizes open here.
+
 - **[Exact geometric overlap below the cuckoo-hashing threshold](topology/random-hypergraph-overlap-under-orientability.md).** Below 1-orientability, a sparse random $(d+1)$-uniform hypergraph has a general-position placement in $\mathbb R^d$ whose greatest simplex overlap is exactly its maximum vertex degree, the smallest value any placement can attain. This is a geometric result below the threshold, not a sharp threshold for positive overlap or an assertion about topological overlap.
 
 - **[Kechris–Wolman invariant uniformization separates](logic/invariant-uniformization-compact-cores.md).** Every non-Archimedean Polish group action admits countable invariant selections for invariant Borel relations with nonempty $K_\sigma$ sections. The standard non-essentially-countable relation $E_0^{\mathbb N}$ has this property but fails both large-section principles, refuting the $K_\sigma$ equivalence of Conjecture 1.15. Both parts of Problem 5.3 for $E_1$ have negative answers. No general characterization of the measure and category properties is asserted.
