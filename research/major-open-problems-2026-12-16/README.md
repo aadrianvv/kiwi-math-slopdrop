@@ -762,3 +762,7 @@
 [Hardy exposed-point companion](analysis/dyakonov-finite-codim-exposed-points.md): the exposed points of the unit ball of an arbitrary finite-codimensional complex Hardy subspace are exactly those with positive-measure unit-modulus contact. This answers Dyakonov’s other closing question, with no infinite-codimension claim. Independently checked; same Hardy research package.
 
 [Many-piece two-terminal companion](topology/hanani-tutte-many-two-amalgamations.md): sharp simultaneous orientable lower loss and Euler superadditivity for many pieces sharing the same two terminals. A separate three-terminal matrix obstruction limits the proof mechanism, not the graph conjecture. Same research package; independent check passed.
+
+### Nakajima-type rigidity for rational support functions
+
+[Research manuscript](geometry/nakajima-rational-support-function-brightness.md): proves ball rigidity for constant-width bodies with C² rational spherical support functions under the stated constant projection-intrinsic-volume data. It includes the hyperplane-brightness case, not arbitrary smooth supports. Independent check passed; external review pending.
