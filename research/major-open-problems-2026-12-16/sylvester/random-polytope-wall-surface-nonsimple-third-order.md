@@ -114,3 +114,27 @@ Consequently (13) and \(|I|=2\) give
 Divide by \(W+dP=4+O(\epsilon)\) in the exact identity \(r(F)/r_h-1=(Z-dP)/(W+dP)\). Take \(A\to\infty\), then \(\eta\downarrow0\), obtaining the uniform lower bound on the scaled coefficient \(-1/6\). The explicit quadratic cylindrical test of the previous paper has the matching upper coefficient, since its bound in (1) is \(1-d^2/(6A^2)+o(A^{-2})\) relative to \(r_h\). This proves (7). Expanding \(r_h=2/A-2w_B/A^2+(2w_B^2-1)/A^3+o(A^{-3})\) and then \(1/(1-r_*)\) proves the stated slope expansion. \(\square\)
 
 **Literature scope.** This proof uses neither an isoperimetric fixed-volume condition nor a fixed-angle capillary optimizer. The cited tangent variational problem and the single-plane comparison are credited in the first-two-terms manuscript; the new part is the unrestricted finite imbalance estimate (13) and its sharp dual coefficient. A targeted search found related capillarity in wedges and boundary random-polytope mean results, but no matching anisotropic nonsimple graph-quotient expansion.
+
+## 4. Axial profile of asymptotically optimal graphs
+
+The Fenchel bound also gives a shape consequence, with no regularity or exact-minimizer assumption. Suppose normalized tests \(F_A\) satisfy \(r(F_A)/r_h=1-1/(6A^2)+o(A^{-2})\). Then on compact subsets of the limiting square \((-1,1)^2\),
+\[
+        A^2(F_A)_X\longrightarrow X,\qquad A(F_A)_Y\longrightarrow0
+                                      \quad\text{in local }L^1.    \tag{14}
+\]
+In particular for \(0<q_0,s_0<1\),
+\[
+  A^2\big(F_A(X,Y)-F_A(0,Y)\big)\longrightarrow \tfrac12X^2
+       \quad\text{in }L^1([-s_0,s_0]_Y;L^\infty([-q_0,q_0]_X)).
+                                                               \tag{15}
+\]
+The two-sided normalization is still \(a+b=2\) for the support of \(K-|Y|\); no vertical shift along \(Y\) is asserted in (15).
+
+To see this, write \(u=A(F_A)_X,\ v=B(F_A)_Y\) and define the nonnegative Fenchel gap
+\[
+  G_A=\sqrt{1+u^2+v^2}-\frac{dX}{A}u
+                      -\sqrt{1-\frac{d^2X^2}{A^2}} .
+\]
+In §3 retain this gap when replacing the area integrand on the interior rectangle in (13). On the assumed near-optimal sequence \(Z-dP=-2/(3A^2)+o(A^{-2})\), since \(W+dP=4+O(A^{-2})\). The integrated base term on \(I\times[-q,q]\) is \(-2d^2q^3/(3A^2)+O(A^{-4})\). Thus the limsup of \(A^2\) times the gap integral on any fixed compact rectangle inside the square is at most \(2(q^3-1)/3+C\sqrt{1-q}\), for all \(q\) sufficiently near one. Let \(q\uparrow1\); the gap integral there is \(o(A^{-2})\).
+
+On a bounded disk of gradient pairs \((u,v)\), uniform convexity of \(\sqrt{1+u^2+v^2}\) bounds \(G_A\) below by a fixed multiple of the squared distance to its tilted optimizer \(\big((dX/A)/\sqrt{1-d^2X^2/A^2},0\big)\). Outside a fixed larger disk the gap grows at least linearly in \(\sqrt{u^2+v^2}\), since \(|dX|/A\to0\) uniformly. Cauchy–Schwarz on the first region and this linear bound on the second prove \(Au\to X\) and \(Av\to0\) in \(L^1\) on the compact rectangle. Since \(B\) is fixed positive, these are (14). Integrate the first convergence in \(X\) using absolute continuity of the slices, obtaining (15).
