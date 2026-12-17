@@ -744,3 +744,7 @@
 ### Sharp affine-span coresets for the geometric median
 
 [Research manuscript](geometry/kerber-geometric-median-sharp-coreset.md): proves the sharp matching upper factor √(1+1/k) with k selected points, answering Kerber’s 2015 affine-span question. The regular-simplex lower bound and squared-distance precedent are credited. This is not a coreset for evaluating all queries. Independent check passed; external review pending.
+
+### Hardy extreme-point stability for infinite sparse holes and sharp midpoint radius
+
+[Fourier-hole manuscript](analysis/dyakonov-fourier-holes-lambda-two.md): the classical extreme-point and strong-extreme-point criteria survive deletion of any Λ(2) set of nonnegative Fourier coefficients. [Sharp midpoint manuscript](analysis/dyakonov-sharp-hardy-midpoint-radius.md): computes the exact radius for these spaces and for arbitrary finite-codimensional Hardy subspaces, including constraints that need not be weak-* continuous. Answers the stated positive-hole and quantitative scopes; no criterion for arbitrary deleted sets. Independently checked; external review pending.
