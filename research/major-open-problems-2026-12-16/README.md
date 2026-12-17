@@ -997,3 +997,7 @@
 ### Gap trees and two uncrossed edges in generalized twisted drawings
 
 - [Exact radial-signature classification](discrete/generalized-twisted-gap-trees.md). Every possible signature, with the angular order and seam fixed, comes from a separable gap permutation whose reduced tree has no adjacent nonleaf children. The converse is proved using local rotation systems. A [companion](discrete/generalized-twisted-two-uncrossed.md) proves the Harborth–Mengersen two-uncrossed-edges property throughout this subclass, not for arbitrary crossing-maximizing drawings. Independently checked in draft; external review pending.
+
+### Leading real Waring rank of ternary monomials
+
+- [Every fixed pair with one exponent tending to infinity](algebra/real-waring-ternary-dominant-exponent.md). For fixed a≤s the real and rational leading rank is (s+1)B when a<s, but (a+2)B when a=s≥2, with bounded error. The latter is a leading-order gap from complex rank. Minimum exponent one is prior; exact finite ranks for general exponents are not claimed. Independently checked in draft; external review pending.
