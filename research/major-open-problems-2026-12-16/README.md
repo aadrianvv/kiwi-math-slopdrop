@@ -1073,3 +1073,7 @@
 ### Finite verification of Hajós’s cycle conjecture at bounded genus
 
 - [Every fixed Euler genus reduces to order O(genus+1)](discrete/hajos-bounded-genus-finite-reduction.md), with an absolute computable constant. The proof combines known local reductions with a new cycle-paid gadget in every flat triangular limit. The result is a finite-verification principle and gives no numerical cutoff or new full positive-genus solution. Independently checked in draft; external review pending.
+
+### Exact fixed-multiple extremal densities in sparse arithmetic problems
+
+- [Sidon/Bₕ sets and homothetic pattern avoidance](additive/sparse-arithmetic-exact-extremal-densities.md) have exact retained fractions on an explicit contraction range at their natural sparse scale. The result includes interval Sidon sets, eligible finite abelian groups, and arbitrary fixed finite homothetic patterns, with a closed homogeneous formula. It extends beyond finite local components but not to all density multiples. Independently checked in draft; external review pending.
