@@ -604,3 +604,7 @@
 ### Inverse Hamilton–Jacobi homogenization: resonant projections and moments
 
 [Research manuscript](analysis/effective-hamiltonian-resonant-projections-cubic-moment.md): recovers all rational projected effective Hamiltonians and the second moment for continuous periodic potentials, and the third moment for smooth potentials. Full value-distribution recovery holds for the stated independent-line class, not in general. Independent check passed; external review pending.
+
+### Variational Schiffer and Pompeiu properties of translational tiles
+
+[Research manuscript](analysis/pompeiu-schiffer-translational-tiles.md): every bounded open translational tile has the variational Schiffer property; every connected open or almost-everywhere filled-support tile has the Pompeiu property. No assumption of a periodic tiling. The proof makes a hypothetical Helmholtz potential periodic and then precludes its critical separator. Independently checked; external review pending.
