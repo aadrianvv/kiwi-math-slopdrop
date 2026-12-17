@@ -204,7 +204,7 @@
 
 **[CSP dichotomy for ordered unrestricted random hypergraphs with only the order named](thomas/csp-ordered-random-hypergraph-order-only.md).** Uniform switching masks and a separated octahedral bit decode remove both edge pins while allowing every equality pattern. The order must still be pp-definable; the preceding directed-pin result is subsumed.
 
-**[CSP dichotomy for transitive finite slots over pure equality](thomas/csp-equality-slots.md).** A model-complete core with a full row-permutation action and independent transitive finite slot actions is classified, without requiring the row equivalence to be named. This is not a classification of arbitrary finite covers.
+**[CSP dichotomy for transitive finite slots over pure equality](thomas/csp-equality-slots.md).** A model-complete core with a full row-permutation action and independent transitive finite slot actions is classified, without requiring the row equivalence to be named. This is a direct proof of a known subcase of Bodor's monadically stable dichotomy.
 
 **[Quadratic cogirth for a spanning parallel-pair core](stanley/stanley-parallel-core.md).** A spanning paired restriction of cogirth at least (512(r+1)^2) suffices for the first differences to form an O-sequence and for Stanley's prediction to hold. The remaining elements are arbitrary; the paired-core assumption is essential to this proof.
 
@@ -216,4 +216,4 @@
 
 **[All first-order reducts of the ordered random uniform hypergraph](thomas/csp-ordered-random-hypergraph-unnamed.md).** For every uniformity at least three, the CSP is polynomial time or NP-complete, with no order or edge predicates assumed definable by primitive-positive formulas. Finite signed actions remove the order hypothesis. This subsumes the order-named case; the unrestricted infinite-domain dichotomy remains open.
 
-**[Core reduction for transitive finite-slot bundles](thomas/csp-equality-slots-reduction.md).** The finite-slot classification now applies to every finite-signature template preserved by the wreath action, without assuming the original template is a core or that its automorphisms preserve rows.
+**[Core reduction for transitive finite-slot bundles](thomas/csp-equality-slots-reduction.md).** The finite-slot classification now applies to every finite-signature template preserved by the wreath action, without assuming core or row preservation in the original template; a direct proof of the same prior subcase.

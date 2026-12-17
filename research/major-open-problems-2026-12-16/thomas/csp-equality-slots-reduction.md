@@ -8,6 +8,8 @@ This removes the core and row-preservation hypotheses of the [finite-slot theore
 \]
 has polynomial-time CSP or pp-constructs \(K_3\) and has NP-complete CSP. In particular this covers all first-order reducts of the disjoint union of countably many copies of any fixed finite **transitive** relational structure, with or without the row relation. We do not assume all automorphisms preserve the indicated rows.
 
+This is an independent proof of a known subcase of [Bertalan Bodor's 2021 thesis, Theorem 5.0.1](https://tud.qucosa.de/api/qucosa%3A77437/attachment/ATT-0/#page=127), which proves the dichotomy for all countable ω-categorical monadically stable structures. The wreath-product finite-slot reference structure is monadically stable by closure under infinite copies of finite structures; first-order reducts preserve monadic stability. The direct proof is included as a companion, not a novelty claim.
+
 NP membership follows by guessing rows and slots. We use homomorphic equivalence as in the companion: if each finite tuple can be sent by an endomorphism into an indicated collection of rows of a fixed kind up to the displayed symmetries, the restriction with infinitely many such rows is equivalent, by finite branching on orbits of partial homomorphisms. Both the CSP and pp-\(K_3\) transfer. The same applies to a fixed finite target.
 
 If some endomorphism identifies points from different rows, we can identify any two such points in an arbitrary tuple by transitivity and independence of the slot actions. Iteration leaves at most a single row, giving a finite template. Exclude this case.
