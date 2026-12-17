@@ -812,3 +812,7 @@
 [Research manuscript](geometry/minimal-circumscribed-simplex-products.md): gives the exact volume ratio for one arbitrary convex factor and any number of simplex factors. It yields the sharp 9/2 bound for planar prisms, with equality precisely for parallelepipeds. It does not claim the analogous identity for two arbitrary factors. Independent check passed.
 
 [Dimension-seven Sundberg companion](analysis/sundberg-drury-arveson-dimension-seven.md): a varying fractional exponent and a weighted norm estimate extend reciprocal failure to d=7. Together the manuscripts settle the negative range d≥7; dimensions four through six remain outside the claim. Independently checked; same Sundberg research package.
+
+### Universal pseudorandom cores for Sullivan’s second-neighborhood inequality
+
+[Research manuscript](graph/sullivan-universal-pseudorandom-cores.md): proves a deterministic sufficient criterion, then verifies it for random oriented cores across the stated density range. The conclusion holds simultaneously against arbitrary independent extensions, with a local-edit robustness result at fixed density. It is not a theorem for all oriented split graphs. Independent check passed.
