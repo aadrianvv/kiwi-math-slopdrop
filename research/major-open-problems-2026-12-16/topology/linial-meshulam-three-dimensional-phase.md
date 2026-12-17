@@ -8,4 +8,4 @@ For the three-dimensional Linial–Meshulam birth process, write \(c=np\) and le
 
 Thus the [2016 Łuczak–Peled torsion-freeness conjecture, §4](https://arxiv.org/pdf/1607.06985#page=11) is false on the supercritical side in dimension three: the torsion is not merely present with positive probability, it has at least linear rank with high probability at each fixed \(c>c_3^*\). Xu's [December 9 preprint](https://zenodo.org/records/25005834) already gives counterexamples in dimension two, and supplies the leading rank input used here; it does not give the dimension-three exponent or linear rank. The all-dimensional subcritical route was proposed in [Newman's 2018 dissertation, §5.1](https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=osu1531499208297615&disposition=inline#page=111).
 
-The actual critical scaling window, its torsion law, and a closed form for the supercritical linear rank constant remain open here.
+The [explicit seed calculation](linial-meshulam-explicit-two-rank-density.md) gives a closed formula for the supercritical coefficient and its positive right limit. The actual critical scaling window and its torsion law remain open here.
