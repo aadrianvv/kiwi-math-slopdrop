@@ -2,6 +2,8 @@
 
 16 December 2026. These are proof drafts with the scopes below, not changes to the main catalogue or its rankings. Correctness checks and literature priority are separate.
 
+- **[Simultaneous optimal symmetric and exterior squares in every sufficiently large degree](algebra/kronecker-refined-hstz.md).** Establishes the sufficiently-large-degree form of Bessenrodt–Bowman Conjecture 10.3: for each such degree one self-conjugate source works optimally in both flip signs, simultaneously for every target. It leaves the remaining finite degrees unverified and is distinct from ordinary universal tensor-square support.
+
 - **[Joint fluctuations for hulls sampled on a smooth boundary](sylvester/random-polytope-boundary-rank.md).** Gives limiting joint covariance for all intrinsic volumes and face counts, with the exact Poisson-to-fixed-count correction. On a ball one intrinsic direction cancels at the usual scale; its variance has a different sharp exponent and the joint rank is restored by rescaling that direction. Earlier scalar normal approximations and variance orders are not the new claim.
 
 - **[Effective invariant uniformization without smoothness](logic/invariant-uniformization-effective-fusion.md).** Answers Kechris–Wolman Problem 2.13: a single nonsmooth lightface Borel equivalence relation admits effective invariant selection for all three classes they asked about, positive-measure, nonmeager, and nonempty compact-union sections. This is a lightface result, not a Borel counterexample to their smoothness characterization.
