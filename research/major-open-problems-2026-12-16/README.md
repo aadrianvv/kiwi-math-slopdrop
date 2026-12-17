@@ -1099,3 +1099,7 @@
 ### Eventual Hoffman–London minimizers for primitive targets
 
 [Draft](discrete/hoffman-london-primitive-eventual-minimizers.md). For every fixed finite connected nonbipartite target with nonnegative edge weights and positive vertex weights, large minimizing source trees in the nonregular case join two bounded, exactly optimal rooted trees by a long path. Spectral comparison determines all eventual ties and gives an effective all-orders decision for algebraic weights. Credits the known unmarked entropy bound; no bipartite or disconnected claim.
+
+### Axler–Čučković–Rao Bergman commutant counterexample
+
+[Draft](analysis/axler-cuckovic-rao-bergman-commutant-diffusion.md). The authors’ 2000 disk question has a negative answer already for the symbol z plus its conjugate. A diffusion hitting the open diameter yields exactly the bounded continuous commuting symbols in this example. The exact distributional criterion holds for measurable bounded symbols; a full trace classification for those is not claimed.
