@@ -600,3 +600,7 @@
 ### Ivrii’s periodic-trajectory conjecture for quasianalytic convex billiards
 
 [Research manuscript](dynamics/ivrii-quasianalytic-convex-billiards.md): periodic trajectories have zero measure in the exact class of smooth strictly convex bodies with a suitably quasianalytic boundary away from the stated small closed exceptional set. Extends the classical analytic case and allows truly nonquasianalytic defects in dimensions at least three. Not the unrestricted conjecture. Independent check passed; external review pending.
+
+### Inverse Hamilton–Jacobi homogenization: resonant projections and moments
+
+[Research manuscript](analysis/effective-hamiltonian-resonant-projections-cubic-moment.md): recovers all rational projected effective Hamiltonians and the second moment for continuous periodic potentials, and the third moment for smooth potentials. Full value-distribution recovery holds for the stated independent-line class, not in general. Independent check passed; external review pending.
