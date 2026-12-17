@@ -496,3 +496,8 @@
 
 
 **[The sharp cubic case of Aldous–Fill’s regular-graph conjecture](probability/kemeny-aldous-fill-cubic.md).** The maximum Kemeny constant over connected cubic graphs on even n vertices is n²/4+O(n), matching the necklace. A bridge-block expansion charges internal transit to the reserve from branching triples. This settles the cubic case of the Kemeny part of Problem 6.14, not all degrees or its other time parameters.
+
+
+**[Fáry–Rédei and unbalanced joins for marked simplex free sums](geometry/fary-redei-simplex-free-sums.md).** The centroid gives the exact conjectured simplex bound simultaneously for every balancing parameter. This covers all d-polytopes with at most d+2 vertices, arbitrary marked-simplex free sums, one arbitrary symmetric complementary factor, and Cartesian products. Arbitrary bodies remain outside the conclusion.
+
+**[Exact dimension of the finite truncated-Toeplitz model locus](analysis/truncated-toeplitz-exact-model-dimension.md).** The real dimension of the complex symmetric matrices unitarily equivalent to a single finite truncated Toeplitz operator is min{n(n+1), n(n−1)/2+6n−7}. Generic nonrepresentation starts at n=8; the theorem does not claim that every matrix below dimension eight is representable. Seven gauge directions, exact modular certificates and a rank extension prove both bounds.
