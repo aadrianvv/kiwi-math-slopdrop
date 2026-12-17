@@ -958,3 +958,7 @@
 ### Generic rotations make smooth Minkowski sums smooth
 
 - [An all-dimensional theorem and a contradiction in the published planar construction](geometry/minkowski-sums-generic-rotation-transversality.md). For any two smooth convex bodies, an open dense, full-Haar set of rotations gives a smooth sum. This answers Belegradek–Jiang Question 1.5 negatively and contradicts their Theorem 1.4 as stated. The draft identifies the incompatible angle and smoothness conditions and separately gives a Hausdorff-dimension-zero exceptional set in the plane. Particular rotations may still give nonsmooth sums.
+
+### Schneider’s mixed support characterization under quasianalytic regularity
+
+- [Mixed Hessian support for analytic and tame convex functions](geometry/schneider-mixed-hessian-quasianalytic-support.md). Proves the local mixed-support conjecture when the functions are real analytic or smooth and jointly definable in a polynomially bounded o-minimal structure. On each zero-density ball one common rank obstruction persists throughout. The unrestricted smooth case is not claimed.
