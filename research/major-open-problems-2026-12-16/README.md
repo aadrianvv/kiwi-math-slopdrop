@@ -1005,3 +1005,7 @@
 ### Exact spectral gap reduction for Aldous–Fill linear polymers
 
 - [The full chain has exactly the cluster-count gap](probability/aldous-fill-linear-polymer-exact-spectral-reduction.md) for all finite n ≥ 2 and all fragmentation rates β > 0. The gap differs from √(β²+4β) by at most 26/n, giving sharp relaxation in the b/n regime singled out by Aldous–Fill. The proof uses an equilibrium Dirichlet-form comparison rather than assuming trajectory lumping. No mixing-time or all-model claim. Independently checked in draft; external review pending.
+
+### A decreasing relaxation bound for Aldous's Metropolis chain
+
+- [The third question for the geometrically stopped proposal](probability/aldous-cayley-metropolis-decreasing-bound.md). A weighted path estimate gives a decreasing bound depending only on the stop probability and graph degree, valid on all connected regular graphs, with sharp small-p exponent along bounded-degree Cayley expanders. This is the ordinary spectral gap; neither monotonicity of the actual relaxation time nor the previously resolved first two questions is claimed. Independently checked in draft; external review pending.
