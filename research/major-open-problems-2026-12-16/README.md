@@ -75,3 +75,5 @@
 **Fröberg's formula for [eight forms in six variables, degrees 4–11](froberg/froberg-six-eight-direct-fixtures.md).** Exact characteristic-two multiplication ranks transfer to characteristic zero. This finite range does not give the common-degree theorem in six variables.
 
 **A [finite endpoint-order reduction](sylvester-shaking-forest-two.md).** For fixed total endpoint degree $h$, the triangle-side coefficient test reduces to at most $3h$ positions, regardless of sample size. An exact finite certificate closes the full order-two test, including one derivative at each endpoint.
+
+**All one-endpoint orders via [Reimer's inequality](sylvester-shaking-reimer.md).** A Doob transform and disjoint occurrence prove every triangle-side coefficient comparison in which all endpoint derivatives come from one end. The terms involving both endpoints at general orders are not settled.
