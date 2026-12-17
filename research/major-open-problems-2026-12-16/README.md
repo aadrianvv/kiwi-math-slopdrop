@@ -985,3 +985,11 @@
 ### Aldous–Feng two-sample fixed laws on the circle
 
 - [Full-support laws are exactly the half-turn-invariant ones](probability/aldous-feng-circle-two-sample-fixed-laws.md). A cut-energy identity forces half-turn invariance for both nearest and farthest rules, without density or atomlessness assumptions; the converse is exact. Proper supports, larger sample sizes, and the convergence of iterates are not classified. Independently checked in draft; external review pending.
+
+### Exact supercritical growth of the extremal investor
+
+- [The almost-sure phase diagram](probability/extremal-investor-supercritical-growth.md). The one-dimensional Angel–Benjamini–Virág recursion has polynomial, stretched-exponential, and exponential growth in the three supercritical regimes, correcting the blanket exponential assertion. The critical parameter and planar rancher remain open here. Independently checked in draft; external review pending.
+
+### Curvature of planar shadows in every codimension
+
+- [Everywhere second differentiability under Kiselman's C²,¹ hypothesis](geometry/kiselman-planar-shadows-all-codimensions.md). All planar projections have pointwise curvature, and tame planar projections have C² boundary. In higher targets, exact second-order expansion is the lower envelope of supporting-fiber Schur forms; a singleton fiber is sufficient for a pointwise Hessian, not for C². Independently checked in draft; external review pending.
