@@ -816,3 +816,5 @@
 ### Universal pseudorandom cores for Sullivan’s second-neighborhood inequality
 
 [Research manuscript](graph/sullivan-universal-pseudorandom-cores.md): proves a deterministic sufficient criterion, then verifies it for random oriented cores across the stated density range. The conclusion holds simultaneously against arbitrary independent extensions, with a local-edit robustness result at fixed density. It is not a theorem for all oriented split graphs. Independent check passed.
+
+[Bounded-density hole obstruction](probability/random-polynomial-critical-wasserstein-hole-obstruction.md) and [explicit uniform-circle deficit law](probability/random-polynomial-critical-circle-explicit-law.md): a radial annular hole forces a logarithmic transport lower bound even for bounded area densities, and the circle limit has an explicit independent-series law and variance. Neither gives a matching full planar upper bound. Independently checked; same research package.
