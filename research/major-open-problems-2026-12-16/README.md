@@ -1081,3 +1081,7 @@
 ### Shumyatsky’s coprime commutator conjecture for PSL₃(q)
 
 - [Every element for q≥5 is a unipotent–semisimple commutator](algebra/shumyatsky-coprime-commutators-psl3.md), so the factors have coprime orders. Earlier bounded checks cover the three remaining small fields for the ordinary coprime statement only. This settles the PSL₃ family, not the unrestricted finite-simple-group problem. Independently checked in draft; external review pending.
+
+### The optimal Carlen–Frank–Lieb sum-inequality exponent
+
+- [The exact exponent for every n≥3 and real p≥2](analysis/carlen-frank-lieb-optimal-sum-exponent.md) proves the necessary exponent from the original conjecture is sufficient, with equality cases and a reproducible polynomial-positivity certificate. The earlier n=3, p≥3 case is credited. The optimized quantity is the original Γ, not optimality for the averaged-powers variant. Independently checked in draft; external review pending.
