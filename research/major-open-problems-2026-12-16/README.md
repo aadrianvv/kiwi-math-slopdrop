@@ -684,3 +684,9 @@
 ### Sharp square-root logarithmic surprise bound for bounded-degree random walks
 
 [Research manuscript](probability/bounded-degree-surprise-probabilities.md): proves the bounded-degree point-mass inequality left open after Chiclana’s disproof of the unrestricted Norris–Peres–Zhai conjecture. The proof compares negative-binomial atoms to gamma densities and squares the killed transition kernel. Independent check passed; external review pending.
+
+[Large-dilate discrete Aleksandrov companion](geometry/discrete-aleksandrov-large-dilates.md): every sufficiently large real dilate of a fixed rational-normal centrally symmetric polytope, with a half-integral center, is determined up to lattice translation among all centrally symmetric convex lattice competitors. Independently checked; not the unrestricted problem.
+
+### The BK inequality for weighted series-parallel spanning trees
+
+[Research manuscript](probability/bk-matroid-two-sum-spanning-trees.md): proves closure under matroid 2-sums for a matching-mixture criterion, giving the weighted BK inequality for the stated series-parallel spanning-tree class. A K₄ counterexample concerns the proof criterion and conditional-cell inequality, not the global BK conjecture. Independent check passed; external review pending.
