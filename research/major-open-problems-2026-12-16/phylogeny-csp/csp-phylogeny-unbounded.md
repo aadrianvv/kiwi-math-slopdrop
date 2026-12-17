@@ -1,6 +1,6 @@
 # Unbounded-branching phylogeny CSP: cylinder fibres and common refinement
 
-Private draft for independent checking. Companions: **csp-phylogeny-valence.md** (finite leaf age, avoidance and Jordan alternative) and **csp-phylogeny-ternary-complete.md** (pseudo-Siggers, independent boxes, and the one-cell patch). We spell out all changes for unbounded branching, where the root alphabet is no longer a fixed finite field.
+Research draft. Companions: **csp-phylogeny-valence.md** (finite leaf age, avoidance and Jordan alternative) and **csp-phylogeny-ternary-complete.md** (pseudo-Siggers, independent boxes, and the one-cell patch). We spell out all changes for unbounded branching, where the root alphabet is no longer a fixed finite field.
 
 **Theorem.** Let $L_\infty$ be the countable homogeneous limit of all finite rooted leaf diagrams with no bound on the outdegrees. Every finite-signature parameter-free first-order reduct $A$ of $L_\infty$ has CSP in P or NP-complete, with no bound on relation arities and no predicate assumed named. Combined with the finite-valence results, this treats each homogeneous leaf age with a fixed upper outdegree $b\in\{2,3,\ldots,\infty\}$.
 
