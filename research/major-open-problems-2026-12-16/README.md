@@ -1076,7 +1076,7 @@
 
 ### Exact fixed-multiple extremal densities in sparse arithmetic problems
 
-- [Sidon/Bₕ sets and homothetic pattern avoidance](additive/sparse-arithmetic-exact-extremal-densities.md) have exact retained fractions on an explicit contraction range at their natural sparse scale. The result includes interval Sidon sets, eligible finite abelian groups, and arbitrary fixed finite homothetic patterns, with a closed homogeneous formula. It extends beyond finite local components but not to all density multiples. Independently checked in draft; external review pending.
+- [Sidon/Bₕ sets and homothetic pattern avoidance](additive/sparse-arithmetic-exact-extremal-densities.md) have exact retained fractions on an explicit contraction range at their natural sparse scale. The result includes interval Sidon sets, eligible finite abelian groups, and arbitrary fixed finite homothetic patterns, with a closed homogeneous formula. It extends beyond finite local components but not to all density multiples. Independently checked in draft; external review pending. The [random Turán companion](probability/random-turan-exact-critical-packing-covering.md) extends the exact curve to strictly balanced graph and hypergraph patterns, and proves asymptotic equality of disjoint-copy packing and covering throughout the stated contraction range (including the arithmetic models).
 
 ### Shumyatsky’s coprime commutator conjecture for PSL₃(q)
 
