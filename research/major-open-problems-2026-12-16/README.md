@@ -1093,3 +1093,5 @@
 ### Fixed-weight reverse Schatten inequality
 
 [Companion](analysis/carlen-frank-lieb-reverse-positive-schatten.md). The modular argument now treats arbitrary positive Schatten families for 1<p<2 without selecting Perron weights. The sharp overlap exponent already cannot be improved for any fixed number of summands, by equicorrelated rank-one projections. This is the noncommutative counterpart of the simplified scalar Carlen–Frank–Lieb inequality, not a second ranking entry for the same mechanism.
+
+[Higher-dimensional companion](discrete/torus-dispersion-high-dimensional-gap.md). The same strictness of the lower constant holds for arbitrary configurations in every fixed dimension at least nine. A short local gap argument works for dimensions at least ten, with a different equality argument in nine. Dimensions four through eight and the sharp constants are not decided.
