@@ -24,8 +24,25 @@ Since q≡−1 mod ℓ, v²≡−1−u², yielding per(H)≡−8(u^4+4u²+1). If
 
 q=577 is prime (test primes ≤23), q+1=2·17², n=1156 has binary 10010000100 with eight zero bits. In this example u²=576, v²=1 by the even/odd representation of q as a sum of squares (577 prime, or direct enumeration of even u≤24). Thus the displayed residue is 7 mod 17. Independently I constructed the exact two orbits with F_(577²)=F_577[√5], ζ=292+287√5; the orbit sizes are 289,289 and D=[[-24,1],[1,24]]. For an exact failure of this particular modulus criterion, q=6961 is prime and equals 2·59²−1, with u²=400,v²=6561 from 6961=20²+81². Here u⁴+4u²+1≡0 mod 59. This means no conclusion on vanishing, not a Wang counterexample. In the covering congruence q=577, the residue proves nonvanishing outside Lavi's universal order cutoff and binary-zero-count conditions; the old Paley I result is not logically a Paley II theorem.
 
-The [Paley-I lift companion](permanent-paley-orbit-lifts.md) gives a separate infinite family of certified constructions, using the defining characteristic instead of the torus prime.
+The [Paley-I lift companion](permanent-paley-orbit-lifts.md) gives a separate infinite family of certified constructions.
 
 ## 4. Priority
 
 Original Wang 1974, DOI https://doi.org/10.1007/BF02760844. Wanless 2005, small n≤28 and exact-v₂ conjecture: https://users.monash.edu.au/~iwanless/papers/wangconjLAMA.pdf . Chabaud 2018 solves Sylvester matrices for this stronger valuation, https://arxiv.org/abs/1802.08001 . Lavi status and primary Paley I result, plus all orders below 512 and all n with ≤6 zero bits: https://yair-lavi.com/mincs-list/problem-5/index.html . Claimed exact-v₂ counterexample at order 512 (does not claim per=0): https://isitsolved.com/claims/3441 . Search specifically type/second-kind Paley permanent nonvanishing and odd-prime orbit reduction did not find matching results. This is a structurally restricted result using an elementary p-group orbit method (the general orbit-count observation is standard), not full Wang. The original stronger valuation problem is separate.
+
+Closest methodological prior found in extended search: Crnković–Egan–Švob, *Orbit matrices of Hadamard matrices and related codes*, Discrete Math. 341 (2018), https://doras.dcu.ie/31214/ (PDF §§3.1 and 3.3–3.4). They use Paley orbit matrices for codes and study automorphisms, with no permanent computation. Our q=577/order 1156 witness is within the independent ternary orthogonal nonvanishing theorem (n≡1 mod 3). The following explicit order is outside that theorem and every listed Lavi scope. Set q=3³²=1853020188851841, ℓ=(q+1)/2=926510094425921≡17 mod 24, n=2(q+1)=3706040377703684≡2 mod 3, with twenty-six zero bits. The order is not Paley I: n−1=396601·9344505883 and these positive factors are coprime and >1. For an elementary reproducible primality certificate for ℓ, verify the indicated orders by modular exponentiation:
+```python
+from math import gcd
+p0 = 21523361
+assert p0-1 == 2**5*5*17*41*193
+assert pow(6,p0-1,p0)==1
+assert all(pow(6,(p0-1)//t,p0)!=1 for t in (2,5,17,41,193))
+p = 926510094425921
+assert p-1 == 2**6*5*17*41*193*p0
+assert pow(7,p-1,p)==1
+assert all(pow(7,(p-1)//t,p)!=1 for t in (2,5,17,41,193,p0))
+n = 2*(3**32+1)
+assert n-1 == 396601*9344505883 and gcd(396601,9344505883)==1
+assert n%3==2 and bin(n)[2:].count("0")==26
+```
+An element of multiplicative order m−1 modulo m forces m prime, since the elementary totient is strictly smaller for composite m. The exponent tests and small trial primes certify the asserted orders. No need to compute D or a gigantic permanent for this witness.
