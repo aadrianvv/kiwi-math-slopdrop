@@ -857,6 +857,7 @@
 ### Sharp standard log-Sobolev asymptotics for growing-color multislices
 
 - [Universal leading upper factor two and a matching entropy-balanced lower bound](probability/multislice-standard-log-sobolev-balanced-asymptotic.md). With swap rates 1/n the constant is asymptotic to 2 log m for logarithmically balanced profiles of m→∞ colors, with no count-growth restriction. The argument retains the full one-site entropy recursion under adaptive two-color protection. No exact claim for arbitrary fixed-color profiles or the modified inequality.
+- [Sharp sparse binary constant](probability/bernoulli-laplace-standard-log-sobolev-sparse.md). For every k/n→0 the leading coefficient is one times log(n/k) under the same rates 1/n. It uses occupied-site conditioning, rather than the balanced-profile argument.
 
 ### All Fermat exponents and projective curves in Hardy model spaces
 
