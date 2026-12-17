@@ -612,3 +612,7 @@
 ### Betsakos’s harmonic-measure gap under expansion
 
 [Research manuscript](analysis/betsakos-polarization-expansion-counterexample.md): a pair of small disks reverses both inequalities in the 2001 Conjecture 3 for polarization and circular symmetrization. For each fixed larger outer radius the asymptotic gap increases. Independent check passed; external review pending.
+
+### No Schwartz Riesz wavelet for the Hardy space
+
+[Research manuscript](analysis/hardy-schwartz-riesz-wavelet-cuntz-index.md): a Cuntz-algebra endpoint index rules out a dyadic Schwartz Riesz wavelet in the positive-frequency Hardy space, answering Seip’s question as stated in Bownik–Rzeszotnik Problem 2.2. No affine-dual hypothesis. This is separate from the unrestricted L² wavelet construction above. Independent check passed; external review pending.
