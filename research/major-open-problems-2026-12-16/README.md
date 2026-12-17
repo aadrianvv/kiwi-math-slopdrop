@@ -564,3 +564,7 @@
 ### Factorial bicliques in projective norm graphs
 
 [Research manuscript](extremal/projective-norm-graphs-factorial-bicliques.md): for fixed \(t\ge4\), the maximum common-neighbor count reaches \((t-1)!\) over every sufficiently large finite field, including characteristic two. The proof gives the labeled biclique asymptotic and the full limiting common-neighbor distribution. Independently checked in draft; external review pending.
+
+### Barker–Larman: classification for outer ellipsoids
+
+[Research manuscript](geometry/barker-larman-ellipsoid-general-inner.md): arbitrary prescribed inner bodies can fail to determine even planar outer ellipses. Classifies coincident data for all outer ellipsoid pairs and distinguishes the positive conclusion when the prescribed inner is itself ellipsoidal. Independent proof check passed; external review pending.
