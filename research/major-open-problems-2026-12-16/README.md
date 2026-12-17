@@ -77,3 +77,5 @@
 **A [finite endpoint-order reduction](sylvester-shaking-forest-two.md).** For fixed total endpoint degree $h$, the triangle-side coefficient test reduces to at most $3h$ positions, regardless of sample size. An exact finite certificate closes the full order-two test, including one derivative at each endpoint.
 
 **All one-endpoint orders via [Reimer's inequality](sylvester-shaking-reimer.md).** A Doob transform and disjoint occurrence prove every triangle-side coefficient comparison in which all endpoint derivatives come from one end. The terms involving both endpoints at general orders are not settled.
+
+**A local [tensor-product volume inequality for cube sections](slicing-tensor-local.md).** In fixed dimensions the inequality is strict, with a linear defect bound, when one factor is close to a parallelotope and the other stays away. The global inequality would imply sharp symmetric slicing; the local theorem does not.
