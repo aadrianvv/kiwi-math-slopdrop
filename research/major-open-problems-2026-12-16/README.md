@@ -656,3 +656,15 @@
 ### Optimal maximum degree for clairvoyant random-walk scheduling
 
 [Research manuscript](probability/clairvoyant-scheduling-subcubic-trees.md): constructs finite subcubic trees and finite planar cubic graphs on which two independent random walks can be fairly scheduled collision-free with positive probability. Degree at most two cannot work. The proof supplies a robust starting scale for the known multiscale scheme and documents the required transfers and source corrections. No claim for K4 or all subcubic graphs. Independent check passed; external review pending.
+
+### An even-midpoint counterexample for random-walk bridge distance
+
+[Research manuscript](probability/benjamini-izkovsky-kesten-bridge-distance-midpoint.md): stochastic domination fails on a fixed infinite bipartite abelian Cayley graph, even at an even midpoint. Includes an independently replayed exact integer certificate. Not a statement about maximal displacement asymptotics.
+
+### Attainment of the planar Makai–Hayman bass-note infimum
+
+[Research manuscript](analysis/makai-hayman-bass-note-attainment.md): a simply connected fixed-inradius planar domain attains the infimum of the Dirichlet spectral bottom. This is the existence part of the bass-note question, not the sharp value, shape or an assertion of an L² eigenfunction. Independent check passed.
+
+### A uniform fixed-lower-height advance on centered Gaussian differences
+
+[Research manuscript](algebra/gaussian-centered-differences-fixed-lower-height.md): after crediting Nistal for the original fixed-upper-height Stanley–Zanello conjecture, proves the separate eventual comparison for a fixed lower height and arbitrary upper aspect ratio. Independent check passed; no duplicate named solve counted.
