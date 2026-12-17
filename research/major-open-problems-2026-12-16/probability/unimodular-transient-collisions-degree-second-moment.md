@@ -1,6 +1,6 @@
 # Finite collisions on transient unimodular graphs without Green-function integrability
 
-Research checkpoint, 17 December 2026. Independent proof audit passed; the priority search remains provisional. This does not resolve the finite-*first*-degree-moment question.
+Research checkpoint, 17 December 2026. Independent proof audit passed; the priority search remains provisional. The [first-moment counterexample](unimodular-transient-infinite-collisions-canopy.md) shows that the finite-mean hypothesis alone does not suffice.
 
 **Theorem.** Let \((G,o)\) be a unimodular random connected locally finite simple rooted graph that is almost surely transient for simple random walk. If \(E[d(o)^2]<\infty\), then almost surely in \(G\), two independent simple random walks started anywhere have only finitely many exact simultaneous collisions, both in discrete time and in continuous time with unit total jump rate. Here a continuous collision means a visit to the diagonal of the two-particle process, or equivalently an entrance into equality; an interval of equality until the next jump counts once. No annealed moment of the Green function is required.
 
