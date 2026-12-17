@@ -1048,7 +1048,7 @@
 
 ### The Poisson online-MST limit exists
 
-- [Convergence and finite-control approximation](probability/aldous-angel-berestycki-poisson-online-mst-limit.md) prove the 2008 Poisson online-MST limit and continuity in the initial component proportions. The brackets give a way to approximate the value, not its numerical evaluation or a classical infinite-dimensional PDE. Independently checked in draft; external review pending. The [once-per-edge companion](probability/aldous-angel-berestycki-online-mst-model-equivalence.md) proves the original random-order optimal cost converges to the same constant, completing the convergence and model-equivalence parts of the question.
+- [Convergence and finite-control approximation](probability/aldous-angel-berestycki-poisson-online-mst-limit.md) prove the 2008 Poisson online-MST limit and continuity in the initial component proportions. The brackets give a way to approximate the value, not its numerical evaluation or a classical infinite-dimensional PDE. Independently checked in draft; external review pending. The [once-per-edge companion](probability/aldous-angel-berestycki-online-mst-model-equivalence.md) proves the original random-order optimal cost converges to the same constant, completing the convergence and model-equivalence parts of the question. [Explicit analytic bounds](probability/aldous-angel-berestycki-online-mst-analytic-brackets.md) put the common limit between 16/9 and 4(log 2)², narrowing the original interval without evaluating the constant.
 
 ### Aldous–Caputo gap for sparse random bounded-rank hypergraphs
 
