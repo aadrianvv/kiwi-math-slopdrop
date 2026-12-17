@@ -123,3 +123,5 @@
 **[Kalai's bound for large-degree high-girth graph polytopes](kalai/kalai-marker-stars.md).** An injective marked-star code and the local lemma prove the bound for all regular graphs of degree at least 64 and girth at least five, with no restriction on graph order. The more general criterion is expressed in terms of separated centres and private neighbors.
 
 **[Two extensions of the graphical Kalai methods](kalai/kalai-marker-exceptions.md).** The marker code now tolerates many nearby exceptional neighborhoods. Independently, [retained adjacent two-cuts](kalai/kalai-two-cut.md) preserve the bound under the stated piece-and-contraction hypotheses, without requiring bipartiteness.
+
+**[Exponential Riesz bases on generic convex triangulated boundaries in three dimensions](simple-spectrum/riesz-two-face-relay.md).** Every simplicial convex 3-polytope has an open dense set of realizations for which its surface measure has an exponential Riesz basis. The proof uses a two-face relay with a square Fourier reference and harmonic phase selection. It does not cover all exceptional realizations or polyhedra with arbitrary polygonal faces.
