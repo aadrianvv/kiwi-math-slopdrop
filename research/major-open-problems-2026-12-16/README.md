@@ -636,3 +636,5 @@
 ### The first Slepian-zero window is singular to Brownian bridge
 
 [Research manuscript](probability/slepian-first-zero-bridge-singularity.md): a logarithmic terminal sign statistic distinguishes the two path laws almost surely, answering both parts of Pitman–Tang Question 1.2 negatively. This is the first-zero window, not their different bridge embedding. Independent check passed; external review pending.
+
+[Hardy-space companion for integer dilations and finite multiwavelets](analysis/hardy-riesz-integer-multiwavelets-cuntz-index.md): the endpoint obstruction also rules out these systems in the stated integer-base regime. Same research package; no claim for arbitrary real dilations. Independent check passed.
