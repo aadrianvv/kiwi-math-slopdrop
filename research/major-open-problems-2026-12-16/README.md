@@ -2,6 +2,8 @@
 
 16 December 2026. These are proof drafts with the scopes below, not changes to the main catalogue or its rankings. Correctness checks and literature priority are separate.
 
+- **[Kechris–Wolman invariant uniformization separates](logic/invariant-uniformization-compact-cores.md).** Every non-Archimedean Polish group action admits countable invariant selections for invariant Borel relations with nonempty $K_\sigma$ sections. The standard non-essentially-countable relation $E_0^{\mathbb N}$ has this property but fails both large-section principles, refuting the $K_\sigma$ equivalence of Conjecture 1.15. Both parts of Problem 5.3 for $E_1$ have negative answers. No general characterization of the measure and category properties is asserted.
+
 - **[Exact extremizers at every fixed covering number](extremal/frankl-fixed-templates.md).** For fixed $t$, large uniformity $k$ and $n\ge C_t k^{t+1}$, an effective finite list of templates independent of $k,n$ gives the exact maximum and every maximum-size intersecting family with covering number at least $t+1$. The same method gives an eventual degree-$t$ polynomial for the maximum number of minimum covers. This does not claim the original conjectured second coefficient, which has counterexamples.
 
 - **[Speyer’s 2005 mixed-pencil realizability question](tropical/tropical-speyer-mixed-pencils.md).** The squarefree coefficient valuations of an arbitrary positive definite determinant pencil are realized by an explicitly constructed linear space over the original Laurent field. Cauchy–Binet prevents valuation cancellation, and generic column mixing gives one matrix for every coefficient. A labelled-copy version covers all coefficients, including zeros for positive semidefinite pencils.
