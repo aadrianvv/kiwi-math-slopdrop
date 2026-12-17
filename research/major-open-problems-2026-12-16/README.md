@@ -863,3 +863,7 @@
 
 - [Bounded nondegenerate lifts in a common Blaschke model space](analysis/dyakonov-fermat-real-schottky.md). Extends Ferudun’s cubic witness to all higher exponents and, via real Schottky uniformization and a real cover, to any smooth complex projective curve. Higher Fermat spectra are Cantor, arclength-null, and positive capacity; Garcia’s small-spectrum nonexistence regime and the exact cubic prior are credited.
 - [A single Blaschke model space for any countable collection](analysis/dyakonov-fermat-one-model-space.md). A common space hosts all Fermat exponents at once, or any chosen countable family of smooth projective curves, with spectrum confined to a prescribed open arc and of zero arclength.
+
+### Polish Feller realizations of reversible heat-kernel limits
+
+- [Intrinsic heat-row quotient with joint stochastic continuity](probability/aldous-markov-limit-polish-feller.md). Represents the same sampled density arrays on a fully supported Polish space, with strong Feller continuity at positive times and joint weak continuity at time zero. Answers the representation form of Aldous’s 2018 question; preserving every invisible original label can fail, and no càdlàg or locally compact C₀ claim is made.
