@@ -694,3 +694,7 @@
 ### Almost additivity of Z₂-genus across a two-vertex amalgamation
 
 [Research manuscript](topology/hanani-tutte-two-amalgamation.md): proves Schaefer–Štefankovič’s orientable ±1 question for arbitrary two-vertex amalgamations and proves Euler Z₂-genus superadditivity, with the known upper allowance of two. It removes the former component-count defect. It does not settle the general higher-genus Hanani–Tutte problem. Independent proof check passed; external review pending.
+
+### Two logarithmic Szegő questions for Hermitian band Toeplitz matrices
+
+[Research manuscript](analysis/bgs-logarithmic-szego-syndetic.md): proves convergence along bounded-gap sizes for every sign-changing Hermitian band symbol (Böttcher–Grudsky–Schwartz Problem 1.1), and gives a nonsingular arithmetic-progression counterexample to Problem 3.5. The proof permits multiple roots. Independent check passed; external review pending.
