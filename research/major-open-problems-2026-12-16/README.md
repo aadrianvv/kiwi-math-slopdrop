@@ -628,3 +628,7 @@
 ### Attainment of Bishop’s fixed-inradius harmonic-measure exponent
 
 [Research manuscript](analysis/bishop-fixed-inradius-extremizer.md): proves an extremal simply connected domain of inradius one exists, via simultaneous finite escape tests and pointed kernel compactness. No numerical value or geometric characterization of the extremizer is claimed. Independent check passed; external review pending.
+
+### Complete and reduced polytopes with at most d+2 vertices
+
+[Research manuscript](geometry/complete-reduced-polytope-contact-criterion.md): the complete-and-reduced implication holds for all full-dimensional pyramids and for all polytopes with at most d+2 vertices, for every gauge in the stated class. Gives a contact criterion and credits the prior reducedness characterization. The general question remains open. Independent check passed; external review pending.
