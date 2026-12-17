@@ -977,3 +977,7 @@
 ### Absolute continuity of Galton–Watson conductance
 
 - [Lyons–Pemantle–Peres Question 4.1](probability/galton-watson-conductance-absolute-continuity.md) and [removal of the offspring-moment condition](probability/galton-watson-conductance-no-moment.md). Unit-edge conductance and resistance conditioned on survival are absolutely continuous for every nonconstant locally finite supercritical offspring law. Perlin's bounded-density theorem for bounded offspring always at least two is credited; no boundedness of the general density is claimed. Independently checked in draft; external review pending.
+
+### Sharp reverse mixed volumes with two arbitrary bodies
+
+- [The Hug–Schneider bound for two arbitrary bodies and Euclidean ball slots](geometry/hug-schneider-two-arbitrary-mixed-volume.md). A Gaussian covariance interpolation gives the sharp constant and equality exactly for orthogonal direction spaces. Segment projection gives the same sharp mixed bound with arbitrary repeated zonoid blocks. No result for three or more arbitrary bodies is asserted. Independently checked in draft; external review pending.
