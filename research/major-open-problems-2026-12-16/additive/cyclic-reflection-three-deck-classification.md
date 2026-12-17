@@ -153,3 +153,7 @@ Both the full bit-mask enumeration and a separate binary-necklace generator repr
 See the [all-finite-abelian classification](finite-abelian-reflection-three-deck.md) for the noncyclic cases.
 
 [Domina–Ceriotti (2026), §III.A](https://doi.org/10.1063/5.0354408) study the same reflected data for cyclic groups, with collisions through the seventh deck in selected larger orders, rather than a classification of when order three suffices. The selector lemma is a direct proof in this setting of a known implication: every selector is self-complementary by first-coordinate flip, and [Jan Simon, *Reconstructing Colourings of Finite Groups* (2017), Corollary 3.4](https://publications.rwth-aachen.de/record/698365/files/698365.pdf#page=108) proves that equal second decks then give equal ordinary third decks. The contribution here is its use with the chiral-fiber criterion and the complete third-order classification.
+
+[Edidin–Katz, *The reflection invariant bispectrum*, Theorem 2.6 and Proposition 3.1](https://arxiv.org/abs/2408.09599v4) prove generic reconstruction of real or complex cyclic signals with these invariants. Generic signal recovery does not give the present universal finite-subset classification; their Example 4.5 in particular gives nongeneric real-signal collisions in order five.
+
+See also the [infinite abelian classification](infinite-abelian-reflection-three-deck.md).
