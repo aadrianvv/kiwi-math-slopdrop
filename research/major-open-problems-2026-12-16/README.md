@@ -1036,8 +1036,12 @@
 
 ### Aldous–Yu Euler tours: local laws and cube excursions
 
-- [Determinantal local successor probabilities and short excursions](probability/aldous-yu-euler-tour-local-law-cube.md) give the microscopic torus law in every dimension and a universal Poisson limit for length-two excursions on high-degree vertex-transitive graphs. In the cube, conditional on no length-two excursion the shortest length grows at least linearly in the dimension with high probability. No torus no-mesoscopic theorem or macroscopic law is claimed. Independently checked in draft; external review pending.
+- [Determinantal local successor probabilities and short excursions](probability/aldous-yu-euler-tour-local-law-cube.md) give the microscopic torus law in every dimension and a universal Poisson limit for length-two excursions on high-degree vertex-transitive graphs. In the cube, conditional on no length-two excursion the shortest length grows at least linearly in the dimension with high probability. No torus no-mesoscopic theorem or macroscopic law is claimed. Independently checked in draft; external review pending. The [stronger cube companion](probability/aldous-yu-hamming-cube-log-shortest.md) determines the exact logarithmic law: the shortest excursion is two with limiting probability 1−e^−1, and otherwise has length 2^(D−o_P(D)). No constant-factor scale is claimed.
 
 ### All-order Mahler-measure asymptotics for Deninger's degenerate example
 
 - [The period-six half-integer expansion](additive/condon-deninger-mahler-degenerate-asymptotics.md) proves Condon's predicted n^−3/2 term and exhibits a nonzero n^−5/2 coefficient, contrary to the tentative faster-than-any-power remainder. The proof cancels oscillatory and evanescent fold endpoint terms and handles the polylogarithm resonance. This is the stated Deninger polynomial, not a general bivariate expansion. Independently checked in draft; external review pending.
+
+### Blaschke dilatation with infinitely many Stolz-angle zeros despite a boundary derivative
+
+- [A harmonic disk homeomorphism answering the 2010/12 question negatively](analysis/bshouty-lyzzaik-weitsman-stolz-zeros-counterexample.md) has a finite nonzero boundary derivative and pure Blaschke dilatation with infinitely many radial zeros approaching that point. The proof excludes any singular inner factor. Independently checked in draft; external review pending.
