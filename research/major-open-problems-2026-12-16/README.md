@@ -207,3 +207,5 @@
 **[CSP dichotomy for transitive finite slots over pure equality](thomas/csp-equality-slots.md).** A model-complete core with a full row-permutation action and independent transitive finite slot actions is classified, without requiring the row equivalence to be named. This is not a classification of arbitrary finite covers.
 
 **[Quadratic cogirth for a spanning parallel-pair core](stanley/stanley-parallel-core.md).** A spanning paired restriction of cogirth at least (512(r+1)^2) suffices for the first differences to form an O-sequence and for Stanley's prediction to hold. The remaining elements are arbitrary; the paired-core assumption is essential to this proof.
+
+**[Curvature rigidity at arbitrary fixed treewidth](doubling/doubling-square-colour-cover.md).** A two-colouring at graph distance two gives a tree cover preserving every edge's transport costs. Nonnegative curvature then forces uniformly bounded spheres, a path/ray/line/cycle coarse shape, volume doubling and rootwise diffusive displacement. This extends the series-parallel lane to all fixed treewidth, including coarse fixed treewidth; the unrestricted conjecture remains open.
