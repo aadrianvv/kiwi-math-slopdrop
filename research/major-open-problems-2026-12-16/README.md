@@ -1021,3 +1021,7 @@
 ### A counterexample to the original Bergman Carathéodory formulation
 
 - [A linear multiplier contraction which is not a limit of inner divisors](analysis/hedenmalm-bergman-caratheodory-counterexample.md) answers Hedenmalm's original conjecture negatively. The multiplier norm and the stronger positive-harmonic condition have no universal multiplicative comparison. Shimorin's later positive result assumes that stronger condition and is not contradicted. Independently checked in draft; external review pending.
+
+### Sharp Bayesian Laplacian observation windows on paths
+
+- [Posterior gap thresholds and a limiting resistance interface](probability/aldous-bayesian-path-laplacian-threshold.md). On a unit path the gap ratio transitions at log log n + log log log n. For bounded conductances the resistance weak limit determines the fixed-index spectrum; at a single nondegenerate conductance minimum the critical window has a different secondary logarithm and a localized interface. Known path support and normalized Gamma posterior are explicit; no all-graph theorem. Independently checked in draft; external review pending.
