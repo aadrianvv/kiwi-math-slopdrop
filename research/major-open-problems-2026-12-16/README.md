@@ -996,7 +996,7 @@
 
 ### Gap trees and two uncrossed edges in generalized twisted drawings
 
-- [Exact radial-signature classification](discrete/generalized-twisted-gap-trees.md). Every possible signature, with the angular order and seam fixed, comes from a separable gap permutation whose reduced tree has no adjacent nonleaf children. The converse is proved using local rotation systems. A [companion](discrete/generalized-twisted-two-uncrossed.md) proves the Harborth–Mengersen two-uncrossed-edges property throughout this subclass, not for arbitrary crossing-maximizing drawings. Independently checked in draft; external review pending.
+- [Exact radial-signature classification](discrete/generalized-twisted-gap-trees.md). Every possible signature, with the angular order and seam fixed, comes from a separable gap permutation whose reduced tree has no adjacent nonleaf children. The converse is proved using local rotation systems. A [companion](discrete/generalized-twisted-two-uncrossed.md) proves the Harborth–Mengersen two-uncrossed-edges property throughout this subclass, not for arbitrary crossing-maximizing drawings. Independently checked in draft; external review pending. The [Hamiltonian companion](discrete/generalized-twisted-hamiltonian-even.md) gives a plane Hamiltonian cycle also for every even order, resolving the Aichholzer–García–Tejel–Vogtenhuber–Weinberger conjecture for generalized twisted drawings, not the unrestricted Rafla conjecture.
 
 ### Leading real Waring rank of ternary monomials
 
