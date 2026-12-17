@@ -144,6 +144,8 @@
 
 **[The zero-sum representation-filter problem of Kiss and Sándor](erdos-turan/et-kiss-sandor.md).** Dilating Sidon centers before adding random digits gives a carry-free counterexample to the proposed $3/2$-power lower bound. No power greater than one can hold, matching the prior linear lower bound at the level of powers. This does not settle Erdős–Turán on additive bases.
 
+**[Additive multiplicity and finite algebraic approximation](erdos-turan/et-expansion-width.md).** For an order-two basis, the maximal ordered count in a prefix times the logarithm of its expansion complexity is bounded below by a constant times the logarithm of the prefix length. More generally, bounded ordered multiplicity and positive-power growth force polynomial expansion complexity of every convolution power. This excludes low-complexity counterexamples, not arbitrary additive bases.
+
 **[Moving Fourier tests under a bounded pair-sum cap](erdos-turan/et-palm-profile.md).** Finite rooted clusters give a uniform spectral lower bound for tight coefficient profiles with moving frequencies, and hence exclude bounded-budget linear prediction for a hypothetical bounded-representation basis. They do not prove that such a basis would admit a predictor.
 
 **[Flat-floor monotonicity for homothetic frusta in every dimension](sylvester-floor-homothetic-all-d.md).** Increasing the top-to-floor homothety ratio strictly increases the all-exposed probability for every sample size at least two. A single radial quantile map preserves every exposed label for every finite subconfiguration. The arbitrary-ceiling result still applies only in the plane.
