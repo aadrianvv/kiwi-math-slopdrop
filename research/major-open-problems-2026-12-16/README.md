@@ -852,3 +852,7 @@
 ### Exact order-three classification for nonnegative-matrix function preservers
 
 - [Scalar inequalities and four sparse test families](analysis/loewy-london-order-three-preservers.md). Answers the order-three case of the Loewy–London preserver problem for polynomials and entire functions, including repeated and reducible spectra. The earlier order-two classification and Hwang–Kim’s distinct spectral-realization result are credited. Higher orders are not claimed.
+
+### Sharp standard log-Sobolev asymptotics for growing-color multislices
+
+- [Universal leading upper factor two and a matching entropy-balanced lower bound](probability/multislice-standard-log-sobolev-balanced-asymptotic.md). With swap rates 1/n the constant is asymptotic to 2 log m for logarithmically balanced profiles of m→∞ colors, with no count-growth restriction. The argument retains the full one-site entropy recursion under adaptive two-color protection. No exact claim for arbitrary fixed-color profiles or the modified inequality.
