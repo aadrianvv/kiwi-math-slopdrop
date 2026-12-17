@@ -2,6 +2,8 @@
 
 16 December 2026. These are proof drafts with the scopes below, not changes to the main catalogue or its rankings. Correctness checks and literature priority are separate.
 
+- **[Meckes monotonicity fails even for unconditional bodies](sylvester/sylvester-symmetric-inclusion.md).** Expected simplex volume can decrease under inclusion in every dimension $d\ge4$, including [exact dimension-four and -five constructions](sylvester/sylvester-symmetric-inclusion-45.md). The optimal reversal factor grows exponentially even in the unconditional class. A [companion](sylvester/sylvester-inclusion-exponential-rate.md) proves the exponential rate exists and equals a covariance-determinant variational rate for unrestricted, symmetric and unconditional bodies; its numerical optimum is not evaluated, and unrestricted exponential growth was already known.
+
 - **[A dimension-three barrier for balanced odd-torsion constructions](topology/linial-meshulam-intrinsic-3d-odd-barrier.md).** No fixed tetrahedral motif with a balanced private-facet support can detect odd primary torsion by the protected-motif method, even without the coloring or cone assumptions. The deterministic bound is sharp for 3-torsion at excess one. This rules out a route to odd torsion in dimension three, not odd torsion itself.
 
 - **[Simultaneous optimal symmetric and exterior squares in every sufficiently large degree](algebra/kronecker-refined-hstz.md).** Establishes the sufficiently-large-degree form of Bessenrodt–Bowman Conjecture 10.3: for each such degree one self-conjugate source works optimally in both flip signs, simultaneously for every target. It leaves the remaining finite degrees unverified and is distinct from ordinary universal tensor-square support.
