@@ -766,3 +766,7 @@
 ### Nakajima-type rigidity for rational support functions
 
 [Research manuscript](geometry/nakajima-rational-support-function-brightness.md): proves ball rigidity for constant-width bodies with C² rational spherical support functions under the stated constant projection-intrinsic-volume data. It includes the hyperplane-brightness case, not arbitrary smooth supports. Independent check passed; external review pending.
+
+### Exact connected Tomescu extremizers in a range of connectivities
+
+[Research manuscript](graph/tomescu-connected-exact-extremizers.md): gives the unique eventual extremizing type for the original k-color problem throughout the stated connectivity interval. The later q-color asymptotic transfer is not counted here; the remaining exact connectivity ranges are open. Independent check passed; external review pending.
