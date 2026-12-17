@@ -1017,3 +1017,7 @@
 ### Cyclotomic obstructions to near-factorizations of finite groups
 
 - [Quadratic reciprocity on quotient Fourier orbits](algebra/near-factorization-quadratic-reciprocity.md) excludes every noncyclic abelian group of exponent dividing 8, 10, or 12 and gives congruence obstructions from large abelian quotients for general groups. Prior low-exponent and small-order exclusions are credited. The unrestricted near-factorization problem remains open. Independently checked in draft; external review pending.
+
+### A counterexample to the original Bergman Carathéodory formulation
+
+- [A linear multiplier contraction which is not a limit of inner divisors](analysis/hedenmalm-bergman-caratheodory-counterexample.md) answers Hedenmalm's original conjecture negatively. The multiplier norm and the stronger positive-harmonic condition have no universal multiplicative comparison. Shimorin's later positive result assumes that stronger condition and is not contradicted. Independently checked in draft; external review pending.
