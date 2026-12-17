@@ -150,6 +150,8 @@
 
 **[Dense infinite sets with at most three representations](erdos-turan/et-three-representation-exponent.md).** A $B_2[3]$ sequence has counting function $x^{\sqrt{12}-3+o(1)}$ for every large cutoff. Small guarded digit chunks and a divisor estimate pay for a missing random rank test. This improves the inherited density exponent, not the separate basis or three-term coverage questions.
 
+**[Dense infinite sets with bounded representations, general multiplicity](erdos-turan/et-all-g-random-tails.md).** Disjoint random tails give a uniform density exponent $1/2-3/(16g)+O(g^{-2})$, versus $g/(2g+1)$, improving the earlier bounds for $g\ge5$ on the density-only question. The $g=3$ construction remains stronger at small multiplicities. Neither result proves the additive-basis conjecture.
+
 **[Moving Fourier tests under a bounded pair-sum cap](erdos-turan/et-palm-profile.md).** Finite rooted clusters give a uniform spectral lower bound for tight coefficient profiles with moving frequencies, and hence exclude bounded-budget linear prediction for a hypothetical bounded-representation basis. They do not prove that such a basis would admit a predictor.
 
 **[Flat-floor monotonicity for homothetic frusta in every dimension](sylvester-floor-homothetic-all-d.md).** Increasing the top-to-floor homothety ratio strictly increases the all-exposed probability for every sample size at least two. A single radial quantile map preserves every exposed label for every finite subconfiguration. The arbitrary-ceiling result still applies only in the plane.
