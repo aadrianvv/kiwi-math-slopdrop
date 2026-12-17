@@ -1025,3 +1025,7 @@
 ### Sharp Bayesian Laplacian observation windows on paths
 
 - [Posterior gap thresholds and a limiting resistance interface](probability/aldous-bayesian-path-laplacian-threshold.md). On a unit path the gap ratio transitions at log log n + log log log n. For bounded conductances the resistance weak limit determines the fixed-index spectrum; at a single nondegenerate conductance minimum the critical window has a different secondary logarithm and a localized interface. Known path support and normalized Gamma posterior are explicit; no all-graph theorem. Independently checked in draft; external review pending.
+
+### The next random-walk Sylvester size is not distribution-free
+
+- [Exact conditional nonvertex law for d+3 consecutive points](probability/sylvester-walk-next-size-nonuniversality.md). The law is controlled by one planar Gale-configuration statistic whose possible values are determined. Convex-position probability is nonuniversal already for smooth compactly supported i.i.d. increments in every d≥2. The established d+2 theorem and universal expectations are untouched. Independently checked in draft; external review pending.
