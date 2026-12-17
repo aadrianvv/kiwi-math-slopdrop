@@ -916,7 +916,8 @@
 ### Aldous–Diaconis Conjecture 11: the mean is right, the variance is not
 
 - [The exact mean of a single central patience-sorting pile](probability/patience-sorting-central-pile-mean.md). For i/√n→α∈(0,2), the mean is α log(2/α)√n+o(√n), as conjectured in 1999. Also c(i)~i/2 for the fixed-pile constants.
-- [The conjectured o(√n) variance bound is false](probability/patience-sorting-central-pile-variance.md). At every such α the variance is at least c(α)√n via retained independent order bits with unchanged final tops. This leaves an upper variance bound, a fluctuation law, and the weaker normalized L¹ shape open.
+- [The conjectured o(√n) variance bound is false](probability/patience-sorting-central-pile-variance.md). At every such α the variance is at least c(α)√n via retained independent order bits with unchanged final tops. This leaves the variance scale and fluctuation law open.
+- [The normalized central pile converges in L²](probability/patience-sorting-central-pile-law-large-numbers.md). Answers the distinct 1993 Aldous–Diaconis L¹ conjecture with the stronger L² limit, using decorrelation of two space-like Plancherel edge windows. Thus variance is o(n), compatible with the Ω(√n) lower bound.
 
 ### Riesz capacity is continuous in the exponent on thick compact sets
 
