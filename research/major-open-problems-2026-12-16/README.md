@@ -897,3 +897,11 @@
 ### Sharp Helly bounds after deleting affine sublattices
 
 - [Bipartite midpoint graphs replace the multicolor Ramsey bound](geometry/helly-lattice-differences-bipartite.md). An upper bound 2^(d+k) after deleting k affine sublattices of Z^d, asymptotically attained for fixed k and d→∞. The exact universal maximum for one deletion is 2^(d+1)−2, with a central-symmetry equality condition. No claim of the exact maximum for all finite d,k.
+
+### Pointwise continuity for positive-definite coset marginals
+
+- [Every coset, on any locally compact abelian group](analysis/borisov-ppd-all-coset-marginals.md). Answers Borisov’s 1999 almost-everywhere-versus-everywhere question, under only integrability on the averaging subgroup. The nonnegative positive-definite coset average is uniformly continuous, and the shifted restrictions vary continuously in L¹.
+
+### Gaussian operations need not preserve extreme positive-definite rays
+
+- [The triangle’s Gaussian smoothing is extreme, but their product is not](analysis/jaming-matolcsi-revesz-extreme-gaussian-operations.md). Answers the exact Gaussian example and both operation-closure questions of Jaming–Matolcsi–Révész (2009). This does not resolve Borisov’s separate strict-positivity extreme-ray question.
