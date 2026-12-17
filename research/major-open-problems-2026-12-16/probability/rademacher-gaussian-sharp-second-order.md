@@ -13,6 +13,8 @@ Thus near-sharp large-threshold tails concentrate their variance on asymptotical
 
 ## 1. Localizing any array whose tail exceeds the Gaussian
 
+The fixed tilt at the threshold and bounded-variation Berry–Esseen comparison below also appear in [Pinelis, §2](https://arxiv.org/pdf/1007.2137). We use them first to restrict the arrays, then replace the one-sided comparison by a band-limited majorant.
+
 We may assume \(a_i\ge0\). Put \(S=\sum_i a_i\varepsilon_i\), \(u_i=x a_i\), \(F(u)=u^2/2-\log\cosh u\), and \(D=\sum_i F(u_i)\ge0\). Under exponential tilt at \(x\), denoted by \(\mathbb P_x\), the signs remain independent with means \(\tanh u_i\). Write \(\mu=\sum_i a_i\tanh u_i\le x\) and \(\sigma^2=\sum_i a_i^2\operatorname{sech}^2 u_i\le1\). With \(J_x(t)=e^{-x t}\mathbf1_{\{t\ge0\}}\),
 \[
  \mathbb P(S\ge x)=e^{-x^2/2-D}\,\mathbb E_x[J_x(S-x)] . \tag{3}
