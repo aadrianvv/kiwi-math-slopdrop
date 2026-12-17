@@ -1032,7 +1032,7 @@
 
 ### Nonsurjective quartic sphere embeddings into Hilbert-valued L⁴
 
-- [Every such sphere isometry extends linearly, without assuming onto](analysis/quartic-sphere-embeddings-into-l4.md). The binary quadratic rank-one argument gives a finite-dimensional positive-semidefinite square criterion and excludes even nonlinear sphere embeddings of real 2-by-2 Schatten-4 into these targets. This concerns embeddings, not the already solved surjective Tingley problem or other exponents. Independently checked in draft; external review pending.
+- [Every such sphere isometry extends linearly, without assuming onto](analysis/quartic-sphere-embeddings-into-l4.md). The binary quadratic rank-one argument gives a finite-dimensional positive-semidefinite square criterion and excludes even nonlinear sphere embeddings of real 2-by-2 Schatten-4 into these targets. This concerns embeddings, not the already solved surjective Tingley problem or other exponents. Independently checked in draft; external review pending. The [finite-dimensional polynomial-norm theorem](analysis/sphere-embeddings-polynomial-norms.md) removes the quartic and L⁴ assumptions: any two polynomial norms, even with different powers, admit only linear sphere embeddings when the target is finite dimensional.
 
 ### Aldous–Yu Euler tours: local laws and cube excursions
 
@@ -1045,3 +1045,7 @@
 ### Blaschke dilatation with infinitely many Stolz-angle zeros despite a boundary derivative
 
 - [A harmonic disk homeomorphism answering the 2010/12 question negatively](analysis/bshouty-lyzzaik-weitsman-stolz-zeros-counterexample.md) has a finite nonzero boundary derivative and pure Blaschke dilatation with infinitely many radial zeros approaching that point. The proof excludes any singular inner factor. Independently checked in draft; external review pending.
+
+### The Poisson online-MST limit exists
+
+- [Convergence and finite-control approximation](probability/aldous-angel-berestycki-poisson-online-mst-limit.md) prove the 2008 Poisson online-MST limit and continuity in the initial component proportions. The brackets give a way to approximate the value, not its numerical evaluation or a classical infinite-dimensional PDE. Independently checked in draft; external review pending.
