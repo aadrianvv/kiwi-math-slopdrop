@@ -716,3 +716,7 @@
 ### Eventual stable Kneser chromatic numbers reduce to bounded cores
 
 [Research manuscript](extremal/meunier-stable-kneser-cycle-line-reduction.md): proves eventual equality of cyclic and linear stability at fixed parameters, gives an exact computable bounded-core deficit, and derives new stated cases of Meunier’s conjecture. The broader host result handles bounded-degree forbidden pairs. It does not assert the unrestricted Meunier formula. All sections independently checked; external review pending.
+
+### Martio M-domains with zero-dimensional boundary
+
+[Research manuscript](analysis/martio-m-domain-zero-dimensional-cantor.md): constructs zero-dimensional boundaries of M-domains in every dimension at least two, answering the stated positivity question negatively. The proof gives an exact threshold in the stated binary Cantor family, treating every boundary point and approaching continuum. Independent proof check passed; external review pending.
