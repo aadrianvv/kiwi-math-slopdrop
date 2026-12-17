@@ -164,6 +164,8 @@
 
 **[Dense infinite sets with bounded representations, general multiplicity](erdos-turan/et-all-g-random-tails.md).** Disjoint random tails give a uniform density exponent $1/2-3/(16g)+O(g^{-2})$, versus $g/(2g+1)$, improving the earlier bounds for $g\ge5$ on the density-only question. The $g=3$ construction remains stronger at small multiplicities. Neither result proves the additive-basis conjecture.
 
+**[Universal mixed-load obstruction and averaged factorial tails](erdos-turan/et-universal-mixed.md).** One sparse old set forces logarithmic-over-loglog mixed load against every large low-energy candidate, matching the order in Astronage's finite extension bound. A thin asymptotic basis can realize this obstruction while its self-load has a bounded averaged factorial tail. This is not a lower bound for all individual bases.
+
 **[Moving Fourier tests under a bounded pair-sum cap](erdos-turan/et-palm-profile.md).** Finite rooted clusters give a uniform spectral lower bound for tight coefficient profiles with moving frequencies, and hence exclude bounded-budget linear prediction for a hypothetical bounded-representation basis. They do not prove that such a basis would admit a predictor.
 
 **[Flat-floor monotonicity for homothetic frusta in every dimension](sylvester-floor-homothetic-all-d.md).** Increasing the top-to-floor homothety ratio strictly increases the all-exposed probability for every sample size at least two. A single radial quantile map preserves every exposed label for every finite subconfiguration. The arbitrary-ceiling result still applies only in the plane.
