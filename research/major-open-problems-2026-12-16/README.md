@@ -1013,3 +1013,7 @@
 ### Sharp Sidon set-system asymptotics by simplex factorization
 
 - [Reconstructing two affine-independent summands from their ordinary sumset](additive/sidon-set-systems-simplex-reconstruction.md) yields the sharp asymptotic for every fixed k≥3 and the stronger deletion theorem for arbitrary translation-class representatives. It replaces the invalid step in the earlier withdrawn proof; no higher-fold factorization is claimed. The [random-family companion](additive/sidon-set-systems-random-exact-profile.md) gives the exact fixed-density profile. Independently checked in draft; external review pending.
+
+### Cyclotomic obstructions to near-factorizations of finite groups
+
+- [Quadratic reciprocity on quotient Fourier orbits](algebra/near-factorization-quadratic-reciprocity.md) excludes every noncyclic abelian group of exponent dividing 8, 10, or 12 and gives congruence obstructions from large abelian quotients for general groups. Prior low-exponent and small-order exclusions are credited. The unrestricted near-factorization problem remains open. Independently checked in draft; external review pending.
