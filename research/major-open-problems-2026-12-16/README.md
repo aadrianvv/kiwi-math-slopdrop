@@ -698,3 +698,7 @@
 ### Two logarithmic Szegő questions for Hermitian band Toeplitz matrices
 
 [Research manuscript](analysis/bgs-logarithmic-szego-syndetic.md): proves convergence along bounded-gap sizes for every sign-changing Hermitian band symbol (Böttcher–Grudsky–Schwartz Problem 1.1), and gives a nonsingular arithmetic-progression counterexample to Problem 3.5. The proof permits multiple roots. Independent check passed; external review pending.
+
+### Freyer–Henk’s lattice-count dilation conjecture
+
+[Research manuscript](geometry/freyer-henk-dilation-counterexamples.md): refutes the proposed factor for symmetric convex bodies in every stated dimension and dilation order at least two, and proves that 13 is the sharp factor for doubling in the plane. Not the separate discrete Meyer conjecture. Independent check passed; external review pending.
