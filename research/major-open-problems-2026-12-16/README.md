@@ -778,3 +778,7 @@
 [Hilbert-block Petty and Karasev companion](geometry/petty-karasev-hilbert-block-graph-spectra.md): complementary graph spectra give equilateral sets in explicit two-block dimensions, including infinite families outside the cited Lin condition. This is a construction for stated dimensions, not the general two-block question. Independently checked; grouped with the Petty campaign.
 
 [Real isometries and a Plücker test for codimension-two normal compression](analysis/normal-compression-real-isometry-and-plucker-test.md): the classification can be realized over real isometries in the source eigenbasis. The companion also gives a projective-weight test, with separate real and complex rank conditions. Independently checked; same compression research package.
+
+### Degree-free endpoint bound for Borcea’s variance problem
+
+[Research manuscript](analysis/borcea-variance-log-free-analytic-capacity.md): proves an absolute degree-independent constant times σ₁ for the directed zero-to-critical-point distance, and the sharp order in degree for 0<p<1. The proof uses a weak analytic-capacity estimate to avoid the logarithmic loss. The conjectured normalized constant one remains open in the stated intermediate range. Independent check passed; external review pending.
