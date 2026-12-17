@@ -893,3 +893,7 @@
 
 - [Every nontrivial uniform grid refinement of a Cohen–Macaulay cubical complex](algebra/adin-grid-refinement-nonnegative.md). The refined long Adin h-vector is nonnegative without assuming positivity before subdivision. This strengthens the known eventual-positivity statement for iterated bisection. The original, unsubdivided conjecture is not claimed.
 - [Unsubdivided positivity under acyclic midplane intersections](algebra/adin-cubical-acyclic-midplane-intersections.md). A second partial answer via the Cohen–Macaulay simplicial poset of intersection components. The explicit scope includes nonshellable non-CAT(0) complexes, but not every CM cubical complex; the direct CAT(0) consequence of earlier crossing results is credited.
+
+### Sharp Helly bounds after deleting affine sublattices
+
+- [Bipartite midpoint graphs replace the multicolor Ramsey bound](geometry/helly-lattice-differences-bipartite.md). An upper bound 2^(d+k) after deleting k affine sublattices of Z^d, asymptotically attained for fixed k and d→∞. The exact universal maximum for one deletion is 2^(d+1)−2, with a central-symmetry equality condition. No claim of the exact maximum for all finite d,k.
