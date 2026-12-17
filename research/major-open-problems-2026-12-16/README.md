@@ -213,3 +213,7 @@
 **[All rational angular thresholds, including exact endpoint ties](thomas/csp-circle-covers.md).** Finite cyclic covers of dense circles have a CSP dichotomy for every finite-signature first-order reduct. This covers any finite rational angular thresholds on the rational or real circle, with arbitrary endpoint conventions or exact distances. The companion no-ties theorem does not by itself cover these languages.
 
 **[Finite-breakpoint rigidity for one-profile random tetrahedra](sylvester/sylvester-radial-extremal-curvature.md).** Every local maximizer in the triangular-base radial-profile family is piecewise affine with finitely many breakpoints, even if the original admissible profiles have infinite endpoint slope. It does not bound the number of breakpoints or prove tetrahedral extremality.
+
+**[All first-order reducts of the ordered random uniform hypergraph](thomas/csp-ordered-random-hypergraph-unnamed.md).** For every uniformity at least three, the CSP is polynomial time or NP-complete, with no order or edge predicates assumed definable by primitive-positive formulas. Finite signed actions remove the order hypothesis. This subsumes the order-named case; the unrestricted infinite-domain dichotomy remains open.
+
+**[Core reduction for transitive finite-slot bundles](thomas/csp-equality-slots-reduction.md).** The finite-slot classification now applies to every finite-signature template preserved by the wreath action, without assuming the original template is a core or that its automorphisms preserve rows.
