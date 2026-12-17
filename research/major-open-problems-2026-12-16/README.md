@@ -470,3 +470,6 @@
 
 
 **[Closed-coset Helly finiteness for compact and almost-connected groups](algebra/helly-profinite-prufer-rank.md).** Profinite groups have finite closed-coset Helly number exactly when their topological Prüfer rank is finite, with exact value one plus rank for pro-p groups. This classifies compact groups using their connected dimension and component-group rank and almost-connected locally compact groups using amenability and their maximal compact subgroup. It does not address arbitrary disconnected locally compact groups.
+
+
+**[Exact local stability threshold for every finite Blaschke product](analysis/brezis-blaschke-sharp-local-threshold.md).** In the uniform topology every finite Blaschke product locally minimizes the critical fractional circle energy exactly for 1<p≤8. The endpoint has two additional Hessian null modes and a true quartic gap modulo nearby Blaschke products. A harmonic fiber trace transfers the nonlinear calculation from degree one to all degrees. The remaining global minimization problem for p>4 is not claimed here.
