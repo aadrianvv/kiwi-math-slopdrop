@@ -71,3 +71,5 @@
 **All sample sizes with [zero or one endpoint derivative](sylvester-shaking-forest.md).** A parking-walk and path-Laplacian forest proof verifies these triangle-side comparisons for arbitrary sample sizes, including shaking when both extreme heights are pinned at zero-width tips. Terms of endpoint degree at least two are not covered by this argument.
 
 **Ordered-poset CSPs beyond binary languages: [separate layers](thomas/csp-generic-ordered-poset-separated.md) and [general no-injection hardness](thomas/csp-generic-ordered-poset-noninjective.md).** The first proves a full arbitrary-arity dichotomy when temporal and poset relations are named separately on the same ordered domain. The second applies even to joint relations: every named expansion without a binary injective polymorphism pp-constructs $K_3$. Binary-injective joint expansions still require classification.
+
+**Fröberg's formula for [eight forms in six variables, degrees 4–11](froberg/froberg-six-eight-direct-fixtures.md).** Exact characteristic-two multiplication ranks transfer to characteristic zero. This finite range does not give the common-degree theorem in six variables.
