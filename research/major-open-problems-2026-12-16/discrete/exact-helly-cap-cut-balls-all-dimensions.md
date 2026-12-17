@@ -4,6 +4,8 @@
 
 Here \(h>0\) is the cap-smaller-than-a-hemisphere range where the question has a new obstruction: the smallest enclosing ball is the unit ball and every hemisphere has positive spherical contact with \(K_h^d\). Thus their Theorem 1.0.1 does not apply. Example 3.0.3 of the same paper gives finite-sized lower bounds in this setting, not an unbounded Helly obstruction for fixed \(h\); Naszódi [Question 5.1](https://link.springer.com/content/pdf/10.1007/s10476-025-00127-z.pdf#page=6) reprises the broader question. The earlier companion [*Infinite exact Helly number for cap-cut balls in sufficiently high dimension*](exact-helly-cap-cut-balls-orbit.md), with a circle orbit in a frequency space, gives a more general latitude-hull mechanism but is not needed for this all-dimensional single-cap proof.
 
+For completeness, caps of hemisphere size or larger (−1 < h ≤ 0) are covered by Messina–Soberón's own Theorem 1.0.1. At h=0 the unit ball is minimal and the removed hemisphere meets the remaining shape's spherical contact set only on its null equator. For h<0 the minimal ball is centered at h times the cap axis and has radius √(1−h²): it contains the whole truncated region and its radius is forced by the planar cut's diameter. Contact with that ball lies on the cut rim, which is spherical-measure zero. Thus the positive h range proved below is the part not supplied by that criterion.
+
 ## 1. A placement curve with three moving support maxima
 
 Work first in the plane, with cap directions \(a(t)=(\cos t,\sin t)\); write \(b(t)=a'(t)\), \(K_t=B^2\cap\{x:a(t)\cdot x\le h\}\), \(\rho=\arccos h\in(0,\pi/2)\), and \(\sigma=\sqrt{1-h^2}\). The support of \(K_t\) in a unit direction whose angle from \(a(t)\) is \(s\) is
