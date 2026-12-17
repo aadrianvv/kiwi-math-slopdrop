@@ -2,6 +2,8 @@
 
 16 December 2026. These are proof drafts with the scopes below, not changes to the main catalogue or its rankings. Correctness checks and literature priority are separate.
 
+- **[Joint fluctuations for hulls sampled on a smooth boundary](sylvester/random-polytope-boundary-rank.md).** Gives limiting joint covariance for all intrinsic volumes and face counts, with the exact Poisson-to-fixed-count correction. On a ball one intrinsic direction cancels at the usual scale; its variance has a different sharp exponent and the joint rank is restored by rescaling that direction. Earlier scalar normal approximations and variance orders are not the new claim.
+
 - **[Effective invariant uniformization without smoothness](logic/invariant-uniformization-effective-fusion.md).** Answers Kechris–Wolman Problem 2.13: a single nonsmooth lightface Borel equivalence relation admits effective invariant selection for all three classes they asked about, positive-measure, nonmeager, and nonempty compact-union sections. This is a lightface result, not a Borel counterexample to their smoothness characterization.
 - **[Joint intrinsic-volume and face fluctuations with power-law boundary density](sylvester/random-polytope-smooth-joint.md).** For smooth positive-curvature convex bodies and density proportional to $p(x)\operatorname{dist}(x,\partial K)^\beta$, continuous positive $p$ and $\beta>-1$, gives a joint covariance limit and CLT for Poisson and fixed-size sampling. The limit has rank $d+\lfloor d/2\rfloor$. The uniform Poisson problem is already treated by the main R551 companion; the boundary-power density extension is the scope here.
 
