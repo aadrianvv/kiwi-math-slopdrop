@@ -912,3 +912,8 @@
 
 - [Connected explicit witnesses for both strict inclusions](graph-theory/csoka-hubai-lovasz-local-common-separation.md). Answers two questions of Csóka–Hubai–Lovász (2019): one cycle bouquet is cut-locally common but not common; a second is local in supremum norm but not in cut norm. Both counterexamples give explicit colorings, and the proof gives uniform neighborhood inequalities, not only direction-dependent local claims.
 - [All triangle-free cacti with a four-cycle are cut-local](graph-theory/csoka-hubai-lovasz-triangle-free-cactus-cut-local.md). A block-path operator estimate removes the bouquet restriction in the sufficient theorem.
+
+### Aldous–Diaconis Conjecture 11: the mean is right, the variance is not
+
+- [The exact mean of a single central patience-sorting pile](probability/patience-sorting-central-pile-mean.md). For i/√n→α∈(0,2), the mean is α log(2/α)√n+o(√n), as conjectured in 1999. Also c(i)~i/2 for the fixed-pile constants.
+- [The conjectured o(√n) variance bound is false](probability/patience-sorting-central-pile-variance.md). At every such α the variance is at least c(α)√n via retained independent order bits with unchanged final tops. This leaves an upper variance bound, a fluctuation law, and the weaker normalized L¹ shape open.
