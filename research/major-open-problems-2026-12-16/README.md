@@ -968,7 +968,7 @@
 
 ### Fixed analytic Minkowski sums in dimension three
 
-- [The Krantz–Parks and Kiselman question](geometry/kiselman-three-dimensional-analytic-minkowski.md). The sum of any given pair of real-analytic compact convex bodies in three dimensions has a C² boundary, including the aligned rank-one curvature case. No generic rotation, larger-dimensional regularity, or smooth nonanalytic theorem is asserted. Independently checked in draft; external review pending.
+- [The Krantz–Parks and Kiselman question](geometry/kiselman-three-dimensional-analytic-minkowski.md). The sum of any given pair of real-analytic compact convex bodies in three dimensions has a C² boundary, including the aligned rank-one curvature case. No generic rotation, larger-dimensional regularity, or smooth nonanalytic theorem is asserted. Independently checked in draft; external review pending. A [tame-boundary companion](geometry/kiselman-three-dimensional-tame-minkowski.md) proves the same fixed-pair conclusion for strictly convex definable C⁴ boundaries, even allowing infinite-order flatness, and gives a pair-dependent Hölder exponent for the analytic case.
 
 ### No finite exact-volume isometric Helly number for cap-cut balls
 
