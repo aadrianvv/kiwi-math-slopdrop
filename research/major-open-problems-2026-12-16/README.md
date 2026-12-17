@@ -848,3 +848,7 @@
 ### Sharp single-logarithm modulus for dyadic martingale tails
 
 - [Universal constant one and a bounded almost-everywhere extremizer](analysis/nicolau-dyadic-tail-logarithm.md). The pathwise tail modulus has scale √(2Q log(1/Q)), and the constant is attained. The earlier Ghimire thesis already disproved Nicolau’s unrestricted iterated-logarithm conjecture and supplied the staged stopping mechanism; the new scope is the sharp replacement.
+
+### Exact order-three classification for nonnegative-matrix function preservers
+
+- [Scalar inequalities and four sparse test families](analysis/loewy-london-order-three-preservers.md). Answers the order-three case of the Loewy–London preserver problem for polynomials and entire functions, including repeated and reducible spectra. The earlier order-two classification and Hwang–Kim’s distinct spectral-realization result are credited. Higher orders are not claimed.
