@@ -89,3 +89,5 @@
 **[An obstruction to lifting Fröberg specializations through overloaded linear subspaces](froberg/froberg-overloaded-subspace-general.md).** For $n+2$ equal-degree generators, concentrating $p+1$ of them in $p$ variables forces a large excess in both critical degrees under an explicit dimension criterion. The obstruction holds in every characteristic and does not settle the unrestricted conjecture.
 
 **A [uniform strict gain over the factorial representation-variance threshold](erdos-turan/et-factorial-gap.md).** The Wick remainder would force the normalized modulus of a random analytic limit onto a finite set. The curved scale profile rules this out. The gain is qualitative and does not change the stated integer multiplicity cutoff.
+
+**[Tensor volume for all planar pairs](slicing-tensor-planar.md).** The tensor section comparison holds for arbitrary centrally symmetric planar factors, with equality exactly when at least one is a parallelogram. The unnormalized deficit is Minkowski-monotone in either factor. The paper also gives an exact counterexample to a candidate higher-dimensional proof step, not to the underlying inequality.
