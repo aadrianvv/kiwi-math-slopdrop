@@ -644,3 +644,7 @@
 [Research manuscript](algebra/stanley-zanello-centered-gaussian-unimodality.md): proves Conjecture 1.1(iv) with one eventual width threshold at each fixed height, simultaneously for all admissible smaller rectangles and shifts. The uniform centered first-difference estimate explains the single exceptional shift. Independent check passed; external review pending.
 
 [Semimartingale companion](probability/slepian-first-zero-bridge-semimartingale.md) and [non-Markov companion](probability/slepian-first-zero-bridge-nonmarkov.md): the same first-zero window is a continuous semimartingale in its natural filtration with unit quadratic variation, but is not Markov. These answer the two additional questions in the original discussion. Independently checked; same research package.
+
+### Sharp Green-function level-set growth for periodic combs
+
+[Research manuscript](analysis/green-volume-fixed-inradius-periodic-combs.md): periodic combs have an exact squared-logarithmic level-set law. The nonconvex fixed-inradius class has sharp small-power growth of order p⁻², unlike the strip. This does not settle the convex optimizer or the optimal nonconvex coefficient. Independent check passed.
