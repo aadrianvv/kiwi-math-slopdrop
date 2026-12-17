@@ -782,3 +782,7 @@
 ### Degree-free endpoint bound for Borcea’s variance problem
 
 [Research manuscript](analysis/borcea-variance-log-free-analytic-capacity.md): proves an absolute degree-independent constant times σ₁ for the directed zero-to-critical-point distance, and the sharp order in degree for 0<p<1. The proof uses a weak analytic-capacity estimate to avoid the logarithmic loss. The conjectured normalized constant one remains open in the stated intermediate range. Independent check passed; external review pending.
+
+### Sharp dimensions for independent selfadjoint compressions
+
+[Research manuscript](analysis/rodman-spitkovsky-sharp-independent-compressions.md): resolves the Rodman–Spitkovsky universal dimension question, giving k in the real case and ⌈(k+1)/2⌉ in the complex case. Uses a degenerate-isotropic Grassmannian incidence calculation and credits the earlier sharpness examples. Independent check passed; external review pending.
