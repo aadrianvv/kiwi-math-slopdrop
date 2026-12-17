@@ -146,4 +146,6 @@
 
 **[Flat-floor monotonicity for homothetic frusta in every dimension](sylvester-floor-homothetic-all-d.md).** Increasing the top-to-floor homothety ratio strictly increases the all-exposed probability for every sample size at least two. A single radial quantile map preserves every exposed label for every finite subconfiguration. The arbitrary-ceiling result still applies only in the plane.
 
+**[Ordinary 3D Sylvester–Blaschke for homothetic frusta](sylvester-ordinary-homothetic-frusta.md).** The normalized mean random tetrahedron volume is at most that of a tetrahedron. This allows arbitrary planar bases, oblique displacement and all ratios, and is strict except for a tetrahedron. A lift-zonoid comparison and exact polynomial certificate handle the transition between small caps and broad frusta. The unrestricted 3D conjecture remains open.
+
 **[Binary CSPs of all ordered Henson graphs](thomas/csp-ordered-henson-binary.md).** With edge and order named, every finite unary/binary language has an explicit five-atom P/NP-complete classification, for every forbidden clique size at least three. Asymmetric forced-edge masks encode strict betweenness; reflexive weak-edge masks encode Boolean choices. This is distinct from the unordered dichotomy and does not cover unnamed or higher-arity languages.
