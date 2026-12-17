@@ -1053,3 +1053,7 @@
 ### Aldous–Caputo gap for sparse random bounded-rank hypergraphs
 
 - [Exact gap equality at connectivity-order expected degree](probability/caputo-random-bounded-rank-hypergraph-gap.md) holds with high probability for independent bounded weights whose means depend only on edge size. The standard representation separates from every other nontrivial representation. No sharp threshold constant or deterministic general conjecture is claimed. A [sector companion](probability/caputo-deterministic-hook-and-two-row.md) treats all deterministic hooks and rank-three two-row sectors. Independently checked in draft; external review pending.
+
+### Optimal periodic lattice dispersion in 2D and a lattice gap in 3D
+
+- [The finite-subgroup classification](discrete/torus-dispersion-periodic-lattice-classification.md) answers Breneis–Hinrichs's question on nonintegration minimizers using full two-by-two pullbacks of Fibonacci lattices. It also gives n·D≥40/13 for three-dimensional finite subgroups of size n≥7. This does not classify arbitrary nonlattice point sets. Independently checked in draft; external review pending.
