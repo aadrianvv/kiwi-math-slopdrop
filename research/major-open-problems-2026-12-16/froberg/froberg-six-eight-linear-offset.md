@@ -267,3 +267,8 @@ The power-rank conditions from §1 hold for a Zariski dense set of our distinct 
 For the generic lower bound in these degrees $t<3d$, the Koszul pair map on the eight general forms is injective: specialize in two disjoint triples of variables, each with its three pure powers and a balanced extra degree-$d$ monomial. Each four-form factor has homology only in indices zero and one by the regular sequence, with its index-one homology starting in degree $2d-\lceil d/3\rceil$ by the monomial annihilator. Tensoring shows index-two homology zero below $4d-2\lceil d/3\rceil\ge3d$. There is no index-three term below $3d$, so openness gives pair injectivity; Euler characteristic gives the signed coefficient as a lower bound. For the one-perturbation family, full column rank on $B_s$ itself already gives exact dimension.
 
 For each fixed $d$ all required degree ranks are nonempty open conditions on the irreducible family of seven powers and an arbitrary eighth generator. Earlier degrees are supplied by the pure-power specialization and the same lower bounds (or the seven-power coefficient difference directly). The finite intersection is nonempty, proving the theorem.
+
+
+## Exact finite checks
+
+The optional [BigInt diagnostic](froberg-six-eight-linear-replay.js) runs with Node.js. It replays 18,304 coefficient-degree cases and 2,815 interpolation rows, including some formal input lists beyond the weight-restricted jets. These are diagnostics for the identities in §§5–6, not substitutes for the proof.
