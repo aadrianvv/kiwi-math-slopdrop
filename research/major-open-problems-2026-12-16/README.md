@@ -1032,7 +1032,7 @@
 
 ### Nonsurjective quartic sphere embeddings into Hilbert-valued L⁴
 
-- [Every such sphere isometry extends linearly, without assuming onto](analysis/quartic-sphere-embeddings-into-l4.md). The binary quadratic rank-one argument gives a finite-dimensional positive-semidefinite square criterion and excludes even nonlinear sphere embeddings of real 2-by-2 Schatten-4 into these targets. This concerns embeddings, not the already solved surjective Tingley problem or other exponents. Independently checked in draft; external review pending. The [finite-dimensional polynomial-norm theorem](analysis/sphere-embeddings-polynomial-norms.md) removes the quartic and L⁴ assumptions: any two polynomial norms, even with different powers, admit only linear sphere embeddings when the target is finite dimensional.
+- [Every such sphere isometry extends linearly, without assuming onto](analysis/quartic-sphere-embeddings-into-l4.md). The binary quadratic rank-one argument gives a finite-dimensional positive-semidefinite square criterion and excludes even nonlinear sphere embeddings of real 2-by-2 Schatten-4 into these targets. This concerns embeddings, not the already solved surjective Tingley problem or other exponents. Independently checked in draft; external review pending. The [finite-dimensional polynomial-norm theorem](analysis/sphere-embeddings-polynomial-norms.md) removes the quartic and L⁴ assumptions: any two polynomial norms, even with different powers, admit only linear sphere embeddings when the target is finite dimensional. Yang’s 2006 same-Lᵖ into-extension theorem is credited in both manuscripts; the arbitrary polynomial-norm scopes are the advances here.
 
 ### Aldous–Yu Euler tours: local laws and cube excursions
 
