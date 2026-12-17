@@ -66,7 +66,11 @@ $$
 $$
 This point is in the interior for any regular $z$ with normal not parallel to $n$: otherwise a common support hyperplane of $z$ and $-y$ would exist, contradicting uniqueness. In particular for each of the $m$ normals take regular contact points $\pm z_i$ for $\pm v_i$. They all remain in the larger homothet if the displacement is increased to $(\lambda-1+\delta)y$ for sufficiently small $\delta>0$. This is $(1+\lambda)x$ for some $x\in\operatorname{int}B$. Both opposite support values at every $v_i$ of the intersection are thus unchanged, forcing its center to be zero by independence. But it retains $y$ and loses $-y$ since the latter now maps to $-(1+\delta/\lambda)y$. This contradicts symmetry. Thus the regular normals lie in exactly $m$ independent lines, proving that $B$ is a parallelotope and finishing the equality statement.
 
-## 4. Context of the many-summand question
+## 4. The classical maximum
+
+For completeness the maximum in the strict strip regime is attained precisely by ellipsoids. This upper half is a direct consequence of the **classical Riesz rearrangement inequality** and [Burchard's equality theorem](https://annals.math.princeton.edu/articles/13260), not a new upper bound. With \(a=|p|>0,b=|q|>0\), use the change of variables to \(aB\) and \(bB\) in the integral of \(\mathbf 1_{aB}(x)\mathbf 1_{bB}(y)\mathbf 1_B(x+y)\); the normalization is \(a^mb^m|B|^2\). The three radii of the rearranged balls are proportional to \(a,b,1\), so the strict triangle inequalities hold exactly in the nontrivial strip regime. Rearrangement yields the ball upper bound and Burchard's strict-admissibility theorem gives ellipsoids as the only equality case. Affine invariance gives equality for every ellipsoid.
+
+## 5. Context of the many-summand question
 
 For $k$ summands the same probability ratio is (2) with the planar $H$ replaced by a single-slab section of the $k$-cube and the powers $2,4$ replaced by $k,2^k$. For all coefficients equal to 1 and $k\to\infty$ the local central limit theorem makes the ratio converge to
 $$
