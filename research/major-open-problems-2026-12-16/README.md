@@ -1089,3 +1089,7 @@
 ### Unrestricted periodic dispersion in dimension three
 
 [Draft and exact certificate](discrete/torus-dispersion-unrestricted-dimensional-three-gap.md). For every point set with at least seven points on the three-torus, the minimum normalized largest empty periodic box volume is bounded uniformly away from the earlier lower bound of 3. The proof uses a two-dimensional one-label rectangle theorem with no lattice or spacing hypothesis. It does not determine the sharp constant.
+
+### Fixed-weight reverse Schatten inequality
+
+[Companion](analysis/carlen-frank-lieb-reverse-positive-schatten.md). The modular argument now treats arbitrary positive Schatten families for 1<p<2 without selecting Perron weights. The sharp overlap exponent already cannot be improved for any fixed number of summands, by equicorrelated rank-one projections. This is the noncommutative counterpart of the simplified scalar Carlen–Frank–Lieb inequality, not a second ranking entry for the same mechanism.
