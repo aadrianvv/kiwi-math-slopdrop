@@ -952,6 +952,7 @@
 - [A linear lower bound in every matroid base polar facet](geometry/perles-simplex-matroid-polars-linear.md). Strengthens the preceding square-root bound to simplex dimension at least ceil((d+1)/10)−1, which has optimal order. Weighted cographic selection supplies the simultaneous cactus contractions. This does not claim optimal constants or an extension to arbitrary polytopes.
 - [Linear simplex quotients at every vertex in type A](geometry/perles-simplex-all-generalized-permutohedra.md). Proves the Perles simplex-quotient conjecture for all generalized permutohedra, with quotient simplex dimension ceil((d+1)/4)−1. This is a face interval, not the general simplex–cosimplex assertion.
 - [Cotriangle-free unconditional type-B/C generalized permutohedra](geometry/simplex-cosimplex-unconditional-type-b.md). Classifies them in dimension at least four as a positive multiple of a cross-polytope plus a coordinate box, extending the k=2 result to this symmetry class.
+- [Perles simplex quotients for all finite Coxeter types](geometry/perles-simplex-all-coxeter-permutohedra.md). At every vertex there is a simplex face interval of dimension at least ceil(d/5)−1, extending the type-A quotient theorem to all finite root-direction classes. It makes no claim about arbitrary normal fans.
 
 ### Sharp infinitesimal Gaussian isoperimetry for random subspace enlargement
 
