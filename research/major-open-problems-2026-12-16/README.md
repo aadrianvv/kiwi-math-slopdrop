@@ -752,3 +752,5 @@
 ### Simplex faces in polytopes with few excess facets
 
 [Research manuscript](geometry/kalai-simplex-face-facet-excess.md): proves a simplex-face dimension bound for every polytope with d+k facets, without a simplicity assumption, and the sharp bound when a simple vertex exists. Distinguishes prior few-vertices and simple-case statements. Independent check passed; external review pending.
+
+[Rank-constrained volume sampling and affine-flat companion](geometry/rank-constrained-volume-sampling-affine-coresets.md): gives the stated squared-Frobenius rank-constrained factor and removes the logarithmic loss for affine-flat weak coresets. The higher-flat lower bound matches to first order, not exactly at every size. Independently checked; same coreset research package.
