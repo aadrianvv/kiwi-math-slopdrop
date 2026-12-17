@@ -1115,3 +1115,7 @@
 ### Shumyatsky’s coprime-commutator conjecture for the complete finite PSL family
 
 [Family theorem and residual certificate](algebra/shumyatsky-complete-type-a-small-residue.md), with the [main invariant-plane argument](algebra/shumyatsky-type-a-all-centers.md). Every element of every nonabelian finite simple projective special linear group is a commutator of elements of coprime orders. The argument adds an invariant two-plane to the conjugator from a known cyclic-class product; a small exact certificate closes the only primitive-divisor exception. Previously known low-rank cases are credited. No claim is made for all finite simple groups, unitary groups, or other Lie types.
+
+### Sharp planar logarithmic threshold for Steiner rounding
+
+[Draft](geometry/steiner-low-discrepancy-sharp-threshold.md). Answers Bianchi–Burchard–Gronchi–Volčič’s 2012 low-discrepancy problem for every compact planar starting set, with a sufficient dyadic condition in all dimensions and a sharp planar logarithmic cutoff. The divergent-side construction uses the known disk rotation mechanism with a corrected discrepancy estimate. The unrestricted higher-dimensional shape question is not addressed.
