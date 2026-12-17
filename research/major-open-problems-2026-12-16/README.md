@@ -722,3 +722,5 @@
 [Research manuscript](analysis/martio-m-domain-zero-dimensional-cantor.md): constructs zero-dimensional boundaries of M-domains in every dimension at least two, answering the stated positivity question negatively. The proof gives an exact threshold in the stated binary Cantor family, treating every boundary point and approaching continuum. Independent proof check passed; external review pending.
 
 [Sharp affine lattice-enumerator companion](geometry/freyer-henk-affine-lattice-enumerator-sharp.md): computes the attained exact factor for every nonsingular integral matrix and every fixed translation, with distinct formulas for integral and nonintegral translations. Same research package as the sharp scalar dilation theorem; does not address the separate lattice-polytope conjecture. Independently checked.
+
+[Arbitrary-gap binary Cantor companion](analysis/martio-m-domain-binary-series-criterion.md): gives a necessary-and-sufficient series criterion for the M-condition throughout the stated strongly separated class. Same research package; independent check passed.
