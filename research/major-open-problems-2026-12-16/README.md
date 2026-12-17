@@ -37,3 +37,5 @@
 
 - **[Eleven reducts of the generic plane binary leaf structure](thomas/thomas-plane-binary.md).** The closed automorphism overgroups are completely classified, with eleven distinct groups. This adds a case of Thomas’s conjecture for the convexly ordered structure, not the previously classified unordered binary (C)-relation.
 - **[Twenty reducts of the generic unbounded plane leaf structure](thomas/thomas-plane-unbounded.md).** The ordered hierarchy with unbounded branching has exactly twenty closed overgroups, including the two binary refinements and their unrooted groups. Neither classification asserts the full Thomas conjecture.
+
+- **[Disjoint-endpoint interleaving CSPs](interleaving-csp/csp-interleaving-mixed.md).** A P/NP-complete dichotomy at arbitrary arity and with arbitrary equality patterns, for fixed-length ordered tuples in one common dense order when all strict pair interleavings are available by primitive-positive definitions. The [scalar-germ companion](interleaving-csp/csp-interleaving-strict.md) treats the simpler fixed-equality case. Reducts that forget the pair types are not covered.
