@@ -1048,4 +1048,4 @@
 
 ### The Poisson online-MST limit exists
 
-- [Convergence and finite-control approximation](probability/aldous-angel-berestycki-poisson-online-mst-limit.md) prove the 2008 Poisson online-MST limit and continuity in the initial component proportions. The brackets give a way to approximate the value, not its numerical evaluation or a classical infinite-dimensional PDE. Independently checked in draft; external review pending.
+- [Convergence and finite-control approximation](probability/aldous-angel-berestycki-poisson-online-mst-limit.md) prove the 2008 Poisson online-MST limit and continuity in the initial component proportions. The brackets give a way to approximate the value, not its numerical evaluation or a classical infinite-dimensional PDE. Independently checked in draft; external review pending. The [once-per-edge companion](probability/aldous-angel-berestycki-online-mst-model-equivalence.md) proves the original random-order optimal cost converges to the same constant, completing the convergence and model-equivalence parts of the question.
