@@ -580,3 +580,7 @@
 ### Bilateral frame orbits: the Gabor and wavelet questions
 
 [Research manuscript](analysis/frame-symmetry-gabor-wavelet-bilateral.md): a unitary symmetry with infinitely many infinite index orbits prevents a redundant frame from being a single bounded bilateral orbit. The argument settles the two stated questions for lattice Gabor and wavelet frames, including nontight wavelets. Independent proof check passed; external review pending.
+
+### Petty’s equilateral-set conjecture: block norms and their neighborhoods
+
+[Radial block norms and stability](geometry/petty-equilateral-radial-blocks-stability.md), [mixed coordinate blocks](geometry/petty-equilateral-mixed-coordinate-blocks.md), and [subquadratic blocks](geometry/petty-equilateral-subquadratic-blocks.md). The construction gives **n+1** equidistant points in the stated block-norm families covered by the three papers and yields open neighborhoods of general norms in the stated stable regimes. One research package; no claim for arbitrary norms. Independent proof checks passed; external review pending.
