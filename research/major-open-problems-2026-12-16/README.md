@@ -981,3 +981,7 @@
 ### Sharp reverse mixed volumes with two arbitrary bodies
 
 - [The Hug–Schneider bound for two arbitrary bodies and Euclidean ball slots](geometry/hug-schneider-two-arbitrary-mixed-volume.md). A Gaussian covariance interpolation gives the sharp constant and equality exactly for orthogonal direction spaces. Segment projection gives the same sharp mixed bound with arbitrary repeated zonoid blocks. No result for three or more arbitrary bodies is asserted. Independently checked in draft; external review pending.
+
+### Aldous–Feng two-sample fixed laws on the circle
+
+- [Full-support laws are exactly the half-turn-invariant ones](probability/aldous-feng-circle-two-sample-fixed-laws.md). A cut-energy identity forces half-turn invariance for both nearest and farthest rules, without density or atomlessness assumptions; the converse is exact. Proper supports, larger sample sizes, and the convergence of iterates are not classified. Independently checked in draft; external review pending.
