@@ -2,7 +2,7 @@
 
 **Theorem.** Let $S\subset\mathbb R^d$ be any finite union of nondegenerate line segments, with length measure $\sigma$. There exists a real-frequency exponential Riesz basis of $L^2(\sigma)$. This includes separated fragments on the same line and arbitrary families of parallel lines. Equivalent norms give the same conclusion for measures with densities bounded above and below by positive constants relative to $\sigma$.
 
-In particular **every polygonal boundary** admits such a basis, answering [Kolountzakis–Lai, §6.3, Question 3](https://arxiv.org/pdf/2507.00581#page=25), and hence also the square question [(Qu) of Lai–Sheynis](https://arxiv.org/pdf/2309.14625#page=3). This concerns length, not area. It gives Riesz bases, not orthogonal bases or tight frames. The simpler explicit square and triangle formulas are not used.
+In particular **every polygonal boundary** admits such a basis, answering [Kolountzakis–Lai, §6.3, Question 3](https://arxiv.org/pdf/2507.00581#page=25), including the earlier [Lai–Liu–Prince, §7 Questions 2 and 4](https://arxiv.org/pdf/2005.13802#page=27) about crossing segments and triangle or square boundaries, and the [Lai–Sheynis square question](https://arxiv.org/pdf/2309.14625#page=3). This concerns length, not area. It gives Riesz bases, not orthogonal bases or tight frames. The simpler explicit square and triangle formulas are not used.
 
 The proof is standalone apart from the integer-spectrum theorem of Kozma–Nitzan. The main construction reserves finitely many modes in one direction for a group of frequencies addressing a single mode of a different direction. Very wide but finite windows shield those reserved modes. Every other slot in a window is itself filled by one exponential.
 
