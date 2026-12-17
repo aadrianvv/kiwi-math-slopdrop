@@ -57,3 +57,5 @@
 - **[A first-hit comparison in the 1/3–2/3 equality case](balance/balance-equality-fork.md).** A strict bound compares the first hits of two disjoint downsets in the unique-child configuration. It gives an actual balanced pair under the stated minimal-element conditions. The general strict-gap and equality questions are not settled.
 
 **Planar six-point Sylvester minimum: [proof](sylvester-six-shaking.md) and [exact certificate](sylvester-six-shaking-certificate.py).** The probability of six independent uniform points in convex position is at least $91/900$, with equality exactly for triangles. The ellipse maximum and general sample sizes are not claimed.
+
+**Planar seven-point Sylvester minimum: [proof](sylvester-seven-shaking.md) and [exact certificate](sylvester-shaking-certificate.py).** The same approach now gives the sharp minimum $17/675$, uniquely at triangles. This extends the preceding six-point lower bound; no upper bound or all-sample-size claim is made.
