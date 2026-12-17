@@ -953,3 +953,7 @@
 ### Sharp infinitesimal Gaussian isoperimetry for random subspace enlargement
 
 - [The sharp first-order constant and infinitesimal halfspace stability](analysis/gaussian-random-subspace-sharp-infinitesimal-isoperimetry.md). Gives the optimum over varying measurable sets as radius tends to zero. At every fixed positive radius, and for a proper nonzero subspace dimension, an explicit smooth convex perturbation beats the halfspace; this does not identify the finite-radius optimizer.
+
+### Generic rotations make smooth Minkowski sums smooth
+
+- [An all-dimensional theorem and a contradiction in the published planar construction](geometry/minkowski-sums-generic-rotation-transversality.md). For any two smooth convex bodies, an open dense, full-Haar set of rotations gives a smooth sum. This answers Belegradek–Jiang Question 1.5 negatively and contradicts their Theorem 1.4 as stated. The draft identifies the incompatible angle and smoothness conditions and separately gives a Hausdorff-dimension-zero exceptional set in the plane. Particular rotations may still give nonsmooth sums.
