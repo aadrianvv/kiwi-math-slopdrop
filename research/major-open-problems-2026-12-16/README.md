@@ -73,3 +73,5 @@
 **Ordered-poset CSPs beyond binary languages: [separate layers](thomas/csp-generic-ordered-poset-separated.md) and [general no-injection hardness](thomas/csp-generic-ordered-poset-noninjective.md).** The first proves a full arbitrary-arity dichotomy when temporal and poset relations are named separately on the same ordered domain. The second applies even to joint relations: every named expansion without a binary injective polymorphism pp-constructs $K_3$. Binary-injective joint expansions still require classification.
 
 **Fröberg's formula for [eight forms in six variables, degrees 4–11](froberg/froberg-six-eight-direct-fixtures.md).** Exact characteristic-two multiplication ranks transfer to characteristic zero. This finite range does not give the common-degree theorem in six variables.
+
+**A [finite endpoint-order reduction](sylvester-shaking-forest-two.md).** For fixed total endpoint degree $h$, the triangle-side coefficient test reduces to at most $3h$ positions, regardless of sample size. An exact finite certificate closes the full order-two test, including one derivative at each endpoint.
