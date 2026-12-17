@@ -1016,7 +1016,7 @@
 
 ### Cyclotomic obstructions to near-factorizations of finite groups
 
-- [Quadratic reciprocity on quotient Fourier orbits](algebra/near-factorization-quadratic-reciprocity.md) excludes every noncyclic abelian group of exponent dividing 8, 10, or 12 and gives congruence obstructions from large abelian quotients for general groups. Prior low-exponent and small-order exclusions are credited. The unrestricted near-factorization problem remains open. Independently checked in draft; external review pending.
+- [Quadratic reciprocity on quotient Fourier orbits](algebra/near-factorization-quadratic-reciprocity.md) excludes every noncyclic abelian group of exponent dividing 8, 10, or 12 and gives congruence obstructions from large abelian quotients for general groups. Prior low-exponent and small-order exclusions are credited. The unrestricted near-factorization problem remains open. Independently checked in draft; external review pending. A [p-adic quotient companion](algebra/near-factorization-p-adic-quotients.md) extends the congruence method to nonabelian p-group quotients and excludes near-factorization eventually in noncyclic homocyclic families at each fixed prime, with an explicit square-order exception in the general quotient criterion.
 
 ### A counterexample to the original Bergman Carathéodory formulation
 
