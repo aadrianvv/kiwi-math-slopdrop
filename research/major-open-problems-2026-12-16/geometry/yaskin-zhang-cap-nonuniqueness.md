@@ -68,3 +68,32 @@ The same calculation isolates the reason the prescribed-inner formulation matter
 - [Makai and Martini, *Unique local determination of convex bodies*, Theorem 4](https://arxiv.org/abs/1602.00959) treats small outer deformations of the **inner body** and their limiting data. Here the outer pair approaches the unit ball, but the inner approaches the strictly smaller ball of radius \(t_0\).
 - [Ryabogin and Yaskin, *On counterexamples in questions of unique determination of convex bodies*](https://arxiv.org/abs/1201.0544) includes symmetric slabs and structural examples for other sectional/projection data. [Yaskin and Yaskina, *Thick sections of convex bodies*](https://doi.org/10.1016/j.aam.2015.09.010) specifies a fixed-width slab datum, not one outward cap on each supporting plane of a prescribed common full-dimensional body. The relation is worth noting: for our centered symmetric equal-volume pair, the outward cap equality automatically gives equality of the centered **variable-width** slab volumes at widths \(2t_\varepsilon(u)\). This is not claimed as a result for fixed-width slabs.
 - The [2026 Hexagon counterexample](https://hexagonmath.org/2611.00442v1) is for Barker–Larman **section areas** with spherical inner body in dimension 3, distinct from the cap-volume datum here. Targeted searches in those scopes and for single-tangent-body cap counterexamples by reflection, dihedral symmetry, or near-spherical harmonic deformations did not locate the same result. Priority is provisional.
+
+
+## 5. In the plane one outer can be a disk, and the other is noncongruent
+
+**Planar strengthening.** The two outer bodies can be the unit disk \(B\) and a different origin-symmetric real-analytic positively curved body \(K_\varepsilon\) of the same area, with the inner likewise analytic and positively curved. The resulting inner body is not a disk or an ellipse.
+
+Put \(f(\theta)=\cos(4\theta)\), \(r_\varepsilon(\theta)^2=1+\varepsilon f(\theta)\), and use \(r_\varepsilon\) as the radial function of \(K_\varepsilon\). Convexity, analyticity, and strict positive curvature for small \(\varepsilon\) follow as in §1; the radial area formula gives \(|K_\varepsilon|=\pi\). Set \(t_*=1/\sqrt2\) and
+$$
+U(\theta,t,\varepsilon)=|K_\varepsilon\cap\{x\cdot u_\theta\ge t\}|-|B\cap\{x\cdot u_\theta\ge t\}|.
+$$
+This is jointly analytic by the proof of §2 (that proof also works with an analytic radial perturbation rather than one linear in \(\varepsilon\); the analytic integrations remain bounded on fixed parameter neighborhoods). At \(t=t_*\), the aperture for the disk consists of the angular interval \(I=[\theta-\pi/4,\theta+\pi/4]\). Formula (1), using the squared radial function, shows
+$$
+U(\theta,t_*,\varepsilon)\ge
+\frac{\varepsilon}{2}\int_I f(\phi)\,d\phi=0.                             \tag{5}
+$$
+Indeed in the positive-part radial integral one may instead use the signed integrand restricted to \(I\), which can only decrease its value. If \(f(\theta)=0\), then \(f(\theta\pm\pi/4)=-f(\theta)=0\), so the endpoints of the angular aperture have not moved at all: they still satisfy the threshold equation and are the only two endpoints by the transverse-root argument in §2. Thus equality holds in (5), and the two bodies meet the line \(u_\theta\cdot x=t_*\) in the same chord, with the original endpoints on the unit circle. The derivative of the cap with respect to \(t\) is minus the chord length (parallel volume slicing and continuity), so also \(U_t(\theta,t_*,\varepsilon)=0\) at these angles, for all small real \(\varepsilon\).
+
+Since \(U(\theta,t,0)=0\), the quotient \(V=U/\varepsilon\) is analytic. Each zero of \(f\) is simple. At those angles, \(U(\theta,t_*,\varepsilon)\) and its first angular derivative vanish, the latter by (5) and the differentiable minimum property. Hence \(V(\theta,t_*,\varepsilon)\) is divisible locally by \(f(\theta)^2\). Similarly \(V_t(\theta,t_*,\varepsilon)\) is divisible by \(f(\theta)\). These statements hold at \(\varepsilon=0\) by analyticity, or by continuity for the vanishing functions and derivatives. Taylor expansion with analytic remainder around \(t_*\) therefore gives an analytic function
+$$
+W(\theta,z,\varepsilon)=\frac{V(\theta,t_*+f(\theta)z,\varepsilon)}{f(\theta)^2},
+$$
+now including the zeros of \(f\). At \(\varepsilon=0\), radial differentiation as in (2) gives
+$$
+V(\theta,t,0)=\frac12\int_{\theta-\arccos t}^{\theta+\arccos t}f(\phi)\,d\phi
+=f(\theta)L(t),\qquad L(t)=\frac{\sin(4\arccos t)}4.
+$$
+Thus \(W(\theta,0,0)=0\) and \(W_z(\theta,0,0)=L'(t_*)\ne0\), uniformly in \(\theta\), including at the nodes by the extension. The analytic implicit function theorem on the compact circle furnishes a small global analytic solution \(z_\varepsilon(\theta)\). Then \(h_\varepsilon(\theta)=t_*+f(\theta)z_\varepsilon(\theta)\) is the desired common inner support: it is close to \(t_*\) in \(C^2\), has positive support Hessian, and gives \(U(\theta,h_\varepsilon(\theta),\varepsilon)=0\). It is invariant under quarter turns by uniqueness and symmetry of all data in the construction. Consequently its body is centered and lies strictly inside both outer bodies for small \(\varepsilon\).
+
+At any nonnode and \(\varepsilon\ne0\), the signed bracket in the proof of (5) is nonzero at an old aperture endpoint, with value \(-\varepsilon f(\theta)\). Consequently on a positive-length interval near that endpoint, either the outside positive part or the removal of the inside negative part contributes strictly to (5). So \(U(\theta,t_*,\varepsilon)>0\) at nonnodes and \(h_\varepsilon\) is not constant (it is exactly \(t_*\) at nodes). A quarter-turn-invariant centered ellipse is a disk; hence this inner is neither. The outer \(K_\varepsilon\) is not a disk: it is centered and has nonconstant radial function. This variant therefore also refutes uniqueness up to congruence in the plane, still for the **general prescribed inner body** problem of Yaskin–Zhang.
