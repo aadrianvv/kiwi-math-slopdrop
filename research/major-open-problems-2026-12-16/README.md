@@ -948,6 +948,7 @@
 ### Simplex–cosimplex in dimension two for generalized permutohedra
 
 - [Every generalized permutohedron has a triangle or cotriangle](geometry/simplex-cosimplex-generalized-permutohedra.md). Proves the k=2 Kalai–Kleinschmidt–Meisinger case in type A, and exactly classifies the cotriangle-free examples in dimension at least four as positive weighted differences of a coordinate simplex. In particular every matroid base polytope of intrinsic dimension at least four has a cotriangle. No higher-k or arbitrary-polytope claim.
+- [Large simplices in every facet of a matroid base polar](geometry/perles-simplex-matroid-polars.md). A height-two poset contraction gives a simplex face of dimension at least ceil(sqrt(d/14))−1 in every facet. This supplies all fixed simplex dimensions for this class at sufficiently large d, without an optimal exponent or an arbitrary-polytope claim.
 
 ### Sharp infinitesimal Gaussian isoperimetry for random subspace enlargement
 
