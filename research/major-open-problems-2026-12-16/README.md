@@ -862,3 +862,4 @@
 ### All Fermat exponents and projective curves in Hardy model spaces
 
 - [Bounded nondegenerate lifts in a common Blaschke model space](analysis/dyakonov-fermat-real-schottky.md). Extends Ferudun’s cubic witness to all higher exponents and, via real Schottky uniformization and a real cover, to any smooth complex projective curve. Higher Fermat spectra are Cantor, arclength-null, and positive capacity; Garcia’s small-spectrum nonexistence regime and the exact cubic prior are credited.
+- [A single Blaschke model space for any countable collection](analysis/dyakonov-fermat-one-model-space.md). A common space hosts all Fermat exponents at once, or any chosen countable family of smooth projective curves, with spectrum confined to a prescribed open arc and of zero arclength.
