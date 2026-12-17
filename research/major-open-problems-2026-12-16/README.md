@@ -928,3 +928,7 @@
 ### Brownian span sets: invariance, occupation, and closure of the interior
 
 - [Full double-time convergence and convergence of span occupancy](probability/brownian-spans-invariance-occupation.md). Answers Evans–Pitman–Tang Conjectures 3.12 and 3.13 in dimension one and strengthens the dyadic coupling to almost sure convergence. The even-lag span count converges at scale N to a nondegenerate Brownian span-volume variable. It also answers Open Problem 3.8(1), with a null boundary; finite-component questions remain open here.
+
+### Sharp eventual monotonicity of the entire expected random-polytope f-vector
+
+- [Every face dimension and every uniform interior polytope](probability/random-polytope-interior-fvector-eventual-monotonicity.md). An exact conic-angle vacancy mixture yields a full power-log expansion, and hence sharp asymptotics for every fixed-order finite difference. All expected face counts eventually increase. No all-sample-size claim in higher dimensions and no boundary-sampling claim.
