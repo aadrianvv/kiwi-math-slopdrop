@@ -1057,3 +1057,7 @@
 ### Optimal periodic lattice dispersion in 2D and a lattice gap in 3D
 
 - [The finite-subgroup classification](discrete/torus-dispersion-periodic-lattice-classification.md) answers Breneis–Hinrichs's question on nonintegration minimizers using full two-by-two pullbacks of Fibonacci lattices. It also gives n·D≥40/13 for three-dimensional finite subgroups of size n≥7. This does not classify arbitrary nonlattice point sets. Independently checked in draft; external review pending.
+
+### Shape rigidity for relative Riesz truncation bounds
+
+- [Reflection symmetry characterizes the bounded single truncation](analysis/riesz-anisotropic-relative-truncation-rigidity.md) on convex truncation bodies. Positive curvature also gives the maximal relative bound, but smooth strict convexity alone does not: explicit analytic bodies fail in a range of p and one infinitely flat smooth body fails for every finite 1<p<∞. Ordinary maximal boundedness is not being refuted. Independently checked in draft; external review pending.
