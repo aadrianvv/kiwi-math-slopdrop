@@ -121,3 +121,5 @@
 **[Fröberg at the first one-dimensional power-ideal defect](froberg/froberg-power-first-defect-one.md).** For $n+2$ forms of equal degree in every eligible dimension $n\ge6$, a rational-normal-curve residue and shifted Hankel determinant remove the first rank defect in the specified congruence class. Six variables and eight generators are covered uniformly when the common degree is divisible by three. The method gives one more Hilbert-function degree, not the unrestricted series.
 
 **[Kalai's bound for large-degree high-girth graph polytopes](kalai/kalai-marker-stars.md).** An injective marked-star code and the local lemma prove the bound for all regular graphs of degree at least 64 and girth at least five, with no restriction on graph order. The more general criterion is expressed in terms of separated centres and private neighbors.
+
+**[Two extensions of the graphical Kalai methods](kalai/kalai-marker-exceptions.md).** The marker code now tolerates many nearby exceptional neighborhoods. Independently, [retained adjacent two-cuts](kalai/kalai-two-cut.md) preserve the bound under the stated piece-and-contraction hypotheses, without requiring bipartiteness.
