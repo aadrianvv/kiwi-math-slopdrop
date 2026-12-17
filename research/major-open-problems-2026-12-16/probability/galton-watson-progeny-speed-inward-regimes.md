@@ -1,5 +1,7 @@
 # Two inward-bias regimes of the Galton–Watson progeny-speed comparison
 
+**Prior and scope update.** This restricted-regime proof is retained for its elementary criteria. [Ma–Astra (November 2026), §6.2 and Lemma 2.3](https://hexagonmath.org/pdf/2611.00735v1) already give the more general positivity and fixed-point uniqueness. The [credited full-bias comparison](galton-watson-progeny-speed-full-comparison.md) handles the remaining intermediate regime for actual escape laws; the abstract obstruction below still applies to arbitrary laws on the unit interval.
+
 **Theorem.** Let distinct probability laws \(P_1,P_2\) of finite mean on the positive integers satisfy \(P_1\ge_{\rm st}P_2\). For the Galton–Watson walks with parent edge weight \(\lambda\), child edge weights 1, and both walks transient (that is, \(0<\lambda<\mathbb E_{P_2}Z\)), the speed comparison is strict in each of the following ranges:
 
 1. All \(\lambda\ge2\), with no extra hypothesis.
