@@ -1009,3 +1009,7 @@
 ### A decreasing relaxation bound for Aldous's Metropolis chain
 
 - [The third question for the geometrically stopped proposal](probability/aldous-cayley-metropolis-decreasing-bound.md). A weighted path estimate gives a decreasing bound depending only on the stop probability and graph degree, valid on all connected regular graphs, with sharp small-p exponent along bounded-degree Cayley expanders. This is the ordinary spectral gap; neither monotonicity of the actual relaxation time nor the previously resolved first two questions is claimed. Independently checked in draft; external review pending.
+
+### Sharp Sidon set-system asymptotics by simplex factorization
+
+- [Reconstructing two affine-independent summands from their ordinary sumset](additive/sidon-set-systems-simplex-reconstruction.md) yields the sharp asymptotic for every fixed k≥3 and the stronger deletion theorem for arbitrary translation-class representatives. It replaces the invalid step in the earlier withdrawn proof; no higher-fold factorization is claimed. The [random-family companion](additive/sidon-set-systems-random-exact-profile.md) gives the exact fixed-density profile. Independently checked in draft; external review pending.
