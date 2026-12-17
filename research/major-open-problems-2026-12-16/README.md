@@ -907,6 +907,7 @@
 ### Gaussian operations need not preserve extreme positive-definite rays
 
 - [The triangle’s Gaussian smoothing is extreme, but their product is not](analysis/jaming-matolcsi-revesz-extreme-gaussian-operations.md). Answers the exact Gaussian example and both operation-closure questions of Jaming–Matolcsi–Révész (2009). This does not resolve Borisov’s separate strict-positivity extreme-ray question.
+- [Exact compact-source Gaussian classification](analysis/jaming-gaussian-compact-source-classification.md). In one dimension the Gaussian convolution of a compact positive–positive-definite source is extreme exactly when the source Fourier transform has only real zeros. A Gaussian sandwich is nonextreme for all compact sources in any dimension.
 
 ### Common, cut-locally common, and uniformly locally common graphs are distinct
 
