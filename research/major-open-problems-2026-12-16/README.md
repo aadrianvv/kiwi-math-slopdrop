@@ -823,9 +823,9 @@
 
 [Four-generator zonotopes and enclosing tetrahedra](geometry/minimal-circumscribed-tetrahedron-four-zonotope.md): the sharp ratio 9/2 holds for every three-dimensional zonotope with at most four generators, with equality only for parallelepipeds. Not an all-zonotope or all-body assertion. Independently checked; same enclosing-simplex research direction.
 
-### Polychromatic coloring in every strictly convex Minkowski plane
+### Archived independent rediscovery: polychromatic coloring in strictly convex planes
 
-- [Every infinite configuration is countably polychromatic](geometry/minkowski-strict-planar-polychromatic.md). Proves the planar case of the Frankl–Gehér–Sagdeev–Tóth conjecture for all strictly convex norms, with no ambient extension assumption on isometric embeddings. Uses a finite-sphere-intersection metric lemma; no claim in higher dimensions.
+- [Alternative proof record](geometry/minkowski-strict-planar-polychromatic.md). [Cinna Davis's prior proof](https://itsdavis.com/solved-conjectures/results/frankl-geher-sagdeev-toth-strict-convexity/finite-spheres/) already establishes the planar conjecture and the general finite-sphere lemma. **Not a new candidate or ranked result.**
 
 ### Rank-one mixed Hermitian and singular spectra
 
