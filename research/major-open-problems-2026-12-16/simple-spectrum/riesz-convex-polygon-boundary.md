@@ -127,4 +127,4 @@ First choose $\eta$ small and $L$ large so $\|A_0\|\le1/2$. Fix all finite sets 
 
 ## Comparison with prior work
 
-[Iosevich–Lai–Liu–Wyman](https://doi.org/10.1007/s00041-022-09922-1) established Fourier frames for polygon boundaries, which need not be bases. [Lai–Sheynis](https://arxiv.org/abs/2309.14625) ruled out a particular structured family of exponential bases for the square boundary, not arbitrary bases. The distinction between frames, bases, and orthonormal bases is essential here. The two-dimensional Lebesgue-measure problem on polygon interiors is different.
+[Iosevich–Lai–Liu–Wyman](https://doi.org/10.1093/imrn/rnz318) established Fourier frames for polygon boundaries, which need not be bases. [Lai–Sheynis](https://arxiv.org/abs/2309.14625) ruled out a particular structured family of exponential bases for the square boundary, not arbitrary bases. The distinction between frames, bases, and orthonormal bases is essential here. The two-dimensional Lebesgue-measure problem on polygon interiors is different.
