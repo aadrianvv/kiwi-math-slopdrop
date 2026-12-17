@@ -748,3 +748,7 @@
 ### Hardy extreme-point stability for infinite sparse holes and sharp midpoint radius
 
 [Fourier-hole manuscript](analysis/dyakonov-fourier-holes-lambda-two.md): the classical extreme-point and strong-extreme-point criteria survive deletion of any Λ(2) set of nonnegative Fourier coefficients. [Sharp midpoint manuscript](analysis/dyakonov-sharp-hardy-midpoint-radius.md): computes the exact radius for these spaces and for arbitrary finite-codimensional Hardy subspaces, including constraints that need not be weak-* continuous. Answers the stated positive-hole and quantitative scopes; no criterion for arbitrary deleted sets. Independently checked; external review pending.
+
+### Simplex faces in polytopes with few excess facets
+
+[Research manuscript](geometry/kalai-simplex-face-facet-excess.md): proves a simplex-face dimension bound for every polytope with d+k facets, without a simplicity assumption, and the sharp bound when a simple vertex exists. Distinguishes prior few-vertices and simple-case statements. Independent check passed; external review pending.
