@@ -487,3 +487,6 @@
 
 
 **[Aldous–Fill’s sharp asymptotic maximum for the Kemeny constant](probability/kemeny-aldous-fill-asymptotic-maximum.md).** On every connected simple n-vertex graph the stationary random-target time is at most n³/54+O(n^{5/2}), matching balanced barbells to leading order. A heavy-neighborhood contraction and the weighted cut formula on a spanning tree give the upper bound. This answers the first half of their 1994 Open Problem 6.13; the relaxation-time half was solved in 2018. It does not identify exact maximizers at each finite n.
+
+
+**[The sharp pseudohyperbolic disk in unicritical numerical ranges](analysis/unicritical-numerical-range-pseudohyperbolic-disk.md).** The full real-diameter disk lies in the numerical range of each unicritical compressed shift. Its pseudohyperbolic radius is at least cos(π/(n+1)), with equality at the nilpotent shift and strict increase to 1 as the repeated zero approaches the circle. This proves Bickel and coauthors’ 2023 geometric Conjecture 2.4, not a new proof of Crouzeix's theorem.
