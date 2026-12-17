@@ -712,3 +712,7 @@
 [Planar square-torus Brownian earthworm synchronization](probability/brownian-earthworm-square-torus-synchronization.md): for all sufficiently small deleted radii, synchronous normally reflected Brownian motions synchronize almost surely from every fixed pair of starts. This answers Burdzy–Chen–Pal Problem 1.3 in its stated planar geometry. It is not a planar-exterior or higher-dimensional claim. Independent proof check passed; same package as the exponent calculation.
 
 [Exact sharp Freyer–Henk dilation factor](geometry/freyer-henk-dilation-sharp.md): the attained maximum is (2m)^d−2^d+1 for every integer m≥2 in every dimension d≥1. This supersedes the earlier planar sharpness calculation and is counted in the same research entry. Independently checked; external review pending.
+
+### Eventual stable Kneser chromatic numbers reduce to bounded cores
+
+[Research manuscript](extremal/meunier-stable-kneser-cycle-line-reduction.md): proves eventual equality of cyclic and linear stability at fixed parameters, gives an exact computable bounded-core deficit, and derives new stated cases of Meunier’s conjecture. The broader host result handles bounded-degree forbidden pairs. It does not assert the unrestricted Meunier formula. All sections independently checked; external review pending.
