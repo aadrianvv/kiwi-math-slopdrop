@@ -91,3 +91,5 @@
 **A [uniform strict gain over the factorial representation-variance threshold](erdos-turan/et-factorial-gap.md).** The Wick remainder would force the normalized modulus of a random analytic limit onto a finite set. The curved scale profile rules this out. The gain is qualitative and does not change the stated integer multiplicity cutoff.
 
 **[Tensor volume for all planar pairs](slicing-tensor-planar.md).** The tensor section comparison holds for arbitrary centrally symmetric planar factors, with equality exactly when at least one is a parallelogram. The unnormalized deficit is Minkowski-monotone in either factor. The paper also gives an exact counterexample to a candidate higher-dimensional proof step, not to the underlying inequality.
+
+**[Stanley's conjecture for all supersolvable matroids](stanley-supersolvable.md).** A modular-flag construction produces nested pure monomial ideals for all flat contractions of coloopless matroids in this class. In particular every chordal graph is covered. This is not the unrestricted matroid conjecture. [Exact replays](stanley-supersolvable-replay.md) check the nested ideals on finite examples.
