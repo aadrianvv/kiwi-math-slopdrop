@@ -786,3 +786,7 @@
 ### Sharp dimensions for independent selfadjoint compressions
 
 [Research manuscript](analysis/rodman-spitkovsky-sharp-independent-compressions.md): resolves the Rodman–Spitkovsky universal dimension question, giving k in the real case and ⌈(k+1)/2⌉ in the complex case. Uses a degenerate-isotropic Grassmannian incidence calculation and credits the earlier sharpness examples. Independent check passed; external review pending.
+
+### Aldous–Fill cover-time bound for rank-one weighted complete bipartite walks
+
+[Research manuscript](probability/aldous-fill-rank-one-bipartite-cover.md): proves the stationary cover-time lower bound for arbitrary side sizes, factorized edge weights and arbitrary nonnegative holds. Includes explicit unweighted surplus and distinguishes earlier clique and balanced cases. Not the unrestricted Aldous–Fill conjecture. Independent check passed; external review pending.
