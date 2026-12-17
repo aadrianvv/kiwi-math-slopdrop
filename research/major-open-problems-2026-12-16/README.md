@@ -758,3 +758,5 @@
 ### Eventual independence-polynomial unimodality with small feedback sets
 
 [Research manuscript](graph/independence-unimodality-bounded-feedback-vertices.md): independence coefficients are unimodal for all sufficiently large n-vertex graphs having a feedback vertex set of size at most n^(1/3000), with no maximum-degree restriction. Uses and credits the forest inputs; not a new forest solve or a claim for all finite unicyclic graphs. Independent check passed; external review pending.
+
+[Hardy exposed-point companion](analysis/dyakonov-finite-codim-exposed-points.md): the exposed points of the unit ball of an arbitrary finite-codimensional complex Hardy subspace are exactly those with positive-measure unit-modulus contact. This answers Dyakonov’s other closing question, with no infinite-codimension claim. Independently checked; same Hardy research package.
