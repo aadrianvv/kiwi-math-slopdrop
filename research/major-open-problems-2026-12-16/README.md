@@ -672,3 +672,7 @@
 ### Discrete Aleksandrov reconstruction in width-two directions
 
 [Research manuscript](geometry/discrete-aleksandrov-width-two.md): primitive projection data detect every width-two direction in the stated integral-center setting and reconstruct the body from d−1 independent such directions, with the original translation convention. The planar precedent is credited; the unrestricted higher-dimensional problem remains open. Independent check passed.
+
+### Intrinsic heat diagonals in spherical chambers and at the ends of Euclidean time
+
+[Research manuscript](analysis/intrinsic-heat-diagonal-spherical-and-ball-ends.md): proves the Euclidean-ball monotonicity at sufficiently short and sufficiently long times, the whole one-dimensional case, and all-time divided-difference inequalities in spherical coordinate orthants. Intermediate Euclidean times in dimensions at least two remain open. Independent check passed.
