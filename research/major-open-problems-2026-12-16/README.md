@@ -965,3 +965,11 @@
 ### Schneider’s mixed support characterization under quasianalytic regularity
 
 - [Mixed Hessian support for analytic and tame convex functions](geometry/schneider-mixed-hessian-quasianalytic-support.md). Proves the local mixed-support conjecture when the functions are real analytic or smooth and jointly definable in a polynomially bounded o-minimal structure. On each zero-density ball one common rank obstruction persists throughout. The unrestricted smooth case is not claimed.
+
+### Fixed analytic Minkowski sums in dimension three
+
+- [The Krantz–Parks and Kiselman question](geometry/kiselman-three-dimensional-analytic-minkowski.md). The sum of any given pair of real-analytic compact convex bodies in three dimensions has a C² boundary, including the aligned rank-one curvature case. No generic rotation, larger-dimensional regularity, or smooth nonanalytic theorem is asserted. Independently checked in draft; external review pending.
+
+### No finite exact-volume isometric Helly number for cap-cut balls
+
+- [The fixed cap-cut shape in sufficiently high dimension](discrete/exact-helly-cap-cut-balls-orbit.md). For each fixed cap depth, every dimension beyond an explicit threshold admits finite convex families with arbitrarily large Helly obstruction. This answers the high-dimensional cap-cut case of Messina–Soberón, not the planar or affine classification. Independently checked in draft; external review pending.
