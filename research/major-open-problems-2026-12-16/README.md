@@ -1137,3 +1137,5 @@
 ### Sharp prescribed-value harmonic Schwarz lemma
 
 [Draft](analysis/mateljevic-prescribed-value-sharp-harmonic-schwarz.md). Determines Mateljević’s 2018 unrestricted differential constant at every prescribed nonzero value, including exact equality cases, and extends the center formula from the disk to all finite-dimensional source balls and Hilbert-ball targets. Credits the known zero-value and conformal cases. No finite-distortion conclusion at nonzero value.
+
+[Full compact-set shape theorem](geometry/steiner-compact-shape-moments-and-lift.md). Every Steiner direction sequence in every dimension admits a common sequence of rotations with square-summable increments that gives convergence in shape for all compact starting sets, including nonconvex and zero-volume sets. This answers the unrestricted 2012 Question 6.2. Ulivelli’s November 2026 convex-body theorem and its rotation machinery are credited. The new core is reflection averaging of the polynomial moments of compact offsets with a summable error. The earlier planar angle criterion and low-discrepancy threshold retain their distinct conclusions; count this as one Steiner package.
