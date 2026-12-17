@@ -852,6 +852,7 @@
 ### Exact order-three classification for nonnegative-matrix function preservers
 
 - [Scalar inequalities and four sparse test families](analysis/loewy-london-order-three-preservers.md). Answers the order-three case of the Loewy–London preserver problem for polynomials and entire functions, including repeated and reducible spectra. The earlier order-two classification and Hwang–Kim’s distinct spectral-realization result are credited. Higher orders are not claimed.
+- [A nonquadratic boundary already in order two](analysis/brannan-clark-kepler-quadratic-boundary-counterexample.md). Separately refutes the explicit quadratic-boundary proposal of Brannan–Clark–Kepler, via an open boundary patch not contained in any finite union of quadrics.
 
 ### Sharp standard log-Sobolev asymptotics for growing-color multislices
 
