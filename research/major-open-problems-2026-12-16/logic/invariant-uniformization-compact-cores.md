@@ -24,6 +24,8 @@ by right translation of the quantified variable. Thus translating $x$ only permu
 
 In particular this applies to $E_3$ on $X=(2^{\mathbb N})^{\mathbb N}$, where $x E_3 x'$ means that each row $x_n$ differs from $x'_n$ in only finitely many bits. The acting group is $G=H^{\mathbb N}$, $H=\bigoplus_{\mathbb N}\mathbb Z/2$ discrete, acting by rowwise addition. It has a basis of open tail subgroups. By [Kechris–Wolman, §5, examples after Lemma 5.1](https://arxiv.org/pdf/2405.15111#page=46), $E_3$ is not reducible to countable. Alternatively this also follows from §3 and the implication (a) to (b) proved there by Kechris–Wolman. Thus Conjecture 1.15(d) does not imply (a).
 
+The same compact-union property holds for $E_{\mathrm{ctble}}$, equality of the ranges of sequences of reals, answering the question at the end of [Kechris–Wolman §5](https://arxiv.org/html/2405.15111v3#S5). Repeat each term of a sequence infinitely often by setting $r(x)_{\langle i,j\rangle}=x_i$. Two such repeated sequences are in the same orbit under $S_\infty$ permuting coordinates exactly when the original ranges agree. The group $S_\infty$ is non-Archimedean, so pull the compact-union property back by this Borel reduction, using their Lemma 5.1. In fact the same implication holds for any Borel equivalence relation classifiable by countable structures, since its classification is a Borel reduction to isomorphism of countable structures, an $S_\infty$-orbit relation. The measure and category failures for $E_{\mathrm{ctble}}$ are already in Kechris–Wolman.
+
 ## 2. The two witnesses in Problem 5.3
 
 Let $Y=2^{\mathbb N}$ with binary coordinatewise addition and product Haar probability $\mu$. As in that problem let $B$ be a dense $G_\delta$ of measure zero. Put
