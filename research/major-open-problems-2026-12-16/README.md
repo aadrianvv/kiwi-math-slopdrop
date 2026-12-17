@@ -690,3 +690,7 @@
 ### The BK inequality for weighted series-parallel spanning trees
 
 [Research manuscript](probability/bk-matroid-two-sum-spanning-trees.md): proves closure under matroid 2-sums for a matching-mixture criterion, giving the weighted BK inequality for the stated series-parallel spanning-tree class. A K₄ counterexample concerns the proof criterion and conditional-cell inequality, not the global BK conjecture. Independent check passed; external review pending.
+
+### Almost additivity of Z₂-genus across a two-vertex amalgamation
+
+[Research manuscript](topology/hanani-tutte-two-amalgamation.md): proves Schaefer–Štefankovič’s orientable ±1 question for arbitrary two-vertex amalgamations and proves Euler Z₂-genus superadditivity, with the known upper allowance of two. It removes the former component-count defect. It does not settle the general higher-genus Hanani–Tutte problem. Independent proof check passed; external review pending.
