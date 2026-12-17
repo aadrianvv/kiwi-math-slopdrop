@@ -584,3 +584,7 @@
 ### Petty’s equilateral-set conjecture: block norms and their neighborhoods
 
 [Radial block norms and stability](geometry/petty-equilateral-radial-blocks-stability.md), [mixed coordinate blocks](geometry/petty-equilateral-mixed-coordinate-blocks.md), and [subquadratic blocks](geometry/petty-equilateral-subquadratic-blocks.md). The construction gives **n+1** equidistant points in the stated block-norm families covered by the three papers and yields open neighborhoods of general norms in the stated stable regimes. One research package; no claim for arbitrary norms. Independent proof checks passed; external review pending.
+
+### Directed graphon consensus without dwell time
+
+[Research manuscript](dynamics/graphon-directed-consensus-no-dwell.md): a persistent averaged cut condition implies exponential consensus for directed, time-measurable graphon dynamics. Answers Open Problem 3 for the stated weighted-gap hypotheses without a dwell-time interval or a common invariant density. Independent proof check passed; external review pending.
