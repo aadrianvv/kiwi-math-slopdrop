@@ -724,3 +724,7 @@
 [Sharp affine lattice-enumerator companion](geometry/freyer-henk-affine-lattice-enumerator-sharp.md): computes the attained exact factor for every nonsingular integral matrix and every fixed translation, with distinct formulas for integral and nonintegral translations. Same research package as the sharp scalar dilation theorem; does not address the separate lattice-polytope conjecture. Independently checked.
 
 [Arbitrary-gap binary Cantor companion](analysis/martio-m-domain-binary-series-criterion.md): gives a necessary-and-sufficient series criterion for the M-condition throughout the stated strongly separated class. Same research package; independent check passed.
+
+### Exact monotone circuit Hirsch reduction to near-simplex packing polytopes
+
+[Research manuscript](geometry/monotone-circuit-hirsch-antiblocking-reduction.md): transfers the monotone circuit question to bounded packing polytopes arbitrarily close to a simplex, preserving every monotone walk from the exposed face and the facet-minus-dimension allowance. This is a reduction, not a Hirsch bound or an unoriented-distance theorem. Independent check passed.
