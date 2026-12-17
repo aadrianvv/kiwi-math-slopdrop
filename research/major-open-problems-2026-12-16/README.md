@@ -620,3 +620,5 @@
 ### Poisson law and the threshold for random distinct subset sums
 
 [Research manuscript](probability/random-dissociation-poisson-threshold.md): gives the exact threshold and limiting probability for random distinct subset sums, plus integer and continuous Poisson laws for fixed symmetric primitive coefficient alphabets. This is a random result, not a deterministic Erdős bound. Independently checked; external review pending.
+
+[Nonquadratic inverse Hamilton–Jacobi companion](analysis/effective-hamiltonian-nonquadratic-distribution.md): for every radial power exponent greater than one other than two, the effective Hamiltonian determines the entire value distribution of any smooth periodic potential, in any dimension. The general quadratic law remains open. Separately audited; external review pending.
