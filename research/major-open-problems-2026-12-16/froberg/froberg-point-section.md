@@ -1,4 +1,6 @@
-# A point-section criterion for the full Fröberg series
+# A direct point-section proof of the terminal Fröberg criterion
+
+**Status.** This proves [the earlier terminal theorem](froberg-ci-terminal.md), Theorem 1, by uniform evaluation on a complete-intersection point section. The deficit inequality and unconditional terminal ranks are the same; this is a companion proof, not a new theorem or ranked entry.
 
 Let $S$ be a polynomial ring in $n\ge3$ variables over a characteristic-zero field. Choose $d_1,\dots,d_{n-1}\ge2$, and write
 $$

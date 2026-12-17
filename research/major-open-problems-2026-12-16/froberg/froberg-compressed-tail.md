@@ -1,4 +1,6 @@
-# Arbitrarily many higher-degree generators over a complete intersection: a full-series criterion
+# An apolar proof of the complete-intersection terminal criterion
+
+**Status.** This is an alternative proof of the full-series part of [the earlier terminal mixed-degree theorem](froberg-ci-terminal.md), Theorem 1. Its inequality is the same condition by Hilbert-function symmetry. It is not a new range or a separate ranked entry.
 
 Let $S$ be a polynomial ring in $n\ge3$ variables over a characteristic-zero field. Fix $d_1,\dots,d_{n-1}\ge2$, and write
 $$
