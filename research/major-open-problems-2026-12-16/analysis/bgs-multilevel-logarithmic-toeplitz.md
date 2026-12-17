@@ -2,6 +2,8 @@
 
 17 December 2026. Proof draft, independent review requested. This addresses the multilevel questions in [Böttcher–Grudsky–Schwartz (2008), Problems 4.2 and 4.3, printed p. 92](https://www.ece.mcmaster.ca/~schwam10/publications/MSjrnl8.pdf#page=12). Their notation uses the ordinary determinant, but [printed p. 87](https://www.ece.mcmaster.ca/~schwam10/publications/MSjrnl8.pdf#page=7) sets \(\log 0:=0\), and the proof of Proposition 3.4 uses the logarithm eigenvalue by eigenvalue. At singular finite sections these two readings differ: assigning zero to the logarithm of a zero determinant does not compute the sum of the logarithms of the nonzero eigenvalues.
 
+We use the intended Haar normalization in the surrounding equation (19): the printed line of Problem 4.2 has an extra factor \(1/(2\pi)\) before the already normalized integral, which is a typographical discrepancy not present in Problem 4.3.
+
 Use normalized Haar measure on \(\mathbb T^d\), and let \(T_n(a)\) denote the \(N n^d\)-dimensional block Toeplitz section on \(\{1,\ldots,n\}^d\) of a Hermitian \(N\times N\) trigonometric matrix polynomial \(a\). Write \(T^+\) for the Moore–Penrose inverse and \(\operatorname{pdet}T\) for the product of its nonzero eigenvalues (empty product one).
 
 **Logarithmic estimate.** Suppose \(\|a\|_\infty<1\) and \(\det a\) is not identically zero. For some \(\alpha\in(0,1]\), depending only on a Fourier degree bound and \(N\), one has
