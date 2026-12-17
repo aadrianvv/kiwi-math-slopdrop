@@ -8,14 +8,19 @@ For convex bodies P,Q in dimension n define
 \[
  E(P,Q)=\int |\det X|\,\mathbf1_{\{XP+b\subseteq Q\}}\,dX\,db
 \]
-using matrix and vector Lebesgue measure. Let $\Delta=\{x\in\mathbb R^n:x\ge0,\ \sum x_i\le1\}$, and write $\Delta_{n+1}$ for its one-dimension-higher counterpart. A sufficient condition for the pointwise cone conjecture of the [one-relation manuscript](sylvester-cone-merging.md) is
+using matrix and vector Lebesgue measure. Let $\Delta=\{x\in\mathbb R^n:x\ge0,\ \sum x_i\le1\}$, and write $\Delta_{n+1}$ for its one-dimension-higher counterpart. A sufficient condition for a pointwise cone inequality implying the ordinary Sylvester–Blaschke conjecture is
 \[
  \frac{E(P,Q)}{E(\Delta,Q)}\ \ge\
  \frac{E(P,\Delta)}{E(\Delta,\Delta)}                                      \tag{G}
 \]
 for every input P and every full n-dimensional section Q of $\Delta_{n+1}$ by an affine hyperplane. Here Q can be given any affine coordinates on its plane, since its affine scale cancels. In dimension three almost every such section is a tetrahedron (tautological equality) or a projective triangular prism: one vertex of the 4-simplex versus four, or two versus three, according to which sides are separated. For the latter, in the nonnegative homogeneous coordinates of the 4-simplex rescale the positive and negative coefficients of the section equation separately to unit absolute value; then equate the two group sums and renormalize them to one. This is a projective chart on the section giving a segment times a triangle.
 
-To see sufficiency, put $d=n+1$, let C be a full pointed closed cone in dimension d, w interior, and use coordinates in which the dual base $P=C^*\cap\{\xi:\langle \xi,w\rangle=1\}$ has coordinates $(x,1)$ and $w=e_d$. Then $y=(a,b)\in C$ precisely when $a\cdot x+b\ge0$ on P. Taking the first n rows as parameters, $\sum_{i=1}^{n+1}y_i=w$ with all rows in C describes exactly affine maps $P\to\Delta$. Adding all rows into the last gives the determinant of their linear part. Thus $A_C(w)=E(P,\Delta)$ in these coordinates. Likewise $B_C(w)$ is the ordinary Lebesgue volume of affine maps $P\to\Delta_{n+1}$. These two quantities have the same transformation factor upon changing the original cone coordinates.
+To see sufficiency, put $d=n+1$, let C be a full pointed closed cone in dimension d, w interior, and use coordinates in which the dual base $P=C^*\cap\{\xi:\langle \xi,w\rangle=1\}$ has coordinates $(x,1)$ and $w=e_d$. Define
+\[
+ A_C(w)=\int_{\substack{y_1,\ldots,y_d\in C\\\sum y_i=w}}|\det(y_1,\ldots,y_d)|,\qquad
+ B_C(w)=\int_{\substack{y_1,\ldots,y_{d+1}\in C\\\sum y_i=w}}1
+\]
+where the first integral uses Lebesgue measure on the first $d-1$ rows and the second on the first $d$, the final row being determined. For the chosen coordinates $y=(a,b)\in C$ precisely when $a\cdot x+b\ge0$ on P. Taking the first n rows as parameters, $\sum_{i=1}^{n+1}y_i=w$ with all rows in C describes exactly affine maps $P\to\Delta$. Adding all rows into the last gives the determinant of their linear part. Thus $A_C(w)=E(P,\Delta)$ in these coordinates. Likewise $B_C(w)$ is the ordinary Lebesgue volume of affine maps $P\to\Delta_{n+1}$. These two quantities have the same transformation factor upon changing the original cone coordinates.
 
 For completeness parameterize almost every such final affine map by the first n coordinates $Xx+b$ and last coordinate $u\cdot(Xx+b)+t$, with $\det X\ne0$. At fixed $X,b$ the Jacobian for $(u,t)$ is $|\det X|$, so
 \[
@@ -23,7 +28,13 @@ For completeness parameterize almost every such final affine map by the first n 
  E(P,Q_{u,t})\,du\,dt,\qquad
  Q_{u,t}=\{z:(z,u\cdot z+t)\in\Delta_{n+1}\}.
 \]
-Null sections contribute zero. Integrate (G) in these same coordinates. The reference P equal to $\Delta$ is the simplicial-cone case $A_C/B_C=d^d m_n(\Delta)$, $m_n$ the normalized expected simplex volume for $n+1$ uniform points. Hence (G) would imply $A_C(w)/B_C(w)\le d^d m_n(\Delta)$ for every base P, which by the Laplace integration in the [one-relation note](sylvester-cone-merging.md) would give the ordinary n-dimensional conclusion. It is enough to prove (G) for **simple** polytopes P, dense among full convex bodies: approximate by circumscribed polytopes and perturb finitely many supporting constants to avoid meetings of more than n facets; continuity follows by squeezing between homotheties and scaling the embedding integral.
+Null sections contribute zero. Integrate (G) in these same coordinates. To identify the reference, let $C=\{(tx,t): x\in K,\ t\ge0\}$ for an arbitrary n-dimensional convex body K. Integrating each convolution against $e^{-w_d}dw$ and using $dy=t^n\,dt\,dx$ gives
+\[
+ \frac{\int_C e^{-w_d}A_C(w)\,dw}{\int_C e^{-w_d}B_C(w)\,dw}
+ =\frac{(d!)^d n!\,|K|^{d+1}m_n(K)}{(n!)^{d+1}|K|^{d+1}}
+ =d^d m_n(K),
+\]
+where $m_n$ denotes the mean volume of the hull of $n+1$ independent uniform points divided by the volume of the body. When K is a simplex the ratio $A_C(w)/B_C(w)$ is constant on the interior, since ray rescalings act transitively and both transform by the same power of the absolute determinant. Equivalently this is the reference $P=\Delta$ after an affine choice of coordinates. Hence (G) would imply $A_C(w)/B_C(w)\le d^d m_n(\Delta)$ for every base P, and the same Laplace identity would give the ordinary n-dimensional conclusion. It is enough to prove (G) for **simple** polytopes P, dense among full convex bodies: approximate by circumscribed polytopes and perturb finitely many supporting constants to avoid meetings of more than n facets; continuity follows by squeezing between homotheties and scaling the embedding integral.
 
 ## 2. A sharp linear inequality
 
