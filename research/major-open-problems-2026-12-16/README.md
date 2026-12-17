@@ -1103,3 +1103,7 @@
 ### Axler–Čučković–Rao Bergman commutant counterexample
 
 [Draft](analysis/axler-cuckovic-rao-bergman-commutant-diffusion.md). The authors’ 2000 disk question has a negative answer already for the symbol z plus its conjugate. A diffusion hitting the open diameter yields exactly the bounded continuous commuting symbols in this example. The exact distributional criterion holds for measurable bounded symbols; a full trace classification for those is not claimed.
+
+### Weighted Steklov inverse spectrum at Fourier degree two
+
+[Draft](analysis/steklov-weighted-circle-quadratic-inverse.md). The weighted perimeter and the first three Steklov zeta invariants determine every positive trigonometric weight of degree at most two, within that class, up to disk conformal reparametrization and reflection. For exact degree two, rotation and reflection suffice; not a theorem for unrestricted smooth weights.
