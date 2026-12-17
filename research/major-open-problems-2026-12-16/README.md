@@ -203,3 +203,7 @@
 **[Full weak CSP dichotomy on ordered random hypergraphs with directed pins](thomas/csp-ordered-random-hypergraph-weak-all.md).** Arbitrary equality patterns and all fixed predicate arities are allowed in every uniformity. A cut-marked splice and bounded local support/parity consistency solve the order and forced-merge problem. The [lex-injection proof](thomas/csp-ordered-random-hypergraph-weak.md) is a companion; the earlier strict scope is subsumed, and the two directed bit pins remain hypotheses.
 
 **[CSP dichotomy for ordered unrestricted random hypergraphs with only the order named](thomas/csp-ordered-random-hypergraph-order-only.md).** Uniform switching masks and a separated octahedral bit decode remove both edge pins while allowing every equality pattern. The order must still be pp-definable; the preceding directed-pin result is subsumed.
+
+**[CSP dichotomy for transitive finite slots over pure equality](thomas/csp-equality-slots.md).** A model-complete core with a full row-permutation action and independent transitive finite slot actions is classified, without requiring the row equivalence to be named. This is not a classification of arbitrary finite covers.
+
+**[Quadratic cogirth for a spanning parallel-pair core](stanley/stanley-parallel-core.md).** A spanning paired restriction of cogirth at least (512(r+1)^2) suffices for the first differences to form an O-sequence and for Stanley's prediction to hold. The remaining elements are arbitrary; the paired-core assumption is essential to this proof.
