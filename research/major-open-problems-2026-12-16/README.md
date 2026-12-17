@@ -972,7 +972,7 @@
 
 ### No finite exact-volume isometric Helly number for cap-cut balls
 
-- [The fixed cap-cut shape in sufficiently high dimension](discrete/exact-helly-cap-cut-balls-orbit.md). For each fixed cap depth, every dimension beyond an explicit threshold admits finite convex families with arbitrarily large Helly obstruction. This answers the high-dimensional cap-cut case of Messina–Soberón, not the planar or affine classification. Independently checked in draft; external review pending.
+- [The fixed cap-cut shape in every dimension d ≥ 2](discrete/exact-helly-cap-cut-balls-all-dimensions.md). For each fixed cap smaller than a hemisphere, there are finite convex families with arbitrarily large Helly obstruction, answering Messina–Soberón Problem 3.0.4. The proof starts with three moving support maxima in the plane and lifts by projection. No affine-copy or general-shape classification is asserted. The [high-dimensional orbit proof](discrete/exact-helly-cap-cut-balls-orbit.md) gives a separate mechanism. Independently checked in draft; external review pending.
 
 ### Absolute continuity of Galton–Watson conductance
 
