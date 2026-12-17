@@ -917,3 +917,7 @@
 
 - [The exact mean of a single central patience-sorting pile](probability/patience-sorting-central-pile-mean.md). For i/√n→α∈(0,2), the mean is α log(2/α)√n+o(√n), as conjectured in 1999. Also c(i)~i/2 for the fixed-pile constants.
 - [The conjectured o(√n) variance bound is false](probability/patience-sorting-central-pile-variance.md). At every such α the variance is at least c(α)√n via retained independent order bits with unchanged final tops. This leaves an upper variance bound, a fluctuation law, and the weaker normalized L¹ shape open.
+
+### Riesz capacity is continuous in the exponent on thick compact sets
+
+- [Local capacitary thickness and the smooth-boundary conjecture](analysis/riesz-capacity-exponent-continuity-thick-sets.md). Answers Clark–Laugesen’s smooth-boundary question and gives a stronger equilibrium-almost-everywhere local condition. Includes bounded Lipschitz closures and positive-dimensional Ahlfors-regular compact sets, with weak equilibrium continuity in the stated regime.
