@@ -884,3 +884,11 @@
 
 - [Either an edge line is universal or there are at least n metric lines](graph-theory/chen-chvatal-all-outerplanar.md). Proves the full unweighted outerplanar case, including mixed odd/even faces, and subsumes the triangle-free and polygon-ear line-count cases. Classical circular-cut geometry is credited; the repair of repeated boundary lines is the new counting argument.
 - [Reproducible small-graph sanity checks](graph-theory/chen-chvatal-all-outerplanar-sanity.md). Enumerates all 26,232 labelled convex polygon dissections through size ten and checks the specific witnesses. Supplementary only; the general proof is above.
+
+### Strict Turán support gap for a sphere-punctured ball
+
+- [Scalar gap at the unit sphere, and sharp behavior near the outer sphere](analysis/turan-punctured-ball-support-gap.md). The closed-interior-support and Fourier-closure optimizations give strictly smaller values than vanishing on the complement, including the specific Broucke–Révész puncture at radius one in dimension three. The gap also has exact order as the puncture approaches the boundary; classical sphere nonsynthesis alone does not give a scalar gap.
+
+### One bisection gives cubical h-vector nonnegativity
+
+- [Every nontrivial uniform grid refinement of a Cohen–Macaulay cubical complex](algebra/adin-grid-refinement-nonnegative.md). The refined long Adin h-vector is nonnegative without assuming positivity before subdivision. This strengthens the known eventual-positivity statement for iterated bisection. The original, unsubdivided conjecture is not claimed.
