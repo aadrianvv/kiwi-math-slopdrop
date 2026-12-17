@@ -648,3 +648,5 @@
 ### Sharp Green-function level-set growth for periodic combs
 
 [Research manuscript](analysis/green-volume-fixed-inradius-periodic-combs.md): periodic combs have an exact squared-logarithmic level-set law. The nonconvex fixed-inradius class has sharp small-power growth of order p⁻², unlike the strip. This does not settle the convex optimizer or the optimal nonconvex coefficient. Independent check passed.
+
+[Random detecting-matrix companion](probability/random-detecting-matrix-sharp-lower.md): proves the matching iid all-input failure threshold, crediting the classical binary iid success bound of Erdős–Rényi. Also handles the stated symmetric primitive alphabets and fixed integer entry laws. Not an optimized deterministic-design lower bound. Independently checked.
