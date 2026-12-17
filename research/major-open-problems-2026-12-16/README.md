@@ -1085,3 +1085,7 @@
 ### The optimal Carlen–Frank–Lieb sum-inequality exponent
 
 - [The exact exponent for every n≥3 and real p≥2](analysis/carlen-frank-lieb-optimal-sum-exponent.md) proves the necessary exponent from the original conjecture is sufficient, with equality cases and a reproducible polynomial-positivity certificate. The earlier n=3, p≥3 case is credited. The optimized quantity is the original Γ, not optimality for the averaged-powers variant. Independently checked in draft; external review pending.
+
+### Unrestricted periodic dispersion in dimension three
+
+[Draft and exact certificate](discrete/torus-dispersion-unrestricted-dimensional-three-gap.md). For every point set with at least seven points on the three-torus, the minimum normalized largest empty periodic box volume is bounded uniformly away from the earlier lower bound of 3. The proof uses a two-dimensional one-label rectangle theorem with no lattice or spacing hypothesis. It does not determine the sharp constant.
