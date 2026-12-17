@@ -822,3 +822,7 @@
 [Operating functions on the positive-real Drury–Arveson cone](analysis/drury-arveson-positive-cone-operating-functions.md): only affine holomorphic functions operate on the entire stated cone in dimensions d≥7. Includes the logarithm question in the Drury–Arveson case. Same research package as the reciprocal obstruction; independently checked.
 
 [Four-generator zonotopes and enclosing tetrahedra](geometry/minimal-circumscribed-tetrahedron-four-zonotope.md): the sharp ratio 9/2 holds for every three-dimensional zonotope with at most four generators, with equality only for parallelepipeds. Not an all-zonotope or all-body assertion. Independently checked; same enclosing-simplex research direction.
+
+### Polychromatic coloring in every strictly convex Minkowski plane
+
+- [Every infinite configuration is countably polychromatic](geometry/minkowski-strict-planar-polychromatic.md). Proves the planar case of the Frankl–Gehér–Sagdeev–Tóth conjecture for all strictly convex norms, with no ambient extension assumption on isometric embeddings. Uses a finite-sphere-intersection metric lemma; no claim in higher dimensions.
