@@ -639,9 +639,11 @@
 
 [Hardy-space companion for integer dilations and finite multiwavelets](analysis/hardy-riesz-integer-multiwavelets-cuntz-index.md): the endpoint obstruction also rules out these systems in the stated integer-base regime. Same research package; no claim for arbitrary real dilations. Independent check passed.
 
-### Stanley–Zanello centered Gaussian-binomial unimodality
+### Centered Gaussian-binomial differences: independent proof and scope check
 
-[Research manuscript](algebra/stanley-zanello-centered-gaussian-unimodality.md): proves Conjecture 1.1(iv) with one eventual width threshold at each fixed height, simultaneously for all admissible smaller rectangles and shifts. The uniform centered first-difference estimate explains the single exceptional shift. Independent check passed; external review pending.
+[Research manuscript](algebra/stanley-zanello-centered-gaussian-unimodality.md): independent proof of the named fixed-height conjecture already solved in [Jaime Nistal’s 2 December 2026 proof](https://github.com/n1stal/conjecture-lab/blob/fd342d82b13372a41d92fd246e77983bcb55b44f/PalomarPackages/StanleyZanello/PROOF.md). Do not count the named solve as new. Broader smaller-height and quantitative scope is under priority review.
+
+### Companions to the Slepian first-zero result
 
 [Semimartingale companion](probability/slepian-first-zero-bridge-semimartingale.md) and [non-Markov companion](probability/slepian-first-zero-bridge-nonmarkov.md): the same first-zero window is a continuous semimartingale in its natural filtration with unit quadratic variation, but is not Markov. These answer the two additional questions in the original discussion. Independently checked; same research package.
 
