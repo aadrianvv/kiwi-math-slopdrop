@@ -931,8 +931,13 @@
 
 - [Full double-time convergence and convergence of span occupancy](probability/brownian-spans-invariance-occupation.md). Answers Evans–Pitman–Tang Conjectures 3.12 and 3.13 in dimension one and strengthens the dyadic coupling to almost sure convergence. The even-lag span count converges at scale N to a nondegenerate Brownian span-volume variable. It also answers Open Problem 3.8(1), with a null boundary; finite-component questions remain open here.
 - [Distinct lattice spans in transient dimensions](probability/random-walk-distinct-spans-transient.md). In every fixed dimension d≥3, the number of distinct positive return lags divided by N^(2/d) converges in L¹ to an explicit constant. The Green-function factor accounts for clusters of nearby repeated returns. This is the higher-dimensional analogue, not a component-count result about the Brownian set.
+- [The full double-time limit in dimension three](probability/brownian-spans-three-dimensional-pairs.md). Three-dimensional lattice return pairs converge jointly with the path to the Brownian equal-position pair set. A stopped-target hittability argument handles the non-pathwise step; the planar corollary from known no-touching results is credited.
 
 ### Sharp eventual monotonicity of the entire expected random-polytope f-vector
 
 - [Every face dimension and every uniform interior polytope](probability/random-polytope-interior-fvector-eventual-monotonicity.md). An exact conic-angle vacancy mixture yields a full power-log expansion, and hence sharp asymptotics for every fixed-order finite difference. All expected face counts eventually increase. No all-sample-size claim in higher dimensions and no boundary-sampling claim.
 - [Regular variation and nonuniform polytope laws](probability/random-polytope-regularly-varying-face-monotonicity.md). Positive-power growth gives all normalized fixed-order differences for any absolutely continuous law, including smooth positively curved bodies in every face dimension. Bounded piecewise-polynomial densities on polytopes also have sharp eventual positive first differences.
+
+### Sharp sparse-density thresholds for Sós’s prefix-sumset problem
+
+- [Threshold four for actual density zero, and three for lower density zero](arithmetic/sos-prefix-sumset-zero-density-thresholds.md). Both constants are attained, including arbitrarily sparse sets in the first case and upper density one in the second. Below four the prefixes admit uniformly bounded interval covers after properization and two-coordinate compression. This addresses the density question, not all prefix structures.
