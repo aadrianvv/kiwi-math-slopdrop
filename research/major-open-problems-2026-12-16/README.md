@@ -1001,3 +1001,7 @@
 ### Leading real Waring rank of ternary monomials
 
 - [Every fixed pair with one exponent tending to infinity](algebra/real-waring-ternary-dominant-exponent.md). For fixed a≤s the real and rational leading rank is (s+1)B when a<s, but (a+2)B when a=s≥2, with bounded error. The latter is a leading-order gap from complex rank. Minimum exponent one is prior; exact finite ranks for general exponents are not claimed. Independently checked in draft; external review pending. The [fixed-form theorem](algebra/real-waring-growth-apolar-curves.md) characterizes the leading coefficient of real rank of Fz^B for every fixed nonconstant form F by the minimum degree of a reduced real-dense curve through its apolar scheme. It gives [explicit coefficients for all fixed binary forms](algebra/real-waring-growth-binary-apolar-pencils.md), and for monomials of any dimension with a unique smallest exponent, the latter also over the rationals.
+
+### Exact spectral gap reduction for Aldous–Fill linear polymers
+
+- [The full chain has exactly the cluster-count gap](probability/aldous-fill-linear-polymer-exact-spectral-reduction.md) for all finite n ≥ 2 and all fragmentation rates β > 0. The gap differs from √(β²+4β) by at most 26/n, giving sharp relaxation in the b/n regime singled out by Aldous–Fill. The proof uses an equilibrium Dirichlet-form comparison rather than assuming trajectory lumping. No mixing-time or all-model claim. Independently checked in draft; external review pending.
