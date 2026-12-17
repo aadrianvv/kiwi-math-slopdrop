@@ -929,6 +929,7 @@
 ### Brownian span sets: invariance, occupation, and closure of the interior
 
 - [Full double-time convergence and convergence of span occupancy](probability/brownian-spans-invariance-occupation.md). Answers Evans–Pitman–Tang Conjectures 3.12 and 3.13 in dimension one and strengthens the dyadic coupling to almost sure convergence. The even-lag span count converges at scale N to a nondegenerate Brownian span-volume variable. It also answers Open Problem 3.8(1), with a null boundary; finite-component questions remain open here.
+- [Distinct lattice spans in transient dimensions](probability/random-walk-distinct-spans-transient.md). In every fixed dimension d≥3, the number of distinct positive return lags divided by N^(2/d) converges in L¹ to an explicit constant. The Green-function factor accounts for clusters of nearby repeated returns. This is the higher-dimensional analogue, not a component-count result about the Brownian set.
 
 ### Sharp eventual monotonicity of the entire expected random-polytope f-vector
 
