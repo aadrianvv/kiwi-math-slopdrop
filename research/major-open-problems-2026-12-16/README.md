@@ -857,3 +857,7 @@
 ### Sharp standard log-Sobolev asymptotics for growing-color multislices
 
 - [Universal leading upper factor two and a matching entropy-balanced lower bound](probability/multislice-standard-log-sobolev-balanced-asymptotic.md). With swap rates 1/n the constant is asymptotic to 2 log m for logarithmically balanced profiles of m→∞ colors, with no count-growth restriction. The argument retains the full one-site entropy recursion under adaptive two-color protection. No exact claim for arbitrary fixed-color profiles or the modified inequality.
+
+### All Fermat exponents and projective curves in Hardy model spaces
+
+- [Bounded nondegenerate lifts in a common Blaschke model space](analysis/dyakonov-fermat-real-schottky.md). Extends Ferudun’s cubic witness to all higher exponents and, via real Schottky uniformization and a real cover, to any smooth complex projective curve. Higher Fermat spectra are Cantor, arclength-null, and positive capacity; Garcia’s small-spectrum nonexistence regime and the exact cubic prior are credited.
