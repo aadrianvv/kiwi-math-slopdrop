@@ -792,3 +792,15 @@
 [Research manuscript](probability/aldous-fill-rank-one-bipartite-cover.md): proves the stationary cover-time lower bound for arbitrary side sizes, factorized edge weights and arbitrary nonnegative holds. Includes explicit unweighted surplus and distinguishes earlier clique and balanced cases. Not the unrestricted Aldous–Fill conjecture. Independent check passed; external review pending.
 
 [Equal-mass multipartite Aldous–Fill companion](probability/aldous-fill-equal-mass-multipartite-cover.md): extends the stationary lower bound to the stated rank-one multipartite walks with equal part masses and arbitrary holds. Arbitrary unequal part masses for three or more parts are not covered. Same research package; independent check passed.
+
+### Exact root-to-critical-point transport for radial random polynomials
+
+[Research manuscript](probability/random-polynomial-critical-wasserstein-radial-limit.md): proves the exact n-scaled W₁ limit for the stated radial laws, including 8/3 for the uniform disk. Microscopic shifts and the change from n to n−1 atoms both contribute. No arbitrary-law or circle claim. Independent check passed.
+
+### Reciprocal failure in Drury–Arveson spaces of dimension at least eight
+
+[Research manuscript](analysis/sundberg-drury-arveson-reciprocal-high-d.md): gives actual functions with real part at least one whose reciprocals leave the space, answering Sundberg negatively for d≥8. Dimensions four through seven are not claimed. Independent proof check passed.
+
+### Affine diameters: failure under weak relative position and definable-body bounds
+
+[Research manuscript](geometry/affine-diameter-weak-and-definable.md): the stated weak general-relative-position finiteness implication fails in d≥3. For definable bodies the manuscript gives a sharp finite-versus-continuum dichotomy and parity results, distinguishing planar precedents and the stronger relative-position condition. Independently checked.
