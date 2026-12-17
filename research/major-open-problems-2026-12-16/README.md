@@ -774,3 +774,5 @@
 ### Exact spectral classification of codimension-two normal compressions
 
 [Common algebraic locus and hyperbola test](analysis/normal-compression-algebraic-locus-and-hyperbola.md); [complete codimension-two classification](analysis/normal-compression-complete-codimension-two.md). The spectral-only criteria include the coupled crossed-axis case, repeated values and shared labels. Credits the earlier Ikramov–Elsner and Katsouleas–Maroulas precursors. This is the codimension-two part of Audenaert–Kittaneh Problem 8, not a higher-codimension sufficiency theorem. Independently checked; external review pending.
+
+[Hilbert-block Petty and Karasev companion](geometry/petty-karasev-hilbert-block-graph-spectra.md): complementary graph spectra give equilateral sets in explicit two-block dimensions, including infinite families outside the cited Lin condition. This is a construction for stated dimensions, not the general two-block question. Independently checked; grouped with the Petty campaign.
