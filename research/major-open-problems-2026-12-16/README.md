@@ -479,3 +479,8 @@
 
 
 **[Exact rotational-symmetry threshold for centroid-preserving sections](geometry/loewner-revolution-dimension-threshold.md).** Every convex body of revolution in dimensions three and four has a genuinely oblique centroid-preserving section and hence a continuum of them, even without smoothness. The known dimension-five constructions show a sharp boundary within bodies of revolution. The unrestricted one-section minimum is credited to Wang–Xiong–Yang and is not new here.
+
+
+**[Universal stationary hitting-time costs under circulation](probability/stationary-hitting-circulation-cost-classification.md).** In continuous time these are exactly the Bernstein costs up to a constant; in discrete time the increments from time two onward are exactly moment sequences of positive measures on [-1,1]. Negative discounts include the odd-hitting-time probability. The killed-star perturbation proves necessity with genuine stationary chains. [Four-state sharpness examples](probability/stationary-hitting-circulation-sharpness.md) rule out ordinary stochastic dominance and show that every real moment above one can increase despite a strict mean decrease. The earlier Laplace comparison and Aldous–Fill conjecture are credited to Huang–Mao.
+
+**[Ehrhart positivity for networks with Wheatstone blocks](combinatorics/ehrhart-K4-wheatstone-networks.md).** A seven-term exact fixed-edge K4 kernel in Li–Shao’s positive cone propagates to arbitrary series and parallel combinations of edges and Wheatstone blocks, with an optional closing edge. This permits unbounded rank and repeated K4 subgraphs, not all graphic matroids. The state recursion and finite lattice-count certificate are bundled.
