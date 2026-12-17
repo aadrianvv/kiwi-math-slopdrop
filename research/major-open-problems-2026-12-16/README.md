@@ -616,3 +616,7 @@
 ### No Schwartz Riesz wavelet for the Hardy space
 
 [Research manuscript](analysis/hardy-schwartz-riesz-wavelet-cuntz-index.md): a Cuntz-algebra endpoint index rules out a dyadic Schwartz Riesz wavelet in the positive-frequency Hardy space, answering Seip’s question as stated in Bownik–Rzeszotnik Problem 2.2. No affine-dual hypothesis. This is separate from the unrestricted L² wavelet construction above. Independent check passed; external review pending.
+
+### Poisson law and the threshold for random distinct subset sums
+
+[Research manuscript](probability/random-dissociation-poisson-threshold.md): gives the exact threshold and limiting probability for random distinct subset sums, plus integer and continuous Poisson laws for fixed symmetric primitive coefficient alphabets. This is a random result, not a deterministic Erdős bound. Independently checked; external review pending.
