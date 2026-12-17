@@ -943,3 +943,7 @@
 ### Sharp sparse-density thresholds for Sós’s prefix-sumset problem
 
 - [Threshold four for actual density zero, and three for lower density zero](arithmetic/sos-prefix-sumset-zero-density-thresholds.md). Both constants are attained, including arbitrarily sparse sets in the first case and upper density one in the second. Below four the prefixes admit uniformly bounded interval covers after properization and two-coordinate compression. This addresses the density question, not all prefix structures.
+
+### Simplex–cosimplex in dimension two for generalized permutohedra
+
+- [Every generalized permutohedron has a triangle or cotriangle](geometry/simplex-cosimplex-generalized-permutohedra.md). Proves the k=2 Kalai–Kleinschmidt–Meisinger case in type A, and exactly classifies the cotriangle-free examples in dimension at least four as positive weighted differences of a coordinate simplex. In particular every matroid base polytope of intrinsic dimension at least four has a cotriangle. No higher-k or arbitrary-polytope claim.
