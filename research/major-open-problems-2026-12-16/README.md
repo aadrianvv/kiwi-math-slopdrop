@@ -973,3 +973,7 @@
 ### No finite exact-volume isometric Helly number for cap-cut balls
 
 - [The fixed cap-cut shape in sufficiently high dimension](discrete/exact-helly-cap-cut-balls-orbit.md). For each fixed cap depth, every dimension beyond an explicit threshold admits finite convex families with arbitrarily large Helly obstruction. This answers the high-dimensional cap-cut case of Messina–Soberón, not the planar or affine classification. Independently checked in draft; external review pending.
+
+### Absolute continuity of Galton–Watson conductance
+
+- [Lyons–Pemantle–Peres Question 4.1](probability/galton-watson-conductance-absolute-continuity.md) and [removal of the offspring-moment condition](probability/galton-watson-conductance-no-moment.md). Unit-edge conductance and resistance conditioned on survival are absolutely continuous for every nonconstant locally finite supercritical offspring law. Perlin's bounded-density theorem for bounded offspring always at least two is credited; no boundedness of the general density is claimed. Independently checked in draft; external review pending.
