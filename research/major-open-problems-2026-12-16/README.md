@@ -67,3 +67,5 @@
 **Planar eight-point Sylvester minimum: [proof](sylvester-eight-shaking.md) and [exact certificate](sylvester-eight-shaking-certificate.py).** The minimum is $323/66150$, uniquely at triangles. A discrete superharmonic argument reduces arbitrary hinge repetitions to distinct sites before the finite comparison. The lower bound for all sample sizes remains open.
 
 **Strict balance for [independent head components after a fork](balance-head-components.md).** A fixed strictly balanced comparison follows for a continuation made of independent head components when one largest component has at most two post-head minima. A four-chain example shows why testing only the original heads cannot prove this result. The general strict-gap question is not settled.
+
+**All sample sizes with [zero or one endpoint derivative](sylvester-shaking-forest.md).** A parking-walk and path-Laplacian forest proof verifies these triangle-side comparisons for arbitrary sample sizes, including shaking when both extreme heights are pinned at zero-width tips. Terms of endpoint degree at least two are not covered by this argument.
