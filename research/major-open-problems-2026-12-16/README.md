@@ -676,3 +676,7 @@
 ### Intrinsic heat diagonals in spherical chambers and at the ends of Euclidean time
 
 [Research manuscript](analysis/intrinsic-heat-diagonal-spherical-and-ball-ends.md): proves the Euclidean-ball monotonicity at sufficiently short and sufficiently long times, the whole one-dimensional case, and all-time divided-difference inequalities in spherical coordinate orthants. Intermediate Euclidean times in dimensions at least two remain open. Independent check passed.
+
+### Exact Z₂-genus of K₄,ₙ
+
+[Research manuscript](topology/hanani-tutte-k4n-exact-z2-genus.md): proves the exact orientable and Euler Z₂-genera for K₄,ₙ, the m=4 case explicitly requested by Fulek–Kynčl. It uses a parity-selected rank estimate in the established Gram setup. It makes no claim for general m. Independent check passed; external review pending.
