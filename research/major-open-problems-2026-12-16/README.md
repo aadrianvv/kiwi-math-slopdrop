@@ -1029,3 +1029,7 @@
 ### The next random-walk Sylvester size is not distribution-free
 
 - [Exact conditional nonvertex law for d+3 consecutive points](probability/sylvester-walk-next-size-nonuniversality.md). The law is controlled by one planar Gale-configuration statistic whose possible values are determined. Convex-position probability is nonuniversal already for smooth compactly supported i.i.d. increments in every d≥2. The established d+2 theorem and universal expectations are untouched. Independently checked in draft; external review pending.
+
+### Nonsurjective quartic sphere embeddings into Hilbert-valued L⁴
+
+- [Every such sphere isometry extends linearly, without assuming onto](analysis/quartic-sphere-embeddings-into-l4.md). The binary quadratic rank-one argument gives a finite-dimensional positive-semidefinite square criterion and excludes even nonlinear sphere embeddings of real 2-by-2 Schatten-4 into these targets. This concerns embeddings, not the already solved surjective Tingley problem or other exponents. Independently checked in draft; external review pending.
