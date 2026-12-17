@@ -574,3 +574,5 @@
 ### Yaskin–Zhang: nonuniqueness from one prescribed inner body
 
 [Research manuscript](geometry/yaskin-zhang-cap-nonuniqueness.md): identical outward cap volumes at every supporting hyperplane of one prescribed common inner body do not determine the outer body, even for analytic strictly convex origin-symmetric bodies in every dimension at least two. The two outer bodies are congruent but distinct. Independently checked; external review pending.
+
+[Flynn–Poonen–Schaefer companion: six denominator primes](arithmetic/flynn-poonen-schaefer-six-denominator-primes-higher-periods.md). No rational period at least seven is possible under this cap; period six remains open. Independently checked certificate. Same research entry as the five-prime theorem.
