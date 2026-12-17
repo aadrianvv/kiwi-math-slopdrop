@@ -668,3 +668,7 @@
 ### A uniform fixed-lower-height advance on centered Gaussian differences
 
 [Research manuscript](algebra/gaussian-centered-differences-fixed-lower-height.md): after crediting Nistal for the original fixed-upper-height Stanley–Zanello conjecture, proves the separate eventual comparison for a fixed lower height and arbitrary upper aspect ratio. Independent check passed; no duplicate named solve counted.
+
+### Discrete Aleksandrov reconstruction in width-two directions
+
+[Research manuscript](geometry/discrete-aleksandrov-width-two.md): primitive projection data detect every width-two direction in the stated integral-center setting and reconstruct the body from d−1 independent such directions, with the original translation convention. The planar precedent is credited; the unrestricted higher-dimensional problem remains open. Independent check passed.
