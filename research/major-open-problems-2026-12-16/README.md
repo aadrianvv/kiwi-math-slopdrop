@@ -867,6 +867,7 @@
 ### Polish Feller realizations of reversible heat-kernel limits
 
 - [Intrinsic heat-row quotient with joint stochastic continuity](probability/aldous-markov-limit-polish-feller.md). Represents the same sampled density arrays on a fully supported Polish space, with strong Feller continuity at positive times and joint weak continuity at time zero. Answers the representation form of Aldous’s 2018 question; preserving every invisible original label can fail, and no càdlàg or locally compact C₀ claim is made.
+- [A direct array limit and a necessary trace-normalization correction](probability/towsner-markov-density-limit-normalization.md). A standard spectral/probabilistic proof under the uniform bounded-trace assumption, with a counterexample to automatic preservation of trace two and an exact list of the possible lost eigendirections.
 
 ### Exact recurrence criterion for anisotropic random walks on rows
 
