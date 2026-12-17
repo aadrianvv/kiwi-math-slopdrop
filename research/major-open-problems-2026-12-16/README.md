@@ -923,3 +923,7 @@
 - [Local capacitary thickness and the smooth-boundary conjecture](analysis/riesz-capacity-exponent-continuity-thick-sets.md). Answers Clark–Laugesen’s smooth-boundary question and gives a stronger equilibrium-almost-everywhere local condition. Includes bounded Lipschitz closures and positive-dimensional Ahlfors-regular compact sets, with weak equilibrium continuity in the stated regime.
 - [Every countable jump set is realizable](analysis/riesz-capacity-prescribed-jump-sets.md). For compact sets in R^n with nonempty interior one can prescribe exactly any countable set of exponent jumps in [0,n), even a dense countable set.
 - [Exact restriction for connected sets](analysis/riesz-capacity-connected-jump-sets.md). Connectedness excludes jumps below one. Every countable subset of [1,n) is realized by a path-connected compact set with interior.
+
+### Brownian span sets: invariance, occupation, and closure of the interior
+
+- [Full double-time convergence and convergence of span occupancy](probability/brownian-spans-invariance-occupation.md). Answers Evans–Pitman–Tang Conjectures 3.12 and 3.13 in dimension one and strengthens the dyadic coupling to almost sure convergence. The even-lag span count converges at scale N to a nondegenerate Brownian span-volume variable. It also answers Open Problem 3.8(1), with a null boundary; finite-component questions remain open here.
