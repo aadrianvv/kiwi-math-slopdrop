@@ -1,0 +1,55 @@
+# Arbitrary small-\(\Gamma\) sources: fund the marked parity core with medium columns
+
+Let \(D=D'\vdash N\) with \(\Gamma(D)=\max_i i(D_i-D_{i+1})\le N^{1/2+o(1)}\). For a target \(\lambda\), write \(l=\min(w(\lambda),h(\lambda))\), \(L=\max(w(\lambda),h(\lambda))\). Work over \(\mathbb C\), and call a label **double** when it occurs in both flip signs of the square.
+
+**Theorem.** Fix \(1/3<\alpha<1/2\), \(1/2<\beta<2/3\), and \(\eta>0\). Assume along the source and target sequence that
+\[
+ L\max(\sqrt N,l)^2\le N^{2-\eta},                         \tag{1}
+\]
+and the target has total area \(A\ge N^{1-o(1)}\) in columns of height between \(N^\alpha\) and \(N^\beta\). Then \(\lambda\) is double for \(D\) eventually. If the transpose also has this medium-column area, both orientations are double. In particular **for every target of Durfee size \(N^{1/2-o(1)}\)** condition (1) alone guarantees both signs in both orientations for every such small-\(\Gamma\) source. There is no short-column mass condition in this near-maximal-Durfee corollary.
+
+This is a distinct funding step beyond [the short-arm theorem](kronecker-signed-gamma-short-arms.md). The target itself can lie well beyond [Nwabuisi's quantitative side-product window](kronecker-signed-transversal.md#6-primary-priority-correction-the-product-window-split-is-implicit-already). We use his **ordinary** result only on smaller payments and [the new marked bounded-step asymmetric theorem](kronecker-signed-asymmetric-transversal.md) for the residual signed core.
+
+## 1. Equal-sum paired blocks without repeated column heights
+
+Given any list of positive integer weights \(\le H\le N\), let \(B=\lceil4\log_2(N+1)\rceil\). Among any \(B\) individual items the \(2^B\) subsets have sums in \([0,BH]\). Since \(2^B>BH+1\) for large \(N\), two distinct subsets have equal sum. Remove their intersection; the remaining two disjoint subsets are nonempty, of exactly equal positive sum. Remove both of them from the pool and repeat. This partitions all but fewer than \(B\) items into **paired blocks**, where each pair consists of two disjoint lists with equal total weight \(\le BH\). The left and right lists need not have the same individual heights or the same cardinality.
+
+For a prescribed positive modulus \(s\), use one common weight from each paired block. Group these weights by the partial-sum pigeonhole principle into disjoint nonempty batches of at most \(s\) paired blocks of total one-side weight zero modulo \(s\). Stop with fewer than \(s\) unused paired blocks. After batching, each group weighs at most \(sBH\) on each side, and the total lost weight (both sides together) is \(O(sBH)\). Thus from weight \(A\) we get a usable list of equal bilateral weights of total one-side mass \(A/2-O(sBH)\), even if all column heights are distinct.
+
+## 2. Bounded-step residue: same source deletion, new match
+
+Retain the source construction from [short-arm §§1–2](kronecker-signed-gamma-short-arms.md#1-symmetric-deletion-and-consecutive-missing-jumps), with \(A\) now the medium-column area. In detail let \(d\) be the source Durfee size and \(X=\lfloor\min(d/10,\sqrt A/100)\rfloor\). The source side and \(d\) are \(N^{1/2+o(1)}\) and \(N^{1/2-o(1)}\), respectively. Its adjacent distinct short lengths have gap \(\le\Gamma/d=N^{o(1)}\). The optional pool consists of every other distinct row length in \([X,2X]\), with \(N^{1/2-o(1)}\) distinct entries and total \(S=N^{1-o(1)}\), \(S\le A/2500\).
+
+[Bringmann–Wellnitz, Thms. 4.1 and 4.3](https://arxiv.org/pdf/2010.09096#page=10) give a subpower modulus \(s\) so that every multiple of \(s\) in \([S/4,S/2]\) is a subset sum of the optional pool (density exceeds all required polylogs and at least three quarters of its distinct entries are divisible by the chosen \(s\)). Put the mandatory thinning at each length into groups of \(s\) rows, leaving at least one and at most \(C+s\) copies, for subpower \(C=\lceil\max(1,100\Gamma^2/A,4\Gamma/d)\rceil\). The mandatory total \(P_0\) is zero modulo \(s\) and \(\le A/100\). An optional subset sum is realized by deleting one additional row at each selected length. Thus every multiple of \(s\) in \([P_0+S/4,P_0+S/2]\) is a possible one-side deletion weight \(P\). Only a nonconsecutive sequence of old length classes can be completely deleted. In a self-conjugate diagram the interval for the old drop \(D_i-D_{i+1}\) is exactly the index set of rows of length \(i\), hence the symmetric compression kills no two consecutive distinct drops. Therefore at most two old lengths ever merge, and the residual maximum multiplicity is \(b_0\le 2(C+s)=N^{o(1)}\). All selected rows have length \(<d\), so chosen rows and columns are disjoint as sets of boxes; the two removed source packets are \(E\) and its transpose, each of size \(P\).
+
+Now apply §1 to the medium columns of \(\lambda\), \(H=\lfloor N^\beta\rfloor\). The weight error and each group's one-side mass are \(O(sBH)=N^{\beta+o(1)}=o(S)\). The total available one-side area is \(A/2-o(A)\), larger than \(P_0+S/2\). Take a prefix of groups until first reaching \(P_0+S/4\); its exact weight is an admissible \(P\), since the overshoot is \(o(S)\) and the weights are multiples of \(s\). Its two column lists give target factors \(\gamma_1,\gamma_2\), each of size \(P\). The leftover columns give \(\lambda_0\) with \(N_0=N-2P\ge .96N\). This match does not require the two target factors to be equal.
+
+## 3. Product-window payment only on the two removed packets
+
+The removed \(E\), whatever its multiplicities, has longest side \(L_E\le D_1=N^{1/2+o(1)}\), and \(P\ge S/4=N^{1-o(1)}\). Each \(\gamma_i\) has height at most \(N^\beta\) and width at most \(P/N^\alpha\le N^{1-\alpha}\). Thus for \(\xi=\min(2/3-\beta,\alpha-1/3)>0\),
+\[
+   L_E^2 L_{\gamma_i}\le N^{5/3-\xi+o(1)}
+                =o(P^{5/3}).
+\]
+Apply [Nwabuisi, Hexagon 2612.02414v1, Thm. 1.2 and §5.3](https://hexagonmath.org/pdf/2612.02414v1#page=37) with trivial endpoint labels, to the degree-\(P\) triple \((E,E,\gamma_i)\). The ordinary product window has no self-conjugacy or shape-type requirement. Each \(\gamma_i\) therefore occurs in the ordinary square, so is available in at least one flip sign. No signed claim in Nwabuisi is required here.
+
+The core is the subpower-multiplicity self-conjugate residue of §2. By decreasing box sides under column removal, \(\lambda_0\subseteq\lambda\) retains
+\[
+   L_0\max(\sqrt{N_0},l_0)^2\le N_0^{2-\eta/2}
+\]
+eventually (one may decrease \(\eta\)). Use the [exact asymmetric box test for the bounded-step core](kronecker-signed-gamma-short-arms.md#3-ordinary-short-column-payment-then-the-signed-core), with parameter \(q=\lceil Q_0\max(1,l_0/\sqrt{N_0})\rceil\) for subpower \(Q_0\). It supplies both signs of \(\lambda_0\). The signed row-union semigroup, applied first on \(D=E\sqcup T\) and then on \(T'=E\sqcup R'\), supplies
+\(\lambda=\gamma_1+\gamma_2+\lambda_0\); componentwise addition means union of the selected column lists. Transposing both source copies for the second cut preserves their flip signs. The two ordinary factors supply some signs \(\epsilon_1,\epsilon_2\), not necessarily the same, and multiplication by their fixed product takes the two core signs to the two signs of \(\lambda\). This uses no signed target-transpose rule.
+
+## 4. The two missing geometries
+
+**Large Durfee, irrespective of arms.** If the target Durfee size \(r\ge N^{1/2-o(1)}\), then its first \(r\) columns all have height at least \(r>N^\alpha\) eventually. At most \(N^{1-\beta}=o(r)\) of them can have height \(>N^\beta\), so the remaining ones alone supply at least \(r(r-o(r))=N^{1-o(1)}\) medium area. The identical argument applies to the transpose.
+
+**Negligible short mass in both orientations, irrespective of Durfee.** If additionally \(\beta>1-\alpha\), short columns here mean height \(\le N^\alpha\). For each column of height \(>N^\beta\), all but at most \(N^{1-\alpha}+1\) boxes lie in rows of width \(\le N^\alpha\): after that row index this follows from the area bound on a nonincreasing row list. Thus the total area in such tall columns is at most \((1+o(1))\) times the transpose's short-column mass. If both orientations' short areas are \(o(N)\), both medium areas are \(N-o(N)\). For example take \(\alpha=5/12\), \(\beta=3/5\). This covers the requested regime with no macroscopic short funding, not just when a near-maximal square is available.
+
+## 5. Exact family separating the previously used windows
+
+Take the fat staircase \(D=(2j,j-1,\ldots,2,1^{j+1})\), \(N=j(j+1)/2+2j\), with \(\Gamma=2j=O(\sqrt N)\), but maximal row multiplicity \(j+1\asymp\sqrt N\). Set \(r=\lfloor4\sqrt N/5\rfloor\). From the \(r\times r\) square, reserve enough area to extend the first \(\lfloor N^{1/5}\rfloor\) rows by exactly \(\lfloor N^{3/5}\rfloor\) more boxes per row, and the first \(\lfloor N^{1/10}\rfloor\) columns by exactly \(\lfloor N^{3/4}\rfloor\) more boxes per column. Before those extensions distribute the remaining exterior area, one third horizontally among the first \(\lfloor r/3\rfloor\) rows and the remainder vertically among the first \(\lfloor r/4\rfloor\) columns, in each case with amounts differing by at most one and with larger amounts first. Both shoulder areas are \(\Theta(N)\), and horizontal/vertical construction remains disjoint and nonincreasing. The far extensions are two polynomially broad but sparse-in-area tails.
+
+The resulting non-self-conjugate \(\lambda\) has Durfee \(r>d(D)\), width \(\Theta(N^{3/5})\), height \(\Theta(N^{3/4})\), and satisfies (1) with any fixed \(\eta<1/20\). For every fixed \(\delta>0\), its short-column area (height threshold \(N^{1/2-\delta}\)) is \(O(N^{4/5}+\sqrt N)\), and that of the transpose is \(O(N^{17/20}+\sqrt N)\). Indeed the square columns have height \(\ge r\), and all shoulder columns except the possible one shorter last column have height \(\lfloor r/3\rfloor\) (transposed: \(\lfloor r/4\rfloor\)); only the far tails and the partial shoulder columns contribute short area eventually. Nevertheless the two tails outside the \(N^{.51}\) square have areas \(\Theta(N^{4/5})\) and \(\Theta(N^{17/20})\). Thus the earlier short-column funding and the signed exterior-area guard both fail. The whole source-target longest-side product is \(\Theta(N^{7/4})\), beyond Nwabuisi's quantitative \(N^{5/3}\) product implication; the source itself is not bounded-step. Its Plancherel log mass is \((2-\log 8)N+O(\sqrt N\log N)\) as in the fat-staircase check of the short-arm note, outside the two-Plancherel input hypothesis. This is a genuine new signed asymmetric instance beyond those windows.
+
+**Scope.** The medium-payment step closes the high-Durfee and both-short-negligible cases *within* (1). It does not prove signed universality for all small-\(\Gamma\) sources; targets outside the bounded-step asymmetric core geometry still require a new method. The ordinary product result used on the paid pieces is credited as prior, not counted as a new theorem.
