@@ -878,7 +878,9 @@
 ### Aldous’s stochastic-coalescent Feller conjecture is false
 
 - [Strictly positive real-analytic kernel with incompatible finite starting approximations](probability/aldous-stochastic-coalescent-feller-counterexample.md). Answers the 1999 Bernoulli question and the strict-positivity variant suggested in the 1998 ICM. A tail can be made inert or trigger successive mergers at summably short waiting times, causing a fixed gap for the largest mass. This is separate from the positive Feller realization for reversible heat kernels.
+- [The bounded Hölder obstruction](probability/aldous-stochastic-coalescent-holder-counterexample.md). Extends the failure to a strictly positive interior kernel vanishing on the axes and Hölder of any prescribed exponent below one. This does not claim failure at the Lipschitz endpoint.
 
 ### Chen–Chvátal for every connected outerplanar graph
 
 - [Either an edge line is universal or there are at least n metric lines](graph-theory/chen-chvatal-all-outerplanar.md). Proves the full unweighted outerplanar case, including mixed odd/even faces, and subsumes the triangle-free and polygon-ear line-count cases. Classical circular-cut geometry is credited; the repair of repeated boundary lines is the new counting argument.
+- [Reproducible small-graph sanity checks](graph-theory/chen-chvatal-all-outerplanar-sanity.md). Enumerates all 26,232 labelled convex polygon dissections through size ten and checks the specific witnesses. Supplementary only; the general proof is above.
