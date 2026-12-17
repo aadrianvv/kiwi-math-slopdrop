@@ -1,6 +1,6 @@
 # A singular continuous spectral probability with support the whole unit interval
 
-[Kolountzakis–Lai, arXiv:2507.00581, Conjecture 1](https://arxiv.org/pdf/2507.00581#page=5) proposes a distributional support restriction for the spectrum of a tight-frame measure. In [§6.4, Proposition 4](https://arxiv.org/pdf/2507.00581#page=26) they deduce, conditionally, that no singular spectral measure can have support of positive Lebesgue measure. The construction also answers [Lai’s 2025 unit-interval question](https://ictfb2025.github.io/Non-spectrality%20of%20unions%20of%20line%20segments%20and%20some%20piecewise%20smooth%20curves.pdf#page=22), which asks whether every spectral probability with support exactly $[0,1]$ is Lebesgue measure. The following counterexample is one-dimensional and uses an orthonormal basis. In particular it does not depend on whether one includes boundary points of a difference set in the conjectured exclusion.
+[Kolountzakis–Lai, arXiv:2507.00581, Conjecture 1](https://arxiv.org/pdf/2507.00581#page=5) proposes a distributional support restriction for the spectrum of a tight-frame measure. In [§6.4, Proposition 4](https://arxiv.org/pdf/2507.00581#page=26) they deduce, conditionally, that no singular spectral measure can have support of positive Lebesgue measure. The singular construction also answers the singular continuous case of [Lai’s 2025 unit-interval question](https://ictfb2025.github.io/Non-spectrality%20of%20unions%20of%20line%20segments%20and%20some%20piecewise%20smooth%20curves.pdf#page=22), which asks whether every spectral probability with support exactly $[0,1]$ is Lebesgue measure. The following counterexample is one-dimensional and uses an orthonormal basis. In particular it does not depend on whether one includes boundary points of a difference set in the conjectured exclusion.
 
 **Theorem.** Let
 \[
@@ -64,6 +64,14 @@ If $D$ vanished on a nonempty open interval, iterate until its $4^n$-dilate has 
 
 Therefore $\operatorname{supp}D=\mathbb R$, while $\operatorname{supp}(\mu*\widetilde\mu)=[-1,1]$ by positivity and full interval support, where $\widetilde\mu$ denotes reflection. The proposed exclusion fails on the entire punctured interior. This refutes Conjecture 1, not the validity of the conditional implication in Proposition 4. Nothing here asserts spectrality of any specified self-similar Bernoulli convolution, closed curve or polygonal boundary.
 
+
+## 5. Why the singular continuous case is the point
+
+[Chun-Kit Lai, ICTFB 2025 slides, pp. 22–29](https://ictfb2025.github.io/Non-spectrality%20of%20unions%20of%20line%20segments%20and%20some%20piecewise%20smooth%20curves.pdf#page=22) poses the interval-support question and singles out the singular continuous case. For literal *closed topological support*, the absolutely continuous case alone already admits an elementary contrast. Put $I=[0,1/2)$ and choose a Borel $A\subset I$ with $A$ and $I\setminus A$ both of positive measure in every nonempty open subinterval of $I$. Such a set follows by the positive compact nowhere-dense construction in §1 on a countable interval base, using Lebesgue measure instead of the product measure. Then
+\[
+ D=A\cup\big((I\setminus A)+\tfrac12\big)
+\]
+is a fundamental domain modulo $\tfrac12\mathbb Z$. Thus $2\mathbf1_D\,dx$ is a probability with spectrum $2\mathbb Z$ by folding onto $I$. Its topological support is $[0,1]$, although it is not Lebesgue measure on that interval. Its autocorrelation has support $[-1,1]$ but its continuous density $4|D\cap(D+z)|$ vanishes at $z=1/2$, where $\widehat{\delta_{2\mathbb Z}}$ has an atom. Pointwise positivity of a density and membership in its closed support are different. The theorem above addresses the genuinely singular continuous case, and its Fourier-support failure holds on every open subinterval of the punctured difference interval.
 
 ## Prior scope
 
