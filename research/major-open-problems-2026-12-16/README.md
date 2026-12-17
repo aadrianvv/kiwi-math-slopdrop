@@ -608,3 +608,7 @@
 ### Variational Schiffer and Pompeiu properties of translational tiles
 
 [Research manuscript](analysis/pompeiu-schiffer-translational-tiles.md): every bounded open translational tile has the variational Schiffer property; every connected open or almost-everywhere filled-support tile has the Pompeiu property. No assumption of a periodic tiling. The proof makes a hypothetical Helmholtz potential periodic and then precludes its critical separator. Independently checked; external review pending.
+
+### Betsakos’s harmonic-measure gap under expansion
+
+[Research manuscript](analysis/betsakos-polarization-expansion-counterexample.md): a pair of small disks reverses both inequalities in the 2001 Conjecture 3 for polarization and circular symmetrization. For each fixed larger outer radius the asymptotic gap increases. Independent check passed; external review pending.
