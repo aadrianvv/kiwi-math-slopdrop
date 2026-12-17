@@ -560,3 +560,7 @@
 **[Planar Barker–Larman uniqueness outside even Poncelet resonances](geometry/barker-larman-poncelet-parity.md).** Equal tangent-chord data for two distinct outer bodies around a common disk force both Poncelet maps to have the same rational rotation number with even denominator. The strip-mass conservation proof does not require smoothness and also applies to an inner ellipse by affine change of coordinates. The even-denominator cases remain open here.
 
 **[The Bloch spectrum determines every loopless 3-edge-connected metric graph](graphs/bloch-spectrum-three-edge-connected-graphs.md).** Marked cycle data and inter-cycle distances recover every gluing choice in the canonical decomposition, including Whitney twists and cut vertices. Works for arbitrary positive lengths, without planarity or 3-vertex-connectivity. It is injectivity within the stated class, not classification among graphs with bridges or two-edge cuts.
+
+### Factorial bicliques in projective norm graphs
+
+[Research manuscript](extremal/projective-norm-graphs-factorial-bicliques.md): for fixed \(t\ge4\), the maximum common-neighbor count reaches \((t-1)!\) over every sufficiently large finite field, including characteristic two. The proof gives the labeled biclique asymptotic and the full limiting common-neighbor distribution. Independently checked in draft; external review pending.
