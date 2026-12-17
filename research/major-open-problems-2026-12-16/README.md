@@ -624,3 +624,7 @@
 [Nonquadratic inverse Hamilton–Jacobi companion](analysis/effective-hamiltonian-nonquadratic-distribution.md): for every radial power exponent greater than one other than two, the effective Hamiltonian determines the entire value distribution of any smooth periodic potential, in any dimension. The general quadratic law remains open. Separately audited; external review pending.
 
 [Asymptotically quadratic inverse Hamilton–Jacobi companion](analysis/effective-hamiltonian-asymptotically-quadratic-distribution.md): adding any fixed positive lower-order radial power in the stated range also determines the entire smooth potential law. This distinguishes arbitrarily small nonquadratic perturbations from the still-open purely quadratic problem. Same research package; independent check passed.
+
+### Attainment of Bishop’s fixed-inradius harmonic-measure exponent
+
+[Research manuscript](analysis/bishop-fixed-inradius-extremizer.md): proves an extremal simply connected domain of inradius one exists, via simultaneous finite escape tests and pointed kernel compactness. No numerical value or geometric characterization of the extremizer is claimed. Independent check passed; external review pending.
