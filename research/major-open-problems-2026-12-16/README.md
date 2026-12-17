@@ -596,3 +596,7 @@
 ### A real Schwartz orthonormal wavelet that is not bandlimited
 
 [Research manuscript](analysis/wavelet-schwartz-unbounded-fourier-support.md): the explicit smooth mask gives a real Schwartz dyadic orthonormal wavelet with unbounded Fourier support, answering Bownik–Rzeszotnik Problem 3.6 negatively. A flat zero on a doubling orbit supplies rapid decay without a frequency cutoff. Independent check passed; external review pending.
+
+### Ivrii’s periodic-trajectory conjecture for quasianalytic convex billiards
+
+[Research manuscript](dynamics/ivrii-quasianalytic-convex-billiards.md): periodic trajectories have zero measure in the exact class of smooth strictly convex bodies with a suitably quasianalytic boundary away from the stated small closed exceptional set. Extends the classical analytic case and allows truly nonquasianalytic defects in dimensions at least three. Not the unrestricted conjecture. Independent check passed; external review pending.
