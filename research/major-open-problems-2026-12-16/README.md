@@ -115,3 +115,5 @@
 **[Exponential Riesz bases on tetrahedral surfaces](simple-spectrum/riesz-tetrahedron-box.md).** Every tetrahedron boundary, and the boundary of every tetrahedron times a box, admits a surface-measure basis. A half-square Toeplitz calculation and the rank-five cap incidence map provide the construction. Known Fourier frames for general polyhedral boundaries do not provide such a basis.
 
 **[Pyramids over parallelograms and hinged triangular surfaces](simple-spectrum/riesz-hinged-triangles.md).** A directly filled parallelogram supplies the Fourier coordinates needed to construct a Riesz basis on all adjoining pairwise transverse triangle patches, including every parallelogram-based pyramid boundary.
+
+**[Planar Sylvester endpoint comparisons for all orders](sylvester-shaking-free-targets.md).** The comparison holds for all orientations without reciprocal pairs and, by a different [threshold/Reimer argument](sylvester-shaking-singleton.md), with arbitrary consecutive reciprocal pairs when one of the two interior lists is a singleton. The mixed case with at least two marks on both sides is not settled.
