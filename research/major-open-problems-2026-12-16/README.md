@@ -706,3 +706,5 @@
 ### Negative Brownian earthworm exponent on a punctured square torus
 
 [Research manuscript](probability/brownian-earthworm-square-torus-exponent.md): computes the strictly negative leading asymptotic of the excursion exponent as the puncture shrinks, distinguishing the finite square torus from the zero exponent in the unbounded planar exterior. This manuscript alone does not assert synchronization of finite-separation trajectories. Independent check passed.
+
+[Multilevel logarithmic Toeplitz companion](analysis/bgs-multilevel-logarithmic-toeplitz.md): an ordinary-determinant failure and qualified pseudo-determinant estimate for Problem 4.2, and a genuinely two-variable nonsingular counterexample at every size to Problem 4.3. The zero-determinant conventions are distinguished. Independently checked; same research package.
