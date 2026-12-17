@@ -1,5 +1,7 @@
 # Uniform first differences of Gaussian binomials and the Stanley–Zanello conjecture
 
+**Priority correction (17 December 2026).** [Jaime Nistal’s public proof](https://github.com/n1stal/conjecture-lab/blob/fd342d82b13372a41d92fd246e77983bcb55b44f/PalomarPackages/StanleyZanello/PROOF.md), listed 2 December 2026, already proves the exact named Conjecture 1.1(iv). This manuscript is an independent proof of that scope, not a first solution. Any novelty for the broader comparison with arbitrary smaller heights or for the uniform first-difference estimate is still under review.
+
 Proof draft, 17 December 2026. Main result proves the entire eventual statement of [Stanley–Zanello, Conjecture 1.1(iv)](https://arxiv.org/pdf/1711.10033#page=2). This is not a claim about all smaller widths or a uniform bound independent of the fixed height.
 
 Write \(G_{h,w}(q)={w+h\brack h}_q\) for nonnegative integers \(h,w\), and \(G_{0,w}=1\). Its degree is \(hw\). For each fixed \(k\ge5\) there is \(N_0(k)\) such that the following holds for every integer \(n\ge N_0(k)\), every \(r\in\{0,\ldots,k-1\}\), and every integer \(l\ge0\) with \(rl\le kn\) and \(rl\equiv kn\pmod2\). Set \(s=(kn-rl)/2\). Then
