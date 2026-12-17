@@ -1123,3 +1123,5 @@
 ### Exact shadow-covering optimum for a fixed simplex
 
 [Draft](geometry/shadow-covering-exact-simplex-ratio.md). Determines the maximum hidden-to-covering volume ratio and unique optimizer for a simplex in every dimension. The tetrahedral value, approximately 1.16650, contradicts Chen–Khovanova–Klain’s proposed global value of approximately 1.1634. It does not show that a simplex is the best covering body among all convex bodies.
+
+[Unrestricted planar shape companion](geometry/steiner-planar-all-convergence-in-shape.md) answers the planar case of Bianchi–Burchard–Gronchi–Volčič’s 2012 Open Problem 6.2: every direction sequence admits explicit rotations, depending only on the directions, that give convergence for every compact starting set. The angular Fourier argument and quadratic stability estimate differ from the low-discrepancy result. No corresponding result in dimension three or greater is asserted.
