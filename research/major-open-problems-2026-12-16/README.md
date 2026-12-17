@@ -588,3 +588,7 @@
 ### Directed graphon consensus without dwell time
 
 [Research manuscript](dynamics/graphon-directed-consensus-no-dwell.md): a persistent averaged cut condition implies exponential consensus for directed, time-measurable graphon dynamics. Answers Open Problem 3 for the stated weighted-gap hypotheses without a dwell-time interval or a common invariant density. Independent proof check passed; external review pending.
+
+### Minkowski extremality of bodies of constant width and prescribed difference body
+
+[Research manuscript](geometry/constant-width-extreme-radius-rank.md): proves Hynd’s sufficient direction in dimension three via a rank-one curvature rigidity theorem, and gives a different area-measure criterion which implies generic extremality in all dimensions using the Bárány–Schneider theorem. Neither claims the converse. Independent check passed; external review pending.
