@@ -830,6 +830,7 @@
 ### Rank-one mixed Hermitian and singular spectra
 
 - [Exact finite factorization test and all unitary orbits](analysis/audenaert-kittaneh-rank-one-singular-spectrum.md). Audenaert–Kittaneh's problem with one scalar-plus-rank-one Hermitian part: real reconstruction, positive-semidefinite uniqueness, and exponentially many inequivalent indefinite realizations with the same data.
+- [Polynomial-time rational feasibility](analysis/audenaert-kittaneh-rank-one-singular-spectrum-algorithm.md). A two-state parity algorithm decides feasibility without enumerating the exponentially many possible orbits.
 
 ### Exact exponential-mean phase transition for Dirichlet block symbols
 
