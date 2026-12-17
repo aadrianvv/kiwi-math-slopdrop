@@ -897,6 +897,7 @@
 ### Sharp Helly bounds after deleting affine sublattices
 
 - [Bipartite midpoint graphs replace the multicolor Ramsey bound](geometry/helly-lattice-differences-bipartite.md). An upper bound 2^(d+k) after deleting k affine sublattices of Z^d, asymptotically attained for fixed k and d→∞. The exact universal maximum for one deletion is 2^(d+1)−2, with a central-symmetry equality condition. No claim of the exact maximum for all finite d,k.
+- [Optimal quantitative exponent for each fixed dimension and deletion count](geometry/helly-lattice-differences-quantitative.md). The uniform growth has order p^((d−1)/(d+1)) as the number of prescribed lattice points grows. A fixed-step transfer uses the classical covering-system bound, not an assumed periodic or full-rank profile.
 
 ### Pointwise continuity for positive-definite coset marginals
 
