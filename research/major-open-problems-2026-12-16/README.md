@@ -905,3 +905,7 @@
 ### Gaussian operations need not preserve extreme positive-definite rays
 
 - [The triangle’s Gaussian smoothing is extreme, but their product is not](analysis/jaming-matolcsi-revesz-extreme-gaussian-operations.md). Answers the exact Gaussian example and both operation-closure questions of Jaming–Matolcsi–Révész (2009). This does not resolve Borisov’s separate strict-positivity extreme-ray question.
+
+### Common, cut-locally common, and uniformly locally common graphs are distinct
+
+- [Connected explicit witnesses for both strict inclusions](graph-theory/csoka-hubai-lovasz-local-common-separation.md). Answers two questions of Csóka–Hubai–Lovász (2019): one cycle bouquet is cut-locally common but not common; a second is local in supremum norm but not in cut norm. Both counterexamples give explicit colorings, and the proof gives uniform neighborhood inequalities, not only direction-dependent local claims.
