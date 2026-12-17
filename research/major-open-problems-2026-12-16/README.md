@@ -988,7 +988,7 @@
 
 ### Exact supercritical growth of the extremal investor
 
-- [The almost-sure phase diagram](probability/extremal-investor-supercritical-growth.md). The one-dimensional Angel–Benjamini–Virág recursion has polynomial, stretched-exponential, and exponential growth in the three supercritical regimes, correcting the blanket exponential assertion. The critical parameter and planar rancher remain open here. Independently checked in draft; external review pending.
+- [The almost-sure phase diagram](probability/extremal-investor-supercritical-growth.md). The one-dimensional Angel–Benjamini–Virág recursion has polynomial, stretched-exponential, and exponential growth in the three supercritical regimes, correcting the blanket exponential assertion. The critical parameter and planar rancher remain open here. Independently checked in draft; external review pending. The [subcritical companion](probability/extremal-investor-subcritical-invariance.md) proves a stationary-increment coupling for all α<1, an exact width exponent through α=1/2, and a Brownian limit for α<1/2.
 
 ### Curvature of planar shadows in every codimension
 
