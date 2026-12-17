@@ -947,3 +947,7 @@
 ### Simplex–cosimplex in dimension two for generalized permutohedra
 
 - [Every generalized permutohedron has a triangle or cotriangle](geometry/simplex-cosimplex-generalized-permutohedra.md). Proves the k=2 Kalai–Kleinschmidt–Meisinger case in type A, and exactly classifies the cotriangle-free examples in dimension at least four as positive weighted differences of a coordinate simplex. In particular every matroid base polytope of intrinsic dimension at least four has a cotriangle. No higher-k or arbitrary-polytope claim.
+
+### Sharp infinitesimal Gaussian isoperimetry for random subspace enlargement
+
+- [The sharp first-order constant and infinitesimal halfspace stability](analysis/gaussian-random-subspace-sharp-infinitesimal-isoperimetry.md). Gives the optimum over varying measurable sets as radius tends to zero. At every fixed positive radius, and for a proper nonzero subspace dimension, an explicit smooth convex perturbation beats the halfspace; this does not identify the finite-radius optimizer.
