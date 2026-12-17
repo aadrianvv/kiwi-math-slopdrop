@@ -1061,3 +1061,7 @@
 ### Shape rigidity for relative Riesz truncation bounds
 
 - [Reflection symmetry characterizes the bounded single truncation](analysis/riesz-anisotropic-relative-truncation-rigidity.md) on convex truncation bodies. Positive curvature also gives the maximal relative bound, but smooth strict convexity alone does not: explicit analytic bodies fail in a range of p and one infinitely flat smooth body fails for every finite 1<p<∞. Ordinary maximal boundedness is not being refuted. Independently checked in draft; external review pending.
+
+### Sharp reverse almost-orthogonality below the Hilbert exponent
+
+- [Positive Schatten operators for 1<p<2](analysis/carbery-reverse-positive-schatten.md) satisfy a sharp reverse spectral estimate with square-root overlaps and weights prescribed by a Perron eigenvector. The result is not an all-weights inequality or a nonpositive-operator statement; the opposite-direction p>2 theorem is prior and credited. Independently checked in draft; external review pending.
