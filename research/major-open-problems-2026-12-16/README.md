@@ -576,3 +576,7 @@
 [Research manuscript](geometry/yaskin-zhang-cap-nonuniqueness.md): identical outward cap volumes at every supporting hyperplane of one prescribed common inner body do not determine the outer body, even for analytic strictly convex origin-symmetric bodies in every dimension at least two. The two outer bodies are congruent but distinct. Independently checked; external review pending.
 
 [Flynn–Poonen–Schaefer companion: six denominator primes](arithmetic/flynn-poonen-schaefer-six-denominator-primes-higher-periods.md). No rational period at least seven is possible under this cap; period six remains open. Independently checked certificate. Same research entry as the five-prime theorem.
+
+### Bilateral frame orbits: the Gabor and wavelet questions
+
+[Research manuscript](analysis/frame-symmetry-gabor-wavelet-bilateral.md): a unitary symmetry with infinitely many infinite index orbits prevents a redundant frame from being a single bounded bilateral orbit. The argument settles the two stated questions for lattice Gabor and wavelet frames, including nontight wavelets. Independent proof check passed; external review pending.
