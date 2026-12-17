@@ -680,3 +680,7 @@
 ### Exact Z₂-genus of K₄,ₙ
 
 [Research manuscript](topology/hanani-tutte-k4n-exact-z2-genus.md): proves the exact orientable and Euler Z₂-genera for K₄,ₙ, the m=4 case explicitly requested by Fulek–Kynčl. It uses a parity-selected rank estimate in the established Gram setup. It makes no claim for general m. Independent check passed; external review pending.
+
+### Sharp square-root logarithmic surprise bound for bounded-degree random walks
+
+[Research manuscript](probability/bounded-degree-surprise-probabilities.md): proves the bounded-degree point-mass inequality left open after Chiclana’s disproof of the unrestricted Norris–Peres–Zhai conjecture. The proof compares negative-binomial atoms to gamma densities and squares the killed transition kernel. Independent check passed; external review pending.
