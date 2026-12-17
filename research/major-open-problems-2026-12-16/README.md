@@ -867,3 +867,7 @@
 ### Polish Feller realizations of reversible heat-kernel limits
 
 - [Intrinsic heat-row quotient with joint stochastic continuity](probability/aldous-markov-limit-polish-feller.md). Represents the same sampled density arrays on a fully supported Polish space, with strong Feller continuity at positive times and joint weak continuity at time zero. Answers the representation form of Aldous’s 2018 question; preserving every invisible original label can fail, and no càdlàg or locally compact C₀ claim is made.
+
+### Exact recurrence criterion for anisotropic random walks on rows
+
+- [Every vertical-probability profile, including degenerate horizontal conductances](probability/anisotropic-walk-exact-recurrence.md). Answers Csáki–Földes Question 1 and disproves the earlier Csáki–Földes–Révész proposed converse. The criterion is divergence of Σ 1/√(r B(r)), with B(r) the inverse-rate mass through radius r; the Fourier strip argument does not require uniform ellipticity.
