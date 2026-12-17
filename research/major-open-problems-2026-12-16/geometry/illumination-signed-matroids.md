@@ -9,7 +9,7 @@ Equivalently this is the unconditional hull of the independence polytope.
 
 **Theorem.** $K(M)$ can be illuminated by at most $2^{n-1}$ pairs of opposite directions. Unless $M$ is a direct sum of rank-one matroids on one or two elements each, at most $2^{n-1}-1$ such pairs suffice. In the exceptional cases $K(M)$ is a parallelotope and its illumination number is $2^n$.
 
-This proves both the Hadwiger–Boltyanski illumination bound, with its strictness clause, and the stronger bound of $2^{n-1}$ X-ray directions for the signed matroid class (compare the general $3\cdot2^{n-2}$ conjecture of [Bezdek and Zamfirescu](https://doi.org/10.4153/CMB-2009-038-9)). A direction pair gives one X-ray direction: the line through any point illuminated from one side meets the interior. No field representability is assumed.
+This proves both the Hadwiger–Boltyanski illumination bound, with its strictness clause, and the stronger bound of $2^{n-1}$ X-ray directions for the signed matroid class (compare the general $3\cdot2^{n-2}$ conjecture of Bezdek and Zamfirescu, as described in [Bezdek’s survey](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/7F27C41CFFD601D04483DD758B4479C1/S0008439500014855a.pdf#page=1)). A direction pair gives one X-ray direction: the line through any point illuminated from one side meets the interior. No field representability is assumed.
 
 ## 1. Rank tests and parallel reduction
 
