@@ -740,3 +740,7 @@
 [Research manuscript](analysis/dyakonov-model-extreme-defect-factor.md): gives an exact real-linear perturbation test, contact-jet tests for finite Blaschke models, and explicit non-inner strongly extreme points in the stated infinite-model family. It is not a full evaluation of arbitrary infinite defects. Independently checked; external review pending.
 
 [Half-integral-center discrete Aleksandrov companion](geometry/discrete-aleksandrov-half-center-thin.md): one width-one or width-two direction suffices for reconstruction in the stated nonintegral-center class, even against a competitor initially not assumed thin. A separate primitive-vertices criterion is also given. Not the unrestricted discrete Aleksandrov problem. Independently checked; same research package.
+
+### Sharp affine-span coresets for the geometric median
+
+[Research manuscript](geometry/kerber-geometric-median-sharp-coreset.md): proves the sharp matching upper factor √(1+1/k) with k selected points, answering Kerber’s 2015 affine-span question. The regular-simplex lower bound and squared-distance precedent are credited. This is not a coreset for evaluating all queries. Independent check passed; external review pending.
