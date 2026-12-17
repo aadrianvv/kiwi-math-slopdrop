@@ -108,8 +108,10 @@
 
 **[Growing hyperplane width at fixed matroid corank](stanley/stanley-dual-paving-cubic-width.md).** The marker construction proves Stanley's purity conclusion for dual-paving matroids at any fixed corank when hyperplane excess is at most an explicit constant times the cube root of the primal rank. The example has a decreasing top $h$-vector; unrestricted Stanley remains open.
 
-**[Uniform Lefschetz at bounded Waring rank](lefschetz/lefschetz-uniform-bounded-waring-rank.md).** At an explicit sufficiently high degree, arbitrary reduced supports and arbitrary nonzero coefficients have strong Lefschetz in every codimension. The proof sharpens a prior high-power independence threshold for these products; it does not cover nonreduced supports or solve the full conjecture.
+**[Uniform Lefschetz at bounded Waring rank](lefschetz/lefschetz-uniform-bounded-waring-rank.md).** At an explicit sufficiently high degree, arbitrary reduced supports and arbitrary nonzero coefficients have strong Lefschetz in every codimension. The proof applies a known polynomial ABC bound to the apolar pairing; it does not cover nonreduced supports or solve the full conjecture.
 
 **[Weighted moment-curve obstructions in every order](erdos-turan/et-weighted-moment-all.md).** For fixed order, a scalar palette with no vanishing coefficient subsums needs the same logarithmic number-of-copies order as translates for finite-field covering. The proof uses local three-way collisions to separate branch transpositions. The cubic companion admits cancellations; neither theorem settles Erdős's unrestricted square-mean basis question.
 
 **[Exponential Riesz bases on tetrahedral surfaces](simple-spectrum/riesz-tetrahedron-box.md).** Every tetrahedron boundary, and the boundary of every tetrahedron times a box, admits a surface-measure basis. A half-square Toeplitz calculation and the rank-five cap incidence map provide the construction. Known Fourier frames for general polyhedral boundaries do not provide such a basis.
+
+**[Pyramids over parallelograms and hinged triangular surfaces](simple-spectrum/riesz-hinged-triangles.md).** A directly filled parallelogram supplies the Fourier coordinates needed to construct a Riesz basis on all adjoining pairwise transverse triangle patches, including every parallelogram-based pyramid boundary.
