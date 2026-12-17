@@ -934,3 +934,4 @@
 ### Sharp eventual monotonicity of the entire expected random-polytope f-vector
 
 - [Every face dimension and every uniform interior polytope](probability/random-polytope-interior-fvector-eventual-monotonicity.md). An exact conic-angle vacancy mixture yields a full power-log expansion, and hence sharp asymptotics for every fixed-order finite difference. All expected face counts eventually increase. No all-sample-size claim in higher dimensions and no boundary-sampling claim.
+- [Regular variation and nonuniform polytope laws](probability/random-polytope-regularly-varying-face-monotonicity.md). Positive-power growth gives all normalized fixed-order differences for any absolutely continuous law, including smooth positively curved bodies in every face dimension. Bounded piecewise-polynomial densities on polytopes also have sharp eventual positive first differences.
