@@ -2,6 +2,8 @@
 
 16 December 2026. These are proof drafts with the scopes below, not changes to the main catalogue or its rankings. Correctness checks and literature priority are separate.
 
+- **[The tropical top-heavy conjecture and both principal-minor closure questions](tropical/tropical-principal-minors-top-heavy.md).** Proves Al Ahmadieh–Rincón–Vinzant–Yu Conjecture 7.9 and both equalities in their (7). Two tropical matching regularizations fill missing coefficients while preserving submodularity, and a compatible linear construction connects the finite theorem to the boundary.
+
 - **[Both halves of the staircase tensor square](algebra/kronecker-refined-saxl.md).** For every sufficiently large staircase, each target occurs in the symmetric and exterior square except the explicit one-sided shapes predicted by Bessenrodt–Bowman. The proof treats every thin target deterministically and uses Nwabuisi’s theorem for the balanced range. It leaves the remaining finite staircase sizes open here.
 
 - **[Exact geometric overlap below the cuckoo-hashing threshold](topology/random-hypergraph-overlap-under-orientability.md).** Below 1-orientability, a sparse random $(d+1)$-uniform hypergraph has a general-position placement in $\mathbb R^d$ whose greatest simplex overlap is exactly its maximum vertex degree, the smallest value any placement can attain. This is a geometric result below the threshold, not a sharp threshold for positive overlap or an assertion about topological overlap.
