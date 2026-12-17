@@ -730,3 +730,7 @@
 [Research manuscript](geometry/monotone-circuit-hirsch-antiblocking-reduction.md): transfers the monotone circuit question to bounded packing polytopes arbitrarily close to a simplex, preserving every monotone walk from the exposed face and the facet-minus-dimension allowance. This is a reduction, not a Hirsch bound or an unoriented-distance theorem. Independent check passed.
 
 [Scalar nearest-neighbor Toeplitz companion](analysis/bgs-scalar-nearest-neighbor-good-primes-all-d.md): classifies the all-size singular obstruction and otherwise proves good logarithmic determinant subsequences in every progression, in arbitrary dimension. Credits Habegger’s small nonzero sums theorem; the exact zero-prime exclusion is separate. This consistent scalar theorem is distinct from the negative two-variable block example. Independently checked; same research package.
+
+### Sharp fixed-small-side separation for convex translates
+
+[Research manuscript](geometry/tverberg-separation-fixed-small-side.md): for each fixed j, gives square-root loss for strictly separating j selected translates from many others, via a uniform angular-strip bound. Credits the earlier one-translate order. This does not claim balanced or arbitrary-shape separation; independent proof check passed and broader priority remains provisional.
