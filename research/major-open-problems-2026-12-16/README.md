@@ -834,3 +834,7 @@
 ### Exact exponential-mean phase transition for Dirichlet block symbols
 
 - [Subcritical limit, logarithmic critical growth, and supercritical power law](analysis/hedenmalm-dirichlet-symbol-power-growth.md). A complete calculation for the canonical block-reflection family in Hedenmalm's 2010 Problem 4, including an explicit norm-below-one symbol with a positive power exponent. The universal optimum remains open.
+
+### Sharp start dependence of Aldous's nearest-unvisited walk
+
+- [Logarithmic start ratio and square-root-logarithmic random-start variation](probability/aldous-nearest-unvisited-start-variability.md). Answers two questions of Aldous (2019): both orders are sharp even on strict weighted outerplanar subcubic graphs. The same ladder simultaneously forces a short and a long route, depending on the start; the earlier tied Hougardy–Wilde route is credited.
