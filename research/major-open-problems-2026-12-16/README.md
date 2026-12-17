@@ -473,3 +473,6 @@
 
 
 **[Exact local stability threshold for every finite Blaschke product](analysis/brezis-blaschke-sharp-local-threshold.md).** In the uniform topology every finite Blaschke product locally minimizes the critical fractional circle energy exactly for 1<p≤8. The endpoint has two additional Hessian null modes and a true quartic gap modulo nearby Blaschke products. A harmonic fiber trace transfers the nonlinear calculation from degree one to all degrees. The remaining global minimization problem for p>4 is not claimed here.
+
+
+**[Gardner's central-section intrinsic volumes determine bodies locally and generically](geometry/gardner-sectional-intrinsic-local-generic.md).** In every dimension and all section/intrinsic-volume orders, any two centrally symmetric bodies in a common C² neighborhood of a ball are determined by the central-section data, with a quantitative stability estimate. The same holds near an open dense set of gauges: on each smooth positive-curvature interpolation from the ball only finitely many parameters may fail. This is local two-body uniqueness, not the global conjecture.
