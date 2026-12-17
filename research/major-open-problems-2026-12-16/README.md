@@ -839,6 +839,7 @@
 ### Sharp start dependence of Aldous's nearest-unvisited walk
 
 - [Logarithmic start ratio and square-root-logarithmic random-start variation](probability/aldous-nearest-unvisited-start-variability.md). Answers two questions of Aldous (2019): both orders are sharp even on strict weighted outerplanar subcubic graphs. The same ladder simultaneously forces a short and a long route, depending on the start; the earlier tied Hougardy–Wilde route is credited.
+- [Exact random-path laws](probability/aldous-nearest-unvisited-random-path.md). A uniform start yields a quenched uniform limit on every stationary ergodic positive path of finite mean with strict comparisons, so even independent exponential unit-mean lengths with no dominant edge do not force concentration. Includes interior-start and adjacent-start laws.
 
 ### Exact Lu Qi-Keng classification for simplicial logarithmic Reinhardt domains
 
