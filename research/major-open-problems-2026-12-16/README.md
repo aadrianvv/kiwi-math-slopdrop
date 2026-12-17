@@ -2,6 +2,8 @@
 
 16 December 2026. These are proof drafts with the scopes below, not changes to the main catalogue or its rankings. Correctness checks and literature priority are separate.
 
+- **[Exact geometric overlap below the cuckoo-hashing threshold](topology/random-hypergraph-overlap-under-orientability.md).** Below 1-orientability, a sparse random $(d+1)$-uniform hypergraph has a general-position placement in $\mathbb R^d$ whose greatest simplex overlap is exactly its maximum vertex degree, the smallest value any placement can attain. This is a geometric result below the threshold, not a sharp threshold for positive overlap or an assertion about topological overlap.
+
 - **[Kechris–Wolman invariant uniformization separates](logic/invariant-uniformization-compact-cores.md).** Every non-Archimedean Polish group action admits countable invariant selections for invariant Borel relations with nonempty $K_\sigma$ sections. The standard non-essentially-countable relation $E_0^{\mathbb N}$ has this property but fails both large-section principles, refuting the $K_\sigma$ equivalence of Conjecture 1.15. Both parts of Problem 5.3 for $E_1$ have negative answers. No general characterization of the measure and category properties is asserted.
 
 - **[Exact extremizers at every fixed covering number](extremal/frankl-fixed-templates.md).** For fixed $t$, large uniformity $k$ and $n\ge C_t k^{t+1}$, an effective finite list of templates independent of $k,n$ gives the exact maximum and every maximum-size intersecting family with covering number at least $t+1$. The same method gives an eventual degree-$t$ polynomial for the maximum number of minimum covers. This does not claim the original conjectured second coefficient, which has counterexamples.
