@@ -1119,3 +1119,7 @@
 ### Sharp planar logarithmic threshold for Steiner rounding
 
 [Draft](geometry/steiner-low-discrepancy-sharp-threshold.md). Answers Bianchi–Burchard–Gronchi–Volčič’s 2012 low-discrepancy problem for every compact planar starting set, with a sufficient dyadic condition in all dimensions and a sharp planar logarithmic cutoff. The divergent-side construction uses the known disk rotation mechanism with a corrected discrepancy estimate. The unrestricted higher-dimensional shape question is not addressed.
+
+### Exact shadow-covering optimum for a fixed simplex
+
+[Draft](geometry/shadow-covering-exact-simplex-ratio.md). Determines the maximum hidden-to-covering volume ratio and unique optimizer for a simplex in every dimension. The tetrahedral value, approximately 1.16650, contradicts Chen–Khovanova–Klain’s proposed global value of approximately 1.1634. It does not show that a simplex is the best covering body among all convex bodies.
