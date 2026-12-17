@@ -652,3 +652,7 @@
 [Research manuscript](analysis/green-volume-fixed-inradius-periodic-combs.md): periodic combs have an exact squared-logarithmic level-set law. The nonconvex fixed-inradius class has sharp small-power growth of order p⁻², unlike the strip. This does not settle the convex optimizer or the optimal nonconvex coefficient. Independent check passed.
 
 [Random detecting-matrix companion](probability/random-detecting-matrix-sharp-lower.md): proves the matching iid all-input failure threshold, crediting the classical binary iid success bound of Erdős–Rényi. Also handles the stated symmetric primitive alphabets and fixed integer entry laws. Not an optimized deterministic-design lower bound. Independently checked.
+
+### Optimal maximum degree for clairvoyant random-walk scheduling
+
+[Research manuscript](probability/clairvoyant-scheduling-subcubic-trees.md): constructs finite subcubic trees and finite planar cubic graphs on which two independent random walks can be fairly scheduled collision-free with positive probability. Degree at most two cannot work. The proof supplies a robust starting scale for the known multiscale scheme and documents the required transfers and source corrections. No claim for K4 or all subcubic graphs. Independent check passed; external review pending.
