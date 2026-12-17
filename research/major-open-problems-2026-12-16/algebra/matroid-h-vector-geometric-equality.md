@@ -1,6 +1,6 @@
-# Matroid independence h-vectors: equalities only inside the top plateau
+# Matroid independence h-vectors: an exact structural equality criterion
 
-Research candidate, 17 December 2026. Independent proof audit passed; final priority checking remains separate. Ordinary nonstrict log-concavity was already proved by Ardila–Denham–Huh and independently Berget–Spink–Tseng. This is a refinement using ADH's actual intersection formula.
+Research candidate, 17 December 2026. Independent proof audit passed for the geometric and structural criteria; final priority checking remains separate. Ordinary nonstrict log-concavity was already proved by Ardila–Denham–Huh and independently Berget–Spink–Tseng. This is a refinement using ADH's actual intersection formula.
 
 **Theorem.** Let \(M\) be a finite matroid of rank \(r\), with independence h-vector \((h_0,\ldots,h_r)\). At every index \(1\le i<r\) where \(h_{i-1},h_i,h_{i+1}\) are positive,
 \[
@@ -107,3 +107,89 @@ A genuine equality example is the rank-four uniform matroid on five elements wit
 The 1-edge and \(c\)-edge paths together form a cyclic flat of rank \(c\): they form a circuit, and the other path has length at least two with all internal vertices outside the circuit, so there is no further induced edge. This restriction is \(U_{c,c+1}\) and its h-vector is all ones. At \(i=c\), the triple is \((b+1,b+1,b)\), so (2) is exact with both sides equal to \(b+1\). Also the plateau from \(b\) through \(c\) can be arbitrarily long. This is a sharpness example for the new bound, not a discovery about theta-graph h-vectors.
 
 Diagnostic: a deterministic random-binary replay enumerated 530 interior inequalities, found 5 equalities and verified the corresponding 31 contraction ties, and checked 1,577 cyclic-flat gap comparisons (4 were exact equalities); no exceptions. This replay is not used as a proof.
+
+## 5. A series-class obstruction; all size-at-most-two series classes are strict
+
+After discarding loops and coloops, let \(M\) have rank \(r\). A singleton counts as a series class of size one. If \(h_i^2=h_{i-1}h_{i+1}>0\) at \(1\le i<r\), then:
+1. There is a series class of size at least \(r-i+2\).
+2. There is **no** series class of size exactly \(r-i+1\).
+
+In particular every matroid whose series classes have size at most two is strictly log-concave at all positive internal indices. This includes all cosimple matroids, without requiring simplicity or representability.
+
+Indeed fix a nonloop \(e\) in a series class of size \(s\). Set \(D=M\setminus e,\ Q=M/e\), and \(d_j=h_j(D), q_j=h_j(Q)\), extended by zero out of range. Since \(M\) is coloopless, \(D\) still has rank \(r\); ordinary deletion–contraction gives \(h_j(M)=d_j+q_{j-1}\). The coloops of \(D\) are exactly the \(s-1\) remaining members of \(e\)'s series class: in the dual a contraction of the nonloop \(e\) turns precisely its other parallel mates to loops. Removing those cone vertices leaves a coloopless rank-\((r-s+1)\) matroid. Its highest h coefficient is positive (the absolute Möbius invariant of its loopless dual), and its h-vector has no internal zeros by shellability. Therefore
+\[
+          d_j>0 \text{ exactly for }0\le j\le r-s+1.
+\]
+At the assumed equality §2 gives \(h_{i-1}=h_i=h_{i+1}=P\) and \(q_{i-1}=q_i=q>0\). Ordinary LC in \(Q\), or \(q_{-1}=0\) when \(i=1\), yields \(q_{i-2}\le q\). Thus
+\[
+                d_i=d_{i+1}=P-q,\qquad d_{i-1}=P-q_{i-2}\ge P-q.
+\]
+If \(s=r-i+1\), the displayed support gives \(d_i>0\) and \(d_{i+1}=0\), impossible. If \(s\le r-i+1\), then \(d_i=d_{i+1}>0\), so LC in \(D\) forces \(d_{i-1}\le d_i\). Hence \(q_{i-2}=q_{i-1}=q_i>0\). For \(i=1\) this is impossible; otherwise it is triple equality at index \(i-1\) in \(Q\), after removing any loops. \(Q\) remains coloopless and its series classes are subsets of the old classes: in the dual this is deletion of \(e\), then contraction of any resulting coloops (which does not change any surviving circuits).
+
+The threshold \(r-i+1\) is unchanged when passing to \(Q\) and lowering \(i\) by one. In particular a hypothetical equality propagates down along any contraction sequence on independent elements initially in series classes of size at most \(r-i+1\); independence ensures the selected elements remain nonloops. It cannot propagate through \(i\) such elements. Thus the union of those short classes must have rank \(<i\), implying in particular that a longer class exists. (In fact this last rank condition is equivalent to existence of a long class here: omitting a series class of size \(s\ge r-i+2\) loses at least \(s-1\) rank, by the dual rank formula.) This proves both obstructions.
+
+The series length required in (1) is sharp for infinitely many \((r,i)\): in the theta example above set \(i=b+1\) and \(c\ge b+2\). There is triple equality and the maximum series-class size is exactly \(c=r-i+2\). Nothing about simplicity or cosimplicity of these theta examples is used in the proof.
+
+## 6. Complete equality classification by a series class and its shortest circuit
+
+**Full structural criterion.** Suppose \(M\) is loopless and coloopless, of rank \(r\), and \(1\le i<r\). For a series class \(P\), write \(s(P)=|P|\) and let \(g(P)\) be the length of the shortest circuit containing \(P\). This circuit exists: every element lies on a circuit, and circuit–cocircuit orthogonality with each series pair makes every circuit meeting \(P\) contain all of it. Then
+\[
+ \boxed{\quad h_i^2=h_{i-1}h_{i+1}
+  \quad\Longleftrightarrow\quad
+  \exists P:\ s(P)\ge r-i+2\ \text{and}\ g(P)\ge i+2.\quad}             \tag{9}
+\]
+As usual delete loop/coloop factors before applying this to a positive internal index in an arbitrary matroid.
+
+### Short-class recursion and its terminal value
+
+Write \(j=r-i\ge1\), \(N=M^*\), and for this proof call a parallel class in \(N\) short if its size is at most \(j\), long if its size is at least \(j+2\). The intermediate size \(j+1\) is excluded at equality by §5. For any short parallel class \(S\) of size \(s\) and \(e\in S\), the equality test for \((M,i)\) is equivalent to equality in **both** smaller tests
+\[
+ (M/e\text{ with loops removed},\, i-1),\qquad
+ (M\setminus e\text{ with its }s-1\text{ coloops removed},\, i).          \tag{10}
+\]
+Regard the first endpoint as false when \(i-1=0\) (the putative triple then begins with zero in degree \(-1\)). The forward direction is exactly the two triple equalities in §5: that section proves \(q_{i-2}=q_{i-1}=q_i\) and \(d_{i-1}=d_i=d_{i+1}\) when \(d_i>0\). Since \(s\le j\), the deletion's positive support ends at \(r-s+1\ge i+1\); the contraction's relevant indices are in range if \(i-1\ge1\). The reverse direction follows by summing the triples in \(h_M=h_D+t h_Q\) and using (1), with loop/coloop removal changing none of the relevant coefficients. The new distance-from-top thresholds are \(j\) in the first test and \(j-s+1\ge1\) in the second.
+
+If all parallel classes of \(N\) are long, let \(Q=\operatorname{si}(N)\) and \(q=\operatorname{rk}N\). For a support \(A\subseteq E(Q)\), an \(N\)-subset with that support spans \(N\) exactly when \(A\) spans \(Q\). Summing the powers \((y-1)^{|B|}\) over the nonempty choices in each included class gives the exact identity
+\[
+ T_N(1,y)=(y-1)^{-q}
+        \sum_{\substack{A\subseteq E(Q)\\r_Q(A)=q}}
+                     \prod_{a\in A}(y^{s_a}-1).
+\]
+Since \(s_a\ge j+2\), the bracketed factors are all \(-1\) modulo \(y^{j+2}\), and
+\[
+ T_N(1,y)\equiv T_Q(1,0)(1-y)^{-q}\pmod{y^{j+2}}.                       \tag{11}
+\]
+Here \(T_Q(1,0)>0\) since \(Q\) is loopless. The three target degrees \(j-1,j,j+1\) (the reverse independence h-vector) are all covered by (11). The coefficients of \((1-y)^{-q}\) are strictly increasing for \(q\ge2\), and all one for \(q=1\). Thus the equality test terminates positively exactly if \(q=1\), equivalently if \(M\) is a circuit.
+
+At equality there is a **unique** long class in \(N\). Existence is §5. For uniqueness repeatedly take only the first branch of (10) as long as a short class is present; in the dual this deletes one short-class element and discards any new coloops (equivalently deletes them, since deletion and contraction agree on a coloop). The distance \(j\) is unchanged. Deletion never merges parallel classes, and a long class remains intact because none of its members can become a coloop while its mates remain. Sizes of surviving short classes do not increase, so the positive terminal test has only long classes and by (11) has rank one. Any two originally long distinct classes would have survived intact and distinct. This proves uniqueness.
+
+### Flat-nullity condition
+
+We claim equality holds exactly when \(N\) has a long parallel class \(P\) with
+\[
+ |F|-r_N(F)\le j-1
+         \quad\text{for every flat \(F\) of \(N\) disjoint from \(P\)}.   \tag{12}
+\]
+A flat contains either all or none of any parallel class.
+
+For necessity take the unique long \(P\). Suppose a flat \(F\) avoiding it has nullity at least \(j\). It is nonempty because \(j\ge1\) and \(N\) is loopless. It contains some full parallel class \(S\); this class is short by uniqueness, the exclusion of size \(j+1\), and disjointness from \(P\). Take the second branch of (10) with \(e\in S\). In the dual this is \(N/S\): contracting \(e\) makes precisely the remaining copies in \(S\) loops, and removing them equals contracting those loops. The root class \(P\) survives and may enlarge, remaining long at the new \(j'=j-s+1\). The image \(F\setminus S\) is a flat disjoint from the new root class: flats in a contraction are exactly the flats containing the contracted set, with that set removed. Its nullity drops by \(s-1\), so is still at least \(j'\), while its rank drops by one. At every such branch equality persists. Repeat until rank one, where that flat itself is a class of size at least \(j'+1\), impossible since every non-root class is short. This proves (12).
+
+For sufficiency, any class \(S\ne P\) is a rank-one flat disjoint from \(P\); (12) gives \(|S|\le j\). If none exists then \(N\) has rank one and (11) gives equality. Otherwise take a short \(S\) and both branches in (10), and induct on ground-set size. In the first branch, in dual notation \(N'\) is a restriction of \(N\) (delete \(e\), then contracts/deletes any new coloops). \(P\) persists and \(j\) stays fixed. The closure in \(N\) of an \(N'\)-flat avoiding \(P\) also avoids \(P\), since closure in a restriction is original closure intersected with the retained ground set. Nullity does not decrease on extending a set to its closure, so (12) is inherited. In the second branch, in \(N/S\), any flat outside the surviving/enlarged root pulls back to a flat outside the original root. Its nullity and the bound in (12) both drop by \(s-1\), so (12) persists with \(j'=j-s+1\). The root length in both branches ensures \(r(M_{\rm new})\ge |P_{\rm new}|-1\ge j_{\rm new}+1\), since \(r(M_{\rm new})\) is the nullity of its whole dual and nullity bounds that of the rank-one root. Thus the original index or its lowered version always lies in the positive internal range along these hypotheses, never at the false \(i=0\) boundary. The two inductive equalities prove the parent equality by (10).
+
+Finally the complement \(E\setminus F\) of a dual flat is a cyclic set of \(M\), and
+\[
+                  |F|-r_{M^*}(F)=r_M(E)-r_M(E\setminus F).
+\]
+Among cyclic sets containing \(P\), the minimum rank is \(g(P)-1\): every such set contains a circuit through a chosen element of \(P\), hence through all of \(P\), and a shortest such circuit is itself cyclic. Thus (12) is exactly \(g(P)-1\ge r-j+1=i+1\). This proves (9).
+
+## 7. Plateau shape and graph reliability
+
+For any class \(P\) (whose size and shortest circuit are at most \(r+1\)), the equality indices it supplies are exactly
+\[
+                  [\,r-s(P)+2,\ g(P)-2\,]\cap\mathbb Z .
+\]
+This interval is nonempty iff \(s(P)+g(P)\ge r+4\). At most one class has a nonempty interval: if two did, order their selected equality indices, and observe that an already long class remains long as the index increases, contradicting uniqueness at the later index. In the nonempty case the plateau runs from degree \(r-s(P)+1\) through \(g(P)-1\), of length \(s(P)+g(P)-r-1\); either adjacent coefficient outside it would otherwise extend the equality interval. If there is no qualifying class, all positive internal comparisons are strict (a plateau of two coefficients can still occur). The theta example has the interval \([b+1,c-1]\) exactly.
+
+For a connected multigraph discard loops and contract bridges to obtain \(\bar G\), and let \(r\) be its cycle rank. With failure probability \(t\), the reliability h-polynomial of this graph is \(t^r T_{\bar G}(1,1/t)\), the independence h-polynomial of its cographic matroid. Indeed the usual Bernoulli spanning probability is \((1-t)^{|V(\bar G)|-1}t^r T_{\bar G}(1,1/t)\). Contracted original bridges only supply their separate survival factors. In the cographic matroid the series classes are precisely parallel bundles of graph edges (singletons included), and a smallest circuit through such a bundle is a smallest graph bond separating its endpoints. This size is the unit-capacity endpoint minimum cut \(\lambda_{\bar G}(u,v)\): a minimum s–t cut admits connected sides, because an extra component not meeting its designated endpoint could be moved to the opposite side and lower its capacity. Thus an internal comparison at degree \(j\) of the reliability specialization \(T_{\bar G}(1,y)\) is an equality if and only if a bundle of size \(s\) between \(u,v\) satisfies \(s\ge j+2\) and \(\lambda_{\bar G}(u,v)\ge r-j+2\). In particular the reliability h-vector is strictly log-concave at every positive internal index for simple graphs, more generally for graphs with all parallel bundles of size at most two. Contracting bridges in a simple graph creates neither loops nor parallel edges among the other edges: any such new multiplicity would have put a contracted bridge on a cycle. These translate the matroid theorem and are not separate placements.
+
+Priority for §§5–7 remains provisional. Chari, *Two decompositions in topological combinatorics with applications to matroid complexes*, Trans. AMS 349 (1997), 3925–3943, already records that deleting a member of a series class makes the other members precisely the new coloops and applies series-class recurrences; this is a standard input, not a new identity. A targeted search for strict h-log-concavity in cosimple matroids, exact series-class equality, or strict reliability h-sequences of simple graphs turned up ordinary weak ADH/BST/Huh log-concavity and strictness results for the f-vector (or other polynomials), not the criterion (9).
