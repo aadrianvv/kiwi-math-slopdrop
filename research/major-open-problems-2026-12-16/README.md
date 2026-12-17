@@ -804,3 +804,5 @@
 ### Affine diameters: failure under weak relative position and definable-body bounds
 
 [Research manuscript](geometry/affine-diameter-weak-and-definable.md): the stated weak general-relative-position finiteness implication fails in d≥3. For definable bodies the manuscript gives a sharp finite-versus-continuum dichotomy and parity results, distinguishing planar precedents and the stronger relative-position condition. Independently checked.
+
+[Nonradial signed-index transport companion](probability/random-polynomial-critical-wasserstein-index-limit.md) and [unit-circle radial-deficit companion](probability/random-polynomial-critical-wasserstein-circle-deficit.md): a signed macro correction yields exact W₁ limits for the stated bounded-density laws with isolated Cauchy-transform zeros; a logarithmic radial deficit survives for uniform-circle roots. The latter is a lower bound, not a full planar transport limit. Independently checked; same research package.
