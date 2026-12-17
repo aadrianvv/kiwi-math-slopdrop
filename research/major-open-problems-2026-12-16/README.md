@@ -79,3 +79,5 @@
 **All one-endpoint orders via [Reimer's inequality](sylvester-shaking-reimer.md).** A Doob transform and disjoint occurrence prove every triangle-side coefficient comparison in which all endpoint derivatives come from one end. The terms involving both endpoints at general orders are not settled.
 
 **A local [tensor-product volume inequality for cube sections](slicing-tensor-local.md).** In fixed dimensions the inequality is strict, with a linear defect bound, when one factor is close to a parallelotope and the other stays away. The global inequality would imply sharp symmetric slicing; the local theorem does not.
+
+**All first-order reducts: [the generic ordered-poset CSP dichotomy](thomas/csp-generic-ordered-poset-complete.md).** Every finite language of first-order constraints over the homogeneous random poset with a generic linear extension is P or NP-complete, with neither order required as a named relation and no arity bound. This supersedes the binary and separated-language classifications above; it is one family of the Bodirsky–Pinsker conjecture, not the general conjecture.
