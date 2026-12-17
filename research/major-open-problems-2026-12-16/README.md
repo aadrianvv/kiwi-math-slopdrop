@@ -1077,3 +1077,7 @@
 ### Exact fixed-multiple extremal densities in sparse arithmetic problems
 
 - [Sidon/Bₕ sets and homothetic pattern avoidance](additive/sparse-arithmetic-exact-extremal-densities.md) have exact retained fractions on an explicit contraction range at their natural sparse scale. The result includes interval Sidon sets, eligible finite abelian groups, and arbitrary fixed finite homothetic patterns, with a closed homogeneous formula. It extends beyond finite local components but not to all density multiples. Independently checked in draft; external review pending.
+
+### Shumyatsky’s coprime commutator conjecture for PSL₃(q)
+
+- [Every element for q≥5 is a unipotent–semisimple commutator](algebra/shumyatsky-coprime-commutators-psl3.md), so the factors have coprime orders. Earlier bounded checks cover the three remaining small fields for the ordinary coprime statement only. This settles the PSL₃ family, not the unrestricted finite-simple-group problem. Independently checked in draft; external review pending.
