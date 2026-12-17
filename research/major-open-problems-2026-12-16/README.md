@@ -790,3 +790,5 @@
 ### Aldous–Fill cover-time bound for rank-one weighted complete bipartite walks
 
 [Research manuscript](probability/aldous-fill-rank-one-bipartite-cover.md): proves the stationary cover-time lower bound for arbitrary side sizes, factorized edge weights and arbitrary nonnegative holds. Includes explicit unweighted surplus and distinguishes earlier clique and balanced cases. Not the unrestricted Aldous–Fill conjecture. Independent check passed; external review pending.
+
+[Equal-mass multipartite Aldous–Fill companion](probability/aldous-fill-equal-mass-multipartite-cover.md): extends the stationary lower bound to the stated rank-one multipartite walks with equal part masses and arbitrary holds. Arbitrary unequal part masses for three or more parts are not covered. Same research package; independent check passed.
