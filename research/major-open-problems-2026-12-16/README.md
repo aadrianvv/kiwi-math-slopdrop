@@ -844,3 +844,7 @@
 ### Exact Lu Qi-Keng classification for simplicial logarithmic Reinhardt domains
 
 - [Zero-free if and only if the defining lattice is rectangular](analysis/bergman-simplicial-reinhardt-zero-classification.md). Classifies all bounded domains with a real simplicial logarithmic cone, in every dimension, allowing irrational data. Integral inequalities reduce to a primitive-row determinant test. Prior Hartogs classifications and explicit monomial-polyhedron kernel formulas are credited; non-simplicial domains are not claimed.
+
+### Sharp single-logarithm modulus for dyadic martingale tails
+
+- [Universal constant one and a bounded almost-everywhere extremizer](analysis/nicolau-dyadic-tail-logarithm.md). The pathwise tail modulus has scale √(2Q log(1/Q)), and the constant is attained. The earlier Ghimire thesis already disproved Nicolau’s unrestricted iterated-logarithm conjecture and supplied the staged stopping mechanism; the new scope is the sharp replacement.
