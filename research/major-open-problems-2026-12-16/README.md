@@ -826,3 +826,7 @@
 ### Polychromatic coloring in every strictly convex Minkowski plane
 
 - [Every infinite configuration is countably polychromatic](geometry/minkowski-strict-planar-polychromatic.md). Proves the planar case of the Frankl–Gehér–Sagdeev–Tóth conjecture for all strictly convex norms, with no ambient extension assumption on isometric embeddings. Uses a finite-sphere-intersection metric lemma; no claim in higher dimensions.
+
+### Rank-one mixed Hermitian and singular spectra
+
+- [Exact finite factorization test and all unitary orbits](analysis/audenaert-kittaneh-rank-one-singular-spectrum.md). Audenaert–Kittaneh's problem with one scalar-plus-rank-one Hermitian part: real reconstruction, positive-semidefinite uniqueness, and exponentially many inequivalent indefinite realizations with the same data.
