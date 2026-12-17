@@ -6,7 +6,7 @@
 
 Let P be a centrally symmetric d-polytope, d ≥ 2. Call P cs 3-neighborly here if every set of at most three vertices with no antipodal pair is the vertex set of a face. If P is cs 3-neighborly and has more than 4d vertices, it is not combinatorially equivalent to any locally anti-blocking polytope. If only a *proper* locally anti-blocking realization is to be excluded, cs 2-neighborliness suffices.
 
-There are explicitly prescribed examples in every d ≥ 10,000, in fact with exponentially many vertices; §4 gives a self-contained construction. One can also apply the obstruction directly to known centrally symmetric neighborly polytopes.
+There are explicitly prescribed examples in every d ≥ 64 (§5), and exponentially many vertices can be obtained for d ≥ 10,000 (§4). One can also apply the obstruction directly to known centrally symmetric neighborly polytopes.
 
 ## 2. The proper case
 
@@ -34,7 +34,17 @@ For unit vectors a_1,…,a_M∈R^d spanning R^d with |⟨a_i,a_j⟩|<1/10 for i�
 
 Take the d coordinate axes and add m=⌊e^{d/200}/4⌋ sign vectors from {−1,+1}^d/√d. Choose them deterministically in lexicographic order, at each step rejecting vectors with absolute inner product ≥1/10 with a previously chosen sign vector. For any one previously chosen sign vector, the fraction rejected is ≤2e^{−d/200}, by the Chernoff estimate for the mean of d independent uniform signs (cosh t≤e^{t²/2}). Even after m such choices the total rejected fraction is ≤1/2 by the union bound. Distinct axes are orthogonal; axis-to-sign correlations are 1/√d<1/10. For d≥10,000 one has m>d (already at 10,000 by the e^50 series, and e^{d/200}/(d+1) increases thereafter). The polytope has 2(d+m)>4d vertices. Using prefixes of length d+1 through m gives distinct combinatorial types by vertex count. The lexicographic prescription is finite; no efficiency claim.
 
-## 5. Priority and calibration
+## 5. A short explicit witness in every dimension at least 64
+
+The preceding construction gives exponentially many vertices. For a smaller concrete witness, use the standard basis together with two Walsh bases in dimension 64. Index coordinates by \(\mathbb F_2^6\), set \(U_{xy}=(-1)^{x\cdot y}/8\), and set \(D_{xx}=(-1)^{x_1x_2+x_3x_4+x_5x_6}\) with \(D\) diagonal. Take the columns of \(I,U,DU\).
+
+Each is an orthonormal basis. The cross inner products involving \(I\) have absolute value \(1/8\) by inspection. For the other pair, an entry of \(U^\mathsf{T}DU\) is the Walsh sum of the quadratic form at frequency \(y+z\), divided by \(64\). Each two-bit factor is \(\sum_{a,b\in\mathbb F_2}(-1)^{ab+ua+vb}=2(-1)^{uv}\), by summing first over \(b\). Thus every cross inner product has absolute value \(1/8\) as well.
+
+For any \(k\le3\) signed chosen vectors with no antipodes, the Gram matrix now has off-diagonal row norm at most \(1/4\). In the exposing argument of §4, \(\|G^{-1}\mathbf1\|_\infty\le4/3\), and the absolute value at every other nonmate input is at most \(k(4/3)/8\le1/2\). Thus the \(1/8\) coherence bound is sufficient here.
+
+For \(d=64b+r\ge64\) with \(0\le r<64\), use \(b\) orthogonal copies of the 64-dimensional block and the \(r\) remaining coordinate axes. In each block take the first two bases and allow any \(s\) columns from the third bases in total, where \(r+1\le s\le64b\). Include both signs of every selected vector. Distinct blocks are orthogonal, and the set spans the full space. The resulting centrally symmetric, 3-neighborly polytope has \(2(128b+r+s)>4d\) vertices, so it admits no locally anti-blocking realization by the theorem. Distinct \(s\) give distinct face lattices by vertex count. In dimension \(64\) this gives \(64\) types with \(258,260,\ldots,384\) vertices. The Walsh bases are standard ingredients; the construction is a concrete witness for the obstruction, not a novelty claim for mutually unbiased bases.
+
+## 6. Priority and calibration
 
 - [Sanyal–Winter v3, Theorem 4 and Proposition 8](https://arxiv.org/pdf/2308.02909v3#page=2) prove the 3^d lower bound for proper locally anti-blocking polytopes and give the geometric normal-cone sign restriction. [Their Challenge 24](https://arxiv.org/pdf/2308.02909v3#page=11) asks for centrally symmetric examples with *no* locally anti-blocking face-lattice realization. Their formulation of the challenge is unqualified, so §3 is necessary for the stronger literal reading.
 - The supply of highly neighborly centrally symmetric polytopes is classical, not a novelty here. For explicit examples see [Barvinok–Lee–Novik, arXiv:1203.6867v2, Theorem 5.2 and Remark 5.3](https://arxiv.org/pdf/1203.6867v2#page=10). [Novik, arXiv:1712.09489, Theorem 1](https://arxiv.org/pdf/1712.09489) gives 2^{d−1}+2 cs 2-neighborly vertices in every d≥3, so the proper-only obstruction already has examples in every d≥6. The elementary sign code above avoids needing either input theorem.
