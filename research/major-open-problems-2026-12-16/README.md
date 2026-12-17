@@ -1111,3 +1111,7 @@
 [All-target companion](discrete/hoffman-london-all-target-parity-limits.md) gives exponential convergence of the minimum-to-path ratio separately on both parities for every finite weighted target, including bipartite and disconnected ones. It does not extend the exact minimizer classification or all-orders decision to those cases.
 
 [Weighted Bergman companion](analysis/axler-cuckovic-rao-bergman-commutant-weighted.md). The same exact bounded-continuous symbol description holds for every nonnegative standard weight exponent. The zero-extension commutator criterion holds for measurable bounded symbols as before; no negative weight exponent or full measurable trace classification is claimed.
+
+### Shumyatsky’s coprime-commutator conjecture for the complete finite PSL family
+
+[Family theorem and residual certificate](algebra/shumyatsky-complete-type-a-small-residue.md), with the [main invariant-plane argument](algebra/shumyatsky-type-a-all-centers.md). Every element of every nonabelian finite simple projective special linear group is a commutator of elements of coprime orders. The argument adds an invariant two-plane to the conjugator from a known cyclic-class product; a small exact certificate closes the only primitive-divisor exception. Previously known low-rank cases are credited. No claim is made for all finite simple groups, unitary groups, or other Lie types.
