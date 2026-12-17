@@ -1040,7 +1040,7 @@
 
 ### All-order Mahler-measure asymptotics for Deninger's degenerate example
 
-- [The period-six half-integer expansion](additive/condon-deninger-mahler-degenerate-asymptotics.md) proves Condon's predicted n^−3/2 term and exhibits a nonzero n^−5/2 coefficient, contrary to the tentative faster-than-any-power remainder. The proof cancels oscillatory and evanescent fold endpoint terms and handles the polylogarithm resonance. This is the stated Deninger polynomial, not a general bivariate expansion. Independently checked in draft; external review pending.
+- [The period-six half-integer expansion](additive/condon-deninger-mahler-degenerate-asymptotics.md) proves Condon's predicted n^−3/2 term and exhibits a nonzero n^−5/2 coefficient, contrary to the tentative faster-than-any-power remainder. The proof cancels oscillatory and evanescent fold endpoint terms and handles the polylogarithm resonance. This is the stated Deninger polynomial, not a general bivariate expansion. Independently checked in draft; external review pending. A [real-torus simple-fold companion](additive/condon-real-torus-fold-leading-asymptotics.md) gives the finite-type leading term for arbitrary isolated horizontal critical orders under its stated geometric assumptions, and an all-order periodic expansion in the rational Morse case.
 
 ### Blaschke dilatation with infinitely many Stolz-angle zeros despite a boundary derivative
 
