@@ -570,3 +570,7 @@
 [Research manuscript](geometry/barker-larman-ellipsoid-general-inner.md): arbitrary prescribed inner bodies can fail to determine even planar outer ellipses. Classifies coincident data for all outer ellipsoid pairs and distinguishes the positive conclusion when the prescribed inner is itself ellipsoidal. Independent proof check passed; external review pending.
 
 [Norm-graph companion: joint codegrees and bipartite counts](extremal/projective-norm-graphs-joint-bipartite-counts.md). Distinct fixed-size left subsets have asymptotically independent limiting codegrees; the result counts all fixed bipartite graphs in the stated one-sided degree range except the explicitly forbidden repeated neighborhoods. Same research entry.
+
+### Yaskin–Zhang: nonuniqueness from one prescribed inner body
+
+[Research manuscript](geometry/yaskin-zhang-cap-nonuniqueness.md): identical outward cap volumes at every supporting hyperplane of one prescribed common inner body do not determine the outer body, even for analytic strictly convex origin-symmetric bodies in every dimension at least two. The two outer bodies are congruent but distinct. Independently checked; external review pending.
