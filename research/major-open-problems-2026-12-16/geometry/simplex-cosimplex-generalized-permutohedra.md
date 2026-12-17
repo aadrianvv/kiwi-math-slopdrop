@@ -1,0 +1,72 @@
+# The triangle–cotriangle alternative for all generalized permutohedra
+
+17 December 2026. Research draft, independently proof-checked.
+
+A **cotriangle** of a polytope \(P\) means a triangular 2-face of its polar, formed after translating a relative-interior point to the origin in its affine span. This is combinatorial: it is equivalent to an incident simplicial three-dimensional normal cone of \(P\).
+
+**Theorem.** Let \(P\subset\mathbb R^m\) be a generalized permutohedron, meaning all its edges are parallel to vectors \(e_i-e_j\), and assume its intrinsic dimension \(d\) is at least four. Then \(P\) or its polar has a triangular 2-face. More precisely, \(P\) has no cotriangle if and only if, after deleting fixed coordinates and allowing translation, it has \(d+1\) coordinates and is
+\[
+  \mu\Delta-\lambda\Delta,\qquad \mu,\lambda>0,\qquad
+  \Delta=\operatorname{conv}(e_1,\ldots,e_{d+1}).
+  \tag{1}
+\]
+Here the difference denotes the Minkowski sum \(\mu\Delta+\lambda(-\Delta)\). In particular, every matroid base polytope and every nonnegative Minkowski sum of coordinate simplices in intrinsic dimension at least four has a cotriangle.
+
+This answers precisely the \(k=2\) part of Kalai–Kleinschmidt–Meisinger [*Flag Numbers of Polytopes and Related Topics*](https://math.huji.ac.il/~kalai/mmf.pdf), Problem 4.4, on the whole type-\(A\) generalized-permutohedron class. The published question asks, for each \(k\), a dimension threshold above which \(P\) or its polar has a \(k\)-dimensional simplex face. It does not ask merely for a simplex interval in the face lattice. For \(k=2\) in dimension three the general alternative is the classical Euler argument, also recalled in their §4.4. Adiprasito [*A note on the simplex-cosimplex problem*](https://doi.org/10.1016/j.ejc.2017.06.009) gives negative examples for the broader **topological** variant with PL spheres; our result is a positive result for a class of convex polytopes and not an unrestricted resolution. The face/preposet dictionary used below is standard, as in Postnikov–Reiner–Williams, [*Faces of Generalized Permutohedra*](https://www-users.cse.umn.edu/~reiner/REU/REU2019notes/PostnikovReinerWilliams.pdf), §3. The new ingredients here are the four-class contraction obstruction and its normal-fan rigidity consequence.
+
+## 1. A contraction dichotomy for posets
+
+For a finite poset \(Q\) on a label set \(I\), its order cone
+\[
+ C(Q)=\{u\in \mathbb R^I/\mathbb R{\boldsymbol 1}: u_x\le u_y
+                        \ \text{ if }x\le_Q y\}
+\]
+has dimension \(|I|-1\) and is pointed exactly when the undirected Hasse diagram is connected. Indeed strict values exist by a linear extension, and lineality consists of functions constant on each connected component, modulo constants. There is a distinct facet for each cover \(x\lessdot_Q y\), obtained by requiring \(u_x=u_y\). The quotient poset on \(|I|-1\) blocks is constructed by identifying \(x,y\), taking the transitive closure, and discarding loops. The quotient has no other directed cycle: a cycle through the merged block would lift either to an old directed cycle, a path from \(y\) back to \(x\), or a path from \(x\) to \(y\) with an intermediate vertex, none of which exists. Thus the corresponding equality slice is an order cone of dimension \(|I|-2\), a facet, and the cover halfspaces exhaust the defining inequalities. Connectivity persists under graph contraction and transitive reduction. Any face can be reached by a chain of facets, hence by consecutive cover contractions. A connected four-element poset gives a simplicial cone exactly when its Hasse graph is a tree, since a pointed three-dimensional cone is simplicial exactly when it has three facets.
+
+Call \(D_\ell\) the poset with unique minimum and maximum, and \(\ell\) mutually incomparable elements strictly between them. We claim that a connected poset on \(m\ge5\) elements has a four-block cover contraction with tree Hasse diagram unless it is \(D_{m-2}\). In that exception each cover contraction again produces \(D_{m-3}\) and the four-block result is a diamond, not a tree.
+
+First, any poset with a chain of four elements admits the desired contraction. Mark the four chain elements, and whenever there are more than four current blocks contract a cover involving an unmarked block. Such a cover exists by connectivity. The four distinct marked blocks remain strictly ordered because contraction preserves their comparabilities and does not collapse any two of them. The resulting four-block poset is a chain.
+
+For the five-element base case, a Hasse graph has no triangle, since any acyclic orientation of a triangle makes an edge redundant. A connected triangle-free graph on five vertices has between four and six edges. To see the upper bound and the six-edge case, if a vertex has degree four its neighbors have no edges among them, whereas if the maximum degree is at most two the edge count is at most five. In the remaining case the three neighbors of a degree-three vertex are independent and the remaining vertex can add at most the three edges to them. Equality is exactly \(K_{2,3}\).
+* A tree remains a tree after an edge contraction and transitive reduction.
+* A five-edge graph is unicyclic, either a square with one pendant edge or a five-cycle. Contract an edge of the square in the first case: the resulting triangle before transitive reduction must lose an edge, leaving a tree. In the five-cycle case at least two arrows go each way around the cycle. Otherwise the original graph would have had either a directed cycle or a transitively redundant edge. Contract an edge from the direction represented twice. The resulting orientation around the four-cycle is one arrow versus three, so the lone arrow is redundant and the remaining Hasse graph is a tree.
+* In \(K_{2,3}\), write its parts as \(\{a_1,a_2\}\) and \(\{b_1,b_2,b_3\}\). By dualizing if necessary, take \(a_1<b_1\), and contract this edge to \(c\). Before transitive reduction the graph consists of two triangles sharing the edge \(ca_2\). Unless the reduced graph is a tree, just the shared edge has been removed, so the other two vertices \(b_2,b_3\) lie strictly between \(c\) and \(a_2\) (which remain comparable because of the original edge). If \(a_2<c\), the lifted relations \(a_2<b_i<a_1<b_1\) contradict \(a_2<b_1\) being a cover. If \(c<a_2\), the lift is \(a_1<b_i<a_2\) for \(i=2,3\), and \(b_1<a_2\) by the orientation of the shared edge. This is precisely \(D_3\).
+
+Now assume \(m\ge6\), and a connected poset \(Q\) has no four-block tree contraction. Every one-edge contraction has the same exclusion, so by induction it is \(D_{m-3}\). The contraction of a cover \(x\lessdot y\) keeps each unmerged minimal or maximal element minimal or maximal, respectively, as it cannot create an incoming path into a previously minimal unmerged element or an outgoing path from a maximal one. If \(Q\) had two or more minima, the fact that every contraction has only one minimum would force the lower endpoint of every cover to be minimal. Then \(Q\) has height at most two, so every unmerged element is minimal or maximal after contraction. There can be at most one middle element, contradicting the \(m-3\ge3\) middle elements of \(D_{m-3}\). Duality similarly rules out more than one maximum. A unique minimum and maximum of a finite poset are below and above every element. If two elements strictly between them are comparable, they give a four-element chain, which was already handled. Otherwise the poset is \(D_{m-2}\). This proves the claim.
+
+## 2. Complete normal fan and metric rigidity
+
+First suppose \(P\) is full-dimensional in a hyperplane of constant coordinate sum in \(\mathbb R^m\), with \(m=d+1\ge5\). Its vertex normal cone is \(C(Q_v)\) for a connected poset \(Q_v\) on \([m]\). To see this directly, the tangent cone is generated by the incident edge rays; each root edge supplies an inequality \(u_i\le u_j\) or its reverse in the normal cone. Their directed graph has no directed cycle because the normal cone is full-dimensional modulo constants. Pointedness of the cone ensures connectedness of that graph, hence also of its transitive reduction. A simplicial three-dimensional face of any such \(C(Q_v)\) is a cone of the normal fan and corresponds by polarity to a triangular 2-face of the polar. Equivalently, its three rays give the three vertices of that dual face, whose cone is the given normal cone.
+
+If \(P\) has no cotriangle, §1 forces every \(Q_v\) to be a multi-diamond. Hence the vertex cones have only the form
+\[
+ C_{a,b}=\{u:u_a\le u_i\le u_b\ \ (i\ne a,b)\},
+ \qquad a\ne b .
+\]
+The normal fan is complete. A direction with distinct coordinates and unique minimum at \(a\), maximum at \(b\) belongs to no other such cone, so every \(C_{a,b}\) occurs exactly once. Conversely in each of these cones every three-dimensional face comes from successive cover contractions of a multi-diamond, giving the four-element diamond; thus none is simplicial. This proves the normal-fan classification.
+
+It remains to determine the allowed lengths, since a normal fan alone does not generally determine a polytope up to translation and scaling. Label the vertex with cone \(C_{a,b}\) by \(v_{a,b}\). Across the facet \(u_a=u_c\) of \(C_{a,b}\) with unique maximum at \(b\), the neighboring cone is \(C_{c,b}\). The shared facet is relatively open among directions with \(a,c\) tied for unique minima and with all other coordinates strictly interior relative to the extrema; this identifies the primal edge and its direction. Accordingly
+\[
+ v_{a,b}-v_{c,b}=\lambda_{ac,b}(e_c-e_a),\qquad
+ \lambda_{ac,b}>0 .
+\]
+Positivity holds because these vertices are distinct and \(v_{a,b}\) wins for \(u_a<u_c\) inside its cone. Similarly across the facet \(u_b=u_t\),
+\[
+ v_{a,b}-v_{a,t}=\mu_{a,bt}(e_b-e_t),\qquad
+ \mu_{a,bt}>0 .
+\]
+For fixed \(b\), the differences around any triple of distinct first indices force their three coefficients \(\lambda_{ac,b}\) to agree, by looking at the three independent coordinate directions. Hence there is one \(\lambda_b\) for that whole row. Likewise there is one \(\mu_a\) for fixed \(a\). For \(a,c,b,t\) all distinct, compute \(v_{a,b}-v_{c,b}-v_{a,t}+v_{c,t}\) in the two ways. It lies in both \(\mathbb R(e_c-e_a)\) and \(\mathbb R(e_b-e_t)\), so it vanishes, proving \(\lambda_b=\lambda_t\) and \(\mu_a=\mu_c\). Such a rectangle exists for every pair on either axis, giving common \(\lambda,\mu>0\). The identities \(v_{a,b}=p_b-\lambda e_a\) and \(v_{a,b}=q_a+\mu e_b\) now make \(p_b-\mu e_b\) independent of \(b\) by comparing any two \(b\)'s with one \(a\) different from both. Thus the vertex set is \(p+\{\mu e_b-\lambda e_a:a\ne b\}\), exactly the vertices of \(p+\mu\Delta-\lambda\Delta\). Indeed each displayed vertex is uniquely exposed by a strict extremal pair, and those directions are dense. A zero \(\lambda\) or \(\mu\) would collapse actual edges and cannot have this fan. For positive \(\mu,\lambda\) that Minkowski body has exactly the fan above, proving the reverse implication in (1).
+
+For the primal triangle, take a direction with one unique maximal coordinate and exactly three equal minimal coordinates, and all remaining coordinates strictly between the extremal levels. The corresponding exposed face in (1) is a translate of a dilated triangular face of \(-\Delta\). In particular inability to find a triangle in the polar always forces a triangle in the primal.
+
+## 3. Intrinsic dimensions and important subfamilies
+
+For a possibly lower-dimensional \(P\subset\mathbb R^m\), form the graph on coordinates with an edge \(ij\) if some edge of \(P\) has direction \(e_i-e_j\). For a component \(I\), let \(P_I\) be the coordinate projection. The direction space of \(P_I\) is the constant-sum hyperplane in \(\mathbb R^I\), because roots of the connected component span its zero-sum space and every vertex difference of \(P\) is a sum of edge differences. Isolated coordinates are fixed.
+
+In fact \(P=\prod_I P_I\) in these coordinates. For any direction \(u\), choose a maximizing vertex \(v\) of \(P\). For each component \(I\), its projection \(v_I\) maximizes \(u_I\) over \(P_I\): otherwise a direction toward some point of \(P\) improves \(u_I\), and since the tangent cone at \(v\) is generated by the incident edge rays, one incident edge improves \(u_I\). Necessarily this edge lies entirely in \(I\), thus also improving \(u\), a contradiction. So \(h_P(u)=\sum_I h_{P_I}(u_I)\) for every \(u\), which is the product identity. Each projected factor has edge directions of its component, either from this identity by considering product edges or by the original direction hypothesis.
+
+A nontrivial product of intrinsic dimension at least four has a simplicial three-dimensional normal cone: take a two-dimensional face of a pointed vertex normal cone in a factor of dimension at least two, a ray in another factor, and zero cones in the other factors. Any pointed two-dimensional polyhedral cone is simplicial. If all positive factors are segments, take rays in three factors instead. Thus a cotriangle-free \(P\) in this dimension has just one positive-dimensional component. Deleting its fixed exterior coordinates puts us exactly in §2.
+
+A matroid base polytope has only \(0/1\) vertices in its original coordinates. In (1), each active coordinate takes three distinct vertex values \(p_i-\lambda,p_i,p_i+\mu\), so it cannot be a matroid base polytope. As a check on the dimension cutoff for this corollary, the three-dimensional \(U_{2,4}\) base polytope is an octahedron, whose dual is a cube.
+
+For a hypergraphic polytope (a nonnegative Minkowski sum of coordinate simplices \(\Delta_J\)), the minimum of \(\sum_{i\in S}x_i\), as a function of \(S\), has nonnegative Boolean-lattice Möbius coefficients on all nonempty subsets, except that singleton coefficients may change under translation. Indeed each \(\Delta_J\) contributes 1 exactly when \(J\subseteq S\) and zero otherwise. Dropping fixed coordinates preserves this class up to translation. In fact widths in each coordinate add under Minkowski addition, so a deleted coordinate of width zero cannot occur in any positive non-point simplex summand. For (1) restricted to its active coordinates, this minimum is \(-\lambda\) for every nonempty proper \(S\) after removing the translation. Its Möbius coefficient on any proper 3-subset is \(-\lambda<0\), obstructing (1). This proves the cotriangle assertion for the hypergraphic class.
