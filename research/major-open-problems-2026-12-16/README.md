@@ -592,3 +592,7 @@
 ### Minkowski extremality of bodies of constant width and prescribed difference body
 
 [Research manuscript](geometry/constant-width-extreme-radius-rank.md): proves Hynd’s sufficient direction in dimension three via a rank-one curvature rigidity theorem, and gives a different area-measure criterion which implies generic extremality in all dimensions using the Bárány–Schneider theorem. Neither claims the converse. Independent check passed; external review pending.
+
+### A real Schwartz orthonormal wavelet that is not bandlimited
+
+[Research manuscript](analysis/wavelet-schwartz-unbounded-fourier-support.md): the explicit smooth mask gives a real Schwartz dyadic orthonormal wavelet with unbounded Fourier support, answering Bownik–Rzeszotnik Problem 3.6 negatively. A flat zero on a doubling orbit supplies rapid decay without a frequency cutoff. Independent check passed; external review pending.
