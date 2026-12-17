@@ -1,6 +1,6 @@
 # Conditional shaking for rectangular fibres of a three-dimensional body
 
-A sharp comparison for the ordinary mean random tetrahedron. This gives a reduction for all homothetic planar sections along an affine centre line, not a proof of the remaining one-profile extremal inequality or the unrestricted Sylvester–Blaschke problem. No priority claim.
+A sharp comparison for the ordinary mean random tetrahedron. This gives a reduction for all homothetic planar sections along an affine centre line, with the remaining one-profile extremal inequality proved in the [profile comparison companion](sylvester-profile-comparator.md). No claim for unrestricted Sylvester–Blaschke.
 
 ## 1. Statement
 
@@ -86,4 +86,4 @@ Use $q=x+y,\ z=(x-y)/2,\ t=\tau$. Then the t fibres are the superlevel intervals
 \[
           x,y\ge0,\quad 0\le x+y\le Q,\quad 0\le t\le L(x+y),         \tag{3}
 \]
-where L is concave nonincreasing and nonnegative. Indeed the lengths of superlevel intervals have these properties, and conversely their inverse profiles $\sup\{q:L(q)\ge t\}$ give the required nonnegative concave f with those lengths (use closed bodies). Thus in order to prove the three-dimensional Sylvester inequality for all the homothetic families above, it would suffice to handle (3), including all nonsmooth profiles. The affine case $L(q)=a(1-q/Q)$ gives a tetrahedron. The general profile remains open here.
+where L is concave nonincreasing and nonnegative. Indeed the lengths of superlevel intervals have these properties, and conversely their inverse profiles $\sup\{q:L(q)\ge t\}$ give the required nonnegative concave f with those lengths (use closed bodies). Thus in order to prove the three-dimensional Sylvester inequality for all the homothetic families above, it would suffice to handle (3), including all nonsmooth profiles. The affine case $L(q)=a(1-q/Q)$ gives a tetrahedron. The [profile comparison companion](sylvester-profile-comparator.md) handles the general profile.
