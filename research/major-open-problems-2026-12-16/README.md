@@ -1133,3 +1133,7 @@
 ### No nontrivial subset near-factorizations of noncyclic 7-groups
 
 [Draft and exact certificate](algebra/near-factorization-all-noncyclic-seven-groups.md). Rules out all finite noncyclic groups of 7-power order, including both nonabelian groups of order 343 and the elementary-abelian case left open by de Caen–Gregory–Hughes–Kreher. Taylor’s Swan computation and the known Nagell–Ljunggren theorem reduce the arithmetic to order 343; the new quotient and lift certificate rules out the four noncyclic groups left there. No claim for general prime powers or signed near-factorizations.
+
+### Sharp prescribed-value harmonic Schwarz lemma
+
+[Draft](analysis/mateljevic-prescribed-value-sharp-harmonic-schwarz.md). Determines Mateljević’s 2018 unrestricted differential constant at every prescribed nonzero value, including exact equality cases, and extends the center formula from the disk to all finite-dimensional source balls and Hilbert-ball targets. Credits the known zero-value and conformal cases. No finite-distortion conclusion at nonzero value.
