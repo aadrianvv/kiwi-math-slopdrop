@@ -734,3 +734,7 @@
 ### Sharp fixed-small-side separation for convex translates
 
 [Research manuscript](geometry/tverberg-separation-fixed-small-side.md): for each fixed j, gives square-root loss for strictly separating j selected translates from many others, via a uniform angular-strip bound. Credits the earlier one-translate order. This does not claim balanced or arbitrary-shape separation; independent proof check passed and broader priority remains provisional.
+
+### Defect-factor extremality in bounded model spaces
+
+[Research manuscript](analysis/dyakonov-model-extreme-defect-factor.md): gives an exact real-linear perturbation test, contact-jet tests for finite Blaschke models, and explicit non-inner strongly extreme points in the stated infinite-model family. It is not a full evaluation of arbitrary infinite defects. Independently checked; external review pending.
