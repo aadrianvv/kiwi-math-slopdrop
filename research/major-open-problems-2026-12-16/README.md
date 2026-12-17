@@ -872,3 +872,4 @@
 ### Exact recurrence criterion for anisotropic random walks on rows
 
 - [Every vertical-probability profile, including degenerate horizontal conductances](probability/anisotropic-walk-exact-recurrence.md). Answers Csáki–Földes Question 1 and disproves the earlier Csáki–Földes–Révész proposed converse. The criterion is divergence of Σ 1/√(r B(r)), with B(r) the inverse-rate mass through radius r; the Fourier strip argument does not require uniform ellipticity.
+- [Exact origin return asymptotics for finite half-line means](probability/anisotropic-walk-exact-return-asymptotic.md). Answers Questions 8–9 for equal or unequal finite means with nonzero horizontal contribution, even when one side has zero mean horizontal conductance. Explains the half-plane/half-comb factor of two in Question 7; both means at the degenerate endpoint are excluded.
