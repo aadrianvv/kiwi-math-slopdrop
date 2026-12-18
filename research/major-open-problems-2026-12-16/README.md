@@ -1852,3 +1852,5 @@
 - [Sharp random harmonic-series tails](probability/random-harmonic-series-sharp-tail.md): relative equivalents and prefactors for finite and infinite signed harmonic sums, including a fixed deficit from the finite ceiling; no vanishing-gap or density assumption.
 
 - [Collision-avoidance bound for permanental compound radii](algebra/permanental-compound-collision-radius.md): strengthens known log-concavity by a restricted transfer spectral radius and exact strictness criterion for the middle bound; the earlier FPRAS is credited and no algorithmic claim is made.
+
+- [The sharp gap for three positive square roots near an integer](number-theory/steinerberger-three-positive-square-roots-sharp-gap.md): an exact Pell signed-product identity attains the Dubickas–Heath-Brown lower exponent 7/2 at every sufficiently large radicand bound. Mixed-sign and higher-rank cases are distinct.
