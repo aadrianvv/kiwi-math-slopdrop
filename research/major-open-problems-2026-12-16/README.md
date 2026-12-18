@@ -2624,3 +2624,5 @@
 - **Exact self-transpose incidence class counts.** The fully unlabelled classes fixed by transposition have a sharp equivalent, with the same leading count whether repeated rows and columns are allowed or not. [Companion proof](combinatorics/cameron-prellberg-stark-self-transpose-incidence-asymptotic.md)
 
 - **Exact velocity for the bounded-local-time walk.** A finite symmetric transfer matrix determines the speed for each cap, and convergence of its Perron vectors proves Benjamini–Berestycki’s large-cap velocity conjecture. This is separate from the Brownian constraint at a single site. [Manuscript](probability/benjamini-berestycki-bounded-local-time-walk-exact-velocity.md)
+
+- **Maz’ya’s first-normal-order half-space trace question.** Exact weighted Fourier traces are obtained for arbitrary smooth coefficients depending on the normal variable, in the intended compact-core realization and separately in the distributional maximal realization. [Manuscript](analysis/mazya-first-normal-order-exact-halfspace-traces.md)
