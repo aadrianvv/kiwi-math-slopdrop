@@ -1605,3 +1605,6 @@
 - [Aldous’s full-plane Poisson coloring conjectures](probability/aldous-poisson-coloring-full-plane-topology.md). Null boundaries, interior capitals, and local finiteness for the stationary countably colored model, with uniform upper dimension below two.
 
 - [Strictly fractal boundaries in Aldous’s full-plane model](probability/aldous-poisson-coloring-full-plane-fractal-dimension.md). Every country boundary has dimension bounded strictly between one and two; the global interface dimension is deterministic at all times.
+
+- [Behrndt’s nonreal accumulation conjecture is false](analysis/behrndt-weyl-cancellation-counterexample.md). An even real L² potential has both definite edge accumulations but an entirely real indefinite spectrum, even at the shared essential edge.
+- [Moment-curve sharpness for colourful depth](geometry/sarrabezolles-colorful-moment-curve-sharpness.md). Matches the all-paid minimum for genuinely unequal sizes, as a companion to the octahedral theorem.
