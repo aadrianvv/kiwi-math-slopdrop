@@ -1960,5 +1960,6 @@
   - [Infinite ideal model-space trace](analysis/dyakonov-h1-infinite-ideal-trace.md): an explicit tangential sequence with entire trace equal to a weighted ideal \(\ell^1\) space, disproving the separate nonideality prediction.
 
 - [Hall's acute-triangle problem: strong local ball optimality](stochastic-geometry/hall-acute-triangle-strong-local-all-dimensions.md): a quantitative deficit in every dimension for arbitrary equal-volume centered thin-shell perturbations, including nonsmooth Hausdorff-near convex bodies. The global acute-angle question remains open here.
+  - [Global largest-angle optimality near the collinear endpoint](stochastic-geometry/hall-strong-conjecture-global-near-pi.md): for all convex bodies and every dimension the ball is uniquely optimal for thresholds sufficiently near \(\pi\); the interval does not depend on the body.
 
 - [Sphere into-isometries for quartic norms](analysis/into-sphere-isometries-quartic-norms-l4.md): without surjectivity, a sphere isometry from any quartic normed source into Hilbert-valued \(L^4\) extends real-linearly.
