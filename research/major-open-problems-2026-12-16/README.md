@@ -1579,3 +1579,6 @@
 - [Stewart inner centroid intersections for simplex free sums](geometry/stewart-inner-symmetrization-simplex-free-sums.md): sharp simplex bound for those free sums and polytopes with at most d+2 vertices, not the unrestricted conjecture.
 
 - [Synchronous Brownian reflection outside ellipses](probability/burdzy-synchronous-ellipse-oscillation.md): the separation almost surely oscillates between arbitrarily small and arbitrarily large distances for every distinct fixed pair. Prior disc nonconvergence and its harmonic coordinate are credited.
+
+- [Sharp mixed tetrahedron multiplicity](geometry/luo-pak-mixed-tetrahedra-four.md): five lengths and the missing-edge dihedral can give exactly four solutions and an infinitesimal flex.
+- [Ridge-origin reconstruction](geometry/winter-ridge-origin-reconstruction.md): Winter’s Question 5.13 has an affirmative answer in every dimension for matched edge lengths, radii and face lattice.
