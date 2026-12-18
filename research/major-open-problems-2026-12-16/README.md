@@ -1854,3 +1854,5 @@
 - [Collision-avoidance bound for permanental compound radii](algebra/permanental-compound-collision-radius.md): strengthens known log-concavity by a restricted transfer spectral radius and exact strictness criterion for the middle bound; the earlier FPRAS is credited and no algorithmic claim is made.
 
 - [The sharp gap for three positive square roots near an integer](number-theory/steinerberger-three-positive-square-roots-sharp-gap.md): an exact Pell signed-product identity attains the Dubickas–Heath-Brown lower exponent 7/2 at every sufficiently large radicand bound. Mixed-sign and higher-rank cases are distinct.
+
+- [Exact random-link factors below pseudo-dimension one](probability/mean-field-exact-factors-all-pseudodimensions.md): low-cost robust completion of the known diluted model gives the exact fixed-degree limit for all subunit dimensions, with no raw upper-tail moment assumption. This draft concerns factors, not tours; grouped with the cavity-recursion package.
