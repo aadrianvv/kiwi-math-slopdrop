@@ -3143,3 +3143,5 @@
 - **Makeev’s homothetic rectangular-sandwich bound is false.** An explicit tetrahedron needs a ratio strictly larger than three even when the box centers differ. The distinct similarity theorem permitting relative rotation is unaffected. [Manuscript](geometry/makeev-homothetic-rectangular-sandwich-tetrahedron-counterexample.md)
 
 - **Antipodal compact convex families in codimension two.** The sharp bounds are four in the weak and three in the strict sense, with exactly two weak cube-face arrangements. This transfers the established 3D segment classification; lower face dimensions remain open. [Manuscript](geometry/makai-martini-antipodal-codimension-two.md)
+
+- **Gardner 8.6–8.7 with translations allowed, near the ball.** All one-step orders have local translated nonball solutions; lower orders also have translated two-step branches, but the classical two-step case has only centered ellipsoids locally. The classical one-step examples are not ellipsoids. [Manuscript](geometry/gardner-homothetic-intersection-bodies-local-translated-classification.md)
