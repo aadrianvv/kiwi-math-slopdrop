@@ -2501,3 +2501,5 @@
 
 - [Benjamini Problem 1.69: net expansion can fall in a Cayley graph](combinatorics/benjamini-transitive-net-cheeger-counterexample.md): exact maximal 2-nets of vertex-transitive graphs with h=1 can have arbitrarily small h. The transitive fixed-degree multiplier variant is open here. Same coarse-net project as Problem 1.72.
 - [Raw strong Markov property for continuous ordered Markov quantile paths](probability/boubel-juillet-raw-strong-markov-ordered-paths.md): positive in the special case where the quantile process is already Markov, contrasting with its failure under usual augmentation. No raw-filtration result for arbitrary MQ.
+
+- [Which matrices have actual inverse-M roots](algebra/johnson-inverse-m-root-transitive-logarithm.md): exact support-matching Metzler logarithm criterion, no missing orders above the first, and unbounded three-dimensional thresholds. Prior closure characterization, negative existence answer and fractional-power tools are credited.
