@@ -2401,3 +2401,5 @@
 - [Busemann self-surface area: dimension-three saddle and higher-dimensional local minimum](geometry/busemann-petty-self-surface-area-local-phase.md). Smooth zonoids refute the 2004 ball-value conjecture; the global minimum and dimensions four and higher globally remain open.
 
 - [Joint Wright–Fisher hit/downcrossing Gaussian limits](probability/aldous-shkolnikov-wright-fisher-joint-small-threshold-clt.md), an asymptotic companion to the same exact count-law package.
+
+- [Baumslag N5: effective direct decomposition with arbitrary torsion](algebra/baumslag-nilpotent-direct-decomposition-with-torsion.md), resolving the full finitely generated nilpotent problem. The earlier torsion-free algorithm and rational matching theorem are credited.
