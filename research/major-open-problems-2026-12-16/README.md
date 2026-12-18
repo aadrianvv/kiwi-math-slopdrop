@@ -1876,3 +1876,5 @@
 
 - [Common tiles of ideal lattices and the sharp Galois splitting criterion](arithmetic/kolountzakis-common-ideal-lattice-tiles.md): equal-norm ideal families in every monogenic field and an iff for Galois fields, with polynomial digits, explicit orthogonal-array obstruction, and commensurable triangular rotations.
 
+
+- [Petersen’s forward and backward symbol-count tails](dynamics/petersen-symbol-count-tail-hidden-markov-phase.md): exact observable phase classification in every countable positive recurrent hidden Markov chain; tail equality fails even for a visible primitive chain.
