@@ -2482,3 +2482,5 @@
 - [The first missing semisimple matrix-algebra dimension](algebra/heikoop-ocathain-semisimple-matrix-dimension-gap.md): both 2019 Heikoop–Ó Catháin constants equal 2√2; an eventual exact recurrence gives every fixed-depth nested-power asymptotic term. Classical field independence and initial interval coverage are credited.
 
 - [Connected split-block semisimple matrix dimensions](algebra/heikoop-ocathain-connected-matrix-dimension-gap.md): the first missing permitted parity has its own exact triangular recurrence and the same nested asymptotic coefficients, sharpening the original connected bound. Same matrix-dimension project.
+
+- [Brownian exit moments: the cube conjecture, the box theorem, and the ball/cube crossover](probability/banuelos-mariano-wang-cube-exit-moments.md): refutes the published all-dimensional cube extremality for each fixed p, proves the full box stochastic order, and finds the unique limiting crossover sign as p/d varies. The older planar-only conjecture and extremizers among all unconditional bodies are not settled.
