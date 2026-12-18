@@ -2859,3 +2859,5 @@
 
 - **Pass-and-swap queues under arbitrary exogenous graph paths.** The product-form stationary version survives non-Markov modulation; conditional open departure laws and the persistent closed placement classes are identified separately. [Manuscript](probability/dorsman-gardner-pass-swap-arbitrary-environment.md)
 - **A randomized universal sweep outside the deterministic mixture class.** An odd parity on six adjacent-switch constraints gives the first three-letter obstruction. Same package as the universal routing characterization. [Manuscript](probability/comte-dorsman-gardner-randomized-sweeps-nonmixture.md)
+
+- **Unit-service static-priority queue instability is undecidable with just two loss classes.** From a specified initial state, boundedness is recursively enumerable complete even with all service times one and all but two buffers infinite. The all-infinite Gamarnik–Katz question remains open. [Manuscript](probability/gamarnik-katz-unit-service-two-loss-classes.md)
