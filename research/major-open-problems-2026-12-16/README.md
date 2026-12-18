@@ -2069,3 +2069,5 @@
 - [Bruss–Louchard’s growing-target secretary problem](probability/bruss-louchard-all-top-growing-exact-asymptotic.md): exact first-order optimal success on every growing scale, with a continuous computable coefficient and a single sparse limiting control equation. The finite threshold and fixed-k results of Vanderbei are credited.
 
 - [Ben Yaacov’s nondiscrete-uniform-distance question](topology/ben-yaacov-roelcke-nondiscrete-no-transitive-actions.md): a connected Roelcke-precompact Polish counterexample for part (ii), by a general countable-product criterion for complete transitive isometric spaces. Part (i) is not claimed.
+
+- [Labbé’s dusty Fleming–Viot conjecture, first assertion](probability/labbe-fleming-viot-dust-activation-criterion.md): a full two-tail criterion for first positive frequency, giving an explicit counterexample to the literal assertion and the sufficient hypothesis that repairs it. Does not decide the separate infinite-Eves assertion.
