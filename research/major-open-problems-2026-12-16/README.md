@@ -3117,3 +3117,5 @@
 
 - **Cameron’s base-size/separation question.** A primitive solvable rank-three group with base two can require order √n probes; a separate full graph automorphism family refutes the bound even for 2-closed groups. [Manuscript](algebra/cameron-separation-number-base-two-counterexamples.md)
 - **Sharp exponent of the Cameron reverse gap.** The evaluation groups have base-p logarithms 6b²+O(b) for endomorphisms and 9b²/2+O(b) for partial isomorphisms. Same package, now with both exponents matching. [Manuscript](algebra/cameron-partial-isomorphism-exact-reverse-exponent.md)
+
+- **Miyoshi–Rolski alternating-renewal companion.** Completely monotone positive finite-mean duration laws suffice for supermodular gap regularity, but are not necessary, even for equal on/off laws. The full characterization is open. [Manuscript](probability/miyoshi-rolski-alternating-renewal-supermodular-regularity.md)
