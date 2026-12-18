@@ -1723,3 +1723,5 @@
 - **Klee’s proper polygon sections: both planar compact-body dimensions, plus the hexagon polytope case.** Exact affine and similarity dimensions for every side count; one fixed four-polytope realizes every hexagon affinely. The general universal-polytope dimension questions remain open. [All polygons](geometry/klee-planar-polygon-universal-proper-section-dimensions.md) · [Hexagon polytope](geometry/klee-universal-hexagon-four-polytope.md)
 
 - **Aldous–Fill’s complete-graph antivoter conjecture.** The complete graph uniquely maximizes stationary variance among regular graphs of given order; includes a quantitative deficit via a general reversible hitting-time transform comparison. [Manuscript](probability/aldous-fill-antivoter-variance-complete-maximum.md)
+
+- **Fixed-vector Witsenhausen companion.** Sharp total coefficient 20/9 in dimension two, with a triangular lattice achieving and a periodic packing–moment characterization in every fixed dimension at high variance. [Manuscript](probability/witsenhausen-finite-vector-triangular-sharp.md)
