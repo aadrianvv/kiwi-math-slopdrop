@@ -3017,3 +3017,7 @@
 - **Exact idle and high-staffing delay exponents in the general-service Halfin–Whitt regime.** Answers the Gaussian exponent equality questions in Goldberg (2016), under the Aghajani–Ramanan stationary-limit conditions and with the many-server limit taken first. [Manuscript](probability/goldberg-halfin-whitt-idle-delay-exact-gaussian-exponents.md)
 
 - **Exact Gehring–Hayman criterion for reflection doubles.** For Denjoy domains and any planar reflection double with one simply connected side, all endpoint pairs reduce to mirror endpoints, and hence to one-point nearest-wall projection in the developed tile. Includes periodic positive and bounded uniformly perfect negative examples; the general nonsimply connected problem is not asserted. [Manuscript](analysis/herron-gehring-hayman-denjoy-mirror-criterion.md)
+
+- **Exact four-variable exceptions to Saito's primitive monodromy assertion.** Answers Hertling–Zilke 2019 Problem 5(b), without a Milnor-number cutoff and even under polynomiality alone for weights below one-half. The all-dimensional weak assertion is proved only in the invertible-atom class. [Manuscript](algebra/hertling-zilke-saito-four-weight-monodromy-classification.md)
+
+- **Periodic application of the reflection-double criterion.** Unrestricted Gehring–Hayman comparison holds with finitely many slits or punctures per period, and for uniformly locally porous periodic sets; periodicity alone fails even with uniformly perfect boundary. [Manuscript](analysis/herron-gehring-hayman-periodic-denjoy-domains.md)
