@@ -1596,3 +1596,6 @@
 - [Lev’s modular progression-cover constant](geometry/lev-progression-cover-sharp-constant.md): exact fixed-size sharp asymptotic over all primes, a power saving for n≥4, and a Haar-lattice limit for random sets; the span/length distinction at n=2 is explicit.
 
 - [Fejes Tóth–Heppes Dido asymptotics](geometry/fejes-toth-heppes-dido-sharp-asymptotic.md): exact leading area of all bounded complementary components for each planar convex body, with a uniform linear error. The exact finite-n conjecture remains open here.
+
+- [Croot–Lev §7.7: Fourier domination does not give bounded subfunctions](analysis/croot-lev-fourier-subfunction-counterexample.md). Equal disjoint indicator sets refute the question even with exponentially small Fourier coefficient errors in √log p.
+- [Sarrabezolles’s numbered all-size octahedral-system conjectures](geometry/sarrabezolles-octahedral-systems-exact-all-sizes.md). The exact minimum is proved for arbitrary nonempty covered subsets; see the [replay of the published matching upper construction](geometry/sarrabezolles-octahedral-matching-upper-replay.md).
