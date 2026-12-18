@@ -1496,3 +1496,5 @@
 - [Sharp hitting and Hölder exponents for acute simplicial cones](probability/equicorrelated-orthant-hitting-simplex-holder.md): the exact all-dimensional asymptotic for every fixed positive equicorrelation; [cube cross-reference](probability/mazya-cube-holder-p10d-corollary.md) derives Maz’ya’s cube asymptotic from existing P10d, not a separately ranked result.
 
 - [Zudilin’s alternating polynomials](analysis/zudilin-alternating-polynomials-negative-zeros.md): all roots of both alternating families are simple and nonpositive, with exact odd-cube brackets and a cubic limiting law.
+
+- [Busemann–Petty self-area near ellipsoids](geometry/busemann-petty-self-area-local-dimension-transition.md): the ball is a saddle in three dimensions; ellipsoids are strict local minima in every higher dimension with a sharp Banach–Mazur stability exponent.
