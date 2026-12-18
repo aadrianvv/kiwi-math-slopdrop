@@ -1354,3 +1354,5 @@
 - [The exact fixed elliptic-pair criterion for Ramm’s system](analysis/ramm-coupled-elliptic-fixed-pair-congruence.md): for all smooth scalar selfadjoint strictly positive Dirichlet elliptic pairs in dimension at least two, uniqueness for every positive coupling holds exactly for a positive multiplication congruence, with counterexamples localizable to any ball where it fails.
 
 - [Mixing of nonabelian Fibonacci recurrences on finite nilpotent groups](probability/chatterjee-diaconis-nilpotent-fibonacci-mixing.md): the logarithmic–logarithmic rate and density-one optimal logarithmic rate extend to fixed nilpotency class and observable hyperbolic word maps.
+
+- [Infinite Fourier-translate rank for hypersurfaces with coprime leading parts](analysis/ramm-fourier-rank-coprime-infinity.md): answers the generic-at-infinity case of Ramm’s separate finite-rank question, also covering any shared transverse smooth direction at infinity.
