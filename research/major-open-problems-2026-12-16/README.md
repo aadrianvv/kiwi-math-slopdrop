@@ -1775,3 +1775,5 @@
 - [Hochman’s disjoint-process observation problem](dynamics/hochman-disjoint-process-observation.md): eventually correct finite-observation classification up to unknown isomorphism by empirical joining scores; ergodic setup, nontrivial factors, countable comparisons.
 
 - [Melzak’s Taylor-disk diameter problem](geometry/melzak-power-series-continuation-diameter.md): exact all-stage supremum, sharp leading minimum, nonoptimality of regular even placements at step two, and exact two-singularity minimum.
+
+- [Melzak’s random-section connectivity problem](geometry/melzak-star-body-random-section-connectivity.md): exact infimum and supremum for connected and simply connected planar sections, with sharp caps from isolated tips; extends to every section dimension at least two.
