@@ -2275,3 +2275,5 @@
 - [Aldous–Fill’s Sinclair flow question at diameter two](probability/aldous-fill-sinclair-flow-diameter-two.md): sharp logarithmic obstruction on simple unweighted regular graphs with bounded relaxation time, and an elementary proof of the prior nonuniform upper bound.
 
 - [Rademacher–Vempala’s random-plane convexity conjecture is false](geometry/rademacher-vempala-random-plane-convexity-counterexample.md): a symmetric analytic hourglass stays at least one-tenth away from convexity while the exact sample-generated section fails only with exponentially small probability. Also handles the affine plane of three independent samples.
+
+- [Lyons–White’s concavity question for deterministic Coxeter rates](probability/lyons-white-coxeter-concave-escape-speed.md): affirmative for all nonnegative rates, by applying the credited harmonic-cocycle energy principle and a direct continuous-time derivation. No finite-time concavity is claimed.
