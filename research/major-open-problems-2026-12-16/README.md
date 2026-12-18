@@ -2027,6 +2027,7 @@
   - [Constant service with controlled admission](probability/whitt-jackson-negative-sojourn-controlled-admission.md): negative covariance persists with fixed service clocks if population-dependent admission is used; an explicit example yields −2/49.
 
 - [Zindulka’s Hu–Taylor product question](geometric-measure-theory/zindulka-hu-taylor-all-metric-spaces.md): the infimum identity holds on every finite-packing-dimensional metric space without an Assouad hypothesis, but compact ultrametric examples have an explicit strict gap for every finite-dimensional partner.
+  - [Ordinary](geometric-measure-theory/zindulka-lower-packing-finite-positive.md) and [directed](geometric-measure-theory/zindulka-directed-lower-packing-finite-positive.md) finite-positive lower packing examples answer separate clauses of Questions 6.2 and 6.6; the corresponding box values vanish.
 
 - [Sparse unlabelled incidence matrices](combinatorics/cameron-unlabelled-incidence-matrix-asymptotics.md): fixed-fold asymptotics, the leading rarity of nontrivial automorphisms and the typical twin-leaf swap. Includes the Cameron–Prellberg–Stark unlabelled matrices and global transpose quotients; distinguishes Pittel’s weighted prior.
   - [Rare self-dual incidence matrices](combinatorics/cameron-self-dual-incidence-matrix-asymptotics.md): sharp Burnside correction and exact rare self-dual fraction for the four Cameron–Prellberg–Stark classes.
