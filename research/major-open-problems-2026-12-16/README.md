@@ -1385,3 +1385,5 @@
 
 - [Winter: an indecomposable affine flex](geometry/winter-affine-flex-indecomposable.md): explicit twelve-vertex four-polytope answering Question 4.1, with nonexistence in dimension three.
 - [Even Hurwitz-stable supports: isoperimetric equality](discrete/mihail-vazirani-even-hurwitz-isoperimetry.md): all equality cases are independent binary-coordinate-pair cylinders; the entropy contraction and profile transfer are credited as prior.
+
+- [Majer: Banach-space spectral separation](analysis/majer-spectral-separation-banach-counterexample.md): the 2010 unrestricted question has a negative answer by applying the existing Gowers–Maurey small-operator shift space; the note also gives an exact per-operator criterion for continuous-function Calkin algebras.
