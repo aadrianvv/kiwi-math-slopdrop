@@ -1483,3 +1483,5 @@
   - [Face-supported transform uniqueness](probability/input-queued-switch-face-supported-transform-uniqueness.md): the natural probabilistic repair is unique and the discrete unused-service transforms converge.
 
 - [Shields’s vertex-to-edge conjecture](geometry/klee-shields-vertex-edge-distances-all-d.md): sharp in every dimension and for arbitrary finite sets; [ridge-to-facet companion](geometry/klee-kazarinoff-shields-ridge-facet-distances.md) resolves the other K18 distance comparison.
+
+- [Erdős–Lovász–Tihany for square-free claw-free graphs](combinatorics/erdos-lovasz-tihany-square-free-claw-free.md): every admissible smaller side can be taken to be a clique; the general conjecture remains open.
