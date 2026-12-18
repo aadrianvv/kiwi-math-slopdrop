@@ -1976,6 +1976,7 @@
 - [Optimal voluntary rejection in Coffman–Mallows–Poonen circle parking](probability/coffman-mallows-poonen-optimal-circle-parking.md): an exact Bellman rule and sharp square-root growth with a certified-computable limiting coefficient, versus the smaller forced-acceptance exponent.
 
 - [Burdzy–Kendall shy couplings with no deterministic companion](probability/burdzy-kendall-shy-neumann-screen.md): a connected bounded three-dimensional Neumann-screen domain separates a shy coupling from every deterministic Borel companion under the canonical arbitrary-domain reflected-motion convention. No smooth-domain or Euclidean unsplit strong Markov assertion.
+  - [Measurable reduction for arbitrary all-time deterministic companions](probability/burdzy-kendall-deterministic-companion-measurable-repair.md): in dimensions below four, a Brownian occupation argument also excludes set-theoretic companions in the screen example.
 
 - [Sharp discretization bias for the Holland–GRR extremum](analysis/holland-grr-second-order-discretization.md): the known leading limit has a positive exact second-order correction, improving the classical bounded error to order \(1/N\) in the unnormalized extremum.
 
