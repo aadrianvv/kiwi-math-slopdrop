@@ -1839,3 +1839,5 @@
 - Companion to the Reznick planar dichotomy (one package): [coefficient-level SOS criterion and exact minimum length on exceptional triangles](algebra/reznick-exceptional-triangles-sos-length.md).
 
 - [Non-Gaussian quantum-graph nodal surplus with nearly equal lengths](analysis/alon-band-berkolaiko-nodal-surplus-near-unit-lengths.md): proposed counterexample to Alon–Band–Berkolaiko’s 2021 universal Gaussian claim on degree-two-free bounded-degree metric graphs, with a [two-port proof and certified variance gap](analysis/alon-band-berkolaiko-nodal-surplus-gaussian-counterexample.md). Separate variance-growth assertion unaffected; one package.
+
+- Companion to the discounted-tree Conjecture 34 counterexample (one package): [finite mean, all logarithmic moments, and a positive power-moment criterion](probability/aldous-bandyopadhyay-finite-mean-moment-boundary.md). Critical unit-weight links permit mean two; the previous common strict discount example uses infinite mean.
