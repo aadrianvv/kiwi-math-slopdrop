@@ -1,6 +1,8 @@
-# Anisotropic infinite Dirichlet eigenpairs for every p>1
+# Anisotropic infinite Dirichlet eigenpairs for every p>1: an alternative proof
 
 Research proof, 18 December 2026. Independently checked within the project; not externally refereed.
+
+**Relationship to the project.** The same anisotropic theorem already appears in the project's [p≥2](mazya-anisotropic-large-p-laplace.md) and [1<p<2](mazya-anisotropic-large-p-laplace-singular-range.md) manuscripts. This is an independent proof route, not a second result. The direct quotient barrier in §2 and the torsion barriers and unregularized Bernstein estimate in §4 give alternate arguments. The interior-only obstruction is also covered by [the earlier counterexample note](mazya-p48-literal-boundary-coefficient-obstruction.md).
 
 **Theorem.** Let \(\Omega\subset \mathbb R^n\) be bounded, connected, and \(C^4\), \(n\ge2\), and \(1<p<\infty\). Suppose \(Q(x,\xi)\) is positively homogeneous of degree \(p\) in \(\xi\), \(C^2\) on \(\overline\Omega\times(\mathbb R^n\setminus\{0\})\), and positive on \(\overline\Omega\times S^{n-1}\). No convexity, evenness, or isotropy is required. Then
 \[
