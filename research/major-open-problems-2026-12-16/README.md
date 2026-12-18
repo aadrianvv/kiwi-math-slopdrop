@@ -2256,3 +2256,5 @@
 - [The cover-time/local-time identity on regular real trees](probability/acmm-cover-local-time-all-regular-real-trees.md): equality for every compact measured real tree satisfying the stated ball-mass lower bound, including all stable trees; settles the real-tree part of ACMM Problem 1 without a random-tree decomposition. No assertion for spaces with cycles.
 
 - [Bianchi's planar cross-covariogram problem at C²+ regularity](geometry/bianchi-planar-cross-covariogram-c2.md): all four planar positively curved bodies at the requested regularity, lowering the previous C⁸+ threshold; uniqueness is up to the exact trivial associates.
+
+- [Meyer's best projection-to-section ratio](geometry/meyer-bounded-projection-ratio-polynomial-order.md): a universal square-root upper bound and deterministic lower examples within a logarithmic factor in dimensions that are powers of two. This rules out a dimension-free bound and establishes the sharp limsup polynomial exponent; exact order remains open.
