@@ -1382,3 +1382,6 @@
 - [Karabash: generic compact small-distance coloring](geometry/karabash-generic-compact-small-distance-coloring.md): at most twice the dimension at every sufficiently small realized distance; disproves the stated Euclidean-stability conjectures in the ranges specified, with no measurable-coloring claim.
 
 - [Karabash: the stable local spindle](geometry/karabash-local-spindle-exact-lower.md): every smooth metric locally needs at least d+2 colors at every sufficiently small distance; with the generic compact upper bound this gives exactly four on closed surfaces.
+
+- [Winter: an indecomposable affine flex](geometry/winter-affine-flex-indecomposable.md): explicit twelve-vertex four-polytope answering Question 4.1, with nonexistence in dimension three.
+- [Even Hurwitz-stable supports: isoperimetric equality](discrete/mihail-vazirani-even-hurwitz-isoperimetry.md): all equality cases are independent binary-coordinate-pair cylinders; the entropy contraction and profile transfer are credited as prior.
