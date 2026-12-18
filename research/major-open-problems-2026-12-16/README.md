@@ -1180,6 +1180,6 @@
 
 [Research manuscript](geometry/saroglou-brannen-unimodular-zonotopes.md): proves the sharp Saroglou second-projection inclusion and Brannen volume bound in all dimensions for all positive weights on unimodular direction systems. Volume equality corresponds exactly to outerplanar graphic matroids; equality of bodies is the strictly smaller interval/polygon product class. The full nonunimodular zonoid problems are not claimed. Independent proof check passed; external review pending.
 
-### The bunkbed inequality for all outerplanar graphs
+### Prior-work hold — outerplanar bunkbed inequality (unranked)
 
-[Research manuscript](probability/bunkbed-outerplanar-partition-cones.md) and [standalone exact Python replay](probability/bunkbed-outerplanar-cone-replay.py): restores the outerplanar case after Linusson's 2019 withdrawal and proves it for arbitrary paired edge probabilities and post sets, as well as the complementary one-layer model. The exact finite state-cone certificate proves arbitrarily long strips after an unconditioned reduction; it is not a finite graph-size cutoff. The general conjecture is false and no broader graph class is claimed. Independent structural, transition and certificate checks passed; external review pending.
+[Independent narrower derivation](probability/bunkbed-outerplanar-partition-cones.md) and [exact Python replay](probability/bunkbed-outerplanar-cone-replay.py). Correia’s [earlier December 11 preprint](https://aixiv.online/abs/2612.04008) claims the overlapping, strictly broader \(W_4\)-minor-free theorem using related partition-state cones. Retained for reproducibility; not counted or claimed as a new solution.
