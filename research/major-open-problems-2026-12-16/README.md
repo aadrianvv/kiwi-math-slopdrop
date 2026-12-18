@@ -1779,3 +1779,5 @@
 - [Melzak’s random-section connectivity problem](geometry/melzak-star-body-random-section-connectivity.md): exact infimum and supremum for connected and simply connected planar sections, with sharp caps from isolated tips; extends to every section dimension at least two.
 
 - [Stochastic CLEAR overload](probability/aldous-miyazawa-rolski-stochastic-clear-overload.md) and [the no-lift correction](probability/aldous-miyazawa-rolski-stochastic-subadditivity-no-iid-lift.md): direct distributional complete convergence, identical overload phase law, and a three-task obstruction to the proposed deterministic representation. Same batch-clearing package.
+
+- [Hochman’s analytic observation question](dynamics/hochman-analytic-rotation-spectrum-observable.md): recover the intrinsic angle of every Hölder-coded irrational circle rotation from finite prefixes, at every starting phase.
