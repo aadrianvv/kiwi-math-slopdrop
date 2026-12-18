@@ -1884,3 +1884,5 @@
 - [Vershik’s sharp fundamental-polytope type growth](geometry/vershik-fundamental-polytope-cubic-type-growth.md): logarithmic order Θ(n³) for all and generic types even without labels, strictly below the finer Wasserstein arrangement’s Θ(n³ log n).
 
 - [Benjamini–Izkovsky–Kesten’s bridge range upper bound](probability/benjamini-izkovsky-kesten-bridge-range-upper.md): Open Problem 3 holds at arbitrary return rates, with a stronger exponential tail at the spectral-edge bound and no need for a range limit.
+
+- [Steinhaus sets for all imaginary-quadratic ideal lattices](arithmetic/steinhaus-imaginary-quadratic-ideal-lattices.md): one set meets every isometric copy exactly once, including all triangular-lattice copies; simultaneous for equal-norm ideals. Set-theoretic, not measurable. The finite common-tile note is a related but distinct result.
