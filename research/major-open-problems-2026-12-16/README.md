@@ -3201,3 +3201,5 @@
 - **Cameron–Tarzi Problem 94 and the Pech–Pech converse.** Identical concrete clones do not determine weak countable categoricity; a connected diameter-two graph answers the Pech–Pech converse negatively. Not a full classification of weakly categorical theories. [Manuscript](algebra/cameron-tarzi-pech-weak-categoricity-clone-obstruction.md)
 
 - **Maz’ya Problem 48 companion.** The eigenvalue attains the blowing-up variational sup-inf in the problem’s remark, with a precise weak interpretation. [Manuscript](analysis/mazya-anisotropic-infinite-dirichlet-variational-formula.md)
+
+- **Nonlinear fourth-order corner obstruction near p=2 (Maz’ya Problem 47).** A fully coercive vectorial Hessian energy has clamped logarithmically rotating minimizers, ruling out universal single-real-power profiles at this scope. The general asymptotic question remains open. [Manuscript](analysis/mazya-nonlinear-fourth-order-logarithmic-corners.md)
