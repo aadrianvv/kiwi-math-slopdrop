@@ -1409,3 +1409,5 @@
 - [Steiner companion: all Minkowski norms](geometry/steiner-spanner-all-minkowski-norms.md): the upper order is uniform over all norms, with matching lower orders for each fixed norm having a positively curved patch; this does not assert sharpness for flat norms.
 
 - [Anonymous Hamming powers in every finite dimension](discrete/csp-infinite-hamming-all-dimensional.md): maximality of the infinite closed automorphism group and a full CSP/core dichotomy for every symmetric Hamming reduct; the higher-dimensional separately named axes are not claimed.
+
+- [Nagy: halfspace depth is nonunique even on compact support](geometry/nagy-halfspace-depth-compact-counterexample.md): complete negative answer to the finite-expectation clause of Problem 12, already in the plane and in every higher dimension with full-dimensional support hull; the measures use atoms and a continuous component.
