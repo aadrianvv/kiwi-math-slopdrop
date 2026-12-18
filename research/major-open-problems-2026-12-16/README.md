@@ -1387,3 +1387,5 @@
 - [Even Hurwitz-stable supports: isoperimetric equality](discrete/mihail-vazirani-even-hurwitz-isoperimetry.md): all equality cases are independent binary-coordinate-pair cylinders; the entropy contraction and profile transfer are credited as prior.
 
 - [Majer: Banach-space spectral separation](analysis/majer-spectral-separation-banach-counterexample.md): the 2010 unrestricted question has a negative answer by applying the existing Gowers–Maurey small-operator shift space; the note also gives an exact per-operator criterion for continuous-function Calkin algebras.
+
+- [Winter companion: dimension of the affine flex family](geometry/winter-indecomposable-affine-flex-dimension.md): indecomposable examples with nearly the universal maximum number of affine fixed-edge metric parameters, plus improved small-dimensional constructions.
