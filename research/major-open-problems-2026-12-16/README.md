@@ -1505,6 +1505,7 @@
   - [Finite-variance companion](probability/foss-half-loaded-queue-exact-two-mechanism-tail.md): both large-delay mechanisms have exact constants for every regularly varying service tail of index greater than two.
   - [Exact index-two crossover](probability/foss-half-loaded-queue-exact-index-two-tail.md): the logarithmic intermediate pulse and diffusive pulse complete the regularly varying M/G/2 case, including finite or infinite variance at the boundary.
   - [Renewal-arrival extension](probability/foss-half-loaded-queue-exact-renewal-extension.md): all three exact waiting-tail regimes hold for lighter-tailed iid gaps with unbounded support, answering the original regular-variation direction beyond Poisson arrivals.
+  - [No support restriction on renewal gaps](probability/foss-half-loaded-queue-bounded-renewal-gaps.md): the same exact equivalents cover bounded and deterministic gaps by a self-contained compact-trial entrance bound.
 
 - [Full-dimensional bounded lacunary bases](analysis/nicolau-lacunary-bounded-parameter-full-dimension.md): for each point and finite centered Lipschitz family, there are full-dimensional sets of bases giving bounded sums; this reverses the fixed-base quantifier.
   - [Local full-dimension upgrade](analysis/nicolau-lacunary-bounded-parameter-local-dimension.md): the same exceptional set has full Hausdorff dimension but zero measure in every base interval, even arbitrarily close to one.
