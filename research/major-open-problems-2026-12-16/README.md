@@ -1941,3 +1941,5 @@
   - [Sharp small-volume density](stochastic-geometry/poisson-voronoi-typical-small-volume-density.md): the density is asymptotic to \((d+1)c_d v^d\) in every dimension, with facet-weighted domination controlling the higher-facet terms.
 
 - [Connected circulants with a linear zero-forcing / nullity gap](graphs/circulant-zero-forcing-linear-nullity-gap.md): sparse connected examples at every sufficiently large order, plus a deterministic Singer family; the earlier qualitative counterexample is credited.
+
+- [Walker's centered disjoint selection problem](analysis/walker-centered-disjoint-selection-packing-density.md): the sharp line supremum is \(12/(11+\sqrt{61})\); in all norms the constant lies within a universal \(O(d\log(d+1))\) factor of translative packing density.
