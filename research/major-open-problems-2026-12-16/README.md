@@ -2528,3 +2528,5 @@
 - [The separate critical angle for the prescribed distance strategies](probability/deblassie-smits-noiseless-distance-strategy-critical-mean.md): equality at π/3 has almost surely finite duration but infinite mean, and a sharp logarithmic clock-truncated mean.
 
 - [Exact cyclic comparison feasibility and noncyclic volume law](probability/vuksanovic-hildebrand-cyclic-probabilities-exact-complement.md): the 2021 Vuksanović–Hildebrand limit is log 2, the full noncyclic probability is asymptotic to 2^(1−n) with exponentially small relative error, and all input tuples have a spectral realizability test.
+
+- [Exact pointwise tails for the prescribed noiseless distance strategies](probability/deblassie-smits-noiseless-distance-strategy-exact-tail.md): conditional final-ray exit laws give the equivalent for every acute wedge, including ceil(x/2)ceil((x+1)/2)/t at π/3. Same wedge package.
