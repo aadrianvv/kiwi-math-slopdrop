@@ -2837,7 +2837,7 @@
 - **Cameron’s strict partial-isomorphism question.** A nonabelian family with fewer partial isomorphisms than endomorphisms, with an explicit order-2187 witness. The older equality question is separate. [Manuscript](algebra/cameron-partial-isomorphisms-nonabelian-reversed.md)
 - **Critical stochastic matching on a four-vertex path.** Exact fixed-priority recurrence classification and a separate proof of null recurrence for first-come, first-matched at balanced input. [Static priorities](probability/mairesse-moyal-balanced-path-priority-recurrence.md) · [FCFM](probability/mairesse-moyal-balanced-path-fcfm-null-recurrence.md)
 
-- **Glasner–Megrelishvili and Komisarchik on tame functionals.** Discontinuous two-sided tame convolution functionals on every nondiscrete locally compact group; handedness separates already on the integer Heisenberg group; no nonzero tame functional on bounded operators of ℓ¹. [Manuscript](analysis/komisarchik-tame-functionals-three-questions.md)
+- **Megrelishvili and Komisarchik on tame functionals.** Discontinuous two-sided tame convolution functionals on every nondiscrete locally compact group; handedness separates already on the integer Heisenberg group; no nonzero tame functional on bounded operators of ℓ¹. [Manuscript](analysis/komisarchik-tame-functionals-three-questions.md)
 
 - **Mohar’s 1995 weighted large-edge-width conjecture.** A 15-vertex 3-connected graph has a unique minimum-Euler-genus embedding and face-width three, yet no positive weights separate the facial cycles from all essential cycles. [Manuscript](graphs/mohar-unique-minimum-embedding-no-lew-weights.md)
 
