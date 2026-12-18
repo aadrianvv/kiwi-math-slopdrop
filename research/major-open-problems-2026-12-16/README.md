@@ -1803,3 +1803,5 @@
 - [Lanoue's metric-coalescent tangent is not Poisson](probability/lanoue-metric-coalescent-small-time-nonpoisson.md): exclude a nonempty Poisson law at every scale for uniform input and power-law rates; construct the repulsive marked law at the natural scale.
 
 - [Cowan’s thinner-choice rectangle equilibrium](probability/cowan-chen-thinner-rectangle-stationary-density.md): exact stationary ratio density by a uniformly convergent series and scalar quadratures, with geometric convergence.
+
+- [Lanoue’s delayed finite-support counterexample](probability/lanoue-metric-coalescent-delayed-finite-support.md): a smooth positive nonmonotone rate gives a strictly positive coming-down threshold on a mixed-probability event. Decreasing power laws are not covered.
