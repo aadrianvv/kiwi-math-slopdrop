@@ -3176,3 +3176,6 @@
 
 - **Sharp IDLA dispersion on the square grid.** Both worst-origin orders are Θ(N log² N); the lower bound is realized from a corner and the upper bound is uniform. Together with the torus this answers both sides of Open Problem 1. [Manuscript](probability/idla-two-dimensional-grid-dispersion-sharp.md)
 - **Crouzeix’s zero-count extremizer question is false.** Singular inner factors are necessary even for matrices with numerical range compactly in the disk. Every extremizer satisfies a joint zero-plus-atom bound by the minimal-polynomial degree minus one. [Manuscript](analysis/crouzeix-zero-limited-extremizers-singular-inner.md)
+
+- **Hering’s smooth-shadow question is false in dimensions at least four.** For every Hölder exponent below one, an explicit twice-rotated Cantor meridian gives a C^{1,γ} body with a uniform lower bound on normalized shadow thickness. This is separate from the positive typical-body theorem. [Manuscript](geometry/zamfirescu-hering-c1-shadow-counterexample.md)
+- **Which countable abelian groups admit a generic invariant metric?** The exact criterion is that for every m, mA is zero or infinite, and the generic completion group is identified when it exists. This answers Doucha’s question beyond infinitely summed groups. [Manuscript](algebra/doucha-generic-invariant-metric-all-countable-abelian-groups.md)
