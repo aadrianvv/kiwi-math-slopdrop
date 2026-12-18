@@ -1611,3 +1611,5 @@
 
 - [Sharp Fourier decay versus support covering for lacunary Hardy bounds](analysis/lacunary-maximal-sharp-fourier-support-tradeoff.md). Below the known D/2 threshold, every covering exponent D admits a fixed singular counterexample and one smooth test with divergence below the logarithmic Orlicz power.
 - [The exact Dido floor for translative triangle packings](geometry/fejes-toth-heppes-dido-triangle-packings.md). Sharp for arbitrary interior-disjoint translates, including nonlattice packings; this does not cover overlaps.
+
+- [The exact Dido floor eventually for all triangular translates](geometry/fejes-toth-heppes-dido-triangle-overlapping-eventual.md). Allows overlaps for every sufficiently large n; no assertion for small n or arbitrary convex shapes.
