@@ -1705,3 +1705,5 @@
 - **Totally skew sphere embeddings via quadratic projective maps.** Gives $N(S^d)\le3d+1$, improving the previous general upper bound for even $d$; $6\le N(S^2)\le7$, with no full R⁶ obstruction. [Manuscript](geometry/ghomi-tabachnikov-skew-sphere-orthogonal-quadratic-lifts.md)
 
 - **Both 2007 Belloni–Horstmann–Kawohl cone-apex conjectures are false.** A trapezoid invalidates the first at every height; an analytic positive-curvature base defeats the second despite identical limiting apex projections. [Manuscript](geometry/pleijel-minimal-cone-two-counterexamples.md)
+
+- **Pleijel cone-apex companion.** Arbitrarily many direction reversals at prescribed heights despite coincident limiting centers; no finite list of tests certifies constancy. [Manuscript](geometry/pleijel-cone-apex-finite-test-obstruction.md)
