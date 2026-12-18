@@ -1934,3 +1934,4 @@
 - [Bauer–Schneider circumball probabilities and critical Delaunay intensities](stochastic-geometry/bauer-schneider-exact-circumball-probability.md): a finite gamma sum for the sharp smallest-enclosing-ball containment probability, and explicit critical-simplex intensities, in every dimension.
 
 - [COSW Example 11.6: weighted Fano stability and the determinantal boundary](algebra/cosw-fano-extension-stability-determinantal-boundary.md): the entire coefficient triangle is stable, and the known boundary is exactly the definite size-three Hermitian determinantal locus.
+  - [Exact cofactor determinantal powers](algebra/cosw-cofactor-extensions-determinantal-powers.md): the complete real and Hermitian power criteria in arbitrary degree, with stable free extensions of complete-graph matroids whose least Hermitian exponent grows exponentially.
