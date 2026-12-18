@@ -1475,3 +1475,5 @@
 - [The hard exact-distance perimeter limit on closed manifolds](geometry/exact-distance-cross-avoidance-closed-manifolds.md): generalizes the spherical cross-avoidance limit and fixed-mass profile, without imposing an antipodal constraint.
 
 - [A conservative weighted Laplacian with infinite deficiency indices](analysis/mazya-weighted-laplacian-infinite-deficiency.md): smooth counterexample to the capacity sufficiency in Maz’ya Problem 30, with a radial criterion; the unrestricted sharp criterion is open here.
+
+- [Riesz projection norms at large dimension](analysis/riesz-projection-logarithmic-dimension-growth.md): exact exponential growth for all fixed output exponents below two; the critical exponent tends to two.
