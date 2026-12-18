@@ -1759,3 +1759,5 @@
 - **Overload companion to the M/G/1 variance-intercept paper.** A constant intercept with explicit covariance correction for strongly nonlattice service (or explicit ordinary renewal asymptotes), without assuming every nonarithmetic law has that expansion. [Manuscript](probability/mg1-overloaded-strong-nonlattice-intercept.md)
 
 - **Melzak’s contraction problem with target relabeling allowed.** The sharp same-dimension obstruction is $d+2$ points, even when endpoint distances are strictly contracted and rigid-motion alignment is free. [Manuscript](geometry/melzak-strict-contraction-relabeling-threshold.md)
+
+- [Superaffine curvature-flow companion](geometry/rogers-firey-superaffine-power-flows.md): exact ellipsoid and ball rate dichotomy for every power above the affine-normal exponent; same Rogers package.
