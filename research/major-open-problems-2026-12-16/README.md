@@ -1582,3 +1582,5 @@
 
 - [Sharp mixed tetrahedron multiplicity](geometry/luo-pak-mixed-tetrahedra-four.md): five lengths and the missing-edge dihedral can give exactly four solutions and an infinitesimal flex.
 - [Ridge-origin reconstruction](geometry/winter-ridge-origin-reconstruction.md): Winter’s Question 5.13 has an affirmative answer in every dimension for matched edge lengths, radii and face lattice.
+
+- [Finite pointed polytope reconstruction](geometry/winter-finite-pointed-polytope-reconstruction.md): fixed labelled graph, edge lengths and vertex radii admit only finitely many convex realizations, even with the distinguished point outside.
