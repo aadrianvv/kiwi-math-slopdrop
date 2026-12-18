@@ -2403,3 +2403,5 @@
 - [Joint Wright–Fisher hit/downcrossing Gaussian limits](probability/aldous-shkolnikov-wright-fisher-joint-small-threshold-clt.md), an asymptotic companion to the same exact count-law package.
 
 - [Baumslag N5: effective direct decomposition with arbitrary torsion](algebra/baumslag-nilpotent-direct-decomposition-with-torsion.md), resolving the full finitely generated nilpotent problem. The earlier torsion-free algorithm and rational matching theorem are credited.
+
+- [Milman’s Gaussian Busemann–Petty dilation problem in the last two dimensions](geometry/milman-gaussian-busemann-petty-all-dilations.md): smooth bodies refute comparison in dimensions five and six even when every dilation and every decreasing radial section weight is known. The classical positive dimensions and prior ≥7 construction are credited.
