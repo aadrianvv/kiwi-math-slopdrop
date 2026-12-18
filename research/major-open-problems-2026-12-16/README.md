@@ -1380,3 +1380,5 @@
 - [The exact weighted homogeneous Sobolev embedding criterion](analysis/mazya-weighted-sobolev-distribution-embedding.md): answers Maz’ya Problem 4 for Radon measures and every specified derivative order and exponent, separating local diffuseness from null-polynomial detection.
 
 - [Karabash: generic compact small-distance coloring](geometry/karabash-generic-compact-small-distance-coloring.md): at most twice the dimension at every sufficiently small realized distance; disproves the stated Euclidean-stability conjectures in the ranges specified, with no measurable-coloring claim.
+
+- [Karabash: the stable local spindle](geometry/karabash-local-spindle-exact-lower.md): every smooth metric locally needs at least d+2 colors at every sufficiently small distance; with the generic compact upper bound this gives exactly four on closed surfaces.
