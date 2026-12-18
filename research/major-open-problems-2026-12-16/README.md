@@ -1271,3 +1271,5 @@
 - [Finite scale-uniform Euclidean–hyperbolic distance-graph separator](geometry/euclidean-hyperbolic-distance-graph-separation.md): independently checked proof and exact certificate; exact historical priority still provisional.
 
 - [Local recovery from central-section surface areas](geometry/gardner-central-section-perimeter-local.md): resolves the near-ball case in a uniform C¹,¹ neighborhood in all dimensions, with quantitative codimension-one stability. Independently checked; unrestricted Gardner problem remains open.
+
+- [Finite Bessel determinant for Aldous's drift–jump stationary law](probability/aldous-drift-jump-stationary-bessel-determinant.md): exact joint formula for every finite set of particles; independently checked. Prior Poissonized representation and infinite space–time gap determinants credited.
