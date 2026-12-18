@@ -1459,3 +1459,5 @@
 - [Sharp local stability for Busemann–Petty 6(b)](geometry/busemann-petty-inscribed-cone-local-stability.md): all-dimensional local minimax rigidity and sharp stability, without symmetry; the global question remains open.
 
 - [A uniform field reverses Ising gap monotonicity](probability/kargin-mean-field-ising-field-nonmonotonicity.md): exact four-spin counterexample to Kargin's printed theorem, and a [high-field expansion on finite graphs](probability/ising-high-field-graph-gap-expansion.md); no refutation of zero-field monotonicity.
+
+- [The sharp Klee–Green perpendicular-support chord bound](geometry/klee-green-sharp-perpendicular-support-chord.md): exact diameter-normalized constant and unique extremizer for arbitrary planar convex bodies.
