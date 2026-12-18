@@ -2589,3 +2589,5 @@
 - **Laugesen’s second Robin eigenvalue concavity conjecture.** Smooth positively curved domains in every dimension at least two give counterexamples at any prescribed positive parameter triple. [Manuscript](analysis/laugesen-second-robin-eigenvalue-not-concave.md)
 
 - **Welsh’s prescribed base counts on a quadratic scale.** Every admissible count is realized when the number of elements is at least 12 times the square of the smaller rank. The unrestricted conjecture remains open. [Manuscript](matroids/welsh-prescribed-matroid-bases-quadratic-rank.md)
+
+- **Bishop’s Brownian crossing sets.** For every pair of complementary domains the whole shared frontier has upper box dimension at most 3/4 and admits a single rectifiable carrier. [Manuscript](probability/bishop-brownian-crossing-sets-rectifiable.md)
