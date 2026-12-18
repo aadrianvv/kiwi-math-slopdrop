@@ -1763,3 +1763,5 @@
 - [Superaffine curvature-flow companion](geometry/rogers-firey-superaffine-power-flows.md): exact ellipsoid and ball rate dichotomy for every power above the affine-normal exponent; same Rogers package.
 
 - [Nonlattice M/G/1 variance-intercept counterexample](probability/mg1-overloaded-nonlattice-liouville-counterexample.md): bounded three-atom service, sharp obstruction to any power below the square-root scale in overload, and failure of the renewal residual integrability conjecture.
+
+- [Aldous edge-law universality companion](probability/aldous-mean-field-light-path-edge-law-universality.md): the entire fixed-budget simple-path frontier depends only on the edge distribution’s slope at zero; same Aldous package.
