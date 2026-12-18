@@ -2395,3 +2395,5 @@
 
 - [Aldous–Shkolnikov Conjecture 5.2: sharp geometric convex order](probability/aldous-shkolnikov-downcrossings-sharp-convex-order.md), for every feasible martingale process in the stated class, with an exact variance-deficit identity. Separate from their special Wright–Fisher law question.
 - [Wright–Fisher proportional-threshold Gaussian limit](probability/aldous-shkolnikov-wright-fisher-small-threshold-clt.md), a companion to the exact Wright–Fisher count formulas.
+
+- [Cúth–Raunig Question 1: the proposed sharp constant fails](analysis/cuth-raunig-sharp-amenability-counterexamples.md), including ordinary metrics for every p>1/2, and [quantitative upper bounds](analysis/albiac-ansorena-cuth-doucha-p-metric-canonical-embeddings.md) in the same package. The prior qualitative embedding theorem is credited.
