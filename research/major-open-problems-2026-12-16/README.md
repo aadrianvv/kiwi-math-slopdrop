@@ -1860,3 +1860,5 @@
 - [The exact random-link travelling salesman limit below pseudo-dimension one](probability/mean-field-tsp-all-pseudodimensions.md): loss from patching a 2-factor into a Hamiltonian tour vanishes, giving the explicit cavity-law constant for the remaining subunit regime. Not a geometric Euclidean TSP theorem; one package with factors and cavity recursions.
 
 - [Sharp fourth polar pairing moments in the plane](geometry/paouris-planar-fourth-polar-pairing.md): Paouris’s unnormalized p=4 case for all centrally symmetric planar convex bodies and an even functional version, with exact affine equality. No normalized or higher-dimensional assertion.
+
+- [Maz’ya’s Martin-boundary criterion for rotational cusps](analysis/mazya-martin-boundary-rotational-cusp-clock.md): exact point-versus-sphere classification and minimality for the 1977 announced criterion, reproposed in 2018 Problem 46. Known graph horns credited; the separate Sobolev reconstruction is not claimed here.
