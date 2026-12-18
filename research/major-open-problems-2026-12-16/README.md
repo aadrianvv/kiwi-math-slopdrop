@@ -3191,3 +3191,5 @@
 - **Cameron’s exact core-rank threshold for generating transversals.** An effective finite maximum of scalar derivation dimensions gives the precise threshold in every degree, including a closed evaluation at odd primes. This is the one-sided function, not the simultaneous Nielsen problem. [Manuscript](algebra/cameron-generating-transversal-core-rank-exact.md)
 
 - **Inserted idle time in Weber’s stochastic scheduling problem.** Eight independent positive job durations on three identical machines give a strict counterexample to work conservation, with all actions at completions and all machines initially occupied. This answers the general-distribution form only. [Manuscript](probability/weber-stochastic-scheduling-inserted-idle-counterexample.md)
+
+- **Rivière’s intrinsic endpoint question.** A compact convex hypersurface of each dimension d ≥ 2 with endpoint set of dimension exactly d−1, exceeding the thresholds in the posed questions; not a universal bound. [Manuscript](geometry/riviere-convex-endpoints-d-minus-one-all-dimensions.md) · [Planar-base construction](geometry/riviere-convex-surface-endpoints-dimension-one.md)
