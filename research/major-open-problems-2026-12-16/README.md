@@ -1739,3 +1739,5 @@
 - **Aldous–Fill antivoter companions.** A bottom-gap-only CLT criterion and the exact non-Gaussian mixture for the original almost-bipartite example, with the sharp degree-growth threshold in that family. [CLT](probability/aldous-fill-antivoter-spectral-central-limit.md) · [Mixture](probability/aldous-fill-antivoter-gaussian-mixture.md)
 
 - **Hilbert triangulations for every exponent-two simplicial lattice cone.** A half-integral invariant survives each stellar subdivision, giving coherent unimodular triangulations even at unbounded index beyond the totally equimodular class. [Manuscript](discrete-geometry/simplicial-cones-binary-quotient-hilbert-triangulation.md)
+
+- **Rogers’s worn-stone question: exact rate dichotomy.** Under smooth Gauss-curvature flow, the leading quadrupole is exactly the criterion for faster best-ellipsoid approximation, with an explicit Hausdorff constant and nonspherical equality examples. [Manuscript](geometry/rogers-firey-ellipsoid-sphere-rate-dichotomy.md)
