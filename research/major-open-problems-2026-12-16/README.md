@@ -2069,9 +2069,12 @@
 - [Bruss–Louchard’s growing-target secretary problem](probability/bruss-louchard-all-top-growing-exact-asymptotic.md): exact first-order optimal success on every growing scale, with a continuous computable coefficient and a single sparse limiting control equation. The finite threshold and fixed-k results of Vanderbei are credited.
 
 - [Ben Yaacov’s nondiscrete-uniform-distance question](topology/ben-yaacov-roelcke-nondiscrete-no-transitive-actions.md): a connected Roelcke-precompact Polish counterexample for part (ii), by a general countable-product criterion for complete transitive isometric spaces. Part (i) is not claimed.
+  - [Continuous order and elementary permutations](logic/ben-yaacov-continuous-order-geodesic-counterexample.md): a separate explicit negative answer to Question 3.4, even for one-sorted geodesic separably categorical structures.
 
 - [Labbé’s dusty Fleming–Viot conjecture, first assertion](probability/labbe-fleming-viot-dust-activation-criterion.md): a full two-tail criterion for first positive frequency, giving an explicit counterexample to the literal assertion and the sufficient hypothesis that repairs it. Does not decide the separate infinite-Eves assertion.
 
 - [Ghomi’s plank-invariant measure question](geometric-measure-theory/ghomi-plank-invariant-full-support-counterexample.md): a full-support absolutely continuous counterexample on a positively curved analytic nondisk, with the plank width below every body width and nontrivial common mass. Three-dimensional surface-area rigidity is not contradicted.
 
 - [Labbé’s distinct-extinction-times conjecture](probability/labbe-cdi-distinct-extinction-times.md): full coming-down-from-infinity result without regular variation, by conditioning at a rank-separating stopping time and applying fixed-time backward speed. Separate from the dust regime.
+
+- [Hochman–Meyerovitch Problem 9.3](dynamics/hochman-meyerovitch-dense-periodic-entropy-spectrum.md): dense fully periodic points impose no extra constraint on the entropy spectrum in any dimension at least two; an explicit square-grid construction preserves the entropy of an arbitrary positive-entropy planar SFT.
