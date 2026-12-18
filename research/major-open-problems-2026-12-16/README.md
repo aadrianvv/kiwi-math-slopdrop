@@ -2752,3 +2752,5 @@
 - **Feldman’s Hardy–Bergman counting converse is false (1999, Question 3).** A one-half Hölder holomorphic surjection of the disk onto itself has a compact counting-measure embedding but a derivative that is not a Hardy-to-Bergman multiplier. [Manuscript](analysis/feldman-hardy-bergman-counting-converse-counterexample.md)
 
 - **Propp’s Kasteleyn Gram determinants (1999, Problems 26–27).** Explicit excess-size determinants cover all honeycomb hexagons and Aztec rectangles. The fool’s-diamond Gram operator identifies with a classical checkerboard spectrum, proving that the printed sequence is the positive square root of the determinant. [Manuscript](combinatorics/propp-honeycomb-aztec-gram-determinants.md)
+
+- **Melzak companion: exponentially many faces are sometimes necessary.** The worst-case number of facets needed to sandwich all diameter midpoints inside a constant-width body is exponential in dimension, even for analytic positively curved bodies arbitrarily close to round by a fixed error. This does not lower-bound ordinary Borsuk partitions. [Manuscript](geometry/melzak-diametral-midpoint-polytope-exponential-facets.md)
