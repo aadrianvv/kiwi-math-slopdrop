@@ -2700,3 +2700,5 @@
 - **Benjamini’s ICM 2010 vacant-component conjecture.** Bounded resistance does not give a linear or sharp clock. A cycle of cliques has a Brownian range limit at the longer n^{3/2} clock, and no uniformly bounded-resistance transitive family has a slower order for macroscopic vacancy. [Manuscript](probability/benjamini-vacant-components-sharp-clock.md) · [Sharp uniform full-coverage bound](probability/benjamini-uniformly-transient-cover-clock.md)
 
 - **Wanless’s four-cycle extremizers near multiples.** Every maximizer on balanced sides n=qk+r with q≥2 has q−1 complete blocks and a single remainder block when r≤10⁻⁵k^(2/3), uniformly in q. The general conjecture remains open. [Manuscript](graphs/wanless-four-cycle-extremizers-near-multiples.md)
+
+- **Erdős–Vincze’s 1982 multifocal-ellipse characterization (CFG A32).** Gives an exact boundary test for positive distance-sum approximability, in every dimension d≥2. Signed sums instead approximate every convex body by a single embedded level surface. [Manuscript](geometry/erdos-vincze-multifocal-ellipse-closure.md)
