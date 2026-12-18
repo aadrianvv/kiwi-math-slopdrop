@@ -1,4 +1,6 @@
-# The Fremlin–Penman limit is \(2/\sqrt3\)
+# An alternate derivation of the Fremlin–Penman limit \(2/\sqrt3\)
+
+**Priority correction (18 December 2026). Unranked alternate derivation; not a new closure.** [Alman–Li, FOCS 2025, arXiv Appendix C, Lemma C.1 and Theorem C.2](https://arxiv.org/pdf/2509.14489#page=55) already prove the exact maximum local OR-cover degree base for disjointness. Their proof of the upper bound also credits Nederlof–Węgrzycki (2021). This is the same exponent as the Freese–Nation problem: after complementing the second endpoint, disjointness becomes inclusion. Any sound rectangle of comparable pairs has one common intermediate set (the union of the lower sets), which can be added to endpoint lists at cost at most twice the maximum local degree. Conversely each hub (Y) in Freese–Nation lists gives a sound rectangle by pairing all vertices below it listing (Y) with all above it listing (Y), with local degree at most the maximum list length. Thus the parameters agree up to a factor of two. [This later circuit survey, Example 9.12](https://arxiv.org/pdf/2612.05835#page=67) makes the local-cover interpretation and the exact antecedent explicit. The derivation below is retained only as an exposition in the original poset notation.
 
 ## 1. Problem, scope, and prior
 
@@ -8,9 +10,9 @@ Let \(B_d=(2^{[d]},\subseteq)\), and let \(L_d\) be the least integer \(L\) for 
 \[
  c(2/\sqrt3)^d\le \operatorname{FN}(B_d)\le (d+1)^C(2/\sqrt3)^d.
 \]
-In particular the limit asked for is \(2/\sqrt3\). The contribution is its matching upper exponential rate; below the lower rate is also rederived.
+In particular the limit asked for is \(2/\sqrt3\). The matching upper rate and the lower rate are both prior by the translation above.
 
-The rank-specific hub sampling adapts [Bhattacharyya–Grigorescu–Jung–Raskhodnikova–Woodruff (2009), *Transitive-Closure Spanners of the Hypercube and the Hypergrid*, Lemma 3.1](https://eccc.weizmann.ac.il/report/2009/046/download/#page=5). Their objective is **total** number of edges, unlike the maximum list length here. A hub need not list the vertices who list it. Related rectangle covers for the disjointness matrix also optimize **total** size, e.g. [Chistikov–Iván–Lubiw–Shallit (2016)](https://arxiv.org/abs/1509.07588). The new optimization balances the *per-endpoint* costs. Targeted exact phrasing and author searches, plus the solved-conjectures index, did not locate an earlier evaluation of this maximum-list limit.
+The rank-specific hub sampling adapts [Bhattacharyya–Grigorescu–Jung–Raskhodnikova–Woodruff (2009), *Transitive-Closure Spanners of the Hypercube and the Hypergrid*, Lemma 3.1](https://eccc.weizmann.ac.il/report/2009/046/download/#page=5). Their objective is **total** number of edges, unlike the maximum list length here. A hub need not list the vertices who list it. Related rectangle covers for the disjointness matrix also optimize **total** size, e.g. [Chistikov–Iván–Lubiw–Shallit (2016)](https://arxiv.org/abs/1509.07588). The optimization below balances the *per-endpoint* costs; Appendix C of Alman–Li already treats this objective in the equivalent disjointness formulation.
 
 ## 2. Rank-pair arithmetic and the construction
 
