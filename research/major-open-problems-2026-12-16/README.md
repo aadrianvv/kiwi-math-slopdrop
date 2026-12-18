@@ -1989,3 +1989,5 @@
 - [Belardo’s signed polynomial-deck problem](graph-theory/belardo-signed-polynomial-deck-different-underlying-graphs.md): infinitely many connected signed bipartite regular pairs with identical vertex-deleted polynomial decks, different full polynomials, and nonisomorphic underlying unsigned graphs; not the unsigned reconstruction problem.
 
 - [Both unique-equality-continuation PCP questions](theoretical-computer-science/halava-harju-karhumaki-latteux-unique-equality-pcp-undecidable.md): finite and infinite correspondence stay undecidable even with at most one compatible extension at every prefix, and testing the stated UC3 promise is co-r.e.-complete; binary output, not binary tile alphabet.
+
+- [Miyoshi–Rolski Cox multiserver workload conjecture](probability/miyoshi-rolski-cox-multiserver-workload-exponent.md): exact exponential-moment threshold equals pooled speed-(k) workload; arbitrary-time waiting threshold is (k) times that value. Proves their speedup monotonicity when the proposed tail exponent exists and for the lower logarithmic rate in general.
