@@ -1912,6 +1912,7 @@
 - [Lorek–Markowski’s monotonicity separation](probability/lorek-markowski-stochastic-both-mobius-not-realizable.md): an explicit positive ten-state lattice chain is stochastically and both Möbius monotone, but violates an exact realizability inequality.
 
 - [Albers–Tabachnikov’s symmetric-difference billiard](geometry/albers-tabachnikov-symdiff-chord-billiard.md): an explicit exact area-preserving twist map giving the weighted polygon approximation error for every period, with no Hamiltonian or perimeter claim.
+  - [Counterexamples to the Brass–Lassak ellipse proposal](geometry/brass-lassak-free-polygon-ellipse-counterexamples.md): for every fixed n≥3 an explicit type of smooth perturbation is harder to approximate than the equal-area disk; mode 10 is a centrally symmetric triangle counterexample.
 
 - [Arbitrary-power escape bounds for nearly dense disk packings](analysis/hayman-lewis-perforated-disk-escape.md): quantitative count of all exceptional circles at every prescribed power. The manuscript proves and credits Lewis–Wu’s earlier implication for the original problem.
 
