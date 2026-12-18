@@ -3205,7 +3205,7 @@
 
 - **Upper-range skew determinant monotonicity fails.** Exact witnesses in the two original guarded ranges, even in the dihedral cocyclic-equivalent class; no claim about Cameron–Lin global extremizers. [Manuscript](combinatorics/armario-skew-determinant-upper-range-reversal.md)
 
-- **Planar simplicial median and the deepest count.** The closed convention has a nonnormal planar limit with an explicit Poisson correction, while open counting has a Gaussian limit. The expected deepest count has an exact second-order expansion for smooth angularly balanced sampling laws. [Proof](probability/arcones-chen-gine-planar-simplicial-median-and-deza-expected-maximum.md) · [General case](probability/simplicial-median-angularly-balanced-extension.md)
+- **Planar simplicial median and the deepest count.** The closed convention has a nonnormal planar limit with an explicit Poisson correction, answering the closed-simplex convergence question in Arcones–Chen–Giné (1994, Remark 3.4). Open counting gives the contrasting Gaussian limit, consistent with their earlier open-simplex CLT. The expected deepest count has an exact second-order expansion for smooth angularly balanced sampling laws. [Proof](probability/arcones-chen-gine-planar-simplicial-median-and-deza-expected-maximum.md) · [General case](probability/simplicial-median-angularly-balanced-extension.md)
 
 - **Figalli–Jerison’s finite-perimeter conjecture.** Convex positivity regions and locally uniform interior Lipschitz line marginals recognize convexity without the perimeter assumption; in particular this holds for log-concave marginals of arbitrary finite-volume sets. [Proof](geometry/figalli-jerison-convex-marginals-no-perimeter.md)
 
