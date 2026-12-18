@@ -1699,3 +1699,5 @@
 - **Fixed products of finite graphs have finite obstruction lists for basic embeddings.** Answers Cavicchioli–Repovš–Skopenkov (1998), Problem 3.15, by homology injection and marked-tree well-quasi-ordering; no uniform algorithm for varying targets. [Manuscript](topology/basic-graph-embeddings-finite-obstructions.md)
 
 - **Walton–Mandjes α-fair stochastic stability.** Poisson document networks with interior loads are positive Harris recurrent for independent finite-mean sizes and arbitrary positive route-specific α; not a claim for arbitrary utilities or renewal arrivals. [Manuscript](probability/walton-mandjes-alpha-fair-stochastic-stability.md)
+
+- **Power-sum coordinates and symmetry, companion to the signed-tree work.** Answers Aval–Djenabou–McNamara §5.2 negatively in degree five and gives a corrected test family via Hopf transvections. [Manuscript](combinatorics/quasisymmetric-two-power-sum-symmetry.md)
