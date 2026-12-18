@@ -2167,3 +2167,5 @@
 - [Three basis exchanges recover a typical finite-field matroid](matroids/oxley-representable-matroid-count-local-recovery.md): radius two leaves exactly φ(q−1)/[F_q:F_p] labeled possibilities, and radius three removes the ambiguity. The older-results implication for Oxley’s counting asymptotic is credited; the local reconstruction is the new result.
 
 - [Which stationary Feller processes have the sampling property?](probability/pemantle-peres-pitman-yor-feller-sampling-classification.md): answers the compact-state strongly continuous stationary Markov part of Pemantle–Peres–Pitman–Yor Question 1.1. On each ergodic support the only possibilities are constant-rate independent Poisson refresh or a singleton. The unrestricted non-Markov question is not asserted.
+
+- [Moving-window and Ornstein–Uhlenbeck Wiener capacities are incomparable](probability/pitman-tang-wiener-capacities-incomparable.md): compact witnesses in both directions answer the polar-set comparison in Pitman–Tang’s 2015 Open Problem 2(1). The argument also rules out a sector-bounded Dirichlet form for the unit-window semigroup, not a generalized form.
