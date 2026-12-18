@@ -2786,3 +2786,5 @@
 - **Cameron’s complementary designs (Problem 79), asymptotic.** For every sufficiently large \(m\), all \(m\)-subsets of a \(2m\)-set partition into exponentially many individually complement-closed simple designs of linear strength. The finitely many remaining orders are not settled. [Manuscript](combinatorics/cameron-complement-closed-design-large-sets.md)
 
 - **Graphic cut codes: equal Tutte polynomials, linearly different covering radii.** A verified four-terminal rotor pair amplifies to simple 3-connected graphs with exact radii \(23r+1\) and \(22r+1\). The previously resolved unrestricted binary-code question is credited separately. [Manuscript](graphs/rutherford-shareef-graphic-covering-radius-tutte-rotors.md)
+
+- **No universal zero-sum flow bound for simple 2-designs.** For every odd modulus, affine and Paley cross families yield simple nonsymmetric designs forcing one block’s value to be divisible by that modulus. This strengthens the exact 62-point refutation; it does not concern Steiner systems. [Manuscript](combinatorics/akbari-two-design-unbounded-nowhere-zero-flow.md)
