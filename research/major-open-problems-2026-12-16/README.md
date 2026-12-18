@@ -2254,3 +2254,5 @@
 - [The critical additive-walk iterated-logarithm law](probability/asselah-okada-schapira-sousi-critical-tail-lil.md): exact almost-sure limsup and a uniform moderate-tail rate for all finite-range critical additive models; classical one- and two-walk cases credited, no larger localization-scale tail claimed.
 
 - [The cover-time/local-time identity on regular real trees](probability/acmm-cover-local-time-all-regular-real-trees.md): equality for every compact measured real tree satisfying the stated ball-mass lower bound, including all stable trees; settles the real-tree part of ACMM Problem 1 without a random-tree decomposition. No assertion for spaces with cycles.
+
+- [Bianchi's planar cross-covariogram problem at C²+ regularity](geometry/bianchi-planar-cross-covariogram-c2.md): all four planar positively curved bodies at the requested regularity, lowering the previous C⁸+ threshold; uniqueness is up to the exact trivial associates.
