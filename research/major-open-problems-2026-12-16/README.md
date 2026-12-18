@@ -1455,3 +1455,5 @@
 - [Cactus joint numerical ranges](analysis/li-poon-cactus-joint-numerical-ranges.md): exact graph classification for aligned pairs with all diagonals, plus all planar and maximal-dimensional cycle projection classifications.
 
 - [A nonplanar ergodic matching example](probability/holroyd-planar-ergodic-matching-counterexample.md): Holroyd's Question 5 under the literal closed-segment convention; no general-position or Poisson claim.
+
+- [Sharp local stability for Busemann–Petty 6(b)](geometry/busemann-petty-inscribed-cone-local-stability.md): all-dimensional local minimax rigidity and sharp stability, without symmetry; the global question remains open.
