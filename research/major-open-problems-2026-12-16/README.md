@@ -1956,6 +1956,7 @@
   - [Compact counterexample automaton](probability/pemantle-peres-finite-tree-domination-witness-automaton.md): an infeasible transport LP compiles to a common-law stochastic witness with linear state and alphabet sizes, with symbolic dyadic probabilities.
 
 - [Liggett's mean-zero exclusion question in the finite-range plane](probability/liggett-mean-zero-planar-exclusion-stationary.md): every stationary law is a mixture of homogeneous Bernoulli products, without assuming symmetry or translation invariance; higher dimensions and infinite range are not asserted.
+  - [Infinite-range extension](probability/liggett-mean-zero-planar-exclusion-infinite-range.md): in the plane a finite fifth moment suffices for the identical stationary classification, with no symmetry or translation assumption. The finite-first-moment and higher-dimensional questions remain open.
 
 - [Dyakonov's Hardy model-space trace conjecture](analysis/dyakonov-h1-model-traces-stolz-cone-counterexample.md): a radial counterexample to the proposed two-condition test, exact weighted-tail criteria on finitely many Stolz cones, and a radial gap classification.
   - [Infinite ideal model-space trace](analysis/dyakonov-h1-infinite-ideal-trace.md): an explicit tangential sequence with entire trace equal to a weighted ideal \(\ell^1\) space, disproving the separate nonideality prediction.
