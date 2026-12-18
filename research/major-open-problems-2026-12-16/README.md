@@ -3049,3 +3049,7 @@
   **Arbitrary numbers of weights:** primitive monodromy holds at degrees supported on at most two primes. A wider maximal-prime overlap-graph theorem gives exact even-star obstructions and primitive half-order at those exceptions; the unrestricted conjecture remains open. [Companion proof](algebra/hertling-zilke-saito-prime-overlap-monodromy.md)
 
   **Full pair-overlap upgrade:** the prime-graph criterion now allows an arbitrary component containing both 2 and 3. Every reduced pair-profile case has primitive monodromy apart from the classified even stars, which retain primitive half-order. [Companion proof](algebra/hertling-zilke-saito-arbitrary-pair-overlap.md)
+
+  **Planar sharp-rate upgrade:** every convex polygon has an explicit exact Dirichlet logarithmic rate, including mixed large turns excluded from Hu’s sharp small-turn theorem. The broad boundary-diffraction convention and Neumann are not settled. [Companion proof](analysis/mardby-rowlett-all-convex-polygons-sharp-heat-rate.md)
+
+- **Equal deterministic service does not justify the proportions-network comparison.** In a binary-diamond chain the persistent-route delay is larger than in its Markov proportions network, with light-traffic coefficient ratio tending to 5/2. The prior unrestricted negative and the separate deterministic-versus-exponential conjecture are distinguished. [Manuscript](probability/harchol-balter-unit-service-proportions-network-reversal.md)
