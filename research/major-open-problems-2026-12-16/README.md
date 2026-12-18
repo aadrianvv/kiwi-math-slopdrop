@@ -2062,3 +2062,5 @@
 - [Conant’s finite triangle-type compression](combinatorics/conant-sharp-triangle-type-compression.md): the worst possible minimum largest coordinate is exactly 2ⁿ−1. The stronger lower profile required by the original conjecture is not claimed.
 
 - [A Gorenstein differential-module counterexample](commutative-algebra/aleksandrov-artin-differential-annihilator-counterexample.md): a length-24 local complete intersection separates the socle from the differential annihilator and disproves several printed auxiliary assertions. It does not refute Mohan Kumar's lower bound on differential length.
+
+- [Russell’s motivating complete-intersection example](algebraic-geometry/russell-cubic-line-complete-intersection.md) (unranked): an explicit application of Murthy’s prior bundle theorem with the affine Serre construction; also a separate correction to the global regularity parenthesis. Not a general answer.
