@@ -2038,3 +2038,5 @@
 - [Boroński’s ordinary-solenoid question](topology/boronski-solenoid-exact-fibre-cardinalities.md): a full exact-fiber-size law in every homotopy class, with genuinely folding realizations and a covering criterion. No claim for pseudo-solenoids.
 
 - [Cameron’s constant-fixity order problem](group-theory/cameron-equal-fixed-point-quasipolynomial-order.md): quasipolynomial order bound for the full historical class, improving Franchi’s factorial-scale bound. No claim of optimal growth.
+
+- [Erdős’s strict Markov factor with a central zero-free disk](analysis/erdos-markov-central-zero-free-disk.md): answers the eventual strict constant question printed in 1990, even for complex coefficients, by a uniform Green-function loss and entire scaling at the endpoints. No optimal factor asserted.
