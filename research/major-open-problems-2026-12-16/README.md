@@ -2370,3 +2370,5 @@
 - [Rainbow spanning-tree packing on a fixed K4-chain family](combinatorics/rainbow-spanning-tree-packing-fixed-k4-chain.md): decision and counting hardness already on simple planar bandwidth-three hosts with proper two-edge colors. The earlier unrestricted two-tree hardness is credited. Includes an exact finite verification of the gadget tables.
 
 - [The Bergman A¹ big Hankel endpoint](analysis/ptv-bergman-one-hankel-endpoint.md): exact all-integrable-symbol boundedness and compactness kernel tests, all logarithmic BMO symbols bounded, and all logarithmic VMO symbols compact without an assumed bounded symbol. A strict logarithmic-power improvement fails even for vanishing local oscillation.
+
+- [Aleman’s index-one Hilbert space with no finite generators](operator-theory/aleman-index-one-infinite-cyclic-multiplicity.md): multiplication by z has closed disk spectrum and codimension-one range at each interior parameter, but infinitely many independent traces at one boundary point prevent finite cyclic generation. This does not claim an example in a standard Bergman or Hardy space.
