@@ -2103,3 +2103,5 @@
 - [Sharp Hausdorff constants for Poisson–Voronoi reconstruction](stochastic-geometry/poisson-voronoi-reconstruction-sharp-hausdorff.md): the same exact almost-sure set and boundary constants for smooth bodies, and a face-dependent cone-capacity formula for convex polytopes. Includes Poisson and binomial sampling and resolves the comparison in Lachièze-Rey–Vega Remark 10.
 
 - [A 1-dependent process with no stationary Harris Markov representation](probability/bradley-one-dependent-no-harris-representation.md): answers the 1984 Berbee–Bradley problem and Bradley’s 2005 Question 6 even with uniform real marginals. Proper colorings hidden in additive shares rule out the repeated words forced by Harris minorization.
+
+- [Pinsky’s exact weak-law threshold for increasing-subsequence counts](probability/pinsky-increasing-subsequence-sharp-lln-threshold.md): the weak law holds if and only if k = o(n^(2/5)); above this scale the planted and uniform permutation laws become asymptotically singular. The proof uses an elementary diagonal-band count, not the variance of the count under test.
