@@ -1378,3 +1378,5 @@
 - [Infinite Fourier-translate rank for complex affine quadric pairs](analysis/ramm-fourier-rank-complex-quadrics.md): all leading ranks at least three, including proportional, definite, or complex forms with arbitrary linear terms; an extension of the scoped Fourier-rank package.
 
 - [The exact weighted homogeneous Sobolev embedding criterion](analysis/mazya-weighted-sobolev-distribution-embedding.md): answers Maz’ya Problem 4 for Radon measures and every specified derivative order and exponent, separating local diffuseness from null-polynomial detection.
+
+- [Karabash: generic compact small-distance coloring](geometry/karabash-generic-compact-small-distance-coloring.md): at most twice the dimension at every sufficiently small realized distance; disproves the stated Euclidean-stability conjectures in the ranges specified, with no measurable-coloring claim.
