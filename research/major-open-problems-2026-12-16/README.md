@@ -1966,3 +1966,5 @@
 - [Sphere into-isometries for quartic norms](analysis/into-sphere-isometries-quartic-norms-l4.md): without surjectivity, a sphere isometry from any quartic normed source into Hilbert-valued \(L^4\) extends real-linearly.
 
 - [Cabello Sánchez's into-sphere conjecture fails](analysis/cabello-into-sphere-strict-convexity-counterexample.md): a nonlinear chord-isometric embedding of the Euclidean circle into the unit sphere of an explicit six-dimensional uniformly convex norm. This is the into conjecture, not the surjective Tingley problem.
+
+- [Maz’ya Problem 54: exact logarithmic boundary-singularity families](analysis/mazya-riccati-boundary-logarithmic-family.md): for arbitrary smooth bounded planar domains and smooth uniformly positive quadratic coefficients, an exact solution realizes every additive logarithmic parameter. Fixed-parameter uniqueness and classification of all unbounded solutions remain open here.
