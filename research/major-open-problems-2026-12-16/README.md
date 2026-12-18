@@ -2789,7 +2789,6 @@
 
 - **Olson’s six similar conics problem (1974), negative for ellipses.** A Gale-dual obstruction rules out six similar ellipses each passing through its designated five of six nodes. [Manuscript](geometry/olson-six-similar-conics-gale-obstruction.md)
 
-- **Cameron’s same-set permutoid completion problem (2004).** NP-complete with three missing points per map, polynomial with at most two. [Manuscript](combinatorics/cameron-same-set-permutoid-completion-np-complete.md)
 
 
 - **Exact logarithmic rarity for the Cameron–Preece primitive-root equality.** The decay exponent is asymptotic to log₂ x log₄ x / log₃ x, beyond the known zero density. [Manuscript](number-theory/cameron-preece-primitive-lambda-roots-sharp-rare-event.md)
@@ -2807,3 +2806,5 @@
 - **Cameron’s derangement-word problem (2007), negative.** Two commuting generators force superpolynomial expanded word length; the sharp worst-case scale is exp(Θ((n log n)^(1/3))) over all nilpotent permutation groups, including positive words. [Manuscript](algebra/cameron-derangement-word-length-nilpotent.md)
 
 - **McMillan’s Brownian exit directions on smooth hypersurface screens.** For arbitrary closed subsets of embedded C² hypersurfaces in every dimension, the angular cluster set is exactly a tangent hemisphere or the whole sphere; this also classifies exit directions at prescribed countable smooth-surface unions. The arbitrary-domain question remains open. [Curved screens](probability/burdzy-mcmillan-curved-screen-angular-dichotomy.md) · [Flat screens and signed identity](probability/burdzy-mcmillan-flat-screen-angular-dichotomy.md)
+
+- **Cameron’s permutoid completion problem (2004).** Same-set completion is NP-complete with three missing points per map and polynomial with at most two. The classification extends to every fixed number of extra points: tractable exactly when no original inputs are missing or the total defect including new points is at most two. [Same-set proof](combinatorics/cameron-same-set-permutoid-completion-np-complete.md) · [Fixed-extra-points classification](combinatorics/cameron-permutoid-completion-fixed-extra-budget.md)
