@@ -2312,3 +2312,5 @@
 
 - [A strict dimension drop for every nonuniform consistent flow under a finite power moment](probability/lyons-pemantle-peres-consistent-flow-dimension-drop.md): no invariant law for the tested flow is required. Partial answer to the Lyons–Pemantle–Peres/Kaimanovich problem; the general finite-mean class remains open.
 - [Cameron’s Stirling transform ratio problem](combinatorics/cameron-stirling-transform-adjacent-ratio.md): exact adjacent-ratio characterization for nonnegative sequences and positive weighted partition transforms; signed sequences need not obey it.
+
+- [A biparameter dyadic Frostman counterexample](analysis/mozolyako-biparameter-frostman-counterexample.md): separately subadditive monotone positive costs can force an unbounded Frostman domination constant on the tested dyadic root. No claim concerns the untested boundary convention.
