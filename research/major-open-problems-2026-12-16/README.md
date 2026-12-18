@@ -975,6 +975,10 @@
 ### Absolute continuity of Galton–Watson conductance
 
 - [Lyons–Pemantle–Peres Question 4.1](probability/galton-watson-conductance-absolute-continuity.md) and [removal of the offspring-moment condition](probability/galton-watson-conductance-no-moment.md). Unit-edge conductance and resistance conditioned on survival are absolutely continuous for every nonconstant locally finite supercritical offspring law. Perlin's bounded-density theorem for bounded offspring always at least two is credited; no boundedness of the general density is claimed. Independently checked in draft; external review pending.
+  - [Fourier proof and density regularity](probability/lyons-pemantle-peres-galton-watson-conductance-density.md): a distinct finite-mean proof upgrades the unbiased conclusion to L², and to smooth densities for bounded offspring. The original unit-bias absolute-continuity question and its no-moment extension are the same package.
+  - [Sharp moment-to-density integrability](probability/lyons-pemantle-peres-galton-watson-sharp-density-integrability.md): the finite-mean endpoint is L³, and the 3/2 offspring moment gives bounded densities; a single sparse law at each lower moment rules out every higher Lᵖ exponent.
+  - [Exact integrability criterion from offspring blocks](probability/galton-watson-conductance-sharp-lp-criterion.md): characterizes every Lᵖ endpoint by offspring mass in square-root-width bins, including the distinction between conductance laws with and without unary vertices.
+  - [Absolute continuity at every transient bias](probability/lyons-pemantle-peres-biased-galton-watson-conductance.md): the same absolute-continuity conclusion holds for every 0<λ<m by a finite regular prefix and a singular-mass recursion. The sharp unbiased Lᵖ criterion is not asserted here.
 
 ### Sharp reverse mixed volumes with two arbitrary bodies
 
@@ -1529,6 +1533,7 @@
   - [Increasing-coefficient companion](analysis/chihara-one-quarter-monotone-jacobi.md): arbitrary closed spectra persist with diagonal increments tending to two, including semibounded finite-endpoint examples whose essential spectrum contains no ray.
 
 - [Maz’ya’s geometric Fredholm-radius formula](analysis/mazya-fredholm-radius-signed-ray-chains.md): signed solid-angle chains on arbitrarily small boundary germs give the exact essential spectral radius in the supremum norm, extending the classical one-step essential-norm formula.
+  - [Localized norm argument and balanced conical counterexample](pde/mazya-double-layer-fredholm-signed-angle-chains.md): gives a second presentation of the signed-angle radius formula. The separate explicit cone has density one-half at every boundary point but nonzero essential spectrum.
 
 - [Ghomi’s two nonconvex Minkowski uniqueness questions](geometry/ghomi-nonconvex-minkowski-sliding-dents.md): sliding dents preserve the smooth curvature and area data, and a matched triangulated notch preserves each convex face’s normal and area.
 
@@ -1565,6 +1570,8 @@
 - [Gardner finite hyperplane X-rays](geometry/gardner-finite-hyperplane-xrays-nonuniqueness.md): no finite set determines smooth strictly positively curved bodies in dimensions at least three, even with central symmetry; exact isoprofile families. This concerns plane/hyperplane section volumes, not ordinary chord X-rays.
 
 - [Bulj’s homogeneous multiplier questions](analysis/bulj-homogeneous-multipliers-all-nonconstant-phases.md): exact joint dependence on p and the oscillation for every nonconstant real smooth phase; this answers the two later residual questions, not a new refutation of Maz’ya’s older bound.
+  - [Independent spatial-shell proof](harmonic-analysis/bulj-all-homogeneous-phases-joint-growth.md): rederives the same all-phase theorem by testing on spatial shells rather than using the earlier angular-kernel proof. One theorem and one ranking.
+  - [Pointwise kernel asymptotics for the Riesz group](harmonic-analysis/riesz-group-joint-sharp-norms-all-dimensions.md): a separate homogeneous stationary-phase calculation gives a sharp far-tail asymptotic and recovers the joint bounds. The known fixed-p lower bound already implies the weak endpoint rate by interpolation.
 
 - [Reflectionless measures and nonpolar defects](analysis/critical-reflectionless-nonpolar-defect.md): a finite-energy absolutely continuous probability with vanishing principal values almost everywhere for its own measure but a nonpolar first-variation defect. Refutes the compact-polar formulation.
   - [Exact interval support](analysis/critical-reflectionless-interval-support.md) also treats the literal finite-arc absolutely continuous formulation, not the rational-square theorem.
@@ -2121,10 +2128,6 @@
 - [Interlaced mixing for regularly varying jump spectra](probability/bradley-interlaced-mixing-regularly-varying-jump-spectra.md): classifies the jump family for Bradley Questions 8–9 and gives matching gap-rate bounds, including the critical k^−3 example outside the positive-quotient and summable-dyadic sufficient criteria. No classification of general spectra is claimed here.
   - [Exact criterion at finitely many regularly varying spectral zeros](probability/bradley-interlaced-mixing-regularly-varying-spectral-zeros.md): interlaced mixing holds exactly when every vanishing index is a positive even integer, including arbitrary slowly varying factors. A zero of index zero forces interlaced correlation one at every gap. This is not the unrestricted Bradley criterion.
 
-- [Absolute continuity of Galton–Watson effective conductance](probability/lyons-pemantle-peres-galton-watson-conductance-density.md): answers the full nonconstant finite-mean Lyons–Pemantle–Peres question, including unary and unbounded offspring. Conductance, resistance, and escape probability have L² densities conditional on survival and smooth densities for bounded offspring.
-  - [Sharp moment-to-density integrability](probability/lyons-pemantle-peres-galton-watson-sharp-density-integrability.md): the finite-mean endpoint is L³, and the 3/2 offspring moment gives bounded densities; a single sparse law at each lower moment rules out every higher Lᵖ exponent.
-  - [Exact integrability criterion from offspring blocks](probability/galton-watson-conductance-sharp-lp-criterion.md): characterizes every Lᵖ endpoint by offspring mass in square-root-width bins, including the distinction between conductance laws with and without unary vertices.
-  - [Absolute continuity at every transient bias](probability/lyons-pemantle-peres-biased-galton-watson-conductance.md): the same absolute-continuity conclusion holds for every 0<λ<m by a finite regular prefix and a singular-mass recursion. The sharp unbiased Lᵖ criterion is not asserted here.
 
 - [Hyperplane bisection near a ball](geometry/morgan-local-convex-body-hyperplane-bisection.md): in dimensions d≥3, even nonsmooth convex bodies sufficiently Hausdorff-close to a ball have an average median section with a strict quadratic deficit unless spherical. A local half-volume theorem related to Morgan’s conjecture, not the global conjecture.
   - [Local relative isoperimetry at every fixed volume fraction](geometry/morgan-local-relative-isoperimetry-all-fractions.md): in dimensions d≥3 the ball is a quantitative local maximizer in Hausdorff neighborhoods of arbitrary convex bodies, using optimized spherical interfaces. The neighborhood depends on the fraction; Morgan’s global conjecture remains open.
@@ -2132,8 +2135,6 @@
 
 - [Werner’s Gaussian affine-surface-area maximizer](convex-geometry/werner-gaussian-affine-surface-area.md): the unique maximizer over all convex bodies is the centered ball of squared radius d(d−1)/(d+1). The clipping and scalar calibration also cover the specified stretched-exponential weights, not ordinary Gaussian perimeter.
 
-- [Sharp multiplier growth for every nonconstant smooth homogeneous phase](harmonic-analysis/bulj-all-homogeneous-phases-joint-growth.md): answers both closing questions of Bulj (2024). An affine gradient-fiber argument forces a nondegenerate Hessian somewhere; a spatial-shell test yields simultaneous sharp dependence on time and p without any Morse hypothesis.
-  - [Pointwise kernel asymptotics for the Riesz group](harmonic-analysis/riesz-group-joint-sharp-norms-all-dimensions.md): a separate homogeneous stationary-phase calculation gives a sharp far-tail asymptotic and recovers the joint bounds. The known fixed-p lower bound already implies the weak endpoint rate by interpolation.
 
 - [A fixed-center answer to Maz’ya’s Hölder-regularity question](pde/mazya-pointwise-holder-regularity-capacity-density.md): existence of a Hölder exponent for the Dirichlet solution is operator independent for real symmetric uniformly elliptic divergence operators, characterized by centered capacity density, including d=2. The prescribed exponent itself is not asserted independent.
 
@@ -2145,5 +2146,4 @@
 
 - [Sharp Brownian cone occupation asymptotics](probability/meyre-werner-brownian-cone-occupation-sharp-cdf.md): proves the 1995 Meyre–Werner CDF equivalent at both endpoints for Lipschitz spherical cones, including nonconvex and disconnected sectors, using a quantitative soft-to-hard OU semigroup limit. The pointwise density conjecture is not claimed.
 
-- [Maz’ya’s double-layer Fredholm radius from signed solid-angle chains](pde/mazya-double-layer-fredholm-signed-angle-chains.md): an exact geometric representation for the disk radius, not just the classical one-step essential norm. A balanced cone has density one-half at every boundary point but nonzero essential spectrum.
 - [Spherical intrinsic volumes at prescribed volume](convex-geometry/gao-hug-schneider-spherical-intrinsic-volume-extrema.md): each intermediate basic intrinsic volume has an explicit same-volume cubic saddle and a sharp local sign transition. The fixed-volume positive Crofton inequalities are credited to prior work, and the newer adjacent comparisons are used for nonsmooth rigidity.
