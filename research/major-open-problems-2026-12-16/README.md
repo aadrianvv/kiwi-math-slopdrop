@@ -1655,3 +1655,5 @@
 - [Betsakos's 2001 harmonic-measure domain-expansion conjecture fails](analysis/betsakos-harmonic-polarization-domain-expansion.md): two compact circular arcs disprove both the polarization and angular-symmetrization displays for every designated outer radius; a separate arc gives the Steiner interpretation. The classical comparison at a fixed radius is unaffected; independent proof check.
 
 - [Foss–Hajek–Turlikov's 2016 success-only protocol Conjecture 2 is false](probability/foss-hajek-turlikov-aloha-conjecture-two-counterexample.md): exact admissible power schedules give transience for Poisson input at every positive rate, including subcapacity. The old existence theorem in the other algorithm class remains valid; independent proof check.
+
+- [Foss's success-only open problem with a deterministic controller](probability/foss-success-only-aloha-deterministic-controller.md): two ordered probes and only the published probability/feedback pair give stability for all finite-mean iid integer inputs in each compact subcapacity load interval. The 2016 randomized solution is credited; independent proof check.
