@@ -1661,3 +1661,5 @@
 - [Croot–Solymosi's 2007 thin-sumset problem is false](number-theory/croot-solymosi-thin-sumsets-counterexample.md): a 3-AP-free subset captures almost all ordered representation mass even with doubling at most exp(O(log n/log log n)); exact mass one is the trivial positive endpoint. Weighted same-syndrome and sphere arguments; independent proof check.
 
 - [Foss–Hajek–Turlikov fixed-probe ALOHA: the strict slow-step load threshold](probability/foss-hajek-turlikov-aloha-fixed-probe-threshold.md): exact phase curve, admissible stable reset and both counterexamples to the printed blanket instability claim. No equality or faster-step classification; independent proof check.
+
+- [Kovalevskii–Topchii–Foss's 2005 continuum-branching queue is null recurrent in the conjectured region](probability/kovalevskii-topchii-foss-polling-null-recurrence.md): exact phase criterion and microscopic clock transfer, including equality of the first-moment phase eigenvalue to one. The zero log-drift boundary and the different 1999 system are outside the claim; independent proof check.
