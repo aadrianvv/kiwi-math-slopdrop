@@ -2939,3 +2939,5 @@
 - **Terminal-side decomposition on Lipschitz screens.** The absolutely continuous exit law is exactly the part with a final strict side; the singular part comes from accumulating graph visits. This strengthens the same Burdzy package. [Manuscript](probability/burdzy-lipschitz-screen-exit-law-lebesgue-decomposition.md)
 
 - **Neighbour-transitive codes in Odd graphs.** Two proper imprimitive families, balanced-profile rigidity, and the complete existence profile by primitive type: AS and PA only, with an explicit Pell construction. [Imprimitive codes](combinatorics/crnkovic-hawtin-imprimitive-odd-graph-codes.md) · [Primitive types](combinatorics/crnkovic-hawtin-primitive-odd-graph-codes-by-type.md)
+
+- **Dawson’s planar Chebyshev-family dimension question.** Explicit compact coefficient balls of arbitrarily large finite dimension have unique Hausdorff nearest points, even for translated centrally symmetric targets. [Manuscript](geometry/dawson-chebyshev-hyperspaces-unbounded-planar-dimension.md)
