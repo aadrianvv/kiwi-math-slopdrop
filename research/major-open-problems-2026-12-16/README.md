@@ -2784,3 +2784,5 @@
 - **Akbari–Khosrovshahi–Mofidi zero-sum 5-flow conjecture (2009, BCC22.1).** A simple 2-design on 62 points has no zero-sum 5-flow. Fifteen affine product orbits certify the parameters, and a single incidence sum forces the distinguished block value to be divisible by 5. This is not a Steiner-system claim. [Manuscript](combinatorics/akbari-two-design-nowhere-zero-five-flow-counterexample.md)
 
 - **Cameron’s complementary designs (Problem 79), asymptotic.** For every sufficiently large \(m\), all \(m\)-subsets of a \(2m\)-set partition into exponentially many individually complement-closed simple designs of linear strength. The finitely many remaining orders are not settled. [Manuscript](combinatorics/cameron-complement-closed-design-large-sets.md)
+
+- **Graphic cut codes: equal Tutte polynomials, linearly different covering radii.** A verified four-terminal rotor pair amplifies to simple 3-connected graphs with exact radii \(23r+1\) and \(22r+1\). The previously resolved unrestricted binary-code question is credited separately. [Manuscript](graphs/rutherford-shareef-graphic-covering-radius-tutte-rotors.md)
