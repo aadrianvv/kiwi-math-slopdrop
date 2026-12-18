@@ -2423,3 +2423,5 @@
 - [König–Koldobsky’s surface-area Busemann–Petty problem](geometry/konig-koldobsky-surface-busemann-petty-all-dimensions.md), false in every real dimension at least three. Smooth common-axis examples cover dimensions 3–13, below the prior ≥14 range.
 
 - [Zhu’s Berezin spectrum question on the Euclidean disk](analysis/zhu-berezin-weighted-euclidean-spectrum.md), with exact full, point and Fredholm essential spectra for standard input and kernel weights, and conformal transport to smooth planar domains.
+
+- [The first missing Brownian span has an absolutely continuous law](probability/evans-pitman-tang-first-missing-span-absolute-continuity.md), resolving the T₁ clause of Evans–Pitman–Tang Open Problem 3.6(2) with an exact expectation formula for its density.
