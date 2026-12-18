@@ -1554,6 +1554,7 @@
   - [Finite-sample Frobenius lower tail](geometry/frobenius-uniform-lower-tail.md), uniform to the largest polynomial scale, separate from the iterated limiting law.
   - [Product-normalized uniform Frobenius upper](geometry/frobenius-uniform-product-tail-conjecture.md) proves Strömbergsson’s explicit conjecture without coordinate comparability; with the lower result it gives sharp order to the natural finite-size scale.
   - [Exact intermediate moving Frobenius tail](geometry/frobenius-exact-moving-tail.md) gives the limiting constant for every intermediate moving threshold, and the triangular conditional discrete gap profile.
+  - [Exact finite-size endpoint law](geometry/frobenius-endpoint-resonant-sheets.md) gives region-dependent coefficients on resonant sheets. The [ambient Jordan obstruction](geometry/frobenius-endpoint-jordan-nonconvergence.md) explains why regularity on each sheet is needed.
 
 - [Maz’ya P48 for smooth anisotropic critical Hamiltonians](analysis/mazya-anisotropic-large-p-laplace.md): existence, uniqueness, and sharp normal blow-up for p≥2 with boundary control. The [literal interior-only obstruction](analysis/mazya-p48-literal-boundary-coefficient-obstruction.md) explains why some boundary control is necessary; it is not a counterexample to the corrected theorem.
   - [Singular exponent range](analysis/mazya-anisotropic-large-p-laplace-singular-range.md) completes existence, uniqueness, and normal blow-up for all p>1 under those hypotheses; its minimax uses locally Lipschitz weak competitors.
