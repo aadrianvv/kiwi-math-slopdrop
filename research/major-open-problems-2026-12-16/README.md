@@ -2414,3 +2414,5 @@
 
 - [Two eigenvalues and central rank interval in dense complements](combinatorics/levene-oblak-smigoc-dense-complement-two-eigenvalues.md), a scoped inverse eigenvalue theorem via balanced frugality and Grassmannian repair.
 - [CSP dichotomy for injective reducts of symmetric binary free-amalgamation structures](logic/bodirsky-pinsker-csp-injective-symmetric-binary-free-amalgamation.md): exact finite-palette reduction and hardness in the stated class, not the general Bodirsky–Pinsker conjecture.
+
+- [Cut-homotopy dichotomy in every symmetric uniform arity](logic/cut-homotopy-symmetric-uniform-dichotomy.md), superseding the binary scope where it applies. This retains the specified pair-covered support and CSP-injectivity conditions.
