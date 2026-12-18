@@ -2840,3 +2840,5 @@
 - **Glasner–Megrelishvili and Komisarchik on tame functionals.** Discontinuous two-sided tame convolution functionals on every nondiscrete locally compact group; handedness separates already on the integer Heisenberg group; no nonzero tame functional on bounded operators of ℓ¹. [Manuscript](analysis/komisarchik-tame-functionals-three-questions.md)
 
 - **Mohar’s 1995 weighted large-edge-width conjecture.** A 15-vertex 3-connected graph has a unique minimum-Euler-genus embedding and face-width three, yet no positive weights separate the facial cycles from all essential cycles. [Manuscript](graphs/mohar-unique-minimum-embedding-no-lew-weights.md)
+
+- **Zamfirescu’s 1998 three-farthest-points conjecture.** A nonempty Hausdorff-open set of convex surfaces has a point with at least three distinct farthest points, even under unrestricted convex-body perturbations. The construction extends to higher dimensions. [Manuscript](geometry/zamfirescu-three-farthest-points-open-convex-family.md)
