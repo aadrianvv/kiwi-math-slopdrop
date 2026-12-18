@@ -2530,3 +2530,6 @@
 - [Exact cyclic comparison feasibility and noncyclic volume law](probability/vuksanovic-hildebrand-cyclic-probabilities-exact-complement.md): the 2021 Vuksanović–Hildebrand limit is log 2, the full noncyclic probability is asymptotic to 2^(1−n) with exponentially small relative error, and all input tuples have a spectral realizability test.
 
 - [Exact pointwise tails for the prescribed noiseless distance strategies](probability/deblassie-smits-noiseless-distance-strategy-exact-tail.md): conditional final-ray exit laws give the equivalent for every acute wedge, including ceil(x/2)ceil((x+1)/2)/t at π/3. Same wedge package.
+
+- [Cameron BCC12.5: ordinary and induced subgraph density](combinatorics/cameron-subgraph-edge-density-and-induced-oscillation.md): the ordinary-subgraph limit follows from standard containers; a connected induced-age host attains maximal 0-to-1 oscillation.
+- [Sharp oscillation at every hereditary entropy](combinatorics/cameron-induced-age-sharp-entropy-oscillation.md): the same construction reaches both extremal typical graphons in labelled and unlabelled sampling, also at positive entropy.
