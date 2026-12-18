@@ -2949,3 +2949,5 @@
 - **Weber’s inserted-idle-time question for general service laws.** For every (mge2), exactly (m+2) jobs are needed for a strict unweighted counterexample to work conservation; exponential service remains a known positive case. [Four-job witness](probability/weber-unweighted-deliberate-idling-four-jobs.md) · [Sharp all-machine-count threshold](probability/weber-deliberate-idling-minimal-all-machine-counts.md)
 
 - **Rolling-horizon limits in Arapostathis’s setting.** Exponentially convergent relative values and even uniform state mixing do not prevent infinite average running cost for every finite rolling horizon. [Manuscript](probability/arapostathis-rolling-horizon-rvi-infinite-cost.md)
+
+- **Wu’s hidden graph density question.** Even all labeled fixed-horizon diffusion paths cannot consistently distinguish fixed positive edge densities; their annealed law has relative entropy O(1/n) from the complete-graph law. [Manuscript](probability/wu-hidden-dense-graph-density-not-estimable.md)
