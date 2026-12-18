@@ -2285,3 +2285,5 @@
 - [Lyons–White random-rate speed monotonicity with amenable wall stabilizers](probability/lyons-white-random-rates-amenable-wall-stabilizers.md): expected speed comparison for separately invariant, bounded ordered fields, including hyperbolic-plane Coxeter groups. The coupling need not be invariant; the result does not cover arbitrary reflection centralizers.
 
 - [Sampled convexity sections can fail in any fixed fraction of the ambient dimension](geometry/rademacher-vempala-linear-dimensional-section-failure.md): for any fixed fraction below one, the full span of that many independent volume samples has a convex section with exponentially high probability, while the body stays a fixed positive distance from convexity. Same Rademacher–Vempala package.
+
+- [Nakajima rigidity for odd-degree algebraic supports](geometry/nakajima-odd-degree-algebraic-support.md): fixed width and one fixed projection volume force a ball in the stated odd-degree algebraic class, beyond single radicals; arbitrary algebraic and smooth supports remain outside this result.
