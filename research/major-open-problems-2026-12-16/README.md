@@ -2985,3 +2985,5 @@
 - **Comparable prime double stars.** The exact number of adjacency-cospectral mates is determined by a sum-of-two-squares count plus the known exceptional family; generic uniqueness follows within this parameter range. [Manuscript](graphs/barranca-barrus-comparable-prime-double-stars.md)
 
 - **When the order-two Dowling geometry stops being extremal.** The eventual orientable maximum is exactly the Dowling geometry at excluded line sizes five and six; a linear excess is unavoidable from size seven onward. [Manuscript](matroids/boretsky-walsh-orientable-excluded-line-phase.md)
+
+- **Pasupathy–Honnappa–Hunter’s adaptive-step question.** A fixed geometric step ratio cannot attain the anytime Cramér–Rao mean-squared-error constant for raw iterates, even with arbitrary adaptive shrink times. The loss is quadratic in the gap from ratio one. [Manuscript](probability/pasupathy-fixed-geometric-step-cramer-rao-obstruction.md)
