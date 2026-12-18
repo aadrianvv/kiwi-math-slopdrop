@@ -1421,3 +1421,5 @@
 - [Aldous–Krikun: the critical curve and exact sublogarithmic constant for sparse cycles](probability/aldous-krikun-sparse-cycles-critical-law.md): determines the crossover at m∼θ log n and the exact growing-m sublogarithmic equivalent, on top of the earlier logarithmic threshold theorem; for both Poisson and fixed-count sampling.
 
 - [Aldous–Brightwell: coincidence of random planar orders](discrete/aldous-brightwell-exact-poset-coincidence-probability.md): exact probability 3e/(n!)² asymptotically, answering the 2001 probability subproblem and giving the anticipated largest-subset upper bound, not its full limit.
+
+- [Aldous–Ong–Zhou: strictly positive merger rates need not preserve hegemony](probability/aldous-empires-strict-rate-nonmonotonicity.md): explicit periodic tessellation and larger positive rates destroy the infinite empire in finite-time behavior; this is the monotonicity question, not the constant-rate-one conjecture.
