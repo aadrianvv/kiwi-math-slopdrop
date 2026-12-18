@@ -1901,3 +1901,5 @@
 - [Aldous–Fill’s uniform Berry–Esseen question](probability/aldous-fill-berry-esseen-rare-fast-mode.md): three states and a sign-valued observable refute the variance-free bound; finite effective times give Poisson excursions and the repaired variance-sensitive order is sharp.
 
 - [Glynn–Whitt’s converse for random sums](probability/glynn-whitt-random-sum-converse-arbitrary-clock.md): gives the full nonrenewal CLT converse, and stronger tightness transfer at arbitrary scales even for anticipative clocks.
+
+- [Perdomo Pío’s quadrature with arbitrarily many prescribed nodes](analysis/perdomo-pio-gauss-prescribed-node-chambers.md): exact root-free positivity and interval tests and a complete chamber theorem, with each chamber parameterized by convex Jacobi tails.
