@@ -2291,3 +2291,6 @@
 - [Bailey derangements in all Desarguesian affine planes](combinatorics/bailey-desarguesian-affine-plane-derangements.md): the new characteristic-two construction completes the affine-field range of Gordeev–Öhman Conjecture 54 together with the credited odd-order theorem. The arbitrary affine-plane question remains open.
 
 - [A sharp local limit from finite Brownian clouds to interlacements](probability/erhard-martinez-poisat-brownian-interlacement-crossover.md): marked path coupling with dimension-dependent total variation rates, and the exact crossover when separation grows with time. This is not a critical percolation convergence theorem.
+
+- [The Benjamini–Peres binary-versus-ternary Cantor question](probability/lyons-peres-cantor-harmonic-singularity.md): the two harmonic measures are mutually singular, by recurring conductance-biased splits on the actual dyadic coding tree.
+- [Harmonic measure dimension drops in incommensurate Cantor codings](probability/benjamini-peres-cantor-coding-dimension-drop.md): every homogeneous two-branch Cantor set with incommensurate contraction and coding scales, with a complete integer-base dichotomy for the middle-thirds set. Same Benjamini–Peres package.
