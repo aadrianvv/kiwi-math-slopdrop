@@ -3193,3 +3193,5 @@
 - **Inserted idle time in Weber’s stochastic scheduling problem.** Eight independent positive job durations on three identical machines give a strict counterexample to work conservation, with all actions at completions and all machines initially occupied. This answers the general-distribution form only. [Manuscript](probability/weber-stochastic-scheduling-inserted-idle-counterexample.md)
 
 - **Rivière’s intrinsic endpoint question.** A compact convex hypersurface of each dimension d ≥ 2 with endpoint set of dimension exactly d−1, exceeding the thresholds in the posed questions; not a universal bound. [Manuscript](geometry/riviere-convex-endpoints-d-minus-one-all-dimensions.md) · [Planar-base construction](geometry/riviere-convex-surface-endpoints-dimension-one.md)
+
+- **Rotational pole endpoint criterion (Rivière companion).** Exact radial integral test in all dimensions; rules out an inner tangent ball at a rotational endpoint, not the general nested-body question. [Manuscript](geometry/riviere-convex-rotational-pole-endpoint-criterion.md)
