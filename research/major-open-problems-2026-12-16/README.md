@@ -2701,7 +2701,7 @@
 
 - **Wanless’s four-cycle extremizers near multiples.** Every maximizer on balanced sides n=qk+r with q≥2 has q−1 complete blocks and a single remainder block when r≤10⁻⁵k^(2/3), uniformly in q. The general conjecture remains open. [Manuscript](graphs/wanless-four-cycle-extremizers-near-multiples.md)
 
-- **Erdős–Vincze’s 1982 multifocal-ellipse characterization (CFG A32).** Gives an exact boundary test for positive distance-sum approximability, in every dimension d≥2. Signed sums instead approximate every convex body by a single embedded level surface. [Manuscript](geometry/erdos-vincze-multifocal-ellipse-closure.md) · [Strictly convex analytic signed approximants](geometry/erdos-vincze-convex-signed-multifocal-approximation.md)
+- **Erdős–Vincze’s 1982 multifocal-ellipse characterization (CFG A32).** Gives an exact boundary test for positive distance-sum approximability, in every dimension d≥2. Signed sums instead approximate every convex body by a single embedded level surface. [Manuscript](geometry/erdos-vincze-multifocal-ellipse-closure.md) · [Strictly convex analytic signed approximants](geometry/erdos-vincze-convex-signed-multifocal-approximation.md) · [Curvature and corner obstructions for positive sums](geometry/erdos-vincze-multifocal-curvature-obstructions.md)
 
 - **Aldous’s named-expander entropy question.** Expanders with the same exact named one-root ball law and the same law of the full unlabeled ball profile can have different leading global entropies, even up to radii near the logarithmic shotgun-assembly threshold. [Manuscript](graphs/aldous-ross-expander-local-entropy-obstruction.md)
 
@@ -2728,3 +2728,5 @@
 - **Daley–Kreinin–Trengove’s 1992 deterministic-service conjecture.** Three-point arrival laws beat the proposed quasi-Bernoulli optimizer with service held deterministic, separating Conjecture II from the recent joint counterexample. The proof also gives the first two terms of the sharp high-variance envelope; no all-variance Conjecture III is asserted. [Manuscript](probability/daley-kreinin-trengove-deterministic-service-extrema.md)
 
 - **Schäffer’s connected congruent intersections, smooth case.** Among all convex bodies in three dimensions with C² boundary, only a ball has connected or empty surface intersection with every congruent copy; positive curvature is not assumed. The unrestricted sausage question remains open here. [Manuscript](geometry/schaffer-connected-congruent-surface-intersections-c2-rigidity.md)
+
+- **Leader–Tan’s 2014 strongly connected colourings conjecture.** For every N≥30, three colours can each connect all vertex pairs through triples even though no set of four vertices sees all three colours. [Manuscript](graphs/leader-tan-strongly-connected-tricolour-counterexample.md)
