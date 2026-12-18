@@ -1219,3 +1219,7 @@
 ### Ghomi–Wienholtz's lower bound for closed unit-width curves is not sharp
 
 [Research manuscript](geometry/ghomi-unit-width-strict-gap.md): gives a strict uniform gap above \(\sqrt{\pi^2+16}\), answering the nonsymmetric equality alternative left in Ghomi's 2018 Note 4.1. Opposite-support heights force a circular projection in any hypothetical equality case; Ghomi's circular exclusion and compactness give the gap. No numerical gap or optimal curve is claimed. Independent checks passed; external review pending.
+
+### The corrected symplectic complete-intersection theorem over large fields
+
+[Research manuscript](finite-geometry/symplectic-polar-clique-large-field-classification.md): classifies all maximum diameter-constrained symplectic Lagrangian families at fixed rank over sufficiently large fields. In even characteristic, a half-spin family inside a proper residue can tie the maximum and is missing from the literal older list. The classical half-spin example at non-disjointness and the previously solved small regimes are credited; the new proof integrates symmetric rank-constrained tangents and handles the proper-residue case. The odd-characteristic cases follow the conjectured families. Same polar-space research project as the Hermitian result, with a distinct symplectic extension. Independent checks passed; external review pending.
