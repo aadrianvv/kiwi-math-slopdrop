@@ -1693,3 +1693,5 @@
 - [The full finite-buffer BRAVO crossover on the inverse-capacity scale](probability/nazarathy-finite-buffer-bravo-crossover.md): explicit general-renewal variance curve for arrival–service drift beta/(K−1), uniformly on compact beta intervals and with time tending to infinity first. The exact Markov curve and diffusion antecedents are credited; same BRAVO package, independently checked including partial-state moments.
 
 - [Knudsen's asphericity question for graph configurations with sinks](topology/knudsen-sink-configurations-asphericity.md): all ordered sink configurations are aspherical and their groups embed in finite RAAGs; unordered configurations need not be, with an exact all-vertices-sinks criterion via the torus skeleton. Earlier all-sink ordered and symmetric-product results are credited; independent proof check.
+
+- **Signed rooted trees are determined by their P-partition generating functions.** Arbitrary weak/strict edge signs in the rooted Hasse case of the Aliniaeifard–Daugherty–Mason conjecture; no claim for arbitrary unrooted orientations. [Manuscript](combinatorics/p-partitions-signed-rooted-tree-reconstruction.md)
