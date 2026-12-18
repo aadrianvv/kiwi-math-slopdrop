@@ -1434,3 +1434,5 @@
 - [Aldous–Brightwell common-antichain reduction](discrete/aldous-brightwell-common-antichain-equivalence.md): maximum coincident size and common-antichain size agree at scale (n^{1/3}); existence of the remaining limit is open.
 
 - [Sharp discrete slicing without central symmetry](geometry/discrete-slicing-centered-nonsymmetric-sharp.md): extends R193 to all centroid-zero full-span bodies in every codimension.
+
+- [The optimal online spanning-tree cost](probability/aldous-angel-berestycki-online-mst-optimal-limit.md): proves convergence and equality of the random-order and Poisson limits, with a finite control problem that determines the common constant to arbitrary accuracy.
