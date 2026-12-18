@@ -2521,3 +2521,5 @@
 - [All automorphisms of the standard Young-tableau tree](algebra/worley-young-tableau-tree-sibling-rigidity.md): unconditional sibling rigidity, closing Worley's corrected automorphism question; global rank-census injectivity remains open.
 
 - [Regular-parabolic nonuniqueness for Ghomi's nonconvex Minkowski problem](geometry/ghomi-nonconvex-minkowski-regular-parabolic-fibers.md): in every genus, continuum many noncongruent embeddings share pointwise Gauss, curvature and area data, using changes wholly in negative curvature. Companion to the same Ghomi problem.
+
+- [Sharp order for Lyons's toroidal cotree cycle core](probability/lyons-torus-cotree-cycle-core-sharp-order.md): expected size has order n^(5/4), with uniform exponential upper tails and a nondegenerate lower scale. The single asymptotic constant remains open.
