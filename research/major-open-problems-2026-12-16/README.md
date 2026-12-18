@@ -2260,3 +2260,5 @@
 - [Meyer's best projection-to-section ratio](geometry/meyer-bounded-projection-ratio-polynomial-order.md): a universal square-root upper bound and deterministic lower examples within a logarithmic factor in dimensions that are powers of two. This rules out a dimension-free bound and establishes the sharp limsup polynomial exponent; exact order remains open.
 
 - [The three-dimensional cross-covariogram with Dini curvature](geometry/bianchi-three-dimensional-cross-covariogram-dini.md): uniqueness of two unrelated smooth factors up to the exact associates. Companion to the planar theorem; not bare C²+ or the ordinary one-body problem.
+
+- [When signed doubling costs nothing](additive-combinatorics/bajnok-matzke-signed-doubling-equality.md): an exact equality criterion in every finite abelian group, closing the signed-doubling case in arbitrary elementary rank and giving the sharp exceptional count there. Does not determine the larger signed minimum when equality fails.
