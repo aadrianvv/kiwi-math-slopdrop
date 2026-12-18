@@ -3037,3 +3037,5 @@
 - **Exact Dirichlet heat-trace remainder on every Euclidean simplex.** The normalized remainder has one sign at all times and its sharp exponent is the squared shortest generalized billiard length divided by four, computable by finitely many enclosing balls. General-polytopal sharpness and Neumann are not asserted; prior and convention caveats are explicit. [Manuscript](analysis/mardby-rowlett-dirichlet-simplex-sharp-heat-trace.md)
 
 - **Bianchi–Gruber exterior-viewpoint rigidity without regularity.** If the axially symmetric visual cones of a convex body occur along sequences tending to infinity in every direction, the body is an ellipsoid. This settles the explicitly posed all-exterior variant; the original single bounded shell is left open. [Manuscript](geometry/bianchi-gruber-distant-axial-visual-cones.md)
+
+- **Kadets–Kadets’ c₀ convexity question is false.** A bounded Borel function with pointwise finite support has an exact V-shaped norm-limit set of tagged Riemann sums and the full triangle as its weak sequential limit set. The midpoint exclusion is uniform even without a mesh bound. [Manuscript](analysis/kadets-c0-nonconvex-riemann-limit-set.md)
