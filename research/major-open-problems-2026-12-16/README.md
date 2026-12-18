@@ -2250,3 +2250,5 @@
 - [Brownian CRT cover-time moments with only offspring variance](probability/acmm-crt-cover-moments-finite-variance.md): all cover and cover-and-return moments converge under finite variance, resolving ACMM Problem 3 via a fringe-height entropy bound.
 
 - [Aldous's exact critical-tree excursion density](probability/aldous-critical-excursion-sharp-density.md): the density is asymptotic to four divided by offspring variance times the inverse square, correcting the coefficient in the 1991 conjecture for all finite-variance critical laws. Companion to the cover-and-return package.
+
+- [The critical additive-walk iterated-logarithm law](probability/asselah-okada-schapira-sousi-critical-tail-lil.md): exact almost-sure limsup and a uniform moderate-tail rate for all finite-range critical additive models; classical one- and two-walk cases credited, no larger localization-scale tail claimed.
