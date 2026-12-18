@@ -2591,3 +2591,6 @@
 - **Welsh’s prescribed base counts on a quadratic scale.** Every admissible count is realized when the number of elements is at least 12 times the square of the smaller rank. The unrestricted conjecture remains open. [Manuscript](matroids/welsh-prescribed-matroid-bases-quadratic-rank.md)
 
 - **Bishop’s Brownian crossing sets.** For every pair of complementary domains the whole shared frontier has upper box dimension at most 3/4 and admits a single rectifiable carrier. [Manuscript](probability/bishop-brownian-crossing-sets-rectifiable.md)
+
+- **Exact probabilities and shapes of many-sided Poisson line cells.** A sharp equivalent for the typical and zero cells under positive C¹ anisotropy, including a rigorous proof of the predicted planar isotropic shape. [Manuscript](probability/bonnet-calka-reitzner-many-sided-poisson-line-cells.md)
+- **Melzak’s shortest hull-approximating arcs, all convex bodies.** The leading curvature integral holds for every convex body in three dimensions, including nonsmooth boundaries. [Full manuscript](geometry/melzak-convex-hull-arc-all-convex-bodies.md)
