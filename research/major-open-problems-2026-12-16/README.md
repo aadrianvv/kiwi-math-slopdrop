@@ -2738,3 +2738,5 @@
 - **Cowen–MacCluer companion: only the disk among bounded symmetric domains.** The bidisk fails by a diagonal-collapse argument; retracts extend the obstruction to every bounded symmetric domain of complex dimension at least two. [Manuscript](analysis/cowen-maccluer-bounded-symmetric-domain-no-universal-hilbert-space.md)
 
 - **Propp’s Aztec rectangle matchings (1999, Problem 29).** Exact counts for both nonbipartite families: a determinant of half the colour excess for full rectangles, and a scalar coefficient formula for the central hole. [Manuscript](combinatorics/propp-aztec-rectangles-extra-edges-exact.md)
+
+- **Van der Laan’s nine-period conjecture (2011).** The work/repair cycle WWRWRWRWR maximizes the expected long-run reward even among all aperiodic open-loop policies. A balanced-gap formula gives the optimum at every frequency for every pair of transition parameters in this model. [Manuscript](probability/van-der-laan-work-repair-periodic-optimality.md)
