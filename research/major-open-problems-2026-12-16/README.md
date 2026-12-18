@@ -1845,3 +1845,5 @@
 - [Uncapped matching and TSP recursions in subunit pseudo-dimension](probability/aldous-bandyopadhyay-matching-tsp-endogeny.md): existence, uniqueness and endogeny for all order statistics and (0<q<1), the outstanding range of Aldous–Bandyopadhyay Open Problems 63–64. Results for larger and unit pseudo-dimension are credited; no finite-TSP theorem claimed.
 
 - [Small-height unrestricted Newton resistance](analysis/newton-resistance-small-height-cubic-gap.md): sharp curvature coefficient for all smooth convex cross-sections, and a [cubic-order loss of parallel-profile restrictions](analysis/newton-resistance-parallel-profile-cubic-gap.md) in every dimension. Qualitative symmetry-breaking is prior; not a full optimizer classification.
+
+- [Optimal record duration for general decreasing rank utility](probability/kurushima-ano-record-rank-utility-duration.md): exact full- and no-information cutoff rules and their limits answer the 2013 extension, including general top-rank shelf lives. The top-two result is credited, not counted as new.
