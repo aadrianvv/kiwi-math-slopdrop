@@ -2750,3 +2750,5 @@
 - **Melzak’s diametral-midpoint simplex (1968, Problem 7).** Every planar constant-width body admits the requested triangle strictly inside it. In every dimension at least three, even real-analytic positive-curvature bodies can fail to admit such a simplex in the closed body. This is the simplex clause of CFG A27; the separate midpoint-diameter question is credited to Dutkevich. [Manuscript](geometry/melzak-diametral-midpoint-simplex-dimension-cutoff.md)
 
 - **Feldman’s Hardy–Bergman counting converse is false (1999, Question 3).** A one-half Hölder holomorphic surjection of the disk onto itself has a compact counting-measure embedding but a derivative that is not a Hardy-to-Bergman multiplier. [Manuscript](analysis/feldman-hardy-bergman-counting-converse-counterexample.md)
+
+- **Propp’s Kasteleyn Gram determinants (1999, Problems 26–27).** Explicit excess-size determinants cover all honeycomb hexagons and Aztec rectangles. The fool’s-diamond Gram operator identifies with a classical checkerboard spectrum, proving that the printed sequence is the positive square root of the determinant. [Manuscript](combinatorics/propp-honeycomb-aztec-gram-determinants.md)
