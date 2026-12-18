@@ -1298,3 +1298,5 @@
 
 - [Aldous–Yu shortest Euler excursion on the hypercube](probability/aldous-yu-hypercube-shortest-euler-excursion.md): independently checked Poisson(1) number of two-step excursions and exact two-point logarithmic limit. The fixed-dimensional torus conjecture is separate.
 - [B-regular Dirichlet points need not be locally B-regular](analysis/armitage-sadi-boundary-regularity-nonlocal.md): independently checked planar simply connected counterexample at one boundary point, answering Sadi's §6 converse question.
+
+- [Local limits of Euler successor fields and the torus bounded-versus-diverging law](probability/aldous-yu-euler-successor-local-limits.md): independently checked harmonic-Dirichlet boundary criterion and joint excursion limit with infinity allowed. The torus mesoscopic and volume-scale conjectures remain open.
