@@ -2910,3 +2910,6 @@
 
 - **Brown's coset-poset question for split and twisted E6.** Extends the building argument to these types via finite Weyl-class certificates. [Manuscript](algebra/brown-coset-poset-split-twisted-e6.md)
 - **Herburt's radial-mean section question.** A body and its section can order two interior points oppositely, including for the original exponent one. [Manuscript](geometry/herburt-radial-mean-section-order-reversal.md)
+
+- **Near-origin nonexistence for Kruk's local edge optimum.** Smooth or positive-onset-slope data can preclude the optimum on every interval from the origin. [Manuscript](probability/kruk-locally-edge-minimal-fluid-nonexistence-at-origin.md)
+- **Moszyńska's optimal-isometry selectors.** Among finite support-function metrics, precisely the quadratic exponent admits an equivariant associated selector in dimension at least two. [Manuscript](geometry/moszynska-optimal-isometry-no-lp-selector.md)
