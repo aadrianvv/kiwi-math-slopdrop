@@ -1564,3 +1564,5 @@
 - [Gardner finite hyperplane X-rays](geometry/gardner-finite-hyperplane-xrays-nonuniqueness.md): no finite set determines smooth strictly positively curved bodies in dimensions at least three, even with central symmetry; exact isoprofile families. This concerns plane/hyperplane section volumes, not ordinary chord X-rays.
 
 - [Bulj’s homogeneous multiplier questions](analysis/bulj-homogeneous-multipliers-all-nonconstant-phases.md): exact joint dependence on p and the oscillation for every nonconstant real smooth phase; this answers the two later residual questions, not a new refutation of Maz’ya’s older bound.
+
+- [Reflectionless measures and nonpolar defects](analysis/critical-reflectionless-nonpolar-defect.md): a finite-energy absolutely continuous probability with vanishing principal values almost everywhere for its own measure but a nonpolar first-variation defect. Refutes the compact-polar formulation.
