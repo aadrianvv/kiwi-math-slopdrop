@@ -1,0 +1,60 @@
+# Exact splitting criterion for common ideal-lattice tiles
+
+Research manuscript; independently checked within the project. A finite-family solution on ideal lattices to the commensurable multi-lattice question; no single tile for a countable dense family of rotations is asserted.
+
+**Main conclusions.**
+
+1. Let \(K\) be a number field with monogenic ring of integers. Every finite collection of nonzero fractional ideals of \(K\) of the same norm, embedded by the same Minkowski map, has a common exact Borel fundamental domain in the ambient Euclidean space, a bounded finite union of translated half-open parallelepipeds.
+2. More generally, for **any Galois number field \(K/\mathbb Q\)**, this universal property for finite equal-norm ideal families holds **if and only if** for every rational prime \(p\),
+\[
+  r_p\le p^{f_p}+1,
+\tag{1}
+\]
+where \(r_p\) is the number of distinct prime ideals over \(p\) and \(f_p\) is their common residue degree. If (1) fails there is even a finite family of equal-norm integral ideals with no common almost-fundamental domain, with or without a measurability assumption on the set itself (under the usual null-exception definition).
+3. In particular every finite collection of pairwise commensurable rotated copies of \(\mathbb Z^2\), or of the equilateral triangular lattice, has such a common bounded exact tile, with no restriction on the number of rotations. In fact the same holds for commensurable rotations of a lattice obtained from any fractional ideal of an imaginary quadratic maximal order.
+
+These answer exact scopes of [Kolountzakis (1997), *Multi-lattice tiles*, §§0.3 and 3.1](https://eigen-space.org/ps/multi.pdf), which asks about finite selected rotations and commensurable collections. His direct-dual-sum theorem is not the commensurable case. [Jackson–Mauldin (2002)](https://pmc.ncbi.nlm.nih.gov/articles/PMC138533/) solve the set-theoretic simultaneous rotations problem for the square lattice; their set is not asserted measurable or bounded. Restricting it to the sum lattice of any finite commensurable selection and using the lift in §1 already gives a bounded exact Borel common fundamental domain in that square case. Thus the square existence assertion is a consequence of their theorem; only the explicit algebraic construction is distinct here. Their [survey, Theorem 2.11](https://sites.cos.unt.edu/~mauldin/papers/no122.pdf) also proves set-theoretic existence for certain rational rectangular lattices. [Grepstad–Kolountzakis](https://arxiv.org/abs/2507.00604) solve all pairs of equal-volume lattices, and [Loukaki–Spyridakis, 2026, Theorems A–B](https://arxiv.org/pdf/2606.14319) classify all triples in the commensurable case. No identified primary statement gives the ideal-family classification below. This is separate from the “finite Steinhaus problem” with a *finite point pattern* in place of a lattice.
+
+The polynomial ingredient is an elementary Chinese-remainder form of the ideas behind [Niederreiter’s digital constructions](https://dml.cz/handle/10338.dmlcz/128322) (see also [Kritzer–Niederreiter](https://arxiv.org/abs/1312.5855)) and [Tezuka’s weighted digit-box viewpoint](https://www.sciencedirect.com/science/article/pii/S0885064X13000149); for the infinity coordinate and the strength-two orthogonal-array obstruction compare [Bush (1952)](https://doi.org/10.1214/aoms/1177729387). No novelty is claimed for those ingredients. The proposed new transfer identifies the successive ideal-quotient sets with digit trees, yielding a single common transversal for the ideal lattices and giving an exact splitting criterion in the Galois case. A targeted search for common fundamental domains of equal-norm ideals, commensurable rotations, and this number-field criterion did not locate an earlier exact statement.
+
+## 1. A finite sufficient local criterion
+
+Let \(\mathcal O=\mathcal O_K\) and \(I_1,\ldots,I_t\) be nonzero fractional ideals of the same norm. Set \(L=\sum I_i\), \(J=\bigcap I_i\). For each nonzero prime ideal \(\mathfrak p\) let
+\[
+ a_{i,\mathfrak p}=v_{\mathfrak p}(I_i)-v_{\mathfrak p}(L),\qquad
+ D_{\mathfrak p}=v_{\mathfrak p}(J)-v_{\mathfrak p}(L)=\max_i a_{i,\mathfrak p}.
+\]
+Only finitely many \(\mathfrak p\) are active, meaning \(D_{\mathfrak p}>0\). For \(\mathfrak p\mid p\) write \(|\mathcal O/\mathfrak p|=p^{f_{\mathfrak p}}\). The following sufficient condition is imposed separately at each rational prime \(p\) with an active slot:
+
+* Choose a positive integer \(g\) dividing every active \(f_{\mathfrak p}\).
+* For all active slots assign distinct monic irreducible polynomials \(Q_{\mathfrak p}\) over \(\mathbb F_{p^g}\) with degrees \(f_{\mathfrak p}/g\). At most one slot of degree \(f_{\mathfrak p}/g=1\) may instead be assigned to infinity.
+
+The assignment is independent of \(i\). Under this local condition there is a bounded common exact tile.
+
+To prove it, use the ordinary ideal CRT and \(\mathfrak p\)-adic valuations:
+\[
+ L/J\ \cong\ \prod_{\mathfrak p\text{ active}}L/\mathfrak p^{D_{\mathfrak p}}L.
+\tag{2}
+\]
+For each \(i\), its quotient \(L/I_i\) on the right is obtained by reducing the slot at \(\mathfrak p\) to \(L/\mathfrak p^{a_{i,\mathfrak p}}L\). For completeness, \(J=L\prod\mathfrak p^{D_{\mathfrak p}}\), with comaximal factors, so module CRT gives (2); the same statement for \(I_i\) commutes with reductions. At each successive level \(a\) the projection to level \(a-1\) has \(p^{f_{\mathfrak p}}\) elements per fiber, because \(L\) is an invertible fractional ideal and \([L:\mathfrak p^aL]=N(\mathfrak p)^a\). This uses the absolute ideal norm, and remains true with ramification. Equal ideal norms imply that the integers
+\[
+ M_p=\sum_{\mathfrak p\mid p}\frac{f_{\mathfrak p}}g\,a_{i,\mathfrak p}
+\tag{3}
+\]
+do not depend on \(i\): the \(p\)-part of \([L:I_i]=N(I_i)/N(L)\) is \(p^{gM_p}\).
+
+Fix \(p\), set \(q=p^g\), \(M=M_p\), and use the \(q^M\) polynomials \(B(X)\in\mathbb F_q[X]\) of degree \(<M\) as candidate points. At a finite slot assign to \(B\) its residue modulo \(Q_{\mathfrak p}^{D_{\mathfrak p}}\). Identify the full nested residue system \(\mathbb F_q[X]/Q_{\mathfrak p}^{a}\) with that of \(L/\mathfrak p^a L\) by bijections commuting with projection at every level: start with the singleton at level zero and choose a bijection in each fiber between the next sets of \(q^{f_{\mathfrak p}/g}=p^{f_{\mathfrak p}}\) children. These are **bijections of sets with projections, not claimed group isomorphisms**. At the optional infinity slot use the highest \(D_{\mathfrak p}\) coefficients of \(B\), in descending degree order, using zero coefficients when necessary; each lower projection reads the indicated initial segment. This is again a nested system of the correct fiber size. Here \(D_{\mathfrak p}\le M\) for the infinity slot, because some \(i\) realizes this slot's maximum in (3).
+
+For any particular \(I_i\) the candidate coordinates map bijectively to its quotient on the \(p\)-slots. If two candidates agree there, their polynomial difference is divisible by the product of the indicated finite prime-polynomial powers. This product has degree \(M-a_\infty\), with \(a_\infty=0\) if there is no infinity slot. Agreement in the infinity slot says the difference has degree less than \(M-a_\infty\). Thus they agree identically, and injectivity gives bijectivity by (3). In particular the full candidate points are distinct even before projecting to any \(I_i\). Multiply the common choices across rational primes to get a common transversal of all \(I_i/J\) inside \(L/J\).
+
+Lifting one point of \(L\) from each chosen class gives a common transversal \(T\) inside \(L\) for the \(I_i\). Under the fixed Minkowski embedding each fractional ideal is a full-rank lattice, and norms are proportional to their covolumes. Let \(P\) be the standard bounded half-open parallelepiped for \(L\). The disjoint union \(T+P\) is then an exact common fundamental domain by the unique \(P\)-coordinate, and is Borel. Conversely, any exact common domain meets each translate of the lattice \(L\) in a common transversal of the ideal coset partitions there, after translation. The same implication from a common **almost**-domain follows by choosing a translate class \(x+L\) avoiding the countable union of the translates by \(L\) of the exceptional null sets, so that every coset of every \(I_i\) in \(x+L\) has its required point.
+
+## 2. Consequences and the sharp Galois obstruction
+
+If \(\mathcal O=\mathbb Z[\alpha]\), with minimal polynomial \(m_\alpha\), then modulo each rational \(p\) we have \(\mathcal O/p\mathcal O=\mathbb F_p[X]/(\overline m_\alpha)\). Distinct primes over \(p\) correspond to distinct monic irreducible factors of \(\overline m_\alpha\) because maximal ideals of this finite quotient pull back to the primes over \(p\); their degrees are the residue degrees, regardless of possible repeated factors. Assign these same factors at \(g=1\) to satisfy the condition of §1. This proves Conclusion 1.
+
+Suppose \(K/\mathbb Q\) is Galois. Every rational \(p\) has common residue degree \(f_p\) across its prime slots. Thus with \(g=f_p\) all active slots have degree one in the polynomial construction. The \(p^{f_p}\) finite linear polynomials and the one infinity slot suffice whenever (1) holds.
+
+For necessity, suppose some rational prime has \(r>q+1\) distinct prime factors of common residue cardinality \(q=p^{f_p}\). For each unordered pair choose the integral ideal \(I_{ab}=\mathfrak p_a\mathfrak p_b\), of norm \(q^2\). Their sum is \(\mathcal O\), and their intersection \(J\) is the product of the \(r\) distinct primes. On \(\mathcal O/J\cong\prod_{j=1}^r\mathcal O/\mathfrak p_j\), the quotient by \(I_{ab}/J\) simply reads coordinates \(a,b\). A common transversal would therefore consist of \(q^2\) rows whose projections on each pair of columns cover every ordered pair of symbols exactly once. For each individual column, the functions on these rows depending only on that column and of mean zero form a \((q-1)\)-dimensional subspace orthogonal to constants. Two different column subspaces are orthogonal because their two columns are jointly uniform. Thus \(r(q-1)\le q^2-1\), a contradiction to \(r>q+1\). This is the classical strength-two, index-one orthogonal-array bound, now as an obstruction for these ideal families, and by the converse in §1 it rules out an almost-domain as well. This proves Conclusion 2. The same obstruction is valid whenever a single rational prime has more than \(p^f+1\) prime factors of one specified residue degree \(f\), even without Galois symmetry, by using only those prime factors. In the Galois criterion only primes \(p\le [K:\mathbb Q]-2\) need to be checked since \(r_p\le[K:\mathbb Q]\) and \(p^{f_p}+1\ge p+1\). For a concrete obstruction take \(K=\mathbb Q(\sqrt{17},\sqrt{41})\). Both radicands are \(1\pmod8\), so they are squares in \(\mathbb Q_2\), and \(2\) splits completely in this biquadratic field. Its four distinct primes over \(2\) have residue cardinality \(2\); their six pair products are norm-four integral ideals with no common almost-fundamental domain.
+
+Finally any imaginary quadratic field is Galois with \(r_p\le2\). If a rotation of its fixed ideal lattice is commensurable with the original, its complex multiplication scalar sends the rational span \(K\) of that ideal onto \(K\), so is itself in \(K\); conversely any nonzero scalar in this field gives commensurable fractional ideals. A rotation scalar has absolute value one, so the rotated ideal has the same norm/covolume. A finite pairwise commensurable family can first undo one common global rotation. In particular \(K=\mathbb Q(i)\) gives the square lattice and \(K=\mathbb Q(\sqrt{-3})\) the triangular lattice. In the split-prime two-slot case the construction can be seen directly by matching a string of base-\(p\) digits in one slot with its reversal in the other: the two complementary valuation cuts always read disjoint parts covering the whole input string. This proves Conclusion 3.
