@@ -2067,3 +2067,5 @@
 - [Russell’s motivating complete-intersection example](algebraic-geometry/russell-cubic-line-complete-intersection.md) (unranked): an explicit application of Murthy’s prior bundle theorem with the affine Serre construction; also a separate correction to the global regularity parenthesis. Not a general answer.
 
 - [Bruss–Louchard’s growing-target secretary problem](probability/bruss-louchard-all-top-growing-exact-asymptotic.md): exact first-order optimal success on every growing scale, with a continuous computable coefficient and a single sparse limiting control equation. The finite threshold and fixed-k results of Vanderbei are credited.
+
+- [Ben Yaacov’s nondiscrete-uniform-distance question](topology/ben-yaacov-roelcke-nondiscrete-no-transitive-actions.md): a connected Roelcke-precompact Polish counterexample for part (ii), by a general countable-product criterion for complete transitive isometric spaces. Part (i) is not claimed.
