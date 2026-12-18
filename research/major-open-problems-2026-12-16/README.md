@@ -2409,3 +2409,5 @@
 - [Belardo–Cioabă–Koolen–Wang paired-cycle question](combinatorics/belardo-signed-cycle-bouquet-minimum.md): complete minimum-radius signing rules for common-hub bouquets, a tree-backbone extension, and an exact cactus obstruction under broader gluing.
 
 - [Canonical similarity for inner-generated Bergman invariant subspaces](analysis/zhu-bergman-inner-generated-canonical-similarity.md), including the finite-atomic support classification and rigidity of all intertwiners in this class.
+
+- [The first Hirsch length with nonunique purely nonabelian decompositions](algebra/baumslag-purely-nonabelian-minimal-hirsch-nonuniqueness.md), a separate sharp-threshold result in the nilpotent factorization project. The older qualitative negative implication is credited.
