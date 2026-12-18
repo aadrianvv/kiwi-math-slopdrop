@@ -2748,3 +2748,5 @@
 - **Propp’s honeycomb hexagons (1999, Problem 28).** Exact counts for arbitrary side lengths reduce to a boundary pairing of size only the colour excess. Both outer-boundary conventions in the original description are covered and distinguished by the printed 5,187 specimen. [Manuscript](combinatorics/propp-honeycomb-hexagon-extra-edges-exact.md)
 
 - **Melzak’s diametral-midpoint simplex (1968, Problem 7).** Every planar constant-width body admits the requested triangle strictly inside it. In every dimension at least three, even real-analytic positive-curvature bodies can fail to admit such a simplex in the closed body. This is the simplex clause of CFG A27; the separate midpoint-diameter question is credited to Dutkevich. [Manuscript](geometry/melzak-diametral-midpoint-simplex-dimension-cutoff.md)
+
+- **Feldman’s Hardy–Bergman counting converse is false (1999, Question 3).** A one-half Hölder holomorphic surjection of the disk onto itself has a compact counting-measure embedding but a derivative that is not a Hardy-to-Bergman multiplier. [Manuscript](analysis/feldman-hardy-bergman-counting-converse-counterexample.md)
