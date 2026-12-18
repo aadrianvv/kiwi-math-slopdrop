@@ -1790,3 +1790,5 @@
 - [Arbitrary nested convex bodies](geometry/melzak-star-body-random-sections-convex-pairs.md) and [the strict gap for random lines](geometry/melzak-star-body-random-line-strict-gap.md): the Melzak section threshold extends beyond spheres, but the elementary bound is strictly nonsharp in probe dimension one.
 
 - [Averaged graph-cover extremality](combinatorics/watanabe-average-cover-bethe-type-equivalence.md), [the all-splits theorem](combinatorics/watanabe-average-cover-all-splits.md), and [the matching reduction](combinatorics/watanabe-matching-cover-mean-and-reduction.md): exact local-type comparisons and a fixed matching/perfect equivalence. General fixed covers remain open.
+
+- [Hedenmalm’s Dirichlet-symbol exponential integral](analysis/hedenmalm-dirichlet-symbol-exponential-growth.md): exact bounded, critical, and power-growth phases for explicit symbols, plus two equal-variance symbols with opposite boundedness. No universal optimum.
