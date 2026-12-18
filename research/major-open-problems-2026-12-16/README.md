@@ -2017,3 +2017,5 @@
 
 - [Downarowicz–Ye’s uniform-rigidity question](dynamics/downarowicz-ye-uniformly-rigid-transitive-or-periodic.md): a nonminimal transitive homeomorphism with every point forward transitive or periodic is uniformly rigid, by aligned odometer frames and summable ramp errors. This construction does not assert total transitivity or mixing.
   - [Topologically mixing transitive-or-periodic homeomorphism](dynamics/downarowicz-ye-topologically-mixing-transitive-or-periodic.md): a separate suspension with integer closed-orbit periods gives mixing and every nonperiodic point forward transitive, answering the strongest clause of the positive-time question.
+
+- [Tanner’s equal-intersection shell comparison](geometry/tanner-equal-intersection-shell-caps.md): the entire planar conjecture (indeed all regular polygon comparisons, also in curved disks) and the higher-dimensional disjoint-reference-cap range, without competitor centering. Higher-dimensional overlap remains open here.
