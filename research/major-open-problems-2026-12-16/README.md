@@ -1753,3 +1753,5 @@
 - **Reznick polygon companion.** Every convex even lattice polygon with at least four extreme vertices has its whole lattice set mediated. With the triangle classification this covers all planar polygons. [Manuscript](algebra/reznick-planar-mediated-all-polygons.md)
 
 - **The Bušić–Gupta–Mairesse bipartite matching conjecture.** Both FIFO and item-uniform Random have maximal stability for arbitrary correlated i.i.d. arrival pairs, exactly at the strict Hall inequalities; stationary buffer sizes have an exponential moment. [Manuscript](probability/busic-gupta-mairesse-fifo-random-maximal-stability.md)
+
+- **Krause’s multifrequency Carleson growth problem.** A packet obstruction rules out all subpolynomial bounds away from 2; the common-grid $L^2$ norm has sharp logarithmic order when the common denominator is comparable to the number of frequencies. No unrestricted logarithmic upper bound is claimed. [Manuscript](analysis/krause-multifrequency-carleson-grid-sharp.md)
