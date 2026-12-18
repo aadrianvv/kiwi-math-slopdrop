@@ -1334,3 +1334,5 @@
 
 - [Gaussian polynomial unlinking for one-sided separable inputs](probability/gaussian-unlinking-separable-radial.md): unrestricted second polynomial, including a [nonseparable dominant-ray companion](probability/gaussian-unlinking-dominant-rays.md).
 - [Larman’s convex-body skeleton problem](geometry/larman-skeleton-smooth-cap-conical-corner.md): smooth normal caps and conical corners, with locally finite graph embeddings or simultaneous simplex skeleta under their stated hypotheses.
+
+- [The exact abelian permutation-stability degree](algebra/becker-mosheiff-exact-abelian-stability-degree.md): for finitely generated abelian groups of rank r the degree is max(1,r), closing the Becker–Mosheiff exponent gap; the rank-at-least-two repair bound retains a logarithmic factor.
