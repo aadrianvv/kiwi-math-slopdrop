@@ -2631,3 +2631,5 @@
 
 - **Exact drifted Brownian hard-cap speed.** A radial oscillator derivative gives the first-passage conditioned velocity for every drift; it strictly increases with drift magnitude and always exceeds that magnitude. [Manuscript](probability/benjamini-berestycki-drifted-brownian-hard-cap-speed.md)
 - **Sharp circle graph counts.** Labelled and unlabelled counts have different explicit constants after normalizing by chord-diagram counts; the proof enumerates all representations of the typical split-prime decorated core. [Manuscript](combinatorics/circle-graph-enumeration-sharp.md)
+
+- **Bedford–Whitaker’s block-nullity question.** A positive semidefinite Paley tensor refutes the proposed nullity, already at three blocks of size three; the maximal square-array nullity fraction has sharp upper limit one half. [Manuscript](algebra/bedford-whitaker-block-nullity-paley-sharp.md)
