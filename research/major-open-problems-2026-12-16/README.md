@@ -3025,3 +3025,5 @@
 - **Perfect variation does not determine Pettis differentiability from the range.** Answers Rodríguez–Piazza and Romero–Moreno's question negatively: same actual vector range and same Lebesgue measure algebra, one Pettis derivative and one without. [Manuscript](analysis/rodriguez-piazza-romero-perfect-vector-measure-pettis-counterexample.md)
 
 - **Roggenkamp’s torsion Grothendieck group.** Gives the Cohn-localization exact sequence and a necessary and sufficient fraction-matrix test for Kourovka 1973 Problem 4.56(a). Separates the false literal kernel equality in (b) from classical Bass abstract cancellation and proves boundary-rank sharpness. [Manuscript](algebra/roggenkamp-kourovka-torsion-grothendieck-localization.md)
+
+  **Radon strengthening:** both variation probabilities can be completed compact Radon measures and the identical actual range can be convex and norm compact. [Companion proof](analysis/rodriguez-piazza-romero-pettis-counterexample-radon.md)
