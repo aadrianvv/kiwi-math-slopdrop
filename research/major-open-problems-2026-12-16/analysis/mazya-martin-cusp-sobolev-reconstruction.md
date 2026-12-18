@@ -1,0 +1,55 @@
+# Sobolev reconstruction at the split rotational cusp
+
+This companion uses the proof and notation of the [rotational-cusp Martin clock theorem](mazya-martin-boundary-rotational-cusp-clock.md). Assume its hypotheses, \(\mathcal I<\infty\), and global rotational symmetry, as in [Maz’ya’s 1977 announcement, Theorem 3, pp.29–30](https://www.mathnet.ru/eng/dan40320). Let \(z=(x,y)\) denote the physical meridian coordinates, with cylindrical radius \(x>0\), and \(W(z)=x^{(n-2)/2}\). Let \(g_0\) be the meridian Green kernel after the cylindrical conjugation, and fix an interior meridian point \(z_0\); write
+\[
+    m_0(z\mid z_0)=\lim_{\zeta\to O}\frac{g_0(\zeta,z)}{g_0(\zeta,z_0)}.
+\]
+The angular-average case of the main theorem gives this limit, with \(m_0(z_0\mid z_0)=1\).
+
+**Theorem.** For every real \(\ell\) and \(F\in H^\ell(S^{n-2})\), there is a unique harmonic function \(u_F\) on \(\Omega\) vanishing continuously on \(\partial\Omega\setminus\{O\}\) such that
+\[
+ \left\|\,\frac{W(z) u_F(z,\cdot)}{m_0(z\mid z_0)}-F\,\right\|_{H^\ell(S^{n-2})}\ \longrightarrow\ 0
+ \quad (z\to O).
+ \tag{1}
+\]
+The convergence includes points arbitrarily close to either lateral wall. The construction is the angular Martin kernel pairing. This is the Sobolev-normalized reconstruction stated in the 1977 Theorem 3; we do not need the original intermediate detailed meridian Green inequalities.
+
+## 1. Uniform modal comparison near the tip
+
+Write \(s\) for the straight-strip axial coordinate, \(t\in(-1,1)\) for its transverse coordinate, \(a(s,t)\asymp f(s)\) for the clock coefficient, and \(\nu=(n-2)(n-4)/4\). The angular Laplace eigenvalues are \(\lambda_j=j(j+n-3)\). In the rotational domain the \(j\)-th angular Green coefficient takes the form \(g_j(z,z')/(W(z)W(z'))\), up to a common normalization of surface measure, where on each tail \(g_j\) is the Dirichlet meridian Green function for \(-\Delta+(\nu+\lambda_j)a\) in strip coordinates. Indeed separation of angular Brownian motion inserts the multiplier \(e^{-\lambda_j A/2}\) in the meridian kernel, and cylindrical conjugation inserts \(e^{-\nu A/2}\). This identifies the positive minimal Dirichlet kernel even if the original meridian elsewhere reaches the axis: first exclude \(x\le\delta\), where the conjugation is regular; increase the domains to the meridian interior, using that the axis is polar to the original Brownian motion for \(n\ge3\). The conformal planar change gives exactly the scalar Green kernel for the displayed potential, since the dilation cancels the delta mass factor.
+
+Fix an angular mode \(j\). For a cutoff \(b\) sufficiently deep, let \(V_b=\{s>b\}\) be the rotational tail with its extra Dirichlet cap. As \(b\to\infty\), both potentials \(\nu a\) and \((\nu+\lambda_j)a\) on \(V_b\) are bounded in absolute value by \(\varepsilon_b\to0\). Thus their Green functions on this tail are sandwiched between the flat Dirichlet half-strip Green functions with constant potentials \(+\varepsilon_b\) and \(-\varepsilon_b\) (take \(\varepsilon_b<\lambda_1^{\rm strip}=(\pi/2)^2\)). For \(z=(s',t')\) deep, let \(k=\lceil s'\rceil+1\), so \(k-s'\in[1,2]\). On the section \(s=k\), the flat comparison kernels have sine expansion
+\[
+ \sum_{r\ge1}\phi_r(t)\phi_r(t')
+   \frac{e^{-\sqrt{\lambda_r^{\rm strip}\pm\varepsilon_b}(k-s')}
+           -e^{-\sqrt{\lambda_r^{\rm strip}\pm\varepsilon_b}(k+s'-2b)}}
+        {2\sqrt{\lambda_r^{\rm strip}\pm\varepsilon_b}}.
+\]
+This converges uniformly after division by \(\phi(t)\phi(t')\), including as either transverse point approaches a wall, because \(|\phi_r|\le r\phi\) and the first longitudinal distance is at least one. The reflected term tends to zero uniformly as \(s'\to\infty\) for fixed \(b\). In the full flat strip the zero-potential Green function at longitudinal distances in \([1,2]\) is bounded below by \(c\phi(t)\phi(t')\): integrate the product heat kernel over a fixed finite time interval when the transverse Dirichlet heat kernel is bounded below by a constant times \(\phi(t)\phi(t')\). Consequently, on the section \(k\), the ratio of the two meridian kernels \(g_j^{V_b}/g_0^{V_b}\) differs from one by \(o_b(1)+o_{s'}(1)\), uniformly in \(t,t'\). Also \(g_0^{V_b}((k,t),z)\asymp\phi(t)\phi(t')\) with constants uniform for \(b\) large and \(s'\) sufficiently large.
+
+For an incoming meridian point \(\zeta\) deeper than \(k\), use first descent to \(k\) in the ground-state transform from the main proof. The ratio \(g_j^{V_b}(\zeta,z)/g_0^{V_b}(\zeta,z)\) is the average of the section ratio multiplied by \(e^{-\lambda_j A_k/2}\). The probability law for this average is proportional to the meridian weight
+\[
+ e^{-\nu A_k/2}\,g_0^{V_b}((k,T_{\tau_k}),z)/H(k,T_{\tau_k}).
+\]
+The terminal factor has uniformly bounded max/min ratio by the preceding estimates. The occupation and exponential-moment bounds of the clock proof therefore give \(\mathbb E A_k=O(\int_k^\infty f)=o(1)\) under this probability law, uniformly in the incoming point. Hence the same \(o_b(1)+o_{s'}(1)\) comparison holds for the ratio in the incoming Martin limit. It compares the \(j\)-th mode to the constant angular mode, using the same reference \(R=HD/W\) for both.
+
+Removing the cutoff \(b\) has negligible relative effect near \(O\). Indeed the cap correction in the main proof is now \(O_b(R(z))\), uniformly in incoming angle and in all \(z\) sufficiently deep. To see the rate, for the pole varying over cap \(b\) apply the representation at cap \(b+1\) to its Green function in \(z\), using symmetry. The two caps are separated, the Green data after division by the lateral factor \(\phi\) are uniformly bounded by local boundary estimates, and \(D(b+1,t)\) is bounded below. The cap correction from an incoming point divided by \(R\) is then \(O_b(R(z))\), by applying the representation again at cap \(b\). Division by the transverse factor there is harmless: the two-variable separated Green estimate at the cap endpoints gives decay by one boundary-distance factor in each relevant variable.
+
+Meanwhile the constant angular mode of the limiting Green function on \(V_b\) is bounded below by
+\[
+          c_b\,e^{\alpha s'}\phi(t')/W(z).
+ \tag{2}
+\]
+For incoming \(\zeta\) deeper than \(k\), the cap representation with \(g_0^{V_b}((k,t),z)\gtrsim \phi(t)\phi(t')\) gives this after dividing by \(H(\zeta)D(\zeta)W(z)\). The resulting expectation uses the reference meridian transform and \(D(k,t)\) bounded above uniformly in the tail, by the convergent-clock exponential moment bound. More explicitly, \(g_0^{V_b}((k,t),z)/(H(k,t)D(k,t)W(z))\gtrsim e^{\alpha k}\phi(t')/W(z)\) at the cap, so its reference-path average has the same lower bound. In contrast \(R(z)\lesssim e^{-\alpha s'}\phi(t')/W(z)\). The cap correction, including its \(j\)-th angular coefficient, is thus negligible relative to (2) uniformly over the cross-section. Taking \(z\to O\) and then \(b\to\infty\) proves that every fixed angular multiplier in the original domain tends to one.
+
+## 2. The boundary expansion, existence and uniqueness
+
+Use the raw Martin kernels \(k_\omega(z,\theta)\) with reference \(R\) as in the main theorem, and let \(k_0(z)\) denote their average over \(\omega\) in normalized spherical measure. Rotational invariance makes it independent of \(\theta\). Comparing the zero-mode Green limits at \(z,z_0\) gives exactly \(k_0(z)=C\,m_0(z\mid z_0)/W(z)\) for a fixed positive \(C\). For each fixed \(z\), the kernel \(k_\omega(z,\theta)/k_0(z)\) defines a positive rotation-invariant Markov operator \(\mathcal K_z\) on the sphere. Its eigenvalue on every degree \(j\) space is the corresponding modal ratio from §1. It has operator norm at most one on \(L^2\) by Jensen and invariance of spherical measure; since it is diagonal in angular degree it is also contractive on \(H^\ell\) for every real \(\ell\). The mode limits just proved and dominated convergence in the Sobolev spectral expansion give \(\mathcal K_z F\to F\) in \(H^\ell\).
+
+For distributional data define
+\[
+ u_F(z,\theta)=C^{-1}\left\langle F(\omega),k_\omega(z,\theta)\right\rangle_\omega ,
+\]
+using the normalized sphere pairing. The kernel is smooth in the incoming angle, locally uniformly for observation points in \(\Omega\), and all its incoming-angle derivatives vanish as the observation point approaches any smooth boundary patch away from \(O\). For these claims choose a fixed cap \(j_0\) deeper than a compact observation set or boundary patch and use its separated Green data in (5). Up to this cap the clock has all negative moments uniformly for incoming \(s\ge j_0+1\): after first reaching \(j_0+1/2\), the drifted axial motion must exit a fixed interior axial subinterval before reaching the cap, and the clock there is bounded below by a positive constant times that exit duration. The constant is uniform over transverse positions in that fixed slab, by (3), and the axial exit time has Gaussian-small short-time probabilities. Hölder and the uniformly bounded positive exponential clock moment for deep \(j_0\) transfer these negative moments to the reference law (7). Angular heat-kernel derivatives are bounded by powers of inverse clock time for small times, hence the same derivatives of (5), normalized by \(R\), are controlled by the sup norm of the adjusted cap data. For observation points tending to a compact smooth boundary patch away from \(O\), that norm tends to zero: apply local boundary estimates successively in the two variables in separated neighborhoods, to get the boundary-distance factor in the observation point as well as the factor \(\phi(t)\) at the cap endpoints. These estimates pass to the angular Martin limits by uniform higher derivative bounds and compactness on the sphere. Thus the distribution pairing is harmonic (one can pair the local mean-value identity) and has continuous zero values on the regular boundary. By construction its exact normalized profile is \(\mathcal K_z F\). This proves (1).
+
+For uniqueness, take the difference of two solutions, and project its angular dependence onto any one spherical harmonic of eigenvalue \(\lambda_j\). Its meridian coefficient \(v_j\) satisfies the original meridian equation with killing \(\lambda_j/x^2\ge0\), has zero data on the regular boundary, and \(v_j/k_0\to0\) as \(z\to O\) by (1). On the domain truncated by a deep cap, \(k_0\) is a positive supersolution for that killed meridian equation. The cap bound \(|v_j|\le\varepsilon k_0\) and the maximum principle yield the same bound throughout the truncated domain (take real and imaginary parts if needed). For \(j>0\) the coefficient vanishes on any interior points of the axis by smoothness of the original harmonic function and the zero mean of a nonconstant spherical harmonic; for \(j=0\) one can directly use the rotational average as a harmonic function on the full truncated domain, including its axis. Thus the axis does not create extra boundary data for comparison. Exhaust the domain and send \(\varepsilon\downarrow0\), proving that all harmonic coefficients vanish. This is the claimed uniqueness in the full Sobolev range.
