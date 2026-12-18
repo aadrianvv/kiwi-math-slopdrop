@@ -2462,3 +2462,5 @@
 - [Van Douwen's stiff subgroup and nonshrinking questions](algebra/van-douwen-stiff-subgroups-and-nonshrinking.md): exact scalar arithmetic criteria for stiffness, stiff/tiny/fat existence, and global nonshrinking in LCA groups. The known nice and prime Cantor groups and the classical recursion idea are credited. One topological algebra project.
 
 - [Aldous doubled-design congestion: Gaussian crossover and Gumbel extremes](probability/aldous-congestion-poisson-gaussian-gumbel-transition.md): exact all-optimum component and marginal profiles under actual linear-variance Poisson traffic, plus the two outer saturation times. Kriebel's qualitative construction and window upper bound are prior.
+
+- [Aldous entropy martingales at finite positive scaled mesh](probability/aldous-max-entropy-martingale-critical-lattice-phase.md): exact θ=T/N²∈(0,∞) path/value phase via the discrete-Gaussian theta equation. Together with the fine and coarse companions this covers every limiting mesh-to-time ratio, including continuous interpolation of the critical laws to the two earlier continuum diffusions. Same Aldous project.
