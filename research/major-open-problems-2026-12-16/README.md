@@ -2526,3 +2526,5 @@
 
 - [The critical angle for optimal play in the noiseless wedge](probability/deblassie-smits-tug-of-war-noiseless-critical-endpoint.md): the equality case also has infinite expected duration against every opponent.
 - [The separate critical angle for the prescribed distance strategies](probability/deblassie-smits-noiseless-distance-strategy-critical-mean.md): equality at π/3 has almost surely finite duration but infinite mean, and a sharp logarithmic clock-truncated mean.
+
+- [Exact cyclic comparison feasibility and noncyclic volume law](probability/vuksanovic-hildebrand-cyclic-probabilities-exact-complement.md): the 2021 Vuksanović–Hildebrand limit is log 2, the full noncyclic probability is asymptotic to 2^(1−n) with exponentially small relative error, and all input tuples have a spectral realizability test.
