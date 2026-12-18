@@ -1622,3 +1622,5 @@
 
 - [Sharp Freiman compression in every fixed order](number-theory/konyagin-lev-higher-orders-and-fixed-rank.md). Extends the eventual sharp interval and gives the sharp leading dependence on rank; same package as Konyagin–Lev.
 - [Sharp additive quantitative Menger stability](geometry/menger-sharp-additive-mobius-obstruction.md). A global O(√ε) bound, with a matching Euclidean Möbius obstruction in every d ≥ 3.
+
+- [Bazhba–Blanchet–Rhee–Zwart’s stationary Weibull queue conjecture](probability/bazhba-blanchet-rhee-zwart-weibull-stationary-queue.md). Exact logarithmic stationary tails for queue length and both waiting laws on the original GI/GI/d assumptions, including arithmetic gaps.
