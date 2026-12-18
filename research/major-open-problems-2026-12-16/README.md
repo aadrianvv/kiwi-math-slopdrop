@@ -1925,3 +1925,5 @@
 - [Lassak's maximum-area triangle perimeter conjecture](geometry/lassak-minkowski-maximal-triangle-perimeter.md): the sharp norm-perimeter lower bound is \(3\sqrt3\), via an exact simplex-cycle volume identity in arbitrary dimension.
 
 - [Exact random-transposition separation and strong stationary dual](probability/random-transpositions-separation-exact-subgroup-dual.md): full cycles uniquely minimize the continuous-time likelihood at every positive time, with an exact Gumbel profile and explicit optimal block-partition stopping rule; coupon-collector identity for holds at least one-half.
+
+- [Pseudo-triangulation Catalan wall crossing](geometry/pseudo-triangulations-signed-catalan-wall-crossing.md): signed Catalan invariant for every general-position planar point set, exact one-marked wheel transfer, and strict pointedness monotonicity for at most two interior sites and at accessible cells.
