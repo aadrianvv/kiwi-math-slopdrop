@@ -1980,3 +1980,5 @@
 - [Sharp discretization bias for the Holland–GRR extremum](analysis/holland-grr-second-order-discretization.md): the known leading limit has a positive exact second-order correction, improving the classical bounded error to order \(1/N\) in the unnormalized extremum.
 
 - [Leskelä’s Boolean hidden-chain version of Ross’s question](probability/leskela-ross-boolean-monotone-hidden-counterexample.md): a finite doubly stochastically monotone hidden chain and a Boolean readout give a strict stationary-workload reversal. The earlier unrestricted Ross counterexample is credited.
+
+- [The complete-intersection rate for random chords in every planar convex body](stochastic-geometry/sulanke-gates-complete-intersection-all-planar-bodies.md): an exact shape-dependent variational rate, with the disk uniquely maximizing it among all convex bodies. The old disk bounds and ordered-chain variational machinery are credited.
