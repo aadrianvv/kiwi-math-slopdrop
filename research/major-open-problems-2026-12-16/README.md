@@ -1444,3 +1444,6 @@
 - [Explicit bounds for the common online MST cost](probability/aldous-angel-berestycki-online-mst-explicit-bounds.md): companion giving a rigorous 1.5536388–2.1326575 bracket and the exact time-only Poisson threshold optimum.
 
 - [High-density first passage and geodesic hop counts](probability/budd-poisson-gilbert-high-density-hopcount.md): exact high-density Poisson–Gilbert constants and a negative answer to Budd's planar prediction of exactly two.
+
+- [Aldous–Towsner compactness and trace escape](probability/aldous-towsner-compactness-and-trace-escape.md): counterexample to normality in the published theorem, corrected compactness, and an exact spectral loss formula.
+- [Common complete metrics on approximating networks](probability/aldous-towsner-common-complete-metrics.md): Gromov–Prokhorov and stationary finite-dimensional convergence in a common space with a Polish Feller limit.
