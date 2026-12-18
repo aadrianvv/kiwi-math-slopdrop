@@ -2071,3 +2071,5 @@
 - [Ben Yaacov’s nondiscrete-uniform-distance question](topology/ben-yaacov-roelcke-nondiscrete-no-transitive-actions.md): a connected Roelcke-precompact Polish counterexample for part (ii), by a general countable-product criterion for complete transitive isometric spaces. Part (i) is not claimed.
 
 - [Labbé’s dusty Fleming–Viot conjecture, first assertion](probability/labbe-fleming-viot-dust-activation-criterion.md): a full two-tail criterion for first positive frequency, giving an explicit counterexample to the literal assertion and the sufficient hypothesis that repairs it. Does not decide the separate infinite-Eves assertion.
+
+- [Ghomi’s plank-invariant measure question](geometric-measure-theory/ghomi-plank-invariant-full-support-counterexample.md): a full-support absolutely continuous counterexample on a positively curved analytic nondisk, with the plank width below every body width and nontrivial common mass. Three-dimensional surface-area rigidity is not contradicted.
