@@ -3097,3 +3097,7 @@
 - **Equal-vector-chromatic homomorphisms of q-Kneser graphs.** Classifies the maps in the open strict-dimension question, with also the middle-dimensional case: field restriction for ranks at least two, optional middle-dimensional duality, and arbitrary spreads for rank one. [Strict dimensions](combinatorics/godsil-equal-vector-chromatic-q-kneser-homomorphisms.md) · [Middle dimensions](combinatorics/godsil-equal-vector-chromatic-q-kneser-middle.md)
 
 - **Near-ball upgrade to König–Koldobsky.** The previous cylinder-based closure extends to smooth, positively curved, origin-symmetric bodies arbitrarily near the ball, for each fixed central section dimension from 2 through d−1. [Manuscript](geometry/konig-koldobsky-surface-busemann-petty-near-ball-all-sections.md)
+
+- **Cameron’s biplane bound.** Paired structure and an odd-order obstruction at equality; a square-root-order improvement on a separate sequence. [Manuscript](combinatorics/cameron-biplane-bound-paired-equality-obstruction.md)
+- **Sharp rotating templates in prescribed width.** Universal all-dimensional containment criterion and Lassak’s sharp continuously rotating planar square and triangle sizes. [Manuscript](geometry/lassak-universal-rotating-templates-width.md)
+- **Maximal sectional quermassintegrals.** Near a ball, stationarity of every central section implies symmetry for all intrinsic indices. The global question remains open. [Manuscript](geometry/makai-martini-odor-maximal-quermassintegrals-local-symmetry.md)
