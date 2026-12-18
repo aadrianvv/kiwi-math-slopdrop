@@ -2989,3 +2989,5 @@
 - **Pasupathy–Honnappa–Hunter’s adaptive-step question.** A fixed geometric step ratio cannot attain the anytime Cramér–Rao mean-squared-error constant for raw iterates, even with arbitrary adaptive shrink times. The loss is quadratic in the gap from ratio one. [Mean squared error](probability/pasupathy-fixed-geometric-step-cramer-rao-obstruction.md). A [distribution-only companion](probability/pasupathy-fixed-geometric-step-efficient-limit-law-obstruction.md) rules out the efficient Gaussian limit on any interval, without a moment assumption.
 
 - **Marcus–Minc’s orbital permanent for two eigenvalues.** The exact maximum and every optimizer are identified when the larger eigenvalue’s multiplicity divides the size; a uniform quantitative bracket holds otherwise. [Manuscript](algebra/marcus-minc-two-eigenvalue-permanent-orbits.md)
+
+- **Brouwer’s nonlocal cuts in strongly regular graphs.** The 1995 superlinear question has a sharp quadratic answer for every feasible neighborhood cap, with an exact eventual minimum on its first feasible interval. [Manuscript](graphs/brouwer-strongly-regular-nonlocal-cut-quadratic.md)
