@@ -2029,5 +2029,8 @@
 - [Zindulka’s Hu–Taylor product question](geometric-measure-theory/zindulka-hu-taylor-all-metric-spaces.md): the infimum identity holds on every finite-packing-dimensional metric space without an Assouad hypothesis, but compact ultrametric examples have an explicit strict gap for every finite-dimensional partner.
 
 - [Sparse unlabelled incidence matrices](combinatorics/cameron-unlabelled-incidence-matrix-asymptotics.md): fixed-fold asymptotics, the leading rarity of nontrivial automorphisms and the typical twin-leaf swap. Includes the Cameron–Prellberg–Stark unlabelled matrices and global transpose quotients; distinguishes Pittel’s weighted prior.
+  - [Rare self-dual incidence matrices](combinatorics/cameron-self-dual-incidence-matrix-asymptotics.md): sharp Burnside correction and exact rare self-dual fraction for the four Cameron–Prellberg–Stark classes.
 
 - [Kwiatkowski's natural spectral-isomorphism question](dynamics/kwiatkowski-nonnatural-morse-spectral-isomorphisms.md): two simple-spectrum Morse systems over the same odometer have identical spectrum but no regular spectral isomorphism and no metric conjugacy. Exact ternary blocks and the bounded-length criterion are given.
+
+- [Aldous–Li's first-passage observation problem](probability/aldous-li-first-passage-known-topology-minimax.md): sharp linear-time minimax obstruction with known planar subcubic support and known rate multiset, against estimators observing every timestamp.
