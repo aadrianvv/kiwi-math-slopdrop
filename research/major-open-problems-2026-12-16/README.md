@@ -3218,3 +3218,5 @@
 - **Nonplanar direction paths (Figalli–Jerison companion).** A projectively dense subset of a piecewise-analytic antipodal path suffices, even when the path contains no projective line; oriented differentiated backprojection handles tangencies. [Proof](geometry/figalli-jerison-nonplanar-antipodal-direction-tests.md)
 
 - **Radial sampling phase diagram (simplicial-depth companion).** For local radial mass exponent α>1, the closed-sampling spikes are sparse, dense, or Poisson at α=2; the critical limit is non-Gaussian in every dimension. [Proof](probability/simplicial-median-radial-density-phase-diagram.md)
+
+- **Finite-field ranks of Kneser complements.** Sharp power-law exponents for the middle cocktail-party regime, a prime-field leading constant, and a general transitive diagonal-rigidity bound. Diagonal unrestricted; the original real AIM result is prior. [Proof](combinatorics/kneser-complements-finite-field-minrank.md)
