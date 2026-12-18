@@ -1453,3 +1453,5 @@
 - [Barton–Ward harmonic exit-radius uniqueness](probability/barton-ward-harmonic-radius-uniqueness.md): proves Conjecture 6.1 and the all-dimensional radially nested pair theorem, modulo polar sets.
 
 - [Cactus joint numerical ranges](analysis/li-poon-cactus-joint-numerical-ranges.md): exact graph classification for aligned pairs with all diagonals, plus all planar and maximal-dimensional cycle projection classifications.
+
+- [A nonplanar ergodic matching example](probability/holroyd-planar-ergodic-matching-counterexample.md): Holroyd's Question 5 under the literal closed-segment convention; no general-position or Poisson claim.
