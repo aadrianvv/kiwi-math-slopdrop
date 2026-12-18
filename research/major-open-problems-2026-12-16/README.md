@@ -1552,3 +1552,5 @@
 
 - [Random lattice distance laws and coin gaps](geometry/random-lattice-distance-law-tail.md): exact whole-law cusp tails and conditional shape beyond the known covering-radius marginal.
   - [Finite-sample Frobenius lower tail](geometry/frobenius-uniform-lower-tail.md), uniform to the largest polynomial scale, separate from the iterated limiting law.
+
+- [Maz’ya P48 for smooth anisotropic critical Hamiltonians](analysis/mazya-anisotropic-large-p-laplace.md): existence, uniqueness, and sharp normal blow-up for p≥2 with boundary control. The [literal interior-only obstruction](analysis/mazya-p48-literal-boundary-coefficient-obstruction.md) explains why some boundary control is necessary; it is not a counterexample to the corrected theorem.
