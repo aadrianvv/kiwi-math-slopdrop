@@ -2557,3 +2557,6 @@
 - **Denser flag surfaces at all orders and genera.** Improves the Seress–Szabó subpower loss for graphs with cycle neighborhoods and constructs flag triangulations at every prescribed Euler genus. [Manuscript](topology/seress-szabo-dense-flag-surfaces-all-genus.md)
 
 - **Vuksanović–Hildebrand’s full comparison arrays.** The realizability volume has sharp leading log rate −(n²/2) log n, in contrast with a random cycle being realizable with probability tending to one. [Manuscript](probability/vuksanovic-hildebrand-full-array-log-volume.md)
+
+- **Bünger–Seeger’s sign-real spectral perturbation question.** A global two-matrix Hölder bound with the same constant as Elsner, via a principal-minor determinant lower bound. [Manuscript](analysis/bunger-seeger-sign-real-spectral-radius-global-holder.md)
+- **The conditional extreme law of Brownian diameter.** The two scaled diametral times converge to independent chi-squared clocks, jointly with the overshoot and endpoint excess. The marginal tail factor is credited to earlier Gaussian-field theory. [Manuscript](probability/brownian-diameter-extreme-local-tangent-law.md)
