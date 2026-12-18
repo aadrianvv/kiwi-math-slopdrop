@@ -1489,3 +1489,6 @@
 - [Erdős–Sárközy with distinct summands](arithmetic/erdos-sarkozy-distinct-summands-exact.md): the eventual exact maximum from the literal 1970 formulation, all equality cases, and a stability bound; uses Bedert’s earlier repeated-summands proof.
 
   - [Sharp power lower bound](analysis/mazya-weighted-laplacian-sharp-power-floor.md): the universal threshold is exactly the ambient dimension, even imposing the proposed capacity condition.
+
+- [Strictly intersecting hypergraph covers](combinatorics/strictly-intersecting-ryser-log-cover.md): the largest cover grows logarithmically for every exact proportional intersection, refuting the proposed constant bound.
+- [Nonmonotone MaxWeight delay](probability/shah-wischik-maxweight-power-delay-nonmonotonicity.md): an exact stationary 3×3 finite-load counterexample; not an independent-packet or heavy-traffic assertion.
