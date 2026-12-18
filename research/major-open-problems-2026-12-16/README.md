@@ -1376,3 +1376,5 @@
 - [A unique affine-area maximizer in smooth three-dimensional rotational containers](geometry/barany-affine-area-rotational-uniqueness.md): uniqueness among all inscribed convex bodies for positively curved bodies of revolution and their affine images.
 - [Unbounded small-scale geodesic chromatic oscillation](geometry/karabash-geodesic-small-scale-oscillation.md): answers Karabash’s separate oscillation question with finite chromatic number at every fixed distance, paired with arbitrarily large small-scale peaks.
 - [Infinite Fourier-translate rank for complex affine quadric pairs](analysis/ramm-fourier-rank-complex-quadrics.md): all leading ranks at least three, including proportional, definite, or complex forms with arbitrary linear terms; an extension of the scoped Fourier-rank package.
+
+- [The exact weighted homogeneous Sobolev embedding criterion](analysis/mazya-weighted-sobolev-distribution-embedding.md): answers Maz’ya Problem 4 for Radon measures and every specified derivative order and exponent, separating local diffuseness from null-polynomial detection.
