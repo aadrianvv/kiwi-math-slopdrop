@@ -1895,3 +1895,5 @@
 
 - [Montenegro–Tetali’s full lamplighter spectral profile](probability/montenegro-tetali-lamplighter-full-spectral-profile.md): every support size on cubes, bounded-coordinate products and expanders, with separate entropy and capacity mechanisms across regimes; not a new mixing-time estimate.
   - [Rectangular-torus transfer](probability/lamplighter-spectral-profile-rectangular-tori.md): complete finite profile in fixed dimension, uniform in every aspect ratio, using the base box volume and capacity integral.
+
+- [Only squared minors are universally ordinary Rayleigh](algebra/srivastava-determinant-power-rayleigh-rigidity.md): one fixed integer witness tests every other exponent at all-ones weights. Earlier real-stability and exponent-one work is explicitly credited.
