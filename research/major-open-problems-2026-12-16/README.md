@@ -1545,3 +1545,5 @@
 - [Irrational flat tubes](geometry/schmidt-gaidukov-irrational-flat-tube.md): a CAT(0) obstruction to distance convergence and a positive transverse phase theorem.
 
 - [Generic universal Christoffel–Darboux kernel limits](analysis/nevai-condition-generic-failure.md): on an interval, every probability is a subsequential limit at almost every point for a comeager class of measures; companion to the explicit Nevai counterexample.
+
+- [Asselah–Dai Pra exact rare-density hitting scale](probability/asselah-dai-pra-exact-density-hit-scale.md): exact answer to §8(1), explicit in dimensions at least two and an interface probability in dimension one.
