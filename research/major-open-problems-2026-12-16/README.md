@@ -2307,3 +2307,5 @@
 - [Complete coding-base classification for homogeneous two-branch Cantor sets](probability/benjamini-peres-cantor-coding-commensurate-classification.md): the balanced law occurs exactly for integer commensuration; irrational commensuration also forces strict dimension drop. Completes the earlier incommensurate result, as one project.
 
 - [Coprime commutators in odd-characteristic symplectic groups](algebra/shumyatsky-odd-symplectic-semisimple-and-shear.md): order-controlled formulas for the stated Jordan classes and all projective semisimple elements when the field order is one modulo four. Does not resolve arbitrary mixed Jordan classes.
+
+- [A square-root exponential lower bound for volume from uniform points](geometry/eldan-random-point-volume-square-root-exponent.md): even centrally symmetric bodies in a known sandwich require exponentially many square-root-scale samples for the stated volume accuracy. Refines Eldan’s prior lower bound; no optimal-complexity claim.
