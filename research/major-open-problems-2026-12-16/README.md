@@ -2283,3 +2283,5 @@
 - [When signed and ordinary sumset minima agree at every fold](additive-combinatorics/bajnok-matzke-signed-sumset-equality-all-folds.md): exact classification for every finite abelian group and every fold, correcting the printed elementary numerical conjecture in its small-size δ=1 cases. Supersedes the two-fold-only scope; does not determine the larger signed minimum.
 
 - [Lyons–White random-rate speed monotonicity with amenable wall stabilizers](probability/lyons-white-random-rates-amenable-wall-stabilizers.md): expected speed comparison for separately invariant, bounded ordered fields, including hyperbolic-plane Coxeter groups. The coupling need not be invariant; the result does not cover arbitrary reflection centralizers.
+
+- [Sampled convexity sections can fail in any fixed fraction of the ambient dimension](geometry/rademacher-vempala-linear-dimensional-section-failure.md): for any fixed fraction below one, the full span of that many independent volume samples has a convex section with exponentially high probability, while the body stays a fixed positive distance from convexity. Same Rademacher–Vempala package.
