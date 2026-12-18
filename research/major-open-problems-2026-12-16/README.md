@@ -2608,3 +2608,5 @@
 - **Normal two-covers of finite direct products.** All proper projections concentrate in one active factor; an actual subgroup may link to the inactive product only through a prime-power-group quotient. The exact subgroup test and the perfection threshold are proved. [Manuscript](algebra/normal-two-covers-direct-products-primary-linkage.md)
 
 - **Prescribed fractional-power Poisson sidedness corrections.** For each exponent strictly between zero and one there is a well-spread planar line process with exactly that power in the remainder and an explicit positive coefficient. [Companion proof](probability/bonnet-calka-reitzner-programmable-sidedness-remainder.md)
+
+- **Benjamini–Berestycki’s constrained Brownian local-time conjectures.** The original full recurrence integral test holds with a unique local limit; at the square-root boundary the normalized local time has a nonzero limiting law, refuting the general entropic-repulsion conjecture. [Manuscript](probability/benjamini-berestycki-constrained-local-time-full-integral-test.md)
