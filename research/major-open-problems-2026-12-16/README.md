@@ -1485,3 +1485,5 @@
 - [Shields’s vertex-to-edge conjecture](geometry/klee-shields-vertex-edge-distances-all-d.md): sharp in every dimension and for arbitrary finite sets; [ridge-to-facet companion](geometry/klee-kazarinoff-shields-ridge-facet-distances.md) resolves the other K18 distance comparison.
 
 - [Erdős–Lovász–Tihany for square-free claw-free graphs](combinatorics/erdos-lovasz-tihany-square-free-claw-free.md): every admissible smaller side can be taken to be a clique; the general conjecture remains open.
+
+- [Erdős–Sárközy with distinct summands](arithmetic/erdos-sarkozy-distinct-summands-exact.md): the eventual exact maximum from the literal 1970 formulation, all equality cases, and a stability bound; uses Bedert’s earlier repeated-summands proof.
