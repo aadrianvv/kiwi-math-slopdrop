@@ -2762,3 +2762,5 @@
 - **Feldman companion: Questions 1 and 2 for finite connectivity.** Hardy-to-Bergman inclusion forces boundedness and is equivalent to an onto disk parametrization with multiplying derivative, which can be chosen at most two-to-one. The infinitely connected versions are not claimed. [Manuscript](analysis/feldman-hardy-bergman-finite-connectivity.md)
 
 - **Cameron’s common-level rooted-tree growth question.** The count ratio is at least \(1+(n-1)/k\), strictly for \(n\ge4\), by a coefficientwise theorem for graded-poset multichain orbits. The posting year of this quantitative question is unverified. [Manuscript](combinatorics/cameron-level-rooted-tree-growth-ratio.md)
+
+- **Melzak’s visibility rays (1968, Problems 8 and 10).** In the plane every requested half-space or cone contains a good ray, with sharp cone threshold π/3. In every higher dimension some constant-width body has no good ray. The unrestricted equator-hemisphere number in Problem 10 is d. Neither assertion solves a new Borsuk case. [Manuscript](geometry/melzak-visibility-rays-dimension-cutoff.md)
