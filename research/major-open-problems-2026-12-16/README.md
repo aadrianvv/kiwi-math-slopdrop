@@ -1767,3 +1767,5 @@
 - [Aldous edge-law universality companion](probability/aldous-mean-field-light-path-edge-law-universality.md): the entire fixed-budget simple-path frontier depends only on the edge distribution’s slope at zero; same Aldous package.
 
 - [Melzak’s lattice-touching polygons](geometry/melzak-lattice-touching-polygon-shapes.md): exact fixed-normal families, universal triangles and quadrilaterals, and sharp dimension beyond four sides.
+
+- [Aldous–Miyazawa–Rolski supercritical batch clearing](probability/aldous-miyazawa-rolski-clearing-exact-overload.md): remove the lower-tail hypothesis, prove pathwise overload under every policy, and give the exact CLEAR growth and calendar-time phase profile.
