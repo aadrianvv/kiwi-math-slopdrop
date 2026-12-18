@@ -1442,3 +1442,5 @@
 - [A Polish Feller realization of Aldous–Towsner limits](probability/aldous-towsner-polish-feller-realization.md): characteristic topology, jointly continuous heat kernels, and preservation of the full sampled array, on the twin-free state space.
 
 - [Explicit bounds for the common online MST cost](probability/aldous-angel-berestycki-online-mst-explicit-bounds.md): companion giving a rigorous 1.5536388–2.1326575 bracket and the exact time-only Poisson threshold optimum.
+
+- [High-density first passage and geodesic hop counts](probability/budd-poisson-gilbert-high-density-hopcount.md): exact high-density Poisson–Gilbert constants and a negative answer to Budd's planar prediction of exactly two.
