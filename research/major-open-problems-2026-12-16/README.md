@@ -1862,3 +1862,5 @@
 - [Sharp fourth polar pairing moments in the plane](geometry/paouris-planar-fourth-polar-pairing.md): Paouris’s unnormalized p=4 case for all centrally symmetric planar convex bodies and an even functional version, with exact affine equality. No normalized or higher-dimensional assertion.
 
 - [Maz’ya’s Martin-boundary criterion for rotational cusps](analysis/mazya-martin-boundary-rotational-cusp-clock.md): exact point-versus-sphere classification and minimality for the 1977 announced criterion, reproposed in 2018 Problem 46. Known graph horns credited; the separate Sobolev reconstruction is not claimed here.
+
+- Companion to Maz’ya’s rotational cusp criterion: [Sobolev reconstruction at the split cusp](analysis/mazya-martin-cusp-sobolev-reconstruction.md), covering the separate 1977 reconstruction theorem under its global rotational symmetry. One package, not a second result count.
