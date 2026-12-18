@@ -1291,3 +1291,5 @@
 - [Aldous's branching–coalescing genealogy: a Palm obstruction](probability/aldous-branching-coalescing-palm-obstruction.md): an exact two-time mass transport rules out the proposed stationary trunk under typical-particle sampling with complete snapshot incidences, not under every possible bias. Independently checked.
 
 - [Strict monotonicity of even spanning-cut cover constants](discrete/spanning-hypergraph-cut-cover-strict-monotonicity.md): answers the 2011 question by a finite weighted-sector inequality. Independently checked. Total multiplicity, not Graham–Pollak block count.
+
+- [First-order Palm genealogy in the transient lattice model](probability/aldous-branching-coalescing-lattice-palm-rates.md): same Aldous package; determines the one-to-one, pure-split and pure-merger probabilities to first order, not the full genealogy limit. Independently checked.
