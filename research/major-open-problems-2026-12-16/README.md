@@ -1999,3 +1999,6 @@
 - [Unbalanced Balog–Szemerédi obstructions](additive-combinatorics/tao-unbalanced-balog-szemeredi-arbitrarily-slow-counterexample.md): near-complete biregular restricted sums and asymptotically maximal mixed energy, but no dense small-sum rectangle, even at arbitrarily slowly diverging imbalance. Credits Ruzsa’s construction for the older qualitative obstruction.
 
 - [Klein–Wessler fixed-excess diameter-volume limits](geometry/klein-wessler-fixed-excess-volume-limit.md): an exact vertex-cloning law yields a finite positive leading constant at the correct scale for every fixed excess. All their displayed excess-above-three limits are zero; no numerical excess-three constant or finite maximizer is claimed.
+
+- [Cameron’s spreading question in 3/2-transitive actions](group-theory/cameron-spreading-three-halves-and-nonsplit-pairs.md): spreading equals rational irreducibility throughout this action class; elementary field witnesses for a larger nonsplit-pair family, not a result for all primitive groups.
+- [Freiman–Stanchescu fixed-label difference deficits](additive-combinatorics/freiman-stanchescu-kakeya-fixed-s-sharp-deficit.md): a matching power and proper-progression covering for every fixed number of labels, including most-popular labels; the previously solved ordinary cases through four are credited. No exact deficit constant is claimed.
