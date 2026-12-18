@@ -2458,3 +2458,5 @@
 
 - [Generic finite-window rigidity for arbitrary polyhedral norms](geometry/generic-polyhedral-norm-lattice-length-rigidity.md): recovers the generic normed lattice from a finite bare length window, even allowing different fixed polyhedral norms and arbitrary competitor covolume. Lens-density is a prior result and only a qualitative application. Same inverse-lattice project as polynomial powers.
 - [Aldous entropy martingales on jointly coarse grids](probability/aldous-max-entropy-martingale-joint-coarse-grid.md): when T/N²→∞, the discrete optimizers instead approach the known neutral Wright–Fisher diffusion and fixate before terminal time; the exact optimal entropy asymptotic is calculated. Same Aldous project. Finite positive scaled mesh is not settled by these two regimes.
+
+- [Van Douwen's stiff subgroup and nonshrinking questions](algebra/van-douwen-stiff-subgroups-and-nonshrinking.md): exact scalar arithmetic criteria for stiffness, stiff/tiny/fat existence, and global nonshrinking in LCA groups. The known nice and prime Cantor groups and the classical recursion idea are credited. One topological algebra project.
