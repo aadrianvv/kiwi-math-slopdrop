@@ -1211,3 +1211,7 @@
 ### A periodic counterexample to Aldous–Lando's square-grid length conjecture
 
 [Research manuscript](geometry/aldous-lando-square-grid-counterexample.md): gives a periodic Steiner network on the square integer grid with stretch at most \(\sqrt2\), but length density \(2-(4-2\sqrt2)/9<2\), contradicting their Conjecture 8.1. The finite-box approximation has the same limiting density. No exact optimal density claimed. Independent checks passed; external review pending.
+
+### Additive patch fusion for Cartesian domination
+
+[Research manuscript](discrete/vizing-patch-fusion.md): under explicit multipole attachment conditions gives an additive \(\gamma(H)\) lower bound under inverse patch expansion, and a criterion for exactly one unit of base domination, preserving Vizing's property. Includes families with unbounded treewidth and domination number and without degree-two vertices. The prior adjacent-degree-two contraction is credited and is not a new claim. Independent checks passed; external review pending.
