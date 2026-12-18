@@ -1317,3 +1317,5 @@
 - [Mateljević’s three-dimensional harmonic-gradient question](analysis/mateljevic-no-proper-harmonic-gradient-ball.md): nonexistence of a proper harmonic gradient from the ball to Euclidean space, and an index-one extension.
 
 - [Sharp clique-minor order in bounded Cartesian products](discrete/cartesian-products-hadwiger-sharp-order.md): derives the matching order of the hypercube Hadwiger number from completely independent spanning trees.
+
+- [Rudin’s unweighted Bergman problem](analysis/rudin-bergman-finite-valence-rigidity.md): finite-valence rigidity, with an [infinite-sheet finite-monodromy companion](analysis/rudin-bergman-finite-monodromy-sector.md).
