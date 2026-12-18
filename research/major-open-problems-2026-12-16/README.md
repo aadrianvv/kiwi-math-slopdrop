@@ -1342,3 +1342,5 @@
 - [Gaussian polynomial unlinking without a Morse hypothesis](probability/gaussian-unlinking-degenerate-tail-directions.md): every conditional tail-direction limit lies in the second polynomial’s invariance space; full unlinking for arbitrary sign-indefinite even-degree binary inputs in any ambient dimension.
 
 - [Ramm counterexamples on balls with common principal part](analysis/ramm-coupled-schrodinger-ball-barriers.md): for every dimension at least two, both operators have the same Laplacian principal part, with different positive polynomial potentials.
+
+- [Linear stability of finite-group symmetries in simple regular graphs](discrete/lazarovich-levit-regular-graph-automorphism-stability.md): same-size vertex and edge repair, resolving the natural finite-order form of Lazarovich–Levit’s Question 8.5.
