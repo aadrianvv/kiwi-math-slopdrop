@@ -2828,3 +2828,5 @@
 - **Cameron–Kayibi’s even orbital chromatic root-density problem (2007).** An explicit affine action on two-connected bipartite graphs fills the gap [1,3/2], and ordinary density supplies the rest of [1,∞) for two-connected graphs. [Manuscript](graphs/cameron-kayibi-even-orbital-chromatic-roots-dense.md)
 
 - **Macpherson’s WQO–growth question for homogeneous oriented graphs.** Throughout Cherlin’s catalogue, uncolored and labeled WQO, exponential profile, NIP and monadic NIP coincide. All other cases admit explicit uncolored antichains and quadratic-exponential growth. [Manuscript](logic/macpherson-wqo-growth-homogeneous-oriented-digraphs.md)
+
+- **Götz–Rybarski’s shortest-path characterization of the sphere (1951).** Every nonround convex surface has two points joined by exactly two shortest paths. The proof covers all compact boundaryless two-dimensional Alexandrov spaces with a lower curvature bound; Zamfirescu’s existing convex antipodal reduction and the smooth rigidity theorems are credited. [Manuscript](geometry/gotz-rybarski-nonsmooth-alexandrov-sphere-rigidity.md)
