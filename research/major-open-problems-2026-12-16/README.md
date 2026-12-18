@@ -1526,6 +1526,7 @@
 - [Fagnola’s Gaussian semigroup analyticity problem](analysis/fagnola-gaussian-semigroup-analyticity-classification.md): the exact finite-matrix criterion and optimal angle, including degenerate noise and affine Hamiltonians; not the distinct operator-algebra quantum semigroup.
 
 - [Chihara’s one-quarter Jacobi problems](analysis/chihara-one-quarter-jacobi-essential-spectrum.md): every closed essential spectrum is realizable; a separate determinate example avoids a fixed interval at every finite polynomial degree.
+  - [Increasing-coefficient companion](analysis/chihara-one-quarter-monotone-jacobi.md): arbitrary closed spectra persist with diagonal increments tending to two, including semibounded finite-endpoint examples whose essential spectrum contains no ray.
 
 - [Maz’ya’s geometric Fredholm-radius formula](analysis/mazya-fredholm-radius-signed-ray-chains.md): signed solid-angle chains on arbitrarily small boundary germs give the exact essential spectral radius in the supremum norm, extending the classical one-step essential-norm formula.
 
