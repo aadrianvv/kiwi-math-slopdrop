@@ -2380,3 +2380,7 @@
 - [Almost-sure condensation in the unbalanced Aldous–Huang process](dynamics/aldous-huang-spatial-city-unbalanced-condensation.md): the full stochastic population shares converge in ℓ¹ to a finite nonempty positive support, even as cities continue to be born. The exact founding rate and location measure follow. This refutes the proposed infinite-positive-share limit in the stated α=1 unbalanced regime; it does not claim monopoly or a classification of equilibrium weights.
 
 - [A polylogarithmic lower bound for sums of two palindromes](number-theory/cilleruelo-luca-baxter-two-palindrome-polylog-lower.md): at least c_g X/log X integers up to X are such sums in every fixed base g≥2, improving the previous stretched-exponential-loss lower bound by a digit-prefix collision argument. The exact asymptotic and matching upper logarithmic power are not claimed.
+
+- [A sharper upper bound for sums of two palindromes](number-theory/zakharov-two-palindrome-sharper-upper.md), with the lower bound in the same package.
+- [Malman’s polynomial-density question: a disk-spectrum counterexample](operator-theory/malman-stable-backward-shift-polynomial-nondensity.md).
+- [Aldous–Huang local Poisson law](dynamics/aldous-huang-spatial-city-local-poisson-law.md), a companion to spatial city condensation.
