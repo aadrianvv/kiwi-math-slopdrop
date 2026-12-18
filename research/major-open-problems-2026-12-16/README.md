@@ -2183,3 +2183,5 @@
   - [Compact nonabelian groups](probability/pitman-yor-exponential-averaging-compact-nonabelian.md): the same universal regression property forces Haar lifting of a single exponential trajectory in the subgroup normalizer quotient. The inverse convolution operator minus the identity is a derivation on its range; exact compact equivariant integration supplies the flow.
 
 - [The path uniquely minimizes arithmetical structures](discrete/corrales-valencia-path-minimizes-arithmetical-structures.md): the lower half of Corrales–Valencia Conjecture 6.10 for every connected simple graph. Fixed-survivor unit pivots are in exact bijection with rooted search trees. The complete-graph upper bound is not claimed.
+
+- [Erdős’s strict coin-run lead intervals](probability/erdos-mori-strict-coin-run-lead-persistence.md): the lattice-tie correction gives the complete integral test and relative-duration exponent 1/log₂(3/2), rather than the exponent 2 in the continuous-mark approximation. The original paper’s literal strict lower statement and the earlier separate logarithmic-density theorem are distinguished.
