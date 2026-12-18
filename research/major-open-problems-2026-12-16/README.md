@@ -1235,3 +1235,7 @@
 ### Complete Korenblum domination phase diagram for radial mixed norms
 
 [Mixed-norm theorem](analysis/korenblum-mixed-norm-complete-exponent-diagram.md) and [origin-atom case](analysis/korenblum-mixed-norm-origin-atoms.md): classifies domination for finite positive radial measures and all finite positive exponents. For standard mixed norms the principle holds exactly when both exponents are at least one; the general theorem distinguishes support holes and central atoms. Prior \(1\le p\le q\) and \(q<1\) ranges for standard weights are credited. This is qualitative domination, not the sharp classical \(A^2\) radius. Independent checks passed; external review pending.
+
+### Caccetta–Häggkvist triangles with two equitable vertex types
+
+[Equitable and weighted theorem](discrete/caccetta-haggkvist-equitable-triangle-threshold.md) and [independent abelian two-orbit proof](discrete/caccetta-haggkvist-abelian-two-orbits.md): the exact one-third triangle threshold holds for two equitable types with arbitrary positive per-type weights; the theorem also allows more types under explicit cross-density assumptions. Uses the prior Seymour second-neighborhood theorem and a spectral reweighting, with a separate Kneser proof in the abelian scope. No unrestricted result is claimed. Independent checks passed; external review pending.
