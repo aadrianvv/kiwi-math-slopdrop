@@ -3166,3 +3166,5 @@
 - **Exact exceptional degree eight in the Cameron–Tarzi minimum.** The minimum is 8!·2^14, half the extrapolation of the stable formula, and the two proofs now give the minimum for every positive multiple of eight. Includes a reproducible F₂ cocycle certificate and an arbitrary finite-kernel lower bound. [Manuscript](algebra/cameron-tarzi-symmetric-covers-exact-eight.md)
 
 - **Hering’s typical-body shadow question.** A residual set of convex bodies has uniform shadow flatness at one common sequence of scales, simultaneously at every boundary point and supporting normal. The general C¹ case remains open. [Manuscript](geometry/zamfirescu-hering-typical-uniform-shadow-flatness.md)
+
+- **Residual and continuous spectra for critical Gaussian drift.** An exact stabilizer-frequency criterion separates the spectral types for every critical drift, including nonzero periodic drift and nilpotent or mixed cases. Prior full/approximate spectra and periodic orbit sufficiency are credited to Fagnola–Li. [Manuscript](analysis/fagnola-li-critical-residual-continuous-spectrum.md)
