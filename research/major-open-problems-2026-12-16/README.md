@@ -2298,3 +2298,5 @@
 - [Nakajima rigidity at every algebraic degree for regular conjugates](geometry/nakajima-algebraic-support-regular-conjugates.md): all degrees and arbitrary branching away from the real sphere when every conjugate is finite and holomorphic near it. Complements the odd-degree theorem, not unrestricted algebraic rigidity.
 
 - [The second Benjamini–Peres coding-base question has a negative answer](probability/benjamini-peres-coding-base-zero-positive-dimension.md): one compact set has binary harmonic upper dimension zero and ternary upper dimension log 2 / log 3, using base-selective zero-dimensional traps. Same Cantor coding project, but a separate original question.
+
+- [Sharp subgaussian projection loss in every dimension and codimension](geometry/paouris-subgaussian-projection-sharp-codimension.md): the worst ratio is comparable to the minimum of the square root of the projected dimension and one plus the codimension. Refines Paouris’s projection question; the earlier negative answer is credited.
