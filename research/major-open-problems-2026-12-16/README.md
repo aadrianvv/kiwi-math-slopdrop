@@ -2956,3 +2956,5 @@
 
 - **Property (u) and summable Szlenk index.** An operator/tree argument reduces Godefroy–Li’s predual question to Godefroy–Kalton–Lancien’s summability conjecture; it does not classify the preduals. [Manuscript](analysis/godefroy-property-u-summable-szlenk.md)
 - **Dawson–Moszyńska’s nested Chebyshev classification.** Strong nesting is necessary in all four hyperspaces, and closure/order density with the precise singleton exception gives the corrected equivalence. [Manuscript](geometry/dawson-moszynska-nested-chebyshev-classification.md)
+
+- **Nayak’s meromorphic-family conjugacy question.** A marked inverse-cover motion yields exactly three sphere quasiconformal conjugacy classes among nonzero real parameters, including conjugacy across the puncture at parameter zero. [Manuscript](analysis/nayak-meromorphic-real-family-three-quasiconformal-classes.md)
