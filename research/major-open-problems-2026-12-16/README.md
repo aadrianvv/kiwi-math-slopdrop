@@ -1677,3 +1677,5 @@
 - [Power-weighted extension of the finite-jump Bergman Fredholm theorem](analysis/bergman-piecewise-continuous-weighted-ap.md): all standard powers alpha greater than -1, all 1<p<∞, and finite matrix symbols, with a weighted Mellin symbol and determinant winding. The older weighted Hilbert angular formula is credited. Same Problem 6 package, independently checked.
 
 - [Nazarathy's 2011 finite-buffer BRAVO conjecture](probability/nazarathy-finite-buffer-bravo-conjecture.md): exact one-third departure-variance coefficient and O(1/K) correction for all iid critical input/service laws with all finite moments, including all light-tailed laws, in the original infinite-time-first order. Both boundary and variance arguments independently checked; no bare finite-variance claim.
+
+- [The PSD Graph Complement Conjecture reduces to modularly prime graphs](combinatorics/graph-complement-rank-prime-reduction.md): the rank-sum defect under arbitrary substitution is at most the larger input defect. The older join, shadow, and all-nontrivial-module results are credited. Prime cases remain unsolved in general; independent proof check.
