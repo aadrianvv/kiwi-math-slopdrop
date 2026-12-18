@@ -1479,3 +1479,5 @@
 - [Riesz projection norms at large dimension](analysis/riesz-projection-logarithmic-dimension-growth.md): exact exponential growth for all fixed output exponents below two; the critical exponent tends to two.
 
 - [Stationary heavy traffic for the input-queued switch](probability/input-queued-switch-stationary-heavy-traffic.md): stationary MaxWeight convergence to normal reflected Brownian motion, with the original joint queue-length law unconditional in the isotropic case.
+
+  - [Face-supported transform uniqueness](probability/input-queued-switch-face-supported-transform-uniqueness.md): the natural probabilistic repair is unique and the discrete unused-service transforms converge.
