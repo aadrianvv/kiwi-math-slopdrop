@@ -2157,3 +2157,6 @@
 - [A strict Ehrhart root disk for multipartite graphs with small parts](algebraic-combinatorics/matsui-multipartite-ehrhart-root-disk-small-parts.md): the Matsui et al. disk holds without integer exceptions when every part has size at most d/16, and for all complete graphs with d≥4. Larger parts remain open.
 
 - [The joint exponent–degree transition for Fourier majorants](harmonic-analysis/hardy-littlewood-majorant-even-exponent-window.md): the logarithm of the worst ratio is comparable to the distance from the even exponent times log N, uniformly across each fixed adjacent-even interval; the sharp window is 1/log N. Prior fixed-exponent growth and trinomial endpoint bounds are credited.
+
+- [Recovering planar Brownian motion’s occupation from angles alone](probability/pemantle-peres-pitman-yor-planar-angular-occupation-recovery.md): the opposite answer to Pemantle–Peres–Pitman–Yor’s 2001 conjecture. Mixed spatial covariation recovers all radial moments and the full occupation measure, hence the trace and terminal point, not the time ordering.
+- [Santaló’s fixed-perimeter long-segment endpoint](geometry/santalo-contained-long-segments-sharp-tips.md): exact cubic asymptotic and a unique pair of rescaled tip profiles from a singular cooperative ODE. This is not a classification of optimizers at every finite length.
