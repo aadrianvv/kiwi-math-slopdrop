@@ -1143,3 +1143,5 @@
 ### Incidence stability for near-minimal finite-field Kakeya sets
 
 [Draft](finite-geometry/kakeya-finite-field-incidence-stability.md). Retaining redundancies in the Bukh–Chao polynomial constraints controls the full multiplicity deficit for every direction-line choice in all fixed dimensions. In asymptotically smallest sets, nearly every point lies on exactly 2^(n−1) selected lines, and the number of directions admitting multiple lines is quantitatively small. This does not determine the sharp second-order size term or classify extremal sets.
+
+[Schwarz symmetrization companion](geometry/schwarz-mixed-codimension-convergence-in-shape.md) extends the universal rotation result to arbitrary mixtures of Steiner and Schwarz operations in varying codimensions. Haar averaging over each fiber orthogonal group supplies the same summable moment recurrence. No separate ranking entry.
