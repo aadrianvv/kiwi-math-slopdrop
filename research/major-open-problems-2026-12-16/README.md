@@ -2449,3 +2449,5 @@
 - [Chvátal Perfect Problems 3.3: unextendible induced paths](combinatorics/chvatal-partitionable-unextendible-induced-paths.md): for every prescribed stability and clique number ≥3, a partitionable graph has an induced P4 which extends to none of P5, co-P5 or C5; ten vertices are minimal. The classical CGPW host family is credited.
 
 - [Aldous entropy martingales on jointly fine grids](probability/aldous-max-entropy-martingale-joint-fine-grid.md): the earlier limit holds on every sequence N/√T→∞, with a widened supersolution and entropy-preserving fallback. Same Aldous result; finite scaled mesh remains open.
+
+- [Fixed-probe ALOHA at the critical load](probability/foss-hajek-turlikov-aloha-fixed-probe-critical-power-phase.md): the nonzero second-order coefficient selects recurrence or escape for power steps and exponential-moment arrival laws; coefficient-zero boundary not settled. Same project as the strict-load analysis.
