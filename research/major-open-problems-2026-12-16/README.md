@@ -3067,3 +3067,5 @@
   **Unlabelled-model upgrade:** the same rank-linear minority bound and exponential success apply when the simple representable matroid is chosen uniformly by isomorphism class. The argument controls the ambient stabilizer excess. [Companion proof](combinatorics/brylawski-random-projective-unlabelled-orbits.md)
 
 - **Fremlin’s quasi-Radon Pettis compact-range question is false.** An outer-full subspace of a compact Haar cube lifts the classical null extension to a Hausdorff quasi-Radon measure and gives a bounded Pettis integral with a 1/4-separated sequence in its range. A Radon counterexample is not asserted. [Manuscript](analysis/fremlin-quasi-radon-pettis-noncompact-range.md)
+
+- **No cogirth threshold forces a removable circuit in binary matroids.** Answers Goddyn–Jackson 1999 Problem 1 and Oxley’s threshold questions negatively: even simple binary matroids of linearly growing girth, cogirth and connectivity can have only free circuit deletions. Also gives explicit BCH-based examples. [Manuscript](combinatorics/goddyn-jackson-removable-circuit-no-cogirth-threshold.md)
