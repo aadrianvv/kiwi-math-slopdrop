@@ -917,9 +917,7 @@
 
 ### Aldous–Diaconis Conjecture 11: the mean is right, the variance is not
 
-- [The exact mean of a single central patience-sorting pile](probability/patience-sorting-central-pile-mean.md). For i/√n→α∈(0,2), the mean is α log(2/α)√n+o(√n), as conjectured in 1999. Also c(i)~i/2 for the fixed-pile constants.
-- [The conjectured o(√n) variance bound is false](probability/patience-sorting-central-pile-variance.md). At every such α the variance is at least c(α)√n via retained independent order bits with unchanged final tops. This leaves the variance scale and fluctuation law open.
-- [The normalized central pile converges in L²](probability/patience-sorting-central-pile-law-large-numbers.md). Answers the distinct 1993 Aldous–Diaconis L¹ conjecture with the stronger L² limit, using decorrelation of two space-like Plancherel edge windows. Thus variance is o(n), compatible with the Ω(√n) lower bound.
+- **Patience-sorting central piles: unranked companions to R310 on main.** The [main proof](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/571eec0e8145a80d891a1ed5501ad810d8a87c27/results/analysis-probability-and-optimization/r310-central-patience-piles/PROOF.md) already contains the central mean and the variance obstruction, and its [uniform theorem](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/571eec0e8145a80d891a1ed5501ad810d8a87c27/results/analysis-probability-and-optimization/r310-central-patience-piles/UNIFORM.md) implies the central L² law (indeed, all finite moments of the normalized error converge to zero). The branch gives alternative derivations of the [mean](probability/patience-sorting-central-pile-mean.md), [variance obstruction](probability/patience-sorting-central-pile-variance.md), and [L² law](probability/patience-sorting-central-pile-law-large-numbers.md); do not count these as separate new results. The fixed-pile coefficient asymptotic in the mean draft is a possible R310 addendum, pending its own priority check.
 
 ### Riesz capacity is continuous in the exponent on thick compact sets
 
