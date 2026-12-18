@@ -2945,3 +2945,5 @@
 - **Dawson’s optimal length of sharply nested arcs.** A compact support-function representation gives the attained fixed-endpoint maximum, identifies zonoid equality, and proves the sharp universal chord factor (π in the plane). [Manuscript](geometry/dawson-sharply-nested-optimal-length.md)
 
 - **Grosof’s low-tolerance multiserver knee.** The first nonzero excess-response coefficient is uniform over all finite-mean service laws. This resolves the small-tolerance asymptotic, not the finite-tolerance numerical curve. [Manuscript](probability/grosof-srpt-light-traffic-uniform-knee.md)
+
+- **Weber’s inserted-idle-time question for general service laws.** For every (mge2), exactly (m+2) jobs are needed for a strict unweighted counterexample to work conservation; exponential service remains a known positive case. [Four-job witness](probability/weber-unweighted-deliberate-idling-four-jobs.md) · [Sharp all-machine-count threshold](probability/weber-deliberate-idling-minimal-all-machine-counts.md)
