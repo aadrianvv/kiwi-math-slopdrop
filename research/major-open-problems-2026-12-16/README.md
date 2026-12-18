@@ -1430,3 +1430,5 @@
 
 - [Supercritical Poisson–Lebesgue territory radius](probability/hoffman-holroyd-peres-supercritical-territory-radius.md): matching exponential-volume tails and almost-sure spatial maximum order.
 - [Oscillating Schlicht exit tails](probability/bbm-schlicht-exit-tail-oscillation.md): negative answer to the unrestricted comparison, distinct from the spiral-like conjectures.
+
+- [Aldous–Brightwell common-antichain reduction](discrete/aldous-brightwell-common-antichain-equivalence.md): maximum coincident size and common-antichain size agree at scale (n^{1/3}); existence of the remaining limit is open.
