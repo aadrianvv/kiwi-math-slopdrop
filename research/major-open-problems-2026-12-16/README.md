@@ -2195,3 +2195,5 @@
 - [A constant-additive coloring for squares of odd graphs](discrete/furedi-square-odd-kneser-constant-additive-coloring.md): attains the Kim–Park 2k+2 target for every odd k and gives at most 2k+6 for every even k via complement-invariant cyclic sum fibers. The exact chromatic number and even-k 2k+2 remain open here.
 
 - [The sharp return-time rate for multiple covering](probability/erdos-revesz-multiple-covering-sharp-return-rate.md): the minimum visited-site local time has limsup constant 1/(2 log 2) on the log-log scale at returns. Tóth’s qualitative all-r theorem is prior and his full quantitative text was unavailable; no all-times rate is claimed.
+
+- [Two chordal points for every negative power below −1](geometry/cieslak-wolowik-two-chordal-points-negative-powers.md): the strict endpoint multiplier gap gives infinitely many nonellipsoidal positively curved C² bodies in every dimension, and applies to a whole class of smooth chord functions. This is a new range in Cieślak–Wołowik’s question, not the positive-power Gardner conjecture.
