@@ -3021,3 +3021,7 @@
 - **Exact four-variable exceptions to Saito's primitive monodromy assertion.** Answers Hertling–Zilke 2019 Problem 5(b), without a Milnor-number cutoff and even under polynomiality alone for weights below one-half. The all-dimensional weak assertion is proved only in the invertible-atom class. [Manuscript](algebra/hertling-zilke-saito-four-weight-monodromy-classification.md)
 
 - **Periodic application of the reflection-double criterion.** Unrestricted Gehring–Hayman comparison holds with finitely many slits or punctures per period, and for uniformly locally porous periodic sets; periodicity alone fails even with uniformly perfect boundary. [Manuscript](analysis/herron-gehring-hayman-periodic-denjoy-domains.md)
+
+- **Perfect variation does not determine Pettis differentiability from the range.** Answers Rodríguez–Piazza and Romero–Moreno's question negatively: same actual vector range and same Lebesgue measure algebra, one Pettis derivative and one without. [Manuscript](analysis/rodriguez-piazza-romero-perfect-vector-measure-pettis-counterexample.md)
+
+- **Roggenkamp’s torsion Grothendieck group.** Gives the Cohn-localization exact sequence and a necessary and sufficient fraction-matrix test for Kourovka 1973 Problem 4.56(a). Separates the false literal kernel equality in (b) from classical Bass abstract cancellation and proves boundary-rank sharpness. [Manuscript](algebra/roggenkamp-kourovka-torsion-grothendieck-localization.md)
