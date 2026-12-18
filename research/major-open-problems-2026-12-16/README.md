@@ -1711,3 +1711,5 @@
 - **Exact one-dimensional Poisson stable-matching distance laws.** Every cutoff for two colors at arbitrary positive intensities, and for every number of equally likely colors; sharp amplitudes, exact imbalanced rates and a family of critical exponents. Asymmetric compatibility remains separate. [Manuscript](probability/poisson-stable-matching-exact-line-laws.md)
 
 - **Discounted busy-period workload: Kulik–Palmowski’s heavy-tail conjecture fails.** Gives the exact replacement for stable renewal queues with a broad positive-decrease subexponential class, and the missing discount factor already for Pareto M/G/1. [Manuscript](probability/kulik-palmowski-discounted-busy-workload.md)
+
+- **The real Bapat–Lal monotonicity conjecture is false on its original interval.** A phase-packet realification plus an exact integer certificate transfers the credited complex example to real positive-definite matrices with negative q-permanent derivative at 1. No numerical matrix order is asserted. [Proof](algebra/bapat-lal-real-q-permanent-counterexample.md) · [Replay](algebra/bapat-lal-real-q-permanent-coherent-verifier.md)
