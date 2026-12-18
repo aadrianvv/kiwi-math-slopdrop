@@ -2577,3 +2577,5 @@
 
 - **Jonsson’s obstruction beyond high girth.** A fixed excluded biclique bounds independence-complex Betti numbers in each degree; this rules out uniform suspension counts in every proper minor-closed class, including planar graphs. [Companion proof](topology/jonsson-independence-betti-forbidden-biclique-planar.md)
 - **The size of Brownian convex-hull contact sets.** For motion and bridge, time and spatial contact sets have exact logarithmic Hausdorff and covering dimension d−1, with the same local exponent for angular pushforwards. [Manuscript](probability/brownian-convex-hull-contact-logarithmic-dimension.md)
+
+- **Quantitative derangements with bounded subnormal defect.** A sharp orbitwise fixer estimate extends Spiga’s bounded-class threshold from normal Sylow subgroups to nonnormal ones; the unrestricted Isbell conjecture is not claimed. [Manuscript](algebra/isbell-subnormal-defect-derangement-bound.md)
