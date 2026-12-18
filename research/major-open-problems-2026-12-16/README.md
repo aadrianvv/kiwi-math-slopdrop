@@ -2012,3 +2012,5 @@
 - [Cameron’s strongly-entire orbit-algebra conjecture](group-theory/cameron-orbit-algebra-strongly-entire.md): the quotient by the degree-one singleton function is a domain exactly when every point orbit is infinite; arbitrary infinite permutation actions, without an oligomorphic hypothesis. Signed endpoint evaluations reduce to Pouzet’s finite-transversal theorem.
 
 - [Bellamy’s Cantor-to-pseudo-arc question](topology/bellamy-pseudoarc-null-pseudohomotopies.md): every map from a zero-dimensional paracompact source is null-pseudohomotopic, using a labelled lift in Bellamy’s orbit construction; no connected-source claim.
+
+- [Thorisson’s relative-age limits for null renewal](probability/thorisson-null-renewal-relative-age-classification.md): convergence of one bounded mean forces regular variation, and the general slowly varying truncated-mean endpoint has an independent-uniform product law but no nondegenerate multiplicative scale. Credits the earlier regularly varying survival-tail limits.
