@@ -2051,3 +2051,6 @@
 
 - [Hochman’s two connected-system genericity questions](dynamics/hochman-connected-genericity-open-toral-factor.md): both negative by an open hyperbolic toral-factor obstruction.
   - [Generic toral factors and infinite entropy](dynamics/hochman-connected-generic-toral-factors-entropy.md): dense open factor interiors, dense simultaneous powers, minimality and uniform rigidity nowhere dense, plus a zero–one law in the full connected space.
+
+- [Fixed boundary apex](geometry/morales-amaya-section-cone-fixed-boundary-apex.md) and [fixed interior apex](geometry/morales-amaya-section-cone-fixed-interior-apex-pointwise.md): each classifies axial symmetry of sufficiently near section cones at one apex as exactly the ellipsoids. This corrects the literal revolution/sphere claims in Morales-Amaya v1 and does not address the separate stereographic compatibility hypothesis.
+  - [One fixed section](geometry/morales-amaya-section-cone-axial-ellipsoids.md): for a nonellipsoidal section the qualifying apex locus has Hausdorff dimension at most d−2, [sharp in all dimensions](geometry/morales-amaya-section-cone-apex-locus-sharp.md).
