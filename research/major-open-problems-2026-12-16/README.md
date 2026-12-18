@@ -2760,3 +2760,5 @@
 - **Bramson’s randomized tandem stability question (2008).** Independent smooth noise preserves any fixed finite family of stability teeth, and can leave nonmonotone and nonconvex true stability regions. Dependent service pairs of constant total duration preserve infinitely many teeth at one fixed noise level. The actual Poisson-input queue is treated below, above, and at its threshold. [Manuscript](probability/bramson-randomized-window-tandem-stability-teeth.md)
 
 - **Feldman companion: Questions 1 and 2 for finite connectivity.** Hardy-to-Bergman inclusion forces boundedness and is equivalent to an onto disk parametrization with multiplying derivative, which can be chosen at most two-to-one. The infinitely connected versions are not claimed. [Manuscript](analysis/feldman-hardy-bergman-finite-connectivity.md)
+
+- **Cameron’s common-level rooted-tree growth question.** The count ratio is at least \(1+(n-1)/k\), strictly for \(n\ge4\), by a coefficientwise theorem for graded-poset multichain orbits. The posting year of this quantitative question is unverified. [Manuscript](combinatorics/cameron-level-rooted-tree-growth-ratio.md)
