@@ -2746,3 +2746,5 @@
 - **Van der Laan companion: exact threshold.** A 23-line rational Bellman envelope gives the threshold (372461/703125), verifies the author’s structural Condition 36 and makes every greedy path eventually enter the stated action cycle. [Manuscript](probability/van-der-laan-work-repair-exact-threshold.md)
 
 - **Propp’s honeycomb hexagons (1999, Problem 28).** Exact counts for arbitrary side lengths reduce to a boundary pairing of size only the colour excess. Both outer-boundary conventions in the original description are covered and distinguished by the printed 5,187 specimen. [Manuscript](combinatorics/propp-honeycomb-hexagon-extra-edges-exact.md)
+
+- **Melzak’s diametral-midpoint simplex (1968, Problem 7).** Every planar constant-width body admits the requested triangle strictly inside it. In every dimension at least three, even real-analytic positive-curvature bodies can fail to admit such a simplex in the closed body. This is the simplex clause of CFG A27; the separate midpoint-diameter question is credited to Dutkevich. [Manuscript](geometry/melzak-diametral-midpoint-simplex-dimension-cutoff.md)
