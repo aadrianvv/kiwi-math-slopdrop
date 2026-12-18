@@ -1558,3 +1558,5 @@
   - [Singular exponent range](analysis/mazya-anisotropic-large-p-laplace-singular-range.md) completes existence, uniqueness, and normal blow-up for all p>1 under those hypotheses; its minimax uses locally Lipschitz weak competitors.
 
 - [Critical deletion in one-dependent four-colorings](probability/holroyd-liggett-critical-color-deletion.md): exact multiwindow law and uniqueness reduction to three colors, not either uniqueness conjecture itself.
+
+- [Gardner finite hyperplane X-rays](geometry/gardner-finite-hyperplane-xrays-nonuniqueness.md): no finite set determines smooth strictly positively curved bodies in dimensions at least three, even with central symmetry; exact isoprofile families. This concerns plane/hyperplane section volumes, not ordinary chord X-rays.
