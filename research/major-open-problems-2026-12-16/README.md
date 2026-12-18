@@ -2113,3 +2113,5 @@
 
 - [Aldous’s sharp Bayesian Laplacian observation horizons](probability/aldous-bayesian-laplacian-sharp-recovery.md): the exact all-graph log-time lower envelope is attained by stars, paths have a double-logarithmic transition, and relative concentration fails on some bounded-degree expanders. Scope: the coherent known-support Gamma posterior, with the printed normalization issue explained.
 - [Nonabelian Bernoulli-factor counterexamples for Boyle](dynamics/boyle-nonabelian-bernoulli-factor-counterexamples.md): a positive-entropy mixing algebraic action in d≥2 has no nontrivial full-shift algebraic factor; a separate Bernoulli/CPE family has maximal algebraic full-shift factor entropy exactly half. Ordinary measurable factors are not ruled out.
+
+- [A connected Roelcke-precompact group with discrete uniform distance and a transitive circle action](topology/ben-yaacov-roelcke-discrete-transitive-circle.md): answers Ben Yaacov Question 4.5(i) negatively. Together with the separate nondiscrete group without transitive complete actions, this handles both directions in the question, not the Gurariĭ weak-elimination conjecture.
