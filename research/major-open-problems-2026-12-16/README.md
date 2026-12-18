@@ -1259,3 +1259,7 @@
 ### Two degree–rank questions for antipodal partial cubes
 
 [Degree three in every rank](discrete/antipodal-partial-cubes-degree-three-rank.md) and [counterexamples to the antipodal Las Vergnas extension](discrete/antipodal-partial-cubes-degree-exceeds-rank.md): answers Knauer–Marc Questions 2 and 3, with minimum-degree-three examples of arbitrary rank and a distinct 224-vertex 7-regular antipodal graph of rank six. The second construction gives a linear gap in arbitrary large dimensions; the nonantipodal separated-cube precedent and the standard closure mechanism are credited. This is not a counterexample to the original conjecture for oriented matroids, nor a classification of cubic partial cubes. Independent checks passed; external review pending.
+
+### Four compatible central plane norms: named coaxial sections and a near-round theorem
+
+[Research manuscript](geometry/rolewicz-four-compatible-plane-norms.md): explicitly realizes the circle, square, regular hexagon and regular octagon of the 2014 Álvarez Paiva question as coaxial central sections. It also realizes any four sufficiently near-Euclidean planar norms on four fixed generic planes. The general question for arbitrary prescribed quadruples remains open here. Earlier Rolewicz obstructions for other coaxial triples are credited. Independent checks passed; external review pending.
