@@ -2059,3 +2059,5 @@
 
 - [Aldous’s mean-field coalescence problem](probability/aldous-fmie-coalescence-sharp-log-mixing.md): sharp one-log mixing scale in a bounded collision-rate regime, with an explicit symmetric trap crossover and moment convergence. Not an all-graphs answer.
 - [Conant’s finite triangle-type compression](combinatorics/conant-sharp-triangle-type-compression.md): the worst possible minimum largest coordinate is exactly 2ⁿ−1. The stronger lower profile required by the original conjecture is not claimed.
+
+- [A Gorenstein differential-module counterexample](commutative-algebra/aleksandrov-artin-differential-annihilator-counterexample.md): a length-24 local complete intersection separates the socle from the differential annihilator and disproves several printed auxiliary assertions. It does not refute Mohan Kumar's lower bound on differential length.
