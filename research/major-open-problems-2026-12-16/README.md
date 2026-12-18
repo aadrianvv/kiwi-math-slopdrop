@@ -2974,3 +2974,5 @@
 
 - **Ward’s equal-service priority factor.** In the two-class exponential patience model, static priority has an exact optimality region and a sharp penalty-ratio factor at each server count. [Manuscript](probability/ward-reneging-sharp-static-priority-factor.md)
 - **Largest possible cospectral bipartition ambiguity.** Two quadratic families of orders attain the universal upper bound, and the two extremal trees are uniquely determined. [Manuscript](combinatorics/zwierzynski-cospectral-bipartition-maximum-ambiguity.md)
+
+- **Fejes Tóth’s hyperbolic saturation grade: exact leading constant.** The 1980 asymptotic question for regular {p,3} tilings is answered with an explicit limit; the exact finite grades are not claimed. [Manuscript](geometry/fejes-toth-hyperbolic-packing-exact-saturation-asymptotic.md)
