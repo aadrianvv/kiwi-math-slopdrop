@@ -1158,7 +1158,7 @@
 
 ### Prescribed Steklov conductivities on vanishing-height fixed-boundary graphs
 
-[Embedded filling theorem](analysis/steklov-prescribed-embedded-filling-programmable-conductivity.md), with [flat tensor construction](analysis/steklov-fixed-boundary-programmable-conductivity.md) and [variational proof](analysis/steklov-fixed-boundary-high-conductivity-graphs.md): for any fixed smooth compact embedded filling of dimension at least three and any smooth uniformly positive intrinsic conductivity, construct small normal perturbations with exactly the original boundary and topology, realizing its full fixed-index rescaled Steklov spectrum and a trace-integral volume law. Prior fixed-boundary unboundedness and forward rough-surface homogenization are credited. Independent proof check passed; external review pending.
+[Embedded filling theorem](analysis/steklov-prescribed-embedded-filling-programmable-conductivity.md), with [flat tensor construction](analysis/steklov-fixed-boundary-programmable-conductivity.md) and [variational proof](analysis/steklov-fixed-boundary-high-conductivity-graphs.md): for any fixed smooth compact embedded filling of dimension at least three and any smooth uniformly positive intrinsic conductivity, construct small normal perturbations with exactly the original boundary and topology, realizing its full fixed-index rescaled Steklov spectrum and a trace-integral volume law. The [flat optimal-cost companion](analysis/steklov-graph-optimal-conductivity-volume-cost.md) gives the minimal bulk-form volume cost, and the sharp spectral-only constant on balls. Prior fixed-boundary unboundedness and forward rough-surface homogenization are credited. Independent proof check passed; external review pending.
 
 ### Sharp boundary representations for distributional Bergman Toeplitz symbols
 
@@ -1171,3 +1171,7 @@
 ### Doubling Fock winding formula and matrix-valued Toeplitz Fredholm index
 
 [Research manuscript](analysis/fock-bergman-doubling-block-index.md): proves the winding index in one complex dimension for general doubling Fock weights and settles the Al-Qabani–Virtanen 2018 block determinant conjecture. The two-dimensional-corona argument also gives the remaining weighted Bergman Zhu-class block index in Perälä–Taskinen–Virtanen Problem 5; older Gaussian scalar and Douglas-algebra results are credited. Independent proof check passed; external review pending.
+
+### Sharp doubling thresholds for sparse initial segments
+
+[Research manuscript](number-theory/sos-sharp-sparse-prefix-doubling.md): determines the infimal prefix-doubling limsup for each two-sided polynomial counting envelope, including its integer phase transitions. It also distinguishes zero upper density (sharp value 4) and zero lower density (sharp value 3). The signed progression argument uses full lattice covolume to control all prefixes. The Sós formulation and qualitative work of Dubickas–Šarka are credited. Independent proof check passed; external review pending.
