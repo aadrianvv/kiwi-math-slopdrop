@@ -2958,3 +2958,6 @@
 - **Dawson–Moszyńska’s nested Chebyshev classification.** Strong nesting is necessary in all four hyperspaces, and closure/order density with the precise singleton exception gives the corrected equivalence. [Manuscript](geometry/dawson-moszynska-nested-chebyshev-classification.md)
 
 - **Nayak’s meromorphic-family conjugacy question.** A marked inverse-cover motion yields exactly three sphere quasiconformal conjugacy classes among nonzero real parameters, including conjugacy across the puncture at parameter zero. [Manuscript](analysis/nayak-meromorphic-real-family-three-quasiconformal-classes.md)
+
+- **Wu’s degree threshold for centered fluctuations.** The square-root degree threshold is sharp in actual Erdős–Rényi graphs, with a critical Gaussian mean shift and whole-path annealed equivalence above the threshold. Same package as the hidden-density answer. [Manuscript](probability/wu-degree-normalized-er-sharp-fluctuation-threshold.md)
+- **Imprimitive prime-square Cayley recognition.** A deterministic polynomial algorithm finds a regular elementary abelian action in the full imprimitive case of Ponomarenko’s problem; the primitive case is not claimed. [Manuscript](combinatorics/ponomarenko-imprimitive-prime-square-cayley-recognition.md)
