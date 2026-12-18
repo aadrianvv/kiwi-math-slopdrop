@@ -1461,3 +1461,7 @@
 - [A uniform field reverses Ising gap monotonicity](probability/kargin-mean-field-ising-field-nonmonotonicity.md): exact four-spin counterexample to Kargin's printed theorem, and a [high-field expansion on finite graphs](probability/ising-high-field-graph-gap-expansion.md); no refutation of zero-field monotonicity.
 
 - [The sharp Klee–Green perpendicular-support chord bound](geometry/klee-green-sharp-perpendicular-support-chord.md): exact diameter-normalized constant and unique extremizer for arbitrary planar convex bodies.
+
+- [Alon–Jaeger–Tarsi over F5 for toroidal supports](algebra/alon-jaeger-tarsi-toroidal-support.md): all matrix orders, with no row or column degree assumption; nontoroidal support remains outside the theorem.
+- [The sharp exponent in Maz’ya’s angular multiplier problem](analysis/mazya-angular-oscillatory-multiplier-sharp-ambient-exponent.md): full ambient-dimensional growth for every nonconstant smooth angular phase.
+- [Single-distance avoidance and spherical perimeter](geometry/decorte-pikhurko-antipodal-first-order.md): sharp cross-avoidance perimeter limit and exact first-order near-antipodal density, with cap stability.
