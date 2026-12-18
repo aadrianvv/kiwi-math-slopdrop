@@ -1719,3 +1719,5 @@
 - **Light-tailed companion to the discounted-workload paper.** Exact tails for the linear Poisson-input case, for power–exponential service from a busy start and Cramér-root services from stationarity. General renewals and nonlinear utility remain outside scope. [Manuscript](probability/kulik-palmowski-light-discounted-busy-workload.md)
 
 - **Sharp joint small-cost law for scalar Witsenhausen.** Varying source variance, exact Gaussian lattice curve and high-variance coefficient, and critical-window rigidity. Fixed-variance cancellation is credited; no fixed-parameter optimizer is claimed. [Manuscript](probability/witsenhausen-sharp-joint-gaussian-lattice.md)
+
+- **Klee’s proper polygon sections: both planar compact-body dimensions, plus the hexagon polytope case.** Exact affine and similarity dimensions for every side count; one fixed four-polytope realizes every hexagon affinely. The general universal-polytope dimension questions remain open. [All polygons](geometry/klee-planar-polygon-universal-proper-section-dimensions.md) · [Hexagon polytope](geometry/klee-universal-hexagon-four-polytope.md)
