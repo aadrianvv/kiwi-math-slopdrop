@@ -1953,3 +1953,6 @@
 - [Pemantle–Peres stochastic domination of finite trees](probability/pemantle-peres-finite-tree-domination-linear-program.md): an exact recursive rational polyhedral test at every height, with finite rational iid target witnesses whenever domination fails.
 
 - [Liggett's mean-zero exclusion question in the finite-range plane](probability/liggett-mean-zero-planar-exclusion-stationary.md): every stationary law is a mixture of homogeneous Bernoulli products, without assuming symmetry or translation invariance; higher dimensions and infinite range are not asserted.
+
+- [Dyakonov's Hardy model-space trace conjecture](analysis/dyakonov-h1-model-traces-stolz-cone-counterexample.md): a radial counterexample to the proposed two-condition test, exact weighted-tail criteria on finitely many Stolz cones, and a radial gap classification.
+  - [Infinite ideal model-space trace](analysis/dyakonov-h1-infinite-ideal-trace.md): an explicit tangential sequence with entire trace equal to a weighted ideal \(\ell^1\) space, disproving the separate nonideality prediction.
