@@ -2044,6 +2044,7 @@
   - [Arcsine rigidity and a quadratic deficit](analysis/erdos-markov-arcsine-rigidity-and-quadratic-loss.md): every derivative-near-extremizer has arcsine-distributed zeros; a central zero-free disk of radius r imposes an explicit universal-order r² loss.
 
 - [Wachtel’s automatic ascending ladder-renewal conjecture](probability/wachtel-ascending-ladder-renewal-sharp-threshold.md): proves the published strict threshold, including the difficult both-small-index regime, and supplies counterexamples at equality. Related results below the boundary are credited.
+  - [Pure-power counterexamples at equality](probability/wachtel-ladder-renewal-critical-pure-power.md): the failure does not need logarithmic norming; the logarithm comes from summing many possible record times.
   - [Caravenna–Chaumont’s conditioned-to-die limit](probability/caravenna-chaumont-die-at-zero-renewal-criterion.md): positive-start sequence-wise necessity and sufficiency, with the exact atom of lifetime lost at zero if local renewal fails.
 
 - [Spink–Tseng weighted moment generation](algebraic-geometry/spink-tseng-weighted-moment-factorial-generation.md): factorial relative normalization gives a substantially smaller uniform generation bound and the sharp first-moments denominator degree. The proposed exponential bound remains open.
