@@ -1411,3 +1411,5 @@
 - [Anonymous Hamming powers in every finite dimension](discrete/csp-infinite-hamming-all-dimensional.md): maximality of the infinite closed automorphism group and a full CSP/core dichotomy for every symmetric Hamming reduct; the higher-dimensional separately named axes are not claimed.
 
 - [Nagy: halfspace depth is nonunique even on compact support](geometry/nagy-halfspace-depth-compact-counterexample.md): complete negative answer to the finite-expectation clause of Problem 12, already in the plane and in every higher dimension with full-dimensional support hull; the measures use atoms and a continuous component.
+
+- [Nagy and Koshevoy: compactly supported densities with identical halfspace depth](geometry/nagy-halfspace-depth-absolutely-continuous-counterexample.md): the nonuniqueness persists without atoms despite all exponential moments, refuting the literal published characterization claim. The densities are unbounded at two tips, not bounded or smooth.
