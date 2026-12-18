@@ -3039,3 +3039,5 @@
 - **Bianchi–Gruber exterior-viewpoint rigidity without regularity.** If the axially symmetric visual cones of a convex body occur along sequences tending to infinity in every direction, the body is an ellipsoid. This settles the explicitly posed all-exterior variant; the original single bounded shell is left open. [Manuscript](geometry/bianchi-gruber-distant-axial-visual-cones.md)
 
 - **Kadets–Kadets’ c₀ convexity question is false.** A bounded Borel function with pointwise finite support has an exact V-shaped norm-limit set of tagged Riemann sums and the full triangle as its weak sequential limit set. The midpoint exclusion is uniform even without a mesh bound. [Manuscript](analysis/kadets-c0-nonconvex-riemann-limit-set.md)
+
+  **Sharp endpoint strengthening:** on every simplex, the polynomial factor multiplying the normalized Dirichlet heat-trace remainder's exact exponential is determined by the number of enclosing-sphere contact points. [Companion proof](analysis/mardby-rowlett-dirichlet-simplex-endpoint-power.md)
