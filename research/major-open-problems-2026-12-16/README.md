@@ -2583,3 +2583,5 @@
 - **Exact Hausdorff error for deterministic grids of Brownian hulls.** The contact-set logarithmic dimension controls a sharp iterated-logarithm loss and explicit leading constant for motion and bridges. [Companion proof](probability/brownian-convex-hull-grid-sharp-hausdorff.md)
 
 - **Olarte–Santos–Spreer–Stump’s cross-polytope dual-pair conjecture.** The auxiliary structural conjecture fails already in dimension two, and on flag spheres in every dimension at least three. This does not refute pure-EKR. [Manuscript](topology/olarte-dual-pairs-flag-cross-polytope-counterexamples.md)
+
+- **Melzak’s shortest hull-approximating arcs, smooth case.** For C² convex surfaces, the sharp leading length constant is one quarter of the area integral of the square root of the smaller principal curvature. [Manuscript](geometry/melzak-convex-hull-arc-smooth-curvature-asymptotic.md)
