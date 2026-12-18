@@ -2795,7 +2795,6 @@
 
 - **Exact logarithmic rarity for the Cameron–Preece primitive-root equality.** The decay exponent is asymptotic to log₂ x log₄ x / log₃ x, beyond the known zero density. [Manuscript](number-theory/cameron-preece-primitive-lambda-roots-sharp-rare-event.md)
 
-- **Dynamic longest-queue polling with large setups (2011 question).** A three-queue model has a unique fluid cycle but exactly any prescribed number of distinct stationary polling phases at a fixed queue. [Fluid reduction](probability/boon-boxma-winands-longest-queue-fluid-phase-mixture.md) · [Arbitrary phase count](probability/boon-boxma-winands-longest-queue-arbitrarily-many-atoms.md)
 - **Armstrong’s constant-width Zoll question (1966), local rigidity at fixed bandwidth.** A second-order spherical-harmonic obstruction excludes every nontrivial polynomial leading direction. The unrestricted question remains open. [Manuscript](geometry/armstrong-constant-width-zoll-finite-harmonic-rigidity.md)
 
 
@@ -2803,3 +2802,5 @@
 
 - **Akbari–Khosrovshahi–Mofidi zero-sum 5-flow conjecture (2009, BCC22.1).** A 62-point simple design refutes the original claim. More generally, no fixed finite abelian coefficient group works on all simple nonsymmetric 2-designs; the uniform four-family construction is deterministic. Not a Steiner-system claim. [All moduli](combinatorics/akbari-two-design-no-universal-abelian-flow-group.md) · [62-point certificate](combinatorics/akbari-two-design-nowhere-zero-five-flow-counterexample.md) · [Earlier odd-modulus proof](combinatorics/akbari-two-design-unbounded-nowhere-zero-flow.md)
 - **Peaks on regular trees: exact count and joint limiting law.** Every fixed count has a sharp asymptotic; the highest peak has the one-peak limiting location law, independent of the lower peaks’ asymptotically independent marks. [Any fixed count](probability/burdzy-pal-regular-tree-all-fixed-peak-counts.md) · [Two peaks](probability/burdzy-pal-regular-tree-twin-peaks-joint-limit.md)
+
+- **Dynamic longest-queue polling with large setups (2011 question).** In a three-queue model, the full local parameter diagram gives rational plateaus with finitely many distinct polling atoms and irrational parameters with quasiperiodic schedules and singular continuous limiting polling laws. The unrestricted dynamic classification is open. [Phase diagram](probability/boon-boxma-winands-longest-queue-complete-local-phase-diagram.md) · [Irrational proof](probability/boon-boxma-winands-longest-queue-quasiperiodic-fluid.md) · [Arbitrary phase count](probability/boon-boxma-winands-longest-queue-arbitrarily-many-atoms.md) · [Fluid reduction](probability/boon-boxma-winands-longest-queue-fluid-phase-mixture.md)
