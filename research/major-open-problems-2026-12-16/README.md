@@ -1777,3 +1777,5 @@
 - [Melzak’s Taylor-disk diameter problem](geometry/melzak-power-series-continuation-diameter.md): exact all-stage supremum, sharp leading minimum, nonoptimality of regular even placements at step two, and exact two-singularity minimum.
 
 - [Melzak’s random-section connectivity problem](geometry/melzak-star-body-random-section-connectivity.md): exact infimum and supremum for connected and simply connected planar sections, with sharp caps from isolated tips; extends to every section dimension at least two.
+
+- [Stochastic CLEAR overload](probability/aldous-miyazawa-rolski-stochastic-clear-overload.md) and [the no-lift correction](probability/aldous-miyazawa-rolski-stochastic-subadditivity-no-iid-lift.md): direct distributional complete convergence, identical overload phase law, and a three-task obstruction to the proposed deterministic representation. Same batch-clearing package.
