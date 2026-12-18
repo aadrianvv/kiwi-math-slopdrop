@@ -2453,3 +2453,5 @@
 - [Fixed-probe ALOHA at the critical load](probability/foss-hajek-turlikov-aloha-fixed-probe-critical-power-phase.md): the nonzero second-order coefficient selects recurrence or escape for power steps and exponential-moment arrival laws; coefficient-zero boundary not settled. Same project as the strict-load analysis.
 
 - [Steklov spectra detect every simple polygonal corner](analysis/steklov-spectrum-detects-polygonal-corners.md): the normalized ordinary finite spectral products have a strictly positive log gap for any simple polygon with a corner but tend to zero in the smooth simply connected case. Answers Dryden–Gordon–Moreno–Rowlett–Villegas-Blas Conj. 6.18 and includes reflex angles. Earlier triangle/quadrilateral cases and smooth determinant identities are credited.
+
+- [Almost-conjugate subgroups of Sp(3)](geometry/lauret-linowitz-almost-conjugate-sp3.md) and [G₂](geometry/lauret-linowitz-almost-conjugate-g2.md): explicit nonisomorphic subgroups with matching conjugacy-class distributions, answering two cases of Lauret–Linowitz Q7.5. Nonhomeomorphic isospectral quotients follow. This is one project, not a resolution of SU(3) or Sp(2).
