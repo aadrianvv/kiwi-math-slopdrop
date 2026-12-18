@@ -1755,3 +1755,5 @@
 - **The Bušić–Gupta–Mairesse bipartite matching conjecture.** Both FIFO and item-uniform Random have maximal stability for arbitrary correlated i.i.d. arrival pairs, exactly at the strict Hall inequalities; stationary buffer sizes have an exponential moment. [Manuscript](probability/busic-gupta-mairesse-fifo-random-maximal-stability.md)
 
 - **Krause’s multifrequency Carleson growth problem.** A packet obstruction rules out all subpolynomial bounds away from 2; the common-grid $L^2$ norm has sharp logarithmic order when the common denominator is comparable to the number of frequencies. No unrestricted logarithmic upper bound is claimed. [Manuscript](analysis/krause-multifrequency-carleson-grid-sharp.md)
+
+- **Overload companion to the M/G/1 variance-intercept paper.** A constant intercept with explicit covariance correction for strongly nonlattice service (or explicit ordinary renewal asymptotes), without assuming every nonarithmetic law has that expansion. [Manuscript](probability/mg1-overloaded-strong-nonlattice-intercept.md)
