@@ -3125,3 +3125,5 @@
 - **Tarzi’s random-graph question.** A Rado graph has logspace adjacency on binary labels, but no provably total uniform bound on extension witnesses in the chosen sound effective arithmetic. Its true uniform extension statement is unprovable there. [Manuscript](combinatorics/cameron-tarzi-rado-logspace-unprovable-witnesses.md)
 
 - **Clique-extension census at the Boolean-span threshold.** The extra Boolean points in an independently planted span obey a Poisson limit, yielding the exact exponential correction to the enumeration. Same positive-characteristic census package. [Manuscript](algebra/nelson-redlin-van-der-pol-boolean-critical-poisson-census.md)
+
+- **The Euclidean ball is not an optimal center of the symmetric Banach–Mazur compactum.** A single analytic perturbation improves its worst-case distance below √n in every dimension n≥2. The dimension-free factor and Lassak’s specific clipped candidate are separate questions. [Manuscript](geometry/lassak-symmetric-banach-mazur-radius-strict-improvement.md)
