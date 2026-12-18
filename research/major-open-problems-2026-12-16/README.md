@@ -3195,3 +3195,5 @@
 - **Rivière’s intrinsic endpoint question.** A compact convex hypersurface of each dimension d ≥ 2 with endpoint set of dimension exactly d−1, exceeding the thresholds in the posed questions; not a universal bound. [Manuscript](geometry/riviere-convex-endpoints-d-minus-one-all-dimensions.md) · [Planar-base construction](geometry/riviere-convex-surface-endpoints-dimension-one.md)
 
 - **Rotational pole endpoint criterion (Rivière companion).** Exact radial integral test in all dimensions; rules out an inner tangent ball at a rotational endpoint, not the general nested-body question. [Manuscript](geometry/riviere-convex-rotational-pole-endpoint-criterion.md)
+
+- **Maz’ya Problem 48: anisotropic infinite Dirichlet eigenpairs.** All p>1 for smooth uniformly positive homogeneous Hamiltonians, including uniqueness and the exact boundary gradient; a separate counterexample at unbounded boundary coefficients. [Manuscript](analysis/mazya-anisotropic-infinite-dirichlet-all-p.md)
