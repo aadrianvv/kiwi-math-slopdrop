@@ -2718,3 +2718,5 @@
 - **Exact worst-case performance of multiple-play rested Gittins indexes.** Gives the sharp ratio for every number of plays and discount rate, with deterministic matching examples. The 1999 general exact-optimality criterion remains open. [Manuscript](probability/pandelis-teneketzis-multiple-play-gittins-sharp-ratio.md)
 
 - **Low range entropy on a transient graph (Benjamini–Kozma–Yadin–Yehudayoff, 2009).** A fixed locally finite simple transient graph has almost logarithmic range entropy, below the earlier log-squared benchmark. Its degrees are unbounded. [Manuscript](probability/benjamini-kozma-yadin-yehudayoff-low-range-entropy.md)
+
+- **Periodic edge-coloring and 2-factors in transitive graphs (2024).** Connected cubic and 4-regular transitive examples admit no nonconstant periodic edge-coloring; the 4-regular graph therefore has no periodic 2-factor. This answers four related problem clauses as one package. [Manuscript](graphs/abrishami-esperet-periodic-edge-coloring-and-two-factors.md)
