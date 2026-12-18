@@ -1761,3 +1761,5 @@
 - **Melzak’s contraction problem with target relabeling allowed.** The sharp same-dimension obstruction is $d+2$ points, even when endpoint distances are strictly contracted and rigid-motion alignment is free. [Manuscript](geometry/melzak-strict-contraction-relabeling-threshold.md)
 
 - [Superaffine curvature-flow companion](geometry/rogers-firey-superaffine-power-flows.md): exact ellipsoid and ball rate dichotomy for every power above the affine-normal exponent; same Rogers package.
+
+- [Nonlattice M/G/1 variance-intercept counterexample](probability/mg1-overloaded-nonlattice-liouville-counterexample.md): bounded three-atom service, sharp obstruction to any power below the square-root scale in overload, and failure of the renewal residual integrability conjecture.
