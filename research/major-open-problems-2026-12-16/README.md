@@ -1438,3 +1438,5 @@
 - [The optimal online spanning-tree cost](probability/aldous-angel-berestycki-online-mst-optimal-limit.md): proves convergence and equality of the random-order and Poisson limits, with a finite control problem that determines the common constant to arbitrary accuracy.
 
 - [A Euclidean Sobolev trace obstruction](analysis/mazya-extremal-length-euclidean-trace-obstruction.md): the weighted-arc condition does not suffice for approximate traces on arbitrary domains; a weighted-completion version holds.
+
+- [A Polish Feller realization of Aldous–Towsner limits](probability/aldous-towsner-polish-feller-realization.md): characteristic topology, jointly continuous heat kernels, and preservation of the full sampled array, on the twin-free state space.
