@@ -1599,3 +1599,5 @@
 
 - [Croot–Lev §7.7: Fourier domination does not give bounded subfunctions](analysis/croot-lev-fourier-subfunction-counterexample.md). Equal disjoint indicator sets refute the question even with exponentially small Fourier coefficient errors in √log p.
 - [Sarrabezolles’s numbered all-size octahedral-system conjectures](geometry/sarrabezolles-octahedral-systems-exact-all-sizes.md). The exact minimum is proved for arbitrary nonempty covered subsets; see the [replay of the published matching upper construction](geometry/sarrabezolles-octahedral-matching-upper-replay.md).
+
+- [The linear term in Fejes Tóth–Heppes’s Dido conjecture](geometry/fejes-toth-heppes-dido-linear-term.md). The unrestricted all-hole supremum is n²/6 − n/2 + o(n), including varying bodies; the finite exact formula remains open.
