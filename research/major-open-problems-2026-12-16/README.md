@@ -2614,3 +2614,5 @@
 - **Fixed-site fluctuations in Aldous–Lanoue’s averaging process.** From a point mass on the integer line, the fixed-site variance and Gaussian limit have the same explicit constant and hold throughout the little-o quarter-power spatial window. [Manuscript](probability/aldous-lanoue-averaging-fixed-site-fluctuations.md)
 
 - **Exact subcritical local-time deficit.** In the divergent-integral regime below square-root growth the deficit on the integrated-wall scale is exponential with an explicit rate. This determines the fixed-logarithmic-deficit probability, not merely its order. [Companion proof](probability/benjamini-berestycki-local-time-integrated-hazard-law.md)
+
+- **The spatial crossover of fixed-site averaging fluctuations.** At the quarter-power scale the limit is the central Gaussian plus a difference of independent barycenter fluctuations, with an explicit extra variance. [Companion proof](probability/aldous-lanoue-averaging-quarter-scale-crossover.md)
