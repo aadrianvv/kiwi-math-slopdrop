@@ -1938,6 +1938,7 @@
   - [Exact cofactor determinantal powers](algebra/cosw-cofactor-extensions-determinantal-powers.md): the complete real and Hermitian power criteria in arbitrary degree, with stable free extensions of complete-graph matroids whose least Hermitian exponent grows exponentially.
 
 - [Exact small-volume law of the typical Poisson–Voronoi cell](stochastic-geometry/poisson-voronoi-typical-cell-small-volume.md): every dimension has a sharp (v^{d+1}) lower tail with a gamma-product coefficient and an explicit conditional simplex law in total variation.
+  - [Smallest Poisson–Voronoi cell volumes](stochastic-geometry/poisson-voronoi-smallest-volume-extremes.md): marked Poisson and Weibull limits in all dimensions, with simplex minimizers, resolving both parts of Chenavier's 2013 planar conjecture.
   - [Sharp small-volume density](stochastic-geometry/poisson-voronoi-typical-small-volume-density.md): the density is asymptotic to \((d+1)c_d v^d\) in every dimension, with facet-weighted domination controlling the higher-facet terms.
 
 - [Connected circulants with a linear zero-forcing / nullity gap](graphs/circulant-zero-forcing-linear-nullity-gap.md): sparse connected examples at every sufficiently large order, plus a deterministic Singer family; the earlier qualitative counterexample is credited.
