@@ -2235,3 +2235,5 @@
   - [Sausage capacity at every real exponent](probability/asselah-okada-schapira-sousi-all-exponent-sausage-capacity.md): answers the separate general-capacity question in §7 for all 2<γ<d by composing fractional walk rates and the existing hitting comparability.
 
 - [The sharp lower-density constant for adding the primes](additive-combinatorics/ruzsa-prime-sumset-sharp-lower-density.md): the optimum is asymptotic to e⁻ᵞ/log log(1/α) as α decreases to zero. Ruzsa’s order and primorial construction are prior; this determines the optimal leading constant, not the whole function at fixed density.
+
+- [Alfonseca's convex-kernel question for intersection bodies](geometry/alfonseca-intersection-body-prescribed-kernel.md): every prescribed symmetric visibility kernel occurs with a nonconvex intersection body; under the separate convex-hull interpretation, the exact condition is density of extreme points in the boundary.
