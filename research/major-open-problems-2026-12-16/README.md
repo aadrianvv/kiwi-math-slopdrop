@@ -2322,3 +2322,6 @@
 - [A square-root-logarithmic sample lower bound for volume estimation](geometry/eldan-random-point-volume-square-root-log-tradeoff.md): at fixed multiplicative accuracy, exponentially many samples in the square root of dimension times log dimension are necessary, with an explicit larger-accuracy tradeoff. Same Eldan refinement; no matching upper bound.
 
 - [A full-dimensional nonuniform consistent flow on a leafless Galton–Watson tree](probability/lyons-pemantle-peres-consistent-flow-full-dimension-counterexample.md): a negative answer to the Lyons–Pemantle–Peres/Kaimanovich problem in their full-mass Hausdorff dimension convention. Every N(log(1+N))^s moment is finite, but no finite power moment above one. The separately proved finite-power strict drop still holds.
+
+- [Exact nearest relabeling of a typical Steiner system](combinatorics/steiner-systems-robust-relabeling-distance.md): uniform robust asymmetry for every fixed nontrivial Steiner parameter pair and exact transposition-only minimum, beyond ordinary asymmetry.
+- [Kunstmann’s contractive weights for uniformly bounded semigroups](operator-theory/kunstmann-weighted-linfty-resolvent-obstacle.md): sharp resolvent criterion and least weight, plus a positivity-improving self-adjoint counterexample to automatic existence. The earlier signed obstruction is credited.
