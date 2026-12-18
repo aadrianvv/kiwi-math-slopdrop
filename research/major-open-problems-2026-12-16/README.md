@@ -2505,3 +2505,5 @@
 - [Which matrices have actual inverse-M roots](algebra/johnson-inverse-m-root-transitive-logarithm.md): exact support-matching Metzler logarithm criterion, no missing orders above the first, and unbounded three-dimensional thresholds. Prior closure characterization, negative existence answer and fractional-power tools are credited.
 
 - [The sharp DeBlassie–Smits tug-of-war wedge angle](probability/deblassie-smits-tug-of-war-sharp-wedge-angle.md): the missing supercritical strategy in both literal noisy and fixed-length noiseless games, with one deterministic opponent-independent policy. The authors’ subcritical results give the other halves; the equality cases and separate prescribed max–min pair remain open.
+
+- [Lyons's complete Fourier determinantal coupling question](probability/lyons-fourier-complete-determinantal-coupling-counterexample.md): the literal published §11 question is negative already on Z/9 and every group with that quotient, using only pair marginals and a sharp signed grid inequality. A full elementary proof and a separate exact integer replay are provided. The two-summand §10 question is not addressed.
