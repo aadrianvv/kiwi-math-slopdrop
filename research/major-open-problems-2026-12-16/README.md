@@ -1539,3 +1539,7 @@
 - [Burdzy–Kendall’s optimal finite-chain coupling exponent](probability/burdzy-kendall-finite-coupling-exponent.md): a transport LP gives the exact worst-pair rate and a finite critical-block test gives its literal endpoint, even against history-dependent co-adapted policies.
 
 - [The Breuer–Last–Simon Nevai conjecture is false](analysis/nevai-condition-cantor-counterexample.md): paired distant atom splits force the normalized Christoffel–Darboux kernel to retain fixed remote mass at every point of a nonatomic Cantor support, directly in the measure’s own quantifier.
+
+- [Continuum cascade height deviations](probability/foss-konstantopoulos-continuum-cascade-deviations.md): exact upper and lower moderate tails and distinct large-deviation speeds, companion to the height law.
+- [Lutwak local transition](geometry/lutwak-affine-quermass-local-threshold.md) and [exceptional dimension-ten endpoint](geometry/lutwak-affine-quermass-dimension-ten-endpoint.md): local stability and instability only, not a global affine inequality.
+- [Irrational flat tubes](geometry/schmidt-gaidukov-irrational-flat-tube.md): a CAT(0) obstruction to distance convergence and a positive transverse phase theorem.
