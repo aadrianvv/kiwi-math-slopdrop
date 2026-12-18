@@ -2451,3 +2451,5 @@
 - [Aldous entropy martingales on jointly fine grids](probability/aldous-max-entropy-martingale-joint-fine-grid.md): the earlier limit holds on every sequence N/√T→∞, with a widened supersolution and entropy-preserving fallback. Same Aldous result; finite scaled mesh remains open.
 
 - [Fixed-probe ALOHA at the critical load](probability/foss-hajek-turlikov-aloha-fixed-probe-critical-power-phase.md): the nonzero second-order coefficient selects recurrence or escape for power steps and exponential-moment arrival laws; coefficient-zero boundary not settled. Same project as the strict-load analysis.
+
+- [Steklov spectra detect every simple polygonal corner](analysis/steklov-spectrum-detects-polygonal-corners.md): the normalized ordinary finite spectral products have a strictly positive log gap for any simple polygon with a corner but tend to zero in the smooth simply connected case. Answers Dryden–Gordon–Moreno–Rowlett–Villegas-Blas Conj. 6.18 and includes reflex angles. Earlier triangle/quadrilateral cases and smooth determinant identities are credited.
