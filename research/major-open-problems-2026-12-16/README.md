@@ -2040,3 +2040,5 @@
 - [Cameron’s constant-fixity order problem](group-theory/cameron-equal-fixed-point-quasipolynomial-order.md): quasipolynomial order bound for the full historical class, improving Franchi’s factorial-scale bound. No claim of optimal growth.
 
 - [Erdős’s strict Markov factor with a central zero-free disk](analysis/erdos-markov-central-zero-free-disk.md): answers the eventual strict constant question printed in 1990, even for complex coefficients, by a uniform Green-function loss and entire scaling at the endpoints. No optimal factor asserted.
+
+- [Wachtel’s automatic ascending ladder-renewal conjecture](probability/wachtel-ascending-ladder-renewal-sharp-threshold.md): proves the published strict threshold, including the difficult both-small-index regime, and supplies counterexamples at equality. Related results below the boundary are credited.
