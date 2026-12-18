@@ -1401,3 +1401,5 @@
 - [Nagy–Schütt–Werner: halfspace depth determines a uniform simplex](geometry/nagy-simplex-halfspace-depth-characterization.md): exact all-dimensional answer to the simplex clause of Problem 12, against arbitrary Borel probability competitors, using open families of active cuts and localized moment reconstruction.
 
 - [Collins–Shor: the tree-distance peak upper bound](discrete/collins-shor-tree-distance-peak-upper.md): the published rounded upper bound holds for every tree; the conjectured lower bound remains open, with an error at most two indices here.
+
+- [CSP for the two-axis equality grid](discrete/csp-infinite-two-axis-equality-grid.md): full P/NP-complete classification for every finite-signature reduct, including the anonymous rook graph and mixed-axis constraints, with higher-axis scope explicitly open.
