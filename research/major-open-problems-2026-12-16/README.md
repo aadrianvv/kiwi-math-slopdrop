@@ -3152,3 +3152,5 @@
 
 - **Daners–Glück–Kennedy’s positivity converse is false.** Dimension four is minimal for matrices, real matrix spectrum restores the implication, and a bounded self-adjoint Jacobi counterexample has coordinate negativity at every positive time despite strictly positive resolvents. [Manuscript](analysis/daners-glueck-kennedy-eventual-resolvent-positivity-converse.md)
 - **Aldous–Brightwell collision-conditioned realizers.** An explicit joint sampler has O(1/n) total-variation error, and distinguishes rare skew roots from typical realizers. This is a companion to the previously solved coincidence probability, not a second closure. [Manuscript](probability/aldous-brightwell-collision-conditioned-realizer-law.md)
+
+- **Exact minimum order in the Cameron–Tarzi symmetric cover problem.** For every multiple of eight n≥16, the least order is n! times 2^((n−1)(n−4)/2+1). This sharpens the prior asymptotic; the degree-eight minimum is not claimed. [Manuscript](algebra/cameron-tarzi-symmetric-covers-exact-stable-minimum.md)
