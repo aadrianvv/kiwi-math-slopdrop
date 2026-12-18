@@ -1847,3 +1847,6 @@
 - [Small-height unrestricted Newton resistance](analysis/newton-resistance-small-height-cubic-gap.md): sharp curvature coefficient for all smooth convex cross-sections, and a [cubic-order loss of parallel-profile restrictions](analysis/newton-resistance-parallel-profile-cubic-gap.md) in every dimension. Qualitative symmetry-breaking is prior; not a full optimizer classification.
 
 - [Optimal record duration for general decreasing rank utility](probability/kurushima-ano-record-rank-utility-duration.md): exact full- and no-information cutoff rules and their limits answer the 2013 extension, including general top-rank shelf lives. The top-two result is credited, not counted as new.
+
+- [Stationary SIS concentration and onset](probability/aldous-sis-uniform-concentration-and-onset.md): uniform positive-field concentration on arbitrary symmetric weighted graphs; subsequence repair and a bounded-degree full-sequence counterexample for Aldous’s displayed conjecture. Related SIR and bond-percolation prior credited.
+- [Sharp random harmonic-series tails](probability/random-harmonic-series-sharp-tail.md): relative equivalents and prefactors for finite and infinite signed harmonic sums, including a fixed deficit from the finite ceiling; no vanishing-gap or density assumption.
