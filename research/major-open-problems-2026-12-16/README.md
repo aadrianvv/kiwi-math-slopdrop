@@ -1551,3 +1551,4 @@
   - [Uniform tails and moment convergence](probability/asselah-dai-pra-density-hit-uniform-tails.md) settle §8(2) and §8(3); the package does not address the separate quasi-stationarity question.
 
 - [Random lattice distance laws and coin gaps](geometry/random-lattice-distance-law-tail.md): exact whole-law cusp tails and conditional shape beyond the known covering-radius marginal.
+  - [Finite-sample Frobenius lower tail](geometry/frobenius-uniform-lower-tail.md), uniform to the largest polynomial scale, separate from the iterated limiting law.
