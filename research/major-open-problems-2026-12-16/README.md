@@ -2002,3 +2002,5 @@
 
 - [Cameron’s spreading question in 3/2-transitive actions](group-theory/cameron-spreading-three-halves-and-nonsplit-pairs.md): spreading equals rational irreducibility throughout this action class; elementary field witnesses for a larger nonsplit-pair family, not a result for all primitive groups.
 - [Freiman–Stanchescu fixed-label difference deficits](additive-combinatorics/freiman-stanchescu-kakeya-fixed-s-sharp-deficit.md): a matching power and proper-progression covering for every fixed number of labels, including most-popular labels; the previously solved ordinary cases through four are credited. No exact deficit constant is claimed.
+
+- [Gaussian fluid queue correlations](probability/gaussian-fluid-queue-workload-correlation.md): exact fractional Brownian covariance coefficient and both regular-variation limits refuted by smooth positive-covariance examples. Credits earlier Malliavin-covariance abstracts; exact external priority is not certified.
