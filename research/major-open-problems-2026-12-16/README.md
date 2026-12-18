@@ -2120,3 +2120,5 @@
 
 - [Absolute continuity of Galton–Watson effective conductance](probability/lyons-pemantle-peres-galton-watson-conductance-density.md): answers the full nonconstant finite-mean Lyons–Pemantle–Peres question, including unary and unbounded offspring. Conductance, resistance, and escape probability have L² densities conditional on survival and smooth densities for bounded offspring.
   - [Sharp moment-to-density integrability](probability/lyons-pemantle-peres-galton-watson-sharp-density-integrability.md): the finite-mean endpoint is L³, and the 3/2 offspring moment gives bounded densities; a single sparse law at each lower moment rules out every higher Lᵖ exponent.
+
+- [Hyperplane bisection near a ball](geometry/morgan-local-convex-body-hyperplane-bisection.md): in dimensions d≥3, even nonsmooth convex bodies sufficiently Hausdorff-close to a ball have an average median section with a strict quadratic deficit unless spherical. A local half-volume theorem related to Morgan’s conjecture, not the global conjecture.
