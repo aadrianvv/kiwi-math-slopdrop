@@ -2244,3 +2244,5 @@
 
 - [Cameron's compatible vector-space orders](algebra/cameron-compatible-orders-finite-vector-spaces.md): an exact finite-rule classification in sufficiently large dimensions over every fixed field, and a complete binary classification with a reproducible small-rank replay.
 - [Cameron–Preece prime arithmetic progressions](number-theory/cameron-preece-prime-four-ap.md): four nonidentity cyclic factors in arithmetic progression modulo 118819, with a short exact witness and exhaustive minimality replay.
+
+- [The critical additive-walk Gamma law](probability/asselah-okada-schapira-sousi-critical-gamma-local-time.md): all fixed moments and a common Gamma limit on finite sets at dimension twice the number of walks; the classical one- and two-walk cases are credited and moving tails remain open.
