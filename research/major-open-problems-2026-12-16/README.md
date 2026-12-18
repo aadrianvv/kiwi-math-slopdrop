@@ -2134,3 +2134,5 @@
 
 - [Sharp multiplier growth for every nonconstant smooth homogeneous phase](harmonic-analysis/bulj-all-homogeneous-phases-joint-growth.md): answers both closing questions of Bulj (2024). An affine gradient-fiber argument forces a nondegenerate Hessian somewhere; a spatial-shell test yields simultaneous sharp dependence on time and p without any Morse hypothesis.
   - [Pointwise kernel asymptotics for the Riesz group](harmonic-analysis/riesz-group-joint-sharp-norms-all-dimensions.md): a separate homogeneous stationary-phase calculation gives a sharp far-tail asymptotic and recovers the joint bounds. The known fixed-p lower bound already implies the weak endpoint rate by interpolation.
+
+- [A fixed-center answer to Maz’ya’s Hölder-regularity question](pde/mazya-pointwise-holder-regularity-capacity-density.md): existence of a Hölder exponent for the Dirichlet solution is operator independent for real symmetric uniformly elliptic divergence operators, characterized by centered capacity density, including d=2. The prescribed exponent itself is not asserted independent.
