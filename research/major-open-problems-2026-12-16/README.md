@@ -2142,3 +2142,5 @@
 - [Shepp random coverage of fixed flats and curves](stochastic-geometry/shepp-random-covering-fixed-flats-and-curves.md): an exact overlap criterion covers each fixed line, curve, or flat, with the dimension threshold in the only direction compatible with containment. The k≥2 part uses Zhou’s higher-dimensional torus preprint; line and curve cases use classical Shepp and stand independently.
 
 - [The travel metric of Aldous’s dynamic Gabriel graph](probability/aldous-dynamic-gabriel-travel-metric.md): the continuous proper metric exists exactly for 0≤γ<1/2, and the zero-exponent metric is Euclidean, so straight sampled routes have infinite local union length. Positive-exponent route uniqueness and SIRSN axioms are separate.
+
+- [Sharp Brownian cone occupation asymptotics](probability/meyre-werner-brownian-cone-occupation-sharp-cdf.md): proves the 1995 Meyre–Werner CDF equivalent at both endpoints for Lipschitz spherical cones, including nonconvex and disconnected sectors, using a quantitative soft-to-hard OU semigroup limit. The pointwise density conjecture is not claimed.
