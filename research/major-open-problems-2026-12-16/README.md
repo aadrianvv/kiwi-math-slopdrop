@@ -2273,3 +2273,5 @@
 
 - [The 183-point Deza–Cameron perfect matroid design](matroids/deza-cameron-perfect-matroid-design-183.md): contraction sends any exterior plane to a forbidden maximal arc; excludes the exact 183/3/21 type using the published order-nine classification, not a new enumeration.
 - [Aldous–Fill’s Sinclair flow question at diameter two](probability/aldous-fill-sinclair-flow-diameter-two.md): sharp logarithmic obstruction on simple unweighted regular graphs with bounded relaxation time, and an elementary proof of the prior nonuniform upper bound.
+
+- [Rademacher–Vempala’s random-plane convexity conjecture is false](geometry/rademacher-vempala-random-plane-convexity-counterexample.md): a symmetric analytic hourglass stays at least one-tenth away from convexity while the exact sample-generated section fails only with exponentially small probability. Also handles the affine plane of three independent samples.
