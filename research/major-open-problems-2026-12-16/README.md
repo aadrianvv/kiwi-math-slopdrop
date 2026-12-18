@@ -1348,3 +1348,5 @@
 - [Sharp shape-adaptive Gauss–Lucas leakage scale](analysis/totik-gauss-lucas-cap-width-threshold.md): cap width gives matching exact-count threshold orders for all planar compact convex sets; Totik already proved qualitative existence.
 
 - [The exact fixed Schrödinger-pair criterion for Ramm’s system](analysis/ramm-coupled-schrodinger-fixed-pair-classification.md): on every smooth bounded connected domain of dimension at least two, any two distinct prescribed potentials admit positive polynomial couplings that break uniqueness; equality is the sharp criterion in the common-Laplacian class.
+
+- [Centered regular simplices on nonconvex compact boundaries](geometry/barba-centered-simplex-odd-prime-power.md): for ambient dimension an odd prime power or one higher, arbitrary compact sets with the prescribed center in their interior have a centered regular boundary simplex.
