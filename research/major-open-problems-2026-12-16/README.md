@@ -3208,3 +3208,7 @@
 - **Planar simplicial median and the deepest count.** The closed convention has a nonnormal planar limit with an explicit Poisson correction, while open counting has a Gaussian limit. The expected deepest count has an exact second-order expansion for smooth angularly balanced sampling laws. [Proof](probability/arcones-chen-gine-planar-simplicial-median-and-deza-expected-maximum.md) · [General case](probability/simplicial-median-angularly-balanced-extension.md)
 
 - **Figalli–Jerison’s finite-perimeter conjecture.** Convex positivity regions and locally uniform interior Lipschitz line marginals recognize convexity without the perimeter assumption; in particular this holds for log-concave marginals of arbitrary finite-volume sets. [Proof](geometry/figalli-jerison-convex-marginals-no-perimeter.md)
+
+- **Exact one-plane criterion (Figalli–Jerison companion).** A family in a single plane recognizes convexity from log-concave line marginals exactly when it is projectively dense. Nondense tests fail on a smooth dent. [Proof](geometry/figalli-jerison-one-plane-sharp-direction-test.md)
+
+- **Maz’ya Problem 49, radial gradient scale.** Complete classification of constant-matrix Neumann Riccati corners with bounded r|Du|, including logarithmic and log-log branches. Variable coefficients and removal of the bound remain open. [Proof](analysis/mazya-neumann-riccati-radial-gradient-classification.md)
