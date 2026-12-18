@@ -1788,3 +1788,5 @@
 - [Compact connected rotations](dynamics/gutman-hochman-compact-connected-rotation-observability.md) and [an explicit delay-order estimator](dynamics/hochman-rotation-angle-explicit-delay-order.md): same finite-observation packages, adding a common binary generator and a deterministic inverse-length error for smooth observations, respectively.
 
 - [Arbitrary nested convex bodies](geometry/melzak-star-body-random-sections-convex-pairs.md) and [the strict gap for random lines](geometry/melzak-star-body-random-line-strict-gap.md): the Melzak section threshold extends beyond spheres, but the elementary bound is strictly nonsharp in probe dimension one.
+
+- [Averaged graph-cover extremality](combinatorics/watanabe-average-cover-bethe-type-equivalence.md), [the all-splits theorem](combinatorics/watanabe-average-cover-all-splits.md), and [the matching reduction](combinatorics/watanabe-matching-cover-mean-and-reduction.md): exact local-type comparisons and a fixed matching/perfect equivalence. General fixed covers remain open.
