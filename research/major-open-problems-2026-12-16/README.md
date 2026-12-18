@@ -2237,3 +2237,5 @@
 - [The sharp lower-density constant for adding the primes](additive-combinatorics/ruzsa-prime-sumset-sharp-lower-density.md): the optimum is asymptotic to e⁻ᵞ/log log(1/α) as α decreases to zero. Ruzsa’s order and primorial construction are prior; this determines the optimal leading constant, not the whole function at fixed density.
 
 - [Alfonseca's convex-kernel question for intersection bodies](geometry/alfonseca-intersection-body-prescribed-kernel.md): every prescribed symmetric visibility kernel occurs with a nonconvex intersection body; under the separate convex-hull interpretation, the exact condition is density of extreme points in the boundary.
+
+- [Robins's planar coset-partition conjecture for mixed-prime periods](discrete/robins-planar-lattice-tiling-two-prime-periods.md): repetition when the largest exponent is a prime power times a distinct prime, plus a primitive-character criterion without a fixed number of primes. The unrestricted conjecture remains open.
