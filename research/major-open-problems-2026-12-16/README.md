@@ -2596,3 +2596,5 @@
 - **Melzak’s shortest hull-approximating arcs, all convex bodies.** The leading curvature integral holds for every convex body in three dimensions, including nonsmooth boundaries. [Full manuscript](geometry/melzak-convex-hull-arc-all-convex-bodies.md)
 
 - **Exact large hitting-content probabilities and shapes of Poisson line cells.** Both typical and zero cells have a sharp tail equivalent, a deterministic limit shape and an independent normal facet-count and exponential overshoot limit. The shape can differ from the large-area limit. [Companion proof](probability/bonnet-calka-reitzner-poisson-line-hitting-tail-and-shape.md)
+
+- **Freitas–Laugesen’s perimeter-scaled Robin minimization conjecture.** Smooth convex counterexamples occur throughout a sharp interval for the collapse mechanism, and the attractive infimum is minus infinity. Disk optimality in the remaining positive regime is left open. [Manuscript](analysis/freitas-laugesen-perimeter-robin-collapse-counterexamples.md)
