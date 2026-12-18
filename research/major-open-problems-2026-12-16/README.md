@@ -2009,3 +2009,5 @@
 - [Horváth–Lángi inscribed polytopes with d+3 vertices](geometry/horvath-langi-inscribed-dplus3-cyclic.md): exact cyclic maximum and its unique Fourier optimizer, and the unrestricted maximum in all even dimensions d≥4 by strict exclusion of cyclic optimizers. Credits the 4D exclusion and the earlier projection-spectrum calculation; no claim about the local clause in this manuscript.
 
 - [Cameron’s strongly-entire orbit-algebra conjecture](group-theory/cameron-orbit-algebra-strongly-entire.md): the quotient by the degree-one singleton function is a domain exactly when every point orbit is infinite; arbitrary infinite permutation actions, without an oligomorphic hypothesis. Signed endpoint evaluations reduce to Pouzet’s finite-transversal theorem.
+
+- [Bellamy’s Cantor-to-pseudo-arc question](topology/bellamy-pseudoarc-null-pseudohomotopies.md): every map from a zero-dimensional paracompact source is null-pseudohomotopic, using a labelled lift in Bellamy’s orbit construction; no connected-source claim.
