@@ -1939,3 +1939,5 @@
 
 - [Exact small-volume law of the typical Poisson–Voronoi cell](stochastic-geometry/poisson-voronoi-typical-cell-small-volume.md): every dimension has a sharp (v^{d+1}) lower tail with a gamma-product coefficient and an explicit conditional simplex law in total variation.
   - [Sharp small-volume density](stochastic-geometry/poisson-voronoi-typical-small-volume-density.md): the density is asymptotic to \((d+1)c_d v^d\) in every dimension, with facet-weighted domination controlling the higher-facet terms.
+
+- [Connected circulants with a linear zero-forcing / nullity gap](graphs/circulant-zero-forcing-linear-nullity-gap.md): sparse connected examples at every sufficiently large order, plus a deterministic Singer family; the earlier qualitative counterexample is credited.
