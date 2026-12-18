@@ -2153,3 +2153,5 @@
 
 - [Sharp relaxation for addition–multiplier walks](additive-combinatorics/lev-affine-walk-sharp-relaxation-controllability.md): the best prime gap has exact order (log log p/log p)², with a precise constant for small integer multipliers and a controllability-index law in fixed characteristic. Elkies’s prior qualitative nonexpansion and pigeonhole argument are credited.
 - [A strict Ehrhart root disk for multipartite graphs with small parts](algebraic-combinatorics/matsui-multipartite-ehrhart-root-disk-small-parts.md): the Matsui et al. disk holds without integer exceptions when every part has size at most d/16, and for all complete graphs with d≥4. Larger parts remain open.
+
+- [The joint exponent–degree transition for Fourier majorants](harmonic-analysis/hardy-littlewood-majorant-even-exponent-window.md): the logarithm of the worst ratio is comparable to the distance from the even exponent times log N, uniformly across each fixed adjacent-even interval; the sharp window is 1/log N. Prior fixed-exponent growth and trinomial endpoint bounds are credited.
