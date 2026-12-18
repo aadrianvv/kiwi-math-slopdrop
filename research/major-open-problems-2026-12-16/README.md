@@ -1860,6 +1860,7 @@
 - [The exact random-link travelling salesman limit below pseudo-dimension one](probability/mean-field-tsp-all-pseudodimensions.md): loss from patching a 2-factor into a Hamiltonian tour vanishes, giving the explicit cavity-law constant for the remaining subunit regime. Not a geometric Euclidean TSP theorem; one package with factors and cavity recursions.
 
 - [Sharp fourth polar pairing moments in the plane](geometry/paouris-planar-fourth-polar-pairing.md): Paouris’s unnormalized p=4 case for all centrally symmetric planar convex bodies and an even functional version, with exact affine equality. No normalized or higher-dimensional assertion.
+- [Paouris’s sharp fourth polar pairing in every dimension](geometry/paouris-fourth-polar-pairing-all-dimensions.md): sharp unnormalized inequality and ellipsoid equality without unconditionality, also for even Fenchel pairs. Supersedes the planar special case; the new ingredient is exact fourth-power rank-one leverage.
 
 - [Maz’ya’s Martin-boundary criterion for rotational cusps](analysis/mazya-martin-boundary-rotational-cusp-clock.md): exact point-versus-sphere classification and minimality for the 1977 announced criterion, reproposed in 2018 Problem 46. Known graph horns credited; the separate Sobolev reconstruction is not claimed here.
 
@@ -1867,12 +1868,11 @@
 
 - [One-place semistability rules out strong local–global isogeny counterexamples](arithmetic/lombardo-verzobio-hasse-one-place-semistability.md): an unramified semistable place at the tested prime suffices for abelian surfaces, including prime 5. Weak counterexamples are distinct; earlier Hasse group classifications credited.
 
-- [Paouris’s sharp fourth polar pairing in every dimension](geometry/paouris-fourth-polar-pairing-all-dimensions.md): sharp unnormalized inequality and ellipsoid equality without unconditionality, also for even Fenchel pairs. Supersedes the planar special case; the new ingredient is exact fourth-power rank-one leverage.
 
 - [Kurasov’s shortest-edge question](analysis/kurasov-shortest-edge-isospectral-clique-replacement.md): simple degree-two-free Kirchhoff graphs with identical spectra and different minimum edge lengths, via a labeled replacement valid under arbitrary exterior attachment.
 
 - [Pruss’s two half-line rearrangement problems](probability/pruss-random-walk-survival-and-killing-rearrangement.md): lifetime tails fail for every strictly interior right bias, but every subharmonic terminal payoff and each surviving occupation still increase under decreasing rearrangement.
+  - [Full-lattice companion](probability/pruss-parity-steiner-nonlazy.md): Pruss’s third question for parity-preserving Steiner sorting of nonlazy walks, and a five-site counterexample for unsplit finite-time sorting.
 
 - [Common tiles of ideal lattices and the sharp Galois splitting criterion](arithmetic/kolountzakis-common-ideal-lattice-tiles.md): equal-norm ideal families in every monogenic field and an iff for Galois fields, with polynomial digits, explicit orthogonal-array obstruction, and commensurable triangular rotations.
 
-  - [Full-lattice companion](probability/pruss-parity-steiner-nonlazy.md): Pruss’s third question for parity-preserving Steiner sorting of nonlazy walks, and a five-site counterexample for unsplit finite-time sorting.
