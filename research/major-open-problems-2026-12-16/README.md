@@ -1695,3 +1695,5 @@
 - [Knudsen's asphericity question for graph configurations with sinks](topology/knudsen-sink-configurations-asphericity.md): all ordered sink configurations are aspherical and their groups embed in finite RAAGs; unordered configurations need not be, with an exact all-vertices-sinks criterion via the torus skeleton. Earlier all-sink ordered and symmetric-product results are credited; independent proof check.
 
 - **Signed rooted trees are determined by their P-partition generating functions.** Arbitrary weak/strict edge signs in the rooted Hasse case of the Aliniaeifard–Daugherty–Mason conjecture; no claim for arbitrary unrooted orientations. [Manuscript](combinatorics/p-partitions-signed-rooted-tree-reconstruction.md)
+
+- **Fixed products of finite graphs have finite obstruction lists for basic embeddings.** Answers Cavicchioli–Repovš–Skopenkov (1998), Problem 3.15, by homology injection and marked-tree well-quasi-ordering; no uniform algorithm for varying targets. [Manuscript](topology/basic-graph-embeddings-finite-obstructions.md)
