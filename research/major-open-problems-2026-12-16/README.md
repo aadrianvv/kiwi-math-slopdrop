@@ -1991,3 +1991,5 @@
 - [Both unique-equality-continuation PCP questions](theoretical-computer-science/halava-harju-karhumaki-latteux-unique-equality-pcp-undecidable.md): finite and infinite correspondence stay undecidable even with at most one compatible extension at every prefix, and testing the stated UC3 promise is co-r.e.-complete; binary output, not binary tile alphabet.
 
 - [Miyoshi–Rolski Cox multiserver workload conjecture](probability/miyoshi-rolski-cox-multiserver-workload-exponent.md): exact exponential-moment threshold equals pooled speed-(k) workload; arbitrary-time waiting threshold is (k) times that value. Proves their speedup monotonicity when the proposed tail exponent exists and for the lower logarithmic rate in general.
+
+- [Maz’ya’s rotational-cusp Martin boundary](analysis/mazya-martin-rotational-cusp-clock.md): independent proof of the sharp singleton-versus-sphere integral criterion and minimal Martin fiber, including unrestricted approach in latitude. No assertion about the 1977 auxiliary Green estimates or explicit kernel coefficients.
