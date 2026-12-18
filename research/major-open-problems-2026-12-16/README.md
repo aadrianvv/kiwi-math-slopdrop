@@ -1831,3 +1831,5 @@
 - [Petrov–Tikhonov’s Poisson-clock limit on the full GUE corners array](probability/petrov-tikhonov-gue-corners-poisson-sweeps.md): proposed answer to 2019 Open Problem 1.6, reposed in the 2026 thesis; pathwise construction and convergence in sweep time, not a joint coupling in physical Brownian time.
 
 - [Classical eikonal solutions outside compact convex obstacles](analysis/hiriart-urruty-eikonal-compact-convex-obstacle.md): exact angular classification and intrinsic signed-distance representation, with a real-analytic disk counterexample to the ambient signed-distance formulation in the 2016 survey. No arbitrary-domain claim.
+
+- [Convergence and multistability in Aldous’s fixed-city equation](dynamics/aldous-fixed-city-gradient-convergence-multistability.md): all positive trajectories converge for any dimension and ratio; arbitrarily many attracting equilibria refute initial-independence in the 2007 balanced conjecture. Not the stochastic city-founding model.
