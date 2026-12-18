@@ -2296,3 +2296,5 @@
 - [Harmonic measure dimension drops in incommensurate Cantor codings](probability/benjamini-peres-cantor-coding-dimension-drop.md): every homogeneous two-branch Cantor set with incommensurate contraction and coding scales, with a complete integer-base dichotomy for the middle-thirds set. Same Benjamini–Peres package.
 
 - [Nakajima rigidity at every algebraic degree for regular conjugates](geometry/nakajima-algebraic-support-regular-conjugates.md): all degrees and arbitrary branching away from the real sphere when every conjugate is finite and holomorphic near it. Complements the odd-degree theorem, not unrestricted algebraic rigidity.
+
+- [The second Benjamini–Peres coding-base question has a negative answer](probability/benjamini-peres-coding-base-zero-positive-dimension.md): one compact set has binary harmonic upper dimension zero and ternary upper dimension log 2 / log 3, using base-selective zero-dimensional traps. Same Cantor coding project, but a separate original question.
