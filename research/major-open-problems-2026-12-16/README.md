@@ -1944,3 +1944,5 @@
 - [Connected circulants with a linear zero-forcing / nullity gap](graphs/circulant-zero-forcing-linear-nullity-gap.md): sparse connected examples at every sufficiently large order, plus a deterministic Singer family; the earlier qualitative counterexample is credited.
 
 - [Walker's centered disjoint selection problem](analysis/walker-centered-disjoint-selection-packing-density.md): the sharp line supremum is \(12/(11+\sqrt{61})\); in all norms the constant lies within a universal \(O(d\log(d+1))\) factor of translative packing density.
+
+- [Tabachnikov's hyperbolic outer-billiard problem at small scale](dynamics/tabachnikov-hyperbolic-small-polygon-outer-periodic.md): every fixed convex polygon shape has isolated interior periodic orbits in all sufficiently small Klein copies, with arbitrarily many branches as the scale tends to zero; not the arbitrary-size conjecture.
