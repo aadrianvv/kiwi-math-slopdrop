@@ -2054,3 +2054,5 @@
 
 - [Fixed boundary apex](geometry/morales-amaya-section-cone-fixed-boundary-apex.md) and [fixed interior apex](geometry/morales-amaya-section-cone-fixed-interior-apex-pointwise.md): each classifies axial symmetry of sufficiently near section cones at one apex as exactly the ellipsoids. This corrects the literal revolution/sphere claims in Morales-Amaya v1 and does not address the separate stereographic compatibility hypothesis.
   - [One fixed section](geometry/morales-amaya-section-cone-axial-ellipsoids.md): for a nonellipsoidal section the qualifying apex locus has Hausdorff dimension at most d−2, [sharp in all dimensions](geometry/morales-amaya-section-cone-apex-locus-sharp.md).
+
+- [Thorisson’s setwise stationarity and coupling questions](probability/thorisson-setwise-stationarity-tail-coupling.md): canonical tail-density criterion and two-process weighted exact coupling, with a binary example whose full shifted laws converge setwise while their total variation remains 1/2. Classical tail-TV and early priority claims are distinguished.
