@@ -3181,3 +3181,5 @@
 - **Which countable abelian groups admit a generic invariant metric?** The exact criterion is that for every m, mA is zero or infinite, and the generic completion group is identified when it exists. This answers Doucha’s question beyond infinitely summed groups. [Manuscript](algebra/doucha-generic-invariant-metric-all-countable-abelian-groups.md)
 
 - **Exact sequential IDLA dispersion coefficient on the two-dimensional torus.** Dividing the longest individual path by N log² N gives 1/(4π) in probability and in mean. This refines the previously proved order; the parallel coefficient is not claimed. [Manuscript](probability/idla-torus-sequential-dispersion-sharp-constant.md)
+
+- **Exact sequential IDLA coefficient on the square grid.** A corner has coefficient 1/π in probability and in mean, and the same coefficient gives the worst-origin expected equivalent. No interior-origin lower or parallel coefficient is claimed. [Manuscript](probability/idla-grid-corner-sequential-sharp-constant.md)
