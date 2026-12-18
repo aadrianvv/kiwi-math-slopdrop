@@ -1372,3 +1372,7 @@
 - [A complete surface with infinite chromatic number at every geodesic distance](geometry/karabash-geodesic-all-distance-chromatic-instability.md): answers Karabash’s instability questions via variable-length clique patches, with the older fixed-distance construction credited.
 
 - [Exact eigenvalue atoms for sparsely randomized Jacobi matrices](probability/jacobi-spacer-resonance-small-factors.md): the nonresonant spacer count gives exponential decay, total resonance yields an exact affine test, and the same bound excludes small nonresonant integer factors. Stationary Wegner consequences are prior.
+
+- [A unique affine-area maximizer in smooth three-dimensional rotational containers](geometry/barany-affine-area-rotational-uniqueness.md): uniqueness among all inscribed convex bodies for positively curved bodies of revolution and their affine images.
+- [Unbounded small-scale geodesic chromatic oscillation](geometry/karabash-geodesic-small-scale-oscillation.md): answers Karabash’s separate oscillation question with finite chromatic number at every fixed distance, paired with arbitrarily large small-scale peaks.
+- [Infinite Fourier-translate rank for complex affine quadric pairs](analysis/ramm-fourier-rank-complex-quadrics.md): all leading ranks at least three, including proportional, definite, or complex forms with arbitrary linear terms; an extension of the scoped Fourier-rank package.
