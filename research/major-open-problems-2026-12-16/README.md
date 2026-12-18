@@ -3187,3 +3187,5 @@
 - **Alon’s half-dimensional Gram conjecture.** A single family of unit vectors realizes every input Gram matrix to entrywise error 16/√n in at most half the dimension. The same-family requirement, exact norms, and large-n linear realization are preserved; the spectral-box technique is credited. [Manuscript](combinatorics/alon-half-dimensional-gram-approximation.md)
 
 - **Sharp random simultaneous-transversal generation.** The worst failure rate in the faithful finite case is 2^(−n/2+o(n)), and generating simultaneous transversals exist for all finite groups at sufficiently large index whenever d(G)≤n. The finite random-rate assertion is narrower than the existence corollary. [Manuscript](algebra/button-chiodo-random-simultaneous-transversal-sharp-generation.md)
+
+- **Cameron’s exact core-rank threshold for generating transversals.** An effective finite maximum of scalar derivation dimensions gives the precise threshold in every degree, including a closed evaluation at odd primes. This is the one-sided function, not the simultaneous Nielsen problem. [Manuscript](algebra/cameron-generating-transversal-core-rank-exact.md)
