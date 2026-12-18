@@ -1681,3 +1681,5 @@
 - [The PSD Graph Complement Conjecture reduces to modularly prime graphs](combinatorics/graph-complement-rank-prime-reduction.md): the rank-sum defect under arbitrary substitution is at most the larger input defect. The older join, shadow, and all-nontrivial-module results are credited. Prime cases remain unsolved in general; independent proof check.
 
 - [Sharp leading face counts for equiprojective polyhedra](geometry/equiprojective-sharp-face-counts.md): maxima have leading terms k²/2 vertices, k²/2 facets, and k² edges, simultaneously attained asymptotically by sums of skew-plane polygons. Prior direction counts are credited; same equiprojective package and independently checked.
+
+- [Aldous's mean-field percolation of averages: the fixed-budget first-order curve](probability/aldous-mean-field-light-path-first-order.md): uniform law of large numbers for the simple-path cost frontier and longest light path, exact onset 1/e and saturation at the TSP constant. Earlier critical-window, cavity, incomplete-flow and TSP results are credited. Independently checked gadget, stitching, and exact-budget arguments.
