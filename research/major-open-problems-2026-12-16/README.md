@@ -2388,3 +2388,5 @@
 - [Aldous–Shkolnikov Problem 6.1: threshold-count law](probability/aldous-shkolnikov-wright-fisher-threshold-count-law.md) and [joint downcrossing law](probability/aldous-shkolnikov-wright-fisher-joint-downcrossing-law.md), one package.
 
 - [Sharp order for sums of two palindromes: matching lower](number-theory/two-palindromes-sharp-logarithmic-order-lower.md) and [upper](number-theory/zakharov-two-palindrome-sharper-upper.md), answering Zakharov’s order question in every base. The earlier prefix-tree lower bound is superseded.
+
+- [Almost-sure Hausdorff profiles and tail exponents for random hulls](geometry/schneider-random-hull-almost-sure-hausdorff.md), covering flat C² boundaries and power-law interior collars, with prior positive-curvature covering implications credited.
