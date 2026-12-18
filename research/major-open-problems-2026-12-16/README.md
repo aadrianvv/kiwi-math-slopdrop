@@ -1792,3 +1792,6 @@
 - [Averaged graph-cover extremality](combinatorics/watanabe-average-cover-bethe-type-equivalence.md), [the all-splits theorem](combinatorics/watanabe-average-cover-all-splits.md), and [the matching reduction](combinatorics/watanabe-matching-cover-mean-and-reduction.md): exact local-type comparisons and a fixed matching/perfect equivalence. General fixed covers remain open.
 
 - [Hedenmalm’s Dirichlet-symbol exponential integral](analysis/hedenmalm-dirichlet-symbol-exponential-growth.md): exact bounded, critical, and power-growth phases for explicit symbols, plus two equal-variance symbols with opposite boundedness. No universal optimum.
+
+- [Aldous–Lanoue–Salez long-range gamblers](probability/aldous-lanoue-salez-long-range-gambler-scaling.md): predicted solvent density order and a unique weighted vague path-space limit with locally finite positive-time support; no exact solvent prefactor.
+- [Melzak’s central-section ellipsoid inversion](geometry/melzak-ellipsoid-from-section-axis-moments.md): the exact two-mean fiber and unique identification by one additional variance.
