@@ -1338,3 +1338,5 @@
 - [The exact abelian permutation-stability degree](algebra/becker-mosheiff-exact-abelian-stability-degree.md): for finitely generated abelian groups of rank r the degree is max(1,r), closing the Becker–Mosheiff exponent gap; the rank-at-least-two repair bound retains a logarithmic factor.
 
 - [A counterexample to Ramm’s coupled elliptic uniqueness problem](analysis/ramm-coupled-elliptic-positive-counterexample.md): strictly positive polynomial couplings and constant-coefficient elliptic operators on a strongly convex analytic planar domain.
+
+- [Gaussian polynomial unlinking without a Morse hypothesis](probability/gaussian-unlinking-degenerate-tail-directions.md): every conditional tail-direction limit lies in the second polynomial’s invariance space; full unlinking for arbitrary sign-indefinite even-degree binary inputs in any ambient dimension.
