@@ -1909,7 +1909,7 @@
 
 - [Only squared minors are universally ordinary Rayleigh](algebra/srivastava-determinant-power-rayleigh-rigidity.md): one fixed integer witness tests every other exponent at all-ones weights. Earlier real-stability and exponent-one work is explicitly credited.
 
-- [Aldous–Fill’s uniform Berry–Esseen question](probability/aldous-fill-berry-esseen-rare-fast-mode.md): three states and a sign-valued observable refute the variance-free bound; finite effective times give Poisson excursions and the repaired variance-sensitive order is sharp.
+- [Aldous–Fill’s uniform Berry–Esseen question](probability/aldous-fill-berry-esseen-rare-fast-mode.md): three states and a sign-valued observable refute the variance-free bound; finite effective times give Poisson excursions and the repaired variance-sensitive order is sharp. A [simple 4-regular companion](probability/aldous-fill-normal-approximation-regular-bottleneck.md) gives collapse for fixed-rate walks with uniform stationarity and diverging asymptotic variance.
 
 - [Glynn–Whitt’s converse for random sums](probability/glynn-whitt-random-sum-converse-arbitrary-clock.md): gives the full nonrenewal CLT converse, and stronger tightness transfer at arbitrary scales even for anticipative clocks.
 
@@ -2325,3 +2325,5 @@
 
 - [Exact nearest relabeling of a typical Steiner system](combinatorics/steiner-systems-robust-relabeling-distance.md): uniform robust asymmetry for every fixed nontrivial Steiner parameter pair and exact transposition-only minimum, beyond ordinary asymmetry.
 - [Kunstmann’s contractive weights for uniformly bounded semigroups](operator-theory/kunstmann-weighted-linfty-resolvent-obstacle.md): sharp resolvent criterion and least weight, plus a positivity-improving self-adjoint counterexample to automatic existence. The earlier signed obstruction is credited.
+
+- [Sharp logarithmic lookahead for uniform Galton–Watson sampling](probability/lyons-pemantle-peres-uniform-tree-log-lookahead.md): in a fixed depth advance-information, no-backtracking model, the mean conditional total variation threshold is at log base m of n, with an explicit proportional policy and an all-policy converse. This is a separate question from the consistent-flow dimension result, and does not settle unrestricted query complexity.
