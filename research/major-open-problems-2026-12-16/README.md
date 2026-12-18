@@ -2926,3 +2926,6 @@
 - **Stationary mean bias for projected stochastic gradient.** At a smooth strictly active constraint, an exact first-order bias includes boundary curvature times the cross-covariance of the gradient noise. [Manuscript](probability/pasupathy-honnappa-hunter-projected-sgd-curvature-bias.md)
 
 - **Modulus support density for Kadets's Lomonosov body.** Fractional Cauchy transforms give peak maps approaching the identity in Wiener norm, proving the exact named density question for this body in complex c0. [Manuscript](analysis/kadets-lomonosov-c0-modulus-support-density.md)
+
+- **Exact parameters for round Antoine necklaces.** Excludes 19 links even with unequal scales and arbitrary orientations at regular core centers; exact alternating region and sharp dimension correction for all large counts. [Manuscript](geometry/kuperberg-antoine-round-necklace-parameters.md)
+- **Burdzy’s exit directions on tangent-supported sets.** Sphere or oriented hemisphere at those exit points, even without domain regularity; an arbitrary-boundary solution is not claimed. [Manuscript](probability/burdzy-exit-directions-tangent-supported-boundary.md)
