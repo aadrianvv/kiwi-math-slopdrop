@@ -1183,3 +1183,7 @@
 ### Prior-work hold — outerplanar bunkbed inequality (unranked)
 
 [Independent narrower derivation](probability/bunkbed-outerplanar-partition-cones.md) and [exact Python replay](probability/bunkbed-outerplanar-cone-replay.py). Correia’s [earlier December 11 preprint](https://aixiv.online/abs/2612.04008) claims the overlapping, strictly broader \(W_4\)-minor-free theorem using related partition-state cones. Retained for reproducibility; not counted or claimed as a new solution.
+
+### Sharp regularity for rotation-invariant weighted even-plane Radon transforms
+
+[Research manuscript](analysis/goncharov-novikov-radon-even-plane-sharp-regularity.md): for every even plane dimension \(2k\), obtains exterior support and injectivity at \(C^{k-1,1}\), and one positive weight, arbitrarily close to one, lying in all subendpoint Hölder classes and annihilating a smooth radial input. Covers every larger ambient dimension. Prior continuous two-plane counterexamples and the classical spherical-harmonic reduction are credited. No odd-dimensional-plane or nonrotation-invariant claim. Independent proof check passed; external review pending.
