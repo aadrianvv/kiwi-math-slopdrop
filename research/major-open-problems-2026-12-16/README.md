@@ -2279,3 +2279,5 @@
 - [Lyons–White’s concavity question for deterministic Coxeter rates](probability/lyons-white-coxeter-concave-escape-speed.md): affirmative for all nonnegative rates, by applying the credited harmonic-cocycle energy principle and a direct continuous-time derivation. No finite-time concavity is claimed.
 
 - [Fixed-dimensional failure of the sampled-plane linear bound](geometry/rademacher-vempala-fixed-dimension-linear-failure.md): in every fixed dimension at least five, no finite dimension-dependent factor restores the conjectured linear dependence. Companion to the analytic counterexample.
+
+- [When signed and ordinary sumset minima agree at every fold](additive-combinatorics/bajnok-matzke-signed-sumset-equality-all-folds.md): exact classification for every finite abelian group and every fold, correcting the printed elementary numerical conjecture in its small-size δ=1 cases. Supersedes the two-fold-only scope; does not determine the larger signed minimum.
