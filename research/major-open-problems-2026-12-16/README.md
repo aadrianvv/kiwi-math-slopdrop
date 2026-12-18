@@ -2616,3 +2616,5 @@
 - **Exact subcritical local-time deficit.** In the divergent-integral regime below square-root growth the deficit on the integrated-wall scale is exponential with an explicit rate. This determines the fixed-logarithmic-deficit probability, not merely its order. [Companion proof](probability/benjamini-berestycki-local-time-integrated-hazard-law.md)
 
 - **The spatial crossover of fixed-site averaging fluctuations.** At the quarter-power scale the limit is the central Gaussian plus a difference of independent barycenter fluctuations, with an explicit extra variance. [Companion proof](probability/aldous-lanoue-averaging-quarter-scale-crossover.md)
+
+- **Exact summed variance for Aldous’s half-coupled walks.** The positive coincidence excess decays with exponent 3/2 and leading constant 1/(4√π). This is the aggregate, not the fixed-site variance. [Manuscript](probability/aldous-half-coupled-walk-summed-variance.md)
