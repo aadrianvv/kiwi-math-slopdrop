@@ -3047,3 +3047,5 @@
   **Bounded one-sphere companion:** for each fixed outer observer sphere, every nearby convex body in Hausdorff distance from the smaller round ball is rigid without a prior normalization or boundary regularity. Global rigidity from an arbitrary bounded shell is still open. [Manuscript](geometry/bianchi-gruber-one-sphere-local-axial-cones.md)
 
   **Arbitrary numbers of weights:** primitive monodromy holds at degrees supported on at most two primes. A wider maximal-prime overlap-graph theorem gives exact even-star obstructions and primitive half-order at those exceptions; the unrestricted conjecture remains open. [Companion proof](algebra/hertling-zilke-saito-prime-overlap-monodromy.md)
+
+  **Full pair-overlap upgrade:** the prime-graph criterion now allows an arbitrary component containing both 2 and 3. Every reduced pair-profile case has primitive monodromy apart from the classified even stars, which retain primitive half-order. [Companion proof](algebra/hertling-zilke-saito-arbitrary-pair-overlap.md)
