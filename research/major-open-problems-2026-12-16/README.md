@@ -1502,3 +1502,5 @@
 - [Foss’s half-loaded two-server waiting tail](probability/foss-half-loaded-queue-exact-stable-tail.md): the exact stable-path constant for all regularly varying service tails of index between one and two, with Poisson arrivals.
 
 - [Full-dimensional bounded lacunary bases](analysis/nicolau-lacunary-bounded-parameter-full-dimension.md): for each point and finite centered Lipschitz family, there are full-dimensional sets of bases giving bounded sums; this reverses the fixed-base quantifier.
+
+  - [Nonalternating B-family zero law](analysis/zudilin-B-varying-parameter-cubic-zero-law.md): the cubic-scale distribution for every linearly varying real parameter and simplicity at exceptional integers; credits the earlier all-real zero-location theorem.
