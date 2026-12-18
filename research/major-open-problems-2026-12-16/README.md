@@ -2744,3 +2744,5 @@
 - **Santaló–Ivanov sphere bisection, local theorem.** Among fixed-area metrics in a full neighbourhood of the round sphere, the round metric strictly maximizes the shortest connected fence near half area, with a quantitative quadratic bound. The global question remains open. [Manuscript](geometry/santalo-ivanov-nearly-round-sphere-bisection.md)
 
 - **Van der Laan companion: exact threshold.** A 23-line rational Bellman envelope gives the threshold (372461/703125), verifies the author’s structural Condition 36 and makes every greedy path eventually enter the stated action cycle. [Manuscript](probability/van-der-laan-work-repair-exact-threshold.md)
+
+- **Propp’s honeycomb hexagons (1999, Problem 28).** Exact counts for arbitrary side lengths reduce to a boundary pairing of size only the colour excess. Both outer-boundary conventions in the original description are covered and distinguished by the printed 5,187 specimen. [Manuscript](combinatorics/propp-honeycomb-hexagon-extra-edges-exact.md)
