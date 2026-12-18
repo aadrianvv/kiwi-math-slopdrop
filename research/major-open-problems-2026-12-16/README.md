@@ -3110,3 +3110,5 @@
 
 - **Sharp regularity for König–Koldobsky near the ball.** For k-plane sections the dividing radial regularity exponent is k+1: comparison above, counterexamples below, and counterexamples also at the integer endpoint for even k. The odd-k endpoint remains open. [Manuscript](geometry/konig-koldobsky-surface-busemann-petty-sharp-near-ball-regularity.md)
 - **Lassak’s widest quadrilateral in a disk.** The conjectured kite achieves the sharp bound, with an exact description of the cyclic optimizers. [Manuscript](geometry/lassak-widest-quadrilateral-in-disk.md)
+
+- **Miyoshi–Rolski’s converses for supermodular regularity.** A strictly positive, reversible four-state Markov chain answers both converses negatively; its continuous-time version fails stochastic monotonicity at every positive time. [Manuscript](probability/miyoshi-rolski-supermodular-regularity-converse-counterexample.md)
