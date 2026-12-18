@@ -1155,3 +1155,7 @@
 ### Middle-dimensional q-Kneser chromatic number over the four-element field
 
 [Research manuscript](finite-geometry/q-kneser-four-field-chromatic-number.md): proves the Blokhuis–Brouwer–Szőnyi formula \(4^k+4^{k-1}\) for all ranks over \(\mathbb F_4\), covering the previously open range \(k\ge4\). The proof combines exact quotient fibers, a Grassmann spectral bound, and a sharper count of adjacency between color classes. The fields of order 2 and 3 remain open here. Independent proof check passed; external review pending.
+
+### Prescribed Steklov conductivities on vanishing-height fixed-boundary graphs
+
+[General tensor theorem](analysis/steklov-fixed-boundary-programmable-conductivity.md) and [variational proof](analysis/steklov-fixed-boundary-high-conductivity-graphs.md): for any smooth uniformly positive bulk conductivity on a bounded smooth domain of dimension at least three, construct uniformly flat-approaching codimension-one graphs with exactly the original boundary, realizing its full fixed-index rescaled Steklov spectrum and a trace-integral volume law. Prior fixed-boundary unboundedness and forward rough-surface homogenization are credited. Independent proof check passed; external review pending.
