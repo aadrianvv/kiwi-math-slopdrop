@@ -1279,3 +1279,5 @@
 - [Gallai path decompositions for three line-graph families](discrete/gallai-line-graph-port-decompositions.md): Euler and root-port arguments, plus a spanning equal-path factorization in the regular bipartite case; independently checked, exact historical priority for all subranges left open.
 
 - [Rectangular random assignment: finite-size correction and local optimal law](probability/random-assignment-rectangular-finite-size.md): same package as the square theorem; independently checked two-type tree uniqueness, selected-cost distribution and law-dependent correction at every fixed aspect ratio in (0,1).
+
+- [Random assignment: one expansion at all aspect ratios](probability/random-assignment-all-aspect-correction.md): same package; arbitrary thin or nearly balanced matrices and edge-dependent quadratic costs with a common slope, assuming only finite first moments. Independently checked.
