@@ -1590,3 +1590,5 @@
 - [Unequal-size colourful simplicial depth](geometry/sarrabezolles-unequal-colorful-simplicial-depth.md): Sarrabezolles’s thesis-introduction conjecture holds when every class has at least d+1 points. Smaller classes in the wider numbered conjectures are not covered.
 
 - [Systolic cuts and fractional-index zero](geometry/venet-fractional-index-systolic-cut.md): all nonsimply connected closed Riemannian manifolds in dimensions at least three and closed orientable hyperbolic surfaces, including all fixed exponential bandwidths; weaker threshold for arbitrary surfaces.
+
+- [Lev’s modular progression-cover constant](geometry/lev-progression-cover-sharp-constant.md): exact fixed-size sharp asymptotic over all primes, a power saving for n≥4, and a Haar-lattice limit for random sets; the span/length distinction at n=2 is explicit.
