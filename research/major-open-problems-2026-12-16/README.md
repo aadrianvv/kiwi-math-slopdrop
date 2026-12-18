@@ -2712,3 +2712,5 @@
 - **Hardy and infinite Fock quasi-radial Toeplitz algebras.** The Hardy linear span is a proper Pólya-harmonic space and the full Hardy algebra admits no bounded-uniform-continuity metric model; the infinite Fock finite-section inclusion is strict and all full-block projections are excluded. [Hardy proof](analysis/bauer-rodriguez-hardy-quasiradial-no-metric-algebra.md) · [Fock proof](analysis/bauer-rodriguez-infinite-fock-quasiradial-strict-sections.md)
 
 - **Croft–Falconer–Guy A15, planar perimeter measures.** The sharp inner and outer symmetry ratios are 2/3 and √3/2, with equilateral triangles the only lower extremizers in both cases. [Manuscript](geometry/croft-falconer-guy-planar-perimeter-symmetry.md)
+
+- **Jiang–Kim–West’s 2003 minimum-cutset question.** A graph occurs as a unique minimum cutset in a bridged host exactly when it is connected with no induced four- or five-cycle; with convexity required, exactly when it is connected and bridged. [Manuscript](graphs/jiang-kim-west-bridged-minimum-cutsets-complete.md)
