@@ -2844,3 +2844,5 @@
 - **Zamfirescu’s 1998 three-farthest-points conjecture.** A nonempty Hausdorff-open set of convex surfaces has a point with at least three distinct farthest points, even under unrestricted convex-body perturbations. The construction extends to higher dimensions. [Manuscript](geometry/zamfirescu-three-farthest-points-open-convex-family.md)
 
 - **Kolountzakis–Lev tiling rigidity for Fourier quasicrystals.** A unit-mass Fourier quasicrystal on the line admits a nonzero integrable tile of finite cozero measure exactly when it is a finite disjoint union of complete arithmetic progressions. The unrestricted tiling question remains open. [Manuscript](analysis/kolountzakis-lev-finite-measure-quasicrystal-tiling-rigidity.md)
+
+- **Logarithmic heat on the interval, exact interior residues.** Determines all actual interior poles and signs, proves the remaining two nonvanishing clauses of Rosenzweig–Stanfill Open Problem 1.6 under their Taylor convention, and corrects the missing odd residue term. Same package as the endpoint result; the known even-index cancellation is credited. [Manuscript](analysis/mazya-logarithmic-heat-interior-legendre-residues.md)
