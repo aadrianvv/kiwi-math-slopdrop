@@ -1533,3 +1533,5 @@
 - [Ghomi’s two nonconvex Minkowski uniqueness questions](geometry/ghomi-nonconvex-minkowski-sliding-dents.md): sliding dents preserve the smooth curvature and area data, and a matched triangulated notch preserves each convex face’s normal and area.
 
 - [Sharp local integrability for complex elliptic equations](analysis/complex-elliptic-sharp-sector-integrability.md): the exact (p)-elliptic range and sharp symmetric numerical-sector threshold; Hermitian coefficients alone give only the Sobolev guarantee.
+
+- [Foss–Konstantopoulos continuum-cascade height](probability/foss-konstantopoulos-continuum-cascade-height.md): the exact speed and logarithmic centering with tight fluctuations in every dimension; no limiting fluctuation law is asserted.
