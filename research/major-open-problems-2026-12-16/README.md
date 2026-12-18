@@ -3045,3 +3045,5 @@
 - **The unique optimal affine position for the shortest Euclidean billiard.** Over determinant-one affine changes, every convex body has a unique maximizing position modulo Euclidean isometries, characterized by finitely many positive-semidefinite contacts. For polytopes this is a finite convex program; the regular simplex uniquely maximizes the fixed-volume simplex heat exponent. [Manuscript](geometry/convex-billiard-unique-optimal-affine-position.md)
 
   **Bounded one-sphere companion:** for each fixed outer observer sphere, every nearby convex body in Hausdorff distance from the smaller round ball is rigid without a prior normalization or boundary regularity. Global rigidity from an arbitrary bounded shell is still open. [Manuscript](geometry/bianchi-gruber-one-sphere-local-axial-cones.md)
+
+  **Arbitrary numbers of weights:** primitive monodromy holds at degrees supported on at most two primes. A wider maximal-prime overlap-graph theorem gives exact even-star obstructions and primitive half-order at those exceptions; the unrestricted conjecture remains open. [Companion proof](algebra/hertling-zilke-saito-prime-overlap-monodromy.md)
