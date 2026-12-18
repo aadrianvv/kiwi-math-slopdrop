@@ -2089,3 +2089,5 @@
 - [Local Bonnesen section–projection rigidity](geometry/bonnesen-local-finite-odd-bandwidth.md): joint injectivity up to translation and central reflection near a ball at every fixed odd harmonic bandwidth, with arbitrary nearby even supports. Not global rigidity.
 
 - [Kechris’s and Doucha’s unitary-group questions](functional-analysis/kechris-doucha-dense-universal-hall-unitary.md): one faithful Hall-group representation is strongly dense and contains every separable unitary representation of every countable locally finite group, with exact finite-subgroup coherence.
+
+- [De March’s power-cost affine intersection count](optimal-transport/de-march-power-cost-sharp-affine-intersections.md): exact cyclic maximum in every dimension, with rational counterexamples to the generic count in parts of both claimed ranges as well as the conjectured range. The lower bound is not contradicted; a separate maximizing transport construction realizes the excess branches.
