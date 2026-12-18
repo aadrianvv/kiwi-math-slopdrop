@@ -2105,3 +2105,5 @@
 - [A 1-dependent process with no stationary Harris Markov representation](probability/bradley-one-dependent-no-harris-representation.md): answers the 1984 Berbee–Bradley problem and Bradley’s 2005 Question 6 even with uniform real marginals. Proper colorings hidden in additive shares rule out the repeated words forced by Harris minorization.
 
 - [Pinsky’s exact weak-law threshold for increasing-subsequence counts](probability/pinsky-increasing-subsequence-sharp-lln-threshold.md): the weak law holds if and only if k = o(n^(2/5)); above this scale the planted and uniform permutation laws become asymptotically singular. The proof uses an elementary diagonal-band count, not the variance of the count under test.
+
+- [Strictly convex homogeneous bodies with exactly two floating equilibria](geometry/beig-schmidt-floating-exactly-two-configurations.md): answers the existence question of Beig–Schmidt §5 in every dimension d≥3, near the ball, for each fixed relative density outside a finite exceptional set. At half density 2d is the sharp minimum.
