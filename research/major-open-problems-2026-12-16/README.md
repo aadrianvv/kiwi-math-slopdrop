@@ -1325,3 +1325,5 @@
 - [Dol’nikov’s all-but-one conjecture for affine-regular hexagonal differences](geometry/dolnikov-all-but-one-affine-regular-hexagon.md): all numbers of colors for this shape family, including triangles, with an unequal-width distinct-owner extension.
 
 - [Finite Euclidean transplantation rigidity for Robin drums](analysis/robin-drums-finite-transplantation-rigidity.md): proof for polyhedra and a [Lipschitz-domain extension for true intertwiners](analysis/robin-drums-lipschitz-finite-transplantation.md); not a claim of general Robin spectral rigidity.
+
+- [Ebenfelt–Khavinson–Shapiro radial harmonic measure](analysis/ebenfelt-khavinson-shapiro-radial-harmonic-measure.md): strongly convex nonspherical branches and open exponent intervals in every dimension at least three, plus global rigidity for powers above the Poisson-ball exponent.
