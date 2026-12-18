@@ -1795,3 +1795,5 @@
 
 - [Aldous–Lanoue–Salez long-range gamblers](probability/aldous-lanoue-salez-long-range-gambler-scaling.md): predicted solvent density order and a unique weighted vague path-space limit with locally finite positive-time support; no exact solvent prefactor.
 - [Melzak’s central-section ellipsoid inversion](geometry/melzak-ellipsoid-from-section-axis-moments.md): the exact two-mean fiber and unique identification by one additional variance.
+
+- [Aldous–Brightwell’s greedy coincidence construction](probability/aldous-brightwell-greedy-coincidence-exact-rsa.md): exact limiting constant specified by a coupled parking equation, with a certified lower bound above the 2001 heuristic. The optimal-subset limit is not claimed.
