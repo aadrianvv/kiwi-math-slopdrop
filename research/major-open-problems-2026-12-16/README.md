@@ -1741,3 +1741,5 @@
 - **Hilbert triangulations for every exponent-two simplicial lattice cone.** A half-integral invariant survives each stellar subdivision, giving coherent unimodular triangulations even at unbounded index beyond the totally equimodular class. [Manuscript](discrete-geometry/simplicial-cones-binary-quotient-hilbert-triangulation.md)
 
 - **Rogers’s worn-stone question: exact rate dichotomy.** Under smooth Gauss-curvature flow, the leading quadrupole is exactly the criterion for faster best-ellipsoid approximation, with an explicit Hausdorff constant and nonspherical equality examples. [Manuscript](geometry/rogers-firey-ellipsoid-sphere-rate-dichotomy.md)
+
+- **Melzak’s minimum umbilics at constant width.** The exact minimum is two, realized by an explicit analytic positively curved perturbation of a ball. No general Carathéodory claim. [Manuscript](geometry/melzak-constant-width-two-umbilics.md)
