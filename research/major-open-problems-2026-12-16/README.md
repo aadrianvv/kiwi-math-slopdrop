@@ -1451,3 +1451,5 @@
 - [Supercritical stable allocation with arbitrary iid appetites](probability/hoffman-holroyd-peres-marked-supercritical-radius.md): sharp exponential-volume site and center tails, even at infinite mean appetite.
 
 - [Barton–Ward harmonic exit-radius uniqueness](probability/barton-ward-harmonic-radius-uniqueness.md): proves Conjecture 6.1 and the all-dimensional radially nested pair theorem, modulo polar sets.
+
+- [Cactus joint numerical ranges](analysis/li-poon-cactus-joint-numerical-ranges.md): exact graph classification for aligned pairs with all diagonals, plus all planar and maximal-dimensional cycle projection classifications.
