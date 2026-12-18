@@ -3073,3 +3073,5 @@
 - **Thompson’s missed derangement orbitals under product action.** The full-base wreath property is detected by the base action. For Müller’s previously known counterexample the new missed-orbital graph is exactly its Cartesian power, giving arbitrarily large primitive product-action failures. [Manuscript](algebra/thompson-kourovka-derangements-product-action.md)
 
   **Universal representation companion:** every complete probability space is a pointwise measure-preserving image of a Hausdorff zero-dimensional quasi-Radon probability space realized as an outer-full subspace of a compact Radon space. This is a point-map result on the whole completed domain, not only measure-algebra representation. [Manuscript](analysis/quasi-radon-universal-measure-space-surjection.md)
+
+- **Lassak’s even circumscribed regular polygons fail to minimize diameter.** The 2017 disk question is negative for every even n at least six, while the square remains optimal. A constant-width variation upgrades this to a strict universal improvement below sec(π/n), without claiming the optimum. [Manuscript](geometry/lassak-circumscribed-polygon-diameter-strict-improvement.md)
