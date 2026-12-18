@@ -3205,3 +3205,5 @@
 - **Nonlinear fourth-order corner obstruction near p=2 (Maz’ya Problem 47).** A fully coercive vectorial Hessian energy has clamped logarithmically rotating minimizers, ruling out universal single-real-power profiles at this scope. The general asymptotic question remains open. [Manuscript](analysis/mazya-nonlinear-fourth-order-logarithmic-corners.md)
 
 - **Upper-range skew determinant monotonicity fails.** Exact witnesses in the two original guarded ranges, even in the dihedral cocyclic-equivalent class; no claim about Cameron–Lin global extremizers. [Manuscript](combinatorics/armario-skew-determinant-upper-range-reversal.md)
+
+- **Planar simplicial median and the deepest count.** The closed convention has a nonnormal planar limit with an explicit Poisson correction, while open counting has a Gaussian limit. The expected deepest count has an exact second-order expansion for smooth angularly balanced sampling laws. [Proof](probability/arcones-chen-gine-planar-simplicial-median-and-deza-expected-maximum.md) · [General case](probability/simplicial-median-angularly-balanced-extension.md)
