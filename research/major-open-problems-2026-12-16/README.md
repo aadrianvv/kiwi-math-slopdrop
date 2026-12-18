@@ -1885,5 +1885,6 @@
   - [Uniform counts for simplex products](geometry/santos-regular-subdivision-count-uniform-simplex-products.md): the sharp logarithmic order when both factors grow, uniformly in aspect ratio, and for any fixed number of factors.
 
 - [Benjamini–Izkovsky–Kesten’s bridge range upper bound](probability/benjamini-izkovsky-kesten-bridge-range-upper.md): Open Problem 3 holds at arbitrary return rates, with a stronger exponential tail at the spectral-edge bound and no need for a range limit.
+  - [Nonvanishing and the exact subsequential mean](probability/benjamini-izkovsky-kesten-bridge-range-nonvanishing.md): answers Open Problem 2 for the original symmetric walks, with the exact attainable spectral-edge value and a nonsymmetric counterexample.
 
 - [Steinhaus sets for all imaginary-quadratic ideal lattices](arithmetic/steinhaus-imaginary-quadratic-ideal-lattices.md): one set meets every isometric copy exactly once, including all triangular-lattice copies; simultaneous for equal-norm ideals. Set-theoretic, not measurable. The finite common-tile note is a related but distinct result.
