@@ -2796,3 +2796,6 @@
 - **McMillan’s Brownian exit directions at arbitrary flat screens.** The angular cluster set is exactly a hemisphere or the whole sphere; also localizes to exits on prescribed planes and spheres. The arbitrary-domain question remains open. [Manuscript](probability/burdzy-mcmillan-flat-screen-angular-dichotomy.md)
 
 - **Exact logarithmic rarity for the Cameron–Preece primitive-root equality.** The decay exponent is asymptotic to log₂ x log₄ x / log₃ x, beyond the known zero density. [Manuscript](number-theory/cameron-preece-primitive-lambda-roots-sharp-rare-event.md)
+
+- **Dynamic longest-queue polling with large setups (2011 question).** A three-queue model has a unique fluid cycle but exactly any prescribed number of distinct stationary polling phases at a fixed queue. [Fluid reduction](probability/boon-boxma-winands-longest-queue-fluid-phase-mixture.md) · [Arbitrary phase count](probability/boon-boxma-winands-longest-queue-arbitrarily-many-atoms.md)
+- **Armstrong’s constant-width Zoll question (1966), local rigidity at fixed bandwidth.** A second-order spherical-harmonic obstruction excludes every nontrivial polynomial leading direction. The unrestricted question remains open. [Manuscript](geometry/armstrong-constant-width-zoll-finite-harmonic-rigidity.md)
