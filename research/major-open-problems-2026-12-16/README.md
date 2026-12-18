@@ -2951,3 +2951,5 @@
 - **Rolling-horizon limits in Arapostathis’s setting.** Exponentially convergent relative values and even uniform state mixing do not prevent infinite average running cost for every finite rolling horizon. [Manuscript](probability/arapostathis-rolling-horizon-rvi-infinite-cost.md)
 
 - **Wu’s hidden graph density question.** Even all labeled fixed-horizon diffusion paths cannot consistently distinguish fixed positive edge densities; their annealed law has relative entropy O(1/n) from the complete-graph law. [Manuscript](probability/wu-hidden-dense-graph-density-not-estimable.md)
+
+- **Barnard’s centered-difference strip-width conjecture.** A real degree-eight polynomial refutes the 1990 monotonicity assertion, at steps arbitrarily far beyond either proposed width scale. [Manuscript](analysis/barnard-centered-divided-difference-width-counterexample.md)
