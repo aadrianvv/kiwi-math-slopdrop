@@ -1331,3 +1331,6 @@
 - [Anisotropic harmonic-gradient companion](analysis/mateljevic-no-proper-harmonic-gradient-convex-domain.md): extends the Mateljević obstruction to positively curved convex source domains under the same signature gate.
 
 - [Exact planar eigenvalue–torsion diagram slopes](analysis/lucardesi-zucco-simply-connected-sharp-slopes.md): resolves the minimal convex vertex slope and gives both extremal slopes for all simply connected domains, even without boundary regularity.
+
+- [Gaussian polynomial unlinking for one-sided separable inputs](probability/gaussian-unlinking-separable-radial.md): unrestricted second polynomial, including a [nonseparable dominant-ray companion](probability/gaussian-unlinking-dominant-rays.md).
+- [Larman’s convex-body skeleton problem](geometry/larman-skeleton-smooth-cap-conical-corner.md): smooth normal caps and conical corners, with locally finite graph embeddings or simultaneous simplex skeleta under their stated hypotheses.
