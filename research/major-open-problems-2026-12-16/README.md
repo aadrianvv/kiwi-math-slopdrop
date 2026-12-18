@@ -2270,3 +2270,6 @@
 - [Structural primary-fibre criteria for Robins's planar tiling problem](discrete/robins-planar-lattice-tiling-primary-fibre-criteria.md): a visible-subgroup criterion with arbitrary two-prime exponents and a sparse multi-prime criterion leaving one valuation unbounded. Same project; unrestricted problem remains open.
 
 - [Murphy’s exact-coupling dimension diagram](probability/murphy-exact-coupling-hausdorff-dimension-diagram.md): every pair of coupling-set and support-group Hausdorff dimensions in the triangle is attained by compact symmetric nonatomic laws with all convolutions singular; also resolves the nonabelian Borel question.
+
+- [The 183-point Deza–Cameron perfect matroid design](matroids/deza-cameron-perfect-matroid-design-183.md): contraction sends any exterior plane to a forbidden maximal arc; excludes the exact 183/3/21 type using the published order-nine classification, not a new enumeration.
+- [Aldous–Fill’s Sinclair flow question at diameter two](probability/aldous-fill-sinclair-flow-diameter-two.md): sharp logarithmic obstruction on simple unweighted regular graphs with bounded relaxation time, and an elementary proof of the prior nonuniform upper bound.
