@@ -2572,3 +2572,5 @@
 - **Left patience piles and left Hammersley particles.** A fixed number of piles has a joint functional Brownian limit with strictly positive covariance. The stationary companion extracts a density and proves that no finite pile-index memory suffices. [Functional limit](probability/aldous-diaconis-left-pile-functional-clt.md) · [Density and memory](probability/aldous-left-hammersley-stationary-density-and-memory.md)
 
 - **Sharp order for Melzak’s right cylinders.** An explicit distorted simplex bounds every right cylinder by C/√n of its volume, matching the universal lower in dimensional order. [Upper example](geometry/melzak-inscribed-right-cylinder-sharp-simplex.md)
+
+- **Babson et al.’s permutation-locus dimension conjecture.** The dimension formula holds for every number of labels. Disjoint-order independence generates the exact polynomial identity ideal, and the uniform law has a realizable relative neighborhood. [Dimension and ideal](probability/babson-disjoint-order-shuffle-permutation-locus.md) · [Local realization](probability/babson-permutation-locus-uniform-and-minimal-local-word.md)
