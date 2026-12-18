@@ -2710,3 +2710,5 @@
 - **Exact local time along subcritical iterated-logarithm curves.** The Brownian limsup constant is explicit for every subcritical amplitude, sharpening the 1995 near-critical equivalent of Burdzy and San Martín. [Manuscript](probability/burdzy-san-martin-exact-subcritical-local-time-lil.md) · [Negative answer to the separate 1995 finite-time stochastic-order question](probability/burdzy-san-martin-davis-local-time-curve-order.md)
 
 - **Hardy and infinite Fock quasi-radial Toeplitz algebras.** The Hardy linear span is a proper Pólya-harmonic space and the full Hardy algebra admits no bounded-uniform-continuity metric model; the infinite Fock finite-section inclusion is strict and all full-block projections are excluded. [Hardy proof](analysis/bauer-rodriguez-hardy-quasiradial-no-metric-algebra.md) · [Fock proof](analysis/bauer-rodriguez-infinite-fock-quasiradial-strict-sections.md)
+
+- **Croft–Falconer–Guy A15, planar perimeter measures.** The sharp inner and outer symmetry ratios are 2/3 and √3/2, with equilateral triangles the only lower extremizers in both cases. [Manuscript](geometry/croft-falconer-guy-planar-perimeter-symmetry.md)
