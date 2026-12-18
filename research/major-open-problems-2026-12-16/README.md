@@ -1407,3 +1407,5 @@
 - [Aldous–Lando and Tóth: sharp absolute Steiner-spanner length](geometry/aldous-lando-steiner-stretch-length-sharp.md): matching two-parameter bounds for average and worst cube inputs and integer lattice sections in every fixed dimension; both planar stretch–length exponents are 3/4.
 
 - [Steiner companion: all Minkowski norms](geometry/steiner-spanner-all-minkowski-norms.md): the upper order is uniform over all norms, with matching lower orders for each fixed norm having a positively curved patch; this does not assert sharpness for flat norms.
+
+- [Anonymous Hamming powers in every finite dimension](discrete/csp-infinite-hamming-all-dimensional.md): maximality of the infinite closed automorphism group and a full CSP/core dichotomy for every symmetric Hamming reduct; the higher-dimensional separately named axes are not claimed.
