@@ -2258,3 +2258,5 @@
 - [Bianchi's planar cross-covariogram problem at C²+ regularity](geometry/bianchi-planar-cross-covariogram-c2.md): all four planar positively curved bodies at the requested regularity, lowering the previous C⁸+ threshold; uniqueness is up to the exact trivial associates.
 
 - [Meyer's best projection-to-section ratio](geometry/meyer-bounded-projection-ratio-polynomial-order.md): a universal square-root upper bound and deterministic lower examples within a logarithmic factor in dimensions that are powers of two. This rules out a dimension-free bound and establishes the sharp limsup polynomial exponent; exact order remains open.
+
+- [The three-dimensional cross-covariogram with Dini curvature](geometry/bianchi-three-dimensional-cross-covariogram-dini.md): uniqueness of two unrelated smooth factors up to the exact associates. Companion to the planar theorem; not bare C²+ or the ordinary one-body problem.
