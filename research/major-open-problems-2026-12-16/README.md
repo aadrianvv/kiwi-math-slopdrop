@@ -1805,3 +1805,5 @@
 - [Cowan’s thinner-choice rectangle equilibrium](probability/cowan-chen-thinner-rectangle-stationary-density.md): exact stationary ratio density by a uniformly convergent series and scalar quadratures, with geometric convergence.
 
 - [Lanoue’s delayed finite-support counterexample](probability/lanoue-metric-coalescent-delayed-finite-support.md): a smooth positive nonmonotone rate gives a strictly positive coming-down threshold on a mixed-probability event. Decreasing power laws are not covered.
+
+- [Aldous–Fill's exact polymer relaxation gap](probability/aldous-fill-polymer-coagfrag-exact-count-gap.md): finite equality to the count chain and a sharp dilute asymptotic, without a false strong lumping argument.
