@@ -1440,3 +1440,5 @@
 - [A Euclidean Sobolev trace obstruction](analysis/mazya-extremal-length-euclidean-trace-obstruction.md): the weighted-arc condition does not suffice for approximate traces on arbitrary domains; a weighted-completion version holds.
 
 - [A Polish Feller realization of Aldous–Towsner limits](probability/aldous-towsner-polish-feller-realization.md): characteristic topology, jointly continuous heat kernels, and preservation of the full sampled array, on the twin-free state space.
+
+- [Explicit bounds for the common online MST cost](probability/aldous-angel-berestycki-online-mst-explicit-bounds.md): companion giving a rigorous 1.5536388–2.1326575 bracket and the exact time-only Poisson threshold optimum.
