@@ -2220,3 +2220,5 @@
 - [Major’s nonextremal singleton question](probability/major-nonextremal-singletons-cut-renewal.md): the exact cut-renewal law gives probability asymptotic to 4/log n and an exponential conditional limit. Major’s bridge constant is prior; the almost-sure limsup constant is not claimed.
 
 - [Sharp persistence under polynomial spectral vanishing](probability/gaussian-persistence-polynomial-vanishing-spectrum.md): matches the continuous-space power-law log-persistence order in every fixed dimension under polynomial low- and high-frequency assumptions, and gives the exact leading n log n coefficient in the lattice case. Fractional Brownian increments are treated by a separate determinant argument; no exact continuous coefficient is claimed.
+
+- [The exact limsup constant for once-crossed random-walk edges](probability/hu-peng-song-tan-rare-edge-exact-limsup.md): the edge constant is twice the site constant, hence 1/8 by Feng–Hao’s site theorem. This answers the revised Hu–Peng–Song–Tan questions on the exact value and the proposed equality; the site value and qualitative results are not new.
