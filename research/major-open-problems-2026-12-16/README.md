@@ -1548,5 +1548,6 @@
   - [Complex flat-metric localization counterexample](analysis/finski-pointwise-localization-flat-metric.md), unranked scope note; the strictly positive metric case is not settled by it.
 
 - [Asselah–Dai Pra exact rare-density hitting scale](probability/asselah-dai-pra-exact-density-hit-scale.md): exact answer to §8(1), explicit in dimensions at least two and an interface probability in dimension one.
+  - [Uniform tails and moment convergence](probability/asselah-dai-pra-density-hit-uniform-tails.md) settle §8(2) and §8(3); the package does not address the separate quasi-stationarity question.
 
 - [Random lattice distance laws and coin gaps](geometry/random-lattice-distance-law-tail.md): exact whole-law cusp tails and conditional shape beyond the known covering-radius marginal.
