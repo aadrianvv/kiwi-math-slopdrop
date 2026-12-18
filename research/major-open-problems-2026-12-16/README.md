@@ -1897,3 +1897,5 @@
   - [Rectangular-torus transfer](probability/lamplighter-spectral-profile-rectangular-tori.md): complete finite profile in fixed dimension, uniform in every aspect ratio, using the base box volume and capacity integral.
 
 - [Only squared minors are universally ordinary Rayleigh](algebra/srivastava-determinant-power-rayleigh-rigidity.md): one fixed integer witness tests every other exponent at all-ones weights. Earlier real-stability and exponent-one work is explicitly credited.
+
+- [Aldous–Fill’s uniform Berry–Esseen question](probability/aldous-fill-berry-esseen-rare-fast-mode.md): three states and a sign-valued observable refute the variance-free bound; finite effective times give Poisson excursions and the repaired variance-sensitive order is sharp.
