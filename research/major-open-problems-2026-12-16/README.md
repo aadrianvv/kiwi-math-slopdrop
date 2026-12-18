@@ -1436,3 +1436,5 @@
 - [Sharp discrete slicing without central symmetry](geometry/discrete-slicing-centered-nonsymmetric-sharp.md): extends R193 to all centroid-zero full-span bodies in every codimension.
 
 - [The optimal online spanning-tree cost](probability/aldous-angel-berestycki-online-mst-optimal-limit.md): proves convergence and equality of the random-order and Poisson limits, with a finite control problem that determines the common constant to arbitrary accuracy.
+
+- [A Euclidean Sobolev trace obstruction](analysis/mazya-extremal-length-euclidean-trace-obstruction.md): the weighted-arc condition does not suffice for approximate traces on arbitrary domains; a weighted-completion version holds.
