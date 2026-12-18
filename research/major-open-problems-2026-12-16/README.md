@@ -3035,3 +3035,5 @@
   **Closed-network companion:** the separately conjectured CS3 threshold fails on one routing topology for every population at least three, with arbitrarily dominant bottlenecks and with the utilization vector fixed under each variability perturbation. [Manuscript](probability/bondi-whitt-closed-bottleneck-threshold-counterexample.md)
 
 - **Exact Dirichlet heat-trace remainder on every Euclidean simplex.** The normalized remainder has one sign at all times and its sharp exponent is the squared shortest generalized billiard length divided by four, computable by finitely many enclosing balls. General-polytopal sharpness and Neumann are not asserted; prior and convention caveats are explicit. [Manuscript](analysis/mardby-rowlett-dirichlet-simplex-sharp-heat-trace.md)
+
+- **Bianchi–Gruber exterior-viewpoint rigidity without regularity.** If the axially symmetric visual cones of a convex body occur along sequences tending to infinity in every direction, the body is an ellipsoid. This settles the explicitly posed all-exterior variant; the original single bounded shell is left open. [Manuscript](geometry/bianchi-gruber-distant-axial-visual-cones.md)
