@@ -2736,3 +2736,5 @@
 - **Two nonwheel minors in Krill’s long-path question.** A short combination of classical structural results supplies both K₅−e and the triangular prism as witnesses; this is a reference-level consequence, not a new structural theorem. [Note](graphs/krill-unavoidable-nonwheel-minors.md)
 
 - **Cowen–MacCluer companion: only the disk among bounded symmetric domains.** The bidisk fails by a diagonal-collapse argument; retracts extend the obstruction to every bounded symmetric domain of complex dimension at least two. [Manuscript](analysis/cowen-maccluer-bounded-symmetric-domain-no-universal-hilbert-space.md)
+
+- **Propp’s Aztec rectangle matchings (1999, Problem 29).** Exact counts for both nonbipartite families: a determinant of half the colour excess for full rectangles, and a scalar coefficient formula for the central hole. [Manuscript](combinatorics/propp-aztec-rectangles-extra-edges-exact.md)
