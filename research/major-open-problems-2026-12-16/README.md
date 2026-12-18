@@ -3033,3 +3033,5 @@
 - **Ma–Minda’s intrinsic relative-density convexity.** Ambient hyperbolic convexity is necessary but not sufficient, horodisk intersections are sufficient, and all one-parameter Möbius invariant domains are classified; the unrestricted characterization remains open. [Manuscript](analysis/ma-minda-relative-density-convexity-symmetric-classification.md)
 
   **Closed-network companion:** the separately conjectured CS3 threshold fails on one routing topology for every population at least three, with arbitrarily dominant bottlenecks and with the utilization vector fixed under each variability perturbation. [Manuscript](probability/bondi-whitt-closed-bottleneck-threshold-counterexample.md)
+
+- **Exact Dirichlet heat-trace remainder on every Euclidean simplex.** The normalized remainder has one sign at all times and its sharp exponent is the squared shortest generalized billiard length divided by four, computable by finitely many enclosing balls. General-polytopal sharpness and Neumann are not asserted; prior and convention caveats are explicit. [Manuscript](analysis/mardby-rowlett-dirichlet-simplex-sharp-heat-trace.md)
