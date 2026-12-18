@@ -3224,3 +3224,5 @@
 - **Same-limit alternating projections can be arbitrarily slower than Dykstra.** Exact arbitrary ordered rates on compact three-dimensional polyhedra with common interior, both converging to the same metric projection. [Proof](analysis/bauschke-dykstra-alternating-projections-arbitrary-rate-gap.md)
 
 - **Strong density cusps (simplicial-depth companion).** For radial local mass exponent 0<α≤1, the median has a faster rate, a logarithmic boundary case and a nonnormal Gaussian-field argmax below α=1; exact marked gain asymptotics. [Proof](probability/simplicial-median-logarithmic-and-strong-cusp.md)
+
+- **Yaskin–Zhang Problem 1.3 is false without admissibility.** No finite number of strictly nested smooth inner bodies universally determines the outer body from tangent sections. All dimensions analytically, and noncongruent smooth outer pairs in the plane; known admissible-pair uniqueness is unchanged. [Proof](geometry/yaskin-zhang-many-nested-tangent-section-counterexamples.md)
