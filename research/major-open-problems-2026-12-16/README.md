@@ -2585,3 +2585,5 @@
 - **Olarte–Santos–Spreer–Stump’s cross-polytope dual-pair conjecture.** The auxiliary structural conjecture fails already in dimension two, and on flag spheres in every dimension at least three. This does not refute pure-EKR. [Manuscript](topology/olarte-dual-pairs-flag-cross-polytope-counterexamples.md)
 
 - **Melzak’s shortest hull-approximating arcs, smooth case.** For C² convex surfaces, the sharp leading length constant is one quarter of the area integral of the square root of the smaller principal curvature. [Manuscript](geometry/melzak-convex-hull-arc-smooth-curvature-asymptotic.md)
+
+- **Laugesen’s second Robin eigenvalue concavity conjecture.** Smooth positively curved domains in every dimension at least two give counterexamples at any prescribed positive parameter triple. [Manuscript](analysis/laugesen-second-robin-eigenvalue-not-concave.md)
