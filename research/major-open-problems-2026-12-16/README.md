@@ -2824,3 +2824,5 @@
 - **Cameron’s positive orbital flow-root density question.** Roots are dense in [0,3] already for connected simple bridgeless planar graphs, and in [0,4] without planarity. The ordinary and orbital upper suprema agree; this does not assert an upper bound. [Manuscript](graphs/cameron-positive-orbital-flow-roots-dense.md)
 
 - **Stanley–Zanello centered Gaussian differences, and fixed-shape Schur extensions.** The eventual Gaussian conjecture holds in every fixed rank with the single shift-one exception. For fixed Schur shapes of different sizes, eventual centered unimodality reduces to a finite hook-coefficient test, and holds automatically at equal widths. [Gaussian theorem](combinatorics/stanley-zanello-reiner-stanton-all-fixed-ranks.md) · [Schur theorem](combinatorics/reiner-stanton-principally-specialized-schur-eventual-unimodality.md)
+
+- **Cameron–Kayibi’s even orbital chromatic root-density problem (2007).** An explicit affine action on two-connected bipartite graphs fills the gap [1,3/2], and ordinary density supplies the rest of [1,∞) for two-connected graphs. [Manuscript](graphs/cameron-kayibi-even-orbital-chromatic-roots-dense.md)
