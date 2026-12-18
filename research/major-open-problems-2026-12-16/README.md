@@ -1601,3 +1601,5 @@
 - [Sarrabezolles’s numbered all-size octahedral-system conjectures](geometry/sarrabezolles-octahedral-systems-exact-all-sizes.md). The exact minimum is proved for arbitrary nonempty covered subsets; see the [replay of the published matching upper construction](geometry/sarrabezolles-octahedral-matching-upper-replay.md).
 
 - [The linear term in Fejes Tóth–Heppes’s Dido conjecture](geometry/fejes-toth-heppes-dido-linear-term.md). The unrestricted all-hole supremum is n²/6 − n/2 + o(n), including varying bodies; the finite exact formula remains open.
+
+- [Aldous’s full-plane Poisson coloring conjectures](probability/aldous-poisson-coloring-full-plane-topology.md). Null boundaries, interior capitals, and local finiteness for the stationary countably colored model, with uniform upper dimension below two.
