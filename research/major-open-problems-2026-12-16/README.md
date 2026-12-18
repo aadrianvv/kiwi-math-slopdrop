@@ -2560,3 +2560,5 @@
 
 - **Bünger–Seeger’s sign-real spectral perturbation question.** A global two-matrix Hölder bound with the same constant as Elsner, via a principal-minor determinant lower bound. [Manuscript](analysis/bunger-seeger-sign-real-spectral-radius-global-holder.md)
 - **The conditional extreme law of Brownian diameter.** The two scaled diametral times converge to independent chi-squared clocks, jointly with the overshoot and endpoint excess. The marginal tail factor is credited to earlier Gaussian-field theory. [Manuscript](probability/brownian-diameter-extreme-local-tangent-law.md)
+
+- **Janson’s class-graph urn growth questions.** Almost-sure first-order laws for arbitrary finite nonnegative urns at the logarithmic moment endpoint; a particle-subtraction companion identifies exact positive fallback exponents after partial extinction. [Nonnegative urns](probability/janson-finite-polya-urns-arbitrary-classes-llogl.md) · [Partial extinction](probability/janson-partial-extinction-urn-positive-fallback.md)
