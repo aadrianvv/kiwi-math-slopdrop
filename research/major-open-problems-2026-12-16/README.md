@@ -2101,3 +2101,5 @@
 - [The sharp asymptotic Kennedy–Kertz variance prophet constant](probability/kennedy-kertz-sharp-variance-prophet-constant.md): the universal constant converges to sqrt(log 2 − 1/2), matching the 1997 lower bound for arbitrary independent inputs. The upper proof combines rare-event Poissonization with an exact one-dimensional rearrangement.
 
 - [Sharp Hausdorff constants for Poisson–Voronoi reconstruction](stochastic-geometry/poisson-voronoi-reconstruction-sharp-hausdorff.md): the same exact almost-sure set and boundary constants for smooth bodies, and a face-dependent cone-capacity formula for convex polytopes. Includes Poisson and binomial sampling and resolves the comparison in Lachièze-Rey–Vega Remark 10.
+
+- [A 1-dependent process with no stationary Harris Markov representation](probability/bradley-one-dependent-no-harris-representation.md): answers the 1984 Berbee–Bradley problem and Bradley’s 2005 Question 6 even with uniform real marginals. Proper colorings hidden in additive shares rule out the repeated words forced by Harris minorization.
