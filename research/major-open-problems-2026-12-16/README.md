@@ -1634,3 +1634,5 @@
 - [Edmonds’s perimeter–incenter criterion fails in dimension seven](geometry/edmonds-equifacetal-perimeter-incenter-counterexample.md). An exact rational simplex is vertex-uniform with equal incenter and centroid, yet has two vertex orbits. Includes exhaustive symmetry replay.
 
 - [Edmonds’s finite continuous simplex-center conjecture](geometry/edmonds-equifacetal-finite-continuous-centers.md). Explicit finite analytic centers characterize equifacetality in every dimension, proving Versions 1 and 2 independently of the Version 3 counterexample.
+
+- [Ruzsa’s natural-density triple-sumset gap question has a negative answer](number-theory/ruzsa-natural-density-iterated-sumset-gaps.md). For each fixed h, one positive-natural-density set has gaps of length b^(1−o(1)) in hA starting at b, even though relative gaps necessarily tend to zero.
