@@ -2004,3 +2004,5 @@
 - [Freiman–Stanchescu fixed-label difference deficits](additive-combinatorics/freiman-stanchescu-kakeya-fixed-s-sharp-deficit.md): a matching power and proper-progression covering for every fixed number of labels, including most-popular labels; the previously solved ordinary cases through four are credited. No exact deficit constant is claimed.
 
 - [Gaussian fluid queue correlations](probability/gaussian-fluid-queue-workload-correlation.md): exact fractional Brownian covariance coefficient and both regular-variation limits refuted by smooth positive-covariance examples. Credits earlier Malliavin-covariance abstracts; exact external priority is not certified.
+
+- [Horváth–Lángi inscribed polytopes with d+3 vertices](geometry/horvath-langi-inscribed-dplus3-cyclic.md): exact cyclic maximum and its unique Fourier optimizer, and the unrestricted maximum in all even dimensions d≥4 by strict exclusion of cyclic optimizers. Credits the 4D exclusion and the earlier projection-spectrum calculation; no claim about the local clause in this manuscript.
