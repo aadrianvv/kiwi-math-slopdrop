@@ -2978,3 +2978,6 @@
 - **Fejes Tóth’s hyperbolic saturation grade: exact leading constant.** The 1980 asymptotic question for regular {p,3} tilings is answered with an explicit limit; the exact finite grades are not claimed. [Manuscript](geometry/fejes-toth-hyperbolic-packing-exact-saturation-asymptotic.md)
 
 - **Plichko–Popov narrow operators on Lebesgue spaces.** Every Hilbert-singular operator from atomless finite-(p) Lebesgue spaces is narrow, with arbitrary Banach target and over either scalar field. [Manuscript](analysis/plichko-popov-hilbert-singular-operators-narrow.md)
+
+- **Boretsky–Walsh’s wider excluded-line problem.** A strongly base-orderable construction forces growth at least of order ℓ^(4/3)(r−1); the exact exponent is not claimed. [Manuscript](matroids/boretsky-walsh-excluded-line-strong-base-orderable-growth.md)
+- **Kim–Sugawa's half-plane primitive question.** A Herglotz potential criterion characterizes exactly when the derivative range forces bounded primitives, including a fractional extension. [Manuscript](analysis/kim-sugawa-halfplane-bounded-primitive-characterization.md)
