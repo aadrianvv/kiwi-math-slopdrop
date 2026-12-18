@@ -1608,3 +1608,6 @@
 
 - [Behrndt’s nonreal accumulation conjecture is false](analysis/behrndt-weyl-cancellation-counterexample.md). An even real L² potential has both definite edge accumulations but an entirely real indefinite spectrum, even at the shared essential edge.
 - [Moment-curve sharpness for colourful depth](geometry/sarrabezolles-colorful-moment-curve-sharpness.md). Matches the all-paid minimum for genuinely unequal sizes, as a companion to the octahedral theorem.
+
+- [Sharp Fourier decay versus support covering for lacunary Hardy bounds](analysis/lacunary-maximal-sharp-fourier-support-tradeoff.md). Below the known D/2 threshold, every covering exponent D admits a fixed singular counterexample and one smooth test with divergence below the logarithmic Orlicz power.
+- [The exact Dido floor for translative triangle packings](geometry/fejes-toth-heppes-dido-triangle-packings.md). Sharp for arbitrary interior-disjoint translates, including nonlattice packings; this does not cover overlaps.
