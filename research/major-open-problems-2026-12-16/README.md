@@ -1905,3 +1905,5 @@
 - [Perdomo Pío’s quadrature with arbitrarily many prescribed nodes](analysis/perdomo-pio-gauss-prescribed-node-chambers.md): exact root-free positivity and interval tests and a complete chamber theorem, with each chamber parameterized by convex Jacobi tails.
 
 - [Aldous–Fill’s sharp Kemeny-time mixing envelope](probability/aldous-fill-kemeny-sharp-mixing-profile.md): an exact gamma-tail profile for all reversible finite state counts and thresholds; the original factor 1 fails and the optimal factor is about 1.088. The stationary stopping-time inequality holds.
+
+- [The perimeter case of Propp’s domino-tiling deletion problem](combinatorics/propp-perimeter-deletions-domino-matchings.md): every nonempty perimeter deletion strictly reduces the count in every even rectangle. Arbitrary interior deletions remain open.
