@@ -1315,3 +1315,5 @@
 - [Two-color Dol’nikov for triangles and affine-regular hexagonal difference bodies](geometry/dolnikov-affine-regular-two-colors.md): same package; independently checked removal of the third color in the equal-width class. No arbitrary stronger multicolor claim.
 
 - [Mateljević’s three-dimensional harmonic-gradient question](analysis/mateljevic-no-proper-harmonic-gradient-ball.md): nonexistence of a proper harmonic gradient from the ball to Euclidean space, and an index-one extension.
+
+- [Sharp clique-minor order in bounded Cartesian products](discrete/cartesian-products-hadwiger-sharp-order.md): derives the matching order of the hypercube Hadwiger number from completely independent spanning trees.
