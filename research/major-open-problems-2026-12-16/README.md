@@ -2587,3 +2587,5 @@
 - **Melzak’s shortest hull-approximating arcs, smooth case.** For C² convex surfaces, the sharp leading length constant is one quarter of the area integral of the square root of the smaller principal curvature. [Manuscript](geometry/melzak-convex-hull-arc-smooth-curvature-asymptotic.md)
 
 - **Laugesen’s second Robin eigenvalue concavity conjecture.** Smooth positively curved domains in every dimension at least two give counterexamples at any prescribed positive parameter triple. [Manuscript](analysis/laugesen-second-robin-eigenvalue-not-concave.md)
+
+- **Welsh’s prescribed base counts on a quadratic scale.** Every admissible count is realized when the number of elements is at least 12 times the square of the smaller rank. The unrestricted conjecture remains open. [Manuscript](matroids/welsh-prescribed-matroid-bases-quadratic-rank.md)
