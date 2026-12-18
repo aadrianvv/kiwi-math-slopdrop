@@ -1586,6 +1586,7 @@
 - [Finite pointed polytope reconstruction](geometry/winter-finite-pointed-polytope-reconstruction.md): fixed labelled graph, edge lengths and vertex radii admit only finitely many convex realizations, even with the distinguished point outside.
 
 - [Exact near-minimal lattice MST cost](probability/aldous-bordenave-lelarge-near-minimal-lattice-constant.md): proves the conjectured quadratic constant for the iid disordered lattice, with the fixed-density expected limit; no Euclidean claim.
+  - [Exact near-minimal Euclidean MST cost](probability/aldous-bordenave-lelarge-near-minimal-euclidean-constant.md) proves the conjectured coefficient in the original Euclidean model as well, in the specified order of limits.
 
 - [Unequal-size colourful simplicial depth](geometry/sarrabezolles-unequal-colorful-simplicial-depth.md): Sarrabezolles’s thesis-introduction conjecture holds when every class has at least d+1 points. Smaller classes in the wider numbered conjectures are not covered.
 
