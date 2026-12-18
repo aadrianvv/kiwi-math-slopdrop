@@ -1584,3 +1584,5 @@
 - [Ridge-origin reconstruction](geometry/winter-ridge-origin-reconstruction.md): Winter’s Question 5.13 has an affirmative answer in every dimension for matched edge lengths, radii and face lattice.
 
 - [Finite pointed polytope reconstruction](geometry/winter-finite-pointed-polytope-reconstruction.md): fixed labelled graph, edge lengths and vertex radii admit only finitely many convex realizations, even with the distinguished point outside.
+
+- [Exact near-minimal lattice MST cost](probability/aldous-bordenave-lelarge-near-minimal-lattice-constant.md): proves the conjectured quadratic constant for the iid disordered lattice, with the fixed-density expected limit; no Euclidean claim.
