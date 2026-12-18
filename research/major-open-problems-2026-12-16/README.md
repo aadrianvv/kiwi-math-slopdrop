@@ -1467,3 +1467,5 @@
 - [Single-distance avoidance and spherical perimeter](geometry/decorte-pikhurko-antipodal-first-order.md): sharp cross-avoidance perimeter limit and exact first-order near-antipodal density, with cap stability.
 
 - [Chalk–Moser coprime squares](arithmetic/erdos-chalk-moser-coprime-square-normal-order.md): corrects the 1958 normal-order statement and gives [sharp second-order behavior](arithmetic/erdos-chalk-moser-coprime-square-second-order.md) and a [reflected Gumbel law](arithmetic/erdos-chalk-moser-coprime-square-gumbel.md) throughout arbitrary growing adversarial windows. Worst-case orders remain outside the result.
+
+- [Alon–Jaeger–Tarsi over F5 through Euler genus two](algebra/alon-jaeger-tarsi-klein-bottle.md): adds Klein-bottle supports to the toroidal theorem; larger genus is not addressed.
