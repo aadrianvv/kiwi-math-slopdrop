@@ -2863,3 +2863,5 @@
 - **Unit-service static-priority queue instability is undecidable with just two loss classes.** From a specified initial state, boundedness is recursively enumerable complete even with all service times one and all but two buffers infinite. The all-infinite Gamarnik–Katz question remains open. [Manuscript](probability/gamarnik-katz-unit-service-two-loss-classes.md)
 
 - **Sharp signed-path covariance relaxation bound.** For uniform-stationary reversible chains the sharp loss is logarithmic, rather than the two logarithms of the prior unsigned scheme. Includes exact cycle values and the classical electrical-flow infimum for context. [Manuscript](probability/aldous-fill-signed-path-covariance-sharp.md)
+
+- **Glasner–Weiss’s recurrent Hilbert-system questions.** A nontrivial, uniformly rigid Hilbert system has no nontrivial Hilbert-representable factor, even though it is a factor of a weak Hilbert orbit. A compact-group moment embedding resolves the remaining extension alternatives in their Problem 8.1. Same package as the binary counterexample to Megrelishvili’s 2007 question. [Manuscript](dynamics/glasner-weiss-recurrent-hilbert-no-hilbert-factors.md)
