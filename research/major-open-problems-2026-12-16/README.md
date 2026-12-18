@@ -1892,3 +1892,5 @@
   - [All nonintegral planar lattice shapes](arithmetic/steinhaus-all-nonintegral-planar-lattices.md): covers every lattice not similar to one with integral Gram matrix, leaving only a countable class; rational and irrational reflection branches use different local arguments.
 
 - [Marstrand’s integer density theorem for analytic curved norms](analysis/marstrand-density-analytic-curved-norms.md): proves De Lellis’s conjecture in every dimension for real-analytic unit spheres of positive curvature, including nonpolynomial norms, via homogeneous tangent averaging and a nonzero fractional boundary coefficient.
+
+- [Montenegro–Tetali’s full lamplighter spectral profile](probability/montenegro-tetali-lamplighter-full-spectral-profile.md): every support size on cubes, bounded-coordinate products and expanders, with separate entropy and capacity mechanisms across regimes; not a new mixing-time estimate.
