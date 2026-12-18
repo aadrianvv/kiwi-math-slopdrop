@@ -2547,3 +2547,5 @@
 - [Exact polynomial-time sign sampling in the cube-root rank regime](combinatorics/linial-low-rank-exact-polynomial-hybrid.md): stability makes the exhaustive sampler rare rather than approximate; every output has the exact uniform law. Same Linial package.
 
 - [Wang’s projection mixability question and exact 1-stable joint centers](probability/wang-projection-mixability-stable-spectral-centers.md): all proper projections can have constant-sum couplings while the full law does not, for every coupling size; balanced angular measures classify all stable joint centers.
+
+- **Jonsson’s 2011 uniform suspension question.** No fixed suspension count works at any girth at least five; wedges of circles need an unbounded number of suspensions, with an explicit lower rate. [Manuscript](topology/jonsson-high-girth-no-uniform-suspension.md)
