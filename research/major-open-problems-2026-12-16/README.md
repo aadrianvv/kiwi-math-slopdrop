@@ -3139,3 +3139,5 @@
 - **Cameron’s short orbital digraph bound is false.** A primitive symmetric-group action in each odd degree n≥5 needs n positive letters to make the specified orbital digraph strongly connected, not n−1. No claim for inverse-closed alphabets. [Manuscript](combinatorics/cameron-short-orbital-digraph-n-minus-one-counterexample.md)
 
 - **Lassak’s 1993 symmetric rectangular sandwich question.** The worst ratio is exactly n and is attained by suitably anisotropic cross-polytopes, with only their coordinate orientations optimal. The exact powers-of-two candidate is not decided by this proof. [Manuscript](geometry/lassak-symmetric-rectangular-sandwich-sharp.md)
+
+- **Makeev’s homothetic rectangular-sandwich bound is false.** An explicit tetrahedron needs a ratio strictly larger than three even when the box centers differ. The distinct similarity theorem permitting relative rotation is unaffected. [Manuscript](geometry/makeev-homothetic-rectangular-sandwich-tetrahedron-counterexample.md)
