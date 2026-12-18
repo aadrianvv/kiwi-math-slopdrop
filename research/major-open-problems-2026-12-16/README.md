@@ -1663,3 +1663,5 @@
 - [Foss–Hajek–Turlikov fixed-probe ALOHA: the strict slow-step load threshold](probability/foss-hajek-turlikov-aloha-fixed-probe-threshold.md): exact phase curve, admissible stable reset and both counterexamples to the printed blanket instability claim. No equality or faster-step classification; independent proof check.
 
 - [Kovalevskii–Topchii–Foss's 2005 continuum-branching queue is null recurrent in the conjectured region](probability/kovalevskii-topchii-foss-polling-null-recurrence.md): exact phase criterion and microscopic clock transfer, including equality of the first-moment phase eigenvalue to one. The zero log-drift boundary and the different 1999 system are outside the claim; independent proof check.
+
+- [Buffière–Pournin's indecomposable equiprojective question](geometry/buffiere-pournin-indecomposable-equiprojective.md): opposite zonotope roofs give Minkowski-indecomposable examples for every shadow size k congruent to 3 modulo 4 and k at least 7. In particular an integral 11-vertex example has seven vertices in every admissible shadow. Q6.2 and Shephard's full construction remain open; independent proof check.
