@@ -2503,3 +2503,5 @@
 - [Raw strong Markov property for continuous ordered Markov quantile paths](probability/boubel-juillet-raw-strong-markov-ordered-paths.md): positive in the special case where the quantile process is already Markov, contrasting with its failure under usual augmentation. No raw-filtration result for arbitrary MQ.
 
 - [Which matrices have actual inverse-M roots](algebra/johnson-inverse-m-root-transitive-logarithm.md): exact support-matching Metzler logarithm criterion, no missing orders above the first, and unbounded three-dimensional thresholds. Prior closure characterization, negative existence answer and fractional-power tools are credited.
+
+- [The sharp DeBlassie–Smits tug-of-war wedge angle](probability/deblassie-smits-tug-of-war-sharp-wedge-angle.md): the missing supercritical strategy in both literal noisy and fixed-length noiseless games, with one deterministic opponent-independent policy. The authors’ subcritical results give the other halves; the equality cases and separate prescribed max–min pair remain open.
