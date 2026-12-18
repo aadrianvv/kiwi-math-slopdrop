@@ -1669,3 +1669,5 @@
 - [Weak ferromagnetic ordering survives uniform module substitution](algebra/foel-uniform-modular-substitution.md): arbitrary interacting modules and uniformly spin-FOEL quotients, including recursive weighted paths with mixed spins. Prior cotree spectra and independent-block path reductions are credited; no strict or arbitrary-graph claim. Independent proof check.
 
 - [Fixed-probe ALOHA threshold throughout fixed sublinear power scales](probability/foss-hajek-turlikov-aloha-fixed-probe-sublinear-powers.md): the same strict threshold holds for every admissible step bounded by a fixed power s^rho, rho<1; no equality or general o(s) statement. Same ALOHA package; independent proof check.
+
+- [Buffière–Pournin Q6.2: half-plane aggregates force decomposability](geometry/buffiere-pournin-halfplane-decomposability.md): when a triangular facet has three half-plane aggregates, a scaled copy of that facet is already a Minkowski summand; the known no-triangle alternative completes the negative answer. Companion to the Q6.1 positive construction; independent proof check.
