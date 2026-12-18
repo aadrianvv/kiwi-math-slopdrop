@@ -2551,3 +2551,5 @@
 - **Jonsson’s 2011 uniform suspension question.** No fixed suspension count works at any girth at least five; wedges of circles need an unbounded number of suspensions, with an explicit lower rate. [Manuscript](topology/jonsson-high-girth-no-uniform-suspension.md)
 
 - **Wang Open Problem 6, compact/common-center form.** All one-dimensional projections can admit zero-sum four-couplings while the planar law cannot, even for smooth compactly supported densities. [Companion proof](probability/wang-projection-mixability-compact-planar-counterexample.md)
+
+- **Wang Open Problem 6, all finite-mean failure indices.** A centered planar counterexample for each (n\ge3), with projected zero-sum couplings, using a broken-antipodal spectral support. [Companion proof](probability/wang-projection-mixability-integrable-stable-all-orders.md)
