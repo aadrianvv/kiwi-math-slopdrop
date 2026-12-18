@@ -2987,3 +2987,5 @@
 - **When the order-two Dowling geometry stops being extremal.** The eventual orientable maximum is exactly the Dowling geometry at excluded line sizes five and six; a linear excess is unavoidable from size seven onward. [Manuscript](matroids/boretsky-walsh-orientable-excluded-line-phase.md)
 
 - **Pasupathy–Honnappa–Hunter’s adaptive-step question.** A fixed geometric step ratio cannot attain the anytime Cramér–Rao mean-squared-error constant for raw iterates, even with arbitrary adaptive shrink times. The loss is quadratic in the gap from ratio one. [Mean squared error](probability/pasupathy-fixed-geometric-step-cramer-rao-obstruction.md). A [distribution-only companion](probability/pasupathy-fixed-geometric-step-efficient-limit-law-obstruction.md) rules out the efficient Gaussian limit on any interval, without a moment assumption.
+
+- **Marcus–Minc’s orbital permanent for two eigenvalues.** The exact maximum and every optimizer are identified when the larger eigenvalue’s multiplicity divides the size; a uniform quantitative bracket holds otherwise. [Manuscript](algebra/marcus-minc-two-eigenvalue-permanent-orbits.md)
