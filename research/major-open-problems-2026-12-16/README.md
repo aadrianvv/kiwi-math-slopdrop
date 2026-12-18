@@ -1293,3 +1293,5 @@
 - [Strict monotonicity of even spanning-cut cover constants](discrete/spanning-hypergraph-cut-cover-strict-monotonicity.md): answers the 2011 question by a finite weighted-sector inequality. Independently checked. Total multiplicity, not Graham–Pollak block count.
 
 - [First-order Palm genealogy in the transient lattice model](probability/aldous-branching-coalescing-lattice-palm-rates.md): same Aldous package; determines the one-to-one, pure-split and pure-merger probabilities to first order, not the full genealogy limit. Independently checked.
+
+- [Projection-width lower bound for convex quasigeodesics and sharp planar flattening](geometry/quasigeodesic-projection-width-flattening.md): independently checked sharp bound and 2w shortest-length limit for arbitrary smooth convex flattenings. Doubled polygon equality and side-level comparison are credited prior.
