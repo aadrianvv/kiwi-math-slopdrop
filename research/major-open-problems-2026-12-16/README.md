@@ -1352,3 +1352,5 @@
 - [Centered regular simplices on nonconvex compact boundaries](geometry/barba-centered-simplex-odd-prime-power.md): for ambient dimension an odd prime power or one higher, arbitrary compact sets with the prescribed center in their interior have a centered regular boundary simplex.
 
 - [The exact fixed elliptic-pair criterion for Ramm’s system](analysis/ramm-coupled-elliptic-fixed-pair-congruence.md): for all smooth scalar selfadjoint strictly positive Dirichlet elliptic pairs in dimension at least two, uniqueness for every positive coupling holds exactly for a positive multiplication congruence, with counterexamples localizable to any ball where it fails.
+
+- [Mixing of nonabelian Fibonacci recurrences on finite nilpotent groups](probability/chatterjee-diaconis-nilpotent-fibonacci-mixing.md): the logarithmic–logarithmic rate and density-one optimal logarithmic rate extend to fixed nilpotency class and observable hyperbolic word maps.
