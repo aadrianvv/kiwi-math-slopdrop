@@ -3154,3 +3154,5 @@
 - **Aldous–Brightwell collision-conditioned realizers.** An explicit joint sampler has O(1/n) total-variation error, and distinguishes rare skew roots from typical realizers. This is a companion to the previously solved coincidence probability, not a second closure. [Manuscript](probability/aldous-brightwell-collision-conditioned-realizer-law.md)
 
 - **Exact minimum order in the Cameron–Tarzi symmetric cover problem.** For every multiple of eight n≥16, the least order is n! times 2^((n−1)(n−4)/2+1). This sharpens the prior asymptotic; the degree-eight minimum is not claimed. [Manuscript](algebra/cameron-tarzi-symmetric-covers-exact-stable-minimum.md)
+
+- **Critical random-walk distance on the Erdős–Rényi giant.** A uniform O(log log n) comparison with clipped Galton–Watson depth yields a clipped Gaussian profile in the √log n window, also graph-conditionally for a random giant start. The earlier first-order problem is credited to BLPS. [Manuscript](probability/berestycki-durrett-er-giant-critical-distance-profile.md)
