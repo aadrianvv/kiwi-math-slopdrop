@@ -2416,3 +2416,6 @@
 - [CSP dichotomy for injective reducts of symmetric binary free-amalgamation structures](logic/bodirsky-pinsker-csp-injective-symmetric-binary-free-amalgamation.md): exact finite-palette reduction and hardness in the stated class, not the general Bodirsky–Pinsker conjecture.
 
 - [Cut-homotopy dichotomy in every symmetric uniform arity](logic/cut-homotopy-symmetric-uniform-dichotomy.md), superseding the binary scope where it applies. This retains the specified pair-covered support and CSP-injectivity conditions.
+
+- [Exact sets of nilpotent direct-factorization lengths](algebra/baumslag-nilpotent-exact-decomposition-length-spectra.md), a structural chapter of the Baumslag project, not just two prescribed decompositions.
+- [Coupled Brownian local-time bounds](probability/aldous-shkolnikov-brownian-local-time-coupling-bounds.md): a convex-order lower bound and sublinear upper bound for Aldous–Shkolnikov Problem 7.1. The minimum remains open.
