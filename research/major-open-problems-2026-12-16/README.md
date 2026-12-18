@@ -1239,3 +1239,7 @@
 ### Caccetta–Häggkvist triangles with two equitable vertex types
 
 [Equitable and weighted theorem](discrete/caccetta-haggkvist-equitable-triangle-threshold.md) and [independent abelian two-orbit proof](discrete/caccetta-haggkvist-abelian-two-orbits.md): the exact one-third triangle threshold holds for two equitable types with arbitrary positive per-type weights; the theorem also allows more types under explicit cross-density assumptions. Uses the prior Seymour second-neighborhood theorem and a spectral reweighting, with a separate Kneser proof in the abelian scope. No unrestricted result is claimed. Independent checks passed; external review pending.
+
+### Partite private-coordinate minors in typical matroids
+
+[Unrestricted-source theorem](discrete/matroid-partite-free-coordinate-minors.md) and [sparse paving theorem](discrete/sparse-paving-partite-private-minors.md): proves the Mayhew–Newman–Welsh–Whittle minor conjecture for a specified family of fixed partite private-coordinate targets in almost every labeled matroid, including rank-three expansions of all fixed triangle-free three-colorable graphs. Allows broader fixed partite private-vertex targets when the source is sparse paving, even at prescribed proportional rank. Credits Critchlow's switching and the prior matroid proxy and encoding theorems. This is a partial result, not the full conjecture. Independent checks passed; external review pending.
