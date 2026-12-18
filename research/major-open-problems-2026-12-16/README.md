@@ -2097,3 +2097,5 @@
 - [De March’s power-cost affine intersection count](optimal-transport/de-march-power-cost-sharp-affine-intersections.md): exact cyclic maximum in every dimension, with rational counterexamples to the generic count in parts of both claimed ranges as well as the conjectured range. The lower bound is not contradicted; a separate maximizing transport construction realizes the excess branches.
 
 - [A universal Hall-group representation on the real Gurariĭ space](functional-analysis/doucha-universal-hall-representation-gurarii.md): every isometric linear action of a countable locally finite group on a separable real Banach space embeds exactly into one dense representation. Addresses the linear universality target in Doucha §4, not the affine question.
+
+- [The sharp asymptotic Kennedy–Kertz variance prophet constant](probability/kennedy-kertz-sharp-variance-prophet-constant.md): the universal constant converges to sqrt(log 2 − 1/2), matching the 1997 lower bound for arbitrary independent inputs. The upper proof combines rare-event Poissonization with an exact one-dimensional rearrangement.
