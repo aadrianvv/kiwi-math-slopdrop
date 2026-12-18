@@ -2392,3 +2392,6 @@
 - [Almost-sure Hausdorff profiles and tail exponents for random hulls](geometry/schneider-random-hull-almost-sure-hausdorff.md), covering flat C² boundaries and power-law interior collars, with prior positive-curvature covering implications credited.
 
 - [Growing-prime permanent universality](probability/permanent-growing-odd-prime-universality.md), a same-package companion to the fixed-prime W10.3 result already on main; the new range is below the square-root scale.
+
+- [Aldous–Shkolnikov Conjecture 5.2: sharp geometric convex order](probability/aldous-shkolnikov-downcrossings-sharp-convex-order.md), for every feasible martingale process in the stated class, with an exact variance-deficit identity. Separate from their special Wright–Fisher law question.
+- [Wright–Fisher proportional-threshold Gaussian limit](probability/aldous-shkolnikov-wright-fisher-small-threshold-clt.md), a companion to the exact Wright–Fisher count formulas.
