@@ -3031,3 +3031,5 @@
 - **Both Bondi–Whitt 1986 variability extensions fail for open networks.** Acyclic one-class FCFS examples reverse the infimum of downstream and total stationary means after changing only service variability or only renewal-gap variability; a Poisson-input service counterpart also holds. [Manuscript](probability/bondi-whitt-open-fcfs-network-variability-reversal.md)
 
 - **Ma–Minda’s intrinsic relative-density convexity.** Ambient hyperbolic convexity is necessary but not sufficient, horodisk intersections are sufficient, and all one-parameter Möbius invariant domains are classified; the unrestricted characterization remains open. [Manuscript](analysis/ma-minda-relative-density-convexity-symmetric-classification.md)
+
+  **Closed-network companion:** the separately conjectured CS3 threshold fails on one routing topology for every population at least three, with arbitrarily dominant bottlenecks and with the utilization vector fixed under each variability perturbation. [Manuscript](probability/bondi-whitt-closed-bottleneck-threshold-counterexample.md)
