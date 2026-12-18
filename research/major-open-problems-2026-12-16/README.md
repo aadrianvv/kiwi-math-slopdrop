@@ -2716,3 +2716,5 @@
 - **Jiang–Kim–West’s 2003 minimum-cutset question.** A graph occurs as a unique minimum cutset in a bridged host exactly when it is connected with no induced four- or five-cycle; with convexity required, exactly when it is connected and bridged. [Manuscript](graphs/jiang-kim-west-bridged-minimum-cutsets-complete.md)
 
 - **Exact worst-case performance of multiple-play rested Gittins indexes.** Gives the sharp ratio for every number of plays and discount rate, with deterministic matching examples. The 1999 general exact-optimality criterion remains open. [Manuscript](probability/pandelis-teneketzis-multiple-play-gittins-sharp-ratio.md)
+
+- **Low range entropy on a transient graph (Benjamini–Kozma–Yadin–Yehudayoff, 2009).** A fixed locally finite simple transient graph has almost logarithmic range entropy, below the earlier log-squared benchmark. Its degrees are unbounded. [Manuscript](probability/benjamini-kozma-yadin-yehudayoff-low-range-entropy.md)
