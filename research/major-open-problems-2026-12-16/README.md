@@ -3043,3 +3043,5 @@
   **Sharp endpoint strengthening:** on every simplex, the polynomial factor multiplying the normalized Dirichlet heat-trace remainder's exact exponential is determined by the number of enclosing-sphere contact points. [Companion proof](analysis/mardby-rowlett-dirichlet-simplex-endpoint-power.md)
 
 - **The unique optimal affine position for the shortest Euclidean billiard.** Over determinant-one affine changes, every convex body has a unique maximizing position modulo Euclidean isometries, characterized by finitely many positive-semidefinite contacts. For polytopes this is a finite convex program; the regular simplex uniquely maximizes the fixed-volume simplex heat exponent. [Manuscript](geometry/convex-billiard-unique-optimal-affine-position.md)
+
+  **Bounded one-sphere companion:** for each fixed outer observer sphere, every nearby convex body in Hausdorff distance from the smaller round ball is rigid without a prior normalization or boundary regularity. Global rigidity from an arbitrary bounded shell is still open. [Manuscript](geometry/bianchi-gruber-one-sphere-local-axial-cones.md)
