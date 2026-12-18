@@ -3041,3 +3041,5 @@
 - **Kadets–Kadets’ c₀ convexity question is false.** A bounded Borel function with pointwise finite support has an exact V-shaped norm-limit set of tagged Riemann sums and the full triangle as its weak sequential limit set. The midpoint exclusion is uniform even without a mesh bound. [Manuscript](analysis/kadets-c0-nonconvex-riemann-limit-set.md)
 
   **Sharp endpoint strengthening:** on every simplex, the polynomial factor multiplying the normalized Dirichlet heat-trace remainder's exact exponential is determined by the number of enclosing-sphere contact points. [Companion proof](analysis/mardby-rowlett-dirichlet-simplex-endpoint-power.md)
+
+- **The unique optimal affine position for the shortest Euclidean billiard.** Over determinant-one affine changes, every convex body has a unique maximizing position modulo Euclidean isometries, characterized by finitely many positive-semidefinite contacts. For polytopes this is a finite convex program; the regular simplex uniquely maximizes the fixed-volume simplex heat exponent. [Manuscript](geometry/convex-billiard-unique-optimal-affine-position.md)
