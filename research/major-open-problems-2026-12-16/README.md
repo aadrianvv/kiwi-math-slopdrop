@@ -1399,3 +1399,5 @@
 - [Aldous: geometrically stopped Metropolis on Cayley graphs](probability/aldous-cayley-metropolis-geometric-stopping.md): monotonicity and uniform relaxation comparison fail, with fast-base Cayley examples matching the linear degree bound at every fixed parameter.
 
 - [Nagy–Schütt–Werner: halfspace depth determines a uniform simplex](geometry/nagy-simplex-halfspace-depth-characterization.md): exact all-dimensional answer to the simplex clause of Problem 12, against arbitrary Borel probability competitors, using open families of active cuts and localized moment reconstruction.
+
+- [Collins–Shor: the tree-distance peak upper bound](discrete/collins-shor-tree-distance-peak-upper.md): the published rounded upper bound holds for every tree; the conjectured lower bound remains open, with an error at most two indices here.
