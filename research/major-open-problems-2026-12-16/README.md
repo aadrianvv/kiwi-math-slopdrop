@@ -1829,3 +1829,5 @@
 - [Stable quadratics with unbounded normalized counts along primes](number-theory/ostafe-shparlinski-stable-quadratics-superquadratic-subsequence.md): finite critical-orbit portraits, Weil translate counts and entirely split primes give a superquadratic subsequence, not an all-prime asymptotic or upper bound.
 
 - [Petrov–Tikhonov’s Poisson-clock limit on the full GUE corners array](probability/petrov-tikhonov-gue-corners-poisson-sweeps.md): proposed answer to 2019 Open Problem 1.6, reposed in the 2026 thesis; pathwise construction and convergence in sweep time, not a joint coupling in physical Brownian time.
+
+- [Classical eikonal solutions outside compact convex obstacles](analysis/hiriart-urruty-eikonal-compact-convex-obstacle.md): exact angular classification and intrinsic signed-distance representation, with a real-analytic disk counterexample to the ambient signed-distance formulation in the 2016 survey. No arbitrary-domain claim.
