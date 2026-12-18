@@ -2207,6 +2207,7 @@
   - [Every interior zero count for even-degree Littlewood polynomials](algebra/hare-jankauskas-littlewood-prescribed-zeros-even-degree.md): the even-degree part of Hare–Jankauskas Conjecture 2.13 holds with no circle zeros, via an exact envelope and winding argument; an additional odd-degree class is covered. No missing-pair nonexistence theorem is claimed.
 
 - [Sharp Slepian persistence and Brownian moving averages](probability/shepp-slepian-sharp-persistence-window-operator.md): exact positive prefactor and exponentially small relative error for all real times, strict convexity of the exponent, and a unique window quasistationary law. The known logarithmic Slepian limit is credited; the published all-level scalar Gaussian MA(1) reduction is refuted, not any isolated median coincidence.
+  - [Integer certificate at the calibration median](probability/shepp-slepian-median-ma1-certificate.md): exact quadrature with analytic error bounds disproves the same finite-window Gaussian MA(1) identification at the paper's particular median barrier. This is not a comparison of numerical limiting exponents.
 
 - [Grünbaum’s octagon problem with an ordered collinear alternative](geometry/grunbaum-octagon-ordered-jordan-alternative.md): every symmetric Jordan curve admits a genuine centered affine-regular octagon or a specified ordered eight-point collinear configuration. Star-shaped and generic cases exclude the degeneracy; the unrestricted genuine Jordan case is not claimed.
 
