@@ -1251,3 +1251,7 @@
 ### Wave focusing refutes Maz’ya’s universal bounded-domain \(L^p\) estimate
 
 [Research manuscript](analysis/mazya-lp-wave-focusing-counterexample.md): gives real compactly supported tests in a fixed ball violating the proposed \(L^p\) analogue of Hörmander’s estimate for the wave operator, already at \(p=6\) in five spatial dimensions and for any fixed \(p>2\) in sufficiently high dimension. The spherical-means and wave-focusing tools are classical; the universal Problem 61 assertion is false, with no claim about \(p<2\) or a sharp fixed-dimensional threshold. Independent checks passed; external review pending.
+
+### Counterexamples to Maz’ya’s polyharmonic capacity bounds and exact subadditivity
+
+[Research manuscript](analysis/mazya-polyharmonic-capacity-overshoot-and-nonsubadditivity.md): clamped spherical arrangements of small separated balls have capacitary potentials exceeding 2 for \(m=2,n\ge9\) and for \(m\ge3,n\ge2m+3\). A sharp small-ball perturbation then disproves exact subadditivity of the same capacity, answering Problems 34–35 in this scope. At \(m=2,n=8\) it only approaches 2; no strict overshoot or subadditivity verdict there. Prior lower-dimensional bounds, change-of-sign examples, and classical Riesz potential facts are credited. Independent checks passed; external review pending.
