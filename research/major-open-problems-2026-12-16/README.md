@@ -3101,3 +3101,6 @@
 - **Cameron’s biplane bound.** Paired structure and an odd-order obstruction at equality; a square-root-order improvement on a separate sequence. [Manuscript](combinatorics/cameron-biplane-bound-paired-equality-obstruction.md)
 - **Sharp rotating templates in prescribed width.** Universal all-dimensional containment criterion and Lassak’s sharp continuously rotating planar square and triangle sizes. [Manuscript](geometry/lassak-universal-rotating-templates-width.md)
 - **Maximal sectional quermassintegrals.** Near a ball, stationarity of every central section implies symmetry for all intrinsic indices. The global question remains open. [Manuscript](geometry/makai-martini-odor-maximal-quermassintegrals-local-symmetry.md)
+
+- **Aldous nearest-unvisited walk, mean-field companion.** A censored scale experiment proves a variance lower bound of order n/log n, not the conjectured linear lower bound. [Manuscript](probability/aldous-nuv-mean-field-variance-information-lower.md)
+- **Cameron’s rooted-tree height-growth inequality.** The sharp uniform finite ratio follows from monotonicity of normalized orbit multichain counts in graded posets. [Manuscript](combinatorics/cameron-rooted-tree-sharp-height-growth.md)
