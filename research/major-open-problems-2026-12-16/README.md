@@ -2983,3 +2983,5 @@
 - **Kim–Sugawa's half-plane primitive question.** A Herglotz potential criterion characterizes exactly when the derivative range forces bounded primitives, including a fractional extension. [Half-plane and fractional criterion](analysis/kim-sugawa-halfplane-bounded-primitive-characterization.md). An [ordinary-primitive companion](analysis/kim-sugawa-bounded-primitives-all-subordination.md) removes the half-plane restriction entirely.
 
 - **Comparable prime double stars.** The exact number of adjacency-cospectral mates is determined by a sum-of-two-squares count plus the known exceptional family; generic uniqueness follows within this parameter range. [Manuscript](graphs/barranca-barrus-comparable-prime-double-stars.md)
+
+- **When the order-two Dowling geometry stops being extremal.** The eventual orientable maximum is exactly the Dowling geometry at excluded line sizes five and six; a linear excess is unavoidable from size seven onward. [Manuscript](matroids/boretsky-walsh-orientable-excluded-line-phase.md)
