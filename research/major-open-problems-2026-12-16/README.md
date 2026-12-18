@@ -1969,3 +1969,5 @@
   - [Nonlinear isometric sphere embeddings for all real Hilbert sources](analysis/cabello-into-spheres-all-hilbert-sources.md): higher odd tensor powers give such embeddings into equivalent uniformly convex Hilbert-tensor norms from every real Hilbert source of dimension at least two.
 
 - [Maz’ya Problem 54: exact logarithmic boundary-singularity families](analysis/mazya-riccati-boundary-logarithmic-family.md): for arbitrary smooth bounded planar domains and smooth uniformly positive quadratic coefficients, an exact solution realizes every additive logarithmic parameter. Fixed-parameter uniqueness and classification of all unbounded solutions remain open here.
+
+- [Small-set expansion for rational Möbius families](additive-combinatorics/croot-lev-mobius-family-expander-classification.md): an exact projective-line obstruction when the two input sets can be chosen independently, and superlinear expansion for all other bounded-degree families up to the square-root prime scale. Only the large-input positive implication transfers to the same-set Croot–Lev question.
