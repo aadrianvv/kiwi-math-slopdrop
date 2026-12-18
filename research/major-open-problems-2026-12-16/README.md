@@ -1837,3 +1837,5 @@
 - [Endogenous nonminimal discounted tree sums](probability/aldous-bandyopadhyay-endogenous-discounted-tree-sums.md): a bounded nonconstant reward and a strict common discount refute Aldous–Bandyopadhyay’s 2005 Conjecture 34 as stated. Offspring are finite almost surely but have infinite mean; the classical Sibuya boundary law is credited.
 
 - Companion to the Reznick planar dichotomy (one package): [coefficient-level SOS criterion and exact minimum length on exceptional triangles](algebra/reznick-exceptional-triangles-sos-length.md).
+
+- [Non-Gaussian quantum-graph nodal surplus with nearly equal lengths](analysis/alon-band-berkolaiko-nodal-surplus-near-unit-lengths.md): proposed counterexample to Alon–Band–Berkolaiko’s 2021 universal Gaussian claim on degree-two-free bounded-degree metric graphs, with a [two-port proof and certified variance gap](analysis/alon-band-berkolaiko-nodal-surplus-gaussian-counterexample.md). Separate variance-growth assertion unaffected; one package.
