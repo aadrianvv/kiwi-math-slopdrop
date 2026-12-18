@@ -3065,3 +3065,5 @@
 - **Random projective matroids reconstruct from their hyperplane deck.** For every fixed finite field, rank-linear minority size suffices with exponentially small failure, against arbitrary matroid competitors. A rigid-overlap gluing criterion proves the probabilistic regime; Brylawski’s unrestricted conjecture remains open. [Manuscript](combinatorics/brylawski-random-projective-hyperplane-reconstruction.md)
 
   **Unlabelled-model upgrade:** the same rank-linear minority bound and exponential success apply when the simple representable matroid is chosen uniformly by isomorphism class. The argument controls the ambient stabilizer excess. [Companion proof](combinatorics/brylawski-random-projective-unlabelled-orbits.md)
+
+- **Fremlin’s quasi-Radon Pettis compact-range question is false.** An outer-full subspace of a compact Haar cube lifts the classical null extension to a Hausdorff quasi-Radon measure and gives a bounded Pettis integral with a 1/4-separated sequence in its range. A Radon counterexample is not asserted. [Manuscript](analysis/fremlin-quasi-radon-pettis-noncompact-range.md)
