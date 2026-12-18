@@ -2842,3 +2842,5 @@
 - **Mohar’s 1995 weighted large-edge-width conjecture.** A 15-vertex 3-connected graph has a unique minimum-Euler-genus embedding and face-width three, yet no positive weights separate the facial cycles from all essential cycles. [Manuscript](graphs/mohar-unique-minimum-embedding-no-lew-weights.md)
 
 - **Zamfirescu’s 1998 three-farthest-points conjecture.** A nonempty Hausdorff-open set of convex surfaces has a point with at least three distinct farthest points, even under unrestricted convex-body perturbations. The construction extends to higher dimensions. [Manuscript](geometry/zamfirescu-three-farthest-points-open-convex-family.md)
+
+- **Kolountzakis–Lev tiling rigidity for Fourier quasicrystals.** A unit-mass Fourier quasicrystal on the line admits a nonzero integrable tile of finite cozero measure exactly when it is a finite disjoint union of complete arithmetic progressions. The unrestricted tiling question remains open. [Manuscript](analysis/kolountzakis-lev-finite-measure-quasicrystal-tiling-rigidity.md)
