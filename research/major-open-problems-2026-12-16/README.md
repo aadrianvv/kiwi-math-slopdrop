@@ -3077,3 +3077,5 @@
 - **Lassak’s even circumscribed regular polygons fail to minimize diameter.** The 2017 disk question is negative for every even n at least six, while the square remains optimal. A constant-width variation upgrades this to a strict universal improvement below sec(π/n), without claiming the optimum. [Manuscript](geometry/lassak-circumscribed-polygon-diameter-strict-improvement.md)
 
 - **Robust Gaussian projection margins for independent subgaussian kernels.** At square-root codimension, most projected Gaussian centers have balls of the sharp order k/√n inside the projection of a convex set, even for discrete non-Haar kernel laws. Ouimet’s prior Haar no-margin answer to Talagrand is explicitly credited. [Manuscript](probability/talagrand-robust-gaussian-projections-subgaussian-kernels.md)
+
+  **Sharp disk parity gap:** the regular polygon uniquely attains the classical perimeter lower bound for odd n. For even n the disk optimum lies a strict Θ(n⁻³) above that lower bound, so both parities share the sharp leading 1+3π²/(8n²). [Companion proof](geometry/lassak-disk-odd-optimum-and-sharp-even-parity-gap.md)
