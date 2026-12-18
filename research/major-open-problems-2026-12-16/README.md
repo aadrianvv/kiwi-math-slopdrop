@@ -2965,3 +2965,5 @@
 - **Wu’s sharp observation horizon.** Consistency throughout a fixed interval of hidden edge probabilities requires observation time growing faster than the square root of the network size; a smooth model attains this scale. Same package as the fixed-horizon theorem. [Manuscript](probability/wu-hidden-graph-sharp-observation-horizon.md)
 
 - **The closed-positive-face semi-embedding question.** A reversible Markov convolution has closed probability-face image but nonclosed signed-ball image; a half-mass atom is the sharp universal sufficient threshold. [Manuscript](analysis/l1-positive-face-markov-semiembedding-counterexample.md)
+
+- **Fejes Tóth’s hyperbolic saturation grade.** The grade for the regular p-gon packing with three tiles at each vertex grows linearly in p, and so does its order of solidity. The exact grade is not claimed. [Manuscript](geometry/fejes-toth-hyperbolic-packing-linear-saturatedness.md)
