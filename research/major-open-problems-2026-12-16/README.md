@@ -1566,6 +1566,7 @@
 - [Maz’ya P48 for smooth anisotropic critical Hamiltonians](analysis/mazya-anisotropic-large-p-laplace.md): existence, uniqueness, and sharp normal blow-up for p≥2 with boundary control. The [literal interior-only obstruction](analysis/mazya-p48-literal-boundary-coefficient-obstruction.md) explains why some boundary control is necessary; it is not a counterexample to the corrected theorem.
   - [Singular exponent range](analysis/mazya-anisotropic-large-p-laplace-singular-range.md) completes existence, uniqueness, and normal blow-up for all p>1 under those hypotheses; its minimax uses locally Lipschitz weak competitors.
   - [Weak minimax appendix](analysis/mazya-anisotropic-large-p-laplace-weak-minimax.md) removes the local Lipschitz restriction on distributional competitors in every exponent.
+  - [Alternative proof route](analysis/mazya-anisotropic-infinite-dirichlet-all-p.md): direct half-space quotient barriers and unregularized existence estimates. The [variational companion](analysis/mazya-anisotropic-infinite-dirichlet-variational-formula.md) treats the locally Lipschitz case. These are supporting arguments for the same entry.
 
 - [Critical deletion in one-dependent four-colorings](probability/holroyd-liggett-critical-color-deletion.md): exact multiwindow law and uniqueness reduction to three colors, not either uniqueness conjecture itself.
 
@@ -3196,11 +3197,9 @@
 
 - **Rotational pole endpoint criterion (Rivière companion).** Exact radial integral test in all dimensions; rules out an inner tangent ball at a rotational endpoint, not the general nested-body question. [Manuscript](geometry/riviere-convex-rotational-pole-endpoint-criterion.md)
 
-- **Maz’ya Problem 48: anisotropic infinite Dirichlet eigenpairs.** All p>1 for smooth uniformly positive homogeneous Hamiltonians, including uniqueness and the exact boundary gradient; a separate counterexample at unbounded boundary coefficients. [Manuscript](analysis/mazya-anisotropic-infinite-dirichlet-all-p.md)
 
 - **Cameron–Tarzi Problem 94 and the Pech–Pech converse.** Identical concrete clones do not determine weak countable categoricity; a connected diameter-two graph answers the Pech–Pech converse negatively. Not a full classification of weakly categorical theories. [Manuscript](algebra/cameron-tarzi-pech-weak-categoricity-clone-obstruction.md)
 
-- **Maz’ya Problem 48 companion.** The eigenvalue attains the blowing-up variational sup-inf in the problem’s remark, with a precise weak interpretation. [Manuscript](analysis/mazya-anisotropic-infinite-dirichlet-variational-formula.md)
 
 - **Nonlinear fourth-order corner obstruction near p=2 (Maz’ya Problem 47).** A fully coercive vectorial Hessian energy has clamped logarithmically rotating minimizers, ruling out universal single-real-power profiles at this scope. The general asymptotic question remains open. [Manuscript](analysis/mazya-nonlinear-fourth-order-logarithmic-corners.md)
 
