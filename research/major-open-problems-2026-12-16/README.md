@@ -1685,3 +1685,5 @@
 - [Aldous's mean-field percolation of averages: the fixed-budget first-order curve](probability/aldous-mean-field-light-path-first-order.md): uniform law of large numbers for the simple-path cost frontier and longest light path, exact onset 1/e and saturation at the TSP constant. Earlier critical-window, cavity, incomplete-flow and TSP results are credited. Independently checked gadget, stitching, and exact-budget arguments.
 
 - [Boon–Boxma–Winands large deterministic switchovers with renewal input](probability/boon-boxma-winands-large-switchovers-renewal.md): exact steady-state fluid and actual-arrival waiting law for all mixed gated, exhaustive, and binomial FCFS count-quota rules; no PASTA or renewal branching assumption, and not a claim for arbitrary branching or per-customer eligibility. Independent proof check.
+
+- [Aldous 2005 expectation formulation for the mean-field light-path frontier](probability/aldous-mean-field-light-path-expectation.md): uniform L¹ convergence, including the Hamilton-path endpoint, via two independent bipartite matchings and cycle-size-weighted bridges. Same Aldous fixed-budget package; independent proof check.
