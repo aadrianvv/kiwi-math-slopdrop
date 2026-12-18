@@ -1356,3 +1356,5 @@
 - [Mixing of nonabelian Fibonacci recurrences on finite nilpotent groups](probability/chatterjee-diaconis-nilpotent-fibonacci-mixing.md): the logarithmic–logarithmic rate and density-one optimal logarithmic rate extend to fixed nilpotency class and observable hyperbolic word maps.
 
 - [Infinite Fourier-translate rank for hypersurfaces with coprime leading parts](analysis/ramm-fourier-rank-coprime-infinity.md): answers the generic-at-infinity case of Ramm’s separate finite-rank question, also covering any shared transverse smooth direction at infinity.
+
+- [Infinite Fourier-translate rank for curved real shared components at infinity](analysis/ramm-fourier-rank-real-shared-infinity.md): extends Ramm’s finite-rank partial result to some common leading factors, including equal nondegenerate indefinite real quadrics.
