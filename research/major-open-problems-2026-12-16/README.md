@@ -3141,3 +3141,5 @@
 - **Lassak’s 1993 symmetric rectangular sandwich question.** The worst ratio is exactly n and is attained by suitably anisotropic cross-polytopes, with only their coordinate orientations optimal. The exact powers-of-two candidate is not decided by this proof. [Manuscript](geometry/lassak-symmetric-rectangular-sandwich-sharp.md)
 
 - **Makeev’s homothetic rectangular-sandwich bound is false.** An explicit tetrahedron needs a ratio strictly larger than three even when the box centers differ. The distinct similarity theorem permitting relative rotation is unaffected. [Manuscript](geometry/makeev-homothetic-rectangular-sandwich-tetrahedron-counterexample.md)
+
+- **Antipodal compact convex families in codimension two.** The sharp bounds are four in the weak and three in the strict sense, with exactly two weak cube-face arrangements. This transfers the established 3D segment classification; lower face dimensions remain open. [Manuscript](geometry/makai-martini-antipodal-codimension-two.md)
