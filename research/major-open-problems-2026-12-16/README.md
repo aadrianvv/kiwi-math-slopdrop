@@ -1922,6 +1922,7 @@
 - [Lewis's Green-superlevel accessibility question](analysis/lewis-linearly-accessible-green-superlevels.md): in every dimension at least three, a smooth vertically convex ball domain has a regular Green superlevel that meets every ray from a point outside it.
 
 - [Oren–Pak–Pinchasi odd-area rates](geometry/oren-pak-pinchasi-all-irrational-odd-area.md): every irrational gap between two unit squares gives zero odd area, with an explicit orbit-gap bound and no decay rate uniform over the irrational examples; the known rational value is recovered.
+  - [Generic odd area for many congruent boxes](geometry/oren-pak-pinchasi-generic-many-boxes.md): for almost every tuple of translates in any dimension, the odd area of their symmetric difference is zero for an even tuple and one box volume for an odd tuple.
 
 - [Lassak's maximum-area triangle perimeter conjecture](geometry/lassak-minkowski-maximal-triangle-perimeter.md): the sharp norm-perimeter lower bound is \(3\sqrt3\), via an exact simplex-cycle volume identity in arbitrary dimension.
 
