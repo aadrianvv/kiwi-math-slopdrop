@@ -2447,3 +2447,5 @@
 - [Cameron P27/P77: shortest derangement words](algebra/cameron-short-derangement-words.md): superpolynomial exact shortest length even with two commuting generators and inverse letters; transitive actions admit deterministically constructible polynomial-length positive words. Distinct from computing a derangement permutation and from straight-line-program length.
 
 - [Chvátal Perfect Problems 3.3: unextendible induced paths](combinatorics/chvatal-partitionable-unextendible-induced-paths.md): for every prescribed stability and clique number ≥3, a partitionable graph has an induced P4 which extends to none of P5, co-P5 or C5; ten vertices are minimal. The classical CGPW host family is credited.
+
+- [Aldous entropy martingales on jointly fine grids](probability/aldous-max-entropy-martingale-joint-fine-grid.md): the earlier limit holds on every sequence N/√T→∞, with a widened supersolution and entropy-preserving fallback. Same Aldous result; finite scaled mesh remains open.
