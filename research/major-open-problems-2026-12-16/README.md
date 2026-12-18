@@ -2025,3 +2025,5 @@
 
 - [Whitt’s successive-sojourn dependence conjecture](probability/whitt-jackson-sojourn-negative-regression.md): monotone load-dependent single-server rates determine the regression sign; an explicit network with overtaking gives negative covariance in the population-dependent class he permits. Constant admission plus fixed service speeds is not settled by this example.
   - [Constant service with controlled admission](probability/whitt-jackson-negative-sojourn-controlled-admission.md): negative covariance persists with fixed service clocks if population-dependent admission is used; an explicit example yields −2/49.
+
+- [Zindulka’s Hu–Taylor product question](geometric-measure-theory/zindulka-hu-taylor-all-metric-spaces.md): the infimum identity holds on every finite-packing-dimensional metric space without an Assouad hypothesis, but compact ultrametric examples have an explicit strict gap for every finite-dimensional partner.
