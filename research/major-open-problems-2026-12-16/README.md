@@ -1243,3 +1243,7 @@
 ### Partite private-coordinate minors in typical matroids
 
 [Unrestricted-source theorem](discrete/matroid-partite-free-coordinate-minors.md) and [sparse paving theorem](discrete/sparse-paving-partite-private-minors.md): proves the Mayhew–Newman–Welsh–Whittle minor conjecture for a specified family of fixed partite private-coordinate targets in almost every labeled matroid, including rank-three expansions of all fixed triangle-free three-colorable graphs. Allows broader fixed partite private-vertex targets when the source is sparse paving, even at prescribed proportional rank. Credits Critchlow's switching and the prior matroid proxy and encoding theorems. This is a partial result, not the full conjecture. Independent checks passed; external review pending.
+
+### An affirmative proof of Maz’ya’s polyharmonic spectral alternative
+
+[Research manuscript](analysis/mazya-polyharmonic-spectral-alternative.md): a form-Weyl modulation argument shows that if zero is spectral, the essential spectrum is the full positive half-line, for nonnegative locally integrable potentials and all positive real orders in the stated form realizations. This proves the assertion of Problem 37. Independent proof check passed; exact overlap with Yafaev’s bibliographically verified 1973 sequel remains unchecked, so first priority is not claimed.
