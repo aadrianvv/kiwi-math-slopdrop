@@ -2117,3 +2117,5 @@
 - [A connected Roelcke-precompact group with discrete uniform distance and a transitive circle action](topology/ben-yaacov-roelcke-discrete-transitive-circle.md): answers Ben Yaacov Question 4.5(i) negatively. Together with the separate nondiscrete group without transitive complete actions, this handles both directions in the question, not the Gurariĭ weak-elimination conjecture.
 
 - [Interlaced mixing for regularly varying jump spectra](probability/bradley-interlaced-mixing-regularly-varying-jump-spectra.md): classifies the jump family for Bradley Questions 8–9 and gives matching gap-rate bounds, including the critical k^−3 example outside the positive-quotient and summable-dyadic sufficient criteria. No classification of general spectra is claimed here.
+
+- [Absolute continuity of Galton–Watson effective conductance](probability/lyons-pemantle-peres-galton-watson-conductance-density.md): answers the full nonconstant finite-mean Lyons–Pemantle–Peres question, including unary and unbounded offspring. Conductance, resistance, and escape probability have L² densities conditional on survival and smooth densities for bounded offspring.
