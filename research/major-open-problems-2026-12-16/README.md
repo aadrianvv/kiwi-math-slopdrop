@@ -1492,3 +1492,5 @@
 
 - [Strictly intersecting hypergraph covers](combinatorics/strictly-intersecting-ryser-log-cover.md): the largest cover grows logarithmically for every exact proportional intersection, refuting the proposed constant bound.
 - [Nonmonotone MaxWeight delay](probability/shah-wischik-maxweight-power-delay-nonmonotonicity.md): an exact stationary 3×3 finite-load counterexample; not an independent-packet or heavy-traffic assertion.
+
+- [Sharp hitting and Hölder exponents for acute simplicial cones](probability/equicorrelated-orthant-hitting-simplex-holder.md): the exact all-dimensional asymptotic for every fixed positive equicorrelation; [cube cross-reference](probability/mazya-cube-holder-p10d-corollary.md) derives Maz’ya’s cube asymptotic from existing P10d, not a separately ranked result.
