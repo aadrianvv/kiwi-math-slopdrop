@@ -2484,3 +2484,5 @@
 - [Connected split-block semisimple matrix dimensions](algebra/heikoop-ocathain-connected-matrix-dimension-gap.md): the first missing permitted parity has its own exact triangular recurrence and the same nested asymptotic coefficients, sharpening the original connected bound. Same matrix-dimension project.
 
 - [Brownian exit moments: the cube conjecture, the box theorem, and the ball/cube crossover](probability/banuelos-mariano-wang-cube-exit-moments.md): refutes the published all-dimensional cube extremality for each fixed p, proves the full box stochastic order, and finds the unique limiting crossover sign as p/d varies. The older planar-only conjecture and extremizers among all unconditional bodies are not settled.
+
+- [The Markov-quantile process need not be strongly Markov](probability/boubel-juillet-markov-quantile-not-strong-markov.md): for the usual completed/right-continuous filtration, the classical holding example gives a negative answer even when its MQ law is the unique minimum-action superposition. Scope is not the exclusively raw-filtration formulation.
