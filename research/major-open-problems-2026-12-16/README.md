@@ -2600,3 +2600,5 @@
 - **Freitas–Laugesen’s perimeter-scaled Robin minimization conjecture.** Smooth convex counterexamples occur throughout a sharp interval for the collapse mechanism, and the attractive infimum is minus infinity. Disk optimality in the remaining positive regime is left open. [Manuscript](analysis/freitas-laugesen-perimeter-robin-collapse-counterexamples.md)
 
 - **Many-sided Poisson cells with finitely many atomic directions.** All atomic normals appear on both sides with high probability; each directed atom adds a power of n to the probability and has an exponential microscopic length limit. [Companion proof](probability/bonnet-calka-reitzner-mixed-direction-poisson-line-cells.md)
+
+- **Simultaneous Robin nonconcavity at finitely many levels.** One positively curved domain can violate concavity at every excited index in any prescribed finite initial list, at one specified positive triple. [Companion proof](analysis/laugesen-robin-finite-indices-simultaneous-nonconcavity.md)
