@@ -1,0 +1,56 @@
+# The bunkbed inequality for all outerplanar base graphs
+
+Research draft, 18 December 2026. Independently checked in draft; external novelty review pending.
+
+**Theorem.** Let \(G\) be a finite outerplanar graph, with parallel edges allowed. Give the two horizontal copies of each base edge \(e\) the same open probability \(p_e\), with all horizontal copies independent. The posts may be any fixed subset, or random independently of the horizontal edges. Then for any vertices \(s,t\),
+\[
+\Pr(s^+\leftrightarrow t^+)\ \geq\ \Pr(s^+\leftrightarrow t^-).
+\tag{1}
+\]
+In fact the same conclusion holds in Linusson's complementary model \(E_3^T\): each edge independently occupies exactly one fair layer, with a prescribed set \(T\) of posts.
+
+[Linusson, 2011, Theorem 3.1](https://arxiv.org/abs/0811.0949) gave this outerplanar statement, then [withdrew its proof in the 2019 erratum](https://doi.org/10.1017/S0963548319000038). The error is in conditioning source edges to one color and then using a layer-flip reduction that is not valid after that conditioning. We retain the earlier unconditioned shrinking steps, prove these in §1, and replace the problematic source argument by a cone stable under arbitrary strip length. This is not the full bunkbed conjecture, which was [disproved by Gladkov–Pak–Zimin](https://arxiv.org/abs/2410.02545), even with a planar base and three posts. We do not claim the analogous result for arbitrary correlations of edge colors, or for arbitrary \(K_4\)-minor-free graphs. Targeted searches of primary sources and both project catalogues found the original theorem and its withdrawn proof, but no repaired outerplanar theorem.
+
+## 1. Exact reduction to a strip in the fair complementary model
+
+Work in \(E_3^T\), and choose an outerplanar counterexample of minimum \(|V|+|E|\), among multigraphs, all marks and all post sets. Equal marks and marked posts are trivial: the former by the length-zero path, \(t\in T\) by equality of the two target copies, and \(s\in T\) by global layer symmetry. We may assume connectedness. Discard loops. For a parallel pair, condition on its hues agreeing or differing, not on a particular hue. If they agree, delete one, retaining its fair independent hue on the other; if they differ, their endpoints are connected in both layers, so contract in both layers and replace the two base vertices by one with a post iff at least one had a post. Remaining edge hues are still independent and fair. Each case is a smaller outerplanar graph.
+
+If \(x\) is a cut vertex with both marks on the same side (counting a mark at \(x\) on that side), condition on all outside hues. The only interaction through the outside subgraph is to give \(x\) an additional post if it connects \(x^+\) to \(x^-\). The resulting smaller graph has the original independent model and a fixed post set. If \(x\) separates the marks, split the base into \(G_1,G_2\) meeting at \(x\), with \(s\) in the first and \(t\) in the second. Let \(U\subseteq\{+,-\}\) be the copies of \(x\) reachable from \(s^+\) within \(G_1\), and \(V_{\pm}\) the copies within \(G_2\) reachable from \(t^\pm\). The global path exists exactly when \(U\cap V_{\pm}\ne\varnothing\): if these two nonempty sets are disjoint, they are opposite singletons and neither half joins the two portals, so alternating between halves cannot help. By independence and inclusion–exclusion, the difference in (1) factors as
+\[
+[\Pr(+\in U)-\Pr(-\in U)]\,
+[\Pr(+\in V_+)-\Pr(-\in V_+)].
+\]
+The double-portal intersection terms cancel by layer symmetry. Both factors are nonnegative by minimality. Deterministic posts, including any post at \(x\), do not affect independence of the random half-configurations.
+
+A simple graph with at most two vertices has no counterexample: in the one-edge case with distinct marks and no marked posts, the difference is \(1/2\). The remaining simple base is 2-connected and has an outerplane embedding whose outer boundary is a spanning cycle. Call a chord nonseparating if one of its two *open* boundary arcs contains neither mark. This includes every chord with a marked endpoint. If such a chord exists, choose one \(xy\) and a marker-free open arc with the fewest internal vertices. All internal vertices of this arc have degree two: a chord to the other side must cross \(xy\), and a chord within the closed arc would cut off a shorter marker-free arc. If one internal vertex \(z\) is not a post, condition on its two edge hues agreeing or not. In the former case replace the two-edge path by a single edge with its common independent fair hue (a base contraction); in the latter case erase the path through \(z\) (its two copies provide no connection among surviving vertices). If two consecutive internal vertices are both posts, contract their shared base edge since the two post classes are connected in every configuration, again preserving all surviving connectivities. Thus only a single internal vertex \(z\in T\) remains, making a triangle \(xyz\).
+
+Condition the triangle on either all three hues equal or on the identity of its unique minority edge, without specifying any absolute hue. In the equal case \(z\) adds no surviving connection beyond \(xy\), so delete \(z\). In a minority-edge case, its endpoints are connected in its own layer by that edge and in the opposite layer by the two-edge majority path. Contract these endpoints in both layers. The other two edges now form an equal-hue parallel pair and one is redundant; keep a single copy with this common fair hue. These reductions preserve each conditioned connection probability, may create parallel edges, and are smaller outerplanar instances with no absolute hue constraints. If a contraction identifies both marks or makes one a post, the preceding trivial cases apply. This rules out every nonseparating chord.
+
+Consequently, writing the two boundary paths as \(s,a_1,\ldots,a_r,t\) and \(s,b_1,\ldots,b_u,t\), each chord is \(a_i b_j\), with chord pairs ordered coordinatewise (otherwise two chords cross). Choose one path with an internal vertex, initially retain \(s\) and its first vertex as the two active ports, and add that edge. If both paths have internal vertices, reach \((a_1,b_1)\) by advancing the other path, then advance one index at a time through a monotone grid path visiting every chord pair in order, to \((a_r,b_u)\). Each advance introduces a new vertex, has one edge to its own old port, and adds the edge to the other port exactly when that pair is a chord. Forget the replaced port. Finally introduce \(t\) adjacent to both last ports and retain \(t\) as one of the final pair. If one arc is just \(st\), hold \(s\) while advancing the other arc, then introduce \(t\) with both of those last connections. This gives the exact strip required below. No source edge has been conditioned on its individual color.
+
+## 2. A finite invariant certifying every strip length
+
+At any stage keep the connectivity partition of the five labels \((s^+,a^+,a^-,b^+,b^-)\) in the explored subgraph, where \(a,b\) are the current ports. Initially \(a=s\), so \(s^+\) and \(a^+\) are the same vertex; thereafter the marked source remains as a separate tracked label even after it stops being a port. All untracked vertices remain in the explored connectivity; forgetting a port means restricting its connectivity partition *after* gluing, not removing paths already present. An advance replacing \(a\) by \(c\) adds an independently fair one-copy edge or no edge from \(a\) to \(c\), likewise from \(b\) to \(c\), and may identify \(c^+,c^-\) if \(c\) is a post. Restrict after joining to \(s^+,c^+,c^-,b^+,b^-\). Conjugating by the port swap handles replacing \(b\). Thus 16 allowed updates cover the strip, even with arbitrary missing edges.
+
+Let \(J\) exchange both port twins and fix the source label. Each update commutes with \(J\) as a law, since layer reflection is a bijection on its independent color choices. Work just with the differences
+\[
+v_P=\Pr(\text{partition }P)-\Pr(\text{partition }JP)
+\]
+indexed by lexicographically first representatives \(P\) of unequal pairs \(\{P,JP\}\). Omit representatives with the source singleton, since no future update through active ports can join it to any final target. The exact count is 16 representatives, as generated by the verifier. Symmetric states contribute zero in this odd projection. For each update \(i\), the next odd row vector is \(vM_i/d_i\), where \(M_i\) is its integer signed outcome-count matrix and \(d_i\in\{1,2,4\}\) counts the color choices. In particular all scaling factors are positive. The two odd terminal tests \(F_a,F_b\) evaluate \(1_{s^+\sim a^+}-1_{s^+\sim a^-}\) and the corresponding difference at \(b\); the desired differences are \(vF_a,vF_b\).
+
+Use last-update dependent cones. Write \(P_i\) for the pivot columns of the row-reduced form of \(M_i\) and \(U_i\) for its nonzero reduced rows. If \(i\) was the last update, then \(v\) belongs to the row space of \(M_i\) and \(v=v[P_i]U_i\). The [standalone Python verifier](bunkbed-outerplanar-cone-replay.py) gives explicit small lists \(\mathcal D_i\) of integer column vectors, of lengths \(|P_i|\le8\). Maintain
+\[
+v[P_i]z\ge0\qquad(z\in\mathcal D_i).
+\tag{2}
+\]
+It verifies all of the following using exact rational arithmetic.
+
+* The four initial odd rows (first edge absent or fair one-copy, other port post absent or present) already give nonnegative terminal tests. After each possible first update they satisfy (2).
+* For every mode \(i\), \(U_iF_a,U_iF_b\) are in the nonnegative cone generated by \(\mathcal D_i\).
+* For all modes \(i,j\) and \(z\in\mathcal D_j\), \(U_iM_j[:,P_j]z\) is in the nonnegative cone generated by \(\mathcal D_i\).
+
+The third item inducts (2), with the division by \(d_j\) harmless. The second gives the final target comparison. The mode ranks are \(8,8,3,3,8,8,2,2,1,1,1,1,1,1,1,1\); there are 86 dual generators and 1,408 conic containments. The verifier rebuilds every transition from the partitions and checks containment by an exact phase-I simplex feasibility test, using Bland's pivot rule. Its output is `PASS 16 16 86 1408`. There is no finite cutoff on the number of strip vertices and no floating-point secondary assumption. Thus the minimal outerplanar counterexample cannot exist.
+
+## 3. From complementary colors to weighted bond percolation
+
+First fix the post set. For each base edge condition on neither, both, or exactly one of its horizontal copies being present, without specifying the chosen layer in the last case. Delete edges of the first type and contract in both layers all edges of the second type. Within each contracted class, the two layers are joined precisely when at least one of its vertices had a post. Edges of the singleton type remain fair independently on the remaining outerplanar minor; edges that become loops are irrelevant. The conditional inequality is the complementary theorem. Averaging gives (1), including \(p_e=0,1\). Averaging also allows any post distribution independent of the horizontal edges. In particular it answers Linusson's withdrawn ordinary outerplanar range with arbitrary heterogeneous paired probabilities and any post pattern. The broad planar or unrestricted versions are not asserted.
