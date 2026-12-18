@@ -1397,3 +1397,5 @@
 - [Glasgo: inverse floating bodies are nonunique](geometry/glasgo-floating-body-noninjective.md): two noncongruent equal-area quadrilaterals have the same convex floating bodies at every relative depth above any prescribed positive cutoff below 4/9, with nonempty interior at cutoff.
 
 - [Aldous: geometrically stopped Metropolis on Cayley graphs](probability/aldous-cayley-metropolis-geometric-stopping.md): monotonicity and uniform relaxation comparison fail, with fast-base Cayley examples matching the linear degree bound at every fixed parameter.
+
+- [Nagy–Schütt–Werner: halfspace depth determines a uniform simplex](geometry/nagy-simplex-halfspace-depth-characterization.md): exact all-dimensional answer to the simplex clause of Problem 12, against arbitrary Borel probability competitors, using open families of active cuts and localized moment reconstruction.
