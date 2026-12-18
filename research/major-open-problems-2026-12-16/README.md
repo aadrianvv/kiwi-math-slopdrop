@@ -1475,6 +1475,7 @@
 - [The hard exact-distance perimeter limit on closed manifolds](geometry/exact-distance-cross-avoidance-closed-manifolds.md): generalizes the spherical cross-avoidance limit and fixed-mass profile, without imposing an antipodal constraint.
 
 - [A conservative weighted Laplacian with infinite deficiency indices](analysis/mazya-weighted-laplacian-infinite-deficiency.md): smooth counterexample to the capacity sufficiency in Maz’ya Problem 30, with a radial criterion; the unrestricted sharp criterion is open here.
+  - [Sharp power lower bound](analysis/mazya-weighted-laplacian-sharp-power-floor.md): the universal threshold is exactly the ambient dimension, even imposing the proposed capacity condition.
 
 - [Riesz projection norms at large dimension](analysis/riesz-projection-logarithmic-dimension-growth.md): exact exponential growth for all fixed output exponents below two; the critical exponent tends to two.
 
@@ -1488,7 +1489,6 @@
 
 - [Erdős–Sárközy with distinct summands](arithmetic/erdos-sarkozy-distinct-summands-exact.md): the eventual exact maximum from the literal 1970 formulation, all equality cases, and a stability bound; uses Bedert’s earlier repeated-summands proof.
 
-  - [Sharp power lower bound](analysis/mazya-weighted-laplacian-sharp-power-floor.md): the universal threshold is exactly the ambient dimension, even imposing the proposed capacity condition.
 
 - [Strictly intersecting hypergraph covers](combinatorics/strictly-intersecting-ryser-log-cover.md): the largest cover grows logarithmically for every exact proportional intersection, refuting the proposed constant bound.
 - [Nonmonotone MaxWeight delay](probability/shah-wischik-maxweight-power-delay-nonmonotonicity.md): an exact stationary 3×3 finite-load counterexample; not an independent-packet or heavy-traffic assertion.
@@ -1496,6 +1496,7 @@
 - [Sharp hitting and Hölder exponents for acute simplicial cones](probability/equicorrelated-orthant-hitting-simplex-holder.md): the exact all-dimensional asymptotic for every fixed positive equicorrelation; [cube cross-reference](probability/mazya-cube-holder-p10d-corollary.md) derives Maz’ya’s cube asymptotic from existing P10d, not a separately ranked result.
 
 - [Zudilin’s alternating polynomials](analysis/zudilin-alternating-polynomials-negative-zeros.md): all roots of both alternating families are simple and nonpositive, with exact odd-cube brackets and a cubic limiting law.
+  - [Nonalternating B-family zero law](analysis/zudilin-B-varying-parameter-cubic-zero-law.md): the cubic-scale distribution for every linearly varying real parameter and simplicity at exceptional integers; credits the earlier all-real zero-location theorem.
 
 - [Busemann–Petty self-area near ellipsoids](geometry/busemann-petty-self-area-local-dimension-transition.md): the ball is a saddle in three dimensions; ellipsoids are strict local minima in every higher dimension with a sharp Banach–Mazur stability exponent.
 
@@ -1503,4 +1504,5 @@
 
 - [Full-dimensional bounded lacunary bases](analysis/nicolau-lacunary-bounded-parameter-full-dimension.md): for each point and finite centered Lipschitz family, there are full-dimensional sets of bases giving bounded sums; this reverses the fixed-base quantifier.
 
-  - [Nonalternating B-family zero law](analysis/zudilin-B-varying-parameter-cubic-zero-law.md): the cubic-scale distribution for every linearly varying real parameter and simplicity at exceptional integers; credits the earlier all-real zero-location theorem.
+
+- [Cyclic basis ordering for linear-interval matroids](combinatorics/kajitani-ueno-miyano-linear-interval-matroids.md): the conjectured density condition suffices without coprimality for interval quota presentations, including laminar and lattice path matroids.
