@@ -1856,3 +1856,5 @@
 - [The sharp gap for three positive square roots near an integer](number-theory/steinerberger-three-positive-square-roots-sharp-gap.md): an exact Pell signed-product identity attains the Dubickas–Heath-Brown lower exponent 7/2 at every sufficiently large radicand bound. Mixed-sign and higher-rank cases are distinct.
 
 - [Exact random-link factors below pseudo-dimension one](probability/mean-field-exact-factors-all-pseudodimensions.md): low-cost robust completion of the known diluted model gives the exact fixed-degree limit for all subunit dimensions, with no raw upper-tail moment assumption. This draft concerns factors, not tours; grouped with the cavity-recursion package.
+
+- [The exact random-link travelling salesman limit below pseudo-dimension one](probability/mean-field-tsp-all-pseudodimensions.md): loss from patching a 2-factor into a Hamiltonian tour vanishes, giving the explicit cavity-law constant for the remaining subunit regime. Not a geometric Euclidean TSP theorem; one package with factors and cavity recursions.
