@@ -2078,6 +2078,7 @@
 - [Labbé’s distinct-extinction-times conjecture](probability/labbe-cdi-distinct-extinction-times.md): full coming-down-from-infinity result without regular variation, by conditioning at a rank-separating stopping time and applying fixed-time backward speed. Separate from the dust regime.
 
 - [Hochman–Meyerovitch Problem 9.3](dynamics/hochman-meyerovitch-dense-periodic-entropy-spectrum.md): dense fully periodic points impose no extra constraint on the entropy spectrum in any dimension at least two; an explicit square-grid construction preserves the entropy of an arbitrary positive-entropy planar SFT.
+  - [Full mixing with dense periodic points](dynamics/hochman-meyerovitch-mixing-periodic-square-mosaic.md): a distinct square mosaic gives the exact same entropy spectrum with mixing in all directions, of every finite order, and dense homoclinic configurations.
   - [Planar linear periodization and exact torus counts](dynamics/hochman-meyerovitch-linear-periodization-and-torus-counts.md): a common period at most 3Km for each m-square pattern, with computable periodic-count limsup arbitrarily below the actual entropy.
   - [Simultaneous transitivity and dense periodicity](dynamics/hochman-meyerovitch-transitive-dense-periodic-entropies.md): the same exact spectrum already holds for planar SFTs whose horizontal shift is mixing, with no multidirectional mixing claim.
 
