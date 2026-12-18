@@ -2730,3 +2730,5 @@
 - **Schäffer’s connected congruent intersections, smooth case.** Among all convex bodies in three dimensions with C² boundary, only a ball has connected or empty surface intersection with every congruent copy; positive curvature is not assumed. The unrestricted sausage question remains open here. [Manuscript](geometry/schaffer-connected-congruent-surface-intersections-c2-rigidity.md)
 
 - **Leader–Tan’s 2014 strongly connected colourings conjecture.** For every N≥30, three colours can each connect all vertex pairs through triples even though no set of four vertices sees all three colours. [Manuscript](graphs/leader-tan-strongly-connected-tricolour-counterexample.md)
+
+- **Cowen–MacCluer’s proposed higher-dimensional Hilbert-space approach.** No nonconstant holomorphic Hilbert space on the Euclidean unit ball in dimension at least two supports all composition operators. Unitaries, one fixed automorphism and one fixed quadratic symbol already force a contradiction. [Manuscript](analysis/cowen-maccluer-ball-no-universal-composition-hilbert-space.md)
