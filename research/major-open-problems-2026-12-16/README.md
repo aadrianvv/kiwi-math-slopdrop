@@ -2953,3 +2953,6 @@
 - **Wu’s hidden graph density question.** Even all labeled fixed-horizon diffusion paths cannot consistently distinguish fixed positive edge densities; their annealed law has relative entropy O(1/n) from the complete-graph law. [Manuscript](probability/wu-hidden-dense-graph-density-not-estimable.md)
 
 - **Barnard’s centered-difference strip-width conjecture.** A real degree-eight polynomial refutes the 1990 monotonicity assertion, at steps arbitrarily far beyond either proposed width scale. [Manuscript](analysis/barnard-centered-divided-difference-width-counterexample.md)
+
+- **Property (u) and summable Szlenk index.** An operator/tree argument reduces Godefroy–Li’s predual question to Godefroy–Kalton–Lancien’s summability conjecture; it does not classify the preduals. [Manuscript](analysis/godefroy-property-u-summable-szlenk.md)
+- **Dawson–Moszyńska’s nested Chebyshev classification.** Strong nesting is necessary in all four hyperspaces, and closure/order density with the precise singleton exception gives the corrected equivalence. [Manuscript](geometry/dawson-moszynska-nested-chebyshev-classification.md)
