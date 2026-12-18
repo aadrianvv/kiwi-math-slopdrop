@@ -1,4 +1,4 @@
-# Sharp local stability for the largest central-section cone (Busemann–Petty 6(b))
+# Sharp local stability for the largest central-section cone (Busemann–Petty Problem 6)
 
 Research draft, 18 December 2026. For a convex body \(K\subset\mathbb R^d\) with \(0\in\operatorname{int}K\), put
 \[
@@ -14,7 +14,7 @@ c_d\big(D(K)-1\big)^{(d+1)/2},\qquad
 \]
 The only equality with the ball's value is a centered ellipsoid. The power is optimal even for symmetric bodies. This needs neither regularity nor central symmetry. Equivalently, in a normalized scalar second-moment position, the relative excess also controls the \(L^1\) radial difference to the ball linearly.
 
-For symmetric bodies this answers the local form of [Busemann–Petty (1956), Problem 6(b), printed p.92](https://journals.msp.org/mscand/article/download/2869/2868/2900#page=5). They ask for the minimizer over all bodies of fixed volume; their separate 6(a) is maximin and is not claimed here. [Martini–Mustafaev–Zarbaliev, 2024/25, Eq. (1)](https://link.springer.com/article/10.1007/s00010-024-01109-6) states this same global min–max and ellipsoid conjecture. [Alfonseca–Nazarov–Ryabogin–Yaskin, 2021](https://doi.org/10.1016/j.aim.2021.107920) prove local rigidity for Problems 5 and 8; in particular Problem 5 takes the *cone-volume function constant*, not just a bound on its maximum. Spherical Radon linearization and the degree-two obstruction are shared. [Lutwak 1993](https://doi.org/10.1006/jmaa.1993.1205) and [Mustafaev 2024](https://doi.org/10.4153/S000843952300067X) concern a different minimax inequality, including a polar-body term. Focused literature and public project searches found no matching sharp local 6(b) result.
+For symmetric bodies this answers the local minimax question associated with [Busemann–Petty (1956), Problem 6, printed pp.91–92](https://journals.msp.org/mscand/article/download/2869/2868/2900#page=4). The complementary maximin is not claimed here. [Martini–Mustafaev–Zarbaliev, 2024/25, Eq. (1)](https://link.springer.com/article/10.1007/s00010-024-01109-6) states this same global min–max and ellipsoid conjecture. [Alfonseca–Nazarov–Ryabogin–Yaskin, 2021](https://doi.org/10.1016/j.aim.2021.107920) prove local rigidity for Problems 5 and 8; in particular Problem 5 takes the *cone-volume function constant*, not just a bound on its maximum. Spherical Radon linearization and the degree-two obstruction are shared. [Lutwak 1993](https://doi.org/10.1006/jmaa.1993.1205) and [Mustafaev 2024](https://doi.org/10.4153/S000843952300067X) concern a different minimax inequality, including a polar-body term. Focused literature and public project searches found no matching sharp local cone minimax result.
 
 ## 1. Affine normalization and a coercive Funk estimate
 
