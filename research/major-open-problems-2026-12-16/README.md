@@ -2478,3 +2478,5 @@
 - [Compact Steklov resolvent without Weyl growth](analysis/karpukhin-lagace-polterovich-discrete-steklov-no-weyl.md): answers Karpukhin–Lagacé–Polterovich Remark 4.3 by constructing an actual rectifiable Jordan domain, analytic except at one point, with discrete eigenvalues growing arbitrarily slowly. Compactness is proved for the usual H¹ problem, not only a formal weighted model. Distinct from corner detection.
 
 - [O’Donovan’s ordinary and Brauer symmetric-power dimensions](algebra/odonovan-symmetric-power-dimension-wreath-brauer.md): all fixed wreath colors and characteristics have sharp leading terms and explicit second terms, including the smaller uncolored 2-regular coefficient. This closes the earlier leading-order gaps and is part of the one Savitt–Stanley project, not a second count of its ordinary uncolored case.
+
+- [The first missing semisimple matrix-algebra dimension](algebra/heikoop-ocathain-semisimple-matrix-dimension-gap.md): both 2019 Heikoop–Ó Catháin constants equal 2√2; an eventual exact recurrence gives every fixed-depth nested-power asymptotic term. Classical field independence and initial interval coverage are credited.
