@@ -1,0 +1,28 @@
+# An arbitrary all-time deterministic companion has a Borel representative in dimension at most three
+
+This strengthens the [Neumann-screen proof](burdzy-kendall-shy-neumann-screen.md) to deterministic maps with no a priori measurability. The argument concerns a merely set-theoretic function, and does not assume the coupling is given on a standard probability space.
+
+Let \(X,Y\) be continuous processes in the closure of a bounded Euclidean domain \(D\subset\mathbb R^d\), \(d<4\). Suppose \(X\) is a reflected Brownian motion with the usual interior killed-Brownian law after deterministic times, and both paths satisfy \(Y_t=f(X_t)\) for all \(t\) on a measurable probability-one event, with \(f\) arbitrary. There is a Borel map \(\widetilde f\) such that
+\[
+ Y_t=\widetilde f(X_t)\quad\text{for }dt\,d\mathbb P\text{-a.e. }(t,\omega)\text{ with }X_t\in D.
+\]
+
+For a ball \(U\) in a countable Euclidean base with \(\bar U\subset D\), a nonnegative rational start \(r\), and rational \(0<\delta<L<\infty\), keep the times \(t\in[r+\delta,r+L]\) before the first exit from \(U\) after \(r\), provided \(X_r\in U\). Write \(\nu_j(dx,dy)\) for the expected marked occupation over such a window \(j\). The \(x\)-marginal has a bounded Lebesgue density: the subprobability law at time \(t\) is bounded by the free Brownian heat kernel from arbitrary initial state for \(t-r\ge\delta\). During the kept times its joint time transition densities are bounded by the corresponding free Gaussian transitions for \(X\); this does not require any conditional Brownian assertion given \(Y\).
+
+For windows \(j,k\), take two independent copies \((X,Y),(X',Y')\) of the *whole* coupling, use \(j\) on the first and \(k\) on the second, and let \(\phi_\varepsilon\) be an even smooth nonnegative unit-mass approximate identity with support in the ball of radius \(\varepsilon\). The two-window mollified collision integral
+\[
+ C_\varepsilon=\iint_{\mathrm{kept}}\phi_\varepsilon(X_t-X'_s)\,dt\,ds
+\]
+is uniformly \(L^2\)-bounded. Indeed, order the two integration times on each path. If \(a,b\) are the two within-path gaps, the earlier positions have bounded densities and range over bounded \(U,U'\), and the increments have killed transition densities at most \(g_a,g_b\), where \(g\) is the free Gaussian kernel. Use one earlier position as an anchor, integrate the other position as a relative displacement over all of \(\mathbb R^d\), then the two signed increments. The product of the two mollifiers yields \((\phi_\varepsilon*\phi_\varepsilon*g_{a+b})(0)\), regardless of whether the time orderings agree or cross: in the two cases the displacement between the mollifier arguments is the difference or sum of the independent Gaussian increments. This is at most \(c_d(a+b)^{-d/2}\). The integral of this bound over any bounded square in \((a,b)\) is finite for \(d<4\). A constant for a pair of windows may depend on the windows.
+
+For Borel sets \(A,B\) in the target separated by a positive distance \(u\), insert \(\mathbf1_A(Y_t)\mathbf1_B(Y'_s)\) in the collision integral. Almost surely this resulting integral is zero for all sufficiently small \(\varepsilon\): in the compact rectangular time window, on the closed set \(\{|Y_t-Y'_s|\ge u\}\), the continuous function \(|X_t-X'_s|\) is strictly positive by the all-time deterministic relation on both copies, and has a positive minimum (or the set is empty). The marked integrals are dominated by \(C_\varepsilon\), so their expectations tend to zero by uniform integrability. On the other hand, independence, Fubini, and the bounded occupation densities \(p_{j,A},p_{k,B}\) in \(x\) give
+\[
+ \mathbb E C_\varepsilon^{A,B}
+ =\int p_{j,A}(x)(\phi_\varepsilon*p_{k,B})(x)\,dx
+ \longrightarrow\int p_{j,A}(x)p_{k,B}(x)\,dx.
+\]
+Thus the latter is zero for all \(j,k\) and all separated \(A,B\).
+
+Mix the countably many \(\nu_j\)'s with strictly positive weights chosen so the resulting measure \(\nu\) is finite and has bounded \(x\)-density. For every pair of separated rational target balls \(A,B\), the preceding identity and Tonelli show \(p_{\nu,A}p_{\nu,B}=0\) almost everywhere. Disintegrating the actual Borel measure \(\nu\) on \(D\times\overline D\), these countably many identities force the conditional target measure to be a point mass \(\nu_x\)-almost everywhere: any conditional law with two distinct support points charges two separated rational balls. Take its barycenter as \(\widetilde f\) and extend measurably on the unused null set. Each \(\nu_j\ll\nu\) is thus carried by the Borel graph of \(\widetilde f\). The kept time windows cover every interior time \(t>0\) on every continuous path: choose a base ball containing \(X_t\), then \(r<t\) rational close enough that the path stays in the ball throughout \([r,t]\), and rational \(\delta,L\) bracketing \(t-r\). This proves the asserted \(dt\,d\mathbb P\) relation.
+
+For the Neumann-screen proof, all sufficiently late deterministic-time \(X\)-laws are absolutely continuous in \(D\). Thus \(Y_t=\widetilde f(X_t)\) almost surely for Lebesgue-almost every sufficiently late deterministic time. For each fixed \(s>0\), choose \(t_n\to\infty\) from the intersection of this full-measure time set and its translate by \(-s\). Along this sequence the two-time total-variation and semigroup argument in §2 applies exactly to \(\widetilde f\), proving commutation and rigidity without a measurability convention on the initial \(f\). Once \(\widetilde f=\mathrm{id}\) almost everywhere, equality of the continuous paths at a dense set of times with absolutely continuous marginals gives coincidence (a single such time already suffices to disprove shyness).
