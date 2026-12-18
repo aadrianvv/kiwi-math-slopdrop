@@ -1872,3 +1872,5 @@
 - [Kurasov’s shortest-edge question](analysis/kurasov-shortest-edge-isospectral-clique-replacement.md): simple degree-two-free Kirchhoff graphs with identical spectra and different minimum edge lengths, via a labeled replacement valid under arbitrary exterior attachment.
 
 - [Pruss’s two half-line rearrangement problems](probability/pruss-random-walk-survival-and-killing-rearrangement.md): lifetime tails fail for every strictly interior right bias, but every subharmonic terminal payoff and each surviving occupation still increase under decreasing rearrangement.
+
+- [Common tiles of ideal lattices and the sharp Galois splitting criterion](arithmetic/kolountzakis-common-ideal-lattice-tiles.md): equal-norm ideal families in every monogenic field and an iff for Galois fields, with polynomial digits, explicit orthogonal-array obstruction, and commensurable triangular rotations.
