@@ -3114,3 +3114,6 @@
 - **Miyoshi–Rolski’s converses for supermodular regularity.** A strictly positive, reversible four-state Markov chain answers both converses negatively; its continuous-time version fails stochastic monotonicity at every positive time. [Manuscript](probability/miyoshi-rolski-supermodular-regularity-converse-counterexample.md)
 
 - **Cameron’s partial-isomorphism inequality fails in the reverse direction.** Explicit finite nonabelian groups have exponentially fewer partial isomorphisms than endomorphisms, answering the 2025 strict-sign question. The older equality classification remains open. [Manuscript](algebra/cameron-partial-isomorphism-endomorphism-reverse-gap.md)
+
+- **Cameron’s base-size/separation question.** A primitive solvable rank-three group with base two can require order √n probes; a separate full graph automorphism family refutes the bound even for 2-closed groups. [Manuscript](algebra/cameron-separation-number-base-two-counterexamples.md)
+- **Sharp exponent of the Cameron reverse gap.** The evaluation groups have base-p logarithms 6b²+O(b) for endomorphisms and 9b²/2+O(b) for partial isomorphisms. Same package, now with both exponents matching. [Manuscript](algebra/cameron-partial-isomorphism-exact-reverse-exponent.md)
