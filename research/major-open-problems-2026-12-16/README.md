@@ -3002,6 +3002,6 @@
 
 - **Adamowicz–Veronelli’s singular converse, with both readings distinguished.** Log-convex annular harmonic level lengths exactly characterize nonpositive curvature measures on closed surfaces of bounded integral curvature, including finite cusps. Ordinary convexity does not suffice, even for smooth metrics. [Log-convex theorem](geometry/adamowicz-veronelli-bic-log-convex-curvature-converse.md) · [Ordinary-convex counterexample](geometry/adamowicz-veronelli-ordinary-convexity-positive-curvature.md)
 
-- **Herron’s Gehring–Hayman question after one puncture.** A universal Euclidean length comparison holds on every once-punctured simply connected proper plane domain against arbitrary rectifiable competitors; the unrestricted characterization remains open. [Manuscript](analysis/herron-gehring-hayman-once-punctured-domains.md)
+- **Prior corollary, unranked: Gehring–Hayman after one puncture.** A direct alternate proof is preserved; the stated universal once-punctured case also follows from known quantitative theorems. [Proof and priority note](analysis/herron-gehring-hayman-once-punctured-domains.md)
 
 - **Dai–He’s stationary QED left tail.** The exact logarithmic Gaussian coefficient is derived for all phase-type service without abandonment and below the hazard bound with abandonment; equal first two service moments do not determine it. [Manuscript](probability/dai-he-phase-type-qed-exact-left-tail.md)
