@@ -3061,3 +3061,5 @@
   **Historical source:** Kadets explicitly posed the two c₀ questions in [1988, printed p. 46](https://www.mathnet.ru/eng/ivm8015), before the 1997 book. His earlier weak-convexity theorem is credited in both manuscripts.
 
   **Generic all-dimensional upgrade:** the sharp Dirichlet exponent for generic simple convex polytopes is determined by the first signed support circuit that changes the normal fan. Explicit circuit formulas and a one-sign local hinge prove noncancellation; nongeneric ties and Neumann are not asserted. [Companion proof](analysis/mardby-rowlett-generic-polytope-first-circuit-sharp-heat-rate.md)
+
+- **Random projective matroids reconstruct from their hyperplane deck.** For every fixed finite field, rank-linear minority size suffices with exponentially small failure, against arbitrary matroid competitors. A rigid-overlap gluing criterion proves the probabilistic regime; Brylawski’s unrestricted conjecture remains open. [Manuscript](combinatorics/brylawski-random-projective-hyperplane-reconstruction.md)
