@@ -2287,3 +2287,5 @@
 - [Sampled convexity sections can fail in any fixed fraction of the ambient dimension](geometry/rademacher-vempala-linear-dimensional-section-failure.md): for any fixed fraction below one, the full span of that many independent volume samples has a convex section with exponentially high probability, while the body stays a fixed positive distance from convexity. Same Rademacher–Vempala package.
 
 - [Nakajima rigidity for odd-degree algebraic supports](geometry/nakajima-odd-degree-algebraic-support.md): fixed width and one fixed projection volume force a ball in the stated odd-degree algebraic class, beyond single radicals; arbitrary algebraic and smooth supports remain outside this result.
+
+- [Bailey derangements in all Desarguesian affine planes](combinatorics/bailey-desarguesian-affine-plane-derangements.md): the new characteristic-two construction completes the affine-field range of Gordeev–Öhman Conjecture 54 together with the credited odd-order theorem. The arbitrary affine-plane question remains open.
