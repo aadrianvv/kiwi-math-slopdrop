@@ -1870,3 +1870,5 @@
 - [Paouris’s sharp fourth polar pairing in every dimension](geometry/paouris-fourth-polar-pairing-all-dimensions.md): sharp unnormalized inequality and ellipsoid equality without unconditionality, also for even Fenchel pairs. Supersedes the planar special case; the new ingredient is exact fourth-power rank-one leverage.
 
 - [Kurasov’s shortest-edge question](analysis/kurasov-shortest-edge-isospectral-clique-replacement.md): simple degree-two-free Kirchhoff graphs with identical spectra and different minimum edge lengths, via a labeled replacement valid under arbitrary exterior attachment.
+
+- [Pruss’s two half-line rearrangement problems](probability/pruss-random-walk-survival-and-killing-rearrangement.md): lifetime tails fail for every strictly interior right bias, but every subharmonic terminal payoff and each surviving occupation still increase under decreasing rearrangement.
