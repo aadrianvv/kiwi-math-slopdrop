@@ -1910,3 +1910,5 @@
 - [The perimeter case of Propp’s domino-tiling deletion problem](combinatorics/propp-perimeter-deletions-domino-matchings.md): every nonempty perimeter deletion strictly reduces the count in every even rectangle. Arbitrary interior deletions remain open.
 
 - [Lorek–Markowski’s monotonicity separation](probability/lorek-markowski-stochastic-both-mobius-not-realizable.md): an explicit positive ten-state lattice chain is stochastically and both Möbius monotone, but violates an exact realizability inequality.
+
+- [Albers–Tabachnikov’s symmetric-difference billiard](geometry/albers-tabachnikov-symdiff-chord-billiard.md): an explicit exact area-preserving twist map giving the weighted polygon approximation error for every period, with no Hamiltonian or perimeter claim.
