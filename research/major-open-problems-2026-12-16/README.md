@@ -2792,3 +2792,5 @@
 - **Olson’s six similar conics problem (1974), negative for ellipses.** A Gale-dual obstruction rules out six similar ellipses each passing through its designated five of six nodes. [Manuscript](geometry/olson-six-similar-conics-gale-obstruction.md)
 
 - **Cameron’s same-set permutoid completion problem (2004).** NP-complete with three missing points per map, polynomial with at most two. [Manuscript](combinatorics/cameron-same-set-permutoid-completion-np-complete.md)
+
+- **McMillan’s Brownian exit directions at arbitrary flat screens.** The angular cluster set is exactly a hemisphere or the whole sphere; also localizes to exits on prescribed planes and spheres. The arbitrary-domain question remains open. [Manuscript](probability/burdzy-mcmillan-flat-screen-angular-dichotomy.md)
