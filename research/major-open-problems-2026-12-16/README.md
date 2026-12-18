@@ -2397,3 +2397,5 @@
 - [Wright–Fisher proportional-threshold Gaussian limit](probability/aldous-shkolnikov-wright-fisher-small-threshold-clt.md), a companion to the exact Wright–Fisher count formulas.
 
 - [Cúth–Raunig Question 1: the proposed sharp constant fails](analysis/cuth-raunig-sharp-amenability-counterexamples.md), including ordinary metrics for every p>1/2, and [quantitative upper bounds](analysis/albiac-ansorena-cuth-doucha-p-metric-canonical-embeddings.md) in the same package. The prior qualitative embedding theorem is credited.
+
+- [Busemann self-surface area: dimension-three saddle and higher-dimensional local minimum](geometry/busemann-petty-self-surface-area-local-phase.md). Smooth zonoids refute the 2004 ball-value conjecture; the global minimum and dimensions four and higher globally remain open.
