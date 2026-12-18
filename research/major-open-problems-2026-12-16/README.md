@@ -1864,3 +1864,5 @@
 - [Maz’ya’s Martin-boundary criterion for rotational cusps](analysis/mazya-martin-boundary-rotational-cusp-clock.md): exact point-versus-sphere classification and minimality for the 1977 announced criterion, reproposed in 2018 Problem 46. Known graph horns credited; the separate Sobolev reconstruction is not claimed here.
 
 - Companion to Maz’ya’s rotational cusp criterion: [Sobolev reconstruction at the split cusp](analysis/mazya-martin-cusp-sobolev-reconstruction.md), covering the separate 1977 reconstruction theorem under its global rotational symmetry. One package, not a second result count.
+
+- [One-place semistability rules out strong local–global isogeny counterexamples](arithmetic/lombardo-verzobio-hasse-one-place-semistability.md): an unramified semistable place at the tested prime suffices for abelian surfaces, including prime 5. Weak counterexamples are distinct; earlier Hasse group classifications credited.
