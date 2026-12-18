@@ -1783,3 +1783,6 @@
 - [Hochman’s analytic observation question](dynamics/hochman-analytic-rotation-spectrum-observable.md): recover the intrinsic angle of every Hölder-coded irrational circle rotation from finite prefixes, at every starting phase.
 
 - [Melzak’s constant-width bodies with no smooth patch](geometry/melzak-constant-width-dense-nonsmooth-points.md), with [exact singular fibers](geometry/melzak-constant-width-exact-countable-singularities.md): affirmative in every dimension at least three, with a countably infinite dense nonsmooth locus and a sharp failure in the plane.
+
+- [The Plancherel Poisson-rate conjecture fails](algebra/plancherel-poisson-tv-rate-counterexample.md): terminal-shape dependence yields a dyadic joint total-variation lower bound, without contradicting the original qualitative limit.
+- [Compact connected rotations](dynamics/gutman-hochman-compact-connected-rotation-observability.md) and [an explicit delay-order estimator](dynamics/hochman-rotation-angle-explicit-delay-order.md): same finite-observation packages, adding a common binary generator and a deterministic inverse-length error for smooth observations, respectively.
