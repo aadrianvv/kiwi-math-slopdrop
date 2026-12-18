@@ -2125,3 +2125,5 @@
   - [Exact integrability criterion from offspring blocks](probability/galton-watson-conductance-sharp-lp-criterion.md): characterizes every Lᵖ endpoint by offspring mass in square-root-width bins, including the distinction between conductance laws with and without unary vertices.
 
 - [Hyperplane bisection near a ball](geometry/morgan-local-convex-body-hyperplane-bisection.md): in dimensions d≥3, even nonsmooth convex bodies sufficiently Hausdorff-close to a ball have an average median section with a strict quadratic deficit unless spherical. A local half-volume theorem related to Morgan’s conjecture, not the global conjecture.
+  - [Local relative isoperimetry at every fixed volume fraction](geometry/morgan-local-relative-isoperimetry-all-fractions.md): in dimensions d≥3 the ball is a quantitative local maximizer in Hausdorff neighborhoods of arbitrary convex bodies, using optimized spherical interfaces. The neighborhood depends on the fraction; Morgan’s global conjecture remains open.
+
