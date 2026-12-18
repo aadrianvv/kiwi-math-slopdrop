@@ -1191,3 +1191,7 @@
 ### Hermitian dual polar cliques at every diameter: exponents and exact even-diameter rigidity
 
 [All-diameter exponents](finite-geometry/hermitian-polar-clique-exponents.md) and [exact even-diameter and star-dominant odd theorem](finite-geometry/hermitian-polar-clique-even-rigidity.md): for each fixed rank and diameter in sufficiently large finite fields, determines the sharp power of the field size in the maximal Hermitian clique. Classifies the exact maximizers in every even diameter and the indicated odd range using split-solvable degeneration and rigidity of extremal tangent patterns. This generalization belongs with the neighboring odd-rank EKR manuscripts; it does not claim the remaining exact odd-diameter range. Independent checks passed; external review pending.
+
+### Aldous's whole-space Poisson coloring has compact fractal territories
+
+[Research manuscript](probability/aldous-poisson-coloring-whole-space.md): with infinitely many seed colors in the whole-space model, proves compact regular-closed territories, local finiteness, seed interiors, null boundaries with strict uniform dimension bounds, and almost-sure Hausdorff and empirical convergence. The localization and guard argument answers Aldous's literal Conjecture 3 and his nearby seed-interior and local-finiteness questions; earlier bounded-domain two-color results and their defense/fractal tools are credited. Independent checks passed; external review pending.
