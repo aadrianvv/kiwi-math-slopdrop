@@ -2620,3 +2620,5 @@
 - **Exact summed variance for Aldous’s half-coupled walks.** The positive coincidence excess decays with exponent 3/2 and leading constant 1/(4√π). This is the aggregate, not the fixed-site variance. [Manuscript](probability/aldous-half-coupled-walk-summed-variance.md)
 
 - **Cameron’s graph-enumeration questions.** The labelled and unlabelled permutation-graph counts have leading constants 1/(4e) and 1/4 at the respective factorial scales. The bipartite line-graph equivalents also give the sharp incidence-matrix asymptotics; ordinary line-graph results are credited as prior. [Permutation graphs](combinatorics/cameron-permutation-graph-enumeration.md) · [Bipartite line graphs and incidence matrices](combinatorics/cameron-line-graph-enumeration-unlabelled-and-bipartite.md)
+
+- **Exact self-transpose incidence class counts.** The fully unlabelled classes fixed by transposition have a sharp equivalent, with the same leading count whether repeated rows and columns are allowed or not. [Companion proof](combinatorics/cameron-prellberg-stark-self-transpose-incidence-asymptotic.md)
