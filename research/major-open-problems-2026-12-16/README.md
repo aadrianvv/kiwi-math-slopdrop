@@ -1997,3 +1997,5 @@
 - [Aldous’s Poisson-network spectral-gap stop](probability/aldous-poisson-network-spectral-gap-stopping.md): a raw count-gap threshold guarantees relative error uniformly over unknown rates, and a one-defect star proves matching minimax observation time even on known support.
 
 - [Unbalanced Balog–Szemerédi obstructions](additive-combinatorics/tao-unbalanced-balog-szemeredi-arbitrarily-slow-counterexample.md): near-complete biregular restricted sums and asymptotically maximal mixed energy, but no dense small-sum rectangle, even at arbitrarily slowly diverging imbalance. Credits Ruzsa’s construction for the older qualitative obstruction.
+
+- [Klein–Wessler fixed-excess diameter-volume limits](geometry/klein-wessler-fixed-excess-volume-limit.md): an exact vertex-cloning law yields a finite positive leading constant at the correct scale for every fixed excess. All their displayed excess-above-three limits are zero; no numerical excess-three constant or finite maximizer is claimed.
