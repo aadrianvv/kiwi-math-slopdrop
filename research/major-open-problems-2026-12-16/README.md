@@ -1362,3 +1362,6 @@
 - [The logarithmic scale for Aldous–Krikun sparse Euclidean cycles](probability/aldous-krikun-logarithmic-sparse-cycles.md): answers Open Problem 5, with a matching logarithmic subcritical maximum in both the binomial and Poisson models and almost-sure convergence above the scale.
 
 - [Hyperbolic affine mixing on coprime moduli and sharp exceptional moduli](probability/dubail-massoulie-endomorphism-and-sharp-mixing.md): extends the upper rates to nonsingular integer matrices on admissible moduli and shows the log-log factor is necessary along an explicit sequence for two-dimensional unimodular maps and a Heisenberg Fibonacci family.
+
+- [Sharp individual weights in weighted polytope-skeleton barycenters](geometry/dobbins-weighted-skeleton-sharp-obstructions.md): an optimal one-constrained-point bound and uniform equal-weight rigidity when the skeleton dimension is at least the number of summands minus one.
+- [Optimal Fibonacci mixing on generalized dihedral groups](probability/chatterjee-diaconis-generalized-dihedral-fibonacci.md): a uniform five-step spectral gap gives optimal logarithmic total-variation mixing for all finite abelian inversion semidirect groups; a distinct nonnilpotent case.
