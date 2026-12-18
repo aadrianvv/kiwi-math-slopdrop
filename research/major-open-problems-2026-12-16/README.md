@@ -2147,5 +2147,6 @@
   - [Overpass obstruction](probability/aldous-dynamic-gabriel-overpass-obstruction.md): the same vertex-only convention produces a self-crossing projected route with positive probability, so it does not yield Aldous’s feasible routes. The alternative intersections-as-turns convention is not ruled out.
 
 - [Sharp Brownian cone occupation asymptotics](probability/meyre-werner-brownian-cone-occupation-sharp-cdf.md): proves the 1995 Meyre–Werner CDF equivalent at both endpoints for Lipschitz spherical cones, including nonconvex and disconnected sectors, using a quantitative soft-to-hard OU semigroup limit. The pointwise density conjecture is not claimed.
+  - [Conditional cone-meander limit](probability/meyre-werner-brownian-cone-occupation-meander.md): conditioning on small occupation gives the hard cone meander, in total variation away from time zero and weakly on the full path, with an independent beta-distributed occupation budget. No density asymptotic is claimed.
 
 - [Spherical intrinsic volumes at prescribed volume](convex-geometry/gao-hug-schneider-spherical-intrinsic-volume-extrema.md): each intermediate basic intrinsic volume has an explicit same-volume cubic saddle and a sharp local sign transition. The fixed-volume positive Crofton inequalities are credited to prior work, and the newer adjacent comparisons are used for nonsmooth rigidity.
