@@ -1,6 +1,6 @@
 # The blowing-up variational formula for the anisotropic infinite Dirichlet eigenvalue
 
-Research addendum, 18 December 2026. Independently checked within the project; not externally refereed. Same project as [the all-\(p\) infinite Dirichlet eigenpair theorem](mazya-anisotropic-infinite-dirichlet-all-p.md), not another problem count.
+Research addendum, 18 December 2026. Independently checked within the project; not externally refereed. Same project as [the all-\(p\) infinite Dirichlet eigenpair theorem](mazya-anisotropic-infinite-dirichlet-all-p.md), not another problem count. The project's [earlier weak minimax appendix](mazya-anisotropic-large-p-laplace-weak-minimax.md) proves the stronger formula for distributional competitors without a local Lipschitz requirement; this addendum records a direct argument in the narrower class.
 
 Use the hypotheses and notation of that theorem. Let \(\mathcal V\) consist of locally Lipschitz real \(v\) on \(\Omega\) with \(v(x)\to-\infty\) uniformly as \(d(x,\partial\Omega)\to0\). For \(v\in\mathcal V\) define
 \[
