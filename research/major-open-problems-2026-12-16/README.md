@@ -1227,3 +1227,7 @@
 ### Sharp average stretch–length exponents for random Euclidean city networks
 
 [All-dimensional graph construction](geometry/aldous-lando-poisson-all-d-midpoint-upper.md) and [Steiner lower bound](geometry/aldous-lando-poisson-sharp-exponent.md): for each fixed dimension \(d\ge2\), the sharp expected length-density scale as stretch \(s\downarrow1\) is \((s-1)^{-(d^2-1)/(2d)}\), with or without Steiner vertices. In the plane this closes Aldous–Lando’s average-case scaling gap at exponent \(3/4\); their earlier upper bound was for Steiner networks, and the planar graph lower antecedent is credited. The high-dimensional statement uses liminf and limsup in finite volume, not a claimed exact limit or leading constant. Independent checks passed; external review pending.
+
+### Six-point counterexamples to max-sum Tverberg matchings
+
+[Research manuscript](geometry/tverberg-max-sum-matching-counterexamples.md): in dimension at least three a unique max-sum matching of six rational points can have empty intersection even for closed diametral balls; six is minimal. In the plane six separated integer points already rule out the proposed separation-controlled positive inradius, without affecting planar qualitative intersection. Dimension one has sharp relative inradius \(1/2\). Distinguishes the max-sum question from existence of a different matching and ordinary distances from squared distances. Independent checks passed; external review pending.
