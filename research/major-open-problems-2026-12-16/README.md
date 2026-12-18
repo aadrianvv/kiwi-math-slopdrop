@@ -1344,3 +1344,5 @@
 - [Ramm counterexamples on balls with common principal part](analysis/ramm-coupled-schrodinger-ball-barriers.md): for every dimension at least two, both operators have the same Laplacian principal part, with different positive polynomial potentials.
 
 - [Linear stability of finite-group symmetries in simple regular graphs](discrete/lazarovich-levit-regular-graph-automorphism-stability.md): same-size vertex and edge repair, resolving the natural finite-order form of Lazarovich–Levit’s Question 8.5.
+
+- [Sharp shape-adaptive Gauss–Lucas leakage scale](analysis/totik-gauss-lucas-cap-width-threshold.md): cap width gives matching exact-count threshold orders for all planar compact convex sets; Totik already proved qualitative existence.
