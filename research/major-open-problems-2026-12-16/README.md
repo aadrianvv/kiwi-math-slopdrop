@@ -1506,3 +1506,5 @@
 
 
 - [Cyclic basis ordering for linear-interval matroids](combinatorics/kajitani-ueno-miyano-linear-interval-matroids.md): the conjectured density condition suffices without coprimality for interval quota presentations, including laminar and lattice path matroids.
+
+- [Drifted orthant first-entry tails](probability/drifted-orthant-entry-exact-tail.md): the exact drift-phase classification for correlated Brownian motions and a broad elliptic bounded-step lattice class, including the inward-drift prefactor.
