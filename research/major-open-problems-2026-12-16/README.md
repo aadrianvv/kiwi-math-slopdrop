@@ -2246,3 +2246,5 @@
 - [Cameron–Preece prime arithmetic progressions](number-theory/cameron-preece-prime-four-ap.md): four nonidentity cyclic factors in arithmetic progression modulo 118819, with a short exact witness and exhaustive minimality replay.
 
 - [The critical additive-walk Gamma law](probability/asselah-okada-schapira-sousi-critical-gamma-local-time.md): all fixed moments and a common Gamma limit on finite sets at dimension twice the number of walks; the classical one- and two-walk cases are credited and moving tails remain open.
+
+- [Brownian CRT cover-time moments with only offspring variance](probability/acmm-crt-cover-moments-finite-variance.md): all cover and cover-and-return moments converge under finite variance, resolving ACMM Problem 3 via a fringe-height entropy bound.
