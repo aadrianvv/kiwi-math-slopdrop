@@ -2232,3 +2232,6 @@
   - [The sharp upper tail of the Brownian favourite location](probability/shi-toth-brownian-favourite-location-sharp-tail.md): proves Shi–Tóth Conjecture 2.3 with exponent ν=3, giving comparability to x⁻³ exp(−x²/2). No exact prefactor is claimed in the tail manuscript.
 
 - [Exact hitting asymptotics for sums of independent random walks](probability/asselah-okada-schapira-sousi-additive-walk-exact-hitting.md): answers the first Asselah–Okada–Schapira–Sousi §7 hitting-times question with exactly their sausage-growth constant, plus the conditional marked hit-configuration law in total variation. The invariant-tree hitting question is not addressed.
+  - [Sausage capacity at every real exponent](probability/asselah-okada-schapira-sousi-all-exponent-sausage-capacity.md): answers the separate general-capacity question in §7 for all 2<γ<d by composing fractional walk rates and the existing hitting comparability.
+
+- [The sharp lower-density constant for adding the primes](additive-combinatorics/ruzsa-prime-sumset-sharp-lower-density.md): the optimum is asymptotic to e⁻ᵞ/log log(1/α) as α decreases to zero. Ruzsa’s order and primorial construction are prior; this determines the optimal leading constant, not the whole function at fixed density.
