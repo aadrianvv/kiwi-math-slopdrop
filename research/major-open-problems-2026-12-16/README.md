@@ -1149,3 +1149,5 @@
 ### Sharp Courtney–Sarason Toeplitz induction constant
 
 [Draft](analysis/courtney-sarason-toeplitz-sharp-uniform-constant.md). Answers Questions 1 and 3 of Courtney–Sarason (2012): c_N is strictly above π/2 for every N>1, and its exact supremum and limit are π/(2β), where β=cos β. No finite N attains the upper constant. A reproducing filter proves the upper bound and circulant witnesses prove sharpness. Finite-size monotonicity and classification of maximizing symbols are not claimed.
+
+[Complex-block companion](analysis/courtney-sarason-toeplitz-sharp-block-extension.md) proves the same sharp dimension-uniform constant and full limit for every fixed matrix block size, without self-adjointness, by a positive block dilation and matrix-valued moment representation. No finite-size strictness or linear symbol choice for blocks is claimed.
