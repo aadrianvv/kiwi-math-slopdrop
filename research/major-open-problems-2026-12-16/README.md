@@ -2574,3 +2574,6 @@
 - **Sharp order for Melzak’s right cylinders.** An explicit distorted simplex bounds every right cylinder by C/√n of its volume, matching the universal lower in dimensional order. [Upper example](geometry/melzak-inscribed-right-cylinder-sharp-simplex.md)
 
 - **Babson et al.’s permutation-locus dimension conjecture.** The dimension formula holds for every number of labels. Disjoint-order independence generates the exact polynomial identity ideal, and the uniform law has a realizable relative neighborhood. [Dimension and ideal](probability/babson-disjoint-order-shuffle-permutation-locus.md) · [Local realization](probability/babson-permutation-locus-uniform-and-minimal-local-word.md)
+
+- **Jonsson’s obstruction beyond high girth.** A fixed excluded biclique bounds independence-complex Betti numbers in each degree; this rules out uniform suspension counts in every proper minor-closed class, including planar graphs. [Companion proof](topology/jonsson-independence-betti-forbidden-biclique-planar.md)
+- **The size of Brownian convex-hull contact sets.** For motion and bridge, time and spatial contact sets have exact logarithmic Hausdorff and covering dimension d−1, with the same local exponent for angular pushforwards. [Manuscript](probability/brownian-convex-hull-contact-logarithmic-dimension.md)
