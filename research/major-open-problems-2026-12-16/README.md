@@ -2305,3 +2305,5 @@
 
 - [Cameron’s inversive-plane circle separation](geometry/cameron-inversive-plane-separation-classification.md): exact classification for quadratic-field Miquelian planes, no nonvacuous finite cases, and strictly convex smooth non-Miquelian examples. Does not classify all infinite inversive planes.
 - [Complete coding-base classification for homogeneous two-branch Cantor sets](probability/benjamini-peres-cantor-coding-commensurate-classification.md): the balanced law occurs exactly for integer commensuration; irrational commensuration also forces strict dimension drop. Completes the earlier incommensurate result, as one project.
+
+- [Coprime commutators in odd-characteristic symplectic groups](algebra/shumyatsky-odd-symplectic-semisimple-and-shear.md): order-controlled formulas for the stated Jordan classes and all projective semisimple elements when the field order is one modulo four. Does not resolve arbitrary mixed Jordan classes.
