@@ -2185,3 +2185,5 @@
 - [The path uniquely minimizes arithmetical structures](discrete/corrales-valencia-path-minimizes-arithmetical-structures.md): the lower half of Corrales–Valencia Conjecture 6.10 for every connected simple graph. Fixed-survivor unit pivots are in exact bijection with rooted search trees. The complete-graph upper bound is not claimed.
 
 - [Erdős’s strict coin-run lead intervals](probability/erdos-mori-strict-coin-run-lead-persistence.md): the lattice-tie correction gives the complete integral test and relative-duration exponent 1/log₂(3/2), rather than the exponent 2 in the continuous-mark approximation. The original paper’s literal strict lower statement and the earlier separate logarithmic-density theorem are distinguished.
+
+- [Full-bias Galton–Watson speed monotonicity on near-regular trees](probability/lyons-pemantle-peres-full-bias-speed-near-regular.md): proves Lyons–Pemantle–Peres Question 2.1 for every offspring law on k through k+d with k at least 1000 and d at most k/1000, over the whole transient bias interval. This is monotonicity in bias, not the separate fixed-bias progeny comparison, and the general conjecture remains open.
