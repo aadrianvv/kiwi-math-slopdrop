@@ -1689,3 +1689,5 @@
 - [Aldous 2005 expectation formulation for the mean-field light-path frontier](probability/aldous-mean-field-light-path-expectation.md): uniform L¹ convergence, including the Hamilton-path endpoint, via two independent bipartite matchings and cycle-size-weighted bridges. Same Aldous fixed-budget package; independent proof check.
 
 - [Aldous 2005 PWIT variational formulation of the light-path frontier](probability/aldous-mean-field-light-path-pwit-variational.md): the finite optimum equals an attained expected-root-score maximum over unimodular degree-zero-or-two markings. No cavity recursion, uniqueness, or factor claim. Same Aldous fixed-budget package; independent proof check.
+
+- [The full finite-buffer BRAVO crossover on the inverse-capacity scale](probability/nazarathy-finite-buffer-bravo-crossover.md): explicit general-renewal variance curve for arrival–service drift beta/(K−1), uniformly on compact beta intervals and with time tending to infinity first. The exact Markov curve and diffusion antecedents are credited; same BRAVO package, independently checked including partial-state moments.
