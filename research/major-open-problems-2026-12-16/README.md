@@ -1515,3 +1515,5 @@
   - [Polyhedral generalization](probability/drifted-polyhedral-cone-entry-exact-tail.md): the same classification for arbitrary polyhedral targets, with [direct centered lattice support](probability/centered-lattice-polyhedral-exterior-self-contained.md) crediting the published bounded-step theorem.
 
 - [Teufl–Wagner’s rooted-forest path–cycle identity](combinatorics/teufl-wagner-rooted-forest-path-cycle-identity.md): the exact conjectured all-root coefficients follow by expanding the classical bordered resistance determinant.
+
+- [Brezis’s critical winding obstruction in degree zero](analysis/brezis-critical-winding-degree-zero-obstruction.md): every calibrated process fails at arbitrarily small critical Hölder phases, answering the degree-zero follow-up while crediting the prior endpoint nonexistence theorem.
