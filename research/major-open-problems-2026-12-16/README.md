@@ -1701,3 +1701,5 @@
 - **Walton–Mandjes α-fair stochastic stability.** Poisson document networks with interior loads are positive Harris recurrent for independent finite-mean sizes and arbitrary positive route-specific α; not a claim for arbitrary utilities or renewal arrivals. [Manuscript](probability/walton-mandjes-alpha-fair-stochastic-stability.md)
 
 - **Power-sum coordinates and symmetry, companion to the signed-tree work.** Answers Aval–Djenabou–McNamara §5.2 negatively in degree five and gives a corrected test family via Hopf transvections. [Manuscript](combinatorics/quasisymmetric-two-power-sum-symmetry.md)
+
+- **Totally skew sphere embeddings via quadratic projective maps.** Gives (N(S^d)\le3d+1), improving the previous general upper bound for even d; (6\le N(S^2)\le7), with no full R⁶ obstruction. [Manuscript](geometry/ghomi-tabachnikov-skew-sphere-orthogonal-quadratic-lifts.md)
