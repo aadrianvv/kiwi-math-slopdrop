@@ -3145,3 +3145,5 @@
 - **Antipodal compact convex families in codimension two.** The sharp bounds are four in the weak and three in the strict sense, with exactly two weak cube-face arrangements. This transfers the established 3D segment classification; lower face dimensions remain open. [Manuscript](geometry/makai-martini-antipodal-codimension-two.md)
 
 - **Gardner 8.6–8.7 with translations allowed, near the ball.** All one-step orders have local translated nonball solutions; lower orders also have translated two-step branches, but the classical two-step case has only centered ellipsoids locally. The classical one-step examples are not ellipsoids. [Manuscript](geometry/gardner-homothetic-intersection-bodies-local-translated-classification.md)
+
+- **Exact prescribed chromatic factors with a clique and a path.** For every monic integer polynomial f of degree d, a graph with exactly d vertices outside a designated clique, inducing P_d, has chromatic polynomial (x)_N f(x−M). This is a more constrained factor realization, not a new solution of the original α+n question already answered by Qin–Zhang. [Manuscript](combinatorics/chromatic-polynomial-prescribed-factor-clique-path.md)
