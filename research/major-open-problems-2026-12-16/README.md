@@ -2924,3 +2924,5 @@
 - **Isaacs–Passman for split metabelian groups.** A modular orbit-pencil bound proves sharp simultaneous avoidance for split abelian-by-abelian p-groups in arbitrary class and exponent. Companion to the Lazard case. [Manuscript](algebra/isaacs-passman-split-metabelian-orbit-pencils.md)
 
 - **Stationary mean bias for projected stochastic gradient.** At a smooth strictly active constraint, an exact first-order bias includes boundary curvature times the cross-covariance of the gradient noise. [Manuscript](probability/pasupathy-honnappa-hunter-projected-sgd-curvature-bias.md)
+
+- **Modulus support density for Kadets's Lomonosov body.** Fractional Cauchy transforms give peak maps approaching the identity in Wiener norm, proving the exact named density question for this body in complex c0. [Manuscript](analysis/kadets-lomonosov-c0-modulus-support-density.md)
