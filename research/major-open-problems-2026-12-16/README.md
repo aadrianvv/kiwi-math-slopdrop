@@ -1927,3 +1927,5 @@
 - [Exact random-transposition separation and strong stationary dual](probability/random-transpositions-separation-exact-subgroup-dual.md): full cycles uniquely minimize the continuous-time likelihood at every positive time, with an exact Gumbel profile and explicit optimal block-partition stopping rule; coupon-collector identity for holds at least one-half.
 
 - [Pseudo-triangulation Catalan wall crossing](geometry/pseudo-triangulations-signed-catalan-wall-crossing.md): signed Catalan invariant for every general-position planar point set, exact one-marked wheel transfer, and strict pointedness monotonicity for at most two interior sites and at accessible cells.
+
+- [Jog–Anantharam's low-entropy minimum-subgroup principle](information-theory/jog-anantharam-low-entropy-minimum-subgroup.md): for arbitrary finite groups and comparable sufficiently small positive input entropies, all optimizers live on cosets of a smallest prime-order subgroup, with unique normalized shapes and an asymptotic Poisson profile.
