@@ -1263,3 +1263,7 @@
 ### Four compatible central plane norms: named coaxial sections and a near-round theorem
 
 [Research manuscript](geometry/rolewicz-four-compatible-plane-norms.md): explicitly realizes the circle, square, regular hexagon and regular octagon of the 2014 Álvarez Paiva question as coaxial central sections. It also realizes any four sufficiently near-Euclidean planar norms on four fixed generic planes. The general question for arbitrary prescribed quadruples remains open here. Earlier Rolewicz obstructions for other coaxial triples are credited. Independent checks passed; external review pending.
+
+### Rigorous first finite-size correction for random assignment
+
+[Research manuscript](probability/random-assignment-finite-size-uniform.md): proves the first \(1/n\) correction for iid bipartite assignment with a monotone transformed exponential law and a quadratic expansion at zero, including the corrected replica prediction \(-(1+2\zeta(3))/n\) for uniform weights. The proof combines a uniform selected-edge tail from augmenting paths with Aldous’s essential uniqueness; the earlier replica predictions and exponential exact mean are credited. No higher-order or nonbipartite claim. Independent checks passed; external review pending.
