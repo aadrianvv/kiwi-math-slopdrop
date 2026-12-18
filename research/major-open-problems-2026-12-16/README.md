@@ -1504,6 +1504,7 @@
   - [Finite-variance companion](probability/foss-half-loaded-queue-exact-two-mechanism-tail.md): both large-delay mechanisms have exact constants for every regularly varying service tail of index greater than two.
 
 - [Full-dimensional bounded lacunary bases](analysis/nicolau-lacunary-bounded-parameter-full-dimension.md): for each point and finite centered Lipschitz family, there are full-dimensional sets of bases giving bounded sums; this reverses the fixed-base quantifier.
+  - [Local full-dimension upgrade](analysis/nicolau-lacunary-bounded-parameter-local-dimension.md): the same exceptional set has full Hausdorff dimension but zero measure in every base interval, even arbitrarily close to one.
 
 
 - [Cyclic basis ordering for linear-interval matroids](combinatorics/kajitani-ueno-miyano-linear-interval-matroids.md): the conjectured density condition suffices without coprimality for interval quota presentations, including laminar and lattice path matroids.
