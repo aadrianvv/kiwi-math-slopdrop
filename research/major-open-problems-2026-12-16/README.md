@@ -2714,3 +2714,5 @@
 - **Croft–Falconer–Guy A15, planar perimeter measures.** The sharp inner and outer symmetry ratios are 2/3 and √3/2, with equilateral triangles the only lower extremizers in both cases. [Manuscript](geometry/croft-falconer-guy-planar-perimeter-symmetry.md)
 
 - **Jiang–Kim–West’s 2003 minimum-cutset question.** A graph occurs as a unique minimum cutset in a bridged host exactly when it is connected with no induced four- or five-cycle; with convexity required, exactly when it is connected and bridged. [Manuscript](graphs/jiang-kim-west-bridged-minimum-cutsets-complete.md)
+
+- **Exact worst-case performance of multiple-play rested Gittins indexes.** Gives the sharp ratio for every number of plays and discount rate, with deterministic matching examples. The 1999 general exact-optimality criterion remains open. [Manuscript](probability/pandelis-teneketzis-multiple-play-gittins-sharp-ratio.md)
