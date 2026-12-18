@@ -2740,3 +2740,5 @@
 - **Propp’s Aztec rectangle matchings (1999, Problem 29).** Exact counts for both nonbipartite families: a determinant of half the colour excess for full rectangles, and a scalar coefficient formula for the central hole. [Manuscript](combinatorics/propp-aztec-rectangles-extra-edges-exact.md)
 
 - **Van der Laan’s nine-period conjecture (2011).** The work/repair cycle WWRWRWRWR maximizes the expected long-run reward even among all aperiodic open-loop policies. A balanced-gap formula gives the optimum at every frequency for every pair of transition parameters in this model. [Manuscript](probability/van-der-laan-work-repair-periodic-optimality.md)
+
+- **Santaló–Ivanov sphere bisection, local theorem.** Among fixed-area metrics in a full neighbourhood of the round sphere, the round metric strictly maximizes the shortest connected fence near half area, with a quantitative quadratic bound. The global question remains open. [Manuscript](geometry/santalo-ivanov-nearly-round-sphere-bisection.md)
