@@ -2941,3 +2941,5 @@
 - **Neighbour-transitive codes in Odd graphs.** Two proper imprimitive families, balanced-profile rigidity, and the complete existence profile by primitive type: AS and PA only, with an explicit Pell construction. [Imprimitive codes](combinatorics/crnkovic-hawtin-imprimitive-odd-graph-codes.md) · [Primitive types](combinatorics/crnkovic-hawtin-primitive-odd-graph-codes-by-type.md)
 
 - **Dawson’s planar Chebyshev-family dimension question.** Explicit compact coefficient balls of arbitrarily large finite dimension have unique Hausdorff nearest points, even for translated centrally symmetric targets. [Manuscript](geometry/dawson-chebyshev-hyperspaces-unbounded-planar-dimension.md)
+
+- **Dawson’s optimal length of sharply nested arcs.** A compact support-function representation gives the attained fixed-endpoint maximum, identifies zonoid equality, and proves the sharp universal chord factor (π in the plane). [Manuscript](geometry/dawson-sharply-nested-optimal-length.md)
