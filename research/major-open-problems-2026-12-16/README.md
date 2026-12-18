@@ -2803,3 +2803,5 @@
 - **Twin peaks on regular trees: exact joint limit.** The higher peak has the one-peak limiting location law, independent of the second peak’s explicit bounded-depth deficit and uniform limiting ray. [Manuscript](probability/burdzy-pal-regular-tree-twin-peaks-joint-limit.md)
 
 - **Cameron–Tarzi symmetric covers (2007): sharp leading minimum exponent.** The least possible kernel avoiding fixed-point-free involution lifts has log₂ size n²/2 + O(n) on multiples of eight, with lower bounds for arbitrary kernels. Exact finite orders remain open. [Manuscript](algebra/cameron-tarzi-symmetric-covers-minimum-quadratic.md)
+
+- **Akbari–Khosrovshahi–Mofidi zero-sum 5-flow package, all moduli.** No fixed finite abelian group works for all simple nonsymmetric 2-designs; a four-family deterministic construction forces a block to vanish in any prescribed finite abelian group. This strengthens the same 2009 conjecture refutation. [Manuscript](combinatorics/akbari-two-design-no-universal-abelian-flow-group.md)
