@@ -2637,3 +2637,7 @@
 - **Boulton’s Lᵖ dilation-operator question.** Finite divisibility matrices give exact operator and resolvent norms at every 1<p<∞, and the same spectrum at dual exponents. This addresses bounded equivalence, not arbitrary conditional Schauder bases. [Manuscript](analysis/boulton-dilation-operators-isometric-divisibility-transference.md)
 
 - **Maz’ya’s second parabolic trace inequality on bounded domains.** A compact-set capacitary criterion is necessary and sufficient on the free-time cylinder, including measures charging the initial slice. [Manuscript](analysis/mazya-parabolic-hilbert-trace-one-set-capacity.md)
+
+- **Hanlon’s interval-graph enumeration.** Both labelled and unlabelled graph counts are asymptotically exactly half their corresponding interval-order counts at the same size. [Manuscript](combinatorics/hanlon-interval-graph-enumeration-sharp.md)
+- **Prescribed bounded-invertibility bands for dilation systems.** Continuous real periodic generators realize every open or closed dual-symmetric exponent band, including just p=2, with bounded invertibility at every included exponent. [Companion proof](analysis/boulton-continuous-dilation-exponent-bands.md)
+- **A connected all-graphic obstruction to joint orthogonal representations.** Each matroid is representable over every field, but none permits a compatible pair. The earlier unconstrained negative answer is credited. [Manuscript](algebra/cameron-orthogonal-matroids-connected-graphic-obstruction.md)
