@@ -1574,3 +1574,5 @@
 - [Sharp convex p-Pólya upper](analysis/p-polya-sharp-strip-upper.md) and [planar lower and efficiency](analysis/p-polya-planar-sharp-lower.md): exact all-p upper in all dimensions and exact planar lower, including anisotropic norms. Prior Euclidean p=2 cases credited; higher-dimensional lower not claimed.
 
 - [Wachspress injectivity counterexample](geometry/wachspress-octahedral-fold-counterexample.md): rational octahedra yield an axis fold with three interior preimages; products disprove Winter’s conjecture in every dimension at least three.
+
+- [Stewart inner centroid intersections for simplex free sums](geometry/stewart-inner-symmetrization-simplex-free-sums.md): sharp simplex bound for those free sums and polytopes with at most d+2 vertices, not the unrestricted conjecture.
