@@ -1888,6 +1888,7 @@
   - [Nonvanishing and the exact subsequential mean](probability/benjamini-izkovsky-kesten-bridge-range-nonvanishing.md): answers Open Problem 2 for the original symmetric walks, with the exact attainable spectral-edge value and a nonsymmetric counterexample.
 
 - [Steinhaus sets for all imaginary-quadratic ideal lattices](arithmetic/steinhaus-imaginary-quadratic-ideal-lattices.md): one set meets every isometric copy exactly once, including all triangular-lattice copies; simultaneous for equal-norm ideals. Set-theoretic, not measurable. The finite common-tile note is a related but distinct result.
+  - [Commensurable three-copy obstruction](arithmetic/steinhaus-commensurable-triple-local-obstruction.md): for rational planar shapes, three copies obstruct exactly when 2 is inert and the local lattice is nonideal; in the other cases this is only a three-copy result.
   - [Generic planar-lattice companion](arithmetic/steinhaus-generic-planar-lattices.md): exact Steinhaus sets for every planar lattice of rational Gram rank three, covering almost every shape, by a different local avoidance argument.
   - [All nonintegral planar lattice shapes](arithmetic/steinhaus-all-nonintegral-planar-lattices.md): covers every lattice not similar to one with integral Gram matrix, leaving only a countable class; rational and irrational reflection branches use different local arguments.
 
