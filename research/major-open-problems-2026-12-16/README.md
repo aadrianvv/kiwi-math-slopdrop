@@ -2981,3 +2981,5 @@
 
 - **Boretsky–Walsh’s wider excluded-line problem.** A strongly base-orderable construction forces growth at least of order ℓ^(4/3)(r−1); the exact exponent is not claimed. [Manuscript](matroids/boretsky-walsh-excluded-line-strong-base-orderable-growth.md)
 - **Kim–Sugawa's half-plane primitive question.** A Herglotz potential criterion characterizes exactly when the derivative range forces bounded primitives, including a fractional extension. [Manuscript](analysis/kim-sugawa-halfplane-bounded-primitive-characterization.md)
+
+- **Comparable prime double stars.** The exact number of adjacency-cospectral mates is determined by a sum-of-two-squares count plus the known exceptional family; generic uniqueness follows within this parameter range. [Manuscript](graphs/barranca-barrus-comparable-prime-double-stars.md)
