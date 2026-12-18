@@ -1702,4 +1702,6 @@
 
 - **Power-sum coordinates and symmetry, companion to the signed-tree work.** Answers Aval–Djenabou–McNamara §5.2 negatively in degree five and gives a corrected test family via Hopf transvections. [Manuscript](combinatorics/quasisymmetric-two-power-sum-symmetry.md)
 
-- **Totally skew sphere embeddings via quadratic projective maps.** Gives (N(S^d)\le3d+1), improving the previous general upper bound for even d; (6\le N(S^2)\le7), with no full R⁶ obstruction. [Manuscript](geometry/ghomi-tabachnikov-skew-sphere-orthogonal-quadratic-lifts.md)
+- **Totally skew sphere embeddings via quadratic projective maps.** Gives $N(S^d)\le3d+1$, improving the previous general upper bound for even $d$; $6\le N(S^2)\le7$, with no full R⁶ obstruction. [Manuscript](geometry/ghomi-tabachnikov-skew-sphere-orthogonal-quadratic-lifts.md)
+
+- **Both 2007 Belloni–Horstmann–Kawohl cone-apex conjectures are false.** A trapezoid invalidates the first at every height; an analytic positive-curvature base defeats the second despite identical limiting apex projections. [Manuscript](geometry/pleijel-minimal-cone-two-counterexamples.md)
