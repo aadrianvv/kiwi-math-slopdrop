@@ -3173,3 +3173,6 @@
 
 - **Exact high-rank antipodal sizes.** The weak and strict maxima are determined throughout d/3<k≤d/2, in particular the explicit six-point question in (d,k)=(4,2). Smaller ranks remain open. [Manuscript](geometry/naszodi-szilagyi-weiner-high-rank-antipodal-exact-strip.md)
 - **Björner’s nonnegative spanning-tree bound is false.** An explicit zero-sum edge weighting defeats the proposed 2n^(n−3) lower bound at every proposed order. The true global minimum is not claimed. [Manuscript](combinatorics/bjorner-nonnegative-spanning-trees-counterexample.md)
+
+- **Sharp IDLA dispersion on the square grid.** Both worst-origin orders are Θ(N log² N); the lower bound is realized from a corner and the upper bound is uniform. Together with the torus this answers both sides of Open Problem 1. [Manuscript](probability/idla-two-dimensional-grid-dispersion-sharp.md)
+- **Crouzeix’s zero-count extremizer question is false.** Singular inner factors are necessary even for matrices with numerical range compactly in the disk. Every extremizer satisfies a joint zero-plus-atom bound by the minimal-polynomial degree minus one. [Manuscript](analysis/crouzeix-zero-limited-extremizers-singular-inner.md)
