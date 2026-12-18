@@ -2566,3 +2566,5 @@
 - **Melzak’s 1965 right-cylinder question.** Every convex body in dimension n contains a right cylinder occupying at least 1/(16√n) of its volume, answering the requested improvement over order 1/n. [Manuscript](geometry/melzak-inscribed-right-cylinder-square-root.md)
 
 - **The small-diameter Brownian probability.** For motion and bridge in every dimension at least two, the first correction in log probability above the fixed-ball confinement term has sharp stretched-exponential order. [Manuscript](probability/brownian-diameter-small-ball-sharp-entropy-correction.md)
+
+- **Dependent comparison arrays on arbitrary observation graphs.** The log volume of the projected linear-ordering polytope is governed, to additive order in the edge count, by the minimum convex outdegree cost; the complete-graph leading coefficient is half the independent case. [Companion proof](probability/vuksanovic-hildebrand-dependent-linear-ordering-volume.md)
