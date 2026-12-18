@@ -1449,3 +1449,5 @@
 - [Common complete metrics on approximating networks](probability/aldous-towsner-common-complete-metrics.md): Gromov–Prokhorov and stationary finite-dimensional convergence in a common space with a Polish Feller limit.
 
 - [Supercritical stable allocation with arbitrary iid appetites](probability/hoffman-holroyd-peres-marked-supercritical-radius.md): sharp exponential-volume site and center tails, even at infinite mean appetite.
+
+- [Barton–Ward harmonic exit-radius uniqueness](probability/barton-ward-harmonic-radius-uniqueness.md): proves Conjecture 6.1 and the all-dimensional radially nested pair theorem, modulo polar sets.
