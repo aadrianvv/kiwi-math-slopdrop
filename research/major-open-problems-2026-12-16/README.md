@@ -2604,3 +2604,5 @@
 - **Simultaneous Robin nonconcavity at finitely many levels.** One positively curved domain can violate concavity at every excited index in any prescribed finite initial list, at one specified positive triple. [Companion proof](analysis/laugesen-robin-finite-indices-simultaneous-nonconcavity.md)
 
 - **The general Bonnet–Calka–Reitzner logarithmic-remainder question has a negative answer.** A positive diffuse density plus infinitely many summable angular atoms remains well spread, yet the remainder after the uniquely determined linear term grows faster than log n. This complements the positive smooth planar law. [Counterexample](probability/bonnet-calka-reitzner-superlogarithmic-sidedness-counterexample.md)
+
+- **Normal two-covers of finite direct products.** All proper projections concentrate in one active factor; an actual subgroup may link to the inactive product only through a prime-power-group quotient. The exact subgroup test and the perfection threshold are proved. [Manuscript](algebra/normal-two-covers-direct-products-primary-linkage.md)
