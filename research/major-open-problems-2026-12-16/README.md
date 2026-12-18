@@ -2929,3 +2929,5 @@
 
 - **Exact parameters for round Antoine necklaces.** Excludes 19 links even with unequal scales and arbitrary orientations at regular core centers; exact alternating region and sharp dimension correction for all large counts. [Manuscript](geometry/kuperberg-antoine-round-necklace-parameters.md)
 - **Burdzy’s exit directions on tangent-supported sets.** Sphere or oriented hemisphere at those exit points, even without domain regularity; an arbitrary-boundary solution is not claimed. [Manuscript](probability/burdzy-exit-directions-tangent-supported-boundary.md)
+
+- **Godefroy’s sharp approximation threshold.** Below 2, bounded approximation implies metric approximation on every M-embedded space without commutation; a concrete c0 subspace attains failure at 2 and exact Banach–Mazur distance 2 to metric approximation. [Manuscript](analysis/godefroy-c0-sharp-approximation-threshold.md)
