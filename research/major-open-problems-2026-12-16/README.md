@@ -1603,3 +1603,5 @@
 - [The linear term in Fejes Tóth–Heppes’s Dido conjecture](geometry/fejes-toth-heppes-dido-linear-term.md). The unrestricted all-hole supremum is n²/6 − n/2 + o(n), including varying bodies; the finite exact formula remains open.
 
 - [Aldous’s full-plane Poisson coloring conjectures](probability/aldous-poisson-coloring-full-plane-topology.md). Null boundaries, interior capitals, and local finiteness for the stationary countably colored model, with uniform upper dimension below two.
+
+- [Strictly fractal boundaries in Aldous’s full-plane model](probability/aldous-poisson-coloring-full-plane-fractal-dimension.md). Every country boundary has dimension bounded strictly between one and two; the global interface dimension is deterministic at all times.
