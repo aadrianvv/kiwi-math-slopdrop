@@ -2519,3 +2519,5 @@
 - [A polylogarithmic bound for Kingman's inverse-norm problem](analysis/kingman-markov-inverse-cubic-log-bound.md): an all-order estimate replaces prior quadratic dependence on the inverse norm by a cubic logarithm.
 - [Sharp minimax duration powers in tug-of-war wedges](probability/deblassie-smits-tug-of-war-minimax-duration-tail.md): two-sided power exponents for both original fixed-step games, every aperture.
 - [All automorphisms of the standard Young-tableau tree](algebra/worley-young-tableau-tree-sibling-rigidity.md): unconditional sibling rigidity, closing Worley's corrected automorphism question; global rank-census injectivity remains open.
+
+- [Regular-parabolic nonuniqueness for Ghomi's nonconvex Minkowski problem](geometry/ghomi-nonconvex-minkowski-regular-parabolic-fibers.md): in every genus, continuum many noncongruent embeddings share pointwise Gauss, curvature and area data, using changes wholly in negative curvature. Companion to the same Ghomi problem.
