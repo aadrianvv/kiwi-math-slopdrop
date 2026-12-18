@@ -1285,3 +1285,5 @@
 - [All-palette transitive coloring enumeration and random-poset collision](discrete/transitive-colorings-exact-inverse-and-poset-collisions.md): exact inverse series, sharp fixed-palette asymptotics and Aldous–Brightwell's 2001 collision subproblem. Independently checked. The older almost-maximal case is credited to its posted proof.
 
 - [Random assignment: fixed-density partial matching](probability/random-assignment-partial-cardinality-correction.md): same package; explicit two-optional-side penalty messages, optimal selected-edge law and first cost-law correction when the matched fraction has a fixed interior limit. Independently checked.
+
+- [Sharp number of nonexpansive directions in low-complexity subshifts](discrete/low-complexity-nonexpansive-direction-count.md): uniform anisotropic order and two primitive-direction budgets, with binary SFT lower examples. This is not the individual Nivat theorem.
