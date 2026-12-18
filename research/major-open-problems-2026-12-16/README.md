@@ -1743,3 +1743,5 @@
 - **Rogers’s worn-stone question: exact rate dichotomy.** Under smooth Gauss-curvature flow, the leading quadrupole is exactly the criterion for faster best-ellipsoid approximation, with an explicit Hausdorff constant and nonspherical equality examples. [Manuscript](geometry/rogers-firey-ellipsoid-sphere-rate-dichotomy.md)
 
 - **Melzak’s minimum umbilics at constant width.** The exact minimum is two, realized by an explicit analytic positively curved perturbation of a ball. No general Carathéodory claim. [Manuscript](geometry/melzak-constant-width-two-umbilics.md)
+
+- **McKeown’s ergodic switch conjecture: tightness yes, finite mean no.** A 2×2 independent-port counterexample rules out finite mean for every policy; maximum-weight LQF and OCF retain pathwise pullback tightness under strictly admissible ergodic inputs. [Manuscript](probability/mckeown-switch-ergodic-tightness-vs-mean.md)
