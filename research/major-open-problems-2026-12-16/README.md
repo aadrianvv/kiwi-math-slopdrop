@@ -1949,3 +1949,5 @@
 - [Tabachnikov's hyperbolic outer-billiard problem at small scale](dynamics/tabachnikov-hyperbolic-small-polygon-outer-periodic.md): every fixed convex polygon shape has isolated interior periodic orbits in all sufficiently small Klein copies, with arbitrarily many branches as the scale tends to zero; not the arbitrary-size conjecture.
 
 - [The system printed in Maz’ya's Problem 53](analysis/mazya-printed-frehse-system-isolated-singularities.md): a distinct finite-energy isolated singularity and smoothness for every locally bounded finite-energy weak solution. This is the displayed radial-target system, not the distinct original Frehse system.
+
+- [Pemantle–Peres stochastic domination of finite trees](probability/pemantle-peres-finite-tree-domination-linear-program.md): an exact recursive rational polyhedral test at every height, with finite rational iid target witnesses whenever domination fails.
