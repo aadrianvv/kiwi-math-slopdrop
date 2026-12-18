@@ -2706,3 +2706,5 @@
 - **Aldous’s named-expander entropy question.** Expanders with the same exact named one-root ball law and the same law of the full unlabeled ball profile can have different leading global entropies, even up to radii near the logarithmic shotgun-assembly threshold. [Manuscript](graphs/aldous-ross-expander-local-entropy-obstruction.md)
 
 - **Cameron’s 1999 random-regular automorphism conjecture (BCC17.13).** For every fixed degree d≥3 and finite abstract group, gives rational leading coefficients and exact powers for both rare events, hence the rational conditional limit. [Manuscript](graphs/cameron-random-regular-automorphism-group-rational-limits.md)
+
+- **Exact local time along subcritical iterated-logarithm curves.** The Brownian limsup constant is explicit for every subcritical amplitude, sharpening the 1995 near-critical equivalent of Burdzy and San Martín. [Manuscript](probability/burdzy-san-martin-exact-subcritical-local-time-lil.md)
