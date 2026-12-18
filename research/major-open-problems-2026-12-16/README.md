@@ -1389,3 +1389,5 @@
 - [Majer: Banach-space spectral separation](analysis/majer-spectral-separation-banach-counterexample.md): the 2010 unrestricted question has a negative answer by applying the existing Gowers–Maurey small-operator shift space; the note also gives an exact per-operator criterion for continuous-function Calkin algebras.
 
 - [Winter companion: dimension of the affine flex family](geometry/winter-indecomposable-affine-flex-dimension.md): indecomposable examples with nearly the universal maximum number of affine fixed-edge metric parameters, plus improved small-dimensional constructions.
+
+- [Maz’ya Problem 21: arithmetic separation and Fourier potentials](analysis/mazya-fourier-capacity-separated-balls-potentials.md): exact separated-ball limit, sharp capacities, and failure of equilibrium-level bounds; [companion](analysis/mazya-fourier-capacity-actual-maximum-principle.md) proves failure of the actual maximum principle for the printed potential. Partial answer to the overall problem.
