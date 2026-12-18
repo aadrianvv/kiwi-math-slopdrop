@@ -3160,3 +3160,5 @@
 - **Mixed Gaussian trace-class point spectrum.** At mixed stable–critical drift, the open left half-plane is point spectrum exactly when the critical block is semisimple; a critical Jordan block leaves no trace-class eigenvalues. Fagnola–Li’s prior full and approximate spectra are credited. [Manuscript](analysis/fagnola-li-mixed-critical-trace-class-point-spectrum.md)
 
 - **Exact minimum of strictly antipodal pairs near a simplex.** With d+ℓ+1 vertices and d≥40ℓ² the exact minimum is binomial(d+1,2)+ℓ; every minimizer contains a full simplex clique, with a tree after contraction. The full open point-count strip is not claimed. [Manuscript](geometry/makai-martini-near-simplex-strict-antipodal-pair-minimum.md)
+
+- **Exact minimizing graphs in the near-simplex strip.** The minimizers yield precisely a full simplex clique with arbitrary pendant attachments, and each such graph is realized by a cap construction. This is the equality companion to the same numerical theorem. [Manuscript](geometry/makai-martini-near-simplex-minimizing-graphs.md)
