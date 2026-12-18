@@ -2419,3 +2419,5 @@
 
 - [Exact sets of nilpotent direct-factorization lengths](algebra/baumslag-nilpotent-exact-decomposition-length-spectra.md), a structural chapter of the Baumslag project, not just two prescribed decompositions.
 - [Coupled Brownian local-time bounds](probability/aldous-shkolnikov-brownian-local-time-coupling-bounds.md): a convex-order lower bound and sublinear upper bound for Aldous–Shkolnikov Problem 7.1. The minimum remains open.
+
+- [König–Koldobsky’s surface-area Busemann–Petty problem](geometry/konig-koldobsky-surface-busemann-petty-all-dimensions.md), false in every real dimension at least three. Smooth common-axis examples cover dimensions 3–13, below the prior ≥14 range.
