@@ -2227,3 +2227,5 @@
 - [The exact limsup constant for once-crossed random-walk edges](probability/hu-peng-song-tan-rare-edge-exact-limsup.md): the edge constant is twice the site constant, hence 1/8 by Feng–Hao’s site theorem. This answers the revised Hu–Peng–Song–Tan questions on the exact value and the proposed equality; the site value and qualitative results are not new.
 
 - [The maximum order of a connected line graph of each rank](graph-theory/akbari-cameron-line-graph-rank-maximum.md): exact 2r−2 for r≥4, with the two smaller maxima and a reproducible finite replay. The known extremal construction is credited; no general reduced-graph claim.
+
+- [The sharp upper tail of the Brownian favourite location](probability/shi-toth-brownian-favourite-location-sharp-tail.md): proves Shi–Tóth Conjecture 2.3 with exponent ν=3, giving comparability to x⁻³ exp(−x²/2). No exact prefactor or separate integral-test result is claimed.
