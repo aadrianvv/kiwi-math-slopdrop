@@ -2056,3 +2056,6 @@
   - [One fixed section](geometry/morales-amaya-section-cone-axial-ellipsoids.md): for a nonellipsoidal section the qualifying apex locus has Hausdorff dimension at most d−2, [sharp in all dimensions](geometry/morales-amaya-section-cone-apex-locus-sharp.md).
 
 - [Thorisson’s setwise stationarity and coupling questions](probability/thorisson-setwise-stationarity-tail-coupling.md): canonical tail-density criterion and two-process weighted exact coupling, with a binary example whose full shifted laws converge setwise while their total variation remains 1/2. Classical tail-TV and early priority claims are distinguished.
+
+- [Aldous’s mean-field coalescence problem](probability/aldous-fmie-coalescence-sharp-log-mixing.md): sharp one-log mixing scale in a bounded collision-rate regime, with an explicit symmetric trap crossover and moment convergence. Not an all-graphs answer.
+- [Conant’s finite triangle-type compression](combinatorics/conant-sharp-triangle-type-compression.md): the worst possible minimum largest coordinate is exactly 2ⁿ−1. The stronger lower profile required by the original conjecture is not claimed.
