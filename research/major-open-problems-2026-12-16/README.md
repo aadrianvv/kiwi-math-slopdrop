@@ -3170,3 +3170,6 @@
 - **Residual and continuous spectra for critical Gaussian drift.** An exact stabilizer-frequency criterion separates the spectral types for every critical drift, including nonzero periodic drift and nilpotent or mixed cases. Prior full/approximate spectra and periodic orbit sufficiency are credited to Fagnola–Li. [Manuscript](analysis/fagnola-li-critical-residual-continuous-spectrum.md)
 
 - **Sharp IDLA dispersion on the two-dimensional torus.** Both sequential and parallel dispersion are Θ(N log² N) with high probability and in expectation; this closes the torus clause of Rivera–Stauffer–Sauerwald–Sylvester's Open Problem 1. The planar grid is separate. [Manuscript](probability/idla-two-dimensional-torus-dispersion-sharp.md)
+
+- **Exact high-rank antipodal sizes.** The weak and strict maxima are determined throughout d/3<k≤d/2, in particular the explicit six-point question in (d,k)=(4,2). Smaller ranks remain open. [Manuscript](geometry/naszodi-szilagyi-weiner-high-rank-antipodal-exact-strip.md)
+- **Björner’s nonnegative spanning-tree bound is false.** An explicit zero-sum edge weighting defeats the proposed 2n^(n−3) lower bound at every proposed order. The true global minimum is not claimed. [Manuscript](combinatorics/bjorner-nonnegative-spanning-trees-counterexample.md)
