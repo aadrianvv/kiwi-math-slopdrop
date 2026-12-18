@@ -2281,3 +2281,5 @@
 - [Fixed-dimensional failure of the sampled-plane linear bound](geometry/rademacher-vempala-fixed-dimension-linear-failure.md): in every fixed dimension at least five, no finite dimension-dependent factor restores the conjectured linear dependence. Companion to the analytic counterexample.
 
 - [When signed and ordinary sumset minima agree at every fold](additive-combinatorics/bajnok-matzke-signed-sumset-equality-all-folds.md): exact classification for every finite abelian group and every fold, correcting the printed elementary numerical conjecture in its small-size δ=1 cases. Supersedes the two-fold-only scope; does not determine the larger signed minimum.
+
+- [Lyons–White random-rate speed monotonicity with amenable wall stabilizers](probability/lyons-white-random-rates-amenable-wall-stabilizers.md): expected speed comparison for separately invariant, bounded ordered fields, including hyperbolic-plane Coxeter groups. The coupling need not be invariant; the result does not cover arbitrary reflection centralizers.
