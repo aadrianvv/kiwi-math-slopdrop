@@ -2913,3 +2913,6 @@
 
 - **Near-origin nonexistence for Kruk's local edge optimum.** Smooth or positive-onset-slope data can preclude the optimum on every interval from the origin. [Manuscript](probability/kruk-locally-edge-minimal-fluid-nonexistence-at-origin.md)
 - **Moszyńska's optimal-isometry selectors.** Among finite support-function metrics, precisely the quadratic exponent admits an equivariant associated selector in dimension at least two. [Manuscript](geometry/moszynska-optimal-isometry-no-lp-selector.md)
+
+- **Entropy of the perimeter-bounded metric polytope.** Exact rate log 3, independent uniform finite-coordinate limits, and a subleading lower bound. [Manuscript](geometry/avis-devroye-deza-metric-polytope-volume-entropy.md)
+- **A nilpotent-radical case of Passman's twisted-algebra question.** Simplicity excludes nonsolvable groups with nilpotent solvable radical over arbitrary fields. [Manuscript](algebra/passman-simple-twisted-group-algebras-normal-sylow-radical.md)
