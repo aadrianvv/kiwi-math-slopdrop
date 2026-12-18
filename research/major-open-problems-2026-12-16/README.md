@@ -2294,3 +2294,5 @@
 
 - [The Benjamini–Peres binary-versus-ternary Cantor question](probability/lyons-peres-cantor-harmonic-singularity.md): the two harmonic measures are mutually singular, by recurring conductance-biased splits on the actual dyadic coding tree.
 - [Harmonic measure dimension drops in incommensurate Cantor codings](probability/benjamini-peres-cantor-coding-dimension-drop.md): every homogeneous two-branch Cantor set with incommensurate contraction and coding scales, with a complete integer-base dichotomy for the middle-thirds set. Same Benjamini–Peres package.
+
+- [Nakajima rigidity at every algebraic degree for regular conjugates](geometry/nakajima-algebraic-support-regular-conjugates.md): all degrees and arbitrary branching away from the real sphere when every conjugate is finite and holomorphic near it. Complements the odd-degree theorem, not unrestricted algebraic rigidity.
