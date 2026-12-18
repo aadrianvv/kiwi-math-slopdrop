@@ -1393,3 +1393,5 @@
 - [Maz’ya Problem 21: arithmetic separation and Fourier potentials](analysis/mazya-fourier-capacity-separated-balls-potentials.md): exact separated-ball limit, sharp capacities, and failure of equilibrium-level bounds; [companion](analysis/mazya-fourier-capacity-actual-maximum-principle.md) proves failure of the actual maximum principle for the printed potential. Partial answer to the overall problem.
 
 - [Maz’ya Problem 28: the cube’s sharp Hölder exponent](analysis/mazya-cube-holder-orthant-exponent.md): the global endpoint has asymptotic equivalent H n² 2⁻ⁿ, upgrading Humbert–Raschel’s bounds for the equivalent exterior-orthant eigenvalue to a matching polynomial order and leading constant.
+
+- [Glasgo: inverse floating bodies are nonunique](geometry/glasgo-floating-body-noninjective.md): two noncongruent equal-area quadrilaterals have the same convex floating bodies at every relative depth above any prescribed positive cutoff below 4/9, with nonempty interior at cutoff.
