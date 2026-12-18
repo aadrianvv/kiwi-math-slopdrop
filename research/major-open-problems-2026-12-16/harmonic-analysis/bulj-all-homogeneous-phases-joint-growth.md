@@ -2,6 +2,8 @@
 
 Research manuscript. Independently checked internally; not externally refereed.
 
+Independent alternative proof of the same theorem as the [earlier branch manuscript](../analysis/bulj-homogeneous-multipliers-all-nonconstant-phases.md). The spatial-shell test below differs from its angular-kernel proof; this is one result, not a separately ranked solve.
+
 ## 1. Exact conclusions and prior scope
 
 Let \(n\ge2\), and let \(\Phi\in C^\infty(\mathbb R^n\setminus\{0\};\mathbb R)\) be nonconstant and homogeneous of degree zero. Define \(T_\lambda\) by the multiplier \(e^{i\lambda\Phi(\xi)}\). For \(p^*=\max\{p,p/(p-1)\}\),
