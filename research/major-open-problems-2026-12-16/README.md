@@ -1517,3 +1517,6 @@
 - [Teufl–Wagner’s rooted-forest path–cycle identity](combinatorics/teufl-wagner-rooted-forest-path-cycle-identity.md): the exact conjectured all-root coefficients follow by expanding the classical bordered resistance determinant.
 
 - [Brezis’s critical winding obstruction in degree zero](analysis/brezis-critical-winding-degree-zero-obstruction.md): every calibrated process fails at arbitrarily small critical Hölder phases, answering the degree-zero follow-up while crediting the prior endpoint nonexistence theorem.
+
+- [Minimum-volume interpolation for strong (B)](geometry/strong-b-matrix-geodesic-rigidity.md): centered ellipsoid tests force the SPD geometric mean at the minimum determinant, with an exact normality criterion for generators.
+- [Joint inverse moments of orthogonal projection volumes](geometry/affine-quermass-joint-inverse-projection-moments.md): exact cut conditions across one correlated frame, with an asymptotically sharp cube obstruction for sublinear ranks.
