@@ -1,6 +1,8 @@
 # The bunkbed inequality for all outerplanar base graphs
 
-Research draft, 18 December 2026. Independently checked in draft; external novelty review pending.
+Research draft, 18 December 2026. Independently checked in draft.
+
+**Prior-work hold; not a new solve.** Tomás Correia’s [December 11, 2026 preprint](https://aixiv.online/abs/2612.04008), [Zenodo record](https://zenodo.org/records/25094755), predates this note and claims the same inequalities in the strictly broader class of \(W_4\)-minor-free multigraphs, using closely related partition-state and invariant-cone machinery. This is retained only as an independently checked narrower derivation pending comparison, not as a ranked contribution or a claim of priority.
 
 **Theorem.** Let \(G\) be a finite outerplanar graph, with parallel edges allowed. Give the two horizontal copies of each base edge \(e\) the same open probability \(p_e\), with all horizontal copies independent. The posts may be any fixed subset, or random independently of the horizontal edges. Then for any vertices \(s,t\),
 \[
@@ -9,7 +11,7 @@ Research draft, 18 December 2026. Independently checked in draft; external novel
 \]
 In fact the same conclusion holds in Linusson's complementary model \(E_3^T\): each edge independently occupies exactly one fair layer, with a prescribed set \(T\) of posts.
 
-[Linusson, 2011, Theorem 3.1](https://arxiv.org/abs/0811.0949) gave this outerplanar statement, then [withdrew its proof in the 2019 erratum](https://doi.org/10.1017/S0963548319000038). The error is in conditioning source edges to one color and then using a layer-flip reduction that is not valid after that conditioning. We retain the earlier unconditioned shrinking steps, prove these in §1, and replace the problematic source argument by a cone stable under arbitrary strip length. This is not the full bunkbed conjecture, which was [disproved by Gladkov–Pak–Zimin](https://arxiv.org/abs/2410.02545), even with a planar base and three posts. We do not claim the analogous result for arbitrary correlations of edge colors, or for arbitrary \(K_4\)-minor-free graphs. Targeted searches of primary sources and both project catalogues found the original theorem and its withdrawn proof, but no repaired outerplanar theorem.
+[Linusson, 2011, Theorem 3.1](https://arxiv.org/abs/0811.0949) gave this outerplanar statement, then [withdrew its proof in the 2019 erratum](https://doi.org/10.1017/S0963548319000038). The error is in conditioning source edges to one color and then using a layer-flip reduction that is not valid after that conditioning. We retain the earlier unconditioned shrinking steps, prove these in §1, and replace the problematic source argument by a cone stable under arbitrary strip length. This is not the full bunkbed conjecture, which was [disproved by Gladkov–Pak–Zimin](https://arxiv.org/abs/2410.02545), even with a planar base and three posts. We do not claim the analogous result for arbitrary correlations of edge colors, or for arbitrary \(K_4\)-minor-free graphs. See the prior-work hold above for the earlier broader claim.
 
 ## 1. Exact reduction to a strip in the fair complementary model
 
