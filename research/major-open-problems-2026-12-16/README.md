@@ -2742,3 +2742,5 @@
 - **Van der Laan’s nine-period conjecture (2011).** The work/repair cycle WWRWRWRWR maximizes the expected long-run reward even among all aperiodic open-loop policies. A balanced-gap formula gives the optimum at every frequency for every pair of transition parameters in this model. [Manuscript](probability/van-der-laan-work-repair-periodic-optimality.md)
 
 - **Santaló–Ivanov sphere bisection, local theorem.** Among fixed-area metrics in a full neighbourhood of the round sphere, the round metric strictly maximizes the shortest connected fence near half area, with a quantitative quadratic bound. The global question remains open. [Manuscript](geometry/santalo-ivanov-nearly-round-sphere-bisection.md)
+
+- **Van der Laan companion: exact threshold.** A 23-line rational Bellman envelope gives the threshold (372461/703125), verifies the author’s structural Condition 36 and makes every greedy path eventually enter the stated action cycle. [Manuscript](probability/van-der-laan-work-repair-exact-threshold.md)
