@@ -2099,3 +2099,5 @@
 - [A universal Hall-group representation on the real Gurariĭ space](functional-analysis/doucha-universal-hall-representation-gurarii.md): every isometric linear action of a countable locally finite group on a separable real Banach space embeds exactly into one dense representation. Addresses the linear universality target in Doucha §4, not the affine question.
 
 - [The sharp asymptotic Kennedy–Kertz variance prophet constant](probability/kennedy-kertz-sharp-variance-prophet-constant.md): the universal constant converges to sqrt(log 2 − 1/2), matching the 1997 lower bound for arbitrary independent inputs. The upper proof combines rare-event Poissonization with an exact one-dimensional rearrangement.
+
+- [Sharp Hausdorff constants for Poisson–Voronoi reconstruction](stochastic-geometry/poisson-voronoi-reconstruction-sharp-hausdorff.md): the same exact almost-sure set and boundary constants for smooth bodies, and a face-dependent cone-capacity formula for convex polytopes. Includes Poisson and binomial sampling and resolves the comparison in Lachièze-Rey–Vega Remark 10.
