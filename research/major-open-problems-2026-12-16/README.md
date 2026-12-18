@@ -1786,3 +1786,5 @@
 
 - [The Plancherel Poisson-rate conjecture fails](algebra/plancherel-poisson-tv-rate-counterexample.md): terminal-shape dependence yields a dyadic joint total-variation lower bound, without contradicting the original qualitative limit.
 - [Compact connected rotations](dynamics/gutman-hochman-compact-connected-rotation-observability.md) and [an explicit delay-order estimator](dynamics/hochman-rotation-angle-explicit-delay-order.md): same finite-observation packages, adding a common binary generator and a deterministic inverse-length error for smooth observations, respectively.
+
+- [Arbitrary nested convex bodies](geometry/melzak-star-body-random-sections-convex-pairs.md) and [the strict gap for random lines](geometry/melzak-star-body-random-line-strict-gap.md): the Melzak section threshold extends beyond spheres, but the elementary bound is strictly nonsharp in probe dimension one.
