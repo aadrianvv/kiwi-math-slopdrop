@@ -1659,3 +1659,5 @@
 - [Foss's success-only open problem with a deterministic controller](probability/foss-success-only-aloha-deterministic-controller.md): two ordered probes and only the published probability/feedback pair give stability for all finite-mean iid integer inputs in each compact subcapacity load interval. The 2016 randomized solution is credited; independent proof check.
 
 - [Croot–Solymosi's 2007 thin-sumset problem is false](number-theory/croot-solymosi-thin-sumsets-counterexample.md): a 3-AP-free subset captures almost all ordered representation mass even with doubling at most exp(O(log n/log log n)); exact mass one is the trivial positive endpoint. Weighted same-syndrome and sphere arguments; independent proof check.
+
+- [Foss–Hajek–Turlikov fixed-probe ALOHA: the strict slow-step load threshold](probability/foss-hajek-turlikov-aloha-fixed-probe-threshold.md): exact phase curve, admissible stable reset and both counterexamples to the printed blanket instability claim. No equality or faster-step classification; independent proof check.
