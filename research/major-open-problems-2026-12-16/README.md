@@ -2142,7 +2142,9 @@
 
 - [Shepp random coverage of fixed flats and curves](stochastic-geometry/shepp-random-covering-fixed-flats-and-curves.md): an exact overlap criterion covers each fixed line, curve, or flat, with the dimension threshold in the only direction compatible with containment. The k≥2 part uses Zhou’s higher-dimensional torus preprint; line and curve cases use classical Shepp and stand independently.
 
-- [The travel metric of Aldous’s dynamic Gabriel graph](probability/aldous-dynamic-gabriel-travel-metric.md): the continuous proper metric exists exactly for 0≤γ<1/2, and the zero-exponent metric is Euclidean, so straight sampled routes have infinite local union length. Positive-exponent route uniqueness and SIRSN axioms are separate.
+- [The travel metric of Aldous’s dynamic Gabriel graph](probability/aldous-dynamic-gabriel-travel-metric.md): the continuous proper metric exists exactly for 0≤γ<1/2, and the zero-exponent metric is Euclidean, so straight sampled routes have infinite local union length. See the distinct route and convention results below.
+  - [Unique lifted geodesic](probability/aldous-dynamic-gabriel-unique-lifted-geodesic.md): for each fixed pair and 0<γ<1/2, gives uniqueness in the proper abstract length-graph completion (no turns at geometric crossings). The spatial projection has finite expected length for γ<1/4.
+  - [Overpass obstruction](probability/aldous-dynamic-gabriel-overpass-obstruction.md): the same vertex-only convention produces a self-crossing projected route with positive probability, so it does not yield Aldous’s feasible routes. The alternative intersections-as-turns convention is not ruled out.
 
 - [Sharp Brownian cone occupation asymptotics](probability/meyre-werner-brownian-cone-occupation-sharp-cdf.md): proves the 1995 Meyre–Werner CDF equivalent at both endpoints for Lipschitz spherical cones, including nonconvex and disconnected sectors, using a quantitative soft-to-hard OU semigroup limit. The pointwise density conjecture is not claimed.
 
