@@ -1709,3 +1709,5 @@
 - **Pleijel cone-apex companion.** Arbitrarily many direction reversals at prescribed heights despite coincident limiting centers; no finite list of tests certifies constancy. [Manuscript](geometry/pleijel-cone-apex-finite-test-obstruction.md)
 
 - **Exact one-dimensional Poisson stable-matching distance laws.** Every cutoff for two colors at arbitrary positive intensities, and for every number of equally likely colors; sharp amplitudes, exact imbalanced rates and a family of critical exponents. Asymmetric compatibility remains separate. [Manuscript](probability/poisson-stable-matching-exact-line-laws.md)
+
+- **Discounted busy-period workload: Kulik–Palmowski’s heavy-tail conjecture fails.** Gives the exact replacement for stable renewal queues with a broad positive-decrease subexponential class, and the missing discount factor already for Pareto M/G/1. [Manuscript](probability/kulik-palmowski-discounted-busy-workload.md)
