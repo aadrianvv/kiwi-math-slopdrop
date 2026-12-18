@@ -2693,3 +2693,6 @@
 - **Even random-walk bridges can move farther.** On a fixed bipartite Cayley graph of the integers, sufficiently long even bridges violate the Benjamini–Izkovsky–Kesten pointwise domination inequality at any prescribed finite list of times ≥ 3. [Manuscript](probability/benjamini-izkovsky-kesten-even-bridge-distance-counterexample.md)
 
 - **Wiener local-time iterated logarithm (Csörgő–Shi–Yor, 1999).** Identifies the exact lower constant for the squared local time and, more generally, for every real power p>1 via a radial Schrödinger ground state. The known upper-tail theorem supplies the upper constant. [Manuscript](probability/csorgo-shi-yor-wiener-local-time-chung-constants.md)
+
+- **Benjamini’s 2012 local-limit recurrence question.** A sequence of finite bipartite degree-five graphs has hereditary separators of size at most √n with exact coefficient one, yet its uniform-rooted limit is transient and Liouville. [Manuscript](graphs/benjamini-square-root-separators-transient-canopy-limit.md)
+- **The irreducible Mallows–Sloane degree question.** Adjoining the negative identity to the E₆ Weyl group gives an irreducible counterexample to the ordinary positive-numerator criterion, the restriction explicitly recorded as open by Thiéry in 1999. [Manuscript](algebra/mallows-sloane-irreducible-weyl-counterexample.md)
