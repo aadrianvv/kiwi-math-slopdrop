@@ -2512,3 +2512,6 @@
 
 - [A unit-edge additive model for proper geodesic spaces](geometry/kozma-additive-rough-isometry-locally-finite-graphs.md): the unbounded-degree Kozma question admits additive (1+ε), with an ε-dense image.
 - [Legendre fixed points with compact cosquare](analysis/iusem-reem-reich-orthogonal-congruence-legendre-fixed-points.md): exact existence and uniqueness for the orthogonal-congruence class.
+
+- [All torsion orders in intermediate cubical determinantal forests](probability/lyons-cubical-determinantal-forests-universal-torsion.md): local fixtures survive every exterior completion and give countably many independent copies of every finite cyclic group, including in compactified Čech cohomology.
+- [The sharp analytic-semigroup inverse-norm exponent](analysis/semigroup-inverse-norm-sharp-analytic-angle.md): the sector angle determines the logarithmic power, matched by fractional Volterra operators.
