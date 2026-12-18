@@ -1825,3 +1825,5 @@
 - [Nowhere-zero selections for separable Banach targets in Michael's problem](topology/michael-nowhere-zero-constant-codimension.md): fixed finite common codimension on arbitrary paracompact Hausdorff bases, with pointwise approximation; no nonseparable or varying-codimension claim.
 
 - [Exact sharp decreasing bound in Aldous's Cayley Metropolis problem](probability/aldous-cayley-metropolis-sharp-decreasing-envelope.md): the last item from 2009, with the exact envelope over all degrees and parameters from the tree gap and high-girth Cayley sharpness; prior negative answers to the first two items credited.
+
+- [Stable quadratics with unbounded normalized counts along primes](number-theory/ostafe-shparlinski-stable-quadratics-superquadratic-subsequence.md): finite critical-orbit portraits, Weil translate counts and entirely split primes give a superquadratic subsequence, not an all-prime asymptotic or upper bound.
