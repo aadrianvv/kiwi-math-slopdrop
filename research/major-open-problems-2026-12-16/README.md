@@ -2539,3 +2539,7 @@
 - [Exact low-rank sign-matrix sampling and improved configuration counts](combinatorics/linial-low-rank-uniform-sampling-and-two-level-count.md): fixed-parameter exact sampler for Linial's problem and reduction of the general 2-level-configuration count from three logarithms to one in the exponent.
 
 - [Benaïm’s cooperative stochastic approximation without pinching](probability/benaim-cooperative-stochastic-approximation-no-pinching.md): an escape estimate at tail maxima of the block noise variance gives the full 2000 conjecture under the original local noise assumptions.
+
+- [Solynin’s wire minimizers: existence and analytic interior forests](analysis/solynin-wire-minimizers-existence-and-analytic-forest.md): attainment on finitely Jordan-bounded plates and finite meromorphic trajectory forests for nontrivial minimizers in bounded finitely connected domains.
+- [A bounded simply connected counterexample to Solynin P2(a)](analysis/solynin-bounded-comb-wire-nonattainment.md): on a comb plate the sharp infimum is not attained under the original closed-obstacle boundary convention.
+- [The exact one-anchor wire criterion](analysis/solynin-one-anchor-exact-attainment-criterion.md): the infimum is always the disk value, with attainment precisely when the physical radial cluster has zero harmonic measure.
