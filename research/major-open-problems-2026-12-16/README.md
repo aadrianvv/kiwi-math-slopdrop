@@ -1287,3 +1287,5 @@
 - [Random assignment: fixed-density partial matching](probability/random-assignment-partial-cardinality-correction.md): same package; explicit two-optional-side penalty messages, optimal selected-edge law and first cost-law correction when the matched fraction has a fixed interior limit. Independently checked.
 
 - [Sharp number of nonexpansive directions in low-complexity subshifts](discrete/low-complexity-nonexpansive-direction-count.md): uniform anisotropic order and two primitive-direction budgets, with binary SFT lower examples. This is not the individual Nivat theorem.
+
+- [Aldous's branching–coalescing genealogy: a Palm obstruction](probability/aldous-branching-coalescing-palm-obstruction.md): an exact two-time mass transport rules out the proposed stationary trunk under typical-particle sampling with complete snapshot incidences, not under every possible bias. Independently checked.
