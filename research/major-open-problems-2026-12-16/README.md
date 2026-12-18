@@ -3212,3 +3212,5 @@
 - **Exact one-plane criterion (Figalli–Jerison companion).** A family in a single plane recognizes convexity from log-concave line marginals exactly when it is projectively dense. Nondense tests fail on a smooth dent. [Proof](geometry/figalli-jerison-one-plane-sharp-direction-test.md)
 
 - **Maz’ya Problem 49, radial gradient scale.** Complete classification of constant-matrix Neumann Riccati corners with bounded r|Du|, including logarithmic and log-log branches. Variable coefficients and removal of the bound remain open. [Proof](analysis/mazya-neumann-riccati-radial-gradient-classification.md)
+
+- **Deza–Huang–Stephen–Terlaky Question 5.4 (simplicial-depth companion).** Seven generic planar data points give a closed-depth maximum separated from all open-depth maxima. Exact determinant certificate. [Proof](probability/deza-closed-simplicial-median-not-open-maximizer-limit.md)
