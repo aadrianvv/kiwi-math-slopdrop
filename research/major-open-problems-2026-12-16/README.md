@@ -2920,3 +2920,5 @@
 - **Fixed-degree Aldous–Fill 7.10 counterexample.** Explicit simple vertex-transitive degree-14 graphs retain a signed Fourier bias for the last new vertex from a fixed start. Same problem as the clique-cycle result. [Manuscript](probability/aldous-fill-last-vertex-bounded-degree-counterexample.md)
 
 - **Makai–Martini antipodal sets in codimension two.** Simultaneous projection to dimension at most three gives the exact weak and strict bounds and their equality models in every ambient dimension. [Manuscript](geometry/makai-martini-antipodal-simplices-codimension-two.md)
+
+- **Isaacs–Passman for split metabelian groups.** A modular orbit-pencil bound proves sharp simultaneous avoidance for split abelian-by-abelian p-groups in arbitrary class and exponent. Companion to the Lazard case. [Manuscript](algebra/isaacs-passman-split-metabelian-orbit-pencils.md)
