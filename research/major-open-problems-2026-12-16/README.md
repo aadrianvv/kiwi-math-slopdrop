@@ -2441,3 +2441,5 @@
 - [Aldous–Janson OP8: uniform harmonic-descent occupation errors](probability/aldous-janson-harmonic-descent-uniform-occupation.md): all-size two-sided bounds and the near-diagonal equivalent; two stated weighted Ansätze fail. Exact residue prior and the previously implicit benchmark coefficient are credited. Part of the beta-splitting project, distinct from OP16.
 
 - [Generic bare-length rigidity for polynomial-power norms](geometry/generic-bare-length-rigidity-polynomial-norms.md): in every dimension essentially every lattice is recovered up to the fixed norm’s linear isometries, without multiplicities. Veronese tensor rigidity extends the classical quadratic context; this does not assert rigidity of every lattice.
+
+- [Aldous's discrete maximum-entropy martingale limit](probability/aldous-max-entropy-martingale-exact-discrete-limit.md): the actual finite Shannon optimizers converge in the requested iterated grid/time limit to the known fixed-horizon diffusion; uniform boundary control, path relative entropy and explicit half-time density. The continuous optimizer is prior; arbitrary coupled mesh rates are not claimed.
