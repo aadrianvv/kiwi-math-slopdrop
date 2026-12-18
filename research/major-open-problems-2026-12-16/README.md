@@ -1858,3 +1858,5 @@
 - [Exact random-link factors below pseudo-dimension one](probability/mean-field-exact-factors-all-pseudodimensions.md): low-cost robust completion of the known diluted model gives the exact fixed-degree limit for all subunit dimensions, with no raw upper-tail moment assumption. This draft concerns factors, not tours; grouped with the cavity-recursion package.
 
 - [The exact random-link travelling salesman limit below pseudo-dimension one](probability/mean-field-tsp-all-pseudodimensions.md): loss from patching a 2-factor into a Hamiltonian tour vanishes, giving the explicit cavity-law constant for the remaining subunit regime. Not a geometric Euclidean TSP theorem; one package with factors and cavity recursions.
+
+- [Sharp fourth polar pairing moments in the plane](geometry/paouris-planar-fourth-polar-pairing.md): Paouris’s unnormalized p=4 case for all centrally symmetric planar convex bodies and an even functional version, with exact affine equality. No normalized or higher-dimensional assertion.
