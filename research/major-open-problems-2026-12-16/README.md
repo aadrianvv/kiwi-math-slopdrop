@@ -2162,3 +2162,5 @@
 - [Santaló’s fixed-perimeter long-segment endpoint](geometry/santalo-contained-long-segments-sharp-tips.md): exact cubic asymptotic and a unique pair of rescaled tip profiles from a singular cooperative ODE. This is not a classification of optimizers at every finite length.
 
 - [Scalar cube tests for Maz’ya’s directional Sobolev multiplier](pde/mazya-directional-sobolev-multiplier-t1.md): answers Problem 60 for arbitrary coefficients and locally finite measures. A single heat-regularized cube test is necessary and sufficient, using the classical nonhomogeneous T1 theorem; Morrey growth alone is insufficient.
+
+- [Three basis exchanges recover a typical finite-field matroid](matroids/oxley-representable-matroid-count-local-recovery.md): radius two leaves exactly φ(q−1)/[F_q:F_p] labeled possibilities, and radius three removes the ambiguity. The older-results implication for Oxley’s counting asymptotic is credited; the local reconstruction is the new result.
