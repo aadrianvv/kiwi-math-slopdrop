@@ -3095,3 +3095,5 @@
 - **Linear variance in Aldous’s nearest-unvisited walk.** Independent hidden local choices give the proposed lower order and anti-concentration for exponential grids and the scaled uniform Euclidean cloud, even after averaging the starting vertex. No full CLT or variance upper bound is claimed. [Manuscript](probability/aldous-nuv-linear-variance-grid-euclidean.md)
 
 - **Equal-vector-chromatic homomorphisms of q-Kneser graphs.** Classifies the maps in the open strict-dimension question, with also the middle-dimensional case: field restriction for ranks at least two, optional middle-dimensional duality, and arbitrary spreads for rank one. [Strict dimensions](combinatorics/godsil-equal-vector-chromatic-q-kneser-homomorphisms.md) · [Middle dimensions](combinatorics/godsil-equal-vector-chromatic-q-kneser-middle.md)
+
+- **Near-ball upgrade to König–Koldobsky.** The previous cylinder-based closure extends to smooth, positively curved, origin-symmetric bodies arbitrarily near the ball, for each fixed central section dimension from 2 through d−1. [Manuscript](geometry/konig-koldobsky-surface-busemann-petty-near-ball-all-sections.md)
