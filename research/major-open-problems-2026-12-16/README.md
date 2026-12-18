@@ -2781,13 +2781,11 @@
 
 - **Roads on planets (Croft–Falconer–Guy 1991, A29).** An optimal short covering route has leading length \(A/(2\epsilon)\) on every convex surface, with a diameter-uniform intrinsic error. The sphere has a strict negative correction of order \(\epsilon\) and the large-radius optimum is exact. The optimal small-radius route and branching question remain open. [Manuscript](geometry/croft-falconer-guy-roads-on-planets.md)
 
-- **Akbari–Khosrovshahi–Mofidi zero-sum 5-flow conjecture (2009, BCC22.1).** A simple 2-design on 62 points has no zero-sum 5-flow. Fifteen affine product orbits certify the parameters, and a single incidence sum forces the distinguished block value to be divisible by 5. This is not a Steiner-system claim. [Manuscript](combinatorics/akbari-two-design-nowhere-zero-five-flow-counterexample.md)
 
 - **Cameron’s complementary designs (Problem 79), asymptotic.** For every sufficiently large \(m\), all \(m\)-subsets of a \(2m\)-set partition into exponentially many individually complement-closed simple designs of linear strength. The finitely many remaining orders are not settled. [Manuscript](combinatorics/cameron-complement-closed-design-large-sets.md)
 
 - **Graphic cut codes: equal Tutte polynomials, linearly different covering radii.** A verified four-terminal rotor pair amplifies to simple 3-connected graphs with exact radii \(23r+1\) and \(22r+1\). The previously resolved unrestricted binary-code question is credited separately. [Manuscript](graphs/rutherford-shareef-graphic-covering-radius-tutte-rotors.md)
 
-- **No universal zero-sum flow bound for simple 2-designs.** For every odd modulus, affine and Paley cross families yield simple nonsymmetric designs forcing one block’s value to be divisible by that modulus. This strengthens the exact 62-point refutation; it does not concern Steiner systems. [Manuscript](combinatorics/akbari-two-design-unbounded-nowhere-zero-flow.md)
 
 - **Olson’s six similar conics problem (1974), negative for ellipses.** A Gale-dual obstruction rules out six similar ellipses each passing through its designated five of six nodes. [Manuscript](geometry/olson-six-similar-conics-gale-obstruction.md)
 
@@ -2800,8 +2798,8 @@
 - **Dynamic longest-queue polling with large setups (2011 question).** A three-queue model has a unique fluid cycle but exactly any prescribed number of distinct stationary polling phases at a fixed queue. [Fluid reduction](probability/boon-boxma-winands-longest-queue-fluid-phase-mixture.md) · [Arbitrary phase count](probability/boon-boxma-winands-longest-queue-arbitrarily-many-atoms.md)
 - **Armstrong’s constant-width Zoll question (1966), local rigidity at fixed bandwidth.** A second-order spherical-harmonic obstruction excludes every nontrivial polynomial leading direction. The unrestricted question remains open. [Manuscript](geometry/armstrong-constant-width-zoll-finite-harmonic-rigidity.md)
 
-- **Twin peaks on regular trees: exact joint limit.** The higher peak has the one-peak limiting location law, independent of the second peak’s explicit bounded-depth deficit and uniform limiting ray. [Manuscript](probability/burdzy-pal-regular-tree-twin-peaks-joint-limit.md)
 
 - **Cameron–Tarzi symmetric covers (2007): sharp leading minimum exponent.** The least possible kernel avoiding fixed-point-free involution lifts has log₂ size n²/2 + O(n) on multiples of eight, with lower bounds for arbitrary kernels. Exact finite orders remain open. [Manuscript](algebra/cameron-tarzi-symmetric-covers-minimum-quadratic.md)
 
-- **Akbari–Khosrovshahi–Mofidi zero-sum 5-flow package, all moduli.** No fixed finite abelian group works for all simple nonsymmetric 2-designs; a four-family deterministic construction forces a block to vanish in any prescribed finite abelian group. This strengthens the same 2009 conjecture refutation. [Manuscript](combinatorics/akbari-two-design-no-universal-abelian-flow-group.md)
+- **Akbari–Khosrovshahi–Mofidi zero-sum 5-flow conjecture (2009, BCC22.1).** A 62-point simple design refutes the original claim. More generally, no fixed finite abelian coefficient group works on all simple nonsymmetric 2-designs; the uniform four-family construction is deterministic. Not a Steiner-system claim. [All moduli](combinatorics/akbari-two-design-no-universal-abelian-flow-group.md) · [62-point certificate](combinatorics/akbari-two-design-nowhere-zero-five-flow-counterexample.md) · [Earlier odd-modulus proof](combinatorics/akbari-two-design-unbounded-nowhere-zero-flow.md)
+- **Peaks on regular trees: exact count and joint limiting law.** Every fixed count has a sharp asymptotic; the highest peak has the one-peak limiting location law, independent of the lower peaks’ asymptotically independent marks. [Any fixed count](probability/burdzy-pal-regular-tree-all-fixed-peak-counts.md) · [Two peaks](probability/burdzy-pal-regular-tree-twin-peaks-joint-limit.md)
