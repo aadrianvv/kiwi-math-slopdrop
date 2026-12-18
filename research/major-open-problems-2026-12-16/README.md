@@ -2523,3 +2523,6 @@
 - [Regular-parabolic nonuniqueness for Ghomi's nonconvex Minkowski problem](geometry/ghomi-nonconvex-minkowski-regular-parabolic-fibers.md): in every genus, continuum many noncongruent embeddings share pointwise Gauss, curvature and area data, using changes wholly in negative curvature. Companion to the same Ghomi problem.
 
 - [Sharp order for Lyons's toroidal cotree cycle core](probability/lyons-torus-cotree-cycle-core-sharp-order.md): expected size has order n^(5/4), with uniform exponential upper tails and a nondegenerate lower scale. The single asymptotic constant remains open.
+
+- [The critical angle for optimal play in the noiseless wedge](probability/deblassie-smits-tug-of-war-noiseless-critical-endpoint.md): the equality case also has infinite expected duration against every opponent.
+- [The separate critical angle for the prescribed distance strategies](probability/deblassie-smits-noiseless-distance-strategy-critical-mean.md): equality at π/3 has almost surely finite duration but infinite mean, and a sharp logarithmic clock-truncated mean.
