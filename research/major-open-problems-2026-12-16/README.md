@@ -1811,3 +1811,5 @@
 - [Polymer relaxation crossover](probability/aldous-fill-polymer-coagfrag-sturm-crossover.md): exact finite Sturm–Liouville representation and the full low-fragmentation crossover. Same Aldous–Fill package.
 
 - [Elkies’s square Hankel universality conjecture fails](algebra/elkies-hankel-affine-subfield-rank-law.md): exact square and rectangular rank laws on affine subfield cosets, including singular probability 1/4 rather than 1/8 over F₈.
+
+- [Elkies’s nonzero determinant Fourier levels](algebra/elkies-hankel-nonzero-determinant-fourier.md): all-character arithmetic formula and a sharp quadratic scalar-square resonance; separate from the universality counterexample.
