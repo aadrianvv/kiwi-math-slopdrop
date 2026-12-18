@@ -1427,3 +1427,6 @@
 - [Steiner companion: the flat polyhedral phase](geometry/steiner-spanner-polyhedral-sharp-phase.md): a different sharp exponent (d−1)/d for every fixed polyhedral norm, for uniform random and worst cube inputs and with the exact-stretch endpoint. No lattice analogue asserted.
 
 - [Betsakos–Boudabra–Markowsky: spiral-like Brownian survival](probability/betsakos-boudabra-markowsky-spirallike-exit-tail.md): the critical Hardy exponent is attained as a survival lower bound, proving both 2020 spiral-like conjectures, not an unrestricted domain comparison.
+
+- [Supercritical Poisson–Lebesgue territory radius](probability/hoffman-holroyd-peres-supercritical-territory-radius.md): matching exponential-volume tails and almost-sure spatial maximum order.
+- [Oscillating Schlicht exit tails](probability/bbm-schlicht-exit-tail-oscillation.md): negative answer to the unrestricted comparison, distinct from the spiral-like conjectures.
