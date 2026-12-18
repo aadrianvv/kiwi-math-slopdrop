@@ -2266,3 +2266,5 @@
 - [Robins's planar coset partitions at a quadratic prime](discrete/robins-planar-lattice-tiling-one-quadratic-prime.md): repeated sublattice for every common period dividing a prime power times the square of a different prime; exact case analysis includes the thickened ternary plane. Same project as the squarefree factor theorem; unrestricted conjecture remains open.
 
 - [The cover-time identity for finitely fused real trees](probability/acmm-cover-local-time-fused-real-trees-critical-er.md): includes the continuum critical Erdős–Rényi components named in ACMM Problem 1. This extends the regular-real-tree result to this class of spaces with cycles, not to arbitrary resistance spaces.
+
+- [Structural primary-fibre criteria for Robins's planar tiling problem](discrete/robins-planar-lattice-tiling-primary-fibre-criteria.md): a visible-subgroup criterion with arbitrary two-prime exponents and a sparse multi-prime criterion leaving one valuation unbounded. Same project; unrestricted problem remains open.
