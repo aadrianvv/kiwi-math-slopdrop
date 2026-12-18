@@ -1971,3 +1971,5 @@
 - [Maz’ya Problem 54: exact logarithmic boundary-singularity families](analysis/mazya-riccati-boundary-logarithmic-family.md): for arbitrary smooth bounded planar domains and smooth uniformly positive quadratic coefficients, an exact solution realizes every additive logarithmic parameter. Fixed-parameter uniqueness and classification of all unbounded solutions remain open here.
 
 - [Small-set expansion for rational Möbius families](additive-combinatorics/croot-lev-mobius-family-expander-classification.md): an exact projective-line obstruction when the two input sets can be chosen independently, and superlinear expansion for all other bounded-degree families up to the square-root prime scale. Only the large-input positive implication transfers to the same-set Croot–Lev question.
+
+- [Optimal voluntary rejection in Coffman–Mallows–Poonen circle parking](probability/coffman-mallows-poonen-optimal-circle-parking.md): an exact Bellman rule and sharp square-root growth with a certified-computable limiting coefficient, versus the smaller forced-acceptance exponent.
