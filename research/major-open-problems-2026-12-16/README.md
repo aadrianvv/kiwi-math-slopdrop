@@ -1215,3 +1215,7 @@
 ### Additive patch fusion for Cartesian domination
 
 [Research manuscript](discrete/vizing-patch-fusion.md): under explicit multipole attachment conditions gives an additive \(\gamma(H)\) lower bound under inverse patch expansion, and a criterion for exactly one unit of base domination, preserving Vizing's property. Includes families with unbounded treewidth and domination number and without degree-two vertices. The prior adjacent-degree-two contraction is credited and is not a new claim. Independent checks passed; external review pending.
+
+### Ghomi–Wienholtz's lower bound for closed unit-width curves is not sharp
+
+[Research manuscript](geometry/ghomi-unit-width-strict-gap.md): gives a strict uniform gap above \(\sqrt{\pi^2+16}\), answering the nonsymmetric equality alternative left in Ghomi's 2018 Note 4.1. Opposite-support heights force a circular projection in any hypothetical equality case; Ghomi's circular exclusion and compactness give the gap. No numerical gap or optimal curve is claimed. Independent checks passed; external review pending.
