@@ -1329,3 +1329,5 @@
 - [Ebenfelt–Khavinson–Shapiro radial harmonic measure](analysis/ebenfelt-khavinson-shapiro-radial-harmonic-measure.md): strongly convex nonspherical branches and open exponent intervals in every dimension at least three, plus global rigidity for powers above the Poisson-ball exponent.
 
 - [Anisotropic harmonic-gradient companion](analysis/mateljevic-no-proper-harmonic-gradient-convex-domain.md): extends the Mateljević obstruction to positively curved convex source domains under the same signature gate.
+
+- [Exact planar eigenvalue–torsion diagram slopes](analysis/lucardesi-zucco-simply-connected-sharp-slopes.md): resolves the minimal convex vertex slope and gives both extremal slopes for all simply connected domains, even without boundary regularity.
