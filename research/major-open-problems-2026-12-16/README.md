@@ -1946,3 +1946,5 @@
 - [Walker's centered disjoint selection problem](analysis/walker-centered-disjoint-selection-packing-density.md): the sharp line supremum is \(12/(11+\sqrt{61})\); in all norms the constant lies within a universal \(O(d\log(d+1))\) factor of translative packing density.
 
 - [Tabachnikov's hyperbolic outer-billiard problem at small scale](dynamics/tabachnikov-hyperbolic-small-polygon-outer-periodic.md): every fixed convex polygon shape has isolated interior periodic orbits in all sufficiently small Klein copies, with arbitrarily many branches as the scale tends to zero; not the arbitrary-size conjecture.
+
+- [The system printed in Maz’ya's Problem 53](analysis/mazya-printed-frehse-system-isolated-singularities.md): a distinct finite-energy isolated singularity and smoothness for every locally bounded finite-energy weak solution. This is the displayed radial-target system, not the distinct original Frehse system.
