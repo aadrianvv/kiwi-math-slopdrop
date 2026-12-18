@@ -3001,3 +3001,5 @@
 - **Ortel–Schneider’s annular curvature conjecture is false in both directions.** Explicit analytic annuli attain interior curvature beyond either boundary extremum, with an upper-bound failure even when all levels and both boundaries are strictly convex. [Manuscript](analysis/ortel-schneider-annular-curvature-extrema-counterexamples.md)
 
 - **Adamowicz–Veronelli’s singular log-convex converse.** Log-convex lengths of annular harmonic level curves characterize nonpositive curvature measure on closed cusp-free surfaces of bounded integral curvature, including singular curvature. [Manuscript](geometry/adamowicz-veronelli-bic-log-convex-curvature-converse.md)
+
+- **Herron’s Gehring–Hayman question after one puncture.** A universal Euclidean length comparison holds on every once-punctured simply connected proper plane domain against arbitrary rectifiable competitors; the unrestricted characterization remains open. [Manuscript](analysis/herron-gehring-hayman-once-punctured-domains.md)
