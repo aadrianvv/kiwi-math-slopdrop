@@ -3179,3 +3179,5 @@
 
 - **Hering’s smooth-shadow question is false in dimensions at least four.** For every Hölder exponent below one, an explicit twice-rotated Cantor meridian gives a C^{1,γ} body with a uniform lower bound on normalized shadow thickness. This is separate from the positive typical-body theorem. [Manuscript](geometry/zamfirescu-hering-c1-shadow-counterexample.md)
 - **Which countable abelian groups admit a generic invariant metric?** The exact criterion is that for every m, mA is zero or infinite, and the generic completion group is identified when it exists. This answers Doucha’s question beyond infinitely summed groups. [Manuscript](algebra/doucha-generic-invariant-metric-all-countable-abelian-groups.md)
+
+- **Exact sequential IDLA dispersion coefficient on the two-dimensional torus.** Dividing the longest individual path by N log² N gives 1/(4π) in probability and in mean. This refines the previously proved order; the parallel coefficient is not claimed. [Manuscript](probability/idla-torus-sequential-dispersion-sharp-constant.md)
