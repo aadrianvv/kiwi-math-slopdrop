@@ -1679,3 +1679,5 @@
 - [Nazarathy's 2011 finite-buffer BRAVO conjecture](probability/nazarathy-finite-buffer-bravo-conjecture.md): exact one-third departure-variance coefficient and O(1/K) correction for all iid critical input/service laws with all finite moments, including all light-tailed laws, in the original infinite-time-first order. Both boundary and variance arguments independently checked; no bare finite-variance claim.
 
 - [The PSD Graph Complement Conjecture reduces to modularly prime graphs](combinatorics/graph-complement-rank-prime-reduction.md): the rank-sum defect under arbitrary substitution is at most the larger input defect. The older join, shadow, and all-nontrivial-module results are credited. Prime cases remain unsolved in general; independent proof check.
+
+- [Sharp leading face counts for equiprojective polyhedra](geometry/equiprojective-sharp-face-counts.md): maxima have leading terms k²/2 vertices, k²/2 facets, and k² edges, simultaneously attained asymptotically by sums of skew-plane polygons. Prior direction counts are credited; same equiprojective package and independently checked.
