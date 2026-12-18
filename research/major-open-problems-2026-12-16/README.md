@@ -2645,3 +2645,5 @@
 - **Exact discrete fixed-time hard-cap conditioning.** The limiting walk has a signed-mixture law and exact Perron speed strictly below the first-hit speed at every cap above one; its large-cap limit is Mottram’s deterministic-time Brownian velocity. [Manuscript](probability/benjamini-berestycki-walk-fixed-time-hard-cap.md)
 
 - **Maz’ya’s first parabolic trace inequality.** One common temporal measure yields an exact criterion and constant via spatial slices, while a jointly absolutely continuous example refutes naive one-set heat-capacity sufficiency in every dimension. [Manuscript](analysis/mazya-parabolic-sup-trace-temporal-disintegration.md)
+
+- **Gardner’s two proportional girths for polynomial supports.** All pairs of intrinsic-volume orders in fixed-dimensional projections force homothety when the comparator is centrally symmetric and both supports are finite harmonic sums. If the first order is width, only the nonsymmetric body needs finite harmonic support. The unrestricted problem is not asserted. [Manuscript](geometry/gardner-two-proportional-girths-polynomial-support.md)
