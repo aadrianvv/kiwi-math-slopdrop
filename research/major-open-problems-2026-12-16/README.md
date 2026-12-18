@@ -1370,3 +1370,5 @@
 - [A 2 × countable simple-product unit-distance coloring](discrete/kuperberg-countable-product-unit-coloring.md): answers the separate countable-palette question using a countable-index 2-adic ideal; no finite-palette result is asserted.
 
 - [A complete surface with infinite chromatic number at every geodesic distance](geometry/karabash-geodesic-all-distance-chromatic-instability.md): answers Karabash’s instability questions via variable-length clique patches, with the older fixed-distance construction credited.
+
+- [Exact eigenvalue atoms for sparsely randomized Jacobi matrices](probability/jacobi-spacer-resonance-small-factors.md): the nonresonant spacer count gives exponential decay, total resonance yields an exact affine test, and the same bound excludes small nonresonant integer factors. Stationary Wegner consequences are prior.
