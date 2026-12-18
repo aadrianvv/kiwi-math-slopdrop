@@ -1868,3 +1868,5 @@
 - [One-place semistability rules out strong local–global isogeny counterexamples](arithmetic/lombardo-verzobio-hasse-one-place-semistability.md): an unramified semistable place at the tested prime suffices for abelian surfaces, including prime 5. Weak counterexamples are distinct; earlier Hasse group classifications credited.
 
 - [Paouris’s sharp fourth polar pairing in every dimension](geometry/paouris-fourth-polar-pairing-all-dimensions.md): sharp unnormalized inequality and ellipsoid equality without unconditionality, also for even Fenchel pairs. Supersedes the planar special case; the new ingredient is exact fourth-power rank-one leverage.
+
+- [Kurasov’s shortest-edge question](analysis/kurasov-shortest-edge-isospectral-clique-replacement.md): simple degree-two-free Kirchhoff graphs with identical spectra and different minimum edge lengths, via a labeled replacement valid under arbitrary exterior attachment.
