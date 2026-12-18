@@ -1300,3 +1300,5 @@
 - [B-regular Dirichlet points need not be locally B-regular](analysis/armitage-sadi-boundary-regularity-nonlocal.md): independently checked planar simply connected counterexample at one boundary point, answering Sadi's §6 converse question.
 
 - [Local limits of Euler successor fields and the torus bounded-versus-diverging law](probability/aldous-yu-euler-successor-local-limits.md): independently checked harmonic-Dirichlet boundary criterion and joint excursion limit with infinity allowed. The torus mesoscopic and volume-scale conjectures remain open.
+
+- [Caputo’s spectral-gap conjecture for hyperedges of codimension at most two](discrete/aldous-caputo-hypergraph-codimension-two.md): independently checked arbitrary-weight theorem for n≥7; earlier small cases and codimension one credited. Not unrestricted.
