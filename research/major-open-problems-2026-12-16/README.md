@@ -1528,3 +1528,5 @@
 - [Chihara’s one-quarter Jacobi problems](analysis/chihara-one-quarter-jacobi-essential-spectrum.md): every closed essential spectrum is realizable; a separate determinate example avoids a fixed interval at every finite polynomial degree.
 
 - [Maz’ya’s geometric Fredholm-radius formula](analysis/mazya-fredholm-radius-signed-ray-chains.md): signed solid-angle chains on arbitrarily small boundary germs give the exact essential spectral radius in the supremum norm, extending the classical one-step essential-norm formula.
+
+- [Ghomi’s two nonconvex Minkowski uniqueness questions](geometry/ghomi-nonconvex-minkowski-sliding-dents.md): sliding dents preserve the smooth curvature and area data, and a matched triangulated notch preserves each convex face’s normal and area.
