@@ -2943,3 +2943,5 @@
 - **Dawson’s planar Chebyshev-family dimension question.** Explicit compact coefficient balls of arbitrarily large finite dimension have unique Hausdorff nearest points, even for translated centrally symmetric targets. [Manuscript](geometry/dawson-chebyshev-hyperspaces-unbounded-planar-dimension.md)
 
 - **Dawson’s optimal length of sharply nested arcs.** A compact support-function representation gives the attained fixed-endpoint maximum, identifies zonoid equality, and proves the sharp universal chord factor (π in the plane). [Manuscript](geometry/dawson-sharply-nested-optimal-length.md)
+
+- **Grosof’s low-tolerance multiserver knee.** The first nonzero excess-response coefficient is uniform over all finite-mean service laws. This resolves the small-tolerance asymptotic, not the finite-tolerance numerical curve. [Manuscript](probability/grosof-srpt-light-traffic-uniform-knee.md)
