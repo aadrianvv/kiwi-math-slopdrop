@@ -1773,3 +1773,5 @@
 - [Gutman–Hochman on finite observation of irrational rotations](dynamics/gutman-hochman-irrational-rotation-finite-observability.md): all angles, not only almost every angle, by Baire-one regularity; every fixed torus dimension.
 
 - [Hochman’s disjoint-process observation problem](dynamics/hochman-disjoint-process-observation.md): eventually correct finite-observation classification up to unknown isomorphism by empirical joining scores; ergodic setup, nontrivial factors, countable comparisons.
+
+- [Melzak’s Taylor-disk diameter problem](geometry/melzak-power-series-continuation-diameter.md): exact all-stage supremum, sharp leading minimum, nonoptimality of regular even placements at step two, and exact two-singularity minimum.
