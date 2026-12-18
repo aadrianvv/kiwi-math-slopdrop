@@ -2543,3 +2543,5 @@
 - [Solynin’s wire minimizers: existence and analytic interior forests](analysis/solynin-wire-minimizers-existence-and-analytic-forest.md): attainment on finitely Jordan-bounded plates and finite meromorphic trajectory forests for nontrivial minimizers in bounded finitely connected domains.
 - [A bounded simply connected counterexample to Solynin P2(a)](analysis/solynin-bounded-comb-wire-nonattainment.md): on a comb plate the sharp infimum is not attained under the original closed-obstacle boundary convention.
 - [The exact one-anchor wire criterion](analysis/solynin-one-anchor-exact-attainment-criterion.md): the infimum is always the disk value, with attainment precisely when the physical radial cluster has zero harmonic measure.
+
+- [Exact polynomial-time sign sampling in the cube-root rank regime](combinatorics/linial-low-rank-exact-polynomial-hybrid.md): stability makes the exhaustive sampler rare rather than approximate; every output has the exact uniform law. Same Linial package.
