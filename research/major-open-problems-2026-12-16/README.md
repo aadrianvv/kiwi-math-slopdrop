@@ -2703,4 +2703,4 @@
 
 - **Erdős–Vincze’s 1982 multifocal-ellipse characterization (CFG A32).** Gives an exact boundary test for positive distance-sum approximability, in every dimension d≥2. Signed sums instead approximate every convex body by a single embedded level surface. [Manuscript](geometry/erdos-vincze-multifocal-ellipse-closure.md)
 
-- **Aldous’s named-expander entropy question.** Expanders with the same exact named one-root ball law and the same law of the full unlabeled ball profile can have different leading global entropies, even up to radii near half the logarithmic assembly threshold. [Manuscript](graphs/aldous-ross-expander-local-entropy-obstruction.md)
+- **Aldous’s named-expander entropy question.** Expanders with the same exact named one-root ball law and the same law of the full unlabeled ball profile can have different leading global entropies, even up to radii near the logarithmic shotgun-assembly threshold. [Manuscript](graphs/aldous-ross-expander-local-entropy-obstruction.md)
