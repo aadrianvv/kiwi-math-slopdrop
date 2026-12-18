@@ -2460,3 +2460,5 @@
 - [Aldous entropy martingales on jointly coarse grids](probability/aldous-max-entropy-martingale-joint-coarse-grid.md): when T/N²→∞, the discrete optimizers instead approach the known neutral Wright–Fisher diffusion and fixate before terminal time; the exact optimal entropy asymptotic is calculated. Same Aldous project. Finite positive scaled mesh is not settled by these two regimes.
 
 - [Van Douwen's stiff subgroup and nonshrinking questions](algebra/van-douwen-stiff-subgroups-and-nonshrinking.md): exact scalar arithmetic criteria for stiffness, stiff/tiny/fat existence, and global nonshrinking in LCA groups. The known nice and prime Cantor groups and the classical recursion idea are credited. One topological algebra project.
+
+- [Aldous doubled-design congestion: Gaussian crossover and Gumbel extremes](probability/aldous-congestion-poisson-gaussian-gumbel-transition.md): exact all-optimum component and marginal profiles under actual linear-variance Poisson traffic, plus the two outer saturation times. Kriebel's qualitative construction and window upper bound are prior.
