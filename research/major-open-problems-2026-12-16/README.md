@@ -3203,3 +3203,5 @@
 - **Maz’ya Problem 48 companion.** The eigenvalue attains the blowing-up variational sup-inf in the problem’s remark, with a precise weak interpretation. [Manuscript](analysis/mazya-anisotropic-infinite-dirichlet-variational-formula.md)
 
 - **Nonlinear fourth-order corner obstruction near p=2 (Maz’ya Problem 47).** A fully coercive vectorial Hessian energy has clamped logarithmically rotating minimizers, ruling out universal single-real-power profiles at this scope. The general asymptotic question remains open. [Manuscript](analysis/mazya-nonlinear-fourth-order-logarithmic-corners.md)
+
+- **Upper-range skew determinant monotonicity fails.** Exact witnesses in the two original guarded ranges, even in the dihedral cocyclic-equivalent class; no claim about Cameron–Lin global extremizers. [Manuscript](combinatorics/armario-skew-determinant-upper-range-reversal.md)
