@@ -1715,3 +1715,5 @@
 - **The real Bapat–Lal monotonicity conjecture is false on its original interval.** A phase-packet realification plus an exact integer certificate transfers the credited complex example to real positive-definite matrices with negative q-permanent derivative at 1. No numerical matrix order is asserted. [Proof](algebra/bapat-lal-real-q-permanent-counterexample.md) · [Replay](algebra/bapat-lal-real-q-permanent-coherent-verifier.md)
 
 - **Renewal companion to the stable-matching distance laws.** Extends the exact color kernels to every atomless positive renewal-gap law, with sharp finite-mean and regularly varying amplitudes. [Manuscript](probability/renewal-stable-matching-exact-line-laws.md)
+
+- **Light-tailed companion to the discounted-workload paper.** Exact tails for the linear Poisson-input case, for power–exponential service from a busy start and Cramér-root services from stationarity. General renewals and nonlinear utility remain outside scope. [Manuscript](probability/kulik-palmowski-light-discounted-busy-workload.md)
