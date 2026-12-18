@@ -2907,3 +2907,6 @@
 - **Aldous–Fill’s last-vertex question has a simple transitive counterexample.** On clique–cycle Cartesian products, the last discovered vertex stays a positive total-variation distance from uniform. A Brownian positive-local-time cover clock gives the nonuniform limit of the cycle coordinate. This answers Problem 7.10; bounded degree remains open. Same package as the fixed-start mixing bound. [Manuscript](probability/aldous-fill-last-vertex-simple-transitive-counterexample.md)
 
 - **Goodey’s concrete Minkowski-indecomposability question.** A deterministic rational-mesh construction produces strictly convex indecomposable bodies, with both primal and polar support functions C^{1,α} for a dimension-only positive α. Qualitative Baire existence is prior. [Manuscript](geometry/goodey-constructive-holder-minkowski-indecomposable.md)
+
+- **Brown's coset-poset question for split and twisted E6.** Extends the building argument to these types via finite Weyl-class certificates. [Manuscript](algebra/brown-coset-poset-split-twisted-e6.md)
+- **Herburt's radial-mean section question.** A body and its section can order two interior points oppositely, including for the original exponent one. [Manuscript](geometry/herburt-radial-mean-section-order-reversal.md)
