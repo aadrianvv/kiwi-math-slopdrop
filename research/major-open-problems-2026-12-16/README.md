@@ -2309,3 +2309,6 @@
 - [Coprime commutators in odd-characteristic symplectic groups](algebra/shumyatsky-odd-symplectic-semisimple-and-shear.md): order-controlled formulas for the stated Jordan classes and all projective semisimple elements when the field order is one modulo four. Does not resolve arbitrary mixed Jordan classes.
 
 - [A square-root exponential lower bound for volume from uniform points](geometry/eldan-random-point-volume-square-root-exponent.md): even centrally symmetric bodies in a known sandwich require exponentially many square-root-scale samples for the stated volume accuracy. Refines Eldan’s prior lower bound; no optimal-complexity claim.
+
+- [A strict dimension drop for every nonuniform consistent flow under a finite power moment](probability/lyons-pemantle-peres-consistent-flow-dimension-drop.md): no invariant law for the tested flow is required. Partial answer to the Lyons–Pemantle–Peres/Kaimanovich problem; the general finite-mean class remains open.
+- [Cameron’s Stirling transform ratio problem](combinatorics/cameron-stirling-transform-adjacent-ratio.md): exact adjacent-ratio characterization for nonnegative sequences and positive weighted partition transforms; signed sequences need not obey it.
