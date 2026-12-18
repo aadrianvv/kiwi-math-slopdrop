@@ -2931,3 +2931,5 @@
 - **Burdzy’s exit directions on tangent-supported sets.** Sphere or oriented hemisphere at those exit points, even without domain regularity; an arbitrary-boundary solution is not claimed. [Manuscript](probability/burdzy-exit-directions-tangent-supported-boundary.md)
 
 - **Godefroy’s sharp approximation threshold.** Below 2, bounded approximation implies metric approximation on every M-embedded space without commutation; a concrete c0 subspace attains failure at 2 and exact Banach–Mazur distance 2 to metric approximation. [Manuscript](analysis/godefroy-c0-sharp-approximation-threshold.md)
+
+- **Many holes in determinantal ranges.** Two-eigenvalue normal matrices yield on the order of the square root of the matrix size distinct noncentral holes, sharply for the fixed-sector segment class, and the holes persist under spectral perturbation. [Manuscript](analysis/bebiano-determinantal-ranges-many-holes.md)
