@@ -2791,7 +2791,6 @@
 
 - **Cameron’s same-set permutoid completion problem (2004).** NP-complete with three missing points per map, polynomial with at most two. [Manuscript](combinatorics/cameron-same-set-permutoid-completion-np-complete.md)
 
-- **McMillan’s Brownian exit directions at arbitrary flat screens.** The angular cluster set is exactly a hemisphere or the whole sphere; also localizes to exits on prescribed planes and spheres. The arbitrary-domain question remains open. [Manuscript](probability/burdzy-mcmillan-flat-screen-angular-dichotomy.md)
 
 - **Exact logarithmic rarity for the Cameron–Preece primitive-root equality.** The decay exponent is asymptotic to log₂ x log₄ x / log₃ x, beyond the known zero density. [Manuscript](number-theory/cameron-preece-primitive-lambda-roots-sharp-rare-event.md)
 
@@ -2806,3 +2805,5 @@
 - **Dynamic longest-queue polling with large setups (2011 question).** In a three-queue model, the full local parameter diagram gives rational plateaus with finitely many distinct polling atoms and irrational parameters with quasiperiodic schedules and singular continuous limiting polling laws. The unrestricted dynamic classification is open. [Phase diagram](probability/boon-boxma-winands-longest-queue-complete-local-phase-diagram.md) · [Irrational proof](probability/boon-boxma-winands-longest-queue-quasiperiodic-fluid.md) · [Arbitrary phase count](probability/boon-boxma-winands-longest-queue-arbitrarily-many-atoms.md) · [Fluid reduction](probability/boon-boxma-winands-longest-queue-fluid-phase-mixture.md)
 
 - **Cameron’s derangement-word problem (2007), negative.** Two commuting generators force superpolynomial expanded word length; the sharp worst-case scale is exp(Θ((n log n)^(1/3))) over all nilpotent permutation groups, including positive words. [Manuscript](algebra/cameron-derangement-word-length-nilpotent.md)
+
+- **McMillan’s Brownian exit directions on smooth hypersurface screens.** For arbitrary closed subsets of embedded C² hypersurfaces in every dimension, the angular cluster set is exactly a tangent hemisphere or the whole sphere; this also classifies exit directions at prescribed countable smooth-surface unions. The arbitrary-domain question remains open. [Curved screens](probability/burdzy-mcmillan-curved-screen-angular-dichotomy.md) · [Flat screens and signed identity](probability/burdzy-mcmillan-flat-screen-angular-dichotomy.md)
