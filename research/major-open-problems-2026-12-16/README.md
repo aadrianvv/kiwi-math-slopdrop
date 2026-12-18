@@ -1295,3 +1295,6 @@
 - [First-order Palm genealogy in the transient lattice model](probability/aldous-branching-coalescing-lattice-palm-rates.md): same Aldous package; determines the one-to-one, pure-split and pure-merger probabilities to first order, not the full genealogy limit. Independently checked.
 
 - [Projection-width lower bound for convex quasigeodesics and sharp planar flattening](geometry/quasigeodesic-projection-width-flattening.md): independently checked sharp bound and 2w shortest-length limit for arbitrary smooth convex flattenings. Doubled polygon equality and side-level comparison are credited prior.
+
+- [Aldous–Yu shortest Euler excursion on the hypercube](probability/aldous-yu-hypercube-shortest-euler-excursion.md): independently checked Poisson(1) number of two-step excursions and exact two-point logarithmic limit. The fixed-dimensional torus conjecture is separate.
+- [B-regular Dirichlet points need not be locally B-regular](analysis/armitage-sadi-boundary-regularity-nonlocal.md): independently checked planar simply connected counterexample at one boundary point, answering Sadi's §6 converse question.
