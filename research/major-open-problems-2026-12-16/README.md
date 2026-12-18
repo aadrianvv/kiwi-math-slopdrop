@@ -2390,3 +2390,5 @@
 - [Sharp order for sums of two palindromes: matching lower](number-theory/two-palindromes-sharp-logarithmic-order-lower.md) and [upper](number-theory/zakharov-two-palindrome-sharper-upper.md), answering Zakharov’s order question in every base. The earlier prefix-tree lower bound is superseded.
 
 - [Almost-sure Hausdorff profiles and tail exponents for random hulls](geometry/schneider-random-hull-almost-sure-hausdorff.md), covering flat C² boundaries and power-law interior collars, with prior positive-curvature covering implications credited.
+
+- [Growing-prime permanent universality](probability/permanent-growing-odd-prime-universality.md), a same-package companion to the fixed-prime W10.3 result already on main; the new range is below the square-root scale.
