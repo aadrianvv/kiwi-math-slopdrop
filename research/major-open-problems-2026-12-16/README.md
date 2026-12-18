@@ -1995,3 +1995,5 @@
 - [Maz’ya’s rotational-cusp Martin boundary](analysis/mazya-martin-rotational-cusp-clock.md): direct proof of the sharp singleton-versus-sphere criterion in spherical-coordinate cusps; credits the earlier finite-integral theorem and the divergent cylindrical-graph result. No assertion about the 1977 auxiliary Green estimates or explicit kernel coefficients.
 
 - [Aldous’s Poisson-network spectral-gap stop](probability/aldous-poisson-network-spectral-gap-stopping.md): a raw count-gap threshold guarantees relative error uniformly over unknown rates, and a one-defect star proves matching minimax observation time even on known support.
+
+- [Unbalanced Balog–Szemerédi obstructions](additive-combinatorics/tao-unbalanced-balog-szemeredi-arbitrarily-slow-counterexample.md): near-complete biregular restricted sums and asymptotically maximal mixed energy, but no dense small-sum rectangle, even at arbitrarily slowly diverging imbalance. Credits Ruzsa’s construction for the older qualitative obstruction.
