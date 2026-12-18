@@ -1987,3 +1987,5 @@
 - [Dumitran–Manea Parikh semilinearity for binary square completion](theoretical-computer-science/dumitran-manea-square-completion-binary-semilinearity.md): effective semilinearity for all binary seeds, with a full coordinate orthant and effective one-dimensional sections for any alphabet. No unrestricted higher-dimensional boundary claim.
 
 - [Belardo’s signed polynomial-deck problem](graph-theory/belardo-signed-polynomial-deck-different-underlying-graphs.md): infinitely many connected signed bipartite regular pairs with identical vertex-deleted polynomial decks, different full polynomials, and nonisomorphic underlying unsigned graphs; not the unsigned reconstruction problem.
+
+- [Both unique-equality-continuation PCP questions](theoretical-computer-science/halava-harju-karhumaki-latteux-unique-equality-pcp-undecidable.md): finite and infinite correspondence stay undecidable even with at most one compatible extension at every prefix, and testing the stated UC3 promise is co-r.e.-complete; binary output, not binary tile alphabet.
