@@ -1543,3 +1543,5 @@
 - [Continuum cascade height deviations](probability/foss-konstantopoulos-continuum-cascade-deviations.md): exact upper and lower moderate tails and distinct large-deviation speeds, companion to the height law.
 - [Lutwak local transition](geometry/lutwak-affine-quermass-local-threshold.md) and [exceptional dimension-ten endpoint](geometry/lutwak-affine-quermass-dimension-ten-endpoint.md): local stability and instability only, not a global affine inequality.
 - [Irrational flat tubes](geometry/schmidt-gaidukov-irrational-flat-tube.md): a CAT(0) obstruction to distance convergence and a positive transverse phase theorem.
+
+- [Generic universal Christoffel–Darboux kernel limits](analysis/nevai-condition-generic-failure.md): on an interval, every probability is a subsequential limit at almost every point for a comeager class of measures; companion to the explicit Nevai counterexample.
