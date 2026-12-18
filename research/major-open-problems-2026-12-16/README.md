@@ -1751,3 +1751,5 @@
 - **Reznick’s planar H/M conjecture (1989).** A Minkowski strip argument proves the full dichotomy and classifies every exceptional triangle up to integral affine equivalence. There is no area or degree cutoff. [Manuscript](algebra/reznick-planar-mediated-set-dichotomy.md)
 
 - **Reznick polygon companion.** Every convex even lattice polygon with at least four extreme vertices has its whole lattice set mediated. With the triangle classification this covers all planar polygons. [Manuscript](algebra/reznick-planar-mediated-all-polygons.md)
+
+- **The Bušić–Gupta–Mairesse bipartite matching conjecture.** Both FIFO and item-uniform Random have maximal stability for arbitrary correlated i.i.d. arrival pairs, exactly at the strict Hall inequalities; stationary buffer sizes have an exponential moment. [Manuscript](probability/busic-gupta-mairesse-fifo-random-maximal-stability.md)
