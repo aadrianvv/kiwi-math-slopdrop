@@ -1985,3 +1985,5 @@
 - [The complete-intersection rate for random chords in every planar convex body](stochastic-geometry/sulanke-gates-complete-intersection-all-planar-bodies.md): an exact shape-dependent variational rate, with the disk uniquely maximizing it among all convex bodies. The old disk bounds and ordered-chain variational machinery are credited.
 
 - [Dumitran–Manea Parikh semilinearity for binary square completion](theoretical-computer-science/dumitran-manea-square-completion-binary-semilinearity.md): effective semilinearity for all binary seeds, with a full coordinate orthant and effective one-dimensional sections for any alphabet. No unrestricted higher-dimensional boundary claim.
+
+- [Belardo’s signed polynomial-deck problem](graph-theory/belardo-signed-polynomial-deck-different-underlying-graphs.md): infinitely many connected signed bipartite regular pairs with identical vertex-deleted polynomial decks, different full polynomials, and nonisomorphic underlying unsigned graphs; not the unsigned reconstruction problem.
