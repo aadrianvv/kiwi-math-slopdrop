@@ -1643,3 +1643,5 @@
 - [Sharp missing-edge asymmetry in the distinct-summands Balog–Szemerédi question](number-theory/croot-lev-asymmetric-balog-szemeredi-counterexamples.md). Quantifies the failure of the explicit subset guarantee using the credited Ruzsa coordinate mechanism.
 
 - [Fechtor–Pradines bisection envelopes have area zero](geometry/fechtor-pradines-bisection-envelope-area-zero.md). Fixed-angle limits cannot be space-filling; the winding-area and central-symmetry equality formulas also extend to rough bisection-convex Jordan domains.
+
+- [The sharp fixed-color deficit in Freiman’s restricted difference question](number-theory/freiman-restricted-difference-sharp-powers.md). Parity of short relations determines the exponent for k ≥ 5, with a matching [top-popularity construction](number-theory/freiman-stanchescu-most-represented-sums-sharp-powers.md). Prior low-color cases credited.
