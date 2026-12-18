@@ -1729,3 +1729,5 @@
 - **Melzak’s sharp edge-length inequality for prismatoids.** Unrelated parallel polygonal bases are allowed; the equal-edge right triangular prism is the unique equality case. No general polyhedron claim. [Manuscript](geometry/melzak-shortest-edge-prismatoids.md)
 
 - **A Hölder obstruction for convex Peano curves.** Convex prefixes alone force exponent at most 1/3 in the plane; progress toward, not a proof of, Paszkiewicz’s 1/4 conjecture. The 2024 existence result is credited. [Manuscript](geometry/paszkiewicz-convex-peano-holder-one-third.md)
+
+- **Daley’s 1975 departure-variance conjecture.** In stationary FCFS M/G/1, the exact Poisson variance curve forces exponential service, with only a finite mean. The proof uses a positive functional splitting equation, not a higher-moment condition. [Manuscript](probability/daley-poisson-variance-exponential-service.md)
