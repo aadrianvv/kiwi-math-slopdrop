@@ -1735,3 +1735,5 @@
 - **Klee polytope companion.** A fixed slack construction is sharp for side counts congruent to 1 or 2 mod 3 and within one dimension for multiples of three; the six-sided case is already exact. [Manuscript](geometry/klee-universal-polygon-star-sections.md)
 
 - **Melzak’s coordinate monotonicity problem.** Coordinatewise monotonicity holds in dimensions at most two and fails arbitrarily badly already for analytic positive-curvature bodies in the positive orthant of dimension three. [Manuscript](geometry/melzak-lp-minimizers-coordinate-reversals.md)
+
+- **Aldous–Fill antivoter companions.** A bottom-gap-only CLT criterion and the exact non-Gaussian mixture for the original almost-bipartite example, with the sharp degree-growth threshold in that family. [CLT](probability/aldous-fill-antivoter-spectral-central-limit.md) · [Mixture](probability/aldous-fill-antivoter-gaussian-mixture.md)
