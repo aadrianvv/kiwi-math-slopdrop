@@ -2048,3 +2048,6 @@
   - [Caravenna–Chaumont’s conditioned-to-die limit](probability/caravenna-chaumont-die-at-zero-renewal-criterion.md): positive-start sequence-wise necessity and sufficiency, with the exact atom of lifetime lost at zero if local renewal fails.
 
 - [Spink–Tseng weighted moment generation](algebraic-geometry/spink-tseng-weighted-moment-factorial-generation.md): factorial relative normalization gives a substantially smaller uniform generation bound and the sharp first-moments denominator degree. The proposed exponential bound remains open.
+
+- [Hochman’s two connected-system genericity questions](dynamics/hochman-connected-genericity-open-toral-factor.md): both negative by an open hyperbolic toral-factor obstruction.
+  - [Generic toral factors and infinite entropy](dynamics/hochman-connected-generic-toral-factors-entropy.md): dense open factor interiors, dense simultaneous powers, minimality and uniform rigidity nowhere dense, plus a zero–one law in the full connected space.
