@@ -2992,7 +2992,7 @@
 
 - **Brouwer’s nonlocal cuts in strongly regular graphs.** The 1995 superlinear question has a sharp quadratic answer for every feasible neighborhood cap, with an exact eventual minimum on its first feasible interval. [Manuscript](graphs/brouwer-strongly-regular-nonlocal-cut-quadratic.md)
 
-- **Barnard’s tangent-arc conjecture for omitted length is false.** A notched convex competitor beats every conjectured shape near the outer endpoint; a matching upper bound gives the sharp cube-root asymptotic and leading constant. The omitted-area question is separate. [Manuscript](analysis/barnard-pearce-omitted-length-sharp-endpoint.md)
+- **Barnard’s conjectured shape list is false for both omitted length and omitted area.** For length, a notched convex competitor gives the sharp cube-root asymptotic near the outer endpoint. For area, a chamfering argument rules out corners inside the test disk and leads to a separate refutation of the shape list. [Length](analysis/barnard-pearce-omitted-length-sharp-endpoint.md) · [Area](analysis/barnard-waniurski-omitted-area-no-corner.md)
 
 - **Duffy–Williamson’s Loynes-estimator rate can jump.** An explicit law gives a discontinuity at the first zero; an attained double-exponential moment threshold characterizes exactly when this happens. [Exact estimator rate](probability/duffy-williamson-loynes-rate-jump-criterion.md). The [information-limit companion](probability/duffy-meyn-loynes-no-universal-unique-zero.md) proves optimality among all universally consistent iid estimators and refutes Duffy–Meyn’s 2011 unique-zero assertion in the broad unbounded-law setting.
 
