@@ -3027,3 +3027,7 @@
 - **Roggenkamp’s torsion Grothendieck group.** Gives the Cohn-localization exact sequence and a necessary and sufficient fraction-matrix test for Kourovka 1973 Problem 4.56(a). Separates the false literal kernel equality in (b) from classical Bass abstract cancellation and proves boundary-rank sharpness. [Manuscript](algebra/roggenkamp-kourovka-torsion-grothendieck-localization.md)
 
   **Radon strengthening:** both variation probabilities can be completed compact Radon measures and the identical actual range can be convex and norm compact. [Companion proof](analysis/rodriguez-piazza-romero-pettis-counterexample-radon.md)
+
+- **Both Bondi–Whitt 1986 variability extensions fail for open networks.** Acyclic one-class FCFS examples reverse the infimum of downstream and total stationary means after changing only service variability or only renewal-gap variability; a Poisson-input service counterpart also holds. [Manuscript](probability/bondi-whitt-open-fcfs-network-variability-reversal.md)
+
+- **Ma–Minda’s intrinsic relative-density convexity.** Ambient hyperbolic convexity is necessary but not sufficient, horodisk intersections are sufficient, and all one-parameter Möbius invariant domains are classified; the unrestricted characterization remains open. [Manuscript](analysis/ma-minda-relative-density-convexity-symmetric-classification.md)
