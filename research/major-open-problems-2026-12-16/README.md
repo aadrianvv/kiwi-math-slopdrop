@@ -1592,3 +1592,5 @@
 - [Systolic cuts and fractional-index zero](geometry/venet-fractional-index-systolic-cut.md): all nonsimply connected closed Riemannian manifolds in dimensions at least three and closed orientable hyperbolic surfaces, including all fixed exponential bandwidths; weaker threshold for arbitrary surfaces.
 
 - [Lev’s modular progression-cover constant](geometry/lev-progression-cover-sharp-constant.md): exact fixed-size sharp asymptotic over all primes, a power saving for n≥4, and a Haar-lattice limit for random sets; the span/length distinction at n=2 is explicit.
+
+- [Fejes Tóth–Heppes Dido asymptotics](geometry/fejes-toth-heppes-dido-sharp-asymptotic.md): exact leading area of all bounded complementary components for each planar convex body, with a uniform linear error. The exact finite-n conjecture remains open here.
