@@ -1275,3 +1275,5 @@
 - [Finite Bessel determinant for Aldous's drift–jump stationary law](probability/aldous-drift-jump-stationary-bessel-determinant.md): exact joint formula for every finite set of particles; independently checked. Prior Poissonized representation and infinite space–time gap determinants credited.
 
 - [Every sectional intrinsic volume gives generic local recovery](geometry/gardner-central-section-intrinsic-generic.md): strengthens the near-ball perimeter result to all intrinsic volumes and an open dense class of positively curved references; global uniqueness is not claimed. Independently checked.
+
+- [Gallai path decompositions for three line-graph families](discrete/gallai-line-graph-port-decompositions.md): Euler and root-port arguments, plus a spanning equal-path factorization in the regular bipartite case; independently checked, exact historical priority for all subranges left open.
