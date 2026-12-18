@@ -1231,3 +1231,7 @@
 ### Six-point counterexamples to max-sum Tverberg matchings
 
 [Research manuscript](geometry/tverberg-max-sum-matching-counterexamples.md): in dimension at least three a unique max-sum matching of six rational points can have empty intersection even for closed diametral balls; six is minimal. In the plane six separated integer points already rule out the proposed separation-controlled positive inradius, without affecting planar qualitative intersection. Dimension one has sharp relative inradius \(1/2\). Distinguishes the max-sum question from existence of a different matching. The [power classification](geometry/tverberg-matching-universal-edge-power.md) shows that the square is the only objective guaranteeing intersection for all Euclidean dimensions, crediting the already known squared case. Independent checks passed; external review pending.
+
+### Complete Korenblum domination phase diagram for radial mixed norms
+
+[Mixed-norm theorem](analysis/korenblum-mixed-norm-complete-exponent-diagram.md) and [origin-atom case](analysis/korenblum-mixed-norm-origin-atoms.md): classifies domination for finite positive radial measures and all finite positive exponents. For standard mixed norms the principle holds exactly when both exponents are at least one; the general theorem distinguishes support holes and central atoms. Prior \(1\le p\le q\) and \(q<1\) ranges for standard weights are credited. This is qualitative domination, not the sharp classical \(A^2\) radius. Independent checks passed; external review pending.
