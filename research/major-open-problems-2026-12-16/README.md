@@ -3015,3 +3015,5 @@
 - **Aleman et al.’s Hardy paraproduct endpoint.** Question 1.3 has an affirmative answer for all (p>0), including the quasi-Banach range; the criterion is (g^{n+1}) in BMOA. [Manuscript](analysis/aleman-et-al-hardys-paraproduct-question-1-3.md)
 
 - **Exact idle and high-staffing delay exponents in the general-service Halfin–Whitt regime.** Answers the Gaussian exponent equality questions in Goldberg (2016), under the Aghajani–Ramanan stationary-limit conditions and with the many-server limit taken first. [Manuscript](probability/goldberg-halfin-whitt-idle-delay-exact-gaussian-exponents.md)
+
+- **Exact Gehring–Hayman criterion for reflection doubles.** For Denjoy domains and any planar reflection double with one simply connected side, all endpoint pairs reduce to mirror endpoints, and hence to one-point nearest-wall projection in the developed tile. Includes periodic positive and bounded uniformly perfect negative examples; the general nonsimply connected problem is not asserted. [Manuscript](analysis/herron-gehring-hayman-denjoy-mirror-criterion.md)
