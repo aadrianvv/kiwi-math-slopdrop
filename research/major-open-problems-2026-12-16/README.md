@@ -2131,3 +2131,6 @@
 
 
 - [Werner’s Gaussian affine-surface-area maximizer](convex-geometry/werner-gaussian-affine-surface-area.md): the unique maximizer over all convex bodies is the centered ball of squared radius d(d−1)/(d+1). The clipping and scalar calibration also cover the specified stretched-exponential weights, not ordinary Gaussian perimeter.
+
+- [Sharp multiplier growth for every nonconstant smooth homogeneous phase](harmonic-analysis/bulj-all-homogeneous-phases-joint-growth.md): answers both closing questions of Bulj (2024). An affine gradient-fiber argument forces a nondegenerate Hessian somewhere; a spatial-shell test yields simultaneous sharp dependence on time and p without any Morse hypothesis.
+  - [Pointwise kernel asymptotics for the Riesz group](harmonic-analysis/riesz-group-joint-sharp-norms-all-dimensions.md): a separate homogeneous stationary-phase calculation gives a sharp far-tail asymptotic and recovers the joint bounds. The known fixed-p lower bound already implies the weak endpoint rate by interpolation.
