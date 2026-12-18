@@ -2846,3 +2846,5 @@
 - **Kolountzakis–Lev tiling rigidity for Fourier quasicrystals.** A unit-mass Fourier quasicrystal on the line admits a nonzero integrable tile of finite cozero measure exactly when it is a finite disjoint union of complete arithmetic progressions. The unrestricted tiling question remains open. [Manuscript](analysis/kolountzakis-lev-finite-measure-quasicrystal-tiling-rigidity.md)
 
 - **Logarithmic heat on the interval, exact interior residues.** Determines all actual interior poles and signs, proves the remaining two nonvanishing clauses of Rosenzweig–Stanfill Open Problem 1.6 under their Taylor convention, and corrects the missing odd residue term. Same package as the endpoint result; the known even-index cancellation is credited. [Manuscript](analysis/mazya-logarithmic-heat-interior-legendre-residues.md)
+
+- **Quantitative companion on tame functionals.** The quotient of L∞ by generalized tame functionals contains a norm-one-complemented isometric ℓ∞ for every infinite locally compact group, including compact groups. Glasner’s prior precompactness equivalence is credited. [Manuscript](analysis/komisarchik-tame-functionals-large-quotients.md)
