@@ -1823,3 +1823,5 @@
 - [Exponential high-dimensional PWIT coupling for stable Poisson matching](probability/hmp-stable-matching-exponential-pwit-coupling.md): adaptive exploration strengthens the sublogarithmic volume window to an exponential one; includes two-colour minority and balanced censoring consequences, not a fixed-dimensional tail law.
 
 - [Nowhere-zero selections for separable Banach targets in Michael's problem](topology/michael-nowhere-zero-constant-codimension.md): fixed finite common codimension on arbitrary paracompact Hausdorff bases, with pointwise approximation; no nonseparable or varying-codimension claim.
+
+- [Exact sharp decreasing bound in Aldous's Cayley Metropolis problem](probability/aldous-cayley-metropolis-sharp-decreasing-envelope.md): the last item from 2009, with the exact envelope over all degrees and parameters from the tree gap and high-girth Cayley sharpness; prior negative answers to the first two items credited.
