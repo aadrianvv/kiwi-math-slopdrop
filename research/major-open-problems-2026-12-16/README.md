@@ -3133,3 +3133,5 @@
 - **Global normalized intersection-body iteration for symmetric convex bodies.** In fixed coordinates the even and odd iterates converge to a polar pair of ellipsoids, with an attained sharp leading-mode rate. This answers the convex convergence case of Zvavitch’s 2010 question; all-star critical convergence is not claimed. [Manuscript](geometry/fish-nazarov-ryabogin-zvavitch-intersection-body-global-convex-attractor.md)
 
 - **Lassak’s specific 1991 clipped center fails.** The cross-polytope is exactly √n away for every n≥26 despite the separate existence of better centers. The obstruction extends to exponentially many shallow cut caps. [Manuscript](geometry/lassak-clipped-ball-cross-polytope-obstruction.md)
+
+- **Global lower-order intersection-body convergence.** For every integer 1≤i≤n−2, all positive star bodies, and even nonzero nonnegative L^(i+1) data, converge after normalization to the ball with eventual smooth convergence and an attained signed degree-two leading mode. Lin–Xiong’s two-cycle rigidity is credited. [Manuscript](geometry/lin-xiong-lower-intersection-bodies-global-star-attractor.md)
