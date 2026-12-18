@@ -3059,3 +3059,5 @@
   **Simultaneous realization theorem:** up to the canonical isometric embedding on even coordinates, every compatible nonempty bounded closed star-shaped norm-limit set inside a bounded closed convex weak-limit set is realized by one bounded Borel map into c₀. [Companion proof](analysis/kadets-c0-realization-of-norm-weak-pairs.md)
 
   **Historical source:** Kadets explicitly posed the two c₀ questions in [1988, printed p. 46](https://www.mathnet.ru/eng/ivm8015), before the 1997 book. His earlier weak-convexity theorem is credited in both manuscripts.
+
+  **Generic all-dimensional upgrade:** the sharp Dirichlet exponent for generic simple convex polytopes is determined by the first signed support circuit that changes the normal fan. Explicit circuit formulas and a one-sign local hinge prove noncancellation; nongeneric ties and Neumann are not asserted. [Companion proof](analysis/mardby-rowlett-generic-polytope-first-circuit-sharp-heat-rate.md)
