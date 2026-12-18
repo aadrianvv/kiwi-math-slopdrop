@@ -3112,3 +3112,5 @@
 - **Lassak’s widest quadrilateral in a disk.** The conjectured kite achieves the sharp bound, with an exact description of the cyclic optimizers. [Manuscript](geometry/lassak-widest-quadrilateral-in-disk.md)
 
 - **Miyoshi–Rolski’s converses for supermodular regularity.** A strictly positive, reversible four-state Markov chain answers both converses negatively; its continuous-time version fails stochastic monotonicity at every positive time. [Manuscript](probability/miyoshi-rolski-supermodular-regularity-converse-counterexample.md)
+
+- **Cameron’s partial-isomorphism inequality fails in the reverse direction.** Explicit finite nonabelian groups have exponentially fewer partial isomorphisms than endomorphisms, answering the 2025 strict-sign question. The older equality classification remains open. [Manuscript](algebra/cameron-partial-isomorphism-endomorphism-reverse-gap.md)
