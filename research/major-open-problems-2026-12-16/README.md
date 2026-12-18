@@ -2856,3 +2856,6 @@
 - **Exact farthest-point cardinalities under analytic positive curvature.** Every finite number is realized from one source on a positively curved analytic convex hypersurface, with at least d+1 minimizing paths to each farthest point. Same geometric package as the open-family theorem. [Manuscript](geometry/zamfirescu-analytic-convex-exact-farthest-cardinality.md)
 
 - **Megrelishvili’s 2007 Hilbert factor question.** A compact metrizable weak Hilbert orbit of the integers has a countable binary factor with no equivariant weak Hilbert embedding. The obstruction uses the same forward and inverse times. [Manuscript](dynamics/megrelishvili-hilbert-factors-riesz-counterexample.md)
+
+- **Pass-and-swap queues under arbitrary exogenous graph paths.** The product-form stationary version survives non-Markov modulation; conditional open departure laws and the persistent closed placement classes are identified separately. [Manuscript](probability/dorsman-gardner-pass-swap-arbitrary-environment.md)
+- **A randomized universal sweep outside the deterministic mixture class.** An odd parity on six adjacent-switch constraints gives the first three-letter obstruction. Same package as the universal routing characterization. [Manuscript](probability/comte-dorsman-gardner-randomized-sweeps-nonmixture.md)
