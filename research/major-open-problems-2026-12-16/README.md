@@ -1277,3 +1277,5 @@
 - [Every sectional intrinsic volume gives generic local recovery](geometry/gardner-central-section-intrinsic-generic.md): strengthens the near-ball perimeter result to all intrinsic volumes and an open dense class of positively curved references; global uniqueness is not claimed. Independently checked.
 
 - [Gallai path decompositions for three line-graph families](discrete/gallai-line-graph-port-decompositions.md): Euler and root-port arguments, plus a spanning equal-path factorization in the regular bipartite case; independently checked, exact historical priority for all subranges left open.
+
+- [Rectangular random assignment: finite-size correction and local optimal law](probability/random-assignment-rectangular-finite-size.md): same package as the square theorem; independently checked two-type tree uniqueness, selected-cost distribution and law-dependent correction at every fixed aspect ratio in (0,1).
