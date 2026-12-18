@@ -2581,3 +2581,5 @@
 - **Quantitative derangements with bounded subnormal defect.** A sharp orbitwise fixer estimate extends Spiga’s bounded-class threshold from normal Sylow subgroups to nonnormal ones; the unrestricted Isbell conjecture is not claimed. [Manuscript](algebra/isbell-subnormal-defect-derangement-bound.md)
 
 - **Exact Hausdorff error for deterministic grids of Brownian hulls.** The contact-set logarithmic dimension controls a sharp iterated-logarithm loss and explicit leading constant for motion and bridges. [Companion proof](probability/brownian-convex-hull-grid-sharp-hausdorff.md)
+
+- **Olarte–Santos–Spreer–Stump’s cross-polytope dual-pair conjecture.** The auxiliary structural conjecture fails already in dimension two, and on flag spheres in every dimension at least three. This does not refute pure-EKR. [Manuscript](topology/olarte-dual-pairs-flag-cross-polytope-counterexamples.md)
