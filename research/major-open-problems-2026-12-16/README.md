@@ -2555,3 +2555,5 @@
 - **Wang Open Problem 6, all finite-mean failure indices.** A centered planar counterexample for each (n\ge3), with projected zero-sum couplings, using a broken-antipodal spectral support. [Companion proof](probability/wang-projection-mixability-integrable-stable-all-orders.md)
 
 - **Denser flag surfaces at all orders and genera.** Improves the Seress–Szabó subpower loss for graphs with cycle neighborhoods and constructs flag triangulations at every prescribed Euler genus. [Manuscript](topology/seress-szabo-dense-flag-surfaces-all-genus.md)
+
+- **Vuksanović–Hildebrand’s full comparison arrays.** The realizability volume has sharp leading log rate −(n²/2) log n, in contrast with a random cycle being realizable with probability tending to one. [Manuscript](probability/vuksanovic-hildebrand-full-array-log-volume.md)
