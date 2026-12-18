@@ -2164,3 +2164,5 @@
 - [Scalar cube tests for Maz’ya’s directional Sobolev multiplier](pde/mazya-directional-sobolev-multiplier-t1.md): answers Problem 60 for arbitrary coefficients and locally finite measures. A single heat-regularized cube test is necessary and sufficient, using the classical nonhomogeneous T1 theorem; Morrey growth alone is insufficient.
 
 - [Three basis exchanges recover a typical finite-field matroid](matroids/oxley-representable-matroid-count-local-recovery.md): radius two leaves exactly φ(q−1)/[F_q:F_p] labeled possibilities, and radius three removes the ambiguity. The older-results implication for Oxley’s counting asymptotic is credited; the local reconstruction is the new result.
+
+- [Which stationary Feller processes have the sampling property?](probability/pemantle-peres-pitman-yor-feller-sampling-classification.md): answers the compact-state strongly continuous stationary Markov part of Pemantle–Peres–Pitman–Yor Question 1.1. On each ergodic support the only possibilities are constant-rate independent Poisson refresh or a singleton. The unrestricted non-Markov question is not asserted.
