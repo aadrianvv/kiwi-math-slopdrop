@@ -1163,3 +1163,7 @@
 ### Sharp boundary representations for distributional Bergman Toeplitz symbols
 
 [Research manuscript](analysis/ptv-bergman-toeplitz-sharp-boundary-representation.md): answers Perälä–Taskinen–Virtanen Problems 8 and 9 (2011). Vanishing of the Berezin transform does not force vanishing coefficients at the original order, but one extra derivative always suffices and gives continuous normalized coefficients. It also identifies the exact boundary trace and compactness/Fredholm consequences. Earlier integrable-symbol compactness and Problem 1 progress are credited. Independent proof check passed; external review pending.
+
+### Exact large-field Erdős–Ko–Rado theorem for odd-rank Hermitian polar spaces
+
+[Research manuscript](finite-geometry/hermitian-polar-ekr-large-fields.md): for each fixed odd rank \(m\ge7\) and all sufficiently large finite fields, the largest intersecting generator families are exactly point-stars; non-star families are smaller by a power of the field parameter. In rank five the method gives the sharp order but not exact extremizers. The proof passes from a bounded-degree polynomial closure to sharp tangent-space matrix-rank rigidity and then the full polar space. Independent proof check passed; external review pending.
