@@ -1501,6 +1501,7 @@
 - [Busemann–Petty self-area near ellipsoids](geometry/busemann-petty-self-area-local-dimension-transition.md): the ball is a saddle in three dimensions; ellipsoids are strict local minima in every higher dimension with a sharp Banach–Mazur stability exponent.
 
 - [Foss’s half-loaded two-server waiting tail](probability/foss-half-loaded-queue-exact-stable-tail.md): the exact stable-path constant for all regularly varying service tails of index between one and two, with Poisson arrivals.
+  - [Finite-variance companion](probability/foss-half-loaded-queue-exact-two-mechanism-tail.md): both large-delay mechanisms have exact constants for every regularly varying service tail of index greater than two.
 
 - [Full-dimensional bounded lacunary bases](analysis/nicolau-lacunary-bounded-parameter-full-dimension.md): for each point and finite centered Lipschitz family, there are full-dimensional sets of bases giving bounded sums; this reverses the fixed-base quantifier.
 
