@@ -1199,3 +1199,7 @@
 ### A common high-dimensional constant for open and closed sphere-inspection curves
 
 [Research manuscript](geometry/sphere-inspection-common-high-dimensional-asymptotic.md): the optimal length divided by \(d^{3/2}\) converges to one common constant for open and closed curves, with or without an exterior constraint. Gives exact variational descriptions and explicit bounds \(2/\sqrt3\le c_*<2.464\); does not evaluate \(c_*\). Nazarov's previous order bound and earlier low-dimensional solutions are credited. Independent checks passed; external review pending.
+
+### Exact exponential dimensional growth of uncentered Euclidean maximal norms
+
+[Research manuscript](analysis/uncentered-maximal-sharp-dimensional-rate.md): proves the matching upper exponential base for ordinary uncentered \(L^p\) maximal norms and determines the exact base at every fixed aperture and \(1<p<\infty\). One ball indicator already attains the exponential rate in weak norm. The matching 1997 lower base for ordinary aperture is credited. No multiplicative asymptotic or weak-\((1,1)\) claim. Independent checks passed; external review pending.
