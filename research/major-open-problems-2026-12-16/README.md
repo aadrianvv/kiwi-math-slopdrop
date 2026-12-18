@@ -1302,3 +1302,6 @@
 - [Local limits of Euler successor fields and the torus bounded-versus-diverging law](probability/aldous-yu-euler-successor-local-limits.md): independently checked harmonic-Dirichlet boundary criterion and joint excursion limit with infinity allowed. The torus mesoscopic and volume-scale conjectures remain open.
 
 - [Caputo’s spectral-gap conjecture for hyperedges of codimension at most two](discrete/aldous-caputo-hypergraph-codimension-two.md): independently checked arbitrary-weight theorem for n≥7; earlier small cases and codimension one credited. Not unrestricted.
+
+- [Shortest Euler excursions in arbitrary bounded-factor Cartesian products](probability/aldous-yu-cartesian-shortest-euler-excursion.md): same Euler package; independently checked two-atom logarithmic law beyond cubes and regular graphs.
+- [Sharp coherent two-forecast disagreement at a prescribed prior](probability/burdzy-pitman-fixed-prior-disagreement.md): answers Burdzy–Pitman’s published Problem 5.3, with an explicit all-prior formula and finite optimizers. Independently checked, previous unconstrained-prior bound credited.
