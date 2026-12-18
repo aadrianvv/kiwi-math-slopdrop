@@ -1195,3 +1195,7 @@
 ### Aldous's whole-space Poisson coloring has compact fractal territories
 
 [Research manuscript](probability/aldous-poisson-coloring-whole-space.md): with infinitely many seed colors in the whole-space model, proves compact regular-closed territories, local finiteness, seed interiors, null boundaries with strict uniform dimension bounds, and almost-sure Hausdorff and empirical convergence. The localization and guard argument answers Aldous's literal Conjecture 3 and his nearby seed-interior and local-finiteness questions; earlier bounded-domain two-color results and their defense/fractal tools are credited. Independent checks passed; external review pending.
+
+### A common high-dimensional constant for open and closed sphere-inspection curves
+
+[Research manuscript](geometry/sphere-inspection-common-high-dimensional-asymptotic.md): the optimal length divided by \(d^{3/2}\) converges to one common constant for open and closed curves, with or without an exterior constraint. Gives exact variational descriptions and explicit bounds \(2/\sqrt3\le c_*<2.464\); does not evaluate \(c_*\). Nazarov's previous order bound and earlier low-dimensional solutions are credited. Independent checks passed; external review pending.
