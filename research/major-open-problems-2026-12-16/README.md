@@ -2579,3 +2579,5 @@
 - **The size of Brownian convex-hull contact sets.** For motion and bridge, time and spatial contact sets have exact logarithmic Hausdorff and covering dimension d−1, with the same local exponent for angular pushforwards. [Manuscript](probability/brownian-convex-hull-contact-logarithmic-dimension.md)
 
 - **Quantitative derangements with bounded subnormal defect.** A sharp orbitwise fixer estimate extends Spiga’s bounded-class threshold from normal Sylow subgroups to nonnormal ones; the unrestricted Isbell conjecture is not claimed. [Manuscript](algebra/isbell-subnormal-defect-derangement-bound.md)
+
+- **Exact Hausdorff error for deterministic grids of Brownian hulls.** The contact-set logarithmic dimension controls a sharp iterated-logarithm loss and explicit leading constant for motion and bridges. [Companion proof](probability/brownian-convex-hull-grid-sharp-hausdorff.md)
