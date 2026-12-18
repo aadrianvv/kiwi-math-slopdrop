@@ -2216,3 +2216,5 @@
 - [High-p elliptic coercivity via translation-limit jets](pde/mazya-elliptic-coercivity-chabauty-jet-criterion.md): for arbitrary open domains and scalar constant-coefficient elliptic operators, coercivity at p>d is equivalent to absence of a bounded entire solution whose full lower jet vanishes on a limiting hole set. A sharp Helmholtz example separates this criterion from low p; no unrestricted L² claim.
 
 - [Major’s nonextremal singleton question](probability/major-nonextremal-singletons-cut-renewal.md): the exact cut-renewal law gives probability asymptotic to 4/log n and an exponential conditional limit. Major’s bridge constant is prior; the almost-sure limsup constant is not claimed.
+
+- [Sharp persistence under polynomial spectral vanishing](probability/gaussian-persistence-polynomial-vanishing-spectrum.md): matches the continuous-space power-law log-persistence order in every fixed dimension under polynomial low- and high-frequency assumptions, and gives the exact leading n log n coefficient in the lattice case. Fractional Brownian increments are treated by a separate determinant argument; no exact continuous coefficient is claimed.
