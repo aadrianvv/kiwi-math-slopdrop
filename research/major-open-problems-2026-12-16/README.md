@@ -2239,3 +2239,5 @@
 - [Alfonseca's convex-kernel question for intersection bodies](geometry/alfonseca-intersection-body-prescribed-kernel.md): every prescribed symmetric visibility kernel occurs with a nonconvex intersection body; under the separate convex-hull interpretation, the exact condition is density of extreme points in the boundary.
 
 - [Robins's planar coset-partition conjecture for mixed-prime periods](discrete/robins-planar-lattice-tiling-two-prime-periods.md): repetition when the largest exponent is a prime power times a distinct prime, plus a primitive-character criterion without a fixed number of primes. The unrestricted conjecture remains open.
+
+- [Aldous's Brownian CRT cover-and-return constant](probability/aldous-crt-cover-return-corrected-constant.md): the expectation is four, not six, times the square root of two pi, a negative resolution of the 1991 conjecture with the correct value. Cover without return is a different quantity.
