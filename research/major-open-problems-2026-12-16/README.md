@@ -3158,3 +3158,5 @@
 - **Critical random-walk distance on the Erdős–Rényi giant.** A uniform O(log log n) comparison with clipped Galton–Watson depth yields a clipped Gaussian profile in the √log n window, also graph-conditionally for a random giant start. The earlier first-order problem is credited to BLPS. [Manuscript](probability/berestycki-durrett-er-giant-critical-distance-profile.md)
 
 - **Mixed Gaussian trace-class point spectrum.** At mixed stable–critical drift, the open left half-plane is point spectrum exactly when the critical block is semisimple; a critical Jordan block leaves no trace-class eigenvalues. Fagnola–Li’s prior full and approximate spectra are credited. [Manuscript](analysis/fagnola-li-mixed-critical-trace-class-point-spectrum.md)
+
+- **Exact minimum of strictly antipodal pairs near a simplex.** With d+ℓ+1 vertices and d≥40ℓ² the exact minimum is binomial(d+1,2)+ℓ; every minimizer contains a full simplex clique, with a tree after contraction. The full open point-count strip is not claimed. [Manuscript](geometry/makai-martini-near-simplex-strict-antipodal-pair-minimum.md)
