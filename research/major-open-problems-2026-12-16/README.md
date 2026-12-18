@@ -3121,3 +3121,5 @@
 - **Miyoshi–Rolski alternating-renewal companion.** Completely monotone positive finite-mean duration laws suffice for supermodular gap regularity, but are not necessary, even for equal on/off laws. The full characterization is open. [Manuscript](probability/miyoshi-rolski-alternating-renewal-supermodular-regularity.md)
 
 - **Representable one-element extensions of graphic cliques.** A positive-characteristic rank census has a phase change in its leading exponent; over one fixed field the asymptotic count is instead the codimension-a Gaussian binomial. The stronger characteristic-zero profile is credited to Odlyzko. [Manuscript](algebra/nelson-redlin-van-der-pol-representable-clique-extensions.md)
+
+- **Tarzi’s random-graph question.** A Rado graph has logspace adjacency on binary labels, but no provably total uniform bound on extension witnesses in the chosen sound effective arithmetic. Its true uniform extension statement is unprovable there. [Manuscript](combinatorics/cameron-tarzi-rado-logspace-unprovable-witnesses.md)
