@@ -1281,3 +1281,5 @@
 - [Rectangular random assignment: finite-size correction and local optimal law](probability/random-assignment-rectangular-finite-size.md): same package as the square theorem; independently checked two-type tree uniqueness, selected-cost distribution and law-dependent correction at every fixed aspect ratio in (0,1).
 
 - [Random assignment: one expansion at all aspect ratios](probability/random-assignment-all-aspect-correction.md): same package; arbitrary thin or nearly balanced matrices and edge-dependent quadratic costs with a common slope, assuming only finite first moments. Independently checked.
+
+- [All-palette transitive coloring enumeration and random-poset collision](discrete/transitive-colorings-exact-inverse-and-poset-collisions.md): exact inverse series, sharp fixed-palette asymptotics and Aldous–Brightwell's 2001 collision subproblem. Independently checked. The older almost-maximal case is credited to its posted proof.
