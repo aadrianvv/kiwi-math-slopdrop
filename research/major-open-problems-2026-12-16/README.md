@@ -1617,3 +1617,5 @@
 - [Konyagin–Lev’s sharp Freiman compression for n ≥ 64](number-theory/konyagin-lev-optimal-eventual-freiman-interval.md). All sets and every Freiman rank fit the optimal interval [0, 2^(n−2)] at large cardinality; the original finite range 7–63 is not claimed.
 
 - [A finite determinant for Aldous’s drift–jump stationary thresholds](probability/aldous-drift-jump-stationary-finite-determinant.md). Computes every mixed threshold directly from the previously identified Poisson stationary law.
+
+- [The unrestricted Fejes Tóth–Heppes Dido formula for all sufficiently large n](geometry/fejes-toth-heppes-dido-eventual-full.md). Exact finite value for arbitrary planar bodies and overlaps beyond an absolute threshold; equality requires a triangle. The threshold is not effective and the remaining smaller n are not claimed.
