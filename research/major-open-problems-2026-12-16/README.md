@@ -2916,3 +2916,5 @@
 
 - **Entropy of the perimeter-bounded metric polytope.** Exact rate log 3, independent uniform finite-coordinate limits, and a subleading lower bound. [Manuscript](geometry/avis-devroye-deza-metric-polytope-volume-entropy.md)
 - **A nilpotent-radical case of Passman's twisted-algebra question.** Simplicity excludes nonsolvable groups with nilpotent solvable radical over arbitrary fields. [Manuscript](algebra/passman-simple-twisted-group-algebras-normal-sylow-radical.md)
+
+- **Fixed-degree Aldous–Fill 7.10 counterexample.** Explicit simple vertex-transitive degree-14 graphs retain a signed Fourier bias for the last new vertex from a fixed start. Same problem as the clique-cycle result. [Manuscript](probability/aldous-fill-last-vertex-bounded-degree-counterexample.md)
