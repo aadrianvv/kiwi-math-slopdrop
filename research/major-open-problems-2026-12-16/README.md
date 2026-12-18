@@ -1878,3 +1878,5 @@
 
 
 - [Petersen’s forward and backward symbol-count tails](dynamics/petersen-symbol-count-tail-hidden-markov-phase.md): exact observable phase classification in every countable positive recurrent hidden Markov chain; tail equality fails even for a visible primitive chain.
+
+- [Cameron–Cioabă’s random graph partition-index question](combinatorics/cameron-cioaba-rare-partition-index.md): almost all labeled and unlabeled graphs have index one, with a sharp rare-event law for each fixed least prime divisor and an exact prime-order classification.
