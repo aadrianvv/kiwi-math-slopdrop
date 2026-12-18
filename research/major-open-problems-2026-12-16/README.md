@@ -2509,3 +2509,6 @@
 - [Lyons's complete Fourier determinantal coupling question](probability/lyons-fourier-complete-determinantal-coupling-counterexample.md): the literal published §11 question is negative already on Z/9 and every group with that quotient, using only pair marginals and a sharp signed grid inequality. A full elementary proof and a separate exact integer replay are provided. The two-summand §10 question is not addressed.
 
 - [Noisy tug-of-war at the exact critical angle](probability/deblassie-smits-tug-of-war-noisy-critical-endpoint.md): infinite mean against every opponent for a single deterministic policy at the finite-p endpoint.
+
+- [A unit-edge additive model for proper geodesic spaces](geometry/kozma-additive-rough-isometry-locally-finite-graphs.md): the unbounded-degree Kozma question admits additive (1+ε), with an ε-dense image.
+- [Legendre fixed points with compact cosquare](analysis/iusem-reem-reich-orthogonal-congruence-legendre-fixed-points.md): exact existence and uniqueness for the orthogonal-congruence class.
