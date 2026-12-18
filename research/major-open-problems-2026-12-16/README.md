@@ -1477,3 +1477,5 @@
 - [A conservative weighted Laplacian with infinite deficiency indices](analysis/mazya-weighted-laplacian-infinite-deficiency.md): smooth counterexample to the capacity sufficiency in Maz’ya Problem 30, with a radial criterion; the unrestricted sharp criterion is open here.
 
 - [Riesz projection norms at large dimension](analysis/riesz-projection-logarithmic-dimension-growth.md): exact exponential growth for all fixed output exponents below two; the critical exponent tends to two.
+
+- [Stationary heavy traffic for the input-queued switch](probability/input-queued-switch-stationary-heavy-traffic.md): stationary MaxWeight convergence to normal reflected Brownian motion, with the original joint queue-length law unconditional in the isotropic case.
