@@ -3119,3 +3119,5 @@
 - **Sharp exponent of the Cameron reverse gap.** The evaluation groups have base-p logarithms 6b²+O(b) for endomorphisms and 9b²/2+O(b) for partial isomorphisms. Same package, now with both exponents matching. [Manuscript](algebra/cameron-partial-isomorphism-exact-reverse-exponent.md)
 
 - **Miyoshi–Rolski alternating-renewal companion.** Completely monotone positive finite-mean duration laws suffice for supermodular gap regularity, but are not necessary, even for equal on/off laws. The full characterization is open. [Manuscript](probability/miyoshi-rolski-alternating-renewal-supermodular-regularity.md)
+
+- **Representable one-element extensions of graphic cliques.** A positive-characteristic rank census has a phase change in its leading exponent; over one fixed field the asymptotic count is instead the codimension-a Gaussian binomial. The stronger characteristic-zero profile is credited to Odlyzko. [Manuscript](algebra/nelson-redlin-van-der-pol-representable-clique-extensions.md)
