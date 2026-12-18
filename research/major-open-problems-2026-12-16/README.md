@@ -1494,3 +1494,5 @@
 - [Nonmonotone MaxWeight delay](probability/shah-wischik-maxweight-power-delay-nonmonotonicity.md): an exact stationary 3×3 finite-load counterexample; not an independent-packet or heavy-traffic assertion.
 
 - [Sharp hitting and Hölder exponents for acute simplicial cones](probability/equicorrelated-orthant-hitting-simplex-holder.md): the exact all-dimensional asymptotic for every fixed positive equicorrelation; [cube cross-reference](probability/mazya-cube-holder-p10d-corollary.md) derives Maz’ya’s cube asymptotic from existing P10d, not a separately ranked result.
+
+- [Zudilin’s alternating polynomials](analysis/zudilin-alternating-polynomials-negative-zeros.md): all roots of both alternating families are simple and nonpositive, with exact odd-cube brackets and a cubic limiting law.
