@@ -3004,4 +3004,6 @@
 
 - **Prior corollary, unranked: Gehring–Hayman after one puncture.** A direct alternate proof is preserved; the stated universal once-punctured case also follows from known quantitative theorems. [Proof and priority note](analysis/herron-gehring-hayman-once-punctured-domains.md)
 
-- **Dai–He’s stationary QED left tail.** The exact logarithmic Gaussian coefficient is derived for all phase-type service without abandonment and below the hazard bound with abandonment; equal first two service moments do not determine it. [Manuscript](probability/dai-he-phase-type-qed-exact-left-tail.md)
+- **Dai–He’s stationary QED left tail.** The exact logarithmic Gaussian coefficient is derived for all phase-type service without abandonment and below the hazard bound with abandonment; equal first two service moments do not determine it. [Left tail](probability/dai-he-phase-type-qed-exact-left-tail.md). The [right-tail companion](probability/mukherjee-li-goldberg-phase-type-qed-exact-right-tail.md) proves the requested phase-type extension in the positive-kernel range, with stationary-interchange scope made explicit.
+
+- **Kalenda–Pfitzner–Špurný’s u-summand question.** The sharp constant is 1/2 for all u-summands, obtained by an orbit-diameter bound for bidual isometries fixing the original space. [Manuscript](analysis/kalenda-pfitzner-spurny-u-summand-quantitative-completeness.md)
