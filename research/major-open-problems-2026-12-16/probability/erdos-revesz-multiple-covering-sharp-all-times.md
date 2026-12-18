@@ -1,4 +1,4 @@
-# The sharp all-times rate for multiple covering of a random-walk range
+# An independent proof of the known sharp all-times multiple-covering rate
 
 Let \(S\) be simple symmetric random walk on \(\mathbb Z\) from \(0\), \(L_n(x)=\#\{0\le j\le n:S_j=x\}\), and \(J_n=\min_{x:L_n(x)>0}L_n(x)\). Then
 \[
@@ -8,7 +8,7 @@ Let \(S\) be simple symmetric random walk on \(\mathbb Z\) from \(0\), \(L_n(x)=
 \]
 This is strictly larger than the companion constant \(1/(2\log 2)\) at successive returns to the origin. The mechanism is that a long, still-unfinished excursion can search for many records relative to a high new baseline, while the opposite side remains fixed.
 
-**Scope and priority.** [Erdős–Révész 1987, §2.4 Problem 12](https://renyi.hu/~p_erdos/1987-26.pdf#page=4) asks for infinitely many multiple-cover times for each fixed multiplicity. [Tóth, *Multiple covering of the range of a random walk on Z*, Studia Sci. Math. Hungar. 31 (1996), 355–359](https://research-information.bris.ac.uk/en/publications/multiple-covering-of-the-range-of-a-random-walk-on-z/) already answered that qualitatively, as recorded in [Shi–Tóth, §4.1](https://arxiv.org/pdf/math/0006173#page=11). The new candidate is the exact quantitative limsup and its separation from the return-time constant. The [author’s publication archive](https://math.bme.hu/~balint/elemek/tbpubl.htm) says the 1996 electronic paper is unavailable; the full five pages were not verified directly. A bounded targeted search found no matching quantitative constant. No new qualitative-solution claim is made.
+**Scope and priority.** [Erdős–Révész 1987, §2.4 Problem 12](https://renyi.hu/~p_erdos/1987-26.pdf#page=4) asks for infinitely many multiple-cover times for each fixed multiplicity. [Tóth, *Multiple covering of the range of a random walk on Z*, Studia Sci. Math. Hungar. 31 (1996), 355–359](https://research-information.bris.ac.uk/en/publications/multiple-covering-of-the-range-of-a-random-walk-on-z/) already answered that qualitatively, as recorded in [Shi–Tóth, §4.1](https://arxiv.org/pdf/math/0006173#page=11). The exact unrestricted-time rate (1) is also prior: [Feng–Hao, *Exact Limsup Growth of Rarely Visited Sites for One-Dimensional Simple Random Walk*, Theorem 1.1 (September 2025)](https://arxiv.org/abs/2509.19809) proves the same statement. This manuscript is an independent proof and is not counted as a new theorem. The companion return-time restriction gives the distinct constant \(1/(2\log 2)\); no matching result for that specific restriction was identified.
 
 ## 1. Excursion estimates and the unrestricted upper bound
 
