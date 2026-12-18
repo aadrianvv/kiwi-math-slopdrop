@@ -2515,3 +2515,7 @@
 
 - [All torsion orders in intermediate cubical determinantal forests](probability/lyons-cubical-determinantal-forests-universal-torsion.md): local fixtures survive every exterior completion and give countably many independent copies of every finite cyclic group, including in compactified Čech cohomology.
 - [The sharp analytic-semigroup inverse-norm exponent](analysis/semigroup-inverse-norm-sharp-analytic-angle.md): the sector angle determines the logarithmic power, matched by fractional Volterra operators.
+
+- [A polylogarithmic bound for Kingman's inverse-norm problem](analysis/kingman-markov-inverse-cubic-log-bound.md): an all-order estimate replaces prior quadratic dependence on the inverse norm by a cubic logarithm.
+- [Sharp minimax duration powers in tug-of-war wedges](probability/deblassie-smits-tug-of-war-minimax-duration-tail.md): two-sided power exponents for both original fixed-step games, every aperture.
+- [All automorphisms of the standard Young-tableau tree](algebra/worley-young-tableau-tree-sibling-rigidity.md): unconditional sibling rigidity, closing Worley's corrected automorphism question; global rank-census injectivity remains open.
