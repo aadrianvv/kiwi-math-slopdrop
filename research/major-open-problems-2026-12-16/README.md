@@ -1952,6 +1952,7 @@
 - [The system printed in Maz’ya's Problem 53](analysis/mazya-printed-frehse-system-isolated-singularities.md): a distinct finite-energy isolated singularity and smoothness for every locally bounded finite-energy weak solution. This is the displayed radial-target system, not the distinct original Frehse system.
 
 - [Pemantle–Peres stochastic domination of finite trees](probability/pemantle-peres-finite-tree-domination-linear-program.md): an exact recursive rational polyhedral test at every height, with finite rational iid target witnesses whenever domination fails.
+  - [Polynomial-size fractional parent transport](probability/pemantle-peres-finite-tree-domination-fractional-transport.md): a single transport LP of quadratic size in the two tree sizes, with no bound on finite height.
 
 - [Liggett's mean-zero exclusion question in the finite-range plane](probability/liggett-mean-zero-planar-exclusion-stationary.md): every stationary law is a mixture of homogeneous Bernoulli products, without assuming symmetry or translation invariance; higher dimensions and infinite range are not asserted.
 
