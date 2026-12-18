@@ -2160,3 +2160,5 @@
 
 - [Recovering planar Brownian motion’s occupation from angles alone](probability/pemantle-peres-pitman-yor-planar-angular-occupation-recovery.md): the opposite answer to Pemantle–Peres–Pitman–Yor’s 2001 conjecture. Mixed spatial covariation recovers all radial moments and the full occupation measure, hence the trace and terminal point, not the time ordering.
 - [Santaló’s fixed-perimeter long-segment endpoint](geometry/santalo-contained-long-segments-sharp-tips.md): exact cubic asymptotic and a unique pair of rescaled tip profiles from a singular cooperative ODE. This is not a classification of optimizers at every finite length.
+
+- [Scalar cube tests for Maz’ya’s directional Sobolev multiplier](pde/mazya-directional-sobolev-multiplier-t1.md): answers Problem 60 for arbitrary coefficients and locally finite measures. A single heat-regularized cube test is necessary and sufficient, using the classical nonhomogeneous T1 theorem; Morrey growth alone is insufficient.
