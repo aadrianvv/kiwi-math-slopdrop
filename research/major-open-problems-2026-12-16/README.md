@@ -2794,3 +2794,5 @@
 - **Cameron’s same-set permutoid completion problem (2004).** NP-complete with three missing points per map, polynomial with at most two. [Manuscript](combinatorics/cameron-same-set-permutoid-completion-np-complete.md)
 
 - **McMillan’s Brownian exit directions at arbitrary flat screens.** The angular cluster set is exactly a hemisphere or the whole sphere; also localizes to exits on prescribed planes and spheres. The arbitrary-domain question remains open. [Manuscript](probability/burdzy-mcmillan-flat-screen-angular-dichotomy.md)
+
+- **Exact logarithmic rarity for the Cameron–Preece primitive-root equality.** The decay exponent is asymptotic to log₂ x log₄ x / log₃ x, beyond the known zero density. [Manuscript](number-theory/cameron-preece-primitive-lambda-roots-sharp-rare-event.md)
