@@ -2799,3 +2799,5 @@
 
 - **Dynamic longest-queue polling with large setups (2011 question).** A three-queue model has a unique fluid cycle but exactly any prescribed number of distinct stationary polling phases at a fixed queue. [Fluid reduction](probability/boon-boxma-winands-longest-queue-fluid-phase-mixture.md) · [Arbitrary phase count](probability/boon-boxma-winands-longest-queue-arbitrarily-many-atoms.md)
 - **Armstrong’s constant-width Zoll question (1966), local rigidity at fixed bandwidth.** A second-order spherical-harmonic obstruction excludes every nontrivial polynomial leading direction. The unrestricted question remains open. [Manuscript](geometry/armstrong-constant-width-zoll-finite-harmonic-rigidity.md)
+
+- **Twin peaks on regular trees: exact joint limit.** The higher peak has the one-peak limiting location law, independent of the second peak’s explicit bounded-depth deficit and uniform limiting ray. [Manuscript](probability/burdzy-pal-regular-tree-twin-peaks-joint-limit.md)
