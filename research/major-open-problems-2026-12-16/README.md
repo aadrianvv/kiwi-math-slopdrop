@@ -1747,3 +1747,5 @@
 - **McKeown’s ergodic switch conjecture: tightness yes, finite mean no.** A 2×2 independent-port counterexample rules out finite mean for every policy; maximum-weight LQF and OCF retain pathwise pullback tightness under strictly admissible ergodic inputs. [Manuscript](probability/mckeown-switch-ergodic-tightness-vs-mean.md)
 
 - **The M/G/1 departure-variance intercept.** The stable FCFS intercept exists with finite third service moment; deterministic overload refutes the unrestricted conjecture by an explicit periodic variance limit. [Manuscript](probability/mg1-departure-variance-intercept-stable-lattice-counterexample.md)
+
+- **Reznick’s planar H/M conjecture (1989).** A Minkowski strip argument proves the full dichotomy and classifies every exceptional triangle up to integral affine equivalence. There is no area or degree cutoff. [Manuscript](algebra/reznick-planar-mediated-set-dichotomy.md)
