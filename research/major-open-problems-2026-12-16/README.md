@@ -1447,3 +1447,5 @@
 
 - [Aldous–Towsner compactness and trace escape](probability/aldous-towsner-compactness-and-trace-escape.md): counterexample to normality in the published theorem, corrected compactness, and an exact spectral loss formula.
 - [Common complete metrics on approximating networks](probability/aldous-towsner-common-complete-metrics.md): Gromov–Prokhorov and stationary finite-dimensional convergence in a common space with a Polish Feller limit.
+
+- [Supercritical stable allocation with arbitrary iid appetites](probability/hoffman-holroyd-peres-marked-supercritical-radius.md): sharp exponential-volume site and center tails, even at infinite mean appetite.
