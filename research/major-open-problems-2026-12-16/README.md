@@ -1350,3 +1350,5 @@
 - [The exact fixed Schrödinger-pair criterion for Ramm’s system](analysis/ramm-coupled-schrodinger-fixed-pair-classification.md): on every smooth bounded connected domain of dimension at least two, any two distinct prescribed potentials admit positive polynomial couplings that break uniqueness; equality is the sharp criterion in the common-Laplacian class.
 
 - [Centered regular simplices on nonconvex compact boundaries](geometry/barba-centered-simplex-odd-prime-power.md): for ambient dimension an odd prime power or one higher, arbitrary compact sets with the prescribed center in their interior have a centered regular boundary simplex.
+
+- [The exact fixed elliptic-pair criterion for Ramm’s system](analysis/ramm-coupled-elliptic-fixed-pair-congruence.md): for all smooth scalar selfadjoint strictly positive Dirichlet elliptic pairs in dimension at least two, uniqueness for every positive coupling holds exactly for a positive multiplication congruence, with counterexamples localizable to any ball where it fails.
