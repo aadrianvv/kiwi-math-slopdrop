@@ -1799,3 +1799,5 @@
 - [Aldous–Brightwell’s greedy coincidence construction](probability/aldous-brightwell-greedy-coincidence-exact-rsa.md): exact limiting constant specified by a coupled parking equation, with a certified lower bound above the 2001 heuristic. The optimal-subset limit is not claimed.
 
 - [Leander–Linusson's sparse directed-path correlations](probability/leander-linusson-sparse-path-covariance.md): exact covariance and sign transition in the fixed-count model, and a positive subcritical equivalent in the independent-edge model.
+
+- [Lanoue's metric-coalescent tangent is not Poisson](probability/lanoue-metric-coalescent-small-time-nonpoisson.md): exclude a nonempty Poisson law at every scale for uniform input and power-law rates; construct the repulsive marked law at the natural scale.
