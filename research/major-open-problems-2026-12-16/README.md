@@ -1874,3 +1874,5 @@
 - [Pruss’s two half-line rearrangement problems](probability/pruss-random-walk-survival-and-killing-rearrangement.md): lifetime tails fail for every strictly interior right bias, but every subharmonic terminal payoff and each surviving occupation still increase under decreasing rearrangement.
 
 - [Common tiles of ideal lattices and the sharp Galois splitting criterion](arithmetic/kolountzakis-common-ideal-lattice-tiles.md): equal-norm ideal families in every monogenic field and an iff for Galois fields, with polynomial digits, explicit orthogonal-array obstruction, and commensurable triangular rotations.
+
+  - [Full-lattice companion](probability/pruss-parity-steiner-nonlazy.md): Pruss’s third question for parity-preserving Steiner sorting of nonlazy walks, and a five-site counterexample for unsplit finite-time sorting.
