@@ -1727,3 +1727,5 @@
 - **Fixed-vector Witsenhausen companion.** Sharp total coefficient 20/9 in dimension two, with a triangular lattice achieving and a periodic packing–moment characterization in every fixed dimension at high variance. [Manuscript](probability/witsenhausen-finite-vector-triangular-sharp.md)
 
 - **Melzak’s sharp edge-length inequality for prismatoids.** Unrelated parallel polygonal bases are allowed; the equal-edge right triangular prism is the unique equality case. No general polyhedron claim. [Manuscript](geometry/melzak-shortest-edge-prismatoids.md)
+
+- **A Hölder obstruction for convex Peano curves.** Convex prefixes alone force exponent at most 1/3 in the plane; progress toward, not a proof of, Paszkiewicz’s 1/4 conjecture. The 2024 existence result is credited. [Manuscript](geometry/paszkiewicz-convex-peano-holder-one-third.md)
