@@ -2635,3 +2635,5 @@
 - **Bedford–Whitaker’s block-nullity question.** A positive semidefinite Paley tensor refutes the proposed nullity, already at three blocks of size three; the maximal square-array nullity fraction has sharp upper limit one half. [Manuscript](algebra/bedford-whitaker-block-nullity-paley-sharp.md)
 
 - **Boulton’s Lᵖ dilation-operator question.** Finite divisibility matrices give exact operator and resolvent norms at every 1<p<∞, and the same spectrum at dual exponents. This addresses bounded equivalence, not arbitrary conditional Schauder bases. [Manuscript](analysis/boulton-dilation-operators-isometric-divisibility-transference.md)
+
+- **Maz’ya’s second parabolic trace inequality on bounded domains.** A compact-set capacitary criterion is necessary and sufficient on the free-time cylinder, including measures charging the initial slice. [Manuscript](analysis/mazya-parabolic-hilbert-trace-one-set-capacity.md)
