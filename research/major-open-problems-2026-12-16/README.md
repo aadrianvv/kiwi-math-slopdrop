@@ -1179,3 +1179,7 @@
 ### Sharp reverse projection inequalities for regular-matroid zonotopes
 
 [Research manuscript](geometry/saroglou-brannen-unimodular-zonotopes.md): proves the sharp Saroglou second-projection inclusion and Brannen volume bound in all dimensions for all positive weights on unimodular direction systems. Volume equality corresponds exactly to outerplanar graphic matroids; equality of bodies is the strictly smaller interval/polygon product class. The full nonunimodular zonoid problems are not claimed. Independent proof check passed; external review pending.
+
+### The bunkbed inequality for all outerplanar graphs
+
+[Research manuscript](probability/bunkbed-outerplanar-partition-cones.md) and [standalone exact Python replay](probability/bunkbed-outerplanar-cone-replay.py): restores the outerplanar case after Linusson's 2019 withdrawal and proves it for arbitrary paired edge probabilities and post sets, as well as the complementary one-layer model. The exact finite state-cone certificate proves arbitrarily long strips after an unconditioned reduction; it is not a finite graph-size cutoff. The general conjecture is false and no broader graph class is claimed. Independent structural, transition and certificate checks passed; external review pending.
