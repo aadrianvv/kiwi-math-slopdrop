@@ -1360,3 +1360,5 @@
 - [Infinite Fourier-translate rank for curved real shared components at infinity](analysis/ramm-fourier-rank-real-shared-infinity.md): extends Ramm’s finite-rank partial result to some common leading factors, including equal nondegenerate indefinite real quadrics.
 
 - [The logarithmic scale for Aldous–Krikun sparse Euclidean cycles](probability/aldous-krikun-logarithmic-sparse-cycles.md): answers Open Problem 5, with a matching logarithmic subcritical maximum in both the binomial and Poisson models and almost-sure convergence above the scale.
+
+- [Hyperbolic affine mixing on coprime moduli and sharp exceptional moduli](probability/dubail-massoulie-endomorphism-and-sharp-mixing.md): extends the upper rates to nonsingular integer matrices on admissible moduli and shows the log-log factor is necessary along an explicit sequence for two-dimensional unimodular maps and a Heisenberg Fibonacci family.
