@@ -2065,3 +2065,5 @@
 - [A Gorenstein differential-module counterexample](commutative-algebra/aleksandrov-artin-differential-annihilator-counterexample.md): a length-24 local complete intersection separates the socle from the differential annihilator and disproves several printed auxiliary assertions. It does not refute Mohan Kumar's lower bound on differential length.
 
 - [Russell’s motivating complete-intersection example](algebraic-geometry/russell-cubic-line-complete-intersection.md) (unranked): an explicit application of Murthy’s prior bundle theorem with the affine Serre construction; also a separate correction to the global regularity parenthesis. Not a general answer.
+
+- [Bruss–Louchard’s growing-target secretary problem](probability/bruss-louchard-all-top-growing-exact-asymptotic.md): exact first-order optimal success on every growing scale, with a continuous computable coefficient and a single sparse limiting control equation. The finite threshold and fixed-k results of Vanderbei are credited.
