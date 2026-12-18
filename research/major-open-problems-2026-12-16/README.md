@@ -1992,4 +1992,6 @@
 
 - [Miyoshi–Rolski Cox multiserver workload conjecture](probability/miyoshi-rolski-cox-multiserver-workload-exponent.md): exact exponential-moment threshold equals pooled speed-(k) workload; arbitrary-time waiting threshold is (k) times that value. Proves their speedup monotonicity when the proposed tail exponent exists and for the lower logarithmic rate in general.
 
-- [Maz’ya’s rotational-cusp Martin boundary](analysis/mazya-martin-rotational-cusp-clock.md): independent proof of the sharp singleton-versus-sphere integral criterion and minimal Martin fiber, including unrestricted approach in latitude. No assertion about the 1977 auxiliary Green estimates or explicit kernel coefficients.
+- [Maz’ya’s rotational-cusp Martin boundary](analysis/mazya-martin-rotational-cusp-clock.md): direct proof of the sharp singleton-versus-sphere criterion in spherical-coordinate cusps; credits the earlier finite-integral theorem and the divergent cylindrical-graph result. No assertion about the 1977 auxiliary Green estimates or explicit kernel coefficients.
+
+- [Aldous’s Poisson-network spectral-gap stop](probability/aldous-poisson-network-spectral-gap-stopping.md): a raw count-gap threshold guarantees relative error uniformly over unknown rates, and a one-defect star proves matching minimax observation time even on known support.
