@@ -1588,3 +1588,5 @@
 - [Exact near-minimal lattice MST cost](probability/aldous-bordenave-lelarge-near-minimal-lattice-constant.md): proves the conjectured quadratic constant for the iid disordered lattice, with the fixed-density expected limit; no Euclidean claim.
 
 - [Unequal-size colourful simplicial depth](geometry/sarrabezolles-unequal-colorful-simplicial-depth.md): Sarrabezolles’s thesis-introduction conjecture holds when every class has at least d+1 points. Smaller classes in the wider numbered conjectures are not covered.
+
+- [Systolic cuts and fractional-index zero](geometry/venet-fractional-index-systolic-cut.md): all nonsimply connected closed Riemannian manifolds in dimensions at least three and closed orientable hyperbolic surfaces, including all fixed exponential bandwidths; weaker threshold for arbitrary surfaces.
