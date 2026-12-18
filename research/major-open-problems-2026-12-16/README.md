@@ -2549,3 +2549,5 @@
 - [Wang’s projection mixability question and exact 1-stable joint centers](probability/wang-projection-mixability-stable-spectral-centers.md): all proper projections can have constant-sum couplings while the full law does not, for every coupling size; balanced angular measures classify all stable joint centers.
 
 - **Jonsson’s 2011 uniform suspension question.** No fixed suspension count works at any girth at least five; wedges of circles need an unbounded number of suspensions, with an explicit lower rate. [Manuscript](topology/jonsson-high-girth-no-uniform-suspension.md)
+
+- **Wang Open Problem 6, compact/common-center form.** All one-dimensional projections can admit zero-sum four-couplings while the planar law cannot, even for smooth compactly supported densities. [Companion proof](probability/wang-projection-mixability-compact-planar-counterexample.md)
