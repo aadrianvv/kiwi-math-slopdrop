@@ -1497,6 +1497,7 @@
 
 - [Zudilin’s alternating polynomials](analysis/zudilin-alternating-polynomials-negative-zeros.md): all roots of both alternating families are simple and nonpositive, with exact odd-cube brackets and a cubic limiting law.
   - [Nonalternating B-family zero law](analysis/zudilin-B-varying-parameter-cubic-zero-law.md): the cubic-scale distribution for every linearly varying real parameter and simplicity at exceptional integers; credits the earlier all-real zero-location theorem.
+  - [Resonant microscopic companion](analysis/zudilin-B-resonant-microscopic-crossover.md): the logarithmic parameter crossover and individual root displacements, with prior off-resonance asymptotics credited.
 
 - [Busemann–Petty self-area near ellipsoids](geometry/busemann-petty-self-area-local-dimension-transition.md): the ball is a saddle in three dimensions; ellipsoids are strict local minima in every higher dimension with a sharp Banach–Mazur stability exponent.
 
@@ -1510,3 +1511,5 @@
 - [Cyclic basis ordering for linear-interval matroids](combinatorics/kajitani-ueno-miyano-linear-interval-matroids.md): the conjectured density condition suffices without coprimality for interval quota presentations, including laminar and lattice path matroids.
 
 - [Drifted orthant first-entry tails](probability/drifted-orthant-entry-exact-tail.md): the exact drift-phase classification for correlated Brownian motions and a broad elliptic bounded-step lattice class, including the inward-drift prefactor.
+
+- [Teufl–Wagner’s rooted-forest path–cycle identity](combinatorics/teufl-wagner-rooted-forest-path-cycle-identity.md): the exact conjectured all-root coefficients follow by expanding the classical bordered resistance determinant.
