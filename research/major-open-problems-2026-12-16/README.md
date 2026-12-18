@@ -2628,3 +2628,6 @@
 - **Maz’ya’s first-normal-order half-space trace question.** Exact weighted Fourier traces are obtained for arbitrary smooth coefficients depending on the normal variable, in the intended compact-core realization and separately in the distributional maximal realization. [Manuscript](analysis/mazya-first-normal-order-exact-halfspace-traces.md)
 
 - **Direct congruence of planar projections with one analytic support.** In any ambient dimension at least three, one real-analytic support suffices for rigidity up to translation and central reflection, even when individual projections have symmetries. [Manuscript](geometry/gardner-directly-congruent-projections-one-analytic-support.md)
+
+- **Exact drifted Brownian hard-cap speed.** A radial oscillator derivative gives the first-passage conditioned velocity for every drift; it strictly increases with drift magnitude and always exceeds that magnitude. [Manuscript](probability/benjamini-berestycki-drifted-brownian-hard-cap-speed.md)
+- **Sharp circle graph counts.** Labelled and unlabelled counts have different explicit constants after normalizing by chord-diagram counts; the proof enumerates all representations of the typical split-prime decorated core. [Manuscript](combinatorics/circle-graph-enumeration-sharp.md)
