@@ -2886,3 +2886,5 @@
 
 - **Brown’s coset-poset question.** Proves simple connectivity for alternating groups and the stated projective special linear families. No odd rank-one or all-finite-groups classification is claimed. [Manuscript](algebra/brown-coset-poset-fundamental-groups-projective-alternating.md)
 - **A sharp Alexandrov Crofton bound and projective return criterion.** Controls expected geodesic hits of rectifiable paths and gets roundness from almost-everywhere systolic return, with a conformal L² estimate. This is a same-package companion to the 1951 Götz–Rybarski result. [Manuscript](geometry/gotz-rybarski-alexandrov-crofton-and-return.md)
+
+- **Fixed-start last-covered vertex on transitive graphs.** Proves the Aldous–Fill conclusion whenever mixing is little-o of stationary mean hitting time, including the square two-dimensional torus, via a sharp universal pointwise envelope and a finite-time range bound. The unrestricted simple-graph question remains open. [Manuscript](probability/aldous-fill-last-covered-vertex-mixing-to-hitting.md)
