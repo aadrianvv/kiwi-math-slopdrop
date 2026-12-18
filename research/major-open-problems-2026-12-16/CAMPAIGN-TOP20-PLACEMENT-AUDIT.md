@@ -127,3 +127,18 @@ These ranges are individual comparisons with the same pinned `main`, not a hypot
 - [Aldous doubled-design congestion](probability/aldous-congestion-poisson-gaussian-gumbel-transition.md), **#12–25**: exact Gaussian crossover and joint Gumbel extremes in a tree model with linear-time variance. The qualitative transition was available already and the mean-field formulation is not resolved.
 - [Finite two-sided generating transversals](algebra/button-chiodo-zeron-medina-finite-two-sided-generating-transversals.md), **#12–26**: exact finite answer to the 2015 question and the stated solvable-action extension; the old one-sided theorem is prior and general infinite groups with nonsolvable quotient action remain open.
 - [Polyhedral inverse lattice geometry](geometry/generic-polyhedral-norm-lattice-length-rigidity.md) joins the polynomial-norm chapter at approximately **#12–25** as a single project. The finite window works with arbitrary polyhedral norms and competitor covolume; the lens-space density application was already established with a stronger rate.
+
+
+## Calibration revision: five recent results
+
+The five bands in this section supersede earlier impact estimates, not the proof scopes. An exact answer to a recent or narrowly circulated question is not itself a top-ten criterion. Row anchors refer to the pinned `main` listed above, not to an in-progress combined order.
+
+| Package | Revised individual band | Comparison |
+|---|---:|---|
+| Polygonal Steklov distinction | **#40–65** | The finite-product method and the complete convex/reflex scope make it strong, but the conjecture was made in 2026 and the Laplacian analogue is classical. R196 at #55 is a better scale comparator than the leading signature rows. Kalvin's conjectural jump determinant is a distinct operator/regularization. |
+| Aldous's discrete entropy phase diagram | **#50–80** | Complete all-ratio convergence of the original optimizer is genuinely surprising, but the two endpoint continuum optimizers were already known and the source problem is narrower than the leading probability conjectures. R570 at #66 is a useful scale comparator. |
+| Van Douwen's LCA questions | **#105–160** | Two older structural classifications, but for a specialist set of properties. The scalar criteria are new; the original transfinite method and example families are not. |
+| Savitt–Stanley, ordinary uncolored case alone | **#120–200** | Exact dimension plus a sharp next term, better than a routine bound refinement. The authors' smaller refined-upper-bound gap is only bounded, not asymptotically evaluated. The newly added colored/Brauer extension changes the scope and is not included in this estimate. |
+| Lauret–Linowitz Q7.5: Sp(3) and G₂ together | **#180–260** | The two explicit nonisomorphic almost-conjugate pairs are substantive, but cover two of four cases and answer a specified small-group existence question. This is not a classification of compact simple groups. |
+
+This calibration does not rank the later broad boundary-regularity result, the separate discrete-without-Weyl result, or the broadened ordinary and Brauer wreath-product theorem. No changes were made to the ranking data on `main`.
