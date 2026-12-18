@@ -1821,3 +1821,5 @@
 - [Lanoue’s critical logarithmic Poisson tangent](probability/lanoue-metric-coalescent-critical-poisson-tangent.md): exact spatial intensity and exponential marks at α=d, completing the power-rate transition in the stated models.
 
 - [Exponential high-dimensional PWIT coupling for stable Poisson matching](probability/hmp-stable-matching-exponential-pwit-coupling.md): adaptive exploration strengthens the sublogarithmic volume window to an exponential one; includes two-colour minority and balanced censoring consequences, not a fixed-dimensional tail law.
+
+- [Nowhere-zero selections for separable Banach targets in Michael's problem](topology/michael-nowhere-zero-constant-codimension.md): fixed finite common codimension on arbitrary paracompact Hausdorff bases, with pointwise approximation; no nonseparable or varying-codimension claim.
