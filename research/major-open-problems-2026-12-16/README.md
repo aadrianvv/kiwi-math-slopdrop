@@ -1520,3 +1520,5 @@
 
 - [Minimum-volume interpolation for strong (B)](geometry/strong-b-matrix-geodesic-rigidity.md): centered ellipsoid tests force the SPD geometric mean at the minimum determinant, with an exact normality criterion for generators.
 - [Joint inverse moments of orthogonal projection volumes](geometry/affine-quermass-joint-inverse-projection-moments.md): exact cut conditions across one correlated frame, with an asymptotically sharp cube obstruction for sublinear ranks.
+
+- [Fagnola’s Gaussian semigroup analyticity problem](analysis/fagnola-gaussian-semigroup-analyticity-classification.md): the exact finite-matrix criterion and optimal angle, including degenerate noise and affine Hamiltonians; not the distinct operator-algebra quantum semigroup.
