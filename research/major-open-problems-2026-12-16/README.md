@@ -1953,6 +1953,7 @@
 
 - [Pemantle–Peres stochastic domination of finite trees](probability/pemantle-peres-finite-tree-domination-linear-program.md): an exact recursive rational polyhedral test at every height, with finite rational iid target witnesses whenever domination fails.
   - [Polynomial-size fractional parent transport](probability/pemantle-peres-finite-tree-domination-fractional-transport.md): a single transport LP of quadratic size in the two tree sizes, with no bound on finite height.
+  - [Compact counterexample automaton](probability/pemantle-peres-finite-tree-domination-witness-automaton.md): an infeasible transport LP compiles to a common-law stochastic witness with linear state and alphabet sizes, with symbolic dyadic probabilities.
 
 - [Liggett's mean-zero exclusion question in the finite-range plane](probability/liggett-mean-zero-planar-exclusion-stationary.md): every stationary law is a mixture of homogeneous Bernoulli products, without assuming symmetry or translation invariance; higher dimensions and infinite range are not asserted.
 
