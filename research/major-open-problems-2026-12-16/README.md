@@ -3089,3 +3089,7 @@
 - **Rusu’s exact ball-data perimeter question has a positive nonuniqueness answer.** Smooth centroid-zero noncentrally symmetric convex bodies can share exactly the unit ball’s central-hyperplane section perimeters, in every dimension; their small smooth odd radial part can be prescribed. This is separate from Gardner’s symmetric global problem. [Manuscript](geometry/rusu-nonball-exact-central-section-perimeters.md)
 
   **Every section dimension:** for each k separately, centroid-zero noncentrally symmetric bodies of revolution can have exactly the ball’s central k-section surface areas. This uses the zonal Funk range; simultaneous equality for multiple k is not claimed. [Companion proof](geometry/rusu-nonball-perimeters-every-section-dimension.md)
+
+- **Harchol–Balter’s equal-service conjecture is false.** A finite unit-service FCFS network with fixed routes has strictly larger deterministic than exponential mean waiting at small loads. The sharp worst-case light-traffic ratio over finite acyclic networks with fair ties is 5/4. [Manuscript](probability/harchol-balter-equal-service-counterexample-sharp-light-traffic.md)
+
+- **Linear variance in Aldous’s nearest-unvisited walk.** Independent hidden local choices give the proposed lower order and anti-concentration for exponential grids and the scaled uniform Euclidean cloud, even after averaging the starting vertex. No full CLT or variance upper bound is claimed. [Manuscript](probability/aldous-nuv-linear-variance-grid-euclidean.md)
