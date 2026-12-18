@@ -1956,3 +1956,5 @@
 
 - [Dyakonov's Hardy model-space trace conjecture](analysis/dyakonov-h1-model-traces-stolz-cone-counterexample.md): a radial counterexample to the proposed two-condition test, exact weighted-tail criteria on finitely many Stolz cones, and a radial gap classification.
   - [Infinite ideal model-space trace](analysis/dyakonov-h1-infinite-ideal-trace.md): an explicit tangential sequence with entire trace equal to a weighted ideal \(\ell^1\) space, disproving the separate nonideality prediction.
+
+- [Hall's acute-triangle problem: strong local ball optimality](stochastic-geometry/hall-acute-triangle-strong-local-all-dimensions.md): a quantitative deficit in every dimension for arbitrary equal-volume centered thin-shell perturbations, including nonsmooth Hausdorff-near convex bodies. The global acute-angle question remains open here.
