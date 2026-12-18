@@ -1781,3 +1781,5 @@
 - [Stochastic CLEAR overload](probability/aldous-miyazawa-rolski-stochastic-clear-overload.md) and [the no-lift correction](probability/aldous-miyazawa-rolski-stochastic-subadditivity-no-iid-lift.md): direct distributional complete convergence, identical overload phase law, and a three-task obstruction to the proposed deterministic representation. Same batch-clearing package.
 
 - [Hochman’s analytic observation question](dynamics/hochman-analytic-rotation-spectrum-observable.md): recover the intrinsic angle of every Hölder-coded irrational circle rotation from finite prefixes, at every starting phase.
+
+- [Melzak’s constant-width bodies with no smooth patch](geometry/melzak-constant-width-dense-nonsmooth-points.md), with [exact singular fibers](geometry/melzak-constant-width-exact-countable-singularities.md): affirmative in every dimension at least three, with a countably infinite dense nonsmooth locus and a sharp failure in the plane.
