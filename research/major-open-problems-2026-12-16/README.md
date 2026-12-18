@@ -3069,3 +3069,5 @@
 - **Fremlin’s quasi-Radon Pettis compact-range question is false.** An outer-full subspace of a compact Haar cube lifts the classical null extension to a Hausdorff quasi-Radon measure and gives a bounded Pettis integral with a 1/4-separated sequence in its range. A Radon counterexample is not asserted. [Manuscript](analysis/fremlin-quasi-radon-pettis-noncompact-range.md)
 
 - **No cogirth threshold forces a removable circuit in binary matroids.** Answers Goddyn–Jackson 1999 Problem 1 and Oxley’s threshold questions negatively: even simple binary matroids of linearly growing girth, cogirth and connectivity can have only free circuit deletions. Also gives explicit BCH-based examples. [Manuscript](combinatorics/goddyn-jackson-removable-circuit-no-cogirth-threshold.md)
+
+- **Thompson’s missed derangement orbitals under product action.** The full-base wreath property is detected by the base action. For Müller’s previously known counterexample the new missed-orbital graph is exactly its Cartesian power, giving arbitrarily large primitive product-action failures. [Manuscript](algebra/thompson-kourovka-derangements-product-action.md)
