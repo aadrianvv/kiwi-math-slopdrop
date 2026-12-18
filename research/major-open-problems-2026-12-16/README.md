@@ -1340,3 +1340,5 @@
 - [A counterexample to Ramm’s coupled elliptic uniqueness problem](analysis/ramm-coupled-elliptic-positive-counterexample.md): strictly positive polynomial couplings and constant-coefficient elliptic operators on a strongly convex analytic planar domain.
 
 - [Gaussian polynomial unlinking without a Morse hypothesis](probability/gaussian-unlinking-degenerate-tail-directions.md): every conditional tail-direction limit lies in the second polynomial’s invariance space; full unlinking for arbitrary sign-indefinite even-degree binary inputs in any ambient dimension.
+
+- [Ramm counterexamples on balls with common principal part](analysis/ramm-coupled-schrodinger-ball-barriers.md): for every dimension at least two, both operators have the same Laplacian principal part, with different positive polynomial potentials.
