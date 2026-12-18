@@ -1833,3 +1833,5 @@
 - [Classical eikonal solutions outside compact convex obstacles](analysis/hiriart-urruty-eikonal-compact-convex-obstacle.md): exact angular classification and intrinsic signed-distance representation, with a real-analytic disk counterexample to the ambient signed-distance formulation in the 2016 survey. No arbitrary-domain claim.
 
 - [Convergence and multistability in Aldous’s fixed-city equation](dynamics/aldous-fixed-city-gradient-convergence-multistability.md): all positive trajectories converge for any dimension and ratio; arbitrarily many attracting equilibria refute initial-independence in the 2007 balanced conjecture. Not the stochastic city-founding model.
+
+- [Endogenous nonminimal discounted tree sums](probability/aldous-bandyopadhyay-endogenous-discounted-tree-sums.md): a bounded nonconstant reward and a strict common discount refute Aldous–Bandyopadhyay’s 2005 Conjecture 34 as stated. Offspring are finite almost surely but have infinite mean; the classical Sibuya boundary law is credited.
