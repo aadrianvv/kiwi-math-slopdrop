@@ -2095,3 +2095,5 @@
 - [Kechris’s and Doucha’s unitary-group questions](functional-analysis/kechris-doucha-dense-universal-hall-unitary.md): one faithful Hall-group representation contains every separable unitary representation of every countable locally finite group and is strongly dense. The dense locally finite subgroup conclusion already appears in a prior December 2026 proof; the universality upgrade is separate.
 
 - [De March’s power-cost affine intersection count](optimal-transport/de-march-power-cost-sharp-affine-intersections.md): exact cyclic maximum in every dimension, with rational counterexamples to the generic count in parts of both claimed ranges as well as the conjectured range. The lower bound is not contradicted; a separate maximizing transport construction realizes the excess branches.
+
+- [A universal Hall-group representation on the real Gurariĭ space](functional-analysis/doucha-universal-hall-representation-gurarii.md): every isometric linear action of a countable locally finite group on a separable real Banach space embeds exactly into one dense representation. Addresses the linear universality target in Doucha §4, not the affine question.
