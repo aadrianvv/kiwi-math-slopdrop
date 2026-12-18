@@ -1167,3 +1167,7 @@
 ### Exact large-field Erdős–Ko–Rado theorem for odd-rank Hermitian polar spaces
 
 [Research manuscript](finite-geometry/hermitian-polar-ekr-large-fields.md): for each fixed odd rank \(m\ge7\) and all sufficiently large finite fields, the largest intersecting generator families are exactly point-stars; non-star families are smaller by a power of the field parameter. In rank five the method gives the sharp order but not exact extremizers. The proof passes from a bounded-degree polynomial closure to sharp tangent-space matrix-rank rigidity and then the full polar space. Independent proof check passed; external review pending.
+
+### Doubling Fock winding formula and matrix-valued Toeplitz Fredholm index
+
+[Research manuscript](analysis/fock-bergman-doubling-block-index.md): proves the winding index in one complex dimension for general doubling Fock weights and settles the Al-Qabani–Virtanen 2018 block determinant conjecture. The two-dimensional-corona argument also gives the remaining weighted Bergman Zhu-class block index in Perälä–Taskinen–Virtanen Problem 5; older Gaussian scalar and Douglas-algebra results are credited. Independent proof check passed; external review pending.
