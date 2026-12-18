@@ -3081,3 +3081,7 @@
   **Sharp disk parity gap:** the regular polygon uniquely attains the classical perimeter lower bound for odd n. For even n the disk optimum lies a strict Θ(n⁻³) above that lower bound, so both parities share the sharp leading 1+3π²/(8n²). [Companion proof](geometry/lassak-disk-odd-optimum-and-sharp-even-parity-gap.md)
 
 - **Local uniqueness from central-section perimeters.** Gardner’s perimeter data determine nearby symmetric convex bodies around balls and around a C²-open dense set of positively curved bodies, with quantitative L²-to-Sobolev stability in every section dimension. Remote coincidences and global uniqueness remain open. [Manuscript](geometry/gardner-central-section-perimeters-generic-local-uniqueness.md)
+
+- **Cameron’s Parker-vector Frobenius recognition question has a negative answer.** Nested transitive groups of arbitrarily disparate orders share the Parker vector of a nonregular genuine Frobenius action. The even-degree sharply 2-transitive comparator case has a separate positive recognition theorem. [Manuscript](algebra/cameron-parker-vector-frobenius-twins.md)
+
+- **Exact rare-batch optima in Aldous’s bacon-and-eggs model.** An integer all-policy lower bound and a matching work-conserving threshold give explicit sharp equivalents for optimal and CLEAR waiting. The earlier qualitative unbounded CLEAR ratio is credited; existence of some general constant-factor strategy remains open. [Manuscript](probability/aldous-bacon-eggs-greedy-unbounded-rare-batches.md)
