@@ -2991,3 +2991,5 @@
 - **Marcus–Minc’s orbital permanent for two eigenvalues.** The exact maximum and every optimizer are identified when the larger eigenvalue’s multiplicity divides the size; a uniform quantitative bracket holds otherwise. [Manuscript](algebra/marcus-minc-two-eigenvalue-permanent-orbits.md)
 
 - **Brouwer’s nonlocal cuts in strongly regular graphs.** The 1995 superlinear question has a sharp quadratic answer for every feasible neighborhood cap, with an exact eventual minimum on its first feasible interval. [Manuscript](graphs/brouwer-strongly-regular-nonlocal-cut-quadratic.md)
+
+- **Barnard’s tangent-arc conjecture for omitted length is false.** A notched convex competitor beats every conjectured shape near the outer endpoint; a matching upper bound gives the sharp cube-root asymptotic and leading constant. The omitted-area question is separate. [Manuscript](analysis/barnard-pearce-omitted-length-sharp-endpoint.md)
