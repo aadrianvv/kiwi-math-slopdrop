@@ -2643,3 +2643,5 @@
 - **A connected all-graphic obstruction to joint orthogonal representations.** Each matroid is representable over every field, but none permits a compatible pair. The earlier unconstrained negative answer is credited. [Manuscript](algebra/cameron-orthogonal-matroids-connected-graphic-obstruction.md)
 
 - **Exact discrete fixed-time hard-cap conditioning.** The limiting walk has a signed-mixture law and exact Perron speed strictly below the first-hit speed at every cap above one; its large-cap limit is Mottram’s deterministic-time Brownian velocity. [Manuscript](probability/benjamini-berestycki-walk-fixed-time-hard-cap.md)
+
+- **Maz’ya’s first parabolic trace inequality.** One common temporal measure yields an exact criterion and constant via spatial slices, while a jointly absolutely continuous example refutes naive one-set heat-capacity sufficiency in every dimension. [Manuscript](analysis/mazya-parabolic-sup-trace-temporal-disintegration.md)
