@@ -1465,3 +1465,5 @@
 - [Alon–Jaeger–Tarsi over F5 for toroidal supports](algebra/alon-jaeger-tarsi-toroidal-support.md): all matrix orders, with no row or column degree assumption; nontoroidal support remains outside the theorem.
 - [The sharp exponent in Maz’ya’s angular multiplier problem](analysis/mazya-angular-oscillatory-multiplier-sharp-ambient-exponent.md): full ambient-dimensional growth for every nonconstant smooth angular phase.
 - [Single-distance avoidance and spherical perimeter](geometry/decorte-pikhurko-antipodal-first-order.md): sharp cross-avoidance perimeter limit and exact first-order near-antipodal density, with cap stability.
+
+- [Chalk–Moser coprime squares](arithmetic/erdos-chalk-moser-coprime-square-normal-order.md): corrects the 1958 normal-order statement and gives [sharp second-order behavior](arithmetic/erdos-chalk-moser-coprime-square-second-order.md) and a [reflected Gumbel law](arithmetic/erdos-chalk-moser-coprime-square-gumbel.md) throughout arbitrary growing adversarial windows. Worst-case orders remain outside the result.
