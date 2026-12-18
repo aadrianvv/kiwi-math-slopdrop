@@ -1537,3 +1537,5 @@
 - [Foss–Konstantopoulos continuum-cascade height](probability/foss-konstantopoulos-continuum-cascade-height.md): the exact speed and logarithmic centering with tight fluctuations in every dimension; no limiting fluctuation law is asserted.
 
 - [Burdzy–Kendall’s optimal finite-chain coupling exponent](probability/burdzy-kendall-finite-coupling-exponent.md): a transport LP gives the exact worst-pair rate and a finite critical-block test gives its literal endpoint, even against history-dependent co-adapted policies.
+
+- [The Breuer–Last–Simon Nevai conjecture is false](analysis/nevai-condition-cantor-counterexample.md): paired distant atom splits force the normalized Christoffel–Darboux kernel to retain fixed remote mass at every point of a nonatomic Cantor support, directly in the measure’s own quantifier.
