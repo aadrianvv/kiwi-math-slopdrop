@@ -2801,3 +2801,5 @@
 - **Armstrong’s constant-width Zoll question (1966), local rigidity at fixed bandwidth.** A second-order spherical-harmonic obstruction excludes every nontrivial polynomial leading direction. The unrestricted question remains open. [Manuscript](geometry/armstrong-constant-width-zoll-finite-harmonic-rigidity.md)
 
 - **Twin peaks on regular trees: exact joint limit.** The higher peak has the one-peak limiting location law, independent of the second peak’s explicit bounded-depth deficit and uniform limiting ray. [Manuscript](probability/burdzy-pal-regular-tree-twin-peaks-joint-limit.md)
+
+- **Cameron–Tarzi symmetric covers (2007): sharp leading minimum exponent.** The least possible kernel avoiding fixed-point-free involution lifts has log₂ size n²/2 + O(n) on multiples of eight, with lower bounds for arbitrary kernels. Exact finite orders remain open. [Manuscript](algebra/cameron-tarzi-symmetric-covers-minimum-quadratic.md)
