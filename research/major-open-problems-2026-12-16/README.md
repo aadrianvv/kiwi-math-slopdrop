@@ -1562,3 +1562,5 @@
 - [Critical deletion in one-dependent four-colorings](probability/holroyd-liggett-critical-color-deletion.md): exact multiwindow law and uniqueness reduction to three colors, not either uniqueness conjecture itself.
 
 - [Gardner finite hyperplane X-rays](geometry/gardner-finite-hyperplane-xrays-nonuniqueness.md): no finite set determines smooth strictly positively curved bodies in dimensions at least three, even with central symmetry; exact isoprofile families. This concerns plane/hyperplane section volumes, not ordinary chord X-rays.
+
+- [Bulj’s homogeneous multiplier questions](analysis/bulj-homogeneous-multipliers-all-nonconstant-phases.md): exact joint dependence on p and the oscillation for every nonconstant real smooth phase; this answers the two later residual questions, not a new refutation of Maz’ya’s older bound.
