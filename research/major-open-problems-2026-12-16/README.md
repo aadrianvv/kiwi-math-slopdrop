@@ -2437,3 +2437,5 @@
 - [Juillet's Markov couplings on finite posets](probability/juillet-poset-markov-couplings-alternating-cycles.md) and [arbitrary-index extensions](probability/juillet-poset-markov-couplings-arbitrary-index.md): two square counterexamples and exact alternating-cycle condition; arbitrary-index stochastic and symmetric diatomic versions. This does not address the separate quantile-limit question.
 
 - [Lauret–Linowitz Q8.9 for smooth common quotients](geometry/lauret-linowitz-lens-smooth-quotient-commensurability.md): nonisometric equal-order lens spaces cannot share a finite-degree smooth quotient manifold. Ikeda's isospectral pair gives the counterexample; common orbifolds and prior ordinary length audibility are separate.
+
+- [Aldous–Janson OP8: uniform harmonic-descent occupation errors](probability/aldous-janson-harmonic-descent-uniform-occupation.md): all-size two-sided bounds and the near-diagonal equivalent; two stated weighted Ansätze fail. Exact residue prior and the previously implicit benchmark coefficient are credited. Part of the beta-splitting project, distinct from OP16.
