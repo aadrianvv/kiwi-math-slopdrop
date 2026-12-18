@@ -1,6 +1,6 @@
 # Gaussian persistence with a polynomial spectral zero and polynomial high frequencies
 
-Research draft, 18 December 2026. Proposed proof, awaiting independent check. This is separate from the exponential prefactor for finite-memory Brownian windows.
+Research draft, 18 December 2026. Proposed proof, independently checked internally; not externally refereed. This is separate from the exponential prefactor for finite-memory Brownian windows.
 
 ## 1. A sharp two-scale phase
 
