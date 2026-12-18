@@ -2181,3 +2181,5 @@
 
 - [Universal stationary averaging kernels on locally compact abelian groups](probability/pitman-yor-exponential-averaging-lca-characterization.md): the kernel must be an exponential clock on a quotient one-parameter subgroup, lifted by compact-subgroup Haar measure. Quadratic and cubic tests remove the density/lattice hypothesis of the 2001 positive-real-line result. The weaker distributional equation by itself is not classified.
   - [Compact nonabelian groups](probability/pitman-yor-exponential-averaging-compact-nonabelian.md): the same universal regression property forces Haar lifting of a single exponential trajectory in the subgroup normalizer quotient. The inverse convolution operator minus the identity is a derivation on its range; exact compact equivariant integration supplies the flow.
+
+- [The path uniquely minimizes arithmetical structures](discrete/corrales-valencia-path-minimizes-arithmetical-structures.md): the lower half of Corrales–Valencia Conjecture 6.10 for every connected simple graph. Fixed-survivor unit pivots are in exact bijection with rooted search trees. The complete-graph upper bound is not claimed.
