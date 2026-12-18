@@ -1512,5 +1512,6 @@
 - [Cyclic basis ordering for linear-interval matroids](combinatorics/kajitani-ueno-miyano-linear-interval-matroids.md): the conjectured density condition suffices without coprimality for interval quota presentations, including laminar and lattice path matroids.
 
 - [Drifted orthant first-entry tails](probability/drifted-orthant-entry-exact-tail.md): the exact drift-phase classification for correlated Brownian motions and a broad elliptic bounded-step lattice class, including the inward-drift prefactor.
+  - [Polyhedral generalization](probability/drifted-polyhedral-cone-entry-exact-tail.md): the same classification for arbitrary polyhedral targets, with [direct centered lattice support](probability/centered-lattice-polyhedral-exterior-self-contained.md) crediting the published bounded-step theorem.
 
 - [Teufl–Wagner’s rooted-forest path–cycle identity](combinatorics/teufl-wagner-rooted-forest-path-cycle-identity.md): the exact conjectured all-root coefficients follow by expanding the classical bordered resistance determinant.
