@@ -2411,3 +2411,6 @@
 - [Canonical similarity for inner-generated Bergman invariant subspaces](analysis/zhu-bergman-inner-generated-canonical-similarity.md), including the finite-atomic support classification and rigidity of all intertwiners in this class.
 
 - [The first Hirsch length with nonunique purely nonabelian decompositions](algebra/baumslag-purely-nonabelian-minimal-hirsch-nonuniqueness.md), a separate sharp-threshold result in the nilpotent factorization project. The older qualitative negative implication is credited.
+
+- [Two eigenvalues and central rank interval in dense complements](combinatorics/levene-oblak-smigoc-dense-complement-two-eigenvalues.md), a scoped inverse eigenvalue theorem via balanced frugality and Grassmannian repair.
+- [CSP dichotomy for injective reducts of symmetric binary free-amalgamation structures](logic/bodirsky-pinsker-csp-injective-symmetric-binary-free-amalgamation.md): exact finite-palette reduction and hardness in the stated class, not the general Bodirsky–Pinsker conjecture.
