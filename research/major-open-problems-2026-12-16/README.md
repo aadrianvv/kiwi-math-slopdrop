@@ -1368,3 +1368,5 @@
 
 - [Sharp exceptional-modulus mixing for every hyperbolic integer matrix](probability/dubail-massoulie-sharp-all-hyperbolic-matrices.md): extends the lower bound to all fixed dimensions with moduli coprime to the determinant and invariant lattice index, under the stated symmetric Fourier-positive noise condition.
 - [A 2 × countable simple-product unit-distance coloring](discrete/kuperberg-countable-product-unit-coloring.md): answers the separate countable-palette question using a countable-index 2-adic ideal; no finite-palette result is asserted.
+
+- [A complete surface with infinite chromatic number at every geodesic distance](geometry/karabash-geodesic-all-distance-chromatic-instability.md): answers Karabash’s instability questions via variable-length clique patches, with the older fixed-distance construction credited.
