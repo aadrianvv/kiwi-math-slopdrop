@@ -1731,3 +1731,5 @@
 - **A Hölder obstruction for convex Peano curves.** Convex prefixes alone force exponent at most 1/3 in the plane; progress toward, not a proof of, Paszkiewicz’s 1/4 conjecture. The 2024 existence result is credited. [Manuscript](geometry/paszkiewicz-convex-peano-holder-one-third.md)
 
 - **Daley’s 1975 departure-variance conjecture.** In stationary FCFS M/G/1, the exact Poisson variance curve forces exponential service, with only a finite mean. The proof uses a positive functional splitting equation, not a higher-moment condition. [Manuscript](probability/daley-poisson-variance-exponential-service.md)
+
+- **Klee polytope companion.** A fixed slack construction is sharp for side counts congruent to 1 or 2 mod 3 and within one dimension for multiples of three; the six-sided case is already exact. [Manuscript](geometry/klee-universal-polygon-star-sections.md)
