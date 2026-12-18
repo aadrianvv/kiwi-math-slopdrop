@@ -1641,3 +1641,5 @@
 - [How many continuous simplex centers are necessary?](geometry/edmonds-equifacetal-center-count-obstruction.md). A dimension-growing lower bound rules out using one center plus the centroid from dimension four onward.
 - [Near-regular counterexamples to Edmonds’s specific perimeter–incenter criterion](geometry/edmonds-equifacetal-perimeter-incenter-composite-family.md). Extends the dimension-seven counterexample to dimensions tm−1 with t,m≥3.
 - [Sharp missing-edge asymmetry in the distinct-summands Balog–Szemerédi question](number-theory/croot-lev-asymmetric-balog-szemeredi-counterexamples.md). Quantifies the failure of the explicit subset guarantee using the credited Ruzsa coordinate mechanism.
+
+- [Fechtor–Pradines bisection envelopes have area zero](geometry/fechtor-pradines-bisection-envelope-area-zero.md). Fixed-angle limits cannot be space-filling; the winding-area and central-symmetry equality formulas also extend to rough bisection-convex Jordan domains.
