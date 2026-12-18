@@ -1697,3 +1697,5 @@
 - **Signed rooted trees are determined by their P-partition generating functions.** Arbitrary weak/strict edge signs in the rooted Hasse case of the Aliniaeifard–Daugherty–Mason conjecture; no claim for arbitrary unrooted orientations. [Manuscript](combinatorics/p-partitions-signed-rooted-tree-reconstruction.md)
 
 - **Fixed products of finite graphs have finite obstruction lists for basic embeddings.** Answers Cavicchioli–Repovš–Skopenkov (1998), Problem 3.15, by homology injection and marked-tree well-quasi-ordering; no uniform algorithm for varying targets. [Manuscript](topology/basic-graph-embeddings-finite-obstructions.md)
+
+- **Walton–Mandjes α-fair stochastic stability.** Poisson document networks with interior loads are positive Harris recurrent for independent finite-mean sizes and arbitrary positive route-specific α; not a claim for arbitrary utilities or renewal arrivals. [Manuscript](probability/walton-mandjes-alpha-fair-stochastic-stability.md)
