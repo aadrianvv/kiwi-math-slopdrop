@@ -1267,3 +1267,5 @@
 ### Rigorous first finite-size correction for random assignment
 
 [Research manuscript](probability/random-assignment-finite-size-uniform.md): proves the first \(1/n\) correction for iid bipartite assignment with a monotone transformed exponential law and a quadratic expansion at zero, including the corrected replica prediction \(-(1+2\zeta(3))/n\) for uniform weights. The proof combines a uniform selected-edge tail from augmenting paths with Aldous’s essential uniqueness; the earlier replica predictions and exponential exact mean are credited. No higher-order or nonbipartite claim. Independent checks passed; external review pending.
+
+- [Finite scale-uniform Euclidean–hyperbolic distance-graph separator](geometry/euclidean-hyperbolic-distance-graph-separation.md): independently checked proof and exact certificate; exact historical priority still provisional.
