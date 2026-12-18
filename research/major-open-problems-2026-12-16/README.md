@@ -1841,3 +1841,5 @@
 - [Non-Gaussian quantum-graph nodal surplus with nearly equal lengths](analysis/alon-band-berkolaiko-nodal-surplus-near-unit-lengths.md): proposed counterexample to Alon–Band–Berkolaiko’s 2021 universal Gaussian claim on degree-two-free bounded-degree metric graphs, with a [two-port proof and certified variance gap](analysis/alon-band-berkolaiko-nodal-surplus-gaussian-counterexample.md). Separate variance-growth assertion unaffected; one package.
 
 - Companion to the discounted-tree Conjecture 34 counterexample (one package): [finite mean, all logarithmic moments, and a positive power-moment criterion](probability/aldous-bandyopadhyay-finite-mean-moment-boundary.md). Critical unit-weight links permit mean two; the previous common strict discount example uses infinite mean.
+
+- [Uncapped matching and TSP recursions in subunit pseudo-dimension](probability/aldous-bandyopadhyay-matching-tsp-endogeny.md): existence, uniqueness and endogeny for all order statistics and (0<q<1), the outstanding range of Aldous–Bandyopadhyay Open Problems 63–64. Results for larger and unit pseudo-dimension are credited; no finite-TSP theorem claimed.
