@@ -1358,3 +1358,5 @@
 - [Infinite Fourier-translate rank for hypersurfaces with coprime leading parts](analysis/ramm-fourier-rank-coprime-infinity.md): answers the generic-at-infinity case of Ramm’s separate finite-rank question, also covering any shared transverse smooth direction at infinity.
 
 - [Infinite Fourier-translate rank for curved real shared components at infinity](analysis/ramm-fourier-rank-real-shared-infinity.md): extends Ramm’s finite-rank partial result to some common leading factors, including equal nondegenerate indefinite real quadrics.
+
+- [The logarithmic scale for Aldous–Krikun sparse Euclidean cycles](probability/aldous-krikun-logarithmic-sparse-cycles.md): answers Open Problem 5, with a matching logarithmic subcritical maximum in both the binomial and Poisson models and almost-sure convergence above the scale.
