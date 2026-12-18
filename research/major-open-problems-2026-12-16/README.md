@@ -2854,3 +2854,5 @@
 - **Lattice substitute for one-dimensional Fourier-quasicrystal tilings.** One lattice per quasicrystal reproduces a constant-level tiling for every integrable tile, without any support-size restriction. This is the Fourier-quasicrystal case of Kolountzakis–Lev §6.4 and a companion to §6.2. [Manuscript](analysis/kolountzakis-lev-lattice-tiling-quasicrystal-line.md)
 
 - **Exact farthest-point cardinalities under analytic positive curvature.** Every finite number is realized from one source on a positively curved analytic convex hypersurface, with at least d+1 minimizing paths to each farthest point. Same geometric package as the open-family theorem. [Manuscript](geometry/zamfirescu-analytic-convex-exact-farthest-cardinality.md)
+
+- **Megrelishvili’s 2007 Hilbert factor question.** A compact metrizable weak Hilbert orbit of the integers has a countable binary factor with no equivariant weak Hilbert embedding. The obstruction uses the same forward and inverse times. [Manuscript](dynamics/megrelishvili-hilbert-factors-riesz-counterexample.md)
