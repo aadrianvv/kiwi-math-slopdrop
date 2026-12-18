@@ -2626,3 +2626,5 @@
 - **Exact velocity for the bounded-local-time walk.** A finite symmetric transfer matrix determines the speed for each cap, and convergence of its Perron vectors proves Benjamini–Berestycki’s large-cap velocity conjecture. This is separate from the Brownian constraint at a single site. [Manuscript](probability/benjamini-berestycki-bounded-local-time-walk-exact-velocity.md)
 
 - **Maz’ya’s first-normal-order half-space trace question.** Exact weighted Fourier traces are obtained for arbitrary smooth coefficients depending on the normal variable, in the intended compact-core realization and separately in the distributional maximal realization. [Manuscript](analysis/mazya-first-normal-order-exact-halfspace-traces.md)
+
+- **Direct congruence of planar projections with one analytic support.** In any ambient dimension at least three, one real-analytic support suffices for rigidity up to translation and central reflection, even when individual projections have symmetries. [Manuscript](geometry/gardner-directly-congruent-projections-one-analytic-support.md)
