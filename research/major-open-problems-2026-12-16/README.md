@@ -1628,3 +1628,5 @@
 - [Lagacé’s common-point Steklov bound on surfaces](analysis/lagace-steklov-first-eigenspace-pointwise-obstruction.md). No universal finite bound on smooth abstract surfaces even with unit boundary length; thin Euclidean shells disprove the proposed numerical bound, not all Euclidean bounds.
 
 - [The sharp planar answer to Lagacé’s Steklov question](analysis/lagace-steklov-sharp-planar-evaluation.md). The universal constant for smooth unit-perimeter Euclidean domains is √3, sharp by corrugation tuned to exact multiplicity three.
+
+- [The sharp Reuleaux endpoint of Santaló’s diameter–perimeter–area diagram](geometry/santalo-diameter-perimeter-area-reuleaux-endpoint.md). Determines the quadratic term and a microscopic one-point shape law for arbitrary planar convex bodies; not the entire missing arc.
