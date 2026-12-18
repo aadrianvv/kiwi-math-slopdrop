@@ -2248,3 +2248,5 @@
 - [The critical additive-walk Gamma law](probability/asselah-okada-schapira-sousi-critical-gamma-local-time.md): all fixed moments and a common Gamma limit on finite sets at dimension twice the number of walks; the classical one- and two-walk cases are credited and moving tails remain open.
 
 - [Brownian CRT cover-time moments with only offspring variance](probability/acmm-crt-cover-moments-finite-variance.md): all cover and cover-and-return moments converge under finite variance, resolving ACMM Problem 3 via a fringe-height entropy bound.
+
+- [Aldous's exact critical-tree excursion density](probability/aldous-critical-excursion-sharp-density.md): the density is asymptotic to four divided by offspring variance times the inverse square, correcting the coefficient in the 1991 conjecture for all finite-variance critical laws. Companion to the cover-and-return package.
