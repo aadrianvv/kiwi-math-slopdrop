@@ -1531,3 +1531,5 @@
 - [Maz’ya’s geometric Fredholm-radius formula](analysis/mazya-fredholm-radius-signed-ray-chains.md): signed solid-angle chains on arbitrarily small boundary germs give the exact essential spectral radius in the supremum norm, extending the classical one-step essential-norm formula.
 
 - [Ghomi’s two nonconvex Minkowski uniqueness questions](geometry/ghomi-nonconvex-minkowski-sliding-dents.md): sliding dents preserve the smooth curvature and area data, and a matched triangulated notch preserves each convex face’s normal and area.
+
+- [Sharp local integrability for complex elliptic equations](analysis/complex-elliptic-sharp-sector-integrability.md): the exact (p)-elliptic range and sharp symmetric numerical-sector threshold; Hermitian coefficients alone give only the Sobolev guarantee.
