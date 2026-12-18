@@ -2553,3 +2553,5 @@
 - **Wang Open Problem 6, compact/common-center form.** All one-dimensional projections can admit zero-sum four-couplings while the planar law cannot, even for smooth compactly supported densities. [Companion proof](probability/wang-projection-mixability-compact-planar-counterexample.md)
 
 - **Wang Open Problem 6, all finite-mean failure indices.** A centered planar counterexample for each (n\ge3), with projected zero-sum couplings, using a broken-antipodal spectral support. [Companion proof](probability/wang-projection-mixability-integrable-stable-all-orders.md)
+
+- **Denser flag surfaces at all orders and genera.** Improves the Seress–Szabó subpower loss for graphs with cycle neighborhoods and constructs flag triangulations at every prescribed Euler genus. [Manuscript](topology/seress-szabo-dense-flag-surfaces-all-genus.md)
