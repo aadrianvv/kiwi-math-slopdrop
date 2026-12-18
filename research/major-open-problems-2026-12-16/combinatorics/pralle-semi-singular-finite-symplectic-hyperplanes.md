@@ -1,0 +1,45 @@
+# No semi-singular hyperplanes in any finite symplectic dual polar space of rank three
+
+## 1. Scope and consequence
+
+[Pralle, BCC18.4 (2001), Cameron's problem compilation p. 50](https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/allprobs.pdf#page=50) asks which rank-three polar spaces, excluding the Klein quadric, have a family \(H\) of generator planes with a unique distinguished plane \(\delta\): all generators meeting \(\delta\) in a line are in \(H\), while every polar line not contained in \(\delta\) belongs to exactly one generator in \(H\). In the dual polar graph of generator planes this is the semi-singular hyperplane condition of [Pralle (2002), Theorem 2 case 2 and §2](https://doi.org/10.1515/advg.2002.001); his real symplectic example is not excluded by the finite-field proof below.
+
+**Theorem.** No such family exists in \(W(5,q)\) for any finite prime power \(q\). Consequently for every finite \(q\) and \(n\ge2\), every hyperplane of the symplectic dual polar space \(DW(2n-1,q)\) is classical or the extension of a non-classical ovoid of a quad.
+
+[De Bruyn (2013), Corollary 18 and Theorem 19](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v20i2p14/pdf/#page=8) exclude the prime and even-order cases. [De Bruyn (2018), Theorem 1(1) and Corollary 2](https://emis.de/ft/30077#page=3) give the displayed all-rank symplectic classification conditional only on nonexistence of semi-singular hyperplanes in \(DW(5,q)\); the new scope removes that condition also for all odd nonprime \(q\). This classification specifies the possible *forms* of hyperplanes, not a new classification of the ovoids of the quadrangle \(Q(4,q)\). We make no nonexistence or full-classification claim for elliptic orthogonal or nonsplit unitary spaces. In split unitary rank three, the likewise elementary obstruction in §4 is included only as context for the method.
+
+Focused searches for the semi-singular hyperplane condition, symmetric matrices, and Pralle/De Bruyn did not locate this bridge in the later literature or the competing repository. The coding-theoretic side is related to the known translation scheme on symmetric forms: [Schmidt (2020), §3](https://arxiv.org/abs/1803.04274) computes its full spectrum, and its rank-one eigenvalues also give the strict clique bound used here via the ratio bound. His Theorem 4.3 concerning even distance directly applies only to additive codes; no additivity of our hypothetical subset is assumed. The elementary argument below needs just the vanishing of simultaneous rank-one line sums, rather than an optimal rank-metric code bound.
+
+## 2. The entire affine chart and its pencils
+
+Use vector dimensions in this proof. Write the symplectic vector space as \(F^r\oplus F^r\), \(F=\mathbb F_q\), with alternating form \(x^\top y'-y^\top x'\) on \((x,y),(x',y')\). Take the distinguished generator \(\delta\) to be \(0\oplus F^r\), by extending a basis of \(\delta\) to a symplectic basis. The generators disjoint from \(\delta\) are exactly the graphs
+\[
+       \Gamma_A=\{(x,Ax):x\in F^r\},\qquad A=A^\top.
+\]
+For a nonzero vector \(v\in F^r\), the hyperplane \(v^\top x=0\) in the graph \(\Gamma_A\) defines an isotropic \((r-1)\)-space
+\[
+       W=\{(x,Ax):v^\top x=0\}.
+\]
+The unique generator through \(W\) that meets \(\delta\) is \(W+\langle(0,v)\rangle\): any vector of \(\delta\) perpendicular to \(W\) is a multiple of \((0,v)\). In particular its intersection with \(\delta\) is a vector line. The other generators through \(W\) are precisely the graphs of \(A+t vv^\top\), \(t\in F\). In fact an \(r\)-space disjoint from \(\delta\) is a graph, and a symmetric difference of two graph matrices that vanishes on \(\ker(v^\top)\) must be \(w v^\top=t vv^\top\) by symmetry. These statements include all affine lines of every indicated rank-one direction.
+
+Now take \(r=3\). Suppose \(H\) has Pralle's properties. It contains no generator \(G\) meeting \(\delta\) in exactly a vector line \(P\): take a 2-space \(L\subseteq G\) spanned by \(P\) and a vector outside \(\delta\). Then \(\delta\cap L^\perp\) has vector dimension two because pairing this outside vector against \(\delta\) is nonzero (\(\delta^\perp=\delta\)). Its span with \(L\) is a distinct isotropic generator meeting \(\delta\) in a vector 2-space, hence in \(H\). This would give two generators in \(H\) through the polar line \(L\) not contained in \(\delta\). In the terminology of the dual graph, dimension-one intersection with \(\delta\) is distance two, and disjointness is distance three.
+
+It follows that \(S=\{A:\Gamma_A\in H\}\) must meet every affine line \(A+F vv^\top\) exactly once: the preceding computation gives precisely one generator through the underlying polar line outside the affine chart, and it cannot belong to \(H\). Conversely, such a set of affine points together with \(\delta\) and all its distance-one neighbors gives a family of the stated type. Indeed a polar line not contained in \(\delta\) that meets it in a point has a unique generator through it meeting \(\delta\) in a line, namely its span with its perpendicular 2-space in \(\delta\). Its other containing generators meet \(\delta\) only in that point. All disjoint polar lines are exactly the pencils just analyzed (alternatively construct the unique non-opposite extension, and choose any other generator through the line from the \(q+1\) possibilities in the 2-dimensional symplectic quotient). A second distinguished generator would contain a polar line not contained in \(\delta\) and force more than one member of \(H\) through it, contradicting uniqueness.
+
+## 3. No simultaneous rank-one transversal over a finite field
+
+For any \(r\ge3\), there is no subset \(S\subseteq \operatorname{Sym}_r(F)\) with exactly one point on every affine line \(A+F vv^\top\), \(v\ne0\). Indeed suppose \(f=\mathbf1_S\), so
+\[
+               \sum_{t\in F} f(A+t vv^\top)=1
+               \qquad(A\in\operatorname{Sym}_r(F),\ v\ne0).
+ \tag{2}
+\]
+Fix a nontrivial additive character \(\psi\) of \(F\). Every additive character of \(\operatorname{Sym}_r(F)\) has the form \(\chi(A)=\psi(\ell(A))\) for a unique \(F\)-linear functional \(\ell\). This follows by counting dimensions and observing that a nonzero linear functional on this \(F\)-vector space maps onto \(F\), so distinct functionals give distinct characters. In particular this parameterization does not invoke a trace pairing on symmetric matrices, which would be degenerate in characteristic two.
+
+For every \(\ell\), the polynomial \(g(v)=\ell(vv^\top)\) is homogeneous of degree two or identically zero. It has a nonzero zero because \(r\ge3\). For completeness, the number of its zeros modulo the characteristic is obtained by summing \(1-g(v)^{q-1}\) over \(F^r\). The sum vanishes in \(F\): the constant term sums to \(q^r=0\), and each monomial of degree at most \(2(q-1)<r(q-1)\) has a variable of exponent less than \(q-1\), whose sum over \(F\) is zero, also at exponent zero. Hence the number of zeros is divisible by the characteristic, and already includes \(0\). This is the degree-two instance of Chevalley–Warning.
+
+If \(\chi\) is nontrivial, take a nonzero vector \(v\) with \(g(v)=0\), so \(\chi\) is trivial on the entire direction \(F vv^\top\). Multiply (2) by \(\overline{\chi(A)}\) and sum over \(A\). The right side is zero and the left side is \(q\sum_A f(A)\overline{\chi(A)}\). Thus all nonconstant Fourier coefficients of \(f\) vanish. Summing (2) without a character gives the constant coefficient \(1/q\), impossible for an indicator. This proves nonexistence in rank three by §2 and removes the hypothesis in De Bruyn's symplectic classification via his Corollary 2.
+
+## 4. Split unitary comparison
+
+The same argument applies to the full opposite-generator chart of the split Hermitian space of vector dimension \(2r\) over \(K=\mathbb F_{q^2}\), for \(r\ge2\). With the form \(x^*y'+y^*x'\), the disjoint generators are graphs of \(\eta A\) with \(A=A^*\) and \(\overline{\eta}=-\eta\ne0\). For the polar hyperplane \(v^*x=0\) of a graph, the unique containing generator meeting \(\delta\) adds \((0,v)\); the other generators are the affine family \(A+t vv^*\), \(t\in\mathbb F_q\), by the same rank-one computation. A character is parameterized by an \(\mathbb F_q\)-linear functional on the Hermitian matrices, and \(\ell(vv^*)\) is a quadratic form on \(K^r=\mathbb F_q^{2r}\), with a nonzero zero since \(2r>2\). Fourier averages again rule out a transversal. In split unitary rank three this gives the same no-family conclusion, by the argument excluding distance-two generators in §2 (the same perpendicular dimension calculation holds). This unitary case is not counted as new: [De Bruyn (2018), introductory classification](https://backoffice.biblio.ugent.be/download/8591143/8591145#page=3) already records that all hyperplanes in \(DH(2r-1,q^2)\) are classical and cannot give semi-singular hex intersections. The parameterization does not handle the Hermitian space of odd vector dimension, where there is an anisotropic summand.
