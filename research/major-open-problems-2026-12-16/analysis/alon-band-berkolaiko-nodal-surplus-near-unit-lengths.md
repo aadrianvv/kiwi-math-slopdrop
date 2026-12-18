@@ -1,0 +1,52 @@
+# The nodal-surplus counterexample has nearly equal edge lengths
+
+This companion strengthens the two-port counterexample to [Alon–Band–Berkolaiko, Conjecture 3.1](https://arxiv.org/pdf/2106.06096#page=5): no long-terminal/short-block discrepancy is needed, and the underlying graph may be simple. The degree-two-free \(5m+1\)-edge version is within ABB Assumption 1 as written; the simple representation adds degree-two Kirchhoff vertices and is interpreted spectrally by their Remark 2.1.
+
+**Theorem.** There are simple, connected, degree-at-most-four standard Kirchhoff metric graphs of Betti number \(2m\) and \(6m+1\) edges, all edge lengths in \((1,1+m^{-2})\) and rationally independent, for which
+\[
+ \frac{\sigma_m-m}{\sqrt m}
+   \ \Longrightarrow\ \int_0^1 N\bigl(0,(1-u)v_a+u v_c\bigr)\,du,\qquad
+ \frac{\operatorname{Var}\sigma_m}{m}\longrightarrow \frac{v_a+v_c}{2}.  \tag{1}
+\]
+Here \(v_a>0.37\) and \(0.21<v_c<0.35\) are the same two fixed block variances certified in the [main two-port note](alon-band-berkolaiko-nodal-surplus-gaussian-counterexample.md). The limit after exact standardization is not Gaussian. With parallel edges allowed the same conclusion holds on \(5m+1\) edges. The notation in (1) means the mixture with a uniform \(u\), not the Gaussian at the average variance.
+
+## 1. Sectional laws for a simple chain
+
+Use the block and notation from the two-port note: two \(a\)-\(b\) edges and a two-edge path \(a\)-\(c\)-\(b\), with ports \(a,c\). Join \(c_i\) to \(a_{i+1}\) by bridges, and give \(a_1,c_m\) a terminal leaf edge each. This has \(4m+(m-1)+2=5m+1\) edges. For the simple version subdivide **one direct \(a\)-\(b\) edge in every block**, giving \(6m+1\) edges, and then choose all individual edge lengths near 1, including both parts of every subdivided edge. In either version the degrees of \(a,b,c\) including any connecting or terminal edge are 4, 3, 3; the subdivision vertices have degree two and the terminal leaves degree one. The bridges and subdivisions do not change Betti number \(2m\).
+
+We use the exact ABB Proposition 6.1 formula
+\(\mathcal L(\sigma)=\sum_e\ell_e W_e/\sum_e\ell_e\), and their Lemma 6.7, (6.12): under the normalized generic-section law for \(W_e\), all phases except the marked edge phase are independent uniform modulo \(2\pi\). The counting identity in the two-port note is \(\sigma=\sum_e {\bf1}_{u_xu_y\sin\theta_e<0}-n_+(M)\), when all sine denominators are nonzero. Its bridge Schur rule cancels the excess-zero indicator on the bridge against a positive pivot, and transforms the downstream diagonal \(F\) to the load \(\tan(\theta+\arctan F)\) upstream. An unmarked bridge angle is independent uniform, so this is standard Cauchy independent of the entire downstream graph and its local surplus. An unmarked terminal leaf supplies the initial Cauchy in the same way. Both extreme terminal sectional laws are thus the original \(m\)-fold iid port convolutions.
+
+All uses of the ABB sectional laws below are on the degree-two-free graph. In the simple representation its artificial subdivision vertices will be suppressed before applying these laws.
+
+### A marked bridge
+
+If \(e=c_i a_{i+1}\) is marked, cut it. Use the two components rooted at its endpoints and eliminate each towards its root. Let their effective diagonals be \(F_L,F_R\). The bridge secular equation reads
+\[
+ (F_L-\cot\theta_e)(F_R-\cot\theta_e)-\csc^2\theta_e=0,
+ \qquad
+ (F_L+F_R)\cot\theta_e=F_L F_R-1 .
+\]
+Almost surely \(F_L+F_R\ne0\): it is a nonidentically-zero rational function of the other half-angle coordinates, as seen with all other phases small and positive. In detail, in each rooted component the root-deleted matrix is negative definite at sufficiently small positive common phase, and the quadratic form on constants is strictly positive (each edge adds \(2\tan(\theta/2)>0\) to it), so the scalar Schur complement is positive. A sine-zero phase would impose $u_R=s u_L$, $s=\cos\theta_e=\pm1$; its outgoing derivatives $j,-s j$ would then give $(F_L+F_R)u_L=0$ by the two endpoint equations. The nonsingular deleted minors rule out a nonzero eigenfunction with both roots zero. Thus the two bridge solutions have nonzero sine. For either solution the bridge indicator cancels the extra two-root pivot exactly as for the unmarked bridge; there is no other change to the two component surpluses. Their phases are independent by Lemma 6.7. The left component, observed from its \(c\)-port, contributes \(i\) iid variables of law \(\sigma_c\); the right contributes \(m-i\) iid of law \(\sigma_a\), independently.
+
+### A marked edge in a block
+
+Suppose \(e\) is any edge of block \(i\). Eliminate both exterior portions toward it through the unmarked bridges, retaining the whole marked block. Their surplus terms are independent sums of \(i-1\) variables of law \(\sigma_c\) and \(m-i\) of law \(\sigma_a\), by Lemma 6.7 and the bridge rule. Solving the central secular equation may depend on both sides but cannot alter these exterior terms. The remaining central contribution is a sum of at most four extra-edge-zero indicators minus the positive index of a matrix of order at most three. In particular its distance from 1 is bounded by an absolute constant, regardless of the choice of the marked phase over the others.
+
+For completeness, the marked edge has nonzero sine almost surely in this last argument. It is a nonbridge with distinct endpoints \(x,y\). If its phase lies in \(\pi\mathbb Z\), write \(s=\cos\theta_e\in\{-1,1\}\); along that edge one must have \(u_y=su_x\), and the two normalized outgoing derivatives are \(j,-sj\) for a single scalar \(j\). A secular solution implies that the compression of \(M_{\rm rest}\) to \(V_s=(\delta_x-s\delta_y)^\perp\) is singular, by projecting the vertex equations to \(V_s\). The vector of vertex values cannot be zero, because the other edges have nonzero sine and the remaining Kirchhoff equations would then also force \(j=0\). Singularity of this compression is a null event under Haar other phases: the determinant has an analytic numerator after clearing sine denominators, and is not identically zero. To see the latter, specialize the other phases to a common small positive \(\varepsilon\), so \(M_{\rm rest}=-L_{\rm rest}/\varepsilon+O(\varepsilon)\), with \(L_{\rm rest}\) the ordinary positive graph Laplacian. The rest is connected. For \(s=-1\), its restriction to \(V_s\) is strictly positive definite and the compressed \(M_{\rm rest}\) is negative definite for small \(\varepsilon\). For \(s=1\), the compressed form of \(M_{\rm rest}\) is negative definite on the orthocomplement of the constants and strictly positive on the constant line (edge row contributions \(\tan(\varepsilon/2)\)); its constant Schur complement is therefore positive, and the compression invertible. This proves the claimed generic sine condition even for the marked edge.
+
+## 2. Mixing over positions with actual nearly equal lengths
+
+Give a marker in block \(i\) or on the bridge immediately to its right location parameter \(u_e=i/m\); the left and right terminal edges get \(u_e=0,1\) respectively. The empirical measure of \(u_e\), uniformly weighted over the degree-two-free edge set, tends to uniform measure on \([0,1]\) by ordinary Riemann sums. For the literal degree-two-free example choose actual positive rationally independent lengths for every edge in \((1,1+m^{-2})\), possible by avoiding countably many rational hyperplanes inside that open box. ABB's actual weights satisfy \(\ell_e/\sum_f\ell_f=(1+O(m^{-2}))/|E|\) uniformly.
+
+For the simple representation, choose the degree-two-free lengths in the same intervals except one direct \(a\)-\(b\) edge in each block, whose length is instead in \((2,2+2m^{-2})\); again choose them rationally independent. The extra weight is at precisely one marker per block, so the weighted marker parameters still converge to the uniform law (one gets asymptotically six units per interior position rather than five). Split each of these doubled edges into two individual lengths in \((1,1+m^{-2})\). The allowed intervals for splitting are open and nonempty. A rational linear relation among the refined lengths that is identically zero in the split variables would have equal coefficients for the two pieces of every split edge and would give a rational relation among the independent original lengths. Thus all nontrivial relations can be avoided. Also avoid the interior zero locations of the original generic eigenfunctions, countable on each edge. Kirchhoff degree-two matching preserves the metric operator, hence the nodal zero set and spectral index; after this choice the original and refined generic eigenfunctions coincide (an originally nongeneric eigenfunction cannot become generic by adding vertices). Therefore the subdivided simple graph has exactly the same surplus law as the suppressed graph with its chosen lengths. In either version the weighted marker parameters converge to uniform, without domination by one edge or by long appended trees.
+
+Uniformly over markers, the \(W_e\)-distributed \(\sigma-m\) differs by a bounded random variable from a sum of \(k_c\) independent centered block variables from port \(c\) and \(k_a\) from port \(a\), where \(k_c=m u_e+O(1)\), \(k_a=m(1-u_e)+O(1)\). No independence of the bounded error is needed. At any fixed Fourier argument \(t\), boundedness of the block variables gives
+\[
+ \bigl(1-v_c t^2/(2m)+O_t(m^{-3/2})\bigr)^{k_c}
+ \bigl(1-v_a t^2/(2m)+O_t(m^{-3/2})\bigr)^{k_a}
+  = e^{-t^2[(1-u_e)v_a+u_e v_c]/2}+o_t(1)
+\]
+uniformly, and the bounded error changes the characteristic function by \(O_t(m^{-1/2})\). Mixing using the exact length weights yields the first part of (1). Each \(W_e\) has mean \(m\) by ABB (6.7). Cauchy–Schwarz shows that the bounded error changes its second moment around \(m\) by \(O(\sqrt m)\) uniformly, so the variance convergence in (1) follows from the same marker averaging. The standardized limiting normal mixture has fourth moment strictly above 3 by strict variance of the uniform mixing parameter and \(v_a\ne v_c\), so is not standard Gaussian.
+
+This establishes the conjecture's failure for simple, uniformly bounded degree graphs with linearly many edges in the Betti number, and for rationally independent metrics arbitrarily near the equilateral metric at every size. It does not address exactly rationally dependent lengths or the separate linear-variance assertion in Conjecture 3.1.
