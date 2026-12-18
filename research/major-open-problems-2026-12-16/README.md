@@ -1567,3 +1567,5 @@
 
 - [Reflectionless measures and nonpolar defects](analysis/critical-reflectionless-nonpolar-defect.md): a finite-energy absolutely continuous probability with vanishing principal values almost everywhere for its own measure but a nonpolar first-variation defect. Refutes the compact-polar formulation.
   - [Exact interval support](analysis/critical-reflectionless-interval-support.md) also treats the literal finite-arc absolutely continuous formulation, not the rational-square theorem.
+
+- [Sharp planar Poisson forest degree tails](probability/baccelli-bordenave-planar-directed-forest-degree-tail.md): exact logarithmic Palm tail and almost-sure maximum degree, not a full distribution or a claim for the radial tree.
