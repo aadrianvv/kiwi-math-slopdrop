@@ -2277,3 +2277,5 @@
 - [Rademacher–Vempala’s random-plane convexity conjecture is false](geometry/rademacher-vempala-random-plane-convexity-counterexample.md): a symmetric analytic hourglass stays at least one-tenth away from convexity while the exact sample-generated section fails only with exponentially small probability. Also handles the affine plane of three independent samples.
 
 - [Lyons–White’s concavity question for deterministic Coxeter rates](probability/lyons-white-coxeter-concave-escape-speed.md): affirmative for all nonnegative rates, by applying the credited harmonic-cocycle energy principle and a direct continuous-time derivation. No finite-time concavity is claimed.
+
+- [Fixed-dimensional failure of the sampled-plane linear bound](geometry/rademacher-vempala-fixed-dimension-linear-failure.md): in every fixed dimension at least five, no finite dimension-dependent factor restores the conjectured linear dependence. Companion to the analytic counterexample.
