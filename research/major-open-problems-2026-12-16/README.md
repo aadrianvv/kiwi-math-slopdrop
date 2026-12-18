@@ -1395,3 +1395,5 @@
 - [Maz’ya Problem 28: the cube’s sharp Hölder exponent](analysis/mazya-cube-holder-orthant-exponent.md): the global endpoint has asymptotic equivalent H n² 2⁻ⁿ, upgrading Humbert–Raschel’s bounds for the equivalent exterior-orthant eigenvalue to a matching polynomial order and leading constant.
 
 - [Glasgo: inverse floating bodies are nonunique](geometry/glasgo-floating-body-noninjective.md): two noncongruent equal-area quadrilaterals have the same convex floating bodies at every relative depth above any prescribed positive cutoff below 4/9, with nonempty interior at cutoff.
+
+- [Aldous: geometrically stopped Metropolis on Cayley graphs](probability/aldous-cayley-metropolis-geometric-stopping.md): monotonicity and uniform relaxation comparison fail, with fast-base Cayley examples matching the linear degree bound at every fixed parameter.
