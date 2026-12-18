@@ -2918,3 +2918,5 @@
 - **A nilpotent-radical case of Passman's twisted-algebra question.** Simplicity excludes nonsolvable groups with nilpotent solvable radical over arbitrary fields. [Manuscript](algebra/passman-simple-twisted-group-algebras-normal-sylow-radical.md)
 
 - **Fixed-degree Aldous–Fill 7.10 counterexample.** Explicit simple vertex-transitive degree-14 graphs retain a signed Fourier bias for the last new vertex from a fixed start. Same problem as the clique-cycle result. [Manuscript](probability/aldous-fill-last-vertex-bounded-degree-counterexample.md)
+
+- **Makai–Martini antipodal sets in codimension two.** Simultaneous projection to dimension at most three gives the exact weak and strict bounds and their equality models in every ambient dimension. [Manuscript](geometry/makai-martini-antipodal-simplices-codimension-two.md)
