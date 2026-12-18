@@ -1158,7 +1158,7 @@
 
 ### Prescribed Steklov conductivities on vanishing-height fixed-boundary graphs
 
-[General tensor theorem](analysis/steklov-fixed-boundary-programmable-conductivity.md) and [variational proof](analysis/steklov-fixed-boundary-high-conductivity-graphs.md): for any smooth uniformly positive bulk conductivity on a bounded smooth domain of dimension at least three, construct uniformly flat-approaching codimension-one graphs with exactly the original boundary, realizing its full fixed-index rescaled Steklov spectrum and a trace-integral volume law. Prior fixed-boundary unboundedness and forward rough-surface homogenization are credited. Independent proof check passed; external review pending.
+[Embedded filling theorem](analysis/steklov-prescribed-embedded-filling-programmable-conductivity.md), with [flat tensor construction](analysis/steklov-fixed-boundary-programmable-conductivity.md) and [variational proof](analysis/steklov-fixed-boundary-high-conductivity-graphs.md): for any fixed smooth compact embedded filling of dimension at least three and any smooth uniformly positive intrinsic conductivity, construct small normal perturbations with exactly the original boundary and topology, realizing its full fixed-index rescaled Steklov spectrum and a trace-integral volume law. Prior fixed-boundary unboundedness and forward rough-surface homogenization are credited. Independent proof check passed; external review pending.
 
 ### Sharp boundary representations for distributional Bergman Toeplitz symbols
 
