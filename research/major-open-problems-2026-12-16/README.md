@@ -1425,3 +1425,5 @@
 - [Aldous–Ong–Zhou: strictly positive merger rates need not preserve hegemony](probability/aldous-empires-strict-rate-nonmonotonicity.md): explicit periodic tessellation and larger positive rates destroy the infinite empire in finite-time behavior; this is the monotonicity question, not the constant-rate-one conjecture.
 
 - [Steiner companion: the flat polyhedral phase](geometry/steiner-spanner-polyhedral-sharp-phase.md): a different sharp exponent (d−1)/d for every fixed polyhedral norm, for uniform random and worst cube inputs and with the exact-stretch endpoint. No lattice analogue asserted.
+
+- [Betsakos–Boudabra–Markowsky: spiral-like Brownian survival](probability/betsakos-boudabra-markowsky-spirallike-exit-tail.md): the critical Hardy exponent is attained as a survival lower bound, proving both 2020 spiral-like conjectures, not an unrestricted domain comparison.
