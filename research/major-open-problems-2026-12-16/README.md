@@ -1636,3 +1636,8 @@
 - [Edmonds’s finite continuous simplex-center conjecture](geometry/edmonds-equifacetal-finite-continuous-centers.md). Explicit finite analytic centers characterize equifacetality in every dimension, proving Versions 1 and 2 independently of the Version 3 counterexample.
 
 - [Ruzsa’s natural-density triple-sumset gap question has a negative answer](number-theory/ruzsa-natural-density-iterated-sumset-gaps.md). For each fixed h, one positive-natural-density set has gaps of length b^(1−o(1)) in hA starting at b, even though relative gaps necessarily tend to zero.
+
+- [Foss’s shortest-count queue can have continuum-many stationary regimes](probability/foss-jsq-periodic-continuum-stationary-regimes.md). Nonuniqueness survives exponentially mixing arrival-index input; the separate periodic construction disproves weak convergence from a fixed independent initialization.
+- [How many continuous simplex centers are necessary?](geometry/edmonds-equifacetal-center-count-obstruction.md). A dimension-growing lower bound rules out using one center plus the centroid from dimension four onward.
+- [Near-regular counterexamples to Edmonds’s specific perimeter–incenter criterion](geometry/edmonds-equifacetal-perimeter-incenter-composite-family.md). Extends the dimension-seven counterexample to dimensions tm−1 with t,m≥3.
+- [Sharp missing-edge asymmetry in the distinct-summands Balog–Szemerédi question](number-theory/croot-lev-asymmetric-balog-szemeredi-counterexamples.md). Quantifies the failure of the explicit subset guarantee using the credited Ruzsa coordinate mechanism.
