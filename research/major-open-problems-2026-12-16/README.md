@@ -3013,3 +3013,5 @@
 - **Exact gate switching and optimal Gehring–Hayman deterioration.** In an explicit two-gate doubly connected family, the globally shortest geodesic switches routes at an exact threshold, and the arbitrary-path comparison constant has sharp inverse square-root order despite common uniform perfection. [Manuscript](analysis/herron-gehring-hayman-two-gate-crossover.md)
 
 - **Aleman et al.’s Hardy paraproduct endpoint.** Question 1.3 has an affirmative answer for all (p>0), including the quasi-Banach range; the criterion is (g^{n+1}) in BMOA. [Manuscript](analysis/aleman-et-al-hardys-paraproduct-question-1-3.md)
+
+- **Exact idle and high-staffing delay exponents in the general-service Halfin–Whitt regime.** Answers the Gaussian exponent equality questions in Goldberg (2016), under the Aghajani–Ramanan stationary-limit conditions and with the many-server limit taken first. [Manuscript](probability/goldberg-halfin-whitt-idle-delay-exact-gaussian-exponents.md)
