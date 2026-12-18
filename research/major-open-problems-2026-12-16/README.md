@@ -1471,3 +1471,5 @@
 - [Alon–Jaeger–Tarsi over F5 through Euler genus two](algebra/alon-jaeger-tarsi-klein-bottle.md): adds Klein-bottle supports to the toroidal theorem; larger genus is not addressed.
 
 - [The Budd constants on deterministic lattices](probability/budd-high-density-lattice-universality.md): the same high-density time and hop limits, with an argument removing lattice anisotropy.
+
+- [The hard exact-distance perimeter limit on closed manifolds](geometry/exact-distance-cross-avoidance-closed-manifolds.md): generalizes the spherical cross-avoidance limit and fixed-mass profile, without imposing an antipodal constraint.
