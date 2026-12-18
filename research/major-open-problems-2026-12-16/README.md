@@ -2439,3 +2439,5 @@
 - [Lauret–Linowitz Q8.9 for smooth common quotients](geometry/lauret-linowitz-lens-smooth-quotient-commensurability.md): nonisometric equal-order lens spaces cannot share a finite-degree smooth quotient manifold. Ikeda's isospectral pair gives the counterexample; common orbifolds and prior ordinary length audibility are separate.
 
 - [Aldous–Janson OP8: uniform harmonic-descent occupation errors](probability/aldous-janson-harmonic-descent-uniform-occupation.md): all-size two-sided bounds and the near-diagonal equivalent; two stated weighted Ansätze fail. Exact residue prior and the previously implicit benchmark coefficient are credited. Part of the beta-splitting project, distinct from OP16.
+
+- [Generic bare-length rigidity for polynomial-power norms](geometry/generic-bare-length-rigidity-polynomial-norms.md): in every dimension essentially every lattice is recovered up to the fixed norm’s linear isometries, without multiplicities. Veronese tensor rigidity extends the classical quadratic context; this does not assert rigidity of every lattice.
