@@ -1725,3 +1725,5 @@
 - **Aldous–Fill’s complete-graph antivoter conjecture.** The complete graph uniquely maximizes stationary variance among regular graphs of given order; includes a quantitative deficit via a general reversible hitting-time transform comparison. [Manuscript](probability/aldous-fill-antivoter-variance-complete-maximum.md)
 
 - **Fixed-vector Witsenhausen companion.** Sharp total coefficient 20/9 in dimension two, with a triangular lattice achieving and a periodic packing–moment characterization in every fixed dimension at high variance. [Manuscript](probability/witsenhausen-finite-vector-triangular-sharp.md)
+
+- **Melzak’s sharp edge-length inequality for prismatoids.** Unrelated parallel polygonal bases are allowed; the equal-edge right triangular prism is the unique equality case. No general polyhedron claim. [Manuscript](geometry/melzak-shortest-edge-prismatoids.md)
