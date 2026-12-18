@@ -1630,3 +1630,5 @@
 - [The sharp planar answer to Lagacé’s Steklov question](analysis/lagace-steklov-sharp-planar-evaluation.md). The universal constant for smooth unit-perimeter Euclidean domains is √3, sharp by corrugation tuned to exact multiplicity three.
 
 - [The sharp Reuleaux endpoint of Santaló’s diameter–perimeter–area diagram](geometry/santalo-diameter-perimeter-area-reuleaux-endpoint.md). Determines the quadratic term and a microscopic one-point shape law for arbitrary planar convex bodies; not the entire missing arc.
+
+- [Edmonds’s perimeter–incenter criterion fails in dimension seven](geometry/edmonds-equifacetal-perimeter-incenter-counterexample.md). An exact rational simplex is vertex-uniform with equal incenter and centroid, yet has two vertex orbits. Includes exhaustive symmetry replay.
