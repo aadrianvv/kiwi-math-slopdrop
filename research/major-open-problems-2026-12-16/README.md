@@ -2922,3 +2922,5 @@
 - **Makai–Martini antipodal sets in codimension two.** Simultaneous projection to dimension at most three gives the exact weak and strict bounds and their equality models in every ambient dimension. [Manuscript](geometry/makai-martini-antipodal-simplices-codimension-two.md)
 
 - **Isaacs–Passman for split metabelian groups.** A modular orbit-pencil bound proves sharp simultaneous avoidance for split abelian-by-abelian p-groups in arbitrary class and exponent. Companion to the Lazard case. [Manuscript](algebra/isaacs-passman-split-metabelian-orbit-pencils.md)
+
+- **Stationary mean bias for projected stochastic gradient.** At a smooth strictly active constraint, an exact first-order bias includes boundary curvature times the cross-covariance of the gradient noise. [Manuscript](probability/pasupathy-honnappa-hunter-projected-sgd-curvature-bias.md)
