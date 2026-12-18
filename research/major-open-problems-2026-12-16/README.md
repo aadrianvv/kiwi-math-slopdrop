@@ -2971,3 +2971,6 @@
 - **Wu’s exact empirical Markov equation.** In a smooth triangular model, the finite-particle empirical process is Markov exactly when the interaction matrix is deterministic and permutation invariant; extra score variables give a Markov lift. Same Wu package, not a claim about a limiting SPDE. [Manuscript](probability/wu-empirical-diffusion-exact-markov-obstruction.md)
 
 - **Vuorinen’s circular-width distortion question.** Uniform comparison for real-linear maps grows linearly with condition number; more generally it is equivalent to being bi-Lipschitz in logarithmic coordinates. [Manuscript](analysis/vuorinen-circular-width-logarithmic-bilipschitz.md)
+
+- **Ward’s equal-service priority factor.** In the two-class exponential patience model, static priority has an exact optimality region and a sharp penalty-ratio factor at each server count. [Manuscript](probability/ward-reneging-sharp-static-priority-factor.md)
+- **Largest possible cospectral bipartition ambiguity.** Two quadratic families of orders attain the universal upper bound, and the two extremal trees are uniquely determined. [Manuscript](combinatorics/zwierzynski-cospectral-bipartition-maximum-ambiguity.md)
