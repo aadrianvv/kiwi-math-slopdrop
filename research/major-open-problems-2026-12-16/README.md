@@ -1415,3 +1415,5 @@
 - [Nagy and Koshevoy: compactly supported densities with identical halfspace depth](geometry/nagy-halfspace-depth-absolutely-continuous-counterexample.md): the nonuniqueness persists without atoms despite all exponential moments, refuting the literal published characterization claim. The densities are unbounded at two tips, not bounded or smooth.
 
 - [Aldous: a local predictor for Bayesian Laplacian gaps](probability/aldous-bayesian-laplacian-bounded-degree-motif-predictor.md): exact logarithmic-time asymptotics for every bounded-degree graph sequence at unit rates, showing rare local motifs can determine the limit. The earlier high-girth result on main is credited; no coupled-in-time process or critical fluctuations are claimed.
+
+- [Bayesian Laplacian companion: arbitrary bounded true rates](probability/aldous-bayesian-laplacian-bounded-rates.md): the local predictor covers heterogeneous bounded edge rates, including rates tending to zero or equal to zero, at logarithmic observation times. This is still a fixed-time result.
