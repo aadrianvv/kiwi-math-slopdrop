@@ -1974,3 +1974,5 @@
 - [Small-set expansion for rational Möbius families](additive-combinatorics/croot-lev-mobius-family-expander-classification.md): an exact projective-line obstruction when the two input sets can be chosen independently, and superlinear expansion for all other bounded-degree families up to the square-root prime scale. Only the large-input positive implication transfers to the same-set Croot–Lev question.
 
 - [Optimal voluntary rejection in Coffman–Mallows–Poonen circle parking](probability/coffman-mallows-poonen-optimal-circle-parking.md): an exact Bellman rule and sharp square-root growth with a certified-computable limiting coefficient, versus the smaller forced-acceptance exponent.
+
+- [Burdzy–Kendall shy couplings with no deterministic companion](probability/burdzy-kendall-shy-neumann-screen.md): a connected bounded three-dimensional Neumann-screen domain separates a shy coupling from every deterministic Borel companion under the canonical arbitrary-domain reflected-motion convention. No smooth-domain or Euclidean unsplit strong Markov assertion.
