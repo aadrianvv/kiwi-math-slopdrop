@@ -2969,3 +2969,5 @@
 - **Fejes Tóth’s hyperbolic saturation grade.** The grade for the regular p-gon packing with three tiles at each vertex grows linearly in p, and so does its order of solidity. The exact grade is not claimed. [Manuscript](geometry/fejes-toth-hyperbolic-packing-linear-saturatedness.md)
 
 - **Wu’s exact empirical Markov equation.** In a smooth triangular model, the finite-particle empirical process is Markov exactly when the interaction matrix is deterministic and permutation invariant; extra score variables give a Markov lift. Same Wu package, not a claim about a limiting SPDE. [Manuscript](probability/wu-empirical-diffusion-exact-markov-obstruction.md)
+
+- **Vuorinen’s circular-width distortion question.** Uniform comparison for real-linear maps grows linearly with condition number; more generally it is equivalent to being bi-Lipschitz in logarithmic coordinates. [Manuscript](analysis/vuorinen-circular-width-logarithmic-bilipschitz.md)
