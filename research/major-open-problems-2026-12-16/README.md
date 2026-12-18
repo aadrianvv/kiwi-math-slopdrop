@@ -1403,3 +1403,5 @@
 - [Collins–Shor: the tree-distance peak upper bound](discrete/collins-shor-tree-distance-peak-upper.md): the published rounded upper bound holds for every tree; the conjectured lower bound remains open, with an error at most two indices here.
 
 - [CSP for the two-axis equality grid](discrete/csp-infinite-two-axis-equality-grid.md): full P/NP-complete classification for every finite-signature reduct, including the anonymous rook graph and mixed-axis constraints, with higher-axis scope explicitly open.
+
+- [Aldous–Lando and Tóth: sharp absolute Steiner-spanner length](geometry/aldous-lando-steiner-stretch-length-sharp.md): matching two-parameter bounds for average and worst cube inputs and integer lattice sections in every fixed dimension; both planar stretch–length exponents are 3/4.
