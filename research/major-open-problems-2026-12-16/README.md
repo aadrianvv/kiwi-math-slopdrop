@@ -2302,3 +2302,6 @@
 - [Sharp subgaussian projection loss in every dimension and codimension](geometry/paouris-subgaussian-projection-sharp-codimension.md): the worst ratio is comparable to the minimum of the square root of the projected dimension and one plus the codimension. Refines Paouris’s projection question; the earlier negative answer is credited.
 
 - [Sharp norm gaps for Brown’s and Kim’s Koopman convex-hull questions](operator-theory/brown-kim-koopman-norm-convex-hull.md): exact distances in two operator norms, separated by the mass of nondeterministic fibres. Shows the proposed norm closures are proper without asserting a classification of all operators in them.
+
+- [Cameron’s inversive-plane circle separation](geometry/cameron-inversive-plane-separation-classification.md): exact classification for quadratic-field Miquelian planes, no nonvacuous finite cases, and strictly convex smooth non-Miquelian examples. Does not classify all infinite inversive planes.
+- [Complete coding-base classification for homogeneous two-branch Cantor sets](probability/benjamini-peres-cantor-coding-commensurate-classification.md): the balanced law occurs exactly for integer commensuration; irrational commensuration also forces strict dimension drop. Completes the earlier incommensurate result, as one project.
