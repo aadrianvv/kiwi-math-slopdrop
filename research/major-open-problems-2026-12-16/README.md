@@ -1737,3 +1737,5 @@
 - **Melzak’s coordinate monotonicity problem.** Coordinatewise monotonicity holds in dimensions at most two and fails arbitrarily badly already for analytic positive-curvature bodies in the positive orthant of dimension three. [Manuscript](geometry/melzak-lp-minimizers-coordinate-reversals.md)
 
 - **Aldous–Fill antivoter companions.** A bottom-gap-only CLT criterion and the exact non-Gaussian mixture for the original almost-bipartite example, with the sharp degree-growth threshold in that family. [CLT](probability/aldous-fill-antivoter-spectral-central-limit.md) · [Mixture](probability/aldous-fill-antivoter-gaussian-mixture.md)
+
+- **Hilbert triangulations for every exponent-two simplicial lattice cone.** A half-integral invariant survives each stellar subdivision, giving coherent unimodular triangulations even at unbounded index beyond the totally equimodular class. [Manuscript](discrete-geometry/simplicial-cones-binary-quotient-hilbert-triangulation.md)
