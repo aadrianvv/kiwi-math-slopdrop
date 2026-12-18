@@ -3137,3 +3137,5 @@
 - **Global lower-order intersection-body convergence.** For every integer 1≤i≤n−2, all positive star bodies, and even nonzero nonnegative L^(i+1) data, converge after normalization to the ball with eventual smooth convergence and an attained signed degree-two leading mode. Lin–Xiong’s two-cycle rigidity is credited. [Manuscript](geometry/lin-xiong-lower-intersection-bodies-global-star-attractor.md)
 
 - **Cameron’s short orbital digraph bound is false.** A primitive symmetric-group action in each odd degree n≥5 needs n positive letters to make the specified orbital digraph strongly connected, not n−1. No claim for inverse-closed alphabets. [Manuscript](combinatorics/cameron-short-orbital-digraph-n-minus-one-counterexample.md)
+
+- **Lassak’s 1993 symmetric rectangular sandwich question.** The worst ratio is exactly n and is attained by suitably anisotropic cross-polytopes, with only their coordinate orientations optimal. The exact powers-of-two candidate is not decided by this proof. [Manuscript](geometry/lassak-symmetric-rectangular-sandwich-sharp.md)
