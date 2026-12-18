@@ -2405,3 +2405,5 @@
 - [Baumslag N5: effective direct decomposition with arbitrary torsion](algebra/baumslag-nilpotent-direct-decomposition-with-torsion.md), resolving the full finitely generated nilpotent problem. The earlier torsion-free algorithm and rational matching theorem are credited.
 
 - [Milman’s Gaussian Busemann–Petty dilation problem in the last two dimensions](geometry/milman-gaussian-busemann-petty-all-dilations.md): smooth bodies refute comparison in dimensions five and six even when every dilation and every decreasing radial section weight is known. The classical positive dimensions and prior ≥7 construction are credited.
+
+- [Belardo–Cioabă–Koolen–Wang paired-cycle question](combinatorics/belardo-signed-cycle-bouquet-minimum.md): complete minimum-radius signing rules for common-hub bouquets, a tree-backbone extension, and an exact cactus obstruction under broader gluing.
