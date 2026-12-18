@@ -1555,3 +1555,5 @@
   - [Product-normalized uniform Frobenius upper](geometry/frobenius-uniform-product-tail-conjecture.md) proves Strömbergsson’s explicit conjecture without coordinate comparability; with the lower result it gives sharp order to the natural finite-size scale.
 
 - [Maz’ya P48 for smooth anisotropic critical Hamiltonians](analysis/mazya-anisotropic-large-p-laplace.md): existence, uniqueness, and sharp normal blow-up for p≥2 with boundary control. The [literal interior-only obstruction](analysis/mazya-p48-literal-boundary-coefficient-obstruction.md) explains why some boundary control is necessary; it is not a counterexample to the corrected theorem.
+
+- [Critical deletion in one-dependent four-colorings](probability/holroyd-liggett-critical-color-deletion.md): exact multiwindow law and uniqueness reduction to three colors, not either uniqueness conjecture itself.
