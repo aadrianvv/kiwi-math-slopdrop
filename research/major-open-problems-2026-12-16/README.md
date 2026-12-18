@@ -1577,3 +1577,5 @@
 - [Wachspress injectivity counterexample](geometry/wachspress-octahedral-fold-counterexample.md): rational octahedra yield an axis fold with three interior preimages; products disprove Winter’s conjecture in every dimension at least three.
 
 - [Stewart inner centroid intersections for simplex free sums](geometry/stewart-inner-symmetrization-simplex-free-sums.md): sharp simplex bound for those free sums and polytopes with at most d+2 vertices, not the unrestricted conjecture.
+
+- [Synchronous Brownian reflection outside ellipses](probability/burdzy-synchronous-ellipse-oscillation.md): the separation almost surely oscillates between arbitrarily small and arbitrarily large distances for every distinct fixed pair. Prior disc nonconvergence and its harmonic coordinate are credited.
