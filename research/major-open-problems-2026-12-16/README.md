@@ -2427,3 +2427,5 @@
 - [The first missing Brownian span has an absolutely continuous law](probability/evans-pitman-tang-first-missing-span-absolute-continuity.md), resolving the T₁ clause of Evans–Pitman–Tang Open Problem 3.6(2) with an exact expectation formula for its density.
 
 - [Cameron Problem 110: short orbital digraph counterexamples](algebra/cameron-short-orbital-digraph-counterexamples.md): odd-degree symmetric groups with two generators require radius n rather than n−1 for one ordered pair (positive words).
+
+- [Steinerberger almost-distinct subset sums and critical occupancy](number-theory/steinerberger-almost-distinct-subset-sums-critical-occupancy.md): global Poisson occupancy profile at the critical scale and almost-all distinct with maximal summand o(2^n); does not give all distinct sums. Near-zero local Poisson prior credited.
