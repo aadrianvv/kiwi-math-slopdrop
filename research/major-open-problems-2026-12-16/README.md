@@ -1247,3 +1247,7 @@
 ### An affirmative proof of Maz’ya’s polyharmonic spectral alternative
 
 [Research manuscript](analysis/mazya-polyharmonic-spectral-alternative.md): a form-Weyl modulation argument shows that if zero is spectral, the essential spectrum is the full positive half-line, for nonnegative locally integrable potentials and all positive real orders in the stated form realizations. This proves the assertion of Problem 37. Independent proof check passed; exact overlap with Yafaev’s bibliographically verified 1973 sequel remains unchecked, so first priority is not claimed.
+
+### Wave focusing refutes Maz’ya’s universal bounded-domain \(L^p\) estimate
+
+[Research manuscript](analysis/mazya-lp-wave-focusing-counterexample.md): gives real compactly supported tests in a fixed ball violating the proposed \(L^p\) analogue of Hörmander’s estimate for the wave operator, already at \(p=6\) in five spatial dimensions and for any fixed \(p>2\) in sufficiently high dimension. The spherical-means and wave-focusing tools are classical; the universal Problem 61 assertion is false, with no claim about \(p<2\) or a sharp fixed-dimensional threshold. Independent checks passed; external review pending.
