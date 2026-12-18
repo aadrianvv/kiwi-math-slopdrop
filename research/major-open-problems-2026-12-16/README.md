@@ -1923,3 +1923,5 @@
 - [Oren–Pak–Pinchasi odd-area rates](geometry/oren-pak-pinchasi-all-irrational-odd-area.md): every irrational gap between two unit squares gives zero odd area, with an explicit orbit-gap bound and no decay rate uniform over the irrational examples; the known rational value is recovered.
 
 - [Lassak's maximum-area triangle perimeter conjecture](geometry/lassak-minkowski-maximal-triangle-perimeter.md): the sharp norm-perimeter lower bound is \(3\sqrt3\), via an exact simplex-cycle volume identity in arbitrary dimension.
+
+- [Exact random-transposition separation and strong stationary dual](probability/random-transpositions-separation-exact-subgroup-dual.md): full cycles uniquely minimize the continuous-time likelihood at every positive time, with an exact Gumbel profile and explicit optimal block-partition stopping rule; coupon-collector identity for holds at least one-half.
