@@ -1769,3 +1769,5 @@
 - [Melzak’s lattice-touching polygons](geometry/melzak-lattice-touching-polygon-shapes.md): exact fixed-normal families, universal triangles and quadrilaterals, and sharp dimension beyond four sides.
 
 - [Aldous–Miyazawa–Rolski supercritical batch clearing](probability/aldous-miyazawa-rolski-clearing-exact-overload.md): remove the lower-tail hypothesis, prove pathwise overload under every policy, and give the exact CLEAR growth and calendar-time phase profile.
+
+- [Gutman–Hochman on finite observation of irrational rotations](dynamics/gutman-hochman-irrational-rotation-finite-observability.md): all angles, not only almost every angle, by Baire-one regularity; every fixed torus dimension.
