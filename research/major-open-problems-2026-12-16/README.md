@@ -1203,3 +1203,11 @@
 ### Exact exponential dimensional growth of uncentered Euclidean maximal norms
 
 [Research manuscript](analysis/uncentered-maximal-sharp-dimensional-rate.md): proves the matching upper exponential base for ordinary uncentered \(L^p\) maximal norms and determines the exact base at every fixed aperture and \(1<p<\infty\). One ball indicator already attains the exponential rate in weak norm. The matching 1997 lower base for ordinary aperture is credited. No multiplicative asymptotic or weak-\((1,1)\) claim. Independent checks passed; external review pending.
+
+### Exact first rank of abelian distortion in Salem mapping tori
+
+[Research manuscript](algebra/seirios-salem-abelian-distortion-threshold.md): answers Seirios's 2014 question at every rank with explicit polycyclic groups. For Salem mapping tori it classifies all distorted abelian subgroups via a full trace-field line and proves the smallest possible fiber dimension among integral mapping tori. Earlier rank-one, rank-two and reciprocal-polynomial bounds are credited. Independent checks passed; external review pending.
+
+### A periodic counterexample to Aldous–Lando's square-grid length conjecture
+
+[Research manuscript](geometry/aldous-lando-square-grid-counterexample.md): gives a periodic Steiner network on the square integer grid with stretch at most \(\sqrt2\), but length density \(2-(4-2\sqrt2)/9<2\), contradicting their Conjecture 8.1. The finite-box approximation has the same limiting density. No exact optimal density claimed. Independent checks passed; external review pending.
