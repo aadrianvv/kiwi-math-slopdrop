@@ -1626,3 +1626,5 @@
 - [Bazhba–Blanchet–Rhee–Zwart’s stationary Weibull queue conjecture](probability/bazhba-blanchet-rhee-zwart-weibull-stationary-queue.md). Exact logarithmic stationary tails for queue length and both waiting laws on the original GI/GI/d assumptions, including arithmetic gaps.
 
 - [Lagacé’s common-point Steklov bound on surfaces](analysis/lagace-steklov-first-eigenspace-pointwise-obstruction.md). No universal finite bound on smooth abstract surfaces even with unit boundary length; thin Euclidean shells disprove the proposed numerical bound, not all Euclidean bounds.
+
+- [The sharp planar answer to Lagacé’s Steklov question](analysis/lagace-steklov-sharp-planar-evaluation.md). The universal constant for smooth unit-perimeter Euclidean domains is √3, sharp by corrugation tuned to exact multiplicity three.
