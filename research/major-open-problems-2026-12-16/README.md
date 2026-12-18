@@ -2314,3 +2314,5 @@
 - [Cameron’s Stirling transform ratio problem](combinatorics/cameron-stirling-transform-adjacent-ratio.md): exact adjacent-ratio characterization for nonnegative sequences and positive weighted partition transforms; signed sequences need not obey it.
 
 - [A biparameter dyadic Frostman counterexample](analysis/mozolyako-biparameter-frostman-counterexample.md): separately subadditive monotone positive costs can force an unbounded Frostman domination constant on the tested dyadic root. No claim concerns the untested boundary convention.
+
+- [Sharp almost-full capacity transfer on the circle and interval](analysis/mozolyako-capacity-deficit-sharp-circle-interval.md): linear deficit in the chordal circle geometry, square-root deficit in the distinct straight-interval model, and a counterexample to the literal everywhere-pointwise formula.
