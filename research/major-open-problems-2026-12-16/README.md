@@ -2262,3 +2262,5 @@
 - [The three-dimensional cross-covariogram with Dini curvature](geometry/bianchi-three-dimensional-cross-covariogram-dini.md): uniqueness of two unrelated smooth factors up to the exact associates. Companion to the planar theorem; not bare C²+ or the ordinary one-body problem.
 
 - [When signed doubling costs nothing](additive-combinatorics/bajnok-matzke-signed-doubling-equality.md): an exact equality criterion in every finite abelian group, closing the signed-doubling case in arbitrary elementary rank and giving the sharp exceptional count there. Does not determine the larger signed minimum when equality fails.
+
+- [Robins's planar coset partitions at a quadratic prime](discrete/robins-planar-lattice-tiling-one-quadratic-prime.md): repeated sublattice for every common period dividing a prime power times the square of a different prime; exact case analysis includes the thickened ternary plane. Same project as the squarefree factor theorem; unrestricted conjecture remains open.
