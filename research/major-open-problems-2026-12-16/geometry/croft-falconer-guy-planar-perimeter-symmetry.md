@@ -1,0 +1,57 @@
+# Sharp inner and outer perimeter symmetry in the plane
+
+Research draft, 18 December 2026. Croft–Falconer–Guy, [*Unsolved Problems in Geometry*, A15, pp. 27–28](https://link.springer.com/book/10.1007/978-1-4612-0963-8) ([indexed printed text](https://dokumen.pub/unsolved-problems-in-geometry-unsolved-problems-in-intuitive-mathematics-1nbsped-9781461269625-9781461209638.html)), explicitly ask for perimeter analogues of the inner Kövner–Besicovitch and outer Estermann area measures. The classical area measures are different affine-invariant questions; compare Chakerian–Stein [1965](https://doi.org/10.4153/CJM-1965-049-3). This note gives both sharp planar perimeter bounds with their equality cases. It does not address the volume or surface area questions in dimension three.
+
+Let \(P\) be Euclidean perimeter and \(K\) a planar convex body. For \(c\in K\), write \(S_c=(K-c)\cap(c-K)\); for any \(c\in\mathbb R^2\), write \(C_c=\operatorname{conv}((K-c)\cup(c-K))\). Translating these bodies back by \(c\) gives the largest centrally symmetric subset and the smallest centrally symmetric superset for a fixed center in the inclusion sense. Thus their extremal perimeters solve the perimeter questions, since perimeter is monotone under inclusion on convex sets. Extend \(P\) to segments by twice their length, consistently with Cauchy's perimeter formula.
+
+**Theorem.**
+\[
+\frac23\ \le\ \frac{\max_cP(S_c)}{P(K)}\ \le1,\qquad
+\frac{\sqrt3}{2}\ \le\ \frac{P(K)}{\min_cP(C_c)}\ \le1.
+\]
+In both inequalities, equality on the left is precisely an equilateral triangle (up to similarities), and equality on the right is precisely central symmetry.
+
+## 1. The inner measure
+
+The planar Minkowski asymmetry bound says there exists \(c\) with \(-(K-c)\subset2(K-c)\), and factor \(2\) is needed only by triangles. Here is a short self-contained justification for the aspect used. The existence is Helly's theorem on the sets \(x+2K\) indexed by \(x\in K\): any three such sets meet at the sum of their three indices, and dividing a point in the full intersection by three gives \(c\). Compactness handles the infinite intersection. If no smaller factor suffices, take \(s_j\uparrow2\) and, by Helly, three indices \(x_{ij}\) for which the sets \(x_{ij}+s_jK\) fail to meet. Pass to limiting indices \(x_1,x_2,x_3\); then the sets \(x_i+2\operatorname{int}K\) cannot meet, since an interior witness would persist for large \(j\). If the indices were collinear, use the two extreme indices \(x_-,x_+\) and \(y=x_-+x_++p\) for \(p\in\operatorname{int}K\); \((y-x_i)/2\) is in \(\operatorname{int}K\) for every index, by convexity. Otherwise let \(q_i\) be the midpoint of the side \(x_jx_k\) opposite \(x_i\). The common candidate sum maps to \(q_i\) in each of the three constraints. If \(q_i\) is on the boundary of \(K\), its only supporting line is the line through \(x_jx_k\) (this whole segment is in \(K\)). If fewer than three are boundary midpoints, the at most two active outward normals are not opposite; one displacement direction points strictly inward for all of them. A sufficiently small displacement moves all \(q_i\) into the interior, contradicting lack of a common interior witness. In fact at a point with a unique supporting normal, strict inward pairing implies entrance for small displacement: use the strict sign near that normal and the uniform support gap on the complementary compact set of normals. Hence all three sides of the triangle support \(K\), forcing \(K\) to be that triangle.
+
+At any \(c\) with \(-(K-c)\subset s(K-c)\), where \(s\ge1\), one has \((K-K)/(s+1)\subset S_c\): a vector \((x-y)/(s+1)\), for \(x,y\in K-c\), is a convex combination of \(x\) and \(-y/s\) in \(K-c\), and the same holds for its negative. Since \(P(K-K)=2P(K)\) by Cauchy's formula, this proves the bound, strictly for nontriangles.
+
+For a triangle, label the angles \(\alpha_i\), edge lengths \(l_i\), and outward normals \(u_i\) by their opposite vertices. At the centroid \(c_0\), the symmetric intersection is the hexagon whose barycentric coordinates in the original triangle satisfy \(0\le \lambda_i\le 2/3\). Its six edges have lengths \(l_i/3\), one pair for each \(i\); its perimeter is \(2P(K)/3\). It remains to test when the centroid is a perimeter maximizer. For \(c\) near \(c_0\), \(S_c\) has all six facets with normals \(\pm u_i\) and support numbers \(s_i(c)=h_K(u_i)-c\cdot u_i\) in the pair \(\pm u_i\). Indeed in original barycentric coordinates the constraints are \(0\le\lambda_i(x)\le2\lambda_i(c)\), with all six inequalities giving nondegenerate edges at the centroid and hence nearby. For consecutive normals separated by an angle \(\delta\), the contribution of the sector to perimeter is \((h_{\rm first}+h_{\rm second})\tan(\delta/2)\); this follows by summing the two signed edge lengths from their normal feet to the intersection. Around either normal in the \(i\)-th pair the consecutive gaps are \(\alpha_j,\alpha_k\), by taking the opposite normals of the other sides. Hence near the centroid
+\[
+P(S_c)=2\sum_i b_i s_i(c),\qquad
+b_i=\tan(\alpha_j/2)+\tan(\alpha_k/2).
+\]
+A maximum there requires \(\sum_i b_i u_i=0\). The only dependence of the three \(u_i\) is proportional to the edge-length relation \(\sum_i l_i u_i=0\). But, writing \(t_i=\tan(\alpha_i/2)\), one has \(t_1t_2+t_2t_3+t_3t_1=1\) and
+\[
+\frac{b_i}{\sin\alpha_i}=\frac{(t_1+t_2)(t_2+t_3)(t_3+t_1)}{2t_i}.
+\]
+The sine rule then implies that \(b_i\) are proportional to \(l_i\) only for equal angles. A nonequilateral triangle therefore permits a strict increase by a small center shift. For an equilateral triangle the centroid is a global maximizer: \(S_c\) is Minkowski concave in \(c\), since \(tS_c+(1-t)S_{c'}\subset S_{tc+(1-t)c'}\); perimeter is Minkowski linear and monotone. Average a center over the three rotations of the triangle to get the centroid with no decrease.
+
+## 2. The outer measure
+
+Write \(h=h_K\) on the unit circle, \(f_K(u)=(h_K(u)-h_K(-u))/2\), and let \(E(K)=\inf_c\|f_K-c\cdot u\|_{L^1(du)}\), with arclength measure. Cauchy's formula and the support of a convex hull give exactly
+\[
+\min_c P(C_c)=P(K)+E(K).
+\tag{1}
+\]
+The minimum exists since \(c\mapsto\|f_K-c\cdot u\|_1\) is continuous and coercive. Thus the excess \(E\) is the quotient norm of a linear map of support functions, and is convex under Minkowski averages and continuous in Hausdorff distance.
+
+We use the classical planar decomposition into triangles and segments, with a proof for completeness. Normalize perimeter to one and translate each body by its Steiner point, which depends linearly on the support function. For a polygon, its surface-area measure \(h''+h\) is the probability with masses its edge lengths at the unit outer normals, and has vector mean zero. In the finite-dimensional simplex of nonnegative weights on these normals with total one and mean zero, an extreme vector has at most three positive entries (a dependence among four columns \((1,u)\) admits a perturbation of both signs). Two entries must be antipodal and give the perimeter-one segment with those normal directions. Three genuinely supported directions give a triangle, by closing the three counterclockwise tangent vectors with the given positive lengths. Thus the polygon is a Minkowski average of perimeter-one triangles and segments by linearity of \(h''+h\) (a difference of solutions is a linear support term, killed by Steiner centering). Polygonal approximation gives the representation for all \(K\) by a probability average of such support functions: the normalized centered triangles and segments form a compact set, because the vertices are in a uniformly bounded region and limits of triangles can only be a triangle or segment at perimeter one. A weak limit of the finite mixtures gives a uniform support-function limit by compactness and equicontinuity.
+
+For a triangle with vertices \(a_1,a_2,a_3\), choose \(z\) minimizing \(\sum_i|z-a_i|\). It belongs to the triangle (orthogonal projection improves distance from exterior points). Put \(c=(a_1+a_2+a_3-z)/2\), which lies in the medial triangle. If its medial barycentric coordinates are interior, then \(\lambda_i(c)<1/2\) in the original triangle. Writing \(v_i=a_i-c\), the point \(-v_i\) strictly exceeds the support of \(K-c\) in the normal direction of side \(i\): its value is the altitude times \(1-\lambda_i(c)\), compared with the altitude times \(\lambda_i(c)\). It also strictly exceeds the other reflected vertices in that direction. Thus all six vertices \(\pm v_i\) are exposed in \(C_c\), and no edge can join two original vertices, or two reflected vertices, since every corresponding side has a point strictly outside it. The opposing pair \(v_i,-v_i\) cannot form an edge, since its segment passes through the interior center. Therefore the edge lengths give
+\[
+P(C_c)=2\sum_{i<j}|v_i+v_j|=2\sum_i|z-a_i|.
+\tag{2}
+\]
+The same formula extends to medial boundary centers by continuity.
+
+At a minimizing \(z\) that is not a vertex the three distance gradients sum to zero, so the three rays to the vertices have mutual angles \(120^\circ\). If their lengths are \(r_i\), then each side length is \(\sqrt{r_i^2+r_ir_j+r_j^2}\ge(\sqrt3/2)(r_i+r_j)\). Summation yields \(P(K)\ge\sqrt3\sum r_i\), strict unless the triangle is equilateral. If \(z\) is a vertex, minimality by taking the subgradient of the distance to that vertex requires the angle there to be at least \(120^\circ\). For adjacent side lengths \(r_1,r_2\), the third is at least \((\sqrt3/2)(r_1+r_2)\) by the same cosine bound, giving \(P(K)>\sqrt3(r_1+r_2)\). Thus (2) proves \(E(T)\le(2/\sqrt3-1)P(T)\) for triangles, strictly for nonequilateral triangles; segments have \(E=0\). A centered equilateral triangle attains equality: convexity and rotational invariance in (1) minimize the outer perimeter at its center, where \(C_c\) is a regular hexagon of circumradius equal to the triangle's circumradius. Minkowski averaging proves the bound for every \(K\).
+
+For uniqueness, if normalized \(K\) attains equality, Jensen's inequality in the quotient norm first forces the mixture to be supported on equilateral triangles (the upper bound is strict on every other normalized generator). These triangles are centered. Their excess at \(c=0\) is the common maximum, so equality in (1) forces equality in
+\[
+\Big\|\int f_T\,d\mu(T)\Big\|_1\le \int\|f_T\|_1\,d\mu(T).
+\]
+For a centered equilateral \(T\) with vertex orientation \(\vartheta\), \(f_T(u_\theta)\) has the sign of \(\cos(3(\theta-\vartheta))\) off its six zeros: the sign is determined by whether \(u_\theta\) or \(-u_\theta\) is closer to a vertex direction. Two distinct such triangles of the same perimeter (different orientations modulo \(2\pi/3\)) disagree on a positive-measure set of angles. Equality in the \(L^1\) triangle inequality makes opposite strict signs impossible for almost every angle among positive \(\mu\)-masses, and Fubini then forces almost every pair to have the same orientation. Thus the mixture is a single equilateral triangle.
+
+The right equalities in the theorem follow from strict monotonicity of perimeter on proper convex inclusions, by the continuous support-function formula. For the inner maximum, existence also follows by compactness of \(c\in K\) and upper semicontinuity: any subsequential Hausdorff limit of the bounded \(S_{c_j}\) lies in \(S_c\) when \(c_j\to c\), so its perimeter cannot exceed \(P(S_c)\).
