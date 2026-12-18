@@ -3162,3 +3162,5 @@
 - **Exact minimum of strictly antipodal pairs near a simplex.** With d+ℓ+1 vertices and d≥40ℓ² the exact minimum is binomial(d+1,2)+ℓ; every minimizer contains a full simplex clique, with a tree after contraction. The full open point-count strip is not claimed. [Manuscript](geometry/makai-martini-near-simplex-strict-antipodal-pair-minimum.md)
 
 - **Exact minimizing graphs in the near-simplex strip.** The minimizers yield precisely a full simplex clique with arbitrary pendant attachments, and each such graph is realized by a cap construction. This is the equality companion to the same numerical theorem. [Manuscript](geometry/makai-martini-near-simplex-minimizing-graphs.md)
+
+- **Exact exceptional degree eight in the Cameron–Tarzi minimum.** The minimum is 8!·2^14, half the extrapolation of the stable formula, and the two proofs now give the minimum for every positive multiple of eight. Includes a reproducible F₂ cocycle certificate and an arbitrary finite-kernel lower bound. [Manuscript](algebra/cameron-tarzi-symmetric-covers-exact-eight.md)
