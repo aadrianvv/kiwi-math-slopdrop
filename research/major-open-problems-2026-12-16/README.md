@@ -2564,3 +2564,5 @@
 - **Janson’s class-graph urn growth questions.** Almost-sure first-order laws for arbitrary finite nonnegative urns at the logarithmic moment endpoint; a particle-subtraction companion identifies exact positive fallback exponents after partial extinction. [Nonnegative urns](probability/janson-finite-polya-urns-arbitrary-classes-llogl.md) · [Partial extinction](probability/janson-partial-extinction-urn-positive-fallback.md)
 
 - **Melzak’s 1965 right-cylinder question.** Every convex body in dimension n contains a right cylinder occupying at least 1/(16√n) of its volume, answering the requested improvement over order 1/n. [Manuscript](geometry/melzak-inscribed-right-cylinder-square-root.md)
+
+- **The small-diameter Brownian probability.** For motion and bridge in every dimension at least two, the first correction in log probability above the fixed-ball confinement term has sharp stretched-exponential order. [Manuscript](probability/brownian-diameter-small-ball-sharp-entropy-correction.md)
