@@ -1882,6 +1882,7 @@
 - [Cameron–Cioabă’s random graph partition-index question](combinatorics/cameron-cioaba-rare-partition-index.md): almost all labeled and unlabeled graphs have index one, with a sharp rare-event law for each fixed least prime divisor and an exact prime-order classification.
 
 - [Vershik’s sharp fundamental-polytope type growth](geometry/vershik-fundamental-polytope-cubic-type-growth.md): logarithmic order Θ(n³) for all and generic types even without labels, strictly below the finer Wasserstein arrangement’s Θ(n³ log n).
+  - [Uniform counts for simplex products](geometry/santos-regular-subdivision-count-uniform-simplex-products.md): the sharp logarithmic order when both factors grow, uniformly in aspect ratio, and for any fixed number of factors.
 
 - [Benjamini–Izkovsky–Kesten’s bridge range upper bound](probability/benjamini-izkovsky-kesten-bridge-range-upper.md): Open Problem 3 holds at arbitrary return rates, with a stronger exponential tail at the spectral-edge bound and no need for a range limit.
 
