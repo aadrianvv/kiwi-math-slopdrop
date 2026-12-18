@@ -1963,3 +1963,5 @@
   - [Global largest-angle optimality near the collinear endpoint](stochastic-geometry/hall-strong-conjecture-global-near-pi.md): for all convex bodies and every dimension the ball is uniquely optimal for thresholds sufficiently near \(\pi\); the interval does not depend on the body.
 
 - [Sphere into-isometries for quartic norms](analysis/into-sphere-isometries-quartic-norms-l4.md): without surjectivity, a sphere isometry from any quartic normed source into Hilbert-valued \(L^4\) extends real-linearly.
+
+- [Cabello Sánchez's into-sphere conjecture fails](analysis/cabello-into-sphere-strict-convexity-counterexample.md): a nonlinear chord-isometric embedding of the Euclidean circle into the unit sphere of an explicit six-dimensional uniformly convex norm. This is the into conjecture, not the surjective Tingley problem.
