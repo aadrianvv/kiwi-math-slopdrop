@@ -2115,3 +2115,5 @@
 - [Nonabelian Bernoulli-factor counterexamples for Boyle](dynamics/boyle-nonabelian-bernoulli-factor-counterexamples.md): a positive-entropy mixing algebraic action in d≥2 has no nontrivial full-shift algebraic factor; a separate Bernoulli/CPE family has maximal algebraic full-shift factor entropy exactly half. Ordinary measurable factors are not ruled out.
 
 - [A connected Roelcke-precompact group with discrete uniform distance and a transitive circle action](topology/ben-yaacov-roelcke-discrete-transitive-circle.md): answers Ben Yaacov Question 4.5(i) negatively. Together with the separate nondiscrete group without transitive complete actions, this handles both directions in the question, not the Gurariĭ weak-elimination conjecture.
+
+- [Interlaced mixing for regularly varying jump spectra](probability/bradley-interlaced-mixing-regularly-varying-jump-spectra.md): classifies the jump family for Bradley Questions 8–9 and gives matching gap-rate bounds, including the critical k^−3 example outside the positive-quotient and summable-dyadic sufficient criteria. No classification of general spectra is claimed here.
