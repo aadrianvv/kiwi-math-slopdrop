@@ -1535,3 +1535,5 @@
 - [Sharp local integrability for complex elliptic equations](analysis/complex-elliptic-sharp-sector-integrability.md): the exact (p)-elliptic range and sharp symmetric numerical-sector threshold; Hermitian coefficients alone give only the Sobolev guarantee.
 
 - [Foss–Konstantopoulos continuum-cascade height](probability/foss-konstantopoulos-continuum-cascade-height.md): the exact speed and logarithmic centering with tight fluctuations in every dimension; no limiting fluctuation law is asserted.
+
+- [Burdzy–Kendall’s optimal finite-chain coupling exponent](probability/burdzy-kendall-finite-coupling-exponent.md): a transport LP gives the exact worst-pair rate and a finite critical-block test gives its literal endpoint, even against history-dependent co-adapted policies.
