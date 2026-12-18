@@ -2431,3 +2431,5 @@
 - [Steinerberger almost-distinct subset sums and critical occupancy](number-theory/steinerberger-almost-distinct-subset-sums-critical-occupancy.md): global Poisson occupancy profile at the critical scale and almost-all distinct with maximal summand o(2^n); does not give all distinct sums. Near-zero local Poisson prior credited.
 
 - [Induced ambient and raw coloring extensions of the symmetric uniform cut dichotomy](logic/cut-homotopy-uniform-induced-ambient-and-coloring.md): closed-support guards handle general finitely bounded free-amalgamation ambient reducts in one uniform arity, and a separate raw induced-coloring problem. Same CSP package.
+
+- [Aldous–Janson critical beta-splitting subtree powers](probability/aldous-janson-beta-splitting-subtree-powers.md) and [Gaussian/non-Gaussian fluctuation phase](probability/aldous-janson-beta-splitting-subtree-power-fluctuations.md): all real powers, with critical fluctuations and harmonic-fragmentation martingale limits. Earlier subcritical means and the published edge-height variance and implied correlation are credited, not new claims. One project.
