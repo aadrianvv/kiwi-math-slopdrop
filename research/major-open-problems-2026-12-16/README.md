@@ -1289,3 +1289,5 @@
 - [Sharp number of nonexpansive directions in low-complexity subshifts](discrete/low-complexity-nonexpansive-direction-count.md): uniform anisotropic order and two primitive-direction budgets, with binary SFT lower examples. This is not the individual Nivat theorem.
 
 - [Aldous's branching–coalescing genealogy: a Palm obstruction](probability/aldous-branching-coalescing-palm-obstruction.md): an exact two-time mass transport rules out the proposed stationary trunk under typical-particle sampling with complete snapshot incidences, not under every possible bias. Independently checked.
+
+- [Strict monotonicity of even spanning-cut cover constants](discrete/spanning-hypergraph-cut-cover-strict-monotonicity.md): answers the 2011 question by a finite weighted-sector inequality. Independently checked. Total multiplicity, not Graham–Pollak block count.
