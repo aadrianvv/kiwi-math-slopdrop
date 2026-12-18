@@ -2036,3 +2036,5 @@
 - [Aldous–Li's first-passage observation problem](probability/aldous-li-first-passage-known-topology-minimax.md): sharp linear-time minimax obstruction with known planar subcubic support and known rate multiset, against estimators observing every timestamp.
 
 - [Boroński’s ordinary-solenoid question](topology/boronski-solenoid-exact-fibre-cardinalities.md): a full exact-fiber-size law in every homotopy class, with genuinely folding realizations and a covering criterion. No claim for pseudo-solenoids.
+
+- [Cameron’s constant-fixity order problem](group-theory/cameron-equal-fixed-point-quasipolynomial-order.md): quasipolynomial order bound for the full historical class, improving Franchi’s factorial-scale bound. No claim of optimal growth.
