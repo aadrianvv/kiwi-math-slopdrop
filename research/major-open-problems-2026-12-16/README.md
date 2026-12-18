@@ -2136,3 +2136,5 @@
   - [Pointwise kernel asymptotics for the Riesz group](harmonic-analysis/riesz-group-joint-sharp-norms-all-dimensions.md): a separate homogeneous stationary-phase calculation gives a sharp far-tail asymptotic and recovers the joint bounds. The known fixed-p lower bound already implies the weak endpoint rate by interpolation.
 
 - [A fixed-center answer to Maz’ya’s Hölder-regularity question](pde/mazya-pointwise-holder-regularity-capacity-density.md): existence of a Hölder exponent for the Dirichlet solution is operator independent for real symmetric uniformly elliptic divergence operators, characterized by centered capacity density, including d=2. The prescribed exponent itself is not asserted independent.
+
+- [Gross’s finite-critical periodic-composition conjecture](complex-analysis/renyi-periodic-compositions-finite-critical-outer.md): removes the extra class hypothesis in the 1968 conjecture and gives exact periodic-or-additive alternatives; a separate Stokes argument allows arbitrary inner factors for finite-order, finite-critical outer factors. The unrestricted Rényi conjecture is not claimed.
