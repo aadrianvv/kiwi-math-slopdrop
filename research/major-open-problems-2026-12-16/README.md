@@ -3107,3 +3107,6 @@
 
 - **Akin–Glasner–Weiss Problem 4.4.** A compact connected transitive system with only one minimal point and a weakly mixing Ellis enveloping semigroup, constructed by compactifying a generic real cocycle. [Manuscript](dynamics/akin-glasner-weiss-proximal-weakly-mixing-enveloping-semigroup.md)
 - **Measurable Gaussian projections for independent non-Haar rows.** Arbitrary measurable sets gain Gaussian measure with exponentially high probability for independent isotropic rows with bounded quadratic-form variance, including signs and finite-fourth-moment independent entries. Ouimet already handles the original Haar mass-gain question. [Manuscript](probability/talagrand-measurable-gaussian-projection-independent-rows.md)
+
+- **Sharp regularity for König–Koldobsky near the ball.** For k-plane sections the dividing radial regularity exponent is k+1: comparison above, counterexamples below, and counterexamples also at the integer endpoint for even k. The odd-k endpoint remains open. [Manuscript](geometry/konig-koldobsky-surface-busemann-petty-sharp-near-ball-regularity.md)
+- **Lassak’s widest quadrilateral in a disk.** The conjectured kite achieves the sharp bound, with an exact description of the cyclic optimizers. [Manuscript](geometry/lassak-widest-quadrilateral-in-disk.md)
