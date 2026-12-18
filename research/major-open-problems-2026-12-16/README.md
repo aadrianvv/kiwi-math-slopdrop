@@ -2850,3 +2850,5 @@
 - **Quantitative companion on tame functionals.** The quotient of L∞ by generalized tame functionals contains a norm-one-complemented isometric ℓ∞ for every infinite locally compact group, including compact groups. Glasner’s prior precompactness equivalence is credited. [Manuscript](analysis/komisarchik-tame-functionals-large-quotients.md)
 
 - **Comte–Dorsman and Dorsman–Gardner on alternative order-independent queues.** Classifies all rate-independent deterministic conservative departure rules preserving the original open product law universally across service and arrival parameters, by contextual adjacent involution sweeps. Includes an explicit non-graph mechanism and an exact randomized flow criterion. [Manuscript](probability/comte-dorsman-gardner-universal-intraqueue-sweeps.md)
+
+- **Lattice substitute for one-dimensional Fourier-quasicrystal tilings.** One lattice per quasicrystal reproduces a constant-level tiling for every integrable tile, without any support-size restriction. This is the Fourier-quasicrystal case of Kolountzakis–Lev §6.4 and a companion to §6.2. [Manuscript](analysis/kolountzakis-lev-lattice-tiling-quasicrystal-line.md)
