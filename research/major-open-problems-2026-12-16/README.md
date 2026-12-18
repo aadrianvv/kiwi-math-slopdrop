@@ -2087,3 +2087,5 @@
 
 - [Uniform late Neumann heat and zeta inequalities](spectral-theory/laugesen-siudeja-neumann-heat-zeta-uniform-late.md): the ball strictly minimizes both traces beyond dimensional thresholds uniform across all equal-volume connected bounded Lipschitz domains. Does not settle all times or exponents.
 - [Local Bonnesen section–projection rigidity](geometry/bonnesen-local-finite-odd-bandwidth.md): joint injectivity up to translation and central reflection near a ball at every fixed odd harmonic bandwidth, with arbitrary nearby even supports. Not global rigidity.
+
+- [Kechris’s and Doucha’s unitary-group questions](functional-analysis/kechris-doucha-dense-universal-hall-unitary.md): one faithful Hall-group representation is strongly dense and contains every separable unitary representation of every countable locally finite group, with exact finite-subgroup coherence.
