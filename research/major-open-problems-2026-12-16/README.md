@@ -1524,3 +1524,5 @@
 - [Joint inverse moments of orthogonal projection volumes](geometry/affine-quermass-joint-inverse-projection-moments.md): exact cut conditions across one correlated frame, with an asymptotically sharp cube obstruction for sublinear ranks.
 
 - [Fagnola’s Gaussian semigroup analyticity problem](analysis/fagnola-gaussian-semigroup-analyticity-classification.md): the exact finite-matrix criterion and optimal angle, including degenerate noise and affine Hamiltonians; not the distinct operator-algebra quantum semigroup.
+
+- [Chihara’s one-quarter Jacobi problems](analysis/chihara-one-quarter-jacobi-essential-spectrum.md): every closed essential spectrum is realizable; a separate determinate example avoids a fixed interval at every finite polynomial degree.
