@@ -1423,3 +1423,5 @@
 - [Aldous–Brightwell: coincidence of random planar orders](discrete/aldous-brightwell-exact-poset-coincidence-probability.md): exact probability 3e/(n!)² asymptotically, answering the 2001 probability subproblem and giving the anticipated largest-subset upper bound, not its full limit.
 
 - [Aldous–Ong–Zhou: strictly positive merger rates need not preserve hegemony](probability/aldous-empires-strict-rate-nonmonotonicity.md): explicit periodic tessellation and larger positive rates destroy the infinite empire in finite-time behavior; this is the monotonicity question, not the constant-rate-one conjecture.
+
+- [Steiner companion: the flat polyhedral phase](geometry/steiner-spanner-polyhedral-sharp-phase.md): a different sharp exponent (d−1)/d for every fixed polyhedral norm, for uniform random and worst cube inputs and with the exact-stretch endpoint. No lattice analogue asserted.
