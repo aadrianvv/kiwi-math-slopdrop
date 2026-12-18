@@ -2178,3 +2178,5 @@
 
 - [Exact waiting times for discrete first-passage patterns](probability/pitman-tang-first-passage-pattern-exact-waiting.md): proves Peres’s predicted n log n order and gives the exact coefficient and exponential limit, answering Pitman–Tang Open Problem 1(2).
   - [Ordinary discrete bridges](probability/pitman-tang-discrete-bridges-exact-waiting.md): a sign-bracketing argument upgrades the known zero-level scaling route to exact limiting means at every diffusive level, completing the mean step in part (1); the Slepian survival law is prior.
+
+- [Universal stationary averaging kernels on locally compact abelian groups](probability/pitman-yor-exponential-averaging-lca-characterization.md): the kernel must be an exponential clock on a quotient one-parameter subgroup, lifted by compact-subgroup Haar measure. Quadratic and cubic tests remove the density/lattice hypothesis of the 2001 positive-real-line result. The weaker distributional equation by itself is not classified.
