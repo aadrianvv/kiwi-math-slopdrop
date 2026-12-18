@@ -1391,3 +1391,5 @@
 - [Winter companion: dimension of the affine flex family](geometry/winter-indecomposable-affine-flex-dimension.md): indecomposable examples with nearly the universal maximum number of affine fixed-edge metric parameters, plus improved small-dimensional constructions.
 
 - [Maz’ya Problem 21: arithmetic separation and Fourier potentials](analysis/mazya-fourier-capacity-separated-balls-potentials.md): exact separated-ball limit, sharp capacities, and failure of equilibrium-level bounds; [companion](analysis/mazya-fourier-capacity-actual-maximum-principle.md) proves failure of the actual maximum principle for the printed potential. Partial answer to the overall problem.
+
+- [Maz’ya Problem 28: the cube’s sharp Hölder exponent](analysis/mazya-cube-holder-orthant-exponent.md): the global endpoint has asymptotic equivalent H n² 2⁻ⁿ, upgrading Humbert–Raschel’s bounds for the equivalent exterior-orthant eigenvalue to a matching polynomial order and leading constant.
