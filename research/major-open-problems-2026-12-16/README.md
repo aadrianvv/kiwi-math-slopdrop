@@ -1835,3 +1835,5 @@
 - [Convergence and multistability in Aldous’s fixed-city equation](dynamics/aldous-fixed-city-gradient-convergence-multistability.md): all positive trajectories converge for any dimension and ratio; arbitrarily many attracting equilibria refute initial-independence in the 2007 balanced conjecture. Not the stochastic city-founding model.
 
 - [Endogenous nonminimal discounted tree sums](probability/aldous-bandyopadhyay-endogenous-discounted-tree-sums.md): a bounded nonconstant reward and a strict common discount refute Aldous–Bandyopadhyay’s 2005 Conjecture 34 as stated. Offspring are finite almost surely but have infinite mean; the classical Sibuya boundary law is credited.
+
+- Companion to the Reznick planar dichotomy (one package): [coefficient-level SOS criterion and exact minimum length on exceptional triangles](algebra/reznick-exceptional-triangles-sos-length.md).
