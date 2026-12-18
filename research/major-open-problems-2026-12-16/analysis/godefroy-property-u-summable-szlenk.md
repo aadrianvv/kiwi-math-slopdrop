@@ -1,0 +1,43 @@
+# Pełczyński's property (u) forces summable Szlenk index for isomorphic ℓ₁ preduals
+
+**Theorem.** Suppose \(X^*\) embeds isomorphically into \(\ell_1\), with distortion \(D\), and \(X\) has Pełczyński's property (u). Then the Szlenk index of \(X\) is \(4D\,U(X)\)-summable, where \(U(X)\) is the usual (u) constant in its bidual form. More generally, \(\ell_1\) can be replaced by a finite-measure \(L_1(\mu)\) when the image of \(B_{X^*}\) is relatively compact in measure, provided \(X^*\) is separable. Both scalar fields are allowed.
+
+**Relation to the open problems.** The question appears in [Godefroy–Li 1989, printed p. 370](https://www.numdam.org/item/10.5802/aif.1170.pdf#page=11) and in [Godefroy's 2001 survey, §VII, p. 22](https://matematicas.unex.es/~extracta/Vol-16-1/16j1gode.pdf#page=22): is every isomorphic \(\ell_1\) predual with property (u) isomorphic to \(c_0\)? [Daniel Li's firsthand 2013 account](https://li.perso.math.cnrs.fr/textes/Gilles60.pdf) dates the question to a conversation with Godefroy in 1989 and states it was still open. [Godefroy–Kalton–Saphar, Theorem 7.7](https://kaltonmemorial.missouri.edu/assets/docs/sm1993a.pdf) proved this under an additional quantitative smallness hypothesis on the (u) constant and the dual Banach–Mazur distance. Separately, [Godefroy–Kalton–Lancien, 2001, Remark 2 after Theorem 5.6, printed p. 3915](https://kaltonmemorial.missouri.edu/assets/docs/tams2001.pdf#page=21) conjecture that every isomorphic \(\ell_1\) predual with summable Szlenk index is \(c_0\). The theorem above reduces the former question to the latter with no quantitative smallness assumption. It does **not** prove \(c_0\) classification, or the reverse implication between (u) and summability. Causey's later [ambient embedding theorem](https://doi.org/10.1017/S0017089518000526) gives an embedding into a space with asymptotic-\(c_0\) finite-dimensional decomposition, not in general an embedding into \(c_0\). Targeted searches for the implication from (u), the two conjectures jointly, and subsequent \(\ell_1\)-predual classifications did not locate an earlier form of this implication or a proof of either full classification.
+
+## 1. Bidual form of (u) and incoming trees
+
+Since \(X^*\) is separable, each \(u\in X^{**}\) is a weak-star limit of a bounded sequence in \(X\), by Goldstine and weak-star metrizability on bounded sets. That sequence is weakly Cauchy. By (u) its differences from the partial sums of some weakly unconditionally Cauchy (wuC) series \(\sum_i z_i\) tend weakly to zero. A wuC series satisfies \(\sup_{\|a\|\le1}\sum_i|a(z_i)|<\infty\) by uniform boundedness, so \(T:c_0\to X,\ T e_i=z_i\), is bounded. Its adjoint satisfies \(T^*a=(a(z_i))\), and \(T^{**}{\bf1}=u\). Conversely, such a representation for all \(u\) gives (u) on every weakly Cauchy sequence by taking its weak-star limit in the bidual and using the partial sums of \(T e_i\). The bounded linear map \(\mathcal L(c_0,X)\to X^{**},\ T\mapsto T^{**}{\bf1}\), is therefore surjective. Its open mapping constant,
+\[
+U(X)=\sup_{\|u\|\le1}\inf\{\|T\|:T^{**}{\bf1}=u\},
+\]
+is finite. The infimum need not be attained.
+
+For a weak-star compact \(K\), \(s_\epsilon K\) consists of \(a\in K\) for which every weak-star neighborhood \(V\ni a\) has \(\operatorname{diam}(V\cap K)>\epsilon\). If \(s_{\epsilon_1}\cdots s_{\epsilon_h}B_{X^*}\ne\varnothing\), build a tree \((a_v)\) of depth \(h\) in \(B_{X^*}\), indexed by finite sequences of positive integers of length at most \(h\). For every node its infinitely many children converge weak-star to it. At depth \(j\), each edge difference \(d=a_{\rm child}-a_{\rm parent}\) has norm \(>\epsilon_j/2\). In fact a diameter witness in the requisite successive derived set gives a point at distance \(>\epsilon_j/2\) from the parent, and a decreasing countable neighborhood base supplies the convergent children.
+
+## 2. One bounded functional detecting the whole pruned tree
+
+Normalize the embedding \(J:X^*\to\ell_1\) so that \(\|Ja\|_1\le\|a\|\le D\|Ja\|_1\). If \(d_i\stackrel{*}{\rightharpoonup}0\) and \(\|d_i\|\ge r\), then for any finite initial coordinate set \(F\),
+\[
+ \liminf_i\|1_{F^c}Jd_i\|_1\ge r/(2D). \tag{1}
+\]
+Otherwise select a subsequence with all tails at most some \(b<r/(2D)\), whose finitely many head coordinates converge. For every fixed \(i\) in this subsequence, weak-star lower semicontinuity gives \(\|d_i\|\le\liminf_{k\to\infty}\|d_i-d_k\|\), whose upper bound is \(D(\|1_FJd_i-y\|_1+2b)\) for the limiting head \(y\). Send \(i\) to infinity.
+
+Fix \(0<\eta<1\). Enumerate desired tree edges in an order with parents first, for example by the sum of child labels, with ties arbitrary. At each step the parent has been selected. Pick the next original child sufficiently late (also later than the previously used child of this parent), so that (1) supplies nearly \(r/(2D)\) of its \(\ell_1\)-mass outside the already assigned finite head, with \(r=\epsilon_j/2\). Extend the head to capture all but an arbitrarily small part of this tail mass in a finite fresh block. Assign unit signs (phases in the complex case) on that block so its contribution to \(c(Jd)\) has modulus equal to the block mass and the same argument as the already assigned head contribution (any argument if the latter vanishes). Even arbitrary later assignments cannot destroy the bound \(|c(Jd)|\ge(1-\eta)r/(2D)\), because the remaining tail may be required to be arbitrarily small in norm. Assign zero on any never assigned coordinate. This produces one \(c\in B_{\ell_\infty}\), hence \(u=J^*c\in B_{X^{**}}\), and one pruned tree on which
+\[
+ |u(a_{\rm child}-a_{\rm parent})|\ge (1-\eta)\epsilon_j/(4D) \quad\text{at each depth }j. \tag{2}
+\]
+The pruning preserves all weak-star convergence statements.
+
+Here is a measure version of the same step. Let \(J\) take values in \(L_1(\mu)\), with \(\mu\) finite and the stated compactness. From any incoming sequence \(d_i\) one can select a subsequence with \(Jd_i\to g\) in measure, and \(g\in L_1\) by a further almost-everywhere subsequence and Fatou. Then \(\liminf_i\|Jd_i-g\|_1\ge r/(2D)\), by the same two-index argument as for (1), with \(g\) in place of \(y\). Choose \(\tau_i\downarrow0\) slowly enough that \(A_i=\{|Jd_i-g|>\tau_i\}\) has \(\mu(A_i)\to0\). The mass of \(Jd_i-g\) off \(A_i\) is at most \(\tau_i\mu(\Omega)\), and \(\int_{A_i}|g|\to0\), so \(A_i\) carries asymptotically at least \(r/(2D)\) mass of \(Jd_i\). At the \(k\)-th edge overwrite a previously chosen bounded functional \(c\in B_{L_\infty}\) only on its \(A_i\), selecting the phase there to make the total integral's modulus at least that mass. Use a new child sufficiently late that \(\mu(A_i)\le2^{-k}\) and \(2\int_{A_i}|Jd_l|\le \eta r_l\,2^{-(k-l+2)}/D\) for every previous edge \(l<k\). Absolute continuity of these finitely many integrals guarantees both requirements. Make the initial modulus \(\ge(1-\eta/2)r/(2D)\) and sum the overwrite bounds: the total later loss of each scalar integral is \(\le\eta r_l/(4D)\). Almost every point is overwritten only finitely often by the measure bound, and dominated convergence against each earlier \(Jd_l\) proves (2) for the limiting \(c\). Compactness need only be assumed for the unit ball: the incoming differences lie in twice it. The atomic embedding of \(\ell_1\) on any strictly positive probability masses gives the required compactness by diagonal coordinate convergence and the vanishing measure of coordinate tails.
+
+## 3. Extracting the mixed Szlenk bound
+
+Choose \(T:c_0\to X\) with \(T^{**}{\bf1}=u\) and \(\|T\|\le U(X)+\eta\). At each node \(T^*d_i\) tends coordinatewise to zero in \(\ell_1\), since its coordinates are tests against \(T e_n\in X\). Also \(\|T^*d_i\|_1\ge |\langle T^*d_i,{\bf1}\rangle|=|u(d_i)|\). For a fixed \(b\in\ell_1\) and a coordinatewise-null sequence \((b_i)\) in \(\ell_1\),
+\[
+\liminf_i\|b+b_i\|_1\ge\|b\|_1+\liminf_i\|b_i\|_1 .
+\]
+Indeed the inequality with error \(2\|1_{F^c}b\|_1+2\|1_Fb_i\|_1\) follows by splitting into the coordinates in \(F\) and its complement. Apply it to \(b=T^*a_{\rm parent}\), \(b_i=T^*d_i\). Choose one sufficiently late child per level so the \(\ell_1\) norm of the adjoint image increases by at least \((1-\eta)\epsilon_j/(4D)-\eta/h\). All node images have norm at most \(U(X)+\eta\), while the root image norm is nonnegative. Therefore
+\[
+ \frac{1-\eta}{4D}\sum_{j=1}^h\epsilon_j\le U(X)+2\eta .
+\]
+Let \(\eta\downarrow0\). This holds uniformly for every finite sequence of derivatives with nonempty result, which is precisely summability with constant \(4D U(X)\).
