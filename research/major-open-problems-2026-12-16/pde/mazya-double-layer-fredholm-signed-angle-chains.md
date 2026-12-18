@@ -2,6 +2,8 @@
 
 Research manuscript. Independently checked internally; not externally refereed.
 
+The formula in §§1–3 is an alternative presentation of the [earlier signed-ray-chain result](../analysis/mazya-fredholm-radius-signed-ray-chains.md). The density-balanced cone with nonzero essential spectrum in §4 is the distinct addition.
+
 ## 1. Scope and geometric formula
 
 Let \(D\subset\mathbb R^n\), \(n\ge2\), be a bounded domain in the classical finite uniform cyclic-variation class of Král and Burago–Maz'ya, and put \(X=\partial D\). At \(x\in X\), the cyclic variation is the spherical integral of the number of measure-theoretic crossings of \(D\) along rays from \(x\) at positive radius. The condition is that this number integrated in direction is bounded uniformly in \(x\). Equivalently one can require the uniform bound near the diagonal in the original setting, using [Král 1966, Proposition 2](https://dml.cz/bitstream/handle/10338.dmlcz/105081/CommentatMathUnivCarol_007-1966-4_7.pdf#page=6). Write \(d(x)\) for the \(n\)-dimensional density of \(D\) at \(x\); it exists under this hypothesis.
