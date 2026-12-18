@@ -1978,3 +1978,5 @@
 - [Burdzy–Kendall shy couplings with no deterministic companion](probability/burdzy-kendall-shy-neumann-screen.md): a connected bounded three-dimensional Neumann-screen domain separates a shy coupling from every deterministic Borel companion under the canonical arbitrary-domain reflected-motion convention. No smooth-domain or Euclidean unsplit strong Markov assertion.
 
 - [Sharp discretization bias for the Holland–GRR extremum](analysis/holland-grr-second-order-discretization.md): the known leading limit has a positive exact second-order correction, improving the classical bounded error to order \(1/N\) in the unnormalized extremum.
+
+- [Leskelä’s Boolean hidden-chain version of Ross’s question](probability/leskela-ross-boolean-monotone-hidden-counterexample.md): a finite doubly stochastically monotone hidden chain and a Boolean readout give a strict stationary-workload reversal. The earlier unrestricted Ross counterexample is credited.
