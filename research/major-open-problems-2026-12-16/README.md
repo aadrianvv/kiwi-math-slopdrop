@@ -1175,3 +1175,7 @@
 ### Sharp doubling thresholds for sparse initial segments
 
 [Research manuscript](number-theory/sos-sharp-sparse-prefix-doubling.md): determines the infimal prefix-doubling limsup for each two-sided polynomial counting envelope, including its integer phase transitions. It also distinguishes zero upper density (sharp value 4) and zero lower density (sharp value 3). The signed progression argument uses full lattice covolume to control all prefixes. The Sós formulation and qualitative work of Dubickas–Šarka are credited. Independent proof check passed; external review pending.
+
+### Sharp reverse projection inequalities for regular-matroid zonotopes
+
+[Research manuscript](geometry/saroglou-brannen-unimodular-zonotopes.md): proves the sharp Saroglou second-projection inclusion and Brannen volume bound in all dimensions for all positive weights on unimodular direction systems. Volume equality corresponds exactly to outerplanar graphic matroids; equality of bodies is the strictly smaller interval/polygon product class. The full nonunimodular zonoid problems are not claimed. Independent proof check passed; external review pending.
