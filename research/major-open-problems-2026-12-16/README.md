@@ -2228,4 +2228,7 @@
 
 - [The maximum order of a connected line graph of each rank](graph-theory/akbari-cameron-line-graph-rank-maximum.md): exact 2r−2 for r≥4, with the two smaller maxima and a reproducible finite replay. The known extremal construction is credited; no general reduced-graph claim.
 
-- [The sharp upper tail of the Brownian favourite location](probability/shi-toth-brownian-favourite-location-sharp-tail.md): proves Shi–Tóth Conjecture 2.3 with exponent ν=3, giving comparability to x⁻³ exp(−x²/2). No exact prefactor or separate integral-test result is claimed.
+- [The full upper-function test for favourite sites](probability/shi-toth-favourite-sites-full-upper-function-test.md): proves both directions of Shi–Tóth Conjecture 2.4 and resolves Question 2.2, with no tie-breaking dependence. The random walk and favourite-site upper-function thresholds differ.
+  - [The sharp upper tail of the Brownian favourite location](probability/shi-toth-brownian-favourite-location-sharp-tail.md): proves Shi–Tóth Conjecture 2.3 with exponent ν=3, giving comparability to x⁻³ exp(−x²/2). No exact prefactor is claimed in the tail manuscript.
+
+- [Exact hitting asymptotics for sums of independent random walks](probability/asselah-okada-schapira-sousi-additive-walk-exact-hitting.md): answers the first Asselah–Okada–Schapira–Sousi §7 hitting-times question with exactly their sausage-growth constant, plus the conditional marked hit-configuration law in total variation. The invariant-tree hitting question is not addressed.
