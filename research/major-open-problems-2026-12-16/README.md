@@ -687,9 +687,9 @@
 
 [Large-dilate discrete Aleksandrov companion](geometry/discrete-aleksandrov-large-dilates.md): every sufficiently large real dilate of a fixed rational-normal centrally symmetric polytope, with a half-integral center, is determined up to lattice translation among all centrally symmetric convex lattice competitors. Independently checked; not the unrestricted problem.
 
-### The BK inequality for weighted series-parallel spanning trees
+### A matroid 2-sum closure theorem for the BK inequality
 
-[Research manuscript](probability/bk-matroid-two-sum-spanning-trees.md): proves closure under matroid 2-sums for a matching-mixture criterion, giving the weighted BK inequality for the stated series-parallel spanning-tree class. A K₄ counterexample concerns the proof criterion and conditional-cell inequality, not the global BK conjecture. Independent check passed; external review pending.
+[Research manuscript](probability/bk-matroid-two-sum-spanning-trees.md): proves closure under matroid 2-sums for a matching-mixture criterion, including nongraphic uniform pieces. The weighted series-parallel spanning-tree consequence already follows from Jonasson’s pivotal-sampling theorem. A K₄ counterexample concerns the proof criterion and conditional-cell inequality, not the global BK conjecture. Independent check passed; external review pending.
 
 ### Almost additivity of Z₂-genus across a two-vertex amalgamation
 
