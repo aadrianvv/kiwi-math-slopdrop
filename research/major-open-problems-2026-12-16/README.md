@@ -1313,3 +1313,5 @@
 - [Caputo’s spectral-gap conjecture for laminar complements](discrete/aldous-caputo-laminar-complements.md): independently checked invariant-space and resolvent induction, arbitrary sizes, depth, branching and nonnegative weights. The codimension-two family is separate scope within the same package.
 
 - [Two-color Dol’nikov for triangles and affine-regular hexagonal difference bodies](geometry/dolnikov-affine-regular-two-colors.md): same package; independently checked removal of the third color in the equal-width class. No arbitrary stronger multicolor claim.
+
+- [Mateljević’s three-dimensional harmonic-gradient question](analysis/mateljevic-no-proper-harmonic-gradient-ball.md): nonexistence of a proper harmonic gradient from the ball to Euclidean space, and an index-one extension.
