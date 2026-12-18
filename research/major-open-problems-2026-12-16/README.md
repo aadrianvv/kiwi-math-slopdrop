@@ -2788,3 +2788,5 @@
 - **Graphic cut codes: equal Tutte polynomials, linearly different covering radii.** A verified four-terminal rotor pair amplifies to simple 3-connected graphs with exact radii \(23r+1\) and \(22r+1\). The previously resolved unrestricted binary-code question is credited separately. [Manuscript](graphs/rutherford-shareef-graphic-covering-radius-tutte-rotors.md)
 
 - **No universal zero-sum flow bound for simple 2-designs.** For every odd modulus, affine and Paley cross families yield simple nonsymmetric designs forcing one block’s value to be divisible by that modulus. This strengthens the exact 62-point refutation; it does not concern Steiner systems. [Manuscript](combinatorics/akbari-two-design-unbounded-nowhere-zero-flow.md)
+
+- **Olson’s six similar conics problem (1974), negative for ellipses.** A Gale-dual obstruction rules out six similar ellipses each passing through its designated five of six nodes. [Manuscript](geometry/olson-six-similar-conics-gale-obstruction.md)
