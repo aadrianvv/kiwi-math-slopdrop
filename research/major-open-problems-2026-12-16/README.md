@@ -2537,3 +2537,5 @@
 - [Lyons's determinantal spectral mixtures](probability/lyons-determinantal-spectral-mixtures-strongly-rayleigh.md): every strongly Rayleigh selector preserves strong Rayleigh dependence, but Fourier and real Hadamard examples disprove Hermitian determinantal closure.
 - [Real-analytic nonconvex Minkowski counterexamples](geometry/ghomi-nonconvex-minkowski-real-analytic.md): a pair of noncongruent embedded spheres share pointwise Gauss, curvature, and area data, via analytic projective transport and moment separation.
 - [Exact low-rank sign-matrix sampling and improved configuration counts](combinatorics/linial-low-rank-uniform-sampling-and-two-level-count.md): fixed-parameter exact sampler for Linial's problem and reduction of the general 2-level-configuration count from three logarithms to one in the exponent.
+
+- [Benaïm’s cooperative stochastic approximation without pinching](probability/benaim-cooperative-stochastic-approximation-no-pinching.md): an escape estimate at tail maxima of the block noise variance gives the full 2000 conjecture under the original local noise assumptions.
