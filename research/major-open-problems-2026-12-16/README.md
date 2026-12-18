@@ -3197,3 +3197,5 @@
 - **Rotational pole endpoint criterion (Rivière companion).** Exact radial integral test in all dimensions; rules out an inner tangent ball at a rotational endpoint, not the general nested-body question. [Manuscript](geometry/riviere-convex-rotational-pole-endpoint-criterion.md)
 
 - **Maz’ya Problem 48: anisotropic infinite Dirichlet eigenpairs.** All p>1 for smooth uniformly positive homogeneous Hamiltonians, including uniqueness and the exact boundary gradient; a separate counterexample at unbounded boundary coefficients. [Manuscript](analysis/mazya-anisotropic-infinite-dirichlet-all-p.md)
+
+- **Cameron–Tarzi Problem 94 and the Pech–Pech converse.** Identical concrete clones do not determine weak countable categoricity; a connected diameter-two graph answers the Pech–Pech converse negatively. Not a full classification of weakly categorical theories. [Manuscript](algebra/cameron-tarzi-pech-weak-categoricity-clone-obstruction.md)
