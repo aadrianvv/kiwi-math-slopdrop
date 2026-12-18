@@ -3199,3 +3199,5 @@
 - **Maz’ya Problem 48: anisotropic infinite Dirichlet eigenpairs.** All p>1 for smooth uniformly positive homogeneous Hamiltonians, including uniqueness and the exact boundary gradient; a separate counterexample at unbounded boundary coefficients. [Manuscript](analysis/mazya-anisotropic-infinite-dirichlet-all-p.md)
 
 - **Cameron–Tarzi Problem 94 and the Pech–Pech converse.** Identical concrete clones do not determine weak countable categoricity; a connected diameter-two graph answers the Pech–Pech converse negatively. Not a full classification of weakly categorical theories. [Manuscript](algebra/cameron-tarzi-pech-weak-categoricity-clone-obstruction.md)
+
+- **Maz’ya Problem 48 companion.** The eigenvalue attains the blowing-up variational sup-inf in the problem’s remark, with a precise weak interpretation. [Manuscript](analysis/mazya-anisotropic-infinite-dirichlet-variational-formula.md)
