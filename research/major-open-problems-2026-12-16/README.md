@@ -2701,6 +2701,8 @@
 
 - **Wanless’s four-cycle extremizers near multiples.** Every maximizer on balanced sides n=qk+r with q≥2 has q−1 complete blocks and a single remainder block when r≤10⁻⁵k^(2/3), uniformly in q. The general conjecture remains open. [Manuscript](graphs/wanless-four-cycle-extremizers-near-multiples.md)
 
-- **Erdős–Vincze’s 1982 multifocal-ellipse characterization (CFG A32).** Gives an exact boundary test for positive distance-sum approximability, in every dimension d≥2. Signed sums instead approximate every convex body by a single embedded level surface. [Manuscript](geometry/erdos-vincze-multifocal-ellipse-closure.md)
+- **Erdős–Vincze’s 1982 multifocal-ellipse characterization (CFG A32).** Gives an exact boundary test for positive distance-sum approximability, in every dimension d≥2. Signed sums instead approximate every convex body by a single embedded level surface. [Manuscript](geometry/erdos-vincze-multifocal-ellipse-closure.md) · [Strictly convex analytic signed approximants](geometry/erdos-vincze-convex-signed-multifocal-approximation.md)
 
 - **Aldous’s named-expander entropy question.** Expanders with the same exact named one-root ball law and the same law of the full unlabeled ball profile can have different leading global entropies, even up to radii near the logarithmic shotgun-assembly threshold. [Manuscript](graphs/aldous-ross-expander-local-entropy-obstruction.md)
+
+- **Cameron’s 1999 random-regular automorphism conjecture (BCC17.13).** For every fixed degree d≥3 and finite abstract group, gives rational leading coefficients and exact powers for both rare events, hence the rational conditional limit. [Manuscript](graphs/cameron-random-regular-automorphism-group-rational-limits.md)
