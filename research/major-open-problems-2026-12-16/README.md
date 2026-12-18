@@ -2021,3 +2021,5 @@
 - [Tanner’s equal-intersection shell comparison](geometry/tanner-equal-intersection-shell-caps.md): the entire planar conjecture (indeed all regular polygon comparisons, also in curved disks) and the higher-dimensional disjoint-reference-cap range, without competitor centering. Higher-dimensional overlap remains open here.
 
 - [Bankston’s solenoid and ultra-arc question](topology/bankston-solenoids-not-coexistential-ultraarc.md): no solenoid, including the universal solenoid, is a co-existential image of an ultra-arc. A directed-bridge obstruction applies more generally to forward-minimal semiflows with a rotating circle factor; no claim about arbitrary pseudo-solenoids.
+
+- [Whitt’s successive-sojourn dependence conjecture](probability/whitt-jackson-sojourn-negative-regression.md): monotone load-dependent single-server rates determine the regression sign; an explicit network with overtaking gives negative covariance in the population-dependent class he permits. Constant admission plus fixed service speeds is not settled by this example.
