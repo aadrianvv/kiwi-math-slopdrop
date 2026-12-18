@@ -1850,3 +1850,5 @@
 
 - [Stationary SIS concentration and onset](probability/aldous-sis-uniform-concentration-and-onset.md): uniform positive-field concentration on arbitrary symmetric weighted graphs; subsequence repair and a bounded-degree full-sequence counterexample for Aldous’s displayed conjecture. Related SIR and bond-percolation prior credited.
 - [Sharp random harmonic-series tails](probability/random-harmonic-series-sharp-tail.md): relative equivalents and prefactors for finite and infinite signed harmonic sums, including a fixed deficit from the finite ceiling; no vanishing-gap or density assumption.
+
+- [Collision-avoidance bound for permanental compound radii](algebra/permanental-compound-collision-radius.md): strengthens known log-concavity by a restricted transfer spectral radius and exact strictness criterion for the middle bound; the earlier FPRAS is credited and no algorithmic claim is made.
