@@ -2140,3 +2140,5 @@
 - [Gross’s finite-critical periodic-composition conjecture](complex-analysis/renyi-periodic-compositions-finite-critical-outer.md): removes the extra class hypothesis in the 1968 conjecture and gives exact periodic-or-additive alternatives; a separate Stokes argument allows arbitrary inner factors for finite-order, finite-critical outer factors. The unrestricted Rényi conjecture is not claimed.
 
 - [Shepp random coverage of fixed flats and curves](stochastic-geometry/shepp-random-covering-fixed-flats-and-curves.md): an exact overlap criterion covers each fixed line, curve, or flat, with the dimension threshold in the only direction compatible with containment. The k≥2 part uses Zhou’s higher-dimensional torus preprint; line and curve cases use classical Shepp and stand independently.
+
+- [The travel metric of Aldous’s dynamic Gabriel graph](probability/aldous-dynamic-gabriel-travel-metric.md): the continuous proper metric exists exactly for 0≤γ<1/2, and the zero-exponent metric is Euclidean, so straight sampled routes have infinite local union length. Positive-exponent route uniqueness and SIRSN axioms are separate.
