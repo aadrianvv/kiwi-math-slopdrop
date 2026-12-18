@@ -1473,3 +1473,5 @@
 - [The Budd constants on deterministic lattices](probability/budd-high-density-lattice-universality.md): the same high-density time and hop limits, with an argument removing lattice anisotropy.
 
 - [The hard exact-distance perimeter limit on closed manifolds](geometry/exact-distance-cross-avoidance-closed-manifolds.md): generalizes the spherical cross-avoidance limit and fixed-mass profile, without imposing an antipodal constraint.
+
+- [A conservative weighted Laplacian with infinite deficiency indices](analysis/mazya-weighted-laplacian-infinite-deficiency.md): smooth counterexample to the capacity sufficiency in Maz’ya Problem 30, with a radial criterion; the unrestricted sharp criterion is open here.
