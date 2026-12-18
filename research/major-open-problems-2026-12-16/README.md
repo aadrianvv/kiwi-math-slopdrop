@@ -1619,3 +1619,6 @@
 - [A finite determinant for Aldous’s drift–jump stationary thresholds](probability/aldous-drift-jump-stationary-finite-determinant.md). Computes every mixed threshold directly from the previously identified Poisson stationary law.
 
 - [The unrestricted Fejes Tóth–Heppes Dido formula for all sufficiently large n](geometry/fejes-toth-heppes-dido-eventual-full.md). Exact finite value for arbitrary planar bodies and overlaps beyond an absolute threshold; equality requires a triangle. The threshold is not effective and the remaining smaller n are not claimed.
+
+- [Sharp Freiman compression in every fixed order](number-theory/konyagin-lev-higher-orders-and-fixed-rank.md). Extends the eventual sharp interval and gives the sharp leading dependence on rank; same package as Konyagin–Lev.
+- [Sharp additive quantitative Menger stability](geometry/menger-sharp-additive-mobius-obstruction.md). A global O(√ε) bound, with a matching Euclidean Möbius obstruction in every d ≥ 3.
