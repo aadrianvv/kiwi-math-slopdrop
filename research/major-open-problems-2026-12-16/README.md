@@ -2384,3 +2384,5 @@
 - [A sharper upper bound for sums of two palindromes](number-theory/zakharov-two-palindrome-sharper-upper.md), with the lower bound in the same package.
 - [Malman’s polynomial-density question: a disk-spectrum counterexample](operator-theory/malman-stable-backward-shift-polynomial-nondensity.md).
 - [Aldous–Huang local Poisson law](dynamics/aldous-huang-spatial-city-local-poisson-law.md), a companion to spatial city condensation.
+
+- [Aldous–Shkolnikov Problem 6.1: threshold-count law](probability/aldous-shkolnikov-wright-fisher-threshold-count-law.md) and [joint downcrossing law](probability/aldous-shkolnikov-wright-fisher-joint-downcrossing-law.md), one package.
