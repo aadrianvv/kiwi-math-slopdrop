@@ -1653,3 +1653,5 @@
 - [Growing-color extension of Freiman's restricted-difference deficit](number-theory/freiman-restricted-difference-growing-colors.md): logarithmically exact relative deficit for growing color count in the stated intermediate range, both arbitrary and top-popular colors. Same Freiman package, not an extra count; independent check.
 
 - [Betsakos's 2001 harmonic-measure domain-expansion conjecture fails](analysis/betsakos-harmonic-polarization-domain-expansion.md): two compact circular arcs disprove both the polarization and angular-symmetrization displays for every designated outer radius; a separate arc gives the Steiner interpretation. The classical comparison at a fixed radius is unaffected; independent proof check.
+
+- [Foss–Hajek–Turlikov's 2016 success-only protocol Conjecture 2 is false](probability/foss-hajek-turlikov-aloha-conjecture-two-counterexample.md): exact admissible power schedules give transience for Poisson input at every positive rate, including subcapacity. The old existence theorem in the other algorithm class remains valid; independent proof check.
