@@ -2598,3 +2598,5 @@
 - **Exact large hitting-content probabilities and shapes of Poisson line cells.** Both typical and zero cells have a sharp tail equivalent, a deterministic limit shape and an independent normal facet-count and exponential overshoot limit. The shape can differ from the large-area limit. [Companion proof](probability/bonnet-calka-reitzner-poisson-line-hitting-tail-and-shape.md)
 
 - **Freitas–Laugesen’s perimeter-scaled Robin minimization conjecture.** Smooth convex counterexamples occur throughout a sharp interval for the collapse mechanism, and the attractive infimum is minus infinity. Disk optimality in the remaining positive regime is left open. [Manuscript](analysis/freitas-laugesen-perimeter-robin-collapse-counterexamples.md)
+
+- **Many-sided Poisson cells with finitely many atomic directions.** All atomic normals appear on both sides with high probability; each directed atom adds a power of n to the probability and has an exponential microscopic length limit. [Companion proof](probability/bonnet-calka-reitzner-mixed-direction-poisson-line-cells.md)
