@@ -3222,3 +3222,5 @@
 - **Finite-field ranks of Kneser complements.** Sharp power-law exponents for the middle cocktail-party regime, a prime-field leading constant, and a general transitive diagonal-rigidity bound. Diagonal unrestricted; the original real AIM result is prior. [Proof](combinatorics/kneser-complements-finite-field-minrank.md)
 
 - **Same-limit alternating projections can be arbitrarily slower than Dykstra.** Exact arbitrary ordered rates on compact three-dimensional polyhedra with common interior, both converging to the same metric projection. [Proof](analysis/bauschke-dykstra-alternating-projections-arbitrary-rate-gap.md)
+
+- **Strong density cusps (simplicial-depth companion).** For radial local mass exponent 0<α≤1, the median has a faster rate, a logarithmic boundary case and a nonnormal Gaussian-field argmax below α=1; exact marked gain asymptotics. [Proof](probability/simplicial-median-logarithmic-and-strong-cusp.md)
