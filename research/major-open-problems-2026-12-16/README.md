@@ -2082,6 +2082,7 @@
   - [Simultaneous transitivity and dense periodicity](dynamics/hochman-meyerovitch-transitive-dense-periodic-entropies.md): the same exact spectrum already holds for planar SFTs whose horizontal shift is mixing, with no multidirectional mixing claim.
 
 - [Gurariĭ compact approximation and dense local finiteness](functional-analysis/gurarii-isometry-dense-locally-finite.md): for each prime p, the real linear isometry group has a dense nested union of finite p-groups. Answers the compact-approximation and density questions, not the Lévy question.
+  - [Finite symmetric Lévy chain](functional-analysis/gurarii-finite-symmetric-levy-chain.md): answers the separate Lévy part of López-Abad's Banff problem via near-isometric normalized ℓq models and concentration on the actual nested finite groups.
 
 - [Athreya–Vidyashankar’s branching-ratio question](probability/athreya-vidyashankar-galton-watson-last-deviation.md): complete convergence under just a finite supercritical mean, with a sharp logarithmic moment criterion for every positive last-deviation moment.
 - [Four planar norm types, one host](geometry/rolewicz-four-plane-local-norm-embedding.md): resolves the explicit four-shape example, with joint local realizability around smooth strictly convex hosts. Not an answer to the unrestricted four-type obstruction.
