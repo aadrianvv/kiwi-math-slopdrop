@@ -1809,3 +1809,5 @@
 - [Aldous–Fill's exact polymer relaxation gap](probability/aldous-fill-polymer-coagfrag-exact-count-gap.md): finite equality to the count chain and a sharp dilute asymptotic, without a false strong lumping argument.
 
 - [Polymer relaxation crossover](probability/aldous-fill-polymer-coagfrag-sturm-crossover.md): exact finite Sturm–Liouville representation and the full low-fragmentation crossover. Same Aldous–Fill package.
+
+- [Elkies’s square Hankel universality conjecture fails](algebra/elkies-hankel-affine-subfield-rank-law.md): exact square and rectangular rank laws on affine subfield cosets, including singular probability 1/4 rather than 1/8 over F₈.
