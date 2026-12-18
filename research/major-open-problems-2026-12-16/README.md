@@ -3131,3 +3131,5 @@
 - **Soltan’s prescribed-face Carathéodory conjecture.** The compact-convex statement follows from van Handel–Wang’s mixed-area measure theorem, via simultaneous radial face bounds and induction on dimension. This credits their 2025 theorem as the hard input. [Manuscript](geometry/soltan-prescribed-face-dimensions-convex-bodies.md)
 
 - **Global normalized intersection-body iteration for symmetric convex bodies.** In fixed coordinates the even and odd iterates converge to a polar pair of ellipsoids, with an attained sharp leading-mode rate. This answers the convex convergence case of Zvavitch’s 2010 question; all-star critical convergence is not claimed. [Manuscript](geometry/fish-nazarov-ryabogin-zvavitch-intersection-body-global-convex-attractor.md)
+
+- **Lassak’s specific 1991 clipped center fails.** The cross-polytope is exactly √n away for every n≥26 despite the separate existence of better centers. The obstruction extends to exponentially many shallow cut caps. [Manuscript](geometry/lassak-clipped-ball-cross-polytope-obstruction.md)
