@@ -1557,6 +1557,7 @@
 
 - [Maz’ya P48 for smooth anisotropic critical Hamiltonians](analysis/mazya-anisotropic-large-p-laplace.md): existence, uniqueness, and sharp normal blow-up for p≥2 with boundary control. The [literal interior-only obstruction](analysis/mazya-p48-literal-boundary-coefficient-obstruction.md) explains why some boundary control is necessary; it is not a counterexample to the corrected theorem.
   - [Singular exponent range](analysis/mazya-anisotropic-large-p-laplace-singular-range.md) completes existence, uniqueness, and normal blow-up for all p>1 under those hypotheses; its minimax uses locally Lipschitz weak competitors.
+  - [Weak minimax appendix](analysis/mazya-anisotropic-large-p-laplace-weak-minimax.md) removes the local Lipschitz restriction on distributional competitors in every exponent.
 
 - [Critical deletion in one-dependent four-colorings](probability/holroyd-liggett-critical-color-deletion.md): exact multiwindow law and uniqueness reduction to three colors, not either uniqueness conjecture itself.
 
