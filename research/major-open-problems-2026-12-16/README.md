@@ -2734,3 +2734,5 @@
 - **Cowen–MacCluer’s proposed higher-dimensional Hilbert-space approach.** No nonconstant holomorphic Hilbert space on the Euclidean unit ball in dimension at least two supports all composition operators. Unitaries, one fixed automorphism and one fixed quadratic symbol already force a contradiction. [Manuscript](analysis/cowen-maccluer-ball-no-universal-composition-hilbert-space.md)
 
 - **Two nonwheel minors in Krill’s long-path question.** A short combination of classical structural results supplies both K₅−e and the triangular prism as witnesses; this is a reference-level consequence, not a new structural theorem. [Note](graphs/krill-unavoidable-nonwheel-minors.md)
+
+- **Cowen–MacCluer companion: only the disk among bounded symmetric domains.** The bidisk fails by a diagonal-collapse argument; retracts extend the obstruction to every bounded symmetric domain of complex dimension at least two. [Manuscript](analysis/cowen-maccluer-bounded-symmetric-domain-no-universal-hilbert-space.md)
