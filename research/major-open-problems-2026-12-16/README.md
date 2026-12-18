@@ -1813,3 +1813,5 @@
 - [Elkies’s square Hankel universality conjecture fails](algebra/elkies-hankel-affine-subfield-rank-law.md): exact square and rectangular rank laws on affine subfield cosets, including singular probability 1/4 rather than 1/8 over F₈.
 
 - [Elkies’s nonzero determinant Fourier levels](algebra/elkies-hankel-nonzero-determinant-fourier.md): all-character arithmetic formula and a sharp quadratic scalar-square resonance; separate from the universality counterexample.
+
+- [Klee’s finite convex Borel generation problem](geometry/klee-convex-borel-finite-generation.md): exact finite levels in the plane, while bounded convex G-delta sets in dimension three can escape every finite convex-generation level.
