@@ -1903,3 +1903,5 @@
 - [Glynn–Whitt’s converse for random sums](probability/glynn-whitt-random-sum-converse-arbitrary-clock.md): gives the full nonrenewal CLT converse, and stronger tightness transfer at arbitrary scales even for anticipative clocks.
 
 - [Perdomo Pío’s quadrature with arbitrarily many prescribed nodes](analysis/perdomo-pio-gauss-prescribed-node-chambers.md): exact root-free positivity and interval tests and a complete chamber theorem, with each chamber parameterized by convex Jacobi tails.
+
+- [Aldous–Fill’s sharp Kemeny-time mixing envelope](probability/aldous-fill-kemeny-sharp-mixing-profile.md): an exact gamma-tail profile for all reversible finite state counts and thresholds; the original factor 1 fails and the optimal factor is about 1.088. The stationary stopping-time inequality holds.
