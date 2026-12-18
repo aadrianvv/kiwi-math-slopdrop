@@ -2533,3 +2533,7 @@
 
 - [Cameron BCC12.5: ordinary and induced subgraph density](combinatorics/cameron-subgraph-edge-density-and-induced-oscillation.md): the ordinary-subgraph limit follows from standard containers; a connected induced-age host attains maximal 0-to-1 oscillation.
 - [Sharp oscillation at every hereditary entropy](combinatorics/cameron-induced-age-sharp-entropy-oscillation.md): the same construction reaches both extremal typical graphons in labelled and unlabelled sampling, also at positive entropy.
+
+- [Lyons's determinantal spectral mixtures](probability/lyons-determinantal-spectral-mixtures-strongly-rayleigh.md): every strongly Rayleigh selector preserves strong Rayleigh dependence, but Fourier and real Hadamard examples disprove Hermitian determinantal closure.
+- [Real-analytic nonconvex Minkowski counterexamples](geometry/ghomi-nonconvex-minkowski-real-analytic.md): a pair of noncongruent embedded spheres share pointwise Gauss, curvature, and area data, via analytic projective transport and moment separation.
+- [Exact low-rank sign-matrix sampling and improved configuration counts](combinatorics/linial-low-rank-uniform-sampling-and-two-level-count.md): fixed-parameter exact sampler for Linial's problem and reduction of the general 2-level-configuration count from three logarithms to one in the exponent.
