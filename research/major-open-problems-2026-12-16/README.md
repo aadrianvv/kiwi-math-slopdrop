@@ -2320,3 +2320,5 @@
 - [Cameron’s complementary proper-divisor design problem](combinatorics/cameron-complementary-proper-divisor-designs.md): an unconditional solution for every m>3, combining known halvings and Hadamard matrices with an explicit positive-probability threshold for the remaining designs.
 
 - [A square-root-logarithmic sample lower bound for volume estimation](geometry/eldan-random-point-volume-square-root-log-tradeoff.md): at fixed multiplicative accuracy, exponentially many samples in the square root of dimension times log dimension are necessary, with an explicit larger-accuracy tradeoff. Same Eldan refinement; no matching upper bound.
+
+- [A full-dimensional nonuniform consistent flow on a leafless Galton–Watson tree](probability/lyons-pemantle-peres-consistent-flow-full-dimension-counterexample.md): a negative answer to the Lyons–Pemantle–Peres/Kaimanovich problem in their full-mass Hausdorff dimension convention. Every N(log(1+N))^s moment is finite, but no finite power moment above one. The separately proved finite-power strict drop still holds.
