@@ -1819,3 +1819,5 @@
 - [Lanoue’s Poisson tangent for integrable rates](probability/lanoue-metric-coalescent-integrable-poisson-tangent.md): exact positive marked Poisson limit and an intensity equation for 0<α<d, contrasting with the non-Poisson α>d regime.
 
 - [Lanoue’s critical logarithmic Poisson tangent](probability/lanoue-metric-coalescent-critical-poisson-tangent.md): exact spatial intensity and exponential marks at α=d, completing the power-rate transition in the stated models.
+
+- [Exponential high-dimensional PWIT coupling for stable Poisson matching](probability/hmp-stable-matching-exponential-pwit-coupling.md): adaptive exploration strengthens the sublogarithmic volume window to an exponential one; includes two-colour minority and balanced censoring consequences, not a fixed-dimensional tail law.
