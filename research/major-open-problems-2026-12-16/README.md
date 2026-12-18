@@ -2407,3 +2407,5 @@
 - [Milman’s Gaussian Busemann–Petty dilation problem in the last two dimensions](geometry/milman-gaussian-busemann-petty-all-dilations.md): smooth bodies refute comparison in dimensions five and six even when every dilation and every decreasing radial section weight is known. The classical positive dimensions and prior ≥7 construction are credited.
 
 - [Belardo–Cioabă–Koolen–Wang paired-cycle question](combinatorics/belardo-signed-cycle-bouquet-minimum.md): complete minimum-radius signing rules for common-hub bouquets, a tree-backbone extension, and an exact cactus obstruction under broader gluing.
+
+- [Canonical similarity for inner-generated Bergman invariant subspaces](analysis/zhu-bergman-inner-generated-canonical-similarity.md), including the finite-atomic support classification and rigidity of all intertwiners in this class.
