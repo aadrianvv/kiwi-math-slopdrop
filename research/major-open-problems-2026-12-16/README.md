@@ -1159,3 +1159,7 @@
 ### Prescribed Steklov conductivities on vanishing-height fixed-boundary graphs
 
 [General tensor theorem](analysis/steklov-fixed-boundary-programmable-conductivity.md) and [variational proof](analysis/steklov-fixed-boundary-high-conductivity-graphs.md): for any smooth uniformly positive bulk conductivity on a bounded smooth domain of dimension at least three, construct uniformly flat-approaching codimension-one graphs with exactly the original boundary, realizing its full fixed-index rescaled Steklov spectrum and a trace-integral volume law. Prior fixed-boundary unboundedness and forward rough-surface homogenization are credited. Independent proof check passed; external review pending.
+
+### Sharp boundary representations for distributional Bergman Toeplitz symbols
+
+[Research manuscript](analysis/ptv-bergman-toeplitz-sharp-boundary-representation.md): answers Perälä–Taskinen–Virtanen Problems 8 and 9 (2011). Vanishing of the Berezin transform does not force vanishing coefficients at the original order, but one extra derivative always suffices and gives continuous normalized coefficients. It also identifies the exact boundary trace and compactness/Fredholm consequences. Earlier integrable-symbol compactness and Problem 1 progress are credited. Independent proof check passed; external review pending.
