@@ -3168,3 +3168,5 @@
 - **Hering’s typical-body shadow question.** A residual set of convex bodies has uniform shadow flatness at one common sequence of scales, simultaneously at every boundary point and supporting normal. The general C¹ case remains open. [Manuscript](geometry/zamfirescu-hering-typical-uniform-shadow-flatness.md)
 
 - **Residual and continuous spectra for critical Gaussian drift.** An exact stabilizer-frequency criterion separates the spectral types for every critical drift, including nonzero periodic drift and nilpotent or mixed cases. Prior full/approximate spectra and periodic orbit sufficiency are credited to Fagnola–Li. [Manuscript](analysis/fagnola-li-critical-residual-continuous-spectrum.md)
+
+- **Sharp IDLA dispersion on the two-dimensional torus.** Both sequential and parallel dispersion are Θ(N log² N) with high probability and in expectation; this closes the torus clause of Rivera–Stauffer–Sauerwald–Sylvester's Open Problem 1. The planar grid is separate. [Manuscript](probability/idla-two-dimensional-torus-dispersion-sharp.md)
