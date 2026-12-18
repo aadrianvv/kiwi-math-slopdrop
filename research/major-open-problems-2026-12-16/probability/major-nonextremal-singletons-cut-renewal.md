@@ -6,7 +6,7 @@ Let \(S\) be simple symmetric random walk on \(\mathbb Z\), from \(0\). Let \(Z_
    \left.\frac{4Z_n}{\log n}\ \right|\ (Z_n>0)\ \Longrightarrow\ \operatorname{Exp}(1).}
 \tag{1}
 \]
-In particular the chance of even one nonextremal singleton tends to zero. This answers the exact question in [Péter Major, *On the set visited once by a random walk*, PTRF 77 (1988), Remark 2, printed p. 126](https://www.renyi.hu/~major/articles/random-walk.pdf#page=10). His limsup theorem for the largest almost-sure \(\log^2 n\)-scale count concerns atypical times and is not contradicted; we do not identify its constant here. We use his chronological cut factorization and his Lemma 3, with the value \(L=1/4\) due to Csáki explicitly proved in Major’s Remark 6. A bounded search did not locate the exact logarithmic probability, renewal representation or conditional limit below.
+In particular the chance of even one nonextremal singleton tends to zero. This answers the exact question in [Péter Major, *On the set visited once by a random walk*, PTRF 77 (1988), Remark 2, printed p. 126](https://www.renyi.hu/~major/articles/random-walk.pdf#page=10). His limsup theorem for the largest almost-sure \(\log^2 n\)-scale count concerns atypical times and is not contradicted; its exact constant 1/16 was already proved by [Feng–Hao, Theorem 1.1, arXiv:2511.21602v2](https://arxiv.org/abs/2511.21602). The finite-time probability and conditional law concern different statistics. We use his chronological cut factorization and his Lemma 3, with the value \(L=1/4\) due to Csáki explicitly proved in Major’s Remark 6. A bounded search did not locate the exact logarithmic probability, renewal representation or conditional limit below.
 
 ## 1. Strict cut times and primitive bridges
 
