@@ -2994,6 +2994,6 @@
 
 - **Barnard’s tangent-arc conjecture for omitted length is false.** A notched convex competitor beats every conjectured shape near the outer endpoint; a matching upper bound gives the sharp cube-root asymptotic and leading constant. The omitted-area question is separate. [Manuscript](analysis/barnard-pearce-omitted-length-sharp-endpoint.md)
 
-- **Duffy–Williamson’s Loynes-estimator rate can jump.** An explicit law gives a discontinuity at the first zero; an attained double-exponential moment threshold characterizes exactly when this happens. [Manuscript](probability/duffy-williamson-loynes-rate-jump-criterion.md)
+- **Duffy–Williamson’s Loynes-estimator rate can jump.** An explicit law gives a discontinuity at the first zero; an attained double-exponential moment threshold characterizes exactly when this happens. [Exact estimator rate](probability/duffy-williamson-loynes-rate-jump-criterion.md). The [information-limit companion](probability/duffy-meyn-loynes-no-universal-unique-zero.md) proves optimality among all universally consistent iid estimators and refutes Duffy–Meyn’s 2011 unique-zero assertion in the broad unbounded-law setting.
 
 - **Exact stabilization of Stanley’s dimer recurrence on fixed prime supports.** All transfer-root coincidences on each prescribed finite prime support descend to an effectively bounded denominator; Guo–Tao’s earlier refutation and the open all-width classification are distinguished. [Manuscript](combinatorics/stanley-dimer-recurrence-prime-support-stabilization.md)
