@@ -1365,3 +1365,6 @@
 - [Optimal Fibonacci mixing on generalized dihedral groups](probability/chatterjee-diaconis-generalized-dihedral-fibonacci.md): a uniform five-step spectral gap gives optimal logarithmic total-variation mixing for all finite abelian inversion semidirect groups; a distinct nonnilpotent case.
 
 - [The limit shape of lattice zonotopes in arbitrary convex containers](geometry/barany-bureaux-lund-zonotope-arbitrary-body.md): answers Bárány–Bureaux–Lund Question 2 in every fixed dimension, with a unique centered placement, sharp logarithmic count, and exponential Hausdorff concentration; not the ordinary polytope question.
+
+- [Sharp exceptional-modulus mixing for every hyperbolic integer matrix](probability/dubail-massoulie-sharp-all-hyperbolic-matrices.md): extends the lower bound to all fixed dimensions with moduli coprime to the determinant and invariant lattice index, under the stated symmetric Fourier-positive noise condition.
+- [A 2 × countable simple-product unit-distance coloring](discrete/kuperberg-countable-product-unit-coloring.md): answers the separate countable-palette question using a countable-index 2-adic ideal; no finite-palette result is asserted.
