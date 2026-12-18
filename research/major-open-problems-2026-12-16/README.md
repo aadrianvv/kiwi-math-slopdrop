@@ -1307,3 +1307,5 @@
 - [Sharp coherent two-forecast disagreement at a prescribed prior](probability/burdzy-pitman-fixed-prior-disagreement.md): answers Burdzy–Pitman’s published Problem 5.3, with an explicit all-prior formula and finite optimizers. Independently checked, previous unconstrained-prior bound credited.
 
 - [Harmonic measure equal to visual angle](analysis/shapiro-visual-harmonic-measure.md): independently checked planar classification and analytic strongly convex examples in every dimension. Higher-dimensional uniqueness is local near the ball only.
+
+- [Dol’nikov’s three-color conjecture for all polygons with up to three edge directions](geometry/dolnikov-three-edge-directions.md): independently checked anisotropic boundary partition. No arbitrary-body or arbitrary two-color claim.
