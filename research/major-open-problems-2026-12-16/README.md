@@ -2976,3 +2976,5 @@
 - **Largest possible cospectral bipartition ambiguity.** Two quadratic families of orders attain the universal upper bound, and the two extremal trees are uniquely determined. [Manuscript](combinatorics/zwierzynski-cospectral-bipartition-maximum-ambiguity.md)
 
 - **Fejes Tóth’s hyperbolic saturation grade: exact leading constant.** The 1980 asymptotic question for regular {p,3} tilings is answered with an explicit limit; the exact finite grades are not claimed. [Manuscript](geometry/fejes-toth-hyperbolic-packing-exact-saturation-asymptotic.md)
+
+- **Plichko–Popov narrow operators on Lebesgue spaces.** Every Hilbert-singular operator from atomless finite-(p) Lebesgue spaces is narrow, with arbitrary Banach target and over either scalar field. [Manuscript](analysis/plichko-popov-hilbert-singular-operators-narrow.md)
