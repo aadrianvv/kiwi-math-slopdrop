@@ -2967,3 +2967,5 @@
 - **The closed-positive-face semi-embedding question.** A reversible Markov convolution has closed probability-face image but nonclosed signed-ball image; a half-mass atom is the sharp universal sufficient threshold. [Manuscript](analysis/l1-positive-face-markov-semiembedding-counterexample.md)
 
 - **Fejes Tóth’s hyperbolic saturation grade.** The grade for the regular p-gon packing with three tiles at each vertex grows linearly in p, and so does its order of solidity. The exact grade is not claimed. [Manuscript](geometry/fejes-toth-hyperbolic-packing-linear-saturatedness.md)
+
+- **Wu’s exact empirical Markov equation.** In a smooth triangular model, the finite-particle empirical process is Markov exactly when the interaction matrix is deterministic and permutation invariant; extra score variables give a Markov lift. Same Wu package, not a claim about a limiting SPDE. [Manuscript](probability/wu-empirical-diffusion-exact-markov-obstruction.md)
