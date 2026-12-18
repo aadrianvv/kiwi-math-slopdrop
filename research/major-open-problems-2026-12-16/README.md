@@ -3009,3 +3009,5 @@
 - **Kalenda–Pfitzner–Špurný’s u-summand question.** The sharp constant is 1/2 for all u-summands, obtained by an orbit-diameter bound for bidual isometries fixing the original space. [Sharp positive theorem](analysis/kalenda-pfitzner-spurny-u-summand-quantitative-completeness.md). The [sharp reflection threshold](analysis/kalenda-pfitzner-spurny-almost-u-summand-sharp-threshold.md) cannot be relaxed even for contractively complemented Schur spaces.
 
 - **Stanley–Proctor’s Gaussian posets on trees and cacti.** A primitive-root obstruction handles arbitrary orientations of a Hasse tree and gives the stated cactus and height-three classifications. The unrestricted Gaussian-poset conjecture remains open. [Manuscript](combinatorics/stanley-proctor-gaussian-posets-hasse-tree-and-cactus.md)
+
+- **Exact gate switching and optimal Gehring–Hayman deterioration.** In an explicit two-gate doubly connected family, the globally shortest geodesic switches routes at an exact threshold, and the arbitrary-path comparison constant has sharp inverse square-root order despite common uniform perfection. [Manuscript](analysis/herron-gehring-hayman-two-gate-crossover.md)
