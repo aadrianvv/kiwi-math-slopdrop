@@ -1487,3 +1487,5 @@
 - [Erdős–Lovász–Tihany for square-free claw-free graphs](combinatorics/erdos-lovasz-tihany-square-free-claw-free.md): every admissible smaller side can be taken to be a clique; the general conjecture remains open.
 
 - [Erdős–Sárközy with distinct summands](arithmetic/erdos-sarkozy-distinct-summands-exact.md): the eventual exact maximum from the literal 1970 formulation, all equality cases, and a stability bound; uses Bedert’s earlier repeated-summands proof.
+
+  - [Sharp power lower bound](analysis/mazya-weighted-laplacian-sharp-power-floor.md): the universal threshold is exactly the ambient dimension, even imposing the proposed capacity condition.
