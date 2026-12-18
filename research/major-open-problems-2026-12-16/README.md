@@ -1914,3 +1914,5 @@
 - [Albers–Tabachnikov’s symmetric-difference billiard](geometry/albers-tabachnikov-symdiff-chord-billiard.md): an explicit exact area-preserving twist map giving the weighted polygon approximation error for every period, with no Hamiltonian or perimeter claim.
 
 - [Arbitrary-power escape bounds for nearly dense disk packings](analysis/hayman-lewis-perforated-disk-escape.md): quantitative count of all exceptional circles at every prescribed power. The manuscript proves and credits Lewis–Wu’s earlier implication for the original problem.
+
+- [Boyle’s positive strong shift equivalence in eventual rank two](dynamics/boyle-positive-shift-equivalence-eventual-rank-two.md): the nonzero spectrum is a complete invariant over every real subfield, including the previously open positive real 2×2 case, via a Fitting-quotient segment compression.
