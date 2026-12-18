@@ -2073,3 +2073,5 @@
 - [Labbé’s dusty Fleming–Viot conjecture, first assertion](probability/labbe-fleming-viot-dust-activation-criterion.md): a full two-tail criterion for first positive frequency, giving an explicit counterexample to the literal assertion and the sufficient hypothesis that repairs it. Does not decide the separate infinite-Eves assertion.
 
 - [Ghomi’s plank-invariant measure question](geometric-measure-theory/ghomi-plank-invariant-full-support-counterexample.md): a full-support absolutely continuous counterexample on a positively curved analytic nondisk, with the plank width below every body width and nontrivial common mass. Three-dimensional surface-area rigidity is not contradicted.
+
+- [Labbé’s distinct-extinction-times conjecture](probability/labbe-cdi-distinct-extinction-times.md): full coming-down-from-infinity result without regular variation, by conditioning at a rank-separating stopping time and applying fixed-time backward speed. Separate from the dust regime.
