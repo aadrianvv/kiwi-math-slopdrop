@@ -1309,3 +1309,5 @@
 - [Harmonic measure equal to visual angle](analysis/shapiro-visual-harmonic-measure.md): independently checked planar classification and analytic strongly convex examples in every dimension. Higher-dimensional uniqueness is local near the ball only.
 
 - [Dol’nikov’s three-color conjecture for all polygons with up to three edge directions](geometry/dolnikov-three-edge-directions.md): independently checked anisotropic boundary partition. No arbitrary-body or arbitrary two-color claim.
+
+- [Caputo’s spectral-gap conjecture for laminar complements](discrete/aldous-caputo-laminar-complements.md): independently checked invariant-space and resolvent induction, arbitrary sizes, depth, branching and nonnegative weights. The codimension-two family is separate scope within the same package.
