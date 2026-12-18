@@ -2633,3 +2633,5 @@
 - **Sharp circle graph counts.** Labelled and unlabelled counts have different explicit constants after normalizing by chord-diagram counts; the proof enumerates all representations of the typical split-prime decorated core. [Manuscript](combinatorics/circle-graph-enumeration-sharp.md)
 
 - **Bedford–Whitaker’s block-nullity question.** A positive semidefinite Paley tensor refutes the proposed nullity, already at three blocks of size three; the maximal square-array nullity fraction has sharp upper limit one half. [Manuscript](algebra/bedford-whitaker-block-nullity-paley-sharp.md)
+
+- **Boulton’s Lᵖ dilation-operator question.** Finite divisibility matrices give exact operator and resolvent norms at every 1<p<∞, and the same spectrum at dual exponents. This addresses bounded equivalence, not arbitrary conditional Schauder bases. [Manuscript](analysis/boulton-dilation-operators-isometric-divisibility-transference.md)
