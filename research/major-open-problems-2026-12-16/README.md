@@ -2811,3 +2811,5 @@
 - **Abe–Nakashima’s supersolvable higher-order freeness problem (2017), negative.** An eight-hyperplane supersolvable arrangement is not second-order free, with an explicit Hilbert series and higher-rank obstructions. [Manuscript](algebra/abe-nakashima-supersolvable-not-second-order-free.md)
 
 - **Cameron’s derangement-word problem (2007): sharp nilpotent scale.** Two commuting generators force superpolynomial expanded word length, a qualitative obstruction also implicit in Lohrey–Rosowski’s prior construction. The new sharp worst-case scale is exp(Θ((n log n)^(1/3))) over all nilpotent permutation groups; metabelian groups can force a strictly larger growth scale. [Nilpotent theorem](algebra/cameron-derangement-word-length-nilpotent.md) · [Metabelian companion](algebra/cameron-derangement-word-length-metabelian.md)
+
+- **Bramson–D’Auria–Walton’s two simulation-only MaxWeight examples (2019).** Both the genuine multiclass FIFO and the four-queue geometric collapse are transient for every allowed sufficiently small ε, proved by a robust workload gate. [Manuscript](probability/bramson-dauria-walton-fifo-and-collapsed-maxweight-transience.md)
