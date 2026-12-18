@@ -1687,3 +1687,5 @@
 - [Boon–Boxma–Winands large deterministic switchovers with renewal input](probability/boon-boxma-winands-large-switchovers-renewal.md): exact steady-state fluid and actual-arrival waiting law for all mixed gated, exhaustive, and binomial FCFS count-quota rules; no PASTA or renewal branching assumption, and not a claim for arbitrary branching or per-customer eligibility. Independent proof check.
 
 - [Aldous 2005 expectation formulation for the mean-field light-path frontier](probability/aldous-mean-field-light-path-expectation.md): uniform L¹ convergence, including the Hamilton-path endpoint, via two independent bipartite matchings and cycle-size-weighted bridges. Same Aldous fixed-budget package; independent proof check.
+
+- [Aldous 2005 PWIT variational formulation of the light-path frontier](probability/aldous-mean-field-light-path-pwit-variational.md): the finite optimum equals an attained expected-root-score maximum over unimodular degree-zero-or-two markings. No cavity recursion, uniqueness, or factor claim. Same Aldous fixed-budget package; independent proof check.
