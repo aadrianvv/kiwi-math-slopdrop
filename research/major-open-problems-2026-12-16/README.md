@@ -2602,3 +2602,5 @@
 - **Many-sided Poisson cells with finitely many atomic directions.** All atomic normals appear on both sides with high probability; each directed atom adds a power of n to the probability and has an exponential microscopic length limit. [Companion proof](probability/bonnet-calka-reitzner-mixed-direction-poisson-line-cells.md)
 
 - **Simultaneous Robin nonconcavity at finitely many levels.** One positively curved domain can violate concavity at every excited index in any prescribed finite initial list, at one specified positive triple. [Companion proof](analysis/laugesen-robin-finite-indices-simultaneous-nonconcavity.md)
+
+- **The general Bonnet–Calka–Reitzner logarithmic-remainder question has a negative answer.** A positive diffuse density plus infinitely many summable angular atoms remains well spread, yet the remainder after the uniquely determined linear term grows faster than log n. This complements the positive smooth planar law. [Counterexample](probability/bonnet-calka-reitzner-superlogarithmic-sidedness-counterexample.md)
