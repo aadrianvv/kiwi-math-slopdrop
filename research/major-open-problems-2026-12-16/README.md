@@ -1178,7 +1178,7 @@
 
 ### Sharp reverse projection inequalities for regular-matroid zonotopes
 
-[Research manuscript](geometry/saroglou-brannen-unimodular-zonotopes.md): proves the sharp Saroglou second-projection inclusion and Brannen volume bound in all dimensions for all positive weights on unimodular direction systems. Volume equality corresponds exactly to outerplanar graphic matroids; equality of bodies is the strictly smaller interval/polygon product class. The full nonunimodular zonoid problems are not claimed. Independent proof check passed; external review pending.
+[Research manuscript](geometry/saroglou-brannen-unimodular-zonotopes.md): proves the sharp Saroglou second-projection inclusion and Brannen volume bound in all dimensions for all positive weights on unimodular direction systems. Volume equality corresponds exactly to outerplanar graphic matroids; equality of bodies is the strictly smaller interval/polygon product class. A [three-dimensional companion](geometry/saroglou-second-projection-contact-classification.md) classifies directional contact for all zonoids and corrects the scalar equality clause of Saroglou's Theorem 1.2; the actual bound and full-body equality statement survive. The full higher-dimensional nonunimodular problem is not claimed. Independent proof check passed; external review pending.
 
 ### Prior-work hold — outerplanar bunkbed inequality (unranked)
 
