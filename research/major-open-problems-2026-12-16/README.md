@@ -3228,3 +3228,5 @@
 - **Yaskin–Zhang Problem 1.3 is false without admissibility.** No finite number of strictly nested smooth inner bodies universally determines the outer body from tangent sections. All dimensions analytically, and noncongruent smooth outer pairs in the plane; known admissible-pair uniqueness is unchanged. [Proof](geometry/yaskin-zhang-many-nested-tangent-section-counterexamples.md)
 
 - **Björner’s nonnegative spanning-tree problem (sharp asymptotic update).** The strict finite conjecture is false, but the uniform minimum lies between 2/n−O(1/n²) and 2/n. A projection-determinantal principle supplies the sharp leading term. Same package as the finite counterexample. [Proof](combinatorics/bjorner-spanning-trees-sharp-asymptotic-minimum.md)
+
+- **Cameron Problem 103, four vertices and sparse regular graphs.** Five induced four-vertex types are forced in the transitive setting, and the low-type profile is excluded at every tested size for a connected regular graph (or complement) of degree O(n/log² n) with sufficiently small constant. The dense higher-size case is open. [Proof](combinatorics/cameron-few-induced-types-sparse-transitive-exclusion.md)
