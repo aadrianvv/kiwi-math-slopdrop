@@ -1365,3 +1365,5 @@
 
 - [Sharp individual weights in weighted polytope-skeleton barycenters](geometry/dobbins-weighted-skeleton-sharp-obstructions.md): an optimal one-constrained-point bound and uniform equal-weight rigidity when the skeleton dimension is at least the number of summands minus one.
 - [Optimal Fibonacci mixing on generalized dihedral groups](probability/chatterjee-diaconis-generalized-dihedral-fibonacci.md): a uniform five-step spectral gap gives optimal logarithmic total-variation mixing for all finite abelian inversion semidirect groups; a distinct nonnilpotent case.
+
+- [The limit shape of lattice zonotopes in arbitrary convex containers](geometry/barany-bureaux-lund-zonotope-arbitrary-body.md): answers Bárány–Bureaux–Lund Question 2 in every fixed dimension, with a unique centered placement, sharp logarithmic count, and exponential Hausdorff concentration; not the ordinary polytope question.
