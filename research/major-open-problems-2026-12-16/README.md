@@ -1255,3 +1255,7 @@
 ### Counterexamples to Maz’ya’s polyharmonic capacity bounds and exact subadditivity
 
 [Research manuscript](analysis/mazya-polyharmonic-capacity-overshoot-and-nonsubadditivity.md): clamped spherical arrangements of small separated balls have capacitary potentials exceeding 2 for \(m=2,n\ge9\) and for \(m\ge3,n\ge2m+3\). A sharp small-ball perturbation then disproves exact subadditivity of the same capacity, answering Problems 34–35 in this scope. At \(m=2,n=8\) it only approaches 2; no strict overshoot or subadditivity verdict there. Prior lower-dimensional bounds, change-of-sign examples, and classical Riesz potential facts are credited. Independent checks passed; external review pending.
+
+### Two degree–rank questions for antipodal partial cubes
+
+[Degree three in every rank](discrete/antipodal-partial-cubes-degree-three-rank.md) and [counterexamples to the antipodal Las Vergnas extension](discrete/antipodal-partial-cubes-degree-exceeds-rank.md): answers Knauer–Marc Questions 2 and 3, with minimum-degree-three examples of arbitrary rank and a distinct 224-vertex 7-regular antipodal graph of rank six. The second construction gives a linear gap in arbitrary large dimensions; the nonantipodal separated-cube precedent and the standard closure mechanism are credited. This is not a counterexample to the original conjecture for oriented matroids, nor a classification of cubic partial cubes. Independent checks passed; external review pending.
