@@ -1,6 +1,6 @@
 # Exact separation for continuous-time random transpositions
 
-Research manuscript; internally proof-checked, not externally refereed. Put one rate-one exponential clock on each unordered pair of positions of \(S_n\), \(n\ge2\), and start at the identity. Then at every time \(\theta\ge0\) a full \(n\)-cycle minimizes the probability of an individual permutation. The exact separation distance is
+Proposed proof, independently checked; not externally refereed. Put one rate-one exponential clock on each unordered pair of positions of \(S_n\), \(n\ge2\), and start at the identity. Then at every time \(\theta\ge0\) a full \(n\)-cycle minimizes the probability of an individual permutation. The exact separation distance is
 \[
 \boxed{\displaystyle \operatorname{sep}_n(\theta)=1-(1-e^{-n\theta})^{n-1}.}
 \tag{1}
@@ -53,13 +53,9 @@ If \(\gamma\) is an \(n\)-cycle, its support cannot fit into a proper invariant 
 \min_{\sigma} n!\,\mathbb P(X_\theta=\sigma)=n!\,\mathbb P(X_\theta=\gamma)=\mathbb P(\mathcal P_\theta=(n)).
 \tag{5}
 \]
-When \(\theta>0\), the minimizing permutations are precisely the full cycles. In fact, a permutation with two or more cycles preserves some nonempty proper subset of labels. The corresponding two-block size partition has positive dual mass at every positive time: successively merge pairs of singleton-derived blocks entirely within the two desired blocks (each merger is an \(i=0\) transition with positive rate), then stay at that two-block partition. Its subgroup row gives the permutation strictly positive extra mass in (4).
+The minimum has this unique cycle type whenever \(\theta>0\). Any \(\sigma\) with at least two cycles preserves a nontrivial proper subset \(A\). The dual can reach the two-block type \((|A|,n-|A|)\) by \(i=0\) mergers of singletons and then blocks separately inside \(A\) and \(A^{\mathrm c}\); the prescribed finite sequence has positive probability by any \(\theta>0\), followed by holding until \(\theta\). The corresponding shuffle row assigns positive mass to \(\sigma\), since one of its partitions is \(\{A,A^{\mathrm c}\}\). This term is in addition to the one-block term in (5).
 
-The rightmost expression is an absorption CDF. Its value follows from the classical hook computation: in character inversion at an \(n\)-cycle only \((n-j,1^j)\), \(0\le j\le n-1\), contribute. Their dimensions and character values at \(\gamma\) are \(\binom{n-1}{j}\) and \((-1)^j\). The transposition sum acts by the sum of contents, which for the hook is \(\binom n2-nj\); hence \(L_n\) acts by \(-nj\). Consequently the middle expression in (5) is
-\[
-\sum_{j=0}^{n-1}(-1)^j\binom{n-1}{j}e^{-nj\theta}=(1-e^{-n\theta})^{n-1}.
-\]
-This proves (1).
+Write \(R_\theta\) for the number of blocks in \(\mathcal P_\theta\). For every pair \(a,b\), the \(i>0\) transfers preserve this number, and the \(i=0\) merger occurs at rate \(a+b\). Thus, at any \(r\)-block state, the aggregate rate down to \(r-1\) is exactly \(\sum_{\mathrm{pairs}}(a+b)=n(r-1)\), since each block size is counted \(r-1\) times. This rate depends only on \(r\), so \(R_\theta-1\) is the pure death chain started at \(n-1\) with death rate \(nj\) from \(j\) to \(j-1\); equivalently it is the number of survivors among \(n-1\) independent rate-\(n\) exponential lifetimes. The absorption probability in (5) is therefore \((1-e^{-n\theta})^{n-1}\), proving (1). Hook character inversion at an \(n\)-cycle gives the same likelihood separately (dimensions \(\binom{n-1}j\), signs \((-1)^j\), generator eigenvalues \(-nj\)); the subgroup dual explains why it is the minimum and yields the law without character theory.
 
 For an explicit strong stationary time, uniformize both generators at a common rate \(C\ge 2\binom n2\), using \(Q=I+G/C\) and \(P=I+L_n/C\). Indeed a block pair contributes \(a(b+1)\le2ab\), and the sum of \(ab\) over block pairs is at most \(\binom n2\). At uniformization steps a joint update may sample \(\sigma'\) from \(P(\sigma,\cdot)\), then \(\lambda'\) with probabilities
 \[
@@ -69,11 +65,11 @@ The denominator equals the corresponding sum by (3); zero-denominator pairs occu
 
 ## 3. Exact lazy discrete law and the profile
 
-Let \(M=\binom n2\). Prescribing transposition probability \(q=1-p\in(0,1/2]\) gives the kernel \(I+(q/M)L_n\); by the same diagonal bound, \(I+(q/M)G\) is stochastic. The argument of (4)–(5) now applies at every integer step. The \(n\)-cycle likelihood at step \(k\) is
+Let \(M=\binom n2\). Prescribing transposition probability \(q=1-p\in(0,1/2]\) gives the kernel \(I+(q/M)L_n\); by the same diagonal bound, \(I+(q/M)G\) is stochastic. The argument of (4)–(5) now applies at every integer step. Its block count drops from \(r\) to \(r-1\) with probability \(q n(r-1)/M=2q(r-1)/(n-1)\), and otherwise stays at \(r\). Thus \(r-1\) follows the count of missing coupons among \(n-1\) coupons in iid draws, each particular coupon having per-draw probability \(2q/(n-1)\) and a null draw having probability \(1-2q\). By inclusion-exclusion the normalized \(n\)-cycle likelihood at step \(k\) is the exact collection probability
 \[
 \sum_{j=0}^{n-1}(-1)^j\binom{n-1}{j}\left(1-\frac{2 q j}{n-1}\right)^k.
 \tag{6}
 \]
-This is exactly the probability of seeing all \(n-1\) coupons by \(k\) iid draws, if each particular coupon has per-draw probability \(2q/(n-1)\) and a null draw has probability \(1-2q\), by inclusion-exclusion. The separation is one minus (6). For \(p=1\) the walk simply holds.
+The separation is one minus (6). For \(p=1\) the walk simply holds.
 
 Finally, if the continuous-time chain is normalized to one transposition per time unit in expectation, its time \(t\) corresponds to \(\theta=t/M\). At \(t_n=\tfrac12 n(\log n+c)\) we have \((n-1)e^{-n t_n/M}\to e^{-c}\); (1) gives the Gumbel separation profile \(1-e^{-e^{-c}}\). The fixed-\(q\) discrete analogue follows at \(k_n=\left\lfloor\frac{n-1}{2q}(\log(n-1)+c)\right\rfloor\), either by (6) and the coupon limit or by the factorial moments of its number of missing coupons: for fixed \(j\), \((n-1)_j(1-2qj/(n-1))^{k_n}\to e^{-cj}\). These statements do not remove the genuine parity/weak-laziness issue outside \(q\le1/2\).
