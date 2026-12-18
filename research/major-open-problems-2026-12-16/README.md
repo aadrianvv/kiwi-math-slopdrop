@@ -3079,3 +3079,5 @@
 - **Robust Gaussian projection margins for independent subgaussian kernels.** At square-root codimension, most projected Gaussian centers have balls of the sharp order k/√n inside the projection of a convex set, even for discrete non-Haar kernel laws. Ouimet’s prior Haar no-margin answer to Talagrand is explicitly credited. [Manuscript](probability/talagrand-robust-gaussian-projections-subgaussian-kernels.md)
 
   **Sharp disk parity gap:** the regular polygon uniquely attains the classical perimeter lower bound for odd n. For even n the disk optimum lies a strict Θ(n⁻³) above that lower bound, so both parities share the sharp leading 1+3π²/(8n²). [Companion proof](geometry/lassak-disk-odd-optimum-and-sharp-even-parity-gap.md)
+
+- **Local uniqueness from central-section perimeters.** Gardner’s perimeter data determine nearby symmetric convex bodies around balls and around a C²-open dense set of positively curved bodies, with quantitative L²-to-Sobolev stability in every section dimension. Remote coincidences and global uniqueness remain open. [Manuscript](geometry/gardner-central-section-perimeters-generic-local-uniqueness.md)
