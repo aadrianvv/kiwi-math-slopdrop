@@ -3689,3 +3689,5 @@
 - **The ternary ACI Hilbert-function conclusion in all characteristics.** A Pfaffian specialization transfers the Hilbert function to characteristic zero, fixing the characteristic restriction of the usual argument and making codimension four the first possible for the binomial counterexamples. [Proof](algebra/ragusa-zappala-ternary-almost-complete-intersection-positive-characteristic-transfer.md)
 
 - **Logarithmic enhancement of the small Brownian-sheet line-local-time minimum.** The lower bound grows beyond the single-line scale by a logarithmic power; the exact logarithmic prefactor remains open. [Proof](probability/khoshnevisan-revesz-shi-sheet-line-local-time-logarithmic-enhancement.md)
+
+- **Exact full-plane critical FK–Ising cluster mass law.** Sharpens the known order-only tail bounds to an asymptotic equivalent, an exact lattice-size Fisher asymptotic with exponent 31/15, and a scale-covariant spatial distribution at a mass threshold. No shape limit conditioned on a single size is claimed. [Proof](probability/duminil-copin-manolescu-fk-ising-fisher-local-mass-law.md)
