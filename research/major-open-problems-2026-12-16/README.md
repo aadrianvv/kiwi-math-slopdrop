@@ -3276,3 +3276,7 @@
 - **Near-maximal tree-inversion coefficients (Foatafest companion).** The bounded-composition asymptotic holds throughout the subquadratic deficit regime, with an explicit Gumbel cutoff relative to unrestricted compositions. [Proof](combinatorics/stanley-tree-inversion-near-maximal-coefficients.md)
 
 - **Atlas speed and expected collision rates (Banerjee–Budhiraja).** Ranked speed follows from the product equilibrium, but bare absolute continuity can force the normalized expected first collision local time to diverge even with all fixed-time moments. An explicit integrability condition restores convergence; the separate strong attraction question remains open. [Proof](probability/banerjee-budhiraja-atlas-local-time-attraction-and-speed.md)
+
+- **Bollobás–Brightwell random-order width limit (1995).** The scaled width converges to a positive finite constant when np→∞ and p log n→0, without a numerical evaluation of the constant. [Proof](probability/bollobas-brightwell-random-graph-order-width-limit.md)
+
+- **Lower-moderate tree-inversion coefficients (Foatafest companion).** Relative lattice asymptotics throughout n≪k≪n^{3/2} close the gap between the linear-scale proof and the known central Airy local limit. Together with the upper and near-maximal manuscripts the regimes cover the coefficient range. [Proof](combinatorics/stanley-tree-inversion-all-lower-moderate-coefficients.md)
