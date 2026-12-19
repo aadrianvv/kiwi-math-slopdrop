@@ -4,15 +4,9 @@ Let \(q\ge2\) and let \(\mathcal S\) be a nontrivial Steiner \(2-(n,q+1,1)\) des
 \[
  P=q(q+1),\qquad s=(n-1)/q,\qquad B=n(n-1)/P,\qquad r=n-3.
 \]
-Here \(s\) is the number of lines through a point and \(B\) the total number of lines. The \(h\)-vector of the independence complex of \(N^*\) is a pure O-sequence provided either
-\[
- s\equiv0\ \text{or}\ 1\pmod{q+1},
- \qquad\text{or}\qquad
- \frac{s(s-1)}{q+1}\text{ is even}.                                      \tag{1}
-\]
-The displayed quotient in the parity alternative is always an integer: \((q+1)\mid ns\) and \(n=sq+1\equiv1-s\pmod{q+1}\). In particular all uniform Steiner line matroids are covered when \(q+1\) is a prime power, and all projective planes (of order \(q\)), all affine planes (of order \(q+1\)), and the rank-three truncations of projective geometries of even projective dimension over \(\mathbb F_q\) are covered without restrictions on the size of their field or on the characteristic of the coefficient field. The construction from the parameters is combinatorial; it assumes no representability. It does not settle all rank-three duals or the residual composite congruence classes with odd quotient in (1).
+Here \(s\) is the number of lines through a point and \(B\) the total number of lines. **For every such design**, the \(h\)-vector of the independence complex of \(N^*\) is a pure O-sequence. This includes all projective and affine planes and all rank-three truncations of finite projective geometries, over every coefficient field. The construction depends only on the numerical parameters and requires no matroid representability. In fact it realizes the vector (2) for every \(n>q+1\) satisfying the elementary divisibilities \(q\mid n-1\) and \(q(q+1)\mid n(n-1)\), even if no corresponding design exists. The quotient \(H=s(s-1)/(q+1)\) used below is an integer because \(q+1\mid ns\) and \(n=sq+1\equiv1-s\pmod{q+1}\). The two-point-line case excluded by \(q\ge2\) is uniform and immediate (including the affine plane of order two). No conclusion for unequal line lengths is claimed.
 
-This is a scoped positive case of [Stanley, *Cohen–Macaulay complexes*, 1977, §7, p. 59](https://math.mit.edu/~rstan/pubs/pubfiles/34.pdf#page=9), which asks for purity for every matroid (there called a G-complex). The \(q=2\) case is already in the paving theorem of [Merino–Noble–Ramírez-Ibáñez–Villarroel-Flores, *On the structure of the h-vector of a paving matroid*](https://arxiv.org/abs/1008.2034); for \(q\ge3\), \(N^*\) has a circuit of size \(n-q-1<r\), so that result does not apply just from the parameter hypotheses. [Cook–Migliore–Nagel–Zanello, *An algebraic approach to finite projective planes*, §§2–3](https://arxiv.org/pdf/1503.04335#page=3) describe the incidence complex, its Alexander dual (which is this independence complex), and related Hilbert data. Their explicitly pure O-sequence is the face vector of the **line-incidence** complex, from the squarefree divisor algebra of the lines (§3.1), not the \(h\)-vector of its Alexander dual in three variables. [Ballico–Favacchio–Guardo–Milazzo–Thomas, *Steiner systems and configurations of points*, §§3–4](https://doi.org/10.1007/s10623-020-00815-x) treat complementary facets of non-blocks of block size, rather than of noncollinear triples; these constructions coincide here only when \(q=2\). The rank-at-most-four and corank-at-most-two established cases (see [De Loera–Kemper–Klee](https://arxiv.org/abs/1106.2576) and [Klee–Samper](https://arxiv.org/abs/1406.1976)) do not cover the larger cases. Targeted searches and the campaign's internal index did not locate the following residue/stripe realizations.
+This is a scoped positive case of [Stanley, *Cohen–Macaulay complexes*, 1977, §7, p. 59](https://math.mit.edu/~rstan/pubs/pubfiles/34.pdf#page=9), which asks for purity for every matroid (there called a G-complex). The \(q=2\) case is already in the paving theorem of [Merino–Noble–Ramírez-Ibáñez–Villarroel-Flores, *On the structure of the h-vector of a paving matroid*](https://arxiv.org/abs/1008.2031); for \(q\ge3\), \(N^*\) has a circuit of size \(n-q-1<r\), so that result does not apply just from the parameter hypotheses. [Cook–Migliore–Nagel–Zanello, *An algebraic approach to finite projective planes*, §§2–3](https://arxiv.org/pdf/1503.04335#page=3) describe the incidence complex, its Alexander dual (which is this independence complex), and related Hilbert data. Their explicitly pure O-sequence is the face vector of the **line-incidence** complex, from the squarefree divisor algebra of the lines (§3.1), not the \(h\)-vector of its Alexander dual in three variables. [Ballico–Favacchio–Guardo–Milazzo, *Steiner systems and configurations of points*, §§3–4](https://doi.org/10.1007/s10623-020-00815-x) treat complementary facets of non-blocks of block size, rather than of noncollinear triples; these constructions coincide here only when \(q=2\). The rank-at-most-four and corank-at-most-two established cases (see [De Loera–Kemper–Klee](https://arxiv.org/abs/1106.2576) and [Klee–Samper](https://arxiv.org/abs/1406.1951)) do not cover the larger cases. Targeted searches and the campaign's internal index did not locate the following residue/stripe realizations.
 
 ## 1. The target sequence and triangular erosions
 
@@ -32,9 +26,9 @@ Identify degree-\(r\) monomials \(X^aY^bZ^{r-a-b}\) with sites \((a,b)\) in \(a,
 \]
 This includes **all** degree-\(r\) extensions, since the unused degree \(k-u-v\) goes into \(Z\). Call the number of such sites the \(k\)th erosion count. We need \(B\binom{q-k}{2}\) at every \(k\).
 
-## 2. A periodic grid for the two full residue classes
+## 2. A periodic grid for two residue classes
 
-Delete exactly the sites with \(a\bmod(q+1)\le q-1\) and \(b\bmod q\le q-2\). The \(k\)th count is zero for \(k\ge q-1\), because the \(Y\)-direction alone reaches a missing residue. For \(0\le k\le q-2\), condition (3) is precisely
+For \(s\equiv0\) or \(1\pmod{q+1}\), one can use this particularly symmetric construction. Delete exactly the sites with \(a\bmod(q+1)\le q-1\) and \(b\bmod q\le q-2\). The \(k\)th count is zero for \(k\ge q-1\), because the \(Y\)-direction alone reaches a missing residue. For \(0\le k\le q-2\), condition (3) is precisely
 \[
  \alpha=a\bmod(q+1)\in[0,q-1-k],\qquad
  \beta=b\bmod q\in[0,q-2-k].
@@ -50,11 +44,11 @@ the erosion count is the sum of \(G(M)\) over the residue rectangle. Pair a resi
 
 A projective plane is the first case \(t=1\), and an affine plane of order \(q+1\) the second \(t=1\). In the rank-three truncation of \(\operatorname{PG}(D,q)\), the rank-two flats are still its projective lines; \(s=1+q+\cdots+q^{D-1}\equiv0\pmod{q+1}\) for even \(D\). If \(q+1\) is a prime power, the necessary divisibility \((q+1)\mid s(s-1)\) forces one of the two cases since the consecutive factors are coprime.
 
-## 3. An adaptive stripe for the even arithmetic quotient
+## 3. The adaptive stripe construction for all parameters
 
-Suppose \(H=s(s-1)/(q+1)\) is even. For each \(j=0,\ldots,s-1\) let \(m_j=s-1-j\). Choose integers \(u_j\in[0,m_j]\) with
+For each \(j=0,\ldots,s-1\) let \(m_j=s-1-j\), and choose integers \(u_j\in[0,m_j]\) with
 \[
-                  \sum_j u_j=qH/2 .
+                  \sum_j u_j=\lfloor qH/2\rfloor .
 \]
 This is possible since the total capacity is \(\sum_j m_j=(q+1)H/2\), and any integer up to total capacity is achievable by successively filling these intervals.
 
@@ -65,4 +59,19 @@ Write \(L=q-1-k\) for \(0\le k\le q-2\). A full rectangle contributes \(L^2=2\bi
 \[
  (2u_j+1)\binom{q-k}{2}+L\,[qm_j-(q+1)u_j] .
 \]
-The linear terms sum to zero. Moreover \(2\sum_j u_j+s=qH+s=s(sq+1)/(q+1)=B\). This proves (2), and completes the second construction. The monomial order ideal is defined only by divisibility and cardinalities, over any coefficient field.
+If \(qH\) is even, the linear terms sum to zero. Moreover \(2\sum_j u_j+s=qH+s=s(sq+1)/(q+1)=B\), finishing this case.
+
+### 3.1. A half-slit removes exactly the odd residual
+
+If \(qH\) is odd, both \(q\) and \(H\) are odd. With the choices just made, \(2\sum_j u_j+s=B-1\), and the sum of the linear coefficients is \((q+1)/2\). The excess erosion count above the target is therefore
+\[
+ \frac{q+1}{2}L-\binom{L+1}{2}=\frac{L(k+1)}2,\qquad 0\le k\le q-2.
+\tag{4}
+\]
+Choose a stripe with \(m_j-u_j\ge1\), which exists because total unused capacity is \((H+1)/2\). Use local height \(b'=b-jq\); in its tail the ambient diagonal is \(a+b'\le R=(s-j)q-2\). Set \(c=(q-3)/2\) and \(a_0=R-c\). **Restore** to the allowed degree-\(r\) set the slit of sites \(a=a_0,\ 0\le b'\le c\). This line is in the old tail, and \(a_0-k\ge u_jq\) for every \(k\le q-2\), since \(R-u_jq\ge2q-2\).
+
+An old eroded base in any other component cannot see the slit because of the old separators. A base in this tail loses erosion exactly when \(a\in[a_0-k,a_0]\) and its pure \(X\) increment to \(a_0\) lies on the slit: if some increment into the slit exists, the pure \(X\) increment also hits it, because the slit contains every available smaller height. Put \(v=a-(a_0-k)\). The old tail's diagonal condition \(a+b'\le R-k\) is now exactly \(v+b'\le c\). Thus the number of lost eroded bases is the number of pairs
+\[
+ 0\le v\le k,\qquad 0\le b'\le L-1,\qquad v+b'\le c.
+\]
+Every such pair is admissible (the tail's left bound holds by the choice of stripe). Central reflection in this rectangle sends the sum to \(k+L-1-(v+b')=q-2-(v+b')\). As \(q-2=2c+1\), this exchanges the counted and uncounted pairs, giving exactly (4). The erosion count for \(k\ge q-1\) remains zero after restoring sites. We have therefore obtained (2) in every case. The order ideal is combinatorial over any coefficient field.
