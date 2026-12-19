@@ -3779,3 +3779,5 @@
 - **Exact Bárány–Füredi convex-position threshold.** For uniform samples in the high-dimensional ball at size `C d^(3/4) 2^(d/2)`, the nonvertex count has Poisson limit of mean `e C²/√(2π)`, and these nonvertices coincide with the innermost points below a sharp radial cutoff with high probability. The threshold differs from the authors’ 1988 suggestion. No higher-neighborliness claim is included. [Proof](geometry/barany-furedi-ball-convex-position-exact-window.md)
 
 - **Bárány–Füredi’s higher fixed-k threshold.** For every fixed `k≥2`, the exact exponential threshold base for every k-subset to be a face is `√[1+(k−1)^(k−1)/k^k]`. This corrects the high-probability side of the published 1988 Theorem 2.1(2). The bound here is exponential-scale only; this complements the exact k=1 critical window. [Proof](geometry/barany-furedi-fixed-k-convexity-exponential-threshold.md)
+
+- Bárány–Füredi fixed-(k) ball model: exact polynomial critical window, explicit Poisson limit for the nonfaces, and their sharp affine-radius localization, for every fixed (kge2). [Proof](geometry/barany-furedi-fixed-k-convexity-poisson-window.md).
