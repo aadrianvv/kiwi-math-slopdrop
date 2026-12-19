@@ -3338,3 +3338,5 @@
 - **Penrose continuum AB percolation threshold.** The upper power drops from 2d to (d+1)/2 in every fixed d≥2 by using lens volume and uniform conditional thinning. The logarithmic lower bound is not matched. [Proof](probability/penrose-continuum-ab-lens-threshold-upper-bound.md)
 
 - **Eggleston’s three-dimensional Valentine-convex sum problem (1982).** Two star-shaped compact 3-convex rational polyhedral unions in three dimensions have a Minkowski sum that is not 5-convex; the universal bound six is sharp. This concerns two possibly different sets. [Proof and exact certificate](geometry/eggleston-valentine-three-dimensional-vector-sum-counterexample.md)
+
+- **Ganguly–Lee–Peres all-times question (2016).** Reversible degree-four ordinary nearest-neighbor subgraphs of Z³ have quenched intrinsic squared displacement at least t·b(t) almost surely along deterministic exceptional times for any sublogarithmic b. Root-stationary, not ambient-shift invariant. [Proof](probability/ganguly-lee-peres-nearest-neighbor-three-dimensional-superdiffusion.md)
