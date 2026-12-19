@@ -3340,3 +3340,5 @@
 - **Eggleston’s three-dimensional Valentine-convex sum problem (1982).** Two star-shaped compact 3-convex rational polyhedral unions in three dimensions have a Minkowski sum that is not 5-convex; the universal bound six is sharp. This concerns two possibly different sets. [Proof and exact certificate](geometry/eggleston-valentine-three-dimensional-vector-sum-counterexample.md)
 
 - **Ganguly–Lee–Peres all-times question (2016).** Reversible degree-four ordinary nearest-neighbor subgraphs of Z³ have quenched intrinsic squared displacement at least t·b(t) almost surely along deterministic exceptional times for any sublogarithmic b. Root-stationary, not ambient-shift invariant. [Proof](probability/ganguly-lee-peres-nearest-neighbor-three-dimensional-superdiffusion.md)
+
+- **Kaplan–O’Neill’s leading-coefficient conjectures (2021).** Both coefficient clauses hold for the group-cone count and the fixed-multiplicity Kunz count; the face-lattice method also gives more constant leading coefficients and eventual strict genus monotonicity at each fixed multiplicity. No exact-onset or all-genus claim. [Proof](algebra/kaplan-oneill-kunz-two-leading-coefficients.md)
