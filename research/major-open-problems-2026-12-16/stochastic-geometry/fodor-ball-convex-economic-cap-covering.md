@@ -58,7 +58,7 @@ Writing \(\lambda=h_2/h_1\), convexity gives \(E\subset x+\lambda(E_0-x)\). If \
 
 ## 3. Sharp obstruction for the critical Euclidean ball
 
-For \(s>0\), write \(C(s,u)=B^d\setminus\operatorname{int}B(su,1)\). Its volume \(V(s)\) is independent of \(u\); by slicing parallel to \(u\),
+For \(s>0\), write \(C(s,u)=B^d\setminus\operatorname{int}B(su,1)\). Its volume \(V(s)\) is independent of \(u\). The individual-cap equivalent is already in [Fodor, (5.1)](https://arxiv.org/pdf/1906.11480#page=11); by slicing parallel to \(u\),
 \[
  V(s)=\int_{|y'|\le1}\min\{s,2\sqrt{1-|y'|^2}\}\,dy'
           \sim \kappa_{d-1}s .
