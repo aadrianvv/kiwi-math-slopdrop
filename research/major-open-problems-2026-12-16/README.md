@@ -3254,3 +3254,5 @@
 - **Finite walk clouds with Brownian contact sets (Erhard–Martínez–Poisat question 4).** Coupled local labelled graphs and full two-clock contacts converge in dimensions two and three; no global percolation threshold asserted. [Proof](probability/erhard-martinez-poisat-finite-walk-cloud-contact-sets.md)
 
 - **Exact thick-body center gap (CFG A25 companion).** The diameter-one incenter–circumcenter gap is sharp and attained for r≥2/5 in dimensions at least three, and for r≥9/20 in the plane. The intermediate-inradius regime is not claimed. [Proof](geometry/croft-falconer-guy-center-gap-thick-exact.md)
+
+- **Babaï–Sós cyclic threshold for all trees (strongest cyclic theorem).** For every N≥C n log¹²(2n), one Cayley graph on Z/NZ contains every n-vertex tree as an induced subgraph, without a degree cap. This reaches the 1985 near-linear suggestion in the cyclic class; not a linear threshold or a theorem for every group. [Proof](combinatorics/babai-sos-all-trees-near-linear-cyclic-hosts.md)
