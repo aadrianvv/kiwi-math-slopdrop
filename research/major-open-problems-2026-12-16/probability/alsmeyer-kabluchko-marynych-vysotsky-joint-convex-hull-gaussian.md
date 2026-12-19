@@ -12,7 +12,7 @@ Let \(\xi_i\) be iid, \({\bf E}\xi_i=0,\ 0<\sigma^2={\bf E}\xi_i^2<\infty\), \(S
        +\frac12\sum_{k\ge2}\frac1{k^2}
                    \left(\log\frac{k^2}{k^2-1}-\frac1{(k-1)^2}\right).     \tag{1}
 \]
-In particular \(\chi\simeq-0.44517528\); the perimeter, centered at \(2n+2b_n\), has limiting variance \(\sigma^4(3/2+2\chi)\simeq0.60964944\,\sigma^4\) on this scale. The matrix is positive definite: the summands in parentheses are negative, and \(|\chi|\le(\log2)/2+(1/2)\sum_{k\ge2}[k(k-1)]^{-2}\le(\log2)/2+1/4<3/4\). Under the additional original assumption \({\bf E}\xi^2\log_+|\xi|<\infty\), \(b_n\) can instead be replaced by \((\sigma^2/2)\log n\). No nonlattice assumption or higher moment is imposed.
+In particular \(\chi\simeq-0.44517528\); the Gaussian limit of the perimeter centered at \(2n+2b_n\) and divided by \(\sqrt{\log n}\) has variance \(\sigma^4(3/2+2\chi)\simeq0.60964944\,\sigma^4\). Convergence of the actual normalized variances is not claimed. The matrix is positive definite: the summands in parentheses are negative, and \(|\chi|\le(\log2)/2+(1/2)\sum_{k\ge2}[k(k-1)]^{-2}\le(\log2)/2+1/4<3/4\). Under the additional original assumption \({\bf E}\xi^2\log_+|\xi|<\infty\), \(b_n\) can instead be replaced by \((\sigma^2/2)\log n\). No nonlattice assumption or higher moment is imposed.
 
 ## 1. Conjugate maxima and independent ends
 
