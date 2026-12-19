@@ -3633,3 +3633,5 @@
 - **No Hölder inverse for fixed determining planar X-rays.** For a residual set of fixed direction tuples, every positive Hölder power fails even on analytic positively curved bodies near the disk. More generally any prescribed inverse modulus fails for a residual set depending on that modulus. This is not a classification of all direction tuples. [Proof](geometry/gardner-finite-xrays-no-holder-stability.md)
 
 - **Exact slow-refresh mixing plateau.** In the same supercritical walker problem, the annealed total-variation distance tends to $1-\theta(p)$ between the diffusive and refresh time scales, giving a sharp split in fixed accuracies when these scales separate. [Proof](probability/peres-stauffer-steif-supercritical-slow-refresh-tv-plateau.md)
+
+- **Weighted projection means: exactly two infinite-kernel exceptions.** The exact vanishing harmonic degrees are identified in both exceptions; all other admissible weights have finite kernel, not necessarily zero kernel. [Proof](geometry/goodey-kiderlen-weil-weighted-projections-infinite-kernel-classification.md)
