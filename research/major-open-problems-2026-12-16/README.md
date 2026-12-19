@@ -3613,3 +3613,5 @@
   - The exact planar tail for any bounded open target of area v has negative log asymptotic to (2π/v)t log log t / log t. Thus detection order fails in both recurrent dimensions; the transient positive linear rate follows from prior bounds and association, without an explicit value. [Proof](probability/peres-sousi-stauffer-sharp-planar-isolation-tail.md)
 
 - **Joint upper and lower random-walk hull lengths, finite variance.** Answers the finite-variance part of Alsmeyer–Kabluchko–Marynych–Vysotsky’s question, with an explicit negative off-diagonal covariance and exact perimeter variance. The heavy-tailed part is not covered here. [Proof](probability/alsmeyer-kabluchko-marynych-vysotsky-joint-convex-hull-gaussian.md)
+
+- **Pouzet’s finite-powerset question for two classes of graph ages.** Non-WQO ages of locally finite representatives (or their complements), and of binary-chain graphs, contain the finite-powerset poset. The construction also gives induced subgraphs and subages ordered as the full powerset in these scopes. Not an unrestricted result. [Proof](logic/pouzet-finite-powerset-graph-ages-locally-finite-binary-chains.md)
