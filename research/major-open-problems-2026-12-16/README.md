@@ -3511,3 +3511,5 @@
   - **Sharp facet equivalent.** The exact leading curvature integral and dimensional constant in every dimension in Fodor’s smooth strict-radius setting, for both uniform fixed-count and Poisson sampling. [Proof](geometry/fodor-ball-polytope-facet-sharp-curvature-equivalent.md)
 
 - **Galicza–Pete’s small-clue modulus question.** A finite operator inequality amplifies independent sparse designs. Whenever a uniform vanishing clue modulus holds, it is linear in revealment, and the linear order is sharp even for iid spins. The stronger subsequence-stable absence assumption is distinguished from mere failure of a full-sequence witness. [Proof](probability/galicza-pete-linear-no-rsr-clue-modulus.md)
+
+- **Codimension-three weak Lefschetz in socle degrees seven and eight.** A moving apolar kernel reduces the characteristic-zero middle map to plane-quartic geometry, settling both degrees for all such Artinian Gorenstein algebras. The unrestricted conjecture remains open. [Proof and exact replay](algebra/boij-migliore-miro-roig-nagel-zanello-weak-lefschetz-socles-seven-eight.md)
