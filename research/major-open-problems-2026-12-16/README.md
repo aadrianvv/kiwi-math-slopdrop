@@ -3306,3 +3306,5 @@
 - **Aldous–Lanoue (2012), universal local smoothing.** Resolves §3.3(i) for arbitrary symmetric rates and deterministic starts; (t^{-1}) is the sharp universal order, and the mechanism extends to Hilbert-space Poisson contractions. [Proof](probability/aldous-lanoue-averaging-universal-local-smoothness.md)
 
 - **Jeffs (2021), convex-union representability.** Decidable in all dimensions and existential-real complete for each fixed dimension at least two, even hardness on cones of that dimension. The prior planar decision consequence and unbounded-complexity polytopal representation are credited. [Proof](combinatorics/jeffs-convex-union-representability-decision.md)
+
+- **Exact sharp bounds for rational polyhedral wavelet step masks.** Finite Bessel and frame tests for every scalar integer dilation, in every dimension; sharp bounds for Bessel masks are finite matrix inequalities. The exact symmetric case and earlier scalar pivot method are credited. [Proof](analysis/bownik-rational-step-wavelet-frame-exact-bounds.md)
