@@ -3663,3 +3663,5 @@
 - **Every type-two pure O-sequence is unimodal.** Answers Boij–Migliore–Miró-Roig–Nagel–Zanello Question 9.2 in arbitrary codimension and socle degree. The proof uses a monotone ratio for the lower-half first differences of nested box polynomials. No arbitrary-type result or log-concavity is claimed. [Proof](algebra/boij-migliore-miro-roig-nagel-zanello-type-two-unimodality.md)
 
 - **Exact minimum line-local-time exponent for Brownian sheets.** Answers the 2001 Open Problem 5 and the published Khoshnevisan–Révész–Shi question: the exponent is one, with a polylogarithmic upper loss. No exact prefactor is claimed. [Proof](probability/khoshnevisan-revesz-shi-sheet-line-local-time-exact-exponent.md)
+
+- **Joint densities of all finitely many ranked critical percolation masses.** Extends the Kiwi R404 local smoothing input to simultaneous disjoint reservoirs. The joint ranked law is absolutely continuous; the tagged factorial law also has smooth density and a mixed-difference lattice local limit. [Proof](probability/camia-conijn-kiss-joint-critical-percolation-cluster-mass-densities.md)
