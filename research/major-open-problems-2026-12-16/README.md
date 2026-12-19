@@ -3639,3 +3639,5 @@
 - **Explicit planar Brownian angular occupation laws.** Evaluates the quadrant and opposite-quadrant transforms as convergent finite-matrix series, with certified CDF brackets, and gives the joint sector-occupation transform. No elementary density form is claimed. [Proof](probability/bingham-doney-ernst-shepp-explicit-planar-occupation-laws.md)
 
 - **Injective projection means in opposite-parity dimensions.** The unweighted result fills the opposite-parity part of the old $3<k<d/2$ gap; it also holds for all admissible integer weights, with a second explicit family of rational weights. Same-parity dimensions are not settled. [Proof](geometry/goodey-projection-means-opposite-parity-injectivity.md)
+
+- **Sharp stability for central-section tomography.** Finds the optimal Hausdorff exponents for every section dimension and data norm, including the uniformly regular improvement, and the sharp radial $L^2$ endpoint of the original Böröczky–Schneider estimate. [Hausdorff proof](geometry/boroczky-schneider-section-tomography-sharp-hausdorff.md) · [Radial proof](geometry/boroczky-schneider-section-tomography-sharp-radial-l2.md)
