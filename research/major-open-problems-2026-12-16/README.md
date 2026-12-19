@@ -3298,3 +3298,5 @@
 - **Tancer (2008), suspension (companion).** The forward implication holds, but for each d≥3 there are complexes whose collapsibility number stays d+1 on suspension, answering the reverse implication negatively. [Proof](combinatorics/tancer-suspension-does-not-raise-collapsibility.md)
 
 - **Johnson–Rolla frog-model scope extensions.** Rare batches preserve transience on bounded-degree graphs with spectral radius below one, and with one guaranteed sleeper per site on every d-ary tree with d≥5. Regular-tree nonuniversality and the positive floor for d≥14 are prior. [Proof](probability/johnson-rolla-frog-rare-batches-and-positive-floor.md)
+
+- **Random graph order, longest incomparable span (width-project companion).** Exact two-point slack law and Poisson extremes at fixed density and throughout the stated sparse regime; rare endpoint outliers separate the sparse limit-law mean from the full first moment. Not another answer to the width question. [Proof](probability/random-graph-order-longest-incomparability-span.md)
