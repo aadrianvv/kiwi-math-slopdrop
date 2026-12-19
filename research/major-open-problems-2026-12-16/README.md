@@ -3532,3 +3532,5 @@
 - **Sharp stability for the real Lp volume product (R192 companion).** For every fixed 1 < p < 2 the deficit is equivalent to an explicit transport cost to an orthogonal cross, and the optimal Banach–Mazur modulus has a logarithmic transition at p = 3/2. [Proof](geometry/lp-subspace-volume-product-optimal-moduli.md)
 
 - **Quantitative stability of critical planar spin-Ising crossings.** An all-time crossing-change bound for whole-plane rectangles and polynomial stability in finite free squares, giving the free-boundary covariance of Garban–Steif XIII.16. The qualitative no-exceptional-times theorem was already announced by Garban and Pete. [Proof](probability/garban-steif-critical-spin-ising-quantitative-crossing-stability.md)
+
+- **Path-minimal graphs need not have well-quasi-ordered ages.** The valuations of consecutive integers yield a countable prime path-minimal graph whose age contains an infinite antichain of induced cycles, answering the distinct Pouzet–Zaguia Problem 1(ii). [Proof](graphs/pouzet-zaguia-path-minimal-age-not-wqo.md)
