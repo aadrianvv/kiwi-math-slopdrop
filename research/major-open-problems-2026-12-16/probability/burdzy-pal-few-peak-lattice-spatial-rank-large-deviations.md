@@ -1,0 +1,61 @@
+# Few-peak conditioning leaves the full spatial-rank large deviation rate unchanged
+
+**Same Burdzy–Pal package.** See the [entropy and boundary theorem](burdzy-pal-lattice-peakless-entropy-and-bulk-boundaries.md) for precise historical comparison and the proof of the common peakless rate \(I_d\). This result concerns spatial rank profiles, not the distance between exceptional peaks. The unconditioned uniform-permutation entropy rate is classical (e.g. [Trashorras, 2008](https://arxiv.org/abs/0707.0344) for symmetrized empirical measures; the elementary table formula below also directly covers our spatial grid). The change here is that the entire *same* rate, for every macroscopic spatial-rank profile, holds under the exponentially rare few-peak conditioning in Burdzy and Pal's lattice model. The fixed metric graph subdivisions of [Burdzy–Pal, *Floodings of metric graphs*](https://arxiv.org/abs/1708.03825) are a different dimension regime.
+
+## 1. Statement
+
+Let \(d\ge2\), \(N=n^d\), and use the uniform permutation \(\pi_n\) of the labels on the vertices \(v\in Q_n=\{0,\ldots,n-1\}^d\), with nearest-neighbor box or torus edges. Put \(x_v=v/n\) in the unit \(d\)-cube and
+\[
+ P_n=N^{-1}\sum_{v\in Q_n}\delta_{(x_v,\pi_n(v)/N)}.
+\]
+Let \(H_n\) be the number of local maxima in the chosen graph, and let \(1\le k(n)=o(N)\). Under \(\Pr(\cdot\mid H_n=k(n))\), \(P_n\) satisfies a weak-topology large deviation principle of speed \(N\) with good rate
+\[
+ {\cal I}(\rho)=
+  \begin{cases}
+  D(\rho\|\mathrm{Leb}_{d+1}),&
+      \rho_{\rm space}=\mathrm{Leb}_d,\quad\rho_{\rm rank}=\mathrm{Leb}_1,\\
+  +\infty,&\text{otherwise}.
+  \end{cases}                                                     \tag{1}
+\]
+Here \(D\) is ordinary relative entropy and each Lebesgue measure is restricted to its unit cube. In the torus model the same conclusion holds when one prescribes any independent set of \(k(n)\) peak locations as well as which peak is highest. The unconditioned law has the same rate (1).
+
+In particular for any \(0<\alpha<1\), in every fixed positive-volume spatial continuity region the fraction occupied by the top \(\lfloor\alpha N\rfloor\) labels tends to \(\alpha\), with exponentially small errors at any fixed tolerance under the conditioning. For one peak, these macroscopically equidistributed superlevel sets are nevertheless connected at every rank. For each fixed bulk rank fraction, the occupied set and its complement both tend to fill the whole rescaled cube in Hausdorff distance, in probability (and exponentially fast at each fixed tolerance). No peak location comparison at subexponential precision is asserted.
+
+## 2. Unconditioned tables and the conditional upper bound
+
+Take finite dyadic partitions of the spatial cube and of the rank interval. If the respective row and column sizes are \(a_i,b_j\) and a table of joint counts is \(n_{ij}\), a uniform permutation gives exactly
+\[
+ \Pr((n_{ij}))=\frac{\prod_i a_i!\prod_j b_j!}{N!\prod_{ij}n_{ij}!}.
+ \tag{2}
+\]
+Choose the sets of ranks going into the spatial groups and then their internal orders, or count bijections with these margins. Stirling's formula and the polynomial number of tables give the coarse rate \(D((n_{ij}/N)\|(a_i b_j/N^2))\). The deterministic marginals tend to Lebesgue. For a closed set, subsequential limits therefore lie in the compact coupling space, on which every chosen dyadic table map is continuous, since each grid boundary has coordinate-marginal mass zero. The dyadic table entropies increase to \(D(\rho\|\mathrm{Leb}_{d+1})\) by finite-partition approximation of relative entropy. Compactness means the infima over a closed subset converge to the infimum of that limit (choose minimizing subsequences for the increasing continuous coarse rates). This yields the unconditioned upper bound. For the unconditioned lower bound approximate a finite-entropy target by its dyadic step density mixed with a small positive uniform density. Its cell frequencies are positive and can be rounded to exact integer margins with \(o(N)\) discrepancy, by rounding interior entries and using the last row/column for corrections; the actual deterministic margins approach their prescribed positive proportions. All arrays with such a table are close to the target for sufficiently fine partitions. Formula (2), and convexity/Jensen's inequality for the step density cost, give the lower bound. This proves the unconditioned rate stated in (1).
+
+Realize the permutation by iid continuous uniform heights. For a fixed side \(m\), take all complete disjoint \(m\)-blocks, and replace the spatial locations \(x_v\) within each block by its representative, leaving rim spatial locations as they are. Let \(\widetilde P_n\) be the resulting rank measure. Its weak distance from \(P_n\) is deterministically \(O(m/n)\), for instance in bounded-Lipschitz distance. Crucially \(\widetilde P_n\) is determined just by the unordered **multisets** of heights in each block and the individually known leftover heights: global ranks can be restored from these multisets. Thus it is independent of the vector of all blocks' free-interior indicators. This is because within each block its height order statistics and its relative permutation are independent. If the total peak count is \(k=o(N)\), all but at most \(k\) blocks have free interiors, an event of probability at most \(\exp[-(a_m-o(1))N]\) at fixed \(m\). Therefore for a closed set \(F\) and any fixed \(\eta>0\), for all large \(n\),
+\[
+ \Pr(P_n\in F,\ H_n=k)
+ \le e^{-(a_m-o(1))N}\Pr(P_n\in F^\eta),
+ \tag{3}
+\]
+where \(F^\eta\) is the closed \(\eta\)-neighborhood. To see the exact independence in this inequality, first enlarge \(F\) by the distance to \(\widetilde P_n\) and then replace \(\widetilde P_n\) back by \(P_n\), taking the sum of the two enlargement widths below \(\eta\). The same joint bound holds for the smaller specified-peak event. Divide by the companion's \(\exp[-(I_d+o(1))N]\) for the conditioning probability; let \(m\to\infty\), and \(\eta\downarrow0\) using goodness of (1). This gives the conditional upper bound.
+
+## 3. Tilting arbitrary spatial profiles leaves all interior order constraints unchanged
+
+Fix an open neighborhood \(G\) of a coupling \(\rho\) of finite entropy. Take a dyadic step approximation of \(\rho\) and mix it with an arbitrarily small proportion of the uniform law. The resulting target \(\rho'\), close to \(\rho\), has density \(f_i(t)\) on each spatial macrocell \(i\); \(f_i\) is a positive bounded step density on the rank interval. Both marginals remain uniform, and \(D(\rho')\le D(\rho)\). The construction can make \(\rho'\in G\).
+
+Use the seam construction of the companion, with spacing \(M\), rooted at its upper corner or at a translate for the torus, and free-interior blocks of side \(M-1\). For now there is only one designated peak. Impose its bands, seam and rim tree conditions, and all free-interior conditions. In a free block in macrocell \(i\) (using its representative to assign it), replace the uniform distribution on the bottom band by the affine compression into that band of \(f_i(t)\,dt\). All sites within one block use the same density. Keep reference uniform labels in the original seam and rim bands. The band probability factors, tree probabilities and each probability \(q_{M-1}\) remain exactly as under the reference iid model: each of the order conditions sees iid continuous labels within its own component, and the band separation makes all cross-component comparisons automatic. The construction is also valid after translating the entire torus seam to choose a prescribed root. Any blocks that cross the coordinate cut or a macrocell face have total volume proportion \(O(M/n)\) at fixed partitions and fixed \(M\), so their macrocell assignment is immaterial.
+
+Under the tilted law conditioned on these successful order conditions, the height multisets inside all bottom blocks are independent and have their ordinary iid multisets with these densities. In particular with probability \(1-o(1)\) the log likelihood ratio of the tilted bottom-band heights with respect to the reference uniform bottom-band heights is at most \(N(D(\rho')+o(1))\): it is the sum of the \(\log f_i\)'s over those multisets, the summands' multisets have their original iid law, and the site proportion assigned to any macrocell tends to \(((M-1)/M)^d\) times its volume. The normalized expected cost is thus \(((M-1)/M)^d D(\rho')\le D(\rho')\); the \(\log f_i\)'s are bounded. Writing the law absolutely continuously on the full band product before conditioning gives precisely this log likelihood ratio; conditioning incurs no extra factor because the success probability is equal in the two band models.
+
+The same fact shows that the empirical **height** measure is close in probability to \(\rho'\), up to a deterministic error \(O_d(1/M)\) in bounded-Lipschitz distance. Replace spatial coordinates in a block by its representative, at error \(O(M/n)\); the remaining test on each block is a test of its multiset of heights, whose bounded empirical sums obey the usual variance \(O(1/N)\) over all bottom blocks. At fixed \(M\) their expected measure is the corresponding mixture with total mass \(((M-1)/M)^d+o(1)\), with heights compressed by factor \(1-2/M\). The high seam and rim have only \(O_d(1/M)+o(1)\) mass. A finite bounded-Lipschitz test net on the compact state space upgrades these bounds to the claimed weak metric control.
+
+To pass to ranks, for a height measure \(\nu\) push \((x,t)\) to \((x,F_\nu(t))\), where \(F_\nu\) is its height cumulative distribution function. For an empirical measure with distinct heights this is exactly the normalized rank measure. This operation is weakly continuous at a coupling whose height marginal is continuous: weak convergence of the marginals to that continuous marginal implies uniform convergence of their distribution functions, and the limit pushforward is by a continuous map. At \(\rho'\) it is the identity since the height marginal is uniform. Choose \(M\) large enough for the weak closeness above to put the resulting rank profile in \(G\), with probability \(1-o(1)\).
+
+For \(k>1\), use the same high-band lift as in the companion, applied after this seam construction. In the reference experiment first assign designated independent vertices \(A\) of size \(k-1\) to a fresh upper band of length \(|A|/N\), others to the lower complementary band, at cost \(\exp[-o(N)]\). Add fictitious lower labels on \(A\), independent of their actual upper labels. Affinely rescale the full fictitious lower sample onto \([0,1]\) before the preceding one-peak and tilted-profile analysis. The resulting one-peak label law has no peaks except at the prescribed root outside \(A\), which is not adjacent to \(A\). Overwriting \(A\) creates exactly the \(k-1\) additional peaks. It also changes the rank empirical measure by \(o(1)\), since outside \(A\) all ranks move by at most \(|A|\) and the weight of \(A\) is \(o(1)\). For arbitrary prechosen independent peaks on the torus, choose the root to be any prescribed peak other than the desired highest if \(k\ge2\), and impose the highest among the k-1 upper heights by symmetry for a further factor \(1/(k-1)\); the profile conclusion is unchanged for every choice of upper-band relative ranks. For \(k=1\) only the one-peak argument is needed.
+
+Combining the likelihood ratio, the one-peak seam probability and this lifting gives, for fixed sufficiently large \(M\),
+\[
+ \liminf_n N^{-1}\log\Pr(P_n\in G,\ H_n=k)
+ \ge -D(\rho')-(1-1/M)^d a_{M-1}
+         -C_d(1+\log M)/M .
+\]
+This holds with the same bound for the specified-peak event in the torus. Divide by its common exponential probability and let \(M\to\infty\). The bound is at least \(-D(\rho')\ge-D(\rho)\). This proves the conditional lower bound, hence (1). The stated shape consequences follow since the unique rate zero is the product measure. Rectangles comprising a spatial continuity region and a bulk rank interval have boundary of product measure zero; a finite spatial mesh then gives the two Hausdorff statements at each fixed tolerance.
