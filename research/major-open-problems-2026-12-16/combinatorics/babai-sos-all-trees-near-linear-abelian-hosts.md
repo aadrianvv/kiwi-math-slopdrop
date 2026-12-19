@@ -4,7 +4,7 @@
 \[
  |G|\ \ge\ n\,2^{C\sqrt{\log_2(2n)}},
 \]
-one Cayley graph on \(G\) contains each \(n\)-vertex tree as an induced subgraph. There is no degree restriction. This reaches the \(n^{1+o(1)}\) scale suggested by [Babaï–Sós, Theorem 7.1 and Remark 7.2 (1985), p.110](https://real.mtak.hu/110564/1/1-s2.0-S0195669885800019-main.pdf#page=10) for every prescribed abelian group. The unrestricted cyclic companion gives the sharper \(O(n\log^{12}(2n))\). Neither the general nonabelian setting nor the distinct [existential linear abelian-host question](https://arxiv.org/html/2611.38607v1#S1) is claimed here.
+one Cayley graph on \(G\) contains each \(n\)-vertex tree as an induced subgraph. There is no degree restriction. This reaches the \(n^{1+o(1)}\) scale suggested by [Babaï–Sós, Theorem 7.1 and Remark 7.2 (1985), p.110](https://real.mtak.hu/110564/1/1-s2.0-S0195669885800019-main.pdf#page=10) for every prescribed abelian group. The unrestricted cyclic companion gives the sharper \(O(n\log^{12}(2n))\). The same near-linear bound for every prescribed finite group is impossible: [Gowers, *Quasirandom groups*, §1](https://www.dpmms.cam.ac.uk/~wtg10/quasirandomgroups.pdf) gives a power loss for product-free subsets of \(\mathrm{PSL}_2(q)\), and Babaï–Sós Proposition 7.4 turns those subsets into the obstruction for induced stars. The correct nonabelian scale and the distinct [existential linear abelian-host question](https://arxiv.org/html/2611.38607v1#S1) are not settled here.
 
 ### 1. Aligned separator intervals
 
