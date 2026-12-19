@@ -3571,6 +3571,7 @@
   - **Exact face and flag means.** For smooth positively curved containers, every face and flag expectation has an exact affine-area equivalent governed by an anchored Haar linear lattice. The deterministic order and nonsmooth scope are separate. [Proof](geometry/barany-matousek-randomized-integer-hull-exact-face-flag-means.md)
 
 - **Superdiffusive bridges on fixed vertex-transitive graphs.** Lamplighter Cayley graphs give full word-metric displacement of order N^(d/(d+2)) at every interior macrotime, answering the Benjamini–Izkovsky–Kesten at-most-diffusive question negatively in d ≥ 3. No point-mass Gaussian result is claimed. [Proof](probability/benjamini-izkovsky-kesten-superdiffusive-lamplighter-bridges.md)
+  - The same conjecture has an almost-linear subsequential counterexample on a single fixed iterated lamplighter Cayley graph, derived from coarse return estimates. No full-sequence nearly linear claim is made. [Proof](probability/benjamini-izkovsky-kesten-near-linear-iterated-wreath-bridges.md)
 
 - **Vacant uniqueness for finite-time Wiener sausages.** In every dimension d ≥ 3 and for every positive intensity, duration and sausage radius, the vacant set has at most one unbounded component, answering Mu–Sapozhnikov’s finite-time question. The percolation threshold is not determined. [Proof](probability/mu-sapozhnikov-finite-wiener-sausage-vacant-uniqueness.md)
 
@@ -3590,6 +3591,7 @@
   - The same bounded-degree structure gives a sharp unlabelled growth spectrum: polynomial or log profile asymptotic to an explicit constant times n^(s/(s+1)). Every integer s ≥ 1 occurs already in maximum degree three. [Proof](logic/pouzet-bounded-degree-wqo-profile-spectrum.md)
 
 - **Hoffman–Johnson–Junge Question 3, binary half.** The synchronous binary-tree frog model with exactly one dormant frog per site has uniformly positive root occupancy probability and distinct first-arrival intensity at every positive even time. Ternary weak recurrence remains open here. [Proof](probability/hoffman-johnson-junge-binary-frog-strong-recurrence.md)
+  - The cap-one nonbacktracking comparison is transient in every degree at least three, with mean total exports at most one. This does not classify the actual ternary frog model. [Proof](probability/hoffman-johnson-junge-cap-one-nonbacktracking-degree-cutoff.md)
 
 - **The 2004 Annals conjecture on infinite-time Wiener-sausage intersection.** The continuum rate is exactly the finite-time plateau for all positive radii and d ≥ 5, and almost all a rare large intersection localizes in one ball. The discrete predecessor is credited; no microscopic path-profile limit is claimed. [Proof](probability/van-den-berg-bolthausen-den-hollander-infinite-wiener-intersection.md)
 
