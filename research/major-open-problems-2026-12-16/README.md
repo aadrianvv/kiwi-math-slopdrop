@@ -3433,6 +3433,7 @@
 - **Sidorova’s time-dependent urn: exact domination and monopoly criteria (2018).** For every deterministic positive reinforcement schedule, two scalar recursions determine the zero/intermediate/one phases and exactly when domination without monopoly has positive probability. Integer schedules realize every feasible phase pair. The previously known sum tests and upper Laplace comparison are credited. [Proof](probability/sidorova-time-dependent-urn-exact-domination-monopoly.md)
 
 - **Huang–Lewis–Reiner’s Singer-interval question (2015/2017).** Already in GL₃(F₃), two Singer cycles have absolute-order intervals with the same flag numbers but different atom–coatom incidence ranks. Includes an exact reproducible finite certificate; minimal rank for a counterexample. [Proof](algebra/huang-lewis-reiner-singer-absolute-order-nonisomorphic.md)
+  - **Full classification.** In every rank at least three, the interval type is equivalent to projective semilinear conjugacy up to inversion. Gives the exact number of types over every finite field. [Proof](algebra/huang-lewis-reiner-singer-absolute-order-full-classification.md)
 
 - **Kahn–Saks order-polynomial monotonicity for series–parallel posets.** The normalized count is preserved by ordinal sums as well as disjoint unions, with strict decrease off antichains in the series–parallel class. The convolution theorem also combines other previously verified base classes without coefficient positivity. The general conjecture remains open. [Proof](combinatorics/kahn-saks-order-polynomial-series-parallel.md)
 
