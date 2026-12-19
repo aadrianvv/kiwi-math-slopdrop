@@ -3598,3 +3598,5 @@
 - **Schneider’s 2009 classification of zonoid cap-body pairs.** Every proper pair in dimension at least three consists of two zonotopes, and all partners are described by explicit finite linear projection constraints. The planar case is different. [Proof](geometry/schneider-zonoid-cap-body-classification.md)
 
 - **Frieze–Pegden–Tkocz’s simplex volume threshold.** The conjectured exponential base is exactly e^γ, with a Gaussian critical-window profile for the random hull’s actual volume fraction. [Proof](geometry/frieze-pegden-tkocz-simplex-volume-critical-window.md)
+
+- **Gumbel fluctuations for mobile Brownian continuum coverage.** For a Poisson field with fixed intensity and detection radius, the cover time of a growing cube has a Gumbel limit with explicit centering and limiting variance in every dimension d ≥ 3. The near-last vacant geometry is encoded by a Poisson hyperplane zero cell; this is continuum, not a fixed-grid detection theorem. [Proof](probability/konstantopoulos-mobile-brownian-coverage-gumbel.md)
