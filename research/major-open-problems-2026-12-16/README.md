@@ -3260,3 +3260,5 @@
 - **Reuleaux energy: analytic refutations of Wolf and Larcher–Schmid–Wolf.** All six sides of the three corners have genuine probability-maximizer support gaps, and r(X)<M⁺(X)<M(X). Finch’s numerical evidence and local kernels are credited; no exact gap sizes or energies are asserted. [Proof](geometry/larcher-schmid-wolf-reuleaux-distance-energy-gaps.md)
 
 - **Babaï–Sós prescribed abelian threshold for all trees (strongest abelian theorem).** For every finite abelian G of order at least n·2^{C√log₂(2n)}, one Cayley graph on G contains every n-vertex tree as an induced subgraph. No degree cap; the unrestricted cyclic companion has a sharper bound. [Proof](combinatorics/babai-sos-all-trees-near-linear-abelian-hosts.md)
+
+- **Schneider’s random-hyperplane intersection problem, high-dimensional regimes.** The two-draw failure probability has exact exponential base, and the many-draw threshold is sharp within the stated affine-product polytope class. The unrestricted fixed-dimensional extremum is not asserted. [Proof](probability/schneider-random-hyperplanes-high-dimensional-intersection.md)
