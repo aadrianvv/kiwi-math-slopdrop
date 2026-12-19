@@ -3701,3 +3701,5 @@
 - **Exact polynomial rare-wait rate for planar discovery.** Gives the deterministic-time exponent a²/(1−a) for waits longer than nᵃ, 0<a<1, and superpolynomial decay for a≥1. This complements the Rayleigh typical-wait theorem, not a separate ranking entry. [Proof](probability/erdos-revesz-next-new-site-polynomial-deviation-law.md)
 
 - **Arbitrarily large Grimmett clouds in every open label interval.** Answers Duminil–Copin–Garban–Pete Question 3 by a local independent-mark certificate and a closed-cylinder limit. The logarithmic lower bound is for the heat-bath labels, with a separate lower bound for the original three-clock labels; upper bounds at general labels are not included. [Proof](probability/duminil-copin-garban-pete-infinite-grimmett-clouds.md)
+
+- **A genuinely nonrational unmarked profile for an undirected multichainable graph.** The leading count is (2+√2)ⁿ/(4n), producing a logarithmic singularity. Gives the negative answer to the rationality clause in the undirected exponential setting, with the older directed twisted-necklace example credited separately. [Proof](combinatorics/pouzet-split-graph-age-nonrational-profile.md)
