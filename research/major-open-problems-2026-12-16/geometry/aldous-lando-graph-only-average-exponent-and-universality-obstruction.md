@@ -9,7 +9,7 @@ Keep the area-\(n\) square and \(n^{-1}\)-normalized road length of the [Aldous�
 \]
 Thus the graph-only average has exponent \(3/4\) in the order \(n\to\infty\) before \(\varepsilon\downarrow0\), for both \(\liminf\) and \(\limsup\).
 
-**All-model comparison.** In that order the two [Steiner curves](aldous-lando-worst-case-stretch-length-sharp-three-quarter-exponent.md) and the graph-only average curve all have exponent \(3/4\). The graph-only worst exponent is \(3/2\), *already by Tóth* (2022 conference / 2024 journal, see §2). Consequently the [broader common-exponent speculation on p. 3](https://www.stat.berkeley.edu/~aldous/Papers/me142.pdf#page=3) is false across all four models, though it is true for the two Steiner curves as defined in the original problem. We do not claim the existence of the individual graph-only thermodynamic limits.
+**All-model comparison.** In that order the two [Steiner curves](aldous-lando-steiner-stretch-length-sharp.md) and the graph-only average curve all have exponent \(3/4\). The graph-only worst exponent is \(3/2\), *already by Tóth* (2022 conference / 2024 journal, see §2). Consequently the [broader common-exponent speculation on p. 3](https://www.stat.berkeley.edu/~aldous/Papers/me142.pdf#page=3) is false across all four models, though it is true for the two Steiner curves as defined in the original problem. We do not claim the existence of the individual graph-only thermodynamic limits.
 
 ## 1. Average upper without intersection junctions
 
@@ -33,7 +33,7 @@ Conditional on two binomial city locations \(a,b\), the other \(n-2\) cities are
            \exp\{-c'(\sigma^2/\sqrt2)^j\}\right)
  \le C' \varepsilon^{-3/4}.
 \]
-Here \(H^2\sqrt\varepsilon=1\) and \(\sigma^2/\sqrt2>1\). The complete graph gives the cap \(O(n^{3/2})\). The lower bound follows from the [average Steiner result](aldous-lando-average-stretch-length-sharp-three-quarter-exponent.md), because a Steiner network can only improve the optimum.
+Here \(H^2\sqrt\varepsilon=1\) and \(\sigma^2/\sqrt2>1\). The complete graph gives the cap \(O(n^{3/2})\). The lower bound follows from the [average Steiner result](aldous-lando-steiner-stretch-length-sharp.md), because a Steiner network can only improve the optimum.
 
 This improves the graph upper order \(O(\varepsilon^{-3/2})\) obtained in Aldous–Lando (4.3) by \(\theta\)-graphs. [Alewijnse–Bouts–ten Brink–Buchin](https://arxiv.org/pdf/1401.1085#page=3) use empty ellipses and mandatory edges to study efficient greedy-spanner construction on random points. Here the central void instead determines which edges can be omitted via **scale-decreasing midpoint splitting with an explicit stretch budget**, and yields the claimed area-normalized length order. Searches did not turn up that order as a prior stated result.
 

@@ -14,7 +14,7 @@ Then \((M_m(\eta^m_{b_m t}))_{t\ge0}\) converges in the Skorokhod \(J_1\) topolo
     (\pi/2,\pi/2), &d=2.
  \end{cases}                                                            \tag{1}
 \]
-Here \(\lambda=2\sum_v q_v^-h(v)>0\) is the infinite signed-return flux, and \(\gamma_d=1/G_d(0)\), exactly as in the transient stationary note. For the original Example 14.28, this is the dynamics of the staggered magnetization of the antivoter. With its natural total-rate-one-across-all-sites convention, multiply the displayed physical time scales by \(N\). The invariant law of (1) is the affine image of \({\rm Beta}(\alpha/(2\beta),\alpha/(2\beta))\).
+Here \(\lambda=2\sum_v q_v^-h(v)>0\) is the infinite signed-return flux, and \(\gamma_d=1/G_d(0)\), exactly as in the transient stationary note. For the original Example 14.28, this is the dynamics of the staggered magnetization of the antivoter, with the per-person rate-one convention in §14.4's definition. If clocks are instead normalized to one across all sites together, multiply these physical time scales by \(N\). The invariant law of (1) is the affine image of \({\rm Beta}(\alpha/(2\beta),\alpha/(2\beta))\).
 
 The theorem imports only the random-walk estimates in §1 of the transient note [transient stationary note](aldous-fill-sparse-antivoter-torus-beta-and-covariance.md) and §§1–2 of the planar note [planar stationary note](aldous-fill-sparse-antivoter-planar-torus-arcsine.md). In particular it does not assume local equilibrium for a nonstationary voter model.
 

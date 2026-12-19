@@ -1,5 +1,7 @@
 # Aldous–Lando's worst-case Steiner stretch–length exponent is also \(3/4\)
 
+**Campaign priority.** The [18 December all-dimensional manuscript](../geometry/aldous-lando-steiner-stretch-length-sharp.md) already contains the matching planar Steiner order. The proof here is an alternative, not a second closure or a new ranked result.
+
 Write \(\psi_n(z,s)\) for the least total road length divided by \(n\), on an arbitrary \(n\)-point configuration \(z\) in \([0,\sqrt n]^2\), subject to stretch at most \(s\). Roads are line segments and one may add arbitrary Steiner junctions, in the convention of [Aldous–Lando (2015), §1](https://www.stat.berkeley.edu/~aldous/Papers/me142.pdf#page=2).
 
 **Theorem.** For all small \(\varepsilon>0\), uniformly in \(n\ge2\) and in the deterministic city configuration,

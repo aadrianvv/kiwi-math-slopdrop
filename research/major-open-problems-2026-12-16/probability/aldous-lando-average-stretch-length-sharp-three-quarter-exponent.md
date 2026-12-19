@@ -1,5 +1,7 @@
 # Aldous–Lando's average stretch–length exponent is \(3/4\)
 
+**Campaign priority.** The [18 December all-dimensional manuscript](../geometry/aldous-lando-steiner-stretch-length-sharp.md) already contains the matching planar Steiner order. The proof here is an alternative, not a second closure or a new ranked result.
+
 Let \(Z_n\) consist of \(n\) independent uniform cities in \(Q_n=[0,\sqrt n]^2\). For a configuration \(z\), let
 \[
  \psi_n(z,s)=n^{-1}\inf\{\operatorname{len}(N): S(N)\le s,\ N\text{ connects }z\},
