@@ -3604,3 +3604,5 @@
 - **Gumbel fluctuations for mobile Brownian continuum coverage.** For a Poisson field with fixed intensity and detection radius, the cover time of a growing cube has a Gumbel limit with explicit centering and limiting variance in every dimension d ≥ 3. The near-last vacant geometry is encoded by a Poisson hyperplane zero cell; this is continuum, not a fixed-grid detection theorem. [Proof](probability/konstantopoulos-mobile-brownian-coverage-gumbel.md)
 
 - **Ordinary WQO/BQO for all hereditary binary-chain subclasses.** A finite library of ultimately uniformly recurrent words characterizes WQO, which implies BQO in this entire unlabelled subclass. The theorem does not cover arbitrary hereditary graphs, labels, or countable closures. [Proof](logic/oudrar-pouzet-zaguia-binary-chain-ordinary-wqo-bqo.md)
+
+- **Companion to main R402, codimension-four Gorenstein unimodality.** Two general linear cuts kill every degree above half the socle degree, sharply. The resulting cutoff constrains where the Stanley–Iarrobino property can first fail; the unrestricted SI question remains open. [Proof](algebra/codimension-four-gorenstein-sharp-second-reduction-number.md)
