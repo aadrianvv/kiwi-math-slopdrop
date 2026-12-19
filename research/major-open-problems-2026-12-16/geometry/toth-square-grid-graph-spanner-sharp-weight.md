@@ -1,5 +1,7 @@
 # Tóth’s square-grid graph-spanner weight has order \(\varepsilon^{-3/4}\) per city
 
+**Campaign priority.** The [earlier square-grid graph manuscript](toth-integer-grid-graph-spanner-sharp-weight.md) already has this identical weight order by the same sparse Farey interpolation mechanism, and also gives the sharp degree order. Keep the earlier result as canonical; this independent derivation is not a second closure.
+
 Let \(S_N=\{0,\ldots,N-1\}^2\), \(N\ge2\). The Euclidean weight of an ordinary graph on these fixed cities is the sum of its edge lengths. Paths may change edges only at cities, not at geometric intersections elsewhere. For \(0<\varepsilon\le1\), let \(W_G(N,\varepsilon)\) be the smallest weight of a \((1+\varepsilon)\)-spanner in this convention.
 
 **Theorem.** Uniformly in \(N\ge2\) and \(0<\varepsilon\le1\),

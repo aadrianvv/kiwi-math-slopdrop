@@ -1,5 +1,7 @@
 # The graph-only extension of Aldous–Lando has a different worst-case exponent bound
 
+**Campaign priority.** The [18 December all-dimensional midpoint manuscript](aldous-lando-poisson-all-d-midpoint-upper.md) already proved the graph-only random exponent without crossing junctions. This is a planar alternate construction and finite-binomial formulation; do not count the exponent or the model comparison as a new ranked closure.
+
 Keep the area-\(n\) square and \(n^{-1}\)-normalized road length of the [Aldous–Lando study](https://www.stat.berkeley.edu/~aldous/Papers/me142.pdf#page=2), but allow edges only between the original cities and take ordinary graph path distance, so one **cannot switch roads at an intersection that is not a city**. Let \(\psi_n^{G}(z,1+\varepsilon)\) be the optimum under this convention. This is their graph-network comparison (see [§4](https://www.stat.berkeley.edu/~aldous/Papers/me142.pdf#page=10) and the missing intersection junction in Fig. 5, p. 14); it does not change the stated Steiner curves.
 
 **Theorem (graph-only average).** Uniformly for large \(n\) and small \(\varepsilon>0\),
