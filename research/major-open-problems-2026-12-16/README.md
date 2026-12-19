@@ -3594,3 +3594,5 @@
 - **The 2004 Annals conjecture on infinite-time Wiener-sausage intersection.** The continuum rate is exactly the finite-time plateau for all positive radii and d ≥ 5, and almost all a rare large intersection localizes in one ball. The discrete predecessor is credited; no microscopic path-profile limit is claimed. [Proof](probability/van-den-berg-bolthausen-den-hollander-infinite-wiener-intersection.md)
 
 - **Schneider’s 2009 classification of zonoid cap-body pairs.** Every proper pair in dimension at least three consists of two zonotopes, and all partners are described by explicit finite linear projection constraints. The planar case is different. [Proof](geometry/schneider-zonoid-cap-body-classification.md)
+
+- **Frieze–Pegden–Tkocz’s simplex volume threshold.** The conjectured exponential base is exactly e^γ, with a Gaussian critical-window profile for the random hull’s actual volume fraction. [Proof](geometry/frieze-pegden-tkocz-simplex-volume-critical-window.md)
