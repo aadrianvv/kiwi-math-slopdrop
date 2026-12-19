@@ -1,0 +1,18 @@
+# Linear line counts suffice on an arbitrary fixed list
+
+**Theorem.** Fix any finite list of distinct weights \(p_1,\ldots,p_k\ge1\), \(k\ge2\). There is \(C\), depending only on the list, such that Stanley's pure-O conjecture holds for the dual of every simple rank-three matroid with these line weights \(p_i=\text{size}-1\) if their mean incidences satisfy \(\mu_i=(p_i+1)B_i/n\ge C\) for each \(i\). Thus a sufficiently large constant times \(n\) lines of each size is enough, with no parity, coprimality or representability condition.
+
+This is a same-package strengthening of [the arbitrary-list ample-count theorem](stanley-pure-o-dual-fixed-line-sizes-ample-counts.md): it replaces the product condition \(\mu_i\mu_j\ge Cn\) by constant individual lower bounds. It does not subsume the rarer two-weight instances of the [two coprime odd weights theorem](stanley-pure-o-dual-two-coprime-odd-line-weights.md). The stripe/half-slit implementation and [Stanley's 1977 source](https://math.mit.edu/~rstan/pubs/pubfiles/34.pdf#page=9) are credited as in the main companion. Only the inversion adjustment in its §3 changes.
+
+Use the same bounded rounding, baseline mirror word and disjoint pair-specific blocks. Keep their notation \(a_i,D_i^*,D_i^0\), \(g=\gcd_i p_i\), \(v_i=p_i/g\) and \(x_i=(D_i^*-D_i^0)/g\). Then \(a_i=\mu_i+O(1)\), \(\sum_i p_i a_i=n-1\), \(x_i\) is integral and \(O(n)\), and \(\sum_i v_i x_i=0\). As before, each \(x_i=\sum_j v_j\eta_{ij}\) for an antisymmetric integer array \(\eta\): take \(\eta_{ij}=x_iw_j-w_i x_j\) for a Bézout vector \(w\) satisfying \(\sum_j v_j w_j=1\).
+
+Pick a pivot \(h\) with largest \(a_h\); then \(a_h\ge(n-1)/\sum_i p_i\). For pairs \(i<j\) not involving \(h\), replace \(\eta_{ij}\) by its representative \(r_{ij}\in[0,v_h-1]\) modulo \(v_h\) and extend antisymmetrically. For \(i\ne h\), choose the star transfer
+\[
+             r_{ih}=\frac{x_i-\sum_{j\ne h} v_jr_{ij}}{v_h},
+                           \qquad r_{hi}=-r_{ih}.
+\]
+It is integral by the original \(\eta\) equations, and is \(O(n)\). Now \(\sum_j v_jr_{ij}=x_i\) for every \(i\ne h\); it also holds at \(h\), since the weighted sum of the left sides is zero by antisymmetry, that of the right sides is zero, and \(v_h>0\). Thus all nonpivot transfers are bounded by a list-dependent constant and only star pairs need order-\(n\) capacity.
+
+For the pair \(\{i,j\}\), change its internal inversion count by \(r_{ij}\) in the start block with the convention \(i<j\); its reversed block and all exterior letters stay fixed. All these operations compose, even for many pairs sharing the pivot, because the blocks use disjoint *occurrences* of their two letters and retain the same counts and boundaries. The reserved block sizes of each letter are \(\lfloor a_i/[4(k-1)]\rfloor\) as in the companion. Away from the pivot, both reserves are bounded below by a constant growing with \(C\), so half their product covers every bounded transfer. At the pivot its reserve is at least a list-dependent positive multiple of \(n\); multiplying by any other reserve, and making \(C\) large enough, covers the required order-\(n\) star transfer from the half-inversion baseline. This realizes all \(D_i^*\) exactly.
+
+The stripe capacities then follow unchanged: \(a_i=\mu_i+O(1)\le2\mu_i\), \(n\ge C\), and \(D_i^*=(n\mu_i-(p_i+1)a_i)/2\ge p_i(p_i+1)a_i\) for large \(C\). Hence their total capacity is at least \(D_i^*/p_i-a_i\ge D_i^*/(p_i+1)\). Use integer totals for even periods, the earlier half-slit for odd periods at least three, and period one only as a guard row while retaining its full weighted contribution in the score equations. This recovers the exact target erosion counts in every degree.
