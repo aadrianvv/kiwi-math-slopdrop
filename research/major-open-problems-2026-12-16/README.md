@@ -3244,3 +3244,5 @@
 - **Kandić–Šivic’s Volterra algebra size question.** Its diagonal image consists exactly of regulated functions; the algebra is proper in norm but strongly dense in the Volterra nest algebra and contains every compact causal operator. No full off-diagonal classification asserted. [Proof](analysis/kandic-sivic-volterra-semicommutant-algebra-diagonal.md)
 
 - **Near-linear universal Cayley hosts for subpolynomial-degree trees.** One elementary abelian Cayley graph of order n^{1+o(1)} contains every n-vertex tree under a subpolynomial degree cap, induced. This does not claim linear order or unrestricted degree. [Proof](combinatorics/babai-sos-near-linear-cayley-hosts-subpolynomial-degree-trees.md)
+
+- **Croft–Falconer–Guy A25, sharp thin incenter–circumcenter gap.** The exact first-order diameter–inradius tradeoff has an O(r²) remainder in every fixed dimension. One center pair only; the all-r and other-center questions are not asserted. [Proof](geometry/croft-falconer-guy-incenter-circumcenter-thin-sharp.md)
