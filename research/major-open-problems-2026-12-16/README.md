@@ -3322,3 +3322,5 @@
 - **Biskup (2011), Problem 4.2’s effective-resistance substitution.** False: strictly positive bounded layered conductances have a quenched rank-(d−1) Brownian limit despite integrable pair resistances in every dimension d≥2 and deterministically bounded resistance diameter for d≥4. This does not classify sufficient conditions. [Proof](probability/biskup-effective-resistance-not-enough-for-nondegenerate-diffusion.md)
 
 - **Barak–Erdős longest-path variance.** Two-sided bounds for the CLT variance rate and its exact dense asymptotic, addressing the lack of bounds in the 2024 survey. The exact fixed-density and sparse equivalents are not claimed. [Proof](probability/barak-erdos-longest-path-variance-bounds.md)
+
+- **Exact classification for multivariate Efron monotonicity.** With at least two random log-concave inputs and intrinsic sum dimension at least two, universal separate Euclidean monotonicity survives exactly for Gaussian laws on the same span with proportional covariance. Includes lower-dimensional and bounded supports; the original counterexamples are prior. [Proof](probability/saumard-wellner-multivariate-efron-gaussian-rigidity.md)
