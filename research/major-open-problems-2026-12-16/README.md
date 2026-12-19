@@ -3537,3 +3537,5 @@
 - **Path-minimal graphs need not have well-quasi-ordered ages.** The valuations of consecutive integers yield a countable prime path-minimal graph whose age contains an infinite antichain of induced cycles, answering the distinct Pouzet–Zaguia Problem 1(ii). [Proof](graphs/pouzet-zaguia-path-minimal-age-not-wqo.md)
 
 - **Vu’s random-hull volume CLT with positive affine surface area.** In all dimensions, the Gaussian limit holds in both sampling models with no global boundary smoothness, rolling-ball condition, or strict convexity. Pardon’s complete planar result is prior; the general zero-affine-area case remains open in higher dimensions. [Proof](geometry/vu-random-polytope-volume-clt-positive-affine-surface-area.md)
+
+- **Dumas–Lopez Conjecture 41.** Every hereditary class of finite graphs that is well-quasi-ordered by ordinary induced embeddings is monadically dependent. Uncolored antichains in all four obstruction families give the implication without assuming 2-WQO; no bounded-clique-width conclusion is claimed for ordinary WQO. [Proof](logic/dumas-lopez-unlabelled-wqo-monadic-dependence.md)
