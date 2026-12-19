@@ -3444,6 +3444,7 @@
 - **Near-critical subcritical percolation extremes.** Joint spatial Poisson limit for actual triangular-lattice free-box clusters as p approaches criticality with box size divided by the correlation length diverging, at any rate. The true cluster-count-tail transform gives continuous Gumbel, not an affine normalization of raw mass. [Proof](probability/bazant-near-critical-subcritical-spatial-cluster-extremes.md)
 
 - **Stable-walk increasing subsequences.** A deterministic power exponent exists in mean and almost surely for ordinary LIS of every symmetric stable walk with index at most one, including Cauchy. A fixed positive step gap gives exponent existence at every index below two. No value of the Cauchy exponent or all-index ordinary theorem is claimed. [Proof](probability/stable-walk-lis-fixed-index-exponent.md)
+  - **Ultra-fat endpoint.** As the symmetric stable index tends to zero, its LIS exponent converges to the actual ultra-fat exponent, with a quantitative log-log over log bound. This is not a leading-constant or limiting-distribution comparison. [Proof](probability/stable-walk-lis-ultrafat-endpoint.md)
 
 - **Stauffer’s joint animal mass and perimeter scaling (1979).** Uses R404's leading cluster-mass profile from main to prove a span-one perimeter local CLT and the exact joint animal-count prefactor throughout the two-sided triangular-lattice critical window. No fixed off-critical ratio or cross-lattice universality. [Proof](probability/stauffer-triangular-lattice-animal-mass-perimeter-saddle.md)
 
