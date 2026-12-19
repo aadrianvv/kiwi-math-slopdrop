@@ -3284,3 +3284,5 @@
 - **Grünbaum–Kelly / CFG G2 (sharp Cantor example, not classification).** A spherical Cantor set gives every pin the full chord-distance interval [0,2] at Hausdorff and upper box dimension one, the minimum possible. [Proof](geometry/grunbaum-kelly-metrically-homogeneous-cantor-dimension-one.md)
 
 - **Tancer (2008), 3-COLLAPSIBILITY.** NP-complete already for complexes of dimension at most four, filling the missing case for Wegner’s bounded-face-size collapse-to-empty problem. [Proof](combinatorics/tancer-three-collapsibility-complexity.md)
+
+- **Gordon (2009), Problems 1–2.** Every connected closed smooth manifold has a complete punctured flow tending to the puncture at both ends, with a smooth flat extension yielding two-sided pointwise convergence to any prescribed nonempty closed fixed set. [Proof](dynamics/gordon-borsuk-ulam-universal-two-sided-smooth-flows.md)
