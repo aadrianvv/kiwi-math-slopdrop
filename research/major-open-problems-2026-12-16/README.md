@@ -3360,3 +3360,5 @@
   - **Companion: arbitrary Riemannian Wiener sausages.** The unrestricted Lyons–Peres formulation fails on a complete transient four-manifold whose Brownian unit sausage contains an entire nonparabolic end. Together with the affirmative Ricci-lower-bound result, this gives a geometric scope distinction. [Proof](probability/lyons-peres-wiener-sausage-nonparabolic-riemannian-counterexample.md)
 
 - **Synge’s repeated-incircle limit (CFG B25).** Already in an isosceles family the limit is differentially transcendental in an algebraic vertex parameter, ruling out finite elementary formulas, but not representations by arbitrary special functions or implicit limits. [Proof](geometry/synge-poncelet-point-nonalgebraic.md)
+
+- **Den Hollander–Steif’s block-intersection conjecture (1997).** Property ♠ holds uniformly in block length for every nonconstant iid lattice walk, with exponent 2/5 and no step moments. This removes the technical condition in the positive-moment RWRS theorem; no claim about the no-moment Bernoulli problem. [Proof](probability/den-hollander-steif-property-gamma-all-iid-walks.md)
