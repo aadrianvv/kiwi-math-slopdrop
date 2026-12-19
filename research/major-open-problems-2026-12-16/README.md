@@ -3600,8 +3600,10 @@
 
 - **Frieze–Pegden–Tkocz’s simplex volume threshold.** The conjectured exponential base is exactly e^γ, with a Gaussian critical-window profile for the random hull’s actual volume fraction. [Proof](geometry/frieze-pegden-tkocz-simplex-volume-critical-window.md)
   - In the solid cross-polytope the sharp base is 2e^γ and the actual volume has a one-sided Rayleigh profile on a wider √(d log d) logarithmic window. [Proof](geometry/cross-polytope-random-hull-rayleigh-critical-window.md)
+  - For all fixed 1 < p < ∞, the sharp hull-volume profile has explicit (d/2) log d + c_p d centering and a d-scale window. Existence of a sharp threshold was already known; the nonrotational explicit centering and profile are new here. [Proof](geometry/pivovarov-lp-ball-random-hull-sharp-volume-profile.md)
 
 - **Gumbel fluctuations for mobile Brownian continuum coverage.** For a Poisson field with fixed intensity and detection radius, the cover time of a growing cube has a Gumbel limit with explicit centering and limiting variance in every dimension d ≥ 3. The near-last vacant geometry is encoded by a Poisson hyperplane zero cell; this is continuum, not a fixed-grid detection theorem. [Proof](probability/konstantopoulos-mobile-brownian-coverage-gumbel.md)
+  - The Gumbel limit extends to dimensions one and two, with the appropriate distinct time scales and sharp limiting standardized moments; the fixed-radius coverage package now covers all d ≥ 1. [Proof](probability/konstantopoulos-mobile-brownian-coverage-recurrent-dimensions.md)
 
 - **Ordinary WQO/BQO for all hereditary binary-chain subclasses.** A finite library of ultimately uniformly recurrent words characterizes WQO, which implies BQO in this entire unlabelled subclass. The theorem does not cover arbitrary hereditary graphs, labels, or countable closures. [Proof](logic/oudrar-pouzet-zaguia-binary-chain-ordinary-wqo-bqo.md)
 
