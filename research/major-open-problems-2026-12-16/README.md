@@ -3691,3 +3691,5 @@
 - **Logarithmic enhancement of the small Brownian-sheet line-local-time minimum.** The lower bound grows beyond the single-line scale by a logarithmic power; the exact logarithmic prefactor remains open. [Proof](probability/khoshnevisan-revesz-shi-sheet-line-local-time-logarithmic-enhancement.md)
 
 - **Exact full-plane critical FK–Ising cluster mass law.** Sharpens the known order-only tail bounds to an asymptotic equivalent, an exact lattice-size Fisher asymptotic with exponent 31/15, and a scale-covariant spatial distribution at a mass threshold. No shape limit conditioned on a single size is claimed. [Proof](probability/duminil-copin-manolescu-fk-ising-fisher-local-mass-law.md)
+
+- **Sharp adversary edge-reconstruction growth for connected regular graphs.** The maximum lies between r+1 and r+2 in degree r, attaining r+2 whenever r+1 is composite. A ring construction supplies genuine repeated cards in both competing decks. The ally question is different and not settled. [Proof](combinatorics/asciak-regular-adversary-edge-reconstruction-sharp-degree.md)
