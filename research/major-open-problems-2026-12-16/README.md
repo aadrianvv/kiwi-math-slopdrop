@@ -3699,3 +3699,5 @@
 - **Exact eventual census for fixed-rank pure O-sequences.** For every fixed codimension and type, counts distinct Hilbert vectors by an effective eventual quasi-polynomial of exact degree. This answers the fixed-parameter direction of BMMNZ Question 9.6, not the level-Hilbert comparison. [Proof](algebra/boij-migliore-miro-roig-nagel-zanello-pure-o-sequence-fixed-rank-census.md)
 
 - **Exact polynomial rare-wait rate for planar discovery.** Gives the deterministic-time exponent a²/(1−a) for waits longer than nᵃ, 0<a<1, and superpolynomial decay for a≥1. This complements the Rayleigh typical-wait theorem, not a separate ranking entry. [Proof](probability/erdos-revesz-next-new-site-polynomial-deviation-law.md)
+
+- **Arbitrarily large Grimmett clouds in every open label interval.** Answers Duminil–Copin–Garban–Pete Question 3 by a local independent-mark certificate and a closed-cylinder limit. The logarithmic lower bound is for the heat-bath labels, with a separate lower bound for the original three-clock labels; upper bounds at general labels are not included. [Proof](probability/duminil-copin-garban-pete-infinite-grimmett-clouds.md)
