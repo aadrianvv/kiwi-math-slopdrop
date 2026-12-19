@@ -3586,3 +3586,5 @@
 - **Reitzner’s 2017 random simplex mean-volume questions.** Sharp asymptotic equivalents for unpinned simplices in the simplex and cube and in every fixed ℓp ball, including the cross-polytope. The leading non-Gaussian correction depends on the marginal fourth cumulant. No new log-volume CLT is claimed. [Proof](geometry/reitzner-high-dimensional-random-simplex-exact-means.md)
 
 - **Pouzet’s 2016 ordinary graph WQO/BQO question in bounded maximum degree.** A complete induced-cycle and branching-distance criterion, yielding uniformly bounded component cores with bare arms and BQO even for the countable age closure. No implication for unrestricted or labelled WQO is claimed. [Proof](logic/pouzet-bounded-degree-wqo-bqo-classification.md)
+
+- **Hoffman–Johnson–Junge Question 3, binary half.** The synchronous binary-tree frog model with exactly one dormant frog per site has uniformly positive root occupancy probability and distinct first-arrival intensity at every positive even time. Ternary weak recurrence remains open here. [Proof](probability/hoffman-johnson-junge-binary-frog-strong-recurrence.md)
