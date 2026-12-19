@@ -3270,3 +3270,5 @@
 - **Stanley’s Foatafest tree inversion coefficients.** Exact asymptotics cover bounded-to-linear inversion counts and compact interior quadratic densities, by distinct transfer and tilted parking arguments. No full-range coefficient formula asserted. [Linear scale](combinatorics/stanley-tree-inversion-linear-coefficient-asymptotics.md) · [Quadratic scale](combinatorics/stanley-tree-inversion-quadratic-coefficient-asymptotics.md)
 
 - **Steinhaus sectional isoperimetric powers (CFG A24).** The critical exponent is (n−1)/(k−1) with a dimension-dependent positive prefactor, and a finite ball-normalized exponent exists. The sharp ball-normalized exponent, including the original unit-prefactor µ=2 question, is not asserted. [Proof](geometry/croft-falconer-guy-steinhaus-sectional-isoperimetric-powers.md)
+
+- **Upper-moderate tree-inversion coefficients (Foatafest companion).** The coefficient asymptotic extends without a logarithmic loss to k≫n^{3/2} when the deficit remains a positive fraction of n². The central excursion-area local-limit regime is prior. [Proof](combinatorics/stanley-tree-inversion-all-upper-moderate-coefficients.md)
