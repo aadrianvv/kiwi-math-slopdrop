@@ -3477,3 +3477,5 @@
   - **Sharp dimension.** For every planar convex body every extreme weak tiling is proper, with a barycenter description for parallelograms and uniqueness for hexagons; hence dimension three is minimal. [Full proof](geometry/klm-weak-tiling-extremal-sharp-dimension.md)
 
 - **Abdallah–Schenck’s codimension-four, socle-six Weak Lefschetz conjecture.** Every standard graded Artinian Gorenstein algebra in this case has weak Lefschetz in characteristic zero. The proof rules out a moving kernel quartic by apolar jets and a sextic derivative-rank obstruction. Neither strong Lefschetz nor the separate socle-five clause is claimed. [Proof](algebra/abdallah-schenck-codimension-four-socle-six-weak-lefschetz.md)
+
+- **Spectral products with six-belt parallelohedron factors.** A convex lattice factor with a unique anchored weak tiling forces the other factor of a spectral product to be spectral. Every six-belt parallelohedron meets the criterion, in any dimension. This addresses a class in KLM §7.2, not their full convex-factor problem. [Proof](simple-spectrum/klm-spectral-product-six-belt-factors.md)
