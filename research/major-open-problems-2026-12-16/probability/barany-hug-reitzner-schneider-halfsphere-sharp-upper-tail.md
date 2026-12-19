@@ -9,7 +9,7 @@ This is a companion to the [first-order halfsphere envelopes](barany-hug-reitzne
      &\asymp (1+t\delta)^{d-1}e^{-t\delta/\pi}.                      \tag{1}
 \end{split}
 \]
-The Poisson error on a totally empty sample may be set to \(\pi\), immaterial at these thresholds. This identifies the polynomial prefactor up to constants, not an asymptotic multiplicative constant. [Calka (2002), *The distributions of the smallest disks containing the Poisson–Voronoi typical cell and the Crofton cell in the plane*](https://doi.org/10.2307/1558883) treats the corresponding limiting planar-cell distribution, not the uniform finite-sample and pathwise statements here.
+The Poisson error on a totally empty sample may be set to \(\pi\), immaterial at these thresholds. This identifies the polynomial prefactor up to constants, not an asymptotic multiplicative constant. [Calka (2002), *The distributions of the smallest disks containing the Poisson–Voronoi typical cell and the Crofton cell in the plane*](https://doi.org/10.1239/aap/1037990949) treats the corresponding limiting planar-cell distribution, not the uniform finite-sample and pathwise statements here.
 
 ## 1. Sharp two-sided one-row estimates
 
