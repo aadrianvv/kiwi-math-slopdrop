@@ -1,4 +1,6 @@
-# A smaller near-critical upper exponent for the continuum AB critical curve
+# An alternative good-cube proof of the continuum AB critical upper bound
+
+This is an alternative proof of the same exponent already established in the [earlier campaign manuscript](penrose-continuum-ab-lens-threshold-upper-bound.md), not a new improvement over that result. The private-layer construction below avoids dependence between the good-cube tests.
 
 In the Poisson AB model in \(\mathbb R^d\), \(d\ge2\), independent Poisson \(A,B\) populations have intensities \(\lambda,\mu\) and an \(A\)-\(B\) edge is present at distance at most \(r>0\). Let \(\mu_c(r,\lambda)\) be the critical \(B\) intensity and let \(\lambda_c=\lambda_c(2r)\) be the ordinary Gilbert critical intensity at connection distance \(2r\). [Penrose (2014), Theorem 1.1(ii)](https://arxiv.org/pdf/1405.2717#page=3) gives an upper bound of order \(\delta^{-2d}\log(1/\delta)\) at \(\lambda=\lambda_c+\delta\). [Dereudre–Penrose (2018), (1.1)–(1.2)](https://arxiv.org/pdf/1712.04737#page=2) records that bound and supplies the logarithmic lower bound. We improve the upper exponent to
 \[
