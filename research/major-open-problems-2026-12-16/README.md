@@ -3583,3 +3583,5 @@
 - **Exact second-cluster law in a free planar square.** The bulk constant survives boundary clipping in supercritical site and bond percolation; the leading minor components agree with their full-plane finite clusters up to n^α for α < 2−√2. Prior toroidal and globally restricted estimates are credited. [Proof](probability/arias-castro-grimmett-free-box-second-cluster.md)
 
 - **Reitzner’s 2017 random simplex mean-volume questions.** Sharp asymptotic equivalents for unpinned simplices in the simplex and cube and in every fixed ℓp ball, including the cross-polytope. The leading non-Gaussian correction depends on the marginal fourth cumulant. No new log-volume CLT is claimed. [Proof](geometry/reitzner-high-dimensional-random-simplex-exact-means.md)
+
+- **Pouzet’s 2016 ordinary graph WQO/BQO question in bounded maximum degree.** A complete induced-cycle and branching-distance criterion, yielding uniformly bounded component cores with bare arms and BQO even for the countable age closure. No implication for unrestricted or labelled WQO is claimed. [Proof](logic/pouzet-bounded-degree-wqo-bqo-classification.md)
