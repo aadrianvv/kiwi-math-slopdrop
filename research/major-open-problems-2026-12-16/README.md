@@ -3346,3 +3346,5 @@
 - **Reich’s universal Halpern weights problem (1983).** Every nonsmooth Banach space has a fixed compact planar set defeating every proposed schedule, even in uniformly convex planes arbitrarily close to Euclidean space. With Xu’s prior positive theorem, the criterion in finite dimension is exactly smoothness. [Proof](analysis/reich-halpern-universal-weights-smoothness-classification.md)
 
 - **Goebel’s weakly compact minimal-invariant-set question (1998).** A fixed-point-free nonexpansive map of one weakly compact convex diameter-one set has minimal invariant sets of arbitrarily small diameter. This answers Question 1, not the supremum-over-maps Question 2. [Proof](analysis/goebel-minimal-invariant-diameters-vanish-without-fixed-point.md)
+
+- **Cameron’s noncommuting-pair classification (Problem 31, by 2004).** Classifies all finite groups whose automorphisms are transitive on ordered noncommuting pairs, beyond the known two-generator and quaternion branches. The class-two families have exterior or symplectic commutator maps, with explicit central lifts. [Proof](algebra/cameron-arc-transitive-noncommuting-groups-classification.md)
