@@ -3256,3 +3256,5 @@
 - **Exact thick-body center gap (CFG A25 companion).** The diameter-one incenter–circumcenter gap is sharp and attained for r≥2/5 in dimensions at least three, and for r≥9/20 in the plane. The intermediate-inradius regime is not claimed. [Proof](geometry/croft-falconer-guy-center-gap-thick-exact.md)
 
 - **Babaï–Sós cyclic threshold for all trees (strongest cyclic theorem).** For every N≥C n log¹²(2n), one Cayley graph on Z/NZ contains every n-vertex tree as an induced subgraph, without a degree cap. This reaches the 1985 near-linear suggestion in the cyclic class; not a linear threshold or a theorem for every group. [Proof](combinatorics/babai-sos-all-trees-near-linear-cyclic-hosts.md)
+
+- **Reuleaux energy: analytic refutations of Wolf and Larcher–Schmid–Wolf.** All six sides of the three corners have genuine probability-maximizer support gaps, and r(X)<M⁺(X)<M(X). Finch’s numerical evidence and local kernels are credited; no exact gap sizes or energies are asserted. [Proof](geometry/larcher-schmid-wolf-reuleaux-distance-energy-gaps.md)
