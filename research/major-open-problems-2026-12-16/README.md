@@ -3475,3 +3475,5 @@
 
 - **Kolountzakis–Lev–Matolcsi’s extreme weak-tiling question.** A periodic weak tiling of the three-dimensional unit cube’s complement is extreme but not proper. The explicit half-grid certificate pins the fractional weights by a lifted odd cycle. [Proof and verifier](geometry/klm-weak-tiling-extremal-three-dimensional-cube.md)
   - **Sharp dimension.** For every planar convex body every extreme weak tiling is proper, with a barycenter description for parallelograms and uniqueness for hexagons; hence dimension three is minimal. [Full proof](geometry/klm-weak-tiling-extremal-sharp-dimension.md)
+
+- **Abdallah–Schenck’s codimension-four, socle-six Weak Lefschetz conjecture.** Every standard graded Artinian Gorenstein algebra in this case has weak Lefschetz in characteristic zero. The proof rules out a moving kernel quartic by apolar jets and a sextic derivative-rank obstruction. Neither strong Lefschetz nor the separate socle-five clause is claimed. [Proof](algebra/abdallah-schenck-codimension-four-socle-six-weak-lefschetz.md)
