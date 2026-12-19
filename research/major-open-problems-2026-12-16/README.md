@@ -3185,7 +3185,7 @@
 
 - **Exact sequential IDLA coefficient on the square grid.** A corner has coefficient 1/π in probability and in mean, and the same coefficient gives the worst-origin expected equivalent. No interior-origin lower or parallel coefficient is claimed. [Manuscript](probability/idla-grid-corner-sequential-sharp-constant.md)
 
-- **Alon’s half-dimensional Gram conjecture.** A single family of unit vectors realizes every input Gram matrix to entrywise error 16/√n in at most half the dimension. The same-family requirement, exact norms, and large-n linear realization are preserved; the spectral-box technique is credited. [Manuscript](combinatorics/alon-half-dimensional-gram-approximation.md)
+- **Alon’s half-dimensional Gram approximation (quantitative refinement).** A single family of unit vectors achieves explicit entrywise error 16/√n in at most half the dimension by a short exact-diagonal rank argument. Jain (August 2026) already gives the same-family asymptotic scale. [Manuscript](combinatorics/alon-half-dimensional-gram-approximation.md)
 
 - **Sharp random simultaneous-transversal generation.** The worst failure rate in the faithful finite case is 2^(−n/2+o(n)), and generating simultaneous transversals exist for all finite groups at sufficiently large index whenever d(G)≤n. The finite random-rate assertion is narrower than the existence corollary. [Manuscript](algebra/button-chiodo-random-simultaneous-transversal-sharp-generation.md)
 
