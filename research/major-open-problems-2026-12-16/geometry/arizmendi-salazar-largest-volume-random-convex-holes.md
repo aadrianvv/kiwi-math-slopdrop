@@ -7,8 +7,9 @@ For each fixed \(d\ge2\), let \(X_1,\ldots,X_n\) be independent uniform points i
  \frac{nA_n}{V\log n},\qquad \frac{nA_{n,k}}{V\log n},\qquad
  \frac{nA_n^{\rm aff}(L)}{V\log n}
  \quad\longrightarrow\quad d
- \quad\text{in probability and in mean}.                                          \tag{1}
+ \quad\text{in probability}.                                                      \tag{1}
 \]
+All three limits also hold in mean. For the sample-vertex statistic the convergence is moreover **almost sure**, simultaneously for every fixed \(k\ge d+1\) along the same iid sequence (§3).
 In particular even empty **simplices** have the optimal leading volume. The theorem concerns a fixed \(k\) or fixed affine template, not a simultaneous limit over growing vertex counts. The supremum for arbitrary convex holes is unchanged if boundary sites are forbidden too, by shrinking; the sample-vertex version naturally imposes interior emptiness.
 
 ## 1. The unrestricted upper bound (prior; independent proof)
@@ -52,3 +53,13 @@ For a pair of different-slope tests, write the joint event as a sum over the par
 With probability tending to one \(N_{n_-}\le n\le N_{n_+}\) for the Poisson counts. The first \(n\) arrivals have the fixed-size independent uniform law, and the success persists between these cutoffs, giving the asserted lower bound without incorrectly assuming sample-monotonicity of the hole statistic. Letting \(c\uparrow d\) and \(\epsilon\downarrow0\) proves the lower probability and mean bounds for \(A_{n,k}\) and \(A_n\).
 
 For the prescribed affine template use \(L\) in place of \(P_0\), after fitting a fixed affine copy inside the small cube. Require complete emptiness by \(n_+\), without any occupied regions. Each probability is \(n^{-c+o(1)}\), overlaps affect its product with another by only the void factor just bounded, and a success persists for the first \(n\) arrivals. This proves the remaining affine-template lower bound.
+
+## 3. Almost-sure sample-vertex convergence without monotonicity
+
+Normalize to unit ambient volume and put all samples on one uniform space-time Poisson process of rate one. Fix \(c<d\), the vertex tolerance in §2, and small \(\delta,\gamma>0\) with \(\gamma<1\) and \(c(1+2\delta)+(d-1)\gamma<d\). At geometric bases \(n=\lfloor(1+\delta)^j\rfloor\), use the same test sets of volume \(c\log n/n\) and offset grid as in §2, but space the slopes by \(Wn^\gamma\). There are \(n^{d-(d-1)\gamma+o(1)}\) tests, and distinct-slope overlaps have intensity \(O(\log n/n^\gamma)\) at the late clock. Require the vertex cells to have their one point by intensity \((1-\delta)n\), and no further point anywhere in the test region by intensity \((1+2\delta)n\). Each test has probability \(n^{-c(1+2\delta)+o(1)}\).
+
+The proof of §2 now gives joint success probabilities at most the products times \(1+O(\log n/n^\gamma)\): use its union-void factor and the partial-matching sum, where each reuse contributes at most \(O(1/(n^\gamma\log n))\) relative to two single-cell intensities. Same-slope tests are independent. If \(Y\) is the number of successes, then \((\mathbb E Y)^{-1}\) decays polynomially by the choice of \(\delta,\gamma\), and
+\[
+ \Pr(Y=0)\le (\mathbb E Y)^{-1}+O(\log n/n^\gamma)
+\]
+is summable on these geometric bases. The Poisson early count is at most \(n\) and the late count at least the next geometric base except with exponentially small probability. No independence across bases is needed. By Borel–Cantelli a successful polygon of volume at least \((1-\epsilon)c\log n/n\) persists throughout each eventual block: all required sites are already present and none of the added sites up to the end of the block obstructs the hull. Since \(N/\log N\) is increasing there, the normalized liminf is at least \((1-\epsilon)c\). Taking countable choices \(c\uparrow d\), \(\epsilon\downarrow0\), and all fixed vertex counts proves the simultaneous liminf. Peres–Yang's unrestricted almost-sure upper bound supplies the limsup.
