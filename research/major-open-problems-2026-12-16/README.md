@@ -3491,3 +3491,5 @@
   - **Width only on finite prime types.** The countable arbitrary-label BQO result still holds when only the finite prime types are 2-WQO and have bounded linear clique-width; the ambient graphs need not have bounded width. [Proof](graphs/daligault-rao-thomasse-countable-bqo-prime-linear-width.md)
 
 - **Orthogonal cut-and-project spectral duality.** A regular model-set spectrum gives reciprocal spectra for almost every dual-lattice shift. In internal dimension one this forces genuine horizontal periods, with a sharp rank lower bound; no obstruction to Riesz spectra or claim outside model sets. [Proof](simple-spectrum/cut-and-project-orthogonal-spectral-duality-periods.md)
+
+- **No random sparse reconstruction despite slow Glauber dynamics.** A dihedrally invariant finite-energy spin law on cycles has exponentially small heat-bath spectral gap but uniformly vanishing clue under sparse random revealment, even for rare observables. Negative answer to one direction of Galicza–Pete Q8.11 for nonlocal laws; no claim for local Gibbs systems. [Proof](probability/galicza-pete-no-sparse-reconstruction-exponentially-small-glauber-gap.md)
