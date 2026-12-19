@@ -3302,3 +3302,5 @@
 - **Random graph order, longest incomparable span (width-project companion).** Exact two-point slack law and Poisson extremes at fixed density and throughout the stated sparse regime; rare endpoint outliers separate the sparse limit-law mean from the full first moment. Not another answer to the width question. [Proof](probability/random-graph-order-longest-incomparability-span.md)
 
 - **Eggleston’s minimum-width theorem for arbitrary planar norms (companion).** Sharp half-length width bound and extremizer existence in every norm, with exact tripod equality in smooth strictly convex norms. The Euclidean theorem and standard Minkowski angles are credited. [Proof](geometry/eggleston-minkowski-planar-connected-width.md)
+
+- **Aldous–Lanoue (2012), universal local smoothing.** Resolves §3.3(i) for arbitrary symmetric rates and deterministic starts; (t^{-1}) is the sharp universal order, and the mechanism extends to Hilbert-space Poisson contractions. [Proof](probability/aldous-lanoue-averaging-universal-local-smoothness.md)
