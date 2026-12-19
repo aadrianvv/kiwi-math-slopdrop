@@ -3631,3 +3631,5 @@
 - **Goodey–Kiderlen projection means: effective finite harmonic kernel and optimal stability.** Explicit pole/interface asymptotics give the sharp Hölder endpoint modulo the finite kernel, and establish uniqueness of every polytope among all inputs. Universal injectivity without the finite-kernel qualification is not claimed. [Proof](geometry/goodey-kiderlen-projection-means-finite-kernel-sharp-stability.md)
 
 - **No Hölder inverse for fixed determining planar X-rays.** For a residual set of fixed direction tuples, every positive Hölder power fails even on analytic positively curved bodies near the disk. More generally any prescribed inverse modulus fails for a residual set depending on that modulus. This is not a classification of all direction tuples. [Proof](geometry/gardner-finite-xrays-no-holder-stability.md)
+
+- **Exact slow-refresh mixing plateau.** In the same supercritical walker problem, the annealed total-variation distance tends to $1-\theta(p)$ between the diffusive and refresh time scales, giving a sharp split in fixed accuracies when these scales separate. [Proof](probability/peres-stauffer-steif-supercritical-slow-refresh-tv-plateau.md)
