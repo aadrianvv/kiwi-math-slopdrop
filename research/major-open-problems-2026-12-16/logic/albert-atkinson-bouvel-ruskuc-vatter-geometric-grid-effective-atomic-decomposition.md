@@ -20,6 +20,8 @@ Hence each \(D_I=\varphi(I)\) is an atomic **ungridded** hereditary class, and t
 
 ## 2. A value-image test without checking equivalent griddings pair by pair
 
+[Alecu–Kanté–Lozin–Zamaraev, §3](https://link.springer.com/article/10.1007/s00453-025-01341-9) give the graph precedence test without word-ideal factors. Here the factor assignment is what permits comparison of the resulting hereditary ideal images.
+
 For a fixed decoder and product \(I\) of (1), membership of an actual finite binary structure \(A\) in \(D_I\) is effectively monadic second-order definable on \(A\), without an added word-order relation. Existentially assign to every vertex a *factor* of \(I\) and a *letter* admitted by that factor. An optional factor accepts at most one vertex, necessarily with its named letter. Match every vertex's unary relations and loops against the assigned decoder letter.
 
 For distinct \(u,v\), let \(P(u,v)\) mean that treating \(u\) as earlier than \(v\) with those assigned letters gives exactly the actual binary diagram of the ordered pair in \(A\), testing both directions of every relation. Check that \(P(u,v)\) or \(P(v,u)\) holds for each pair. Make a precedence digraph with arc \(u\to v\) if their factor indices strictly increase, or if \(P(u,v)\) holds but \(P(v,u)\) does not. This digraph is MSO-definable given the assignments. Demand that it is acyclic: every nonempty vertex subset has a vertex with no incoming edge from that subset. This uses one further monadic variable.
