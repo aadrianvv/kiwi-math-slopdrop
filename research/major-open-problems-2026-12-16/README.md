@@ -3649,3 +3649,5 @@
 - **Exact Poisson ages and abundances on each mesoscopic voter scale.** Complements the coarse voter CLT with explicit joint age-size intensity, independent across fixed scale exponents and independent of the macroscopic masses and coarse Gaussian limit. [Proof](probability/aldous-fill-voter-mesoscopic-age-abundance-poisson.md)
 
 - **Exact mean missed area for the randomized integer hull of any fixed planar polygon.** Finds the angle-independent leading coefficient per vertex under independent random rotation and translation, sharpening the known order. [Proof](geometry/barany-matousek-planar-integer-hull-exact-polygon-deficit.md)
+
+- **Exact logarithmic positive-sojourn constant for Brownian sheets.** Answers Khoshnevisan's Open Problem 3: identifies the small-occupation coefficient with a specified persistence pressure, including anisotropic fractional sheets; ordinary sheets also have an error estimate and certified brackets. The planar factor one-quarter is relative to the known-existence supremum coefficient, not a standalone numerical evaluation. [Proof](probability/khoshnevisan-pemantle-brownian-sheet-sojourn-sharp-constant.md)
