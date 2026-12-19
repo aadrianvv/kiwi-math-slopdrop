@@ -3526,6 +3526,7 @@
 
 - **Simultaneous tilings with linear support volume.** A Følner rank census and measurable sparsification give a nonnegative common tile with nonzero-set measure at most the sum of the lattice covolumes. This answers Kolountzakis–Papageorgiou Question 3 in each fixed dimension at least two; the one-dimensional little-o case remains open. [Proof](geometry/kolountzakis-papageorgiou-common-tiles-linear-support.md)
   - **Closed and smooth support.** Finite semialgebraic edits and nested compact carriers give the exact same bound for closed essential support, and arbitrary additive slack for smooth compactly supported common tiles. [Proof](geometry/kolountzakis-papageorgiou-common-tiles-closed-support.md)
+  - **A constant bound under direct dual sum.** Mixed-covolume direct-dual families admit a signed integrable common tile on a closed, possibly unbounded carrier of volume at most twice the largest covolume plus arbitrarily small slack. Includes independent reciprocal periods, not all line families. [Proof](geometry/kolountzakis-papageorgiou-direct-dual-bounded-support-volume.md)
 
 - **No minimal pure-graph age representative.** A rigid uncolored graph encodes dense Cantor boundary sets; no representative of its age can embed in every same-age restriction, answering Pouzet–Zaguia Question 3. [Proof](logic/pouzet-no-age-minimal-pure-graph.md)
 
@@ -3550,3 +3551,5 @@
   - **Critical box crossings and the vacant phase.** Planar occupied and vacant crossings obey two-sided fixed-aspect bounds at criticality, and vacancy percolates exactly below the common threshold. No critical exponent or dimension-three claim. [Proof](probability/erhard-martinez-poisat-planar-critical-box-crossing-and-vacant-phase.md)
 
 - **Ordered binary WQO implies bounded twin-width.** The canonical permutation-matrix classes all have ordinary order-preserving antichains, so every hereditary WQO class in a fixed ordered binary signature has bounded twin-width and an exponential profile. This answers the ordered-binary case of the older profile problem, not the general one. [Proof](logic/ordered-induced-wqo-bounded-twin-width.md)
+
+- **Generic local rigidity from central-section boundary area.** For an open dense set of centrally symmetric smooth positively curved bodies, the area data in any fixed section dimension determine nearby profiles, even after averaging within hyperplanes. The global Gardner problem remains open. [Proof](geometry/gardner-central-section-perimeters-generic-local-rigidity.md)
