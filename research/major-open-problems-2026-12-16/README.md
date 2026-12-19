@@ -3246,3 +3246,5 @@
 - **Near-linear universal Cayley hosts for subpolynomial-degree trees.** One elementary abelian Cayley graph of order n^{1+o(1)} contains every n-vertex tree under a subpolynomial degree cap, induced. This does not claim linear order or unrestricted degree. [Proof](combinatorics/babai-sos-near-linear-cayley-hosts-subpolynomial-degree-trees.md)
 
 - **Croft–Falconer–Guy A25, sharp thin incenter–circumcenter gap.** The exact first-order diameter–inradius tradeoff has an O(r²) remainder in every fixed dimension. One center pair only; the all-r and other-center questions are not asserted. [Proof](geometry/croft-falconer-guy-incenter-circumcenter-thin-sharp.md)
+
+- **AIM 2006 coefficient-map relaxation (Question 0.41).** Surjective coefficient-like maps with an infinite zero fiber exist exactly in dimensions n≥3. A multilinear dimension-three witness suffices; genuine characteristic coefficient maps and the 2n conjecture are not resolved by it. [Proof](combinatorics/aim-spectral-sparsity-surjective-coefficient-polynomial.md)
