@@ -3258,3 +3258,5 @@
 - **Babaï–Sós cyclic threshold for all trees (strongest cyclic theorem).** For every N≥C n log¹²(2n), one Cayley graph on Z/NZ contains every n-vertex tree as an induced subgraph, without a degree cap. This reaches the 1985 near-linear suggestion in the cyclic class; not a linear threshold or a theorem for every group. [Proof](combinatorics/babai-sos-all-trees-near-linear-cyclic-hosts.md)
 
 - **Reuleaux energy: analytic refutations of Wolf and Larcher–Schmid–Wolf.** All six sides of the three corners have genuine probability-maximizer support gaps, and r(X)<M⁺(X)<M(X). Finch’s numerical evidence and local kernels are credited; no exact gap sizes or energies are asserted. [Proof](geometry/larcher-schmid-wolf-reuleaux-distance-energy-gaps.md)
+
+- **Babaï–Sós prescribed abelian threshold for all trees (strongest abelian theorem).** For every finite abelian G of order at least n·2^{C√log₂(2n)}, one Cayley graph on G contains every n-vertex tree as an induced subgraph. No degree cap; the unrestricted cyclic companion has a sharper bound. [Proof](combinatorics/babai-sos-all-trees-near-linear-abelian-hosts.md)
