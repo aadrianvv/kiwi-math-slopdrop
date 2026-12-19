@@ -3780,4 +3780,6 @@
 
 - **Bárány–Füredi’s higher fixed-k threshold.** For every fixed `k≥2`, the exact exponential threshold base for every k-subset to be a face is `√[1+(k−1)^(k−1)/k^k]`. This corrects the high-probability side of the published 1988 Theorem 2.1(2). The bound here is exponential-scale only; this complements the exact k=1 critical window. [Proof](geometry/barany-furedi-fixed-k-convexity-exponential-threshold.md)
 
-- Bárány–Füredi fixed-(k) ball model: exact polynomial critical window, explicit Poisson limit for the nonfaces, and their sharp affine-radius localization, for every fixed (kge2). [Proof](geometry/barany-furedi-fixed-k-convexity-poisson-window.md).
+- **Bárány–Füredi fixed-k critical window.** Exact polynomial scale, explicit Poisson limit and sharp localization of nonfaces for every fixed k ≥ 2. [Proof](geometry/barany-furedi-fixed-k-convexity-poisson-window.md)
+
+[Continue to the latest research updates.](UPDATES-2026-12-19.md)
