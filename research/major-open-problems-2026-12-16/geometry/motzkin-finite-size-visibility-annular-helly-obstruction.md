@@ -1,0 +1,44 @@
+# Motzkin's finite-size visibility test fails even in circular annuli
+
+*Research draft. Independently checked; no external peer review.*
+
+**Question and scope.** Croft–Falconer–Guy, [*Unsolved Problems in Geometry*, E2, printed p. 134](https://dokumen.pub/unsolved-problems-in-geometry-unsolved-problems-in-intuitive-mathematics-1nbsped-9781461269625-9781461209638.html), attributes to Motzkin (via Valentine, *Convex Sets*, 1964, p. 86) the following question: if every three points of a plane set can each see some point of a common translate of a prescribed convex set lying inside the plane set, must there be one such translate that sees the whole set? The answer to the **printed E2 formulation** is no, even for a fixed disk and a compact connected set with smooth boundary. In fact there is no finite replacement for three. The original Valentine's page is not freely available in the consulted copy, so we use the explicit E2 wording and do not infer any extra or omitted hypothesis from Valentine.
+
+Containment of the translate is essential. [Breen, Geom. Dedicata 42 (1992), 215–222](https://doi.org/10.1007/BF00147550) states a clear-visibility theorem in which the public abstract's conclusion is a translate that illumines, not that the whole translate lies inside the set. [A. Bezdek–K. Bezdek–Bisztriczky, Geom. Dedicata 41 (1992), pp. 39–50, §2](https://www.academia.edu/83522478/On_illumination_in_the_plane_by_line_segments) explicitly defines its domains as simply connected, proves Theorem 2 for a segment translate, and in Remark 2 permits the intersection of a convex translate with the domain as illuminator. Our counterexamples have a hole, and make no claim about that paper's simply connected problems in §5. In particular these results are not an answer to the different Peterson problem for point guards without compactness.
+
+## 1. Visibility and an immediate obstruction
+
+In \(\mathbb R^d\), \(d\ge2\), set \(E_{\varepsilon,R}=\{z:\varepsilon\le |z|\le R\}\) for \(0<\varepsilon<R\). A set \(Q\subset E_{\varepsilon,R}\) illuminates \(p\in E_{\varepsilon,R}\) when \([p,q]\subset E_{\varepsilon,R}\) for some \(q\in Q\). If \(p=\varepsilon u\), \(|u|=1\), this holds precisely when \(Q\) meets
+\[
+H_u=\{q:u\cdot q\ge\varepsilon\}.
+\]
+Indeed \(H_u\) misses the open inner ball, and the outer ball is convex. Conversely if \(q\notin H_u\), the derivative at \(s=0\) of \(|p+s(q-p)|^2\) is strictly negative. For arbitrary \(p\in E_{\varepsilon,R}\), meeting \(H_{p/|p|}\) is still sufficient.
+
+No nonempty convex subset \(Q\) of the annulus can illumine its whole inner boundary. Otherwise also its closure would, so take a closest point \(z\) of the closed convex \(Q\) to zero. Minimizing along its chords gives \(z\cdot q\ge |z|^2\) for all \(q\in Q\). Set \(u=-z/|z|\); then \(Q\cap H_u=\varnothing\). This rules out every convex illuminator, not only the prescribed translates.
+
+## 2. Exact planar disk witness number
+
+Suppose \(K=rB^2\) and \(R\ge2r+\varepsilon\), so feasible disk centers \(x\) have exactly \(r+\varepsilon\le |x|\le R-r\). If \(0<\varepsilon\le r\), put
+\[
+\alpha=\arccos\frac{r-\varepsilon}{r+\varepsilon}
+       =2\arctan\sqrt{\varepsilon/r}.
+\]
+Every set of \(m\) points of \(E_{\varepsilon,R}\) is illuminated by a common translate lying in \(E_{\varepsilon,R}\) if and only if \(m\alpha\le\pi\). Consequently the smallest cardinality of a witness against a single translate is \(\lfloor \pi/\alpha\rfloor+1\).
+
+In fact, for \(x=t v\), \(|v|=1\), the support condition for the inner target \(\varepsilon u\) is \(t v\cdot u+r\ge\varepsilon\). The forbidden center directions form an open arc around \(-u\) of angular half-width \(\arccos((r-\varepsilon)/t)\). For \(t=r+\varepsilon\) this is \(\alpha\), and increasing \(t\) can only enlarge the forbidden arc. For any \(m\) targets, first replace each by the inner target in its radial direction. The union of the resulting open arcs does not cover the circle if \(m\alpha\le\pi\): in the equality case a covering would force overlap of positive length, since a finite disjoint collection of proper open arcs cannot cover the circle. An uncovered direction gives the required placement, using §1 also for the original targets. If \(m\alpha>\pi\), take equally spaced inner target directions; their open arcs already cover the circle at the least admissible \(t\). If \(\varepsilon>r\), two antipodal inner targets would require \(u\cdot x\ge\varepsilon-r>0\) and \(-u\cdot x\ge\varepsilon-r>0\) simultaneously, whereas any one target can still be illuminated. Thus the witness number in this remaining regime is two.
+
+For example \(r=1,\ \varepsilon=1/10,\ R=4\) refutes the three-point assertion. Given any fixed \(m\), take \(\varepsilon\) small enough that \(m\alpha<\pi\). If strict containment of the whole disk in the annulus interior is desired, use \(R>2r+\varepsilon\), take \(t\) a little larger than \(r+\varepsilon\), and cover by the **closed** forbidden arcs; their total length is still less than \(2\pi\). This gives \(u\cdot q>\varepsilon\) at each selected target and hence local visibility from the same \(q\) to all nearby points of the annulus, by continuity of the radial direction.
+
+## 3. Every nonpolyhedral guard, and the exact facet threshold for polytopes
+
+Fix a full-dimensional compact convex guard \(K\subset\mathbb R^d\) and \(R>\operatorname{diam}K\). For each smooth boundary point \(a\in\partial K\), let \(w\) be its unique outer unit normal. The continuous function \(h_K(u)-u\cdot a\) is nonnegative on the sphere and vanishes exactly at \(w\). Choose \(s\) such points \(a_i\) with distinct normals \(w_i\), and pairwise disjoint open neighborhoods \(U_i\) of those normals in the sphere. Outside \(U_i\) the function for \(a_i\) has strictly positive minimum, uniformly for the finite collection. For small enough \(\varepsilon>0\) put
+\[
+ Q_i=K-a_i-2\varepsilon w_i.
+\]
+Every \(q\in Q_i\) satisfies \((-w_i)\cdot q\ge2\varepsilon\); the whole translate also has radius at most \(\operatorname{diam}K+2\varepsilon<R\). Its support in any direction \(u\notin U_i\) is \(h_K(u)-u\cdot a_i-2\varepsilon u\cdot w_i>\varepsilon\) for all sufficiently small \(\varepsilon\). By §1, each target with radial direction outside \(U_i\) is illuminated by \(Q_i\), even clearly via a point with strict tangent-halfspace margin. Each target excludes at most one candidate \(Q_i\). Thus every \(s-1\) targets have a common contained translate.
+
+If \(K\) is not a polytope, there are arbitrarily many distinct normals at smooth boundary points. To see the contrapositive, smooth points are dense in the boundary (use differentiability almost everywhere in local convex graph charts). If their normal set is finite, all boundary points lie on the finite union of corresponding supporting hyperplanes by closure. Their supporting halfspaces then cut out exactly \(K\): the segment from a fixed interior point to any point outside \(K\) continues past its first boundary point and violates at least one of the finite supports active there. So the preceding construction gives arbitrarily large witness numbers for any **fixed nonpolyhedral guard**.
+
+If \(K\) is a polytope with \(f\) facets, the normals of its \(f\) facet interiors are distinct, giving the lower construction with \(s=f\). Conversely, let \(w_1,\dots,w_f\) be those outward normals and choose the \(f\) inner targets \(\varepsilon w_i\). For every contained translate \(Q\), the origin lies outside \(Q\). That translate is the intersection of its \(f\) outward facet halfspaces, so at least one has \(h_Q(w_i)<0\) and the associated target is invisible by §1. Thus for every sufficiently small inner radius the exact witness number is \(f\), and for all radii where a translate fits the witness number is at most \(f\). The uniform annular witness number for a fixed guard is therefore exactly its facet count if polytopal, and infinite otherwise. This is a classification **within this annular class**, not a finite result for polytopal guards in arbitrary galleries.
+
+The small-hole mechanism also applies when the inner ball is replaced by a small homothet of any smooth convex obstacle containing zero in its interior. Use a supporting halfspace separating a target from the open obstacle (at the nearest obstacle point for an exterior target); the required support heights are uniformly \(O(\varepsilon)\). Translate the candidates a suitably larger fixed multiple of \(\varepsilon\) in the same directions. The polytopal upper bound uses inner boundary points with the corresponding facet normals, for which a strictly inward initial segment enters the smooth obstacle.
