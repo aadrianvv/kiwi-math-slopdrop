@@ -3282,3 +3282,5 @@
 - **Lower-moderate tree-inversion coefficients (Foatafest companion).** Relative lattice asymptotics throughout n≪k≪n^{3/2} close the gap between the linear-scale proof and the known central Airy local limit. Together with the upper and near-maximal manuscripts the regimes cover the coefficient range. [Proof](combinatorics/stanley-tree-inversion-all-lower-moderate-coefficients.md)
 
 - **Grünbaum–Kelly / CFG G2 (sharp Cantor example, not classification).** A spherical Cantor set gives every pin the full chord-distance interval [0,2] at Hausdorff and upper box dimension one, the minimum possible. [Proof](geometry/grunbaum-kelly-metrically-homogeneous-cantor-dimension-one.md)
+
+- **Tancer (2008), 3-COLLAPSIBILITY.** NP-complete already for complexes of dimension at most four, filling the missing case for Wegner’s bounded-face-size collapse-to-empty problem. [Proof](combinatorics/tancer-three-collapsibility-complexity.md)
