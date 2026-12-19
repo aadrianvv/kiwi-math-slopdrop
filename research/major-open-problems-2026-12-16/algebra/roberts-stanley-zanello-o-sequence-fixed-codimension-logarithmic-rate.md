@@ -1,0 +1,17 @@
+# The length census at fixed or growing embedding dimension
+
+Companion to [the length-\(n\) \(O\)-sequence count](roberts-stanley-zanello-o-sequence-count-sharp-logarithmic-asymptotic.md). Write \(L_r(n)\) for the number of numerical Artinian \(O\)-sequences of total mass \(n\) whose degree-one entry is exactly \(r\).
+
+**Theorem.** Uniformly for integers \(r\ge3\) as \(N=n-r\to\infty\),
+\[
+ \log L_r(n)\sim\pi\sqrt{n-r}.
+\]
+In particular every fixed embedding dimension at least three has the same logarithmic rate constant as the unrestricted count. The binary exception is classical: \(L_2(n)=q(n)-1\), where \(q(n)\) is the distinct-part partition number, so \(\log L_2(n)\sim\pi\sqrt{n/3}\). In embedding dimension one there is just one vector for each \(n\ge2\).
+
+**Upper bound.** Apply §§1–3 of the main enumeration proof with budget \(N\) outside the fixed degree-one entry. If \(h_i\ge\binom{i+2}{2}\), the Macaulay comparison forces \(\sum_{j=2}^i h_j\ge\binom{i+3}{3}-4\). Thus the same late slope description holds for \(i\ge m_0'=\lceil(6(N+4))^{1/3}\rceil\). Use \(m=\lceil N^{5/12}\rceil\); the number of prefixes, omitting the fixed degree-one entry, is at most \((N+1)^m\). All endpoints are at most \(N+2\), since each positive index at least two costs one unit of the remaining budget. The maximum slope after \(m\) is at most \(m_0'\), so the baseline estimate and partition telescope from the main proof give the same \(o(\sqrt N)\) overhead and exponent with the factor \(q^{-N}\). All estimates are independent of \(r\).
+
+**Lower bound.** The weighted-count lower family in §4 of the main proof may take the fixed prefix length \(m\ge\max\{2,K+1\}\), where \(K\) is the fixed number of plateaus. Its prefix is \(h_j=\binom{j+2}{2}\) below \(m\), hence \(h_1=3\). Consequently the weighted partition function restricted to \(h_1=3\) has the same sharp limit \(C/\beta\) for its logarithm as the full function: the lower construction has that restriction, and the full count supplies the upper bound. The monotone coefficient extraction in §4 still applies, now by appending one final entry \(1\), an injective map preserving embedding dimension. It yields \(\log L_3(s)\sim\pi\sqrt s\). Raising only \(h_1\) from \(3\) to \(r\ge3\) keeps the Macaulay conditions valid and injects \(L_3(N+3)\) into \(L_r(N+r)\). This yields the uniform lower bound.
+
+**Binary and priority.** [Enkosky–Stone 2014, Theorem 3.8](https://arxiv.org/pdf/1308.4945#page=7) identify the count in embedding dimension at most two with \(q(n)\); remove the unique dimension-one vector. Equivalently, a binary vector begins \(1,2,\ldots,j\), \(j\ge2\), and is then a partition into parts at most \(j\), contributing \(q^{j(j+1)/2}/(q;q)_j\) in the usual formal variable \(q\). Summing is Euler's distinct-part product with its \(j=0,1\) terms removed. [Cioffi–Guida, *Counting finite O-sequences of a given multiplicity* (2026)](https://doi.org/10.1007/s00200-026-00746-5) study these length counts and refined finite recurrences; their Remark 2.7 credits Stanley–Zanello for the stronger prior asymptotic upper bound. The claim here is just the uniform logarithmic rate for the fixed-degree-one fibers, not a new binary enumeration or a statement about their typical shapes.
+
+[Related 2026 work of Cioffi–Guida–Pirozzi](https://arxiv.org/abs/2604.10354) studies successive ratios in a Cesàro sense and finite numerical growth. No conclusion about convergence of the individual successive ratios is needed here.
