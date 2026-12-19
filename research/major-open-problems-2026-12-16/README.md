@@ -3308,3 +3308,5 @@
 - **Jeffs (2021), convex-union representability.** Decidable in all dimensions and existential-real complete for each fixed dimension at least two, even hardness on cones of that dimension. The prior planar decision consequence and unbounded-complexity polytopal representation are credited. [Proof](combinatorics/jeffs-convex-union-representability-decision.md)
 
 - **Exact sharp bounds for rational polyhedral wavelet step masks.** Finite Bessel and frame tests for every scalar integer dilation, in every dimension; sharp bounds for Bessel masks are finite matrix inequalities. The exact symmetric case and earlier scalar pivot method are credited. [Proof](analysis/bownik-rational-step-wavelet-frame-exact-bounds.md)
+
+- **Exact hypercube averaging cutoff profiles (companion).** Determines both distances within the known Caputo–Quattropani–Sau cutoff window and the leading centered averaging-noise square; the existence and location of cutoff are prior. [Proof](probability/caputo-quattropani-sau-averaging-hypercube-cutoff-profiles.md)
