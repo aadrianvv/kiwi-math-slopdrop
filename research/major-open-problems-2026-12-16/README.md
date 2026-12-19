@@ -3348,3 +3348,5 @@
 - **Goebel’s weakly compact minimal-invariant-set question (1998).** A fixed-point-free nonexpansive map of one weakly compact convex diameter-one set has minimal invariant sets of arbitrarily small diameter. This answers Question 1, not the supremum-over-maps Question 2. [Proof](analysis/goebel-minimal-invariant-diameters-vanish-without-fixed-point.md)
 
 - **Cameron’s noncommuting-pair classification (Problem 31, by 2004).** Classifies all finite groups whose automorphisms are transitive on ordered noncommuting pairs, beyond the known two-generator and quaternion branches. The class-two families have exterior or symplectic commutator maps, with explicit central lifts. [Proof](algebra/cameron-arc-transitive-noncommuting-groups-classification.md)
+
+- **Benjamini–Gurel-Gurevich–Lyons trace resistance rate (2007).** No universal divergent chronological rate exists over transient locally finite networks, even unweighted trees. Bounded-degree simple random walks have a universal logarithmic limsup; the squared-log rate in that class is not claimed. [Proof](probability/benjamini-gurel-gurevich-lyons-trace-resistance-chronological-rates.md)
