@@ -1,15 +1,15 @@
-# Few induced types are impossible in sparse or co-sparse regular graphs
+# Few induced types: a sharp four-vertex bound and exclusion for sparse regular graphs
 
 [Cameron's Problem 103](https://cameroncounts.github.io/web/QM/oldprob.html) and [the author's original MathOverflow question and clarification, 5 August 2011](https://mathoverflow.net/questions/72161/graphs-with-few-induced-subgraphs) ask which graphs on \(n\) vertices have at most \(i\) induced isomorphism types on \(i\) vertices, for some \(4\le i<n/2\). The graph and its complement should be connected and nonbipartite, and the author additionally asks for vertex- and edge-transitivity. Write \(p_i(G)\) for the number of such types, with no multiplicities or vertex labels.
 
-**Results.** In the stated connected, co-connected, nonbipartite and co-nonbipartite setting, vertex-transitivity alone implies \(p_4(G)\ge5\) whenever \(n\ge9\). This is sharp, by odd cycles. Moreover set \(L=1+\lceil\log_2 n\rceil\) and \(k=L(L+1)/2\). Suppose one of \(G,\overline G\) is connected and \(d\)-regular, \(2k\le n\), and
+**Results.** If \(G\) on \(n\ge9\) vertices and its complement are both connected and nonbipartite, then \(p_4(G)\ge5\), with no regularity or transitivity hypothesis. The bound is sharp, by odd cycles. Thus no graph satisfies Cameron's first nontrivial size \(i=4<n/2\), even without the transitivity assumptions added later. Moreover set \(L=1+\lceil\log_2 n\rceil\) and \(k=L(L+1)/2\). Suppose one of \(G,\overline G\) is connected and \(d\)-regular, \(2k\le n\), and
 \[
  k(d+1)<n/3\quad\text{if }d\ge2L,\qquad
  [(L-1)d+1]\,k(d+1)<n\quad\text{if }d<2L .                          \tag{1}
 \]
 Then \(p_i(G)>i\) for **every** \(4\le i<n/2\), without transitivity or nonbipartiteness. In particular in the connected, co-connected regular case this holds throughout \(d=\min\{\deg G,\deg\overline G\}\le c n/(\log n)^2\) for an absolute \(c>0\) and all large \(n\). The unrestricted dense range for \(i>4\) is not settled here.
 
-## 1. All transitive graphs at four vertices
+## 1. The four-vertex threshold without transitivity
 
 Every connected, co-connected graph with more than one vertex contains an induced \(P_4\). For an elementary argument, assume contrariwise and delete a vertex \(x\) whose deletion keeps the graph connected, by taking a leaf of a spanning tree. By induction the complement of the remaining graph has at least two components. If the full complement is connected, \(x\) has a complement-neighbor in each component. But \(x\) also has a graph-neighbor in at least one component. Within that complement component choose an edge \(yz\) across the partition into complement-neighbors and complement-nonneighbors of \(x\), with \(y\) a neighbor. Taking a complement-neighbor \(w\) of \(x\) in another component gives the induced complement path \(w,x,y,z\), whose complement is again \(P_4\). The two-vertex base is immediate.
 
@@ -17,19 +17,13 @@ Every connected, co-connected graph with more than one vertex contains an induce
 
 **If both sides have triangles**, there are three disjoint categories of four-vertex types: those containing a triangle, those containing an independent triple, and the rest, including \(P_4\). If there were at most four types altogether, one of the first two categories would contain exactly one type. Complement if necessary so this is the triangle category. Thus every vertex outside any triangle has exactly the same number \(b\) of neighbors on that triangle: its extension is the unique triangle-containing four-vertex type, determined by its edge count \(3+b\). Values \(b=0,3\) violate connectivity of one side. For \(b=2\), fix a triangle with vertices \(a,b',c\) and partition vertices by their unique nonneighbor in that triple, placing each of \(a,b',c\) into its own part. Two outside vertices in the same part cannot be adjacent: together with the other two triangle vertices they would give \(K_4\), forbidden. Two vertices in different parts are adjacent: if \(x\) misses \(a\), \(y\) misses \(b'\), and \(xy\) were not an edge, then \(y\) has exactly one neighbor on the triangle \(x,b',c\); when one point is an original triangle vertex the adjacency is by definition. Hence the graph is complete tripartite, contrary to connected complement.
 
-So \(b=1\); in particular there are no diamonds and different triangles cannot share an edge. By vertex-transitivity all vertices are in the same positive number \(t\) of triangles. If \(t\ge2\), two triangles through the same vertex produce an induced \(2K_2\) on their four other vertices, because each outside vertex attaches only to the common vertex of the other triangle. For a nonadjacent pair \(x,y\), the vertex \(y\) is adjacent to one point on each of two triangles through \(x\). Those points are distinct, and they are not adjacent since otherwise their common edge lies on two triangles, one with \(x\) and one with \(y\). They give a four-cycle with \(x,y\). We now have \(P_4,C_4,2K_2\), one triangle type and at least one independent-triple type, a contradiction.
+So \(b=1\): every outside vertex has exactly one neighbor in any given triangle. In particular there are no diamonds, and two different triangles cannot share an edge.
 
-If \(t=1\), the vertices partition into triangles, and edges between any two triangles form a perfect matching. Take three triangles \(A,B,C\), available since \(n\ge9\). Label their vertices by \(0,1,2\) so \(A_i\) joins \(B_i\) and \(C_i\). The matching from \(B\) to \(C\) is a cyclic permutation since it has no fixed point (a fixed point gives an extra triangle). Relabel so \(B_i\) joins \(C_{i+1}\) modulo \(3\). The following table gives five different four-vertex types:
-\[
-\begin{array}{c|l}
-\text{paw}& A_0,A_1,A_2,B_0\\
-\text{claw}& A_0,A_1,B_0,C_0\\
-P_4& A_0,A_1,B_0,B_2\\
-C_4& A_0,A_1,B_0,B_1\\
-P_3\sqcup K_1& A_0,A_1,B_0,C_2 .
-\end{array}
-\]
-This is the final contradiction. Odd cycles of length at least nine are vertex- and edge-transitive and meet the hypotheses; their displayed five linear forests are all four-vertex types, proving sharpness; the original MathOverflow thread already notes the five types for the nine-cycle.
+If two triangles share a vertex \(x\), their other four vertices induce \(2K_2\), because attaching to \(x\) precludes any other adjacency across the triangles. The vertex \(x\) is not universal, since the complement is connected. A nonneighbor \(y\) therefore has one neighbor among the other two vertices of each triangle. These two neighbors are distinct and nonadjacent (an edge would create two triangles sharing it, with \(x\) and \(y\)). Together with \(x,y\) they induce \(C_4\). We have \(P_4,C_4,2K_2\), one triangle-containing type and at least one independent-triple type, a contradiction.
+
+If no triangles share vertices, fix one triangle with anchors \(a,b,c\). Partition all outside vertices by their unique neighbor on this triangle. Each group is independent, or an internal edge would create another triangle sharing its anchor. One group, say the one anchored at \(a\), contains at least two vertices \(x,y\), since \(n-3\ge6\). The vertices \(a,x,y,b\) induce a claw, and \(x,y,b,c\) induce one edge and two isolates. If some two outside vertices \(z,w\) of different groups are adjacent, they and their two anchors induce \(C_4\), as each outside vertex misses the other's anchor. Otherwise there are no cross-group edges. There must be at least two nonempty groups, because if all outside vertices were in one group its anchor would be universal. A vertex \(z\) of another group and \(a,x,y\) now induce \(P_3\) and an isolate. In either case we have at least five types: the paw, \(P_4\), the claw, the single edge with two isolates, and the just constructed type.
+
+This concludes the proof. Odd cycles of length at least nine have exactly the five four-vertex linear forests as induced types and satisfy both connectivity and nonbipartiteness conditions. Their counterpart \(C_7\) meets the conditions but lacks four mutually independent vertices and has just four types. The five-type count for the nine-cycle was already noted in the original discussion.
 
 ## 2. All sizes in the sparse or co-sparse range
 
