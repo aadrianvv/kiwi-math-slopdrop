@@ -3292,3 +3292,5 @@
 - **Atlas stationary spectral transition (companion).** A positive L² spectral gap at every strict tilt, quantitative bounds, and zero spectral gap at the admitted zero-tilt endpoint. Qualitative reversibility and attraction are separated from the new estimate. [Proof](probability/banerjee-budhiraja-atlas-positive-tilt-spectral-gap.md)
 
 - **Bezdek–Bezdek (1989), discrete Dido equality.** Classifies the maximizers among all pointwise-connected prescribed-length segment arrangements, including crossings. The sharp value and continuum semicircle theorem are prior. [Proof](geometry/bezdek-discrete-dido-pointwise-equality.md)
+
+- **Eggleston minimum-width equality (1957/58).** Extends unique equilateral-tripod equality from polygonal hulls to every compact connected finite-length planar set. Sharp value and polygonal equality are prior; a quantitative finite-hull reduction is new. [Proof](geometry/eggleston-minimal-width-continuum-rigidity.md)
