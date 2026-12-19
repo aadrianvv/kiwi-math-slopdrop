@@ -3236,3 +3236,5 @@
 - **Björner stretched-exponential deficit (same project).** The uniform nonnegative-tree minimum is at least (2/n)(1−C exp(−c√n)), though strictly below 2/n. The determinant argument gives the same relative deficit bound for the baseline projection-DPP class; no matching deficit or finite optimizer asserted. [Proof](combinatorics/bjorner-spanning-trees-stretched-exponential-deficit.md)
 
 - **Exact staggered block Toeplitz crossover.** An all-size Chebyshev determinant gives the segment/ellipse spectrum and moving-angle critical window for a real open-section family with fixed characteristic Laurent polynomial. Delvaux’s earlier same-polynomial nonuniqueness and the scalar terminal-link mechanism are credited. [Proof](analysis/giandinoto-staggered-block-toeplitz-isospectral-symbols.md)
+
+- **Kandić–Šivic’s one-power-compact factor question.** A positive commutator is itself in the Jacobson radical if either positive factor is power compact, over real or complex Banach lattices. The question only asked that some power be radical. [Proof](analysis/kandic-sivic-one-power-compact-positive-commutator-radical.md)
