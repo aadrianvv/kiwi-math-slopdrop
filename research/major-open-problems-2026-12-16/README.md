@@ -3336,3 +3336,5 @@
 - **Eremenko’s positive-zero pentagon uniqueness.** For the corrected cubic-oscillator equation, the nonconstant entire solution with only positive zeros is unique up to positive dilation; the zeros are simple. The printed reversed sign and unrestricted equation are treated separately, and the known oscillator example and order are prior. [Proof](analysis/eremenko-pentagon-positive-zero-uniqueness.md)
 
 - **Penrose continuum AB percolation threshold.** The upper power drops from 2d to (d+1)/2 in every fixed d≥2 by using lens volume and uniform conditional thinning. The logarithmic lower bound is not matched. [Proof](probability/penrose-continuum-ab-lens-threshold-upper-bound.md)
+
+- **Eggleston’s three-dimensional Valentine-convex sum problem (1982).** Two star-shaped compact 3-convex rational polyhedral unions in three dimensions have a Minkowski sum that is not 5-convex; the universal bound six is sharp. This concerns two possibly different sets. [Proof and exact certificate](geometry/eggleston-valentine-three-dimensional-vector-sum-counterexample.md)
