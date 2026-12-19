@@ -3280,3 +3280,5 @@
 - **Bollobás–Brightwell random-order width limit (1995).** The scaled width converges to a positive finite constant when np→∞ and p log n→0, without a numerical evaluation of the constant. [Proof](probability/bollobas-brightwell-random-graph-order-width-limit.md)
 
 - **Lower-moderate tree-inversion coefficients (Foatafest companion).** Relative lattice asymptotics throughout n≪k≪n^{3/2} close the gap between the linear-scale proof and the known central Airy local limit. Together with the upper and near-maximal manuscripts the regimes cover the coefficient range. [Proof](combinatorics/stanley-tree-inversion-all-lower-moderate-coefficients.md)
+
+- **Grünbaum–Kelly / CFG G2 (sharp Cantor example, not classification).** A spherical Cantor set gives every pin the full chord-distance interval [0,2] at Hausdorff and upper box dimension one, the minimum possible. [Proof](geometry/grunbaum-kelly-metrically-homogeneous-cantor-dimension-one.md)
