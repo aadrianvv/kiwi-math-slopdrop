@@ -3555,3 +3555,5 @@
 - **Generic local rigidity from central-section boundary area.** For an open dense set of centrally symmetric smooth positively curved bodies, the area data in any fixed section dimension determine nearby profiles, even after averaging within hyperplanes. The global Gardner problem remains open. [Proof](geometry/gardner-central-section-perimeters-generic-local-rigidity.md)
 
 - **Sharp range of closed bounded-degree random walks.** The short-length phase has worst-case expected range of order max{ℓ^(1/5), √(ℓ/log n)} throughout the Sauerwald–Sun–Vagnozzi comparison horizon. Cubic examples attain it, and regular graphs of every fixed degree at least three disprove the proposed better-than-1/5 lower exponent. [Proof](probability/sauerwald-sun-vagnozzi-closed-walk-support-sharp-phase.md)
+
+- **WQO dense oriented structures have bounded twin-width.** Ordinary induced WQO implies bounded twin-width and exponential profile for tournaments, their fixed binary expansions, and fixed binary signatures with a named bounded-independence oriented relation. No auxiliary order is imposed on the embeddings. [Proof](logic/wqo-dense-oriented-binary-twin-width.md)
