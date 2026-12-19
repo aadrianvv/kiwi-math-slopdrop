@@ -1,0 +1,53 @@
+# The complete count for noncentered orthogonal lifts of plane ellipses
+
+This companion to the [quadric-cone classification](klee-wagon-spherical-ellipses-equichordal-classification.md) covers the literal wide reading of [Klee–Wagon (1991), Problem 2.2, pp. 81–82](https://djvu.online/file/oV2vSMK3bRPf8), whose definition of a spherical ellipse by orthogonal projection does not expressly center the projected ellipse. The known [Spaltenstein family](https://doi.org/10.2307/2322994) and all other centered cases are treated in the main manuscript.
+
+Let \(E\) be a closed ellipse contained in the open unit disk of the equatorial plane, with distinct semiaxes \(0<B<A<1\) and nonzero center \(c\). Let \(K\) be its upper lift to the unit sphere. Then **\(K\) has no equichordal point unless it is a geodesic disk, in which case it has exactly one**. The disk condition is equivalently
+\[
+ c\ \text{parallel to the minor axis},\qquad
+ B>A^2,\qquad |c|^2=(1-A^2)(1-B^2/A^2).
+\]
+Here the chord through an interior \(p\) means its connected arc through \(p\) between the first boundary hits on the two sides. All such arcs have length \(<\pi\) since \(K\) lies in the open hemisphere. The nonexistence proof does not need to assume other parts of a great circle miss \(K\). Targeted searches located no exact prior for these noncentered lifts.
+
+## 1. The complex lift and the circle exception
+
+Write \(F(x)=(x_h-c)^{\mathsf T}M(x_h-c)-1=x^{\mathsf T}Qx+\ell\cdot x+c_0\), where \(x_h\) is the horizontal projection, \(M\) is positive definite with eigenvalues \(A^{-2},B^{-2}\), \(Q=\operatorname{diag}(M,0)\) and \(\ell=(-2Mc,0)\). The projective complex sphere \(X_1^2+X_2^2+X_3^2=T^2\) projects two-to-one to \([X_1:X_2:T]\), with branch conic the unit circle. The projective lift \(C\) is its inverse image of the projective boundary conic of \(E\).
+
+The two plane conics have no real intersection (the ellipse is strictly inside the disk) and no intersection at infinity (distinct axes exclude \([1:\pm i:0]\)). Their four complex intersections, counted with multiplicity, thus are either four distinct points or two conjugate double points. In the first case \(C\) is a smooth irreducible double cover: locally transverse intersection with the branch locus gives the usual simple cover \(z^2=u\), and such a simple branch rules out a split. In the second case the two double points lie on a real line. The restriction of \(T^2-X_1^2-X_2^2\) to the plane conic is therefore a scalar times the square of this line form, since the divisor of the ratio is zero and the conic is projective. The scalar is positive by evaluation at a real ellipse point. On the real upper boundary \(z\) equals a real affine form, strictly positive by the open disk assumption and continuity. This is the entire small circle cut by that affine plane: substituting the form for \(z\) recovers the ellipse equation up to a nonzero factor. The region \(K\) is the small geodesic disk it encloses in the open hemisphere. Its unique center follows from the circular case of the main result.
+
+For the explicit parameter condition, a small circle of radius \(r<\pi/2\) about unit direction \(n=(n_h,n_z)\), \(n_z>0\), has Euclidean center \((\cos r)n\) and plane radius \(\sin r\). Its projected semiaxes are \(A=\sin r\) perpendicular to \(n_h\), and \(B=n_z\sin r\) parallel to \(n_h\); its center is \(c=(\cos r)n_h\). The minimum height on the circle is \((\cos r)n_z-(\sin r)|n_h|\), positive exactly when \(n_z>\sin r\). These identities give the claimed three conditions and conversely construct the disk from them.
+
+## 2. A nonsplit direction cover rules out a constant chord
+
+Assume \(C\) irreducible, and fix \(p\in\operatorname{int}K\), so \(F(p)<0\) and \(p_z>0\). Adjoin \(y\) with \(y^2=1-(p\cdot x)^2\) to its complex function field. If the extension is nonsplit, the resulting curve is irreducible. On its open set \(y\ne0\) use the equivalent coordinates
+\[
+ v=\frac{x-(p\cdot x)p}{y},\qquad t=p\cdot x+i y,\qquad
+ x=\frac{t+t^{-1}}2p+\frac{t-t^{-1}}{2i}v,\qquad v\cdot v=1,\quad v\perp p .
+\]
+This is an algebraic isomorphism on the indicated affine open sets (\(t\ne0,\pm1\)); its inverse reads off \(p\cdot x,y\) from \(t,t^{-1}\). At a generic \(v\) the equation \(P_v(t)=t^2F(x(v,t))=0\) has degree four and nonzero constant coefficient, since its outside coefficients are \((p\mp i v)^{\mathsf T}Q(p\mp i v)/4\). Neither is identically zero: real and imaginary parts on the real circle would give \(p^{\mathsf T}Qv=0\) and \(p^{\mathsf T}Qp=v^{\mathsf T}Qv\) for every \(v\), making \(Q\) scalar. The roots other than \(t=\pm1\) are generically simple. The coordinate map parametrizes the sphere away from these poles, and projection to the direction \(v\) on the irreducible lift is nonconstant because there are boundary hits for every real direction. In characteristic zero this projection is generically separable, so its general fibers there are simple. There is no root \(t=1\). There is a root \(t=-1\) precisely if \(F(-p)=0\), in which case it is generically simple. Indeed the horizontal projection at \(-p\) is a local diffeomorphism and the ellipse smooth, so the tangential derivative of \(F\) is nonzero there, and \(\partial_t x(-1)=v/i\).
+
+If \(p\) sees constant chord length \(L\in(0,\pi)\), for every real direction \(v\) the positive and negative first hits have signed angles \(\theta_+(v),\theta_-(v)\) about \(p\) with \(\theta_+-\theta_-=L\), each strictly between \(-\pi\) and \(\pi\) and neither zero. Thus their coordinates satisfy \(t_-=\omega t_+\), \(\omega=e^{-iL}\). The irreducible curve in \((v,t)\), closed in the ambient \(v\)-circle times \(\mathbb C^\times\), consequently meets its rotated image in infinitely many points, one per real direction. Two distinct irreducible algebraic curves cannot have infinite intersection, so the rotation preserves this curve. On a generic fiber it acts freely with every cycle of size \(\operatorname{ord}(\omega)\), which divides the number of roots different from the excluded poles. If \(F(-p)\ne0\), that number is four; hence the rotation has order four, and its square shows \(x\mapsto-x\) preserves the complex curve \(C\). Project to the equatorial plane to get \(E=-E\), contrary to \(c\ne0\).
+
+If \(F(-p)=0\), the fiber has three nonexceptional roots, so the rotation has order three. Then \(P_v(t)=(t+1)(a(v)t^3+b(v))\) for generic \(v\). Equality of its \(t^4\) and \(t^3\) coefficients gives \((p-i v)^{\mathsf T}Q(p-i v)/4=\ell\cdot(p-i v)/2\); for real \(v\) the imaginary parts give \(v^{\mathsf T}Qp=\ell\cdot v\). The horizontal-to-tangent projection is invertible since \(p_z>0\), so \(p_h=-2c\). Then \(F(-p)=0\) gives \(c^{\mathsf T}Mc=1\), while \(F(p)=9c^{\mathsf T}Mc-1=8>0\), impossible.
+
+## 3. The split direction cover and the focal exception
+
+It remains to consider \(1-(p\cdot x)^2\) a square in the function field of \(C\). Then its divisor has all orders even. Choose a real orthonormal basis \(u,v\) of \(p^\perp\), set \(w=u+i v\), and write \(P\) for the orthogonal projection onto \(p^\perp\), \(Q_T\) for the compression of \(Q\) there, and \(V_\pm=P(M(\pm p_h-c),0)\). The tangent planes to the projective sphere at \(\pm p\) factor into their two null lines \(\pm p+\lambda w\) and \(\pm p+\lambda\bar w\). On the first line \(F\) restricts to
+\[
+ F(\pm p)+2(V_\pm\cdot w)\lambda+ H\lambda^2,\qquad H=w^{\mathsf T}Qw .
+\]
+At a finite simple intersection other than \(\pm p\) the divisor of \(1-(p\cdot x)^2\) is odd: only one of the tangent-plane factors \(T\pm p\cdot X\) and only one line in that factor passes through it. Such a point is therefore impossible.
+
+First suppose \(H=0\). If \(V_+\ne0\) there is a finite simple root other than \(p\), since a nonzero real tangent vector has nonzero dot product with \(w\). Otherwise \(V_-=0\) too would imply \(p_h=c=-p_h\), contrary to \(c\ne0\). So \(V_-\ne0\), and either \(F(-p)\ne0\) produces a finite simple root other than \(-p\), or \(F(-p)=0\). In the latter case the common point at infinity \([w:0]\) has intersection order two with the \(p\)-line (its restriction is the nonzero constant \(F(p)\) in the affine chart) and order one with the \(-p\)-line (a nonconstant affine linear restriction). Neither of the conjugate lines passes through \([w:0]\). Local intersection multiplicities are the orders of the line equations on the smooth curve \(C\). Thus the numerator \((T-p\cdot X)(T+p\cdot X)\) has order three there, and division by \(T^2\) does not change parity. This also contradicts a square.
+
+Now \(H\ne0\), so intersections of these lines with \(C\) are all finite. If \(F(-p)=0\), smoothness there gives \(V_-\ne0\) and the quadratic on the \(-p\)-line has a second, simple, nonzero root, again impossible. Otherwise both quadratics must have double roots. Their discriminants give
+\[
+ w^{\mathsf T}\left(Q_T-\frac{V_\pm V_\pm^{\mathsf T}}{F(\pm p)}\right)w=0.
+\]
+A real symmetric two-by-two matrix with zero value at \(u+i v\) is scalar. The map from the horizontal plane to \(p^\perp\) given by \(P\) is invertible, and writing \(Q_T=(P|_h) M(P|_h)^{\mathsf T}\) yields
+\[
+ V_\pm^{\mathsf T}Q_T^{-1}V_\pm=(\pm p_h-c)^{\mathsf T}M(\pm p_h-c)=F(\pm p)+1.
+\]
+For \(F(-p)>0\) the corresponding matrix is indefinite, by conjugating by \(Q_T^{-1/2}\): one eigenvalue is \(1\), the other is \(-1/F(-p)\). Thus \(F(-p)<0\). Both scalar matrices are now positive rank-one updates of the same positive \(Q_T\). Since \(H\ne0\), \(Q_T\) has distinct eigenvalues, and both updates must fill the gap on its smaller eigendirection. In particular \(V_+,V_-\) are nonzero and parallel and the normalized two rank-one corrections are equal. Hence \(p_h=\tau c\); plugging in \(F(\pm p)=(\pm\tau-1)^2c^{\mathsf T}Mc-1\) makes that equality imply \((\tau-1)^2=(\tau+1)^2\), i.e. \(p_h=0\).
+
+At the north pole \(Q_T=M\). The same scalar equation becomes \(M+(Mc)(Mc)^{\mathsf T}/(1-c^{\mathsf T}Mc)=\kappa I\); it puts \(c\) in the \(A^{-2}\) eigendirection and gives \(|c|^2=A^2-B^2\). Thus the projected equatorial origin is an ordinary focus of \(E\). Choose its major-axis direction toward \(c\), and set \(e=|c|/A>0\), \(d=B^2/A\). The planar focal-distance identity gives the opposite radial distances \(d/(1-e\cos\theta)\) and \(d/(1+e\cos\theta)\). The upper lift at the north pole sends radial distance \(\rho\) to angular distance \(\arcsin\rho\). Both reciprocals here exceed one. The function \(x\mapsto\arcsin(1/x)\) on \(x>1\) is strictly convex, with second derivative \((2x^2-1)/(x^2(x^2-1)^{3/2})\). The sum of the two arc lengths is therefore strictly larger for \(\cos\theta\ne0\) than for \(\cos\theta=0\), excluding this last candidate.
