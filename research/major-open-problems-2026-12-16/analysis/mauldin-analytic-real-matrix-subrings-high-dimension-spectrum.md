@@ -1,0 +1,53 @@
+# The high Hausdorff-dimension spectrum of analytic real matrix subrings
+
+Let \(\mathcal D_n\) be the set of Hausdorff dimensions of analytic subrings of \(M_n(\mathbb R)\), in the descriptive-set-theoretic sense: the underlying set is a continuous image of a Polish space (with the empty-set convention immaterial). There is no assumption that a ring is closed, discrete, or a real vector space. Set
+\[
+ L_n=n^2-2n,\qquad T_n=n^2-3n+9 .
+\]
+For every \(n\ge8\),
+\[
+ \mathcal D_n\cap[T_n,n^2]=
+ \{T_n\}\ \cup\
+ \bigl([L_n,L_n+1]\cap[T_n,n^2]\bigr)\ \cup\
+ \{L_n+2,L_n+3,L_n+4,n^2-n,n^2-n+1,n^2\}.                 \tag{1}
+\]
+The entire interval \([L_n,L_n+1]\) is attained, including its part below \(T_n\) when \(n=8\). Every value asserted attained is realized by a unital Borel subring. In particular the supremum of noninteger possible dimensions is exactly \((n-1)^2\); for \(n\ge10\) there is also a gap of length \(n-9\) just below the top fractional interval. We do not classify dimensions below this window.
+
+**Historical scope.** [Mauldin (2013), Problem 4.6, author PDF p. 6](https://sites.math.unt.edu/~mauldin/papers/no153.pdf#page=6) explicitly asks about \(2\times2\) real matrices, then invites consideration in a more general context. The exact \(2\times2\) Borel and analytic spectrum \([0,1]\cup\{2,3,4\}\) is due to [Cinna Davis, 11 December 2026](https://itsdavis.com/solved-conjectures/results/mauldin-matrix-subrings/proof/) and is an input here, not a new solution to the literal \(2\times2\) question. The new statement is (1) in arbitrary sufficiently large matrix sizes. [He (2019), Theorem 2](https://arxiv.org/pdf/1611.09639#page=3) gives a discretized sum-product estimate in simple real algebras, and [He–de Saxcé (2021), §1.3](https://ems.press/content/serial-article-files/32559#page=4) discuss related dimension consequences; those results do not give this spectrum for subrings of the entire matrix algebra, including its nonsemisimple subalgebras.
+
+## 1. Analytic subrings on a full real matrix block
+
+If \(A\subseteq M_m(\mathbb R)\) is an analytic subring whose real span is the entire matrix algebra, then \(A=M_m(\mathbb R)\) or \(\dim_H A=0\). To see this, put \(Z=\{t:tI_m\in A\}\). It is an analytic real subring (intersect with the closed scalar line, then linearly identify). If \(Z=\mathbb R\), multiplication by every scalar matrix makes \(A\) real-linear, hence equal to its span. Otherwise [Edgar–Miller (2003), Theorem 1 and the analytic extension](https://math.osu.edu/~edgar/preprints/subring/subringpre.pdf) give \(\dim_H Z^j=0\) for every finite Cartesian power \(j\).
+
+By [Formanek (1972), pp. 129–132](https://www.sciencedirect.com/science/article/pii/0021869372900506/pdf), there is a central polynomial with integer coefficients and zero constant term which is not an identity of \(M_m(\mathbb R)\). Taking a nonzero multihomogeneous component and polarizing gives one which is multilinear: components are central by comparison of scalar coefficients in each input, and specializing each polarized block to repeated identical inputs gives a nonzero factorial multiple of the component. All operations use integer coefficients. For \(m=1\), one can just use \(P(X)=X\).
+
+By multilinearity and the spanning hypothesis there is an evaluation on \(A\) with nonzero scalar value. Freeze all but one input at that evaluation. This gives a nonzero real-linear functional \(\ell:M_m(\mathbb R)\to\mathbb R\) taking \(A\) into \(Z\). The functionals \(X\mapsto\ell(bXc)\), \(b,c\in A\), have common kernel zero: if they annihilated a nonzero \(X\), their bilinearity in \(b,c\) would give vanishing for all \(b,c\in M_m(\mathbb R)\), but the span of \(M_m(\mathbb R)X M_m(\mathbb R)\) is the whole simple algebra. Select \(m^2\) linearly independent functionals. Their joint map is an invertible linear map carrying \(A\) into \(Z^{m^2}\), proving the claim.
+
+## 2. A full dominant block splits off inside the ring
+
+Replace \(A\) by \(A+\mathbb Z I_n\) if necessary. This is an analytic unital subring of the same dimension, being a countable union of translates including \(A\). Let \(V\) be its real span. Choose a composition flag of \(\mathbb R^n\) as a \(V\)-module, so that \(V\) is represented by block upper triangular matrices with irreducible real diagonal actions. Suppose a block of size \(m\ge3\) has diagonal image of \(A\) equal to \(M_m(\mathbb R)\), and let \(s=n-m\le2\). We claim
+\[
+                   \dim_H A=m^2+jm+\dim_H B                      \tag{2}
+\]
+for a unital analytic subring \(B\subseteq M_s(\mathbb R)\) and an integer \(0\le j\le s\). If \(s=0\), interpret the tail and its dimension as zero.
+
+For \(s>0\), the joint diagonal projection of \(A\) is a subdirect product \(P\subseteq M_m(\mathbb R)\times S\), where \(S\) is the actual joint image on the other diagonal blocks, a subring of \(M_s(\mathbb R)\). The set \(\{a:(a,0)\in P\}\) is a two-sided ideal of the full \(M_m(\mathbb R)\). If zero, \(P\) would define a surjective ring homomorphism \(S\to M_m(\mathbb R)\). This is impossible by the degree-four standard polynomial \(s_4\): it vanishes on \(M_s(\mathbb R)\) for \(s\le2\), but on the four inputs \(E_{11},E_{12},E_{22},E_{23}\) in \(M_m(\mathbb R)\) only the displayed order gives a nonzero product. For clarity, for two-by-two matrices one may expand \(s_4\) as the alternating sum of the three anticommutators of pairs of commutators. For traceless \(H,K\) their anticommutator equals \(\operatorname{tr}(HK)I_2\); moving the first commutator around the trace then gives the Jacobi identity, hence zero. Thus the ideal is the full block. In particular \((I_m,0)\in P\).
+
+Lift this diagonal idempotent to \(a\in A\). The strictly block upper triangular ideal of the ambient flag algebra is nilpotent, and contains \(a^2-a\). Apply the integer polynomial \(f(t)=3t^2-2t^3\) repeatedly; \(f(t)^2-f(t)=-(t^2-t)^2(3-2t)(2t+1)\), so a finite number of iterations produces an exact idempotent \(e\in A\) with diagonal \((I_m,0)\). Conjugate \(e\) to the indicated block diagonal idempotent while preserving the flag: apply \(e\) to each old basis vector in the distinguished block and \(1-e\) to each other old basis vector. The resulting basis change is upper block unitriangular, hence invertible, and has the asserted effect.
+
+Writing \(q=1-e\), every element of \(A\) splits as a sum of its four products \(eAe,eAq,qAe,qAq\), and any sum of four independently chosen members belongs to \(A\). This is an exact Cartesian product in linear coordinates. The first factor is the full distinguished matrix block and the last is a unital analytic tail ring \(B\) (use the continuous corner map). The second factor is stable under left multiplication by all of \(M_m(\mathbb R)\); the third is stable under right multiplication. Each is a real vector space and has dimension a multiple of \(m\): in the left case the matrix units show that its rows may be filled independently from one fixed row subspace, and the right case is the column version. Because the flag is preserved, row choices in the left module can use only the \(s_+\) coordinates in blocks after the distinguished block, and column choices in the right module only the \(s_-\) coordinates before it. Hence their total dimension is \(jm\) with \(j\le s_++s_-=s\). This proves (2). Here we use the elementary product rule \(\dim_H(\mathbb R^b\times X)=b+\dim_H X\) for nonempty analytic \(X\): covering each bounded \(b\)-cube at the radii of a Hausdorff cover gives the upper bound, and Frostman measures times volume give the lower bound (a singleton fiber suffices at dimension zero).
+
+## 3. Upper restriction and realizations
+
+Let the dimensions of the composition factors of the real flag be \(d_i\), and write \(m=\max_i d_i\). The ambient block triangular algebra has dimension \((n^2+\sum_i d_i^2)/2\). If \(m\le n-3\), the vector \((n-3,3,0,\ldots)\) majorizes the decreasing list \((d_i)\), so this upper bound is at most \(T_n\). Thus a subring of dimension greater than \(T_n\) has one distinguished block with \(m=n-s\), \(0\le s\le2\).
+
+An irreducible real diagonal image is a finite-dimensional simple real algebra on its simple module: its radical is zero since otherwise its nilpotent radical maps the faithful irreducible module onto itself; among its simple factors only one can act faithfully and irreducibly. Artin–Wedderburn and Frobenius then give a full matrix algebra over \(\mathbb R,\mathbb C\), or \(\mathbb H\), acting on its standard module. Its real algebra dimension is \(m^2/\dim_{\mathbb R}\mathbb F\) for that division ring \(\mathbb F\). If the distinguished block is not full real, the total ambient dimension is at most \(m^2/2+ms+s^2=n^2/2+s^2/2\le T_n\). If it is full real but the projected analytic ring is proper, §1 makes the projection zero-dimensional, and the remaining at most \(ms+s^2\) real coordinates give \(\dim_H A\le ms+s^2\le T_n\) by the product rule. Therefore (2) applies above \(T_n\).
+
+* If \(s=0\), only \(n^2\) can occur. If \(s=1\), Edgar–Miller gives \(\dim_H B=0\) or \(1\), so the four candidates are \(L_n+1,L_n+2,n^2-n,n^2-n+1\).
+* If \(s=2\) and \(j\le1\), the dimension is at most \((n-2)^2+(n-2)+4=n^2-3n+6<T_n\). If \(s=2\) and \(j=2\), equation (2) gives \(L_n+\dim_H B\). Davis's exact \(2\times2\) theorem yields the interval \([L_n,L_n+1]\) and the three values \(L_n+2,L_n+3,L_n+4\).
+
+For the converse, use block upper triangular subrings with a full first block and all real off-diagonal entries between the two blocks. Take first block sizes \(n-3,n-2,n-1\) respectively. With first size \(n-3\) and full \(3\times3\) tail we get \(T_n\). With first size \(n-2\), the real diagonal, real triangular and full two-by-two tail rings give \(L_n+2,L_n+3,L_n+4\). For any \(\alpha\in[0,1]\), use a Borel additive subgroup \(G_\alpha\subseteq\mathbb R\) of dimension \(\alpha\), as in [Erdős–Volkmann (1966), pp. 203–208](https://www.renyi.hu/~p_erdos/1966-02.pdf), and the tail ring
+\[
+ \left\{\begin{pmatrix}a&g\\0&b\end{pmatrix}:a,b\in\mathbb Z,\ g\in G_\alpha\right\}.
+\]
+It is a countable union of dimension-\(\alpha\) translates and is closed under integer linear combinations in the off-diagonal slot under multiplication. This gives \(L_n+\alpha\). With first size \(n-1\), the one-by-one tail \(\mathbb Z\) or \(\mathbb R\) gives \(n^2-n\) or \(n^2-n+1\). Finally the whole ring gives \(n^2\). These are all Borel and contain the identity.
