@@ -3312,3 +3312,5 @@
 - **Exact hypercube averaging cutoff profiles (companion).** Determines both distances within the known Caputo–Quattropani–Sau cutoff window and the leading centered averaging-noise square; the existence and location of cutoff are prior. [Proof](probability/caputo-quattropani-sau-averaging-hypercube-cutoff-profiles.md)
 
 - **Behrndt’s indefinite Sturm–Liouville conjecture (2006).** An even bounded continuous potential has infinitely many negative definite eigenvalues accumulating at zero, yet the entire indefinite spectrum is real. Both half-line essential spectra have the common nonisolated endpoint where property (P) fails. No decay at infinity is asserted. [Proof](analysis/behrndt-indefinite-sturm-liouville-real-spectrum.md)
+
+- **Lavine (2009), monotonicity of convex-potential eigenstate means.** False already for an analytic symmetric strictly convex quadratic; gives the exact quadratic eventual threshold and a regularity boundary for the general noncritical sign rule. Not the separate fundamental-gap question. [Proof](analysis/lavine-convex-potential-eigenstate-means.md)
