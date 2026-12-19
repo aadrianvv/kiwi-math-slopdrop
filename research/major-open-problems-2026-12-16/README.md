@@ -3316,3 +3316,5 @@
 - **Lavine (2009), monotonicity of convex-potential eigenstate means.** False already for an analytic symmetric strictly convex quadratic; gives the exact quadratic eventual threshold and a regularity boundary for the general noncritical sign rule. Not the separate fundamental-gap question. [Proof](analysis/lavine-convex-potential-eigenstate-means.md)
 
 - **Caputo–Quattropani–Sau’s random-regular averaging window (companion).** A bounded squared-L² cutoff window at an explicit second-order center for every fixed degree d≥3, answering the fixed-degree remark. First-order cutoff is prior; the exact profile is not claimed. [Proof](probability/caputo-quattropani-sau-regular-graph-averaging-constant-window.md)
+
+- **Hammer’s taut-string questions (CFG A32).** Gives sharp far-field geometry, disk rigidity from arbitrarily large constant-width levels, and the exact exceptional levels for a constant-width inner body. A single circular outer curve forces a disk; a constant-width outer alone does not. Gutkin’s prescribed-incidence resonance and classical billiard tools are credited. [Proof](geometry/hammer-string-construction-constant-width-rigidity.md)
