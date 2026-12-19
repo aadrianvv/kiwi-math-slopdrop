@@ -3288,3 +3288,5 @@
 - **Gordon (2009), Problems 1–2.** Every connected closed smooth manifold has a complete punctured flow tending to the puncture at both ends, with a smooth flat extension yielding two-sided pointwise convergence to any prescribed nonempty closed fixed set. [Proof](dynamics/gordon-borsuk-ulam-universal-two-sided-smooth-flows.md)
 
 - **Banerjee–Budhiraja Atlas deterministic rate basin (2024).** For stationary-admissible rates, deterministic initial exponential counting growth is equivalent to the corresponding expected collision-clock rates; for zero drift it is also equivalent to ordinary gap attraction. Nonzero-drift attraction is not asserted. [Proof](probability/banerjee-budhiraja-atlas-deterministic-rate-basin.md)
+
+- **Atlas stationary spectral transition (companion).** A positive L² spectral gap at every strict tilt, quantitative bounds, and zero spectral gap at the admitted zero-tilt endpoint. Qualitative reversibility and attraction are separated from the new estimate. [Proof](probability/banerjee-budhiraja-atlas-positive-tilt-spectral-gap.md)
