@@ -3296,3 +3296,5 @@
 - **Eggleston minimum-width equality (1957/58).** Extends unique equilateral-tripod equality from polygonal hulls to every compact connected finite-length planar set. Sharp value and polygonal equality are prior; a quantitative finite-hull reduction is new. [Proof](geometry/eggleston-minimal-width-continuum-rigidity.md)
 
 - **Tancer (2008), suspension (companion).** The forward implication holds, but for each d≥3 there are complexes whose collapsibility number stays d+1 on suspension, answering the reverse implication negatively. [Proof](combinatorics/tancer-suspension-does-not-raise-collapsibility.md)
+
+- **Johnson–Rolla frog-model scope extensions.** Rare batches preserve transience on bounded-degree graphs with spectral radius below one, and with one guaranteed sleeper per site on every d-ary tree with d≥5. Regular-tree nonuniversality and the positive floor for d≥14 are prior. [Proof](probability/johnson-rolla-frog-rare-batches-and-positive-floor.md)
