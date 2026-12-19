@@ -3488,3 +3488,5 @@
 
 - **Countable graph BQO from bounded-linear-clique-width 2-WQO ages.** Uniform finite-depth codes for finite graphs compactify to countable codes, proving the arbitrary-BQO-label conjecture of Daligault–Rao–Thomassé in this regime. No claim for unrestricted finite ages or ordinary clique-width alone. [Proof](graphs/daligault-rao-thomasse-countable-bqo-linear-clique-width.md)
   - **Width only on finite prime types.** The countable arbitrary-label BQO result still holds when only the finite prime types are 2-WQO and have bounded linear clique-width; the ambient graphs need not have bounded width. [Proof](graphs/daligault-rao-thomasse-countable-bqo-prime-linear-width.md)
+
+- **Orthogonal cut-and-project spectral duality.** A regular model-set spectrum gives reciprocal spectra for almost every dual-lattice shift. In internal dimension one this forces genuine horizontal periods, with a sharp rank lower bound; no obstruction to Riesz spectra or claim outside model sets. [Proof](simple-spectrum/cut-and-project-orthogonal-spectral-duality-periods.md)
