@@ -3238,3 +3238,5 @@
 - **Exact staggered block Toeplitz crossover.** An all-size Chebyshev determinant gives the segment/ellipse spectrum and moving-angle critical window for a real open-section family with fixed characteristic Laurent polynomial. Delvaux’s earlier same-polynomial nonuniqueness and the scalar terminal-link mechanism are credited. [Proof](analysis/giandinoto-staggered-block-toeplitz-isospectral-symbols.md)
 
 - **Kandić–Šivic’s one-power-compact factor question.** A positive commutator is itself in the Jacobson radical if either positive factor is power compact, over real or complex Banach lattices. The question only asked that some power be radical. [Proof](analysis/kandic-sivic-one-power-compact-positive-commutator-radical.md)
+
+- **Brasco–Magnanini’s heart codimension conjecture.** The affine hull of the heart is exactly the common fixed plane of the body’s mirrors, and the centroid lies in its relative interior. No regularity or strict convexity required. [Proof](geometry/brasco-magnanini-heart-codimension-reflections.md)
