@@ -21,6 +21,8 @@ The translated transposition is \((x+b\ \ x+c)\). Its support is disjoint from \
 
 Since \(K\) is zero-dimensional, choose pairwise disjoint shrinking clopen cylinder neighborhoods of the four points in \(E\). Use the actual product value at each exceptional point throughout its cylinder and the identity outside all four cylinders. These continuous \(G\)-valued maps on \(G\) (depending only on \(x\)) converge pointwise to the product. This is Baire class one, not merely Borel measurability into a discrete group. Padding with identity-valued homomorphisms gives counterexamples for every \(n\ge4\).
 
+This also answers [Plichko–Zagorodnyuk (1998), p. 487, Question 2](https://aplichko.orgfree.com/pdf/74.pdf#page=11) negatively in the same example. A discontinuous isotropic map in their sense would have a single null sequence producing a positive limsup of distances from the original values at **every** base point. Our product is locally constant at each base point with first coordinate outside the four-point exceptional set, so that requirement is impossible.
+
 ## 2. A closed-graph theorem for the separable range case
 
 Let \(G\) be a Baire metrizable group, \(H\) a Polish group, \(\alpha:G\to H\) an abstract group homomorphism, and \(P:H\to Y\) continuous into a metrizable space. Suppose \(f=P\circ\alpha\) is continuous on a dense \(G_\delta\) subset \(B\) of \(G\), relative to that subset. Then \(f\) is continuous on \(G\).
