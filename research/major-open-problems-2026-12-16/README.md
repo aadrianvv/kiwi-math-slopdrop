@@ -3294,3 +3294,5 @@
 - **Bezdek–Bezdek (1989), discrete Dido equality.** Classifies the maximizers among all pointwise-connected prescribed-length segment arrangements, including crossings. The sharp value and continuum semicircle theorem are prior. [Proof](geometry/bezdek-discrete-dido-pointwise-equality.md)
 
 - **Eggleston minimum-width equality (1957/58).** Extends unique equilateral-tripod equality from polygonal hulls to every compact connected finite-length planar set. Sharp value and polygonal equality are prior; a quantitative finite-hull reduction is new. [Proof](geometry/eggleston-minimal-width-continuum-rigidity.md)
+
+- **Tancer (2008), suspension (companion).** The forward implication holds, but for each d≥3 there are complexes whose collapsibility number stays d+1 on suspension, answering the reverse implication negatively. [Proof](combinatorics/tancer-suspension-does-not-raise-collapsibility.md)
