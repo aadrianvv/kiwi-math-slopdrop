@@ -1,0 +1,80 @@
+# Sharp minimum width of connected wires in every normed plane
+
+Research proof frozen 19 December 2026. **Scope.** Eggleston's Euclidean \(w\le L/2\) and its tripod extremizer are classical [Acta Math. 99 (1958), §3](https://doi.org/10.1007/BF02392422); this is a normed-plane extension, not priority for that Euclidean result. The angle measure below is a dual form of [Brass's angular measure, 1996](https://www.sciencedirect.com/science/article/pii/0925772195000194), and the elementary local Steiner condition is the smooth-norm case of [Martini–Swanepoel–de Wet's absorbing-angle result](https://arxiv.org/abs/1108.5046). The new comparison is simultaneous width calibration on two overlapping support paths, together with a sharpness construction from a stationary affine-regular dual hexagon. The norm is arbitrary for the sharp inequality and attainment, and smooth strictly convex for the full equality classification.
+
+**Theorem.** Let \(B\) be the unit ball of a norm in a real plane, and let \(E\) be compact connected with \(0<L=\mathcal H^1_B(E)<\infty\), where length is metric Hausdorff measure. For \(K=\operatorname{conv}E\) set
+\[
+ w_B(K)=\min_{\|\phi\|_*=1}\big(h_K(\phi)+h_K(-\phi)\big).
+\]
+This is the minimum distance, measured in the given norm, between parallel supporting lines. Then \(w_B(K)\le L/2\), and this is sharp for every norm, attained by a union of at most three segments with a common endpoint.
+
+If the norm is differentiable away from zero and strictly convex, equality holds precisely for nondegenerate tripods \(\bigcup_{i=1}^{3}[c,c+x_i]\) whose unique norming covectors \(p_i\) satisfy
+\[
+ p_1+p_2+p_3=0,\qquad
+ p_i(x_j)=p_i(x_k) \quad(\{i,j,k\}=\{1,2,3\}).
+ \tag{1}
+\]
+Here \(p_i(x_i)=\|x_i\|_B\), \(\|p_i\|_*=1\). These conditions characterize equality, not just one extremizer.
+
+## 1. The dual circle and a centroid for normed Steiner trees
+
+First assume the norm smooth and strictly convex. The dual unit ball \(B^*\) is then also smooth and strictly convex. Write \(e(p)\) for the unique unit primal vector with \(p(e(p))=1\). The norming bijection between the two circles preserves angular order and antipodes: in a Euclidean auxiliary identification the unit dual covector points in the outward normal direction to the primal circle, whose normal map for a smooth strictly convex body is a homeomorphism.
+
+Orient the dual circle. For \(p\in\partial B^*\), let \(T p\) be the unique \(q\) on the open forward semicircle from \(p\) to \(-p\) with \(p+q\in\partial B^*\). To see uniqueness, horizontal sections parallel to \(p\) of the centrally symmetric strictly convex \(B^*\) have even, strictly concave chord length, equal to \(2|p|\) at zero height and zero at top height. The identity \(\|p+q\|_*=1\) requires \(q,q+p\) to be the two endpoints of a chord of length \(|p|\). There is precisely one positive-height solution. The other solution is \(-p-q\). Consequently \(T q=-p-q\) and \(T(-p-q)=p\), since the cyclic determinants of each successive pair are positive. Thus \(T^3=\mathrm{id}\); uniqueness and compactness imply continuity (no solution of \(p+q\in\partial B^*\) can have \(q=\pm p\)), and \(T\) commutes with the antipodal map. It is an orientation-preserving homeomorphism. Average any atomless full-support probability measure on the dual circle over the six transformations \(T^j\) and \(-T^j\), \(j=0,1,2\), to obtain a measure \(\sigma\). Each forward \(p\)-to-\(Tp\) arc has mass \(1/3\), since the three successive arcs partition the circle. Each semicircle has mass \(1/2\). On the forward semicircle, \(\|p+q\|_*>1\) before \(Tp\) and \(<1\) after \(Tp\), by the unique crossing and the endpoint values 2 and 0.
+
+For a finite set \(F\) of vertices of a nondegenerate polygon \(P\), take a shortest norm-length finite network joining \(F\). For completeness it exists as a finite straight-edged tree: replace paths by straight edges, remove cycles, prune unmarked leaves and suppress unmarked degree-two vertices by taking chords. The remaining abstract tree types have at most \(|F|-2\) unmarked vertices (degree at least three) and hence finitely many combinatorial types. In a bounded-length minimizing sequence all vertices stay at bounded norm distance from a fixed terminal, so compactness yields a minimizing realization. Zero edges can be contracted; split intersections and discard overlaps, cycles, and unneeded leaves without increasing length. At any vertex the norming covectors \(p_i,p_j\) of two outgoing edges must satisfy
+\[
+ \|p_i+p_j\|_*\le1.
+ \tag{2}
+\]
+Otherwise move their common end a small distance in a unit direction \(y\) with \((p_i+p_j)(y)>1\), and add the short stem back to the original vertex. The first derivative of total length is \(1-(p_i+p_j)(y)<0\), even if the original vertex was marked. Thus consecutive norming covectors are separated by \(\sigma\)-mass at least \(1/3\), and the degree is at most three. In particular crossings cannot occur in a minimal network. After suppressing collinear nonterminals, only marked vertices can have degree 1 or 2. At an unmarked vertex of degree three the covectors are a \(T\)-triple, so their primal rays are not contained in any closed halfplane (the angular-order homeomorphism respects antipodes). Such a vertex cannot be extreme in the convex hull of all graph vertices. Hence the tree lies in \(P\), and no terminal of degree three can be a vertex of \(P\).
+
+Give each terminal its mass under \(\sigma\) of the outward normal cone. Total mass is one, with disjoint interiors of the cones. A terminal leaf has mass strictly less than \(1/2\): its hull wedge has positive opening and its normal cone is strictly smaller than a semicircle. At a terminal of degree two, its normal cone has mass **strictly below \(1/3\)**. In fact denote the two outgoing primal directions by \(e(p),e(q)\), ordered within the hull wedge of angle \(<\pi\). By (2), \(q\) lies on the arc from \(Tp\) to \(-p\). The primal direction \(e(Tp)\) is a positive combination of \(e(p),e(q)\), allowing zero coefficient at coincidence. Thus the terminal normal cone is contained in the common negative cone of \(e(p),e(Tp)\). Set \(q_0=Tp\) and \(r=-p-q_0\in\partial B^*\). Each distinct member of the triple is strictly negative on each other's norming primal directions: for instance \(q_0(e(p))+r(e(p))=-1\), and both summands are strictly greater than \(-1\) by uniqueness of the norming covector. It follows that \(r\) is strictly in the common negative cone, whereas \(-p,-q_0\) are outside it. Since \(r\) lies in the forward arc from \(-p\) to \(-q_0\) of mass \(1/3\), that connected negative cone is strictly contained in this arc. This proves the claimed terminal bound.
+
+At a weighted centroid vertex, each incident component has mass at most \(1/2\). A leaf cannot be centroid by its weight bound. If the centroid is unmarked, some component has mass at least \(1/3\) by degree at most three; if it is marked degree two, some component has mass strictly more than \(1/3\). In either case choose a component of mass in \([1/3,1/2]\).
+
+## 2. Width bound and reduction to finite hulls
+
+Cut the edge into the chosen component. Its terminal set and the other terminal set are contiguous cyclic blocks on the boundary of \(P\), since disjoint paths in the two embedded subtrees cannot join alternating terminals in a disk. This Jordan crosscut fact still applies for paths with extra boundary contacts, by moving one slightly into the interior away from its endpoints while keeping it disjoint from the other compact path. The union of the normal cones of the first block is one closed arc of \(\sigma\)-mass in \([1/3,1/2]\). In this arc choose \(u,v=Tu\), so \(\|u+v\|_*=1\). For these two covectors choose maximizing terminals from the first block and minimizing terminals from the other (antipodal normals are outside the interior of a block of mass at most \(1/2\), and ties are resolved by limits from its interior).
+
+The oriented paths from the two minimizing terminals to the respective maximizing terminals both cross the cut edge the same way, so they agree in orientation on their whole common subpath. Summing the two telescoping widths gives coefficient \(u,v\), or \(u+v\), on each private or shared edge, all of dual norm one. Therefore
+\[
+ w_P(u)+w_P(v)\le\ell_B(\text{tree}),
+ \tag{3}
+\]
+where \(w_P(\phi)=h_P(\phi)+h_P(-\phi)\). The deficit is the omitted edge length plus the sum of errors \(\|b\|_B-\eta(b)\) over used oriented edges \(b\) with their fixed unit coefficient \(\eta\).
+
+For compact connected \(E\), take finite subsets \(F_n\subset \operatorname{ext}K\subset E\) with \(P_n=\operatorname{conv} F_n\to K\). They may be connected inside \(E\) by finite topological arc trees of total norm length at most \(L\), adding each new terminal to the earlier tree by an injective rectifiable arc truncated at its first hit. Existence of these arcs and the simple-arc length formula are [Alberti–Ottolini, Proposition 3.4 and Lemma 3.9](https://arxiv.org/pdf/1705.09941#page=11). Replacing all arc edges by chords gives finite connecting networks of no greater length. Hence their shortest networks \(S_n\) have length at most \(L\), and (3), followed by continuity of width, gives \(2w_B(K)\le L\). A zero-area \(K\) has zero minimum width and may be omitted.
+
+At equality the errors \(D_n=\ell_B(S_n)-w_{P_n}(u_n)-w_{P_n}(v_n)\) tend to zero. The union of the two support paths has one common middle path and at most four private pieces, each with a single coefficient \(\eta\). With a fixed smooth strictly convex norm, compactness yields a uniform modulus
+\[
+ \omega(\delta)=\sup\{\|z-e(\eta)\|_B:\|z\|_B=\|\eta\|_*=1,\ \eta(z)\ge 1-\delta\}\ \longrightarrow0.
+\]
+For a piece the sum of deviations of edge vectors \(b\) from \(\|b\|_B e(\eta)\) is at most \(L\omega(\delta)+2D_n/\delta\), splitting edges by the indicated threshold. Thus each piece approaches its endpoint chord in Hausdorff distance, comparing both with the calibrated segment parametrized by norm arclength. The omitted tree edges have total length at most \(D_n\). Passing to a subsequence of the finitely many piece endpoints, all in \(K\), gives \(K\) as the convex hull of at most six points. In particular no nonpolygonal hull can attain equality.
+
+## 3. Smooth equality
+
+First let the hull be a polygon \(P\) and its Steiner minimal tree have length \(2 w_B(P)\). At a weighted centroid, no incident component can have mass strictly above \(1/3\): if its mass is in \((1/3,1/2]\), that arc permits two normals with forward separation strictly above \(1/3\) and at most a semicircle, for which \(\|u+v\|_*<1\). Because the two paths still share at least the positive-length cut edge, (3) would be strict. Thus the centroid is unmarked degree three, and its three components each have mass \(1/3\).
+
+For any selected cut, equality in (3) forces every edge to lie on the two paths and to point in the unique calibrated primal direction of its coefficient. The tree is therefore a common straight segment with at most two straight pieces incident at each end. The centroid is a degree-three junction at one of its ends and its two private pieces end at single terminals: interior points of a straight piece cannot be extreme points of \(P\). Pick one such terminal component, of normal mass \(1/3\), and apply the comparison to its two endpoint normals. Both paths now have the same maximum, that terminal. Equality implies that the entire tree consists of three straight pieces (two private and one shared), with a single degree-three junction. Neither private piece can be absent, since the tree has a vertex of degree three. Its hull is a triangle and its only terminals are the three leaves.
+
+The norming covectors \(p_i\) of the three outward rays sum to zero (by the \(T\)-triple condition, or first variation at the free junction). For the normal cone at leaf \(i\), choose the two endpoint normals; one supports the side through \(i,k\) and has its unique minimum at \(j\). Equality along the private arm from \(j\) means that normal is \(-p_j\). Hence \(p_j\) is constant on the other two endpoints. Varying the leaf gives exactly (1).
+
+Conversely, for a tripod satisfying (1) write \(b_i=p_i(x_j)\) for either \(j\ne i\). The identity \(\sum p_i=0\) gives
+\[
+ p_i(x_i)-b_i=-\sum_j b_j=W,\qquad
+ L=\sum_i p_i(x_i)=-2\sum_i b_i=2W.
+\]
+The three norming rays are not contained in any semicircle, so the center belongs to the endpoint triangle. For its difference body the six facet normals are exactly \(\pm p_i\) (the face of a Minkowski sum is the sum of the faces); their six support values are \(W\). Thus the difference body contains \(W B\) and touches its six supporting lines. This gives minimum width \(W\), since \(w_B(K)\) is the largest \(r\) with \(rB\subset K-K\).
+
+For an arbitrary extremizing continuum, §2 gives a polygonal hull. Take its Steiner minimal tree as above, of length at most the continuum's length by the arc-tree chord construction; (3) forces equality. The hull is thus a triangle. Join its vertices by a finite topological arc tree in \(E\) and replace its edges by chords. The chord union has the same hull, so its length is at least \(L\) by (3), while the original disjoint arcs sum to at most \(L\). Every arc then realizes the norm distance between its endpoints, and strict convexity makes each one a straight segment (equality in the triangle inequality at every intermediate point). The tree already exhausts \(L\); any extra point of \(E\) would connect to that closed tree by a positive-length arc up to its first hit, contradiction. This proves the exact smooth equality class.
+
+## 4. Every norm has an extremizer
+
+Still in the smooth strictly convex case, take a positively oriented triple \(p_1,p_2,p_3\in\partial B^*\) with sum zero, maximizing its Euclidean area among those triples. Such triples exist by \(T\); they are nondegenerate and compactly parametrized. Set \(D=\det(p_1,p_2)>0\) and let \(J\) be counterclockwise right-angle rotation in auxiliary dual/primal Euclidean coordinates. On the product of the three smooth dual circles the sum constraint has rank two because at least two tangent lines are nonparallel (parallel tangents can only occur at identical or antipodal points). The Lagrange multiplier rule for the triangle area gives scalars \(a_i\) and a vector \(d\) with
+\[
+ x_i:=a_i e(p_i)=d+J(p_{i-1}-p_{i+1}).
+\]
+Indeed the gradient of oriented triangle area with respect to \(p_i\) is half the displayed rotated difference. The cross evaluations are \(p_j(x_i)=p_j(d)-D\) for \(j\ne i\), whereas \(p_i(x_i)=p_i(d)+2D=a_i\); hence \(\sum_i a_i=6D>0\). All \(a_i\) are positive: for one positive \(a_i\) and one nonpositive \(a_k\), the common other index \(j\) would give \(p_j(x_i)<0\le p_j(x_k)\), because all off-diagonal \(p_j(e(p_i))\) are strictly negative, contradicting their equality. The resulting star satisfies (1), has width \(3D\) and length \(6D\), and realizes the bound.
+
+Finally approximate the dual unit ball of any norm in Hausdorff distance by centrally symmetric smooth strictly positively curved bodies (smooth its planar angular support function and add a shrinking Euclidean disk). Their polars give smooth strictly convex primal norms converging uniformly with multiplicative norm comparison tending to one. The metric Hausdorff lengths and widths for any fixed \(E\) therefore converge by comparison, proving the upper bound without smoothness. In each approximating norm choose a sharp star of length one and center zero. The three endpoint vectors stay bounded; pass to a subsequence so that they converge. The limiting at-most-three-arm connected segment union has length at most one by the sum of the three limiting chord lengths, and has width \(1/2\) by Hausdorff and norm continuity. The universal inequality just proved forces its actual length to be one. No equality classification for nonsmooth norms is asserted.
