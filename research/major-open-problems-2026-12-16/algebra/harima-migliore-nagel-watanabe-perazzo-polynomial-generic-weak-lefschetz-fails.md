@@ -1,0 +1,55 @@
+# Generic failure of weak Lefschetz in the Harima–Migliore–Nagel–Watanabe family
+
+Put \(P=XU^2+YUV+ZV^2\) and work in characteristic zero. In [Harima–Migliore–Nagel–Watanabe (2003), Example 4.3, pp. 122–123](https://uniwersalizm.uken.krakow.pl/wp-content/uploads/sites/122/2024/05/Lefschetz-Preparatory-School-Notes-by-Migliore-and-Favacchio-v2.pdf#page=139), after the known cubic counterexample and the positive example \(UP\), the authors express the expectation that in general a homogeneous polynomial in \(k[U,V][P]\) gives an Artinian Gorenstein algebra with the weak Lefschetz property. In the degreewise Zariski-generic sense this expectation is false, in every degree \(\ge5\), not just for isolated coefficients.
+
+**Theorem.** Fix \(d\ge3\) and \(1\le k\le\lfloor d/3\rfloor\), and consider the fixed-\(d\), fixed-positive-\(P\)-degree family
+\[
+             F=\sum_{j=0}^k G_j(U,V)P^j,\qquad
+             G_j\in k[U,V]_{d-3j},\quad G_k\ne0.
+\tag{1}
+\]
+Its geometrically general member fails the weak Lefschetz property for every \(d\ge5\). In fact a nonempty Zariski open condition on \(G_k\) alone suffices, with **arbitrary** lower coefficients. For the entire stratum with \(k=\lfloor d/3\rfloor\), the exact positive cases are \(d=4\), and \(d=5\) or \(8\) with \(G_k\) a nonzero scalar times the square of a binary linear form over the algebraic closure. All other members of this maximal-\(P\)-degree stratum fail WLP, including \(d=3\). The proofs also work geometrically in prime characteristic \(p>d\).
+
+**Prior scope.** The cubic failure is in the original Example 4.3, and [Gondim (2017), Theorem 3.5](https://arxiv.org/pdf/1506.06387#page=14) already proves the positive degree-four case in much greater generality. His Lemma 3.6 and later constructions in that paper use pure binary contractions to produce Lefschetz obstructions. [Fiorindo–Mezzetti–Miró-Roig (2023)](https://diposit.ub.edu/server/api/core/bitstreams/fb8a319b-2844-475b-ad31-f1b888125b99/content#page=14) and [Abdallah et al. (2024), Theorem 3.11](https://arxiv.org/pdf/2303.16768) study and classify WLP for ordinary Perazzo forms, linear in the three transverse variables; that includes the \(k=1\) range and in particular the degree-five case here. The higher \(P\)-degrees in (1) are not generally in that linear family, even though they are of Gordan–Noether type. We use the older pure-binary-contraction principle with the exact top-\(P\)-coefficient spaces of this specific family, obtaining degreewise generic failure including every nonlinear \(P\)-degree slice. No assertion is made that every lower-\(P\)-degree special member fails.
+
+## 1. Pure binary derivatives force early kernels
+
+Let \(R=k[x,y,z,u,v]\) act by ordinary differentiation on \(k[X,Y,Z,U,V]\), and set \(A=R/\operatorname{Ann}(F)\). The map \(A_i\to R_i\circ F,\ [D]\mapsto D\circ F\) is a vector space isomorphism by definition, with multiplication by \(L\) corresponding to further differentiation by \(L\). The characteristic bound permits ordinary differentiation throughout the degrees used. The algebra is Gorenstein with socle degree \(d\). For (1) it is concise in all five variables: the three transverse derivatives are \(U^2\partial_P F,UV\partial_P F,V^2\partial_P F\), linearly independent since \(\partial_PF\ne0\); each lies in transverse degree at most \(k-1\). Any nonzero binary derivative has a nonzero transverse-degree-\(k\) term, since after taking that derivative as \(\partial_U\) the coefficient of \(X^k\) in \(G_k P^k\) is \(G_k U^{2k}\), whose derivative is nonzero. We may always make a binary change of coordinates and redefine \(X,Y,Z\) by the invertible induced change on binary quadratics, preserving the displayed form of \(P\).
+
+The order-\(k\) transverse derivatives of \(F\) give exactly \(G_k\,k[U,V]_{2k}\), since
+\[
+ \partial_X^{a}\partial_Y^{b}\partial_Z^{c}F
+      = k!\,G_k U^{2a+b}V^{b+2c}\qquad(a+b+c=k)
+\]
+and the exponents \(2a+b\) attain all integers \(0,\ldots,2k\). Write \(r=d-3k\). If the order-\(j\) binary derivatives of \(G_k\,k[U,V]_{2k}\) span \(k[U,V]_{2k+r-j}\), then for every linear \(L\) there is a nonzero kernel class in \(A_{k+j}\): choose a nonzero binary linear form \(V_0\) killed by the binary part of \(L\), and take the class with derivative image \(V_0^{2k+r-j}\). If the binary part of \(L\) is zero, any \(V_0\) works. The image is nonzero and further differentiation by \(L\) kills it.
+
+For a symmetric Hilbert function, WLP requires injection at every degree \(i<d/2\): otherwise maximal rank would imply a noninjective surjection at \(i\), and the quotient by \(L\), being standard graded, would force surjection at every later degree. This is inconsistent with the strictly increasing Hilbert step at the reflected degree; at the odd central pair the dimensions are already equal. Thus the binary spanning criterion with \(k+j<d/2\) rules out WLP.
+
+## 2. Generic binary spanning on every fixed-\(k\) stratum
+
+First take the witness \(G_k=U^{\lfloor r/2\rfloor}V^{\lceil r/2\rceil}\) and \(j=\lceil r/2\rceil\). This gives full spanning. Indeed the starting \(U\)-exponents run through the entire interval \([\lfloor r/2\rfloor,\lfloor r/2\rfloor+2k]\). For each desired exponent \(t\in[0,2k+r-j]\), that interval meets \([t,t+j]\), because \(j\ge\lfloor r/2\rfloor\) and \(j\ge r-\lfloor r/2\rfloor\). Choose \(s\) in the intersection and apply \(s-t\) derivatives in \(U\) and \(j-(s-t)\) in \(V\); the latter is within the available \(V\)-exponent by \(t\le2k+r-j\). Each resulting coefficient is nonzero. The condition \(k+j<d/2\) holds unless \(k=1\) and \(r\) is odd.
+
+When \(k=1\) and \(r=2m+1\ge3\), instead take \(G_1=U^m V^m(U+V)\) and \(j=m\). Multiplying by \(U^aV^{2-a}\) for \(a=0,1,2\) and taking \(t\) derivatives in \(U\) and \(m-t\) in \(V\) gives a pair of adjacent \(U\)-exponents \(s=m+a-t,s+1\), both with nonzero coefficients. Every pair \(s=0,\ldots,m+2\) occurs. The ratio of the coefficient at the second exponent to that at the first is
+\[
+                       \frac{m+a+1}{s+1}\cdot
+                       \frac{m+3-s}{m+3-a}.
+\]
+At \(s=1\), the choices \(a=0,1\) both occur (\(t=m-1,m\)), and give distinct ratios: the difference of the two \(a\)-dependent fractions has nonzero numerator \(2m+4=d\). This isolates both monomials of that pair, and then the adjacent nonzero pairs successively isolate all the remaining monomials. Again \(k+j=1+m<d/2=m+2\). The only odd-\(r\) boundary with \(m=0\) is \(d=4\).
+
+Full spanning is the nonvanishing of a minor of a coefficient matrix linear in \(G_k\), so in each case it holds on a nonempty open subset of the top coefficient space. The earlier criterion proves the entire generic assertion.
+
+## 3. The maximal-\(P\)-degree stratum, including its exceptional positive members
+
+Now \(r=d-3k\in\{0,1,2\}\). For \(r=0\) use \(j=0\) in the spanning criterion, and for \(r=1\) use \(j=1\) since derivatives of \(U\cdot k[U,V]_{2k}\) in \(U\) alone span all degree \(2k\) forms. For \(r=2\) and squarefree \(G_k\), normalize it to \(UV\). One derivative in \(U\) gives \(V\cdot k[U,V]_{2k}\) and one in \(V\) gives \(U\cdot k[U,V]_{2k}\), whose sum is all degree \(2k+1\) forms. For \(r=2\) and square \(G_k\), normalize to \(U^2\); two derivatives in \(U\) span all degree \(2k\) forms. The order used is below \(d/2\) except, respectively, \(d=4\) for the linear case and \(d=5,8\) for the square case. All allowed nonzero binary quadratics fall into these two cases over the algebraic closure.
+
+For the positive cases we show that \(\partial_U\) is injective at degree \(i=\lfloor(d-1)/2\rfloor\). This gives WLP: any earlier nonzero kernel element can be multiplied to a nonzero element in degree \(i\) by perfect pairing and standard generation, and later full ranks follow by duality. In degree zero no exceptional argument is needed.
+
+For \(d=4,5\) the leading summand is \(U^rP\), \(r=1,2\) respectively, and \(i=1,2\) respectively. An order-\(i\) differential with zero transverse order has leading output computed on the coefficient space \(U^r k[U,V]_2\). After one additional \(\partial_U\) these binary differentials are still independent on that space: for \(D=\partial_U^b\partial_V^{i-b}\), there is an input \(U^qV^{r+2-q}\) with \(q\ge b+1,\ r+2-q\ge i-b\), because \(q=r,\ldots,r+2\) includes such a choice for each \(b=0,\ldots,i\). On any fixed input the nonzero outputs have distinct \(U\)-exponents for different \(b\). Thus a zero leading image after the extra derivative forces the zero-transverse-order differential to vanish. The transverse-order-one derivatives have binary outputs in the span of the order-\((i-1)\) derivatives of \(U^r k[U,V]_2\), all divisible by \(U\), on which \(\partial_U\) is injective. Higher transverse orders are zero. The arbitrary lower summand of \(F\) does not affect the positive-transverse-degree leading test and is killed by all transverse operators. This proves these positive cases.
+
+For \(d=8\), take \(F=U^2P^2+G_1P+G_0\) and \(i=3\). Test separately the leading transverse degrees for an order-three differential.
+
+* At transverse order zero, the coefficient span of \(U^2P^2\) is \(U^2 k[U,V]_4\). The four binary differentials of order three remain independent on this span after an extra \(\partial_U\), by the same distinct-exponent test: for each \(b=0,\ldots,3\) choose \(q\in[2,6]\) with \(q\ge b+1,\ 6-q\ge3-b\).
+* At transverse order one, apart from the scalar 2, the leading term is obtained by applying the nine operators \(\partial_U^b\partial_V^{2-b}\circ M_{U^aV^{2-a}}\), \(0\le a,b\le2\), to the coefficient span \(U^2 k[U,V]_2\). Here \(M_h\) denotes multiplication by \(h\). On input \(U^qV^{4-q}\), \(q=2,3,4\), the output has \(U\)-exponent \(q+a-b\) and coefficient \((q+a)_{\underline b}(6-q-a)_{\underline{2-b}}\), using falling factorials. Distinct shifts \(a-b\) give distinct exponents on each input, even after the extra \(\partial_U\). For shifts \(-2,-1,0,1,2\) respectively, select the input indices \(q=(3),(2,3),(2,3,4),(2,3),(2)\). With the columns ordered by \(a\), the determinants before the extra derivative are \(6,42,588,14,2\). The extra row factors \(q+a-b\) are positive in all these selected rows. Hence the nine leading outputs remain independent after \(\partial_U\).
+* At transverse order two, the output is a first binary derivative of \(U^2 k[U,V]_4\), so lies in \(U k[U,V]_4\), on which \(\partial_U\) is injective. Lower summands \(G_1P,G_0\) are killed by all these transverse-order-two operators. All larger transverse orders are zero.
+
+The first two steps successively eliminate every contribution of transverse orders zero and one from a putative kernel, since their leading transverse degrees cannot come from operators of larger transverse order. The last then gives zero contracted image for the remaining operator. This proves injectivity as asserted, independently of \(G_1,G_0\), and completes the classification in the maximal-\(P\)-degree stratum.
