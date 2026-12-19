@@ -34,7 +34,7 @@ For a convex body $Q$, let $N_Q(x)$ be its outward normal cone, with $N_Q(x)=\{0
 \[
  n(Q\times R,(p,q))+1=(n(Q,p)+1)(n(R,q)+1).
 \]
-Integrating over independent uniform coordinates proves the claimed formula because an interval has two normals through each interior point. The strict comparison is $109/12>9$.
+Integrating over independent uniform coordinates proves the claimed formula because an interval has two normals through each interior point. The strict comparison is $109/12>9$. Taking $\lfloor d/2\rfloor$ copies of the hexagon, with one interval if $d$ is odd, gives the stronger value $n+1=(109/12)^{\lfloor d/2\rfloor}3^{d\bmod 2}$. These products are also simple polytopes, so the analytic smoothing below applies to them.
 
 ## 3. Analytic positive-curvature witnesses
 
