@@ -3324,3 +3324,5 @@
 - **Barak–Erdős longest-path variance.** Two-sided bounds for the CLT variance rate and its exact dense asymptotic, addressing the lack of bounds in the 2024 survey. The exact fixed-density and sparse equivalents are not claimed. [Proof](probability/barak-erdos-longest-path-variance-bounds.md)
 
 - **Exact classification for multivariate Efron monotonicity.** With at least two random log-concave inputs and intrinsic sum dimension at least two, universal separate Euclidean monotonicity survives exactly for Gaussian laws on the same span with proportional covariance. Includes lower-dimensional and bounded supports; the original counterexamples are prior. [Proof](probability/saumard-wellner-multivariate-efron-gaussian-rigidity.md)
+
+- **Biskup (2011), universal corrector Problem 4.20.** One explicit sequence of local functions gives almost-sure corrector gradient convergence under every uniformly elliptic stationary ergodic law, without a law-dependent subsequence. No broader deterministic or degenerate claim. [Proof](probability/biskup-universal-corrector-local-cesaro-approximation.md)
