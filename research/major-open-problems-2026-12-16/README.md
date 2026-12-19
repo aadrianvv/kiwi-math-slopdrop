@@ -3681,3 +3681,5 @@
 - **Exact diameter limit for weighted Pearson II ellipsoids.** Resolves the remaining nonuniform parameters when several but not all axes are major, including boundary-singular densities, with an explicit gamma-product parameter. The uniform and ball cases are credited as prior. [Proof](geometry/schrempp-pearson-ellipsoid-diameter-weibull.md)
 
 - **Exact two- or three-card reconstruction for several regular graph classes.** A codegree-gap argument gives exact ally and adversary quantities for strongly regular graphs, distance-regular graphs with $c_2\ge2$, and symmetric-design incidence graphs. This is scoped progress on Ross Question 3's broader setting, not a universal regular-graph bound. [Proof](combinatorics/ross-regular-edge-reconstruction-codegree-gap.md)
+
+- **Joint mass densities for free-boundary critical FK–Ising clusters.** Gives absolute continuity and quantitative anti-concentration for actual positive ranked masses, plus smooth cutoff tagged laws and local lattice limits. Distinct from previous signed-magnetization density results. [Proof](probability/camia-jiang-newman-fk-ising-joint-cluster-mass-densities.md)
