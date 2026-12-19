@@ -87,3 +87,15 @@ for all large \(d\). The lower bound integrates a fixed positive-volume neighbor
 For a good tuple \(R_i U_i\), take convex coefficients proportional to \(R_i^{-1}\). The resulting point has norm at most \(|k^{-1}\sum_{i=1}^k U_i|\), because \(R_i\le1\). This direction average has squared norm at most \(q+\eta\) by the Gram condition. Choose \(\eta\) small enough that \(q+\eta<r^2<q(\alpha)\). The chosen point is in the interior of the independent second hull of background points, so the tuple cannot be a face. This proves the upper side of the theorem.
 
 Finally \(a_k\le1/(2k)\) for \(k\ge2\), by the binomial inequality \((1+1/(k-1))^{k-1}\ge2\). Hence \(b_k\le\sqrt{1+1/(2k)}<1+1/(4k)\). This yields the reversal of the published (2) for every fixed \(k\ge2\). The known fixed-dimensional formulas for beta-polytope face expectations and the Gaussian projected-simplex neighborliness theory concern different outputs or sampling laws.
+
+## Where the original fixed-k estimate fails
+
+On [printed p. 239, following (18)–(20)](https://www.renyi.hu/~barany/cikkek/30.pdf#page=9), the authors choose \(t_0^2=1/(1.1k)\) and \(N\) of exponential rate \(\log(1+1/(4k))\). In the notation of (3), writing \(q_0=10/(11k)\), their \(B_1(t_0)=F_d(t_0)\) has decay rate
+\[
+ I_k(q_0)=-\tfrac12\log\!\left[\tfrac{10}{11}
+  \left(\frac{1-q_0}{1-1/k}\right)^{k-1}\right]
+  <\tfrac12\log(11/10)<1/20.
+\]
+But \(\binom Nk\) has exponential growth rate \(k\log(1+1/(4k))\ge k/(4k+1)\ge 2/9\). Thus even \(\binom Nk B_1(t_0)\) grows exponentially; multiplying by \(\binom{N-k}{s}\) cannot give the required \(o(1)\). This identifies the failure of the stated calculation independently of rounding \(N,s\). It does not concern the article’s separate \(k=1\) bounds.
+
+For the exact polynomial critical scale and its limiting nonface law, see the [companion Poisson-window theorem](barany-furedi-fixed-k-convexity-poisson-window.md).
