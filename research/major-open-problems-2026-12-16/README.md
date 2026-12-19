@@ -3334,3 +3334,5 @@
 - **Gnacik–Kania (2020), exact Suleĭmanova threshold.** The trace threshold for symmetric doubly stochastic realizations is zero in every even size and 1/n in odd size n, hence 1/3 uniformly. Hadamard orders and the sharp rank-one odd obstruction are prior. Does not classify all realizable odd lists below threshold. [Proof](algebra/gnacik-kania-suleimanova-exact-parity-threshold.md)
 
 - **Eremenko’s positive-zero pentagon uniqueness.** For the corrected cubic-oscillator equation, the nonconstant entire solution with only positive zeros is unique up to positive dilation; the zeros are simple. The printed reversed sign and unrestricted equation are treated separately, and the known oscillator example and order are prior. [Proof](analysis/eremenko-pentagon-positive-zero-uniqueness.md)
+
+- **Penrose continuum AB percolation threshold.** The upper power drops from 2d to (d+1)/2 in every fixed d≥2 by using lens volume and uniform conditional thinning. The logarithmic lower bound is not matched. [Proof](probability/penrose-continuum-ab-lens-threshold-upper-bound.md)
