@@ -3767,3 +3767,5 @@
 - **Tournament-internal one-point extensions.** The one-point extension within tournaments is ordinarily WQO exactly when the original hereditary tournament class is 2-WQO. The obstruction uses the directed triangles of a zigzag tournament, not the graph leaf construction outside the ambient category. [Proof](combinatorics/brignall-vatter-tournament-one-vertex-extensions.md)
 
 - **Isometric ℓ₁ dimension within a constant of the upper bound.** For every `n≥1010` an explicit integer-valued metric needs exactly `binom(n,2)−36` coordinates, versus Fichet’s upper `binom(n,2)−1`. This strengthens the Ball counterexample package; the exact universal dimension is not determined. [Proof and finite gate certificate](geometry/ball-isometric-l1-caratheodory-additive-constant.md)
+
+- **WQO bounds equimorphy cardinality.** An analytic WQO has at most `ℵ₁` mutual-comparability classes, giving the first direction of Laflamme–Pouzet–Sauer–Woodrow Problem 8.6 without assumptions on unary expansions. This does not resolve the converse under failure of CH. [Proof](combinatorics/laflamme-pouzet-sauer-woodrow-wqo-equimorphy-bound.md)
