@@ -3669,3 +3669,5 @@
 - **Near-linear denominator bound for integral-parameter rational-angle Gegenbauer zeros.** The bound φ(b) ≤ 4(L−1) makes the exact rational-angle classification effective over a much smaller denominator range. This is a companion to that classification. [Proof](geometry/rubin-gegenbauer-linear-totient-conductor.md)
 
 - **Quantitative anti-concentration for ranked critical percolation masses.** The joint ranked laws have locally all finite density moments away from zero, and actual lattice atom probabilities are at most the natural lattice scale times a polylogarithmic factor. No exact ranked local limit is claimed. [Proof](probability/camia-conijn-kiss-ranked-critical-mass-anti-concentration.md)
+
+- **Quantitative wide- and narrow-strip persistence for the Brownian sheet.** Finds the exact near-coincident endpoint coefficient and a one-sided logarithmic wide-strip error. The old wide question is read as varying the aspect ratio, since the exponent is scale-invariant. [Proof](probability/csaki-khoshnevisan-shi-brownian-sheet-strip-exponent-sharp-ends.md)
