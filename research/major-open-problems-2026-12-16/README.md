@@ -3661,3 +3661,5 @@
 - **Finite samples identify laws of random polytopes and homothets.** Answers both finite-identifiability questions of Artstein–Shapira: finite VC dimension gives a bound for random polytopes, and three samples suffice for any fixed positive homothet family. Two is optimal for bounded mixing; the unrestricted minimum remains between two and three. [Proof](geometry/artstein-shapira-random-polytopes-homothets-sample-identifiability.md)
 
 - **Every type-two pure O-sequence is unimodal.** Answers Boij–Migliore–Miró-Roig–Nagel–Zanello Question 9.2 in arbitrary codimension and socle degree. The proof uses a monotone ratio for the lower-half first differences of nested box polynomials. No arbitrary-type result or log-concavity is claimed. [Proof](algebra/boij-migliore-miro-roig-nagel-zanello-type-two-unimodality.md)
+
+- **Exact minimum line-local-time exponent for Brownian sheets.** Answers the 2001 Open Problem 5 and the published Khoshnevisan–Révész–Shi question: the exponent is one, with a polylogarithmic upper loss. No exact prefactor is claimed. [Proof](probability/khoshnevisan-revesz-shi-sheet-line-local-time-exact-exponent.md)
