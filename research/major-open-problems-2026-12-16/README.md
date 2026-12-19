@@ -3635,3 +3635,5 @@
 - **Exact slow-refresh mixing plateau.** In the same supercritical walker problem, the annealed total-variation distance tends to $1-\theta(p)$ between the diffusive and refresh time scales, giving a sharp split in fixed accuracies when these scales separate. [Proof](probability/peres-stauffer-steif-supercritical-slow-refresh-tv-plateau.md)
 
 - **Weighted projection means: exactly two infinite-kernel exceptions.** The exact vanishing harmonic degrees are identified in both exceptions; all other admissible weights have finite kernel, not necessarily zero kernel. [Proof](geometry/goodey-kiderlen-weil-weighted-projections-infinite-kernel-classification.md)
+
+- **Explicit planar Brownian angular occupation laws.** Evaluates the quadrant and opposite-quadrant transforms as convergent finite-matrix series, with certified CDF brackets, and gives the joint sector-occupation transform. No elementary density form is claimed. [Proof](probability/bingham-doney-ernst-shepp-explicit-planar-occupation-laws.md)
