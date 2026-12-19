@@ -1,0 +1,73 @@
+# Rare frog batches on nonamenable graphs, even above the transient one-frog floor
+
+Proposed proof, 19 December 2026. We consider the usual (immortal) discrete-time frog model: one initial active simple random walk at the root \(o\), independent counts of sleepers at all other vertices, and independent walks begun when those sleepers' vertices are first visited. Transience means finitely many visits to the root, not extinction of the active population. All sleeping counts below are finite almost surely.
+
+**Theorem.** (i) On every infinite connected bounded-degree undirected graph whose simple random walk has \(\ell^2(\deg)\) spectral radius \(\rho<1\), and for every finite prescribed mean \(\mu>0\), there is an iid two-point sleeping count with that mean for which the expected total visits to the root are finite. There is also an iid sleeping count of infinite mean for which the model is transient, and either law can put mass arbitrarily close to one at zero. No transitivity is required.
+
+(ii) For every rooted \(d\)-ary tree with \(d\ge5\), all the same claims hold with a guaranteed sleeper at each nonroot vertex and mass arbitrarily close to one at **one**, for every prescribed finite mean \(\mu>1\) and for infinite mean. Thus all degrees where transience of the one-sleeper model was proved by Hoffman–Johnson–Junge admit an arbitrarily high, even infinite, mean transient law above that floor. This does not resolve the one-sleeper question on arities 3 or 4.
+
+**Exact priority and scope.** The same-mean nonuniversality posed as Open Question 11 in [Johnson–Junge, Stochastic orders and the frog model](https://arxiv.org/pdf/1602.04411#page=6) was already answered by [Johnson–Rolla 2019, Theorem 1.1](https://arxiv.org/pdf/1809.03082#page=2), using rare batches and weighted ranges on regular trees. Their §3 already gives infinite-mean examples on all regular trees without a lower floor, and above a guaranteed sleeper for \(d\ge14\). Part (i) moves the original mechanism to general bounded-degree graphs with spectral radius less than one. Part (ii) extends the **positive-floor** result to all \(d\ge5\) by using the summable weighted susceptibility supplied by the known one-frog domination, together with a disjoint-witness inequality, in place of a separate pointwise radius estimate. [Angel–de la Riva–Hermon–Shi 2026](https://arxiv.org/abs/2512.06640) concerns global survival/extinction with finite active lifetimes; it is not the local root-recurrence property here. No new answer is claimed for the already-resolved bare form of Question 11.
+
+## 1. A graph kernel bound without a floor
+
+Let \(P\) be the simple random walk operator on \(\ell^2(\pi)\), \(\pi(x)=\deg(x)\), and let \(G=\sum_{t\ge0}P^t\) be the bounded Green operator. Set \(H(x,y)=\mathbb P_x(\tau_y<\infty)\), where the hitting time can be zero. If a batch of \(N\) walkers is present with probability \(p=\mu/N\) at a site, put
+\[
+ K_N(x,y)=p\bigl(1-(1-H(x,y))^N\bigr).
+\]
+For \(S_R(x,y)={\bf1}_{\{d(x,y)\le R\}}\), a spatial cutoff and the union bound on the late walk times give the entrywise bound
+\[
+ 0\le K_N\le p S_R+pN\sum_{t>R}P^t .
+\]
+The norm of \(S_R\) on \(\ell^2(\pi)\) is finite for fixed \(R\): it is symmetric and of uniformly bounded row sums in counting measure, while the two norms are equivalent by bounded degree. For nonnegative kernels entrywise domination implies operator norm domination (apply the upper kernel to \(|f|\)). Consequently
+\[
+ \|K_N\|_{2\to2}\le\mu\left(\|S_R\|/N+\frac{\rho^{R+1}}{1-\rho}\right)
+ \longrightarrow0                                                       \tag{1}
+\]
+by first taking \(R\) large and then \(N\to\infty\).
+
+More generally, use any finite or countable list of independent possible batches at each vertex, the \(j\)-th of size \(N_j\) with probability \(p_j\), with \(\sum_j p_j<\infty\) in the countable case. Write \(K=\sum_j K_j\), where \(K_j\) is the corresponding presence-and-hit kernel, and suppose \(\|K\|<1\) (it suffices that \(\sum_j\|K_j\|<1\)). The first visit of \(y\) has a finite chronological ancestral chain: trace back the first arriving frog and the frog which awakened its origin, until reaching the starter. Its distinct origins produce independent marks; a walk to an endpoint can be charged without reading the endpoint's mark. Thus, writing \(h_o(y)=H(o,y)\), the visit probability row is bounded entrywise by
+\[
+  h_o\sum_{\ell\ge0}K^\ell.                                               \tag{2}
+\]
+Indeed the probability of each specified chain and batch choices is bounded by the product of its hit probabilities; sum, enlarging the simple-origin sums to all kernel products. Each occurrence only uses one batch at an origin along that particular chain. Adding duplicate choices or allowing repetitions in the product **after** the witness bound only increases the sum.
+
+The row \(h_o\) is a bounded functional on \(\ell^2(\pi)\): it is dominated by \(G(o,\cdot)\), and reversibility gives \(G(o,y)/\pi(y)=G(y,o)/\pi(o)\), with \(G(\cdot,o)\in\ell^2(\pi)\). Formula (2) is therefore also a bounded positive functional on this space. If the total mean is finite, a site's activation event is independent of every sleeper and path originally at that site: no local mark is needed to first visit it. Its expected contribution to root visits equals \(\mu\,G(y,o)\mathbb P(y\text{ is visited})\). By (2) and \(G(\cdot,o)\in\ell^2(\pi)\) the sum is finite; the starter's contribution is \(G(o,o)<\infty\). Use (1) with \(N\) large for the finite-mean claim.
+
+For infinite mean take \(p_j=1/N_j\) and choose integers \(N_j\) so large that \(\sum_j\|K_j\|<1\) and \(\sum_j p_j\) is arbitrarily small. Borel–Cantelli gives an almost surely finite count with mean \(\sum_j p_j N_j=\infty\). The visit-probability row still defines a bounded functional on \(\ell^2(\pi)\), so the probability that every vertex is visited must be zero: a uniform lower bound on that row from a positive such probability contradicts square-summability of the row divided by \(\pi\). Finally on any of these graphs, infinitely many visits to any specified vertex \(v\) would imply that all vertices are visited almost surely. For a fixed target \(y\), successively take fresh stopping times of visits to \(v\) separated by at least the length of a fixed path from \(v\) to \(y\), selecting an arriving frog by a deterministic tie rule. Each has a uniformly positive conditional chance to follow that path; iterating the conditional failure bound gives zero probability of infinitely many trials without visiting \(y\). There are finitely many frogs at every fixed time (only finitely many sites in a finite radius can have awakened), so infinite visits do supply infinitely many such times. Take a countable union in \(y\). This proves transience even without first moments.
+
+## 2. A positive floor from finite weighted base susceptibility
+
+For a fixed \(d\ge5\), work on the homogeneous \((d+1)\)-regular tree, fixing an end as in [Hoffman–Johnson–Junge 2017, §3](https://arxiv.org/pdf/1404.6238#page=14). The parent is the neighbor toward the end. The level \(\ell(x)\) decreases by one to the parent and increases by one to each of the \(d\) children; take \(\ell(o)=0\). For \(0<\lambda<1\) put \(w(x)=\lambda^{\ell(x)}\). At the root start one frog; put no sleepers at its strict ancestors, and use the proposed iid law elsewhere. Momentarily define an auxiliary baseline from any \(x\): one initial active walker at \(x\), one sleeper at each vertex other than \(x\) and its strict ancestors, and no batches. Write \(F(x,y)\) for its probability of ever visiting \(y\). We need
+\[
+ M:=\sum_y \frac{w(y)}{w(x)}F(x,y)<\infty,                                \tag{3}
+\]
+where the ratio field and the probabilities depend only on the rooted oriented relative position, so \(M\) is independent of \(x\).
+
+For \(d\ge6\), take \(\lambda=(2d)^{-1/2}\). In the auxiliary process a move to the parent cannot awaken a sleeper, since the parent has already been visited or is a strict ancestor of the initial point. Dominate by spawning one extra walker at every move to a child. The conditional expected weight multiplication is \(m=(\lambda^{-1}+2d\lambda)/(d+1)=2\sqrt{2d}/(d+1)<1\), so the expected sum over all times of all active weights is at most \(w(x)/(1-m)\). In particular (3) follows. This is the weight calculation of Hoffman–Johnson–Junge Proposition 18.
+
+For \(d=5\), take \(\lambda=1/3\). Use exactly the 27-type, two-step branching-walk domination and the strict weighted mean-matrix certificate in [Hoffman–Johnson–Junge, proof of Theorem 1(ii)](https://arxiv.org/pdf/1404.6238#page=19). Their baseline has precisely the strict ancestors of the starting vertex removed, as here. Their final exact inequality is that all row sums of \(\Phi(\log 3)^{1024}\) are less than one. Thus \(\sum_{n\ge0}\Phi(\log 3)^n\) converges entrywise, bounding total expected weight at **even times**, counting at most three represented frogs per type. Adjacent odd-time total weights are at most \(2\max(\lambda,\lambda^{-1})\) times the previous even-time weights in the actual one-sleeper process, because each step creates at most one new frog per mover. This proves (3) at \(d=5\) as well. Only their established strict certificate is used, not a numerically guessed mean bound or their conclusion of transience alone.
+
+Now augment the ordinary sleeper at every allowed site by independent batch families, as in §1. Define \(E_j(x,y)\) as the event that the \(j\)-th batch is present at \(x\) and, when launched there, visits \(y\) using only its own \(N_j\) seed walkers and the ordinary sleepers off \(x\) and its strict ancestors. Let \(D_j(x,y)=\mathbb P(E_j(x,y))\). Conditional on its presence, the union of the reachable sets from the \(N_j\) seed walks is exactly the reachable set from those walks together: in preassigned paths, each reachable vertex is downstream of at least one seed. The seed-rooted submodels may share an ordinary environment, but a union bound, not independence, gives
+\[
+ D_j(x,y)\le p_j\min(1,N_jF(x,y)).
+\]
+For any fixed batch mean \(\mu_j=p_j N_j\) its weighted row bound is
+\[
+ \sum_y\frac{w(y)}{w(x)}D_j(x,y)
+ \le \mu_j\sum_y\frac{w(y)}{w(x)}\min(N_j^{-1},F(x,y))
+ \longrightarrow0                                                       \tag{4}
+\]
+as \(N_j\to\infty\), uniformly in \(x\) by symmetry and (3). Choose sizes so the sum over batch families of these bounds is \(\delta<1\). With one family of mean \(\mu-1\), make \(p_j\) arbitrarily small; for infinite mean choose \(\mu_j=1\) and make \(\sum_jp_j\) arbitrarily small, as well as \(\delta<1\).
+
+## 3. Disjoint chronological witnesses and the rooted conclusion
+
+We justify the product of block kernels that is needed when several seed clusters can read the same ordinary environment. In an actual first-visit ancestral chain from \(o\) to \(y\), split just before each source at which the chain uses an extra-batch frog. The initial segment is an ordinary-only visit event with probability \(F\); successive segments belong to \(E_j(x,y')\) for the corresponding batch origin and next endpoint. The strict-ancestor deletion in each auxiliary event is valid: on awakening \(x\), the visited nearest-neighbor set is connected and includes the path \(o\) to \(x\). Every strict ancestor of \(x\) has already been visited or belongs to the globally empty strict-ancestor ray of \(o\). Such sites cannot supply any new ordinary awakenings along the later segment. The first-visit parent choice gives strictly increasing activation times, so the ancestral origins are distinct. Each segment has a witness using only the ordinary path marks of its internal sources and the seed mark at the beginning (the starter at \(o\), or the relevant batch presence and paths at its origin). Its terminal vertex is only reached; its outgoing mark is not read. Thus the blocks have disjoint witnessing coordinates of the product of independent ordinary path marks and independent batch marks.
+
+Apply the [van den Berg–Kesten–Reimer disjoint-occurrence inequality](https://doi.org/10.1017/S0963548399004113), for arbitrary events in a finite product; the path events need not be increasing. For precision, restrict each block to visit by a common finite time within a finite ball. The full relevant walk prefixes form a finite product, grouping each ordinary path prefix, and each batch flag and batch prefix vector, into separate coordinates. A finite ancestry witness lies in these restrictions for all large time and radius. Iterating the inequality over blocks and increasing the restrictions to infinity bounds each specified disjoint-block event by the product of its individual block probabilities. This avoids conditioning on a previously explored, infinite ordinary cluster. Summing over the intermediate origins and batch labels therefore gives
+\[
+ \mathbb P(y\text{ is visited})\ \le\
+ \left(F\sum_{\ell\ge0}D^\ell\right)(o,y),\qquad D=\sum_jD_j .
+\]
+By the weighted row bounds (3)–(4) the expected total \(w\)-weight of all visited vertices is at most \(M/(1-\delta)\), with \(w(o)=1\). In particular only finitely many distinct level-zero vertices are visited almost surely. The whole tree has infinite total weight, so not every vertex is visited almost surely. The conditional path-trial argument of §1 then gives that no single vertex is visited infinitely many times. Hence there are **finitely many total visits to level zero**. This implies transience on the rooted \(d\)-ary tree by Hoffman–Johnson–Junge Corollary 16, which applies to arbitrary iid count laws. In that coupling the negative-level region is escaped a.s. by the positively biased level walk, and root returns on the rooted tree are bounded by visits to level zero in our homogeneous comparison.
+
+For the additional finite-mean first-moment assertion, conditional on visiting \(x\) its own sleeper count and paths are still independent and unseen. For one of its activated frogs the expected sum of \(w\)-weights of all subsequent visits is \(w(x)/(1-m_0)\), where \(m_0=(\lambda^{-1}+d\lambda)/(d+1)<1\) for the above \(\lambda\)'s (each satisfies \(1/d<\lambda<1\)). Its displacement level is exactly the simple biased walk, no matter what other frogs are activated. Sum these expectations over the activated sites, using the bound \(M/(1-\delta)\) and adding the starter. This shows that the expected number of level-zero visits in the homogeneous comparison is finite whenever the sleeper law has finite mean; the same coupling yields the claimed expectation for the rooted tree. With infinite mean only almost-sure transience is asserted.
