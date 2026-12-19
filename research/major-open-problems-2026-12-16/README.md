@@ -3534,6 +3534,7 @@
 
 - **Sharp stability for the real Lp volume product (R192 companion).** For every fixed 1 < p < 2 the deficit is equivalent to an explicit transport cost to an orthogonal cross, and the optimal Banach–Mazur modulus has a logarithmic transition at p = 3/2. [Proof](geometry/lp-subspace-volume-product-optimal-moduli.md)
   - **Sharp inequality beyond two.** For each fixed dimension the cross comparison and rigidity extend across p = 2 to an interval on its right, for real and complex subspaces, with a uniform relative cubic remainder. [Proof](geometry/lp-subspace-volume-product-sharp-beyond-two.md)
+  - **Asymmetric comparison note.** Explicit ratios and smooth non-even counterexamples to both simplex comparisons near p = 1. The endpoint contradiction is already implied by the authors’ symmetric theorem. [Note](geometry/boroczky-fodor-hug-centered-lp-zonoid-simplex-counterexample.md)
 
 - **Quantitative stability of critical planar spin-Ising crossings.** An all-time crossing-change bound for whole-plane rectangles and polynomial stability in finite free squares, giving the free-boundary covariance of Garban–Steif XIII.16. The qualitative no-exceptional-times theorem was already announced by Garban and Pete. [Proof](probability/garban-steif-critical-spin-ising-quantitative-crossing-stability.md)
 
@@ -3545,5 +3546,6 @@
 - **Dumas–Lopez Conjecture 41.** Every hereditary class of finite graphs that is well-quasi-ordered by ordinary induced embeddings is monadically dependent. Uncolored antichains in all four obstruction families give the implication without assuming 2-WQO; no bounded-clique-width conclusion is claimed for ordinary WQO. [Proof](logic/dumas-lopez-unlabelled-wqo-monadic-dependence.md)
 
 - **No percolation at criticality for planar Brownian path soup.** Digital vacancy and exact whole-trace block contacts settle Erhard–Martínez–Poisat’s planar critical question and transfer every supercritical regime to a fine lattice. The reverse lattice threshold bound and dimension three are not claimed. [Proof](probability/erhard-martinez-poisat-planar-critical-nonpercolation-and-transfer.md)
+  - **Planar threshold convergence.** The reverse lattice transfer follows from uniform subcritical finite-size bounds, and the lattice thresholds converge to the Brownian one. Includes power decay through criticality and stretched-exponential subcritical decay, not a critical-window limit. [Proof](probability/erhard-martinez-poisat-planar-subcritical-sharpness-and-threshold-convergence.md)
 
 - **Ordered binary WQO implies bounded twin-width.** The canonical permutation-matrix classes all have ordinary order-preserving antichains, so every hereditary WQO class in a fixed ordered binary signature has bounded twin-width and an exponential profile. This answers the ordered-binary case of the older profile problem, not the general one. [Proof](logic/ordered-induced-wqo-bounded-twin-width.md)
