@@ -3573,3 +3573,5 @@
 - **Vacant uniqueness for finite-time Wiener sausages.** In every dimension d ≥ 3 and for every positive intensity, duration and sausage radius, the vacant set has at most one unbounded component, answering Mu–Sapozhnikov’s finite-time question. The percolation threshold is not determined. [Proof](probability/mu-sapozhnikov-finite-wiener-sausage-vacant-uniqueness.md)
 
 - **Generic Jordan types for quaternary quintics.** Every characteristic-zero embedding-dimension-four Artinian Gorenstein algebra of socle five has generic middle corank at most one, giving exactly the two previously exemplified Jordan types (and unconditional strong Lefschetz at h₂ = 5, 6). No Betti-table classification is claimed. [Proof](algebra/abdallah-schenck-quaternary-quintic-generic-jordan-types.md)
+
+- **Roldán–Pensado’s universal quarter constant fails.** Fixed-width ellipses with area tending to infinity have area times lattice-avoidance probability greater than 1/4, with a reproducible rational certificate. This does not contradict the separate small-width double-limit theorem. [Proof and certificate](geometry/roldan-pensado-planar-lattice-void-quarter-counterexample.md)
