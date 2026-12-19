@@ -3588,3 +3588,5 @@
 - **Pouzet’s 2016 ordinary graph WQO/BQO question in bounded maximum degree.** A complete induced-cycle and branching-distance criterion, yielding uniformly bounded component cores with bare arms and BQO even for the countable age closure. No implication for unrestricted or labelled WQO is claimed. [Proof](logic/pouzet-bounded-degree-wqo-bqo-classification.md)
 
 - **Hoffman–Johnson–Junge Question 3, binary half.** The synchronous binary-tree frog model with exactly one dormant frog per site has uniformly positive root occupancy probability and distinct first-arrival intensity at every positive even time. Ternary weak recurrence remains open here. [Proof](probability/hoffman-johnson-junge-binary-frog-strong-recurrence.md)
+
+- **The 2004 Annals conjecture on infinite-time Wiener-sausage intersection.** The continuum rate is exactly the finite-time plateau for all positive radii and d ≥ 5, and almost all a rare large intersection localizes in one ball. The discrete predecessor is credited; no microscopic path-profile limit is claimed. [Proof](probability/van-den-berg-bolthausen-den-hollander-infinite-wiener-intersection.md)
