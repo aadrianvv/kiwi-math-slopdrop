@@ -3240,3 +3240,5 @@
 - **Kandić–Šivic’s one-power-compact factor question.** A positive commutator is itself in the Jacobson radical if either positive factor is power compact, over real or complex Banach lattices. The question only asked that some power be radical. [Proof](analysis/kandic-sivic-one-power-compact-positive-commutator-radical.md)
 
 - **Brasco–Magnanini’s heart codimension conjecture.** The affine hull of the heart is exactly the common fixed plane of the body’s mirrors, and the centroid lies in its relative interior. No regularity or strict convexity required. [Proof](geometry/brasco-magnanini-heart-codimension-reflections.md)
+
+- **Kandić–Šivic’s Volterra algebra size question.** Its diagonal image consists exactly of regulated functions; the algebra is proper in norm but strongly dense in the Volterra nest algebra and contains every compact causal operator. No full off-diagonal classification asserted. [Proof](analysis/kandic-sivic-volterra-semicommutant-algebra-diagonal.md)
