@@ -3304,3 +3304,5 @@
 - **Eggleston’s minimum-width theorem for arbitrary planar norms (companion).** Sharp half-length width bound and extremizer existence in every norm, with exact tripod equality in smooth strictly convex norms. The Euclidean theorem and standard Minkowski angles are credited. [Proof](geometry/eggleston-minkowski-planar-connected-width.md)
 
 - **Aldous–Lanoue (2012), universal local smoothing.** Resolves §3.3(i) for arbitrary symmetric rates and deterministic starts; (t^{-1}) is the sharp universal order, and the mechanism extends to Hilbert-space Poisson contractions. [Proof](probability/aldous-lanoue-averaging-universal-local-smoothness.md)
+
+- **Jeffs (2021), convex-union representability.** Decidable in all dimensions and existential-real complete for each fixed dimension at least two, even hardness on cones of that dimension. The prior planar decision consequence and unbounded-complexity polytopal representation are credited. [Proof](combinatorics/jeffs-convex-union-representability-decision.md)
