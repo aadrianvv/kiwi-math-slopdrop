@@ -3358,3 +3358,5 @@
 - **Hadamard ultralimits: one proximal test.** A one-point resolvent and envelope bound is exactly the properness criterion. In that case the resolvents, energy and slope recover jointly, and moving-time flows recover on the closure of the finite-energy domain, sharp even in the Euclidean plane. The older fixed-space semicontinuity statement is credited separately, not claimed new. [Proof](analysis/bacak-hadamard-ultralimit-one-proximal-test.md)
 
   - **Companion: arbitrary Riemannian Wiener sausages.** The unrestricted Lyons–Peres formulation fails on a complete transient four-manifold whose Brownian unit sausage contains an entire nonparabolic end. Together with the affirmative Ricci-lower-bound result, this gives a geometric scope distinction. [Proof](probability/lyons-peres-wiener-sausage-nonparabolic-riemannian-counterexample.md)
+
+- **Synge’s repeated-incircle limit (CFG B25).** Already in an isosceles family the limit is differentially transcendental in an algebraic vertex parameter, ruling out finite elementary formulas, but not representations by arbitrary special functions or implicit limits. [Proof](geometry/synge-poncelet-point-nonalgebraic.md)
