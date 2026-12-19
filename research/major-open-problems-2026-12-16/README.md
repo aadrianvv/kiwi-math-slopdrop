@@ -3503,6 +3503,7 @@
 - **Singular continuous diffraction is necessary for nowhere-dense spectral sets.** A bounded nowhere-dense spectral set would occupy at most half its essential closed support and require singular continuous diffraction. In particular compact positive-volume nowhere-dense sets and regular model-set spectra are excluded in all dimensions. The general measurable question remains open. [Proof](simple-spectrum/klm-nowhere-dense-singular-diffraction-and-half-closure.md)
 
 - **Bownik–Londner’s empty-interior Riesz-sequence question (2018/2019).** Every simple rotation quasicrystal of the stated form is a Riesz sequence on a set with no interval even modulo null sets, but cannot be one on a set with nowhere-dense essential closed support. The distinction follows from exact reciprocal frame bounds. [Proof](simple-spectrum/bownik-londner-simple-quasicrystal-empty-interior.md)
+  - **Euclidean model sets.** Exact averaged sampling–interpolation duality extends the obstruction to every regular model set on essentially nowhere-dense domains. [Proof](analysis/regular-model-sets-riesz-duality-nowhere-dense.md)
 
 - **Exact range laws for the two-dimensional comb walk.** The range process on the √n log n scale converges jointly to one quarter of Brownian local time, and the almost-sure limsup on the LIL scale is √2/4, with the entire cluster interval identified. The known expectation is credited; no almost-sure equivalent on the smaller scale. [Proof](probability/csaki-foldes-comb-range-functional-limit-and-sharp-lil.md)
 
