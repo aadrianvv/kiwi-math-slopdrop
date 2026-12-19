@@ -2427,7 +2427,7 @@
 - [Zhu’s Berezin spectrum question on the Euclidean disk](analysis/zhu-berezin-weighted-euclidean-spectrum.md), with exact full, point and Fredholm essential spectra for standard input and kernel weights, and conformal transport to smooth planar domains.
 
 - [The first missing Brownian span has an absolutely continuous law](probability/evans-pitman-tang-first-missing-span-absolute-continuity.md), resolving the T₁ clause of Evans–Pitman–Tang Open Problem 3.6(2) with an exact expectation formula for its density.
-  - The remaining S₁ clause of Open Problem 3.6: the whole Brownian span set is locally constant around every fixed deterministic positive horizon almost surely, yet its volume at time one has an absolutely continuous law and an exact probabilistic density formula. [Proof](probability/evans-pitman-tang-brownian-span-volume-absolute-continuity.md)
+  - The remaining S₁ clause of Open Problem 3.6: the whole Brownian span set is locally constant around every fixed deterministic positive horizon almost surely, yet its volume at time one has an absolutely continuous law and an exact probabilistic density formula. [Proof](probability/evans-pitman-tang-brownian-span-volume-absolute-continuity.md) The exceptional times have Hausdorff dimension at least 1/2 and strictly below 1. [Dimension proof](probability/evans-pitman-tang-span-change-times-dimension-drop.md)
 
 - [Cameron Problem 110: short orbital digraph counterexamples](algebra/cameron-short-orbital-digraph-counterexamples.md): odd-degree symmetric groups with two generators require radius n rather than n−1 for one ordered pair (positive words).
 
