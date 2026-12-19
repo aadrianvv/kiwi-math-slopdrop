@@ -3697,3 +3697,5 @@
 - **Rayleigh logarithmic law for the planar wait to a fresh site.** At deterministic observation times the conditional wait is controlled by the covered disk around the endpoint; the normalized waits have the exact Rayleigh tail and asymptotically independent macroscopic-time limits. Prior almost-sure limsup and discovery-index results are credited as different statements. [Proof](probability/erdos-revesz-next-new-site-rayleigh-log-law.md)
 
 - **Exact eventual census for fixed-rank pure O-sequences.** For every fixed codimension and type, counts distinct Hilbert vectors by an effective eventual quasi-polynomial of exact degree. This answers the fixed-parameter direction of BMMNZ Question 9.6, not the level-Hilbert comparison. [Proof](algebra/boij-migliore-miro-roig-nagel-zanello-pure-o-sequence-fixed-rank-census.md)
+
+- **Exact polynomial rare-wait rate for planar discovery.** Gives the deterministic-time exponent a²/(1−a) for waits longer than nᵃ, 0<a<1, and superpolynomial decay for a≥1. This complements the Rayleigh typical-wait theorem, not a separate ranking entry. [Proof](probability/erdos-revesz-next-new-site-polynomial-deviation-law.md)
