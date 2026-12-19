@@ -1,0 +1,48 @@
+# Every adaptive walk with at most d−1 nondegenerate step laws is transient
+
+Research proof, 19 December 2026. This proves Peres–Popov–Sousi (2012), Conjecture 3.3, and needs only finite second moments, rather than a \(2+\beta\) moment. The matrix result is a simultaneous congruence theorem for arbitrary positive definite matrices, not a simultaneous diagonalization theorem.
+
+## 1. Statement and priority
+
+Let \(d\ge3\), \(1\le k<d\), and let \(\mu_1,\ldots,\mu_k\) be centered laws on \(\mathbb R^d\), with finite second moments and positive definite covariance matrices \(C_1,\ldots,C_k\). Let \(X_n\) be an adapted process whose conditional law of \(X_{n+1}-X_n\), given its past and the present choice of an index, is the chosen \(\mu_i\). Then \(|X_n|\to\infty\) almost surely for every adapted rule. The same proof allows history-dependent mixtures of the given laws.
+
+[Peres–Popov–Sousi, *On recurrence and transience of self-interacting random walks*, 2012 preprint, Conjecture 3.3, author-deposited PDF p. 19](https://api.repository.cam.ac.uk/server/api/core/bitstreams/84df9135-4b97-4b22-b3a4-ca962f747975/content#page=19), asks this for \(d\ge4,\ k=d-1\) and a \(2+\beta\) moment. Their Theorem 1.3 proves that it suffices to find one invertible \(A\) for which \(\operatorname{tr}(A C_i A^{\mathsf T})>2\lambda_{\max}(A C_i A^{\mathsf T})\) for all \(i\). Their Proposition 2.4 already does this for two covariances, and Proposition 2.6 for \(d-1\) jointly diagonalizable covariances. Their Theorem 1.5 gives recurrent examples using \(d\) bounded, full-dimensional laws in every \(d\ge3\); the number of laws above is therefore sharp. See also their [arXiv record](https://arxiv.org/abs/1203.3459) and the [journal version](https://doi.org/10.1007/s00574-013-0036-4). The recent application by [Qin, arXiv:2611.41075, §5](https://arxiv.org/abs/2611.41075) still invokes the two-matrix case for its specific covariance segment; that application is neither needed here nor evidence by itself about priority for the full conjecture. The claims below are the general covariance alternative and the second-moment extension; no priority is claimed for the trace criterion under the original \(2+\beta\) hypothesis.
+
+## 2. The simultaneous strict trace inequality
+
+For \(B\) symmetric let
+\[
+L_i(B)=\operatorname{tr}(BC_i)I-2C_i^{1/2}B C_i^{1/2}.
+\]
+It suffices to find \(B\succ0\) such that every \(L_i(B)\succ0\). Indeed, \(A=B^{1/2}\) gives \(A C_i A^{\mathsf T}\) with exactly the same eigenvalues as \(C_i^{1/2}B C_i^{1/2}\), by the two Gram-matrix representations of \(B^{1/2}C_i^{1/2}\).
+
+Otherwise the linear subspace of tuples \((B,L_1(B),\ldots,L_k(B))\) is disjoint from the open product positive definite cone. Finite-dimensional separation, using that the former is a subspace and the latter a cone, gives a nonzero functional annihilating the subspace and nonnegative on the latter cone. With the Frobenius pairing, its coordinates \(Y_0,\ldots,Y_k\) are positive semidefinite. Annihilation is
+\[
+Y_0+\sum_{i=1}^{k} C_i^{1/2}\big[\operatorname{tr}(Y_i)I-2Y_i\big]C_i^{1/2}=0. \tag{1}
+\]
+If \(Y_i\ne0\), its trace is positive. At most one eigenvalue can exceed half the trace. If none does, the bracket in (1) is positive semidefinite and nonzero: in dimension at least three, its trace is \((d-2)\operatorname{tr}(Y_i)>0\). If one does, every other eigenvalue is strictly below half the trace, so the bracket has one negative and \(d-1\) positive eigenvalues, with no zero. These cases are preserved by invertible congruence.
+
+If (1) has any indefinite summands, take a nonzero vector orthogonal to the negative eigendirection of each such summand (after congruence). This is possible since there are at most \(k<d\) of them. Every indefinite summand has strictly positive quadratic form on that vector. The remaining summands, including \(Y_0\), have nonnegative quadratic form there, contradicting (1). If there are no indefinite summands, (1) is a sum of positive semidefinite matrices, at least one nonzero, again impossible. This proves the trace condition and, by the original Theorem 1.3, already settles the stated conjecture.
+
+## 3. A finite-second-moment trace criterion
+
+For completeness the trace condition is sufficient under only finite second moments for any finite family of centered laws, including singular laws whose transformed covariances satisfy the condition. After the fixed change of coordinates write \(Z_i\) for a step with covariance \(M_i=A C_i A^{\mathsf T}\). Fix \(0<\delta<1\) so small that
+\(\min_i\{\operatorname{tr}M_i-(2+\delta)\lambda_{\max}M_i\}>0\).
+The usual fixed negative power of the radius need not absorb large inward jumps at the second-moment endpoint. We choose its slope using the actual tails.
+
+Let \(g(s)=e^{2s}\max_i\mathbb P(|Z_i|>e^s/2)\). The tail-integral formula for second moments implies \(g\in L^1(\mathbb R)\). Choose locally bounded, nondecreasing \(w\ge1\) with \(w(s)\to\infty\) and \(wg\in L^1\): for instance add \(1_{[s_j,\infty)}\) to \(w\) for increasing \(s_j\to\infty\) at which \(\int_{s_j}^\infty g\le2^{-j}\). With \(\kappa(s)=\exp(-\delta\sqrt{1+s^2})\), put \(h=\kappa+\kappa*(wg)\). The kernel's first and second derivatives are bounded respectively by \(\delta\kappa\) and \(C_\delta\kappa\) in absolute value. Thus \(h\) is positive, integrable, smooth, and satisfies \(|h'|\le\delta h,\ |h''|\le C_\delta h\). For \(t\in[s-1,s]\) the tail factor defining \(g(t)\) is at least that defining \(g(s)\), so \(g(t)\ge e^{-2}g(s)\). Integrating the convolution over this interval yields \(h(s)\ge c_\delta w(s-1)g(s)\); in particular \(g(s)=o(h(s))\) at \(+\infty\).
+
+Set \(F(x)=\int_{\log|x|}^\infty h(s)\,ds\) at \(x\ne0\) and set \(F(0)=\int_{\mathbb R}h\). This function is bounded, positive, radially decreasing and tends to zero at infinity. At radius \(r>0\) and direction \(u=x/r\),
+\[
+D^2F(x)=\frac{h(\log r)}{r^2}
+\left[\left(2-\frac{h'(\log r)}{h(\log r)}\right)uu^{\mathsf T}-I\right].
+\]
+The Hessian term averaged against each \(M_i\) is at most \(-c h(\log r)/r^2\), uniformly in \(u,i\), by the strict margin. Differentiating this formula and using the first two derivative bounds gives \(\sup_{r/2\le |y|\le3r/2}\|D^3F(y)\|\le C h(\log r)/r^3\); \(h(\log|y|)\) is comparable to \(h(\log r)\) by the log-derivative bound.
+
+For \(|Z_i|\le r/2\) use the second-order Taylor expansion along the segment from \(x\) to \(x+Z_i\). The expected error is \(o(h(\log r)/r^2)\): indeed \(r^{-1}\mathbb E[|Z_i|^3 1_{\{|Z_i|\le r/2\}}]\to0\) by dominated convergence against \(|Z_i|^2\). For the complementary event the actual difference is bounded times its probability, which is \(o(h(\log r)/r^2)\) by the comparison with \(g\). Restoring the linear and quadratic terms on that event costs \(o(h(\log r)/r^2)\) as well, since \(r\mathbb E[|Z_i|1_{\{|Z_i|>r/2\}}]\le2\mathbb E[|Z_i|^2 1_{\{|Z_i|>r/2\}}]\to0\). The estimates are uniform over the finite family. The full linear term has mean zero. Hence the expected increment of \(F\) is nonpositive outside some fixed radius \(r_0\) for every law. Replacing \(F\) by \(\min(F,F(r_0e_1))\) gives a bounded global supermartingale along the walk: inside the ball the current value is the maximum, and outside only future values may be decreased.
+
+Lastly choose a unit vector not orthogonal to the linear support of any \(Z_i\). Centering and nonzero projected variance give constants \(\epsilon,p>0\) with \(\mathbb P(\langle Z_i,u\rangle>\epsilon)\ge p\) for all \(i\). At each block of \(m\) steps, conditional on its past, the chance all projections exceed \(\epsilon\) is at least \(p^m\). Iterating the conditional failure bound gives infinitely many such blocks for every fixed \(m\), almost surely. One endpoint of each such block has norm at least \(m\epsilon/2\), so the limsup norm is infinite. The capped \(F\) converges almost surely by the bounded supermartingale theorem, and along an unbounded subsequence its values tend to zero. On every bounded region it is bounded away from zero. Therefore the norm tends to infinity, as claimed.
+
+## 4. A sufficient condition for singular covariance families
+
+This extension is not needed for Conjecture 3.3. Suppose all \(C_i\succeq0\) have rank at least three, and, in increasing order, the ranks satisfy \(r_{(j)}>j\) for \(j=1,\ldots,k\). Then the same trace certificate and the same transience conclusion hold. Impose \(L_i(B)\succ0\) only on \(U_i=\mathrm{ran}(C_i)\); on \(U_i^\perp\) it is the strictly positive scalar \(\operatorname{tr}(BC_i)\) once \(B\succ0\). Repeat the separation with product factors of symmetric forms on \(U_i\). Equation (1) holds with \(Y_i\) supported on \(U_i\) and each bracket interpreted on that subspace, where \(C_i^{1/2}\) is invertible. Every nonzero semidefinite term remains nonzero. An indefinite term has one negative, \(r_i-1\) positive, and \(d-r_i\) zero eigenvalues. If there are \(m\ge1\) indefinite terms, the common orthogonal complement of their negative eigendirections has dimension at least \(d-m\). At least one of these terms has rank at least \(r_{(m)}>m\), so this common subspace cannot be contained in that term's kernel. Choose a vector in it outside that kernel. Its quadratic form is positive on the selected term and nonnegative on all others, again contradicting (1). The case of two supported laws of rank at least three is already covered under the original moments by Peres–Popov–Sousi, Remark 2.5. No converse to this sufficient rank test is asserted.
