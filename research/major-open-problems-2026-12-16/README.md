@@ -3608,3 +3608,5 @@
 - **Ordinary WQO/BQO for all hereditary binary-chain subclasses.** A finite library of ultimately uniformly recurrent words characterizes WQO, which implies BQO in this entire unlabelled subclass. The theorem does not cover arbitrary hereditary graphs, labels, or countable closures. [Proof](logic/oudrar-pouzet-zaguia-binary-chain-ordinary-wqo-bqo.md)
 
 - **Companion to main R402, codimension-four Gorenstein unimodality.** Two general linear cuts kill every degree above half the socle degree, sharply. The resulting cutoff constrains where the Stanley–Iarrobino property can first fail; the unrestricted SI question remains open. [Proof](algebra/codimension-four-gorenstein-sharp-second-reduction-number.md)
+
+- **Exact one-dimensional Poisson Brownian isolation tail.** The negative log of the survival probability is asymptotic to (2√2 a)⁻¹ √t log t √log log t, refuting the 2013 detection-order prediction. This is the stationary target, not a moving-target or connectivity statement. [Proof](probability/peres-sousi-stauffer-sharp-one-dimensional-isolation-tail.md)
