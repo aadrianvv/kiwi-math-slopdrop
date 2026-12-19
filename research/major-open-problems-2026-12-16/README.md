@@ -3527,3 +3527,5 @@
 - **No minimal pure-graph age representative.** A rigid uncolored graph encodes dense Cantor boundary sets; no representative of its age can embed in every same-age restriction, answering Pouzet–Zaguia Question 3. [Proof](logic/pouzet-no-age-minimal-pure-graph.md)
 
 - **Long induced paths without a path-minimal subgraph.** A countable diameter-two graph uses irrational rotations to force long path segments to retain their blocks under every induced embedding, answering the distinct Pouzet–Zaguia Problem 1(i) negatively. [Proof](graphs/pouzet-zaguia-no-path-minimal-induced-subgraph.md)
+
+- **Sharp stability for the real Lp volume product (R192 companion).** For every fixed 1 < p < 2 the deficit is equivalent to an explicit transport cost to an orthogonal cross, and the optimal Banach–Mazur modulus has a logarithmic transition at p = 3/2. [Proof](geometry/lp-subspace-volume-product-optimal-moduli.md)
