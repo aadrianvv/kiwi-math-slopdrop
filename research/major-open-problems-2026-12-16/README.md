@@ -3392,3 +3392,5 @@
   - **Companion: a stretched binary tree.** The same away-first priority leaves every site eventually empty on a leafless tree of maximum degree three with uncountably many ends. The root’s last occupation has a stretched-exponential tail. [Proof](probability/benjamini-foxall-kesten-nonbacktracking-stretched-binary-tree.md)
 
 - **Bourin–Harada–Lee’s absolute-order functional calculus conjecture.** A smooth strictly increasing function and a rank-one interlacing construction violate the proposed unitary comparison, even the nonstrict version. The Fredholm compression determinant isolates the obstruction. [Proof](analysis/bourin-harada-lee-absolute-order-functional-calculus-counterexample.md)
+
+- **Bačák–Reich’s two heat flows (2014): exact finite-kernel and target criteria.** Even after scalar time normalization the conjectured equality fails on a tripod. It holds universally for a finite reversible kernel exactly when every free site has at most one non-self neighbour; equality for one fixed positive three-site rank-one kernel characterizes convex Hilbert subsets. [Proof](analysis/bacak-reich-two-heat-flows-exact-cat0-classification.md)
