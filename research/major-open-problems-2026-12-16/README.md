@@ -3666,4 +3666,4 @@
 
 - **Joint densities of all finitely many ranked critical percolation masses.** Extends the Kiwi R404 local smoothing input to simultaneous disjoint reservoirs. The joint ranked law is absolutely continuous; the tagged factorial law also has smooth density and a mixed-difference lattice local limit. [Proof](probability/camia-conijn-kiss-joint-critical-percolation-cluster-mass-densities.md)
 
-- **Near-linear denominator bound for integral-parameter rational-angle Gegenbauer zeros.** The bound $\\varphi(b)\le4(L-1)$ makes the exact rational-angle classification effective over a much smaller denominator range. This is a companion to that classification. [Proof](geometry/rubin-gegenbauer-linear-totient-conductor.md)
+- **Near-linear denominator bound for integral-parameter rational-angle Gegenbauer zeros.** The bound φ(b) ≤ 4(L−1) makes the exact rational-angle classification effective over a much smaller denominator range. This is a companion to that classification. [Proof](geometry/rubin-gegenbauer-linear-totient-conductor.md)
