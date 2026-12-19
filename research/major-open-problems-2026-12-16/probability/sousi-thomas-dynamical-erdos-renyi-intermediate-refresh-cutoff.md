@@ -1,0 +1,63 @@
+# Gaussian joint cutoff on dynamical Erdős–Rényi at intermediate refresh rates
+
+Research draft, 19 December 2026. Companion to [the fast-refresh profile](sousi-thomas-dynamical-erdos-renyi-fast-refresh-crossover.md).
+
+Use the same model: \(p=\lambda/n\), with fixed \(\lambda>0\), independent bond-refresh rate \(\mu=\mu_n\), walker rates \(1/n\) per open edge, \(N=\binom n2\), and \(\pi=\operatorname{Ber}(p)^{\otimes N}\). Set
+\[
+b_n=\frac{1}{2\mu}\log\frac{N(1-p)}p,\qquad
+Q_t^\eta=\mathcal L_\eta(\eta_t),\qquad Q_t=Q_t^{\text{all open}} .
+\]
+For every \(\lambda>0\) there is an \(a_\lambda>0\) with the following property. If \(n\mu\) is bounded above and \(n\mu\ge (\log n)^{-a_\lambda}\) eventually, then
+\[
+\sup_{t\ge0}\left|d_n(t)-\|Q_t-\pi\|_{\rm TV}\right|\longrightarrow0 .
+\tag{1}
+\]
+In particular, \(d_n(b_n+z/\mu)\to 2\Phi(e^{-z}/2)-1\) for every fixed real \(z\). This is an exact worst-start **joint** cutoff profile at every fixed positive value of \(n\mu\), plus an interval of slower logarithmic powers, for subcritical, critical and supercritical \(\lambda\). The fast-refresh companion already covers \(n\mu\to\infty\), with a new profile when \(n\mu\) is of order \(\log n\) or larger. [Sousi–Thomas §5, Theorem 1.1 and Proposition 5.2](https://api.repository.cam.ac.uk/server/api/core/bitstreams/f6b899e6-e6bd-4f0d-abe7-b94016298cb2/content#page=21) prove joint cutoff for \(\lambda>1\) and \(\mu\le n^{-1}(\log n)^{-20}\), and environment-only cutoff with bounded rescaled window. Their star-transposition coupling is the prior mechanism used in §3 below. Their proof of simultaneous isolation uses the slow-rate hypothesis; this note replaces that step. We do not settle the gap of slower rates between the scopes, nor claim a quantified hitting law outside §2. Neither a targeted primary literature search nor the campaign index identified this intermediate joint profile.
+
+## 1. A spatial forest bound uniform over short environment windows
+
+Fix a deterministic initial environment and allow a deterministic time shift \(s_0\ge(\log n)/\mu\); the position there can be an arbitrary random function of the chain's history. Unconditionally, the graph at any \(s\ge s_0\) has independent coordinates with open probabilities between \(p(1-1/n)\) and \(p+1/n\). Split an ensuing interval of length \(T\) into blocks of length \(1/\mu\), with a possible final shorter block. In a block, the *union graph*, consisting of all edges open at some time therein, has independent edges of probability at most \(C_\lambda/n\): add the probability of an initially open edge to the probability of any open refresh in the block. Write \(D\) for a degree threshold. A block is good if the subgraph of its union graph formed by all edges incident to a vertex of union degree at least \(D\) is a forest.
+
+For \(D\) sufficiently large depending on \(\lambda\), the bad probability is \(q_D\le C_\lambda e^{-c_\lambda D\log D}\), uniformly in \(n,s_0\). To see this, condition on a given cycle of length \(\ell\ge3\) in the union graph (stochastic domination by \(G(n,C_\lambda/n)\) is also valid because the bad event is increasing). For that cycle to consist of high-incident edges, at least \(h=\lceil \ell/2\rceil\) of its vertices must have degree at least \(D\). Fix a choice of those vertices. At least \(h(D-2)/2\) among at most \(hn\) off-cycle incident edges must be present, since an edge supplies at most two of the required degrees. The binomial Chernoff bound is \([2e C_\lambda/(D-2)]^{h(D-2)/2}\). Sum over at most \(2^\ell\) choices and the expected \(C_\lambda^\ell/(2\ell)\) cycles; the resulting geometric series proves the stated bound.
+
+We need at most a fixed small fraction of bad time. If \(D=D_n\to\infty\), Markov's inequality and the uniformly small \(q_D\) suffice. For fixed large \(D\), the same property holds with probability \(1-o(1)\), provided \(\mu T\to\infty\). Here is a variance argument, to avoid assuming blocks are independent. If two block intervals are disjoint, their path event covariance is bounded by the maximal correlation between the environment at the end of the earlier block and the beginning of the later one, by the Markov property and conditional \(L^2\) contraction. For a single bond at times \(s,s+\Delta\), the normalized Bernoulli correlation is
+\[
+e^{-\mu\Delta}\sqrt{q(s)(1-q(s))/[q(s+\Delta)(1-q(s+\Delta))]}
+  \le C_\lambda e^{-\mu\Delta}.
+\]
+For the independent product, tensor the two coordinates \(1\) and the standardized Bernoulli at each end. Nonconstant basis correlations are products of single-bond correlations, so their largest singular value is the largest single-bond correlation. Thus the variance of the number of bad full blocks is \(O_\lambda(1+\mu T)\), by summing the exponential block-lag bound. Choose a fixed integer \(D_\lambda\ge64\) with \(q_{D_\lambda}<1/32\). In either use of \(D\) below, for all sufficiently large \(n\) the fraction of bad time is at most \(1/8\) with probability \(1-o(1)\); the final partial block contributes at most \(1/(\mu T)\).
+
+## 2. Simultaneous low degree by Feynman–Kac, then simultaneous isolation
+
+In a good block orient each tree of the high-incident forest away from one root. Every vertex has at most one incoming oriented edge. At time \(s\) in this block let \(B_s=\{x:\deg_{\eta_s}(x)\ge D\}\). Every current edge incident to \(B_s\) is among the oriented forest edges. For the (counting-measure) Dirichlet form of the conditional walker generator \(L_s\),
+\[
+\mathcal E_s(f)=\frac{1}{n}\sum_{\{x,y\}\,\mathrm{open}}(f(x)-f(y))^2
+\ge \frac{D}{2n}\sum_{x\in B_s} f(x)^2-\frac{3}{2n}\sum_x f(x)^2 .
+\tag{2}
+\]
+Indeed on every current oriented edge \(x\to y\), \((f(x)-f(y))^2\ge f(x)^2/2-f(y)^2\); a vertex in \(B_s\) has at least \(D-1\) outgoing edges and every vertex contributes at most one negative term. In a bad block use only nonnegativity of \(\mathcal E_s\).
+
+Condition on the entire deterministic environment path over \([s_0,s_0+T]\) and take the potential \(V_s(x)=(D/(2n))1_{\{s\text{ good}\}}1_{B_s}(x)\), now also deterministic. Each piecewise-constant Feynman–Kac factor has \(\ell^2\)-operator norm at most \(\exp(3\,\mathrm{length}/(2n))\), since \(L_s+V_s\le 3/(2n)\) by (2). There are almost surely finitely many factor changes on this finite interval. A point start has norm 1 and the terminal all-ones vector norm \(\sqrt n\), so for every start the probability that the occupation of high degree during good blocks exceeds \(T/8\) is at most
+\[
+\sqrt n\,\exp\!\left[\frac{3T}{2n}-\frac{DT}{16n}\right].
+\]
+This holds uniformly even if the initial position depends on the initial graph. Use two walkers with the *same* environment and independent proposals before simultaneous isolation; the bound holds separately for each. With \(T=64 n\log n/D\), \(D\ge64\) and the §1 good-time event, the two walkers are simultaneously of degree \(<D\) for at least \(T/2\) with probability \(1-o(1)\).
+
+Whenever both are low, start a trial of duration \(n\) without changing their processes. (If they have already met, the desired coupling can instead end.) Wait until both are low again after that duration to start the next trial. These times are stopping times of the pair; if the stopping time lands at the endpoint of a previous trial we start immediately. Given past at a trial start, the following sufficient events are independent: no proposal from either fixed current position to one of its initially open neighbors, no open refresh in the union of the two incident stars, and at least one closed refresh on each currently open star edge. In the first condition one can generate the Poisson proposal clock with labels at the fixed initial positions; together the conditions imply that there is no actual move and that both vertices are isolated by the trial end. Thinning separates independent open and closed refresh clocks. If \(n\mu\le K\) the conditional probability is at least
+\[
+r_n=e^{-2\lambda K}\,[c_K(1\wedge n\mu)]^{2D}
+\tag{3}
+\]
+with a fixed \(c_K>0\), using at most \(2D\) initially open edges. The low time up to \(T\) lies in the sequence of trial windows except for their endpoints. Thus \(T/2\) low time yields at least \(\lfloor T/(2n)\rfloor-1\) complete trials. The conditional failure products apply without conditioning on good blocks or on that occupation event, by iterating at the real trial starts. It follows that joint isolation occurs by \(T\) except with probability \(o(1)\) when \(r_n\log n/D\to\infty\).
+
+To verify all chosen scales, take \(a_\lambda=1/(8D_\lambda)\). If \(n\mu\ge1/\log\log n\), choose \(D=\lfloor\sqrt{\log\log n}\rfloor\) (and take \(n\) sufficiently large so \(D\ge64\)). Then \(\log(1/r_n)=O_K(D[1+\log\log\log n])=o(\log\log n)\). If \((\log n)^{-a_\lambda}\le n\mu<1/\log\log n\), take \(D=D_\lambda\) fixed, so \(r_n\ge c_{\lambda,K}(\log n)^{-1/4}\), use the fixed-threshold variance argument in §1, and still have the desired trial count. In both regimes \(\mu T\to\infty\) and \(\mu T/\log n=64 n\mu/D\to0\).
+
+## 3. Recall the star permutation, with success uniform in bounded \(n\mu\)
+
+Suppose two walkers \(X,Y\) have just become isolated at labels \(x,y\) in their common graph (if equal, use identical future). From this stopping time use the transposition \(\sigma\) of these labels to couple the two environments and walkers: the second is \((\sigma X,\sigma\eta)\) up to the end of a two-star excursion. This is possible because the common graph is unchanged by swapping two isolated vertices and the chain is equivariant. An excursion waits for the first open bond incident to \(\{x,y\}\) and then for the first subsequent time when both stars are empty again. At that time the graphs agree; the walkers coalesce if \(X\notin\{x,y\}\), otherwise start another excursion with the same two labels. This is the coupling of Sousi–Thomas Definition 5.3 and following construction; here are bounds that do not assume \(n\mu\to0\).
+
+The mean excursion length is \(O_\lambda(1/\mu)\), since the star empty probability in its stationary product law is \((1-p)^{2n-3}\) and the mean empty holding time is \(1/[(2n-3)p\mu]\). Regeneration at the empty state gives the excursion-cycle mean as the holding mean divided by that stationary empty probability (finite irreducible chain). For success, with probability bounded below the first opened bond is \(xz\) for a third label \(z\), this bond stays open for a duration \(\ell\in[1/\mu,2/\mu]\), and no other edge of the two stars opens before it closes. These probabilities are from independent thinned opening/closing clocks. Conditional on such an environment segment, let \(g(u)=\mathbb P(X=x)\) at time \(u\) after \(xz\) opened. Initially \(g(0)=1\), and since only \(xz\) is present at \(x\), \(g'(u)=(\mathbb P(X=z)-g(u))/n\le (1-2g(u))/n\). Also \(y\) stays isolated. Thus the conditional success probability at closure is at least \((1-e^{-2\ell/n})/2\ge(1-e^{-2/K})/2\), regardless of the exterior graph. The uniformly positive excursion success and uniformly bounded conditional mean duration imply expected extra duration \(O_{\lambda,K}(1/\mu)\) by summing conditional means over attempted cycles. Markov's inequality and \(\mu T\to\infty\) give full coupling by \(2T\) with probability \(1-o(1)\).
+
+## 4. Splicing at the beginning of the cutoff window is unnecessary
+
+For every \(t\ge(5/4)\log n/\mu\), start the above two-walker coupling at \(s_0=t-2T\), which is at least \((\log n)/\mu\) for all sufficiently large \(n\). Take the first walker and graph from the actual deterministic-start chain, and the second from that **same** random graph with a new uniform independent position. The two-walker estimates were uniform in position and used only the unconditional short-window graph domination, so they apply even if the first position is correlated with the graph. The terminal law of the second chain is \(U_n\otimes Q_t^\eta\): for its correct marginal law, the symmetric conditional spatial generators preserve uniformity even given its entire graph path. Therefore for such \(t\), uniformly over deterministic \((x,\eta)\), the actual joint law has distance \(o(1)\) from \(U_n\otimes Q_t^\eta\). The worst environment distance comes from the all-open state by the product preserving kernel (fast-profile companion §3). For earlier \(t\), the all-open graph distance is \(1-o(1)\) uniformly by the binomial mean-separation test, since \(e^{-\mu t}\ge n^{-5/4}\). Equation (1) follows. The binomial likelihood expansion in the fast-profile companion §4 (or its \(w=1\) limit) now gives the claimed exact Gaussian cutoff, not just its leading time.
