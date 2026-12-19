@@ -3274,3 +3274,5 @@
 - **Upper-moderate tree-inversion coefficients (Foatafest companion).** The coefficient asymptotic extends without a logarithmic loss to k≫n^{3/2} when the deficit remains a positive fraction of n². The central excursion-area local-limit regime is prior. [Proof](combinatorics/stanley-tree-inversion-all-upper-moderate-coefficients.md)
 
 - **Near-maximal tree-inversion coefficients (Foatafest companion).** The bounded-composition asymptotic holds throughout the subquadratic deficit regime, with an explicit Gumbel cutoff relative to unrestricted compositions. [Proof](combinatorics/stanley-tree-inversion-near-maximal-coefficients.md)
+
+- **Atlas speed and expected collision rates (Banerjee–Budhiraja).** Ranked speed follows from the product equilibrium, but bare absolute continuity can force the normalized expected first collision local time to diverge even with all fixed-time moments. An explicit integrability condition restores convergence; the separate strong attraction question remains open. [Proof](probability/banerjee-budhiraja-atlas-local-time-attraction-and-speed.md)
