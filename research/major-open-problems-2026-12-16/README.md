@@ -3647,3 +3647,5 @@
 - **Stationary spatial voter diversity: common Gaussian fluctuations of ages and sizes.** In the finite-mutation spatial torus regime, gives exact first-order mean and variance coefficients and the joint age–abundance functional CLT, independent of the known macroscopic Poisson–Dirichlet masses. [Proof](probability/aldous-fill-voter-opinion-diversity-functional-central-limit.md)
 
 - **Exact Poisson ages and abundances on each mesoscopic voter scale.** Complements the coarse voter CLT with explicit joint age-size intensity, independent across fixed scale exponents and independent of the macroscopic masses and coarse Gaussian limit. [Proof](probability/aldous-fill-voter-mesoscopic-age-abundance-poisson.md)
+
+- **Exact mean missed area for the randomized integer hull of any fixed planar polygon.** Finds the angle-independent leading coefficient per vertex under independent random rotation and translation, sharpening the known order. [Proof](geometry/barany-matousek-planar-integer-hull-exact-polygon-deficit.md)
