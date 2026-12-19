@@ -3356,3 +3356,5 @@
   - **Companion: Wiener sausages under a Ricci lower bound.** Neumann recurrence holds on every complete manifold with a global Ricci lower bound, including collapsed metrics and ends where the equilibrium potential does not tend uniformly to zero. [Proof](probability/lyons-peres-wiener-sausage-parabolicity-lower-ricci.md)
 
 - **Hadamard ultralimits: one proximal test.** A one-point resolvent and envelope bound is exactly the properness criterion. In that case the resolvents, energy and slope recover jointly, and moving-time flows recover on the closure of the finite-energy domain, sharp even in the Euclidean plane. The older fixed-space semicontinuity statement is credited separately, not claimed new. [Proof](analysis/bacak-hadamard-ultralimit-one-proximal-test.md)
+
+  - **Companion: arbitrary Riemannian Wiener sausages.** The unrestricted Lyons–Peres formulation fails on a complete transient four-manifold whose Brownian unit sausage contains an entire nonparabolic end. Together with the affirmative Ricci-lower-bound result, this gives a geometric scope distinction. [Proof](probability/lyons-peres-wiener-sausage-nonparabolic-riemannian-counterexample.md)
