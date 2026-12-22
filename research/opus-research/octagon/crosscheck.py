@@ -36,4 +36,4 @@ for e in itertools.product(range(9),range(m),range(m)):
         u, w = Q[1]-Q[0], Q[2]-Q[0]; a = u[0]*w[1]-u[1]*w[0]; O = frozenset(tuple(np.round(co[j]@Q,4)+0.) for j in range(8))
         (gen if abs(a) > 1e-6 else col).add(O)
 print("systems", tot, "numerically singular (skipped)", sing)
-print("octagons of nonzero area:", len(gen), " collinear sets with 8 distinct points:", sum(len(o)==8 for o in col))
+print("octagons of nonzero area:", len(gen), " zero-area solutions found:", len(col))
