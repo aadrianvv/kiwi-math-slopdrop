@@ -28,3 +28,7 @@ Zenodo ("Rolewicz"), hexagonmath.org ("Rolewicz": no works match), web. Full tex
 * Failing shortcuts: max/min-area affine hexagon in each disc (decoupled choice) does not suffice in (1); putting three norms
   in Auerbach position on coordinate planes and fitting the fourth between hull and the intersection of cylinders fails for
   some Auerbach choices.
+* Strict non-global local maxima exist for "maximise sum log det T_ii under contraction constraints", so a pure KKT proof fails.
+* Promising normal form ("R,S family"): planes E1:(x,u,u) E2:(x,-u,u) E3:(u,y,u) E4:(-u,y,u); K1,K2 through (±1,±1),(±R,0) and
+  K3,K4 through (±1,±1),(±S,0) (coordinates (x,u) resp. (y,u)); for every norm and every R>1 such placements exist (1-parameter).
+  If K_i has supports (±a,1-a) at (±1,1) (symmetric chord condition) crossing functionals are (±a,±a',1-a-a').
