@@ -1,5 +1,14 @@
 # The Hutchcroft–Münch diffusion conjecture holds on average
 
+> **Priority note added on 22 December 2026 (after the write-up).** Most of this note is **not new**. M. Kripner,
+> V. Rozhoň, R. Šámal, M. Šindelář and A. Zámečník, *Stationary diffusion on nonnegatively curved graphs*
+> ([hexagonmath.org/2611.00052v1](https://hexagonmath.org/2611.00052v1), 4 November 2026), already prove that the lazy
+> random walk started in stationarity (that is, from an average vertex) on a bounded-degree graph of nonnegative
+> Ollivier–Ricci curvature has E d(X₀,Xₙ)² ≤ 4Dn, with Gaussian upper tails, including unimodular random graphs. Our
+> novelty audit reports that this covers Theorem A, the diffusive half of Theorem B (with a better constant than 94d) and the
+> unimodular half of Theorem C. The author's search missed it. The internal review of this note was interrupted before
+> a verdict, while investigating a failing numerical check on one test graph: **treat the note as unverified.**
+
 **AI-generated research draft. Not peer reviewed.**
 
 **Source question.** [Hutchcroft and Münch, Conjecture 5.1](https://arxiv.org/abs/2512.03968v1), restated in [Zhou, Conjecture 1.2](https://arxiv.org/abs/2607.27162) and [Brena, Hutchcroft and Münch, Remark 1.4](https://arxiv.org/abs/2512.03968v2): if $G$ has degrees at most $D$ and nonnegative Ollivier–Ricci curvature, is $\mathbb E_xd(X_0,X_n)^2\le C_Dn$ for **every** vertex $x$ and every $n$? This is equivalent to uniform volume doubling at every center ([equivalence](../../hutchcroft-munch/stationary/local-duality.md)). The polynomial volume bound in the same conjecture is known ([2612.08697](https://arxiv.org/abs/2612.08697), [2612.15157](https://arxiv.org/abs/2612.15157)).

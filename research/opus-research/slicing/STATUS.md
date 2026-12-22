@@ -17,3 +17,20 @@ for every even log-concave probability mu on R^n.
 ## Line of attack
 Transport T from the Gaussian to mu, J=dT, S=log J (even). For the cube S is exactly a degree-two Hermite polynomial. Try to
 adapt the sharp simplex argument with chaos degree one replaced by degree two.
+
+## Progress (route 2, promising): 1-symmetric bodies, all dimensions
+Target theorem: every 1-symmetric convex body K (invariant under coordinate sign changes and permutations) in R^n has L_K <= 1/sqrt 12.
+Induction on n by slicing with x_1=t. Let K_+ = K cap positive orthant, m=n-1, phi(t)=|K_t|^{1/m} (concave, nonincreasing by
+Brunn-Minkowski). Permutation symmetry + induction give int t^2 phi^m = int_{K_+} x_1^2 <= (1/3) int phi^{m+2}.
+So everything follows from the ONE-DIMENSIONAL LEMMA (L): for concave nonincreasing phi>=0 on [0,beta], m>=2,
+   3 int t^2 phi^m * (int phi^{m+2})^m <= (int phi^m)^{m+3}.
+(L) is verified numerically (max 0 at constants). Reduction: a maximiser is flat-then-affine-then-dropped (perturb phi^m linearly in a
+3-dimensional family; int phi^{m+2} is strictly convex). Remaining: a two-parameter inequality for all m; G as function of the truncation
+length changes monotonicity once (numerically), end value ok by a convexity argument in the flat length. n=2 is done by hand.
+
+## Route 1 (all symmetric bodies, open): Gaussian transport functional
+Local (second-variation) numerics at the cube are favourable, no global matrix argument found.
+
+Update: plan for closing (L): put delta=1/(m+1), and compare exponent m with exponent 1 along delta in (0,1/2] at fixed y=(m+1)*log(1/phi(end)),
+al=(m+1)*(flat length). The log-deficit Theta is numerically decreasing in delta with >=6% margin in the derivative inequality, and
+m=1 is a polynomial identity check (done). Writing a rigorous interval verification of Theta_delta<0 (script verify_theta.py).

@@ -1,5 +1,12 @@
 # Finite length of permutation modules over primitive Ramsey structures, with a consequence for Thomas's conjecture
 
+> **Priority note added on 22 December 2026 (after the review).** The free-amalgamation case, Corollary 2(a), is **not
+> new**: A. Pongrácz, *Finite-length permutation modules for free-amalgamation structures of arbitrary arity*
+> ([hexagonmath.org/2611.00356v1](https://hexagonmath.org/2611.00356v1), 12 November 2026), proves finite composition length
+> over every field for free-amalgamation classes in any finite relational language with a generic linear order, also
+> with finitely many points named. The author's and the referee's searches missed it; our novelty audit found it. The
+> audit reports that the homogeneous partial orders, the metric spaces and the finite-cover theorem are not in that paper.
+
 AI-generated research draft. Not peer reviewed. 22 December 2026.
 
 **Source question.** S. Thomas, *Reducts of the random graph*, J. Symbolic Logic 56 (1991) 176-181: does every countable
