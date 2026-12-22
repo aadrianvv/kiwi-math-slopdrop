@@ -4,7 +4,7 @@
 
 AI-assisted proofs, counterexamples and partial results in discrete mathematics, probability, number theory and geometry. Maintained by **Adrián Vázquez Velasco** ([`@aadrianvv`](https://github.com/aadrianvv)).
 
-**[All results by rank](#all-results-by-rank) | [Results by field](#results-by-field) | [Projects](#project-ranking) | [Review status](#review-status) | [Detailed ranking](RANKING.md) | [Cite](#how-to-cite)**
+**[All results by rank](#all-results-by-rank) | [Results by field](#results-by-field) | [Projects](#project-ranking) | [Review status](#review-status) | [Browse full ranking by tier](integration/tiers/README.md) | [Cite](#how-to-cite)**
 
 <!-- generated:notice:begin -->
 > [!IMPORTANT]
@@ -95,7 +95,7 @@ Ten selected results from across the collection, chosen for their mathematical i
 
 A ✓ in **Rev.** opens the literature assessment for that result. A dash means no assessment is linked. [Original computation roles](review/computation-roles.tsv) | [Additional computation roles](integration/computation-roles.tsv)
 
-**IDs** follow the original codes for waves (W3.7), audits (A.C3) and project chapters (P5a). New standalone contributions use R codes. Tied results share a rank, as in 1, 2, 2, 4. [Ranking and scope notes](RANKING.md) | [Full data](integration/ranking.tsv)
+**IDs** follow the original codes for waves (W3.7), audits (A.C3) and project chapters (P5a). Standalone contributions use R and S codes, with S identifying the December 16 research campaign. Tied results share a rank, as in 1, 2, 2, 4. [Browse by tier](integration/tiers/README.md) | [Full ranking and scope notes (bulk Markdown)](RANKING.md) | [Full data](integration/ranking.tsv)
 
 ---
 
