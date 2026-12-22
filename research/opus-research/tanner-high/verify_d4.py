@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certified checks (A1), (A2), (A3) for PROOF.md (Tanner's Conjecture 1 in dimension four, middle range).
+"""Certified checks (V1), (V2), (V3) for PROOF.md (Tanner's Conjecture 1 in dimension four, middle range).
 Needs python-flint only.  All comparisons are between arb balls; enclosures on boxes come from Taylor expansions
 with arb coefficients (remainder coefficient evaluated on the whole box).
 Usage:  python3 verify_d4.py          (options: 'quick' = coarse smoke test of the code paths, not a proof)"""
@@ -119,7 +119,7 @@ def Yx_box(branch, c, w, km, dk):
     b = taylor(lambda s: (lambda y: [y.d, y.c])(Yfun(blocks(branch, s), H(cst(kbox), None, cst(arb(1))))), c, w)
     return a[0]+arb(0, 1)*dk*b[0], a[1], a[2]+arb(0, 1)*dk*b[1]
 Umax = Q(2, 3).sqrt()
-def check_A2(kl, kh, NK, minw):
+def check_V2(kl, kh, NK, minw):
     """for kappa in [kl,kh], 1/3<=x<=1:  k(x)>kappa  or  Y_x(kappa,x)<0  or  Y(kappa,x)>1-kappa/4.   returns (ok, boxes)"""
     n = 0; stack = [('L', arb(0), arb(1), (kl+(kh-kl)*i/NK), (kl+(kh-kl)*(i+1)/NK)) for i in range(NK)]
     stack += [('R', arb(0), arb(1), q[3], q[4]) for q in stack]
@@ -142,7 +142,7 @@ def kappa_of(b0):   # b0 exact point: enclosure of kappa = k(x0)(1+3x0^2/5)
     if x*x > T3: b = blocks('R', arb_series([x]))
     else: b = blocks('L', arb_series([(1-3*x*x).sqrt()]))
     return c0(b[4].a)*(1+Q(3, 5)*x*x)
-def check_A1(bl, bh, N):
+def check_V1(bl, bh, N):
     """0<kappa<3, lambda=1-kappa/4-Y(kappa(x0),x0)>0 on [bl,bh]"""
     xl, xh = x0_of(bl), x0_of(bh); x1 = 1/S3; mn = None
     jobs = []
@@ -162,14 +162,13 @@ def pq_box(a, b):
     """enclosures of rho p(x0(b)), rho^3 q(x0(b)) on [a,b] by monotonicity of p,q (increasing) and rho (decreasing)"""
     def P(z):
         x = x0_of(z); 
-        if not x > T3+Q(1, 10**12): return arb(0), 3*S3*8*Q(1, 27)    # z=1/4: x=1/3, q(1/3)=8 sqrt3/27*... replaced below
+        if not z > Q(1, 4): return arb(0), 8*S3/27                    # z=1/4: x=1/3, regular tetrahedron inscribed in the unit ball
         ctx.cap = 1; bl = blocks('R', arb_series([x])) if x*x > T3 else blocks('L', arb_series([(1-3*x*x).sqrt()]))
         p = c0(bl[5].a); return p, (p+4*x*c0(bl[3].a))/3
     pa, qa = P(a); pb, qb = P(b)
-    if a <= Q(1, 4): qa = 8*S3/27                                     # volume of the regular tetrahedron in the unit ball
     ra, rb = (1-a*a).sqrt(), (1-b*b).sqrt()
     return hull(pa*rb, pb*ra), hull(qa*rb**3, qb*ra**3)
-def check_A3(bl, bh, mult=Q(7, 5), NK=400, NX=4000, NH=300, NB=600):
+def check_V3(bl, bh, mult=Q(7, 5), NK=400, NX=4000, NH=300, NB=600):
     """m int_0^1 rho^3 j3(m rho^2) dh < m v0 - s0,  m = mult*kappa(b0),  rho=sqrt(1-h^2)"""
     pp, qq = [], []
     for i in range(NX+1):
@@ -185,7 +184,7 @@ def check_A3(bl, bh, mult=Q(7, 5), NK=400, NX=4000, NH=300, NB=600):
         k = Kmax*i/NK*(1+1e-12); J.append(max(qq[j+1]-pp[j]/k for j in range(NX))*(1+1e-12))
     J = [J[0]]+J
     up = lambda k: J[max(1, int(math.ceil(k/Kmax*NK*(1+1e-12))))]
-    g = Q(1, 4); h = (bh-g)/NB; s = arb(0); v = 25*arb(5).sqrt()/384; worst = 0; a = g; ka = None
+    g = Q(1, 4); h = (bh-g)/NB; s = arb(0); v = 25*arb(5).sqrt()/384; worst = 0; a = arb(g); ka = None
     for i in range(1, NB+1):
         b = arb((g+h*i).mid()) if i < NB else bh; F = pq_box(a, b); s1 = s+5*(b-a)*F[0]; v1 = v+5*(b-a)*F[1]
         if b > bl:
@@ -204,6 +203,6 @@ if __name__ == '__main__':
     t0 = time.time(); quick = 'quick' in sys.argv
     bl, bl3, bh = Q(325, 1000), Q(35, 100), Q(483, 1000)
     kl, kh = lo(kappa_of(bl)), hi(kappa_of(bh)); print('kappa range', float(kl), float(kh))
-    print('(A1)', check_A1(bl, bh, 300), '%.0fs' % (time.time()-t0), flush=True)
-    print('(A3)', check_A3(bl3, bh), '%.0fs' % (time.time()-t0), flush=True)
-    if not quick: print('(A2)', check_A2(arb(kl), arb(kh), 20, Q(1, 10**5)), '%.0fs' % (time.time()-t0), flush=True)
+    print('(V1)', check_V1(bl, bh, 300), '%.0fs' % (time.time()-t0), flush=True)
+    print('(V3)', check_V3(bl3, bh), '%.0fs' % (time.time()-t0), flush=True)
+    if not quick: print('(V2)', check_V2(arb(kl), arb(kh), 20, Q(1, 10**5)), '%.0fs' % (time.time()-t0), flush=True)

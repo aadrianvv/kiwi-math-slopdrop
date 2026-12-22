@@ -16,3 +16,9 @@
 (15, 15, 19) certified 6.9
 (15, 17, 17) certified 6.9
 certified without symmetry: 17  failed: []
+(15, 19, 19) certified 11.1
+(17, 17, 19) certified 13.2
+(15, 21, 21) certified 29.7
+(17, 19, 21) certified 25.7
+(19, 19, 19) certified 22.7
+certified without symmetry: 5  failed: []

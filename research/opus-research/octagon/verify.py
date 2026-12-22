@@ -3,11 +3,14 @@
 
 All numbers are p + q*sqrt(2) with integers p, q, stored as pairs (p, q).  No floating point is used.
 The centre of the octagon is NOT assumed to be the centre of symmetry.
-Usage: python3 -S verify.py          (about two minutes)
+Usage: python3 -S verify.py          (one to two minutes)
        python3 -S verify.py --test   (also runs the same code on polygons that do have octagons)
 """
 import sys
 from itertools import product, combinations
+
+def need(cond, msg=''):
+    if not cond: raise SystemExit('CHECK FAILED: '+str(msg))
 
 # ---------- arithmetic in Z[sqrt 2] ----------
 def add(a, b): return (a[0]+b[0], a[1]+b[1])
@@ -32,8 +35,8 @@ def coefficients():
     lam = (1, 1)                        # p_{j+3} - p_j = (1+sqrt 2)(p_{j+2} - p_{j+1})
     for j in range(3, 11):
         c.append([add(c[j-3][i], mul(lam, sub(c[j-1][i], c[j-2][i]))) for i in range(3)])
-    assert c[8:11] == c[0:3]            # the recursion closes up after eight steps
-    for r in c: assert add(add(r[0], r[1]), r[2]) == ONE
+    need(c[8:11] == c[0:3])             # the recursion closes up after eight steps
+    for r in c: need(add(add(r[0], r[1]), r[2]) == ONE)
     return c[:8]
 C = coefficients()
 
@@ -46,14 +49,14 @@ def check_simple(V):
     m = len(V)
     E = [(V[i], V[(i+1) % m]) for i in range(m)]
     for i in range(m):
-        assert sgn(sub(E[i][0][0], E[i][1][0])) != 0, "vertical edge"
+        need(sgn(sub(E[i][0][0], E[i][1][0])) != 0, "vertical edge")
         for j in range(i+1, m):
             a, b = E[i]; c, d = E[j]
             o = [sgn(cross(vsub(b, a), vsub(c, a))), sgn(cross(vsub(b, a), vsub(d, a))),
                  sgn(cross(vsub(d, c), vsub(a, c))), sgn(cross(vsub(d, c), vsub(b, c)))]
-            assert o[0] or o[1], "two edges on one line"
+            need(o[0] or o[1], "two edges on one line")
             if j == i+1 or (i == 0 and j == m-1): continue          # adjacent: lines differ, so only the shared vertex
-            assert o[0]*o[1] > 0 or o[2]*o[3] > 0, ("edges meet", i, j)
+            need(o[0]*o[1] > 0 or o[2]*o[3] > 0, ("edges meet", i, j))
 
 def det3(M):
     a, b, c = M
@@ -174,7 +177,9 @@ def report(V, name):
     print("   singular systems of all five equations:", len(unr), " of which consistent:", len(cons), cons[:10])
     pts = {frozenset(k) for k in col}
     print("   labelled solutions of zero area:", len(col), " as point sets:", len(pts))
-    for s in sorted(pts, key=len): print("     ", len(s), "distinct points:", sorted(s))
+    print("      sizes of these sets:", {k: sum(len(s) == k for s in pts) for k in sorted({len(s) for s in pts})})
+    for s in pts:
+        if len(s) == 8: print("      eight distinct collinear points:", sorted(s))
     print("   labelled genuine octagons:", len(gen), " as point sets:", len({frozenset(k) for k in gen}))
     return len(gen), len(cons)
 

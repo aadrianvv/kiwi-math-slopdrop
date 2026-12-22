@@ -10,7 +10,7 @@ section 3; A. Lin, [arXiv:1811.04783](https://arxiv.org/abs/1811.04783)). The ta
 contain d+1 equidistant points, d = a_1+…+a_k, for all k and all a_j ≥ 1, first for p = 1, then for all 1 ≤ p ≤ ∞?
 
 **Verdict: PARTIAL.** Two summands are settled for every p, by a short proof without computer. For three summands only finitely many triples can remain, but the
-proof gives no usable bound. For four or more summands and p < 2 the general case is open.
+proof gives no usable bound, so the case k = 3 is not finished either. For four or more summands and p < 2 the general case is open.
 
 > **Theorem 1.** For all a, b ≥ 1 and all 1 ≤ p ≤ ∞, E^a ⊕_p E^b contains a+b+1 equidistant points.
 >
@@ -22,7 +22,7 @@ proof gives no usable bound. For four or more summands and p < 2 the general cas
 >
 > **Theorem 5.** There is D_3 such that for all 1 ≤ p < 2 and all a_1, a_2, a_3 with d ≥ D_3, the l_p sum of three summands contains d+1 equidistant points.
 >
-> **Computation 6** (p = 1, ball arithmetic, `certify_triples.py`). See section 7.
+> **Computation 6** (computer-assisted, ball arithmetic, a separate check for each triple). For p = 1 and three summands: all triples with d ≤ 57, and all with d ≤ 72 except possibly 15 (section 7).
 
 **Not claimed.** D(k), D'(c), D_3 are not computed (the proofs are effective in principle, but the bounds would be far beyond any case-by-case check). So Theorem 5 does **not** settle all triples.
 Open for p < 2: k ≥ 4 with three or more odd a_j when some a_j is small compared with d; for given k, the finitely many tuples below D(k); all statements uniform in k at p = 1.
@@ -321,12 +321,12 @@ continuous and increasing to ∞ in ζ. It remains to see that it is < 1 at ζ =
 
 ## 7. Computation 6 (p = 1, three summands)
 
-> **Computation 6.** E^{a_1} ⊕_1 E^{a_2} ⊕_1 E^{a_3} contains d+1 equidistant points for all a_1 ≤ a_2 ≤ a_3 with d ≤ 57, and for all with d ≤ 72 except possibly @@LIST@@.
+> **Computation 6.** E^{a_1} ⊕_1 E^{a_2} ⊕_1 E^{a_3} contains d+1 equidistant points for all a_1 ≤ a_2 ≤ a_3 with d ≤ 57, and for all with d ≤ 72 except possibly these 15 triples: (15,23,23), (17,21,23), (19,19,23), (19,21,21) (d = 61); (15,25,25), (17,23,25), (19,21,25), (19,23,23), (21,21,23) (d = 65); (15,27,27), (17,25,27), (19,25,25), (21,21,27), (21,23,25), (23,23,23) (d = 69).
 
 `certify_triples.py 72` (log `certify_triples.log`; ball arithmetic, python-flint, 128 bits). For p = 1 the square of the j-th distance is A_j(g) = Σ_{m∈S_j}t_m(1−Re χ_m(g)), t_m = t_{−m} (for S_j as in section 1, the coordinate vector of g having squared norm Σt_m/2). The script takes a random
 partition of the characters of the group G of the proof (Z_N; Z_{N−1} for two odd entries; Z_2×Z_{N/2} for three odd entries and 4 | N; Z_2×Z_{(N−2)/2} for three odd entries and N ≡ 2 mod 4), solves the square system Σ_jA_j(g)^{1/2} = 1 (one g ≠ 0 from each pair ±g, one unknown t_m for each pair ±m)
 in floating point, and proves with the Krawczyk test that a small box around the solution contains an exact solution with all t_m > 0. It then checks rigorously the strict inequality for the extra point (Lemma 4) or the extra two points at distance 1 (section 6). In this way 10541 of the 10578 triples with d ≤ 72 are certified, among them (1,1,1), (1,1,2), (2,2,2), (1,2,3).
-In the other 37 cases (all odd, N ≡ 2 mod 4, nearly balanced) the two extra points do not fit. For those with d ≤ 57 `certify_general.py` (arguments `49` and `57 50`; log `certify_general.log`) proves the claim without symmetry: N points in R^d, the N(N−1)/2 distance equations, as many variables chosen by a pivoted QR factorisation, the others fixed at doubles, Krawczyk test.
+In the other 37 cases (all odd, N ≡ 2 mod 4, nearly balanced) the two extra points did not fit for the partitions tried. For those with d ≤ 57 `certify_general.py` (arguments `49` and `57 50`; log `certify_general.log`) proves the claim without symmetry: N points in R^d, the N(N−1)/2 distance equations, as many variables chosen by a pivoted QR factorisation, the others fixed at doubles, Krawczyk test (22 triples; the others of these were certified by the first method with another random partition).
 This is a check for each triple and not a uniform argument.
 
 ## 8. Literature (searched 22 December 2026)
@@ -348,7 +348,7 @@ Theorem 1 does not depend on sections 3–7. Theorem 5 depends on Theorems 3, 4 
 - `check_float.py` (floating point, evidence only): builds the points of Theorems 1 and 2 and measures all distances: 1036 cases (a ≤ 14, a ≤ b ≤ 25, p = 1, 1.2, 1.5, 1.9) and (28,40), (29,39), (45,46), (31,113), (3,200) for p = 1; 260 cases with k = 3, p = 4/3, 1.6; largest error 1.1·10^{−8} (the stopping tolerance of the slow iteration). For p = 1, k = 3
   one random partition for each of 308 triples: solved in all cases.
 - `check_constants.py` (interval arithmetic): inequality (20). Part of the proof of Theorem 5.
-- `check_coercive.py` (floating point, evidence only): smallest eigenvalue of 𝖫 on 𝒞^⊥ (5.2(iii)) for k = 3, n = 21, 61, 201, 401, 801: 0.19, 0.25, 0.35, 0.38, 0.41, in agreement with a lower limit ≥ ½ approached at a rate of order √(log n/n) to a power ≤ 1.
+- `check_coercive.py` (floating point, evidence only): smallest eigenvalue of 𝖫 on 𝒞^⊥ (5.2(iii)) for k = 3, n = 21, 61, 201, 401, 801: 0.19, 0.25, 0.35, 0.38, 0.41: positive and increasing, consistent with a lower limit ≥ ½.
 - `certify_triples.py`, `certify_general.py`: section 7.
 - Not tested numerically: Theorems 3 and 4 as such (the bounds are beyond computation), in particular the small sets of 3.1.
 

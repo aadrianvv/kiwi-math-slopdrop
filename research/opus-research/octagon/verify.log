@@ -1,0 +1,29 @@
+18-gon : simple closed polygon with 18 edges
+   {'triples': 2907, 'triples_left': 717, 'systems': 599750, 'regular': 597410, 'singular': 2340}
+   singular systems of all five equations: 0  of which consistent: 0 []
+   labelled solutions of zero area: 181  as point sets: 64
+      sizes of these sets: {4: 63, 8: 1}
+      eight distinct collinear points: [(-100.0, 0.0), (-88.0, 0.0), (-53.421356, 0.0), (-24.450793, 0.0), (24.450793, 0.0), (53.421356, 0.0), (88.0, 0.0), (100.0, 0.0)]
+   labelled genuine octagons: 0  as point sets: 0
+PASS: no genuine affine-regular octagon
+control 1 : simple closed polygon with 18 edges
+   {'triples': 2907, 'triples_left': 745, 'systems': 623430, 'regular': 621046, 'singular': 2384}
+   singular systems of all five equations: 0  of which consistent: 0 []
+   labelled solutions of zero area: 173  as point sets: 63
+      sizes of these sets: {4: 63}
+   labelled genuine octagons: 40  as point sets: 5
+OK, octagon found
+control 1' : simple closed polygon with 18 edges
+   {'triples': 2907, 'triples_left': 713, 'systems': 579166, 'regular': 576901, 'singular': 2265}
+   singular systems of all five equations: 0  of which consistent: 0 []
+   labelled solutions of zero area: 147  as point sets: 59
+      sizes of these sets: {4: 59}
+   labelled genuine octagons: 8  as point sets: 1
+OK, octagon found
+control 2 : simple closed polygon with 8 edges
+   {'triples': 252, 'triples_left': 56, 'systems': 7006, 'regular': 6819, 'singular': 187}
+   singular systems of all five equations: 0  of which consistent: 0 []
+   labelled solutions of zero area: 8  as point sets: 6
+      sizes of these sets: {4: 6}
+   labelled genuine octagons: 8  as point sets: 1
+OK, octagon found

@@ -1,12 +1,8 @@
-# STATUS (working file): Aldaz–Render, entire Dirichlet data on nonhyperbolic quadrics
+# STATUS: finished, see PROOF.md
 
-*AI-generated research draft, not peer reviewed.* Target: arXiv:2404.16735, question after Theorem 2.
+*AI-generated research draft, not peer reviewed.*
 
-- Class: q = Σ a_j² x_j² + Σ b_j x_j + c, some a_j ≠ 0. Remaining class confirmed: (paraboloid or parabola) × ℝ^l, l ≥ 1.
-- Plan (new route, does not use the repository notes):
-  1. Confocal-paraboloid coordinates x = A(r)y, z = (|y|²−r²)/2. With flat frequency ζ the operator Σ(∂_i²+ζ²y_i²)
-     commutes with everything, so the equation separates to an equation on (0,∞)×S^{p−1} with parameters (λ, ζ), λ = κ².
-  2. Instead of circles in κ (which cross resonances λ<0), use a Hankel contour in λ: |arg λ| ≤ 2π/3, |λ| ≥ C K²,
-     factor e^{λ/K}. There the form is coercive for ALL complex |ζ| = K: no spectral avoidance needed.
-  3. Weighted (analytic) estimates in spherical degree, exterior continuation by Gronwall, then double contour + polarization.
-- To do: sympy checks, literature search, write PROOF.md.
+- Verdict: SOLVED (affirmative) for every nonhyperbolic quadric of arXiv:2404.16735, Definition 1; no order restriction. Not refereed.
+- The two earlier repository notes are not used as inputs.
+- Not claimed: order/type bounds for the solution; continuation of every classical solution.
+- Scripts: `verify_exact.py` (exact, about 3 min), `verify_numeric.py` (floating point illustration, about 5 min); need sympy, numpy, scipy, mpmath.
