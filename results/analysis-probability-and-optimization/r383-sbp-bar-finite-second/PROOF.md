@@ -1,6 +1,6 @@
 # Finite second moments suffice for the SBP stationary BAR limit
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r383.md).
 
 [Braverman, Dai and Miyazawa (BDM), *The BAR Approach for Multiclass Queueing Networks with SBP Service Policies*, §5 immediately after Theorem 5.1](https://arxiv.org/pdf/2302.05791#page=33) ask whether Assumption 5.1b suffices. See also the [published article](https://doi.org/10.1287/stsy.2023.0011). We prove that it does, keeping the remaining hypotheses, including the uniform-integrability and matrix assumptions. We do **not** infer them from the offered loads.
 

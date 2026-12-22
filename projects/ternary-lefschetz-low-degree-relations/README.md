@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 23** — 3 chapters.
+**Project rank 24** — 3 chapters.
 
 Three distinct slices of the ternary Artinian Gorenstein Lefschetz programme. Chapter A proves weak Lefschetz for any nonzero cubic relation in characteristic zero; chapter B proves strong Lefschetz in characteristic zero when a fourth power of one linear form vanishes, including its cube; chapter C proves strong Lefschetz with any quadratic relation in characteristic zero or p>socle degree. The latter also has binary Veronese companions. These results share factorization and central-module methods and crosslink supporting lemmas; none claims the full ternary SLP/WLP conjecture.
 

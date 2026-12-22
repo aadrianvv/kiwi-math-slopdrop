@@ -1,6 +1,6 @@
 # The FIFO decision problem for deterministic multiclass networks
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r372.md).
 
 [Gamarnik & Katz (2007 preprint; 2009 journal article)](https://arxiv.org/pdf/0708.1034) prove Theorem 1 for static buffer priorities. Their §6, p. 29, separately asks whether the undecidability holds for FIFO. Here we answer that FIFO question in the model of §§2.1–2.2, including its permission for zero service times and for zero waiting capacity. This is not a claim for lossless FIFO networks. Earlier instability constructions such as [Bramson (1994)](https://doi.org/10.1214/aoap/1177005066) do not by themselves prove undecidability; the [clean priority result](../r224-clean-priority-stability/PROOF.md) is a different discipline. The method of storing a counter in two crossed stations was motivated by their reduction, but the accumulation and releasing mechanism below does not bypass waiting jobs by priority.
 

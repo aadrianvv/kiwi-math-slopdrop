@@ -1,6 +1,6 @@
 # An initial interval for absolute Pfaffians of tournaments
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r349.md).
 
 A Seidel tournament matrix is skew-symmetric, with all off-diagonal entries in $\{-1,1\}$. For even $n$ write $D(n)$ for the set of absolute Pfaffians of these matrices of order $n$, equivalently the set of square roots of their determinants. Define $g(n)$ to be the **least positive odd integer missing from $D(n)$**, allowing it to lie above the maximum. All logarithms are to base two.
 

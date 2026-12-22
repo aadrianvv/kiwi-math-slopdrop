@@ -1,6 +1,6 @@
 # Stationary heavy traffic for first-buffer-first-served reentrant lines
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r380.md).
 
 [Dai, Ji and Miyazawa (DJM), v3, introduction and §4.3](https://arxiv.org/pdf/2404.13651v3) ask whether steady-state convergence holds for reentrant lines under first-buffer-first-served (FBFS) priorities. They exhibit an FBFS example whose reflection matrix is not tight in the algebraic sense. We prove convergence **without** requiring the linear system to have a unique solution among all monotone arrays. Actual limiting probabilities satisfy more than monotonicity.
 

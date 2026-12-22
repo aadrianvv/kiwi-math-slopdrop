@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 30** — 2 chapters.
+**Project rank 31** — 2 chapters.
 
 Two distinct questions for stationary Gaussian processes under absolutely continuous spectral addition. Chapter A establishes strict monotonicity of positive-radius ball exponents. Chapter B establishes strict monotonicity for one-sided persistence at every finite level when the base density at zero is finite positive and added measure has density zero there. These are complementary parts of the same original Remark 4, not equivalent events.
 

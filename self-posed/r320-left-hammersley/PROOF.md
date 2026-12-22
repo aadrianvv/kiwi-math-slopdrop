@@ -1,6 +1,6 @@
 # Infinite conditional endpoint rank in the stationary left Hammersley process
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r320.md).
 
 The main result here is the infinite-rank statement in Theorem 2, excluding every finite spatial Markov order. The finite stationary density in Theorem 1 follows from the 2001 determinant of Levikson, Rolski and Weiss as detailed below; the stationary-law formula is **not** claimed as new.
 

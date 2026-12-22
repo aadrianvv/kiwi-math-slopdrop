@@ -1,6 +1,6 @@
 # Sharp centered and translated integral comparisons for doubly positive functions
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r323.md).
 
 For $\ell>0$ define
 

@@ -127,3 +127,7 @@ by the uniformity in (2). Since $G(0)>0$, choose a regular value $\tau$ strictly
 ## Reviewed companion from the December campaign
 
 Incumbent R429 and R382 already solve Lewis all d≥3 using rounded codimension-two tubes. Campaign proves stronger smooth ball-diffeomorphic vertically convex domain. Exterior cylinder Harnack+halfspace gives polynomial Green lower bound on every ray; bounded smooth fiber inclusion via endpoint cutoff retains witnesses; central narrow strip exponential Brownian suppression, regular lambda by Sard. True in-place strengthening, not new closure. See [lewis-linearly-accessible-green-superlevels](supporting/lewis-linearly-accessible-green-superlevels.md).
+
+## Archived earlier identical draft
+
+[Original R382 draft](../r382-lewis-linear-accessibility/PROOF.md) is retained for chronology; its standalone rank was withdrawn after an exact duplicate audit.

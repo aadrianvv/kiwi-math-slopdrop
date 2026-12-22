@@ -1,6 +1,6 @@
 # The restricted Johnson–Mehl cover-time law on cubes
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r360.md).
 
 Consider a Poisson process of intensity $\rho\,dz\,du$ on $[0,1]^d\times[0,\infty)$. A seed at $z$ born at $u$ covers the Euclidean ball of radius $t-u$ at $t\ge u$. Let $T_\rho$ be the full cover time of the unit cube. In this **restricted** model no seeds outside the cube are permitted.
 

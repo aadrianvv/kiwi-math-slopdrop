@@ -1,6 +1,6 @@
 # Power costs in fully dynamic matching on the line: all moments and the sharp start-up term
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r366.md).
 
 The harmonic-feedback policy in the balanced part of the proof is due to Yash Kanoria. The additional ingredients here are a power correction with a stopped-subtree estimate, two martingale arguments for higher transport moments, and matching lower and upper bounds on initialization loss.
 

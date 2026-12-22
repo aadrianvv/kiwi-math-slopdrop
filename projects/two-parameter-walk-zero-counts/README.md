@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 21** — 3 chapters.
+**Project rank 22** — 3 chapters.
 
 Three related but distinct named questions for the same two-parameter random walk and Brownian-sheet local time. Q3 concerns antidiagonal local time and parity-split Cox laws; Q5 concerns zero/one counts and their difference; Q6 concerns nearby twin zeros and their weighted local-time laws. No implication of full solution of every question in §4. Q5 supplies a canonical dependency for Q6; the shared local-time construction is counted only in its own chapter.
 

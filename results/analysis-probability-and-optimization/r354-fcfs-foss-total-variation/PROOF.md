@@ -1,6 +1,6 @@
 # A stable two-server queue at total variation distance one from stationarity at every finite step
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r354.md).
 
 ## 1. The conjecture and the counterexample
 

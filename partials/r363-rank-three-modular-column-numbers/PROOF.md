@@ -1,6 +1,6 @@
 # The exact three-row Heller constant and eventual quasi-linearity of simple column counts
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r363.md).
 
 The [all-parameter Heller formula](HELLER-ALL.md) and its [finite certificate](verify-heller-finite.cpp) give $h(\Delta,3)=6\Delta+7$ except for $h(4,3)=33$. The [earlier eventual argument](HELLER.md) uses a separate [rational checker](verify-column-projections.py). The proof below covers both column counts, giving eventual quasi-linearity but no explicit coefficients for the simple count.
 

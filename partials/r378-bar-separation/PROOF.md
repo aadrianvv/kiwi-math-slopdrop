@@ -1,6 +1,6 @@
 # A tight BAR reflection system need not imply stability or state-space collapse
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r378.md).
 
 [Braverman, Dai and Miyazawa, *The BAR Approach for Multiclass Queueing Networks with SBP Service Policies*](https://arxiv.org/pdf/2302.05791) (2023 preprint; [2025 article](https://doi.org/10.1287/stsy.2023.0011)), abstract and §5 after Corollary 5.1, ask how the stability, state-space-collapse and matrix assumptions are related in general. We separate two implications. This is not a counterexample to their theorem, which **assumes** all three. Nor is it a classification of all implications. A separate [algebraic note](M-MATRICES.md) treats nonsingular M-matrices and distinguishes the printed tightness system from conditions on actual probabilities.
 

@@ -1,6 +1,6 @@
 # Uniform finite-size expansion for the circular log-gas structure function
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r262.md).
 
 ## 1. The result and its scope
 

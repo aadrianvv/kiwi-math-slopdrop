@@ -1,6 +1,6 @@
 # The sharp asymptotic price of Haar seeding for growing random balls
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r356.md).
 
 David Aldous, [*Covering a compact space by fixed-radius or growing random balls*](https://alea.impa.br/articles/v19/19-29.pdf#page=11), ALEA **19** (2022), 755–767, §7.1, asks whether Haar measure minimizes the expected cover time on compact groups with invariant metric, and suggests an asymptotic version if exact optimality fails. We consider his **growth** model (§3), not the fixed-radius comparison mentioned after the question.
 

@@ -540,6 +540,14 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`../../results/analysis-probability-and-optimization/s0602-eldan-brownian-hull-grid-critical-mean-volume/PROOF.md`](../results/analysis-probability-and-optimization/s0602-eldan-brownian-hull-grid-critical-mean-volume/PROOF.md) — Primary
 - [`../../results/analysis-probability-and-optimization/s0559-brownian-hull-grid-and-log-dimension/brownian-convex-hull-contact-logarithmic-dimension.md`](../results/analysis-probability-and-optimization/s0559-brownian-hull-grid-and-log-dimension/brownian-convex-hull-contact-logarithmic-dimension.md) — Notes or data
 
+## [P45](../projects/maximal-section-rigidity/README.md)
+
+- [`../../results/discrete-geometry-and-tilings/s0339-congruent-maximal-section-rigidity/PROOF.md`](../results/discrete-geometry-and-tilings/s0339-congruent-maximal-section-rigidity/PROOF.md) — Primary
+- [`../../results/discrete-geometry-and-tilings/s1046-ryz-maximal-symmetric-sections/PROOF.md`](../results/discrete-geometry-and-tilings/s1046-ryz-maximal-symmetric-sections/PROOF.md) — Primary
+- [`../../results/discrete-geometry-and-tilings/s0339-congruent-maximal-section-rigidity/ryabogin-yaskin-zvavitch-congruent-maximal-sections-odd-dimensions.md`](../results/discrete-geometry-and-tilings/s0339-congruent-maximal-section-rigidity/ryabogin-yaskin-zvavitch-congruent-maximal-sections-odd-dimensions.md) — Notes or data
+- [`../../results/discrete-geometry-and-tilings/s0339-congruent-maximal-section-rigidity/ryabogin-yaskin-zvavitch-congruent-maximal-sections-smooth-all-dimensions.md`](../results/discrete-geometry-and-tilings/s0339-congruent-maximal-section-rigidity/ryabogin-yaskin-zvavitch-congruent-maximal-sections-smooth-all-dimensions.md) — Notes or data
+- [`../../results/discrete-geometry-and-tilings/s1046-ryz-maximal-symmetric-sections/ryabogin-yaskin-zvavitch-maximal-symmetric-sections-smooth-false-center.md`](../results/discrete-geometry-and-tilings/s1046-ryz-maximal-symmetric-sections/ryabogin-yaskin-zvavitch-maximal-symmetric-sections-smooth-false-center.md) — Notes or data
+
 ## [R001](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md)
 
 - [`PROOF.md`](../self-posed/r001-ehrhart-coefficient-fluctuations/PROOF.md) — Primary
@@ -3570,12 +3578,6 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [S0338](../results/analysis-probability-and-optimization/s0338-wickstead-f-algebra-order-ideals/PROOF.md)
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/s0338-wickstead-f-algebra-order-ideals/PROOF.md) — Primary
-
-## [S0339](../results/discrete-geometry-and-tilings/s0339-congruent-maximal-section-rigidity/PROOF.md)
-
-- [`PROOF.md`](../results/discrete-geometry-and-tilings/s0339-congruent-maximal-section-rigidity/PROOF.md) — Primary
-- [`ryabogin-yaskin-zvavitch-congruent-maximal-sections-odd-dimensions.md`](../results/discrete-geometry-and-tilings/s0339-congruent-maximal-section-rigidity/ryabogin-yaskin-zvavitch-congruent-maximal-sections-odd-dimensions.md) — Notes or data
-- [`ryabogin-yaskin-zvavitch-congruent-maximal-sections-smooth-all-dimensions.md`](../results/discrete-geometry-and-tilings/s0339-congruent-maximal-section-rigidity/ryabogin-yaskin-zvavitch-congruent-maximal-sections-smooth-all-dimensions.md) — Notes or data
 
 ## [S0340](../results/number-theory-and-additive/s0340-ruzsa-natural-density-sumsets/PROOF.md)
 
@@ -6760,3 +6762,311 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`khoshnevisan-levin-mendez-dynamical-chung-integral-test.md`](../results/analysis-probability-and-optimization/s1005-khoshnevisan-levin-mendez-refreshing-walk-recurrence/khoshnevisan-levin-mendez-dynamical-chung-integral-test.md) — Notes or data
 - [`khoshnevisan-levin-mendez-dynamical-cramer-tails.md`](../results/analysis-probability-and-optimization/s1005-khoshnevisan-levin-mendez-refreshing-walk-recurrence/khoshnevisan-levin-mendez-dynamical-cramer-tails.md) — Notes or data
 - [`khoshnevisan-levin-mendez-sharp-dynamical-small-balls.md`](../results/analysis-probability-and-optimization/s1005-khoshnevisan-levin-mendez-refreshing-walk-recurrence/khoshnevisan-levin-mendez-sharp-dynamical-small-balls.md) — Notes or data
+
+## [S1006](../results/analysis-probability-and-optimization/s1006-fodor-economic-ball-cap-covering/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1006-fodor-economic-ball-cap-covering/PROOF.md) — Primary
+- [`fodor-ball-hull-volume-wet-part-variance.md`](../results/analysis-probability-and-optimization/s1006-fodor-economic-ball-cap-covering/fodor-ball-hull-volume-wet-part-variance.md) — Notes or data
+- [`fodor-ball-polytope-facet-sharp-curvature-equivalent.md`](../results/analysis-probability-and-optimization/s1006-fodor-economic-ball-cap-covering/fodor-ball-polytope-facet-sharp-curvature-equivalent.md) — Notes or data
+
+## [S1007](../results/analysis-probability-and-optimization/s1007-vu-circular-cone-polynomial-fluctuations/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1007-vu-circular-cone-polynomial-fluctuations/PROOF.md) — Primary
+
+## [S1008](../results/discrete-geometry-and-tilings/s1008-santalo-sphere-bisection/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1008-santalo-sphere-bisection/PROOF.md) — Primary
+
+## [S1009](../results/discrete-geometry-and-tilings/s1009-enns-ehlers-secant-variance/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1009-enns-ehlers-secant-variance/PROOF.md) — Primary
+
+## [S1010](../results/discrete-geometry-and-tilings/s1010-gegenbauer-rational-angles/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1010-gegenbauer-rational-angles/PROOF.md) — Primary
+- [`rubin-gegenbauer-linear-totient-conductor.md`](../results/discrete-geometry-and-tilings/s1010-gegenbauer-rational-angles/rubin-gegenbauer-linear-totient-conductor.md) — Notes or data
+- [`rubin-gegenbauer-nonintegral-algebraic-parameters.md`](../results/discrete-geometry-and-tilings/s1010-gegenbauer-rational-angles/rubin-gegenbauer-nonintegral-algebraic-parameters.md) — Notes or data
+
+## [S1011](../results/discrete-geometry-and-tilings/s1011-meyer-projection-ratio/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1011-meyer-projection-ratio/PROOF.md) — Primary
+
+## [S1012](../results/discrete-geometry-and-tilings/s1012-lens-quotient-obstruction/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1012-lens-quotient-obstruction/PROOF.md) — Primary
+
+## [S1013](../results/discrete-geometry-and-tilings/s1013-xray-continuous-selection/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1013-xray-continuous-selection/PROOF.md) — Primary
+
+## [S1014](../results/discrete-geometry-and-tilings/s1014-hyperbolic-reduced-perimeter/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1014-hyperbolic-reduced-perimeter/PROOF.md) — Primary
+- [`lassak-sagmeister-ordinary-hyperbolic-polygons-small-width-global-perimeter-minimum.md`](../results/discrete-geometry-and-tilings/s1014-hyperbolic-reduced-perimeter/lassak-sagmeister-ordinary-hyperbolic-polygons-small-width-global-perimeter-minimum.md) — Notes or data
+- [`sagmeister-ordinary-hyperbolic-reduced-perimeter-counterexample.md`](../results/discrete-geometry-and-tilings/s1014-hyperbolic-reduced-perimeter/sagmeister-ordinary-hyperbolic-reduced-perimeter-counterexample.md) — Notes or data
+
+## [S1015](../results/discrete-geometry-and-tilings/s1015-parallel-tangent-chords-counterexample/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1015-parallel-tangent-chords-counterexample/PROOF.md) — Primary
+
+## [S1016](../results/discrete-geometry-and-tilings/s1016-odd-area-irrational-boxes/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1016-odd-area-irrational-boxes/PROOF.md) — Primary
+- [`oren-pak-pinchasi-generic-many-boxes.md`](../results/discrete-geometry-and-tilings/s1016-odd-area-irrational-boxes/oren-pak-pinchasi-generic-many-boxes.md) — Notes or data
+- [`oren-pak-pinchasi-odd-area-irrational-intervals-and-no-rate.md`](../results/discrete-geometry-and-tilings/s1016-odd-area-irrational-boxes/oren-pak-pinchasi-odd-area-irrational-intervals-and-no-rate.md) — Notes or data
+
+## [S1017](../results/discrete-geometry-and-tilings/s1017-nikliborc-tangent-weight/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1017-nikliborc-tangent-weight/PROOF.md) — Primary
+
+## [S1018](../results/analysis-probability-and-optimization/s1018-steklov-programmable-graphs/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1018-steklov-programmable-graphs/PROOF.md) — Primary
+- [`steklov-fixed-boundary-high-conductivity-graphs.md`](../results/analysis-probability-and-optimization/s1018-steklov-programmable-graphs/steklov-fixed-boundary-high-conductivity-graphs.md) — Notes or data
+- [`steklov-fixed-boundary-programmable-conductivity.md`](../results/analysis-probability-and-optimization/s1018-steklov-programmable-graphs/steklov-fixed-boundary-programmable-conductivity.md) — Notes or data
+- [`steklov-graph-optimal-conductivity-volume-cost.md`](../results/analysis-probability-and-optimization/s1018-steklov-programmable-graphs/steklov-graph-optimal-conductivity-volume-cost.md) — Notes or data
+
+## [S1019](../results/discrete-geometry-and-tilings/s1019-inversive-circle-separation/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1019-inversive-circle-separation/PROOF.md) — Primary
+
+## [S1020](../results/posets-and-topology/s1020-distance-homogeneous-cantor-sphere/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/s1020-distance-homogeneous-cantor-sphere/PROOF.md) — Primary
+
+## [S1021](../results/discrete-geometry-and-tilings/s1021-lassak-boundary-centered-cover/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1021-lassak-boundary-centered-cover/PROOF.md) — Primary
+- [`lassak-reduced-planar-bodies-boundary-centered-cover.md`](../results/discrete-geometry-and-tilings/s1021-lassak-boundary-centered-cover/lassak-reduced-planar-bodies-boundary-centered-cover.md) — Notes or data
+
+## [S1022](../results/discrete-geometry-and-tilings/s1022-floating-body-noninjectivity/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1022-floating-body-noninjectivity/PROOF.md) — Primary
+
+## [S1023](../results/discrete-geometry-and-tilings/s1023-grid-spanner-weight/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1023-grid-spanner-weight/PROOF.md) — Primary
+- [`toth-square-grid-graph-spanner-sharp-weight.md`](../results/discrete-geometry-and-tilings/s1023-grid-spanner-weight/toth-square-grid-graph-spanner-sharp-weight.md) — Notes or data
+
+## [S1024](../results/discrete-geometry-and-tilings/s1024-polytope-shadow-graph-recognition/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1024-polytope-shadow-graph-recognition/PROOF.md) — Primary
+
+## [S1025](../results/discrete-geometry-and-tilings/s1025-synge-incircle-transcendence/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1025-synge-incircle-transcendence/PROOF.md) — Primary
+
+## [S1026](../results/discrete-geometry-and-tilings/s1026-melzak-minimum-lp-coordinate-reversals/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1026-melzak-minimum-lp-coordinate-reversals/PROOF.md) — Primary
+
+## [S1027](../results/discrete-geometry-and-tilings/s1027-kuperberg-round-antoine-necklace/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1027-kuperberg-round-antoine-necklace/PROOF.md) — Primary
+
+## [S1028](../results/discrete-geometry-and-tilings/s1028-robins-lattice-facet-minkowski/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1028-robins-lattice-facet-minkowski/PROOF.md) — Primary
+
+## [S1029](../results/discrete-geometry-and-tilings/s1029-ambrus-arun-dillon-exponential-grid-helly/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1029-ambrus-arun-dillon-exponential-grid-helly/PROOF.md) — Primary
+- [`multiplicative-semigroup-helly-dichotomy.md`](../results/discrete-geometry-and-tilings/s1029-ambrus-arun-dillon-exponential-grid-helly/multiplicative-semigroup-helly-dichotomy.md) — Notes or data
+- [`syndetic-exponent-grid-helly-annex.md`](../results/discrete-geometry-and-tilings/s1029-ambrus-arun-dillon-exponential-grid-helly/syndetic-exponent-grid-helly-annex.md) — Notes or data
+
+## [S1030](../results/analysis-probability-and-optimization/s1030-artstein-shapira-random-convex-set-sampling/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1030-artstein-shapira-random-convex-set-sampling/PROOF.md) — Primary
+
+## [S1031](../results/analysis-probability-and-optimization/s1031-melzak-star-body-random-section-connectivity/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1031-melzak-star-body-random-section-connectivity/PROOF.md) — Primary
+- [`melzak-star-body-random-line-strict-gap.md`](../results/analysis-probability-and-optimization/s1031-melzak-star-body-random-section-connectivity/melzak-star-body-random-line-strict-gap.md) — Notes or data
+- [`melzak-star-body-random-sections-convex-pairs.md`](../results/analysis-probability-and-optimization/s1031-melzak-star-body-random-section-connectivity/melzak-star-body-random-sections-convex-pairs.md) — Notes or data
+
+## [S1032](../results/discrete-geometry-and-tilings/s1032-additive-rough-graph-model/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1032-additive-rough-graph-model/PROOF.md) — Primary
+
+## [S1033](../results/analysis-probability-and-optimization/s1033-bergman-caratheodory-conjecture/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1033-bergman-caratheodory-conjecture/PROOF.md) — Primary
+
+## [S1034](../results/analysis-probability-and-optimization/s1034-volterra-regulated-diagonals/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1034-volterra-regulated-diagonals/PROOF.md) — Primary
+
+## [S1035](../self-posed/s1035-determinant-power-rayleigh-rigidity/PROOF.md)
+
+- [`PROOF.md`](../self-posed/s1035-determinant-power-rayleigh-rigidity/PROOF.md) — Primary
+
+## [S1036](../results/algebra-and-coding/s1036-kronecker-random-doubly-optimal/PROOF.md)
+
+- [`PROOF.md`](../results/algebra-and-coding/s1036-kronecker-random-doubly-optimal/PROOF.md) — Primary
+- [`kronecker-horn.md`](../results/algebra-and-coding/s1036-kronecker-random-doubly-optimal/kronecker-horn.md) — Notes or data
+- [`kronecker-random-universal.md`](../results/algebra-and-coding/s1036-kronecker-random-doubly-optimal/kronecker-random-universal.md) — Notes or data
+- [`kronecker-refined-hstz.md`](../results/algebra-and-coding/s1036-kronecker-random-doubly-optimal/kronecker-refined-hstz.md) — Notes or data
+
+## [S1037](../results/posets-and-topology/s1037-weak-categoricity-clone-obstruction/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/s1037-weak-categoricity-clone-obstruction/PROOF.md) — Primary
+
+## [S1038](../results/analysis-probability-and-optimization/s1038-hoehner-kur-fixed-opening-spherical-covering/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1038-hoehner-kur-fixed-opening-spherical-covering/PROOF.md) — Primary
+
+## [S1039](../results/analysis-probability-and-optimization/s1039-athreya-gupta-yogeshwaran-coverage-gumbel/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1039-athreya-gupta-yogeshwaran-coverage-gumbel/PROOF.md) — Primary
+- [`athreya-gupta-yogeshwaran-complex-coverage-gumbel.md`](../results/analysis-probability-and-optimization/s1039-athreya-gupta-yogeshwaran-coverage-gumbel/athreya-gupta-yogeshwaran-complex-coverage-gumbel.md) — Notes or data
+- [`athreya-gupta-yogeshwaran-complex-coverage-loglog-window.md`](../results/analysis-probability-and-optimization/s1039-athreya-gupta-yogeshwaran-coverage-gumbel/athreya-gupta-yogeshwaran-complex-coverage-loglog-window.md) — Notes or data
+- [`athreya-gupta-yogeshwaran-complex-polyhedra-sharp-coverage.md`](../results/analysis-probability-and-optimization/s1039-athreya-gupta-yogeshwaran-coverage-gumbel/athreya-gupta-yogeshwaran-complex-polyhedra-sharp-coverage.md) — Notes or data
+
+## [S1040](../results/analysis-probability-and-optimization/s1040-high-dimensional-nearest-neighbor-poisson-correction/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1040-high-dimensional-nearest-neighbor-poisson-correction/PROOF.md) — Primary
+- [`yao-independent-probe-poisson-exact-spatial-correction.md`](../results/analysis-probability-and-optimization/s1040-high-dimensional-nearest-neighbor-poisson-correction/yao-independent-probe-poisson-exact-spatial-correction.md) — Notes or data
+
+## [S1041](../results/algebra-and-coding/s1041-iarrobino-macias-fixed-jordan-order-dimension/PROOF.md)
+
+- [`PROOF.md`](../results/algebra-and-coding/s1041-iarrobino-macias-fixed-jordan-order-dimension/PROOF.md) — Primary
+- [`iarrobino-macias-fixed-decomposition-jordan-capacity-all-characteristics.md`](../results/algebra-and-coding/s1041-iarrobino-macias-fixed-jordan-order-dimension/iarrobino-macias-fixed-decomposition-jordan-capacity-all-characteristics.md) — Notes or data
+
+## [S1042](../results/analysis-probability-and-optimization/s1042-akopyan-edelsbrunner-nikitenko-spherical-hull-fluctuations/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1042-akopyan-edelsbrunner-nikitenko-spherical-hull-fluctuations/PROOF.md) — Primary
+
+## [S1043](../results/analysis-probability-and-optimization/s1043-aldous-disconnected-interval-grains-vacancy/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1043-aldous-disconnected-interval-grains-vacancy/PROOF.md) — Primary
+
+## [S1044](../results/discrete-geometry-and-tilings/s1044-centered-zonoid-correction/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1044-centered-zonoid-correction/PROOF.md) — Primary
+
+## [S1045](../results/discrete-geometry-and-tilings/s1045-hammer-taut-string/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1045-hammer-taut-string/PROOF.md) — Primary
+
+## [S1047](../results/discrete-geometry-and-tilings/s1047-schneider-projection-centroids/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1047-schneider-projection-centroids/PROOF.md) — Primary
+
+## [S1048](../results/analysis-probability-and-optimization/s1048-mazya-euclidean-trace/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1048-mazya-euclidean-trace/PROOF.md) — Primary
+
+## [S1049](../results/analysis-probability-and-optimization/s1049-radial-harmonic-measure/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1049-radial-harmonic-measure/PROOF.md) — Primary
+
+## [S1050](../results/analysis-probability-and-optimization/s1050-legendre-fixed-points/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1050-legendre-fixed-points/PROOF.md) — Primary
+- [`iusem-reem-reich-legendre-exactly-prescribed-finite-fixed-points.md`](../results/analysis-probability-and-optimization/s1050-legendre-fixed-points/iusem-reem-reich-legendre-exactly-prescribed-finite-fixed-points.md) — Notes or data
+- [`iusem-reem-reich-orthogonal-congruence-legendre-fixed-points.md`](../results/analysis-probability-and-optimization/s1050-legendre-fixed-points/iusem-reem-reich-orthogonal-congruence-legendre-fixed-points.md) — Notes or data
+- [`iusem-reem-reich-positive-definite-legendre-fixed-points.md`](../results/analysis-probability-and-optimization/s1050-legendre-fixed-points/iusem-reem-reich-positive-definite-legendre-fixed-points.md) — Notes or data
+
+## [S1051](../results/analysis-probability-and-optimization/s1051-ma-minda-relative-density/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1051-ma-minda-relative-density/PROOF.md) — Primary
+
+## [S1052](../results/analysis-probability-and-optimization/s1052-asselah-okada-schapira-sousi-invariant-tree-sums-uniform-hitting/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1052-asselah-okada-schapira-sousi-invariant-tree-sums-uniform-hitting/PROOF.md) — Primary
+
+## [S1053](../results/analysis-probability-and-optimization/s1053-csaki-khoshnevisan-shi-brownian-sheet-strip-exponent-sharp-ends/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1053-csaki-khoshnevisan-shi-brownian-sheet-strip-exponent-sharp-ends/PROOF.md) — Primary
+
+## [S1054](../results/analysis-probability-and-optimization/s1054-aldous-growing-sparse-cluster-scan-exact-clump-law/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1054-aldous-growing-sparse-cluster-scan-exact-clump-law/PROOF.md) — Primary
+- [`aldous-growing-sparse-cluster-arbitrary-convex-windows.md`](../results/analysis-probability-and-optimization/s1054-aldous-growing-sparse-cluster-scan-exact-clump-law/aldous-growing-sparse-cluster-arbitrary-convex-windows.md) — Notes or data
+- [`aldous-growing-sparse-cluster-schneider-beta-identification.md`](../results/analysis-probability-and-optimization/s1054-aldous-growing-sparse-cluster-scan-exact-clump-law/aldous-growing-sparse-cluster-schneider-beta-identification.md) — Notes or data
+
+## [S1055](../results/analysis-probability-and-optimization/s1055-goldberg-halfin-whitt-idle-delay-exact-gaussian-exponents/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1055-goldberg-halfin-whitt-idle-delay-exact-gaussian-exponents/PROOF.md) — Primary
+
+## [S1056](../results/discrete-geometry-and-tilings/s1056-circumscribed-simplex-products/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1056-circumscribed-simplex-products/PROOF.md) — Primary
+- [`minimal-circumscribed-tetrahedron-four-zonotope.md`](../results/discrete-geometry-and-tilings/s1056-circumscribed-simplex-products/minimal-circumscribed-tetrahedron-four-zonotope.md) — Notes or data
+
+## [S1057](../results/discrete-geometry-and-tilings/s1057-projection-covariant-positive/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1057-projection-covariant-positive/PROOF.md) — Primary
+- [`gardner-hug-weil-associativity-one-singleton-direction.md`](../results/discrete-geometry-and-tilings/s1057-projection-covariant-positive/gardner-hug-weil-associativity-one-singleton-direction.md) — Notes or data
+
+## [S1058](../results/discrete-geometry-and-tilings/s1058-kiselman-planar-shadows/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1058-kiselman-planar-shadows/PROOF.md) — Primary
+
+## [S1059](../results/analysis-probability-and-optimization/s1059-wavre-box-skeleta/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1059-wavre-box-skeleta/PROOF.md) — Primary
+- [`wavre-orthogonal-box-harmonic-germs-face-compatibility.md`](../results/analysis-probability-and-optimization/s1059-wavre-box-skeleta/wavre-orthogonal-box-harmonic-germs-face-compatibility.md) — Notes or data
+
+## [S1060](../results/analysis-probability-and-optimization/s1060-bergman-inner-similarity/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1060-bergman-inner-similarity/PROOF.md) — Primary
+
+## [S1061](../self-posed/s1061-model-set-orthogonal-duality/PROOF.md)
+
+- [`PROOF.md`](../self-posed/s1061-model-set-orthogonal-duality/PROOF.md) — Primary
+
+## [S1062](../results/analysis-probability-and-optimization/s1062-malman-polynomial-density/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1062-malman-polynomial-density/PROOF.md) — Primary
+
+## [S1063](../results/discrete-geometry-and-tilings/s1063-subgaussian-projection-codimension/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1063-subgaussian-projection-codimension/PROOF.md) — Primary
+
+## [S1064](../results/analysis-probability-and-optimization/s1064-spectral-nowhere-dense-diffraction/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1064-spectral-nowhere-dense-diffraction/PROOF.md) — Primary
+
+## [S1065](../results/analysis-probability-and-optimization/s1065-spectral-product-six-belts/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s1065-spectral-product-six-belts/PROOF.md) — Primary
+
+## [S1066](../results/discrete-geometry-and-tilings/s1066-blaschke-boundary-slope/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1066-blaschke-boundary-slope/PROOF.md) — Primary
+- [`blaschke-intrinsic-volume-diagram-flat-tangent-not-parabola.md`](../results/discrete-geometry-and-tilings/s1066-blaschke-boundary-slope/blaschke-intrinsic-volume-diagram-flat-tangent-not-parabola.md) — Notes or data
+
+## [S1067](../results/discrete-geometry-and-tilings/s1067-maximal-quermass-local-symmetry/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1067-maximal-quermass-local-symmetry/PROOF.md) — Primary
+
+## [S1068](../results/discrete-geometry-and-tilings/s1068-cone-apex-counterexamples/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1068-cone-apex-counterexamples/PROOF.md) — Primary
+- [`pleijel-cone-apex-finite-test-obstruction.md`](../results/discrete-geometry-and-tilings/s1068-cone-apex-counterexamples/pleijel-cone-apex-finite-test-obstruction.md) — Notes or data
+- [`pleijel-minimal-cone-two-counterexamples.md`](../results/discrete-geometry-and-tilings/s1068-cone-apex-counterexamples/pleijel-minimal-cone-two-counterexamples.md) — Notes or data
+
+## [S1069](../results/discrete-geometry-and-tilings/s1069-uniform-kneser-poulsen/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1069-uniform-kneser-poulsen/PROOF.md) — Primary
+- [`kneser-poulsen-spherical-high-d.md`](../results/discrete-geometry-and-tilings/s1069-uniform-kneser-poulsen/kneser-poulsen-spherical-high-d.md) — Notes or data
+- [`kneser-poulsen-uniform-high-d.md`](../results/discrete-geometry-and-tilings/s1069-uniform-kneser-poulsen/kneser-poulsen-uniform-high-d.md) — Notes or data
+
+## [S1070](../results/discrete-geometry-and-tilings/s1070-elementary-two-hilbert-triangulations/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1070-elementary-two-hilbert-triangulations/PROOF.md) — Primary
+
+## [S1071](../results/discrete-geometry-and-tilings/s1071-weighted-crofton-singular-angles/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1071-weighted-crofton-singular-angles/PROOF.md) — Primary
+
+## [S1072](../results/discrete-geometry-and-tilings/s1072-bianchi-cross-covariogram-curved-factors/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1072-bianchi-cross-covariogram-curved-factors/PROOF.md) — Primary
+- [`bianchi-finite-curved-convolution-factorization.md`](../results/discrete-geometry-and-tilings/s1072-bianchi-cross-covariogram-curved-factors/bianchi-finite-curved-convolution-factorization.md) — Notes or data
+- [`bianchi-three-dimensional-cross-covariogram-dini.md`](../results/discrete-geometry-and-tilings/s1072-bianchi-cross-covariogram-curved-factors/bianchi-three-dimensional-cross-covariogram-dini.md) — Notes or data
+
+## [S1073](../results/discrete-geometry-and-tilings/s1073-kalai-small-facet-excess/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s1073-kalai-small-facet-excess/PROOF.md) — Primary

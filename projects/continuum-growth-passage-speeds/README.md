@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 33** — 2 chapters.
+**Project rank 34** — 2 chapters.
 
 The dynamic Deijfen growth model and the static Poisson–Boolean first-passage model share radius-tail integrals and greedy-route estimates, but ask distinct questions. Chapter A establishes the dynamic positive-speed criterion and speed comparison. Chapter B gives the static positive-speed phase and random-radius dilute asymptotic. Prior greedy bounds and monodisperse dilute law remain credited; no duplicate rank for route estimates.
 

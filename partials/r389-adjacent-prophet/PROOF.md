@@ -1,6 +1,6 @@
 # Adjacent horizons in the multi-choice i.i.d. prophet problem
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r389.md).
 
 The final inequality uses a reproducible
 integer supersolution certificate in [check.py](check.py).

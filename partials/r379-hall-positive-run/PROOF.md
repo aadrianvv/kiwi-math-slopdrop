@@ -1,6 +1,6 @@
 # Hall’s first nonpositive Taylor coefficient: the sharp uniform bound
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r379.md).
 
 R. Hall, in [Hayman–Lingham, *Research Problems in Function Theory*, Problem 7.34](https://arxiv.org/pdf/1809.07200#page=171), asks for a sharp or good upper bound in terms of the exponents, with a view to Turán's power-sum method. We give the exact best bound in terms of the number of factors and total exponent, as well as refinements when the exponents or conjugacy pattern are specified.
 

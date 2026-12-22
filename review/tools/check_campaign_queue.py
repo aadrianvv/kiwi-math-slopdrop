@@ -48,7 +48,13 @@ def main():
     require(set(admitted)=={x['id'] for x in ranking if re.fullmatch(r'S\d{4,}',x['id'])},'New S keys not matched one-to-one to admitted leaders')
     original=records(DIR/'incumbents.tsv'); orig={x['id']:x['sha256'] for x in original}
     require(len(original)==len(orig)==831,'Incumbent census changed')
-    require([x['id'] for x in ranking if x['id'] in orig]==[x['id'] for x in original],'Incumbent order changed')
+    removal_log=records(DIR/'incumbent-review-dispositions.tsv') if (DIR/'incumbent-review-dispositions.tsv').exists() else []
+    removed={}
+    for x in removal_log:
+        k=x['incumbent_id']
+        require(k in orig and k not in removed and k not in rank and x['prior_sha256']==orig[k] and x['disposition']=='excluded_duplicate' and x['target_id'] in rank and x['reason'] and (ROOT/x['archive_path']).is_file() and (ROOT/x['assessment']).is_file(),f'Invalid incumbent duplicate disposition: {k}')
+        removed[k]=x
+    require([x['id'] for x in ranking if x['id'] in orig]==[x['id'] for x in original if x['id'] not in removed],'Incumbent order changed')
     logged={x['incumbent_id']:x for x in records(DIR/'incumbent-upgrades.tsv')}
     review_log={x['incumbent_id']:x for x in records(DIR/'incumbent-review-updates.tsv')} if (DIR/'incumbent-review-updates.tsv').exists() else {}
     for x in ranking:
@@ -82,7 +88,7 @@ def main():
         require(len(inc_dates)==831 and {x['id'] for x in inc_dates}==set(orig),'Incumbent date census mismatch')
         from build_campaign_provenance import build
         require(records(DIR/'ranked-source-dates.tsv')==build(),'Stale ranked source timestamp crosswalk; regenerate')
-    print(f'Checked all 1710 campaign decisions, {len(admitted)} admitted leaders, and 831 incumbent positions')
+    print(f'Checked all 1710 campaign decisions, {len(admitted)} admitted leaders, and {831-len(removed)} retained incumbent positions, {len(removed)} documented duplicate archives')
 
 if __name__=='__main__':
     main()

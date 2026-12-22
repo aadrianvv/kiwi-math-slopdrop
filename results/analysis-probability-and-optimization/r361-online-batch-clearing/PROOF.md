@@ -1,6 +1,6 @@
 # An online batch strategy with optimal long-run cost
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r361.md).
 
 Target: D. Aldous, M. Miyazawa and T. Rolski,
 [On the stability of a batch clearing system with Poisson arrivals and subadditive service times](https://doi.org/10.1239/jap/1005091027),

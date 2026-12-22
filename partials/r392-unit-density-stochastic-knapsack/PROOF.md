@@ -1,6 +1,6 @@
 # A smaller upper bound for unit-density online knapsack, sharp with one exceptional date
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r392.md).
 
 For independent requests in a fixed order the proposed
 $(1-e^{-2})/2$ guarantee against the ex-ante capacity LP fails. The upper

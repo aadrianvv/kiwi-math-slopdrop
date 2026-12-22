@@ -1,6 +1,6 @@
 # A one-sided Turán inequality for exponential sums on arbitrary complex curves
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r390.md).
 
 No smoothness, bounded turning, or radial monotonicity is assumed. The result here is a finite-sum inequality, not by itself the assertion of Korevaar's Problem 9.9 in [Hayman–Lingham](https://arxiv.org/pdf/1809.07200) or the Macintyre conjecture. A [companion](RECTIFIABLE.md) treats reciprocal-summable systems on rectifiable arcs and a length obstruction for Macintyre paths.
 

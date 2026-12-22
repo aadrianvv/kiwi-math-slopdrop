@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 27** — 3 chapters.
+**Project rank 28** — 3 chapters.
 
 One well-quasi-ordered graph age can have a superexponential profile and nearly linear clique-width. Another contains Rado’s order and fails better-quasi-ordering. Independent finite-type orders always work, but the high-growth example prevents a coherent WQO order.
 

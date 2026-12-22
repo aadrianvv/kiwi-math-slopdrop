@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 34** — 2 chapters.
+**Project rank 35** — 2 chapters.
 
 Matching profiles and regular root/polytope subdivisions give a common method for counting Kantorovich–Rubinstein metric types and regular simplex-product subdivisions. Vershik’s metric-type growth and sharp Euclidean realization dimension are chapter A; Santos’s uniform two-factor subdivision growth with fixed-many-factor extension is chapter B. The shared metric count appears in both proof files but is ranked only in chapter A.
 

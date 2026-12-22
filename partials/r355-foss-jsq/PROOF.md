@@ -1,6 +1,6 @@
 # The sharp load-only guarantee for join-the-shortest-queue systems with stationary ergodic input
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r355.md).
 
 ## 1. Result
 

@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 35** — 2 chapters.
+**Project rank 36** — 2 chapters.
 
 Question 1 concerns singularity and its all-base dimension-drop refinement on balanced two-branch Cantor sets. Question 2 instead asks whether positivity of harmonic dimension is intrinsic to the compact set; the separate compact-set construction answers negatively. Shared coding-tree methods do not justify counting the Q1 extension again.
 

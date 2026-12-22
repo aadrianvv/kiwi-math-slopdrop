@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 29** — 2 chapters.
+**Project rank 30** — 2 chapters.
 
 Two distinct regimes: fixed-dimensional sharp Hausdorff grid error and high-dimensional critical mean-volume profile. Their asymptotics concern different quantities and limits.
 

@@ -1,6 +1,6 @@
 # Coefficient norms of random polynomial products: averages and a Gaussian limit
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r324.md).
 
 *Proposed answer to Montgomery and Vorhauer, [Problem 21, p. 4](https://www.prometheus-us.com/asi/analysis2000/papers/montgomery_problems.pdf#page=4).*
 

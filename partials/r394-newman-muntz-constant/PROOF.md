@@ -1,6 +1,6 @@
 # A six-constant Newman inequality and the sharp diffuse-spectrum limit
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r394.md).
 
 This is a partial result on the best-constant conjecture of P. Borwein and T. Erdélyi, [Newman's inequality for Müntz polynomials on positive intervals](https://people.tamu.edu/~terdelyi/papers-online/positive.pdf#page=2), [J. Approx. Theory (1996)](https://doi.org/10.1006/jath.1996.0034). They conjecture the uniform factor 4 and cite Frappier’s 8.29; see also [Erdélyi's survey, §8](https://people.tamu.edu/~terdelyi/papers-online/SP.pdf#page=18).
 

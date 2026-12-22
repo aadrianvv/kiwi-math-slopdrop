@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 20** — 2 chapters.
+**Project rank 21** — 2 chapters.
 
 Two distinct high-dimensional questions: iid entry determinants with finite fourth moment, and unpinned uniform points in a simplex or fixed ℓp body. The cube direction follows the iid argument and is not separately counted.
 

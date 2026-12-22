@@ -1,6 +1,6 @@
 # The concentration threshold for pairs of $\ell_p$ balls
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r387.md).
 
 Use $\widehat f(\xi)=\int f(x)e^{-2\pi i\langle x,\xi\rangle}\,dx$ and write $B_p^n$ for the unit ball of $\ell_p^n$. Fix $1/\sqrt2<\alpha<1$. Let $R_n(p,q)$ be the infimum of $ab$ over positive radii such that some unit $f\in L^2(\mathbb R^n)$ satisfies
 $$

@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 22** — 2 chapters.
+**Project rank 23** — 2 chapters.
 
 Two distinct questions about favourite sites (maximizers of local time) in one-dimensional random walks. Chapter A proves the density-zero tie question, including general centered integer finite-variance walks and the SSRW gap exponent. Chapter B gives the full almost-sure cluster set of the longest favourite-site persistence duration. The planar largest partially covered scale (Q18) concerns distinct-site coverage, not this programme.
 

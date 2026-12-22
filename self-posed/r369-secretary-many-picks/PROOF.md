@@ -1,6 +1,6 @@
 # The many-picks secretary problem: a sharp failure equivalent and uniform finite-horizon bounds
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r369.md).
 
 This is a self-posed asymptotic question about a classical sequence, not a claim that the many-picks limit below was explicitly conjectured in the original literature.
 
