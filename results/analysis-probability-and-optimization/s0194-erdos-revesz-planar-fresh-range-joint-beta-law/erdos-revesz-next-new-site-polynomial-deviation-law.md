@@ -1,0 +1,63 @@
+# Polynomial rare waits for the next new site of a planar walk
+Same-package companion to the deterministic-time Rayleigh law. For simple random walk \(S\) on \(\mathbb Z^2\), write \(Z_n=\min\{j\ge1:S_{n+j}\notin\{S_0,\ldots,S_n\}\}\) as in the companion (the original list starting at \(S_1\) works too). Then
+\[
+ \lim_{n\to\infty}\frac{\log\mathbb P(Z_n>n^a)}{\log n}
+ =-\frac{a^2}{1-a}\quad(0<a<1),                                         \tag{1}
+\]
+and the limit is \(-\infty\) for \(a\ge1\). This is a fixed deterministic observation time, not one of the time intervals indexed by discoveries and not a claimed prefactor. The companion handles the different typical scale \(\log Z_n\asymp\sqrt{\log n}\).
+
+We address the same [1987 Erdős–Révész Q20](https://old.renyi.hu/~p_erdos/1987-26.pdf#page=6). [DPR, *Ann. Probab.* 35 (2007), Theorem 1.4 and §7](https://doi.org/10.1214/009117906000000854) establish the almost-sure limsup \(1/2\), using a one-hole conditional trial in their upper bound. Our upper bound uses that trial at deterministic time together with a sharp origin-relative rare-cover exponent. Their §3 already develops the small-box packing argument that suppresses early complete coverage before enough excursions. We adopt that argument, but retain the *single fixed disk's exact rare-event cost* rather than the union bound for the largest disk with arbitrary center. Closely related additional prior: [Hough–Peres, *Probab. Surveys* 3 (2006)](https://arxiv.org/abs/math/0409239) obtain the centered-disk iterated-logarithm law and analyze its excursion threshold; [DPRZ, *Ann. of Math.* 160 (2004), Theorem 1.4](https://annals.math.princeton.edu/wp-content/uploads/annals-v160-n2-p02.pdf#page=4) is the typical centered-disk law. Targeted searches did not locate (1), or the polynomial disk-cover equivalent used below, as a statement in these sources.
+
+## 1. Exact cost for one centered disk
+Let \(C(r)\) be the time to cover the lattice Euclidean disk \(B_r(0)\), and let \(\tau_G\) be the first exit of \(B_G(0)\). We first show that for every fixed \(0<\rho<\sigma\), with \(r=n^\rho,\ G=n^\sigma\),
+\[
+ \lim_{n\to\infty}\frac{\log\mathbb P_0(C(r)\le\tau_G)}{\log n}
+       =-\frac{2\rho^2}{\sigma-\rho}.                                   \tag{2}
+\]
+Boundaries may use integer-rounded outer lattice boundaries; every radius below grows unboundedly. Put \(\ell=\log n\), and use the standard planar potential kernel \(a(x)=(2/\pi)\log(|x|\vee1)+O(1)\). For a center \(y\in B_r(0)\) and two radii \(v<w\) both equal to \(r\) times powers of \(\ell\), with \(\log(w/v)\asymp\log\ell\), the probability to exit \(B_G(0)\) before returning to \(B_v(y)\), from any first-exit point of \(B_w(y)\), is
+\[
+ q(v,w)= (1+o(1))\frac{\log(w/v)}{\log(G/r)} .                            \tag{3}
+\]
+The error is uniform over entrance or exit points and the centers just specified: stop the harmonic potential \(a(\cdot-y)\) at the two boundaries. Its mean at each boundary is the corresponding radial logarithm times \(2/\pi\), with \(O(1)\) error. The large boundary is at distance \(G+O(r)\) from \(y\). Thus the error in the numerator is \(O(1)\), negligible compared with \(\log(w/v)\). The strong Markov property gives bounds for the probability of at least \(N\) complete \(v\)-to-\(w\) excursions before \(\tau_G\) by products of \(N-1\) such return probabilities (for an upper bound ignore the first entrance). Whenever \(N=c(\log r)^2/\log(w/v)+O(1)\), the negative logarithm of this product is
+\[
+ (c+o(1))\,\frac{(\log r)^2}{\log(G/r)} .                                \tag{4}
+\]
+
+**Lower bound.** Take \(v=2r,\ w=r\ell^6\), start the first excursion on the first arrival at \(\partial B_v\) from 0, and require \(N=\lceil(2+\epsilon)(\log r)^2/\log(w/v)\rceil\) complete excursions before exiting \(B_G\). The first always completes; the rest each have the uniform return lower bound in (3). On this event condition on the entrance and exit sites of each excursion and the intervening outer pieces, not on the durations of the inner pieces. By the strong Markov property, the inner pieces are independent walks started at their given entrance and conditioned on their specified first-exit position from \(B_w\). For any target \(z\in B_r\), the unconditioned chance of visiting \(z\) in one such excursion is \(G_w(x,z)/G_w(z,z)\ge(1-o(1))\log(w/v)/\log r\), uniformly at the entrance. Conditioning on the exit point multiplies this by \(H_w(z,e)/H_w(x,e)=1+O(v/w)+O(w^{-1})\), where \(H_w\) is the exit distribution, by [DPRZ 2006, Lemma 2.1, (2.5)](https://arxiv.org/pdf/math/0303102#page=6) and the strong Markov property at the hit. Thus under every skeleton the chance to miss a given \(z\) is at most \(r^{-2-\epsilon/2}\) for large \(n\). A union bound over the disk gives conditional coverage with probability \(1-o(1)\). Now use (4) and let \(\epsilon\downarrow0\).
+
+**Upper bound.** Pack \(M=\lceil\ell^4\rceil\) disjoint disks \(B_{b'}(y_i)\) inside \(B_r(0)\), avoiding the origin, for example in a square of side a fixed fraction of \(r\) away from zero. Set
+\[
+ b'=r/\ell^4,\qquad b=b'/\ell^6,\qquad v=b/\ell^6,\qquad c=v/\ell^3 .
+\]
+Within each disk call the \(b\)-to-\(b'\) pieces outer excursions and the \(v\)-to-\(b\) pieces core excursions, each piece starting on its inner boundary and ending at its first hit of the larger one. Every visit to \(B_c(y_i)\) occurs in a core excursion within a complete outer excursion, since the original path starts outside these disks and they lie strictly inside the global killing disk. Put
+\[
+ N_-=\left\lfloor\frac{(2-\epsilon)(\log r)^2}{\log(b/v)}\right\rfloor,
+ \qquad K_+=\left\lceil\frac{3(\log r)^2}{\log(b'/b)}\right\rceil .
+\]
+By (3)–(4) and a union bound, the probability any disk has more than \(N_-\) core or more than \(K_+\) outer excursions is at most
+\[
+ \exp\left[-(2-\epsilon+o(1))\frac{(\log r)^2}{\log(G/r)}\right].           \tag{5}
+\]
+The polylogarithmic number of disks does not change this logarithmic equivalent.
+
+For the other contribution, delete the outer-excursion interiors in all disks and keep exterior path pieces with their order and the entrances and exits (no deleted durations). This record determines the outer counts and the global exit. Conditional on it the deleted pieces are independent with the respective entrance/exit laws; this follows by factorizing the Markov path weights, and uses the disjoint outer disks and exit-based, not deterministic-time, stopping. The only interior data used below are the core excursions contained in these pieces. In each disk with \(m\le K_+\) outer pieces, the event of covering \(B_c\) with at most \(N_-\) core pieces is measurable from that data. By the uniform endpoint estimate in [DPRZ 2006, Lemma 2.4 and its proof, (2.19), pp. 10–11](https://arxiv.org/pdf/math/0303102#page=10), its conditional probability is at most \(1+o(1)\) times its probability under the unrestricted torus walk on side \(L=\lceil r\ell^2\rceil\) observed for the first \(m\) outer pieces. Indeed their three radii are \(v,b,b'\); here \(\sqrt b<4v<b<b'<L/2\), \(\log(b'/b)\ge\tfrac14\log(b/v)\), \(m\le b/[v\log(b/v)]\) and \(m(v/b)\log(b/v)=o(1)\). The proof's factorization over prescribed endpoint pairs gives this comparison after the enlarged exterior reveal as well. If \(m=0\) the covering event is impossible. Conditioning does not read the number of core excursions.
+
+Under the unrestricted torus law, covering with at most \(N_-\) core pieces in the first \(m\) outer pieces is contained in the event of visiting every site of \(B_c\) during the first \(N_-\) unrestricted \(v\)-to-\(b\) excursions. This latter event has probability \(o(1)\) uniformly over starting points: by [DPRZ 2006, Lemma 3.2, (3.19)](https://arxiv.org/pdf/math/0303102#page=15) those \(N_-\) excursions finish, with probability \(1-o(1)\), before \((1+\delta)(2/\pi)L^2 N_-\log(b/v)\) elapsed steps. Choose \(\delta>0\) sufficiently small and a fixed \(\alpha\in((1+\delta)(1-\epsilon/2),1)\). Since \(\log L\sim\log r\), this time is below \((4\alpha/\pi)(L\log L)^2\) for large \(n\), and \(B_c\) contains a disk of radius \(L^\beta\) with \(\alpha<\beta^2<1\). [Their Theorem 1.2](https://arxiv.org/pdf/math/0303102#page=3) supplies unvisited points at that time with probability \(1-o(1)\) uniformly, also after translating the starting point. The error in the excursion duration estimate tends to zero because \(N_-\log(b/v)/\log(L/v)\to\infty\). This is the same local torus comparison as in [DPR 2007, Lemma 3.2](https://www.math.csi.cuny.edu/~rosen/82-large-disc.pdf#page=11).
+
+Consequently, conditional on *every* record with all outer counts at most \(K_+\), the probability all \(M\) disks were covered with their core counts at most \(N_-\) is bounded by \((1/2)^M\) for large \(n\). If the original \(B_r\) is covered, all these smaller disks are covered. Combine this superpolynomial error with (5), and then let \(\epsilon\downarrow0\). This proves (2).
+
+## 2. Deterministic time and moving centers
+The elementary maximal-deviation bound for bounded increments gives \(\mathbb P_0(\tau_G\le n)\le 4e^{-cG^2/n}\) when \(G\gg\sqrt n\). In the other direction, stop the \(|S_j|^2-j\) martingale to get \(\sup_{x\in B_G}\mathbb E_x\tau_G\le(G+1)^2\), then use the Markov property in blocks of a fixed multiple of \(G^2\). It follows that \(\mathbb P_0(\tau_G>n)\le Ce^{-c n/G^2}\) when \(G\ll\sqrt n\). Sandwich \(C(n^\rho)\le n\) using (2) at \(G=n^{1/2\pm\eta}\) and let \(\eta\downarrow0\), for \(0<\rho<1/2\). The result is
+\[
+ \mathbb P_0(C(n^\rho)\le n)=n^{-4\rho^2/(1-2\rho)+o(1)}.                 \tag{6}
+\]
+Any fixed factor on radius or elapsed time does not affect the logarithmic equivalent, by monotonicity and continuity of the exponent. The upper bound in (6) is uniform for a disk of radius \(n^\rho\) centered at any \(z\) with \(|z|\le C n^\lambda,\ \lambda<1/2\) fixed. To see it, start from that center and run until hitting 0. Choosing \(\lambda<\lambda'<1/2\), the Green ratio in \(B_{n^{\lambda'}}(0)\) gives a probability bounded below of hitting 0 before exit, uniformly in those starting points. Exit has mean \(O(n^{2\lambda'})=o(n)\), so hitting by time \(n\) also has probability bounded below. Strong Markov concatenation with the cover event starting at 0 bounds its probability by a constant times the centered cover probability with time \(2n\). This avoids any uniform transfer assumption about atypical excursion counts from off-center starts.
+
+## 3. Polynomial rare waits
+Reverse the first \(n\) steps from \(S_n\), to get an independent past walk \(X\) and future walk \(Y\) both from zero. Fix \(0<a<1\), put \(m=\lfloor n^a\rfloor\), and choose small \(\eta>0\) with \(a/2+\eta<1/2\). If the past covers \(B_{n^{a/2+\eta}}(0)\), the future remains in that disk through time \(m\) with probability \(1-o(1)\), independently of the past. Equation (6) gives the lower bound in (1) on letting \(\eta\downarrow0\).
+
+For the upper bound write \(s=n^{a/2-\eta},\,D=n^{a/2+\eta}\), also taking \(\eta<a/4\). If any radius-\(s\) disk centered within \(B_D(0)\) is covered by the past, then a radius-\(s/2\) disk from a deterministic spacing-\(\asymp s\) grid in \(B_{2D}\) is covered. There are \(O((D/s)^2)=O(n^{4\eta})\) grid disks. The uniform upper bound (6) bounds this event by
+\[
+ n^{\,4\eta-4(a/2-\eta)^2/[1-2(a/2-\eta)]+o(1)}.                          \tag{7}
+\]
+For every other past, each possible future block start in \(B_D\) has at least one unvisited lattice site within distance \(s\). Run consecutive blocks of length \(\lfloor n^{a-\eta}\rfloor\). Uniformly from such a block start, choosing any one of these holes, the Green ratio in a disk of radius \(n^{a/2-3\eta/4}\) about that start gives a positive lower bound depending only on \(a,\eta\) for hitting the hole before exit; exit after the block has probability \(o(1)\) by the mean exit bound. The selected hole is measurable with respect to the past and present block start. On the event all block starts remain in \(B_D\), iterative conditioning thus bounds avoiding new sites in all \(\asymp n^\eta\) blocks by \(e^{-c_{a,\eta}n^\eta}\). Exiting \(B_D\) anywhere in time \(m\) has likewise superpolynomial probability by the maximal-deviation bound. Add (7) and let \(\eta\downarrow0\); the exponent simplifies to \(-a^2/(1-a)\). Finally monotonicity in the time threshold and divergence of \(a^2/(1-a)\) as \(a\uparrow1\) prove the superpolynomial assertion for \(a\ge1\).

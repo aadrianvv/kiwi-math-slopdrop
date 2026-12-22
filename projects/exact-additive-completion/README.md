@@ -13,11 +13,11 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (3) | | | |
-| **339.** | [All prescribed slowly varying profiles for exact additive complements](../../projects/exact-additive-completion/r564-exact-additive-complement-hierarchy/PROFILES.md) | R564 | ⬜ | [✓](../../review/reports/r564.md#5-prior-work) |
-| **345.** | [Strictness at every level of the exact additive-complement hierarchy](../../projects/exact-additive-completion/r565-exact-additive-complement-hierarchy/HIERARCHY.md) | R565 | ⬜ | [✓](../../review/reports/r565.md#5-prior-work) |
-| **381.** | [Exact additive completion when successive ratios diverge in density](../../projects/exact-additive-completion/r566-lacunary-additive-complements/DIGITS.md) | R566 | ⬜ | [✓](../../review/reports/r566.md#5-prior-work) |
+| **404.** | [All prescribed slowly varying profiles for exact additive complements](../../projects/exact-additive-completion/r564-exact-additive-complement-hierarchy/PROFILES.md) | R564 | ⬜ | [✓](../../review/reports/r564.md#5-prior-work) |
+| **416.** | [Strictness at every level of the exact additive-complement hierarchy](../../projects/exact-additive-completion/r565-exact-additive-complement-hierarchy/HIERARCHY.md) | R565 | ⬜ | [✓](../../review/reports/r565.md#5-prior-work) |
+| **474.** | [Exact additive completion when successive ratios diverge in density](../../projects/exact-additive-completion/r566-lacunary-additive-complements/DIGITS.md) | R566 | ⬜ | [✓](../../review/reports/r566.md#5-prior-work) |
 | | **Tier 4. Flagships** (1) | | | |
-| **455.** | [Exact additive completion for nonstationary algebraic ratios](../../projects/exact-additive-completion/r567-lacunary-additive-complements/ALGEBRAIC.md) | R567 | ⬜ | [✓](../../review/reports/r567.md#5-prior-work) |
+| **556.** | [Exact additive completion for nonstationary algebraic ratios](../../projects/exact-additive-completion/r567-lacunary-additive-complements/ALGEBRAIC.md) | R567 | ⬜ | [✓](../../review/reports/r567.md#5-prior-work) |
 
 ---
 

@@ -108,3 +108,6 @@ exit	script	seconds	last_line
 0	results/analysis-probability-and-optimization/s0044-carlen-frank-lieb-optimal-exponent/coefficient-certificate.py		324 exact coefficient slots verified
 0	results/algebra-and-coding/s0091-holleben-nicklasson-gorenstein-roller-coaster/holleben-nicklasson-g-quadratic-gorenstein-odd-midpoint-replay.js	0.1	}
 0	results/posets-and-topology/s0123-stanley-coxeter-bruhat-symmetric-chains/stanley-strong-bruhat-symmetric-chains-root-orbit-replay.js	0.1	}
+0	results/algebra-and-coding/s0217-quadratic-gorenstein-quartic-constant/ilardi-quartic-four-color-tensor-replay.js	0.9	{ rows: 2646, cols: 2401, rank: 2401 }
+0	results/algebra-and-coding/s0223-peeva-stillman-toric-betti-extremality/peeva-stillman-toric-betti-sharp-bottom-ideal-replay.js	0.1	}
+0	results/algebra-and-coding/s0223-peeva-stillman-toric-betti-extremality/peeva-stillman-toric-minimal-betti-counterexample-replay.js	0.1	}
