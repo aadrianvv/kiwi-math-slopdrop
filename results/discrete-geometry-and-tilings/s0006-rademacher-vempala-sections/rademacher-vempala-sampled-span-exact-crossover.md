@@ -1,5 +1,7 @@
 # Exact transition for random sections of the Rademacher–Vempala counterexample
 
+**Correction (23 December 2026):** The normalized-column comparison in §1 uses the reciprocal chi radius, \(h'_i=\sqrt m\,h_i/D_i\). The moment argument below is adjusted accordingly. This corrects the identity in (3) and leaves the stated asymptotic scales unchanged.
+
 This companion sharpens the [fixed-proportion sampled-span statement](rademacher-vempala-linear-dimensional-section-failure.md) for the same family, not for arbitrary convexity testers. For \(n\) large, \(0<\kappa_n\le1\), set
 \[
  \alpha_n=\tfrac12+\kappa_n/\sqrt n,\qquad
@@ -37,7 +39,7 @@ For a two-plane whose squared axial projection is \(a^2\), the gauge on its unit
 \]
 For sufficiency apply the circle test to all two-planes in \(E_n\). For necessity when \(k\ge2\) and (2) fails, choose the two-plane spanned by \(P_{E_n}e_1\) and a perpendicular vector in \(E_n\); its Hessian at latitude zero is negative. The restricted gauge is the Minkowski functional of the section, so failure of gauge convexity means failure of section convexity.
 
-Introduce independent chi radii \(D_i\sim\chi_m\), independent of \(W,h\). Then \(G=W\operatorname{diag}(D_i)\) has independent standard Gaussian entries and is independent of \(h\). With \(h'_i=D_i h_i/\sqrt m\), one has
+Introduce independent chi radii \(D_i\sim\chi_m\), independent of \(W,h\). Then \(G=W\operatorname{diag}(D_i)\) has independent standard Gaussian entries and is independent of \(h\). With \(h'_i=\sqrt m\,h_i/D_i\), one has
 \[
  Q'=(h')^\mathsf T A h'=m h^\mathsf T(G^\mathsf T G)^{-1}h,
  \qquad Q'\mid h\ \stackrel{\rm law}{=}\ m\|h\|^2/\chi^2_d .
@@ -47,11 +49,15 @@ The law follows by right orthogonal invariance to rotate \(h\) to the first colu
 
 The normalization does not cost a condition number. Put \(N_0=(h'-h)^\mathsf T A(h'-h)\). Conditional on \(W,h\),
 \[
- \mathbb E_D N_0=\operatorname{Var}(D_i/\sqrt m)\sum_i A_{ii}h_i^2+
-      (\mathbb E[D_i/\sqrt m]-1)^2 Q .
+ \mathbb E_D N_0=\operatorname{Var}(\sqrt m/D_i)\sum_i A_{ii}h_i^2+
+      (\mathbb E[\sqrt m/D_i]-1)^2 Q .
 \]
-Both coefficients are \(O(1/m)\), since \(\mathbb E[(D_i-\sqrt m)^2]\le
-m^{-1}\mathbb E[(D_i^2-m)^2]=2\). By latitude sign symmetry and independence,
+Both coefficients are \(O(1/m)\). Indeed, putting \(X=D_i^2\sim\chi_m^2\), for \(m>2\) we have
+\[
+ \mathbb E[(\sqrt m/D_i-1)^2]\le\frac1m\mathbb E[(m-X)^2/X]
+ =m\mathbb E[X^{-1}]-1=\frac{2}{m-2},
+\]
+using \(\mathbb E X=m\) and \(\mathbb E X^{-1}=1/(m-2)\). Here the inequality follows from \((\sqrt m+D_i)^2\ge m\). This controls both the variance and squared bias of \(\sqrt m/D_i\). By latitude sign symmetry and independence,
 \(\mathbb E Q=\mathbb E\sum_i A_{ii}h_i^2=k\,\mathbb E h_i^2\,\mathbb E A_{ii}\).
 Here \(A_{ii}\) is the inverse squared residual of \(w_i\) against the other columns. The residual squared has beta law \(\mathrm{Beta}(d/2,(k-1)/2)\) by spherical rotation invariance, so \(\mathbb E A_{ii}=(m-2)/(d-2)\). The latitude estimate below gives \(\mathbb E h_i^2=O(n^{-1/2})\). Consequently \(\mathbb E Q=O(k\sqrt n/d)\), \(\mathbb E N_0=O(k/(d\sqrt n))\) uniformly for \(d\ge3\). The \(A\)-norm Cauchy–Schwarz inequality now gives
 \[
