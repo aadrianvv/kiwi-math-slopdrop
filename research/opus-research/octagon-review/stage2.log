@@ -1,0 +1,12 @@
+Jordan and centrally symmetric: OK (all 153 pairs of edges)
+J meets the x-axis in 10 points: [(-100.0, '-100+0r2'), (-88.0, '-88+0r2'), (-58.470588, '-994/17+0r2'), (-53.421356, '88-100r2'), (-24.450793, '100-88r2'), (24.450793, '-100+88r2'), (53.421356, '-88+100r2'), (58.470588, '994/17+0r2'), (88.0, '88+0r2'), (100.0, '100+0r2')]
+   GENUINE on the lines, not on the edges : 99008
+   flat on J : 480
+   flat on the lines, not on the edges : 293536
+   orbits : 24630
+point sets: flat on J {4: 28, 8: 1}  genuine on J 0
+   eight-point flat set: [(-100.0, 0.0), (-88.0, 0.0), (-53.421356, 0.0), (-24.450793, 0.0), (24.450793, 0.0), (53.421356, 0.0), (88.0, 0.0), (100.0, 0.0)]
+
+real	1m55.672s
+user	0m54.747s
+sys	0m0.060s

@@ -225,3 +225,37 @@ space instead of 6. Such strata need charts adapted to them.
 
 OpenAlex (searches; titles of the works citing Klee 1960, Lindenstrauss 1966, Shephard 1964 and Melzak 1959, at most 100 per paper), Crossref, zbMATH Open, the arXiv API, and general web searches, including one restricted to hexagonmath.org and zenodo.org. Nothing on $\xi^{s,f}(n,r)$ for $n\ge3$ was found beyond Klee's bounds and the draft kleek22-sim. The older sources (K22 with Grünbaum's comments, Klee 1960,
 Shephard 1964, Melzak 1959, Naumann 1956) were read by the authors and referee of kleek22-sim, not again here. Not read: J. Lindenstrauss, *Notes on Klee's paper "Polyhedral sections of convex bodies"* (Israel J. Math. 4 (1966) 235–242). Priority is therefore provisional.
+
+---
+
+## Remarks added after the review
+
+An independent AI referee found **no gap** and asks for no mathematical change ([report](../kleek22-bodies-review/REPORT.md)):
+Theorem 2 correct; ξ^{s,f}(3,3) = 5 correct; Theorem 1 for general r correct; ξ^{s,f}(3,4) = 6 correct. This is not
+human peer review.
+
+1. **What Klee listed.** Klee does not single out ξ^{s,f}(3,3) as an undecided value. In K22 the similarity values he
+   calls unknown are ξ^{s,f}(2,3), S^f(2,2) and S^v(3,3) (settled in [kleek22-sim](../kleek22-sim/PROOF.md)). His
+   general bound gives only 4 ≤ ξ^{s,f}(3,3) ≤ 128; the interval {5, 6} comes from kleek22-sim, Section 6. So Theorem 1
+   answers an instance of Klee's general question, not a value he singled out.
+2. **Lower bound.** Rederived by the referee before reading the proof. The count is similar embeddings, D(d), against
+   polytopes in Rⁿ, nN, with nothing quotiented on either side. The section map (gauges in nN fixed directions) is
+   locally Lipschitz on an open set of embeddings whether or not the section is a polytope, so Rademacher's theorem
+   applies. A second argument for the Claim: along the dilation or translation, in both time directions, the section
+   stays inside the fixed supporting half-spaces, so every gauge has a minimum there. Corners and flat pieces of the
+   body affect only a null set of embeddings. For n = 3, (N, d) = (5, 5) is the only borderline case.
+3. **Upper bound.** Lemmas 3–7, the coverage by strata, the uniformity in θ and the order of choices were checked by
+   hand. Lemma 3 is tight but strict in the critical cases (parallelepipeds, conic pencils, exactly 6 blocks at
+   N = 9, 13, …).
+4. **Referee's computations** (`referee_test.py`; tests, not proofs). Lemma 3: 1400 exact ranks on 35 adversarial
+   configurations, all equal to 6. Derivative ranks: 12 of 12 for six tetrahedron shapes in d = 5; 14 of 15 for N = 5,
+   d = 5 (as Theorem 2 predicts) and 15 in d = 6; full rank for N = 6–12 in the claimed dimension. Gluing (floating
+   point): charts for 6 base tetrahedra glued into one 5-dimensional hull of 360 points; 90 perturbed tetrahedral
+   sections recomputed from the hull by linear programming, relative error 7·10⁻¹¹, similar to the targets to 3·10⁻¹⁵;
+   the same for (N, d) = (5,6), (6,6), (9,8). The coordinating session reran this script.
+5. **Optional edits (not made here).** The sentence in Section 0 that β "was expected to be the exact value" has no
+   source in Klee or in kleek22-sim and should be dropped or attributed. State that the theorem concerns proper
+   sections only. Drop the redundant sign change for ε_o in Section 4. Possibly cite Feldman, arXiv:2609.26129
+   (approximate universality of hyperplane sections; no overlap).
+6. **Priority.** Nothing found that determines ξ^{s,f}(3,3) or any case with n ≥ 3. Not reached: J. Lindenstrauss,
+   *Notes on Klee's paper "Polyhedral sections of convex bodies"* (1966).
