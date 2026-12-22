@@ -251,3 +251,21 @@ Expected output:
 * Lemma 5 uses Ball's theorem only for the exponent 2 in the plane.
 * The margin in case (a) is 0.8601 against 0.8799. In case (b) the margin is in (3) for n = 5 (0.8767 against 0.8882).
 * Lemma 4 is known (Meckes). I found no earlier source for Proposition 2 or Lemma 5 in a short search in December 2026. This does not establish novelty. Proposition 2 is contained in the October 2026 preprint's theorem if that is correct.
+
+## Remarks added after the review
+
+An independent AI referee rederived Sections 3, 4, 6 and 7, recomputed the 877-monomial polynomial with a different
+parametrisation, carried out Case B numerically, and found no error and no gap; no step uses a 2026 preprint
+([report](../sylvester-uncond-review/REPORT.md)). Its remarks, which are part of this document:
+
+- **Priority for the symmetric bound.** Kipp and Milman (arXiv:2611.41211, 30 November 2026) prove L_K ≤ e^{−1.07044} for
+  symmetric K in every dimension, which in R³ is weaker than 3/104 and too weak for case (a). Their Section 5 announces,
+  without details, numerically optimised exponents 1.22251 and 1.22825, which would give L_K³ ≤ 0.0255 and 0.0251, better
+  than 3/104 = 0.02885, and would imply case (a). So 3/104 is a self-contained explicit bound, not the best announced one.
+- No earlier source was found for the homothetic-section bound or Lemma 5; the full texts of Campi–Colesanti–Gronchi,
+  Saroglou, Rademacher and Ball were not searched.
+- The maximiser in Section 3 need not have finitely many kinks: the argument uses the measure −r″ and two disjoint sets
+  of positive mass.
+- Equality in L_K³ ≤ L_T² f₃/f₂ holds exactly for cones over T (short proof in the report).
+- The bound for bodies of revolution works from d = 46 and fails at d = 45.
+- The conjecture for general bodies in R³ remains open.

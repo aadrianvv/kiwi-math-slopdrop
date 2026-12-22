@@ -16,7 +16,7 @@ assert A(1, 12) / f(2) < T and f(1) * f(2) / f(3) < T
 # J_0 = 243/2000 is exactly (f_3/f_2)^2 = (3!^2/(4^4 5^3)) / (2!^2/(3^3 4^2))
 assert Fr(36, 256*125) / Fr(4, 27*16) == Fr(243, 2000)
 
-# --- Proposition 5, step 3: all coefficients of the polynomial Q are >= 0 (exact)
+# --- Proposition 2, step 3: all coefficients of the polynomial Q are >= 0 (exact)
 R = fmpq_mpoly_ctx.get(("V", "m", "g", "p", "q", "z"), Ordering.lex)
 V, m, g, p, q, z = R.gens()
 def integ(F, L):                       # int_0^L F dz
@@ -65,7 +65,7 @@ for j in range(N): assert curve(arb(fmpq(2*j + 1, 2*N), fmpq(1, 2*N))) < A(2024,
 Jb = (A(6, 10)*A(2024, 1000)/A(102, 100))**3 * (A(4, 10)*A(2024, 1000))**2
 rc = f(1)*f(2)/f(3) * Jb.sqrt(); print("(c) ratio <=", rc.str(8)); assert rc < T
 
-# --- Theorem 5: bodies of revolution in high dimension, m = d + 1
+# --- Theorem 3: bodies of revolution in high dimension, m = d + 1
 e1 = A(1).exp()
 lhs = lambda m: A(7, 4).sqrt()*e1*A(m, m-1) * (e1/2).sqrt()*arb(m-1).sqrt()*(e1/(2*pi))**A(m-2, 2)
 kap = lambda m: (1 + A(1, m))**A(m, 2) * (fact(12)*fact(m)/fact(m+12)/(m+1)).sqrt()
