@@ -6,8 +6,19 @@
 > random walk started in stationarity (that is, from an average vertex) on a bounded-degree graph of nonnegative
 > Ollivier–Ricci curvature has E d(X₀,Xₙ)² ≤ 4Dn, with Gaussian upper tails, including unimodular random graphs. Our
 > novelty audit reports that this covers Theorem A, the diffusive half of Theorem B (with a better constant than 94d) and the
-> unimodular half of Theorem C. The author's search missed it. The internal review of this note was interrupted before
-> a verdict, while investigating a failing numerical check on one test graph: **treat the note as unverified.**
+> unimodular half of Theorem C. The author's search missed it, so the statements below that a search did not find A–D
+> elsewhere, and the section on what was known, are superseded by this note.
+>
+> **Outcome of the internal review** ([report](../hutchmunch2-review/REPORT.md)): an independent AI referee rederived Lemmas
+> 1–5 and Theorems A–D and found no mathematical error (a failing numerical check turned out to be a tolerance error in
+> the referee's own test; the inequality holds exactly in integer arithmetic). Compared with Kripner et al., whose
+> Theorems 1.3, 1.4 and Corollary 4.3 cover every moment with better constants: Theorem A (moments), the bound 94dn in
+> Theorem B and the unimodular case of Theorem C are **not new**; the averaged log-doubling, the explicit doubling
+> constant e^{Cd²}, the statement for m vertex orbits and the statement along balls in infinite graphs are short
+> corollaries of their results; **only Theorem D** (a vertex with diffusive displacement within C√n(log n)^{3/2} of every
+> vertex) was not found elsewhere, and it depends on the growth theorem of arXiv:2612.15157, which was not refereed.
+> Unimodular and quasi-transitive cases: see also arXiv:2512.03968v2, Remark 1.5 and Corollary 4.9. The remark that the
+> averages cannot be localised describes a limit of this method, not a proved impossibility.
 
 **AI-generated research draft. Not peer reviewed.**
 
