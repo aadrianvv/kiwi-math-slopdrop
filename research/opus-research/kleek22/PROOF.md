@@ -238,3 +238,41 @@ Checks (tests, not part of the proof):
 Klee's K22 with Grünbaum's comments; Klee 1960 (Theorem 4.2 and the discussion on p. 262, read); titles of the works citing Klee 1960 and Lindenstrauss, *Notes on Klee's paper* (Israel J. Math. 4 (1966)), from OpenAlex; zbMATH Open, Crossref, arXiv, Zenodo, hexagonmath.org and general web searches for universal polytopes, polygon sections and K22.
 No determination of $A^f(2,r)$ for $r\geq5$ was found outside this repository. The closest work, A. Padrol and J. Pfeifle, *Polygons as sections of higher-dimensional polytopes* ([arXiv:1404.2443](https://arxiv.org/abs/1404.2443)), writes each $n$-gon as a section of a polytope with few vertices; there the polytope depends on the polygon, so it does not bear on K22.
 The full text of Lindenstrauss's paper was not read; from its citations it concerns polyhedral Banach spaces. Priority is therefore provisional.
+
+---
+
+## Remarks added after the review
+
+An independent AI referee rederived every step by hand and found no gap ([report](../kleek22-review/REPORT.md)). Verdict:
+**correct** for the lower bound, the cases 3 ∤ N, N = 6, and the new case N = 3k ≥ 9. This is not human peer review. The
+referee's remarks, which are part of this document:
+
+- **Quotation.** The 2010 transcription of Klee's list prints "ξ^{a,f}(n,r) = A^f(n,r) ≤ r"; Section 0 above writes "≤"
+  for the first sign without saying so. "≤" is surely what is meant (two lines later Klee asks whether
+  A^f(2,5) = ξ^{a,f}(2,5)), and Klee 1960 explicitly leaves "4 or 5" open for N = 6.
+- **Lower bound for convex bodies.** Section 1 only cites Klee's Theorem 4.2 for general convex bodies; the citation is
+  right (the referee read the theorem and its proof, Acta Math. 103, pp. 261–262). A direct argument: the gauge of
+  φ⁻¹(K) is locally Lipschitz in the 3d parameters of φ, on N-gons the vertex tuple is locally Lipschitz in the
+  Hausdorff metric, Lipschitz maps do not raise Hausdorff dimension, and the convex N-gons with 0 in the interior form a
+  nonempty open subset of R^{2N}; so 3d ≥ 2N.
+- **Section 4.** Each chart condition is a finite polynomial system, so the transfer is legitimate; the bound λ_i < C is
+  not needed for the transfer, only for the truncation in Section 7.
+- **Lemma 6.** The case analysis is complete, including coinciding and collinear standard parts; "at most one
+  infinitesimal weight" holds in every case.
+- **Section 6.** The sign choice (6) is always compatible with (4). The case l₀ = j needs no sign condition, because
+  α_j/α_l is then infinitesimal for l ≠ j. For N = 6 the chart method fails at (C2), as it must (the value there is 4,
+  not below), and the method never gives a dimension below 2k.
+- **Section 7.** Every block lies in the half-spaces z_i ≥ 0 of every chart; other blocks may meet the cutting plane,
+  but only inside the target polygon.
+- **Tests** (the referee's own code, exact rationals, following the construction of the proof; sample tests, not proof):
+  2000 degenerate hexagons all realised by the 4-polytope; Lemma 6 with 0 failures in 1500; charts with 0 failures on
+  2500 9-gons, 400 12-gons and 200 15-gons, with the same slack bounds when the simulated infinitesimal is 10⁻¹² or
+  10⁻³⁰; exact gluing checks in R⁶ with 4 and 5 charts. The coordinating session reran smaller samples of each mode
+  (0 failures).
+- **Priority (provisional).** No earlier determination found (OpenAlex citing works by title, Crossref, zbMATH Open,
+  arXiv, Zenodo, hexagonmath.org, web). Padrol–Pfeifle (arXiv:1404.2443) let the polytope depend on the polygon, so
+  there is no conflict (abstract and introduction read, rest keyword-searched). **Not read:** J. Lindenstrauss, "Notes
+  on Klee's paper *Polyhedral sections of convex bodies*" (Israel J. Math. 4 (1966)), which is paywalled and should be
+  read before any novelty claim; C. Davis 1953; Shephard 1964; Melzak.
+- **Not checked:** the two earlier notes beyond their openings (their results are reproved above); an explicit complete
+  set of charts for N = 9.

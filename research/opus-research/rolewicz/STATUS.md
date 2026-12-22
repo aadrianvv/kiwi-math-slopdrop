@@ -16,3 +16,15 @@ three *coaxial* central sections affinely equivalent to them. A comment of W. B.
 ## Search (Dec 2026)
 No solution found: MathOverflow (via API), OpenAlex (Rolewicz's paper: 0 citations), Crossref, zbMATH Open, arXiv,
 Zenodo ("Rolewicz"), hexagonmath.org ("Rolewicz": no works match), web. Full text of Rolewicz 1966 not read (paywall).
+
+## Numerical evidence (floating point, exploration only)
+* Sequential LP over all placements: every quadruple tried (squares, hexagons, octagons, 16-gons, ~100 random polygons)
+  embeds; five random polygons also embed. So the expected answer is POSITIVE (four always fit).
+* Stronger forms that also held in every case tried:
+  (1) cuboctahedral position: the 4 planes are the hexagonal planes of a cuboctahedron, each unit disc has an inscribed
+      affine regular hexagon glued to the corresponding hexagon (4 free parameters; tight when 2+ discs are parallelograms);
+  (2) *1-complemented* position: 8x8 rank-3 block operator with identity diagonal blocks and contractive off-diagonal
+      blocks T_ij : X_i -> X_j (self-dual statement).
+* Failing shortcuts: max/min-area affine hexagon in each disc (decoupled choice) does not suffice in (1); putting three norms
+  in Auerbach position on coordinate planes and fitting the fourth between hull and the intersection of cylinders fails for
+  some Auerbach choices.
