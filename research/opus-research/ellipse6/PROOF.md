@@ -149,3 +149,22 @@ Other checks made:
 - Related work that does not settle the question: Kincses, arXiv:1701.03333; Song, arXiv:2512.14972.
 - The source's definition of a representation includes that the empty set is closed.
 - The referee found that the integers in `verify.cpp` stay below 2^80, so the 128-bit bound holds with more room than stated.
+
+## Remark added later: the convex-dimension half of Question 1
+
+This document and its review treat the second half of Question 1 (the smallest convex dimension of a convex geometry not
+representable by ellipses) as open. That was an oversight of this branch: an earlier note in this repository,
+[`adaricheva-kincses-ellipsoid-convex-dimension-threshold.md`](../../major-open-problems-2026-12-16/geometry/adaricheva-kincses-ellipsoid-convex-dimension-threshold.md),
+answers it: the smallest convex dimension is 4. An independent AI referee has now checked that note
+([report](../ellipsedim-review/REPORT.md)):
+
+- every convex geometry of convex dimension at most 3 is representable by plane ellipses: proved in the note itself,
+  rederived by the referee (the corresponding statement for posets is older and is not claimed);
+- some geometry of convex dimension 4 is not representable: this uses Theorem 1.1(1) of D. Goel's preprint
+  (hexagonmath.org/2612.00626, December 2026; AI-assisted, not refereed, with a public machine-checked Lean proof that
+  was read but not rebuilt here). Goel's theorem is not ours.
+
+So Question 1 is answered in full by the two documents together: smallest size 7, smallest convex dimension 4, subject
+to those inputs and to review by a human expert. The two minima are attained by different geometries: the seven-point
+geometry certified here has convex dimension 20 (computed by the referee), and no explicit non-representable geometry of
+convex dimension 4 is known.
