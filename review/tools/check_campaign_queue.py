@@ -50,12 +50,17 @@ def main():
     require(len(original)==len(orig)==831,'Incumbent census changed')
     require([x['id'] for x in ranking if x['id'] in orig]==[x['id'] for x in original],'Incumbent order changed')
     logged={x['incumbent_id']:x for x in records(DIR/'incumbent-upgrades.tsv')}
+    review_log={x['incumbent_id']:x for x in records(DIR/'incumbent-review-updates.tsv')} if (DIR/'incumbent-review-updates.tsv').exists() else {}
     for x in ranking:
         k=x['id']
         if k not in orig:continue
         h=digest('\t'.join(x[key] for key in KEYS)); expected_hash=orig[k]
         if h!=expected_hash:
-            u=logged.get(k);require(u is not None and u['prior_sha256']==expected_hash and u['revised_sha256']==h and u['reason'] and u['docket_id'] in by_k and by_k[u['docket_id']]['review_status']=='upgraded' and by_k[u['docket_id']]['public_id']==k,f'Undocumented incumbent change: {k}')
+            u=logged.get(k)
+            upgrade_ok=u is not None and u['prior_sha256']==expected_hash and u['revised_sha256']==h and u['reason'] and u['docket_id'] in by_k and by_k[u['docket_id']]['review_status']=='upgraded' and by_k[u['docket_id']]['public_id']==k
+            a=review_log.get(k)
+            review_ok=a is not None and a['prior_sha256']==expected_hash and a['revised_sha256']==h and a['reason'] and a['report']==x['report'] and bool(x['review']) and bool(x['report']) and (ROOT/x['report']).is_file()
+            require(upgrade_ok or review_ok,f'Undocumented incumbent change: {k}')
     source_inventory=DIR/'sources.tsv'
     if source_inventory.exists():
         require(hashlib.sha256(source_inventory.read_bytes()).hexdigest()=='e04f3b8093ca822376891c6773c958a242f5e2c8e3e4002002a44f91d8514fe8','Immutable campaign source list changed')

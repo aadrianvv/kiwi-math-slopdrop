@@ -6,20 +6,20 @@ Every contribution is counted once in its primary field; secondary classificatio
 
 | Field | Primary entries | Tentative | Cross-listed |
 |---|---:|---:|---:|
-| [Probability, stochastic processes & statistics](probability.md) | **424** | 10 | 163 |
-| [Stochastic geometry](stochastic-geometry.md) | **119** | 1 | 27 |
-| [Convex & discrete geometry](convex-discrete-geometry.md) | **203** | 10 | 95 |
-| [Graph theory & extremal combinatorics](graph-extremal.md) | **191** | 12 | 190 |
-| [Enumerative & algebraic combinatorics](enumerative-combinatorics.md) | **99** | 11 | 110 |
-| [Posets, set systems & matroids](posets-set-systems-matroids.md) | **69** | 6 | 52 |
-| [Logic & model theory](logic-model-theory.md) | **44** | 3 | 39 |
-| [Algebra & algebraic geometry](algebra-algebraic-geometry.md) | **98** | 8 | 119 |
-| [Number theory](number-theory.md) | **79** | 8 | 26 |
+| [Probability, stochastic processes & statistics](probability.md) | **468** | 10 | 179 |
+| [Stochastic geometry](stochastic-geometry.md) | **128** | 1 | 29 |
+| [Convex & discrete geometry](convex-discrete-geometry.md) | **218** | 10 | 103 |
+| [Graph theory & extremal combinatorics](graph-extremal.md) | **201** | 12 | 204 |
+| [Enumerative & algebraic combinatorics](enumerative-combinatorics.md) | **99** | 11 | 115 |
+| [Posets, set systems & matroids](posets-set-systems-matroids.md) | **74** | 6 | 56 |
+| [Logic & model theory](logic-model-theory.md) | **44** | 3 | 40 |
+| [Algebra & algebraic geometry](algebra-algebraic-geometry.md) | **112** | 8 | 132 |
+| [Number theory](number-theory.md) | **80** | 8 | 28 |
 | [Additive combinatorics](additive-combinatorics.md) | **39** | 1 | 15 |
-| [Functional, harmonic & operator analysis](functional-harmonic-operator.md) | **109** | 5 | 87 |
-| [Real & complex analysis, differential equations](real-complex-analysis-pde.md) | **109** | 5 | 123 |
-| [Geometry, topology & dynamics](geometry-topology-dynamics.md) | **56** | 4 | 99 |
-| [Algorithms & computational complexity](algorithms-complexity.md) | **45** | 10 | 54 |
-| [Optimization, games, coding & information](optimization-coding-information.md) | **27** | 10 | 90 |
-| [Applied mathematics & mathematical physics](applied-mathematics-physics.md) | **3** | 0 | 8 |
-| **Total** | **1714** | 104 | 1297 |
+| [Functional, harmonic & operator analysis](functional-harmonic-operator.md) | **117** | 5 | 98 |
+| [Real & complex analysis, differential equations](real-complex-analysis-pde.md) | **117** | 5 | 132 |
+| [Geometry, topology & dynamics](geometry-topology-dynamics.md) | **59** | 4 | 113 |
+| [Algorithms & computational complexity](algorithms-complexity.md) | **46** | 10 | 57 |
+| [Optimization, games, coding & information](optimization-coding-information.md) | **29** | 10 | 96 |
+| [Applied mathematics & mathematical physics](applied-mathematics-physics.md) | **3** | 0 | 10 |
+| **Total** | **1834** | 104 | 1407 |

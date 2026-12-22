@@ -333,3 +333,11 @@ These are not new ranked contributions. Sources are linked to the pinned researc
 ## K0970 — support → S0430
 
 [Archived source](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/3354ebe13de0c252aa5e91e571d1fe92b492ba41/research/major-open-problems-2026-12-16/harmonic-analysis/riesz-group-joint-sharp-norms-all-dimensions.md). Same sharp joint norm result covered by stronger K0088; explicit Riesz leading kernel asymptotic retained as supporting proof only. 
+
+## K1306 — hold
+
+[Archived source](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/3354ebe13de0c252aa5e91e571d1fe92b492ba41/research/major-open-problems-2026-12-16/graphs/daligault-rao-thomasse-countable-bqo-prime-linear-width.md). The hereditary-closure transfer from 2-WQO prime family to 2-WQO of all its induced subgraphs is unjustified: embedding need not send original chosen subset to chosen target subset. Rescope to hereditary C 2-WQO (or all finite palettes on prime family) and bounded linear clique-width of finite primes. Need independent exact check of McKay direction-category hypotheses and compact code theorem before admission.
+
+## K1570 — hold
+
+[Archived source](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/3354ebe13de0c252aa5e91e571d1fe92b492ba41/research/major-open-problems-2026-12-16/thomas/thomas-wreath-free-complete.md). Substantial new E-preserving reduct bridge and Jordan classification depend on several unaudited wreath/fibre tower manuscripts; no clean independent audit of exact unrestricted claim this round. Retain as unreviewed research, audit full six-file proof dependency and exact scope before admission.
