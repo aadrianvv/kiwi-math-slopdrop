@@ -139,3 +139,22 @@ Integrating over the piece gives ∫g q_{P_j} ≥ (22/3−o(1))∫g on these con
 * `verify_eight_facets.py` (exact; about 20 s): Theorem 3 and the Hessians of 5a.
 * `checks_float.py`, `checks_simplex_cross4.py` (floating point, exploration only): the moment formulas of both cases against direct polytope integration; Lemma 3 by Monte Carlo (the ratio 1.1994 against 1.2 for the square is sampling error: equality holds for the max-norm); random perturbations (moved facets plus up to 5 extra facets or facet pairs) of the cube (n = 3,4), octahedron and simplex (n = 3,4): none increases L.
 * `search.py n N trials seed`: ascent on L over symmetric polytopes with N facet pairs.
+
+## Remarks added after the review
+
+An independent AI referee rederived the lemmas and all four theorems, recomputed the constants, rechecked Theorem 3 exactly
+with its own derivation of the cap moments, and found no error ([report](../slicing3d-review/REPORT.md)). Its remarks:
+
+- **Prior work.** For n = 2 Theorems 1 and 2 are known. An OpenAI preprint of 5 October 2026 states (its Theorem 1.1) that
+  simplices are the unique global maximisers of the isotropic constant in every dimension; if that is correct, Theorem 2
+  here is superseded and remains only as a short independent proof. The referee read that statement, not its proof.
+  Kipp (arXiv:2407.01353, Section 6) left open whether local maximisers other than the conjectured ones exist. No earlier
+  source was found for Theorems 1 (n ≥ 3), 3 and 4, which is not proof of novelty.
+- The sentence that no argument using only local conditions can prove the conjecture should be read as a remark, not a
+  theorem: what is proved is that the octahedron is a strict local maximiser (and satisfies every necessary condition for
+  local maximality) with a smaller value than the cube.
+- In Theorem 2 the least-volume circumscribed simplex exists by compactness. In step 5b of Theorem 4 the ball B is taken
+  small enough for a ↦ P_a to be injective.
+- In Lemma 3 the induction uses only the inequality without the constant c_d, since c_0 is not defined.
+- The integral criterion for the cube holds at the stated δ_n but fails at δ = 0.1, so the argument does not extend
+  unchanged to large neighbourhoods.

@@ -143,3 +143,15 @@ An earlier note in this repository ([riesz-shared-axis.md](../../major-open-prob
 ## 8. References
 
 S. A. Avdonin, *On the question of Riesz bases of exponential functions in $L^2$*, Vestnik Leningrad. Univ. 13 (1974). M.-L. Chen, J. Zheng, [arXiv:2612.33279](https://arxiv.org/abs/2612.33279). A. Debernardi, N. Lev, [arXiv:1907.04561](https://arxiv.org/abs/1907.04561). S. Grepstad, N. Lev, [arXiv:1404.0165](https://arxiv.org/abs/1404.0165), [arXiv:1602.00495](https://arxiv.org/abs/1602.00495). M. Kolountzakis, [arXiv:1305.2632](https://arxiv.org/abs/1305.2632). J. Ortega-Cerdà, [arXiv:2609.18426](https://arxiv.org/abs/2609.18426). Z. Wan, [arXiv:2609.16674](https://arxiv.org/abs/2609.16674).
+
+## Remarks added after the review
+
+An independent AI referee rederived every step and found no gap ([report](../riesz-review/REPORT.md)). Its remarks:
+
+- The result is a modest extension of Grepstad–Lev (who assume total irrationality), not a solution of the classification
+  problem. The Theorem, Theorem 1, Lemmas 1–4 and the "if" half of the Corollary do not use the Chen–Zheng preprint; the
+  "only if" half and the classification statements for d = 2, 3 do, and that preprint was not refereed.
+- The discrepancy inequality cited from Kuipers–Niederreiter has a three-line proof, given in the report.
+- Alemany–Nitzan (arXiv:2501.11598, Theorem 4.2) give an explicit lower Riesz bound in Avdonin's theorem, which can replace
+  the gluing argument in Lemma 3; one may assume σ₀ ≤ 1.
+- In Lemma 4 the family of bases is measurable in the fibre parameter (standard, left implicit in the text).

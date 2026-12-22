@@ -1,20 +1,33 @@
-# STATUS (work in progress) - driftpoints
-AI-generated research draft, not peer reviewed. Nothing below is proved yet; this is the working plan.
+# STATUS - driftpoints
 
-Source: Moerters-Peres, Brownian Motion, Selected Open Problem 1(d), p. 383.
-Modulus sqrt(h) L(h), L(h)=(log e/h)^p. CONJECTURED TEST: drifts of this modulus can create double points
-iff  int_0 L(h)^{-5} dh/h < infinity, i.e. critical p = 1/5, and p = 1/5 is harmless.
+AI-generated research draft, not peer reviewed. Full argument: PROOF.md.
 
-Construction (p>1/5): f1 = plane Peano/Hilbert curve amplified by L at each scale in coordinates 1,2, f2 the same in
-coordinates 3,4. Near pairs at time scale h, distance <= sqrt h: probability (1/L) (being near the boundary of a cell)
-* L^-2 (first arm) * L^-2 (second arm) = L^-5, better than L^-4 for independent increments.
+**Source.** Moerters-Peres, *Brownian Motion*, Selected Open Problem 1(d), p. 383
+(https://www.mi.uni-koeln.de/~moerters/book/book.pdf): characterise the f in C([0,1],R^4) for which B+f has no double points.
 
-Lower bound: energies E(r,d) = iint theta((z-z')/d) phi_{r^2}(g-g') dmu dmu, theta = chi*chi smooth compact support.
- A_r = E(kr, r^2); A_{2r} = A_r - Loss_r + Cross_r; sum(Loss+Cross) <= C * energy (theta flat to 2nd order at 0
- makes the polynomial tails absorbable). A_r >= c L^-4 by volume. Claim Loss+Cross >= c A/L per scale (geometrically
- weighted average over scales): follow the "time label" of points on a straight segment of length R >> L sqrt(d).
- If bad events at scale r have probability << 1/L, the label moves by << (R/L)^2 along the segment, but the image of
- a time cell of size d has diameter <= L sqrt d, contradiction.
+**Verdict.** SOLVED for the modulus-of-continuity version (written proof on both sides, awaiting an independent referee).
+For individual f only the energy criterion of Section 1 is given, so the literal "characterise f" is not claimed beyond that.
 
-UPDATE: full argument found on paper for both sides, exact test sum L(4^-j)^-5 (under L(h^2)<=C L(h) for the
-negative side). Writing PROOF.md. Tracking is done per time-sheet, with thresholds eps_r = eps*min(r/r1,r1/r)^(1/8), so no log loss.
+**Result.** omega(h)=sqrt(h)L(h), L nonincreasing.
+- int_0 L^-5 dh/h < infinity: some drift of modulus C*omega (any C>0) gives infinitely many double points a.s.
+- int_0 L^-5 dh/h = infinity, omega nondecreasing near 0 and L(h^2)<=C0 L(h): no drift of modulus C*omega gives double points.
+- For L=(log e/h)^p the critical exponent is p=1/5, and p=1/5 is harmless. (Before: harmless p<=1/8, harmful p>1/4.)
+
+**Steps most likely to be wrong (check these first).**
+1. Lemma 3: absorbing the near-diagonal pairs (weights 4^-2i against the loss factor 4^i), and the a priori bound Lemma 2.
+2. Lemma 7: the base point is chosen with density D^2, which cancels D^2 in the threshold; the state at every level is a function of
+   the top choice (x0,a_R), and costs are summed over all time cells a'.
+3. Lemma 9 and Proposition 11: lateral control of times, and the stopping rule. The geometric thresholds eps_r avoid a log L loss,
+   which would spoil the exact test but not the value p_c=1/5.
+External input: Khoshnevisan-Xiao, arXiv:0706.4164, Theorem 1.1 (used only for "hitting implies finite energy").
+
+**Checked.** Problem wording and the Khoshnevisan-Xiao statement and definitions read in the sources. Whole proof reread once by its author against
+constants, end scales, and quantifier order (kappa, then eps, then eta, then r1). Consistent with Peres-Sousi (L constant).
+`peano_check.py` (numerical, not part of the proof): one-arm cost * L^3 = 14.9, 33.3, 40.0, 40.1 for L=3,9,27,81, i.e. order L^-3 as used.
+The lower bound has no numerical check. No independent review yet.
+
+**Not claimed.** Irregular L in the negative part; other dimensions; a novelty guarantee (web searches found no earlier modulus test, but were not exhaustive).
+
+**Dead ends.** Isoperimetric (Modica-Mortola) argument for the lower bound: fine-scale overlaps of far time sheets are not controlled by the energy.
+Requiring a unique time sheet at each point: works but loses a factor log L. Hard dyadic time cells: tails (tau/h)^1 are not absorbable, smooth cells give (tau/h)^2.
+Single-scale label smoothness: gives only L^-6 per scale.
