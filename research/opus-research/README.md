@@ -32,6 +32,7 @@ AI-generated research drafts. None has been peer reviewed. Each folder holds a
 | [hutchmunch2](hutchmunch2/PROOF.md) | Hutchcroft–Münch conjecture (second attempt) | Partial; the statement for every vertex stays open. Proposed proofs that the diffusive bound holds for an average vertex of every finite graph with nonnegative Ollivier curvature (triangles allowed), and at every vertex of a transitive graph with explicit constants. Independent internal review in progress. |
 | [congruentproj](congruentproj/PROOF.md) | Gardner's Problem 3.2, direct version: if all 2-dimensional projections of two convex bodies are directly congruent, are the bodies translates of each other up to reflection in the origin? | **Claimed full solution (yes), not yet refereed.** Stated for arbitrary convex bodies in dimension n ≥ 3. Written quickly and only self-checked; treat as unverified until the independent internal review finishes. |
 | [thomas2](thomas2/PROOF.md) | Thomas's conjecture, linear route (finite length of permutation modules, after a question of Evans) | Partial; Thomas's conjecture is not solved. Proposed theorem: if a group contains an extremely amenable oligomorphic group whose point stabilisers have infinite primitive orbits, then every permutation module F[M^k] has finite length; said to cover free amalgamation classes of any arity, homogeneous partial orders and tournaments. Independent internal review in progress. |
+| [sylvester-uncond](sylvester-uncond/PROOF.md) | Sylvester–Blaschke conjecture in R³ for bodies with symmetry, without the October 2026 preprint | Partial for the conjecture (general bodies stay open). Proposed unconditional proof that S(K) < S(tetrahedron) for every convex body in R³ whose affine symmetry group does not embed in the tetrahedron's (all centrally symmetric bodies, all bodies with a rotation of order ≥ 4, including bodies of revolution), with sharp bounds for the isotropic constant in these classes. The new sections are not yet refereed; independent internal review in progress. |
 
 ## Credits: what is not ours
 
@@ -78,3 +79,6 @@ results below also rest directly on earlier work:
   binary free amalgamation classes with a generic order is due to Yang, Bojańczyk and Klin
   ([arXiv:2605.21681](https://arxiv.org/abs/2605.21681)); the Ramsey theorems used for the examples are cited, not reproved
   (Hubička–Nešetřil, [arXiv:1705.02379](https://arxiv.org/abs/1705.02379), and classical results).
+- **sylvester-uncond**: classical inputs cited and not reproved: Buchta–Reitzner, Kingman, the planar theorem
+  (Campi–Colesanti–Gronchi; Saroglou), K. Ball (1988), Meckes for the planar symmetric bound. If the October 2026
+  preprint is correct, its theorem contains the homothetic-section bound proved here by a different argument.
