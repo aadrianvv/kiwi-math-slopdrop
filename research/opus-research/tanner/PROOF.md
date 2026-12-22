@@ -252,3 +252,30 @@ Summing, 4F(a₀) = |B∖P| ≥ Σℓ(a_i) = 4F(a₀) + F′(a₀)(Σa_i − 4a�
 4. The formula (3.2) and the reduction of (b) to H > 0.
 
 Floating-point checks made independently of the proof: the constrained problem was minimised numerically from random, near-regular and near-degenerate starts (no competitor below the regular one); the Cell Theorem was minimised directly over triangle and plane for b₀ = 0.36, 0.42, 0.48, 0.54, always returning the regular configuration; (3.3), Φ and j were compared with direct geometric evaluation of s and v.
+
+## Remarks added after the review
+
+An independent AI referee rederived every step by hand and found no gap ([report](../tanner-review/REPORT.md)). The result
+is for **dimension three only**; Tanner's Conjecture 1 is stated for all n and stays open for n ≥ 4 in the overlapping
+range. This is not human peer review. The referee's remarks, which are part of this document:
+
+- **Statement.** The page image of p. 615 of Tanner's paper matches the quotation (direction of the inequality, equal
+  integrals, S arbitrary with only the regular simplex centred). A degenerate S is not a simplex and is not claimed.
+- **Reduction.** κ depends only on the reference tetrahedron, so J(P) ≥ J₀ gives the constrained statement at once; no
+  Jensen or concavity step over the four cells is needed, because λ is a linear multiplier for area and the four areas
+  sum to 4π.
+- **Lemma 3.** Where two constraints coincide they are rotated together. In the hemisphere case a second hemisphere
+  containing the cap exists because θ_b < π/2.
+- **Section 6.** The value 0.978 printed by the script is a grid value. The true supremum of the ratio is its limit as
+  κ → 0, (1/2)/(8√3/27) = 0.9743, so the margin of about 2.5% does not close as the grid is refined.
+- **Second certificate.** The referee's own `cert.py` (different derivatives, a different formula for Φ, adaptive
+  bisection, ball arithmetic) certifies the same five inequalities; the coordinating session reran it.
+- **Tests** (floating point, evidence only): 1.52 million random tetrahedra in the overlapping range, including flat ones,
+  near-regular ones and ones not containing the origin, with no violation; local minimisation at seven volumes returning
+  the regular tetrahedron.
+- **To check and cite before novelty is claimed:** the classical "moment theorem" literature for polyhedra with few
+  faces, which is the closest ancestor of the Cell Theorem and which the referee could not read: L. Fejes Tóth;
+  A. Florian, *Integrale auf konvexen Polyedern*, Period. Math. Hungar. 1 (1971), 243–278; Florian's chapter in the
+  Handbook of Convex Geometry (1993). Also: an apparently earlier version of arXiv:2612.06442 (Conjecture 2 only) is
+  Zenodo record 24578404. Nothing settling Conjecture 1 for n ≥ 3 was found (web, arXiv, hexagonmath.org, Zenodo, zbMATH,
+  OpenAlex by title; Crossref not covered).
