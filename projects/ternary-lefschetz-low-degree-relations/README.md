@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 22** — 3 chapters.
+**Project rank 23** — 3 chapters.
 
 Three distinct slices of the ternary Artinian Gorenstein Lefschetz programme. Chapter A proves weak Lefschetz for any nonzero cubic relation in characteristic zero; chapter B proves strong Lefschetz in characteristic zero when a fourth power of one linear form vanishes, including its cube; chapter C proves strong Lefschetz with any quadratic relation in characteristic zero or p>socle degree. The latter also has binary Veronese companions. These results share factorization and central-module methods and crosslink supporting lemmas; none claims the full ternary SLP/WLP conjecture.
 
@@ -13,9 +13,9 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (3) | | | |
-| **513.** | [Weak Lefschetz for every ternary Gorenstein algebra with a cubic relation](../../results/algebra-and-coding/s0551-ternary-cubic-annihilator-wlp/PROOF.md) | P41a | ⬜ | [✓](../../review/reports/s0551.md#5-prior-work) |
-| **514.** | [Strong Lefschetz for any ternary Artinian Gorenstein algebra killed by a fourth power of a linear form](../../results/algebra-and-coding/s0552-ternary-fourth-power-annihilator-slp/PROOF.md) | P41b | ⬜ | [✓](../../review/reports/s0552.md#5-prior-work) |
-| **569.** | [Strong Lefschetz for every ternary graded Gorenstein algebra with a quadratic relation](../../results/algebra-and-coding/s0573-ternary-quadratic-relation-slp/PROOF.md) | P41c | ⬜ | [✓](../../review/reports/s0573.md#5-prior-work) |
+| **515.** | [Weak Lefschetz for every ternary Gorenstein algebra with a cubic relation](../../results/algebra-and-coding/s0551-ternary-cubic-annihilator-wlp/PROOF.md) | P41a | ⬜ | [✓](../../review/reports/s0551.md#5-prior-work) |
+| **516.** | [Strong Lefschetz for any ternary Artinian Gorenstein algebra killed by a fourth power of a linear form](../../results/algebra-and-coding/s0552-ternary-fourth-power-annihilator-slp/PROOF.md) | P41b | ⬜ | [✓](../../review/reports/s0552.md#5-prior-work) |
+| **571.** | [Strong Lefschetz for every ternary graded Gorenstein algebra with a quadratic relation](../../results/algebra-and-coding/s0573-ternary-quadratic-relation-slp/PROOF.md) | P41c | ⬜ | [✓](../../review/reports/s0573.md#5-prior-work) |
 
 ---
 

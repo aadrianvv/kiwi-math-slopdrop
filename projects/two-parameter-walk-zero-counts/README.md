@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 20** — 3 chapters.
+**Project rank 21** — 3 chapters.
 
 Three related but distinct named questions for the same two-parameter random walk and Brownian-sheet local time. Q3 concerns antidiagonal local time and parity-split Cox laws; Q5 concerns zero/one counts and their difference; Q6 concerns nearby twin zeros and their weighted local-time laws. No implication of full solution of every question in §4. Q5 supplies a canonical dependency for Q6; the shared local-time construction is counted only in its own chapter.
 
@@ -13,9 +13,9 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (3) | | | |
-| **326.** | [Brownian-sheet antidiagonal local time and parity-split Cox limits](../../results/analysis-probability-and-optimization/s0330-antidiagonal-local-time/PROOF.md) | P39a | ⬜ | [✓](../../review/reports/s0330.md#5-prior-work) |
-| **466.** | [Both twin-zero counts have exact Brownian-sheet scaling limits](../../results/analysis-probability-and-optimization/s0392-two-parameter-walk-zero-counts/PROOF.md) | P39c | ⬜ | [✓](../../review/reports/s0392.md#5-prior-work) |
-| **498.** | [Zeros and ones of a two-parameter walk: a noncancelling Brownian-sheet limit](../../results/analysis-probability-and-optimization/s0403-two-parameter-walk-zero-counts/PROOF.md) | P39b | ⬜ | [✓](../../review/reports/s0403.md#5-prior-work) |
+| **328.** | [Brownian-sheet antidiagonal local time and parity-split Cox limits](../../results/analysis-probability-and-optimization/s0330-antidiagonal-local-time/PROOF.md) | P39a | ⬜ | [✓](../../review/reports/s0330.md#5-prior-work) |
+| **468.** | [Both twin-zero counts have exact Brownian-sheet scaling limits](../../results/analysis-probability-and-optimization/s0392-two-parameter-walk-zero-counts/PROOF.md) | P39c | ⬜ | [✓](../../review/reports/s0392.md#5-prior-work) |
+| **500.** | [Zeros and ones of a two-parameter walk: a noncancelling Brownian-sheet limit](../../results/analysis-probability-and-optimization/s0403-two-parameter-walk-zero-counts/PROOF.md) | P39b | ⬜ | [✓](../../review/reports/s0403.md#5-prior-work) |
 
 ---
 

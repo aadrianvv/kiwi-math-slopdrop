@@ -26,3 +26,7 @@ S0552	P41	results/algebra-and-coding/s0552-ternary-fourth-power-annihilator-slp/
 S0573	P41	results/algebra-and-coding/s0573-ternary-quadratic-relation-slp/PROOF.md
 S0550	P42	results/analysis-probability-and-optimization/s0550-feldheim-feldheim-mukherjee-strict-ball-exponent/PROOF.md
 S0572	P42	results/analysis-probability-and-optimization/s0572-ffm-one-sided-strict-persistence/PROOF.md
+S0515	P43	results/discrete-geometry-and-tilings/s0515-random-absolute-determinants/PROOF.md
+S0516	P43	results/discrete-geometry-and-tilings/s0516-high-dimensional-random-simplex-means/PROOF.md
+S0559	P44	results/analysis-probability-and-optimization/s0559-brownian-hull-grid-and-log-dimension/PROOF.md
+S0602	P44	results/analysis-probability-and-optimization/s0602-eldan-brownian-hull-grid-critical-mean-volume/PROOF.md

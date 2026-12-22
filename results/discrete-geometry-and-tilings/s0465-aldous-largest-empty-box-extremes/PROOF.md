@@ -73,3 +73,7 @@ For fixed count, couple an infinite sequence of independent uniform points to Po
 ## Earlier leading-order theorem
 
 Deheuvels–Einmahl–Mason–Ruymgaart (1988), [Theorem 1(II) and Example 2](https://doi.org/10.1016/0047-259X(88)90109-1), already prove the almost-sure leading nV/log n → 1 for arbitrary axis-parallel aspect ratios. The distinct result here is the second-order Gumbel law and marked Poisson limit, including the nonuniform density refinement.
+
+## Reviewed extension
+
+[Positive Hölder densities and boundary wells](aldous-empty-boxes-holder-density-boundary-wells.md) extends the marked limit to arbitrary minimum sets. This is a companion, not a separately ranked closure.

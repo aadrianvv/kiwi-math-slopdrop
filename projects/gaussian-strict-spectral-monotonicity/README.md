@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 28** — 2 chapters.
+**Project rank 30** — 2 chapters.
 
 Two distinct questions for stationary Gaussian processes under absolutely continuous spectral addition. Chapter A establishes strict monotonicity of positive-radius ball exponents. Chapter B establishes strict monotonicity for one-sided persistence at every finite level when the base density at zero is finite positive and added measure has density zero there. These are complementary parts of the same original Remark 4, not equivalent events.
 
@@ -13,8 +13,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (2) | | | |
-| **800.** | [Strict spectral monotonicity of stationary Gaussian ball exponents](../../results/analysis-probability-and-optimization/s0550-feldheim-feldheim-mukherjee-strict-ball-exponent/PROOF.md) | P42a | ⬜ | [✓](../../review/reports/s0550.md#5-prior-work) |
-| **830.** | [Strict spectral monotonicity of one-sided Gaussian persistence](../../results/analysis-probability-and-optimization/s0572-ffm-one-sided-strict-persistence/PROOF.md) | P42b | ⬜ | [✓](../../review/reports/s0572.md#5-prior-work) |
+| **803.** | [Strict spectral monotonicity of stationary Gaussian ball exponents](../../results/analysis-probability-and-optimization/s0550-feldheim-feldheim-mukherjee-strict-ball-exponent/PROOF.md) | P42a | ⬜ | [✓](../../review/reports/s0550.md#5-prior-work) |
+| **833.** | [Strict spectral monotonicity of one-sided Gaussian persistence](../../results/analysis-probability-and-optimization/s0572-ffm-one-sided-strict-persistence/PROOF.md) | P42b | ⬜ | [✓](../../review/reports/s0572.md#5-prior-work) |
 
 ---
 

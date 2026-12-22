@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 21** — 2 chapters.
+**Project rank 22** — 2 chapters.
 
 Two distinct questions about favourite sites (maximizers of local time) in one-dimensional random walks. Chapter A proves the density-zero tie question, including general centered integer finite-variance walks and the SSRW gap exponent. Chapter B gives the full almost-sure cluster set of the longest favourite-site persistence duration. The planar largest partially covered scale (Q18) concerns distinct-site coverage, not this programme.
 
@@ -13,8 +13,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (2) | | | |
-| **464.** | [Favourite-site ties have density zero and top-two local-time gap exponent 1/4](../../results/analysis-probability-and-optimization/s0381-favourite-site-tie-density/PROOF.md) | P40a | ⬜ | [✓](../../review/reports/s0381.md#5-prior-work) |
-| **468.** | [The longest favourite-site duration has the full unit interval as limit set](../../results/analysis-probability-and-optimization/s0394-favourite-site-duration/PROOF.md) | P40b | ⬜ | [✓](../../review/reports/s0394.md#5-prior-work) |
+| **466.** | [Favourite-site ties have density zero and top-two local-time gap exponent 1/4](../../results/analysis-probability-and-optimization/s0381-favourite-site-tie-density/PROOF.md) | P40a | ⬜ | [✓](../../review/reports/s0381.md#5-prior-work) |
+| **470.** | [The longest favourite-site duration has the full unit interval as limit set](../../results/analysis-probability-and-optimization/s0394-favourite-site-duration/PROOF.md) | P40b | ⬜ | [✓](../../review/reports/s0394.md#5-prior-work) |
 
 ---
 

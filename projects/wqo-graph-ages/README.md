@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 26** — 3 chapters.
+**Project rank 27** — 3 chapters.
 
 One well-quasi-ordered graph age can have a superexponential profile and nearly linear clique-width. Another contains Rado’s order and fails better-quasi-ordering. Independent finite-type orders always work, but the high-growth example prevents a coherent WQO order.
 
@@ -13,9 +13,9 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (3) | | | |
-| **639.** | [Well-quasi-ordered graph ages with superexponential profiles and nearly linear clique-width](../../projects/wqo-graph-ages/profiles/PROOF.md) | P21a | ⬜ | [✓](../../review/reports/r245.md#5-prior-work) |
-| **642.** | [Pouzet’s independent WQO orders exist, coherent WQO orders can fail](../../results/posets-and-topology/s0306-pouzet-independent-coherent-wqo-orders/PROOF.md) | P21c | ⬜ | [✓](../../review/reports/s0306.md#5-prior-work) |
-| **757.** | [A well-quasi-ordered graph age containing Rado’s order](../../projects/wqo-graph-ages/rado/PROOF.md) | P21b | ⬜ | [✓](../../review/reports/r246.md#5-prior-work) |
+| **642.** | [Well-quasi-ordered graph ages with superexponential profiles and nearly linear clique-width](../../projects/wqo-graph-ages/profiles/PROOF.md) | P21a | ⬜ | [✓](../../review/reports/r245.md#5-prior-work) |
+| **645.** | [Pouzet’s independent WQO orders exist, coherent WQO orders can fail](../../results/posets-and-topology/s0306-pouzet-independent-coherent-wqo-orders/PROOF.md) | P21c | ⬜ | [✓](../../review/reports/s0306.md#5-prior-work) |
+| **760.** | [A well-quasi-ordered graph age containing Rado’s order](../../projects/wqo-graph-ages/rado/PROOF.md) | P21b | ⬜ | [✓](../../review/reports/r246.md#5-prior-work) |
 
 ---
 

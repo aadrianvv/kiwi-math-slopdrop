@@ -15,7 +15,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 2. Landmark results** (1) | | | |
 | **98.** | [CSP dichotomy for every reduct of the generic ordered poset](../../results/graphs-and-algorithms/s0040-generic-ordered-poset-csp/PROOF.md) | P35b | ⬜ | [✓](../../review/reports/s0040.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (1) | | | |
-| **521.** | [The thirteen first-order reducts of the generic linearly ordered poset](../../results/posets-and-topology/s0052-generic-ordered-poset-thirteen-reducts/PROOF.md) | P35a | ⬜ | [✓](../../review/reports/s0052.md#5-prior-work) |
+| **523.** | [The thirteen first-order reducts of the generic linearly ordered poset](../../results/posets-and-topology/s0052-generic-ordered-poset-thirteen-reducts/PROOF.md) | P35a | ⬜ | [✓](../../review/reports/s0052.md#5-prior-work) |
 
 ---
 

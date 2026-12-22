@@ -309,3 +309,7 @@ These are not new ranked contributions. Sources are linked to the pinned researc
 ## K1026 — exclude
 
 [Archived source](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/3354ebe13de0c252aa5e91e571d1fe92b492ba41/research/major-open-problems-2026-12-16/thomas/csp-equality-slots.md). Lead explicitly credits Bodor 2021 thesis Theorem 5.0.1 on all countable omega-categorical monadically stable structures, which contains finite-slot wreath structure and its reducts. Independent proof only, no novelty. Source remains archival support, no ranked closure.
+
+## K1567 — hold
+
+[Archived source](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/3354ebe13de0c252aa5e91e571d1fe92b492ba41/research/major-open-problems-2026-12-16/thomas/thomas-all-free-base-finite-covers.md). Plausible packet projection but terminal normalization depends on extensive marked proof bundle; Ivanov 1999 exact higher-arity scope inaccessible. Strong splitting itself extensively prior Evans. HOLD until these are audited. No unrestricted Thomas or all imaginary covers claim. No reviewed tick.

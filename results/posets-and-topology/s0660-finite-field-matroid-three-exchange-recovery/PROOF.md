@@ -1,0 +1,68 @@
+# Three exchanges recover a typical finite-field matroid, and Oxley’s counting asymptotic
+
+Research manuscript. Independently checked internally; not externally refereed. The principal structural result below is the exact ambiguity of radius two and recovery at radius three around a single basis. The asymptotic in Oxley Problem 15.5.15 is a consequence, with an independent short proof; it is also an unstated consequence of a sufficient combination of earlier results (see §4). Do not present the asymptotic alone as a new open-problem resolution.
+
+## 1. Local recovery, with the exact two-exchange obstruction
+
+Write \(q=p^h\) and \(F=\mathbb F_q\). For a rank-\(r\) matroid on a fixed labeled ground set and a basis \(B\), its radius-\(s\) basis data records the yes/no answer “is a basis” for every \(r\)-element \(B'\) such that \(|B'\setminus B|\le s\). In particular, the data fixes the labels and specifies that \(B\) is a basis. Normalize an \(F\)-representation on \(B\) as \([I\mid A]\), writing its columns outside \(B\) in the original labels. Call this chart triple-complete if for each three distinct rows of \(A\), its projected columns meet every one-dimensional subspace of \(F^3\) in a nonzero vector.
+
+**Local theorem.** Suppose \(r\ge3\) and \([I\mid A]\) is triple-complete. Any \(F\)-representation \([I\mid C]\) that has the same radius-two data is exactly of the form
+\[
+C=D\,\phi(A)\,E,
+\]
+where \(D,E\) are invertible diagonal matrices, \(\phi\) is an automorphism of the multiplicative group \(F^\times\), and it is extended by \(\phi(0)=0\) and applied entrywise. Conversely, every \(C\) of this form has the same radius-two data. Such a \(C\) has the same radius-three data if and only if \(\phi\) is a field automorphism.
+
+Consequently there are exactly \(\varphi(q-1)/h\) distinct **labeled \(F\)-representable matroids** with the same radius-two data as \([I\mid A]\), while there is one at radius three. Here \(\varphi\) is Euler’s totient function, with \(\varphi(1)=1\). All \(F\)-representations of that one labeled matroid are equivalent by row operations, independent column rescalings, and a single common field automorphism. If \(q>4\), radius two genuinely fails, so three is the least sufficient radius for this chart.
+
+**Proof.** The answer for the exchanged set \((B\setminus I)\cup J\), where \(I\) is a set of basis rows and \(J\) is a set of nonbasis columns with \(|I|=|J|\), tests the determinant of \(A[I,J]\) for zero. This follows by expanding along the unchanged identity columns. In particular the two arrays \(A,C\) have the same entrywise zero pattern. For ordered distinct rows \(i,j\), among columns nonzero at both rows the equality of two \(i/j\) ratios is detected by a \(2\times2\) determinant. All \(F^\times\) ratios occur in \(A\) by triple completeness. Thus matching radius-two data gives a permutation \(f_{ij}:F^\times\to F^\times\); any column with \(A_i/A_j=x\) has \(C_i/C_j=f_{ij}(x)\). The “different ratio” tests ensure injectivity, hence bijectivity on the finite field.
+
+For any three distinct rows \(i,j,k\) and \(x,y\in F^\times\), choose one column representing the projective point \([xy:y:1]\) in those rows. Its three ratios give
+\[
+f_{ik}(xy)=f_{ij}(x)f_{jk}(y).
+\]
+Writing \(d_{ij}=f_{ij}(1)\) gives \(d_{ik}=d_{ij}d_{jk}\), and \(d_{ji}=d_{ij}^{-1}\) by reversing a ratio equal to one. Thus \(d_{ij}=d_i/d_j\) for some \(d_i\ne0\) (anchor at any one row). After dividing each \(f_{ij}\) by \(d_{ij}\), setting \(x=1\) or \(y=1\) shows that the three normalized pair permutations in the triple coincide. Reversing ordered pairs is harmless: \(f_{ji}(1/x)=1/f_{ij}(x)\), and the common permutation in a triple is multiplicative by the displayed relation. Every two unordered pairs are joined by a succession of pairs sharing one row, so the map is one common multiplicative automorphism \(\phi\) globally. The zero patterns and all pair ratios now give \(C=D\phi(A)E\): for any nonzero column choose one nonzero entry to fix its scalar and then use its ratio with every other nonzero entry; a zero column imposes no constraint. Conversely entrywise \(\phi\) preserves all product equalities of two entries, including products with zero; hence it preserves all zero \(1\times1\) and \(2\times2\) determinants, as do the diagonal scalings.
+
+For any \(x,y\in F\) and any one triple of rows, choose projective copies among the nonbasis columns of
+\[
+(x,1,0),\qquad (y,0,1),\qquad (x+y,1,1).
+\]
+Their three projective points are distinct even when an argument vanishes, so the chosen column labels are distinct. The projected vectors are linearly dependent. After \(\phi\), projective scaling is respected by multiplicativity, and the determinant of the three displayed images vanishes exactly when \(\phi(x+y)=\phi(x)+\phi(y)\), because the last two coordinates force both coefficients in the dependence. Thus equality of radius-three data forces additivity. A field automorphism preserves all minor zero tests.
+
+For the count, a multiplicative automorphism carries the set of projective lines in a triple bijectively to itself (apply its inverse and use multiplicativity on scalars), so \(\phi(A)\) is again triple-complete. Applying the same three-column test to that chart shows that two representatives \(\phi(A),\psi(A)\) having the same full labeled matroid forces \(\psi\phi^{-1}\) to be a field automorphism, and that condition also suffices. All possible matches to the radius-two data have the form already proved, and there are \(h\) field automorphisms. For \(q>4\), inversion on \(F^\times\) is not a field automorphism: each field automorphism acts by exponent \(p^j\) with \(0\le j<h\), all such integers are strictly below \(q-2\) and are not congruent to \(-1\) modulo \(q-1\). This proves the sharp radius assertion. \(\square\)
+
+## 2. Uniform typicality, including ranks away from the center
+
+Let \(W\) be uniform among the \(r\)-dimensional subspaces of \(F^n\), and use any full-row-rank generator matrix for its labeled column matroid. For \(3\le r\le n-3\), the conclusion of §1 holds at some basis with probability at least \(1-O_q(e^{-c_q n})\), uniformly in \(r\).
+
+First suppose \(r\le n/2\), and generate an \(r\times n\) matrix of independent uniform entries. Let \(m=\lfloor n/4\rfloor\) and expose the first \(r+m\) columns. Failure to find a basis has probability at most \((q^r-1)q^{-r-m}<q^{-m}\) by a union bound on nonzero linear functionals annihilating this block. If a basis is found, choose it deterministically from the exposed block, and normalize it to identity by an invertible row operation. Conditional on the exposed block, the remaining \(L=n-r-m\ge n/4\) columns are still independent uniform vectors, even after this random row operation. For any row triple and any fixed one-dimensional subspace of \(F^3\), a fresh column hits the line nontrivially with probability \((q-1)/q^3\). The conditional probability of some missing triple-line pair is at most
+\[
+\binom r3(q^2+q+1)\left(1-\frac{q-1}{q^3}\right)^L.
+\]
+The successful event gives full rank. The unconditional full-rank probability is at least \(1-q^{-(n-r)}\) by the same annihilator bound, so conditioning on full rank costs at most its reciprocal. Every \(r\)-space has the same number of ordered row bases, which makes its row space under that conditioning exactly uniform.
+
+For \(r>n/2\) apply the same result to \(W^\perp\), a uniform \((n-r)\)-space. Its column matroid is the dual, and basis complement preserves exchange distance. More explicitly, orthodox row-space duality is compatible with the equivalence used above: \((W M)^\perp=W^\perp(M^{-1})^{\mathsf T}\) for any invertible matrix \(M\), and \(\sigma(W)^\perp=\sigma(W^\perp)\) for a field automorphism. Thus both uniqueness up to a label-preserving semilinear equivalence and the exact count of competing matroids for radius two transfer. The displayed bound even works for field sizes depending on \(n\) (as a local result, not a variable-field enumeration result), for example \(q^2\log n=o(n)\).
+
+## 3. Enumeration: Oxley’s exact asymptotic
+
+Let
+\[
+S_q(n)=\sum_{r=0}^n {n\brack r}_q,\qquad D_q(n)=h\,n!\,(q-1)^{n-1}.
+\]
+Then for fixed \(q\),
+\[
+a_q(n)\sim S_q(n)/D_q(n),
+\]
+where \(a_q(n)\) counts all nonisomorphic \(F\)-representable ordinary matroids on \(n\) elements, allowing loops and parallel elements. This is the exact proposed formula in [Oxley, 2011, Problem 15.5.15, printed p. 598](https://www.math.ens.psl.eu/~benoist/refs/Oxley.pdf#page=611) for \(q>3\).
+
+Consider the semilinear monomial group on \(F^n\): arbitrary permutations and nonzero scalings of coordinates and one common field automorphism. Its order is \(h\,n!\,(q-1)^n\), and the scalar subgroup of order \(q-1\) fixes every subspace. Every orbit thus has size at most \(D_q(n)\), without making any typical-automorphism assumption. Taking the column matroid of a generator matrix maps these orbits **onto** isomorphism classes of \(F\)-representable matroids. By [Hou 2009, Eq. (1.4)](https://doi.org/10.1080/03081080701539023) their number is asymptotic to \(S_q(n)/D_q(n)\); this is the upper bound, also stated as Oxley’s preceding Theorem 15.5.14 and in [Di Giusto–Ravagnani 2025, Eq. (9)](https://arxiv.org/html/2510.14424v1#S3.SS2).
+
+Call a subspace good if its column matroid has a unique \(F\)-representation up to label-preserving row operations, column scalings and one field automorphism. By §2 a proportion \(1-O_q(e^{-c_q n})\) of all subspaces are good. The ranks \(0,1,2,n-2,n-1,n\) contribute only \(O_q(q^{2n})\) out of \(S_q(n)\ge q^{\lfloor n^2/4\rfloor}\), using \(q^{r(n-r)}\le {n\brack r}_q\le c(q) q^{r(n-r)}\). If two good subspaces give isomorphic matroids, align their labels by the isomorphism, then apply uniqueness to obtain semilinear monomial equivalence. Thus the map is injective on good orbits. There are at least \((1-o(1))S_q(n)/D_q(n)\) such orbits, giving the matching lower bound.
+
+The same squeeze rank by rank yields \(a_{q,r(n)}(n)\sim {n\brack r(n)}_q/D_q(n)\) whenever the rank profile obeys Di Giusto–Ravagnani’s [condition \((*)\), Proposition 3.2](https://arxiv.org/html/2510.14424v1#S3.SS2); in particular \(|r(n)-n/2|=o(\sqrt n)\) suffices. The typical local result in §2 itself has no near-middle restriction. Furthermore the **all-rank** error is \(O_q(e^{-c'_q n})\) relative to \(S_q(n)/D_q(n)\) if using the quantitative fixed-point sums from Hou, as quoted in Di Giusto–Ravagnani [Eqs. (5) and (8)](https://arxiv.org/html/2510.14424v1#S3): the non-scalar monomial sum is \(O(q^{n^2/4-\varepsilon n+A\sqrt n})\), the non-monomial semilinear sum \(O(q^{n^2/4-\varepsilon' n^2})\), and \(S_q(n)\ge q^{\lfloor n^2/4\rfloor}\). Dividing the Burnside formula by the scalar term yields the upper relative estimate, and the good-subspace bound gives the lower one.
+
+## 4. Exact prior scope
+
+- [Kelly–Oxley 1984, Theorem 4.5(C)](https://doi.org/10.1002/sapm1984713181), [author PDF p. 188 vicinity](https://www.math.lsu.edu/~oxley/kelly_oxley_84.pdf#page=8), implies vertical 3-connectivity with high probability for rank \(r\to\infty\) and \(n/r\to 2\). Simplicity also holds in these central ranks by a union bound on zero and parallel columns; simple vertical 3-connectivity gives ordinary 3-connectivity, since a side with at least two labels has rank at least two and a nonempty side has positive rank. The modern [Gao–Mausberg–Nelson, arXiv:2404.17024v1, Proposition 15 and Theorem 18](https://arxiv.org/html/2404.17024v1#S1.SS3) records the connectivity comparison and Kelly–Oxley results.
+- [Altschuler–Yang 2017, arXiv Theorem 8](https://arxiv.org/pdf/1507.05332#page=8) gives a.a.s. occurrence of the fixed \(PG(2,q)\) minor whenever the rank is at least three and the excess number of columns tends to infinity. [Geelen–Whittle 2009, Theorem 1.1](https://homepages.ecs.vuw.ac.nz/~whittle/pubs/preprint-the-projective-plane-is-a-stabilizer.pdf) gives unique representability, including field automorphisms, for a 3-connected matroid with such a minor. These two results plus Kelly–Oxley already give generic uniqueness in the central ranks; together with Hou and the same elementary orbit lower bound, they imply Oxley’s stated asymptotic. Concentration within \(o(n)\) of \(n/2\) follows directly from the Gaussian binomial bounds, or see Di Giusto–Ravagnani §5. This implication should be credited even if absent as an explicit theorem in the works inspected. The direct proof in §§1–3 supplies the extra local radius, exact two-exchange ambiguity, field-size range, and quantitative all-rank event, not just a different derivation of bulk uniqueness.
+- The Geelen–Whittle stabilizer theorem assumes the **entire** matroid and a projective-plane minor; it does not state that the neighborhood of a given basis determines the matroid, nor count competitors at radius two. The \(O(n^2)\) results on [certifying nonrepresentability, Geelen–Whittle, arXiv:1101.4691](https://arxiv.org/abs/1101.4691) address a different, not promised-representable, oracle problem. The 2025 Di Giusto–Ravagnani paper counts equivalence classes of codes, not general \(F\)-representable matroids nor any local basis data.
+- Targeted primary-source searches for Oxley 15.5.15, generic matroid rigidity, and reconstruction from nearby basis tests found the references above and no exact match to the two/three-radius theorem. Direct searches in Cinna’s repository for the problem number and representable counting/monomial terms, and a live Kiwi research-index scan, did not locate an exact overlap. This is a bounded prior screen, not a priority guarantee.
