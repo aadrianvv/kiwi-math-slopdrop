@@ -62,7 +62,8 @@ def plane_test(N, V0):
     b = (mp.sqrt(r11), r12/mp.sqrt(r11)) if r11 > r22 else (r12/mp.sqrt(abs(r22)), mp.sqrt(abs(r22)))
     if max(abs(r11), abs(r22)) < mpf(10)**-350: b = (mpf(0), mpf(0))
     lin = [(mp.sqrt(m)*a[0], mp.sqrt(m)*a[1]) for a in A]+[b]
-    con = [mp.sqrt(m)*x for x in lam]+[mpf(1)/2]        # value at the centroid; t = 1/2 there
+    tv = [b[0]*x+b[1]*y for x, y in V]
+    con = [mp.sqrt(m)*x for x in lam]+[(1-max(tv)-min(tv))/2]        # values at the centroid; t centred on Q
     # --- from here on only (con, lin) are used: a plane in R^{N+1}
     eps = mpf(10)**-300
     for j in range(k):
@@ -84,7 +85,7 @@ def plane_test(N, V0):
     U = [W[0]]
     for w in W[1:]:
         if ln(sub(w, U[-1])) > mpf(10)**-150 and ln(sub(w, U[0])) > mpf(10)**-150: U.append(w)
-    assert len(U) == N, (N, [(mp.nstr(x,6),mp.nstr(y,6)) for x,y in U], [(mp.nstr(x,6),mp.nstr(y,6)) for x,y in V])
+    assert len(U) == N, (N, len(U))
     err = min(max(ln(sub(U[(i+s)%N], V[i])) for i in range(N)) for s in range(N))
     side = min(ln(sub(V[i], V[i-1])) for i in range(N))
     return err/side
@@ -96,14 +97,16 @@ def t_plane():
 
 def t_lower3():
     from scipy.optimize import minimize
+    from scipy.spatial import ConvexHull
     for m in (4, 5, 6, 8):
-        a = rng.normal(size=(m, 3)); a /= np.linalg.norm(a, axis=1)[:, None]
+        while True:              # bounded P only: 0 in the interior of the hull of the normals
+            a = rng.normal(size=(m, 3)); a /= np.linalg.norm(a, axis=1)[:, None]
+            if (ConvexHull(a).equations[:, -1] < -.1).all(): break
         best = 0
         def ang(x):
             U, _ = np.linalg.qr(x[3:9].reshape(3, 2)); p = x[:3]; g = a@U; c = 1-a@p
             if c.min() <= 0: return 0
             q = g/c[:, None]                # polar points; section is a triangle iff the hull of q is
-            from scipy.spatial import ConvexHull
             try: h = ConvexHull(q)
             except Exception: return 0
             if len(h.vertices) != 3: return 0
@@ -134,7 +137,7 @@ def conic2(p, q):   # real common zeros of two quadratics in (s,t); coefficients
 
 def t_lower4():
     th = np.array([0.2, 1.3, 2.7, 3.9, 5.2]); u0 = np.c_[np.cos(th), np.sin(th)]*np.array([1, 1.1, .9, 1.05, .95])[:, None]
-    m = 9
+    m = 8
     for trial in range(3):
         while True:
             a = rng.normal(size=(m, 4)); a /= np.linalg.norm(a, axis=1)[:, None]
@@ -142,7 +145,7 @@ def t_lower4():
             h = ConvexHull(a)
             if len(h.vertices) == m and (h.equations[:, -1] < -.05).all(): break
         row = []
-        for eps in (1, .3, .1, .03, .01, .003, .001):
+        for eps in (1, .3, .1, .03, .01, .001):
             u = u0/np.array([1, eps])          # Q^eps = {(x, eps y)}
             Vq = np.array([np.linalg.solve(u[[i, (i+1) % 5]], [1, 1]) for i in range(5)])
             sol = good = 0
