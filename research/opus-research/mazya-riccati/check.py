@@ -73,9 +73,9 @@ def solve(A,end,Smax=6.,ns=181,nt=121):
     qss=np.einsum('in,ij,jn->n',er,A,er)*m; qst=-np.einsum('in,ij,jn->n',er,A,et)*m; qtt=np.einsum('in,ij,jn->n',et,A,et)*m
     full=u[-1].copy(); lapl=(Dss+Dtt)
     v=np.zeros(ns*nt)
-    for tau in np.linspace(.1,1,10):           # continuation in the data
+    for tau in np.linspace(.05,1,20):           # continuation in the data
         v[idx[-1]]=tau*full
-        for _ in range(40):
+        for _ in range(80):
             p,q=Ds@v,Dt@v; R=lapl@v+qss*p*p+2*qst*p*q+qtt*q*q
             J=(lapl+S.diags(2*(qss*p+qst*q))@Ds+S.diags(2*(qst*p+qtt*q))@Dt).tocsr()[:,I]
             dl=sla.spsolve(J.tocsc(),-R); st=min(1,2/max(1e-9,abs(dl).max())); v[I]+=st*dl
@@ -85,7 +85,7 @@ A=np.diag([1.,2.]); k=kap(A); print('4 kappa =',round(k,5))
 sol=[]
 for e in (lambda t:6*np.sin(t)**.2*(1+.4*np.cos(t)),lambda t:5*np.sin(t)**.2*(1+.3*np.sin(5*t))):
     s,t,v,err=solve(A,e); m=np.argmin(abs(t-np.pi/2)); sol.append(v)
-    print('  Newton err %.0e, u_s at mid-angle for s=1,2,3,4,5:'%err,[round((v[i+1,m]-v[i-1,m])/(s[i+1]-s[i-1]),4) for i in (30,60,90,120,150)])
+    print('  Newton err %.0e, u_s at mid-angle for s=1,2,3,4,5:'%err,[round(float((v[i+1,m]-v[i-1,m])/(s[i+1]-s[i-1])),4) for i in (30,60,90,120,150)])
 w=sol[0]-sol[1]
 for i in (30,60,90,120,150):
     j=(t>.3)&(t<np.pi-.3); print('  s=%.0f w(mid)=%.4f  range over middle angles [%.4f,%.4f]  min over slice %.1e'%(s[i],w[i,m],w[i,j].min(),w[i,j].max(),w[i].min()))

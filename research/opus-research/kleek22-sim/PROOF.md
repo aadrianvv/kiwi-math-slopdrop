@@ -214,3 +214,39 @@ Read: K22 with Grünbaum's comments; Klee 1960, Section 4; Shephard 1964; the be
 Titles of all works citing Klee 1960, Lindenstrauss 1966, Shephard 1964, Melzak 1959 and Naumann 1956 (OpenAlex); keyword searches in Crossref, zbMATH Open, arXiv, hexagonmath.org and the web. No determination of $S^f$ or $\xi^{s,f}$ beyond $\xi^{s,f}(2,2)=3$ and $S^f(2,2)>3$ was found.
 Not read: H. Naumann, *Beliebige konvexe Polytope als Schnitte und Projektionen höherdimensionaler Würfel, Simplizes und Maßpolytope* (Math. Z. 65 (1956) 91–103; its cube theorem is quoted from Klee, and it is the most likely place for an overlap with Proposition 4);
 J. Lindenstrauss, *Notes on Klee's paper* (Israel J. Math. 4 (1966) 235–242). Zenodo's search refused access. Priority is therefore provisional.
+
+---
+
+## Remarks added after the review
+
+An independent AI referee rederived every step by hand and tested with its own code
+([report](../kleek22-sim-review/REPORT.md)). Verdict: **no gap found** — the lower bound for polytopes, the explicit
+polytope for $n=2$, the gluing for $n\ge 3$, the body result $\xi^{s,f}(2,r)=\lceil 2(r+2)/3\rceil$ and Proposition 4 are all
+judged correct. This is not human peer review. The following is part of this document and corrects Section 8.
+
+1. **Credit to Naumann (correction).** Section 8 lists H. Naumann, *Beliebige konvexe Polytope als Schnitte und
+   Projektionen höherdimensionaler Würfel, Simplizes und Maßpolytope*, Math. Z. 65 (1956), 91–103, as not read. The
+   referee read all of it (it is openly readable at the Göttingen digitisation centre, PPN266833020_0065). Its Satz 5.2
+   is the $2^n(n+1)m$ cube theorem that Klee quotes. Its Section 6 (Satz 6.3) **already contains the key idea of
+   Proposition 4 and of the "extra factor $\mathbb R^{n-1}$"**, for centrally symmetric polytopes: redundant strips in
+   $n-1$ principal-axis directions are added until the inertia ellipsoid is a sphere; the dimension Naumann obtains
+   depends on how round the polytope is. So the method of Proposition 4 is not new; what Proposition 4 adds is the
+   bound $m+n-1$ and arbitrary polytopes. Nothing in Naumann determines $S^f$ or conflicts with Theorems 1 and 2.
+2. **The points flagged as most likely to be wrong all hold** (referee): in Section 1 the facet normals and offsets come
+   from a finite list and are constant along the subsequence, so the common $(n-1)$-flat is exact and not only a limit;
+   in Section 5 the three positions of the line in the rank-2 case are exhaustive and $N-1\le 2m$ holds for all $N$
+   (equality at $N=3,5$); the neighbourhoods are uniform in $T$ because $T$ enters only through $T^{-2}\in[0,1]$; the
+   infinite hull is a convex body. The gap between polytopes and bodies is genuine: finitely many facets force very
+   flat polygons into a cone in $\mathbb R^{d-n+1}$, while a body escapes with infinitely many corners.
+3. **Referee's computations (tests, not proofs).** The whole section of the explicit polytope recomputed from all its
+   inequalities at 400 digits for $N=3,\dots,8$ (61–69 polygons per $N$, including needles, $10^{-25}$-thin triangles,
+   parallelograms, trapezoids, near-triangles): every section congruent to its target. Pentagons in random 4-polytopes:
+   sections exist for the unsquashed pentagon and none were found once it is squashed by 0.03 or less, as Section 1
+   predicts. Gluing for $n=3$, $N=5$, $d=6$: 3125 linear programs confirm the containments. The coordinating session
+   reran the referee's plane, lower-bound and gluing tests.
+4. **Priority.** No earlier determination of $S^f(n,r)$ or $\xi^{s,f}(2,r)$ was found (web, arXiv, zbMATH Open, Crossref,
+   OpenAlex, hexagonmath.org). Not reached: J. Lindenstrauss's 1966 paper (paywalled); Zenodo's search; the full text of
+   Kawashima (1991) on projections of regular simplexes, which could overlap only with Proposition 4. Theorems 1 and 2
+   are new as far as we could find.
+5. **Not checked by the referee:** the remark in Section 6 that (6) can fail for $n\ge3$; exact-arithmetic versions of
+   the floating-point tests; the infinite gluing by computer.

@@ -11,3 +11,4 @@ Progress: source checked (K17, p. 48: "Must a centrally symmetric Jordan curve c
 octagon?"). Hexagon half of the same remark: counterexample posted 15 Dec 2026, zenodo 25219660 (Seamons), same mechanism.
 No octagon answer found so far. Search: symmetric 14-gons whose 14 edges cross the x-axis with 8 collinear points pinned
 (10-gons impossible, 66 patterns for 14-gons); annealing reached exactly 1 genuine octagon, goal 0.
+- FOUND numerically a symmetric 32-gon with 0 concentric genuine octagons (scratch swarm/octagon/found1, node format; gen4.cpp). Next: exact certificate + non-concentric octagons.

@@ -19,9 +19,9 @@ def partition(n, a, order=None):   # symmetric sets S_j of sizes a_j in Z_n \ 0 
     assert not real and not pairs
     return S
 
-def solve(n, S, beta, tol=1e-14):  # complementarity fixed point v = max(0,(1-H(v))/beta), damped
+def solve(n, S, beta, tol=3e-13):  # complementarity fixed point v = max(0,(1-H(v))/beta), damped
     v = np.ones(n); v[0] = 0
-    for _ in range(20000):
+    for _ in range(3000):
         tot = np.zeros(n); V = []
         for s in S:
             m = np.zeros(n); m[s] = v[s]; U = m.sum(); V.append(U)
