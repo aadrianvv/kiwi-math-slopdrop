@@ -12,6 +12,8 @@ This file concerns only the equality for $d=2$, for **every** real radius $m\ge\
 
 ## Verdict: NOT SOLVED (partial results)
 
+*Work log: a second agent took over on 2026-12-22 and is concentrating on a structural proof and on a targeted counterexample search at radii where $\mathsf D^{(3)}$ does not increase (§7). Everything below §6 is new and is marked as checked or unchecked.*
+
 What is proved here:
 
 1. **Exact values (computer-assisted, exact integer arithmetic).** For $2\le R\le 18$, that is, for every real radius $\sqrt2\le m<\sqrt{20}$, we have $\mathsf D(B_R)=\mathsf D^{(3)}(B_R)$, with the values in the table in §1. *(Status of $R=20$ and $R=25$: see §1.)* No counterexample exists in this range.
@@ -25,7 +27,7 @@ What is **not** claimed: the equality for any $R$ beyond the computed range, and
 | $R$ | 2 | 4 | 5 | 8 | 9 | 10 | 13 | 16 | 17 | 18 | 20 | 25 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | $\mathsf D^{(3)}(B_R)$ | 4 | 5 | 12 | 13 | 14 | 23 | 30 | 33 | 40 | 43 | 47 | 57 |
-| $\mathsf D(B_R)$ | 4 | 5 | 12 | 13 | 14 | 23 | 30 | 33 | 40 | 43 | *running* | *not run* |
+| $\mathsf D(B_R)$ | 4 | 5 | 12 | 13 | 14 | 23 | 30 | 33 | 40 | 43 | *in progress (layer 17 of at most 47 done)* | *not run* |
 | a longest sequence | $(1,0)^2(-1,\pm1)$ | $(-2,0)(0,-1)^2(1,1)^2$ | $(-2,-1)^5(1,2)^4(2,-1)^3$ | $(-2,-2)^5(-1,2)^2(2,1)^6$ | $(-3,0)^5(1,-2)^3(2,1)^6$ | $(-3,-1)^6(0,3)^8(2,-2)^9$ | $(-3,-2)^{13}(2,3)^{12}(3,-2)^5$ | $(-4,0)^{13}(2,-3)^8(3,2)^{12}$ | $(-4,-1)^{17}(1,4)^8(4,-1)^{15}$ | $(-4,-1)^{12}(0,4)^{15}(3,-3)^{16}$ | | |
 
 Here $(1,0)^2(-1,\pm1)$ means $(1,0),(1,0),(-1,1),(-1,-1)$.
