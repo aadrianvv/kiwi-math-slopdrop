@@ -255,3 +255,39 @@ python verify_boxes.py P   ->  P VERIFIED {'discard': 3053, 'accept': 539, 'spli
 ## 13. Literature searched (22 December 2026)
 
 No solution of the maximum question was found. Read: arXiv:2012.13652v3 (Section 8), arXiv:2204.06317 (in full), arXiv:2509.12427 (in full). The journal version of Liu–Chang (Rocky Mountain J. Math. 56 (2026), 727) was seen only as an abstract; it claims the same results as the preprint (minimum perimeter, diameter, covering disk). *Extremal problems for spherical convex polygons* (Arch. Math. 118 (2022), 435) fixes the diameter π/2, not the thickness (abstract only). *Diameter and circumradius of reduced spherical polygons* (Beitr. Algebra Geom., 2023/2025) shows that the regular n-gon minimises diameter and circumradius (zbMATH review). Musielak's *Covering a reduced spherical polygon by a disk* and thesis arXiv:2409.07036 concern covering disks (review and summary). Also searched: web, arXiv listing, zbMATH Open, OpenAlex (including titles of works citing the 2015, 2020, Arch. Math. 2022 and arXiv:2204.06317 papers), Zenodo, hexagonmath.org. Not reached: full texts behind paywalls, MathSciNet.
+
+---
+
+## Remarks added after the review
+
+An independent AI referee rederived every step of Sections 0–9 by hand and found no gap
+([report](../lassak5-review/REPORT.md)). Verdict: **the theorem is correct as far as the referee can determine, and the
+computer-assisted Lemmas 10 and 11 are correct.** This is not human peer review. The referee's remarks, which are part of
+this document:
+
+- **What is imported.** The wording of Problem 5, the facts (L1)–(L4) and the formula 2ΣF(φ_j) were confirmed in the
+  survey (arXiv:2012.13652v3) and in Liu–Chang (arXiv:2204.06317). (L2) and (L3) follow from (L1) in two lines, so only
+  (L1), and (L4) for n = 3, are really imported. **Lassak's 2015 paper is paywalled and was not opened** by the author or
+  the referee, so its corollary numbers and its own proofs of (L1) and (L4) are unverified at source.
+- **Lemma 5.** Correct for every reduced polygon, not only near-regular ones. It is global convexity of V that gives edge
+  turning 2π and excludes star polygons (the referee's first sampler produced non-convex star polygons with larger
+  perimeter, which are not reduced polygons).
+- **Lemma 10 and Section 8.** The parity signs and the endpoint claim are correct; the W in `verify_boxes.py` is the W of
+  the text. In 8.3 the total before rounding is about 9.89 (the rounded terms sum to exactly 9.90). The docstring of
+  `verify_boxes.py` should say Lemmas 10 and 11, not 9 and 10.
+- **Second certificate.** The referee's `indep_boxes.py`, written from the text with different variables and its own
+  interval code, verifies both inequalities; for Lemma 10 it treats the angle a as a fifth variable, so it does not use
+  the endpoint argument. The inequalities still verify when the unfavourable side is multiplied by 1.15 (`I`) and 1.6
+  (`P`), and fail at 2 and 3. It is rigorous only if numpy's elementary functions are accurate to 10⁻¹³. The
+  coordinating session reran both certificates; all four runs verify.
+- **Independent numerics** (floating point, evidence only): reduced 5-, 7- and 9-gons built from vertex equations with
+  the perimeter maximised numerically for ω from 0.05 to 1.57; no counterexample; every ascent moved towards the
+  degenerate triangle with ratio below 1 (closest 6·10⁻⁵ below); largest E/ΣS was 0.068, where the proof needs less
+  than 1.
+- **Consistency.** The statement agrees with the planar theorem as ω → 0 and with Chang–Liu–Su at ω = π/2. The argument
+  does not carry over to the hyperbolic plane: Lemma 2 / Corollary 3 fails there at large width.
+- **Priority.** No earlier solution found (web, arXiv, OpenAlex, Semantic Scholar, Crossref, zbMATH, Zenodo,
+  hexagonmath.org). The journal version of Liu–Chang (Rocky Mountain J. Math. 56 (2026), 727–739) was readable only as
+  an abstract; it claims the minimum perimeter, the maximal diameter and the covering disk, not the maximum perimeter.
+  Not reached: paywalled full texts (including Arch. Math. 118 (2022)), MathSciNet, Google Scholar.
+- **Not checked:** Lassak's own proofs of (L1) and (L4); the Arb and numpy libraries.
