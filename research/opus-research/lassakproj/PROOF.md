@@ -187,3 +187,37 @@ Corollary 3 with c = √2 proves the Theorem for d ≥ 4. ∎
 ## Literature search (22 December 2026)
 
 Searched: general web search, arXiv, Zenodo, hexagonmath.org, zbMATH Open, OpenAlex, Crossref, and the citation lists of the 2003 paper and of Lassak–Martini, *Reduced convex bodies in Euclidean space—a survey*, Expo. Math. 29 (2011), 204–219. No proof or disproof of the projection statement was found. arXiv:2606.28612 (area of planar reduced bodies) and arXiv:2612.11865 (strictly convex reduced bodies have constant width) do not treat it. Not reachable: p. 559 of the source, and the text of the 2011 survey (access refused by the publisher and by CORE).
+
+---
+
+## Remarks added after the review
+
+An independent AI referee rederived every step and found no gap ([report](../lassakproj-review/REPORT.md)). Verdict:
+**the theorem is correct for d = 3 (every plane projection has diameter > 1.45) and for d ≥ 4 (> √2).** This is not human
+peer review. The following is part of this document.
+
+**What is and is not refuted.** Read the verdict line as: *disproved as reported in the repository note; the printed
+wording on p. 559 of Lassak's paper has not been verified* by the author, the referee or the coordinating session
+(paywall; the 2011 and 2014 Lassak–Martini surveys, which may restate the question, were not reachable either; the
+abstract, the zbMATH review Zbl 1033.52002 and Lassak's later papers that were readable mention only the unbounded
+diameter/thickness ratio for d ≥ 3, not projections). The theorem refutes each of these readings: "some" or "every"
+two-dimensional projection has diameter at most √2·Δ(R); some projection lies in a disk of radius (√2/2)Δ(R); some
+hyperplane projection has diameter at most √2·Δ(R); any of these for d = 3 only. It does **not** refute: a comparison of
+the projection's diameter with the projection's own thickness; a statement about reduced polytopes only (K comes from
+Zorn's lemma and is not shown to be a polytope); a statement about strictly convex reduced bodies (true, since those
+have constant width).
+
+**Other remarks.**
+- In Remark 1, "which is the inconsistent case" should read "so the consistent-orientation hypothesis of the earlier
+  note must fail for K"; the proof shows this only by inference. There is no conflict with that note: for the d = 3 body
+  its method gives an upper bound of about 1.487, against a true minimum of about 1.462 for the twelve-point set.
+- For d ≥ 4 the proof gives existence for all sufficiently small b by compactness, with no explicit b or margin.
+- **Independent computations by the referee:** an exact covering of all projection directions proves diameter > 1.46 for
+  the twelve-point set; a separate explicit system of 12 rational directions and 12 rational points satisfies (L)
+  exactly, with every plane projection of squared diameter > 2.001; an explicit body K_θ (θ = 1/2000000, 50 vertices)
+  has thickness exactly 1 over all 749,700 candidate normals and loses thickness when any locked point is deleted;
+  floating-point minima for d = 4, 5, 6 of 1.42098 at b = 0.01 and 1.45237 at b = 0.1. The coordinating session reran
+  the referee's scripts.
+- **Priority:** no earlier proof, disproof or restatement found (web, arXiv, Zenodo, zbMATH Open, Crossref, OpenAlex and
+  Semantic Scholar citation lists; hexagonmath.org only lightly). The problem lists of the 2011 and 2014 surveys are the
+  weak point.
