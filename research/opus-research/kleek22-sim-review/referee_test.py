@@ -59,8 +59,9 @@ def plane_test(N, V0):
     s11, s12, s22 = sum(a[0]**2 for a in A), sum(a[0]*a[1] for a in A), sum(a[1]**2 for a in A)
     L = (s11+s22)/2+mp.sqrt(((s11-s22)/2)**2+s12**2); m = 1/L
     r11, r12, r22 = 1-m*s11, -m*s12, 1-m*s22
-    b = (mp.sqrt(r11), r12/mp.sqrt(r11)) if r11 > r22 else (r12/mp.sqrt(abs(r22)), mp.sqrt(abs(r22)))
     if max(abs(r11), abs(r22)) < mpf(10)**-350: b = (mpf(0), mpf(0))
+    elif r11 > r22: b = (mp.sqrt(r11), r12/mp.sqrt(r11))
+    else: b = (r12/mp.sqrt(r22), mp.sqrt(r22))
     lin = [(mp.sqrt(m)*a[0], mp.sqrt(m)*a[1]) for a in A]+[b]
     tv = [b[0]*x+b[1]*y for x, y in V]
     con = [mp.sqrt(m)*x for x in lam]+[(1-max(tv)-min(tv))/2]        # values at the centroid; t centred on Q
@@ -224,7 +225,7 @@ def t_glue():
                 r = linprog(-obj, A_ub=A, b_ub=b, bounds=bd); assert r.status == 0; cnt += 1
                 if s != t: bad = max(bad, c0-r.fun)
     print(f'glue: {M} charts in R^6, {cnt} LPs, largest value of a foreign block in a cone inequality {bad:.4f} (must be <= 0)', flush=True)
-    err = 0; used = set()
+    err = 0; used = set(); pyr = 0
     for _ in range(300):
         while True:
             u = rng.normal(size=(5, 3))
@@ -241,7 +242,7 @@ def t_glue():
             if len(hh.vertices) != 5 or (hh.equations[:, -1] > -1e-9).any(): continue
             break
         sg = np.sign(c); sg = sg*next(x for x in sg if x)
-        s = next(i for i, x in enumerate(types) if (x == sg).all()); used.add(s)
+        s = next(i for i, x in enumerate(types) if (x == sg).all()); used.add(s); pyr += int((sg == 0).any())
         dm = max(np.linalg.norm(p-q) for p in V for q in V); V = V/dm; u = u*dm
         lam = np.where(c == 0, 1, abs(c)); e, Z, R, O, rho = ch[s]
         Lin = np.linalg.pinv(Z)@(-lam[:, None]*u); con = np.linalg.pinv(Z)@lam            # psi in orthonormal coordinates
@@ -251,7 +252,7 @@ def t_glue():
         X = con+V@Lin.T; z = X@Z.T
         assert z.min() > -1e-6 and z.max() < R and abs(X[:, 4:]).max() < 2 and (Z@con).min() > 0
         err = max(err, max(abs(np.linalg.norm(X[i]-X[j])-np.linalg.norm(V[i]-V[j])) for i in range(len(V)) for j in range(i)))
-    print(f'glue: 300 random 3-polytopes with 5 facets (30% square pyramid type) lie in K_s of their chart as isometric copies; max distance error {err:.1e}; charts used {len(used)}/{M}', flush=True)
+    print(f'glue: 300 random 3-polytopes with 5 facets ({pyr} with four coplanar polar points) lie in K_s of their chart as isometric copies; max distance error {err:.1e}; charts used {len(used)}/{M}', flush=True)
 
 w = (sys.argv[1] if len(sys.argv) > 1 else 'all') if __name__ == '__main__' else ''
 for k in ('plane', 'lower3', 'lower4', 'body', 'glue'):

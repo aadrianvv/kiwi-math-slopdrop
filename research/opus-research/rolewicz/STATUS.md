@@ -38,3 +38,6 @@ R=S=2 (affine regular hexagons ±e,±p,±q, e=p-q, in every disc), hexagon chose
 ("b=0"). With F_p=(a+,1-a+), F_q=(-a-,1-a-) in coordinates e=(2,0),p=(1,1),q=(-1,1), a± in [0,1/2]. CLAIM to be proved: if all eight
 a± lie in [1/4,1/2] the four discs embed. b=0 holds at critical points of Phi = 2*area(0pq)+area(cap over pq) as the hexagon turns; take the
 MAX of Phi to get large a±. Euclidean disc: a±=1/4 (borderline), so a sharper sufficient condition than a>=1/4 is needed.
+* In ratios r±=2a±: circle r=1/2, parallelogram r=1 (or 0). Crossing functionals are OK when all eight r's lie within a factor 2 of
+  each other (b=0, R=S=2). Not every K has a b=0 hexagon with r±>=1/2 (random polygon found with best min r = 0.36), and a parallelogram
+  only offers r=1, so decoupled b=0 selection is not enough by itself; testing selection "maximise cap(pq)/area(0pq)" instead.
