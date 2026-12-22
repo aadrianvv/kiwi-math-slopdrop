@@ -8,7 +8,7 @@ That proof was also AI-generated and, as its authors state, no human has referee
 self-contained rewrite. Every step was re-derived and checked independently for this write-up. The
 implementation in `code/` was written from scratch and does not reuse the repository's code.
 Places where the original text was terse are expanded, and are marked **(expanded)**.
-The source repository is copyright 2026 Alan Daitch and released under the MIT License, reproduced in [`THIRD-PARTY-LICENSE.txt`](THIRD-PARTY-LICENSE.txt).
+The source paper is by Alan Daitch (2026) and is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes made here: the text was rewritten, terse steps were expanded, and new checking code was added. The source author has not reviewed or endorsed this version.
 
 **Theorem.** Let $N$ be a simple matroid of rank $3$ and $M=N^*$. Then the $h$-vector of the independence
 complex of $M$ is a pure $O$-sequence. Line sizes may be arbitrary and $N$ need not be representable.
