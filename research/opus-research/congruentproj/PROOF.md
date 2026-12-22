@@ -15,7 +15,16 @@ answered it negatively when plane reflections are allowed. The surviving questio
 
 It is also the case k=2 of Problem 1 of Myroshnychenko ([arXiv:1611.09759](https://arxiv.org/abs/1611.09759)).
 
-**Verdict: SOLVED, answer yes**, for all convex bodies in R³, and for planar projections in every dimension n≥3.
+**Verdict: the answer is yes, but Theorem 1 is NOT NEW. This is an independent second proof.** The same theorem (all
+convex bodies, every n≥3, no extra hypotheses) was posted about four weeks before this note by **Yiheng Fang**, *Determining
+convex bodies from directly congruent planar shadows* (Theorem 1 and Corollary 1; Zenodo record 24591325, created
+27 November 2026; [hexagonmath.org/2612.00158v1](https://hexagonmath.org/2612.00158v1), 2 December 2026). Priority for the
+theorem is Fang's. This note was written without knowledge of that paper, which the literature search here missed; an
+independent AI referee found it ([report](../congruentproj-review/REPORT.md)). What may still be of interest here is the
+method (the three-term recursion, geometric modes and the invariant k₅⁷/k₇⁵, more elementary than Fang's) and Theorem 2
+(the C^{1,1} functional version, which Fang does not state, although his argument may give a C¹ version). The referee
+rederived every step of Sections 1–8 and found no gap. The statement proved is: yes for all convex bodies in R³, and for
+planar projections in every dimension n≥3.
 
 **Theorem 1.** Let n≥3 and let K,L ⊂ Rⁿ be convex bodies such that for every two-dimensional linear subspace S there are
 a rotation R_S ∈ SO(S) and a_S ∈ S with L|S = R_S(K|S)+a_S. Then L=K+a or L=−K+a for some a∈Rⁿ.
@@ -312,3 +321,13 @@ Run `python verify_identities.py` (about one minute). Expected output:
 ```
 
 The remaining steps are not computational and have been checked only by hand.
+
+## 11. Remarks added after the review
+
+- **Priority:** see the verdict in Section 0. Fang's proof was read by the referee but not refereed.
+- In Lemmas 5 and 6 the discs N₁ are geodesically convex, so the segments used stay inside them.
+- In Section 7 the set E may be empty; this falls under the case "E is contained in a great circle".
+- Type II components cannot exist at all, by a short local argument given in the referee's report; the proof does not
+  need this, but it would shorten Lemma 6 and Proposition 1.
+- "Every great circle through U₀ meets its boundary" is used only when U₀ and −U₀ are disjoint, where it is true.
+- Related: Myroshnychenko, Ryabogin and Saroglou (arXiv:2609.27192) on projections with 3-fold symmetry.
