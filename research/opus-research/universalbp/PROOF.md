@@ -9,7 +9,7 @@ J. Graph Theory 2023, [Conjecture 4](https://wrap.warwick.ac.uk/id/eprint/177691
 
 "Containing" means as induced subgraphs, and the host must itself be a bipartite permutation graph.
 
-**Verdict: SOLVED (the conjecture is true), subject to refereeing of the proof below.**
+**Verdict: SOLVED (the conjecture is true).** An independent AI referee checked every step and found no error ([report](../universalbp-review/REPORT.md)). No human expert has reviewed the proof yet.
 
 **Theorem 1.** There is an absolute constant c > 0 such that, for all n ≥ 1, every bipartite permutation graph that
 contains all n-vertex bipartite permutation graphs as induced subgraphs has at least c n² vertices.
@@ -24,7 +24,10 @@ inversion graph of some permutation, which avoids 321 because the graph has no t
 321-avoiding superpatterns that may themselves contain 321; those can have length O(n^{3/2}) (Bannister, Devanny, Eppstein,
 [arXiv:1310.3770](https://arxiv.org/abs/1310.3770)). The previous bounds were n^{2-o(1)} (Theorem 15 of the source) and Ω(n²/log n)
 (an earlier draft in this repository); neither is used here. A literature search (arXiv and web, December 2026) found no earlier proof or
-disproof.
+disproof. Related work: a universal 321-avoiding permutation inside the class, which gives an upper bound only (Atminas, Kitaev, Lozin, Valyuzhenich, [arXiv:1307.6192](https://arxiv.org/abs/1307.6192));
+Conjecture 3 of Albert, Engen, Pantone, Vatter, *Universal layered permutations* ([arXiv:1710.04240](https://arxiv.org/abs/1710.04240)), that some shortest universal permutation for Av(321) itself avoids 321.
+That conjecture already fails for large n by the two bounds quoted above. *Not yet read:* the GitHub repository [arowana92/321-avoiding-superpatterns](https://github.com/arowana92/321-avoiding-superpatterns), which by its
+search description disproves the same Conjecture 3 in Lean with a lower bound for 321-avoiding hosts. It should be read before any claim of novelty.
 
 **Idea.** A host is a word over the integers (letters are rows). A zigzag walk through the rows is a pattern whose copies in the host are
 essentially greedy subsequences, up to a shift of the rows. We build one walk of length O(n) which, under *every* row shift, is
@@ -48,7 +51,7 @@ We call the letter of a position its *row* and its index its *time*.
 bipartite permutation graph.
 
 *Proof.* The first part is Theorem 9 of the source: such a graph is a letter graph of a word in letters a_1,…,a_k with decoder
-{(a_i,a_{i+1})}, i.e. for i<j, i ~ j iff the index of the later letter is one more than that of the earlier one. Replace a_t by the integer −t to get (1).
+{(a_i,a_{i+1})}, i.e. for i<j, i ~ j iff the index of the later letter is one more than that of the earlier one (so the earlier letter has the smaller index). Replace a_t by the integer −t to get (1).
 (This also follows from the universality of H_{N,N}, by Lozin and Rudolf.)
 Conversely, for a position x with row r and time i put f(x) = r + i/(N+1). For x in row r, y in row r+1, x ~ y iff time(y) < time(x) iff f(y) − f(x) < 1.
 If the rows differ by an odd number ≥ 3 then |f(x)−f(y)| > 2. So for x in an even row and y in an odd row, x ~ y iff |f(x)−f(y)| < 1. Draw x in an even row as a
@@ -176,7 +179,7 @@ from rows s+b_{j_i}+[0,ℓ) ⊂ E_{q,j_i}, during disjoint time intervals after 
 
 *Claim 2.* E[Z_i | ℱ_{i−1}] ≥ B/2.
 If τ_{i−1} = ∞ this is trivial. Otherwise τ_{i−1} is determined by ℱ_{i−1}, and (j_i,a_i) is independent of ℱ_{i−1}. Let 0 ≤ x < B. Consider the first ⌊x⌋ letters of W after time τ_{i−1} whose rows are in R_q (all of them, if there are fewer), and let m_j be the number of them in E_{q,j}.
-Then Σ_j m_j ≤ x. If a_i X > m_{j_i}, visit i is not complete when these letters have been read; so either it needs more than x letters of R_q, or it is never completed. In both cases Z_i > x. For given j,
+Then Σ_j m_j ≤ x. If a_i X > m_{j_i}, visit i is not complete when these letters have been read; so either it needs more than x letters of R_q (at least ⌊x⌋+1), or it is never completed. In both cases Z_i > x. For given j,
 the number of a ∈ {1,…,A} with aX > m_j is max(0, A − ⌊m_j/X⌋) ≥ A − m_j/X. So
 
  P(Z_i > x | ℱ_{i−1}) ≥ (1/K) Σ_j (1 − m_j/(AX)) ≥ 1 − x/(KAX) = 1 − x/B.
@@ -192,7 +195,7 @@ If the event in (5) does not happen, then
   τ_m(q,t) = ∞ or μ(R_q; t, τ_m(q,t)) ≥ (1−ε)mB/2. (6)
 
 **Which pairs (q,t) are needed.** Let M_q be the number of letters of W with rows in R_q. If M_q < X then no visit can be completed, so τ_m(q,t) = ∞ for all t with certainty. Consider q with M_q ≥ X. Let Δ = εmB/2 = mKX/2; since K ≥ 2, Δ ≥ X.
-Let Δ_0 = ⌈Δ⌉. For an integer g ≥ 0 with gΔ_0 ≤ M_q let t_{q,g} be the least time t with μ(R_q; 0, t) = gΔ_0. We require (6) for all pairs (q, t_{q,g}). The number of these pairs is at most
+Let Δ_0 = ⌈Δ⌉. For an integer g ≥ 0 with gΔ_0 ≤ M_q let t_{q,g} be the least time t with μ(R_q; 0, t) = gΔ_0. It exists because μ(R_q; 0, ·) grows by 0 or 1 at each time. We require (6) for all pairs (q, t_{q,g}). The number of these pairs is at most
 
  Σ_{q: M_q ≥ X} (M_q/Δ + 1) ≤ (2/X) Σ_q M_q ≤ (2/X) · N · ℓ'/δ ≤ 2N/(δκℓ).
 
@@ -249,7 +252,7 @@ So (ii) holds if ε²m/2 ≥ 3a, i.e. m ≥ 6a³. By (I2) and Λ ≤ a, V ≥ a^
 
 *New x.* h' = mΛh_i = n/x_{i+1} with x_{i+1} = x_i/(mΛ) = a_i^6 · V/⌊V⌋ ∈ [a_i^6, 2a_i^6]. This is (I2) for i+1.
 
-*New κ.* If i = 1, then δ/ℓ_1 = 1/2 and κ_2 = (1/2)(1−2ε)/[(3/2)(1+ε)(1+6ε+ε²)] ≥ 0.3, as ε ≤ 10^{-7}. If i ≥ 2, then for n large εℓ_i ≥ n/(2a_{i−1}x_{i−1}) ≥ 1, because x_{i−1} ≤ 2a_{i−2}^6 ≤ 2a_0^6. So δ ≤ 2εℓ_i and
+*New κ.* If i = 1, then δ/ℓ_1 = 1/2 and κ_2 = (1/2)(1−2ε)/[(3/2)(1+ε)(1+6ε+ε²)] ≥ 0.3, as ε ≤ 10^{-7}. If i ≥ 2, then for n large εℓ_i ≥ n/(2a_{i−1}x_{i−1}) ≥ 1, because x_{i−1} ≤ 2a_{i−2}^6 ≤ 2a_0^6 and a_{i−1} ≤ a_0, so n ≥ 4a_0^7 suffices. So δ ≤ 2εℓ_i and
 
  κ_{i+1} ≥ κ_i(1−2ε)/[(1+ε)(1+2ε)(1+6ε+ε²)] ≥ κ_i(1−11ε).
 

@@ -16,7 +16,7 @@ def embed(S,p,tag=""):
             S.add(e if adj(p,i,j) else Not(e))
     return R,T
 
-# --- Lemma 2.2: up step.  y ; a b a+ ; a' b' a'+   rows 2 ; 0 1 0 ; 1 2 1
+# --- Lemma 2.3: up and down steps.  y ; a b a+ ; a' b' a'+   rows 2 ; 0 1 0 ; 1 2 1
 def step(p,ia,ib,ia2,ja,jb,ja2,name):
     S=Solver(); R,T=embed(S,p)
     S.add(R[ia]==R[ia2],R[ja]==R[ja2],R[ib]==R[ia]+1)         # type +
@@ -31,7 +31,7 @@ def step(p,ia,ib,ia2,ja,jb,ja2,name):
 step([2,0,1,0,1,2,1],1,2,3,4,5,6,"up step")
 step([1,2,1,0,1,0],0,1,2,3,4,5,"down step")
 
-# --- Lemma 2.1: pigeonhole triple in one block (a b)^7
+# --- Lemma 2.2: pigeonhole triple in one block (a b)^7
 p=[0,1]*7; S=Solver(); R,T=embed(S,p); a=lambda c:2*(c-1); b=lambda c:2*c-1
 for c in range(2,7):
     for d in range(c+1,7):
@@ -66,7 +66,7 @@ for u in ([0,1],[0,1,2,1],[0,1,2,3,2,1],[0,1,0,1,2,1,2,3,2,1]):
         bad+=not ok; slips+= ww!=p
 print("alternative representations:",tot,"nontrivial:",slips,"failures:",bad,"OK" if bad==0 else "FAIL")
 
-# --- Lemma 3.3 (expected cost of one visit), exact rational expectation on random services
+# --- Lemma 3.2, Claim 2 (expected cost of one visit), exact rational expectation on random services
 bad=0
 for _ in range(4000):
     K=random.randint(1,5);A=random.randint(1,6);X=Fraction(random.randint(1,12),random.randint(1,4)); B=K*A*X
@@ -85,7 +85,7 @@ for _ in range(4000):
     bad+= E/(K*A) < B/2
 print("one-visit expectation failures:",bad,"OK" if bad==0 else "FAIL")
 
-# --- Lemma 3.2: clock lower-bounds every greedy walk of the shift class (random small hosts)
+# --- Lemma 3.2, Claim 1: clock lower-bounds every greedy walk of the shift class (random small hosts)
 def greedy(W,u,s,t):
     for x in u:
         while t<len(W) and W[t]!=x+s: t+=1
