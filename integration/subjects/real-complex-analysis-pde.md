@@ -153,11 +153,11 @@
 | **2063.** | [Arbitrary-power escape suppression in nearly quadratic disk packings](../../results/analysis-probability-and-optimization/s1504-disk-holes-arbitrary-power/PROOF.md) | S1504 | ⬜ | [✓](../../review/reports/s1504.md#5-prior-work) | 31A | 60J 30C | assigned |
 | **2069.** | [The exact finite-grid Jensen stability constants](../../results/analysis-probability-and-optimization/wave-60-1-exact-jensen-stability-on-finite-grids/PROOF.md) | W60.1 | 🟡 | [✓](../../review/reports/wave-60-1.md#5-prior-work) | 26D | - | assigned |
 | **2075.** | [Sharp Fourier-degree threshold for periodic Hill multiplicity defects](../../results/analysis-probability-and-optimization/s1506-hill-fourier-degree-defect/PROOF.md) | S1506 | ⬜ | [✓](../../review/reports/s1506.md#5-prior-work) | 34L | 47A | assigned |
-| **2079.** | [Strict concavity of the Alzer–Berg Bernstein boundary](../../self-posed/r166-alzer-berg-boundary/PROOF.md) | R166 | 🖥️ | - | 26A | 30E | tentative |
+| **2079.** | [Strict concavity of the Alzer–Berg Bernstein boundary](../../self-posed/r166-alzer-berg-boundary/PROOF.md) | R166 | 🖥️ | [✓](../../review/reports/r166.md#5-prior-work) | 26A | 30E | tentative |
 | **2123.** | [Quartic hot-spot profile in collapsing interval fibers](../../results/analysis-probability-and-optimization/s1532-hot-spots-thin-fiber-profile/PROOF.md) | S1532 | ⬜ | [✓](../../review/reports/s1532.md#5-prior-work) | 35P | 58J 35J | assigned |
 | **2246.** | [The first nonpositive Taylor coefficient at fixed factor count and total exponent](../../partials/r379-hall-positive-run/PROOF.md) | R379 | ⬜ | [✓](../../review/reports/r379.md#5-prior-work) | 30B | - | tentative |
 | **2249.** | [A one-sided Turán bound on complex curves and nonspanning on rectifiable arcs](../../partials/r390-turan-arbitrary-arcs/PROOF.md) | R390 | ⬜ | [✓](../../review/reports/r390.md#5-prior-work) | 30E | 42A | tentative |
-| **2277.** | [The Strebel sign functional on the area Bergman space](../../results/analysis-probability-and-optimization/r388-strebel-sign-functional/PROOF.md) | R388 | 🖥️ | - | 30H20 | 46E | assigned |
+| **2277.** | [The Strebel sign functional on the area Bergman space](../../results/analysis-probability-and-optimization/r388-strebel-sign-functional/PROOF.md) | R388 | 🖥️ | [✓](../../review/reports/r388.md#5-prior-work) | 30H20 | 46E | assigned |
 | **2306.** | [The asymptotic norm of polynomial extension from an incircle to a triangle](../../results/analysis-probability-and-optimization/r342-revesz-incircle/PROOF.md) | R342 | ⬜ | [✓](../../review/reports/r342.md#5-prior-work) | 30E | 41A | tentative |
 
 ## Secondary classifications

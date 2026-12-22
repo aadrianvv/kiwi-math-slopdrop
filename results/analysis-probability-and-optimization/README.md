@@ -952,7 +952,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **2069.** | [The exact finite-grid Jensen stability constants](../../results/analysis-probability-and-optimization/wave-60-1-exact-jensen-stability-on-finite-grids/PROOF.md) | W60.1 | 🟡 | [✓](../../review/reports/wave-60-1.md#5-prior-work) |
 | **2071.** | [Loss-free log-squared planar Brownian line coverage bound](../../results/analysis-probability-and-optimization/s1418-pemantle-brownian-log-squared-line-coverage/PROOF.md) | S1418 | ⬜ | [✓](../../review/reports/s1418.md#5-prior-work) |
 | **2075.** | [Sharp Fourier-degree threshold for periodic Hill multiplicity defects](../../results/analysis-probability-and-optimization/s1506-hill-fourier-degree-defect/PROOF.md) | S1506 | ⬜ | [✓](../../review/reports/s1506.md#5-prior-work) |
-| **2079.** | [Strict concavity of the Alzer–Berg Bernstein boundary](../../self-posed/r166-alzer-berg-boundary/PROOF.md) | R166 | 🖥️ | - |
+| **2079.** | [Strict concavity of the Alzer–Berg Bernstein boundary](../../self-posed/r166-alzer-berg-boundary/PROOF.md) | R166 | 🖥️ | [✓](../../review/reports/r166.md#5-prior-work) |
 | **2086.** | [Sharp exponent phase diagrams for radial Bergman Toeplitz operators](../../results/analysis-probability-and-optimization/s1509-radial-toeplitz-exponent-phases/PROOF.md) | S1509 | ⬜ | [✓](../../review/reports/s1509.md#5-prior-work) |
 | **2087.** | [Stationary cover-time bound for rank-one equal-mass multipartite chains](../../results/analysis-probability-and-optimization/s1510-aldous-fill-rank-one-multipartite-cover/PROOF.md) | S1510 | ⬜ | [✓](../../review/reports/s1510.md#5-prior-work) |
 | **2092.** | [Infinite conditional endpoint rank in the stationary left Hammersley process](../../self-posed/r320-left-hammersley/PROOF.md) | R320 | ⚙️ | [✓](../../review/reports/r320.md#5-prior-work) |
@@ -990,7 +990,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **2246.** | [The first nonpositive Taylor coefficient at fixed factor count and total exponent](../../partials/r379-hall-positive-run/PROOF.md) | R379 | ⬜ | [✓](../../review/reports/r379.md#5-prior-work) |
 | **2249.** | [A one-sided Turán bound on complex curves and nonspanning on rectifiable arcs](../../partials/r390-turan-arbitrary-arcs/PROOF.md) | R390 | ⬜ | [✓](../../review/reports/r390.md#5-prior-work) |
 | | **Tier 10. Solid scoped contributions** (1) | | | |
-| **2277.** | [The Strebel sign functional on the area Bergman space](../../results/analysis-probability-and-optimization/r388-strebel-sign-functional/PROOF.md) | R388 | 🖥️ | - |
+| **2277.** | [The Strebel sign functional on the area Bergman space](../../results/analysis-probability-and-optimization/r388-strebel-sign-functional/PROOF.md) | R388 | 🖥️ | [✓](../../review/reports/r388.md#5-prior-work) |
 | | **Tier 11. Specialized completions and partials** (1) | | | |
 | **2306.** | [The asymptotic norm of polynomial extension from an incircle to a triangle](../../results/analysis-probability-and-optimization/r342-revesz-incircle/PROOF.md) | R342 | ⬜ | [✓](../../review/reports/r342.md#5-prior-work) |
 | | **Tier 12. Focused refinements** (3) | | | |

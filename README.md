@@ -275,7 +275,7 @@ Project titles open the full chapter lists. The final column links to the leadin
 **Literature and novelty**
 
 <!-- generated:review-status:begin -->
-**2368 of 2370** ranked contributions have a linked novelty assessment, including **20 of the top 20**. **2** have no linked assessment.
+**2370 of 2370** ranked contributions have a linked novelty assessment, including **20 of the top 20**.
 <!-- generated:review-status:end -->
 
 A ✓ records a search for earlier work. It can lead to a known special case, a competing result or an unresolved priority question. The [literature notes](review/PRIOR-WORK.md#leading-results-and-related-work) describe the depth and limits of the searches. The [ledger](review/LEDGER.md) also preserves the original proof reports. AI assessments do not establish priority or constitute peer review.

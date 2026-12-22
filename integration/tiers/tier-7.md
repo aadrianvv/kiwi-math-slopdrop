@@ -59,7 +59,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **2076.** | [Nested semi-perfect necklaces that fail perfection only at the top](../../projects/discrepancy-of-digital-and-hybrid-sequences/p15g-semi-perfect-necklaces.md) | P15g | ⚙️ | [✓](../../review/reports/r153.md#5-prior-work) |
 | **2077.** | [All dominant coloring profiles of two-width Ferrers boards](../../partials/wave-41-2-two-width-ferrers-all-color-profiles/PROOF.md) | W41.2 | ⚙️ | [✓](../../review/reports/wave-41-2.md#5-prior-work) |
 | **2078.** | [The widest quadrilateral in a disk](../../results/discrete-geometry-and-tilings/s1338-widest-disk-quadrilateral/PROOF.md) | S1338 | ⬜ | [✓](../../review/reports/s1338.md#5-prior-work) |
-| **2079.** | [Strict concavity of the Alzer–Berg Bernstein boundary](../../self-posed/r166-alzer-berg-boundary/PROOF.md) | R166 | 🖥️ | - |
+| **2079.** | [Strict concavity of the Alzer–Berg Bernstein boundary](../../self-posed/r166-alzer-berg-boundary/PROOF.md) | R166 | 🖥️ | [✓](../../review/reports/r166.md#5-prior-work) |
 | **2080.** | [Chromatic numbers of circulants with an arithmetic pair of jumps](../../self-posed/wave-40-3-circulants-arithmetic-pair-chromatic/PROOF.md) | W40.3 | 🖥️ | [✓](../../review/reports/wave-40-3.md#5-prior-work) |
 | **2081.** | [Exact adjacency-cospectral class of comparable-prime double stars](../../results/graphs-and-algorithms/s1507-barranca-barrus-double-star-cospectral-primes/PROOF.md) | S1507 | ⬜ | [✓](../../review/reports/s1507.md#5-prior-work) |
 | **2082.** | [The conditional count of invariant sets of Ewens permutations](../../self-posed/r160-conditional-invariant-set-counts/PROOF.md) | R160 | ⬜ | [✓](../../review/reports/r160.md#5-prior-work) |

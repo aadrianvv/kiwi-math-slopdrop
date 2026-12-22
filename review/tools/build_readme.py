@@ -259,8 +259,11 @@ def notice():
 def novelty_summary(rows):
     reviewed = sum(bool(r["novelty"]) for r in rows)
     top = sum(bool(r["novelty"]) for r in rows[:20])
-    return (f"**{reviewed} of {len(rows)}** ranked contributions have a linked novelty assessment, "
-            f"including **{top} of the top 20**. **{len(rows)-reviewed}** have no linked assessment.")
+    summary = (f"**{reviewed} of {len(rows)}** ranked contributions have a linked novelty assessment, "
+               f"including **{top} of the top 20**.")
+    if reviewed < len(rows):
+        summary += f" **{len(rows)-reviewed}** have no linked assessment."
+    return summary
 
 
 def manuscript_links(imported):

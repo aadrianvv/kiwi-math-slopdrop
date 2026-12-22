@@ -1,6 +1,6 @@
-# Incumbent literature assessments not yet carrying a review mark
+# Linked literature assessments with unresolved exact priority
 
-These entries were inspected in the December 22 review campaign. A report below does not mean proof verification or a novelty claim; unresolved dependency, overlap, or scope is retained explicitly.
+Both proofs and computational certificates were independently checked. The linked literature assessments document unresolved exact overlap, not confirmed novelty.
 
 | Stable key | Literature assessment | Proof status | Report |
 |---|---|---|---|

@@ -44,7 +44,7 @@ All 3,646 source files are traceable in [source-dispositions.tsv](source-disposi
 
 ## Review status of earlier entries
 
-The 168 earlier entries originally lacking a linked novelty assessment were all investigated: 164 now have linked assessments, two are archived, and R166 and R388 have independently checked proofs and successful computational certificates but exact prior-work comparisons remain unresolved (see [incumbent holds](../../review/INCUMBENT-HOLDS.md)). Neither receives a Rev. tick.
+The 168 earlier entries originally lacking a linked novelty assessment were all investigated: 166 retained entries now have linked literature assessments and two are archived. R166 and R388 have independently checked proofs and successful computational certificates; their linked assessments explicitly record unresolved exact prior-work comparisons (see [priority holds](../../review/INCUMBENT-HOLDS.md)).
 
 Following a final separate proof-audit pass, every retained ranked contribution has a proof-review report. No PENDING proof rows remain. These are AI manuscript audits, not external refereeing or Lean verification. Earlier proof-verdict distribution:
 

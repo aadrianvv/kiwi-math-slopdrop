@@ -65,7 +65,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **2040.** | [Exponentially many even chip-firing periods on one graph](../self-posed/r150-many-periods-on-one-graph/PROOF.md) | R150 | ⚙️ | [✓](../review/reports/r150.md#5-prior-work) |
 | **2059.** | [Inverse theorem for restricted products in biordered groups](../self-posed/wave-45-6-biordered-restricted-products/PROOF.md) | W45.6 | ⚙️ | [✓](../review/reports/wave-45-6.md#5-prior-work) |
 | **2065.** | [Polynomial-time exact probability of graphical IID degree tuples](../self-posed/wave-43-8-weighted-graphical-degree-count/PROOF.md) | W43.8 | ⚙️ | [✓](../review/reports/wave-43-8.md#5-prior-work) |
-| **2079.** | [Strict concavity of the Alzer–Berg Bernstein boundary](../self-posed/r166-alzer-berg-boundary/PROOF.md) | R166 | 🖥️ | - |
+| **2079.** | [Strict concavity of the Alzer–Berg Bernstein boundary](../self-posed/r166-alzer-berg-boundary/PROOF.md) | R166 | 🖥️ | [✓](../review/reports/r166.md#5-prior-work) |
 | **2080.** | [Chromatic numbers of circulants with an arithmetic pair of jumps](../self-posed/wave-40-3-circulants-arithmetic-pair-chromatic/PROOF.md) | W40.3 | 🖥️ | [✓](../review/reports/wave-40-3.md#5-prior-work) |
 | **2082.** | [The conditional count of invariant sets of Ewens permutations](../self-posed/r160-conditional-invariant-set-counts/PROOF.md) | R160 | ⬜ | [✓](../review/reports/r160.md#5-prior-work) |
 | **2092.** | [Infinite conditional endpoint rank in the stationary left Hammersley process](../self-posed/r320-left-hammersley/PROOF.md) | R320 | ⚙️ | [✓](../review/reports/r320.md#5-prior-work) |

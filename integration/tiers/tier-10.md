@@ -33,4 +33,4 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **2273.** | [Toroidal ribbon height parity is controlled by Fourier twists](../../self-posed/wave-49-6-toroidal-ribbon-height-parity/PROOF.md) | W49.6 | ⚙️ | [✓](../../review/reports/wave-49-6.md#5-prior-work) |
 | **2275.** | [Finite-variable model minimality without counting](../../results/posets-and-topology/r336-weinstein-k-smallness/PROOF.md) | R336 | ⬜ | [✓](../../review/reports/r336.md#5-prior-work) |
 | **2276.** | [MSO cannot recognize extension of two circular orders](../../results/posets-and-topology/r337-courcelle-cyclic-orders/PROOF.md) | R337 | ⬜ | [✓](../../review/reports/r337.md#5-prior-work) |
-| **2277.** | [The Strebel sign functional on the area Bergman space](../../results/analysis-probability-and-optimization/r388-strebel-sign-functional/PROOF.md) | R388 | 🖥️ | - |
+| **2277.** | [The Strebel sign functional on the area Bergman space](../../results/analysis-probability-and-optimization/r388-strebel-sign-functional/PROOF.md) | R388 | 🖥️ | [✓](../../review/reports/r388.md#5-prior-work) |
