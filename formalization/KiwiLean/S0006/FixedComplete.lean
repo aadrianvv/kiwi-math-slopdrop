@@ -1,7 +1,7 @@
 import KiwiLean.S0006.DimensionEndpoint
 import KiwiLean.S0006.ShallowDetection
 import KiwiLean.S0006.FixedDistance
-import KiwiLean.S0006.FixedRadial
+import KiwiLean.S0006.FixedLipschitz
 
 /-! The fixed-dimensional companion to S0006: in dimensions n≥5 the
 relative-distance loss is linear in s while the plane-failure probability is
@@ -34,7 +34,7 @@ theorem fixed_euclidean_counterexample (n : ℕ) (hn : 5 ≤ n) :
         (0 < (volume : Measure (EuclideanSpace ℝ (Fin n))) T ∧ volume T < ⊤) ∧
         (∀ x, x ∈ T ↔ -x ∈ T) ∧ StarConvex ℝ (0:EuclideanSpace ℝ (Fin n)) T ∧
         (⨍ x in T, x) = 0 ∧
-        (∃ r : sphere (0:EuclideanSpace ℝ (Fin n)) 1 → ℝ, Continuous r ∧
+        (∃ r : sphere (0:EuclideanSpace ℝ (Fin n)) 1 → ℝ, Continuous r ∧ LipschitzWith 8 r ∧
           (∀ u, 0 < r u) ∧ ∀ (u : sphere (0:EuclideanSpace ℝ (Fin n)) 1) (t : ℝ),
             0 ≤ t → (t • (u : EuclideanSpace ℝ (Fin n)) ∈ T ↔ t ≤ r u)) ∧
         (∀ D : Set (EuclideanSpace ℝ (Fin n)), Convex ℝ D →
@@ -63,7 +63,7 @@ theorem fixed_euclidean_counterexample (n : ℕ) (hn : 5 ≤ n) :
   have hpos : 0 < volume T := (ball_mass_pos (E:=EuclideanSpace ℝ (Fin n)) 1 zero_lt_one).trans_le (measure_mono h₁)
   have hfin : volume T < ⊤ := hc.measure_lt_top
   refine ⟨e,T,he,rfl,hc,⟨h₁,h₂⟩,⟨hpos,hfin⟩,shallow_symmetric s e,shallow_star s e,
-    shallow_centroid s e,⟨shallowRadius s e,shallow_radius_continuous s e he,
+    shallow_centroid s e,⟨shallowRadius s e,shallow_radius_continuous s e he,shallow_radius_lipschitz hs.le hs' e he,
       shallow_radius_pos s e he,shallow_radial hs.le e he⟩,?_,?_,?_⟩
   · intro D hD
     apply transport_shallow_distance s (c*s) J v _ hD
