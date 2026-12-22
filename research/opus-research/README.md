@@ -30,6 +30,8 @@ AI-generated research drafts. None has been peer reviewed. Each folder holds a
 | [riesz](riesz/PROOF.md) | Which convex bodies admit a Riesz basis of exponentials | Partial. Other people settled the disk, balls, smooth bodies and triangles (Ortega-Cerdà, arXiv:2609.18426; Wan, arXiv:2609.16674) and the necessary condition for all convex bodies (Chen–Zheng, arXiv:2612.33279). Ours: a sufficient condition for centrally symmetric polytopes with centrally symmetric facets whose facet translation vectors generate a group of rank at most d+1; new only from dimension four up. Independent internal review in progress. |
 | bangplank | Bang's affine plank conjecture | Nothing from us: the agent found it was proved by others in December 2026 (contribution of A. Balitskiy and D. Krachun, hexagonmath.org/2612.01526) and stopped. |
 | [hutchmunch2](hutchmunch2/PROOF.md) | Hutchcroft–Münch conjecture (second attempt) | Partial; the statement for every vertex stays open. Proposed proofs that the diffusive bound holds for an average vertex of every finite graph with nonnegative Ollivier curvature (triangles allowed), and at every vertex of a transitive graph with explicit constants. Independent internal review in progress. |
+| [congruentproj](congruentproj/PROOF.md) | Gardner's Problem 3.2, direct version: if all 2-dimensional projections of two convex bodies are directly congruent, are the bodies translates of each other up to reflection in the origin? | **Claimed full solution (yes), not yet refereed.** Stated for arbitrary convex bodies in dimension n ≥ 3. Written quickly and only self-checked; treat as unverified until the independent internal review finishes. |
+| [thomas2](thomas2/PROOF.md) | Thomas's conjecture, linear route (finite length of permutation modules, after a question of Evans) | Partial; Thomas's conjecture is not solved. Proposed theorem: if a group contains an extremely amenable oligomorphic group whose point stabilisers have infinite primitive orbits, then every permutation module F[M^k] has finite length; said to cover free amalgamation classes of any arity, homogeneous partial orders and tournaments. Independent internal review in progress. |
 
 ## Credits: what is not ours
 
@@ -68,3 +70,11 @@ results below also rest directly on earlier work:
   proved doubling for transitive graphs without explicit constants. Polynomial growth and the cases with few triangles
   are due to the authors of arXiv:2612.08697, arXiv:2612.15157 and arXiv:2612.20944; the Bakry–Émery version was settled in
   arXiv:2607.15522.
+- **congruentproj**: the problem is R. J. Gardner's (Geometric Tomography, Problem 3.2, and his 2026 update). Earlier results
+  it builds on or extends: Golubyatnikov; Myroshnychenko (2016, the case with no symmetric projections);
+  Myroshnychenko–Ryabogin (polytopes); Ryabogin; Zhang (counterexamples when reflections are allowed);
+  Myroshnychenko–Ryabogin–Saroglou ([arXiv:2609.27192](https://arxiv.org/abs/2609.27192)).
+- **thomas2**: the question is D. Evans's ([arXiv:2603.29606](https://arxiv.org/abs/2603.29606), Question 1.2); the case of
+  binary free amalgamation classes with a generic order is due to Yang, Bojańczyk and Klin
+  ([arXiv:2605.21681](https://arxiv.org/abs/2605.21681)); the Ramsey theorems used for the examples are cited, not reproved
+  (Hubička–Nešetřil, [arXiv:1705.02379](https://arxiv.org/abs/1705.02379), and classical results).

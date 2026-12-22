@@ -1,4 +1,4 @@
-"""Exact symbolic checks of the identities used in PROOF.md (sections 2, 4, 5).
+"""Exact symbolic checks of the identities used in PROOF.md (sections 1, 3, 4).
 Coordinates: u=u(th,ph) on S^2, frame e1=d_th u, e2=d_ph u/sin th.  A weight-m quantity h(th,ph) has
  D_{+-} h = h_th +- (i/sin th) h_ph +- m cot(th) h ;   D_+ has weight m-1, D_- has weight m+1."""
 import sympy as sp
