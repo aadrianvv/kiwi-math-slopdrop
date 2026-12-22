@@ -193,3 +193,45 @@ nonempty closed convex values. A selection f of it satisfies ‖f‖ ≥ 1/√2 
 3. The reading of "finite deficiency": the deficiency may depend on x. If one insists on deficiency ≥ 1, use the Corollary.
 
 `check.py` in this folder tests the formulas numerically for Y = l_2. It is a sanity check, not part of the proof.
+
+---
+
+## Remarks added after the review, including a priority question
+
+An independent AI referee rederived every step and found no mathematical error ([report](../michael-review/REPORT.md)):
+Theorem A, its Corollary, the extension to every separable Y, Theorem B and Proposition C are all judged **correct**. The
+coordinating session also rederived Theorem A (both halves) and found no error. This is not human peer review. The
+following is part of this document.
+
+**Exactly what is answered.** Read the verdict as: **finite deficiency, allowed to vary with x: NO** (Theorem A). The
+printed question says "each φ(x) a linear subspace of deficiency one (or of finite deficiency)"; read literally this lets
+the deficiency depend on x, and Theorem A answers that parenthetical clause. It does **not** touch the main clause
+(deficiency one) or any fixed finite deficiency: for one fixed finite deficiency and separable Y the answer is YES
+(Theorem B), which goes against Michael's conjecture of a negative answer; for nonseparable Y the deficiency-one clause
+is **open**.
+
+**Context in Michael's chapter.** Remark 3.6 there gives nowhere-zero selections when dim X < ∞, and Gutev's Corollary
+6.18 does so for paracompact C-spaces, so no finite-dimensional base can give a counterexample (the obvious attempt,
+φ(x) = x^⊥ on the sphere of a finite-dimensional ball and Y inside, has the constant selection e_{N+1}). Remark 3.7 there
+records that nowhere-zero selections were already known to fail for fields of **infinite-dimensional** closed subspaces
+(Dranishnikov 1988; Toruńczyk–West), and lists finite deficiency as open. What Theorem A adds is finite deficiency.
+
+**A printed sentence that must be resolved before novelty is claimed.** D. Repovš and P. V. Semenov, *Continuous
+Selections of Multivalued Mappings* (Kluwer, 1998), p. 208, say: "Michael posed a problem in [275] of 0-avoiding
+selection of a lower semicontinuous mapping F: X → Y with values being finite codimension subspaces of Y. Dranišnikov
+[105] gave a counterexample (see Applications, §5.5)." Here [105] is A. N. Dranishnikov, *A fibration that does not
+accept two disjoint many-valued sections*, Topology Appl. 35 (1990), 71–73. Taken literally this is prior art for
+Theorem A. The referee believes it is a misstatement ("infinite-dimensional" became "finite codimension"), because:
+§5.5 of the book contains only a theorem on disjoint selections, with no finite-codimension subspaces; Michael's Remark
+3.7 credits Dranishnikov's example only with the infinite-dimensional case and lists finite deficiency as open in the
+same chapter; Gutev (2020) cites both Dranishnikov papers and still lists the question as open; the zbMATH review of
+[105] (Zbl 0715.54006) mentions no linear subspaces; and for a fixed finite codimension and separable Y the printed
+claim would contradict Theorem B. **Neither the referee nor the coordinating session could read [105]** (the
+publisher's page refused access). Someone with library access should read its three pages. Until then this result is
+"correct, novelty unconfirmed". The lines "No earlier solution found" and "Not read: Repovš–Semenov's book" in
+STATUS.md are superseded by this paragraph.
+
+**Not checked by the referee:** the originals of Dranishnikov 1988 and 1990, Toruńczyk–West 1989 and Michael 1988;
+Dobrowolski–van Mill; the 2002 Repovš–Semenov survey; MathSciNet; the proofs of the cited standard theorems (Michael's
+selection theorem, Markushevich bases) and of Gutev's Corollary 6.18; the sketches in STATUS.md. Theorem B was not found
+in print either, but its proof uses only standard tools, so a specialist should be asked.

@@ -8,7 +8,7 @@ rng=np.random.default_rng(seed)
 P3=np.pi/3; s0=.5*np.arcsin(1/3); s1=np.sqrt(2)/8
 x_=lambda p:3*np.tan(p/2)**2
 S=lambda p:p-4/3*np.arccos(np.sqrt(np.cos(p)))
-def s_of(p,w): return .5*np.arcsin(np.sin(w)*np.tan(p/2)**2)
+def s_of(p,w): return .5*np.arcsin(np.clip(np.sin(w)*np.tan(p/2)**2,-1,1))
 def F(p,w): return 2*np.arctan(np.sqrt(np.tan(w/2)*np.tan(s_of(p,w))))
 def Rot(ax,t):
     a=ax/np.linalg.norm(ax); K=np.array([[0,-a[2],a[1]],[a[2],0,-a[0]],[-a[1],a[0],0]]); return np.eye(3)+np.sin(t)*K+(1-np.cos(t))*K@K
@@ -23,20 +23,31 @@ def chain(ph,w):
     return fr,np.array(o),(m,d)
 def closure(ph,w):
     fr,o,(m,d)=chain(ph,w); return np.concatenate([m-fr[0][0],d+fr[0][1]])
-def sample(n,w):
+def sample(n,w,near=False):
     for _ in range(200):
         a=rng.choice([.3,.6,1.5,6]); p=rng.dirichlet(np.ones(n)*a)*np.pi
+        if near:                                     # near the regular triangle, arbitrary gap parities
+            mu=10**rng.uniform(-3,-.15); p=rng.dirichlet(np.ones(n)*.5)*mu; i=rng.choice(n,3,replace=False)
+            p[i]=P3-rng.dirichlet(np.ones(3)*3)*mu
         if p.max()>1.2: continue
         r=least_squares(lambda q:closure(q,w),p,xtol=1e-15,ftol=1e-15,gtol=1e-15)
         if np.abs(r.fun).max()<1e-12 and r.x.min()>1e-5 and r.x.max()<1.5: return r.x
     return None
+def Wbound(ph):
+    """the explicit bound W of Lemma 11 (even gaps)"""
+    f=np.sort(ph)[::-1]; mu=f[3:].sum(); f=f[:3]; x=x_(f); m=min(f[2],mu); r=x_(m)/m
+    th=r*mu*(1+mu/2); e=mu*(2*r+x[1]+r*mu); tau=mu*(2*r+x[2]+r*mu); h=lambda c,t:c*c+2*c*t+4/3*t*t
+    pr=[(0,1),(0,2),(1,2)]
+    big=sum(f[i]*f[j]*(x[i]-x[j])**2 for i,j in pr)+2*e*max(f[i]*f[j]*(x[i]-x[j]) for i,j in pr)+f[0]*f[1]*e*e
+    g=[f[0]*h(x[0],th)+f[1]*h(x[1],th)+f[2]*h(2*x[1]-x[2],tau), f[0]*h(x[0],tau)+f[1]*h(x[1],th)+f[2]*h(x[2],th), f[0]*h(x[0],th)+f[1]*h(x[1],tau)+f[2]*h(x[2],th)]
+    return big+mu*max(g)+2*mu**2*th**2+4/3*mu**2*(x[0]+th)**2
 worst={}
 def rec(k,v): worst[k]=max(worst.get(k,-9e9),v)
 cnt=0; parity={"even":0,"bad":0}
 for w in (.05,.4,.9,1.3,1.5,1.5705):
   for n in (5,7,9):
-    for _ in range(NP):
-        ph=sample(n,w)
+    for it in range(2*NP):
+        ph=sample(n,w,it>=NP)
         if ph is None: continue
         cnt+=1; fr,o,_e=chain(ph,w); s=s_of(ph,w); Phi=ph.sum(); E=Phi-np.pi
         # vertices: chord j has v at signed offset -(-1)^j w/2 , foot t at +(-1)^j w/2
@@ -87,6 +98,7 @@ for w in (.05,.4,.9,1.3,1.5,1.5705):
         rec("closure - tan^2R sum s",abs(z)-np.tan(R)**2*s.sum())
         rec("E / sum S (must be <1)",E/S(np.minimum(ph,P3)).sum())
         top=np.sort(np.argsort(-ph)[:3]); g=[(top[1]-top[0]-1)%2,(top[2]-top[1]-1)%2,(n-top[2]+top[0]-1)%2]
+        if sum(g)==0: rec("Lemma 11: (sum phi phi d^2)/(s1^2 W) (<=1)",V2/s1**2/Wbound(ph))
         if X>=2.12: parity["even" if sum(g)==0 else "bad"]+=1
 print("polygons tested:",cnt,"  gap parity when X>=2.12:",parity)
 for k,vv in worst.items(): print(f"  max of {k:45s} {vv: .3e}")

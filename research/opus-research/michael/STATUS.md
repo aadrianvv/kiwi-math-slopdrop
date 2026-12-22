@@ -7,7 +7,7 @@ nonseparable Y OPEN here, except for Proposition C (Hilbert Y, separable metriza
 
 ## Literature search (22 December 2026)
 
-No earlier solution found. An empty result is weak evidence.
+No earlier solution found by the author's search, **but see the priority question raised by the referee** (a sentence in Repovš–Semenov's 1998 book crediting Dranishnikov with a counterexample; discussed in the last section of `PROOF.md`). An empty result is weak evidence.
 
 * Read: Michael's chapter; the passage around Question 32 in Gutev's survey.
 * Text-searched for "deficien", "avoid", "finite codim": *Open Problems in Topology II* (Pearl, 2007). Nothing on Problem 395.
