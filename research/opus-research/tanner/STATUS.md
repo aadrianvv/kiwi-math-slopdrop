@@ -1,28 +1,47 @@
-# Tanner's Conjecture 1 (equal intersection volume): STATUS (work in progress)
+# Tanner's Conjecture 1: status
 
-AI-generated research draft, not peer reviewed. **Verdict so far: NOT SOLVED (work started 2026-12-22).**
+*AI-generated research draft, not peer reviewed.*
 
-Source: R. M. Tanner, Pacific J. Math. 52 (1974), p. 615, <https://msp.org/pjm/1974/52-2/pjm-v52-n2-p31-p.pdf#page=6>.
-S arbitrary simplex, S^ regular simplex centred at the origin, s(r) = mu_{n-1}{X in S : |X| = r}, s^ likewise.
+Source: R. M. Tanner, Pacific J. Math. 52 (1974), p. 615, Conjecture 1,
+<https://msp.org/pjm/1974/52-2/pjm-v52-n2-p31-p.pdf#page=6> (exact wording quoted in PROOF.md, Section 0).
 
-- Conjecture 1. If int_0^{r0} s^(r) dr = int_0^{r0} s(r) dr then s^(r0) <= s(r0).
-- Conjecture 2 (both simplices formed by hyperplanes all at the same distance d from the origin): s^(r) <= s(r) for all r.
+**Verdict: PARTIAL. n = 3 is proved for every scale (PROOF.md + verify_d3.py, computer-assisted). For n >= 4 the range
+1/n < b/r0 < sqrt((n-1)/(2n)) of the inradius b of the regular simplex is still open.**
+The case n = 2, and n >= 4 with b/r0 >= sqrt((n-1)/(2n)), are in the earlier note
+`research/major-open-problems-2026-12-16/geometry/tanner-equal-intersection-shell-caps.md`. Its statement matches the printed
+conjecture. Its Section 3 was rechecked and re-proved for n = 3 in PROOF.md, Section 7. The planar section was read but not refereed.
 
-Conjecture 2 is proved in arXiv:2612.06442 (Jin, Li, Tan, Wang, Cor. 4.5), which says explicitly that Conjecture 1 is different.
-No proof of Conjecture 1 found so far.
+## Literature (searched 2026-12-22)
+- arXiv:2612.06442v2 (Jin, Li, Tan, Wang; spherical cap conjecture): Cor. 4.5 proves Conjecture 2 in all dimensions and says that
+  Conjecture 1 "instead matches the volumes cut out by a ball, allowing the regular simplex to have a different inradius".
+- arXiv:2607.14087v4 (Mulgund; weak simplex conjecture): cites Tanner, does not treat Conjecture 1.
+- Web searches for Tanner's Conjecture 1 with 2026 / Zenodo / hexagonmath / tetrahedron: nothing found. The hexagonmath.org front page and
+  two Zenodo record searches (2026-12-22) showed nothing on this question. No systematic citation index was available.
 
-## Progress log
-- Numerics (d=3): no counterexample; constrained minimisation always returns the regular tetrahedron.
-- Strategy for d=3 (looks closed on paper, being checked): Lagrangian J = s - kappa v, kappa = kappa(b0) from the regular simplex.
-  Decompose J over the cones on the 4 facets: J = sum_i int_{Delta_i} G_{b_i}, G=-kappa R^3/3 (R=b/cos phi<1), 1-kappa/3 (R>=1).
-  Cell claim: int_Delta (lambda - G_b) <= value at the regular face, for EVERY spherical triangle Delta and every b (numerically true).
-  Reduction to right triangles with leg h, angle alpha: function Phi(b,h,alpha); convex duality in the multiplier tau of alpha;
-  uniqueness of the critical regular triangle becomes monotonicity in beta of
-  c^2 = (q^2/3)[tan^2 b (1-k/kappa)+4 sin^2 b k/kappa], k(b)=2(pi/3-b)/(pi/3-b+sin b cos b), q=1-k sin^2 b/3.
-  Case 0 not in P: use the nearest point z of P to 0 as centre, only <=3 cells occur; needs a separate inequality (kappa,t).
-- d>=4: idea = reflection/Borell-Brascamp-Lieb proof of arXiv:2612.06442; for unequal offsets the chart stays convex (Lorentzian form),
-  stationarity gives rank-one ridge matrix with weight 1-kappa(1-|x|^2)/2, but this weight has the wrong monotonicity for BBL.
-- d=3 proof found on paper (being certified/written): for fixed b a maximising triangle Delta has every edge containing its full chord of the cap
-  (first variation: int_edge g(p) p dt = 0 and one sign change is impossible), hence circumcentre u; the edge equation at fixed circumradius has
-  one solution when kappa<=2 (identity r-(1-kappa/3)^2 >= (kappa/3)(1-y)^2(2-(kappa/3)(1+2y))), so Delta is regular; kappa in (2,3) by crude bounds;
-  then the 2-variable maximum over (b,h) has a unique critical point (1-D monotonicity). Remaining computations are 1-D/2-D interval checks.
+## Method for n = 3
+Lagrangian J = s - kappa v; J splits over the cones on the facets; each cell integral is bounded by the regular one ("Cell Theorem"),
+with the plane distance b and the spherical triangle completely free. See PROOF.md.
+
+## What was tried for n >= 4 (for a successor)
+1. **Numerics, n = 4.** Smoothed minimisation of J on 32768 quasi-random directions, b0 = 0.304, 0.395, 0.486, 0.576: every good minimum
+   is regular up to noise (about 3e-4). No counterexample. The analogue of the Cell Theorem (a spherical 3-simplex and a free plane) was tested at
+   b0 = 0.3, 0.4, 0.5, 0.58 (4 starts each) and also appears true up to noise. It is nearly tight against near-hemispherical cells when
+   b0 is near 1/4.
+2. **Route that looks feasible for n = 4.** Decompose once more: Delta in S^3 is a union of cones from u over its 4 facets, so its cell integral is
+   a sum over 4 spherical triangles in the link S^2 of the radial functions Gamma_b(phi), tan(phi) = tan(h)/cos(psi). With one multiplier for
+   each angle sum this becomes an inequality for a function of (b,h,h',alpha). The sign-change argument of Lemma 3 still applies when
+   Gamma_b(h) exceeds the multiplier. Missing: the case of three sign regions (-,+,-), and uniqueness of the critical point in (b,h,h').
+   For large b0 the multiplier lambda is clearly negative (about -0.09 at b0 = 0.58), so hypothesis (4.1) fails for small b.
+3. **Reflection / Borell-Brascamp-Lieb proof of arXiv:2612.06442 with unequal offsets.** What works: for two facets with a common ridge,
+   the reflection in the bisector through the ridge moves every wall and also the ball by amounts proportional to the distance s to the ridge,
+   and in the chart x/s the ball condition is a Lorentzian quadratic form, so the interpolation stays convex. The first-order conditions
+   for J give a matrix W_ij = int_{ridge ij} phi / sin(angle), phi = 1 - (kappa/2)(1-|x|^2), with U W = 0, hence of rank <= 1 for n+1 facets.
+   Obstruction: the critical BBL inequality needs a density phi with phi^{-1/(n-1)} convex and decreasing as a function of
+   sqrt(1-|x|^2) (powers (1-|x|^2)^p, p >= 0, are fine). Here phi decreases in 1-|x|^2 and at the packing threshold is <= 0 at the facet
+   centres for n >= 3. The volume term enters with the wrong sign: J asks for a lower bound on s and an upper bound on v at once.
+4. Equal offsets alone do not follow from Conjecture 2: s_P(r) >= s_{T_a}(r) for all r compares with a regular simplex of smaller volume.
+
+## Files
+- PROOF.md: complete proof for n = 3.
+- verify_d3.py: ball-arithmetic check of (V1)-(V5), about 2 s:
+  `/path/to/python-with-python-flint verify_d3.py`; expected: five lines ending in True, worst ratio in (V4) 0.9775.
