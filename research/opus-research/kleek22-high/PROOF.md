@@ -253,7 +253,23 @@ Exact-arithmetic tests (sample tests, not part of the proof; Python 3 with numpy
 
 Results of the runs made (no failure in any of them):
 
-TESTTABLE
+| command | n, N, d | configurations | type I | type II$_2$ | uses of Section 6 (support n) | checks of Lemma 4 |
+|---|---|---|---|---|---|---|
+| `check_charts.py 3 2 0 1500 11` | 3, 8, 6 | 1500 | 1498 | 2 | 2 | 692 |
+| `check_charts.py 3 2 0 1500 12 x` | 3, 8, 6 | 1500 | 1445 | 55 | 65 | 2775 |
+| `check_charts.py 3 2 2 200 13` | 3, 10, 8 | 200 | 200 | 0 | – | – |
+| `check_charts.py 3 3 0 200 14 x` | 3, 12, 9 | 200 | 197 | 3 | 5 | 316 |
+| `check_charts.py 3 4 1 60 15` | 3, 17, 13 | 60 | 60 | 0 | – | – |
+| `check_charts.py 4 2 0 100 16 x` | 4, 10, 8 | 100 | 100 | 0 | 1 | 395 |
+| `check_charts.py 4 2 0 60 16` | 4, 10, 8 | 60 | 60 | 0 | 0 | 39 |
+| `check_charts.py 5 2 0 12 17 x` | 5, 12, 10 | 12 | 12 | 0 | 0 | 92 |
+| `check_charts.py 5 2 0 8 18` | 5, 12, 10 | 8 | 8 | 0 | 0 | 12 |
+| `check_charts.py 2 3 0 300 19 x` | 2, 9, 6 | 300 | 300 | 0 | 28 | 172 |
+
+`check_gluing.py 8 5 1` prints `d=6: 13 blocks (8 with cone, 5 of product type), 794 block vertices, all containments exact, rounds 6`, and
+`check_gluing.py 6 4 2` prints the same kind of line with 10 blocks and 532 vertices.
+
+The tests for $n=5$ are few and never reached the case of Section 6; gluing of two *different* product types ($n\ge4$) was not tested by computer. No independent referee has checked this text yet.
 
 ## 11. Literature (December 2026)
 

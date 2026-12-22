@@ -359,3 +359,28 @@ Theorem 1 does not depend on sections 3–7. Theorem 5 depends on Theorems 3, 4 
 - *Uniformity in k at p = 1:* where a weight vanishes each summand can contribute up to about ½, so the argument of Theorem 2 stops at k(1−p/2) ≤ 1.
 - A matrix version of Lemma 2 (semidefinite complementarity, no group) would remove the parity condition, but the analogue of Lemma 3 is false there: it uses that all points have the same total weight in each coordinate.
 - Adding one summand at a time to an equilateral set of the sum of the others was not carried out: the solutions of Lemma 1 have fixed radii, and we found no free parameter that survives for unbalanced sizes.
+
+---
+
+## Remarks added after the review
+
+An independent AI referee rederived every step and reports ([report](../pettysum-l1-review/REPORT.md)): Theorem 1
+(p < 2; p ≥ 2; p = ∞) correct; Theorem 2 correct; Theorems 3–5 correct (every step of Sections 3–6 rederived by hand, no
+gap); Computation 6 correct in method, scripts read in full and partly rerun. This is not human peer review.
+
+1. **Flagged steps.** Lemma 3 is complete, including where the maximum is attained; the Brouwer map of Lemma 2 is
+   continuous at V_j = 0; the partition parity, a_j = 1, empty S_j and two odd entries all work. In Section 3 the
+   constant C₁ does not depend on R, and the margin 1/24 is a fixed number that R is chosen against. (H4) holds. In
+   5.2(iii) the proof needs only a positive lower bound independent of n, and the limit ½ is also proved; an exact
+   block reduction gives smallest eigenvalues 0.411 (n = 801), 0.472 (10⁴), 0.496 (10⁶).
+2. **Numerics (referee's code).** 246 cases of (a, b, p), some with k ≥ 3; the largest |distance − 1| is 1.3·10⁻¹⁵.
+   Agreement with [pettysum](../pettysum/PROOF.md) at p = 1 by a disjoint method.
+3. **Documentation fix for Computation 6.** The triples (9,9,11) and (11,21,21) fail in `certify_triples.log` and are
+   absent from `certify_general.log`, because `certify_general.py` silently skips triples that the first method
+   certifies on a second try. The referee certified both; the script should log them.
+4. **Suggestion.** Newton's method started from the Lemma 6 configuration reached d+1 points for 4 of the 15 open
+   triples (floating point only); the same start could feed the Krawczyk test.
+5. **Priority.** Neither Theorem 1 (p < 2, or p > 4) nor Theorem 2 was found in the literature. A. Lin
+   (arXiv:1811.04783), p = 1 only, proves a = 1; a = b; b ≡ 0, 1, a mod (a+1); b ≥ a² + a; a ≤ 27 and some further
+   pairs; the first pairs open there are (28,40) and (29,39). L. Chalmers (Zenodo 23565543) contains 2 ≤ p ≤ 4.
+   Not searched: MathSciNet, Google Scholar; one preprint page was blocked.

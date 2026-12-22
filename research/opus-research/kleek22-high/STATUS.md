@@ -1,20 +1,18 @@
-# STATUS (in progress): Klee K22, sections of dimension n >= 3
+# Status: Klee K22, affine case, n >= 3 (slug kleek22-high)
 
-*AI-generated research draft, not peer reviewed.*
+*AI-generated research draft, not peer reviewed.* Source and full proof: [PROOF.md](PROOF.md).
 
-Target: A^f(n,r) = ceil(n(r+1)/(n+1)) =: N - k, where N=r+1, k=floor(N/(n+1)).
+**Verdict: PARTIAL** (written, tested on samples, not yet refereed independently).
 
-Working reformulation (N polar points u_i in K^n, hat u=(1,u), e=(1,0)): a chart is a real configuration omega_1..omega_N in R^k and f in R^k;
-it covers U if sum lambda_i omega_i (x) hat u_i = f (x) e has a positive FINITE solution. Key simplification over kleek22: the signs of omega_i are free,
-so positivity costs nothing; only finiteness of |lambda_i| matters. Hence no "hexagon lemma" with 0 in a triangle is needed.
+* Proved: A^f(n,r) = xi^{a,f}(n,r) = ceil(n(r+1)/(n+1)) for all r if n <= 6, and for every n unless r+1 = k(n+1) with 2 <= k < (n-2)/2.
+* In those exceptional cases (first one: n = 7, r = 15) the value is kn or kn+1.
+* Open: Claim G in PROOF.md section 8, which would remove the exceptions. No counterexample in random tests (n = 2, 3, 4).
+* Not solved: the similarity version S^f(2,r); only Klee's bounds and the parameter count are recorded.
+* Literature: no earlier determination found; Lindenstrauss 1966, Davis 1953, Shephard 1964 and Melzak 1959 not read, so priority is provisional.
 
-* k=1 trivial; (n+1) not dividing N: remove (n+1)-tuples outside a basis of positions (easy).
-* N = k(n+1): exchange argument (maximise |det C| over partitions B|C with B a basis of positions; shortest cycle) gives a finite relation. 
-* Remaining care: gluing needs a full-dimensional recession cone (or product type charts).
+Dead ends: (1) attaching the last block by a generic relation gives infinite weights when the standard parts of W do not contain two disjoint
+bases. (2) If e lies in the cone of B minus the pivot, no choice of h for the same partition gives a full-dimensional recession cone.
+(3) Moving the polar base point does not help: "a positive combination of at most n slacks is constant" does not depend on it.
+(4) Comparing coordinates as in section 6 fails for supports smaller than n, because the new point may enter with coefficient 0.
 
-## Update 2
-* Literature: no determination for n>=3 found (OpenAlex citing works, Crossref, zbMATH, arXiv, Zenodo, hexagonmath, web).
-* Expected theorem: formula holds for all (n,r) except possibly N=k(n+1), n>=5, 2<=k<n/2, where the value is kn or kn+1.
-  Gluing uses two chart types: (I) full recession cone; (II) product Delta^{m-1} x cone, m=2..n (needs n(n-1)/2+1 <= kn).
-* Open "Claim G" that would remove the exception: there is always a robust M (n points, positions independent, relation of the other n+2 points
-  heavy outside span M) with e not in cone(M). Random exact tests: no counterexample.
+Files: PROOF.md, check_charts.py, check_gluing.py.

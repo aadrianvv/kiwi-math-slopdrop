@@ -308,3 +308,28 @@ until it reports, treat the result as "one referee found no gap", not as settled
    s = 7 for one matrix); one sign change of a difference of solutions near the artificial far end is attributed to
    truncation.
 6. **Not reached:** the IOS Press page of the 2004 paper beyond what is quoted, and the Springer chapter.
+
+## Remarks added after the second review
+
+A second independent AI referee, working without the first report, rederived or checked every numbered statement and
+found **no mathematical gap** ([report](../mazya-riccati-review2/REPORT.md)). It read the first report only afterwards
+and disagrees with it nowhere. Neither pass is human peer review; a specialist in elliptic PDE should read the proof.
+
+1. **Correction (wording, R1).** Section 0 says the profile φ "depends only on A(O)". It also depends on the tangent
+   direction of the boundary at O. The exponent κ does not: it depends only on the eigenvalues of A(O) (checked by
+   shooting for five orientations each of two matrices).
+2. **Class of solutions (R4).** The theorem is for u ∈ C²(Ω) ∩ C(Ω̄ ∖ {O}), an interpretation of the printed problem;
+   it should not be quoted for weak W^{1,2} solutions.
+3. **Points attacked hardest, all of which hold.** Positivity uses the bounded superharmonic function min(e^{μu}, 1)
+   and so needs no control near O; growth like r^{−ε} is excluded by |∇u| ≤ C/dist, which holds with no size
+   hypothesis. In Lemmas 4 and 5A, L₀Y^{−1/2} = −¼Y^{−5/2} < 0. In Proposition 6.5 the edge barrier forces the
+   supremum into the middle angles and the "regular" profile is excluded by monotonicity. Lemma 7 never uses the
+   expansion inside the boundary layers. Existence for every real C, including C → −∞, follows from the
+   parametrisation by u(p) = t > 0 and the two-sided bound (8.1).
+4. **Edits suggested (not made here).** Write out the third case of 6.6 (text in the report); state the corner-point
+   comparison in Lemma 4.
+5. **Tests.** No estimate is violated by the explicit isotropic family for a from 10⁻⁶ to 10³, including in the
+   boundary layers. Half-strip PDE runs (constant diagonal and rotated variable coefficients) show convergence of the
+   profile and agreement of solutions with matched constants; "difference tends to a constant" is only a trend for the
+   small solution, and large constants were not tested.
+6. **Still open for novelty:** the announcements of Maz'ya (1975) and Maz'ya–Plamenevskiĭ (1982), not found.

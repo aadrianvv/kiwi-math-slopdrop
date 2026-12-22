@@ -1,0 +1,13 @@
+omega/pi   m   delta   s1   s2   zeta=theta-y on the left and right pieces
+0.65 0.20 0.05 [1.470747298239167] [68.84084384693706] left min/max-pi/2: 0.0000 -6.0e-12 end -6.0e-12 right min -0.0000 end -1.8e-10
+0.75 0.20 0.05 [1.0367217305252998] [68.84084384693722] left min/max-pi/2: 0.0000 -1.1e-13 end -1.1e-13 right min -0.0000 end -3.1e-10
+1.00 0.20 0.10 [0.8876463465063811] [32.142165236073204] left min/max-pi/2: -0.0081 4.6e-14 end 4.6e-14 right min -0.0000 end -1.8e-10
+1.40 0.10 0.05 [0.8465863841144956] [79.8585980587578] left min/max-pi/2: -0.4996 1.1e-12 end 1.1e-12 right min -0.0000 end -4.4e-10
+1.60 0.05 0.05 [0.7885193773487776] [107.49688124985002] left min/max-pi/2: -0.4504 -3.6e-14 end -3.6e-14 right min 0.0000 end 2.5e-11
+2.00 0.05 0.05 [0.5856455951464652] [107.49688124985026] left min/max-pi/2: 0.0000 -1.2e-14 end -1.2e-14 right min 0.0000 end 1.7e-11
+2.00 0.05 0.02 [0.5857309167925429] [240.66928078337583] left min/max-pi/2: -0.0005 8.1e-13 end 8.1e-13 right min -0.0000 end -1.4e-09
+t=   100 eps=1.00e-03 sigma=4.18576 max(R)/eps=-0.274 max(E)/|eps'|=0.00 min E=-0.813
+t=   300 eps=1.92e-04 sigma=4.22593 max(R)/eps=-0.744 max(E)/|eps'|=0.00 min E=-0.619
+t=  1000 eps=3.16e-05 sigma=4.23420 max(R)/eps=-0.922 max(E)/|eps'|=0.00 min E=-0.458
+t=  3000 eps=6.09e-06 sigma=4.23552 max(R)/eps=-0.974 max(E)/|eps'|=0.00 min E=-0.348
+t= 10000 eps=1.00e-06 sigma=4.23579 max(R)/eps=-0.992 max(E)/|eps'|=0.00 min E=-0.258
