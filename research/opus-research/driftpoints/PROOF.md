@@ -381,3 +381,25 @@ But the left side is infinite by hypothesis. So no probability μ on any K has f
 5. `peano_check.py` is only a floating-point sanity check of the curve in 2.2 and of the exponent count in 2.5; the proof does not depend on it.
 6. Literature: Peres–Sousi, arXiv:1010.2987; Khoshnevisan–Xiao, arXiv:0706.4164; Erraoui–Hakiki, arXiv:2306.10922 (one-parameter hitting); Antunović–Peres–Vermesi, arXiv:1003.0228 (Hilbert-curve drifts hitting points);
    Le Gall, *Sur les fonctions polaires pour le mouvement brownien*, Sém. Prob. XXII (1988). Web searches found no published modulus test for double points in R⁴; the searches were not exhaustive.
+
+## Remarks added after the review
+
+An independent AI referee rederived every step of both parts (Lemmas 2–10, Proposition 11, the order of the constants),
+read the cited sources, recomputed the one-arm cost with its own code, and found no gap in (A) or in (B)
+([report](../driftpoints-review/REPORT.md)). Its remarks, which are part of this document:
+
+- **Scope.** This is a sharp modulus test (critical exponent 1/5, with 1/5 itself harmless). It is not a solution of
+  Mörters–Peres Open Problem 1(d) as printed, which asks to characterise individual drifts f; for that only the
+  essentially known energy criterion of Section 1 is given.
+- **To cite.** X. Peng, hexagonmath.org/2612.03404 (December 2026), proves a two-sided graph-capacity estimate that allows
+  arbitrary drifts and mentions double points; it essentially contains the energy criterion of Section 1. The referee
+  found no modulus test and no analogue of (A) or (B) there. This note does not use that preprint. No earlier modulus
+  test for double points in R⁴ was found (arXiv, web, Hexagon, Zenodo searched; MathSciNet and zbMATH not searched;
+  Mountford 1989 and Graversen 1982 not read).
+- **Possible strengthening, not yet checked by a second reader.** The referee argues (report, Section 4) that both
+  regularity hypotheses in (B) can be dropped, giving an exact dichotomy for every nonincreasing L: monotonicity of ω is
+  avoided by passing through a third time point, and scales where L more than doubles between r₁² and r₀² contribute a
+  convergent amount to Σ L⁻⁵ and can be skipped.
+- The double points in (A) are infinitely many distinct points, not only pairs of times (short argument in the report).
+- The exponent 5 is forced: the lower bound holds for every drift of the given modulus and every measure.
+- Not checked: the proof of the Khoshnevisan–Xiao theorem; (B) has no numerical test.
