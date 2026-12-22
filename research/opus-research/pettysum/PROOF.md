@@ -245,3 +245,31 @@ dimension five*, [arXiv:2610.39967](https://arxiv.org/abs/2610.39967) (n = 5, an
 2 ≤ p ≤ 4 (known only from search snippets; the download failed); Zenodo notes on Kusner's conjecture in ℓ_1^5, ℓ_1^6, ℓ_1^7 (titles only).
 None was found to treat E^a ⊕_1 E^b for all a, b. The spaces here embed in L_1, not in L_p with p ≥ 2, so the L_p manuscript, as described, does not
 cover them. This is a provisional priority check.
+
+## Remarks added after the review
+
+An independent AI referee rederived every step and found no gap and no false step
+([report](../pettysum-review/REPORT.md)). This is not human peer review. What it did, and its remarks, which are part of this
+document:
+
+- **Statement.** The quotations match Swanepoel's survey (arXiv:1702.00066) and Lin's paper (arXiv:1811.04783). Lin has
+  a ≤ 27, b = a, b ≡ 0, 1, a mod (a+1), b ≥ a²+a, and every pair satisfying his inequality; the theorem here is exactly the
+  question left open.
+- **Certified blocks.** The certificate in `verify_blocks.py` uses ball arithmetic throughout (Newton's method only picks
+  the midpoint). The referee wrote a second certificate from raw coordinates, with different equations
+  (`recertify.py` in the review folder); it certifies the same four solutions. The certified angle θ lies in
+  (0, π/(2m)), which the author's program does not test but the referee checked. Strict Krawczyk containment also gives
+  an invertible preconditioner.
+- **Margins.** The x-radius bound has more room than the text says: 3.287 against 2√2 ≈ 2.828. The remainder constants are
+  4.2875 (4 needed) for c = 2 and 12.31 (5 needed) for c = 3; the unsimplified condition was also checked in ball
+  arithmetic for 3 ≤ c ≤ 400.
+- **Independent assembly.** The referee's own code builds the points in exactly a and b coordinates: 864 pairs with
+  a ≤ 18 and ten larger ones pass, with worst distance error 2.4·10⁻¹⁵ (floating point: evidence, not proof). The integer
+  bookkeeping of the decomposition was run on 172,620 pairs.
+- **To cite in Section 6.** Petty's conjecture in dimension 5: Yang (arXiv:2610.39967) and Chalmers (Zenodo record
+  23683864, with a Lean proof). Subspaces of L_p, 2 ≤ p ≤ 4: Chalmers (Zenodo record 23565543), which cannot apply here
+  because the ℓ₁ sum is not strictly convex. Kusner-type results for ℓ₁ⁿ and ℓ_pⁿ on hexagonmath.org
+  (Chalmers–Ziegler, Swanepoel, Lepsveridze) do not mention this question.
+- **Priority.** No earlier solution was found (web, arXiv, Zenodo, hexagonmath.org; no citing paper of Lin's found
+  through Crossref or Semantic Scholar). Not checked: MathSciNet, zbMATH, Google Scholar, one preprints.org manuscript
+  (page blocked), and the python-flint/Arb library itself.
