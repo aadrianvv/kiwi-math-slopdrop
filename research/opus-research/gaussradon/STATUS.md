@@ -217,9 +217,60 @@ time 443s
    not share a common negative direction (thin versus saturated configurations), so a mixture argument needs
    information on the joint law. For n = d+2 this is supplied by log-concavity of a one-dimensional density.
 
-**Missing step.** For d ≥ 13 and d+4 ≤ n < N(d), and k below about √(dn): q_k² ≥ q_{k−1}q_{k+1} in the regime where
-q_k is small or moderate and not concave.
+## 6a. Follow-up attempts on the open range (d ≥ 13, d+4 ≤ n < N(d))
+
+All statements in this section are floating-point observations for n ≤ 70 (values to about 40 digits from
+`explore/q.py`; no rigorous error control). None of them is used in Theorems A or B.
+Notation: for a positive sequence f and an index k, Λ_k(f) = f(k−1)f(k+1)/f(k)². q(d) means the sequence
+k ↦ q_k(n,d), and v_m means k ↦ v_m(C_{k,n−k}). By (1.1) and Gauss–Bonnet,
+q(d) = 2 Σ_{m ≥ d+2, m ≡ d (2)} v_{m−1} (the "upper tail"). Hence q(d) = q(d+2) + 2v_{d+1}.
+
+**(i) Joint properties of v_{m−1}(k) in (m,k): upper-tail route.**
+* *Holds:* TP2 in (m,k), steps of 2 in m and k < n/2: v_{m+1}(k+1)v_{m−1}(k) ≥ v_{m−1}(k+1)v_{m+1}(k).
+  No failure in any minor tested (2312 at n = 70). Λ_k(v_m) is nonincreasing in m (steps of 2), with
+  0 failures in 51,830 cases. v_{m−1} is log-concave at k for m ≥ about k+1, and not below that.
+* *Insufficient:* TP2 together with termwise log-concavity does **not** make a sum log-concave. Example:
+  a = (0.1,1,10) and b = (0.01,1,100) are log-concave, b/a is increasing, but Λ(a+b) = 3.025. TP2 orders the
+  ratios v(k+1)/v(k) and v(k−1)/v(k) in opposite directions in m. That is the unfavourable direction for
+  Chebyshev's sum inequality, so any proof has to use the size of the log-concavity slack.
+* *False:* the pairwise sufficient condition 2a_kb_k ≥ a_{k−1}b_{k+1} + a_{k+1}b_{k−1} for a = v_{m−1},
+  b = v_{m'−1} with m < m' of the same parity. It fails for 31,788 of 40,460 pairs at n = 70, also inside the open range
+  (n = 30, k = 2: it holds for all pairs only once m, m' ≥ 17). Discrete midpoint joint log-concavity in (m,k) also
+  fails; the first failure is (n; m, m'; k) = (8; 4, 6; 2). (`explore/pair.py`, `explore/t12.py`)
+
+**(ii) Downward induction in d at fixed k.** One has
+(A+B)_k² − (A+B)_{k−1}(A+B)_{k+1} = slack_k(A) + slack_k(B) + X_k(A,B), with
+X_k(A,B) = 2A_kB_k − A_{k−1}B_{k+1} − A_{k+1}B_{k−1}. Everything here is pointwise in k.
+* X_k(q(d+2), 2v_{d+1}) ≥ 0 fails in 16,901 of 50,676 cases (`explore/ind.py`).
+* **Observed covering (no exception for n ≤ 70; `explore/cover.py`).** Every (n,d,k) with 2 ≤ k ≤ n/2 satisfies (H) or (T):
+  (H) every v_{m−1} with m ≤ d, m ≡ d (2), is convex at k, so q(d) is concave at k;
+  (T) for every d' ≥ d with d' ≡ d (2), v_{d'+1} is log-concave at k and X_k(q(d'+2), 2v_{d'+1}) ≥ 0.
+  (T) gives log-concavity of q(d) at k by induction from d' = n−2, n−3 downwards, since q(n−1) = q(n) = 0.
+  So the conjecture would follow from the following **unproved claim T\***: (T) holds whenever (H) fails.
+  Theorem A's Lemmas 1–2 give (H) in many cases. What is missing is a proof of (T), and its cross term
+  involves q itself, so it needs a quantitative invariant on q(d) carried along the induction.
+* Candidate invariants tested and **false**: Λ_k(q(d)) ≤ Λ_k(v_{d−1}) when v_{d−1} is log-concave at k fails 1025 times,
+  first at (n,d,k) = (48,8,5): 0.92054 > 0.91995. Λ_k(v_{d+1}) ≤ Λ_k(q(d)) fails 26,805 times (in the (H)
+  regime) (`explore/sand.py`). The increments q_{k+1} − q_k are positive but not log-concave (9865 failures out of 40,786;
+  `explore/dlc.py`).
+
+**(iii) Unequal variances (idea of a two-point exchange).** The sign-flip inequality
+F(+,+)F(−,−) ≤ F(+,−)F(−,+) (§5) is the conjecture with general weights. Its infinitesimal form,
+∂_1∂_2 log F ≤ 0 everywhere, is false, so the inequality is not an integrated pointwise inequality along coordinate
+lines. No exchange or coupling argument was found. For a fixed realisation, the image of the relevant cone under
+(λ ↦ ⟨z_1,λ⟩, ⟨z_2,λ⟩) is a planar sector. A sector of angle < π that meets the quadrants (+,+) and (−,−)
+also meets (+,−) or (−,+). That is a union bound, not the product inequality needed.
+
+**(iv) A uniform argument for d ≥ d_1.** None found. Both Theorem A and the (T)-route need control of q in the
+middle range 2d ≲ n ≲ 1.45^d. There q is neither concave (§5) nor dominated by one tail term.
+
+**Missing step (precise).** Claim T\* for d ≥ 13 and d+4 ≤ n < N(d). Equivalently, and more directly:
+q_k² ≥ q_{k−1}q_{k+1} at those (n,d,k) where some v_{m−1}, m ≤ d, m ≡ d, is not convex at k.
 
 ## 7. Files
 
-* `STATUS.md` (this file); `verify.py` (Theorem B).
+* `STATUS.md` (this file); `verify.py` (Theorem B, rigorous).
+* `explore/` (floating-point exploration, not rigorous): `q.py N` writes `qN.pkl` with q_k(n,d) for n ≤ N, all d
+  (run `python q.py 70` first, inside `explore/`, about 10 s); `an.py 70` checks log-concavity and ordinary concavity;
+  `cover.py` checks the (H)/(T) covering, with expected output `uncovered (q-cross): 0 []`; `pair.py`, `t12.py`, `ind.py`,
+  `sand.py` and `dlc.py` produce the counts in §6a.
