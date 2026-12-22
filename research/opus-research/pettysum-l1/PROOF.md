@@ -125,12 +125,13 @@ Let 𝓔 be the set of all m ≠ 0 lying in some l-fold sumset lS_j = S_j+…+S_
 
 **Claim.** With positive probability, for all big j, all m ∈ Ĝ∖{0} and all z ∈ Ĝ:
 (Q1) |r_j(m) − p_ja_j| ≤ δ_na_j; (Q2) |(z+𝓔)∩S_j| ≤ δ_na_j; (Q3) |Σ_{x∈S_j}χ_x(g)| ≤ K√(n log n) for all g ≠ 0.
-If all a_j ≥ cn (so that no small j exist and 𝓔 = ∅), (Q1) holds with δ_n = K√(log n/n), K depending also on c.
+If all a_j ≥ cn (so that for large n no small j exist and 𝓔 = ∅), (Q1) holds with δ_n = K√(log n/n), K depending also on c, and one can have in addition, for i ≠ j and m ≠ 0,
+(Q4) |{x ∈ S_i : m−x ∈ S_j}| = p_ip_jn + O(√(n log n)).
 
 *Proof.* First assign the pairs independently, pair by pair, to j with probability q_j = n_j/|Π| = p_j(1+O(n^{η−1})) + O(1/n). The probability that all n_j are attained is at least (n+1)^{−k}, because a multinomial distribution whose means are integers has its mode there. So events of probability ≥ 1−n^{−k−5} may be used after conditioning.
-(Q1): apart from O(1) terms (x or m−x real; x and m−x in the same pair, which forces 2x = m) and O(n^η) terms that vanish (x or m−x in a small set), r_j(m) is a sum of n−O(n^η) indicators I_x = [the pairs of x and of m−x are both assigned to j], each of probability q_j². I_x shares a pair with I_y only if y ∈ {−x, ±(m−x)}. So the x can be split into 4 classes within
-which the I_x are independent. By Bernstein's inequality r_j(m) = nq_j² + O(√(nq_j²log n)+log n+1+n^ηq_j²) with the required probability. Divide by a_j ≥ n^η and use √(p_ja_j log n)/a_j = √(log n/n), log n/a_j ≤ n^{−η}log n.
-(Q2): |(z+𝓔)∩S_j| is, up to O(1), a sum of at most |𝓔| indicators (at most two for each pair) of probability q_j, so it is O(|𝓔|p_j+log n+1), and |𝓔|/n ≤ Cn^{−3/4}. (Q3): Hoeffding's inequality for Σ_{pairs}([pair in S_j]−q_j)2Re χ_x(g); the mean is q_j(Σ_{x≠0}χ_x(g)+O(n^η)) = O(n^η). ∎
+(Q1): apart from O(1) terms (x or m−x real; x and m−x in the same pair, which forces 2x = m) and O(n^η) terms that vanish (x or m−x in a small set), r_j(m) is a sum of n−O(n^η) indicators I_x = [the pairs of x and of m−x are both assigned to j], each of probability q_j². For y ≠ x, I_x and I_y involve a common pair only if y ∈ {m−x, −x, m+x, x−m, 2m−x}. A graph of maximal degree 5 has a proper colouring with 6 colours, so the x can be split into 6 classes within
+each of which the I_x are independent. By Bernstein's inequality r_j(m) = nq_j² + O(√(nq_j²log n)+log n+1+n^ηq_j²) with the required probability. Divide by a_j ≥ n^η and use √(p_ja_j log n)/a_j = √(log n/n), log n/a_j ≤ n^{−η}log n.
+(Q2): |(z+𝓔)∩S_j| is, up to O(1), a sum of at most |𝓔| indicators (at most two for each pair) of probability q_j, so it is O(|𝓔|p_j+log n+1), and |𝓔|/n ≤ Cn^{−3/4}. (Q3): Hoeffding's inequality for Σ_{pairs}([pair in S_j]−q_j)2Re χ_x(g); the mean is q_j(Σ_{x≠0}χ_x(g)+O(n^η)) = O(n^η). (Q4): as (Q1), with I_x = [pair of x assigned to i, pair of m−x assigned to j], of probability q_iq_j up to O(1) exceptions. ∎
 
 For large n fix such sets. All O(·) below have constants depending on k and s only; θ ∈ (0,½], δ = δ_n, and we use 1/a_j ≤ n^{−η} ≤ δ for big j.
 
@@ -147,7 +148,7 @@ For l = 3, V_j³ν_j^{*3}(m) = (1_{S_j}(1+w))^{*3}(m). The part without w is Σ_
 The parts quadratic and cubic in w: split w into its parts on M_0 and on 𝓔. Terms with a factor from 𝓔 are at most C·δa_j·a_j; the others are at most Cθ²Σ_{x∈S_j}r_j(m−x) ≤ Cθ²a_j². Dividing by V_j² = a_j²(1+2W_j/a_j+O(θ²+δ)) gives p_j+3W_j/n−2W_j/n+O(θ²+δ). (Here ν_j^{*3} is multiplied by V_j, and V_j·V_j^{−3} = V_j^{−2}.)
 For l ≥ 4, V_jν_j^{*l}(m) = Σ_yν_j^{*(l−3)}(y)·V_jν_j^{*3}(m−y). For y ≠ m the second factor is given by the case l = 3; for y = m it is at most max v ≤ 2, and ν_j^{*(l−3)}(m) ≤ max ν_j ≤ 2/V_j = O(δ). ∎
 
-Put ⟨w⟩ = n^{−1}Σ_{M_0}w = Σ_{big}W_j/n + O(0) (each element of M_0 is in exactly one big set). Since Σ_{big}p_j = 1+O(δ) and Σ_{l≥3}b_l = 1−β−b_2, 2b_2 = β(1−β), summing (6), (7) with weights b_l gives, for every m ≠ 0,
+Put ⟨w⟩ = n^{−1}Σ_{M_0}w = Σ_{big}W_j/n (each element of M_0 is in exactly one big set). Since Σ_{big}p_j = 1+O(δ) and Σ_{l≥3}b_l = 1−β−b_2, 2b_2 = β(1−β), summing (6), (7) with weights b_l gives, for every m ≠ 0,
 
   Σ_{j big}h_j(m) = (1−β) + Bw(m) + (1−β)²⟨w⟩ + O(θ²+δ), Bw(m) = β(1−β)Σ_{j big}a_j^{−1}Σ_{x∈S_j*, m−x∈S_j*}w_x. (8)
 
@@ -171,17 +172,5 @@ Let 𝓚 be the compact convex set of weights v with 0 ≤ v ≤ 1/β on 𝓔 an
   Ψ(v)_m = max(0,(1−H(m))/β) for m ∈ 𝓔; Ψ(v) = 1+𝓛^{−1}e on M_0, where e = 𝓛w + 1 − βv − H on M_0 (w = v−1).
 
 By (8), (9): on M_0, βv+H = β+βw+(1−β)+Bw+(1−β)²⟨w⟩+O(θ²+δ+R^{−1/2}), so |e| ≤ C_1(θ²+δ+R^{−1/2}), and ‖Ψ(v)−1‖ ≤ 9C_1(θ²+δ+R^{−1/2}) on M_0. With θ = 18C_1(δ+R^{−1/2}) this is ≤ θ, provided 162C_1²(δ+R^{−1/2}) ≤ ½. C_1 does not depend on R. So first R, then n is taken large; Ψ maps 𝓚 into itself. Ψ is continuous and preserves the symmetry m ↔ −m.
-By Brouwer Ψ has a fixed point v. At it, βv_m+H(m) = 1 on M_0; and on 𝓔 βv_m+H(m) ≥ 1, with equality if v_m > 0.
+By Brouwer Ψ has a fixed point v. At it 𝓛w = e, i.e. βv_m+H(m) = 1, on M_0; and on 𝓔 βv_m+H(m) ≥ 1, with equality if v_m > 0.
 
-*v_m > 0 on 𝓔.* Suppose m ∈ 𝓔 and v_m = 0. Then H(m) ≥ 1, and Σ_ih_i(m) = H(m). Lemma 3 applies to v. The big j contribute (1−β)+O(θ+δ) by (8). By (a) all small j but one satisfy (9). For the remaining small j =: i we show
-
-  h_i(m) = f_i(m) ≤ (11/12)(1−β). (10)
-
-Then H(m) ≤ (23/12)(1−β)+O(θ+δ+R^{−1/2}) ≤ 23/24+O(θ+δ+R^{−1/2}) < 1 for R and then n large, a contradiction.
-
-*Proof of (10).* We may assume V_i > 0. Let S⁺ = {x ∈ S_i : v_x > 0}. By Lemma 3 f_i ≤ 1, and f_i ≤ 1−β off S⁺. Let A = Σ g_i(x)f_i(m−x) over the x with x ∈ S⁺ and m−x ∈ S⁺. By (b) there are at most two such x, say x and y = m−x. If x ≠ y, then x ≠ −y (m ≠ 0) and not both are real (S_i has at most one real element); say x is not real. Then 2g_i(x)+g_i(y) ≤ 1 since x, −x, y are different, so
-min(g_i(x),g_i(y)) ≤ 1/3 and A = 2V_ig_i(x)g_i(y) ≤ 2min(g_i(x),g_i(y)) ≤ 2/3 (using V_ig_i = f_i ≤ 1). If x = y, x is not real (m ≠ 0) and A ≤ g_i(x) ≤ ½. So A ≤ 2/3 always. The g_i-mass of the set of x occurring in A is at least A (f_i ≤ 1). For the other x at least one of x, m−x is not in S⁺. We need V_ig_i^{*2}(m) = Σ_xg_i(x)f_i(m−x), and for the terms
-with m−x ∈ S⁺, x ∉ S⁺ we write g_i(x)f_i(m−x) = f_i(x)g_i(m−x) ≤ (1−β)g_i(m−x).
-
-Let T be the set of the remaining x; it is invariant under x ↦ m−x. Its terms are ≤ (1−β)g_i(x) if m−x ∉ S⁺, and ≤ (1−β)g_i(m−x) if x ∉ S⁺. For a pair {x,m−x} ⊂ T, x ≠ m−x, the two terms are equal, and their sum 2V_ig_i(x)g_i(m−x) is at most 2(1−β)min(g_i(x),g_i(m−x)) if neither element is in S⁺, and at most 2(1−β)g_i(x) if x ∈ S⁺, m−x ∉ S⁺.
-In the second case this could exceed (1−β)(g_i(x)+g_i(m−x)), so we argue as follows. In the second case the sum is 2f_i(m−x)g_i(x), f_i(m−x) ≤ 1−β. Hence the total of the terms from T is at most (1−β)·2g_i(S⁺∩T) + (1−β)g_i(T∖S⁺). This is only useful with a better constant, which is supplied by Lemma 6 below.
