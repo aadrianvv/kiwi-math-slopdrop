@@ -332,3 +332,33 @@ double normal); Zenodo since June 2025 (Lassak, constant width, spherical convex
 published result is Han and Wu, [arXiv:1905.09098](https://arxiv.org/abs/1905.09098), on the equivalence of constant diameter and constant width; there
 every boundary point is assumed to have a point at the *global* diameter, which is what has to be proved here. MathSciNet, zbMATH and citation
 indexes were not searched.
+
+## 12. Remarks added after the review
+
+An independent AI referee rederived every step by hand and found no gap ([report](../lassak-review/REPORT.md)). The
+coordinating session also read Sections 0–8 and rederived the dual formulation, Section 2, Lemmas 1–2, the
+second-derivative formula with the limit e → p, and Sections 5–8, finding no error. This is not human peer review. The
+referee's remarks, which are part of this document:
+
+- **Statement.** Problem 10 is quoted verbatim from the sources, and Lassak's definitions of width and constant width are
+  used exactly; the proof ends with F constant on ∂D, which is Lassak's own definition, so no theorem on constant
+  diameter is needed.
+- **Exposition, Section 4.** Twice differentiability of f at Y gives a normal point X(Y)/|X(Y)| in the sense of Section 3.
+  f_δ is smooth away from 0 because SO(e^⊥) acts transitively on the unit sphere of e^⊥. The hypothesis on pairs does
+  **not** survive the averaging and is not used after it: only inequality (5) survives, because its bound is affine in the
+  gradient. At contact vectors Y ≠ 0. Lemma 4 gives differentiability of h at the ends of J, which Sections 5 and 7 use.
+- **To cite.** B. V. Dekster, *Double normals characterize bodies of constant width in Riemannian manifolds* (1993), item
+  [19] of Lassak's survey, and Dekster–Wegner, J. Geom. 56 (1996), 25–33. By its title the 1993 paper is the closest
+  earlier result. Neither the referee nor the author could read it. The referee expects that it assumes that *every*
+  normal of the body is a double normal, which is stronger than Lassak's hypothesis (the two coincide only for strictly
+  convex C, a case the earlier note in this repository already covered); the survey cites that paper and still lists
+  Problem 10 as open. This is an inference, not verified: **someone should read both papers before novelty is claimed.**
+- **Tests by the referee** (floating point, evidence only; `test_lemma4.py` in the review folder): log-concavity of h on
+  intersections of balls satisfying the curvature bound, 1194 samples in S² and 1056 in S³, with a control in which the
+  bound is violated and the test detects it; inequality (3) in 180 samples; a spherical Reuleaux tetrahedron, which has
+  edge points with no partner, so the hypothesis fails there, as the theorem requires. Bodies of revolution cannot give
+  a counterexample, since their section in S² inherits the hypothesis.
+- **Euclidean box.** The proof breaks where it should: Lemma 2 fails, and h is not differentiable at the ends of the
+  normal arc.
+- Not checked numerically: Section 7 and thickness exactly π/2 (by hand only). Not searched: MathSciNet, zbMATH, Google
+  Scholar.
