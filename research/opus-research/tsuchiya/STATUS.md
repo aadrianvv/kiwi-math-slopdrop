@@ -2,10 +2,11 @@
 
 *AI-generated research draft. Not peer reviewed.*
 
-**Verdict: NOT SOLVED.** The range 1000 < d < d_0 left open by the earlier compactness draft is still open, and no
-value of d_0 is obtained here. What this file adds is a regime-free representation, two theorems valid for every
-(d,r), a reduction of the conjecture to one statement about a phase, and a rigorous counterexample to the most
-natural shortcut.
+**Verdict: SOLVED, see PROOF.md in this directory** (computer-assisted: exact check for d <= 200, ball arithmetic for finitely many scalar inequalities).
+
+This file is the log of the earlier attempt. Its Theorems 1 and 2 are used in PROOF.md, where their proofs are repeated. Proposition 3 and the claims (P), (M1), (M2) are
+**not** used; (P), (M1), (M2) remain unproved. What replaced (P): the exact identity (a+s)Q(s)+(a-s-1)Q(s+1) = r int_s^{s+1}Q, applied to the unit chord of
+|Q| in the top lobe, gives a good sample without any upper bound for omega_r.
 
 **Source question.** A. Tsuchiya, *Best possible lower bounds on the coefficients of Ehrhart polynomials*,
 https://arxiv.org/abs/1501.02138 (v3), Conjecture 2.6: for a lattice polytope P in R^d, d >= 3, and r = 1,...,d-2,
@@ -76,7 +77,7 @@ a sample lies strictly between them. QED
 
 h(x)/h(x-1) = (a+x-1)/(a-x) is explicit, so (P) concerns only the phase, i.e. omega_r near the largest zero.
 
-## The missing step (explicit unproved claim)
+## The step missing in this earlier attempt (unproved, no longer needed)
 
 **Claim (P)** for all odd d-r >= 5 and d > 1000. It would follow from good enough upper bounds for omega_r on the
 top lobe. Two stronger statements look true numerically and are unproved:
@@ -102,9 +103,9 @@ when (d-r)/d is small, since h(x)/h(x_+) is then close to 1 per step.
    the logarithmic derivative.
 5. All Taylor coefficients of omega_r at 0 beyond the first being negative would give (M1); this is false for r near d (e.g. d=6, r=3).
 
-Making the six regimes of the earlier draft effective was not attempted; no feasible d_0 is claimed.
+Making the six regimes of the earlier compactness draft effective was not attempted.
 
-## Files and checks
+## Files and checks of the earlier attempt (those of the proof are listed in PROOF.md)
 
 Python with numpy, scipy, python-flint.
 * `python gap_counterexample.py` (rigorous, seconds). Expected: `negative: False` for m=1000, `negative: True` for m=10^5 and 10^6.

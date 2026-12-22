@@ -1,5 +1,5 @@
 """Sanity checks for PROOF.md (not part of the proof).
-A: exact rational check of identity (5).   B: variance inequality (4) by quadrature, n=2.
+A: exact rational check of identity (3).   B: variance inequality (4) by quadrature, n=2.
 C: projection formula (2) in R^3 against convex-hull areas.
 D: one-sided derivative bound and concavity of log V, n=3.
 E: hit-and-run look at min covariance eigenvalue and p_j, n=16, N=48.  B-E are floating point."""
