@@ -85,7 +85,7 @@ Python needs numpy, sympy and python-flint. Run from this folder, with a scratch
 xz -dc ../ellipse6/certificate.txt.xz > $T/cert.txt
 g++ -O2 -std=c++17 enumerate.cpp -o $T/enumerate && $T/enumerate > $T/geoms6.txt
     classes 199572 labelled 133059751 non-geometries 0
-python3 exactcheck.py $T/cert.txt $T/check.out                 # about 11 minutes
+python3 exactcheck.py $T/cert.txt $T/check.out                 # about 13 minutes
     lines 0..1000000000: good 199572, bad 0
 python3 compare.py $T/geoms6.txt $T/check.out
     ... RESULT: every class certified
@@ -100,7 +100,7 @@ python3 mutate.py $T/cert.txt $T/geoms6.txt $T/verify_all
     ... WRONGLY ACCEPTED by verify: 0
 ```
 
-Full rerun on the freshly unpacked delivered file: PENDING
+Full rerun on the freshly unpacked delivered file: 199572 good, 0 bad, 13 minutes, output identical to the first run. `compare.py` then reported that every class is certified.
 
 ## 6. Not verified
 

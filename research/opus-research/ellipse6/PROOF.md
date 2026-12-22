@@ -6,7 +6,7 @@
 
 K. Adaricheva et al., *Convex geometries representable with colors, by ellipses on the plane, and impossible by circles* ([journal](https://link.springer.com/article/10.1007/s44146-024-00112-2), [arXiv 2206.05636](https://arxiv.org/abs/2206.05636)), Question 1: "What is the smallest cardinality of the base set and the smallest convex dimension of a geometry that cannot be represented by ellipses on the plane?"
 
-**Verdict: the cardinality half is SOLVED. The answer is 7.** The convex-dimension half is not addressed here.
+**Verdict: the cardinality half is SOLVED. The answer is 7.** The convex-dimension half is not addressed here. An independent AI referee rederived the written proof, rechecked all 199572 certificate lines exactly with separate tools and a different method, and found no error ([report](../ellipse6-review/REPORT.md)). No human expert has reviewed it.
 
 **Theorem.**
 1. Every convex geometry on at most six points is represented by nondegenerate ellipses in the plane. The ellipses can be taken as close to one fixed circle as desired.
@@ -140,3 +140,12 @@ Other checks made:
 - No explicit ε is given for the ellipses. Lemma 2 only shows that every sufficiently small ε works.
 - Nothing is claimed about which seven-element geometries other than the one above fail.
 - The six-element statement relies on the correctness of `verify.cpp`, of the compiler and of the machine. No human has read the 199572 cases.
+
+## Remarks added after the review
+
+- The seven-point example and its obstruction come from an earlier note in this repository,
+  `research/major-open-problems-2026-12-16/geometry/adaricheva-ellipse-obstruction-seven-elements.md`. The new part here is the
+  six-point statement.
+- Related work that does not settle the question: Kincses, arXiv:1701.03333; Song, arXiv:2512.14972.
+- The source's definition of a representation includes that the empty set is closed.
+- The referee found that the integers in `verify.cpp` stay below 2^80, so the 128-bit bound holds with more room than stated.
