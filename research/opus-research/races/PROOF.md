@@ -317,21 +317,15 @@ Finally $A,B\subseteq[0,2M]=[0,6D]$. $\square$
 $24(H+1)^2$ are verified above. The draft `partials/r120-sumset-races/PROOF.md`
 claims $\nu(H)\ll H^2/\sqrt{\log H}$. Its own finite script passes when rerun: 2,250
 interval checks, 97,200 endpoint checks and 1,497 differential checks. However, I have
-not refereed it in full, and it should be treated as unverified. In particular, I
-have not checked these parts:
-* the upper-endpoint description (§4 there, items 1–2), including the cap
-  transitions;
-* the claim that coding pairs are always swallowed together.
+not refereed it in full, and it should be treated as unverified.
 
-I did recheck the probabilistic coding lemma of its §2. The row and column weight
-arithmetic for $q=s^2$ is right. The per-row string probability is
-$O(2^{-q})$. The Chebyshev and union bounds, with failure probabilities
-$O(2^{3q}/d)$ and $O(q2^{3q}/(sd))$ for $d\ge2^{8q}$, are right. The window and
-candidate geometry inside blocks of $6q$ positions is right. Its variance bounds are
-crude but sufficient. I found no error there.
-
-The construction needs $q\ge9$ with $q\le(\log_2H)/40$, that is $H\ge2^{360}$, so it
-cannot be tested at its true scale.
+Update: a later line-by-line referee of its §4–§5 (upper endpoints, cap transitions,
+simultaneous swallowing) found no error; see STATUS.md §A. STATUS.md §B also proves
+an obstruction (Theorem O). Inside that planar family, with $q$ slices, any witness
+for one explicit flat alternating sign pattern has diameter at least
+$(1-o(1))H^2/\sqrt{2q}$. So the $\sqrt{\log H}$ loss is unavoidable there when
+$q=O(\log H)$, and multi-level batching cannot remove it. This is consistent with,
+but stronger than, the entropy heuristic below.
 
 **Where the lower bound could lose.** In Proposition 1 the entire loss is the
 $\log_2 N\approx2\log_2H$ bits used to write each of the $O(N/H)$ retained elements.
