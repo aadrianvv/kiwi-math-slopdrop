@@ -352,3 +352,30 @@ Run: `python check_sign.py` (about 1 minute), `python check_galerkin.py` (a few 
 
 Known and used only as background: Yaskin 2010 (polytopes); Howard–Nazarov–Ryabogin–Zvavitch (bodies of revolution, unpublished); Rusu's thesis 2008 (analytic deformations of the ball); Ryabogin–Yaskin, Proc. AMS 2013 (non-symmetric counterexamples). Searches of the web and arXiv on 22 December 2026 found no
 earlier solution for origin-symmetric bodies; Gardner's version-3 update (2026) says the problem is open. The search was not exhaustive.
+
+## Remarks added after the review
+
+An independent AI referee rederived Sections 1–8 by hand and found no gap, only cosmetic remarks
+([report](../gardnerperim-review/REPORT.md)). Its independent numerics (its own code, floating point: evidence, not proof)
+agree with the proof and produced a concrete pair. A human expert should still read Sections 2, 6 and 7 before any public
+claim. Its remarks, which are part of this document:
+
+- **The pair in Theorem 1 may be congruent.** For a perturbation in azimuthal mode 4 the two bodies ρ+f and ρ−f differ by
+  a rotation through 45° about the axis. They are still different bodies with equal section perimeters, which answers
+  "is K = L?" as posed: the perimeter function is invariant under a rotation that does not preserve the body. Theorem 2
+  removes congruence.
+- **The key logical step** does not rely on a kernel alone: both end operators are invertible and the reduced
+  determinants have opposite signs (parity −1); Lyapunov–Schmidt reduction and Brouwer degree (Krasnoselskii's theorem in
+  the Fitzpatrick–Pejsachowicz form) then give solutions with f ≠ 0 and f → 0.
+- In Lemma 7.4 the constants are chosen in the order Y₁ first, then ε₀. In Section 7 the second eigenvalue is
+  ε²(12θ−6+o(1)) against errors O(ε⁴ log³).
+- **A numerical pair** (files `pair.txt`, `verify_pair.py` in the review folder): for the gauge q with q+q″ ∝ 0.02+t²⁸
+  and a = 1.60288…, two origin-symmetric bodies whose radial functions differ by up to 0.6%, with all central sections
+  convex, have central section perimeters that agree to relative 1.5·10⁻¹² over 200 random planes (the difference is
+  about 10⁻⁵ if a is shifted by 0.01). The coordinating session read that script (it computes perimeters directly from
+  the section curves, with no formula from this proof) and reran it with the same output. This pair is congruent, so
+  it illustrates Theorem 1 only. It would be a natural base for a computer-assisted explicit proof.
+- No conflict was found with the known uniqueness theorems (bodies of revolution: Howard–Nazarov–Ryabogin–Zvavitch;
+  polytopes: Yaskin; near the ball). No earlier solution was found on the web, arXiv, Zenodo or hexagonmath.org; Gardner's
+  2026 update says the problem "in all its versions, is still open". Not checked: Gardner's book itself, the original
+  texts of the cited operator-theoretic results, MathSciNet and zbMATH.
