@@ -23,6 +23,7 @@ AI-generated research drafts. None has been peer reviewed. Each folder holds a
 | [grid](grid/STATUS.md) | Colouring the n × n grid with no 2 × 2 subgrid having both diagonals constant (MathOverflow 491045) | In progress. Notes not checked yet. |
 | [pachtardos](pachtardos/STATUS.md) | Pach–Tardos Conjecture 3 on cross-intersecting families of vectors | In progress. Partial claims in the notes have not been checked yet. |
 | [zieglermobius](zieglermobius/STATUS.md) | Ziegler's Möbius function conjecture for lattices of length four | In progress. |
+| [mahler](mahler/STATUS.md) | Mahler's volume product conjecture | Nothing new from us. The agent found that the conjecture was settled by other people in 2026, in every dimension with equality cases (OpenAI manuscripts of 22 September 2026; Chen–Li–Xi–Xu, arXiv:2605.09334, for general bodies in dimension three; Fradelizi–Lin, arXiv:2612.35348), and stopped. The note records what it read and what it did not check. |
 
 ## Credits: what is not ours
 
