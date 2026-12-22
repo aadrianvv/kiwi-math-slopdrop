@@ -24,6 +24,7 @@ AI-generated research drafts. None has been peer reviewed. Each folder holds a
 | [pachtardos](pachtardos/STATUS.md) | Pach–Tardos Conjecture 3 on cross-intersecting families of vectors | In progress. Partial claims in the notes have not been checked yet. |
 | [zieglermobius](zieglermobius/STATUS.md) | Ziegler's Möbius function conjecture for lattices of length four | In progress. |
 | [mahler](mahler/STATUS.md) | Mahler's volume product conjecture | Nothing new from us. The agent found that the conjecture was settled by other people in 2026, in every dimension with equality cases (OpenAI manuscripts of 22 September 2026; Chen–Li–Xi–Xu, arXiv:2605.09334, for general bodies in dimension three; Fradelizi–Lin, arXiv:2612.35348), and stopped. The note records what it read and what it did not check. |
+| [sylvester](sylvester/PROOF.md) | Sylvester–Blaschke random simplex conjecture | Partial; the conjecture stays open for every dimension from three up. In dimension three it is proved for every convex body with more symmetry than a tetrahedron allows (all centrally symmetric bodies, all bodies of revolution), conditional on an October 2026 preprint that simplices maximise the isotropic constant. Some unconditional statements as well. Numerical checks rerun as stated; independent internal review in progress. |
 
 ## Credits: what is not ours
 
@@ -46,3 +47,7 @@ results below also rest directly on earlier work:
   n²/log n comes from an earlier note in this repository.
 - **races**: both halves come from earlier drafts in this repository, starting from the constructions of
   Fox, Kravitz and Zhang ([arXiv:2506.05691](https://arxiv.org/abs/2506.05691)).
+- **sylvester**: the main results rest on the theorem that simplices maximise the isotropic constant, from the OpenAI
+  preprint "A sharp entropy bound and the simplex inequality for isotropic constants" (5 October 2026), which we
+  have not refereed. The planar case is classical (Blaschke; Campi, Colesanti and Gronchi), and the value for the
+  tetrahedron is due to Buchta and Reitzner.
