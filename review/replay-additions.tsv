@@ -160,3 +160,18 @@ exit	script	seconds	last_line
 0	results/graphs-and-algorithms/s0921-propp-gram-determinants/propp-aztec-fool-gram-determinants-replay.js	0.4	}
 0	results/graphs-and-algorithms/s0921-propp-gram-determinants/propp-honeycomb-gram-determinants-replay.js	0.2	{ checked: 256, printed: '813189888' }
 0	results/algebra-and-coding/s0971-geramita-harima-shin-cubic-betti/geramita-harima-shin-cubic-gorenstein-greatest-betti-replay.js	0.6	13 13,152,818,2680,5955,9456,11004,9456,5955,2680,818,152
+0	results/analysis-probability-and-optimization/s1085-polyhedral-boundary-riesz/riesz-tetrahedron-box-toeplitz-check.py	20.7	1-t 256 0.81633 (-0.589877-0.708639j) (0.665565+0.59824j)
+0	results/discrete-geometry-and-tilings/s1108-mitchell-logarithmic-triangulation-count/mitchell-logarithmic-polygons-exact-triangulation-replay.js	0.4	]
+0	results/number-theory-and-additive/s1076-flynn-poonen-schaefer-denominator-primes/checks/five-denominator-primes.js	11.11	17 [ 6, 82, 17257, 4705, 0 ]
+0	results/number-theory-and-additive/s1076-flynn-poonen-schaefer-denominator-primes/checks/six-denominator-primes-higher-periods.js	0.09	[ [ 8, [ 3, 7, 11, 19, 23 ] ] ] 121 7201 [ [ 3, 1, 2, 88090640 ], [ 3, 3, 2, 688450 ] ]
+0	results/number-theory-and-additive/s1076-flynn-poonen-schaefer-denominator-primes/checks/three-denominator-primes.js	0.24	]
+0	results/discrete-geometry-and-tilings/s1091-fejes-toth-hyperbolic-saturation/checks/verify-K0887.js	0.10	317 894427190 2 [ '1684479992264357431219823', '1883851811626902198681600' ]
+0	results/discrete-geometry-and-tilings/s1093-lutwak-local-phase/checks/verify-K1267.py	0.24	1983/500500000 894/15640625 4617/62562500 -729/15640625
+0	results/graphs-and-algorithms/s1124-raanes-sphere-products-five/checks/verify-K0697.py	0.02	Certificate passes
+0	results/analysis-probability-and-optimization/s0895-barnard-centered-divided-difference-width/checks/verify-K0074.py	0.80	PASS: exact width difference at tau=99/100 is positive
+0	results/graphs-and-algorithms/s1140-akbari-cameron-line-graph-rank/akbari-cameron-line-graph-rank-replay.js	0.6	[[2,11,179,13,7,3,4,["4,4,2","4,5,3"]],[3,24,93941,212,129,103,8,["4,3,2"]]]
+0	results/analysis-probability-and-optimization/s1149-bernoulli-jacobi-rational-spectrum/tridiagonal-gap-two-check.js	0.1	16 0 0 0 0 0
+0	results/analysis-probability-and-optimization/s1149-bernoulli-jacobi-rational-spectrum/tridiagonal-large-gap-check.py	0.1	gap>=3 all exact word checks pass
+0	results/analysis-probability-and-optimization/s1149-bernoulli-jacobi-rational-spectrum/tridiagonal-rational-check.py	0.1	[1, 1, 2, 5, 6, 17, 25, 53, 102, 178, 378, 658, 1335, 2503, 4753, 9362, 17430, 34372]
+0	results/number-theory-and-additive/s1213-lombardo-verzobio-hasse-one-place-semistability/checks/check.js	0.09	7 216 0
+0	results/number-theory-and-additive/s1214-hare-jankauskas-littlewood-all-conjectured-admissible-pairs/checks/check.py	0.35	count 8

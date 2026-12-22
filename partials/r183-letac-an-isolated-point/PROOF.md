@@ -1,5 +1,8 @@
 # Fairness of a short arithmetic progression with one distant point
 
+> **Scope correction (22 December 2026).** The trinomial D=1 case and the three-point companion are covered by [Baravelli, Theorem 1](https://hexagonmath.org/pdf/2611.00674v2). Only D≥2, b∤n, arbitrary weights under the stated growth condition remains a candidate distinct contribution. Proof review remains pending.
+
+
 *Research draft · 12 December 2026 · proposed proof, pending independent review*
 
 Let $X,Y$ be independent integer-valued random variables of finite support.

@@ -13,11 +13,11 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 4. Flagships** (1) | | | |
-| **1081.** | [The residue law for perfect matching counts in random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | [✓](../../review/reports/r047.md#5-prior-work) |
+| **1093.** | [The residue law for perfect matching counts in random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | [✓](../../review/reports/r047.md#5-prior-work) |
 | | **Tier 5. Major advances** (1) | | | |
-| **1511.** | [Perfect matching counts modulo eight in random graphs](../../projects/random-matching-counts-modulo-integers/p14b-graph-matchings.md) | P14b | ⚙️ | [✓](../../review/PRIOR-WORK.md#novelty-p14b) |
+| **1637.** | [Perfect matching counts modulo eight in random graphs](../../projects/random-matching-counts-modulo-integers/p14b-graph-matchings.md) | P14b | ⚙️ | [✓](../../review/reports/r126.md#5-prior-work) |
 | | **Tier 6. Strong general results** (1) | | | |
-| **1605.** | [The limiting law of a random binary permanent modulo eight](../../projects/random-matching-counts-modulo-integers/p14c-binary-permanent.md) | P14c | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p14c) |
+| **1748.** | [The limiting law of a random binary permanent modulo eight](../../projects/random-matching-counts-modulo-integers/p14c-binary-permanent.md) | P14c | ⬜ | [✓](../../review/reports/r157.md#5-prior-work) |
 | | **Tier 7. Strong scoped advances** (2) | | | |
-| **1661.** | [Random hypergraph matching counts with growing moduli](../../projects/random-matching-counts-modulo-integers/p14e-growing-moduli.md) | P14e | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p14e) |
-| **1662.** | [Matching counts modulo fixed rings in sparser random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14d-sparse-inputs.md) | P14d | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p14d) |
+| **1804.** | [Random hypergraph matching counts with growing moduli](../../projects/random-matching-counts-modulo-integers/p14e-growing-moduli.md) | P14e | ⬜ | [✓](../../review/reports/r172.md#5-prior-work) |
+| **1805.** | [Matching counts modulo fixed rings in sparser random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14d-sparse-inputs.md) | P14d | ⬜ | [✓](../../review/reports/r162.md#5-prior-work) |

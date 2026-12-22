@@ -1,6 +1,6 @@
 # Universal lattice-point enlargements: a planar criterion, finite bounds, and a projection obstruction
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r364.md).
 
 ## 1. Scope
 

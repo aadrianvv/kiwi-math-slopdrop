@@ -1,6 +1,6 @@
 # Long blocks of pairwise-coprime consecutive divisors
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r393.md).
 
 Fix an integer $r\ge2$. For $1=d_1<\cdots<d_{\tau(n)}=n$, write
 $$
@@ -77,7 +77,7 @@ $\Pr(\mathcal B\setminus\mathcal D)\ll_r k^2 b_{s-2}/P=o(b_s)$.
 Take $K=100(r+1)!$ and
 $$
 t=\left\lfloor\frac{\lambda k-\log K}{\log(2Y)}\right\rfloor
-=\left(\frac\lambda A+o(1)\right)\frac{k}{\log k}.
+=\left(\frac{\lambda}{A}+o(1)\right)\frac{k}{\log k}.
 $$
 Then $t=o(k)$ and $(2Y)^t\Delta\le1/K$. For $t$ positions their log-product lies in any fixed interval of length at most $K\Delta/2$ with probability at most
 $$

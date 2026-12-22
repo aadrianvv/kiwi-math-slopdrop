@@ -18,7 +18,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **209.** | [Inclusion monotonicity of random hull volume for large samples and all planar sample sizes](../../projects/random-polytope-monotonicity/r560-random-hull-volume-inclusion/PROOF.md) | R560 | ⬜ | [✓](../../review/reports/r560.md#5-prior-work) |
 | **802.** | [Strict monotonicity of every expected face count for simplex sampling](../../projects/random-polytope-monotonicity/r562-random-polytope-simplex-faces/SIMPLEX-ALL.md) | R562 | ⬜ | [✓](../../review/reports/r562.md#5-prior-work) |
 | | **Tier 4. Flagships** (1) | | | |
-| **918.** | [Strict facet and ridge monotonicity on bounded bases of symmetric cones](../../projects/random-polytope-monotonicity/r563-random-polytope-symmetric-cones/SYMMETRIC-CONES.md) | R563 | ⬜ | [✓](../../review/reports/r563.md#5-prior-work) |
+| **921.** | [Strict facet and ridge monotonicity on bounded bases of symmetric cones](../../projects/random-polytope-monotonicity/r563-random-polytope-symmetric-cones/SYMMETRIC-CONES.md) | R563 | ⬜ | [✓](../../review/reports/r563.md#5-prior-work) |
 
 ---
 

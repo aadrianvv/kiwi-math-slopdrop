@@ -1,6 +1,6 @@
 # Two circular orders suffice for nondefinability
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r337.md).
 
 Bruno Courcelle's Question 1 at Luminy 2000 [1] asks whether a ternary relation's consistency with a circular order is expressible in monadic second-order logic. Its parenthetical note asserts a positive result when the constraints contain two circular orders whose domains cover the ground set. The construction below gives a negative answer even with that promise, for the literal language specified in the question. It also treats the second cyclic-order question in the Courcelle–Engelfriet manuscript [2, §9.1.2, p. 628], which asks about recognition of intersections of circular orders.
 

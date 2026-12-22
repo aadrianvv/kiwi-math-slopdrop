@@ -1,6 +1,6 @@
 # Tverberg numbers in point-separable convexity spaces
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r275.md).
 
 An abstract convexity space $(X,\mathcal C)$ has $X\ne\varnothing$, contains $\varnothing,X$ among its convex sets, and is closed under arbitrary intersections. Write $\operatorname{conv}$ for the associated hull, $h$ for the Helly number (for finite families), $r$ for the Radon number and $r_k$ for the least $N$ such that every list of $N$ points admits a partition into $k$ nonempty parts whose hulls have a common point. Thus $r=r_2$; occurrences are labeled. A generator $\mathcal G\subseteq\mathcal C$ means that every convex set is an intersection of members of $\mathcal G$, not necessarily a finite intersection.
 

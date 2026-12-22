@@ -1,6 +1,6 @@
 # Permutation classes of arbitrarily slowly growing unbounded treewidth
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r385.md).
 
 ## 1. Statement
 

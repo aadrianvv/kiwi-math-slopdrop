@@ -52,7 +52,7 @@ def main():
     removed={}
     for x in removal_log:
         k=x['incumbent_id']
-        require(k in orig and k not in removed and k not in rank and x['prior_sha256']==orig[k] and x['disposition']=='excluded_duplicate' and x['target_id'] in rank and x['reason'] and (ROOT/x['archive_path']).is_file() and (ROOT/x['assessment']).is_file(),f'Invalid incumbent duplicate disposition: {k}')
+        require(k in orig and k not in removed and k not in rank and x['prior_sha256']==orig[k] and ((x['disposition']=='excluded_duplicate' and x['target_id'] in rank) or (x['disposition']=='excluded_prior' and not x['target_id'])) and x['reason'] and (ROOT/x['archive_path']).is_file() and (ROOT/x['assessment']).is_file(),f'Invalid incumbent duplicate disposition: {k}')
         removed[k]=x
     require([x['id'] for x in ranking if x['id'] in orig]==[x['id'] for x in original if x['id'] not in removed],'Incumbent order changed')
     logged={x['incumbent_id']:x for x in records(DIR/'incumbent-upgrades.tsv')}
@@ -88,7 +88,7 @@ def main():
         require(len(inc_dates)==831 and {x['id'] for x in inc_dates}==set(orig),'Incumbent date census mismatch')
         from build_campaign_provenance import build
         require(records(DIR/'ranked-source-dates.tsv')==build(),'Stale ranked source timestamp crosswalk; regenerate')
-    print(f'Checked all 1710 campaign decisions, {len(admitted)} admitted leaders, and {831-len(removed)} retained incumbent positions, {len(removed)} documented duplicate archives')
+    print(f'Checked all 1710 campaign decisions, {len(admitted)} admitted leaders, and {831-len(removed)} retained incumbent positions, {len(removed)} documented prior/duplicate archives')
 
 if __name__=='__main__':
     main()

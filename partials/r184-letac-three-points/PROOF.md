@@ -1,5 +1,8 @@
 # Three-point supports with reduced gap four
 
+> **Archived prior-covered result.** Prior stronger theorem: Alessandro Baravelli, Hexagon 2611.00674v2, 20 Nov 2026, Theorem 1 covers any nonnegative monic trinomial factor A of a binary product AB, with arbitrary exponents and unrestricted second factor. R184 A=1+az^4+z^n, 0<a<1 is a special case, contradiction. Own first commit a0afc4cb6ebf26d65f65ded304534db93a78ae9a on 12 Dec 2026 21:13:34 UTC. The manuscript is retained as historical draft, not a novel ranked contribution; prior proof not re-audited here. [Prior theorem](https://hexagonmath.org/pdf/2611.00674v2).
+
+
 *Proposed proof · 12 December 2026 · requires the exact finite check below*
 
 The theorem in [the three-point draft](../r183-letac-an-isolated-point/trinomials.md) extends to **smaller

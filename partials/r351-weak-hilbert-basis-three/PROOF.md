@@ -1,6 +1,6 @@
 # The weak Hilbert basis inequality in dimension three
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r351.md).
 
 Let $A$ be an arbitrary integer matrix of full column rank three, with rows $a_i$, and let $C=\{v\in\mathbb R^3:Av\ge0\}$. A Hilbert basis element is a nonzero $h\in C\cap\mathbb Z^3$ that is not the sum of two nonzero members of $C\cap\mathbb Z^3$.
 

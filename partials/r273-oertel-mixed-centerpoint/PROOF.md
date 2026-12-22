@@ -1,6 +1,6 @@
 # Mixed-integer centerpoints with a bound independent of the continuous dimension
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r273.md).
 
 Let $n,d\ge1$. Define the mixed-integer volume of a Borel set $E\subset\mathbb R^n\times\mathbb R^d$ by
 $$

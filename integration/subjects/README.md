@@ -6,20 +6,20 @@ Every contribution is counted once in its primary field; secondary classificatio
 
 | Field | Primary entries | Tentative | Cross-listed |
 |---|---:|---:|---:|
-| [Probability, stochastic processes & statistics](probability.md) | **471** | 10 | 190 |
-| [Stochastic geometry](stochastic-geometry.md) | **139** | 1 | 31 |
-| [Convex & discrete geometry](convex-discrete-geometry.md) | **243** | 10 | 116 |
-| [Graph theory & extremal combinatorics](graph-extremal.md) | **201** | 12 | 207 |
-| [Enumerative & algebraic combinatorics](enumerative-combinatorics.md) | **99** | 11 | 118 |
-| [Posets, set systems & matroids](posets-set-systems-matroids.md) | **75** | 6 | 57 |
-| [Logic & model theory](logic-model-theory.md) | **45** | 3 | 40 |
-| [Algebra & algebraic geometry](algebra-algebraic-geometry.md) | **114** | 8 | 138 |
-| [Number theory](number-theory.md) | **80** | 8 | 31 |
-| [Additive combinatorics](additive-combinatorics.md) | **39** | 1 | 15 |
-| [Functional, harmonic & operator analysis](functional-harmonic-operator.md) | **126** | 5 | 106 |
-| [Real & complex analysis, differential equations](real-complex-analysis-pde.md) | **122** | 5 | 146 |
-| [Geometry, topology & dynamics](geometry-topology-dynamics.md) | **67** | 4 | 121 |
-| [Algorithms & computational complexity](algorithms-complexity.md) | **47** | 10 | 58 |
-| [Optimization, games, coding & information](optimization-coding-information.md) | **30** | 10 | 100 |
-| [Applied mathematics & mathematical physics](applied-mathematics-physics.md) | **3** | 0 | 10 |
-| **Total** | **1901** | 104 | 1484 |
+| [Probability, stochastic processes & statistics](probability.md) | **493** | 10 | 196 |
+| [Stochastic geometry](stochastic-geometry.md) | **147** | 1 | 35 |
+| [Convex & discrete geometry](convex-discrete-geometry.md) | **293** | 10 | 136 |
+| [Graph theory & extremal combinatorics](graph-extremal.md) | **218** | 12 | 224 |
+| [Enumerative & algebraic combinatorics](enumerative-combinatorics.md) | **102** | 11 | 125 |
+| [Posets, set systems & matroids](posets-set-systems-matroids.md) | **82** | 6 | 61 |
+| [Logic & model theory](logic-model-theory.md) | **45** | 3 | 44 |
+| [Algebra & algebraic geometry](algebra-algebraic-geometry.md) | **125** | 8 | 153 |
+| [Number theory](number-theory.md) | **81** | 8 | 34 |
+| [Additive combinatorics](additive-combinatorics.md) | **41** | 1 | 14 |
+| [Functional, harmonic & operator analysis](functional-harmonic-operator.md) | **128** | 5 | 118 |
+| [Real & complex analysis, differential equations](real-complex-analysis-pde.md) | **124** | 5 | 151 |
+| [Geometry, topology & dynamics](geometry-topology-dynamics.md) | **80** | 4 | 141 |
+| [Algorithms & computational complexity](algorithms-complexity.md) | **49** | 10 | 64 |
+| [Optimization, games, coding & information](optimization-coding-information.md) | **32** | 10 | 109 |
+| [Applied mathematics & mathematical physics](applied-mathematics-physics.md) | **3** | 0 | 11 |
+| **Total** | **2043** | 104 | 1616 |

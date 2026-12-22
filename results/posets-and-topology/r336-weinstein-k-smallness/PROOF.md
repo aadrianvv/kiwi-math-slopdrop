@@ -1,6 +1,6 @@
 # Finite-variable minimality is coNP-complete
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r336.md).
 
 Scott Weinstein's first question in §4.1 of the Luminy 1995 list [1] concerns the least size in a finite-variable equivalence class. Write $A\equiv_k B$ if $A,B$ satisfy the same first-order sentences using at most $k$ distinct variable names, with equality and **without counting**. Quantifier depth is unrestricted. A finite structure $A$ is $k$-small if there is no smaller structure $B\equiv_k A$. The competing $B$ need not be a substructure.
 

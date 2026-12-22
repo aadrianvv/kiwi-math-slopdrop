@@ -1,6 +1,6 @@
 # The largest nonzero level of an additive function
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r270.md).
 
 **Problem.** [P. Erdős, I. Ruzsa, Jr., and A. Sárközi, *On the number of solutions of $f(n)=a$ for additive functions*, Acta Arith. 24 (1973), 1–9](https://doi.org/10.4064/aa-24-1-1-9), [p. 5, (7)](https://users.renyi.hu/~p_erdos/1973-16.pdf#page=5), ask whether the extremum over nonzero levels of real additive functions agrees asymptotically with the extremum for exactly $k$ prime hits. They suggest $k=1$. Theorem 5 and Theorem 6 of that paper bracket the former between a constant strictly exceeding $\log 2$ and a constant strictly below one. [Halász (1975)](https://doi.org/10.4064/aa-27-1-143-152) proves a different concentration bound in terms of the reciprocal mass of primes where the function is nonzero, not the sharp uniform constant in (7).
 

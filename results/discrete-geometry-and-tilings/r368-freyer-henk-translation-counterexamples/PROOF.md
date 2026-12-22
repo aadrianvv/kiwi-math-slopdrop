@@ -1,6 +1,6 @@
 # Counterexamples to the Freyer–Henk lattice-translation conjecture in every dimension at least three
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r368.md).
 
 Write $G(S)=\#(S\cap\mathbb Z^n)$. In the [remark following (3.3), part (1), of *Bounds on the Lattice Point Enumerator via Slices and Projections*](https://doi.org/10.1007/s00454-021-00310-7), Freyer and Henk conjectured that every origin-symmetric lattice polytope $P\subset\mathbb R^n$ satisfies
 $$

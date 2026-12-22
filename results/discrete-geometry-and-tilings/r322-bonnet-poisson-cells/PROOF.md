@@ -1,6 +1,6 @@
 # Spherical limit shapes for Poisson cells with many facets
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r322.md).
 
 ## 1. Statement
 

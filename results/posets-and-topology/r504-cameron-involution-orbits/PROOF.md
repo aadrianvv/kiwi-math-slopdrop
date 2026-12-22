@@ -117,3 +117,7 @@ $$
  F_4(G)=\frac{4^4+24(m_0-1)}4\le70,
 $$
 again excluding 100. This finishes the proof.
+
+## Reviewed companion from the December campaign
+
+Exact radius invariance under arbitrary finite outside parameters generalizes two-copy entireness argument already in R504; arbitrary m-copy transport and Hölder yields beta^m≤alpha^(m−1) Lambda, then m→∞. Finite-partition monadic stability corollary invokes credited Bodor–Braunfeld–Hanson. Not a separate named problem closure; manuscript identifies itself as R504 technical companion. See [cameron-orbit-profile-parameter-radius-invariance](supporting/cameron-orbit-profile-parameter-radius-invariance.md).

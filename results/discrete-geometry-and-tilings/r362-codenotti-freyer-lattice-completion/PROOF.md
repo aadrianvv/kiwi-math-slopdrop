@@ -1,6 +1,6 @@
 # A finite rational construction of lattice completions
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r362.md).
 
 **Target.** G. Codenotti and A. Freyer, [*Lattice reduced and complete convex bodies*](https://doi.org/10.1112/jlms.12982), J. Lond. Math. Soc. (2) **110** (2024), e12982, Question 3.24. Their Theorem 3.20 proves existence; after Proposition 3.22 they describe the symmetric construction and ask for an explicit construction for a nonsymmetric polytope. The issue here is construction, not existence.
 

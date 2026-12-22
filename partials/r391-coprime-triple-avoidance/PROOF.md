@@ -1,6 +1,6 @@
 # Many divisors with no pairwise-coprime consecutive triple
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r391.md).
 
 Let $f_r(n)$ count the blocks of $r$ consecutive positive divisors of $n$, in increasing order, whose members are pairwise coprime. Following [Erdős and Tenenbaum, J. Number Theory 31 (1989), p. 289, after Theorem 5 and (1.14)](https://tenenb.perso.math.cnrs.fr/PPP/div-consec.pdf#page=5), put
 $$

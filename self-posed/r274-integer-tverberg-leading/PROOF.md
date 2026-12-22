@@ -1,6 +1,6 @@
 # A fixed-factor improvement in the many-part integer Tverberg bound
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r274.md).
 
 This is an asymptotic refinement of the known upper bound, not a determination of the integer Tverberg number. For $r\ge2$, write $T(\mathbb Z^d,r)$ for the least $N$ such that any multiset of $N$ points of $\mathbb Z^d$ can be partitioned into $r$ groups whose real convex hulls have a common lattice point. Occurrences are labeled throughout.
 

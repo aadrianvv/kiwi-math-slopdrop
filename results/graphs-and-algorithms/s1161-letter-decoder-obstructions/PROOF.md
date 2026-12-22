@@ -1,0 +1,54 @@
+# A \(2^{O(k\log(k+1))}\) bound for letter-decoder obstructions
+
+**Theorem.** Fix a finite relational signature with only unary and binary symbols. A letter decoder gives the unary and loop types from each letter and the full directed binary diagram on two distinct positions from their two letters and their relative order in the word. Let \(\mathcal D\) be any nonempty family of such decoders on at most \(k\ge1\) letters, and \(C\) the union of their value classes (all words allowed). Then every induced-minimal nonmember of \(C\) has at most
+\[
+  \bigl(2(a k+1)^2+3\bigr)^a,\qquad
+  a=2^{2b}k,
+\]
+vertices, where \(b\) is the number of binary relation symbols. In particular:
+- for a geometric grid matrix with \(h\) nonzero cells, each basis permutation has size \(2^{O(h\log(h+1))}\);
+- for graphs of lettericity at most \(k\), every minimal induced obstruction has size \(2^{O(k\log(k+1))}\). In these two cases one can take \(a=4k\) for two strict orders and \(a=2k\) for simple graphs, with \(k\le2h\) after geometric refinement in the first case.
+
+**Priority and scope.** Braunfeld [2023, Proposition 3.8](https://arxiv.org/pdf/2308.04201#page=10) gives an effective iterated-exponential basis bound for geometric grids, and [Question 2, printed p. 14](https://arxiv.org/pdf/2308.04201#page=14) asks for polynomial or linear; this improves the upper bound but does not settle that question. Alecu–Kanté–Lozin–Zamaraev [Algorithmica 2025, §3 and Theorem 23](https://link.springer.com/article/10.1007/s00453-025-01341-9) supply the unoriented-graph precedence criterion and one-point increase in lettericity, and prove the prior explicit \(2^{O(k^2\log k)}\) graph obstruction bound; their linear conjecture is not settled here. The present proof uses the same basic precedence test but compresses it with an inclusion-monotone reachability state and short subwords. The graph theorem does not follow just by comparing graph lettericity to geometric griddability: a fixed geometric grid class need not be defined by an ungridded lettericity threshold.
+
+## 1. Encode an obstruction around a single distinguished vertex
+
+Choose any vertex \(x\) of an induced-minimal nonmember \(A\). Since \(A-x\in C\), encode it by a word for one of the source decoders \(D_0\in\mathcal D\). Augment each old letter by the \(2b\) membership bits for binary relations from it to \(x\) and from \(x\) to it. The enriched alphabet has size at most \(a=2^{2b}k\). The unary and loop diagram of \(x\) is fixed separately, as is \(D_0\). Interpret an arbitrary enriched word as the structure given by its old decoder plus the distinguished vertex with those relations. Taking a scattered subword corresponds exactly to restricting to those old vertices and retaining \(x\), even if the full enriched word was not accepted. The fixed distinguished vertex can formally be read first as an additional special input position; the scanned alphabet below consists only of the enriched old letters.
+
+Let \(L\) be the language of enriched words whose resulting structure belongs to \(C\). It is hereditary under all scattered word deletions because \(C\) is hereditary under induced substructures and \(x\) is always retained. The enriched word for \(A\) is not in \(L\), but every proper scattered subword is in \(L\), including the empty old word when \(|A|>1\). This is where induced-minimality, rather than only maximality of some specific gridding, is used.
+
+## 2. A monotone-state recognizer for \(L\)
+
+Initially guess one target decoder \(D\in\mathcal D\) and the target letter of \(x\); check the unary/loop diagram. There are finitely many decoders for the fixed signature and alphabet bound. At each old position guess its target letter, again checking unary/loop types. Its **type** is the pair of its enriched source letter and its guessed target letter. The distinguished initial \(x\) has its own single type in this branch. Thus the number of types in a branch is at most \(r=ak+1\).
+
+For every pair of distinct vertices, the known source structure and the two guessed target letters determine which of the two target-word orders would give exactly their true binary diagram. Reject if neither order works. If just one works, put an arc from the required earlier vertex to the later vertex; if both work, put no edge. The guessed lettering is realizable by a target word exactly when the precedence digraph is acyclic: any topological sort then chooses an allowed order for each pair and hence gives precisely the structure. When reading a new position, the incidence with each previously seen type is uniform, since the current position is later in the *source* word and all old-to-\(x\) relations were stored in the type.
+
+Here is an exact finite verification requiring no determinization. For each scan prefix track \(R\), the pairs of types for which there exists a directed path in the current precedence digraph between some vertices of the two types. Use paths of length zero, so \(R(u,u)\) also means type \(u\) is present. Initialize \(R\) with the distinguished diagonal alone. Keep only the states with no cycle. For a new vertex of type \(u\), next check missing pair orders against all present old types. Let \(I\) be its predecessor types and \(O\) its successor types among old vertices. A new directed cycle exists exactly when some old successor reaches some old predecessor, that is, when \(R\cap(O\times I)\ne\varnothing\). This uses genuine old paths. If no such pair exists, the exact update is
+\[
+ R\ \longmapsto\
+ R\ \cup\
+ \Bigl(\{u\}\cup\{v:\exists i\in I,\ (v,i)\in R\}\Bigr)
+ \times
+ \Bigl(\{u\}\cup\{w:\exists o\in O,\ (o,w)\in R\}\Bigr).
+\tag{1}
+\]
+Uniform incidence ensures the two old path witnesses can be joined through the same new vertex. Conversely a path not already present uses that vertex, and decomposes into just these two pieces. In particular there is **no** transitive closure on types: two paths reaching different vertices of the same type cannot automatically be concatenated. By induction the states are exact. All nonrejected end states are accepting. Thus this nondeterministic finite automaton accepts precisely \(L\).
+
+Every transition either loops at the same state or strictly increases \(R\) by inclusion. Within a branch \(D,x\)'s letter are immutable. Therefore any run has at most \(r^2\) non-loop transitions, regardless of the total number of branch choices. Replace each consuming transition by the choice of consuming its letter **or** using that same transition as an \(\epsilon\)-transition. The new language is exactly the scattered-subword closure of \(L\): retain the original labeled transition sequence of any run and fill the skipped positions to recover an accepted longer word, and conversely erase positions on such a run. As observed in §1, \(L\) is already hereditary on the old alphabet with the distinguished vertex kept, so its language does not change.
+
+Each sequence of distinct states and specified inter-state edges now produces a word product
+\[
+ A_0^*\{\epsilon,c_1\}A_1^*\cdots\{\epsilon,c_m\}A_m^*,\qquad m\le r^2,
+\tag{2}
+\]
+using the self-loop letter set at each state and the transition labels between states. There are finitely many such sequences; branch choices do not affect \(m\). Thus \(L\) is a union of products (2) with the same uniform length bound, even though their number may be large.
+
+## 3. Compress subword profiles, not state subsets
+
+For a single product (2), scan a given word by assigning each letter to the earliest compatible available factor at or after the current factor; a starred factor may be reused, and an optional singleton advances the current pointer after being used. This greedy procedure is exact: compared to any feasible assignment, choosing the earliest compatible factor never moves the pointer beyond what that assignment would leave for the remaining letters. If the word fails, discard all the successful scan letters that did not move the pointer and stop at the first failing letter. The remaining subsequence still fails, since discarded letters were self-loops at the current pointer, and its length is at most \(2m+2\) (at most \(2m+1\) strict pointer increases plus the failure). The product itself is downwards closed. It follows that its membership, and thus membership in **any union** of products with \(m\le r^2\), is determined by the sets of scattered subwords of length at most \(s=2r^2+2\). No dependence on the number of products is introduced.
+
+The following elementary compression makes the resulting bound short (compare [Karandikar–Schnoebelen, CSL 2016, §3](https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/KS-csl16.pdf#page=7) for short subword representatives). Over an alphabet of size at most \(a\), every word has a subsequence of length at most \((s+1)^a-1\) with exactly the same subwords of length at most \(s\). Induct on \(a\), the empty alphabet being immediate. Greedily split off the shortest initial full-alphabet block repeatedly, leaving a final incomplete tail. If at least \(s\) full blocks occur, keep one occurrence of every letter from each of the first \(s\) blocks. The subsequence has every possible word of length at most \(s\) as subword, with length at most \(as\le(s+1)^a-1\). Otherwise there are \(t<s\) completed blocks. In each, distinguish its closing letter (the first occurrence of that letter in the block); each prefix before it misses at least that letter, and the final tail also misses a letter. Inductively compress the \(t+1\) smaller-alphabet pieces, keeping the \(t\) closing letters. Each original subword of length at most \(s\) restricts to a subword of length at most \(s\) inside each individual piece, so it remains present in the concatenation. Its length is at most \((t+1)((s+1)^{a-1}-1)+t\le(s+1)^a-1\).
+
+Apply this to the enriched word for \(A\). The compressed word has the same membership in \(L\), so cannot be a proper subword by §1. Consequently \(|A|-1\le(s+1)^a-1\), giving the bound.
+
+For simple graphs the binary relation is symmetric, so one bit per old vertex suffices for its adjacency to \(x\); take \(\mathcal D\) to be all \(k\)-letter decoders, allowing unused letters. For permutations there is only one independent relative-order bit per order, so two bits suffice. The standard partial-multiplication refinement of a geometric matrix doubles each of its \(h\) occupied cell segments into two and leaves the class unchanged; its two-order cell-word decoder is the single target decoder, with \(k\le2h\). Minimal outsiders among permutations satisfy precisely the deletion premise we used even if other enriched words decode invalid strict orders (such words simply cannot match the target). An empty geometric matrix has only the trivial length-one obstruction. This completes the stated specializations.
