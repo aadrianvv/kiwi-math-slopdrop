@@ -29,6 +29,7 @@ AI-generated research drafts. None has been peer reviewed. Each folder holds a
 | [slicing3d](slicing3d/PROOF.md) | Sharp slicing conjecture for origin-symmetric bodies (the cube maximises the isotropic constant) | Partial; the conjecture stays open for n ≥ 3. Proposed proofs that the cube is a strict local maximiser in every dimension with an explicit neighbourhood, that the conjecture holds in R³ for symmetric polytopes with at most 8 facets, and that the octahedron in R³ is another strict local maximiser (so local arguments alone cannot settle it). Independent internal review in progress. |
 | [riesz](riesz/PROOF.md) | Which convex bodies admit a Riesz basis of exponentials | Partial. Other people settled the disk, balls, smooth bodies and triangles (Ortega-Cerdà, arXiv:2609.18426; Wan, arXiv:2609.16674) and the necessary condition for all convex bodies (Chen–Zheng, arXiv:2612.33279). Ours: a sufficient condition for centrally symmetric polytopes with centrally symmetric facets whose facet translation vectors generate a group of rank at most d+1; new only from dimension four up. Independent internal review in progress. |
 | bangplank | Bang's affine plank conjecture | Nothing from us: the agent found it was proved by others in December 2026 (contribution of A. Balitskiy and D. Krachun, hexagonmath.org/2612.01526) and stopped. |
+| [hutchmunch2](hutchmunch2/PROOF.md) | Hutchcroft–Münch conjecture (second attempt) | Partial; the statement for every vertex stays open. Proposed proofs that the diffusive bound holds for an average vertex of every finite graph with nonnegative Ollivier curvature (triangles allowed), and at every vertex of a transitive graph with explicit constants. Independent internal review in progress. |
 
 ## Credits: what is not ours
 
@@ -63,3 +64,7 @@ results below also rest directly on earlier work:
   ([arXiv:2612.33279](https://arxiv.org/abs/2612.33279)).
 - **slicing3d**: the simplex statement also follows from the October 2026 preprint cited under sylvester; necessary
   conditions for local maximisers are due to Kipp ([arXiv:2407.01353](https://arxiv.org/abs/2407.01353)).
+- **hutchmunch2**: the conjecture is due to Hutchcroft and Münch ([arXiv:2512.03968](https://arxiv.org/abs/2512.03968)), who
+  proved doubling for transitive graphs without explicit constants. Polynomial growth and the cases with few triangles
+  are due to the authors of arXiv:2612.08697, arXiv:2612.15157 and arXiv:2612.20944; the Bakry–Émery version was settled in
+  arXiv:2607.15522.
