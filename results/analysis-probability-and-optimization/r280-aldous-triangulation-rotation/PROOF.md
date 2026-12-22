@@ -97,3 +97,7 @@ For the cladogram chain the variance of the fixed-label statistic is at least th
 ## Finite replay
 
 Run [`python3 check.py`](check.py) in this directory. The script checks the marked flip rule on all triangulations through 10-gons, the cut/suppress/reattach implementation through six-leaf cladograms, and exact formal-radicand moment identities. The asymptotic proof does not depend on these finite tests.
+
+## Reviewed companion from the December campaign
+
+Full cold-read valid two-variance comparison: uniform plane shapes × leaf order lift to nonplane labeled tree; polygon variance bounded by local NNI Dirichlet form; orientation-fiber PSD heat bath swaps disjoint endpoint pairs on alternating depth with Catalan probability ≳n^-3/2 for each long pair. Irrep λ embeds ordered s-tuples, s=n−λ1, ≤s simultaneous negative signs of disjoint transpositions; long graph common-neighbor comparison and transposition content bound ≥ns/2 yields order-space gap ≳n^-1/2. Therefore branch relaxation ≤C√n polygon, and ICALP 2026 Alev et al. explicitly proves polygon ~O(n²), giving ~O(n^5/2) for local rotations. Prior NNI O(n⁴), distinct SPR and leaf up-down chains. See [aldous-branch-rotation-catalan-comparison](supporting/aldous-branch-rotation-catalan-comparison.md).

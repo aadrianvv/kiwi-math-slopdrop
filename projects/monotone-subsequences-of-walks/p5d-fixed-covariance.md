@@ -151,3 +151,15 @@ Choose $m_i\to\infty$ sufficiently slowly that $m_0\le m_i\le m_0+\sqrt i$ and $
 ## Reproducibility
 
 No computation is used or bundled; the argument is purely analytic (computation role: none).
+
+## Reviewed companion from the December campaign
+
+Full cold-read PASS all-index elliptically stable walks with any pointed cone d≥2. Transient planar projection yields polylog occupancy and shear converts norm-separated to fixed margin; clock-weighted orthonormal Haar zero physical displacement at block endpoints, each level total deletion cost ≤optimal score, Gaussian derivative bound O(log² N) uniform over clocks. Integrate small shear, stable bridge density ratio lower bounds give block supermultiplication and exact deterministic exponent, finite upper estimate. Three-block loss bounds exponent below 1; positive gap growth above 0. Distinct from finite-covariance incumbent. See [elliptic-stable-walk-lis-all-index-cone-exponents](supporting/elliptic-stable-walk-lis-all-index-cone-exponents.md).
+
+## Reviewed companion from the December campaign
+
+Full cold-read PASS high-dimensional product stable independent-coordinate bounds a_d=(1−O(log d/d))/d, b_d=(1+O(d^-1/3))/d. Separated block compatibility probability 2^(-d+O(log d)); many-block pattern charges independent separated tests, small patterns cluster into runs and condition on histories, binomial bad-coordinate bound and independent gap displacements. Moment iteration provides upper bound; large separated child-pair trials with confinement give lower. Fixed-gap exponent existence via reviewed symmetric stable bridge companion coordinatewise; α≤1 polylog occupancy transfers to ordinary. See [independent-stable-coordinate-walks-lis-high-dimension](supporting/independent-stable-coordinate-walks-lis-high-dimension.md).
+
+## Reviewed companion from the December campaign
+
+Full cold-read PASS one-dimensional stable domain-of-attraction exponent (weak, strict, fixed margin) for no-centering functional limit. Span-group occupancy bootstrap charges long vertical groups via coarse time cells, yields B≤max(G,γ). Drift-corrected polylog skeleton and conditional uniform Poisson plateaux produce robust separated windows; J1 transfer and subblock independent success sandwich exponent. Stable ladder records give G≥ρ≥γ. Reviewed both dependencies: symmetric fixed-index bridge/occupancy and strict gain all indices by earlier giant ladder overshoot funding deep killed-path inserted chains, clipped reward amplification; positive jump proof extends to spectrally positive endpoint using only negative marginal. Therefore strict gain β>ρ when positive jumps, β=1/α spectrally negative, monotone extremes. Cell moments logarithmic envelope. See [one-dimensional-stable-domain-of-attraction-lis-exponent](supporting/one-dimensional-stable-domain-of-attraction-lis-exponent.md); [stable-walk-lis-fixed-index-exponent](supporting/stable-walk-lis-fixed-index-exponent.md); [symmetric-stable-lis-all-indices-strictly-above-record-exponent](supporting/symmetric-stable-lis-all-indices-strictly-above-record-exponent.md).

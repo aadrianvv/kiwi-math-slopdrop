@@ -6,14 +6,16 @@
 
 One result determines the joint queue-length transforms under mixed service. The other identifies a deterministic cycle and a uniform waiting-time limit under renewal arrivals, and shows where the Poisson branching assumption fails to transfer.
 
+[Supporting notes, data and checks](../../integration/FILES.md#p20)
+
 A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (1) | | | |
-| **683.** | [Deterministic cycles and waiting-time limits for renewal polling with large switch-overs](../../projects/cyclic-polling-laws/renewal-large-switchovers/PROOF.md) | P20b | ⬜ | [✓](../../review/reports/r235.md#5-prior-work) |
+| **730.** | [Deterministic cycles and waiting-time limits for renewal polling with large switch-overs](../../projects/cyclic-polling-laws/renewal-large-switchovers/PROOF.md) | P20b | ⬜ | [✓](../../review/reports/r235.md#5-prior-work) |
 | | **Tier 4. Flagships** (1) | | | |
-| **774.** | [Joint queue-length transforms for gated and one-limited polling](../../projects/cyclic-polling-laws/gated-one-limited/PROOF.md) | P20a | ⬜ | [✓](../../review/reports/r234.md#5-prior-work) |
+| **824.** | [Joint queue-length transforms for gated and one-limited polling](../../projects/cyclic-polling-laws/gated-one-limited/PROOF.md) | P20a | ⬜ | [✓](../../review/reports/r234.md#5-prior-work) |
 
 ---
 

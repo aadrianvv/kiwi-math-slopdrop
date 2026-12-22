@@ -153,3 +153,7 @@ Thus the scale $\beta\asymp n^{-2}$ separates a relaxation time asymptotic to $n
 ## Numerical cross-check
 
 Run `python3 check-small-gaps.py` with NumPy to compare the full partition generator and count-gradient gap directly for 105 small instances. These are floating-point diagnostics; the proof above does not use them.
+
+## Reviewed companion from the December campaign
+
+Proof checked: incumbent R291 §1 strictly increasing gap eigenfunction and §3 polymer-count gap equality; signed mass generating polynomial has negative interior by covariance, satisfies derived ODE. Exponential conjugacy produces positive weighted Dirichlet ground state; density and Hardy bound justify Rayleigh formula. Extra constant contributes at most b²/(16n²), exact convergence, Lipschitz and concavity. Incumbent §5 already gives limiting infinite Jacobi chain and known crossover; new exact finite-n Sturm–Liouville representation and nonasymptotic error only. See [aldous-fill-polymer-coagfrag-sturm-crossover](supporting/aldous-fill-polymer-coagfrag-sturm-crossover.md).

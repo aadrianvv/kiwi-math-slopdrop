@@ -99,3 +99,7 @@ S0387	🖥️	results/algebra-and-coding/s0387-shumyatsky-coprime-commutators-fa
 S0391	🖥️	results/discrete-geometry-and-tilings/s0391-ball-exact-lp-embedding-dimension/combinatorial-gate.py	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
 S0410	⚙️	results/algebra-and-coding/s0410-ternary-pure-o-interval-counterexample/boij-migliore-miro-roig-nagel-zanello-ternary-interval-replay.js	Exact source verifier replayed; see report for role.
 S0450	🖥️	results/discrete-geometry-and-tilings/s0450-barany-roldan-pensado-planar-avoidance/variational-certificate.js	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+R212	🖥️	results/analysis-probability-and-optimization/r212-uniform-binary-agreement-subtrees/supporting/weighted-centroid-replay.js	Essential exact finite interval certificate for the new weighted-centroid lower bound; original exponent theorem is analytic.
+S0471	⚙️	results/analysis-probability-and-optimization/s0471-tto-model-dimension/truncated-toeplitz-exact-model-dimension-verify.js	Exact source verifier replayed; see report for role.
+S0477	🖥️	results/analysis-probability-and-optimization/s0477-shepp-slepian-sharp-persistence/median-ma1-replay.js	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+S0497	⚙️	results/algebra-and-coding/s0497-stanley-supersolvable-matroids/stanley-modular-uniform-replay.py	Exact source verifier replayed; see report for role.

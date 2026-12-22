@@ -271,3 +271,7 @@ It follows by (10), taking $`N\to\infty`$ and then $`y\to\infty`$, that $`\tau^+
 ## Reproducibility
 
 Both parts are analytic. No computational certificate or numerical approximation enters the proof.
+
+## Reviewed companion from the December campaign
+
+Incumbent PROOF §6 already proves atomlessness and lower-tail linear behavior; only full support/strict increase is added. Cold-read §4: normalized product submultiplicativity implies tail widths tend to 1 after removing initial primes; separated divisor logs of tail preserve forced prefix Z_a(D) in limit. Vary ratio of two huge primes via PNT and continuity of overlap yields multiplier densely in [3/4,1], repeated products reach every u∈(0,1). Valid. See [erdos-tenenbaum-dyadic-divisor-continuity](supporting/erdos-tenenbaum-dyadic-divisor-continuity.md).

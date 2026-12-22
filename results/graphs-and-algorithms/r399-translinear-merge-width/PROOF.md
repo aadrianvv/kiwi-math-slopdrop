@@ -182,3 +182,7 @@ $$
  m(n)\le 2C\big(m(\lfloor n/\ell\rfloor)+C_\ell n\big).
 $$
 Choosing $\ell>4C$ proves $m(n)=O(n)$ by induction, absorbing the finitely many $n<\ell$ in the constant. This holds for every fixed transduced class, as required. $\square$
+
+## Reviewed companion from the December campaign
+
+Cold-read checked global hideout corollary: minimal X with |Y|>α|X| distinct traces forces distance >α between X columns; after any ℓ-flip, low-ball vertices have ≤ℓ2^t neighbors in Y, so at most one per flip part. Apply incumbent R399 fixed transduction from source to unbounded trace complexity, Toruńczyk Gaifman flip transfer with fixed quantifier rank yields uniform radius and k-dependent exception bound. Reverse via original hideout lower width lemma. Distinct from exact fixed-r diagonal Question 11.3. See [torunczyk-global-hideout-characterization](supporting/torunczyk-global-hideout-characterization.md).

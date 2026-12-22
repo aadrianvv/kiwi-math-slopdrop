@@ -1,0 +1,27 @@
+## Companion: stronger exponential path and cluster tails at low temperature
+
+Use the model and the finite-edge Gibbs specification of the percolative-phase manuscript. Write \(C_d=\int_{\mathbb R^d}e^{-|u|}\,du\) and
+\[
+                \kappa=\lambda(2/\beta)^d C_d e^{-\beta h_1}.
+\]
+**Claim.** If \(\kappa<1\), then for almost every Poisson environment every Gibbs state has no infinite cluster, and each vertex's probability of a simple open path of \(n\) edges decays exponentially in \(n\). In particular all fixed finite intensities are nonpercolative for sufficiently large \(\beta\). If \(e\kappa<1\), the same statement holds for the tail of the number of vertices in each vertex's cluster. These are sufficient conditions, not an exact critical curve or monotonicity.
+
+This is distinct from [Ferrari–Pechersky–Sisko–Yambartsev, Theorem 5, published p.113303-4, Eq.(8)](https://bibliotecadigital.exactas.uba.ar/download/paper/paper_00222488_v51_n11_p_Ferrari.pdf#page=5), whose hypothesis is uniform shot noise \(T(\beta)=\sup_{x\in\Gamma}\sum_{y\ne x}e^{-\beta|x-y|}\). It fails a.s. for a positive-intensity Poisson process at every finite \(\beta\): independent unit cube counts are unbounded, and all within-cube distances are at most \(\sqrt d\). Nor does the dimension-corrected independent-edge upper comparison give all fixed intensities at low temperature, as its kernel tends to the indicator of the ball of radius \(2h_0\). The qualitative conclusion at every fixed intensity also follows by a weaker sequential path comparison: after the first path edge, its predecessor is open and the test edge costs at least its length plus h1−h0 in the Gibbs exponent. The resulting Poisson path-series ratio is λ C_d β^(−d) exp(−β(h1−h0)); no novelty is claimed for that qualitative implication. The new comparison with competing matchings gives the stronger h1 energy exponent (with the stated factor 2^d) and an exponential cluster-size tail.
+
+**Uniform finite-tree probability.** Fix a candidate tree \(T\) on \(v\ge2\) distinct vertices, and condition on all non-tree edges. Degrees from the conditioned edges are finite almost surely by the singleton upper bound in the main manuscript. Let \(d_x\) be the degree in \(T\), and compare the weight of the all-open tree to the weight of opening only a matching \(M\subseteq T\). At \(x\) this decreases the collision term by at least \(h_1\binom{d_x}{2}\), except that an unmatched vertex in \(M\) can lose the monomer reward, costing at most \(h_0\). Indeed, with \(k\) exterior edges and \(i\in\{0,1\}\) matching edges at \(x\), the comparison is \(h(k+d_x)-h(k+i)\). For \(k=0\) it is \(h_1\binom{d_x}{2}-h_0{\bf1}_{i=0}\), and for \(k\ge1\) it is \(h_1\binom{d_x}{2}+h_1k(d_x-i)\).
+
+Put \(E=\sum_x(\binom{d_x}{2}-(d_x-1))\ge0\), so the total collision contribution before monomers is \(h_1(v-2+E)\). Delete at most \(\sum_{d_x\ge3}(d_x-2)\le E\) edges to obtain a spanning linear forest \(F\): at each degree-\(d_x\) vertex mark any \(d_x-2\) incident edges, then delete the union. Its edges partition into two alternating matchings \(M_1,M_2\). The mean number of unmatched vertices in these matchings is \(v-|F|=\#\text{components}(F)\le E+1\), where \(|F|\) here counts edges. Every edge of the original tree is excluded from at least one matching. Taking the geometric mean of the two bounds from the Gibbs weight ratios gives
+\[
+ \Pr(T\text{ all open}\mid\text{exterior})\le
+ \exp\!\left(
+  -\beta\left[\tfrac12\sum_{e\in T}|e|+
+       h_1(v-2)-h_0+(h_1-h_0)E\right]\right)
+ \le e^{2\beta h_1+\beta h_0}\,e^{-\beta h_1 v}
+                  \prod_{e\in T}e^{-\beta|e|/2}.
+ \tag{A}
+\]
+The ratio bounds hold because each individual matching configuration has conditional probability at most one. A path has \(E=0\) and simply uses its two parity matchings.
+
+**Poisson and quenched transfer.** For a fixed environment and a root \(x\in\Gamma\), sum the deterministic bound (A) over ordered \(n\)-step self-avoiding paths from \(x\). This is a simultaneous bound on their union probability under every Gibbs state. By the Poisson factorial moment formula, the Palm expectation of this sum is at most \(e^{\beta(h_1+h_0)}\kappa^n\): integrate the free path vertices successively, each edge contributing \((2/\beta)^d C_d\). Equivalently, the mean of the sum over roots in a bounded window \(B\) is at most \(\lambda|B| e^{\beta(h_1+h_0)}\kappa^n\). For any \(\kappa<b<1\), its \(b^{-n}\)-weighted sum over \(n\) is thus a.s. finite. Intersect over integer windows covering space. On that one full environment event each root has a finite environment-dependent bound times \(b^n\), simultaneously for all Gibbs states. Local finiteness of open degrees makes an infinite component contain arbitrarily long simple paths from its root.
+
+For the volume-tail claim, a cluster of at least \(v\) vertices contains an open \(v\)-vertex tree through its root. Apply the same deterministic bound summed over such trees, with ordered \(v-1\) new vertices divided by \((v-1)!\) and \(v^{v-2}\) labelled tree shapes. Integrating a tree by eliminating leaves gives the same factor \((2/\beta)^d C_d\) per edge. The Palm expectation is at most \(e^{\beta(h_1+h_0)}[v^{v-2}/(v-1)!]\kappa^{v-1}\), and \(v^{v-2}/(v-1)!\le e^v\), so the identical window argument gives an exponential tail when \(e\kappa<1\). No ergodicity or measurable selection of Gibbs states is required.

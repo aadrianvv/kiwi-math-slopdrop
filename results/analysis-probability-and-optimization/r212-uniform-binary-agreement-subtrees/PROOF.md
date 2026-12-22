@@ -398,3 +398,7 @@ If $\beta\le2/5$, the sum $E U_1^\beta+E U_2^\beta=2A(\beta)$ is at least $2A$, 
 ## Reproducibility
 
 No computation is needed to establish the theorem. Section Q4 describes how to enclose the exponent to arbitrary precision by finite enumeration; the proof does not assume the outcome of any such enumeration.
+
+## Reviewed companion from the December campaign
+
+Full cold proof and exact certificate replay PASS. Marked-leaf weight 0.7m changes one-mark split domain, preserves independent uniform child shapes by size-dependent centroid bijection; two-mark unchanged Khezeli. Exact count and boundary tails give power-rate offspring matrix; sub/super Perron tests first moments, second moment and independent fixed-depth descendants yield lower tightness, and larger unmarked backbone gives polynomial lower tail. Checked rationalized one-dimensional integral formulae and ran embedded 65,536-cell exact BigInt interval cert: dx≥528296854/10^12, dy≥315035624/10^12, both positive. Thus β>0.45 for algorithm and incumbent optimal α≥β. Khezeli 2024 prior β≈.4464, Budzinski–Sénizergues upper separate; targeted search found no stronger exact same lower result. See [aldous-khezeli-weighted-centroid-agreement-exponent](supporting/aldous-khezeli-weighted-centroid-agreement-exponent.md).

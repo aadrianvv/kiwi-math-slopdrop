@@ -84,3 +84,7 @@ The [finite fair-word selector](../../formalization/KiwiLean/P5a/RecordSelector.
 discharges the last hypothesis shared by the lower-bound arguments.
 See the [formalization guide](../../formalization/README.md#p5a-sharp-logarithmic-orders-for-increasing-subsequences-in-walks)
 for the scope and replay commands.
+
+## Reviewed companion from the December campaign
+
+Full cold proof PASS conditional on incumbent sharp means. ABP stopping amplification gives exponential moments; rich endpoint-anchored blocks via CLT+confinement concatenate for upper-tail lower bound, confined descending independent blocks for lower-tail lower bound. Optimizing scales yields sharp log probabilities with correct log(en/k) and log(ek), excludes affine Gumbel via positive separated probabilities and finite support endpoint. Anchored link counts supermultiplicative yield Fekete rate, convexity and segment covering prove unanchored LDP for every centered finite-variance law including singular. Shortest possible repair intervals cost ≥r omissions; entropy count and independent prescribed disjoint repairs produce sharp endpoint entropy coefficient ε/r. No same tail theorem in cited ABP/numerical sources. See [borjes-schawe-hartmann-centered-walk-lis-sharp-tails](supporting/borjes-schawe-hartmann-centered-walk-lis-sharp-tails.md).

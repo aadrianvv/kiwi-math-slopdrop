@@ -14,7 +14,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (2) | | | |
 | **187.** | [Benjamini–Peres: binary and ternary Cantor harmonic measures are singular](../../results/analysis-probability-and-optimization/s0085-cantor-coding-harmonic-singularity/PROOF.md) | P36a | ⬜ | [✓](../../review/reports/s0085.md#5-prior-work) |
-| **344.** | [Benjamini–Peres Question 2: coding base can change zero to positive harmonic dimension](../../results/analysis-probability-and-optimization/s0152-benjamini-peres-coding-base-dimension/PROOF.md) | P36b | ⬜ | [✓](../../review/reports/s0152.md#5-prior-work) |
+| **354.** | [Benjamini–Peres Question 2: coding base can change zero to positive harmonic dimension](../../results/analysis-probability-and-optimization/s0152-benjamini-peres-coding-base-dimension/PROOF.md) | P36b | ⬜ | [✓](../../review/reports/s0152.md#5-prior-work) |
 
 ---
 

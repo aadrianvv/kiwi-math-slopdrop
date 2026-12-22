@@ -145,3 +145,7 @@ $$
 Equivalently, all successful blocks can have their binary choices hidden simultaneously. The measure-preserving flips commute on these disjoint blocks because each restores the entire state used to decide success in any later block. They preserve the set of successes. Every pattern of signs therefore has equal conditional weight given the orbit of these flips. The martingale argument does not require this stronger independence observation.
 
 The positive mean constant in §2 allows any fixed $\beta<\theta\log(2/\theta)$ with $\beta>0$, completing the proof.
+
+## Reviewed companion from the December campaign
+
+Full cold-read valid new fixed-left-pile multivariate functional CLT with positive-definite covariance, distinct from central profile. Clock transformation s→log s yields stationary rain, old configurations recovered under cutoff with exp tail, past deletion yields exponentially small disagreement and strong mixing. DMR theorem moment/mixing assumptions hold. Optional-box/reset coupling with unrevealed independent Bernoulli flags gives strictly positive variance in any direction. Strip/full rain eventual agreement and exponential log-clock error transfer path limit and covariance. Prior Aldous–Diaconis scalar CLTs and means explicitly credited, not new stationary marginal. See [aldous-diaconis-left-pile-functional-clt](supporting/aldous-diaconis-left-pile-functional-clt.md).

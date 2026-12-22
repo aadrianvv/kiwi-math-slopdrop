@@ -59,11 +59,17 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`r568-recursive-separable-bias/RARE-DEFECTS.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/RARE-DEFECTS.md) — Supporting
 - [`r568-recursive-separable-bias/README.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/README.md) — Supporting
 - [`r568-recursive-separable-bias/SPARSE-STABLE.md`](../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/SPARSE-STABLE.md) — Supporting
+- [`supporting/borjes-schawe-hartmann-centered-walk-lis-sharp-tails.md`](../projects/monotone-subsequences-of-walks/supporting/borjes-schawe-hartmann-centered-walk-lis-sharp-tails.md) — Notes or data
+- [`supporting/elliptic-stable-walk-lis-all-index-cone-exponents.md`](../projects/monotone-subsequences-of-walks/supporting/elliptic-stable-walk-lis-all-index-cone-exponents.md) — Notes or data
+- [`supporting/independent-stable-coordinate-walks-lis-high-dimension.md`](../projects/monotone-subsequences-of-walks/supporting/independent-stable-coordinate-walks-lis-high-dimension.md) — Notes or data
+- [`supporting/one-dimensional-stable-domain-of-attraction-lis-exponent.md`](../projects/monotone-subsequences-of-walks/supporting/one-dimensional-stable-domain-of-attraction-lis-exponent.md) — Notes or data
 - [`supporting/sharpwalk/PRIOR.md`](../projects/monotone-subsequences-of-walks/supporting/sharpwalk/PRIOR.md) — Notes or data
 - [`supporting/sharpwalk/extensions.md`](../projects/monotone-subsequences-of-walks/supporting/sharpwalk/extensions.md) — Notes or data
 - [`supporting/sharpwalk/fourier.md`](../projects/monotone-subsequences-of-walks/supporting/sharpwalk/fourier.md) — Notes or data
 - [`supporting/sharpwalk/lower.md`](../projects/monotone-subsequences-of-walks/supporting/sharpwalk/lower.md) — Notes or data
 - [`supporting/sharpwalk/upper.md`](../projects/monotone-subsequences-of-walks/supporting/sharpwalk/upper.md) — Notes or data
+- [`supporting/stable-walk-lis-fixed-index-exponent.md`](../projects/monotone-subsequences-of-walks/supporting/stable-walk-lis-fixed-index-exponent.md) — Notes or data
+- [`supporting/symmetric-stable-lis-all-indices-strictly-above-record-exponent.md`](../projects/monotone-subsequences-of-walks/supporting/symmetric-stable-lis-all-indices-strictly-above-record-exponent.md) — Notes or data
 - [`supporting/ultra/certificate.py`](../projects/monotone-subsequences-of-walks/supporting/ultra/certificate.py) — Code
 - [`supporting/ultra/coupling.md`](../projects/monotone-subsequences-of-walks/supporting/ultra/coupling.md) — Notes or data
 - [`supporting/ultra/fair.md`](../projects/monotone-subsequences-of-walks/supporting/ultra/fair.md) — Notes or data
@@ -339,9 +345,18 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`r551-random-hull-mixed-gaussian/RARE-LP.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/RARE-LP.md) — Supporting
 - [`r551-random-hull-mixed-gaussian/SMOOTH-TV.md`](../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/SMOOTH-TV.md) — Supporting
 
+## [P20](../projects/cyclic-polling-laws/README.md)
+
+- [`renewal-large-switchovers/supporting/boon-boxma-winands-large-switchovers-renewal.md`](../projects/cyclic-polling-laws/renewal-large-switchovers/supporting/boon-boxma-winands-large-switchovers-renewal.md) — Notes or data
+
 ## [P21](../projects/wqo-graph-ages/README.md)
 
 - [`../../results/posets-and-topology/s0306-pouzet-independent-coherent-wqo-orders/PROOF.md`](../results/posets-and-topology/s0306-pouzet-independent-coherent-wqo-orders/PROOF.md) — Primary
+
+## [P23](../projects/agreement-subtrees/README.md)
+
+- [`../../results/analysis-probability-and-optimization/r212-uniform-binary-agreement-subtrees/supporting/aldous-khezeli-weighted-centroid-agreement-exponent.md`](../results/analysis-probability-and-optimization/r212-uniform-binary-agreement-subtrees/supporting/aldous-khezeli-weighted-centroid-agreement-exponent.md) — Notes or data
+- [`../../results/analysis-probability-and-optimization/r212-uniform-binary-agreement-subtrees/supporting/weighted-centroid-replay.js`](../results/analysis-probability-and-optimization/r212-uniform-binary-agreement-subtrees/supporting/weighted-centroid-replay.js) — Code
 
 ## [P25](../projects/monadic-nip-orbits/README.md)
 
@@ -1028,6 +1043,15 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`PROOF.md`](../partials/r188-double-fundamental-bijection/PROOF.md) — Primary
 - [`period_two.cpp`](../partials/r188-double-fundamental-bijection/period_two.cpp) — Code
 
+## [R190](../results/posets-and-topology/r190-abk-wqo-decomposition/PROOF.md)
+
+- [`supporting/abraham-bonnet-kubis-dress-schiffels-positive-generation.md`](../results/posets-and-topology/r190-abk-wqo-decomposition/supporting/abraham-bonnet-kubis-dress-schiffels-positive-generation.md) — Notes or data
+- [`supporting/abraham-bonnet-kubis-positive-bqo-generation-closure.md`](../results/posets-and-topology/r190-abk-wqo-decomposition/supporting/abraham-bonnet-kubis-positive-bqo-generation-closure.md) — Notes or data
+
+## [R207](../results/number-theory-and-additive/r207-hall-tenenbaum-dyadic-divisor-law/PROOF.md)
+
+- [`supporting/erdos-tenenbaum-dyadic-divisor-continuity.md`](../results/number-theory-and-additive/r207-hall-tenenbaum-dyadic-divisor-law/supporting/erdos-tenenbaum-dyadic-divisor-continuity.md) — Notes or data
+
 ## [R260](../results/analysis-probability-and-optimization/r260-markov-compactification/PROOF.md)
 
 - [`GENERAL-MEASURES.md`](../results/analysis-probability-and-optimization/r260-markov-compactification/GENERAL-MEASURES.md) — Supporting
@@ -1038,10 +1062,22 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 
 - [`FINITE-SIZE.md`](../results/analysis-probability-and-optimization/r261-aldous-cayley-metropolis/FINITE-SIZE.md) — Supporting
 
+## [R280](../results/analysis-probability-and-optimization/r280-aldous-triangulation-rotation/PROOF.md)
+
+- [`supporting/aldous-branch-rotation-catalan-comparison.md`](../results/analysis-probability-and-optimization/r280-aldous-triangulation-rotation/supporting/aldous-branch-rotation-catalan-comparison.md) — Notes or data
+
+## [R291](../results/analysis-probability-and-optimization/r291-aldous-linear-polymer/PROOF.md)
+
+- [`supporting/aldous-fill-polymer-coagfrag-sturm-crossover.md`](../results/analysis-probability-and-optimization/r291-aldous-linear-polymer/supporting/aldous-fill-polymer-coagfrag-sturm-crossover.md) — Notes or data
+
 ## [R307](../results/analysis-probability-and-optimization/r307-aloha-success-bit/PROOF.md)
 
 - [`supporting/foss-hajek-turlikov-aloha-conjecture-two-counterexample.md`](../results/analysis-probability-and-optimization/r307-aloha-success-bit/supporting/foss-hajek-turlikov-aloha-conjecture-two-counterexample.md) — Notes or data
 - [`supporting/foss-hajek-turlikov-aloha-fixed-probe-threshold.md`](../results/analysis-probability-and-optimization/r307-aloha-success-bit/supporting/foss-hajek-turlikov-aloha-fixed-probe-threshold.md) — Notes or data
+
+## [R310](../results/analysis-probability-and-optimization/r310-central-patience-piles/PROOF.md)
+
+- [`supporting/aldous-diaconis-left-pile-functional-clt.md`](../results/analysis-probability-and-optimization/r310-central-patience-piles/supporting/aldous-diaconis-left-pile-functional-clt.md) — Notes or data
 
 ## [R325](../results/analysis-probability-and-optimization/r325-online-mst/PROOF.md)
 
@@ -1056,6 +1092,7 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R399](../results/graphs-and-algorithms/r399-translinear-merge-width/PROOF.md)
 
 - [`PROOF.md`](../results/graphs-and-algorithms/r399-translinear-merge-width/PROOF.md) — Primary
+- [`supporting/torunczyk-global-hideout-characterization.md`](../results/graphs-and-algorithms/r399-translinear-merge-width/supporting/torunczyk-global-hideout-characterization.md) — Notes or data
 
 ## [R400](../results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/PROOF.md)
 
@@ -1094,6 +1131,7 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r406-eremenko-three-rays/PROOF.md) — Primary
 - [`SECTOR.md`](../results/analysis-probability-and-optimization/r406-eremenko-three-rays/SECTOR.md) — Supplement
+- [`supporting/sibuya-pentagon-positive-zero-rigidity.md`](../results/analysis-probability-and-optimization/r406-eremenko-three-rays/supporting/sibuya-pentagon-positive-zero-rigidity.md) — Notes or data
 
 ## [R409](../results/analysis-probability-and-optimization/r409-olevskii-uniform-fourier-homeomorphisms/PROOF.md)
 
@@ -1702,6 +1740,7 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`MONOTONE.md`](../results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/MONOTONE.md) — Supporting
 - [`MULTIPLICATIVE.md`](../results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/MULTIPLICATIVE.md) — Supporting
 - [`TOTAL-LIFE.md`](../results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/TOTAL-LIFE.md) — Supporting
+- [`supporting/thorisson-null-renewal-relative-age-classification.md`](../results/analysis-probability-and-optimization/r569-thorisson-renewal-interval/supporting/thorisson-null-renewal-relative-age-classification.md) — Notes or data
 
 ## [R570](../results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/COLLISION.md)
 
@@ -1720,6 +1759,7 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R572](../results/analysis-probability-and-optimization/r572-aldous-fill-unsigned-flows/UNSIGNED.md)
 
 - [`UNSIGNED.md`](../results/analysis-probability-and-optimization/r572-aldous-fill-unsigned-flows/UNSIGNED.md) — Primary
+- [`supporting/aldous-fill-signed-path-covariance-sharp.md`](../results/analysis-probability-and-optimization/r572-aldous-fill-unsigned-flows/supporting/aldous-fill-signed-path-covariance-sharp.md) — Notes or data
 
 ## [R573](../results/analysis-probability-and-optimization/r573-aldous-sequential-spectral-estimation/PROOF.md)
 
@@ -1738,6 +1778,7 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`SMALL-GAPS.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/SMALL-GAPS.md) — Supporting
 - [`UNIVERSAL-VARIANCE.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/UNIVERSAL-VARIANCE.md) — Supporting
 - [`UPPER-MERGE.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/UPPER-MERGE.md) — Supporting
+- [`supporting/aldous-bayesian-laplacian-sharp-recovery.md`](../results/analysis-probability-and-optimization/r574-aldous-bayesian-laplacian/supporting/aldous-bayesian-laplacian-sharp-recovery.md) — Notes or data
 
 ## [R575](../results/graphs-and-algorithms/r575-cut-polytope-fast-witness/PROOF.md)
 
@@ -3640,6 +3681,7 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [S0378](../results/analysis-probability-and-optimization/s0378-wachtel-ladder-renewal-threshold/PROOF.md)
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/s0378-wachtel-ladder-renewal-threshold/PROOF.md) — Primary
+- [`supporting/caravenna-chaumont-die-at-zero-renewal-criterion.md`](../results/analysis-probability-and-optimization/s0378-wachtel-ladder-renewal-threshold/supporting/caravenna-chaumont-die-at-zero-renewal-criterion.md) — Notes or data
 - [`wachtel-ladder-renewal-critical-pure-power.md`](../results/analysis-probability-and-optimization/s0378-wachtel-ladder-renewal-threshold/wachtel-ladder-renewal-critical-pure-power.md) — Notes or data
 
 ## [S0379](../results/analysis-probability-and-optimization/s0379-aldous-lanoue-salez-spatial-density-limit/PROOF.md)
@@ -3994,3 +4036,256 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 - [`barany-roldan-pensado-planar-void-variational-maximum.md`](../results/discrete-geometry-and-tilings/s0450-barany-roldan-pensado-planar-avoidance/barany-roldan-pensado-planar-void-variational-maximum.md) — Notes or data
 - [`roldan-pensado-planar-lattice-void-quarter-counterexample.md`](../results/discrete-geometry-and-tilings/s0450-barany-roldan-pensado-planar-avoidance/roldan-pensado-planar-lattice-void-quarter-counterexample.md) — Notes or data
 - [`variational-certificate.js`](../results/discrete-geometry-and-tilings/s0450-barany-roldan-pensado-planar-avoidance/variational-certificate.js) — Code
+
+## [S0451](../results/analysis-probability-and-optimization/s0451-galicza-pete-sparse-reconstruction/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0451-galicza-pete-sparse-reconstruction/PROOF.md) — Primary
+
+## [S0452](../results/analysis-probability-and-optimization/s0452-riesz-segments-all/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0452-riesz-segments-all/PROOF.md) — Primary
+
+## [S0453](../results/analysis-probability-and-optimization/s0453-freitas-laugesen-robin-collapse/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0453-freitas-laugesen-robin-collapse/PROOF.md) — Primary
+
+## [S0454](../results/discrete-geometry-and-tilings/s0454-kabluchko-poisson-fixed-face-laws/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s0454-kabluchko-poisson-fixed-face-laws/PROOF.md) — Primary
+
+## [S0455](../results/analysis-probability-and-optimization/s0455-erdos-revesz-essentially-covered/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0455-erdos-revesz-essentially-covered/PROOF.md) — Primary
+- [`erdos-revesz-essentially-covered-centered-square-radial-process.md`](../results/analysis-probability-and-optimization/s0455-erdos-revesz-essentially-covered/erdos-revesz-essentially-covered-centered-square-radial-process.md) — Notes or data
+
+## [S0456](../results/analysis-probability-and-optimization/s0456-benjamini-izkovsky-kesten-bridge-range/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0456-benjamini-izkovsky-kesten-bridge-range/PROOF.md) — Primary
+- [`benjamini-izkovsky-kesten-bridge-range-nonvanishing.md`](../results/analysis-probability-and-optimization/s0456-benjamini-izkovsky-kesten-bridge-range/benjamini-izkovsky-kesten-bridge-range-nonvanishing.md) — Notes or data
+
+## [S0457](../results/analysis-probability-and-optimization/s0457-khoshnevisan-brownian-sheet-unweighted-ratio-counterexample/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0457-khoshnevisan-brownian-sheet-unweighted-ratio-counterexample/PROOF.md) — Primary
+
+## [S0458](../results/analysis-probability-and-optimization/s0458-jordan-positive-map-hierarchy/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0458-jordan-positive-map-hierarchy/PROOF.md) — Primary
+- [`jordan-three-contractive-counterexample.md`](../results/analysis-probability-and-optimization/s0458-jordan-positive-map-hierarchy/jordan-three-contractive-counterexample.md) — Notes or data
+- [`jordan-three-strict-positivity-hierarchy.md`](../results/analysis-probability-and-optimization/s0458-jordan-positive-map-hierarchy/jordan-three-strict-positivity-hierarchy.md) — Notes or data
+
+## [S0459](../results/analysis-probability-and-optimization/s0459-mazya-fredholm-signed-ray/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0459-mazya-fredholm-signed-ray/PROOF.md) — Primary
+- [`mazya-double-layer-fredholm-signed-angle-chains.md`](../results/analysis-probability-and-optimization/s0459-mazya-fredholm-signed-ray/mazya-double-layer-fredholm-signed-angle-chains.md) — Notes or data
+
+## [S0460](../results/analysis-probability-and-optimization/s0460-tto-bounded-symbol-nondensity/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0460-tto-bounded-symbol-nondensity/PROOF.md) — Primary
+
+## [S0461](../results/algebra-and-coding/s0461-macaulay-long-chain-any-field/PROOF.md)
+
+- [`PROOF.md`](../results/algebra-and-coding/s0461-macaulay-long-chain-any-field/PROOF.md) — Primary
+- [`kuzmanovski-colored-quotient-rings-all-macaulay-orders.md`](../results/algebra-and-coding/s0461-macaulay-long-chain-any-field/kuzmanovski-colored-quotient-rings-all-macaulay-orders.md) — Notes or data
+
+## [S0462](../results/enumerative-combinatorics/s0462-murai-unreachable-graph-shifts/PROOF.md)
+
+- [`PROOF.md`](../results/enumerative-combinatorics/s0462-murai-unreachable-graph-shifts/PROOF.md) — Primary
+
+## [S0463](../results/number-theory-and-additive/s0463-stable-quadratic-superquadratic-prime-subsequence/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/s0463-stable-quadratic-superquadratic-prime-subsequence/PROOF.md) — Primary
+
+## [S0464](../results/discrete-geometry-and-tilings/s0464-eldan-random-point-volume-lower-bound/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s0464-eldan-random-point-volume-lower-bound/PROOF.md) — Primary
+- [`eldan-random-point-volume-square-root-exponent.md`](../results/discrete-geometry-and-tilings/s0464-eldan-random-point-volume-lower-bound/eldan-random-point-volume-square-root-exponent.md) — Notes or data
+
+## [S0465](../results/discrete-geometry-and-tilings/s0465-aldous-largest-empty-box-extremes/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s0465-aldous-largest-empty-box-extremes/PROOF.md) — Primary
+- [`aldous-largest-empty-box-nonuniform-density-minimum.md`](../results/discrete-geometry-and-tilings/s0465-aldous-largest-empty-box-extremes/aldous-largest-empty-box-nonuniform-density-minimum.md) — Notes or data
+
+## [S0466](../results/analysis-probability-and-optimization/s0466-poisson-voronoi-true-diameter/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0466-poisson-voronoi-true-diameter/PROOF.md) — Primary
+- [`chenavier-poisson-voronoi-diameter-exact-tail-constant.md`](../results/analysis-probability-and-optimization/s0466-poisson-voronoi-true-diameter/chenavier-poisson-voronoi-diameter-exact-tail-constant.md) — Notes or data
+
+## [S0467](../results/analysis-probability-and-optimization/s0467-brownian-fixed-shape-pascal/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0467-brownian-fixed-shape-pascal/PROOF.md) — Primary
+- [`drewitz-sousi-sun-exit-pascal-fails-near-ball.md`](../results/analysis-probability-and-optimization/s0467-brownian-fixed-shape-pascal/drewitz-sousi-sun-exit-pascal-fails-near-ball.md) — Notes or data
+- [`peres-sousi-wiener-sausage-pascal-fails-near-ball.md`](../results/analysis-probability-and-optimization/s0467-brownian-fixed-shape-pascal/peres-sousi-wiener-sausage-pascal-fails-near-ball.md) — Notes or data
+
+## [S0468](../results/analysis-probability-and-optimization/s0468-lyons-cubical-determinantal-forest-torsion/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0468-lyons-cubical-determinantal-forest-torsion/PROOF.md) — Primary
+
+## [S0469](../results/analysis-probability-and-optimization/s0469-pemantle-urn-face-density-singular-limit/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0469-pemantle-urn-face-density-singular-limit/PROOF.md) — Primary
+
+## [S0470](../results/analysis-probability-and-optimization/s0470-brown-kim-koopman-gaps/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0470-brown-kim-koopman-gaps/PROOF.md) — Primary
+
+## [S0471](../results/analysis-probability-and-optimization/s0471-tto-model-dimension/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0471-tto-model-dimension/PROOF.md) — Primary
+- [`truncated-toeplitz-exact-model-dimension-verify.js`](../results/analysis-probability-and-optimization/s0471-tto-model-dimension/truncated-toeplitz-exact-model-dimension-verify.js) — Code
+
+## [S0472](../results/analysis-probability-and-optimization/s0472-neumann-heat-trace-late/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0472-neumann-heat-trace-late/PROOF.md) — Primary
+
+## [S0473](../results/discrete-geometry-and-tilings/s0473-schneider-random-hull-flat-curvature/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s0473-schneider-random-hull-flat-curvature/PROOF.md) — Primary
+
+## [S0474](../results/analysis-probability-and-optimization/s0474-singular-spectral-full-support/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0474-singular-spectral-full-support/PROOF.md) — Primary
+- [`spectral-closed-support-priority.md`](../results/analysis-probability-and-optimization/s0474-singular-spectral-full-support/spectral-closed-support-priority.md) — Notes or data
+
+## [S0475](../results/discrete-geometry-and-tilings/s0475-aldous-great-sphere-belt-extremes/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s0475-aldous-great-sphere-belt-extremes/PROOF.md) — Primary
+- [`aldous-great-sphere-belt-nonuniform-funk-minima.md`](../results/discrete-geometry-and-tilings/s0475-aldous-great-sphere-belt-extremes/aldous-great-sphere-belt-nonuniform-funk-minima.md) — Notes or data
+
+## [S0476](../results/analysis-probability-and-optimization/s0476-pemantle-peres-explosion-convexified-tails/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0476-pemantle-peres-explosion-convexified-tails/PROOF.md) — Primary
+- [`pemantle-peres-explosion-rapid-lower-tails.md`](../results/analysis-probability-and-optimization/s0476-pemantle-peres-explosion-convexified-tails/pemantle-peres-explosion-rapid-lower-tails.md) — Notes or data
+- [`pemantle-peres-explosion-smooth-slowly-varying-tails.md`](../results/analysis-probability-and-optimization/s0476-pemantle-peres-explosion-convexified-tails/pemantle-peres-explosion-smooth-slowly-varying-tails.md) — Notes or data
+
+## [S0477](../results/analysis-probability-and-optimization/s0477-shepp-slepian-sharp-persistence/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0477-shepp-slepian-sharp-persistence/PROOF.md) — Primary
+- [`median-ma1-replay.js`](../results/analysis-probability-and-optimization/s0477-shepp-slepian-sharp-persistence/median-ma1-replay.js) — Code
+- [`shepp-slepian-high-barrier-second-order.md`](../results/analysis-probability-and-optimization/s0477-shepp-slepian-sharp-persistence/shepp-slepian-high-barrier-second-order.md) — Notes or data
+- [`shepp-slepian-median-ma1-certificate.md`](../results/analysis-probability-and-optimization/s0477-shepp-slepian-sharp-persistence/shepp-slepian-median-ma1-certificate.md) — Notes or data
+
+## [S0478](../results/analysis-probability-and-optimization/s0478-morters-peres-brownian-trace-sublinear-entropy/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0478-morters-peres-brownian-trace-sublinear-entropy/PROOF.md) — Primary
+- [`morters-peres-brownian-trace-finite-total-curvature-null-intersections.md`](../results/analysis-probability-and-optimization/s0478-morters-peres-brownian-trace-sublinear-entropy/morters-peres-brownian-trace-finite-total-curvature-null-intersections.md) — Notes or data
+- [`morters-peres-brownian-trace-holder-tangent-null-intersections.md`](../results/analysis-probability-and-optimization/s0478-morters-peres-brownian-trace-sublinear-entropy/morters-peres-brownian-trace-holder-tangent-null-intersections.md) — Notes or data
+
+## [S0479](../results/analysis-probability-and-optimization/s0479-reitzner-planar-boundary-polygons-turning-laws/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0479-reitzner-planar-boundary-polygons-turning-laws/PROOF.md) — Primary
+- [`reitzner-planar-boundary-polygons-curvature-cusp-transition.md`](../results/analysis-probability-and-optimization/s0479-reitzner-planar-boundary-polygons-turning-laws/reitzner-planar-boundary-polygons-curvature-cusp-transition.md) — Notes or data
+- [`reitzner-planar-boundary-polygons-exact-gaussian-criterion.md`](../results/analysis-probability-and-optimization/s0479-reitzner-planar-boundary-polygons-turning-laws/reitzner-planar-boundary-polygons-exact-gaussian-criterion.md) — Notes or data
+- [`reitzner-planar-boundary-polygons-loglog-strong-law-threshold.md`](../results/analysis-probability-and-optimization/s0479-reitzner-planar-boundary-polygons-turning-laws/reitzner-planar-boundary-polygons-loglog-strong-law-threshold.md) — Notes or data
+
+## [S0480](../results/analysis-probability-and-optimization/s0480-juillet-poset-markov-couplings/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0480-juillet-poset-markov-couplings/PROOF.md) — Primary
+- [`juillet-poset-markov-couplings-arbitrary-index.md`](../results/analysis-probability-and-optimization/s0480-juillet-poset-markov-couplings/juillet-poset-markov-couplings-arbitrary-index.md) — Notes or data
+
+## [S0481](../results/analysis-probability-and-optimization/s0481-ferrari-pechersky-gibbs-high-temperature-threshold/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0481-ferrari-pechersky-gibbs-high-temperature-threshold/PROOF.md) — Primary
+- [`ferrari-pechersky-sisko-yambartsev-gibbs-point-graphs-low-temperature.md`](../results/analysis-probability-and-optimization/s0481-ferrari-pechersky-gibbs-high-temperature-threshold/ferrari-pechersky-sisko-yambartsev-gibbs-point-graphs-low-temperature.md) — Notes or data
+- [`ferrari-pechersky-sisko-yambartsev-gibbs-point-graphs-percolative-phase.md`](../results/analysis-probability-and-optimization/s0481-ferrari-pechersky-gibbs-high-temperature-threshold/ferrari-pechersky-sisko-yambartsev-gibbs-point-graphs-percolative-phase.md) — Notes or data
+
+## [S0482](../results/algebra-and-coding/s0482-saito-primitive-monodromy/PROOF.md)
+
+- [`PROOF.md`](../results/algebra-and-coding/s0482-saito-primitive-monodromy/PROOF.md) — Primary
+- [`hertling-zilke-saito-arbitrary-pair-overlap.md`](../results/algebra-and-coding/s0482-saito-primitive-monodromy/hertling-zilke-saito-arbitrary-pair-overlap.md) — Notes or data
+- [`hertling-zilke-saito-prime-overlap-monodromy.md`](../results/algebra-and-coding/s0482-saito-primitive-monodromy/hertling-zilke-saito-prime-overlap-monodromy.md) — Notes or data
+
+## [S0483](../results/algebra-and-coding/s0483-salem-abelian-distortion-threshold/PROOF.md)
+
+- [`PROOF.md`](../results/algebra-and-coding/s0483-salem-abelian-distortion-threshold/PROOF.md) — Primary
+
+## [S0484](../results/algebra-and-coding/s0484-van-douwen-stiff-nonshrinking/PROOF.md)
+
+- [`PROOF.md`](../results/algebra-and-coding/s0484-van-douwen-stiff-nonshrinking/PROOF.md) — Primary
+
+## [S0485](../results/analysis-probability-and-optimization/s0485-nearest-neighbor-distribution-free-concentration/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0485-nearest-neighbor-distribution-free-concentration/PROOF.md) — Primary
+
+## [S0486](../results/number-theory-and-additive/s0486-erdos-sarkozy-distinct-summands/PROOF.md)
+
+- [`PROOF.md`](../results/number-theory-and-additive/s0486-erdos-sarkozy-distinct-summands/PROOF.md) — Primary
+
+## [S0487](../results/analysis-probability-and-optimization/s0487-hu-taylor-metric-infimum/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0487-hu-taylor-metric-infimum/PROOF.md) — Primary
+
+## [S0488](../results/graphs-and-algorithms/s0488-hanani-tutte-two-terminals/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/s0488-hanani-tutte-two-terminals/PROOF.md) — Primary
+- [`hanani-tutte-k4n-exact-z2-genus.md`](../results/graphs-and-algorithms/s0488-hanani-tutte-two-terminals/hanani-tutte-k4n-exact-z2-genus.md) — Notes or data
+- [`hanani-tutte-many-two-amalgamations.md`](../results/graphs-and-algorithms/s0488-hanani-tutte-two-terminals/hanani-tutte-many-two-amalgamations.md) — Notes or data
+
+## [S0489](../results/discrete-geometry-and-tilings/s0489-sparse-geometric-bisection-cheeger/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s0489-sparse-geometric-bisection-cheeger/PROOF.md) — Primary
+- [`muller-penrose-cheeger-large-fixed-log-density.md`](../results/discrete-geometry-and-tilings/s0489-sparse-geometric-bisection-cheeger/muller-penrose-cheeger-large-fixed-log-density.md) — Notes or data
+- [`muller-penrose-sparse-geometric-bisection-exact-strong-law.md`](../results/discrete-geometry-and-tilings/s0489-sparse-geometric-bisection-cheeger/muller-penrose-sparse-geometric-bisection-exact-strong-law.md) — Notes or data
+
+## [S0490](../results/analysis-probability-and-optimization/s0490-lyons-determinantal-spectral-mixtures/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0490-lyons-determinantal-spectral-mixtures/PROOF.md) — Primary
+
+## [S0491](../results/discrete-geometry-and-tilings/s0491-product-random-polytopes/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s0491-product-random-polytopes/PROOF.md) — Primary
+- [`besau-gusakova-thale-all-beta-exact-faces-and-weighted-loss.md`](../results/discrete-geometry-and-tilings/s0491-product-random-polytopes/besau-gusakova-thale-all-beta-exact-faces-and-weighted-loss.md) — Notes or data
+- [`besau-gusakova-thale-block-beta-all-face-exact-constants.md`](../results/discrete-geometry-and-tilings/s0491-product-random-polytopes/besau-gusakova-thale-block-beta-all-face-exact-constants.md) — Notes or data
+- [`besau-gusakova-thale-block-beta-all-face-orders-exact-vertices.md`](../results/discrete-geometry-and-tilings/s0491-product-random-polytopes/besau-gusakova-thale-block-beta-all-face-orders-exact-vertices.md) — Notes or data
+- [`besau-gusakova-thale-block-beta-facet-exact-constant.md`](../results/discrete-geometry-and-tilings/s0491-product-random-polytopes/besau-gusakova-thale-block-beta-facet-exact-constant.md) — Notes or data
+- [`besau-gusakova-thale-negative-beta-all-faces-and-missing-volume.md`](../results/discrete-geometry-and-tilings/s0491-product-random-polytopes/besau-gusakova-thale-negative-beta-all-faces-and-missing-volume.md) — Notes or data
+- [`besau-gusakova-thale-product-floating-bodies-sharp-depth.md`](../results/discrete-geometry-and-tilings/s0491-product-random-polytopes/besau-gusakova-thale-product-floating-bodies-sharp-depth.md) — Notes or data
+- [`besau-gusakova-thale-smooth-products-and-depth-factorization.md`](../results/discrete-geometry-and-tilings/s0491-product-random-polytopes/besau-gusakova-thale-smooth-products-and-depth-factorization.md) — Notes or data
+
+## [S0492](../results/posets-and-topology/s0492-knudsen-sink-asphericity/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/s0492-knudsen-sink-asphericity/PROOF.md) — Primary
+
+## [S0493](../results/analysis-probability-and-optimization/s0493-metric-coalescent-delayed-finite-support/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0493-metric-coalescent-delayed-finite-support/PROOF.md) — Primary
+
+## [S0494](../results/graphs-and-algorithms/s0494-lyons-rooted-domination-return/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/s0494-lyons-rooted-domination-return/PROOF.md) — Primary
+
+## [S0495](../results/analysis-probability-and-optimization/s0495-aldous-bandyopadhyay-discounted-tree-endogeny/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0495-aldous-bandyopadhyay-discounted-tree-endogeny/PROOF.md) — Primary
+- [`aldous-bandyopadhyay-finite-mean-moment-boundary.md`](../results/analysis-probability-and-optimization/s0495-aldous-bandyopadhyay-discounted-tree-endogeny/aldous-bandyopadhyay-finite-mean-moment-boundary.md) — Notes or data
+
+## [S0496](../results/analysis-probability-and-optimization/s0496-daley-kreinin-trengove-high-variance-envelope/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0496-daley-kreinin-trengove-high-variance-envelope/PROOF.md) — Primary
+
+## [S0497](../results/algebra-and-coding/s0497-stanley-supersolvable-matroids/PROOF.md)
+
+- [`PROOF.md`](../results/algebra-and-coding/s0497-stanley-supersolvable-matroids/PROOF.md) — Primary
+- [`stanley-modular-cographic-burning.md`](../results/algebra-and-coding/s0497-stanley-supersolvable-matroids/stanley-modular-cographic-burning.md) — Notes or data
+- [`stanley-modular-corank-two-all.md`](../results/algebra-and-coding/s0497-stanley-supersolvable-matroids/stanley-modular-corank-two-all.md) — Notes or data
+- [`stanley-modular-corank-two-witness.md`](../results/algebra-and-coding/s0497-stanley-supersolvable-matroids/stanley-modular-corank-two-witness.md) — Notes or data
+- [`stanley-modular-corank-two.md`](../results/algebra-and-coding/s0497-stanley-supersolvable-matroids/stanley-modular-corank-two.md) — Notes or data
+- [`stanley-modular-uniform-any-corank.md`](../results/algebra-and-coding/s0497-stanley-supersolvable-matroids/stanley-modular-uniform-any-corank.md) — Notes or data
+- [`stanley-modular-uniform-replay.py`](../results/algebra-and-coding/s0497-stanley-supersolvable-matroids/stanley-modular-uniform-replay.py) — Code
+- [`stanley-supersolvable-replay.md`](../results/algebra-and-coding/s0497-stanley-supersolvable-matroids/stanley-supersolvable-replay.md) — Notes or data
+
+## [S0498](../results/posets-and-topology/s0498-jonsson-uniform-suspension/PROOF.md)
+
+- [`PROOF.md`](../results/posets-and-topology/s0498-jonsson-uniform-suspension/PROOF.md) — Primary
+- [`jonsson-independence-betti-forbidden-biclique-planar.md`](../results/posets-and-topology/s0498-jonsson-uniform-suspension/jonsson-independence-betti-forbidden-biclique-planar.md) — Notes or data
+
+## [S0499](../results/analysis-probability-and-optimization/s0499-kulik-palmowski-discounted-busy-period-tail/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0499-kulik-palmowski-discounted-busy-period-tail/PROOF.md) — Primary
+
+## [S0500](../results/analysis-probability-and-optimization/s0500-fodor-hug-ziebarth-circumscribed-volume-fluctuations/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0500-fodor-hug-ziebarth-circumscribed-volume-fluctuations/PROOF.md) — Primary
+
+## [S0501](../results/analysis-probability-and-optimization/s0501-lo-wade-centre-mass-no-moment-escape/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0501-lo-wade-centre-mass-no-moment-escape/PROOF.md) — Primary

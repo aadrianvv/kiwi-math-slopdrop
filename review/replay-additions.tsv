@@ -122,3 +122,7 @@ exit	script	seconds	last_line
 0	results/discrete-geometry-and-tilings/s0391-ball-exact-lp-embedding-dimension/combinatorial-gate.py	0.0	K0277 gate certificate passed
 0	results/algebra-and-coding/s0410-ternary-pure-o-interval-counterexample/boij-migliore-miro-roig-nagel-zanello-ternary-interval-replay.js	0.2	}
 0	results/discrete-geometry-and-tilings/s0450-barany-roldan-pensado-planar-avoidance/variational-certificate.js	0.2	1588 303 25001379603009173347
+0	results/analysis-probability-and-optimization/r212-uniform-binary-agreement-subtrees/supporting/weighted-centroid-replay.js	0.8	dy [ '315035624', '962368413' ]
+0	results/analysis-probability-and-optimization/s0471-tto-model-dimension/truncated-toeplitz-exact-model-dimension-verify.js	0.1	7 56
+0	results/analysis-probability-and-optimization/s0477-shepp-slepian-sharp-persistence/median-ma1-replay.js	1.8	Median bracket and both integer quadratures verified
+0	results/algebra-and-coding/s0497-stanley-supersolvable-matroids/stanley-modular-uniform-replay.py	0.5	PASS two uniform quotient factors over GF(5), independent rank and leading-term polynomials: (1, 8, 36, 100, 207, 248, 205)

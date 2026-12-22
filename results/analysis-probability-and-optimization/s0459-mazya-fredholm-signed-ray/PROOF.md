@@ -1,0 +1,70 @@
+# A signed-ray-chain formula for the Fredholm radius of the harmonic double layer
+
+December 18, 2026. This answers the geometric-representation request in [Maz’ya 2018, §4.3 Problem 16](https://link.springer.com/content/pdf/10.1007/s00020-018-2460-8.pdf#page=12) by an iterated, signed solid-angle formula, not a one-step formula. The one-step variation description and the geometric boundary rows are classical: [Král 1965, I](https://dml.cz/handle/10338.dmlcz/100686), [II](https://dml.cz/handle/10338.dmlcz/100695), [Burago–Maz’ya 1967](https://www.mathnet.ru/eng/znsl2189), and [Král–Medková 2001, pp. 670–673](https://dml.cz/bitstream/handle/10338.dmlcz/134114/MathBohem_126-2001-4_1.pdf#page=3). In particular, despite the broad title of Král’s 1965 paper, Part I Theorem 1.20 and Part II Theorem 3.4 (p. 582; see also the summary on p. 588) compute the distance to compact operators for finite rectifiable Jordan boundary curves, not the inverse spectral radius of the quotient in Maz’ya’s definition. Král–Medková compare equivalent norms and weighted one-step variation. The point here is an exact iterated signed formula in the original supremum norm, with the supremum over germs outside the spectral limit and every chain confined to an arbitrarily small prescribed germ. Local spectrum formulas on \(L^2\) in particular boundary classes (such as [Chandler-Wilde–Hagger–Perfekt–Virtanen 2023](https://doi.org/10.1007/s00211-023-01353-z)) are not assertions for this \(C(\partial D)\) norm. Targeted checks found no matching general signed-chain formula; no first-proof certification is intended.
+
+## 1. The geometric construction and formula
+
+Let \(D\subset\mathbb R^n\) be bounded and open, \(n\ge2\), and \(X=\partial D\). Assume finite uniform solid-angle variation: for \(x\in X\), the spherical average of the number of measure-theoretic hits on \(\{x+r\theta:r>0\}\) is uniformly bounded. Equivalently, use the average of the one-dimensional variations on \((0,\infty)\) of \(i_{x,\theta}(r)={\bf1}_D(x+r\theta)\), disregarding changes on one-dimensional null sets. A finite number of hits means that the indicator is a step function up to a null set. Let \(\sigma=|S^{n-1}|\). Let \(\nu_x\) be the signed angular measure placing \(+1\) at each exit and \(-1\) at each entrance along each ray, and averaging with \(d\theta/\sigma\). The origin of a ray is not a hit. Define
+\[
+ d(x)=\sigma^{-1}\int_{S^{n-1}}i_{x,\theta}(0+)\,d\theta,\qquad
+ \mu_x=(1-2d(x))\delta_x+2\nu_x .
+\]
+Thus \(d(x)\) is the usual volume density, by polar coordinates and bounded convergence. Ray variations are finite for almost every direction; the signed measures are measurable in direction, for example by testing the distributional derivative of \(i_{x,\theta}\) on a countable smooth dense test class on compact radial intervals and then using the Borel monotone class theorem. The row \(\mu_x\) is the double layer in the usual arithmetical-mean normalization \(T=2W_{\rm int}-I\), where \(W_{\rm int}\) is the continuous interior trace with the sign for which \(W_{\rm int}1=1\). For \(cW_{\rm int}-\beta I\) instead, use \((c(1-d(x))-\beta)\delta_x+c\nu_x\) throughout. This specifies sign, scalar and identity-shift conventions separately; the overall sign of an operator does not affect its Fredholm radius.
+
+Fix \(p\in X\), choose any continuous \(0\le\psi\le1\) equal to one in a neighborhood of \(p\) and supported in any deliberately chosen neighborhood of \(p\), and set
+\[
+ \mu^{\psi}_x(dy)=\psi(x)\psi(y)\,\mu_x(dy).
+\]
+For each integer \(k\ge1\), let \(\gamma_{x,k}^{\psi}\) be the signed measure of the final point of a \(k\)-step chain, with successive rules \(\mu_{x_0}^{\psi}(dx_1)\cdots\mu_{x_{k-1}}^{\psi}(dx_k)\) and \(x_0=x\). It is the sum with signs over all intermediate ray choices and diagonal holds, before taking the variation of the **final** measure. Put
+\[
+ A_k(p)=\lim_{\delta\downarrow0}\ \sup_{x\in X\cap B(p,\delta)}
+   |\gamma^\psi_{x,k}|\big((X\cap B(p,\delta))\setminus\{p\}\big).
+ \tag{1}
+\]
+The limit exists by nesting, and its value does not depend on \(\psi\). In particular only the oriented domain germ near \(p\) is needed to compute it. If \(p\) is isolated, it is zero. If \(p\) is not isolated one can equivalently keep \(p\) in the endpoint set under the supremum. All finite sums and integrals here are defined just from the geometry; the endpoint variation can equivalently be obtained from finite Borel partitions.
+
+The exact representation is
+\[
+ \boxed{\displaystyle
+ \mathcal R(T)^{-1}
+       =\sup_{p\in X}\lim_{k\to\infty} A_k(p)^{1/k}
+       =\inf_{k\ge1}\big(\sup_{p\in X} A_k(p)\big)^{1/k}.}
+ \tag{2}
+\]
+As usual \(1/0=\infty\) for the radius. There is also the exact identity \(\|T^k\|_{\rm ess}=\max_{p\in X}A_k(p)\) for every \(k\). In particular \(k=1\) is the essential-norm test and not in general a substitute for (2).
+
+## 2. Identification, continuity, and the off-diagonal compact ideal
+
+Let \(h_x\) be the fundamental solution with \(-\Delta_yh_x=\delta_x\), so \(\nabla_y h_x(y)=(x-y)/(\sigma|x-y|^n)\). For smooth compactly supported \(\varphi\), integration by parts on the rays gives
+\[
+ \int_D\nabla\varphi(y)\cdot\nabla_yh_x(y)\,dy
+          =d(x)\varphi(x)-\int_X\varphi\,d\nu_x.
+\]
+In fact the left side is \(-\sigma^{-1}\int i_{x,\theta}(r)\partial_r\varphi(x+r\theta)\,dr\,d\theta\); the radial derivative measure \(-di_{x,\theta}\) has the signs declared above. On \(D\), the potential with density \(\varphi|_X\) and our sign is \(\varphi(x)-\int_D\nabla\varphi\cdot\nabla_y h_x\), the Green formula realization of the double layer. This expression is continuous in \(x\) for smooth \(\varphi\), by local \(L^1\)-translation continuity of \(\nabla h\). Hence the same expression gives its inside trace; the uniform variation bound and uniform density of smooth restrictions then give the bounded operator on \(C(X)\) with the claimed row. This direct argument also works if one elects to keep null slits in the topological boundary. Weak-* row continuity and uniformly bounded total variation make row evaluations on every Borel set measurable by a monotone class argument, justifying all signed chain integrals.
+
+For completeness the finite-perimeter step can be obtained directly from the same rows. In an open region avoiding \(x_j\in X\), \(\nu_{x_j}=\nabla_y h_{x_j}\cdot D{\bf1}_D\) as distributions: test the preceding identity off \(x_j\) and use \(\Delta_y h_{x_j}=0\) there. At each \(y_0\) choose \(n+1\) affinely independent boundary points \(x_j\ne y_0\). They exist since every point of \(D\) lies between two boundary points on a line avoiding \(y_0\) (if the point equals \(y_0\), use other points of the open set for the affine span). The vectors \(y_0-x_j\) span, so some \(n\) gradient vectors are a smooth local basis. Solving the finite system with smooth coefficients shows all distributional partial derivatives of \({\bf1}_D\) are finite measures locally. A finite cover of the compact boundary, off which the derivatives are zero, gives a finite vector measure \(D{\bf1}_D\). In particular, off the diagonal we may integrate \(\nabla h_x(y)\) against this fixed vector measure; equivalently \(d\nu_x(y)=((y-x)\cdot n_D(y))/(\sigma|y-x|^n)\,d\mathcal H^{n-1}|_{\partial^*D}(y)\) there. The first proof of no off-self atoms does not even need this perimeter description: a fixed \(y\ne x\) lies on just one ray, a null set of directions for \(n\ge2\).
+
+Multiplying the row by any continuous function of \((x,y)\) vanishing in a neighborhood of the diagonal gives a norm-continuous family of rows by the fixed vector measure representation, so the resulting operator is compact by Arzelà–Ascoli. For any \(g\in C(X)\) the commutator \([T,M_g]\) is compact: off the diagonal cut it off as just described; the norm of the remaining part tends to zero because \(g(y)-g(x)\) tends uniformly to zero at small distance. Thus each \(S=T^k\) commutes with all multipliers modulo compact operators. This also implies its off-diagonal cutoffs are compact. Indeed, for continuous \(f,g\) with separated supports, \(M_fSM_g=M_f[S,M_g]\) is compact. A continuous weight on \(X^2\) vanishing near the diagonal is uniformly approximated by finite sums of separated products \(f(x)g(y)\): use a fine product partition of unity, evaluate at support centers, and omit zero coefficients, which include every pair of overlapping supports when the mesh is small. Uniformly approximating weights approximates operators in norm since the row variations are bounded by \(\|S\|\).
+
+The rows of \(T^k\) have no off-self atoms: induct on \(k\) using \(\mu_x(\{z\})=(1-2d(x)){\bf1}_{z=x}\); composition gives the analogous diagonal atom \((1-2d(x))^k\) and no other atom. The same calculation works for any cutoff operator in (1).
+
+## 3. Localization of the essential norms and the spectral limit
+
+For any bounded \(S:C(X)\to C(X)\) with rows \(s_x\), use the local seminorm
+\[
+ L_p(S)=\lim_{\delta\downarrow0}\sup_{x\in X\cap B(p,\delta)}
+         |s_x|((X\cap B(p,\delta))\setminus\{p\}).
+\]
+It is subadditive and bounded by the operator norm. For any compact \(Q\), its rows vary continuously in total variation (the images of the unit ball are equicontinuous), so \(L_p(Q)=0\) by finite measure continuity on the shrinking punctured neighborhoods. If \(S\) has no off-self atoms and \(p\) is nonisolated, the puncture can be dropped for each fixed \(\delta\) under the supremum. For \(x\ne p\) the atom removed is already zero. At \(x=p\), approximate its variation in the open ball by continuous norm-one tests supported in the ball, and evaluate each test at a sequence \(x_j\ne p\) tending to \(p\); the values converge by the mapping property of \(S\). This proves that the supremum over nearby noncentral rows already dominates the central unpunctured variation. At isolated \(p\) the punctured seminorm is zero.
+
+For the cutoff chain operator \(T_\psi=M_\psi T M_\psi\), commutation modulo compacts gives \(T_\psi^k=M_{\psi^{2k}}T^k\bmod\mathcal K\). Since \(\psi=1\) near \(p\), \(L_p(T_\psi^k)=L_p(T^k)\). This proves cutoff independence and the germ assertion, as for \(x,y\) in the support of the cutoff, the signed ray hits at \(y\) and density at \(x\) are read in that neighborhood, independent of any excursion of the rays outside it.
+
+Now \(\|T^k\|_{\rm ess}\ge\sup_p L_p(T^k)\) since the seminorms annihilate compacts. For the reverse fix \(S=T^k\), \(a=\sup_p L_p(S)\) and \(\varepsilon>0\). Each nonisolated \(p\) has a ball on which the supremum of its unpunctured local row variation is at most \(a+\varepsilon\), by the preceding puncture observation. For an isolated \(p\) pick the ball to be a singleton. Take a finite cover by the half-radius balls. Delete the finitely many isolated centers used in the cover from the input coordinates (a finite-rank operation). For a common sufficiently small \(\delta\), in each row the part within distance \(\delta\) is now at most \(a+\varepsilon\), by containment in a chosen larger ball of the finite cover. Cut off all remaining distances by a continuous cutoff supported within \(\delta\) and equal to one near zero. The discarded operator is compact by the off-diagonal property proved above. This gives the exact essential-norm equality. The map \(p\mapsto L_p(T^k)\) is upper semicontinuous: at a nonisolated \(p\) use any slightly larger unpunctured ball bounding the supremum, while at isolated \(p\) there is nothing to check. So the supremum is a maximum.
+
+At a nonisolated \(p\) choose the cutoff supported in a ball small enough to bound \(\|M_\psi T^j M_\psi\|\) and \(\|M_\psi T^k M_\psi\|\) by \(A_j(p)+\varepsilon\) and \(A_k(p)+\varepsilon\), respectively (unpunctured suprema). Their product is congruent to \(M_{\psi^4}T^{j+k}\) modulo compacts and hence has the same local seminorm as \(T^{j+k}\). Therefore \(A_{j+k}(p)\le A_j(p)A_k(p)\); it is automatic when \(p\) is isolated. The limit on the right in (2) is thus a submultiplicative root limit at each \(p\).
+
+Finally let \(r>\sup_p\lim_k A_k(p)^{1/k}\) with \(r>0\). Each point has a \(k_p\ge1\) with \(A_{k_p}(p)<r^{k_p}\); upper semicontinuity and compactness give a finite list of such exponents working in an open cover. For any \(q\) and any large \(m\), divide \(m\) by a working exponent at \(q\) and use submultiplicativity repeatedly. The remaining power is less than the maximum of the finite exponents, so \(A_m(q)\le C_r r^m\) uniformly, using \(\|T\|^\ell\) for that bounded remainder (or one for zero). The converse inequality between the sup of the local limits and the global root limit is immediate. By Atkinson’s theorem the radius in question is the reciprocal spectral radius of the class of \(T\) modulo compacts; the ordinary spectral radius formula and the exact essential norms now give (2).
+
+## 4. A classical check
+
+If near \(p\) the domain is convex or the complementary side is convex, then for the arithmetical-mean normalization the local cutoff row is of one sign throughout, including its diagonal atom. This follows from the supporting half-space and the oriented normal formula. Thus the same is true for each power of the cutoff, up to an overall sign. Weak-* continuity of positive finite rows then bounds their masses in shrinking balls, uniformly for \(x\to p\), by the limiting central atom; this is the usual closed-set bound, or follows by a continuous test equal to one in a smaller ball. The reverse bound follows from the row at \(p\) and the puncture observation. Consequently at such a nonisolated point \(A_k(p)=|1-2d(p)|^k\). For a planar polygon every boundary germ is of this form and \(d(p)=\alpha_p/(2\pi)\) at a vertex of interior angle \(\alpha_p\); the formula reduces to the classical corner radius. In contrast, for general sign-changing germs one must sum signed paths first, not compose positive variations. This representation does not claim that the resulting limit always simplifies to angles from a single round of rays.
