@@ -13,8 +13,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (2) | | | |
-| **385.** | [Vershik fundamental-polytope type growth and sharp strict Euclidean dimension](../../results/discrete-geometry-and-tilings/s0216-vershik-fundamental-polytope-types/PROOF.md) | P37a | ⬜ | [✓](../../review/reports/s0216.md#5-prior-work) |
-| **444.** | [Santos uniform regular simplex-product subdivision growth](../../results/discrete-geometry-and-tilings/s0224-santos-simplex-product-growth/PROOF.md) | P37b | ⬜ | [✓](../../review/reports/s0224.md#5-prior-work) |
+| **386.** | [Vershik fundamental-polytope type growth and sharp strict Euclidean dimension](../../results/discrete-geometry-and-tilings/s0216-vershik-fundamental-polytope-types/PROOF.md) | P37a | ⬜ | [✓](../../review/reports/s0216.md#5-prior-work) |
+| **445.** | [Santos uniform regular simplex-product subdivision growth](../../results/discrete-geometry-and-tilings/s0224-santos-simplex-product-growth/PROOF.md) | P37b | ⬜ | [✓](../../review/reports/s0224.md#5-prior-work) |
 
 ---
 

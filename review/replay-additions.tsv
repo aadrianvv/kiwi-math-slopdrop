@@ -154,3 +154,6 @@ exit	script	seconds	last_line
 0	results/discrete-geometry-and-tilings/s0743-edmonds-equifacetal-centers/equifacetal-symmetry-replay.js	0.1	}
 0	results/analysis-probability-and-optimization/s0772-heveling-reitzner-voronoi-variance-counterexample/isotropic-disk-certificate.py	0.0	0.04979515831832431
 0	results/algebra-and-coding/s0803-bapat-lal-real-q-permanent/coherent-certificate-replay.js	1.0	PASS local {"count":3610,"depth":6}
+0	results/graphs-and-algorithms/s0813-propp-hypercube-matching-congruences/propp-hypercube-prime-line-congruences-replay.js	0.8	{ comparisons: 38, stabilization: 20 }
+0	results/graphs-and-algorithms/s0878-rainbow-spanning-tree-k4-chain/rainbow-k4-local-tables-check.js	0.1	}
+0	results/analysis-probability-and-optimization/s0835-van-der-laan-work-repair-periodic-optimality/rational-threshold-replay.py	0.0	Passed exact checks

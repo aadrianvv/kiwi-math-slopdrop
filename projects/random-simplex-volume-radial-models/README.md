@@ -14,7 +14,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (2) | | | |
 | **314.** | [Ziegler random cube-vertex simplex and universal absolute determinant equivalent](../../results/discrete-geometry-and-tilings/s0515-random-absolute-determinants/PROOF.md) | P43a | ⬜ | [✓](../../review/reports/s0515.md#5-prior-work) |
-| **337.** | [Reitzner high-dimensional random simplex means in simplex and fixed ℓp balls](../../results/discrete-geometry-and-tilings/s0516-high-dimensional-random-simplex-means/PROOF.md) | P43b | ⬜ | [✓](../../review/reports/s0516.md#5-prior-work) |
+| **338.** | [Reitzner high-dimensional random simplex means in simplex and fixed ℓp balls](../../results/discrete-geometry-and-tilings/s0516-high-dimensional-random-simplex-means/PROOF.md) | P43b | ⬜ | [✓](../../review/reports/s0516.md#5-prior-work) |
 
 ---
 
