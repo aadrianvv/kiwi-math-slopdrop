@@ -41,3 +41,8 @@ MAX of Phi to get large a±. Euclidean disc: a±=1/4 (borderline), so a sharper 
 * In ratios r±=2a±: circle r=1/2, parallelogram r=1 (or 0). Crossing functionals are OK when all eight r's lie within a factor 2 of
   each other (b=0, R=S=2). Not every K has a b=0 hexagon with r±>=1/2 (random polygon found with best min r = 0.36), and a parallelogram
   only offers r=1, so decoupled b=0 selection is not enough by itself; testing selection "maximise cap(pq)/area(0pq)" instead.
+* CORRECTION: the "a± in [1/4,1/2] suffices" claim is false: the condition is two-sided. If K_1 is a parallelogram then the supports of two
+  other discs K_j,K_k at v_1j,v_1k must agree on v_jk (one exact equation, when K_j,K_k are smooth). Any proof must therefore contain an
+  intermediate-value/extremal step coupling the discs; purely decoupled choices with slack cannot work.
+* Useful reduction (Helly in dimension 1): four glued discs are compatible iff every three of them are (one-parameter extensions).
+* Next tested: K_1,K_2,K_3 on coordinate planes in Auerbach position (max inscribed parallelogram), K_4 glued along its max-area affine hexagon.

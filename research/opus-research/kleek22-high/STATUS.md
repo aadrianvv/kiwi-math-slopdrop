@@ -11,3 +11,10 @@ so positivity costs nothing; only finiteness of |lambda_i| matters. Hence no "he
 * k=1 trivial; (n+1) not dividing N: remove (n+1)-tuples outside a basis of positions (easy).
 * N = k(n+1): exchange argument (maximise |det C| over partitions B|C with B a basis of positions; shortest cycle) gives a finite relation. 
 * Remaining care: gluing needs a full-dimensional recession cone (or product type charts).
+
+## Update 2
+* Literature: no determination for n>=3 found (OpenAlex citing works, Crossref, zbMATH, arXiv, Zenodo, hexagonmath, web).
+* Expected theorem: formula holds for all (n,r) except possibly N=k(n+1), n>=5, 2<=k<n/2, where the value is kn or kn+1.
+  Gluing uses two chart types: (I) full recession cone; (II) product Delta^{m-1} x cone, m=2..n (needs n(n-1)/2+1 <= kn).
+* Open "Claim G" that would remove the exception: there is always a robust M (n points, positions independent, relation of the other n+2 points
+  heavy outside span M) with e not in cone(M). Random exact tests: no counterexample.
