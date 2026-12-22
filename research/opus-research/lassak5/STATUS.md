@@ -27,3 +27,4 @@ units s1=sqrt2/8; x=3tan^2(phi/2); X=sum x_j; three largest phi_1>=phi_2>=phi_3,
 (II) X<=2.12: S(phi)>=0.0598(3phi/pi - x) termwise and E<=Phi(1-cos(s0 X/2)) => E<sum S.
 (P) X>=2.12: odd gaps impossible by planar closure in a gnomonic chart. (I) even gaps: centroid + unrolling bound W, E<=W/(64 pi).
 (P),(I) are inequalities in 4 variables: either analytic for mu<=0.2.. and a rigorous interval branch-and-bound beyond.
+## Update 5: verify_boxes.py I and P both VERIFIED (interval branch and bound). Remaining: geometric numerical test of every lemma, literature, write PROOF.md
