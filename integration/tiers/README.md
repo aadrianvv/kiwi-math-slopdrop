@@ -2,8 +2,8 @@
 
 [Overview](../../README.md) | [Detailed ranking](../../RANKING.md)
 
-- [Tier 1. Signature results](tier-1.md) (43)
-- [Tier 2. Landmark results](tier-2.md) (51)
+- [Tier 1. Signature results](tier-1.md) (50)
+- [Tier 2. Landmark results](tier-2.md) (58)
 - [Tier 3. Distinguished results](tier-3.md) (153)
 - [Tier 4. Flagships](tier-4.md) (136)
 - [Tier 5. Major advances](tier-5.md) (102)

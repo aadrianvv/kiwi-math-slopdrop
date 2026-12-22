@@ -1,27 +1,27 @@
 docket_id	proposed_tier	proposed_after	revised_tier	revised_after	lead_source_path	disposition	target	review_status	public_id
 K0415	1	7	1	7	research/major-open-problems-2026-12-16/probability/aldous-1991-nonreversible-meeting-time-conjecture.md	placement		admitted	S0001
 K0351	1	8	1	8	research/major-open-problems-2026-12-16/geometry/schaffer-girth-unrestricted-counterexample.md	placement		admitted	S0002
-K0664	1	10	1	33	research/major-open-problems-2026-12-16/probability/van-den-berg-bolthausen-den-hollander-infinite-wiener-intersection.md	placement		pending	
+K0664	1	10	1	33	research/major-open-problems-2026-12-16/probability/van-den-berg-bolthausen-den-hollander-infinite-wiener-intersection.md	placement		admitted	S0010
 K0481	1	12	1	12	research/major-open-problems-2026-12-16/probability/dembo-brownian-continuum-cover-time-gumbel.md	placement		admitted	S0003
-K0536	1	13	1	24	research/major-open-problems-2026-12-16/probability/kemeny-eventual-exact-barbell-parameters.md	placement		pending	
-K0279	1	15	2	40	research/major-open-problems-2026-12-16/geometry/barany-furedi-fixed-k-convexity-poisson-window.md	placement		pending	
-K0644	1	15	2	46	research/major-open-problems-2026-12-16/probability/roberts-sengul-critical-dynamical-er-sharp-minimum.md	placement		pending	
-K0050	1	18	1	25	research/major-open-problems-2026-12-16/algebra/kronecker-refined-hstz-complete.md	placement		pending	
+K0536	1	13	1	24	research/major-open-problems-2026-12-16/probability/kemeny-eventual-exact-barbell-parameters.md	placement		admitted	S0007
+K0279	1	15	2	40	research/major-open-problems-2026-12-16/geometry/barany-furedi-fixed-k-convexity-poisson-window.md	placement		admitted	S0015
+K0644	1	15	2	46	research/major-open-problems-2026-12-16/probability/roberts-sengul-critical-dynamical-er-sharp-minimum.md	placement		admitted	S0014
+K0050	1	18	1	25	research/major-open-problems-2026-12-16/algebra/kronecker-refined-hstz-complete.md	placement		proof_review_pass; essential_full_replay_pending	
 K0688	1	18	1	18	research/major-open-problems-2026-12-16/sylvester-all-steiner.md	placement		admitted	S0004
 K0612	1	19	1	19	research/major-open-problems-2026-12-16/probability/pemantle-peres-pitman-yor-planar-angular-occupation-recovery.md	placement		admitted	S0005
-K0345	1	21	1	21	research/major-open-problems-2026-12-16/geometry/rademacher-vempala-random-plane-convexity-counterexample.md	placement		pending	
-K1577	1	22	2	41	research/major-open-problems-2026-12-16/topology/linial-meshulam-three-dimensional-phase.md	placement		pending	
-K1142	1	24	2	50	research/major-open-problems-2026-12-16/combinatorics/babai-sos-all-trees-near-linear-abelian-hosts.md	placement		pending	
-K0591	1	26	2	40	research/major-open-problems-2026-12-16/probability/mean-field-tsp-all-pseudodimensions.md	placement		pending	
-K1423	1	30	2	66	research/major-open-problems-2026-12-16/probability/calka-demichel-enriquez-elongated-voronoi-horizontal-pair-correlation.md	placement		pending	
-K0690	1	30	1	30	research/major-open-problems-2026-12-16/sylvester/random-polytope-wall-fluctuations.md	placement		pending	
-K0450	1	31	2	64	research/major-open-problems-2026-12-16/probability/bass-burdzy-planar-line-local-times-strict-positivity.md	placement		pending	
-K0653	1	32	1	32	research/major-open-problems-2026-12-16/probability/shi-toth-favourite-sites-full-upper-function-test.md	placement		pending	
+K0345	1	21	1	21	research/major-open-problems-2026-12-16/geometry/rademacher-vempala-random-plane-convexity-counterexample.md	placement		admitted	S0006
+K1577	1	22	2	41	research/major-open-problems-2026-12-16/topology/linial-meshulam-three-dimensional-phase.md	placement		hold_full_phase; lower_bound_verified_rescope_pending	
+K1142	1	24	2	50	research/major-open-problems-2026-12-16/combinatorics/babai-sos-all-trees-near-linear-abelian-hosts.md	placement		admitted	S0019
+K0591	1	26	2	40	research/major-open-problems-2026-12-16/probability/mean-field-tsp-all-pseudodimensions.md	placement		admitted	S0013
+K1423	1	30	2	48	research/major-open-problems-2026-12-16/probability/calka-demichel-enriquez-elongated-voronoi-horizontal-pair-correlation.md	placement		admitted	S0016
+K0690	1	30	1	30	research/major-open-problems-2026-12-16/sylvester/random-polytope-wall-fluctuations.md	placement		admitted	S0008
+K0450	1	31	2	64	research/major-open-problems-2026-12-16/probability/bass-burdzy-planar-line-local-times-strict-positivity.md	placement		admitted	S0018
+K0653	1	32	1	32	research/major-open-problems-2026-12-16/probability/shi-toth-favourite-sites-full-upper-function-test.md	placement		admitted	S0009
 K1070	1	36	2	38	research/major-open-problems-2026-12-16/algebra/pouzet-thiery-unary-binary-age-algebra-finite-generation.md	placement_group_review		pending	
 K1028	1	37	2	52	research/major-open-problems-2026-12-16/thomas/csp-ordered-free-hypergraphs.md	placement_group_review		pending	
-K0583	1	37	1	37	research/major-open-problems-2026-12-16/probability/lyons-pemantle-peres-consistent-flow-full-dimension-counterexample.md	placement		pending	
-K0130	1	38	2	53	research/major-open-problems-2026-12-16/analysis/khavinson-lundberg-render-ellipsoidal-cylinder-arbitrary-flat-dimension.md	placement		pending	
-K1295	1	38	1	38	research/major-open-problems-2026-12-16/geometry/suss-auerbach-projectively-equivalent-sections-ellipsoid.md	placement		pending	
+K0583	1	37	1	37	research/major-open-problems-2026-12-16/probability/lyons-pemantle-peres-consistent-flow-full-dimension-counterexample.md	placement		admitted	S0012
+K0130	1	38	2	53	research/major-open-problems-2026-12-16/analysis/khavinson-lundberg-render-ellipsoidal-cylinder-arbitrary-flat-dimension.md	placement		admitted	S0017
+K1295	1	38	1	38	research/major-open-problems-2026-12-16/geometry/suss-auerbach-projectively-equivalent-sections-ellipsoid.md	placement		admitted	S0011
 K0802	2	39	2	39	research/major-open-problems-2026-12-16/combinatorics/kim-et-al-ordinary-local-dimension-sharp-constant.md	placement		pending	
 K0091	2	39	2	59	research/major-open-problems-2026-12-16/analysis/carlen-frank-lieb-optimal-sum-exponent.md	placement		pending	
 K0308	2	40	2	40	research/major-open-problems-2026-12-16/geometry/gardner-finite-hyperplane-xrays-nonuniqueness.md	placement		pending	

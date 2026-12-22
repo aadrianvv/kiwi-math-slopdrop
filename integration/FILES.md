@@ -1748,3 +1748,85 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/s0005-brownian-angular-recovery/PROOF.md) — Primary
 - [`pemantle-peres-pitman-yor-scalar-angular-occupation.md`](../results/analysis-probability-and-optimization/s0005-brownian-angular-recovery/pemantle-peres-pitman-yor-scalar-angular-occupation.md) — Notes or data
+
+## [S0006](../results/discrete-geometry-and-tilings/s0006-rademacher-vempala-sections/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s0006-rademacher-vempala-sections/PROOF.md) — Primary
+- [`rademacher-vempala-fixed-dimension-linear-failure.md`](../results/discrete-geometry-and-tilings/s0006-rademacher-vempala-sections/rademacher-vempala-fixed-dimension-linear-failure.md) — Notes or data
+- [`rademacher-vempala-linear-dimensional-section-failure.md`](../results/discrete-geometry-and-tilings/s0006-rademacher-vempala-sections/rademacher-vempala-linear-dimensional-section-failure.md) — Notes or data
+- [`rademacher-vempala-sampled-span-exact-crossover.md`](../results/discrete-geometry-and-tilings/s0006-rademacher-vempala-sections/rademacher-vempala-sampled-span-exact-crossover.md) — Notes or data
+
+## [S0007](../results/graphs-and-algorithms/s0007-kemeny-eventual-barbell/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/s0007-kemeny-eventual-barbell/PROOF.md) — Primary
+- [`kemeny-aldous-fill-asymptotic-maximum.md`](../results/graphs-and-algorithms/s0007-kemeny-eventual-barbell/kemeny-aldous-fill-asymptotic-maximum.md) — Notes or data
+- [`kemeny-aldous-fill-barbell-stability.md`](../results/graphs-and-algorithms/s0007-kemeny-eventual-barbell/kemeny-aldous-fill-barbell-stability.md) — Notes or data
+- [`kemeny-eventual-exact-barbell.md`](../results/graphs-and-algorithms/s0007-kemeny-eventual-barbell/kemeny-eventual-exact-barbell.md) — Notes or data
+
+## [S0008](../results/discrete-geometry-and-tilings/s0008-boundary-polytope-fluctuations/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s0008-boundary-polytope-fluctuations/PROOF.md) — Primary
+
+## [S0009](../results/analysis-probability-and-optimization/s0009-shi-toth-favourite-sites/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0009-shi-toth-favourite-sites/PROOF.md) — Primary
+- [`shi-toth-brownian-favourite-location-sharp-tail.md`](../results/analysis-probability-and-optimization/s0009-shi-toth-favourite-sites/shi-toth-brownian-favourite-location-sharp-tail.md) — Notes or data
+
+## [S0010](../results/analysis-probability-and-optimization/s0010-infinite-wiener-intersection/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0010-infinite-wiener-intersection/PROOF.md) — Primary
+
+## [S0011](../results/discrete-geometry-and-tilings/s0011-auerbach-projective-sections/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s0011-auerbach-projective-sections/PROOF.md) — Primary
+- [`auerbach-projective-sections-even-dimensions.md`](../results/discrete-geometry-and-tilings/s0011-auerbach-projective-sections/auerbach-projective-sections-even-dimensions.md) — Notes or data
+- [`auerbach-projective-sections-odd-high-codimension.md`](../results/discrete-geometry-and-tilings/s0011-auerbach-projective-sections/auerbach-projective-sections-odd-high-codimension.md) — Notes or data
+
+## [S0012](../results/analysis-probability-and-optimization/s0012-gw-consistent-flow-dimension/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0012-gw-consistent-flow-dimension/PROOF.md) — Primary
+- [`lyons-pemantle-peres-consistent-flow-dimension-drop.md`](../results/analysis-probability-and-optimization/s0012-gw-consistent-flow-dimension/lyons-pemantle-peres-consistent-flow-dimension-drop.md) — Notes or data
+
+## [S0013](../results/graphs-and-algorithms/s0013-random-link-tsp-subunit/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/s0013-random-link-tsp-subunit/PROOF.md) — Primary
+- [`aldous-bandyopadhyay-matching-tsp-endogeny.md`](../results/graphs-and-algorithms/s0013-random-link-tsp-subunit/aldous-bandyopadhyay-matching-tsp-endogeny.md) — Notes or data
+- [`mean-field-exact-factors-all-pseudodimensions.md`](../results/graphs-and-algorithms/s0013-random-link-tsp-subunit/mean-field-exact-factors-all-pseudodimensions.md) — Notes or data
+
+## [S0014](../results/analysis-probability-and-optimization/s0014-critical-dynamical-er-minimum/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0014-critical-dynamical-er-minimum/PROOF.md) — Primary
+- [`roberts-sengul-critical-dynamical-er-minimum-largest-component.md`](../results/analysis-probability-and-optimization/s0014-critical-dynamical-er-minimum/roberts-sengul-critical-dynamical-er-minimum-largest-component.md) — Notes or data
+
+## [S0015](../results/discrete-geometry-and-tilings/s0015-barany-furedi-fixed-k/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s0015-barany-furedi-fixed-k/PROOF.md) — Primary
+- [`barany-furedi-ball-convex-position-exact-window.md`](../results/discrete-geometry-and-tilings/s0015-barany-furedi-fixed-k/barany-furedi-ball-convex-position-exact-window.md) — Notes or data
+- [`barany-furedi-fixed-k-convexity-exponential-threshold.md`](../results/discrete-geometry-and-tilings/s0015-barany-furedi-fixed-k/barany-furedi-fixed-k-convexity-exponential-threshold.md) — Notes or data
+- [`barany-furedi-sequential-fixed-k-loss-process.md`](../results/discrete-geometry-and-tilings/s0015-barany-furedi-fixed-k/barany-furedi-sequential-fixed-k-loss-process.md) — Notes or data
+
+## [S0016](../results/analysis-probability-and-optimization/s0016-elongated-voronoi-cells/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0016-elongated-voronoi-cells/PROOF.md) — Primary
+- [`calka-demichel-enriquez-elongated-voronoi-all-dimensional-vertex-count.md`](../results/analysis-probability-and-optimization/s0016-elongated-voronoi-cells/calka-demichel-enriquez-elongated-voronoi-all-dimensional-vertex-count.md) — Notes or data
+- [`calka-demichel-enriquez-elongated-voronoi-exact-bottom-vertex-law.md`](../results/analysis-probability-and-optimization/s0016-elongated-voronoi-cells/calka-demichel-enriquez-elongated-voronoi-exact-bottom-vertex-law.md) — Notes or data
+- [`calka-demichel-enriquez-elongated-voronoi-horizontal-pair-correlation.md`](../results/analysis-probability-and-optimization/s0016-elongated-voronoi-cells/calka-demichel-enriquez-elongated-voronoi-horizontal-pair-correlation.md) — Notes or data
+
+## [S0017](../results/analysis-probability-and-optimization/s0017-ellipsoidal-cylinder-entire-data/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0017-ellipsoidal-cylinder-entire-data/PROOF.md) — Primary
+- [`khavinson-lundberg-render-circular-cylinder-arbitrary-entire-data.md`](../results/analysis-probability-and-optimization/s0017-ellipsoidal-cylinder-entire-data/khavinson-lundberg-render-circular-cylinder-arbitrary-entire-data.md) — Notes or data
+- [`khavinson-lundberg-render-ellipsoidal-cylinder-arbitrary-entire-data.md`](../results/analysis-probability-and-optimization/s0017-ellipsoidal-cylinder-entire-data/khavinson-lundberg-render-ellipsoidal-cylinder-arbitrary-entire-data.md) — Notes or data
+- [`khavinson-lundberg-render-ellipsoidal-cylinder-harmonic-continuation.md`](../results/analysis-probability-and-optimization/s0017-ellipsoidal-cylinder-entire-data/khavinson-lundberg-render-ellipsoidal-cylinder-harmonic-continuation.md) — Notes or data
+
+## [S0018](../results/analysis-probability-and-optimization/s0018-planar-line-local-time-positivity/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0018-planar-line-local-time-positivity/PROOF.md) — Primary
+
+## [S0019](../results/graphs-and-algorithms/s0019-babai-sos-universal-abelian-hosts/PROOF.md)
+
+- [`PROOF.md`](../results/graphs-and-algorithms/s0019-babai-sos-universal-abelian-hosts/PROOF.md) — Primary
+- [`babai-sos-all-trees-near-linear-cyclic-hosts.md`](../results/graphs-and-algorithms/s0019-babai-sos-universal-abelian-hosts/babai-sos-all-trees-near-linear-cyclic-hosts.md) — Notes or data
+- [`babai-sos-every-abelian-group-subpolynomial-degree-trees.md`](../results/graphs-and-algorithms/s0019-babai-sos-universal-abelian-hosts/babai-sos-every-abelian-group-subpolynomial-degree-trees.md) — Notes or data
+- [`babai-sos-near-linear-cayley-hosts-subpolynomial-degree-trees.md`](../results/graphs-and-algorithms/s0019-babai-sos-universal-abelian-hosts/babai-sos-near-linear-cayley-hosts-subpolynomial-degree-trees.md) — Notes or data
+- [`babai-sos-near-linear-cyclic-hosts-subpolynomial-degree-trees.md`](../results/graphs-and-algorithms/s0019-babai-sos-universal-abelian-hosts/babai-sos-near-linear-cyclic-hosts-subpolynomial-degree-trees.md) — Notes or data
