@@ -1,4 +1,4 @@
-"""Checks the numerical inequalities of STATUS.md with ball arithmetic (python-flint).
+"""Checks the numerical inequalities of PROOF.md with ball arithmetic (python-flint).
 Every 'assert' compares arb balls, so a pass is a proof of that inequality up to the
 correctness of flint.  Run: python verify.py"""
 from flint import arb, ctx, fmpq, fmpz_poly, fmpq_poly
@@ -50,7 +50,7 @@ r = A(3, 8) * ER
 bd = 1 / (2 * (1 - r * r).sqrt())
 print("E R <=", ER.str(8), " L_K^3/f3 <=", bd.str(8)); assert bd < cc
 
-# (c) even area profile: 1.02 alpha + m <= 2.022 on tau in [0,1)
+# (c) even area profile: 1.02 alpha + m <= 2.024 on tau in [0,1)
 def curve(t):
     L = 1 - t
     e = (1 + t + t*t) / 3

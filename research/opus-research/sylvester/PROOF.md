@@ -189,3 +189,14 @@ So it suffices that this bound is less than κ_m with k = m−2. This holds at d
     ALL CHECKS PASSED
 
 `python sanity_mc.py` is a floating-point Monte Carlo check, not part of the proof. It computes S and L³ for ten bodies. All agree with Lemma 1 and with (I), and the ball attains equality in Lemma 1 to within sampling error.
+
+## Remarks added after the review
+
+An independent AI referee rederived every step and rechecked every marked numerical inequality with its own code, and found
+no error ([report](../sylvester-review/REPORT.md)). It did not referee the October 2026 preprint. Its remarks:
+
+- Case (c) of Theorem 3 (a rotation of order 3 together with an end swap) does not use the preprint: it is unconditional.
+  The text above understates this.
+- The planar bound for centrally symmetric bodies used in Section 4 is already in M. Meckes, arXiv:math/0305411, Corollary 2.10.
+- Theorem 5 is true but empty for d ≤ 40; balls satisfy its hypothesis only from d = 171.
+- Cases (a) and (b) of Theorem 3, Theorem 2 and Theorem 6 remain conditional on the preprint.
