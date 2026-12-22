@@ -280,3 +280,22 @@ must since the lower constant depends on sup|f|. Run with `python energy_check.p
 *Literature.* Peres–Sousi, arXiv:1010.2987 (f Hölder-1/2); Erraoui–Hakiki, arXiv:2112.02085 and arXiv:2306.10922 (drift and one-parameter hitting of fixed sets, capacity of the graph); the references in [D], including the preprint
 hexagonmath.org/2612.03404 on graph capacities, which [D] already asks to cite. Web searches (three queries on drift with intersections, double points, graph capacity, 2026) and a Hexagon search for "Brownian drift intersection" (no results) found no modulus test for the intersection of two paths. The
 criterion of Proposition S5 is close to known capacity criteria and no novelty is claimed for it. MathSciNet and zbMATH were not searched.
+
+## Remarks added after the review
+
+An independent AI referee rederived Proposition S3, went through every lemma quoted from the earlier file looking for hidden
+uses of the modulus, tested the statements against adversarial L, rederived Section 5, and found no error or gap in
+Theorem 1, Theorem 2 or Section 5 ([report](../driftpoints-sharp-review/REPORT.md)). Its remarks, which are part of this
+document:
+
+- **To cite.** Peres and Sousi (arXiv:1010.2987), Theorem 4.1, cover two independent paths with Hölder-1/2 drifts and no
+  intersection for d ≥ 4: this is the case L = const of Theorem 3(B) and of Remark 4.3. Erraoui and Hakiki
+  (arXiv:2306.10922) are the closest precedent for random drifts of modulus h^H times a slowly varying function.
+- In Theorem 1(A), "double points" means distinct points of the path visited twice; the earlier file states pairs of
+  times, and the two-line argument for distinct points is in the review of that file.
+- In 5.3, estimate (5.2) is applied separately when |t−s| > r_k (see the report).
+- Remark 4.3 (drift on both paths) is correct as a sketch, not a written proof. Triple points in R³ are a labelled
+  heuristic and were not refereed. Theorem 2 is only a sufficient condition.
+- Scope: none of this is the characterisation of individual drifts asked for in Mörters–Peres Open Problem 1(d).
+- No earlier modulus test for double points or for two paths was found (web, arXiv, Hexagon, Zenodo; MathSciNet and
+  zbMATH not searched). Not checked: the proof of the Khoshnevisan–Xiao theorem; no numerical test of Proposition S3.
