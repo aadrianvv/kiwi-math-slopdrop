@@ -83,6 +83,25 @@ for _ in range(100000):                          # Section 5 inequalities
     for l in (0,T/(T+np.tan(a_))):
         m2=max(m2,((1-l)*(np.tan(x_)*M[0]**2+np.tan(y_)*M[3]**2)+l*np.tan(a_)*(M[1]**2+M[2]**2))/-SS)
 rep("B5 second variations negative: ratios %.6f, %.6f <1"%(m1,m2),m1<1 and m2<1)
+
+def hexbound(tr):                                # Section 3: |K| >= min_p (|D|/2 - p1 x p3) for random K
+    N=1440; th=np.arange(N)*2*np.pi/N; r_=np.ones(N)
+    for n in range(2,9): r_+=rng.normal()*np.cos(n*th+rng.uniform(0,7))/n
+    r_-=r_.min()-.001; f=np.fft.fftfreq(N,1/N); q=np.fft.fft(r_); q[1]=q[-1]=0
+    G=np.ones(N); j=np.abs(f)!=1; G[j]=1/(1-f[j]**2); h=np.real(np.fft.ifft(q*G)); hp=np.real(np.fft.ifft(q*G*1j*f))
+    P=np.stack([h*np.cos(th)-hp*np.sin(th),h*np.sin(th)+hp*np.cos(th)],1); Dp=P-np.roll(P,-N//2,0)
+    hD=h+np.roll(h,-N//2); u=np.stack([np.cos(th),np.sin(th)],1); ar=lambda Q:.5*np.sum(Q[:,0]*np.roll(Q[:,1],-1)-Q[:,1]*np.roll(Q[:,0],-1))
+    K_,DD=ar(P),ar(Dp); nor=lambda v:np.max(u@v/hD); mx=0
+    for i in range(0,N//2,12):
+        lo,hi=i,i+N//2
+        while hi-lo>1:
+            m=(lo+hi)//2
+            if nor(Dp[m%N]-Dp[i])<1: lo=m
+            else: hi=m
+        q_=Dp[hi%N]; w_=q_-Dp[i]; mx=max(mx,Dp[i][0]*w_[1]-Dp[i][1]*w_[0])
+    return K_-(DD/2-mx),K_
+res=[hexbound(0) for _ in range(40)]
+rep("B6 Section 3 bound on 40 random bodies (relative slack min %.4f)"%min(a_/b_ for a_,b_ in res),min(a_/b_ for a_,b_ in res)>-5e-3)
 # ---------- C. heuristic search in the discretised class (area is concave: iterate LPs)
 def search(k,exact,N,starts):
     th=(np.arange(N)+.5)*2*np.pi/N; dt=2*np.pi/N; f=np.fft.fftfreq(N,1/N); G=np.zeros(N); ii=np.abs(f)!=1; G[ii]=1/(1-f[ii]**2)

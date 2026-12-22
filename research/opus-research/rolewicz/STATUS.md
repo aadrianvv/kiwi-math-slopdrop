@@ -32,3 +32,9 @@ Zenodo ("Rolewicz"), hexagonmath.org ("Rolewicz": no works match), web. Full tex
 * Promising normal form ("R,S family"): planes E1:(x,u,u) E2:(x,-u,u) E3:(u,y,u) E4:(-u,y,u); K1,K2 through (±1,±1),(±R,0) and
   K3,K4 through (±1,±1),(±S,0) (coordinates (x,u) resp. (y,u)); for every norm and every R>1 such placements exist (1-parameter).
   If K_i has supports (±a,1-a) at (±1,1) (symmetric chord condition) crossing functionals are (±a,±a',1-a-a').
+
+## Route being pursued (looks right)
+R=S=2 (affine regular hexagons ±e,±p,±q, e=p-q, in every disc), hexagon chosen so that the support line at e is parallel to m=(p+q)/2
+("b=0"). With F_p=(a+,1-a+), F_q=(-a-,1-a-) in coordinates e=(2,0),p=(1,1),q=(-1,1), a± in [0,1/2]. CLAIM to be proved: if all eight
+a± lie in [1/4,1/2] the four discs embed. b=0 holds at critical points of Phi = 2*area(0pq)+area(cap over pq) as the hexagon turns; take the
+MAX of Phi to get large a±. Euclidean disc: a±=1/4 (borderline), so a sharper sufficient condition than a>=1/4 is needed.

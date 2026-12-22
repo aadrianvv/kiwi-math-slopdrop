@@ -44,36 +44,45 @@ for name, d, gen, ins in (("square", 2, cube, in_cube), ("triangle", 2, simplex,
             out += (~ins(centres(P, T))).sum() / n ** (1 - 1 / d)
         print(f"{name:12s} n={n:6d}  f_k/n = {np.round(f / reps, 3)}   {out / reps:.3f}")
 
-print("Part 2: elementary facts of Section 3 on random polygons")
-bad = tests = 0
-for _ in range(300):
-    V = rng.normal(size=(rng.integers(3, 9), 2)) * [1, rng.choice([1, .1])]
-    h = ConvexHull(V); N, b = h.equations[:, :2], h.equations[:, 2]
-    lo, hi = V.min(0), V.max(0)
-    X = lo + (hi - lo) * rng.random((40000, 2)); X = X[(X @ N.T + b <= 0).all(1)]
-    D = max(np.linalg.norm(x - y) for x in V for y in V)
-    # nearest point: choose p on an edge or vertex and a normal direction u there
+print("Part 2: elementary facts of Section 3 on random polygons (d = 2)")
+# A is star-shaped about p, so all volumes are integrals over rays from p, on which
+# the exit time from K and the roots of phi are explicit.  No Monte Carlo is used.
+bad = tests = 0; minratio = 9.; TOL = 1e-3
+th = (np.arange(40000) + .5) * 2 * math.pi / 40000; dth = 2 * math.pi / 40000
+E = np.stack([np.cos(th), np.sin(th)], 1)
+for _ in range(1000):
+    P = rng.normal(size=(rng.integers(3, 9), 2)) * [1, rng.choice([1, .1])]
+    h = ConvexHull(P); N, b = h.equations[:, :2], h.equations[:, 2]
+    D = max(np.linalg.norm(x - y) for x in P for y in P)
     i = rng.integers(len(h.simplices)); e = h.simplices[i]
-    if rng.random() < .5:
-        lam = rng.random(); p = lam * V[e[0]] + (1 - lam) * V[e[1]]; u = N[i]
-    else:
-        v = e[0]; p = V[v]; act = N[np.abs(N @ p + b) < 1e-9]
-        w = rng.random(len(act)); u = w @ act; u /= np.linalg.norm(u)
-    t = D * 10 ** rng.uniform(-2, 3); r = t + D * 10 ** rng.uniform(-1.5, 0)
-    H = r * r - t * t; z = p + t * u
-    A = np.linalg.norm(X - z, axis=1) <= r; vol = A.sum()
-    if vol < 300: continue
-    tests += 1
-    dep = (p - X) @ u
-    A2 = ((X - p) ** 2).sum(1) + 2 * t * dep <= H
-    f = r * r - ((X - z) ** 2).sum(1)
-    dist = -(X @ N.T + b).max(1)
-    ok = (A == A2).mean() > .9999
-    ok &= dist[A].max() <= dep[A].max() + 1e-9 <= r - t + 2e-9
-    integral = f[A].sum()
-    ok &= H * vol / 3 * .97 <= integral <= H * vol * 1.0001
+    if rng.random() < .5:                         # p on an edge, u its normal
+        lam = rng.random(); p = lam * P[e[0]] + (1 - lam) * P[e[1]]; u = N[i]
+    else:                                         # p a vertex, u in the normal cone
+        p = P[e[0]]; act = N[np.abs(N @ p + b) < 1e-9]
+        u = rng.random(len(act)) @ act; u /= np.linalg.norm(u)
+    t = D * 10 ** rng.uniform(-2, 3); hh = D * 10 ** rng.uniform(-2, 0); r = t + hh
+    H = hh * (2 * t + hh)
+    slack = -(N @ p + b); slack[np.abs(slack) < 1e-9] = 0
+    sp = E @ N.T
+    with np.errstate(divide="ignore", invalid="ignore"):
+        exitK = np.where(sp > 1e-12, slack / np.where(sp > 1e-12, sp, 1), np.inf).min(1)
+    dl = -(E @ u); good = (exitK > 0) & (dl > -1e-9)
+    R, dl = exitK[good], np.maximum(dl[good], 0)  # ray length in K, depth per unit length
+    q = t * dl; root = H / (q + np.sqrt(q * q + H))   # s^2 + 2 q s = H
+    S = np.minimum(R, root); V = (S ** 2).sum() * dth / 2
+    integral = (H * S ** 2 / 2 - S ** 4 / 4 - 2 * q * S ** 3 / 3).sum() * dth
+    # direct check of (3.1) at the end points of the rays
+    y = p + S[:, None] * E[good]
+    ok = (np.linalg.norm(y - p - t * u, axis=1) <= r * (1 + 1e-9)).all()
+    dist = -(y @ N.T + b).max(1)
+    ok &= (dist <= S * dl + 1e-9).all() and (S * dl).max() <= hh * (1 + 1e-6)
+    ratio = integral / (H * V / 3); minratio = min(minratio, ratio)
+    ok &= ratio >= 1 - TOL and integral <= H * V and V <= math.pi * H * (1 + TOL)
     if H > 2 * D * D:
-        k = H / (4 * t); s1, s2 = dep <= k, dep <= 2 * k
-        ok &= (A | ~s1).all() and (s2 | ~A).all() and s2.sum() <= 4 * vol * 1.05
-    bad += not ok
-print(f"{tests} balls tested, {bad} violations")
+        k = H / (4 * t)
+        with np.errstate(divide="ignore"):
+            S1, S2 = np.minimum(R, k / dl), np.minimum(R, 2 * k / dl)
+        ok &= (S1 <= S * (1 + 1e-9)).all() and (S <= S2 * (1 + 1e-9)).all()
+        ok &= (S2 ** 2).sum() * dth / 2 <= 4 * V * (1 + TOL)
+    tests += 1; bad += not ok
+print(f"{tests} balls tested, {bad} violations; smallest (integral of phi)/(HV/3) = {minratio:.6f}")

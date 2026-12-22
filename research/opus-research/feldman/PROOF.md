@@ -156,3 +156,29 @@ As 4ⁿ ≥ 4n, the left side is at most 288 C₁S³ · (256 e^{−0.0268√S})�
 ## Literature search (22 December 2026)
 
 No published answer to Question 1 was found. Searched: web (two queries); arXiv, OpenAlex, Crossref and Zenodo (six title or keyword queries each; one arXiv query returned nothing usable); zbMATH Open (three); hexagonmath.org ("Hardy Bergman", "Feldman", "harmonic majorant", "Hardy space region bounded", "Bergman", "Hardy space", "multiplier", "Cauchy transform"; for the longer result lists only the first entries were read). The 23 papers that OpenAlex lists as citing Feldman (1999) were judged by title. Texts searched for a treatment of the question, without success: arXiv:2607.14265, 2607.17845, 2504.04207, 2502.08406, 1810.12987. Not searched: MathSciNet, Google Scholar, theses. An empty search is weak evidence.
+
+---
+
+## Remarks added after the review
+
+An independent AI referee rederived every step, looking for an error, and found no gap
+([report](../feldman-review/REPORT.md)); the coordinating session also checked every line of Lemmas 1 and 2 and of the
+iteration by hand (constants, inclusions of discs and annuli, index shifts) and found no error. Verdict: **the theorem is
+correct.** This is not human peer review. The following is part of this document.
+
+1. **Earlier case.** Feldman proved the simply connected case: Corollary 1.5 for p = 2, and Corollary 1.2 extends it to
+   all p.
+2. **(P1).** Completeness of Hˢ(G) and Lˢₐ(G) is standard (see Section 0 of the source for Hˢ(G); the norm of Hˢ(G)
+   depends on the base point only up to equivalence, by Harnack's inequality).
+3. **Lemma 1.** Ω is connected, so h is either identically 0 or positive on Ω; the extension by 0 is made on a regular
+   Ω, so irregular boundary points of G never arise. In the induction, "suppose the claim holds for n" means for all
+   indices up to n.
+4. **Tests of the theorem on examples (referee).** The horn {x > 0, |y| < e^{−x}} satisfies Lemma 1 and would need
+   log C₀ ≥ 7.9, 107, …, 47000 at R = 3, 5, …, 11 in Lemma 2, so the inclusion fails there, as Feldman's Corollary 1.5
+   says. Thin corridors in bounded regions give no contradiction, because C₀ is then exponentially large in 1/width.
+5. **The scripts are floating point only.** Four of the six Lemma 1 cases in `check.py` test a bound above 1 and so are
+   empty; the referee's `check_review.py` covers strips at the critical density, the horn, and the recursion.
+6. **Priority.** No earlier answer was found by the author or the referee (web, hexagonmath.org, OpenAlex, Crossref,
+   Zenodo, zbMATH Open, arXiv; the 23 papers citing Feldman (1999) judged by title; a keyword search of
+   arXiv:2612.07107, 2607.17845, 2504.04207 and 2612.11486). MathSciNet, Google Scholar and theses were not reached.
+   The proof is short, so a specialist may already know it: describe it as "no earlier solution found", not as "new".
