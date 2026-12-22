@@ -1,0 +1,12 @@
+S1a max rel. error of (1) and (2), n=2..4: 1e-09
+S1b f(0)sigma in [0.2887,0.7071], claimed inside [0.1875,3.7417]
+S1c Zhang integral identity, n=2..8: True
+S1d Zhang: |K|^(n-1)|Pi*K| n^n/C(2n,n) min over random bodies: 1.310 (>=1)
+S2a E V(1), n=2, N=8: Monte Carlo 2.639, formula 2.634
+S2b rho=0.00051085, ln C ~ 1915983.1
+S2c P3 exponent -1.28768 (<=-1); an admissible kappa: kappa*C=4.08e-9<=1/16, kappa*C*ln(e/kappa)=0.007813<=1/64
+S2d min over C of [4(b) exponent - ln c1]: 1.6072 (>=0)
+S2e E exp(-l|Z|)*l <= 1: True
+S4a min of psi(0)+T*2sum p_j-psi(T): -2.2e-16 (>=0); max concavity violation 4.4e-16; max (difference quotient - slope bound) 0.0e+00
+S4b Sidak ratio min 1.000000 (>=1)
+S5 I x L: projection/section along e1 = 1.000000000011

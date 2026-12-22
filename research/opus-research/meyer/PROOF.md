@@ -10,7 +10,7 @@ where $P_{v,u^\perp}$ is the projection onto $u^\perp$ parallel to $v$. The ques
 
 *Wording caveat.* On 22 December 2026 the AIM link returned a 404 page, and the archived copy could not be opened from the working environment. The definition above is therefore taken from the earlier note in this repository (`research/major-open-problems-2026-12-16/geometry/meyer-bounded-projection-ratio-polynomial-order.md`), not re-read in the source. That note records an exponential upper bound as the one printed in the list. The exact printed wording should be compared with the theorem.
 
-**Verdict: SOLVED** for the formulation above, up to absolute constants.
+**Verdict: SOLVED** for the formulation above, up to absolute constants. An independent AI referee rederived every step and found no error ([report](../meyer-review/REPORT.md)). No human expert has reviewed the proof, and the printed wording of the problem has not been compared yet.
 
 > **Theorem.** There are absolute constants $c,C>0$ with $c\sqrt n\le M_n\le C\sqrt n$ for every $n\ge2$.
 
