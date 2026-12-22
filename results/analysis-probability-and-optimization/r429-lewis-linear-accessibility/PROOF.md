@@ -123,3 +123,7 @@ $$
  G(x)\ge G(0)+\frac{\log 2}{2l_\epsilon}
 $$
 by the uniformity in (2). Since $G(0)>0$, choose a regular value $\tau$ strictly between $G(0)$ and the displayed right side, using Sard's theorem off the pole. Then zero lies strictly below the level but every ray from it hits $\{G>\tau\}$. This superlevel, with the pole included, is a domain: it contains a neighborhood of the pole, and any other component would have compact closure inside $D$ away from the pole, contradicting the maximum principle. Returning to the original positive normalization gives the theorem.
+
+## Reviewed companion from the December campaign
+
+Incumbent R429 and R382 already solve Lewis all d≥3 using rounded codimension-two tubes. Campaign proves stronger smooth ball-diffeomorphic vertically convex domain. Exterior cylinder Harnack+halfspace gives polynomial Green lower bound on every ray; bounded smooth fiber inclusion via endpoint cutoff retains witnesses; central narrow strip exponential Brownian suppression, regular lambda by Sard. True in-place strengthening, not new closure. See [lewis-linearly-accessible-green-superlevels](supporting/lewis-linearly-accessible-green-superlevels.md).

@@ -173,3 +173,11 @@ The same constant $K(1)$ governs [first reversal of particle order](p10h-reversa
 * **What this writeup adds.** The equivalent $\beta_n(N)\sim K(h_0)D^2p_N$ throughout the lower tail of the origin problem, with $K(h_0)$ given by a Poisson cloud of sign-changing Brownian paths for $h_0>0$ and by $4/\pi^2$ times the Pickands constant $\mathcal H_{1/2}$ for $h_0=0$; in particular $\beta_1(N)\sim K(1)N^22^{-N}$ and $\lambda_1\sim2K(1)N^32^{-N}$ for the orthant; and the joint time–dimension limit (8). The campaign review found no earlier statement of these equivalents (searches in the [report](../../review/reports/r017.md#5-prior-work)). The value of $K(1)$ is not determined.
 
 **Reproducibility.** The proof uses no computation and none is bundled.
+
+## Reviewed companion from the December campaign
+
+P10d already gave exact sharp orthant spherical eigenvalue; new exact cube potential endpoint Hölder application with exponent alpha=2 beta. Alternate rare-event derivation is not a new rank; K1643 short proof included. See [mazya-cube-holder-orthant-exponent](supporting/mazya-cube-holder-orthant-exponent.md); [mazya-cube-holder-p10d-corollary](supporting/mazya-cube-holder-p10d-corollary.md).
+
+## Reviewed companion from the December campaign
+
+Short corollary giving the exact cube potential endpoint application; same upgraded package as K0752, not a separate rank. See [mazya-cube-holder-p10d-corollary](supporting/mazya-cube-holder-p10d-corollary.md).

@@ -93,3 +93,9 @@ S0309	🖥️	results/analysis-probability-and-optimization/s0309-quantum-graph-
 S0324	⚙️	results/number-theory-and-additive/s0324-cameron-oligomorphic-derangement-law/lognormal-certificate.py	Replayed manuscript-derived numerical certificate.
 S0327	⚙️	results/analysis-probability-and-optimization/s0327-bgs-logarithmic-szego/determinant-check.py	Supplementary exact finite determinants using SymPy; not proof of the general theorem.
 S0357	⚙️	results/algebra-and-coding/s0357-caviglia-sammartano-infinite-betti/caviglia-sammartano-infinite-check.js	Replayed manuscript-derived numerical certificate.
+S0377	⚙️	results/analysis-probability-and-optimization/s0377-madden-excited-walk-exact-speed/three-cookie-replay.js	Supplementary manuscript-derived replays.
+S0386	⚙️	results/algebra-and-coding/s0386-intrinsic-lex-betti-all-characteristics/finite-field-replay.py	Supplementary manuscript-derived replays.
+S0387	🖥️	results/algebra-and-coding/s0387-shumyatsky-coprime-commutators-families/psl7-small-field.py | results/algebra-and-coding/s0387-shumyatsky-coprime-commutators-families/symplectic-small-residue.js	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+S0391	🖥️	results/discrete-geometry-and-tilings/s0391-ball-exact-lp-embedding-dimension/combinatorial-gate.py	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+S0410	⚙️	results/algebra-and-coding/s0410-ternary-pure-o-interval-counterexample/boij-migliore-miro-roig-nagel-zanello-ternary-interval-replay.js	Exact source verifier replayed; see report for role.
+S0450	🖥️	results/discrete-geometry-and-tilings/s0450-barany-roldan-pensado-planar-avoidance/variational-certificate.js	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.

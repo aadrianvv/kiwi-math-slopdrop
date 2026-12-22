@@ -158,3 +158,7 @@ The same maximal inequality proves (2), hence also (3).
 ## 4. Scope
 
 This gives a quantitative inference for a specific version of the deliberately open-ended medium-time question: the two connectivities use the usual induced, unnormalized Laplacian gap, the exceptional fraction grows by at most a factor two, and the guaranteed gap loses only a universal constant apart from the explicit confidence term. No conclusion about the same vertex set, all notions of connectivity, or a sharp constant is made. This does not use the full-graph relative stopping rule, any Bayesian posterior convention, or an assumption that the graph has regular or bounded degrees.
+
+## Reviewed companion from the December campaign
+
+Full read: distinct full-network adaptive gap estimation question (Aldous 2015 slide19), not the induced giant-gap question of R558. Raw count PSD monotonicity reduces random stop to two deterministic-time Chernoff inequalities; count gap overshoot ≤2, expected tail integrable. Star single-edge alternative mixture chi-square gives dimension factor; stopped Poisson likelihood/KL gives log confidence factor. Sharp minimax order λ⁻¹ε⁻² log(n/δ). Search original slide and related Aldous–Li yielded no exact overlap. See [aldous-poisson-network-spectral-gap-stopping](supporting/aldous-poisson-network-spectral-gap-stopping.md).
