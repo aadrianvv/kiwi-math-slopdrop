@@ -14,3 +14,7 @@ Findings so far:
   Orientation from the Wronskian of the Laplace-side ODE (W = const * khat^6 : no sign change). Ball sign is negative.
 - general principle: D[K]=det of <psi*_i, T psi_j> with N and N* normalised by Taylor coefficients at equator/pole; any two bodies of opposite sign suffice.
 - numerics: mode 2 never changes sign; mode 4 changes for i=1 (flat side, long); for i>=2 no sign change found so far (search running).
+- (correction) earlier apparent sign changes for i>=2 were artefacts of a bad orientation normalisation; with exact Taylor orientation no
+  convincing sign change is found for i>=2 (random search). For i=1, family q=1-theta t^4(cutoff) changes sign at theta -> n/6 (prediction 12 theta - 2n), n=3..6 checked.
+- explicit limits for i>=2 (long body, coin-like cylinder) all give the ball's sign (Cauchy determinant computation).
+NOW WRITING: PROOF.md for i=1 (mean width of central hyperplane sections), all n>=4, mode 4.

@@ -236,3 +236,8 @@ Note paths are relative to `/home/user/kiwi-math-slopdrop/research/major-open-pr
   doi:10.5281/zenodo.25512368 (22 December 2026, unrefereed). See [../atlas/STATUS.md](../atlas/STATUS.md).
 - **Entry 4 (Karasev's case of Petty's conjecture):** a full solution is claimed in [../pettysum/PROOF.md](../pettysum/PROOF.md).
 - Zenodo's own search found the preprint above when arXiv and web searches did not; query it directly for every target.
+- **Entry 7 (Schäffer's Problem 11) was settled in 1986:** P. Mani-Levitska, Israel J. Math. 54 (1986), 71–80,
+  doi:10.1007/BF02764878, for all convex bodies in R³. See [../schaffer/STATUS.md](../schaffer/STATUS.md).
+- **Entry 1 (Lassak, Problem 10):** a full solution, refereed, is in [../lassak/PROOF.md](../lassak/PROOF.md).
+- **Entry 3 (Question 16, d = 3):** partial result in [../ryz16/PROOF.md](../ryz16/PROOF.md).
+- Old journal literature (1980s–1990s) is not covered by searches centred on arXiv; query zbMATH, Crossref and OpenAlex too.
