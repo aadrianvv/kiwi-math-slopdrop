@@ -362,3 +362,14 @@ referee's remarks, which are part of this document:
   normal arc.
 - Not checked numerically: Section 7 and thickness exactly π/2 (by hand only). Not searched: MathSciNet, zbMATH, Google
   Scholar.
+- **Added by the coordinating session: what Lassak's survey itself says about Dekster's work** (arXiv:2012.13652v3,
+  pp. 33 and 43, read from the PDF). The survey states Problems 9 and 10 as open and, on p. 43, describes Dekster's notion
+  from his 1995 paper: C is of constant width w "if for any p ∈ bd(W) and any normal m to C at p ... there exists an arc
+  pq of length w having the direction −m such that pq ⊂ C but C does not contain any longer arc". It then uses
+  "His Theorem 2 from [19]" (the 1993 paper) to show that, for diameter at most π/2, the two notions of constant width
+  coincide. So in the survey's account Dekster's hypothesis is that *every* normal chord has the *same* length w, which is
+  much stronger than the hypothesis of Problem 10 (one orthogonally supporting lune per supporting hemisphere, with no
+  assumption on its thickness). This supports the referee's inference, but the 1993 paper itself (in particular any
+  theorem there of the form "every normal is a double normal implies constant width", which would cover strictly convex C,
+  a case already in the earlier note) is still unread. The same page notes that a positive answer to Problem 10 makes
+  the notion of Chakerian and Groemer (1983) on S² equivalent to Lassak's.
