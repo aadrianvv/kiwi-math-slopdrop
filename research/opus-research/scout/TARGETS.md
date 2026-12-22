@@ -229,3 +229,10 @@ Note paths are relative to `/home/user/kiwi-math-slopdrop/research/major-open-pr
 **`partials/`**
 - Mostly combinatorics and number theory, which are out of scope. The geometric and probabilistic entries (star discrepancy, equilateral sets,
   rendezvous numbers, Letac) are asymptotic or incremental, with no single missing step.
+
+## Notes added by the coordinating session after the list was used
+
+- **Entry 2 (Banerjee–Budhiraja, Remark 3.9) is superseded:** settled by Zhiyuan Liu, Zenodo,
+  doi:10.5281/zenodo.25512368 (22 December 2026, unrefereed). See [../atlas/STATUS.md](../atlas/STATUS.md).
+- **Entry 4 (Karasev's case of Petty's conjecture):** a full solution is claimed in [../pettysum/PROOF.md](../pettysum/PROOF.md).
+- Zenodo's own search found the preprint above when arXiv and web searches did not; query it directly for every target.
