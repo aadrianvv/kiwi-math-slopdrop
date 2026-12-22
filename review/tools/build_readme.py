@@ -309,7 +309,7 @@ def file_index(catalog_paths):
         files = [f for f in imported if f["catalog_id"] == key]
         for item in sorted(files, key=lambda f: (f["role"] != "Primary", f["path"])):
             dest = Path(item["path"])
-            name = dest.relative_to(path.parent)
+            name = posixpath.relpath(dest.as_posix(), path.parent.as_posix())
             lines.append(f"- [`{name}`](../{dest}) — {item['role']}")
     put("integration/FILES.md", lines)
     put("integration/links.tsv", ["path\tline\tlink\ttarget",

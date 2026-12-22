@@ -5,3 +5,9 @@ R215	P19	results/discrete-geometry-and-tilings/r215-random-polytope-flag-expansi
 R285	P19	results/discrete-geometry-and-tilings/r285-random-hull-affine-limits/PROOF.md
 R212	P23	results/analysis-probability-and-optimization/r212-uniform-binary-agreement-subtrees/PROOF.md
 R290	P23	results/analysis-probability-and-optimization/r290-yule-harding-agreement-subtrees/PROOF.md
+S0043	P34	results/graphs-and-algorithms/s0043-generic-interleaving-csp/PROOF.md
+S0053	P34	results/graphs-and-algorithms/s0053-allen-interval-algebra-all-reducts/PROOF.md
+S0052	P35	results/posets-and-topology/s0052-generic-ordered-poset-thirteen-reducts/PROOF.md
+S0040	P35	results/graphs-and-algorithms/s0040-generic-ordered-poset-csp/PROOF.md
+S0085	P36	results/analysis-probability-and-optimization/s0085-cantor-coding-harmonic-singularity/PROOF.md
+S0152	P36	results/analysis-probability-and-optimization/s0152-benjamini-peres-coding-base-dimension/PROOF.md

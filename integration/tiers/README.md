@@ -4,7 +4,7 @@
 
 - [Tier 1. Signature results](tier-1.md) (51)
 - [Tier 2. Landmark results](tier-2.md) (116)
-- [Tier 3. Distinguished results](tier-3.md) (200)
+- [Tier 3. Distinguished results](tier-3.md) (254)
 - [Tier 4. Flagships](tier-4.md) (136)
 - [Tier 5. Major advances](tier-5.md) (102)
 - [Tier 6. Strong general results](tier-6.md) (88)

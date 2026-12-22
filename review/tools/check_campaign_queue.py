@@ -58,6 +58,7 @@ def main():
             u=logged.get(k);require(u is not None and u['prior_sha256']==expected_hash and u['revised_sha256']==h and u['reason'] and u['docket_id'] in by_k and by_k[u['docket_id']]['review_status']=='upgraded' and by_k[u['docket_id']]['public_id']==k,f'Undocumented incumbent change: {k}')
     source_inventory=DIR/'sources.tsv'
     if source_inventory.exists():
+        require(hashlib.sha256(source_inventory.read_bytes()).hexdigest()=='e04f3b8093ca822376891c6773c958a242f5e2c8e3e4002002a44f91d8514fe8','Immutable campaign source list changed')
         sources=records(source_inventory); source_map={x['source_path']:x for x in sources}
         require(len(sources)==len(source_map)==3646,'Dated campaign source-file census changed')
         require(all(q in by_k for x in sources for q in x['docket_ids'].split()),'Source crosswalk points to an unknown docket')
@@ -69,6 +70,8 @@ def main():
             count.add(f['source_path'])
         print(f'Campaign source census: {len(count)} of 3646 source files have a tracked published copy or derived replay')
     if (DIR/'source-dates.tsv').exists():
+        require(hashlib.sha256((DIR/'source-dates.tsv').read_bytes()).hexdigest()=='7bd4e49d03058fa26b9a24743cdeb5ff6e7717bb2785fee29f17b38db214657e','Immutable campaign timestamp table changed')
+        require(hashlib.sha256((DIR/'incumbent-dates.tsv').read_bytes()).hexdigest()=='8e811464c4f5b3c16e967344a205133d6f85b50f7a4ad67a506d17f130faf7c2','Immutable incumbent timestamp table changed')
         dates=records(DIR/'source-dates.tsv'); inc_dates=records(DIR/'incumbent-dates.tsv')
         require(len(dates)==3646 and {x['source_path'] for x in dates}==set(source_map),'Source date census mismatch')
         require(len(inc_dates)==831 and {x['id'] for x in inc_dates}==set(orig),'Incumbent date census mismatch')
