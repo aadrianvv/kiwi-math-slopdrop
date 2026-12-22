@@ -113,3 +113,7 @@ To include \(1\le|\lambda|\le\lambda_0\), the kernel on \(A_1\) is continuous in
 ## Reviewed companion from the December campaign
 
 Weaker alternate proof of all-phase multiplier theorem K0088; original universal refutation due to Bulj–Kovač. No separate placement. See [mazya-angular-oscillatory-multiplier-sharp-ambient-exponent](supporting/mazya-angular-oscillatory-multiplier-sharp-ambient-exponent.md).
+
+## Reviewed companion from the December campaign
+
+Same sharp joint norm result covered by stronger K0088; explicit Riesz leading kernel asymptotic retained as supporting proof only. See [riesz-group-joint-sharp-norms-all-dimensions](supporting/riesz-group-joint-sharp-norms-all-dimensions.md).

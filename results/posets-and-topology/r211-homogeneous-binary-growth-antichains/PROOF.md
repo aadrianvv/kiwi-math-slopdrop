@@ -190,3 +190,7 @@ $\square$
 * [M87] H. D. Macpherson, [Infinite Permutation Groups of Rapid Growth](https://doi.org/10.1112/jlms/s2-35.2.276), J. London Math. Soc. (2) 35 (1987), 276–286. For the growth-gap connection see [BL, Remark 5.4].
 * [BL] S. Braunfeld and M. C. Laskowski, [Characterizations of monadic NIP, corrected text](https://www.math.umd.edu/~laskow/Pubs/CharNIPCorr.pdf), Trans. Amer. Math. Soc. Ser. B 8 (2021), 948–970; [corrigendum](https://doi.org/10.1090/btran/209). See Conjecture 1, Theorem 1.1(3), Definition 3.9, Theorem 5.3, Remark 5.4 and Appendix A in the corrected text.
 * S. Braunfeld and M. C. Laskowski, [Existential characterizations of monadic NIP](https://arxiv.org/abs/2209.05120), Theorem 5.3 (general prior factorial lower bound).
+
+## Reviewed companion from the December campaign
+
+Adds positive labelled WQO equivalence for homogeneous oriented digraph catalogue where incumbent explicitly did not prove positive WQO; strong negative count and arc IP. See [macpherson-wqo-growth-homogeneous-oriented-digraphs](supporting/macpherson-wqo-growth-homogeneous-oriented-digraphs.md).

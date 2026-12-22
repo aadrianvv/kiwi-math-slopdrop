@@ -72,3 +72,7 @@ The inverse series \(R(z)^{-2}=\exp(-\sum_{j\ge1}P(S_j=0)z^j/j)\) has coefficien
                  \sim \frac1{2R_*^2 n}.
 \]
 Indeed, for \(v\le n/2\), multiply by \(n\) and use dominated convergence in the summable coefficients; the \(e\) term is uniformly negligible. The \(v>n/2\) tail is \(O(n^{-3/2}\log(n+2))\), since \(b_j^0+|e_j|=O((j+1)^{-1})\) including the finite initial indices. Apply the unweighted convolution of (6), now with coefficients of \(R(z)^4\), to deduce \(b_n^+\sim R_*^2/(2n)\) by the same argument. This proves (1), and hence all the exact rare-cluster laws announced in §1 for arbitrary symmetric walks.
+
+## Reviewed companion
+
+[Finite first-return shifted renewal identity](major-nonextremal-singletons-cut-renewal.md) is part of the same proof package, not a second rank.

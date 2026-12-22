@@ -115,3 +115,7 @@ S0665	🖥️	results/algebra-and-coding/s0665-lefschetz-cubic-ci-curvilinear-su
 S0703	⚙️	self-posed/s0703-cameron-compatible-vector-orders/cameron-compatible-orders-replay.js	Exact source verifier replayed; see report for role.
 S0711	⚙️	results/posets-and-topology/s0711-cameron-complementary-proper-divisor-designs/cameron-complementary-proper-divisor-designs-verify.js	Exact source verifier replayed; see report for role.
 S0737	⚙️	results/graphs-and-algorithms/s0737-teufl-wagner-path-cycle/cpc-rooted-forest-verify.js	Exact source verifier replayed; see report for role.
+S0765	⚙️	results/algebra-and-coding/s0765-symmetric-power-character-dimensions/savitt-stanley-symmetric-power-dimension-replay.js	Exact source verifier replayed; see report for role.
+S0743	🖥️	results/discrete-geometry-and-tilings/s0743-edmonds-equifacetal-centers/equifacetal-symmetry-replay.js	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+S0772	🖥️	results/analysis-probability-and-optimization/s0772-heveling-reitzner-voronoi-variance-counterexample/isotropic-disk-certificate.py	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+S0803	🖥️	results/algebra-and-coding/s0803-bapat-lal-real-q-permanent/coherent-certificate-replay.js	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.

@@ -313,3 +313,23 @@ These are not new ranked contributions. Sources are linked to the pinned researc
 ## K1567 — hold
 
 [Archived source](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/3354ebe13de0c252aa5e91e571d1fe92b492ba41/research/major-open-problems-2026-12-16/thomas/thomas-all-free-base-finite-covers.md). Plausible packet projection but terminal normalization depends on extensive marked proof bundle; Ivanov 1999 exact higher-arity scope inaccessible. Strong splitting itself extensively prior Evans. HOLD until these are audited. No unrestricted Thomas or all imaginary covers claim. No reviewed tick.
+
+## K0227 — hold → R358
+
+[Archived source](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/3354ebe13de0c252aa5e91e571d1fe92b492ba41/research/major-open-problems-2026-12-16/combinatorics/oudrar-pouzet-zaguia-minimal-prime-better-quasi-order.md). External countable structural classification Theorem C and companion dependencies not fully audited; OPZ graph cases prior. Keep related to R358; do not rank separately before countable package audit.
+
+## K0395 — hold
+
+[Archived source](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/3354ebe13de0c252aa5e91e571d1fe92b492ba41/research/major-open-problems-2026-12-16/logic/goubault-halfon-lopez-transfinite-regular-exact-ranks.md). Substantial ordinal-rank and topology proof needs full source and rank induction audit. No checked tick.
+
+## K0386 — hold
+
+[Archived source](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/3354ebe13de0c252aa5e91e571d1fe92b492ba41/research/major-open-problems-2026-12-16/logic/agelos-rayless-tree-labels-exact-bqo-threshold.md). Earlier exact universal refutation accepted Lean 2026-11-29, Aryan-Poonacha, PR84146 (statement review pending). Same-alphabet iff strengthening distinct but small transfer of Laver/Manca/Pequignot. Rescope lower tier to same-alphabet threshold only and credit earlier refutation; no Flagship closure.
+
+## K0980 — upgrade → R211
+
+[Archived source](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/3354ebe13de0c252aa5e91e571d1fe92b492ba41/research/major-open-problems-2026-12-16/logic/macpherson-wqo-growth-homogeneous-oriented-digraphs.md). Adds positive labelled WQO equivalence for homogeneous oriented digraph catalogue where incumbent explicitly did not prove positive WQO; strong negative count and arc IP. In-place scoped companion, preserve R211 broader growth claim and ranking.
+
+## K0970 — support → S0430
+
+[Archived source](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/3354ebe13de0c252aa5e91e571d1fe92b492ba41/research/major-open-problems-2026-12-16/harmonic-analysis/riesz-group-joint-sharp-norms-all-dimensions.md). Same sharp joint norm result covered by stronger K0088; explicit Riesz leading kernel asymptotic retained as supporting proof only. 
