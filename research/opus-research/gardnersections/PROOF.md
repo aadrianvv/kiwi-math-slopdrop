@@ -477,3 +477,52 @@ Run: `python check_sign.py` (a few minutes; numpy).
 
 **Literature.** Searched on 22 December 2026 (web, arXiv, Zenodo, hexagonmath.org): no solution of any of the versions (V1), (V2) was found. Nearest items: Rusu (thesis 2008); Yaskin, *On perimeters of sections of convex polytopes* (2010); Ryabogin–Yaskin, arXiv:1201.0544 (non-congruent pairs for all 1≤i≤k≤n−1 when the bodies are *not* symmetric);
 arXiv:2612.32832 (comparison problem of Busemann–Petty type for quermassintegrals of sections; it does not treat uniqueness). Not consulted: Gardner's book, the text of Howard–Nazarov–Ryabogin–Zvavitch, MathSciNet, zbMATH. DLMF = NIST Digital Library of Mathematical Functions, Chapter 13.
+
+## Remarks added after the review, including one correction
+
+An independent AI referee rederived Sections 1–8 and 9.1 by hand ([report](../gardnersections-review/REPORT.md)).
+Verdict: **Theorem 1 is correct with one fix; Theorem 2 is correct given that fix; Proposition 9.1 is correct.** This is
+not human peer review. The correction and the remarks below are part of this document.
+
+**Correction (end of Section 5.1, used at the end of Section 7).** The text says that ρ_θ depends real-analytically on θ.
+That is false: g has compact support, so along a fixed ray the dependence on θ is only C^∞, and a C^∞ family of
+operators can be singular on an infinite set of parameters. So the choice of θ_± with *all* even modes invertible is not
+justified as written. Everything else needs only smooth dependence. **Repair (by the referee, read and found sound by
+the coordinating session):** fix a ≥ a₀ with the ellipsoid operator invertible in all even modes (ellipsoids do depend
+analytically on a). For the end θ = 1, join the ellipsoid to K₁ by the segment of gauges
+1/ρ^σ = (1−σ)/ρ₀ + σ/ρ₁, 0 ≤ σ ≤ 1. These bodies are convex with positive curvature, ρ^σ is a function of t², and it
+is real-analytic in σ with values in C^∞; all operators are norm-analytic in σ and invertible at σ = 0, and only
+finitely many modes matter, so all even modes are invertible for all but finitely many σ. By Proposition 7.1 mode 4 is
+invertible at σ = 1, hence on [σ₊, 1] for some σ₊ < 1, and σ₊ can be chosen there with all modes invertible. Do the
+same at θ = −1. Use the path ρ^{σ₋} → ρ₋₁ → (ρ_θ, θ from −1 to 1) → ρ₁ → ρ^{σ₊}. Mode 4 is invertible on the two added
+pieces, so its parity on the whole path is still sign(D₋₁D₁) = −1, and all even modes are invertible at both ends, so
+Proposition 3.3 applies. Section 8 works with these ends too: the bodies on the added pieces coincide with the ellipsoid
+near the poles, and their radial function is maximal only at ±e_n for large a, since ρ^σ ≤ max(ρ₀, ρ₁). (The R³ proof
+in `gardnerperim` is not affected: its family is linear in θ.)
+
+**Scope and wording.** The case proved here (first intrinsic volume of central hyperplane sections, n ≥ 4) is a
+published open generalisation: Rusu's Conjecture 1; Ryabogin–Yaskin; and Question 1 of the survey of Ryabogin, Yaskin
+and Zvavitch, *Harmonic analysis and uniqueness questions in convex geometry* ("The problem is open, except for some
+particular cases"), which this document should have cited. Gardner's own Problem 7.6, as quoted in the sources
+available here, is about perimeters in R³ and then star bodies in Rⁿ; his book was not seen, so it is not confirmed
+that his phrase "in all its versions" includes this case. Read the title claim as: **this disproves the case i = 1,
+k = n−1 of the generalisation**, for every n ≥ 4.
+
+**Other remarks.**
+- The pair in Theorem 1 may be congruent; Theorem 2 removes congruence. The bodies of Theorem 2 have symmetry group
+  exactly D_N × O(n−3) × {±1}; they are not bodies of revolution, so there is no conflict with the uniqueness theorem of
+  Howard, Nazarov, Ryabogin and Zvavitch, nor with Yaskin (polytopes), uniqueness near the ball, or Alexandrov
+  (projections).
+- In Section 3, mode 4 has multiplicity 3 for N = 2, 2 for N = 4 and 1 for N ≥ 6; the induction handles this.
+- The "predicted" column of Section 10 is 0.4–1.2% too small (a truncation error in `model()` of `check_sign.py`);
+  harmless. The referee's values of the constant G₂ for n = 4,…,8 are −0.1415, −0.1695, −0.1941, −0.2160, −0.2359, all
+  nonzero; no closed form was found.
+- **A numerical pair in R⁴** (floating point, evidence only; `pair.txt`, `verify_pair.py` in the review folder): two
+  non-congruent bodies whose gauges differ by up to 1.6·10⁻³, with the mean widths of their central hyperplane sections
+  agreeing to about 10⁻¹¹; the check script computes mean widths from the support function alone. The coordinating
+  session read its header and reran it (relative differences 6·10⁻¹³ to 2·10⁻¹¹ on the planes printed). The full
+  mode-4 operator, without the 2×2 reduction, changes sign at θ = 0.5329 on the author's family at a = 12, against
+  0.5330 from the reduced determinant.
+- No earlier or competing solution was found (web, arXiv, Zenodo, hexagonmath.org, Crossref, OpenAlex, zbMATH).
+  Not checked: Gardner's book, the Howard–Nazarov–Ryabogin–Zvavitch preprint, MathSciNet, the original texts of the
+  cited operator-theory and transformation-group theorems, the heuristic remarks in 9.2–9.4.

@@ -18,3 +18,12 @@ Open: bound for E when M is close to pi/3 (near the triangle).
   |s_A-s_B|+2 sigma+gamma(...) of o_A, so E <= 1/2 sum phi_j r_j^2 with p=o_A.
 - Regime mu large: closed o-polygon has length <= 2 sum s_j, lies in a cap of radius R=(1/2) sum s_j, E <= Phi(1-cos R).
 - A-priori Phi<=1.036 pi (Phi<=pi+sum T_j<=sqrt3 pi, then iterate).
+## Update 3
+Centroid trick: p ∝ sum phi_i o_i gives pi <= ... (pi/Phi)^2 >= 1-V, i.e. Phi^2-pi^2 <= sum_{i<j} phi_i phi_j d_ij^2 (d_ij=|o_i o_j|).
+d_ij bounded by "unrolling" the chain: d <= |alternating sum of s| + sum(rotation angle)*(distance).  Regime I (centroid) + regime II (cap) overlap numerically (max ratio 0.99 with crude constants, being improved).
+Bad parity of the gaps still to be excluded by closure (planar: 120-degree angle at the odd vertex).
+## Update 4: all steps of the plan pass numerically with margin
+units s1=sqrt2/8; x=3tan^2(phi/2); X=sum x_j; three largest phi_1>=phi_2>=phi_3, rest total mu.
+(II) X<=2.12: S(phi)>=0.0598(3phi/pi - x) termwise and E<=Phi(1-cos(s0 X/2)) => E<sum S.
+(P) X>=2.12: odd gaps impossible by planar closure in a gnomonic chart. (I) even gaps: centroid + unrolling bound W, E<=W/(64 pi).
+(P),(I) are inequalities in 4 variables: either analytic for mu<=0.2.. and a rigorous interval branch-and-bound beyond.
