@@ -174,3 +174,147 @@ Let 𝓚 be the compact convex set of weights v with 0 ≤ v ≤ 1/β on 𝓔 an
 By (8), (9): on M_0, βv+H = β+βw+(1−β)+Bw+(1−β)²⟨w⟩+O(θ²+δ+R^{−1/2}), so |e| ≤ C_1(θ²+δ+R^{−1/2}), and ‖Ψ(v)−1‖ ≤ 9C_1(θ²+δ+R^{−1/2}) on M_0. With θ = 18C_1(δ+R^{−1/2}) this is ≤ θ, provided 162C_1²(δ+R^{−1/2}) ≤ ½. C_1 does not depend on R. So first R, then n is taken large; Ψ maps 𝓚 into itself. Ψ is continuous and preserves the symmetry m ↔ −m.
 By Brouwer Ψ has a fixed point v. At it 𝓛w = e, i.e. βv_m+H(m) = 1, on M_0; and on 𝓔 βv_m+H(m) ≥ 1, with equality if v_m > 0.
 
+*v_m > 0 on 𝓔.* First, if x ∈ 𝓔 and v_x > 0, then βv_x = 1−H(x) ≤ 1−Σ_{j big}h_j(x) = β+O(θ+δ) by (8), so
+
+  v_x ≤ 1+O(θ+δ) for all x ∈ 𝓔. (10)
+
+Suppose now m ∈ 𝓔 and v_m = 0. Then H(m) ≥ 1. The big j contribute (1−β)+O(θ+δ) to H(m), by (8).
+
+Case 1: m ∈ S_i, i small. Let S_i⁺ = {x ∈ S_i : v_x > 0}; it does not contain ±m. No l-fold sum, l ≤ R, of elements of S_i⁺ equals m: if m = ±x_r is not real, equality would give a relation Σλ_ix_i ∈ Λ with λ_r = ±1 and Σ|λ_i| ≤ R+1 ≤ 2R, contradicting (5);
+if m = r_i is real, all the λ's must vanish by (5), and since r_i ∉ S_i⁺ the sum is 0 ≠ m. So V_iν_i^{*l}(m) = 0 for l ≤ R, and (9) holds for i; by (a) it also holds for the other small j. So H(m) ≤ (1−β)+O(θ+δ+R^{−1/2}) < 1 for R, then n large. Contradiction.
+
+Case 2: m is in no small set. By (a), (9) holds for all small j except one, i. By (10), V_iν_i ≤ 1+O(θ+δ), hence V_iν_i^{*l}(m) ≤ 1+O(θ+δ) for all l ≥ 1. For l = 2 we need a little more. By (b) V_iν_i^{*2}(m) is 0 or
+
+  2V_iν_i(x)ν_i(y) with x ≠ y, or V_iν_i(x)² (x = y), where m = x+y.
+
+If x ≠ y, then y ≠ −x as m ≠ 0, and x, y are not both real; say x is not real. Then x, −x, y are different, 2ν_i(x)+ν_i(y) ≤ 1, so min(ν_i(x),ν_i(y)) ≤ 1/3 and the value is at most (2/3)(1+O(θ+δ)). If x = y, x is not real, ν_i(x) ≤ ½, and the value is at most ½(1+O(θ+δ)).
+So h_i(m) ≤ (1−β) − b_2/3 + O(θ+δ), and
+
+  H(m) ≤ 2(1−β) − β(1−β)/6 + O(θ+δ+R^{−1/2}).
+
+Now 1−2(1−β)+β(1−β)/6 = 2β−1+β(1−β)/6 is increasing in β on [½,1) and equals 1/24 at β = ½. So H(m) < 1 for R, then n large. Contradiction.
+
+This fixes R (depending on k, s). So v > 0 everywhere and (3) holds. By 3.2, V_j = a_j+W_j+O(δa_j) for big j, |W_j| ≤ θa_j, and V_j ≤ 2n^η for small j. For given ε we take R, then n so large that |V_j−a_j| ≤ εn. If all a_j ≥ cn, there are no small sets, the terms R^{−1/2} do not occur,
+δ_n = K√(log n/n), and the argument works with θ = 18C_1δ_n; then |v_m−1| ≤ θ, V_j = a_j(1+O(θ)), and by (Q3) |φ_j(g)| ≤ V_j^{−1}(K√(n log n)+θa_j) = O(√(log n/n)). ∎
+
+## 4. Theorem 3
+
+Let N = d+1. At most one odd a_j: G = Z_N, s = 0; there are 0 or 1 odd a_j according to the parity of N, so this is ≤ ρ(G). Proposition 5 and Lemma 1 give N points for d ≥ D(k).
+Two odd a_j, say a_1, a_2: N is odd; take G = Z_{N−1}, sizes a_1−1, a_2, a_3,… (one odd). Proposition 5 with ε = 1/(4k) gives (3) with 2^{−β}ΣV_j ≤ 2^{−1/2}(n+n/4) < n, and Lemma 4 with i = 1 gives the N-th point. ∎
+
+*Remark.* In the same way, for fixed k, the parity condition can be replaced by: 2^s divides N and at most 2^s−1 of the a_j are odd (large d; G = Z_2^s×Z_{N/2^s}).
+
+## 5. Theorem 4
+
+Fix c > 0. The assumption gives k ≤ 1/c, so k takes finitely many values and we fix it, k ≥ 2 (k = 1 is trivial). Fix s with 2^s−1 ≥ k. Let N = d+1, n the least multiple of 2^s with n ≥ N, f = n−N < 2^s, G = Z_2^s×Z_{n/2^s}, so ρ(G) ≥ 2^s−1 ≥ k. Let a_1' = a_1+f, a_j' = a_j for j ≥ 2; Σa_j' = n−1. In this section C denotes constants depending only on c (k and s are bounded in terms of c),
+and λ_n = √(log n/n). For large n Proposition 5, with a_j' ≥ (c/2)n, gives S_j, v. Put p_j = a_j'/n, q_j = V_j/n = p_j(1+O(λ_n)); Σp_j = 1−1/n; c/2 ≤ p_j ≤ 1−c/2.
+Matrices are indexed by G or by a set P ⊂ G of N elements; D = G∖P = {g_1,…,g_f}. Let Φ_j(g,h) = φ_j(g−h). Norms: ‖·‖_op, ‖·‖_2 (vectors), ‖·‖_HS. "off X" is X with the diagonal replaced by 0. 𝒮_0 is the space of real symmetric N×N matrices with zero diagonal, with ‖·‖_HS.
+We use ‖X∘Y‖_op ≤ (max row norm of X)(max column norm of Y) for the entrywise product ∘, and ‖X∘Y‖_HS ≤ max|X_{gh}|·‖Y‖_HS.
+
+If f = 0, Lemma 1 gives the claim. The idea for f > 0: delete the f points of D from the solution for n, remove f dimensions from coordinate 1 so that the error is small in the Hilbert–Schmidt norm, and correct the error by an implicit function argument.
+
+### 5.1 Approximate solution
+
+> **Lemma 6.** For large n there are positive semidefinite N×N matrices B_j with diagonal 1 and rank B_j ≤ a_j such that with E_j = off(B_j−Φ_j|_P) and ε = C log n/√n:
+> (H1) ‖B_j‖_op ≤ C, ‖Σ_jq_jB_j − I + J/n‖_op ≤ ε (J = all ones matrix);
+> (H2) |B_j(g,h)| ≤ ε for g ≠ h; (H3) every row of E_j has 2-norm ≤ ε;
+> (H4) the matrix F_0 with F_0(g,h) = Σ_jq_j(1−B_j(g,h))^β − 1 (g ≠ h), zero diagonal, has ‖F_0‖_HS ≤ ε.
+
+*Proof.* Let P_j be the orthogonal projection of R^G onto the span of the characters in S_j: P_j(g,h) = n^{−1}Σ_{S_j}χ_m(g−h), P_j(g,g) = p_j, |P_j(g,h)| ≤ Cλ_n for g ≠ h by (Q3). ΣP_j = I−J/n. Let R_P, R_D be the restrictions R^G → R^P, R^D. A_j = R_PP_jR_P^T, ΣA_j = I−J/n on R^P.
+
+*Rank reduction.* Let w_{j,i} = R_PP_jδ_{g_i} (i ≤ f), W_j their span. Since R_P^TR_P = I−R_D^TR_D and P_j² = P_j:
+A_j² = A_j−Σ_iw_{j,i}w_{j,i}^T; A_jw_{j,i} = w_{j,i}−Σ_lP_j(g_l,g_i)w_{j,l}; ⟨w_{j,i},w_{j,l}⟩ = P_j(g_i,g_l)−Σ_rP_j(g_i,g_r)P_j(g_r,g_l) = p_j(1−p_j)δ_{il}+O(λ_n).
+So W_j is A_j-invariant, of dimension f, and A_j|_{W_j} = (1−p_j)Id+O(λ_n) is invertible. For x in the range of A_j orthogonal to W_j, A_jx is again such a vector and A_j²x = A_jx, hence A_jx = x. So A_j = Q_j+G_j, Q_j an orthogonal projection of rank ≤ a_j'−f, and
+G_j = Σ_{i,l}γ^j_{il}w_{j,i}w_{j,l}^T, γ^j_{il} = δ_{il}/p_j+O(λ_n).
+Further Σ_jw_{j,i} = R_P(I−J/n)δ_{g_i} = −n^{−1}1, a vector of norm ≤ n^{−1/2}. Substituting w_{1,i} = −Σ_{j≥2}w_{j,i}+O(n^{−1/2}) we get in operator norm
+
+  Σ_jG_j = Σ_iΣ_{j,l≥2}Θ_{jl}w_{j,i}w_{l,i}^T+O(λ_n), Θ_{jl} = δ_{jl}/p_j+1/p_1.
+
+Θ is positive definite, of bounded norm. Put y_{j,i} = Σ_{l≥2}(Θ^{1/2})_{jl}w_{l,i} for j ≥ 2, and A_1'' = Q_1, A_j'' = Q_j+Σ_iy_{j,i}y_{j,i}^T for j ≥ 2. Then rank A_1'' ≤ a_1'−f = a_1, rank A_j'' ≤ a_j, A_j'' ≥ 0, ‖A_j''‖_op ≤ C, and Σ_{j≥2,i}y_{j,i}y_{j,i}^T is the main term above. So
+
+  Δ := Σ_j(A_j''−A_j) has rank ≤ C and ‖Δ‖_op ≤ Cλ_n, hence ‖Δ‖_HS ≤ Cλ_n. (11)
+
+Each A_j''−A_j is a sum of ≤ C terms γww'^T, |γ| ≤ C, where w, w' are vectors w_{l,i}: norm ≤ 1, entries O(λ_n) (they are P_l(h,g_i), h ≠ g_i).
+
+*Weights.* Let 𝒵 = Σ_m(√v_m−1)·(projection onto χ_m) (m ≠ 0) on R^G; ‖𝒵‖_op ≤ Cλ_n, its entries are ≤ Cλ_n in absolute value, and Φ_j = q_j^{−1}(I+𝒵)P_j(I+𝒵) (both sides have eigenvalue nν_j(m) = v_m/q_j on χ_m, m ∈ S_j, and 0 otherwise). Let X = R_P𝒵R_P^T. Since R_P(I+𝒵) = (I+X)R_P+(R_P𝒵R_D^T)R_D,
+
+  q_jΦ_j|_P = (I+X)A_j(I+X)+Y_j, (12)
+
+where Y_j is a sum of ≤ C terms κzz'^T, |κ| ≤ C, in which at least one factor is a column of R_P𝒵R_D^T (norm ≤ Cλ_n, entries O(λ_n)), the other factor being such a column or a vector (I+X)R_PP_jδ_{g_i} (norm ≤ C, entries O(λ_n), because the rows of X have norm ≤ Cλ_n). Hence ‖Y_j‖_HS ≤ Cλ_n, all rows have norm ≤ Cλ_n, all entries are O(λ_n²).
+Define B_j⁰ = q_j^{−1}(I+X)A_j''(I+X). It is positive semidefinite of rank ≤ a_j. By (12) B_j⁰−Φ_j|_P = q_j^{−1}[(I+X)(A_j''−A_j)(I+X)−Y_j]; by the remarks on w, X, Y_j this matrix has HS norm ≤ C, rows of norm ≤ Cλ_n, entries O(λ_n²) (the vectors (I+X)w have norm ≤ C and entries O(λ_n)). In particular the diagonal of B_j⁰ is 1+O(λ_n²).
+Let B_j(g,h) = B_j⁰(g,h)/(B_j⁰(g,g)B_j⁰(h,h))^{1/2}. Since ‖B_j⁰‖_op ≤ C, this changes B_j⁰ by at most Cλ_n² in operator norm, rows by at most Cλ_n², and in HS norm by at most Cλ_n²√n = C log n/√n (it multiplies the entry (g,h) by (1+s_g)(1+s_h), |s_g| ≤ Cλ_n², and the rows of B_j⁰ are bounded).
+
+(H1): Σq_jB_j⁰ = (I+X)(I−J/n+Δ)(I+X) = I−J/n+O(λ_n). (H2), (H3): shown above, with |φ_j(g)| ≤ Cλ_n. (H4): for g ≠ h, (3) says Σ_jq_j(1−Φ_j(g,h))^β = 1 (see (2) and the proof of Lemma 1). Since x ↦ (1−x)^β is smooth near 0 with derivative −β at 0, F_0(g,h) = −βΣ_jq_jE_j(g,h)+O(λ_nΣ_j|E_j(g,h)|).
+The last term has HS norm ≤ Cλ_nΣ‖E_j‖_HS ≤ Cλ_n. By (12) Σ_jq_j(B_j⁰−Φ_j|_P) = (I+X)Δ(I+X)−ΣY_j has HS norm ≤ Cλ_n by (11), and the normalisation adds C log n/√n. ∎
+
+### 5.2 Correction
+
+Write B_j = U_jU_j^T, U_j an N×a_j matrix. For T ∈ 𝒮_0 with small norm and t ∈ R^k small, let the rows of (I+T)U_j, divided by their lengths, be the unit vectors e_g^j ∈ R^{a_j}, and x_g^j = (α_j/2)^{1/2}e_g^j, α_j^β = q_j(1+t_j) > 0. Then |x_g^j−x_h^j|² = α_j(1−⟨e_g^j,e_h^j⟩), so the points x_g, g ∈ P, have mutual distances 1 if and only if
+
+  F(T,t) := off[Σ_jq_j(1+t_j)(1−C_j(T))^β − 1] = 0, C_j(T)(g,h) = ⟨e_g^j,e_h^j⟩, C_j(0) = B_j, F(0,0) = F_0.
+
+On 𝒮_0×R^k use the norm |||(T,t)||| = ‖T‖_HS+√n|t|+n|Σq_jt_j|. "o(1)" denotes quantities bounded by a function of n (depending on c only) tending to 0.
+
+> **Lemma 7.** There are a constant C and a linear map 𝓜 : 𝒮_0 → 𝒮_0×R^k with |||𝓜S||| ≤ C‖S‖ and ‖F(𝓜S)−F_0−S‖_HS ≤ (o(1)+C‖S‖)‖S‖ for ‖S‖ ≤ 1/C.
+
+*Theorem 4 follows:* let r = 2‖F_0‖_HS = o(1). The continuous map S ↦ S−F(𝓜S) = −F_0−(F(𝓜S)−F_0−S) sends the ball ‖S‖ ≤ r of 𝒮_0 into itself for large n. By Brouwer it has a fixed point, F(𝓜S) = 0. (If r = 0 nothing is to be done.) This gives N = d+1 points in E^{a_1} ⊕_p … ⊕_p E^{a_k} at mutual distance 1. ∎
+
+*Proof of Lemma 7.* **(i) Linearisation in T.** Let τ_j(g) = (TB_j)(g,g) = Σ_{h≠g}T_{gh}B_j(g,h); ‖τ_j‖_2 ≤ C‖T‖ since rows of B_j have norm ≤ C. The Gram matrix (I+T)B_j(I+T) = B_j+TB_j+B_jT+TB_jT has diagonal 1+2τ_j+(diagonal of TB_jT), and ‖TB_jT‖_HS ≤ C‖T‖². Hence for ‖T‖ ≤ 1/C
+
+  C_j(T) = B_j+δ_jT+Rem, off δ_jT = off(TB_j+B_jT)−[(τ_j(g)+τ_j(h))B_j(g,h)]_{g≠h}, ‖Rem‖_HS ≤ C‖T‖², ‖δ_jT‖_HS ≤ C‖T‖.
+
+(The normalising factors are 1−τ_j(g)+ρ_j(g) with ‖ρ_j‖_2 ≤ C‖T‖²; use that rows of B_j are bounded and |τ_j(g)| ≤ C‖T‖.) Since |B_j(g,h)| ≤ ε and |C_j(T)−B_j| ≤ C‖T‖ entrywise, (1−C_j(T))^β = (1−B_j)^β−β(C_j(T)−B_j)+Rem', ‖Rem'‖_HS ≤ C(ε+‖T‖)‖T‖.
+The product terms t_j·[(1−C_j(T))^β−(1−B_j)^β] are ≤ C|t|‖T‖ in HS norm. Finally off(1−B_j)^β = off(J−βΦ_j)+Rem'' with ‖Rem''‖_HS ≤ C√n·ε (rows of B_j∘B_j have norm ≤ Cε, rows of E_j ≤ ε), and |t| ≤ n^{−1/2}|||(T,t)|||. Altogether
+
+  F(T,t)−F_0 = 𝓛_1T+𝓛_2t+Rem*, 𝓛_1T = −βΣ_jq_j off δ_jT, 𝓛_2t = off Σ_jq_jt_j(J−βΦ_j), ‖Rem*‖_HS ≤ C(ε+|||(T,t)|||)·|||(T,t)|||. (13)
+
+So it suffices to find a linear 𝓜 with |||𝓜S||| ≤ C‖S‖ and ‖(𝓛_1,𝓛_2)𝓜S−S‖ ≤ o(1)‖S‖.
+
+**(ii) The operator 𝓛_1.** For g ∈ P let b_j^g ∈ R^P be the vector B_j(g,·) with the entry at g replaced by 0 (1 ≤ j ≤ k), and b_0^g = n^{−1/2}1 with the entry at g replaced by 0; q_0 = 1. For a matrix T with zero diagonal let RT be the matrix with rows (RT)_g = Σ_{j=0}^kq_jb_j^g⟨b_j^g,T_g⟩, T_g the g-th row. By (H1) Σq_j(TB_j+B_jT) = 2T−(TJ+JT)/n+O(ε‖T‖), and off(TJ)/n is
+the part j = 0 of (RT)^T up to transposition: (TJ/n)(g,h) = n^{−1}⟨1,T_g⟩ = b_0^g(h)⟨b_0^g,T_g⟩. Therefore
+
+  𝓛_1T = −2β𝖫T+o(1)‖T‖, 𝖫T = T−½(RT+(RT)^T). (14)
+
+R acts row by row through the symmetric matrices R_g = Σ_jq_jb_j^g(b_j^g)^T ≥ 0. *R_g is almost a projection:* ‖R_g²−R_g‖_op = o(1). Indeed, for i, j ≥ 1, by (H3) ⟨b_i^g,b_j^g⟩ = Σ_{h∈G, h≠0}φ_iφ_j(h)+o(1) (the f missing terms are O(λ_n²)), and
+
+  Σ_{h≠0}φ_i(h)φ_j(h) = nΣ_mν_i(m)ν_j(m)−1 = δ_{ij}/q_j−1+o(1), Σ_{h≠0}φ_j(h) = −1; (15)
+
+so ⟨b_0^g,b_j^g⟩ = o(1), |b_0^g|² = 1+o(1). Hence R_g² = Σ_{i,j}q_iq_j⟨b_i^g,b_j^g⟩b_i^g(b_j^g)^T = R_g−z_gz_g^T+o(1), z_g = Σ_{j≥1}q_jb_j^g, and |z_g| = o(1) because z_g is, off the diagonal, the g-th row of Σq_jB_j = I−J/n+O(ε). So ‖R‖ ≤ 1+o(1) and ‖RT‖² = ⟨RT,T⟩+o(1)‖T‖².
+
+**(iii) Lower bound.** Let 𝒞 ⊂ 𝒮_0 be the span of the k matrices off J and off Φ_j|_P, 1 ≤ j ≤ k−1. *If T ∈ 𝒮_0 is orthogonal to 𝒞, then ⟨𝖫T,T⟩ ≥ (½−o(1))‖T‖².*
+
+Let A = RT; its rows are Σ_{j≥0}q_jc_j(g)b_j^g, c_j(g) = ⟨b_j^g,T_g⟩, ‖c_j‖_2 ≤ C‖T‖. We have ⟨𝖫T,T⟩ = ‖T‖²−⟨A,T⟩, and
+
+  ⟨A,A^T⟩ = Σ_{i,j≥0}q_iq_jΣ_{g≠h}c_i(g)c_j(h)b_i^g(h)b_j^h(g) = Σ_{i,j}q_iq_j c_i^TM_{ij}c_j, M_{ij} = off(B_i∘B_j), B_0 := n^{−1/2}J.
+
+*Claim:* M_{ij} = μ_{ij}J/n+o(1) in operator norm, |μ_{ij}| ≤ C. For i, j ≥ 1 replace B by Φ; the error is off(E_i∘B_j+Φ_i∘E_j), of operator norm ≤ Cε. The matrix off(Φ_i∘Φ_j) on all of G is a convolution with eigenvalues Σ_{h≠0}φ_iφ_j(h)χ_m(h) = n(ν_i*ν_j)(m)−1. For m = 0 this is bounded, by (15). For m ≠ 0
+(ν_i*ν_j)(m) = (V_iV_j)^{−1}(1+O(λ_n))·|{x ∈ S_i : m−x ∈ S_j}| = (V_iV_j)^{−1}(p_ip_jn+O(√(n log n)))(1+O(λ_n)) = n^{−1}(1+O(λ_n)) by (Q1), (Q4), so the eigenvalue is O(λ_n). Restriction to P×P preserves the claim. For i = 0, j ≥ 1 ‖M_{0j}‖_op ≤ n^{−1/2}·C, and M_{00} = off J/n.
+
+Further, |Σ_gc_j(g)| = |⟨T,off B_j⟩| ≤ |⟨T,off Φ_j⟩|+‖T‖‖E_j‖_HS ≤ |⟨T,off Φ_j⟩|+ε√n‖T‖ for j ≥ 1. The first term is 0 for j < k. For j = k: q_kΦ_k = Σ_{j≤k}q_jΦ_j−Σ_{j<k}q_jΦ_j, and Σ_{j≤k}q_jΦ_j has the entries n^{−1}Σ_{m≠0}v_mχ_m(g−h) = −1/n+n^{−1}Σ_{m≠0}(v_m−1)χ_m(g−h) off the diagonal. The second part has HS norm ≤ (Σ|v_m−1|²)^{1/2} ≤ Cλ_n√n,
+and T ⊥ off J. So |⟨T,off Φ_k⟩| ≤ Cλ_n√n‖T‖. Also Σ_gc_0(g) = n^{−1/2}⟨T,J⟩ = 0. Hence n^{−1/2}|Σ_gc_j(g)| = o(1)‖T‖ for all j ≥ 0, and with the claim ⟨A,A^T⟩ = o(1)‖T‖².
+Since T is symmetric, ⟨A,T⟩ = ½⟨A+A^T,T⟩ ≤ ½‖A+A^T‖‖T‖ = ½(2‖A‖²+2⟨A,A^T⟩)^{1/2}‖T‖. With ‖A‖² = ⟨A,T⟩+o(1)‖T‖² and a = ‖A‖/‖T‖ this reads a² ≤ (a²/2+o(1))^{1/2}+o(1), so a² ≤ ½+o(1), and ⟨A,T⟩ ≤ (½+o(1))‖T‖². ∎(iii)
+
+**(iv) The remaining directions.** By (15) (deleting f rows and columns changes these numbers by o(1)) the Gram matrix of off J/n, off Φ_j/√n (1 ≤ j < k) in HS inner product is diag(1,Γ)+o(1), Γ = (δ_{ij}/q_j−1)_{i,j<k}. For x ∈ R^{k−1}, x^TΓx = Σx_j²/q_j−(Σx_j)² ≥ (1−Σ_{j<k}q_j)Σx_j²/q_j ≥ (q_k−o(1))|x|² ≥ (c/3)|x|². So every
+S' ∈ 𝒞 is S' = κ off J+Σ_{j<k}c_j off Φ_j with n|κ|+√n|c| ≤ C‖S'‖, coefficients depending linearly on S'. Put t_j = −c_j/(βq_j)+μ (j < k), t_k = μ, with μ chosen so that Σ_jq_jt_j = κ; then |μ| ≤ C(|c|+|κ|), √n|t|+n|Σq_jt_j| ≤ C‖S'‖, and
+𝓛_2t = κ off J+Σ_{j<k}c_j off Φ_j−βμ off Σ_jq_jΦ_j = S'+o(1)‖S'‖, since ‖off Σq_jΦ_j‖_HS ≤ 1+Cλ_n√n by (iii), and |μ| ≤ Cn^{−1/2}‖S'‖.
+
+**(v) The map 𝓜.** Let Π be the orthogonal projection of 𝒮_0 onto 𝒞^⊥. By (iii) the symmetric operator Π𝖫Π on 𝒞^⊥ is ≥ ¼ for large n, so for S ∈ 𝒮_0 there is a unique T ∈ 𝒞^⊥ with −2βΠ𝖫T = ΠS, ‖T‖ ≤ 4‖S‖ (2β ≥ 1). Then S' := S+2β𝖫T ∈ 𝒞, ‖S'‖ ≤ C‖S‖. Take t from (iv) for S' and 𝓜S = (T,t). By (14) and (iv) 𝓛_1T+𝓛_2t = −2β𝖫T+S'+o(1)‖S‖ = S+o(1)‖S‖. ∎
+
+## 6. Theorem 5
+
+Let N = d+1 be large. If at most two of a_1, a_2, a_3 are odd, use Theorem 3. Let all three be odd; then N is even.
+
+*N ≡ 0 mod 4.* G = Z_2×Z_{N/2} has ρ(G) = 3. Proposition 5 (s = 1) and Lemma 1.
+
+*N ≡ 2 mod 4, min a_j ≥ 0.02d.* Theorem 4 with c = 0.02.
+
+*N ≡ 2 mod 4, min a_j < 0.02d.* Let a_3 be the largest; a_3 ≥ 0.49d. Let n = N−2 ≡ 0 mod 4, G = Z_2×Z_{n/2}, sizes a_1, a_2, a_3−2 (all odd, sum n−1, ρ(G) = 3). Proposition 5 with ε = 10^{−3} gives n points x_g in E^{a_1} ⊕_p E^{a_2} ⊕_p E^{a_3−2}. In E^{a_3} = E^{a_3−2} ⊕ R² add the two points with coordinates 0 in E^{a_1}, E^{a_2}
+and (0; ±½, ζ) in E^{a_3}, ζ ≥ 0. Their distance is 1. The p-th power of their distances to every x_g is, with P = V_3/n,
+
+  2^{−β}(V_1+V_2)/n + (P^{1/β}/2+¼+ζ²)^β,
+
+continuous and increasing to ∞ in ζ. It remains to see that it is < 1 at ζ = 0. For large n P ≥ 0.48 and (V_1+V_2)/n ≤ 1−P+3ε. The function u(P) = 2^{−β}(1−P)+(P^{1/β}/2+¼)^β is nonincreasing: u' = −2^{−β}+½P^{1/β−1}(P^{1/β}/2+¼)^{β−1} ≤ −2^{−β}+½·2^{1−β} = 0. And
+
+  2^{−β}·0.52+(0.48^{1/β}/2+¼)^β ≤ 0.98 for ½ ≤ β ≤ 1 (20)
+
+(interval arithmetic, `check_constants.py`; the maximum found is about 0.972). So the value at ζ = 0 is ≤ 0.98+0.003 < 1. ∎

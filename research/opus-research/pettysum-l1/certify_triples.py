@@ -93,14 +93,15 @@ def run(a):
     else:
         n = N-2; four = True; mode = "pair"; b[2] -= 2
         if b[2] < 1: return "no group"
+    out = "not found"
     for tr in range(30):
         res = attempt(n, b, four)
         if res is None: continue
         R2 = res[0]; R = [x.sqrt() if x > 0 else arb(0) for x in R2]
         if mode == "point" and not (sum(R, arb(0)) < 1): continue
-        if mode == "pair" and not (R[0]+R[1]+(R2[2]+arb(1)/4).sqrt() < 1): return "pair does not fit"
+        if mode == "pair" and not (R[0]+R[1]+(R2[2]+arb(1)/4).sqrt() < 1): out = "pair does not fit"; continue
         return "certified"
-    return "not found"
+    return out
 
 if __name__ == "__main__":
     D = int(sys.argv[1]); cnt = {}

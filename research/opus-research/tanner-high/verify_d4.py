@@ -11,56 +11,44 @@ def Q(a, b=1): return arb(a)/arb(b)
 def hull(a, b): return a.union(b)
 def lo(x): return x.lower()
 def hi(x): return x.upper()
+def ipow(x, n):
+    r = arb(1)
+    for _ in range(n): r = r*x
+    return r
 def cst(a): return arb_series([a])
 def c0(s): return s[0]
 KB = 60
-def Bser(v):
-    """B(v)=int_0^1 t^2/(1+v t^2)dt = sum (-v)^k/(2k+3) = (1-atan(sqrt v)/sqrt v)/v, composed with the series v"""
-    a = c0(v); n = ctx.cap
+def Bpt(a, n):
+    """b_0..b_{n-1}: Taylor coefficients at the exact point a>-1/2 of B(v)=int_0^1 t^2/(1+v t^2)dt = sum (-v)^k/(2k+3)"""
     if abs(a) < Q(1, 10):
-        # Taylor coefficients at a of the polynomial part, plus Cauchy bound for the tail (|z|<=1/2: tail<=2^-59)
         co = []
-        for j in range(n):
+        for j in range(n):                    # tail of the series is <= 2^-59 on |z|<=1/2 : Cauchy estimate with radius 2/5
             s = arb(0); b = arb(1)
             for k in range(j, KB):
                 s += b*math.comb(k, j)*(-1 if k % 2 else 1)/(2*k+3); b *= a
-            co.append(s + arb(0, 1)*arb(2)**(-59)*Q(5, 2)**j)
-        d = v - cst(a); r = cst(co[-1])
-        for c in reversed(co[:-1]): r = r*d + cst(c)
-        return r
-    r = v.sqrt(); return (1 - r.atan()/r)/v
-def dBser(v):
-    """B'(v); from v B = 1 - atan(sqrt v)/sqrt v  one gets  B' = (1/(1+v) - 3B)/(2v)"""
-    a = c0(v); n = ctx.cap
-    if abs(a) < Q(1, 10):
-        co = []
-        for j in range(n):
-            s = arb(0); b = arb(1)
-            for k in range(j, KB):
-                s += b*math.comb(k, j)*(k+1)*(1 if k % 2 else -1)/(2*k+5); b *= a
-            co.append(s + arb(0, 1)*arb(2)**(-53)*Q(5, 2)**j)
-        d = v - cst(a); r = cst(co[-1])
-        for c in reversed(co[:-1]): r = r*d + cst(c)
-        return r
-    return (1/(1+v) - 3*Bser(v))/(2*v)
-def ddBser(v):
-    """B'' : differentiate 2v B' = 1/(1+v) - 3B :  2v B'' = -1/(1+v)^2 - 5 B' """
-    a = c0(v); n = ctx.cap
-    if abs(a) < Q(1, 10):
-        co = []
-        for j in range(n):
-            s = arb(0); b = arb(1)
-            for k in range(j, KB):
-                s += b*math.comb(k, j)*(k+1)*(k+2)*(-1 if k % 2 else 1)/(2*k+7); b *= a
-            co.append(s + arb(0, 1)*arb(2)**(-47)*Q(5, 2)**j)
-        d = v - cst(a); r = cst(co[-1])
-        for c in reversed(co[:-1]): r = r*d + cst(c)
-        return r
-    return (-1/((1+v)*(1+v)) - 5*dBser(v))/(2*v)
+            co.append(s + arb(0, 1)*arb(2)**(-59)*ipow(Q(5, 2), j))
+        return co
+    r = a.sqrt(); co = [(1 - r.atan()/r)/a]   # 2 v B' + 3 B = 1/(1+v)
+    for j in range(n-1): co.append(((-1)**j/ipow(1+a, j+1) - (2*j+3)*co[-1])/(2*a*(j+1)))
+    return co
+def Bcoef(a, n):
+    """(-1)^j b_j(v) = int t^{2+2j}/(1+v t^2)^{j+1} dt is positive and decreasing in v>-1: hull of the endpoint values"""
+    if a.rad() == 0: return Bpt(a, n)
+    l, h = lo(a), hi(a)
+    if not l > Q(-1, 20): raise ValueError
+    return [hull(x, y) for x, y in zip(Bpt(l, n), Bpt(h, n))]
+def compose(co, v):
+    d = v - cst(c0(v)); r = cst(co[-1])
+    for c in reversed(co[:-1]): r = r*d + cst(c)
+    return r
+def Ball(v):
+    """B, B', B'' composed with the series v"""
+    n = ctx.cap; b = Bcoef(c0(v), n+2)
+    return compose(b[:n], v), compose([(j+1)*b[j+1] for j in range(n)], v), compose([(j+1)*(j+2)*b[j+2] for j in range(n)], v)
 
 class H:
     """a + b e1 + c e2 + d e1 e2,  e1^2=e2^2=0  (e1: d/dx, e2: d/dkappa); entries are arb_series"""
-    __slots__ = 'abcd'
+    __slots__ = ('a', 'b', 'c', 'd')
     def __init__(s, a, b=None, c=None, d=None):
         z = arb_series([0]); s.a = a; s.b = z if b is None else b; s.c = z if c is None else c; s.d = z if d is None else d
     @staticmethod
@@ -79,7 +67,7 @@ class H:
     def __truediv__(s, o): return s*(o.inv() if isinstance(o, H) else 1/arb(o))
     def __rtruediv__(s, o): return s.inv()*o
     def sqrt(s): r = s.a.sqrt(); i = 1/(2*r); return s.fn(r, i, -i/(2*s.a))
-    def B(s): return s.fn(Bser(s.a), dBser(s.a), ddBser(s.a))
+    def B(s): return s.fn(*Ball(s.a))
 
 # ---- x-dependent building blocks.  branch 'L': x=sqrt((1-u^2)/3), series variable u in [0,sqrt(2/3)];  'R': u=0, variable x
 def p_pt(x):       # 4 pi(2x-1)+12(pi-A-2Bx), exact point x in (1/3,1)
@@ -120,19 +108,19 @@ def taylor(F, c, w):
     Fb = F(arb_series([box, 1])); rem = [f[K] for f in Fb]
     Fm = F(arb_series([c, 1])); h = arb(0, 1)*w; out = []
     for f, r in zip(Fm, rem):
-        t = r*h**K
-        for j in range(K): t += f[j]*(h**j if j else arb(1))
+        t = r*ipow(h, K)
+        for j in range(K): t += f[j]*ipow(h, j)
         out.append(t)
     return out
 def Yx_box(branch, c, w, km, dk):
-    """enclosures of Y_x and k(x) for x in the box, kappa in [km-dk,km+dk]"""
+    """enclosures of Y_x, k(x), Y for x in the box, kappa in [km-dk,km+dk]"""
     kbox = km+arb(0, 1)*dk
-    a = taylor(lambda s: (lambda b: [Yfun(b, H(cst(km))).b, b[4].a])(blocks(branch, s)), c, w)
-    b = taylor(lambda s: [Yfun(blocks(branch, s), H(cst(kbox), None, cst(arb(1)))).d], c, w)
-    return a[0]+arb(0, 1)*dk*b[0], a[1]
+    a = taylor(lambda s: (lambda b: (lambda y: [y.b, b[4].a, y.a])(Yfun(b, H(cst(km)))))(blocks(branch, s)), c, w)
+    b = taylor(lambda s: (lambda y: [y.d, y.c])(Yfun(blocks(branch, s), H(cst(kbox), None, cst(arb(1))))), c, w)
+    return a[0]+arb(0, 1)*dk*b[0], a[1], a[2]+arb(0, 1)*dk*b[1]
 Umax = Q(2, 3).sqrt()
 def check_A2(kl, kh, NK, minw):
-    """Y_x(kappa,x)<0 for kappa in [kl,kh], 1/3<=x<=1, k(x)<=kappa.   returns (ok, boxes)"""
+    """for kappa in [kl,kh], 1/3<=x<=1:  k(x)>kappa  or  Y_x(kappa,x)<0  or  Y(kappa,x)>1-kappa/4.   returns (ok, boxes)"""
     n = 0; stack = [('L', arb(0), arb(1), (kl+(kh-kl)*i/NK), (kl+(kh-kl)*(i+1)/NK)) for i in range(NK)]
     stack += [('R', arb(0), arb(1), q[3], q[4]) for q in stack]
     while stack:
@@ -140,9 +128,9 @@ def check_A2(kl, kh, NK, minw):
         if br == 'L': c = Umax*(s+t)/2; w = Umax*(t-s)/2
         else: x1 = 1/S3; c = x1+(1-x1)*(s+t)/2; w = (1-x1)*(t-s)/2
         c = arb(c.mid()); w = arb(hi(w))*(1+Q(1, 10**9))+Q(1, 10**15); km = arb(((a+b)/2).mid()); dk = arb(hi((b-a)/2))*(1+Q(1, 10**9))+Q(1, 10**15)
-        try: d, k = Yx_box(br, c, w, km, dk)
-        except (ValueError, ZeroDivisionError): d = k = arb('nan')
-        if d < 0 or k > km+dk: continue
+        try: d, k, y = Yx_box(br, c, w, km, dk)
+        except (ValueError, ZeroDivisionError): d = k = y = arb('nan')
+        if d < 0 or k > km+dk or y > 1-(km-dk)/4: continue
         if t-s < minw: return False, (br, float(c.mid()), float(km.mid()), d, k)
         if t-s > Q(1, 40) or (b-a)/(t-s) < Q(1, 2): m = arb(((s+t)/2).mid()); stack += [(br, s, m, a, b), (br, m, t, a, b)]
         else: m = arb(((a+b)/2).mid()); stack += [(br, s, t, a, m), (br, s, t, m, b)]
@@ -216,6 +204,6 @@ if __name__ == '__main__':
     t0 = time.time(); quick = 'quick' in sys.argv
     bl, bl3, bh = Q(325, 1000), Q(35, 100), Q(483, 1000)
     kl, kh = lo(kappa_of(bl)), hi(kappa_of(bh)); print('kappa range', float(kl), float(kh))
-    print('(A1)', check_A1(bl, bh, 60), '%.0fs' % (time.time()-t0), flush=True)
+    print('(A1)', check_A1(bl, bh, 300), '%.0fs' % (time.time()-t0), flush=True)
     print('(A3)', check_A3(bl3, bh), '%.0fs' % (time.time()-t0), flush=True)
     if not quick: print('(A2)', check_A2(arb(kl), arb(kh), 20, Q(1, 10**5)), '%.0fs' % (time.time()-t0), flush=True)

@@ -166,3 +166,39 @@ Michael's convex-valued selection theorem, Tietze's theorem, partitions of unity
 See `STATUS.md`. No earlier solution was found. Gutev's survey ([arXiv:1805.07638](https://arxiv.org/abs/1805.07638), Question 32) still lists the question as open. Its
 Theorem 6.17 gives a zero-avoiding selection only for *norm-continuous* fields, not l.s.c. ones. An empty search does not prove novelty; Michael's 1988 paper *Continuous selections avoiding a set* was not
 accessible in the original, and a specialist should be asked.
+
+---
+
+## Remarks added after the review
+
+An independent AI referee rederived every step by hand and tried to break each one
+([report](../michael-one-review/REPORT.md)). Verdict: **cases (a), (b), (c) and the stronger avoidance form are
+correct; no gap found.** This is not human peer review. The following is part of this document.
+
+1. **Scope: Problem 395 is not closed.** The theorem settles the deficiency-one clause (and any fixed finite
+   deficiency) for compact metric X, the case Michael's Remark 3.5 calls open; the answer is yes, against his
+   conjecture. The clause as printed, for all paracompact X, stays open when Y is nonseparable with dens Y ≤ L(X) and
+   Corollary 2 does not apply.
+2. **The flagged steps hold.** The set {x : v ∉ H_x} need not be open; the proof uses only that it is a countable
+   union of closed sets F(v,m). In Lemma 4 the coefficient of v is continuous because x and x′ lie in the same F(v,m),
+   and the factor 1+m is right. In the recursion, dens V_t ≤ max(dens V, μ, |t|) < κ with μ bounding L(X), so singular
+   κ causes no problem, and G_t is open because V_t does not depend on x. Only Michael's 1956 convex selection theorem
+   is used, nothing from his 1988 paper.
+3. **Known obstructions.** For the varying-deficiency example (Theorem A of `../michael/PROOF.md`) the cover fails at
+   points with φ(x) = Y. For tangent fields on spheres Lemma 2 fails: a finite-dimensional space has no proper dense
+   subspace. **"Finite" cannot be dropped** (referee's example): ℓ₂-sums of tautological lines over ∏ℝP^{n_i} have
+   constant infinite deficiency and no nowhere-zero selection.
+4. **Dranishnikov (1990).** The original (Topology Appl. 35, 71–73) was still not reached (the publisher's page refused
+   automated access). V. Gutev's survey describes its example as the product of the double coverings
+   S^{2^i} → ℝP^{2^i}, which has no two disjoint usco sections; the descriptions found mention no subspaces of finite
+   codimension, and the natural linear field attached to it has infinite deficiency. So there is no contradiction. The
+   sentence in Repovš–Semenov (p. 208) is most likely a misstatement of "infinite-dimensional": for fixed finite
+   codimension over a compact base it would be false by this theorem; for varying codimension it would be prior art
+   for the earlier Theorem A. Someone with library access should read the three pages.
+5. **Additions suggested by the referee (not written out here).** Theorem 1(a) holds for every closed V with
+   dim Y/V = ∞. If some separable subspace of Y lies in no H_x, the answer is yes for every paracompact X, which narrows
+   where a counterexample to the open case could be. Corollary 2 also holds in the avoidance form.
+6. **Priority.** Nothing earlier was found (web, OpenAlex, Crossref, zbMATH; a web search restricted to
+   hexagonmath.org and zenodo.org; works citing Michael 1988 and Dranishnikov 1990 by title only). Not opened:
+   Dobrowolski–van Mill, Toruńczyk–West, Uspenskij, Karassev, Valov, Tymchatyn–Zarichnyi. A specialist should be asked
+   before any announcement.

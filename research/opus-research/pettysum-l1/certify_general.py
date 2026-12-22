@@ -1,7 +1,7 @@
 """Ball-arithmetic certificate (python-flint), p = 1, for the all-odd triples with a1+a2+a3 = 1 mod 4, sum <= D, that
 certify_triples.py does not reach.  No symmetry: N points in R^d, the N(N-1)/2 equations sum_j |x_g^j-x_h^j| = 1,
 as many free variables chosen by pivoted QR, the others fixed; Krawczyk test for an exact solution.
-usage: python certify_general.py D"""
+usage: python certify_general.py D [D0]   (sums D0 <= a1+a2+a3 <= D)"""
 import sys, itertools, time
 import numpy as np, scipy.linalg as sl
 from flint import arb, arb_mat, ctx
@@ -58,8 +58,9 @@ def general(a, seed):
     return True
 
 if __name__ == "__main__":
-    D = int(sys.argv[1]); ok = []; bad = []
-    for d in range(5, D+1, 4):
+    D = int(sys.argv[1]); D0 = int(sys.argv[2]) if len(sys.argv) > 2 else 5; ok = []; bad = []
+    for d in range(D0+(1-D0) % 4, D+1, 4):
+        ct.rng.seed(d)
         for a in itertools.combinations_with_replacement(range(1, d, 2), 3):
             if sum(a) != d or ct.run(a) == "certified": continue
             t = time.time(); r = any(general(a, s) for s in range(5)); (ok if r else bad).append(a)
