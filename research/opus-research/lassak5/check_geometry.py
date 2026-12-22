@@ -24,13 +24,13 @@ def chain(ph,w):
 def closure(ph,w):
     fr,o,(m,d)=chain(ph,w); return np.concatenate([m-fr[0][0],d+fr[0][1]])
 def sample(n,w,near=False):
-    for _ in range(200):
+    for _ in range(12):
         a=rng.choice([.3,.6,1.5,6]); p=rng.dirichlet(np.ones(n)*a)*np.pi
         if near:                                     # near the regular triangle, arbitrary gap parities
-            mu=10**rng.uniform(-3,-.15); p=rng.dirichlet(np.ones(n)*.5)*mu; i=rng.choice(n,3,replace=False)
+            mu=10**rng.uniform(-3,-.15); p=rng.dirichlet(np.ones(n)*.5)*mu; i=np.array([0,1,2]) if rng.random()<.4 else (np.array([0,1,n-1]) if rng.random()<.3 else rng.choice(n,3,replace=False))
             p[i]=P3-rng.dirichlet(np.ones(3)*3)*mu
         if p.max()>1.2: continue
-        r=least_squares(lambda q:closure(q,w),p,xtol=1e-15,ftol=1e-15,gtol=1e-15)
+        r=least_squares(lambda q:closure(q,w),p,xtol=1e-15,ftol=1e-15,gtol=1e-15,max_nfev=40)
         if np.abs(r.fun).max()<1e-12 and r.x.min()>1e-5 and r.x.max()<1.5: return r.x
     return None
 def Wbound(ph):
