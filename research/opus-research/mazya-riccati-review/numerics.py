@@ -42,7 +42,8 @@ class Prob:
         o.err=np.abs(d/z[o.I]).max(); return np.log(z.reshape(o.n))/b+o.k*o.s[:,None]
 if __name__=='__main__':
     for A in (np.diag([1.,4.]),np.array([[2.,.7],[.7,1.]]),np.diag([3.,3.])):
-        P=Prob(A); mu,La=np.linalg.eigvalsh(A)[0]*.75,np.linalg.eigvalsh(A)[1]*1.25; ph=phi(A,P.k,P.t[1:-1])
+        P=Prob(A); # range of the factor 1+pert*exp(-s) sin(t)cos(3t), pert=.5
+        tt=np.linspace(0,np.pi,4001); fr=1+.5*np.sin(tt)*np.cos(3*tt); mu,La=np.linalg.eigvalsh(A)[0]*fr.min(),np.linalg.eigvalsh(A)[1]*fr.max(); ph=phi(A,P.k,P.t[1:-1])
         print('A=',A.tolist(),'kappa: shooting %.8f, formula %.8f'%(P.k,P.kf))
         prof=np.zeros(P.t.size); prof[1:-1]=np.exp(P.b*ph); mid=P.t.size//2; sols=[]
         for name,far in (('profile',prof),('sin, tilted',2*np.sin(P.t)*(1+.4*np.cos(P.t))),('sin^3',.3*np.sin(P.t)**3+.02*np.sin(P.t))):
@@ -56,6 +57,6 @@ if __name__=='__main__':
               ' max slice |w| at s=2,4,6 %s'%np.round([np.abs(w[int(round(x/hs))]).max() for x in (2,4,6)],4))
             hi,lo=(sols[a],sols[c]) if w[i,mid]>0 else (sols[c],sols[a]); cc=abs(w[i,mid]); i1=int(round(1/hs))
             print('    statement 3 bounds at s=1, mid angle: %.4f <= %.4f <= %.4f'%tuple([np.log1p(np.exp(mu*cc)*np.expm1(mu*lo[i1,mid]))/mu,hi[i1,mid],np.log1p(np.exp(La*cc)*np.expm1(La*lo[i1,mid]))/La]))
-        if mu/.75==La/1.25:
+        if np.allclose(A,A[0,0]*np.eye(2)):
             Q=Prob(A,pert=0.); far=np.zeros(P.t.size); X=lambda s,t:np.log1p(5*2*np.sinh(s)*np.sin(t))/3
             ue=X(Q.s[:,None],Q.t[None,:]); u=Q.solve(np.exp(3*(ue[-1]-Q.k*Q.s[-1]))); print('  exact isotropic solution (half-disc, w=1+a(1/r-r)sin): max error %.1e'%np.abs(u-ue).max())

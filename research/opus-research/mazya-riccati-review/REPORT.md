@@ -59,7 +59,7 @@ for diag(1,4), [[2,.7],[.7,1]] and diag(3,3).
 - κ by shooting agrees with the formula to 8 decimals: 0.44300047, 0.73102206, 0.33333333.
 - u_s at mid-angle tends to κ; for diag(1,4) and profile data it is 0.4429 at s=7. g−κs settles to a data-dependent constant. The distance to φ over the middle angles decreases with s until far-end effects appear.
 - Convergence is slower for [[2,.7],[.7,1]]: with sin³ data the profile error is still 0.15 at s=7. This is a truncation effect of the experiment and does not contradict the theorem.
-- The bounds of statement 3 held in all six pairs tested (at s=1, mid-angle, with the mid-angle gap at s=4 used for C₂−C₁).
+- The bounds of statement 3 held in all six pairs tested (at s=1, mid-angle; the mid-angle gap at s=4 stands in for C₂−C₁, and μ, Λ are the true extreme eigenvalues of the perturbed matrix).
 - Differences of solutions keep one sign inside, with one exception: for [[2,.7],[.7,1]], profile against tilted data, the sign changes within about 0.55 of the artificial far end. The two far-end data cross there, the location moves with the
   far end (s=8.45 for L=9, s=11.45 for L=12), and it is stable under grid refinement. It is not a counterexample.
 - The exact isotropic solution is reproduced with maximum error 6.7e−5.
@@ -71,6 +71,9 @@ for diag(1,4), [[2,.7],[.7,1]] and diag(3,3).
 - **Maz'ya–Slutskiĭ, Asymptot. Anal. 39 (2004)** (author PDF `article2.pdf`; introduction read, the rest only searched for theorem statements). It constructs an asymptotic solution Λlog(1/r)+C+Z(θ)+boundary layers near a corner, with Λ the unique positive number for
   which the angular problem is solvable, and C arbitrary. It also contains the isotropic constant case with its classification (Example, (0.8)). It says "We do not investigate the solvability". So the form of the expansion is theirs; existence and classification of true solutions are not.
   PROOF.md credits this.
+- **Unread and worth checking:** Maz'ya–Slutskiĭ say that [12] = Maz'ya, Mitt. Math. Ges. DDR 1 (1975) 26–92, and [13] = Maz'ya–Plamenevskiĭ, Uspekhi Mat. Nauk 37:4 (1982) 101 (one page, Dirichlet problem with strong
+  singularities at corner points), give results "relating some special equations of the type we investigate" *without proofs*. Neither text was found. They cannot contain a published proof of the present problem as Maz'ya sees it, since he lists
+  it as open in 2018, but PROOF.md should cite them as possible prior announcements.
 - **Maz'ya, "Strong singularities…" (LNM, 2023, pp. 499–503)**: only the abstract was seen; it says that a *conjecture* on this problem "is formulated". This suggests the problem was still open then.
 - **Kozlov–Maz'ya (1999)** treat the Neumann problem at an angle, not this one.
 - **Bidaut-Véron–Garcia-Huidobro–Véron (arXiv 1412.4613)**: −Δ_p u+|∇u|^q=0 with q<p; for p=2 this excludes q=2, and the gradient term has the opposite sign (absorption). From the abstract and search extracts, neither it nor Marcus–Nguyen or Nguyen–Véron covers

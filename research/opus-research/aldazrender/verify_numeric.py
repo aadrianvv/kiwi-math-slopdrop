@@ -60,7 +60,7 @@ lam=9*np.exp(1.9j); ze=0.55*np.exp(0.7j)
 for n in ((2,'c'),(3,'s'),(1,'c')):
     sol=solve(lam,ze,n,1.7); h=0.02
     F=lambda a:H(*a,sol,lam,ze)
-    for name,P in (("inside",(.3,.25,.1)),("focal",(1e-9,.2,.6)),("focal2",(.004,.1,.5)),("wall",(.5,.4,(.25+.16/1.7-1)/2)),("outside",(.7,.8,-.6))):
+    for name,P in (("inside",(.3,.25,.1)),("focal",(1e-6,.2,.6)),("focal2",(.004,.1,.5)),("wall",(.5,.4,(.25+.16/1.7-1)/2)),("outside",(.7,.8,-.6))):
         P=np.array(P); s=ze**2*F(P)
         c=[(1,8/5),(2,-1/5),(3,8/315),(4,-1/560)]
         for i in range(3):

@@ -275,3 +275,36 @@ So 𝒞 is an increasing homeomorphism of (0,∞) onto ℝ. This proves 3 and 4.
 **Literature.** Searched 2026-12-22: web, arXiv, Crossref, OpenAlex (including the 59 works listed there as citing Maz'ya 2018), zbMATH Open, Zenodo, hexagonmath.org. Found: the formal asymptotic solution of Maz'ya–Slutskiĭ (2004); Kozlov–Maz'ya, Asymptot. Anal. 19 (1999) (Neumann problem at an angle);
 Maz'ya's chapter *Strong singularities of solutions to nonlinear elliptic equations* (Springer, 2022/23; abstract only seen: it formulates "a conjecture concerning the asymptotic behaviour of solutions to the Dirichlet problem for the two-dimensional Riccati equation"); Zeraoulia's 2026 counterexample for degenerate coefficients (full text read on Zenodo).
 Work on −Δu+|∇u|^q=0 with boundary singularities (Nguyen–Véron, Marcus–Nguyen, Bidaut-Véron–Garcia-Huidobro–Véron) was seen only in search results; it was not read. No classification for the present problem was found. zbMATH and arXiv queries were few, so novelty is provisional.
+
+---
+
+## Remarks added after the first review
+
+A first independent AI referee rederived the flagged steps and reports **no gap** in any of the five parts (positivity
+and the bounded case; the non-tangential expansion with the κ formula; existence of u_C for every real C; uniqueness,
+strict order and the homeomorphism; variable coefficients and a positive-definite matrix A)
+([report](../mazya-riccati-review/REPORT.md)). That pass took under ten minutes for a long nonlinear argument, so the
+coordinating session has asked a **second, slower referee** to redo every lemma against the explicit isotropic family;
+until it reports, treat the result as "one referee found no gap", not as settled. Neither pass is human peer review.
+
+1. **Statement.** The page image of p. 28 prints Ω̄ with the overline, so the hypotheses match Maz'ya's. The solution
+   class C²(Ω) ∩ C(Ω̄ \ {O}) is the author's reading; the source names none. In Z. Zeraoulia's counterexample
+   α = β → 0 along the normal at O, so it lies outside these hypotheses.
+2. **Prior work that must be credited (addition).** V. Maz'ya and A. Slutskiĭ (2004) already have the formal expansion
+   with an arbitrary constant and the classification in the isotropic constant-coefficient case; they say explicitly
+   that they do not investigate solvability. They mention two older announcements "without proofs": V. Maz'ya (1975)
+   and V. Maz'ya–B. Plamenevskiĭ (Uspekhi Mat. Nauk 37:4 (1982), p. 101). Neither text was found; they are possible
+   prior announcements. Maz'ya's 2023 chapter still calls the statement a conjecture (abstract only seen). Two earlier
+   notes of this repository already claim existence for every C, the κ formula, and uniqueness within a uniform
+   profile; **what is new relative to them is the classification of all solutions.**
+3. **Referee's remarks on the flagged steps.** Lemma 4: the comparison closes at the two bottom corners, where the
+   singular profiles U_± sit, giving the exact edge rate 1/b. Lemma 5A: L₀Y^{−1/2} = −¼Y^{−5/2}, so the critical
+   drift 2/Y needs no edge data. Proposition 6.5: the anisotropic Liouville theorem is proved only for blow-up limits,
+   which is all that is used. Lemma 7 is the reason equal non-tangential constants force equal solutions.
+4. **Edits suggested (not made here).** Write out the bound u_n ≤ Cλ_nY in the third case of 6.6; say that A
+   Lipschitz on Ω̄ suffices; make the l ≠ c step in 8.2 explicit.
+5. **Numerics (referee; floating point, exploratory).** κ from shooting matches the formula to 8 decimals for three
+   matrices; the exact isotropic solution is reproduced to 6.7e−5; convergence to the profile is slow (error 0.15 at
+   s = 7 for one matrix); one sign change of a difference of solutions near the artificial far end is attributed to
+   truncation.
+6. **Not reached:** the IOS Press page of the 2004 paper beyond what is quoted, and the Springer chapter.

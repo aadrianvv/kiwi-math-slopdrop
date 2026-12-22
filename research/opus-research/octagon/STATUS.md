@@ -12,3 +12,5 @@ octagon?"). Hexagon half of the same remark: counterexample posted 15 Dec 2026, 
 No octagon answer found so far. Search: symmetric 14-gons whose 14 edges cross the x-axis with 8 collinear points pinned
 (10-gons impossible, 66 patterns for 14-gons); annealing reached exactly 1 genuine octagon, goal 0.
 - FOUND numerically a symmetric 32-gon with 0 concentric genuine octagons (scratch swarm/octagon/found1, node format; gen4.cpp). Next: exact certificate + non-concentric octagons.
+- Simplified to an 18-gon, robust: half vertices (42,-10),(c,0),(58,-13),(84,-8),(102,1),(60,-2),(50,16),(d,0),(15,24) and negatives,
+  c=100*sqrt2-88, d=88*sqrt2-100 (collinear solution a=100,b=88,d,-c). Double precision: no genuine concentric octagon.

@@ -318,3 +318,44 @@ continuous and increasing to ∞ in ζ. It remains to see that it is < 1 at ζ =
   2^{−β}·0.52+(0.48^{1/β}/2+¼)^β ≤ 0.98 for ½ ≤ β ≤ 1 (20)
 
 (interval arithmetic, `check_constants.py`; the maximum found is about 0.972). So the value at ζ = 0 is ≤ 0.98+0.003 < 1. ∎
+
+## 7. Computation 6 (p = 1, three summands)
+
+> **Computation 6.** E^{a_1} ⊕_1 E^{a_2} ⊕_1 E^{a_3} contains d+1 equidistant points for all a_1 ≤ a_2 ≤ a_3 with d ≤ 57, and for all with d ≤ 72 except possibly @@LIST@@.
+
+`certify_triples.py 72` (log `certify_triples.log`; ball arithmetic, python-flint, 128 bits). For p = 1 the square of the j-th distance is A_j(g) = Σ_{m∈S_j}t_m(1−Re χ_m(g)), t_m = t_{−m} (for S_j as in section 1, the coordinate vector of g having squared norm Σt_m/2). The script takes a random
+partition of the characters of the group G of the proof (Z_N; Z_{N−1} for two odd entries; Z_2×Z_{N/2} for three odd entries and 4 | N; Z_2×Z_{(N−2)/2} for three odd entries and N ≡ 2 mod 4), solves the square system Σ_jA_j(g)^{1/2} = 1 (one g ≠ 0 from each pair ±g, one unknown t_m for each pair ±m)
+in floating point, and proves with the Krawczyk test that a small box around the solution contains an exact solution with all t_m > 0. It then checks rigorously the strict inequality for the extra point (Lemma 4) or the extra two points at distance 1 (section 6). In this way 10541 of the 10578 triples with d ≤ 72 are certified, among them (1,1,1), (1,1,2), (2,2,2), (1,2,3).
+In the other 37 cases (all odd, N ≡ 2 mod 4, nearly balanced) the two extra points do not fit. For those with d ≤ 57 `certify_general.py` (arguments `49` and `57 50`; log `certify_general.log`) proves the claim without symmetry: N points in R^d, the N(N−1)/2 distance equations, as many variables chosen by a pivoted QR factorisation, the others fixed at doubles, Krawczyk test.
+This is a check for each triple and not a uniform argument.
+
+## 8. Literature (searched 22 December 2026)
+
+arXiv, web, Zenodo, OpenAlex, Crossref, zbMATH Open and hexagonmath.org, for Petty's conjecture, equilateral/equidistant sets in direct sums, l_1 and l_p sums of Euclidean spaces, Karasev, Kusner. We found no paper that settles l_1 or l_p sums (1 ≤ p < 2) of k Euclidean spaces.
+Related: Lin arXiv:1811.04783 (l_1 sums, partial results); Swanepoel's survey arXiv:1702.00066; K. Yang arXiv:2610.39967 and L. Chalmers, Zenodo 23683864 (dimension 5); L. Chalmers, Zenodo 23565543 (subspaces of L_p, 2 ≤ p ≤ 4); arXiv:2009.12512 (few-distance sets in l_p products, upper bounds); arXiv:2612.20038 (Kusner's conjecture for p = 1).
+Not searched: MathSciNet, Google Scholar; for hexagonmath.org only the beginning of the hit list was read this time. Priority is provisional.
+
+## 9. Steps most likely to be wrong
+
+1. Lemma 3 (the estimate f_j(m) ≤ 1−β where the weight vanishes). It carries Theorems 1 and 2. It is three lines; the point to check is the inversion φ_j = 1−(1−ĝ_j)^{1/β}, with nonnegative coefficients c_l, l ≥ 2, and that the maximum of f_j is attained at a character where Σf_i = 1.
+2. Section 3: the order of choice of R and n, and the treatment of the exceptional set 𝓔 (cases 1 and 2 at the end of 3.4). At p = 1 the margin in case 2 is only 1/24, and it comes only from the term l = 2.
+3. Section 5: Lemma 6, (H4) (the error must be small in the Hilbert–Schmidt norm, not only entrywise), and the lower bound in 5.2(iii).
+
+Theorem 1 does not depend on sections 3–7. Theorem 5 depends on Theorems 3, 4 and the interval check (20).
+
+## 10. Checks
+
+- `check_float.py` (floating point, evidence only): builds the points of Theorems 1 and 2 and measures all distances: 1036 cases (a ≤ 14, a ≤ b ≤ 25, p = 1, 1.2, 1.5, 1.9) and (28,40), (29,39), (45,46), (31,113), (3,200) for p = 1; 260 cases with k = 3, p = 4/3, 1.6; largest error 1.1·10^{−8} (the stopping tolerance of the slow iteration). For p = 1, k = 3
+  one random partition for each of 308 triples: solved in all cases.
+- `check_constants.py` (interval arithmetic): inequality (20). Part of the proof of Theorem 5.
+- `check_coercive.py` (floating point, evidence only): smallest eigenvalue of 𝖫 on 𝒞^⊥ (5.2(iii)) for k = 3, n = 21, 61, 201, 401, 801: 0.19, 0.25, 0.35, 0.38, 0.41, in agreement with a lower limit ≥ ½ approached at a rate of order √(log n/n) to a power ≤ 1.
+- `certify_triples.py`, `certify_general.py`: section 7.
+- Not tested numerically: Theorems 3 and 4 as such (the bounds are beyond computation), in particular the small sets of 3.1.
+
+## 11. What is missing for the full statement, and dead ends
+
+- *Three summands:* an explicit D_3 small enough for a finite computation. The losses are in Bernstein's inequality and in the constants of sections 3 and 5; we did not try to optimise them.
+- *k ≥ 4, many odd a_j, some of them small:* the group method needs as many real characters as there are odd a_j, that is 2^s | N or a neighbouring multiple with few points added. The correction of section 5 needs all a_j of order d, because the change made in a coordinate of dimension a_j has relative size about a_j^{−1/2}.
+- *Uniformity in k at p = 1:* where a weight vanishes each summand can contribute up to about ½, so the argument of Theorem 2 stops at k(1−p/2) ≤ 1.
+- A matrix version of Lemma 2 (semidefinite complementarity, no group) would remove the parity condition, but the analogue of Lemma 3 is false there: it uses that all points have the same total weight in each coordinate.
+- Adding one summand at a time to an equilateral set of the sum of the others was not carried out: the solutions of Lemma 1 have fixed radii, and we found no free parameter that survives for unbalanced sizes.
