@@ -6,6 +6,8 @@
 
 The optimal policy bound lets size and load vary together. The stationary law instead fixes the switch size and the MaxWeight policy, and takes the load to one.
 
+[Supporting notes, data and checks](../../integration/FILES.md#p18)
+
 A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
 | # | Result | ID | Status | Rev. |
@@ -13,7 +15,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 2. Landmark results** (1) | | | |
 | **130.** | [Optimal queue-size scaling for input-queued switches with arbitrary traffic](../../results/analysis-probability-and-optimization/r223-input-switch-optimal-scaling/PROOF.md) | R223 | ⬜ | [✓](../../review/reports/r223.md#5-prior-work) |
 | | **Tier 4. Flagships** (1) | | | |
-| **814.** | [The stationary heavy-traffic law of a fully saturated input-queued switch](../../projects/input-queued-switches/stationary-heavy-traffic/PROOF.md) | P18b | ⬜ | [✓](../../review/reports/r230.md#5-prior-work) |
+| **868.** | [The stationary heavy-traffic law of a fully saturated input-queued switch](../../projects/input-queued-switches/stationary-heavy-traffic/PROOF.md) | P18b | ⬜ | [✓](../../review/reports/r230.md#5-prior-work) |
 
 ---
 

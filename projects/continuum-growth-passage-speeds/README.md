@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 27** — 2 chapters.
+**Project rank 29** — 2 chapters.
 
 The dynamic Deijfen growth model and the static Poisson–Boolean first-passage model share radius-tail integrals and greedy-route estimates, but ask distinct questions. Chapter A establishes the dynamic positive-speed criterion and speed comparison. Chapter B gives the static positive-speed phase and random-radius dilute asymptotic. Prior greedy bounds and monodisperse dilute law remain credited; no duplicate rank for route estimates.
 
@@ -13,8 +13,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (2) | | | |
-| **339.** | [Exact finite Deijfen growth-speed tail criterion](../../results/analysis-probability-and-optimization/s0342-deijfen-exact-growth-speed/PROOF.md) | P38a | ⬜ | [✓](../../review/reports/s0342.md#5-prior-work) |
-| **340.** | [Exact Poisson–Boolean positive-speed phase and random-radius dilute asymptotic](../../results/analysis-probability-and-optimization/s0343-boolean-first-passage-tail-phase/PROOF.md) | P38b | ⬜ | [✓](../../review/reports/s0343.md#5-prior-work) |
+| **344.** | [Exact finite Deijfen growth-speed tail criterion](../../results/analysis-probability-and-optimization/s0342-deijfen-exact-growth-speed/PROOF.md) | P38a | ⬜ | [✓](../../review/reports/s0342.md#5-prior-work) |
+| **345.** | [Exact Poisson–Boolean positive-speed phase and random-radius dilute asymptotic](../../results/analysis-probability-and-optimization/s0343-boolean-first-passage-tail-phase/PROOF.md) | P38b | ⬜ | [✓](../../review/reports/s0343.md#5-prior-work) |
 
 ---
 

@@ -296,3 +296,7 @@ $$
                      c^k l^{-a}\,\frac{C_A^{-k} c'}{l^d\sqrt k}.
 $$
 Since $l$ is a fixed positive multiple of $R$ up to rounding, (11) gives $F(x)>0$. This proves the theorem.
+
+## Reviewed companion from the December campaign
+
+Full cold proof PASS conditional on incumbent reviewed R404/FISHER local-limit, circuit and multipoint inputs. Weighted Fourier smoothing: reveal at most m circuit interiors containing marks, remaining independent mass factors give exp(-cr|θ|^{1/d}) with moment bound; difference estimates and high-mass tail summation imply equi-Lipschitz rescaled weighted mass densities. Vague moment laws identify conditional empirical measure, tight supports and nonatomicity from uniform density bounds with shrinking diagonal tests. Exact radius exponential tail: fixed-scale box crossing mass lower bound using existing attached circuits and BK crossing count, coarse path must traverse many bad boxes, independent residue-class selection and root arm yield exp(-cK) finite-mass bound, Fourier first-difference interpolation restores exact n factor. No near-critical RSW for arbitrary K. Gyration/all-positive-moment and weak centered profile consequences valid. This extends scalar mass profile to exact-mass spatial measure. See [stauffer-exact-mass-conditioned-cluster-shape](supporting/stauffer-exact-mass-conditioned-cluster-shape.md).

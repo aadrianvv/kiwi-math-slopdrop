@@ -227,3 +227,7 @@ We rule this out. $H_d$ is increasing on $[0,1]$, with $H_d(1)=2(d-1)/(d+2)$. Al
 * For $d\ge9$, similarly $2d(18/25)^d<1$ from $d=9$ onwards, so $x>18/25$ and $F_9(18/25)>2>H_d(1)$.
 
 All these comparisons are rational after clearing the indicated powers. This contradicts (10), proving (5), hence (1) by §§2–3.
+
+## Reviewed companion from the December campaign
+
+Complete monotonicity of normalized expected vertex gains is genuinely distinct from incumbent sharp unnormalized one-point bounds and strict monotonicity. Cold proof PASS conditional on companion cap-body ray estimates (11),(12): checks finite geometric-law log derivative, all-mass scalar inequality, Brunn–Minkowski survival convex-order comparison, strict positive Hausdorff moment density and boundary integration; polynomial lower bound algebra checks. Prior Aiger Dec 2026 cap strategy explicitly credited. No all-face or unnormalized complete monotonicity claim. See [sylvester-vertices-complete](supporting/sylvester-vertices-complete.md); [sylvester-vertices](supporting/sylvester-vertices.md).

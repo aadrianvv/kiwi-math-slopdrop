@@ -138,3 +138,7 @@ Sizes 1 to 18: 361844 ordered pairs, 192030 with unequal Durfee sides, 148448 wi
 ```
 
 The count of 6087 graphical partitions equals the sum of the terms of OEIS [A000569](https://oeis.org/A000569) for even sizes 2 to 30. The asymptotic and probabilistic estimates are not tested by any computation.
+
+## Reviewed companion from the December campaign
+
+Full cold proof PASS conditional on incumbent equivalent.md reference-shell, endpoint, and uniform reserved-array lattice local-limit estimates. At fixed Durfee side, graphical inequalities depend solely on difference field; independent symmetric Gaussian sum gets exact size bridge endpoint, reference-shell domination shows same Durfee law in TV and same symmetric path. Common mins A_i exactly independent of differences B_i before size condition; finite-prefix resampling with o_P(1) residual shift preserves comparison and factors independent rate-two exponential prefix through reserved lattice bridge. Dyadic low-index and split terminal-array moment bounds control centered tails; Riemann constants and exponential spacings give common independent Gumbel, extremity gap strictly positive by atomless skew test. Distinct from Pittel ordinary partitions and incumbent graphicality asymptotic. See [pittel-graphical-partitions-conditional-durfee-and-common-gumbel](supporting/pittel-graphical-partitions-conditional-durfee-and-common-gumbel.md).

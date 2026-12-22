@@ -110,3 +110,7 @@ All four obstructions give infinite antichains, proving the theorem. $\square$
 ## Reproducibility
 
 The proof is combinatorial. It uses no computational search or exhaustive check.
+
+## Reviewed companion from the December campaign
+
+Full cold proof PASS exact scoped converse: quantifier-free tuple coding in binary relational theory regularized by finite product Ramsey/compactness, strip-vs-grid pair shadows each equality or threshold. Two-color antichain using subdivided cycles in equality case; connected incomparability of prefix testers enforces axes in two-threshold case; five-copy permutation inversion-path antichain tolerates ≤4 dropped rows in mixed case. All based on atomic pair-code preservation, fixes corrigendum uniqueness decoder issue. For ordinary hereditary graphs 2-WQO⇒monadic dependence already prior DMT 2026; incumbent R208 stronger uncolored but only simple graphs. This generalizes finite-color obstruction to arbitrary binary signatures and one model; distinct from R408 positive labelled direction. See [braunfeld-laskowski-binary-two-colour-antichains](supporting/braunfeld-laskowski-binary-two-colour-antichains.md).

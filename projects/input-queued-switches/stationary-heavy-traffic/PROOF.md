@@ -466,3 +466,7 @@ The result is for fixed $n$, all ports saturated, and the specified
 input and policy hypotheses. It is not a uniform-in-$n$ bound,
 a Markov-modulated arrival theorem, or a claim about partially loaded
 switches.
+
+## Reviewed companion from the December campaign
+
+Full cold proof PASS. Incumbent assumes independent entry arrivals and exponential collapse, stationary one-time law. Campaign allows within-slot covariance incl singular, p>2 uniform collapse moments, stationary process-level convergence to normal reflected Brownian motion. Projection Lyapunov truncation gives uniform ε E sum Q, temporal union bound gives maximal collapse; regulator variational inequality/oscillation estimate gives tight continuous reflection limits. Deterministic Euler projection normal problem and nonexpansion coupled small-Brownian drainage establish invariant uniqueness incl singular covariance; isotropic penalization gives invariant density and exact normalized exponential law. Prior Kang–Williams transient approximation and Maguluri–Srikant collapse credited. Transform literal nonuniqueness by exponential translation multiplier is separate. See [input-queued-switch-stationary-heavy-traffic](supporting/input-queued-switch-stationary-heavy-traffic.md).

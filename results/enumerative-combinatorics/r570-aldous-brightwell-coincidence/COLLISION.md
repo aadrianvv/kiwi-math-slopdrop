@@ -99,3 +99,11 @@ It is negative for a choice of \(r\) if
                             \frac{1-r}{3r}\log(1-r)\right).
 \]
 The unique minimizer \(r_*\in(0,1)\) is the positive solution of \(-\log(1-r_*)=3r_*\). Thus \(c_*=\exp(r_*)r_*^{-2/3}=2.668162\ldots\). For each fixed \(c>c_*\), (9) yields \(\Pr(X_n\ge c n^{1/3})\le e^{-\Omega_c(n^{1/3})}\), and \(X_n\le n\) gives \(\limsup_n n^{-1/3}\mathbb EX_n\le c_*\). Aldous–Brightwell gave the value approximately \(2.67\) conditionally on \(\beta=1\); the upper bound is now unconditional. It does not settle the limiting constant in Conjecture 1.
+
+## Reviewed companion from the December campaign
+
+Cold proof PASS: bounded priority predecessor path factorial tail, fresh line-tree limit including two typical roots by adaptive strip exploration, self-consistent one-dimensional RSA empty-interval equation with linear and nonlinear Gronwall uniqueness, deterministic length budget controls entire time tail. Exact L² limiting greedy count and explicit lower bound 0.809113, distinct from optimum. Aldous–Brightwell 2001 §0.3 used union-bound ODE; modern generic greedy MIS/local-limit results and classical variable-length RSA are related, not same process. No exact earlier kinetic law located. See [aldous-brightwell-greedy-coincidence-exact-rsa](supporting/aldous-brightwell-greedy-coincidence-exact-rsa.md).
+
+## Reviewed companion from the December campaign
+
+Cold proof PASS: descending adjacency factorial moments and inclusion-exclusion yield O(1/n) total variation for unconditioned R, exact Gallai root orientation weights yield prime/skew mixture 2/3:1/3 conditional collision with Poisson inflation counts and uniform realization kernels. R570 DOUBLETONS already gives asymptotic colored q-palettes but this refines to explicit four-order sampler and O(1/n), with distinct unconditioned law and skew-root phenomenon in inversion-graph normalization. No exact earlier law located. See [aldous-brightwell-collision-conditioned-realizer-law](supporting/aldous-brightwell-collision-conditioned-realizer-law.md); [aldous-brightwell-exact-poset-coincidence-probability](supporting/aldous-brightwell-exact-poset-coincidence-probability.md).

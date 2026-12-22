@@ -126,3 +126,6 @@ exit	script	seconds	last_line
 0	results/analysis-probability-and-optimization/s0471-tto-model-dimension/truncated-toeplitz-exact-model-dimension-verify.js	0.1	7 56
 0	results/analysis-probability-and-optimization/s0477-shepp-slepian-sharp-persistence/median-ma1-replay.js	1.8	Median bracket and both integer quadratures verified
 0	results/algebra-and-coding/s0497-stanley-supersolvable-matroids/stanley-modular-uniform-replay.py	0.5	PASS two uniform quotient factors over GF(5), independent rank and leading-term polynomials: (1, 8, 36, 100, 207, 248, 205)
+0	results/discrete-geometry-and-tilings/s0507-mahler-nonglobal-local-minima/hansen-exact-replay.py	0.3	12 272 6 85/24 85/24 47/12 4 85/24 4 85/24 47/12
+0	results/discrete-geometry-and-tilings/s0507-mahler-nonglobal-local-minima/fhsz-exact-replay.py	0.0	[(1, 896), (2, 768), (3, 768), (4, 768), (5, 768)]
+0	self-posed/s0536-linial-meshulam-terminal-torsion/terminal-site-replay.js	0.1	Passed exact checks
