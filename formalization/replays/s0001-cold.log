@@ -1,0 +1,110 @@
+CHECK KiwiLean/S0001/MeetingFinite.lean
+CHECK KiwiLean/S0001/MeetingMix.lean
+CHECK KiwiLean/S0001/MeetingTrace.lean
+CHECK KiwiLean/S0001/MeetingSpectral.lean
+CHECK KiwiLean/S0001/MeetingSmoothing.lean
+CHECK KiwiLean/S0001/MeetingSemigroup.lean
+CHECK KiwiLean/S0001/MeetingDensityDerivative.lean
+CHECK KiwiLean/S0001/MeetingGap.lean
+CHECK KiwiLean/S0001/MeetingShiftCore.lean
+CHECK KiwiLean/S0001/MeetingShift.lean
+CHECK KiwiLean/S0001/CutDirichlet.lean
+CHECK KiwiLean/S0001/CutRates.lean
+'KiwiLean.S0001.Cut.symm_dirichlet_hitting_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.reversibilized_rate_hitting_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/Poisson.lean
+'KiwiLean.S0001.Poisson.exists_unique_dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/CutGenerator.lean
+'KiwiLean.S0001.Cut.signed_generator_hitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.signed_generator_hitting_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/CutStationary.lean
+'KiwiLean.S0001.Cut.exists_positive_signed_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/CutGreen.lean
+'KiwiLean.S0001.Cut.green_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.green_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.sum_green_trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.fullL_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/CutGreenGap.lean
+'KiwiLean.S0001.Cut.green_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.green_eigenvalue_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/CutHeatNash.lean
+'KiwiLean.S0001.Cut.density_nash_green' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.density_nash_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.bilinear_symmetricPart_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/CutHeatMatrix.lean
+'KiwiLean.S0001.Cut.shifted_lap_inverse_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/CutHeatPos.lean
+'KiwiLean.S0001.Cut.shifted_lap_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.shifted_lap_symmPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/HittingSeries.lean
+'KiwiLean.S0001.HittingSeries.survival_series_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/Uniformization.lean
+'KiwiLean.S0001.Uniformization.uniformization_hitting_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/CutHeatConj.lean
+'KiwiLean.S0001.Cut.heat_uniformized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.weighted_collision_orthGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.density_row_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.density_row_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/SetSeries.lean
+'KiwiLean.S0001.SetSeries.survival_series_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/UniformizedSemigroup.lean
+'KiwiLean.S0001.UniformizedSemigroup.exp_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/SetUniformization.lean
+'KiwiLean.S0001.SetUniformization.uniformization_hitting_series' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CHECK KiwiLean/S0001/PoissonBlock.lean
+'KiwiLean.S0001.PoissonBlock.block_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/CutHeatStochastic.lean
+'KiwiLean.S0001.Cut.physical_heat_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.heatDensity_nonneg_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/MeetingMixing.lean
+CHECK KiwiLean/S0001/KilledSet.lean
+'KiwiLean.S0001.KilledSet.exists_unique_dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/PairHitting.lean
+'KiwiLean.S0001.PairHitting.pair_hitting_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.PairHitting.pair_hitting_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/CutHeatProduct.lean
+'KiwiLean.S0001.Cut.independent_pair_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/MeetingPairCorrelation.lean
+CHECK KiwiLean/S0001/KernelBlock.lean
+'KiwiLean.S0001.KernelBlock.kernel_block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/KernelCompare.lean
+'KiwiLean.S0001.KernelCompare.survival_le_after_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/KernelMix.lean
+'KiwiLean.S0001.KernelMix.mean_bound_of_stationary_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/CutHeatPairBlock.lean
+'KiwiLean.S0001.Cut.pair_uniformized_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.pair_mean_le_of_mix_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/MeetingAssembly.lean
+CHECK KiwiLean/S0001/CutHeatSetup.lean
+'KiwiLean.S0001.Cut.exists_aldous_setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.AldousSetup.actual_hitting_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.AldousSetup.actual_meeting_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.AldousSetup.meeting_bound_from_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/MeetingEndpoint.lean
+'KiwiLean.S0001.setup_exact_maxima_of_stationary_principle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/GridMoments.lean
+'KiwiLean.S0001.Grid.averaged_square_hit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/GridStationary.lean
+'KiwiLean.S0001.Grid.miss_bound_of_correlations' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/KernelGrid.lean
+'KiwiLean.S0001.KernelGrid.killed_le_grid_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/MeetingGridLimit.lean
+CHECK KiwiLean/S0001/GridContinuous.lean
+'KiwiLean.S0001.Grid.stationary_killed_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/MeetingFinal.lean
+'KiwiLean.S0001.stationaryKilledCollision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.aldous_nonreversible_meeting' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/CutCycle.lean
+'KiwiLean.S0001.Cut.Cycle.generator_isGenerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.Cycle.jump_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.Cycle.hit_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.Cycle.meet_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.Cycle.even_cycle_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.Cycle.hit_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Cut.Cycle.even_cycle_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0001/GridTailIntegral.lean
+'KiwiLean.S0001.Grid.tail_integral_eq_uniformized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Grid.setup_hitting_tail_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0001.Grid.setup_meeting_tail_integral' depends on axioms: [propext, Classical.choice, Quot.sound]

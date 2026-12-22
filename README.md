@@ -23,7 +23,7 @@ Ten selected results from across the collection, chosen for their mathematical i
 
 - ✅ **[Random walks hide two different logarithmic laws](projects/monotone-subsequences-of-walks/p5a-centered-walks.md).** The longest weakly increasing subsequence of a centered finite-variance random walk has sharp expected order $\sqrt n(\log n)^{3/2}$ for lattice laws through zero, but $\sqrt n(\log n)^{3/4}$ for Gaussian increments and, more generally, spread-out laws. Both sharp powers also hold almost surely in logarithmic scale. A universal upper bound with exponent $3/2$ answers the Angel–Balka–Peres question.
 
-- **[Aldous's meeting-time conjecture (1991)](results/analysis-probability-and-optimization/s0001-aldous-nonreversible-meeting/PROOF.md).** For every irreducible continuous-time Markov chain on $n$ states, let $M$ be the worst expected meeting time of two independent copies and $H$ the worst expected hitting time of one copy. The proposed bound $M\le160(n-1)H$ has the optimal order in $n$, as Aldous's directed-cycle example shows. No reversibility hypothesis is needed.
+- ✅ **[Aldous's meeting-time conjecture (1991)](results/analysis-probability-and-optimization/s0001-aldous-nonreversible-meeting/PROOF.md).** For every irreducible continuous-time Markov chain on $n$ states, let $M$ be the worst expected meeting time of two independent copies and $H$ the worst expected hitting time of one copy. The Lean-verified bound $M\le40(n-1)H$ has the optimal order in $n$, as Aldous's directed-cycle example shows. No reversibility hypothesis is needed.
 
 - ✅ **[Gorenstein Hilbert functions in codimension four are unimodal](results/algebra-and-coding/r402-codimension-four-unimodality/PROOF.md).** Every standard graded Artinian Gorenstein algebra over a characteristic-zero field with embedding dimension at most four has a Hilbert vector that is nondecreasing up to its middle and nonincreasing thereafter. There is no restriction on initial or socle degree; the stronger SI and Lefschetz properties are separate questions. [Lean theorem and scope](formalization/R402-SCOPE.md).
 
@@ -67,7 +67,7 @@ Ten selected results from across the collection, chosen for their mathematical i
 <tr><th>⬜</th><th>🟡</th><th>🟢</th><th>✅</th></tr>
 </thead>
 <tbody>
-<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>51</b></td><td align="right">29</td><td align="right">0</td><td align="right">0</td><td align="right">22</td></tr>
+<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>51</b></td><td align="right">28</td><td align="right">0</td><td align="right">0</td><td align="right">23</td></tr>
 <tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>126</b></td><td align="right">120</td><td align="right">1</td><td align="right">0</td><td align="right">5</td></tr>
 <tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>672</b></td><td align="right">665</td><td align="right">1</td><td align="right">0</td><td align="right">6</td></tr>
 <tr><td><a href="#t4-flagships">4.&nbsp;Flagships</a></td><td align="right"><b>697</b></td><td align="right">689</td><td align="right">1</td><td align="right">0</td><td align="right">7</td></tr>
@@ -81,7 +81,7 @@ Ten selected results from across the collection, chosen for their mathematical i
 <tr><td><a href="#t12-focused-refinements">12.&nbsp;Focused&nbsp;refinements</a></td><td align="right"><b>28</b></td><td align="right">27</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t13-narrow-exact-results">13.&nbsp;Narrow&nbsp;exact&nbsp;results</a></td><td align="right"><b>16</b></td><td align="right">16</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t14-companions-and-limited-advances">14.&nbsp;Companions&nbsp;and&nbsp;limited&nbsp;advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Total</b></td><td align="right"><b>2370</b></td><td align="right">2264</td><td align="right">23</td><td align="right">5</td><td align="right">78</td></tr>
+<tr><td><b>Total</b></td><td align="right"><b>2370</b></td><td align="right">2263</td><td align="right">23</td><td align="right">5</td><td align="right">79</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -114,7 +114,7 @@ Showing ranks 1–50; [complete detailed ranking](RANKING.md).
 | **4.** | [Gorenstein Hilbert functions in codimension four are unimodal](results/algebra-and-coding/r402-codimension-four-unimodality/PROOF.md) | R402 | ✅ | [✓](review/reports/r402.md#5-prior-work) |
 | **6.** | [The Bárány–Reitzner wet-part variance conjecture in all dimensions](results/discrete-geometry-and-tilings/r191-barany-reitzner-variance/PROOF.md) | R191 | ✅ | [✓](review/reports/r191.md#5-prior-work) |
 | **7.** | [Stauffer’s exact near-critical cluster-size profile](results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/PROOF.md) | R404 | ⬜ | [✓](review/reports/r404.md#5-prior-work) |
-| **8.** | [Aldous’s nonreversible meeting-time conjecture](results/analysis-probability-and-optimization/s0001-aldous-nonreversible-meeting/PROOF.md) | S0001 | ⬜ | [✓](review/reports/s0001.md#5-prior-work) |
+| **8.** | [Aldous’s nonreversible meeting-time conjecture](results/analysis-probability-and-optimization/s0001-aldous-nonreversible-meeting/PROOF.md) | S0001 | ✅ | [✓](review/reports/s0001.md#5-prior-work) |
 | **9.** | [Minimum volume product for real subspaces of Lᵖ, 1 < p < 2](results/discrete-geometry-and-tilings/r192-lp-subspaces-volume-product/PROOF.md) | R192 | ✅ | [✓](review/reports/r192.md#5-prior-work) |
 | **10.** | [Schäffer’s unrestricted girth conjecture](results/discrete-geometry-and-tilings/s0002-schaffer-girth/PROOF.md) | S0002 | 🖥️ | [✓](review/reports/s0002.md#5-prior-work) |
 | **11.** | [Exponential Riesz bases on convex domains](results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/PROOF.md) | R403 | ✅ | [✓](review/reports/r403.md#5-prior-work) |

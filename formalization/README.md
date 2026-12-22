@@ -791,3 +791,7 @@ the total-point vertex estimate with coefficient eventually at most $2^d$.
 lake build KiwiLean.P9a.PolynomialWidth
 lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 ```
+
+## S0001: Aldous’s nonreversible meeting-time conjecture
+
+[Complete signed-generator theorem](KiwiLean/S0001/MeetingFinal.lean) verifies the stronger bound M ≤ 40(n−1)H and the original 160 bound; [cycle sharpness](KiwiLean/S0001/CutCycle.lean) verifies the known sharp order. See [scope and replay](S0001-SCOPE.md).

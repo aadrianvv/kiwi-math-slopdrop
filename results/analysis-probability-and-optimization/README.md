@@ -11,7 +11,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 1. Signature results** (20) | | | |
 | **3.** | [Sharp log powers for increasing subsequences in centered walks](../../projects/monotone-subsequences-of-walks/p5a-centered-walks.md) | P5a | ✅ | [✓](../../review/reports/r009.md#5-prior-work) |
 | **7.** | [Stauffer’s exact near-critical cluster-size profile](../../results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/PROOF.md) | R404 | ⬜ | [✓](../../review/reports/r404.md#5-prior-work) |
-| **8.** | [Aldous’s nonreversible meeting-time conjecture](../../results/analysis-probability-and-optimization/s0001-aldous-nonreversible-meeting/PROOF.md) | S0001 | ⬜ | [✓](../../review/reports/s0001.md#5-prior-work) |
+| **8.** | [Aldous’s nonreversible meeting-time conjecture](../../results/analysis-probability-and-optimization/s0001-aldous-nonreversible-meeting/PROOF.md) | S0001 | ✅ | [✓](../../review/reports/s0001.md#5-prior-work) |
 | **11.** | [Exponential Riesz bases on convex domains](../../results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/PROOF.md) | R403 | ✅ | [✓](../../review/reports/r403.md#5-prior-work) |
 | **15.** | [Dembo’s Brownian continuum cover-time law](../../results/analysis-probability-and-optimization/s0003-dembo-brownian-cover/PROOF.md) | S0003 | ⬜ | [✓](../../review/reports/s0003.md#5-prior-work) |
 | **16.** | [Triangular one-arm and cluster-diameter asymptotics](../../results/analysis-probability-and-optimization/r398-triangular-one-arm/PROOF.md) | R398 | ✅ | [✓](../../review/reports/r398.md#5-prior-work) |
