@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certified checks (V1), (V2), (V3) for PROOF.md (Tanner's Conjecture 1 in dimension four, middle range).
+"""Certified checks (V1)-(V4) for PROOF.md (Tanner's Conjecture 1 in dimension four, middle range).
 Needs python-flint only.  All comparisons are between arb balls; enclosures on boxes come from Taylor expansions
 with arb coefficients (remainder coefficient evaluated on the whole box).
 Usage:  python3 verify_d4.py          (options: 'quick' = coarse smoke test of the code paths, not a proof)"""
@@ -199,10 +199,19 @@ def check_V3(bl, bh, mult=Q(7, 5), NK=400, NX=4000, NH=300, NB=600):
         s, v, a = s1, v1, b
     return True, worst, 's0,v0 at right end', float(s.mid()), float(v.mid())
 
+def check_V4(b0, NB=400):
+    """at b0: 3 pi^2 lambda - (kappa v0 - s0) > 0, i.e. lambda |S^3|/2 > Psi_0 (failure of the four-dimensional cell theorem)"""
+    g = Q(1, 4); s = arb(0); v = 25*arb(5).sqrt()/384; a = g; h = (b0-g)/NB
+    for i in range(1, NB+1): b = arb((g+h*i).mid()) if i < NB else b0; F = pq_box(a, b); s += 5*(b-a)*F[0]; v += 5*(b-a)*F[1]; a = b
+    x = x0_of(b0); ctx.cap = 1; bl = blocks('L', arb_series([(1-3*x*x).sqrt()])); kap = kappa_of(b0)
+    lam = 1-kap/4-c0(Yfun(bl, H(cst(kap))).a); P0 = (2*PI**2*lam-s+kap*v)/5
+    return PI**2*lam-P0 > 0, PI**2*lam/P0
+
 if __name__ == '__main__':
     t0 = time.time(); quick = 'quick' in sys.argv
     bl, bl3, bh = Q(325, 1000), Q(35, 100), Q(483, 1000)
     kl, kh = lo(kappa_of(bl)), hi(kappa_of(bh)); print('kappa range', float(kl), float(kh))
     print('(V1)', check_V1(bl, bh, 300), '%.0fs' % (time.time()-t0), flush=True)
     print('(V3)', check_V3(bl3, bh), '%.0fs' % (time.time()-t0), flush=True)
+    print('(V4) b0=0.26:', *check_V4(Q(26, 100)), '%.0fs' % (time.time()-t0), flush=True)
     if not quick: print('(V2)', check_V2(arb(kl), arb(kh), 20, Q(1, 10**5)), '%.0fs' % (time.time()-t0), flush=True)

@@ -1,17 +1,12 @@
-# Drnovšek–Kandić Question 4.4 (working status)
+# Drnovšek–Kandić Question 4.4: status
 
 *AI-generated research draft. Not peer reviewed.*
 
-**Verdict so far: NOT SOLVED (work in progress).**
+**SOLVED (answer yes), see PROOF.md.** For every nonincreasing positive null weight sequence, the shift C of Example 4.3 equals AB − BA with A, B entrywise nonnegative, A compact and B bounded, on every ℓ^p, 1 ≤ p ≤ ∞.
 
-Source: R. Drnovšek, M. Kandić, *Positive operators as commutators of positive operators*, Studia Math. 245 (2019), [arXiv:1707.00882](https://arxiv.org/abs/1707.00882).
+- `PROOF.md`: full proof, scope, steps to attack, checks, literature search.
+- `verify.py`: sanity checks (exact rational and ball arithmetic).
 
-> **Example 4.3.** Let {w_i} be a decreasing sequence of positive real numbers converging to 0 slowly enough that the series Σ w_i is divergent. Then the matrix C [w_i on the superdiagonal] defines a weighted shift on the space l² that is a quasinilpotent compact positive operator.
->
-> **Question 4.4.** Is it possible to express the operator C from Example 4.3 as a commutator AB − BA of positive operators A and B with at least one of them compact?
+Not covered: null weights that are not nonincreasing, both factors compact, and the general Problem 17 of arXiv:2410.00416.
 
-The weights are arbitrary (decreasing, null, non-summable), the space is l², positive means entrywise nonnegative, and either factor may be the compact one.
-
-## Plan
-1. f(n) = min ‖A‖‖B‖ over nonnegative upper triangular n×n A, B with [A,B] = Jordan block J_n. If f(n) → ∞, slow weights give a negative answer. If f is bounded, try a block construction.
-2. Exact inequality on every interval p<q, with D = A+B, R = (λ−D)^{-1}, λ > max diagonal: Σ_i w_i R_{p,i}R_{i+1,q} = (AR−RA)_{pq} ≤ (AR)_{pq}.
+Exploration that was superseded: minimising the norms over nonnegative solutions numerically (sizes up to 22) showed slowing growth, but could not tell logarithmic growth from boundedness. The doubling lemma in PROOF.md settles it: bounded.

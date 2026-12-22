@@ -5,12 +5,14 @@ The non-archimedean field is imitated by rationals with t = 10^-T: a number is c
 "infinite"/"infinitesimal" when its size leaves [10^-(T/2), 10^(T/2)].  Every identity and every
 sign is checked exactly; only the classification finite/infinite uses that threshold.
 
-usage: check_charts.py n k s count seed
+usage: check_charts.py n k s count seed [special]
 prints how many configurations ended in each outcome; any failure raises AssertionError.
 """
 import sys, random, itertools
+from collections import deque
 from fractions import Fraction as F
 T = 60
+TESTTOOL = True
 BIG = F(10) ** (T // 2)
 ZERO = F(0)
 sg = lambda x: (x > 0) - (x < 0)
@@ -112,6 +114,34 @@ def gen(n, N, rng):
 
 def normalise(rel):
     m = max(abs(a) for a in rel); return [a / m for a in rel]
+
+def gen_special(n, k, rng):
+    """configurations aimed at the bad case m = n: n points of the equator with 0 in their simplex, big
+    infinitesimal clusters at few places, some cluster members with exactly vanishing coordinates."""
+    N = k * (n + 1)
+    while True:
+        eq = []
+        while len(eq) < n:
+            p = [F(rng.randint(-4, 4), rng.randint(1, 3)) for _ in range(n - 2)]
+            u = (sphere(p) if n > 2 else [F(rng.choice([1, -1]))]) + [ZERO]
+            if u not in eq: eq.append(u)
+        extra = []
+        for _ in range(rng.randint(2, 4)):
+            extra.append([F(rng.randint(-4, 4), rng.randint(1, 3)) * rng.choice([0, 1, 1]) for _ in range(n - 1)])
+        U = list(eq); wts = [rng.choice([1, 1, 5]) for _ in extra]
+        while len(U) < N:
+            p = rng.choices(extra, wts)[0]; ex = rng.randint(1, 3)
+            keep = rng.random() < .5
+            q = [a if (keep and rng.random() < .6) else a + rng.randint(-3, 3) * F(1, 10 ** (T * ex)) for a in p]
+            U.append(sphere(q))
+            if rng.random() < .15 and len(U) < N:     # move a point near an equator point, staying on the equator or not
+                j = rng.randrange(n); v = eq[j]
+                if v[0] != 1:
+                    w = [c / (1 - v[0]) for c in v[1:]]
+                    w = [c + rng.randint(-2, 2) * F(1, 10 ** (T * rng.randint(1, 3))) * (1 if (l < n - 2 or rng.random() < .5) else 0) for l, c in enumerate(w)]
+                    z = sphere(w); U.append([z[-1]] + z[:-1])
+        rng.shuffle(U)
+        if len({tuple(u) for u in U}) == N and interior(U, n): return U
 
 class Chart:
     """N, relation rows (dict i->sign), h (dict i->real), lam (list)."""
@@ -217,40 +247,43 @@ def base(H, W, n, stats):
     assert fin, 'Lemma A fails'
     e = [F(1)] + [ZERO] * n
     al = dict(zip(B, solve([H[b] for b in B], [e])[0]))
-    x = next((x for x in fin if al[x] != 0), fin[0])
-    first = (B, (C, x, be[x]))
-    if al[x] != 0 or min(al.values()) < 0 or sum(a > 0 for a in al.values()) <= n - 1: return first
-    # Lemma B: m = n, single finite row x
-    stats['lemmaB'] = stats.get('lemmaB', 0) + 1
-    assert len(fin) == 1
     top = {z: max(abs(v) for v in be[z].values()) for z in B}
     heavy = {z: [y for y in C if not tiny(be[z][y] / top[z])] for z in B}
     touch = {y: [b for b in B if not tiny(ka[y][b])] for y in C}
-    from collections import deque
-    for z in B:
-        if z == x: continue
-        prev = {z: None}; dq = deque([z])
-        while dq and x not in prev:
-            a = dq.popleft()
-            for y in heavy[a]:
-                for b in touch[y]:
-                    if b not in prev: prev[b] = (a, y); dq.append(b)
-        assert x in prev, 'no path to the finite row'
-        ys = []; J = [x]; cur = x
-        while prev[cur]: cur, y = prev[cur][0], prev[cur][1]; J.append(cur); ys.append(y)
-        ys.reverse()
-        for i in C:
-            if tiny(ka[i][z]): continue
-            M2 = [b for b in B if b not in J] + [i] + ys[:-1]; assert len(set(M2)) == n
-            X2 = [w for w in W if w not in M2]
-            r = normalise(relation([H[w] for w in X2]))
-            ok = [j for j in range(n + 2) if not tiny(r[j]) and not tiny(det([H[w] for w in M2 + [X2[j]]]))]
-            assert ok, 'robustness fails'
-            w = X2[ok[0]]; B2 = M2 + [w]
-            a2 = solve([H[b] for b in B2], [e])[0]
-            if a2[-1] != 0 or min(a2) < 0 or sum(a > 0 for a in a2) <= n - 1:
-                T_ = [v for v in X2 if v != w]
-                return B2, (T_, w, {X2[j]: -r[j] / r[ok[0]] for j in range(n + 2) if X2[j] != w})
+    def path_tool():
+        """Lemma 5.2 for every infinite row z and every i touching z: yields (B2, block, coefficients of e)"""
+        for z in B:
+            if z in fin: continue
+            prev = {z: None}; dq = deque([z]); x = None
+            while dq and x is None:
+                a = dq.popleft()
+                for y in heavy[a]:
+                    for b in touch[y]:
+                        if b not in prev and x is None:
+                            prev[b] = (a, y); dq.append(b)
+                            if b in fin: x = b
+            assert x is not None, 'no path to a finite row'
+            ys = []; J = [x]; cur = x
+            while prev[cur]: cur, y = prev[cur]; J.append(cur); ys.append(y)
+            ys.reverse()
+            for i in C:
+                if tiny(ka[i][z]): continue
+                M2 = [b for b in B if b not in J] + [i] + ys[:-1]; assert len(set(M2)) == n
+                X2 = [w for w in W if w not in M2]
+                r = normalise(relation([H[w] for w in X2]))
+                ok = [j for j in range(n + 2) if not tiny(r[j]) and not tiny(det([H[w] for w in M2 + [X2[j]]]))]
+                assert ok, 'robustness fails'
+                stats['path-tool ok'] = stats.get('path-tool ok', 0) + 1
+                if len(ys) > 1: stats['  of these with path length>1'] = stats.get('  of these with path length>1', 0) + 1
+                w = X2[ok[0]]; B2 = M2 + [w]; T_ = [v for v in X2 if v != w]
+                yield B2, (T_, w, {X2[j]: -r[j] / r[ok[0]] for j in range(n + 2) if X2[j] != w}), solve([H[b] for b in B2], [e])[0]
+    alt = list(path_tool()) if TESTTOOL else path_tool()
+    x = next((x for x in fin if al[x] != 0), fin[0])
+    if al[x] != 0 or min(al.values()) < 0 or sum(a > 0 for a in al.values()) <= n - 1: return B, (C, x, be[x])
+    stats['Lemma B used'] = stats.get('Lemma B used', 0) + 1       # m = n, single finite row x
+    assert len(fin) == 1
+    for B2, blk, a2 in alt:
+        if a2[-1] != 0 or min(a2) < 0 or sum(a > 0 for a in a2) <= n - 1: return B2, blk
     raise AssertionError('Lemma B fails')
 
 def make(U, n, k, s, stats):
@@ -274,7 +307,7 @@ def make(U, n, k, s, stats):
 if __name__ == '__main__':
     n, k, s, cnt, seed = map(int, sys.argv[1:6]); rng = random.Random(seed); st = {}; stats = {}
     for _ in range(cnt):
-        U = gen(n, k * (n + 1) + s, rng); c = make(U, n, k, s, stats)
+        U = gen_special(n, k, rng) if len(sys.argv) > 6 else gen(n, k * (n + 1) + s, rng); c = make(U, n, k, s, stats)
         if s == 0: assert c.m <= max(1, n - 1)
         key = c.kind + ('' if c.m == 1 else ' m=%d' % c.m); st[key] = st.get(key, 0) + 1
     print('n=%d N=%d d=%d  tested %d  outcomes %s  internal %s' % (n, k * (n + 1) + s, k * n + s, cnt, dict(sorted(st.items())), stats))

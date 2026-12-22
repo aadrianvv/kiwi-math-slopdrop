@@ -13,8 +13,8 @@ def slopes(m,psi,a,b,target,sgn):
     if b<=a: return []
     y=np.linspace(a,b,4001); Ay=A(y)
     mn,mx=Ay.min(),Ay.max()
-    lim = (-1/mn if mn<0 else 60.) if sgn>0 else (1/mx if mx>0 else 60.)
-    g=np.concatenate([np.linspace(1e-6,lim*(1-1e-7),400)])*sgn
+    lim = (-1/mn if mn<0 else 5000.) if sgn>0 else (1/mx if mx>0 else 5000.)
+    g=np.sort(np.concatenate([np.linspace(1e-6,lim*(1-1e-7),400),np.geomspace(1e-3,lim*(1-1e-7),200)]))*sgn
     v=np.array([J(s,a,b,A) for s in g])-target
     r=[]
     for i in range(len(g)-1):

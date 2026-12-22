@@ -24,7 +24,8 @@ def fsum(n, S, v, beta):
         if V <= 0: continue
         w = np.zeros(n); w[s] = v[s]
         phi = np.fft.fft(w).real/V
-        out += np.fft.ifft(V - V*np.clip(1-phi, 0, None)**beta).real
+        y = 1-phi; y[y < 1e-12] = 0          # 1-phi vanishes exactly where all chi_m = 1; avoid sqrt of rounding noise
+        out += np.fft.ifft(V - V*y**beta).real
     return out
 
 def solve(n, S, beta):
