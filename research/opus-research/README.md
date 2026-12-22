@@ -17,3 +17,26 @@ AI-generated research drafts. None has been peer reviewed. Each folder holds a
 | [tsuchiya](tsuchiya/STATUS.md) | Tsuchiya's Conjecture 2.6 on lower bounds for Ehrhart coefficients | Not solved. The conjecture is reduced, for every dimension, to one inequality about a phase near the largest zero of an explicit polynomial. That inequality is unproved for dimensions above 1000. |
 | [ellipse6](ellipse6/PROOF.md) | Smallest convex geometry that planar ellipses cannot represent (cardinality half of Question 1 of Adaricheva et al.) | Proposed full proof that the answer is seven. Computer-assisted, with an exact certificate for all 199,572 six-point geometries. Independent internal review in progress. |
 | [meyer](meyer/PROOF.md) | Meyer's Problem 2 (AIM 2013): best ratio between a projection and a central section | Proposed full proof that the order is √n in every dimension, up to absolute constants. Independent internal review in progress. The printed wording of the problem still has to be compared. |
+| [hurwitz](hurwitz/STATUS.md) | Coulter–Do–Moskovsky Conjectures 3.13–3.14 on deformed monotone Hurwitz numbers | Partial. Interlacing proved for genus zero with three parts, relying on a formula of Zuo and Luo (arXiv:2612.31266, December 2026). Both conjectures are open in general. |
+
+## Credits: what is not ours
+
+Every question here was posed by other people, and each file names its source. The
+results below also rest directly on earlier work:
+
+- **hurwitz**: the key formula and all genus-zero root results are due to Bowen Zuo and Xiaojuan Luo
+  ([arXiv:2612.31266](https://arxiv.org/abs/2612.31266)), building on Bonzom, Chapuy, Charbonnier and
+  Garcia-Failde ([arXiv:2206.14768](https://arxiv.org/abs/2206.14768)).
+- **pureo**: the proof for simple matroids and for equal class sizes comes from the public repository
+  [alandaitch/stanley-corank3](https://github.com/alandaitch/stanley-corank3).
+- **meyer**: the upper bound uses theorems of Klartag–Lehec, Zhang and Blaschke–Santaló and was already in an
+  earlier note in this repository. It also follows from a theorem of J. Hosle
+  ([arXiv:2607.10881](https://arxiv.org/abs/2607.10881)). Using random polytopes to make every projection
+  large goes back to K. Ball, *Shadows of convex bodies* (1991).
+- **ellipse6**: the five-element result is due to Adaricheva et al.
+  ([arXiv:2206.05636](https://arxiv.org/abs/2206.05636)). The seven-element example comes from an earlier
+  note in this repository, `research/major-open-problems-2026-12-16/geometry/adaricheva-ellipse-obstruction-seven-elements.md`.
+- **universalbp**: the conjecture and the earlier bound n^(2−o(1)) are due to Alecu, Lozin and Malyshev. The bound
+  n²/log n comes from an earlier note in this repository.
+- **races**: both halves come from earlier drafts in this repository, starting from the constructions of
+  Fox, Kravitz and Zhang ([arXiv:2506.05691](https://arxiv.org/abs/2506.05691)).
