@@ -473,7 +473,8 @@ def main():
     additions = [r for r in rows if not r["prior_main_rank"]]
     placement = ["# Research additions", "", "[Full ranking](../RANKING.md) | [All files](FILES.md) | "
                  "[Project ranking](../projects/README.md)", "",
-                 f"**{len(additions)} contributions** in overall rank order. "
+                 f"**{len(additions)} research additions out of {len(rows)} total ranked contributions.** "
+                 f"This index omits the {len(rows)-len(additions)} original pre-integration entries; ranks are the overall ranks and are therefore noncontiguous. "
                  "The final column opens the local folder containing the manuscript.", "",
                  "| Rank | ID | Proof | Folder |", "|---:|---|---|---|"]
     for row in additions:

@@ -1,6 +1,6 @@
 # A minimal prime graph whose age is not minimal prime
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r358.md).
 
 ## Statement
 

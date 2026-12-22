@@ -1,6 +1,6 @@
 # Two-colour well-quasi-ordering without heredity
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r367.md).
 
 This argument uses [G] and the monadic-dependence input specified below.
 

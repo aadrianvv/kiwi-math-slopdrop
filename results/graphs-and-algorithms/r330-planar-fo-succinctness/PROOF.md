@@ -1,6 +1,6 @@
 # Superrecursive first-order succinctness on planar graphs of maximum degree three
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r330.md).
 
 In [2004, §11, Problem 5](https://arxiv.org/pdf/math/0401307#page=39), Pikhurko, Spencer and Verbitsky asked about the succinctness function for planar graphs and graphs of bounded degree. Their [published formulation, p. 108](https://pikhurko.github.io/E/PikhurkoSpencerVerbitsky06apal.pdf#page=35), asks in particular about an analogue of their [Theorem 4.2](https://pikhurko.github.io/E/PikhurkoSpencerVerbitsky06apal.pdf#page=12) on planar graphs of maximum degree four.
 

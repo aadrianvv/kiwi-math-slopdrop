@@ -1,0 +1,45 @@
+# Edge reconstruction of complements of matchings and 2-factors
+
+A card is the unlabeled graph obtained by deleting one edge, retaining every vertex. Write \(\operatorname{ern}(G)\) for the least size of a submultiset of the edge deck that determines \(G\) among all finite simple graphs, and \(\operatorname{aern}(G)\) for the least size for which every submultiset determines \(G\).
+
+We answer [Ross, Question 2](https://arxiv.org/pdf/1503.01048#page=4) (2015; the four families are listed in Theorem 7), with the values below. The cycle families with more than one edge orbit have ally number \(2\), not the quoted lower bound \(3\): the sentence that all four families are edge-transitive is false. The same sentence occurs in [Ross's 2018 thesis, Theorem 9](https://conservancy.umn.edu/server/api/core/bitstreams/7815fe96-1100-4866-8cb7-4ba869ed39b5/content#page=19). The assertion that the graphs in the cycle families are 2-swappable is not disputed. A cycle already had known ally edge reconstruction number \(3\), as recorded in [Asciak–Francalanza–Lauri–Myrvold, §2.1](https://combinatorialpress.com/article/ars/Volume%20097/volume-97-paper-39.pdf#page=5).
+
+| \(G\) | Range | \(\operatorname{ern}(G)\) | \(\operatorname{aern}(G)\) |
+| --- | --- | --- | --- |
+| \(K_N-M\), \(M\) a perfect matching | even \(N\ge4\) | \(3\) | \(3\) |
+| \(K_{n,n}-M\), \(M\) a perfect matching | \(n\ge3\) | \(3\) | \(3\) |
+| \(K_N-C_N\) | \(N=5\) | \(3\) | \(3\) |
+| \(K_N-C_N\) | \(N\ge6\) | \(2\) | \(3\) |
+| \(K_{n,n}-C_{2n}\) | \(n=4\) | \(3\) | \(3\) |
+| \(K_{n,n}-C_{2n}\) | \(n\ge5\) | \(2\) | \(3\) |
+
+In fact the following exact statements hold for arbitrary spanning 2-factors \(F\):
+
+* For \(G=K_N-F\), \(N\ge5\), the ally number is \(3\) exactly for the single pentagon \(F=C_5\), and otherwise \(2\). The adversary number is \(2\) exactly when all components of \(F\) are triangles, and otherwise \(3\).
+* For \(G=K_{n,n}-F\), \(n\ge5\), the ally number is always \(2\). The adversary number is \(2\) exactly when every component of \(F\) is a quadrangle, and otherwise \(3\).
+
+All bipartite conclusions allow arbitrary competing graphs, not just bipartite competitors and not fixed-label cards. In the thesis range \(n=3\) the last cycle family is a 3-edge matching, with both numbers \(3\). The degenerate ordinary \(K_4-C_4\) and bipartite \(K_{2,2}-M\) are both 2-edge matchings, not edge reconstructible, and lie outside the nondegenerate ranges.
+
+## 1. Any two-card competitor has one surplus and one deficit
+
+A card of an \(r\)-regular graph \(G\) has exactly two vertices of degree \(r-1\), and adding their edge is its unique \(r\)-regular completion. In particular every card isomorphism extends to an automorphism of the completed graph, mapping the two deleted edges when they are cards of the same \(G\). For all noncomplete \(G\) here no single card suffices: add to that card a nonedge of \(G\) instead of the deleted edge. This completion is not regular.
+
+Suppose \(H\not\cong G\) contains two cards of \(G\), counting multiplicity. Align one of them so \(H=G-e+f\), with distinct edges \(e,f\), and \(f\notin E(G)\). If \(e,f\) are disjoint, the two vertices of degree \(r+1\) are the endpoints of \(f\), and only deleting \(f\) can remove both surpluses. Thus \(e,f\) share one endpoint; call it \(w\) and write \(f=xw\), \(e=yw\). The degrees of \(H\) are \(r+1\) at \(x\), \(r-1\) at \(y\), and \(r\) elsewhere. Any deletion yielding a card of \(G\) has the form \(xw'\) with \(w'\ne y\); and its unique regular completion \(H-xw'+yw'\) must be defined with \(yw'\notin E(H)\) and must be isomorphic to \(G\).
+
+In the bipartite cases with \(n\ge5\), \(G\) stays connected after any two edge deletions. Indeed \(r\ge n-2\). If the smaller side of a cut in the full vertex set has \(t\le n\) vertices, its boundary has size at least \(rt-2\lfloor t^2/4\rfloor\), by the bipartite bound on its internal edges. For \(t=1,2\) this gives at least \(3\). For \(3\le t\le n\), the concave lower bound \((n-2)t-t^2/2\) has endpoint values at least \(4.5\) and \(2.5\), so the integer cut size is again at least \(3\). The same proof for \(n=4,r=3\) uses \(rt-t^2/2\) on \([1,4]\), whose minimum is at least \(2.5\). For two shared cards, the second deletion \(f'\ne f\) belongs to \(G-e\), and \(H-f'\) contains the connected spanning bipartite graph \(G-\{e,f'\}\). Since \(H-f'\) is bipartite, its added edge \(f\) respects the unique bipartition, so \(H\) itself respects the prescribed two parts. Hence we may take complements in the same complete graph or complete bipartite graph throughout any two-card comparison.
+
+## 2. Complementary matching
+
+Let \(J\) be the complement of the aligned \(H\) in the appropriate complete host. If \(G\) is the complement of a matching \(M\), then \(J=M-xw+yw\). The vertex \(x\) is isolated and \(y\) has degree two; \(J\) consists of a 2-edge path with middle vertex \(y\), the isolated \(x\), and untouched matching edges. An \(H\)-card that belongs to \(G\)'s deck corresponds to deleting \(xw'\) from \(H\) and completing with \(yw'\), or in \(J\) to deleting \(yw'\) and adding \(xw'\). There are at most two choices, given by the two neighbors of \(y\). Both are allowed and restore a matching: in the bipartite case \(x,y\) are in the same part and both candidate neighbors in the other. Such a competitor can be formed from any edge \(yw\) of \(G\), taking \(x\) to be the matching partner of \(w\). The original \(G\) is edge-transitive, so both cards are of the only card type. Thus the maximum common multiplicity is two and both reconstruction numbers are three. The case \(n=3\) for the bipartite matching complement is \(C_6\), one of the cycles already covered by the cited value and edge transitivity.
+
+## 3. Complementary 2-factor
+
+Write \(J=F-xw+yw\) in the same host. The deletion \(F-xw\) cuts the cycle of \(xw\) into a path from \(x\) to \(w\). The new edge \(yw\) either closes part of this path into a cycle, if \(y\) was on it, or attaches that path to the different cycle of \(y\). In either case the modified component of \(J\) has a cycle, a positive-length tail attached at \(y\), and tail endpoint \(x\); the other components are untouched cycles. All repairs must delete an edge \(yw'\) incident to \(y\) and add \(xw'\). Removing an edge on the cycle produces one larger cycle after the addition. Removing the edge to the tail, if allowed, closes off the tail as a second cycle.
+
+Consequently, if \(y,w\) were on different original cycles of \(F\), at most the tail move can restore the original number of components. Thus no competitor with two common cards can block a card obtained by deleting a \(G\)-edge joining different components of \(F\). If the original \(y,w\) were on the same cycle, only the two cycle moves can restore the original component count. Both are allowed and do restore \(F\) up to isomorphism: the new cycle has the same length as the original one; in the bipartite case \(x,y\) have the same side so both additions cross. More strongly the two resulting \(H\)-cards are isomorphic, because reflection of the cycle of \(J\) fixing \(y\) exchanges its two neighbors and fixes the tail; it preserves the bipartition when relevant. Therefore every blocker shares at most two cards, and a pair of different card types can never have a blocker.
+
+Every \(G\)-edge whose endpoints are on a common \(F\)-cycle actually yields a two-card blocker: take \(x\) to be either \(F\)-neighbor of \(w\) and apply this construction. It follows that \(\operatorname{aern}(G)=3\) exactly when one \(F\)-cycle has a host chord, i.e. length at least four in the ordinary host or at least six in the bipartite host. In the absence of such a chord, every two cards suffice. If \(F\) has multiple components, there is a cross-component \(G\)-edge (in the bipartite case each cycle has vertices of both colors). Its card and any other card give \(\operatorname{ern}(G)=2\).
+
+If \(F\) is a single cycle, the edge orbits, equivalently card types by unique regular completion, are the circular chord distances \(2,\ldots,\lfloor N/2\rfloor\) in the ordinary host and the odd distances \(3,5,\ldots\le n\) in the bipartite host. There are at least two types for ordinary \(N\ge6\) and bipartite \(n\ge5\), so \(\operatorname{ern}(G)=2\) there. The ordinary \(N=5\) or bipartite \(n=4\) graphs are cycles. For the latter, index the two \(4\)-element parts cyclically so the deleted cycle has neighbors \(b_i,b_{i-1}\) at \(a_i\); the surviving neighbors \(b_{i+1},b_{i+2}\) also form a single cycle. If \(n=3\) the bipartite cycle complement is the 3-edge matching; all its cards retain two independent edges. The rival \(P_3\sqcup K_2\sqcup K_1\) shares two such cards, whereas every graph all three of whose edge pairs are disjoint is the matching. This verifies the small endpoints.
+
+The exact result is about these four families and their stated 2-factor extension. It does not settle the existence of an absolute bound for all regular graphs (Ross, Question 3).

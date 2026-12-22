@@ -13,3 +13,7 @@ The immutable referee tier and anchor columns preserve the initial placement rev
 ## Timestamp evidence
 
 [source-dates.tsv](source-dates.tsv) records first path appearance and first occurrence of the exact archived source blob on the pinned campaign ancestry, with Git author and committer UTC timestamps (second precision). For the original 831 ranked entries, [incumbent-dates.tsv](incumbent-dates.tsv) gives equivalent evidence on the original main ancestry. The latter is not a reconstruction of discovery time before the initial history-free release. [Ranked source-date crosswalk](ranked-source-dates.tsv) shows the archived source evidence for admitted S entries. These are recorded Git times, not guarantees of first public accessibility, earliest private proof, or priority; a later independently published overlap can have an earlier private draft.
+
+## Final integration closeout
+
+[Closeout and exact counts](CLOSEOUT.md) · [Per-source dispositions](source-dispositions.tsv). All 1,710 docket decisions are reconciled; held and superseded material remains on the pinned source.

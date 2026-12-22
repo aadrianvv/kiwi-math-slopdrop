@@ -28,6 +28,10 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 - **[Brownian continuum cover times](results/analysis-probability-and-optimization/s0003-dembo-brownian-cover/PROOF.md).** Exact Gumbel fluctuations, an explicit logarithmic correction, and the first two moments at the limiting scale on every smooth closed connected manifold of dimension at least three.
 - **[Auerbach’s 1935 geometric question](results/discrete-geometry-and-tilings/s0011-auerbach-projective-sections/PROOF.md).** Projectively equivalent plane sections through a fixed interior point characterize ellipsoids, with no smoothness or symmetry assumption.
 
+- **[Ellipses maximize planar convex-position probability](results/discrete-geometry-and-tilings/s0004-ellipse-convex-position/PROOF.md).** The proposed sharp maximizer for every sample size at least four, with equality only for ellipses; the already known small-sample cases are credited.
+- **[Two Jing–Wu sum-free conjectures](results/number-theory-and-additive/s1415-jing-wu-general-sum-free/PROOF.md).** A uniform unbounded gain over the ordinary $(k,\ell)$-sum-free guarantee for every fixed $k>\ell$, together with the corresponding restricted asymptotic including the all-distinct formulation. Earlier special cases and the recent input lemma are credited.
+- **[The order-four Erdős–Lovász maximum](results/posets-and-topology/s1277-frankl-four/PROOF.md).** Exact computer-assisted certificates give $m(4)=42$ and exactly two equality families up to isomorphism, closing the stated fixed-order problem; the exact replays are included.
+
 **Fully checked in Lean 4**
 
 - ✅ **[Increasing subsequences of random walks](projects/monotone-subsequences-of-walks/p5a-centered-walks.md).** The sharp scale is $\sqrt n$ times a logarithmic power: **3/2** for the simple symmetric walk and **3/4** for Gaussian increments.
@@ -39,7 +43,7 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 
 ## Release Overview
 
-**2169 ranked contributions** comprise **1989 standalone entries** and **180 chapters** in **45 projects**.
+**2370 ranked contributions** comprise **2190 standalone entries** and **180 chapters** in **45 projects**.
 
 <!-- generated:overview:begin -->
 <table>
@@ -49,11 +53,11 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 </thead>
 <tbody>
 <tr><td><a href="#project-ranking"><b>Deep multi-theorem projects</b></a></td><td align="right">3</td><td align="right">42</td><td align="right"><b>45</b></td><td align="right">180</td></tr>
-<tr><td><a href="results/README.md"><b>Results on externally posed problems</b></a></td><td align="right">151</td><td align="right">1627</td><td align="right"><b>1778</b></td><td align="right">1778</td></tr>
+<tr><td><a href="results/README.md"><b>Results on externally posed problems</b></a></td><td align="right">151</td><td align="right">1827</td><td align="right"><b>1978</b></td><td align="right">1978</td></tr>
 <tr><td><a href="bijections-and-methods/README.md"><b>Requested proofs, bijections and algorithms</b></a></td><td align="right">16</td><td align="right">1</td><td align="right"><b>17</b></td><td align="right">17</td></tr>
 <tr><td><a href="partials/README.md"><b>Partial theorems</b></a></td><td align="right">40</td><td align="right">69</td><td align="right"><b>109</b></td><td align="right">109</td></tr>
-<tr><td><a href="self-posed/README.md"><b>Self-posed follow-ups</b></a></td><td align="right">31</td><td align="right">54</td><td align="right"><b>85</b></td><td align="right">85</td></tr>
-<tr><td><a href="#all-results-by-rank"><b>Total</b></a></td><td align="right">241</td><td align="right">1793</td><td align="right"><b>2034</b></td><td align="right">2169</td></tr>
+<tr><td><a href="self-posed/README.md"><b>Self-posed follow-ups</b></a></td><td align="right">31</td><td align="right">55</td><td align="right"><b>86</b></td><td align="right">86</td></tr>
+<tr><td><a href="#all-results-by-rank"><b>Total</b></a></td><td align="right">241</td><td align="right">1994</td><td align="right"><b>2235</b></td><td align="right">2370</td></tr>
 </tbody>
 </table>
 <!-- generated:overview:end -->
@@ -68,20 +72,20 @@ AI-assisted proofs, counterexamples and partial results in discrete mathematics,
 </thead>
 <tbody>
 <tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>51</b></td><td align="right">29</td><td align="right">0</td><td align="right">0</td><td align="right">22</td></tr>
-<tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>125</b></td><td align="right">119</td><td align="right">1</td><td align="right">0</td><td align="right">5</td></tr>
-<tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>671</b></td><td align="right">664</td><td align="right">1</td><td align="right">0</td><td align="right">6</td></tr>
-<tr><td><a href="#t4-flagships">4.&nbsp;Flagships</a></td><td align="right"><b>690</b></td><td align="right">682</td><td align="right">1</td><td align="right">0</td><td align="right">7</td></tr>
-<tr><td><a href="#t5-major-advances">5.&nbsp;Major&nbsp;advances</a></td><td align="right"><b>223</b></td><td align="right">204</td><td align="right">3</td><td align="right">0</td><td align="right">16</td></tr>
-<tr><td><a href="#t6-strong-general-results">6.&nbsp;Strong&nbsp;general&nbsp;results</a></td><td align="right"><b>139</b></td><td align="right">119</td><td align="right">2</td><td align="right">2</td><td align="right">16</td></tr>
-<tr><td><a href="#t7-strong-scoped-advances">7.&nbsp;Strong&nbsp;scoped&nbsp;advances</a></td><td align="right"><b>60</b></td><td align="right">51</td><td align="right">6</td><td align="right">1</td><td align="right">2</td></tr>
-<tr><td><a href="#t8-strong-specialized-results">8.&nbsp;Strong&nbsp;specialized&nbsp;results</a></td><td align="right"><b>41</b></td><td align="right">40</td><td align="right">0</td><td align="right">0</td><td align="right">1</td></tr>
-<tr><td><a href="#t9-substantial-contributions">9.&nbsp;Substantial&nbsp;contributions</a></td><td align="right"><b>55</b></td><td align="right">50</td><td align="right">2</td><td align="right">1</td><td align="right">2</td></tr>
-<tr><td><a href="#t10-solid-scoped-contributions">10.&nbsp;Solid&nbsp;scoped&nbsp;contributions</a></td><td align="right"><b>23</b></td><td align="right">18</td><td align="right">4</td><td align="right">1</td><td align="right">0</td></tr>
-<tr><td><a href="#t11-specialized-completions-and-partials">11.&nbsp;Specialized&nbsp;completions&nbsp;and&nbsp;partials</a></td><td align="right"><b>29</b></td><td align="right">26</td><td align="right">2</td><td align="right">0</td><td align="right">1</td></tr>
+<tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>126</b></td><td align="right">120</td><td align="right">1</td><td align="right">0</td><td align="right">5</td></tr>
+<tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>672</b></td><td align="right">665</td><td align="right">1</td><td align="right">0</td><td align="right">6</td></tr>
+<tr><td><a href="#t4-flagships">4.&nbsp;Flagships</a></td><td align="right"><b>697</b></td><td align="right">689</td><td align="right">1</td><td align="right">0</td><td align="right">7</td></tr>
+<tr><td><a href="#t5-major-advances">5.&nbsp;Major&nbsp;advances</a></td><td align="right"><b>267</b></td><td align="right">248</td><td align="right">3</td><td align="right">0</td><td align="right">16</td></tr>
+<tr><td><a href="#t6-strong-general-results">6.&nbsp;Strong&nbsp;general&nbsp;results</a></td><td align="right"><b>215</b></td><td align="right">195</td><td align="right">2</td><td align="right">2</td><td align="right">16</td></tr>
+<tr><td><a href="#t7-strong-scoped-advances">7.&nbsp;Strong&nbsp;scoped&nbsp;advances</a></td><td align="right"><b>91</b></td><td align="right">82</td><td align="right">6</td><td align="right">1</td><td align="right">2</td></tr>
+<tr><td><a href="#t8-strong-specialized-results">8.&nbsp;Strong&nbsp;specialized&nbsp;results</a></td><td align="right"><b>63</b></td><td align="right">62</td><td align="right">0</td><td align="right">0</td><td align="right">1</td></tr>
+<tr><td><a href="#t9-substantial-contributions">9.&nbsp;Substantial&nbsp;contributions</a></td><td align="right"><b>70</b></td><td align="right">65</td><td align="right">2</td><td align="right">1</td><td align="right">2</td></tr>
+<tr><td><a href="#t10-solid-scoped-contributions">10.&nbsp;Solid&nbsp;scoped&nbsp;contributions</a></td><td align="right"><b>25</b></td><td align="right">20</td><td align="right">4</td><td align="right">1</td><td align="right">0</td></tr>
+<tr><td><a href="#t11-specialized-completions-and-partials">11.&nbsp;Specialized&nbsp;completions&nbsp;and&nbsp;partials</a></td><td align="right"><b>31</b></td><td align="right">28</td><td align="right">2</td><td align="right">0</td><td align="right">1</td></tr>
 <tr><td><a href="#t12-focused-refinements">12.&nbsp;Focused&nbsp;refinements</a></td><td align="right"><b>28</b></td><td align="right">27</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t13-narrow-exact-results">13.&nbsp;Narrow&nbsp;exact&nbsp;results</a></td><td align="right"><b>16</b></td><td align="right">16</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t14-companions-and-limited-advances">14.&nbsp;Companions&nbsp;and&nbsp;limited&nbsp;advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Total</b></td><td align="right"><b>2169</b></td><td align="right">2063</td><td align="right">23</td><td align="right">5</td><td align="right">78</td></tr>
+<tr><td><b>Total</b></td><td align="right"><b>2370</b></td><td align="right">2264</td><td align="right">23</td><td align="right">5</td><td align="right">78</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -163,16 +167,16 @@ Showing ranks 1–50; [complete detailed ranking](RANKING.md).
 The root table is a preview; every ranked contribution appears in the detailed ranking, the following tier pages, and the canonical ranking data.
 
 - <a name="t1-signature-results"></a>[Tier 1. Signature results](integration/tiers/tier-1.md) (51)
-- <a name="t2-landmark-results"></a>[Tier 2. Landmark results](integration/tiers/tier-2.md) (125)
-- <a name="t3-distinguished-results"></a>[Tier 3. Distinguished results](integration/tiers/tier-3.md) (671)
-- <a name="t4-flagships"></a>[Tier 4. Flagships](integration/tiers/tier-4.md) (690)
-- <a name="t5-major-advances"></a>[Tier 5. Major advances](integration/tiers/tier-5.md) (223)
-- <a name="t6-strong-general-results"></a>[Tier 6. Strong general results](integration/tiers/tier-6.md) (139)
-- <a name="t7-strong-scoped-advances"></a>[Tier 7. Strong scoped advances](integration/tiers/tier-7.md) (60)
-- <a name="t8-strong-specialized-results"></a>[Tier 8. Strong specialized results](integration/tiers/tier-8.md) (41)
-- <a name="t9-substantial-contributions"></a>[Tier 9. Substantial contributions](integration/tiers/tier-9.md) (55)
-- <a name="t10-solid-scoped-contributions"></a>[Tier 10. Solid scoped contributions](integration/tiers/tier-10.md) (23)
-- <a name="t11-specialized-completions-and-partials"></a>[Tier 11. Specialized completions and partials](integration/tiers/tier-11.md) (29)
+- <a name="t2-landmark-results"></a>[Tier 2. Landmark results](integration/tiers/tier-2.md) (126)
+- <a name="t3-distinguished-results"></a>[Tier 3. Distinguished results](integration/tiers/tier-3.md) (672)
+- <a name="t4-flagships"></a>[Tier 4. Flagships](integration/tiers/tier-4.md) (697)
+- <a name="t5-major-advances"></a>[Tier 5. Major advances](integration/tiers/tier-5.md) (267)
+- <a name="t6-strong-general-results"></a>[Tier 6. Strong general results](integration/tiers/tier-6.md) (215)
+- <a name="t7-strong-scoped-advances"></a>[Tier 7. Strong scoped advances](integration/tiers/tier-7.md) (91)
+- <a name="t8-strong-specialized-results"></a>[Tier 8. Strong specialized results](integration/tiers/tier-8.md) (63)
+- <a name="t9-substantial-contributions"></a>[Tier 9. Substantial contributions](integration/tiers/tier-9.md) (70)
+- <a name="t10-solid-scoped-contributions"></a>[Tier 10. Solid scoped contributions](integration/tiers/tier-10.md) (25)
+- <a name="t11-specialized-completions-and-partials"></a>[Tier 11. Specialized completions and partials](integration/tiers/tier-11.md) (31)
 - <a name="t12-focused-refinements"></a>[Tier 12. Focused refinements](integration/tiers/tier-12.md) (28)
 - <a name="t13-narrow-exact-results"></a>[Tier 13. Narrow exact results](integration/tiers/tier-13.md) (16)
 - <a name="t14-companions-and-limited-advances"></a>[Tier 14. Companions and limited advances](integration/tiers/tier-14.md) (18)
@@ -189,23 +193,23 @@ Browse the [mathematical subject index](integration/subjects/README.md), derived
 
 | Field | Primary entries | Tentative | Cross-listed |
 |---|---:|---:|---:|
-| [**Probability, stochastic processes & statistics**](integration/subjects/probability.md) | **525** | 10 | 206 |
-| [**Stochastic geometry**](integration/subjects/stochastic-geometry.md) | **153** | 1 | 40 |
-| [**Convex & discrete geometry**](integration/subjects/convex-discrete-geometry.md) | **313** | 10 | 148 |
-| [**Graph theory & extremal combinatorics**](integration/subjects/graph-extremal.md) | **230** | 12 | 246 |
-| [**Enumerative & algebraic combinatorics**](integration/subjects/enumerative-combinatorics.md) | **106** | 11 | 134 |
-| [**Posets, set systems & matroids**](integration/subjects/posets-set-systems-matroids.md) | **88** | 6 | 71 |
-| [**Logic & model theory**](integration/subjects/logic-model-theory.md) | **48** | 3 | 46 |
-| [**Algebra & algebraic geometry**](integration/subjects/algebra-algebraic-geometry.md) | **140** | 8 | 168 |
-| [**Number theory**](integration/subjects/number-theory.md) | **84** | 8 | 39 |
-| [**Additive combinatorics**](integration/subjects/additive-combinatorics.md) | **43** | 1 | 14 |
-| [**Functional, harmonic & operator analysis**](integration/subjects/functional-harmonic-operator.md) | **135** | 5 | 130 |
-| [**Real & complex analysis, differential equations**](integration/subjects/real-complex-analysis-pde.md) | **130** | 5 | 158 |
-| [**Geometry, topology & dynamics**](integration/subjects/geometry-topology-dynamics.md) | **90** | 4 | 154 |
-| [**Algorithms & computational complexity**](integration/subjects/algorithms-complexity.md) | **49** | 10 | 67 |
-| [**Optimization, games, coding & information**](integration/subjects/optimization-coding-information.md) | **32** | 10 | 122 |
+| [**Probability, stochastic processes & statistics**](integration/subjects/probability.md) | **543** | 10 | 228 |
+| [**Stochastic geometry**](integration/subjects/stochastic-geometry.md) | **157** | 1 | 41 |
+| [**Convex & discrete geometry**](integration/subjects/convex-discrete-geometry.md) | **331** | 10 | 165 |
+| [**Graph theory & extremal combinatorics**](integration/subjects/graph-extremal.md) | **266** | 12 | 268 |
+| [**Enumerative & algebraic combinatorics**](integration/subjects/enumerative-combinatorics.md) | **111** | 11 | 151 |
+| [**Posets, set systems & matroids**](integration/subjects/posets-set-systems-matroids.md) | **106** | 6 | 82 |
+| [**Logic & model theory**](integration/subjects/logic-model-theory.md) | **48** | 3 | 49 |
+| [**Algebra & algebraic geometry**](integration/subjects/algebra-algebraic-geometry.md) | **167** | 8 | 189 |
+| [**Number theory**](integration/subjects/number-theory.md) | **88** | 8 | 52 |
+| [**Additive combinatorics**](integration/subjects/additive-combinatorics.md) | **53** | 1 | 17 |
+| [**Functional, harmonic & operator analysis**](integration/subjects/functional-harmonic-operator.md) | **158** | 5 | 157 |
+| [**Real & complex analysis, differential equations**](integration/subjects/real-complex-analysis-pde.md) | **151** | 5 | 172 |
+| [**Geometry, topology & dynamics**](integration/subjects/geometry-topology-dynamics.md) | **98** | 4 | 175 |
+| [**Algorithms & computational complexity**](integration/subjects/algorithms-complexity.md) | **51** | 10 | 73 |
+| [**Optimization, games, coding & information**](integration/subjects/optimization-coding-information.md) | **39** | 10 | 133 |
 | [**Applied mathematics & mathematical physics**](integration/subjects/applied-mathematics-physics.md) | **3** | 0 | 12 |
-| **Total** | **2169** | 104 | 1755 |
+| **Total** | **2370** | 104 | 1964 |
 <!-- generated:fields:end -->
 
 ---
@@ -225,43 +229,43 @@ Project titles open the full chapter lists. The final column links to the leadin
 | **5.** [**Brownian ranks and first passage**](projects/brownian-ranks-and-first-passage/README.md) | [P10](projects/brownian-ranks-and-first-passage/README.md) | 8 | [P10a](projects/brownian-ranks-and-first-passage/p10a-laggard.md) (#61) |
 | **7.** [**Input-queued switches: scheduling and heavy traffic**](projects/input-queued-switches/README.md) | [P18](projects/input-queued-switches/README.md) | 2 | [R223](results/analysis-probability-and-optimization/r223-input-switch-optimal-scaling/PROOF.md) (#130) |
 | **8.** [**Monadic NIP: orbit growth, ages, reducts and MSO**](projects/monadic-nip-orbits/README.md) | [P25](projects/monadic-nip-orbits/README.md) | 4 | [P25a](projects/monadic-nip-orbits/EXPONENTIAL.md) (#28) |
-| **9.** [**Extremal booksize**](projects/extremal-booksize/README.md) | [P7](projects/extremal-booksize/README.md) | 9 | [P7a](projects/extremal-booksize/p7a-linear-deficit.md) (#133) |
-| **10.** [**Busemann–Petty section geometry and rigidity**](projects/busemann-petty-section-rigidity/README.md) | [P31](projects/busemann-petty-section-rigidity/README.md) | 5 | [P31a](projects/busemann-petty-section-rigidity/FIFTH.md) (#218) |
-| **11.** [**Excursions in random Eulerian circuits**](projects/eulerian-circuit-excursions/README.md) | [P30](projects/eulerian-circuit-excursions/README.md) | 2 | [P30a](projects/eulerian-circuit-excursions/TORI.md) (#231) |
+| **9.** [**Extremal booksize**](projects/extremal-booksize/README.md) | [P7](projects/extremal-booksize/README.md) | 9 | [P7a](projects/extremal-booksize/p7a-linear-deficit.md) (#134) |
+| **10.** [**Busemann–Petty section geometry and rigidity**](projects/busemann-petty-section-rigidity/README.md) | [P31](projects/busemann-petty-section-rigidity/README.md) | 5 | [P31a](projects/busemann-petty-section-rigidity/FIFTH.md) (#219) |
+| **11.** [**Excursions in random Eulerian circuits**](projects/eulerian-circuit-excursions/README.md) | [P30](projects/eulerian-circuit-excursions/README.md) | 2 | [P30a](projects/eulerian-circuit-excursions/TORI.md) (#232) |
 | **12.** [**Convex floating-body rigidity at one cut**](projects/convex-floating-body-rigidity/README.md) | [P29](projects/convex-floating-body-rigidity/README.md) | 2 | [P29a](projects/convex-floating-body-rigidity/UNIFORM.md) (#89) |
-| **13.** [**Beurling closure and proper converting multipliers**](projects/beurling-closure-and-multipliers/README.md) | [P28](projects/beurling-closure-and-multipliers/README.md) | 2 | [P28a](projects/beurling-closure-and-multipliers/CLOSURE.md) (#166) |
+| **13.** [**Beurling closure and proper converting multipliers**](projects/beurling-closure-and-multipliers/README.md) | [P28](projects/beurling-closure-and-multipliers/README.md) | 2 | [P28a](projects/beurling-closure-and-multipliers/CLOSURE.md) (#167) |
 | **14.** [**Cameron’s orbit-algebra questions**](projects/cameron-orbit-algebras/README.md) | [P27](projects/cameron-orbit-algebras/README.md) | 2 | [P27a](projects/cameron-orbit-algebras/PRIME-FORMS.md) (#107) |
 | **15.** [**Rigidity and middle stresses with bounded missing faces**](projects/rigidity-and-middle-stresses/README.md) | [P26](projects/rigidity-and-middle-stresses/README.md) | 2 | [P26a](projects/rigidity-and-middle-stresses/RIGIDITY.md) (#34) |
 | **16.** [**Agreement subtrees of random binary trees**](projects/agreement-subtrees/README.md) | [P23](projects/agreement-subtrees/README.md) | 2 | [R212](results/analysis-probability-and-optimization/r212-uniform-binary-agreement-subtrees/PROOF.md) (#122) |
 | **17.** [**Constraint satisfaction for generic interleavings and rational intervals**](projects/interleaving-interval-csp/README.md) | [P34](projects/interleaving-interval-csp/README.md) | 2 | [P34a](results/graphs-and-algorithms/s0043-generic-interleaving-csp/PROOF.md) (#65) |
 | **17.** [**Reducts and constraint satisfaction of the generic ordered poset**](projects/generic-ordered-poset-reducts/README.md) | [P35](projects/generic-ordered-poset-reducts/README.md) | 2 | [P35b](results/graphs-and-algorithms/s0040-generic-ordered-poset-csp/PROOF.md) (#98) |
 | **19.** [**Monotonicity of random polytopes**](projects/random-polytope-monotonicity/README.md) | [P33](projects/random-polytope-monotonicity/README.md) | 4 | [R561](projects/random-polytope-monotonicity/r561-random-polytope-vertex-monotonicity/PROOF.md) (#74) |
-| **20.** [**Rigidity of maximal sections of convex bodies**](projects/maximal-section-rigidity/README.md) | [P45](projects/maximal-section-rigidity/README.md) | 2 | [P45a](results/discrete-geometry-and-tilings/s0339-congruent-maximal-section-rigidity/PROOF.md) (#305) |
-| **21.** [**High-dimensional random simplex volume: iid determinants and radial models**](projects/random-simplex-volume-radial-models/README.md) | [P43](projects/random-simplex-volume-radial-models/README.md) | 2 | [P43a](results/discrete-geometry-and-tilings/s0515-random-absolute-determinants/PROOF.md) (#316) |
-| **22.** [**Two-parameter random walk zero counts and Brownian-sheet local time**](projects/two-parameter-walk-zero-counts/README.md) | [P39](projects/two-parameter-walk-zero-counts/README.md) | 3 | [P39a](results/analysis-probability-and-optimization/s0330-antidiagonal-local-time/PROOF.md) (#331) |
-| **23.** [**Favourite sites of random walks: ties, persistence and planar counts**](projects/favourite-site-ties-and-persistence/README.md) | [P40](projects/favourite-site-ties-and-persistence/README.md) | 3 | [P40a](results/analysis-probability-and-optimization/s0381-favourite-site-tie-density/PROOF.md) (#469) |
-| **24.** [**Lefschetz properties of ternary Gorenstein algebras with low-degree relations**](projects/ternary-lefschetz-low-degree-relations/README.md) | [P41](projects/ternary-lefschetz-low-degree-relations/README.md) | 3 | [P41a](results/algebra-and-coding/s0551-ternary-cubic-annihilator-wlp/PROOF.md) (#518) |
-| **25.** [**Route quality and total length in geometric networks**](projects/geometric-network-efficiency/README.md) | [P22](projects/geometric-network-efficiency/README.md) | 3 | [P22a](projects/geometric-network-efficiency/stretch-length/PROOF.md) (#746) |
+| **20.** [**Rigidity of maximal sections of convex bodies**](projects/maximal-section-rigidity/README.md) | [P45](projects/maximal-section-rigidity/README.md) | 2 | [P45a](results/discrete-geometry-and-tilings/s0339-congruent-maximal-section-rigidity/PROOF.md) (#306) |
+| **21.** [**High-dimensional random simplex volume: iid determinants and radial models**](projects/random-simplex-volume-radial-models/README.md) | [P43](projects/random-simplex-volume-radial-models/README.md) | 2 | [P43a](results/discrete-geometry-and-tilings/s0515-random-absolute-determinants/PROOF.md) (#317) |
+| **22.** [**Two-parameter random walk zero counts and Brownian-sheet local time**](projects/two-parameter-walk-zero-counts/README.md) | [P39](projects/two-parameter-walk-zero-counts/README.md) | 3 | [P39a](results/analysis-probability-and-optimization/s0330-antidiagonal-local-time/PROOF.md) (#332) |
+| **23.** [**Favourite sites of random walks: ties, persistence and planar counts**](projects/favourite-site-ties-and-persistence/README.md) | [P40](projects/favourite-site-ties-and-persistence/README.md) | 3 | [P40a](results/analysis-probability-and-optimization/s0381-favourite-site-tie-density/PROOF.md) (#470) |
+| **24.** [**Lefschetz properties of ternary Gorenstein algebras with low-degree relations**](projects/ternary-lefschetz-low-degree-relations/README.md) | [P41](projects/ternary-lefschetz-low-degree-relations/README.md) | 3 | [P41a](results/algebra-and-coding/s0551-ternary-cubic-annihilator-wlp/PROOF.md) (#519) |
+| **25.** [**Route quality and total length in geometric networks**](projects/geometric-network-efficiency/README.md) | [P22](projects/geometric-network-efficiency/README.md) | 3 | [P22a](projects/geometric-network-efficiency/stretch-length/PROOF.md) (#748) |
 | **26.** [**Prime supports and deletion thresholds**](projects/prime-supports-and-deletion-thresholds/README.md) | [P16](projects/prime-supports-and-deletion-thresholds/README.md) | 2 | [P16a](projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) (#37) |
-| **26.** [**Discrepancy of digital and hybrid sequences**](projects/discrepancy-of-digital-and-hybrid-sequences/README.md) | [P15](projects/discrepancy-of-digital-and-hybrid-sequences/README.md) | 7 | [P15c](projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) (#140) |
-| **28.** [**Well-quasi-ordered graph ages**](projects/wqo-graph-ages/README.md) | [P21](projects/wqo-graph-ages/README.md) | 3 | [P21a](projects/wqo-graph-ages/profiles/PROOF.md) (#648) |
-| **29.** [**Exact additive complements: arity and growth**](projects/exact-additive-completion/README.md) | [P32](projects/exact-additive-completion/README.md) | 4 | [R564](projects/exact-additive-completion/r564-exact-additive-complement-hierarchy/PROFILES.md) (#539) |
-| **30.** [**Brownian convex hull approximation by time grids**](projects/brownian-hull-time-grid/README.md) | [P44](projects/brownian-hull-time-grid/README.md) | 2 | [P44a](results/analysis-probability-and-optimization/s0559-brownian-hull-grid-and-log-dimension/PROOF.md) (#795) |
-| **31.** [**Strict spectral monotonicity of stationary Gaussian persistence exponents**](projects/gaussian-strict-spectral-monotonicity/README.md) | [P42](projects/gaussian-strict-spectral-monotonicity/README.md) | 2 | [P42a](results/analysis-probability-and-optimization/s0550-feldheim-feldheim-mukherjee-strict-ball-exponent/PROOF.md) (#809) |
-| **32.** [**Named points and countable completions**](projects/named-points-countable-completions/README.md) | [P24](projects/named-points-countable-completions/README.md) | 2 | [P24b](projects/named-points-countable-completions/pouzet-countable-completion/PROOF.md) (#888) |
-| **33.** [**Sárközy–Sós representation counts**](projects/sarkozy-sos-problem-7-1/README.md) | [P3](projects/sarkozy-sos-problem-7-1/README.md) | 7 | [P3a](projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) (#326) |
-| **34.** [**Continuum growth and Poisson–Boolean first-passage speeds**](projects/continuum-growth-passage-speeds/README.md) | [P38](projects/continuum-growth-passage-speeds/README.md) | 2 | [P38a](results/analysis-probability-and-optimization/s0342-deijfen-exact-growth-speed/PROOF.md) (#349) |
-| **35.** [**Metric polytope types and regular simplex-product subdivisions**](projects/metric-polytope-and-simplex-product-types/README.md) | [P37](projects/metric-polytope-and-simplex-product-types/README.md) | 2 | [P37a](results/discrete-geometry-and-tilings/s0216-vershik-fundamental-polytope-types/PROOF.md) (#388) |
-| **36.** [**Coding-base dependence of Cantor harmonic measure**](projects/cantor-coding-harmonic-measure/README.md) | [P36](projects/cantor-coding-harmonic-measure/README.md) | 2 | [P36a](results/analysis-probability-and-optimization/s0085-cantor-coding-harmonic-singularity/PROOF.md) (#187) |
-| **37.** [**Divisors in intervals**](projects/divisors-in-intervals/README.md) | [P11](projects/divisors-in-intervals/README.md) | 4 | [P11a](projects/divisors-in-intervals/p11a-eleven-divisors.md) (#177) |
-| **37.** [**Quantitative Helly numbers**](projects/quantitative-helly-numbers/README.md) | [P9](projects/quantitative-helly-numbers/README.md) | 5 | [P9a](projects/quantitative-helly-numbers/p9a-uniform-bound.md) (#169) |
-| **39.** [**Joint queue lengths and fluid limits in cyclic polling**](projects/cyclic-polling-laws/README.md) | [P20](projects/cyclic-polling-laws/README.md) | 2 | [P20b](projects/cyclic-polling-laws/renewal-large-switchovers/PROOF.md) (#835) |
-| **40.** [**Random polynomial critical points**](projects/random-polynomial-critical-points/README.md) | [P12](projects/random-polynomial-critical-points/README.md) | 2 | [P12a](projects/random-polynomial-critical-points/p12a-root-pairing.md) (#579) |
-| **41.** [**Random matching counts modulo integers**](projects/random-matching-counts-modulo-integers/README.md) | [P14](projects/random-matching-counts-modulo-integers/README.md) | 5 | [P14a](projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) (#1099) |
-| **41.** [**Colorful convex partitions**](projects/colorful-convex-partitions/README.md) | [P1](projects/colorful-convex-partitions/README.md) | 7 | [P1a](projects/colorful-convex-partitions/02-prime-groups.md) (#1080) |
-| **43.** [**Speyer coefficients and Panzer identities**](projects/speyer-g-polynomial-and-panzer-n2/README.md) | [P2](projects/speyer-g-polynomial-and-panzer-n2/README.md) | 11 | [P2a](projects/speyer-g-polynomial-and-panzer-n2/proofs/quadratic.md) (#1201) |
-| **44.** [**High dimensional Poisson cells**](projects/high-dimensional-poisson-cells/README.md) | [P17](projects/high-dimensional-poisson-cells/README.md) | 3 | [P17a](projects/high-dimensional-poisson-cells/p17a-zero-cell.md) (#1485) |
-| **44.** [**Coplanarity on smooth manifolds**](projects/coplanarity-on-smooth-manifolds/README.md) | [P13](projects/coplanarity-on-smooth-manifolds/README.md) | 3 | [P13a](projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) (#1340) |
+| **26.** [**Discrepancy of digital and hybrid sequences**](projects/discrepancy-of-digital-and-hybrid-sequences/README.md) | [P15](projects/discrepancy-of-digital-and-hybrid-sequences/README.md) | 7 | [P15c](projects/discrepancy-of-digital-and-hybrid-sequences/p15c-discrepancy-lower-bounds.md) (#141) |
+| **28.** [**Well-quasi-ordered graph ages**](projects/wqo-graph-ages/README.md) | [P21](projects/wqo-graph-ages/README.md) | 3 | [P21a](projects/wqo-graph-ages/profiles/PROOF.md) (#649) |
+| **29.** [**Exact additive complements: arity and growth**](projects/exact-additive-completion/README.md) | [P32](projects/exact-additive-completion/README.md) | 4 | [R564](projects/exact-additive-completion/r564-exact-additive-complement-hierarchy/PROFILES.md) (#540) |
+| **30.** [**Brownian convex hull approximation by time grids**](projects/brownian-hull-time-grid/README.md) | [P44](projects/brownian-hull-time-grid/README.md) | 2 | [P44a](results/analysis-probability-and-optimization/s0559-brownian-hull-grid-and-log-dimension/PROOF.md) (#797) |
+| **31.** [**Strict spectral monotonicity of stationary Gaussian persistence exponents**](projects/gaussian-strict-spectral-monotonicity/README.md) | [P42](projects/gaussian-strict-spectral-monotonicity/README.md) | 2 | [P42a](results/analysis-probability-and-optimization/s0550-feldheim-feldheim-mukherjee-strict-ball-exponent/PROOF.md) (#811) |
+| **32.** [**Named points and countable completions**](projects/named-points-countable-completions/README.md) | [P24](projects/named-points-countable-completions/README.md) | 2 | [P24b](projects/named-points-countable-completions/pouzet-countable-completion/PROOF.md) (#891) |
+| **33.** [**Sárközy–Sós representation counts**](projects/sarkozy-sos-problem-7-1/README.md) | [P3](projects/sarkozy-sos-problem-7-1/README.md) | 7 | [P3a](projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) (#327) |
+| **34.** [**Continuum growth and Poisson–Boolean first-passage speeds**](projects/continuum-growth-passage-speeds/README.md) | [P38](projects/continuum-growth-passage-speeds/README.md) | 2 | [P38a](results/analysis-probability-and-optimization/s0342-deijfen-exact-growth-speed/PROOF.md) (#350) |
+| **35.** [**Metric polytope types and regular simplex-product subdivisions**](projects/metric-polytope-and-simplex-product-types/README.md) | [P37](projects/metric-polytope-and-simplex-product-types/README.md) | 2 | [P37a](results/discrete-geometry-and-tilings/s0216-vershik-fundamental-polytope-types/PROOF.md) (#389) |
+| **36.** [**Coding-base dependence of Cantor harmonic measure**](projects/cantor-coding-harmonic-measure/README.md) | [P36](projects/cantor-coding-harmonic-measure/README.md) | 2 | [P36a](results/analysis-probability-and-optimization/s0085-cantor-coding-harmonic-singularity/PROOF.md) (#188) |
+| **37.** [**Divisors in intervals**](projects/divisors-in-intervals/README.md) | [P11](projects/divisors-in-intervals/README.md) | 4 | [P11a](projects/divisors-in-intervals/p11a-eleven-divisors.md) (#178) |
+| **37.** [**Quantitative Helly numbers**](projects/quantitative-helly-numbers/README.md) | [P9](projects/quantitative-helly-numbers/README.md) | 5 | [P9a](projects/quantitative-helly-numbers/p9a-uniform-bound.md) (#170) |
+| **39.** [**Joint queue lengths and fluid limits in cyclic polling**](projects/cyclic-polling-laws/README.md) | [P20](projects/cyclic-polling-laws/README.md) | 2 | [P20b](projects/cyclic-polling-laws/renewal-large-switchovers/PROOF.md) (#837) |
+| **40.** [**Random polynomial critical points**](projects/random-polynomial-critical-points/README.md) | [P12](projects/random-polynomial-critical-points/README.md) | 2 | [P12a](projects/random-polynomial-critical-points/p12a-root-pairing.md) (#580) |
+| **41.** [**Random matching counts modulo integers**](projects/random-matching-counts-modulo-integers/README.md) | [P14](projects/random-matching-counts-modulo-integers/README.md) | 5 | [P14a](projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) (#1105) |
+| **41.** [**Colorful convex partitions**](projects/colorful-convex-partitions/README.md) | [P1](projects/colorful-convex-partitions/README.md) | 7 | [P1a](projects/colorful-convex-partitions/02-prime-groups.md) (#1086) |
+| **43.** [**Speyer coefficients and Panzer identities**](projects/speyer-g-polynomial-and-panzer-n2/README.md) | [P2](projects/speyer-g-polynomial-and-panzer-n2/README.md) | 11 | [P2a](projects/speyer-g-polynomial-and-panzer-n2/proofs/quadratic.md) (#1207) |
+| **44.** [**High dimensional Poisson cells**](projects/high-dimensional-poisson-cells/README.md) | [P17](projects/high-dimensional-poisson-cells/README.md) | 3 | [P17a](projects/high-dimensional-poisson-cells/p17a-zero-cell.md) (#1493) |
+| **44.** [**Coplanarity on smooth manifolds**](projects/coplanarity-on-smooth-manifolds/README.md) | [P13](projects/coplanarity-on-smooth-manifolds/README.md) | 3 | [P13a](projects/coplanarity-on-smooth-manifolds/p13a-six-points.md) (#1348) |
 <!-- generated:projects:end -->
 
 ---
@@ -271,7 +275,7 @@ Project titles open the full chapter lists. The final column links to the leadin
 **Literature and novelty**
 
 <!-- generated:review-status:begin -->
-**2148 of 2169** ranked contributions have a linked novelty assessment, including **20 of the top 20**. **21** have no linked assessment.
+**2368 of 2370** ranked contributions have a linked novelty assessment, including **20 of the top 20**. **2** have no linked assessment.
 <!-- generated:review-status:end -->
 
 A ✓ records a search for earlier work. It can lead to a known special case, a competing result or an unresolved priority question. The [literature notes](review/PRIOR-WORK.md#leading-results-and-related-work) describe the depth and limits of the searches. The [ledger](review/LEDGER.md) also preserves the original proof reports. AI assessments do not establish priority or constitute peer review.

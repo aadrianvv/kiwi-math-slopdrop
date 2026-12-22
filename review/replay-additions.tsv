@@ -182,3 +182,13 @@ exit	script	seconds	last_line
 0	results/algebra-and-coding/s1323-brown-coset-poset-building-weyl-inversion/checks/check.js	0.08	PASS (nine Weyl rows, eight order-three witnesses)
 0	results/discrete-geometry-and-tilings/s1341-triangle-simplicial-median/checks/verify-K0337.py	3.31	all certificate polynomials PASS
 0	results/algebra-and-coding/s1312-caret-asymptotic/checks/signed.py	0.08	Passed exact checks
+0	results/analysis-probability-and-optimization/s1380-sylvester-six-seven-eight-shaking/sylvester-eight-shaking-certificate.py	independent replay	6 2 2 15 221112 15010907136 2 16054764
+0	results/analysis-probability-and-optimization/s1380-sylvester-six-seven-eight-shaking/sylvester-shaking-certificate.py	independent replay	5 1 2 15 23220 30954444 2 77418
+0	results/analysis-probability-and-optimization/s1380-sylvester-six-seven-eight-shaking/sylvester-six-shaking-certificate.py	independent replay	4 2 0 10 4228 546000 1 2487
+0	results/number-theory-and-additive/s1386-reflection-three-deck-abelian/cyclic-reflection-three-deck-verify.js	3.1	{"n":25,"num":337594,"coincidences":17465,"witness":null}
+0	results/number-theory-and-additive/s1386-reflection-three-deck-abelian/finite-abelian-reflection-three-deck-verify.js	4.3	{"factors":[8,2],"n":16,"num":1043,"coincidences":177,"witness":[[[0,0],[3,0],[4,0],[2,1],[3,1],[5,1],[6,1],[7,1]],[[0,0],[4,0],[7,0],[2,1],[3,1],[5,1],[6,1],[7
+0	results/number-theory-and-additive/s1415-jing-wu-general-sum-free/sumfree-filter-check.js	0.2	99476 exact tests
+0	results/posets-and-topology/s1460-bailey-desarguesian-plane-derangements/bailey-desarguesian-affine-plane-derangements-verify.js	0.2	total 5900
+0	results/algebra-and-coding/s1513-froberg-mixed-offset/froberg-six-eight-linear-replay.js	39.3	[ 'PASS', 2815 ]
+0	results/number-theory-and-additive/s1534-long-wagner-cube-free-five-eighths/long-wagner-certificate.py	1.5	179 [14, 8, 4, 2, 1] 18
+0	results/number-theory-and-additive/s1539-cameron-preece-prime-four-ap/cameron-preece-prime-four-ap-replay.js	2.2	summary {"4":[11934,1934712,2],"5":[931,89840,0],"6":[14,1080,0]}

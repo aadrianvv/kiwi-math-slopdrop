@@ -13,8 +13,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (2) | | | |
-| **795.** | [Brownian hull grid: exact Hausdorff error and logarithmic contact dimension](../../results/analysis-probability-and-optimization/s0559-brownian-hull-grid-and-log-dimension/PROOF.md) | P44a | ⬜ | [✓](../../review/reports/s0559.md#5-prior-work) |
-| **828.** | [Critical mean volume of a high-dimensional Brownian hull on a time grid](../../results/analysis-probability-and-optimization/s0602-eldan-brownian-hull-grid-critical-mean-volume/PROOF.md) | P44b | ⬜ | [✓](../../review/reports/s0602.md#5-prior-work) |
+| **797.** | [Brownian hull grid: exact Hausdorff error and logarithmic contact dimension](../../results/analysis-probability-and-optimization/s0559-brownian-hull-grid-and-log-dimension/PROOF.md) | P44a | ⬜ | [✓](../../review/reports/s0559.md#5-prior-work) |
+| **830.** | [Critical mean volume of a high-dimensional Brownian hull on a time grid](../../results/analysis-probability-and-optimization/s0602-eldan-brownian-hull-grid-critical-mean-volume/PROOF.md) | P44b | ⬜ | [✓](../../review/reports/s0602.md#5-prior-work) |
 
 ---
 

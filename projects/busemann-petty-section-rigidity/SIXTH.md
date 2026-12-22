@@ -405,3 +405,7 @@ On \(B_*^c\), (30) and \(T<1+1/(5n)\) imply \(|f-m^{-n}|\le C n|T-1|\) by the me
           \le C n^2 v+C\sigma(B_*)\le C n^{-1/2}d^2.
 \]
 For all sufficiently large \(n\) we have \(d=0\), hence \(f\equiv1\) by continuity of the radial function. The isotropic body is a Euclidean ball. This proves the radial theorem and therefore (1) with the stated equality characterization.
+
+## Reviewed companion from the December campaign
+
+PASS R460/P31b upgrade not phantom P31f. Sharp local stability for central-section maximal cone: origin-centered ellipsoid distance, every d≥3, no central symmetry, not global minimax. Checked affine normalization by second moment and volume with radial closeness, degree-two projection P2 condition; Funk multipliers degree2 kernel only, squared operator integrable kernel (1−dot²)^−1/2 compact L1, Fredholm-style inverse modulo P2. Taylor errors O(delta||f||1), support≥radial ensures one-sided cone deficit, mean controlled, hence ||f||1 lower bound. Near ball tangential polar support gradient O(sqrt(delta)), cap argument ||f||1≥c delta^{(d+1)/2}; double slab truncation gives matching deficit bound and ellipsoid-distance lower by opposite diagonal directions. Scope local fixed dimension, not global new BP6. See [busemann-petty-inscribed-cone-local-stability](supporting/busemann-petty-inscribed-cone-local-stability.md).

@@ -1,6 +1,6 @@
 # Hypergraph colorings with fixed additive slack
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r348.md).
 
 Fix a number of colors $p\ge2$ and an integer $r\ge0$. Let $F_{p,r}(k)$ be the minimum number of edges of a $(pk+r)$-uniform hypergraph admitting no vertex coloring in $p$ colors in which **every** edge contains at least $k$ vertices of **each** color. Edges are ordinary distinct sets; repeated incidence columns stand for distinct vertices and there is no restriction on pairwise edge intersections. Put
 $$

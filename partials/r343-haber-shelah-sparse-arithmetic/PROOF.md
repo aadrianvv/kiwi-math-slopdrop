@@ -1,6 +1,6 @@
 # Canonical arithmetic on random graphs from unary equicardinality
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r343.md).
 
 In [§1.5 of their 2015 preprint](https://arxiv.org/pdf/1510.06574#page=14), Haber and Shelah asked about the behavior of their graph languages at $p=n^{-\alpha}$ for irrational $0<\alpha<1$, specifically mentioning partial work on the Hamiltonicity quantifier. We address that quantifier, in the **unrelativized** sense of their [Definition 6](https://arxiv.org/pdf/1510.06574#page=9). In fact a weaker language supplies arithmetic on the whole vertex set.
 

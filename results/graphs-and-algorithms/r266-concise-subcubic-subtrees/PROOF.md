@@ -1,6 +1,6 @@
 # Prescribing subtree counts in subcubic caterpillars of logarithmic order
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r266.md).
 
 Let $t(G)$ count the nonempty tree subgraphs of $G$, including single vertices. For a tree these are exactly its connected nonempty vertex subsets. A graph is subcubic if its maximum degree is at most three. A caterpillar is a nonempty path with any number of extra leaves attached to its vertices.
 

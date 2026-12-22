@@ -1,6 +1,6 @@
 # The complete polynomial-rate spectrum for MSO on random mappings
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r333.md).
 
 In §6 of the [10 March 1998 Algorithms Seminar](https://algo.inria.fr/seminars/sem97-98/woods1.html), Alan Woods asked whether an MSO property of a unary function has a simple asymptotic probability whenever this probability exceeds $\epsilon n^{-\gamma}$ infinitely often, for some $\epsilon,\gamma>0$. We give the formula and classify all possible rates. The answer includes both labelled and unlabelled structures.
 

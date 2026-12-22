@@ -1,6 +1,6 @@
 # Counting facets by ties in binary encodings
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r373.md).
 
 Let $g(n)$ denote the largest possible number of facets of a full-dimensional polytope with vertices in $\{0,1\}^n$.
 

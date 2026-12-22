@@ -1,6 +1,6 @@
 # The logical depth of a graph is not computable
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r331.md).
 
 In 2003 Tomasz Łuczak asked whether the minimum quantifier depth defining a given finite graph is computable. See [Pikhurko, Veith and Verbitsky, §10, Problem 2](https://arxiv.org/pdf/math/0311041#page=49) and the [historical attribution in Pikhurko and Verbitsky, §8](https://pikhurko.github.io/E/PikhurkoVerbitsky11cm.pdf#page=47). There are two versions depending on which graphs are allowed as competitors. They have opposite computability-theoretic behavior, and neither is decidable.
 

@@ -1,6 +1,6 @@
 # Limit shape of lattice zonotopes in an arbitrary convex body
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r327.md).
 
 ## 1. Statement
 
@@ -159,3 +159,7 @@ h_Z(u)=\frac12\int_{\{x:\|x\|_1\le T\}} |u\cdot x|\,dx,\qquad
 T^{d+1}=(d+1)!\,2^{1-d}.
 $$
 Indeed the integral of $|u\cdot x|e^{-jt\|x\|_1}$ is $(d+1)!(jt)^{-d-1}$ times its integral over the unit cross-polytope. This matches the limiting zonoid of [Bárány–Bureaux–Lund, Theorem 6.2](https://arxiv.org/pdf/1610.06400#page=18), including the factor $1/2$.
+
+## Reviewed companion from the December campaign
+
+PROOF-RECORD upgrade only R327, not new theorem entry: main 571eec0 R327 already states exact same shape, exponential concentration and variational logarithmic count. Explicit C_d angular integral in this draft equals main radial functional by polar integration. Independent proof audit of alternate manuscript passes: balanced measures bounded mass+Fatou, positive g_* because Lipschitz zero would create divergent inverse power, strict convexity unique g. Active budget and Farkas finite subsystem yield center; spanning active normals and balance unique center, quantitative center control. Primitive merged segments unique lattice multiset; common halfspace representatives give vertex at zero and center coset; polynomial translation multiplicity. Primitive sum Mobius inversion summable j^-d and log-series ell^-(d+1), exact constant. Geometric mgf perturbation differentiates support, fixed net gives exponential concentration. Counting upper via Gibbs budget, lower via shrunk zonoid strict feasibility and nearest lattice center; equal leading entropy, exponential quotient; Legendre optimum density and affine determinant scaling. Primary Bárány–Bureaux–Lund 2018 Q2 and cube/fixed endpoint prior; targeted fresh search no exact external arbitrary-container result. Existing R327 draft can be independently reviewed with this proof of record, not another ranked close. See [barany-bureaux-lund-zonotope-arbitrary-body](supporting/barany-bureaux-lund-zonotope-arbitrary-body.md).

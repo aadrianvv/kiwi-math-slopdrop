@@ -1,6 +1,6 @@
 # Arbitrary computable probability profiles in monadic logic on random regular graphs
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r335.md).
 
 In §4.8.2(1) of the Luminy 1995 problems [1], J. Lynch asks about monadic second-order convergence for random regular graphs. We take $G_{n,d}$ uniform on labeled simple $d$-regular graphs on $[n]$, with $d$ fixed, $n>d$ and $nd$ even. We use **vertex-set** monadic second-order logic ($\mathrm{MSO}_1$), in the plain adjacency language, without edge variables, order, arithmetic or counting quantifiers.
 

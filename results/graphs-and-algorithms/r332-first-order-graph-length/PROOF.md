@@ -1,6 +1,6 @@
 # Sharp first-order description length of graphs, with simultaneous depth and width bounds
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r332.md).
 
 In [§8 of *Logical complexity of graphs: a survey*](https://pikhurko.github.io/E/PikhurkoVerbitsky11cm.pdf#page=48), Pikhurko and Verbitsky ask for the logical length of a typical graph. They give a counting lower bound of order $n^2/\log n$ and the general $O(n^2)$ upper bound. We determine the leading asymptotic both for a typical graph and for the worst graph. We also give the sharp length tradeoff all the way down to asymptotically optimal depth and width for a uniform random graph.
 

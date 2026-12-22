@@ -90,3 +90,7 @@ Let \(q:G\twoheadrightarrow\mathbb Z/9\mathbb Z\) be a quotient of a finite grou
 **Scope and priority.** The argument uses invariant Fourier lines, unlike Lyons's non-invariant example in the same section. It needs no joint determinantal structure of the coupling and rules it out even with only the pair union requirements. Targeted searches for the published §11 complete-coupling question, cyclic Fourier permutations, and order-nine obstructions did not locate a previous answer of this form.
 
 An [offline integer replay](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/3354ebe13de0c252aa5e91e571d1fe92b492ba41/research/major-open-problems-2026-12-16/probability/lyons-fourier-complete-determinantal-coupling-replay.js) independently checks the signed-pair maximum over all 46,656 admissible permutations. It is not an input to the human proof.
+
+## Reviewed companion from the December campaign
+
+Exact deterministic replay supports K0581 admitted lead. Independently executed Node script: enumerated exactly 46,656 admissible permutations of Z/9, signed-pair maximum exactly 6. Preserve as supplementary finite verification; mathematical proof does not depend on exhaustive enumeration. See [lyons-fourier-complete-determinantal-coupling-replay](supporting/lyons-fourier-complete-determinantal-coupling-replay.js).

@@ -1,6 +1,6 @@
 # The joint fluctuations of Erdős's prime and divisor congruence chains
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r397.md).
 
 We determine the distributions at additive scale for two statistics of [Erdős, *Some unconventional problems in number theory*, Astérisque 61 (1979), p. 81](https://www.numdam.org/item/AST_1979__61__73_0.pdf#page=10). As in [Problem 696](https://www.erdosproblems.com/696), let $h(n)$ be the greatest number of terms of a strictly increasing sequence of prime divisors of $n$ in which each term after the first is congruent to $1$ modulo the preceding one. Define $H(n)$ in the same way using arbitrary positive divisors, including $1$. The values at $n=1$ play no role.
 

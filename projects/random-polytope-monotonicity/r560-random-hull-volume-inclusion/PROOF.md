@@ -107,3 +107,7 @@ $$
        +\big(1-(|K|/|L|)^n\big)(b')^p.
 $$
 For some $b''>b'$ the hull in $K$ has volume at least $b''$ with positive probability by sampling near the $n$ vertices of $A$. Thus $F_{n,p}(K)>(b')^p$ for all sufficiently large $p$, proving the last assertion.
+
+## Reviewed companion from the December campaign
+
+PASS R560 upgrade only. Proper intrinsic volumes lack uniform eventual inclusion monotonicity at every n≥2, all positive proper intrinsic powers j≤min(d−1,n−1) simultaneously, nested symmetric polytopes or smooth positive-curvature; no fixed pair infinite subsequence and no full-volume contradiction. Verified compressed cube vs wedge marginal density (2−|x1|)/3, strict stochastic radius reduction; projected hull volume convex in one moving coordinate via visible-facet pyramids (including lower-dimensional hull), sign average monotone, strict on positive-probability base simplex event and near coordinate planes using Kubota; convex powers preserve strictness by Jensen, finite list transfer via compression continuity and common positive support smoothing. Prior Reichenwallner 2017 small sample sizes/relative surface area and thin extrusion credited, different all-n projected-law mechanism. Attach only this manuscript, positive volume already R560. See [rademacher-proper-intrinsic-volume-no-uniform-inclusion-threshold](supporting/rademacher-proper-intrinsic-volume-no-uniform-inclusion-threshold.md).

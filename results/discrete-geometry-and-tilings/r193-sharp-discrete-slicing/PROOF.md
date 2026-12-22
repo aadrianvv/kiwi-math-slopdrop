@@ -150,3 +150,7 @@ $$
  \le 2\cdot 2^j P\le (4T)^j .
 $$
 Here $(1+1/(4n))^n\le e^{1/4}$ and $(1-1/(4n))^{n-j}\ge3/4$. This proves (1) in the final case and completes the proof.
+
+## Reviewed companion from the December campaign
+
+PASS upgrade R193 #12. General centroid-zero bodies with spanning lattice points, any codimension j, same volume-normalized (C n v)^j bound; no symmetry or new sharp count-normalization claim. R193 supplies symmetric dual collision skeleton; Freyer–Henk arXiv:2303.15976 centered count bounds prior. Checked centroid symmetric core ≥2^-n volume by convolution/Jensen, cover K by ≤6^n core translates and mod2 fiber bound. Difference body polar successive minima ≥1, product via reverse volume product and Rogers–Shephard, sparse case and initial small-minima product threshold. Moderate volume lattice-count bounds by dyadic rank of residue refinements, dual random pairs collision yields fraction ≥1/(6DT) outside forbidden rank span; iterate. Dense case restricting symmetric difference body retains h_i≥a1/2^i, elementary covering radius and lattice fundamental cells fit beta central K sections by K−K⊂(n+1)K; projected volume ≤ product layer widths with covolume cancellation. Original centroid Fradelizi slice factor ≤e^j applied once, not assuming restrictions centered. Corollary volume ≤4^n count via symmetric core averaging. Stronger scope but not new independent rank. See [discrete-slicing-centered-nonsymmetric-sharp](supporting/discrete-slicing-centered-nonsymmetric-sharp.md).

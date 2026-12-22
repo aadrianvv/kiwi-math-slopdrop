@@ -1,6 +1,6 @@
 # Exact first-order spectra with planarity forced: higher-memory simulations
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r345.md).
 
 Dawar and Kopczyński, [*Bounded degree and planar spectra*, §8, last question](https://arxiv.org/pdf/1609.01789#page=20), ask whether one can simulate machines with higher memory requirements when the defining sentence itself must enforce planarity. Their [Theorem 7.1](https://arxiv.org/pdf/1609.01789#page=18) uses logarithmic space and time $N^{1-\epsilon}$. We give forced-planarity simulations for **both** of the time and space bounds in their [Theorems 6.1 and 6.2](https://arxiv.org/pdf/1609.01789#page=15), where they instead restricted the eligible models to planar ones.
 

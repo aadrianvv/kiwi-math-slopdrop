@@ -13,8 +13,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (2) | | | |
-| **809.** | [Strict spectral monotonicity of stationary Gaussian ball exponents](../../results/analysis-probability-and-optimization/s0550-feldheim-feldheim-mukherjee-strict-ball-exponent/PROOF.md) | P42a | ⬜ | [✓](../../review/reports/s0550.md#5-prior-work) |
-| **839.** | [Strict spectral monotonicity of one-sided Gaussian persistence](../../results/analysis-probability-and-optimization/s0572-ffm-one-sided-strict-persistence/PROOF.md) | P42b | ⬜ | [✓](../../review/reports/s0572.md#5-prior-work) |
+| **811.** | [Strict spectral monotonicity of stationary Gaussian ball exponents](../../results/analysis-probability-and-optimization/s0550-feldheim-feldheim-mukherjee-strict-ball-exponent/PROOF.md) | P42a | ⬜ | [✓](../../review/reports/s0550.md#5-prior-work) |
+| **841.** | [Strict spectral monotonicity of one-sided Gaussian persistence](../../results/analysis-probability-and-optimization/s0572-ffm-one-sided-strict-persistence/PROOF.md) | P42b | ⬜ | [✓](../../review/reports/s0572.md#5-prior-work) |
 
 ---
 

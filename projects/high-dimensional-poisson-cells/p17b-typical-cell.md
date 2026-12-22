@@ -67,3 +67,7 @@ $$
       \tfrac14\log\frac{(b+2)^3}{(b+3)^2(b+1)}<0 .
 $$
 This gives the required exponential separation. The Poisson characteristic function calculation and linearization in §3 now establish the central limit theorem.
+
+## Reviewed companion from the December campaign
+
+PASS P17b/R070 upgrade k-order and functional only. Known scalar typical high-dimensional Poisson–Voronoi volume variance/CLT not new; Alishahi–Sharifitabar 2008 and Yao 2010,2014 radial profiles/variance order prior. New fixed finite list k, uniform topology in u∈[0,∞] rank-one Gaussian process Z L_k(u), uniform covariance, exact kth differences, exponential marginal Kolmogorov bound. Audited radial Poisson projection via add-one, overlap parameter covariance Taylor controlled second differences, split angular regions dot≤4/5 and >, gives exponentially small integrated L2 remainder. Laplace saddle q=1/sqrt3 and curvature −9 yield stated J_d; third integral exponentially smaller ratio; cap ratio for fixed s tends sqrt(s) in weighted L2 including tail bound. Dominated Minkowski integrated projection approximates full process uniformly, covariance transfer by L2. Poisson characteristic function cubic remainder Esseen and exponentially small L2 residual transfer rate. Keep only genuinely additional k/functional scope as companion. See [alishahi-sharifitabar-yao-voronoi-volume-functional-clt](supporting/alishahi-sharifitabar-yao-voronoi-volume-functional-clt.md).

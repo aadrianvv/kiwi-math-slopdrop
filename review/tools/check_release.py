@@ -82,6 +82,13 @@ def main():
         verify_subject_pages(rows)
     for tier in sorted({r["tier"] for r in rows}, key=int):
         check_page(f"integration/tiers/tier-{tier}.md", [r for r in rows if r["tier"] == tier])
+    placement = (ROOT / "integration/PLACEMENT.md").read_text(encoding="utf8")
+    additions = [r for r in rows if not r["prior_main_rank"]]
+    if f"**{len(additions)} research additions out of {len(rows)} total ranked contributions.**" not in placement:
+        raise ValueError("Placement index subset and overall count differ")
+    placed = re.findall(r"^\| (\d+) \| ([^|]+) \| \[", placement, flags=re.M)
+    if [(r["rank"], public_id(r)) for r in additions] != [(n, label.strip()) for n,label in placed]:
+        raise ValueError("Placement index does not match the ranked research-additions subset")
     check_page("RANKING.md", rows)
     for field, folder, _ in FIELDS:
         check_page(f"results/{folder}/README.md", [r for r in rows if r["field"] == field])

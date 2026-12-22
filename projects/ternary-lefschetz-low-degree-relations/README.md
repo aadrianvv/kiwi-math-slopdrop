@@ -13,9 +13,9 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (3) | | | |
-| **518.** | [Weak Lefschetz for every ternary Gorenstein algebra with a cubic relation](../../results/algebra-and-coding/s0551-ternary-cubic-annihilator-wlp/PROOF.md) | P41a | ⬜ | [✓](../../review/reports/s0551.md#5-prior-work) |
-| **519.** | [Strong Lefschetz for any ternary Artinian Gorenstein algebra killed by a fourth power of a linear form](../../results/algebra-and-coding/s0552-ternary-fourth-power-annihilator-slp/PROOF.md) | P41b | ⬜ | [✓](../../review/reports/s0552.md#5-prior-work) |
-| **576.** | [Strong Lefschetz for every ternary graded Gorenstein algebra with a quadratic relation](../../results/algebra-and-coding/s0573-ternary-quadratic-relation-slp/PROOF.md) | P41c | ⬜ | [✓](../../review/reports/s0573.md#5-prior-work) |
+| **519.** | [Weak Lefschetz for every ternary Gorenstein algebra with a cubic relation](../../results/algebra-and-coding/s0551-ternary-cubic-annihilator-wlp/PROOF.md) | P41a | ⬜ | [✓](../../review/reports/s0551.md#5-prior-work) |
+| **520.** | [Strong Lefschetz for any ternary Artinian Gorenstein algebra killed by a fourth power of a linear form](../../results/algebra-and-coding/s0552-ternary-fourth-power-annihilator-slp/PROOF.md) | P41b | ⬜ | [✓](../../review/reports/s0552.md#5-prior-work) |
+| **577.** | [Strong Lefschetz for every ternary graded Gorenstein algebra with a quadratic relation](../../results/algebra-and-coding/s0573-ternary-quadratic-relation-slp/PROOF.md) | P41c | ⬜ | [✓](../../review/reports/s0573.md#5-prior-work) |
 
 ---
 

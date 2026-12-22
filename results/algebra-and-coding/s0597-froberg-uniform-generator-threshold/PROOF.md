@@ -136,3 +136,7 @@ Take m=4 and ρ≥128. For 1≤u≤31, f(u)+M≤binom(35,4)+32ρ³<ρ⁴. For 32
     [(127/128)·(540/547)]⁴ > 1−(3/32)(123/128)⁴.
 
 Thus every r≥128⁴ works, with no upper or lower restriction on d beyond positivity.
+
+## Reviewed companion from the December campaign
+
+# K1216: PASS; existing-entry support only  Source: pinned campaign 3354ebe, froberg/froberg-point-incidence.md. Target: K1217.  ## Scope Full Fröberg series in characteristic zero for fixed n−1 CI plus arbitrarily many appended generators if squared largest deficit ≤ CI length; improved mixed criterion.  ## Proof audit Uniform position via Kadets generic sectional symmetric group. Double incidence stratifies nonzero g_j zero coordinates: loss in multiplication rank bounded by number zero, cancelling stratum codimension. Other summands each obey one independent condition in own parameter block. Kernel dimension calculation handles right and left. Below terminal degree use deficit-square criterion; above full evaluation coordinate dimension, support construction gives maximal rank. At first zero independent pair Koszul relations, no triple. Mixed refinement support private points.  ## Literature audit Kadets 1809.07293 Prop1.1 prior; exact no-bound-on-number extension of K1217, not separate result. aiXiv Fröberg list and recent 2605.03872 unrelated scoped cases.  Targeted current solved-conjectures, AI catalogue, primary source searches did not locate an exact equivalent; independent audit not external refereeing. See [froberg-point-incidence](supporting/froberg-point-incidence.md).

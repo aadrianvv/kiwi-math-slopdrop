@@ -1,6 +1,6 @@
 # All-order first-order probabilities for sparse relations and random maps
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r334.md).
 
 The two motivating questions are J. Lynch's Luminy 1995 problems on extended first-order convergence for several random unary functions and for the random graph with edge probability $1/n$ [1, §§4.8.1(1), 4.8.2(3)]. The same argument treats both. It gives more than ordinary convergence or a leading term.
 

@@ -1,6 +1,6 @@
 # Finite-subset orders in ages without a ray through infinitely many vertices of infinite degree
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r371.md).
 
 This is a **restricted case** of the age problem, not a solution for arbitrary graph ages.
 

@@ -184,3 +184,7 @@ $$
               \lesssim_d \epsilon^{-\gamma}\sum_U I(U)<\infty ,
 $$
 since $d-2+\gamma=q-\beta$ and (6) makes the generation sums geometric. The chart-hit bounds are measurable and avoid any need to choose lifts across planes. Cauchy–Kubota now proves the upper bound on the relative deficit. Finally dilate $K_*$ by two, which preserves the relative statements and puts the body in the stated sandwich. $\square$
+
+## Reviewed companion from the December campaign
+
+PASS upgrade R550 fastest/slowest package. New worst exponent for intrinsic-volume deficits j<d is 2/(2d−j+1) for uniform hulls, with dimension-only relative bound and fixed body join of j-ball and (d−j)-ball attaining order. Bárány 1989 p675 conjectured d3 surface area n^-1/2 for all bodies; counterexample double cone n^-2/5. j=1 mean-width exponent prior, smooth/fixed-polytope rates and Groemer volume bound prior. Audit: fiber density >=eps^(d−j)/(2|projection|) on translated (1−eps) shadow, uniform mixture + binomial concentration + Groemer j-volume deficit, optimize eps balancing j eps and (n eps^(d−j))^-2/(j+1). For join, open neighborhood of projection planes yields exact shadow ball and marginal density at most C(depth)^(d−j); cap mass <=C h^{d−j+(j+1)/2}, empty cap gives matching shell deficit, integrate Kubota over neighborhood. No full volume new claim. See [barany-random-polytope-sharp-intrinsic-volume-deficit](supporting/barany-random-polytope-sharp-intrinsic-volume-deficit.md).

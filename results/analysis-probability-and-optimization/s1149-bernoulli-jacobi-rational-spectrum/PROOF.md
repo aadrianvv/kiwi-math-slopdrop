@@ -151,3 +151,15 @@ assert GF[1:]==counts
 print(counts)
 ```
 The [standalone checker](tridiagonal-rational-check.py) repeats the displayed Python certificate. An independent exact rational implementation derived the first polynomial directly from its displayed substitution and verified the Bernstein lower bounds for both radical polynomials.
+
+## Reviewed companion from the December campaign
+
+Already reviewed companion of admitted K1015. Independently replayed exact Node binary words n≤16 at energies −2..2; parity and congruence checks passed. Do not copy if already present, link retained physical certificate. See [tridiagonal-gap-two-check](tridiagonal-gap-two-check.js).
+
+## Reviewed companion from the December campaign
+
+Already reviewed companion of admitted K1015. Independently replayed weighted fair and (2,3) words through n=11 and larger gap exact word checks, PASS. Link retained physical certificate, not separate theorem. See [tridiagonal-large-gap-check](tridiagonal-large-gap-check.py).
+
+## Reviewed companion from the December campaign
+
+Already reviewed companion of admitted K1015. Independently ran exact rational/Bernstein checker, continuant counts through n=18 ended 34372, PASS. Link retained physical certificate, not separate theorem. See [tridiagonal-rational-check](tridiagonal-rational-check.py).
