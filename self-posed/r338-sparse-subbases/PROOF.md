@@ -1,6 +1,6 @@
 # Sparse subbases above the density threshold
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r338.md).
 
 **Theorem.** Let \(A\subseteq\mathbb N_0\) be an asymptotic basis of order \(h\ge2\), using exactly \(h\) terms and allowing repetitions. Suppose there is \(\eta>1/h\) such that, for all fixed \(0\le a<b\le1\),
 \[

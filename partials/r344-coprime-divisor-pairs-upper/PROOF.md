@@ -1,6 +1,6 @@
 # A uniform power saving for coprime consecutive divisors
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r344.md).
 
 Let $1=d_1<\cdots<d_{\tau(n)}=n$ be the positive divisors of $n$, and put
 $$

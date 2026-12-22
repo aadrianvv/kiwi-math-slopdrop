@@ -135,3 +135,8 @@ S1140	⚙️	results/graphs-and-algorithms/s1140-akbari-cameron-line-graph-rank/
 S1149	⚙️	results/analysis-probability-and-optimization/s1149-bernoulli-jacobi-rational-spectrum/tridiagonal-gap-two-check.js | results/analysis-probability-and-optimization/s1149-bernoulli-jacobi-rational-spectrum/tridiagonal-large-gap-check.py | results/analysis-probability-and-optimization/s1149-bernoulli-jacobi-rational-spectrum/tridiagonal-rational-check.py	Exact source verifier replayed; see report for role.
 S1213	🖥️	results/number-theory-and-additive/s1213-lombardo-verzobio-hasse-one-place-semistability/checks/check.js	Exact derived replay from reviewed proof, independent execution.
 S1214	⚙️	results/number-theory-and-additive/s1214-hare-jankauskas-littlewood-all-conjectured-admissible-pairs/checks/check.py	Exact derived replay from reviewed proof, independent execution.
+S1220	⚙️	results/enumerative-combinatorics/s1220-pebody-ternary-set-deck/checks/check.py	Exact derived replay from reviewed proof, independent execution.
+S1277	🖥️	results/posets-and-topology/s1277-frankl-four/frankl-four-checker.py | results/posets-and-topology/s1277-frankl-four/frankl-four-equality-checker.py	Exact source verifier replayed; see report for role.
+S1312	⚙️	results/algebra-and-coding/s1312-caret-asymptotic/caret-rectangular-check.js | results/algebra-and-coding/s1312-caret-asymptotic/checks/signed.py	Exact source verifier replayed; see report for role.
+S1323	⚙️	results/algebra-and-coding/s1323-brown-coset-poset-building-weyl-inversion/checks/check.js	Exact derived replay from reviewed proof, independent execution.
+S1341	⚙️	results/discrete-geometry-and-tilings/s1341-triangle-simplicial-median/checks/verify-K0337.py	Exact derived replay from reviewed proof, independent execution.

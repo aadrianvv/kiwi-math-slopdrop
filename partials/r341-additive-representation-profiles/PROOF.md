@@ -1,6 +1,6 @@
 # Prescribing pair-sum counts in countably infinite abelian groups
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r341.md).
 
 A proposed solution of the **abelian group case** of [Nathanson, *Inverse Problems for Representation Functions in Additive Number Theory*, Problem 15, p. 113 (2008)](https://www.theoryofnumbers.com/melnathanson/pdfs/nath2008-124.pdf#page=25). We also give a counterexample to the perfect-basis assertion in [Konyagin and Lev, *The Erdős–Turán Problem in Infinite Groups*, Theorem 1(i)](https://arxiv.org/pdf/0901.1649#page=2) and correct it for countable groups.
 

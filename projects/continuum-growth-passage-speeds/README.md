@@ -13,8 +13,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (2) | | | |
-| **347.** | [Exact finite Deijfen growth-speed tail criterion](../../results/analysis-probability-and-optimization/s0342-deijfen-exact-growth-speed/PROOF.md) | P38a | ⬜ | [✓](../../review/reports/s0342.md#5-prior-work) |
-| **348.** | [Exact Poisson–Boolean positive-speed phase and random-radius dilute asymptotic](../../results/analysis-probability-and-optimization/s0343-boolean-first-passage-tail-phase/PROOF.md) | P38b | ⬜ | [✓](../../review/reports/s0343.md#5-prior-work) |
+| **349.** | [Exact finite Deijfen growth-speed tail criterion](../../results/analysis-probability-and-optimization/s0342-deijfen-exact-growth-speed/PROOF.md) | P38a | ⬜ | [✓](../../review/reports/s0342.md#5-prior-work) |
+| **350.** | [Exact Poisson–Boolean positive-speed phase and random-radius dilute asymptotic](../../results/analysis-probability-and-optimization/s0343-boolean-first-passage-tail-phase/PROOF.md) | P38b | ⬜ | [✓](../../review/reports/s0343.md#5-prior-work) |
 
 ---
 

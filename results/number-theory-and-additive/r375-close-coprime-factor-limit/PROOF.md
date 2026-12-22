@@ -1,6 +1,6 @@
 # The Erdős–Tenenbaum limit for close coprime factors
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r375.md).
 
 ## Statement and width convention
 

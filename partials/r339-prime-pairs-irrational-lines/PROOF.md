@@ -1,6 +1,6 @@
 # Two primes on an irrational line: small exceptional sets for Erdős problem 972
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r339.md).
 
 In [*Some recent advances and current problems in number theory*, Lectures on Modern Mathematics III (1965), pp. 196–244, at p. 210](https://users.renyi.hu/~p_erdos/1965-17.pdf#page=16), Erdős asked whether, for every irrational $\alpha>1$, infinitely many primes $p$ have $\lfloor\alpha p\rfloor$ prime. This is [Problem 972](https://www.erdosproblems.com/972). We give a quantitative metric result; it **does not resolve the question for every irrational**.
 

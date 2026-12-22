@@ -17,14 +17,14 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 2. Landmark results** (1) | | | |
 | **68.** | [Unconditional strict asymmetry in Molchan–Khokhlov persistence](../../projects/fractional-brownian-persistence-and-conditioning/p4b-integrated-persistence.md) | P4b | ✅ | [✓](../../review/reports/r024.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (3) | | | |
-| **456.** | [Endpoint asymptotics for three fractional Brownian arcsine laws](../../projects/fractional-brownian-persistence-and-conditioning/p4e-arcsine-laws.md) | P4e | 🟡 | [✓](../../review/reports/r028.md#5-prior-work) |
-| **618.** | [A fractional Brownian meander for discrete and continuous barriers](../../projects/fractional-brownian-persistence-and-conditioning/p4c-meander.md) | P4c | ⬜ | [✓](../../review/reports/r026.md#5-prior-work) |
-| **767.** | [Fractional Brownian excursions and the density near an absorbing wall](../../projects/fractional-brownian-persistence-and-conditioning/p4d-excursions.md) | P4d | ⬜ | [✓](../../review/reports/r027.md#5-prior-work) |
+| **458.** | [Endpoint asymptotics for three fractional Brownian arcsine laws](../../projects/fractional-brownian-persistence-and-conditioning/p4e-arcsine-laws.md) | P4e | 🟡 | [✓](../../review/reports/r028.md#5-prior-work) |
+| **620.** | [A fractional Brownian meander for discrete and continuous barriers](../../projects/fractional-brownian-persistence-and-conditioning/p4c-meander.md) | P4c | ⬜ | [✓](../../review/reports/r026.md#5-prior-work) |
+| **769.** | [Fractional Brownian excursions and the density near an absorbing wall](../../projects/fractional-brownian-persistence-and-conditioning/p4d-excursions.md) | P4d | ⬜ | [✓](../../review/reports/r027.md#5-prior-work) |
 | | **Tier 4. Flagships** (5) | | | |
-| **1163.** | [Higher integration lowers the Brownian persistence exponent](../../projects/fractional-brownian-persistence-and-conditioning/p4h-persistence-gaps.md) | P4h | ⬜ | [✓](../../review/reports/r063.md#5-prior-work) |
-| **1163.** | [The time of the maximum of a fractional Brownian bridge](../../projects/fractional-brownian-persistence-and-conditioning/p4g-bridge-maximum.md) | P4g | ⬜ | [✓](../../review/reports/r060.md#5-prior-work) |
-| **1163.** | [Two-sided survival for fractional Brownian motion and its integral](../../projects/fractional-brownian-persistence-and-conditioning/p4f-two-sided-survival.md) | P4f | ⬜ | [✓](../../review/reports/r059.md#5-prior-work) |
-| **1357.** | [Exit probabilities for fractional Brownian motion near a boundary](../../projects/fractional-brownian-persistence-and-conditioning/p4i-exit-probabilities.md) | P4i | ⬜ | [✓](../../review/reports/r084.md#5-prior-work) |
-| **1502.** | [A disproof of Abundo–Pirozzi’s fractional integration conjecture](../../projects/fractional-brownian-persistence-and-conditioning/p4j-fractional-integration.md) | P4j | 🖥️ | [✓](../../review/reports/r102.md#5-prior-work) |
+| **1173.** | [Higher integration lowers the Brownian persistence exponent](../../projects/fractional-brownian-persistence-and-conditioning/p4h-persistence-gaps.md) | P4h | ⬜ | [✓](../../review/reports/r063.md#5-prior-work) |
+| **1173.** | [The time of the maximum of a fractional Brownian bridge](../../projects/fractional-brownian-persistence-and-conditioning/p4g-bridge-maximum.md) | P4g | ⬜ | [✓](../../review/reports/r060.md#5-prior-work) |
+| **1173.** | [Two-sided survival for fractional Brownian motion and its integral](../../projects/fractional-brownian-persistence-and-conditioning/p4f-two-sided-survival.md) | P4f | ⬜ | [✓](../../review/reports/r059.md#5-prior-work) |
+| **1373.** | [Exit probabilities for fractional Brownian motion near a boundary](../../projects/fractional-brownian-persistence-and-conditioning/p4i-exit-probabilities.md) | P4i | ⬜ | [✓](../../review/reports/r084.md#5-prior-work) |
+| **1531.** | [A disproof of Abundo–Pirozzi’s fractional integration conjecture](../../projects/fractional-brownian-persistence-and-conditioning/p4j-fractional-integration.md) | P4j | 🖥️ | [✓](../../review/reports/r102.md#5-prior-work) |
 | | **Tier 5. Major advances** (1) | | | |
-| **1565.** | [Riemann–Liouville persistence as the Hurst index tends to zero](../../projects/fractional-brownian-persistence-and-conditioning/p4k-rough-endpoint.md) | P4k | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p4k) |
+| **1600.** | [Riemann–Liouville persistence as the Hurst index tends to zero](../../projects/fractional-brownian-persistence-and-conditioning/p4k-rough-endpoint.md) | P4k | ⬜ | [✓](../../review/PRIOR-WORK.md#novelty-p4k) |

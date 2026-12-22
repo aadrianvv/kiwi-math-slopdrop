@@ -1,6 +1,6 @@
 # Ten square slopes and the excess of representations by squares
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r353.md).
 
 All implied constants are absolute. The accompanying [exact-arithmetic check](check-ten-slopes.py) verifies the finite identities; the proof does not depend on running it.
 

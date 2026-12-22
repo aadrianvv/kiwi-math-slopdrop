@@ -1,6 +1,6 @@
 # Moments below 4.1 for gaps between squarefree numbers
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r359.md).
 
 Let $s_1<s_2<\cdots$ be the positive squarefree integers and $d_h$ the density of $n$ such that $n,n+h$ are consecutive squarefree integers. For every $0\le\alpha<4.1$,
 

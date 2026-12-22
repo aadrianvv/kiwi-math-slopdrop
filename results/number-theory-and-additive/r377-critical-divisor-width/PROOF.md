@@ -1,6 +1,6 @@
 # A uniform law at the Erdős–Tenenbaum critical width
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r377.md).
 
 Let $\mu(A)$ denote the density of multiples of a finite set of positive integers. For $n\ge3$ write
 $$

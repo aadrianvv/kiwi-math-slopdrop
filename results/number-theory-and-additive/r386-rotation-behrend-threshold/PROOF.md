@@ -1,6 +1,6 @@
 # A universal Behrend threshold for irrational rotations
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r386.md).
 
 ## 1. The question and the distinction from normal order
 

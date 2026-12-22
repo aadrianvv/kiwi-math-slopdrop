@@ -1,6 +1,6 @@
 # Regular variation and finite pressure estimates for harmonic LCM avoidance
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r365.md).
 
 **Problem.** For $k\ge3$, let $f_k(N)$ be the largest harmonic sum $\sum_{n\in A}1/n$ of a subset of $[1,N]\cap\mathbb Z$ containing no $k$ distinct members with all pairwise least common multiples equal. This is [Erdős Problem 856](https://www.erdosproblems.com/856), posed in [P. Erdős, *Some Extremal Problems in Combinatorial Number Theory* (1970), p. 127](https://users.renyi.hu/~p_erdos/1970-21.pdf#page=5). It is the full equal-LCM question, not just equation (20) concerning prime multipliers on the same page.
 

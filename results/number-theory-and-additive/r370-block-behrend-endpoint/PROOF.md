@@ -1,6 +1,6 @@
 # The endpoint in Tenenbaum’s block Behrend criterion
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r370.md).
 
 Put $b=\log 2$ and $\beta_0=1-b$, with natural logarithms throughout. For a set $A$ of integers greater than one write $M(A)$ for its set of positive multiples. The set $A$ is called Behrend if $M(A)$ has natural density one.
 

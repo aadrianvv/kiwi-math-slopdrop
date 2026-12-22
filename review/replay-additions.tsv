@@ -175,3 +175,10 @@ exit	script	seconds	last_line
 0	results/analysis-probability-and-optimization/s1149-bernoulli-jacobi-rational-spectrum/tridiagonal-rational-check.py	0.1	[1, 1, 2, 5, 6, 17, 25, 53, 102, 178, 378, 658, 1335, 2503, 4753, 9362, 17430, 34372]
 0	results/number-theory-and-additive/s1213-lombardo-verzobio-hasse-one-place-semistability/checks/check.js	0.09	7 216 0
 0	results/number-theory-and-additive/s1214-hare-jankauskas-littlewood-all-conjectured-admissible-pairs/checks/check.py	0.35	count 8
+0	results/enumerative-combinatorics/s1220-pebody-ternary-set-deck/checks/check.py	0.68	7 6 164 243 6
+0	results/posets-and-topology/s1277-frankl-four/frankl-four-checker.py	independent replay	upper_exit=0
+0	results/posets-and-topology/s1277-frankl-four/frankl-four-equality-checker.py	independent replay	equality_exit=0
+0	results/algebra-and-coding/s1312-caret-asymptotic/caret-rectangular-check.js	0.1	Passed exact checks
+0	results/algebra-and-coding/s1323-brown-coset-poset-building-weyl-inversion/checks/check.js	0.08	PASS (nine Weyl rows, eight order-three witnesses)
+0	results/discrete-geometry-and-tilings/s1341-triangle-simplicial-median/checks/verify-K0337.py	3.31	all certificate polynomials PASS
+0	results/algebra-and-coding/s1312-caret-asymptotic/checks/signed.py	0.08	Passed exact checks

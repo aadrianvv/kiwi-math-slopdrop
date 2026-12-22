@@ -1,6 +1,6 @@
 # Prime factors near their rank: a half-normal law, two critical CLTs, and a capacity test
 
-> **Research draft.** Not independently reviewed. No claim of priority or formal verification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/r396.md).
 
 Write $p_1(n)<\cdots<p_{\omega(n)}(n)$ for the **distinct** prime factors of $n$ and put $u(p)=\log\log p$. All logarithms are natural. A rank condition counts only existing ranks.
 

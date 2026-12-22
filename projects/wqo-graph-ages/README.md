@@ -13,9 +13,9 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (3) | | | |
-| **646.** | [Well-quasi-ordered graph ages with superexponential profiles and nearly linear clique-width](../../projects/wqo-graph-ages/profiles/PROOF.md) | P21a | ⬜ | [✓](../../review/reports/r245.md#5-prior-work) |
-| **649.** | [Pouzet’s independent WQO orders exist, coherent WQO orders can fail](../../results/posets-and-topology/s0306-pouzet-independent-coherent-wqo-orders/PROOF.md) | P21c | ⬜ | [✓](../../review/reports/s0306.md#5-prior-work) |
-| **764.** | [A well-quasi-ordered graph age containing Rado’s order](../../projects/wqo-graph-ages/rado/PROOF.md) | P21b | ⬜ | [✓](../../review/reports/r246.md#5-prior-work) |
+| **648.** | [Well-quasi-ordered graph ages with superexponential profiles and nearly linear clique-width](../../projects/wqo-graph-ages/profiles/PROOF.md) | P21a | ⬜ | [✓](../../review/reports/r245.md#5-prior-work) |
+| **651.** | [Pouzet’s independent WQO orders exist, coherent WQO orders can fail](../../results/posets-and-topology/s0306-pouzet-independent-coherent-wqo-orders/PROOF.md) | P21c | ⬜ | [✓](../../review/reports/s0306.md#5-prior-work) |
+| **766.** | [A well-quasi-ordered graph age containing Rado’s order](../../projects/wqo-graph-ages/rado/PROOF.md) | P21b | ⬜ | [✓](../../review/reports/r246.md#5-prior-work) |
 
 ---
 

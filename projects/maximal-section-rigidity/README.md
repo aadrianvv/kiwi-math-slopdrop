@@ -13,9 +13,9 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (1) | | | |
-| **303.** | [Congruent maximal hyperplane sections characterize balls without regularity](../../results/discrete-geometry-and-tilings/s0339-congruent-maximal-section-rigidity/PROOF.md) | P45a | ⬜ | [✓](../../review/reports/s0339.md#5-prior-work) |
+| **305.** | [Congruent maximal hyperplane sections characterize balls without regularity](../../results/discrete-geometry-and-tilings/s0339-congruent-maximal-section-rigidity/PROOF.md) | P45a | ⬜ | [✓](../../review/reports/s0339.md#5-prior-work) |
 | | **Tier 4. Flagships** (1) | | | |
-| **1197.** | [Centrally symmetric maximal sections force central symmetry in dimension three](../../results/discrete-geometry-and-tilings/s1046-ryz-maximal-symmetric-sections/PROOF.md) | P45b | ⬜ | [✓](../../review/reports/s1046.md#5-prior-work) |
+| **1208.** | [Centrally symmetric maximal sections force central symmetry in dimension three](../../results/discrete-geometry-and-tilings/s1046-ryz-maximal-symmetric-sections/PROOF.md) | P45b | ⬜ | [✓](../../review/reports/s1046.md#5-prior-work) |
 
 ---
 
