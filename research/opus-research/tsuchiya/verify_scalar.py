@@ -20,7 +20,7 @@ def x_upper(rho):
         if m/math.expm1(m) > R: lo = m
         else: hi = m
     x = arb(hi*(1 + 1e-9))
-    assert yes(phi(x) <= rho)
+    if not yes(phi(x) <= rho): raise ValueError('x_upper: bound not certified')
     return x
 def condA(rho, sig):
     """x_rho <= ln G"""

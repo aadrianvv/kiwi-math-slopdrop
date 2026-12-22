@@ -9,7 +9,7 @@ https://arxiv.org/abs/1501.02138, Conjecture 2.6: for a lattice polytope P in R^
 
 where N_{r,d} = min{ C_{r,i} : ceil((d-1)/2) <= i <= d-2 } and C_{r,i} = [z^r] (z+i)(z+i-1)...(z+i-d+1).
 
-**Verdict: SOLVED (affirmatively), computer-assisted.** The computer part is an exact integer check for d <= 200 and a ball-arithmetic check of
+**Verdict: SOLVED (affirmatively), computer-assisted.** An independent AI referee rederived every step, rechecked condition (T) exactly with separate code and the scalar bounds in a different interval library, and found no gap ([report](../tsuchiya-review/REPORT.md)). No human expert has reviewed it. The computer part is an exact integer check for d <= 200 and a ball-arithmetic check of
 explicit scalar inequalities in finitely many cases (Section 6).
 
 **What is used from Tsuchiya's paper.** The conjecture holds if d-r is even (Theorem 1.5, Corollary 2.5). If d-r is odd it follows from
@@ -18,6 +18,8 @@ explicit scalar inequalities in finitely many cases (Section 6).
 > N_{r,d} = min_{i<t} C_{r,i} = min_{i<t} ( -|C_{r,i}| )   (i >= ceil((d-1)/2) throughout),
 
 by Proposition 2.7, whose proof was rechecked. His computer check for d <= 1000 is not used.
+Proposition 2.7 itself rests on Hibi's inequality and Higashitani's existence theorem, as in Tsuchiya's paper. Tsuchiya already reports a computer verification of the
+conjecture for d <= 1000, so the new content here is d > 1000 (and a proof for d > 200 that does not depend on that computation).
 
 **Theorem.** Let d > 200, 1 <= r <= d-5, d-r odd. Then (T) holds. For 3 <= d <= 200 and every r in 1..d-2 with d-r odd, (T) holds by exact computation.
 For d > 200 the only remaining odd gap is r = d-3, which is Tsuchiya's Theorem 2.1. So Conjecture 2.6 holds for all d >= 3, 1 <= r <= d-2.
@@ -30,7 +32,7 @@ k = d-r (odd, >= 5), rho = r/d, eps = k/d = 1-rho, a = (d+1)/2, h(s) = Gamma(a+s
 ((log h)'' = psi'(a+s)+psi'(a-s)), so h increases on [0,a), and h(s+1)/h(s) = (a+s)/(a-s-1).
 
 A(s) = prod_{|j|<=(d-1)/2, step 1} (s-j), Q = A^{(r)}/r!. Then C_{r,i} = Q(i-(d-1)/2). *Samples* are the points s = i-(d-1)/2, i >= ceil((d-1)/2),
-i.e. s >= 0, s = (d-1)/2 mod 1, s <= a-1. Q has degree k, positive leading coefficient, k real simple zeros, symmetric about 0. As k is odd the zeros in
+i.e. s >= 0, s = (d-1)/2 mod 1, s <= a-1. Q has degree k, positive leading coefficient, k real simple zeros (by Rolle, as A has d real simple zeros), symmetric about 0. As k is odd the zeros in
 [0,inf) are lambda_1 > lambda_2 > ... > lambda_q > lambda_{q+1} = 0, q = (k-1)/2 >= 2. Lobe j is (lambda_{j+1},lambda_j), m_j = max|Q| on it. By Rolle
 lambda_1 < (d-1)/2 = a-1. On each lobe log|Q| is strictly concave, since (log|Q|)'' = -sum 1/(s-lambda)^2 over all zeros.
 
