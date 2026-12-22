@@ -9,13 +9,15 @@ $X_i$ independent and uniform in $K$. The simplex conjecture ([Campi–Colesanti
 (Blaschke) and open for $d\ge3$; see also Rademacher, [arXiv:1008.3944](https://arxiv.org/abs/1008.3944), and
 Ambrus–Böröczky, [arXiv:1005.5024](https://arxiv.org/abs/1005.5024). For $d=3$ the simplex value is $13/720-\pi^2/15015$ (Buchta–Reitzner, J. reine angew. Math. 536 (2001)).
 
-**Verdict: PARTIAL.** The conjecture is *not* proved here, and no counterexample was found. Proved are:
+**Verdict: PARTIAL.** The conjecture is *not* proved here. No counterexample was found. Proved are:
 Theorem A′, an explicit neighbourhood of the tetrahedron in which it is the strict maximiser of $S$; Theorem B, strict local maximality of the cube among
 origin-symmetric bodies for all moments; and Theorem C, a reduction for polytopes with at most six vertices.
 
 **Relation to earlier work.**
  - Theorem A is *not new*: the repository already contains it with the sharp first-order constant (`research/sylvester-sharp-local/PROOF.md`), but without an explicit neighbourhood. It is proved again here, by a similar argument, because the steps are needed with explicit constants for Theorem A′. Lemma 3 below is the sharp inequality (3) of that file with a different proof.
  - For $n=d+1,p=2$ the functional is the isotropic constant. C. Kipp ([arXiv:2411.08722v2](https://arxiv.org/abs/2411.08722), Section 7) stated that it "seems to be unknown whether simplices are actually local maximizers". Theorem A answers this, but so do `research/opus-research/slicing3d/PROOF.md` and, globally, a preprint of 5 October 2026 claiming that simplices maximise the isotropic constant (cited in `research/opus-research/sylvester/PROOF.md`; not checked here). The case $p=2$, $n=d+1$ of Theorem B is also in `slicing3d`.
+
+ - Known classes in $\mathbb R^3$: `research/opus-research/sylvester-uncond/PROOF.md` (internally refereed, no preprint used) proves $S(K)<S(\Delta)$ for every body whose affine symmetry group does not embed in that of a tetrahedron, in particular for all origin-symmetric bodies and all bodies with a rotation of order at least 4. Theorem A′ is complementary: it needs no symmetry but only covers bodies close to a tetrahedron. For $d=3,n=4,p=1$ Theorem B is a different statement from that result: it compares symmetric bodies near the cube with the cube, not with the tetrahedron. In Theorem C that result removes the affine images of the right prism over a regular triangle (rotation of order 3 with an end swap) and every six-vertex polytope with one of the symmetries listed there; polytopes with little symmetry in the two remaining types stay open. None of the results is used below.
 
 **Notation.** $|\cdot|$ is volume. For $n\ge d+1$, $p\ge1$,
 $$Q(K)=Q_{n,p}(K)=\frac{\mathbb E\,|\mathrm{conv}(X_1,\dots,X_n)|^p}{|K|^p},\qquad X_i\ \text{iid uniform in }K .$$
@@ -40,7 +42,7 @@ $Q(K)\le Q([-1,1]^d)-c\,|P\setminus K|/|P|$, where $P$ is a least-volume paralle
 combinatorially equivalent to an octahedron in which none of the three equatorial 4-cycles lies in a plane. Among polytopes with at most five vertices only tetrahedra are maximisers.
 
 **Not claimed.** The two non-tetrahedral cases of Theorem C are *not* excluded (numerically they give smaller values, see STATUS.md). Nothing is said about general bodies far from a simplex. The constants are
-far from optimal. The five-vertex statement is probably known (it follows from the movements of Campi–Colesanti–Gronchi). Priority has not been checked by a specialist.
+far from optimal. The five-vertex statement is probably known (it follows from the movements of Campi–Colesanti–Gronchi). Priority has not been checked by a specialist. No independent referee has read this file.
 
 **Idea.** Put $K$ inside its least circumscribed simplex $T$. The first variation of $Q$ is a sum over facets $F$ of $T$ of
 $-\int_F\varphi\,a$, with $a\ge0$ the depth removed, a *convex* function on $F$ vanishing at the centroid, and $\varphi$ a convex symmetric function on
