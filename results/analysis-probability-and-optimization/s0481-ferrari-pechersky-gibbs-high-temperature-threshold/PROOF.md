@@ -104,3 +104,7 @@ On a fixed such environment inspect in the Gibbs graph only pairs at distance \(
  q_0(r)\exp\{-2\beta h_1(e^{R+\sqrt d}+e^{2\beta h_0+\sqrt d})K\}.
 \]
 This is at least \((1-\eta)q_0(r)\) when \(\beta\) is sufficiently small. Sequential shared uniforms dominate the deleted product template. The same quenched full-measure set works for all these \(\beta\) and every Gibbs state, and the surviving template yields an infinite Gibbs component. This completes Theorem A.
+
+## Reviewed companion from the December campaign
+
+Consequence of K1678 high-temperature/strong-decay package; continuum transience scope only. No independent new ranking. See [monch-sonmez-rousselle-strong-decay-continuum-transience](supporting/monch-sonmez-rousselle-strong-decay-continuum-transience.md).

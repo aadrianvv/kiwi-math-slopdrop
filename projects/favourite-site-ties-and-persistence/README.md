@@ -13,8 +13,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (2) | | | |
-| **459.** | [Favourite-site ties have density zero and top-two local-time gap exponent 1/4](../../results/analysis-probability-and-optimization/s0381-favourite-site-tie-density/PROOF.md) | P40a | ⬜ | [✓](../../review/reports/s0381.md#5-prior-work) |
-| **463.** | [The longest favourite-site duration has the full unit interval as limit set](../../results/analysis-probability-and-optimization/s0394-favourite-site-duration/PROOF.md) | P40b | ⬜ | [✓](../../review/reports/s0394.md#5-prior-work) |
+| **464.** | [Favourite-site ties have density zero and top-two local-time gap exponent 1/4](../../results/analysis-probability-and-optimization/s0381-favourite-site-tie-density/PROOF.md) | P40a | ⬜ | [✓](../../review/reports/s0381.md#5-prior-work) |
+| **468.** | [The longest favourite-site duration has the full unit interval as limit set](../../results/analysis-probability-and-optimization/s0394-favourite-site-duration/PROOF.md) | P40b | ⬜ | [✓](../../review/reports/s0394.md#5-prior-work) |
 
 ---
 

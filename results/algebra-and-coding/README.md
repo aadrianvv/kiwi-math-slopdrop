@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**95 contributions** across all shelves, including 67 standalone results and 11 project chapters.
+**104 contributions** across all shelves, including 73 standalone results and 14 project chapters.
 
 A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
@@ -18,7 +18,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **104.** | [The sandpile group law at the random graph connectivity threshold](../../projects/random-sandpiles-and-smith-laws/p8a-connectivity-window.md) | P8a | ⚙️ | [✓](../../review/reports/r002.md#5-prior-work) |
 | **144.** | [Caviglia–Murai generic relative Tor conjecture](../../results/algebra-and-coding/s0066-caviglia-murai-generic-relative-tor/PROOF.md) | S0066 | ⬜ | [✓](../../review/reports/s0066.md#5-prior-work) |
 | **171.** | [Tropical principal minors: boundary regularization and sharp adjacent-lift obstruction](../../results/algebra-and-coding/s0181-tropical-principal-minor-regularization/PROOF.md) | S0181 | ⬜ | [✓](../../review/reports/s0181.md#5-prior-work) |
-| | **Tier 3. Distinguished results** (45) | | | |
+| | **Tier 3. Distinguished results** (52) | | | |
 | **184.** | [Cameron's noncommuting-pair transitivity classification](../../results/algebra-and-coding/s0084-cameron-noncommuting-pair-transitivity/PROOF.md) | S0084 | ⬜ | [✓](../../review/reports/s0084.md#5-prior-work) |
 | **193.** | [Domokos conjectures and closed-coset Helly structure](../../results/algebra-and-coding/s0088-domokos-closed-coset-helly/PROOF.md) | S0088 | ⬜ | [✓](../../review/reports/s0088.md#5-prior-work) |
 | **198.** | [Anti-Hadamard matrices and consecutive binary determinants at every order](../../results/algebra-and-coding/r210-anti-hadamard-all-orders/PROOF.md) | R210 | ⚙️ | [✓](../../review/reports/r210.md#5-prior-work) |
@@ -34,84 +34,93 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **350.** | [Exact degree of polynomial permutation stability of finitely generated abelian groups](../../results/algebra-and-coding/s0148-becker-mosheiff-abelian-stability-degree/PROOF.md) | S0148 | ⬜ | [✓](../../review/reports/s0148.md#5-prior-work) |
 | **351.** | [Cameron separation number can be polynomially larger than base size](../../results/algebra-and-coding/s0149-cameron-separation-number-base-two/PROOF.md) | S0149 | ⬜ | [✓](../../review/reports/s0149.md#5-prior-work) |
 | **352.** | [Complete classification of Singer absolute-order intervals](../../results/algebra-and-coding/s0150-huang-lewis-reiner-singer-intervals/PROOF.md) | S0150 | ⬜ | [✓](../../review/reports/s0150.md#5-prior-work) |
-| **367.** | [Complete generic exterior Hochster–Laksov ranks in every generating degree](../../results/algebra-and-coding/s0212-froberg-lundqvist-exterior-hochster-laksov/PROOF.md) | S0212 | ⬜ | [✓](../../review/reports/s0212.md#5-prior-work) |
-| **382.** | [Quadratic-Gorenstein quartic constant conjecture is false](../../results/algebra-and-coding/s0217-quadratic-gorenstein-quartic-constant/PROOF.md) | S0217 | 🖥️ | [✓](../../review/reports/s0217.md#5-prior-work) |
-| **421.** | [An Artinian almost complete intersection need not be unimodal](../../results/algebra-and-coding/s0221-artinian-almost-complete-intersection-unimodality/PROOF.md) | S0221 | ⬜ | [✓](../../review/reports/s0221.md#5-prior-work) |
-| **435.** | [Peeva–Stillman Problem 6.4: multigraded toric Betti extremality fails](../../results/algebra-and-coding/s0223-peeva-stillman-toric-betti-extremality/PROOF.md) | S0223 | 🖥️ | [✓](../../review/reports/s0223.md#5-prior-work) |
-| **446.** | [Cameron–Tarzi exact symmetric-cover orders](../../results/algebra-and-coding/s0277-cameron-tarzi-symmetric-cover-minimum/PROOF.md) | S0277 | ⬜ | [✓](../../review/reports/s0277.md#5-prior-work) |
-| **448.** | [The Sylow 2-subgroup of a random bipartite sandpile group](../../projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md) | P8d | ⚙️ | [✓](../../review/reports/r092.md#5-prior-work) |
-| **451.** | [Baumslag’s direct-decomposability problem for finitely generated nilpotent groups](../../results/algebra-and-coding/s0278-baumslag-nilpotent-direct-decomposition/PROOF.md) | S0278 | ⬜ | [✓](../../review/reports/s0278.md#5-prior-work) |
-| **489.** | [Codimension-three weak Lefschetz through socle degree eight](../../results/algebra-and-coding/r514-codimension-three-lefschetz/PROOF.md) | R514 | 🖥️ | [✓](../../review/reports/r514.md#5-prior-work) |
-| **495.** | [Iarrobino–Macias Marques local strong Lefschetz rigidity and Hilbert characterization](../../results/algebra-and-coding/s0298-iarrobino-macias-local-strong-lefschetz/PROOF.md) | S0298 | ⬜ | [✓](../../review/reports/s0298.md#5-prior-work) |
-| **496.** | [Sharp first-centered Lefschetz in positive characteristic](../../results/algebra-and-coding/s0299-first-centered-lefschetz-sharp-characteristic/PROOF.md) | S0299 | ⬜ | [✓](../../review/reports/s0299.md#5-prior-work) |
-| **497.** | [Maximal infinite Betti numbers for points on Clements–Lindström schemes](../../results/algebra-and-coding/s0357-caviglia-sammartano-infinite-betti/PROOF.md) | S0357 | ⚙️ | [✓](../../review/reports/s0357.md#5-prior-work) |
-| **499.** | [Weak Lefschetz in codimension four and socle degree six, and sharp second-map onset](../../results/algebra-and-coding/s0519-abdallah-schenck-socle-six-wlp/PROOF.md) | S0519 | ⬜ | [✓](../../review/reports/s0519.md#5-prior-work) |
-| **500.** | [Random pure O-sequences are not asymptotically unimodal in general](../../results/algebra-and-coding/s0527-random-pure-o-sequence-nonunimodality/PROOF.md) | S0527 | ⬜ | [✓](../../review/reports/s0527.md#5-prior-work) |
-| **501.** | [Weak Lefschetz for four-variable complete intersections with a quadric, and even-socle cubic families](../../results/algebra-and-coding/s0538-four-variable-ci-quadric-wlp/PROOF.md) | S0538 | ⬜ | [✓](../../review/reports/s0538.md#5-prior-work) |
-| **502.** | [Weak Lefschetz for every ternary Gorenstein algebra with a cubic relation](../../results/algebra-and-coding/s0551-ternary-cubic-annihilator-wlp/PROOF.md) | S0551 | ⬜ | [✓](../../review/reports/s0551.md#5-prior-work) |
-| **503.** | [Strong Lefschetz for any ternary Artinian Gorenstein algebra killed by a fourth power of a linear form](../../results/algebra-and-coding/s0552-ternary-fourth-power-annihilator-slp/PROOF.md) | S0552 | ⬜ | [✓](../../review/reports/s0552.md#5-prior-work) |
-| **546.** | [Quartic and quintic Hilbert functions forcing canonical grading over every field](../../results/algebra-and-coding/s0373-masuti-rossi-hilbert-forcing-grading/PROOF.md) | S0373 | ⬜ | [✓](../../review/reports/s0373.md#5-prior-work) |
-| **580.** | [Intrinsic lex Betti comparison over Clements–Lindström rings in arbitrary characteristic](../../results/algebra-and-coding/s0386-intrinsic-lex-betti-all-characteristics/PROOF.md) | S0386 | ⚙️ | [✓](../../review/reports/s0386.md#5-prior-work) |
-| **590.** | [Coprime commutators throughout finite PSL and substantial symplectic families](../../results/algebra-and-coding/s0387-shumyatsky-coprime-commutators-families/PROOF.md) | S0387 | 🖥️ | [✓](../../review/reports/s0387.md#5-prior-work) |
-| **591.** | [Unimodality of type-two pure O-sequences and the sharp type threshold](../../results/algebra-and-coding/r229-pure-o-type-two/PROOF.md) | R229 | ⚙️ | [✓](../../review/reports/r229.md#5-prior-work) |
-| **646.** | [The Interval Conjecture for pure O-sequences fails already in three variables](../../results/algebra-and-coding/s0410-ternary-pure-o-interval-counterexample/PROOF.md) | S0410 | ⚙️ | [✓](../../review/reports/s0410.md#5-prior-work) |
-| **647.** | [Arithmetic criterion for unweighted planar integer path matrices](../../results/algebra-and-coding/s0411-skandera-unweighted-path-matrices/PROOF.md) | S0411 | ⬜ | [✓](../../review/reports/s0411.md#5-prior-work) |
-| **661.** | [Unbounded local Gorenstein components in fixed embedding dimension and low-socle strata](../../results/algebra-and-coding/s0439-local-gorenstein-component-geometry/PROOF.md) | S0439 | ⬜ | [✓](../../review/reports/s0439.md#5-prior-work) |
-| **666.** | [Conca's positive-characteristic Koszul–Betti questions](../../results/algebra-and-coding/s0124-conca-positive-characteristic-koszul-betti/PROOF.md) | S0124 | ⬜ | [✓](../../review/reports/s0124.md#5-prior-work) |
-| **669.** | [Exact parity thresholds for symmetric doubly stochastic Suleimanova spectra](../../results/algebra-and-coding/s0414-gnacik-kania-suleimanova-parity/PROOF.md) | S0414 | ⬜ | [✓](../../review/reports/s0414.md#5-prior-work) |
-| **701.** | [Long finite-chain Macaulay extension over all fields](../../results/algebra-and-coding/s0461-macaulay-long-chain-any-field/PROOF.md) | S0461 | ⬜ | [✓](../../review/reports/s0461.md#5-prior-work) |
-| **716.** | [How many edge additions decorrelate a random sandpile group?](../../projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md) | P8c | ⚙️ | [✓](../../review/reports/r004.md#5-prior-work) |
-| **754.** | [Hertling–Zilke / Saito primitive monodromy: exact four-weight exceptions and pair overlap](../../results/algebra-and-coding/s0482-saito-primitive-monodromy/PROOF.md) | S0482 | ⬜ | [✓](../../review/reports/s0482.md#5-prior-work) |
-| **768.** | [Exact first rank of abelian distortion in Salem mapping tori](../../results/algebra-and-coding/s0483-salem-abelian-distortion-threshold/PROOF.md) | S0483 | ⬜ | [✓](../../review/reports/s0483.md#5-prior-work) |
-| **786.** | [Stiff subgroups and nonshrinking locally compact abelian groups: exact scalar criteria](../../results/algebra-and-coding/s0484-van-douwen-stiff-nonshrinking/PROOF.md) | S0484 | ⬜ | [✓](../../review/reports/s0484.md#5-prior-work) |
-| | **Tier 4. Flagships** (9) | | | |
-| **817.** | [A near-linear determinant bound for Graver elements](../../self-posed/r265-graver-determinant-bound/PROOF.md) | R265 | ⬜ | [✓](../../review/reports/r265.md#5-prior-work) |
-| **825.** | [Connected graph determinants and small adjacency eigenvalues](../../results/algebra-and-coding/r231-connected-graph-determinant-and-small-eigenvalues/PROOF.md) | R231 | ⚙️ | [✓](../../review/reports/r231.md#5-prior-work) |
-| **830.** | [Polynomial threshold weights: leading logarithms and degree increases](../../results/algebra-and-coding/r314-polynomial-threshold-weights/PROOF.md) | R314 | ⚙️ | [✓](../../review/reports/r314.md#5-prior-work) |
-| **843.** | [The residue law for perfect matching counts in random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | [✓](../../review/reports/r047.md#5-prior-work) |
-| **846.** | [The permanent of a random bipartite graph is uniform modulo 3](../../results/algebra-and-coding/wave-10-3-random-bipartite-permanent-mod-3/PROOF.md) | W10.3 | ✅ | [✓](../../review/reports/wave-10-3.md#5-prior-work) |
-| **871.** | [The Stanley depth of the edge ideal of every complete graph](../../results/algebra-and-coding/r269-stanley-depth-two/PROOF.md) | R269 | ⚙️ | [✓](../../review/reports/r269.md#5-prior-work) |
-| **889.** | [Gaussian mixtures for Hamming weights in different affine bases](../../partials/r038-hamming-weights-in-arbitrary-affine-bases/PROOF.md) | R038 | ⬜ | [✓](../../review/reports/r038.md#5-prior-work) |
-| **898.** | [Sharp size bounds for sparse relative expanders over prime fields](../../partials/r064-sparse-relative-expanders/PROOF.md) | R064 | ⬜ | [✓](../../review/reports/r064.md#5-prior-work) |
-| **903.** | [Singhal’s sandpile conjecture for three or more equal parts](../../projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md) | P8e | ⬜ | [✓](../../review/reports/r143.md#5-prior-work) |
+| **363.** | [A quasipolynomial order bound for finite permutation groups of constant fixity](../../results/algebra-and-coding/s0556-cameron-constant-fixity-quasipolynomial-order/PROOF.md) | S0556 | ⬜ | [✓](../../review/reports/s0556.md#5-prior-work) |
+| **369.** | [Complete generic exterior Hochster–Laksov ranks in every generating degree](../../results/algebra-and-coding/s0212-froberg-lundqvist-exterior-hochster-laksov/PROOF.md) | S0212 | ⬜ | [✓](../../review/reports/s0212.md#5-prior-work) |
+| **384.** | [Exact minimum subgroup and extremizers for low-entropy finite-group convolution](../../results/algebra-and-coding/s0584-low-entropy-minimum-subgroup/PROOF.md) | S0584 | ⬜ | [✓](../../review/reports/s0584.md#5-prior-work) |
+| **386.** | [Quadratic-Gorenstein quartic constant conjecture is false](../../results/algebra-and-coding/s0217-quadratic-gorenstein-quartic-constant/PROOF.md) | S0217 | 🖥️ | [✓](../../review/reports/s0217.md#5-prior-work) |
+| **425.** | [An Artinian almost complete intersection need not be unimodal](../../results/algebra-and-coding/s0221-artinian-almost-complete-intersection-unimodality/PROOF.md) | S0221 | ⬜ | [✓](../../review/reports/s0221.md#5-prior-work) |
+| **439.** | [Peeva–Stillman Problem 6.4: multigraded toric Betti extremality fails](../../results/algebra-and-coding/s0223-peeva-stillman-toric-betti-extremality/PROOF.md) | S0223 | 🖥️ | [✓](../../review/reports/s0223.md#5-prior-work) |
+| **450.** | [Cameron–Tarzi exact symmetric-cover orders](../../results/algebra-and-coding/s0277-cameron-tarzi-symmetric-cover-minimum/PROOF.md) | S0277 | ⬜ | [✓](../../review/reports/s0277.md#5-prior-work) |
+| **453.** | [The Sylow 2-subgroup of a random bipartite sandpile group](../../projects/random-sandpiles-and-smith-laws/p8d-bipartite-groups.md) | P8d | ⚙️ | [✓](../../review/reports/r092.md#5-prior-work) |
+| **456.** | [Baumslag’s direct-decomposability problem for finitely generated nilpotent groups](../../results/algebra-and-coding/s0278-baumslag-nilpotent-direct-decomposition/PROOF.md) | S0278 | ⬜ | [✓](../../review/reports/s0278.md#5-prior-work) |
+| **477.** | [Seven generic forms of any one degree in five variables](../../results/algebra-and-coding/s0585-froberg-five-seven-equal/PROOF.md) | S0585 | 🖥️ | [✓](../../review/reports/s0585.md#5-prior-work) |
+| **500.** | [Codimension-three weak Lefschetz through socle degree eight](../../results/algebra-and-coding/r514-codimension-three-lefschetz/PROOF.md) | R514 | 🖥️ | [✓](../../review/reports/r514.md#5-prior-work) |
+| **506.** | [Iarrobino–Macias Marques local strong Lefschetz rigidity and Hilbert characterization](../../results/algebra-and-coding/s0298-iarrobino-macias-local-strong-lefschetz/PROOF.md) | S0298 | ⬜ | [✓](../../review/reports/s0298.md#5-prior-work) |
+| **507.** | [Sharp first-centered Lefschetz in positive characteristic](../../results/algebra-and-coding/s0299-first-centered-lefschetz-sharp-characteristic/PROOF.md) | S0299 | ⬜ | [✓](../../review/reports/s0299.md#5-prior-work) |
+| **508.** | [Maximal infinite Betti numbers for points on Clements–Lindström schemes](../../results/algebra-and-coding/s0357-caviglia-sammartano-infinite-betti/PROOF.md) | S0357 | ⚙️ | [✓](../../review/reports/s0357.md#5-prior-work) |
+| **510.** | [Weak Lefschetz in codimension four and socle degree six, and sharp second-map onset](../../results/algebra-and-coding/s0519-abdallah-schenck-socle-six-wlp/PROOF.md) | S0519 | ⬜ | [✓](../../review/reports/s0519.md#5-prior-work) |
+| **511.** | [Random pure O-sequences are not asymptotically unimodal in general](../../results/algebra-and-coding/s0527-random-pure-o-sequence-nonunimodality/PROOF.md) | S0527 | ⬜ | [✓](../../review/reports/s0527.md#5-prior-work) |
+| **512.** | [Weak Lefschetz for four-variable complete intersections with a quadric, and even-socle cubic families](../../results/algebra-and-coding/s0538-four-variable-ci-quadric-wlp/PROOF.md) | S0538 | ⬜ | [✓](../../review/reports/s0538.md#5-prior-work) |
+| **513.** | [Weak Lefschetz for every ternary Gorenstein algebra with a cubic relation](../../results/algebra-and-coding/s0551-ternary-cubic-annihilator-wlp/PROOF.md) | P41a | ⬜ | [✓](../../review/reports/s0551.md#5-prior-work) |
+| **514.** | [Strong Lefschetz for any ternary Artinian Gorenstein algebra killed by a fourth power of a linear form](../../results/algebra-and-coding/s0552-ternary-fourth-power-annihilator-slp/PROOF.md) | P41b | ⬜ | [✓](../../review/reports/s0552.md#5-prior-work) |
+| **558.** | [Quartic and quintic Hilbert functions forcing canonical grading over every field](../../results/algebra-and-coding/s0373-masuti-rossi-hilbert-forcing-grading/PROOF.md) | S0373 | ⬜ | [✓](../../review/reports/s0373.md#5-prior-work) |
+| **569.** | [Strong Lefschetz for every ternary graded Gorenstein algebra with a quadratic relation](../../results/algebra-and-coding/s0573-ternary-quadratic-relation-slp/PROOF.md) | P41c | ⬜ | [✓](../../review/reports/s0573.md#5-prior-work) |
+| **571.** | [Equal-degree Fröberg with a uniform generator threshold](../../results/algebra-and-coding/s0597-froberg-uniform-generator-threshold/PROOF.md) | S0597 | ⬜ | [✓](../../review/reports/s0597.md#5-prior-work) |
+| **594.** | [Intrinsic lex Betti comparison over Clements–Lindström rings in arbitrary characteristic](../../results/algebra-and-coding/s0386-intrinsic-lex-betti-all-characteristics/PROOF.md) | S0386 | ⚙️ | [✓](../../review/reports/s0386.md#5-prior-work) |
+| **606.** | [Coprime commutators throughout finite PSL and substantial symplectic families](../../results/algebra-and-coding/s0387-shumyatsky-coprime-commutators-families/PROOF.md) | S0387 | 🖥️ | [✓](../../review/reports/s0387.md#5-prior-work) |
+| **607.** | [Unimodality of type-two pure O-sequences and the sharp type threshold](../../results/algebra-and-coding/r229-pure-o-type-two/PROOF.md) | R229 | ⚙️ | [✓](../../review/reports/r229.md#5-prior-work) |
+| **611.** | [Generic failure of weak Lefschetz in the Harima–Migliore–Nagel–Watanabe family](../../results/algebra-and-coding/s0599-hmnw-perazzo-powers-wlp-failure/PROOF.md) | S0599 | ⬜ | [✓](../../review/reports/s0599.md#5-prior-work) |
+| **612.** | [Strong Lefschetz classification of powers of equigenerated monomial complete intersections in every characteristic](../../results/algebra-and-coding/s0614-problem-h-monomial-ci-powers-lefschetz/PROOF.md) | S0614 | ⚙️ | [✓](../../review/reports/s0614.md#5-prior-work) |
+| **666.** | [The Interval Conjecture for pure O-sequences fails already in three variables](../../results/algebra-and-coding/s0410-ternary-pure-o-interval-counterexample/PROOF.md) | S0410 | ⚙️ | [✓](../../review/reports/s0410.md#5-prior-work) |
+| **667.** | [Arithmetic criterion for unweighted planar integer path matrices](../../results/algebra-and-coding/s0411-skandera-unweighted-path-matrices/PROOF.md) | S0411 | ⬜ | [✓](../../review/reports/s0411.md#5-prior-work) |
+| **681.** | [Unbounded local Gorenstein components in fixed embedding dimension and low-socle strata](../../results/algebra-and-coding/s0439-local-gorenstein-component-geometry/PROOF.md) | S0439 | ⬜ | [✓](../../review/reports/s0439.md#5-prior-work) |
+| **686.** | [Conca's positive-characteristic Koszul–Betti questions](../../results/algebra-and-coding/s0124-conca-positive-characteristic-koszul-betti/PROOF.md) | S0124 | ⬜ | [✓](../../review/reports/s0124.md#5-prior-work) |
+| **689.** | [Exact parity thresholds for symmetric doubly stochastic Suleimanova spectra](../../results/algebra-and-coding/s0414-gnacik-kania-suleimanova-parity/PROOF.md) | S0414 | ⬜ | [✓](../../review/reports/s0414.md#5-prior-work) |
+| **722.** | [Long finite-chain Macaulay extension over all fields](../../results/algebra-and-coding/s0461-macaulay-long-chain-any-field/PROOF.md) | S0461 | ⬜ | [✓](../../review/reports/s0461.md#5-prior-work) |
+| **740.** | [How many edge additions decorrelate a random sandpile group?](../../projects/random-sandpiles-and-smith-laws/p8c-edge-additions.md) | P8c | ⚙️ | [✓](../../review/reports/r004.md#5-prior-work) |
+| **780.** | [Hertling–Zilke / Saito primitive monodromy: exact four-weight exceptions and pair overlap](../../results/algebra-and-coding/s0482-saito-primitive-monodromy/PROOF.md) | S0482 | ⬜ | [✓](../../review/reports/s0482.md#5-prior-work) |
+| **799.** | [Exact first rank of abelian distortion in Salem mapping tori](../../results/algebra-and-coding/s0483-salem-abelian-distortion-threshold/PROOF.md) | S0483 | ⬜ | [✓](../../review/reports/s0483.md#5-prior-work) |
+| **833.** | [Stiff subgroups and nonshrinking locally compact abelian groups: exact scalar criteria](../../results/algebra-and-coding/s0484-van-douwen-stiff-nonshrinking/PROOF.md) | S0484 | ⬜ | [✓](../../review/reports/s0484.md#5-prior-work) |
+| | **Tier 4. Flagships** (11) | | | |
+| **843.** | [Generic canonical grading of compressed level algebras: binary, high socle and type two](../../results/algebra-and-coding/s0640-elias-rossi-generic-compressed-level-grading/PROOF.md) | S0640 | ⬜ | [✓](../../review/reports/s0640.md#5-prior-work) |
+| **901.** | [A near-linear determinant bound for Graver elements](../../self-posed/r265-graver-determinant-bound/PROOF.md) | R265 | ⬜ | [✓](../../review/reports/r265.md#5-prior-work) |
+| **909.** | [Connected graph determinants and small adjacency eigenvalues](../../results/algebra-and-coding/r231-connected-graph-determinant-and-small-eigenvalues/PROOF.md) | R231 | ⚙️ | [✓](../../review/reports/r231.md#5-prior-work) |
+| **914.** | [Polynomial threshold weights: leading logarithms and degree increases](../../results/algebra-and-coding/r314-polynomial-threshold-weights/PROOF.md) | R314 | ⚙️ | [✓](../../review/reports/r314.md#5-prior-work) |
+| **927.** | [The residue law for perfect matching counts in random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14a-matching-residues.md) | P14a | ⚙️ | [✓](../../review/reports/r047.md#5-prior-work) |
+| **930.** | [The permanent of a random bipartite graph is uniform modulo 3](../../results/algebra-and-coding/wave-10-3-random-bipartite-permanent-mod-3/PROOF.md) | W10.3 | ✅ | [✓](../../review/reports/wave-10-3.md#5-prior-work) |
+| **955.** | [The Stanley depth of the edge ideal of every complete graph](../../results/algebra-and-coding/r269-stanley-depth-two/PROOF.md) | R269 | ⚙️ | [✓](../../review/reports/r269.md#5-prior-work) |
+| **974.** | [Gaussian mixtures for Hamming weights in different affine bases](../../partials/r038-hamming-weights-in-arbitrary-affine-bases/PROOF.md) | R038 | ⬜ | [✓](../../review/reports/r038.md#5-prior-work) |
+| **978.** | [An explicit half-dimensional Gram approximation with constant 16](../../results/algebra-and-coding/s0634-alon-half-dimensional-gram-constant/PROOF.md) | S0634 | ⬜ | [✓](../../review/reports/s0634.md#5-prior-work) |
+| **984.** | [Sharp size bounds for sparse relative expanders over prime fields](../../partials/r064-sparse-relative-expanders/PROOF.md) | R064 | ⬜ | [✓](../../review/reports/r064.md#5-prior-work) |
+| **989.** | [Singhal’s sandpile conjecture for three or more equal parts](../../projects/random-sandpiles-and-smith-laws/p8e-multipartite-groups.md) | P8e | ⬜ | [✓](../../review/reports/r143.md#5-prior-work) |
 | | **Tier 5. Major advances** (9) | | | |
-| **943.** | [Concise diagonal Kronecker coefficients](../../results/algebra-and-coding/r241-concise-diagonal-kronecker/PROOF.md) | R241 | 🖥️ | [✓](../../review/reports/r241.md#5-prior-work) |
-| **951.** | [Concise Littlewood–Richardson coefficients](../../results/algebra-and-coding/r240-concise-littlewood-richardson/PROOF.md) | R240 | ⚙️ | [✓](../../review/reports/r240.md#5-prior-work) |
-| **953.** | [Sharp expansion bounds for short affine maps on a prime field](../../results/algebra-and-coding/r087-affine-expansion-on-a-prime-field/PROOF.md) | R087 | ⬜ | [✓](../../review/reports/r087.md#5-prior-work) |
-| **961.** | [Equality of binary linear-code weight enumerators is C_=P-complete](../../results/algebra-and-coding/wave-41-8-binary-weight-enumerator-equality/PROOF.md) | W41.8 | 🟡 | [✓](../../review/reports/wave-41-8.md#5-prior-work) |
-| **971.** | [Sharp asymptotics for batch codes with a fixed excess of items](../../results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/PROOF.md) | R100 | ⚙️ | - |
-| **972.** | [Exact onset of root-count stabilization for monic p-adic polynomials](../../results/algebra-and-coding/audit-a3-monic-padic-root-stabilization/PROOF.md) | A.A3 | ✅ | [✓](../../review/reports/audit-a3.md#5-prior-work) |
-| **998.** | [Perfect matching counts modulo eight in random graphs](../../projects/random-matching-counts-modulo-integers/p14b-graph-matchings.md) | P14b | ⚙️ | - |
-| **1003.** | [Panzer’s two identities for Speyer polynomials of graphs](../../projects/speyer-g-polynomial-and-panzer-n2/p2m-panzer-identities.md) | P2m | ⚙️ | - |
-| **1034.** | [Partial draft: The exact three-row Heller constant and eventual quasi-linearity of simple column counts](../../partials/r363-rank-three-modular-column-numbers/PROOF.md) | R363 | 🖥️ | - |
+| **1029.** | [Concise diagonal Kronecker coefficients](../../results/algebra-and-coding/r241-concise-diagonal-kronecker/PROOF.md) | R241 | 🖥️ | [✓](../../review/reports/r241.md#5-prior-work) |
+| **1037.** | [Concise Littlewood–Richardson coefficients](../../results/algebra-and-coding/r240-concise-littlewood-richardson/PROOF.md) | R240 | ⚙️ | [✓](../../review/reports/r240.md#5-prior-work) |
+| **1039.** | [Sharp expansion bounds for short affine maps on a prime field](../../results/algebra-and-coding/r087-affine-expansion-on-a-prime-field/PROOF.md) | R087 | ⬜ | [✓](../../review/reports/r087.md#5-prior-work) |
+| **1047.** | [Equality of binary linear-code weight enumerators is C_=P-complete](../../results/algebra-and-coding/wave-41-8-binary-weight-enumerator-equality/PROOF.md) | W41.8 | 🟡 | [✓](../../review/reports/wave-41-8.md#5-prior-work) |
+| **1057.** | [Sharp asymptotics for batch codes with a fixed excess of items](../../results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/PROOF.md) | R100 | ⚙️ | - |
+| **1058.** | [Exact onset of root-count stabilization for monic p-adic polynomials](../../results/algebra-and-coding/audit-a3-monic-padic-root-stabilization/PROOF.md) | A.A3 | ✅ | [✓](../../review/reports/audit-a3.md#5-prior-work) |
+| **1084.** | [Perfect matching counts modulo eight in random graphs](../../projects/random-matching-counts-modulo-integers/p14b-graph-matchings.md) | P14b | ⚙️ | - |
+| **1089.** | [Panzer’s two identities for Speyer polynomials of graphs](../../projects/speyer-g-polynomial-and-panzer-n2/p2m-panzer-identities.md) | P2m | ⚙️ | - |
+| **1121.** | [Partial draft: The exact three-row Heller constant and eventual quasi-linearity of simple column counts](../../partials/r363-rank-three-modular-column-numbers/PROOF.md) | R363 | 🖥️ | - |
 | | **Tier 6. Strong general results** (10) | | | |
-| **1043.** | [Manin matrix varieties are reducible and not Cohen–Macaulay](../../results/algebra-and-coding/wave-36-1-manin-variety-two-components/PROOF.md) | W36.1 | ⚙️ | [✓](../../review/reports/wave-36-1.md#5-prior-work) |
-| **1064.** | [SOS-hyperbolicity of derivatives of definite symmetric pencils](../../self-posed/r129-directional-hermite-matrices/PROOF.md) | R129 | ⬜ | - |
-| **1069.** | [Strict log-concavity across the seaweed index range for large sizes](../../partials/r148-seaweed-log-concavity/PROOF.md) | R148 | ⚙️ | - |
-| **1081.** | [Exact covering numbers for subspaces meeting a fixed flat](../../partials/r154-covering-subspaces-meeting-a-fixed-flat/PROOF.md) | R154 | ⬜ | - |
-| **1086.** | [A classification and character formula for the anchored factorizations](../../results/algebra-and-coding/wave-60-6-mo228710-anchored-factorizations/PROOF.md) | W60.6 | 🟡 | [✓](../../review/reports/wave-60-6.md#5-prior-work) |
-| **1086.** | [The sharp one-third translate packing bound for solvable groups](../../self-posed/wave-42-1-prescribed-size-solvable-group-tiling/PROOF.md) | W42.1 | ✅ | [✓](../../review/reports/wave-42-1.md#5-prior-work) |
-| **1090.** | [The limiting law of a random binary permanent modulo eight](../../projects/random-matching-counts-modulo-integers/p14c-binary-permanent.md) | P14c | ⬜ | - |
-| **1096.** | [Minimum bases and extremizers for coloopless paving matroids](../../self-posed/wave-49-1-coloopless-paving-extremal-bases/PROOF.md) | W49.1 | ✅ | [✓](../../review/reports/wave-49-1.md#5-prior-work) |
-| **1101.** | [An invertible bipartite graph whose permanent resists one edit](../../results/algebra-and-coding/wave-10-4-dense-permanent-one-edit-counterexample/PROOF.md) | W10.4 | ✅ | [✓](../../review/reports/wave-10-4.md#5-prior-work) |
-| **1107.** | [Partial draft: An initial interval of absolute tournament Pfaffians](../../partials/r349-seidel-tournament-pfaffians/PROOF.md) | R349 | ⚙️ | - |
+| **1130.** | [Manin matrix varieties are reducible and not Cohen–Macaulay](../../results/algebra-and-coding/wave-36-1-manin-variety-two-components/PROOF.md) | W36.1 | ⚙️ | [✓](../../review/reports/wave-36-1.md#5-prior-work) |
+| **1151.** | [SOS-hyperbolicity of derivatives of definite symmetric pencils](../../self-posed/r129-directional-hermite-matrices/PROOF.md) | R129 | ⬜ | - |
+| **1156.** | [Strict log-concavity across the seaweed index range for large sizes](../../partials/r148-seaweed-log-concavity/PROOF.md) | R148 | ⚙️ | - |
+| **1168.** | [Exact covering numbers for subspaces meeting a fixed flat](../../partials/r154-covering-subspaces-meeting-a-fixed-flat/PROOF.md) | R154 | ⬜ | - |
+| **1173.** | [A classification and character formula for the anchored factorizations](../../results/algebra-and-coding/wave-60-6-mo228710-anchored-factorizations/PROOF.md) | W60.6 | 🟡 | [✓](../../review/reports/wave-60-6.md#5-prior-work) |
+| **1173.** | [The sharp one-third translate packing bound for solvable groups](../../self-posed/wave-42-1-prescribed-size-solvable-group-tiling/PROOF.md) | W42.1 | ✅ | [✓](../../review/reports/wave-42-1.md#5-prior-work) |
+| **1177.** | [The limiting law of a random binary permanent modulo eight](../../projects/random-matching-counts-modulo-integers/p14c-binary-permanent.md) | P14c | ⬜ | - |
+| **1183.** | [Minimum bases and extremizers for coloopless paving matroids](../../self-posed/wave-49-1-coloopless-paving-extremal-bases/PROOF.md) | W49.1 | ✅ | [✓](../../review/reports/wave-49-1.md#5-prior-work) |
+| **1188.** | [An invertible bipartite graph whose permanent resists one edit](../../results/algebra-and-coding/wave-10-4-dense-permanent-one-edit-counterexample/PROOF.md) | W10.4 | ✅ | [✓](../../review/reports/wave-10-4.md#5-prior-work) |
+| **1194.** | [Partial draft: An initial interval of absolute tournament Pfaffians](../../partials/r349-seidel-tournament-pfaffians/PROOF.md) | R349 | ⚙️ | - |
 | | **Tier 7. Strong scoped advances** (6) | | | |
-| **1129.** | [A finite commutative medial magma with no large row matching](../../results/algebra-and-coding/wave-38-1-medial-magma-matching-counterexample/PROOF.md) | W38.1 | 🟡 | [✓](../../review/reports/wave-38-1.md#5-prior-work) |
-| **1134.** | [Finite Heisenberg growth polynomials in every dimension](../../results/algebra-and-coding/wave-36-6-finite-heisenberg-spherical-growth/PROOF.md) | W36.6 | ⚙️ | [✓](../../review/reports/wave-36-6.md#5-prior-work) |
-| **1141.** | [Inverse theorem for restricted products in biordered groups](../../self-posed/wave-45-6-biordered-restricted-products/PROOF.md) | W45.6 | ⚙️ | [✓](../../review/reports/wave-45-6.md#5-prior-work) |
-| **1145.** | [Random hypergraph matching counts with growing moduli](../../projects/random-matching-counts-modulo-integers/p14e-growing-moduli.md) | P14e | ⬜ | - |
-| **1146.** | [Matching counts modulo fixed rings in sparser random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14d-sparse-inputs.md) | P14d | ⬜ | - |
-| **1156.** | [Rank-two index coding over every fixed finite field](../../results/algebra-and-coding/wave-3-1-minrank-two-projective-line/PROOF.md) | W3.1 | 🟡 | [✓](../../review/reports/wave-3-1.md#5-prior-work) |
+| **1216.** | [A finite commutative medial magma with no large row matching](../../results/algebra-and-coding/wave-38-1-medial-magma-matching-counterexample/PROOF.md) | W38.1 | 🟡 | [✓](../../review/reports/wave-38-1.md#5-prior-work) |
+| **1221.** | [Finite Heisenberg growth polynomials in every dimension](../../results/algebra-and-coding/wave-36-6-finite-heisenberg-spherical-growth/PROOF.md) | W36.6 | ⚙️ | [✓](../../review/reports/wave-36-6.md#5-prior-work) |
+| **1228.** | [Inverse theorem for restricted products in biordered groups](../../self-posed/wave-45-6-biordered-restricted-products/PROOF.md) | W45.6 | ⚙️ | [✓](../../review/reports/wave-45-6.md#5-prior-work) |
+| **1232.** | [Random hypergraph matching counts with growing moduli](../../projects/random-matching-counts-modulo-integers/p14e-growing-moduli.md) | P14e | ⬜ | - |
+| **1233.** | [Matching counts modulo fixed rings in sparser random hypergraphs](../../projects/random-matching-counts-modulo-integers/p14d-sparse-inputs.md) | P14d | ⬜ | - |
+| **1243.** | [Rank-two index coding over every fixed finite field](../../results/algebra-and-coding/wave-3-1-minrank-two-projective-line/PROOF.md) | W3.1 | 🟡 | [✓](../../review/reports/wave-3-1.md#5-prior-work) |
 | | **Tier 8. Strong specialized results** (2) | | | |
-| **1175.** | [Words without adjacent ones in high-rate Reed–Muller cosets](../../partials/wave-46-2-reed-muller-runlength-high-rate/PROOF.md) | W46.2 | ⬜ | [✓](../../review/reports/wave-46-2.md#5-prior-work) |
-| **1183.** | [Mellit's ULU = NU: an elementary Bruhat-cell count](../../bijections-and-methods/wave-34-2-mellit-ulu-nu/PROOF.md) | W34.2 | ⬜ | [✓](../../review/reports/wave-34-2.md#5-prior-work) |
+| **1262.** | [Words without adjacent ones in high-rate Reed–Muller cosets](../../partials/wave-46-2-reed-muller-runlength-high-rate/PROOF.md) | W46.2 | ⬜ | [✓](../../review/reports/wave-46-2.md#5-prior-work) |
+| **1270.** | [Mellit's ULU = NU: an elementary Bruhat-cell count](../../bijections-and-methods/wave-34-2-mellit-ulu-nu/PROOF.md) | W34.2 | ⬜ | [✓](../../review/reports/wave-34-2.md#5-prior-work) |
 | | **Tier 9. Substantial contributions** (3) | | | |
-| **1216.** | [Xu–Yan Problem 5.8 has a negative answer](../../results/algebra-and-coding/wave-50-3-xu-yan-t-eight-squares/PROOF.md) | W50.3 | 🟢 | [✓](../../review/reports/wave-50-3.md#5-prior-work) |
-| **1234.** | [A p-adic limit for normalized Fourier permanents at prime powers](../../self-posed/wave-48-5-cyclic-fourier-permanent-padic/PROOF.md) | W48.5 | ⚙️ | [✓](../../review/reports/wave-48-5.md#5-prior-work) |
-| **1260.** | [Asymptotics for seaweeds of fixed index or fixed defect](../../partials/r182-seaweed-tails/PROOF.md) | R182 | ⬜ | - |
+| **1303.** | [Xu–Yan Problem 5.8 has a negative answer](../../results/algebra-and-coding/wave-50-3-xu-yan-t-eight-squares/PROOF.md) | W50.3 | 🟢 | [✓](../../review/reports/wave-50-3.md#5-prior-work) |
+| **1321.** | [A p-adic limit for normalized Fourier permanents at prime powers](../../self-posed/wave-48-5-cyclic-fourier-permanent-padic/PROOF.md) | W48.5 | ⚙️ | [✓](../../review/reports/wave-48-5.md#5-prior-work) |
+| **1347.** | [Asymptotics for seaweeds of fixed index or fixed defect](../../partials/r182-seaweed-tails/PROOF.md) | R182 | ⬜ | - |
 | | **Tier 11. Specialized completions and partials** (1) | | | |
-| **1298.** | [Linear modulus error for semimagic permutation length](../../partials/wave-54-1-semimagic-quadratic-modulus-error/PROOF.md) | W54.1 | ⚙️ | [✓](../../review/reports/wave-54-1.md#5-prior-work) |
+| **1385.** | [Linear modulus error for semimagic permutation length](../../partials/wave-54-1-semimagic-quadratic-modulus-error/PROOF.md) | W54.1 | ⚙️ | [✓](../../review/reports/wave-54-1.md#5-prior-work) |
 | | **Tier 12. Focused refinements** (1) | | | |
-| **1330.** | [Exact p-adic image probability under two subgroup constraints](../../results/algebra-and-coding/wave-53-4-sato-haar-matrix-subgroups/PROOF.md) | W53.4 | ⚙️ | [✓](../../review/reports/wave-53-4.md#5-prior-work) |
+| **1417.** | [Exact p-adic image probability under two subgroup constraints](../../results/algebra-and-coding/wave-53-4-sato-haar-matrix-subgroups/PROOF.md) | W53.4 | ⚙️ | [✓](../../review/reports/wave-53-4.md#5-prior-work) |
 | | **Tier 14. Companions and limited advances** (1) | | | |
-| **1384.** | [Integral diagonal forms for powers of the shifted ribbon transition](../../self-posed/wave-39-3-ribbon-transition-integral-powers/PROOF.md) | W39.3 | ⚙️ | [✓](../../review/reports/wave-39-3.md#5-prior-work) |
+| **1471.** | [Integral diagonal forms for powers of the shifted ribbon transition](../../self-posed/wave-39-3-ribbon-transition-integral-powers/PROOF.md) | W39.3 | ⚙️ | [✓](../../review/reports/wave-39-3.md#5-prior-work) |

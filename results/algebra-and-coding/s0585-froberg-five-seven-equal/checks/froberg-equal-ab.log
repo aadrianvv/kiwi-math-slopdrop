@@ -1,0 +1,37 @@
+single 5 24 A 19850 0
+single 8 40 A 131655 0
+single 8 42 B 142177 0
+single 5 23 A 15925 1000
+single 5 22 A 12425 1900
+single 5 25 B 20118 0
+single 5 26 B 24280 850
+single 5 27 B 28340 2250
+single 6 30 A 45080 0
+single 6 29 A 39238 386
+single 6 28 A 32445 2219
+single 6 30 B 37758 0
+single 6 31 B 45829 161
+single 6 32 B 52425 2490
+single 7 34 A 69972 1442
+single 7 33 A 59339 4305
+single 7 36 B 77483 0
+single 7 37 B 89264 1771
+single 7 38 B 99925 5572
+single 8 39 A 115920 3394
+single 8 38 A 100240 7594
+single 8 43 B 157844 5081
+paired 5 25 23 A (40051, 43792)
+paired 5 26 22 A (41105, 46655)
+paired 5 26 24 B (40740, 46620)
+paired 5 27 23 B (42245, 49910)
+paired 6 30 29 A (84704, 93100)
+paired 6 31 28 A (85728, 95900)
+paired 6 31 30 B (83748, 95088)
+paired 6 32 29 B (85197, 98238)
+paired 7 37 36 B (168518, 193928)
+paired 8 41 39 A (264213, 289107)
+paired 8 42 38 A (266923, 296485)
+paired 8 43 41 B (285600, 329280)
+joint 5 27 25 (69592, 83048)
+joint 7 38 35 (235333, 270214)
+A/B OK

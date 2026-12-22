@@ -174,3 +174,7 @@ $$
                   O(n m^d \lambda_*^{2k-1})=o(1)
 $$
 by taking $u$ small enough, using $\lambda_*^2<p$. The same-site bound, Poisson approximation and joint convergence argument are unchanged.
+
+## Reviewed companion from the December campaign
+
+Incumbent R035 already fixed general H OP1 plus stronger Poisson second-order theorem. Retained new elementary proof as alternate and moving subpower OP2 partial extension only; no separate rank. See [okada-planar-translated-boundary-favorite-sites](supporting/okada-planar-translated-boundary-favorite-sites.md); [okada-moving-subpower-boundary-favorites](supporting/okada-moving-subpower-boundary-favorites.md).

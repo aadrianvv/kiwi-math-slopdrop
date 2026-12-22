@@ -297,3 +297,15 @@ These are not new ranked contributions. Sources are linked to the pinned researc
 ## K0416 — support → S0284
 
 [Archived source](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/3354ebe13de0c252aa5e91e571d1fe92b492ba41/research/major-open-problems-2026-12-16/probability/aldous-bandyopadhyay-birth-assassination-calendar-crossover.md). Calendar crossover already ranked with K0553. Reviewed distinct stationary tilted finite-variance endpoint and logarithmic outer/eternal rate companion, Bordenave 2014 stronger exp-service prior; not separate rank. 
+
+## K0604 — upgrade → R035
+
+[Archived source](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/3354ebe13de0c252aa5e91e571d1fe92b492ba41/research/major-open-problems-2026-12-16/probability/okada-planar-translated-boundary-favorite-sites.md). Incumbent R035 already fixed general H OP1 plus stronger Poisson second-order theorem. Retained new elementary proof as alternate and moving subpower OP2 partial extension only; no separate rank. Add moving subpower translated boundary favorite result; power-scale question remains open.
+
+## K1515 — support → S0481
+
+[Archived source](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/3354ebe13de0c252aa5e91e571d1fe92b492ba41/research/major-open-problems-2026-12-16/probability/monch-sonmez-rousselle-strong-decay-continuum-transience.md). Consequence of K1678 high-temperature/strong-decay package; continuum transience scope only. No independent new ranking. 
+
+## K1026 — exclude
+
+[Archived source](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/3354ebe13de0c252aa5e91e571d1fe92b492ba41/research/major-open-problems-2026-12-16/thomas/csp-equality-slots.md). Lead explicitly credits Bodor 2021 thesis Theorem 5.0.1 on all countable omega-categorical monadically stable structures, which contains finite-slot wreath structure and its reducts. Independent proof only, no novelty. Source remains archival support, no ranked closure.

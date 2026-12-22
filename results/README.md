@@ -4,11 +4,11 @@ The counts below cover standalone results. Each field index also lists work on t
 
 | Field | Standalone results | All contributions |
 |---|---:|---:|
-| [Permutations, Words & Enumeration](enumerative-combinatorics/README.md) | 77 | 110 |
+| [Permutations, Words & Enumeration](enumerative-combinatorics/README.md) | 78 | 111 |
 | [Graphs, Algorithms & Games](graphs-and-algorithms/README.md) | 114 | 167 |
-| [Discrete Geometry & Tilings](discrete-geometry-and-tilings/README.md) | 179 | 246 |
-| [Posets, Set Systems & Topology](posets-and-topology/README.md) | 55 | 105 |
-| [Number Theory & Additive Combinatorics](number-theory-and-additive/README.md) | 71 | 121 |
-| [Algebra & Coding](algebra-and-coding/README.md) | 67 | 95 |
-| [Analysis, Probability & Optimization](analysis-probability-and-optimization/README.md) | 458 | 542 |
-| **Total** | 1021 | 1386 |
+| [Discrete Geometry & Tilings](discrete-geometry-and-tilings/README.md) | 194 | 261 |
+| [Posets, Set Systems & Topology](posets-and-topology/README.md) | 61 | 111 |
+| [Number Theory & Additive Combinatorics](number-theory-and-additive/README.md) | 72 | 122 |
+| [Algebra & Coding](algebra-and-coding/README.md) | 73 | 104 |
+| [Analysis, Probability & Optimization](analysis-probability-and-optimization/README.md) | 511 | 597 |
+| **Total** | 1103 | 1473 |

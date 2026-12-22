@@ -21,3 +21,8 @@ S0403	P39	results/analysis-probability-and-optimization/s0403-two-parameter-walk
 S0392	P39	results/analysis-probability-and-optimization/s0392-two-parameter-walk-zero-counts/PROOF.md
 S0381	P40	results/analysis-probability-and-optimization/s0381-favourite-site-tie-density/PROOF.md
 S0394	P40	results/analysis-probability-and-optimization/s0394-favourite-site-duration/PROOF.md
+S0551	P41	results/algebra-and-coding/s0551-ternary-cubic-annihilator-wlp/PROOF.md
+S0552	P41	results/algebra-and-coding/s0552-ternary-fourth-power-annihilator-slp/PROOF.md
+S0573	P41	results/algebra-and-coding/s0573-ternary-quadratic-relation-slp/PROOF.md
+S0550	P42	results/analysis-probability-and-optimization/s0550-feldheim-feldheim-mukherjee-strict-ball-exponent/PROOF.md
+S0572	P42	results/analysis-probability-and-optimization/s0572-ffm-one-sided-strict-persistence/PROOF.md

@@ -14,8 +14,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (3) | | | |
 | **326.** | [Brownian-sheet antidiagonal local time and parity-split Cox limits](../../results/analysis-probability-and-optimization/s0330-antidiagonal-local-time/PROOF.md) | P39a | ⬜ | [✓](../../review/reports/s0330.md#5-prior-work) |
-| **461.** | [Both twin-zero counts have exact Brownian-sheet scaling limits](../../results/analysis-probability-and-optimization/s0392-two-parameter-walk-zero-counts/PROOF.md) | P39c | ⬜ | [✓](../../review/reports/s0392.md#5-prior-work) |
-| **488.** | [Zeros and ones of a two-parameter walk: a noncancelling Brownian-sheet limit](../../results/analysis-probability-and-optimization/s0403-two-parameter-walk-zero-counts/PROOF.md) | P39b | ⬜ | [✓](../../review/reports/s0403.md#5-prior-work) |
+| **466.** | [Both twin-zero counts have exact Brownian-sheet scaling limits](../../results/analysis-probability-and-optimization/s0392-two-parameter-walk-zero-counts/PROOF.md) | P39c | ⬜ | [✓](../../review/reports/s0392.md#5-prior-work) |
+| **498.** | [Zeros and ones of a two-parameter walk: a noncancelling Brownian-sheet limit](../../results/analysis-probability-and-optimization/s0403-two-parameter-walk-zero-counts/PROOF.md) | P39b | ⬜ | [✓](../../review/reports/s0403.md#5-prior-work) |
 
 ---
 
