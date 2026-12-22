@@ -1,0 +1,9 @@
+T1 identity (3), generic Y and Phi, n=2,3: True True
+T2 rel. error of DY formula 5.3e-44; of trace formula 2.6e-12; max eig of (P_jl^2) 1.000000 (<=1); max tr/(36<v,Y>) 0.2365 (<=1)
+T3 relative errors of the two integrated identities at delta=0:
+   random hexagon         1.6e-11 8.7e-16
+   random 5 strips n=2    6.0e-11 2.1e-16
+   n=3, 5 strips          1.2e-11 1.8e-13
+T4 minimum over v of 36 Var/q (must be >= 1):
+   square, widths 1 and 1/0.001                     44.6662  (coarser rule   44.6662)
+   square, widths 1 and 1/0.1                       44.6662  (coarser rule   44.6662)

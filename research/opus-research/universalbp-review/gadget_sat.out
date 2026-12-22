@@ -1,0 +1,35 @@
+--- full gadget (7 repeats, 3 copies), all hosts
+u= [0, 1] {} n= 87 negation UNSAT 0.3s
+u= [0, 1, 2, 1] {} n= 172 negation UNSAT 4.1s
+--- positive controls: these negations must be SAT, and each witness host is re-checked
+u= [0, 1, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 2, 1] {'R': 1, 'forbid': ('fwd',)} n= 89 negation SAT 0.6s
+u= [0, 1, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 2, 1] {'R': 1, 'forbid': ('rev',)} n= 89 negation SAT 0.5s
+u= [0, 1, 2, 3, 2, 1] {'R': 3, 'copies': 1} n= 41 negation SAT 0.1s
+   one copy of u is not enough; witness host [7, 8, 5, 5, 6, 5, 6, 5, 6, 6, 7, 6, 7, 6, 7, 5, 6, 5, 6, 5, 6, 4, 5, 4, 5, 4, 5, 3, 4, 1, 2, 1, 2, 1, 2, 2, 3, 2, 3, 2, 0]
+u= [0, 1, 2, 3, 4, 3, 2, 1] {'R': 3, 'copies': 1} n= 54 negation SAT 0.2s
+   one copy of u is not enough; witness host [5, 5, 6, 5, 6, 5, 6, 6, 7, 6, 7, 6, 7, 7, 9, 8, 7, 8, 7, 8, 6, 7, 6, 7, 6, 7, 5, 6, 5, 6, 5, 6, 4, 5, 4, 5, 4, 5, 3, 4, 5, 6, 1, 2, 1, 2, 1, 2, 2, 3, 2, 3, 2, 0]
+--- all walks with h=4, 3 repeats (implies 7 repeats), all hosts
+u= [0, 1, 2, 1] {'R': 3} n= 76 negation UNSAT 0.3s
+u= [0, 1, 0, 1] {'R': 3} n= 75 negation UNSAT 0.2s
+--- all walks with h=6, 3 repeats (implies 7 repeats), all hosts
+u= [0, 1, 2, 3, 2, 1] {'R': 3} n= 113 negation UNSAT 1.4s
+u= [0, 1, 2, 1, 2, 1] {'R': 3} n= 112 negation UNSAT 1.5s
+u= [0, 1, 2, 1, 0, 1] {'R': 3} n= 112 negation UNSAT 1.3s
+u= [0, 1, 0, 1, 2, 1] {'R': 3} n= 112 negation UNSAT 1.5s
+u= [0, 1, 0, 1, 0, 1] {'R': 3} n= 111 negation UNSAT 1.2s
+--- all walks with h=8, 3 repeats (implies 7 repeats), all hosts
+u= [0, 1, 2, 3, 4, 3, 2, 1] {'R': 3} n= 150 negation UNSAT 4.1s
+u= [0, 1, 2, 3, 2, 3, 2, 1] {'R': 3} n= 149 negation UNSAT 3.2s
+u= [0, 1, 2, 3, 2, 1, 2, 1] {'R': 3} n= 149 negation UNSAT 4.4s
+u= [0, 1, 2, 3, 2, 1, 0, 1] {'R': 3} n= 149 negation UNSAT 5.3s
+u= [0, 1, 2, 1, 2, 3, 2, 1] {'R': 3} n= 149 negation UNSAT 5.8s
+u= [0, 1, 2, 1, 2, 1, 2, 1] {'R': 3} n= 148 negation UNSAT 5.6s
+u= [0, 1, 2, 1, 2, 1, 0, 1] {'R': 3} n= 148 negation UNSAT 4.9s
+u= [0, 1, 2, 1, 0, 1, 2, 1] {'R': 3} n= 148 negation UNSAT 5.2s
+u= [0, 1, 2, 1, 0, 1, 0, 1] {'R': 3} n= 148 negation UNSAT 4.1s
+u= [0, 1, 0, 1, 2, 3, 2, 1] {'R': 3} n= 149 negation UNSAT 5.0s
+u= [0, 1, 0, 1, 2, 1, 2, 1] {'R': 3} n= 148 negation UNSAT 5.4s
+u= [0, 1, 0, 1, 2, 1, 0, 1] {'R': 3} n= 148 negation UNSAT 5.3s
+u= [0, 1, 0, 1, 0, 1, 2, 1] {'R': 3} n= 148 negation UNSAT 5.0s
+u= [0, 1, 0, 1, 0, 1, 0, 1] {'R': 3} n= 147 negation UNSAT 4.0s
+ALL EXPECTED

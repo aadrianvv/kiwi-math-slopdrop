@@ -18,6 +18,11 @@ AI-generated research drafts. None has been peer reviewed. Each folder holds a
 | [ellipse6](ellipse6/PROOF.md) | Smallest convex geometry that planar ellipses cannot represent (cardinality half of Question 1 of Adaricheva et al.) | Proposed full proof that the answer is seven. Computer-assisted, with an exact certificate for all 199,572 six-point geometries. Independent internal review in progress. |
 | [meyer](meyer/PROOF.md) | Meyer's Problem 2 (AIM 2013): best ratio between a projection and a central section | Proposed full proof that the order is √n in every dimension, up to absolute constants. Independent internal review in progress. The printed wording of the problem still has to be compared. |
 | [hurwitz](hurwitz/STATUS.md) | Coulter–Do–Moskovsky Conjectures 3.13–3.14 on deformed monotone Hurwitz numbers | Partial. Interlacing proved for genus zero with three parts, relying on a formula of Zuo and Luo (arXiv:2612.31266, December 2026). Both conjectures are open in general. |
+| [cssd](cssd/STATUS.md) | Codenotti–Santos–Schymura Conjecture D on covering radii | In progress. Partial claims in the notes have not been checked yet. |
+| [disk](disk/STATUS.md) | Girard–Plagne conjecture for the planar disk | In progress. Notes not checked yet. |
+| [grid](grid/STATUS.md) | Colouring the n × n grid with no 2 × 2 subgrid having both diagonals constant (MathOverflow 491045) | In progress. Notes not checked yet. |
+| [pachtardos](pachtardos/STATUS.md) | Pach–Tardos Conjecture 3 on cross-intersecting families of vectors | In progress. Partial claims in the notes have not been checked yet. |
+| [zieglermobius](zieglermobius/STATUS.md) | Ziegler's Möbius function conjecture for lattices of length four | In progress. |
 
 ## Credits: what is not ours
 

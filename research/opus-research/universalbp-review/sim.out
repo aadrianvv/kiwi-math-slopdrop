@@ -1,0 +1,35 @@
+scales=1 N=2000000 A=3 m=275 l'=10 |u'|=6214 h'=12833 kappa'=0.02679 bound kappa'h'l'=3438
+  host 0: finite 164 infinite 36  min usage 2.796e+04  usage/bound 8.13  usage/(h'l') 0.218
+  host 1: finite 170 infinite 30  min usage 2.796e+04  usage/bound 8.13  usage/(h'l') 0.218
+  host 2: finite 171 infinite 29  min usage 5.496e+04  usage/bound 15.99  usage/(h'l') 0.428
+  host 3: finite 112 infinite 88  min usage 5.615e+04  usage/bound 16.33  usage/(h'l') 0.438
+  host 4: finite 111 infinite 89  min usage 5.616e+04  usage/bound 16.34  usage/(h'l') 0.438
+  host 5: finite 175 infinite 25  min usage 1.207e+05  usage/bound 35.12  usage/(h'l') 0.941
+  host 6: finite 172 infinite 28  min usage 8.084e+04  usage/bound 23.52  usage/(h'l') 0.630
+  host 7: finite 141 infinite 59  min usage 6214  usage/bound 1.81  usage/(h'l') 0.048
+  BOUND HELD IN EVERY SAMPLE FOR HOSTS 0-6
+scales=1 N=60000000 A=10 m=3722 l'=31 |u'|=686206 h'=958787 kappa'=0.15057 bound kappa'h'l'=4.475e+06
+  host 0: finite 174 infinite 26  min usage 1.029e+07  usage/bound 2.30  usage/(h'l') 0.346
+  host 1: finite 171 infinite 29  min usage 1.029e+07  usage/bound 2.30  usage/(h'l') 0.346
+  host 2: finite 169 infinite 31  min usage 2.053e+07  usage/bound 4.59  usage/(h'l') 0.691
+  host 3: finite 86 infinite 114  min usage 2.224e+07  usage/bound 4.97  usage/(h'l') 0.748
+  host 4: finite 86 infinite 114  min usage 2.224e+07  usage/bound 4.97  usage/(h'l') 0.748
+  host 5: finite 107 infinite 93  min usage 3.856e+07  usage/bound 8.62  usage/(h'l') 1.297
+  host 6: finite 96 infinite 104  min usage 4.091e+07  usage/bound 9.14  usage/(h'l') 1.376
+  host 7: finite 143 infinite 57  min usage 6.862e+05  usage/bound 0.15  usage/(h'l') 0.023
+     (host 7 is packed with the chosen walk itself: violation EXPECTED, negative control)
+  BOUND HELD IN EVERY SAMPLE FOR HOSTS 0-6
+scales=2 N=440000000 A=3 m=376 l'=42 |u'|=6270458 h'=30461013 kappa'=0.00166 bound kappa'h'l'=2.118e+06
+  host 0: finite 10 infinite 2  min usage 1.317e+08  usage/bound 62.16  usage/(h'l') 0.103
+  host 1: finite 10 infinite 2  min usage 1.285e+08  usage/bound 60.68  usage/(h'l') 0.100
+  host 2: finite 9 infinite 3  min usage 2.571e+08  usage/bound 121.37  usage/(h'l') 0.201
+  host 3: finite 0 infinite 12  min usage 0  usage/bound 0.00  usage/(h'l') 0.000
+  host 4: finite 5 infinite 7  min usage 2.099e+08  usage/bound 99.08  usage/(h'l') 0.164
+  host 5: finite 7 infinite 5  min usage 2.659e+08  usage/bound 125.52  usage/(h'l') 0.208
+  host 6: finite 0 infinite 12  min usage 0  usage/bound 0.00  usage/(h'l') 0.000
+  host 7: finite 7 infinite 5  min usage 6.27e+06  usage/bound 2.96  usage/(h'l') 0.005
+  BOUND HELD IN EVERY SAMPLE FOR HOSTS 0-6
+
+real	4m0.368s
+user	1m54.364s
+sys	0m2.003s

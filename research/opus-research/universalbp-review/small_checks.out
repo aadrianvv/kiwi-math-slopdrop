@@ -1,0 +1,18 @@
+n=1  bipartite permutation graphs (from 321-avoiders) = 1 = graphs of words with floor(n/2)+1 letters; reversal ok
+n=2  bipartite permutation graphs (from 321-avoiders) = 2 = graphs of words with floor(n/2)+1 letters; reversal ok
+n=3  bipartite permutation graphs (from 321-avoiders) = 3 = graphs of words with floor(n/2)+1 letters; reversal ok
+n=4  bipartite permutation graphs (from 321-avoiders) = 7 = graphs of words with floor(n/2)+1 letters; reversal ok
+n=5  bipartite permutation graphs (from 321-avoiders) = 13 = graphs of words with floor(n/2)+1 letters; reversal ok
+n=6  bipartite permutation graphs (from 321-avoiders) = 34 = graphs of words with floor(n/2)+1 letters; reversal ok
+n=7  bipartite permutation graphs (from 321-avoiders) = 81 = graphs of words with floor(n/2)+1 letters; reversal ok
+Lemma 2.3 up step: surviving (type, offset change, a before a' forced): [('+', 0, True), ('+', 2, False)]
+Lemma 2.3 down step: surviving (type, offset change, a before a' forced): [('+', 0, True), ('+', 2, False)]
+window geometry and class count: ok
+Claim 2 exact on 4000 (host,time,class) triples, equality in 0; Claim 1 on 391 finite cases; walks join correctly
+D = 2*e**4 + 15*e**3 + 21*e**2 + 9*e + 1
+(1-11e)D = -22*e**5 - 163*e**4 - 216*e**3 - 78*e**2 - 2*e + 1
+(7) at C: ratios >=1 and differences >=0: ['15.444459', '50654.161', '9999979.5', '9999884.1']
+ln n = 1.0e+7 steps 1 final kappa 0.33333303 ln(n^2/(h*l)) <= 126.29782
+ln n = 1.0e+9 steps 1 final kappa 0.33333333 ln(n^2/(h*l)) <= 155.43673
+ln n = 9.2004e+868588 steps 2 final kappa 0.33333303 ln(n^2/(h*l)) <= 127.45266
+ln n = 1.55e+43429448 steps 2 final kappa 0.33333333 ln(n^2/(h*l)) <= 152.17821
