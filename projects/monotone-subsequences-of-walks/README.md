@@ -19,8 +19,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 2. Landmark results** (1) | | | |
 | **123.** | [Endpoint and moving-bias laws for recursive separable increasing subsequences](../../projects/monotone-subsequences-of-walks/r568-recursive-separable-bias/RARE-POSITIVE.md) | P5h | ⬜ | [✓](../../review/reports/r568.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (3) | | | |
-| **369.** | [Three continuous walks contradict Mendonça’s subsequence prediction](../../projects/monotone-subsequences-of-walks/p5b-continuous-increments.md) | P5b | ✅ | [✓](../../review/reports/r010.md#5-prior-work) |
-| **482.** | [A subsequence limit law for recursive separable permutations](../../projects/monotone-subsequences-of-walks/p5g-separable-permutations.md) | P5g | ⬜ | [✓](../../review/reports/r013.md#5-prior-work) |
-| **514.** | [Increasing subsequence growth in the Pemantle–Peres walk](../../projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) | P5f | 🖥️ | [✓](../../review/reports/r056.md#5-prior-work) |
+| **413.** | [Three continuous walks contradict Mendonça’s subsequence prediction](../../projects/monotone-subsequences-of-walks/p5b-continuous-increments.md) | P5b | ✅ | [✓](../../review/reports/r010.md#5-prior-work) |
+| **556.** | [A subsequence limit law for recursive separable permutations](../../projects/monotone-subsequences-of-walks/p5g-separable-permutations.md) | P5g | ⬜ | [✓](../../review/reports/r013.md#5-prior-work) |
+| **601.** | [Increasing subsequence growth in the Pemantle–Peres walk](../../projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) | P5f | 🖥️ | [✓](../../review/reports/r056.md#5-prior-work) |
 | | **Tier 4. Flagships** (1) | | | |
-| **632.** | [Oscillating exponents for increasing subsequences of random walks](../../projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md) | P5c | ⬜ | [✓](../../review/reports/r098.md#5-prior-work) |
+| **720.** | [Oscillating exponents for increasing subsequences of random walks](../../projects/monotone-subsequences-of-walks/p5c-oscillating-exponents.md) | P5c | ⬜ | [✓](../../review/reports/r098.md#5-prior-work) |

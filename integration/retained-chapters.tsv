@@ -13,3 +13,6 @@ S0085	P36	results/analysis-probability-and-optimization/s0085-cantor-coding-harm
 S0152	P36	results/analysis-probability-and-optimization/s0152-benjamini-peres-coding-base-dimension/PROOF.md
 S0216	P37	results/discrete-geometry-and-tilings/s0216-vershik-fundamental-polytope-types/PROOF.md
 S0224	P37	results/discrete-geometry-and-tilings/s0224-santos-simplex-product-growth/PROOF.md
+S0306	P21	results/posets-and-topology/s0306-pouzet-independent-coherent-wqo-orders/PROOF.md
+S0342	P38	results/analysis-probability-and-optimization/s0342-deijfen-exact-growth-speed/PROOF.md
+S0343	P38	results/analysis-probability-and-optimization/s0343-boolean-first-passage-tail-phase/PROOF.md

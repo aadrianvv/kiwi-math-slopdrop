@@ -89,3 +89,7 @@ S0091	⚙️	results/algebra-and-coding/s0091-holleben-nicklasson-gorenstein-rol
 S0123	🖥️	results/posets-and-topology/s0123-stanley-coxeter-bruhat-symmetric-chains/stanley-strong-bruhat-symmetric-chains-root-orbit-replay.js	Exact source verifier replayed; see report for role.
 S0217	🖥️	results/algebra-and-coding/s0217-quadratic-gorenstein-quartic-constant/ilardi-quartic-four-color-tensor-replay.js	Exact source verifier replayed; see report for role.
 S0223	🖥️	results/algebra-and-coding/s0223-peeva-stillman-toric-betti-extremality/peeva-stillman-toric-betti-sharp-bottom-ideal-replay.js | results/algebra-and-coding/s0223-peeva-stillman-toric-betti-extremality/peeva-stillman-toric-minimal-betti-counterexample-replay.js	Exact source verifier replayed; see report for role.
+S0309	🖥️	results/analysis-probability-and-optimization/s0309-quantum-graph-nodal-surplus-counterexample/variance-enclosure.js	Replayed manuscript-derived numerical certificate.
+S0324	⚙️	results/number-theory-and-additive/s0324-cameron-oligomorphic-derangement-law/lognormal-certificate.py	Replayed manuscript-derived numerical certificate.
+S0327	⚙️	results/analysis-probability-and-optimization/s0327-bgs-logarithmic-szego/determinant-check.py	Supplementary exact finite determinants using SymPy; not proof of the general theorem.
+S0357	⚙️	results/algebra-and-coding/s0357-caviglia-sammartano-infinite-betti/caviglia-sammartano-infinite-check.js	Replayed manuscript-derived numerical certificate.

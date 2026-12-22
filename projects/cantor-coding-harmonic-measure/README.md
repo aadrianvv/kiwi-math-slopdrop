@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**Project rank 28** — 2 chapters.
+**Project rank 29** — 2 chapters.
 
 Question 1 concerns singularity and its all-base dimension-drop refinement on balanced two-branch Cantor sets. Question 2 instead asks whether positivity of harmonic dimension is intrinsic to the compact set; the separate compact-set construction answers negatively. Shared coding-tree methods do not justify counting the Q1 extension again.
 
@@ -13,8 +13,8 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 3. Distinguished results** (2) | | | |
-| **186.** | [Benjamini–Peres: binary and ternary Cantor harmonic measures are singular](../../results/analysis-probability-and-optimization/s0085-cantor-coding-harmonic-singularity/PROOF.md) | P36a | ⬜ | [✓](../../review/reports/s0085.md#5-prior-work) |
-| **323.** | [Benjamini–Peres Question 2: coding base can change zero to positive harmonic dimension](../../results/analysis-probability-and-optimization/s0152-benjamini-peres-coding-base-dimension/PROOF.md) | P36b | ⬜ | [✓](../../review/reports/s0152.md#5-prior-work) |
+| **187.** | [Benjamini–Peres: binary and ternary Cantor harmonic measures are singular](../../results/analysis-probability-and-optimization/s0085-cantor-coding-harmonic-singularity/PROOF.md) | P36a | ⬜ | [✓](../../review/reports/s0085.md#5-prior-work) |
+| **343.** | [Benjamini–Peres Question 2: coding base can change zero to positive harmonic dimension](../../results/analysis-probability-and-optimization/s0152-benjamini-peres-coding-base-dimension/PROOF.md) | P36b | ⬜ | [✓](../../review/reports/s0152.md#5-prior-work) |
 
 ---
 

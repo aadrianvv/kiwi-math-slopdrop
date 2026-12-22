@@ -111,3 +111,7 @@ exit	script	seconds	last_line
 0	results/algebra-and-coding/s0217-quadratic-gorenstein-quartic-constant/ilardi-quartic-four-color-tensor-replay.js	0.9	{ rows: 2646, cols: 2401, rank: 2401 }
 0	results/algebra-and-coding/s0223-peeva-stillman-toric-betti-extremality/peeva-stillman-toric-betti-sharp-bottom-ideal-replay.js	0.1	}
 0	results/algebra-and-coding/s0223-peeva-stillman-toric-betti-extremality/peeva-stillman-toric-minimal-betti-counterexample-replay.js	0.1	}
+0	results/analysis-probability-and-optimization/s0309-quantum-graph-nodal-surplus-counterexample/variance-enclosure.js	0.4	[[0.3730781272903399,0.40949023691320846],[0.21969645350289319,0.3363764728456241]]
+0	results/number-theory-and-additive/s0324-cameron-oligomorphic-derangement-law/lognormal-certificate.py	0.3	Passed exact checks
+0	results/analysis-probability-and-optimization/s0327-bgs-logarithmic-szego/determinant-check.py	0.4	Exact determinant checks passed
+0	results/algebra-and-coding/s0357-caviglia-sammartano-infinite-betti/caviglia-sammartano-infinite-check.js	0.9	]
