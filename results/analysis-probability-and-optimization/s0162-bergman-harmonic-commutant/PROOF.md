@@ -107,7 +107,7 @@ For completeness, the weak gluing of the bounded even extension has no new weigh
   =y\delta\Delta\psi-4(\alpha+1)y(x\partial_x+y\partial_y)\psi
          +2(\alpha+1)\partial_y\psi-4(\alpha+1)^2y\psi .
 \]
-Keep a fixed rim cutoff first. Only odd \(\psi\) contributes, and the diameter-cutoff errors have size \(O(\epsilon)\) on \(y=O(\epsilon)\) by \(\psi=O(y)\) and the leading factor \(y\). For the rim cutoff \(\chi_\epsilon(\delta)\) used in the continuous-symbol paper, the part of \(w[Q_\alpha^*,\chi_\epsilon]\psi\) multiplying \(\psi\) is
+Keep a fixed rim cutoff first. Only odd \(\psi\) contributes, and the diameter-cutoff errors have pointwise size \(O(1)\) on \(y=O(\epsilon)\), so their integrated size is \(O(\epsilon)\) by \(\psi=O(y)\) and the leading factor \(y\). For the rim cutoff \(\chi_\epsilon(\delta)\) used in the continuous-symbol paper, the part of \(w[Q_\alpha^*,\chi_\epsilon]\psi\) multiplying \(\psi\) is
 \[
  4y\big[R(\delta^{\alpha+1}\chi_\epsilon')'
                  -(\alpha+2)\delta^{\alpha+1}\chi_\epsilon'\big]\psi .
