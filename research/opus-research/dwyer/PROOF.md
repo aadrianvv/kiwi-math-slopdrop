@@ -256,3 +256,37 @@ The lower bound HV/(d+1) is attained in the limit (caps at a corner), so the rat
 **Not accessible, and should be looked at before any claim of priority.** R. A. Dwyer, *The expected number of k-faces of a Voronoi diagram*, Comput. Math. Appl. 26(5) (1993), 13–21 (also NCSU report TR-93-01). Both copies were blocked for automated access. Two papers indicate that it treats the unit ball: Erickson, arXiv:cs/0110030, p. 2, and Devillers–Glisse–Goaoc, Section 4. But Devillers' encyclopedia article "Delaunay Triangulation and Randomized Constructions" cites it for size Θ(n) for uniform points "in a compact convex of fixed volume, … with a constant exponential in d". The 2005 paper above, written later, still calls the linear bound for convex domains unproved, but its reference list contains only Dwyer's 1991 paper.
 
 **Searches made.** Web searches (including "2026" and hexagonmath.org), the arXiv API, Zenodo, OpenAlex (all titles citing the 1991 and 1993 papers), Crossref, zbMATH Open, Semantic Scholar.
+
+---
+
+## Remarks added after the review
+
+An independent AI referee rederived every step from (1.1) to Lemma 6, with all constants and exponents, and found no
+gap ([report](../dwyer-review/REPORT.md)). Verdict: **(a) the leading term ES_n ~ C_d n for every convex body, d ≥ 2
+(the conjecture), (b) the error term O(n^{1−1/d} log n), (c) the k-face statement and (d) the transfer between Poisson
+input and fixed n are correct.** This is not human peer review. The following is part of this document and corrects
+Section 9.
+
+1. **Priority is open; make no novelty claim.** R. A. Dwyer, *The expected number of k-faces of a Voronoi diagram*,
+   Comput. Math. Appl. 26(5) (1993), **13–19** (not 13–21), remains unread: the publisher's page, the NCSU repository
+   copy and CiteSeerX all refused automated access (the coordinating session tried once more and was blocked as well).
+   Section 9 understates the concern. Devillers, Glisse and Goaoc (INRIA RR-8168, p. 4) state their k-face bound for "a
+   smooth convex body in R^d" and say it is weaker than the earlier bound proven by Dwyer, citing the 1993 paper; they
+   are **not** evidence that the 1993 paper treats only the unit ball. O. Devillers's encyclopedia article cites the
+   same paper for "a compact convex". On the other side, J. Erickson describes it as treating the unit ball, and
+   Bienkowski et al. (2005) call the convex case unproved, citing only Dwyer 1991. A. Affentranger, "Random spheres in
+   a convex body" (1990), cited there, is also unread. Until someone reads the 1993 paper this is "a proof", not "the
+   first proof".
+2. **The main danger is real and is handled.** K ∩ B of volume about s need not lie in a cap of K of volume O(s); the
+   proof never uses such a cap. For H ≤ 2D² it covers halfspace sections of the epigraph {y ≥ |x|²} over K in R^{d+1}
+   and projects; the factor H₀ cancels and there are O(1 + log 1/s) classes. Nearly flat spheres (H > 2D²) are
+   sandwiched between two caps of K of comparable volume. Lemma 1 does not need minimal caps. No degree bound near
+   facets is needed: the coupling uses only one d-simplex containing each face.
+3. **The logarithm is probably not needed** (referee's numerics in d = 2: the measure of Proposition 3 divided by
+   s^{5/2} levels off down to s = 2^{−16}).
+4. **Numerics (evidence only).** The referee's d = 3 simulations (cube, tetrahedron, 1×1×0.01 box, 1×0.01×0.01 needle,
+   cylinder, cone, ball, up to 10⁵ points): simplices per point rise towards 6.768, and the number of simplices with
+   exterior circumcentre divided by n^{2/3} levels off for every body (from about 10 for the ball to 110 for the flat
+   box).
+5. **Not checked:** Section 9's descriptions of Penrose–Yukich, Har-Peled–Harb and Edelsbrunner–Nikitenko–Reitzner (the
+   proof uses none of them); the covering in Lemma 1 was not tested numerically.

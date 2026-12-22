@@ -154,3 +154,30 @@ Let k → ∞. This gives ∫_{G′} u dA ≤ 10π u(0). The inclusion Hᵖ(G′
 ## Literature search (22 December 2026)
 
 No published answer to Question 2 was found. Searched: web (two queries); arXiv (four queries); OpenAlex (three) and the 23 works it lists as citing Feldman (1999), judged by title; Crossref (three); zbMATH Open (four; one returned nothing and one gave an error); Zenodo (two); hexagonmath.org (four). The texts of arXiv:2612.07107, 2607.17845 and 2504.04207 contain neither "Feldman" nor "infinitely connected". Not searched: MathSciNet, Google Scholar, theses. The proof is short, so a specialist may already know it: describe it as "no earlier solution found", not as "new".
+
+---
+
+## Remarks added after the review
+
+An independent AI referee rederived every step and found no gap and no required fix
+([report](../feldman2-review/REPORT.md)); the coordinating session had also checked parts (A), (B) and (C) line by line
+(the lattice claim, the crossing cost 2c₀2ⁿ, the constants 3/8, 5/3, 40/9 and the balayage step). Verdict: **(A), (B),
+(C) and the conclusion "Question 2 as worded has a negative answer" are correct.** This is not human peer review.
+
+1. **Wording of the question.** The quotations match Feldman's PDF. In Corollary 2.8 and Question 2, φ is an arbitrary
+   analytic function and G = φ(D) is meant exactly; the paper puts no condition on the boundary components of a
+   "region", so punctures are allowed. G′ removes the "removable set" objection: it equals the interior of its closure
+   and its complementary components are nondegenerate.
+2. **What the corollary uses.** Only φ(D) ⊆ D \ E and sup|φ| = 1; neither injectivity nor surjectivity.
+3. **A shorter route to (A) for p = 2.** Isolated points are removable for H², so H²(D \ E) = H²(D) ⊂ L²ₐ(D).
+4. **Constants.** The hyperbolic density of ℂ \ {0,1} in curvature −1 at −1 is 4π²/Γ(1/4)⁴ ≈ 0.2285 (referee, from
+   theta functions); c₀ ≈ 0.1606 on a grid, and Hempel's lower bound gives c₀ ≥ 0.1497. Only c₀ > 0 is needed.
+5. **Consistency.** No conflict with the simply connected case, with the repository's finite-connectivity note (which
+   draws no conclusion for infinitely many components), or with the fact that D \ {0} is the image of the disc under a
+   map with multiplier derivative: (C) needs infinitely many rings.
+6. **Priority.** No earlier answer found (web, arXiv, OpenAlex including the 23 citing titles, Crossref, zbMATH Open,
+   Zenodo, hexagonmath.org). Nearest work: Hardy and Bergman numbers of plane domains (arXiv:2210.12190, 2409.09150,
+   2504.04207, 2607.14265), a different question. MathSciNet, Google Scholar and theses were not reached. The argument is
+   short, so a specialist may already know it: "no earlier solution found", not "new".
+7. **Not checked:** Remark 4 of this document (marked by its author as not worked out); the proofs of the cited
+   classical theorems.

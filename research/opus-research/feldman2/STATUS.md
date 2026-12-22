@@ -1,6 +1,6 @@
 # Status: Feldman's Question 2 (AI-generated research draft, not peer reviewed)
 
-Verdict: DISPROVED as worded. See PROOF.md. Not yet independently refereed.
+Verdict: DISPROVED as worded. See PROOF.md. An independent AI referee pass found no gap (see `../feldman2-review/REPORT.md`); not peer reviewed.
 
 Counterexample: D minus a discrete set E (lattice points of mesh 4^{-n}/16 in the ring 1−2^{-n} ≤ |w| ≤ 1−2^{-n-1}, n ≥ 1);
 also D minus suitable tiny closed discs centred at the points of E.

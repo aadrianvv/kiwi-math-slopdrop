@@ -323,3 +323,38 @@ Web search, arXiv, Crossref, OpenAlex (including the 18 papers citing Ou–Pan),
 * S. Pan, D. Zhang, Z. Chao, *A generalization of the Blaschke–Lebesgue problem to a kind of convex domains*, DCDS-B 21 (2016) 1587–1601, [doi](https://doi.org/10.3934/dcdsb.2016012): about a different function, the "biwidth" Ω_n; the abstract states a reduction to Blaschke–Lebesgue for odd n and only *a lower bound* for even n. **The full text could not be retrieved; a referee should check its relation to this question.**
 * B. Bogosel, *Mixed volumes and the Blaschke–Lebesgue theorem*, [arXiv:2311.14618](https://arxiv.org/abs/2311.14618), and G. D. Chakerian, *Sets of constant width*, Pacific J. Math. 19 (1966): the use of V(K,−K) and circumscribed hexagons for k = 2, which Section 3 extends.
 * A. Borisenko, K. Drach, [planar reverse isoperimetric theorem](https://www.mathnet.ru/eng/mzm9678), for Section 10.
+
+---
+
+## Remarks added after the review
+
+An independent AI referee rederived every step by hand and found no error ([report](../oupan-review/REPORT.md)).
+Verdict: **Theorem 1 for odd k, Theorem 1 for even k ≥ 4, and Theorem 2 (every real 0 < ℓ < π, with uniqueness) are
+correct**; k = 2 is quoted from the literature. This is not human peer review, and there is no formal or interval
+verification. The following is part of this document and corrects Section 11.
+
+1. **Credit for Lemma 1 (correction).** Lemma 1 is essentially classical: the least-area body with a given width
+   function is a "triarc" (M. Sholander 1952; G. D. Chakerian 1966; D. Ohmann), quoted as the "Sholander–Chakerian
+   theorem" in F. Malagoli's thesis (Trieste, 2007), which should also be cited for the curvature cap. The referee did
+   not read the 1952 and 1966 originals. The odd case also follows from results of Borisenko and Drach. **The new part
+   is Theorem 2, and hence the case of even k ≥ 4.**
+2. **The k = 4 discrepancy (correction to Section 11).** The value 0.123901 reported there, below the claimed minimum
+   0.123960, is **not** a grid error of the kind stated: it comes from a quadrature sum that is not the area of the
+   body the search found. That body's exact area is 0.124047, above the claimed minimum. With exact areas, the best
+   grid bodies for N = 120, 240, 480, 960 have areas 0.124047, 0.124000, 0.123976, 0.123963: all above A\* and
+   decreasing towards it (k = 6: 0.039570, 0.039515, 0.039485, 0.039478 against 0.039476). A continuous search over
+   switch points ended at the claimed minimum in all 173 feasible runs for k = 4, 149 of 151 for k = 6 and 150 of 150
+   for k = 8 (the two others were higher); for k = 3, 5 the grid search returned exactly the lens area. The sentence
+   "No other shape was found" should read "no smaller area was found". The coordinating session reran the referee's
+   scripts.
+3. **Small points.** In Section 10 write 0 < τ < π (at λ = 1, τ = π the inequality is an equality, which is harmless).
+   For the remark on the smooth class, mix in a little constant density as well as mollifying. The monotonicity lemma
+   needs a reference.
+4. **Consistency.** The three-arc body has w_k ≡ 1 for k = 4, 6, 8, 12 to 30 digits (referee). The two earlier notes
+   of this repository agree with the claimed body, the formula, and the asymptotic 7ℓ³/192.
+5. **Priority.** No earlier solution for k ≥ 3 was found (web, arXiv, Crossref, zbMATH, Zenodo, hexagonmath.org; titles
+   and some citation contexts of the 18 papers citing Ou–Pan). **Open item:** the full text of S. Pan, D. Zhang and
+   Z. Chao (Discrete Contin. Dyn. Syst. Ser. B 21 (2016), 1587–1601) could not be obtained; its abstract concerns
+   "constant biwidth", says the odd case reduces to Blaschke–Lebesgue (false for k-width, so the notions differ at
+   least for odd n) and claims only a lower bound for even n. Someone should read its definition before novelty is
+   claimed.
