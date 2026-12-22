@@ -27,6 +27,8 @@ AI-generated research drafts. None has been peer reviewed. Each folder holds a
 | [sylvester](sylvester/PROOF.md) | Sylvester–Blaschke random simplex conjecture | Partial; the conjecture stays open for every dimension from three up. In dimension three it is proved for every convex body with more symmetry than a tetrahedron allows (all centrally symmetric bodies, all bodies of revolution), conditional on an October 2026 preprint that simplices maximise the isotropic constant. Some unconditional statements as well. An independent AI [referee](sylvester-review/REPORT.md) rederived every step and found no error; it did not referee the preprint. Not yet reviewed by a human expert. |
 | [thomas](thomas/PROOF.md) | Thomas's conjecture on reducts of homogeneous structures (1991) | The full conjecture is NOT solved. Proposed proof of the stable case: every countable stable structure homogeneous in a finite relational language has finitely many reducts, and the same for ω-categorical ω-stable structures interpretable in (Q;<). This would answer two questions of Bodirsky and Bodor (arXiv:1810.05657). Independent internal review in progress; do not treat as proved yet. |
 | [slicing3d](slicing3d/PROOF.md) | Sharp slicing conjecture for origin-symmetric bodies (the cube maximises the isotropic constant) | Partial; the conjecture stays open for n ≥ 3. Proposed proofs that the cube is a strict local maximiser in every dimension with an explicit neighbourhood, that the conjecture holds in R³ for symmetric polytopes with at most 8 facets, and that the octahedron in R³ is another strict local maximiser (so local arguments alone cannot settle it). Independent internal review in progress. |
+| [riesz](riesz/PROOF.md) | Which convex bodies admit a Riesz basis of exponentials | Partial. Other people settled the disk, balls, smooth bodies and triangles (Ortega-Cerdà, arXiv:2609.18426; Wan, arXiv:2609.16674) and the necessary condition for all convex bodies (Chen–Zheng, arXiv:2612.33279). Ours: a sufficient condition for centrally symmetric polytopes with centrally symmetric facets whose facet translation vectors generate a group of rank at most d+1; new only from dimension four up. Independent internal review in progress. |
+| bangplank | Bang's affine plank conjecture | Nothing from us: the agent found it was proved by others in December 2026 (contribution of A. Balitskiy and D. Krachun, hexagonmath.org/2612.01526) and stopped. |
 
 ## Credits: what is not ours
 
@@ -56,3 +58,8 @@ results below also rest directly on earlier work:
 - **tsuchiya**: the conjecture, the reduction to condition (T) (Proposition 2.7), the cases d − r even and d − r = 3, and a
   computer verification for d ≤ 1000 are all due to A. Tsuchiya ([arXiv:1501.02138](https://arxiv.org/abs/1501.02138)),
   using Hibi's inequality and Higashitani's theorem.
+- **riesz**: the proof follows the scheme of Grepstad and Lev ([arXiv:1602.00495](https://arxiv.org/abs/1602.00495)) and uses
+  Avdonin's theorem; the converse in the corollary is entirely due to Chen and Zheng
+  ([arXiv:2612.33279](https://arxiv.org/abs/2612.33279)).
+- **slicing3d**: the simplex statement also follows from the October 2026 preprint cited under sylvester; necessary
+  conditions for local maximisers are due to Kipp ([arXiv:2407.01353](https://arxiv.org/abs/2407.01353)).
