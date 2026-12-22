@@ -13,10 +13,12 @@ This file contains:
 - a literature pointer to a recent partial result;
 - exact and simulated data that strongly support "no";
 - two proved reductions (sections 3 and 4) that isolate what is missing;
-- explicit counterexamples to the natural symmetrisation proofs (section 5).
+- explicit counterexamples to the natural symmetrisation proofs (section 5);
+- a second pass (section 8): one unconditional estimate that replaces (H1) and (H2) by a single condition, a second
+  sufficient condition (sub-mean-value property) that the data support, and the precise obstruction that remains.
 
 **Not claimed.** Any lower bound on the distance as a new theorem; the monotonicity in section 3; the
-hypotheses (H1) and (H2) in section 4.
+hypotheses (H1) and (H2) in section 4; the hypotheses (M) and (SM) in section 8.
 
 ## 1. Literature
 
@@ -149,9 +151,111 @@ leading constant. I found no argument that does.
     python3 -I hub_counterexample.py 30 35 40   # ratio passes 1 at k=35 (several minutes)
     g++ -O2 -o mcmc mcmc_explore.cpp && ./mcmc 8 60 3 1   # exploratory simulation: n, millions of steps, seed, start
 
-## 7. Suggested next steps
+## 7. Suggested next steps (first pass; see section 8 for the current view)
 
 - Prove f(x,y) ≤ K f(x,θy) on the torus using planarity or the many available mirrors. Section 5 (1–2) shows the
   bad cases need a hub joining both halves almost simultaneously, which a planar grid may exclude.
 - Prove (H1), i.e. remove the remaining logarithms from log(p₂/p₁).
 - Prove (H2) by a multi-scale analysis of the first-passage metric.
+
+## 8. Second pass
+
+Sections 3 and 4 were rechecked line by line and stand. The wording of the source question was checked in the
+paper. **Does the obstruction point to a counterexample? No.** All failures below are failures to control constants
+or logarithms; every exact and simulated value goes the way of the conjecture, increasingly fast with n.
+
+### 8.1 Rerouting between two peaks (proved)
+
+Give the vertices independent rate-one exponential times x_v; earliest = highest label. On the event that the peaks
+are exactly p and q, let each vertex point to its earliest neighbour if that one is earlier, and let T_p, T_q be the
+two trees. For an edge zz' with z ∈ T_p, z' ∈ T_q, let γ be the path from p down T_p to z, then z', then up T_q to q.
+For s > 0 put
+
+  R_s(γ) = 2 Σ_{b∈γ} log(1 + x_b/s) + |γ| log 2 + sN,  and let R_s be the minimum of R_s(γ) over all such edges.
+
+**Proposition C.** P(peaks are exactly p, q; R_s ≤ r) ≤ e^r g, for every graph, s > 0 and r, where
+g = P(the only peak is p).
+
+*Proof.* Let γ = (b_0 = p, ..., b_ℓ = q) attain the minimum (fixed tie-breaking). Let u_0 < ... < u_ℓ be the times
+on γ in increasing order. Define x'_v = x_v + s off γ, and x'_{b_i} = φ(u_i) with φ(u) = su/(s+u) < s.
+(i) *The only peak of x' is p.* b_i has the earlier neighbour b_{i−1}. A vertex v off γ had an earlier neighbour u;
+if u is off γ both times moved by s, and if u is on γ its new time is < s < x'_v. (ii) *Few preimages.* From x',
+γ is the set {x' < s} listed in increasing order, and the u_i are recovered by φ^{-1}. Times increase along γ from p
+to z and from q to z', so x is determined by which of the ranks 0..ℓ belong to the T_p part: at most 2^{|γ|} choices.
+(iii) *Weight.* For fixed γ and fixed choice the map is, up to a permutation of coordinates, a coordinatewise change
+of variables with Jacobian Π φ'(x_b) = Π (1+x_b/s)^{-2}, and Σx' ≤ Σx + sN because φ(u) ≤ u. So e^{−Σx} dx ≤
+2^{−|γ|} e^{R_s} e^{−Σx'} dx' ≤ 2^{−|γ|} e^r e^{−Σx'} dx'. Summing over preimages gives the claim. ∎
+
+**Corollary.** On the torus let a = log(p₂/p₁). For every s > 0,
+P(R_s ≤ a − 2 log N | exactly two peaks) ≤ 1/N. (Sum over at most N²/2 pairs, with p₁ = Ng.)
+
+So, unconditionally, typical twin peaks cannot be merged at cost below a − 2 log N, wherever they are.
+Hence the conjectured answer "no" follows from the single statement
+
+> **(M)** for some ε, δ > 0 and infinitely many n there is s = s(n) with
+> P(dist ≤ εn and R_s > a − 2 log N | two peaks) ≤ 1 − δ.
+
+(M) needs no value for a: unlike (H1) it is unaffected by a common logarithmic factor in a and in the merging cost.
+The cost log(1 + x_b/s) at each path vertex replaces the cost log(nD/κ) of Proposition B, which charged every vertex
+of the path at the latest time on it. This matters because the two trees typically first touch at late times.
+`check_reroute.py` checks (i), (ii) and Σx' ≤ Σx + sN on 20000 random two-peak time fields on the 4×4 torus.
+
+### 8.2 A sub-mean-value property would suffice (proved reduction, hypothesis open)
+
+> **(SM)** For some c ∈ (0,1/2) and infinitely many n: f(z) ≤ ¼ Σ_{z'~z} f(z') whenever max|z_i| ≤ cn (with f(0) = 0).
+
+**Proposition D.** (SM) implies P(max|z_i| ≤ εn | two peaks) ≤ Cε² for ε ≤ c/2 with εn ≥ 1, C = C(c). So the
+answer is "no".
+
+*Proof.* Let max|z_i| ≤ εn. Then f is nonnegative and subharmonic for simple random walk on the box of radius ⌊cn/2⌋
+about z. For each r in [cn/4, cn/2], optional stopping on the boundary of the box of radius r, whose hitting
+probabilities from the centre are at most C/r, gives f(z) ≤ (C/r) Σ f over that boundary. Averaging over r gives
+f(z) ≤ C n^{-2} Σ_w f(w). Sum over the at most (2εn+1)² such z. ∎
+
+(SM) is weaker than coordinatewise monotonicity in one respect: it compares only neighbouring positions of one peak
+and allows some neighbours to be smaller. In the data (`mcmc_submean.cpp`; no error bars) the ratio
+¼Σf(z')/f(z) is
+
+    n=8:  (0,2) 2.29  (0,3) 1.24  (0,4) 1.02  (1,1) 4.48  (1,2) 2.04  (1,3) 1.23  (1,4) 1.03
+          (2,2) 1.52  (2,3) 1.10  (2,4) 0.96  (3,3) 0.90  (3,4) 0.82  (4,4) 0.76
+    n=6:  (0,2) 1.46  (0,3) 1.05  (1,1) 2.61  (1,2) 1.26  (1,3) 0.98  (2,2) 0.94  (2,3) 0.80  (3,3) 0.71
+
+so it exceeds 1 near the origin and drops below 1 only around |z| ~ n/3, as expected of a function growing like e^{ψ}
+with a non-negligible slope. (SM) cannot be a local fact. For a fixed rooted tree, moving the root y to a child
+carrying a fraction θ of the tree changes the number of orders by the factor θ/(1−θ); at the centroid of a tree
+with four equal branches the four factors are 1/3, so the inequality fails there. A proof must use that the peak at
+z, being close to 0, is not at the centroid of its own tree. That is again a statement about merging.
+
+### 8.3 The obstruction that remains
+
+Suppose the answer were "yes". Then for every fixed ε almost all two-peak configurations have peaks within εn, and by
+8.1 these near peaks are separated by a *barrier*: every path x → interface → y costs at least a − 2 log N, although
+x and y are only εn apart. What is needed is an upper bound for crossing costs near the peaks. The following is
+heuristic and records why the arguments tried do not give it.
+
+1. **Upper bounds are homogeneous.** Let κ be the merging cost per unit length and K the length of the forest paths
+   in units of their natural length (1/τ for vertices with time about τ). Adding cross-connections and comparing the
+   total time gained with their cost gives K ≤ C₁κ. Following forest paths across touching subtrees gives κ ≤ C₂K.
+   Nothing forces C₁C₂ < 1, so neither is bounded absolutely.
+   Passing from one dyadic scale to the next adds only O(1) to κ, which over log n scales allows κ ~ log n.
+2. **The configuration that saturates these bounds** is a forest whose branches run parallel to one direction at every
+   dyadic scale ("rivers"): crossing perpendicular to them is expensive at every scale, crossing along them is cheap.
+   Its branches of level τ have length Kτ^{-1} with K slowly growing with the scale. It should carry
+   exponentially less mass than an isotropic forest, but each local modification considered costs and gains the same
+   order, so showing this needs actual constants, not orders of magnitude.
+3. **Cutting is too expensive.** To transfer the bound to a smaller torus one would free the vertices of a curve F of
+   length n, i.e. compare H({x}∪F) with H({x}). The trivial bound is N^{|F|}. A multi-scale count suggests that
+   log H({x}∪F)/H({x}) really is of order n log n: vertices at distance r from F save about c/r each, and Σ_r n/r
+   ~ n log n. So decoupling along curves costs more than a itself, and this loss cannot be removed by a better proof.
+4. **Adding a third peak.** A barrier near x, y yields a long forest path at some dyadic time level and hence
+   a vertex b with large (subtree size)·(time), so P(peaks ⊆ {x,y,b}) exceeds P(peaks ⊆ {x,y}) by an exponential
+   factor. This contradicts the maximality of the pair only if x and y merge cheaply once b is present. A barrier can
+   survive the addition of any bounded number of peaks, and no inequality bounding the gain of a third peak by that of
+   a second (log-submodularity of S ↦ P(all peaks in S)) was found or proved.
+5. **Choosing n.** Since a(n) ≥ n^{1−o(1)}, there are infinitely many n with a(m) ≤ (m/n)^{1/2} a(n) for all m ≤ n. For such
+   n the answer "no" would follow from a bound of the merging cost at distance εn in the n-torus by
+   o(ε^{−1/2}) a(εn) as ε → 0, i.e. a comparison between tori of different size with quite generous loss. By 3 this cannot be done
+   by cutting. This looks like the most promising opening.
+
+Commands: `python3 -I check_reroute.py` prints `configurations 20000 failures 0`;
+`g++ -O2 -o ms mcmc_submean.cpp && ./ms 8 1200 5 2` prints the n = 8 ratios (several minutes, exploratory).
