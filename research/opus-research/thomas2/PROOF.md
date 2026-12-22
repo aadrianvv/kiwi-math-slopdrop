@@ -262,3 +262,24 @@ group induced by (H_2)_{C_n}. So (C2) follows from (C2) for H_1 and H_2. Case (i
 1. (F4)-(F7): the maximality argument when the order on X is not trivial. For X = M with trivial order it is short: ↓b is just the set of entries of b, only the entries b_i are moved, so A_e∖R = A∖b, and (F5) and (F6) are not needed.
 2. Lemma 1(i), which uses extreme amenability through characters to ℝ/ℤ, for modules over an arbitrary field.
 3. In Proposition 4, the count of K for given K_0, K_1 in the three cases, and in 4.6 the use of extreme amenability to split D̂.
+
+## Remarks added after the review: attributions and scope
+
+An independent AI referee rederived every step of Theorems 1 and 3, tested the combinatorial identities on non-forest posets
+and the example classes with its own scripts, and found no error ([report](../thomas2-review/REPORT.md)). It asked for the
+following corrections of attribution, which are part of this document:
+
+- **Lemma 1 is Evans's method.** Exactness of coinvariants by extending characters to R/Z and taking a fixed point is in
+  D. Evans, arXiv:2603.29606 (Proposition 2.5, Theorem 2.8, Lemma 3.7). It is not new here.
+- **Tournaments are already covered** by Yang, Bojańczyk and Klin, arXiv:2605.21681, Corollary 7.8(ii); they also already
+  allow named constants for their binary classes. What appears to be new in Corollary 2 is free amalgamation in arity ≥ 3
+  (they state in Remark 7.4 that they cannot drop the arity bound), the homogeneous partial orders (the universal partial
+  order is listed as unknown in their Conclusion), and the metric spaces with distances {1,…,n}.
+- The Ramsey property used for the metric spaces is Theorem 13 of arXiv:0804.1593.
+- **Theorem 3 has close relatives in the theory of finite covers**, which must be compared before any claim of novelty:
+  Evans and Rashwan, *Bounds in the theory of finite covers*, J. Algebra 250 (2002); Ziegler (1992); Ivanov (1999); Pastori;
+  and the survey of Evans, Ivanov and Macpherson. Theorems of this type were known over a pure set. The referee read only
+  abstracts of some of these, so the novelty of Theorem 3 is the least certain point.
+- `check_differences.py` tests forests only; the referee's `check_nonforest.py` covers posets whose elements have
+  incomparable predecessors.
+- This is a partial result toward Evans's Question 1.2. It is not progress on Thomas's conjecture itself.
