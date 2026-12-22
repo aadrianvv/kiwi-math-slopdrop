@@ -243,3 +243,24 @@ Let $v\in V$. For large $i$ the groups $K_i$ and $H$ have the same orbits on $S_
 * **Where the hypotheses enter.** ω-stability gives Lemma 3.1 and the tower; triviality of the strictly minimal sets gives Lemmas 3.3–3.4; interpretability in $(\mathbb Q;<)$ gives $G$, whose point stabilisers have no finite-index open subgroups, and Theorem B. The theorem fails for ω-stable ω-categorical structures with nontrivial geometries: an infinite-dimensional vector space over $\mathbb F_2$ with a nonzero constant has infinitely many reducts (Bodor–Cameron–Szabó, [arXiv:1609.07694](https://arxiv.org/abs/1609.07694)). By (C1) that structure is not interpretable in $(\mathbb Q;<)$.
 * **Consequence.** By the equivalence of "finitely many reducts" with a bound on the arity of all reducts (Bodor, arXiv:2011.08793, Proposition 2.17), for every stable homogeneous $M$ in a finite relational language there is $n$ such that every reduct of $M$ is interdefinable with a structure all of whose relations are $n$-ary.
 * **Unstable case.** §2 uses only $G$. In §§3–5 stability is essential: for $K_i\to H$ with unstable fibres one needs a classification of the possible fibres and of their mutual definability through cuts, not only through $\operatorname{dcl}$. This is not done here.
+
+## Remarks added after the review
+
+An independent AI referee assumed there was an error, rederived every step, and found none: Theorems A and A′ follow from the
+written argument together with the cited theorems ([report](../thomas-review/REPORT.md)). It also wrote an independent
+finite test of the statement of Theorem B, which found no failure. Its remarks, which are part of this document:
+
+- **Scope.** This is the stable case only. Thomas's conjecture in general is not proved here. The known example with
+  infinitely many reducts (a vector space over F₂ with a constant) lies outside the hypotheses; it fails exactly where the
+  proof uses purity of the strictly minimal sets.
+- **Novelty is not established.** No earlier proof of the stable case was found, but Lachlan's 1996 survey *Stable finitely
+  homogeneous structures* (the likeliest place for an earlier remark) and Bodor's thesis could not be read. Until someone
+  has read them, the right wording is "we found no earlier proof". Thomas (1996) already covers the k-subset actions
+  without constants.
+- In 2.1 the identity ⟨G_(A), G_(B)⟩ = G_(A∩B) needs a proof; a short one is in the report (Section 4).
+- "Stable and finitely homogeneous implies ω-stable" should be cited separately (Lachlan 1984; Simon, arXiv:1807.07102,
+  Section 8), because Theorem 5.2 of arXiv:2512.21278 assumes ω-stability.
+- One-basedness needs a textbook reference; (Q;<,e) is interpretable in (Q;<) without parameters, which should be said;
+  the closedness argument for Y in 4.1 should be expanded as in the report.
+- Not checked by the referee: the full texts of Lachlan 1984 and 1987, Cherlin–Harrington–Lachlan 1985, Cherlin–Lachlan
+  1986 and Hrushovski 1989, which were used as later papers quote them.
