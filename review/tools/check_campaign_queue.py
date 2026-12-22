@@ -56,6 +56,24 @@ def main():
         h=digest('\t'.join(x[key] for key in KEYS)); expected_hash=orig[k]
         if h!=expected_hash:
             u=logged.get(k);require(u is not None and u['prior_sha256']==expected_hash and u['revised_sha256']==h and u['reason'] and u['docket_id'] in by_k and by_k[u['docket_id']]['review_status']=='upgraded' and by_k[u['docket_id']]['public_id']==k,f'Undocumented incumbent change: {k}')
+    source_inventory=DIR/'sources.tsv'
+    if source_inventory.exists():
+        sources=records(source_inventory); source_map={x['source_path']:x for x in sources}
+        require(len(sources)==len(source_map)==3646,'Dated campaign source-file census changed')
+        require(all(q in by_k for x in sources for q in x['docket_ids'].split()),'Source crosswalk points to an unknown docket')
+        imported=records(ROOT/'integration/files.tsv'); count=set()
+        for f in imported:
+            if f['source_path'] not in source_map:continue
+            source=source_map[f['source_path']]
+            require(f['source_blob']==source['source_blob'],f"Source hash mismatch: {f['source_path']}")
+            count.add(f['source_path'])
+        print(f'Campaign source census: {len(count)} of 3646 source files have a tracked published copy or derived replay')
+    if (DIR/'source-dates.tsv').exists():
+        dates=records(DIR/'source-dates.tsv'); inc_dates=records(DIR/'incumbent-dates.tsv')
+        require(len(dates)==3646 and {x['source_path'] for x in dates}==set(source_map),'Source date census mismatch')
+        require(len(inc_dates)==831 and {x['id'] for x in inc_dates}==set(orig),'Incumbent date census mismatch')
+        from build_campaign_provenance import build
+        require(records(DIR/'ranked-source-dates.tsv')==build(),'Stale ranked source timestamp crosswalk; regenerate')
     print(f'Checked all 1710 campaign decisions, {len(admitted)} admitted leaders, and 831 incumbent positions')
 
 if __name__=='__main__':

@@ -27,14 +27,14 @@ K0091	2	39	2	59	research/major-open-problems-2026-12-16/analysis/carlen-frank-li
 K0308	2	40	2	40	research/major-open-problems-2026-12-16/geometry/gardner-finite-hyperplane-xrays-nonuniqueness.md	placement		admitted	S0023	2	40	placement		results/discrete-geometry-and-tilings/s0023-gardner-hyperplane-xray-nonuniqueness/PROOF.md
 K0361	2	43	2	43	research/major-open-problems-2026-12-16/geometry/trotter-cube-orders-polytope-affine-similarity-sharp-universality.md	placement		admitted	S0024	2	43	placement		results/posets-and-topology/s0024-trotter-fixed-polytope-universality/PROOF.md
 K1019	2	43	3	102	research/major-open-problems-2026-12-16/stochastic-geometry/sulanke-gates-complete-intersection-all-planar-bodies.md	placement		pending		3	102	placement		
-K0731	2	43	2	87	research/major-open-problems-2026-12-16/algebra/roberts-stanley-zanello-o-sequence-count-sharp-logarithmic-asymptotic.md	placement		pending		2	87	placement		
-K0184	2	43	2	88	research/major-open-problems-2026-12-16/analysis/schur-agler-no-finite-universal-tests.md	placement		pending		2	88	placement		
+K0731	2	43	2	87	research/major-open-problems-2026-12-16/algebra/roberts-stanley-zanello-o-sequence-count-sharp-logarithmic-asymptotic.md	placement		admitted	S0078	2	87	placement		results/enumerative-combinatorics/s0078-roberts-o-sequence-enumeration/PROOF.md
+K0184	2	43	2	88	research/major-open-problems-2026-12-16/analysis/schur-agler-no-finite-universal-tests.md	placement		admitted	S0079	2	88	placement		results/analysis-probability-and-optimization/s0079-schur-agler-universal-matrix-dimension/PROOF.md
 K1383	2	44	2	44	research/major-open-problems-2026-12-16/probability/benjamini-berestycki-constrained-local-time-full-integral-test.md	placement		admitted	S0026	2	44	placement		results/analysis-probability-and-optimization/s0026-constrained-brownian-local-time/PROOF.md
 K0059	2	44	2	44	research/major-open-problems-2026-12-16/algebra/reznick-planar-mediated-set-dichotomy.md	placement		admitted	S0025	2	44	placement		results/discrete-geometry-and-tilings/s0025-reznick-planar-mediated-sets/PROOF.md
 K0438	2	44	3	113	research/major-open-problems-2026-12-16/probability/aldous-max-entropy-martingale-critical-lattice-phase.md	placement		pending		3	113	placement		
 K0972	2	44	2	44	research/major-open-problems-2026-12-16/interleaving-csp/csp-interleaving-all.md	placement		admitted	S0043	2	58	placement_group_review	Full arbitrary finite families and unnamed-order bridge confirmed, including literal two-order open case; after old #44.	results/graphs-and-algorithms/s0043-generic-interleaving-csp/PROOF.md
 K1031	2	44	3	170	research/major-open-problems-2026-12-16/thomas/thomas-generic-ordered-poset-full.md	placement		admitted	S0052	3	170	placement_group_review		results/posets-and-topology/s0052-generic-ordered-poset-thirteen-reducts/PROOF.md
-K0636	2	45	2	89	research/major-open-problems-2026-12-16/probability/random-transpositions-separation-exact-subgroup-dual.md	placement		pending		2	89	placement		
+K0636	2	45	3	110	research/major-open-problems-2026-12-16/probability/random-transpositions-separation-exact-subgroup-dual.md	placement		admitted_rescoped	S0100	2	89	placement	Francis–Nestoridi arXiv:2605.19084, May 18 2026 Theorem 4 and p.30 already give limit profile; edit lead intro to cite them and remove first-proof Conj5.3 claim. Hook likelihood and Bernstein late-time minimizer prior. No pure or standard weakly lazy exact result.	results/analysis-probability-and-optimization/s0100-random-transpositions-exact-separation/PROOF.md
 K0385	2	45	2	39	research/major-open-problems-2026-12-16/kalai/kalai-fixed-base.md	placement		admitted	S0021	2	39	placement		results/discrete-geometry-and-tilings/s0021-kalai-fixed-base-face-count/PROOF.md
 K0506	2	45	2	45	research/major-open-problems-2026-12-16/probability/galton-watson-conductance-no-moment.md	placement		admitted	S0027	2	45	placement		results/analysis-probability-and-optimization/s0027-galton-watson-conductance-density/PROOF.md
 K0701	2	46	2	87	research/major-open-problems-2026-12-16/tropical/tropical-principal-minors-top-heavy.md	placement		pending		2	87	placement		
@@ -43,20 +43,20 @@ K0078	2	46	2	46	research/major-open-problems-2026-12-16/analysis/behrndt-indefin
 K0568	2	46	2	89	research/major-open-problems-2026-12-16/probability/lelli-stauffer-dynamical-random-cluster-full-subcritical-mixing.md	placement_group_review		pending		2	89	placement_group_review		
 K0625	2	48	2	48	research/major-open-problems-2026-12-16/probability/pinsky-critical-increasing-subsequence-she-law.md	placement		admitted	S0030	2	48	placement		results/analysis-probability-and-optimization/s0030-pinsky-subsequence-critical-law/PROOF.md
 K0495	2	48	2	48	research/major-open-problems-2026-12-16/probability/erdos-taylor-planar-disc-cover-origin-clock-integral-test.md	placement		admitted	S0029	2	48	placement		results/analysis-probability-and-optimization/s0029-erdos-taylor-planar-disc-cover-origin-clock/PROOF.md
-K0585	2	48	3	94	research/major-open-problems-2026-12-16/probability/lyons-peres-cantor-harmonic-singularity.md	placement		pending		3	94	placement		
-K0326	2	48	3	132	research/major-open-problems-2026-12-16/geometry/lassak-reduced-spherical-simplices-full-classification.md	placement		pending		3	132	placement		
+K0585	2	48	3	94	research/major-open-problems-2026-12-16/probability/lyons-peres-cantor-harmonic-singularity.md	placement		admitted	S0085	3	94	placement		results/analysis-probability-and-optimization/s0085-cantor-coding-harmonic-singularity/PROOF.md
+K0326	2	48	3	132	research/major-open-problems-2026-12-16/geometry/lassak-reduced-spherical-simplices-full-classification.md	placement		admitted	S0115	3	132	placement		results/discrete-geometry-and-tilings/s0115-lassak-spherical-hyperbolic-reducedness/PROOF.md
 K0262	2	49	2	49	research/major-open-problems-2026-12-16/dynamics/johansen-renewal-sft-all-signed-bowen-franks.md	placement		admitted	S0031	2	49	placement		results/posets-and-topology/s0031-johansen-renewal-sft-flow-equivalence/PROOF.md
-K1211	2	50	2	77	research/major-open-problems-2026-12-16/finite-geometry/hermitian-polar-clique-odd-rigidity.md	placement		pending		2	77	placement		
-K0362	2	51	3	99	research/major-open-problems-2026-12-16/geometry/wagner-welzl-continuous-g-theorem-uniform-h-profile-closure.md	placement		pending		3	99	placement		
+K1211	2	50	2	77	research/major-open-problems-2026-12-16/finite-geometry/hermitian-polar-clique-odd-rigidity.md	placement		admitted	S0069	2	77	placement		results/discrete-geometry-and-tilings/s0069-hermitian-polar-clique-large-fields/PROOF.md
+K0362	2	51	3	99	research/major-open-problems-2026-12-16/geometry/wagner-welzl-continuous-g-theorem-uniform-h-profile-closure.md	placement		admitted	S0090	3	99	placement		results/discrete-geometry-and-tilings/s0090-wagner-welzl-continuous-g-theorem/PROOF.md
 K1332	2	51	2	51	research/major-open-problems-2026-12-16/probability/aizenman-critical-percolation-sharp-spanning-cluster-rate.md	placement		admitted	S0032	2	51	placement		results/analysis-probability-and-optimization/s0032-aizenman-sharp-multiple-spanning-cost/PROOF.md
 K1032	2	53	3	168	research/major-open-problems-2026-12-16/thomas/thomas-oriented-catalogue.md	placement_group_review		pending		3	168	placement_group_review		
-K0285	2	54	3	105	research/major-open-problems-2026-12-16/geometry/betke-weil-three-arbitrary-mixed-volume-complete-dimension-three.md	placement		pending		3	105	placement		
+K0285	2	54	3	105	research/major-open-problems-2026-12-16/geometry/betke-weil-three-arbitrary-mixed-volume-complete-dimension-three.md	placement		admitted	S0098	3	105	placement		results/discrete-geometry-and-tilings/s0098-betke-weil-three-arbitrary-mixed-volume/PROOF.md
 K0639	2	54	2	54	research/major-open-problems-2026-12-16/probability/rath-swart-terpai-regular-graph-frozen-percolation-full-local-limit.md	placement		admitted	S0035	2	54	placement		results/analysis-probability-and-optimization/s0035-frozen-percolation-marked-local-limits/PROOF.md
 K0616	2	54	2	54	research/major-open-problems-2026-12-16/probability/peres-lacunary-cosine-global-increase.md	placement		admitted	S0036	2	54	placement		results/analysis-probability-and-optimization/s0036-peres-lacunary-cosine-global-increase/PROOF.md
 K0482	2	55	2	55	research/major-open-problems-2026-12-16/probability/dembo-huang-sidoravicius-growing-domains-recurrence-volume-clock.md	placement		admitted	S0039	2	55	placement		results/analysis-probability-and-optimization/s0039-dhs-growing-domain-volume-clock/PROOF.md
 K0905	2	55	2	55	research/major-open-problems-2026-12-16/geometry/kiderlen-rataj-compact-dilators-exact-packing-classification.md	placement		admitted	S0038	2	55	placement		results/analysis-probability-and-optimization/s0038-kiderlen-rataj-universal-minkowski-dilators/PROOF.md
 K0189	2	55	2	55	research/major-open-problems-2026-12-16/analysis/steklov-spectrum-detects-polygonal-corners.md	placement		admitted	S0037	2	55	placement		results/analysis-probability-and-optimization/s0037-steklov-product-corner-detection/PROOF.md
-K0428	2	57	3	90	research/major-open-problems-2026-12-16/probability/aldous-fill-gumbel-critical-two-clique-cover-counterexample.md	placement		pending		3	90	placement		
+K0428	2	57	3	90	research/major-open-problems-2026-12-16/probability/aldous-fill-gumbel-critical-two-clique-cover-counterexample.md	placement		admitted	S0081	3	90	placement		results/analysis-probability-and-optimization/s0081-aldous-fill-gumbel-critical-cover/PROOF.md
 K1106	2	57	2	57	research/major-open-problems-2026-12-16/analysis/hubner-rubin-widom-factors-sharp-polygonal-corner-rate.md	placement		admitted	S0042	2	57	placement		results/analysis-probability-and-optimization/s0042-hubner-rubin-widom-faber-norms/PROOF.md
 K0683	2	57	2	57	research/major-open-problems-2026-12-16/simple-spectrum/riesz-fq-intervals.md	placement		admitted	S0041	2	57	placement_group_review		results/analysis-probability-and-optimization/s0041-common-multiband-fourier-quasicrystal-riesz-spectra/PROOF.md
 K1027	2	57	2	57	research/major-open-problems-2026-12-16/thomas/csp-generic-ordered-poset-complete.md	placement		admitted	S0040	2	57	placement_group_review		results/graphs-and-algorithms/s0040-generic-ordered-poset-csp/PROOF.md
@@ -64,10 +64,10 @@ K0198	2	58	3	99	research/major-open-problems-2026-12-16/arithmetic/erdos-sarkozy
 K1460	2	58	2	58	research/major-open-problems-2026-12-16/probability/erhard-martinez-poisat-planar-critical-box-crossing-and-vacant-phase.md	placement		admitted	S0048	2	58	placement		results/analysis-probability-and-optimization/s0048-planar-brownian-path-soup-criticality-thresholds/PROOF.md
 K0384	2	58	2	58	research/major-open-problems-2026-12-16/interleaving-csp/csp-allen-assembly.md	placement		admitted	S0053	2	58	placement_group_review		results/graphs-and-algorithms/s0053-allen-interval-algebra-all-reducts/PROOF.md
 K0383	2	59	2	59	research/major-open-problems-2026-12-16/graphs/wormald-pairwise-hamilton-random-matchings.md	placement		pending		2	59	placement		
-K0958	2	60	2	74	research/major-open-problems-2026-12-16/geometry/waksman-blaschke-generic-convex-polytopes-unoriented-chords.md	placement		pending		2	74	placement		
+K0958	2	60	2	74	research/major-open-problems-2026-12-16/geometry/waksman-blaschke-generic-convex-polytopes-unoriented-chords.md	placement		admitted	S0064	2	74	placement		results/discrete-geometry-and-tilings/s0064-waksman-blaschke-generic-polytope-chord-reconstruction/PROOF.md
 K0364	2	60	2	52	research/major-open-problems-2026-12-16/geometry/zelinskii-no-two-convex-topological-sphere.md	placement		admitted	S0034	2	52	placement		results/discrete-geometry-and-tilings/s0034-zelinskii-two-convex-topological-sphere/PROOF.md
 K0242	2	60	2	60	research/major-open-problems-2026-12-16/complex-analysis/renyi-periodic-compositions-finite-critical-outer.md	placement		admitted	S0049	2	60	placement		results/analysis-probability-and-optimization/s0049-gross-periodic-compositions-finite-critical/PROOF.md
-K0810	2	60	2	60	research/major-open-problems-2026-12-16/combinatorics/pouzet-thiery-polynomial-profile-binary-quasipolynomial.md	placement_group_review		pending		2	60	placement_group_review		
+K0810	2	60	2	60	research/major-open-problems-2026-12-16/combinatorics/pouzet-thiery-polynomial-profile-binary-quasipolynomial.md	placement		admitted	S0055	2	60	placement_group_review		results/enumerative-combinatorics/s0055-pouzet-binary-profile-quasipolynomial/PROOF.md
 K0422	2	62	2	62	research/major-open-problems-2026-12-16/probability/aldous-crt-cover-return-corrected-constant.md	placement		admitted	S0050	2	62	placement		results/analysis-probability-and-optimization/s0050-aldous-crt-cover-return-constant/PROOF.md
 K0454	2	62	3	105	research/major-open-problems-2026-12-16/probability/benjamini-izkovsky-kesten-superdiffusive-lamplighter-bridges.md	placement		pending		3	105	placement		
 K1388	2	62	2	62	research/major-open-problems-2026-12-16/probability/benjamini-muller-transient-branching-walk-trace-all-graphs.md	placement		admitted	S0051	2	62	placement		results/analysis-probability-and-optimization/s0051-branching-walk-trace-transience/PROOF.md
@@ -75,93 +75,93 @@ K0882	2	63	3	111	research/major-open-problems-2026-12-16/geometry/eldan-random-p
 K0417	2	64	3	120	research/major-open-problems-2026-12-16/probability/aldous-bandyopadhyay-branching-extremes-nonendogeny.md	placement		pending		3	120	placement		
 K0505	2	64	2	64	research/major-open-problems-2026-12-16/probability/galicza-pete-sharp-planar-ising-reconstruction.md	placement		admitted	S0054	2	64	placement_group_review		results/analysis-probability-and-optimization/s0054-planar-ising-sparse-reconstruction/PROOF.md
 K1461	2	64	3	120	research/major-open-problems-2026-12-16/probability/evans-kenyon-peres-schulman-shannon-ising-information-inequality.md	placement_group_review		pending		3	120	placement_group_review		
-K0039	2	65	3	100	research/major-open-problems-2026-12-16/algebra/holleben-nicklasson-g-quadratic-gorenstein-roller-coaster.md	placement		pending		3	100	placement		
+K0039	2	65	3	100	research/major-open-problems-2026-12-16/algebra/holleben-nicklasson-g-quadratic-gorenstein-roller-coaster.md	placement		admitted	S0091	3	100	placement		results/algebra-and-coding/s0091-holleben-nicklasson-gorenstein-roller-coaster/PROOF.md
 K0440	2	65	3	111	research/major-open-problems-2026-12-16/probability/aldous-poisson-coloring-whole-space.md	placement		pending		3	111	placement		
 K1024	2	65	3	92	research/major-open-problems-2026-12-16/temporal-csp/csp-boolean-on-temporal-unified.md	placement		pending		3	92	placement		
-K1092	2	66	2	66	research/major-open-problems-2026-12-16/analysis/drury-arveson-apolar-matrix-dimension.md	placement		pending		2	66	placement		
-K0208	2	66	3	144	research/major-open-problems-2026-12-16/combinatorics/cameron-finite-binary-pigeonhole-classification.md	placement		pending		3	144	placement		
-K0436	2	68	2	68	research/major-open-problems-2026-12-16/probability/aldous-janson-beta-splitting-subtree-power-fluctuations.md	placement		pending		2	68	placement		
-K0611	2	68	3	95	research/major-open-problems-2026-12-16/probability/pemantle-peres-finite-tree-domination-fractional-transport.md	placement		pending		3	95	placement		
-K0592	2	68	2	68	research/major-open-problems-2026-12-16/probability/mendonca-positive-drift-lis-crossover-and-clt.md	placement		pending		2	68	placement		
-K1097	2	69	2	69	research/major-open-problems-2026-12-16/analysis/fujita-planar-exterior-exact-lifespan.md	placement		pending		2	69	placement		
+K1092	2	66	2	66	research/major-open-problems-2026-12-16/analysis/drury-arveson-apolar-matrix-dimension.md	placement		admitted	S0057	2	66	placement		self-posed/s0057-drury-arveson-apolar-matrix-dimension/PROOF.md
+K0208	2	66	3	144	research/major-open-problems-2026-12-16/combinatorics/cameron-finite-binary-pigeonhole-classification.md	placement		admitted	S0119	3	144	placement		results/posets-and-topology/s0119-cameron-finite-binary-pigeonhole/PROOF.md
+K0436	2	68	2	68	research/major-open-problems-2026-12-16/probability/aldous-janson-beta-splitting-subtree-power-fluctuations.md	placement		admitted_rescoped	S0059	2	68	placement		results/analysis-probability-and-optimization/s0059-critical-beta-splitting-subtree-powers/PROOF.md
+K0611	2	68	3	95	research/major-open-problems-2026-12-16/probability/pemantle-peres-finite-tree-domination-fractional-transport.md	placement		admitted	S0086	3	95	placement		results/analysis-probability-and-optimization/s0086-pemantle-peres-finite-tree-domination/PROOF.md
+K0592	2	68	2	68	research/major-open-problems-2026-12-16/probability/mendonca-positive-drift-lis-crossover-and-clt.md	placement		admitted	S0058	2	68	placement		results/analysis-probability-and-optimization/s0058-mendonca-positive-drift-lis-crossover/PROOF.md
+K1097	2	69	2	69	research/major-open-problems-2026-12-16/analysis/fujita-planar-exterior-exact-lifespan.md	placement		admitted	S0060	2	69	placement		results/analysis-probability-and-optimization/s0060-fujita-exterior-exact-lifespans/PROOF.md
 K0684	2	69	2	69	research/major-open-problems-2026-12-16/simple-spectrum/riesz-simple-full.md	placement_group_review		pending		2	69	placement_group_review		
-K1358	2	69	2	69	research/major-open-problems-2026-12-16/probability/andres-gantert-schmid-sousi-biased-dynamical-percolation-quenched-invariance.md	placement_group_review		pending		2	69	placement_group_review		
+K1358	2	69	2	69	research/major-open-problems-2026-12-16/probability/andres-gantert-schmid-sousi-biased-dynamical-percolation-quenched-invariance.md	placement		admitted	S0061	2	69	placement_group_review		results/analysis-probability-and-optimization/s0061-biased-dynamical-percolation-quenched-invariance/PROOF.md
 K0430	2	70	3	120	research/major-open-problems-2026-12-16/probability/aldous-fill-kemeny-sharp-mixing-profile.md	placement		pending		3	120	placement		
-K0455	2	71	2	60	research/major-open-problems-2026-12-16/probability/benjamini-pemantle-peres-bouncing-rays-finite-variance.md	placement		pending		2	60	placement		
+K0455	2	71	2	60	research/major-open-problems-2026-12-16/probability/benjamini-pemantle-peres-bouncing-rays-finite-variance.md	placement		admitted	S0056	2	60	placement		results/analysis-probability-and-optimization/s0056-bouncing-rays-square-root-capacity/PROOF.md
 K0002	2	71	2	71	research/major-open-problems-2026-12-16/additive/bloom-transcendental-dilates-entropy-anisotropic-profile.md	placement		pending		2	71	placement		
 K0404	2	71	3	90	research/major-open-problems-2026-12-16/number-theory/croot-solymosi-thin-sumsets-counterexample.md	placement		pending		3	90	placement		
 K0367	2	72	2	72	research/major-open-problems-2026-12-16/graph-theory/csoka-hubai-lovasz-local-common-separation.md	placement		pending		2	72	placement		
 K0526	2	73	4	244	research/major-open-problems-2026-12-16/probability/holroyd-planar-ergodic-matching-counterexample.md	placement		pending		4	244	placement		
-K0564	2	73	2	73	research/major-open-problems-2026-12-16/probability/last-thorisson-diffuse-marginal-allocation-background.md	placement_group_review		pending		2	73	placement_group_review		
-K1439	2	73	2	73	research/major-open-problems-2026-12-16/probability/csaki-foldes-revesz-planar-disk-maximal-local-time.md	placement		pending		2	73	placement		
+K0564	2	73	2	73	research/major-open-problems-2026-12-16/probability/last-thorisson-diffuse-marginal-allocation-background.md	placement		admitted	S0062	2	73	placement_group_review		results/analysis-probability-and-optimization/s0062-mass-stationarity-marginal-allocations/PROOF.md
+K1439	2	73	2	73	research/major-open-problems-2026-12-16/probability/csaki-foldes-revesz-planar-disk-maximal-local-time.md	placement		admitted	S0063	2	73	placement		results/analysis-probability-and-optimization/s0063-planar-subset-local-time-maxima/PROOF.md
 K0283	2	74	3	102	research/major-open-problems-2026-12-16/geometry/besau-gusakova-thale-smooth-products-exact-face-and-volume-constants.md	placement		pending		3	102	placement		
 K1401	2	74	2	74	research/major-open-problems-2026-12-16/probability/bonnet-calka-reitzner-many-sided-poisson-line-cells.md	placement		pending		2	74	placement		
 K0264	2	75	2	75	research/major-open-problems-2026-12-16/functional-analysis/gurarii-isometry-dense-locally-finite.md	placement		pending		2	75	placement		
-K0896	2	75	2	75	research/major-open-problems-2026-12-16/geometry/gotz-rybarski-nonsmooth-alexandrov-sphere-rigidity.md	placement		pending		2	75	placement		
-K0026	2	76	2	76	research/major-open-problems-2026-12-16/algebra/caviglia-murai-generic-relative-tor-opposite-stable-basis.md	placement		pending		2	76	placement		
+K0896	2	75	2	75	research/major-open-problems-2026-12-16/geometry/gotz-rybarski-nonsmooth-alexandrov-sphere-rigidity.md	placement		admitted	S0065	2	75	placement		results/discrete-geometry-and-tilings/s0065-gotz-rybarski-nonsmooth-rigidity/PROOF.md
+K0026	2	76	2	76	research/major-open-problems-2026-12-16/algebra/caviglia-murai-generic-relative-tor-opposite-stable-basis.md	placement		admitted	S0066	2	76	placement		results/algebra-and-coding/s0066-caviglia-murai-generic-relative-tor/PROOF.md
 K0631	2	76	3	139	research/major-open-problems-2026-12-16/probability/popov-single-activation-survival-high-sleep-planar-constant.md	placement		pending		3	139	placement		
-K0618	2	77	2	77	research/major-open-problems-2026-12-16/probability/peres-sousi-stauffer-sharp-planar-isolation-tail.md	placement		pending		2	77	placement		
-K0447	2	77	2	77	research/major-open-problems-2026-12-16/probability/asselah-dai-pra-exact-density-hit-scale.md	placement		pending		2	77	placement		
-K0521	2	78	2	78	research/major-open-problems-2026-12-16/probability/hermon-sousi-transitive-dynamical-percolation-return-kernel.md	placement_group_review		pending		2	78	placement_group_review		
-K0619	2	78	2	78	research/major-open-problems-2026-12-16/probability/peres-stauffer-steif-dynamical-percolation-diffusivity-monotonicity.md	placement_group_review		pending		2	78	placement_group_review		
-K1451	2	78	2	78	research/major-open-problems-2026-12-16/probability/duminil-copin-manolescu-fk-ising-fisher-local-mass-law.md	placement		pending		2	78	placement		
-K0643	2	79	2	79	research/major-open-problems-2026-12-16/probability/rivera-sauerwald-sylvester-regular-stationary-cover-sharp.md	placement		pending		2	79	placement		
-K0483	2	80	3	96	research/major-open-problems-2026-12-16/probability/dembo-planar-degree-four-cover-time-counterexample.md	placement		pending		3	96	placement		
+K0618	2	77	2	77	research/major-open-problems-2026-12-16/probability/peres-sousi-stauffer-sharp-planar-isolation-tail.md	placement		admitted	S0068	2	77	placement		results/analysis-probability-and-optimization/s0068-poisson-brownian-isolation-persistence/PROOF.md
+K0447	2	77	2	77	research/major-open-problems-2026-12-16/probability/asselah-dai-pra-exact-density-hit-scale.md	placement		admitted	S0067	2	77	placement		results/analysis-probability-and-optimization/s0067-asselah-dai-pra-density-fluctuation/PROOF.md
+K0521	2	78	2	78	research/major-open-problems-2026-12-16/probability/hermon-sousi-transitive-dynamical-percolation-return-kernel.md	placement		admitted	S0070	2	78	placement_group_review		results/analysis-probability-and-optimization/s0070-hermon-sousi-return-comparison/PROOF.md
+K0619	2	78	2	78	research/major-open-problems-2026-12-16/probability/peres-stauffer-steif-dynamical-percolation-diffusivity-monotonicity.md	placement		admitted	S0071	2	78	placement_group_review		results/analysis-probability-and-optimization/s0071-peres-stauffer-steif-diffusivity-monotonicity/PROOF.md
+K1451	2	78	2	78	research/major-open-problems-2026-12-16/probability/duminil-copin-manolescu-fk-ising-fisher-local-mass-law.md	placement		admitted	S0072	2	78	placement		results/analysis-probability-and-optimization/s0072-fk-ising-exact-fisher-mass-laws/PROOF.md
+K0643	2	79	2	79	research/major-open-problems-2026-12-16/probability/rivera-sauerwald-sylvester-regular-stationary-cover-sharp.md	placement		admitted	S0074	2	79	placement		results/analysis-probability-and-optimization/s0074-rivera-sauerwald-sylvester-multiple-cover/PROOF.md
+K0483	2	80	3	96	research/major-open-problems-2026-12-16/probability/dembo-planar-degree-four-cover-time-counterexample.md	placement		admitted	S0087	3	96	placement		results/analysis-probability-and-optimization/s0087-dprz-planar-cover-constants/PROOF.md
 K0834	2	80	2	80	research/major-open-problems-2026-12-16/discrete/random-largest-convex-hole-sharp-constant.md	placement		pending		2	80	placement		
-K0479	2	80	2	80	research/major-open-problems-2026-12-16/probability/de-bernardini-gallesco-popov-sharp-interlacement-decoupling.md	placement		pending		2	80	placement		
+K0479	2	80	2	80	research/major-open-problems-2026-12-16/probability/de-bernardini-gallesco-popov-sharp-interlacement-decoupling.md	placement		admitted	S0075	2	80	placement		results/analysis-probability-and-optimization/s0075-random-interlacement-decoupling/PROOF.md
 K1100	2	81	2	81	research/major-open-problems-2026-12-16/analysis/goncharov-novikov-radon-even-plane-sharp-regularity.md	placement		pending		2	81	placement		
 K0441	2	81	3	120	research/major-open-problems-2026-12-16/probability/aldous-shkolnikov-downcrossings-sharp-convex-order.md	placement		pending		3	120	placement		
-K0421	2	82	2	82	research/major-open-problems-2026-12-16/probability/aldous-conjecture-14-sharp-reversible-range-envelope.md	placement		pending		2	82	placement		
-K0098	2	82	3	112	research/major-open-problems-2026-12-16/analysis/crouzeix-zero-limited-extremizers-singular-inner.md	placement		pending		3	112	placement		
-K0445	2	82	3	100	research/major-open-problems-2026-12-16/probability/aldous-ust-conjecture-13-exact-fixed-root-binomial-order.md	placement		pending		3	100	placement		
-K0079	2	85	2	85	research/major-open-problems-2026-12-16/analysis/bergman-piecewise-continuous-ap-fredholm.md	placement		pending		2	85	placement		
+K0421	2	82	2	82	research/major-open-problems-2026-12-16/probability/aldous-conjecture-14-sharp-reversible-range-envelope.md	placement		admitted	S0076	2	82	placement		results/analysis-probability-and-optimization/s0076-aldous-conjecture-14-range-envelope/PROOF.md
+K0098	2	82	3	112	research/major-open-problems-2026-12-16/analysis/crouzeix-zero-limited-extremizers-singular-inner.md	placement		admitted	S0101	3	112	placement		results/analysis-probability-and-optimization/s0101-crouzeix-zero-count-local-ratio/PROOF.md
+K0445	2	82	3	100	research/major-open-problems-2026-12-16/probability/aldous-ust-conjecture-13-exact-fixed-root-binomial-order.md	placement		admitted	S0092	3	100	placement		results/analysis-probability-and-optimization/s0092-aldous-ust-fixed-root-degree/PROOF.md
+K0079	2	85	2	85	research/major-open-problems-2026-12-16/analysis/bergman-piecewise-continuous-ap-fredholm.md	placement		admitted	S0077	2	85	placement		results/analysis-probability-and-optimization/s0077-bergman-toeplitz-fredholm-boundary-representation/PROOF.md
 K0494	2	87	3	121	research/major-open-problems-2026-12-16/probability/erdos-revesz-planar-fresh-range-joint-beta-law.md	placement		pending		3	121	placement		
-K0031	2	87	3	97	research/major-open-problems-2026-12-16/algebra/domokos-diagonalizable-helly-and-monomials.md	placement		pending		3	97	placement		
+K0031	2	87	3	97	research/major-open-problems-2026-12-16/algebra/domokos-diagonalizable-helly-and-monomials.md	placement		admitted	S0088	3	97	placement		results/algebra-and-coding/s0088-domokos-closed-coset-helly/PROOF.md
 K0463	2	87	3	120	research/major-open-problems-2026-12-16/probability/branching-random-walk-jaffuel-full-critical.md	placement		pending		3	120	placement		
 K0826	2	87	3	170	research/major-open-problems-2026-12-16/discrete/csp-infinite-hamming-all-dimensional.md	placement_group_review		pending		3	170	placement_group_review		
-K0947	2	87	3	117	research/major-open-problems-2026-12-16/geometry/sarrabezolles-octahedral-systems-exact-all-sizes.md	placement		pending		3	117	placement		
-K0392	2	88	2	79	research/major-open-problems-2026-12-16/logic/borel-bounded-width-counterexample.md	placement		pending		2	79	placement		
+K0947	2	87	3	117	research/major-open-problems-2026-12-16/geometry/sarrabezolles-octahedral-systems-exact-all-sizes.md	placement		admitted	S0104	3	117	placement		results/discrete-geometry-and-tilings/s0104-unequal-colorful-depth/PROOF.md
+K0392	2	88	2	79	research/major-open-problems-2026-12-16/logic/borel-bounded-width-counterexample.md	placement		admitted	S0073	2	79	placement		results/graphs-and-algorithms/s0073-borel-bounded-width-counterexample/PROOF.md
 K0989	2	88	3	118	research/major-open-problems-2026-12-16/number-theory/erdos-chalk-moser-coprime-grid-normal-order-and-profile.md	placement		pending		3	118	placement		
 K0680	2	88	3	105	research/major-open-problems-2026-12-16/probability/yao-multi-arm-iic-inversion-invariance.md	placement		pending		3	105	placement		
-K0350	2	88	2	88	research/major-open-problems-2026-12-16/geometry/ryabogin-yaskin-zvavitch-maximal-sections-constant-width-all-dimensions.md	placement_group_review		pending		2	88	placement_group_review		
-K0431	3	90	3	90	research/major-open-problems-2026-12-16/probability/aldous-fill-last-vertex-simple-transitive-counterexample.md	placement		pending		3	90	placement		
-K0177	3	91	3	91	research/major-open-problems-2026-12-16/analysis/ramm-coupled-elliptic-fixed-pair-congruence.md	placement		pending		3	91	placement		
-K0017	3	92	3	92	research/major-open-problems-2026-12-16/algebra/cameron-arc-transitive-noncommuting-groups-classification.md	placement		pending		3	92	placement		
+K0350	2	88	2	88	research/major-open-problems-2026-12-16/geometry/ryabogin-yaskin-zvavitch-maximal-sections-constant-width-all-dimensions.md	placement		admitted	S0080	2	88	placement_group_review		results/discrete-geometry-and-tilings/s0080-ryabogin-yaskin-zvavitch-constant-width-maximal-sections/PROOF.md
+K0431	3	90	3	90	research/major-open-problems-2026-12-16/probability/aldous-fill-last-vertex-simple-transitive-counterexample.md	placement		admitted	S0082	3	90	placement		results/analysis-probability-and-optimization/s0082-aldous-fill-last-vertex-nonuniform/PROOF.md
+K0177	3	91	3	91	research/major-open-problems-2026-12-16/analysis/ramm-coupled-elliptic-fixed-pair-congruence.md	placement		admitted	S0083	3	91	placement		results/analysis-probability-and-optimization/s0083-ramm-coupled-elliptic-congruence/PROOF.md
+K0017	3	92	3	92	research/major-open-problems-2026-12-16/algebra/cameron-arc-transitive-noncommuting-groups-classification.md	placement		admitted	S0084	3	92	placement		results/algebra-and-coding/s0084-cameron-noncommuting-pair-transitivity/PROOF.md
 K0227	3	92	4	249	research/major-open-problems-2026-12-16/combinatorics/oudrar-pouzet-zaguia-minimal-prime-better-quasi-order.md	placement		pending		4	249	placement		
 K0018	3	92	3	170	research/major-open-problems-2026-12-16/algebra/cameron-oligomorphic-derangements-canonical-fixed-point-law.md	placement		pending		3	170	placement		
 K0023	3	92	3	140	research/major-open-problems-2026-12-16/algebra/cameron-separation-number-base-two-counterexamples.md	placement		pending		3	140	placement		
-K0779	3	92	3	238	research/major-open-problems-2026-12-16/combinatorics/akbari-two-design-unbounded-nowhere-zero-flow.md	placement		pending		3	238	placement		
+K0779	3	92	3	238	research/major-open-problems-2026-12-16/combinatorics/akbari-two-design-unbounded-nowhere-zero-flow.md	placement		admitted	S0125	3	238	placement		results/posets-and-topology/s0125-akbari-two-design-unbounded-flow/PROOF.md
 K1518	3	92	3	200	research/major-open-problems-2026-12-16/probability/muller-penrose-sparse-bisection-all-lipschitz-domains-and-kernels.md	placement_group_review		pending		3	200	placement_group_review		
-K0739	3	93	3	137	research/major-open-problems-2026-12-16/analysis/chen-liu-curved-planar-arcs-fourier-frame-classification.md	placement		pending		3	137	placement		
+K0739	3	93	3	137	research/major-open-problems-2026-12-16/analysis/chen-liu-curved-planar-arcs-fourier-frame-classification.md	placement		admitted	S0117	3	137	placement		self-posed/s0117-fourier-frames-curved-arc-unions/PROOF.md
 K0993	3	93	3	169	research/major-open-problems-2026-12-16/phylogeny-csp/csp-phylogeny-towers-full-unnamed.md	placement		pending		3	169	placement		
 K0890	3	94	4	297	research/major-open-problems-2026-12-16/geometry/garcia-pelayo-constant-width-all-finite-piece-orders.md	placement		pending		4	297	placement		
 K0490	3	94	3	224	research/major-open-problems-2026-12-16/probability/erdos-mori-strict-coin-run-lead-persistence.md	placement		pending		3	224	placement		
 K0674	3	94	3	226	research/major-open-problems-2026-12-16/probability/witsenhausen-sharp-joint-gaussian-lattice.md	placement		pending		3	226	placement		
 K1668	3	94	3	151	research/major-open-problems-2026-12-16/probability/biskup-effective-resistance-not-enough-for-nondegenerate-diffusion.md	placement		pending		3	151	placement		
 K0040	3	95	3	140	research/major-open-problems-2026-12-16/algebra/huang-lewis-reiner-singer-absolute-order-full-classification.md	placement		pending		3	140	placement		
-K0304	3	97	3	97	research/major-open-problems-2026-12-16/geometry/faudree-gyarfas-szonyi-complementary-projective-three-space-eventual-all-fields.md	placement		pending		3	97	placement		
+K0304	3	97	3	97	research/major-open-problems-2026-12-16/geometry/faudree-gyarfas-szonyi-complementary-projective-three-space-eventual-all-fields.md	placement		admitted	S0089	3	97	placement		results/discrete-geometry-and-tilings/s0089-complementary-projective-three-space/PROOF.md
 K0270	3	97	3	181	research/major-open-problems-2026-12-16/geometry/aguilar-ayala-jeronimo-morales-equichordal-shadows-full-rigidity.md	placement		pending		3	181	placement		
 K0137	3	97	3	189	research/major-open-problems-2026-12-16/analysis/krejcirik-zuazua-weighted-semigroup-counterexample.md	placement		pending		3	189	placement		
 K1515	3	97	4	253	research/major-open-problems-2026-12-16/probability/monch-sonmez-rousselle-strong-decay-continuum-transience.md	placement_group_review		pending		4	253	placement_group_review		
 K1301	3	98	3	98	research/major-open-problems-2026-12-16/graph-theory/chen-chvatal-all-outerplanar.md	placement		pending		3	98	placement		
 K0647	3	98	3	98	research/major-open-problems-2026-12-16/probability/schramm-steif-exceptional-times-common-mass-exponent.md	placement_group_review		pending		3	98	placement_group_review		
 K0015	3	98	4	274	research/major-open-problems-2026-12-16/algebra/bulavka-nevo-peled-surface-shifts-all-characteristics.md	placement		pending		4	274	placement		
-K0237	3	98	3	167	research/major-open-problems-2026-12-16/combinatorics/stanley-strong-bruhat-symmetric-chains-all-finite-coxeter-groups.md	placement		pending		3	167	placement		
+K0237	3	98	3	167	research/major-open-problems-2026-12-16/combinatorics/stanley-strong-bruhat-symmetric-chains-all-finite-coxeter-groups.md	placement		admitted	S0123	3	167	placement		results/posets-and-topology/s0123-stanley-coxeter-bruhat-symmetric-chains/PROOF.md
 K0035	3	99	3	210	research/major-open-problems-2026-12-16/algebra/gnacik-kania-suleimanova-exact-parity-threshold.md	placement		pending		3	210	placement		
 K0063	3	99	3	195	research/major-open-problems-2026-12-16/algebra/strong-lefschetz-powers-uniform-monomial-complete-intersections-all-characteristics.md	placement_group_review		pending		3	195	placement_group_review		
 K0606	3	99	3	224	research/major-open-problems-2026-12-16/probability/oz-transient-poisson-brownian-traps-strict-mobility-cost.md	placement		pending		3	224	placement		
-K0638	3	100	3	100	research/major-open-problems-2026-12-16/probability/rath-swart-terpai-frozen-percolation-all-regular-and-pwit-nonendogenous.md	placement		pending		3	100	placement		
-K1541	3	101	3	101	research/major-open-problems-2026-12-16/probability/sousi-thomas-dynamical-erdos-renyi-intermediate-refresh-cutoff.md	placement		pending		3	101	placement		
-K0056	3	101	3	101	research/major-open-problems-2026-12-16/algebra/peeva-stillman-radical-regularity-unbounded-at-three.md	placement		pending		3	101	placement		
+K0638	3	100	3	100	research/major-open-problems-2026-12-16/probability/rath-swart-terpai-frozen-percolation-all-regular-and-pwit-nonendogenous.md	placement		admitted	S0093	3	100	placement		results/analysis-probability-and-optimization/s0093-frozen-percolation-nonendogeny/PROOF.md
+K1541	3	101	3	101	research/major-open-problems-2026-12-16/probability/sousi-thomas-dynamical-erdos-renyi-intermediate-refresh-cutoff.md	placement		admitted	S0095	3	101	placement		results/analysis-probability-and-optimization/s0095-dynamical-er-joint-mixing-profiles/PROOF.md
+K0056	3	101	3	101	research/major-open-problems-2026-12-16/algebra/peeva-stillman-radical-regularity-unbounded-at-three.md	placement		admitted	S0094	3	101	placement		results/algebra-and-coding/s0094-peeva-stillman-radical-regularity/PROOF.md
 K0203	3	101	3	227	research/major-open-problems-2026-12-16/combinatorics/athanasiadis-short-and-long-local-cubical-h-not-unimodal.md	placement		pending		3	227	placement		
 K0221	3	102	4	265	research/major-open-problems-2026-12-16/combinatorics/fishburn-trotter-boolean-lattice-five-not-angle-order.md	placement		pending		4	265	placement		
 K1207	3	102	3	149	research/major-open-problems-2026-12-16/extremal/affine-plane-two-thirds.md	placement		pending		3	149	placement		
 K0273	3	102	3	145	research/major-open-problems-2026-12-16/geometry/aldous-great-circle-empty-belt-corrected-gumbel.md	placement		pending		3	145	placement		
 K1576	3	102	3	135	research/major-open-problems-2026-12-16/topology/linial-meshulam-last-torsion-all-d.md	placement		pending		3	135	placement		
-K1505	3	103	3	103	research/major-open-problems-2026-12-16/probability/liggett-mean-zero-planar-exclusion-infinite-range.md	placement		pending		3	103	placement		
+K1505	3	103	3	103	research/major-open-problems-2026-12-16/probability/liggett-mean-zero-planar-exclusion-infinite-range.md	placement		admitted	S0096	3	103	placement		results/analysis-probability-and-optimization/s0096-centered-planar-exclusion-stationarity/PROOF.md
 K0302	3	103	3	209	research/major-open-problems-2026-12-16/geometry/eggleston-valentine-three-dimensional-minkowski-sum-sharp.md	placement		pending		3	209	placement		
 K0429	3	103	3	156	research/major-open-problems-2026-12-16/probability/aldous-fill-kalai-downward-absorption-cut-counterexample.md	placement		pending		3	156	placement		
-K1243	3	103	3	103	research/major-open-problems-2026-12-16/geometry/fish-nazarov-ryabogin-zvavitch-intersection-body-global-convex-attractor.md	placement		pending		3	103	placement		
+K1243	3	103	3	103	research/major-open-problems-2026-12-16/geometry/fish-nazarov-ryabogin-zvavitch-intersection-body-global-convex-attractor.md	placement		admitted	S0097	3	103	placement		results/discrete-geometry-and-tilings/s0097-intersection-body-global-dynamics/PROOF.md
 K1398	3	103	3	191	research/major-open-problems-2026-12-16/probability/bishop-brownian-crossing-sets-rectifiable.md	placement		pending		3	191	placement		
 K1514	3	104	3	104	research/major-open-problems-2026-12-16/probability/meyre-werner-brownian-cone-occupation-sharp-cdf.md	placement		pending		3	104	placement		
 K0122	3	104	3	181	research/major-open-problems-2026-12-16/analysis/judge-mondal-infinite-interior-critical-points.md	placement		pending		3	181	placement		
@@ -172,7 +172,7 @@ K0253	3	104	3	215	research/major-open-problems-2026-12-16/dynamics/dykstra-sofic
 K0371	3	104	3	175	research/major-open-problems-2026-12-16/graphs/bloch-spectrum-three-edge-connected-graphs.md	placement		pending		3	175	placement		
 K1369	3	104	3	104	research/major-open-problems-2026-12-16/probability/babson-disjoint-order-shuffle-permutation-locus.md	placement		pending		3	104	placement		
 K0393	3	105	3	169	research/major-open-problems-2026-12-16/logic/cherlin-existentially-complete-permutations-two-colour-wqo-and-oscillations.md	placement		pending		3	169	placement		
-K0886	3	105	3	105	research/major-open-problems-2026-12-16/geometry/fejes-toth-heppes-dido-eventual-full.md	placement		pending		3	105	placement		
+K0886	3	105	3	105	research/major-open-problems-2026-12-16/geometry/fejes-toth-heppes-dido-eventual-full.md	placement		admitted	S0099	3	105	placement		results/discrete-geometry-and-tilings/s0099-fejes-toth-heppes-dido/PROOF.md
 K0218	3	105	3	223	research/major-open-problems-2026-12-16/combinatorics/dabrowski-johnson-paulusma-thirteen-obstructions-not-labelled-wqo.md	placement		pending		3	223	placement		
 K0323	3	105	3	209	research/major-open-problems-2026-12-16/geometry/konig-koldobsky-surface-busemann-petty-all-dimensions.md	placement		pending		3	209	placement		
 K0398	3	105	4	249	research/major-open-problems-2026-12-16/logic/mazur-scottish-borel-ranks-countable-powers.md	placement		pending		4	249	placement		
@@ -206,19 +206,19 @@ K0477	3	113	3	113	research/major-open-problems-2026-12-16/probability/daley-pois
 K0488	3	113	3	113	research/major-open-problems-2026-12-16/probability/eisenbaum-khoshnevisan-favorite-points-singleton-polarity.md	placement_group_review		pending		3	113	placement_group_review		
 K0657	3	113	3	113	research/major-open-problems-2026-12-16/probability/spodarev-three-dimensional-wiener-sausage-surface-gaussian-limit.md	placement		pending		3	113	placement		
 K1465	3	113	3	113	research/major-open-problems-2026-12-16/probability/foss-konstantopoulos-continuum-cascade-height.md	placement		pending		3	113	placement		
-K0108	3	115	3	115	research/major-open-problems-2026-12-16/analysis/frehse-isolated-singularity-normal-forms-complete.md	placement		pending		3	115	placement		
+K0108	3	115	3	115	research/major-open-problems-2026-12-16/analysis/frehse-isolated-singularity-normal-forms-complete.md	placement		admitted	S0102	3	115	placement		results/analysis-probability-and-optimization/s0102-frehse-isolated-singularity-normal-forms/PROOF.md
 K0268	3	115	3	214	research/major-open-problems-2026-12-16/geometry/adamowicz-veronelli-bic-log-convex-curvature-converse.md	placement		pending		3	214	placement		
 K0635	3	115	3	230	research/major-open-problems-2026-12-16/probability/random-harmonic-series-sharp-tail.md	placement		pending		3	230	placement		
 K0274	3	116	3	116	research/major-open-problems-2026-12-16/geometry/aldous-largest-empty-box-gumbel-and-aspect-marks.md	placement		pending		3	116	placement		
 K0539	3	116	3	116	research/major-open-problems-2026-12-16/probability/khoshnevisan-pemantle-brownian-sheet-band-sojourn-sharp-rate.md	placement_group_review		pending		3	116	placement_group_review		
 K0578	3	117	3	208	research/major-open-problems-2026-12-16/probability/lyons-average-return-probabilities-rooted-domination-counterexample.md	placement		pending		3	208	placement		
-K0012	3	117	3	117	research/major-open-problems-2026-12-16/algebra/boij-migliore-miro-roig-nagel-zanello-fixed-socle-level-census-unimodality.md	placement		pending		3	117	placement		
+K0012	3	117	3	117	research/major-open-problems-2026-12-16/algebra/boij-migliore-miro-roig-nagel-zanello-fixed-socle-level-census-unimodality.md	placement		admitted	S0103	3	117	placement		results/algebra-and-coding/s0103-fixed-socle-level-hilbert-census/PROOF.md
 K0073	3	117	3	209	research/major-open-problems-2026-12-16/analysis/bacak-reich-two-heat-flows-exact-cat0-classification.md	placement		pending		3	209	placement		
 K0576	3	117	3	214	research/major-open-problems-2026-12-16/probability/lo-wade-centre-of-mass-no-moment-escape.md	placement		pending		3	214	placement		
 K0668	3	117	4	256	research/major-open-problems-2026-12-16/probability/wade-on-line-nearest-neighbour-exact-gaussian-variance.md	placement		pending		4	256	placement		
 K0868	3	117	4	245	research/major-open-problems-2026-12-16/geometry/croft-falconer-guy-incenter-circumcenter-thin-sharp.md	placement		pending		4	245	placement		
 K0982	3	118	3	222	research/major-open-problems-2026-12-16/logic/ordered-induced-wqo-bounded-twin-width.md	placement		pending		3	222	placement		
-K0048	3	118	3	118	research/major-open-problems-2026-12-16/algebra/jelisiejew-smoothability-defect-quadratic.md	placement		pending		3	118	placement		
+K0048	3	118	3	118	research/major-open-problems-2026-12-16/algebra/jelisiejew-smoothability-defect-quadratic.md	placement		admitted	S0105	3	118	placement		results/algebra-and-coding/s0105-jelisiejew-smoothability-defect/PROOF.md
 K0045	3	119	3	209	research/major-open-problems-2026-12-16/algebra/iarrobino-macias-unbounded-gorenstein-components-codimension-three.md	placement		pending		3	209	placement		
 K0164	3	119	3	209	research/major-open-problems-2026-12-16/analysis/mazya-polyharmonic-capacity-overshoot-and-nonsubadditivity.md	placement_group_review		pending		3	209	placement_group_review		
 K0210	3	119	4	250	research/major-open-problems-2026-12-16/combinatorics/cameron-induced-age-sharp-entropy-oscillation.md	placement_group_review		pending		4	250	placement_group_review		
@@ -243,7 +243,7 @@ K0650	3	121	3	214	research/major-open-problems-2026-12-16/probability/scully-pre
 K0669	3	121	3	121	research/major-open-problems-2026-12-16/probability/walton-mandjes-alpha-fair-stochastic-stability.md	placement		pending		3	121	placement		
 K1346	3	121	4	256	research/major-open-problems-2026-12-16/probability/aldous-krikun-sparse-cycles-critical-law.md	placement_group_review		pending		4	256	placement_group_review		
 K0068	3	122	3	209	research/major-open-problems-2026-12-16/analysis/alon-band-berkolaiko-nodal-surplus-gaussian-counterexample.md	placement		pending		3	209	placement		
-K0175	3	122	3	122	research/major-open-problems-2026-12-16/analysis/plichko-popov-narrow-exact-rearrangement-invariant-threshold.md	placement		pending		3	122	placement		
+K0175	3	122	3	122	research/major-open-problems-2026-12-16/analysis/plichko-popov-narrow-exact-rearrangement-invariant-threshold.md	placement		admitted	S0106	3	122	placement		results/analysis-probability-and-optimization/s0106-narrow-operators-gaussian-orlicz-threshold/PROOF.md
 K1558	3	122	3	122	research/major-open-problems-2026-12-16/stanley-supersolvable.md	placement		pending		3	122	placement		
 K0374	3	123	3	123	research/major-open-problems-2026-12-16/graphs/cameron-random-regular-automorphism-group-rational-limits.md	placement		pending		3	123	placement		
 K0922	3	123	3	123	research/major-open-problems-2026-12-16/geometry/melzak-inscribed-right-cylinder-sharp-simplex.md	placement_group_review		pending		3	123	placement_group_review		
@@ -261,15 +261,15 @@ K0152	3	125	4	247	research/major-open-problems-2026-12-16/analysis/mateljevic-no
 K0156	3	125	3	125	research/major-open-problems-2026-12-16/analysis/mazya-angular-oscillatory-multiplier-sharp-ambient-exponent.md	placement_group_review		pending		3	125	placement_group_review		
 K0160	3	125	3	214	research/major-open-problems-2026-12-16/analysis/mazya-fredholm-radius-signed-ray-chains.md	placement_group_review		pending		3	214	placement_group_review		
 K0168	3	125	3	125	research/major-open-problems-2026-12-16/analysis/mazya-weighted-sobolev-distribution-embedding.md	placement_group_review		pending		3	125	placement_group_review		
-K0176	3	125	3	125	research/major-open-problems-2026-12-16/analysis/ptv-bergman-one-hankel-endpoint.md	placement		pending		3	125	placement		
-K0191	3	125	3	125	research/major-open-problems-2026-12-16/analysis/voros-avila-sharp-target-gate.md	placement		pending		3	125	placement		
+K0176	3	125	3	125	research/major-open-problems-2026-12-16/analysis/ptv-bergman-one-hankel-endpoint.md	placement		admitted	S0107	3	125	placement		results/analysis-probability-and-optimization/s0107-bergman-a1-hankel-endpoint/PROOF.md
+K0191	3	125	3	125	research/major-open-problems-2026-12-16/analysis/voros-avila-sharp-target-gate.md	placement		admitted	S0108	3	125	placement		results/analysis-probability-and-optimization/s0108-voros-avila-exact-target-criterion/PROOF.md
 K0267	3	125	3	125	research/major-open-problems-2026-12-16/geometric-measure-theory/zindulka-hu-taylor-all-metric-spaces.md	placement		pending		3	125	placement		
 K0603	3	125	3	125	research/major-open-problems-2026-12-16/probability/nazarathy-finite-buffer-bravo-conjecture.md	placement_group_review		pending		3	125	placement_group_review		
 K0646	3	125	3	125	research/major-open-problems-2026-12-16/probability/saumard-wellner-multivariate-efron-gaussian-rigidity.md	placement		pending		3	125	placement		
 K0738	3	125	3	214	research/major-open-problems-2026-12-16/analysis/brezis-blaschke-sharp-local-threshold.md	placement		pending		3	214	placement		
 K0750	3	125	3	125	research/major-open-problems-2026-12-16/analysis/mardby-rowlett-dirichlet-simplex-sharp-heat-trace.md	placement		pending		3	125	placement		
 K1410	3	125	3	125	research/major-open-problems-2026-12-16/probability/brownian-double-times-all-directions.md	placement		pending		3	125	placement		
-K0179	3	126	3	126	research/major-open-problems-2026-12-16/analysis/riesz-capacity-connected-jump-sets.md	placement		pending		3	126	placement		
+K0179	3	126	3	126	research/major-open-problems-2026-12-16/analysis/riesz-capacity-connected-jump-sets.md	placement		admitted	S0109	3	126	placement		results/analysis-probability-and-optimization/s0109-riesz-capacity-exponent-jumps/PROOF.md
 K0109	3	126	3	209	research/major-open-problems-2026-12-16/analysis/freitas-laugesen-perimeter-robin-collapse-counterexamples.md	placement_group_review		pending		3	209	placement_group_review		
 K0144	3	126	3	214	research/major-open-problems-2026-12-16/analysis/lucardesi-zucco-simply-connected-sharp-slopes.md	placement		pending		3	214	placement		
 K0153	3	126	3	205	research/major-open-problems-2026-12-16/analysis/mateljevic-prescribed-value-sharp-harmonic-schwarz.md	placement		pending		3	205	placement		
@@ -278,18 +278,18 @@ K0333	3	126	4	245	research/major-open-problems-2026-12-16/geometry/melzak-ellips
 K0356	3	126	3	209	research/major-open-problems-2026-12-16/geometry/soranzo-volcic-different-section-dimensions-ball-nonuniqueness.md	placement		pending		3	209	placement		
 K0801	3	126	3	126	research/major-open-problems-2026-12-16/combinatorics/jeffs-convex-union-representability-decision.md	placement		pending		3	126	placement		
 K0823	3	126	3	126	research/major-open-problems-2026-12-16/convex-geometry/werner-gaussian-affine-surface-area.md	placement		pending		3	126	placement		
-K0920	3	126	3	126	research/major-open-problems-2026-12-16/geometry/melzak-convex-hull-arc-all-convex-bodies.md	placement		pending		3	126	placement		
+K0920	3	126	3	126	research/major-open-problems-2026-12-16/geometry/melzak-convex-hull-arc-all-convex-bodies.md	placement		admitted	S0110	3	126	placement		results/discrete-geometry-and-tilings/s0110-melzak-hull-generating-arc/PROOF.md
 K0930	3	126	4	243	research/major-open-problems-2026-12-16/geometry/ou-pan-constant-k-width-exact-large-even-minimum.md	placement		pending		4	243	placement		
-K0959	3	126	3	126	research/major-open-problems-2026-12-16/geometry/winter-finite-pointed-polytope-reconstruction.md	placement		pending		3	126	placement		
-K1299	3	126	3	126	research/major-open-problems-2026-12-16/geometry/voronoi-unconditional-binary-code.md	placement		pending		3	126	placement		
+K0959	3	126	3	126	research/major-open-problems-2026-12-16/geometry/winter-finite-pointed-polytope-reconstruction.md	placement		admitted	S0111	3	126	placement		results/discrete-geometry-and-tilings/s0111-winter-pointed-polytope-reconstruction/PROOF.md
+K1299	3	126	3	126	research/major-open-problems-2026-12-16/geometry/voronoi-unconditional-binary-code.md	placement		admitted	S0112	3	126	placement		results/discrete-geometry-and-tilings/s0112-voronoi-unconditional-parallelohedra/PROOF.md
 K0556	3	127	3	127	research/major-open-problems-2026-12-16/probability/kosygina-zerner-unbounded-positive-cookie-ballisticity.md	placement		pending		3	127	placement		
-K0281	3	127	3	127	research/major-open-problems-2026-12-16/geometry/barker-larman-ellipsoid-general-inner.md	placement		pending		3	127	placement		
+K0281	3	127	3	127	research/major-open-problems-2026-12-16/geometry/barker-larman-ellipsoid-general-inner.md	placement		admitted_rescoped	S0113	3	127	placement		results/discrete-geometry-and-tilings/s0113-barker-larman-sectional-tomography/PROOF.md
 K0348	3	127	3	127	research/major-open-problems-2026-12-16/geometry/ryabogin-yaskin-zvavitch-congruent-maximal-sections-all-dimensions.md	placement		pending		3	127	placement		
 K0354	3	127	3	127	research/major-open-problems-2026-12-16/geometry/schneider-zonoid-cap-body-classification.md	placement		pending		3	127	placement		
 K0602	3	127	3	127	research/major-open-problems-2026-12-16/probability/nagy-schutt-werner-weighted-floating-volume-first-variation.md	placement		pending		3	127	placement		
 K0696	3	128	3	128	research/major-open-problems-2026-12-16/topology/hanani-tutte-two-amalgamation.md	placement		pending		3	128	placement		
 K0405	3	128	3	128	research/major-open-problems-2026-12-16/number-theory/ruzsa-natural-density-iterated-sumset-gaps.md	placement		pending		3	128	placement		
-K0314	3	128	3	128	research/major-open-problems-2026-12-16/geometry/hug-schneider-two-arbitrary-mixed-volume.md	placement		pending		3	128	placement		
+K0314	3	128	3	128	research/major-open-problems-2026-12-16/geometry/hug-schneider-two-arbitrary-mixed-volume.md	placement		admitted	S0114	3	128	placement		results/discrete-geometry-and-tilings/s0114-hug-schneider-two-arbitrary-mixed-volume/PROOF.md
 K0132	3	130	4	320	research/major-open-problems-2026-12-16/analysis/kiselev-even-calderon-zygmund-clm-blowup.md	placement		pending		4	320	placement		
 K0543	3	131	4	328	research/major-open-problems-2026-12-16/probability/khoshnevisan-revesz-largest-zero-square-finite-sharp-tail.md	placement_group_review		pending		4	328	placement_group_review		
 K0888	3	131	4	256	research/major-open-problems-2026-12-16/geometry/fodor-hug-ziebarth-bako-szabo-circumscribed-joint-variance-clt.md	placement_group_review		pending		4	256	placement_group_review		
@@ -308,7 +308,7 @@ K0852	3	132	3	132	research/major-open-problems-2026-12-16/geometry/avis-devroye-
 K0908	3	132	3	132	research/major-open-problems-2026-12-16/geometry/klein-wessler-fixed-excess-volume-limit.md	placement		pending		3	132	placement		
 K0934	3	132	3	132	research/major-open-problems-2026-12-16/geometry/perles-simplex-all-generalized-permutohedra.md	placement		pending		3	132	placement		
 K1029	3	132	3	132	research/major-open-problems-2026-12-16/thomas/csp-ordered-random-hypergraph-unnamed.md	placement_group_review		pending		3	132	placement_group_review		
-K0105	3	133	3	133	research/major-open-problems-2026-12-16/analysis/fagnola-gaussian-semigroup-analyticity-classification.md	placement		pending		3	133	placement		
+K0105	3	133	3	133	research/major-open-problems-2026-12-16/analysis/fagnola-gaussian-semigroup-analyticity-classification.md	placement		admitted	S0116	3	133	placement		results/analysis-probability-and-optimization/s0116-fagnola-gaussian-analyticity/PROOF.md
 K0066	3	133	3	133	research/major-open-problems-2026-12-16/algebra/zanello-ternary-type-two-level-log-concavity-full.md	placement		pending		3	133	placement		
 K0756	3	134	4	316	research/major-open-problems-2026-12-16/analysis/meshulam-envelope-all-finite-abelian.md	placement		pending		4	316	placement		
 K1374	3	134	4	344	research/major-open-problems-2026-12-16/probability/banuelos-mariano-wang-exit-moment-sharp-infimum.md	placement		pending		4	344	placement		
@@ -335,7 +335,7 @@ K0010	3	140	3	140	research/major-open-problems-2026-12-16/algebra/becker-mosheif
 K0011	3	140	4	274	research/major-open-problems-2026-12-16/algebra/bedford-whitaker-block-nullity-paley-sharp.md	placement		pending		4	274	placement		
 K1437	3	140	3	140	research/major-open-problems-2026-12-16/probability/comte-dorsman-gardner-universal-intraqueue-sweeps.md	placement		pending		3	140	placement		
 K0855	3	142	3	142	research/major-open-problems-2026-12-16/geometry/barany-convex-subpolytopes-all-dimensional-quenched-census.md	placement		pending		3	142	placement		
-K0185	3	142	3	142	research/major-open-problems-2026-12-16/analysis/shapiro-visual-harmonic-measure.md	placement		pending		3	142	placement		
+K0185	3	142	3	142	research/major-open-problems-2026-12-16/analysis/shapiro-visual-harmonic-measure.md	placement		admitted	S0118	3	142	placement		results/analysis-probability-and-optimization/s0118-visual-angle-harmonic-measure/PROOF.md
 K1030	3	142	3	142	research/major-open-problems-2026-12-16/thomas/thomas-branching-towers.md	placement_group_review		pending		3	142	placement_group_review		
 K0024	3	143	4	365	research/major-open-problems-2026-12-16/algebra/cameron-tarzi-pech-weak-categoricity-clone-obstruction.md	placement		pending		4	365	placement		
 K0236	3	143	3	143	research/major-open-problems-2026-12-16/combinatorics/stanley-differential-posets-rank-selected-rationality.md	placement		pending		3	143	placement		
@@ -345,7 +345,7 @@ K1390	3	143	3	143	research/major-open-problems-2026-12-16/probability/benjamini-
 K1453	3	143	4	367	research/major-open-problems-2026-12-16/probability/edelsbrunner-nikitenko-voronoi-scapes-exact-variance-and-clt.md	placement_group_review		pending		4	367	placement_group_review		
 K0811	3	144	3	144	research/major-open-problems-2026-12-16/combinatorics/pouzet-zaguia-proper-interval-semiorder-countable-bqo-and-antichain-packing.md	placement		pending		3	144	placement		
 K0034	3	144	3	144	research/major-open-problems-2026-12-16/algebra/froberg-lundqvist-exterior-hochster-laksov-complete.md	placement		pending		3	144	placement		
-K0155	3	144	3	144	research/major-open-problems-2026-12-16/analysis/mazur-plichko-zagorodnyuk-polynomial-no-affine-factorization.md	placement		pending		3	144	placement		
+K0155	3	144	3	144	research/major-open-problems-2026-12-16/analysis/mazur-plichko-zagorodnyuk-polynomial-no-affine-factorization.md	placement		admitted	S0120	3	144	placement		results/analysis-probability-and-optimization/s0120-plichko-zagorodnyuk-arbitrary-outer-factorization/PROOF.md
 K0247	3	144	3	144	research/major-open-problems-2026-12-16/dynamics/aldous-fixed-city-gradient-convergence-multistability.md	placement		pending		3	144	placement		
 K0427	3	144	4	321	research/major-open-problems-2026-12-16/probability/aldous-fill-arc-transitive-praeger-xu-exact-times.md	placement		pending		4	321	placement		
 K0640	3	144	3	144	research/major-open-problems-2026-12-16/probability/rath-valesin-spreadout-product-domination-both-obstructions.md	placement_group_review		pending		3	144	placement_group_review		
@@ -367,8 +367,8 @@ K0956	3	147	3	147	research/major-open-problems-2026-12-16/geometry/vershik-funda
 K0971	3	147	3	147	research/major-open-problems-2026-12-16/information-theory/jog-anantharam-low-entropy-minimum-subgroup.md	placement		pending		3	147	placement		
 K1180	3	148	4	250	research/major-open-problems-2026-12-16/discrete/hajos-bounded-genus-finite-reduction.md	placement		pending		4	250	placement		
 K0046	3	148	3	148	research/major-open-problems-2026-12-16/algebra/cerminara-gondim-ilardi-zappala-quadratic-gorenstein-asymptotic-counterexample.md	placement		pending		3	148	placement		
-K0095	3	149	3	149	research/major-open-problems-2026-12-16/analysis/cowen-maccluer-ball-no-universal-composition-hilbert-space.md	placement		pending		3	149	placement		
-K0102	3	149	3	149	research/major-open-problems-2026-12-16/analysis/dyakonov-h1-model-traces-stolz-cone-counterexample.md	placement		pending		3	149	placement		
+K0095	3	149	3	149	research/major-open-problems-2026-12-16/analysis/cowen-maccluer-ball-no-universal-composition-hilbert-space.md	placement		admitted	S0121	3	149	placement		results/analysis-probability-and-optimization/s0121-universal-composition-hilbert-space/PROOF.md
+K0102	3	149	3	149	research/major-open-problems-2026-12-16/analysis/dyakonov-h1-model-traces-stolz-cone-counterexample.md	placement		admitted	S0122	3	149	placement		results/analysis-probability-and-optimization/s0122-dyakonov-h1-model-traces/PROOF.md
 K0113	3	149	4	252	research/major-open-problems-2026-12-16/analysis/ger-mazur-higher-jensen-convex-norm-continuity.md	placement		pending		4	252	placement		
 K0133	3	149	3	149	research/major-open-problems-2026-12-16/analysis/kolountzakis-lev-finite-measure-quasicrystal-tiling-rigidity.md	placement		pending		3	149	placement		
 K0193	3	149	3	149	research/major-open-problems-2026-12-16/analysis/walker-centered-disjoint-selection-packing-density.md	placement		pending		3	149	placement		
@@ -686,7 +686,7 @@ K0623	3	207	3	207	research/major-open-problems-2026-12-16/probability/pete-timar
 K0759	3	208	4	247	research/major-open-problems-2026-12-16/analysis/neumann-infinitely-many-superlevel-components.md	placement		pending		4	247	placement		
 K0123	3	209	4	245	research/major-open-problems-2026-12-16/analysis/kadec-critical-fourier-log-and-multivariate-obstruction.md	placement		pending		4	245	placement		
 K0162	3	209	4	301	research/major-open-problems-2026-12-16/analysis/mazya-logarithmic-heat-exact-poles.md	placement		pending		4	301	placement		
-K0029	3	210	3	210	research/major-open-problems-2026-12-16/algebra/conca-positive-characteristic-koszul-betti-lex-gin-question.md	placement		pending		3	210	placement		
+K0029	3	210	3	210	research/major-open-problems-2026-12-16/algebra/conca-positive-characteristic-koszul-betti-lex-gin-question.md	placement		admitted	S0124	3	210	placement		results/algebra-and-coding/s0124-conca-positive-characteristic-koszul-betti/PROOF.md
 K0170	3	210	4	290	research/major-open-problems-2026-12-16/analysis/nayak-meromorphic-real-family-three-quasiconformal-classes.md	placement		pending		4	290	placement		
 K0257	3	210	4	266	research/major-open-problems-2026-12-16/dynamics/graphon-directed-consensus-no-dwell.md	placement		pending		4	266	placement		
 K0359	3	210	4	335	research/major-open-problems-2026-12-16/geometry/synge-poncelet-point-nonalgebraic.md	placement		pending		4	335	placement		
@@ -701,7 +701,7 @@ K0190	3	214	3	214	research/major-open-problems-2026-12-16/analysis/truncated-toe
 K0195	3	214	3	214	research/major-open-problems-2026-12-16/analysis/wickstead-f-algebra-order-ideals-regular-operators.md	placement		pending		3	214	placement		
 K0409	3	214	3	214	research/major-open-problems-2026-12-16/operator-theory/brown-kim-koopman-norm-convex-hull.md	placement		pending		3	214	placement		
 K0755	3	214	4	252	research/major-open-problems-2026-12-16/analysis/mazya-parabolic-hilbert-trace-arbitrary-open-domains.md	placement_group_review		pending		4	252	placement_group_review		
-K0761	3	214	3	170	research/major-open-problems-2026-12-16/analysis/plichko-popov-hilbert-singular-operators-narrow.md	placement		pending		3	170	placement		
+K0761	3	214	3	170	research/major-open-problems-2026-12-16/analysis/plichko-popov-hilbert-singular-operators-narrow.md	support	K0175	grouped	S0106	3	170	placement		results/analysis-probability-and-optimization/s0106-narrow-operators-gaussian-orlicz-threshold/PROOF.md
 K0814	3	214	4	303	research/major-open-problems-2026-12-16/combinatorics/smith-trotter-fractional-local-dimension-width-sharp-constant.md	placement		pending		4	303	placement		
 K0894	3	214	4	324	research/major-open-problems-2026-12-16/geometry/glasgo-floating-body-noninjective.md	placement		pending		4	324	placement		
 K0085	3	215	4	311	research/major-open-problems-2026-12-16/analysis/bourin-harada-lee-absolute-order-functional-calculus-counterexample.md	placement		pending		4	311	placement		

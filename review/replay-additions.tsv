@@ -106,3 +106,5 @@ exit	script	seconds	last_line
 0	results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-refined-hstz-verify-fast.js	1012.5	All 55 fixed witness degrees n=10..64 passed (12,308,042 partitions).
 0	results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-refined-hstz-verify.js		Small n10..16 direct oracle comparison passed; full plain search not rerun, equivalent exact fast verifier passed.
 0	results/analysis-probability-and-optimization/s0044-carlen-frank-lieb-optimal-exponent/coefficient-certificate.py		324 exact coefficient slots verified
+0	results/algebra-and-coding/s0091-holleben-nicklasson-gorenstein-roller-coaster/holleben-nicklasson-g-quadratic-gorenstein-odd-midpoint-replay.js	0.1	}
+0	results/posets-and-topology/s0123-stanley-coxeter-bruhat-symmetric-chains/stanley-strong-bruhat-symmetric-chains-root-orbit-replay.js	0.1	}

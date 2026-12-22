@@ -39,3 +39,5 @@ python3 review/tools/check_release.py
 ~~~
 
 For new verdicts, use the [review workflow](../review/README.md). Historical overlap and exclusion notes are retained even when a result leaves the ranking.
+
+- [Campaign decision and timestamp provenance](campaign-dec16/README.md) records exact archived Git dates and scoped priority checks for the December 16–20 campaign.

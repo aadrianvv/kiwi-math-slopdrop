@@ -5,3 +5,11 @@ This work queue tracks the 1,710 candidate packages in the dated research campai
 Each publication batch should preserve prior proof paths and relative incumbent order, independently screen the exact claim and literature at the appropriate level, retain dependencies and computational checks, record the public ID here, and regenerate and validate the ranking, project pages and MSC subject navigation. Any scope changes, holds, duplicates or merged companions must be recorded before closing the queue.
 
 The immutable referee tier and anchor columns preserve the initial placement review. Later editorial placement overrides carry an explicit reason. `incumbents.tsv` freezes the original order and metadata fingerprints; reviewed in-place updates must receive an explicit entry in `incumbent-upgrades.tsv`. The standard release check verifies every docket ID and its relation to the live ranking.
+
+`sources.tsv` accounts for every one of the 3,646 files at the pinned dated campaign commit, keyed by source path, original Git blob and associated docket IDs. The release checker verifies imported-file source hashes and reports distinct published source coverage; source-file coverage is not a theorem count. Unimported files of an admitted package are not silently deemed reviewed.
+
+[Date-stamped priority sweep of the first 54 packages](FRESHNESS-2026-12-22.md) and its [per-result search matrix](freshness-2026-12-22.tsv). These supplement the linked individual literature reports; absence of a match is not proof of global novelty.
+
+## Timestamp evidence
+
+[source-dates.tsv](source-dates.tsv) records first path appearance and first occurrence of the exact archived source blob on the pinned campaign ancestry, with Git author and committer UTC timestamps (second precision). For the original 831 ranked entries, [incumbent-dates.tsv](incumbent-dates.tsv) gives equivalent evidence on the original main ancestry. The latter is not a reconstruction of discovery time before the initial history-free release. [Ranked source-date crosswalk](ranked-source-dates.tsv) shows the archived source evidence for admitted S entries. These are recorded Git times, not guarantees of first public accessibility, earliest private proof, or priority; a later independently published overlap can have an earlier private draft.

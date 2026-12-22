@@ -353,6 +353,8 @@ def validate_proof_paths(rows, catalog_paths):
 
 
 def main():
+    from build_campaign_provenance import main as build_campaign_provenance
+    build_campaign_provenance()
     rows = ranking_with_novelty()
     catalog = records("catalog.tsv")
     catalog_paths = {c["id"]: c["path"] for c in catalog}
