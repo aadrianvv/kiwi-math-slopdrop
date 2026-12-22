@@ -1724,3 +1724,27 @@ Files from the Astra 6.3 collection are grouped by catalog entry. The main link 
 ## [R583](../results/analysis-probability-and-optimization/r583-online-mst-scalar-thresholds/PROOF.md)
 
 - [`PROOF.md`](../results/analysis-probability-and-optimization/r583-online-mst-scalar-thresholds/PROOF.md) — Primary
+
+## [S0001](../results/analysis-probability-and-optimization/s0001-aldous-nonreversible-meeting/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0001-aldous-nonreversible-meeting/PROOF.md) — Primary
+
+## [S0002](../results/discrete-geometry-and-tilings/s0002-schaffer-girth/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s0002-schaffer-girth/PROOF.md) — Primary
+- [`schaffer-girth-interval-verifier.js`](../results/discrete-geometry-and-tilings/s0002-schaffer-girth/schaffer-girth-interval-verifier.js) — Code
+- [`schaffer-girth-laurent-verifier.js`](../results/discrete-geometry-and-tilings/s0002-schaffer-girth/schaffer-girth-laurent-verifier.js) — Code
+
+## [S0003](../results/analysis-probability-and-optimization/s0003-dembo-brownian-cover/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0003-dembo-brownian-cover/PROOF.md) — Primary
+- [`dembo-brownian-continuum-cover-spatial-extremes.md`](../results/analysis-probability-and-optimization/s0003-dembo-brownian-cover/dembo-brownian-continuum-cover-spatial-extremes.md) — Notes or data
+
+## [S0004](../results/discrete-geometry-and-tilings/s0004-ellipse-convex-position/PROOF.md)
+
+- [`PROOF.md`](../results/discrete-geometry-and-tilings/s0004-ellipse-convex-position/PROOF.md) — Primary
+
+## [S0005](../results/analysis-probability-and-optimization/s0005-brownian-angular-recovery/PROOF.md)
+
+- [`PROOF.md`](../results/analysis-probability-and-optimization/s0005-brownian-angular-recovery/PROOF.md) — Primary
+- [`pemantle-peres-pitman-yor-scalar-angular-occupation.md`](../results/analysis-probability-and-optimization/s0005-brownian-angular-recovery/pemantle-peres-pitman-yor-scalar-angular-occupation.md) — Notes or data

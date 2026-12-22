@@ -51,3 +51,9 @@ Third-party exception: Files under formalization/KiwiLean/ThirdParty/AnthropicMa
 Third-party exception: Files under formalization/vendor/openai-polar-products/, including the documentation and notices there, are distributed under Apache License, Version 2.0 as described in that subtree's LICENSE and NOTICE. Other repository license terms are unchanged.
 
 Third-party exception: Files under formalization/vendor/anthropic-lrr-gaussian/, including the documentation and notices there, are distributed under Apache License, Version 2.0 as described in that subtree's LICENSE and NOTICE. Other repository license terms are unchanged.
+
+Third-party exception: integration/msc2020-codes.txt contains bare MSC2020
+identifiers from Mathematical Reviews and zbMATH, with source attribution, and
+retains the source CC BY-NC-SA 4.0 terms. No MSC descriptions are copied. The
+repository's other license terms and original classification judgments are
+unchanged. See integration/SUBJECTS.md.

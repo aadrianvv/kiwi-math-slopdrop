@@ -1944,3 +1944,6 @@ results/analysis-probability-and-optimization/r260-markov-compactification/PATHS
 results/analysis-probability-and-optimization/r260-markov-compactification/PATHS.md	17	GENERAL-MEASURES.md	results/analysis-probability-and-optimization/r260-markov-compactification/GENERAL-MEASURES.md
 results/analysis-probability-and-optimization/r260-markov-compactification/NO-COMPACT.md	3	GENERAL-MEASURES.md	results/analysis-probability-and-optimization/r260-markov-compactification/GENERAL-MEASURES.md
 results/analysis-probability-and-optimization/r325-online-mst/FINITE-N-RATE.md	16	../r583-online-mst-scalar-thresholds/PROOF.md	results/analysis-probability-and-optimization/r583-online-mst-scalar-thresholds/PROOF.md
+results/discrete-geometry-and-tilings/s0002-schaffer-girth/PROOF.md	115	schaffer-girth-interval-verifier.js	results/discrete-geometry-and-tilings/s0002-schaffer-girth/schaffer-girth-interval-verifier.js
+results/discrete-geometry-and-tilings/s0002-schaffer-girth/PROOF.md	161	schaffer-girth-laurent-verifier.js	results/discrete-geometry-and-tilings/s0002-schaffer-girth/schaffer-girth-laurent-verifier.js
+results/analysis-probability-and-optimization/s0003-dembo-brownian-cover/dembo-brownian-continuum-cover-spatial-extremes.md	3	PROOF.md	results/analysis-probability-and-optimization/s0003-dembo-brownian-cover/PROOF.md

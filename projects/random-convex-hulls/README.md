@@ -14,12 +14,12 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 1. Signature results** (3) | | | |
 | **6.** | [The Bárány–Reitzner wet-part variance conjecture in all dimensions](../../results/discrete-geometry-and-tilings/r191-barany-reitzner-variance/PROOF.md) | R191 | ✅ | [✓](../../review/reports/r191.md#5-prior-work) |
-| **30.** | [Joint Gaussian approximation for random hulls, including unbounded log-concave laws](../../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LOG-CONCAVE.md) | R551 | ⬜ | [✓](../../review/reports/r551.md#5-prior-work) |
-| **33.** | [Sharp fastest intrinsic-volume approximation by random hulls](../../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/SECOND-LOG.md) | R550 | ⬜ | [✓](../../review/reports/r550.md#5-prior-work) |
+| **35.** | [Joint Gaussian approximation for random hulls, including unbounded log-concave laws](../../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LOG-CONCAVE.md) | R551 | ⬜ | [✓](../../review/reports/r551.md#5-prior-work) |
+| **38.** | [Sharp fastest intrinsic-volume approximation by random hulls](../../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/SECOND-LOG.md) | R550 | ⬜ | [✓](../../review/reports/r550.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (1) | | | |
-| **166.** | [Random hulls in fixed polytopes: flag-additive variances and full logarithmic expansions](../../results/discrete-geometry-and-tilings/r215-random-polytope-flag-expansions/PROOF.md) | R215 | ⬜ | [✓](../../review/reports/r215.md#5-prior-work) |
+| **171.** | [Random hulls in fixed polytopes: flag-additive variances and full logarithmic expansions](../../results/discrete-geometry-and-tilings/r215-random-polytope-flag-expansions/PROOF.md) | R215 | ⬜ | [✓](../../review/reports/r215.md#5-prior-work) |
 | | **Tier 4. Flagships** (1) | | | |
-| **256.** | [Affine-surface-area covariance and higher differences of expected face counts](../../results/discrete-geometry-and-tilings/r285-random-hull-affine-limits/PROOF.md) | R285 | ⬜ | [✓](../../review/reports/r285.md#5-prior-work) |
+| **261.** | [Affine-surface-area covariance and higher differences of expected face counts](../../results/discrete-geometry-and-tilings/r285-random-hull-affine-limits/PROOF.md) | R285 | ⬜ | [✓](../../review/reports/r285.md#5-prior-work) |
 
 ---
 

@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 from check_links import links
+from build_subjects import SUBJECTS, build_subject_pages
 
 ROOT = Path(__file__).resolve().parents[2]
 FIELDS = [  # catalog field, results/ subfolder, display name
@@ -49,7 +50,7 @@ def block(text, name, body):
 
 
 def public_id(row):
-    """Chapter aliases take precedence in reading views. R keys remain in the data."""
+    """Chapter aliases take precedence in reading views. Stable keys remain in the data."""
     return row["project_part"] or row["id"].replace("Wave ", "W").replace("Audit ", "A.")
 
 
@@ -126,7 +127,7 @@ STATUS = {"⬜", "⚙️", "🖥️", *LEAN}
 
 
 def public_text(text, by_id):
-    return re.sub(r"\bR\d{3}\b", lambda m: public_id(by_id[m[0]]) if m[0] in by_id else m[0], text)
+    return re.sub(r"\b(?:R[0-9]+|[S-T][0-9]{4,})\b", lambda m: public_id(by_id[m[0]]) if m[0] in by_id else m[0], text)
 
 
 def ranking_table(rows, prefix="", anchors=False):
@@ -140,6 +141,40 @@ def ranking_table(rows, prefix="", anchors=False):
         for r in entries:
             lines.append(table_row(r, prefix))
     return lines
+
+
+README_PREVIEW_RANK = 50
+
+
+def preview_rows(rows):
+    # Include every entry tied at rank 50.
+    return [r for r in rows if int(r["rank"]) <= README_PREVIEW_RANK]
+
+
+def tier_pages(rows):
+    """Emit complete, renderable tier indexes and retain old root tier anchors."""
+    index = ["# Browse by rank tier", "", "[Overview](../../README.md) | [Detailed ranking](../../RANKING.md)", ""]
+    root_links = ["", "### Complete tier rankings", "",
+                  "The root table is a preview; every ranked contribution appears in the detailed "
+                  "ranking, the following tier pages, and the canonical ranking data.", ""]
+    destination = ROOT / "integration/tiers"
+    destination.mkdir(parents=True, exist_ok=True)
+    names = {"README.md"}
+    for tier, group in groupby(rows, lambda r: r["tier"]):
+        entries = list(group)
+        title = entries[0]["tier_name"]
+        filename = f"tier-{tier}.md"
+        names.add(filename)
+        intro = f"**{len(entries)} entries** in global rank order."
+        index_page(f"integration/tiers/{filename}", f"Tier {tier}. {title}", intro, entries)
+        index.append(f"- [Tier {tier}. {title}]({filename}) ({len(entries)})")
+        anchor = f"t{tier}-" + title.lower().replace(" ", "-")
+        root_links.append(f'- <a name="{anchor}"></a>[Tier {tier}. {title}](integration/tiers/{filename}) ({len(entries)})')
+    put("integration/tiers/README.md", index)
+    for path in destination.glob("*.md"):
+        if path.name not in names:
+            path.unlink()
+    return root_links
 
 
 def tier_summary(rows):
@@ -290,7 +325,7 @@ def validate_proof_paths(rows, catalog_paths):
         if set(item) != {"id", "project", "path"} or not all(item.values()):
             raise ValueError("Malformed retained chapter record")
         code, key, path = item["id"], item["project"], item["path"]
-        if (code in kept or not re.fullmatch(r"R[0-9]+", code)
+        if (code in kept or not re.fullmatch(r"(?:R[0-9]+|[S-T][0-9]{4,})", code)
                 or not re.fullmatch(r"P[0-9]+", key) or sizes[key] < 2):
             raise ValueError(f"Check retained chapter {code} in {key}")
         kept[code] = (key, path)
@@ -368,7 +403,8 @@ def main():
                         f'<td align="right"><b>{len(all_ids)}</b></td><td align="right">{len(selected)}</td></tr>')
     overview += ["</tbody>", "</table>"]
     tiers = tier_summary(rows)
-    ranking = ranking_table(rows, anchors=True)
+    ranking = [f"Showing ranks 1–{README_PREVIEW_RANK}; [complete detailed ranking](RANKING.md).", "",
+               *ranking_table(preview_rows(rows)), *tier_pages(rows)]
     detailed_ranking(rows)
     redirect("integration/RANKING.md", "the detailed ranking", "../RANKING.md")
     results = ["# Results on externally posed problems", "",
@@ -447,6 +483,8 @@ def main():
     comparison = list(comparison_rows(rows))
     put("integration/fable.tsv", ["\t".join(comparison[0]),
                                   *("\t".join(r.values()) for r in comparison)])
+    if (ROOT / SUBJECTS).is_file():
+        fields = build_subject_pages(rows)
     chapters = sum(r["shelf"] == "projects" for r in rows)
     text = re.sub(r"^\*\*\d+ ranked contributions.*$",
                   f"**{len(rows)} ranked contributions** comprise **{len(rows)-chapters} standalone entries** "

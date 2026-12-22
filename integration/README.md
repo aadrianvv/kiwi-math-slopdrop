@@ -19,6 +19,14 @@ The original collection comes from commit `20be85c9a0e9e6b47c184e6e82b37381409c5
 
 [fable.tsv](fable.tsv) records the historical comparison of the 188 additions. Its original estimates considered one insertion at a time. The unprefixed ranks, tie sizes, titles, tiers and paths follow the combined ranking. Use the root ranking for the current order. Historical review reports and editorial discussions may cite older ranks.
 
+## Mathematical subjects
+
+The [subject index](subjects/README.md) gives a separate mathematical browse
+view and does not change the stored shelf or manuscript location. See
+[classification rules](SUBJECTS.md) and [subject metadata](subjects.tsv).
+The [tier indexes](tiers/README.md) retain the entire global order split
+across manageable pages.
+
 ## Maintaining the indexes
 
 Edit the ranking data, catalog and project order together when moving an entry. Preserve stable IDs. Use the stable key in report headers. To rebuild the public pages and check local references, run from the repository root

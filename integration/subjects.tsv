@@ -1,0 +1,837 @@
+id	primary_msc	secondary_msc	classification_status
+R189	11H	52C	assigned
+R190	06A	03E	assigned
+R009	60G50	05A	assigned
+R401	13D	13H	assigned
+R402	13D	13H	assigned
+R191	52A22	60D	assigned
+R404	60K	82B	assigned
+R192	52A	46B	assigned
+R403	42C	52A	assigned
+R007	05A17	05C 60C	assigned
+R399	05C	03C 68Q	assigned
+R193	52C	11H	assigned
+R398	60K	82B	assigned
+R400	30D		assigned
+R549	05C		assigned
+R199	11B30	11A	assigned
+R412	68W	05C	tentative
+R011	05D	94A	assigned
+R033	60G	26C	assigned
+R052	52C		assigned
+R006	60G	28A	assigned
+R407	03C	20B	assigned
+R405	37F	30C	assigned
+R552	05C		assigned
+R012	06A	05A	assigned
+R419	52C	05E	assigned
+R420	52C		assigned
+R406	30D		assigned
+R015	11N	11B	tentative
+R551	60D	52A22 60F	assigned
+R410	60K	82B	assigned
+R411	26D	41A	assigned
+R550	52A22	60D	assigned
+R020	60G22	60F	assigned
+R418	20B	03C	assigned
+R417	30D		assigned
+R408	03C	06A	assigned
+R008	60J	28A	assigned
+R194	26D	42A 35A	assigned
+R195	11H	52C 60D	assigned
+R414	60K	82B	assigned
+R014	60J		assigned
+R409	42A		assigned
+R475	03C	03B 68Q	assigned
+R024	60G22		assigned
+R424	60J		assigned
+R426	60K	82B	assigned
+R561	52A22	60D	assigned
+R209	94B	68W	assigned
+R421	41A	30C 52A	assigned
+R553	05B15	60C	assigned
+R430	20B	03C	assigned
+R439	20B	03C	assigned
+R449	52A		assigned
+R196	41A		assigned
+R569	60K		assigned
+R438	60K	82B	assigned
+R574	62F	05C 60G	tentative
+R002	05C	60C 20K	tentative
+R435	05E	20B 13A	assigned
+R436	05E	20B 13A	assigned
+R016	60J		assigned
+R445	42A		assigned
+R422	60K	82B	assigned
+R554	68W	05C	assigned
+R570	60C	06A	assigned
+R212	60C	05C	assigned
+R568	60C	05A	assigned
+R431	13F	05E 52B	assigned
+R223	60K	90B	assigned
+R555	11B13		assigned
+R023	05C		assigned
+R577	60G	28C	assigned
+R441	34M	30D	assigned
+R065	11K	65C	assigned
+R042	60C	15B	assigned
+R031	60G	26C	assigned
+R465	60K	82B	assigned
+R556	05C		assigned
+R415	52A	52B	assigned
+Wave 3.7	52B	05A	assigned
+R487	91A	60C	tentative
+R466	11N	11R	assigned
+R456	42C	46B	assigned
+R442	43A	30H	assigned
+R443	43A	30H	assigned
+R005	52C	11H	assigned
+R469	28A	26A	assigned
+R444	26D	41A	assigned
+R025	11N		assigned
+R485	05E	68Q	tentative
+R437	20B	03C	assigned
+R201	68Q	93D	assigned
+R224	68Q	60K 90B	assigned
+R280	60J	05C 52C	assigned
+R433	68W	51F	tentative
+R579	52A		assigned
+R432	52B	57Q	tentative
+R210	15B	05A	assigned
+R557	05C		assigned
+R470	05E	52B	assigned
+R560	52A22	60D	assigned
+R294	52A		assigned
+R464	42A	55M	assigned
+R459	52A		assigned
+R460	52A		assigned
+R461	52A		assigned
+R462	52A		assigned
+R447	41A	42A	assigned
+R221	46E	26D	assigned
+R453	60J	05C	assigned
+R558	68W	05C 62F	tentative
+R226	46E	26D	assigned
+R484	52A		assigned
+R581	49Q	35J	assigned
+R227	35J	46E	assigned
+R308	52C	11H	assigned
+R232	11N		assigned
+R482	05E	20G	assigned
+R282	05D		assigned
+R233	60K	90B	tentative
+R268	91B	60C	tentative
+R218	52C	11H	assigned
+R576	52C	28A	assigned
+R473	46E	58E 49Q	tentative
+R463	52A	46E	tentative
+R450	52A		assigned
+R413	52A		assigned
+R001	52B	05A	assigned
+R315	11J	11K	tentative
+R559	52A22	60D	assigned
+R279	52C	52A	assigned
+R488	52B		assigned
+P3a	11B13	11B34	assigned
+R003	05C	60C 20K	assigned
+R018	06A	05A	assigned
+R219	52A	42B 32A	assigned
+R205	42A	52A	assigned
+R491	60K	82B	assigned
+R489	42A	28A	assigned
+R490	05E	20C	assigned
+R477	03C		assigned
+R213	03C	05A	assigned
+R312	03C		assigned
+R468	60D	52A22	assigned
+R206	52A22	60D	tentative
+R319	03B	68Q 68P	tentative
+R278	52A22	60D	assigned
+R286	28D	37A	assigned
+R291	60J	82C	assigned
+R571	60K	05C 82C	assigned
+R524	60K	60J	assigned
+R427	60J		assigned
+R242	26D	42B	assigned
+R019	06A	05A	assigned
+R010	60G50	05A	assigned
+R304	52A		assigned
+R499	52A		assigned
+R092	05C	60C 20K	assigned
+R028	60G22		assigned
+R486	34M	33E	assigned
+R472	60D	52A22	assigned
+R573	62L	62F 60J	tentative
+R434	68W	51F	tentative
+R572	60J	05C	tentative
+R215	52A22	60D	assigned
+R514	13D	13H	assigned
+R318	03B	68Q	assigned
+R455	03C		assigned
+R467	03C		assigned
+R416	60K	82B	assigned
+R207	11N		assigned
+R564	11B13		assigned
+R471	11N		assigned
+R302	52A		assigned
+R256	60B	82B	tentative
+R257	60B	82B	tentative
+R565	11B13		assigned
+R495	05A	05E	tentative
+R580	52A22	60D	assigned
+R301	52A		assigned
+R309	11N	60C	assigned
+R493	53A	52A	assigned
+R043	60B	30C	assigned
+R044	60B	30C	assigned
+R200	60C	05A	assigned
+R310	60C	05A	assigned
+R497	41A	26D	assigned
+R446	46E	42A	assigned
+R260	60J	47D	tentative
+R428	60J		assigned
+R289	60J	05C	assigned
+R290	60C	05C	assigned
+R478	05E	68Q	assigned
+R229	05E	13F	assigned
+R017	60J		assigned
+R026	60G22		assigned
+R578	52A	49Q	assigned
+R498	52A		assigned
+R292	60D	52A22	assigned
+R220	68Q	05A	assigned
+R211	03C	05C	assigned
+R245	05C	06A	tentative
+R457	42A		assigned
+R259	41A	32U	assigned
+R263	30H	46B	assigned
+R566	11B13		assigned
+R480	11N		assigned
+R494	52A		assigned
+R476	26C	30C	tentative
+R029	11N		assigned
+R013	60C	05A	assigned
+R037	60G	26C	assigned
+R481	30H	32A	assigned
+R492	65L	34D	assigned
+R202	52B	11H	assigned
+R496	52A		assigned
+R247	52C	68W 90B	assigned
+R004	05C	60C 20K	assigned
+R021	60J		assigned
+R078	11E	11N	assigned
+R208	03C	05C	assigned
+R246	06A	05C	assigned
+R027	60G22		assigned
+R287	30B	42A	assigned
+R281	90C	90B 60K	tentative
+R474	05E	52B	assigned
+R425	60J	05C	assigned
+R034	60C	05E	assigned
+R106	05A	68R	assigned
+R562	52A22	60D	assigned
+R582	52A		assigned
+R204	52A	53C	assigned
+R515	52A	53C	assigned
+R056	60G50	05A	assigned
+R022	60J		assigned
+R030	05C		assigned
+R516	11N	11A	assigned
+R517	30C	41A	assigned
+R235	60K	90B	assigned
+R528	30D		assigned
+R454	60K		assigned
+R238	52A		assigned
+R512	05E		assigned
+R258	41A	52A	tentative
+R276	52A		assigned
+R429	31B	31C	assigned
+R458	42A	26A	assigned
+R284	06A	03C	assigned
+R303	03C	05A	assigned
+R203	52C	11H	assigned
+R479	42A	46E	assigned
+R313	60D	05C	assigned
+R521	11N	22C	assigned
+R563	52A22	60D	assigned
+R285	52A22	60D	assigned
+R311	60G40	90B	assigned
+R197	11N		assigned
+R525	52A		assigned
+R527	11N	37A	assigned
+R198	31A	30C	assigned
+R237	52B	05B35	assigned
+R277	52A		assigned
+R306	52A		assigned
+R295	03C	06A	assigned
+R307	60K	94A	assigned
+R505	20B	03C	tentative
+R265	90C	15B	tentative
+R250	11B13		assigned
+R297	11N		assigned
+R283	52B	11H	assigned
+R529	60K	82B	assigned
+R518	34M	30D	assigned
+R513	05C		assigned
+R231	05C	15B	assigned
+R567	11B13		assigned
+R228	11B13	11K	assigned
+R519	60K	82B	assigned
+R271	05C	11A	assigned
+R314	68Q	68T 94C	tentative
+R293	52B	11H	assigned
+R305	49J	46E	assigned
+R526	11A	26A	tentative
+R296	11B13		assigned
+R214	11N		assigned
+P1a	52C	05D	assigned
+R536	42A	30C	assigned
+R032	05C	94A	assigned
+R054	05C		assigned
+R500	37F	30D	assigned
+R298	11N	37A	assigned
+R047	05C	60C	assigned
+R532	11N		assigned
+R540	42A		assigned
+Wave 10.3	05C	15A 60C	assigned
+R045	52C	42C	assigned
+R225	11B30	52A	assigned
+R520	05E	52B	assigned
+R504	20B	03C 05A	assigned
+R255	30C	31A	assigned
+R288	30D		assigned
+R061	05D	05A	assigned
+R216	46B	43A	assigned
+R317	52A	26D	assigned
+Wave 50.8	05A	60C	assigned
+Wave 41.4	05A		assigned
+R535	52A		assigned
+R063	60G		assigned
+R060	60G		assigned
+R059	60G		assigned
+R534	31A		assigned
+R522	41A	26D	assigned
+P2a	05B35	14M	assigned
+R217	11H	52C	assigned
+R531	52A		assigned
+R079	05C		assigned
+R230	60K	90B	assigned
+R252	68Q	06A 52A	assigned
+R269	13D	13F	assigned
+R243	26D	46E	assigned
+R261	60J	05C	assigned
+R583	60G	90C 05C	assigned
+R523	41A	30C	assigned
+R451	53A	52A 30F	assigned
+R452	52A		assigned
+R234	60K	90B	assigned
+R249	60D05	05C	assigned
+R040	60K		assigned
+R035	60G		assigned
+R057	05C		assigned
+R041	06A	05D	assigned
+R511	11N		assigned
+R248	52C	05C	assigned
+R139	53A	55M	assigned
+Wave 44.5	11J	05A	assigned
+R440	46B	68Q	assigned
+R038	60C	94B	assigned
+R062	11N		assigned
+R530	11N		assigned
+R575	68W	05C 90C	assigned
+R077	60G		assigned
+R050	52A	52C	assigned
+R053	11K	65C	assigned
+R084	60G		assigned
+R068	34C	60C	assigned
+R064	05C48	20D 11T	assigned
+R107	06A	60C	assigned
+R316	52B	11H	assigned
+R537	11N	60F	assigned
+R542	11N	11B	assigned
+R143	05C	60C	assigned
+R098	60G	05A	assigned
+R046	11N	60F	assigned
+R058	60J		assigned
+R082	05C		assigned
+R264	30H		assigned
+R094	52A	52C	assigned
+Wave 1.1	52B	05A	assigned
+R076	60C	91B	assigned
+R081	06A	05A	assigned
+R483	03C	08A	assigned
+R072	06A	05D	assigned
+R086	05E	60C	assigned
+R083	60J		assigned
+R508	05E	03C	assigned
+R253	68Q	05C	assigned
+R039	60D05		assigned
+R070	60D05		assigned
+R048	37A	60G 11K	assigned
+R036	06A	05D	assigned
+R085	06A		assigned
+R097	05C		assigned
+R113	11K	52C	tentative
+R071	60D05	60F	assigned
+R538	34C		assigned
+Wave 36.5	46B	05C	assigned
+R102	60G		assigned
+R091	11J		assigned
+R049	11K		assigned
+Wave 9.6	05C	05D10	assigned
+R051	05C	05D10	assigned
+R080	05A		assigned
+R067	05C	60C	assigned
+R093	05C		assigned
+Wave 32.3	05C		assigned
+Wave 36.4	60C	05A	assigned
+R116	60G		assigned
+R055	11K		assigned
+R105	52C	94B	tentative
+R254	68Q	05E	assigned
+R241	20C	05E	assigned
+Wave 51.7	05D10	11B25	assigned
+R089	60G		assigned
+R075	05D	05C	assigned
+R096	11K		assigned
+R533	11N		assigned
+Wave 55.6	11B30		assigned
+R239	05C		assigned
+R240	05E	20C	assigned
+R099	06A	05A	assigned
+R087	05C48	11T 20D	assigned
+R539	34C		assigned
+Wave 14.4	57Q	52B	assigned
+R125	05B40	05C	assigned
+R108	60G		assigned
+R074	05D	94A	assigned
+R546	03C	20A	assigned
+R104	05C	05D10	assigned
+Wave 41.8	68Q	94B	assigned
+Wave 5.6	05A		assigned
+Audit 2.3	05D	13F	assigned
+R136	05D		assigned
+R147	11N		assigned
+R101	05C		assigned
+P2b	05B35	14M	assigned
+R095	05C	05D10	assigned
+R119	05C	37B	assigned
+R110	53A	52A	assigned
+R100	94B		assigned
+Audit A3	11S	12J	assigned
+Wave 51.2	60C	05C	assigned
+R120	11B30		assigned
+R121	05C		assigned
+R130	05C	94A	tentative
+R066	05C	30C	assigned
+R503	60G	82B	assigned
+R133	05C		assigned
+R541	11N	11R	assigned
+Wave 4.5	52B	55M	assigned
+Wave 15.7	05C	52C	assigned
+Wave 20.8	05D10	52C	assigned
+R103	05C		assigned
+R073	05C55	05D10	assigned
+R088	05C		assigned
+R069	05C		assigned
+R135	06A	05A	assigned
+R117	05A		assigned
+R137	60J		assigned
+Audit B10	52B	11H	assigned
+Audit A6	05C		assigned
+P3b	11B34	11B13	assigned
+R118	06A	05E	assigned
+R123	60G	90C	assigned
+Wave 39.8	05C		assigned
+R126	05C	60C	assigned
+R114	06A	60C	assigned
+R138	06A	60C	assigned
+Wave 19.1	52B	20B	assigned
+Wave 54.6	91A	52A	assigned
+R155	05B35	05C	assigned
+Wave 7.1	05C		assigned
+Wave 5.7	68W	05C	assigned
+R134	11E	11N	assigned
+Wave 24.3	60C	05A	assigned
+R090	05A		assigned
+R109	60C	68R	assigned
+Wave 32.6	05C	15A	assigned
+P1b	52C	05D	assigned
+P3c	11B34	11B13	assigned
+R325	60G	90C 05C	assigned
+R326	52B	05A 11H	assigned
+R327	60D05	52B	assigned
+R328	03C	05C	assigned
+R329	03C	03D	assigned
+R330	03C	03D 05C	assigned
+R331	03C	03D	assigned
+R332	03C	05C	assigned
+R545	11N	11B30	assigned
+R333	03C	60C	assigned
+R334	03C	60C	assigned
+R335	03C	60C	assigned
+R543	34M	30D 12H	assigned
+R338	11B13		assigned
+R341	11B34	11B13	assigned
+R266	05C		assigned
+R343	03C	05C	assigned
+R345	03C	03D 68Q	assigned
+R346	60J		assigned
+R270	11N		assigned
+R363	90C	15A	tentative
+Wave 27.8	05C		assigned
+Wave 51.6	05D	05C	assigned
+R115	11K		assigned
+R131	60C	05A	assigned
+R122	91A	90B	assigned
+Audit 1.1	05A	11P84	assigned
+R111	05D	11B30	assigned
+R112	05C	15A	assigned
+Audit A4	05B50	52C	assigned
+Wave 36.1	14M	16S	assigned
+R149	11J	05A	assigned
+R141	11K	42A	assigned
+Wave 42.2	60G	15B	assigned
+Wave 2.5	05C	53C	assigned
+Audit D7	06A	15A	assigned
+R124	60G	90C	assigned
+Wave 3.8	57Q	52B	assigned
+Wave 45.3	05A		assigned
+Wave 59.2	05A	26D	assigned
+R236	52C	11H	assigned
+R142	11A	11B25	assigned
+Wave 4.3	05C		assigned
+Wave 14.2	52C	11K	assigned
+Audit 2.5	05C	15A	assigned
+R145	60G		assigned
+R144	11K		assigned
+Wave 1.5	20M	11D	assigned
+P1d	52C	05D	assigned
+Wave 56.7	05A	26C	assigned
+R129	15A	90C	assigned
+Wave 60.7	60C	05A	assigned
+R146	11K		assigned
+Wave 53.7	05A	39A	assigned
+Audit C3	05C	60C	assigned
+R148	05A	17B	assigned
+R128	05D	05C	assigned
+Wave 42.6	15B	60B	assigned
+Wave 32.7	60G	05C	assigned
+Audit B8	11B30		assigned
+P2c	05B35	14M	assigned
+R544	11N		assigned
+R547	05E		assigned
+Wave 11.F	05C	15A	assigned
+Wave 46.8	05C		assigned
+P1c	52C	05D	assigned
+R132	91A	90B	assigned
+R154	05B25	94B	tentative
+Wave 45.5	05C		assigned
+Wave 51.3	05C	68R	assigned
+R127	05C		assigned
+R156	52A	52C	assigned
+Wave 60.6	05A	20C	assigned
+Wave 45.8	05C		assigned
+Wave 16.2	20B	05A	assigned
+Wave 42.1	20D	05D	assigned
+R157	15A	60C	assigned
+P3d	11B34	11B13	assigned
+P2d	05B35	05C	assigned
+P2e	05B35		assigned
+R151	05C	15A	assigned
+R158	91A	90B	assigned
+Wave 49.1	05B35		assigned
+R165	52C	05D	assigned
+R161	68Q	05C	assigned
+Wave 2.1	11B30	11B25	assigned
+Wave 16.6	05E	14H	assigned
+Wave 10.4	05C	15A	assigned
+R339	11N	11J	assigned
+R340	11B	11A	assigned
+R267	05C		assigned
+R344	11N		assigned
+R348	05D		assigned
+R349	05C	15A	assigned
+R352	52C	11H	assigned
+R353	11B13	11B34	assigned
+R354	60K		assigned
+R355	60K		assigned
+R356	60D05	60K	assigned
+R357	60D05	60K	assigned
+R358	05C	03C	assigned
+R359	11N		assigned
+R360	60D05	60G	assigned
+R362	52C	11H	assigned
+R364	52C	11H	assigned
+R365	11B	05D	assigned
+R366	90C	60C	tentative
+R367	05C	06A	assigned
+R395	30D		assigned
+Wave 33.2	05C		assigned
+R152	68R	05A	assigned
+Wave 31.8	05A	60C	assigned
+Wave 53.1	05A		assigned
+R170	52A21	46B	tentative
+Wave 38.1	20N	05D	tentative
+R150	05C	37E	assigned
+R159	05C	37E	assigned
+Wave 33.7	05C		assigned
+Wave 51.4	05A	68R	assigned
+Wave 36.6	20F	05A	tentative
+Wave 44.1	05A17		assigned
+Wave 55.8	05A		assigned
+Wave 13.4	05A	68Q	assigned
+R164	11K		assigned
+R222	11N	28A	assigned
+Wave 55.1	05A	52B	assigned
+Wave 45.6	11B30	20F	assigned
+Wave 44.8	05C		assigned
+R140	90C	52B	assigned
+Wave 43.8	68W	05C 60C	tentative
+R172	60C	05C 11T	assigned
+R162	60C	05C 11T	assigned
+Wave 60.1	26D		assigned
+Wave 57.5	05A		assigned
+Wave 9.2	05C		assigned
+R153	05A	68R	assigned
+Wave 41.2	05C	05A	assigned
+R166	26A	30E	tentative
+Wave 40.3	05C		assigned
+R160	60C	05A	assigned
+Wave 59.7	68Q	05C	assigned
+Wave 3.1	68Q	94B 05C	assigned
+R320	60K	60G	assigned
+R351	52C	90C	tentative
+R368	52C	11H	assigned
+R369	60G	62L	assigned
+R370	11N		assigned
+R371	06A	03C 05C	assigned
+R273	52A	90C	tentative
+R372	68Q	60K	assigned
+R373	52B		assigned
+R374	05C		assigned
+R375	11N		assigned
+R262	60B	82B	tentative
+R376	11N	11C	assigned
+R377	11N		assigned
+R380	60K		assigned
+R383	60K		assigned
+R384	11N		assigned
+R386	11N	11K	assigned
+Wave 46.2	94B	05A	assigned
+R163	60C	05A	assigned
+Wave 10.2	05C	05A	assigned
+Wave 1.2	11B30	05D	assigned
+Wave 15.3	05A	60C	assigned
+Wave 36.8	11B13		assigned
+R173	11J	39A	assigned
+R171	05C	05D	assigned
+Wave 34.2	20G	05A	tentative
+Wave 47.3	52B	52C	assigned
+Wave 55.2	05A	52B	assigned
+Wave 46.3	05D	68Q	tentative
+Wave 47.2	52B	06A	assigned
+R548	91A	05D	tentative
+R167	05C		assigned
+R176	52C	58A	assigned
+Wave 7.4	05A	52B	assigned
+Wave 41.1	60C	05A	assigned
+R177	05A		assigned
+Wave 52.6	52C		assigned
+Wave 15.6	68Q	05C	assigned
+Wave 43.2	68Q	05A	assigned
+R169	11B	11A 05B	tentative
+Wave 55.5	68W	05C 05B	assigned
+R174	52B	05A	assigned
+Wave 22.7	05C		assigned
+Wave 33.3	68Q	05C	assigned
+P1e	52C	55M 52A	assigned
+P2f	05B35	52B40	assigned
+R168	05D	94B 11B30	assigned
+Wave 37.1	06A	15A	tentative
+P3e	11B34	11B30	assigned
+R321	52A22	60D05	assigned
+R322	60D05	52A22	assigned
+R323	42A	05C	tentative
+R324	60F	30B	tentative
+R381	03C	05C	tentative
+R275	52A		assigned
+R387	42B	52A21	tentative
+R389	60G	90C	assigned
+R396	11N	60F	assigned
+Wave 50.3	15A	12D	tentative
+Wave 51.5	05C		assigned
+Wave 59.6	60D05	52A22	assigned
+Wave 16.8	05C		assigned
+R175	05C		assigned
+Wave 43.6	05C	52C	tentative
+Wave 42.5	05A	68R	assigned
+Wave 46.5	05D	05C	tentative
+Wave 41.3	05C		assigned
+Wave 58.3	05C	52C	assigned
+Wave 37.3	11A	11K	assigned
+R178	52C	05D	assigned
+Wave 37.4	60E		assigned
+Wave 44.4	60C	05A	assigned
+Wave 54.3	05C		assigned
+Wave 28.6	90C	12D	tentative
+Wave 26.6	05C		assigned
+Wave 41.6	05A	68R	assigned
+Wave 48.5	11S	15A	tentative
+Wave 47.7	52B	11P21	assigned
+R179	06A	05A	assigned
+Wave 48.1	68W	05A	assigned
+Wave 33.1	05A	37E	assigned
+Wave 13.7	11B	26C	tentative
+Wave 45.7	51A	52B	tentative
+Wave 29.5	20C	05A	tentative
+Wave 26.2	11B30		assigned
+R180	11N		assigned
+Wave 43.5	05C	05A	assigned
+Wave 47.8	60K	05C	assigned
+Wave 36.2	05A	05C	tentative
+Wave 51.8	52C	52B	assigned
+Wave 52.2	05B50		assigned
+Wave 52.3	05B50		assigned
+R181	05A	06A	assigned
+Wave 60.4	37E	11B	tentative
+Wave 35.4	68W	05A	tentative
+Wave 45.1	52B	06A	assigned
+R183	60E	11B30	tentative
+Wave 12.8	60C	05A	assigned
+Wave 6.3	05A	44A	assigned
+Wave 47.6	60C	05C	assigned
+Wave 56.6	05C		assigned
+Wave 46.6	60C	05C	assigned
+R182	05A	17B	tentative
+Wave 60.2	11B	05A	assigned
+R350	52A	52B	assigned
+R361	90B	60K	tentative
+R378	60K		assigned
+R379	30B		tentative
+R382	31B		assigned
+R385	05C	05A	tentative
+R390	30E	42A	tentative
+R391	11N		assigned
+R393	11N		assigned
+R397	11N	60F	assigned
+Wave 60.8	11N		assigned
+Wave 54.5	05C	91A	assigned
+Wave 34.8	05B50	05A	assigned
+Wave 55.4	52C		assigned
+Wave 13.2	05A		assigned
+Wave 35.3	68W	05A	assigned
+Wave 40.2	06B	68Q	tentative
+Wave 16.3	68Q	05C	assigned
+Wave 48.7	11B30	05A	tentative
+Wave 11.B'	05A	68R	assigned
+Wave 50.4	05A	68R	assigned
+Wave 44.3	05A		assigned
+Wave 53.5	52C	37B	tentative
+Wave 17.3	05C		assigned
+Wave 42.3	68Q	06A	tentative
+Wave 43.3	05C	52C	assigned
+Wave 10.1	05C	05A	assigned
+Wave 46.4	52C	11P21	assigned
+Wave 57.6	05C		assigned
+Wave 49.6	05B45	05A	assigned
+R184	60E	11B30	assigned
+R336	03C	68Q	tentative
+R337	03C	05C	assigned
+R388	30H20	46E	assigned
+Wave 46.1	05C		assigned
+Wave 24.5	05C		assigned
+Wave 2.4	05C		assigned
+Wave 54.4	05C		assigned
+Wave 54.1	05B20	15B	tentative
+Wave 45.4	11B30	11T	assigned
+Wave 52.8	52C		assigned
+Wave 53.8	06A	05E	tentative
+Wave 13.6	05A	20B	assigned
+Wave 32.2	05A		assigned
+Wave 46.7	05A17	11P81	assigned
+R185	05C		assigned
+Wave 17.6	05A	06A	tentative
+Wave 54.2	05A	20B	assigned
+Wave 37.2	60C	05A	assigned
+R186	52C		assigned
+Wave 48.6	11T	11B30	tentative
+Wave 47.5	68Q	05A	assigned
+Wave 12.3	05C		assigned
+P2k	05B35	52B40	assigned
+P3f	11B34		assigned
+Wave 33.8	05A		assigned
+Wave 43.7	05A		assigned
+R187	05D	68R	tentative
+P2i	05B35	52B40	assigned
+P2j	05B35		assigned
+R342	30E	41A	tentative
+R347	52A	46E	tentative
+R274	52C		assigned
+Wave 9.1	05A		assigned
+Wave 10.6	68Q	05D	tentative
+Wave 13.1	06A	05A	assigned
+Wave 11.G	05A		assigned
+Wave 52.7	52B	52C	assigned
+Wave 53.4	20K	60B	tentative
+Wave 34.4	42A		assigned
+Wave 55.7	37B	37E 60C	assigned
+Wave 16.7	05C		assigned
+Wave 14.7	51K	52A 20K	tentative
+Wave 15.4	52B	05A	tentative
+Wave 20.4	05A		assigned
+Wave 49.4	05C		assigned
+Wave 18.2	05C		assigned
+Wave 31.6	60C	05A	assigned
+Wave 48.3	05C		assigned
+Wave 49.3	05A	68R	assigned
+Wave 32.5	05A	06A	assigned
+Wave 5.5	06A	05A	assigned
+Wave 37.8	05A		assigned
+Wave 44.2	05A	11B30	tentative
+Wave 35.6	05D	68R	assigned
+Wave 48.4	05C	05A	assigned
+Wave 17.4	06A	68R	tentative
+Wave 12.2	05A	37E	assigned
+Wave 34.5	05D	05C	tentative
+Wave 60.3	05A	60C	assigned
+R392	90C	68W	tentative
+Wave 10.7	05A		assigned
+Wave 34.3	05A		assigned
+Wave 34.7	05A		assigned
+Wave 49.8	05C		assigned
+Wave 52.5	05C		assigned
+Wave 35.7	05C	15A	tentative
+R188	05A	68W	assigned
+Wave 10.8	05A	06A	assigned
+Wave 52.4	05C		assigned
+Wave 58.2	05C		assigned
+Wave 53.2	05C	05A	assigned
+Wave 56.1	05A		assigned
+Wave 12.7	05A	60F	tentative
+Wave 51.1	05A	60C	assigned
+Wave 32.1	05A	06A	tentative
+R394	41A	42A	tentative
+P1f	52C	55M	assigned
+Wave 57.7	11P83	05A17	tentative
+Wave 6.5	05C	60C	assigned
+Wave 49.7	05C		assigned
+Wave 12.5	05A		assigned
+Wave 32.8	05C	15A	tentative
+Wave 47.1	52C	51A	assigned
+Wave 44.7	05A	68R	assigned
+Wave 50.1	05A17	11P81	tentative
+Wave 7.7	05A	52B 06A	tentative
+Wave 47.4	05C	57M	tentative
+Wave 20.5	51E	52C 11T	tentative
+Wave 49.5	60C	05A	assigned
+P2l	05B35		assigned
+P3g	11B34		assigned
+Wave 39.3	15A	05E	tentative
+Wave 4.7	06A	05A	tentative
+Wave 41.7	68Q	05C	tentative
+S0001	60J27	60J35 60J45	assigned
+S0002	52A21	53C60 52A38	assigned
+S0003	60J65	60D05 60F05	assigned
+S0004	52A22	60D05 52A39	assigned
+S0005	60J65	60J55 60G17	assigned

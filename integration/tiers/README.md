@@ -1,0 +1,18 @@
+# Browse by rank tier
+
+[Overview](../../README.md) | [Detailed ranking](../../RANKING.md)
+
+- [Tier 1. Signature results](tier-1.md) (43)
+- [Tier 2. Landmark results](tier-2.md) (51)
+- [Tier 3. Distinguished results](tier-3.md) (153)
+- [Tier 4. Flagships](tier-4.md) (136)
+- [Tier 5. Major advances](tier-5.md) (102)
+- [Tier 6. Strong general results](tier-6.md) (88)
+- [Tier 7. Strong scoped advances](tier-7.md) (51)
+- [Tier 8. Strong specialized results](tier-8.md) (41)
+- [Tier 9. Substantial contributions](tier-9.md) (56)
+- [Tier 10. Solid scoped contributions](tier-10.md) (24)
+- [Tier 11. Specialized completions and partials](tier-11.md) (29)
+- [Tier 12. Focused refinements](tier-12.md) (28)
+- [Tier 13. Narrow exact results](tier-13.md) (16)
+- [Tier 14. Companions and limited advances](tier-14.md) (18)

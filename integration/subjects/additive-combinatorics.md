@@ -1,0 +1,56 @@
+# Additive combinatorics
+
+[All fields](README.md) | [Global ranking](../../RANKING.md) | [Overview](../../README.md)
+
+**30 primary contributions** (1 tentative); **9 cross-listed contributions**.
+
+## Primary entries
+
+| # | Result | ID | Status | Rev. | Primary MSC | Secondary MSC | Classification |
+|---:|:---|:---:|:---:|:---:|:---:|:---|:---:|
+| **19.** | [Equal products of distinct factors: sharp finite density and stability](../../results/number-theory-and-additive/r199-erdos-786-finite-product-density/PROOF.md) | R199 | ✅ | [✓](../../review/reports/r199.md#5-prior-work) | 11B30 | 11A | assigned |
+| **76.** | [Sharp worst-case additive-complement order at regularly varying growth](../../results/number-theory-and-additive/r555-lorentz-regular-variation/PROOF.md) | R555 | ⬜ | [✓](../../review/reports/r555.md#5-prior-work) | 11B13 | - | assigned |
+| **139.** | [Sárközy–Sós 7.1 on constant weighted representation counts](../../projects/sarkozy-sos-problem-7-1/weighted-representations-all-lengths.md) | P3a | ✅ | [✓](../../review/reports/p3a.md#5-prior-work) | 11B13 | 11B34 | assigned |
+| **178.** | [All prescribed slowly varying profiles for exact additive complements](../../projects/exact-additive-completion/r564-exact-additive-complement-hierarchy/PROFILES.md) | R564 | ⬜ | [✓](../../review/reports/r564.md#5-prior-work) | 11B13 | - | assigned |
+| **183.** | [Strictness at every level of the exact additive-complement hierarchy](../../projects/exact-additive-completion/r565-exact-additive-complement-hierarchy/HIERARCHY.md) | R565 | ⬜ | [✓](../../review/reports/r565.md#5-prior-work) | 11B13 | - | assigned |
+| **212.** | [Exact additive completion when successive ratios diverge in density](../../projects/exact-additive-completion/r566-lacunary-additive-complements/DIGITS.md) | R566 | ⬜ | [✓](../../review/reports/r566.md#5-prior-work) | 11B13 | - | assigned |
+| **274.** | [Linear-growth multisets and the exact perturbation threshold for polynomial sequences](../../results/number-theory-and-additive/r250-folkman-burr-subcompleteness/PROOF.md) | R250 | ⬜ | [✓](../../review/reports/r250.md#5-prior-work) | 11B13 | - | assigned |
+| **281.** | [Exact additive completion for nonstationary algebraic ratios](../../projects/exact-additive-completion/r567-lacunary-additive-complements/ALGEBRAIC.md) | R567 | ⬜ | [✓](../../review/reports/r567.md#5-prior-work) | 11B13 | - | assigned |
+| **282.** | [Geometric floors: almost-everywhere strong completeness below 1.543689…](../../partials/r228-geometric-floors/PROOF.md) | R228 | 🖥️ | [✓](../../review/reports/r228.md#5-prior-work) | 11B13 | 11K | assigned |
+| **289.** | [Superlogarithmically many disjoint representations without a minimal subbasis](../../results/number-theory-and-additive/r296-erdos-nathanson-disjoint-representations/PROOF.md) | R296 | ⬜ | [✓](../../review/reports/r296.md#5-prior-work) | 11B13 | - | assigned |
+| **302.** | [Fixed-dimensional Davenport limits and eventual simplex support for Euclidean balls](../../results/number-theory-and-additive/r225-spatial-davenport/PROOF.md) | R225 | ⬜ | [✓](../../review/reports/r225.md#5-prior-work) | 11B30 | 52A | assigned |
+| **402.** | [Integer realizations of sumset-intersection spectra containing 1](../../results/number-theory-and-additive/wave-55-6-arbitrary-sumset-intersection-spectra-in-z/PROOF.md) | W55.6 | ✅ | [✓](../../review/reports/wave-55-6.md#5-prior-work) | 11B30 | - | assigned |
+| **427.** | [A subquadratic construction for integer sumset races](../../partials/r120-sumset-races/PROOF.md) | R120 | ⚙️ | - | 11B30 | - | assigned |
+| **444.** | [Zero-total forms: existence criterion and sharp divisor](../../projects/sarkozy-sos-problem-7-1/01-ordered-total-zero.md) | P3b | ⚙️ | [✓](../../review/reports/p3b.md#5-prior-work) | 11B34 | 11B13 | assigned |
+| **462.** | [Signed lists of lengths two through four](../../projects/sarkozy-sos-problem-7-1/mixed-sign-arity-four.md) | P3c | ⚙️ | [✓](../../review/reports/p3c.md#5-prior-work) | 11B34 | 11B13 | assigned |
+| **478.** | [Draft: A staircase of density thresholds for sparse additive subbases](../../self-posed/r338-sparse-subbases/PROOF.md) | R338 | ⬜ | - | 11B13 | - | assigned |
+| **479.** | [Partial draft: Prescribed representation counts in abelian groups and cancellative semigroups](../../partials/r341-additive-representation-profiles/PROOF.md) | R341 | ⚙️ | - | 11B34 | 11B13 | assigned |
+| **522.** | [Log-free bounds for the diameter of sumset races](../../partials/audit-b8-sumset-race-diameter-bounds/PROOF.md) | A.B8 | ⬜ | [✓](../../review/reports/audit-b8.md#5-prior-work) | 11B30 | - | assigned |
+| **542.** | [Mixed-sign existence criteria in arbitrary arity](../../projects/sarkozy-sos-problem-7-1/05-signed-families.md) | P3d | ⚙️ | [✓](../../review/reports/p3d.md#5-prior-work) | 11B34 | 11B13 | assigned |
+| **550.** | [Chu proof packet: precise combined scope](../../results/number-theory-and-additive/wave-2-1-chu-scope-audit/PROOF.md) | W2.1 | ⬜ | [✓](../../review/reports/wave-2-1.md#5-prior-work) | 11B30 | 11B25 | assigned |
+| **560.** | [Partial draft: A power gain in the representation excess of square complements](../../partials/r353-square-complement-excess/PROOF.md) | R353 | ⚙️ | - | 11B13 | 11B34 | assigned |
+| **591.** | [Inverse theorem for restricted products in biordered groups](../../self-posed/wave-45-6-biordered-restricted-products/PROOF.md) | W45.6 | ⚙️ | [✓](../../review/reports/wave-45-6.md#5-prior-work) | 11B30 | 20F | assigned |
+| **627.** | [A growing number of missing sums under a matching deletion](../../results/number-theory-and-additive/wave-1-2-ouyang-logarithmic-missing-sums/PROOF.md) | W1.2 | ⬜ | [✓](../../review/reports/wave-1-2.md#5-prior-work) | 11B30 | 05D | assigned |
+| **630.** | [Disjoint positional additive factors of the integers](../../results/number-theory-and-additive/wave-36-8-disjoint-positional-additive-factors/PROOF.md) | W36.8 | ⚙️ | [✓](../../review/reports/wave-36-8.md#5-prior-work) | 11B13 | - | assigned |
+| **656.** | [Quartic benchmark: bound 88 and structural exclusion](../../projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-loopless-88-and-eight-cycles.md) | P3e | ⚙️ | [✓](../../review/reports/p3e.md#5-prior-work) | 11B34 | 11B30 | assigned |
+| **691.** | [Balancing signs enlarges mixed sumsets of same-step progressions](../../self-posed/wave-26-2-two-progressions-mixed-fold-monotonicity/PROOF.md) | W26.2 | ⚙️ | [✓](../../review/reports/wave-26-2.md#5-prior-work) | 11B30 | - | assigned |
+| **729.** | [The one-hole classification for weights on an arithmetic progression](../../results/number-theory-and-additive/wave-48-7-consecutive-weight-spectra/PROOF.md) | W48.7 | 🟡 | [✓](../../review/reports/wave-48-7.md#5-prior-work) | 11B30 | 05A | tentative |
+| **751.** | [The exact extremizers of prime-field subset parity bias](../../self-posed/wave-45-4-parity-bias-exact-extremizers/PROOF.md) | W45.4 | ⬜ | [✓](../../review/reports/wave-45-4.md#5-prior-work) | 11B30 | 11T | assigned |
+| **765.** | [Composite graded fillers and prime-carry congruences](../../projects/sarkozy-sos-problem-7-1/mixed-sign-composite-graded-fillers.md) | P3f | ⚙️ | [✓](../../review/reports/p3f.md#5-prior-work) | 11B34 | - | assigned |
+| **832.** | [Quartic finite lifts, protected fillers and repair obstructions](../../projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-universal-clean-lift.md) | P3g | 🖥️ | [✓](../../review/reports/p3g.md#5-prior-work) | 11B34 | - | assigned |
+
+## Secondary classifications
+
+The following entries have a different primary field.
+
+| # | Result | ID | Status | Rev. | Primary MSC | Secondary MSC | Classification |
+|---:|:---|:---:|:---:|:---:|:---:|:---|:---:|
+| **397.** | [The interval Schur conjecture fails at four colors](../../results/number-theory-and-additive/wave-51-7-aragao-chapman-ortega-souza-interval-schur/PROOF.md) | W51.7 | ✅ | [✓](../../review/reports/wave-51-7.md#5-prior-work) | 05D10 | 11B25 | assigned |
+| **473.** | [One infinite set with squarefree sums at an improved counting scale](../../results/number-theory-and-additive/r545-erdos-squarefree-infinite-sums/INFINITE.md) | R545 | ⬜ | [✓](../../review/reports/r545.md#5-prior-work) | 11N | 11B30 | assigned |
+| **492.** | [Intersections containing translates with logarithmic separation](../../partials/r111-separated-translates/PROOF.md) | R111 | ⬜ | - | 05D | 11B30 | assigned |
+| **506.** | [Sharp bounds for disjoint coverings with one repeated modulus](../../results/number-theory-and-additive/r142-one-repeated-modulus/PROOF.md) | R142 | ⚙️ | [✓](../../review/reports/r142.md#5-prior-work) | 11A | 11B25 | assigned |
+| **654.** | [Intersections containing groups of close translates](../../partials/r168-groups-of-close-translates/PROOF.md) | R168 | ⬜ | - | 05D | 94B 11B30 | assigned |
+| **704.** | [Letac’s question for short progressions with one distant point](../../partials/r183-letac-an-isolated-point/PROOF.md) | R183 | 🖥️ | - | 60E | 11B30 | tentative |
+| **742.** | [Letac’s three-point problem with smaller reduced gap four](../../partials/r184-letac-three-points/PROOF.md) | R184 | 🖥️ | - | 60E | 11B30 | assigned |
+| **762.** | [Permuted square dot products over rings and the exact field threshold](../../results/number-theory-and-additive/wave-48-6-permuted-squares-all-residues/PROOF.md) | W48.6 | 🖥️ | [✓](../../review/reports/wave-48-6.md#5-prior-work) | 11T | 11B30 | tentative |
+| **793.** | [A direct formula for XOR triples of upper binary intervals](../../results/number-theory-and-additive/wave-44-2-dyadic-xor-interval-correlation/PROOF.md) | W44.2 | ⬜ | [✓](../../review/reports/wave-44-2.md#5-prior-work) | 05A | 11B30 | tentative |

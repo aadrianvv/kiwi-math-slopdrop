@@ -7,7 +7,8 @@ from pathlib import Path
 
 from build_ledger import check_reports, first_reports
 from build_readme import ROOT, public_id, records, FIELDS, comparison_rows, manuscript_links, ranking_with_novelty
-from build_readme import validate_proof_paths
+from build_readme import validate_proof_paths, preview_rows
+from build_subjects import SUBJECTS, verify_subject_pages
 
 
 def check_page(name, rows):
@@ -74,7 +75,11 @@ def main():
         mark = f"[✓](../{row['novelty']})" if row["novelty"] else "-"
         if not line.startswith(f"| {row['rank']} | {public_id(row)} | {mark} | "):
             raise ValueError(f"Stale ledger rank or novelty assessment for {row['id']}")
-    check_page("README.md", rows)
+    check_page("README.md", preview_rows(rows))
+    if (ROOT / SUBJECTS).is_file():
+        verify_subject_pages(rows)
+    for tier in sorted({r["tier"] for r in rows}, key=int):
+        check_page(f"integration/tiers/tier-{tier}.md", [r for r in rows if r["tier"] == tier])
     check_page("RANKING.md", rows)
     for field, folder, _ in FIELDS:
         check_page(f"results/{folder}/README.md", [r for r in rows if r["field"] == field])
