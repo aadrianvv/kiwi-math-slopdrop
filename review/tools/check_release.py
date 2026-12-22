@@ -8,6 +8,7 @@ from pathlib import Path
 from build_ledger import check_reports, first_reports
 from build_readme import ROOT, public_id, records, FIELDS, comparison_rows, manuscript_links, ranking_with_novelty
 from build_readme import validate_proof_paths, preview_rows
+from check_campaign_queue import main as check_campaign_queue
 from build_subjects import SUBJECTS, verify_subject_pages
 
 
@@ -36,6 +37,7 @@ def check_page(name, rows):
 
 
 def main():
+    check_campaign_queue()
     tracked = set(subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines())
     rows = ranking_with_novelty()
     check_reports(rows, first_reports())

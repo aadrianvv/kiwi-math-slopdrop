@@ -1,0 +1,46 @@
+# Bessenrodt–Bowman 10.3 at every index-10 degree
+
+**Theorem.** For every \(5\le r\le17\), the standard self-conjugate staircase enlargement \(L\) at \(m=10,n=55+2r\) is simultaneously doubly optimal in the sense of Bessenrodt–Bowman Conjecture 10.3. In particular every odd degree from 65 through 89 is covered. For the other index-10 degrees use the [complete \(n\le64\) finite lemma](kronecker-refined-hstz-finite.md). This is a whole-degree conclusion, not just selected output shapes. The proof combines exact boundary verification with a finite prefix search using the projected form of the Littlewood–Richardson rule and explicit sign tests. It uses no numerical Kronecker nonvanishing conjecture.
+
+## 1. Boundary and the exhaustive prefix search
+
+The [small-boundaries proof](kronecker-hstz-small-boundaries.md) checks two rows, hooks, widths two through five, and the low-first-four-row-sum family \(W_4\le K+4\), where \(K=2m-1\). Sign and the three forbidden exterior labels have the stated status by self-conjugacy and Pieri, as in the large-index proof. Both standalone boundary replays passed; this leaves only nonhooks of width at least six and height at least three, with \(W_4\ge K+5\).
+
+Enumerate the **original** target's column list \(h\) in decreasing order, not an orientation-pass quotient. Write \(d\le4\) for the least \(d\) with \(W_d=\sum_i\min(d,h_i)\ge K+5\), and \(q=\min(8,\lfloor(K-7-d)/d\rfloor)\). If the 3+2-reserved band test already succeeds there is nothing to enumerate. Otherwise, for each \(1\le i\le q\),
+\[
+ H_i\le 2(r-1)+(d+1)i+5=2r+(d+1)i+3.                              \tag{1}
+\]
+Indeed, after the reserve, the \(d\)-path capacity is \(\ge K\), so failure of the band forces the sum of the first \(q\) extra half-capacities to be at most \(r-1\). Each reduced column is at most twice its half-capacity plus \(d+1\), and imposing the reserve lowered each prefix by at most five. Thus all possible failures are covered by the search constrained by (1).
+
+At a prefix of length \(l\), let \(R\) be the remaining area and \(L_0\) the last assigned column height (or \(n\) if empty). For \(j=d,4\), denote by \(u_j\) the additional amount needed for \(W_j\ge K+5\), clipped at zero. The top \(t\) sum of *any* possible tail is bounded above by
+\[
+  f(t)=\min\{R,\ t L_0,\ d t+R-u_d,\ 4t+R-u_4\}.
+\]
+The two latter bounds follow because the full tail's excesses above \(d,4\) are at most \(R-u_d,R-u_4\). If a needed amount exceeds \(R\), there is no completion. Otherwise \(f(0)=0\), \(f\) is nondecreasing concave and saturates at \(R\). Its consecutive positive increments form a tail dominating all possible completions in column majorization. In particular its contribution to \(W_{d-1}\), which is a sum of concave clipped heights, is the smallest eligible contribution. If that still reaches \(K+5\), the old prefix did not belong to this \(d\).
+
+The remaining prunes are explicit sufficient positivity tests. A partial target admitting the fixed 3+2 band test already on its known columns admits it on completion, since both capacity tests are monotone on appending columns. A partial target admitting the bottom packet in §2 on known columns, with the remaining flow proved for the most concentrated hypothetical tail above, admits that flow on every completion. If a node is not pruned, the program visits each possible next column. It tests full targets by the same allocations, the [flexible-reserve band](kronecker-hstz-flexible-reserves.md) (which can use another pair of columns), and the selective twisted test in §3. Every prune is one-way safe. No inequality comparing first-hook arm versus leg is used. In particular, both target orientations are included and transposing a target is never assumed to preserve a flip sign.
+
+## 2. Direct projected allocations and certified cyclic types
+
+Choose a bottom packet \(C_k\) and a staircase output \(\mu\) known to occur doubly in the **cyclic** module. By the [projected semigroup lemma](kronecker-projected-semigroup.md), any ordinary short two-row output \(\eta\) gives the bottom packet output \(\mu+\eta\) doubly. Its column list is the union, with multiplicity, of the two supplied lists \(\mu',\eta'\). Fix this entire list on the known highest target columns, after testing containment; no tail arm is needed for that placement. Pair all intermediate lengths and leave the possible single length alone; a middle pair of area \(A_i\) has per-column cap \(j_i=4\), and a singleton has cap 1. The top pair of area \(T\) has cap 4. At odd \(r\) it also requires one odd column; reserve an exact odd load \(z=1\) or \(3\) in one known residual column and forbid the top pair from assigning anything more to it.
+
+After fixed charges, complete-bipartite integral flow for the remaining loads is exact: for each \(t\) the \(t\) largest residual heights must sum to at most \(\sum_i\min(A_i,j_i t)\). In the parity case one alternates between subsets including and not including the known parity column, with top demand \(T-z\) and cap zero on that column alone. These two types of cut are exactly what the code tests. For a partial target, charges were fixed on known columns; replacing the unknown tail by a more concentrated tail can only increase every maximum subset sum (including or excluding the designated known column). So success is safe for the entire prefix.
+
+The supplied cyclic types for \(k=3\) are the six labels certified by the [direct cyclic norm check](kronecker-projected-semigroup.md#small-cyclic-base). For \(4\le k\le7\), the code uses only:
+* the \(j=2\) packet construction of [the signed staircase proof](kronecker-refined-all.md), via containment of \((2,1)\) in \(\mu'\) and Young dominance for the sorted-column constituent of its skew remainder;
+* the flip-equivariant initial one-row cut plus a horizontal strip (Pieri);
+* the initial two-row cut of size \(2k-1\), choosing a subshape with \(\le4\) rows and a previously verified doubly supplied sorted-column remainder.
+
+The sorted-column constituent assertion is elementary: label each skew column from its top by \(1,2,\ldots\). In a row these labels weakly increase because later skew-column tops are no lower; the reading word is lattice because every occurrence of \(j+1\) has an earlier \(j\) in that column. The multiset of label multiplicities is the transpose of the sorted skew-column heights. For \(k\ge8\), only width at least two, height at least three, noncritical labels of the already proved cyclic theorem are used. The optional shape template enumerates column heights \(a=(N_k-(q-1)j,j,\ldots,j)\). Here \(q\) is the width (not the number of rows), and \(a_1\) is the height. The intermediate transpose stores row shapes uniformly before all recipes are converted to columns. In particular a critical hook would require \(q=k,j=1\) in that template and is deliberately excluded. There is no assumption that every signed type survives projection.
+
+## 3. Exact tilted flow outside the analytic low-row-sum region
+
+At some complete profiles, the twisted test from §2 of the large-index proof applies even when the sufficient analytic hypothesis \(W_4\le K+4\) does not. This is checked directly by integral Hall. In this separate test, the capacities are the rows of the desired output. The top source packet consists of the first \(k\) source columns, the bottom is \(C_k\), and \(2k\le m\) makes them disjoint. The chosen bottom staircase label is the sign column, the shape with columns \((N_k-1,1)\), or one of the explicit small height labels of the cyclic ordinary square. It is selected with a greater height than the sum of the allowed top-factor heights. All these staircase labels exist in the ordinary cyclic square; the **twisted** pairing supplies the two signs only after the packets are assembled, so no local double assumption is needed.
+
+The short allocation is placed in distinct columns outside the staircase reserve, using one of the ordinary short-square outputs of height \(\le4\). Assign all other columns exactly: no slack is permitted in this twisted calculation. Odd top parity is again one reserved cell in a column and forbidden further top allocations there. A cut with \(t\) real colors and \(a\) large-pair colors loses at most \(\min(t,z_j)-\min(t-a,z_j)\) from the ordinary capacity when parity is imposed. The code compares that with the largest demanded sum for each \(t,a\). Thus every accepted orientation certifies the original desired label by the orthogonality of the twisted module, not by symmetry of split multiplicities.
+
+## 4. Checked replay
+
+The following ES2022 script exhausts the 52 prescribed \((r,d)\) regimes after the boundary checks. It visited 5,537,081 prefix nodes, made 989,341 allocation prunes and 1,516,192 early band prunes, and evaluated 245,808 complete profiles not already settled by those prunes. Counts are diagnostic; correctness does not use a floating or asymptotic tolerance.
+
+[Download the standalone Node.js verifier.](kronecker-hstz-index10.js)

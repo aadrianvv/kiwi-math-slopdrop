@@ -2,13 +2,13 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**50 entries** in global rank order.
+**51 entries** in global rank order.
 
 A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
-| | **Tier 1. Signature results** (50) | | | |
+| | **Tier 1. Signature results** (51) | | | |
 | **1.** | [Polynomial simultaneous reduction of a lattice and its dual](../../results/discrete-geometry-and-tilings/r189-seysen-polynomial-reduction/PROOF.md) | R189 | ✅ | [✓](../../review/reports/r189.md#5-prior-work) |
 | **2.** | [The Abraham–Bonnet–Kubiś conjecture: every WQO is σ-BQO](../../results/posets-and-topology/r190-abk-wqo-decomposition/PROOF.md) | R190 | ✅ | [✓](../../review/reports/r190.md#5-prior-work) |
 | **3.** | [Sharp log powers for increasing subsequences in centered walks](../../projects/monotone-subsequences-of-walks/p5a-centered-walks.md) | P5a | ✅ | [✓](../../review/reports/r009.md#5-prior-work) |
@@ -41,21 +41,22 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **30.** | [An absolute order cutoff for the Upper Matching Conjecture](../../results/graphs-and-algorithms/r552-upper-matching-catalan-range/ABSOLUTE.md) | R552 | ✅ | [✓](../../review/reports/r552.md#5-prior-work) |
 | **31.** | [Breen et al. Kemeny question: eventual exact barbell maximizer](../../results/graphs-and-algorithms/s0007-kemeny-eventual-barbell/PROOF.md) | S0007 | ⬜ | [✓](../../review/reports/s0007.md#5-prior-work) |
 | **32.** | [Sharp rates for linear extension counts at every comparability density](../../projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) | P6a | ✅ | [✓](../../review/reports/r012.md#5-prior-work) |
-| **33.** | [Higher generic rigidity without large missing faces](../../projects/rigidity-and-middle-stresses/RIGIDITY.md) | P26a | ⬜ | [✓](../../review/reports/r419.md#5-prior-work) |
-| **33.** | [Natural affine reconstruction from middle stresses](../../projects/rigidity-and-middle-stresses/AFFINE.md) | P26b | ⬜ | [✓](../../review/reports/r420.md#5-prior-work) |
-| **35.** | [Three rays for the zeros and one-points of an entire function](../../results/analysis-probability-and-optimization/r406-eremenko-three-rays/PROOF.md) | R406 | ⬜ | [✓](../../review/reports/r406.md#5-prior-work) |
-| **36.** | [Growth exponents in Erdős 983(ii) on prime supports](../../projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) | P16a | ✅ | [✓](../../review/reports/r015.md#5-prior-work) |
-| **37.** | [Joint Gaussian approximation for random hulls, including unbounded log-concave laws](../../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LOG-CONCAVE.md) | R551 | ⬜ | [✓](../../review/reports/r551.md#5-prior-work) |
-| **38.** | [Boundary-sampled polytope flags and fluctuations](../../results/discrete-geometry-and-tilings/s0008-boundary-polytope-fluctuations/PROOF.md) | S0008 | ⬜ | [✓](../../review/reports/s0008.md#5-prior-work) |
-| **39.** | [Exceptional percolation local time, full support and Minkowski content](../../results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/PROOF.md) | R410 | ⬜ | [✓](../../review/reports/r410.md#5-prior-work) |
-| **40.** | [Karlin’s endpoint conjecture for the finite-interval Landau–Kolmogorov problem](../../results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md) | R411 | 🖥️ | [✓](../../review/reports/r411.md#5-prior-work) |
-| **41.** | [Shi–Tóth favourite-site integral test and sharp Brownian tail](../../results/analysis-probability-and-optimization/s0009-shi-toth-favourite-sites/PROOF.md) | S0009 | ⬜ | [✓](../../review/reports/s0009.md#5-prior-work) |
-| **42.** | [Sharp fastest intrinsic-volume approximation by random hulls](../../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/SECOND-LOG.md) | R550 | ⬜ | [✓](../../review/reports/r550.md#5-prior-work) |
-| **43.** | [Infinite-time Wiener-sausage intersection](../../results/analysis-probability-and-optimization/s0010-infinite-wiener-intersection/PROOF.md) | S0010 | ⬜ | [✓](../../review/reports/s0010.md#5-prior-work) |
-| **44.** | [A power-saving asymptotic for one-sided fractional Brownian survival](../../projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) | P4a | ✅ | [✓](../../review/reports/r020.md#5-prior-work) |
-| **45.** | [Existence of both exponential orbital-growth limits](../../results/posets-and-topology/r418-cameron-orbital-growth-limits/PROOF.md) | R418 | ⬜ | [✓](../../review/reports/r418.md#5-prior-work) |
-| **46.** | [The critical summability spectrum for Eremenko’s deficiencies](../../results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/PROOF.md) | R417 | ⬜ | [✓](../../review/reports/r417.md#5-prior-work) |
-| **47.** | [Labelled well-quasi-ordering for monadically NIP ages](../../projects/monadic-nip-orbits/UNBOUNDED.md) | P25b | ⬜ | [✓](../../review/reports/r408.md#5-prior-work) |
-| **48.** | [Full-dimensional nonuniform consistent flows on Galton–Watson trees](../../results/analysis-probability-and-optimization/s0012-gw-consistent-flow-dimension/PROOF.md) | S0012 | ⬜ | [✓](../../review/reports/s0012.md#5-prior-work) |
-| **49.** | [Strict dimension bounds for monotone sets of planar Brownian motion](../../projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md) | P5e | ✅ | [✓](../../review/reports/r008.md#5-prior-work) |
-| **50.** | [Auerbach’s projectively equivalent sections problem](../../results/discrete-geometry-and-tilings/s0011-auerbach-projective-sections/PROOF.md) | S0011 | ⬜ | [✓](../../review/reports/s0011.md#5-prior-work) |
+| **33.** | [Bessenrodt–Bowman split Kronecker squares](../../results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/PROOF.md) | S0047 | 🖥️ | [✓](../../review/reports/s0047.md#5-prior-work) |
+| **34.** | [Higher generic rigidity without large missing faces](../../projects/rigidity-and-middle-stresses/RIGIDITY.md) | P26a | ⬜ | [✓](../../review/reports/r419.md#5-prior-work) |
+| **34.** | [Natural affine reconstruction from middle stresses](../../projects/rigidity-and-middle-stresses/AFFINE.md) | P26b | ⬜ | [✓](../../review/reports/r420.md#5-prior-work) |
+| **36.** | [Three rays for the zeros and one-points of an entire function](../../results/analysis-probability-and-optimization/r406-eremenko-three-rays/PROOF.md) | R406 | ⬜ | [✓](../../review/reports/r406.md#5-prior-work) |
+| **37.** | [Growth exponents in Erdős 983(ii) on prime supports](../../projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) | P16a | ✅ | [✓](../../review/reports/r015.md#5-prior-work) |
+| **38.** | [Joint Gaussian approximation for random hulls, including unbounded log-concave laws](../../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LOG-CONCAVE.md) | R551 | ⬜ | [✓](../../review/reports/r551.md#5-prior-work) |
+| **39.** | [Boundary-sampled polytope flags and fluctuations](../../results/discrete-geometry-and-tilings/s0008-boundary-polytope-fluctuations/PROOF.md) | S0008 | ⬜ | [✓](../../review/reports/s0008.md#5-prior-work) |
+| **40.** | [Exceptional percolation local time, full support and Minkowski content](../../results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/PROOF.md) | R410 | ⬜ | [✓](../../review/reports/r410.md#5-prior-work) |
+| **41.** | [Karlin’s endpoint conjecture for the finite-interval Landau–Kolmogorov problem](../../results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md) | R411 | 🖥️ | [✓](../../review/reports/r411.md#5-prior-work) |
+| **42.** | [Shi–Tóth favourite-site integral test and sharp Brownian tail](../../results/analysis-probability-and-optimization/s0009-shi-toth-favourite-sites/PROOF.md) | S0009 | ⬜ | [✓](../../review/reports/s0009.md#5-prior-work) |
+| **43.** | [Sharp fastest intrinsic-volume approximation by random hulls](../../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/SECOND-LOG.md) | R550 | ⬜ | [✓](../../review/reports/r550.md#5-prior-work) |
+| **44.** | [Infinite-time Wiener-sausage intersection](../../results/analysis-probability-and-optimization/s0010-infinite-wiener-intersection/PROOF.md) | S0010 | ⬜ | [✓](../../review/reports/s0010.md#5-prior-work) |
+| **45.** | [A power-saving asymptotic for one-sided fractional Brownian survival](../../projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) | P4a | ✅ | [✓](../../review/reports/r020.md#5-prior-work) |
+| **46.** | [Existence of both exponential orbital-growth limits](../../results/posets-and-topology/r418-cameron-orbital-growth-limits/PROOF.md) | R418 | ⬜ | [✓](../../review/reports/r418.md#5-prior-work) |
+| **47.** | [The critical summability spectrum for Eremenko’s deficiencies](../../results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/PROOF.md) | R417 | ⬜ | [✓](../../review/reports/r417.md#5-prior-work) |
+| **48.** | [Labelled well-quasi-ordering for monadically NIP ages](../../projects/monadic-nip-orbits/UNBOUNDED.md) | P25b | ⬜ | [✓](../../review/reports/r408.md#5-prior-work) |
+| **49.** | [Full-dimensional nonuniform consistent flows on Galton–Watson trees](../../results/analysis-probability-and-optimization/s0012-gw-consistent-flow-dimension/PROOF.md) | S0012 | ⬜ | [✓](../../review/reports/s0012.md#5-prior-work) |
+| **50.** | [Strict dimension bounds for monotone sets of planar Brownian motion](../../projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md) | P5e | ✅ | [✓](../../review/reports/r008.md#5-prior-work) |
+| **51.** | [Auerbach’s projectively equivalent sections problem](../../results/discrete-geometry-and-tilings/s0011-auerbach-projective-sections/PROOF.md) | S0011 | ⬜ | [✓](../../review/reports/s0011.md#5-prior-work) |

@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
 
-**134 contributions** across all shelves, including 84 standalone results and 11 project chapters.
+**138 contributions** across all shelves, including 88 standalone results and 11 project chapters.
 
 A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
 
@@ -14,145 +14,149 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **20.** | [Polylogarithmic approximation for embeddings into fixed graph topologies](../../results/graphs-and-algorithms/r412-fixed-host-metric-embedding/PROOF.md) | R412 | ⬜ | [✓](../../review/reports/r412.md#5-prior-work) |
 | **30.** | [An absolute order cutoff for the Upper Matching Conjecture](../../results/graphs-and-algorithms/r552-upper-matching-catalan-range/ABSOLUTE.md) | R552 | ✅ | [✓](../../review/reports/r552.md#5-prior-work) |
 | **31.** | [Breen et al. Kemeny question: eventual exact barbell maximizer](../../results/graphs-and-algorithms/s0007-kemeny-eventual-barbell/PROOF.md) | S0007 | ⬜ | [✓](../../review/reports/s0007.md#5-prior-work) |
-| | **Tier 2. Landmark results** (5) | | | |
-| **53.** | [Random-link TSP and exact factors below pseudo-dimension one](../../results/graphs-and-algorithms/s0013-random-link-tsp-subunit/PROOF.md) | S0013 | ⬜ | [✓](../../review/reports/s0013.md#5-prior-work) |
-| **67.** | [Near-linear induced-universal abelian Cayley hosts for all trees](../../results/graphs-and-algorithms/s0019-babai-sos-universal-abelian-hosts/PROOF.md) | S0019 | ⬜ | [✓](../../review/reports/s0019.md#5-prior-work) |
-| **84.** | [Boundary-sensitive approximation for maximum induced expanders](../../results/graphs-and-algorithms/r554-maximum-induced-expander/SPECTRAL-BOUNDARY.md) | R554 | ⚙️ | [✓](../../review/reports/r554.md#5-prior-work) |
-| **91.** | [The Erdős–Rothschild book problem with a linear edge deficit](../../projects/extremal-booksize/p7a-linear-deficit.md) | P7a | ✅ | [✓](../../review/reports/r023.md#5-prior-work) |
-| **98.** | [Almost regularity of spanning-tree maximizers in dense and sparse bands](../../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/BELOW.md) | R556 | 🖥️ | [✓](../../review/reports/r556.md#5-prior-work) |
+| | **Tier 2. Landmark results** (9) | | | |
+| **58.** | [Random-link TSP and exact factors below pseudo-dimension one](../../results/graphs-and-algorithms/s0013-random-link-tsp-subunit/PROOF.md) | S0013 | ⬜ | [✓](../../review/reports/s0013.md#5-prior-work) |
+| **65.** | [All first-order reducts of generic finite interleaving families](../../results/graphs-and-algorithms/s0043-generic-interleaving-csp/PROOF.md) | S0043 | ⬜ | [✓](../../review/reports/s0043.md#5-prior-work) |
+| **81.** | [Near-linear induced-universal abelian Cayley hosts for all trees](../../results/graphs-and-algorithms/s0019-babai-sos-universal-abelian-hosts/PROOF.md) | S0019 | ⬜ | [✓](../../review/reports/s0019.md#5-prior-work) |
+| **85.** | [CSP dichotomy for ordered monotone free-amalgamation hypergraphs](../../results/graphs-and-algorithms/s0033-ordered-free-amalgamation-hypergraph-csp/PROOF.md) | S0033 | ⬜ | [✓](../../review/reports/s0033.md#5-prior-work) |
+| **98.** | [CSP dichotomy for every reduct of the generic ordered poset](../../results/graphs-and-algorithms/s0040-generic-ordered-poset-csp/PROOF.md) | S0040 | ⬜ | [✓](../../review/reports/s0040.md#5-prior-work) |
+| **103.** | [Arbitrary finite-signature first-order reducts of Allen's Interval Algebra](../../results/graphs-and-algorithms/s0053-allen-interval-algebra-all-reducts/PROOF.md) | S0053 | ⬜ | [✓](../../review/reports/s0053.md#5-prior-work) |
+| **116.** | [Boundary-sensitive approximation for maximum induced expanders](../../results/graphs-and-algorithms/r554-maximum-induced-expander/SPECTRAL-BOUNDARY.md) | R554 | ⚙️ | [✓](../../review/reports/r554.md#5-prior-work) |
+| **123.** | [The Erdős–Rothschild book problem with a linear edge deficit](../../projects/extremal-booksize/p7a-linear-deficit.md) | P7a | ✅ | [✓](../../review/reports/r023.md#5-prior-work) |
+| **131.** | [Almost regularity of spanning-tree maximizers in dense and sparse bands](../../results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/BELOW.md) | R556 | 🖥️ | [✓](../../review/reports/r556.md#5-prior-work) |
 | | **Tier 3. Distinguished results** (8) | | | |
-| **115.** | [Sharp online exponent for embedding ultrametrics into Euclidean space](../../results/graphs-and-algorithms/r433-online-ultrametric-embedding/PROOF.md) | R433 | ⬜ | [✓](../../review/reports/r433.md#5-prior-work) |
-| **119.** | [A half-exponent lower bound for distinct spanning-tree counts](../../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/HALF-EXPONENT.md) | R557 | ⚙️ | [✓](../../review/reports/r557.md#5-prior-work) |
-| **139.** | [Exact binary denominators and the smallest uniform hypergraphs of positive discrepancy](../../results/graphs-and-algorithms/r282-uniform-hypergraph-discrepancy/PROOF.md) | R282 | ⚙️ | [✓](../../review/reports/r282.md#5-prior-work) |
-| **183.** | [Near-linear approximation to optimal offline ultrametric distortion](../../results/graphs-and-algorithms/r434-offline-ultrametric-distortion/PROOF.md) | R434 | ⬜ | [✓](../../review/reports/r434.md#5-prior-work) |
-| **222.** | [Well-quasi-ordered graph ages with superexponential profiles and nearly linear clique-width](../../projects/wqo-graph-ages/profiles/PROOF.md) | P21a | ⬜ | [✓](../../review/reports/r245.md#5-prior-work) |
-| **241.** | [Unlabelled induced-subgraph well-quasi-ordering implies monadic dependence](../../results/graphs-and-algorithms/r208-unlabelled-wqo-monadic-dependence/PROOF.md) | R208 | ⬜ | [✓](../../review/reports/r208.md#5-prior-work) |
-| **242.** | [A well-quasi-ordered graph age containing Rado’s order](../../projects/wqo-graph-ages/rado/PROOF.md) | P21b | ⬜ | [✓](../../review/reports/r246.md#5-prior-work) |
-| **256.** | [The first transitions in the Erdős–Rothschild booksize problem](../../projects/extremal-booksize/p7b-transitions.md) | P7b | ⬜ | [✓](../../review/reports/r030.md#5-prior-work) |
+| **148.** | [Sharp online exponent for embedding ultrametrics into Euclidean space](../../results/graphs-and-algorithms/r433-online-ultrametric-embedding/PROOF.md) | R433 | ⬜ | [✓](../../review/reports/r433.md#5-prior-work) |
+| **152.** | [A half-exponent lower bound for distinct spanning-tree counts](../../results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/HALF-EXPONENT.md) | R557 | ⚙️ | [✓](../../review/reports/r557.md#5-prior-work) |
+| **172.** | [Exact binary denominators and the smallest uniform hypergraphs of positive discrepancy](../../results/graphs-and-algorithms/r282-uniform-hypergraph-discrepancy/PROOF.md) | R282 | ⚙️ | [✓](../../review/reports/r282.md#5-prior-work) |
+| **217.** | [Near-linear approximation to optimal offline ultrametric distortion](../../results/graphs-and-algorithms/r434-offline-ultrametric-distortion/PROOF.md) | R434 | ⬜ | [✓](../../review/reports/r434.md#5-prior-work) |
+| **257.** | [Well-quasi-ordered graph ages with superexponential profiles and nearly linear clique-width](../../projects/wqo-graph-ages/profiles/PROOF.md) | P21a | ⬜ | [✓](../../review/reports/r245.md#5-prior-work) |
+| **276.** | [Unlabelled induced-subgraph well-quasi-ordering implies monadic dependence](../../results/graphs-and-algorithms/r208-unlabelled-wqo-monadic-dependence/PROOF.md) | R208 | ⬜ | [✓](../../review/reports/r208.md#5-prior-work) |
+| **277.** | [A well-quasi-ordered graph age containing Rado’s order](../../projects/wqo-graph-ages/rado/PROOF.md) | P21b | ⬜ | [✓](../../review/reports/r246.md#5-prior-work) |
+| **291.** | [The first transitions in the Erdős–Rothschild booksize problem](../../projects/extremal-booksize/p7b-transitions.md) | P7b | ⬜ | [✓](../../review/reports/r030.md#5-prior-work) |
 | | **Tier 4. Flagships** (10) | | | |
-| **293.** | [A degree-sequence hole for simple hypergraphs in dimension ten](../../results/graphs-and-algorithms/r513-hypergraph-degree-sequence-ten/PROOF.md) | R513 | ⬜ | [✓](../../review/reports/r513.md#5-prior-work) |
-| **307.** | [An entropy formula linking minimum booksize to induced matchings](../../projects/extremal-booksize/p7c-entropy.md) | P7c | ⚙️ | [✓](../../review/reports/r032.md#5-prior-work) |
-| **307.** | [Square-root growth just above the Erdős book threshold](../../projects/extremal-booksize/p7d-square-root-law.md) | P7d | 🖥️ | [✓](../../review/reports/r054.md#5-prior-work) |
-| **335.** | [Equality cases and stability in Edwards’ book bound](../../projects/extremal-booksize/p7f-edwards-stability.md) | P7f | ⚙️ | [✓](../../review/reports/r079.md#5-prior-work) |
-| **349.** | [Jumps in minimum booksize above higher Turán thresholds](../../projects/extremal-booksize/p7e-turan-thresholds.md) | P7e | ⬜ | [✓](../../review/reports/r057.md#5-prior-work) |
-| **355.** | [Spread-free deterministic line embeddings for arbitrary finite metrics](../../results/graphs-and-algorithms/r440-spread-free-line-distortion/PROOF.md) | R440 | ⬜ | [✓](../../review/reports/r440.md#5-prior-work) |
-| **359.** | [Quadratic-time witnesses for the signed Max-Cut Euclidean bound](../../results/graphs-and-algorithms/r575-cut-polytope-fast-witness/PROOF.md) | R575 | ⚙️ | [✓](../../review/reports/r575.md#5-prior-work) |
-| **373.** | [Minimum booksize across high-density Turán intervals](../../projects/extremal-booksize/p7g-high-density.md) | P7g | ⬜ | [✓](../../review/reports/r082.md#5-prior-work) |
-| **385.** | [Chromatic and Tutte equivalence by exact counting reductions](../../results/graphs-and-algorithms/r253-chromatic-and-tutte-equivalence/PROOF.md) | R253 | ⚙️ | [✓](../../review/reports/r253.md#5-prior-work) |
-| **390.** | [Exact minimum booksize on intervals of edge densities](../../projects/extremal-booksize/p7h-exact-intervals.md) | P7h | ⚙️ | [✓](../../review/reports/r097.md#5-prior-work) |
+| **328.** | [A degree-sequence hole for simple hypergraphs in dimension ten](../../results/graphs-and-algorithms/r513-hypergraph-degree-sequence-ten/PROOF.md) | R513 | ⬜ | [✓](../../review/reports/r513.md#5-prior-work) |
+| **342.** | [An entropy formula linking minimum booksize to induced matchings](../../projects/extremal-booksize/p7c-entropy.md) | P7c | ⚙️ | [✓](../../review/reports/r032.md#5-prior-work) |
+| **342.** | [Square-root growth just above the Erdős book threshold](../../projects/extremal-booksize/p7d-square-root-law.md) | P7d | 🖥️ | [✓](../../review/reports/r054.md#5-prior-work) |
+| **370.** | [Equality cases and stability in Edwards’ book bound](../../projects/extremal-booksize/p7f-edwards-stability.md) | P7f | ⚙️ | [✓](../../review/reports/r079.md#5-prior-work) |
+| **384.** | [Jumps in minimum booksize above higher Turán thresholds](../../projects/extremal-booksize/p7e-turan-thresholds.md) | P7e | ⬜ | [✓](../../review/reports/r057.md#5-prior-work) |
+| **390.** | [Spread-free deterministic line embeddings for arbitrary finite metrics](../../results/graphs-and-algorithms/r440-spread-free-line-distortion/PROOF.md) | R440 | ⬜ | [✓](../../review/reports/r440.md#5-prior-work) |
+| **394.** | [Quadratic-time witnesses for the signed Max-Cut Euclidean bound](../../results/graphs-and-algorithms/r575-cut-polytope-fast-witness/PROOF.md) | R575 | ⚙️ | [✓](../../review/reports/r575.md#5-prior-work) |
+| **408.** | [Minimum booksize across high-density Turán intervals](../../projects/extremal-booksize/p7g-high-density.md) | P7g | ⬜ | [✓](../../review/reports/r082.md#5-prior-work) |
+| **420.** | [Chromatic and Tutte equivalence by exact counting reductions](../../results/graphs-and-algorithms/r253-chromatic-and-tutte-equivalence/PROOF.md) | R253 | ⚙️ | [✓](../../review/reports/r253.md#5-prior-work) |
+| **425.** | [Exact minimum booksize on intervals of edge densities](../../projects/extremal-booksize/p7h-exact-intervals.md) | P7h | ⚙️ | [✓](../../review/reports/r097.md#5-prior-work) |
 | | **Tier 5. Major advances** (32) | | | |
-| **399.** | [The odd-cycle Ramsey number with at most two colour changes](../../results/graphs-and-algorithms/wave-9-6-odd-few-color-cycle-full-proof/PROOF.md) | W9.6 | ✅ | [✓](../../review/reports/wave-9-6.md#5-prior-work) |
-| **399.** | [Ramsey numbers for large even cycles versus even-rimmed wheels](../../results/graphs-and-algorithms/r051-even-cycles-versus-wheels/PROOF.md) | R051 | ⬜ | - |
-| **402.** | [A Brownian limit for the crossing deficit of random tanglegrams](../../results/graphs-and-algorithms/r067-random-tanglegram-crossing-number/PROOF.md) | R067 | ⬜ | - |
-| **403.** | [The leading term of Johnson graph metric dimension at fixed weight](../../results/graphs-and-algorithms/r093-johnson-metric-dimension/PROOF.md) | R093 | ⬜ | - |
-| **404.** | [The sharp metric dimension coefficient 8/13 for Johnson triples](../../results/graphs-and-algorithms/wave-32-3-drera-spiga-johnson-triples/PROOF.md) | W32.3 | ✅ | [✓](../../review/reports/wave-32-3.md#5-prior-work) |
-| **423.** | [Sharp packing densities for higher-dimensional rooks](../../results/graphs-and-algorithms/r125-hypercube-rook-packings/PROOF.md) | R125 | ⬜ | - |
-| **427.** | [Diagonal Ramsey numbers of even cycles with leaves at one vertex](../../results/graphs-and-algorithms/r104-even-cycles-with-leaves/PROOF.md) | R104 | ⚙️ | - |
-| **433.** | [Packing disjoint Cayley trees at positive density](../../results/graphs-and-algorithms/r101-cayley-tree-packings/PROOF.md) | R101 | ⚙️ | - |
-| **435.** | [A sharper diagonal Ramsey bound for wheels with even rims](../../partials/r095-diagonal-wheel-ramsey-bound/PROOF.md) | R095 | ⬜ | - |
-| **436.** | [Large chip-firing periods from one or two reversed arcs](../../results/graphs-and-algorithms/r119-chip-firing-maximum-periods/PROOF.md) | R119 | ⚙️ | - |
-| **442.** | [The minimum number of Eulerian orientations up to a constant factor](../../results/graphs-and-algorithms/r121-eulerian-orientations/PROOF.md) | R121 | ⬜ | - |
-| **443.** | [Optimal nonadaptive sign measurements on the folded cube](../../partials/r130-folded-cube-measurements/PROOF.md) | R130 | ⚙️ | - |
-| **444.** | [Nonrepetitive chromatic roots are dense in the complex plane](../../results/graphs-and-algorithms/r066-nonrepetitive-chromatic-roots/PROOF.md) | R066 | ⬜ | - |
-| **446.** | [Three triangle densities at the Edwards book threshold](../../projects/extremal-booksize/p7i-triangle-densities.md) | P7i | ⚙️ | - |
-| **451.** | [Small balls and no large anticomplete pairs in vertex-transitive graphs](../../results/graphs-and-algorithms/r103-small-balls-in-vertex-transitive-graphs/PROOF.md) | R103 | ⬜ | - |
-| **452.** | [A parity gap for triangle-free multiple covers at the zero-rate threshold](../../partials/r073-triangle-free-multiple-covers/PROOF.md) | R073 | ⚙️ | - |
-| **453.** | [Counting minimal strong digraphs through the linear term](../../partials/r088-minimal-strong-digraphs/PROOF.md) | R088 | ⚙️ | - |
-| **453.** | [The extremal tanglegram crossing deficit is linear at every size](../../results/graphs-and-algorithms/r069-extremal-tanglegrams/PROOF.md) | R069 | ⬜ | - |
-| **458.** | [Strict unimodality of labelled triangle-free graph counts for large n](../../partials/audit-a6-triangle-free-eventual-unimodality/PROOF.md) | A.A6 | ⚙️ | [✓](../../review/reports/audit-a6.md#5-prior-work) |
-| **463.** | [The exact C₄-free extremal number on 70 vertices is 301](../../results/graphs-and-algorithms/wave-39-8-c4-free-extremal-70-vertices/PROOF.md) | W39.8 | ✅ | [✓](../../review/reports/wave-39-8.md#5-prior-work) |
-| **467.** | [Every exposed red cherry is optimal](../../results/graphs-and-algorithms/wave-54-6-convex-grabbing-greedy/PROOF.md) | W54.6 | ✅ | [✓](../../review/reports/wave-54-6.md#5-prior-work) |
-| **470.** | [Minimum monochromatic four-cycle packings at even plane orders](../../partials/wave-7-1-monochromatic-c4-exact-even-plane-orders/PROOF.md) | W7.1 | ⚙️ | [✓](../../review/reports/wave-7-1.md#5-prior-work) |
-| **470.** | [Exact quadratic Steiner sparsifiers at bounded treewidth](../../partials/wave-5-7-steiner-sparsifiers-bounded-treewidth/PROOF.md) | W5.7 | ✅ | [✓](../../review/reports/wave-5-7.md#5-prior-work) |
-| **476.** | [PSD zero forcing for Steiner triple system incidence graphs](../../results/graphs-and-algorithms/wave-32-6-deaett-hall-steiner-psd-zero-forcing/PROOF.md) | W32.6 | ✅ | [✓](../../review/reports/wave-32-6.md#5-prior-work) |
-| **482.** | [Logarithmic first-order depth for random graphs of polynomial average degree](../../results/graphs-and-algorithms/r328-first-order-graph-depth/PROOF.md) | R328 | ⬜ | [✓](../../review/reports/r328.md#5-prior-work) |
-| **483.** | [Superrecursive gaps at successive alternation levels for graph definitions](../../results/graphs-and-algorithms/r329-first-order-alternation-gaps/PROOF.md) | R329 | ⬜ | [✓](../../review/reports/r329.md#5-prior-work) |
-| **484.** | [Draft: Superrecursive first-order succinctness on subcubic planar graphs](../../results/graphs-and-algorithms/r330-planar-fo-succinctness/PROOF.md) | R330 | ⬜ | - |
-| **485.** | [Draft: Computing the first-order logical depth of finite graphs](../../results/graphs-and-algorithms/r331-luczak-logical-depth/PROOF.md) | R331 | ⬜ | - |
-| **486.** | [Draft: Sharp first-order graph description lengths with simultaneous depth and width bounds](../../results/graphs-and-algorithms/r332-first-order-graph-length/PROOF.md) | R332 | ⬜ | - |
-| **494.** | [Draft: Prescribing subtree counts in subcubic caterpillars of logarithmic order](../../results/graphs-and-algorithms/r266-concise-subcubic-subtrees/PROOF.md) | R266 | 🖥️ | - |
-| **495.** | [Partial draft: Canonical arithmetic from unary equicardinality on sparse random graphs](../../partials/r343-haber-shelah-sparse-arithmetic/PROOF.md) | R343 | ⬜ | - |
-| **496.** | [Draft: Forcing planar models in higher-memory first-order spectra](../../results/graphs-and-algorithms/r345-dawar-kopczynski-forced-planar-spectra/PROOF.md) | R345 | ⬜ | - |
+| **434.** | [The odd-cycle Ramsey number with at most two colour changes](../../results/graphs-and-algorithms/wave-9-6-odd-few-color-cycle-full-proof/PROOF.md) | W9.6 | ✅ | [✓](../../review/reports/wave-9-6.md#5-prior-work) |
+| **434.** | [Ramsey numbers for large even cycles versus even-rimmed wheels](../../results/graphs-and-algorithms/r051-even-cycles-versus-wheels/PROOF.md) | R051 | ⬜ | - |
+| **437.** | [A Brownian limit for the crossing deficit of random tanglegrams](../../results/graphs-and-algorithms/r067-random-tanglegram-crossing-number/PROOF.md) | R067 | ⬜ | - |
+| **438.** | [The leading term of Johnson graph metric dimension at fixed weight](../../results/graphs-and-algorithms/r093-johnson-metric-dimension/PROOF.md) | R093 | ⬜ | - |
+| **439.** | [The sharp metric dimension coefficient 8/13 for Johnson triples](../../results/graphs-and-algorithms/wave-32-3-drera-spiga-johnson-triples/PROOF.md) | W32.3 | ✅ | [✓](../../review/reports/wave-32-3.md#5-prior-work) |
+| **458.** | [Sharp packing densities for higher-dimensional rooks](../../results/graphs-and-algorithms/r125-hypercube-rook-packings/PROOF.md) | R125 | ⬜ | - |
+| **462.** | [Diagonal Ramsey numbers of even cycles with leaves at one vertex](../../results/graphs-and-algorithms/r104-even-cycles-with-leaves/PROOF.md) | R104 | ⚙️ | - |
+| **468.** | [Packing disjoint Cayley trees at positive density](../../results/graphs-and-algorithms/r101-cayley-tree-packings/PROOF.md) | R101 | ⚙️ | - |
+| **470.** | [A sharper diagonal Ramsey bound for wheels with even rims](../../partials/r095-diagonal-wheel-ramsey-bound/PROOF.md) | R095 | ⬜ | - |
+| **471.** | [Large chip-firing periods from one or two reversed arcs](../../results/graphs-and-algorithms/r119-chip-firing-maximum-periods/PROOF.md) | R119 | ⚙️ | - |
+| **477.** | [The minimum number of Eulerian orientations up to a constant factor](../../results/graphs-and-algorithms/r121-eulerian-orientations/PROOF.md) | R121 | ⬜ | - |
+| **478.** | [Optimal nonadaptive sign measurements on the folded cube](../../partials/r130-folded-cube-measurements/PROOF.md) | R130 | ⚙️ | - |
+| **479.** | [Nonrepetitive chromatic roots are dense in the complex plane](../../results/graphs-and-algorithms/r066-nonrepetitive-chromatic-roots/PROOF.md) | R066 | ⬜ | - |
+| **481.** | [Three triangle densities at the Edwards book threshold](../../projects/extremal-booksize/p7i-triangle-densities.md) | P7i | ⚙️ | - |
+| **486.** | [Small balls and no large anticomplete pairs in vertex-transitive graphs](../../results/graphs-and-algorithms/r103-small-balls-in-vertex-transitive-graphs/PROOF.md) | R103 | ⬜ | - |
+| **487.** | [A parity gap for triangle-free multiple covers at the zero-rate threshold](../../partials/r073-triangle-free-multiple-covers/PROOF.md) | R073 | ⚙️ | - |
+| **488.** | [Counting minimal strong digraphs through the linear term](../../partials/r088-minimal-strong-digraphs/PROOF.md) | R088 | ⚙️ | - |
+| **488.** | [The extremal tanglegram crossing deficit is linear at every size](../../results/graphs-and-algorithms/r069-extremal-tanglegrams/PROOF.md) | R069 | ⬜ | - |
+| **493.** | [Strict unimodality of labelled triangle-free graph counts for large n](../../partials/audit-a6-triangle-free-eventual-unimodality/PROOF.md) | A.A6 | ⚙️ | [✓](../../review/reports/audit-a6.md#5-prior-work) |
+| **498.** | [The exact C₄-free extremal number on 70 vertices is 301](../../results/graphs-and-algorithms/wave-39-8-c4-free-extremal-70-vertices/PROOF.md) | W39.8 | ✅ | [✓](../../review/reports/wave-39-8.md#5-prior-work) |
+| **502.** | [Every exposed red cherry is optimal](../../results/graphs-and-algorithms/wave-54-6-convex-grabbing-greedy/PROOF.md) | W54.6 | ✅ | [✓](../../review/reports/wave-54-6.md#5-prior-work) |
+| **505.** | [Minimum monochromatic four-cycle packings at even plane orders](../../partials/wave-7-1-monochromatic-c4-exact-even-plane-orders/PROOF.md) | W7.1 | ⚙️ | [✓](../../review/reports/wave-7-1.md#5-prior-work) |
+| **505.** | [Exact quadratic Steiner sparsifiers at bounded treewidth](../../partials/wave-5-7-steiner-sparsifiers-bounded-treewidth/PROOF.md) | W5.7 | ✅ | [✓](../../review/reports/wave-5-7.md#5-prior-work) |
+| **511.** | [PSD zero forcing for Steiner triple system incidence graphs](../../results/graphs-and-algorithms/wave-32-6-deaett-hall-steiner-psd-zero-forcing/PROOF.md) | W32.6 | ✅ | [✓](../../review/reports/wave-32-6.md#5-prior-work) |
+| **517.** | [Logarithmic first-order depth for random graphs of polynomial average degree](../../results/graphs-and-algorithms/r328-first-order-graph-depth/PROOF.md) | R328 | ⬜ | [✓](../../review/reports/r328.md#5-prior-work) |
+| **518.** | [Superrecursive gaps at successive alternation levels for graph definitions](../../results/graphs-and-algorithms/r329-first-order-alternation-gaps/PROOF.md) | R329 | ⬜ | [✓](../../review/reports/r329.md#5-prior-work) |
+| **519.** | [Draft: Superrecursive first-order succinctness on subcubic planar graphs](../../results/graphs-and-algorithms/r330-planar-fo-succinctness/PROOF.md) | R330 | ⬜ | - |
+| **520.** | [Draft: Computing the first-order logical depth of finite graphs](../../results/graphs-and-algorithms/r331-luczak-logical-depth/PROOF.md) | R331 | ⬜ | - |
+| **521.** | [Draft: Sharp first-order graph description lengths with simultaneous depth and width bounds](../../results/graphs-and-algorithms/r332-first-order-graph-length/PROOF.md) | R332 | ⬜ | - |
+| **529.** | [Draft: Prescribing subtree counts in subcubic caterpillars of logarithmic order](../../results/graphs-and-algorithms/r266-concise-subcubic-subtrees/PROOF.md) | R266 | 🖥️ | - |
+| **530.** | [Partial draft: Canonical arithmetic from unary equicardinality on sparse random graphs](../../partials/r343-haber-shelah-sparse-arithmetic/PROOF.md) | R343 | ⬜ | - |
+| **531.** | [Draft: Forcing planar models in higher-memory first-order spectra](../../results/graphs-and-algorithms/r345-dawar-kopczynski-forced-planar-spectra/PROOF.md) | R345 | ⬜ | - |
 | | **Tier 6. Strong general results** (18) | | | |
-| **500.** | [Every K2,3-free graph with a medico vertex is a partial cube](../../results/graphs-and-algorithms/wave-27-8-k-median-partial-cube-embedding/PROOF.md) | W27.8 | ✅ | [✓](../../review/reports/wave-27-8.md#5-prior-work) |
-| **500.** | [Classifying triplets in random ordered hypermatchings](../../results/graphs-and-algorithms/wave-51-6-dudek-grytczuk-przybylo-rucinski-nonharmonious-triples/PROOF.md) | W51.6 | ⬜ | [✓](../../review/reports/wave-51-6.md#5-prior-work) |
-| **507.** | [Extremal graphs for weighted adjacency spread](../../results/graphs-and-algorithms/r112-weighted-adjacency-spread/PROOF.md) | R112 | 🖥️ | - |
-| **512.** | [Counterexamples to the normalized curvature–diameter conjecture](../../results/graphs-and-algorithms/wave-2-5-curvature-counterexample-hypercube-blowups/PROOF.md) | W2.5 | ✅ | [✓](../../review/reports/wave-2-5.md#5-prior-work) |
-| **521.** | [The unrestricted inducibility of Q4 is 1/2](../../results/graphs-and-algorithms/wave-4-3-q4-unrestricted-inducibility/PROOF.md) | W4.3 | ✅ | [✓](../../review/reports/wave-4-3.md#5-prior-work) |
-| **521.** | [Simple adjacency spectrum of Feigenbaum graphs at all levels n >= 2](../../results/graphs-and-algorithms/audit-2-5-feigenbaum-simple-spectrum/PROOF.md) | A.2.5 | ✅ | [✓](../../review/reports/audit-2-5.md#5-prior-work) |
-| **532.** | [The sharp constant 81215/144144 for closed-neighborhood maxima](../../self-posed/audit-c3-closed-neighborhood-maxima-sharp-constant/PROOF.md) | A.C3 | ✅ | [✓](../../review/reports/audit-c3.md#5-prior-work) |
-| **536.** | [A uniform additive constant in online component stopping on trees](../../results/graphs-and-algorithms/wave-32-7-lason-online-tree-components-constant/PROOF.md) | W32.7 | ⬜ | [✓](../../review/reports/wave-32-7.md#5-prior-work) |
-| **542.** | [The Feigenbaum empirical spectral distribution has a continuous limit](../../results/graphs-and-algorithms/wave-11-f-feigenbaum-spectral-limit/PROOF.md) | W11.F | ✅ | [✓](../../review/reports/wave-11-f.md#5-prior-work) |
-| **542.** | [The leading logarithm of the number of minimally strong digraphs](../../partials/wave-46-8-minimally-strong-digraph-log-asymptotics/PROOF.md) | W46.8 | ⚙️ | [✓](../../review/reports/wave-46-8.md#5-prior-work) |
-| **547.** | [Exact planar specialty for every exceptional edge count](../../results/graphs-and-algorithms/wave-45-5-planar-specialty-question-24/PROOF.md) | W45.5 | 🟢 | [✓](../../review/reports/wave-45-5.md#5-prior-work) |
-| **549.** | [Carousel tournament inducibility within a universal factor](../../partials/r127-carousel-tournaments/PROOF.md) | R127 | ⬜ | - |
-| **551.** | [Minimum spanning-tree leaf covers via separator coloring](../../results/graphs-and-algorithms/wave-45-8-spanning-tree-leaf-cover/PROOF.md) | W45.8 | ⚙️ | [✓](../../review/reports/wave-45-8.md#5-prior-work) |
-| **559.** | [Twelve edge deletions at the spectral Moore bipartiteness threshold](../../partials/r151-spectral-moore-transition/PROOF.md) | R151 | ⬜ | - |
-| **563.** | [Two-clique-coloring one-bend grid paths is NP-complete](../../results/graphs-and-algorithms/r161-clique-coloring-one-bend-grid-paths/PROOF.md) | R161 | ⚙️ | - |
-| **569.** | [Draft: Independent-set counts of caterpillars have density zero](../../results/graphs-and-algorithms/r267-caterpillar-independent-set-density/PROOF.md) | R267 | ⚙️ | - |
-| **571.** | [Partial draft: Uniform hypergraph colorings with fixed additive slack](../../partials/r348-raigorodskii-fixed-slack-colorings/PROOF.md) | R348 | ⚙️ | - |
-| **586.** | [Draft: Two-colour well-quasi-ordering without heredity](../../results/graphs-and-algorithms/r367-nonhereditary-two-colour-wqo/PROOF.md) | R367 | ⬜ | - |
+| **535.** | [Every K2,3-free graph with a medico vertex is a partial cube](../../results/graphs-and-algorithms/wave-27-8-k-median-partial-cube-embedding/PROOF.md) | W27.8 | ✅ | [✓](../../review/reports/wave-27-8.md#5-prior-work) |
+| **535.** | [Classifying triplets in random ordered hypermatchings](../../results/graphs-and-algorithms/wave-51-6-dudek-grytczuk-przybylo-rucinski-nonharmonious-triples/PROOF.md) | W51.6 | ⬜ | [✓](../../review/reports/wave-51-6.md#5-prior-work) |
+| **542.** | [Extremal graphs for weighted adjacency spread](../../results/graphs-and-algorithms/r112-weighted-adjacency-spread/PROOF.md) | R112 | 🖥️ | - |
+| **547.** | [Counterexamples to the normalized curvature–diameter conjecture](../../results/graphs-and-algorithms/wave-2-5-curvature-counterexample-hypercube-blowups/PROOF.md) | W2.5 | ✅ | [✓](../../review/reports/wave-2-5.md#5-prior-work) |
+| **556.** | [The unrestricted inducibility of Q4 is 1/2](../../results/graphs-and-algorithms/wave-4-3-q4-unrestricted-inducibility/PROOF.md) | W4.3 | ✅ | [✓](../../review/reports/wave-4-3.md#5-prior-work) |
+| **556.** | [Simple adjacency spectrum of Feigenbaum graphs at all levels n >= 2](../../results/graphs-and-algorithms/audit-2-5-feigenbaum-simple-spectrum/PROOF.md) | A.2.5 | ✅ | [✓](../../review/reports/audit-2-5.md#5-prior-work) |
+| **567.** | [The sharp constant 81215/144144 for closed-neighborhood maxima](../../self-posed/audit-c3-closed-neighborhood-maxima-sharp-constant/PROOF.md) | A.C3 | ✅ | [✓](../../review/reports/audit-c3.md#5-prior-work) |
+| **571.** | [A uniform additive constant in online component stopping on trees](../../results/graphs-and-algorithms/wave-32-7-lason-online-tree-components-constant/PROOF.md) | W32.7 | ⬜ | [✓](../../review/reports/wave-32-7.md#5-prior-work) |
+| **577.** | [The Feigenbaum empirical spectral distribution has a continuous limit](../../results/graphs-and-algorithms/wave-11-f-feigenbaum-spectral-limit/PROOF.md) | W11.F | ✅ | [✓](../../review/reports/wave-11-f.md#5-prior-work) |
+| **577.** | [The leading logarithm of the number of minimally strong digraphs](../../partials/wave-46-8-minimally-strong-digraph-log-asymptotics/PROOF.md) | W46.8 | ⚙️ | [✓](../../review/reports/wave-46-8.md#5-prior-work) |
+| **582.** | [Exact planar specialty for every exceptional edge count](../../results/graphs-and-algorithms/wave-45-5-planar-specialty-question-24/PROOF.md) | W45.5 | 🟢 | [✓](../../review/reports/wave-45-5.md#5-prior-work) |
+| **584.** | [Carousel tournament inducibility within a universal factor](../../partials/r127-carousel-tournaments/PROOF.md) | R127 | ⬜ | - |
+| **586.** | [Minimum spanning-tree leaf covers via separator coloring](../../results/graphs-and-algorithms/wave-45-8-spanning-tree-leaf-cover/PROOF.md) | W45.8 | ⚙️ | [✓](../../review/reports/wave-45-8.md#5-prior-work) |
+| **594.** | [Twelve edge deletions at the spectral Moore bipartiteness threshold](../../partials/r151-spectral-moore-transition/PROOF.md) | R151 | ⬜ | - |
+| **598.** | [Two-clique-coloring one-bend grid paths is NP-complete](../../results/graphs-and-algorithms/r161-clique-coloring-one-bend-grid-paths/PROOF.md) | R161 | ⚙️ | - |
+| **604.** | [Draft: Independent-set counts of caterpillars have density zero](../../results/graphs-and-algorithms/r267-caterpillar-independent-set-density/PROOF.md) | R267 | ⚙️ | - |
+| **606.** | [Partial draft: Uniform hypergraph colorings with fixed additive slack](../../partials/r348-raigorodskii-fixed-slack-colorings/PROOF.md) | R348 | ⚙️ | - |
+| **621.** | [Draft: Two-colour well-quasi-ordering without heredity](../../results/graphs-and-algorithms/r367-nonhereditary-two-colour-wqo/PROOF.md) | R367 | ⬜ | - |
 | | **Tier 7. Strong scoped advances** (11) | | | |
-| **588.** | [A regular irreducible CIS graph need not be vertex-transitive](../../results/graphs-and-algorithms/wave-33-2-dobson-regular-cis-counterexample/PROOF.md) | W33.2 | 🟡 | [✓](../../review/reports/wave-33-2.md#5-prior-work) |
-| **594.** | [Exponentially many even chip-firing periods on one graph](../../self-posed/r150-many-periods-on-one-graph/PROOF.md) | R150 | ⚙️ | - |
-| **594.** | [The smallest parallel chip-firing period above a chip threshold](../../results/graphs-and-algorithms/r159-chip-firing-stabilization/PROOF.md) | R159 | ⚙️ | - |
-| **596.** | [One extra colour can multiply recolouring diameter by a linear factor](../../results/graphs-and-algorithms/wave-33-7-cambie-unbounded-recolouring-jump/PROOF.md) | W33.7 | ⬜ | [✓](../../review/reports/wave-33-7.md#5-prior-work) |
-| **605.** | [An exponential saving for half-length cycles in cubic graphs](../../results/graphs-and-algorithms/wave-44-8-cubic-half-cycle-exponential-saving/PROOF.md) | W44.8 | ⚙️ | [✓](../../review/reports/wave-44-8.md#5-prior-work) |
-| **608.** | [Polynomial-time exact probability of graphical IID degree tuples](../../self-posed/wave-43-8-weighted-graphical-degree-count/PROOF.md) | W43.8 | ⚙️ | [✓](../../review/reports/wave-43-8.md#5-prior-work) |
-| **613.** | [The asymptotic clause of Caro–Lauri–Zarb Problem 7](../../results/graphs-and-algorithms/wave-9-2-degree-monotone-asymptotic-proof/PROOF.md) | W9.2 | ⬜ | [✓](../../review/reports/wave-9-2.md#5-prior-work) |
-| **615.** | [All dominant coloring profiles of two-width Ferrers boards](../../partials/wave-41-2-two-width-ferrers-all-color-profiles/PROOF.md) | W41.2 | ⚙️ | [✓](../../review/reports/wave-41-2.md#5-prior-work) |
-| **617.** | [Chromatic numbers of circulants with an arithmetic pair of jumps](../../self-posed/wave-40-3-circulants-arithmetic-pair-chromatic/PROOF.md) | W40.3 | 🖥️ | [✓](../../review/reports/wave-40-3.md#5-prior-work) |
-| **619.** | [The proposed 2n−4 distance-query optimum fails at six vertices](../../results/graphs-and-algorithms/wave-59-7-tree-diameter-distance-query-optimality-counterexample/PROOF.md) | W59.7 | 🟢 | [✓](../../review/reports/wave-59-7.md#5-prior-work) |
-| **630.** | [Draft: Pattern-free split graphs of unbounded rank-width](../../results/graphs-and-algorithms/r374-pattern-free-rank-width/PROOF.md) | R374 | ⬜ | - |
+| **623.** | [A regular irreducible CIS graph need not be vertex-transitive](../../results/graphs-and-algorithms/wave-33-2-dobson-regular-cis-counterexample/PROOF.md) | W33.2 | 🟡 | [✓](../../review/reports/wave-33-2.md#5-prior-work) |
+| **629.** | [Exponentially many even chip-firing periods on one graph](../../self-posed/r150-many-periods-on-one-graph/PROOF.md) | R150 | ⚙️ | - |
+| **629.** | [The smallest parallel chip-firing period above a chip threshold](../../results/graphs-and-algorithms/r159-chip-firing-stabilization/PROOF.md) | R159 | ⚙️ | - |
+| **631.** | [One extra colour can multiply recolouring diameter by a linear factor](../../results/graphs-and-algorithms/wave-33-7-cambie-unbounded-recolouring-jump/PROOF.md) | W33.7 | ⬜ | [✓](../../review/reports/wave-33-7.md#5-prior-work) |
+| **640.** | [An exponential saving for half-length cycles in cubic graphs](../../results/graphs-and-algorithms/wave-44-8-cubic-half-cycle-exponential-saving/PROOF.md) | W44.8 | ⚙️ | [✓](../../review/reports/wave-44-8.md#5-prior-work) |
+| **643.** | [Polynomial-time exact probability of graphical IID degree tuples](../../self-posed/wave-43-8-weighted-graphical-degree-count/PROOF.md) | W43.8 | ⚙️ | [✓](../../review/reports/wave-43-8.md#5-prior-work) |
+| **648.** | [The asymptotic clause of Caro–Lauri–Zarb Problem 7](../../results/graphs-and-algorithms/wave-9-2-degree-monotone-asymptotic-proof/PROOF.md) | W9.2 | ⬜ | [✓](../../review/reports/wave-9-2.md#5-prior-work) |
+| **650.** | [All dominant coloring profiles of two-width Ferrers boards](../../partials/wave-41-2-two-width-ferrers-all-color-profiles/PROOF.md) | W41.2 | ⚙️ | [✓](../../review/reports/wave-41-2.md#5-prior-work) |
+| **652.** | [Chromatic numbers of circulants with an arithmetic pair of jumps](../../self-posed/wave-40-3-circulants-arithmetic-pair-chromatic/PROOF.md) | W40.3 | 🖥️ | [✓](../../review/reports/wave-40-3.md#5-prior-work) |
+| **654.** | [The proposed 2n−4 distance-query optimum fails at six vertices](../../results/graphs-and-algorithms/wave-59-7-tree-diameter-distance-query-optimality-counterexample/PROOF.md) | W59.7 | 🟢 | [✓](../../review/reports/wave-59-7.md#5-prior-work) |
+| **665.** | [Draft: Pattern-free split graphs of unbounded rank-width](../../results/graphs-and-algorithms/r374-pattern-free-rank-width/PROOF.md) | R374 | ⬜ | - |
 | | **Tier 8. Strong specialized results** (9) | | | |
-| **641.** | [A bijection for strong digraphs and cycles of tournaments](../../bijections-and-methods/wave-10-2-gessel-strong-digraph-cycle-bijection/PROOF.md) | W10.2 | ⚙️ | [✓](../../review/reports/wave-10-2.md#5-prior-work) |
-| **646.** | [Sharper bounds for covering a cube with two-direction rooks](../../partials/r171-two-direction-rook-covers/PROOF.md) | R171 | 🖥️ | - |
-| **653.** | [Ramsey numbers for even cycles with unequal leaf counts](../../partials/r167-unequal-leaf-counts/PROOF.md) | R167 | ⬜ | - |
-| **659.** | [Representative map spanning trees are NP-hard for triangular regions](../../results/graphs-and-algorithms/wave-15-6-representative-map-spanning-trees/PROOF.md) | W15.6 | ⬜ | [✓](../../review/reports/wave-15-6.md#5-prior-work) |
-| **660.** | [Positive alternating prefixes are strongly NP-complete](../../results/graphs-and-algorithms/wave-43-2-positive-alternating-prefixes/PROOF.md) | W43.2 | ⚙️ | [✓](../../review/reports/wave-43-2.md#5-prior-work) |
-| **662.** | [Generating totally balanced hypergraphs by reverse nest elimination](../../bijections-and-methods/wave-55-5-generating-totally-balanced-hypergraphs/PROOF.md) | W55.5 | ⚙️ | [✓](../../review/reports/wave-55-5.md#5-prior-work) |
-| **664.** | [Convex subgraphs inherit a medico vertex](../../results/graphs-and-algorithms/wave-22-7-convex-subgraphs-of-kmedian-graphs/PROOF.md) | W22.7 | ✅ | [✓](../../review/reports/wave-22-7.md#5-prior-work) |
-| **665.** | [Exact tree (t,r)-broadcast domination beyond path decompositions](../../results/graphs-and-algorithms/wave-33-3-tree-broadcast-domination-profiles/PROOF.md) | W33.3 | ⚙️ | [✓](../../review/reports/wave-33-3.md#5-prior-work) |
-| **675.** | [Draft: Extracting paths by embedding-preserving MSO interpretations](../../results/graphs-and-algorithms/r381-lopez-path-interpretation/PROOF.md) | R381 | ⬜ | - |
+| **676.** | [A bijection for strong digraphs and cycles of tournaments](../../bijections-and-methods/wave-10-2-gessel-strong-digraph-cycle-bijection/PROOF.md) | W10.2 | ⚙️ | [✓](../../review/reports/wave-10-2.md#5-prior-work) |
+| **681.** | [Sharper bounds for covering a cube with two-direction rooks](../../partials/r171-two-direction-rook-covers/PROOF.md) | R171 | 🖥️ | - |
+| **688.** | [Ramsey numbers for even cycles with unequal leaf counts](../../partials/r167-unequal-leaf-counts/PROOF.md) | R167 | ⬜ | - |
+| **694.** | [Representative map spanning trees are NP-hard for triangular regions](../../results/graphs-and-algorithms/wave-15-6-representative-map-spanning-trees/PROOF.md) | W15.6 | ⬜ | [✓](../../review/reports/wave-15-6.md#5-prior-work) |
+| **695.** | [Positive alternating prefixes are strongly NP-complete](../../results/graphs-and-algorithms/wave-43-2-positive-alternating-prefixes/PROOF.md) | W43.2 | ⚙️ | [✓](../../review/reports/wave-43-2.md#5-prior-work) |
+| **697.** | [Generating totally balanced hypergraphs by reverse nest elimination](../../bijections-and-methods/wave-55-5-generating-totally-balanced-hypergraphs/PROOF.md) | W55.5 | ⚙️ | [✓](../../review/reports/wave-55-5.md#5-prior-work) |
+| **699.** | [Convex subgraphs inherit a medico vertex](../../results/graphs-and-algorithms/wave-22-7-convex-subgraphs-of-kmedian-graphs/PROOF.md) | W22.7 | ✅ | [✓](../../review/reports/wave-22-7.md#5-prior-work) |
+| **700.** | [Exact tree (t,r)-broadcast domination beyond path decompositions](../../results/graphs-and-algorithms/wave-33-3-tree-broadcast-domination-profiles/PROOF.md) | W33.3 | ⚙️ | [✓](../../review/reports/wave-33-3.md#5-prior-work) |
+| **710.** | [Draft: Extracting paths by embedding-preserving MSO interpretations](../../results/graphs-and-algorithms/r381-lopez-path-interpretation/PROOF.md) | R381 | ⬜ | - |
 | | **Tier 9. Substantial contributions** (9) | | | |
-| **680.** | [The robust line-graph inequality fails, minimally at five vertices](../../results/graphs-and-algorithms/wave-51-5-bacso-patkos-tuza-vizer-robust-line-graph/PROOF.md) | W51.5 | 🟡 | [✓](../../review/reports/wave-51-5.md#5-prior-work) |
-| **682.** | [Sublinear doubly resolving sets for folded hypercubes](../../partials/wave-16-8-folded-cube-doubly-resolving/PROOF.md) | W16.8 | ⚙️ | [✓](../../review/reports/wave-16-8.md#5-prior-work) |
-| **684.** | [The local parameter of the folded cube has order n²⁄³](../../partials/r175-local-folded-cube-parameter/PROOF.md) | R175 | ⬜ | - |
-| **688.** | [Counterexamples to joint position-number extremality](../../results/graphs-and-algorithms/wave-41-3-sparse-general-monophonic-position/PROOF.md) | W41.3 | 🟡 | [✓](../../review/reports/wave-41-3.md#5-prior-work) |
-| **692.** | [Domatically perfect three-dimensional path grids](../../partials/wave-54-3-3d-domatically-perfect-grids/PROOF.md) | W54.3 | 🖥️ | [✓](../../review/reports/wave-54-3.md#5-prior-work) |
-| **696.** | [Testing sharpness of the Grundy total domination degree bound](../../results/graphs-and-algorithms/wave-26-6-sharp-grundy-total-degree-bound/PROOF.md) | W26.6 | ⚙️ | [✓](../../review/reports/wave-26-6.md#5-prior-work) |
-| **708.** | [D-finiteness changes at four identical compressed turns](../../self-posed/wave-36-2-grid-path-four-turns/PROOF.md) | W36.2 | ⚙️ | [✓](../../review/reports/wave-36-2.md#5-prior-work) |
-| **719.** | [The largest caterpillar in a uniform unlabelled tree](../../partials/wave-47-6-caterpillar-deletion-crt/PROOF.md) | W47.6 | ⚙️ | [✓](../../review/reports/wave-47-6.md#5-prior-work) |
-| **719.** | [Robust chromatic numbers with prescribed factor values](../../results/graphs-and-algorithms/wave-56-6-robust-chromatic-prescribed-unions/PROOF.md) | W56.6 | ⚙️ | [✓](../../review/reports/wave-56-6.md#5-prior-work) |
+| **715.** | [The robust line-graph inequality fails, minimally at five vertices](../../results/graphs-and-algorithms/wave-51-5-bacso-patkos-tuza-vizer-robust-line-graph/PROOF.md) | W51.5 | 🟡 | [✓](../../review/reports/wave-51-5.md#5-prior-work) |
+| **717.** | [Sublinear doubly resolving sets for folded hypercubes](../../partials/wave-16-8-folded-cube-doubly-resolving/PROOF.md) | W16.8 | ⚙️ | [✓](../../review/reports/wave-16-8.md#5-prior-work) |
+| **719.** | [The local parameter of the folded cube has order n²⁄³](../../partials/r175-local-folded-cube-parameter/PROOF.md) | R175 | ⬜ | - |
+| **723.** | [Counterexamples to joint position-number extremality](../../results/graphs-and-algorithms/wave-41-3-sparse-general-monophonic-position/PROOF.md) | W41.3 | 🟡 | [✓](../../review/reports/wave-41-3.md#5-prior-work) |
+| **727.** | [Domatically perfect three-dimensional path grids](../../partials/wave-54-3-3d-domatically-perfect-grids/PROOF.md) | W54.3 | 🖥️ | [✓](../../review/reports/wave-54-3.md#5-prior-work) |
+| **731.** | [Testing sharpness of the Grundy total domination degree bound](../../results/graphs-and-algorithms/wave-26-6-sharp-grundy-total-degree-bound/PROOF.md) | W26.6 | ⚙️ | [✓](../../review/reports/wave-26-6.md#5-prior-work) |
+| **743.** | [D-finiteness changes at four identical compressed turns](../../self-posed/wave-36-2-grid-path-four-turns/PROOF.md) | W36.2 | ⚙️ | [✓](../../review/reports/wave-36-2.md#5-prior-work) |
+| **754.** | [The largest caterpillar in a uniform unlabelled tree](../../partials/wave-47-6-caterpillar-deletion-crt/PROOF.md) | W47.6 | ⚙️ | [✓](../../review/reports/wave-47-6.md#5-prior-work) |
+| **754.** | [Robust chromatic numbers with prescribed factor values](../../results/graphs-and-algorithms/wave-56-6-robust-chromatic-prescribed-unions/PROOF.md) | W56.6 | ⚙️ | [✓](../../review/reports/wave-56-6.md#5-prior-work) |
 | | **Tier 10. Solid scoped contributions** (6) | | | |
-| **737.** | [Four inputs do not determine the domatic-game union invariants](../../results/graphs-and-algorithms/wave-54-5-domatic-union-invariants/PROOF.md) | W54.5 | 🟡 | [✓](../../review/reports/wave-54-5.md#5-prior-work) |
-| **743.** | [Weak-outerstring independent set is W\[1\]-hard in the number of holes](../../partials/wave-16-3-weak-outerstring-hole-hardness/PROOF.md) | W16.3 | ⚙️ | [✓](../../review/reports/wave-16-3.md#5-prior-work) |
-| **748.** | [The exact extremizers for Cayley completion and Cayley edit distance](../../results/graphs-and-algorithms/wave-17-3-cayley-completion-extremizers/PROOF.md) | W17.3 | 🟡 | [✓](../../review/reports/wave-17-3.md#5-prior-work) |
-| **748.** | [A polynomial whose unit-distance graph has chromatic number four](../../results/graphs-and-algorithms/wave-43-3-four-chromatic-polynomial-curve/PROOF.md) | W43.3 | 🖥️ | [✓](../../review/reports/wave-43-3.md#5-prior-work) |
-| **752.** | [Counting unlabeled graphs without complementary neighborhoods](../../results/graphs-and-algorithms/wave-10-1-gessel-noncomplementary-unlabeled/PROOF.md) | W10.1 | ⚙️ | [✓](../../review/reports/wave-10-1.md#5-prior-work) |
-| **754.** | [Inverse-Gray sequence graphs are planar with treewidth at most three](../../self-posed/wave-57-6-inverse-gray-sequence-graph-planarity/PROOF.md) | W57.6 | ⚙️ | [✓](../../review/reports/wave-57-6.md#5-prior-work) |
+| **772.** | [Four inputs do not determine the domatic-game union invariants](../../results/graphs-and-algorithms/wave-54-5-domatic-union-invariants/PROOF.md) | W54.5 | 🟡 | [✓](../../review/reports/wave-54-5.md#5-prior-work) |
+| **778.** | [Weak-outerstring independent set is W\[1\]-hard in the number of holes](../../partials/wave-16-3-weak-outerstring-hole-hardness/PROOF.md) | W16.3 | ⚙️ | [✓](../../review/reports/wave-16-3.md#5-prior-work) |
+| **783.** | [The exact extremizers for Cayley completion and Cayley edit distance](../../results/graphs-and-algorithms/wave-17-3-cayley-completion-extremizers/PROOF.md) | W17.3 | 🟡 | [✓](../../review/reports/wave-17-3.md#5-prior-work) |
+| **783.** | [A polynomial whose unit-distance graph has chromatic number four](../../results/graphs-and-algorithms/wave-43-3-four-chromatic-polynomial-curve/PROOF.md) | W43.3 | 🖥️ | [✓](../../review/reports/wave-43-3.md#5-prior-work) |
+| **787.** | [Counting unlabeled graphs without complementary neighborhoods](../../results/graphs-and-algorithms/wave-10-1-gessel-noncomplementary-unlabeled/PROOF.md) | W10.1 | ⚙️ | [✓](../../review/reports/wave-10-1.md#5-prior-work) |
+| **789.** | [Inverse-Gray sequence graphs are planar with treewidth at most three](../../self-posed/wave-57-6-inverse-gray-sequence-graph-planarity/PROOF.md) | W57.6 | ⚙️ | [✓](../../review/reports/wave-57-6.md#5-prior-work) |
 | | **Tier 11. Specialized completions and partials** (7) | | | |
-| **760.** | [Noncomplete graphs with all prescribed neighborhood color classes](../../results/graphs-and-algorithms/wave-46-1-neighborhood-color-class/PROOF.md) | W46.1 | 🟡 | [✓](../../review/reports/wave-46-1.md#5-prior-work) |
-| **761.** | [A domination bound for identifying codes beyond trees](../../results/graphs-and-algorithms/wave-24-5-identifying-codes-bipartite-domination/PROOF.md) | W24.5 | ⚙️ | [✓](../../review/reports/wave-24-5.md#5-prior-work) |
-| **762.** | [Up to seven vertices per substitution template](../../partials/wave-2-4-directed-p4-seven-templates/PROOF.md) | W2.4 | 🖥️ | [✓](../../review/reports/wave-2-4.md#5-prior-work) |
-| **762.** | [Sharp cycle-parity growth at a fixed weak-dual leaf count](../../partials/wave-54-4-weak-dual-leaf-cycle-ratios/PROOF.md) | W54.4 | ⬜ | [✓](../../review/reports/wave-54-4.md#5-prior-work) |
-| **771.** | [A limiting density for Wiesner’s pair-labelled graphs](../../partials/r185-pair-labelled-graphs/PROOF.md) | R185 | ⬜ | - |
-| **772.** | [Order 12 for every size in Burcroff–Defant Question 7.1](../../results/graphs-and-algorithms/wave-54-2-strong-avoidance-order-12/PROOF.md) | W54.2 | ⚙️ | [✓](../../review/reports/wave-54-2.md#5-prior-work) |
-| **778.** | [Nonrepetitive coloring polynomials for trees of diameter at most five](../../partials/wave-12-3-nonrepetitive-diameter-five/PROOF.md) | W12.3 | ⚙️ | [✓](../../review/reports/wave-12-3.md#5-prior-work) |
+| **795.** | [Noncomplete graphs with all prescribed neighborhood color classes](../../results/graphs-and-algorithms/wave-46-1-neighborhood-color-class/PROOF.md) | W46.1 | 🟡 | [✓](../../review/reports/wave-46-1.md#5-prior-work) |
+| **796.** | [A domination bound for identifying codes beyond trees](../../results/graphs-and-algorithms/wave-24-5-identifying-codes-bipartite-domination/PROOF.md) | W24.5 | ⚙️ | [✓](../../review/reports/wave-24-5.md#5-prior-work) |
+| **797.** | [Up to seven vertices per substitution template](../../partials/wave-2-4-directed-p4-seven-templates/PROOF.md) | W2.4 | 🖥️ | [✓](../../review/reports/wave-2-4.md#5-prior-work) |
+| **797.** | [Sharp cycle-parity growth at a fixed weak-dual leaf count](../../partials/wave-54-4-weak-dual-leaf-cycle-ratios/PROOF.md) | W54.4 | ⬜ | [✓](../../review/reports/wave-54-4.md#5-prior-work) |
+| **806.** | [A limiting density for Wiesner’s pair-labelled graphs](../../partials/r185-pair-labelled-graphs/PROOF.md) | R185 | ⬜ | - |
+| **807.** | [Order 12 for every size in Burcroff–Defant Question 7.1](../../results/graphs-and-algorithms/wave-54-2-strong-avoidance-order-12/PROOF.md) | W54.2 | ⚙️ | [✓](../../review/reports/wave-54-2.md#5-prior-work) |
+| **813.** | [Nonrepetitive coloring polynomials for trees of diameter at most five](../../partials/wave-12-3-nonrepetitive-diameter-five/PROOF.md) | W12.3 | ⚙️ | [✓](../../review/reports/wave-12-3.md#5-prior-work) |
 | | **Tier 12. Focused refinements** (5) | | | |
-| **796.** | [Short exchanges for even extremal path partitions](../../partials/wave-16-7-even-extremal-path-partitions/PROOF.md) | W16.7 | ⬜ | [✓](../../review/reports/wave-16-7.md#5-prior-work) |
-| **801.** | [A 4/3 obstruction to multiplicative equitable coloring](../../partials/wave-18-2-equitable-block-graph-four-thirds/PROOF.md) | W18.2 | ⚙️ | [✓](../../review/reports/wave-18-2.md#5-prior-work) |
-| **803.** | [Strongly balanced graphs of logarithmic girth at fixed sparse density](../../self-posed/wave-48-3-many-strongly-balanced-graphs/PROOF.md) | W48.3 | ⬜ | [✓](../../review/reports/wave-48-3.md#5-prior-work) |
-| **803.** | [A sharp count and parity correction for reverse-complement windows](../../self-posed/wave-49-3-reverse-complement-window-probability/PROOF.md) | W49.3 | ⬜ | [✓](../../review/reports/wave-49-3.md#5-prior-work) |
-| **807.** | [The Hopkins–Weiler hill inequality: when it is strict](../../results/graphs-and-algorithms/wave-5-5-poset-hill-strictness/PROOF.md) | W5.5 | ⚙️ | [✓](../../review/reports/wave-5-5.md#5-prior-work) |
+| **831.** | [Short exchanges for even extremal path partitions](../../partials/wave-16-7-even-extremal-path-partitions/PROOF.md) | W16.7 | ⬜ | [✓](../../review/reports/wave-16-7.md#5-prior-work) |
+| **836.** | [A 4/3 obstruction to multiplicative equitable coloring](../../partials/wave-18-2-equitable-block-graph-four-thirds/PROOF.md) | W18.2 | ⚙️ | [✓](../../review/reports/wave-18-2.md#5-prior-work) |
+| **838.** | [Strongly balanced graphs of logarithmic girth at fixed sparse density](../../self-posed/wave-48-3-many-strongly-balanced-graphs/PROOF.md) | W48.3 | ⬜ | [✓](../../review/reports/wave-48-3.md#5-prior-work) |
+| **838.** | [A sharp count and parity correction for reverse-complement windows](../../self-posed/wave-49-3-reverse-complement-window-probability/PROOF.md) | W49.3 | ⬜ | [✓](../../review/reports/wave-49-3.md#5-prior-work) |
+| **842.** | [The Hopkins–Weiler hill inequality: when it is strict](../../results/graphs-and-algorithms/wave-5-5-poset-hill-strictness/PROOF.md) | W5.5 | ⚙️ | [✓](../../review/reports/wave-5-5.md#5-prior-work) |
 | | **Tier 13. Narrow exact results** (5) | | | |
-| **820.** | [The domination number of C(269;1,12) is 56](../../results/graphs-and-algorithms/wave-49-8-circulant-jump12-exact-on-4-mod-5/PROOF.md) | W49.8 | 🖥️ | [✓](../../review/reports/wave-49-8.md#5-prior-work) |
-| **820.** | [The exact multiset dimension of height-four king strips](../../results/graphs-and-algorithms/wave-52-5-king-strips-height-four/PROOF.md) | W52.5 | 🖥️ | [✓](../../review/reports/wave-52-5.md#5-prior-work) |
-| **820.** | [A circulant that stays nonsingular after any vertex deletion](../../results/graphs-and-algorithms/wave-35-7-adjacency-determinant-every-vertex/PROOF.md) | W35.7 | ⚙️ | [✓](../../review/reports/wave-35-7.md#5-prior-work) |
-| **825.** | [Closed-form local multiset dimension of bare theta graphs](../../results/graphs-and-algorithms/wave-52-4-bicyclic-local-multiset/PROOF.md) | W52.4 | 🖥️ | [✓](../../review/reports/wave-52-4.md#5-prior-work) |
-| **825.** | [Minimizing bipartite list-edge-coloring counts by opposite nesting](../../self-posed/wave-58-2-oppositely-nested-vertex-palettes/PROOF.md) | W58.2 | ⬜ | [✓](../../review/reports/wave-58-2.md#5-prior-work) |
+| **855.** | [The domination number of C(269;1,12) is 56](../../results/graphs-and-algorithms/wave-49-8-circulant-jump12-exact-on-4-mod-5/PROOF.md) | W49.8 | 🖥️ | [✓](../../review/reports/wave-49-8.md#5-prior-work) |
+| **855.** | [The exact multiset dimension of height-four king strips](../../results/graphs-and-algorithms/wave-52-5-king-strips-height-four/PROOF.md) | W52.5 | 🖥️ | [✓](../../review/reports/wave-52-5.md#5-prior-work) |
+| **855.** | [A circulant that stays nonsingular after any vertex deletion](../../results/graphs-and-algorithms/wave-35-7-adjacency-determinant-every-vertex/PROOF.md) | W35.7 | ⚙️ | [✓](../../review/reports/wave-35-7.md#5-prior-work) |
+| **860.** | [Closed-form local multiset dimension of bare theta graphs](../../results/graphs-and-algorithms/wave-52-4-bicyclic-local-multiset/PROOF.md) | W52.4 | 🖥️ | [✓](../../review/reports/wave-52-4.md#5-prior-work) |
+| **860.** | [Minimizing bipartite list-edge-coloring counts by opposite nesting](../../self-posed/wave-58-2-oppositely-nested-vertex-palettes/PROOF.md) | W58.2 | ⬜ | [✓](../../review/reports/wave-58-2.md#5-prior-work) |
 | | **Tier 14. Companions and limited advances** (4) | | | |
-| **834.** | [Signed Eulerian subgraphs of two directed Hamiltonian cycles](../../partials/wave-6-5-hamiltonian-eulerian-exact-mean/PROOF.md) | W6.5 | ⚙️ | [✓](../../review/reports/wave-6-5.md#5-prior-work) |
-| **834.** | [Finite extremal obstructions for the distinguishing index](../../partials/wave-49-7-distinguishing-index-extremal-core/PROOF.md) | W49.7 | 🖥️ | [✓](../../review/reports/wave-49-7.md#5-prior-work) |
-| **837.** | [Complex minimum semidefinite rank 15 for the STS(9) incidence graph](../../results/graphs-and-algorithms/wave-32-8-deaett-hall-affine-plane-minimum-rank/PROOF.md) | W32.8 | ⚙️ | [✓](../../review/reports/wave-32-8.md#5-prior-work) |
-| **850.** | [Verifying split-graph hardness for connected vertex orderings](../../results/graphs-and-algorithms/wave-41-7-sweepout-counting-hardness/PROOF.md) | W41.7 | ⚙️ | [✓](../../review/reports/wave-41-7.md#5-prior-work) |
+| **869.** | [Signed Eulerian subgraphs of two directed Hamiltonian cycles](../../partials/wave-6-5-hamiltonian-eulerian-exact-mean/PROOF.md) | W6.5 | ⚙️ | [✓](../../review/reports/wave-6-5.md#5-prior-work) |
+| **869.** | [Finite extremal obstructions for the distinguishing index](../../partials/wave-49-7-distinguishing-index-extremal-core/PROOF.md) | W49.7 | 🖥️ | [✓](../../review/reports/wave-49-7.md#5-prior-work) |
+| **872.** | [Complex minimum semidefinite rank 15 for the STS(9) incidence graph](../../results/graphs-and-algorithms/wave-32-8-deaett-hall-affine-plane-minimum-rank/PROOF.md) | W32.8 | ⚙️ | [✓](../../review/reports/wave-32-8.md#5-prior-work) |
+| **885.** | [Verifying split-graph hardness for connected vertex orderings](../../results/graphs-and-algorithms/wave-41-7-sweepout-counting-hardness/PROOF.md) | W41.7 | ⚙️ | [✓](../../review/reports/wave-41-7.md#5-prior-work) |

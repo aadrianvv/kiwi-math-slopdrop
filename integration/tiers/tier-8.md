@@ -9,44 +9,44 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 8. Strong specialized results** (41) | | | |
-| **639.** | [Words without adjacent ones in high-rate Reed–Muller cosets](../../partials/wave-46-2-reed-muller-runlength-high-rate/PROOF.md) | W46.2 | ⬜ | [✓](../../review/reports/wave-46-2.md#5-prior-work) |
-| **640.** | [A power saving for the mean probability of equal permutation orders](../../self-posed/r163-mean-collision-probability-of-permutation-orders/PROOF.md) | R163 | ⬜ | - |
-| **641.** | [A bijection for strong digraphs and cycles of tournaments](../../bijections-and-methods/wave-10-2-gessel-strong-digraph-cycle-bijection/PROOF.md) | W10.2 | ⚙️ | [✓](../../review/reports/wave-10-2.md#5-prior-work) |
-| **641.** | [A growing number of missing sums under a matching deletion](../../results/number-theory-and-additive/wave-1-2-ouyang-logarithmic-missing-sums/PROOF.md) | W1.2 | ⬜ | [✓](../../review/reports/wave-1-2.md#5-prior-work) |
-| **641.** | [Every real number is an attainable limiting derangement proportion](../../results/enumerative-combinatorics/wave-15-3-derangement-proportion-interval/PROOF.md) | W15.3 | ⚙️ | [✓](../../review/reports/wave-15-3.md#5-prior-work) |
-| **644.** | [Disjoint positional additive factors of the integers](../../results/number-theory-and-additive/wave-36-8-disjoint-positional-additive-factors/PROOF.md) | W36.8 | ⚙️ | [✓](../../review/reports/wave-36-8.md#5-prior-work) |
-| **645.** | [Computing Mahler irrationality exponents above two](../../bijections-and-methods/r173-computing-mahler-exponents/PROOF.md) | R173 | ⬜ | [✓](../../review/reports/r173.md#5-prior-work) |
-| **646.** | [Sharper bounds for covering a cube with two-direction rooks](../../partials/r171-two-direction-rook-covers/PROOF.md) | R171 | 🖥️ | - |
-| **647.** | [Mellit's ULU = NU: an elementary Bruhat-cell count](../../bijections-and-methods/wave-34-2-mellit-ulu-nu/PROOF.md) | W34.2 | ⬜ | [✓](../../review/reports/wave-34-2.md#5-prior-work) |
-| **647.** | [The exact spectrum of smooth unit-edge lattice polygons](../../results/discrete-geometry-and-tilings/wave-47-3-smooth-unit-edge-polygon-spectrum/PROOF.md) | W47.3 | 🖥️ | [✓](../../review/reports/wave-47-3.md#5-prior-work) |
-| **647.** | [Eventual unimodality for iterated pyramids](../../results/discrete-geometry-and-tilings/wave-55-2-iterated-pyramid-eventual-unimodality/PROOF.md) | W55.2 | ⬜ | [✓](../../review/reports/wave-55-2.md#5-prior-work) |
-| **647.** | [Logarithmically many shattered parts can be necessary](../../results/posets-and-topology/wave-46-3-shattered-partition-log-lower-bound/PROOF.md) | W46.3 | ⬜ | [✓](../../review/reports/wave-46-3.md#5-prior-work) |
-| **647.** | [The exact worst boundary-box ratio for order polytopes](../../results/posets-and-topology/wave-47-2-order-polytope-boundary-box-ratio/PROOF.md) | W47.2 | ⬜ | [✓](../../review/reports/wave-47-2.md#5-prior-work) |
-| **652.** | [Exact real-budget accumulation games for three, four, or five surviving locations](../../results/analysis-probability-and-optimization/r548-ruckle-accumulation-fixed/PROOF.md) | R548 | ⬜ | [✓](../../review/reports/r548.md#5-prior-work) |
-| **653.** | [Ramsey numbers for even cycles with unequal leaf counts](../../partials/r167-unequal-leaf-counts/PROOF.md) | R167 | ⬜ | - |
-| **654.** | [Four coplanar points are optimal in ambient dimension four](../../projects/coplanarity-on-smooth-manifolds/p13b-dimension-four.md) | P13b | ⚙️ | [✓](../../review/reports/r176.md#5-prior-work) |
-| **655.** | [A simplex–matrix bijection for the classical parking-function polytope](../../bijections-and-methods/wave-7-4-parking-function-simplex-matrix-bijection/PROOF.md) | W7.4 | ⬜ | [✓](../../review/reports/wave-7-4.md#5-prior-work) |
-| **656.** | [Signed Poisson estimates for fixed points and forbidden adjacencies](../../self-posed/wave-41-1-bounded-degree-adjacency-joint-law/PROOF.md) | W41.1 | ⬜ | [✓](../../review/reports/wave-41-1.md#5-prior-work) |
-| **657.** | [Laudone’s penultimate-singleton inequality at every size](../../results/enumerative-combinatorics/r177-laudones-inequality/PROOF.md) | R177 | 🖥️ | - |
-| **658.** | [Regular polygons in centered polygonal grids](../../results/discrete-geometry-and-tilings/wave-52-6-centered-n-gon-regular-subpolygons/PROOF.md) | W52.6 | ⬜ | [✓](../../review/reports/wave-52-6.md#5-prior-work) |
-| **659.** | [Representative map spanning trees are NP-hard for triangular regions](../../results/graphs-and-algorithms/wave-15-6-representative-map-spanning-trees/PROOF.md) | W15.6 | ⬜ | [✓](../../review/reports/wave-15-6.md#5-prior-work) |
-| **660.** | [Positive alternating prefixes are strongly NP-complete](../../results/graphs-and-algorithms/wave-43-2-positive-alternating-prefixes/PROOF.md) | W43.2 | ⚙️ | [✓](../../review/reports/wave-43-2.md#5-prior-work) |
-| **661.** | [Classifying irreducible exact covering systems of length pqr](../../self-posed/r169-irreducible-coverings/PROOF.md) | R169 | ⚙️ | - |
-| **662.** | [Generating totally balanced hypergraphs by reverse nest elimination](../../bijections-and-methods/wave-55-5-generating-totally-balanced-hypergraphs/PROOF.md) | W55.5 | ⚙️ | [✓](../../review/reports/wave-55-5.md#5-prior-work) |
-| **663.** | [Positivity tests for weighted Ehrhart series in corank one](../../partials/r174-weighted-ehrhart-series/PROOF.md) | R174 | ⚙️ | - |
-| **664.** | [Convex subgraphs inherit a medico vertex](../../results/graphs-and-algorithms/wave-22-7-convex-subgraphs-of-kmedian-graphs/PROOF.md) | W22.7 | ✅ | [✓](../../review/reports/wave-22-7.md#5-prior-work) |
-| **665.** | [Exact tree (t,r)-broadcast domination beyond path decompositions](../../results/graphs-and-algorithms/wave-33-3-tree-broadcast-domination-profiles/PROOF.md) | W33.3 | ⚙️ | [✓](../../review/reports/wave-33-3.md#5-prior-work) |
-| **665.** | [Stock conditions, supercell rounding and bridge criteria](../../projects/colorful-convex-partitions/21-remainder-closure.md) | P1e | ⚙️ | [✓](../../review/reports/p1e.md#5-prior-work) |
-| **665.** | [Positivity for structured short-circuit and cocircuit families](../../projects/speyer-g-polynomial-and-panzer-n2/structured-short-circuit/README.md) | P2f | ⚙️ | [✓](../../review/reports/p2f.md#5-prior-work) |
-| **668.** | [Intersections containing groups of close translates](../../partials/r168-groups-of-close-translates/PROOF.md) | R168 | ⬜ | - |
-| **669.** | [A bounded poset with more negative Cartan eigenvalues](../../results/posets-and-topology/wave-37-1-cartan-inertia-negative-majority/PROOF.md) | W37.1 | 🖥️ | [✓](../../review/reports/wave-37-1.md#5-prior-work) |
-| **670.** | [Quartic benchmark: bound 88 and structural exclusion](../../projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-loopless-88-and-eight-cycles.md) | P3e | ⚙️ | [✓](../../review/reports/p3e.md#5-prior-work) |
-| **671.** | [The higher-dimensional Sylvester convex-position asymptotic](../../results/discrete-geometry-and-tilings/r321-barany-convex-position/PROOF.md) | R321 | ⬜ | [✓](../../review/reports/r321.md#5-prior-work) |
-| **672.** | [Draft: Spherical limit shapes for isotropic Poisson cells with many facets](../../results/discrete-geometry-and-tilings/r322-bonnet-poisson-cells/PROOF.md) | R322 | ⬜ | - |
-| **673.** | [Draft: Sharp integral comparisons for nonnegative positive-definite functions](../../results/analysis-probability-and-optimization/r323-doubly-positive-intervals/PROOF.md) | R323 | ⬜ | - |
-| **674.** | [Draft: Averages and Gaussian fluctuations of coefficient norms of random polynomial products](../../results/analysis-probability-and-optimization/r324-montgomery-vorhauer-product-norms/PROOF.md) | R324 | ⬜ | - |
-| **675.** | [Draft: Extracting paths by embedding-preserving MSO interpretations](../../results/graphs-and-algorithms/r381-lopez-path-interpretation/PROOF.md) | R381 | ⬜ | - |
-| **676.** | [Draft: Tverberg numbers in point-separable convexity spaces](../../results/discrete-geometry-and-tilings/r275-tverberg-s3/PROOF.md) | R275 | ⬜ | - |
-| **677.** | [Draft: The mixed Fourier concentration threshold for pairs of norm balls](../../self-posed/r387-mixed-fourier-concentration/PROOF.md) | R387 | ⬜ | - |
-| **678.** | [Partial draft: Eventual adjacent-horizon decrease of i.i.d. prophet ratios for capacities two through ten](../../partials/r389-adjacent-prophet/PROOF.md) | R389 | 🖥️ | - |
-| **679.** | [Draft: Limit laws for prime factors near their rank](../../results/number-theory-and-additive/r396-ordered-prime-windows/PROOF.md) | R396 | ⬜ | - |
+| **674.** | [Words without adjacent ones in high-rate Reed–Muller cosets](../../partials/wave-46-2-reed-muller-runlength-high-rate/PROOF.md) | W46.2 | ⬜ | [✓](../../review/reports/wave-46-2.md#5-prior-work) |
+| **675.** | [A power saving for the mean probability of equal permutation orders](../../self-posed/r163-mean-collision-probability-of-permutation-orders/PROOF.md) | R163 | ⬜ | - |
+| **676.** | [A bijection for strong digraphs and cycles of tournaments](../../bijections-and-methods/wave-10-2-gessel-strong-digraph-cycle-bijection/PROOF.md) | W10.2 | ⚙️ | [✓](../../review/reports/wave-10-2.md#5-prior-work) |
+| **676.** | [A growing number of missing sums under a matching deletion](../../results/number-theory-and-additive/wave-1-2-ouyang-logarithmic-missing-sums/PROOF.md) | W1.2 | ⬜ | [✓](../../review/reports/wave-1-2.md#5-prior-work) |
+| **676.** | [Every real number is an attainable limiting derangement proportion](../../results/enumerative-combinatorics/wave-15-3-derangement-proportion-interval/PROOF.md) | W15.3 | ⚙️ | [✓](../../review/reports/wave-15-3.md#5-prior-work) |
+| **679.** | [Disjoint positional additive factors of the integers](../../results/number-theory-and-additive/wave-36-8-disjoint-positional-additive-factors/PROOF.md) | W36.8 | ⚙️ | [✓](../../review/reports/wave-36-8.md#5-prior-work) |
+| **680.** | [Computing Mahler irrationality exponents above two](../../bijections-and-methods/r173-computing-mahler-exponents/PROOF.md) | R173 | ⬜ | [✓](../../review/reports/r173.md#5-prior-work) |
+| **681.** | [Sharper bounds for covering a cube with two-direction rooks](../../partials/r171-two-direction-rook-covers/PROOF.md) | R171 | 🖥️ | - |
+| **682.** | [Mellit's ULU = NU: an elementary Bruhat-cell count](../../bijections-and-methods/wave-34-2-mellit-ulu-nu/PROOF.md) | W34.2 | ⬜ | [✓](../../review/reports/wave-34-2.md#5-prior-work) |
+| **682.** | [The exact spectrum of smooth unit-edge lattice polygons](../../results/discrete-geometry-and-tilings/wave-47-3-smooth-unit-edge-polygon-spectrum/PROOF.md) | W47.3 | 🖥️ | [✓](../../review/reports/wave-47-3.md#5-prior-work) |
+| **682.** | [Eventual unimodality for iterated pyramids](../../results/discrete-geometry-and-tilings/wave-55-2-iterated-pyramid-eventual-unimodality/PROOF.md) | W55.2 | ⬜ | [✓](../../review/reports/wave-55-2.md#5-prior-work) |
+| **682.** | [Logarithmically many shattered parts can be necessary](../../results/posets-and-topology/wave-46-3-shattered-partition-log-lower-bound/PROOF.md) | W46.3 | ⬜ | [✓](../../review/reports/wave-46-3.md#5-prior-work) |
+| **682.** | [The exact worst boundary-box ratio for order polytopes](../../results/posets-and-topology/wave-47-2-order-polytope-boundary-box-ratio/PROOF.md) | W47.2 | ⬜ | [✓](../../review/reports/wave-47-2.md#5-prior-work) |
+| **687.** | [Exact real-budget accumulation games for three, four, or five surviving locations](../../results/analysis-probability-and-optimization/r548-ruckle-accumulation-fixed/PROOF.md) | R548 | ⬜ | [✓](../../review/reports/r548.md#5-prior-work) |
+| **688.** | [Ramsey numbers for even cycles with unequal leaf counts](../../partials/r167-unequal-leaf-counts/PROOF.md) | R167 | ⬜ | - |
+| **689.** | [Four coplanar points are optimal in ambient dimension four](../../projects/coplanarity-on-smooth-manifolds/p13b-dimension-four.md) | P13b | ⚙️ | [✓](../../review/reports/r176.md#5-prior-work) |
+| **690.** | [A simplex–matrix bijection for the classical parking-function polytope](../../bijections-and-methods/wave-7-4-parking-function-simplex-matrix-bijection/PROOF.md) | W7.4 | ⬜ | [✓](../../review/reports/wave-7-4.md#5-prior-work) |
+| **691.** | [Signed Poisson estimates for fixed points and forbidden adjacencies](../../self-posed/wave-41-1-bounded-degree-adjacency-joint-law/PROOF.md) | W41.1 | ⬜ | [✓](../../review/reports/wave-41-1.md#5-prior-work) |
+| **692.** | [Laudone’s penultimate-singleton inequality at every size](../../results/enumerative-combinatorics/r177-laudones-inequality/PROOF.md) | R177 | 🖥️ | - |
+| **693.** | [Regular polygons in centered polygonal grids](../../results/discrete-geometry-and-tilings/wave-52-6-centered-n-gon-regular-subpolygons/PROOF.md) | W52.6 | ⬜ | [✓](../../review/reports/wave-52-6.md#5-prior-work) |
+| **694.** | [Representative map spanning trees are NP-hard for triangular regions](../../results/graphs-and-algorithms/wave-15-6-representative-map-spanning-trees/PROOF.md) | W15.6 | ⬜ | [✓](../../review/reports/wave-15-6.md#5-prior-work) |
+| **695.** | [Positive alternating prefixes are strongly NP-complete](../../results/graphs-and-algorithms/wave-43-2-positive-alternating-prefixes/PROOF.md) | W43.2 | ⚙️ | [✓](../../review/reports/wave-43-2.md#5-prior-work) |
+| **696.** | [Classifying irreducible exact covering systems of length pqr](../../self-posed/r169-irreducible-coverings/PROOF.md) | R169 | ⚙️ | - |
+| **697.** | [Generating totally balanced hypergraphs by reverse nest elimination](../../bijections-and-methods/wave-55-5-generating-totally-balanced-hypergraphs/PROOF.md) | W55.5 | ⚙️ | [✓](../../review/reports/wave-55-5.md#5-prior-work) |
+| **698.** | [Positivity tests for weighted Ehrhart series in corank one](../../partials/r174-weighted-ehrhart-series/PROOF.md) | R174 | ⚙️ | - |
+| **699.** | [Convex subgraphs inherit a medico vertex](../../results/graphs-and-algorithms/wave-22-7-convex-subgraphs-of-kmedian-graphs/PROOF.md) | W22.7 | ✅ | [✓](../../review/reports/wave-22-7.md#5-prior-work) |
+| **700.** | [Exact tree (t,r)-broadcast domination beyond path decompositions](../../results/graphs-and-algorithms/wave-33-3-tree-broadcast-domination-profiles/PROOF.md) | W33.3 | ⚙️ | [✓](../../review/reports/wave-33-3.md#5-prior-work) |
+| **700.** | [Stock conditions, supercell rounding and bridge criteria](../../projects/colorful-convex-partitions/21-remainder-closure.md) | P1e | ⚙️ | [✓](../../review/reports/p1e.md#5-prior-work) |
+| **700.** | [Positivity for structured short-circuit and cocircuit families](../../projects/speyer-g-polynomial-and-panzer-n2/structured-short-circuit/README.md) | P2f | ⚙️ | [✓](../../review/reports/p2f.md#5-prior-work) |
+| **703.** | [Intersections containing groups of close translates](../../partials/r168-groups-of-close-translates/PROOF.md) | R168 | ⬜ | - |
+| **704.** | [A bounded poset with more negative Cartan eigenvalues](../../results/posets-and-topology/wave-37-1-cartan-inertia-negative-majority/PROOF.md) | W37.1 | 🖥️ | [✓](../../review/reports/wave-37-1.md#5-prior-work) |
+| **705.** | [Quartic benchmark: bound 88 and structural exclusion](../../projects/sarkozy-sos-problem-7-1/mixed-sign-quartic-loopless-88-and-eight-cycles.md) | P3e | ⚙️ | [✓](../../review/reports/p3e.md#5-prior-work) |
+| **706.** | [The higher-dimensional Sylvester convex-position asymptotic](../../results/discrete-geometry-and-tilings/r321-barany-convex-position/PROOF.md) | R321 | ⬜ | [✓](../../review/reports/r321.md#5-prior-work) |
+| **707.** | [Draft: Spherical limit shapes for isotropic Poisson cells with many facets](../../results/discrete-geometry-and-tilings/r322-bonnet-poisson-cells/PROOF.md) | R322 | ⬜ | - |
+| **708.** | [Draft: Sharp integral comparisons for nonnegative positive-definite functions](../../results/analysis-probability-and-optimization/r323-doubly-positive-intervals/PROOF.md) | R323 | ⬜ | - |
+| **709.** | [Draft: Averages and Gaussian fluctuations of coefficient norms of random polynomial products](../../results/analysis-probability-and-optimization/r324-montgomery-vorhauer-product-norms/PROOF.md) | R324 | ⬜ | - |
+| **710.** | [Draft: Extracting paths by embedding-preserving MSO interpretations](../../results/graphs-and-algorithms/r381-lopez-path-interpretation/PROOF.md) | R381 | ⬜ | - |
+| **711.** | [Draft: Tverberg numbers in point-separable convexity spaces](../../results/discrete-geometry-and-tilings/r275-tverberg-s3/PROOF.md) | R275 | ⬜ | - |
+| **712.** | [Draft: The mixed Fourier concentration threshold for pairs of norm balls](../../self-posed/r387-mixed-fourier-concentration/PROOF.md) | R387 | ⬜ | - |
+| **713.** | [Partial draft: Eventual adjacent-horizon decrease of i.i.d. prophet ratios for capacities two through ten](../../partials/r389-adjacent-prophet/PROOF.md) | R389 | 🖥️ | - |
+| **714.** | [Draft: Limit laws for prime factors near their rank](../../results/number-theory-and-additive/r396-ordered-prime-windows/PROOF.md) | R396 | ⬜ | - |

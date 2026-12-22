@@ -1,0 +1,21 @@
+{"m":12,"r":1,"nodes":731759,"leaves":0,"C":{"pair8":0,"pair4":0,"twisted":0}}
+{"m":12,"r":2,"nodes":814674,"leaves":0,"C":{"pair8":0,"pair4":0,"twisted":0}}
+{"m":12,"r":3,"nodes":904130,"leaves":0,"C":{"pair8":0,"pair4":0,"twisted":0}}
+{"m":12,"r":4,"nodes":1000456,"leaves":0,"C":{"pair8":0,"pair4":0,"twisted":0}}
+{"m":12,"r":5,"nodes":1104150,"leaves":0,"C":{"pair8":0,"pair4":0,"twisted":0}}
+{"m":12,"r":6,"nodes":1215420,"leaves":0,"C":{"pair8":0,"pair4":0,"twisted":0}}
+{"m":12,"r":7,"nodes":1335056,"leaves":0,"C":{"pair8":0,"pair4":0,"twisted":0}}
+{"m":12,"r":8,"nodes":1463072,"leaves":0,"C":{"pair8":0,"pair4":0,"twisted":0}}
+{"m":12,"r":9,"nodes":1600678,"leaves":0,"C":{"pair8":0,"pair4":0,"twisted":0}}
+{"m":12,"r":10,"nodes":1747467,"leaves":0,"C":{"pair8":0,"pair4":0,"twisted":0}}
+{"m":12,"r":11,"nodes":1909378,"leaves":0,"C":{"pair8":0,"pair4":0,"twisted":0}}
+{"m":12,"r":12,"nodes":2080152,"leaves":0,"C":{"pair8":0,"pair4":0,"twisted":0}}
+{"m":12,"r":13,"nodes":2266948,"leaves":276,"C":{"pair8":251,"pair4":25,"twisted":0}}
+{"m":12,"r":14,"nodes":2469251,"leaves":647,"C":{"pair8":647,"pair4":0,"twisted":0}}
+{"m":12,"r":15,"nodes":2690904,"leaves":1283,"C":{"pair8":1283,"pair4":0,"twisted":0}}
+{"m":12,"r":16,"nodes":2930495,"leaves":2249,"C":{"pair8":2245,"pair4":0,"twisted":4}}
+{"m":12,"r":17,"nodes":3213350,"leaves":9770,"C":{"pair8":8923,"pair4":268,"twisted":579}}
+{"m":12,"r":18,"nodes":67057945,"leaves":19722,"C":{"pair8":16811,"pair4":1393,"twisted":1518}}
+{"m":12,"r":19,"nodes":94892937,"leaves":36088,"C":{"pair8":26609,"pair4":261,"twisted":9218}}
+{"m":12,"r":20,"nodes":132179378,"leaves":59825,"C":{"pair8":33695,"pair4":4388,"twisted":21742}}
+PASS nodes 323607600

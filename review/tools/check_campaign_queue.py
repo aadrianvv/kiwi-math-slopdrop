@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Read-only consistency gate for the December 16–20 integration campaign."""
+import csv
+import hashlib
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DIR = ROOT / 'integration/campaign-dec16'
+REFEREE_HASH = '67e0ad510ce89027a9a5f739acc47891b74ad7780dde5a6d0af1e2bd4370ecd2'
+KEYS = ['id','tie_size','contribution','tier','tier_name','field','shelf','catalog_id','project_part','review','status','report','path']
+
+def records(path):
+    with path.open(encoding='utf8', newline='') as f:
+        return list(csv.DictReader(f, delimiter='\t', quoting=csv.QUOTE_NONE))
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+def digest(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+def main():
+    if not DIR.exists():
+        return
+    queue=records(DIR/'queue.tsv')
+    expected={f'K{i:04d}' for i in range(1,1698)}|{f'F{i:02d}' for i in range(1,14)}
+    by_k={x['docket_id']:x for x in queue}
+    require(len(queue)==len(by_k)==1710 and set(by_k)==expected,'Campaign docket census changed')
+    require(digest('\n'.join('\t'.join([x['docket_id'],x['referee_tier'],x['referee_after']]) for x in sorted(queue,key=lambda r:r['docket_id'])))==REFEREE_HASH,'Immutable referee anchors changed')
+    ranking=records(ROOT/'integration/ranking.tsv'); rank={x['id']:x for x in ranking}; subjects={x['id'] for x in records(ROOT/'integration/subjects.tsv')}
+    known={key for x in ranking for key in (x['id'],x['catalog_id'],x['project_part']) if key}
+    admitted={}
+    for q in queue:
+        k, status, public=q['docket_id'],q['review_status'],q['public_id']
+        if (q['revised_tier'],q['revised_after'])!=(q['referee_tier'],q['referee_after']):
+            require(q['override_reason'],f'Unexplained anchor override: {k}')
+        if status in ('admitted','admitted_rescoped'):
+            require(re.fullmatch(r'S\d{4,}',public) is not None and public not in admitted and public in rank and public in subjects,f'Invalid admitted leader: {k}')
+            require(rank[public]['path']==q['publication_path'] and rank[public]['tier']==q['revised_tier'],f'Ranked scope/path or tier mismatch: {k}')
+            admitted[public]=k
+        elif status in ('grouped','upgraded','excluded_duplicate'):
+            require(public in known,f'Resolved companion has no live host: {k}')
+            t=q['target']; require(t in known or (t in by_k and by_k[t]['public_id']==public),f'Resolved target mismatch: {k}')
+        else:
+            require(not public and not q['publication_path'],f'Pending, held or excluded row has a public rank: {k}')
+    require(set(admitted)=={x['id'] for x in ranking if re.fullmatch(r'S\d{4,}',x['id'])},'New S keys not matched one-to-one to admitted leaders')
+    original=records(DIR/'incumbents.tsv'); orig={x['id']:x['sha256'] for x in original}
+    require(len(original)==len(orig)==831,'Incumbent census changed')
+    require([x['id'] for x in ranking if x['id'] in orig]==[x['id'] for x in original],'Incumbent order changed')
+    logged={x['incumbent_id']:x for x in records(DIR/'incumbent-upgrades.tsv')}
+    for x in ranking:
+        k=x['id']
+        if k not in orig:continue
+        h=digest('\t'.join(x[key] for key in KEYS)); expected_hash=orig[k]
+        if h!=expected_hash:
+            u=logged.get(k);require(u is not None and u['prior_sha256']==expected_hash and u['revised_sha256']==h and u['reason'] and u['docket_id'] in by_k and by_k[u['docket_id']]['review_status']=='upgraded' and by_k[u['docket_id']]['public_id']==k,f'Undocumented incumbent change: {k}')
+    print(f'Checked all 1710 campaign decisions, {len(admitted)} admitted leaders, and 831 incumbent positions')
+
+if __name__=='__main__':
+    main()

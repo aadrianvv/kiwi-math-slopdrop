@@ -1,0 +1,43 @@
+# Removing the offspring moment from Galton–Watson conductance regularity
+
+This companion removes every moment assumption from the preceding manuscript, [*Absolute continuity of Galton–Watson effective conductance*](galton-watson-conductance-absolute-continuity.md). It uses that manuscript's Sections 2–5 (separated principal terminal geometry, the upper-cut derivative estimate and the adjacent-histogram argument), but runs them on a conditional branching skeleton with bounded degrees along its active paths.
+
+**Theorem.** If \(N\) is any nonconstant, almost surely finite offspring law with \(\mathbb EN>1\) (including infinite mean), the effective conductance and resistance of the unit-edge Galton–Watson tree, conditional on survival, have absolutely continuous laws. Unconditionally conductance has just its extinction atom at zero in addition to the absolutely continuous part. No density bound is asserted. This is the all-offspring form of [Lyons–Pemantle–Peres, Question 4.1](https://rdlyons.pages.iu.edu/pdf/opentree7.pdf#page=14). [Perlin (2001), Chapter 1, Theorem 1](https://dspace.mit.edu/handle/1721.1/8673) remains the prior bounded-density theorem in the bounded no-unary regime.
+
+## 1. An independent branching representation conditional on a bounded-degree ray
+
+First assume \(N\ge1\) almost surely. As before \(X_v=C(T_v)/(1+C(T_v))\in(0,1)\) almost surely: the subtree retaining the first \(\min(N,2)\) children is supercritical with finite mean, hence transient, and all vertices have finite degree. Let \(f(t)=t/(1+t)\), so \(X_v=f(\sum X_{\rm child})\).
+
+Choose an integer \(D\ge2\) with \(\mathbb E[N\mathbf1_{\{N\le D\}}]>1\). Say \(G_v=1\) if \(v\) starts an infinite descendant ray along which every original offspring count is at most \(D\). The event at the root has probability \(\eta>0\): it is exactly survival of the capped branching process whose offspring law is \(N\mathbf1_{\{N\le D\}}\), with reproduction suppressed, not truncated, at vertices above the cap. If \(\eta=1\), then \(N\le D\) almost surely and the preceding theorem already applies. We treat \(0<\eta<1\).
+
+For the conditional tree given \(G_o=1\), a node in the active skeleton has original offspring count \(k\le D\) and a nonempty subset \(J\subseteq\{1,\ldots,k\}\) of active children, with joint law
+\[
+ \mathbb P(k,J\mid G=1)
+  =\frac{\mathbb P(N=k)\,\eta^{|J|}(1-\eta)^{k-|J|}}{\eta},
+ \qquad 1\le k\le D,\quad J\ne\emptyset.
+\]
+Given this descriptor, the full child subtrees are independent; for each label in \(J\) the law is \(T\mid G_o=1\), and for other labels it is \(T\mid G_o=0\). This is immediate from independence of the original child subtrees and the identity \(G_o=1\) iff \(N\le D\) and at least one child has \(G=1\). Recursing supplies a generative representation by **iid active vertex descriptors**: sample \(k,J\) with the displayed law, attach independent full inactive subtrees of law \(T\mid G_o=0\) at their labels, and draw the active child trees by the same recipe in increasing label order. Include in each descriptor the inactive trees themselves. All descriptors may be sampled at independent potential active Ulam–Harris addresses. This reproduces the conditional law by the branching decomposition, and ensures that leaving an active terminal cone hidden really leaves a fresh \(T\mid G_o=1\) tree; it does not condition on outcomes of events inside that cone.
+
+Write \(K=|J|\) for the active offspring number. It lies in \([1,D]\), and \(\mathbb P(K\ge2)>0\) since some \(2\le k\le D\) has positive original probability and two or more surviving capped children are possible. At an active vertex, (1) in the preceding proof becomes \(X_v=f(S_v+\sum_{\rm active\ child}X_w)\), where \(S_v\in[0,D]\) is the sum of the inactive child values and is known from its descriptor. Thus on active paths \(r_v=1-X_v\in[1/(1+D),1)\), with \(a=\mathbb E[-\log r_o\mid G_o=1]\in(0,\infty)\).
+
+The conditional active escape variable has strictly positive variance. Otherwise \(X_o\mid G_o=1\) equals a constant \(c>0\). Fix a \(k\in[2,D]\) with \(\mathbb P(N=k)>0\). Conditional on this \(k\), the all-active descriptor has positive probability, giving \(c=f(kc)\). The descriptor with exactly one active child also has positive probability, giving \(c=f(c+\sum_{i=1}^{k-1}Y_i)\) with independent \(Y_i\) of law \(X_o\mid G_o=0\). Injectivity of \(f\) forces \(\sum Y_i=(k-1)c\) almost surely. Since the \(Y_i\) are bounded and independent, their variance is zero, and each equals \(c\). This would make the unconditional \(X_o\) constant positive; the original recursion then forces the original \(N\) constant, contrary to assumption.
+
+## 2. The density argument on the active skeleton
+
+For completeness, every dependence on offspring in the preceding manuscript is accounted for as follows.
+
+- The principal ray is now the first active child at each step, and a pruned descent is uniform among the first \(\min(K,2)\) active children. Conditional on a descriptor, the active child subtrees are iid and their ordering is immaterial to \(X_v\). The same symmetry and iid decoration argument gives the ergodic exponent \(a\) for the product of \(r_v\)'s, and the uniform descent mass exponent uses \(b=\tfrac12\mathbb E\log\min(K,2)>0\). At starter depth \(s=\lfloor\sqrt n\rfloor\), the binomial lower bound on the number of independent starters now uses \(\mathbb P(K\ge2)>0\). Every active prefix has \(-\log P(o,z)\le s\log(1+D)\) deterministically; this replaces the only offspring-moment estimate in Section 2. All exponents and failure probability \(O(e^{-c\sqrt n})\) in (3) of that manuscript follow unchanged.
+- At level \(m=\lfloor pn\rfloor\) the retained candidates lie in the binary pruned active tree, and the terminal of each is its first-active-child descendant at level \(n\) in the full active tree. Thus there are at most \(2^m\) terminals and their exterior can be exposed exactly as before using the iid descriptors. Inactive branches are fixed outside the terminal cones. Every private map is again \(x\mapsto f(x+\sigma)\) at each step, with \(\sigma\ge0\), now including the inactive-child sum. The Möbius formula (4), the measurable private-good test, and the variation bound \(2^mE_n\) for upper child sums therefore hold identically. In particular the selected terminal variables, conditional on the final exterior, are independent with the positive-variance active \(X\) law just verified.
+- At an upper active vertex the child sum is a sum of active inputs plus the fixed contribution of its inactive children, so \(|f'|\le1\), \(|f''|\le2\) and the unique-path Hessian estimate apply unchanged. The Taylor error, independent-sum variance, Berry–Esseen and summable histogram estimates of Sections 4–5 then imply absolute continuity of \(X_o\mid G_o=1\).
+
+Here even extremely large original offspring in inactive branches causes no difficulty: their influence enters only as their scalar \(X\) values in the descriptor, and all degree bounds used on active paths refer to the original offspring counts at those active vertices, which are indeed at most \(D\).
+
+## 3. Amplify a positive absolutely continuous part
+
+Let \(\mu\) be the unconditional \(X_o\) law in the no-leaf setting and \(s\) the mass of its singular part with respect to Lebesgue measure. Since \(\mu\) dominates \(\eta\) times the absolutely continuous conditional law from Section 2, \(s<1\). The recursion gives
+\[
+                      \mu=\sum_{k\ge1}\mathbb P(N=k)\, f_*(\mu^{*k}).
+\]
+For each \(k\), a convolution term involving even one absolutely continuous factor is absolutely continuous; in the decomposition of \(\mu^{*k}\) only its all-singular convolution can contribute singular mass, of mass at most \(s^k\). The map \(f\) is a smooth diffeomorphism \((0,\infty)\to(0,1)\), so it preserves absolute continuity. Therefore \(s\le\sum_k\mathbb P(N=k)s^k\). If \(0<s<1\), the right-hand side is strictly less than \(s\), since \(N\ge1\) and \(\mathbb P(N\ge2)>0\). Hence \(s=0\). This establishes absolute continuity without any offspring moment.
+
+For an original law with extinction, conditional on survival use its skeleton of infinite-descendant vertices as in Section 6 of the preceding proof. If survival has probability \(q\in(0,1)\), the skeleton is Galton–Watson with offspring \(\operatorname{Bin}(N,q)\) conditioned to be positive, nonconstant and no-leaf. Its mean is \(\mathbb EN>1\), with the equality holding also for infinite mean by Tonelli. A finite discarded branch has zero current to infinity, so the conductance is preserved. Apply the no-leaf result and the same smooth changes of variables \(C=X/(1-X)\), \(1/C=(1-X)/X\).

@@ -99,3 +99,10 @@ exit	script	seconds	last_line
 0	results/discrete-geometry-and-tilings/r576-soddy-packing-exponent/check.py	1.191	(18, 14, 11, 0) 777 (805, 22)
 0	results/discrete-geometry-and-tilings/s0002-schaffer-girth/schaffer-girth-interval-verifier.js	7.1	{"count":2701,"denominator":"1208925819614629174706176","minNumerator":"309443338677791705961545","maxNumerator":"1748343925195130983768200","smallest":[29,15],
 0	results/discrete-geometry-and-tilings/s0002-schaffer-girth/schaffer-girth-laurent-verifier.js	4.8	{ lo: [ 29, 15 ], hi: [ 0, 0 ], passes: 2701 }
+0	results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-hstz-index10.js		Full exact index-10 check passed.
+0	results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-refined-all-verifier.js		Staircase and critical-hook checks passed.
+0	results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-refined-hstz-index-12.js		Full index-12 check passed.
+0	results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-refined-hstz-indices-11-14.js		Full indices-11/14 check passed.
+0	results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-refined-hstz-verify-fast.js	1012.5	All 55 fixed witness degrees n=10..64 passed (12,308,042 partitions).
+0	results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-refined-hstz-verify.js		Small n10..16 direct oracle comparison passed; full plain search not rerun, equivalent exact fast verifier passed.
+0	results/analysis-probability-and-optimization/s0044-carlen-frank-lieb-optimal-exponent/coefficient-certificate.py		324 exact coefficient slots verified
