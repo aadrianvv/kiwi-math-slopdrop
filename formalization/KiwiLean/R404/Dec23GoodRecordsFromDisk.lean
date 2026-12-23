@@ -54,7 +54,7 @@ theorem critical_good_records_from_disk {c : ℝ} (hc : 0<c)
   obtain ⟨I,mass,budget⟩ := canonicalShield_good_record_mass_of_ordinary_inputs critical hk hl hConf up u1 ap hK.le
     (fun j=>ud.trans (ringL (shieldCenter l j) l (by omega))) (fun i hi=>uq.trans (op i hi))
     (uq.trans rt) (fun j _=>uq.trans (cl k l hl' j)) lo (fun r hr _ => (arm r hr).2)
-  exact ⟨I,by convert mass using 1 <;> ring,
+  exact ⟨I,by convert mass using 1; ring,
     fun i hi => ⟨(budget i hi).1, by simpa only [B,mul_assoc] using (budget i hi).2⟩⟩
 
 #print axioms critical_good_records_from_disk

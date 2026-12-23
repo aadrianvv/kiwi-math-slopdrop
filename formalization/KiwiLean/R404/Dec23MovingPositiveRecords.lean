@@ -13,7 +13,7 @@ open scoped ENNReal Classical Topology BigOperators
 
 def MovingGoodRecordEstimate : Prop :=
   ∃ e c t B : ℝ, 0<e ∧ 0<c ∧ 0<t ∧ t≤1 ∧ 0<B ∧
-  ∃ L:ℕ, 2000≤L ∧ ∀ (k l:ℕ) (hk:0<k) (hl:L≤l) (p:Icc (0:ℝ) 1),
+  ∃ L:ℕ, 2000≤L ∧ ∀ (k l:ℕ) (hk:0<k) (_hl:L≤l) (p:Icc (0:ℝ) 1),
     sizeObservationScale (observationArea l)*|2*(p:ℝ)-1|≤e →
     ∀ hpos:0<l,
     let hConf := shieldConfinement_of_rectangle_intersection (k:=k) recordRectangleCrossingsIntersect hpos
@@ -70,7 +70,7 @@ theorem moving_good_records_from_disk {c:ℝ} (hc:0<c)
     (fun j=>lift _ (ring_card l _) (vd.trans (circuits (shieldCenter l j) l (by omega))))
     (fun i hi=>lift _ (bridge_card l i hi) (vq.trans (op i hi))) (lift _ (root_card l) (vq.trans rt))
     (fun j _=>lift _ (closed_card k l j) (vq.trans (closed k l hpos j))) lo upper
-  exact ⟨I,by convert mass using 1 <;> ring,
+  exact ⟨I,by convert mass using 1; ring,
     fun i hi => ⟨(budget i hi).1,by simpa only [B,mul_assoc] using (budget i hi).2⟩⟩
 
 #print axioms moving_good_records_from_disk
