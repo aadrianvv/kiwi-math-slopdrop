@@ -842,7 +842,7 @@ The [dual and optimizer identities](S0512-SCOPE.md) verify the feasibility denom
 
 ## S0605: jointly ergodic planar matching obstruction (partial)
 
-The [deterministic and periodic obstruction](S0605-SCOPE.md) is verified for every blue subset of the candidate set: any assignment of blue partners to all red points forces two closed matched segments to intersect. Kernel computation proves the exact 1,764 red and 2,016 candidate residue counts and constructs an equal-cardinality blue selection. The no-matching theorem now covers every common real translation of the actual periodic sets. The normalized common Haar phase and stationary jointly ergodic intensity-one point-process construction remain outside the checked scope. Run `./replays/check-s0605.sh` for the strict two-module cold replay and axiom audit.
+The [deterministic and periodic obstruction](S0605-SCOPE.md) is verified for every blue subset of the candidate set: any assignment of blue partners to all red points forces two closed matched segments to intersect. Kernel computation proves the original 1,764 red and 2,016 candidate residue counts. A smaller valid alternative uses red `10ℤ²` and blue `((12ℤ² ∪ 15ℤ²) \ 10ℤ²)`, with exactly 36 points of each color per 60-period box and no subselection. The no-matching theorem covers every common real translation of both actual periodic constructions. The normalized common Haar phase and stationary jointly ergodic intensity-one point-process construction remain outside the checked scope. Run `./replays/check-s0605.sh` for the strict three-module cold replay and axiom audit.
 
 ## S0580: stationary hitting-time approximation (partial two-state family)
 

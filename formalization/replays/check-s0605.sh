@@ -19,4 +19,6 @@ lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0605/Lattice.olean" KiwiLean/S0605/Lattice.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0605/Periodic.olean" KiwiLean/S0605/Periodic.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0605/Compact.olean" KiwiLean/S0605/Compact.lean
 lean -j1 -DwarningAsError=true --error=hasSorry checks/S0605Audit.lean

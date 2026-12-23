@@ -1,6 +1,6 @@
 # S0605 formalization scope
 
-Status: 🟡 verified deterministic obstruction, exact periodic counts, and arbitrary-common-translation obstruction, not a closure of the complete ranked row.
+Status: 🟡 verified deterministic obstructions and two exact periodic constructions, including a compact equal-density alternative, not a closure of the complete ranked row.
 
 ## Checked statements
 
@@ -16,6 +16,12 @@ For every `r ∈ 210ℤ²` and every candidate blue point `b`, `exists_red_scree
 
 The module defines `TranslatedRed z`, `TranslatedBlue z B`, and `PlanarRedMatching`. The main theorem `not_planarRedMatching_translatedPeriodicBlue` proves that for **every** common real translation `z`, every blue residue subset, and every real-valued assignment of blue partners to the translated red points, pairwise disjointness of all closed matched segments is impossible. The proof pulls the real assignment back to integer coordinates and applies the screening theorem. It assumes no injectivity, surjectivity, locality, measurability, stationarity, or translation invariance of the assignment, so it covers every perfect matching.
 
+## Compact equal-density alternative
+
+`KiwiLean/S0605/Compact.lean` formalizes a smaller alternative construction: `CompactRed = 10ℤ²` and `CompactBlue = ((12ℤ² ∪ 15ℤ²) \ 10ℤ²)`. Both have period 60. Kernel computation proves that each color has exactly 36 residues in the half-open 60-by-60 period box, so no blue subselection is necessary. After division by ten, the common period is six and each color has 36 points per 36-square-unit period cell.
+
+The module proves a general screening lemma for red lattice `aℤ²` and a difference divisible by `k > a > 0`. Specializing to `a = 10` and `k = 12` or `15` shows that every compact candidate segment from zero contains another red point. A generic zero-screen theorem then proves `not_planarRedMatching_compactTranslated`: every common real translation of the compact periodic sets admits no real-valued red-to-blue assignment with pairwise disjoint closed segments.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -24,7 +30,7 @@ From `formalization` run:
 ./replays/check-s0605.sh
 ```
 
-The script checks both source hashes, compiles both modules from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints the axiom reports for all checked theorems.
+The script checks all three source hashes, compiles all three modules from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints the axiom reports for all checked theorems.
 
 ## Outstanding ranked scope
 
