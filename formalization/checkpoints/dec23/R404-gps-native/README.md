@@ -265,6 +265,14 @@ a true straight access segment from the complement of the same trimmed
 subarc. This is a geometric input into a Jordan-curve-extension route,
 not yet by itself ambient straightening of arbitrary plane arcs.
 
+## Literal local stability geometry, 08:07 UTC
+
+The exact finite nearest-hexagon discretization of any charted compact crossing, and the converse lifting any qualifying site walk to a genuine compact connected colored tube-crossing, are checked. Small disjoint terminal collars can be cropped without a smoothness assumption. A difference between an exact crossing and failure even of the almost-crossing therefore forces a changed site *outside the two end collars*. At every physical radius satisfying the explicit mesh-guard inequality (including a positive constant times R for each fixed guard), the standard-only native theorem `GPSPlane.true_guarded_four` produces a single admissible intermediate coloring and two disjoint open and two disjoint closed lattice walks. This is a geometric four-flank event, **not an assertion that the cyclic order is alternating**. The precise probability such an intermediate can occur when the initial point is not epsilon-important remains to be bounded. The two-time-sign mark eligibility and independence of this local switched-core condition from the site’s own activation bit have passed in their canonical modules.
+
+`PivotalTest.signed_annulus_driver` was independently executed with unchanged literal conclusion by the native full-input replay at [6217a303](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/6217a3036a838a8c1fa0fe246a77ddd5c2c62f43/formalization/checkpoints/dec23/R404-signed-driver-inlined.lean). See `signed-annulus-independent.json` for hashes and scope; this is not mislabelled as an independent standalone 181-module rebuild. This result uses a true unmarked fixed-annular weak law and local tight second moment, not a pre-assumed disk/square amplitude ratio or signed-mark law.
+
+The all-time metric sums, count rescaling and stable interpolation of two signed clock fields over physical time bins are exploratory until they appear in the direct strict manifest. No full ranked result or full network convergence is claimed.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
@@ -292,8 +300,14 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSHereditaryState`
 - `KiwiLean.R404.Dec23GPSIndependentPhysicalClocks`
 - `KiwiLean.R404.Dec23GPSLimitFromCutoffs`
+- `KiwiLean.R404.Dec23GPSLocalActivation`
 - `KiwiLean.R404.Dec23GPSLocalBump`
+- `KiwiLean.R404.Dec23GPSLocalCollar`
 - `KiwiLean.R404.Dec23GPSLocalPivotArms`
+- `KiwiLean.R404.Dec23GPSLocalSignedWindow`
+- `KiwiLean.R404.Dec23GPSLocalTileFacts`
+- `KiwiLean.R404.Dec23GPSLocalTilePath`
+- `KiwiLean.R404.Dec23GPSLocalTubeFlip`
 - `KiwiLean.R404.Dec23GPSMarkedPathLaw`
 - `KiwiLean.R404.Dec23GPSMonotoneChains`
 - `KiwiLean.R404.Dec23GPSMovingSkeleton`
@@ -302,6 +316,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSPhysicalCutoffError`
 - `KiwiLean.R404.Dec23GPSPhysicalDilation`
 - `KiwiLean.R404.Dec23GPSPhysicalGuardMetric`
+- `KiwiLean.R404.Dec23GPSPhysicalPivotExtraction`
 - `KiwiLean.R404.Dec23GPSPhysicalPivotalLaplace`
 - `KiwiLean.R404.Dec23GPSPhysicalQuadEncoding`
 - `KiwiLean.R404.Dec23GPSPhysicalSkeleton`
