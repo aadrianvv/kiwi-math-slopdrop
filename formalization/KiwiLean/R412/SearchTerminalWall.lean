@@ -48,8 +48,8 @@ theorem terminalWallScan_spec (d : Fin n→Fraction×ℕ) (fence : Fin n→Bool�
       refine ⟨minTape_cert (hd x) cert,?_⟩
       intro t
       rw [minTape_read (hd x) cert,le_min_iff,H]
-      simp [h,or_comm,and_left_comm,and_assoc,and_comm]
-    · simp only [terminalWallScan,h,ite_false]
+      simp [h,and_left_comm]
+    · simp only [terminalWallScan,h,Bool.false_eq_true,ite_false]
       refine ⟨cert,?_⟩
       intro t
       rw [H]
@@ -92,8 +92,9 @@ theorem terminalWallScan_work (d : Fin n→Fraction×ℕ) (fence : Fin n→Bool�
       split <;> first | exact Wmin | exact ih.1
     · change (d x).2+(fence x).2+a.2+(leQ (d x).1 a.1).2+2+5≤2+(xs.length+1)*(2*K+terminalCompareBill W+7)
       have p:=cd x;have q:=cf x;have r:=ih.2
-      change a.2≤_ at r
-      rw [Nat.succ_mul];unfold terminalCompareBill;omega
+      change a.2≤2+xs.length*(2*K+terminalCompareBill W+7) at r
+      change (leQ (d x).1 a.1).2≤terminalCompareBill W at H
+      rw [Nat.succ_mul];omega
 
 #print axioms terminalWallScan_spec
 #print axioms terminalWall_read

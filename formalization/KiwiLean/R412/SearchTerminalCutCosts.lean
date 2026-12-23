@@ -22,7 +22,9 @@ theorem bound_weaken {p : Fraction×ℕ} {w k w' k' : ℕ}
 
 theorem bound_step {p : Fraction×ℕ} {w k : ℕ} (h : PaidBound w k p) :
     PaidBound (growW w) (growK w k) p := by
-  apply bound_weaken h <;> unfold growW growK terminalCompareBill <;> omega
+  apply bound_weaken h
+  · unfold growW;omega
+  · unfold growK terminalCompareBill;omega
 
 theorem bound_add {p q : Fraction×ℕ} {w k : ℕ} (hp : PaidBound w k p) (hq : PaidBound w k q) :
     PaidBound (growW w) (growK w k) (addPaid p q) := by
@@ -97,7 +99,7 @@ theorem base_distance (s K : ℕ) (hc : ∀e,CertifiedTape (Q.cost e).1)
     change (Q.side e x).2+(Q.side e y).2+2≤_
     have h₁:=cs e x;have h₂:=cs e y;omega
   have H:=crowdedSum_work Q.cost (Q.sep x y) s K (2*K+2) hc hs cc C
-  exact ⟨H.1.trans (by unfold baseW;omega),H.2.trans (by unfold baseK;omega)⟩
+  exact ⟨H.1.trans (by simp only [stageW,Function.iterate_zero, id_eq,baseW];omega),H.2.trans (by simp only [stageK,baseK];omega)⟩
 
 variable (s K : ℕ) (hc : ∀e,CertifiedTape (Q.cost e).1) (hs : ∀ e,Short s (Q.cost e).1.read)
     (cc : ∀ e,(Q.cost e).2≤K) (cs : ∀ e x,(Q.side e x).2≤K)
@@ -106,11 +108,11 @@ variable (s K : ℕ) (hc : ∀e,CertifiedTape (Q.cost e).1) (hs : ∀ e,Short s 
 
 private theorem constTwo : StageBound (baseW f s) (baseK f s K) 0 (bitsOf 2,1) := by
   have H : Within 3 2 := by norm_num [Within]
-  refine ⟨(bitsOf_width H).trans (by unfold baseW;omega),?_⟩
+  refine ⟨(bitsOf_width H).trans (by simp only [stageW,Function.iterate_zero, id_eq,baseW];omega),?_⟩
   change 1≤baseK f s K;unfold baseK;omega
 private theorem constHalf : StageBound (baseW f s) (baseK f s K) 0 (bitsOf (1/2),1) := by
   have H : Within 3 (1/2) := by norm_num [Within]
-  refine ⟨(bitsOf_width H).trans (by unfold baseW;omega),?_⟩
+  refine ⟨(bitsOf_width H).trans (by simp only [stageW,Function.iterate_zero, id_eq,baseW];omega),?_⟩
   change 1≤baseK f s K;unfold baseK;omega
 
 include hc hs cc cs hz hshort cz in
@@ -119,7 +121,7 @@ theorem radius_cost (i : Fin j) : StageBound (baseW f s) (baseK f s K) 2 (Q.radi
   have C (e : Fin f) : (Q.side e (Q.leaf i)).2≤2*K+2 := (cs e _).trans (by omega)
   have P:=crowdedSum_work z (fun e=>Q.side e (Q.leaf i)) s K (2*K+2) hz hshort cz C
   have H : StageBound (baseW f s) (baseK f s K) 0 (crowdedSum z (fun e=>Q.side e (Q.leaf i))) :=
-    ⟨P.1.trans (by unfold baseW;omega),P.2.trans (by unfold baseK;omega)⟩
+    ⟨P.1.trans (by simp only [stageW,Function.iterate_zero, id_eq,baseW];omega),P.2.trans (by simp only [stageK,baseK];omega)⟩
   exact stage_sub (bound_promote base) (stage_times (constTwo (f:=f) s K) H)
 
 include hc hs cc cs hz hshort cz in
@@ -185,7 +187,9 @@ theorem owns_cost : (Q.owns z).2≤ownsBill f j s K := by
   have cf:=cc Q.focus
   change (everyQ row (List.finRange j)).2 + (equalPaid m (Q.cost Q.focus)).2 +3≤_
   change _ ≤ (1+j*((1+j*(2*K₄+terminalCompareBill W₄+6))+3))+(K₈+K+2*terminalCompareBill W₈+4)+3
-  unfold equalPaid terminalCompareBill at *
+  change (leQ m.1 (Q.cost Q.focus).1).2≤terminalCompareBill W₈ at h₁
+  change (leQ (Q.cost Q.focus).1 m.1).2≤terminalCompareBill W₈ at h₂
+  change (everyQ row (List.finRange j)).2 + (m.2+(Q.cost Q.focus).2+(leQ m.1 (Q.cost Q.focus).1).2+(leQ (Q.cost Q.focus).1 m.1).2+4)+3 ≤ _
   omega
 
 /-- Bit cost of the literal (possibly negative) floor-division coordinate.
