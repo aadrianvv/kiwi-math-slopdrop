@@ -1380,6 +1380,34 @@
       "object_sha256": "c909f74f358e347b03affdc2e66acd36ddf1e35c9717074c2f18a7a06349d994",
       "log_sha256": "fc09664044519f09ad249c9d648ea665f32bf4a8f4682623c95a47951dcf2fb5",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.try_expected_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataActualReceiptsAll",
+      "source_sha256": "e768c16f37e8884557b21750f2bce2529e5b72d84b1469e4e3364dfcd80cbbf8",
+      "object_sha256": "38ea444d1d1b482632033d18efe3cbc06fb55e1ab15c31d5253c94daf1e21ae3",
+      "log_sha256": "f49e74f3828d7dcf6a9828ebf447d8e164c021bb8bb731876c9ae829ed4ec89d",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.suppliedReceipts' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataClaimsFromRun",
+      "source_sha256": "4dd50804688827424d3c182ec70253c654bb65745740f5eb695c94f3d32d3ac7",
+      "object_sha256": "18fb92251d995a788533def4467bb10d5ed07865b5f845654ea4cb45e28adc45",
+      "log_sha256": "01b839b4c52057b949be5929cdb77128ee9b5037f2ba3d7a1811b5c387d427e3",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.pageClaims_of_pointwise' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataCaseLawTypes",
+      "source_sha256": "a67fbf7e8cd8274aea19642e296951d2828ac499d353bb6ca80cc107ed580ce5",
+      "object_sha256": "da995d51b4b00fd9108307bf3e1d388d8fec66ed0f3f416ad89e08437a1ebf3f",
+      "log_sha256": "b03693d0b52e5d2b57f622339122018925211bafa896dd8da4984e5ff09b4afa",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.CaseLaws' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.lawQuery' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataClaimsOnPage",
+      "source_sha256": "fad68da1340efb5556603b115257a04f02cf08d7bfa519713642ef76981d2b35",
+      "object_sha256": "9c31bee413ed433033bd4c748e5775422182c96bcbe548b9819b6c39f514bfa0",
+      "log_sha256": "04966d0471c8fe3133ee8d6ac0ea104b3650d5d253d2baecd59a84c3a24774e8",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.original_page_claims' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
