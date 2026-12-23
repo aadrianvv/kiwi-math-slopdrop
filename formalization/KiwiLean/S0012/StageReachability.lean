@@ -100,8 +100,9 @@ theorem product_deficit_le (f : ℕ→ℝ) (h0 : ∀ n,0≤f n) (h1 : ∀ n,f n�
 
 theorem eventual_positive_stage_survival : ∀ᶠ n in atTop, ∀ k : ℕ,
     (3/4:ℝ) ≤ (atStar offspring (markerDegree n) (polynomialSchedule.finiteStageMass minimumChildren k n)).toReal := by
-  have htail := summable_star_loss.tendsto_sum_nat_add
-  have H : ∀ᶠ n : ℕ in atTop,(∑' i : ℕ,4/expectedChildren (n+i))<1/4 := htail.eventually_lt_const (by norm_num)
+  have htail := tendsto_sum_nat_add (fun j : ℕ=>4/expectedChildren j)
+  have H : ∀ᶠ n : ℕ in atTop,(∑' i : ℕ,4/expectedChildren (n+i))<1/4 := by
+    simpa only [Nat.add_comm] using htail.eventually_lt_const (by norm_num : (0:ℝ)<1/4)
   have hpos : ∀ᶠ n in atTop,0<expectedChildren n := expected_exponential.mono (fun n h=>lt_of_lt_of_le (pow_pos (by norm_num : (0:ℝ)<2) n) h)
   obtain ⟨N,hN⟩:=eventually_atTop.mp (hpos.and floor_star_large)
   filter_upwards [H,eventually_ge_atTop N] with n hn hNn

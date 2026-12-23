@@ -1,0 +1,39 @@
+import KiwiLean.S0012.HeavyWitness
+import KiwiLean.S0012.SubtreeInvariance
+
+/-! All qualifiers of the heavy Galton–Watson construction together:
+actual offspring law, moments, genuine population UNIF, Borel natural
+probabilities on every infinite rooted tree, positivity on every leafless
+tree, and almost-sure full-mass dimension with almost-sure non-UNIF. -/
+namespace KiwiLean.S0012
+open Set Filter MeasureTheory ProbabilityTheory
+open scoped ENNReal NNReal Topology Classical BigOperators
+noncomputable section
+
+theorem heavy_positive_exact :
+    (2<baseMean ∧ baseMean<3 ∧ offspringMean offspring=ENNReal.ofReal baseMean) ∧
+    (∀ᵐ k ∂offspring, 2≤k) ∧
+    (∀ s : ℝ,0≤s→(∫⁻ k,ENNReal.ofReal ((k:ℝ)*(Real.log (1+(k:ℝ)))^s) ∂offspring)<∞) ∧
+    (∀ ε : ℝ,0<ε→(∫⁻ k,ENNReal.ofReal ((k:ℝ)^(1+ε)) ∂offspring)=∞) ∧
+    (∀ B : Set BoundaryRay,MeasurableSet B→Measurable (fun T => polynomialSchedule.extendedFlow T B)) ∧
+    (∀ T,InfiniteTree T→polynomialSchedule.extendedFlow T (treeBoundary T)ᶜ=0) ∧
+    (∀ T v B,MeasurableSet B→polynomialSchedule.extendedFlow T (B∩addressCone v)=
+      polynomialSchedule.extendedFlow T (addressCone v)*polynomialSchedule.extendedFlow (below T v) (prependRay v ⁻¹' B)) ∧
+    (∀ T U φ,PresentsIso φ T U→InfiniteTree T→(polynomialSchedule.extendedFlow T).map (renameRay φ)=polynomialSchedule.extendedFlow U) ∧
+    (∀ T,Leafless T→∀ v : Address,Legal T v→0<polynomialSchedule.extendedFlow T (addressCone v)) ∧
+    (∀ᵐ T ∂gw offspring, Leafless T ∧ polynomialSchedule.extendedFlow T≠limitUniform baseMean T ∧
+      polynomialSchedule.extendedFlow T (treeBoundary T)ᶜ=0 ∧
+      dimH (treeBoundary T)=ENNReal.ofReal (Real.log baseMean) ∧
+      ∀ B : Set BoundaryRay,MeasurableSet B→polynomialSchedule.extendedFlow T Bᶜ=0→
+        ENNReal.ofReal (Real.log baseMean)≤dimH B) := by
+  refine ⟨⟨by norm_num [baseMean],by norm_num [baseMean],offspringMean_actual⟩,offspring_ge_two,
+    fun _ h=>offspring_log_moment h,fun _ h=>offspring_power_moment h,fun _ h=>polynomialSchedule.measurable_extendedFlow h,
+    fun _ h=>polynomialSchedule.extendedFlow_supported h,fun T v _ h=>polynomialSchedule.extendedFlow_consistent T v h,
+    fun _ _ _ h hI=>polynomialSchedule.extendedFlow_iso h hI,?_,?_⟩
+  · intro T h v hv
+    rw [polynomialSchedule.extendedFlow_leafless h];exact polynomialSchedule.actualFlow_legal_positive T v hv
+  · exact heavy_gw_witness.mono fun _ h=>⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1⟩
+
+#print axioms heavy_positive_exact
+end
+end KiwiLean.S0012
