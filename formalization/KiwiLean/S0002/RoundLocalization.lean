@@ -10,7 +10,7 @@ specified great circle is assumed of the loop. -/
 namespace KiwiLean.S0002.Spectral
 noncomputable section
 open Real MeasureTheory Set Finset Pullback
-open scoped Interval Topology RealInnerProductSpace
+open scoped Interval Topology InnerProductSpace
 abbrev E3 := EuclideanSpace ℝ (Fin 3)
 def component (c : RoundSpeedLoop E3) (i : Fin 3) (x : ℝ) := c.curve x i
 def residual (c : RoundSpeedLoop E3) (i : Fin 3) := firstRemainder (component c i)

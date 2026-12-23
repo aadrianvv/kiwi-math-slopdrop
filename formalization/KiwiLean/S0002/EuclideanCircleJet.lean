@@ -1,6 +1,6 @@
 import KiwiLean.S0002.PhysicalVariation
 import KiwiLean.S0002.RadialJet
-import Mathlib.Analysis.InnerProductSpace.PiL2
+import KiwiLean.S0002.EuclideanOrbit
 
 /-! No change of metric or normal data is hidden at the boundary between the
 finite Fourier calculation and the actual Euclidean sphere.  The *integral*
@@ -9,27 +9,6 @@ namespace KiwiLean.S0002.PhysicalFourier
 noncomputable section
 open Real MeasureTheory Perturbation Pullback
 open scoped Interval
-abbrev E := EuclideanSpace ℝ (Fin 3)
-def xyz : E ≃L[ℝ] Vec := PiLp.continuousLinearEquiv 2 ℝ _
-def fEuclidean (x : E) := perturbation (xyz x)
-theorem fEuclidean_smooth (k : WithTop ℕ∞) : ContDiff ℝ k fEuclidean :=
-  (smooth_perturbation k).comp xyz.contDiff
-theorem fEuclidean_derivative (x n : E) :
-    (fderiv ℝ fEuclidean x) n=aIn (1/2) (1/1000) (xyz x) (xyz n) := by
-  have P := ((smooth_perturbation 1).differentiable (by simp) (xyz x)).hasFDerivAt.comp x xyz.hasFDerivAt
-  exact (congrArg (fun L : E→L[ℝ] ℝ ↦ L n) P.fderiv).trans (actual_normal _ _)
-
-def orbitPoint (e g : E) (t : ℝ) : E := cos t • e+sin t • g
-def orbitVelocity (e g : E) (t : ℝ) : E := (-sin t) • e+cos t • g
-@[simp] theorem shift_point (e g : E) (t : ℝ) : orbitPoint e g (t+π/2)=orbitVelocity e g t := by
-  simp [orbitPoint,orbitVelocity,cos_add,sin_add]
-theorem deriv_point (e g : E) (t : ℝ) :
-    HasDerivAt (orbitPoint e g) (orbitVelocity e g t) t :=
-  ((hasDerivAt_cos t).smul_const e).add ((hasDerivAt_sin t).smul_const g)
-theorem deriv_velocity (e g : E) (t : ℝ) :
-    HasDerivAt (orbitVelocity e g) (-orbitPoint e g t) t := by
-  simpa [orbitPoint,orbitVelocity,neg_smul] using
-    (((hasDerivAt_sin t).neg).smul_const e).add ((hasDerivAt_cos t).smul_const g)
 theorem actualF_point (e g : E) (t : ℝ) :
     physicalF (xyz e) (xyz g) t=fEuclidean (orbitPoint e g t) := by
   unfold physicalF fEuclidean;congr 1;ext i;change _=cos t*e i+sin t*g i;unfold circle;ring

@@ -63,19 +63,24 @@ theorem variation_le_integral_speed (hab : a≤b) (h : LipschitzOnWith K v (Icc 
     _ ≤ _ := intervalIntegral.integral_mono_interval (us _).1 (hu n.zero_le) (us _).2
       (.of_forall fun _ ↦ norm_nonneg _) hi
 
-/-- Exact, non-axiomatic a.e. unit speed, valid also at zero total length. -/
+/-- Exact, non-axiomatic a.e. speed for all constant-rate
+parameter intervals, including a zero-rate or zero-length path. -/
+theorem speed_of_length (hab : a≤b) (h : LipschitzOnWith K v (Icc a b))
+    (hl : eVariationOn v (Icc a b)=ENNReal.ofReal ((K:ℝ)*(b-a))) :
+    ∀ᵐ t ∂volume.restrict (Ioc a b), ‖deriv v t‖=(K:ℝ) := by
+  have hi := speed_integrable hab h
+  have hb : (fun t ↦ ‖deriv v t‖) ≤ᵐ[volume.restrict (Ioc a b)] (fun _ ↦ (K:ℝ)) := ae_lip_bound h
+  have A := variation_le_integral_speed hab h
+  rw [hl,ENNReal.ofReal_le_ofReal_iff (intervalIntegral.integral_nonneg hab (fun _ _ ↦ norm_nonneg _))] at A
+  have t : (∫ _t in a..b,(K:ℝ))=(K:ℝ)*(b-a) := by rw [intervalIntegral.integral_const,smul_eq_mul,mul_comm]
+  rw [←t,intervalIntegral.integral_of_le hab,intervalIntegral.integral_of_le hab] at A
+  have B : IntegrableOn (fun _ : ℝ ↦ (K:ℝ)) (Ioc a b) := intervalIntegrable_const.1
+  exact (integral_eq_iff_of_ae_le hi.1 B hb).mp (le_antisymm (integral_mono_ae hi.1 B hb) A)
+
 theorem unit_speed_of_length (hab : a≤b) (h : LipschitzOnWith 1 v (Icc a b))
     (hl : eVariationOn v (Icc a b)=ENNReal.ofReal (b-a)) :
     ∀ᵐ t ∂volume.restrict (Ioc a b), ‖deriv v t‖=1 := by
-  have hi := speed_integrable hab h
-  have hb : (fun t ↦ ‖deriv v t‖) ≤ᵐ[volume.restrict (Ioc a b)] (fun _ ↦ (1:ℝ)) := ae_lip_bound h
-  have A := variation_le_integral_speed hab h
-  rw [hl,ENNReal.ofReal_le_ofReal_iff (intervalIntegral.integral_nonneg hab (fun _ _ ↦ norm_nonneg _))] at A
-  have t : (∫ _t in a..b,(1:ℝ))=b-a := by simp
-  rw [←t,intervalIntegral.integral_of_le hab,intervalIntegral.integral_of_le hab] at A
-  have B : IntegrableOn (fun _ : ℝ ↦ (1:ℝ)) (Ioc a b) := intervalIntegrable_const.1
-  exact (integral_eq_iff_of_ae_le hi.1 B hb).mp (le_antisymm (integral_mono_ae hi.1 B hb) A)
-
+  simpa only [NNReal.coe_one] using speed_of_length hab h (by simpa using hl)
 #print axioms chord_le_integral_speed
 #print axioms variation_le_integral_speed
 #print axioms unit_speed_of_length
