@@ -1,4 +1,5 @@
 import KiwiLean.R412.SearchTapeFeeRegisterNames
+import KiwiLean.R412.SearchTapeSheetReads
 import KiwiLean.R412.SearchTapeMetricSizePower
 import KiwiLean.R412.SearchTapeReportCapNames
 import KiwiLean.R412.SearchTapeReportGrowth
@@ -48,11 +49,9 @@ theorem growPortalSeeds: QueryCap.Grows sz (fun a:A=>a.railBox) ∧ QueryCap.Gro
   have raw:QueryCap.Grows sz (fun a:A=>a.railBox):=⟨(R.1.pull x).add (c 2),R.2.2.2.1.pull x⟩
   have right:Grow (fun a:A=>a.rightCash):=((R.2.2.2.2.pull x).add (R.2.2.1.pull x)).add (c 3)
   have addr:Grow (fun a:A=>a.addressCash):=by
-    change Growth sz _;dsimp only [addressCash,equalityCash]
-    repeat' first | assumption | apply Growth.const | apply Growth.add | apply Growth.mul
+    exact (Growth.add (Growth.add (Growth.add (Growth.mul (Growth.const 2) (Growth.add (Growth.add (Growth.const 1) (Growth.mul n (Growth.add d (Growth.const 4)))) (Growth.const 3))) (Growth.add (Growth.mul (Growth.const 2) n) (Growth.const 2))) (Growth.const 4)) (Growth.add (Growth.add (Growth.mul (Growth.const 2) (Growth.add (Growth.add (Growth.const 1) (Growth.mul (Growth.const (shelfAxes h)) (Growth.add d (Growth.const 4)))) (Growth.const 3))) (Growth.add (Growth.mul (Growth.const 2) (Growth.const (shelfAxes h))) (Growth.const 2))) (Growth.const 4)))
   have board:Grow (fun a:A=>a.boardTableCash):=by
-    change Growth sz _;dsimp only [boardTableCash]
-    repeat' first | assumption | apply Growth.const | apply Growth.add | apply Growth.mul | apply Growth.pow
+    exact (Growth.add (Growth.mul (Growth.add (Growth.mul (Growth.const 3) (Growth.pow n 2)) (Growth.const 1)) (Growth.add (Growth.mul (Growth.const 2) d) (Growth.const 3))) (Growth.const 4))
   exact ⟨raw,⟨growScalarBudget,growScalarBudget⟩,right,addr,(growPhysicalWidths _ _ (growReg .M) growYWidth).2.2.2.1,board⟩
 theorem growOldPortal:QueryCap.Grows sz (fun a:A=>a.savedOld):=by
   have b:=g_metricBits (@growM h k) (growReg .M) growLevels growDimension growLabelCount
@@ -60,8 +59,7 @@ theorem growOldPortal:QueryCap.Grows sz (fun a:A=>a.savedOld):=by
   have r:=@growLayerBudget h k;have g:=@growM h k
   constructor
   · exact b.succ
-  change Growth sz _;dsimp only [savedOld,oldBox,oldLookup]
-  repeat' first | assumption | apply Growth.const | apply Growth.mul | apply Growth.add
+  exact (Growth.add (Growth.const 1) (Growth.mul (Growth.mul g g) (Growth.add (Growth.mul (Growth.const 2) r) (Growth.const 6))))
 theorem growJointPortal:QueryCap.Grows sz (fun a:A=>a.savedJoint):=by
   obtain ⟨raw,b,right,_,part,board⟩:=@growPortalSeeds h k
   exact growsJoint growLevels growD (Growth.const _) board (growsDir raw b part right) b growOldPortal
@@ -74,8 +72,7 @@ theorem growReportPortals:QueryCap.Grows sz (fun a:A=>a.savedDist) ∧ QueryCap.
   have J:=@growJointPortal h k
   have n:=@growM h k
   have D:QueryCap.Grows sz (fun a:A=>a.savedDist):=by
-    refine ⟨J.1.succ,?_⟩;dsimp only [savedDist,oldLookup]
-    repeat' first | assumption | apply Growth.const | apply Growth.mul | apply Growth.add
+    exact ⟨J.1.succ,(Growth.add (Growth.const 1) (Growth.mul (Growth.mul n n) (Growth.add (Growth.mul (Growth.const 2) c) (Growth.const 6))))⟩
   have sc:=score_growth growLevels M right raw b b part
   have amp:=amp_growth b growPaint M
   have peak:=peak_growth growEdges c sc.1
@@ -88,11 +85,11 @@ theorem growPaintPortals:Grow (fun a:A=>a.levelReadFee) ∧ Grow (fun a:A=>a.sha
   have M:=@growReg h k .M;have t:=@growReg h k .t;have l:=@growPaint h k;have w:=@growWindows h k
   have addr:=(@growPortalSeeds h k).2.2.2.1;have p:=@growPaintCells h k;have s:=@growSlotCells h k
   have P:Grow (fun a:A=>a.levelReadFee):=by
-    change Growth sz _;dsimp only [levelReadFee,paintCompare]
-    repeat' first | assumption | apply Growth.const | apply Growth.mul | apply Growth.add
+    have pc:Grow (fun a:A=>paintCompare a.sweepSource.paint (a.sourceReg .M) (a.sourceReg .t) a.addressCash):=(Growth.add (Growth.add (Growth.add (Growth.mul (Growth.const 2) (Growth.add l (Growth.const 4))) (Growth.const 2)) (Growth.add (Growth.add (Growth.add (Growth.mul (Growth.const 2) t) (Growth.mul (Growth.const 2) M)) addr) (Growth.const 10))) (Growth.const 3))
+    exact (Growth.add (Growth.add (Growth.add (Growth.const 1) (Growth.mul p (Growth.add pc (Growth.const 3)))) (Growth.add (Growth.const 2) (Growth.mul (Growth.const 3) (Growth.add M (Growth.const 5))))) (Growth.const 3))
   have S:Grow (fun a:A=>a.sharedReadFee):=by
-    change Growth sz _;dsimp only [sharedReadFee,slotCompare]
-    repeat' first | assumption | apply Growth.const | apply Growth.mul | apply Growth.add
+    have sc:Grow (fun a:A=>slotCompare a.sweepSource.paint (a.sourceReg .M) a.addressCash a.addressCash):=(Growth.add (Growth.add addr (Growth.add (Growth.add (Growth.add (Growth.mul (Growth.const 2) (Growth.add l (Growth.const 4))) (Growth.const 2)) (Growth.add (Growth.add (Growth.add (Growth.mul (Growth.const 2) M) (Growth.const 2)) addr) (Growth.const 3))) (Growth.const 3))) (Growth.const 3))
+    exact (Growth.add (Growth.add (Growth.add (Growth.const 1) (Growth.mul s (Growth.add sc (Growth.const 3)))) (Growth.add (Growth.const 2) (Growth.mul (Growth.const 3) w))) (Growth.const 3))
   let e:=((((@Growth.const A sz 2).mul M).add (Growth.const 2)).add addr).add (Growth.const 3)
   have D:=(@growReportPortals h k).1
   exact ⟨P,S,e,((g_metricBill growM D.2 D.1).add (g_paintShelf growM l M t D.1 P D.2 e)).add (Growth.const 4)⟩

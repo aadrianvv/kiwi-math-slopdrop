@@ -41,7 +41,7 @@ variable {h k:ℕ} (a:PriceCase h k) {V E:Type} [Fintype V] [Fintype E] {H:Diagr
 set_option quotPrecheck false
 local notation "S" => (a.currentImage p scr).1
 local notation "K" => a.pageKeys p scr
-def publishedReport :=
+noncomputable def publishedReport :=
   let Z:=a.pageDims p scr;(S).reportAt K a.o ((S).ordinals K).1.es Z.1 Z.2.1 Z.2.2
 theorem publishedReport_public: HEq (a.publishedReport p scr) ((S).cellReport K a.o ((S).ordinals K).1.es):=
   (S).reportAt_public K a.o _ _ _ _

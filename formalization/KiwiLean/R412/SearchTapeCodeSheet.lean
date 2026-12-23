@@ -36,6 +36,7 @@ theorem codeSheet_words (ex:C.X→C.X→Bool×ℕ) (ee:C.E→C.E→Bool×ℕ)
     fun j i z d x=>congrArg value (S.1 (j,i,none,z,d,x)),
     fun j z d x=>congrArg value (S.2.1 (j,z,d,x)),
     fun a=>congrArg value (S.2.2 a)⟩
+include Xall Eall nx ne in
 theorem codeSheet_lengths (bits:CoinField C.words):
     let u:=codeSheet C xs es (List.ofFn bits)
     u.clock.length=clockAddressCount xs.length (outer C.m (cutBound C.N (Fintype.card C.X))) (4096*C.j) C.N C.steps ∧

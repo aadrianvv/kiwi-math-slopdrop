@@ -32,19 +32,16 @@ def receiveCap:=a.parseCap+(2*(S).levels+1)+a.ordinalBuildBudget+registerFee S+6
 noncomputable def positiveCap (final:ℕ):=registerFee S+a.ordinalBuildBudget+a.receiveCap+
   (a.chargedGate+(a.saveFee+(a.savedPaintFee+final+4)+4)+4)+(a.sourceReg .M)+8
 theorem growParseCap:Grow (fun a:PriceCase h k=>a.parseCap):=by
-  let c:=fun t:ℕ=>@Growth.const (PriceCase h k) (srcSize h k) t
   let x:=@growM h k;let e:=@growEdges h k;let R:=@growReg h k .R;let r:=@growReg h k .M
   let z:=@growLevels h k;let l:=@growPaint h k;let w:=@growWindows h k;let T:=@growReg h k .T;let t:=@growReg h k .t
   have C:=@growClockCells h k;have P:=@growPaintCells h k;have G:=@growSlotCells h k
-  dsimp only [parseCap,supplyParseBill];change Growth (srcSize h k) _
-  repeat' first | assumption | apply Growth.const | apply Growth.add | apply Growth.mul | apply Growth.pow
+  exact (Growth.add (Growth.add (Growth.add (Growth.add (Growth.add (Growth.const 2) (Growth.mul C (Growth.add (Growth.const 5) (Growth.mul (Growth.const 3) (Growth.add r (Growth.const 5)))))) (Growth.add (Growth.const 2) (Growth.mul P (Growth.add (Growth.const 5) (Growth.mul (Growth.const 3) (Growth.add r (Growth.const 5))))))) (Growth.add (Growth.const 2) (Growth.mul G (Growth.add (Growth.const 5) (Growth.mul (Growth.const 3) w))))) (Growth.mul (Growth.const 12) (Growth.pow (Growth.add (Growth.add (Growth.add (Growth.add (Growth.add (Growth.add (Growth.add (Growth.add (Growth.add (Growth.add (Growth.add (Growth.add C P) G) x) e) R) r) z) l) w) T) t) (Growth.const 2)) 2))) (Growth.const 9))
 theorem growPositiveCap (f:PriceCase h k→ℕ)(hf:Grow f):Grow (fun a=>a.positiveCap (f a)):=by
   have r:Grow (fun a:PriceCase h k=>registerFee a.sweepSource):=sweepSource_size.trans (registerFee_growth.pull (fun a=>a.sweepSource))
   have o:=@growOrdinalBuild h k;have l:=@growLevels h k;have M:=@growReg h k .M
   have p:=@growParseCap h k;have g:=@growChargedGate h k;have s:=(@growReportPortals h k).2.2.2.2.1
   have t:=(@growPaintPortals h k).2.2.2
-  change Growth (srcSize h k) _;dsimp only [positiveCap,receiveCap]
-  repeat' first | assumption | apply Growth.const | apply Growth.add | apply Growth.mul
+  exact (Growth.add (Growth.add (Growth.add (Growth.add (Growth.add r o) (Growth.add (Growth.add (Growth.add (Growth.add p (Growth.add (Growth.mul (Growth.const 2) l) (Growth.const 1))) o) r) (Growth.const 6))) (Growth.add (Growth.add g (Growth.add (Growth.add s (Growth.add (Growth.add t hf) (Growth.const 4))) (Growth.const 4))) (Growth.const 4))) M) (Growth.const 8))
 
 theorem positive_budget (placed:placementBook H a.z.2.key=some p) (bits:Word) (b:CoinField (C).words) (J:ℕ)
     (send:a.KeptSendFee p s placed bits b J):

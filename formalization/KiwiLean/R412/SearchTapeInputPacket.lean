@@ -11,7 +11,7 @@ set_option maxHeartbeats 320000
 noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter
 open BitWork ForestMeter Adaptive PrivateGrid
-variable {h n:ℕ} {V E O:Type} [Fintype V] [Fintype E] {H:Diagram V E}
+variable {h n:ℕ} {V E O:Type} {H:Diagram V E}
     {z:SerialCell h (Fin n)} {scr:z.2.key.Script}
 namespace PageMeta
 variable (p:PageMeta H z scr)
@@ -36,7 +36,9 @@ def receiveReal (word:Word):p.PageSupply×ℕ:=
   let book:=p.img.ordinals p.keys
   let got:=receiveSheet p.img.points book.1.es.data r.outer r.M p.img.degreeMax src.paint
     src.window r.attempts r.paintTries word
-  (p.outerRead ▸ got.1.1,got.2+(unaryAdd p.img.degreeMax 0).2+book.2+b.2+6)
+  let words:=cast (congrArg (fun R:ℕ=>SupplySheet (xType (z:=z)) z.2.key.Cells R p.regs.M
+    p.img.degreeMax p.source.paint p.regs.attempts p.regs.paintTries) p.outerRead) got.1.1
+  (words,got.2+(unaryAdd p.img.degreeMax 0).2+book.2+b.2+6)
 theorem receiveReal_fee (word:Word):
     (p.receiveReal word).2≤
       supplyParseBill p.img.points.length (p.img.ordinals p.keys).1.es.data.length p.regs.outer p.regs.M

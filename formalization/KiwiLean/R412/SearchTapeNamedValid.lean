@@ -16,6 +16,7 @@ def namedBox (i:(C.X⊕C.Z)≃X') (j:C.split.Gap≃F') (s:Frame (C.X⊕C.Z) C.sp
 
 variable [Fintype X'] [DecidableEq X'] (i:(C.X⊕C.Z)≃X') (j:C.split.Gap≃F')
     (g:Adj V) {G:SimpleGraph V} (rep:Represents g G) (con:G.Connected)
+include rep con in
 theorem named_output_valid (u:C.Tape) {s:Frame (C.X⊕C.Z) C.split.Gap×ℚ}
     (hit:C.print.submit C.chart C.scales C.problem C.order C.bits C.base C.aux C.diagram C.vertex g C.includeV C.positive u=
       some (some s)):

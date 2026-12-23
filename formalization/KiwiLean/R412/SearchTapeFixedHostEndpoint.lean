@@ -1,4 +1,5 @@
 import KiwiLean.R412.SearchTapeGraphClosure
+import KiwiLean.R412.SearchGraphInputTotal
 import KiwiLean.R412.SearchTerminalAllSendFees
 import KiwiLean.R412.SearchMetadataActualReceipt
 
@@ -49,6 +50,26 @@ theorem arbitrary_encoded_input (H:Diagram V E) (whole:H.Whole):
   intro t u hit;obtain ⟨p,hp,val,yes,low,hi⟩:=score t u hit
   rw [E] at val yes low hi
   exact ⟨p,hp,val,yes,low,hi⟩
+/-- No encodability witness is required for a finite labelled input. -/
+theorem every_connected_graph (H:Diagram V E) (whole:H.Whole):
+    ∃K:ℕ,∀(n:ℕ)(hn:2≤n)(G:SimpleGraph (Fin n))(connected:G.Connected),
+      ∃(bits:Word)(len:bits.length=n^2)(rep:Represents (flatAdj bits) G),
+      let laws:=SourceLaws.of_graph bits G rep
+      let con:=(source_unique bits laws G rep).symm ▸ connected
+      let h:=hostCharge H;let start:=machineOpen H h n bits laws len hn con;let pages:=start.1.pages
+      Filter.Tendsto (fun t=>prob (machineWaiting bits pages t)) Filter.atTop (nhds 0) ∧
+      (∃c:ℝ,HasSum (fun t=>Arena.spent (machineWaiting bits pages t) (machineVisit bits pages t)) c ∧
+        (start.2:ℝ)+c≤((n+2)^K:ℕ)) ∧
+      ∀(t:ℕ)(history:Fin t→FlatEvt (deckWidth pages)),machineAnswer bits pages t history≠none→
+        ∃p,machineAnswer bits pages t history=some(some p) ∧
+          (p.1.interpret n).Valid H G p.2.read ∧ H.Admits G p.2.read ∧ H.optimum G≤(p.2.read:ℝ) ∧
+          (p.2.read:ℝ)≤2*price h*H.optimum G*Real.log (2*(n:ℝ))^31:=by
+  obtain ⟨K,physical⟩:=arbitrary_encoded_input H whole
+  refine ⟨K,?_⟩
+  intro n hn G connected
+  obtain ⟨bits,len,rep,_⟩:=every_labelled_graph G
+  exact ⟨bits,len,rep,physical n bits len hn G rep connected⟩
+#print axioms every_connected_graph
 #print axioms fixed_host_bit_time_approximation
 #print axioms arbitrary_encoded_input
 end KiwiLean.R412.Routing.Diagram.Search.StaticMeter

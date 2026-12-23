@@ -1,5 +1,5 @@
 import KiwiLean.R412.SearchTapePhysicalRateNames
-import KiwiLean.R412.SearchTapeReportCosts
+import KiwiLean.R412.SearchTapeReportNumbers
 import KiwiLean.R412.SearchTapeOldLookup
 import KiwiLean.R412.ClockMemoryBits
 

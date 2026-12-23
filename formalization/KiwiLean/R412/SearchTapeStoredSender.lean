@@ -20,6 +20,7 @@ open BitWork ForestMeter Adaptive Perturbation PrivateGrid
 variable {h n:ℕ} {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E} {z:SerialCell h (Fin n)} {scr:z.2.key.Script}
 namespace PageMeta
 variable (p:PageMeta H z scr)
+omit [Fintype V] [Fintype E] in
 theorem paintRead:p.source.paint=p.head.l:=congrArg SweepSource.paint (sourceScan_fields p)
 def storedSubmit (bits:List Bool):p.PaperSubmit (DiskFrame×Fraction):=fun sh report rows=>
   let b:=readSupplyRegisters p

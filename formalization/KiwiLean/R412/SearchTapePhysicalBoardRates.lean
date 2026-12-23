@@ -34,12 +34,12 @@ theorem genuine_board_bills (M s:ℕ) (y:TapeRow a.w.numCols) (ok:y.ok) (short:C
   have G:=snapshot_board a.rows a.o a.z a.w a.t a.base a.colour a.d a.caps p scr a.hits
   have R:=a.publishedFace_charges p scr y (s+1) (fun i=>(ok i).2 _ (short i).within)
   have bd:(a.priceBox s).Holds (F).bound:=⟨(a.publishedFace_reads p scr y).bound.1,R.bound⟩
-  have bo:B.Holds (F).bound:=bd.capRight
-  have lam:B.Holds (lambdaWord M (F).bound):=(lambda_fits M bd).capRight.capLeft
+  have bo:B.Holds (F).bound:=QueryCap.capRight bd
+  have lam:B.Holds (lambdaWord M (F).bound):=QueryCap.capLeft (QueryCap.capRight (lambda_fits M bd))
   have H (i:Fin (N+1)) (e:a.z.2.key.Cells) (v w:X):B.Holds (d i e v w):=
-    (a.genuine_probe_bills p scr M s y ok short i e false v w).2.2.capLeft.capLeft.capLeft
+    QueryCap.capLeft (QueryCap.capLeft (QueryCap.capLeft (a.genuine_probe_bills p scr M s y ok short i e false v w).2.2))
   have A (i:Fin (N+1)) (e:a.z.2.key.Cells) (v w:X):B.Holds ((F).rawDistance y i e v w):=
-    (a.genuine_probe_bills p scr M s y ok short i e false v w).1.capRight.capLeft.capLeft
+    QueryCap.capLeft (QueryCap.capLeft (QueryCap.capRight (a.genuine_probe_bills p scr M s y ok short i e false v w).1))
   have Z:=profileHot_fee g d (F).bound (Shape.boardShelf h) a.boardTableCash B.width B.fee G.2 x z j H bo.2.1 bo.2.2
   exact ⟨Z.2.1,Z.2.2,blockedHot_fee g (S).points ((F).rawDistance y) (lambdaWord M (F).bound)
     (Shape.boardShelf h) a.boardTableCash B.width B.fee G.2 x j A lam.2.1 lam.2.2⟩

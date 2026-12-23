@@ -1,4 +1,5 @@
 import KiwiLean.R412.SearchTapePageProjection
+import KiwiLean.R412.SearchTapePageGame
 
 /-! No optimization witness is supplied to the page projection. It uses
 the original printed row occurrences and performs the exact LP, and

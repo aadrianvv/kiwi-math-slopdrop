@@ -63,7 +63,8 @@ theorem LiveStep.complete_fee (L:LiveStep X I M t) (Q:Kit X I M N m) (hm:0<M) (s
   change mq.2≤metricBill n (oldLookup n k) (wm+1) at T
   have c1:=P.theta.2;have c2:=P.cap.2;have c3:=P.scale.2;have c4:=P.small.2
   unfold LiveStep.complete;dsimp only;split
-  · change _+_+_+row.2+mq.2+_+_+8≤conclusionFee n r j M N t w k wm
+  · change L.theta.2+L.cap.2+L.scale.2+row.2+mq.2+L.small.2+
+        (firstBatch hm L.xs s.tree.root L.eq L.tag L.small.1 L.fresh d).2+8≤conclusionFee n r j M N t w k wm
     change (firstBatch hm L.xs s.tree.root L.eq L.tag L.small.1 L.fresh d).2≤lastDrawFee n M t w k wm at D
     unfold conclusionFee;omega
   change _+_+_+row.2+mq.2+6≤conclusionFee n r j M N t w k wm
@@ -98,8 +99,12 @@ theorem LiveStep.execute_fee (L:LiveStep X I M t) (Q:Kit X I M N m) (hm:0<M) (s:
   rw [cnt] at A;rw [pc] at C
   let pre:=allowLayer L.xs L.cells L.width L.small old L.profile L.path
   have AC:pre.2+c.2≤layerFee n j M t w k:=Nat.add_le_add A C
-  change (if pre.1 then (match c.1 with | none=>(none,pre.2+c.2+4)
-    | some col=>let v:=L.complete hm s h col;(v.1,pre.2+c.2+v.2+4)) else (some none,pre.2+3)).2≤_
+  change (show Guarded (TapeStage X M) × ℕ from
+    if pre.1 then
+      match c.1 with
+      | none => (none,pre.2+c.2+4)
+      | some col => let v:=L.complete hm s h col;(v.1,pre.2+c.2+v.2+4)
+    else (some none,pre.2+3)).2≤_
   split
   · cases e:c.1 with
     | none=>dsimp only;unfold stageFee;change _≤layerFee n j M t w k+_+6;omega

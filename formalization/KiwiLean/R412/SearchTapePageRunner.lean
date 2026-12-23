@@ -1,7 +1,7 @@
 import KiwiLean.R412.SearchTapeReportUnit
 import KiwiLean.R412.SearchTapeOutputViews
 import KiwiLean.R412.SearchTapeGuardedPaint
-import KiwiLean.R412.SearchTapePageGame
+import KiwiLean.R412.SearchTapeClockProgram
 
 /-! A physical attempt follows the three-way result on one immutable row
 and one already-sliced random string. A missing metric is final, a failed

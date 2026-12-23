@@ -29,13 +29,14 @@ theorem growPhysicalWidths (M s:A→ℕ) (H:Grow M) (S:Grow s):
   have I:Grow (fun a=>a.inputWidth (s a)):=Growth.add (Growth.add growScalarBudget (Growth.succ S)) (Growth.const 1)
   have B:QueryCap.Grows sz (fun a=>a.priceBox (s a)):=⟨I,K⟩
   have L:QueryCap.Grows sz (fun a=>lamCap (M a) (a.priceBox (s a))):=by
-    unfold lamCap;repeat' first | assumption | apply QueryCap.Grows.op | apply QueryCap.Grows.natIn | apply QueryCap.Grows.fixed
+    exact QueryCap.Grows.op (QueryCap.Grows.op (QueryCap.Grows.fixed _) (QueryCap.Grows.op (QueryCap.Grows.fixed _) (QueryCap.Grows.natIn H))) (QueryCap.Grows.op (QueryCap.Grows.fixed _) B)
   have U:Grow (fun a=>a.partSpace (M a) (s a)):=by
-    change Growth sz _;dsimp only [partSpace]
-    repeat' first | assumption | apply growLabelCount | apply growDimension | apply Growth.const | apply Growth.add | apply Growth.pow
+    exact (Growth.pow (Growth.add (Growth.add (Growth.add (Growth.add (Growth.add (Growth.add (Growth.add rad growLabelCount) N) growDimension) H) I) K) (Growth.const 2)) stripExponent)
   have F:QueryCap.Grows sz (fun a=>a.probeBox (M a) (s a)):=by
-    constructor <;> dsimp only [probeBox,allStripCap,cellWidth,cellFee]
-    all_goals repeat' first | assumption | apply g_qUnit | apply g_quotCap | apply g_cmpCap | apply Growth.const | apply Growth.add | apply Growth.mul
+    have d:=Growth.add U U
+    have cw:Grow (fun a=>cellWidth (a.partSpace (M a) (s a)+a.partSpace (M a) (s a))):=(Growth.add (Growth.mul (Growth.const 3) (Growth.add d (Growth.const 1))) (Growth.const 2))
+    have cf:Grow (fun a=>cellFee (a.partSpace (M a) (s a)+a.partSpace (M a) (s a))):=(Growth.add (Growth.add (Growth.add (g_qUnit d) (g_quotCap d)) (g_cmpCap d)) (Growth.const 5))
+    exact ⟨U.add cw,(Growth.add (Growth.add (Growth.add (Growth.add (Growth.add U (Growth.mul (Growth.const 3) rank)) (Growth.const 5)) (Growth.add (Growth.add d cf) (Growth.const 4))) (Growth.mul (Growth.const 6) rank)) (Growth.const 7))⟩
   have signed:QueryCap.Grows sz (fun a=>a.signedBox (s a)):=⟨I,g_faceProbeFee growDimension K⟩
   exact ⟨I,B,signed,F,growsJoin (growsJoin (growsJoin F signed) L) B⟩
 
@@ -48,19 +49,19 @@ theorem growActualCart (N M s:A→ℕ) (GN:Grow N) (GM:Grow M) (GS:Grow s):Grow 
   have b:Grow (fun a:A=>a.scalarBudget):=growScalarBudget
   have m:Grow (fun a:A=>a.w.numCols):=growDimension
   have L:Grow (fun a:A=>a.cache.labels.1.length):=growGround.2.1.mono (fun _=>Nat.le_add_right ..)
-  have F:Grow (fun a:A=>a.boardTableCash):=by change Growth sz _;dsimp only [boardTableCash];repeat' first | assumption | apply Growth.const | apply Growth.add | apply Growth.mul | apply Growth.pow
+  have F:Grow (fun a:A=>a.boardTableCash):=
+    (Growth.add (Growth.mul (Growth.add (Growth.mul (Growth.const 3) (Growth.pow n 2)) (Growth.const 1)) (Growth.add (Growth.mul (Growth.const 2) d) (Growth.const 3))) (Growth.const 4))
   have wd:Grow (fun a=>a.dynamicBoardWidth (M a) (s a)):= (arithmetic_growth (fun _=>Shape.boardShelf h) W K (Growth.const _) C.1 C.2).1
   have V:=board_cost_polynomial (fun a:A=>a.m) (fun _=>Shape.boardShelf h) (fun a=>a.boardTableCash) W K n (Growth.const _) F C.1 C.2
   have prof:Grow (fun a=>a.dynamicProfileCash (N a) (M a) (s a)):=by
-    change Growth sz _;dsimp only [dynamicProfileCash,clippedBill];have X:=V.1
-    repeat' first | assumption | apply Growth.const | apply Growth.add | apply Growth.mul
+    exact (Growth.add (Growth.add (Growth.add (Growth.mul (Growth.const 2) (Growth.add GN (Growth.const 1))) (Growth.const 1)) V.1) (Growth.const 4))
   have block:Grow (fun a=>a.dynamicBlockCash (N a) (M a) (s a)):=by
-    change Growth sz _;dsimp only [dynamicBlockCash,clippedBill];have X:=V.2.1
-    repeat' first | assumption | apply Growth.const | apply Growth.add | apply Growth.mul
+    exact (Growth.add (Growth.add (Growth.add (Growth.mul (Growth.const 2) (Growth.add GN (Growth.const 1))) (Growth.const 1)) V.2.1) (Growth.const 4))
   have cash:=QueryCap.Grows.natIn GM
-  change Growth sz _;dsimp only [cartRate,equalityCash,supportCash,alphaCash]
-  have wn:=cash.1;have kn:=cash.2
-  repeat' first | assumption | apply Growth.const | apply Growth.add | apply Growth.mul
+  have e:Grow (fun a:A=>a.equalityCash):=(Growth.add (Growth.add (Growth.mul (Growth.const 2) (Growth.add (Growth.add (Growth.const 1) (Growth.mul n (Growth.add d (Growth.const 4)))) (Growth.const 3))) (Growth.add (Growth.mul (Growth.const 2) n) (Growth.const 2))) (Growth.const 4))
+  have su:Grow (fun a:A=>a.supportCash):=(Growth.add (Growth.mul (Growth.add (Growth.mul (Growth.const 3) (Growth.mul L n)) (Growth.const 1)) (Growth.add d (Growth.const 1))) (Growth.const 3))
+  have al:Grow (fun a:A=>a.alphaCash (N a)):=(Growth.add (Growth.add (Growth.add (Growth.add (Growth.mul (Growth.const 3) GN) (Growth.const 6)) (Growth.add (Growth.mul (Growth.const 3) GN) (Growth.const 6))) (Growth.add (Growth.add (Growth.const 1) (Growth.mul m (Growth.add d (Growth.const 4)))) (Growth.const 3))) (Growth.const 4))
+  exact (Growth.add (Growth.add (Growth.add (Growth.add (Growth.add (Growth.add (Growth.add (Growth.add (Growth.add (Growth.const 3) e) su) al) b) cash.1) cash.2) wd) prof) block)
 #print axioms growPhysicalWidths
 #print axioms growActualCart
 end KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase

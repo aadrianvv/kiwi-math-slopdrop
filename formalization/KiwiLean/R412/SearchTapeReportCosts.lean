@@ -1,4 +1,7 @@
 import KiwiLean.R412.SearchTapeReportUnit
+import KiwiLean.R412.SearchTapeReportNumbers
+import KiwiLean.R412.SearchTapeOldLookup
+import KiwiLean.R412.SearchTapeClockHistory
 
 /-! No final table size is guessed from a successful verifier outcome.
 Build and charge the actual saved metric/score records, including the
@@ -10,10 +13,6 @@ namespace KiwiLean.R412.BitWork
 open Bump Bump.Exact Perturbation.Exact Adaptive
 open Routing.Diagram.Search.BoardMeter
 variable {X I E L A:Type} {m M N l:ℕ} {n:E→ℕ}
-
-def dirCap (raw D part:QueryCap) (right:ℕ):QueryCap:=
-  let rad:=QueryCap.toll right (ReportPrice.rad raw raw D)
-  (⟨3*rad.width+2,absGapFee rad.width rad.fee⟩:QueryCap).join part
 
 theorem ReportDevice.dir_caps (p:ReportDevice X I E L N m n) (M:ℕ) (v:TapeRow m)
     (raw D part:QueryCap) (right:ℕ) (R:∀e x,raw.Holds (p.raw e x)) (Z:D.Holds p.D) (S:∀e,(p.right e).2≤right)
@@ -27,10 +26,6 @@ theorem ReportDevice.dir_caps (p:ReportDevice X I E L N m n) (M:ℕ) (v:TapeRow 
     exact ⟨(absoluteGap_spec _ _ (A e x).1 (A e y).1).1,H.1.trans (Nat.le_add_right ..),H.2.trans (Nat.le_add_right ..)⟩
   | some i=>exact ⟨(P i e x y).1,(P i e x y).2.1.trans (Nat.le_add_left ..),(P i e x y).2.2.trans (Nat.le_add_left ..)⟩
 
-def jointCap (N key shelf price:ℕ) (d b old:QueryCap):QueryCap:=
-  let w:=d.width+b.width+old.width;let c:=d.fee+b.fee+old.fee
-  ⟨boardWidth shelf w,emitDirectionFee N key+jointBill (N+2) shelf price w c+3⟩
-
 theorem ReportDevice.joint_caps (p:ReportDevice X I E L N m n) (M:ℕ) (v:TapeRow m) (t:TapeStage X M)
     (dirs b old:QueryCap) (s k:ℕ) (F:Fits p.table s k) (B:b.Holds p.face.bound)
     (D:∀i e x y,dirs.Holds (p.directionsAt M v i e x y)) (O:∀x y,old.Holds (pageRead p.eq t.costs x y))
@@ -40,10 +35,6 @@ theorem ReportDevice.joint_caps (p:ReportDevice X I E L N m n) (M:ℕ) (v:TapeRo
     (fun i e a z=>⟨(D i e a z).1,(D i e a z).2.1.trans (by dsimp only [w];omega),(D i e a z).2.2.trans (by dsimp only [c];omega)⟩)
     (B.2.1.trans (by dsimp only [w];omega)) (B.2.2.trans (by dsimp only [c];omega))
     ⟨(O x y).1,(O x y).2.1.trans (by dsimp only [w];omega),(O x y).2.2.trans (by dsimp only [c];omega)⟩
-
-def metricWriteFee (n:ℕ) (j:QueryCap):=(1+n^2*(j.fee+invBill j.width+8))+3*(n+1)^2+3
-def postBill (n d N M l:ℕ) (joint raw denom delta part b:QueryCap) (right eq:ℕ):=
-  metricWriteFee n joint+ReportPrice.reportFee d n l M (ReportPrice.score N M raw denom delta part right) b right eq+4
 
 theorem ReportDevice.report_caps (p:ReportDevice X I E L N m n) (M l:ℕ) (v:TapeRow m) (stage:TapeStage X M)
     (joint raw denom delta part b:QueryCap) (right eq:ℕ) (J:∀x y,joint.Holds (p.lastDistance M v stage x y))

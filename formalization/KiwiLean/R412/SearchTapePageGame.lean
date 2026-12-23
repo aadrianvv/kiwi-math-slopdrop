@@ -1,5 +1,6 @@
 import KiwiLean.R412.SearchTapeClockGameCost
 import KiwiLean.R412.SearchTapeClockProgram
+import KiwiLean.R412.SearchTapeClockTopology
 import KiwiLean.R412.SearchTapeInspectorWork
 import KiwiLean.R412.SearchTapePrintedGuard
 
@@ -14,10 +15,6 @@ open Bump Bump.Exact PrivateGrid Adaptive Adaptive.ExactLP Clock.ExactClock
 variable {X I E L ι:Type} {m M N A l t T:ℕ} {n:E→ℕ}
 
 variable [Fintype X] [DecidableEq X] [Fintype ι] [DecidableEq ι]
-structure ClockCart.Topology (p:ClockCart X I m) (B:Tables X I L E N m n) (M:ℕ):Prop where
-  rows:∀v:TapeRow m,v.ok→p.Reads v (B.kit M v.point)
-  listed:p.xs=B.vertices
-
 theorem ClockCart.attempt_reads (p:ClockCart X I m) (hm:0<M) (B:Tables X I L E N m n) (C:p.Topology B M)
     (P:System ι m) (order:List ι) (cover:∀i,i∈order) (b:ℕ) (box:P.box) (hb:P.bits b)
     (rows:List RawLine) (W:linesView rows=namedView P order)

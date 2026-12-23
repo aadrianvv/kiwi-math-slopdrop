@@ -36,7 +36,7 @@ theorem report_real_fields (M s:ℕ) (v:TapeRow a.w.numCols) (ok:v.ok) (sz:Coeff
   have size:book.data.length≤shelfAxes h:=by
     have d:=listing_size book.data book.total book.unique
     have C:=Finset.le_sup (f:=fun a:Shape h=>a.standardWords.edges.length) (Finset.mem_univ a.z.2.key)
-    rw [d];simpa only [Shape.standardWords,Finset.length_toList,Finset.card_univ] using C
+    rw [d];simpa only [shelfAxes,Shape.standardWords,Finset.length_toList,Finset.card_univ] using C
   refine ⟨fun e x=>⟨(B e x).2.2.2.2.1,(B e x).2.2.2.2.2.1,(B e x).2.2.2.2.2.2.1⟩,?_,
     scalar _ F.2.2.2.1,scalar _ F.2.2.2.2.1,scalar _ F.2.2.1,
     fun j e x z=>(a.genuine_probe_bills p scr M s v ok sz j e false x z).2.2,
@@ -45,7 +45,7 @@ theorem report_real_fields (M s:ℕ) (v:TapeRow a.w.numCols) (ok:v.ok) (sz:Coeff
     exact Nat.add_le_add_right (Nat.add_le_add Z.2.2.2.1 (Z.2.2.2.2.2.2.2 _ le_rfl)) 3
   · intro x z;exact ((S).pointWire_spec K x z).2.trans (Nat.le_add_right ..)
   · intro e f;apply (book.sameKey_spec (S).width e f).2.trans
-    unfold addressCash;apply le_trans _ (Nat.le_add_left ..);gcongr
+    unfold addressCash;apply le_trans _ (Nat.le_add_left ..);gcongr <;> exact le_rfl
 
 theorem report_real_bank (M l s:ℕ) (v:TapeRow a.w.numCols) (ok:v.ok) (sz:Coeffs v s)
     (stage:TapeStage X M) (old:QueryCap) (O:∀x z,old.Holds (pageRead (P).eq stage.costs x z)):

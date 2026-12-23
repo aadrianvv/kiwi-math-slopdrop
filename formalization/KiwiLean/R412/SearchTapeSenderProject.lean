@@ -1,3 +1,4 @@
+import KiwiLean.R412.SearchMetadataPageDims
 import KiwiLean.R412.SearchTapeOriginalSender
 import KiwiLean.R412.SearchMetadataOriginalPage
 import KiwiLean.R412.SearchTerminalSenderTransport
@@ -51,6 +52,7 @@ namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase
 open Adaptive Adaptive.ExactLP Markers Stretch.Cone.Run Stretch Spread BitWork Bump Bump.Exact PrivateGrid Perturbation.Exact
 variable {h k:ℕ} (a:PriceCase h k) {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E}
     (p:Placement H a.z.2.key) (s:a.z.2.key.Script) [Nonempty a.z.2.key.Cells]
+set_option quotPrecheck false
 local notation "C" => (a.w.toCode p s a.o List.mem_finRange)
 local notation "P" => (a.expectedPage H s p)
 local notation "M" => (4096*(C).j)
@@ -61,15 +63,21 @@ local notation "dev" => a.publishedReport p s
 local notation "S" => a.sweepSource
 
 local notation "OP" => a.originalPage p s
+attribute [local irreducible] PageMeta.senderSheet PageMeta.storedSubmit PageMeta.receiveReal senderAt codeSheet
 theorem senderForCode_pair_eq (placed:placementBook H a.z.2.key=some p) (bits:Word) (b:CoinField (C).words)
     (report:ReportStore (C).X (C).E) (rows:List (Fin ((C).l+4)×SplitRows (C).X M)):
     (a.senderForCode p s placed bits (List.ofFn b)) report rows=
       (OP).senderSheet (rfl:(C).l=(OP).head.l) (C).w (codeSheet C (OP).img.points ((OP).img.ordinals (OP).keys).1.es.data (List.ofFn b)) bits report rows:=by
   have K:=a.expectedRegisters p s placed
   have F:=a.pageDims p s
-  apply PageMeta.senderSheet_identify P OP (a.expected_original p s)
-    ((congrArg₂ outer (F).2.1 K.cut)) K.width (F).1 (congrArg SweepSource.paint K.src) K.inner K.paint rfl (C).w (congrArg SweepSource.window K.src)
-  exact a.expectedPacket p s placed (List.ofFn b)
+  let word:=List.ofFn b
+  let sh:=codeSheet C (P).img.points (books).es.data word
+  have packet:HEq ((P).receiveReal word).1 sh:=a.expectedPacket p s placed word
+  have Z:=PageMeta.senderSheet_identify (R:=outer (C).m A) («M» := M) (N:=(C).N) (l:=(C).l)
+    (T:=(C).steps) (t:=2*((C).l+4)) P OP (a.expected_original p s)
+    (congrArg₂ outer (F).2.1 K.cut) K.width (F).1 (congrArg SweepSource.paint K.src) K.inner K.paint
+    rfl (C).w (congrArg SweepSource.window K.src) ((P).receiveReal word).1 sh packet bits report rows
+  exact Z
 theorem senderForCode_fee_eq (placed:placementBook H a.z.2.key=some p) (bits:Word) (b:CoinField (C).words)
     (report:ReportStore (C).X (C).E) (rows:List (Fin ((C).l+4)×SplitRows (C).X M)):
     ((a.senderForCode p s placed bits (List.ofFn b)) report rows).2=

@@ -14,7 +14,7 @@ noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter
 open BitWork ForestMeter Adaptive
 variable {h n k:ℕ} {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E}
-theorem familyHeq {A:Type*} {x y:A} (T:A→Type*) (eq:x=y) (a:T x):HEq (eq ▸ a:T y) a:=by
+theorem familyHeq {A:Type*} {x y:A} (T:A→Type*) (eq:x=y) (a:T x):HEq (cast (congrArg T eq) a) a:=by
   subst y;rfl
 theorem receiveSame {X F:Type} (xs:List X) (es:List F) (word:Word)
     {R M N l w T t R' M' N' l' w' T' t':ℕ}
@@ -23,6 +23,8 @@ theorem receiveSame {X F:Type} (xs:List X) (es:List F) (word:Word)
   subst R';subst M';subst N';subst l';subst w';subst T';subst t';rfl
 namespace PageMeta
 variable {z:SerialCell h (Fin n)} {s:z.2.key.Script} (p:PageMeta H z s)
+attribute [local irreducible] receiveSheet readSupplyRegisters Snapshot.ordinals
+omit [Fintype V] [Fintype E] in
 theorem receiveActual {R M N l w T t:ℕ} (word:Word) (a:p.regs.outer=R) (b:p.regs.M=M)
     (c:p.img.degreeMax=N)(d:p.source.paint=l)(e:p.source.window=w)(f:p.regs.attempts=T)(g:p.regs.paintTries=t):
     HEq (p.receiveReal word).1 (receiveSheet p.img.points (p.img.ordinals p.keys).1.es.data R M N l w T t word).1.1:=by
@@ -30,7 +32,9 @@ theorem receiveActual {R M N l w T t:ℕ} (word:Word) (a:p.regs.outer=R) (b:p.re
     p.regs.attempts p.regs.paintTries
   let got:=(receiveSheet p.img.points (p.img.ordinals p.keys).1.es.data p.regs.outer p.regs.M p.img.degreeMax
     p.source.paint p.source.window p.regs.attempts p.regs.paintTries word).1.1
-  exact (familyHeq dims p.outerRead got).trans (receiveSame _ _ word a b c d e f g)
+  change HEq (cast (congrArg dims p.outerRead) got) _
+  have jump:HEq (cast (congrArg dims p.outerRead) got) got:=familyHeq dims p.outerRead got
+  exact HEq.trans jump (receiveSame p.img.points (p.img.ordinals p.keys).1.es.data word a b c d e f g)
 end PageMeta
 namespace PriceCase
 open Markers Stretch.Cone.Run Stretch Spread

@@ -1,5 +1,5 @@
 import KiwiLean.R412.SearchTapeSignalGrowth
-import KiwiLean.R412.SearchTapeReportCosts
+import KiwiLean.R412.SearchTapeReportNumbers
 import KiwiLean.R412.SearchTapeFacePower
 
 /-! Composition of the paid common-direction board, full report write,

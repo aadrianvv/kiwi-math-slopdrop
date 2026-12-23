@@ -1,5 +1,7 @@
 import KiwiLean.R412.SearchTapeGraphMachine
-import KiwiLean.R412.SearchStaticSweepDeck
+import KiwiLean.R412.SearchStaticPhysicalCapacity
+import KiwiLean.R412.SearchStaticJointOrdered
+import KiwiLean.R412.SearchStaticJointCost
 /-! Preparation plus every indexed fair-packet allocation are bounded
 uniformly on the original raw binary input, including absent pages and
 the cost of walking the input's complete heterogeneous catalogue. -/
