@@ -14,6 +14,8 @@ Status: 🟡 verified global Elsner bound and bounded-set form; optimal-exponent
 
 `KiwiLean/S0256/Orthonormal.lean` proves Hadamard’s inequality in an arbitrary orthonormal basis, determinant invariance under that basis change, and extension of a unit vector to a basis whose zeroth vector is the given vector.
 
+`KiwiLean/S0256/Perron.lean` proves a general weighted-maximum-coordinate Perron bound: if a nonnegative matrix has a positive eigenvector with eigenvalue `r`, every signed real eigenvalue has absolute value at most `r`. Together with the unsigned eigenvalue lower bound, `signRealRadius_eq_of_nonneg_of_pos_eigenvector` computes the sign-real radius exactly from any such positive eigenvector.
+
 `KiwiLean/S0256/Elsner.lean` assembles the attaining signed eigenvector, the small first column, and the remaining column norms. For every `n` and every pair of real `Fin (n+1)` square matrices, `elsner_abs_radius_bound_succ` proves the complete global inequality
 
 ```text
@@ -31,8 +33,8 @@ From `formalization` run:
 ./replays/check-s0256.sh
 ```
 
-The script builds the pinned mathlib dependencies, checks source hashes, compiles all six local modules from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints twenty-seven axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script builds the pinned mathlib dependencies, checks source hashes, compiles all seven local modules from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints thirty-one axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The explicit Bünger–Seeger sharpness family `A_ε = I + J + εE_{n1}` and a formal optimal-exponent assertion remain unformalized. Their sign-real radii, Perron roots `1 + ε^(1/n)`, and the resulting impossibility of a uniformly better exponent still need checked proofs. No ✅ closure is claimed.
+The explicit Bünger–Seeger sharpness family `A_ε = I + J + εE_{n1}` and a formal optimal-exponent assertion remain unformalized. The general positive-eigenvector radius criterion is checked, but its instantiation to Perron roots `1 + ε^(1/n)` and the resulting asymptotic impossibility of a uniformly better exponent still need checked proofs. No ✅ closure is claimed.

@@ -818,7 +818,7 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 
 ## S0256: sign-real Elsner bound (global inequality verified)
 
-[Finite-sign averaging, spectral-radius infrastructure, and orthonormal Hadamard assembly](S0256-SCOPE.md) prove the complete global two-matrix Hölder inequality in every positive dimension, including the dimension-one convention, and an explicit uniform bounded-set corollary. Only the formal optimal-exponent sharpness family remains outside the checked scope. Run `./replays/check-s0256.sh` for the strict six-module cold replay and axiom audit.
+[Finite-sign averaging, spectral-radius infrastructure, and orthonormal Hadamard assembly](S0256-SCOPE.md) prove the complete global two-matrix Hölder inequality in every positive dimension, including the dimension-one convention, and an explicit uniform bounded-set corollary. A general positive-eigenvector Perron criterion computes the sign-real radius for nonnegative matrices. Only instantiation of the formal optimal-exponent sharpness family and its asymptotics remain outside the checked scope. Run `./replays/check-s0256.sh` for the strict seven-module cold replay and axiom audit.
 
 ## S0125: zero-sum flows in simple 2-designs (partial obstructions)
 

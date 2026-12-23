@@ -1,4 +1,4 @@
-import KiwiLean.S0256.Elsner
+import KiwiLean.S0256.Perron
 
 #print axioms KiwiLean.S0256.abs_det_le_prod_norm_euclideanCol
 #print axioms KiwiLean.S0256.euclideanCol_eq_toEuclideanCLM_basisVector
@@ -27,3 +27,7 @@ import KiwiLean.S0256.Elsner
 #print axioms KiwiLean.S0256.rpow_holder_of_pow_bound
 #print axioms KiwiLean.S0256.elsner_abs_radius_bound_succ
 #print axioms KiwiLean.S0256.elsner_bounded_set_bound_succ
+#print axioms KiwiLean.S0256.abs_isRealEigenvalue_le_of_nonneg_of_pos_eigenvector
+#print axioms KiwiLean.S0256.signRealRadius_le_of_nonneg_of_pos_eigenvector
+#print axioms KiwiLean.S0256.le_signRealRadius_of_isRealEigenvalue
+#print axioms KiwiLean.S0256.signRealRadius_eq_of_nonneg_of_pos_eigenvector

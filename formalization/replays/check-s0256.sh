@@ -17,7 +17,7 @@ for path in "${paths[@]}"; do
 done
 sha256sum -c replays/s0256-source.sha256
 mkdir -p "$cold/KiwiLean/S0256"
-for module in MatrixNorm SignAverage Eigenvalue Radius Orthonormal Elsner; do
+for module in MatrixNorm SignAverage Eigenvalue Radius Orthonormal Elsner Perron; do
   lean -j1 -DwarningAsError=true --error=hasSorry \
     -o "$cold/KiwiLean/S0256/$module.olean" "KiwiLean/S0256/$module.lean"
 done
