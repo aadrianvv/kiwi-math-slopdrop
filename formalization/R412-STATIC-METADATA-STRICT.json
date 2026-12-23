@@ -190,6 +190,20 @@
       "object_sha256": "1c0dd727d65935279daf1960cb6afb25498aa12a7cc2f0b7959288332b377654",
       "log_sha256": "5433ec0577c4c1a7096163f175725f0f3f1c73fbc3f8ae2baabb27a45065fe8e",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.distinctKeys_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.distinctKeys_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataDrawing",
+      "source_sha256": "43f50e0beab62e8d7df0c57d950e1b6c364c3d8a1fadea5d103fbab2f40f1cd7",
+      "object_sha256": "a7018dc8acd857f35351b4bf37f8308b123bbcb11d9851c396c394d33f7b0f83",
+      "log_sha256": "993f8694d7cb211501fd433649c05c746caf9702b2720bcd3903167643c09d82",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Placement.socketDeck_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Placement.socketDeck_budget' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.storedForm_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.openTable_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.all_fields_bill' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.endpoint_reads' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.endpoint_fee' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.blueprint_host' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.blueprint_dynamic_free' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoardEvaluator",
+      "source_sha256": "23ae810b18c3082562e597500914940f3bc096f0bbded1544647c94fa37f9f7e",
+      "object_sha256": "c6a8262c69d6bccb27264ab42b60ea621b410039b687a99b0f6de04d3ffa99b0",
+      "log_sha256": "7d5e493738522ef8c8e419df6916ecf54a71659d0a02d32d0b385e447527b0c5",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.lowRows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.highAll' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.profileRead_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.blockRead_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.jointRead_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.profileRead_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.blockRead_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.jointRead_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.tableProfile_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.tableBlocked_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.tableTerminal_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.arithmetic_growth' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.board_cost_polynomial' depends on axioms: [propext, Quot.sound]"
     }
   ]
 }
