@@ -1,0 +1,11 @@
+--- a/TauCeti/RepresentationTheory/Symmetric/Specht/SubmoduleTheorem.lean
++++ b/TauCeti/RepresentationTheory/Symmetric/Specht/SubmoduleTheorem.lean
+@@ -110,7 +110,7 @@
+       smul_tabloid_eq_self_iff.mpr (inv_mem (SetLike.mem_coe.mp hp))]
+   rw [htab, ← Representation.asAlgebraHom_single_one (permutationModule (R := ℚ) (shapePartition
+     μ)).ρ,
+-    ← mul_apply_eq_comp, ← map_mul,
++    ← Module.End.mul_apply, ← map_mul,
+     mul_columnAntisymmetrizer_right t ⟨q⁻¹, inv_mem (SetLike.mem_coe.mp hq)⟩,
+     Equiv.Perm.sign_inv, map_smul, LinearMap.smul_apply, ← polytabloid_def]
+ 

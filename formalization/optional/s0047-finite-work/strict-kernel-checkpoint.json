@@ -1,5 +1,5 @@
 {
-  "scope": "Finite signed-square support infrastructure. All 55 prescribed shapes verified as self-conjugate. The complete finite character-to-Specht theorem and global ranked theorem are not claimed.",
+  "scope": "Exact finite witness, character transport, and compressed positivity checkpoints. No all-degree coverage claim.",
   "lean": "4.35.0",
   "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
   "upstreamSaxl": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
@@ -8,7 +8,7 @@
     "-DwarningAsError=true",
     "--error=hasSorry"
   ],
-  "numericChecks": "The integer character table for n<=10 is untrusted data. All recurrence equations through degree five and the exact degree-ten symmetric trivial numerator 7257600 have been kernel-checked at this checkpoint.",
+  "numericChecks": "Degree ten finite recurrence tranches and signed sector checks are exact. FiniteTenSpectrum, if listed, binds every table value through degree ten to the row recurrence and proves its full signed numerical support. The independent degree-64 diagnostic is explicitly separate from kernel certificates.",
   "units": {
     "FlipCharacter": {
       "source": "b100e3187b7aac7fa5915da5fecf1b05cb5d663958ceaee596289f45a181dbc7",
@@ -17,8 +17,7 @@
         "'KiwiLean.S0047.tensor_flip_trace' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'KiwiLean.S0047.signedSquare_character' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'KiwiLean.S0047.signedSquare_intertwining_rank' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "finished": "2026-12-23T02:18:52Z"
+      ]
     },
     "ClassSum": {
       "source": "bc5d533918396a7d301f8310dd9a7ff5221dcb575c7c3c95a91262aec1931f47",
@@ -26,8 +25,7 @@
       "kernelOutput": [
         "'KiwiLean.S0047.sum_by_cycleType' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'KiwiLean.S0047.signedSquare_rank_cycle_sum' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "finished": "2026-12-23T02:24:21Z"
+      ]
     },
     "SpectralCertificate": {
       "source": "c1eba9302221e2a5c1219d3951f88935ba1dadab808bda1a85356d1d18f2e986",
@@ -36,8 +34,7 @@
         "'KiwiLean.S0047.positive_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'KiwiLean.S0047.irreducible_integer_energy' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'KiwiLean.S0047.signed_rank_pos_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "finished": "2026-12-23T02:25:33Z"
+      ]
     },
     "FiniteSources": {
       "source": "1d3044363fd5290155fd1bab10a76c2fd8c18a1b3d0351bfa617be08d9deb10a",
@@ -45,8 +42,7 @@
       "kernelOutput": [
         "'KiwiLean.S0047.finiteSource_card' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'KiwiLean.S0047.finiteSource_self_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "finished": "2026-12-23T02:29:16Z"
+      ]
     },
     "CyclePower": {
       "source": "44db89dc221e4b27dbed4defbd53b2bdd9fab859cfa663272ef9299cba38b97b",
@@ -54,8 +50,7 @@
       "kernelOutput": [
         "'KiwiLean.S0047.reducedCycleType_pow' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'KiwiLean.S0047.reducedCycleType_sq' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "finished": "2026-12-23T02:32:44Z"
+      ]
     },
     "PartitionCodes": {
       "source": "2ff9ca0d20c6a72f7fe19e2009c71779a8dcfa3c024dcfea39e4b079cd35595b",
@@ -63,16 +58,14 @@
       "kernelOutput": [
         "'KiwiLean.S0047.mem_partitionRows' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'KiwiLean.S0047.rowLens_in_partitionRows' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "finished": "2026-12-23T02:36:05Z"
+      ]
     },
     "SpechtCertificate": {
       "source": "48f80518b2aa1139e7237d9571037f9570913eddd931d43aff266eff7cc75f5d",
       "object": "d444a09ed047353786a42ca2c444dc030967080d84da76840ac2014632fb6508",
       "kernelOutput": [
         "'KiwiLean.S0047.signedMultiplicity_pos_of_class_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "finished": "2026-12-23T02:39:23Z"
+      ]
     },
     "TabloidWords": {
       "source": "99a457b9881f2a9ce4cc0b49a0b93c657b2b10ef7b8274cc404f69fe8648dcf2",
@@ -80,8 +73,7 @@
       "kernelOutput": [
         "'KiwiLean.S0047.tabloidWordLinear_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'KiwiLean.S0047.scalarExtendIntertwiner' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "finished": "2026-12-23T02:43:59Z"
+      ]
     },
     "RimRows": {
       "source": "2a8226a37626e213e103a3e852de7ba6c56efc773e17dce94e8fbd62376b8890",
@@ -89,8 +81,7 @@
       "kernelOutput": [
         "'KiwiLean.S0047.certified_mnRows' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'KiwiLean.S0047.partitionRows_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "finished": "2026-12-23T02:44:58Z"
+      ]
     },
     "RowClasses": {
       "source": "3ad9f457462a44b200b27fd115e0e7f6c0340d84f92724a2907701e53f00914a",
@@ -98,52 +89,336 @@
       "kernelOutput": [
         "'KiwiLean.S0047.rowClassCatalogue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'KiwiLean.S0047.signedMultiplicity_pos_of_rowNumerator' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "finished": "2026-12-23T02:46:44Z"
+      ]
     },
     "PartitionSums": {
       "source": "6d29328e4071f9f616f6e39a94aa2617607738b7aa93dca0c823d87650124e96",
       "object": "c658def175330b1a2cbb8c6f63bbc46a6a3738a6583fba01547ead2be1f8969b",
       "kernelOutput": [
         "'KiwiLean.S0047.sum_partition_rows' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "finished": "2026-12-23T02:47:33Z"
+      ]
     },
     "PackedEnumeration": {
       "source": "e6574375dbecac381ab604d23f6484c0bdb31af469ad0c6199fdbcb6d93d1cb4",
       "object": "0e1757aff39be860df31364dc5b1754f98248a1aa4e702bbfa6ba8c0d070ba78",
       "kernelOutput": [
         "'KiwiLean.S0047.quickMNLayer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "finished": "2026-12-23T02:48:14Z"
+      ]
     },
     "FiniteTenTable": {
       "source": "b334125e768e3537522755aa0075c1bc73b456b4bc97f60af962485488ba36f8",
       "object": "d89400769d4deadf27de004b5900fd2e5d3f25ed3c03c73b10f1d7d5f24c6220",
-      "kernelOutput": [],
-      "finished": "2026-12-23T02:45:30Z"
+      "kernelOutput": []
     },
     "FiniteTenSmoke": {
       "source": "d0754a30f990403a6f077fc0142e59f0ae95dc0dc2e61b2de4b0c5e60a7c0bf2",
       "object": "59b8cd36a9fc76b94b7f346b3df620b51a242ff6d9432da2da66deb123082962",
       "kernelOutput": [
         "'KiwiLean.S0047.layerTen_5' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "finished": "2026-12-23T02:49:17Z"
+      ]
     },
     "FiniteTenPairing": {
       "source": "4d2f8ce32b7b7dfaa2369af32eb32ac997095962ae4682d01fff39dfc72368c3",
       "object": "0da6da6d0d61bee8513ad672d32f7af5574dc7f2bec29df3caedf05e8b73c0c7",
       "kernelOutput": [
         "'KiwiLean.S0047.ten_trivial_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "finished": "2026-12-23T02:52:37Z"
+      ]
     },
     "FiniteTenChecks": {
       "source": "97fbd7751efd279434322299e1aad8e2decdd6c66e7e27efdbc2571ae8997268",
       "object": "8d86d6304db70190a65681c023987241b3d5afb3a74a6dfc7842ecd91210dd0e",
-      "kernelOutput": [],
-      "finished": "2026-12-23T02:54:01Z"
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10Last0": {
+      "source": "a68901ba4bde8e18be287445fc127dac3c800aede0d9338785623042aae2bb45",
+      "object": "20e9efa295aaeba499f1cf228c56d655852562b98b22679ab3b5a80b351c85d4",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10Last1": {
+      "source": "c4cc8ec71605fbe746a029953cdd812c6857665cb72a8d6de054a536b501b90f",
+      "object": "c241d35776415182a2b947228b5ae302f2f51526c7220a9ec0ab443952f989d9",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10Last2": {
+      "source": "11cc765d3bec388e8b7549bea071d586ce526581328c6adada81034fca11b11e",
+      "object": "9041f08b8cd7e8c2c5728e84baaac0d853edaf728712b6ded4c85b0ebccecfb5",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x0": {
+      "source": "c6b25c9094d49a12ebd942662919be30c00a8db090b6229bf3b842719e5dd5ee",
+      "object": "87b96e58da0e66018f5fb9d50fba557e741a44fc6ee81003e6f1a67d9d212ff7",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x12": {
+      "source": "9357f2d3044cd918adcd5e834b1f2ad63cee2315f590c6f04307d3b77f360874",
+      "object": "26e3c473f3989fec30459b1d9cadc400cae9eda8d877fbffa52fbde765018c4c",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x15": {
+      "source": "9e44c3a49cdeea0fb26a10299c79700b0f33837c6fc1bbbc5f6c6c150ea97473",
+      "object": "048c846febff37bc7d666a647eab06a7edfbd2476e6f04025df7027ad69fd9b3",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x18": {
+      "source": "e5c06a37b7e95cae518bdb5f5d69b0f09f5d27d3adfdff0775fa6dd34cf145ef",
+      "object": "37ab40436e8d3a5bb9d812b8240cbccf10c7d10453139f6fe2371e18f9545507",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x21": {
+      "source": "bd3aba8e2b236954a307a0bbe922c2be0c1c7778beaf4231b2ce171c1f98e4cb",
+      "object": "c0f689f9a415d204ea50fca065f1007ab7d6f510f83b3c4aa95973c8b4807834",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x24": {
+      "source": "483febea7da6e6c9a9cadb521919757a016fffa556c063a1007ad9eae956c3fa",
+      "object": "3807a3359608a45e7bb85093353435be8cfbb308d7c76256dca411b9fe72d356",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x27": {
+      "source": "e0ff7f69fe7234938aeee5864a9673bec7c60579f65e7d296111062116818850",
+      "object": "ae8112446e8871e7cb4f7ebdcc0c0214f42d0b636bf3cba655703d3dcc259552",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x3": {
+      "source": "8bfbe8a4e531001c16d921cca446252b9c07cf69ee134126f2c9970357898be4",
+      "object": "f90bf135ac07e837522bee75b83d04a5d1d28d5961bb56a21d9667ecd58cc0b2",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x30": {
+      "source": "c3cac882431e77a1663d2c0443d2b623b77d63462032f568c1f549a7081eda2e",
+      "object": "56b3c206ccb495bf3db659f2ab7958fc122a290a6a17dbbc622aaf3d8fe664bb",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x33": {
+      "source": "7fae0ddf586e89167129b9226705454f13cbb2855ebd1bd2980ca9f41bbfd5a1",
+      "object": "cdc808aa7d0a9b10882b30449ab487a5111bb42d66a362045b8e1e7294470d37",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x36": {
+      "source": "a0bd5120c28ed5b715d64cfc6abf09014cff8ce82d9fcd8c5813e066afb22090",
+      "object": "5907edc234e10ebb9e21fbc9620ac3a70c2b6dde57a55afb63ce39d7ab573733",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x39": {
+      "source": "102609f122e7c3e3630627dc3f85b7799e8ab66f6e0163f8a8c0b3dbd4b21103",
+      "object": "b2d0d148851002529a38b868a202471cc29b939dec6fddab9cfa9e7103fb426c",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x6": {
+      "source": "f2e4fe05e575c9a2ba858ca67960f3c2b33445ce017557d1402feb4aa498213b",
+      "object": "b195165b26320fe35d4f14bb30d576b26db49cb13caf76dca0788e497cab4068",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x9": {
+      "source": "5e63ae2946ffccf4143cbb0820315db1c53247d58c6efb4ca66aa9b87604f1ca",
+      "object": "545317d80813e06f40bfbfa2c0e83922f05d825ec50b39ffe8c0a332b1627ab1",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel6x0": {
+      "source": "43ef363470964c1f8ab230c29538738bca4171d988d99e4cf22156b1923dcd7e",
+      "object": "19010d509aff11a3a8815bd2ae83ab4e110f62f4e5bdc10cf5a389161533de9f",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel6x7": {
+      "source": "3f2983eb8c1d4c7b49920c543fefefd20bce3310befe4396ac80d3befd9472bf",
+      "object": "774672f62a167c19e1584f655bf3d7f1997b5acb04125347a86af5c5e58e88be",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel7x0": {
+      "source": "25e2e14c76cb9fd1653063df32056526856d59faeb69da8935864cba5294b190",
+      "object": "a215746e7b4bf37b34d0d102d9c29d33cdc193db61af31dfc3751b7462c46271",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel7x14": {
+      "source": "3f26840d81f7e4c2f66a38decb2ce7d2fa070b34f66e248ef7168b425fe424d6",
+      "object": "c390efb2fff14920fe6d1d49d3c1d7af95fc41f20ff8c6e5eafdd540d48eb721",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel7x7": {
+      "source": "f906d765bb2afb05a20ab8b35780b3fe7268f7b4126b585388ebc946dd994265",
+      "object": "cb5feed127216687eaf1ae20bdd5e132373610bb00b03580a606483afa5fb95c",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel8x0": {
+      "source": "8321f84383153cdea893f5d4cd0cd2125eda65eabacdcce8d49663510f8b3519",
+      "object": "3a4953deef50f8d857289ea0fdda3b38449d82f54a85f86bec97dc59023f403d",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel8x14": {
+      "source": "c88e11c84aba6af55a164972a80031e83fe3b66d8b826168e22fcc99339d04b2",
+      "object": "ce4a2f7c4d2913658d015a36a6e1d04e54706d0b5ed5a7062c72eebb873b07a8",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel8x21": {
+      "source": "6a9acf67399866ea8f4b1e466ddf17cdd289d383b9d9f1af85305082c4fe46c9",
+      "object": "5c9afcde66ff8c2b8a2d3e96ba96377f9a2da651c0051cd8d4f3ae23bcf35b19",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel8x7": {
+      "source": "d0eaedb0b1a2c294d080b5da79cbebee4a0fb9f4b181d80f3594d0ed31a7f08d",
+      "object": "ee6c6ca094bf8b1f1290592284eda905e5697543c8117015b083aa40f9400b1c",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel9x0": {
+      "source": "ab776de570b1056ab313ae19a6dae5afac1e2c106fe4b6ef8f878930166a155e",
+      "object": "48ce6d848ad93a554e4623a26a72124d1182fe9d75472448b217a4b61e9cc1f9",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel9x14": {
+      "source": "af6fd17bf336a866e3dc1d0ed2fc76dcb544b593ad497351649caf1940722607",
+      "object": "0acf43b6b1bba9fede80f140ec21fa3ede5e06d1d424d7c5515e69eb8a4228b8",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel9x21": {
+      "source": "d33eb49b4f536dfa3f0b4eea3734c6a344889b50f7952857104d3b14ead9716a",
+      "object": "9d8611993d6cb1a98c4d2c174106c2a0516da9bf3315c1f7a743c2904d6af589",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel9x28": {
+      "source": "6503f950ae5033259cad202f7b52c4edbb45cf5a1973c16f02ba101cc0e9ec24",
+      "object": "10e275a4ef7f73717535ab7ddaade1a0b29358be494fef31d543172f6635a4d0",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel9x7": {
+      "source": "29c31327c950f333367de7a8b130998a77983c546b71fb9d46dabb934490ce2a",
+      "object": "cd72b0932993bdf03e7a0526533ef00c1262233e67054eeae2cbbaf0bbcb46f0",
+      "kernelOutput": []
+    },
+    "FiniteTenSpectrum": {
+      "source": "a17bf85b7196fb81bed679aee2d11571844f931a8e6e846ec75cac9ffca93ef6",
+      "object": "1406856aee215b2ab3792961841c3534ba66820eef00f4342beda6e19a397918",
+      "kernelOutput": [
+        "'KiwiLean.S0047.tenChar_eq_mnRows' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.signed_row_spectrum_ten' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "IdentityCut": {
+      "source": "dfe7f419de4062d87aef0f3c5df222e9a974ddf5604a561a71dc1a8ddf1b3336",
+      "object": "72c873884aaff3294fbb3ea695ea8cd8bf60f60c37641389b11806ca1d525f6e",
+      "kernelOutput": [
+        "'KiwiLean.S0047.signedMultiplicity_of_dim_floor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "IndexedMNCache": {
+      "source": "bccb6571792b349399184390cf8d6d01517e3855e0eb44904464357660aa8615",
+      "object": "9334772a89e9e64b85dc1cd137e80aef5220a18d136f1b368a08acd82535dcee",
+      "kernelOutput": [
+        "'KiwiLean.S0047.indexedCache_correct' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "PaddedMN": {
+      "source": "c63027b55e436117b0842aeb30cfd4d0c472f711f44d9f8f433aaa1f4c5d9e33",
+      "object": "60a33b6e70070bff401cf7a44f8cde8a9e4410b025421a7d6d186ccc33420358",
+      "kernelOutput": [
+        "'KiwiLean.S0047.mnWithIdentity_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "PartitionCount64": {
+      "source": "bdbeb79ae829779e96d3de4912bcafb8d697b32e2a36fb3b9d4022065fbd3b6d",
+      "object": "16ae03a9fc63503734ddca125b5b6ddd2813021f0a6fb9428ff2f1771f33e4d2",
+      "kernelOutput": [
+        "'KiwiLean.S0047.partition_count_64' depends on axioms: [propext, Quot.sound]",
+        "'KiwiLean.S0047.twistCap_64' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "PermutationTwistNorm": {
+      "source": "22f0bede920efec83c9a60db1b21b8666ca9b24135015fb578ed54d327df2ed3",
+      "object": "35864d627a4ef2d15e5de9bdff55bf0d21bbfa8b9782c5836244f73370ca04b9",
+      "kernelOutput": [
+        "'KiwiLean.S0047.square_fibre_le_twistCap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.twisted_sum_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ReducedMNCache": {
+      "source": "b08919f72aa4c661cf15e58368a75bf2ea6bbe41b48d09309e411cb7a813097a",
+      "object": "4fcbf090646eb99544ac2554e02827574a93ba1267ace6d32ce9f7b9b980c657",
+      "kernelOutput": [
+        "'KiwiLean.S0047.indexedReduced_correct' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "RequiredTen": {
+      "source": "212c1d2d3e3c907527b4e47542c01d3326a79ee86780514f87ac0c326890c0ea",
+      "object": "b7294a20564f2fc877efaee0cb05372afbe46141461f2537bcbf67e059ce6c8d",
+      "kernelOutput": [
+        "'KiwiLean.S0047.finiteSource_zero_rows' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.exteriorRequired_not_exceptionTen' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "RimGeometry": {
+      "source": "f91b9a1bcaa2e9aaca2de219be570dd2bdd63c55ac1d7e15ba14d09c29e97414",
+      "object": "5284d4c7b317701f2868ee2aee9a862d644dfc79fc2e89ab323b0a5e501f57e2",
+      "kernelOutput": [
+        "'KiwiLean.S0047.rowRimWeight_rowLens' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "RowMultiplicity": {
+      "source": "0889142143096274582f4527ff72e9c89afe76504ce16db8345ee63547c6297a",
+      "object": "c2fd25aae173f41d10acc935babf768e594862c92154b68f859d6d727bb79b55",
+      "kernelOutput": [
+        "'KiwiLean.S0047.rowNumerator_eq_signedMultiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ScalarComparison": {
+      "source": "1b5023695cc7670ba9911a749226dd4ef63eea083cfd081d3bb4f498ad129e83",
+      "object": "cd8df1fa80dd8567856b9fe6fca9bddb2e17d8f50d0a9f2db3673b019036d29e",
+      "kernelOutput": [
+        "'KiwiLean.S0047.scalarExtension_char_eq' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ShortSourceCertificate": {
+      "source": "8b89faaf419e839706b631f6d12e7b91bf5b1614457fcb90f0dc790c76052f32",
+      "object": "b5a7c91d2a0cfd3bd34a08b0d52d7396321a2b16111e4a7f5bd69a45eab38adf",
+      "kernelOutput": [
+        "'KiwiLean.S0047.signedMultiplicity_pos_of_short_source' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "SourceTailCut": {
+      "source": "042b1b1d732dd730090f4a0fa6833daafea32a0e9cc930208143d238c105b7a8",
+      "object": "1fbcad088b468c5aadd9cc40c8cca5c889ab5754cd446829202fe9f72a0dc851",
+      "kernelOutput": [
+        "'KiwiLean.S0047.signed_source_tail_upper' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "SparseMN": {
+      "source": "de2df083bbaf63d64e71f6520acdcf776feac4b77a6792580eb692ca8a3fff64",
+      "object": "eb8650bf2a3f58cd6b2eb2d8da346484f6d7e329a6ddbe0b4be4fe592d5b3404",
+      "kernelOutput": [
+        "'KiwiLean.S0047.sparseLower_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.mnCache_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "SparseRims": {
+      "source": "391a48f434f4990c954e5071aa8d015d04e9b21a046c815c94f2acb0bc6676a3",
+      "object": "eaedea5ea8d58f19109f472f42d60ff8a920b7b6d7088f04773c1e0e38ce458c",
+      "kernelOutput": [
+        "'KiwiLean.S0047.potentialRims_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.rim_mem_potential' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.rimEndpoint_unique' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "SpechtPolytabloidTransport": {
+      "source": "fd5fa087ffd39fbf96ea1a94a44d9b7a4d7177ad0b91facd6df636ab4621e168",
+      "object": "5b7008901a02192abd2cf1f0266303830ea615c17cb1f66c90bfdc90d7997d56",
+      "kernelOutput": [
+        "'KiwiLean.S0047.rationalSpechtToWords_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.rationalSpechtToWords_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "SupportCatalogue": {
+      "source": "5ddf9642e86ccd0917d37a49d0142fe401e2b2553057f88d2107b4e39960627e",
+      "object": "12148c6c604017d12d811354a9a80d182de044bdfe8461977575c13a6253141d",
+      "kernelOutput": [
+        "'KiwiLean.S0047.mem_movedCut' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.weight_lower_after' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "TableauCoordinates": {
+      "source": "35f09bb3fb47efe95c178e439781798b50eae3fc0fc3b545603d7f56cf725827",
+      "object": "317acbb0d3de266e9e4eb613c94e3a5278fe67e466ed72bce69e28209298487e",
+      "kernelOutput": [
+        "'KiwiLean.S0047.wordLinear_columnSum' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
     }
-  }
+  },
+  "upstreamTauCeti": "cd41bffcb343151b3e58c89392e206b11fe78c1c"
 }

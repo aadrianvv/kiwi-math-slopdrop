@@ -1,0 +1,17 @@
+--- a/TauCeti/Data/Fin/StrictAnti.lean
++++ b/TauCeti/Data/Fin/StrictAnti.lean
+@@ -37,6 +37,14 @@
+ 
+ open Equiv
+ 
++-- The descending variant is the increasing sort in the dual order.
++namespace Tuple
++noncomputable def sortDesc {n : ℕ} {α : Type*} [LinearOrder α] (f : Fin n → α) :
++    Perm (Fin n) := sort (α := αᵒᵈ) f
++theorem antitone_sortDesc {n : ℕ} {α : Type*} [LinearOrder α] (f : Fin n → α) :
++    Antitone (f ∘ sortDesc f) := monotone_sort (α := αᵒᵈ) f
++end Tuple
++
+ variable {n : ℕ} {α : Type*}
+ 
+ /-- **A strictly antitone sequence of naturals drops by at least the index gap**: it loses at least

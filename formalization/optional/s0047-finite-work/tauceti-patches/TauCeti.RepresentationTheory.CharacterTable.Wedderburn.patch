@@ -1,0 +1,20 @@
+--- a/TauCeti/RepresentationTheory/CharacterTable/Wedderburn.lean
++++ b/TauCeti/RepresentationTheory/CharacterTable/Wedderburn.lean
+@@ -49,6 +49,17 @@
+ -/
+ 
+ public section
++
++namespace Subalgebra
++variable {R A B : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
++    [Semiring B] [Algebra R B]
++@[expose] def centerCongr (e : A ≃ₐ[R] B) : center R A ≃ₐ[R] center R B :=
++  (e.subalgebraMap (center R A)).trans (equivOfEq _ _ (map_center_eq e))
++@[simp] theorem centerCongr_apply_coe (e : A ≃ₐ[R] B) (x : center R A) :
++    (centerCongr e x : B) = e (x : A) := rfl
++@[simp] theorem centerCongr_symm_apply_coe (e : A ≃ₐ[R] B) (x : center R B) :
++    ((centerCongr e).symm x : A) = e.symm (x : B) := rfl
++end Subalgebra
+ 
+ namespace AlgEquiv
+ 

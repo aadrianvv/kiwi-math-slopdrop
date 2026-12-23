@@ -1,0 +1,21 @@
+--- a/TauCeti/Data/Sym/Basic.lean
++++ b/TauCeti/Data/Sym/Basic.lean
+@@ -80,8 +80,16 @@
+ 
+ /-- The multiplicity of a value in `ofFn f` is the number of entries of `f` equal to it. -/
+ theorem count_coe_ofFn [DecidableEq α] (f : Fin n → α) (a : α) :
+-    Multiset.count a (ofFn f : Multiset α) = (Finset.univ.filter fun i => f i = a).card := by
+-  simp
++    Multiset.count a (ofFn f : Multiset α) = (Finset.univ.filter fun i => f i = a).card  := by
++  rw [coe_ofFn, Multiset.coe_count]
++  trans ∑ i : Fin n, if f i = a then 1 else 0
++  · induction n with
++    | zero => simp
++    | succ n ih =>
++      rw [List.ofFn_succ, List.count_cons, Fin.sum_univ_succ, ih]
++      by_cases h : f 0 = a <;> simp [h, add_comm]
++  · simpa only [Nat.cast_id] using (Finset.sum_boole (R:=ℕ) (fun i : Fin n => f i = a) Finset.univ)
++
+ 
+ /-- The points of `ofFn f` are exactly the values of `f`. -/
+ @[simp]

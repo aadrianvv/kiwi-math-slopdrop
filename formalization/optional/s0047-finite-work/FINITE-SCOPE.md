@@ -1,0 +1,32 @@
+# Finite split-square certificate: checkpoint (not the all-degree theorem)
+
+The row calculation concerns literal complex Specht modules in the OAI model. The two sectors
+are the ±1 eigenspaces of tensor swap, not abstract spaces provisionally named "symmetric" and
+"exterior". Lean 4.35.0, mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Every recorded
+compile uses `-j1 -DwarningAsError=true --error=hasSorry`. No `native_decide` is used.
+
+* The exact class numerator equals twice the factorial times the actual signed Hom dimension.
+  The prefix criterion uses integral weighted Cauchy–Schwarz and genuine irreducible-character
+  orthogonality. Direct integer witnesses are available in all 55 degrees for size and
+  self-conjugacy; do not mistake those two facts for a verification of their complete spectra.
+* A Murnaghan–Nakayama successor is reconstructed from its two endpoint rows, at most one
+  endpoint per starting row. The partial-table verifier checks every child of every value that it
+  uses; a missing child is never interpreted as zero. Literal degree-ten arithmetic is separated
+  from its identification with actual Specht characters. The receipt gives the exact units.
+* A second signed-Hom test needs only classes moving at most K letters in the source, with an
+  optional still smaller prefix in the target. For unread ordinary values use the factorial
+  centralizer envelope and row Parseval energy; the twisted trace has a uniform square-map norm
+  bound. This is a sufficient criterion, not a claim that every target meets a single cutoff.
+* The selected TauCeti character and hook-length source closure comprises 217 modules. To
+  reconstruct, run `python3 reconstruct-tauceti.py TARGET [--upstream PINNED_CHECKOUT]`.
+  Both original and ported hashes are checked. The exact strict subset at this checkpoint is
+  listed in TAUCETI-STRICT-RECEIPTS.json; a reconstructible dependency is not by itself a
+  strict receipt. The OAI dependency is separately pinned in the S0047 structural port.
+* The C++ files are **independent exact-integer diagnostics, not Lean proof terms**. Build with
+  `c++ -O3 -std=c++20 diagnostic-exact.cpp -lgmpxx -lgmp -o diagnostic` and pass a
+  comma-separated source partition. The degree-64 record checks all 1,741,630 partitions and
+  all 3,483,256 required signed positives using 94,587,162 joint class inspections. Scores for
+  ordering class tests do not decide any inequality. All signs and bounds use integers.
+  Arithmetic counts, data provenance, and strict representation-theoretic endpoints are distinct.
+
+No full ranked badge is justified by this partial checkpoint.
