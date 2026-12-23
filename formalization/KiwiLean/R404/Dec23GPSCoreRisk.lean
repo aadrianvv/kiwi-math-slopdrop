@@ -1,5 +1,6 @@
 import KiwiLean.R404.Dec23GPSLocalActivation
 import KiwiLean.R404.Dec23GPSLocalSignedWindow
+import KiwiLean.R404.Dec23GPSWindowAlarmCore
 import KiwiLean.R404.Dec23GPSPhysicalPivotExtraction
 
 /-! A true GPS §8 discrete stability inequality. The factor q_T is exact;
@@ -40,13 +41,6 @@ theorem single_core_cost (i : Site) (t : ℕ) {keep : Config → Set Site} (meas
   apply own_bit_factor i q _ (measurable_prodMk_left E)
   intro x y same
   exact and_congr_right (fun _ => switched_local (fun _ _ => rfl) (fun j _ ne => same j ne))
-
-def windowAlarm (R r T rate : ℝ) (hr : 0≤rate) (Q : Quad Plane) (keep : Config → Set Site) : Set Marks :=
-  {m | ∃ s ∈ Icc (-T) T,
-    let a := process rate hr m s
-    let b := signedCut rate hr keep m s
-    (crossed (region R a) Q ∧ ¬almostCrossed (region R b) r Q) ∨
-    (crossed (region R b) Q ∧ ¬almostCrossed (region R a) r Q)}
 
 theorem protected_cutoff_cost {R r T rate : ℝ} (rp : 0<R) (pos : 0<r) (hr : 0≤rate) (hT : 0≤T)
     (Q : Quad Plane) (sep : Disjoint (thickening r (side Q false)) (thickening r (side Q true)))

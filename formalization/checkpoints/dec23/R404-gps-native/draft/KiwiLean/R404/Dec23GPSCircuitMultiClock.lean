@@ -1,4 +1,4 @@
-import KiwiLean.R404.Dec23GPSCircuitTerminals
+import KiwiLean.R404.Dec23GPSCircuitAperture
 import KiwiLean.R404.Dec23GPSProtectedTerminalRisk
 import KiwiLean.R404.TriangularAnnularTrialsHarris
 
@@ -12,10 +12,6 @@ open Real Set Filter MeasureTheory ProbabilityTheory
 open scoped ENNReal BigOperators Classical
 namespace KiwiLean.R404.Triangular.GPSPlane
 open GPSLocal GPSNetwork.Overlap GPSMarks
-
-def apertureFailure {n:ℕ} (W:Finset Site) (D:Set Site) (c:Fin n→Site) (s b:ℕ) (u v:Config):Prop:=
-  common (openSites v∩(W:Set Site)) (fun i=>boxAround (c i) s) ∧
-  ¬common (openSites u∩D) (fun i=>boxAround (c i) b)
 
 def apertureAlarm {n:ℕ} (W:Finset Site) (D:Set Site) (c:Fin n→Site) (s b:ℕ)
     (T rate:ℝ) (hr:0≤rate) (keep:Config→Set Site):Set Marks:=
@@ -57,24 +53,8 @@ theorem protected_box_bill {n:ℕ} (i0:Fin n) (W:Finset Site) (D:Set Site) (c:Fi
     have trials (i:Fin n):∃k:Fin N,∃C:AnnularCandidate (c i) (annularTrialScale a k.val),C.boundary⊆openSites (f m):=by
       have ok:f m∈anyAnnularTrial (c i) a N:=by by_contra h;exact missing (mem_iUnion.mpr ⟨i,h⟩)
       simpa only [anyAnnularTrial,mem_iUnion,openSurroundingCircuit,mem_setOf_eq] using ok
-    choose k C op using trials
-    have base(i:Fin n):a≤annularTrialScale a (k i):=by
-      have H:=annularTrialScale_mono a (Nat.zero_le (k i).val);simpa [annularTrialScale] using H
-    have within(i:Fin n):boxAround (c i) (a/4)⊆(C i).inside:=
-      fun z hz=>(C i).inner_box_inside (deep.trans (base i)) (show latticeDist (c i) z≤_ from le_trans hz (Nat.div_le_div_right (base i)))
-    have rims(i:Fin n):(C i).boundary⊆boxAround (c i) b:=fun _ hz=>((C i).boundary_subset_box hz).trans (bounded _)
-    have dis(i:Fin n):∃j,Disjoint (boxAround (c j) (a/4)) (C i).inside:=by
-      obtain ⟨j,hj⟩:=apart i;refine ⟨j,disjoint_left.mpr ?_⟩
-      intro z hz zz
-      have h:latticeDist (c i) z≤b:=((C i).inside_subset_box zz).trans (bounded _)
-      have h':latticeDist z (c j)≤a/4:=by rw [latticeDist_comm];exact hz
-      exact hj.not_ge ((latticeDist_triangle _ z _).trans (Nat.add_le_add h h'))
-    have protect (x y:Config) (both:openSites (f m)⊆openSites x∩openSites y)
-        (bad:apertureFailure W D c (a/4) b x y):protectedFailure W D t x y:=by
-      refine ⟨n,i0,fun i=>(C i).boundary,fun i=>(C i).wide (deep.trans (base i)) (span.trans_le (Nat.div_le_div_right (base i))),?_,
-        anchors C within dis bad.1,fun H=>bad.2 (looser_targets rims H)⟩
-      intro i u hu w hw
-      exact ((C i).val.walk_vertices hu hw).mono (fun z hz=>⟨both (op i hz),room i (rims i hz)⟩)
+    have protect(x y:Config) (both:openSites (f m)⊆openSites x∩openSites y):apertureFailure W D c (a/4) b x y→protectedFailure W D t x y:=
+      aperture_protected i0 W D c a b t N room apart deep span bounded (f m) x y both trials
     have both:=least_open hr hT keep m hv.1
     exact Or.inl ⟨v,hv,alarm.elim (fun h=>Or.inl (protect _ _ both h))
       (fun h=>Or.inr (protect _ _ (fun z hz=>⟨(both hz).2,(both hz).1⟩) h))⟩

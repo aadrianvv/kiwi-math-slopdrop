@@ -49,7 +49,7 @@ theorem wrong_parent_mass_zero {Ω:Type*} [MeasurableSpace Ω] (μ:Measure Ω)
     filter_upwards [rp,H'] with n pos paid
     exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left paid (Real.rpow_nonneg pos.le _))
   · have V:=bv.rpow_const_nhds_zero (show 0<armExponent by norm_num [armExponent])
-    simpa only [mul_zero,ENNReal.ofReal_zero] using ENNReal.continuous_ofReal.continuousAt.tendsto.comp (tendsto_const_nhds.mul V : Tendsto (fun k=>D*(b k)^armExponent) atTop (𝓝 (D*0)))
+    simpa only [mul_zero,ENNReal.ofReal_zero] using ENNReal.tendsto_ofReal (tendsto_const_nhds.mul V : Tendsto (fun k=>D*(b k)^armExponent) atTop (𝓝 (D*0)))
   · intro k
     obtain ⟨_,_,hg⟩:=scale k
     filter_upwards [one k,hg,frame,rp] with n arms h cnt pos

@@ -31,7 +31,7 @@ theorem fiber_harris {Y:Type*} [MeasurableSpace Y] (p:Bias) (ν:Measure Y) [IsPr
   have mb:MeasurableSet B:=measurable_fst (((readsColors_anyAnnularTrial _ _ _).measurableSet (finite_allTrialBits _ _ _)).compl)
   let g:=fun y:Y=>(siteLaw p).real ((fun w=>(w,y)) ⁻¹' A)
   have mg:Measurable g:=(measurable_measure_prodMk_right mA).ennreal_toReal
-  have ig:Integrable g ν:=Integrable.of_bound mg.aestronglyMeasurable 1 (Eventually.of_forall (fun y=>by rw [Real.norm_of_nonneg measureReal_nonneg];exact probReal_le_one))
+  have ig:Integrable g ν:=Integrable.of_bound mg.aestronglyMeasurable 1 (Eventually.of_forall (fun y=>by rw [Real.norm_of_nonneg measureReal_nonneg];exact measureReal_le_one))
   change ((siteLaw p).prod ν).real (A∩B)≤_
   rw [product_under _ _ _ (mA.inter mb),product_under _ _ _ mA,←integral_mul_const]
   apply integral_mono_of_nonneg (Eventually.of_forall (fun _=>measureReal_nonneg)) (ig.mul_const _) (Eventually.of_forall _)
@@ -46,8 +46,14 @@ theorem relative_positive_anchor {r t:ℝ} (hr:0≤r) (ht:0≤t)
       (siteLaw (biasAt r hr t)).real E*(1-β)^N:=by
   let q:=activatedBias r t hr ht
   let add:=fun v:Config×Marks=>fun i=>v.1 i || configuration q v.2 i
-  have ma:Measurable add:=Measurable.of_eval (fun i=>(measurable_of_countable (fun a:Bool×Bool=>a.1 || a.2)).comp
-      (((measurable_pi_apply i).comp measurable_fst).prodMk (((measurable_threshold q).comp (measurable_pi_apply i)).comp measurable_snd)))
+  have ma:Measurable add:=by
+    apply Measurable.of_eval
+    intro i
+    let pair:Config×Marks→Bool×Bool:=fun v=>(v.1 i,configuration q v.2 i)
+    have m1:Measurable (fun v:Config×Marks=>v.1 i):=(measurable_pi_apply i).comp measurable_fst
+    have m2:Measurable (fun v:Config×Marks=>configuration q v.2 i):=
+      (measurable_pi_apply i).comp ((measurePreserving_configuration q).measurable.comp measurable_snd)
+    exact (measurable_of_countable (fun a:Bool×Bool=>a.1 || a.2)).comp (m1.prodMk m2)
   let A:=add ⁻¹' E
   have mA:MeasurableSet A:=ma (loc.measurableSet sf)
   have eq(m:Marks):process r hr m t=add (splitField m):=by

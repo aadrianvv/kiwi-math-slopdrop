@@ -415,6 +415,37 @@ The new graph-ownership, empirical grid, two-exponent, guarded decoder, and pair
 * Independent parent-domain and child-domain discretizations in the critical CCK paper need not preserve intersections. The new buffered-atlas sources instead nest an independently meshed, narrower connector inside both parents. The physical deep walk supplies one large child; all reported edges give outer physical paths; this needs only the ordinary inner/outer mesh approximation with a positive margin. A canonical Borel graph read removes ambiguity in label order/choices on good records. Unchecked adapter sources are kept as drafts, not proof receipts.
 * CCK arXiv:1507.01371 Lemma 4.18 proves probability convergence of a finite-frame pair linkage for two disjoint open piecewise-smooth terminals under critical quad coupling. Yao arXiv:2104.01211 Lemma 3.4 establishes its subcritical open version at the author's characteristic length. GPS arXiv:1309.0269 Lemma 2.5 gives signed one-arm continuity for piecewise-smooth topological annuli; its literal statement does not equate arbitrary rectangle-clipped pairs and annular arm events. These statements engage ordinary fields, not microscopic tagged conditional probabilities or areas.
 
+## Frozen handoff: original mixed two-field recurrence and raw unmarked records (23 Dec)
+
+Direct strict additions include the physical mixed-origin and nonlinear omission chain
+(`GPSPlane.mixed_omitted_point_vanishes`), cofinal extended-mapping
+theorem for genuine unmarked records (`GPSRead.weak_record_read` and corresponding
+cofinal corollary; exact namespaces in source), positive fifth-channel geometry,
+and the own-bit local factor and all-terminal signed budget. The omitted wildcard
+bound uses fixed-micro mixed four exponent 5/4 and variable-inner exponent 1,
+not a new signed-arm hypothesis. The separately native raw signed clock +
+annular normalization aggregate continues to be identified by its immutable input.
+
+For the next owner, do not claim a continuum signed trajectory from these alone.
+Literal `TriangularShortcutPrimitiveDecisions` supplies whole-plane disks and
+annular decision mismatch, at common regular radii, for genuine signed ordinary
+quad convergence + real unit arm/circuit estimates + geometric arc straightening.
+`TriangularShortcutWeakJoint` handles joint finite reads. The full original
+`ShortcutArcStraightening` theorem is stronger than just an interior chart
+of an accessible trimming; the licensed complete Schoenflies dependency has
+not been restored as an axiom-free object here. `Dec23GPSOriginalWeakWindow`
+combines actual nonlinear omission with former native metric supremum;
+the memory-safe localization split is in source but its final composite has
+not passed this freeze. `GPSBufferedAtlas`, the genuinely unmarked matched
+parent/connector mesh-law join, disjoint chart buffers, unlabelled-record
+measurability and permutation-lifting sources retain their explicit draft
+status where not accompanied by exact direct receipts. No final weak marked
+process or ranking badge is asserted. Do not warm the whole older cone
+just to use the elementary components. The current productive route for
+the macroscopic image is the finite joint disk-pair cylinder with cropped
+whole-plane paths and regular signed-time state; do not confuse this with
+separate marginal probabilities or Yao's subcritical-only open-cluster theorem.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
@@ -422,11 +453,10 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSAbsoluteAnnuli`
 - `KiwiLean.R404.Dec23GPSActivatedClocks`
 - `KiwiLean.R404.Dec23GPSActualFeeDefinitions`
+- `KiwiLean.R404.Dec23GPSActualFiniteFee`
 - `KiwiLean.R404.Dec23GPSActualRowCount`
 - `KiwiLean.R404.Dec23GPSAllSignedRead`
 - `KiwiLean.R404.Dec23GPSAlmostCrossing`
-- `KiwiLean.R404.Dec23GPSAlternatingMetric`
-- `KiwiLean.R404.Dec23GPSAlternatingWindow`
 - `KiwiLean.R404.Dec23GPSAngularRiskCore`
 - `KiwiLean.R404.Dec23GPSAnnealedCutoffError`
 - `KiwiLean.R404.Dec23GPSAnnealedCutoffRead`
@@ -435,6 +465,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSAnnularPivots`
 - `KiwiLean.R404.Dec23GPSArcBoundaryMatch`
 - `KiwiLean.R404.Dec23GPSArcNearest`
+- `KiwiLean.R404.Dec23GPSAreaCircle`
 - `KiwiLean.R404.Dec23GPSArmBootstrap`
 - `KiwiLean.R404.Dec23GPSArmSeparation`
 - `KiwiLean.R404.Dec23GPSAtomicPivotalMean`
@@ -442,7 +473,10 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSBumpExpectation`
 - `KiwiLean.R404.Dec23GPSCadlagMarks`
 - `KiwiLean.R404.Dec23GPSCalibration`
+- `KiwiLean.R404.Dec23GPSCanonicalPatchRead`
+- `KiwiLean.R404.Dec23GPSCenteredDeveloping`
 - `KiwiLean.R404.Dec23GPSCenteredRiskCore`
+- `KiwiLean.R404.Dec23GPSCircuitAperture`
 - `KiwiLean.R404.Dec23GPSCircuitTerminals`
 - `KiwiLean.R404.Dec23GPSClockIntervals`
 - `KiwiLean.R404.Dec23GPSClockLandingOrder`
@@ -454,6 +488,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSCloudStratum`
 - `KiwiLean.R404.Dec23GPSClusterWireScore`
 - `KiwiLean.R404.Dec23GPSCofinalCutoffs`
+- `KiwiLean.R404.Dec23GPSCofinalRecordRead`
 - `KiwiLean.R404.Dec23GPSCollisionPrice`
 - `KiwiLean.R404.Dec23GPSCommonTerminalGraph`
 - `KiwiLean.R404.Dec23GPSConditionalFirstClock`
@@ -461,7 +496,6 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSContinuityTimes`
 - `KiwiLean.R404.Dec23GPSContinuousScales`
 - `KiwiLean.R404.Dec23GPSContinuumStrip`
-- `KiwiLean.R404.Dec23GPSCoreRisk`
 - `KiwiLean.R404.Dec23GPSCriticalStability`
 - `KiwiLean.R404.Dec23GPSCycleFork`
 - `KiwiLean.R404.Dec23GPSDyadicCount`
@@ -507,7 +541,6 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSIndependentAnnuli`
 - `KiwiLean.R404.Dec23GPSIndependentPhysicalClocks`
 - `KiwiLean.R404.Dec23GPSIndexedPatchRead`
-- `KiwiLean.R404.Dec23GPSInitialPrice`
 - `KiwiLean.R404.Dec23GPSJointClockReadout`
 - `KiwiLean.R404.Dec23GPSLimitFromCutoffs`
 - `KiwiLean.R404.Dec23GPSLiteralCircle`
@@ -520,7 +553,6 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSLocalImportant`
 - `KiwiLean.R404.Dec23GPSLocalPatchShape`
 - `KiwiLean.R404.Dec23GPSLocalPivotArms`
-- `KiwiLean.R404.Dec23GPSLocalSignedWindow`
 - `KiwiLean.R404.Dec23GPSLocalSurgery`
 - `KiwiLean.R404.Dec23GPSLocalTileCount`
 - `KiwiLean.R404.Dec23GPSLocalTileFacts`
@@ -529,6 +561,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSMacroRadius`
 - `KiwiLean.R404.Dec23GPSManyGateScore`
 - `KiwiLean.R404.Dec23GPSManyTerminalSurgery`
+- `KiwiLean.R404.Dec23GPSMarkedDyadic`
 - `KiwiLean.R404.Dec23GPSMarkedFifthPrice`
 - `KiwiLean.R404.Dec23GPSMarkedNoFifth`
 - `KiwiLean.R404.Dec23GPSMarkedPathLaw`
@@ -536,6 +569,10 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSMatchedOwners`
 - `KiwiLean.R404.Dec23GPSMesoscopicSwitch`
 - `KiwiLean.R404.Dec23GPSMixedAlgebra`
+- `KiwiLean.R404.Dec23GPSMixedEnergy`
+- `KiwiLean.R404.Dec23GPSMixedOmission`
+- `KiwiLean.R404.Dec23GPSMixedOrigin`
+- `KiwiLean.R404.Dec23GPSMixedRecurrence`
 - `KiwiLean.R404.Dec23GPSMixedShell`
 - `KiwiLean.R404.Dec23GPSMonotoneBalls`
 - `KiwiLean.R404.Dec23GPSMonotoneChains`
@@ -583,7 +620,9 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSPositivePatterns`
 - `KiwiLean.R404.Dec23GPSPowerRate`
 - `KiwiLean.R404.Dec23GPSProductLayers`
+- `KiwiLean.R404.Dec23GPSProtectedFailure`
 - `KiwiLean.R404.Dec23GPSProtectedPhysicalArms`
+- `KiwiLean.R404.Dec23GPSProtectedTerminalRisk`
 - `KiwiLean.R404.Dec23GPSProtectedTerminals`
 - `KiwiLean.R404.Dec23GPSQuadAction`
 - `KiwiLean.R404.Dec23GPSQuadColoredState`
@@ -601,9 +640,12 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSScaledMeasureLaplace`
 - `KiwiLean.R404.Dec23GPSSecondPivot`
 - `KiwiLean.R404.Dec23GPSSharpRate`
+- `KiwiLean.R404.Dec23GPSShiftedGridKeep`
 - `KiwiLean.R404.Dec23GPSSignedCloudRead`
 - `KiwiLean.R404.Dec23GPSSignedCutoffDriver`
 - `KiwiLean.R404.Dec23GPSSignedUnmarkedDriver`
+- `KiwiLean.R404.Dec23GPSSignedWindowCore`
+- `KiwiLean.R404.Dec23GPSSingleAngularCost`
 - `KiwiLean.R404.Dec23GPSSiteToGrid`
 - `KiwiLean.R404.Dec23GPSSpaceTimeLift`
 - `KiwiLean.R404.Dec23GPSSpaceTimePoisson`
@@ -616,12 +658,14 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSUniformClock`
 - `KiwiLean.R404.Dec23GPSUniformMarks`
 - `KiwiLean.R404.Dec23GPSUniformPoisson`
+- `KiwiLean.R404.Dec23GPSUnmarkedSupportRecords`
 - `KiwiLean.R404.Dec23GPSUnmarkedWordClip`
 - `KiwiLean.R404.Dec23GPSUnstablePivot`
 - `KiwiLean.R404.Dec23GPSUnstablePivotCost`
 - `KiwiLean.R404.Dec23GPSViewCommonGraph`
 - `KiwiLean.R404.Dec23GPSWildcardAnnulus`
 - `KiwiLean.R404.Dec23GPSWildcardCore`
+- `KiwiLean.R404.Dec23GPSWrongParentBudget`
 - `KiwiLean.R404.Dec23GPSZeroClock`
 
 The fully literal incumbent signature extraction and exact adapter bodies are separately saved under `formalization/optional/r404-gps-signature-replay`, with byte offsets and SHA-256 values in `signature-identity.json`. These draft adapter sources count as checked only when accompanied by an explicit matching signature receipt.

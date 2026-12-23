@@ -54,18 +54,20 @@ theorem buffered_atlas (D U O:Set Site) (P:J→Set Site) (K:J→J→Set Site)
         exact use (ax.symm.trans AB) (by omega)
     have owner {x:Site} (ax:Walk D a x):∃v,patch v=pick x ∧ sites v=baseComponent (U∩P (pick x)) x:=by
       obtain ⟨w,d,W⟩:=far ax
-      have Q:Walk (U∩P (pick x)) x w:=W.mono (fun _ hx=>⟨inside hx.1,parentCover x ax.target_mem hx⟩)
+      have sub:D∩boxAround x h⊆U∩P (pick x):=fun _ hx=>⟨inside hx.1,parentCover x ax.target_mem hx⟩
+      have Q:Walk (U∩P (pick x)) x w:=W.mono sub
       exact found _ _ ⟨x,Walk.refl Q.1,w,Q,d.ge⟩
     let name(x:Site):V:=if ax:Walk D a x then (owner ax).choose else (owner (Walk.refl za.target_mem)).choose
     have records {x:Site} (ax:Walk D a x):patch (name x)=pick x ∧ sites (name x)=baseComponent (U∩P (pick x)) x:=by
-      simpa only [name,dif_pos ax] using (owner ax).choose_spec
+      simpa only [name,dite_eq_left ax] using (owner ax).choose_spec
     have stop {x:Site} (ax:Walk D a x):x∈sites (name x):=by
       rw [(records ax).2]
       exact Walk.refl ⟨inside ax.target_mem,parentCover _ ax.target_mem ⟨ax.target_mem,by simp [boxAround,latticeDist_self]⟩⟩
     have step {x y:Site} (ax:Walk D a x) (ad:adjacent x y) (hy:y∈D):sameEdge left right (name x) (name y):=by
       obtain ⟨w,d,W⟩:=far ax
       let S:=U∩K (pick x) (pick y)
-      have Q:Walk S x w:=W.mono (fun _ hz=>⟨inside hz.1,deep x ax.target_mem y hy ad hz⟩)
+      have sub:D∩boxAround x h⊆S:=fun _ hz=>⟨inside hz.1,deep x ax.target_mem y hy ad hz⟩
+      have Q:Walk S x w:=W.mono sub
       obtain ⟨e,pl,pr,pe⟩:=children (pick x) (pick y) x ⟨x,Walk.refl Q.1,w,Q,d.ge⟩
       have ye:=records (ax.tail ad hy)
       have ep:x∈pieces e:=pe ▸ Walk.refl Q.1

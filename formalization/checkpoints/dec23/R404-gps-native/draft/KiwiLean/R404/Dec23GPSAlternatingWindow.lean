@@ -1,7 +1,7 @@
 import KiwiLean.R404.Dec23GPSAngularRiskCore
 import KiwiLean.R404.Dec23GPSPhysicalClockArms
-import KiwiLean.R404.Dec23GPSCoreRisk
-import KiwiLean.R404.Dec23GPSLocalImportant
+import KiwiLean.R404.Dec23GPSWindowAlarmCore
+import KiwiLean.R404.Dec23GPSSingleAngularCost
 
 /-! The cutoff error uses exactly the dynamically developable *alternating*
 single-hex four-arm event, in the true signed physical process. -/
