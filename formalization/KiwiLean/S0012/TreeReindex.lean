@@ -10,11 +10,11 @@ noncomputable section
 
 abbrev Reindex := Address → Equiv.Perm ℕ
 
-def shifted (φ : Reindex) (i : ℕ) : Reindex := fun w => φ (i::w)
+def shiftReindex (φ : Reindex) (i : ℕ) : Reindex := fun w => φ (i::w)
 
 def rename (φ : Reindex) : Address → Address
   | [] => []
-  | i::w => φ [] i :: rename (shifted φ i) w
+  | i::w => φ [] i :: rename (shiftReindex φ i) w
 
 @[simp] theorem length_rename (φ : Reindex) (w : Address) : (rename φ w).length=w.length := by
   induction w generalizing φ with
@@ -27,7 +27,7 @@ theorem rename_surjective (φ : Reindex) : Function.Surjective (rename φ) := by
   | nil => exact ⟨[],rfl⟩
   | cons j w ih =>
     let i := (φ []).symm j
-    obtain ⟨u,hu⟩ := ih (shifted φ i)
+    obtain ⟨u,hu⟩ := ih (shiftReindex φ i)
     exact ⟨i::u,by simp [rename,i,hu]⟩
 
 theorem rename_injective (φ : Reindex) : Function.Injective (rename φ) := by
@@ -50,8 +50,8 @@ def PresentsIso (φ : Reindex) (T U : Tree) : Prop := ∀ w, Legal T w →
 theorem root_eq_of_iso {φ : Reindex} {T U : Tree} (h : PresentsIso φ T U) : T [] = U [] :=
   (h [] trivial).1
 
-theorem shifted_iso {φ : Reindex} {T U : Tree} (h : PresentsIso φ T U) (i : ℕ) (hi : i<T []) :
-    PresentsIso (shifted φ i) (below T [i]) (below U [φ [] i]) :=
+theorem shiftReindex_iso {φ : Reindex} {T U : Tree} (h : PresentsIso φ T U) (i : ℕ) (hi : i<T []) :
+    PresentsIso (shiftReindex φ i) (below T [i]) (below U [φ [] i]) :=
   fun w hw => h (i::w) ⟨hi,hw⟩
 
 theorem legal_rename {φ : Reindex} {T U : Tree} (h : PresentsIso φ T U) (w : Address) :
@@ -61,8 +61,8 @@ theorem legal_rename {φ : Reindex} {T U : Tree} (h : PresentsIso φ T U) (w : A
   | cons i w ih =>
     simp only [legal_cons,rename]
     have he := (h [] trivial).2 i
-    exact ⟨fun ⟨hi,hw⟩ => ⟨he.mp hi,(ih (shifted_iso h i hi)).mp hw⟩,
-      fun ⟨hi,hw⟩ => ⟨he.mpr hi,(ih (shifted_iso h i (he.mpr hi))).mpr hw⟩⟩
+    exact ⟨fun ⟨hi,hw⟩ => ⟨he.mp hi,(ih (shiftReindex_iso h i hi)).mp hw⟩,
+      fun ⟨hi,hw⟩ => ⟨he.mpr hi,(ih (shiftReindex_iso h i (he.mpr hi))).mpr hw⟩⟩
 
 theorem way_rename (B D : ℕ) {φ : Reindex} {T U : Tree} (h : PresentsIso φ T U) (w : Address) :
     way B D T w ↔ way B D U (rename φ w) := by
@@ -72,8 +72,8 @@ theorem way_rename (B D : ℕ) {φ : Reindex} {T U : Tree} (h : PresentsIso φ T
     simp only [way,rename]
     have he := (h [] trivial).2 i
     have hd := root_eq_of_iso h
-    exact ⟨fun ⟨hi,hb,hw⟩ => ⟨he.mp hi,hd ▸ hb,(ih (shifted_iso h i hi)).mp hw⟩,
-      fun ⟨hi,hb,hw⟩ => ⟨he.mpr hi,hd.symm ▸ hb,(ih (shifted_iso h i (he.mpr hi))).mpr hw⟩⟩
+    exact ⟨fun ⟨hi,hb,hw⟩ => ⟨he.mp hi,hd ▸ hb,(ih (shiftReindex_iso h i hi)).mp hw⟩,
+      fun ⟨hi,hb,hw⟩ => ⟨he.mpr hi,hd.symm ▸ hb,(ih (shiftReindex_iso h i (he.mpr hi))).mpr hw⟩⟩
 
 theorem Schedule.visible_iso (s : Schedule) (n : ℕ) {φ : Reindex} {T U : Tree} (h : PresentsIso φ T U) :
     s.Visible T n ↔ s.Visible U n := by
@@ -94,8 +94,8 @@ theorem Schedule.route_iso (s : Schedule) (n : ℕ) (P : Tree → Prop)
     simp only [Schedule.route,rename]
     have he := (h [] trivial).2 i
     have hd := root_eq_of_iso h
-    exact ⟨fun ⟨hi,hb,ht,hw⟩ => ⟨he.mp hi,hd ▸ hb,(hp h).mp ht,(ih (shifted_iso h i hi)).mp hw⟩,
-      fun ⟨hi,hb,ht,hw⟩ => ⟨he.mpr hi,hd.symm ▸ hb,(hp h).mpr ht,(ih (shifted_iso h i (he.mpr hi))).mpr hw⟩⟩
+    exact ⟨fun ⟨hi,hb,ht,hw⟩ => ⟨he.mp hi,hd ▸ hb,(hp h).mp ht,(ih (shiftReindex_iso h i hi)).mp hw⟩,
+      fun ⟨hi,hb,ht,hw⟩ => ⟨he.mpr hi,hd.symm ▸ hb,(hp h).mpr ht,(ih (shiftReindex_iso h i (he.mpr hi))).mpr hw⟩⟩
 
 #print axioms Schedule.route_iso
 end

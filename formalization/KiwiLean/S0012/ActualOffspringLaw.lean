@@ -17,7 +17,7 @@ theorem degree_preserving : MeasurePreserving degree typeLaw.toMeasure offspring
 
 theorem offspring_ge_two : ∀ᵐ k ∂offspring, 2 ≤ k := by
   rw [← degree_preserving.map_eq]
-  exact (ae_map_iff Measurable.of_discrete.aemeasurable (by measurability)).mpr
+  exact (ae_map_iff Measurable.of_discrete.aemeasurable (measurableSet_le measurable_const measurable_id)).mpr
     (ae_of_all _ degree_ge_two)
 
 theorem offspring_lintegral (f : ℕ → ℝ) :
