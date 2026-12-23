@@ -547,6 +547,20 @@
       "object_sha256": "40b9557cd71305ff1eec6330b30795c40cf1304be0d743abfcd8622d08ec7acf",
       "log_sha256": "c5ad814e39afea3d04923e0e4d80cd2861c55d1c11bb24e3af33250ddffd6d64",
       "audit": "'KiwiLean.S0012.true_entropy_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.goodPairs_of_all_stages' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/StageNoise",
+      "source_sha256": "ea559a2f7043c7d6a6279c244f3e681d003c63e5ce19661668f50702b2e8dea5",
+      "object_sha256": "f5e246cbe66b6348717a70a1863b227e4892596f0343ab03c3ade2d487ea5db1",
+      "log_sha256": "0a36ebbb03cfbf65614daf5c23e03ab244da8f5c30f163ce62a56917e5f20fba",
+      "audit": "'KiwiLean.S0012.summable_noiseLoss' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.eventual_keep_budget' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/PositiveStageEvent",
+      "source_sha256": "8033342e98b5785ec7caad1e8df4bee90b53df4c04b4f6b746531854555c6376",
+      "object_sha256": "25ca71542e6c4ba36887d2363c33e028bdc95f1195fa4db9d45df041351ee78b",
+      "log_sha256": "d0d703c9ae79a41ef8a3c7ead383a7e99c584ee8c46f852c25001371a2a7d0cc",
+      "audit": "'KiwiLean.S0012.good_from_inf_stages' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.actual_positive_goodTree' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
