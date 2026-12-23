@@ -1289,6 +1289,27 @@
       "object_sha256": "e2a0b66310a717aae3c19e9c90c3e45f95cb3f688eed245db62d79a235b3082d",
       "log_sha256": "18ce1d6f1526124e15d252e8cb03061d54e6d7f9144850d2470278b2e0cd8b3c",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.submittedLane' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSubmittedReports",
+      "source_sha256": "02293913f7ad5cb610f838f5d0eff844695ee355ccc8904a0c729f7df2333e2e",
+      "object_sha256": "85247b5871018833f6cbafba6d9a66c0d617c93c9495bb2388492577bb0bbdf3",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataActualPageJoin",
+      "source_sha256": "1c95fc6c62b60d841fbb6fda908347034d767428804a6d08ff040de3f627fa02",
+      "object_sha256": "0306f1fb88071a88b089cfdfc3c20a5fb9c999a9e5789ccdd9c3edb199d13f00",
+      "log_sha256": "193251218747ba688ae757b96c5c562afbbc272428679d2568bc9c5a76e4aaeb",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.submittedPageJoin' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataTerminalView",
+      "source_sha256": "1b383698994bd49b44f2fcf886b88ba5e8bb9d808f007a62d9050ff2fcdc4911",
+      "object_sha256": "6172da70efce8a03e5322cc8ce01a99bc13b38950510472dfe75888eb24fa165",
+      "log_sha256": "487f013080a9fc09a4fe190ce17cc05392bb0c028c70de09eb5c22e118c9b00f",
+      "audit": "'KiwiLean.R412.BitWork.actualTerminalView' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
