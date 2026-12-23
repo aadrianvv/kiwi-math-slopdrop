@@ -13,6 +13,7 @@ compile uses `-j1 -DwarningAsError=true --error=hasSorry`. No `native_decide` is
   endpoint per starting row. The partial-table verifier checks every child of every value that it
   uses; a missing child is never interpreted as zero. Literal degree-ten arithmetic is separated
   from its identification with actual Specht characters. The receipt gives the exact units.
+* Degree ten is fully proved for the literal single source `[4,3,2,1]`, not merely verified arithmetic. `degree_ten_optimal_split_square` quantifies over every actual complex Specht tableau. `degree_ten_signed_spectrum` also states every signed outcome and the four exterior zeros. `staircase_four_two_row_signed` supplies both signs on `(7,3)` and `(5,5)` for every source and target tableau. The arbitrary-degree bridge is `mnRows_eq_OAI_character`, via an explicitly nonzero equivariant map of polytabloids and scalar extension.
 * A second signed-Hom test needs only classes moving at most K letters in the source, with an
   optional still smaller prefix in the target. For unread ordinary values use the factorial
   centralizer envelope and row Parseval energy; the twisted trace has a uniform square-map norm
@@ -20,8 +21,7 @@ compile uses `-j1 -DwarningAsError=true --error=hasSorry`. No `native_decide` is
 * The selected TauCeti character and hook-length source closure comprises 217 modules. To
   reconstruct, run `python3 reconstruct-tauceti.py TARGET [--upstream PINNED_CHECKOUT]`.
   Both original and ported hashes are checked. The exact strict subset at this checkpoint is
-  listed in TAUCETI-STRICT-RECEIPTS.json; a reconstructible dependency is not by itself a
-  strict receipt. The OAI dependency is separately pinned in the S0047 structural port.
+  listed in TAUCETI-STRICT-RECEIPTS.json: all 217 exact sources now pass, including the actual rational/complex Specht character and hook-length theorems. The OAI dependency is separately pinned in the S0047 structural port.
 * The C++ files are **independent exact-integer diagnostics, not Lean proof terms**. Build with
   `c++ -O3 -std=c++20 diagnostic-exact.cpp -lgmpxx -lgmp -o diagnostic` and pass a
   comma-separated source partition. The degree-64 record checks all 1,741,630 partitions and

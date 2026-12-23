@@ -367,7 +367,8 @@
     },
     "TauCeti/LinearAlgebra/Matrix/Determinant/Basic.lean": {
       "upstream": "e84d5ad8b9ca1a13e3507ae7e9e8963f9feb2b32483414160df0f24cc1c72132",
-      "ported": "e84d5ad8b9ca1a13e3507ae7e9e8963f9feb2b32483414160df0f24cc1c72132"
+      "ported": "0e029b0a3c0910d6eb0dfa7842f86d053463b32f8e12355ae5c3eaac8c27d74f",
+      "patch": "tauceti-patches/TauCeti.LinearAlgebra.Matrix.Determinant.Basic.patch"
     },
     "TauCeti/LinearAlgebra/Matrix/Diagonal.lean": {
       "upstream": "ead0310b8492fce08dac8ac9f627a90178a44867160ca51c6dd32ee872328b15",

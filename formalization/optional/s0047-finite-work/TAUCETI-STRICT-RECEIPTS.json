@@ -1,6 +1,6 @@
 {
   "scope": "SHA-256 receipts only for strictly compiled exact current source. A missing receipt is not a pass.",
-  "passed": 196,
+  "passed": 217,
   "selected": 217,
   "units": {
     "TauCeti.Algebra.Algebra.Pi": {
@@ -18,6 +18,14 @@
       "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "seconds": 6.3,
       "time": "2026-12-23T02:36:42.109057+00:00"
+    },
+    "TauCeti.Algebra.BigOperators.Finset.Swap": {
+      "source": "5b46b09474adcec8d644b6ca9e4e993de9bf1c2142455871e301e4ebb7db444d",
+      "object": "ebb34eb2ddf77e132005971888ea94a3b5b3ed45e07bc2901ed6687ea23d2e5e",
+      "dependencies": {},
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 2.2,
+      "time": "2026-12-23T03:31:31.365007+00:00"
     },
     "TauCeti.Algebra.BigOperators.Group.List": {
       "source": "60cbf36b8c25f332fd2c85d259fa37f023db886cd49bcee1afeeae012bdbb4ad",
@@ -155,6 +163,14 @@
       "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "seconds": 2.4,
       "time": "2026-12-23T02:32:56.276333+00:00"
+    },
+    "TauCeti.Algebra.Order.BigOperators.Sum.LtSum": {
+      "source": "7277b3750dcdd64451d5d7c8ed669efb59b29033be6a91d86aa8e709d3e7ed6c",
+      "object": "3ae9897e4c895089d0e41a2aa860e528e462c5ff38228ac203c7530db8eeb2b5",
+      "dependencies": {},
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 1.9,
+      "time": "2026-12-23T03:31:43.511350+00:00"
     },
     "TauCeti.Algebra.Polynomial.BigOperators": {
       "source": "a75dc173b3a7fe71b7114ce17df4fd65c96ee2d1642df23ded5b61697a3f1cd6",
@@ -333,6 +349,30 @@
       "seconds": 2.6,
       "time": "2026-12-23T03:27:49.133412+00:00"
     },
+    "TauCeti.Combinatorics.Young.HookLength.BetaNumbers": {
+      "source": "70375eb1bce49ad9a11e11be27b566d7768687ed25cb33866fe43901167a6d39",
+      "object": "f22bb2882e71e80f5c54151f42508d6a55e4218e6d878b87313e5917d9ed6c46",
+      "dependencies": {
+        "TauCeti.Combinatorics.Young.BetaNumbers": "7afb7b25c3cf5bb8c5e78538811779be7d2ef61628681d5526e631e994de9077",
+        "TauCeti.Combinatorics.Young.HookLength.Basic": "16eb18cfb6177d2e7c6cd6b965dae720d3741a9a4b792176279466f66dfa1232"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 2.4,
+      "time": "2026-12-23T03:30:47.662952+00:00"
+    },
+    "TauCeti.Combinatorics.Young.HookLength.Formula": {
+      "source": "7e08fa9433f59d482959b732358af4772ae930e069f0ee8e0134bb78487ef98d",
+      "object": "03590080bceb629d58ce2b9f60753320ef6e021919e18c5a2ce3a5b64f796fbf",
+      "dependencies": {
+        "TauCeti.Combinatorics.Young.HookLength.BetaNumbers": "f22bb2882e71e80f5c54151f42508d6a55e4218e6d878b87313e5917d9ed6c46",
+        "TauCeti.Combinatorics.Young.StandardTableau.Corner": "8cc1d16b461ba46947328f2110a1f1fba8661ce7e9233bb235a884501e56f872",
+        "TauCeti.Combinatorics.Young.StandardTableau.Reading": "9955b5ffe0f851a2cc3e7efdc5706a152e552b87ac318f93be1e88bce9d1ebe2",
+        "TauCeti.LinearAlgebra.Vandermonde": "b94226f6b48abedd1fda68ae02f4790b95d0f45b3c112ca8752474c901501d55"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 3.8,
+      "time": "2026-12-23T03:35:23.543621+00:00"
+    },
     "TauCeti.Combinatorics.Young.Interlacing": {
       "source": "d7a7fd7533c537ddfe350b6dcc351d64ee2e23562141db064111cd8be30e3a7b",
       "object": "086cf33e01a2ce43a79293668ae2393577f17ce798278501de9174e42221d560",
@@ -408,6 +448,28 @@
       "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "seconds": 2.0,
       "time": "2026-12-23T02:34:06.601299+00:00"
+    },
+    "TauCeti.Combinatorics.Young.StandardTableau.Corner": {
+      "source": "f93568ad4a5cb480f189918050e393030e981c01ed9b2c8ec501f5ef646a4299",
+      "object": "8cc1d16b461ba46947328f2110a1f1fba8661ce7e9233bb235a884501e56f872",
+      "dependencies": {
+        "TauCeti.Combinatorics.Young.Corner": "9528eaa683f1f796713879364c5b03d1188011b29920d9a85756829ad3131b2d",
+        "TauCeti.Combinatorics.Young.StandardTableau.Basic": "ebdeff409e2f480720e279b11704f9a8a37d195f52b5aa4366003d13c636ea1c"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 2.2,
+      "time": "2026-12-23T03:30:53.673841+00:00"
+    },
+    "TauCeti.Combinatorics.Young.StandardTableau.Order": {
+      "source": "919a07e5c3f56a457c6d9f60e18cb863d2b9d1c307ea9354a31779aabfbb05c5",
+      "object": "4be6c794465737783502bc9ad796b1b9497da4cf08a50e69167dcd4361484673",
+      "dependencies": {
+        "TauCeti.Combinatorics.Young.StandardTableau.Basic": "ebdeff409e2f480720e279b11704f9a8a37d195f52b5aa4366003d13c636ea1c",
+        "TauCeti.Combinatorics.Young.Tableau": "f2fb6ea9e136c01584d14fc79d49f3e6f6926e66ce76fd8793e2e332e42a8502"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 1.5,
+      "time": "2026-12-23T03:31:15.679722+00:00"
     },
     "TauCeti.Combinatorics.Young.StandardTableau.Reading": {
       "source": "d0452dc75de51aa8465b32fae3f081a7b1fa143250d49de33376e1340ca67877",
@@ -759,6 +821,14 @@
       "seconds": 1.4,
       "time": "2026-12-23T02:38:20.026508+00:00"
     },
+    "TauCeti.LinearAlgebra.Matrix.Determinant.Basic": {
+      "source": "0e029b0a3c0910d6eb0dfa7842f86d053463b32f8e12355ae5c3eaac8c27d74f",
+      "object": "4911f8a44afcf50aa5bdcc2ee8e16282879aee3436f5ac4a271c0210a50ee76b",
+      "dependencies": {},
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 2.8,
+      "time": "2026-12-23T03:34:18.779931+00:00"
+    },
     "TauCeti.LinearAlgebra.Matrix.Diagonal": {
       "source": "ead0310b8492fce08dac8ac9f627a90178a44867160ca51c6dd32ee872328b15",
       "object": "732befbfc54285e889c515d0624310e1c54f9c0974bf8b2f3d968f9314f1529e",
@@ -877,6 +947,18 @@
       "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "seconds": 2.0,
       "time": "2026-12-23T02:32:30.377200+00:00"
+    },
+    "TauCeti.LinearAlgebra.Vandermonde": {
+      "source": "008d0fd33970f334dab204d7bbb013dc2e2568b471c73c3cacec375c0c39e81f",
+      "object": "b94226f6b48abedd1fda68ae02f4790b95d0f45b3c112ca8752474c901501d55",
+      "dependencies": {
+        "TauCeti.LinearAlgebra.Determinant.Basic": "385899648f37eaaa4eb3fa8334819094c48273cf9344dc38a01c109fa042db29",
+        "TauCeti.LinearAlgebra.Matrix.Determinant.Basic": "4911f8a44afcf50aa5bdcc2ee8e16282879aee3436f5ac4a271c0210a50ee76b",
+        "TauCeti.RingTheory.Polynomial.Pochhammer": "f779465bb8c8254f44dbd84025d8eeeb23274b7c5907b682d532f90e058f1a10"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 5.8,
+      "time": "2026-12-23T03:34:45.424909+00:00"
     },
     "TauCeti.Logic.Function.Basic": {
       "source": "183fe0dd451bcbf005dca18154768cf9c9e04db36197ba228a5dc4a4e78bb68e",
@@ -1442,6 +1524,19 @@
       "seconds": 3.4,
       "time": "2026-12-23T02:48:18.282383+00:00"
     },
+    "TauCeti.RepresentationTheory.Symmetric.FrobeniusCharacteristic": {
+      "source": "c3b19435f32941ac5b39dfae305cae23485c666358e1600fbfeacc0a35ec7a10",
+      "object": "1b1aa39d8ca8c5217117d7c5b993aafa8cfa8659a886c4741c829da43f302199",
+      "dependencies": {
+        "TauCeti.RepresentationTheory.Symmetric.PermutationModule.PowerSum": "4d1b5e8594f46f44cb08830f90cfa251cbd78e3a5bb109e14e5b280f834f4aeb",
+        "TauCeti.RepresentationTheory.Symmetric.PermutationModule.YoungRule": "3c51bf9b6622e9cd5db0e92ccd64f4540a7826eaa61bd6b3e8a97c3c52edc1a5",
+        "TauCeti.RepresentationTheory.Symmetric.Specht.Basis": "c3f2ae2650cfb86a7a1380b111ebd3080f2ba7aa5174ae9f3a880b11d77eb981",
+        "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.HallInner": "2a0c443a7cafc4b0f059954502d796cb3eb8e36b32bafb943f876907c3f545aa"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 6.3,
+      "time": "2026-12-23T03:30:10.810965+00:00"
+    },
     "TauCeti.RepresentationTheory.Symmetric.Partitions": {
       "source": "0b1436e13622bdea17148109f56d13192ab205408a3c3fed94d3329b97065dae",
       "object": "a45038e5a0e5f7c537ac986c4b211fbb438b80ce5aa1b0709b4a45a2e4f2e1f5",
@@ -1498,6 +1593,21 @@
       "seconds": 3.5,
       "time": "2026-12-23T03:14:08.220007+00:00"
     },
+    "TauCeti.RepresentationTheory.Symmetric.PermutationModule.YoungRule": {
+      "source": "f6b546d2677e071bab463dcf7c5683705f59e0d275321b59d20fe83e69ef915e",
+      "object": "3c51bf9b6622e9cd5db0e92ccd64f4540a7826eaa61bd6b3e8a97c3c52edc1a5",
+      "dependencies": {
+        "TauCeti.Combinatorics.Young.Kostka": "e3bc2879c0e7f6fd41816190b1eead55a72d755a2957b88d0f6d1c045041e9ad",
+        "TauCeti.RepresentationTheory.Symmetric.PermutationModule.Multiplicity": "3f7423371dd276b09b2b782e9552b4d9a9a43fe34de1ba39dac9acb8093ceaf0",
+        "TauCeti.RepresentationTheory.Symmetric.Specht.Orthogonality": "2c794931dd41ad8669de12231066fbd5e10eab0a52f665bab21d193a0005032a",
+        "TauCeti.LinearAlgebra.Matrix.Cholesky.Unitriangular": "91f4227e20d0eb5fc2b9fb44098c83c789d06a7b73e2d3e9a56bf83462593e32",
+        "TauCeti.RepresentationTheory.Symmetric.PermutationModule.PowerSum": "4d1b5e8594f46f44cb08830f90cfa251cbd78e3a5bb109e14e5b280f834f4aeb",
+        "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.HsymmPart": "333727e6bebc7a538a6f2a60e9609878df78a9318e44691a322580985bf794f7"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 4.2,
+      "time": "2026-12-23T03:29:27.560173+00:00"
+    },
     "TauCeti.RepresentationTheory.Symmetric.Relabel": {
       "source": "1ff5098e77273623745a874c65becbf01c340f4c5e920bf9dd528dc3eafb3a56",
       "object": "55a70ce24b8bbb300389982b59898d4f15e699943923b2f420ba86293d3a030f",
@@ -1540,6 +1650,17 @@
       "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "seconds": 6.2,
       "time": "2026-12-23T03:21:33.723599+00:00"
+    },
+    "TauCeti.RepresentationTheory.Symmetric.Specht.Basis": {
+      "source": "10757ca3504cd3104ce526477df61f8d9f340b203bae9d108ce1e4a34c022e14",
+      "object": "c3f2ae2650cfb86a7a1380b111ebd3080f2ba7aa5174ae9f3a880b11d77eb981",
+      "dependencies": {
+        "TauCeti.RepresentationTheory.CharacterTable.Completeness": "c848ee8834c9fe02ddf9ae43499a90ae2219b9ea816b8f2b3ba9ffadaa0e6c69",
+        "TauCeti.RepresentationTheory.Symmetric.Specht.Complex": "3de477a8e0e5d06dd624c9c56c749ef18f6e1e68288c2ec6be6b24739b29fd57"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 3.5,
+      "time": "2026-12-23T03:29:41.364646+00:00"
     },
     "TauCeti.RepresentationTheory.Symmetric.Specht.Character": {
       "source": "d0918c0d9338768be60ad14ceaea4a5a35aedc69899873dff26c8c69c6f87198",
@@ -1601,6 +1722,27 @@
       "seconds": 3.5,
       "time": "2026-12-23T03:15:19.479497+00:00"
     },
+    "TauCeti.RepresentationTheory.Symmetric.Specht.Garnir": {
+      "source": "f588210092e8c0156a3fa60c879bcc47c7c2b9935eefe586a2ec4d0b3f7c778c",
+      "object": "74cec9d13cf0fb9530ad9e5bcbbc5afb74863682f4889b1840e719399f8dde1e",
+      "dependencies": {
+        "TauCeti.RepresentationTheory.Symmetric.Specht.Module": "9467729d51cda75b2a427b3457c2cd51b78f468ed3df1eb5a9516b260e96d2b5"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 3.8,
+      "time": "2026-12-23T03:31:19.490409+00:00"
+    },
+    "TauCeti.RepresentationTheory.Symmetric.Specht.HookLength": {
+      "source": "6c91c24b4203e45cd1339c58d4eaf149dfe60152c5a56c9bd91268b8a619d1dd",
+      "object": "4c1b4a3f7c9050f96421f0dde270b86f551404f71111776d81a7fe0f410f1142",
+      "dependencies": {
+        "TauCeti.Combinatorics.Young.HookLength.Formula": "03590080bceb629d58ce2b9f60753320ef6e021919e18c5a2ce3a5b64f796fbf",
+        "TauCeti.RepresentationTheory.Symmetric.Specht.StandardBasis": "6c3be143ea4ad3bf0b7045f0bd598d83ed27d40872a4493937b6d271f949abfc"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 2.7,
+      "time": "2026-12-23T03:35:45.007069+00:00"
+    },
     "TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Basic": {
       "source": "fdbc80e809c18c59bb156a9cb9f3b6692d530d40a26be7ae1c1243d80ef9f276",
       "object": "78af9fc336ab605e4415fd589e2828e83aa4b6d816b36514f72af1f3bfd0f2b8",
@@ -1626,6 +1768,17 @@
       "seconds": 4.7,
       "time": "2026-12-23T03:12:17.228401+00:00"
     },
+    "TauCeti.RepresentationTheory.Symmetric.Specht.MurnaghanNakayama": {
+      "source": "62e39c1898acbf3484ebc439fdd6b999c2633ef9111c9081d55005c8534b16ad",
+      "object": "47b02612a85462e800ef562557a433e89b55f7c9012abdefc87e4616c3aa6d2f",
+      "dependencies": {
+        "TauCeti.RepresentationTheory.Symmetric.FrobeniusCharacteristic": "1b1aa39d8ca8c5217117d7c5b993aafa8cfa8659a886c4741c829da43f302199",
+        "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.MurnaghanNakayama": "11bd00190d08f25393857a79976162039a01a7f9b078ccf59912e716aea3dffe"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 3.6,
+      "time": "2026-12-23T03:30:32.171737+00:00"
+    },
     "TauCeti.RepresentationTheory.Symmetric.Specht.Orthogonality": {
       "source": "23032cc61ab72a6def4a996bca77d4e1bc0e3c6f4d05641c711ac7edf4ae0657",
       "object": "2c794931dd41ad8669de12231066fbd5e10eab0a52f665bab21d193a0005032a",
@@ -1637,6 +1790,29 @@
       "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "seconds": 10.8,
       "time": "2026-12-23T03:28:56.060341+00:00"
+    },
+    "TauCeti.RepresentationTheory.Symmetric.Specht.StandardBasis": {
+      "source": "8d5067de2d7f9751313adee7c8a308d8383358734e734ddfd8bf5cbd525194bb",
+      "object": "6c3be143ea4ad3bf0b7045f0bd598d83ed27d40872a4493937b6d271f949abfc",
+      "dependencies": {
+        "TauCeti.RepresentationTheory.Symmetric.Specht.Straightening": "8081a730976f8ed7b016776d9a333cf368c50509acaff5d93cb9e7e2d188c7e3"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 3.7,
+      "time": "2026-12-23T03:32:37.828811+00:00"
+    },
+    "TauCeti.RepresentationTheory.Symmetric.Specht.Straightening": {
+      "source": "ae260b0b9802988ba936c3399be040e8bf659a977663b5bd13ee5cdf94dc78fb",
+      "object": "8081a730976f8ed7b016776d9a333cf368c50509acaff5d93cb9e7e2d188c7e3",
+      "dependencies": {
+        "TauCeti.Combinatorics.Young.StandardTableau.Order": "4be6c794465737783502bc9ad796b1b9497da4cf08a50e69167dcd4361484673",
+        "TauCeti.RepresentationTheory.Symmetric.Specht.Garnir": "74cec9d13cf0fb9530ad9e5bcbbc5afb74863682f4889b1840e719399f8dde1e",
+        "TauCeti.Algebra.BigOperators.Finset.Swap": "ebb34eb2ddf77e132005971888ea94a3b5b3ed45e07bc2901ed6687ea23d2e5e",
+        "TauCeti.Algebra.Order.BigOperators.Sum.LtSum": "3ae9897e4c895089d0e41a2aa860e528e462c5ff38228ac203c7530db8eeb2b5"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 5.9,
+      "time": "2026-12-23T03:32:09.755257+00:00"
     },
     "TauCeti.RepresentationTheory.Symmetric.Specht.SubmoduleTheorem": {
       "source": "930feb123edb29d17f3b465102668efb4413c3b22ff46260b8a2a9141948f802",
@@ -1846,6 +2022,29 @@
       "seconds": 2.3,
       "time": "2026-12-23T02:55:02.149919+00:00"
     },
+    "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.HallInner": {
+      "source": "0624b523368ac37484558d9d558c1be84c206bfd90ac2036c0799159e42f33aa",
+      "object": "2a0c443a7cafc4b0f059954502d796cb3eb8e36b32bafb943f876907c3f545aa",
+      "dependencies": {
+        "TauCeti.LinearAlgebra.BilinearForm.BasisToDual": "c86b0dfa462a2454fab150080a8d319ba8bb0dcb1e3e074f47964a1876aa13d9",
+        "TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Basic": "9029a6120697043d64be4630dad9d554a72eb624771cab35bd563d3bada5c88d",
+        "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basis": "2ad56b8a198848af936955cea47f2f485020d9992d212342ee1c7ab8a6543c50",
+        "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.HsymmPart": "333727e6bebc7a538a6f2a60e9609878df78a9318e44691a322580985bf794f7"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 3.0,
+      "time": "2026-12-23T03:29:55.576115+00:00"
+    },
+    "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.HsymmPart": {
+      "source": "e87c506f6f61124c230d35807c4ecece1c85fc3475034545fd52469b746ac866",
+      "object": "333727e6bebc7a538a6f2a60e9609878df78a9318e44691a322580985bf794f7",
+      "dependencies": {
+        "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Pieri": "e842b681432f6fcd8097800058adfe6105542df1f307e17d938f3db70fb164d4"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 2.8,
+      "time": "2026-12-23T03:29:23.381044+00:00"
+    },
     "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Monomial": {
       "source": "e46908fb83e5554a653fb21b1de338226364e3e19ef74a91a7c8e1b60a0717c2",
       "object": "f4034fdf690d3b320c54ad25c0d74454b0844e1c219792552c218fb271998997",
@@ -1857,6 +2056,33 @@
       "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "seconds": 3.0,
       "time": "2026-12-23T02:33:51.161584+00:00"
+    },
+    "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.MurnaghanNakayama": {
+      "source": "d0a00df9eb10ddbb1c3b6bf7ff013d3766175a67e86c702651e49eb647d395a7",
+      "object": "11bd00190d08f25393857a79976162039a01a7f9b078ccf59912e716aea3dffe",
+      "dependencies": {
+        "TauCeti.Combinatorics.Young.Partitions": "fa8e6ede9378f2fa5f9cd72260230a5ff3f103c795f0333146d1524fb7659d58",
+        "TauCeti.Combinatorics.Young.RimHook": "99db6ed8e199fdaafba24ea9e6c3249ac5334b92d8692fd02a3b8470ac5acb05",
+        "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant": "bc01774258321f5944babd79a55f6fe4a53353879f1599a522e4199815ca8529"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 2.7,
+      "time": "2026-12-23T03:30:23.495566+00:00"
+    },
+    "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Pieri": {
+      "source": "768b4803bde8db5fe7a376a91f893dc6d0ab1347370200aa91c17217d0adb802",
+      "object": "e842b681432f6fcd8097800058adfe6105542df1f307e17d938f3db70fb164d4",
+      "dependencies": {
+        "TauCeti.Combinatorics.Young.Interlacing": "086cf33e01a2ce43a79293668ae2393577f17ce798278501de9174e42221d560",
+        "TauCeti.Combinatorics.Young.Partitions": "fa8e6ede9378f2fa5f9cd72260230a5ff3f103c795f0333146d1524fb7659d58",
+        "TauCeti.Combinatorics.Young.VerticalStrip": "fea5495471267ae7587de7de928739dbcfb46e168241649ec30efc6bb47ada37",
+        "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant": "bc01774258321f5944babd79a55f6fe4a53353879f1599a522e4199815ca8529",
+        "TauCeti.Data.Fin.StrictAnti": "04099bc18c55c0db7ab9e23043b81dfaaa6c11f47342953d3ebee79e5ca0d3b7",
+        "TauCeti.GroupTheory.Perm.SignedDomination": "18c7c60880987fe97c207e6359a54f612eb2cfb1b19e56c9ec842c887b037488"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 8.8,
+      "time": "2026-12-23T03:29:17.199010+00:00"
     },
     "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Symmetric": {
       "source": "f9844ee881f889469652312e352a695fb307287aac9faaf7bdb993795b99dd23",
@@ -1878,6 +2104,14 @@
       "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "seconds": 5.4,
       "time": "2026-12-23T02:33:12.362180+00:00"
+    },
+    "TauCeti.RingTheory.Polynomial.Pochhammer": {
+      "source": "7d5046560becd7937b700978b6e3898df28126461443464f3313556a75e20e6b",
+      "object": "f779465bb8c8254f44dbd84025d8eeeb23274b7c5907b682d532f90e058f1a10",
+      "dependencies": {},
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 5.0,
+      "time": "2026-12-23T03:31:10.194438+00:00"
     },
     "TauCeti.RingTheory.Polynomial.Resultant.Basic": {
       "source": "6bf423181dd430e38b7845ee9139b85076dabadb3fc34785d98ac31ba56ac3da",

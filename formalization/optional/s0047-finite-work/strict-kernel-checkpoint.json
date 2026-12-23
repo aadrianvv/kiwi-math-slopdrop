@@ -8,7 +8,7 @@
     "-DwarningAsError=true",
     "--error=hasSorry"
   ],
-  "numericChecks": "Degree ten finite recurrence tranches and signed sector checks are exact. FiniteTenSpectrum, if listed, binds every table value through degree ten to the row recurrence and proves its full signed numerical support. The independent degree-64 diagnostic is explicitly separate from kernel certificates.",
+  "numericChecks": "Degree ten finite recurrence tranches and signed sector checks are exact. ActualTenSpectrum proves the complete literal complex signed-square theorem at degree ten, for every target, using the general representation-theoretic character bridge. The independent degree-64 diagnostic is explicitly separate from kernel certificates.",
   "units": {
     "FlipCharacter": {
       "source": "b100e3187b7aac7fa5915da5fecf1b05cb5d663958ceaee596289f45a181dbc7",
@@ -128,6 +128,14 @@
       "source": "97fbd7751efd279434322299e1aad8e2decdd6c66e7e27efdbc2571ae8997268",
       "object": "8d86d6304db70190a65681c023987241b3d5afb3a74a6dfc7842ecd91210dd0e",
       "kernelOutput": []
+    },
+    "ActualTenSpectrum": {
+      "source": "a65bf4b387b072e1f8f9a95837085bcda317fd0ef530720cb504c6540c40d124",
+      "object": "cd83d8629afe345e7abe5870451d446af4198fd4c9a126197a343da304d9bcc6",
+      "kernelOutput": [
+        "'KiwiLean.S0047.degree_ten_signed_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.degree_ten_optimal_split_square' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
     },
     "FiniteTenKernel10Last0": {
       "source": "a68901ba4bde8e18be287445fc127dac3c800aede0d9338785623042aae2bb45",
@@ -292,6 +300,20 @@
         "'KiwiLean.S0047.signed_row_spectrum_ten' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ]
     },
+    "HookData": {
+      "source": "95e647e8fe1baf0a0dd7f2c0e06ee4eaeb7dcb026c471f41baa94d41548bfcf6",
+      "object": "b8e60a7df2a986fcb2c582105707d62473ae1753ead709f3838454e6684edb78",
+      "kernelOutput": [
+        "'KiwiLean.S0047.columnCount_rowLens' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "HookRows": {
+      "source": "c60dec15f8d745423f1ca3214ccef282a0f38885731d2280fa92f5eb3af766b7",
+      "object": "ac0ed8344b57ea7eccd6dfed8ff2fe920b2b11aaa2516a75afd46aa5b6a9b5f9",
+      "kernelOutput": [
+        "'KiwiLean.S0047.hookRowDimension_eq' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
     "IdentityCut": {
       "source": "dfe7f419de4062d87aef0f3c5df222e9a974ddf5604a561a71dc1a8ddf1b3336",
       "object": "72c873884aaff3294fbb3ea695ea8cd8bf60f60c37641389b11806ca1d525f6e",
@@ -304,6 +326,25 @@
       "object": "9334772a89e9e64b85dc1cd137e80aef5220a18d136f1b368a08acd82535dcee",
       "kernelOutput": [
         "'KiwiLean.S0047.indexedCache_correct' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "MurnaghanRows": {
+      "source": "1da422bce102a49ec74064103fbefcd79d996f5d492bc199fc84a6068990cced",
+      "object": "de21530e7f535aa08ccd6bbd58b15cfb253aa20ee2fa67f1b9c06aa1efd31e9b",
+      "kernelOutput": [
+        "'KiwiLean.S0047.mnRows_eq_spechtCharValue' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "NodeRows": {
+      "source": "7d4edb61267099e6d45d762bc8f0bcaa2b0324a82dd348ace166b1039abed65d",
+      "object": "bc91e58068eb817d297ec1b8160302869c186c96d77ab5885489002079dadb15",
+      "kernelOutput": []
+    },
+    "PaddedClass": {
+      "source": "73ea02c0886ce46096bd750de9132381b60e0d2e80ef93015c7aec890d108aac",
+      "object": "5c7137b7a07960c818a4eb15302bedf73e2a1282109c9851674bf6a70b907648",
+      "kernelOutput": [
+        "'KiwiLean.S0047.fullCycleRows_eq_padded' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ]
     },
     "PaddedMN": {
@@ -327,6 +368,73 @@
       "kernelOutput": [
         "'KiwiLean.S0047.square_fibre_le_twistCap' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'KiwiLean.S0047.twisted_sum_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "Prefix64ClassTable": {
+      "source": "a25f93dfde0b9f6f8f83c6a4f6935575b8e756b4afd7bc3b4afeb38360fd3a97",
+      "object": "054a70496c4c01a144b882b5266d8eb1cd36e6aa7ccf5b1219b18ecd8a31ba58",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes000": {
+      "source": "6b8b84644e2bb29a80b8e4e298108a68c79177a55344d0d863759b13f60e4cbd",
+      "object": "5b2ed32a232181cad9ff769265d073f2ff433d2af86944da14946e1f7fe363b3",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes016": {
+      "source": "8a78560a8e02753a401dadceff96ee600b50c91f9248f3016d1e69e1254a2fb0",
+      "object": "e39abef31095b08956ad03cc6450d03fbbc5feaecf70dec7dc88666202e8ef04",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes032": {
+      "source": "c0f00cb842903062b602a4e2d062583595be4c00aa74010014d8435b3166e767",
+      "object": "3ac3d40d741c4deab77b6cb660f44c7923fa865126589fc2d4cee7201a7defa4",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes048": {
+      "source": "ad4b94cc36a3152b1ff08ebfdf388e37c791a2fa8a184a17e9dba18b9d61e9d4",
+      "object": "a3d1a700881359f817975f94f686dcb8565ce3581afffc676db822013fcc8f41",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes064": {
+      "source": "1b89c5e995ba756b3a0a3267169e0e2e3b6dae0db5787dd20a9d33cab55b2a58",
+      "object": "6f6b11197b21c468028c0b9d0a27d8dd5db98eeeea8fae95add4e3d3d3fd0c9e",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes080": {
+      "source": "c64e5fa8a6d4602a80a273fcd353be6dbcf23528fdba15f31dc22864ac59fd03",
+      "object": "897551b66218f369a7974bb2729b3b7fc7b3f48b099af05644f9a2472feb35da",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes096": {
+      "source": "ba884823d67198751af2ae3d2141590db6c7c7dfe8c3293ccd951ff261fa3314",
+      "object": "d6c4ba7f48fc0c2df5e9e7b7f6e187c98d4d0ffa9c8f25f33b2f55aee39cc215",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes112": {
+      "source": "b92f821a8e3ab58f9a51ebe8cd06e0c5eca654116c35dacac088170386874e19",
+      "object": "8f64f561a1ad192a53463b0e23940fcd6aac1fbcf081666bc2873077d0bb94b9",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes128": {
+      "source": "9075aa08e2eb0985c7183893ab1fb2f3360a8e4ffe66445a85125ac142a31cdf",
+      "object": "ae3c83d0e856c7ba69d66d92fa35c9dd9cfe891aba572dc6e52bc36be3136eff",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes144": {
+      "source": "a572fe43e01729df071a30c3336a9500e082163228a4ac3f555f34fe1260019d",
+      "object": "c68f1ed44dd8497391b5490734dff73c90513752e5e14c11210bb9f39779a34b",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes160": {
+      "source": "8236986887e0787616e9bb1fd19a0e5c1a86cd60eab9d3c7a7140e7f3aadf1be",
+      "object": "4be558f4a2f2bb2481a5cf6de3e076dc7ff258b34fd701b57392cb700c872efc",
+      "kernelOutput": []
+    },
+    "Prefix64Numerics": {
+      "source": "514621dd7c61614eea0205ea0263b311533a9464cea17ef3c613877af28f1371",
+      "object": "48aabe1d509e8c370476d60b892ba1a10428690435e82c6463df334ee69dc40e",
+      "kernelOutput": [
+        "'KiwiLean.S0047.prefix64Energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ]
     },
     "ReducedMNCache": {
@@ -372,6 +480,14 @@
         "'KiwiLean.S0047.signedMultiplicity_pos_of_short_source' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ]
     },
+    "SmallCharLift": {
+      "source": "c0041cce4c7ca87ecc07bfd761558aaa636bbbe64df138ca6874aded16c44d2b",
+      "object": "4d6da049a4affd96041f39ea6ce999b5ec6caa56b89d390cb3c4464963112ca6",
+      "kernelOutput": [
+        "'KiwiLean.S0047.smallChar_correct' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.RowEvaluatorCorrect.genuine' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
     "SourceTailCut": {
       "source": "042b1b1d732dd730090f4a0fa6833daafea32a0e9cc930208143d238c105b7a8",
       "object": "1fbcad088b468c5aadd9cc40c8cca5c889ab5754cd446829202fe9f72a0dc851",
@@ -402,6 +518,27 @@
       "kernelOutput": [
         "'KiwiLean.S0047.rationalSpechtToWords_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'KiwiLean.S0047.rationalSpechtToWords_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "SpechtRowCharacter": {
+      "source": "1ccb299389ab0a39db017ba4ba0aabe97b739ef4e05c737940e609ddb8aebf44",
+      "object": "1fe4f11a48da32ed90c9e1d84f82199abd6c997353448e14dd3d7c8657436c79",
+      "kernelOutput": [
+        "'KiwiLean.S0047.mnRows_eq_OAI_character' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "StaircaseFourBoundary": {
+      "source": "becf0ef27fc4c39c9b9330b21880abcfadbf68c9db6e7f3e0bf80fb097c47c2d",
+      "object": "08be4874e67a9829c7994f3f39bc7e9723649ffbe0af242e0bd860cf4818c150",
+      "kernelOutput": [
+        "'KiwiLean.S0047.staircase_four_two_row_signed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "StaircaseFourData": {
+      "source": "8b5fcc8722fb7b060b93ff1cf6867583a6a41e79111588f5467439e5f004b121",
+      "object": "0bf5732e064e8cbbb768525f1f810bc2b267677f599734894e656b52cebd4b44",
+      "kernelOutput": [
+        "'KiwiLean.S0047.staircase_four_eq_finiteSource' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ]
     },
     "SupportCatalogue": {
