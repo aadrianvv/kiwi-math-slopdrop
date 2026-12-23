@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticAxisRadial",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticAxisRadial.lean",
+  "source_sha256": "b5910a467161c26e14e4c9583cac23c8c3e0f95f4fbebe0f9258437e1255cedd",
+  "object_sha256": "a3c1619aed2bcfcdcd7d08d0c716e1c01859ebdba1563ca98011fe4e25d6a725",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticAxisRadial\tb5910a467161c26e14e4c9583cac23c8c3e0f95f4fbebe0f9258437e1255cedd\ta3c1619aed2bcfcdcd7d08d0c716e1c01859ebdba1563ca98011fe4e25d6a725\t3.451",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.rowAxis_radial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.rowAxis_radial' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
