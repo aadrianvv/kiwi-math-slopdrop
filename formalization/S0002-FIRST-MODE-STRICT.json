@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "invocation": "lean -j1 -DwarningAsError=true --error=hasSorry",
+  "scope": "High-mode coercivity for the true first Fourier remainder of an arbitrary antiperiodic absolutely continuous finite-energy real function. Not yet the complete physical path-length endpoint.",
+  "modules": {
+    "FirstModeGap": {
+      "source_sha256": "c2ae1baa421865f4c2d8223224063d29683601cc6a41c2692e28f82b925cbd59",
+      "object_sha256": "ab5f8c41f526cf7f30a12d106e7dcf188ef837920bfbb329abd3ca2d05aa1194",
+      "log_sha256": "2943b9d0d5f60be4af3c7d69c27e61cd6cc12d95691b6dda10930df8449044fc",
+      "strict_log": "'KiwiLean.S0002.Spectral.first_remainder_coercivity' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  }
+}

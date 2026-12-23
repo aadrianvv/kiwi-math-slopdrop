@@ -8,7 +8,7 @@ are sufficient; no geodesic, a priori plane, or longitude is assumed. -/
 namespace KiwiLean.S0002.Spectral
 noncomputable section
 open Real NormedSpace
-open scoped RealInnerProductSpace
+open scoped InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private lemma normalized_distance (x : E) (h : x≠0) :

@@ -14,7 +14,7 @@ is not restricted to the reference plane. -/
 namespace KiwiLean.S0002.Pullback
 noncomputable section
 open Real NormedSpace
-open scoped RealInnerProductSpace
+open scoped InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 def gauge (F : E→ℝ) (ε : ℝ) (x : E) := ‖x‖*Real.exp (-ε*F (normalize x))
@@ -40,7 +40,7 @@ theorem gauge_radial_differential (F : E→ℝ) (u z : E)
     unfold denominator
     rw [←H,Real.sqrt_sq (norm_nonneg _)]
   rw [gauge_smul_pos _ _ (Real.exp_pos _) _,gauge,N,unitSpeedFactor]
-  have D : normalize (z+(ε*d) • u)=shiftedDirection u z d ε := by rw [normalize,N];rfl
+  have D : normalize (z+(ε*d) • u)=shiftedDirection u z d ε := by rw [NormedSpace.normalize,N];rfl
   rw [D,show ε*(F u-F (shiftedDirection u z d ε))=ε*F u+ -ε*F (shiftedDirection u z d ε) by ring,Real.exp_add]
   ring
 
@@ -61,16 +61,18 @@ theorem physical_speed (F : E→ℝ) (ε : ℝ) (c : ℝ→E) (t : ℝ) (v : E)
   have zper : ⟪z,c t⟫_ℝ=0 := by
     have cp : (fun s ↦ ⟪c s,c s⟫_ℝ)=(fun _ ↦ (1:ℝ)) := by
       funext s; rw [real_inner_self_eq_norm_sq,hunit];norm_num
-    have eq := (hc.inner hc).deriv
+    have eq := (hc.inner ℝ hc).deriv
     rw [cp,deriv_const,real_inner_comm (c t) v] at eq
-    have h : ⟪v,c t⟫_ℝ=0 := by linarith
-    dsimp [z,normalize];rw [real_inner_smul_left,h,mul_zero]
+    have h : ⟪v,c t⟫_ℝ=0 := by rw [real_inner_comm v (c t)];linarith
+    dsimp [z,NormedSpace.normalize];rw [real_inner_smul_left,h,mul_zero]
   have de : fderiv ℝ F (c t) v=‖v‖*d := by
     conv_lhs => arg 2; rw [←vz]
     rw [map_smul];rfl
   have H := ((hF.hasFDerivAt.comp_hasDerivAt t hc).const_mul ε).exp.smul hc
   change gauge F ε (deriv (fun s ↦ Real.exp (ε*F (c s)) • c s) t)=_
-  rw [H.deriv,de]
+  have HD : deriv (fun s ↦ Real.exp (ε*F (c s)) • c s) t =
+      Real.exp (ε*F (c t)) • v + (Real.exp (ε*F (c t))*(ε*(fderiv ℝ F (c t) v))) • c t := H.deriv
+  rw [HD,de]
   have eq : Real.exp (ε*F (c t)) • v +
       (Real.exp (ε*F (c t))*(ε*(‖v‖*d))) • c t =
         ‖v‖ • (Real.exp (ε*F (c t)) • (z+(ε*d) • c t)) := by

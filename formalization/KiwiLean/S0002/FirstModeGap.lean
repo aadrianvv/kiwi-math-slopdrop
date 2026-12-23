@@ -18,9 +18,9 @@ lemma first_parity (a : Amplitude) : Function.Antiperiodic (harmonic 1 a) π := 
 private lemma harmonic_moments (a : Amplitude) :
     cosine (harmonic 1 a) 1=π*a.1 ∧ sine (harmonic 1 a) 1=π*a.2 := by
   constructor
-  · have H := harmonic_pairing (m:=1)(n:=1) (by decide) (by decide) (1,0) a
+  · have H := harmonic_pairing (m:=1) (n:=1) (by decide) (by decide) (1,0) a
     simpa [cosine,harmonic,dot] using H
-  · have H := harmonic_pairing (m:=1)(n:=1) (by decide) (by decide) (0,1) a
+  · have H := harmonic_pairing (m:=1) (n:=1) (by decide) (by decide) (0,1) a
     simpa [sine,harmonic,dot] using H
 
 private lemma first_mode_moments (f : ℝ→ℝ) :
