@@ -22,3 +22,14 @@ Only these parts of the stable proof use stability: 3.1 (stable embeddedness), 3
 Theorem B and 5.2 use only G = Aut(Q;<). So T follows if every H >= image of G has a tower whose fibres are finite or carry Sym, a dense linear or a dense circular order,
 with the matching lemma and stable embeddedness. Tool replacing Morley rank: polynomial growth of traces (an n-set U sees at most c n^d conjugates of a relation).
 Key observation: a dense linear order with a dense co-dense subset is NOT interpretable in (Q;<), so cuts are realised.
+
+## Progress note 1 (23 Dec, after literature)
+A complete argument for T seems available; being written up in PROOF.md. Ingredients, for H in E and G-sets with finite supports:
+1. rank (Cherlin-Hrushovski/thorn) is bounded by support size; types over n points number O(n^d).
+2. Lemma A: in any H-definable dense order some interval is a single G_A-orbit isomorphic to an interval of Q (hence no dense-codense splitting).
+3. Pure sets of type Sym / linear / circular over s: N_b is dense in the pointwise stabiliser of acl(b)∩F (3.2 without stability; cuts are realised).
+4. Matching lemma 3.3: linear case by continuity plus supports, Sym case as before (rank independence).
+5. Rank 1 primitive sets: Simon arXiv:1807.07102 Section 6.3 plus Lemma A give exactly Sym and the four order types.
+6. Coordinatisation: rank argument with a definable class of matched points (own proof; cf. Onshuus-Simon 3.3).
+7. Stable embeddedness of tower levels: polynomial type count against 2^r independent local elements (finite type), 4.1 (infinite type).
+8. Theorem B, 4.3, 5.2 as in ../thomas/PROOF.md.

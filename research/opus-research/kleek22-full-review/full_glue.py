@@ -153,6 +153,7 @@ def main(n, k, copies, nI, seed):
     cmax = [max(dot(cs[s], cs[t]) for t in range(M) if t != s) for s in range(M)]; assert max(cmax) < 1
     Lin = max(sum(abs(a) for a in r[1:]) for m in f for r in f[m])
     eps = min(marg/(2*Lin), (1-max(cmax))/2, Q(1, 2))
+    if len(sys.argv) > 6: eps = Q(int(sys.argv[6]))                             # negative control: eps far too large
     for s, C in enumerate(charts):
         m, h, rho = C['m'], C['h'], C['rho']; c = cs[s]; idx = list(range(m)) if m > 1 else []
         # recession direction v (strictly positive on the F-coordinates) and base point p0 of F

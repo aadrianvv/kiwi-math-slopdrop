@@ -24,7 +24,7 @@
 - **Lead.** For a body of revolution near the unit ball in R³, the linearised condition multiplies the odd harmonic of degree k by the Legendre value P_k(t). At t = √(3/5), P₃(t) = 0. A modular check found no other odd k ≤ 20,000 with P_k(t) = 0. The size of |P_k(t)|·k^{3/2} stayed above 0.077 in floating point for odd 5 ≤ k ≤ 20,000, so the small divisors look mild. The angle is an irrational multiple of π, since cos 2θ = 1/5. The even part of the body and t are free parameters, which gives more room than in the Barker–Larman case.
 - **First step.** Prove that degree 3 is the only odd resonance at t = √(3/5) (large k by asymptotics with a lower bound for linear forms in logarithms, small k exactly). Then compute the cubic coefficient of the bifurcation and copy the Newton scheme from the preprints named below. Fallbacks: the plane (n = 2), or a computer-assisted a posteriori theorem as in arXiv:2612.32525.
 - **Chance:** medium to high for a counterexample. Risk: the authors of the neighbouring results could do this at any time, so assign it first.
-- **Pre-check (23 Dec).** Web: "convex body containing ball radius t, sections at distance t in directions ξ and −ξ equal volume…", and "equal areas of parallel sections at height t and −t… bifurcation odd Legendre". Hexagon-restricted: two searches. The full texts of [arXiv:2610.10229](https://arxiv.org/abs/2610.10229), [2609.10257](https://arxiv.org/abs/2609.10257), [2612.32525](https://arxiv.org/abs/2612.32525) and [2603.00002](https://arxiv.org/abs/2603.00002) were searched by keyword. No answer to Question 19 was found. @@ryz19@@
+- **Pre-check (23 Dec).** Web: "convex body containing ball radius t, sections at distance t in directions ξ and −ξ equal volume…", and "equal areas of parallel sections at height t and −t… bifurcation odd Legendre". Hexagon-restricted: two searches. The full texts of [arXiv:2610.10229](https://arxiv.org/abs/2610.10229), [2609.10257](https://arxiv.org/abs/2609.10257), [2612.32525](https://arxiv.org/abs/2612.32525) and [2603.00002](https://arxiv.org/abs/2603.00002) were searched by keyword. No answer to Question 19 was found. Scripts (arXiv, Zenodo, OpenAlex, zbMATH): only Yaskin–Yaskina, *Thick sections of convex bodies* (Adv. Appl. Math. 71 (2015)); read its text, which could not be opened here, before starting.
 - **Method sources:** arXiv:2612.32525; Hexagon [2610.00629](https://hexagonmath.org/2610.00629v1) (symmetric floating bodies, all d ≥ 3, same scheme); the Hexagon Barker–Larman preprint in dimension 3 (seen only in a search listing, identifier not found).
 
 ### 2. Ryabogin–Yaskin–Zvavitch, Question 9: slabs ("thick sections")
@@ -35,7 +35,7 @@
 - **Lead.** Take i = n = 3, L a ball and K a body of revolution. The multiplier for even degree k is proportional to ∫₀ᵗ P_k, that is, to P_{k+1}(t) − P_{k−1}(t). It vanishes for k = 4 at t = √(3/7). A modular check found no other even k ≤ 20,000 with a zero there. Again cos 2θ = −1/7 makes the angle irrational. A non-ball with the slab volumes of a ball would answer the question negatively for i = n = 3.
 - **First step.** The same as for target 1; one agent could treat both, since only the multiplier changes.
 - **Chance:** medium to high. **Risk:** as for target 1.
-- **Pre-check.** Web: "origin-symmetric convex bodies equal slab volumes… counterexample 2025 2026" and "Thick sections of convex bodies". Restricted to hexagonmath.org, zenodo.org and arxiv.org: "convex body slabs of width 2t constant volume… small divisors". Only the partial results above were found.
+- **Pre-check.** Web: "origin-symmetric convex bodies equal slab volumes… counterexample 2025 2026" and "Thick sections of convex bodies". Restricted to hexagonmath.org, zenodo.org and arxiv.org: "convex body slabs of width 2t constant volume… small divisors". Scripts: Yaskin–Yaskina 2015 only. Only the partial results above were found.
 
 ### 3. Klee K13 (Valentine): unique minimal convex sets of visibility
 
@@ -45,7 +45,7 @@
 - **Lead.** The Valentine-type questions solved here fell to explicit polyhedral examples in R³ that have no planar analogue. The hypothesis can be tested on finite unions of convex polytopes.
 - **First step.** Understand where the planar proof uses dimension two (separation by segments). Then search unions of a few tetrahedra or a non-starshaped 2-complex in R³ whose maximal convex subsets give each point one minimal set.
 - **Chance:** medium. The hypothesis is strong, so a proof in all dimensions is also possible.
-- **Pre-check.** Web and Hexagon-restricted searches for "minimal convex set of visibility": nothing. OpenAlex citing works of Valentine 1953 (14) and Klee 1960 (21): no title settles it. Valentine's article itself could not be opened. @@valentine@@
+- **Pre-check.** Web and Hexagon-restricted searches for "minimal convex set of visibility": nothing. OpenAlex citing works of Valentine 1953 (14) and Klee 1960 (21): no title settles it. Valentine's article itself could not be opened. Scripts: only Valentine's own paper and the survey *Starshaped sets* (2020), which was not read in full.
 
 ### 4. Patel's problem (Pondicherry 2006): sharp order of starlikeness of p-valent convex functions
 
@@ -59,12 +59,12 @@
 ### 5. Nagy–Schütt–Werner, Problem 7: floating bodies of symmetric s-concave measures
 
 - **Statement** ([arXiv:1809.10925, p. 38](https://arxiv.org/pdf/1809.10925#page=38)): "Do the floating bodies of all centrally symmetric s-concave measures with full-dimensional support exist?"
-- **Repository:** `probability/nagy-schutt-werner-dupin-ellipsoidal-density-levels-counterexample.md` answers the next question, Problem 8, negatively. The three notes `geometry/nagy-halfspace-depth-*` and `geometry/nagy-simplex-halfspace-depth-characterization.md` together answer Problem 12.
+- **Repository:** `probability/nagy-schutt-werner-dupin-ellipsoidal-density-levels-counterexample.md` answers the next question, Problem 8, negatively. The three notes `geometry/nagy-halfspace-depth-*` and `geometry/nagy-simplex-halfspace-depth-characterization.md` together answer the two concrete questions in Problem 12 (a finite expectation is not enough; the simplex is characterised).
 - **Missing piece (quoted):** "No claim concerns the separate s-concavity hypothesis of Problem 7." The survey credits Bobkov with existence for s ≥ −1, so the open range is s < −1.
 - **Lead.** Test densities g^{−β} with g convex and even and β between d and d+1, so that the measure is finite but has no first moment. The barycentre argument of Meyer and Reisner is then unavailable.
 - **First step.** Take d = 2 and look for a symmetric density of this type with a depth level curve whose envelope of cutting lines is not convex. Near mass 1/2 this becomes a condition on central sections.
 - **Chance:** medium, either way.
-- **Pre-check.** Two web searches and one Hexagon-restricted search: nothing. The database scripts found one recent related title, [arXiv:2610.26108](https://doi.org/10.48550/arxiv.2610.26108) (depth based on translates of a convex body); it was not read and should be checked first. Bobkov's 2010 paper could not be opened, so the range s ≥ −1 is taken from the survey.
+- **Pre-check.** Two web searches and one Hexagon-restricted search: nothing. Scripts: one recent neighbour, [arXiv:2610.26108](https://arxiv.org/abs/2610.26108), whose abstract concerns another notion of depth. Bobkov's 2010 paper could not be opened, so the range s ≥ −1 is taken from the survey.
 
 ### 6. Hayman–Lingham 7.54 (Rippon): coefficients of iterated exponentials
 
@@ -81,7 +81,7 @@
 - **Missing piece (quoted from Grünbaum's comments in the same file):** affirmative in the plane by Eggleston; "The higher-dimensional case seems still to be open; I conjecture that the answer is negative for all dimensions ≥ 3."
 - **Lead.** Look for a counterexample in R³ among bounded open polyhedral sets, where each member of the generated family is an intersection of translates of U and −U.
 - **First step.** Reformulate: for which U is no intersection of translates of ±U convex with interior points? Then try small neighbourhoods of a spatial curve or a graph. Obtain Eggleston's 1971 planar proof first.
-- **Chance:** low to medium. **Pre-check.** Web, Hexagon-restricted and the 21 citing works of Klee 1960: nothing. @@green@@
+- **Chance:** low to medium. **Pre-check.** Web, Hexagon-restricted and the 21 citing works of Klee 1960: nothing. Scripts: only loosely related titles.
 
 ### 8. Gardner, modified Problem 3.2 for projections of dimension k ≥ 3
 
@@ -90,7 +90,7 @@
 - **Missing piece:** isometries of determinant −1 and all k ≥ 3.
 - **Lead.** For k ≥ 3 any two small boundary patches are seen together by many k-planes, which should couple the pieces that Zhang reflects independently when k = 2.
 - **First step.** Decide whether Zhang's k = 2 construction ([arXiv:1711.10445](https://arxiv.org/abs/1711.10445)) can survive for n = 4, k = 3. Then try the smooth case with generic projections.
-- **Chance:** low to medium. **Pre-check.** Web: polytopes are known (Myroshnychenko–Ryabogin, arXiv:1611.09273), and nothing covers general bodies with k ≥ 3. Hexagon-restricted: only a planar-shadow preprint. @@gard32@@
+- **Chance:** low to medium. **Pre-check.** Web: polytopes are known (Myroshnychenko–Ryabogin, arXiv:1611.09273), and nothing covers general bodies with k ≥ 3. Hexagon-restricted: only a planar-shadow preprint. Scripts: the k = 2 papers, arXiv:1801.08987 (directly congruent projections in R⁵), and a November 2026 preprint on directly congruent planar shadows (Zenodo 24591325). None is stated for k ≥ 3 with reflections; read arXiv:1801.08987 first.
 
 ### 9. Bianchi–Gruber 1987, Conjecture 2: axially symmetric visual cones from one sphere
 
@@ -98,11 +98,11 @@
 - **Repository:** `geometry/bianchi-gruber-one-sphere-local-axial-cones.md` proves it for bodies close to a ball; `geometry/bianchi-gruber-distant-axial-visual-cones.md` proves it for viewpoints tending to infinity.
 - **Missing piece (quoted):** "This is not a claim … of a theorem for bodies far from the ball or for arbitrary surrounding surfaces."
 - **First step.** Prove the global statement for bodies of revolution, or run a continuation argument from the local theorem. Look for resonant radii, as in targets 1 and 2, when the body is allowed to be far from the sphere's centre.
-- **Chance:** low to medium. **Pre-check.** Web: only partial results (arXiv:2401.03983, 2603.29130). Hexagon-restricted: nothing. @@bg@@
+- **Chance:** low to medium. **Pre-check.** Web: only partial results (arXiv:2401.03983, 2603.29130). Hexagon-restricted: nothing. Scripts: arXiv:2603.29130 and other characterisations, none of this conjecture.
 
 ### 10. Maz'ya 2018, §3.7: best constant in a trace inequality with capacity
 
-- **Statement** ([Maz'ya's list, pp. 7–8](https://users.mai.liu.se/vlama82/pdf/Problems2018.pdf)): "Find the best value of c_n in (3.7)", where (3.7) is ∫_{∂B₁}|u|² dω ≤ (c_n/cap(F)) ∫_{B₁}|∇u|² dx for Lipschitz u vanishing on a closed set F, and the known value is c_n = 2(n−1)n v_n.
+- **Statement** ([Maz'ya's list, pp. 7–8](https://users.mai.liu.se/vlama82/pdf/Problems2018l_0312.pdf#page=7)): "Find the best value of c_n in (3.7)", where (3.7) is ∫_{∂B₁}|u|² dω ≤ (c_n/cap(F)) ∫_{B₁}|∇u|² dx for Lipschitz u vanishing on a closed set F, and the known value is c_n = 2(n−1)n v_n.
 - **Repository:** no note. About 38 notes treat other problems of this list.
 - **Lead.** For each F the best constant is the reciprocal of a mixed Steklov eigenvalue, so the problem is to minimise eigenvalue divided by capacity. Small sets F give a lower bound for c_n.
 - **First step.** Compute the ratio for spherical caps, concentric balls and boundary discs with n = 3, then guess the extremal family. **Chance:** low to medium.
@@ -114,7 +114,7 @@
 - **Repository:** Problems 2 and 21–23 have notes; 25 has none.
 - **Lead.** Combine 1 − T(t) = −A∫₀ᵗT(s)ds with the identity t·y = ∫₀ᵗT(s)y ds − A∫₀ᵗ∫₀ˢT(r)y dr ds. Not checked.
 - **First step.** Try a direct proof along these lines for an afternoon; otherwise test multiplication and nilpotent semigroups. **Chance:** high, but it may be a remark or folklore.
-- **Pre-check.** Web: Latushkin–Tomilov (Illinois J. Math.) prove the equivalence for evolution semigroups only, as far as the abstract shows. Hexagon/Zenodo-restricted: nothing. @@pos25@@
+- **Pre-check.** Web: Latushkin–Tomilov (Illinois J. Math.) prove the equivalence for evolution semigroups only, as far as the abstract shows. Hexagon/Zenodo-restricted: nothing. Scripts: nothing related.
 
 ### 12. Croft–Falconer–Guy G5: how much smaller than every shadow can a door be?
 
@@ -123,7 +123,7 @@
 - **Missing piece (quoted):** "The exact supremum is not asserted."
 - **Lead.** Both bounds come from short arguments. The lower one uses a two-parameter family of tetrahedra with a pure screw motion.
 - **First step.** Optimise numerically over tetrahedra and general screw motions, then sharpen the upper bound 3 for centrally symmetric doors. **Chance:** low for the exact value, medium for a better interval.
-- **Pre-check.** Web and Hexagon/Zenodo-restricted searches: only Rupert-type and fixed-simplex hole results.
+- **Pre-check.** Web, Hexagon/Zenodo-restricted searches and scripts: only Rupert-type and fixed-simplex hole results.
 
 ---
 
@@ -145,7 +145,7 @@
 | Croft–Falconer–Guy (about 40 notes) | A38 intersection and sum full; G5 existence; A24 partial ("the original Q₃ ≥ q₂² and the sharp ball-normalized exponent remain open") | G5 ratio; A38 self-sums |
 | Melzak 1965/1968 (17 notes) | 6, 7, 28, 35, 39 and others; 32 partial ("The exact arbitrary-n,m minimum remains open in this note.") | originals not readable |
 | Scottish Book | 45, 55, 56, 80, 102(b), 129, 130, 155, 160 noted | 128 ("No claim is made") |
-| Nagy–Schütt–Werner, arXiv:1809.10925 | 8 negative; 10 partial; 12 settled by three notes | 7 |
+| Nagy–Schütt–Werner, arXiv:1809.10925 | 8 negative; 10 partial; 12: its two concrete questions settled by three notes | 7 |
 | Buffière–Pournin, arXiv:2307.11366 | 6.1 full; 6.2 and 6.5 half-plane case | general case of 6.2 |
 | Burdzy's list; Evans–Pitman–Tang, arXiv:1506.02021 | exit directions on flat and smooth screens; ellipse coupling; span problem 3.6 full | general open domains; 3.8 and 3.11 |
 | Lyons–Pemantle–Peres | conductance, uniform sampling and flow dimension full; speed monotonicity only near regular trees | unrestricted leafless monotonicity |
@@ -156,7 +156,7 @@
 
 ## Listed, but not first choice
 
-- **Hayman–Lingham 7.57 (Vuorinen)**, [PDF p. 178](https://arxiv.org/pdf/1809.07200#page=178): is M(Δ(E,F)) ≤ M(Δ(E,F*)), with F* the reflection of F? "No progress" is recorded. It looks like a direct case of the known theorem that polarisation does not increase the capacity of a condenser (Dubinin; see the introduction of [arXiv:2205.08107](https://arxiv.org/abs/2205.08107)), together with modulus = capacity. Worth a one-page remark at most.
+- **Hayman–Lingham 7.57 (Vuorinen)**, [PDF p. 178](https://arxiv.org/pdf/1809.07200#page=178): is M(Δ(E,F)) ≤ M(Δ(E,F*)), with F* the reflection of F? "No progress" is recorded. It looks like a direct case of the known theorem that polarisation does not increase the capacity of a condenser (Wolontis, Dubinin; a planar version is Proposition 2.12 of Betsakos–Solynin–Vuorinen, [arXiv:2205.08107](https://arxiv.org/abs/2205.08107)), together with modulus = capacity. Worth a one-page remark at most.
 - **RYZ Question 13 (Gardner):** in R³, constant chords through a point and constant brightness: ball? No lead beyond the C² case.
 - **Miller, Problem 1 (Pondicherry, p. 274):** best subordinant hₙ for z ≺ p + zp′ + … + zⁿp⁽ⁿ⁾. Concrete; no lead found.
 - **Maz'ya Problem 62:** elliptic and heat operators are done; other constant-coefficient operators remain.
@@ -177,7 +177,7 @@ Most items below rest on preprints that were identified by title or abstract and
 - **Bezdek–Deza–Ye 3** on S² and S³ (Zenodo 25455354). **arXiv:2103.13182, Conjecture III** (Zenodo 25037004).
 - **Gardner's list**, settled or tentatively settled according to his update 3.0: 1.2, 2.12, 2.13, 3.3, 3.5, 3.7, 3.8, 6.2, 7.4, 8.1–8.3, 8.5, 8.8, 8.9(i), 9.3, C.1.
 - **Scottish Book** 19 (Ryabogin 2022) and 165 (Zenodo 25437883). **CFG A13**, first question (Zenodo 25467023).
-- **Nagy–Schütt–Werner 12:** answered by the notes in this repository.
+- **Nagy–Schütt–Werner 12:** its two concrete questions are answered by notes in this repository; the general description of all such measures is not.
 
 ## Could not open
 

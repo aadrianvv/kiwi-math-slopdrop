@@ -307,3 +307,36 @@ An independent AI referee rederived every step by hand and found **no gap**: the
    reproduce the stated results.
 5. **Priority.** No earlier determination found (OpenAlex, Crossref, zbMATH, arXiv, Zenodo, web). Not read:
    Lindenstrauss 1966, Davis 1953, Melzak 1959; Shephard 1964 seen on the publisher's page only.
+
+## Remarks added after the review of the referee's extension
+
+A second independent AI referee checked §3 of the first referee's report (the Fejér-kernel gluing) line by line and
+found **no gap** ([report](../kleek22-full-review/REPORT.md)). With it the theorem holds without exceptions:
+
+> **A^f(n,r) = ξ^{a,f}(n,r) = ⌈n(r+1)/(n+1)⌉ for all 2 ≤ n ≤ r.**
+
+This is the affine version only. It is not human peer review.
+
+1. **Lemma F** is correct: the partition of unity holds as affine functions on ℝ^D because the coefficient vectors
+   cancel; m = n is allowed (degree n−1 is the top frequency of the curve); n = 2 works; no type II₁ is needed.
+2. **Lemma 3 and case 4:** a finite pivot exists for every U satisfying (2) over K, including non-simple and degenerate
+   ones; α_x > 0, even infinitesimal, triggers case 3, so case 4 forces α_x = 0 and 2 ≤ m ≤ n; dim F_s = dim N_m =
+   d−m+1.
+3. **Gluing inequalities:** for two blocks of the same type the simplex inequality holds exactly and can be tight;
+   R = 2√(n−1)+2 works and does not depend on ε.
+4. **Coverage:** d − D = (k−2)n + 2 ≥ 2 for all k ≥ 2, n ≥ 2; §3 covers the whole case s = 0, k ≥ 2, which strictly
+   contains the exceptional set; the remaining cases are s ≥ 1 (type I only) and N = n+1 (trivial).
+5. **Wording omissions in §3 (not gaps):** ε < 1 − c_s·c_t is needed (Lemma 5 requires it); the order of choices is
+   charts, then θ, W, f, then c_s, then R, then ε, then g_s; Proposition 1 and Corollary 2 must be restated with
+   m ≤ n instead of n−1 (their proofs carry over unchanged).
+6. **Edits this file would need** (listed in §6 of the second report; not carried out here): replace parts (a), (b)
+   and (E) of the theorem by the single formula; change the type range to 2 ≤ m ≤ n; delete Lemma 4, §6, condition
+   (10), the proof of (b) and Claim G; insert Lemma F and rewrite Proposition 6 with W_m, f_m, N_m and the two ε
+   conditions.
+7. **Exact tests by the second referee (own code, rational arithmetic; samples only):** the full gluing passes for
+   n = 7 with 16 facets in dimension 14 (8 blocks of types II₂–II₇ and I; also 15 blocks for two seeds), for n = 8
+   (18 facets, d = 16) and n = 9 (30 facets, d = 27), and for n = 2 to 6; a negative control with ε too large fails;
+   2797 near-degenerate pivot configurations for n = 2 to 7 gave no failure. The coordinating session reran the
+   n = 7 test (all 896 cross inequalities exact; all 8 targets proper sections of one 14-polytope).
+8. **Not checked:** an explicit complete chart family (compactness gives none); Klee's paper itself in this second
+   review; no new priority search was made, so novelty remains provisional.
