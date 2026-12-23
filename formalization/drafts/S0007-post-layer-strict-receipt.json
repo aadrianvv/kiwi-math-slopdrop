@@ -1,0 +1,333 @@
+{
+  "check_argv": [
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Post-layer arbitrary graph switching lane: these components alone do not prove existence of a sealed corridor in every large maximizer.",
+  "modules": {
+    "CorridorSeal": {
+      "source_sha256": "76e98995cc74e5c78f4906279cd3d4a6dc2ac5425267becf1b939d3f68676ab6",
+      "olean_sha256": "ea30bfe57cfdb80a2ec09332ce4bd14e748b8c50f36f8a9c5815d8e1e8dbe646",
+      "olean_bytes": 165352,
+      "strict_log": "s7-postlayer-CorridorSeal-r2.log",
+      "declarations": {
+        "KiwiLean.S0007.corridorSeal_clique_and_cap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CorridorDegreeBudget": {
+      "source_sha256": "b06069c91202c1c116db5cca0e9ba00345099ed6f8ca6a77efb7cf686ad6529c",
+      "olean_sha256": "136b83e73beb954ccaeff5a3fc479212404fbec074b2a35e60e47eac034126cd",
+      "olean_bytes": 249176,
+      "strict_log": "s7-postlayer-CorridorDegreeBudget-r3.log",
+      "declarations": {
+        "KiwiLean.S0007.corridorResidual_degree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.corridor_residual_degree_budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CorridorGeometry": {
+      "source_sha256": "3464cdfaca6c52c7d9fcdc09d4313ded2166f2283d2c382158eefcb4ede1c6bf",
+      "olean_sha256": "78886dbdfbedf837c016f902742356e6f9be38c6f54d6efc7574a8787546b793",
+      "olean_bytes": 70720,
+      "strict_log": "s7-postlayer-CorridorGeometry-r1.log",
+      "declarations": {
+        "KiwiLean.S0007.shortest_neighborhood_card": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.cluster_corridor_attachments": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CorridorRelabel": {
+      "source_sha256": "b8645bdd8906aad8ac7eca30c31e141b5738cbce5f9586318cc3df5b14a17384",
+      "olean_sha256": "dfe5aa44520e33f1c78d911434189562ddb4538e57b44b45735bf798c9edb49e",
+      "olean_bytes": 78352,
+      "strict_log": "s7-postlayer-CorridorRelabel-r2.log",
+      "declarations": {
+        "KiwiLean.S0007.Electrical.randomTarget_equiv_conductance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.Electrical.randomTarget_graphIso": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "BridgeInsertion": {
+      "source_sha256": "2a0749ff4d5ddd631464071f8135dee605c2683a1652ac8b85867504969448b0",
+      "olean_sha256": "7f21bc67746b0b1cdcf9cac529220f958f336791f95470532dc451081647e404",
+      "olean_bytes": 435264,
+      "strict_log": "s7-postlayer-BridgeInsertion-r2.log",
+      "declarations": {
+        "KiwiLean.S0007.Electrical.insert_middle_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CorridorActualPartition": {
+      "source_sha256": "9418e49c5b2df1339af641b5df9b9eecf12c79bdeae0f5ab9c001c83c0e8fc6b",
+      "olean_sha256": "5fef1fb79ca72ad779126b38fd48b13c79613df53ea9d7c1a36581eb92d316bb",
+      "olean_bytes": 823984,
+      "strict_log": "s7-postlayer-CorridorActualPartition-r3.log",
+      "declarations": {
+        "KiwiLean.S0007.actual_extra_contacts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.actual_corridor_partition": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.actual_corridor_degree_budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.actual_spanning_duplicate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "GraphRealization": {
+      "source_sha256": "26fced70defbb40d266b5760f8fe91ae192907705f4ac736de1bbd84e4563e8b",
+      "olean_sha256": "6a2c653158e0740250b68016250e4f0aa05d7348166b041d1bc37cf31eba25e6",
+      "olean_bytes": 126736,
+      "strict_log": "s7-postlayer-GraphRealization-r2.log",
+      "declarations": {
+        "KiwiLean.S0007.Electrical.inserted_simple_realization": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CorridorClique": {
+      "source_sha256": "19274b97f8639dec4fb12d90f061fddc30e31b85e5426c37ceab85e5db0764e6",
+      "olean_sha256": "42a4f0638ce03fd320ddf4c7f77a43779735b682c04c6f451cd8b0f783c00a95",
+      "olean_bytes": 194936,
+      "strict_log": "s7-postlayer-CorridorClique-r2.log",
+      "declarations": {
+        "KiwiLean.S0007.Electrical.force_corridor_edge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "EmbeddedMass": {
+      "source_sha256": "d244d47cc2a122ff358423c3716a20897a2d8e834cc35d66ffc8f0a569717aa5",
+      "olean_sha256": "1a24d18b7266a3a96aa20ed694e15a2a139f1269a804fb71afae76c041c2512b",
+      "olean_bytes": 186056,
+      "strict_log": "s7-postlayer-EmbeddedMass-r1.log",
+      "declarations": {
+        "KiwiLean.S0007.Electrical.arbitrary_core_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CorridorCertificate": {
+      "source_sha256": "d449a9c09903b93267a6e0603d8f9fb54d511f4625595c2295cd7ed13a60ec74",
+      "olean_sha256": "79620412f5aa23ff4853f9aaaacce30f985f8da9837a5491df21760bc55fb2ed",
+      "olean_bytes": 319352,
+      "strict_log": "s7-postlayer-CorridorCertificate-r2.log",
+      "declarations": {
+        "KiwiLean.S0007.Electrical.exists_winning_simple_corridor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.Electrical.winning_corridor_replacement": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CorridorActualIsometry": {
+      "source_sha256": "f3c57cd171e7b3bd7536291fad169cf3db41694c7a2a9b18114a5d153eb0803d",
+      "olean_sha256": "9054f5032a81a977ff8443a3667b52a2ba3111bccb50ee1dfdeb4216ad54a197",
+      "olean_bytes": 1280984,
+      "strict_log": "s7-postlayer-CorridorActualIsometry-r4.log",
+      "declarations": {
+        "KiwiLean.S0007.actual_first_edge_finite_omissions": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.corridor_label_bijections": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.corridor_core_adjacencies": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.first_bridge_rebracket": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.corridor_joined_conductance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.actual_first_edge_retyping": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.actual_spanning_barbell_isomorphism": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.corridor_joined_standard_labels": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CorridorActualVolume": {
+      "source_sha256": "f8c0aa88e86a9f89090ac6957d7933870a40e6309534d19c20563861e3c638cf",
+      "olean_sha256": "9fae8f0f8ad39e6a8203e39ba238587268dee2fe0de50431810bf73c4921320c",
+      "olean_bytes": 336360,
+      "strict_log": "s7-postlayer-CorridorActualVolume-r2.log",
+      "declarations": {
+        "KiwiLean.S0007.actual_core_degree_volume": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.actual_electrical_volume_budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CorridorMaximizerSwitch": {
+      "source_sha256": "0e59c452f104a3348be69c9773aad772631870169e66f41f92c7a589592ff827",
+      "olean_sha256": "51801db27f89bd81c3a981e20ae6bc3e142af91e02440db0e6101c200ebdba5c",
+      "olean_bytes": 311440,
+      "strict_log": "s7-postlayer-CorridorMaximizerSwitch-r2.log",
+      "declarations": {
+        "KiwiLean.S0007.electrical_volume_equiv_conductance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.same_type_maximizer_bounds_equiv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.actual_maximizer_no_omissions": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CorridorDuplicateSwitch": {
+      "source_sha256": "ddf187bff6095d3b90d164207d5092e26b83050a9301341055fc396e102fdb0b",
+      "olean_sha256": "7f2f73f5b86ecfa3372d523f90b67c4d288ee00fa221eb59703bbe02b71de54e",
+      "olean_bytes": 428448,
+      "strict_log": "s7-postlayer-CorridorDuplicateSwitch-r2.log",
+      "declarations": {
+        "KiwiLean.S0007.add_unit_dominated_actual_pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.actual_maximizer_no_left_duplicate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.actual_maximizer_no_extra_attachment": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CorridorMarginArithmetic": {
+      "source_sha256": "21ae463b2e0c8388da7b04263715d36bf1c4a980ebc7f53513cf949b5389f70d",
+      "olean_sha256": "4b2b959503b86377a5d8b3ef4127653e06e2c5a073b74f5967c0ea1b167684a7",
+      "olean_bytes": 678832,
+      "strict_log": "s7-postlayer-CorridorMarginArithmetic-r1.log",
+      "declarations": {
+        "KiwiLean.S0007.corridor_margin_arithmetic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CorridorFinalMargins": {
+      "source_sha256": "7c537b2b8deeeeb6d59cdc75b7ad201dfa7947a7aa6df29d7160db5232e13e53",
+      "olean_sha256": "696af4befe6f69d6a0e1db6b09b52bdfec2b569100ac722443e385862726c663",
+      "olean_bytes": 698056,
+      "strict_log": "s7-postlayer-CorridorFinalMargins-r2.log",
+      "declarations": {
+        "KiwiLean.S0007.graph_two_K_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.S0007.actual_corridor_switch_margins": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "SealedExactShape": {
+      "source_sha256": "55edff2dd8eb1dba057195f23ec892601fe909360ab6341abcd5b4a59f445d29",
+      "olean_sha256": "7ec7911a722550d52909d600aa61d14cded512293d76c3744a4d3d26d0587300",
+      "olean_bytes": 214184,
+      "strict_log": "s7-postlayer-SealedExactShape-r2.log",
+      "declarations": {
+        "KiwiLean.S0007.sealed_corridor_spanning_bare": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  "module_count": 17,
+  "axiom_print_count": 37
+}
