@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 09bd310e7eaa418ce8a77bdac138a71a5048d272219e2796dcfc6a18a6834bcd
+object SHA256 2f657069d74c37aa3e0a49326d3d14051df19d7ee2b6373e31b07eedb273a78b
+'KiwiLean.S0012.spine_path_mass_telescopes' depends on axioms: [propext, Classical.choice, Quot.sound]

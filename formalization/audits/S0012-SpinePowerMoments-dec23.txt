@@ -1,0 +1,6 @@
+Strict exit 0.
+source SHA256 a846fff82fab9b3f726ffd05d0f3aafe0e89dc10e2dbb593e92d95f2e055dc3f
+object SHA256 ab481a985308fddf5761f261cbc9b41ad0a5b9a3e4a9e3f97baf73851cd2eec6
+'KiwiLean.S0012.spine_start_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.sideWeight_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.innovation_power_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
