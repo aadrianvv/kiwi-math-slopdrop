@@ -815,3 +815,7 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 ## S0012: Galton–Watson flow dimension
 
 [Both ranked scopes](S0012-SCOPE.md) are verified: the strictly positive intrinsic heavy-tailed witness on actual boundary measures, and the general finite-extra-power strict dimension-drop theorem. [Strict replay](replays/check-s0012.sh).
+
+## S0410: ternary pure-O interval counterexample (partial)
+
+[Both endpoints and exhaustive midpoint exclusion](S0410-SCOPE.md) are verified. The midpoint certificate covers all 341,055 ordered quartets in 231 kernel-checked chunks. The arbitrary-field level/type-four companion and lower-codimension interval properties remain outside the checked scope, so this is not a full ranked closure. Run `S0410_JOBS=2 ./replays/check-s0410.sh` for the strict cold replay.
