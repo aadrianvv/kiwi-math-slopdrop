@@ -29,6 +29,27 @@
       "object_sha256": "bf3f2e9119b6156f61c3fdc4df3bd479c369e1dea2e0fdc8452c1b15e90234e7",
       "log_sha256": "1f20724910ee756b980ed8081bffad2240e935658ed683fbde17966f7dff44fb",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_trigger_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataHostBoard",
+      "source_sha256": "8213bccf710daaa03a37e17d962f4521a68429f4d6bc963d97caef16ae7c1dc4",
+      "object_sha256": "6ae4149fc6273e4836a5b789c22399e40ec5ae78cd3654c70784780a0b534d06",
+      "log_sha256": "788454290fc1751e359b13fb4dcbb49c53aaec726ee6c0a36409983c81f639e7",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.adviceBounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.boardTemplateRead_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.boardTemplateRead_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.spliceWords_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPanelForms",
+      "source_sha256": "4a2f97e85bdf34ecd9a7c3857a4712a2d240a51bf9b183ee0d539bf266fd6a5b",
+      "object_sha256": "1adeddd09271ed04c30a7b80482ad824560b697ba86573a69e4852e618982024",
+      "log_sha256": "7d0f4fa182e870f67f90f0d676c748a4e48d9c8f986e9abe28d7f63fb8776d0a",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.freezeForm_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.freezeForm_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.physicalName_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAlphabet",
+      "source_sha256": "0e4e21b61b8a3a943c32b7befdec2d948543f604d693af08163c49dfdf1af1d2",
+      "object_sha256": "f93fc3e2c4ede3cd9ab417a01ffa0bfa0b6760cc192ce8ff584fded6cb5c9013",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
     }
   ]
 }
