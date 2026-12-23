@@ -260,6 +260,41 @@
       "object_sha256": "7d2b4c52efff7b7295f33ad1f46a54e4125219158a1f3a50dd0d58d9b9579a51",
       "log_sha256": "9dc605056c8cb600de49fdad79eef237210ccbce5cd454086a8e6a586b3b7a31",
       "audit": "'KiwiLean.R007.graphical_conditional_probability' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.conjugate_conditional_probability' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.comparison_conditional_probability' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/PairComparison",
+      "source_sha256": "98450ced0336ac58d2b3174d90bfe9c470456a7d6c7e12b61096f8824ef9bd13",
+      "object_sha256": "6c628d1a26ed389d34755155838a6c841ed0e20598a9e8a8c1fe35f47a639d2d",
+      "log_sha256": "6704d331f82b30a8e6c1b37cabf95c3cf44aac31e62f19b0ad1903da732191b7",
+      "audit": "'KiwiLean.R007.dominates_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.comparison_tie_correction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/PositiveScale",
+      "source_sha256": "376db54345297c80f129895647875e2252d7546c9a4469ee056356aa0273bd02",
+      "object_sha256": "a6a1b70c1b3940d7e172136371813bc20b028ca02e140247f75b38fc3b4b57b7",
+      "log_sha256": "b3f74cf2c7f8f6ec026b681157158a1332b1015a00e6a5023f520982feb54795",
+      "audit": "'KiwiLean.R007.sideRatio_contract' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.upper_side_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/SideModeLocation",
+      "source_sha256": "be92a2b51c80368b5c312cd4c046cd4b2ba5ee000b651d225c9125b11a059ca3",
+      "object_sha256": "b8107734767a85c6632897a1d9c09d0d110eb66b3f13797bf9747648beb788f2",
+      "log_sha256": "b28a8d64359992fdc786519c7722fc2bdf44f42e992dcd7069b44aa329e1134c",
+      "audit": "'KiwiLean.R007.mode_half_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.durfee_mode_location' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/SideLowerEnvelope",
+      "source_sha256": "44d777219239ca24d657f45211e93f54a65d306593443dec6c18ef98d9a9b7d2",
+      "object_sha256": "fc62eda5da2e1dcd42d06ced324c873d445625264d0c11a4c80212fd8006b189",
+      "log_sha256": "ded6352e82cc438d05d4c45505664548d140d1c1666011c1970e539a800bf930",
+      "audit": "'KiwiLean.R007.lower_side_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/SideGaussianTails",
+      "source_sha256": "587604e3b119f7a779236e39f35af242514e5c337a0048be4516cf70b93b1ebb",
+      "object_sha256": "022fe957882ab97f6c4fe92207cac03ce4142ba81836a9f636bae77200bb9da8",
+      "log_sha256": "e4c73ce6847d7d75479649aa01fb8283f9066419acf848ca69ce777dea97885f",
+      "audit": "'KiwiLean.R007.sideLaw_atom' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.side_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
