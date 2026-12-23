@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticSourcedPorts",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticSourcedPorts.lean",
+  "source_sha256": "c6bf36eb061f4fc79a0b182dd064d72a7cddb776214311b8c33ecb1cfdc5a99f",
+  "object_sha256": "977c332e7b151c07ee33febedd0e45b72b22d33202f2a4938bf7a6b46d2f0424",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticSourcedPorts\tc6bf36eb061f4fc79a0b182dd064d72a7cddb776214311b8c33ecb1cfdc5a99f\t977c332e7b151c07ee33febedd0e45b72b22d33202f2a4938bf7a6b46d2f0424\t4.593",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.kept_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.actual_sparse_ports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.kept_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.actual_sparse_ports' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
