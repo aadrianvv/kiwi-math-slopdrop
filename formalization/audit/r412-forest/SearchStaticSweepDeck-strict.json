@@ -1,0 +1,38 @@
+{
+  "module": "KiwiLean.R412.SearchStaticSweepDeck",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticSweepDeck.lean",
+  "source_sha256": "e6ef31afc2719db6cc6651f8fadd94c7a7a54ae89a563b5e3d06721e5469d8be",
+  "object_sha256": "7d703d0d873ba19cb063a1fcbd4668c13a0fbe5598537a7cf1dc87881dc591d5",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticSweepDeck\te6ef31afc2719db6cc6651f8fadd94c7a7a54ae89a563b5e3d06721e5469d8be\t7d703d0d873ba19cb063a1fcbd4668c13a0fbe5598537a7cf1dc87881dc591d5\t3.250",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bareCode_coin_capacity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bareCode_coin_registers",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bareCode_coin_register_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bareCode_coin_capacity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bareCode_coin_registers' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bareCode_coin_register_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

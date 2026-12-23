@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticMeasuredSolver",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticMeasuredSolver.lean",
+  "source_sha256": "376b98c1d14aa0938cd1255e0b95006ebfc2152ced95f14af0158caf74f0e788",
+  "object_sha256": "9d4880e700205a8e91bab2085f7562ac64a4009fcc39b55f4df3e312857614a2",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticMeasuredSolver\t376b98c1d14aa0938cd1255e0b95006ebfc2152ced95f14af0158caf74f0e788\t9d4880e700205a8e91bab2085f7562ac64a4009fcc39b55f4df3e312857614a2\t3.118",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bareCode_solver_dimensions",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bareCode_solver_dimensions' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
