@@ -1,12 +1,11 @@
-# R412 terminal measurement checkpoint (2026-12-23 09:26 UTC)
+# R412 terminal partial checkpoint
 
-Partial, no ranked completion badge. Exact native Lean source/object SHA-256 and elapsed seconds from strict replay. Includes exact original carrier display/order/render/verification invariance and actual sealed chart dictionary bound + exact width-scale work. Physical raw input and final all-field join still pending.
+Strict native checks, Lean 4.35.0 / mathlib 56a0058; exact source SHA-256 and object SHA-256 below. All are scoped supporting modules, NOT a full ranked closure.
 
-| Module | Source | Object | Seconds |
-|---|---|---|---|
-| SearchTerminalCarrierDisplay | a2eaa01bfbf4da85962dea0e86c7acd34ee3707cdcd653f6f7adda4aac539d2f | bb765165598f728ebd9c0e785bdd038a478ca6734d656e9653ad73b7f8a4b382 | 6.161 |
-| SearchTerminalCarrierLane | 2db09e705857756febb8e711f5a99835e051ab2bac190f5b3095b1b0957a2147 | fdf884bb075b56b03e7d60aa703164fda8a7837b8a9ef1be1094a8930e995c4c | 2.988 |
-| SearchTerminalCarrierRender | 8acd94f496637a7d3b3d3835386a2a7fa7bdb5b9b7e0e00b232391e676f02d22 | dcdfdfb5cc53fcef14faae972dead5593efb9ef9839cdd8633b436fa86570bc9 | 2.343 |
-| SearchTerminalCarrierEnd | dc40c379dab722c343fe3298e9c3b83b26b9bca2f0f16cc63274525acedf7a53 | 24f75005bf21a4eec833fdd4a4c03ab5e53e9bf19f0c8c3ae4a7c17ba340617b | 3.227 |
-| SearchTerminalFrozenChartCharges | 49a201917c6040f2dc6f47a9cbde3b69d46cb3829242e3aac2dc38f4573e23db | a2ec205ffc818be59f1fddc9b373d196aab55ee0d72aa92a192d07d295432c08 | 4.125 |
-| SearchTerminalOrderScaleCost | f6c44860038ccb1b1df00308f760701af563735a2131ba854bcdad979c68111e | 75a54b45f6a16e30feec330bd738091a7bc3d0a3d53681e4bb62bc91524bd363 | 5.038 |
+- `KiwiLean.R412.SearchTerminalCarrierTests | c247117feca5f9a505c6ad8eebd5cc22c08c862a0d9f832c57f4ee488745888a | 8ef6a43702654db0f5389af02441cac4a805f4dd554f82279a6203387c6c19ca | 16.741`
+- `KiwiLean.R412.SearchTerminalCarrierBlueprint | 62008d45574e7d17195968c507837d2a14b5f40189f3f743888945d4560766f6 | 5c7fdef0dd6bf34ab1d49dc2f94bbb8fb01b88b2504768b2b8b2dd9e9700015e | 4.219`
+- `KiwiLean.R412.SearchTerminalScriptRunBins | 48c7bd5a892c4fbf5b9b8295677715de52139745d256b8046f95a755ba0fe716 | 6e507e75605663de4879382a8e28b2af956f9989f8c8540c4e9787193e2a257c | 2.839`
+- `KiwiLean.R412.SearchTerminalScriptShareUniform | 2c02e738c930aef44bdbb50e21dccc7a490b1e4cee92c9b044698110968ea45c | 6cca041fcd466c6546bcb15610aa740d28f8b91943656d4b9769ea8f136c952a | 2.717`
+- `KiwiLean.R412.SearchTerminalScriptCandidateUniform | 33da81651c27b664e7819e284e2aaa192f3ebf6b195949ae1cb0a1d562b155ef | 1bfb7ea276ccafa2a773d29be2589cdfaf434302d80d2cabec1c0da0f7a7aa7b | 3.315`
+
+Actual arbitrary-carrier guard invariance and exact typed-name/ordinal transport, direct finite original bins, and uniform chart candidate and pair-sharing cost bounds. Full physical output integration and end-to-end complexity remain pending.
