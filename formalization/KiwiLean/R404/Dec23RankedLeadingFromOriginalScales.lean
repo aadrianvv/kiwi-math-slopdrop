@@ -47,5 +47,5 @@ theorem ranked_from_square_seed_and_below_length_words
   obtain ⟨joint,ref,rect,positive⟩:=profile_suppliers_from_small_four_window cp ηp one ep K1 win macros tails
   exact nearCritical_profile_with_derived_critical_tail joint ref rect positive
 
-#print axioms ranked_from_fixed_annulus_and_literal_arm_priors
+#print axioms ranked_from_square_seed_and_below_length_words
 end KiwiLean.R404.Triangular
