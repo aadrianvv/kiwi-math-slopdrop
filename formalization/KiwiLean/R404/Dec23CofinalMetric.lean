@@ -38,7 +38,7 @@ theorem common_limit_of_scalar_approximations {a b err:ℕ→ℝ} {y:ℝ}
   exact (dist_triangle (b n) L y).trans_lt (by
     have d:=dist_triangle L (a n) y
     rw [dist_comm L (a n)] at d
-    linarith only [A,B,close,hh,d])
+    linarith only [A,B,close,hh,d,ep])
 
 #print axioms scalar_limit_of_cofinal_approximations
 #print axioms common_limit_of_scalar_approximations

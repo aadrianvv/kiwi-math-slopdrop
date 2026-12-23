@@ -39,7 +39,6 @@ theorem MesoscopicMassLaw.average {x:ℝ} {h:ℕ} (T:MesoscopicMassLaw x h)
   dsimp only [leadingBand]
   rw [←e]
   field_simp [mp.ne',lp.ne']
-  <;> ring
 
 /-- One spatial Fisher bound, no limits of differences of any order: every
 moving choice of p with the same limiting tilt has the same point limit. -/
@@ -52,7 +51,7 @@ theorem leading_limit_at_argument {x:ℝ} (upper:UniformLocalUpper (|x|+1) 1 1)
   obtain ⟨B,hB,four⟩:=leading_band_error_uniform upper
   let err:=fun h:ℕ=>(B+1)/(h:ℝ)
   have zero:Tendsto err atTop (𝓝 0):=by
-    simpa only [err,div_eq_mul_inv,mul_zero] using (tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop).const_mul (B+1)
+    simpa only [err,Function.comp_apply,div_eq_mul_inv,mul_zero] using (((tendsto_inv_atTop_zero: Tendsto (fun r:ℝ=>r⁻¹) atTop (𝓝 0)).comp tendsto_natCast_atTop_atTop).const_mul (B+1))
   let a:=fun n:ℕ=>leadingAtom n (leadingBias n x)
   have anchor:Tendsto (fun n:ℕ=>leadingArgument n (leadingBias n x)) atTop (𝓝 x):=
     leadingArgument_of_moving_bias tendsto_id tendsto_const_nhds
@@ -62,11 +61,11 @@ theorem leading_limit_at_argument {x:ℝ} (upper:UniformLocalUpper (|x|+1) 1 1)
     have hr:0<(h:ℝ):=by exact_mod_cast hp
     have near:∀ᶠ n:ℕ in atTop,|leadingArgument (m n) (p n)|≤|x|+1:=
       (arg.abs.eventually (eventually_lt_nhds (lt_add_one |x|))).mono (fun _ z=>z.le)
-    filter_upwards [inf.eventually four,inf.eventually T.aperture,near,Metric.tendsto_nhds.mp (T.average inf arg) (1/(h:ℝ)) (one_div_pos.mpr hr)] with n local ⟨lp,wide⟩ small avg
+    filter_upwards [inf.eventually four,inf.eventually T.aperture,near,Metric.tendsto_nhds.mp (T.average inf arg) (1/(h:ℝ)) (one_div_pos.mpr hr)] with n rowBound ⟨lp,wide⟩ small avg
     let j:=m n
     let f:=leadingBand j (T.start j) (T.len j) (p n)
     have one:|f-leadingAtom j (p n)|≤B/(h:ℝ):=by
-      have U:=local (p n) small (T.start j) (T.len j) lp
+      have U:=rowBound (p n) small (T.start j) (T.len j) lp
       rw [mul_div_assoc] at U
       exact U.trans ((mul_le_mul_of_nonneg_left wide hB).trans_eq (by ring))
     change |leadingAtom j (p n)-T.intensity/T.width|≤(B+1)/(h:ℝ)

@@ -1,5 +1,5 @@
 import KiwiLean.R404.TriangularWeightedTupleCells
-import KiwiLean.R404.TriangularMultipointNormalizer
+import KiwiLean.R404.Dec23EuclideanCellCoordinates
 import KiwiLean.R404.TriangularVolumeMomentScale
 
 /-! R404 PROOF §3: the literal cluster-volume moment with the
