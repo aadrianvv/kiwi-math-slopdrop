@@ -850,8 +850,12 @@ them derives the **two interval-sum comparisons** of the manuscript's Lemma 3:
 log-concave whenever the drops of `R` are nonnegative and log-concave, running the two interval
 comparisons along the recursion (1).
 
-The unimodality theorem itself, the support formula of Lemma 3, the passage from the adjacent form to the
-manuscript's log-concavity inequality and the assembly of §4 are not formalized; see [the scope note](R229-SCOPE.md) and the [replay script](replays/check-r229.sh).
+[Lemma 3](KiwiLean/R229/Lemma3.lean) is complete: the truncated drops are nonnegative, positive exactly
+on their support `2k ≥ n_V`, `k ≤ n_V`, `k ≥ max_i V_i`, and log-concave
+(`D_V (x-1) D_V y ≤ D_V x D_V (y-1)` for `x ≤ y`) in every dimension.
+
+Inequality (4) of Lemma 4 (monotonicity of the ratio for nested boxes) and the assembly of §4 producing
+the unimodality theorem itself are not formalized; see [the scope note](R229-SCOPE.md) and the [replay script](replays/check-r229.sh).
 
 ## S0141: Lassak's simplex-cycle inequality
 

@@ -65,7 +65,18 @@ where `rank V k` counts the exponent vectors below `V` of total degree `k`.
   `F(k-a+1, k+1)` and `F_mul_S2` applies; in the expanding regime `2k ≤ n_R + 2a` they are bounded by
   `F(i+1,j-1)` and `F(i-1,j+1)` with `i = n_R+a-k`, `j = k`, and `F_mul_S1` applies.
 
-Replay: `bash replays/check-r229.sh` builds the five modules, re-elaborates them with
+`KiwiLean/R229/Support.lean` and `KiwiLean/R229/Lemma3.lean` — **Lemma 3, complete**:
+
+- `F_pos`: a nonnegative sequence has a positive interval sum exactly when one of its terms is positive;
+- **`D_pos_iff`**: `D_V k > 0` exactly when `2k ≥ n_V`, `k ≤ n_V` and `k` dominates every coordinate of
+  `V` (the unrolled form of `D_V k > 0 ↔ max{⌈n_V/2⌉, M_V} ≤ k ≤ n_V`), by induction on the number of
+  coordinates on the interval sum of (1), with `coord_le_nint`;
+- `lc_of_adjacent`: a nonnegative adjacent-log-concave sequence whose positivity set is an interval is
+  log-concave, by a cross-multiplied induction that cancels the positive middle term;
+- **`D_lc`**: the truncated drops satisfy `D_V (x-1) D_V y ≤ D_V x D_V (y-1)` for `x ≤ y`, in every
+  dimension, combining `D_adjacent_cons` with `D_pos_iff` and `lc_of_adjacent`.
+
+Replay: `bash replays/check-r229.sh` builds the seven modules, re-elaborates them with
 `-DwarningAsError=true --error=hasSorry`, and checks that every reported theorem depends only on
 `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -73,19 +84,12 @@ Replay: `bash replays/check-r229.sh` builds the five modules, re-elaborates them
 
 The unimodality theorem itself. The remaining obligations are exactly the manuscript's:
 
-1. **Lemma 3, support and log-concavity.** `D_V` is positive precisely on `[B_V, n_V]` with
-   `B_V = max{⌈n_V/2⌉, M_V}`, and satisfies the log-concavity inequality
-   `D_V (x-1) D_V y ≤ D_V x D_V (y-1)` for `x ≤ y`. The manuscript proves both by induction on the
-   number of coordinates, the second through the two-case interval-sum comparison
-   `F(i+1,j-1)F(i-1,j+1) ≤ F(i,j)²` and `F(i-1,j-1)F(i+1,j+1) ≤ F(i,j)²`. Both interval comparisons are
-   checked for an abstract nonnegative log-concave `f`, and so is the one-coordinate induction step
-   `D_adjacent_cons`. What remains is the support formula
-   `D_V k > 0 ↔ max{⌈n_V/2⌉, M_V} ≤ k ≤ n_V`, which supplies the absence of internal zeros needed to
-   pass from the adjacent form to the manuscript's form `D_V (x-1) D_V y ≤ D_V x D_V (y-1)` (`x ≤ y`),
-   and then the assembly of §4.
-2. **Lemma 4, inequality (4)**: monotonicity of the ratio `D_C k / D_A k`, which rests on the
-   log-concavity of item 1.
-3. **The assembly of §4**: with `S = p_A + p_B` and `h = S - p_C`, that `h` is strictly increasing,
-   then flat, then strictly decreasing, including the odd middle-degree case analysis.
+1. **Lemma 4, inequality (4)**: monotonicity of the ratio `D_C k / D_A k` for nested boxes, which the
+   manuscript derives from the log-concavity of the single-coordinate step. Not formalized.
+2. **The assembly of §4**: with `S = p_A + p_B` and `h = S - p_C`, that `h` is strictly increasing,
+   then flat, then strictly decreasing, including the odd middle-degree case analysis. Not formalized.
+
+Lemma 3 of the manuscript — nonnegativity, support and log-concavity of the truncated drops — and
+inequality (3) of Lemma 4 are complete. Nothing here is weakened: the statements are the manuscript's.
 
 No `sorry`, `admit` or added axiom appears in the checked files.
