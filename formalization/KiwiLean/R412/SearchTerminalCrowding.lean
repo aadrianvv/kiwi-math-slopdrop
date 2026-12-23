@@ -77,6 +77,7 @@ theorem crowdedSum_work (w : Fin n→Fraction×ℕ) (sh : Fin n→Bool×ℕ)
     exact P.1.2 _ (P.2 ▸ H)
   · change (tabulate f).2+(pathTotal r (List.finRange n)).2+3≤_
     rw [List.length_finRange] at B
+    rw [show K+L+3+3=K+L+6 by omega] at A
     unfold crowdedSumBill;omega
 
 def crowdedOne (w : Fin n→Fraction×ℕ) (sh : Fin n→Bool×ℕ) (limit : Fraction) : Bool×ℕ :=

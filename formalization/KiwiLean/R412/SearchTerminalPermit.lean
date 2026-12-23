@@ -9,6 +9,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 180000
 namespace KiwiLean.R412.BitWork
 open scoped Classical
+open Adaptive
 
 variable {n a : ℕ}
 
@@ -64,7 +65,7 @@ theorem terminalPermit_read (d : Fin n→Fin n→Fraction×ℕ) (w : Fin a→Fin
     (hd : ∀ x y,CertifiedTape (d x y).1) (hw : ∀ i x,CertifiedTape (w i x).1)
     (hr : ∀ i,CertifiedTape (width i).1) (hp : ∀ i f,CertifiedTape (price i f).1)
     (hC : CertifiedTape C) (hB : CertifiedTape B) (hL : CertifiedTape powL)
-    (hM : CertifiedTape M) (hk : CertifiedTape k) :
+    (_hM : CertifiedTape M) (_hk : CertifiedTape k) :
     (terminalPermit d w width edges price C B powL M k).1=true ↔
     1≤C.read ∧ 0<B.read ∧ (∀ x y,(d x y).1.read≤powL.read) ∧
     ∀ i,1≤(width i).1.read ∧ (∀ f,0≤(price i f).1.read) ∧
@@ -77,8 +78,15 @@ theorem terminalPermit_read (d : Fin n→Fin n→Fraction×ℕ) (w : Fin a→Fin
   have ucert := paidMul_cert (paidMul (paidMul (bitsOf 24,1) (M,1)) (C,1)) (k,1)
   unfold terminalPermit
   simp only [andBill_true,notBill_true,everyQ_true,List.mem_finRange,true_implies]
-  rw [paidLE_read ho hC,show (paidLE (B,1) (zeroTape,1)).1=false ↔ ¬B.read≤zeroTape.read by
-    rw [←not_iff_not (paidLE_read hB.1 hz)];simp]
+  rw [paidLE_read ho hC.1,show (paidLE (B,1) (zeroTape,1)).1=false ↔ ¬B.read≤zeroTape.read by
+    constructor
+    · intro h hp
+      have H := (paidLE_read (p:=(B,1)) (q:=(zeroTape,1)) hB.1 hz).mpr hp
+      simp [h] at H
+    · intro h
+      cases E:(paidLE (B,1) (zeroTape,1)).1 with
+      | false=>rfl
+      | true=>exact False.elim (h ((paidLE_read (p:=(B,1)) (q:=(zeroTape,1)) hB.1 hz).mp E))]
   simp only [bitsOf_read,zeroTape_ok.1,not_le,and_assoc]
   apply and_congr Iff.rfl
   apply and_congr Iff.rfl
@@ -88,11 +96,14 @@ theorem terminalPermit_read (d : Fin n→Fin n→Fraction×ℕ) (w : Fin a→Fin
   simp only [bitsOf_read]
   apply and_congr Iff.rfl
   apply and_congr (forall_congr' fun f=>paidLE_read hz (hp i f).1)
-  simp only [zeroTape_ok.1]
   apply and_congr (forall_congr' fun x=>and_congr (paidLE_read hz (hw i x).1) (paidLE_read (hw i x).1 hB.1))
   apply and_congr _ (by rw [terminalVerifyBalls_read d (w i) hd (hw i) (hr i) hB])
   refine forall_congr' fun x=>forall_congr' fun y=>?_ 
-  rw [paidLE_read (hd x y).1 (paidMul_cert ..).1]
+  let sh:=paidMul (paidMul (paidMul (paidMul (bitsOf 24,1) (M,1)) (C,1)) (k,1)) (width i)
+  have hs : CertifiedTape sh.1 := paidMul_cert ..
+  change (paidLE (d x y) (sh.1,1)).1=true ↔ _
+  rw [paidLE_read (p:=d x y) (q:=(sh.1,1)) (hd x y).1 hs.1]
+  dsimp only [sh]
   simp only [paidMul_read,bitsOf_read]
   ring_nf
 
@@ -118,7 +129,7 @@ def terminalPermitBill (n a e s W K : ℕ) :=
   let H:=3*qUnit U+15
   let G:=2*J+1+n*(T+3)+8
   let R:=J+(1+e*(J+3))+(1+n*(2*J+5))+(1+n*(T+3))+
-    terminalBallBill n s W K+H+K+qUnit U+30
+    (1+n*((1+n*(terminalJudgeBill n s W K+3))+3))+H+K+qUnit U+30
   H+G+(1+a*(R+3))+20
 
 
@@ -127,9 +138,9 @@ theorem terminalPermit_work (d : Fin n→Fin n→Fraction×ℕ) (w : Fin a→Fin
     (price : (i:Fin a)→Fin (edges i)→Fraction×ℕ)
     (C B powL M k : Fraction) (e s W K : ℕ) (hW : 6≤W)
     (hd : ∀ x y,CertifiedTape (d x y).1) (hw : ∀ i x,CertifiedTape (w i x).1)
-    (hr : ∀ i,CertifiedTape (width i).1) (hp : ∀ i f,CertifiedTape (price i f).1)
-    (hC : CertifiedTape C) (hB : CertifiedTape B) (hL : CertifiedTape powL)
-    (hM : CertifiedTape M) (hk : CertifiedTape k) (hs : ∀ i x,Short s (w i x).1.read)
+    (hr : ∀ i,CertifiedTape (width i).1) (_hp : ∀ i f,CertifiedTape (price i f).1)
+    (_hC : CertifiedTape C) (hB : CertifiedTape B) (_hL : CertifiedTape powL)
+    (_hM : CertifiedTape M) (_hk : CertifiedTape k) (hs : ∀ i x,Short s (w i x).1.read)
     (wd : ∀ x y,(d x y).1.width≤W) (ww : ∀ i x,(w i x).1.width≤W)
     (wr : ∀ i,(width i).1.width≤W) (wp : ∀ i f,(price i f).1.width≤W)
     (wC : C.width≤W) (wB : B.width≤W) (wL : powL.width≤W) (wM : M.width≤W) (wk : k.width≤W)
@@ -141,7 +152,7 @@ theorem terminalPermit_work (d : Fin n→Fin n→Fraction×ℕ) (w : Fin a→Fin
   let T:=1+n*(J+3)
   let H:=3*qUnit U+15
   let R:=J+(1+e*(J+3))+(1+n*(2*J+5))+(1+n*(T+3))+
-    terminalBallBill n s W K+H+K+qUnit U+30
+    (1+n*((1+n*(terminalJudgeBill n s W K+3))+3))+H+K+qUnit U+30
   let z : Fraction×ℕ := (zeroTape,1)
   let o : Fraction×ℕ := (bitsOf 1,1)
   let c : Fraction×ℕ := (C,1)
@@ -151,8 +162,8 @@ theorem terminalPermit_work (d : Fin n→Fin n→Fraction×ℕ) (w : Fin a→Fin
   let u:=paidMul q (k,1)
   have WU : W≤U := by dsimp [U];omega
   have wz : z.1.width≤W := by change zeroTape.width≤W;rw [zeroTape_ok.2.2];omega
-  have wo : o.1.width≤W := by exact (bitsOf_width (show Within 6 1 by decide)).trans hW
-  have w24 : (bitsOf 24).width≤W := (bitsOf_width (show Within 6 24 by decide)).trans hW
+  have wo : o.1.width≤W := by exact (bitsOf_width (show Within 6 1 by norm_num [Within])).trans hW
+  have w24 : (bitsOf 24).width≤W := (bitsOf_width (show Within 6 24 by norm_num [Within])).trans hW
   have P:=paidMul_limits (bitsOf 24,1) (M,1) W w24 wM
   have wp' : p.1.width≤3*W+1 := P.1
   have Q:=paidMul_limits p c (3*W+1) wp' (wC.trans (by omega))
@@ -164,9 +175,9 @@ theorem terminalPermit_work (d : Fin n→Fin n→Fraction×ℕ) (w : Fin a→Fin
   have qc := (paidMul_limits p c U (wp'.trans (by dsimp [U];omega)) (wC.trans WU)).2
   have uc := (paidMul_limits q (k,1) U (wq.trans (by dsimp [U];omega)) (wk.trans WU)).2
   have hU : u.2≤H := by
-    change p.2≤_ at pc
-    change q.2≤_ at qc
-    change u.2≤_ at uc
+    change p.2≤1+1+qUnit U+3 at pc
+    change q.2≤p.2+1+qUnit U+3 at qc
+    change u.2≤q.2+1+qUnit U+3 at uc
     dsimp [H];omega
   have pairBound (x y : Fraction×ℕ) (hx : x.1.width≤U) (hy : y.1.width≤U)
       (cx : x.2≤K+1) (cy : y.2≤1) : (paidLE x y).2≤J := by
@@ -182,7 +193,7 @@ theorem terminalPermit_work (d : Fin n→Fin n→Fraction×ℕ) (w : Fin a→Fin
   let names:=List.finRange a
   let diag:=everyQ (fun x=>everyQ (fun y=>paidLE (d x y) (powL,1)) verts) verts
   have diagRow (x : Fin n) : (everyQ (fun y=>paidLE (d x y) (powL,1)) verts).2≤T := by
-    have h:=(finiteQ_charge _ verts J (fun y _=>pairBound _ _ ((wd x y).trans WU) (wL.trans WU) ((cd x y).trans (by omega)) le_rfl)).1
+    have h:=(finiteQ_charge _ verts J (fun y _=>pairBound (d x y) (powL,1) ((wd x y).trans WU) (wL.trans WU) ((cd x y).trans (by omega)) le_rfl)).1
     simpa [verts,T] using h
   have diagCost : diag.2≤1+n*(T+3) := by
     simpa [diag,verts] using (finiteQ_charge _ verts T (fun x _=>diagRow x)).1
@@ -210,22 +221,32 @@ theorem terminalPermit_work (d : Fin n→Fin n→Fraction×ℕ) (w : Fin a→Fin
     have bb (x : Fin n) := pairBound' z (w i x) (wz.trans WU) ((ww i x).trans WU) (by rfl) ((cw i x).trans (by omega))
     have bt (x : Fin n) := pairBound (w i x) b ((ww i x).trans WU) (wB.trans WU) ((cw i x).trans (by omega)) (by rfl)
     have b₂ (x : Fin n) : (andBill (paidLE z (w i x)) (paidLE (w i x) b)).2≤2*J+2 := by
-      change (paidLE z (w i x)).2+(paidLE (w i x) b).2+2≤_;omega
+      change (paidLE z (w i x)).2+(paidLE (w i x) b).2+2≤_
+      have hb₁:=bb x;have hb₂:=bt x;omega
     have c₂ := (finiteQ_charge _ verts (2*J+2) (fun x _=>b₂ x)).1
     have h₃ (x : Fin n) : (everyQ (fun y=>paidLE (d x y) (sh.1,1)) verts).2≤T := by
-      have E := (finiteQ_charge _ verts J (fun y _=>pairBound _ _ ((wd x y).trans WU) wsh ((cd x y).trans (by omega)) le_rfl)).1
+      have E := (finiteQ_charge _ verts J (fun y _=>pairBound (d x y) (sh.1,1) ((wd x y).trans WU) wsh ((cd x y).trans (by omega)) le_rfl)).1
       simpa [verts,T] using E
     have c₃ := (finiteQ_charge _ verts T (fun x _=>h₃ x)).1
     have c₄ := terminalVerifyBalls_work d (w i) r.1 B s W K hd (hw i) (hr i) hB (hs i) wd (wr i) wB cd (cw i)
     change sh.2≤_ at csh
     have rc : r.2≤K:=cr i
-    simp only [row,andBill,verts,List.length_finRange] at *
+    change (paidLE o (width i)).2≤J at c₀
+    have E₂ : (everyQ (fun x=>andBill (paidLE z (w i x)) (paidLE (w i x) b)) verts).2≤1+n*(2*J+5) := by
+      simpa only [verts,List.length_finRange,show 2*J+2+3=2*J+5 by omega] using c₂
+    have E₃ : (everyQ (fun x=>everyQ (fun y=>paidLE (d x y) ((paidMul u (width i)).1,1)) verts) verts).2≤1+n*(T+3) := by
+      simpa only [verts,List.length_finRange] using c₃
+    change (terminalVerifyBalls d (w i) (width i).1 B).2≤1+n*((1+n*(terminalJudgeBill n s W K+3))+3) at c₄
+    change (paidMul u (width i)).2≤u.2+(width i).2+qUnit U+3 at csh
+    simp only [row,andBill]
     dsimp only [R]
+    have rCost:=cr i
+    simp only [andBill] at E₂
     omega
   have allRows := (finiteQ_charge row names R (fun i _=>rows i)).1
   change (andBill (andBill (paidLE o c) (notBill (paidLE b z))) (andBill diag (everyQ row names))).2+u.2+5≤_
   simp only [andBill,notBill] at *
-  rw [show names.length=a from List.length_finRange _] at allRows
+  rw [show names.length=a by simp [names]] at allRows
   dsimp only [terminalPermitBill]
   change _ ≤ H+(2*J+1+n*(T+3)+8)+(1+a*(R+3))+20
   omega
