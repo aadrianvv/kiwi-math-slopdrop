@@ -18,7 +18,7 @@ for path in "${paths[@]}"; do
 done
 sha256sum -c replays/s0512-source.sha256
 mkdir -p "$cold/KiwiLean/S0512"
-for module in Dual FiniteLaw General DualPointwise DualExpectation Regimes Mixing Law Reflect Construction Threshold Endpoints; do
+for module in Dual FiniteLaw General DualPointwise DualExpectation Regimes Mixing Law Reflect Construction Threshold Endpoints Unconstrained; do
   lean -j1 -DwarningAsError=true --error=hasSorry \
     -o "$cold/KiwiLean/S0512/$module.olean" "KiwiLean/S0512/$module.lean"
 done

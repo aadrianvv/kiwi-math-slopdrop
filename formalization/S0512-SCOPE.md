@@ -1,6 +1,6 @@
 # S0512 formalization scope
 
-Status: 🟡 verified dual algebra, nonlinear/affine/flat finite attaining laws, nonlinear and affine upper bounds, threshold ordering, both endpoints, reflection, and calibrated mixtures; the independent flat upper bound and exact fixed-prior supremum remain open.
+Status: 🟡 verified dual algebra, nonlinear/affine/flat finite attaining laws and upper bounds, threshold ordering, both endpoints, reflection, and calibrated mixtures; the literal fixed-prior supremum and general probability-space extension remain open.
 
 ## Checked statements
 
@@ -36,6 +36,8 @@ Under the stated positivity and denominator hypotheses, the module proves every 
 
 `KiwiLean/S0512/Threshold.lean` proves `0 < p₀ < P < 1/2` for `1/2 < d < 2/3` by a direct factored square-root inequality. It proves the threshold polynomial vanishes, derives the exact threshold dual coefficient, and shows the dual line passes through `(p₀,g(p₀))` and `(P,S)`. `dual_line_eq_affineG` identifies that line with the manuscript’s literal affine formula. `affineFiniteLaw` constructs the attaining mixture, while `calibrated_affine_upper` proves the matching bound for every finite calibrated law. Thus the complete affine regime is verified in both directions.
 
+`KiwiLean/S0512/Unconstrained.lean` proves the independent unconstrained upper bound `S` without citing Burdzy–Pal as a premise. For `e = 1-d` and `A = 1+e`, its explicit dual is `f = 1/A` on `[0,e]`, `f = 0` on `(e,d)`, and `f = -1/A` on `[d,1]`, with `a = c = S`. Global bounds `q(x) ≤ e/A` and `r(x) ≥ -e/A` handle non-discrepancy; on a discrepant low/high pair the two sides reduce exactly to `y-x ≥ d`. `calibrated_unconstrained_upper` therefore proves disagreement `≤ S` for every finite calibrated law. Together with `flatFiniteLaw`, this completes both directions of every flat range on finite laws.
+
 `KiwiLean/S0512/Endpoints.lean` proves both endpoint formulas on finite laws. At `d = 1`, positive-mass forecast-zero atoms force `B = 0` and forecast-one atoms force `B = 1`, so every unit-gap atom has mass zero; `disagreement_one_eq_zero` proves the upper bound and `oneFiniteLaw` supplies constant-forecast attaining laws. At `d = 1/2`, the special dual with `a = 2`, `c = 0`, and `q(x) = -1_{x ≥ 1/2}` proves disagreement at most `2π`; reflection strengthens this to `2 min(π,1-π)`. `halfBaseFiniteLaw` and `halfFiniteLaw` attain `2p` for every `0 ≤ p ≤ 1/2` by mixing `(B,B,1/2)` with the zero law.
 
 ## Reproducible verification
@@ -46,8 +48,8 @@ From `formalization` run:
 ./replays/check-s0512.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `Dual.lean`, `FiniteLaw.lean`, `General.lean`, `DualPointwise.lean`, `DualExpectation.lean`, `Regimes.lean`, `Mixing.lean`, `Law.lean`, `Reflect.lean`, `Construction.lean`, `Threshold.lean`, and `Endpoints.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 113 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script builds the pinned dependencies, checks source hashes, compiles `Dual.lean`, `FiniteLaw.lean`, `General.lean`, `DualPointwise.lean`, `DualExpectation.lean`, `Regimes.lean`, `Mixing.lean`, `Law.lean`, `Reflect.lean`, `Construction.lean`, `Threshold.lean`, `Endpoints.lean`, and `Unconstrained.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 123 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The independent unconstrained upper bound `S`, both directions of the complete fixed-prior formula in the flat ranges, and the literal supremum `F_d(p)` remain unformalized. The nonlinear upper bound and attaining law are proved on the feasible range, the complete affine regime and both endpoints are proved in both directions on finite laws, and all flat attaining laws are constructed, but these do not by themselves constitute the complete ranked theorem. Extension from arbitrary finite laws to the manuscript’s general probability spaces also remains outside the checked scope.
+The literal supremum `F_d(p)` remains unformalized. The nonlinear upper bound and attaining law are proved on the feasible range, and the complete affine, flat, and endpoint regimes are proved in both directions on finite laws, but these do not by themselves constitute the complete ranked theorem. Extension from arbitrary finite laws to the manuscript’s general probability spaces also remains outside the checked scope.

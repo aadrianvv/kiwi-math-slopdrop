@@ -9,6 +9,7 @@ import KiwiLean.S0512.Reflect
 import KiwiLean.S0512.Construction
 import KiwiLean.S0512.Threshold
 import KiwiLean.S0512.Endpoints
+import KiwiLean.S0512.Unconstrained
 
 #print axioms KiwiLean.S0512.one_sub_dualC_mul_denom
 #print axioms KiwiLean.S0512.capped_dual_identity
@@ -123,3 +124,13 @@ import KiwiLean.S0512.Endpoints
 #print axioms KiwiLean.S0512.halfBaseFiniteLaw
 #print axioms KiwiLean.S0512.halfFiniteLaw
 #print axioms KiwiLean.S0512.oneFiniteLaw
+#print axioms KiwiLean.S0512.unconstrainedQ_low
+#print axioms KiwiLean.S0512.unconstrainedQ_high
+#print axioms KiwiLean.S0512.unconstrainedR_low
+#print axioms KiwiLean.S0512.unconstrainedR_high
+#print axioms KiwiLean.S0512.unconstrainedQ_le
+#print axioms KiwiLean.S0512.neg_forecastE_div_le_unconstrainedR
+#print axioms KiwiLean.S0512.flatS_add_gap_div
+#print axioms KiwiLean.S0512.unconstrained_dual_false
+#print axioms KiwiLean.S0512.unconstrained_dual_true
+#print axioms KiwiLean.S0512.calibrated_unconstrained_upper
