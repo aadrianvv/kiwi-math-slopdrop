@@ -471,8 +471,237 @@ theorem sum_XI_le_fullSum (n q : ℕ) (hq : 2 ≤ q) (A : Finset (Fin n → Fin 
         (Finset.card_image_of_injOn hinj).symm
     _ ≤ (fullSum A I).card := Finset.card_le_card hsub
 
+
+/-- Chebyshev step: the rows with fewer than `|I| / (2q)` maximal digits are few. -/
+theorem bad_card_bound {m q : ℕ} (hq : 2 ≤ q) (A : Finset (Fin (m + 1 + 1) → Fin q))
+    (I : Finset (Fin (m + 1 + 1))) (hI : 0 < I.card) :
+    ((A.filter (fun a => 2 * q * XI I a < I.card)).card : ℝ) * (I.card : ℝ)
+      ≤ 4 * (q : ℝ) ^ (m + 1 + 1) * (q : ℝ) := by
+  have hq0 : (0 : ℝ) < (q : ℝ) := by
+    have hq' : (0 : ℕ) < q := by omega
+    exact_mod_cast hq'
+  have hIc : (0 : ℝ) < (I.card : ℝ) := by exact_mod_cast hI
+  set Ic : ℝ := (I.card : ℝ) with hIcdef
+  set μ : ℝ := Ic / (q : ℝ) with hμdef
+  have hμ : 0 < μ := div_pos hIc hq0
+  set bad : Finset (Fin (m + 1 + 1) → Fin q)
+    := A.filter (fun a => 2 * q * XI I a < I.card) with hbad
+  have h1 : ∀ a ∈ bad, (μ / 2) ^ 2 ≤ ((XI I a : ℝ) - μ) ^ 2 := by
+    intro a ha
+    simp only [hbad, Finset.mem_filter] at ha
+    have hlt : 2 * (q : ℝ) * (XI I a : ℝ) < Ic := by
+      have hcast : ((2 * q * XI I a : ℕ) : ℝ) < (I.card : ℝ) := by exact_mod_cast ha.2
+      push_cast at hcast
+      linarith
+    have hx : (XI I a : ℝ) < μ / 2 := by
+      have h2 : (XI I a : ℝ) * (2 * (q : ℝ)) < Ic := by nlinarith [hlt]
+      have h3 : (0 : ℝ) < 2 * (q : ℝ) := by positivity
+      have h4 := (lt_div_iff₀ h3).mpr h2
+      have heq : Ic / (2 * (q : ℝ)) = μ / 2 := by
+        rw [hμdef, div_div, mul_comm]
+      rwa [heq] at h4
+    have hsq : ((XI I a : ℝ) - μ) ^ 2 = (μ - (XI I a : ℝ)) ^ 2 := by ring
+    rw [hsq]
+    have hf1 : 0 ≤ μ / 2 - (XI I a : ℝ) := by linarith
+    have hf2 : 0 ≤ 3 * μ / 2 - (XI I a : ℝ) := by linarith
+    nlinarith [mul_nonneg hf1 hf2]
+  have h2 : ((bad.card : ℕ) : ℝ) * (μ / 2) ^ 2
+      ≤ ∑ a ∈ bad, ((XI I a : ℝ) - μ) ^ 2 := by
+    have h := Finset.sum_le_sum h1
+    simpa only [Finset.sum_const, nsmul_eq_mul] using h
+  have h3 : (∑ a ∈ bad, ((XI I a : ℝ) - μ) ^ 2)
+      ≤ ∑ a : Fin (m + 1 + 1) → Fin q, ((XI I a : ℝ) - μ) ^ 2 := by
+    refine Finset.sum_le_sum_of_subset_of_nonneg ?_ (fun x _ _ => sq_nonneg _)
+    rw [hbad]
+    exact Finset.subset_univ _
+  have h4 : (∑ a : Fin (m + 1 + 1) → Fin q, ((XI I a : ℝ) - μ) ^ 2)
+      ≤ μ * (q : ℝ) ^ (m + 1 + 1) := by
+    simpa [hμdef] using variance_bound m q hq I
+  have hmain : ((bad.card : ℕ) : ℝ) * (μ / 2) ^ 2 ≤ μ * (q : ℝ) ^ (m + 1 + 1) :=
+    le_trans h2 (le_trans h3 h4)
+  have hstep : ((bad.card : ℕ) : ℝ) * μ ≤ 4 * (q : ℝ) ^ (m + 1 + 1) := by
+    nlinarith [hmain, hμ, Nat.cast_nonneg (α := ℝ) bad.card]
+  have hfinal := mul_le_mul_of_nonneg_right hstep (le_of_lt hq0)
+  rw [mul_assoc, hμdef, div_mul_cancel₀ Ic (ne_of_gt hq0)] at hfinal
+  exact hfinal
+
+
+/-- The rows with many maximal digits alone already force a large full sumset. -/
+theorem good_lower {m q : ℕ} (hq : 2 ≤ q) (A : Finset (Fin (m + 1 + 1) → Fin q))
+    (I : Finset (Fin (m + 1 + 1))) :
+    ((A.card : ℝ) - ((A.filter (fun a => 2 * q * XI I a < I.card)).card : ℝ))
+        * ((I.card : ℝ) / (q : ℝ) / 2)
+      ≤ ((fullSum A I).card : ℝ) := by
+  classical
+  have hq0 : (0 : ℝ) < (q : ℝ) := by
+    have hq' : (0 : ℕ) < q := by omega
+    exact_mod_cast hq'
+  set bad : Finset (Fin (m + 1 + 1) → Fin q)
+    := A.filter (fun a => 2 * q * XI I a < I.card) with hbad
+  set μ : ℝ := (I.card : ℝ) / (q : ℝ) with hμdef
+  have hlow : ((A \ bad).card : ℝ) * (μ / 2) ≤ ∑ a ∈ A \ bad, (XI I a : ℝ) := by
+    have h1 : ∀ a ∈ A \ bad, μ / 2 ≤ (XI I a : ℝ) := by
+      intro a ha
+      obtain ⟨haA, hnot⟩ := Finset.mem_sdiff.mp ha
+      have hp : ¬ (2 * q * XI I a < I.card) := fun hlt =>
+        hnot (Finset.mem_filter.mpr ⟨haA, hlt⟩)
+      have hge : (I.card : ℝ) ≤ 2 * (q : ℝ) * (XI I a : ℝ) := by
+        have hnat : I.card ≤ 2 * q * XI I a := by omega
+        have hcast : ((I.card : ℕ) : ℝ) ≤ ((2 * q * XI I a : ℕ) : ℝ) := by exact_mod_cast hnat
+        push_cast at hcast
+        linarith
+      rw [hμdef, div_div, div_le_iff₀ (by positivity)]
+      nlinarith [hge]
+    have hsum := Finset.sum_le_sum h1
+    simpa only [Finset.sum_const, nsmul_eq_mul] using hsum
+  have hmono : (∑ a ∈ A \ bad, (XI I a : ℝ)) ≤ ∑ a ∈ A, (XI I a : ℝ) := by
+    refine Finset.sum_le_sum_of_subset_of_nonneg Finset.sdiff_subset (fun x _ _ => ?_)
+    exact Nat.cast_nonneg (XI I x)
+  have hcast : (∑ a ∈ A, (XI I a : ℝ)) ≤ ((fullSum A I).card : ℝ) := by
+    have h := sum_XI_le_fullSum (m + 1 + 1) q hq A I
+    exact_mod_cast h
+  have hsub : bad ⊆ A := by rw [hbad]; exact Finset.filter_subset _ A
+  have hcard : ((A \ bad).card : ℝ) = (A.card : ℝ) - (bad.card : ℝ) := by
+    have hle : bad.card ≤ A.card := Finset.card_le_card hsub
+    rw [Finset.card_sdiff, Finset.inter_eq_left.mpr hsub, Nat.cast_sub hle]
+  rw [← hcard]
+  exact le_trans hlow (le_trans hmono hcast)
+
+/-- **The ranked minimax lower bound.** For a digit box of side `q` in dimension `m + 2`, a set
+`A` of rows of relative size at least `c` and a coordinate set `I` of relative size at least `c`,
+the full sumset of `A` with the basis vectors indexed by `I` has size at least
+`(c^3/32) (1 + n/q) q^n` with `n = m + 2`. -/
+theorem lower_bound {m q : ℕ} (hq : 2 ≤ q) {c : ℝ} (hc0 : 0 < c) (hc1 : c ≤ 1)
+    (A : Finset (Fin (m + 1 + 1) → Fin q)) (I : Finset (Fin (m + 1 + 1)))
+    (hA : c * (q : ℝ) ^ (m + 1 + 1) ≤ (A.card : ℝ))
+    (hI : c * ((m + 1 + 1 : ℕ) : ℝ) ≤ (I.card : ℝ)) :
+    (c ^ 3 / 32) * (1 + ((m + 1 + 1 : ℕ) : ℝ) / (q : ℝ)) * (q : ℝ) ^ (m + 1 + 1)
+      ≤ ((fullSum A I).card : ℝ) := by
+  classical
+  have hq0 : (0 : ℝ) < (q : ℝ) := by
+    have hq' : (0 : ℕ) < q := by omega
+    exact_mod_cast hq'
+  set N : ℝ := ((m + 1 + 1 : ℕ) : ℝ) with hN
+  have hN1 : (1 : ℝ) ≤ N := by
+    rw [hN]
+    have h : (1 : ℕ) ≤ m + 1 + 1 := by omega
+    exact_mod_cast h
+  set QN : ℝ := (q : ℝ) ^ (m + 1 + 1) with hQN
+  have hQNpos : 0 < QN := by rw [hQN]; positivity
+  set Ic : ℝ := (I.card : ℝ) with hIc
+  set Ac : ℝ := (A.card : ℝ) with hAc
+  set μ : ℝ := Ic / (q : ℝ) with hμ
+  have hIcN : Ic ≤ N := by
+    rw [hIc, hN]
+    have h : I.card ≤ m + 1 + 1 := by simpa using Finset.card_le_univ I
+    exact_mod_cast h
+  have hAcQ : Ac ≤ QN := by
+    rw [hAc, hQN]
+    have h : A.card ≤ q ^ (m + 1 + 1) := by simpa using Finset.card_le_univ A
+    exact_mod_cast h
+  have hIcpos : 0 < Ic := by
+    have h2 : (0 : ℝ) < Ic := by
+      rw [hIc]
+      have : (0 : ℝ) < (0 : ℝ) + c * N := by nlinarith [hc0, hN1]
+      linarith
+    exact h2
+  have hIpos : 0 < I.card := by
+    have h2 : (0 : ℝ) < (I.card : ℝ) := by rw [← hIc]; exact hIcpos
+    exact_mod_cast h2
+  have hμpos : 0 < μ := by rw [hμ]; exact div_pos hIcpos hq0
+  have hlow := good_lower (m := m) (q := q) hq A I
+  have hbad := bad_card_bound (m := m) (q := q) hq A I hIpos
+  have hcast : Ac ≤ ((fullSum A I).card : ℝ) := by
+    rw [hAc]
+    have h := card_le_fullSum A I (Finset.card_pos.mp hIpos)
+    exact_mod_cast h
+  have hAc' : c * QN ≤ Ac := by rw [hQN, hAc]; exact hA
+  have hμc : c * N / (q : ℝ) ≤ μ := by
+    rw [hμ, div_le_iff₀ hq0]
+    rw [div_mul_cancel₀ _ (ne_of_gt hq0)]
+    exact hI
+  by_cases hcase : 8 ≤ c * μ
+  · have hIc8 : 8 * (q : ℝ) ≤ c * Ic := by
+      have h1 : 8 * (q : ℝ) ≤ c * Ic / (q : ℝ) * (q : ℝ) := by
+        have h2 : c * Ic / (q : ℝ) = c * μ := by rw [hμ]; ring
+        rw [h2]
+        exact mul_le_mul_of_nonneg_right hcase (le_of_lt hq0)
+      rwa [div_mul_cancel₀ _ (ne_of_gt hq0)] at h1
+    have hqle : (q : ℝ) ≤ N := by nlinarith [hIc8, hIcN, hc1, hq0, hIcpos]
+    have hbadle : ((A.filter (fun a => 2 * q * XI I a < I.card)).card : ℝ) ≤ c * QN / 2 := by
+      have h1 : ((A.filter (fun a => 2 * q * XI I a < I.card)).card : ℝ) * Ic
+          ≤ 4 * QN * (q : ℝ) := by
+        have hb := hbad
+        rw [← hIc, ← hQN] at hb
+        exact hb
+      nlinarith [h1, hIc8, hIcpos, hq0, hQNpos, hc0, hc1, hqle]
+    have hkey : c ^ 3 / 32 * (1 + N / (q : ℝ)) ≤ c ^ 2 * N / (4 * (q : ℝ)) := by
+      rw [← sub_nonneg]
+      have hexp : c ^ 2 * N / (4 * (q : ℝ)) - c ^ 3 / 32 * (1 + N / (q : ℝ))
+          = (c ^ 2 * (8 * N - c * ((q : ℝ) + N))) / (32 * (q : ℝ)) := by
+        field_simp
+        ring
+      rw [hexp]
+      have h1 : c * ((q : ℝ) + N) ≤ 8 * N := by
+        have h2 := mul_le_mul_of_nonneg_right hc1 (le_of_lt hq0)
+        nlinarith [h2, hqle, hc1, hc0, hN1]
+      have hnum : 0 ≤ 8 * N - c * ((q : ℝ) + N) := by linarith
+      positivity
+    have hscalar : (c ^ 3 / 32) * (1 + N / (q : ℝ)) * QN
+        ≤ (c ^ 2 * N / (4 * (q : ℝ))) * QN := by
+      have h := mul_le_mul_of_nonneg_right hkey (le_of_lt hQNpos)
+      linarith
+    have hmid : (c ^ 2 * N / (4 * (q : ℝ))) * QN ≤ (c * QN / 2) * (μ / 2) := by
+      have h2 : c * N / (q : ℝ) ≤ μ := hμc
+      have h3 : c * (c * N / (q : ℝ)) / 4 ≤ c * μ / 4 := by nlinarith [h2, hc0]
+      have h4 : (c ^ 2 * N / (4 * (q : ℝ))) = c * (c * N / (q : ℝ)) / 4 := by
+        field_simp
+      have h5 : (c * μ / 4) * QN = (c * QN / 2) * (μ / 2) := by ring
+      rw [h4, ← h5]
+      exact mul_le_mul_of_nonneg_right h3 (le_of_lt hQNpos)
+    have hstep : (c * QN / 2) * (μ / 2) ≤ ((fullSum A I).card : ℝ) := by
+      have h1 : c * QN / 2
+          ≤ Ac - ((A.filter (fun a => 2 * q * XI I a < I.card)).card : ℝ) := by linarith
+      have h2 : 0 ≤ μ / 2 := by linarith
+      calc (c * QN / 2) * (μ / 2)
+          ≤ (Ac - ((A.filter (fun a => 2 * q * XI I a < I.card)).card : ℝ)) * (μ / 2) := by
+            nlinarith [h1, h2]
+        _ ≤ ((fullSum A I).card : ℝ) := hlow
+    linarith [hscalar, hmid, hstep]
+  · have hcase' : c * μ < 8 := not_le.mp hcase
+    have h2 : c * Ic < 8 * (q : ℝ) := by
+      have h1 : c * Ic / (q : ℝ) = c * μ := by rw [hμ]; ring
+      have h2' : c * Ic / (q : ℝ) < 8 := by rw [h1]; exact hcase'
+      have h3 := mul_lt_mul_of_pos_right h2' hq0
+      rwa [div_mul_cancel₀ _ (ne_of_gt hq0)] at h3
+    have h3 : c * N ≤ Ic := hI
+    have h4 : c ^ 2 * N ≤ 8 * (q : ℝ) := by
+      have h4a : c * (c * N) ≤ c * Ic := mul_le_mul_of_nonneg_left h3 (le_of_lt hc0)
+      have h4b : c ^ 2 * N = c * (c * N) := by ring
+      linarith
+    have h5 : c ^ 2 * (q : ℝ) ≤ (q : ℝ) := by
+      have hc2 : c ^ 2 ≤ 1 := by nlinarith [hc1, hc0]
+      calc c ^ 2 * (q : ℝ) ≤ 1 * (q : ℝ) := mul_le_mul_of_nonneg_right hc2 (le_of_lt hq0)
+        _ = (q : ℝ) := one_mul _
+    have h6 : c ^ 2 * ((q : ℝ) + N) ≤ 32 * (q : ℝ) := by
+      have h7 : c ^ 2 * ((q : ℝ) + N) = c ^ 2 * (q : ℝ) + c ^ 2 * N := by ring
+      rw [h7]
+      linarith
+    have hkey : c ^ 3 / 32 * (1 + N / (q : ℝ)) ≤ c := by
+      rw [← sub_nonneg]
+      have hexp : c - c ^ 3 / 32 * (1 + N / (q : ℝ))
+          = (c * (32 * (q : ℝ) - c ^ 2 * ((q : ℝ) + N))) / (32 * (q : ℝ)) := by
+        field_simp
+      rw [hexp]
+      have hnum : 0 ≤ 32 * (q : ℝ) - c ^ 2 * ((q : ℝ) + N) := by linarith
+      positivity
+    have hxf : (c ^ 3 / 32) * (1 + N / (q : ℝ)) * QN ≤ c * QN := by
+      have h := mul_le_mul_of_nonneg_right hkey (le_of_lt hQNpos)
+      linarith
+    linarith [hxf, hAc', hcast]
+
 end KiwiLean.S0369
 
-#print axioms KiwiLean.S0369.addE_injective
-#print axioms KiwiLean.S0369.card_le_fullSum
-#print axioms KiwiLean.S0369.sum_XI_le_fullSum
+#print axioms KiwiLean.S0369.bad_card_bound
+#print axioms KiwiLean.S0369.good_lower
+#print axioms KiwiLean.S0369.lower_bound
