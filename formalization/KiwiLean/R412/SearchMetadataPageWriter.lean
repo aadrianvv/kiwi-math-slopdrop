@@ -1,0 +1,81 @@
+import KiwiLean.R412.SearchMetadataExpectedPage
+import KiwiLean.R412.SearchMetadataPayloadCore
+/-! Bind an actual metered width input and erase the dependent source
+witnesses from the emitted record. The final package contains no input
+graph `G`, truth oracle, or successful embedding. Its two underlying
+finite key *types* only track static Lean indexing of stored names. -/
+set_option autoImplicit false
+set_option synthInstance.maxSize 8192
+set_option maxHeartbeats 650000
+open scoped Classical
+noncomputable section
+namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter
+open Adaptive Markers Stretch.Cone.Run Stretch Spread BitWork ForestMeter
+variable {h n k:ℕ} {V E:Type} [Fintype V] [Fintype E] (H:Diagram V E)
+namespace PriceCase
+variable (a:PriceCase h k) (scr:a.z.2.key.Script)
+def payloadAtWidth (width:ℕ) (eq:width=a.d) : Option (a.Payload H scr)×ℕ :=
+  let cap: a.w.GroundCaps a.q width:=eq.symm ▸ a.caps
+  let cache:=a.w.groundCache a.q width cap
+  let obs:=fetchTile H (⟨a.z.2.key,scr⟩:ShelfKey h) (Fintype.card (ShelfKey h)+width+3)
+  match obs.1 with
+  | none=>(none,obs.2+3)
+  | some t=>
+    let core:=snapshot a.rows a.o a.z a.w a.t a.base a.colour width cap t.place scr a.hits
+    let hd:=readHeaders h a.z.2.key.level.val a.z.1.val cache.points.1 cache.labels.1
+    let img:Snapshot a.z.2.key a.w.Label a.w.Column t.place scr a.n:=
+      core.1.withHostCells t.forms t.sockets t.rules
+    (some ⟨t,img,hd.1,by apply Snapshot.hostKeys;subst width;exact snapshot_keys a.rows a.o a.z a.w a.t a.base a.colour a.d a.caps t.place scr a.hits⟩,obs.2+(core.2+hd.2+6)+5)
+theorem payloadAtWidth_eq (width:ℕ) (eq:width=a.d):
+    a.payloadAtWidth H scr width eq=a.payloadFor H scr := by
+  subst width
+  unfold payloadAtWidth payloadFor
+  simp only [keyTariff]
+  cases hx:(fetchTile H (⟨a.z.2.key,scr⟩:ShelfKey h) (Fintype.card (ShelfKey h)+a.d+3)).1 <;> rfl
+variable (host:(∃p,placementBook H a.z.2.key=some p) ∧ Nonempty a.z.2.key.Cells)
+    (width:ℕ) (eq:width=a.d)
+include host in
+theorem payloadAtWidth_some : (a.payloadAtWidth H scr width eq).1.isSome := by
+  obtain ⟨p,hp⟩:=host.1
+  obtain ⟨v,hv,_,_,_⟩:=a.payloadFor_present H scr p hp
+  rw [a.payloadAtWidth_eq H scr width eq,hv];rfl
+def put : PageMeta H a.z scr×ℕ :=
+  let q:=a.payloadAtWidth H scr width eq
+  let v:=q.1.get (a.payloadAtWidth_some H scr host width eq)
+  (⟨a.w.Label,a.w.Column,v.tile,v.img,v.head,v.keys,a.o⟩,q.2+width+4)
+theorem put_origin : (a.put H scr host width eq).1.origin=a.o:=rfl
+theorem put_page_eq (p:Placement H a.z.2.key) (hp:placementBook H a.z.2.key=some p):
+    (a.put H scr host width eq).1=a.expectedPage H scr p := by
+  let t:=freezeTile H (⟨a.z.2.key,scr⟩:ShelfKey h) p
+  let r:=a.withTile H scr t
+  have B:(a.payloadAtWidth H scr width eq).1=some r.1:=by
+    rw [a.payloadAtWidth_eq H scr width eq]
+    simp only [payloadFor,fetchTile_at H (⟨a.z.2.key,scr⟩:ShelfKey h) p hp];rfl
+  have J:(a.payloadAtWidth H scr width eq).1.get (a.payloadAtWidth_some H scr host width eq)=r.1:=by simp [B]
+  dsimp only [put]
+  rw [J]
+  rfl
+#print axioms put_page_eq
+theorem put_reads (p:Placement H a.z.2.key) (hp:placementBook H a.z.2.key=some p) :
+    let v:=(a.put H scr host width eq).1
+    v.I=a.w.Label ∧ v.C=a.w.Column ∧ v.tile=freezeTile H ⟨a.z.2.key,scr⟩ p ∧
+      v.head=a.preflightHead.1 ∧ HEq v.img (a.currentImage p scr).1 := by
+  dsimp only
+  rw [a.put_page_eq H scr host width eq p hp]
+  exact ⟨rfl,rfl,rfl,rfl,HEq.rfl⟩
+theorem put_clock_inputs (p:Placement H a.z.2.key) (hp:placementBook H a.z.2.key=some p):
+    let v:=(a.put H scr host width eq).1
+    v.img.points.length=a.m ∧ v.head=a.preflightHead.1 := by
+  let t:=freezeTile H (⟨a.z.2.key,scr⟩:ShelfKey h) p
+  let r:=a.withTile H scr t
+  have B:(a.payloadAtWidth H scr width eq).1=some r.1:=by
+    rw [a.payloadAtWidth_eq H scr width eq]
+    simp only [payloadFor,fetchTile_at H (⟨a.z.2.key,scr⟩:ShelfKey h) p hp];rfl
+  have J:(a.payloadAtWidth H scr width eq).1.get (a.payloadAtWidth_some H scr host width eq)=r.1:=by simp [B]
+  change ((a.payloadAtWidth H scr width eq).1.get _).img.points.length=_ ∧
+    ((a.payloadAtWidth H scr width eq).1.get _).head=_
+  rw [J];exact ⟨rfl,rfl⟩
+#print axioms put_clock_inputs
+#print axioms put_reads
+end PriceCase
+end KiwiLean.R412.Routing.Diagram.Search.StaticMeter
