@@ -11,7 +11,7 @@ open scoped ENNReal NNReal Topology
 def probTent {v:ℝ}(vp:0<v):VolumeRead where
   test:=fun x=>volumeTent ((x-1)/v)
   continuous:=volumeTent_cont.comp ((continuous_id.sub continuous_const).div_const v)
-  unit:=fun x=>⟨volumeTent_nonneg _,volumeTent_le_one _⟩
+  unit:=fun _=>⟨volumeTent_nonneg _,volumeTent_le_one _⟩
   off:=fun _ h=>volumeTent_zero (Or.inl (div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr h) vp.le))
 
 theorem natural_zero_tent_means {M D J c:ℝ}(env:CriticalEnvelope M D)(J1:1≤J)(four:UniformFourBoxWindow 1 J)
@@ -41,7 +41,7 @@ theorem natural_zero_tent_means {M D J c:ℝ}(env:CriticalEnvelope M D)(J1:1≤J
     rw [abs_mul,abs_of_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _),show (R n)^(3/4:ℝ)=(m n:ℝ)^(36/91:ℝ) from scale₁ _]
     rfl
   refine (H inf p small).congr (fun n=> ?_)
-  dsimp only [VolumeRead.full, F,probTent,realSizeCard,R,areaTemplate]
+  dsimp only [VolumeRead.full, F,probTent,finiteVolumeValue,R,v,areaTemplate]
   rw [scale₂,rescale]
 
 theorem natural_zero_atom {M D J c cV:ℝ}(env:CriticalEnvelope M D)(J1:1≤J)(four:UniformFourBoxWindow 1 J)
