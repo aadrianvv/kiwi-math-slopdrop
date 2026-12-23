@@ -519,6 +519,20 @@
       "object_sha256": "36bb62e39c3b418188dc2af1857ed89210437a14f2ed0d8cc288204d1b1f5695",
       "log_sha256": "a609aa1a9f9d0e1ddbb1c76eca070181f9adac9d50d0ec11afc070a12ec978a5",
       "audit": "'KiwiLean.S0012.Schedule.terminal_realized' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.stage_star_realized' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/StageReachability",
+      "source_sha256": "84d676925b5ffc85eb35ee8acc69025c3bda5fe98b6836f78921e90f78eec589",
+      "object_sha256": "daeace5a7c20793bad45598011027209ba90e39564cca5683603304b8bca0edf",
+      "log_sha256": "dd1071bb33b1013a8e3c6e576391efd3be9c84f8553ac28356e821f9ccdd9ec6",
+      "audit": "'KiwiLean.S0012.Schedule.finiteStageProduct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.eventual_positive_stage_survival' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/AtomMaximum",
+      "source_sha256": "fc3ee0e669b9cce88954f5c14929ac4b8c45c1136fcb3d758f68b542261d5926",
+      "object_sha256": "4b20d255d370da20f6004546f1dab9ca1ec04c1254f7d3a85bdd775fab2c5f45",
+      "log_sha256": "4352dd49f19a4dd54a74023241c9dc509c95a988e55884a100a39f1b564fb3b7",
+      "audit": "'KiwiLean.S0012.atomless_of_shift_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
