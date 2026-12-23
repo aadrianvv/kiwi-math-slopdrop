@@ -1,0 +1,18 @@
+Seg consistency: sigma=0 vs K0 ['3.3e-16', '3.5e-17', '1.6e-17']  sigma=1 vs K_th ['2.2e-16', '3.5e-17', '1.6e-17']
+  th 1 sigma 0.25 min(-a^2 r_zz)=0.959 max |x| below the poles 11.870947 <12
+  th 1 sigma 0.5 min(-a^2 r_zz)=0.904 max |x| below the poles 11.870947 <12
+  th 1 sigma 0.75 min(-a^2 r_zz)=0.848 max |x| below the poles 11.870947 <12
+Seg consistency: sigma=0 vs K0 ['3.3e-16', '3.5e-17', '1.6e-17']  sigma=1 vs K_th ['3.3e-16', '3.5e-17', '1.6e-17']
+  th -1 sigma 0.25 min(-a^2 r_zz)=0.875 max |x| below the poles 11.870947 <12
+  th -1 sigma 0.5 min(-a^2 r_zz)=0.750 max |x| below the poles 11.870947 <12
+  th -1 sigma 0.75 min(-a^2 r_zz)=0.625 max |x| below the poles 11.870947 <12
+crossing theta*(a), N=30 and 38:
+ n 4 a 12 theta*=0.5781 0.5781 theta* a^2 = 83.2
+ n 4 a 16 theta*=0.2864 0.2864 theta* a^2 = 73.3
+ n 4 a 24 theta*=0.1138 0.1153 theta* a^2 = 66.4
+ n 4 a 32 theta*=0.0519 0.0625 theta* a^2 = 64.0
+ n 5 a 12 theta*=0.5793 0.5793 theta* a^2 = 83.4
+ n 5 a 16 theta*=0.2891 0.2892 theta* a^2 = 74.0
+ n 5 a 24 theta*=0.1163 0.1169 theta* a^2 = 67.3
+ n 5 a 32 theta*=0.1179 0.0604 theta* a^2 = 61.9
+signs along the repaired path, n=4, a=16; modes 2,4,6 (segment sigma: 0=ellipsoid,1=K_theta)
