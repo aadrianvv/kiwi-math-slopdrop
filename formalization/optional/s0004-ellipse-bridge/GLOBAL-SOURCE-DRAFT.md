@@ -43,8 +43,10 @@ def unchart (e : Plan≃ₗᵢ[ℝ]Plan) (C : CartBody) : PlanBody :=
 @[simp] lemma chart_unchart (e : Plan≃ₗᵢ[ℝ]Plan) (C : CartBody) : chartBody e (unchart e C)=C := by
   apply SetLike.ext'; change coords e '' ((coords e).symm '' _) = _; simp
 
-lemma chart_volume (e : Plan≃ₗᵢ[ℝ]Plan) (K:PlanBody) : volume (chartBody e K:Set Cart)=volume (K:Set Plan) :=
-  (coords_preserving e).measure_image (coords e).toHomeomorph.measurableEmbedding _
+lemma chart_volume (e : Plan≃ₗᵢ[ℝ]Plan) (K:PlanBody) : volume (chartBody e K:Set Cart)=volume (K:Set Plan) := by
+  have h:=(coords_preserving e).measure_preimage (s:=(chartBody e K:Set Cart)) (chartBody e K).isClosed.measurableSet.nullMeasurableSet
+  change volume ((coords e) ⁻¹' (coords e '' (K:Set Plan)))=volume (chartBody e K:Set Cart) at h
+  simpa [(coords e).injective.preimage_image] using h.symm
 
 lemma chart_disk {R:ℝ} (hR:0≤R) (e : Plan≃ₗᵢ[ℝ]Plan) (K:PlanBody) :
     (chartBody e K : Set Cart)⊆cartDisk R ↔ (K:Set Plan)⊆closedBall (0:Plan) R := by
