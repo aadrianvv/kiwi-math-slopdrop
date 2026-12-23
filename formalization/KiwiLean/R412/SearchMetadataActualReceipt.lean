@@ -14,6 +14,8 @@ open scoped Classical
 noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase
 open Adaptive Adaptive.ExactLP Markers Stretch.Cone.Run Stretch Spread BitWork Bump Bump.Exact PrivateGrid Perturbation.Exact ForestMeter
+/- The source dimension is an unevaluated cardinal of the full LP alphabet. -/
+attribute [local irreducible] Fintype.card Shape.PreparedRow.numCols
 variable {h k:ℕ} (a:PriceCase h k) {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E}
     (p:Placement H a.z.2.key) (s:a.z.2.key.Script) [Nonempty a.z.2.key.Cells]
 local notation "C" => a.w.toCode p s a.o List.mem_finRange
@@ -31,7 +33,8 @@ theorem actualTerminalReceipt (placed:placementBook H a.z.2.key=some p) (bits:Wo
     a.TerminalReceipt p s placed bits b:=by
   dsimp only [TerminalReceipt]
   intro y st q rd rows
-  have P:=a.submittedPageJoin p s placed bits b y st q rd rows
+  let r:=(C).chart.report (C).scales (C).l ⟨y,some st,0⟩ st
+  have P:=a.submittedPageJoin p s placed bits b r rfl q rd rows
   have T:=congrArg (fun z=>offerView a.n z.1) (a.senderForCode_present p s placed bits b q rows)
   have E:(a.submittedWork p s bits b q rows).1=(a.literalTerminal p s bits b q rows).1:=by
     dsimp only [submittedWork,literalTerminal]
