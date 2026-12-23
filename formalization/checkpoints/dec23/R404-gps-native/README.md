@@ -209,6 +209,35 @@ time, without imposing a Skorokhod topology on the full path space.
 `GPSPlane.native_state_from_crossings` now matches the verbatim original weak-state signature via the exact native quad encoding and cofinal clock: only positive joint physical crossing probabilities on a dense family are its additional inputs (signature receipt, not a duplicate cold replay).
 `GPSMarks.physical_split_field` disintegrates the actual physical product of triangular site uniforms into its entire critical coloring and an independent uniform mark field; `process_from_split` reconstructs *all signed evaluation times at once*, including the deterministic threshold ties. `physical_spaceTime_poisson` proves a nonasymptotic annealed first-activation Laplace estimate for arbitrary nonlocal critical cutoffs and time-dependent tests on each site. Sites do not acquire independent activations in each time bin. Its absolute error is at most twice the largest activation probability, independent of the number of sites and the mass. `GPSBump.scaled_measure_laplace` transfers an independently changing coefficient under weak convergence of unmarked random finite measures, with no moment requirement.
 
+## Physical two-sided driving law and discrete stability
+
+The genuine first-activation fields are now separated into two independent sign
+clocks, independent of the complete initial critical coloring, using one
+auxiliary uniform field and a conditional swap. The original process itself is
+preserved pointwise for all times. For arbitrary measurable pivotal masks,
+weak convergence of the unmarked finite point measure implies the actual
+joint two-sign annealed spatial Laplace formula in each fixed time window:
+the limiting conditional functional is exp(-T∫[(1−exp(−φ))+(1−exp(−ψ))]dM).
+The spatial tests need not be compactly supported. No moment or separate
+marked-intensity hypothesis appears. See the exact receipts for
+`signed_unmarked_driver`, `physical_two_clocks`, `signed_laplace_bound`, and
+the single-sign `physical_pivotal_driver`.
+
+The exact product-lattice Russo difference identity for finite joint *actual
+charted-quad physical mosaic* crossings has now also passed. A changed
+finite crossing under any choice among activated omitted sites exposes an
+unstable pivotal with all other admissible colors held fixed. Its activation
+bit is independent of that witness event. The resulting union bound has the
+correct small activation factor; the analytic multiscale six-/four-arm
+control and stable geometric network evaluation are **not** asserted by that
+finite bound. Topological state pushforward by plane homeomorphisms is continuous;
+at nonzero time the canonical power clock obeys an exact moving-scale identity.
+
+`Dec23GPSAnnulusDriver` in the draft directory is the composed literal
+fixed-annulus two-sign endpoint (not counted as a direct strict original
+until its full prior closure is replayed). Its disk-arms→square-clock calibration
+input is separately sourced and verified at edab094df7dfb101e27a4285c176672d03da4076.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
@@ -245,18 +274,28 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSPivotalThinning`
 - `KiwiLean.R404.Dec23GPSPoissonCutoff`
 - `KiwiLean.R404.Dec23GPSPositivePatterns`
+- `KiwiLean.R404.Dec23GPSPowerRate`
 - `KiwiLean.R404.Dec23GPSProductLayers`
+- `KiwiLean.R404.Dec23GPSQuadAction`
 - `KiwiLean.R404.Dec23GPSQuadColoredState`
 - `KiwiLean.R404.Dec23GPSQuadComparison`
 - `KiwiLean.R404.Dec23GPSQuadLawFromCrossings`
 - `KiwiLean.R404.Dec23GPSQuadParameters`
 - `KiwiLean.R404.Dec23GPSQuadPredecessors`
+- `KiwiLean.R404.Dec23GPSQuadRusso`
 - `KiwiLean.R404.Dec23GPSQuadTiling`
 - `KiwiLean.R404.Dec23GPSScaledMeasureLaplace`
+- `KiwiLean.R404.Dec23GPSSignedCutoffDriver`
+- `KiwiLean.R404.Dec23GPSSignedUnmarkedDriver`
 - `KiwiLean.R404.Dec23GPSSpaceTimePoisson`
+- `KiwiLean.R404.Dec23GPSStateAction`
+- `KiwiLean.R404.Dec23GPSTwoSidedClocks`
+- `KiwiLean.R404.Dec23GPSUncoloredPivotalDriver`
 - `KiwiLean.R404.Dec23GPSUniformClock`
 - `KiwiLean.R404.Dec23GPSUniformMarks`
 - `KiwiLean.R404.Dec23GPSUniformPoisson`
+- `KiwiLean.R404.Dec23GPSUnstablePivot`
+- `KiwiLean.R404.Dec23GPSUnstablePivotCost`
 
 The fully literal incumbent signature extraction and exact adapter bodies are separately saved under `formalization/optional/r404-gps-signature-replay`, with byte offsets and SHA-256 values in `signature-identity.json`. These draft adapter sources count as checked only when accompanied by an explicit matching signature receipt.
 
