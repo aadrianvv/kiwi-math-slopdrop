@@ -1,0 +1,9 @@
+'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.every_connected_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fixed_host_bit_time_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.arbitrary_encoded_input' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -20,7 +20,8 @@ variable {V E : Type*} (T : SplitTree V E)
 
 def unitTree : SplitTree V E := { T with cost := fun _ => 1, nn := fun _ => zero_le_one }
 
-def tip (x : V) : Prop :=
+/-- A terminal vertex, distinct from the numerical end-coordinate `SplitTree.tip`. -/
+def isLeafAt (x : V) : Prop :=
   ∀ (f g : E) (i j : Bool), T.endAt f i = x → T.endAt g j = x → f = g
 
 private theorem flip_side {f : E} {i : Bool} {x y : V} (hx : T.endAt f i = x)
@@ -32,7 +33,7 @@ private theorem flip_side {f : E} {i : Bool} {x y : V} (hx : T.endAt f i = x)
   cases i <;> cases T.side f y <;> simp
 
 theorem tip_of_one_direction {x y : V}
-    (h : ∀ f i, T.endAt f i = x → T.side f x ≠ T.side f y) : T.tip x := by
+    (h : ∀ f i, T.endAt f i = x → T.side f x ≠ T.side f y) : T.isLeafAt x := by
   intro f g i j hf hg
   by_contra hne
   apply T.no_crossing (e := f) (f := g) (x := x) (y := y)
@@ -52,7 +53,7 @@ theorem extends_unit {f : E} {i : Bool} {y : V} (hy : T.side f y = i) :
 
 variable [Fintype V]
 
-theorem tip_on_side (e : E) (b : Bool) : ∃ x, T.side e x = b ∧ T.tip x := by
+theorem tip_on_side (e : E) (b : Bool) : ∃ x, T.side e x = b ∧ T.isLeafAt x := by
   let S := univ.filter fun x => T.side e x = b
   let y := T.endAt e (!b)
   have he : T.endAt e b ∈ S := mem_filter.mpr ⟨mem_univ _,T.side_endAt _ _⟩

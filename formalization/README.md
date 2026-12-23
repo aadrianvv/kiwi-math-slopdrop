@@ -815,3 +815,7 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 ## S0012: Galton–Watson flow dimension
 
 [Both ranked scopes](S0012-SCOPE.md) are verified: the strictly positive intrinsic heavy-tailed witness on actual boundary measures, and the general finite-extra-power strict dimension-drop theorem. [Strict replay](replays/check-s0012.sh).
+
+## R412: fixed-host metric embeddings
+
+[Exact ranked scope](R412-SCOPE.md) covers the original fixed-host approximation algorithm, including actual graph input, strictly positive metric subdivisions, uniform expected polynomial bit work, and the approximation guarantee. [Strict replay](replays/check-r412.sh).

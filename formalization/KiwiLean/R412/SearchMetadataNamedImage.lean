@@ -1,0 +1,2 @@
+import KiwiLean.R412.SearchMetadataImageColumn
+import KiwiLean.R412.SearchMetadataImageAnchor

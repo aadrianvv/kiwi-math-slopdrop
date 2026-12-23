@@ -282,7 +282,7 @@ The following entries have a different primary field.
 | # | Result | ID | Status | Rev. | Primary MSC | Secondary MSC | Classification |
 |---:|:---|:---:|:---:|:---:|:---:|:---|:---:|
 | **12.** | [Asymptotics for graphical partitions and dominance probabilities](../../results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md) | R007 | ⚙️ | [✓](../../review/reports/r007.md#5-prior-work) | 05A17 | 05C 60C | assigned |
-| **20.** | [Polylogarithmic approximation for embeddings into fixed graph topologies](../../results/graphs-and-algorithms/r412-fixed-host-metric-embedding/PROOF.md) | R412 | ⬜ | [✓](../../review/reports/r412.md#5-prior-work) | 68W | 05C | tentative |
+| **20.** | [Polylogarithmic approximation for embeddings into fixed graph topologies](../../results/graphs-and-algorithms/r412-fixed-host-metric-embedding/PROOF.md) | R412 | ✅ | [✓](../../review/reports/r412.md#5-prior-work) | 68W | 05C | tentative |
 | **55.** | [Sharp maximum ordinary and fractional local dimension](../../results/posets-and-topology/s0022-local-dimension-sharp-maxima/PROOF.md) | S0022 | ⬜ | [✓](../../review/reports/s0022.md#5-prior-work) | 06A | 05C 05D | assigned |
 | **58.** | [Random-link TSP and exact factors below pseudo-dimension one](../../results/graphs-and-algorithms/s0013-random-link-tsp-subunit/PROOF.md) | S0013 | ⬜ | [✓](../../review/reports/s0013.md#5-prior-work) | 90C27 | 60E05 05C80 | assigned |
 | **72.** | [Roberts–Şengül’s critical dynamical ER minimum](../../results/analysis-probability-and-optimization/s0014-critical-dynamical-er-minimum/PROOF.md) | S0014 | ⬜ | [✓](../../review/reports/s0014.md#5-prior-work) | 60K35 | 05C80 60F10 | assigned |

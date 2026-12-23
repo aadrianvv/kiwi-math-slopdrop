@@ -8,7 +8,7 @@
 
 | # | Result | ID | Status | Rev. | Primary MSC | Secondary MSC | Classification |
 |---:|:---|:---:|:---:|:---:|:---:|:---|:---:|
-| **20.** | [Polylogarithmic approximation for embeddings into fixed graph topologies](../../results/graphs-and-algorithms/r412-fixed-host-metric-embedding/PROOF.md) | R412 | ⬜ | [✓](../../review/reports/r412.md#5-prior-work) | 68W | 05C | tentative |
+| **20.** | [Polylogarithmic approximation for embeddings into fixed graph topologies](../../results/graphs-and-algorithms/r412-fixed-host-metric-embedding/PROOF.md) | R412 | ✅ | [✓](../../review/reports/r412.md#5-prior-work) | 68W | 05C | tentative |
 | **85.** | [CSP dichotomy for ordered monotone free-amalgamation hypergraphs](../../results/graphs-and-algorithms/s0033-ordered-free-amalgamation-hypergraph-csp/PROOF.md) | S0033 | ⬜ | [✓](../../review/reports/s0033.md#5-prior-work) | 68Q25 | 03C 05C65 | assigned |
 | **103.** | [Arbitrary finite-signature first-order reducts of Allen's Interval Algebra](../../results/graphs-and-algorithms/s0053-allen-interval-algebra-all-reducts/PROOF.md) | P34b | ⬜ | [✓](../../review/reports/s0053.md#5-prior-work) | 68Q25 | 03C 68T20 | assigned |
 | **119.** | [Boundary-sensitive approximation for maximum induced expanders](../../results/graphs-and-algorithms/r554-maximum-induced-expander/SPECTRAL-BOUNDARY.md) | R554 | ⚙️ | [✓](../../review/reports/r554.md#5-prior-work) | 68W | 05C | assigned |
