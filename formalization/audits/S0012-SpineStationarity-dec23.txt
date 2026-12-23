@@ -1,0 +1,5 @@
+Strict exit 0.
+source SHA256 e9efdfab817f52bc3f33d80f823d9a895a93a7d6c37b8b2dca4296e58b71c794
+object SHA256 d69e8c37071894e6c77d62d857883ca0806f715ab45d48b23a9da5072a9303b2
+'KiwiLean.S0012.spine_depth_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.generationTest_add' depends on axioms: [propext, Classical.choice, Quot.sound]
