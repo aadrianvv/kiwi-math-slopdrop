@@ -197,6 +197,20 @@
       "object_sha256": "6b446f873f1b6858ea841d36429eb85c014c27e148e424f6dea0899219e8f62b",
       "log_sha256": "c0013b1be7192fbc43c51eab3bc4729b2619f831b85962925e3ee71c3ec1b6b7",
       "audit": "'KiwiLean.R007.cut_degree_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.top_cut' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/GraphMajorization",
+      "source_sha256": "679463a8370057533c8ce21f16414a6c0227a7b1cc7b4d4ba71404c39e2dedda",
+      "object_sha256": "50bac329a43fcad97f1192456f4b41b0856000e2bb0f6262eff5f7657eac60be",
+      "log_sha256": "a69402f79855d3aba1856eab88d0489593397a1796ff9f89e1612c843aa025d8",
+      "audit": "'KiwiLean.R007.realize_majorized' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/CoupledUniform",
+      "source_sha256": "8b097b2152576a47d35794e9fcf5c6203cad508666891582881457297f8c709a",
+      "object_sha256": "d93edd015aac5af38d7dcc1dae515c0a3ff68f5f2e0cb094b82c394316a9d422",
+      "log_sha256": "e48bdafe37f9a4697d1320e3f6f8a91595d13a59bc87f79edac25b875a7ef728",
+      "audit": "'KiwiLean.R007.partition_uniform_arrays' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.comparison_conditional_probability' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
