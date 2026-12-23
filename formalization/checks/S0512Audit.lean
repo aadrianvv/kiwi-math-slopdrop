@@ -3,6 +3,7 @@ import KiwiLean.S0512.General
 import KiwiLean.S0512.DualPointwise
 import KiwiLean.S0512.DualExpectation
 import KiwiLean.S0512.Regimes
+import KiwiLean.S0512.Mixing
 
 #print axioms KiwiLean.S0512.one_sub_dualC_mul_denom
 #print axioms KiwiLean.S0512.capped_dual_identity
@@ -45,3 +46,11 @@ import KiwiLean.S0512.Regimes
 #print axioms KiwiLean.S0512.feasiblePoly_iff_le_threshold
 #print axioms KiwiLean.S0512.feasiblePairRoot_of_le_thresholdP
 #print axioms KiwiLean.S0512.calibrated_nonlinear_upper_of_feasible
+#print axioms KiwiLean.S0512.mixMass_nonneg
+#print axioms KiwiLean.S0512.expectation_mixMass
+#print axioms KiwiLean.S0512.mixMass_total_eq_one
+#print axioms KiwiLean.S0512.prior_mixMass
+#print axioms KiwiLean.S0512.disagreement_mixMass
+#print axioms KiwiLean.S0512.fiberMass_mixMass
+#print axioms KiwiLean.S0512.fiberOutcome_mixMass
+#print axioms KiwiLean.S0512.pointCalibrated_mixMass
