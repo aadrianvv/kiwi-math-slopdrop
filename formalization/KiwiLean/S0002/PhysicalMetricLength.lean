@@ -16,6 +16,7 @@ open scoped ENNReal Interval Topology
 variable {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MetricSpace Y]
 variable {a b : ℝ} {v : ℝ→E} {V : ℝ→ℝ} {N : E→ℝ}
 
+omit [FiniteDimensional ℝ E] in
 private theorem speed_le_deriv_clock {x : ℝ} (ab : x∈Ioo a b)
     (nc : Continuous N) (hom : ∀r : ℝ,0<r →∀u : E,N (r • u)=r*N u)
     (bound : ∀s∈Icc a b,∀t∈Icc a b,s≤t → N (v t-v s)≤V t-V s)
@@ -55,9 +56,13 @@ theorem physical_variation_ge_integral {P : E→Y} (hab : a≤b) (nc : Continuou
     exact speed_le_deriv_clock hx nc hom bd (dx hx)
       ((dg ⟨hx.1.le,hx.2.le⟩).differentiableAt (Icc_mem_nhds hx.1 hx.2))
   have C := inc'.intervalIntegrable_deriv
+  have absbd : ∀ᵐ t ∂volume.restrict (Ioc a b), ‖N (deriv v t)‖ ≤ deriv V t := by
+    filter_upwards [ae] with t ht
+    change N (deriv v t) ≤ deriv V t at ht
+    rw [Real.norm_eq_abs,abs_of_nonneg (nn _)]
+    exact ht
   have L : IntegrableOn (fun t ↦ N (deriv v t)) (Ioc a b) :=
-    C.1.mono' (nc.comp_stronglyMeasurable (stronglyMeasurable_deriv v)).aestronglyMeasurable
-      (by simpa only [Real.norm_eq_abs,abs_of_nonneg (nn _)] using ae)
+    C.1.mono' (nc.comp_stronglyMeasurable (stronglyMeasurable_deriv v)).aestronglyMeasurable absbd
   have D := integral_mono_ae L C.1 ae
   rw [intervalIntegral.integral_of_le hab]
   apply D.trans
