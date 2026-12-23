@@ -1,0 +1,3 @@
+# S0002 exact homogeneous positivity checkpoint
+
+2026-12-23 02:03 UTC. Ten modules strictly compiled with -DwarningAsError=true --error=hasSorry. PackedIdentity.eval_matrix_zero, HomogeneousPacked.packed_accumulate_real, and all three exact_table and cert_eval_nonneg endpoints each print exactly [propext, Classical.choice, Quot.sound]. The concrete tables are verified by exact kernel packed integer comparison, not native_decide or compiler-only arithmetic. This proves positivity of the **specified** candidate on the three homogeneous charts once their geometry is checked. It does NOT identify the candidate with the actual Fourier second variation, nor establish the unrestricted girth theorem; no full badge.
