@@ -1,5 +1,5 @@
 import KiwiLean.R404.Dec23CoreMaskedArms
-import KiwiLean.R404.Dec23GPSPhysicalClockArms
+import KiwiLean.R404.Dec23GPSProtectedPhysicalArms
 noncomputable section
 namespace KiwiLean.R404.Triangular.ArmMenger
 open Set Function Relation VertexMenger Pivotal GPSLocal
