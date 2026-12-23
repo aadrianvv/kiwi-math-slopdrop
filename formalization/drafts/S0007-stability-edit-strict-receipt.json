@@ -1,0 +1,18 @@
+{
+  "module": "KiwiLean.S0007.StabilityEdits",
+  "status": "strict PASS",
+  "exit_code": 0,
+  "strict_flags": "-j1 -DwarningAsError=true --error=hasSorry",
+  "object_utc": "2026-12-23T01:28:50Z",
+  "source_sha256": "49fcbbaf9c0bfe081761e11d0ecb169e53971c60a61b4d78dfbf69f4937dd69e",
+  "object_sha256": "abfe658f0d1fd57eb19e56619e70c17dd58893c3290719c1a7feb70f20bc10d5",
+  "log_sha256": "7617d2faf814444248ad432e725a816cd9c0d133d22f4bf509301495dea50d8a",
+  "proofs": [
+    "finite_geodesic_barbell_edits",
+    "finite_geodesic_undirected_edit_budget",
+    "edited_corridor_graph_iso",
+    "near_clique_pair_edit_to_barbell"
+  ],
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "scope": "For every arbitrary near-clique-pair sequence, an actual sublinear set of vertices and actual o(n\u00b2) labeled added edges/at most 2n attachment deletions realize on retained labels a graph isomorphism to a bare joined barbell. The same count estimates hold for actual unordered edge images. Finite edit and canonical isomorphism statements cover every physical shortest set connector of length \u22653 (isomorphism length \u22652). This check compiles the edit module against existing strict dependency objects; it is not a cold replay."
+}
