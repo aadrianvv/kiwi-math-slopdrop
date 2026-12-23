@@ -67,7 +67,7 @@ Ten selected results from across the collection, chosen for their mathematical i
 <tr><th>⬜</th><th>🟡</th><th>🟢</th><th>✅</th></tr>
 </thead>
 <tbody>
-<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>51</b></td><td align="right">27</td><td align="right">0</td><td align="right">0</td><td align="right">24</td></tr>
+<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>51</b></td><td align="right">26</td><td align="right">0</td><td align="right">0</td><td align="right">25</td></tr>
 <tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>126</b></td><td align="right">120</td><td align="right">1</td><td align="right">0</td><td align="right">5</td></tr>
 <tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>672</b></td><td align="right">665</td><td align="right">1</td><td align="right">0</td><td align="right">6</td></tr>
 <tr><td><a href="#t4-flagships">4.&nbsp;Flagships</a></td><td align="right"><b>697</b></td><td align="right">689</td><td align="right">1</td><td align="right">0</td><td align="right">7</td></tr>
@@ -81,7 +81,7 @@ Ten selected results from across the collection, chosen for their mathematical i
 <tr><td><a href="#t12-focused-refinements">12.&nbsp;Focused&nbsp;refinements</a></td><td align="right"><b>28</b></td><td align="right">27</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t13-narrow-exact-results">13.&nbsp;Narrow&nbsp;exact&nbsp;results</a></td><td align="right"><b>16</b></td><td align="right">16</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t14-companions-and-limited-advances">14.&nbsp;Companions&nbsp;and&nbsp;limited&nbsp;advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Total</b></td><td align="right"><b>2370</b></td><td align="right">2262</td><td align="right">23</td><td align="right">5</td><td align="right">80</td></tr>
+<tr><td><b>Total</b></td><td align="right"><b>2370</b></td><td align="right">2261</td><td align="right">23</td><td align="right">5</td><td align="right">81</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -137,7 +137,7 @@ Showing ranks 1–50; [complete detailed ranking](RANKING.md).
 | **28.** | [Monadic NIP and exponential orbit growth](projects/monadic-nip-orbits/EXPONENTIAL.md) | P25a | ⬜ | [✓](review/reports/r407.md#5-prior-work) |
 | **29.** | [Analytic Jordan curves preserved by rational maps](results/analysis-probability-and-optimization/r405-analytic-invariant-jordan-curves/PROOF.md) | R405 | ⬜ | [✓](review/reports/r405.md#5-prior-work) |
 | **30.** | [An absolute order cutoff for the Upper Matching Conjecture](results/graphs-and-algorithms/r552-upper-matching-catalan-range/ABSOLUTE.md) | R552 | ✅ | [✓](review/reports/r552.md#5-prior-work) |
-| **31.** | [Breen et al. Kemeny question: eventual exact barbell maximizer](results/graphs-and-algorithms/s0007-kemeny-eventual-barbell/PROOF.md) | S0007 | ⬜ | [✓](review/reports/s0007.md#5-prior-work) |
+| **31.** | [Breen et al. Kemeny question: eventual exact barbell maximizer](results/graphs-and-algorithms/s0007-kemeny-eventual-barbell/PROOF.md) | S0007 | ✅ | [✓](review/reports/s0007.md#5-prior-work) |
 | **32.** | [Sharp rates for linear extension counts at every comparability density](projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) | P6a | ✅ | [✓](review/reports/r012.md#5-prior-work) |
 | **33.** | [Bessenrodt–Bowman split Kronecker squares](results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/PROOF.md) | S0047 | 🖥️ | [✓](review/reports/s0047.md#5-prior-work) |
 | **34.** | [Higher generic rigidity without large missing faces](projects/rigidity-and-middle-stresses/RIGIDITY.md) | P26a | ⬜ | [✓](review/reports/r419.md#5-prior-work) |

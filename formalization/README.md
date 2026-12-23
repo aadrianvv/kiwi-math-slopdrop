@@ -799,3 +799,7 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 ## S0006: Rademacher–Vempala random-section convexity
 
 [All four manuscript scopes](S0006-SCOPE.md) are verified: the two-plane and affine counterexample, the fixed-dimensional obstruction, the proportional-dimensional theorem, and the exact crossover probability and distance limits. See the [strict replay script](replays/check-s0006.sh).
+
+## S0007: Kemeny’s eventual exact barbell maximizer
+
+[All four manuscript scopes](S0007-SCOPE.md) are verified, including the actual finite graph maximum, asymptotic error, and unrestricted stability and edit characterization. See the [strict replay script](replays/check-s0007.sh).

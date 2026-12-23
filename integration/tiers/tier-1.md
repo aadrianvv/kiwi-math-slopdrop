@@ -39,7 +39,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **28.** | [Monadic NIP and exponential orbit growth](../../projects/monadic-nip-orbits/EXPONENTIAL.md) | P25a | ⬜ | [✓](../../review/reports/r407.md#5-prior-work) |
 | **29.** | [Analytic Jordan curves preserved by rational maps](../../results/analysis-probability-and-optimization/r405-analytic-invariant-jordan-curves/PROOF.md) | R405 | ⬜ | [✓](../../review/reports/r405.md#5-prior-work) |
 | **30.** | [An absolute order cutoff for the Upper Matching Conjecture](../../results/graphs-and-algorithms/r552-upper-matching-catalan-range/ABSOLUTE.md) | R552 | ✅ | [✓](../../review/reports/r552.md#5-prior-work) |
-| **31.** | [Breen et al. Kemeny question: eventual exact barbell maximizer](../../results/graphs-and-algorithms/s0007-kemeny-eventual-barbell/PROOF.md) | S0007 | ⬜ | [✓](../../review/reports/s0007.md#5-prior-work) |
+| **31.** | [Breen et al. Kemeny question: eventual exact barbell maximizer](../../results/graphs-and-algorithms/s0007-kemeny-eventual-barbell/PROOF.md) | S0007 | ✅ | [✓](../../review/reports/s0007.md#5-prior-work) |
 | **32.** | [Sharp rates for linear extension counts at every comparability density](../../projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) | P6a | ✅ | [✓](../../review/reports/r012.md#5-prior-work) |
 | **33.** | [Bessenrodt–Bowman split Kronecker squares](../../results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/PROOF.md) | S0047 | 🖥️ | [✓](../../review/reports/s0047.md#5-prior-work) |
 | **34.** | [Higher generic rigidity without large missing faces](../../projects/rigidity-and-middle-stresses/RIGIDITY.md) | P26a | ⬜ | [✓](../../review/reports/r419.md#5-prior-work) |
