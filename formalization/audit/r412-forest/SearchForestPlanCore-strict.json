@@ -1,0 +1,86 @@
+{
+  "module": "KiwiLean.R412.SearchForestPlanCore",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestPlanCore.lean",
+  "source_sha256": "a5667a48dc14f09f102de37a6c6191c98c71eb9aa83cfc7a690809bed06e7c6a",
+  "object_sha256": "2d24fce409dcc821c50b2d26bb2e0b3308c0a62e81ec31b712b5839e19f02b94",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestPlanCore\ta5667a48dc14f09f102de37a6c6191c98c71eb9aa83cfc7a690809bed06e7c6a\t2d24fce409dcc821c50b2d26bb2e0b3308c0a62e81ec31b712b5839e19f02b94\t6.262",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.bfsQ_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.rank_cap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.wedgeQ_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.wedgeStep_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.centerStep_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.sweepQ_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.planQ_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.sweepQ_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.planQ_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.bfsQ_val' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.rank_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.wedgeQ_val' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.wedgeStep_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.centerStep_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.sweepQ_val' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.planQ_val' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.sweepQ_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.planQ_work' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
