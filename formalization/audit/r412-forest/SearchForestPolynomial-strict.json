@@ -1,0 +1,46 @@
+{
+  "module": "KiwiLean.R412.SearchForestPolynomial",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestPolynomial.lean",
+  "source_sha256": "5d148188792911093e44d926fe70f270f433bcde389ea3da5e7a73f057bc5ae6",
+  "object_sha256": "9e274dda5b43d67aa17e71554d77e3a9691ea3775bdc976f1cedfc57ca2c6cc6",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestPolynomial\t5d148188792911093e44d926fe70f270f433bcde389ea3da5e7a73f057bc5ae6\t9e274dda5b43d67aa17e71554d77e3a9691ea3775bdc976f1cedfc57ca2c6cc6\t14.756",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.total_growth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.metered_forest_polynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.scanned_forest_polynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.indexed_forest_polynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.total_growth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.metered_forest_polynomial' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.scanned_forest_polynomial' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.indexed_forest_polynomial' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
