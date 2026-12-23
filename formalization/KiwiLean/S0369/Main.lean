@@ -1086,3 +1086,10 @@ end KiwiLean.S0369
 #print axioms KiwiLean.S0369.fullSum_univ_card_le
 #print axioms KiwiLean.S0369.example_rectangle_lower
 #print axioms KiwiLean.S0369.no_uniform_constants
+#print axioms KiwiLean.S0369.card_graphPairs_univ
+#print axioms KiwiLean.S0369.graphSum_card_lt
+#print axioms KiwiLean.S0369.variance_bound
+#print axioms KiwiLean.S0369.bad_card_bound
+#print axioms KiwiLean.S0369.good_lower
+#print axioms KiwiLean.S0369.lower_bound
+#print axioms KiwiLean.S0369.fullSum_card_le

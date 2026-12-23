@@ -812,6 +812,16 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 
 [Full ranked scope](S0002-SCOPE.md) verified, including strict unrestricted girth and nonellipsoidal equality at 2π. [Strict replay](replays/check-s0002.sh).
 
+## S0369: distinct-summands Balog–Szemerédi counterexample
+
+[Tao's §4.9 question](S0369-SCOPE.md) is answered negatively at `K = 1`: for every `δ`, retention `c`
+and proposed constant `C` there is a `δ`-dense digit-box graph whose restricted sumset is strictly
+smaller than `|A|` and for which *every* rectangle of relative sizes at least `c` has full sumset
+larger than `C|A|`. The formalization also checks both halves of the minimax `Θ_c(1+εn)` — the
+Chebyshev lower bound `(c³/32)(1+εn)qⁿ` and the inclusion–exclusion upper bound `(1+εn)qⁿ` — and the
+exact edge count. The aspect-ratio refinement is not formalized. See the
+[strict replay script](replays/check-s0369.sh).
+
 ## S0141: Lassak's simplex-cycle inequality
 
 [Full ranked scope](S0141-SCOPE.md) is verified in an arbitrary real inner product space, so the
