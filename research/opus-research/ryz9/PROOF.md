@@ -371,3 +371,31 @@ Proposition 3, as in [arXiv:2612.32525](https://arxiv.org/abs/2612.32525) (J. Ha
 * The fact behind Theorem 2 (two invariant circles of an area-preserving twist map with the same irrational rotation number
  coincide) is standard in Aubry–Mather theory. A direct proof is given for completeness. For chord *lengths* and a disc the
  planar analogue is due to Santaló (as quoted in the survey). No novelty is claimed for Step 4.
+
+## Remarks added after the review
+
+An independent AI referee checked Sections 1–6 by hand, line by line, and found **no gap; no repair is needed**
+([report](../ryz9-review/REPORT.md)). Theorem 1, Theorem 2 and Proposition 3 are each marked correct. This is not
+human peer review.
+
+1. **What is answered.** The survey and arXiv:1201.0544 (Question 2.6) ask one question for all n and "some i
+   (1 ≤ i ≤ n)". A counterexample at (n, i) = (2, 1) makes the statement as printed false. The volume case i = n and
+   every i for n ≥ 3 stay open. The headline is "negative for n = 2, i = 1", not "Question 9 solved". V₁ is half the
+   full perimeter, chords included, as the proof uses.
+2. **The weakest step, Lemma 3.2 (propagation towards the attracting point), holds.** The conserved quantity (3.3)
+   is exact for the nonlinear equation; the length condition (3.2) removes the constant that would stop the change
+   from decaying; the induction closes with constants depending only on the base body, and the change and its first
+   two derivatives tend to 0, so the curve is C²; each line gives one equation linking consecutive blocks, so nothing
+   is over-determined. κ = 2.61248 at ε = 1/1000; rescaling covers every t > 0.
+3. **The referee's numerics** (own code, 80-bit floating point; evidence, not proof). For perturbations of size
+   2.2·10⁻⁸, 5.6·10⁻⁷ and 1.5·10⁻³ the spread of per(K∩S) − per(M₀∩S) over 130 directions is at most 8.2·10⁻¹⁷,
+   against 5.8·10⁻⁸, 1.5·10⁻⁶ and 1.2·10⁻³ for unpropagated controls: the equality is an exact identity, not a
+   second-order effect. (The largest perturbation is not convex and tests only the identity.) For Proposition 3, an
+   exact computation finds only k = 4 among even k ≤ 1500. The coordinating session reran the referee's script for
+   Proposition 3 and Theorem 2.
+4. **Optional edits (not carried out):** a narrower opening verdict, one clarifying sentence in 4.1, and the journal
+   reference of arXiv:2603.00002.
+5. **Priority.** No earlier answer to the planar i = 1 case was found in either direction; arXiv:2603.00002 says the
+   perimeter version for polygons "eludes us" (Theorem 1 does not concern polygons).
+6. **Not checked:** the full text of Yaskin–Yaskina (2015) (paywalled); MathSciNet; the heuristic Section 7 and its
+   references; no explicit non-congruent pair was computed (Section 4.4 was checked by hand).

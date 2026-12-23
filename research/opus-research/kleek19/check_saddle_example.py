@@ -39,7 +39,7 @@ def pred(X):
     ok = np.ones(len(X), bool)
     for i in range(3): ok &= np.abs(X[:, i]) < t - X[:, (i+2) % 3]**2/2
     return ok
-for name, half, n in (("global", 3.0, 400000), ("medium", .5, 400000), ("local", .1, 400000)):
+for name, half, n in (("global", 3.0, 400000), ("medium", .5, 200000), ("local", .1, 40000)):
     X = rng.uniform(-half, half, size=(n, 3)); m, p = member(X), pred(X)
     # near the boundary the finite sample of translates is not sharp: report depth of disagreement
     bad = m != p

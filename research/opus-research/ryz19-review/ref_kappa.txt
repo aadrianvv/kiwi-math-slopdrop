@@ -1,0 +1,12 @@
+3 2 numerical Dkappa 0.225399  formula 0.225399
+3 4 numerical Dkappa 0.4508  formula 0.450798
+3 8 numerical Dkappa 0.901568  formula 0.901596
+5 2 numerical Dkappa -0.676197  formula -0.676197
+5 4 numerical Dkappa -1.352399  formula -1.352394
+5 8 numerical Dkappa -2.704703  formula -2.704789
+6 2 numerical Dkappa -1.803192  formula -1.803193
+6 4 numerical Dkappa -3.606399  formula -3.606385
+6 8 numerical Dkappa -7.212541  formula -7.21277
+9 2 numerical Dkappa -7.888967  formula -7.888967
+9 4 numerical Dkappa -15.777994  formula -15.777935
+9 8 numerical Dkappa -31.554865  formula -31.55587
