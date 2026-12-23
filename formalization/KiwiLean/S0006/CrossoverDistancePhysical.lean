@@ -29,6 +29,8 @@ theorem crossover_relative_distance_euclidean_from_mass_bounds
         (volume : Measure (WithLp 2 (ℝ × F))).real (crossAmbientBody (F:=F) (1/2+κ/Real.sqrt (n:ℝ)))) ≤
         volume (crossAmbientBody (F:=F) (1/2+κ/Real.sqrt (n:ℝ)) ∆ D)) ∧
     ∃ D : Set (WithLp 2 (ℝ × F)), Convex ℝ D ∧
+      D=convexHull ℝ (crossAmbientBody (F:=F) (1/2+κ/Real.sqrt (n:ℝ))) ∧
+      volume (crossAmbientBody (F:=F) (1/2+κ/Real.sqrt (n:ℝ)) ∆ D) ≠ ⊤ ∧
       (volume : Measure (WithLp 2 (ℝ × F))).real (crossAmbientBody (F:=F) (1/2+κ/Real.sqrt (n:ℝ)) ∆ D) ≤
         ((64*Real.exp 8/A)*(κ^2*Real.sqrt κ))*
         (volume : Measure (WithLp 2 (ℝ × F))).real (crossAmbientBody (F:=F) (1/2+κ/Real.sqrt (n:ℝ))) := by
@@ -62,13 +64,20 @@ theorem crossover_relative_distance_euclidean_from_mass_bounds
     rw [preimage_symmDiff,hpre] at he
     change volume (crossOriginalProduct F α ∆ D')=volume (T ∆ D) at he
     simpa only [hrMass,he] using hh
-  · obtain ⟨D',hD',hh⟩ := hu
+  · obtain ⟨D',hD',hHull,hfin,hh⟩ := hu
     let D := L '' D'
     have hD : Convex ℝ D := hD'.linear_image (WithLp.linearEquiv 2 ℝ (ℝ × F)).symm.toLinearMap
-    refine ⟨D,hD,?_⟩
     have he := hp.measure_preimage_emb L.measurableEmbedding (T ∆ D)
     change volume (L ⁻¹' (T ∆ D))=volume (T ∆ D) at he
     rw [preimage_symmDiff,hpre,preimage_image_eq _ L.injective] at he
+    have hImg : L '' crossOriginalProduct F α=T := by rw [←hpre,image_preimage_eq _ L.surjective]
+    have hull : D=convexHull ℝ T := by
+      change L '' D'= _
+      rw [hHull]
+      have hhull := (WithLp.linearEquiv 2 ℝ (ℝ × F)).symm.toLinearMap.image_convexHull (crossOriginalProduct F α)
+      change L '' convexHull ℝ (crossOriginalProduct F α) = convexHull ℝ (L '' (crossOriginalProduct F α)) at hhull
+      exact hhull.trans (congrArg (convexHull ℝ) hImg)
+    refine ⟨D,hD,hull,he ▸ hfin,?_⟩
     change volume.real (crossOriginalProduct F α ∆ D')≤
       ((64*Real.exp 8/A)*(κ^2*Real.sqrt κ))*volume.real (crossOriginalProduct F α) at hh
     simpa only [hrMass,measureReal_def,hmass,he] using hh
