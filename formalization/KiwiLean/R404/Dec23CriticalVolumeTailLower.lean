@@ -36,14 +36,15 @@ theorem critical_finite_tail_lower_from_disk {c:ℝ} (hc:0<c)
   have hL:L≤l:=(le_max_right _ _).trans hlN
   have lp:0<l:=by omega
   have r1:1≤R:=by
-    exact (by exact_mod_cast (show 1≤max 2000 L by omega)).trans rlow
+    have one:(1:ℝ)≤((max 2000 L:ℕ):ℝ):=by exact_mod_cast (show 1≤max 2000 L by omega)
+    exact one.trans rlow
   have lupper:(l:ℝ)≤2*R:=by linarith only [Nat.ceil_lt_add_one rp.le,r1]
   have card:R^volumeExponent=(n:ℝ):=by
     change ((n:ℝ)^(1/volumeExponent))^volumeExponent=_
     rw [←Real.rpow_mul (Nat.cast_nonneg _),div_mul_cancel₀ _ (by norm_num [volumeExponent]),Real.rpow_one]
   have large:(n:ℝ)≤4*(1:ℝ)*(l:ℝ)^volumeExponent:=by
     rw [←card]
-    have h:=Real.rpow_le_rpow rp.le rl volumeExponent_pos.le
+    have h:=Real.rpow_le_rpow rp.le rl (by norm_num [volumeExponent]:0≤volumeExponent)
     have non:=Real.rpow_nonneg (Nat.cast_nonneg l) volumeExponent
     linarith
   let conf:=shieldConfinement_of_rectangle_intersection (k:=1) recordRectangleCrossingsIntersect lp
