@@ -1,0 +1,36 @@
+{
+  "module": "KiwiLean.R412.SearchBitProduct",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchBitProduct.lean",
+  "source_sha256": "646df157976e004c11446f5c37cea136e72e741aed3479eba7120c817e1e079b",
+  "object_sha256": "81eb328181e9e78cb3e5a4e33960f5de582bf940e70a55fb712941b160c92d68",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchBitProduct\t646df157976e004c11446f5c37cea136e72e741aed3479eba7120c817e1e079b\t81eb328181e9e78cb3e5a4e33960f5de582bf940e70a55fb712941b160c92d68\t2.784",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.plus_value",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.BitWork.times_value",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.BitWork.times_size",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.plus_value' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.BitWork.times_value' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.BitWork.times_size' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

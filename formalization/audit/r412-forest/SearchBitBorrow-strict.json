@@ -1,0 +1,29 @@
+{
+  "module": "KiwiLean.R412.SearchBitBorrow",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchBitBorrow.lean",
+  "source_sha256": "cb27a785a1cfdc30a9ddd15ee05010bd2a41f6b95347e7ac79fe80d729356128",
+  "object_sha256": "a8aafde0d4cf32697112e48c7dc7a280808ea1f98eacacec3c646725006257dc",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchBitBorrow\tcb27a785a1cfdc30a9ddd15ee05010bd2a41f6b95347e7ac79fe80d729356128\ta8aafde0d4cf32697112e48c7dc7a280808ea1f98eacacec3c646725006257dc\t3.386",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.ripple_plus",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.BitWork.subtract_correct",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.ripple_plus' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.BitWork.subtract_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
