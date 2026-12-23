@@ -71,7 +71,11 @@ theorem census_chunk_{index:03d} : censusCRange {a} {lo} {hi} = true := by
         (OUT / f"{name}.lean").write_text(module(["KiwiLean.S0410.CensusChunks"], body))
     (OUT / "All.lean").write_text(module(imports, ""))
     theorem_names = ", ".join(f"census_chunk_{index:03d}" for index in range(len(chunks)))
-    certified_body = f"""theorem chunkCensus_certified : chunkCensus = true := by
+    certified_body = f"""set_option maxHeartbeats 0
+set_option maxRecDepth 1000000
+set_option Elab.async false
+
+theorem chunkCensus_certified : chunkCensus = true := by
   simp [chunkCensus, censusChunks, {theorem_names}]
 """
     (OUT / "Certified.lean").write_text(module(["KiwiLean.S0410.Census.All"], certified_body))
