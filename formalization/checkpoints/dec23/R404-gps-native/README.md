@@ -365,6 +365,12 @@ A new source route removes the sharp moving-inner critical four-arm estimate: it
 
 Fixed square-grid assignment uses a regular small translation of assignment coordinates *after fixing* all outer circles. Thus a preassigned line is never claimed to have zero pivotal mass by diffuseness alone. The fixed, physically perforated board is addressed by ordinary local simply connected rectangles clipped by at most one larger rectangular hole. A positive-mass overlap child cannot belong to two limiting parents: its entire prelimit population is charged to a genuine two-component BK crowding event in each small collar. K-cell queries require one common component, not a family of unrelated pairwise connections. The additional owner/collar and patch modules are drafts when their own receipts are absent. We continue not to claim a native proof of the critical continuum laws, GPS trajectory, or ranked R404.
 
+## Native fixed-pattern transfer additions
+
+The literal annulus rim for GPS is centered at a *fixed* physical location before taking the mesh limit; site membership is tested using actual closed hexagons. The grid retention contains all full microscopic arm witnesses cofinally and never supposes an all-scale positive clock. A shared uniform per cell gives its Poisson bit from the unmarked cell mass even when that mass vanishes. The physical patch graph uses entire macroscopic overlap children so a boundary contact alone cannot connect two parents; all supplied component assignments are unmarked. The whole anomalous child population can be billed to a genuine two-component BK event. Apertures and terminal level sets are chosen at regular deterministic levels before decoding.
+ 
+The new graph-ownership, empirical grid, two-exponent, guarded decoder, and paired-fire layers are only strict where listed in strict.json; all other source in draft is work in progress. The collision geometry pays two firing rates, two rooted four-arm factors and one rough exponent-one annulus; the small-separation bill is proportional to the square root of the relative separation. The proposed finite guard-table decoder tolerates true crossings versus buffered positive tests without asserting continuity of arbitrary exact quad indicators. No passing native proof of the original full G.P.S. trajectory or scored R404 profile is asserted here. No public ranking or main branch change.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
@@ -417,16 +423,21 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSFifthChannelCost`
 - `KiwiLean.R404.Dec23GPSFifthScaling`
 - `KiwiLean.R404.Dec23GPSFiniteBallRead`
+- `KiwiLean.R404.Dec23GPSFiniteFeeLens`
 - `KiwiLean.R404.Dec23GPSFinitePatterns`
 - `KiwiLean.R404.Dec23GPSFinitePoissonCloud`
 - `KiwiLean.R404.Dec23GPSFiniteQuadGuards`
 - `KiwiLean.R404.Dec23GPSFiniteReadCore`
 - `KiwiLean.R404.Dec23GPSFiniteReadFrontier`
 - `KiwiLean.R404.Dec23GPSFiniteRecurrence`
+- `KiwiLean.R404.Dec23GPSFixedGridKeep`
 - `KiwiLean.R404.Dec23GPSFoldedClocks`
 - `KiwiLean.R404.Dec23GPSFourAnnularChannels`
 - `KiwiLean.R404.Dec23GPSFourFanGeometry`
 - `KiwiLean.R404.Dec23GPSFourRays`
+- `KiwiLean.R404.Dec23GPSFrozenCenterCore`
+- `KiwiLean.R404.Dec23GPSGridClockKernel`
+- `KiwiLean.R404.Dec23GPSGridFootprints`
 - `KiwiLean.R404.Dec23GPSHausdorffPorts`
 - `KiwiLean.R404.Dec23GPSHereditaryMetric`
 - `KiwiLean.R404.Dec23GPSHereditaryState`
@@ -436,6 +447,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSInitialPrice`
 - `KiwiLean.R404.Dec23GPSJointClockReadout`
 - `KiwiLean.R404.Dec23GPSLimitFromCutoffs`
+- `KiwiLean.R404.Dec23GPSLiteralCircle`
 - `KiwiLean.R404.Dec23GPSLocalActivation`
 - `KiwiLean.R404.Dec23GPSLocalArmExposure`
 - `KiwiLean.R404.Dec23GPSLocalBump`
@@ -443,6 +455,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSLocalCyclicArms`
 - `KiwiLean.R404.Dec23GPSLocalCylinders`
 - `KiwiLean.R404.Dec23GPSLocalImportant`
+- `KiwiLean.R404.Dec23GPSLocalPatchShape`
 - `KiwiLean.R404.Dec23GPSLocalPivotArms`
 - `KiwiLean.R404.Dec23GPSLocalSignedWindow`
 - `KiwiLean.R404.Dec23GPSLocalSurgery`
@@ -456,6 +469,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSMesoscopicSwitch`
 - `KiwiLean.R404.Dec23GPSMonotoneBalls`
 - `KiwiLean.R404.Dec23GPSMonotoneChains`
+- `KiwiLean.R404.Dec23GPSMonotoneCutoff`
 - `KiwiLean.R404.Dec23GPSMovingSkeleton`
 - `KiwiLean.R404.Dec23GPSMovingTime`
 - `KiwiLean.R404.Dec23GPSMultiSwitch`
@@ -463,6 +477,8 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSNetworkSyntax`
 - `KiwiLean.R404.Dec23GPSObservedPoissonCloud`
 - `KiwiLean.R404.Dec23GPSOccupiedHexBags`
+- `KiwiLean.R404.Dec23GPSOriginRiskShells`
+- `KiwiLean.R404.Dec23GPSOverlapGraph`
 - `KiwiLean.R404.Dec23GPSOwnBitCore`
 - `KiwiLean.R404.Dec23GPSOwnerStability`
 - `KiwiLean.R404.Dec23GPSPhysicalClockArms`
@@ -472,6 +488,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSPhysicalDilation`
 - `KiwiLean.R404.Dec23GPSPhysicalGuardMetric`
 - `KiwiLean.R404.Dec23GPSPhysicalNetwork`
+- `KiwiLean.R404.Dec23GPSPhysicalParentCharge`
 - `KiwiLean.R404.Dec23GPSPhysicalPivotExtraction`
 - `KiwiLean.R404.Dec23GPSPhysicalPivotalLaplace`
 - `KiwiLean.R404.Dec23GPSPhysicalQuadEncoding`
@@ -495,6 +512,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSQuadRusso`
 - `KiwiLean.R404.Dec23GPSQuadTiling`
 - `KiwiLean.R404.Dec23GPSReferenceSigns`
+- `KiwiLean.R404.Dec23GPSRoundCoordinates`
 - `KiwiLean.R404.Dec23GPSScaledMeasureLaplace`
 - `KiwiLean.R404.Dec23GPSSecondPivot`
 - `KiwiLean.R404.Dec23GPSSharpRate`
@@ -504,6 +522,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSSpaceTimePoisson`
 - `KiwiLean.R404.Dec23GPSStarSectors`
 - `KiwiLean.R404.Dec23GPSStateAction`
+- `KiwiLean.R404.Dec23GPSStaticMixedWord`
 - `KiwiLean.R404.Dec23GPSTwoSidedClocks`
 - `KiwiLean.R404.Dec23GPSUncoloredPivotalDriver`
 - `KiwiLean.R404.Dec23GPSUniformClock`

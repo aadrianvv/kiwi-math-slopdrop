@@ -61,7 +61,7 @@ theorem physical_span {J:Type*} {l:Filter J} {R:J→ℝ} (rp:∀ᶠ n in l,0<R n
   rw [show dist (axialMesh (R n) x) (axialMesh (R n) y)=(latticeDist x y:ℝ)/R n from dist_scaledCoordinates pos _ _] at tr
   dsimp only [e] at us vw
   have large:((2*t n:ℕ):ℝ)/R n<(latticeDist x y:ℝ)/R n:=by
-    push_cast;linarith only [far,us,vw,tri,tr,bound]
+    push_cast;rw [mul_div_assoc];linarith only [far,us,vw,tri,tr,bound]
   refine ⟨x,hx,y,hy,?_⟩
   exact_mod_cast (div_lt_div_iff_of_pos_right pos).mp large
 

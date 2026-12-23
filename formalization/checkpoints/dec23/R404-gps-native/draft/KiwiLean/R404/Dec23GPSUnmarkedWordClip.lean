@@ -48,7 +48,7 @@ theorem clipped_disk_cost {D:ℝ→Set Site} {B θ M:ℝ} {N s t j:ℕ}
   apply Real.rpow_le_rpow (by positivity) _ θ0
   have Lp : 0<L := zero_lt_one.trans_le L1
   have h2 : (2:ℝ)≤t := by exact_mod_cast (show 2≤t by omega)
-  have rr : 2*k≤L := by dsimp [L];nlinarith only [mul_le_mul_of_nonneg_right N1 kp.le]
+  have rr : 2*k≤L := by dsimp [L];nlinarith only [mul_le_mul_of_nonneg_right N1 kp.le,kp.le]
   apply div_le_div₀ (by positivity) _ (div_pos tp Lp) _
   · rw [Sval];dsimp [L];nlinarith only [mul_nonneg (show 0≤(N:ℝ)*k by positivity) sp.le]
   · rw [J,div_le_div_iff₀ Lp kp]

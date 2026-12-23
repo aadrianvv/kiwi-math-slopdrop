@@ -37,6 +37,7 @@ theorem common_component_graph {J I:Type*} (U:Set Site) (A:I→Set Site) (P:J→
       · exact names_connected pos cover AZ f
       · exact path.trans (names_connected pos cover BZ f)
   · rintro ⟨p,hp,H⟩
+    have pr:=hp
     obtain ⟨x,hx,eq,_⟩:=hp
     have xp:x∈p.2:=by rw [eq];exact Walk.refl hx
     refine ⟨x,hx.1,?_⟩;intro k
@@ -44,7 +45,7 @@ theorem common_component_graph {J I:Type*} (U:Set Site) (A:I→Set Site) (P:J→
     refine ⟨z,hz,?_⟩
     have go {r:J×Set Site} (W:ReflTransGen (link U P h) p r):∀v∈r.2,Walk U x v:=by
       induction W with
-      | refl=>exact fun _ hv=>parent_walk hp xp hv
+      | refl=>exact fun _ hv=>parent_walk pr xp hv
       | tail _ E ih=>
         obtain ⟨_,hr,s,hs,sub,_⟩:=E
         have pair:=sub (Walk.refl hs);exact fun _ hv=>(ih _ pair.1).trans (parent_walk hr pair.2 hv)

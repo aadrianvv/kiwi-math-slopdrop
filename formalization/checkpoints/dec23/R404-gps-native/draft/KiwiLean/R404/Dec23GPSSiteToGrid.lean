@@ -35,7 +35,7 @@ theorem cell_clock_process (m:FiniteMeasure Z) (E:J→Set Z) (me:∀j,Measurable
   · intro j t;exact (measurable_threshold _).comp (measurable_pi_apply j)
   · intro c j t u le hit
     have H:c∉avoids (timedCell E (fun _=>t) j):=by
-      intro N;simpa only [cellArrival,occupancy,ite_eq_left N] using hit
+      intro N;exact Bool.false_ne_true (by simpa only [cellArrival,occupancy,ite_eq_left N] using hit)
     apply ite_eq_right
     intro N;apply H;intro k hk mem;exact N k hk ⟨mem.1,mem.2.trans le⟩
   · intro w j t u le hit
@@ -54,21 +54,25 @@ theorem cell_clock_process (m:FiniteMeasure Z) (E:J→Set Z) (me:∀j,Measurable
 
 def cellPoints (tag:I→J) (z:I→Z) (j:J):Set Z:={p|∃i,tag i=j ∧ p=z i}
 
-omit [Fintype J] [Fintype L] [MeasurableSpace Z] [Nonempty Z] in
+omit [Fintype J] [MeasurableSpace Z] [Nonempty Z] in
 theorem cell_union_exact (tag:I→J) (z:I→Z) (c:Cloud (Z×Bias)) (j:J) (t:Bias):
     cellArrival (cellPoints tag z) c j t=true ↔ ∃i,tag i=j ∧ arrived z c i t=true:=by
   have hit {A:Set (Z×Bias)}:c∉avoids A ↔ ∃k<c.1,c.2 k∈A:=by
-    simp only [avoids,Set.mem_setOf_eq,not_forall,Classical.not_imp,not_not]
+    constructor
+    · intro H;by_contra no;apply H;intro k hk mem;exact no ⟨k,hk,mem⟩
+    · rintro ⟨k,hk,mem⟩ H;exact H k hk mem
   have yes {K:Type*} (P:K→Set (Z×Bias)) (i:K):
       occupancy P c i=true ↔ ∃k<c.1,c.2 k∈P i:=by
     by_cases H:c∈avoids (P i)
     · simp [occupancy,H,←hit]
     · simp [occupancy,H,←hit]
-  change occupancy _ c j=true ↔ ∃_, _ ∧ occupancy _ c _=true
-  simp_rw [yes]
   constructor
-  · rintro ⟨k,hk,⟨⟨i,tagI,loc⟩,time⟩⟩;exact ⟨i,tagI,k,hk,loc,time⟩
-  · rintro ⟨i,tagI,k,hk,loc,time⟩;exact ⟨k,hk,⟨i,tagI,loc⟩,time⟩
+  · intro h
+    obtain ⟨k,hk,⟨⟨i,tagI,loc⟩,time⟩⟩:=(yes (timedCell (cellPoints tag z) (fun _=>t)) j).mp h
+    exact ⟨i,tagI,(yes (siteCell z (fun _=>t)) i).mpr ⟨k,hk,loc,time⟩⟩
+  · rintro ⟨i,tagI,active⟩
+    obtain ⟨k,hk,loc,time⟩:=(yes (siteCell z (fun _=>t)) i).mp active
+    exact (yes (timedCell (cellPoints tag z) (fun _=>t)) j).mpr ⟨k,hk,⟨i,tagI,loc⟩,time⟩
 
 #print axioms cell_clock_process
 #print axioms cell_union_exact

@@ -1,20 +1,12 @@
-import KiwiLean.R404.Dec23GPSWildcardAnnulus
+import KiwiLean.R404.Dec23GPSStaticMixedWord
+import KiwiLean.R404.Dec23GPSActualFiniteFee
 import KiwiLean.R404.Dec23GPSDyadicPriceAlgebra
-import KiwiLean.R404.Dec23GPSFiniteRecurrence
 
 noncomputable section
 open Real Set Function Finset MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal BigOperators Classical
 namespace KiwiLean.R404.Triangular.GPSLocal
 open GPSMarks
-
-def staticEvent (s t : ℕ) : Set Config := {w | ∃σ:Nolin.MixedWord 4,w∈Nolin.relaxedEvent σ s t}
-
-private theorem static_dom {S T:ℕ} (a:1≤S) (b:S+1<T) (w:Config) (h:wildcard 0 S T w (fun _=>false)):w∈staticEvent S T:=by
-  obtain ⟨σ,word⟩:=static_mixed_bound a b h
-  exact ⟨σ,by simpa only [show shiftConfig 0 w=w by funext z;simp [shiftConfig]] using word⟩
-theorem actual_finite_fee (p q:Bias):finiteFee p q:=fun _ _ _ _ st op out=>
-  finite_three_zone_recurrence st op out (fun z=>2^idx z) idx_control p q
 
 theorem marked_dyadic_recurrence (a A : ℝ) (p q : Bias) (ap : 1≤a) (A0 : 1≤A)
     (coef : 25*a^8≤A) (i j : ℕ) (wide : i+5<j)

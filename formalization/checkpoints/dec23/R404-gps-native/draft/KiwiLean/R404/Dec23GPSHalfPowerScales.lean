@@ -52,7 +52,7 @@ theorem half_power_price {R c e q L D:ℝ} (cp:0<c) (ep:0<e) (rp:0<R) (room:2≤
   have combine:R^(1/4:ℝ)*R^(1/2:ℝ)=R^(3/4:ℝ):=by rw [←Real.rpow_add rp];norm_num
   calc _ = D*q*(R^(5/4:ℝ)/(2:ℝ)^j)*gamma^(K+1):=by ring
        _ ≤ D*q*((4/c)*R^(1/4:ℝ))*((2*e)^(1/2:ℝ)*R^(1/2:ℝ)):=by
-         apply mul_le_mul (mul_le_mul_of_nonneg_left a (mul_nonneg d0 q0)) b (by positivity) (by positivity)
+         apply mul_le_mul (mul_le_mul_of_nonneg_left a (mul_nonneg d0 q0)) b (pow_nonneg (zero_le_one.trans mixed_choices.2.2.2.le) _) (by positivity)
        _ = (D*(4/c)*(2*e)^(1/2:ℝ))*(q*R^(3/4:ℝ)):=by rw [←combine];ring
        _ ≤ (D*(4/c)*(2*e)^(1/2:ℝ))*L:=mul_le_mul_of_nonneg_left rate (by positivity)
        _ = _:=by ring

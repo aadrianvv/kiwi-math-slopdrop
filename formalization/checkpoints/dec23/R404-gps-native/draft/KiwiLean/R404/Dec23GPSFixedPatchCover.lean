@@ -35,7 +35,7 @@ theorem fixed_patch_graph {R η B:ℝ} (rp:0<R) (ep:0<η) (U:Set Site)
   intro J
   let pick:=fun z=>address η (axialMesh R z)
   refine ⟨pick,fun z hz=>?_,Overlap.patch_graph U _ pick h pos (fun i _ j hj=>ball_cover rp ep size i hj.2) gap⟩
-  apply Set.Finite.mem_toFinset.mpr
+  apply (finite_addresses (B:=B) ep).mem_toFinset.mpr
   exact ⟨axialMesh R z,bound z hz,rfl⟩
 
 /-- A small patch and every subpatch can meet at most one of the rounded
@@ -47,7 +47,7 @@ theorem at_most_one {X I:Type*} [PseudoMetricSpace X] {W:Set X} {ρ w:ℝ} (c:I�
   rintro i j ⟨x,hx,hxi⟩ ⟨y,hy,hyj⟩;by_contra ne
   have a:=Metric.mem_closedBall.mp hxi;have b:=Metric.mem_closedBall.mp hyj
   have d:dist (c i) (c j)≤dist (c i) x+dist x y+dist y (c j):=
-    (dist_triangle _ y _).trans (add_le_add_right (dist_triangle _ x _) _)
+    (dist_triangle _ y _).trans (add_le_add (dist_triangle _ x _) (le_refl _))
   rw [dist_comm (c i) x] at d
   linarith only [narrow x hx y hy,a,b,d,sep i j ne]
 
@@ -62,7 +62,7 @@ theorem remove_local {X I:Type*} {W:Set X} (H:I→Set X)
       obtain ⟨j,mem⟩:=Set.mem_iUnion.mp all
       have eq:=one i j hi ⟨x,hx,mem⟩
       exact no (eq.symm ▸ mem)
-  · left;apply Set.Subset.antisymm Set.diff_subset
+  · left;apply Set.Subset.antisymm Set.sdiff_subset
     intro x hx;refine ⟨hx,?_⟩;intro all
     obtain ⟨i,mem⟩:=Set.mem_iUnion.mp all;exact hit ⟨i,x,hx,mem⟩
 

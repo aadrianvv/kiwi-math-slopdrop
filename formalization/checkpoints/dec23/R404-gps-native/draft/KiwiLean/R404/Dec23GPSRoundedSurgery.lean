@@ -23,11 +23,11 @@ private theorem all_stain (F:Finset Site) (D:Set Site) (r:ℕ) (u:Config) (color
   by_cases occupied:∃i∈F,z∈boxAround i r
   · obtain ⟨i,hi,zi⟩:=occupied
     have H:∃k∈F,z∈boxAround k r:=⟨i,hi,zi⟩
-    simp only [coloured,stain,mem_setOf_eq,ite_eq_left H]
+    simp only [coloured,stain,mem_ofPred_eq,ite_eq_left H]
     exact and_congr_right (fun _=>⟨fun h=>h.elim (fun h'=>(h'.2 i hi ((E i hi).mpr zi)).elim)
       (fun ⟨_,_,_,c⟩=>c),fun c=>Or.inr ⟨i,hi,(E i hi).mpr zi,c⟩⟩)
   · have H:∀i∈F,z∉footprint F r i:=fun i hi hz=>occupied ⟨i,hi,(E i hi).mp hz⟩
-    simp only [coloured,stain,mem_setOf_eq,ite_eq_right occupied]
+    simp only [coloured,stain,mem_ofPred_eq,ite_eq_right occupied]
     exact and_congr_right (fun _=>⟨fun h=>h.elim And.left (fun ⟨i,hi,hz,_⟩=>(H i hi hz).elim),fun c=>Or.inl ⟨c,H⟩⟩)
 
 private theorem nest {F:Finset Site} {D:Set Site} {u:Config} {color b:Bool} {P Q:Site→Set Site}

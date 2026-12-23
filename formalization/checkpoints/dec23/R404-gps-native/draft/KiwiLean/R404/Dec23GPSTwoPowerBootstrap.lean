@@ -24,7 +24,7 @@ theorem row_sum {β κ γ δ:ℝ} (k0:0<κ) (g1:1<γ) (eq:κ*γ=β) (d0:0<δ) (g
   apply (mul_le_mul_of_nonneg_left gs (pow_nonneg k0.le _)).trans_eq
   rw [←eq,mul_pow,div_pow,one_pow]
   have ng:γ^(j-K)*γ^K=γ^j:=by rw [←pow_add,Nat.sub_add_cancel room]
-  field_simp [gp.ne',d0.ne'];linear_combination κ^j*ng.symm
+  field_simp [gp.ne',d0.ne'];rw [←ng];ring
 
 /-- The diagonal inward induction at a fixed outer j is still essential.
 The interaction scale beta and the clock smallness scale beta^J are
@@ -32,7 +32,7 @@ unchanged even though the row exponents depend on the inner index i. -/
 theorem two_power_bootstrap (X:ℕ→ℕ→ℝ) (nn:∀i j,0≤X i j) {Q A β δ:ℝ}
     (q:0≤Q) (ac:0<A) (b1:1≤β) (d0:0<δ) (κ γ:ℕ→ℝ) (k0:∀i,0<κ i) (g1:∀i,1<γ i)
     (row:∀i,κ i*γ i=β) (gap:∀i,δ≤γ i-1) (J:ℕ) (small:Q*β^J*(2*A)^3≤δ)
-    (close:∀i j,j≤i+5→X i j≤2*A)
+    (close:∀ i j, j ≤ i+5 →X i j≤2*A)
     (recurrence:∀i j,i+5<j→X i j≤A+A*Q*(κ i)^j*∑n∈Ico i j,
       (γ i)^n*X 0 (n-3)*X i (n-3)*X (n+2) j):
     ∀j≤J,∀i,X i j≤2*A:=by
@@ -54,7 +54,7 @@ theorem two_power_bootstrap (X:ℕ→ℕ→ℝ) (nn:∀i j,0≤X i j) {Q A β δ
           have L:=earlier _ out (out.le.trans bound) 0
           have M:=earlier _ out (out.le.trans bound) a
           have R:=inner (j-(n+2)) (show j-(n+2)<d by omega) (n+2) rfl
-          calc _≤(γ a)^n*(2*A)*(2*A)*(2*A):=by gcongr <;> first | exact nn _ _ | exact L | exact M | exact R | positivity
+          calc _≤(γ a)^n*(2*A)*(2*A)*(2*A):=by gcongr <;> exact nn _ _
                _=_:=by ring
         have I:Ico a j⊆range j:=fun n hn=>mem_range.mpr (mem_Ico.mp hn).2
         have boundSum:=Finset.sum_le_sum dom

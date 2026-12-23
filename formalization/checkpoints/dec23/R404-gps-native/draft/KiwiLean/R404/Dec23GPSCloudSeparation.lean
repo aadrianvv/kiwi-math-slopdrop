@@ -29,13 +29,13 @@ theorem projected_simple (m:FiniteMeasure Z) (f:Z→Y) (mf:Measurable f)
     exact (h i hi (mem_univ _)).elim
   · let baseLaw:Measure Z:=m.normalize
     let V:=Measure.infinitePi (fun _:ℕ=>baseLaw)
-    letI : IsProbabilityMeasure baseLaw:=by dsimp only [baseLaw];infer_instance
-    letI : IsProbabilityMeasure V:=by dsimp only [V];infer_instance
+    let : IsProbabilityMeasure baseLaw:=by dsimp only [baseLaw];infer_instance
+    let : IsProbabilityMeasure V:=by dsimp only [V];infer_instance
     have nf (y:Y):baseLaw (f ⁻¹' {y})=0:=by
       change (m.normalize:Measure Z) (f ⁻¹' {y})=0
       rw [m.toMeasure_normalize_eq_of_nonzero zero,Measure.smul_apply,diffuse y,smul_zero]
     have two:∀ᵐ p ∂baseLaw.prod baseLaw,f p.1≠f p.2:=by
-      apply (ae_prod_iff_ae_ae (measurableSet_eq_fun (mf.comp measurable_fst) (mf.comp measurable_snd)).compl).mpr
+      apply (Measure.ae_prod_iff_ae_ae (measurableSet_eq_fun (mf.comp measurable_fst) (mf.comp measurable_snd)).compl).mpr
       apply Eventually.of_forall;intro x
       rw [ae_iff];convert nf (f x) using 2;ext z;simp [eq_comm]
     have pa (i j:ℕ) (ne:i≠j) : ∀ᵐ s ∂V,f (s i)≠f (s j):=by

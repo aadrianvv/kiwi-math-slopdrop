@@ -32,14 +32,15 @@ theorem endpoint_spans {U:Set Site} {P:J→Set Site} {pick:Site→J} {h:ℕ} (po
     (cover:∀x∈U,U∩boxAround x (h+1)⊆P (pick x)) {x y:Site}
     (W:Walk U x y) (d:h≤latticeDist x y):parent U P h (named U P (pick x,x)):=by
   obtain ⟨k,dist,Q⟩:=(W.prefix_latticeDist pos).resolve_left (fun H=>d.not_gt H.1)
-  have Q':Walk (U∩P (pick x)) x k:=Q.mono (fun z hz=>⟨hz.1,cover x W.1 ⟨hz.1,(show latticeDist x z≤h from hz.2).trans (Nat.le_succ h)⟩⟩)
+  have sub : U∩boxAround x h ⊆ U∩P (pick x) := fun z hz=>⟨hz.1,cover x W.1 ⟨hz.1,(show latticeDist x z≤h from hz.2).trans (Nat.le_succ h)⟩⟩
+  have Q':Walk (U∩P (pick x)) x k:=Q.mono sub
   exact ⟨x,Q'.1,rfl,x,Walk.refl Q'.1,k,Q',dist.ge⟩
 
 theorem names_connected {U:Set Site} {P:J→Set Site} {pick:Site→J} {h:ℕ} (pos:0<h)
     (cover:∀x∈U,U∩boxAround x (h+1)⊆P (pick x)) {x y:Site}
     (W:Walk U x y) (gap:2*h≤latticeDist x y):
     ReflTransGen (link U P h) (named U P (pick x,x)) (named U P (pick y,y)):=by
-  exact ReflTransGen.lift (named U P) (fun _ _ e=>links_lift e) (((patch_graph U P pick h pos cover gap).mp W).2)
+  exact ReflTransGen.lift (named U P) (fun _ _ e=>links_lift e) _ _ (((patch_graph U P pick h pos cover gap).mp W).2)
 
 theorem named_mem {U:Set Site} {P:J→Set Site} {pick:Site→J} {h:ℕ}
     (cover:∀x∈U,U∩boxAround x (h+1)⊆P (pick x)) {x:Site} (hx:x∈U):x∈(named U P (pick x,x)).2:=
@@ -62,7 +63,7 @@ theorem parent_graph (U A Z:Set Site) (P:J→Set Site) (pick:Site→J)
     have py:=endpoint_spans pos cover W.symm (by simpa only [latticeDist_comm y x] using d)
     have lx:x∈(F (pick x,x)).2:=Walk.refl ⟨W.1,cover _ W.1 ⟨W.1,by simp [boxAround,latticeDist_self]⟩⟩
     have ly:y∈(F (pick y,y)).2:=Walk.refl ⟨W.target_mem,cover _ W.target_mem ⟨W.target_mem,by simp [boxAround,latticeDist_self]⟩⟩
-    exact ⟨_,_,px,py,⟨x,hx,lx⟩,⟨y,hy,ly⟩,ReflTransGen.lift F (fun _ _ e=>links_lift e) path⟩
+    exact ⟨_,_,px,py,⟨x,hx,lx⟩,⟨y,hy,ly⟩,ReflTransGen.lift F (fun _ _ e=>links_lift e) _ _ path⟩
   · rintro ⟨p,q,hp,_,⟨x,xa,xp⟩,⟨y,yz,yq⟩,route⟩
     refine ⟨x,xa,y,yz,?_⟩
     have go {r:J×Set Site} (walk:ReflTransGen (link U P h) p r):∀z∈r.2,Walk U x z:=by

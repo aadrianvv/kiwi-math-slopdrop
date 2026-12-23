@@ -1,4 +1,4 @@
-import KiwiLean.R404.Dec23GPSMarkedDyadic
+import KiwiLean.R404.Dec23GPSStaticMixedWord
 import KiwiLean.R404.Dec23GPSMixedShell
 import KiwiLean.R404.Dec23GPSContinuousScales
 import KiwiLean.R404.Dec23GPSUnmarkedWordClip

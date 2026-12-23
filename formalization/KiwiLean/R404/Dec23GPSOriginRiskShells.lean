@@ -45,7 +45,7 @@ theorem raw_origin_dyadic (a A : ℝ) (ap : 1≤a) (a4 : a<4) (q : Bias)
     change cap*(β^n*normalized a half q 0 (n-3)*normalized a half q 0 (n-3)*normalized a half q (n+2) j)≤_
     calc
       _ ≤ cap*(β^n*(2*A)*(2*A)*(2*A)) := by
-        gcongr <;> first | exact h1 | exact h2 | exact cp | exact g0 _ _ | positivity
+        gcongr <;> exact g0 _ _
       _ = _ := by ring
   refine (Finset.sum_le_sum point).trans ?_
   rw [←Finset.mul_sum]

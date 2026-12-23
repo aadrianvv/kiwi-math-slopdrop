@@ -37,9 +37,10 @@ theorem control_finite (μ:Measure Ω) [IsProbabilityMeasure μ] {m:Ω→FiniteM
 
 theorem control_null (μ:Measure Ω) {m:Ω→FiniteMeasure Z} (hm:Measurable m) {S:Set Z} (ms:MeasurableSet S)
     (null:annealedControl μ m S=0):∀ᵐw ∂μ,(m w:Measure Z) S=0:=by
-  rw [annealedControl,Measure.bind_apply ms (measurable_attenuate.comp hm).aemeasurable,
-    lintegral_eq_zero_iff ((Measure.measurable_coe ms).comp (measurable_attenuate.comp hm))] at null
-  filter_upwards [null] with w h
+  rw [annealedControl,Measure.bind_apply ms (measurable_attenuate.comp hm).aemeasurable] at null
+  have mf : Measurable (fun w=>attenuate (m w) S) := (Measure.measurable_coe ms).comp (measurable_attenuate.comp hm)
+  have H := (lintegral_eq_zero_iff mf).mp (show (∫⁻w,attenuate (m w) S ∂μ)=0 from null)
+  filter_upwards [H] with w h
   change ((m w:Measure Z) univ)⁻¹*(m w:Measure Z) S=0 at h
   exact (mul_eq_zero.mp h).resolve_left (by simp [measure_ne_top])
 
