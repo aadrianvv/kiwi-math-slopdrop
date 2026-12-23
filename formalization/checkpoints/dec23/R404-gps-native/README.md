@@ -238,12 +238,42 @@ fixed-annulus two-sign endpoint (not counted as a direct strict original
 until its full prior closure is replayed). Its disk-arms→square-clock calibration
 input is separately sourced and verified at edab094df7dfb101e27a4285c176672d03da4076.
 
+## Scaling, cutoff metric margins, actual local arms
+
+The exact physical dilation identity now acts on the entire metrized hereditary
+state law, so for the power-normalized clock (site rate R^(-3/4)) nonzero moving
+times all follow from a weak law at the one reference time with the same sign.
+At the critical time there is a separate verified lattice Russo bound from
+the normalized near-critical pivotal counts and the critical crossing tests.
+Neither fixed-sign weak input is inferred merely from compactness.
+
+For the thickening of a true physical quad, a strictly easier guard is
+automatically crossed by any colored continuum which crosses the thickening
+and approaches both ends, with a radius chosen strictly positive uniformly
+in the state. Accordingly finite almost-crossing discrepancy probabilities
+bound uniform-in-time physical state-metric failure, without measurability
+of an uncountable supremum. The exact annealed unprotected discrepancy sum is
+also strict. For *a lattice connection in any permitted region*, a site
+pivotal with a protected surrounding box forces two disjoint open arms and
+two disjoint closed arms in the same actual failed field. This statement
+does not impose a cyclic landing order; the geometric interpolation, arm
+stability probability and finite-network limit must still be accounted for.
+
+A separate strict arc lemma trims every embedded normed-space arc to two
+ordered inner endpoints in arbitrarily given end neighborhoods, each with
+a true straight access segment from the complement of the same trimmed
+subarc. This is a geometric input into a Jordan-curve-extension route,
+not yet by itself ambient straightening of arbitrary plane arcs.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
 
 - `KiwiLean.R404.Dec23GPSActivatedClocks`
+- `KiwiLean.R404.Dec23GPSAlmostCrossing`
+- `KiwiLean.R404.Dec23GPSAnnealedCutoffError`
 - `KiwiLean.R404.Dec23GPSAnnealedPivotal`
+- `KiwiLean.R404.Dec23GPSArcNearest`
 - `KiwiLean.R404.Dec23GPSAtomicPivotalMean`
 - `KiwiLean.R404.Dec23GPSBumpExpectation`
 - `KiwiLean.R404.Dec23GPSCadlagMarks`
@@ -253,6 +283,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSConditionalMarks`
 - `KiwiLean.R404.Dec23GPSContinuityTimes`
 - `KiwiLean.R404.Dec23GPSContinuumStrip`
+- `KiwiLean.R404.Dec23GPSCriticalStability`
 - `KiwiLean.R404.Dec23GPSFinitePatterns`
 - `KiwiLean.R404.Dec23GPSFiniteQuadGuards`
 - `KiwiLean.R404.Dec23GPSFoldedClocks`
@@ -262,11 +293,15 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSIndependentPhysicalClocks`
 - `KiwiLean.R404.Dec23GPSLimitFromCutoffs`
 - `KiwiLean.R404.Dec23GPSLocalBump`
+- `KiwiLean.R404.Dec23GPSLocalPivotArms`
 - `KiwiLean.R404.Dec23GPSMarkedPathLaw`
 - `KiwiLean.R404.Dec23GPSMonotoneChains`
 - `KiwiLean.R404.Dec23GPSMovingSkeleton`
 - `KiwiLean.R404.Dec23GPSMovingTime`
 - `KiwiLean.R404.Dec23GPSPhysicalCox`
+- `KiwiLean.R404.Dec23GPSPhysicalCutoffError`
+- `KiwiLean.R404.Dec23GPSPhysicalDilation`
+- `KiwiLean.R404.Dec23GPSPhysicalGuardMetric`
 - `KiwiLean.R404.Dec23GPSPhysicalPivotalLaplace`
 - `KiwiLean.R404.Dec23GPSPhysicalQuadEncoding`
 - `KiwiLean.R404.Dec23GPSPhysicalSkeleton`
@@ -284,7 +319,9 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSQuadPredecessors`
 - `KiwiLean.R404.Dec23GPSQuadRusso`
 - `KiwiLean.R404.Dec23GPSQuadTiling`
+- `KiwiLean.R404.Dec23GPSReferenceSigns`
 - `KiwiLean.R404.Dec23GPSScaledMeasureLaplace`
+- `KiwiLean.R404.Dec23GPSSharpRate`
 - `KiwiLean.R404.Dec23GPSSignedCutoffDriver`
 - `KiwiLean.R404.Dec23GPSSignedUnmarkedDriver`
 - `KiwiLean.R404.Dec23GPSSpaceTimePoisson`
