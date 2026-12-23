@@ -1,0 +1,41 @@
+{
+  "scope": "Strict partial proofs of S0012. Neither ranked manuscript is yet completely formalized.",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> <source>",
+  "modules": [
+    {
+      "module": "KiwiLean/S0012/Offspring",
+      "source_sha256": "1ead4cc2f548d4377a50f2872f1623e8234a038e518eb128da9f783ce46d0fc0",
+      "object_sha256": "7ff07858f92db65d36c0822dc2c8a903b50759dc5fbfdd5d6df72fbbb44fd150",
+      "log_sha256": "fd2eecccb768096ab0075e31b03bedb9ce2d9bb8897843407c4037129cfd1d9a",
+      "audit": "'KiwiLean.S0012.mean_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.typeLaw' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/Moments",
+      "source_sha256": "2035396ff4ba1e367d5e621c275f48501164ce5fd43e796be056fa7a57927186",
+      "object_sha256": "b70442cfda94326510bd00a84c3b6f971b7b469d6c1e59606cab1a8f6bfd4ca8",
+      "log_sha256": "7e4ddb55b8d4d38f55a8bb2dc595242cc27e6d0f2f6ab0fb16228e9584e099c4",
+      "audit": "'KiwiLean.S0012.logMoment_summable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.powerMoment_not_summable' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/Tree",
+      "source_sha256": "9495c08d755281fd4ec24dfe53163dad39790967a6774aeb890a8febd0b4ca84",
+      "object_sha256": "0ea725f75a761249e06ff74d2eee2fbf9b6ea543a8435b64f1895bfff1b4a913",
+      "log_sha256": "95ee57ec3ca2f11f99eca038d2305dbab6d19fc8c0cf29b4819268ae43ded024",
+      "audit": "'KiwiLean.S0012.legalRay_iff' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/GaltonWatson",
+      "source_sha256": "423346c96b22570d15eadf7655379e7f7303763e0c4b86c3eb913fc9120c3600",
+      "object_sha256": "3cb895edebb2d2a8ff7a97f06f4486f17bd447a32bd60147cb8bbf44380e6aaf",
+      "log_sha256": "e2cb6e9d1ad33a7c50997baafe3bae7fdb0a2c9be68466ab75604da1d5e8186e",
+      "audit": "'KiwiLean.S0012.forest_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.fresh_forest' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/Visibility",
+      "source_sha256": "6209544093b2d21c3eccf1aa9ff3fb72e4217737e5b5db7f1bda5078e5090a87",
+      "object_sha256": "c063d745482f273b84f621cdfbf6c48b9e7d4b414cd8a26b5ab76018af5b4e4a",
+      "log_sha256": "3387cf9dbebad2c27f2e0bb3a1dc5128630319036a3dc393e3e851855944d76a",
+      "audit": "'KiwiLean.S0012.Schedule.censoredRoute_states' depends on axioms: [propext, Quot.sound]"
+    }
+  ]
+}
