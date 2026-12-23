@@ -1,0 +1,38 @@
+{
+  "module": "KiwiLean.R412.SearchTapeAdaptiveFees",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeAdaptiveFees.lean",
+  "source_sha256": "6a3cc1d621c222ddc6c97900a9c04587ae161ba387d1df6473d46b7b7b5800e5",
+  "object_sha256": "44bf2188addd414051cd79a6eb155400eb46bb82295a598cc918e26ebf346f51",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeAdaptiveFees\t6a3cc1d621c222ddc6c97900a9c04587ae161ba387d1df6473d46b7b7b5800e5\t44bf2188addd414051cd79a6eb155400eb46bb82295a598cc918e26ebf346f51\t3.118",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.adaptiveTick_fee",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.BitWork.wordGate_end",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.BitWork.wordGate_fee",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.adaptiveTick_fee' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.wordGate_end' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.wordGate_fee' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

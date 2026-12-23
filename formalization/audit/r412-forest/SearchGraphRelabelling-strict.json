@@ -1,0 +1,46 @@
+{
+  "module": "KiwiLean.R412.SearchGraphRelabelling",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchGraphRelabelling.lean",
+  "source_sha256": "442db0f6d65d28a147e6c83d842a24f894308c0f16ff2f13c3ced2fefa1209d4",
+  "object_sha256": "2e9adf280c449c717fa1c4ea413c2b856d25e032b67a492c7ed554063734d4c8",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchGraphRelabelling\t442db0f6d65d28a147e6c83d842a24f894308c0f16ff2f13c3ced2fefa1209d4\t2e9adf280c449c717fa1c4ea413c2b856d25e032b67a492c7ed554063734d4c8\t3.043",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Proposal.relabelSource_valid",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.graph_distance_relabel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.weighted_optimum_relabel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.integer_certificate_relabel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Proposal.relabelSource_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.graph_distance_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.weighted_optimum_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.integer_certificate_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
