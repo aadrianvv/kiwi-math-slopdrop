@@ -1,0 +1,29 @@
+{
+  "module": "KiwiLean.R412.SearchForestStockCost",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestStockCost.lean",
+  "source_sha256": "f2a2d75b32d9655dde42a581b6c16b82597c09f594147f7e0671cf4c74c2bfc1",
+  "object_sha256": "cd79e18d001b670d1cad6b2a910d2ddefc61cdae6efa04f62ecb766e10f6ce7a",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestStockCost\tf2a2d75b32d9655dde42a581b6c16b82597c09f594147f7e0671cf4c74c2bfc1\tcd79e18d001b670d1cad6b2a910d2ddefc61cdae6efa04f62ecb766e10f6ce7a\t4.898",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.surveyPage_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.survey_growth",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.surveyPage_bounds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.survey_growth' depends on axioms: [propext, Quot.sound]\n"
+}
