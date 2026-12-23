@@ -842,9 +842,9 @@ nonnegativity of the truncated drops in every dimension.
 `D_C k ≤ D_A (k + n_A - n_C)` for `C ≤ A` coordinatewise, one coordinate at a time.
 
 [The log-concavity framework](KiwiLean/R229/LogConcave.lean) sets up the segment sums `F` and their
-shifted form `G`, and proves the summed left-endpoint inequality
-`f (i-1) F f (i+1) (j+1) ≤ f i F f i j` for a nonnegative log-concave `f`, which is one of the two
-ingredients of the manuscript's interval comparison.
+shifted form `G`, proves the two summed endpoint inequalities for a nonnegative log-concave `f`, and from
+them derives the **two interval-sum comparisons** of the manuscript's Lemma 3:
+`F(i+1,j-1) F(i-1,j+1) ≤ F(i,j)²` and `F(i-1,j-1) F(i+1,j+1) ≤ F(i,j)²`.
 
 The unimodality theorem itself, the full log-concavity of the truncated drops and the assembly of §4 are
 not formalized; see [the scope note](R229-SCOPE.md) and the [replay script](replays/check-r229.sh).

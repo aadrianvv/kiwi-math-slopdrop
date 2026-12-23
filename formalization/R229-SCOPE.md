@@ -46,11 +46,15 @@ where `rank V k` counts the exponent vectors below `V` of total degree `k`.
 - the segment sums `F f i j` over `[i, j]` and the shifted sums `G f i n` over `n` consecutive integers,
   with the bridge `F_eq_G`, the decompositions `F_succ_top`, `F_pred_bot`, and monotonicity in the segment
   (`F_le`);
-- **`F_mul_left`**: for a nonnegative `f` satisfying the log-concavity inequality
-  `f (x-1) f y ≤ f x f (y-1)` (`x ≤ y`), the sum `f (i-1) Σ_{s=i+1}^{i+1+n} f s` is at most
-  `f i Σ_{s=i}^{i+n-1} f s`, by induction on `n`; in interval form
-  **`F_mul_left_Icc`**: `f (i-1) F f (i+1) (j+1) ≤ f i F f i j` for all `i, j`. This is one of the two
-  summed inequalities behind the manuscript's interval comparison `F(i+1,j-1)F(i-1,j+1) ≤ F(i,j)²`.
+- the endpoint decompositions without arithmetic in the endpoints (`F_bot_gen`, `F_top_gen`) and the
+  relative ones (`F_bot`, `F_succ_top`, `F_pred_bot`);
+- the two summed log-concavity bounds, both by induction: **`F_mul_left_Icc`**
+  (`f (i-1) F f (i+1) (j+1) ≤ f i F f i j`) and **`F_mul_right_Icc`**
+  (`f (j+1) F f i j ≤ f j F f (i+1) (j+1)`), together with the shifted right-endpoint form
+  `F_mul_right_shift` and `F_mul_left_shift`;
+- **the two interval-sum comparisons of Lemma 3**, `F_mul_S1`
+  (`F(i+1,j-1) F(i-1,j+1) ≤ F(i,j)²`) and `F_mul_S2` (`F(i-1,j-1) F(i+1,j+1) ≤ F(i,j)²`), derived
+  exactly as in the manuscript from the endpoint decompositions and the summed bounds.
 
 Replay: `bash replays/check-r229.sh` builds the four modules, re-elaborates them with
 `-DwarningAsError=true --error=hasSorry`, and checks that every reported theorem depends only on
@@ -64,9 +68,9 @@ The unimodality theorem itself. The remaining obligations are exactly the manusc
    `B_V = max{⌈n_V/2⌉, M_V}`, and satisfies the log-concavity inequality
    `D_V (x-1) D_V y ≤ D_V x D_V (y-1)` for `x ≤ y`. The manuscript proves both by induction on the
    number of coordinates, the second through the two-case interval-sum comparison
-   `F(i+1,j-1)F(i-1,j+1) ≤ F(i,j)²` and `F(i-1,j-1)F(i+1,j+1) ≤ F(i,j)²`. One of the two summed
-   ingredients (`F_mul_left_Icc`) is checked; the right-endpoint analogue, the two interval comparisons
-   themselves and the induction over the coordinates are not.
+   `F(i+1,j-1)F(i-1,j+1) ≤ F(i,j)²` and `F(i-1,j-1)F(i+1,j+1) ≤ F(i,j)²`. Both interval comparisons are
+   now checked for an abstract nonnegative log-concave `f`; what remains is the induction over the
+   coordinates that runs them along the recursion (1) for `f = D_R`, and the support formula.
 2. **Lemma 4, inequality (4)**: monotonicity of the ratio `D_C k / D_A k`, which rests on the
    log-concavity of item 1.
 3. **The assembly of §4**: with `S = p_A + p_B` and `h = S - p_C`, that `h` is strictly increasing,

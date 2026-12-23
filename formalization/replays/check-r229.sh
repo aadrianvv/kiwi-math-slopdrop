@@ -29,6 +29,9 @@ required = {
     "KiwiLean.R229.D_mono",
     "KiwiLean.R229.F_le",
     "KiwiLean.R229.F_mul_left_Icc",
+    "KiwiLean.R229.F_mul_right_Icc",
+    "KiwiLean.R229.F_mul_S1",
+    "KiwiLean.R229.F_mul_S2",
 }
 if missing := required - reports.keys():
     sys.exit(f"Missing axiom reports: {sorted(missing)}")
@@ -36,5 +39,5 @@ allowed = {"propext", "Classical.choice", "Quot.sound"}
 for name, raw in reports.items():
     if bad := {a.strip() for a in raw.split(",") if a.strip()} - allowed:
         sys.exit(f"{name}: unexpected axioms {sorted(bad)}")
-print("Checked the R229 foundation: box model, rank numbers, symmetry, drop recursion, nested-box comparison and the summed log-concavity lemmas.")
+print("Checked the R229 foundation: box model, rank numbers, symmetry, drop recursion, nested-box comparison and the two interval-sum comparisons of Lemma 3.")
 PY
