@@ -2,6 +2,7 @@ import KiwiLean.S0696.Modular
 import KiwiLean.S0696.Cycle
 import KiwiLean.S0696.Inverse
 import KiwiLean.S0696.Delete
+import KiwiLean.S0696.Surface
 
 #print axioms KiwiLean.S0696.permVec_normSq
 #print axioms KiwiLean.S0696.normSq_add_add_normSq_sub
@@ -58,3 +59,9 @@ import KiwiLean.S0696.Delete
 #print axioms KiwiLean.S0696.modCycleSum_injective
 #print axioms KiwiLean.S0696.card_deletedModGraySet
 #print axioms KiwiLean.S0696.card_deletedModCycleSumSet
+#print axioms KiwiLean.S0696.s0696Graph
+#print axioms KiwiLean.S0696.coordSum_cycleVec
+#print axioms KiwiLean.S0696.coordSum_cycleSum
+#print axioms KiwiLean.S0696.orderedTriangle_ab_adj
+#print axioms KiwiLean.S0696.orderedTriangle_ad_adj
+#print axioms KiwiLean.S0696.orderedTriangle_adjacencies_iff

@@ -1,6 +1,6 @@
 # S0696 formalization scope
 
-Status: 🟡 manuscript §2 is fully verified: both unique-sum cases, the complete cyclic Gray ordering, middle deletion, the odd mixed cycle, arbitrary-summand uniqueness, and exact integer/modular `B`/`C` cardinalities. The tagged tripartite semantics is also checked; surface links, connected sums, and all quantitative asymptotics remain open.
+Status: 🟡 manuscript §2 is fully verified: both unique-sum cases, the complete cyclic Gray ordering, middle deletion, the odd mixed cycle, arbitrary-summand uniqueness, and exact integer/modular `B`/`C` cardinalities. The tagged tripartite semantics and ordered-triangle classifier are also checked; arbitrary triangles, surface links, connected sums, and all quantitative asymptotics remain open.
 
 ## Checked statements
 
@@ -63,7 +63,13 @@ For `D ≥ 3`, `adjChain_deletedGrayVectors` proves that every consecutive pair 
 
 Cyclic indices use `cycleVec`, `next`, and `cycleSum`. `grayMove_cycleVec` discharges every index through either the consecutive chain or the closing seam. `cycleSum_unique` proves the strong arbitrary-summand statement: for any actual permutation vectors `p,q`, equality with an adjacent sum forces exactly `(p,q) = (bᵢ,bᵢ₊₁)` or `(bᵢ₊₁,bᵢ)`. `cycleSum_injective` excludes both duplicate and reversed sums, using nonduplication and the absence of two-cycles in `next` when `D ≥ 3`. Consequently `deletedCycleSumSet D` has cardinality exactly `D!−1`.
 
-The modular development proves injectivity of individual permutation vectors and adjacent sums modulo `2D+1`. `modCycleSum_unique` transfers the arbitrary-summand representation theorem to `ZMod (2D+1)`. `deletedModGraySet D` and `deletedModCycleSumSet D` therefore both have exactly `D!−1` elements. This completes the combinatorial content of manuscript §2, including `|B| = |C| = d` and the stronger unique-sum assertion; it does not yet construct the §3 graph triangles or surfaces.
+The modular development proves injectivity of individual permutation vectors and adjacent sums modulo `2D+1`. `modCycleSum_unique` transfers the arbitrary-summand representation theorem to `ZMod (2D+1)`. `deletedModGraySet D` and `deletedModCycleSumSet D` therefore both have exactly `D!−1` elements. This completes the combinatorial content of manuscript §2, including `|B| = |C| = d` and the stronger unique-sum assertion.
+
+### Actual graph and ordered-triangle classification
+
+`KiwiLean/S0696/Surface.lean` instantiates the tripartite relation with the verified deleted Gray set and deleted adjacent-sum set, defining `s0696Graph D`. It proves the exact coordinate-sum constraints for cycle vertices and adjacent-sum vertices, and packages an `OrderedTriangle` as an `A` coordinate together with indices `i,j` determining its `B` and `D` neighbors. The lemmas `orderedTriangle_ab_adj` and `orderedTriangle_ad_adj` prove the two defining edges.
+
+The main classifier `orderedTriangle_adjacencies_iff` proves that all three adjacencies hold if and only if there is an index `k` such that either `(i,j,k) = (j,j,next j)` or `(i,j,k) = (next j,j,j)`. In the forward direction, the `B`–`D` edge gives a modular permutation-vector sum equal to the adjacent sum at `j`; `modCycleSum_unique` forces the two indicated orders, and modular injectivity transfers the equalities back to indices. The reverse direction constructs the missing `B`–`D` edge directly from `cycleSum` and modular addition. This classifies triangles in the ordered `A,B,D` representation; arbitrary vertex triangles, links, and surfaces are still separate obligations.
 
 ## Reproducible verification
 
@@ -73,8 +79,8 @@ From `formalization` run:
 ./replays/check-s0696.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean`, `Modular.lean`, `Cycle.lean`, `Gray.lean`, `Inverse.lean`, and `Delete.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 55 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean`, `Modular.lean`, `Cycle.lean`, `Gray.lean`, `Inverse.lean`, `Delete.lean`, and `Surface.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 61 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The actual tripartite graph and flag-surface link proofs, connected sums, all-order padding, every orientable/nonorientable genus, and all quantitative edge/vertex asymptotics remain unformalized. Manuscript §2 is checked, but no full ranked closure is claimed.
+The actual tripartite graph is now defined and its ordered `A,B,D` triangles are classified. Arbitrary-triangle normalization, flag-surface link proofs, connected sums, all-order padding, every orientable/nonorientable genus, and all quantitative edge/vertex asymptotics remain unformalized. Manuscript §2 and the ordered-triangle step of §3 are checked, but no full ranked closure is claimed.

@@ -32,4 +32,6 @@ lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0696/Inverse.olean" KiwiLean/S0696/Inverse.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0696/Delete.olean" KiwiLean/S0696/Delete.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0696/Surface.olean" KiwiLean/S0696/Surface.lean
 lean -j1 -DwarningAsError=true --error=hasSorry checks/S0696Audit.lean
