@@ -1485,6 +1485,13 @@
       "object_sha256": "b2a3a4bf271ff02134a3ca6707ff25f8fbe66522caf18ab98de34edee4ef82cf",
       "log_sha256": "0f1961cbb92fa1535660e05c1b46c0c9feae6cdf68ecaecc30d7684e545e542a",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.original_counted_claims' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataProofApplication",
+      "source_sha256": "4667b2c17043aaf13d9ad18746a7386fd5db71056b7cd849d2e5cf2e6800d5ee",
+      "object_sha256": "72443ae9275462dc3c3562dbdac9b3056781c55b6d95465d02aaf77b1dce579c",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
     }
   ]
 }
