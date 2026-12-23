@@ -24,15 +24,15 @@ theorem hasSum_selected (p:Icc (0:ℝ) 1)(n:ℕ)(S:Set ℕ):
       · have sa:clusterVolume w=((n+k:ℕ):ℕ∞):=by simpa only [A,ite_eq_left hk,mem_ofPred_eq] using a
         have sb:clusterVolume w=((n+j:ℕ):ℕ∞):=by simpa only [A,ite_eq_left hj,mem_ofPred_eq] using b
         exact ne (Nat.add_left_cancel (by exact_mod_cast sa.symm.trans sb))
-      · simpa only [A,ite_eq_right hj,Set.notMem_empty] using b
-    · simpa only [A,ite_eq_right hk,Set.notMem_empty] using a
+      · simp only [A,ite_eq_right hj,Set.notMem_empty] at b
+    · simp only [A,ite_eq_right hk,Set.notMem_empty] at a
   have union:(⋃k,A k)=trueSizes ((fun k:ℕ=>n+k) '' S):=by
     ext w
     constructor
     · intro hw;obtain ⟨k,ak⟩:=mem_iUnion.mp hw
       by_cases hk:k∈S
       · exact ⟨n+k,⟨k,hk,rfl⟩,by simpa only [A,ite_eq_left hk,mem_ofPred_eq] using ak⟩
-      · exact (show False by simpa only [A,ite_eq_right hk,Set.notMem_empty] using ak).elim
+      · simp only [A,ite_eq_right hk,Set.notMem_empty] at ak
     · rintro ⟨_,⟨k,hk,rfl⟩,eq⟩
       exact mem_iUnion.mpr ⟨k,by simpa only [A,ite_eq_left hk,mem_ofPred_eq] using eq⟩
   let μ:=siteLaw p

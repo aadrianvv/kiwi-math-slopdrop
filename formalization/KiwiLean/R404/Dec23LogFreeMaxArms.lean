@@ -22,7 +22,7 @@ theorem maxHit_eq (l:ℕ):eventOf (maxHit l)=fullPlaneArm 0 l:=by
     refine ⟨x,mem_reached.mpr ⟨0,Finset.mem_singleton_self _,w.mono (inter_subset_inter Subset.rfl ?_)⟩,dist.ge⟩
     rw [diskBoard_eq]
     intro y hy
-    have ly:siteRadius y≤l:=by simpa only [boxAround,latticeDist,sub_zero,Set.mem_setOf_eq] using hy
+    have ly:siteRadius y≤l:=by simpa only [boxAround,latticeDist,sub_zero,Set.mem_ofPred_eq] using hy
     have radius:=euclideanRadius_le_two_siteRadius y
     change euclideanRadius y<2*(l:ℝ)+1
     have ly':(siteRadius y:ℝ)≤l:=by exact_mod_cast ly
