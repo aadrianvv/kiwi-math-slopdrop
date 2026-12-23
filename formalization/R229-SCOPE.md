@@ -89,8 +89,17 @@ the manuscript's §2, so none of the formalized statements is vacuous or mis-sta
 
 The unimodality theorem itself. The remaining obligations are exactly the manuscript's:
 
-1. **Lemma 4, inequality (4)**: monotonicity of the ratio `D_C k / D_A k` for nested boxes, which the
-   manuscript derives from the log-concavity of the single-coordinate step. Not formalized.
+1. **Lemma 4, inequality (4)**: monotonicity of the ratio `D_C k / D_A k` for nested boxes, i.e.
+   `D_C k · D_A ℓ ≥ D_C ℓ · D_A k` for `k < ℓ` and `C ≤ A`. The reduction is understood and the
+   ingredients are checked: for a single-coordinate step `A = (R, a+1)`, `C = (R, a)` the ratio is
+   `F(lo_A m, m) / F(lo_C m, m)` with `lo_C m = max (m-a) (n+a-m)` and `lo_A m = max (m-a-1) (n+a+1-m)`,
+   so that `D_C m = D_A m - D_R (lo_A m)`. In the sliding regime `2m ≥ n+2a` the adjacent ratio
+   inequality is equivalent to `D_R(l)F(m-a-1,m) ≥ D_R(m)F(l-a-1,l)`, which is exactly what `F_mul_desc`
+   (after the change of variables of the window) delivers; in the expanding regime `2m ≤ n+2a` it is
+   equivalent to the manuscript's `f(i-2)F(i,j) ≤ f(i-1)F(i-1,j+1)`, which follows from `F_mul_left_Icc`
+   composed with `F_le`. What is missing is the case analysis at the transition `2m ∈ {n+2a, n+2a+1}`,
+   the chain from adjacent indices to all `k < ℓ` (which uses `D_pos_iff` to avoid division by zero),
+   and the iteration over the coordinates of `C ≤ A` via `D_mono`.
 2. **The assembly of §4**: with `S = p_A + p_B` and `h = S - p_C`, that `h` is strictly increasing,
    then flat, then strictly decreasing, including the odd middle-degree case analysis. Not formalized.
 
