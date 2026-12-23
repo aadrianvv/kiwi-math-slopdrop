@@ -12,53 +12,53 @@ open scoped ENNReal Classical Topology
 namespace KiwiLean.R404.Triangular.GPSNetwork
 open GPSPlane GPSWire
 
-def axialInverse (z:Plane):ℝ×ℝ:=(z 0-z 1/Real.sqrt 3,2*(z 1)/Real.sqrt 3)
+def axialInverse (z:GPSPlane.Plane):ℝ×ℝ:=(z 0-z 1/Real.sqrt 3,2*(z 1)/Real.sqrt 3)
 theorem cont_axialInverse : Continuous axialInverse:=by unfold axialInverse;fun_prop
 
-theorem inverse_mesh (R:ℝ) (i:Site): axialInverse (scaled R i)=axialMesh R i:=by
+theorem inverse_mesh (R:ℝ) (i:Site): axialInverse (GPSPlane.scaled R i)=axialMesh R i:=by
   have sq:Real.sqrt 3≠0:=(Real.sqrt_pos.mpr (by norm_num)).ne'
   apply Prod.ext <;>
-    simp [axialInverse,scaled,equilateral,PiLp.smul_apply,smul_eq_mul,axialMesh,latticeCoordinates]
+    simp [axialInverse,GPSPlane.scaled,equilateral,PiLp.smul_apply,smul_eq_mul,axialMesh,latticeCoordinates]
     <;> field_simp [sq] <;> ring
 
-def axialBag (K:Ensemble Plane):Ensemble (ℝ×ℝ):=K.map (NonemptyCompacts.map axialInverse cont_axialInverse)
+def axialBag (K:Ensemble GPSPlane.Plane):Ensemble (ℝ×ℝ):=K.map (NonemptyCompacts.map axialInverse cont_axialInverse)
   cont_axialInverse.nonemptyCompacts_map
 theorem cont_axialBag:Continuous axialBag:=cont_axialInverse.nonemptyCompacts_map.compacts_map
 
 abbrev Seed (U:Set Site) (h:ℕ):= {z:Site//largeSeed U h z}
 
 def seedSites (U:Set Site) (fu:U.Finite) (h:ℕ) (i:Seed U h):Finset Site:=
-  (fu.subset (s:=baseComponent U i.val) (fun _ hx=>(show Walk U i.val _ from hx).target_mem)).toFinset
+  ((show (baseComponent U i.val).Finite from fu.subset (fun _ hx=>(show Walk U i.val _ from hx).target_mem))).toFinset
 
 theorem seedSites_coe (U:Set Site) (fu:U.Finite) (h:ℕ) (i:Seed U h):
     (seedSites U fu h i:Set Site)=baseComponent U i.val:=by
-  ext z;exact Set.Finite.mem_toFinset
+  ext z;exact Set.Finite.mem_toFinset _
 
 theorem seedSites_live (U:Set Site) (fu:U.Finite) (h:ℕ) (i:Seed U h):
     (seedSites U fu h i).Nonempty :=
   ⟨i.val,show i.val∈(seedSites U fu h i:Set Site) by rw [seedSites_coe];exact Walk.refl i.prop.1⟩
 
 theorem finite_seeds (U:Set Site) (fu:U.Finite) (h:ℕ):Finite (Seed U h):=
-  Set.finite_coe_iff.mpr (fu.subset (s:={i:Site|largeSeed U h i}) (fun _ H=>H.1))
+  Set.finite_coe_iff.mpr ((show {i:Site|largeSeed U h i}.Finite from fu.subset (fun _ H=>H.1)))
 
-def oldHexBag {R:ℝ} (rp:0<R) (U:Set Site) (fu:U.Finite) (h:ℕ):Ensemble Plane:=by
+def oldHexBag {R:ℝ} (rp:0<R) (U:Set Site) (fu:U.Finite) (h:ℕ):Ensemble GPSPlane.Plane:=by
   letI : Finite (Seed U h):=finite_seeds U fu h
   exact physicalBag (fun i:Seed U h=>hexPiece rp (seedSites U fu h i) (seedSites_live U fu h i))
 
 theorem chart_center_piece (R:ℝ) (U:Set Site) (fu:U.Finite) (h:ℕ) (i:Seed U h):
     (centerPiece R (seedSites U fu h i) (seedSites_live U fu h i)).map axialInverse cont_axialInverse=seedPiece R U fu h i :=by
   apply NonemptyCompacts.ext
-  change axialInverse '' (scaled R '' (seedSites U fu h i:Set Site))=axialMesh R '' baseComponent U i.val
+  change axialInverse '' (GPSPlane.scaled R '' (seedSites U fu h i:Set Site))=axialMesh R '' baseComponent U i.val
   rw [seedSites_coe,image_image]
   exact congrArg (fun f:Site→ℝ×ℝ=>f '' baseComponent U i.val) (funext (inverse_mesh R))
 
 theorem hex_bag_to_meshBag {J:Type*} {l:Filter J} {R:J→ℝ} (rp:∀j,0<R j)
     (U:J→Set Site) (fu:∀j,(U j).Finite) (h:J→ℕ)
-    (m:Tendsto (fun j=>(R j)⁻¹) l (𝓝 0)) {H:Ensemble Plane}
+    (m:Tendsto (fun j=>(R j)⁻¹) l (𝓝 0)) {H:Ensemble GPSPlane.Plane}
     (unmarked:Tendsto (fun j=>oldHexBag (rp j) (U j) (fu j) (h j)) l (𝓝 H)):
     Tendsto (fun j=>meshBag (R j) (U j) (fu j) (h j)) l (𝓝 (axialBag H)):=by
   let I:=fun j=>Seed (U j) (h j)
-  letI : ∀j,Finite (I j):=fun j=>finite_seeds _ (fu j) _
+  let : ∀j,Finite (I j):=fun j=>finite_seeds _ (fu j) _
   let K:=fun j=>seedSites (U j) (fu j) (h j)
   let yes:=fun j=>seedSites_live (U j) (fu j) (h j)
   let B:=fun j=>physicalBag (fun i:I j=>centerPiece (R j) (K j i) (yes j i))

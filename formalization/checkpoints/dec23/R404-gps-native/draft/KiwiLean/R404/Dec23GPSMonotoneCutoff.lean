@@ -76,7 +76,7 @@ theorem actual_mark_to_initial_clusters (F:Finset Site) {r t h:ℕ} (size:r+1+1<
     have u1:=endA i i.prop z az;have u2:latticeDist i.val z≤r:=hz;omega
   have right (i:F):Disjoint Z (B i):=disjoint_left.mpr fun z zz hz=>by
     have u1:=endZ i i.prop z zz;have u2:latticeDist i.val z≤r:=hz;omega
-  have conn (i:F) (x:Site) (hx:x∈B i):Walk (B i) x i.val:=walk_boxAround hx (by simp [B,boxAround,latticeDist_self])
+  have conn (i:F) (x:Site) (hx:x∈B i):Walk (B i) x i.val:=walk_boxAround hx (by simp [boxAround,latticeDist_self])
   exact (monotone_ball_graph B Subtype.val conn sep U A Z left right _).trans
     (congrArg (fun M:Net F=>M.accepts (fun i:F=>decide (i.val∈G))) (separated_port_graph B U A Z h az atPort portZ distinct)).to_iff
 

@@ -53,7 +53,7 @@ theorem at_most_one {X I:Type*} [PseudoMetricSpace X] {W:Set X} {ρ w:ℝ} (c:I�
 
 theorem remove_local {X I:Type*} {W:Set X} (H:I→Set X)
     (one:∀i j,(W∩H i).Nonempty→(W∩H j).Nonempty→i=j):
-    (W  (⋃i,H i)=W) ∨ ∃i,W  (⋃j,H j)=W \ H i:=by
+    (W \ (⋃i,H i)=W) ∨ ∃i,W \ (⋃j,H j)=W \ H i:=by
   by_cases hit:∃i,(W∩H i).Nonempty
   · obtain ⟨i,hi⟩:=hit;right;refine ⟨i,?_⟩
     ext x;constructor

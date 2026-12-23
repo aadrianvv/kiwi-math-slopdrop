@@ -31,11 +31,13 @@ theorem pooled_physical_process (S:Finset Site) {z:S→Z} (inj:Injective z)
   have pp:Measurable P:=fr.prodMap fr
   have qq:Measurable Q:=(measurable_of_countable splitFlags).comp gr
   have rr:Measurable R:=measurable_of_countable _
-  rw [conditional_signed_clock S inj r T hr hT w τ valid,←signed_spatial_atoms]
-  change (μ.prod μ).map (R ∘ P)=ν.map (R ∘ Q)
-  rw [←Measure.map_map rr pp,←Measure.map_map rr qq,pooled_clock_flags a inj τ]
+  calc _=(μ.prod μ).map (R ∘ P):=conditional_signed_clock S inj r T hr hT w τ valid
+       _=ν.map (R ∘ Q):=by
+         rw [←Measure.map_map rr pp,←Measure.map_map rr qq,show ν.map Q=(μ.prod μ).map P from pooled_clock_flags a inj τ]
+       _=_:=congrArg (fun m:FiniteMeasure (Z×Bool)=>(actualCloud (timed m)).map (readSigned (S.restrict w) z τ)) (signed_spatial_atoms a z)
 
 theorem signed_intensity_continuous : Continuous (fun m:FiniteMeasure Z=>timed (signedSpatial m)):=by
+  let : MetricSpace Bool:=TopologicalSpace.metrizableSpaceMetric Bool
   let V:ProbabilityMeasure Bias:=⟨volume,inferInstance⟩
   exact (continuous_withTags (X:=Z×Bool) V).comp continuous_signedSpatial
 

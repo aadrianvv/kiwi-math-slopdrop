@@ -31,7 +31,7 @@ theorem grid_error {d:ℝ} (dp:0<d) (u:ℂ): ‖u-gridPoint d (cell d u)‖≤2*
 
 theorem phase_error {e R:ℝ} (ep:0<e) (rp:0<R) (x:Site): ‖offset e R x‖≤e*R/32:=by
   have E:offset e R x=R • (atMesh R x-gridPoint (e/64) (cell (e/64) (atMesh R x))):=by
-    simp [offset,phase,atMesh,smul_sub,smul_smul,rp.ne']
+    simp [offset,phase,atMesh,smul_sub,rp.ne']
   rw [E,norm_smul,Real.norm_eq_abs,abs_of_pos rp]
   exact (mul_le_mul_of_nonneg_left (grid_error (show 0<e/64 by positivity) (atMesh R x)) rp.le).trans_eq (by ring)
 
@@ -43,7 +43,9 @@ theorem keep_measurable (e R:ℝ) (i:Site) :MeasurableSet {w:Config|i∈keep e R
   by_cases g:0<e ∧ 0<R ∧ 64≤e*R
   · have sh:=phase_error g.1 g.2.1 i
     have d:‖offset e R i‖+1≤e*R/4:=by linarith only [sh,g.2.2]
-    simpa only [keep,Set.mem_setOf_eq,ite_eq_left g] using (measurable_important (i:=i) d)
+    have eq:{w:Config|i∈keep e R w}=important i (offset e R i) (e*R/4):=by
+      ext w;change (if 0<e ∧ 0<R ∧ 64≤e*R then _ else False) ↔ _;rw [ite_eq_left g]
+    rw [eq];exact measurable_important d
   · have eq:{w:Config|i∈keep e R w}=∅:=by ext w;simp [keep,g]
     rw [eq];exact MeasurableSet.empty
 
@@ -56,7 +58,9 @@ theorem keep_at_mesh {e R:ℝ} (ep:0<e) (rp:0<R) (mesh:64≤e*R) (i:Site) (w:Con
   have M:(⌊e*R⌋₊:ℝ)≤(max 1 ⌊e*R⌋₊:ℕ):=by exact_mod_cast (le_max_right 1 ⌊e*R⌋₊)
   have H:=local_sandwich (i:=i) (d:=offset e R i) (v:=e*R/4) (t:=max 1 ⌊e*R⌋₊)
     (by linarith only [mesh,ph]) one (by linarith only [mesh,ph,small]) (by linarith only [ph,mesh,M,endp])
-  have k:i∈keep e R w ↔ w∈important i (offset e R i) (e*R/4):=by simp only [keep,Set.mem_setOf_eq,ite_eq_left ⟨ep,rp,mesh⟩]
+  have k:i∈keep e R w ↔ w∈important i (offset e R i) (e*R/4):=by
+    change (if 0<e ∧ 0<R ∧ 64≤e*R then _ else False) ↔ _
+    rw [ite_eq_left (show 0<e ∧ 0<R ∧ 64≤e*R from ⟨ep,rp,mesh⟩)]
   exact ⟨fun arm=>k.mpr (H.1 arm),fun hit=>H.2 (k.mp hit)⟩
 
 theorem cofinal_retention {e:ℝ} (ep:0<e):∀ᶠ R:ℝ in atTop,∀i w,

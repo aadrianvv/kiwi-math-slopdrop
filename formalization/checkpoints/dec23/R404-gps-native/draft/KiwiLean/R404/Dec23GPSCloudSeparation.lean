@@ -27,19 +27,19 @@ theorem projected_simple (m:FiniteMeasure Z) (f:Z→Y) (mf:Measurable f)
   · subst m
     filter_upwards [cloud_avoids_null (0:FiniteMeasure Z) univ MeasurableSet.univ (by simp)] with c h i hi
     exact (h i hi (mem_univ _)).elim
-  · let λ0:Measure Z:=m.normalize
-    let V:=Measure.infinitePi (fun _:ℕ=>λ0)
-    letI : IsProbabilityMeasure λ0:=by dsimp only [λ0];infer_instance
+  · let baseLaw:Measure Z:=m.normalize
+    let V:=Measure.infinitePi (fun _:ℕ=>baseLaw)
+    letI : IsProbabilityMeasure baseLaw:=by dsimp only [baseLaw];infer_instance
     letI : IsProbabilityMeasure V:=by dsimp only [V];infer_instance
-    have nf (y:Y):λ0 (f ⁻¹' {y})=0:=by
+    have nf (y:Y):baseLaw (f ⁻¹' {y})=0:=by
       change (m.normalize:Measure Z) (f ⁻¹' {y})=0
       rw [m.toMeasure_normalize_eq_of_nonzero zero,Measure.smul_apply,diffuse y,smul_zero]
-    have two:∀ᵐ p ∂λ0.prod λ0,f p.1≠f p.2:=by
+    have two:∀ᵐ p ∂baseLaw.prod baseLaw,f p.1≠f p.2:=by
       apply (ae_prod_iff_ae_ae (measurableSet_eq_fun (mf.comp measurable_fst) (mf.comp measurable_snd)).compl).mpr
       apply Eventually.of_forall;intro x
       rw [ae_iff];convert nf (f x) using 2;ext z;simp [eq_comm]
     have pa (i j:ℕ) (ne:i≠j) : ∀ᵐ s ∂V,f (s i)≠f (s j):=by
-      have mp:MeasurePreserving (fun s:ℕ→Z=>(s i,s j)) V (λ0.prod λ0):=
+      have mp:MeasurePreserving (fun s:ℕ→Z=>(s i,s j)) V (baseLaw.prod baseLaw):=
         ⟨(measurable_pi_apply i).prodMk (measurable_pi_apply j),Measure.infinitePi_map_eval_prod ne⟩
       exact mp.quasiMeasurePreserving.tendsto_ae.eventually two
     have whole:∀ᵐ s ∂V,∀i j:ℕ,i≠j→f (s i)≠f (s j):=by
@@ -48,7 +48,7 @@ theorem projected_simple (m:FiniteMeasure Z) (f:Z→Y) (mf:Measurable f)
       · exact Eventually.of_forall (fun _ bad=>(bad ne).elim)
       · filter_upwards [pa i j ne] with s h _;exact h
     have ident:MeasurePreserving (Prod.snd:Cloud Z→ℕ→Z) (actualCloud m) V:=
-      measurePreserving_snd (poissonMeasure m.mass) V
+      measurePreserving_snd
     filter_upwards [ident.quasiMeasurePreserving.tendsto_ae.eventually whole] with c h i _ j _ ij
     exact h i j ij
 

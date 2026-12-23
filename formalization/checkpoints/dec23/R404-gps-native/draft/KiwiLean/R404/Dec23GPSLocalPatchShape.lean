@@ -15,10 +15,10 @@ namespace KiwiLean.R404.GPSPatch
 at once. Choose a common extreme point of every side that remains. -/
 private theorem anchor {W:Set ℝ} (non:W.Nonempty) (l r:ℝ)
     (short:∀u∈W,∀v∈W,v-u≤r-l):∃c∈W,(∀ u ∈ W, u < l → c < l) ∧ (∀ u ∈ W, r < u → r < c):=by
-  by_cases L:∃u∈W,u<l
+  by_cases L : ∃ u ∈ W, u < l
   · obtain ⟨x,hx,xl⟩:=L
     exact ⟨x,hx,fun _ _ _=>xl,fun y hy ry=>by linarith only [xl,ry,short x hx y hy]⟩
-  · by_cases R:∃v∈W,r<v
+  · by_cases R : ∃ v ∈ W, r < v
     · obtain ⟨v,hv,rv⟩:=R
       exact ⟨v,hv,fun x hx xl=>(L ⟨x,hx,xl⟩).elim,fun _ _ _=>rv⟩
     · obtain ⟨x,hx⟩:=non

@@ -356,16 +356,27 @@ The earlier local-core-split slice-hash list specifically describes the immutabl
 
 Every actual negative switch can split the old open component. The proposed fixed-grid proof deletes the fired squares and reconstructs physical walks through overlapping local critical pieces, with whole macroscopic overlap children as edges (not set contacts). The CCK 7.1/8.2 external results concern only simply connected domains. A small rectangular patch meets at most one separated larger hole; the residual is star-shaped whenever nonempty. Parent identities use the mass of a macroscopic critical child, with the wrong parent charged to actual two-component BK crowding at all its sites and Fatou removing small collars. No multiply connected CCK theorem, ranked trajectory convergence, or numerical green badge is assumed. The literal receipt inventory distinguishes finished stages from staged proofs.
 
+
+## Genuine pooled clocks, and an alternative layout of the physical bootstrap
+
+The sources with individual direct receipts now include the same two independent physical exponential clocks over *all* requested observation times and the joint nonlinear Poisson sampler, along with the ordinary finite-port network and the signed marked five-arm price. Counting a candidate old switch requires all three independent events: an actual firing, the microscopic initial four arms, and a distinct fifth annular channel. The resulting explicit vanishing at every fixed protective radius appears in the receipt for Dec23GPSMarkedNoFifth, not as an assumption of convergence of switch networks.
+
+A new source route removes the sharp moving-inner critical four-arm estimate: it retains the rooted d=2^(5/4) normalization and only c=2 in all other rows. At dyadic shell n the centered second-pivot gives one d^(-n); the other two zones have row-specific and annular normalizations. The shell ratio satisfies 4c/(d*u_i)≥sqrt(2)>1. At the outer endpoint its prefactor exactly recovers (4/d)^j. Truncating at the actual importance radius leaves a positive square-root gain, so the *same* clock R^(-3/4) works, without separately assuming ordinary quasi-multiplicativity. For fifth arms the weaker exponent 3/2 leaves a 1/4 gain. These analytic/physical joins are staged, not green unless their exact sources have their own native receipts. DGLZ's (1.6) fixed-inner and Lemma 2.6(3) upper powers are the ordinary unmarked priors, not native proofs of DGLZ.
+
+Fixed square-grid assignment uses a regular small translation of assignment coordinates *after fixing* all outer circles. Thus a preassigned line is never claimed to have zero pivotal mass by diffuseness alone. The fixed, physically perforated board is addressed by ordinary local simply connected rectangles clipped by at most one larger rectangular hole. A positive-mass overlap child cannot belong to two limiting parents: its entire prelimit population is charged to a genuine two-component BK crowding event in each small collar. K-cell queries require one common component, not a family of unrelated pairwise connections. The additional owner/collar and patch modules are drafts when their own receipts are absent. We continue not to claim a native proof of the critical continuum laws, GPS trajectory, or ranked R404.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
 
+- `KiwiLean.R404.Dec23GPSAbsoluteAnnuli`
 - `KiwiLean.R404.Dec23GPSActivatedClocks`
 - `KiwiLean.R404.Dec23GPSActualFeeDefinitions`
 - `KiwiLean.R404.Dec23GPSAlmostCrossing`
 - `KiwiLean.R404.Dec23GPSAlternatingMetric`
 - `KiwiLean.R404.Dec23GPSAngularRiskCore`
 - `KiwiLean.R404.Dec23GPSAnnealedCutoffError`
+- `KiwiLean.R404.Dec23GPSAnnealedCutoffRead`
 - `KiwiLean.R404.Dec23GPSAnnealedPivotal`
 - `KiwiLean.R404.Dec23GPSAnnularPivots`
 - `KiwiLean.R404.Dec23GPSArcBoundaryMatch`
@@ -382,11 +393,13 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSClockLandingOrder`
 - `KiwiLean.R404.Dec23GPSClockOppositeOrder`
 - `KiwiLean.R404.Dec23GPSClosedCrossings`
+- `KiwiLean.R404.Dec23GPSCloudEventLaw`
 - `KiwiLean.R404.Dec23GPSCloudFeller`
 - `KiwiLean.R404.Dec23GPSCloudStratum`
 - `KiwiLean.R404.Dec23GPSClusterWireScore`
 - `KiwiLean.R404.Dec23GPSCofinalCutoffs`
 - `KiwiLean.R404.Dec23GPSCollisionPrice`
+- `KiwiLean.R404.Dec23GPSConditionalFirstClock`
 - `KiwiLean.R404.Dec23GPSConditionalMarks`
 - `KiwiLean.R404.Dec23GPSContinuityTimes`
 - `KiwiLean.R404.Dec23GPSContinuousScales`
@@ -401,6 +414,9 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSExteriorReplacement`
 - `KiwiLean.R404.Dec23GPSExteriorStarWinding`
 - `KiwiLean.R404.Dec23GPSFifthChannel`
+- `KiwiLean.R404.Dec23GPSFifthChannelCost`
+- `KiwiLean.R404.Dec23GPSFifthScaling`
+- `KiwiLean.R404.Dec23GPSFiniteBallRead`
 - `KiwiLean.R404.Dec23GPSFinitePatterns`
 - `KiwiLean.R404.Dec23GPSFinitePoissonCloud`
 - `KiwiLean.R404.Dec23GPSFiniteQuadGuards`
@@ -434,6 +450,8 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSLocalTileFacts`
 - `KiwiLean.R404.Dec23GPSLocalTilePath`
 - `KiwiLean.R404.Dec23GPSLocalTubeFlip`
+- `KiwiLean.R404.Dec23GPSMarkedFifthPrice`
+- `KiwiLean.R404.Dec23GPSMarkedNoFifth`
 - `KiwiLean.R404.Dec23GPSMarkedPathLaw`
 - `KiwiLean.R404.Dec23GPSMesoscopicSwitch`
 - `KiwiLean.R404.Dec23GPSMonotoneBalls`
@@ -463,6 +481,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSPoissonCutoff`
 - `KiwiLean.R404.Dec23GPSPoissonOccupancy`
 - `KiwiLean.R404.Dec23GPSPoissonVoid`
+- `KiwiLean.R404.Dec23GPSPooledSigns`
 - `KiwiLean.R404.Dec23GPSPositivePatterns`
 - `KiwiLean.R404.Dec23GPSPowerRate`
 - `KiwiLean.R404.Dec23GPSProductLayers`
@@ -481,6 +500,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSSharpRate`
 - `KiwiLean.R404.Dec23GPSSignedCutoffDriver`
 - `KiwiLean.R404.Dec23GPSSignedUnmarkedDriver`
+- `KiwiLean.R404.Dec23GPSSpaceTimeLift`
 - `KiwiLean.R404.Dec23GPSSpaceTimePoisson`
 - `KiwiLean.R404.Dec23GPSStarSectors`
 - `KiwiLean.R404.Dec23GPSStateAction`
