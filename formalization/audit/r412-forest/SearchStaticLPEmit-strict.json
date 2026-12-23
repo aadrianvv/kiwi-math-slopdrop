@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticLPEmit",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticLPEmit.lean",
+  "source_sha256": "ba4d547b77e4cb89ee435153a6fdb51bd38c6b8efd9cf49fb8a5168ac0d34d81",
+  "object_sha256": "673723db3816d9f9128fa3f04846e70b5989354e4068b9db9c53ca6a7becaeaa",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticLPEmit\tba4d547b77e4cb89ee435153a6fdb51bd38c6b8efd9cf49fb8a5168ac0d34d81\t673723db3816d9f9128fa3f04846e70b5989354e4068b9db9c53ca6a7becaeaa\t4.384",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.emitMatrix_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.emitLine_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.emitMatrix_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.emitLine_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
