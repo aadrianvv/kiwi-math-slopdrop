@@ -3,20 +3,6 @@
   "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> <source>",
   "modules": [
     {
-      "module": "KiwiLean/S0012/Offspring",
-      "source_sha256": "1ead4cc2f548d4377a50f2872f1623e8234a038e518eb128da9f783ce46d0fc0",
-      "object_sha256": "7ff07858f92db65d36c0822dc2c8a903b50759dc5fbfdd5d6df72fbbb44fd150",
-      "log_sha256": "fd2eecccb768096ab0075e31b03bedb9ce2d9bb8897843407c4037129cfd1d9a",
-      "audit": "'KiwiLean.S0012.mean_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.typeLaw' depends on axioms: [propext, Classical.choice, Quot.sound]"
-    },
-    {
-      "module": "KiwiLean/S0012/Moments",
-      "source_sha256": "2035396ff4ba1e367d5e621c275f48501164ce5fd43e796be056fa7a57927186",
-      "object_sha256": "b70442cfda94326510bd00a84c3b6f971b7b469d6c1e59606cab1a8f6bfd4ca8",
-      "log_sha256": "7e4ddb55b8d4d38f55a8bb2dc595242cc27e6d0f2f6ab0fb16228e9584e099c4",
-      "audit": "'KiwiLean.S0012.logMoment_summable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.powerMoment_not_summable' depends on axioms: [propext, Classical.choice, Quot.sound]"
-    },
-    {
       "module": "KiwiLean/S0012/Tree",
       "source_sha256": "9495c08d755281fd4ec24dfe53163dad39790967a6774aeb890a8febd0b4ca84",
       "object_sha256": "0ea725f75a761249e06ff74d2eee2fbf9b6ea543a8435b64f1895bfff1b4a913",
@@ -141,13 +127,6 @@
       "object_sha256": "2a0738a62f661e035dfd867c04fa76216bfb408b21b661477328718d4acfcd67",
       "log_sha256": "94886d37a2e0f42cb908d4dd741657c20f3f6da0e81e886a67c9aed9b58b250c",
       "audit": "'KiwiLean.S0012.Schedule.censoredEligibility_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]"
-    },
-    {
-      "module": "KiwiLean/S0012/ActualOffspringLaw",
-      "source_sha256": "8cba823c3efdc9321248ddcaf51eddd5b33ee418bf5f1edb78417d365746b4d6",
-      "object_sha256": "78bdb0672d62d815317502128af770a26d189ae4b503ce7ec1e58dba2b7d6e20",
-      "log_sha256": "5df92930873322d90fb8cd8d24a8768010b220c99ebf9608e01d160bf89f6ce3",
-      "audit": "'KiwiLean.S0012.offspring_mean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.offspring_log_moment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.offspring_power_moment' depends on axioms: [propext, Classical.choice, Quot.sound]"
     },
     {
       "module": "KiwiLean/S0012/GenerationPast",
@@ -309,6 +288,34 @@
       "object_sha256": "270b7fcdb12ed84460a77984462d9a0f0479ce147fc300d31bdc73d68e67d890",
       "log_sha256": "2d8efb9a580af0a1f3cafa9651dddad2b3df851130b4d3ceff15aa56a351f46a",
       "audit": "'KiwiLean.S0012.choiceFlow_cone_append' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/Offspring",
+      "source_sha256": "1ead4cc2f548d4377a50f2872f1623e8234a038e518eb128da9f783ce46d0fc0",
+      "object_sha256": "7ff07858f92db65d36c0822dc2c8a903b50759dc5fbfdd5d6df72fbbb44fd150",
+      "log_sha256": "fd2eecccb768096ab0075e31b03bedb9ce2d9bb8897843407c4037129cfd1d9a",
+      "audit": "'KiwiLean.S0012.mean_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.typeLaw' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/Moments",
+      "source_sha256": "2035396ff4ba1e367d5e621c275f48501164ce5fd43e796be056fa7a57927186",
+      "object_sha256": "b70442cfda94326510bd00a84c3b6f971b7b469d6c1e59606cab1a8f6bfd4ca8",
+      "log_sha256": "7e4ddb55b8d4d38f55a8bb2dc595242cc27e6d0f2f6ab0fb16228e9584e099c4",
+      "audit": "'KiwiLean.S0012.logMoment_summable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.powerMoment_not_summable' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/ActualOffspringLaw",
+      "source_sha256": "8cba823c3efdc9321248ddcaf51eddd5b33ee418bf5f1edb78417d365746b4d6",
+      "object_sha256": "78bdb0672d62d815317502128af770a26d189ae4b503ce7ec1e58dba2b7d6e20",
+      "log_sha256": "5df92930873322d90fb8cd8d24a8768010b220c99ebf9608e01d160bf89f6ce3",
+      "audit": "'KiwiLean.S0012.offspring_mean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.offspring_log_moment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.offspring_power_moment' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/LimitUniform",
+      "source_sha256": "57462d3cd235eae136f689333cf1b62de2a98816e9636d1d578dac0f7856d1e3",
+      "object_sha256": "c8965c020f3dfe052499efc331e267e44bed4b8ef3c1fab98f9554c2ebf31d18",
+      "log_sha256": "be244943db9b42775ebb4dc0429ae59309d98e0c87ed834cb775b046d8b1bbb4",
+      "audit": "'KiwiLean.S0012.limitUniform_cone' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.descendant_generation_proportion' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
