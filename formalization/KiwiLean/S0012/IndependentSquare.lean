@@ -24,9 +24,10 @@ theorem sampleSum_mean (A : Finset ι) {g : Ω → ℝ} (hg : Integrable g μ) :
     ∫ x, sampleSum A g x ∂Measure.infinitePi (fun _ : ι => μ) = A.card * ∫ z, g z ∂μ := by
   unfold sampleSum
   rw [integral_finsetSum]
-  · simp_rw [(eval_law μ _).integral_comp hg.aestronglyMeasurable]
-    simp
-  · intro i _; exact hg.comp_measurePreserving (measurePreserving_eval_infinitePi _ i)
+  · have he (i : ι) : ∫ x : ι→Ω, g (x i) ∂Measure.infinitePi (fun _ : ι=>μ) = ∫ z,g z ∂μ :=
+      (eval_law μ i).integral_comp hg.aestronglyMeasurable
+    simp only [he,Finset.sum_const,nsmul_eq_mul]
+  · intro i _; exact (measurePreserving_eval_infinitePi (fun _ : ι=>μ) i).integrable_comp_of_integrable hg
 
 theorem sampleSum_variance (A : Finset ι) {g : Ω → ℝ} (hm : Measurable g) (hg : MemLp g 2 μ) :
     variance (sampleSum A g) (Measure.infinitePi (fun _ : ι => μ)) = A.card * variance g μ := by

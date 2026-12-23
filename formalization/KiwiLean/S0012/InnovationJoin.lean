@@ -13,6 +13,7 @@ noncomputable section
 variable (ν : Measure ℕ) [IsProbabilityMeasure ν] {m : ℝ} (hm : 1<m) (hν : offspringMean ν=ENNReal.ofReal m)
   (hI : Integrable (fun k : ℕ => (k:ℝ)) ν) (hM : ∫ k : ℕ, (k:ℝ) ∂ν=m)
 
+include hm hν in
 theorem centered_obs_integrable (n : ℕ) {g : ℕ→ℝ} (hg : ∀ k,0≤g k) (hgI : Integrable g ν) :
     Integrable (levelObs (center ν g) n) (gw ν) := by
   have hm' : 0≤m := by linarith
@@ -24,6 +25,7 @@ theorem centered_obs_integrable (n : ℕ) {g : ℕ→ℝ} (hg : ∀ k,0≤g k) (
     funext T; simp [center,levelObs,e,Finset.sum_sub_distrib]
   rw [E]; exact a.sub b
 
+include hm hI hM in
 theorem increment_decomp (n : ℕ) {K : ℝ} (hK : 0≤K) (T : Tree) :
     increment m n T = (levelObs (center ν (lowOffspring K)) n T + levelObs (center ν (highOffspring K)) n T)/m^(n+1) := by
   have H (k : ℕ) : lowOffspring K k + highOffspring K k=(k:ℝ) := by simp [highOffspring]
@@ -39,6 +41,7 @@ theorem increment_decomp (n : ℕ) {K : ℝ} (hK : 0≤K) (T : Tree) :
   unfold increment population
   rw [hs,pow_succ]; field_simp [show m≠0 by linarith]; ring
 
+include hm hν hI hM in
 theorem increment_norm_bound (n : ℕ) {K t : ℝ} (hK : 0≤K) (ht : 0<t) :
     (∫ T, ‖increment m n T‖ ∂gw ν) ≤
       ((m^n*K*m+t^2)/(2*t)+2*m^n*(∫ k,highOffspring K k ∂ν)) / m^(n+1) := by
@@ -55,6 +58,7 @@ theorem increment_norm_bound (n : ℕ) {K t : ℝ} (hK : 0≤K) (ht : 0<t) :
   exact div_le_div_of_nonneg_right (add_le_add (low_innovation ν hm' hν n hK ht hI hM)
     (high_innovation ν hm' hν n hK hI)) (pow_nonneg hm'.le _)
 
+include hm hν hI hM in
 theorem increments_summable_log_square
     (hlog : Integrable (fun k : ℕ => (k:ℝ)*(Real.log (1+(k:ℝ)))^2) ν) :
     Summable (fun n => ∫ T, ‖increment m n T‖ ∂gw ν) := by

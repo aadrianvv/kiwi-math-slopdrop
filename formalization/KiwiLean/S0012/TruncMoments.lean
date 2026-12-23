@@ -41,7 +41,7 @@ theorem low_memLp {K : ℝ} (hK : 0≤K) : MemLp (lowOffspring K) 2 ν :=
 
 theorem variance_low_le {K : ℝ} (hK : 0≤K) (hI : Integrable (fun k : ℕ => (k:ℝ)) ν) :
     variance (lowOffspring K) ν ≤ K * ∫ k, (k:ℝ) ∂ν := by
-  apply (variance_le_expectation_sq (low_memLp ν hK).aemeasurable).trans
+  apply (variance_le_expectation_sq (low_memLp ν hK).aestronglyMeasurable).trans
   rw [← integral_const_mul]
   apply integral_mono (low_memLp ν hK).integrable_sq (hI.const_mul _)
   intro k; have hl := low_bounds K hK k

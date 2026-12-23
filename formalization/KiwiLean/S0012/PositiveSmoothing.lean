@@ -26,15 +26,16 @@ theorem no_zero_atom (hν : ∀ᵐ k ∂ν, 1 ≤ k) (hbranch : ν (Set.Ici 2) �
     exact ht h 0 hL
   have hEq : Z =ᵐ[gw ν] C := ae_eq_of_ae_subset_of_measure_ge hC he.le hZ.nullMeasurableSet (measure_ne_top _ _)
   have hBad : gw ν (G ∩ forest [] ⁻¹' B)=0 := by
-    apply ae_iff.mp
-    filter_upwards [hprop,hEq] with T hP hE h
-    have hb := h.2
-    have hz : below T [0] ∈ Z := by simpa [f,forest] using hb 0 (by simp)
-    have hn : below T [1] ∉ Z := by simpa [f,forest] using hb 1 (by simp)
-    have ht : T ∈ Z := (propext_iff.mp hE).mpr hz
-    exact hn (hP ht 1 h.1)
-  have hmG : MeasurableSet[coords (strictDesc [])ᶜ] G := root_coord_outside [] (measurableSet_of_countable _)
-  rw [fresh_forest ν [] hmG hB,(root_preserving ν).measure_preimage (s := Set.Ici 2) (measurableSet_of_countable _).nullMeasurableSet] at hBad
+    have hh : ∀ᵐ T ∂gw ν, T∉(G ∩ forest [] ⁻¹' B) := by
+      filter_upwards [hprop,hEq] with T hP hE h
+      have hb := h.2
+      have hz : below T [0] ∈ Z := by simpa [f,forest] using hb 0 (by simp)
+      have hn : below T [1] ∉ Z := by simpa [f,forest] using hb 1 (by simp)
+      have ht : T ∈ Z := Eq.mpr hE hz
+      exact hn (hP ht 1 h.1)
+    simpa only [not_not,setOf_mem_eq] using ae_iff.mp hh
+  have hmG : MeasurableSet[coords (strictDesc [])ᶜ] G := root_coord_outside [] (MeasurableSet.of_discrete _)
+  rw [fresh_forest ν [] hmG hB,(root_preserving ν).measure_preimage (s := Set.Ici 2) (MeasurableSet.of_discrete _).nullMeasurableSet] at hBad
   have hb : Measure.infinitePi (fun _ : ℕ => gw ν) B = (gw ν Z) * (gw ν Zᶜ) := by
     unfold B; rw [Measure.infinitePi_pi _ (fun i _ => by by_cases h : i=0 <;> simp [f,h,hZ,hZ.compl])]
     simp [f]
@@ -52,7 +53,7 @@ theorem ae_strict_pos_of_smoothing {m : ℝ} (hm : 0 < m) (hν : ∀ᵐ k ∂ν,
     intro h
     have hall : W =ᵐ[gw ν] 0 := ae_iff.mpr h
     have H := integral_congr_ae hall
-    simpa [hmean] using H
+    simp [hmean] at H
   have hnc : ∀ᵐ T ∂gw ν, ∀ i, 0 ≤ W (below T [i]) := ae_all_iff.mpr
     (fun i => (below_preserving ν [i]).quasiMeasurePreserving.tendsto_ae hnn)
   have hzero := no_zero_atom ν hν hbranch hz hzc (by

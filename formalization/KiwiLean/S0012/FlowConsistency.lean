@@ -13,11 +13,17 @@ theorem walkPrefix_add (T : ChoiceTable) (n k : ℕ) : walkPrefix T (n+k) =
     walkPrefix T n ++ walkPrefix (below T (walkPrefix T n)) k := by
   induction k with
   | zero => simp [walkPrefix]
-  | succ k ih => simp only [Nat.add_succ,walkPrefix,ih,below,List.append_assoc]
+  | succ k ih =>
+    change walkPrefix T (n+k) ++ [T (walkPrefix T (n+k))] =
+      walkPrefix T n ++ (walkPrefix (below T (walkPrefix T n)) k ++ [(below T (walkPrefix T n)) (walkPrefix (below T (walkPrefix T n)) k)])
+    rw [ih,List.append_assoc]; rfl
+
+private theorem eq_of_boundary_seq {x y : BoundaryRay} (h : x.seq=y.seq) : x=y := by
+  cases x; cases y; congr
 
 theorem choiceRay_at_visited (T : ChoiceTable) (v : Address) (h : walkPrefix T v.length = v) :
     choiceRay T = prependRay v (choiceRay (below T v)) := by
-  ext n
+  apply eq_of_boundary_seq; funext n
   by_cases hn : n < v.length
   · have hh : rayPrefix (choiceRay T).seq v.length=v := (choice_prefix _ _).trans h
     simpa [prependRay,hn,rayPrefix] using congrArg (fun w : Address => w[n]?) hh
@@ -29,9 +35,10 @@ theorem choiceRay_at_visited (T : ChoiceTable) (v : Address) (h : walkPrefix T v
 abbrev coneCoords (v : Address) : Set Address := {u | ∃ w : Address, u=v++w}
 
 theorem below_measurable_cone (v : Address) : Measurable[coords (coneCoords v)] (fun T => below T v) := by
-  apply measurable_pi_iff.mpr
-  intro w
-  exact measurable_coordOn (show v++w ∈ coneCoords v from ⟨w,rfl⟩)
+  apply measurable_iff_comap_le.mpr
+  change MeasurableSpace.comap (fun T : Tree=>fun w=>T (v++w)) _ ≤ _
+  rw [MeasurableSpace.comap_process_pi]; apply iSup_le; intro w
+  exact le_iSup_of_le (v++w) (le_iSup_of_le (show v++w ∈ coneCoords v from ⟨w,rfl⟩) le_rfl)
 
 theorem past_cone_disjoint (v : Address) : Disjoint {u : Address | u.length<v.length} (coneCoords v) := by
   refine Set.disjoint_left.mpr ?_
@@ -61,8 +68,10 @@ theorem choiceFlow_consistency (v : Address) {B : Set BoundaryRay} (hB : Measura
     rw [preimage_inter,he]
     by_cases h : T ∈ A
     · change walkPrefix T v.length=v at h
-      simp only [mem_inter_iff, mem_preimage]; exact ⟨fun ⟨hb,ha⟩ => ⟨ha,choiceRay_at_visited T v h ▸ hb⟩,
-        fun ⟨ha,hb⟩ => ⟨(choiceRay_at_visited T v h).symm ▸ hb,ha⟩⟩
+      have hc : choiceRay T ∈ B ↔ below T v ∈ D := by
+        change choiceRay T∈B ↔ prependRay v (choiceRay (below T v))∈B
+        rw [choiceRay_at_visited T v h]
+      exact ⟨fun ⟨hb,ha⟩ => ⟨ha,hc.mp hb⟩,fun ⟨ha,hb⟩ => ⟨hc.mpr hb,ha⟩⟩
     · simp [h]
   have hp : MeasurePreserving (fun T => below T v) (Measure.infinitePi P) (Measure.infinitePi (fun u => P (v++u))) :=
     ⟨measurable_below _,Measure.map_infinitePi_infinitePi_of_inj (P := P) (f := fun u => v++u) (fun _ _ h => List.append_cancel_left h)⟩

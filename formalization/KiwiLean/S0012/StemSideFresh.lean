@@ -56,7 +56,7 @@ theorem side_way_independent (ν : Measure ℕ) [IsProbabilityMeasure ν] (B D :
 
 theorem measurableSet_nearMarker (D L : ℕ) : MeasurableSet {T : Tree | nearMarker D L T} := by
   change MeasurableSet {T : Tree | ∃ v : Address, v.length≤L ∧ Legal T v ∧ T v=D}
-  simp only [setOf_exists]
+  simp only [ofPred_exists]
   apply MeasurableSet.iUnion; intro v
   by_cases h : v.length≤L
   · simpa only [h,true_and] using (measurableSet_legal v).inter (measurableSet_eq_fun (measurable_pi_apply v) (measurable_const (a:=D)))

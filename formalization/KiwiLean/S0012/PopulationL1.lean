@@ -1,6 +1,9 @@
 import KiwiLean.S0012.PopulationMean
+import KiwiLean.S0012.PopulationConvergence
 import KiwiLean.S0012.PositiveSmoothing
 import Mathlib.Analysis.Normed.Group.InfiniteSum
+import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-! A summable annealed L¹ innovation bound certifies the literal GW
 population limit, normalized with mean one and positive on every
@@ -10,8 +13,21 @@ open Set Filter MeasureTheory ProbabilityTheory
 open scoped ENNReal NNReal Topology Classical BigOperators
 noncomputable section
 
+/-- A summable L¹ increment bound preserves the mean, rather than merely
+yielding a nonnegative a.s. limit with possible loss of mass. -/
+theorem popLimit_mean_of_increments (ν : Measure ℕ) [IsProbabilityMeasure ν] (m : ℝ)
+    (hI : ∀ n, Integrable (increment m n) (gw ν))
+    (hs : Summable (fun n => ∫ T, ‖increment m n T‖ ∂gw ν))
+    (hzero : ∀ n, ∫ T, increment m n T ∂gw ν = 0)
+    (hint : Integrable (fun T => ∑' n, increment m n T) (gw ν)) :
+    ∫ T, popLimit m T ∂gw ν = 1 := by
+  rw [show (fun T => popLimit m T) = (fun _ : Tree => (1:ℝ))+(fun T => ∑' n, increment m n T) from rfl,
+    integral_add (integrable_const _) hint,← integral_tsum_of_summable_integral_norm hI hs]
+  simp [hzero]
+
 variable (ν : Measure ℕ) [IsProbabilityMeasure ν] {m : ℝ} (hm : 0<m) (hν : offspringMean ν=ENNReal.ofReal m)
 
+include hm hν in
 theorem population_limit_of_summable_L1 (hs : Summable (fun n => ∫ T, ‖increment m n T‖ ∂gw ν)) :
     (∀ᵐ T ∂gw ν, Tendsto (fun n => population m n T) atTop (𝓝 (popLimit m T))) ∧
     Integrable (popLimit m) (gw ν) ∧ (∫ T, popLimit m T ∂gw ν)=1 := by
@@ -33,6 +49,7 @@ theorem population_limit_of_summable_L1 (hs : Summable (fun n => ∫ T, ‖incre
     rw [lintegral_tsum (fun n => (hi n).aestronglyMeasurable.enorm)]; exact hsum.lt_top
   exact ⟨hc,(integrable_const 1).add hint,popLimit_mean_of_increments ν m hi hs (increment_mean_zero ν hm hν) hint⟩
 
+include hm hν in
 theorem normalized_limit_positive (hs : Summable (fun n => ∫ T, ‖increment m n T‖ ∂gw ν))
     (hL : ∀ᵐ k ∂ν, 1 ≤ k) (hbr : ν (Set.Ici 2) ≠ 0) :
     ∀ᵐ T ∂gw ν, ∀ v : Address, 0<popLimit m (below T v) := by

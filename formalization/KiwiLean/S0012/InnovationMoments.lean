@@ -15,6 +15,7 @@ def center (ν : Measure ℕ) (g : ℕ→ℝ) (k : ℕ) : ℝ := g k - ∫ j, g 
 
 variable (ν : Measure ℕ) [IsProbabilityMeasure ν] {m : ℝ} (hm : 0 < m) (hν : offspringMean ν=ENNReal.ofReal m)
 
+include hm hν in
 theorem centered_second_expectation (n : ℕ) {g : ℕ→ℝ} (hg : MemLp g 2 ν) :
     Integrable (fun T => (levelObs (center ν g) n T)^2) (gw ν) ∧
     (∫ T, (levelObs (center ν g) n T)^2 ∂gw ν)= m^n * variance g ν := by
@@ -36,6 +37,7 @@ theorem norm_le_young (x : ℝ) {a : ℝ} (ha : 0<a) : ‖x‖ ≤ (x^2+a^2)/(2*
   rw [Real.norm_eq_abs,le_div_iff₀ (by positivity)]
   nlinarith [sq_nonneg (|x|-a),sq_abs x]
 
+include hm hν in
 theorem low_innovation (n : ℕ) {K t : ℝ} (hK : 0≤K) (ht : 0<t)
     (hI : Integrable (fun k : ℕ => (k:ℝ)) ν) (hM : ∫ k : ℕ, (k:ℝ) ∂ν=m) :
     (∫ T, ‖levelObs (center ν (lowOffspring K)) n T‖ ∂gw ν) ≤ (m^n*K*m+t^2)/(2*t) := by
@@ -51,6 +53,7 @@ theorem low_innovation (n : ℕ) {K t : ℝ} (hK : 0≤K) (ht : 0<t)
   rw [hM] at hV
   gcongr; simpa [mul_assoc] using mul_le_mul_of_nonneg_left hV (pow_nonneg hm.le n)
 
+include hm hν in
 theorem high_innovation (n : ℕ) {K : ℝ} (hK : 0≤K) (hI : Integrable (fun k : ℕ => (k:ℝ)) ν) :
     (∫ T, ‖levelObs (center ν (highOffspring K)) n T‖ ∂gw ν) ≤ 2*m^n*(∫ k, highOffspring K k ∂ν) := by
   let g := highOffspring K

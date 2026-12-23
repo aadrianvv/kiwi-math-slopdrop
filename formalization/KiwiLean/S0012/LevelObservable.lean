@@ -21,6 +21,7 @@ theorem measurable_levelObs (g : ℕ→ℝ) (n : ℕ) : Measurable (levelObs g n
 
 variable (ν : Measure ℕ) [IsProbabilityMeasure ν] {m : ℝ} (hm : 0≤m) (hν : offspringMean ν=ENNReal.ofReal m)
 
+include hm hν in
 theorem levelObs_nn_mean (n : ℕ) {g : ℕ→ℝ} (hg : ∀ k,0≤g k) (hgI : Integrable g ν) :
     Integrable (levelObs g n) (gw ν) ∧ (∫ T, levelObs g n T ∂gw ν)=m^n*∫ k,g k ∂ν := by
   let f := fun T : Tree => ENNReal.ofReal (g (T []))

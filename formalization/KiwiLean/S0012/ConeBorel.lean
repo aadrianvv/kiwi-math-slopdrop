@@ -57,7 +57,11 @@ theorem measurable_flow_of_cones {X : Type*} [MeasurableSpace X] (M : X → Meas
   induction B, hB using MeasurableSpace.induction_on_inter cone_generate cone_pi with
   | empty => simp
   | basic s hs => obtain ⟨v,rfl⟩:=hs; exact hc v
-  | compl s hs ih => simpa only [prob_compl_eq_one_sub hs] using measurable_const.sub ih
+  | compl s hs ih =>
+    have hh : Measurable (fun x : X => (1:ℝ≥0∞)-M x s) := by
+      have he : (fun x : X => (1:ℝ≥0∞)-M x s) = (fun _ : X => (1:ℝ≥0∞))-(fun x => M x s) := rfl
+      rw [he]; exact (measurable_const (a:=(1:ℝ≥0∞))).sub ih
+    simpa only [prob_compl_eq_one_sub hs] using hh
   | iUnion f hd hm ih => simpa only [measure_iUnion hd hm] using Measurable.tsum ih
 
 theorem measure_ext_cones (M N : Measure BoundaryRay) [IsProbabilityMeasure M] [IsProbabilityMeasure N]

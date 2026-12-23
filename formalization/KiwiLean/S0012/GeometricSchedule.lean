@@ -1,7 +1,7 @@
 import KiwiLean.S0012.Offspring
 import KiwiLean.S0012.Visibility
 import Mathlib.Data.Nat.Sqrt
-import Mathlib.Data.Nat.Cast.Order.Floor
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-! Dyadic marker scale, integer fourth-root truncation, and a visibility
