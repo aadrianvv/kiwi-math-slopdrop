@@ -1,5 +1,6 @@
 import KiwiLean.R412.SearchTapePageGame
 import KiwiLean.R412.SearchTapeAdaptiveFees
+import KiwiLean.R412.SearchTapeGateWitness
 
 /-! The dynamic LP+clock bill is obtained from the printed rows themselves.
 The signed separating rows are neither supplied nor presumed to be short;
@@ -36,7 +37,7 @@ def pageGameBill (xs names m r cap raww b A M N T words K w k:ℕ):=
   let ki:=inspectorRate m xs M N (N+1) s (k+tagRate M k)
   admitBill m r cap raww+gateFee m r r b A K kr ki+3
 
-theorem ClockCart.attempt_fee (p:ClockCart X I m) (hm:0<M) (B:Tables X I L E N m n) (C:p.Topology B M)
+theorem ClockCart.attempt_limits (p:ClockCart X I m) (hm:0<M) (B:Tables X I L E N m n) (C:p.Topology B M)
     (b A K:ℕ) (rows:List RawLine) (P:System (Fin rows.length) m) (table:HoldsLineDeck rows P)
     (box:P.box) (hb:P.bits b) (hM:0<m) (A0:0<A) (cut:A=cutBound N (Fintype.card X))
     (cap rwid:ℕ) (pos:1≤rwid) (fits:∀v∈rows,v.cells.length≤cap ∧ v.Fits rwid)
@@ -45,7 +46,9 @@ theorem ClockCart.attempt_fee (p:ClockCart X I m) (hm:0<M) (B:Tables X I L E N m
     (clock1:∀j i a z d x,value (sh.clockWord p.eq (j,i,some a,z,d,x)).1=(((coins j) i).1 a z d x).val)
     (clock2:∀j i z d x,value (sh.clockWord p.eq (j,i,none,z,d,x)).1=(((coins j) i).2 z d x).val)
     (w k:ℕ) (rates:∀v:TapeRow m,v.ok→P.feasible v.point→Coeffs v (solutionBits m rows.length b A+1)→p.RawRates v N M w k):
-    (p.attempt hm b A rows sh).2≤pageGameBill p.xs.length p.names.length m rows.length cap rwid b A M N T sh.clock.length K w k:=by
+    (p.attempt hm b A rows sh).2≤pageGameBill p.xs.length p.names.length m rows.length cap rwid b A M N T sh.clock.length K w k ∧
+    ∀q,(p.attempt hm b A rows sh).1=some (some q)→q.1.ok ∧ P.feasible q.1.point ∧
+      Coeffs q.1 (solutionBits m rows.length b A+1) ∧ ProducedBy (fun v j=>p.play hm sh v j) q:=by
   let a:=admitRows m rows;let r:=rows.length
   have names:a.1.map Prod.fst=List.finRange r:=admitRows_names rows
   have len:a.1.length=r:=by simpa only [List.length_map,List.length_finRange] using congrArg List.length names
@@ -79,10 +82,28 @@ theorem ClockCart.attempt_fee (p:ClockCart X I m) (hm:0<M) (B:Tables X I L E N m
     intro d hd; rw [cut]
     exact wordInspect_short z.tree hm p.eq (p.tag M) V.eq p.baseAt p.extraAt B.coor v okv p.xs V.cover xall V.baseAt V.extraAt d
       (Option.mem_def.mp hd)
-  have pay:=wordGate_fee P a.1 ok base (fun i=>names ▸ List.mem_finRange i) box hb hM A0 K power
+  have pay:=wordGate_end P a.1 ok base (fun i=>names ▸ List.mem_finRange i) box hb hM A0 K power
     (fun v z=>p.inspect hm v z N) (fun v j=>p.play hm sh v j) kr ki step id
-  rw [len] at pay
-  exact Nat.add_le_add_right (Nat.add_le_add (admitRows_fee rows cap rwid pos fits) pay) 3
+  have Kpay:=pay.1
+  rw [len] at Kpay
+  refine ⟨Nat.add_le_add_right (Nat.add_le_add (admitRows_fee rows cap rwid pos fits) Kpay) 3,?_⟩
+  intro q hq
+  obtain ⟨qo,feas,short⟩:=pay.2 q hq
+  exact ⟨qo,feas,short,wordGate_produced a.1 b A (fun v z=>p.inspect hm v z N)
+    (fun v j=>p.play hm sh v j) id q hq⟩
 
+theorem ClockCart.attempt_fee (p:ClockCart X I m) (hm:0<M) (B:Tables X I L E N m n) (C:p.Topology B M)
+    (b A K:ℕ) (rows:List RawLine) (P:System (Fin rows.length) m) (table:HoldsLineDeck rows P)
+    (box:P.box) (hb:P.bits b) (hM:0<m) (A0:0<A) (cut:A=cutBound N (Fintype.card X))
+    (cap rwid:ℕ) (pos:1≤rwid) (fits:∀v∈rows,v.cells.length≤cap ∧ v.Fits rwid)
+    (power:∀m r p a s,minBill m r p a s≤(m+r+p+a+s+2)^K)
+    (sh:SupplySheet X E (outer m A) M N l T t) (coins:Fin (outer m A)→Kit.Script X M N T)
+    (clock1:∀j i a z d x,value (sh.clockWord p.eq (j,i,some a,z,d,x)).1=(((coins j) i).1 a z d x).val)
+    (clock2:∀j i z d x,value (sh.clockWord p.eq (j,i,none,z,d,x)).1=(((coins j) i).2 z d x).val)
+    (w k:ℕ) (rates:∀v:TapeRow m,v.ok→P.feasible v.point→Coeffs v (solutionBits m rows.length b A+1)→p.RawRates v N M w k):
+    (p.attempt hm b A rows sh).2≤pageGameBill p.xs.length p.names.length m rows.length cap rwid b A M N T sh.clock.length K w k :=
+  (p.attempt_limits hm B C b A K rows P table box hb hM A0 cut cap rwid pos fits power sh coins clock1 clock2 w k rates).1
+
+#print axioms ClockCart.attempt_limits
 #print axioms ClockCart.attempt_fee
 end KiwiLean.R412.BitWork

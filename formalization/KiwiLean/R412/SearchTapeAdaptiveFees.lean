@@ -72,7 +72,7 @@ theorem adaptiveTick_fee (P:System (Fin r) m) (ps:List (Fin r×Inequality m))
           have mem:y∈u.1:=Option.mem_def.mpr e
           exact ⟨F.2 y mem,(Nat.succ_mul _ _) ▸ C.2 y mem⟩
 
-theorem wordGate_fee (P:System (Fin r) m) (ps:List (Fin r×Inequality m))
+theorem wordGate_end (P:System (Fin r) m) (ps:List (Fin r×Inequality m))
     (ok:inputOK ps) (base:HoldsRows P ps) (all:∀i,i∈ps.map Prod.fst)
     (box:P.box) (hb:P.bits b) (hm:0<m) (ha:0<A)
     (K:ℕ) (power:∀m r p a s,minBill m r p a s≤(m+r+p+a+s+2)^K)
@@ -81,7 +81,9 @@ theorem wordGate_fee (P:System (Fin r) m) (ps:List (Fin r×Inequality m))
       (run x a).2≤kr ∧ ∀s,(run x a).1=some (some s)→
         (inspect x s).2≤ki ∧ ∀z∈(inspect x s).1,z.ok ∧ Coeffs z A)
     (u:Fin (outer m A)→α) :
-    (wordGate ps b A inspect run u).2≤gateFee m r ps.length b A K kr ki := by
+    (wordGate ps b A inspect run u).2≤gateFee m r ps.length b A K kr ki ∧
+    ∀q,(wordGate ps b A inspect run u).1=some (some q)→
+      q.1.ok ∧ P.feasible q.1.point ∧ Coeffs q.1 (solutionBits m r b A+1) := by
   let gate:=binaryGate ps b
   have dec:=finiteGate_correct P ps base ok all b hb box
   have D:gate.2≤digitalBill m ps.length r b (2*(r+m+1)+5):=dec.2
@@ -114,12 +116,36 @@ theorem wordGate_fee (P:System (Fin r) m) (ps:List (Fin r×Inequality m))
     have zero:Coeffs z.1 1:=by intro i;rw [show z.1.point=0 from zrow_read];exact Short.zero
     have cx:=oracleWords_work P ps z.1 b 1 K base ok zrow_ok all box hb ⟨w,fw⟩ zero power
     have cz:z.2≤1+m*(1+3)+(m+1)*(m+2)+3:=tabulate_work (fun _=>(zeroTape,1)) 1 (fun _=>le_rfl)
-    change (if gate.1 then _ else _:Guarded (ActiveRecord σ m)×ℕ).2≤_
-    rw [ite_eq_left pass]
-    exact Nat.add_le_add_right (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add D cz) cx) tick) 7
-  change (if gate.1 then _ else _:Guarded (ActiveRecord σ m)×ℕ).2≤_
-  rw [ite_eq_right pass];change gate.2+3≤_;unfold gateFee;omega
+    refine ⟨?_,?_⟩
+    · change (if gate.1 then _ else _:Guarded (ActiveRecord σ m)×ℕ).2≤_
+      rw [ite_eq_left pass]
+      exact Nat.add_le_add_right (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add D cz) cx) tick) 7
+    intro q hq
+    have live:(forwardCells f start (outer m A) u).1=some (some q):=by
+      change (if gate.1 then _ else _:Guarded (ActiveRecord σ m)×ℕ).1=_ at hq
+      simpa only [ite_eq_left pass] using hq
+    obtain ⟨qo,pos⟩:=recog (outer m A) u q live le_rfl
+    exact ⟨qo,pos.feasible,pos.bits H le_rfl⟩
+  refine ⟨?_,?_⟩
+  · change (if gate.1 then _ else _:Guarded (ActiveRecord σ m)×ℕ).2≤_
+    rw [ite_eq_right pass];change gate.2+3≤_;unfold gateFee;omega
+  intro q hq
+  change (if gate.1 then _ else _:Guarded (ActiveRecord σ m)×ℕ).1=_ at hq
+  rw [ite_eq_right pass] at hq;contradiction
+
+theorem wordGate_fee (P:System (Fin r) m) (ps:List (Fin r×Inequality m))
+    (ok:inputOK ps) (base:HoldsRows P ps) (all:∀i,i∈ps.map Prod.fst)
+    (box:P.box) (hb:P.bits b) (hm:0<m) (ha:0<A)
+    (K:ℕ) (power:∀m r p a s,minBill m r p a s≤(m+r+p+a+s+2)^K)
+    (inspect:TapeRow m→σ→Option (TapeRow m)×ℕ) (run:TapeRow m→α→Guarded σ×ℕ)
+    (kr ki:ℕ) (R:∀x:TapeRow m,x.ok→P.feasible x.point→Coeffs x (solutionBits m r b A+1)→∀a,
+      (run x a).2≤kr ∧ ∀s,(run x a).1=some (some s)→
+        (inspect x s).2≤ki ∧ ∀z∈(inspect x s).1,z.ok ∧ Coeffs z A)
+    (u:Fin (outer m A)→α) :
+    (wordGate ps b A inspect run u).2≤gateFee m r ps.length b A K kr ki :=
+  (wordGate_end P ps ok base all box hb hm ha K power inspect run kr ki R u).1
 
 #print axioms adaptiveTick_fee
+#print axioms wordGate_end
 #print axioms wordGate_fee
 end KiwiLean.R412.BitWork

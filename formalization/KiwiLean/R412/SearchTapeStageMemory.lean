@@ -1,6 +1,7 @@
 import KiwiLean.R412.SearchTapeTower
 import KiwiLean.R412.SearchTapePackBound
 import KiwiLean.R412.SearchTapeGuardedPrefix
+import KiwiLean.R412.SearchLPTapeDot
 
 /-! The retained state contains a physical old-distance array, not a
 callback to the preceding nonlinear clock. Normalize each freshly
