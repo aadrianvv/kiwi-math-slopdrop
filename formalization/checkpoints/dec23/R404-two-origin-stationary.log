@@ -1,0 +1,42 @@
+Final diagnostic window of the strict combined replay. Exit 0; -DwarningAsError=true --error=hasSorry; Lean 4.35.0. Earlier foundational audits are saved in R404-nine-cartesian and R404-rare-time source packets. This is a captured final window, not a purported complete console transcript.
+
+n axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.nine_cartesian_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.vertical_hits_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.concrete_horizontal_le_screens' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.true_seed_from_nine_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.near_seed_from_cartesian_weak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.exterior_from_cartesian_negative_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.exterior_from_nine_ordinary_corners' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.translate_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.true_lattice_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.weak_translation_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.true_slide_screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.station_moved_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.near_seed_from_two_cartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.seed_from_two_ordinary_rectangles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.exterior_from_two_cartesian_negative_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.exterior_from_two_ordinary_rectangles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.upper_first_square_from_actual_seed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
