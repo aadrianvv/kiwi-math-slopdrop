@@ -149,4 +149,5 @@ print("per(K n S)-per(M0 n S): mean %.6e ; spread (max-min) over 130 random dire
 print("control (bump on D0 only, not propagated): spread %.3e"%np.ptp(dc))
 if f==4*N:
     r=max(abs(K1.strip(p)-K1.strip(p-sig/2)) for p in phis); print("L = K rotated by sigma/2: max |per(K n S)-per(L n S)| = %.3e ; sup|rho_K-rho_L| >= %.3e"%(r,rho))
+    r0=max(abs(M.strip(p)-M.strip(p-sig/2)) for p in phis); print("   floor of the code: same number for the numerically built M0 (exactly 0 in theory) = %.3e"%r0)
 print()

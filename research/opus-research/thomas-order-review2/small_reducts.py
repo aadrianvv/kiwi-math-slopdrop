@@ -4,7 +4,7 @@ Usage: small_reducts.py case arity      cases: Q  Q+pt  (Q,a)  Q+Q  Qx2
 M = copies of Q (labels), each cut at an irrational into two open intervals ("pieces", each identified with the dyadic
 rationals of (0,1)), and possibly one point 'a' fixed by G.  Qx2: G acts diagonally on Q x {0,1}; Q+Q and (Q,a): Aut(Q) x Aut(Q).
 Generators: all signed permutations of the pieces; transpositions and flips; the conjugates of an increasing
-map that moves the cut between two pieces (and, in cases with 'a', of one that also moves 'a').  For each generator s the orbit partition of <G,s> on types of
+map that moves the cut between two pieces (and, in cases with 'a', of one that also moves 'a'); for (Q,a) maps exchanging Q_l + a with the other copy.  For each generator s the orbit partition of <G,s> on types of
 tuples of distinct points of the given arity is found (exact arithmetic on dyadic points, exhaustively
 over all configurations of the tuple relative to the break points of s); then all joins are
 formed (the join of partitions is the orbit partition of the generated group).
@@ -45,7 +45,10 @@ def shift(withA):                       # line piece0 < (a) < piece1 ; increasin
         return pieces[0]+(z,) if z<1 else pieces[1]+(z-1,)
     return T
 for w in ((0,1) if A else (0,)):
-    for pm,ev in sig: gens.append((1,shift(w),app(*inv(pm,ev))))   # the conjugate g T g^-1
+    done=set()
+    for pm,ev in sig:                       # the conjugate g T g^-1 depends only on what g does to pieces 0 and 1
+        q,e=pm,ev
+        if (q[:2],e[:2]) not in done: done.add((q[:2],e[:2])); gens.append((1,shift(w),app(q,e)))
 def swp(pairs):
     d={}
     for a,b in pairs: d[a]=b; d[b]=a
@@ -55,16 +58,28 @@ if lab==2:
     gens.append((2,swp([((0,0,.25),(1,0,.5))]),None)); gens.append((2,swp([((0,0,.25),(1,0,.25))]),None))
     gens.append((2,swp([((0,0,.25),(0,0,.5)),((1,0,.25),(1,0,.5))]),None))
 if A: gens.append((2,swp([(('a',),(0,0,.5))]),None))
+def exch(l,r):                           # (Q,a): exchanges Q_l + a (closed up to a circle at a) with Q_(1-l); r: reversed on the way back
+    k=1-l
+    def f(p):
+        if p==('a',): return (k,0,.5)
+        L,s,x=p
+        if L==k: return (l,1-s,1-x) if r else (l,s,x)
+        if s==0: return (k,0,.5+x/2)
+        return (k,1,2*x) if x<.5 else (k,0,x-.5)
+    return f
+if case=="(Q,a)": gens+=[(3,exch(l,r),None) for l in (0,1) for r in (0,1)]
 perms=list(itertools.permutations(range(n)))
 def allp(t): return [tuple(t[i] for i in p) for p in perms]
 sp=[k/32 for k in (4,5,6,8,10,11,12,16,20,24,28)]             # .25 and .5 with three points in every gap
 g1=points([k/(n+1) for k in range(1,n+1)]) if n in(1,3,7) else points([k/8 for k in range(1,n+1)])
 g2=[pieces[0]+(k/32,) for k in range(1,n+1)]+[pieces[0]+(k/32,) for k in range(24,24+n)]+[pieces[1]+(k/32,) for k in range(1,n+1)]+[(l,s,k/32) for l,s in pieces[2:] for k in range(1,n+1)]+([('a',)] if A else [])
+if diag: g2=points([k/32 for k in range(2,32,4)])       # here coordinates in different copies are compared
 special={(l,s,x) for l,s in pieces for x in (.25,.5)}|{('a',)}
 sam0=list(itertools.combinations(g1,n)); sam1=list(itertools.combinations(g2,n))
 def pairs_of(kind,f,g):
     if kind==0: return {(typ(s),typ([f(p) for p in s])) for s in sam0}
     if kind==1: return {(typ([g(p) for p in s]),typ([g(f(p)) for p in s])) for s in sam1}
+    if kind==3: return {(typ(s),typ([f(p) for p in s])) for s in itertools.combinations(points([k/32 for k in (2,5,8,11,20,23,26,29)]),n)}
     out=set(); mv=[p for p in special if f(p)!=p and (A or p!=('a',))]; rest=[p for p in points(sp) if p not in mv]
     for r in range(1,min(n,len(mv))+1):
         for u in itertools.combinations(mv,r):

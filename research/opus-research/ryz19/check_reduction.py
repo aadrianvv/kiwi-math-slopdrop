@@ -1,5 +1,5 @@
 """Floating-point checks (not used in the proof):
-(C) L Q - E D is O(k^-2) columnwise   (D) kappa'(cos m x) = -lambda (n-4) m cot(a)/4 (chord-parametrised variation, q=const)"""
+(C) L Q - E D is O(k^-2) columnwise   (D) kappa'(cos m x) = -lambda (n-4) m cot(a)/4 (chord-parametrised variation, q=const); the formula is for even m only, for odd m the derivative is 0"""
 import numpy as np
 from check_operator import Z
 from check_kernel import Body,bker

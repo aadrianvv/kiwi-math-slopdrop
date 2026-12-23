@@ -1,0 +1,32 @@
+# count_116.cpp: ./c116 6 1  (15 min wall, under 10 MB)
+n=6, at most 1 cuts: 8 generators, 7 cyclic, join closure 10
+n=6, at most 2 cuts: 584 generators, 57 cyclic, join closure 104
+n=6, at most 3 cuts: 52424 generators, 100 cyclic, join closure 116
+
+real	14m46.091s
+user	6m36.034s
+sys	0m0.379s
+
+# ./c116 5 1
+n=5, at most 1 cuts: 8 generators, 7 cyclic, join closure 10
+n=5, at most 2 cuts: 584 generators, 57 cyclic, join closure 99
+n=5, at most 3 cuts: 52424 generators, 100 cyclic, join closure 107
+# ./c116 4 1
+n=4, at most 3 cuts: 52424 generators, 100 cyclic, join closure 103
+# ./c116 5 0   (no named point)
+n=5, at most 3 cuts: 13410 generators, 5 cyclic, join closure 5
+# generated_groups.cpp: ./gg 1 1 3 3 6000  (Q,a), arity 3
+join closure 64
+# ./gg 2 0 2 1 0
+orbits of G on injective 2-tuples: 10
+k<=0: 8 generators, 7 distinct cyclic groups <G,g> at arity 2
+        join closure: 9
+k<=1: 1160 generators, 13 distinct cyclic groups <G,g> at arity 2
+        join closure: 13
+# ./gg 2 0 3 1 3000
+orbits of G on injective 3-tuples: 72
+k<=0: 8 generators, 7 distinct cyclic groups <G,g> at arity 3
+        join closure: 9
+k<=1: 3008 generators, 32 distinct cyclic groups <G,g> at arity 3
+        join closure: 37
+# ./gg 2 0 3 2 1500: join closure 35 (random sample of generators)
