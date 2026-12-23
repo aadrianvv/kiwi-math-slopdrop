@@ -1,4 +1,5 @@
 import KiwiLean.S0689.Lower
+import KiwiLean.S0689.General
 
 #print axioms KiwiLean.S0689.generator_sub_mul_generator_pred
 #print axioms KiwiLean.S0689.exists_triple_parameters
@@ -13,3 +14,8 @@ import KiwiLean.S0689.Lower
 #print axioms KiwiLean.S0689.gleasonNorm_one
 #print axioms KiwiLean.S0689.gleasonNorm_zero
 #print axioms KiwiLean.S0689.factorialDiameter_eq_one
+#print axioms KiwiLean.S0689.General.abs_sum_le_mul_cost
+#print axioms KiwiLean.S0689.General.lowerBound_le_cost_of_max
+#print axioms KiwiLean.S0689.General.lowerBound_le_representationCost
+#print axioms KiwiLean.S0689.General.lowerBound_le_norm_one
+#print axioms KiwiLean.S0689.General.zero_lt_norm_one

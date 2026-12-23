@@ -1,0 +1,222 @@
+module
+
+public import Mathlib.Data.Finsupp.Basic
+public import Mathlib.Data.Finsupp.Order
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
+namespace KiwiLean.S0689.General
+
+noncomputable section
+
+def weightedSum (p : ℕ → ℤ) (c : ℕ →₀ ℤ) : ℤ :=
+  c.sum fun i x => x * p i
+
+def representationCost (a : ℕ → ℝ) (c : ℕ →₀ ℤ) : ℝ :=
+  c.sum fun i x => a i * |x|
+
+def norm (p : ℕ → ℤ) (a : ℕ → ℝ) (x : ℤ) : ℝ :=
+  sInf {r : ℝ | ∃ c : ℕ →₀ ℤ, weightedSum p c = x ∧ representationCost a c = r}
+
+def lowerBound (a : ℕ → ℝ) (M : ℝ) : ℝ := min (a 0) (1 / (2 * M))
+
+theorem representationCost_nonneg {a : ℕ → ℝ} (ha : ∀ i, 0 ≤ a i) (c : ℕ →₀ ℤ) :
+    0 ≤ representationCost a c := by
+  apply Finsupp.sum_nonneg'
+  intro i
+  apply mul_nonneg (ha i)
+  exact_mod_cast (abs_nonneg (c i))
+
+theorem weightedSum_single_zero {p : ℕ → ℤ} (hp0 : p 0 = 1) (x : ℤ) :
+    weightedSum p (Finsupp.single 0 x) = x := by
+  simp [weightedSum, hp0]
+
+theorem norm_le_of_weightedSum {p : ℕ → ℤ} {a : ℕ → ℝ} (ha : ∀ i, 0 ≤ a i)
+    {x : ℤ} {c : ℕ →₀ ℤ} (hc : weightedSum p c = x) : norm p a x ≤ representationCost a c := by
+  unfold norm
+  apply csInf_le
+  · refine ⟨0, ?_⟩
+    rintro r ⟨d, _, rfl⟩
+    exact representationCost_nonneg ha d
+  · exact ⟨c, hc, rfl⟩
+
+theorem norm_nonneg {p : ℕ → ℤ} {a : ℕ → ℝ} (ha : ∀ i, 0 ≤ a i) (hp0 : p 0 = 1) (x : ℤ) :
+    0 ≤ norm p a x := by
+  unfold norm
+  apply le_csInf
+  · exact ⟨representationCost a (Finsupp.single 0 x), Finsupp.single 0 x,
+      weightedSum_single_zero hp0 x, rfl⟩
+  · rintro r ⟨c, _, rfl⟩
+    exact representationCost_nonneg ha c
+
+theorem representationCost_eq_sum_real (a : ℕ → ℝ) (c : ℕ →₀ ℤ) :
+    representationCost a c = ∑ i ∈ c.support, a i * |(c i : ℝ)| := by
+  unfold representationCost Finsupp.sum
+  apply Finset.sum_congr rfl
+  intro i hi
+  push_cast
+  rfl
+
+theorem weightedSum_eq_add_erase (p : ℕ → ℤ) (c : ℕ →₀ ℤ) {i : ℕ} (hi : i ∈ c.support) :
+    weightedSum p c = (∑ j ∈ c.support.erase i, c j * p j) + c i * p i := by
+  unfold weightedSum Finsupp.sum
+  rw [← Finset.sum_erase_add _ _ hi]
+
+theorem representationCost_eq_add_erase (a : ℕ → ℝ) (c : ℕ →₀ ℤ) {i : ℕ}
+    (hi : i ∈ c.support) :
+    representationCost a c =
+      (∑ j ∈ c.support.erase i, a j * |(c j : ℝ)|) + a i * |(c i : ℝ)| := by
+  rw [representationCost_eq_sum_real]
+  exact (Finset.sum_erase_add _ _ hi).symm
+
+theorem abs_sum_le_mul_cost {p : ℕ → ℤ} {a : ℕ → ℝ} {M : ℝ} {i : ℕ}
+    (hppos : ∀ j, 0 < p j)
+    (hratio : ∀ j < i, (p j : ℝ) ≤ M * a j * (p i : ℝ))
+    (s : Finset ℕ) (hs : ∀ j ∈ s, j < i) (c : ℕ → ℤ) :
+    |∑ j ∈ s, (c j : ℝ) * (p j : ℝ)| ≤
+      (M * (p i : ℝ)) * (∑ j ∈ s, a j * |(c j : ℝ)|) := by
+  calc
+    |∑ j ∈ s, (c j : ℝ) * (p j : ℝ)| ≤
+        ∑ j ∈ s, |(c j : ℝ) * (p j : ℝ)| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ j ∈ s, (a j * |(c j : ℝ)|) * (M * (p i : ℝ)) := by
+      apply Finset.sum_le_sum
+      intro j hj
+      rw [abs_mul, abs_of_nonneg (show (0 : ℝ) ≤ p j by exact_mod_cast (hppos j).le)]
+      calc
+        |(c j : ℝ)| * (p j : ℝ) ≤ |(c j : ℝ)| * (M * a j * (p i : ℝ)) :=
+          mul_le_mul_of_nonneg_left (hratio j (hs j hj)) (abs_nonneg _)
+        _ = (a j * |(c j : ℝ)|) * (M * (p i : ℝ)) := by ring
+    _ = (M * (p i : ℝ)) * (∑ j ∈ s, a j * |(c j : ℝ)|) := by
+      rw [mul_comm (M * (p i : ℝ)), Finset.sum_mul]
+
+theorem pred_sub_one_le_abs {p : ℕ → ℤ} {i : ℕ} {c : ℤ} (hc : c ≠ 0) (hp : 1 ≤ p i) :
+    (p i : ℝ) - 1 ≤ |1 - (c : ℝ) * (p i : ℝ)| := by
+  have hpR : (1 : ℝ) ≤ p i := by exact_mod_cast hp
+  have hp0 : (0 : ℝ) ≤ p i := by linarith
+  rcases lt_or_gt_of_ne hc with hc | hc
+  · have hc0 : (0 : ℝ) ≤ -(c : ℝ) := by exact_mod_cast (show 0 ≤ -c by omega)
+    have hc1 : (1 : ℝ) ≤ -(c : ℝ) := by exact_mod_cast (show 1 ≤ -c by omega)
+    have hprod : (0 : ℝ) ≤ (-(c : ℝ) - 1) * p i := mul_nonneg (by linarith) hp0
+    have hnonneg : (0 : ℝ) ≤ 1 - (c : ℝ) * p i := by
+      nlinarith [mul_nonneg hc0 hp0]
+    rw [abs_of_nonneg hnonneg]
+    nlinarith
+  · have hc1 : (1 : ℝ) ≤ (c : ℝ) := by exact_mod_cast (show 1 ≤ c by omega)
+    have hprod : (0 : ℝ) ≤ ((c : ℝ) - 1) * p i := mul_nonneg (by linarith) hp0
+    have hnonpos : 1 - (c : ℝ) * p i ≤ 0 := by
+      nlinarith [mul_nonneg (show (0 : ℝ) ≤ c by linarith) hp0]
+    rw [abs_of_nonpos hnonpos]
+    nlinarith
+
+theorem lowerBound_le_cost_of_max {p : ℕ → ℤ} {a : ℕ → ℝ} {M : ℝ} {c : ℕ →₀ ℤ} {i : ℕ}
+    (hp0 : p 0 = 1) (hp : StrictMono p) (hppos : ∀ j, 0 < p j)
+    (ha : ∀ j, 0 < a j) (hM : 0 < M)
+    (hratio : ∀ j < i, (p j : ℝ) ≤ M * a j * (p i : ℝ))
+    (hi : i ∈ c.support) (hmax : ∀ j ∈ c.support, j ≤ i) (hi1 : 1 ≤ i)
+    (hc : weightedSum p c = 1) : lowerBound a M ≤ representationCost a c := by
+  let s : Finset ℕ := c.support.erase i
+  have hs : ∀ j ∈ s, j < i := by
+    intro j hj
+    have hne := Finset.ne_of_mem_erase hj
+    have hle := hmax j (Finset.mem_of_mem_erase hj)
+    omega
+  have hsum := weightedSum_eq_add_erase p c hi
+  rw [hc] at hsum
+  have hsumR : (∑ j ∈ s, (c j : ℝ) * (p j : ℝ)) = 1 - (c i : ℝ) * (p i : ℝ) := by
+    have hcast := congrArg (fun z : ℤ => (z : ℝ)) hsum
+    push_cast at hcast
+    dsimp [s]
+    linarith
+  have hpi1 : 1 ≤ p i := (hppos i)
+  have hpi2 : 2 ≤ p i := by
+    have hlt : p 0 < p i := hp (by omega)
+    rw [hp0] at hlt
+    omega
+  have htop := pred_sub_one_le_abs (p := p) (i := i) (c := c i)
+    (Finsupp.mem_support_iff.mp hi) hpi1
+  rw [← hsumR] at htop
+  have hhalf : (p i : ℝ) / 2 ≤ |∑ j ∈ s, (c j : ℝ) * (p j : ℝ)| := by
+    have hpi2R : (2 : ℝ) ≤ p i := by exact_mod_cast hpi2
+    linarith
+  have hEarlier := abs_sum_le_mul_cost (p := p) (a := a) (M := M) (i := i)
+    hppos hratio s hs c
+  have hMcost : (p i : ℝ) / 2 ≤ (M * (p i : ℝ)) * (∑ j ∈ s, a j * |(c j : ℝ)|) :=
+    hhalf.trans hEarlier
+  have hpiR : (0 : ℝ) < p i := by exact_mod_cast hppos i
+  have hhalfM : (1 : ℝ) / 2 ≤ M * (∑ j ∈ s, a j * |(c j : ℝ)|) := by
+    apply le_of_mul_le_mul_left (a := (p i : ℝ)) _ hpiR
+    convert hMcost using 1 <;> ring
+  have hcost : 1 / (2 * M) ≤ ∑ j ∈ s, a j * |(c j : ℝ)| := by
+    apply (div_le_iff₀ (mul_pos (by norm_num) hM)).mpr
+    nlinarith
+  rw [representationCost_eq_add_erase a c hi]
+  have htopnonneg : 0 ≤ a i * |(c i : ℝ)| :=
+    mul_nonneg (ha i).le (abs_nonneg _)
+  have hmin : lowerBound a M ≤ 1 / (2 * M) := min_le_right _ _
+  dsimp [s] at hcost
+  linarith
+
+theorem lowerBound_le_representationCost {p : ℕ → ℤ} {a : ℕ → ℝ} {M : ℝ}
+    (hp0 : p 0 = 1) (hp : StrictMono p) (ha : ∀ j, 0 < a j) (hM : 0 < M)
+    (hratio : ∀ j i, j < i → (p j : ℝ) ≤ M * a j * (p i : ℝ))
+    {c : ℕ →₀ ℤ} (hc : weightedSum p c = 1) : lowerBound a M ≤ representationCost a c := by
+  have hppos : ∀ j, 0 < p j := by
+    intro j
+    have h := hp.monotone (Nat.zero_le j)
+    rw [hp0] at h
+    omega
+  have hsne : c.support.Nonempty := by
+    by_contra h
+    have hc0 : c = 0 := Finsupp.support_eq_empty.mp (Finset.not_nonempty_iff_eq_empty.mp h)
+    subst c
+    simp [weightedSum] at hc
+  let i : ℕ := c.support.max' hsne
+  have hi : i ∈ c.support := Finset.max'_mem _ hsne
+  have hmax : ∀ j ∈ c.support, j ≤ i := by
+    intro j hj
+    exact Finset.le_max' _ j hj
+  by_cases hi0 : i = 0
+  · rw [hi0] at hi hmax
+    have hsupport : c.support = {0} := by
+      apply Finset.Subset.antisymm
+      · intro j hj
+        have hle := hmax j hj
+        simp only [Finset.mem_singleton]
+        omega
+      · exact Finset.singleton_subset_iff.mpr hi
+    unfold weightedSum Finsupp.sum at hc
+    rw [hsupport] at hc
+    simp [hp0] at hc
+    rw [representationCost_eq_sum_real, hsupport]
+    simp [hc]
+    exact min_le_left _ _
+  · exact lowerBound_le_cost_of_max (i := i) hp0 hp hppos ha hM
+      (fun j hj => hratio j i hj) hi hmax (by omega) hc
+
+theorem lowerBound_le_norm_one {p : ℕ → ℤ} {a : ℕ → ℝ} {M : ℝ}
+    (hp0 : p 0 = 1) (hp : StrictMono p) (ha : ∀ j, 0 < a j) (hM : 0 < M)
+    (hratio : ∀ j i, j < i → (p j : ℝ) ≤ M * a j * (p i : ℝ)) :
+    lowerBound a M ≤ norm p a 1 := by
+  unfold norm
+  apply le_csInf
+  · exact ⟨representationCost a (Finsupp.single 0 1), Finsupp.single 0 1,
+      weightedSum_single_zero hp0 1, rfl⟩
+  · rintro r ⟨c, hc, rfl⟩
+    exact lowerBound_le_representationCost hp0 hp ha hM hratio hc
+
+theorem zero_lt_norm_one {p : ℕ → ℤ} {a : ℕ → ℝ} {M : ℝ}
+    (hp0 : p 0 = 1) (hp : StrictMono p) (ha : ∀ j, 0 < a j) (hM : 0 < M)
+    (hratio : ∀ j i, j < i → (p j : ℝ) ≤ M * a j * (p i : ℝ)) :
+    0 < norm p a 1 := by
+  exact (lt_min (ha 0) (by positivity)).trans_le
+    (lowerBound_le_norm_one hp0 hp ha hM hratio)
+
+end
+
+end KiwiLean.S0689.General

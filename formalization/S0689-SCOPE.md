@@ -1,6 +1,6 @@
 # S0689 formalization scope
 
-Status: 🟡 verified factorial norm and exact diameter one, not a closure of the complete ranked row.
+Status: 🟡 verified factorial diameter one and general admissible-sequence positivity, not a closure of the complete ranked row.
 
 ## Checked statements
 
@@ -23,17 +23,25 @@ The module proves:
 
 This is the complete supplied factorial example's integer-distance diameter calculation. It does not prove any completed-group statement.
 
+`KiwiLean/S0689/General.lean` treats arbitrary generator and weight sequences. For `p 0 = 1`, `StrictMono p`, positive weights `a`, `0 < M`, and the ratio hypothesis `p j ≤ M * a j * p i` whenever `j < i`, it proves the quantitative lower bound
+
+```text
+min (a 0) (1 / (2 * M)) ≤ norm p a 1.
+```
+
+The proof isolates a largest supporting index. The zero-index case contributes `a 0`; for `i ≥ 1`, strict monotonicity gives `p i ≥ 2`, and the earlier-sum estimate gives cost at least `1 / (2M)`. `zero_lt_norm_one` concludes `0 < norm p a 1`, the general positivity needed for the completion argument. This does not construct the completion or the greedy section.
+
 ## Reproducible verification
 
 From `formalization` run:
 
 ```bash
-lake build KiwiLean.S0689.Factorial KiwiLean.S0689.Lower
+lake build KiwiLean.S0689.Factorial KiwiLean.S0689.Lower KiwiLean.S0689.General
 ./replays/check-s0689.sh
 ```
 
-The replay checks both source hashes, compiles both modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints thirteen axiom reports.
+The replay checks all three source hashes, compiles all three modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints eighteen axiom reports.
 
 ## Outstanding ranked scope
 
-For general admissible sequences, the weighted-sequence metric completion, stable greedy section, total separation, small inductive dimension exactly one, dense small cyclic generators, and Gleason partition are all outside the checked scope. No general topological closure is claimed.
+For general admissible sequences, positivity at `1` is now checked. The weighted-sequence metric completion, stable greedy section, total separation, small inductive dimension exactly one, dense small cyclic generators, and Gleason partition remain outside the checked scope. No general topological closure is claimed.
