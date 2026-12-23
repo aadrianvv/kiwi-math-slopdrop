@@ -1,0 +1,10 @@
+'KiwiLean.R404.Triangular.BoardExposure.expectation_by_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.across_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.reached_column_arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.side_susceptibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.strip_hellinger_from_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.log_free_two_color_strip_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

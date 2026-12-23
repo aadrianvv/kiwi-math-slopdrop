@@ -1,0 +1,3 @@
+# Actual small-tilt strip susceptibility
+
+`R404-adaptive-strip-strict.lean` expands the first three new canonical files without changing theorem bodies. Compiled with `lean -j1 -DwarningAsError=true --error=hasSorry --stdin`, exit 0. Six standard-only axiom audits are logged. From only the positive critical disk amplitude and unconditional critical triangle RSW, this proves genuine two-color crossing control of all 803:1 rectangles at smaller scales throughout |2p-1| s^(91/96) ≤ a fixed ε. No P4 input. The separate `Dec23ExteriorFlood` is strictly checked too, see its receipt. MaxArm, Fisher and atom joins are staged, precise verification is tracked separately. No rank completion.
