@@ -1,3 +1,4 @@
+import KiwiLean.R412.SearchTapeMarkLoad
 import KiwiLean.R412.SearchTapeSignalFields
 import KiwiLean.R412.SearchTapeFormulaGrowth
 
@@ -40,21 +41,29 @@ namespace QueryCap.Grows
 variable {α:Type} {n:α→ℕ} {a b:α→QueryCap} {L:α→ℕ}
 theorem fixed (c:QueryCap):QueryCap.Grows n (fun _=>c):=⟨Growth.const _,Growth.const _⟩
 theorem natIn (H:Growth n L): QueryCap.Grows n (fun i=>QueryCap.nat (L i)):=by
-  constructor <;> dsimp only [QueryCap.nat]
-  all_goals repeat' first | assumption | apply Growth.const | apply Growth.add | apply Growth.mul | apply Growth.pow
+  exact ⟨H.add (Growth.const 2),(((Growth.const 32).mul ((H.add (Growth.const 2)).pow 2)).add H.succ).add (Growth.const 3)⟩
 
 theorem op (A:QueryCap.Grows n a) (B:QueryCap.Grows n b):QueryCap.Grows n (fun i=>(a i).serial (b i)):=by
   have w:=A.1.add B.1
   have k:=A.2.add B.2
-  constructor <;> dsimp only [QueryCap.serial,cellWidth,cellFee,cmpCap,quotCap,qUnit,invBill]
-  all_goals repeat' first | assumption | apply Growth.const | apply Growth.add | apply Growth.mul | apply Growth.pow
+  let c:=fun z:ℕ=>@Growth.const α n z
+  have un {a:α→ℕ} (h:Growth n a):Growth n (fun i=>qUnit (a i)):=(c 40000).mul ((h.add (c 2)).pow 3)
+  have inv:Growth n (fun i=>invBill ((a i).width+(b i).width)):=((c 500).mul ((w.add (c 2)).pow 3)).add (c 3)
+  have quot:= (inv.add (un w.succ)).add (c 3)
+  have cmp:= ((un w).add ((c 5).mul (((c 3).mul w).add (c 2)))).add (c 9)
+  have cost:=(((un w).add quot).add cmp).add (c 5)
+  exact ⟨((c 3).mul w.succ).add (c 2),(k.add cost).add (c 4)⟩
 
 theorem toll (H:Growth n L) (A:QueryCap.Grows n a): QueryCap.Grows n (fun i=>QueryCap.toll (L i) (a i)):=
   ⟨A.1,((H.add A.2).add (Growth.const 4))⟩
 theorem collect (H:Growth n L) (A:QueryCap.Grows n a): QueryCap.Grows n (fun i=>QueryCap.collect (L i) (a i)):=by
   rcases A with ⟨W,K⟩
-  constructor <;> dsimp only [QueryCap.collect,sumVisit,sumCap,qUnit]
-  all_goals repeat' first | assumption | apply Growth.const | apply Growth.add | apply Growth.mul | apply Growth.pow
+  let c:=fun z:ℕ=>@Growth.const α n z
+  have span:Growth n (fun i=>sumCap (L i) (a i).width):=((H.mul W.succ).add (H.add W).succ).succ
+  have unit:Growth n (fun i=>qUnit (sumCap (L i) (a i).width)):=(c 40000).mul ((span.add (c 2)).pow 3)
+  have left:=(c 1).add (H.mul (K.add (c 3)))
+  have right:=(c 2).add (H.mul (unit.add (c 3)))
+  exact ⟨span,(left.add right).add (c 3)⟩
 end QueryCap.Grows
 #print axioms QueryCap.op
 #print axioms QueryCap.sum

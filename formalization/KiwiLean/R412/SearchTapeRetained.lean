@@ -21,7 +21,7 @@ def keptCell (grid : List Fraction) (a B : Fraction) (rows : List (I×MarkRecord
 
 theorem lowQ_holds {a b : Fraction} (P:Fraction→Prop) (av:a.valid) (bv:b.valid)
     (A:P a) (B:P b) : P (lowQ a b).1 :=
-  ((lowQ_read av bv).2).elim (fun h=>h ▸ A) (fun h=>h ▸ B)
+  ((lowQ_read av bv).2).elim (fun h=>by rw [h];exact A) (fun h=>by rw [h];exact B)
 
 theorem mesh_holds (rows : List (I×MarkRecord)) (a b : Fraction) (P:Fraction→Prop) (B:P b)
     (E:∀p∈rows,P p.2.lo ∧ P p.2.hi) :
@@ -48,11 +48,13 @@ theorem keptCell_read {rows : List (I×MarkRecord)} {D:Marking I ℚ} (H:MarkInp
   have OK:=leQ_read V.1 bv
   by_cases c:(leQ v.1 B).1=true
   · have C : D.load t.read≤B.read := Z ▸ OK.mp c
-    rw [keptCell,show (leQ (markLoad t rows).1 B).1=true from c]
-    dsimp only [ite_true,cell,ite_eq_left C,slice]
+    have J:(keptCell grid a B rows x t).1=(minusQ (lowQ x t).1 (lowQ x p.1).1).1:=by
+      unfold keptCell;dsimp only;rw [if_pos c]
+    rw [J]
     refine ⟨certified_plus ..,?_⟩
-    rw [minusQ_read (lowQ_holds _ xv tv xv tv) (lowQ_holds _ xv P xv P),
-      (lowQ_read xv tv).1,(lowQ_read xv P).1,eq]
+    rw [minusQ_read (a:=(lowQ x t).1) (b:=(lowQ x p.1).1) (lowQ_holds Fraction.valid xv tv xv tv)
+      (lowQ_holds Fraction.valid xv P xv P),(lowQ_read xv tv).1,(lowQ_read xv P).1,eq,cell,if_pos C]
+    rfl
   have C : ¬ D.load t.read≤B.read := fun h=>c (OK.mpr (Z ▸ h))
   unfold keptCell;dsimp only;rw [ite_eq_right c,cell,ite_eq_right C]
   exact ⟨certified_bits 0,zeroTape_ok.1⟩
@@ -80,7 +82,12 @@ theorem retainedWord_read {rows : List (I×MarkRecord)} {D : Marking I ℚ} (H:M
   have eq : g.map (fun t=>(keptCell g a B rows x t).1.read)=(g.map Fraction.read).map f := by
     rw [List.map_map];apply List.map_congr_left;intro t ht;exact (J t ht).2
   have set : (g.map Fraction.read).toFinset=S := by ext z;simpa using E z
-  exact ⟨V,Q.trans ((congrArg List.sum eq).trans ((orderedSum _ nd f).trans (by rw [set];rfl)))⟩
+  have sums:=orderedSum (g.map Fraction.read) nd f
+  rw [set] at sums
+  change CertifiedTape (sumValues (keptCell g a B rows x) g).1 ∧ _
+  refine ⟨V,?_⟩
+  change (sumValues (keptCell g a B rows x) g).1.read=_
+  exact Q.trans ((congrArg List.sum eq).trans sums)
 
 theorem profileWord_read {rows : List (I×MarkRecord)} {D:Marking I ℚ} (H:MarkInputs rows D)
     (a b B s x:Fraction) (av:a.valid) (bv:b.valid) (Bv:B.valid) (xv:x.valid) :

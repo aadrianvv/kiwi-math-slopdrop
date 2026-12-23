@@ -67,17 +67,20 @@ theorem popRound_goodFee (width:I→ℕ×ℕ) (f:I→Word→Guarded (WireOffer A
     rcases head with ⟨i,opt⟩
     let rest:=(r.map Prod.fst).flatMap u++tail
     let a:=popField (width i).1 ((u i)++rest)
-    have H:a.1=(u i,rest):=by rw [←V];exact popField_prefix .. 
+    have H:a.1=(u i,rest):=by
+      change (popField (width i).1 _).1=_;rw [←V i];exact popField_prefix .. 
     have Hc:a.2≤2+3*w:=(popField_work _ _).trans (Nat.add_le_add_left (Nat.mul_le_mul_left _ (W i).1) 2)
     have hh:=(W i).2;have ff:=F i
-    simp only [List.map_cons,List.flatMap_cons,List.append_assoc,popRound]
-    change (match opt with | some t=> (((i,some t)::(popRound width f r a.1.2).1.1,(popRound width f r a.1.2).1.2),
-      (width i).2+a.2+(popRound width f r a.1.2).2+5)
-      | none=>(((i,(f i a.1.1).1)::(popRound width f r a.1.2).1.1,(popRound width f r a.1.2).1.2),
-        (width i).2+a.2+(f i a.1.1).2+(popRound width f r a.1.2).2+6)).2≤_
-    rw [H];dsimp only;rw [List.length_cons,Nat.succ_mul]
     change (popRound width f r rest).2≤1+r.length*popRate w k h at ih
-    cases opt <;> dsimp only <;> unfold popRate at * <;> omega
+    cases opt with
+    | none=>
+      simp only [List.map_cons,List.flatMap_cons,List.append_assoc,popRound,List.length_cons,Nat.succ_mul]
+      change (width i).2+a.2+(f i a.1.1).2+(popRound width f r a.1.2).2+6≤_
+      rw [H];dsimp only;unfold popRate at *;omega
+    | some q=>
+      simp only [List.map_cons,List.flatMap_cons,List.append_assoc,popRound,List.length_cons,Nat.succ_mul]
+      change (width i).2+a.2+(popRound width f r a.1.2).2+5≤_
+      rw [H];dsimp only;unfold popRate at *;omega
 
 #print axioms popRound_read
 #print axioms popRound_goodFee

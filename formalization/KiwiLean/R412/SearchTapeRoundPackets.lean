@@ -45,7 +45,9 @@ noncomputable def flatRound (w:Fin s→ℕ): (∀i,CoinField (w i)) ≃ CoinFiel
   rw [Fintype.card_pi]
   simp only [CoinField,Fintype.card_fun,Fintype.card_fin,Fintype.card_bool,Finset.prod_pow_eq_pow_sum,List.sum_ofFn]
 theorem flatRound_forward (w:Fin s→ℕ) (u:∀i,CoinField (w i)):
-    List.ofFn (flatRound w u)=packRound u (List.finRange s):=indexBits_full _ _
+    List.ofFn (flatRound w u)=packRound u (List.finRange s):=by
+  have h:(packRound u (List.finRange s)).length=(List.ofFn w).sum:=by rw [packRound_length,←List.ofFn_eq_map]
+  exact indexBits_full _ h
 
 #print axioms packRound_member
 #print axioms flatRound_forward

@@ -8,6 +8,7 @@ observations. The cost of the new fair block is separate from row
 evaluation, materialization, and cross-product price comparisons. -/
 set_option autoImplicit false
 set_option maxHeartbeats 150000
+open scoped Classical
 namespace KiwiLean.R412.BitWork
 open PrivateGrid
 variable {I : Type} {A : Type*} {B : I→Type}
