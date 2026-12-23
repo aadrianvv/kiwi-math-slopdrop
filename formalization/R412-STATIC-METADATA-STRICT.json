@@ -162,6 +162,20 @@
       "object_sha256": "e6fd95307148a4758cb37d123ba34a2650178a2b7c88e9de3c3f09b23f2e2495",
       "log_sha256": "6cee4909a19f6c8b91f45658ac087b63cae67f98bcd35136bf484d3b3ffb11fd",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.flagList_val' depends on axioms: [propext]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.pairFlag_read' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.pairFlag_fee' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoardPrice",
+      "source_sha256": "93146dced6f1085e6554d58b0d96cc5fb6ae2e8c08f733b97b7e23ae06ccd708",
+      "object_sha256": "8640b4ad7e23c2053ca1cb4f734a07c9902d5044d1c0c60f7a58cf4c14bb657b",
+      "log_sha256": "1e3d0c64d7a35c0bf6e13258387e54db33f86a3583e709912a444e56a4358f7b",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.priceTape_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.splitPrice_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataChartFields",
+      "source_sha256": "25abeb1e5b4eb63684e359f35f36b26e651524164537441d76fce91268641361",
+      "object_sha256": "762046dbe8efbf9cc2e5b938005aa78e5cfb003699141215e3d7d9ba71eb627a",
+      "log_sha256": "6ab84b933f1ae987653aecc41850385a4e01c77cd25f186d09862a755d7372ae",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.guardDesk_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
