@@ -2,11 +2,10 @@
 
 Strict native checks, Lean 4.35.0 / mathlib 56a0058; exact source SHA-256 and object SHA-256 below. All are scoped supporting modules, NOT a full ranked closure.
 
-- `KiwiLean.R412.SearchTerminalCarrierPhysicalJoin | a79dadd25c768c179490d8ed08c6a5a36e41d1ad0a8d1e05da5d89413e2fbc92 | fc3d139460d87049e68c3373a3eb8167bab28b9863c30df6e6981b49e02f9474 | 3.137`
-- `KiwiLean.R412.SearchTerminalScriptDisplayDataCost | 9daeb3fa39753d376a40e786b067be4d0cce0b89276bdc0615dca416e8af80a4 | 5448e6d86db89f523540516fd92ca3174dd6d17185f1b55f2893d052365a5ed0 | 2.817`
-- `KiwiLean.R412.SearchTerminalScriptDisplayUniform | 661fc0b7d68b8cfaca570e1e121606b50799647668fe2d152219ceb5b2eabfa6 | c9e966ee901dea779c1d33261e063036118e17b63f52427c54f1067fd78892a5 | 2.719`
-- `KiwiLean.R412.SearchTerminalLaneUniform | 810267285977bdf7662a3fa5b3c4d96698c9a3b4c70e3e13aa6b2c922a70ae56 | 3d52930a95676da65939c53a935cecc2f8e7cb0bc1bb54edb5c3cdf2d14488d3 | 2.816`
-- `KiwiLean.R412.SearchTerminalScriptOrderUniform | b95c1b98e4d7e3bf9f0158507c33f66061b697b4e45331ae8c9a4ff9fd50198e | 65c92aef566b6be77abbf1d632dbf384a036e8cd94c6f0e29bf4972b5c46542d | 3.220`
-- `KiwiLean.R412.SearchTerminalStageGrowth | 83687612ae5bb26c8bc250472cbbbc98899ffd5ca49cbab9bd26a09701989cc4 | 00dad480b6c44de3dc7354ad36f4fe1389bf549f24644c81e040b232b4eb4138 | 3.640`
+- `KiwiLean.R412.SearchTerminalCarrierBooks | 933b5bae7e5abc43cc230b1e04b25e0c1dd1410b1032e1a4a4ff7af5731c3af4 | 915bca30edec18787ed3fd2f0446d0f9855ef4208623bd01efdc1edc95a0f9af | 2.617`
+- `KiwiLean.R412.SearchTerminalDeskUniform | 277c7b6d3cf40a16a97ec49a45cf8cffe240117c85d4e8c1f72838058c66e43f | d865d6a14b33e0e71bf228391ff229f4cd35ad18c4391c1565ed535bc60354b9 | 3.425`
+- `KiwiLean.R412.SearchTerminalFullDeskBudget | a41620de832e05edabd9756ce5e2d8533dc37fbf0416a285691b2e7585d79daf | f1f9607b79a926dc91bfc06b46ebabed88717ce8827e4d0f9493c21976ee5418 | 3.623`
+- `KiwiLean.R412.SearchUnchargedSubmission | bf17908f1a81b2c9d23e09cabaf312b0ca323f068232d2f470e0d4e1b4677318 | b495356a3e3220a374820d63e9dc493edf1bb66631b9c2c85b3e64d7d3c81598 | 3.320`
+- `KiwiLean.R412.SearchTerminalFinalAnswer | 072dc3d954cbc8d1c32cad3ee040150418e34d8bc5b4a159b7ffaf10ed4cfc5c | b0e43a42cd064ade19dc74374004973f110d3ee9c4c867bec117e5d50bb42542 | 2.821`
 
-Exact arbitrary-carrier original terminal branch and output frame; exact actual display, ordered lane, and growth of fixed arithmetic stages. Together with the preceding uniform guard, this establishes the terminal arithmetic and preserves the actual mathematical output. End-to-end physical-input integration and entire algorithm complexity remain pending.
+Arbitrary physical chart-list guard cost, literal original finalAnswer including reject/retry, exact carried names and uncharged submission projection. Companion physical desk sharing proof belongs to the metadata lane; no new ranked closure yet.
