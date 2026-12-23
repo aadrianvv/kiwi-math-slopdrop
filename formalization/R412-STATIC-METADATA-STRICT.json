@@ -1660,6 +1660,13 @@
       "object_sha256": "fe3ed11b460bb14a9a9b8544c43f7deb5b4e7e42d26af2ca3e523933c9cca3f6",
       "log_sha256": "94dec7c4a6ef77d210515a482074d9006fd39f08d3a3c3c3f1faaee4b4b3c481",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.pointwise_winner' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.actual_pointwise_winner' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataStreamHalts",
+      "source_sha256": "8b0ca828acaf0addd820bd81541bf3d97522ea64c5d2a55158078f3b8734b752",
+      "object_sha256": "ba321066b7ee3ad407513f9da10111f7c3b486371f18f9d365ce3b637e108fb0",
+      "log_sha256": "3d95810b034d65d9d6dc0723b215eb3c557ae827cb014896338f65eebc13fced",
+      "audit": "'KiwiLean.R412.PrivateGrid.packet_prefix_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.PrivateGrid.packet_prefix_real' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.PrivateGrid.ae_exit_of_counted_tails' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
