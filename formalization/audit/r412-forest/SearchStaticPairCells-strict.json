@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticPairCells",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticPairCells.lean",
+  "source_sha256": "bf0d07c402728ded91ea0dceb666652f5fe1670d9a65b2b71551fe6be768c057",
+  "object_sha256": "96b563d2447d33d55f20a39813c8b30e737231d8cbd05c511cda28b40403a0e9",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticPairCells\tbf0d07c402728ded91ea0dceb666652f5fe1670d9a65b2b71551fe6be768c057\t96b563d2447d33d55f20a39813c8b30e737231d8cbd05c511cda28b40403a0e9\t2.711",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fieldCell",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.rawCell",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fieldCell' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.rawCell' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
