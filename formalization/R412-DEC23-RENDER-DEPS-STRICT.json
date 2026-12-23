@@ -1,0 +1,48 @@
+{
+  "upstream_source_commit": "a4b511c35be26cf8d267b704b2e35c0ceddacea1",
+  "status": "matching six exact native-check receipts; SHA-256 of local objects additionally captured at assembly",
+  "files": [
+    {
+      "path": "formalization/KiwiLean/R412/GeometryIndices.lean",
+      "source_sha256": "c8dde10d3a7c9ebdfabc09b4fade03362db98ed7c53bac6e968074e398e412c8",
+      "repository_blob": "ef0be6dd746d488ba38cab59ab3946ba365923aa",
+      "local_object_sha256": "dfed8f140df3c1bfd6abba1e3eda8367950c8ed3e822d8533a56b3a0265b3e54",
+      "kernel_log": "start 2026-12-23T04:12:34.932936+00:00 \nsha256 c8dde10d3a7c9ebdfabc09b4fade03362db98ed7c53bac6e968074e398e412c8   KiwiLean/R412/GeometryIndices.lean\n'KiwiLean.R412.Routing.Spread.size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Spread.price_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Spread.price_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Whole.number' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Intrinsic.number' depends on axioms: [propext, Classical.choice, Quot.sound]\nexit=0 2026-12-23T04:12:40.506960+00:00\n"
+    },
+    {
+      "path": "formalization/KiwiLean/R412/SearchSocketValue.lean",
+      "source_sha256": "c9f4b524c6c3aab92be49862da63ac0bd47b31e384eabad01f89631357aa2d94",
+      "repository_blob": "9ef23d2bcd1ec8933999374a1187d267ec59512f",
+      "local_object_sha256": "c294ba8d78309b77a4d4b3bce0a135878528ab8e8c6fa6a9d6e136d053532ef7",
+      "kernel_log": "start 2026-12-23T04:12:55.143898+00:00 \nsha256 c9f4b524c6c3aab92be49862da63ac0bd47b31e384eabad01f89631357aa2d94   KiwiLean/R412/SearchSocketValue.lean\n'KiwiLean.R412.Routing.Diagram.Search.Placement.source_vertices' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Placement.at_unused' depends on axioms: [propext, Classical.choice, Quot.sound]\nexit=0 2026-12-23T04:12:58.057702+00:00\n"
+    },
+    {
+      "path": "formalization/KiwiLean/R412/SearchPreparedSockets.lean",
+      "source_sha256": "fae3525148ad8d7b2580ac8b33fb4a7ff79b2ce839980380c264476e2a391bb2",
+      "repository_blob": "dc1ac6300fb1133c2d55fcd6423cc69f276da2e8",
+      "local_object_sha256": "09988a9ef738320de682292feead01ed5c61b3de14ec9c88cfe3e7cb60a8c7fc",
+      "kernel_log": "start 2026-12-23T04:12:58.061506+00:00 \nsha256 fae3525148ad8d7b2580ac8b33fb4a7ff79b2ce839980380c264476e2a391bb2   KiwiLean/R412/SearchPreparedSockets.lean\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.installedLinkage' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nexit=0 2026-12-23T04:13:02.729283+00:00\n"
+    },
+    {
+      "path": "formalization/KiwiLean/R412/SearchRecoveredTracks.lean",
+      "source_sha256": "8f4617fbb53c83a9de9eff065f63797744e004ec9b346b331608cf237934afba",
+      "repository_blob": "3071512ee12404c71ba3a453da84dd5a53f7047e",
+      "local_object_sha256": "12b87ce65ca7039b0eaeaf1550f91584f398cbf47775c1f7884476e1b1c3ab8c",
+      "kernel_log": "start 2026-12-23T04:12:44.108994+00:00 \nsha256 8f4617fbb53c83a9de9eff065f63797744e004ec9b346b331608cf237934afba   KiwiLean/R412/SearchRecoveredTracks.lean\n'KiwiLean.R412.Routing.Scheme.LocalComparison.tracks' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Scheme.LocalComparison.pins' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Scheme.LocalComparison.collars' depends on axioms: [propext, Classical.choice, Quot.sound]\nexit=0 2026-12-23T04:12:47.910734+00:00\n"
+    },
+    {
+      "path": "formalization/KiwiLean/R412/SearchRecoveredStops.lean",
+      "source_sha256": "daa44a2f234e2a0612291d40c20395574a43c783ff680c550e5608dc6b2169b5",
+      "repository_blob": "835b98d09a5b156ac0267a1a877e9d6016fdde4d",
+      "local_object_sha256": "7f832274c1b81d6be96d46a5a02d7c2221ecb98fc5f2a0fbc83b64775efa4d9b",
+      "kernel_log": "start 2026-12-23T04:13:07.484219+00:00 \nsha256 daa44a2f234e2a0612291d40c20395574a43c783ff680c550e5608dc6b2169b5   KiwiLean/R412/SearchRecoveredStops.lean\n'KiwiLean.R412.Routing.Scheme.LocalComparison.axes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Scheme.LocalComparison.stops' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Scheme.LocalComparison.linkage' depends on axioms: [propext, Classical.choice, Quot.sound]\nexit=0 2026-12-23T04:13:11.014112+00:00\n"
+    },
+    {
+      "path": "formalization/KiwiLean/R412/SearchDrawingInput.lean",
+      "source_sha256": "a9d5aa88b4472db545f4bdd841adfb189333829adf3f7be59464b2fef5d1c3ee",
+      "repository_blob": "47889d26a331a2ff5f71aed7e0a18084c3ce73df",
+      "local_object_sha256": "bfb1c43cb01db0bf558cf53b52b5e8030f5ee8563ea445a473fb0b02dbf0d09a",
+      "kernel_log": "start 2026-12-23T04:13:18.815605+00:00 \nsha256 a9d5aa88b4472db545f4bdd841adfb189333829adf3f7be59464b2fef5d1c3ee   KiwiLean/R412/SearchDrawingInput.lean\nexit=0 2026-12-23T04:13:24.854755+00:00\n"
+    }
+  ]
+}

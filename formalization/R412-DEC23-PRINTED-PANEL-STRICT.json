@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "scope": "Exact finite data record of every materialized stock toCode, equality with the schematic program on three separately checked tables, and verified transfer of a measured price guarantee to Code.Wins. This is the runtime-data bridge, not yet the unconditional fixed-host approximation theorem.",
+  "module": "KiwiLean.R412.SearchRawSubmissionCore",
+  "strict_command": "lean -j1 -DwarningAsError=true --error=hasSorry -o KiwiLean/R412/SearchRawSubmissionCore.olean KiwiLean/R412/SearchRawSubmissionCore.lean",
+  "source_sha256": "931e563577dde1a8a8550d9a9fdb09f0974ef286c8c2d38720f74071df655bbe",
+  "object_sha256": "978aabb9eddaa2dbd21fb47066568f0d36f5826a4c379c6ca4695619da20627d",
+  "log_sha256": "da406e27ab6d78f0f43803d8ed5db37f3c86d291ddbf2438d09c8acf241ccccf",
+  "checked_declarations": [
+    "KiwiLean.R412.Routing.Code.wins_of_stored",
+    "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.code_panel",
+    "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.checked_panel",
+    "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.wins_of_listed"
+  ],
+  "receipt": "START=2026-12-23T04:17:33Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\n931e563577dde1a8a8550d9a9fdb09f0974ef286c8c2d38720f74071df655bbe  KiwiLean/R412/SearchRawSubmissionCore.lean\n'KiwiLean.R412.Routing.Code.wins_of_stored' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.code_panel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.checked_panel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.wins_of_listed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nreal 10.62\nuser 9.68\nsys 0.92\nEXIT=0\nEND=2026-12-23T04:17:44Z\n931e563577dde1a8a8550d9a9fdb09f0974ef286c8c2d38720f74071df655bbe  KiwiLean/R412/SearchRawSubmissionCore.lean\n978aabb9eddaa2dbd21fb47066568f0d36f5826a4c379c6ca4695619da20627d  .lake/build/lib/lean/KiwiLean/R412/SearchRawSubmissionCore.olean\n"
+}
