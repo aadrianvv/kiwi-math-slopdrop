@@ -69,18 +69,18 @@ theorem essential_wire {t : ℕ} {u v : Config} {j : Site} (changed : u j≠v j)
     by_cases e : m=n
     · subst m
       obtain ⟨y,fy,W⟩:=bypass
-      refine ⟨y,fy,(show Walk (V n) (seed n) y by simpa only [V,ite_eq_left rfl] using W).restrict_of_component
-        (fun _ hz => hz)⟩
+      have U : Walk (V n) (seed n) y := by simpa only [V,ite_eq_left rfl] using W
+      exact ⟨y,fy,(U.restrict_of_component (V:=P n) (fun _ hz => hz)).mono inter_subset_right⟩
     · obtain ⟨y,fy,W⟩:=A.reaches m
-      refine ⟨y,fy,(show Walk (V m) (seed m) y by simpa only [V,ite_eq_right e] using W).restrict_of_component
-        (fun _ hz => hz)⟩
+      have U : Walk (V m) (seed m) y := by simpa only [V,ite_eq_right e] using W
+      exact ⟨y,fy,(U.restrict_of_component (V:=P m) (fun _ hz => hz)).mono inter_subset_right⟩
 
 def colorView (u : Config) (c : Bool) : Config := fun x => decide (u x=c)
 
 theorem wire_eq (t : ℕ) (u : Config) (c : Bool) (a : Site) :
     wire t u c a ↔ connects (boxAround 0 t \ {0}) {a} {z | latticeDist 0 z=t} (colorView u c) := by
   have e : openSites (colorView u c)∩(boxAround 0 t \ {0})=patchSites t u c := by
-    ext z;simp only [mem_inter_iff,openSites,colorView,decide_eq_true_eq,patchSites,mem_setOf_eq,mem_diff,mem_singleton_iff];tauto
+    ext z;simp only [mem_inter_iff,openSites,colorView,decide_eq_true_eq,patchSites,mem_setOf_eq,mem_sdiff,mem_singleton_iff];tauto
   unfold connects
   simp only [mem_singleton_iff,exists_eq_left,e]
   rfl

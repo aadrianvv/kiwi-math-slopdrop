@@ -678,6 +678,18 @@
       "axiom_output": "'KiwiLean.R404.Triangular.GPSPlane.finite_almost_metric' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
     {
+      "source": "34975760ef26ee90d517ce7619eff7bcafbcdcf94c0472a5fb344f50e9d7277d",
+      "dependencies": {
+        "KiwiLean.R404.Dec23GPSSwitchNetwork": "2f1d4526b5bdf8746e2b3f8d75be70f95601809e63df86d4f0affb5d8663e4b7"
+      },
+      "object": "8dc8a5e5cc5636236b0e1a95b97adcaa582245e99cabfb78ada9021d65f3cef7",
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "module": "KiwiLean.R404.Dec23GPSPhysicalNetwork",
+      "axiom_output": "'KiwiLean.R404.Triangular.GPSPlane.true_switch_network' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.network_guard' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
       "source": "3a72f718175039bf8e6946523472cec53ab2a9d6fe0f9d1bc278627186200f69",
       "dependencies": {
         "KiwiLean.R404.Dec23GPSLocalTilePath": "5f743944359d8787cdcd0036706fe9d87254a2098465fe9207efb85be1cdf8c8",
@@ -1001,6 +1013,19 @@
       "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "module": "KiwiLean.R404.Dec23GPSStateAction",
       "axiom_output": "'KiwiLean.R404.GPSHereditary.isOpen_joint_miss' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.GPSHereditary.continuous_push' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "source": "03be7e23d256329636a2ce29b9f23739d3b7797c45a94f2c9eee506a21039caa",
+      "dependencies": {
+        "KiwiLean.R404.Dec23GPSLocalTilePath": "5f743944359d8787cdcd0036706fe9d87254a2098465fe9207efb85be1cdf8c8",
+        "KiwiLean.R404.Dec23GPSLocalSignedWindow": "3b1fd7865c1cf9c1b31888517fc5f28842a36410128cfdc843a897d69ad20e2a"
+      },
+      "object": "2f1d4526b5bdf8746e2b3f8d75be70f95601809e63df86d4f0affb5d8663e4b7",
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "module": "KiwiLean.R404.Dec23GPSSwitchNetwork",
+      "axiom_output": "'KiwiLean.R404.Triangular.GPSNetwork.network_of_fixed_background' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
     },
     {
       "source": "49342f80379bd22d91e8c26496b97f51d3089abe9c34b5a3ef3a2bc586929a32",

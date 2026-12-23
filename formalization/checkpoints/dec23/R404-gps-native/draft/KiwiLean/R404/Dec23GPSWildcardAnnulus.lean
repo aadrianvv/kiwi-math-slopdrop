@@ -43,7 +43,7 @@ theorem wildcard_center (i : Site) (t : ℕ) (u a : Config) :
   have eq {z : Site} : z∈boxAround i 0 ↔ z=i := by
     change siteRadius (z-i)≤0 ↔ _
     obtain ⟨x,y⟩:=i;obtain ⟨p,q⟩:=z
-    simp [siteRadius,Prod.ext_iff]
+    simp [siteRadius,Prod.ext_iff,sub_eq_zero]
   unfold wildcard developing
   simp_rw [eq]
 
@@ -92,7 +92,7 @@ theorem static_mixed_bound {i : Site} {s t : ℕ} (sp : 1≤s) (wide : s+1<t) {�
     rw [latticeDist_add_left,latticeDist,sub_zero] at le
     omega
   have eq : v (i+u)=ω (i+u) := by by_contra n;exact Bool.noConfusion (allowed _ f n)
-  exact ⟨inner,outer,eq ▸ col⟩
+  exact ⟨inner,outer,eq.symm.trans col⟩
 
 #print axioms wildcard_crop
 #print axioms static_mixed_bound

@@ -49,7 +49,7 @@ theorem dyadic_bound (a : ℝ) (p q : Bias) (ha : 0<a) (i j : ℕ) :
   calc dyadic p q i j=(a^i/a^j)*(a^j/a^i*dyadic p q i j) := by field_simp
        _ ≤ _ := mul_le_mul_of_nonneg_left h (by positivity)
 
-theorem normalized_short (a : ℝ) (ha : 1≤a) (p q : Bias) {i j : ℕ} (near : j≤i+5) :
+theorem normalized_short (a : ℝ) (ha : 1≤a) (p q : Bias) {i j : ℕ} (near : j≤ i+5) :
     normalized a p q i j≤a^5 := by
   have ap : 0<a := zero_lt_one.trans_le ha
   have lo : 1≤a^5 := one_le_pow₀ ha

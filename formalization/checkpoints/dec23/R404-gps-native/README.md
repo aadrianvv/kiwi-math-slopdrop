@@ -320,6 +320,12 @@ plus critical quasi-multiplicativity; their Lemma 2.6(3) exponent with
 an o(1) alone does not give a sharp uniform prefactor. No false claim
 of proving those critical priors or the continuum GPS trajectory is made.
 
+## Finite network and work-in-progress continuum approximation
+
+Native network_of_fixed_background, true_switch_network and network_guard construct one physical finite graph for the entire signed time window in a bounded buffered quad. Its initial-state wires are fixed; the bits of initially retained vertices change. It computes the true discrete tube event and sandwiches actual physical crossings, without a continuum genericity hypothesis.
+
+Two current proof chains are staged. One proves GPS's exceptional *developing* four-arm estimate: a single-site change pivotal for four alternating arms is pivotal for one isolated monochromatic terminal connection by a discrete winding separation; independent holes and dyadic spatial counting then lead to a small factor of the cutoff to the 3/4. The other proves a true mesh stabilization: all macroscopic channels at an initially four-armed hex attach to one of the four distinguished annular sectors unless there are five disjoint ordinary arms; the cost is charged only at an activated initial four-arm site. With no fifth arm, repainting a whole small box in the switch color preserves every connection of the exterior boundary, even when the real walk revisits the collar. These files are checkpointed in draft unless separately promoted by the exact-source receipt. This is not a proof of critical Smirnov, GPS unmarked pivotal-measure convergence, or full near-critical weak convergence.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
@@ -378,6 +384,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSPhysicalCutoffError`
 - `KiwiLean.R404.Dec23GPSPhysicalDilation`
 - `KiwiLean.R404.Dec23GPSPhysicalGuardMetric`
+- `KiwiLean.R404.Dec23GPSPhysicalNetwork`
 - `KiwiLean.R404.Dec23GPSPhysicalPivotExtraction`
 - `KiwiLean.R404.Dec23GPSPhysicalPivotalLaplace`
 - `KiwiLean.R404.Dec23GPSPhysicalQuadEncoding`
@@ -404,6 +411,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSSpaceTimePoisson`
 - `KiwiLean.R404.Dec23GPSStarSectors`
 - `KiwiLean.R404.Dec23GPSStateAction`
+- `KiwiLean.R404.Dec23GPSSwitchNetwork`
 - `KiwiLean.R404.Dec23GPSTwoSidedClocks`
 - `KiwiLean.R404.Dec23GPSUncoloredPivotalDriver`
 - `KiwiLean.R404.Dec23GPSUniformClock`

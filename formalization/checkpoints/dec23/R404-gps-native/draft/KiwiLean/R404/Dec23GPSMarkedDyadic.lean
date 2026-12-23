@@ -75,16 +75,24 @@ theorem marked_dyadic_recurrence (a A : ℝ) (p q : Bias) (ap : 1≤a) (A0 : 1�
   refine max_le (by linarith only [A0,nn]) ?_
   exact (h.trans_eq idn).trans (add_le_add_right (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right coef q.property.1) non) A)
 
+theorem marked_normalized_bound (a A : ℝ) (p q : Bias) (a1 : 1≤a) (a4 : a<4) (A1 : 1≤A)
+    (coef : 25*a^8≤A) (short : a^5≤2*A)
+    (static : ∀i j,i+5<j→(siteLaw p).real (staticEvent (4*2^i) (2^(j-3)))≤A*(a^i/a^j))
+    (J : ℕ) (small : q.val*(4/a)^J*(2*A)^3≤4/a-1) :
+    ∀j≤J,∀i,normalized a p q i j≤2*A := by
+  have ap : 0<a := zero_lt_one.trans_le a1
+  exact GPSArms.dyadic_bootstrap (normalized a p q)
+    (fun _ _=>zero_le_one.trans (le_max_left _ _)) q.property.1 (zero_lt_one.trans_le A1)
+    ((one_lt_div ap).mpr a4) J small (fun i j near=>(normalized_short a a1 p q near).trans short)
+    (fun i j h=>marked_dyadic_recurrence a A p q a1 A1 coef i j h (static i j h))
+
 theorem marked_dyadic_comparison (a A : ℝ) (p q : Bias) (a1 : 1≤a) (a4 : a<4) (A1 : 1≤A)
     (coef : 25*a^8≤A) (short : a^5≤2*A)
     (static : ∀i j,i+5<j→(siteLaw p).real (staticEvent (4*2^i) (2^(j-3)))≤A*(a^i/a^j))
     (J : ℕ) (small : q.val*(4/a)^J*(2*A)^3≤4/a-1) :
     ∀j≤J,∀i,raw p q (2^i) (2^j)≤(a^i/a^j)*(2*A) := by
   have ap : 0<a := zero_lt_one.trans_le a1
-  have bd := GPSArms.dyadic_bootstrap (normalized a p q)
-    (fun _ _=>zero_le_one.trans (le_max_left _ _)) q.property.1 (zero_lt_one.trans_le A1)
-    ((one_lt_div ap).mpr a4) J small (fun i j near=>(normalized_short a a1 p q near).trans short)
-    (fun i j h=>marked_dyadic_recurrence a A p q a1 A1 coef i j h (static i j h))
+  have bd:=marked_normalized_bound a A p q a1 a4 A1 coef short static J small
   intro j hj i
   exact (dyadic_bound a p q ap i j).trans (mul_le_mul_of_nonneg_left (bd j hj i) (by positivity))
 #print axioms marked_dyadic_comparison

@@ -16,7 +16,7 @@ open GPSCutoff
 def nearSites (i : Site) (k : ℕ) := ((finite_boxAround i k).toFinset).erase i
 
 theorem mem_near (i j : Site) (k : ℕ) : j∈nearSites i k ↔ j∈boxAround i k \ {i} := by
-  simp only [nearSites,Finset.mem_erase,Set.Finite.mem_toFinset,mem_diff,mem_singleton_iff,and_comm]
+  simp only [nearSites,Finset.mem_erase,Set.Finite.mem_toFinset,mem_sdiff,mem_singleton_iff,and_comm]
 
 def armSwitch (i j : Site) (t : ℕ) (w act : Config) : Prop :=
   ∃v : Config,(∀h,h≠i→h≠j→v h≠w h→act h=true) ∧ v∈pivotal {a | physicalArms i t a} j
@@ -50,7 +50,8 @@ theorem physical_pivotal_congr {i j : Site} {t : ℕ} {u v : Config} (same : EqO
   intro z hz
   by_cases e : z=j
   · subst z;simp only [flipAt,Function.update_self,same hz]
-  · simpa only [flipAt,Function.update_of_ne e] using same hz
+  · have ne (w : Config) : flipAt j w z=w z := by unfold flipAt;exact Function.update_of_ne e _ _
+    exact (ne u).trans ((same hz).trans (ne v).symm)
 
 theorem armSwitch_local {i j : Site} {t : ℕ} {u v a b : Config} (env : EqOn u v (boxAround i t \ {i}))
     (bits : ∀z∈boxAround i t \ {i}, z≠j→a z=b z) :
@@ -93,7 +94,9 @@ theorem origin_two_pivot_price {k t : ℕ} (kp : 1≤k) (kt : k≤t) (q : Bias) 
       {p : Config×Config | armSwitch 0 j t p.1 p.2} := by
   let C (j : Site) := {p : Config×Config | armSwitch 0 j t p.1 p.2}
   let A (j : Site) := {p : Config×Config | p.2 j=true}
-  have ma (j : Site) : MeasurableSet (A j) := ((measurable_pi_apply j).comp measurable_snd) (measurableSet_singleton true)
+  have ma (j : Site) : MeasurableSet (A j) := by
+    change MeasurableSet ((fun p : Config × Config => p.2 j) ⁻¹' ({true} : Set Bool))
+    exact ((measurable_pi_apply j).comp measurable_snd) (measurableSet_singleton true)
   let μ := (siteLaw half).prod (siteLaw q)
   have cost (j : Site) : μ.real (A j∩ C j)=q.val*μ.real (C j) := by
     rw [integrate_risk q _ ((ma j).inter (armSwitch_meas 0 j t)),integrate_risk q _ (armSwitch_meas 0 j t),←integral_const_mul]

@@ -18,7 +18,7 @@ dividing by the unmarked four-arm power. The estimate is independent of the
 number of microscopic levels J. -/
 theorem dyadic_bootstrap (X : ℕ→ℕ→ℝ) (nn : ∀i j,0≤X i j) {Q A β : ℝ} (q : 0≤Q) (ac : 0<A) (b1 : 1<β)
     (J : ℕ) (small : Q*β^J*(2*A)^3≤β-1)
-    (close : ∀i j,j≤i+5→X i j≤2*A)
+    (close : ∀i j,j≤ i+5→X i j≤2*A)
     (recurrence : ∀i j,i+5<j→X i j≤A+A*Q*∑n∈Ico i j,
       β^n*X 0 (n-3)*X i (n-3)*X (n+2) j) :
     ∀j≤J,∀i,X i j≤2*A := by
@@ -67,7 +67,7 @@ single new critical four-arm pivot is geometric with ratio 2^(3/4). -/
 theorem shell_weight (n : ℕ) :
     (2^(n:ℕ):ℝ)^2 / (2^(n:ℕ):ℝ)^(5/4:ℝ)=(2^(3/4:ℝ):ℝ)^n := by
   have P : 0<(2:ℝ)^n := by positivity
-  rw [←Real.rpow_natCast,←Real.rpow_sub P,show (2:ℝ)-5/4=3/4 by norm_num,
+  rw [←Real.rpow_natCast,←Real.rpow_sub P,show ((2:ℕ):ℝ)-5/4=3/4 by norm_num,
     ←Real.rpow_natCast,←Real.rpow_mul (by norm_num : (0:ℝ)≤2)]
   rw [←Real.rpow_natCast,←Real.rpow_mul (by norm_num : (0:ℝ)≤2),mul_comm]
 #print axioms dyadic_bootstrap

@@ -13,14 +13,14 @@ open GPSMarks
 def innerWeight (a : ℝ) (p q : Bias) (i j n : ℕ) :=
   q.val*(a^i/a^j)*(a^8/a^n)*normalized a p q 0 (n-3)*normalized a p q i (n-3)*normalized a p q (n+2) j
 
-theorem innerWeight_pos {a : ℝ} (ha : 0<a) (p q : Bias) (i j n : ℕ) : 0≤innerWeight a p q i j n := by
+theorem innerWeight_pos {a : ℝ} (ha : 0<a) (p q : Bias) (i j n : ℕ) : 0≤ innerWeight a p q i j n := by
   have N (b c : ℕ) : 0≤normalized a p q b c := zero_le_one.trans (le_max_left _ _)
   dsimp only [innerWeight]
   exact mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg q.property.1 (by positivity)) (by positivity))
     (N _ _)) (N _ _)) (N _ _)
 
 theorem fee_weight (p q : Bias) (a : ℝ) (ha : 1≤a) (i j n : ℕ) (x : Site) :
-    shellFee p q x (2^n) (2^i) (2^j)≤innerWeight a p q i j n := by
+    shellFee p q x (2^n) (2^i) (2^j)≤ innerWeight a p q i j n := by
   let X:=normalized a p q
   have ap : 0<a := zero_lt_one.trans_le ha
   have ge (h l : ℕ) : 1≤X h l := le_max_left _ _
