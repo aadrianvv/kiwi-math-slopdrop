@@ -1,6 +1,6 @@
 import KiwiLean.R404.Dec23SidesForcePivotal
 import KiwiLean.R404.Dec23NolinFirstFailure
-import KiwiLean.R404.Dec23NolinSingleHexLower
+import KiwiLean.R404.Dec23NolinCharacteristicWindow
 
 /-! Bulk lower half of Nolin's four-arm comparison: the actual areas of s²
 distinct central sites are summed in Russo's exact finite Bernoulli formula.

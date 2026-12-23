@@ -10,9 +10,6 @@ namespace KiwiLean.R404.Triangular.RecordCross
 open Set Filter Real MeasureTheory KiwiLean.R398.Arm
 open scoped ENNReal NNReal Topology
 
-theorem clippedSiteVolume_measurable (R K:ℝ):Measurable (clippedSiteVolume R K):=
-  (measurable_truncatedVolume _).div_const _
-
 theorem clippedSiteVolume_bounds {R:ℝ} (rp:0≤R) (K:ℝ)(ω:Config):
     0≤clippedSiteVolume R K ω ∧ clippedSiteVolume R K ω≤((latticeBox (euclideanCutoffBoxScale K*R)).ncard:ℝ)/R^volumeExponent:=
   ⟨div_nonneg (truncatedVolume_nonneg ..) (Real.rpow_nonneg rp _),
@@ -26,7 +23,7 @@ theorem camiaWeightedRaw_finite {R:ℝ} (rp:0<R) (K:ℝ):IsFiniteMeasure (camiaW
   have integrable:Integrable (clippedSiteVolume R K) (siteLaw critical):=by
     apply (integrable_const (((latticeBox (euclideanCutoffBoxScale K*R)).ncard:ℝ)/R^volumeExponent)).mono' (clippedSiteVolume_measurable R K).aestronglyMeasurable
     exact ae_of_all _ fun ω=>by rw [Real.norm_of_nonneg (clippedSiteVolume_bounds rp.le K ω).1];exact (clippedSiteVolume_bounds rp.le K ω).2
-  letI : IsFiniteMeasure ((siteLaw critical).withDensity (fun ω=>ENNReal.ofReal (clippedSiteVolume R K ω))):=isFiniteMeasure_withDensity_ofReal integrable.hasFiniteIntegral
+  let : IsFiniteMeasure ((siteLaw critical).withDensity (fun ω=>ENNReal.ofReal (clippedSiteVolume R K ω))):=isFiniteMeasure_withDensity_ofReal integrable.hasFiniteIntegral
   unfold camiaWeightedRaw
   refine ⟨?_⟩
   rw [Measure.smul_apply,smul_eq_mul]
@@ -35,7 +32,9 @@ theorem camiaWeightedRaw_finite {R:ℝ} (rp:0<R) (K:ℝ):IsFiniteMeasure (camiaW
 def camiaWeightedLaw (R K:ℝ):FiniteMeasure ℝ:=if h:0<R then ⟨camiaWeightedRaw R K,camiaWeightedRaw_finite h K⟩ else 0
 
 theorem camiaWeightedLaw_eq {R:ℝ} (rp:0<R) (K:ℝ):(camiaWeightedLaw R K:Measure ℝ)=camiaWeightedRaw R K:=by
-  rw [camiaWeightedLaw,dite_eq_left rp];rfl
+  have E:camiaWeightedLaw R K=(⟨camiaWeightedRaw R K,camiaWeightedRaw_finite rp K⟩:FiniteMeasure ℝ):=dite_eq_left rp
+  rw [E]
+  rfl
 
 theorem camiaWeighted_integral {R:ℝ} (rp:0<R) (K:ℝ) (f:ℝ→ℝ) (hf:Measurable f):
     (∫v,f v ∂(camiaWeightedLaw R K:Measure ℝ))=R^armExponent*∫ω,clippedSiteVolume R K ω*f (clippedSiteVolume R K ω) ∂siteLaw critical:=by
@@ -47,10 +46,10 @@ theorem camiaWeighted_integral {R:ℝ} (rp:0<R) (K:ℝ) (f:ℝ→ℝ) (hf:Measur
 
 theorem camiaWeighted_pow {R:ℝ} (rp:0<R) (K:ℝ)(n:ℕ):
     (∫v,v^n ∂(camiaWeightedLaw R K:Measure ℝ))=R^armExponent*∫ω,clippedSiteVolume R K ω^(n+1) ∂siteLaw critical:=by
-  rw [camiaWeighted_integral rp K _ (measurable_id.pow_const n)]
+  rw [camiaWeighted_integral rp K (fun x:ℝ=>x^n) (by fun_prop)]
   congr 1
   apply integral_congr_ae
-  exact ae_of_all _ fun ω=>by rw [pow_succ']
+  exact ae_of_all _ fun ω=>(pow_succ' (clippedSiteVolume R K ω) n).symm
 
 theorem camiaWeighted_range {R:ℝ} (rp:0<R) (K:ℝ):∀ᵐ v ∂(camiaWeightedLaw R K:Measure ℝ),
     v∈Icc 0 (((latticeBox (euclideanCutoffBoxScale K*R)).ncard:ℝ)/R^volumeExponent):=by
@@ -74,6 +73,7 @@ theorem camiaWeighted_weak {c:ℝ} (hc:0<c)
     refine ⟨env.mono (fun _ z=>z.1),fun n=>?_,fun n=>?_⟩
     · apply (integrable_const ((((latticeBox (T*R)).ncard:ℝ)/R^volumeExponent)^n)).mono' (measurable_id.pow_const n).aestronglyMeasurable
       filter_upwards [env] with v hv
+      change ‖v^n‖≤_
       rw [Real.norm_of_nonneg (pow_nonneg hv.1 _)]
       exact pow_le_pow_left₀ hv.1 hv.2 _
     · rw [camiaWeighted_pow rp]

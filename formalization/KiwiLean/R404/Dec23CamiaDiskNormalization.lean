@@ -1,5 +1,5 @@
 import KiwiLean.R404.Dec23CCKCalibration
-import KiwiLean.R398.Dec23ElementaryTiles
+import KiwiLean.R398.Dec23ElementaryTileGeometry
 import KiwiLean.R398.TileBounds
 
 /-! Camia, *Conformal covariance of connection probabilities and fields in 2D
@@ -12,7 +12,7 @@ under the two definitions. Nothing here asserts the area-ensemble theorem. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.RecordCross
 open Set Filter Real Metric MeasureTheory KiwiLean.R398.Arm
-open KiwiLean.R398.Arm.Transform.Stop.Peel
+open KiwiLean.R398.Arm.Transform.Stop.Peel.PrimitiveTile
 open scoped ENNReal Topology
 
 def camiaCircleArm (R:ℝ):Set Config:=

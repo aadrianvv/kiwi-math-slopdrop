@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23CamiaClippedVolume
 import KiwiLean.R404.Dec23CamiaWholePlane
 import KiwiLean.R404.Dec23CamiaJointMajorant
 import KiwiLean.R404.Dec23CriticalMaxArm
@@ -11,8 +12,6 @@ noncomputable section
 namespace KiwiLean.R404.Triangular.RecordCross
 open Set Filter Real MeasureTheory Function Finset KiwiLean.R398.Arm
 open scoped ENNReal Topology Classical BigOperators
-
-def clippedSiteVolume (R K:ℝ) (ω:Config):ℝ:=truncatedVolume (euclideanCutoffBoxScale K*R) ω/R^volumeExponent
 
 theorem whole_plane_integral_equals_moment {R:ℝ} (rp:0<R) (K:ℝ) (p:Icc (0:ℝ) 1) {m:ℕ} (mp:0<m):
     (∫y,wholePlaneJointStep p R K m y)=R^armExponent*∫ω,clippedSiteVolume R K ω^m ∂siteLaw p:=by

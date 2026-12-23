@@ -1,6 +1,6 @@
 import KiwiLean.R404.Dec23PhysicalPolychromatic
 import KiwiLean.R398.CrosscutWalkScan
-import KiwiLean.R404.TriangularClockDisk
+import KiwiLean.R404.Dec23ClockDiskCore
 /-! Identifying DGLZ's one-central-hexagon, alternating, outer-*interior*
 edge-contact paths with Kiwi's physical clock. The contact mask need not
 contain the unbounded exterior. We sandwich at the level of events and
