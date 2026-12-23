@@ -1,0 +1,75 @@
+{
+  "toolchain": "Lean 4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Strict partial R404. Any finite N-site cylinder of fair mass at least b N^{-H} retains that mass within factors 1/2 and 2 for |2p-1| sqrt(N log N) sufficiently small. The genuine one-arm bounds for all lattice centers and 1<=r<=3l follow with N=144(l+1)^2, from the quantitative-free true critical disk limit. A combined optional use of R398.sharpOneArm requires its separately pinned optional closure. Independently the literal joint canonical shield has been compared with its actual local crossing probabilities and the root arm. No claim for l^{-3/4} window or full GPS Stauffer profile.",
+  "entries": [
+    {
+      "module": "KiwiLean.R404.Dec23AnimalCentral",
+      "path": "formalization/KiwiLean/R404/Dec23AnimalCentral.lean",
+      "source": "37e709abf815659871069bfc5a8a08902258161229c2cea8ab485f4f1aa41c57",
+      "object": "11a6297d481d0d524b2a553e6abc501e1d892cac9f1ed314ad78a3c2544fb7a8",
+      "exit": 0,
+      "seconds": 7.168,
+      "audit": "'KiwiLean.R404.Triangular.animalAtom_eq_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.animalBoundary_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.hasSum_animal_size_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.AnimalTilt.log_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.AnimalTilt.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.true_cluster_atom_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.central_size_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.critical_size_flatness' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R404.Dec23CanonicalMassGeneral",
+      "path": "formalization/KiwiLean/R404/Dec23CanonicalMassGeneral.lean",
+      "source": "8cac270b0512ae2e48b0583295193677b96470054711d7c17e379fa614011642",
+      "object": "08d12a9875305b6eaa781a06f19ca017b20164b6249e9b949b412a7f6aa6e968",
+      "exit": 0,
+      "seconds": 4.31,
+      "audit": "'KiwiLean.R404.Triangular.RecordCross.canonical_mass_of_cylinders' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R404.Dec23CylinderEnvelope",
+      "path": "formalization/KiwiLean/R404/Dec23CylinderEnvelope.lean",
+      "source": "e6bbb0050e04d9c335b72be311e10bd4ad21a1d9fded94f58e9ca7288df1227e",
+      "object": "2359b9b02de897e1da695c45eebbcf624b64b584cd5af30e335699db48e6f822",
+      "exit": 0,
+      "seconds": 3.674,
+      "audit": "'KiwiLean.R404.Triangular.RecordCross.finite_cylinder_envelope' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.RecordCross.cylinder_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R404.Dec23RareCylinderStability",
+      "path": "formalization/KiwiLean/R404/Dec23RareCylinderStability.lean",
+      "source": "fc435275097b9f46b2f9eecf2daf0eccad6e2a630ec4c60d4a1f55645313550a",
+      "object": "138920c411781f47bfe4170b4534b002b4146e91953e3c5014f15d73431163f5",
+      "exit": 0,
+      "seconds": 5.755,
+      "audit": "'KiwiLean.R404.Triangular.RecordCross.central_cylinder_comparison' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.RecordCross.stable_rare_cylinders' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R404.Dec23EuclideanMaxRadius",
+      "path": "formalization/KiwiLean/R404/Dec23EuclideanMaxRadius.lean",
+      "source": "27054ccc1f78ee8b0271a36fb7626d8ad8aecafd0e24ca6045cd8843ff79986e",
+      "object": "0f6b0b39498ba720e5679aa28f03107c60d2bb2e0fd297c4b0b0e2c786145e89",
+      "exit": 0,
+      "seconds": 3.456,
+      "audit": "'KiwiLean.R404.Triangular.euclideanRadius_le_two_siteRadius' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.box_arm_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R404.Dec23CriticalMaxArm",
+      "path": "formalization/KiwiLean/R404/Dec23CriticalMaxArm.lean",
+      "source": "6881719ea3f454204e7a1ba78cb0b79798372361590a3035fa9cd5adcf717934",
+      "object": "aa3950c4a6b29e3107bf13a478af16e1b7d1f0e210b70ffe0c24355012be7e20",
+      "exit": 0,
+      "seconds": 3.035,
+      "audit": "'KiwiLean.R404.Triangular.critical_box_arms_from_disk_limit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R404.Dec23MovingRadiusArms",
+      "path": "formalization/KiwiLean/R404/Dec23MovingRadiusArms.lean",
+      "source": "6518648b994684af79c59373f0c9c25342e69fe4a9ed9a3a1a7d76352cfd29d2",
+      "object": "545f7e635ef6c96c3c5b6855ee2335b4f12d039aa8385684b472b401fc5b8f59",
+      "exit": 0,
+      "seconds": 4.334,
+      "audit": "'KiwiLean.R404.Triangular.RecordCross.reads_arm_ball' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.RecordCross.moving_radius_arms_from_disk' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    }
+  ]
+}
