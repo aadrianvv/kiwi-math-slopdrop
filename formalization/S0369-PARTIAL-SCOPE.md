@@ -12,17 +12,30 @@ the ranked minimax statement is **not** closed and no badge is claimed.
   the injectivity that makes the pairs *dropped* by the graph useful, because their sums leave the
   box.
 - `card_maxPairs`: the dropped pairs of `A × I` are counted coordinate by coordinate.
+- `removeNth_fiber_inj`, `removeNth_fiber_image`: the `i`-th fibre of the box is isomorphic to the
+  box of one lower dimension via `Fin.removeNth i`.
+- `card_fiber2`: a two-coordinate fibre of the box has `q ^ (m - 1)` points.
+- `sum_X`, `sum_X_sq` (`sum_XI`, `sum_XI_sq`): the first and second moments of the number of
+  maximal digits, `∑ (X a) = n q ^ (n-1)` and `∑ (X a)^2 = n q ^ (n-1) + n (n-1) q ^ (n-2)`,
+  in the version over the whole coordinate set and over an arbitrary coordinate subset `I`.
 
-All four carry only `propext`, `Classical.choice`, `Quot.sound`.
+Every listed theorem carries only `propext`, `Classical.choice`, `Quot.sound`, and the file checks
+cleanly under `lake env lean -DwarningAsError=true --error=hasSorry`.
+
+```sh
+lake build KiwiLean.S0369.Main
+lake env lean -DwarningAsError=true --error=hasSorry KiwiLean/S0369/Main.lean
+```
 
 ## Remaining obligations for the ranked statement
 
 1. The exact restricted sumset `A +_G B = A₀ \ {0}` (size `q ^ n - 1`), so that `K = 1` applies
    strictly, and the edge count `|G| = n (q - 1) q ^ (n - 1)` (density `1 - 1/q`).
-2. The row count: with `X (a) = #{i : a i = q - 1}`, the second-moment identity
-   `∑ a, X a ^ 2 = n q ^ (n-1) + n (n-1) q ^ (n-2)` and the resulting Chebyshev bound
-   `#{a : X a < n/(2q)} ≤ 4 q ^ n q / n`. This yields
-   `|A' + B'| ≥ (c^3/32) (1 + ε n) q ^ n` for `|A'| ≥ c q ^ n` and `|B'| ≥ c n`.
+2. The row count. The two moment identities are checked; still missing is their consequence, the
+   Chebyshev bound `#{a : X a < n/(2q)} ≤ 4 q ^ n q / n` with `X` taken over `I`, which requires
+   the variance identity `∑ a, (X a - |I|/q)^2 = |I| q ^ (n-1) (q - 1)` in `ℝ` and the resulting
+   `|A' + B'| ≥ (c^3/32) (1 + ε n) q ^ n` for `|A'| ≥ c q ^ n` and `|B'| ≥ c n`. The remaining
+   difficulty is real-arithmetic bookkeeping of the `ℕ`-valued moments, not new mathematics.
 3. The general inclusion–exclusion bound `|A + B| ≤ |A +_G B| + (m n - |G|)`, giving the matching
    upper bound `1 + ε n`.
 4. The asymptotic statement that no constants `c, C` depending only on `δ` work, and the

@@ -206,7 +206,7 @@ theorem sum_X_sq (m q : ℕ) (hq : 2 ≤ q) (hm : 1 ≤ m) :
         = if i = j then q ^ (m' + 1) else q ^ m' := by
     intro i j
     by_cases hij : i = j
-    · rw [if_pos hij, ← Finset.card_filter]
+    · rw [ite_eq_left hij, ← Finset.card_filter]
       have hset : (Finset.univ.filter (fun a : Fin (m' + 1 + 1) → Fin q =>
             ((a i).val = q - 1 ∧ (a j).val = q - 1)))
           = Finset.univ.filter (fun a : Fin (m' + 1 + 1) → Fin q => (a i).val = q - 1) := by
@@ -214,7 +214,7 @@ theorem sum_X_sq (m q : ℕ) (hq : 2 ≤ q) (hm : 1 ≤ m) :
         rw [Finset.mem_filter, Finset.mem_filter, hij]
         tauto
       rw [hset, card_max_fiber hq i]
-    · rw [if_neg hij, ← Finset.card_filter]
+    · rw [ite_eq_right hij, ← Finset.card_filter]
       exact card_max_fiber2 hq (by omega) i j (Ne.symm hij)
   have h : ∀ a : Fin (m' + 1 + 1) → Fin q, X a * X a
       = ∑ i, ∑ j, (if ((a i).val = q - 1 ∧ (a j).val = q - 1) then (1 : ℕ) else 0) := by
@@ -241,11 +241,11 @@ theorem sum_X_sq (m q : ℕ) (hq : 2 ≤ q) (hm : 1 ≤ m) :
           = q ^ m' + (if i = j then (q ^ (m' + 1) - q ^ m') else 0) := by
       intro j
       by_cases h : i = j
-      · rw [if_pos h, if_pos h]
+      · rw [ite_eq_left h, ite_eq_left h]
         exact (Nat.add_sub_cancel' hp).symm
       · simp [h]
     rw [Finset.sum_congr rfl (fun j _ => hstep j), Finset.sum_add_distrib, Finset.sum_const,
-      Finset.card_univ, Fintype.card_fin, Finset.sum_ite_eq, if_pos (Finset.mem_univ i)]
+      Finset.card_univ, Fintype.card_fin, Finset.sum_ite_eq, ite_eq_left (Finset.mem_univ i)]
     simp only [smul_eq_mul]
     have hqpow : q ^ (m' + 1) = q * q ^ m' := by rw [pow_succ, Nat.mul_comm]
     have hexp : (m' + 1 + 1) * q ^ m' + (q * q ^ m' - q ^ m') = q * q ^ m' + (m' + 1) * q ^ m' := by
@@ -262,8 +262,98 @@ theorem sum_X_sq (m q : ℕ) (hq : 2 ≤ q) (hm : 1 ≤ m) :
     ring
   rw [this]
 
+
+/-- The number of maximal digits of a box point over a set `I` of coordinates. -/
+def XI {n q : ℕ} (I : Finset (Fin n)) (a : Fin n → Fin q) : ℕ :=
+  (I.filter (fun i => (a i).val = q - 1)).card
+
+/-- First moment of `XI` over the digit box. -/
+theorem sum_XI (m q : ℕ) (hq : 2 ≤ q) (I : Finset (Fin (m + 1))) :
+    ∑ a : Fin (m + 1) → Fin q, XI I a = I.card * q ^ m := by
+  have h : ∀ a : Fin (m + 1) → Fin q, XI I a
+      = ∑ i ∈ I, (if (a i).val = q - 1 then (1 : ℕ) else 0) := by
+    intro a
+    rw [XI, Finset.card_filter]
+  rw [Finset.sum_congr rfl (fun a _ => h a), Finset.sum_comm]
+  have h2 : ∀ i ∈ I,
+      (∑ a : Fin (m + 1) → Fin q, (if (a i).val = q - 1 then (1 : ℕ) else 0)) = q ^ m := by
+    intro i _
+    rw [← Finset.card_filter]
+    exact card_max_fiber hq i
+  rw [Finset.sum_congr rfl h2, Finset.sum_const, smul_eq_mul]
+
+/-- Second moment of `XI` over the digit box. -/
+theorem sum_XI_sq (m q : ℕ) (hq : 2 ≤ q) (hm : 1 ≤ m) (I : Finset (Fin (m + 1))) :
+    ∑ a : Fin (m + 1) → Fin q, XI I a * XI I a
+      = I.card * q ^ m + I.card * (I.card - 1) * q ^ (m - 1) := by
+  classical
+  obtain ⟨m', rfl⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by omega⟩
+  simp only [Nat.add_sub_cancel]
+  have hf : ∀ a : Fin (m' + 1 + 1) → Fin q, XI I a
+      = ∑ i ∈ I, (if (a i).val = q - 1 then (1 : ℕ) else 0) := by
+    intro a
+    rw [XI, Finset.card_filter]
+  have hinner : ∀ i ∈ I, ∀ j ∈ I,
+      (∑ a : Fin (m' + 1 + 1) → Fin q,
+        (if ((a i).val = q - 1 ∧ (a j).val = q - 1) then (1 : ℕ) else 0))
+        = if i = j then q ^ (m' + 1) else q ^ m' := by
+    intro i _ j _
+    by_cases hij : i = j
+    · rw [ite_eq_left hij, ← Finset.card_filter]
+      have hset : (Finset.univ.filter (fun a : Fin (m' + 1 + 1) → Fin q =>
+            ((a i).val = q - 1 ∧ (a j).val = q - 1)))
+          = Finset.univ.filter (fun a : Fin (m' + 1 + 1) → Fin q => (a i).val = q - 1) := by
+        ext a
+        rw [Finset.mem_filter, Finset.mem_filter, hij]
+        tauto
+      rw [hset, card_max_fiber hq i]
+    · rw [ite_eq_right hij, ← Finset.card_filter]
+      exact card_max_fiber2 hq (by omega) i j (Ne.symm hij)
+  have h : ∀ a : Fin (m' + 1 + 1) → Fin q, XI I a * XI I a
+      = ∑ i ∈ I, ∑ j ∈ I,
+          (if ((a i).val = q - 1 ∧ (a j).val = q - 1) then (1 : ℕ) else 0) := by
+    intro a
+    rw [hf a, Finset.sum_mul_sum]
+    refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
+    by_cases h1 : (a i).val = q - 1 <;> by_cases h2 : (a j).val = q - 1 <;> simp [h1, h2]
+  have h3 : ∀ (g : (Fin (m' + 1 + 1) → Fin q) → Fin (m' + 1 + 1) → Fin (m' + 1 + 1) → ℕ),
+      (∑ a, ∑ i ∈ I, ∑ j ∈ I, g a i j) = ∑ i ∈ I, ∑ j ∈ I, ∑ a, g a i j := by
+    intro g
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    rw [Finset.sum_comm]
+  rw [Finset.sum_congr rfl (fun a _ => h a)]
+  rw [h3 (fun a i j => if ((a i).val = q - 1 ∧ (a j).val = q - 1) then (1 : ℕ) else 0)]
+  rw [Finset.sum_congr rfl (fun i hi => Finset.sum_congr rfl (fun j hj => hinner i hi j hj))]
+  have hrow : ∀ i ∈ I,
+      (∑ j ∈ I, (if i = j then q ^ (m' + 1) else q ^ m'))
+        = q ^ (m' + 1) + (I.card - 1) * q ^ m' := by
+    intro i hi
+    have hp : q ^ m' ≤ q ^ (m' + 1) := Nat.pow_le_pow_right (by omega) (by omega)
+    have hstep : ∀ j ∈ I,
+        (if i = j then q ^ (m' + 1) else q ^ m')
+          = q ^ m' + (if i = j then (q ^ (m' + 1) - q ^ m') else 0) := by
+      intro j _
+      by_cases h : i = j
+      · rw [ite_eq_left h, ite_eq_left h]
+        exact (Nat.add_sub_cancel' hp).symm
+      · simp [h]
+    have hqpow : q ^ (m' + 1) = q * q ^ m' := by rw [pow_succ, Nat.mul_comm]
+    have hpos : 1 ≤ I.card := Finset.card_pos.mpr ⟨i, hi⟩
+    rw [Finset.sum_congr rfl hstep, Finset.sum_add_distrib, Finset.sum_const, smul_eq_mul,
+      Finset.sum_ite_eq, ite_eq_left hi, hqpow]
+    have h1 : q * q ^ m' - q ^ m' = (q - 1) * q ^ m' := by rw [Nat.sub_mul, Nat.one_mul]
+    rw [h1, ← Nat.add_mul, ← Nat.add_mul]
+    congr 1
+    omega
+  rw [Finset.sum_congr rfl hrow, Finset.sum_add_distrib, Finset.sum_const, Finset.sum_const,
+    smul_eq_mul, smul_eq_mul]
+  have harith : I.card * q ^ (m' + 1) + I.card * ((I.card - 1) * q ^ m')
+      = I.card * q ^ (m' + 1) + I.card * (I.card - 1) * q ^ m' := by
+    ring
+  rw [harith]
+
 end KiwiLean.S0369
 
-#print axioms KiwiLean.S0369.card_fiber2
-#print axioms KiwiLean.S0369.sum_X
-#print axioms KiwiLean.S0369.sum_X_sq
+#print axioms KiwiLean.S0369.sum_XI
+#print axioms KiwiLean.S0369.sum_XI_sq
