@@ -57,27 +57,37 @@
     "KiwiLean.S0047.NarrowHookPacking",
     "KiwiLean.S0047.NarrowGateConserve",
     "KiwiLean.S0047.SignedWideReserve",
+    "KiwiLean.S0047.SignedHookGeometry",
+    "KiwiLean.S0047.SignedWideCuts",
+    "KiwiLean.S0047.SignedWideHooks",
+    "KiwiLean.S0047.SignedBorderWidth",
+    "KiwiLean.S0047.StaircaseCyclicInduction",
     "KiwiLean.S0047.ProtectedBandInduction",
     "KiwiLean.S0047.DirectRimCharacter",
     "KiwiLean.S0047.DirectRimNode",
     "KiwiLean.S0047.SparsePrefixAgreement",
+    "KiwiLean.S0047.FinitePref12Order",
     "KiwiLean.S0047.FinitePref12Data",
     "KiwiLean.S0047.FiniteDag12Nodes004",
     "KiwiLean.S0047.FiniteDag12Nodes000",
     "KiwiLean.S0047.FiniteDag12Nodes010",
     "KiwiLean.S0047.FiniteDag12Nodes012",
     "KiwiLean.S0047.FiniteDag12Nodes038",
+    "KiwiLean.S0047.FiniteDag12Nodes034",
     "KiwiLean.S0047.FiniteDag12Nodes011",
+    "KiwiLean.S0047.FiniteDag12Nodes033",
     "KiwiLean.S0047.FiniteDag12Nodes023",
     "KiwiLean.S0047.FiniteDag12Nodes009",
     "KiwiLean.S0047.FiniteDag12Nodes024",
     "KiwiLean.S0047.FiniteDag12Nodes001",
     "KiwiLean.S0047.FiniteDag12Nodes008",
     "KiwiLean.S0047.FiniteDag12Nodes021",
+    "KiwiLean.S0047.FiniteDag12Nodes019",
     "KiwiLean.S0047.FiniteDag12Nodes003",
     "KiwiLean.S0047.FiniteDag12Nodes042",
     "KiwiLean.S0047.FiniteDag12Nodes002",
     "KiwiLean.S0047.FiniteDag12Nodes041",
+    "KiwiLean.S0047.FiniteDag12Nodes060",
     "KiwiLean.S0047.FiniteDag12Nodes020",
     "KiwiLean.S0047.FiniteDag12Nodes007"
   ],
@@ -361,6 +371,22 @@
       "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "raw_axiom_output": ""
     },
+    "KiwiLean.S0047.FiniteDag12Nodes019": {
+      "source": "f9eb1493d2d16650695f87bc5f64440a6e6194632f83695cf4a0b762292c1e5a",
+      "dependencies": {
+        "KiwiLean.S0047.DirectRimNode": "fc0d36747416c20b8d9e1e44b12fce3d8829e27a5344de59924401d47f2d9a1b",
+        "KiwiLean.S0047.FiniteDag12Nodes007": "0c1b2721d47f5a0a09aadf84269c50552f33c0d83b5ceadfed4b1da3a9b70e68",
+        "KiwiLean.S0047.FiniteDag12Nodes002": "c13bcf17e85390c41072ae76145e3d5660d09d0a415f83a45381e2b10ddd04a6",
+        "KiwiLean.S0047.FiniteDag12Nodes003": "3090a147782fb5b3caa52564ed8efe625559e1ad9328aef10b623d86ed661868",
+        "KiwiLean.S0047.FiniteDag12Nodes008": "c26da7d797d266bc941d41c04e6974a013f0c3a1d7db9ca6a4adbc8bfc1bbfaf"
+      },
+      "object": "ace5739a492c5ee4293bd7757a65122c3821b48357188d2fa83c1ed9ddcc49bd",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
     "KiwiLean.S0047.FiniteDag12Nodes020": {
       "source": "393897fbc95af95cc46e4a61655438ad890c130c9d348dbfe7e8851d2e6d87bd",
       "dependencies": {
@@ -417,6 +443,34 @@
       "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "raw_axiom_output": ""
     },
+    "KiwiLean.S0047.FiniteDag12Nodes033": {
+      "source": "11edb1626705c7fb726c7ab501bce463cee347e52de95fbdd09f05d25e71d32a",
+      "dependencies": {
+        "KiwiLean.S0047.DirectRimNode": "fc0d36747416c20b8d9e1e44b12fce3d8829e27a5344de59924401d47f2d9a1b",
+        "KiwiLean.S0047.FiniteDag12Nodes019": "ace5739a492c5ee4293bd7757a65122c3821b48357188d2fa83c1ed9ddcc49bd",
+        "KiwiLean.S0047.FiniteDag12Nodes020": "163fd18a43f37c76aed47a972eb1125e32c9902d0b26b72e18343068a0604d60"
+      },
+      "object": "5500ff55add598f66af4264727bdbfe69dbe91619296fd100e2e64add01fd2ae",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "KiwiLean.S0047.FiniteDag12Nodes034": {
+      "source": "d6d808017a0ed11ba6958f5f49896736d20421abfb1295b2fa8cf7e197438fda",
+      "dependencies": {
+        "KiwiLean.S0047.DirectRimNode": "fc0d36747416c20b8d9e1e44b12fce3d8829e27a5344de59924401d47f2d9a1b",
+        "KiwiLean.S0047.FiniteDag12Nodes020": "163fd18a43f37c76aed47a972eb1125e32c9902d0b26b72e18343068a0604d60",
+        "KiwiLean.S0047.FiniteDag12Nodes019": "ace5739a492c5ee4293bd7757a65122c3821b48357188d2fa83c1ed9ddcc49bd"
+      },
+      "object": "bbebeb49e2ee640c87cbca6bbf332e5470019afca20e22ded355f36f757c5218",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
     "KiwiLean.S0047.FiniteDag12Nodes038": {
       "source": "d2f8eaedd2a253a77c5b6ec7314bcf6628a25bab6531fa398d9fc761544fcbd4",
       "dependencies": {
@@ -464,6 +518,22 @@
       "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "raw_axiom_output": ""
     },
+    "KiwiLean.S0047.FiniteDag12Nodes060": {
+      "source": "d3ccc679627569c86296659412672fc6345d725a5c94898b0f61052e53bf9a1f",
+      "dependencies": {
+        "KiwiLean.S0047.DirectRimNode": "fc0d36747416c20b8d9e1e44b12fce3d8829e27a5344de59924401d47f2d9a1b",
+        "KiwiLean.S0047.FiniteDag12Nodes020": "163fd18a43f37c76aed47a972eb1125e32c9902d0b26b72e18343068a0604d60",
+        "KiwiLean.S0047.FiniteDag12Nodes023": "5b91e534736874b58e7d81dba7d12fa2f562a7bbbbaa80a5df42e642bd8b3aa0",
+        "KiwiLean.S0047.FiniteDag12Nodes033": "5500ff55add598f66af4264727bdbfe69dbe91619296fd100e2e64add01fd2ae",
+        "KiwiLean.S0047.FiniteDag12Nodes034": "bbebeb49e2ee640c87cbca6bbf332e5470019afca20e22ded355f36f757c5218"
+      },
+      "object": "5c882c404288836a480bec17367d0cb82beafdfd4acec7adde0546c3c74a991c",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
     "KiwiLean.S0047.FinitePref12Data": {
       "source": "84382d311572c3ca0405b19d7fd44c12a7c6d0989218ef08f005967c0281cf14",
       "dependencies": {
@@ -473,6 +543,19 @@
         "KiwiLean.S0047.FiniteSources": "f15a22ccf8098f0b067e7da0454de57c8dfa943b03df0b0054fab5864214e72f"
       },
       "object": "85321f1a3d3347413a915420d776eb5c2318402ca6af0ccf127499d35b9041d3",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "KiwiLean.S0047.FinitePref12Order": {
+      "source": "93f1c1a39aea5f3ddf1872db844d7cea87f2bb46ac95d558cc8153225a53bb63",
+      "dependencies": {
+        "KiwiLean.S0047.FinitePref12Data": "85321f1a3d3347413a915420d776eb5c2318402ca6af0ccf127499d35b9041d3",
+        "KiwiLean.S0047.SupportCatalogue": "12148c6c604017d12d811354a9a80d182de044bdfe8461977575c13a6253141d"
+      },
+      "object": "3d9a781cf721336f3db484bb09a6f567df43183396b77ad06009cbc0692f90b1",
       "extras": {},
       "exit": 0,
       "lean": "4.35.0",
@@ -1169,6 +1252,18 @@
       "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "raw_axiom_output": "'KiwiLean.S0047.mem_partitionRows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.rowLens_in_partitionRows' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
+    "KiwiLean.S0047.PartitionSums": {
+      "source": "6d29328e4071f9f616f6e39a94aa2617607738b7aa93dca0c823d87650124e96",
+      "dependencies": {
+        "KiwiLean.S0047.RimRows": "699feceb089a406e10ca8807fe2664555668fdd159810724a60abf03ffc06638"
+      },
+      "object": "c658def175330b1a2cbb8c6f63bbc46a6a3738a6583fba01547ead2be1f8969b",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.sum_partition_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
     "KiwiLean.S0047.PrefixPairDataCore": {
       "source": "1ed73298e4d6a359c736e15bd88375009bc86ec957d35b492772c9e8d2b6b433",
       "dependencies": {
@@ -1284,6 +1379,18 @@
       "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "raw_axiom_output": "'KiwiLean.S0047.Cut.shifted_signed_seed' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
+    "KiwiLean.S0047.SignedBorderWidth": {
+      "source": "bf5cee87183f54d433717be944352a40c35d03c81603488d87504775d934ceca",
+      "dependencies": {
+        "KiwiLean.S0047.SignedWideCuts": "5d63d1e53675b0ef4af6e6cd114254198d3df016afccdc3f3c26f0670a75aad7"
+      },
+      "object": "29c3eb45e381c3a392c3be9c90edcc6d3c3310601068cb6ce5681992d399739f",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Cut.matched_top_degree' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
     "KiwiLean.S0047.SignedContractionKernel": {
       "source": "aa62d65c6c6ffd4990406938fe2fdf86254373e9aec28ade7ac710a5eaf55b73",
       "dependencies": {
@@ -1312,6 +1419,18 @@
       "lean": "4.35.0",
       "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "raw_axiom_output": "'KiwiLean.S0047.signedCyclicEmbedding_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.signedMultiplicity_of_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.SignedHookGeometry": {
+      "source": "2a11bdb6c84eb001cefc7c34bb73bc5e68a2356953928b485018ab973f08eb2a",
+      "dependencies": {
+        "KiwiLean.S0047.SignedWideReserve": "b7536adc1f5d129b2939f9fe822dc647a753a504627bc1723b05227e03c64280"
+      },
+      "object": "c2d43590b936668ebabd7e5a74f447d909832da836dba4625d8a714ce00d0d56",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Cut.eq_hookArms' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Cut.hook_shave_fits' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
     "KiwiLean.S0047.SignedHorizontalCut": {
       "source": "6b54929bf05d5641e781c77d9cd27d77a9d722276bac74d018420f07a7974ab8",
@@ -1352,6 +1471,31 @@
       "lean": "4.35.0",
       "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "raw_axiom_output": "'KiwiLean.S0047.Cut.signed_band_cut' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Cut.double_two_band_cut' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.SignedWideCuts": {
+      "source": "abe7c424b66f3a66d02b01aee8d63b18fefe16efba35eb58bf854a0b4aa57c16",
+      "dependencies": {
+        "KiwiLean.S0047.NarrowLeadingCapacity": "a85cd8415ef4e5ef283bb0b611cf28e9e31c67f4e85d726cf50454a8e0967bcc",
+        "KiwiLean.S0047.SignedWideReserve": "b7536adc1f5d129b2939f9fe822dc647a753a504627bc1723b05227e03c64280"
+      },
+      "object": "5d63d1e53675b0ef4af6e6cd114254198d3df016afccdc3f3c26f0670a75aad7",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Cut.wide_two_band' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Cut.wide_nonsingular_cut' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.SignedWideHooks": {
+      "source": "10f9139925c8f44b71b5110149488439b9b0cc7811ce9527e2b28c74ebed7e4d",
+      "dependencies": {
+        "KiwiLean.S0047.SignedHookGeometry": "c2d43590b936668ebabd7e5a74f447d909832da836dba4625d8a714ce00d0d56"
+      },
+      "object": "a9f2bee513b67217f420a9e4f3ac500924d376a7b01046823fa0a0a7909d1af8",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Cut.wide_hook_cut' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
     "KiwiLean.S0047.SignedWideReserve": {
       "source": "c83a93588ed1bc6e2b559d685f77a8b482e3d6ca6e25c66274543416e1d0192b",
@@ -1543,6 +1687,20 @@
       "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "raw_axiom_output": ""
     },
+    "KiwiLean.S0047.StaircaseCyclicInduction": {
+      "source": "a64b7cfca610257acc11068650c866bb9508076e97117dbc4250de042ab6c700",
+      "dependencies": {
+        "KiwiLean.S0047.NarrowFullFamily": "98d590fa39063e7f2c173488e3fc254a4d11495d4781fe0b7e5d94ea7aba15b9",
+        "KiwiLean.S0047.SignedBorderWidth": "29c3eb45e381c3a392c3be9c90edcc6d3c3310601068cb6ce5681992d399739f",
+        "KiwiLean.S0047.SignedWideHooks": "a9f2bee513b67217f420a9e4f3ac500924d376a7b01046823fa0a0a7909d1af8"
+      },
+      "object": "aa86b6c92ccffe4c94880b65c330e71c0fadc33fbc61a41b968ca6233551783f",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Cut.regular_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Cut.regular_from_eight_nine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Cut.signed_ambient_of_regular_bases' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
     "KiwiLean.S0047.SubrangeTransport": {
       "source": "61e6c873e7aafbf91022e2723371c6480bd78aa3c8e306a83151ad5253765fee",
       "dependencies": {
@@ -1554,6 +1712,20 @@
       "lean": "4.35.0",
       "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "raw_axiom_output": "'KiwiLean.S0047.subrange_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.SupportCatalogue": {
+      "source": "5ddf9642e86ccd0917d37a49d0142fe401e2b2553057f88d2107b4e39960627e",
+      "dependencies": {
+        "KiwiLean.S0047.SpechtCertificate": "d444a09ed047353786a42ca2c444dc030967080d84da76840ac2014632fb6508",
+        "KiwiLean.S0047.PartitionSums": "c658def175330b1a2cbb8c6f63bbc46a6a3738a6583fba01547ead2be1f8969b",
+        "KiwiLean.S0047.PackedEnumeration": "0e1757aff39be860df31364dc5b1754f98248a1aa4e702bbfa6ba8c0d070ba78"
+      },
+      "object": "12148c6c604017d12d811354a9a80d182de044bdfe8461977575c13a6253141d",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.mem_movedCut' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.weight_lower_after' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
     "KiwiLean.S0047.TensorPolytabloidSpan": {
       "source": "4eaa6b7402327e6282d3b928df11a67699eb631d891586aaa2bff39bf436311b",

@@ -4,7 +4,7 @@ Exact strict S0047 checkpoint, not a full ranked proof. All complete local impor
 
 Source attribution and upstream reconstruction: formalization/optional/s0047-split-square and s0047-finite-work.
 
-Strict roots (72); full local object closure: 174.
+Strict roots (82); full local object closure: 186.
 
 * `KiwiLean.S0047.NarrowLongTailRanks`
 * `KiwiLean.S0047.NarrowFullFamily`
@@ -55,27 +55,37 @@ Strict roots (72); full local object closure: 174.
 * `KiwiLean.S0047.NarrowHookPacking`
 * `KiwiLean.S0047.NarrowGateConserve`
 * `KiwiLean.S0047.SignedWideReserve`
+* `KiwiLean.S0047.SignedHookGeometry`
+* `KiwiLean.S0047.SignedWideCuts`
+* `KiwiLean.S0047.SignedWideHooks`
+* `KiwiLean.S0047.SignedBorderWidth`
+* `KiwiLean.S0047.StaircaseCyclicInduction`
 * `KiwiLean.S0047.ProtectedBandInduction`
 * `KiwiLean.S0047.DirectRimCharacter`
 * `KiwiLean.S0047.DirectRimNode`
 * `KiwiLean.S0047.SparsePrefixAgreement`
+* `KiwiLean.S0047.FinitePref12Order`
 * `KiwiLean.S0047.FinitePref12Data`
 * `KiwiLean.S0047.FiniteDag12Nodes004`
 * `KiwiLean.S0047.FiniteDag12Nodes000`
 * `KiwiLean.S0047.FiniteDag12Nodes010`
 * `KiwiLean.S0047.FiniteDag12Nodes012`
 * `KiwiLean.S0047.FiniteDag12Nodes038`
+* `KiwiLean.S0047.FiniteDag12Nodes034`
 * `KiwiLean.S0047.FiniteDag12Nodes011`
+* `KiwiLean.S0047.FiniteDag12Nodes033`
 * `KiwiLean.S0047.FiniteDag12Nodes023`
 * `KiwiLean.S0047.FiniteDag12Nodes009`
 * `KiwiLean.S0047.FiniteDag12Nodes024`
 * `KiwiLean.S0047.FiniteDag12Nodes001`
 * `KiwiLean.S0047.FiniteDag12Nodes008`
 * `KiwiLean.S0047.FiniteDag12Nodes021`
+* `KiwiLean.S0047.FiniteDag12Nodes019`
 * `KiwiLean.S0047.FiniteDag12Nodes003`
 * `KiwiLean.S0047.FiniteDag12Nodes042`
 * `KiwiLean.S0047.FiniteDag12Nodes002`
 * `KiwiLean.S0047.FiniteDag12Nodes041`
+* `KiwiLean.S0047.FiniteDag12Nodes060`
 * `KiwiLean.S0047.FiniteDag12Nodes020`
 * `KiwiLean.S0047.FiniteDag12Nodes007`
 
