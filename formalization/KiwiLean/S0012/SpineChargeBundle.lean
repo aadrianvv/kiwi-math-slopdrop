@@ -39,7 +39,7 @@ theorem small_tail_iterate (F : ℝ→ℝ) (mono : Monotone F) (m p x₀ : ℝ)
     have hsq : F (x₀/m^n)^2 ≤ (1/2)*F (x₀/m^n) := by nlinarith [mul_nonneg (hF (x₀/m^n)) (sub_nonneg.mpr hb)]
     calc
       _ ≤ p*F (m*(x₀/m^(n+1)))+(1-p)*F (m*(x₀/m^(n+1)))^2 := rec _ (div_pos hx (pow_pos mpos _))
-      _ ≤ p*F (x₀/m^n)+(1-p)*((1/2)*F (x₀/m^n)) := by rw [he]; gcongr; linarith
+      _ ≤ p*F (x₀/m^n)+(1-p)*((1/2)*F (x₀/m^n)) := by rw [he]; gcongr
       _ = ((1+p)/2)*F (x₀/m^n) := by ring
       _ ≤ ((1+p)/2)*((1+p)/2)^n := mul_le_mul_of_nonneg_left ih qpos
       _ = ((1+p)/2)^(n+1) := by rw [pow_succ,mul_comm]
@@ -89,7 +89,9 @@ theorem small_tail_exp (F : ℝ→ℝ) (mono : Monotone F) (m p a x₀ : ℝ)
     _ ≤ Real.exp (-c*(n:ℝ)) := by
       apply Real.exp_le_exp.mpr
       have H := mul_le_mul_of_nonpos_right klower lq.le
-      convert H using 1 <;> dsimp [c] <;> ring
+      convert H using 1
+      dsimp [c]
+      ring
 
 #print axioms small_tail_iterate
 #print axioms small_tail_exp
@@ -133,7 +135,7 @@ theorem spine_large_charge (x : ℕ→ℝ) (W : ℕ→ℝ) (m b R : ℝ)
     (hm : 1<m) (hb : 1<b) (hbm : b<m) (hR : 0<R)
     (_hx : ∀ j,0≤x j) (hW : ∀ i, W i=∑ j∈Finset.range (i+1), x j/m^(i-j))
     (i : ℕ) (hi : R<W i) :
-    ∃ j≤i, i-j<charge b ((1-b/m)*R) (x j) := by
+    ∃ j ≤ i, i-j<charge b ((1-b/m)*R) (x j) := by
   let r := b/m
   let A := (1-r)*R
   have mp : 0<m := zero_lt_one.trans hm
@@ -181,7 +183,7 @@ noncomputable section
 
 /-- A deterministic covering by charge intervals. -/
 theorem charged_count (W : ℕ→ℝ) (J : ℕ→ℕ) (R : ℝ) (n : ℕ)
-    (h : ∀ i<n, R<W i → ∃ j≤i, i-j<J j) :
+    (h : ∀ i < n, R<W i → ∃ j ≤ i, i-j<J j) :
     ((Finset.range n).filter fun i => R<W i).card ≤ ∑ j∈Finset.range n, J j := by
   let C (j : ℕ) := (Finset.range n).filter fun i => j≤i ∧ i-j<J j
   have sub : (Finset.range n).filter (fun i => R<W i) ⊆ (Finset.range n).biUnion C := by

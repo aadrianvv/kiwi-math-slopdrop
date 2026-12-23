@@ -1,0 +1,1 @@
+Source-only checkpoint. GenerationAE, SpineContraction, SpineSemigroup, UniversalDropBridge and revised SpineChargeBundle have not yet passed strict compilation; no rank status changes. Actual ambient and arbitrary generation first moment strict in 5a2bb96314b6a066034880d14d20734ea090b27d.
