@@ -69,6 +69,17 @@ lemma mem_deletedModGraySet_iff {x : Fin D → ZMod (2 * D + 1)} :
   · rintro ⟨i, rfl⟩
     exact mem_deletedModGraySet_index D i
 
+lemma mem_deletedModCycleSumSet_iff {x : Fin D → ZMod (2 * D + 1)} :
+    x ∈ deletedModCycleSumSet D ↔
+      ∃ i, modVec (2 * D + 1) (cycleSum (deletedGrayVectors D) i) = x := by
+  constructor
+  · intro h
+    rw [deletedModCycleSumSet, List.mem_toFinset, modCycleSums, List.mem_map] at h
+    obtain ⟨i, hi, rfl⟩ := h
+    exact ⟨i, rfl⟩
+  · rintro ⟨i, rfl⟩
+    exact mem_deletedModCycleSumSet_index D i
+
 lemma exists_permVecMod_cycleVec (D : ℕ) (i : Fin (deletedGrayVectors D).length) :
     ∃ σ, modVec (2 * D + 1) (cycleVec (deletedGrayVectors D) i) =
       permVecMod (2 * D + 1) σ := by
@@ -151,6 +162,19 @@ lemma orderedTriangle_adjacencies_iff (t : OrderedTriangle D) (hd : 3 ≤ D) :
           modVec (2 * D + 1) (cycleVec (deletedGrayVectors D) t.j)
       rw [hij]
       simp [cycleSum, modVec_add, add_comm, add_left_comm]
+
+lemma orderedTriangle_adjacencies_iff_index (t : OrderedTriangle D) (hd : 3 ≤ D) :
+    (s0696Graph D).Adj t.a t.b ∧ (s0696Graph D).Adj t.b t.d ∧ (s0696Graph D).Adj t.a t.d ↔
+      t.i = t.j ∨ t.i = next t.j := by
+  rw [orderedTriangle_adjacencies_iff t hd]
+  constructor
+  · rintro ⟨k, h | h⟩
+    · exact Or.inl h.1
+    · exact Or.inr h.1
+  · intro h
+    rcases h with h | h
+    · exact ⟨next t.j, Or.inl ⟨h, rfl⟩⟩
+    · exact ⟨t.j, Or.inr ⟨h, rfl⟩⟩
 
 end
 

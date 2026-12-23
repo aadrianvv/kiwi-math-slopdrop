@@ -3,6 +3,7 @@ import KiwiLean.S0696.Cycle
 import KiwiLean.S0696.Inverse
 import KiwiLean.S0696.Delete
 import KiwiLean.S0696.Surface
+import KiwiLean.S0696.Links
 
 #print axioms KiwiLean.S0696.permVec_normSq
 #print axioms KiwiLean.S0696.normSq_add_add_normSq_sub
@@ -65,3 +66,20 @@ import KiwiLean.S0696.Surface
 #print axioms KiwiLean.S0696.orderedTriangle_ab_adj
 #print axioms KiwiLean.S0696.orderedTriangle_ad_adj
 #print axioms KiwiLean.S0696.orderedTriangle_adjacencies_iff
+#print axioms KiwiLean.S0696.mem_deletedModCycleSumSet_iff
+#print axioms KiwiLean.S0696.orderedTriangle_adjacencies_iff_index
+#print axioms KiwiLean.S0696.exists_orderedTriangle_of_adj
+#print axioms KiwiLean.S0696.ALinkGraph
+#print axioms KiwiLean.S0696.nodup_aLinkList
+#print axioms KiwiLean.S0696.isChain_aLinkClosedList
+#print axioms KiwiLean.S0696.aLinkWalk_isCycle
+#print axioms KiwiLean.S0696.length_aLinkWalk
+#print axioms KiwiLean.S0696.aLinkWalk_isHamiltonianCycle
+#print axioms KiwiLean.S0696.aLinkGraph_connected
+#print axioms KiwiLean.S0696.aLinkBVertex_adj_aLinkDVertex_iff
+#print axioms KiwiLean.S0696.aLinkMap_injective
+#print axioms KiwiLean.S0696.aLinkMap_surjective
+#print axioms KiwiLean.S0696.aLinkIso
+#print axioms KiwiLean.S0696.actualALinkWalk_isHamiltonianCycle
+#print axioms KiwiLean.S0696.actualALinkWalk_length
+#print axioms KiwiLean.S0696.induced_aNeighborGraph_connected
