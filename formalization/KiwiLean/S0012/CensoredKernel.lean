@@ -36,10 +36,18 @@ theorem star_condition (ν : Measure ℕ) [IsProbabilityMeasure ν] (k : ℕ) {f
     (h : ∀ T : Tree,T []≠k → f T=0) :
     (∫⁻ T,f T ∂gw ν)=ν {k}*atStar ν k f := by
   let G (j : ℕ) (X : ℕ→Tree) := if j=k then f (starRoot j X) else 0
-  have hm (j : ℕ) : Measurable (G j) := by by_cases hj : j=k <;> simp [G,hj,hf.comp (measurable_starRoot _)]
+  have hm (j : ℕ) : Measurable (G j) := by
+    by_cases hj : j=k
+    · subst j
+      simp only [G,ite_true]
+      exact hf.comp (measurable_starRoot k)
+    · simp only [G,hj,ite_false];exact measurable_const
   have he (T : Tree) : G (T []) (forest [] T)=f T := by
-    by_cases hj : T []=k <;> simp [G,hj,h T]
-  rw [←show (fun T => G (T []) (forest [] T))=f from funext he,offspring_and_forest ν G hm]
+    by_cases hj : T []=k
+    · simp only [G,ite_eq_left hj,starRoot_forest,below_nil]
+    · simp only [G,ite_eq_right hj,h T hj]
+  conv_lhs => rw [←show (fun T => G (T []) (forest [] T))=f from funext he]
+  rw [offspring_and_forest ν G hm]
   rw [tsum_eq_single k]
   · simp [G,atStar]
   · intro j hj; simp [G,hj]
@@ -121,11 +129,12 @@ theorem stageKernel_reads_only (J : ℕ→ℕ) (n : ℕ) (v : Address)
         ext j; simp only [censoredCandidates,starChildren,Finset.mem_filter]
         by_cases hij : i=j
         · subst j
-          simp only [Set.mem_setOf_eq,eligible,forest,List.nil_append,s.censoredRoute_states hd hc hstop]
+          simp only [Set.mem_ofPred_eq,eligible,forest,List.nil_append,s.censoredRoute_states hd hc hstop]
         · have hs : forest [] T j=forest [] U j := by
             funext z;apply h;rintro ⟨a,u,hu⟩;exact hij (List.cons.inj hu).1.symm
           rw [hs]
       simp only [stageKernel,stageOK,hroot,he,s.terminalWeight_states hd hc w hstop]
+      by_cases hh : U []=s.marker n ∧ J n≤(s.censoredCandidates n U).card <;> simp [hh]
   · rw [s.stage_other_end J n v ht,s.stage_other_end J n v (hend ▸ ht)]
 
 theorem stageKernel_fresh (ν : Measure ℕ) [IsProbabilityMeasure ν] (J : ℕ→ℕ) (n : ℕ)
@@ -138,13 +147,14 @@ theorem stageKernel_fresh (ν : Measure ℕ) [IsProbabilityMeasure ν] (J : ℕ�
     by_cases h : T v=s.marker (n+1)
     · simp [F,←h]
     · rw [s.stage_other_end J n v h,zero_mul,zero_mul]
-  have H := weighted_stopping_forest ν (fun v=>s.stageKernel_reads_only J n v hd hc) (hf.comp (measurable_starRoot _))
+  have H := weighted_stopping_forest ν (f:=F) (fun v=>s.stageKernel_reads_only J n v hd hc) (hf.comp (measurable_starRoot (s.marker (n+1))))
   change (∫⁻T,∑' v,s.stageKernel J n v T*F (forest v T) ∂gw ν)=_ at H
   simp_rw [he] at H
-  have h1:=star_condition ν (s.marker n) (Measurable.tsum (fun v=>(s.measurable_stageKernel J n v).mul (hf.comp (measurable_below v))))
-    (fun T h=>by simp [s.stage_other_root J n _ h])
-  have h2:=star_condition ν (s.marker n) (Measurable.tsum (s.measurable_stageKernel J n))
-    (fun T h=>by simp [s.stage_other_root J n _ h])
+  have h1m : Measurable (fun T=>∑' v:Address,s.stageKernel J n v T*f (below T v)) :=
+    Measurable.tsum (fun v:Address=>(s.measurable_stageKernel J n v).mul (hf.comp (measurable_below v)))
+  have h2m : Measurable (fun T=>∑' v:Address,s.stageKernel J n v T) := Measurable.tsum (s.measurable_stageKernel J n)
+  have h1:=star_condition ν (s.marker n) h1m (fun T h=>by simp [fun v:Address=>s.stage_other_root J n v h])
+  have h2:=star_condition ν (s.marker n) h2m (fun T h=>by simp [fun v:Address=>s.stage_other_root J n v h])
   rw [h1,h2,mul_assoc] at H
   exact (ENNReal.mul_right_inj hν (measure_ne_top ν _)).mp H
 

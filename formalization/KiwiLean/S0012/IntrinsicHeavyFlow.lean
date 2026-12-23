@@ -51,6 +51,30 @@ theorem heavy_distinct_with_counts :
   filter_upwards [heavy_gw_witness,heavy_uniform_cones] with T h hu
   exact ⟨h.2.1,fun v hv=>(hu v hv).2⟩
 
+/-- Upper Hausdorff dimension of a probability: infimum of dimensions
+of measurable sets carrying the whole measure, not pointwise dimension. -/
+def fullMassHausdorffDim (μ : Measure BoundaryRay) : ℝ≥0∞ :=
+  sInf {d | ∃ B : Set BoundaryRay, MeasurableSet B ∧ μ Bᶜ = 0 ∧ dimH B = d}
+
+theorem heavy_fullMassHausdorffDim :
+    ∀ᵐ T ∂gw offspring, fullMassHausdorffDim (polynomialSchedule.extendedFlow T) =
+      dimH (treeBoundary T) ∧ dimH (treeBoundary T) = ENNReal.ofReal (Real.log baseMean) := by
+  filter_upwards [heavy_gw_witness] with T ht
+  obtain ⟨_,_,hs,hd,hmin,_⟩:=ht
+  refine ⟨le_antisymm ?_ ?_,hd⟩
+  · exact sInf_le ⟨treeBoundary T,measurable_treeBoundary T,hs,rfl⟩
+  · rw [hd];apply le_sInf
+    rintro d ⟨B,hB,hμ,rfl⟩
+    exact hmin B hB hμ
+
+theorem heavy_positive_every_transition (T : Tree) (h : Leafless T) (v : Address)
+    (hv : Legal T v) (i : ℕ) (hi : i<T v) :
+    0 < polynomialSchedule.extendedFlow (below T v) (addressCone [i]) := by
+  rw [polynomialSchedule.extendedFlow_leafless (leafless_below h v hv)]
+  exact polynomialSchedule.actualFlow_legal_positive (below T v) [i] ⟨hi,trivial⟩
+
+#print axioms heavy_fullMassHausdorffDim
+#print axioms heavy_positive_every_transition
 #print axioms heavy_distinct_with_counts
 #print axioms heavy_positive_natural
 #print axioms heavy_positive_exact

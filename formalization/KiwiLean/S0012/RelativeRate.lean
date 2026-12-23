@@ -32,7 +32,8 @@ theorem capped_first_moment_convergence (ν : Measure ℕ) [IsProbabilityMeasure
 theorem shifted_polynomial_weight (k : ℕ) :
     Tendsto (fun n : ℕ=>((n:ℝ)+2)^k*weight n) atTop (𝓝 0) := by
   have h := (tendsto_pow_const_mul_const_pow_of_lt_one k (by norm_num : 0≤(1/2:ℝ)) (by norm_num)).comp (tendsto_add_atTop_nat 2)
-  simpa only [Function.comp_apply,Nat.cast_add,Nat.cast_ofNat,weight] using h
+  change Tendsto (fun n : ℕ=>((n+2:ℕ):ℝ)^k*(1/2:ℝ)^(n+2)) atTop (𝓝 0) at h
+  simpa only [Nat.cast_add,Nat.cast_ofNat,weight] using h
 
 theorem at_depth_cost (d : ℕ) : (∑ i∈Finset.range (d+1),baseMean^i)≤2*baseMean^d := by
   have H := geom_sum_mul baseMean (d+1);rw [pow_succ] at H
@@ -45,8 +46,9 @@ theorem nearMarker_real_cost (n : ℕ) :
   let p:=offspring.real {markerDegree n}
   have H := nearMarker_upper offspring (markerDegree n) B
   rw [offspringMean_actual] at H
-  have hR := ENNReal.toReal_mono (by finiteness) H
-  rw [ENNReal.toReal_sum (fun _ _=>by finiteness)] at hR
+  have ht (i : ℕ) : ENNReal.ofReal baseMean^i*offspring {markerDegree n} ≠ ∞ := ENNReal.mul_ne_top (ENNReal.pow_ne_top ENNReal.ofReal_ne_top) (measure_ne_top _ _)
+  have hR := ENNReal.toReal_mono (ENNReal.sum_ne_top.mpr (fun i _=>ht i)) H
+  rw [ENNReal.toReal_sum (fun i _=>ht i)] at hR
   simp only [ENNReal.toReal_mul,ENNReal.toReal_pow,ENNReal.toReal_ofReal baseMean_pos.le] at hR
   change _≤∑ i∈Finset.range (B+1),baseMean^i*p at hR
   rw [← Finset.sum_mul] at hR

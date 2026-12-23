@@ -58,8 +58,8 @@ theorem true_stageRays_mass (J : ℕ→ℕ) (k n : ℕ) (T : Tree) :
     · simp [E,hi]
   rw [he,measure_iUnion hd hm];apply tsum_congr;intro v
   by_cases hv : s.stageKernel J n v T≠0
-  · rw [if_pos hv,show E v=afterCone v (s.stageRays J k (n+1) (below T v)) from if_pos hv]
-    exact consistent_afterCone s.actualFlow T v (s.measurableSet_stageRays J k (n+1) _) (s.actualFlow_consistent T v (B:=·))
+  · rw [ite_eq_left hv,show E v=afterCone v (s.stageRays J k (n+1) (below T v)) from ite_eq_left hv]
+    exact consistent_afterCone s.actualFlow T v (s.measurableSet_stageRays J k (n+1) _) (fun _ hB=>s.actualFlow_consistent T v hB)
   · simp [E,hv]
 
 end Schedule
@@ -80,7 +80,7 @@ theorem genuine_stage_survival_lower {s : ℕ} {T : Tree} (hT : T∈everyBallCle
     rw [polynomialSchedule.true_stageRays_mass,Schedule.finiteStageMass,keepingProduct_succ,←ENNReal.tsum_mul_left]
     apply ENNReal.tsum_le_tsum;intro v
     by_cases hv : S.stageKernel J n v U≠0
-    · rw [if_pos hv]
+    · rw [ite_eq_left hv]
       have h := stage_star_realized hn hT u hL hu J (hJ n hn) hv
       obtain ⟨i,w,_,_,_,_,hl,_,_,_⟩:=S.stageKernel_shape J n hv
       have hh := ih (n+1) (by omega) (u++v) ((legal_append _ _ _).mpr ⟨hL,hl⟩) h.2.2

@@ -18,6 +18,7 @@ theorem successProb_le_one (n : ℕ) : successProb n≤1 := measureReal_le_one
 
 theorem cappedAverage_bounds (n : ℕ) : 0≤cappedAverage n ∧ cappedAverage n≤baseMean := by
   refine ⟨?_,(capped_first_moment_convergence offspring baseMean_pos.le offspringMean_actual).1 _⟩
+  unfold cappedAverage cappedMeanReal
   apply Finset.sum_nonneg;intro k _;exact mul_nonneg measureReal_nonneg (Nat.cast_nonneg k)
 
 theorem cappedAverage_tendsto : Tendsto cappedAverage atTop (𝓝 baseMean) :=
@@ -32,10 +33,10 @@ theorem simple_censor_budget (n : ℕ) :
   let p:=offspring.real {markerDegree n}
   let a:=cappedAverage n
   let b:ℝ:=(n:ℝ)+2
-  have hb : 1≤b := by dsimp [b];positivity
+  have hb : 1≤b := by dsimp [b];linarith [Nat.cast_nonneg (α:=ℝ) n]
   have hp : 0≤p := measureReal_nonneg
   have hw := (weight_pos n).le
-  have hL : (L:ℝ)≤b^2 := by exact_mod_cast entropyDepth_le n
+  have hL : (L:ℝ)≤b^2 := by dsimp [L,b];exact_mod_cast entropyDepth_le n
   have hsum : (∑ i∈Finset.range L,a^i) ≤ (L:ℝ)*baseMean^L := by
     calc
       _ ≤ ∑ _i∈Finset.range L,baseMean^L := by
@@ -44,6 +45,7 @@ theorem simple_censor_budget (n : ℕ) :
           (pow_le_pow_right₀ baseMean_gt_one.le (Finset.mem_range.mp hi).le)
       _ = _ := by simp [nsmul_eq_mul]
   have hU : baseMean^L*p≤(8/7)*weight n := rate_marker_upper n
+  have hU0 : 0≤baseMean^L*p := mul_nonneg (pow_nonneg baseMean_pos.le _) hp
   have hT := nearTail_poly n
   have h4 : (n:ℝ)^4≤b^4 := pow_le_pow_left₀ (Nat.cast_nonneg n) (by dsimp [b];linarith) _
   have h37 : b^3≤b^7 := pow_le_pow_right₀ hb (by decide)
@@ -53,23 +55,28 @@ theorem simple_censor_budget (n : ℕ) :
     _ ≤ b*p*((L:ℝ)*baseMean^L) + (L:ℝ)*b*((n:ℝ)^4*(3*weight n)) := by gcongr
     _ = b*(L:ℝ)*(baseMean^L*p)+(L:ℝ)*b*(n:ℝ)^4*(3*weight n) := by ring
     _ ≤ b*b^2*((8/7)*weight n)+b^2*b*b^4*(3*weight n) := by gcongr
-    _ ≤ 5*b^7*weight n := by nlinarith [mul_le_mul_of_nonneg_right h37 hw,
-        mul_nonneg (pow_nonneg (by linarith : 0≤b) 7) hw]
+    _ ≤ 5*b^7*weight n := by
+      have H1:=mul_le_mul_of_nonneg_right h37 hw
+      have H2:=mul_nonneg (pow_nonneg (by linarith : 0≤b) 7) hw
+      nlinarith only [H1,H2]
 
 theorem successProb_lower : ∀ᶠ n in atTop,
     offspring.real {markerDegree n}*cappedAverage n^entropyDepth n/2 ≤ successProb n := by
   have hlim := (shifted_polynomial_weight 7).const_mul 5
+  rw [mul_zero] at hlim
   have he : ∀ᶠ n : ℕ in atTop,5*((n:ℝ)+2)^7*weight n<1/2 := by
-    simpa only [mul_zero,mul_assoc] using hlim.eventually_lt_const (by norm_num : (0:ℝ)<1/2)
+    simpa only [mul_assoc] using hlim.eventually_lt_const (by norm_num : (0:ℝ)<1/2)
   filter_upwards [he] with n hn
   have h := polynomialSchedule.actual_censored_probability offspring n (entropyDepth n) le_rfl (polynomial_censor_bounds n)
-  change _ ≤ successProb n at h
-  have hl := simple_censor_budget n
+  let X:=offspring.real {markerDegree n}*cappedAverage n^entropyDepth n
+  let L:=((n+2:ℕ):ℝ)*offspring.real {markerDegree n}*(∑ i∈Finset.range (entropyDepth n),cappedAverage n^i)
+    +(entropyDepth n:ℝ)*((n+2:ℕ):ℝ)*(polynomialSchedule.nearTail offspring n).toReal
+  change X*(1-L) ≤ successProb n at h
+  have hl : L≤1/2 := (simple_censor_budget n).trans hn.le
+  have hh : 0≤X := mul_nonneg measureReal_nonneg (pow_nonneg (cappedAverage_bounds n).1 _)
   apply le_trans _ h
-  have hh : 0≤offspring.real {markerDegree n}*cappedAverage n^entropyDepth n :=
-    mul_nonneg measureReal_nonneg (pow_nonneg (cappedAverage_bounds n).1 _)
-  change _≤_* (1-((n+2:ℕ)*offspring.real {markerDegree n}* _ + _))
-  nlinarith [mul_nonneg hh (sub_nonneg.mpr (hl.trans hn.le))]
+  change X/2 ≤ X*(1-L)
+  nlinarith only [mul_nonneg hh (sub_nonneg.mpr hl)]
 
 theorem rate_marker_lower (n : ℕ) : weight n/baseMean ≤ baseMean^(entropyDepth n)*offspring.real {markerDegree n} := by
   have hp : 0≤offspring.real {markerDegree n} := measureReal_nonneg
@@ -93,7 +100,8 @@ theorem successProb_ge_relative : ∀ᶠ n in atTop,
   calc
     _ ≤ (weight n/baseMean)*(cappedAverage n/baseMean)^entropyDepth n/2 := by
       have := mul_le_mul_of_nonneg_left hp (div_nonneg (weight_pos n).le baseMean_pos.le)
-      linarith
+      rw [show weight n/(2*baseMean)=weight n/baseMean/2 from by field_simp [baseMean_pos.ne'] <;> ring]
+      linarith only [this]
     _ ≤ (baseMean^entropyDepth n*offspring.real {markerDegree n})*(cappedAverage n/baseMean)^entropyDepth n/2 := by
       gcongr
       exact rate_marker_lower n

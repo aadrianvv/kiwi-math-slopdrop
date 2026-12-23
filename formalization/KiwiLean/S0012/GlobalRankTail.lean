@@ -24,7 +24,7 @@ theorem levelHit_bound (ν : Measure ℕ) [IsProbabilityMeasure ν] (d : ℕ) {E
     by_cases h : T∈levelHit d E
     · obtain ⟨v,hv,he⟩:=h
       rw [Set.indicator_of_mem (show T∈levelHit d E from ⟨v,hv,he⟩)]
-      apply le_trans _ (Finset.single_le_sum (f:=fun a=>f (below T a)) (fun _ _=>zero_le _) hv)
+      apply le_trans _ (Finset.single_le_sum (f:=fun a=>f (below T a)) (fun _ _=>bot_le) hv)
       simp [f,he]
     · simp [Set.indicator_of_notMem h]
   rw [←lintegral_indicator_one (measurableSet_levelHit d hE)]
@@ -93,7 +93,9 @@ theorem start_bad_budget {s : ℕ} (hs : 100≤s) :
   rw [everyBallClean,compl_compl]
   have hpow (k : ℕ) : (1/2:ℝ)^((s+k)^3)≤(1/2:ℝ)^(s^3+k) := by
     apply pow_le_pow_of_le_one (by norm_num) (by norm_num)
-    nlinarith [Nat.le_mul_self k,Nat.le_mul_self (k*k),sq_nonneg ((s:ℤ)+k)]
+    calc
+      s^3+k ≤ s^3+k^3 := Nat.add_le_add_left (Nat.le_self_pow (by decide : 3≠0) k) _
+      _ ≤ (s+k)^3 := by ring_nf;omega
   have he (k : ℕ) : 6*(1/2:ℝ)^(s^3+k)=(6*(1/2:ℝ)^(s^3))*(1/2:ℝ)^k := by rw [pow_add];ring
   have hsum := (hasSum_geometric_of_lt_one (by norm_num : 0≤(1/2:ℝ)) (by norm_num)).mul_left (6*(1/2:ℝ)^(s^3))
   apply (measure_iUnion_le _).trans

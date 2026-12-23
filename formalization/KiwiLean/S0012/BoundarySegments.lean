@@ -14,7 +14,8 @@ def tailRay (k : ℕ) (x : BoundaryRay) : BoundaryRay := ⟨fun i=>x.seq (k+i)�
 theorem measurable_ray_coord (i : ℕ) : Measurable (fun x : BoundaryRay=>x.seq i) := by
   let f:=fun v : Address=>v[i]?.getD 0
   have H (x : BoundaryRay) : f (rayPrefix x.seq (i+1))=x.seq i := by
-    simp [f,rayPrefix,List.getElem?_ofFn]
+    change ((List.ofFn (fun j : Fin (i+1)=>x.seq j.val))[i]?).getD 0=x.seq i
+    rw [List.getElem?_ofFn,dite_eq_left (Nat.lt_succ_self i)];rfl
   have he : (fun x : BoundaryRay=>f (rayPrefix x.seq (i+1)))=(fun x=>x.seq i) := funext H
   rw [←he];exact (measurable_of_countable f).comp (measurable_boundary_prefix (i+1))
 
@@ -23,7 +24,7 @@ theorem measurable_tailRay (k : ℕ) : Measurable (tailRay k) :=
 
 @[simp] theorem tail_prepend (v : Address) (x : BoundaryRay) : tailRay v.length (prependRay v x)=x := by
   cases x with
-  | mk x=>congr 1;funext i;exact prependRay_tail v ⟨x⟩ i
+  | mk x=>apply congrArg BoundaryRay.mk;funext i;exact prependRay_tail v ⟨x⟩ i
 
 def afterCone (v : Address) (E : Set BoundaryRay) := tailRay v.length ⁻¹' E ∩ addressCone v
 
@@ -47,7 +48,7 @@ theorem seq_eq_prepend_tail {v : Address} {x : BoundaryRay} (h : x∈addressCone
     prependRay v (tailRay v.length x)=x := by
   cases x with
   | mk x=>
-    congr 1;funext i
+    apply congrArg BoundaryRay.mk;funext i
     by_cases hi : i<v.length
     · change rayPrefix x v.length=v at h
       have hh:=congrArg (fun w : Address=>w[i]?) h
