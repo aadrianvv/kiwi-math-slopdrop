@@ -1520,6 +1520,27 @@
       "object_sha256": "13dfeb0306b60a56fc4fd790ba4b6100211714b28aa659fedd0b46245ab4283f",
       "log_sha256": "a26fac037adaeaea0a413622008a10a5a75be4aca43643c0c651a5219d2ed5ae",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.feeQuery_at_case' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRollReadback",
+      "source_sha256": "6476ff125ea31737ae637c8bb6836558335aae9da60a55b7766768c16d0e8c64",
+      "object_sha256": "9bfa49f603e94d3cf1381ef3165ba06ea129a9632a341a35358524445c4d8582",
+      "log_sha256": "45cdb33e4cc1255aa303e5f87d451798032ba4e20dafa55cb816b301b46fc592",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalRollMap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalRollLists' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRollCongr",
+      "source_sha256": "991e8afe602a45f99e89156e6415498ddf76f6b23326e7ff129fa0b5b17a9a45",
+      "object_sha256": "3bf6dd13aa9f82ffc6578a2f5d883af43019df001a87b90559ef22bb816a98e6",
+      "log_sha256": "087a0743d30142210d7ed5cbf0d672b301ba8980a8a5a2473f32bc32d312c270",
+      "audit": "'KiwiLean.R412.BitWork.codeView_roll_congr' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOriginalRoll",
+      "source_sha256": "3c62cd999ca153588060166d1803b0b9df0ca9bfa363e180b385d234f8bbb8f2",
+      "object_sha256": "0c4cf98ed40381bd2eb2415048490151d7c578006a49034352b3677dd2490102",
+      "log_sha256": "6a65288a8bd16ed581619f87388a345cd181cf7d67de82fa919f1cba3d719cdd",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalRollCodeView' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
