@@ -15,6 +15,14 @@ def planeRoot (a:Site)(u:ι→Site):Set Config:={w|∀j,Walk (openSites w) a (u 
 def periodicRoot (π:Site→+Γ)(a:Site)(u:ι→Site):Set (Γ→Bool):=
   {w|∀j,projectedConnection π {π a} {π (u j)} w}
 
+theorem together_iff_root (π:Site→+Γ)(tags:ι→Site)(z:ι)(w:Γ→Bool):together π tags w ↔ w∈periodicRoot π (tags z) tags:=by
+  constructor
+  · exact fun h j=>h z j
+  · intro h a b
+    obtain ⟨x,xe,l⟩:=lift_link_from_tag π w (tags z) {π (tags a)} (h a)
+    obtain ⟨y,ye,r⟩:=lift_link_from_tag π w (tags z) {π (tags b)} (h b)
+    exact ⟨x,xe,y,ye,l.symm.trans r⟩
+
 theorem bounded_read (U:Set Site)(a:Site)(u:ι→Site):ReadsSites U (boundedRoot U a u):=by
   intro w v eq
   have move {b e:Config}(agree:∀x∈U,b x=e x)(h:b∈boundedRoot U a u):e∈boundedRoot U a u:=by

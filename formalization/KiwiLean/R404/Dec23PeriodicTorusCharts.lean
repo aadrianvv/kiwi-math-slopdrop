@@ -51,7 +51,7 @@ theorem injective_on_two_charts {n R S:ℕ}(c d:Site) (rc:2*R<n) (sc:2*S<n) (cro
 def centeredCoordinate (N:ℕ)(v:ZMod (2*N+1)):ℤ:=((v+N).val:ℤ)-(N:ℤ)
 
 theorem centered_bounds (N:ℕ)(v:ZMod (2*N+1)):(-(N:ℤ))≤centeredCoordinate N v ∧ centeredCoordinate N v≤N:=by
-  have b:=ZMod.val_lt (v+N)
+  have b:=ZMod.val_lt (v+(N:ZMod (2*N+1)))
   unfold centeredCoordinate
   omega
 

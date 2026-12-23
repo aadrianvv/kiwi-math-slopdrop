@@ -12,13 +12,13 @@ open scoped BigOperators Classical
 
 theorem rebase_gates {r d T e f:ℝ}(rp:0<r) (dp:0<d) (tp:0<T):
     (r/d)^e*d^(-(5/4:ℝ))*(d/T)^f=(r^e*T^(-f))*d^(-(5/4+e-f)):=by
-  rw [Real.div_rpow rp.le dp.le,Real.div_rpow dp.le tp.le,div_eq_mul_inv,div_eq_mul_inv,←Real.rpow_neg dp.le,←Real.rpow_neg tp.le]
+  rw [Real.div_rpow rp.le dp.le,Real.div_rpow dp.le tp.le,div_eq_mul_inv (r^e) (d^e),div_eq_mul_inv (d^f) (T^f),←Real.rpow_neg dp.le,←Real.rpow_neg tp.le]
   calc _=(r^e*T^(-f))*((d^(-e)*d^(-(5/4:ℝ)))*d^f):=by ring
        _=_:=by rw [←Real.rpow_add dp,←Real.rpow_add dp];congr 2;ring
 
 theorem after_radial_sum {r T e f:ℝ}(rp:0<r) (tp:0<T):
     (r^e*T^(-f))*T^(2-(5/4+e-f))=T^(3/4:ℝ)*(r/T)^e:=by
-  rw [Real.div_rpow rp.le tp.le,div_eq_mul_inv,←Real.rpow_neg tp.le]
+  rw [Real.div_rpow rp.le tp.le,div_eq_mul_inv (r^e) (T^e),←Real.rpow_neg tp.le]
   calc _=r^e*(T^(-f)*T^(2-(5/4+e-f))):=by ring
        _=r^e*(T^(3/4:ℝ)*T^(-e)):=by rw [←Real.rpow_add tp,←Real.rpow_add tp];congr 2;ring
        _=_:=by ring
