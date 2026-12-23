@@ -5,7 +5,8 @@ lake build Mathlib.Basic.Real.Basic Mathlib.Analysis.InnerProductSpace.Basic \
   Mathlib.Tactic.Linarith Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.List.Indexes \
   Mathlib.Data.List.OfFn Mathlib.Data.Fintype.BigOperators Mathlib.Algebra.BigOperators.Fin \
   Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Algebra.BigOperators.Ring.Finset \
-  Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
+  Mathlib.Tactic.NormNum Mathlib.Tactic.Ring Mathlib.Data.ZMod.Basic \
+  Mathlib.Analysis.InnerProductSpace.PiL2
 cold=$(mktemp -d)
 trap 'rm -rf "$cold"' EXIT
 old=$(lake env printenv LEAN_PATH)
@@ -17,7 +18,7 @@ for path in "${paths[@]}"; do
 done
 sha256sum -c replays/s0282-source.sha256
 mkdir -p "$cold/KiwiLean/S0282"
-for module in Geometry Embedding; do
+for module in Geometry Embedding Syndrome Progressions; do
   lean -j1 -DwarningAsError=true --error=hasSorry \
     -o "$cold/KiwiLean/S0282/$module.olean" "KiwiLean/S0282/$module.lean"
 done

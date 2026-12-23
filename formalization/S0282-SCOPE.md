@@ -1,6 +1,6 @@
 # S0282 formalization scope
 
-Status: 🟡 verified progression geometry, not a closure of the complete ranked row.
+Status: 🟡 verified progression geometry, deterministic syndrome obstruction, and no-carry transfer; the randomized construction and weighted asymptotics remain open.
 
 ## Checked statements
 
@@ -13,6 +13,10 @@ The proofs use mathlib’s parallelogram law directly and make no finite-dimensi
 
 `KiwiLean/S0282/Embedding.lean` formalizes the deterministic no-carry integer conversion. For base `8m+1`, it defines `embed m x = ∑ j, x j * (8m+1)^j` and shifted natural digits `x j + 4m`. On the full box `|x j| ≤ 4m`, it proves the shifted-digit `ofDigits` formula, the digit bound `x j + 4m < 8m+1`, and injectivity of `embed` using `Nat.ofDigits_inj_of_len_eq`. It also proves additivity, compatibility with doubling, reflection of a three-term equation when both sides remain in the box, and preservation in the forward direction.
 
+`KiwiLean/S0282/Syndrome.lean` defines modular syndromes, Hamming weight, `NoShortKernel`, integer Euclidean vectors, and shells. It proves that a nonzero integer with `|z| < q` remains nonzero in `ZMod q`, that modular weight is at most integer weight, and that integer weight is at most squared Euclidean norm. `eq_zero_of_shell_threeAP_of_noShortKernel` then proves the key deterministic obstruction: for adjacent same-syndrome shell points `u` and `u+h`, the kernel condition gives `2w < ‖h‖²` when `t = 2w`, contradicting the shell bound `2‖h‖² ≤ 4w` unless `h = 0`.
+
+`KiwiLean/S0282/Progressions.lean` adds the sum-box hypotheses needed by the no-carry map. `constant_of_embedded_shell_threeAP` proves that every equation `embed m x + embed m z = 2 * embed m u` between same-syndrome shell points in the sum box forces `x = u` and `u = z`. Thus the deterministic syndrome and integer-conversion portions of the progression-free construction are checked; existence of a suitable random matrix and all weighted estimates remain separate.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -21,8 +25,8 @@ From `formalization` run:
 ./replays/check-s0282.sh
 ```
 
-The script checks source hashes, compiles `Geometry.lean` and `Embedding.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints eleven axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, and `Progressions.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 21 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The lattice-sphere construction, sign-symmetry variance estimate, random syndrome matrix and kernel condition, weighted same-cell selection, thin-sumset asymptotics, and weighted pair-mass limit are not formalized. The checked geometry and embedding lemmas do not themselves construct the required sets `A` and `S`, prove their cardinalities, or establish any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
+The lattice-sphere construction, sign-symmetry variance estimate, random syndrome matrix satisfying the kernel condition, weighted same-cell selection, thin-sumset asymptotics, and weighted pair-mass limit are not formalized. The checked deterministic lemmas do not themselves construct the required sets `A` and `S`, prove their cardinalities, or establish any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
