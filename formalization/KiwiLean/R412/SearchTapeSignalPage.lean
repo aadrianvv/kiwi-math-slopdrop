@@ -64,8 +64,10 @@ theorem writeSignals_read [Fintype X] [DecidableEq X] [Fintype E] (T:Tables X I 
   let score:=writeScore M raw right D delta part
   have K (a:E×X):GoodRead (score a) (S.score a.1 a.2) := by
     have r:=radialWord_read (R a.1 a.2) (R a.1 (right a.1).1) DR
-    rw [Right] at r
-    exact goodOp .plus (goodOp .times (ampT_read de M) r) (pulseWord_read T y a.1 a.2 _ (P ..))
+    have q:GoodRead (radialWord (raw a.1 a.2) (raw a.1 (right a.1).1) D) (T.radius Dq radius a.1 a.2):=
+      ⟨r.1,r.2.trans (by unfold Tables.radius;rw [Right])⟩
+    have pq:=pulseWord_read T y a.1 a.2 (part a.1 a.2) (P a.1 a.2)
+    exact goodOp .plus (goodOp .times (ampT_read de M) q) pq
   let keys:=es ×ˢ xs;let sh:=tabKeys score keys
   let cmp:=bothKeys eqE eqX
   let read (e:E) (x:X):=firstCell cmp zeroTape (e,x) sh.1

@@ -67,7 +67,7 @@ theorem ReportDevice.dir_reads (p:ReportDevice X I E L N m n) (T:Tables X I L E 
     GoodRead (p.directionsAt M v j e x z) (T.vector M Z.D Z.raw v.point j e x z):=by
   have rad (u:E) (a:X):GoodRead (p.radAt u a) (T.radius Z.D Z.raw u a):=by
     have R:=radialWord_read (H.raw u a) (H.raw u (p.right u).1) H.D
-    rw [H.right] at R;exact R
+    exact ⟨R.1,R.2.trans (by unfold Tables.radius;rw [H.right])⟩
   cases j with
   | none=>exact vectorWord_read T M v p.face ok (H.face v ok) _ _ _ rad none e x z
   | some i=>exact (p.face.query_reads T p.rank M v ok (H.face v ok) i e false x z).2.2

@@ -72,7 +72,7 @@ structure DiskFrame.Agrees (r:DiskFrame) (S:Frame (Fin n⊕Fin z) (Fin f)) (D:Di
     (u:Fin y→Fin n⊕Fin z) (m:Fin v→Fin n⊕Fin z):Prop where
   dimensions:r.dimensions.map value=[n,z,f,y,v]
   path:∀g:Fin f,(walkAt [] r.paths g).1.map DiskName.address=(S.path g).map interpretedName
-  fee:∀g x y,(walkAt default r.prices g).1.atPair (interpretedName x) (interpretedName y)=S.fee g x y
+  fee:∀(g:Fin f) (x y:Fin n⊕Fin z),(walkAt default r.prices g).1.atPair (interpretedName x) (interpretedName y)=S.fee g x y
   source:∀a:Fin f,value (walkAt [] r.sources a).1=(D.src a).val
   target:∀a:Fin f,value (walkAt [] r.targets a).1=(D.dst a).val
   host:∀a:Fin y,(DiskName.address (walkAt (false,[]) r.hostMap a).1)=interpretedName (u a)
