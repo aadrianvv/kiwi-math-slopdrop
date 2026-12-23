@@ -824,6 +824,10 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 
 The [generic flow module](S0125-SCOPE.md) proves that the stated intersection pattern forces integral block values to be divisible by `m`, and forces values to vanish in every abelian group killed by `m`. The affine design construction, prime sequence, and explicit 62-point counterexample remain open. Run `./replays/check-s0125.sh` for the strict cold replay and axiom audit.
 
+## S0689: Gleason cyclic norms (partial factorial bound)
+
+The [factorial weighted-norm module](S0689-SCOPE.md) defines the exact finitely supported integer representations and proves `gleasonNorm x ≤ 1` for every integer `x`, using the explicit three-term factorial identity and a uniform `1 + 4/(k+1)` cost estimate. The matching lower bound, exact diameter, general admissible-sequence completion, and topological claims remain open. Run `./replays/check-s0689.sh` for the strict cold replay and axiom audit.
+
 ## R200: minimum expected IID permutation LCS (✅ full closure)
 
 The [complete finite-law development](R200-SCOPE.md) proves, for every `n ≥ 1`, that the infimum over all IID laws on permutation words satisfies `n^(1/3) ≤ F(n) ≤ 272 n^(1/3)`. It includes the exact three-permutation lower bound, an explicit restricted law for arbitrary `n`, prime selection, the `n = 1` case, and literal word-LCS/inverse-rank conversion. Run `./replays/check-r200.sh` for the strict cold replay and axiom audit.
