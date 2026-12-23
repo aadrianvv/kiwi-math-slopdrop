@@ -2,3 +2,4 @@ control d=1 (seen by construction): dist = 8.8e-04
 control d=2 (seen by construction): dist = 5.8e-04
 d=1 case 0: some test point has distance >= 0.0351 (sampled lower bound) from being seen at every grid s
 d=1 case 1: some test point has distance >= 0.2474 (sampled lower bound) from being seen at every grid s
+d=1 case 2: some test point has distance >= 0.1630 (sampled lower bound) from being seen at every grid s

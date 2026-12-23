@@ -14,7 +14,7 @@
 >
 > D_{π/2}/D_0 > (√7−1)/3, D_{π/2}/W_0 ≥ 1/√2, W_{π/2}/D_0 ≤ 1/√2, and W_{π/2}/W_0 < 1,
 >
-> with equality in either case only for the circular disc. He shows further that each of the last three bounds is the best possible, but that the first is not. He conjectures in [3] that D_{π/2}/D_0 ≥ 1/2 [the text extraction shows no radical here; not checked against the page image], but has informed us recently that a counterexample has been found by R. H. Sorgenfrey. It remains, then, to determine the greatest lower bound of the quotient D_{π/2}/D_0.
+> with equality in either case only for the circular disc. He shows further that each of the last three bounds is the best possible, but that the first is not. He conjectures in [3] that D_{π/2}/D_0 ≥ 1/2, but has informed us recently that a counterexample has been found by R. H. Sorgenfrey. It remains, then, to determine the greatest lower bound of the quotient D_{π/2}/D_0.
 >
 > Let us mention here another problem, related to those above only in that it too was proposed by Green [2]:
 >
@@ -46,18 +46,21 @@
 ## Literature search (23 December 2026)
 
 Web search (general, and restricted to hexagonmath.org and zenodo.org), OpenAlex, Crossref. No solution for n ≥ 3 found; the only K19 item found concerns the first problem
-(zenodo.org/records/25437962). Not reached: full texts of Green 1952 and Eggleston 1971 (no online copy found); zbMATH Open API (502 errors, two attempts); MathSciNet (not tried). An arXiv API query returned no output.
+(zenodo.org/records/25437962). Not reached: full texts of Green 1952 and Eggleston 1971 (no online copy found); zbMATH Open API (502 errors, two attempts); MathSciNet (not tried). An arXiv abstract query for "intersections of translates" with "convex" returned three papers on ball-bodies/spindle convexity, none on this problem (titles only read).
 hexagonmath.org's own search page was not queried.
 
 ## Route
 
-Counterexample candidates with saddle-like, ruled or fractal boundary were considered first. Each failed because intersecting over translates by a flat disc in the "saddle-up" directions
-leaves a locally convex region; taking that disc of maximal dimension gave the general proof.
+Looking for a counterexample, saddle-shaped boundaries and balls with chords (line segments) removed were analysed on paper. Both fail: intersecting over translates by a flat disc in the
+directions in which the complement curves away leaves a locally convex region. Taking that disc of maximal dimension gave the general proof.
 
 ## Check script
 
 `python check_saddle_example.py` (numpy; a few minutes; floating point, not part of the proof). Output:
 
 ```
-@@OUT@@
+global: samples 400000, in intersection 5, in predicted convex set 5, disagreements 0 (max depth 0.0e+00)
+medium: samples 200000, in intersection 728, in predicted convex set 728, disagreements 0 (max depth 0.0e+00)
+local: samples 40000, in intersection 19594, in predicted convex set 19594, disagreements 0 (max depth 0.0e+00)
+translates used: 12920  from erosion: 3482
 ```

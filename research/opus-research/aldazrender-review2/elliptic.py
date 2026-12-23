@@ -82,5 +82,7 @@ class Mode:
         t=mpc(0)
         for v,k in zip(uu,s.ks):
             w=mpc(y1,y2)**k; w=w.real if s.cls=='c' else w.imag
-            t+=v*c[k]*phi(k,2,S,s.lam,s.ze**2,eps)*w
+            if s.ze==0: f=a2m((-m2a(s.lam)*m2a(S)/4).hypgeom_0f1(acb(k+1)))
+            else: f=phi(k,2,S,s.lam,s.ze**2,eps)
+            t+=v*c[k]*f*w
         return t

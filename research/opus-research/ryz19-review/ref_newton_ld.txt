@@ -1,0 +1,11 @@
+eps=0.01 LM=9 Galerkin res 1.0e-19  max|A(h)-A(-h)|=7.11e-09  |c_LM|=4.3e-06
+eps=0.01 LM=15 Galerkin res 2.5e-19  max|A(h)-A(-h)|=7.39e-11  |c_LM|=8.6e-09
+eps=0.01 LM=21 Galerkin res 1.1e-19  max|A(h)-A(-h)|=6.64e-13  |c_LM|=4.2e-11
+eps=0.01 LM=27 Galerkin res 4.9e-20  max|A(h)-A(-h)|=3.99e-15  |c_LM|=2.3e-13
+eps=0.01 LM=33 Galerkin res 8.4e-20  max|A(h)-A(-h)|=5.17e-17  |c_LM|=1.9e-15
+eps=0.01 LM=39 Galerkin res 9.5e-20  max|A(h)-A(-h)|=4.61e-18  |c_LM|=2.5e-17
+eps=0.02 LM=17 Galerkin res 5.3e-20  max|A(h)-A(-h)|=8.68e-09  |c_LM|=4.0e-09
+eps=0.02 LM=25 Galerkin res 5.1e-20  max|A(h)-A(-h)|=1.24e-10  |c_LM|=2.4e-10
+eps=0.02 LM=33 Galerkin res 7.1e-20  max|A(h)-A(-h)|=6.04e-13  |c_LM|=5.9e-12
+eps=0.02 LM=41 Galerkin res 1.0e-19  max|A(h)-A(-h)|=3.53e-14  |c_LM|=2.3e-13
+eps=0.02 LM=49 Galerkin res 1.2e-19  max|A(h)-A(-h)|=6.57e-15  |c_LM|=1.3e-14

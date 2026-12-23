@@ -30,10 +30,24 @@ arXiv:1809.10925, Section "Maximal depth of a point". Quoted from the arXiv LaTe
 "Non-trivial" is not defined in the survey; the bound available for every measure is (i), Pi(P) >= 1/(d+1).
 The survey's definition of s-concave allows -infinity <= s, so s = -infinity is included.
 
-## Plan / main idea
+## Status: finished; see PROOF.md
 
-Write the density as g^{-(d+a)}, g convex, a = 1/|s|. Then X = Y/T where (T,Y) has density
-t^{a-1} exp(-t g(y/t)) / Gamma(d+a) on (0,oo) x R^d, and exp(-t g(y/t)) is log-concave (perspective).
-Halfspaces of R^d lift to halfspaces through the origin. a = 1 (s = -1): the lift is log-concave, so Gruenbaum's
-1/e applies at the lifted centroid. a < 1: tilt by exp(-lambda t).
-s = -infinity: "staged" constructions should show 1/(d+1) cannot be improved.
+Problem 2 answered (and Problem 1 as a by-product). Finite s <= -1: Pi(P) >= (a/e)^a/Gamma(a) >= 1/(e|s|), a=1/|s|, in every
+dimension; >= 1/e for -1 <= s <= 0 (best dimension-free constant). All s <= -1 at once, or s=-infinity: 1/(d+1) is optimal in
+every dimension.
+
+Open: exact constants for s < -1; the rate of the dimension-free constant as s -> -infinity.
+
+Leads that did not survive:
+* "Cone (Lomax) measure is extremal in each dimension" is false for large d (s=-1: its depth bound tends to 0.446, the sharp
+  dimension-free constant is 1/e, approached by simplices). See cone_measure.py / .out.
+* "c(s) can be uniform in s": false by the staged construction (PROOF.md, Section 4).
+* Using one pair of slices of the lift (chord between two slice centroids) instead of the exponential tilt loses a
+  logarithm when T is spread over many scales; the tilt argument avoids this.
+
+Literature searched: arXiv API, OpenAlex (works citing the survey, titles only), Zenodo API, general web search, web search
+restricted to hexagonmath.org. No answer found. Closest: arXiv:2507.06759 (barycenter inequality only for s > -1).
+Not reached: zbMATH Open API (502); full text of Nagy's 2025 WIREs review 10.1002/wics.70038 (HTTP 403, one attempt);
+Bobkov 2010 (not tried). Crossref title search: nothing relevant.
+
+Run: python cone_measure.py; python check_lower_bound.py 0; python staged_example.py (numpy, scipy; about 2 minutes). Outputs in *.out.
