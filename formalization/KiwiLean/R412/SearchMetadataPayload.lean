@@ -26,8 +26,8 @@ def keyTariff:=Fintype.card (ShelfKey h)+a.d+3
 def withTile (t:HostTile H (⟨a.z.2.key,scr⟩:ShelfKey h)): Payload a H scr×ℕ :=
   let core:=a.currentImage t.place scr;let hd:=a.preflightHead
   let img:Snapshot a.z.2.key a.w.Label a.w.Column t.place scr a.n:=
-    {core.1 with panel:=t.forms,sockets:=t.sockets,rulers:=t.rules}
-  (⟨t,img,hd.1,snapshot_keys a.rows a.o a.z a.w a.t a.base a.colour a.d a.caps t.place scr a.hits⟩,core.2+hd.2+6)
+    core.1.withHostCells t.forms t.sockets t.rules
+  (⟨t,img,hd.1,core.1.hostKeys (snapshot_keys a.rows a.o a.z a.w a.t a.base a.colour a.d a.caps t.place scr a.hits) t.forms t.sockets t.rules⟩,core.2+hd.2+6)
 def payloadFor : Option (Payload a H scr)×ℕ :=
   let obs:=fetchTile H (⟨a.z.2.key,scr⟩:ShelfKey h) a.keyTariff
   match obs.1 with

@@ -30,8 +30,8 @@ def payloadAtWidth (width:ℕ) (eq:width=a.d) : Option (a.Payload H scr)×ℕ :=
     let core:=snapshot a.rows a.o a.z a.w a.t a.base a.colour width cap t.place scr a.hits
     let hd:=readHeaders h a.z.2.key.level.val a.z.1.val cache.points.1 cache.labels.1
     let img:Snapshot a.z.2.key a.w.Label a.w.Column t.place scr a.n:=
-      {core.1 with panel:=t.forms,sockets:=t.sockets,rulers:=t.rules}
-    (some ⟨t,img,hd.1,by subst width;exact snapshot_keys a.rows a.o a.z a.w a.t a.base a.colour a.d a.caps t.place scr a.hits⟩,obs.2+(core.2+hd.2+6)+5)
+      core.1.withHostCells t.forms t.sockets t.rules
+    (some ⟨t,img,hd.1,by apply Snapshot.hostKeys;subst width;exact snapshot_keys a.rows a.o a.z a.w a.t a.base a.colour a.d a.caps t.place scr a.hits⟩,obs.2+(core.2+hd.2+6)+5)
 theorem payloadAtWidth_eq (width:ℕ) (eq:width=a.d):
     a.payloadAtWidth H scr width eq=a.payloadFor H scr := by subst width;rfl
 variable (host:(∃p,placementBook H a.z.2.key=some p) ∧ Nonempty a.z.2.key.Cells)
@@ -58,6 +58,22 @@ theorem put_reads (p:Placement H a.z.2.key) (hp:placementBook H a.z.2.key=some p
   have K:(a.payloadAtWidth H scr width eq).1=some v:=(congrArg Prod.fst (a.payloadAtWidth_eq H scr width eq)).trans hv
   have J:(a.payloadAtWidth H scr width eq).1.get (a.payloadAtWidth_some H scr host width eq)=v:=by simp [K]
   exact ⟨rfl,rfl,(congrArg Payload.tile J).trans vt,(congrArg Payload.head J).trans vh,J ▸ vi⟩
+theorem put_numeric [Nonempty a.z.2.key.Cells] (p:Placement H a.z.2.key) (hp:placementBook H a.z.2.key=some p):
+    let v:=(a.put H scr host width eq).1
+    v.img.col.length=a.w.numCols ∧ v.head.bits=(a.w.toCode p scr a.o List.mem_finRange).bits := by
+  let t:=freezeTile H (⟨a.z.2.key,scr⟩:ShelfKey h) p
+  let r:=a.withTile H scr t
+  have B:(a.payloadAtWidth H scr width eq).1=some r.1:=by
+    rw [a.payloadAtWidth_eq H scr width eq]
+    simp only [payloadFor,fetchTile_at H (⟨a.z.2.key,scr⟩:ShelfKey h) p hp];rfl
+  have J:(a.payloadAtWidth H scr width eq).1.get (a.payloadAtWidth_some H scr host width eq)=r.1:=by simp [B]
+  change ((a.payloadAtWidth H scr width eq).1.get _).img.col.length=_ ∧
+    ((a.payloadAtWidth H scr width eq).1.get _).head.bits=_
+  rw [J]
+  have C:=snapshot_columns a.rows a.o a.z a.w a.t a.base a.colour a.d a.caps p scr a.hits
+  exact ⟨(congrArg List.length C.2.1).trans (a.w.metadataAlphabet_spec a.z.2.key.standardPrint List.mem_finRange).1,
+    (a.preflightHead_actual p scr).2.2.2.2⟩
+#print axioms put_numeric
 theorem put_polynomial (h k:ℕ) : ∃j,∀(a:PriceCase h k) (scr:a.z.2.key.Script) (host) (w:ℕ) (eq:w=a.d),
     (a.put H scr host w eq).2≤(a.n+2)^j := by
   obtain ⟨j,J⟩:=((@payloadAllowance_growth h k).add (@growD h k)).add (VisitGrowth.const 4)

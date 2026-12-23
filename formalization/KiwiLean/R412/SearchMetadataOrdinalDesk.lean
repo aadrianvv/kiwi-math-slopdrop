@@ -30,7 +30,7 @@ theorem locate_spec [DecidableEq A] (k:ℕ) (a:A):
     (b.locate k a).1=b.equiv.symm a ∧ (b.locate k a).2≤1+b.data.length*(k+4)+3 :=
   ⟨Fin.ext (scanIdx_val ..),Nat.add_le_add_right (scanIdx_cost ..) 3⟩
 theorem fetch_val (k:ℕ) (i:b.Id): (b.fetch k i).1=b.data.get i := by
-  unfold fetch; simp only [ordinalRead_val,List.getElem?_eq_getElem i.isLt,Option.get_some]
+  unfold fetch; simp only [ordinalRead_val,List.getElem?_eq_getElem i.isLt,Option.get_some];rfl
 theorem fetch_spec [DecidableEq A] (k:ℕ) (i:b.Id):
     (b.fetch k i).1=b.equiv i ∧ (b.fetch k i).2≤(3*b.data.length+2)*(k+1)+k+3 := by
   have L:(ordinalRead b.data i.val).2≤3*b.data.length+2:=(ordinalRead_cost _ _).trans (by have q:=i.isLt;omega)

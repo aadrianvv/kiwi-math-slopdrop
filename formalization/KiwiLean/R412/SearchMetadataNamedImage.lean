@@ -22,6 +22,11 @@ structure Keys : Prop where
   points : s.points.Nodup ∧ ∀x,x∈s.points
   labels : (s.labels.bits.map Prod.fst).Nodup ∧ ∀i,i∈s.labels.bits.map Prod.fst
   axes : (s.axes.map Prod.fst).Nodup ∧ ∀e,e∈s.axes.map Prod.fst
+def withHostCells (forms:List (Fin scr.1.val×Option (b.Palette×FormBox b.Cells))) (sockets:p.SocketDeck)
+    (rules:List (b.Cells×Option (b.Nodes×b.Nodes))) := {s with panel:=forms,sockets:=sockets,rulers:=rules}
+theorem hostKeys (K:s.Keys) (forms:List (Fin scr.1.val×Option (b.Palette×FormBox b.Cells))) (sockets:p.SocketDeck)
+    (rules:List (b.Cells×Option (b.Nodes×b.Nodes))):(s.withHostCells forms sockets rules).Keys :=
+  ⟨K.label,K.column,K.cover,K.points,K.labels,K.axes⟩
 def keyAnchor (K:s.Keys) (i:I) := ((cast K.label i).2.2,s.width+3)
 def keyLabelEq (K:s.Keys) : DecidableEq I := K.label.symm ▸ (inferInstance:DecidableEq s.labelName)
 def keyedColumn (K:s.Keys) (j:s.columnName) : Fin s.col.length×ℕ := by
@@ -63,7 +68,7 @@ variable (rows:Cells n) (o:Fin n) (z:SerialCell h (Fin n))
 local notation "IMG" => (snapshot rows o z w t base tag k cap p scr hits).1
 private theorem firsts_whole {A B:Type} (l:List A) (f:A→B×ℕ) :
     (ForestMeter.wholeList f l).1.map Prod.fst=l := by
-  rw [ForestMeter.wholeList_val,List.map_map];exact List.map_id_fun
+  rw [ForestMeter.wholeList_val,List.map_map];exact congrFun List.map_id_fun l
 theorem snapshot_keys : IMG.Keys := by
   let b:=z.2.key
   have R:IMG.rank=b.rowSteps (edgeVal (rowEdge rows)) (clues o z.2) z.1.val w.tag:=

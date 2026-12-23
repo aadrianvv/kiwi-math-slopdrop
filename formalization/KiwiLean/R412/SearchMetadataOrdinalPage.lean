@@ -33,8 +33,7 @@ theorem ordinals_spec (K:s.Keys):
     (s.ordinals K).2=((4*s.labels.bits.length+1)*(s.width+1)+3)+((4*s.axes.length+1)*(s.width+1)+3)+4 := by
   exact ⟨rfl,(projectKeys_spec ..).1,(projectKeys_spec ..).1,
     by change (projectKeys _ _ _ _).2+(projectKeys _ _ _ _).2+4=_; rw [(projectKeys_spec ..).2,(projectKeys_spec ..).2]⟩
-variable (K:s.Keys)
-local notation "D" => (s.ordinals K).1
+variable (K:s.Keys) (D:OrdinalPage (b.Points (X:=Fin n)) I b.Cells)
 def ordinalAnchor (i:D.ls.Id):D.xs.Id×ℕ :=
   let a:=D.ls.fetch s.width i;let q:=s.keyAnchor K a.1;let r:=D.xs.locate s.width q.1
   (r.1,a.2+q.2+r.2+4)
@@ -50,21 +49,21 @@ def ordinalRaw (e:D.es.Id) (x:D.xs.Id):Fraction×ℕ :=
   let i:=D.es.fetch s.width e;let y:=D.xs.fetch s.width x;let r:=savedFraction s.axes s.width i.1 y.1
   (r.1,i.2+y.2+r.2+4)
 theorem ordinalAnchor_fee (i:D.ls.Id):
-    (s.ordinalAnchor K i).2≤((3*D.ls.data.length+2)*(s.width+1)+s.width+3)+(s.width+3)+
+    (s.ordinalAnchor K D i).2≤((3*D.ls.data.length+2)*(s.width+1)+s.width+3)+(s.width+3)+
       (1+D.xs.data.length*(s.width+4)+3)+4 := by
   letI:=s.keyLabelEq K
   exact Nat.add_le_add_right (Nat.add_le_add (Nat.add_le_add_right (D.ls.fetch_spec s.width i).2 _)
       (D.xs.locate_spec s.width _).2) 4
 theorem ordinalAnchor_val [DecidableEq I] (i:D.ls.Id):
-    (s.ordinalAnchor K i).1=D.xs.equiv.symm (s.keyAnchor K (D.ls.equiv i)).1 := by
+    (s.ordinalAnchor K D i).1=D.xs.equiv.symm (s.keyAnchor K (D.ls.equiv i)).1 := by
   simp only [ordinalAnchor,(D.xs.locate_spec ..).1,(D.ls.fetch_spec ..).1]
 theorem ordinal_matrix [DecidableEq I] (i:D.ls.Id) (x:D.xs.Id):
-    (s.ordinalActive K i).1=(flagRead s.labels.bits s.width (D.ls.equiv i)).1 ∧
-    (s.ordinalPoint K i x).1=(flagRead s.labels.point s.width (D.ls.equiv i,D.xs.equiv x)).1 := by
+    (s.ordinalActive K D i).1=(flagRead s.labels.bits s.width (D.ls.equiv i)).1 ∧
+    (s.ordinalPoint K D i x).1=(flagRead s.labels.point s.width (D.ls.equiv i,D.xs.equiv x)).1 := by
   simp only [ordinalActive,ordinalPoint,show s.keyLabelEq K=‹DecidableEq I› from Subsingleton.elim ..,
     (D.ls.fetch_spec ..).1,(D.xs.fetch_spec ..).1,and_self]
 theorem ordinal_raw (e:D.es.Id) (x:D.xs.Id):
-    (s.ordinalRaw K e x).1=(savedFraction s.axes s.width (D.es.equiv e) (D.xs.equiv x)).1 := by
+    (s.ordinalRaw D e x).1=(savedFraction s.axes s.width (D.es.equiv e) (D.xs.equiv x)).1 := by
   simp only [ordinalRaw,(D.es.fetch_spec ..).1,(D.xs.fetch_spec ..).1]
 #print axioms ordinals_spec
 #print axioms ordinalAnchor_val
