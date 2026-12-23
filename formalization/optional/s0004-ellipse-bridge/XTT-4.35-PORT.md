@@ -168,7 +168,7 @@ The 45 rows below are an upstream-only topological order, **not** a request to r
 |`AFEquality.PlanarInequality`|`Statements`, `Extrusion`|Fresh|
 |`AFEquality.OrdinaryInequality`|`SimpleChartInequality`, `PlanarInequality`|Fresh|
 
-Current strict artifacts: **39 fresh**, **6 inherited**. The ordinary inequality and its dedicated `#print axioms AFEquality.alexandrov_fenchel` query both passed; the output appears below. This certifies the imported AF dependency, not the Kiwi ellipse theorem. The latter requires the complete [Kiwi/iid replay](REPLAY-PLAN.md).
+Current strict artifacts: **39 fresh**, **6 inherited**. The ordinary inequality and its dedicated `#print axioms AFEquality.alexandrov_fenchel` query both passed; the output appears below. This certifies the imported AF dependency, not the Kiwi ellipse theorem. The latter requires the complete [Kiwi/iid replay](../../S0004-SCOPE.md).
 
 ### Actually audited inequality and extrusion endpoints
 
