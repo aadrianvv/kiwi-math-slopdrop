@@ -1436,6 +1436,55 @@
       "object_sha256": "65891cb6f919e85e4ed630afcb6135d35599a590a3dece11907fcbcb624e958f",
       "log_sha256": "b9322c04ca3431e2fe304fc18adc54cffc4eb5aa3a7ea71884d29e3105039813",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.originalClaims_of_cases' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchTapeExpectedAttempt",
+      "source_sha256": "8a8bc0884e5489ee1bcd5ecbdf4808bfbbef4453f312bd33f11bb26d221f45fa",
+      "object_sha256": "9e389e267a0218904f08a0d239e29d6d0059d7e9710edf4c031817c35c32ad34",
+      "log_sha256": "fc09664044519f09ad249c9d648ea665f32bf4a8f4682623c95a47951dcf2fb5",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.try_expected_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLotteryCast",
+      "source_sha256": "758ab78e85b2b680faa59cf59f7da37d9e32790247817fd13fd4002bb103c86b",
+      "object_sha256": "1fd75fb557e901a19e689037d0e015fa4fbef9dac9ee181eb0414d2c6a64dabf",
+      "log_sha256": "4c437a9139b38d6a5ff5fc2993efacaf499771b5bf23d2b53f67c524271011ca",
+      "audit": "'KiwiLean.R412.BitWork.play_align_roll' depends on axioms: [Quot.sound]\n'KiwiLean.R412.BitWork.play_align' depends on axioms: [Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLotteryEvaluation",
+      "source_sha256": "c5a55a2e0c1b1d7de932a7e2ab1a001d66dca94fe5e42188fc9602397fbb52fb",
+      "object_sha256": "41532152e8b571d7d466b0329efc3486c99478858a50009959426a3297afc149",
+      "log_sha256": "d7bc5192be2d2336a31a36ed7e4a80b0ae7b9cbbd20954196cbebc89ef4b89bf",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.paidLottery_map' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLotteryTransport",
+      "source_sha256": "9cd1ceeae0c275c6ee2ac821f46c271e2f719b71212cc451c4ed224dfbfb8099",
+      "object_sha256": "a9e0311ebd7fa20cd522b46e11ab709707dc82267cbf9a71897cb3eb79c02ac9",
+      "log_sha256": "2f92b705f4b89b61bf651b0775ac2e6b71d6c7f82d1e02a12f2f1cd789858789",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.paidLottery_transport' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSavedRoll",
+      "source_sha256": "618072e919ac96cf3b94635ac02e5260701ceb0b1ab6204f787b544af5f27a2d",
+      "object_sha256": "48c6402036ab7290901730cc33c159f59b10b6c0a8f32e54cc2ae96dafdebade",
+      "log_sha256": "81650b1732b687eb035766324e2b7db435b60bd4882ae9b19ba6db9ce4433fb6",
+      "audit": "'KiwiLean.R412.BitWork.play_saved_roll' depends on axioms: [Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataProgramLottery",
+      "source_sha256": "7aea742430d53938e95379dc7c85149ea5175908e32eaad5be56b777b680beb4",
+      "object_sha256": "c8f20347443b7d40ccfb0fc4ee424a4e47afb0e335fa1f227b5727a2c5bf8f04",
+      "log_sha256": "2dd91a268cf7992f294e6aa7e81ec0b591058a12aa7ad2e30cf39c1e8f42031d",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.page_signed_roll' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.claims_from_original_count' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataCountedCases",
+      "source_sha256": "ecc6f8f16fe160d3efd9e623009d8f3f76746f21b9c68288308e8937a4cb2336",
+      "object_sha256": "b2a3a4bf271ff02134a3ca6707ff25f8fbe66522caf18ab98de34edee4ef82cf",
+      "log_sha256": "0f1961cbb92fa1535660e05c1b46c0c9feae6cdf68ecaecc30d7684e545e542a",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.original_counted_claims' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
