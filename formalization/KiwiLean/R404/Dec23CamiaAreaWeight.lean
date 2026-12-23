@@ -20,7 +20,8 @@ theorem bare_area_of_weak_counting {I:Type*} {L:Filter I} (R:I→ℝ) (n:I→ℕ
     (weak:Tendsto (fun i=>areaClusterMeasure (R i) (w i) (S i)) L (𝓝 v)):
     Tendsto (fun i=>areaClusterMeasure (R i) (n i:ℝ≥0)⁻¹ (S i)) L (𝓝 (c⁻¹ • v)):=by
   apply ((factor.inv₀ cp.ne').smul weak).congr'
-  filter_upwards [factor.eventually_gt_const cp] with i p
+  filter_upwards [factor.eventually (Ioi_mem_nhds cp)] with i p
+  change 0<(n i:ℝ≥0)*w i at p
   have wp:w i≠0:=fun z=>by rw [z,mul_zero] at p;exact p.false
   have np:(n i:ℝ≥0)≠0:=fun z=>by rw [z,zero_mul] at p;exact p.false
   unfold areaClusterMeasure

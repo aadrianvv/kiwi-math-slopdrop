@@ -1,0 +1,11 @@
+# Optional Schoenflies connector for R404
+
+This is a source-stage adapter, not a checked 4.35.0 dependency or a claimed unconditional theorem. It targets Álvaro Begué's [Schoenflies formalization](https://github.com/alonamaloh/schoenflies-lean/tree/05a43d29cde026618777db3d4e4316204ccca237), an Apache-2.0 work. The upstream project and its copyright are not re-attributed. No upstream source is vendored in this folder. This connector does not use a placeholder axiom for the topology.
+
+The optional connector uses these published declarations on the exact same Euclidean plane:
+* `Schoenflies.arc_complement` (`Schoenflies.JordanClosed`): the complement of an ordinary Jordan arc is connected.
+* `Schoenflies.PolyAccessible.of_openSegment` and `Schoenflies.exists_simple_arc_of_polyAccessible`: two externally accessible endpoints of the trimmed arc can be joined in its open complement. This supplies a return arc whose only contacts are the endpoints.
+* `Schoenflies.IsJordanCurve.of_two_arcs` and `Schoenflies.jordan_schoenflies_of_homeomorph`: a boundary homeomorphism of the two resulting Jordan curves extends across the plane. The original boundary map sends the specified parametrization to the baseline, not just its image.
+* Native R404's `GPSArc.accessible_trim` chooses interior ends with actual straight access; `GPSArc.boundary_match` handles the two-arc parametrization. The resulting local target is a fixed rectangular chart on a subarc, not straightening an arbitrary wild endpoint by a polygonal return path.
+
+Reproduction: unpack the exact archive from codeload.github.com/alonamaloh/schoenflies-lean/tar.gz/05a43d29cde026618777db3d4e4316204ccca237; its SHA256 and every required native source SHA256 appear in `minimal-dependency-manifest.json`. The transitive closure of the three direct primary imports has 128 files, 3,958,343 bytes, on Lean 4.32.2. The Kiwi campaign uses 4.35.0. No ambient mathlib replacement or wholesale import is proposed. If porting, keep the full upstream Apache license and copyright notices with the exact selected files, document every compatibility patch against the pinned source, and strictly audit the adapter and the actual profile endpoint before marking either complete.

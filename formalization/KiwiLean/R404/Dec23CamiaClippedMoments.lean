@@ -49,21 +49,27 @@ theorem camia_critical_clipped_moment {c:ℝ} (hc:0<c)
     by_cases inside:∀i,‖y i‖<T
     · obtain ⟨a,A⟩:=camia_point_power hc lim raw mp y inj
       refine ⟨a,A.congr' ?_⟩
-      have boxes:∀ᶠ R:ℝ in atTop,∀i,‖roundedCoordinates R (y i)‖<T:=eventually_all.mpr fun i=>(tendsto_roundedCoordinates (y i)).norm.eventually_lt_const (inside i)
+      have boxes:∀ᶠ R:ℝ in atTop,∀i,‖roundedCoordinates R (y i)‖<T:=eventually_all.mpr fun i=>(tendsto_roundedCoordinates (y i)).norm.eventually (Iio_mem_nhds (inside i))
       filter_upwards [eventually_gt_atTop (0:ℝ),boxes] with R rp b
-      exact (by rw [wholePlaneJointStep,latticeTupleStep_eq_floor rp,if_pos (fun i=>(grid_site_box rp T _).mpr (b i).le)])
+      rw [wholePlaneJointStep,latticeTupleStep_eq_floor rp,ite_eq_left (fun i=>(grid_site_box rp T _).mpr (b i).le)]
+      rfl
     · obtain ⟨i,out⟩:=not_forall.mp inside
       have far:T<‖y i‖:=lt_of_le_of_ne (le_of_not_gt out) (face i).symm
       refine ⟨0,tendsto_const_nhds.congr' ?_⟩
-      filter_upwards [eventually_gt_atTop (0:ℝ),(tendsto_roundedCoordinates (y i)).norm.eventually_gt_const far] with R rp r
-      rw [wholePlaneJointStep,latticeTupleStep_eq_floor rp,if_neg (fun win=>r.not_ge ((grid_site_box rp T _).mp (win i)))]
+      filter_upwards [eventually_gt_atTop (0:ℝ),(tendsto_roundedCoordinates (y i)).norm.eventually (Ioi_mem_nhds far)] with R rp r
+      change T<‖roundedCoordinates R (y i)‖ at r
+      rw [wholePlaneJointStep,latticeTupleStep_eq_floor rp,ite_eq_right (fun win=>r.not_ge ((grid_site_box rp T _).mp (win i)))]
   let f: (Fin m→ℝ×ℝ)→ℝ := fun y=>if h:ys y then h.choose else 0
   have ev:∀ᵐ y:Fin m→ℝ×ℝ ∂volume,Tendsto (fun R:ℝ=>wholePlaneJointStep critical R K m y) atTop (𝓝 (f y)):=
-    ae.mono fun y h=>by simpa only [f,dif_pos h] using h.choose_spec
+    ae.mono fun y h=>by simpa only [f,dite_eq_left h] using h.choose_spec
   have dom:∀ᶠ R:ℝ in atTop,∀ᵐ y:Fin m→ℝ×ℝ ∂volume,‖wholePlaneJointStep critical R K m y‖≤continuumNeighborMajorant B (wholePlaneMajorantConst U) y:=by
     filter_upwards [eventually_ge_atTop (1:ℝ)] with R R1
     filter_upwards [ae_anchoredCoordinates_injective m] with y iy
-    rw [Real.norm_eq_abs,abs_of_nonneg (latticeTupleStep_nonneg _ _ _ _ (fun _=>mul_nonneg (Real.rpow_nonneg (by linarith:0≤R) _) measureReal_nonneg) y)]
+    have nn:0≤wholePlaneJointStep critical R K m y:=by
+      apply latticeTupleStep_nonneg
+      intro x
+      exact mul_nonneg (Real.rpow_nonneg (by linarith:0≤R) _) measureReal_nonneg
+    rw [Real.norm_eq_abs,abs_of_nonneg nn]
     exact wholePlaneJointStep_le_majorant critical R1 mp ineq up.le (fun n h _=>(arm n h).2) iy
   have step:∀ᶠ R:ℝ in atTop,AEStronglyMeasurable (wholePlaneJointStep critical R K m) volume:=
     Eventually.of_forall fun _=>(measurable_latticeTupleStep ..).aestronglyMeasurable

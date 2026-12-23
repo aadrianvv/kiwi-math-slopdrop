@@ -35,7 +35,7 @@ theorem camiaWeightedRaw_finite {R:ℝ} (rp:0<R) (K:ℝ):IsFiniteMeasure (camiaW
 def camiaWeightedLaw (R K:ℝ):FiniteMeasure ℝ:=if h:0<R then ⟨camiaWeightedRaw R K,camiaWeightedRaw_finite h K⟩ else 0
 
 theorem camiaWeightedLaw_eq {R:ℝ} (rp:0<R) (K:ℝ):(camiaWeightedLaw R K:Measure ℝ)=camiaWeightedRaw R K:=by
-  rw [camiaWeightedLaw,dif_pos rp];rfl
+  rw [camiaWeightedLaw,dite_eq_left rp];rfl
 
 theorem camiaWeighted_integral {R:ℝ} (rp:0<R) (K:ℝ) (f:ℝ→ℝ) (hf:Measurable f):
     (∫v,f v ∂(camiaWeightedLaw R K:Measure ℝ))=R^armExponent*∫ω,clippedSiteVolume R K ω*f (clippedSiteVolume R K ω) ∂siteLaw critical:=by

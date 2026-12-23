@@ -126,7 +126,7 @@ theorem wholePlaneJointStep_le_majorant (p : Set.Icc (0 : ℝ) 1) {R K : ℝ}
     have H := mul_le_mul_of_nonneg_left h hV
     unfold wholePlaneMajorantConst
     convert H using 1 <;> ring
-  rw [wholePlaneJointStep,latticeTupleStep_eq_floor hRp,if_pos hb,continuumNeighborMajorant,indicator_of_mem hBmem]
+  rw [wholePlaneJointStep,latticeTupleStep_eq_floor hRp,ite_eq_left hb,continuumNeighborMajorant,indicator_of_mem hBmem]
   change R^(armExponent*((m+1:ℕ):ℝ))*(siteLaw p).real (jointOrigin u) ≤ _
   calc
     _ ≤ R^(armExponent*((m+1:ℕ):ℝ))*((volumeArmConstant A)^(m+1)*
