@@ -58,7 +58,7 @@ So the bound is e^{O_A(K)}, with **no factorial left**. The degree n enters only
 
 - **Author's scripts.** `verify_exact.py` rerun: `ALL EXACT CHECKS PASSED`. It tests algebra only (Lemma 1, Lemma 2, Φ/Θ, Lemma 8, elliptic coordinates) and none of the estimates. `verify_numeric.py`: see the end of this section.
 - **Exact polynomial solutions** (`t2_poly.py`, linear algebra). Example, q = x²−y in ℝ³, f = xt²: h = xt² − x³/3 + xy/3. Also q = x₁²+2x₂²−y in ℝ⁴.
-- **Contour solution against polynomial solution, parabola × line** (`t3_parabola_line.py`, my own quadrature). Six monomials: the trace is reproduced to about 20 digits, and the values do not change between C₁=2 and 3. **G is not the polynomial solution.** Example, data ξ² at (ξ,r)=(0.7,0.3): G = 0.0638249, polynomial 1.4. The difference vanishes on the wall. It equals the sum of residues at the Dirichlet resonances λ = −((m+½)π)², computed independently as −1.3361750916378 (`t4_growth_G.py`). So it is a nonzero entire harmonic function vanishing on the quadric. This agrees with the write-up, which claims no uniqueness, though it does not mention the point.
+- **Contour solution against polynomial solution, parabola × line** (`t3_parabola_line.py`, `t3b_compare.py`, my own quadrature). Six monomials: the trace is reproduced to about 20 digits, and the values do not change between C₁=2 and 3. **G is not the polynomial solution.** Example, data ξ² at (ξ,r)=(0.7,0.3): G = 0.0638249, polynomial 1.4. The difference vanishes on the wall. It equals the sum of residues at the Dirichlet resonances λ = −((m+½)π)², computed independently as −1.3361750916378 (`t4_growth_G.py`). So it is a nonzero entire harmonic function vanishing on the quadric. This agrees with the write-up, which claims no uniqueness, though it does not mention the point.
 - **Planar parabola and slab.** For κ=0, p=1 the integrand is cosh(√λ r)cos(√λ ξ)/cosh√λ, which is exactly the strip solution under the squaring map. The polynomial solution is cos(rD)sec(D)ξ^{2k}.
 - **Growth experiment.** Polynomial solutions grow **factorially**; the contour solutions stay geometric.
 
@@ -98,4 +98,4 @@ So the bound is e^{O_A(K)}, with **no factorial left**. The degree n enters only
 
 ## 8. Files
 
-Run with the swarm venv python: `t1_lemma2.py`, `t2_poly.py`, `t3_parabola_line.py` (exact, seconds), `t4_growth_G.py` (4 min), `t5_p2_line.py` (about 20 min on a loaded machine), `t6_transverse.py` (under 2 min), `t7_growth_flat.py` (under 9 min). The comparison of G for six monomials calls `G()` and `poly()` from `t3_parabola_line.py`.
+Run with the swarm venv python: `t1_lemma2.py`, `t2_poly.py`, `t3_parabola_line.py` (exact, seconds), `t4_growth_G.py` (4 min), `t5_p2_line.py` (about 20 min on a loaded machine), `t6_transverse.py` (under 2 min), `t7_growth_flat.py` (under 9 min). `t3b_compare.py` compares G with the polynomial solution for six monomials (about 10 min).

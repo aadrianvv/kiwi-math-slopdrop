@@ -1,0 +1,9 @@
+crossing theta*(a), N=30 and 38:
+ n 4 a 12 theta*=0.5781 0.5781 theta* a^2 = 83.2
+ n 4 a 16 theta*=0.2864 0.2864 theta* a^2 = 73.3
+ n 4 a 24 theta*=0.1138 0.1153 theta* a^2 = 66.4
+ n 4 a 32 theta*=0.0519 0.0625 theta* a^2 = 64.0
+ n 5 a 12 theta*=0.5793 0.5793 theta* a^2 = 83.4
+ n 5 a 16 theta*=0.2891 0.2892 theta* a^2 = 74.0
+ n 5 a 24 theta*=0.1163 0.1169 theta* a^2 = 67.3
+ n 5 a 32 theta*=0.1179 0.0604 theta* a^2 = 61.9

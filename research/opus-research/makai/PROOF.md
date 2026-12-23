@@ -142,3 +142,34 @@ Searched the web, arXiv, Crossref, OpenAlex, zbMATH Open, DataCite/Zenodo and he
 Found only: Conjecture III on whole affine flats settled by a quotient argument (Zenodo 10.5281/zenodo.25037004), which states explicitly that compact simplices are a
 different problem; and Naszódi–Szilágyi–Weiner, *Higher rank antipodality* (arXiv:2307.16857), a different notion. No earlier solution of the
 k-simplex conjecture was found.
+
+---
+
+## Remarks added after the review
+
+An independent AI referee found **no mathematical gap** ([report](../makai-review/REPORT.md)): the certificate, the
+product step and the general statement are correct. Its own exact program (`../makai-review/check.py`, which parses this
+file) confirms all 21 functionals and 147 printed values, the 17 triangles (non-degenerate, distinct, spanning ℝ⁶) and
+all 136 pairs at all 51 vertices; an exact rational linear program that does not use the printed functionals finds a
+witness for every pair; and changing one coefficient by 1 makes the check fail. The coordinating session verified the
+table with a third script. This is not human peer review.
+
+1. **Which conjecture is refuted.** The conjecture is printed for the non-strict notion (k-antipodal), and that is the
+   one refuted here. That notion is not degenerate: choosing one point in each simplex gives at most 2^d simplices by
+   Danzer–Grünbaum. **The strictly antipodal version is not disproved.** The seven-set family of Section 1 is strictly
+   antipodal, but the 17 triangles are not: for the referee's triangles 120 of the 136 pairs have no strict witness,
+   and a sketch (not a proof) suggests that no first-order perturbation repairs this.
+2. **Source not opened.** The 1993 paper could not be opened by the referee (renyi.hu refuses automated access), so the
+   quotation of p. 187 above is unconfirmed by the referee. It agrees in content with arXiv:2103.13182, pp. 8–9, and
+   with Question 1 of the 2013 collection, both of which were read. A person should compare the quotation.
+3. **Affine span.** The 2021 text adds the condition that the simplices affinely span ℝ^d. Section 0 omits it; it holds
+   for the 17 triangles and is preserved by products.
+4. **Deleted citation.** The Zenodo record 10.5281/zenodo.25037004 cited above for the affine-flat statement
+   (Conjecture III of arXiv:2103.13182) has been deleted by Zenodo (tombstone of 18 December 2026). The statement is
+   not used in the proof; a short proof of it by a quotient argument is in Section 4 of the referee's report.
+5. **Segments in ℝ³.** For k = 1, d = 3 cite Theorem 4.1 of arXiv:2103.13182: at most 4 antipodal and at most 3
+   strictly antipodal segments.
+6. **Consistency.** No conflict with Danzer–Grünbaum, with k = d−1, k = d−2, (k,d) = (1,3), or with Makai–Martini's
+   separate conjecture on families of arbitrarily large sets.
+7. **Priority.** No earlier counterexample or proof for k ≥ 2 was found (arXiv, OpenAlex, Crossref, zbMATH Open,
+   DataCite, Zenodo, web). MathSciNet and Google Scholar were not tried.

@@ -22,6 +22,8 @@ class Seg:    # gauge segment of the repair: gauge=(1-sig)*gauge(K_0)+sig*gauge(
         q1=-(r*d1+zt)/rho**3*J; q2=-d2*rho**3/D**3-q; return w,q,q1,q2
     def r(s,z):
         z=np.asarray(z,float); near=np.where(z<7,z,0.); u=s.r0(near); v=s.A.r(z); return tuple(np.where(z<7,p,q) for p,q in zip(u,v))   # g~e^{-49} beyond 7
+    def zmax(s,sg):     # height where r=sg*z, read off in polar form
+        e=np.array([1/sg]); w,q0,_,_=s.pol(s.A,e); _,q1,_,_=s.pol(s.B,e); return (s.a*np.sin(w)/((1-s.sig)*q0+s.sig*q1))[0]
     def r0(s,z):
         # find eta with profile height z
         z=np.asarray(z,float)
@@ -40,7 +42,7 @@ def full(n,P,m,N,b,q=16,nz=None):
     a=P.a; zz=colloc(nz or N,b); al,wt=nodes(max(a,8),0,q); M=[]
     for z0 in zz:
         st=np.sqrt((1-z0)/z0); sg=st/a                      # sigma~ and sigma
-        f=lambda z:P.r(np.array([z]))[0][0]-sg*z; zm=brentq(f,0,a*(1-1e-16),xtol=1e-14*a,rtol=1e-15)
+        f=lambda z:P.r(np.array([z]))[0][0]-sg*z; zm=P.zmax(sg) if hasattr(P,'zmax') else brentq(f,0,a*(1-1e-16),xtol=1e-14*a,rtol=1e-15)
         z=zm*np.sin(al); r,r1,r2=P.r(z); R2=np.maximum(r*r-sg*sg*z*z,1e-300); RRz=r*r1-sg*sg*z
         s2=1+sg*sg; Q=R2+RRz**2/s2; num=sg*sg*(r-z*r1)**2-r*r2*R2   # -R^3 R_zz
         ker=r*R2**((n-4)/2)*np.sqrt(s2)*num/(s2*Q**1.5)*Q**(-(n-3)/2)*Pm(n,m,sg*z/r)*(r-z*r1)

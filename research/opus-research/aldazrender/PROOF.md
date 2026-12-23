@@ -304,3 +304,33 @@ This completes the proof of the Theorem.
 ## Literature search (22 December 2026)
 
 Searched: web (three queries), arXiv API (author Render; "entire data" with Dirichlet), OpenAlex, Crossref, Zenodo, zbMATH Open (seven title-word queries; several zbMATH queries returned "not found" and one OpenAlex and Crossref query failed or was rate limited), hexagonmath.org search (four queries). OpenAlex citing lists: none for arXiv:2404.16735, two for arXiv:2209.03134, six for arXiv:1602.02837. No solution without order restriction was found for paraboloids of dimension at least three, for ellipsoidal cylinders, or for paraboloids with flat directions. Citing papers were seen by title only (for example Gardiner–Render, *Harmonic extension through cylindrical and conical surfaces*, 2024). An empty result is weak evidence.
+
+---
+
+## Remarks added after the review
+
+An independent AI referee rederived every item by hand and found **no gap**; it judges the theorem correct in every
+case ([report](../aldazrender-review/REPORT.md)). This is one reader's hand check plus floating-point tests, not a
+formal verification and not human peer review.
+
+1. **Constants.** In Proposition 4 the coercivity constant C₀ does not depend on the weight S, and in Lemma 5 the loss
+   in the weight does not depend on the starting exponent; both facts are used and should be stated.
+2. **Lemma 7** is applied only at wall points, where the integrand is entire in λ; its growth hypothesis holds there.
+3. **Decisive bound (Proposition 9), recounted by the referee.** With K = n+2k+κ+p+1, Λ = C₁K², j = k+2e: the moment
+   bound is 8^j K^{2k+2e+κ}, the ζ-circle gives K^{−(κ−2e)}, the λ-contour gives Λ^{−j}e^{O(K)}; all powers of K
+   cancel, leaving C_A^{n+2k+κ+1} with no factorial. The contours do not depend on the ball, so one series works on
+   all of ℂ^d.
+4. **The solution is not the polynomial one.** For polynomial data the contour solution G differs from the polynomial
+   harmonic solution by a nonzero entire harmonic function vanishing on the quadric (for data ξ² on parabola × line
+   in ℝ³: 0.0638 against 1.4 at one point; the difference was matched to a residue sum over the Dirichlet
+   resonances). This matters: the polynomial solutions grow factorially (for data ξ^N, |h|^{1/N} is 2.8, 4.7, 6.6,
+   12.2 at N = 8, 16, 24, 48), so summing them fails for general entire data, while the contour solutions stay at
+   1.05–1.19 for N = 8–24. No uniqueness is claimed.
+5. **Wording.** In §1, "scaling" means only that q is divided by a constant. The normal forms use rotations and
+   translations only, so the Laplacian is unchanged.
+6. **Outside input.** Only Theorem 3 of the source (used in case C) is taken without proof; it was not rechecked.
+7. **Priority.** Nothing found in arXiv, OpenAlex, Crossref, zbMATH, Zenodo or web searches; weak evidence. Gardiner
+   and Render treat circular cylinders (extension of harmonic functions vanishing there); their 2018 survey, seen in
+   abstract only, cites entire solutions only for order below 1 and treats ellipsoidal cylinders as a conjecture.
+8. **Literature search of the author.** The author's list mentions four queries to hexagonmath.org's search page; this
+   project's rules were changed afterwards to exclude automated queries there, and the referee made none.
