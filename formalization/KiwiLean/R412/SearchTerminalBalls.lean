@@ -106,6 +106,12 @@ def terminalVerifyBalls (d : Fin n→Fin n→Fraction×ℕ) (w : Fin n→Fractio
     (r B : Fraction) : Bool×ℕ :=
   everyQ (fun c=>everyQ (terminalBallJudge d w r B c) (List.finRange n)) (List.finRange n)
 
+private theorem verifyBalls_def {X : Type*} [Fintype X] (d : X→X→ℚ) (w : X→ℚ) (r B : ℚ) :
+    Perturbation.Exact.verifyBalls d w r B=true ↔
+      ∀ c y : X, let t:=max r (d y c); r*(∑ x with d x c≤t,w x)≤t*B := by
+  unfold Perturbation.Exact.verifyBalls
+  exact decide_eq_true_iff
+
 theorem terminalVerifyBalls_read (d : Fin n→Fin n→Fraction×ℕ) (w : Fin n→Fraction×ℕ)
     {r B : Fraction}
     (hd : ∀ x y,CertifiedTape (d x y).1) (hw : ∀ x,CertifiedTape (w x).1)
@@ -114,8 +120,7 @@ theorem terminalVerifyBalls_read (d : Fin n→Fin n→Fraction×ℕ) (w : Fin n�
       (fun x y=>(d x y).1.read) (fun x=>(w x).1.read) r.read B.read := by
   have H : Perturbation.Exact.verifyBalls (fun x y=>(d x y).1.read) (fun x=>(w x).1.read) r.read B.read=true ↔
       ∀ c y : Fin n, let t:=max r.read (d y c).1.read; r.read*(∑ x with (d x c).1.read≤t,(w x).1.read)≤t*B.read := by
-    unfold Perturbation.Exact.verifyBalls
-    exact @decide_eq_true_iff _ _
+    exact verifyBalls_def (fun x y=>(d x y).1.read) (fun x=>(w x).1.read) r.read B.read
   apply Bool.eq_iff_iff.mpr
   rw [H,terminalVerifyBalls,everyQ_true]
   simp only [everyQ_true,List.mem_finRange,true_implies,terminalBallJudge_read d w _ _ hd hw hr hB]
