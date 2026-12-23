@@ -47,10 +47,10 @@ def release {α:Type} (offer:Guarded (α×Fraction)×ℕ) (build:Unit→DiskFram
   | some (some p)=>let r:=build ();(some (some (r.1,p.2)),offer.2+r.2+4)
 
 theorem release_fee {α:Type} (offer:Guarded (α×Fraction)×ℕ) (build:Unit→DiskFrame×ℕ):
-    (release offer build).2≤offer.2+(build ()).2+4:=by unfold release;split <;>omega
+    (release offer build).2≤offer.2+(build ()).2+4:=by unfold release;split <;>dsimp only <;>omega
 
 theorem release_read {α β:Type} (offer:Guarded (α×Fraction)×ℕ) (build:Unit→DiskFrame×ℕ)
-    (readA:α→β) (readDisk:DiskFrame→β) (ok:∀a q,offer.1=some (some (a,q))→readDisk (build ()).1=readA a):
+    (readA:α→β) (readDisk:DiskFrame→β) (ok:∀a q,offer.1=some (some (a,q))→ readDisk (build ()).1=readA a):
     (release offer build).1.map (Option.map (fun p=>(readDisk p.1,p.2.read)))=
       offer.1.map (Option.map (fun p=>(readA p.1,p.2.read))) := by
   rcases H:offer.1 with _|(_|⟨a,q⟩)

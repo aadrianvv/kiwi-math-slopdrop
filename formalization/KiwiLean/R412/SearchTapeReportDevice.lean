@@ -1,3 +1,4 @@
+import KiwiLean.R412.SearchTapeReportStore
 import KiwiLean.R412.SearchTapeSignalBankCost
 import KiwiLean.R412.SearchTapeFaceInterface
 import KiwiLean.R412.SearchTapeStageMemory
@@ -29,10 +30,6 @@ structure ReportDevice (X I E L:Type) (N m:ℕ) (n:E→ℕ) where
   delta:QRead
   key:ℕ
 
-structure ReportStore (X E:Type) where
-  distances:List ((X×X)×Fraction)
-  signal:SignalPage X E
-
 def ReportDevice.radAt (p:ReportDevice X I E L N m n) (e:E) (x:X):QRead:=
   let z:=p.right e;let q:=radialWord (p.raw e x) (p.raw e z.1) p.D
   (q.1,z.2+q.2+4)
@@ -45,8 +42,6 @@ def ReportDevice.reportSheet (p:ReportDevice X I E L N m n) (M l:ℕ) (y:TapeRow
   let a:=writeSignals M l p.xs p.es p.edge p.eq p.raw p.right p.D p.delta p.face.bound
     (fun e x j u=>p.face.paidPart p.rank M y j e u x)
   ((⟨d.1,a.1⟩:ReportStore X E),d.2+a.2+4)
-def ReportStore.distance (p:ReportStore X E) (eq:X→X→Bool×ℕ):=pageRead eq p.distances
-
 variable [Fintype X] [DecidableEq X] [Fintype E]
 structure ReportDevice.Models (p:ReportDevice X I E L N m n) (T:Tables X I L E N m n) (Z:Menu X I E A):Prop where
   face:∀y:TapeRow m,y.ok→p.face.Reads T y
@@ -71,11 +66,6 @@ theorem ReportDevice.dir_reads (p:ReportDevice X I E L N m n) (T:Tables X I L E 
   cases j with
   | none=>exact vectorWord_read T M v p.face ok (H.face v ok) _ _ _ rad none e x z
   | some i=>exact (p.face.query_reads T p.rank M v ok (H.face v ok) i e false x z).2.2
-
-structure ReportStore.Reads (p:ReportStore X E) (eq:X→X→Bool×ℕ) (edge:E→E→Bool×ℕ)
-    (s:Report X E M m):Prop where
-  dist:∀x y,CertifiedTape (p.distance eq x y).1 ∧ (p.distance eq x y).1.read=s.d x y
-  signal:p.signal.Reads edge eq s.S
 
 theorem ReportDevice.build_reads (p:ReportDevice X I E L N m n) (T:Tables X I L E N m n)
     (Z:Menu X I E A) (H:p.Models T Z) (M l:ℕ) (hm:0<M) (v:TapeRow m) (ok:v.ok) (s:TapeStage X M)
