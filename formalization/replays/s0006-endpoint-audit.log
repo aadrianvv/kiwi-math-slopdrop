@@ -1,0 +1,20 @@
+Lean 4.35.0; warningAsError=true; --error=hasSorry; combined scope audit
+Wed Dec 23 00:58:35 UTC 2026
+6c99a908fcad19059fa22e2c42ba51b5d1220e6f73ac84f31dd02b79a23b1c8b  KiwiLean/S0006/ScopeAudit.lean
+'KiwiLean.S0006.standard_euclidean_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0006.fixed_euclidean_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0006.proportional_euclidean_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0006.crossover_relative_distance_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0006.crossover_distance_vanishing_codimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0006.crossover_distance_fixed_codimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0006.crossover_probability_proportional_first_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.S0006.crossover_probability_sublinear_codim_first_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.S0006.crossover_probability_fixed_codim_first_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.S0006.quarticM_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

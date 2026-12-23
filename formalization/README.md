@@ -795,3 +795,7 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 ## S0001: Aldous’s nonreversible meeting-time conjecture
 
 [Complete signed-generator theorem](KiwiLean/S0001/MeetingFinal.lean) verifies the stronger bound M ≤ 40(n−1)H and the original 160 bound; [cycle sharpness](KiwiLean/S0001/CutCycle.lean) verifies the known sharp order. See [scope and replay](S0001-SCOPE.md).
+
+## S0006: Rademacher–Vempala random-section convexity
+
+[All four manuscript scopes](S0006-SCOPE.md) are verified: the two-plane and affine counterexample, the fixed-dimensional obstruction, the proportional-dimensional theorem, and the exact crossover probability and distance limits. See the [strict replay script](replays/check-s0006.sh).

@@ -67,7 +67,7 @@ The following entries have a different primary field.
 | # | Result | ID | Status | Rev. | Primary MSC | Secondary MSC | Classification |
 |---:|:---|:---:|:---:|:---:|:---:|:---|:---:|
 | **13.** | [Translinearity implies bounded merge-width](../../results/graphs-and-algorithms/r399-translinear-merge-width/PROOF.md) | R399 | ✅ | [✓](../../review/reports/r399.md#5-prior-work) | 05C | 03C 68Q | assigned |
-| **27.** | [Rademacher–Vempala random-section convexity conjecture](../../results/discrete-geometry-and-tilings/s0006-rademacher-vempala-sections/PROOF.md) | S0006 | ⬜ | [✓](../../review/reports/s0006.md#5-prior-work) | 52A30 | 68Q25 60D05 | assigned |
+| **27.** | [Rademacher–Vempala random-section convexity conjecture](../../results/discrete-geometry-and-tilings/s0006-rademacher-vempala-sections/PROOF.md) | S0006 | ✅ | [✓](../../review/reports/s0006.md#5-prior-work) | 52A30 | 68Q25 60D05 | assigned |
 | **64.** | [A categorical Seese-type MSO dichotomy](../../projects/monadic-nip-orbits/MSO.md) | P25d | ⬜ | [✓](../../review/reports/r475.md#5-prior-work) | 03C | 03B 68Q | assigned |
 | **65.** | [All first-order reducts of generic finite interleaving families](../../results/graphs-and-algorithms/s0043-generic-interleaving-csp/PROOF.md) | P34a | ⬜ | [✓](../../review/reports/s0043.md#5-prior-work) | 03C | 68Q 06A | assigned |
 | **78.** | [Optimal alphabet order for synchronization strings](../../results/algebra-and-coding/r209-synchronization-string-alphabet/PROOF.md) | R209 | 🟡 | [✓](../../review/reports/r209.md#5-prior-work) | 94B | 68W | assigned |

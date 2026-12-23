@@ -173,7 +173,7 @@ The following entries have a different primary field.
 | # | Result | ID | Status | Rev. | Primary MSC | Secondary MSC | Classification |
 |---:|:---|:---:|:---:|:---:|:---:|:---|:---:|
 | **15.** | [Dembo’s Brownian continuum cover-time law](../../results/analysis-probability-and-optimization/s0003-dembo-brownian-cover/PROOF.md) | S0003 | ⬜ | [✓](../../review/reports/s0003.md#5-prior-work) | 60J65 | 60D05 60F05 | assigned |
-| **27.** | [Rademacher–Vempala random-section convexity conjecture](../../results/discrete-geometry-and-tilings/s0006-rademacher-vempala-sections/PROOF.md) | S0006 | ⬜ | [✓](../../review/reports/s0006.md#5-prior-work) | 52A30 | 68Q25 60D05 | assigned |
+| **27.** | [Rademacher–Vempala random-section convexity conjecture](../../results/discrete-geometry-and-tilings/s0006-rademacher-vempala-sections/PROOF.md) | S0006 | ✅ | [✓](../../review/reports/s0006.md#5-prior-work) | 52A30 | 68Q25 60D05 | assigned |
 | **44.** | [Infinite-time Wiener-sausage intersection](../../results/analysis-probability-and-optimization/s0010-infinite-wiener-intersection/PROOF.md) | S0010 | ⬜ | [✓](../../review/reports/s0010.md#5-prior-work) | 60F10 | 60J65 60D05 | assigned |
 | **56.** | [The classical covering product can be superexponentially small](../../results/discrete-geometry-and-tilings/r195-classical-covering-product/PROOF.md) | R195 | ⬜ | [✓](../../review/reports/r195.md#5-prior-work) | 11H | 52C 60D | assigned |
 | **142.** | [Götz–Rybarski rigidity without smoothness on Alexandrov surfaces](../../results/discrete-geometry-and-tilings/s0065-gotz-rybarski-nonsmooth-rigidity/PROOF.md) | S0065 | ⬜ | [✓](../../review/reports/s0065.md#5-prior-work) | 53C45 | 53C22 53C65 | assigned |

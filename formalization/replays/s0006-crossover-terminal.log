@@ -1,0 +1,21 @@
+start 00:56:54
+562111607c7e0c30fa6ef2f5968259fbebd51a6d47a716b47c0e80f9b8c8a7cd  KiwiLean/S0006/CrossoverProbabilityExact.lean
+'KiwiLean.S0006.section_limit_diverging_codim_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0006.section_limit_diverging_codim_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0006.section_limit_fixed_codim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0006.crossover_probability_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0006.crossover_probability_sublinear_codim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0006.crossover_probability_fixed_codim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0006.quarticM_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0006.sectionConvProbability_eq_standard_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0006.sectionConvProbability_eq_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0006.crossover_probability_proportional_first_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.S0006.crossover_probability_sublinear_codim_first_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.S0006.crossover_probability_fixed_codim_first_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit=0 00:57:49

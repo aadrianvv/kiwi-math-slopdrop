@@ -1,0 +1,46 @@
+START 2026-12-23T00:52:21.069450+00:00 proportional endpoint only, 37 modules; receipt=/tmp/kiwi-lean-dec22/s0006-proportional-independent-nohdoqvm
+LEAN_PATH=/tmp/kiwi-lean-dec22/cold-s0006:/workspace/scratch/4923cf3887ac/lean-smoke-v4.35.0/mathlib/.lake/build/lib/lean:/workspace/scratch/4923cf3887ac/lean-smoke-v4.35.0/mathlib/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/4923cf3887ac/lean-smoke-v4.35.0/mathlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/4923cf3887ac/lean-smoke-v4.35.0/mathlib/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/4923cf3887ac/lean-smoke-v4.35.0/mathlib/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/4923cf3887ac/lean-smoke-v4.35.0/mathlib/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/4923cf3887ac/lean-smoke-v4.35.0/mathlib/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/4923cf3887ac/lean-smoke-v4.35.0/mathlib/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/4923cf3887ac/lean-smoke-v4.35.0/mathlib/.lake/packages/proofwidgets/.lake/build/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+REUSE isolated KiwiLean/S0006/Peaks.lean sha256=cd1e1e0bae3f26e928d2654a76f6cc38be1863db7cc793bd742e5a713332508d
+REUSE isolated KiwiLean/S0006/SliceBounds.lean sha256=c0a055ed6da92c715fa7138c508f7335d709d919ed858f58a0460cad9687eedd
+REUSE isolated KiwiLean/S0006/Distance.lean sha256=baddd2dcf775bdc3d8e46facdfdb10d841af2718e939fbeb4a6f3e465ead7292
+REUSE isolated KiwiLean/S0006/BodyVolume.lean sha256=42eccfa4dc98de70990c3b5a896425efd6cfd1896d7d8c0df1897f78009430ce
+REUSE isolated KiwiLean/S0006/Gauge.lean sha256=1f8990ebeccc6331d39066c407c90c783b8b75184ef244aa667b9efddef51317
+REUSE isolated KiwiLean/S0006/Gram.lean sha256=051cbb1ed5166be7d35e056070e1412064c30a9b24a2ebbe97b18c6ae3a1727b
+REUSE isolated KiwiLean/S0006/Sections.lean sha256=ff24d5ab177f59799a94d2985d62ed6e411a1497d3051b6e2251393cd708f324
+REUSE isolated KiwiLean/S0006/Angle.lean sha256=b0c8c312aed6ee52e785e43357b78a525ad2640ad5ee4ec78980767bd0ceb693
+REUSE isolated KiwiLean/S0006/Sampling.lean sha256=2e644b9cd0fc6af203af140bac9ac418a3c6a50939de94457c813bd07730ab4b
+REUSE isolated KiwiLean/S0006/BandMass.lean sha256=f5ecac0ca7711c78fe53dbffa80e317ae5dd334ac4fca26668bed2eb141a7957
+REUSE isolated KiwiLean/S0006/Coordinates.lean sha256=083a3f4002fbb3ba59bc62858965d529570b140f1860ca59c84c05b3c8e5ea05
+REUSE isolated KiwiLean/S0006/PlaneProb.lean sha256=d26d34ef4a3e74a35eac107c3b6b4233eca5fbf63c773f7ef8c09e5b6f076d87
+REUSE isolated KiwiLean/S0006/Exponential.lean sha256=d95f266cddc0b337a0faf2b93f6084b616d0c3ea635bdb85f2fd48eb5ce78137
+REUSE isolated KiwiLean/S0006/ProbabilityEndpoint.lean sha256=2a073b3d59e573eeb226d06e9c1329fdd4780924067ca65590ee85bb13288120
+REUSE isolated KiwiLean/S0006/AnalyticBoundary.lean sha256=e82874c4b70de684f37ff3863cabd222411986e4d3ce851d8959cdd1166834ec
+REUSE isolated KiwiLean/S0006/Starbody.lean sha256=4dc93ce66ef6afaeda975c4bda6911de669983524f7cde6680d202c2e5533ea5
+REUSE isolated KiwiLean/S0006/DimensionEndpoint.lean sha256=eca776a9a98ef6edc2fa015ab5b3e945528c44bb0e471911182e356d5d160c28
+REUSE isolated KiwiLean/S0006/VariableGauge.lean sha256=c25dc997a6c4e1f5f676c53ced0797fee26b815214fb2c6d5e675ee2ef214dd8
+REUSE isolated KiwiLean/S0006/SaturatedGauge.lean sha256=19e2aa5b20dd6182708cd5a73232c69e2fd44a5b7ba97ef0572d67e01c47d56e
+REUSE isolated KiwiLean/S0006/SaturatedBody.lean sha256=0e9dcb264f17f6073e9faf7567cd42a561d4bd266912a7c7cbf2d696c7ddf92e
+REUSE isolated KiwiLean/S0006/ShallowBody.lean sha256=3731f3e7b96ccd4381694e802ea4f1b919ad49f2488aa38e510717fc2decc970
+REUSE isolated KiwiLean/S0006/FixedDistance.lean sha256=da37cd99761a31dc8a2812aa560331537e9fc40b48c69dc5161d69897086f430
+REUSE isolated KiwiLean/S0006/SaturatedWaist.lean sha256=353657b62a394899e2052f259fb8e891731ca0e9d08c98986a171fda29b05e7f
+REUSE isolated KiwiLean/S0006/SaturatedBallVolume.lean sha256=ba6da09434bd4513a138a34f6746451ada273f38308a73008641e4dd7a03abb8
+CHECK 2026-12-23T00:52:21.260098+00:00 KiwiLean/S0006/Dec23TuplePowers.lean sha256=0d5689a2b7b49a34e137fb55a31acf609cf76575521f83adbf406c5e96e9ab19
+CHECK 2026-12-23T00:53:16.456083+00:00 KiwiLean/S0006/SaturatedDistance.lean sha256=3e75437b5a078498a0679b3226222d37f020eafe821de5db695470de19b0a4ba
+CHECK 2026-12-23T00:53:27.966541+00:00 KiwiLean/S0006/SaturatedSection.lean sha256=4b588f91ce4761ef54455e3a12f8a24e6db6c49d81697476aca9ef4b8593888b
+REUSE isolated KiwiLean/S0006/SamplingTransfer.lean sha256=05c421b098a021a55fa788ad1aea63e495c0b0e8864b6ed7cf481fbc4fdc875a
+REUSE isolated KiwiLean/S0006/NearSpan.lean sha256=336a1784089ee570f7212dc3caacd705d79d7c0cfd2eb38112fa9f393180e537
+REUSE isolated KiwiLean/S0006/RotationAverage.lean sha256=70f80b66637094dbbc183fd7b818ad96631def6375e2c9311610005cbd0184ce
+CHECK 2026-12-23T00:53:57.267897+00:00 KiwiLean/S0006/Dec23TupleTube.lean sha256=f697fc538dcbb20b4c0c9608dc168ebed3a9285da30ff020e547e5eada402ebb
+CHECK 2026-12-23T00:54:12.031167+00:00 KiwiLean/S0006/Dec23TupleRotate.lean sha256=8089c3f6ece766bf75f58a8afc75e33248a7750a57846c04e36d9829339778d3
+'KiwiLean.S0006.Proportional.iid_nearEvent_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK 2026-12-23T00:54:16.388680+00:00 KiwiLean/S0006/SaturatedFailure.lean sha256=9c2ba3ee0a8782a5ddcaec5f5fba5a8ae7a3b44880c8abd2d7e02c6392219ccd
+CHECK 2026-12-23T00:54:46.800163+00:00 KiwiLean/S0006/SaturatedParameters.lean sha256=93ad1aa86d6259d53ae7006317a5c3e3954cb4fdb20a3612b73cad7198b20eec
+CHECK 2026-12-23T00:55:12.723171+00:00 KiwiLean/S0006/Dec23TupleDensity.lean sha256=a8100b456c813ebc211fffb7075f62668d8ac4b3aad8ba2ad84803fbcc583dda
+'KiwiLean.S0006.Proportional.iid_body_nearEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK 2026-12-23T00:56:06.998627+00:00 KiwiLean/S0006/Dec23TupleEndpoint.lean sha256=34a748ecaf83f5df3fcdf24723c236950d4b99691ac9e834610ce66a2561bf73
+'KiwiLean.S0006.Proportional.nearK_of_axial_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0006.Proportional.iid_body_nearEvent_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK 2026-12-23T00:56:53.313196+00:00 KiwiLean/S0006/SaturatedComplete.lean sha256=b35ba9c2f529f5cfc6e6b4c2d452773fb75a56ebb554a600711c365eae27060a
+'KiwiLean.S0006.proportional_euclidean_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS KiwiLean.S0006.SaturatedComplete: 10 individually strict replays + 27 fresh independent cold receipts = 37 transitive project modules
