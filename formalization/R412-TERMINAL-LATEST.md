@@ -2,10 +2,8 @@
 
 Strict native checks, Lean 4.35.0 / mathlib 56a0058; exact source SHA-256 and object SHA-256 below. All are scoped supporting modules, NOT a full ranked closure.
 
-- `KiwiLean.R412.SearchTerminalCarrierBooks | 933b5bae7e5abc43cc230b1e04b25e0c1dd1410b1032e1a4a4ff7af5731c3af4 | 915bca30edec18787ed3fd2f0446d0f9855ef4208623bd01efdc1edc95a0f9af | 2.617`
-- `KiwiLean.R412.SearchTerminalDeskUniform | 277c7b6d3cf40a16a97ec49a45cf8cffe240117c85d4e8c1f72838058c66e43f | d865d6a14b33e0e71bf228391ff229f4cd35ad18c4391c1565ed535bc60354b9 | 3.425`
-- `KiwiLean.R412.SearchTerminalFullDeskBudget | a41620de832e05edabd9756ce5e2d8533dc37fbf0416a285691b2e7585d79daf | f1f9607b79a926dc91bfc06b46ebabed88717ce8827e4d0f9493c21976ee5418 | 3.623`
-- `KiwiLean.R412.SearchUnchargedSubmission | bf17908f1a81b2c9d23e09cabaf312b0ca323f068232d2f470e0d4e1b4677318 | b495356a3e3220a374820d63e9dc493edf1bb66631b9c2c85b3e64d7d3c81598 | 3.320`
-- `KiwiLean.R412.SearchTerminalFinalAnswer | 072dc3d954cbc8d1c32cad3ee040150418e34d8bc5b4a159b7ffaf10ed4cfc5c | b0e43a42cd064ade19dc74374004973f110d3ee9c4c867bec117e5d50bb42542 | 2.821`
+- `KiwiLean.R412.SearchTerminalOrdinalReport | 8f5c1cd6766275818af34e6b081c1a0426e3ff3d2cc7af5ea317b5a63c8b11dc | a7e3926c95640d15660bfd03182a4afa6edc06b43e5bbf9c1e9948e48053c789 | 3.029`
+- `KiwiLean.R412.SearchTerminalOrdinalReportCost | e64055c38476fbada71e7c2dcd14bd4231edf1b861a053b9fb6d23aa923931e2 | 0ec05ec9996208de9e1c4f0c4ccf25d69b2b33fdef3234a6159c8ef98b7328c5 | 3.235`
+- `KiwiLean.R412.SearchTerminalPermitGrowth | 9fbeb24f31f19dafeffb1495a1786310331e736d1981545bac1fd6ba28b0055d | e0731da42d54c910cbf58729aef3427c66a57838a18a4661657dc5d67c525dbf | 3.626`
 
-Arbitrary physical chart-list guard cost, literal original finalAnswer including reject/retry, exact carried names and uncharged submission projection. Companion physical desk sharing proof belongs to the metadata lane; no new ranked closure yet.
+Literal numerical report and paint readers through the stored ordinal indices, including actual lookup and normalization charges; true all-center gate polynomial proof. Full original archive and physical input-to-output integration pending.
