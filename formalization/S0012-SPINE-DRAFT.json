@@ -1,5 +1,5 @@
 {
-  "status": "Work-in-progress only; AffinityTV strict and independent; all other source-only drafts pending kernel, not full GW theorem. Combined modules are alternative replay units that amortize cold imports, not additional mathematical claims.",
+  "status": "Work-in-progress only; AffinityTV strict and independent; all other source-only drafts pending kernel, not full GW theorem. Combined modules are alternative replay units that amortize cold imports, not additional mathematical claims. Later checkpoint includes exact source for actual root/forest conditional laws, depth averaging, true L2 identity and small-W expected counts. These are uncompiled. SpineChargeBundle and FlowProductBundle replace the combined SpineDeterministic for future minimal-import replay; do not import overlapping units together.",
   "modules": [
     {
       "path": "formalization/KiwiLean/S0012/GenerationMean.lean",
@@ -83,7 +83,47 @@
     },
     {
       "path": "formalization/KiwiLean/S0012/SpineProbabilistic.lean",
-      "digest": "c8b76897374b3a90ea98dea9c119f35eb0e85edcf8037274e15bd948de4d84bb",
+      "digest": "3df8d593fc3e6de1bd704644d83d2eb93db933281030e5c812785c75fba87205",
+      "status": "source-only; no strict compile receipt"
+    },
+    {
+      "path": "formalization/KiwiLean/S0012/SpineChargeBundle.lean",
+      "digest": "ebab9d7a85420c8f1761ff339a53bafdfb5db42e4bd2e8ef3397badf9f890818",
+      "status": "source-only; no strict compile receipt"
+    },
+    {
+      "path": "formalization/KiwiLean/S0012/FlowProductBundle.lean",
+      "digest": "3d5fd3d0a5d165c594f12b2df2d9811550dd3a7224aa0c43000d452e8aa7f020",
+      "status": "source-only; no strict compile receipt"
+    },
+    {
+      "path": "formalization/KiwiLean/S0012/SpineStationarity.lean",
+      "digest": "5615bdb3a50143a451e17a3bef3b993ac3856128ea5c4c34d323571e4c36fde5",
+      "status": "source-only; no strict compile receipt"
+    },
+    {
+      "path": "formalization/KiwiLean/S0012/SpineL2Identity.lean",
+      "digest": "de8d44c7edfadb9eb7b7e7e8569d43823e09ba4de160a9bf5d0b66b8c56cd606",
+      "status": "source-only; no strict compile receipt"
+    },
+    {
+      "path": "formalization/KiwiLean/S0012/SmallWActual.lean",
+      "digest": "80be8c39c5f59fcdd608f677528667ffd692793e6a703ea8ebccb2f00402873f",
+      "status": "source-only; no strict compile receipt"
+    },
+    {
+      "path": "formalization/KiwiLean/S0012/SmallWDimension.lean",
+      "digest": "4cd430f1aac32812d2ed9b7dcbd59544fb803be579d21f1c343fea2898412d82",
+      "status": "source-only; no strict compile receipt"
+    },
+    {
+      "path": "formalization/KiwiLean/S0012/LevelForestFresh.lean",
+      "digest": "2ed1203c9d9ed61cf8ac7107c9d825831a6fef3cbebfd0cfa4cabe7e63a9a3be",
+      "status": "source-only; no strict compile receipt"
+    },
+    {
+      "path": "formalization/KiwiLean/S0012/SpineTruncatedOperator.lean",
+      "digest": "42f21769f6bbffedf6085de3de1e3b72f24ff87d50de508235647e808cd721e0",
       "status": "source-only; no strict compile receipt"
     }
   ]

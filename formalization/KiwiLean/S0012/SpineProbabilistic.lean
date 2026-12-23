@@ -1,6 +1,7 @@
-import KiwiLean.S0012.GaltonWatson
-import KiwiLean.S0012.SpineDeterministic
+import KiwiLean.S0012.SpineChargeBundle
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Analysis.Normed.Algebra.Basic
+import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -8,7 +9,6 @@ import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
-import Mathlib.Probability.Independence.Basic
 import Mathlib.Probability.Independence.Integration
 import Mathlib.Probability.Moments.Variance
 import Mathlib.Tactic.FieldSimp
@@ -397,50 +397,50 @@ end KiwiLean.S0012
 
 
 
-/-! Small total offspring weight entails small weights in two independent
-child subtrees whenever at least two children are present. -/
+/-! A sharper operator estimate: retain the finite cutoff mass in the
+centered decomposition. It avoids any separate weak law for the normalized
+cutoff function; only contraction and truncated centered decay are used. -/
 namespace KiwiLean.S0012
-open Set Filter MeasureTheory ProbabilityTheory
-open scoped ENNReal NNReal Topology MeasureTheory Classical BigOperators
+open scoped NNReal
 noncomputable section
 
-variable {X : Type*} [MeasurableSpace X] (P : Measure X) [IsProbabilityMeasure P]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-def childSumEvent (W : X→ℝ) (k : ℕ) (x : ℝ) : Set (ℕ→X) :=
-  {F | ∑ i∈Finset.range k,W (F i)≤x}
+/-- The norm inequality underlying the bounded-cutoff rank-one estimate.
+For h=1_H/Q(H), |c|≤√Q(D)||f|| and ||h||=1/√Q(H); thus the constant
+term is sqrt(Q(D)/Q(H)), strictly below 1 for sufficiently large H. -/
+theorem truncated_operator_bound (P : E→L[ℝ] E) (g h : E) (c C H ε F : ℝ)
+    (hC : 0≤C) (hH : 0≤H) (hε : 0≤ε) (_hF : 0≤F)
+    (hg : ‖g‖≤F) (hh : ‖h‖≤H) (hc : |c|≤C*F)
+    (hContraction : ∀ x : E, ‖P x‖≤‖x‖)
+    (hCenter : ‖P (g-c•h)‖≤ε*‖g-c•h‖) :
+    ‖P g‖≤(C*H+ε*(1+C*H))*F := by
+  have hn : ‖g-c•h‖≤(1+C*H)*F := calc
+    _ ≤ ‖g‖+‖c•h‖ := norm_sub_le _ _
+    _ ≤ F+|c|*H := by rw [norm_smul,Real.norm_eq_abs]; exact add_le_add hg (mul_le_mul_of_nonneg_left hh (abs_nonneg _))
+    _ ≤ F+(C*F)*H := add_le_add_left (mul_le_mul_of_nonneg_right hc hH) _
+    _ = _ := by ring
+  have e : P g=P (g-c•h)+c•P h := by rw [map_sub,map_smul,sub_add_cancel]
+  calc
+    ‖P g‖ ≤ ‖P (g-c•h)‖+‖c•P h‖ := by rw [e]; exact norm_add_le _ _
+    _ ≤ ε*‖g-c•h‖+|c|*H := by
+      rw [norm_smul,Real.norm_eq_abs]
+      exact add_le_add hCenter (mul_le_mul_of_nonneg_left ((hContraction h).trans hh) (abs_nonneg _))
+    _ ≤ ε*((1+C*H)*F)+(C*F)*H := add_le_add (mul_le_mul_of_nonneg_left hn hε) (mul_le_mul_of_nonneg_right hc hH)
+    _ = _ := by ring
 
-theorem measurable_childSumEvent (W : X→ℝ) (hW : Measurable W) (k : ℕ) (x : ℝ) :
-    MeasurableSet (childSumEvent W k x) := by
-  unfold childSumEvent
-  exact measurableSet_le (Finset.measurable_sum _ fun i _=>hW.comp (measurable_pi_apply i)) measurable_const
+/-- Small outside-indicator weight turns the strict cutoff contraction into
+a global tilted-operator contraction. This is the operator part of the
+Chernoff avoidance proof. -/
+theorem tilted_operator_norm (A B : E→L[ℝ] E) (ρ t : ℝ) (hρ : ‖A‖≤ρ) (hB : ‖B‖≤1) (ht : 0≤t) :
+    ‖A+t•B‖≤ρ+t := calc
+  _ ≤ ‖A‖+‖t•B‖ := norm_add_le _ _
+  _ = ‖A‖+t*‖B‖ := by rw [norm_smul,Real.norm_of_nonneg ht]
+  _ ≤ ρ+t*1 := add_le_add hρ (mul_le_mul_of_nonneg_left hB ht)
+  _ = _ := by ring
 
-theorem childSumEvent_one (W : X→ℝ) (hW : Measurable W) (x : ℝ) :
-    Measure.infinitePi (fun _ : ℕ=>P) (childSumEvent W 1 x)=P {w|W w≤x} := by
-  have he : childSumEvent W 1 x = (fun F : ℕ→X=>F 0) ⁻¹' {w|W w≤x} := by ext F; simp [childSumEvent]
-  rw [he]
-  exact (measurePreserving_eval_infinitePi (fun _ : ℕ=>P) 0).measure_preimage (measurableSet_le hW measurable_const).nullMeasurableSet
-
-theorem childSumEvent_ge_two (W : X→ℝ) (hW : Measurable W) (hWp : ∀ w,0≤W w)
-    (k : ℕ) (hk : 2≤k) (x : ℝ) :
-    Measure.infinitePi (fun _ : ℕ=>P) (childSumEvent W k x)≤(P {w|W w≤x})^2 := by
-  let ν := Measure.infinitePi (fun _ : ℕ=>P)
-  let A := {w:X|W w≤x}
-  have mA : MeasurableSet A := measurableSet_le hW measurable_const
-  have sub : childSumEvent W k x ⊆ ((fun F:ℕ→X=>F 0) ⁻¹' A) ∩ ((fun F:ℕ→X=>F 1) ⁻¹' A) := by
-    intro F hF
-    have H (i : ℕ) (hi : i<k) : W (F i)≤∑ j∈Finset.range k,W (F j) :=
-      Finset.single_le_sum (fun j _=>hWp (F j)) (Finset.mem_range.mpr hi)
-    exact ⟨(H 0 (by omega)).trans hF,(H 1 (by omega)).trans hF⟩
-  have hI : iIndepFun (fun i (F : ℕ→X)=>F i) ν := iIndepFun_infinitePi (P:=fun _ : ℕ=>P) (X:=fun _ x=>x) (by fun_prop)
-  have hI' := hI.indepFun (i:=0) (j:=1) (by decide)
-  have H := hI'.measure_inter_preimage_eq_mul A A mA mA
-  have e (i : ℕ) : ν ((fun F : ℕ→X=>F i) ⁻¹' A)=P A :=
-    (measurePreserving_eval_infinitePi (fun _ : ℕ=>P) i).measure_preimage mA.nullMeasurableSet
-  change ν (childSumEvent W k x)≤(P A)^2
-  exact (measure_mono sub).trans_eq (by rw [H,e 0,e 1,pow_two])
-
-#print axioms childSumEvent_one
-#print axioms childSumEvent_ge_two
+#print axioms truncated_operator_bound
+#print axioms tilted_operator_norm
 end
 end KiwiLean.S0012
 
