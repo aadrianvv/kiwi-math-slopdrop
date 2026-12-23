@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticAcceptedDesk",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticAcceptedDesk.lean",
+  "source_sha256": "9b0712b10928dc6de5552304d8a416e6d7c9f76bd90622336b92f51b9d2fbc08",
+  "object_sha256": "c05ebb54dfcfd8b820e0aa66efdb20401a2dde774ab7b602c9b13ef74b870177",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticAcceptedDesk\t9b0712b10928dc6de5552304d8a416e6d7c9f76bd90622336b92f51b9d2fbc08\tc05ebb54dfcfd8b820e0aa66efdb20401a2dde774ab7b602c9b13ef74b870177\t2.719",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.actualDesk_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.physical_sparse_truth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.actualDesk_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.physical_sparse_truth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticRailRead",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticRailRead.lean",
+  "source_sha256": "a909e8aa8f7bc651d960c9cab78cc64d042f393514707cc6076ba95410a864df",
+  "object_sha256": "8e8e2bfc62ab7cfc8812b1ac801d5f77e0ae088251f54061363262f929d0861e",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticRailRead\ta909e8aa8f7bc651d960c9cab78cc64d042f393514707cc6076ba95410a864df\t8e8e2bfc62ab7cfc8812b1ac801d5f77e0ae088251f54061363262f929d0861e\t2.526",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.recomputeMark_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.recomputeMark_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

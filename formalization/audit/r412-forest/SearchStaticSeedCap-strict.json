@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticSeedCap",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticSeedCap.lean",
+  "source_sha256": "dd1db61d1a46f364ec7fbaef2cabb95fe6a1087e6277a82162f5a944c88ba40d",
+  "object_sha256": "6366fbf72b76f25137bd80cab8c1964280be5b3820386ae468815bb6735f90d4",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticSeedCap\tdd1db61d1a46f364ec7fbaef2cabb95fe6a1087e6277a82162f5a944c88ba40d\t6366fbf72b76f25137bd80cab8c1964280be5b3820386ae468815bb6735f90d4\t3.125",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.countSeedCaps",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.countSeedCaps' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
