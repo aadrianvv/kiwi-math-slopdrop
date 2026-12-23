@@ -1569,6 +1569,20 @@
       "object_sha256": "c12af1d2d95c3c48c0baed29510938c2f645b77cd4866168db3d5c72daf59b7d",
       "log_sha256": "a85969b75fa9f1c0502f9a478429112d9c373e5766dbe46694abf619ece3f3ef",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalLPView' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRawSubmitLaw",
+      "source_sha256": "b37428fbada6cb5938c44c62f9597c9c7da3e7fa10bd80ba49205751bb92552d",
+      "object_sha256": "e51fb3bf537b9daca99b9dc0a172822109d1988119d921ba7c4c31c0da52cb26",
+      "log_sha256": "ea917f84afc379b87fa088d9cb4e491d0dd59eff359bdb75404f2737b70db3c7",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.submitted_from_raw_law' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataCaseFromLaunch",
+      "source_sha256": "6651a35056eccf1d012374239eb862d54ce224bb0630f1e703d17ae3141c0365",
+      "object_sha256": "2c63d03690213951847e5d38eb6e5e7e5a9d58bcae1ff2d99b98ec3e96c79b50",
+      "log_sha256": "ebb18750051113c7c4825c97c6f41642a80aa679faecf83cb163dfb0041341c3",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.caseLaws_from_raw_launch' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
