@@ -1,0 +1,46 @@
+{
+  "module": "KiwiLean.R412.SearchStaticRecoveredRow",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticRecoveredRow.lean",
+  "source_sha256": "fa2134e8ddd73ca67893b0cff76265ada51d49210b5c2e3d23a80866e3993f94",
+  "object_sha256": "74462cace42e5f635224623b213c82cad1a2a9a0fa48a29bb69194b0e7529c53",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticRecoveredRow\tfa2134e8ddd73ca67893b0cff76265ada51d49210b5c2e3d23a80866e3993f94\t74462cace42e5f635224623b213c82cad1a2a9a0fa48a29bb69194b0e7529c53\t3.544",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.gate_row",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.cooked",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.realCap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.physical_table_length",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.gate_row' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.cooked' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.realCap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.physical_table_length' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
