@@ -200,6 +200,70 @@ lemma cyclicNormalSwap_grayVectors (D : ℕ) (hd : 2 ≤ D) :
   · simp [grayVectors, ha]
   · simp [grayVectors, hb]
 
+lemma idxOf_third {l : List (Fin D)} {pre post : List (Fin D)} {x y z : Fin D}
+    (hl : l = pre ++ x :: y :: z :: post) (nd : l.Nodup) :
+    l.idxOf z = pre.length + 2 := by
+  have hpos : pre.length + 2 < l.length := by subst l; simp
+  have hget : l[pre.length + 2] = z := by subst l; simp
+  have h := nd.idxOf_getElem (pre.length + 2) hpos
+  rw [hget] at h
+  exact h
+
+lemma doubleAdjSwap_skipCycle {l0 l1 l2 : List (Fin D)} {pre post : List (Fin D)}
+    {x y z : Fin D}
+    (nd0 : l0.Nodup) (nd1 : l1.Nodup) (nd2 : l2.Nodup)
+    (hall0 : ∀ w, w ∈ l0) (hall1 : ∀ w, w ∈ l1) (hall2 : ∀ w, w ∈ l2)
+    (hlen0 : l0.length = D) (hlen1 : l1.length = D) (hlen2 : l2.length = D)
+    (h0 : l0 = pre ++ x :: y :: z :: post) (h1 : l1 = pre ++ x :: z :: y :: post)
+    (h2 : l2 = pre ++ z :: x :: y :: post) :
+    NormalSwap (listVector l0 nd0 hall0 hlen0) (listVector l1 nd1 hall1 hlen1) ∧
+    NormalSwap (listVector l1 nd1 hall1 hlen1) (listVector l2 nd2 hall2 hlen2) ∧
+    SkipCycle (listVector l0 nd0 hall0 hlen0) (listVector l2 nd2 hall2 hlen2) := by
+  subst l0
+  subst l1
+  subst l2
+  have hmove01 : AdjSwap (pre ++ x :: y :: z :: post) (pre ++ x :: z :: y :: post) := by
+    refine ⟨pre ++ [x], post, y, z, ?_, ?_⟩ <;> simp [List.append_assoc]
+  have hmove12 : AdjSwap (pre ++ x :: z :: y :: post) (pre ++ z :: x :: y :: post) :=
+    ⟨pre, y :: post, x, z, rfl, rfl⟩
+  have hnormal01 := normalSwap_listVector nd0 nd1 hall0 hall1 hlen0 hlen1 hmove01
+  have hnormal12 := normalSwap_listVector nd1 nd2 hall1 hall2 hlen1 hlen2 hmove12
+  refine ⟨hnormal01, hnormal12, ?_⟩
+  have htail : (x :: y :: z :: post).Nodup := (List.nodup_append.mp nd0).2.1
+  have hxnot : x ∉ y :: z :: post := (List.nodup_cons.mp htail).1
+  have hynot : y ∉ z :: post := (List.nodup_cons.mp (List.nodup_cons.mp htail).2).1
+  have hxy : x ≠ y := by intro h; apply hxnot; simp [h]
+  have hxz : x ≠ z := by intro h; apply hxnot; simp [h]
+  have hyz : y ≠ z := by intro h; apply hynot; simp [h]
+  have hleftx := (idxOf_left_of_adjSwap (l := pre ++ x :: y :: z :: post)
+    (post := z :: post) rfl nd0)
+  have hleftz := idxOf_third (l := pre ++ x :: y :: z :: post) rfl nd0
+  have hrightz := (idxOf_left_of_adjSwap (l := pre ++ z :: x :: y :: post)
+    (x := z) (y := x) (post := y :: post) rfl nd2)
+  have hrighty := idxOf_third (l := pre ++ z :: x :: y :: post)
+    (x := z) (y := x) (z := y) rfl nd2
+  refine ⟨x, z, y, (pre.length : ℤ) + 1, hxz, hxy, Ne.symm hyz, by omega, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [listVector_apply, hleftx.1]
+    omega
+  · rw [listVector_apply, hrightz.2]
+    omega
+  · rw [listVector_apply, hleftz]
+    omega
+  · rw [listVector_apply, hrightz.1]
+    omega
+  · rw [listVector_apply, hleftx.2]
+    omega
+  · rw [listVector_apply, hrighty]
+    omega
+  · intro w hwx hwz hwy
+    have h01 := idxOf_swap_others (l := pre ++ x :: y :: z :: post)
+      (l' := pre ++ x :: z :: y :: post) (pre := pre ++ [x]) (post := post)
+      (x := y) (y := z) (z := w) (by simp [List.append_assoc]) (by simp [List.append_assoc]) hwy hwz
+    have h12 := idxOf_swap_others (l := pre ++ x :: z :: y :: post)
+      (l' := pre ++ z :: x :: y :: post) (pre := pre) (post := y :: post)
+      (x := x) (y := z) (z := w) rfl rfl hwx hwz
+    simp only [listVector_apply, h01, h12]
+
 end
 
 end KiwiLean.S0696

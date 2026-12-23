@@ -1,6 +1,7 @@
 import KiwiLean.S0696.Modular
 import KiwiLean.S0696.Cycle
 import KiwiLean.S0696.Inverse
+import KiwiLean.S0696.Delete
 
 #print axioms KiwiLean.S0696.permVec_normSq
 #print axioms KiwiLean.S0696.normSq_add_add_normSq_sub
@@ -42,3 +43,18 @@ import KiwiLean.S0696.Inverse
 #print axioms KiwiLean.S0696.nodup_grayVectors
 #print axioms KiwiLean.S0696.length_grayVectors
 #print axioms KiwiLean.S0696.cyclicNormalSwap_grayVectors
+#print axioms KiwiLean.S0696.doubleAdjSwap_skipCycle
+#print axioms KiwiLean.S0696.take_three_gray_cons
+#print axioms KiwiLean.S0696.deletedGrayVectors_spec
+#print axioms KiwiLean.S0696.adjChain_deletedGrayVectors
+#print axioms KiwiLean.S0696.nodup_deletedGrayVectors
+#print axioms KiwiLean.S0696.length_deletedGrayVectors
+#print axioms KiwiLean.S0696.cyclicGrayMove_deletedGrayVectors
+#print axioms KiwiLean.S0696.cycleSum_unique
+#print axioms KiwiLean.S0696.cycleSum_injective
+#print axioms KiwiLean.S0696.card_deletedCycleSumSet
+#print axioms KiwiLean.S0696.odd_length_deletedGrayVectors
+#print axioms KiwiLean.S0696.modCycleSum_unique
+#print axioms KiwiLean.S0696.modCycleSum_injective
+#print axioms KiwiLean.S0696.card_deletedModGraySet
+#print axioms KiwiLean.S0696.card_deletedModCycleSumSet

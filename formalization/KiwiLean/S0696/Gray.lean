@@ -363,4 +363,77 @@ lemma cyclicAdjSwap_gray (l : List α) (hl : 2 ≤ l.length) : CyclicAdjSwap (gr
       · rw [head_gray_cons, hb]
         rfl
 
+lemma head_gray_of_ne_nil (l : List α) (hl : l ≠ []) : (gray l).head? = some l.reverse := by
+  induction l with
+  | nil => exact (hl rfl).elim
+  | cons x l ih =>
+    cases l with
+    | nil => rfl
+    | cons y l =>
+      rw [head_gray_cons, ih (by simp)]
+      simp [List.reverse_cons, List.append_assoc]
+
+lemma insertIdx_pre_zero (z : α) (pre : List α) (x y : α) :
+    (pre ++ x :: y :: []).insertIdx pre.length z = pre ++ z :: x :: y :: [] := by
+  rw [insertIdx_eq_take_drop _ _ _ (by simp)]
+  simp
+
+lemma insertIdx_pre_one (z : α) (pre : List α) (x y : α) :
+    (pre ++ x :: y :: []).insertIdx (pre.length + 1) z = pre ++ x :: z :: y :: [] := by
+  rw [insertIdx_eq_take_drop _ _ _ (by simp)]
+  simp [List.take_append, List.drop_append, List.append_assoc]
+  rw [List.take_of_length_le (by omega), List.drop_of_length_le (by omega)]
+  simp
+
+lemma insertIdx_pre_two (z : α) (pre : List α) (x y : α) :
+    (pre ++ x :: y :: []).insertIdx (pre.length + 2) z = pre ++ x :: y :: z :: [] := by
+  rw [insertIdx_eq_take_drop _ _ _ (by simp)]
+  simp [List.take_append, List.drop_append, List.append_assoc]
+  rw [List.take_of_length_le (by omega), List.drop_of_length_le (by omega)]
+
+lemma drop_permutationsAux_last_three (z : α) (pre : List α) (x y : α) :
+    (List.permutations'Aux z (pre ++ x :: y :: [])).drop pre.length =
+      [pre ++ z :: x :: y :: [], pre ++ x :: z :: y :: [], pre ++ x :: y :: z :: []] := by
+  apply List.ext_getElem
+  · rw [List.length_drop, List.length_permutations'Aux]
+    simp
+    omega
+  · intro i hi hi'
+    rw [List.getElem_drop, List.getElem_permutations'Aux]
+    have hi3 : i = 0 ∨ i = 1 ∨ i = 2 := by simp at hi'; omega
+    rcases hi3 with rfl | rfl | rfl
+    · simpa using insertIdx_pre_zero z pre x y
+    · simpa using insertIdx_pre_one z pre x y
+    · simpa using insertIdx_pre_two z pre x y
+
+lemma take_three_reverse_permutationsAux (z : α) (pre : List α) (x y : α) :
+    (List.permutations'Aux z (pre ++ x :: y :: [])).reverse.take 3 =
+      [pre ++ x :: y :: z :: [], pre ++ x :: z :: y :: [], pre ++ z :: x :: y :: []] := by
+  rw [List.take_reverse]
+  have hlen : (List.permutations'Aux z (pre ++ x :: y :: [])).length - 3 = pre.length := by
+    rw [List.length_permutations'Aux]
+    simp
+  rw [hlen, drop_permutationsAux_last_three]
+  simp
+
+lemma take_three_grayStep (z : α) (pre : List α) (x y : α) (blocks : List (List α)) :
+    (grayStep z true ((pre ++ x :: y :: []) :: blocks)).take 3 =
+      [pre ++ x :: y :: z :: [], pre ++ x :: z :: y :: [], pre ++ z :: x :: y :: []] := by
+  rw [grayStep]
+  change ((List.permutations'Aux z (pre ++ x :: y :: [])).reverse ++
+    grayStep z false blocks).take 3 = _
+  rw [List.take_append_of_le_length (by
+    rw [List.length_reverse, List.length_permutations'Aux]
+    simp)]
+  exact take_three_reverse_permutationsAux z pre x y
+
+lemma take_three_gray_cons (z y x : α) (pre : List α) :
+    (gray (z :: y :: x :: pre)).take 3 =
+      [pre.reverse ++ x :: y :: z :: [], pre.reverse ++ x :: z :: y :: [],
+        pre.reverse ++ z :: x :: y :: []] := by
+  have hh := head_gray_of_ne_nil (y :: x :: pre) (by simp)
+  obtain ⟨blocks, hblocks⟩ := List.head?_eq_some_iff.mp hh
+  rw [gray, hblocks]
+  simpa [List.reverse_cons, List.append_assoc] using take_three_grayStep z pre.reverse x y blocks
+
 end KiwiLean.S0696

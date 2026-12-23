@@ -1,6 +1,6 @@
 # S0696 formalization scope
 
-Status: 🟡 verified unique-sum lemmas for actual permutation vectors in both move cases, their modular no-carry transfer, an explicit deleted-middle three-permutation witness, a complete cyclic Gray ordering of all permutation vectors, and the tagged tripartite simple-graph semantics; the actual middle deletion, surface links, and asymptotics remain open.
+Status: 🟡 manuscript §2 is fully verified: both unique-sum cases, the complete cyclic Gray ordering, middle deletion, the odd mixed cycle, arbitrary-summand uniqueness, and exact integer/modular `B`/`C` cardinalities. The tagged tripartite semantics is also checked; surface links, connected sums, and all quantitative asymptotics remain open.
 
 ## Checked statements
 
@@ -53,7 +53,17 @@ The total map `vectorOfList` packages the proofs for members of `gray (List.finR
 - `length_grayVectors D`: there are exactly `D!` vectors;
 - `cyclicNormalSwap_grayVectors D`: for `D ≥ 2`, the closing pair is also a `NormalSwap`.
 
-Thus the full cyclic adjacent-value Gray ordering required by manuscript §2 is verified. The separate operation of deleting its second entry and the resulting mixed normal/skipped cycle are not yet packaged.
+Thus the full cyclic adjacent-value Gray ordering required by manuscript §2 is verified.
+
+### Middle deletion and exact adjacent sums
+
+`KiwiLean/S0696/Delete.lean` first proves `doubleAdjSwap_skipCycle`: the three list patterns `pre++x::y::z::post`, `pre++x::z::y::post`, and `pre++z::x::y::post` give two normal moves and the exact endpoint `SkipCycle`. `take_three_gray_cons` exposes this pattern at the head of every Gray list with at least three entries. `deletedGrayVectors_spec` packages the resulting decomposition: the original starts `v0,v1,v2`, deletion of index one gives `v0,v2`, the first two original moves are normal, and `v0,v2` is the required skipped move.
+
+For `D ≥ 3`, `adjChain_deletedGrayVectors` proves that every consecutive pair in the deleted list satisfies `GrayMove = NormalSwap ∨ SkipCycle`, while `cyclicGrayMove_deletedGrayVectors` proves that the closing pair is still a normal swap. `nodup_deletedGrayVectors` and `length_deletedGrayVectors` prove distinctness and exact length `D!−1`; `odd_length_deletedGrayVectors` proves that this length is odd.
+
+Cyclic indices use `cycleVec`, `next`, and `cycleSum`. `grayMove_cycleVec` discharges every index through either the consecutive chain or the closing seam. `cycleSum_unique` proves the strong arbitrary-summand statement: for any actual permutation vectors `p,q`, equality with an adjacent sum forces exactly `(p,q) = (bᵢ,bᵢ₊₁)` or `(bᵢ₊₁,bᵢ)`. `cycleSum_injective` excludes both duplicate and reversed sums, using nonduplication and the absence of two-cycles in `next` when `D ≥ 3`. Consequently `deletedCycleSumSet D` has cardinality exactly `D!−1`.
+
+The modular development proves injectivity of individual permutation vectors and adjacent sums modulo `2D+1`. `modCycleSum_unique` transfers the arbitrary-summand representation theorem to `ZMod (2D+1)`. `deletedModGraySet D` and `deletedModCycleSumSet D` therefore both have exactly `D!−1` elements. This completes the combinatorial content of manuscript §2, including `|B| = |C| = d` and the stronger unique-sum assertion; it does not yet construct the §3 graph triangles or surfaces.
 
 ## Reproducible verification
 
@@ -63,8 +73,8 @@ From `formalization` run:
 ./replays/check-s0696.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean`, `Modular.lean`, `Cycle.lean`, `Gray.lean`, and `Inverse.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints forty axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean`, `Modular.lean`, `Cycle.lean`, `Gray.lean`, `Inverse.lean`, and `Delete.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 55 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-Deleting the second entry of the verified Gray ordering and packaging the resulting mixed normal/skipped cycle, the actual tripartite graph and flag-surface link proofs, connected sums, all-order padding, every orientable/nonorientable genus, and all quantitative edge/vertex asymptotics remain unformalized. The checked ingredients are substantial but do not amount to a full ranked closure.
+The actual tripartite graph and flag-surface link proofs, connected sums, all-order padding, every orientable/nonorientable genus, and all quantitative edge/vertex asymptotics remain unformalized. Manuscript §2 is checked, but no full ranked closure is claimed.
