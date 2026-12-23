@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 ee0a012db49536f5eb32fe4e92b3289c8241e15fa2d004fc97fed0fe087bd66a
+object SHA256 9327f2128c36a307ff664cdbbd1f80e4964748cbf37f71050940084fe9a86c69
+'KiwiLean.S0012.generation_forest_expected_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

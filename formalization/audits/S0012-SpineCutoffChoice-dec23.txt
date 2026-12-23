@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 e33dda99c2e3fed9cb2b87faae00ac2e99783e585a02ef752c508c719501b4e4
+object SHA256 7289739126d250698a20dadd58da6ee2c7fe9c9ba5c4a0da0496dbd96d386642
+'KiwiLean.S0012.common_charge_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]

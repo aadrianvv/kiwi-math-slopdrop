@@ -1,0 +1,5 @@
+Strict exit 0.
+source SHA256 dfd8f614f77f9ad3a9375f289366977a816fe02e46b1d0dff238b69a8a92f6aa
+object SHA256 9b2df7eb2012bcc2b58ad89c6d1b049bb4037f5fbb5032a18efdc35fd6ce5f65
+'KiwiLean.S0012.levelForest_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.weighted_levelForest_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 7a8ffb26fa0558bb68a917bee4129ee16c42d39f7b24b35fa3415384ff8919f8
+object SHA256 b232f25baf2d2de0f9770ca828e8321af9cb2bd2e4aa7986caabfc433868be64
+'KiwiLean.S0012.ae_exponential_from_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
