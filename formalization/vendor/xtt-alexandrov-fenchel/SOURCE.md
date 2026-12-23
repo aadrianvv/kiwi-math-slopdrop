@@ -1,0 +1,3 @@
+# Alexandrov–Fenchel external proof source
+
+Original author Julius Chandler (XTT), [alexandrov-fenchel-equality](https://github.com/xttglobal/alexandrov-fenchel-equality/tree/35a6b97569f3ea5f1fc1ce87af6aec5d96c257f5), pinned revision `35a6b97569f3ea5f1fc1ce87af6aec5d96c257f5`, Apache-2.0. The included LICENSE and CITATION identify the upstream. These 45 dependency sources are the exact mechanically adapted Lean 4.35.0 port; see [port description](../../optional/s0004-ellipse-bridge/XTT-4.35-PORT.md) for precise adaptations and hashes. The ordinary all-dimensional Alexandrov–Fenchel inequality (including flat bodies) is an external proof dependency, not claimed as a Kiwi result.

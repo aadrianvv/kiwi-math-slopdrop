@@ -347,7 +347,7 @@ The following entries have a different primary field.
 | # | Result | ID | Status | Rev. | Primary MSC | Secondary MSC | Classification |
 |---:|:---|:---:|:---:|:---:|:---:|:---|:---:|
 | **11.** | [Exponential Riesz bases on convex domains](../../results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/PROOF.md) | R403 | ✅ | [✓](../../review/reports/r403.md#5-prior-work) | 42C | 52A | assigned |
-| **22.** | [Ellipse maximizes planar convex-position probability for every sample size](../../results/discrete-geometry-and-tilings/s0004-ellipse-convex-position/PROOF.md) | S0004 | ⬜ | [✓](../../review/reports/s0004.md#5-prior-work) | 52A22 | 60D05 52A39 | assigned |
+| **22.** | [Ellipse maximizes planar convex-position probability for every sample size](../../results/discrete-geometry-and-tilings/s0004-ellipse-convex-position/PROOF.md) | S0004 | ✅ | [✓](../../review/reports/s0004.md#5-prior-work) | 52A22 | 60D05 52A39 | assigned |
 | **39.** | [Boundary-sampled polytope flags and fluctuations](../../results/discrete-geometry-and-tilings/s0008-boundary-polytope-fluctuations/PROOF.md) | S0008 | ⬜ | [✓](../../review/reports/s0008.md#5-prior-work) | 52A22 | 60D05 60F05 52B05 | assigned |
 | **57.** | [Bárány–Füredi fixed-k ball thresholds and Poisson critical windows](../../results/discrete-geometry-and-tilings/s0015-barany-furedi-fixed-k/PROOF.md) | S0015 | ⬜ | [✓](../../review/reports/s0015.md#5-prior-work) | 52A22 | 60D05 60F05 52B11 | assigned |
 | **63.** | [Trotter’s cube question and sharp fixed-polytope universality](../../results/posets-and-topology/s0024-trotter-fixed-polytope-universality/PROOF.md) | S0024 | ⬜ | [✓](../../review/reports/s0024.md#5-prior-work) | 06A | 52B 52A 52C | assigned |

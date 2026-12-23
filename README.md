@@ -67,7 +67,7 @@ Ten selected results from across the collection, chosen for their mathematical i
 <tr><th>⬜</th><th>🟡</th><th>🟢</th><th>✅</th></tr>
 </thead>
 <tbody>
-<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>51</b></td><td align="right">26</td><td align="right">0</td><td align="right">0</td><td align="right">25</td></tr>
+<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>51</b></td><td align="right">25</td><td align="right">0</td><td align="right">0</td><td align="right">26</td></tr>
 <tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>126</b></td><td align="right">120</td><td align="right">1</td><td align="right">0</td><td align="right">5</td></tr>
 <tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>672</b></td><td align="right">665</td><td align="right">1</td><td align="right">0</td><td align="right">6</td></tr>
 <tr><td><a href="#t4-flagships">4.&nbsp;Flagships</a></td><td align="right"><b>697</b></td><td align="right">689</td><td align="right">1</td><td align="right">0</td><td align="right">7</td></tr>
@@ -81,7 +81,7 @@ Ten selected results from across the collection, chosen for their mathematical i
 <tr><td><a href="#t12-focused-refinements">12.&nbsp;Focused&nbsp;refinements</a></td><td align="right"><b>28</b></td><td align="right">27</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t13-narrow-exact-results">13.&nbsp;Narrow&nbsp;exact&nbsp;results</a></td><td align="right"><b>16</b></td><td align="right">16</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t14-companions-and-limited-advances">14.&nbsp;Companions&nbsp;and&nbsp;limited&nbsp;advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Total</b></td><td align="right"><b>2370</b></td><td align="right">2261</td><td align="right">23</td><td align="right">5</td><td align="right">81</td></tr>
+<tr><td><b>Total</b></td><td align="right"><b>2370</b></td><td align="right">2260</td><td align="right">23</td><td align="right">5</td><td align="right">82</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -128,7 +128,7 @@ Showing ranks 1–50; [complete detailed ranking](RANKING.md).
 | **19.** | [Equal products of distinct factors: sharp finite density and stability](results/number-theory-and-additive/r199-erdos-786-finite-product-density/PROOF.md) | R199 | ✅ | [✓](review/reports/r199.md#5-prior-work) |
 | **20.** | [Polylogarithmic approximation for embeddings into fixed graph topologies](results/graphs-and-algorithms/r412-fixed-host-metric-embedding/PROOF.md) | R412 | ⬜ | [✓](review/reports/r412.md#5-prior-work) |
 | **21.** | [The Ahlswede–Cai–Zhang constant union conjecture and equality cases](results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md) | R011 | ✅ | [✓](review/reports/r011.md#5-prior-work) |
-| **22.** | [Ellipse maximizes planar convex-position probability for every sample size](results/discrete-geometry-and-tilings/s0004-ellipse-convex-position/PROOF.md) | S0004 | ⬜ | [✓](review/reports/s0004.md#5-prior-work) |
+| **22.** | [Ellipse maximizes planar convex-position probability for every sample size](results/discrete-geometry-and-tilings/s0004-ellipse-convex-position/PROOF.md) | S0004 | ✅ | [✓](review/reports/s0004.md#5-prior-work) |
 | **23.** | [A leading constant for real-root avoidance in iid Kac polynomials](self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md) | R033 | ⬜ | [✓](review/reports/r033.md#5-prior-work) |
 | **23.** | [Valtr’s large-hole conjecture in even dimensions](results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md) | R052 | ✅ | [✓](review/reports/r052.md#5-prior-work) |
 | **25.** | [Planar Brownian recovery from angular occupation](results/analysis-probability-and-optimization/s0005-brownian-angular-recovery/PROOF.md) | S0005 | ⬜ | [✓](review/reports/s0005.md#5-prior-work) |

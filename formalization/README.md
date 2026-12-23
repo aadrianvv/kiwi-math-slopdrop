@@ -803,3 +803,7 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 ## S0007: Kemeny’s eventual exact barbell maximizer
 
 [All four manuscript scopes](S0007-SCOPE.md) are verified, including the actual finite graph maximum, asymptotic error, and unrestricted stability and edit characterization. See the [strict replay script](replays/check-s0007.sh).
+
+## S0004: Ellipse maximizes planar convex-position probability
+
+[Full manuscript scope](S0004-SCOPE.md) verified, including the actual normalized iid law and the directional equality characterization. External Alexandrov–Fenchel source licensed and pinned; see the [strict replay script](replays/check-s0004.sh).

@@ -9,7 +9,7 @@
 | # | Result | ID | Status | Rev. | Primary MSC | Secondary MSC | Classification |
 |---:|:---|:---:|:---:|:---:|:---:|:---|:---:|
 | **6.** | [The Bárány–Reitzner wet-part variance conjecture in all dimensions](../../results/discrete-geometry-and-tilings/r191-barany-reitzner-variance/PROOF.md) | R191 | ✅ | [✓](../../review/reports/r191.md#5-prior-work) | 52A22 | 60D | assigned |
-| **22.** | [Ellipse maximizes planar convex-position probability for every sample size](../../results/discrete-geometry-and-tilings/s0004-ellipse-convex-position/PROOF.md) | S0004 | ⬜ | [✓](../../review/reports/s0004.md#5-prior-work) | 52A22 | 60D05 52A39 | assigned |
+| **22.** | [Ellipse maximizes planar convex-position probability for every sample size](../../results/discrete-geometry-and-tilings/s0004-ellipse-convex-position/PROOF.md) | S0004 | ✅ | [✓](../../review/reports/s0004.md#5-prior-work) | 52A22 | 60D05 52A39 | assigned |
 | **38.** | [Joint Gaussian approximation for random hulls, including unbounded log-concave laws](../../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LOG-CONCAVE.md) | R551 | ⬜ | [✓](../../review/reports/r551.md#5-prior-work) | 60D | 52A22 60F | assigned |
 | **39.** | [Boundary-sampled polytope flags and fluctuations](../../results/discrete-geometry-and-tilings/s0008-boundary-polytope-fluctuations/PROOF.md) | S0008 | ⬜ | [✓](../../review/reports/s0008.md#5-prior-work) | 52A22 | 60D05 60F05 52B05 | assigned |
 | **43.** | [Sharp fastest intrinsic-volume approximation by random hulls](../../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/SECOND-LOG.md) | R550 | ⬜ | [✓](../../review/reports/r550.md#5-prior-work) | 52A22 | 60D | assigned |
