@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticHostFlags",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticHostFlags.lean",
+  "source_sha256": "590c3f4aefb44bd4a5287e7a319bd5fbd396594f0ffcab0930ba4c5e5eebff9e",
+  "object_sha256": "022a24e5e5b214e8212ba4d3fd2f1892e757f9dea7d1f984b97fcebf7fcc59b3",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticHostFlags\t590c3f4aefb44bd4a5287e7a319bd5fbd396594f0ffcab0930ba4c5e5eebff9e\t022a24e5e5b214e8212ba4d3fd2f1892e757f9dea7d1f984b97fcebf7fcc59b3\t3.366",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.firstGate_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.hostAt_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.firstGate_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.hostAt_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
