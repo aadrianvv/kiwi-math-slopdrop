@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchTapePageProjection",
+  "scope": "Checked graph-program postprocessing component: exact value, cost, or provenance of the report on the stored original page. Does not by itself certify the whole Las Vegas approximation.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapePageProjection.lean",
+  "source_sha256": "325b9217a81499dd0a78a7f08d50d5d72561f33ad0ab9c2bbdce0184f5bfcb23",
+  "object_sha256": "fe8a4c637e9680b74851dcb5ae1c399f34c7a8f4f2eb958abe1f7be9d5d79713",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapePageProjection\t325b9217a81499dd0a78a7f08d50d5d72561f33ad0ab9c2bbdce0184f5bfcb23\tfe8a4c637e9680b74851dcb5ae1c399f34c7a8f4f2eb958abe1f7be9d5d79713\t3.645",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.afterPaint_chain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.BitWork.post_page_reads",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.afterPaint_chain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.post_page_reads' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
