@@ -81,7 +81,9 @@ theorem probeFrom_bill (eq:X→X→Bool×ℕ) (E:∀x y,(eq x y).1=true ↔ x=y)
   have cap:bill≤k+k+flatProbeBill n N (pathProbeBill m n N s k)+onePathBill m s L+qUnit w+(2*m+2)+compareFee (3*w+2) :=
     Nat.add_le_add (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add ca ky) vv) cf) c1) tF) cz
   unfold probeFrom;dsimp only;split
-  · change bill+8≤_;apply (Nat.add_le_add_right cap 8).trans;change _≤_+((1+m*(countCoordBill m L+3))+(m+1)*(m+2)+3)+9;omega
+  · have base_le (p q:ℕ):p+8≤p+q+9:=by omega
+    change bill+8≤_
+    exact (Nat.add_le_add_right cap 8).trans (base_le _ ((1+m*(countCoordBill m L+3))+(m+1)*(m+2)+3))
   change bill+u.2+9≤_;exact Nat.add_le_add_right (Nat.add_le_add cap ub) 9
 
 #print axioms probePaths_bill

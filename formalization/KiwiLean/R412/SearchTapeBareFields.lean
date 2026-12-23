@@ -60,7 +60,7 @@ theorem bare_packet_laws (hh:H.Whole) (L:SourceLaws n bits) (len:bits.length=n^2
     | some q=>
       obtain ⟨m,r⟩:=q;obtain ⟨_,_,u⟩:=P i m r t
       exact u.valid G (source_is_read n bits L) con _ p ((positive_draw pages bits i m r t v).symm.trans hit)
-  obtain ⟨page,mem,m,raw,C,yes,_,old,win⟩:=bare_winning_cell hh bits L len hn con
+  obtain ⟨page,mem,m,raw,C,yes,_,old,win⟩:=bare_winning_cell H hh n bits L len hn con
   obtain ⟨i,picked⟩:=List.mem_iff_get.mp mem
   subst page
   obtain ⟨a,ok,law⟩:=P i m raw yes

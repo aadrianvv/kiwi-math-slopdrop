@@ -111,8 +111,9 @@ theorem LiveStep.execute_fee (L:LiveStep X I M t) (Q:Kit X I M N m) (hm:0<M) (s:
     | some col=>
       obtain ⟨len,dim⟩:=colourPages_dim hm L.xs s.tree.root L.eq L.tag L.pages L.bySlot L.colours L.byMetric col e
       have F:=L.complete_fee Q hm s h hn u H w k wm P S O col len dim (next _)
-      rw [cnt] at F;change pre.2+c.2+(L.complete hm s h col).2+4≤layerFee n j M t w k+conclusionFee n r j M N t w k wm+6
-      omega
+      rw [cnt] at F
+      have F':(L.complete hm s h col).2≤conclusionFee n r j M N t w k wm:=F
+      exact (Nat.add_le_add_right (Nat.add_le_add AC F') 4).trans (Nat.add_le_add_left (by decide : 4≤6) _)
   change pre.2+3≤layerFee n j M t w k+_+6;omega
 
 #print axioms LiveStep.metricFee

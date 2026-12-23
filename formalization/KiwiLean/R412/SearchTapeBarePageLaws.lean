@@ -44,7 +44,7 @@ theorem bare_page_claims (all:AllReceipts H h) (bits:Word) (L:SourceLaws n bits)
       condition a.n a.rows a.o a.z sc ((a.put H sc host a.d rfl).1,a.charge.1):=by
     intro a sc host prepared word asGraph
     let inst:=host.2
-    letI : Nonempty a.z.2.key.Cells:=inst
+    let : Nonempty a.z.2.key.Cells:=inst
     obtain ⟨p,hp⟩:=host.1
     let C:=a.w.toCode p sc a.o List.mem_finRange
     let P:=a.expectedPage H sc p

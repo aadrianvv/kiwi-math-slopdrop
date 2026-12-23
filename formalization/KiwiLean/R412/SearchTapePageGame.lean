@@ -1,7 +1,5 @@
-import KiwiLean.R412.SearchTapeClockGameCost
 import KiwiLean.R412.SearchTapeClockProgram
 import KiwiLean.R412.SearchTapeClockTopology
-import KiwiLean.R412.SearchTapeInspectorWork
 import KiwiLean.R412.SearchTapePrintedGuard
 
 /-! A concrete attempted row consists of one normalized physical matrix,
@@ -37,21 +35,5 @@ theorem ClockCart.attempt_reads (p:ClockCart X I m) (hm:0<M) (B:Tables X I L E N
     H.baseAt H.extraAt
   exact S.trans (by rw [C.listed];rfl)
 
-/-- Extract the semantic common-width input from the actual written
-primitive fields. No external bit-size certificate about the realized
-clock trajectory is needed. -/
-theorem ClockCart.inputBits_of_rates (p:ClockCart X I m) (y:TapeRow m) (Q:Kit X I M N m)
-    (R:p.Reads y Q) (w k s:ℕ) (W:p.RawRates y N M w k) (B:Coeffs y s):
-    Q.InputBits (w+s+1):=by
-  have rc {v:QRead} {z:ℚ} (h:GoodRead v z) (vW:v.1.width≤w):Short (w+s+1) z:=
-    h.2 ▸ (raw_short _ vW).mono (by omega)
-  refine ⟨?_,?_,rc R.base (W.ink 0 (Nat.zero_le _) .K).1,rc R.bound (W.ink 0 (Nat.zero_le _) .b).1,
-    fun j hj=>rc (R.scales j hj) (W.ink j hj .scale).1,?_,?_⟩
-  · rw [←R.xs];exact R.cover
-  · intro i;rw [←R.vals];exact (B i).mono (by omega)
-  · intro j hj x z;exact rc (R.profile j hj x z) (W.profile j hj x z).1
-  intro i hi;have e: i∈p.names:=(R.names i).mpr hi;exact rc (R.mass i e) (W.mass i e).1
-
 #print axioms ClockCart.attempt_reads
-#print axioms ClockCart.inputBits_of_rates
 end KiwiLean.R412.BitWork

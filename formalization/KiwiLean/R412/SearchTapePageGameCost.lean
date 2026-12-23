@@ -1,4 +1,7 @@
 import KiwiLean.R412.SearchTapePageGame
+import KiwiLean.R412.SearchTapeRateInput
+import KiwiLean.R412.SearchTapeInspectorWork
+import KiwiLean.R412.SearchTapeClockGameCost
 import KiwiLean.R412.SearchTapeAdaptiveFees
 import KiwiLean.R412.SearchTapeGateWitness
 

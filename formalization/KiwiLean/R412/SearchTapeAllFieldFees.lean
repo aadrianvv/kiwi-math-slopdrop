@@ -36,7 +36,7 @@ theorem all_field_fees (h J:ℕ)(paid:AllSendFees H h J):
       cond a.n a.rows a.o a.z s ((a.put H s host a.d rfl).1,a.charge.1):=by
     intro a s host _prepared
     let inst:=host.2
-    letI : Nonempty a.z.2.key.Cells:=inst
+    let : Nonempty a.z.2.key.Cells:=inst
     obtain ⟨p,hp⟩:=host.1
     unfold cond;rw [a.put_page_eq H s host a.d rfl p hp]
     intro words nw graph u

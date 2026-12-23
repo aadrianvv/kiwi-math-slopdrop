@@ -75,7 +75,7 @@ theorem physical_closure (H:Diagram V E) (hh:H.Whole) (raw:AllReceipts H (hostCh
   have yes:flatAnswer width run t u≠none:=(machineAnswer_flat bits pages t u) ▸ stop
   obtain ⟨p,hp,truth,near⟩:=flatAnswer_quality width run bound sized (fun disk q=>(disk.interpret n).Valid H G q)
     valid (2*price h*H.optimum G*Real.log (2*(n:ℝ))^31) win t u yes
-  letI : Nontrivial (Fin n):=Fintype.one_lt_card_iff_nontrivial.mp (by simpa only [Fintype.card_fin] using hn)
+  let : Nontrivial (Fin n):=Fintype.one_lt_card_iff_nontrivial.mp (by simpa only [Fintype.card_fin] using hn)
   have attained:=truth.admits
   have lower:BddBelow {c|H.Admits G c}:=⟨1,fun _ test=>Diagram.Admits.one_le test con⟩
   exact ⟨p,(machineAnswer_flat bits pages t u).trans hp,truth,attained,csInf_le lower attained,near⟩
