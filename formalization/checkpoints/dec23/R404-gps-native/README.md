@@ -111,6 +111,31 @@ real mesh sequence and every independently chosen interior bias sequence
 approaching that time. The required geometric finite-cutoff convergence
 and probability estimate are still open, not renamed as checked results.
 
+## Literal crossing-state topology and compact crossings
+
+Following Schramm--Smirnov, *On the scaling limits of planar percolation*,
+§3 ([primary source](https://arxiv.org/abs/1101.5820)), take closed lower
+sets of the quad parameter space. A direct ultrafilter construction yields
+compactness; open predecessor/successor sections and approximation from
+below yield Hausdorffness, second countability and metrizability. This does
+not assume the existence of a critical scaling limit. Separately, a compact
+connected crossing can be cut to a smaller closed strip even when it has no
+path representation, using separation in the compact space of connected
+components. The full compact-crossing event is closed under Hausdorff/
+Vietoris variations of a rectangle and its two marked sides, with the
+colored ambient set fixed and closed. Direct source receipts below identify
+what has passed in the present checkpoint.
+
+The state now uses literal global charts and literal connected compact
+crossings. Its strip relation is an open sufficient quasicrossing
+comparison. This constructs a topology satisfying the required R404
+readout; equality with every detail of the published Schramm--Smirnov
+quad topology, and transfer of a continuum law from that published
+topology, are **not inferred**. Locally finite closed mosaics yield an
+actual continuous encoding of infinite Boolean configurations and have
+their exact compact crossing set as state. The planar specialization uses
+the original Euclidean triangular Voronoi formula, including closed edges.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
@@ -119,15 +144,26 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSAnnealedPivotal`
 - `KiwiLean.R404.Dec23GPSCadlagMarks`
 - `KiwiLean.R404.Dec23GPSCalibration`
+- `KiwiLean.R404.Dec23GPSClosedCrossings`
 - `KiwiLean.R404.Dec23GPSCofinalCutoffs`
+- `KiwiLean.R404.Dec23GPSContinuumStrip`
 - `KiwiLean.R404.Dec23GPSFourRays`
+- `KiwiLean.R404.Dec23GPSHereditaryMetric`
+- `KiwiLean.R404.Dec23GPSHereditaryState`
 - `KiwiLean.R404.Dec23GPSLimitFromCutoffs`
 - `KiwiLean.R404.Dec23GPSMarkedPathLaw`
 - `KiwiLean.R404.Dec23GPSMovingTime`
 - `KiwiLean.R404.Dec23GPSPivotalThinning`
 - `KiwiLean.R404.Dec23GPSPoissonCutoff`
+- `KiwiLean.R404.Dec23GPSQuadColoredState`
+- `KiwiLean.R404.Dec23GPSQuadComparison`
+- `KiwiLean.R404.Dec23GPSQuadParameters`
+- `KiwiLean.R404.Dec23GPSQuadPredecessors`
+- `KiwiLean.R404.Dec23GPSQuadTiling`
 - `KiwiLean.R404.Dec23GPSUniformClock`
 - `KiwiLean.R404.Dec23GPSUniformMarks`
 - `KiwiLean.R404.Dec23GPSUniformPoisson`
 
-The optional variant is in `formalization/optional/r404-gps-clock-refactor`. The two clock modules have unchanged entire nonimport bodies. Five variant modules passed; the accompanying three modified legacy reexports (PeelGauge, PeelConvex, TriangularCylinderHarris) describe a proposed coherent import refactor and are NOT counted as freshly replayed. Three full-rank-facing / obstruction files in `draft/` are explicit, not marked verified. No `sorry` or custom axiom has been used to check any claim in the receipt. No completed R404 badge is asserted.
+The fully literal incumbent signature extraction and exact adapter bodies are separately saved under `formalization/optional/r404-gps-signature-replay`, with byte offsets and SHA-256 values in `signature-identity.json`. These draft adapter sources count as checked only when accompanied by an explicit matching signature receipt.
+
+The optional variant is in `formalization/optional/r404-gps-clock-refactor`. The two clock modules have unchanged entire nonimport bodies. Five variant modules passed; the accompanying three modified legacy reexports (PeelGauge, PeelConvex, TriangularCylinderHarris) describe a proposed coherent import refactor and are NOT counted as freshly replayed. Full-rank-facing / physical compatibility and obstruction files in `draft/` are explicit, not marked verified. No `sorry` or custom axiom has been used to check any claim in the receipt. No completed R404 badge is asserted.
