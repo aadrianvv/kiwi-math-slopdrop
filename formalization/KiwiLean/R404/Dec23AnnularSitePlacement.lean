@@ -64,7 +64,7 @@ theorem radial_depth_is_coordinate {c x:Site}{r:ℕ}(inside:r≤latticeDist c x)
 theorem symmetric_depth_is_coordinate (c x:Site) (r:ℕ):
     (((latticeDist c x:ℕ):ℤ)-(r:ℤ)).natAbs=poleGap c.1 x.1 r ∨
     (((latticeDist c x:ℕ):ℤ)-(r:ℤ)).natAbs=poleGap c.2 x.2 r:=by
-  change (((max (x.1-c.1).natAbs (x.2-c.2).natAbs:ℕ):ℤ)-(r:ℤ)).natAbs=_ ∨ _
+  change (((max (x.1-c.1).natAbs (x.2-c.2).natAbs:ℕ):ℤ)-(r:ℤ)).natAbs=_ ∨ (((max (x.1-c.1).natAbs (x.2-c.2).natAbs:ℕ):ℤ)-(r:ℤ)).natAbs=_
   rw [poleGap_eq_modulus,poleGap_eq_modulus]
   rcases le_total (x.1-c.1).natAbs (x.2-c.2).natAbs with h|h
   · exact Or.inr (by rw [max_eq_right h])
