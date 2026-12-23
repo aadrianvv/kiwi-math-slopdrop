@@ -5,7 +5,7 @@ actual rare microscopic arms, with true plane connectivity including
 infinite-cluster realizations. No outer radius or sealing is assumed. -/
 noncomputable section
 open Set Relation Function MeasureTheory ProbabilityTheory
-open scoped ENNReal Classical ProbabilityTheory BigOperators symmDiff
+open scoped ENNReal NNReal Classical ProbabilityTheory BigOperators symmDiff
 namespace KiwiLean.R404.Triangular.PlaneFusion
 private theorem map_pair_restrict_of_power {R ν δ : ℝ} (hR : 0 < R) (hν : 0 < ν)
     (hδ : 136*ν ≤ δ) {c : Site} {z : PhysicalPlane} (hc : c ∈ locatedDisk R z ν)

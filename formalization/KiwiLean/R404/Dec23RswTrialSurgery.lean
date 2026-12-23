@@ -38,7 +38,9 @@ theorem boxSource_reads {R C b:ℝ}{H:ℕ}{c:Site}{z:PhysicalPlane}(R0:0<R)
     · rintro ⟨x,hx,y,hy,P⟩;exact ⟨x,hx,x,rfl,y,hy,P⟩
     · rintro ⟨x,hx,a,ha,y,hy,P⟩;have id:a=x:=Set.mem_singleton_iff.mp ha;exact ⟨a,id.symm ▸ hx,y,hy,P⟩
   rw [forms,forms]
-  exact exists_congr fun x=>exists_congr fun hx=>term hx
+  apply exists_congr
+  intro x
+  exact ⟨fun ⟨hx,h⟩=>⟨hx,(term hx).mp h⟩,fun ⟨hx,h⟩=>⟨hx,(term hx).mpr h⟩⟩
 
 theorem actual_strip_splice {R C b:ℝ}{c:Site}{H:ℕ}{z:PhysicalPlane}(R0:0<R)
     (close:dist (scaledEquilateral R c) z≤C/R)(rounding:16*C≤H)(wide:1024≤H)(room:1600*(H:ℝ)≤b*R):
@@ -63,7 +65,8 @@ theorem actual_strip_splice {R C b:ℝ}{c:Site}{H:ℕ}{z:PhysicalPlane}(R0:0<R)
   have lDisk:l∈locatedDisk R z ((H:ℝ)/(4*R)):=by
     apply (close_bound R0 close lbox).trans
     rw [div_le_div_iff₀ R0 (by positivity:0<4*R)]
-    nlinarith only [mul_le_mul_of_nonneg_right rounding R0.le,mul_le_mul_of_nonneg_right grow R0.le]
+    have bound:4*(2*(n:ℝ)+C)≤H:=by linarith only [rounding,grow,(Nat.cast_nonneg n:0≤(n:ℝ))]
+    nlinarith only [mul_le_mul_of_nonneg_right bound R0.le]
   have rOut:r∉Q.inside:=by
     intro hr
     have box:=Q.inside_subset_box hr

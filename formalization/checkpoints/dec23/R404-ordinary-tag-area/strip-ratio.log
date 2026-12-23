@@ -1,0 +1,2 @@
+'KiwiLean.R404.Triangular.PlaneFusion.actual_strip_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.PlaneFusion.rsw_source_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

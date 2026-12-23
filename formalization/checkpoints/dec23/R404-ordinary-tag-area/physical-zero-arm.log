@@ -1,0 +1,6 @@
+'KiwiLean.R404.Triangular.RecordCross.physical_zero_disk_amplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.RecordCross.physical_zero_scaled_disk_aperture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

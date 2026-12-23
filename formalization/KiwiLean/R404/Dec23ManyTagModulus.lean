@@ -22,7 +22,7 @@ theorem many_tag_modulus : ∃q:ℝ,0<q ∧ q≤1 ∧ ∀{ι:Type*} [Fintype ι]
   let c:=u z
   let t:=b*s
   let N:=annularTrialScale t n
-  let π:=modProjection (2*N+1)
+  let π₀:=modProjection (2*N+1)
   have st:64*s≤t:=Nat.mul_le_mul_right _ bwide
   have tN:t≤N:=Nat.le_mul_of_pos_right _ (by positivity:0<(4:ℕ)^n)
   have G:TaggedLayout N s c u:=⟨sp,st.trans tN,fun j=>(inside j).trans (by have h:=tN;change t/8≤N/4;omega),apart⟩
@@ -36,20 +36,20 @@ theorem many_tag_modulus : ∃q:ℝ,0<q ∧ q≤1 ∧ ∀{ι:Type*} [Fintype ι]
     change latticeDist (u j) x≤s at h
     change latticeDist c x≤t/4
     omega
-  have fit:Set.InjOn π (boxAround c N):=injective_on_ball c (by omega)
+  have fit:Set.InjOn π₀ (boxAround c N):=injective_on_ball c (by omega)
   let a:=((k:ℝ)+1)*armExponent
   let o:=A^(k+1)*(s:ℝ)^(-a)*(1-q)^n
   have q0:0≤1-q:=sub_nonneg.mpr q1
   have cutoff (w:Icc (0:ℝ) 1)(bw:(w:ℝ)∈Set.uIcc (p:ℝ) (v:ℝ)):
-     |(quotientBits (Torus (2*N+1)) w).real (periodicRoot π c u)-(siteLaw w).real (planeRoot c u)|≤o:=by
-    have raw:=cut π u z w Finset.univ (fun _=>s) foreign (by omega:20≤t) (le_rfl:N≤N) fit
+     |(quotientBits (Torus (2*N+1)) w).real (periodicRoot π₀ c u)-(siteLaw w).real (planeRoot c u)|≤o:=by
+    have raw:=cut π₀ u z w Finset.univ (fun _=>s) foreign (by omega:20≤t) (le_rfl:N≤N) fit
        (fun j=>(inside j).trans (by change t/8≤t/4;omega)) early (fun j _=>G.far_tag_fibre (diff j) le_rfl) 
        (fun _ _=>by omega) (fun _ _ _ _ ne=>G.disjoint_tags ne le_rfl le_rfl)
     have arms:=constant_arm_product u w Finset.univ (by omega:0<s) (cap w bw) le_rfl
     rw [Finset.card_univ,num,Nat.cast_add,Nat.cast_one] at arms
     exact raw.trans (mul_le_mul_of_nonneg_right arms (pow_nonneg q0 _))
-  have ee:{w|together π u w}=periodicRoot π c u:=Set.ext (fun w=>together_iff_root π u z w)
-  obtain ⟨w,between,move⟩:=together_abs_change π u p v
+  have ee:{w|together π₀ u w}=periodicRoot π₀ c u:=Set.ext (fun w=>together_iff_root π₀ u z w)
+  obtain ⟨w,between,move⟩:=together_abs_change π₀ u p v
   rw [ee] at move
   have diam:(N:ℝ)≤((b:ℝ)*(4:ℝ)^n)*(s:ℝ):=by
     dsimp only [N,t,annularTrialScale]

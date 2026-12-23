@@ -4,7 +4,7 @@ It directly supplies the comparison tested at the history scale H by the
 inside-out point/disk conditional arm coupling. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.PlaneFusion
-open Set MeasureTheory RectPivotal
+open Set MeasureTheory RectPivotal KiwiLean.R398.Arm
 open scoped ENNReal NNReal Classical
 
 theorem rsw_source_ratio_real {R C b:ℝ}{c:Site}{H m:ℕ}{z:PhysicalPlane}{p:Icc (0:ℝ) 1}{q u:ℝ}
