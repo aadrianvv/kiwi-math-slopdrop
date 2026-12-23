@@ -700,8 +700,389 @@ theorem lower_bound {m q : ℕ} (hq : 2 ≤ q) {c : ℝ} (hc0 : 0 < c) (hc1 : c 
       linarith
     linarith [hxf, hAc', hcast]
 
+
+/-- The pairs the graph keeps: those whose digit is not maximal. -/
+def graphPairs {n q : ℕ} (A : Finset (Fin n → Fin q)) (I : Finset (Fin n)) :
+    Finset ((Fin n → Fin q) × Fin n) :=
+  (A.product I).filter (fun p => (p.1 p.2).val ≤ q - 2)
+
+/-- The kept pairs are the complement of the maximal-digit pairs. -/
+theorem graphPairs_eq_sdiff {n q : ℕ} (hq : 2 ≤ q) (A : Finset (Fin n → Fin q))
+    (I : Finset (Fin n)) : graphPairs A I = A.product I \ maxPairs A I := by
+  ext p
+  simp only [graphPairs, maxPairs, Finset.mem_filter, Finset.mem_sdiff]
+  constructor
+  · rintro ⟨hp, hle⟩
+    refine ⟨hp, fun hmem => ?_⟩
+    have hne : (p.1 p.2).val = q - 1 := hmem.2
+    have := (p.1 p.2).isLt
+    omega
+  · rintro ⟨hp, hnot⟩
+    refine ⟨hp, ?_⟩
+    have hne : (p.1 p.2).val ≠ q - 1 := fun h => hnot ⟨hp, h⟩
+    have := (p.1 p.2).isLt
+    omega
+
+/-- **Inclusion–exclusion upper bound.** The full sumset exceeds the restricted one by at most
+the number of dropped pairs. -/
+theorem fullSum_card_le {n q : ℕ} (A : Finset (Fin n → Fin q)) (I : Finset (Fin n)) :
+    (fullSum A I).card
+      ≤ (graphSum A I).card + ((A.product I).card - (graphPairs A I).card) := by
+  have hsub : graphPairs A I ⊆ A.product I := Finset.filter_subset _ _
+  have hunion : graphPairs A I ∪ (A.product I \ graphPairs A I) = A.product I :=
+    Finset.union_sdiff_of_subset hsub
+  have hfull : fullSum A I
+      = graphSum A I ∪ ((A.product I \ graphPairs A I).image (fun p => addE p.1 p.2)) := by
+    have h1 : fullSum A I = (A.product I).image (fun p => addE p.1 p.2) := rfl
+    have h2 : graphSum A I = (graphPairs A I).image (fun p => addE p.1 p.2) := rfl
+    rw [h1, h2, ← Finset.image_union]
+    congr 1
+    exact hunion.symm
+  have hcard : (A.product I \ graphPairs A I).card
+      = (A.product I).card - (graphPairs A I).card := by
+    rw [Finset.card_sdiff, Finset.inter_eq_left.mpr hsub]
+  have hmain : (fullSum A I).card
+      ≤ (graphSum A I).card + (A.product I \ graphPairs A I).card := by
+    rw [hfull]
+    calc (graphSum A I ∪ ((A.product I \ graphPairs A I).image (fun p => addE p.1 p.2))).card
+        ≤ (graphSum A I).card
+            + ((A.product I \ graphPairs A I).image (fun p => addE p.1 p.2)).card :=
+          Finset.card_union_le _ _
+      _ ≤ (graphSum A I).card + (A.product I \ graphPairs A I).card :=
+          Nat.add_le_add_left Finset.card_image_le _
+  rw [hcard] at hmain
+  exact hmain
+
+
+/-- The digit image of the box. -/
+def digitImage (n q : ℕ) : Finset (Fin n → ℕ) :=
+  (Finset.univ : Finset (Fin n → Fin q)).image (fun a j => (a j).val)
+
+theorem card_digitImage (n q : ℕ) : (digitImage n q).card = q ^ n := by
+  rw [digitImage, Finset.card_image_of_injective _ ?_, card_box]
+  intro a a' h
+  funext j
+  exact Fin.ext (congrFun h j)
+
+theorem zero_mem_digitImage (n q : ℕ) (hq : 0 < q) : (0 : Fin n → ℕ) ∈ digitImage n q := by
+  simp only [digitImage, Finset.mem_image, Finset.mem_univ, true_and]
+  exact ⟨fun _ => ⟨0, hq⟩, by funext j; rfl⟩
+
+theorem addE_mem_digitImage {n q : ℕ} (hq : 2 ≤ q) {a : Fin n → Fin q} {i : Fin n}
+    (h : (a i).val ≤ q - 2) : addE a i ∈ digitImage n q := by
+  classical
+  simp only [digitImage, Finset.mem_image, Finset.mem_univ, true_and]
+  have hi : (a i).val + 1 < q := by have h' := (a i).isLt; omega
+  refine ⟨Function.update a i ⟨(a i).val + 1, hi⟩, ?_⟩
+  funext j
+  show ((Function.update a i ⟨(a i).val + 1, hi⟩) j).val = addE a i j
+  by_cases hj : j = i
+  · subst hj
+    simp [addE]
+  · rw [Function.update_of_ne hj, addE_of_ne hj]
+
+theorem graphSum_subset_digitImage {n q : ℕ} (hq : 2 ≤ q) (A : Finset (Fin n → Fin q))
+    (I : Finset (Fin n)) : graphSum A I ⊆ digitImage n q := by
+  intro x hx
+  simp only [graphSum, Finset.mem_image, Finset.mem_filter] at hx
+  obtain ⟨p, ⟨-, hp2⟩, rfl⟩ := hx
+  exact addE_mem_digitImage hq hp2
+
+theorem zero_not_mem_graphSum {n q : ℕ} (A : Finset (Fin n → Fin q)) (I : Finset (Fin n)) :
+    (0 : Fin n → ℕ) ∉ graphSum A I := by
+  intro hx
+  simp only [graphSum, Finset.mem_image, Finset.mem_filter] at hx
+  obtain ⟨p, -, hp⟩ := hx
+  have h2 := congrFun hp p.2
+  rw [addE_self] at h2
+  simp only [Pi.zero_apply] at h2
+  omega
+
+/-- The restricted sumset of the full box with the full basis is strictly smaller than the box:
+this is the `K = 1` case. -/
+theorem graphSum_card_lt (n q : ℕ) (hq : 2 ≤ q) :
+    (graphSum (Finset.univ : Finset (Fin n → Fin q)) (Finset.univ : Finset (Fin n))).card < q ^ n := by
+  have hsub := graphSum_subset_digitImage hq (Finset.univ : Finset (Fin n → Fin q))
+    (Finset.univ : Finset (Fin n))
+  have hssub : graphSum (Finset.univ : Finset (Fin n → Fin q)) (Finset.univ : Finset (Fin n))
+      ⊂ digitImage n q :=
+    Finset.ssubset_iff_of_subset hsub |>.mpr
+      ⟨0, zero_mem_digitImage n q (by omega), zero_not_mem_graphSum _ _⟩
+  calc (graphSum (Finset.univ : Finset (Fin n → Fin q)) (Finset.univ : Finset (Fin n))).card
+      < (digitImage n q).card := Finset.card_lt_card hssub
+    _ = q ^ n := card_digitImage n q
+
+
+theorem pow_succ_sub (m q : ℕ) (hq : 1 ≤ q) : q ^ (m + 1) - q ^ m = (q - 1) * q ^ m := by
+  have h2 : q ^ m * q = q ^ m * (q - 1) + q ^ m := by
+    have hq' : q = (q - 1) + 1 := by omega
+    nth_rewrite 2 [hq']
+    rw [Nat.mul_add, Nat.mul_one]
+  have h : q ^ (m + 1) = q ^ m * (q - 1) + q ^ m := by
+    rw [pow_succ]
+    exact h2
+  rw [h, Nat.add_sub_cancel, Nat.mul_comm]
+
+/-- A fibre of the graph condition has `(q-1) q^m` points. -/
+theorem card_fiber_le (m q : ℕ) (hq : 2 ≤ q) (i : Fin (m + 1)) :
+    ((Finset.univ : Finset (Fin (m + 1) → Fin q)).filter (fun a => (a i).val ≤ q - 2)).card
+      = (q - 1) * q ^ m := by
+  have hsum : (Finset.univ.filter (fun a : Fin (m + 1) → Fin q => (a i).val = q - 1)).card
+      + (Finset.univ.filter (fun a : Fin (m + 1) → Fin q => ¬ ((a i).val = q - 1))).card
+      = (Finset.univ : Finset (Fin (m + 1) → Fin q)).card :=
+    Finset.card_filter_add_card_filter_not _
+  have h1 : (Finset.univ.filter (fun a : Fin (m + 1) → Fin q => ¬ ((a i).val = q - 1)))
+      = Finset.univ.filter (fun a : Fin (m + 1) → Fin q => (a i).val ≤ q - 2) := by
+    ext a
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    have := (a i).isLt
+    omega
+  have h2 : (Finset.univ.filter (fun a : Fin (m + 1) → Fin q => ¬ ((a i).val = q - 1))).card
+      = q ^ (m + 1) - q ^ m := by
+    rw [card_max_fiber hq i, card_box] at hsum
+    omega
+  rw [← h1, h2, pow_succ_sub m q (by omega)]
+
+/-- The number of edges of the graph on the full box. -/
+theorem card_graphPairs_univ (m q : ℕ) (hq : 2 ≤ q) :
+    (graphPairs (Finset.univ : Finset (Fin (m + 1) → Fin q))
+        (Finset.univ : Finset (Fin (m + 1)))).card = (m + 1) * (q - 1) * q ^ m := by
+  have hkey : (graphPairs (Finset.univ : Finset (Fin (m + 1) → Fin q))
+      (Finset.univ : Finset (Fin (m + 1)))).card
+      = ∑ i ∈ (Finset.univ : Finset (Fin (m + 1))),
+          ((Finset.univ : Finset (Fin (m + 1) → Fin q)).filter
+            (fun a => (a i).val ≤ q - 2)).card := by
+    have h1 : (graphPairs (Finset.univ : Finset (Fin (m + 1) → Fin q))
+        (Finset.univ : Finset (Fin (m + 1)))).card
+        = ∑ p ∈ (Finset.univ : Finset (Fin (m + 1) → Fin q)).product
+            (Finset.univ : Finset (Fin (m + 1))),
+          (if (p.1 p.2).val ≤ q - 2 then (1 : ℕ) else 0) := by
+      rw [graphPairs, Finset.card_filter]
+    rw [h1, Finset.product_eq_sprod, Finset.sum_product, Finset.sum_comm]
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    rw [Finset.card_filter]
+  rw [hkey, Finset.sum_congr rfl (fun i _ => card_fiber_le m q hq i), Finset.sum_const,
+    Finset.card_univ, Fintype.card_fin, smul_eq_mul]
+  ring
+
+
+/-- The graph on the full box has density `1 - 1/q`. -/
+theorem card_graphPairs_ge (m q : ℕ) (hq : 2 ≤ q) {ε : ℝ} (hε : 1 ≤ ε * (q : ℝ)) :
+    (1 - ε) * ((q : ℝ) ^ (m + 1) * ((m : ℝ) + 1))
+      ≤ ((graphPairs (Finset.univ : Finset (Fin (m + 1) → Fin q))
+          (Finset.univ : Finset (Fin (m + 1)))).card : ℝ) := by
+  have hq0 : (0 : ℝ) < (q : ℝ) := by
+    have hq' : (0 : ℕ) < q := by omega
+    exact_mod_cast hq'
+  have hpow : (q : ℝ) ^ (m + 1) = (q : ℝ) ^ m * (q : ℝ) := pow_succ ..
+  have hqm : (0 : ℝ) < (q : ℝ) ^ m := pow_pos hq0 m
+  have hstep : (1 - ε) * (q : ℝ) ≤ (q : ℝ) - 1 := by nlinarith [hε]
+  have hcard : ((graphPairs (Finset.univ : Finset (Fin (m + 1) → Fin q))
+      (Finset.univ : Finset (Fin (m + 1)))).card : ℝ)
+      = ((m : ℝ) + 1) * ((q : ℝ) - 1) * (q : ℝ) ^ m := by
+    rw [card_graphPairs_univ m q hq]
+    have h1 : ((m + 1 : ℕ) : ℝ) = (m : ℝ) + 1 := by push_cast; ring
+    have h2 : ((q ^ m : ℕ) : ℝ) = (q : ℝ) ^ m := by push_cast; ring
+    have h3 : ((q - 1 : ℕ) : ℝ) = (q : ℝ) - 1 := by
+      rw [Nat.cast_sub (by omega : 1 ≤ q)]
+      norm_num
+    rw [Nat.cast_mul, Nat.cast_mul, h1, h2, h3]
+  rw [hcard, hpow]
+  have hpos : (0 : ℝ) ≤ (q : ℝ) ^ m * ((m : ℝ) + 1) := by positivity
+  nlinarith [hstep, hpos, hqm]
+
+/-- The whole box and the whole basis already give the matching upper bound. -/
+theorem fullSum_univ_card_le (m q : ℕ) (hq : 2 ≤ q) {ε : ℝ} (hε : 1 ≤ ε * (q : ℝ)) :
+    ((fullSum (Finset.univ : Finset (Fin (m + 1) → Fin q))
+        (Finset.univ : Finset (Fin (m + 1)))).card : ℝ)
+      ≤ (1 + ε * ((m : ℝ) + 1)) * (q : ℝ) ^ (m + 1) := by
+  have hq0 : (0 : ℝ) < (q : ℝ) := by
+    have hq' : (0 : ℕ) < q := by omega
+    exact_mod_cast hq'
+  have key := fullSum_card_le (Finset.univ : Finset (Fin (m + 1) → Fin q))
+    (Finset.univ : Finset (Fin (m + 1)))
+  have hprod : ((Finset.univ : Finset (Fin (m + 1) → Fin q)).product
+      (Finset.univ : Finset (Fin (m + 1)))).card = q ^ (m + 1) * (m + 1) := by
+    rw [Finset.product_eq_sprod, Finset.card_product, card_box]
+    simp
+  rw [hprod] at key
+  have hle : (graphPairs (Finset.univ : Finset (Fin (m + 1) → Fin q))
+      (Finset.univ : Finset (Fin (m + 1)))).card ≤ q ^ (m + 1) * (m + 1) := by
+    rw [← hprod]
+    exact Finset.card_le_card (Finset.filter_subset _ _)
+  have hgs : (graphSum (Finset.univ : Finset (Fin (m + 1) → Fin q))
+      (Finset.univ : Finset (Fin (m + 1)))).card < q ^ (m + 1) := graphSum_card_lt (m + 1) q hq
+  have hgsR : ((graphSum (Finset.univ : Finset (Fin (m + 1) → Fin q))
+      (Finset.univ : Finset (Fin (m + 1)))).card : ℝ) < (q : ℝ) ^ (m + 1) := by
+    have h1 : ((graphSum (Finset.univ : Finset (Fin (m + 1) → Fin q))
+        (Finset.univ : Finset (Fin (m + 1)))).card : ℝ) < ((q ^ (m + 1) : ℕ) : ℝ) := by
+      exact_mod_cast hgs
+    have h2 : ((q ^ (m + 1) : ℕ) : ℝ) = (q : ℝ) ^ (m + 1) := by push_cast; ring
+    linarith [h1, h2]
+  have hcast : ((fullSum (Finset.univ : Finset (Fin (m + 1) → Fin q))
+      (Finset.univ : Finset (Fin (m + 1)))).card : ℝ)
+      ≤ ((graphSum (Finset.univ : Finset (Fin (m + 1) → Fin q))
+        (Finset.univ : Finset (Fin (m + 1)))).card : ℝ)
+        + (((q ^ (m + 1) * (m + 1) : ℕ) : ℝ)
+          - ((graphPairs (Finset.univ : Finset (Fin (m + 1) → Fin q))
+            (Finset.univ : Finset (Fin (m + 1)))).card : ℝ)) := by
+    have h1 : (((graphSum (Finset.univ : Finset (Fin (m + 1) → Fin q))
+        (Finset.univ : Finset (Fin (m + 1)))).card
+          + (q ^ (m + 1) * (m + 1) - (graphPairs (Finset.univ : Finset (Fin (m + 1) → Fin q))
+            (Finset.univ : Finset (Fin (m + 1)))).card) : ℕ) : ℝ)
+        = ((graphSum (Finset.univ : Finset (Fin (m + 1) → Fin q))
+          (Finset.univ : Finset (Fin (m + 1)))).card : ℝ)
+          + (((q ^ (m + 1) * (m + 1) : ℕ) : ℝ)
+            - ((graphPairs (Finset.univ : Finset (Fin (m + 1) → Fin q))
+              (Finset.univ : Finset (Fin (m + 1)))).card : ℝ)) := by
+      rw [Nat.cast_add, Nat.cast_sub hle]
+    calc ((fullSum (Finset.univ : Finset (Fin (m + 1) → Fin q))
+        (Finset.univ : Finset (Fin (m + 1)))).card : ℝ)
+        ≤ _ := by exact_mod_cast key
+      _ = _ := h1
+  have hpairR : ((graphPairs (Finset.univ : Finset (Fin (m + 1) → Fin q))
+      (Finset.univ : Finset (Fin (m + 1)))).card : ℝ)
+      = ((m : ℝ) + 1) * ((q : ℝ) - 1) * (q : ℝ) ^ m := by
+    rw [card_graphPairs_univ m q hq]
+    have h1 : ((m + 1 : ℕ) : ℝ) = (m : ℝ) + 1 := by push_cast; ring
+    have h2 : ((q ^ m : ℕ) : ℝ) = (q : ℝ) ^ m := by push_cast; ring
+    have h3 : ((q - 1 : ℕ) : ℝ) = (q : ℝ) - 1 := by
+      rw [Nat.cast_sub (by omega : 1 ≤ q)]
+      norm_num
+    rw [Nat.cast_mul, Nat.cast_mul, h1, h2, h3]
+  rw [hpairR] at hcast
+  have hcastR : ((q ^ (m + 1) * (m + 1) : ℕ) : ℝ)
+      = (q : ℝ) ^ (m + 1) * ((m : ℝ) + 1) := by
+    rw [Nat.cast_mul]
+    have h1 : ((m + 1 : ℕ) : ℝ) = (m : ℝ) + 1 := by push_cast; ring
+    have h2 : ((q ^ (m + 1) : ℕ) : ℝ) = (q : ℝ) ^ (m + 1) := by push_cast; ring
+    rw [h1, h2]
+  rw [hcastR] at hcast
+  have hpow : (q : ℝ) ^ (m + 1) = (q : ℝ) ^ m * (q : ℝ) := pow_succ ..
+  rw [hpow] at hcast
+  have hqm : (0 : ℝ) < (q : ℝ) ^ m := pow_pos hq0 m
+  have hm1 : (0 : ℝ) ≤ (m : ℝ) + 1 := by positivity
+  have hexp : (1 + ε * ((m : ℝ) + 1)) * ((q : ℝ) ^ m * (q : ℝ))
+      = (q : ℝ) ^ m * (q : ℝ) + ε * (((m : ℝ) + 1) * ((q : ℝ) ^ m * (q : ℝ))) := by ring
+  rw [hpow, hexp]
+  have hmid : ((m : ℝ) + 1) * ((q : ℝ) - 1) * (q : ℝ) ^ m
+      = ((m : ℝ) + 1) * ((q : ℝ) ^ m * (q : ℝ)) - ((m : ℝ) + 1) * (q : ℝ) ^ m := by ring
+  rw [hmid] at hcast
+  have hbig : ((m : ℝ) + 1) * (q : ℝ) ^ m
+      ≤ ε * (((m : ℝ) + 1) * ((q : ℝ) ^ m * (q : ℝ))) := by
+    have h2 : 0 ≤ ((m : ℝ) + 1) * (q : ℝ) ^ m := by positivity
+    nlinarith [h2, hε, hq0]
+  linarith [hcast, hgsR, hbig]
+
+
+/-- The rectangle bound in the ranked `ε` form. -/
+theorem example_rectangle_lower (m q : ℕ) (hq : 2 ≤ q) {c ε : ℝ} (hc0 : 0 < c) (hc1 : c ≤ 1)
+    (hεq : ε * (q : ℝ) ≤ 1)
+    (A : Finset (Fin (m + 1 + 1) → Fin q)) (I : Finset (Fin (m + 1 + 1)))
+    (hA : c * (q : ℝ) ^ (m + 1 + 1) ≤ (A.card : ℝ))
+    (hI : c * ((m + 1 + 1 : ℕ) : ℝ) ≤ (I.card : ℝ)) :
+    (c ^ 3 / 32) * (1 + ε * ((m + 1 + 1 : ℕ) : ℝ)) * (q : ℝ) ^ (m + 1 + 1)
+      ≤ ((fullSum A I).card : ℝ) := by
+  have hq0 : (0 : ℝ) < (q : ℝ) := by
+    have hq' : (0 : ℕ) < q := by omega
+    exact_mod_cast hq'
+  have hN : (0 : ℝ) ≤ ((m + 1 + 1 : ℕ) : ℝ) := by positivity
+  have h1 : ε * ((m + 1 + 1 : ℕ) : ℝ) ≤ ((m + 1 + 1 : ℕ) : ℝ) / (q : ℝ) := by
+    have h2 : ε ≤ 1 / (q : ℝ) := by
+      rw [le_div_iff₀ hq0]
+      linarith
+    have h3 := mul_le_mul_of_nonneg_right h2 hN
+    calc ε * ((m + 1 + 1 : ℕ) : ℝ) ≤ (1 / (q : ℝ)) * ((m + 1 + 1 : ℕ) : ℝ) := h3
+      _ = ((m + 1 + 1 : ℕ) : ℝ) / (q : ℝ) := by ring
+  have hkey : (c ^ 3 / 32) * (1 + ε * ((m + 1 + 1 : ℕ) : ℝ)) * (q : ℝ) ^ (m + 1 + 1)
+      ≤ (c ^ 3 / 32) * (1 + ((m + 1 + 1 : ℕ) : ℝ) / (q : ℝ))
+        * (q : ℝ) ^ (m + 1 + 1) := by
+    have hQ : (0 : ℝ) ≤ (c ^ 3 / 32) * (q : ℝ) ^ (m + 1 + 1) := by positivity
+    nlinarith [h1, hQ]
+  exact le_trans hkey (lower_bound hq hc0 hc1 A I hA hI)
+
+/-- **The negative answer with no uniform constants.** For every `0 < δ < 1`, every retention
+`c ∈ (0,1]` and every proposed constant `C`, there is a digit-box example whose graph is
+`δ`-dense, whose restricted sumset is strictly smaller than `|A|` (so `K = 1` applies strictly),
+and for which *every* rectangle of relative sizes at least `c` has full sumset larger than `C|A|`. -/
+theorem no_uniform_constants (δ : ℝ) (hδ0 : 0 < δ) (hδ1 : δ < 1) (c C : ℝ) (hc0 : 0 < c)
+    (hc1 : c ≤ 1) :
+    ∃ (m q : ℕ), ∃ (_ : 2 ≤ q),
+      (1 - δ) * ((q : ℝ) ^ (m + 1 + 1) * ((m : ℝ) + 1 + 1))
+          ≤ ((graphPairs (Finset.univ : Finset (Fin (m + 1 + 1) → Fin q))
+            (Finset.univ : Finset (Fin (m + 1 + 1)))).card : ℝ) ∧
+      ((graphSum (Finset.univ : Finset (Fin (m + 1 + 1) → Fin q))
+        (Finset.univ : Finset (Fin (m + 1 + 1)))).card : ℝ) < (q : ℝ) ^ (m + 1 + 1) ∧
+      (∀ (A : Finset (Fin (m + 1 + 1) → Fin q)) (I : Finset (Fin (m + 1 + 1))),
+        c * (q : ℝ) ^ (m + 1 + 1) ≤ (A.card : ℝ) →
+        c * ((m + 1 + 1 : ℕ) : ℝ) ≤ (I.card : ℝ) →
+        C * (q : ℝ) ^ (m + 1 + 1) < ((fullSum A I).card : ℝ)) := by
+  obtain ⟨q, hq2, hqδ⟩ : ∃ q : ℕ, 2 ≤ q ∧ 1 ≤ δ * (q : ℝ) := by
+    obtain ⟨k, hk⟩ := exists_nat_gt (1 / δ)
+    refine ⟨max k 2, le_max_right _ _, ?_⟩
+    have hk2 : (2 : ℝ) ≤ (max k 2 : ℕ) := by
+      have : (2 : ℕ) ≤ max k 2 := le_max_right _ _
+      exact_mod_cast this
+    have hkd : 1 / δ ≤ (k : ℝ) := le_of_lt hk
+    have hkk : (k : ℝ) ≤ (max k 2 : ℕ) := by
+      have : k ≤ max k 2 := le_max_left _ _
+      exact_mod_cast this
+    have h1 : (1 : ℝ) ≤ δ * (1 / δ) := by
+      rw [mul_one_div, div_self (ne_of_gt hδ0)]
+    have h2 : δ * (k : ℝ) ≤ δ * (max k 2 : ℕ) := by
+      exact mul_le_mul_of_nonneg_left hkk (le_of_lt hδ0)
+    nlinarith [h1, h2, hkd, le_of_lt hδ0]
+  obtain ⟨m, hm⟩ : ∃ m : ℕ,
+      C < (c ^ 3 / 32) * (1 + (((m + 1 + 1 : ℕ) : ℝ)) / (q : ℝ)) := by
+    obtain ⟨m, hm⟩ := exists_nat_gt ((C * 32 / c ^ 3) * (q : ℝ) + 1)
+    refine ⟨m, ?_⟩
+    have hq0 : (0 : ℝ) < (q : ℝ) := by
+      have : (0 : ℕ) < q := by omega
+      exact_mod_cast this
+    have hc3 : 0 < c ^ 3 := by positivity
+    have hm' : (C * 32 / c ^ 3) * (q : ℝ) + 1 ≤ ((m + 1 + 1 : ℕ) : ℝ) := by
+      have h1 : ((m : ℝ)) > (C * 32 / c ^ 3) * (q : ℝ) + 1 := hm
+      have : (2 : ℝ) ≤ ((2 : ℕ) : ℝ) := by norm_num
+      push_cast
+      linarith
+    have hdiv : C * 32 / c ^ 3 < ((m + 1 + 1 : ℕ) : ℝ) / (q : ℝ) := by
+      have hX : (C * 32 / c ^ 3) * (q : ℝ) < ((m + 1 + 1 : ℕ) : ℝ) := by linarith [hm']
+      have hEq : ((C * 32 / c ^ 3) * (q : ℝ)) / (q : ℝ) = C * 32 / c ^ 3 := by
+        field_simp
+      rw [← hEq]
+      exact div_lt_div_of_pos_right hX hq0
+    have hstep : (c ^ 3 / 32) * (1 + C * 32 / c ^ 3) = c ^ 3 / 32 + C := by
+      field_simp
+    have hpos : 0 < c ^ 3 / 32 := by positivity
+    calc C < (c ^ 3 / 32) * (1 + C * 32 / c ^ 3) := by
+          rw [hstep]
+          linarith
+      _ ≤ (c ^ 3 / 32) * (1 + ((m + 1 + 1 : ℕ) : ℝ) / (q : ℝ)) := by
+          refine mul_le_mul_of_nonneg_left ?_ (le_of_lt hpos)
+          linarith [hdiv]
+  refine ⟨m, q, hq2, ?_, ?_, ?_⟩
+  · have hdens := card_graphPairs_ge (m + 1) q hq2 (ε := δ) hqδ
+    convert hdens using 2
+    push_cast
+    ring
+  · have := graphSum_card_lt (m + 1 + 1) q hq2
+    have h1 : ((graphSum (Finset.univ : Finset (Fin (m + 1 + 1) → Fin q))
+        (Finset.univ : Finset (Fin (m + 1 + 1)))).card : ℝ) < ((q ^ (m + 1 + 1) : ℕ) : ℝ) := by
+      exact_mod_cast this
+    have h2 : ((q ^ (m + 1 + 1) : ℕ) : ℝ) = (q : ℝ) ^ (m + 1 + 1) := by push_cast; ring
+    linarith [h1, h2]
+  · intro A I hA hI
+    have hlow := lower_bound (m := m) (q := q) hq2 hc0 hc1 A I hA hI
+    have hQ : (0 : ℝ) < (q : ℝ) ^ (m + 1 + 1) := by
+      have hq0 : (0 : ℝ) < (q : ℝ) := by
+        have hq' : (0 : ℕ) < q := by omega
+        exact_mod_cast hq'
+      positivity
+    nlinarith [mul_lt_mul_of_pos_right hm hQ, hlow]
+
 end KiwiLean.S0369
 
-#print axioms KiwiLean.S0369.bad_card_bound
-#print axioms KiwiLean.S0369.good_lower
-#print axioms KiwiLean.S0369.lower_bound
+#print axioms KiwiLean.S0369.card_graphPairs_ge
+#print axioms KiwiLean.S0369.fullSum_univ_card_le
+#print axioms KiwiLean.S0369.example_rectangle_lower
+#print axioms KiwiLean.S0369.no_uniform_constants
