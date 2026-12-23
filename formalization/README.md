@@ -820,6 +820,10 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 
 [Matrix-norm infrastructure](S0256-SCOPE.md) proves the Euclidean-column Hadamard inequality, column and real-eigenvalue operator-norm bounds, and norm one for nonempty diagonal sign matrices. The sign-real radius, central determinant lower bound, global Hölder assembly, and sharpness family remain outside the checked scope. Run `./replays/check-s0256.sh` for the strict cold replay and axiom audit.
 
+## S0605: jointly ergodic planar matching obstruction (partial)
+
+The [deterministic lattice obstruction](S0605-SCOPE.md) is verified for every blue subset of the candidate set: any assignment of blue partners to all red points forces two closed matched segments to intersect. The periodic residue counts, common Haar phase, and stationary jointly ergodic intensity-one point-process construction remain outside the checked scope. Run `./replays/check-s0605.sh` for the strict cold replay and axiom audit.
+
 ## S0410: ternary pure-O interval counterexample (partial)
 
 [Both endpoints, exhaustive midpoint exclusion, and the arbitrary-field level/Hilbert companion](S0410-SCOPE.md) are verified. The midpoint certificate covers all 341,055 ordered quartets in 231 kernel-checked chunks. The companion proves type four, complementary top-multiplication injectivity, and every midpoint Hilbert rank over any field. The exact codimension-one interval property is also proved. The general codimension-two interval theorem required for “first failing codimension exactly three” remains outside the checked scope, so this is not a full ranked closure. Run `S0410_JOBS=2 ./replays/check-s0410.sh` for the strict cold replay.
