@@ -1,21 +1,15 @@
-Intermediate terminal measured execution checkpoint. Previous strict modules Balls, Crowding, Permit, Cuts and Shield are preserved. New native exact checks: Wall (actual capped distance and bill), Name (actual orientation/margins/scaled initial), Sharing (both actual eligibility and signed floor equality), Locate (actual port test and first matching coordinate), Keys (actual binary index and distinct sort). Remaining new sources are provisional and not claimed verified here: CutCosts, Noise, Display, KeyCosts, Try, Bins, Greedy, Chart, Channel, Topology. The full ranked algorithm is not yet verified; no status change.
+Intermediate terminal measured execution checkpoint. Previous strict modules Balls, Crowding, Permit, Cuts and Shield are preserved. Verified source hash-matched receipts are recorded below; all other source files are explicit WIP pending native replay or integration. The full ranked algorithm is not yet verified; no status change.
 
 ```
-'KiwiLean.R412.BitWork.terminalWallScan_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KiwiLean.R412.BitWork.terminalWall_read' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KiwiLean.R412.BitWork.terminalWallScan_work' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KiwiLean.R412.BitWork.terminalCutCost_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KiwiLean.R412.BitWork.terminalInitial_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KiwiLean.R412.BitWork.terminalSharing_read' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KiwiLean.R412.BitWork.terminalPort_read' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KiwiLean.R412.BitWork.terminalLocate_read' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KiwiLean.R412.BitWork.terminalLocate_work' depends on axioms: [propext, Quot.sound]
-'KiwiLean.R412.BitWork.terminalIndex_read' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KiwiLean.R412.BitWork.sortedKeys_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KiwiLean.R412.BitWork.sortedKeys_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
-76b6208fe102ae8175b1a182111beb45c54fbe6914f01830ad5ecb3d2addf3ce  formalization/KiwiLean/R412/SearchTerminalWall.lean
-9ba7e03088eebe62d5b8c35ddc1a40ae6b48274698db7c9a9902c3e69d00932f  formalization/KiwiLean/R412/SearchTerminalName.lean
-9eab73c94dfbd1a5c4eb7a8067ca0c22f7dd26aa2d56c7cbf49edca8fb13b191  formalization/KiwiLean/R412/SearchTerminalSharing.lean
-98de86b218ef599da81a7f5b83f0587ad184cb065ffc012ce7223f642bc5a020  formalization/KiwiLean/R412/SearchTerminalLocate.lean
-b623b06872be1520371d196367eefdd53a8f34ffab83603cb97cdc48d171ab5b  formalization/KiwiLean/R412/SearchTerminalKeys.lean
+KiwiLean.R412.SearchTerminalCutCosts	2feb65123f617ab46d9ff1fd1b01b370fb8bd307302dd1d9e408776592c6781e	669b94a4099d1ab36983ab91469a55c2b2d56a497099815d23d2cf77efaee59a	4.871
+KiwiLean.R412.SearchTerminalWall	76b6208fe102ae8175b1a182111beb45c54fbe6914f01830ad5ecb3d2addf3ce	64cee3efc8e84c55f066057ad116f7386942f2f5f7f0aab6e5d84f79b74e2984	3.712
+KiwiLean.R412.SearchTerminalNoise	831cdfb66ddf66df17297d786454cade5af89a1931a979824e877188f2a9e956	c861f05480cccee3b1efd1dcef17d4cba3e7ef0e491bd1c8671a9c35c53f5f7a	3.539
+KiwiLean.R412.SearchTerminalName	9ba7e03088eebe62d5b8c35ddc1a40ae6b48274698db7c9a9902c3e69d00932f	4ea3df0546dabb42123cb8f8da8b7b81cab8e8ada843a9183ee760048b5aacfc	3.868
+KiwiLean.R412.SearchTerminalSharing	9eab73c94dfbd1a5c4eb7a8067ca0c22f7dd26aa2d56c7cbf49edca8fb13b191	1949ce4661d3f9f2173e3ef01fadac8838828652c5f8fae5360172286f35bc72	3.394
+KiwiLean.R412.SearchTerminalLocate	98de86b218ef599da81a7f5b83f0587ad184cb065ffc012ce7223f642bc5a020	eb9145317cf6726d0dfe2a51552037bd22265902a60137697a271beb0f3e0e44	3.373
+KiwiLean.R412.SearchTerminalKeys	b623b06872be1520371d196367eefdd53a8f34ffab83603cb97cdc48d171ab5b	274ce5d16d00372231d930ad22313ea1903bf5308eed566a1b398c65f335073b	3.869
+KiwiLean.R412.SearchTerminalTry	badd818aef0176c802a4a38e76f6f045ec488eb88cbb83ea519849a50e8acddb	021e7bb457ff605826331e2edabc696a42573ab46f1c8c88d1805fc25e0c4d89	3.619
+KiwiLean.R412.SearchTerminalChart	b332761786877d4489f808e102227ad70236b045088c7d15643f0aba679c0a8a	31e00db12fa9bea467af10b1efe03bb72b93cdc2152d7a5219c0a8b12dd8c288	2.840
+KiwiLean.R412.SearchTerminalChannel	42bbd3b1463436e0dad1b533af1f606aedfc4eaa9fa1c25a68a76aabb1f1073f	b2b3370c9f484eda810b5b6d379862a58c4cf37f32b49f40eafd382b711062db	3.296
+KiwiLean.R412.SearchTerminalTopology	96505e6b9bd9e4072730896a4c839dd59bf5c17e2a34bc20e0efbc7993e2b743	0db86176e472e324cc3613def50c625b24d77585babcac6d760c3a8406e9b8d6	2.936
 ```

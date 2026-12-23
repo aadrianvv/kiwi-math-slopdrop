@@ -40,8 +40,7 @@ theorem terminalTry_read {R S : Type*} (Z : Menu X I E A) (B : Tables X I L E N 
   unfold terminalTry Menu.tryGrid
   simp only [Bool.and_eq_true,he,hp,hc]
   split <;> rename_i h
-  · simp only [h,ite_true]
-    split <;> simp_all
+  · split <;> simp_all
   · simp
 
 #print axioms terminalTry_read

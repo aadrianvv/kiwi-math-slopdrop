@@ -94,7 +94,7 @@ theorem terminalNoiseTerm_work (d : Fin n→Fraction×ℕ) (fence : Fin slots→
   let raw : Fraction:=⟨⟨false,(draw i).1⟩,grid.1⟩
   have R : raw.width≤W := max_le wj wg
   have wr : r.1.width≤W+1 :=(pack_window raw).trans (Nat.add_le_add_right R 1)
-  have cr : r.2≤invBill W:=pack_charge raw W R
+  have cr : r.2 ≤ invBill W :=pack_charge raw W R
   have wp := raw_prod_width wr (ww.trans (Nat.le_succ W))
   have cp := mulQ_work r.1 w.1 wr (ww.trans (Nat.le_succ W))
   constructor

@@ -42,13 +42,14 @@ theorem terminalDisplayRow_read (port : Fin e→Bool×ℕ) (loc : Option (Fin a�
   dsimp only
   split
   · next h=>rw [ite_eq_left (E.mp h)];exact ⟨hn i,rfl⟩
-  · next h=>rw [ite_eq_right (fun H=>h (E.mpr H))]
+  · next h=>
+      rw [ite_eq_right (fun H=>h (E.mpr H))]
       cases hloc:loc.1 with
-      | none=>simp [hloc,zeroTape_ok.1,show CertifiedTape zeroTape from certified_bits 0]
+      | none=>simp [zeroTape_ok.1,show CertifiedTape zeroTape from certified_bits 0]
       | some p=>
         obtain ⟨j,t⟩:=p
         have H:=terminalGlobal_spec (reverse j) (t,1) (shift j) (hl j t hloc) (hs j)
-        simp only [hloc,Option.map_some]
+        simp only [Option.map_some]
         exact ⟨H.1,by rw [H.2]⟩
 
 #print axioms terminalDisplayRow_read

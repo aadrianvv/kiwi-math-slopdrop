@@ -31,7 +31,7 @@ def freshCheck (path : Fin f→List (Fin n)×ℕ) (v : Fin y→Fin n) (g : Fin f
 def disjointCheck (path : Fin f→List (Fin n)×ℕ) (g h : Fin f) (x : Fin n) : Bool×ℕ :=
   let a:=middlePaid path g
   let b:=middlePaid path h
-  (decide (x∈a.1→x∈b.1→g=h),a.2+b.2+5*(a.1.length+b.1.length+f+1)*(n+1))
+  (decide (x∈a.1→x∈b.1→ g = h),a.2+b.2+5*(a.1.length+b.1.length+f+1)*(n+1))
 
 def coverCheck (path : Fin f→List (Fin n)×ℕ) (v : Fin y→Fin n) (x : Fin n) : Bool×ℕ :=
   let a:=anyQ (fun u:Fin y=>(decide (v u=x),n+y+2)) (List.finRange y)
@@ -52,7 +52,7 @@ private theorem fixed_def {X F Y : Type} [Fintype F] [Fintype Y] [Fintype X]
     Z.fixed D v=true ↔
       ((∀ x y,v x=v y→x=y) ∧ (∀ g,v (D.src g)::(Z.middle g++[v (D.dst g)])=Z.path g) ∧
         (∀ g,(Z.middle g).Nodup) ∧ (∀ g x,x∈Z.middle g→∀ u,v u≠x) ∧
-        (∀ g h x,x∈Z.middle g→x∈Z.middle h→g=h) ∧
+        (∀ g h x,x∈Z.middle g→x∈Z.middle h→ g = h) ∧
         ∀ x,(∃u,v u=x)∨∃g,x∈Z.middle g) := by
   exact decide_eq_true_iff
 
@@ -64,7 +64,8 @@ theorem terminalFixed_read (path : Fin f→List (Fin n)×ℕ) (fee : Fin f→Fin
   unfold terminalFixed
   simp only [Bool.and_eq_true,everyQ_true,List.mem_finRange,true_implies,vertexInject,
     ribbonCheck,freshCheck,disjointCheck,coverCheck,anyQ_true,true_and,Bool.or_eq_true,
-    decide_eq_true_eq,middlePaid,Frame.middle]
+    decide_eq_true_eq]
+  simp only [middlePaid,Frame.middle]
   constructor
   · intro H
     exact ⟨H.1.1.1.1,fun g=>(H.1.1.1.2 g).1,fun g=>(H.1.1.1.2 g).2,
@@ -85,7 +86,7 @@ theorem terminalFees_read (path : Fin f→List (Fin n)×ℕ) (fee : Fin f→Fin 
     (terminalFees path fee N).1=(Frame.mk (fun g=>(path g).1) (fun g x y=>(fee g x y).1)).goodFees N := by
   apply Bool.eq_iff_iff.mpr
   rw [Frame.goodFees_iff]
-  unfold terminalFees Frame.Fees Frame.net Markers.Positive
+  unfold terminalFees Frame.Fees Frame.net Routing.Positive
   simp only [everyQ_true,List.mem_finRange,true_implies,feeCheck,decide_eq_true_eq]
   constructor
   · intro H
