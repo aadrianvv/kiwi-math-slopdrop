@@ -36,6 +36,27 @@
       "object_sha256": "c063d745482f273b84f621cdfbf6c48b9e7d4b414cd8a26b5ab76018af5b4e4a",
       "log_sha256": "3387cf9dbebad2c27f2e0bb3a1dc5128630319036a3dc393e3e851855944d76a",
       "audit": "'KiwiLean.S0012.Schedule.censoredRoute_states' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/FreshSelection",
+      "source_sha256": "787e0bd03e5d8dcc14a59823f4fae00e8e25b9c779b46cd3c93a8548070a1acc",
+      "object_sha256": "c54686498d50f9a78b2d224fde5aeebafa630757e83b055c4f720e3bf471a6b1",
+      "log_sha256": "a8c86d72a33388a4abc9e49407c112663de8d06224643e099ded1092809c8d0f",
+      "audit": "'KiwiLean.S0012.weighted_stopping_forest' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/SomeDescendant",
+      "source_sha256": "518cc49defed9a847a006d768a6b54d4b1d3fe2f279578c777ea8f3ede708ba2",
+      "object_sha256": "52f0fb5602f4f03098bfbafc5c0586068a0babf82b2cb58a9dfbfd86bf89a9cf",
+      "log_sha256": "f53d5a873ad8ce6f0ec945ef2977d6ad3384abd1d31ca1c66d3138c337d5edb7",
+      "audit": "'KiwiLean.S0012.ae_legal_some_descendant' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/PositiveSplit",
+      "source_sha256": "9ff316fd24b480e27066e3e487c851c78e20a3f6e29020036b41c4fc456752c8",
+      "object_sha256": "134064f00d444031965ff34f4e6a0f85ad19a4ca5548612679222f901d32403b",
+      "log_sha256": "323be0596956285dce5823b62491300832696ef1249e29a6ef6848b3c8506842",
+      "audit": "'KiwiLean.S0012.positiveSplit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.positiveSplit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.positiveSplit_le_inv' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
