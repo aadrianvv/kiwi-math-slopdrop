@@ -8,6 +8,7 @@ set_option autoImplicit false
 set_option synthInstance.maxSize 6144
 set_option maxHeartbeats 450000
 set_option quotPrecheck false
+open scoped Classical
 noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase
 open Adaptive Markers Stretch.Cone.Run Stretch Spread BitWork Bump Bump.Exact Perturbation Perturbation.Exact ForestMeter
@@ -55,9 +56,14 @@ theorem originalLaneReads {M sz:ℕ} (y:Point (CC).m) (st:Stage XX M) (rep:Repor
     (fun i=>congrArg EdgeCell.closed (rowsRead i))
     (fun x y=>(a.original_plan_data p scr ((DD).es.equiv.symm (Classical.choice (inferInstance : Nonempty EE))) x y).2)
     J.1 J.2.1
-  dsimp only
-  rw [I,←V]
-  exact D
+  let s:Accepted XX EE M (CC).m (CC).l sz:=⟨r,fun j i x=>(paintCell rows root cmp tag j i x).1,σ⟩
+  let A:=Carrier.accepted (DD).xs.equiv.symm (DD).es.equiv.symm s
+  let κ:=10*(CC).scales.b^2*r.S.amp*(ampScale (CC).chart.Δ M)
+  intro i
+  have U:=congrArg (fun ix:sb.Id→Slots (DD).xs.Id (DD).es.Id (CC).l M=>
+    (pageOrder PG DD ((PG).img.ordinalForms DD).1 rep eq edge ARR rows root cmp tag ix
+      (slotMeterDraw (DD).xs (DD).es sb w draw) grid (physicalRange (DD).xs.data.length).1 (PG).tile.picks i).1) I
+  exact U.trans ((D i).trans (congrArg (fun l:List (DD).xs.Id=>Carrier.orders HORD A l κ i) V))
 #print axioms originalLaneReads
 end KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase
 end

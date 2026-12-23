@@ -25,7 +25,7 @@ theorem terminal_header_words :
       (normalizedRead ((S).bRat,(S).bRat.width+3)) (normalizedRead ((S).delta,(S).delta.width+3))
       (normalizedRead ((S).K,(S).K.width+3)) i):=by
   let t:=a.terminalSize;let u:=a.terminalTime;let extra:=Fintype.card a.z.2.key.Nodes
-  have Y:=a.terminal_header_span p s;have H:=a.terminal_components;have S:=a.terminal_static_scalars p s
+  have Y:=a.terminal_header_span p s;have H:=a.terminal_components;have valS:=a.terminal_static_scalars p s
   have B:=a.preflightHead_actual p s;have F:=finiteFlags_le a.z.2.key
   have n:(C).N+2≤t:=by rw [←B.2.2.2.1];dsimp only [t,terminalSize,headTally];omega
   have ec:(D).es.data.length=Fintype.card a.z.2.key.Cells:=(a.metadata_live_sizes p s).2.2.1
@@ -43,8 +43,8 @@ theorem terminal_header_words :
     exact p.trans (by change fixedInt t≤u;dsimp only [u,terminalTime,t];omega)
   have M0:M+2≤t:=Y.2.2.2.1
   have L:(C).l+3≤t:=Y.2.2.1
-  refine ConstantCost.headers_work _ _ _ _ _ _ _ _ _ _ _ _ (bound_weaken S.2.2.1 le_rfl N)
-    (bound_weaken S.2.2.2.1 le_rfl N) (bound_weaken S.2.2.2.2 le_rfl N)
+  refine ConstantCost.headers_work _ _ _ _ _ _ _ _ _ _ _ _ (bound_weaken valS.2.2.1 le_rfl N)
+    (bound_weaken valS.2.2.2.1 le_rfl N) (bound_weaken valS.2.2.2.2 le_rfl N)
     (by omega) (by omega) (by omega) (by omega) (by omega)
     (fc _ (by omega)) (fc _ (by omega)) (fc _ (by omega)) (fc _ (by omega)) ?_
   have X:extra≤t:=by omega
