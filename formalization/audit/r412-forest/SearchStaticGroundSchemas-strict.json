@@ -1,0 +1,54 @@
+{
+  "module": "KiwiLean.R412.SearchStaticGroundSchemas",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticGroundSchemas.lean",
+  "source_sha256": "b32cf29298c826c127a8bb7b00c0d1eaaa464b42b6bb59b28ec1a2e346149fc8",
+  "object_sha256": "9d95f5be0bbbfdab34e227af8a8b865d3adf7bb2dc0a06ba2a23cd1037cdcad7",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticGroundSchemas\tb32cf29298c826c127a8bb7b00c0d1eaaa464b42b6bb59b28ec1a2e346149fc8\t9d95f5be0bbbfdab34e227af8a8b865d3adf7bb2dc0a06ba2a23cd1037cdcad7\t5.701",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.groundPoints_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.labelNames_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.labelNames_load",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.alphabetRows_order",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.alphabet_uniform",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.groundPoints_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.labelNames_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.labelNames_load' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.alphabetRows_order' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.alphabet_uniform' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
