@@ -561,6 +561,20 @@
       "object_sha256": "25ca71542e6c4ba36887d2363c33e028bdc95f1195fa4db9d45df041351ee78b",
       "log_sha256": "d0d703c9ae79a41ef8a3c7ead383a7e99c584ee8c46f852c25001371a2a7d0cc",
       "audit": "'KiwiLean.S0012.good_from_inf_stages' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.actual_positive_goodTree' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/HeavyWitness",
+      "source_sha256": "b573941174d97004b35ddb9236fb354412ba506367e8b3c03aa66d0c5120c927",
+      "object_sha256": "b2ab4cbe7c15572638f8bda32d8a0d7f54d7113b8218fbd14da02577ad4c0fae",
+      "log_sha256": "45ebe7f79db257a4f954d44e7725a9133d49ff5c8bd8e28064e168ce6c0bf597",
+      "audit": "'KiwiLean.S0012.heavy_uniform_cones' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.ae_full_mass_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.heavy_gw_witness' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/IntrinsicHeavyFlow",
+      "source_sha256": "d73a597f2b8b893ac61c75a54c217405a3e2b2e035ebbb5e86a947940bc2caf5",
+      "object_sha256": "bb3ddd3abdd96d7859471787a6c125698510d470e4714547009d8152558919c5",
+      "log_sha256": "46bd64834410b132a251fa1e7ae820f7d2b32d353afe7fd001f4af94745bab2a",
+      "audit": "'KiwiLean.S0012.heavy_all_log_moments' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.heavy_fullMassHausdorffDim' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.heavy_positive_every_transition' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.heavy_distinct_with_counts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.heavy_positive_natural' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.heavy_positive_exact' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
