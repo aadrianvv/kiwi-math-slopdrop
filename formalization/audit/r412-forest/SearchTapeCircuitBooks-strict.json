@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchTapeCircuitBooks",
+  "scope": "Checked graph-program postprocessing component: exact value, cost, or provenance of the report on the stored original page. Does not by itself certify the whole Las Vegas approximation.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeCircuitBooks.lean",
+  "source_sha256": "a42a49edf30274a07e4559d60d429df87d4bbc6d1f6a8bd26cf259822ff001b5",
+  "object_sha256": "6012627ab2cb1337c783a42bd6ba4b53931c837e7e3509a3e1d6ee7045ab15e2",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeCircuitBooks\ta42a49edf30274a07e4559d60d429df87d4bbc6d1f6a8bd26cf259822ff001b5\t6012627ab2cb1337c783a42bd6ba4b53931c837e7e3509a3e1d6ee7045ab15e2\t4.478",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.initial_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.BitWork.circuit_comparators",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.initial_control' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.circuit_comparators' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

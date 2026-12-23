@@ -1,4 +1,4 @@
-import KiwiLean.R412.SearchTapeCodeCircuit
+import KiwiLean.R412.SearchTapeCircuitBooks
 import KiwiLean.R412.SearchTapeExpectedReceipt
 import KiwiLean.R412.SearchMetadataClockBinding
 import KiwiLean.R412.SearchMetadataProofApplication
@@ -43,7 +43,7 @@ def originModel (bits:Word) :=
   let _e:=a.resultPieces p
   let _g:Adj (Fin a.n):=ForestMeter.flatAdj bits
   let _c:=(cart);let _d:=(dev)
-  let _atC:=code_circuit_setup (U:=(verifierBooks p).gaps.Id) (Z:=((books).xs.Id⊕(verifierBooks p).fresh.Id)) (n:=a.n) (H:=H) C
+  let _atC:=initial_control (U:=(verifierBooks p).gaps.Id) (Z:=((books).xs.Id⊕(verifierBooks p).fresh.Id)) (n:=a.n) (H:=H) C
   metadataApp% _atC [_v,_e,_g,_c,_d]
 #print axioms originModel
 end KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase
