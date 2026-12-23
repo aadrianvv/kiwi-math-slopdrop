@@ -1,17 +1,16 @@
-# R412 terminal measurement checkpoint (2026-12-23 08:49 UTC)
+# R412 terminal measurement checkpoint (2026-12-23 08:57 UTC)
 
-Partial, no ranked completion badge. Exact native Lean source/object SHA-256 and elapsed seconds from the strict replay; further script price/candidate cost and whole program wiring ongoing.
+Partial, no ranked completion badge. Exact native Lean source/object SHA-256 and elapsed seconds from the strict replay; previous 08:49 checkpoint is d158d59e4a9b7ea3e2d64aac7b1e99133c887a69. This adds full actual script candidate, display and order readback (Blueprint.orders), true cost for actual chart scores, cuts and sharing checks. Remaining terminal guard composition and global polynomial bit-time readout not verified.
 
 | Module | Source | Object | Seconds |
 |---|---|---|---|
-| SearchTerminalFinishCost | 9e481c0f59f6d3985737837d7d59983af81d847c61ff7de14667b838572e338f | 7823de817acc70d20e5580c6ac6e0a7a5ac5c6bd793fc2cd5a492b9faf062922 | 3.933 |
-| SearchTerminalLimitCircuit | d860866b4f6c7c141590475bf14807bb77e416e1ec94b4fa9d76fb5dcf52f962 | 71ba8decd4fd4dbda9e6d15f2d6a13b9908d6b7ece0ad60e6e34ec0798020539 | 5.004 |
-| SearchTerminalLimits | b15683dbfc40ca975ac8de791077ea37b97b59b3c4d545de46640cd33283ad32 | 85a4595c22a2696bf1d1e3fe9b8005bd658e629b03502c44d08d8e75f3b3c999 | 4.175 |
-| SearchTerminalWeights | 1c40a9f49ef9273bd541b44b755023e81f9b4d67c8e671c1cbd7ffe080926509 | 4cfb35f5d625ebc65c2ed900fd80c775bfd33e67fa7b10293ca785fcf22cf9e2 | 7.649 |
-| SearchTerminalWeightCost | 3cedacf67f9ce04bc620313683ec3a68e9cc3d43c458081cef25b414795c955c | b68ec9d33cbafacc4b133005e95b66e0d28c476ce0d95137294d07e105da5f92 | 3.268 |
-| SearchTerminalLaneBill | 8839c261c8b0c1d6fa76bc32494390a78b9211be9feae0ebbc806ae508618eca | 43be9ca0924332ca80fcf11c08b80a92337a6f7a715fc441a2c26d2aa1e05167 | 3.705 |
-| SearchTerminalChartShare | 81bf3ab91ffb94d18f4009fea6494003c22400af4f1c396dc1871e4b883b2048 | 001da86e68543d67ab282e1381ba2dd167e3b773b965f8207dd41ebdc3c898fd | 2.850 |
-| SearchTerminalChartCandidate | 7267af00f584332fb718765e15bc82ccc3ddeb02abb7036f81f6cca622984475 | 08f69d04881bf997a9e9a4b59c25d9dedfe9aac1c40ed78e17847719dfdb668a | 2.739 |
-| SearchTerminalLocateCert | 57c2f3f0d26ceb999fe474086d6e8537a9083ddeed34b141b3810733090b149c | f1bafd96b8d00dcbb27e3428ff04d3f3c686d314cab9ad06260e68ed0d3cfb8f | 2.914 |
-| SearchTerminalScriptShare | 2955588131cd8383d1055e08c5e6dc8565a8c75187b3f60f52bb53cc08d0a345 | c2a4117afc071479b11719adb4dec2576706782409489e3eea2742bdefdacd17 | 3.389 |
-| SearchTerminalBumpCosts | 9da748e19861fb0270e16fe6996ff29d6748c09110959733d0d243c16c371658 | a0d21bb55b7453120afbe50589886f1be5998c7f8067d887d050e350c834c2c2 | 3.309 |
+| SearchTerminalScriptCandidate | a26232844eb719d8e848ed324aab21ec0472afd6556b8185e0b92fc2bdddf6d8 | c3e1d96b1dc855d9fffd47c7d5843023a85129a84d613b0f1a0d4a99ed5f8114 | 4.612 |
+| SearchTerminalScriptPrices | 235d74caa1d8d4ce5f8b78ab3ce7e2599ef5ef667708bfea6b9d5fb5581910d2 | 4f731a8de8568122c77734b0cb8efb62a854680f41758f3f6877a3738f6f4701 | 5.135 |
+| SearchTerminalScriptCert | f784db2453babc2179522ff95e9609df2077d74ca546f0ebf65dafbd512282b2 | 84db2e250f1e6fceb9d51702aa89c8313ade82d9be938fd18ecbd6796673fce4 | 3.308 |
+| SearchTerminalScriptDisplay | 46555612fb1b1ef2fb59e650f9d95e41b25f4807c0271edd686450859b301458 | 8b6f49ff5431776c38a090b3e04a2939608e789e7e9ea763321781188e11975b | 3.334 |
+| SearchTerminalChartCost | 03796fa7526d945bb610c23ead0dafe6eb65996d2789c7f5a34c58e37c9e3d20 | 1672b6d7d9fa90491f94157b349286504d12ba2dc77146a3fede194af94096c4 | 3.670 |
+| SearchTerminalChartCutsCost | 02d2237324bfb4c637f6dc6664003369e1ddae445be4d0866bae608576b9f019 | 67ff2f483cb2972e3ce253ac1bc20b8bfe02a81d739a44d81d5a07081ec3222a | 3.484 |
+| SearchTerminalChartShareCost | db30bdeacf6f49b0fde2adc9233514080e761a42434b6c6e0c1d828b7c27efd2 | 37ab4672c7ae6e66d344b3a83db18cd03ec6900a1fff514d7a29376f411204ed | 3.906 |
+| SearchTerminalScriptLane | 1ec5e197207828c2883adbd51f9872ce0549f0402f8075b7881a3166c3383744 | 468c7d3ddf9da93507be1dbbcba867c5d80f8e8f6879aa735351fd1627ed5eb0 | 3.176 |
+| SearchTerminalScriptOrders | 443bf8dbef3950ea21f15c9f2d8cf44ff3fba5088f4673648134525ca12a848c | 2c784fa40bc329c2c78996a78dd83b70d38e1310e3185dda5a86a2f315c6d49b | 3.736 |
+| SearchTerminalCandidateCost | 1e595e3c9e611bf8dc8399cebcbb98175a51f7fc00ff2c5a78e4eb610fd20ac6 | 9764476ae5ae2d5b96d5419fe730f503a9849942e4011b9c608d506873fc7886 | 5.197 |

@@ -48,7 +48,7 @@ theorem chartScore_work (s : FormCells (Fin e) v f j)
   let cap:=fun j=>capWire (index j).2.1 M
   let noise:=terminalNoise (d x) fenc b cap draw grid
   let init:=cellInitial s len score amp longer x i
-  have Cb:=cb i
+  have Cb : base.2≤K:=cb i
   have Lcost : L.2≤2*K+2:=by
     change base.2+(len base.1).2+2≤_
     have :=clen base.1;omega
@@ -57,7 +57,7 @@ theorem chartScore_work (s : FormCells (Fin e) v f j)
     have :=cscore base.1 x;omega
   have H := terminalInitial_bound (cellBack s i) (cellReverse s i) amp L longer S W (2*K+2) hW
     ((ck i).trans (by omega)) ((cr i).trans (by omega))
-    ⟨wa,ca.trans (by omega)⟩ ⟨wlen base.1,Lcost⟩ ⟨wl,cl.trans (by omega)⟩ ⟨wscore base.1 x,Scost⟩
+    (by exact ⟨wa,ca.trans (by change K≤2*K+2;omega)⟩) (by exact ⟨wlen base.1,Lcost⟩) (by exact ⟨wl,cl.trans (by change K≤2*K+2;omega)⟩) (by exact ⟨wscore base.1 x,Scost⟩)
   have Wle : W≤U₀:=le_max_left ..
   have Kle : K≤B₀:=le_max_of_le_right (by omega)
   have hc : ∀ j,CertifiedTape (cap j).1:=fun j=>(capWire_read (index j).2.1 M).1
@@ -71,15 +71,21 @@ theorem chartScore_work (s : FormCells (Fin e) v f j)
     (fun y=>(cd x y).trans Kle) CF Cb' Ccap (fun j=>(cj j).trans Kle) (cg.trans Kle)
   let U:=chartMixedWidth W l M slots+3
   let B:=chartMixedCost K W n e l M slots+K
-  have wi : init.1.width≤U:=H.1.trans ((le_max_left ..).trans (by unfold U;omega))
-  have ci : init.2≤B:=H.2.trans ((le_max_left ..).trans (by unfold B;omega))
-  have wn : noise.1.width≤U:=T.1.trans ((le_max_right ..).trans (by unfold U;omega))
-  have cn : noise.2≤B:=T.2.trans ((le_max_right ..).trans (by unfold B;omega))
+  have wi₀ : init.1.width≤chartMixedWidth W l M slots:=H.1.trans (le_max_left ..)
+  have ci₀ : init.2≤chartMixedCost K W n e l M slots:=H.2.trans (le_max_left ..)
+  have wn₀ : noise.1.width≤chartMixedWidth W l M slots:=T.1.trans (le_max_right ..)
+  have cn₀ : noise.2≤chartMixedCost K W n e l M slots:=T.2.trans (le_max_right ..)
+  have wi : init.1.width≤U:=wi₀.trans (by unfold U;omega)
+  have ci : init.2≤B:=ci₀.trans (by unfold B;omega)
+  have wn : noise.1.width≤U:=wn₀.trans (by unfold U;omega)
+  have cn : noise.2≤B:=cn₀.trans (by unfold B;omega)
   have G:=terminalScore_bound init noise (cellReverse s i) U B (by unfold U;omega)
     ((cr i).trans (by unfold B;omega)) ⟨wi,ci⟩ ⟨wn,cn⟩
   refine ⟨G.1,?_⟩
   change (terminalScore init noise (cellReverse s i)).2+base.2+3≤_
   have h:=G.2
+  change (terminalScore init noise (cellReverse s i)).2≤stageK U B 3 at h
+  change (terminalScore init noise (cellReverse s i)).2+base.2+3≤stageK U B 3+K+3
   omega
 
 #print axioms chartScore_work
