@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R412.SearchStaticRuntimeDimensions",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticRuntimeDimensions.lean",
+  "source_sha256": "70f7231eb91086bc7bbaadde282f47db922e21552e1fe6255f4d40ac3c8e6c00",
+  "object_sha256": "cb9ad2def8c81d82501d389f359bf91f66799a1abca41e23dc06d06761005b7e",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticRuntimeDimensions\t70f7231eb91086bc7bbaadde282f47db922e21552e1fe6255f4d40ac3c8e6c00\tcb9ad2def8c81d82501d389f359bf91f66799a1abca41e23dc06d06761005b7e\t3.112",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.SparseMeter.degreeActual",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.SparseMeter.rowsAtSizes_eq",
+      "axioms": [
+        "propext"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.SparseMeter.degreeActual' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.SparseMeter.rowsAtSizes_eq' depends on axioms: [propext]\n"
+}

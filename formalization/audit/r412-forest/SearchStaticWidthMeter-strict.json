@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticWidthMeter",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticWidthMeter.lean",
+  "source_sha256": "3ff97ac0d7f48600ec2a28449ce02c0c85be6283c8a9d5d8bda8600030e07379",
+  "object_sha256": "a558acb7675e39eb678c4db6be1f6d933b09e7b5e8e09400dc86c955a151965f",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticWidthMeter\t3ff97ac0d7f48600ec2a28449ce02c0c85be6283c8a9d5d8bda8600030e07379\ta558acb7675e39eb678c4db6be1f6d933b09e7b5e8e09400dc86c955a151965f\t4.158",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.widthMeter_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.useWidth_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.widthMeter_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.useWidth_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
