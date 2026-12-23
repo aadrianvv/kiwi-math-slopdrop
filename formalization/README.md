@@ -828,6 +828,14 @@ the interval length. The aspect ratio `|A|/|B| = q^N H/N` is independent of the 
 `|B|` grows, so the failure persists under `|A|/|B| ≤ ω(|B|)` for every `ω → ∞`. See the
 [strict replay script](replays/check-s0369.sh).
 
+## R229: type-two pure `O`-sequences (partial)
+
+[The box model](KiwiLean/R229/Basic.lean) sets up the rank numbers of a union of two exponent boxes,
+i.e. of a pure monomial order ideal of type two: box cardinality, vanishing above the total degree and
+the complement symmetry `p_V(k) = p_V(n_V - k)`. The ranked unimodality theorem and its
+truncated-drop machinery are not formalized; see [the scope note](R229-SCOPE.md) and the
+[replay script](replays/check-r229.sh).
+
 ## S0141: Lassak's simplex-cycle inequality
 
 [Full ranked scope](S0141-SCOPE.md) is verified in an arbitrary real inner product space, so the
