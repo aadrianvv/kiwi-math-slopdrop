@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Convex.Function
+import Mathlib.Basic.Real.Basic
 import Mathlib.Analysis.Convex.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -7,7 +9,7 @@ this is the elementary final step of the strongly-convex radial body proof. -/
 namespace KiwiLean.S0002.GaugeConvex
 noncomputable section
 open Set
-variable {E : Type*} [AddCommGroup E] [Module ℝ E]
+variable {E : Type*}
 
 /-- The sublevel set of the squared gauge is its actual gauge unit ball. -/
 lemma squared_sublevel (φ : E→ℝ) (hφ : ∀ x,0≤φ x) :
@@ -21,6 +23,8 @@ lemma squared_sublevel (φ : E→ℝ) (hφ : ∀ x,0≤φ x) :
     nlinarith [mul_self_lt_mul_self (show 0≤(1:ℝ) by norm_num) H]
   · intro h
     nlinarith [sq_nonneg (φ x),mul_self_le_mul_self (hφ x) h]
+
+variable [AddCommGroup E] [Module ℝ E]
 
 /-- Triangle inequality for the gauge, based on the actual convexity of
 its sublevel set and positive real homogeneity. -/
@@ -46,8 +50,12 @@ theorem triangle_of_convex_unit (φ : E→ℝ) (hnn : ∀ x,0≤φ x)
   have hsum : a/t+b/t=1 := by dsimp [t];field_simp [show a+b≠0 by exact ht.ne']
   have H := hc hmX hmY (div_nonneg ax.le ht.le) (div_nonneg ay.le ht.le) hsum
   change φ ((a/t)•(a⁻¹•x)+(b/t)•(b⁻¹•y))≤1 at H
-  have hax : (a/t)*a⁻¹=t⁻¹ := by field_simp [ax.ne',ht.ne']
-  have hay : (b/t)*b⁻¹=t⁻¹ := by field_simp [ay.ne',ht.ne']
+  have hax : (a/t)*a⁻¹=t⁻¹ := by
+    calc (a/t)*a⁻¹ = (a*a⁻¹)*t⁻¹ := by rw [div_eq_mul_inv];ring
+         _ = t⁻¹ := by rw [mul_inv_cancel₀ (show a≠0 from ax.ne'),one_mul]
+  have hay : (b/t)*b⁻¹=t⁻¹ := by
+    calc (b/t)*b⁻¹ = (b*b⁻¹)*t⁻¹ := by rw [div_eq_mul_inv];ring
+         _ = t⁻¹ := by rw [mul_inv_cancel₀ (show b≠0 from ay.ne'),one_mul]
   rw [smul_smul,smul_smul,hax,hay,←smul_add,hh _ _ (inv_nonneg.mpr ht.le)] at H
   have H' : φ (x+y)/t≤1 := by simpa [div_eq_mul_inv,mul_comm] using H
   exact (div_le_iff₀ ht).mp H' |>.trans_eq (one_mul t)

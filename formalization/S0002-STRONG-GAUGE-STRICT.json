@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "invocation": "lean -j1 -DwarningAsError=true --error=hasSorry",
+  "scope": "Only individually listed strict source and object pairs. No full Schaeffer girth badge claim.",
+  "modules": [
+    {
+      "module": "GaugeConvex",
+      "source_sha256": "c2de972c8f11dd9bc839be48db9c2c3473ec9cd4f19714e79a59d2c73fa2b6c0",
+      "object_sha256": "90cd3d1247f29659599bf9c4353bf122dbaadd64bfcf97e566e519dd3e2f762e",
+      "log_sha256": "2de25f9d58d8ccf5774fc7319fbac5ead364874694785c77a2f65bd6e868cd8f",
+      "receipt": "'KiwiLean.S0002.GaugeConvex.triangle_of_convex_unit' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "FamilyHessianBase",
+      "source_sha256": "1691b6fcf1d017e591b3da2041259111b72b5ef575b408fb5b2e246330d9e035",
+      "object_sha256": "c8255d5516801882f9baf4797aaf915499b1413015110e4a1605c586c656298f",
+      "log_sha256": "f870c15404e7fe6d029d3e150fdb9298367f8aba27ee213ca72bd85eb4723ffa",
+      "receipt": "'KiwiLean.S0002.FamilyHessian.physical_hessian_cont' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0002.FamilyHessian.hess_actual' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "FamilyHessianZero",
+      "source_sha256": "1756505e9f6bca851029dd42ca88daa421e089c05cd4de8ed969fd18e09e6f6a",
+      "object_sha256": "e40a39f996226ecc538611f7b1c3ea4984a97735e63ba5d9a8c67791553c5458",
+      "log_sha256": "c3f8d47eacfe9f91019787761ff2d86bae327a950ed816e276d59a3b41c948e4",
+      "receipt": "START=2026-12-23T03:13:39Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\n1756505e9f6bca851029dd42ca88daa421e089c05cd4de8ed969fd18e09e6f6a  KiwiLean/S0002/FamilyHessianZero.lean\n'KiwiLean.S0002.FamilyHessian.zero_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]\nEXIT=0\nEND=2026-12-23T03:13:43Z\n1756505e9f6bca851029dd42ca88daa421e089c05cd4de8ed969fd18e09e6f6a  KiwiLean/S0002/FamilyHessianZero.lean\ne40a39f996226ecc538611f7b1c3ea4984a97735e63ba5d9a8c67791553c5458  .lake/build/lib/lean/KiwiLean/S0002/FamilyHessianZero.olean\n"
+    },
+    {
+      "module": "FamilyHessianUniform",
+      "source_sha256": "4455268d91c936395a63ab4d7479b5006eadd965f31defb59d3968491629c907",
+      "object_sha256": "9c14211b1499b363961db4b013a78074041fa8a552750ee6eaf128ba663ada2a",
+      "log_sha256": "a041371cd139ebf6002c785debc57b801e03d22b59bd9df2b4b0f3e8618b3df5",
+      "receipt": "START=2026-12-23T03:15:27Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\n4455268d91c936395a63ab4d7479b5006eadd965f31defb59d3968491629c907  KiwiLean/S0002/FamilyHessianUniform.lean\n'KiwiLean.S0002.FamilyHessian.energy_uniform_strong' depends on axioms: [propext, Classical.choice, Quot.sound]\nEXIT=0\nEND=2026-12-23T03:15:31Z\n4455268d91c936395a63ab4d7479b5006eadd965f31defb59d3968491629c907  KiwiLean/S0002/FamilyHessianUniform.lean\n9c14211b1499b363961db4b013a78074041fa8a552750ee6eaf128ba663ada2a  .lake/build/lib/lean/KiwiLean/S0002/FamilyHessianUniform.olean\n"
+    },
+    {
+      "module": "GaugeCriterion",
+      "source_sha256": "a004257278ec82daa35ce3806011e8030d3bb249cd40ee6561a9e1f716bd4544",
+      "object_sha256": "a1907ab2bba62412e0b835bc2dd6b467ff75b24ab1f93e699f92fd111cbe79b6",
+      "log_sha256": "ca3fb450d01aa17074a71522f6d8ba3bed1f0759f88c27cbdd24780ac4c8813a",
+      "receipt": "START=2026-12-23T03:16:40Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\na004257278ec82daa35ce3806011e8030d3bb249cd40ee6561a9e1f716bd4544  KiwiLean/S0002/GaugeCriterion.lean\n'KiwiLean.S0002.GaugeCriterion.energy_line_strict' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0002.GaugeCriterion.energy_convex' depends on axioms: [propext, Classical.choice, Quot.sound]\nEXIT=0\nEND=2026-12-23T03:16:46Z\na004257278ec82daa35ce3806011e8030d3bb249cd40ee6561a9e1f716bd4544  KiwiLean/S0002/GaugeCriterion.lean\na1907ab2bba62412e0b835bc2dd6b467ff75b24ab1f93e699f92fd111cbe79b6  .lake/build/lib/lean/KiwiLean/S0002/GaugeCriterion.olean\n"
+    },
+    {
+      "module": "BlendShapeCore",
+      "source_sha256": "47de4144d4763fe0e768cb3d58504b25007e5f631f0b5e8b312a9ba6d05fb31c",
+      "object_sha256": "1da6922ad06be810fc1940a2d51f9133a1665d84baf77d44512293cff958962b",
+      "log_sha256": "38363e36d5ccfb66b9291d9d74791baf94c00f6760511868c28e159d1c997eb6",
+      "receipt": "START=2026-12-23T03:16:42Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\n47de4144d4763fe0e768cb3d58504b25007e5f631f0b5e8b312a9ba6d05fb31c  KiwiLean/S0002/BlendShapeCore.lean\n'KiwiLean.S0002.FamilyHessian.rEuclidean_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0002.FamilyHessian.blend_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\nEXIT=0\nEND=2026-12-23T03:16:46Z\n47de4144d4763fe0e768cb3d58504b25007e5f631f0b5e8b312a9ba6d05fb31c  KiwiLean/S0002/BlendShapeCore.lean\n1da6922ad06be810fc1940a2d51f9133a1665d84baf77d44512293cff958962b  .lake/build/lib/lean/KiwiLean/S0002/BlendShapeCore.olean\n"
+    },
+    {
+      "module": "FamilyHessian",
+      "source_sha256": "f0439176f546ae0df7e3480b7948bf4b4d59bd0dfad945d60778e6c14d11da39",
+      "object_sha256": "881e7c4c88fbdbd1039776308097c653add59f7cca94ea54c98d59b1b3ec0be2",
+      "log_sha256": "75b5bdc6e93cd067ff5186672ca5bb958597609df5e0e24b1b06545f20db3888",
+      "receipt": "START=2026-12-23T03:16:46Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\nf0439176f546ae0df7e3480b7948bf4b4d59bd0dfad945d60778e6c14d11da39  KiwiLean/S0002/FamilyHessian.lean\n'KiwiLean.S0002.FamilyHessian.blend_energy_uniform_strong' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0002.FamilyHessian.hess_actual' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0002.FamilyHessian.energy_uniform_strong' depends on axioms: [propext, Classical.choice, Quot.sound]\nEXIT=0\nEND=2026-12-23T03:16:49Z\nf0439176f546ae0df7e3480b7948bf4b4d59bd0dfad945d60778e6c14d11da39  KiwiLean/S0002/FamilyHessian.lean\n881e7c4c88fbdbd1039776308097c653add59f7cca94ea54c98d59b1b3ec0be2  .lake/build/lib/lean/KiwiLean/S0002/FamilyHessian.olean\n"
+    },
+    {
+      "module": "GaugeRadialNorm",
+      "source_sha256": "f63e54cab0781c8d814bd8bd802d2036e72dc34bcca2c7c6194ff6e50a333d55",
+      "object_sha256": "b8cf23b21891cc4ab595b3e9dfa3546ab8281e4acc058ffa7cb9f2480e7d6abd",
+      "log_sha256": "546ba64621e41c3a07b584da364bee9af4c8ed57233dbcd977c6841f0a9dbfc8",
+      "receipt": "START=2026-12-23T03:17:28Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\nf63e54cab0781c8d814bd8bd802d2036e72dc34bcca2c7c6194ff6e50a333d55  KiwiLean/S0002/GaugeRadialNorm.lean\n'KiwiLean.S0002.Pullback.radialGaugeNorm' depends on axioms: [propext, Classical.choice, Quot.sound]\nEXIT=0\nEND=2026-12-23T03:17:32Z\nf63e54cab0781c8d814bd8bd802d2036e72dc34bcca2c7c6194ff6e50a333d55  KiwiLean/S0002/GaugeRadialNorm.lean\nb8cf23b21891cc4ab595b3e9dfa3546ab8281e4acc058ffa7cb9f2480e7d6abd  .lake/build/lib/lean/KiwiLean/S0002/GaugeRadialNorm.olean\n"
+    },
+    {
+      "module": "GaugeRadialBounds",
+      "source_sha256": "9246fce2a32abc707599e89d2dc67c3ac9ec776b0004807dd695c0084be169c6",
+      "object_sha256": "0678c2c6be53d175c6bbda30acf641451505a2758d2f121471bc74ec8537816f",
+      "log_sha256": "83dd4f0c98418f1cf4892b36e1d828b3ad50fcac3494c132a6559a285f6d11de",
+      "receipt": "START=2026-12-23T03:18:00Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\n9246fce2a32abc707599e89d2dc67c3ac9ec776b0004807dd695c0084be169c6  KiwiLean/S0002/GaugeRadialBounds.lean\n'KiwiLean.S0002.Pullback.radialGauge_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\nEXIT=0\nEND=2026-12-23T03:18:03Z\n9246fce2a32abc707599e89d2dc67c3ac9ec776b0004807dd695c0084be169c6  KiwiLean/S0002/GaugeRadialBounds.lean\n0678c2c6be53d175c6bbda30acf641451505a2758d2f121471bc74ec8537816f  .lake/build/lib/lean/KiwiLean/S0002/GaugeRadialBounds.olean\n"
+    }
+  ]
+}
