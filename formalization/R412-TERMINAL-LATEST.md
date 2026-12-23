@@ -2,8 +2,10 @@
 
 Strict native checks, Lean 4.35.0 / mathlib 56a0058; exact source SHA-256 and object SHA-256 below. All are scoped supporting modules, NOT a full ranked closure.
 
-- `KiwiLean.R412.SearchTerminalOrdinalRecord | c6098046a6c75ecec1f4470de91a02dff3692e4bb9bf41eaff0b7eabca146187 | 84fcdb441f7fd677a8842ed15e9399aca512eefd63b98482f6564306d58b121d | 2.731`
-- `KiwiLean.R412.SearchTerminalPublishedOriginal | 37abe262a8ccc63af86406861199724efba8f1abe46e3ac22a545a09cd0aaaf7 | 3029d165dd0ec8bd7bc19035d128744b5532bbf1353f6d31592e3c461eb59a90 | 2.722`
-- `KiwiLean.R412.SearchTerminalStoredPublish | 0f875fc321910863b23423598d526814ea20adcb237a60451d788c381582a78d | 7cb90f0a13b4b91c4bc33b19509a42643f90e8579da58d640a58f24f96502ed0 | 2.614`
+- `KiwiLean.R412.SearchTerminalShareGrowth | 2703d29e107329bd89b56eec80e25105a0a240b886d9463399a09c83b8eac2ba | 04f2d8e7964003fc9fa37ee9b35b7bc5fcecacee6b9fa1053897a38e8bb0bb80 | 3.031`
+- `KiwiLean.R412.SearchTerminalChartGrowth | be3227355ddb17c8204dc07d32c6c108139b4cfc133c336d610b8edf26baf3c9 | 734876922dd0fdf5c8281569f7013c332f985dcd90dd3932ff29c46f276abd9e | 2.413`
+- `KiwiLean.R412.SearchTerminalGuardGrowth | c00c26c0255787ca185bd0d6e04877f597afa1d9eb5a0557ef183e651ec33632 | f2edb5d61e392565748adedf2e911b27dd888f78b3161b5341b710c7d11b4c5e | 2.532`
+- `KiwiLean.R412.SearchMetadataOrdinalMask | e201fec87dba14d18eead03acd8ecbe2fee2e2fb136d02d94a3f9801c2c4979f | ba8eaffe64e13a4d07fdfbcd007e9df375805473a8360a6e450d809214ee5af9 | 3.125`
+- `KiwiLean.R412.SearchMetadataExpandedInput | 39f16c4e7fe8d4ad38fbbc31b215c4f17d1081e8ecfbfb6b1b6eb596e2be79b1 | c18c644bdcfd2121a67ad2fbb63ad3f665544185401bf0c7aa0ed63b1c9da2f3 | 3.421`
 
-Exact original final-answer transport through the actual binary frame interpreter and stored dense topology; same accepted frame/price and all hard reject/retry branches. Actual immutable page/guard/order joins and whole program cost still pending.
+Exact polynomial full guard budget (all input sizes, fixed host chart structure), actual repeated test desk, ordinal tag/forbidden/aux receipts. Full page, whole program and ranking closure remain under work.
