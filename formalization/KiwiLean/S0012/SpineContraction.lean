@@ -32,7 +32,7 @@ theorem spine_depth_L2_contract (w g : Tree→ℝ) (hw : Measurable w) (hg : Mea
     rw [e]
     exact ENNReal.ofReal_le_ofReal h
   calc
-    _ ≤ ENNReal.ofReal ((m^n)⁻¹)*∫⁻ T,generationTest T n f ∂gw ν := mul_le_mul_left' (lintegral_mono_ae H) _
+    _ ≤ ENNReal.ofReal ((m^n)⁻¹)*∫⁻ T,generationTest T n f ∂gw ν := mul_le_mul_right (lintegral_mono_ae H) _
     _ = ∫⁻ T,f T ∂gw ν := by
       rw [generationTest_expected ν n hf,hmean,←ENNReal.ofReal_pow hm.le,←mul_assoc,
         ←ENNReal.ofReal_mul (by positivity),inv_mul_cancel₀ (pow_ne_zero _ hm.ne'),ENNReal.ofReal_one,one_mul]

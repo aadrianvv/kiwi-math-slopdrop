@@ -26,7 +26,8 @@ theorem weightedQuotient_generation (T : Tree) (n : ℕ) (w g : Tree→ℝ) :
     weightedQuotient (level T n) w g (levelForest (level T n) T) =
       ENNReal.ofReal ((generationTestReal T n (fun U=>w U*g U))^2/generationTestReal T n w) := by
   unfold weightedQuotient generationTestReal levelForest
-  simp only [Finset.univ_eq_attach, Finset.sum_attach]
+  simp only [Finset.univ_eq_attach]
+  rw [Finset.sum_attach (level T n) (fun v : Address=>w (below T v)*g (below T v)),Finset.sum_attach (level T n) (fun v : Address=>w (below T v))]
 
 theorem spine_centered_transfer (w g : Tree→ℝ) (hw : Measurable w) (hg : Measurable g)
     (m : ℝ) (hm : 0<m) (n : ℕ)
@@ -37,7 +38,7 @@ theorem spine_centered_transfer (w g : Tree→ℝ) (hw : Measurable w) (hg : Mea
     ∫⁻ T,ENNReal.ofReal ((spineAverageReal w g n T)^2) ∂spineLaw ν (fun U=>ENNReal.ofReal (w U)) ≤
       ENNReal.ofReal ((m^n)⁻¹)*C := by
   rw [spine_depth_L2_identity ν w g hw hg m hm n hwp hSum]
-  apply mul_le_mul_left'
+  apply mul_le_mul_right
   simp_rw [← weightedQuotient_generation]
   exact generation_forest_expected_bound ν n (fun A=>weightedQuotient A w g)
     (fun A=>measurable_weightedQuotient A w g hw hg) C hBound

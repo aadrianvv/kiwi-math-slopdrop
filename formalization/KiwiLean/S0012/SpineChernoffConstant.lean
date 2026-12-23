@@ -1,5 +1,5 @@
 import KiwiLean.S0012.SpineProbabilistic
-import Mathlib.Analysis.SpecificFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
@@ -33,7 +33,7 @@ theorem lower_tail_scalar_uniform (r : ℝ) (hr : 0<r) (hr' : r<1) :
   have rQ : r=q^2 := by
     unfold q
     rw [←Real.exp_nat_mul]
-    have E : ((2:ℕ):ℝ)*(-β)=Real.log r := by dsimp [β]; push_cast; ring
+    have E : ((2:ℕ):ℝ)*(-β)=Real.log r := by dsimp [β]; ring
     rw [E,Real.exp_log hr]
   let C := (1/r)*(1/(1-q))
   have hC : 0≤C := by positivity
