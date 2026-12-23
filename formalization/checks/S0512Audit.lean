@@ -7,6 +7,7 @@ import KiwiLean.S0512.Mixing
 import KiwiLean.S0512.Law
 import KiwiLean.S0512.Reflect
 import KiwiLean.S0512.Construction
+import KiwiLean.S0512.Threshold
 
 #print axioms KiwiLean.S0512.one_sub_dualC_mul_denom
 #print axioms KiwiLean.S0512.capped_dual_identity
@@ -83,3 +84,20 @@ import KiwiLean.S0512.Construction
 #print axioms KiwiLean.S0512.nonlinearG_flatS
 #print axioms KiwiLean.S0512.flatBaseFiniteLaw
 #print axioms KiwiLean.S0512.flatFiniteLaw
+#print axioms KiwiLean.S0512.flatP_pos
+#print axioms KiwiLean.S0512.flatP_lt_half
+#print axioms KiwiLean.S0512.thresholdP_pos
+#print axioms KiwiLean.S0512.thresholdP_lt_flatP
+#print axioms KiwiLean.S0512.threshold_ordering
+#print axioms KiwiLean.S0512.feasiblePoly_thresholdL
+#print axioms KiwiLean.S0512.dualA_eq_of_feasiblePoly_eq
+#print axioms KiwiLean.S0512.dualA_thresholdL
+#print axioms KiwiLean.S0512.threshold_dual_line
+#print axioms KiwiLean.S0512.flatP_dual_line_of_dualA_eq
+#print axioms KiwiLean.S0512.flatP_threshold_dual_line
+#print axioms KiwiLean.S0512.thresholdBaseFiniteLaw
+#print axioms KiwiLean.S0512.dual_line_eq_affineG
+#print axioms KiwiLean.S0512.mixWeight_eq_affine
+#print axioms KiwiLean.S0512.one_sub_mixWeight_eq_affine
+#print axioms KiwiLean.S0512.affineFiniteLaw
+#print axioms KiwiLean.S0512.calibrated_affine_upper

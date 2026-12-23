@@ -1,6 +1,6 @@
 # S0512 formalization scope
 
-Status: 🟡 verified dual algebra, explicit nonlinear and flat finite attaining laws, the complete calibrated dual bound (manuscript equation (3)), reflection, and calibrated mixtures; the exact fixed-prior supremum remains open.
+Status: 🟡 verified dual algebra, nonlinear/affine/flat finite attaining laws, nonlinear and affine upper bounds, threshold ordering, reflection, and calibrated mixtures; the independent flat upper bound, endpoints, and exact fixed-prior supremum remain open.
 
 ## Checked statements
 
@@ -34,6 +34,8 @@ Under the stated positivity and denominator hypotheses, the module proves every 
 
 `KiwiLean/S0512/Construction.lean` packages these as `FiniteAttainingLaw`, with constructors for the nonlinear law, reflection, and arbitrary calibrated mixtures. It proves the scalar mixing-weight interval and prior identities, `P = 1-S`, and `nonlinearG d S = S`. `flatFiniteLaw` now constructs an actual finite calibrated attaining law with prior `p` and disagreement `S` for every `p` between `S` and `P`, in either order, including the degenerate `S = P` case. This covers all flat attaining constructions needed by both manuscript regimes; the matching unconstrained upper bound is still separate.
 
+`KiwiLean/S0512/Threshold.lean` proves `0 < p₀ < P < 1/2` for `1/2 < d < 2/3` by a direct factored square-root inequality. It proves the threshold polynomial vanishes, derives the exact threshold dual coefficient, and shows the dual line passes through `(p₀,g(p₀))` and `(P,S)`. `dual_line_eq_affineG` identifies that line with the manuscript’s literal affine formula. `affineFiniteLaw` constructs the attaining mixture, while `calibrated_affine_upper` proves the matching bound for every finite calibrated law. Thus the complete affine regime is verified in both directions.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -42,8 +44,8 @@ From `formalization` run:
 ./replays/check-s0512.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `Dual.lean`, `FiniteLaw.lean`, `General.lean`, `DualPointwise.lean`, `DualExpectation.lean`, `Regimes.lean`, `Mixing.lean`, `Law.lean`, `Reflect.lean`, and `Construction.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints seventy-five axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script builds the pinned dependencies, checks source hashes, compiles `Dual.lean`, `FiniteLaw.lean`, `General.lean`, `DualPointwise.lean`, `DualExpectation.lean`, `Regimes.lean`, `Mixing.lean`, `Law.lean`, `Reflect.lean`, `Construction.lean`, and `Threshold.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints ninety-two axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The threshold ordering `p₀ < P < 1/2`, the independent unconstrained Burdzy–Pal upper bound `S`, the affine regime and endpoints, the packaged affine attaining construction, both directions of every complete fixed-prior formula, and the literal supremum `F_d(p)` remain unformalized. The nonlinear upper bound and attaining law are proved on the feasible range, and all flat attaining laws are now constructed, but these do not by themselves constitute the complete ranked theorem.
+The independent unconstrained Burdzy–Pal upper bound `S`, the endpoints `d = 1/2` and `d = 1`, both directions of the complete fixed-prior formula in the flat ranges, and the literal supremum `F_d(p)` remain unformalized. The nonlinear upper bound and attaining law are proved on the feasible range, the complete affine regime is proved in both directions, and all flat attaining laws are constructed, but these do not by themselves constitute the complete ranked theorem.
