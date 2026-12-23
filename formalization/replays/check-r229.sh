@@ -4,12 +4,13 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
-lake build KiwiLean.R229.Basic KiwiLean.R229.Drops KiwiLean.R229.Nested KiwiLean.R229.LogConcave KiwiLean.R229.Drops2
+lake build KiwiLean.R229.Basic KiwiLean.R229.Drops KiwiLean.R229.Nested KiwiLean.R229.LogConcave KiwiLean.R229.Drops2 KiwiLean.R229.Support
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Basic.lean | tee -a "$log"
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Drops.lean | tee -a "$log"
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Nested.lean | tee -a "$log"
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/LogConcave.lean | tee -a "$log"
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Drops2.lean | tee -a "$log"
+lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Support.lean | tee -a "$log"
 python3 - "$log" <<'PY'
 import re
 import sys
@@ -34,6 +35,7 @@ required = {
     "KiwiLean.R229.F_mul_S1",
     "KiwiLean.R229.F_mul_S2",
     "KiwiLean.R229.D_adjacent_cons",
+    "KiwiLean.R229.D_pos_iff",
 }
 if missing := required - reports.keys():
     sys.exit(f"Missing axiom reports: {sorted(missing)}")
