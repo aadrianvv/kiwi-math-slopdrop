@@ -19,8 +19,8 @@ theorem sum_of_tags (x:Site)(hx:x∈boxAround c N)(p:Icc (0:ℝ) 1)(I:Finset ι)
     obtain ⟨hj,hz⟩:=mem_iUnion.mp h
     exact G.tag_patch (rs j hj) hz
   have sep(j:ι)(hj:j∈I):Disjoint (boxAround x t) (boxAround (u j) (r j)):=box_disjoint' (off j hj)
-  apply tagged_four_price π u x p I r v t2 (fun j=>G.local_avoids_tag x hx j (by omega) (away j))
-    (fun j hj=>G.far_tag_fibre (foreign j hj) (rs j hj)) _ positive (fun i hi j hj ne=>G.disjoint_tags ne (rs i hi) (rs j hj))
+  refine tagged_four_price π u x p I r v t2 (fun j=>G.local_avoids_tag x hx j (by omega) (away j))
+    (fun j hj=>G.far_tag_fibre (foreign j hj) (rs j hj)) ?_ positive (fun i hi j hj ne=>G.disjoint_tags ne (rs i hi) (rs j hj)) ?_ ?_
   · intro j hj y hy eq
     have conn:=G.big_chart x hx
     have self:x∈boxAround x t:=by simp [boxAround,latticeDist_self]

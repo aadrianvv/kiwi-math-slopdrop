@@ -18,21 +18,21 @@ theorem arbitrary_bias_tagged_cutoff :
       (∀j∈I,0<r j)→(I:Set ι).PairwiseDisjoint (fun j=>boxAround (u j) (r j))→
       |(quotientBits Γ p).real (periodicRoot π (u z) u)-(siteLaw p).real (planeRoot (u z) u)|≤
         (∏j∈I,(siteLaw p).real (fullPlaneArm (u j) (r j)))*(1-q)^n:=by
-  obtain ⟨q,qp,q1,seal⟩:=uniform_many_rings
+  obtain ⟨q,qp,q1,ringBudget⟩:=uniform_many_rings
   refine ⟨q,qp,q1,?_⟩
   intro Γ ι _ π u z p I r v t n N wide fits chart marks inner far positive separate
   let c:=u z
-  let D(j:ι):Set Site:=boxAround (u j) (r j)
-  let A(j:ι):Set Config:=fullPlaneArm (u j) (r j)
+  let D (j:ι):Set Site:=boxAround (u j) (r j)
+  let A (j:ι):Set Config:=fullPlaneArm (u j) (r j)
   let U:=boxAround c N
   let V:=allTrialBits c t n
   let H:=noRing c t n
   have tN:t≤N:=(Nat.le_mul_of_pos_right _ (by positivity:0<(4:ℕ)^n)).trans fits
   have small:masks D I⊆U:=fun y hy=>(show latticeDist c y≤t/4 from inner hy).trans (by omega)
-  have f(j:ι)(_hj:j∈I):(D j).Finite:=finite_boxAround _ _
-  have g(j:ι)(_hj:j∈I):ReadsSites (D j) (A j):=reads_fullPlaneArm _ _
-  have scale(i:Fin n):t≤annularTrialScale t i.val:=Nat.le_mul_of_pos_right _ (by positivity)
-  have last(i:Fin n):annularTrialScale t i.val≤N:=(annularTrialScale_mono t i.isLt.le).trans fits
+  have f (j:ι)(_hj:j∈I):(D j).Finite:=finite_boxAround _ _
+  have g (j:ι)(_hj:j∈I):ReadsSites (D j) (A j):=reads_fullPlaneArm _ _
+  have scale (i:Fin n):t≤annularTrialScale t i.val:=Nat.le_mul_of_pos_right _ (by positivity)
+  have last (i:Fin n):annularTrialScale t i.val≤N:=(annularTrialScale_mono t i.isLt.le).trans fits
   have vU:V⊆U:=by
     intro x h
     obtain ⟨i,hi⟩:=mem_iUnion.mp h
@@ -48,7 +48,7 @@ theorem arbitrary_bias_tagged_cutoff :
   have hRead:ReadsSites U (tests A I∩H):=by
     intro w b eq
     exact and_congr (all_reads D A I g w b (fun y hy=>eq y (small hy))) (failure_reads c t n w b (fun y hy=>eq y (vU hy)))
-  have reconnect(i:Fin n):=
+  have reconnect (i:Fin n):=
     ring_seals_both_models π u z (c:=c) chart (wide.trans (scale i)) (last i) (fun j=>
          (show latticeDist c (u j)≤t/4 from marks j).trans (Nat.div_le_div_right (scale i)))
   have cost: |(quotientBits Γ p).real (periodicRoot π c u)-(siteLaw p).real (planeRoot c u)|≤(siteLaw p).real (tests A I∩H):=by
@@ -70,7 +70,7 @@ theorem arbitrary_bias_tagged_cutoff :
         exact (link_tag_gates π w (u j) {π (u (v j))} (s:=1) le_rfl (positive j hj) (far j hj) (links j (v j))).1
       · exact mem_iInter.mpr (fun i found=>good ((reconnect i).2 w root found))
   rw [measureReal_inter_of_reads p (finite_masks D I f) (finite_allTrialBits c t n) off (all_reads D A I g) (failure_reads c t n),planar_gate_product p D A I f separate g] at cost
-  exact cost.trans (mul_le_mul_of_nonneg_left (seal p c t n wide) (Finset.prod_nonneg (fun _ _=>measureReal_nonneg)))
+  exact cost.trans (mul_le_mul_of_nonneg_left (ringBudget p c t n wide) (Finset.prod_nonneg (fun _ _=>measureReal_nonneg)))
 
 #print axioms arbitrary_bias_tagged_cutoff
 end KiwiLean.R404.Triangular.PeriodicPlateau

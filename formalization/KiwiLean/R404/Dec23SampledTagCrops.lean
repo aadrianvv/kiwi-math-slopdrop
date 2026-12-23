@@ -19,8 +19,8 @@ theorem floor_tag_crops {ι:Type*} [Fintype ι] [Nonempty ι](v:ι→ℝ×ℝ)(d
     ∃a:ℝ,0<a ∧ a≤e ∧ ∃b:ℕ,64≤b ∧
       ∀ᶠ R:ℝ in atTop,2≤⌊a*R⌋₊ ∧ (∀j,latticeDist (latticeFloorSite R (v z)) (latticeFloorSite R (v j))≤(b*⌊a*R⌋₊)/8) ∧
         ∀{i j:ι},i≠j→32*⌊a*R⌋₊<latticeDist (latticeFloorSite R (v i)) (latticeFloorSite R (v j)):=by
-  let f(p:ι×ι):ℝ:=if p.1=p.2 then 1 else dist (v p.1) (v p.2)
-  have fpos(p:ι×ι):0<f p:=by
+  let f (p:ι×ι):ℝ:=if p.1=p.2 then 1 else dist (v p.1) (v p.2)
+  have fpos (p:ι×ι):0<f p:=by
     dsimp only [f]
     split
     · exact zero_lt_one
@@ -28,29 +28,29 @@ theorem floor_tag_crops {ι:Type*} [Fintype ι] [Nonempty ι](v:ι→ℝ×ℝ)(d
   obtain ⟨ij,_,small⟩:=Set.exists_min_image (Set.univ:Set (ι×ι)) f Set.finite_univ Set.univ_nonempty
   let a:=min e (f ij/64)
   have ap:0<a:=lt_min ep (div_pos (fpos ij) (by norm_num))
-  have gap(i j:ι)(ne:i≠j):32*a<dist (v i) (v j):=by
+  have gap (i j:ι)(ne:i≠j):32*a<dist (v i) (v j):=by
     have low:=small (i,j) (Set.mem_univ _)
-    change f ij≤if i=j then 1 else dist (v i) (v j) at low
+    change f ij ≤ (if i=j then 1 else dist (v i) (v j)) at low
     rw [ite_eq_right ne] at low
     have le:=min_le_right e (f ij/64)
     change a≤f ij/64 at le
     linarith only [low,le,ap]
-  let g(j:ι):ℝ:=dist (v z) (v j)
+  let g (j:ι):ℝ:=dist (v z) (v j)
   obtain ⟨j0,_,big⟩:=Set.exists_max_image (Set.univ:Set ι) g Set.finite_univ Set.univ_nonempty
   obtain ⟨B,hB⟩:=exists_nat_gt (8*g j0/a)
   let b:=max 64 B
-  have within(j:ι):dist (v z) (v j)*8<(b:ℝ)*a:=by
+  have within (j:ι):dist (v z) (v j)*8<(b:ℝ)*a:=by
     have L:8*g j0<(B:ℝ)*a:=(div_lt_iff₀ ap).mp hB
     have leB:(B:ℝ)≤(b:ℝ):=by exact_mod_cast (le_max_right 64 B)
     have H:=mul_le_mul_of_nonneg_right leB ap.le
     have J:=big j (Set.mem_univ _)
     change g j*8<_
     linarith only [L,H,J]
-  let s(R:ℝ):ℕ:=⌊a*R⌋₊
-  let d(i j:ι)(R:ℝ):ℕ:=latticeDist (latticeFloorSite R (v i)) (latticeFloorSite R (v j))
+  let s (R:ℝ):ℕ:=⌊a*R⌋₊
+  let d (i j:ι)(R:ℝ):ℕ:=latticeDist (latticeFloorSite R (v i)) (latticeFloorSite R (v j))
   have sr:Tendsto (fun R:ℝ=>(s R:ℝ)/R) atTop (𝓝 a):=tendsto_nat_floor_mul_div_atTop ap.le
   have st:Tendsto s atTop atTop:=tendsto_nat_floor_atTop.comp (tendsto_id.const_mul_atTop ap)
-  have ar(i j:ι):Tendsto (fun R:ℝ=>(d i j R:ℝ)/R) atTop (𝓝 (dist (v i) (v j))):=macroscopic_floor_pair _ _
+  have ar (i j:ι):Tendsto (fun R:ℝ=>(d i j R:ℝ)/R) atTop (𝓝 (dist (v i) (v j))):=macroscopic_floor_pair _ _
   have ins:∀ᶠ R:ℝ in atTop,∀j:ι, d z j R≤(b*s R)/8:=by
     apply eventually_all.mpr
     intro j
