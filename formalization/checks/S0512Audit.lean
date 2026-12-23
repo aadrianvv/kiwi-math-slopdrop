@@ -2,6 +2,7 @@ import KiwiLean.S0512.FiniteLaw
 import KiwiLean.S0512.General
 import KiwiLean.S0512.DualPointwise
 import KiwiLean.S0512.DualExpectation
+import KiwiLean.S0512.Regimes
 
 #print axioms KiwiLean.S0512.one_sub_dualC_mul_denom
 #print axioms KiwiLean.S0512.capped_dual_identity
@@ -35,3 +36,12 @@ import KiwiLean.S0512.DualExpectation
 #print axioms KiwiLean.S0512.dual_pointwise
 #print axioms KiwiLean.S0512.dual_pointwise_of_domain
 #print axioms KiwiLean.S0512.calibrated_dual_expectation_bound
+#print axioms KiwiLean.S0512.dual_bound_iff_feasible
+#print axioms KiwiLean.S0512.pairRoot_pairPrior
+#print axioms KiwiLean.S0512.nonlinearG_pairPrior
+#print axioms KiwiLean.S0512.pairPrior_pairRoot
+#print axioms KiwiLean.S0512.pairRoot_mem
+#print axioms KiwiLean.S0512.finite_law_nonlinear
+#print axioms KiwiLean.S0512.feasiblePoly_iff_le_threshold
+#print axioms KiwiLean.S0512.feasiblePairRoot_of_le_thresholdP
+#print axioms KiwiLean.S0512.calibrated_nonlinear_upper_of_feasible
