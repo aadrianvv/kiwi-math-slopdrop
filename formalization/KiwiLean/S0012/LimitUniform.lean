@@ -54,7 +54,7 @@ theorem limitUniform_cone {m : ℝ} (hm : 0<m) {T : Tree} (h : GoodPopulation m 
     limitUniform m T (addressCone v)=ENNReal.ofReal (popLimit m (below T v)/(m^v.length*popLimit m T)) := by
   have hroot : 0<popLimit m T := by simpa using (h []).1
   induction v using List.reverseRecOn with
-  | nil => simp [limitUniform,childTotal,hroot.ne']
+  | nil => simp [limitUniform,hroot.ne']
   | append_singleton v i ih =>
     obtain ⟨hl,hi⟩ := (legal_append T v [i]).mp hL
     have hv := (h v).1
@@ -74,11 +74,12 @@ theorem descendant_generation_proportion {m : ℝ} (hm : 0<m) {T : Tree} (v : Ad
     (hroot : 0<popLimit m T) :
     Tendsto (fun n => (generation (below T v) n:ℝ)/(generation T (n+v.length):ℝ)) atTop
       (𝓝 (popLimit m (below T v)/(m^v.length*popLimit m T))) := by
-  have ht := hc.div (tendsto_const_nhds.mul (hr.comp (tendsto_add_atTop_nat v.length))) (mul_pos (pow_pos hm _) hroot).ne'
+  have ht := hc.div ((tendsto_const_nhds (x:=m^v.length)).mul (hr.comp (tendsto_add_atTop_nat v.length))) (mul_pos (pow_pos hm v.length) hroot).ne'
   convert ht using 1
   funext n
   simp only [Function.comp_apply,population,pow_add]
   field_simp [hm.ne']
+  exact (div_div_div_cancel_right₀ (pow_ne_zero n hm.ne') _ _).symm
 
 #print axioms limitUniform_cone
 #print axioms descendant_generation_proportion

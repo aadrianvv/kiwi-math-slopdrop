@@ -39,7 +39,7 @@ theorem increment_decomp (n : ℕ) {K : ℝ} (hK : 0≤K) (T : Tree) :
     rw [generation_children]
     simp only [levelObs,←Finset.sum_add_distrib,C,Finset.sum_sub_distrib,Nat.cast_sum,Finset.sum_const,nsmul_eq_mul,generation]
   unfold increment population
-  rw [hs,pow_succ]; field_simp [show m≠0 by linarith]; ring
+  rw [hs,pow_succ]; field_simp [show m≠0 by linarith]
 
 include hm hν hI hM in
 theorem increment_norm_bound (n : ℕ) {K t : ℝ} (hK : 0≤K) (ht : 0<t) :
@@ -51,10 +51,12 @@ theorem increment_norm_bound (n : ℕ) {K t : ℝ} (hK : 0≤K) (ht : 0<t) :
   have hL : Integrable L (gw ν) := centered_obs_integrable ν hm hν n (fun k=>(low_bounds K hK k).1) ((low_memLp ν hK).integrable (by norm_num))
   have hH : Integrable H (gw ν) := centered_obs_integrable ν hm hν n (fun k=>(high_bounds K hK k).1) (high_integrable ν hK hI)
   have hb (T : Tree) : ‖increment m n T‖ ≤ (‖L T‖+‖H T‖)/m^(n+1) := by
-    rw [increment_decomp ν hm hI hM n hK T,norm_div,Real.norm_eq_abs,abs_of_pos (pow_pos hm' _)]
+    rw [increment_decomp ν hm hI hM n hK T,norm_div,show ‖m^(n+1)‖=m^(n+1) by rw [Real.norm_eq_abs,abs_of_pos (pow_pos hm' _)]]
     exact div_le_div_of_nonneg_right (norm_add_le _ _) (pow_nonneg hm'.le _)
   apply (integral_mono (increment_integrable ν hm' hν n).norm ((hL.norm.add hH.norm).div_const _) hb).trans
-  rw [integral_div,integral_add hL.norm hH.norm]
+  rw [integral_div]
+  simp only [Pi.add_apply]
+  rw [integral_add hL.norm hH.norm]
   exact div_le_div_of_nonneg_right (add_le_add (low_innovation ν hm' hν n hK ht hI hM)
     (high_innovation ν hm' hν n hK hI)) (pow_nonneg hm'.le _)
 
@@ -70,7 +72,8 @@ theorem increments_summable_log_square
   have ha : 1<a := by dsimp [a]; linarith
   have hb : 0<b := Real.sqrt_pos.mpr (mul_pos hm' (by linarith))
   have hb2 : b^2=m*a := Real.sq_sqrt (by positivity)
-  have hr : r<1 := (div_lt_one hm').mpr (by have ham : a<m := by dsimp [a]; linarith; nlinarith [mul_lt_mul_of_pos_left ham hm'])
+  have ham : a<m := by dsimp [a];linarith
+  have hr : r<1 := (div_lt_one hm').mpr ((sq_lt_sq₀ hb.le hm'.le).mp (by nlinarith [mul_lt_mul_of_pos_left ham hm']))
   have hla := Real.log_pos ha
   have hs := mixed_increment_summable (C:=(m+1)/(2*m)) (D:=2*H/(m*(Real.log a)^2)) (div_nonneg hb.le hm'.le) hr
   apply hs.of_norm_bounded_eventually_nat
