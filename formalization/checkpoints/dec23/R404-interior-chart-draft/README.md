@@ -1,0 +1,7 @@
+# R404 signed ordinary disk vector: interior-chart draft
+
+**Source-stage draft, not native endpoint or ranked verification.** The six variant modules preserve the original deterministic/probabilistic shortcut proof while replacing the full-arc straighten premise with `GPSArc.InteriorArcCharts PhysicalPlane` and the checked `exists_fixed_quad_from_interior_chart`. The exact original ordinary finite families and pathwise/error bounds remain unchanged. No primitive signed-pair convergence assumption is added.
+
+The full local import cone enumerates 285 modules; many were cold in the live builder. At this checkpoint, the initial 14 previously cold packing/surgery/scale dependencies have strictly replayed, but the variant terminal files have not yet been natively checked. The local interior chart theorem still requires the separate optional Schoenflies adapter or its stated geometric prior; do not infer a full badge or unconditional pair-law theorem. Keep the original chain intact; inspect actual diagnostics and strict replay the new variant endpoint before use. The full signed-state and critical-occupation convergence and paper hypotheses have separate work lanes.
+
+The upstream optional topology adapter targets the exact Apache-2.0 Schoenflies revision recorded in `formalization/optional/r404-schoenflies/README.md` and its source manifest. No upstream files are copied in this commit.
