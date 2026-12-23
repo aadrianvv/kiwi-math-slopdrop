@@ -134,6 +134,27 @@
       "object_sha256": "0f5b43cf1225b8956fb0659ab1ea61dee39fd80e1423fd8015b968970ae7d659",
       "log_sha256": "9fe34b86028a5077a041743215a7ef1fb6b9ed8c598401b3d7989076505e0167",
       "audit": "'KiwiLean.S0012.generation_expected_rec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.generation_expected' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/CutoffSearch",
+      "source_sha256": "b0c176fb3605998fe8c4c5cac9906500062f9e86d1dc6df9a1e85dfbc7bec158",
+      "object_sha256": "2a0738a62f661e035dfd867c04fa76216bfb408b21b661477328718d4acfcd67",
+      "log_sha256": "94886d37a2e0f42cb908d4dd741657c20f3f6da0e81e886a67c9aed9b58b250c",
+      "audit": "'KiwiLean.S0012.Schedule.censoredEligibility_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/ActualOffspringLaw",
+      "source_sha256": "8cba823c3efdc9321248ddcaf51eddd5b33ee418bf5f1edb78417d365746b4d6",
+      "object_sha256": "78bdb0672d62d815317502128af770a26d189ae4b503ce7ec1e58dba2b7d6e20",
+      "log_sha256": "5df92930873322d90fb8cd8d24a8768010b220c99ebf9608e01d160bf89f6ce3",
+      "audit": "'KiwiLean.S0012.offspring_mean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.offspring_log_moment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.offspring_power_moment' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/GenerationPast",
+      "source_sha256": "a893c036b88db50d51aa5e664b6397e0273895fbfdc0e7709123b3512b3c7966",
+      "object_sha256": "05f0d200a1aa8e2595cef7d02a7fd4aba23ec12e9d6a252601dfdd9cda067178",
+      "log_sha256": "6346a7935faaf18c72b1d537d5c07a5e2674fe5b8af23827eabea247a515e1dd",
+      "audit": "'KiwiLean.S0012.measurable_level_past' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
