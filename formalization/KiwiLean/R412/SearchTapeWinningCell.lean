@@ -1,5 +1,5 @@
 import KiwiLean.R412.SearchTapeGeometryPrize
-import KiwiLean.R412.SearchStaticJointPrinter
+import KiwiLean.R412.SearchStaticJointOrdered
 
 /-! A true winning guess occurs on the physical graph input itself.
 False guesses and failed preflights are kept in the surrounding tape.
@@ -17,8 +17,8 @@ theorem bare_winning_cell (n:ℕ) (bits:List Bool) (L:SourceLaws n bits) (len:bi
     let G:=sourceGraph n bits L
     let h:=100*(1+Fintype.card V+Fintype.card E)^2
     let o:=firstVertex n hn
-    ∃p∈(bareCode H h n bits L len hn con).1,∃(meta:PageMeta H p.1.1 p.1.2.1)(raw:List RawLine)(C:Code (Fin n) H),
-      p.2=some (meta,raw) ∧ wordsRead raw=C.rationalRows ∧
+    ∃p∈(bareCode H h n bits L len hn con).1,∃(imageV:PageMeta H p.1.1 p.1.2.1)(raw:List RawLine)(C:Code (Fin n) H),
+      p.2=some (imageV,raw) ∧ wordsRead raw=C.rationalRows ∧
       program (H₀:=H) (flatAdj bits) o (List.finRange n) List.mem_finRange (inputOf o p.1)=some C ∧
       C.Wins (flatAdj bits) (2*price h*H.optimum G*Real.log (2*(n:ℝ))^31):=by
   intro G h o
@@ -37,8 +37,8 @@ theorem bare_winning_cell (n:ℕ) (bits:List Bool) (L:SourceLaws n bits) (len:bi
   have rhs:p.2.map (fun v=>wordsRead v.2)=(run i).map Code.rationalRows:=congrArg Prod.snd S
   change run i=some C at ok
   rw [ok,Option.map_some] at rhs
-  obtain ⟨⟨meta,raw⟩,present,rows⟩:=Option.map_eq_some_iff.mp rhs
-  refine ⟨p,hp,meta,raw,C,present,rows,?_,?_⟩
+  obtain ⟨⟨imageV,raw⟩,present,rows⟩:=Option.map_eq_some_iff.mp rhs
+  refine ⟨p,hp,imageV,raw,C,present,rows,?_,?_⟩
   · exact input.symm ▸ ok
   simpa only [Fintype.card_fin] using win
 #print axioms bare_winning_cell

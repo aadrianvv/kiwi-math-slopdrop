@@ -43,7 +43,7 @@ def storedSubmit (bits:List Bool):p.PaperSubmit (DiskFrame×Fraction):=fun sh re
 end PageMeta
 
 def physicalSubmit (bits:List Bool):SubmitAll H h n (DiskFrame×Fraction):=
-  fun _ _ meta=>meta.storedSubmit bits
+  fun _ _ imageV=>imageV.storedSubmit bits
 
 def graphRound (h n:ℕ) (bits:List Bool) (L:SourceLaws n bits) (len:bits.length=n^2) (hn:2≤n)
     (con:(sourceGraph n bits L).Connected):

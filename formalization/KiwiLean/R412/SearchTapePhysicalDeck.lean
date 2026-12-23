@@ -1,6 +1,7 @@
 import KiwiLean.R412.SearchTapePositiveRunner
 import KiwiLean.R412.SearchTapePageAddress
-import KiwiLean.R412.SearchStaticJointPrinter
+import KiwiLean.R412.SearchStaticJointMachine
+import KiwiLean.R412.SearchStaticClockExtraction
 import KiwiLean.R412.SearchTapeFlatExpectation
 
 /-! The dynamic dispatcher traverses the actual physical output pages,
@@ -15,7 +16,7 @@ open BitWork ForestMeter Adaptive
 variable {h n:ℕ} {V E O:Type} [Fintype V] [Fintype E] {H:Diagram V E}
 abbrev ActualPage (H:Diagram V E) (h n:ℕ):=FieldPage (JointField H h) n
 abbrev SubmitAll (H:Diagram V E) (h n:ℕ) (O:Type):=
-  ∀(z:SerialCell h (Fin n)) (s:z.2.key.Script) (meta:PageMeta H z s),meta.PaperSubmit O
+  ∀(z:SerialCell h (Fin n)) (s:z.2.key.Script) (imageV:PageMeta H z s),imageV.PaperSubmit O
 
 def printedWidth (page:ActualPage H h n):ℕ×ℕ:=
   match page.2 with
@@ -24,7 +25,7 @@ def printedWidth (page:ActualPage H h n):ℕ×ℕ:=
 def printedRun (send:SubmitAll H h n O) (page:ActualPage H h n) (coin:Word):Guarded O×ℕ:=
   match page.2 with
   | none=>(some none,2)
-  | some (meta,raw)=>let a:=meta.tryPositive raw coin (send page.1.1 page.1.2.1 meta);(a.1,a.2+3)
+  | some (imageV,raw)=>let a:=imageV.tryPositive raw coin (send page.1.1 page.1.2.1 imageV);(a.1,a.2+3)
 
 def deckWidth (pages:List (ActualPage H h n)) (i:Fin pages.length):ℕ×ℕ:=
   let a:=readRecord pages i;let q:=printedWidth a.1;(q.1,a.2+q.2+3)
