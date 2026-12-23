@@ -4,7 +4,8 @@ export PATH="$HOME/.elan/bin:$PATH"
 lake build Mathlib.Data.Fintype.BigOperators \
   Mathlib.Algebra.BigOperators.Ring.Finset \
   Mathlib.Algebra.Order.BigOperators.Group.Finset \
-  Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+  Mathlib.Tactic.Linarith Mathlib.Tactic.Ring \
+  Mathlib.Data.ZMod.Basic Mathlib.Combinatorics.SimpleGraph.Basic
 cold=$(mktemp -d)
 trap 'rm -rf "$cold"' EXIT
 old=$(lake env printenv LEAN_PATH)
@@ -18,4 +19,6 @@ sha256sum -c replays/s0696-source.sha256
 mkdir -p "$cold/KiwiLean/S0696"
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0696/UniqueSums.olean" KiwiLean/S0696/UniqueSums.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0696/Modular.olean" KiwiLean/S0696/Modular.lean
 lean -j1 -DwarningAsError=true --error=hasSorry checks/S0696Audit.lean

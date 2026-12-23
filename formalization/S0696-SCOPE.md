@@ -1,6 +1,6 @@
 # S0696 formalization scope
 
-Status: 🟡 verified unique-sum lemmas for actual permutation vectors in both the normal-move and skipped-three-cycle cases; the Gray cycle, surface construction, and asymptotics remain open.
+Status: 🟡 verified unique-sum lemmas for actual permutation vectors in both move cases, their modular no-carry transfer, and the tagged tripartite simple-graph semantics; the Gray cycle, surface links, and asymptotics remain open.
 
 ## Checked statements
 
@@ -30,6 +30,12 @@ The main theorems `unique_sum_of_normalSwap` and `unique_sum_of_skipCycle` state
 
 For a normal swap, equal permutation norms and the parallelogram identity give `normSq (p-q) = 2`. Coordinatewise parity confines the difference to the swap coordinates, and `dot (p+q) (p-q) = 0` forces opposite signs. For a skipped cycle, the squared norm is six. Parity gives values `±1` at `r,t` and even values in `{-2,0,2}` elsewhere. The remaining squared mass isolates exactly one coordinate `k` with difference `±2`. Orthogonality and injectivity of `permVec` force `k = u` and leave only the two sign patterns `d = b-c` and `d = -(b-c)`. Solving the sum and difference equations gives exactly the two indicated orders. No Gray ordering or surface object is assumed.
 
+### Modular no-carry and tripartite semantics
+
+`KiwiLean/S0696/Modular.lean` defines `modVec` and `permVecMod`. Since every coordinate of a sum of two permutation vectors lies in `[2,2D]`, two such sums have coordinate difference strictly bounded by `2D+1`. `permVecMod_add_eq_iff` therefore proves that equality modulo `2D+1` is equivalent to literal integer equality. `unique_sum_mod_of_normalSwap` and `unique_sum_mod_of_skipCycle` transfer both unique-sum conclusions to modular sums and to equality of the underlying permutations.
+
+The module also defines `coordSum`, `permSum`, and proves `coordSum_permVecMod` by permutation reindexing. Its `Vertex` structure has a separate `A`, `B`, or `D` tag, a coordinate vector, and the corresponding exact sum constraint `0`, `permSum`, or `2 * permSum`. `tripartiteAdj` implements the three oriented edge formulas from manuscript §3 in both directions, with distinct tags keeping the classes separate even when their coordinates coincide. `tripartiteGraph` packages this relation as a `SimpleGraph` and proves symmetry and irreflexivity. This is the vertex/edge semantics only; no Gray set `B`, cycle set `C`, triangle classification, or link statement is assumed.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -38,7 +44,7 @@ From `formalization` run:
 ./replays/check-s0696.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints fourteen axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean` and `Modular.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints twenty-two axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
