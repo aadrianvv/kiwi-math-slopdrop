@@ -24,7 +24,7 @@ theorem budget_grows (k:ℕ)(A:ℝ){b:ℝ}(b0:0≤b)(n:ℕ):
   have t2:1≤t^2:=one_le_pow₀ t1
   have first:(2*(b*t)+1)^2*a≤(2*b+1)^2*t^2*|a|:=
     (mul_le_mul_of_nonneg_left (le_abs_self a) (sq_nonneg _)).trans (mul_le_mul_of_nonneg_right cmp (abs_nonneg _))
-  have second:h≤|h|*t^2:=(le_abs_self h).trans (le_mul_of_one_le_right (abs_nonneg _) t2)
+  have second:h≤|h| *t^2:=(le_abs_self h).trans (le_mul_of_one_le_right (abs_nonneg _) t2)
   have ee:(16:ℝ)^n=t^2:=by
     dsimp only [t]
     rw [←pow_mul, Nat.mul_comm, pow_mul];norm_num
@@ -54,7 +54,7 @@ theorem physical_many_tag_holder : ∃γ:ℝ,0<γ ∧ γ<1 ∧ ∃D:ℝ,0<D ∧ 
   have X0:0≤X:=by dsimp only [X];positivity
   have C0:0≤C:=by dsimp only [C,normalizedTorusConst];positivity
   have bound (n:ℕ):=raw (n:=n) z p v foreign diff bwide scale box apart A1 cap num
-  have moved (n:ℕ): (s:ℝ)^(((k:ℝ)+1)*armExponent)*| (siteLaw v).real (planeRoot (u z) u)-(siteLaw p).real (planeRoot (u z) u)| ≤ X*ρ^n+C*(d*(16:ℝ)^n):=by
+  have moved (n:ℕ): (s:ℝ)^(((k:ℝ)+1)*armExponent)* |(siteLaw v).real (planeRoot (u z) u)-(siteLaw p).real (planeRoot (u z) u)| ≤ X*ρ^n+C*(d*(16:ℝ)^n):=by
     apply (bound n).trans
     apply add_le_add (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (sub_nonneg.mpr q1) (by dsimp [ρ];linarith) n) X0)
     calc d*signedTorusBudget k A ((b:ℝ)*(4:ℝ)^n)≤d*(C*(16:ℝ)^n):=mul_le_mul_of_nonneg_left (budget_grows k A (Nat.cast_nonneg b) n) dn
