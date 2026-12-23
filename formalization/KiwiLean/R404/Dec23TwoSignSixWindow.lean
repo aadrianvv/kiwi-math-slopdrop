@@ -17,6 +17,7 @@ theorem physical_six_is_shell {w:Config}{z:Site}{s t:ℕ}(sp:0<s):
     omega
   unfold AnnularShortcutSixArms shellArms
   rw [E]
+  rfl
 
 theorem six_power_at_all_biases {b K:ℝ}(bp:0<b)(_K1:1≤K)
     (control:∀Q:ShellQuery,∀p:Icc (0:ℝ) 1,|(p:ℝ)-(critical:ℝ)| *Q.scale≤b→(siteLaw p).real Q.event≤K*anchorWeight Q):

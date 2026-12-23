@@ -8,7 +8,7 @@ namespace KiwiLean.R404.Triangular.PeriodicPlateau
 open Set Finset MeasureTheory Real Pivotal ArmMenger
 open scoped ENNReal Classical BigOperators
 
-theorem quarter_price {d t e:ℝ}(dp:0<d)(tp:0<t)(fit:d≤8*t)(en:0≤e):
+theorem quarter_price {d t e:ℝ}(dp:0<d)(_tp:0<t)(fit:d≤8*t)(en:0≤e):
     t^(-e)≤(8:ℝ)^e*d^(-e):=by
   have sm:d/8≤t:=(div_le_iff₀ (by norm_num:0<(8:ℝ))).mpr (by linarith only [fit])
   have :=Real.rpow_le_rpow_of_nonpos (div_pos dp (by norm_num)) sm (neg_nonpos.mpr en)
@@ -28,7 +28,6 @@ def farConstant (A:ℝ)(k:ℕ):ℝ:=A*A^(k+1)
 namespace TaggedLayout
 
 theorem far_priced {ι:Type*}[Fintype ι]{N s:ℕ}{c:Site}{u:ι→Site}(G:TaggedLayout N s c u)
-include G
     (x:Site)(hx:x∈boxAround c N)(p:Icc (0:ℝ) 1)(v:ι→ι)(foreign:∀j,j≠v j)
     (far:∀j,4*s<latticeDist x (u j)){A R:ℝ}(cap:TagPrices p R A)(fit:(s:ℝ)≤R)(A1:1≤A){k:ℕ}(num:Fintype.card ι=k+1):
     price N u p x ≤ farConstant A k*((s:ℝ)^(-(5/4:ℝ))*(s:ℝ)^(-(((k:ℝ)+1)*armExponent))):=by
@@ -40,7 +39,6 @@ include G
   unfold farConstant;ring
 
 theorem close_priced {ι:Type*}[Fintype ι]{N s:ℕ}{c:Site}{u:ι→Site}(G:TaggedLayout N s c u)
-include G
     (x:Site)(hx:x∈boxAround c N)(p:Icc (0:ℝ) 1)(v:ι→ι)(foreign:∀j,j≠v j)(a:ι)
     (near:latticeDist x (u a)≤4*s){A R:ℝ}(cap:TagPrices p R A)(fit:(s:ℝ)≤R)(A1:1≤A){k:ℕ}(num:Fintype.card ι=k+1):
     price N u p x ≤ (closeConstant A k*(s:ℝ)^(-((k:ℝ)*armExponent)))*
@@ -64,10 +62,10 @@ include G
     have ts:d/4≤s:=by change latticeDist x (u a)≤4*s at near;omega
     have tr:((d/4:ℕ):ℝ)≤R:=(Nat.cast_le.mpr ts).trans fit
     have dt:D≤8*((d/4:ℕ):ℝ):=by rw [de];exact_mod_cast (show 1+d≤8*(d/4) by omega)
-    have h(e:ℝ)(e0:0≤e):((d/4:ℕ):ℝ)^(-e)≤(8:ℝ)^e*D^(-e):=quarter_price dp (Nat.cast_pos.mpr t0) dt e0
+    have h (e:ℝ)(e0:0≤e):((d/4:ℕ):ℝ)^(-e)≤(8:ℝ)^e*D^(-e):=quarter_price dp (Nat.cast_pos.mpr t0) dt e0
     have four:=(cap.four x (d/4) t0 tr).trans (mul_le_mul_of_nonneg_left (h _ (by norm_num)) A0)
     have single:=(cap.one (u a) (d/4) t0 tr).trans (mul_le_mul_of_nonneg_left (h _ ep) A0)
-    let f(j:ι):ℕ:=if j=a then d/4 else s
+    let f (j:ι):ℕ:=if j=a then d/4 else s
     have er:(∏j∈Finset.univ.erase a,(siteLaw p).real (fullPlaneArm (u j) (f j)))=∏j∈Finset.univ.erase a,(siteLaw p).real (fullPlaneArm (u j) s):=by
       apply Finset.prod_congr rfl
       intro j hj
@@ -80,11 +78,11 @@ include G
     apply (upper.trans (mul_le_mul four prod (Finset.prod_nonneg (fun _ _=>measureReal_nonneg)) (mul_nonneg A0 sufficesWeight))).trans_eq
     dsimp only [W,D,closeConstant];ring
   · have dt:D≤8*(1:ℝ):=by rw [de];exact_mod_cast (show 1+d≤8*1 by omega)
-    have h(e:ℝ)(e0:0≤e):1≤A*((8:ℝ)^e*D^(-e)):=by
+    have h (e:ℝ)(e0:0≤e):1≤A*((8:ℝ)^e*D^(-e)):=by
       have j:=quarter_price dp zero_lt_one dt e0
       rw [Real.one_rpow] at j
       exact one_le_mul_of_one_le_of_one_le A1 j
-    have mult:=one_le_mul_of_one_le_of_one_le (h _ (by norm_num:0≤5/4)) (h _ ep)
+    have mult:=one_le_mul_of_one_le_of_one_le (h (5/4:ℝ) (by norm_num)) (h _ ep)
     apply ((G.microscopic_site x hx p v foreign a near).trans one).trans
     apply (le_mul_of_one_le_left wu mult).trans_eq
     dsimp only [W,D,closeConstant];ring

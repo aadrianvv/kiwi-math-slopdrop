@@ -44,7 +44,7 @@ theorem stride_later (t:ℕ){i j:ℕ}(h:i<j):32*stride t i≤stride t j:=by
   exact next ▸ stride_mono t (Nat.succ_le_of_lt h)
 theorem bands_apart (t:ℕ)(tp:0<t):Pairwise (fun i j:ℕ=>Disjoint (band (stride t i)) (band (stride t j))):=by
   have go {i j:ℕ}(h:i<j):Disjoint (band (stride t i)) (band (stride t j)):=by
-    obtain B:=stride_later t h
+    have B:=stride_later t h
     have sp:0<stride t i:=Nat.mul_pos tp (by positivity)
     apply Set.disjoint_left.mpr
     intro x xi xj
@@ -64,11 +64,11 @@ theorem crop_disagreement {t n N s:ℕ}(wide:20≤t)(fits:640*stride t n≤N)(sN
   have leaves:¬originCluster w⊆boxAround 0 N:=by
     intro inside
     have fin:=(finite_boxAround 0 N).subset inside
-    exact different (by simp only [fullStatistic,boxStatistic,ite_eq_left_iff,fin,ite_true,Set.inter_eq_left.mpr inside])
+    exact different (by simp only [fullStatistic,boxStatistic,ite_eq_left fin,Set.inter_eq_left.mpr inside])
   obtain ⟨y,root,far⟩:=Set.not_subset.mp leaves
-  have over:N<latticeDist 0 y:=Nat.lt_of_not_ge far
+  have beyond:N<latticeDist 0 y:=Nat.lt_of_not_ge far
   have path:=mem_originCluster_iff_walk.mp root
-  refine ⟨⟨y,sN.trans over.le,path⟩,mem_iInter.mpr ?_⟩
+  refine ⟨⟨y,sN.trans beyond.le,path⟩,mem_iInter.mpr ?_⟩
   intro i good
   let a:=stride t i.val
   have ts:t≤a:=Nat.le_mul_of_pos_right _ (by positivity)

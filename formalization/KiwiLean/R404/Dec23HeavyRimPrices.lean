@@ -56,7 +56,8 @@ theorem trial_reads_and_increases {t:ℕ}(tp:0<t)(u:ℕ):
     intro z hz
     obtain ⟨y,hy,close⟩:=Finset.mem_biUnion.mp (show z∈A.biUnion (fun x=>(finite_boxAround x (3*(8*t))).toFinset) from hz)
     have core:=mem_reservoirCore.mp hy
-    have d:latticeDist y z≤3*(8*t):=by simpa only [Set.Finite.mem_toFinset] using close
+    have loc:z∈boxAround y (3*(8*t)):=by simpa only [Set.Finite.mem_toFinset] using close
+    have d:latticeDist y z≤3*(8*t):=loc
     apply eq
     exact pocket_band tp ((latticeDist_triangle _ y _).trans (by omega))
   constructor
@@ -70,7 +71,7 @@ theorem critical_pieces {t:ℕ}(wide:20≤t) {K k:ℝ}(K0:0≤K)(kp:0<k)
     (arms:∀x:Site,∀r:ℕ,0<r→ k*(r:ℝ)^(-armExponent)≤(siteLaw critical).real (fullPlaneArm x r) ∧
        (siteLaw critical).real (fullPlaneArm x r)≤K*(r:ℝ)^(-armExponent)):
     ∀{a g:ℝ},0<a→0<g→a≤(siteLaw critical).real (openSurroundingCircuit 0 (512*t))→
-    a≤(siteLaw critical).real (openSurroundingCircuit (pocket t) (8*t))→g≤(siteLaw critical).real (bridge t)→
+    a≤(siteLaw critical).real (openSurroundingCircuit (pocket t) (8*t))→ g≤(siteLaw critical).real (bridge t)→
     a*(a*(g*((coreFirstConstant k)^2/(4*coreSecondConstant K))))≤
       (siteLaw critical).real (trial t (reservoirCoreThreshold k (8*t))):=by
   intro a g ap gp pC pD pB
@@ -80,9 +81,6 @@ theorem critical_pieces {t:ℕ}(wide:20≤t) {K k:ℝ}(K0:0≤K)(kp:0<k)
   have count:q≤(siteLaw critical).real H.event:=reservoirCore_test_probability critical (pocket t) (by omega:0<8*t) K0 kp
     (fun x r hr _=>(arms x r hr).2) (fun x _=>(arms x _ (by omega)).1)
   have cq:0≤q:=div_nonneg (sq_nonneg _) (mul_nonneg (by norm_num) (coreSecondConstant_pos _).le)
-  let C:=openSurroundingCircuit 0 (512*t)
-  let D:=openSurroundingCircuit (pocket t) (8*t)
-  let E:=bridge t
   have rC:=readsColors_openSurroundingCircuit 0 (512*t)
   have rD:=readsColors_openSurroundingCircuit (pocket t) (8*t)
   have rE:=local_reads (local_horizontalRect (pocket t).1 0 (512*t) t)
