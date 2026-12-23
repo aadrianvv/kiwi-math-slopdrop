@@ -1,6 +1,6 @@
 # S0605 formalization scope
 
-Status: 🟡 verified deterministic obstruction, not a closure of the complete ranked row.
+Status: 🟡 verified deterministic obstruction, exact periodic counts, and arbitrary-common-translation obstruction, not a closure of the complete ranked row.
 
 ## Checked statements
 
@@ -10,6 +10,12 @@ For every `r ∈ 210ℤ²` and every candidate blue point `b`, `exists_red_scree
 
 `no_planar_matching_of_candidate_subset` proves the deterministic closed-segment obstruction for **every** blue subset of the candidate set. Given any function assigning a blue partner to every red point of `5ℤ²`, pairwise disjointness of all closed matched segments is contradictory: the screening point lies on the segment from `r` and is also the left endpoint of its own matched segment. The theorem assumes no injectivity, surjectivity, locality, invariance, or stationarity of the assignment, so it also covers every perfect matching.
 
+## Periodic construction and translation invariance
+
+`KiwiLean/S0605/Periodic.lean` uses residue type `Fin 210 × Fin 210`. Kernel computation proves `redResidues.card = 1764` and `candidateResidues.card = 2016`; `exists_blueResidues` then constructs a blue residue subset of exactly the red cardinality. `PeriodicBlue B` is the union of the 210-periodic extensions of the selected residues, and `candidate_of_mem_periodicBlue` proves that every point in this extension remains a candidate.
+
+The module defines `TranslatedRed z`, `TranslatedBlue z B`, and `PlanarRedMatching`. The main theorem `not_planarRedMatching_translatedPeriodicBlue` proves that for **every** common real translation `z`, every blue residue subset, and every real-valued assignment of blue partners to the translated red points, pairwise disjointness of all closed matched segments is impossible. The proof pulls the real assignment back to integer coordinates and applies the screening theorem. It assumes no injectivity, surjectivity, locality, measurability, stationarity, or translation invariance of the assignment, so it covers every perfect matching.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -18,8 +24,8 @@ From `formalization` run:
 ./replays/check-s0605.sh
 ```
 
-The script checks the source hash, compiles the module from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints the axiom reports for all checked theorems.
+The script checks both source hashes, compiles both modules from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints the axiom reports for all checked theorems.
 
 ## Outstanding ranked scope
 
-The periodic residue counts `1764` and `2016`, selection of exactly `1764` candidate residues, normalization by five, and the common Haar-phase construction are not yet formalized. The stationary, simple, disjoint, jointly ergodic intensity-one point-process statement and its translation-invariant formulation therefore remain outside the checked scope. This is not marked as a full ranked closure.
+The normalization by five and the common Haar-phase construction are not yet formalized. The stationary, simple, disjoint, jointly ergodic intensity-one point-process statement and its translation-invariant formulation therefore remain outside the checked scope. This is not marked as a full ranked closure.

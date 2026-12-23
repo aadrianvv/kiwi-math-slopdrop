@@ -1,4 +1,5 @@
 import KiwiLean.S0605.Lattice
+import KiwiLean.S0605.Periodic
 
 #print axioms KiwiLean.S0605.Lat.of_dvd
 #print axioms KiwiLean.S0605.Lat.add
@@ -11,3 +12,9 @@ import KiwiLean.S0605.Lattice
 #print axioms KiwiLean.S0605.candidate_sub
 #print axioms KiwiLean.S0605.exists_red_screen
 #print axioms KiwiLean.S0605.no_planar_matching_of_candidate_subset
+#print axioms KiwiLean.S0605.card_redResidues
+#print axioms KiwiLean.S0605.card_candidateResidues
+#print axioms KiwiLean.S0605.exists_blueResidues
+#print axioms KiwiLean.S0605.candidate_of_mem_periodicBlue
+#print axioms KiwiLean.S0605.no_planar_matching_translated
+#print axioms KiwiLean.S0605.not_planarRedMatching_translatedPeriodicBlue
