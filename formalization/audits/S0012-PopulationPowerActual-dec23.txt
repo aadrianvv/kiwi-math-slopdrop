@@ -1,0 +1,7 @@
+Strict exit 0 post-reset.
+source SHA256 af006e55d0cb4c592fe6da09bbd083b4fb5e0d06de65d184bd829b1f4eb5c747
+object SHA256 475830a507e0044741cf70675ee202619a00ed81a7f8ca4188ffbb38519cd6ec
+'KiwiLean.S0012.population_power_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.population_power_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.popLimit_power_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.popLimit_some_power_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
