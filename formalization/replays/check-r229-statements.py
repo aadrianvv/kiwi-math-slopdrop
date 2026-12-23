@@ -110,9 +110,29 @@ for _ in range(300):
             if (drop == 0) != (not dom):
                 note("S_flat_upper", A, None, (B, k))
 
+# the sliding regime of the ratio comparison (4)  [D_ratio_sliding, F_mul_shift_Icc]
+for _ in range(300):
+    r = random.randint(0, 3)
+    R = [random.randint(0, 4) for _ in range(r)]
+    a = random.randint(0, 4)
+    C = R + [a]
+    A = R + [a + 1]
+    n = nint(R)
+    for k in range(-2, nint(A) + 3):
+        if n + 2 * a + 2 <= 2 * k and n + 2 * a + 2 <= 2 * (k + 1):
+            if D(C, k + 1) * D(A, k) > D(C, k) * D(A, k + 1):
+                note("D_ratio_sliding", R, a, k)
+        # F_mul_shift_Icc for f = D of an arbitrary box
+        W = [random.randint(0, 5) for _ in range(random.randint(0, 3))]
+        f = lambda s: D(W, s)
+        for i in range(-3, nint(W) + 4):
+            for j in range(i, nint(W) + 4):
+                if f(i) * Fsum(f, i + 1, j + 1) > f(i + 1) * Fsum(f, i, j):
+                    note("F_mul_shift_Icc", W, None, (i, j))
+
 print(f"boxes tested: {trials}")
 if bad:
     for k, v in bad.items():
         print("FAIL", k, len(v), v[:3])
 else:
-    print("all statement cross-checks passed: equation (1), D_nonneg, D_pos_iff, D_lc, D_mono, F_mul_S1, F_mul_S2, box_inter, equation (5), the gain formulas and the S-steps")
+    print("all statement cross-checks passed: equation (1), D_nonneg, D_pos_iff, D_lc, D_mono, F_mul_S1, F_mul_S2, box_inter, equation (5), the gain formulas, the S-steps, F_mul_shift_Icc and the sliding regime of (4)")
