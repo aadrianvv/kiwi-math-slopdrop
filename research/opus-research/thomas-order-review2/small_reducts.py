@@ -3,8 +3,8 @@
 Usage: small_reducts.py case arity      cases: Q  Q+pt  (Q,a)  Q+Q  Qx2
 M = copies of Q (labels), each cut at an irrational into two open intervals ("pieces", each identified with the dyadic
 rationals of (0,1)), and possibly one point 'a' fixed by G.  Qx2: G acts diagonally on Q x {0,1}; Q+Q and (Q,a): Aut(Q) x Aut(Q).
-Generators: all signed permutations of the pieces; transpositions and flips; for cases with 'a', the conjugates of an increasing
-map that moves 'a' through two neighbouring pieces.  For each generator s the orbit partition of <G,s> on types of
+Generators: all signed permutations of the pieces; transpositions and flips; the conjugates of an increasing
+map that moves the cut between two pieces (and, in cases with 'a', of one that also moves 'a').  For each generator s the orbit partition of <G,s> on types of
 tuples of distinct points of the given arity is found (exact arithmetic on dyadic points, exhaustively
 over all configurations of the tuple relative to the break points of s); then all joins are
 formed (the join of partitions is the orbit partition of the generated group).
@@ -33,16 +33,19 @@ def inv(pm,ev):
     for i,j in enumerate(pm): q[j]=i; e[j]=ev[i]
     return tuple(q),tuple(e)
 for pm,ev in sig: gens.append((0,app(pm,ev),None))
-if A:                                   # line  piece0 < a < piece1 ; T increasing, moves a into piece1
+def shift(withA):                       # line piece0 < (a) < piece1 ; increasing map moving the cut (and a) into piece1
     def T(p):
-        if p==('a',): y=1
+        if p==('a',):
+            if not withA: return p
+            y=1
         elif p[:2]==pieces[0]: y=p[2]
         elif p[:2]==pieces[1]: y=1+p[2]
         else: return p
         z=1.5*y if y<=1 else 1.5+(y-1)/2
-        return pieces[0]+(z,) if z<1 else (('a',) if z==1 else pieces[1]+(z-1,))
-    for pm,ev in sig:
-        gens.append((1,T,app(*inv(pm,ev))))   # the conjugate g T g^-1
+        return pieces[0]+(z,) if z<1 else pieces[1]+(z-1,)
+    return T
+for w in ((0,1) if A else (0,)):
+    for pm,ev in sig: gens.append((1,shift(w),app(*inv(pm,ev))))   # the conjugate g T g^-1
 def swp(pairs):
     d={}
     for a,b in pairs: d[a]=b; d[b]=a
@@ -56,9 +59,9 @@ perms=list(itertools.permutations(range(n)))
 def allp(t): return [tuple(t[i] for i in p) for p in perms]
 sp=[k/32 for k in (4,5,6,8,10,11,12,16,20,24,28)]             # .25 and .5 with three points in every gap
 g1=points([k/(n+1) for k in range(1,n+1)]) if n in(1,3,7) else points([k/8 for k in range(1,n+1)])
-g2=[pieces[0]+(k/32,) for k in range(1,n+1)]+[pieces[0]+(k/32,) for k in range(24,24+n)]+[pieces[1]+(k/32,) for k in range(1,n+1)]+[(l,s,k/32) for l,s in pieces[2:] for k in range(1,n+1)]+[('a',)]
+g2=[pieces[0]+(k/32,) for k in range(1,n+1)]+[pieces[0]+(k/32,) for k in range(24,24+n)]+[pieces[1]+(k/32,) for k in range(1,n+1)]+[(l,s,k/32) for l,s in pieces[2:] for k in range(1,n+1)]+([('a',)] if A else [])
 special={(l,s,x) for l,s in pieces for x in (.25,.5)}|{('a',)}
-sam0=list(itertools.combinations(g1,n)); sam1=list(itertools.combinations(g2,n)) if A else []
+sam0=list(itertools.combinations(g1,n)); sam1=list(itertools.combinations(g2,n))
 def pairs_of(kind,f,g):
     if kind==0: return {(typ(s),typ([f(p) for p in s])) for s in sam0}
     if kind==1: return {(typ([g(p) for p in s]),typ([g(f(p)) for p in s])) for s in sam1}
@@ -97,3 +100,6 @@ print(f"{case}: arity {n}, {N} types, {len(gens)} generators, {len(P)} one-gener
 if diag or case=="Q+Q":
     fix=[p for p in allp_ if all(sorted(c for c,_ in types[i])==sorted(c for c,_ in types[j]) for i,j in rel(p))]
     print("   systems of groups fixing both copies:",len(fix))
+if diag:                                  # is the matching (q,0)~(q,1) preserved?
+    m=lambda t:frozenset(q for q in itertools.combinations(range(n),2) if t[q[0]][1]==t[q[1]][1])
+    print("   systems preserving the matching (q,0)~(q,1):",len([p for p in allp_ if all(m(types[i])==m(types[j]) for i,j in rel(p))]))

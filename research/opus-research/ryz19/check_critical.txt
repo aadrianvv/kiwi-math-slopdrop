@@ -1,0 +1,18 @@
+n 3 m 0 coefficient -2.323815   -h Z_3'(h)=-2.323790
+n 3 m 2 coefficient -0.619686 
+n 3 m 4 coefficient -0.422513 
+n 3 m 6 coefficient -0.541680 
+n 3 m 8 coefficient -0.000002 
+n 3 m 10 coefficient -0.000001 
+n 5 m 0 coefficient -0.981973   -h Z_3'(h)=-0.981981
+n 5 m 2 coefficient -0.344329 
+n 5 m 4 coefficient -0.185408 
+n 5 m 6 coefficient -0.096137 
+n 5 m 8 coefficient 0.000000 
+n 5 m 10 coefficient 0.000000 
+n 6 m 0 coefficient -0.734850   -h Z_3'(h)=-0.734847
+n 6 m 2 coefficient -0.257198 
+n 6 m 4 coefficient -0.125977 
+n 6 m 6 coefficient -0.052490 
+n 6 m 8 coefficient 0.000001 
+n 6 m 10 coefficient -0.000000 

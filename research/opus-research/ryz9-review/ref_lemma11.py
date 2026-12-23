@@ -26,6 +26,5 @@ for kind in ('ellipse 2.3x1.6','nonsymmetric'):
         worst=max(worst,abs(d[0]-(Phi(lp,d[2])-Phi(lm,-d[1]))))
         if kind[0]=='e':   # direct perimeter of K n strip by polar sampling-free formula: remaining arcs + chords
             a,b,lm,lp=ends(c,phi); a2,b2,lm2,lp2=ends(c,phi+np.pi)
-            direct=L(b,a2)+L(b2,a+2*np.pi) if a2>b else L(b,a2+2*np.pi)+L(b2,a+2*np.pi*(b2<0 or a<b2)) 
             direct=per-L(a,b)-L(a2,b2)+lm+lp+lm2+lp2; w2=max(w2,abs(direct-(per-2*E(phi)[0])))
     print(kind,'max |E\' - formula| = %.2e'%worst,'  strip perimeter identity %.1e'%w2)
