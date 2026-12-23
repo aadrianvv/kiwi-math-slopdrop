@@ -816,6 +816,10 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 
 [Both ranked scopes](S0012-SCOPE.md) are verified: the strictly positive intrinsic heavy-tailed witness on actual boundary measures, and the general finite-extra-power strict dimension-drop theorem. [Strict replay](replays/check-s0012.sh).
 
+## S0256: sign-real Elsner bound (partial infrastructure)
+
+[Matrix-norm infrastructure](S0256-SCOPE.md) proves the Euclidean-column Hadamard inequality, column and real-eigenvalue operator-norm bounds, and norm one for nonempty diagonal sign matrices. The sign-real radius, central determinant lower bound, global Hölder assembly, and sharpness family remain outside the checked scope. Run `./replays/check-s0256.sh` for the strict cold replay and axiom audit.
+
 ## S0410: ternary pure-O interval counterexample (partial)
 
 [Both endpoints, exhaustive midpoint exclusion, and the arbitrary-field level/Hilbert companion](S0410-SCOPE.md) are verified. The midpoint certificate covers all 341,055 ordered quartets in 231 kernel-checked chunks. The companion proves type four, complementary top-multiplication injectivity, and every midpoint Hilbert rank over any field. The exact codimension-one interval property is also proved. The general codimension-two interval theorem required for “first failing codimension exactly three” remains outside the checked scope, so this is not a full ranked closure. Run `S0410_JOBS=2 ./replays/check-s0410.sh` for the strict cold replay.
