@@ -21,4 +21,6 @@ lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0696/UniqueSums.olean" KiwiLean/S0696/UniqueSums.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0696/Modular.olean" KiwiLean/S0696/Modular.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0696/Cycle.olean" KiwiLean/S0696/Cycle.lean
 lean -j1 -DwarningAsError=true --error=hasSorry checks/S0696Audit.lean

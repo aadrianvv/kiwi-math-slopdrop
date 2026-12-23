@@ -1,4 +1,5 @@
 import KiwiLean.S0696.Modular
+import KiwiLean.S0696.Cycle
 
 #print axioms KiwiLean.S0696.permVec_normSq
 #print axioms KiwiLean.S0696.normSq_add_add_normSq_sub
@@ -22,3 +23,6 @@ import KiwiLean.S0696.Modular
 #print axioms KiwiLean.S0696.coordSum_permVecMod
 #print axioms KiwiLean.S0696.coordSum_add
 #print axioms KiwiLean.S0696.tripartiteGraph
+#print axioms KiwiLean.S0696.ne_of_normalSwap
+#print axioms KiwiLean.S0696.ne_of_skipCycle
+#print axioms KiwiLean.S0696.exists_normal_pair_skipCycle

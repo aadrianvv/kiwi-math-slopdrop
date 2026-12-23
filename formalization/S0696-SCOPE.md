@@ -1,6 +1,6 @@
 # S0696 formalization scope
 
-Status: 🟡 verified unique-sum lemmas for actual permutation vectors in both move cases, their modular no-carry transfer, and the tagged tripartite simple-graph semantics; the Gray cycle, surface links, and asymptotics remain open.
+Status: 🟡 verified unique-sum lemmas for actual permutation vectors in both move cases, their modular no-carry transfer, an explicit deleted-middle three-permutation witness, and the tagged tripartite simple-graph semantics; the full Gray cycle, surface links, and asymptotics remain open.
 
 ## Checked statements
 
@@ -36,6 +36,10 @@ For a normal swap, equal permutation norms and the parallelogram identity give `
 
 The module also defines `coordSum`, `permSum`, and proves `coordSum_permVecMod` by permutation reindexing. Its `Vertex` structure has a separate `A`, `B`, or `D` tag, a coordinate vector, and the corresponding exact sum constraint `0`, `permSum`, or `2 * permSum`. `tripartiteAdj` implements the three oriented edge formulas from manuscript §3 in both directions, with distinct tags keeping the classes separate even when their coordinates coincide. `tripartiteGraph` packages this relation as a `SimpleGraph` and proves symmetry and irreflexivity. This is the vertex/edge semantics only; no Gray set `B`, cycle set `C`, triangle classification, or link statement is assumed.
 
+### Explicit deleted-middle witness
+
+`KiwiLean/S0696/Cycle.lean` proves `exists_normal_pair_skipCycle`. For every natural `a > 0` with `a+2 ≤ D`, it chooses coordinates of values `a,a+1,a+2`, the identity as `middle`, and the two coordinate transpositions as `left` and `right`. It proves `NormalSwap (permVec middle) (permVec left)` and `NormalSwap (permVec middle) (permVec right)`, with adjacent-value parameters `a` and `a+1`, and proves `SkipCycle (permVec right) (permVec left)`. Deleting the middle therefore leaves precisely the skipped endpoint move analyzed above. The lemmas `ne_of_normalSwap` and `ne_of_skipCycle` prove that both move types have distinct endpoints. This constructs the local three-permutation pattern only; it does not construct the full cyclic Gray ordering.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -44,7 +48,7 @@ From `formalization` run:
 ./replays/check-s0696.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean` and `Modular.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints twenty-two axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean`, `Modular.lean`, and `Cycle.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints twenty-five axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
