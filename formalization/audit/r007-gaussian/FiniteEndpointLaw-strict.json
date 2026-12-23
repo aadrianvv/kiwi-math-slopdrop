@@ -1,0 +1,53 @@
+{
+  "module": "KiwiLean.R007.FiniteEndpointLaw",
+  "scope": "Checked Gaussian kernel or process component of the fixed-size graphical partition estimates. Does not by itself certify a positive partition persistence equivalent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/FiniteEndpointLaw.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CausalRealization": "b8ee74bcdedd4c0ef6865aefd37938344e48b42065478e5e3351f71f5be41b89",
+    "KiwiLean.R007.InnovationPositive": "e426762ff2697a2038bc751340d0f781ec0b1a71fbb6f200dae9374cc5868389",
+    "KiwiLean.P4a.JointLikelihood": "5a10a56d72fb9a79feaeb48b732b55aa38c6a149a08fda0528716993b3069152",
+    "KiwiLean.P4a.PairDensity": "51582939d56d6531de124eb6b5c3db8c9dc40dd882442ae8f6e8f27016530f57",
+    "KiwiLean.P4a.StateProjection": "86287623125c4d293e2616d5ccbc15484ee221a8f935836ad726d894ad01efe8"
+  },
+  "source_sha256": "1a6a13e20aea18109dc77348979fe46b81a67c2966962197ef6be9f5fc7aeca5",
+  "object_sha256": "cd05eb6c41bd9c7a86646811813825003502ec1d8468653ff807cd10f7150182",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.FiniteEndpointLaw\t1a6a13e20aea18109dc77348979fe46b81a67c2966962197ef6be9f5fc7aeca5\tcd05eb6c41bd9c7a86646811813825003502ec1d8468653ff807cd10f7150182\t4.229",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finiteLikelihood",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.hidden_marginal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.hidden_joint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.real_endpoint_likelihood",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R007.Gaussian.finiteLikelihood' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.hidden_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.hidden_joint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.real_endpoint_likelihood' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
