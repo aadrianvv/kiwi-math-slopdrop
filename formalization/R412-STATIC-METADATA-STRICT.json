@@ -267,6 +267,48 @@
       "object_sha256": "e4e84ecccd5d131cd7dbdff0315bdda1b7eab1147ae67fdb87b53e3e3a490355",
       "log_sha256": "dde070d61ceedf96a9ac71edfbb96fd5457c6194cdc3ce246f0788a15fb92e15",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.rebase_selector' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.writePanel_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.writePanel_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAxisRad",
+      "source_sha256": "367ce0815c2ce80036eab49538a738bad50a806990499964012c84ea64b11782",
+      "object_sha256": "355b30c56a6ab1c0cd2824b4312b5cd08a8f2288a905a43a2743d605d7a20667",
+      "log_sha256": "1e66c8e876bf2461ef21696b6a6705c1cfa45d747a5ef53e6ab72cc1ff4b351a",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.savedRad_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataWireCount",
+      "source_sha256": "9e6c9797f126526349e545457b794ccb0802c254e4213cfe982466832ddc0327",
+      "object_sha256": "febc80d50b2573dfd2cd6dba9156e3e6e7a874f1294c8d346e0f0749d2c27aef",
+      "log_sha256": "25a020eaf3644e2d6fecdde0475b31d6339ef819e3ae7c7ec11113b04e5eaf0a",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.wireLength_eq' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataChartPairs",
+      "source_sha256": "692d16d84af9a19ad973317cc4d048a58569f4d487b3f8d1bc732c0173c32bc8",
+      "object_sha256": "c364e2c9596b517ba9dff2bf1c2372d9d4e36d307fb308a8cf10f2e2ae62617b",
+      "log_sha256": "0363979c23dc6b66d757c7edcb0c99a4c6a8835caa3332a5472d55f6e1f0c4c8",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.pairBook_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.pairWidth_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.repeat_selector' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataDeskPayload",
+      "source_sha256": "d62079d572016d30c716c44e87a4f80fdbc8883e40f37d5b4c01c033a437a5e7",
+      "object_sha256": "6aa5f9e4abfe6aae2a3896f6cd039fa0d0897bb997da1d7804445502fb6416d9",
+      "log_sha256": "47a8e47c09d6e746acfae9f9c05e57e8b0da2adbda38ba3e620a1be0a2ef6c5b",
+      "audit": "'KiwiLean.R412.BitWork.DeskAgrees.read' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.deskEdgeCount_read' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.deskEdgePrice_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.deskShare_read' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataDeskGuard",
+      "source_sha256": "9da11944183b9200e46c0a7079ef1d9e7ef585ac3c95f917aae7161f46bfa757",
+      "object_sha256": "35b502615074168ac59f2c9e7394b1c4b0cfd6ef48dfde6daa80a05071b91f2a",
+      "log_sha256": "531f2a17d5d8371cd04b161ae5d061d8d89243bd95e3175268e5f8c27f24cc86",
+      "audit": "'KiwiLean.R412.BitWork.deskGuard_bins_exact' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataScale",
+      "source_sha256": "943db75597897eb90fa74a216a7b7dadb7c2e6c49dfcba104e4cde4506aae51d",
+      "object_sha256": "5d46fa87e74466858309a75c8d5371a529515272675be103daf6c7e9ddac3cea",
+      "log_sha256": "25a2d0dbe89848236a8d0d7f40fda17f7de44791777d86790bd92ee80d5b9b47",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadataK' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadataScale' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadataNorm' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
