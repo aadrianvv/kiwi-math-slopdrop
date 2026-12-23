@@ -334,3 +334,37 @@ formal verification and not human peer review.
    abstract only, cites entire solutions only for order below 1 and treats ellipsoidal cylinders as a conjecture.
 8. **Literature search of the author.** The author's list mentions four queries to hexagonmath.org's search page; this
    project's rules were changed afterwards to exclude automated queries there, and the referee made none.
+
+## Remarks added after the second review
+
+A second independent AI referee rederived every displayed identity and estimate by hand, in every normal form, and
+found **no gap** ([report](../aldazrender-review2/REPORT.md)). Its verdict and line-by-line check were written before
+it opened the first referee's folder or the remarks above; the two referees have no mathematical disagreement. This
+is not human peer review.
+
+1. **Verdict by case.** A (parabola, elliptic paraboloids, with or without flat directions): correct. B (slab,
+   ellipsoidal cylinder, ellipsoid): correct; the ellipsoid case gives back the theorem of Khavinson and Shapiro.
+   C (homogeneous q, including x₁² alone): correct. D (no real zeros): correct. The growth estimate (Propositions 4,
+   6, 9): correct, the bound is C_A^{N+1}. The list of normal forms is complete (q = x₁, products and cones fall
+   outside Definition 1 of the source), and division by q is legitimate in every case.
+2. **Where a factorial could hide (Proposition 9).** All powers of K cancel; the contour stays in a region where the
+   solution exists for every degree by coercivity, so no small denominators appear; the loss in Proposition 4 is
+   e^{CM}, with M of the size of the degree.
+3. **Scope (for any public wording).** The source's Theorem 2 also bounds the order of h by the order of f. This text
+   proves existence with no order bound, and says so; whether the order can be controlled for data of larger finite
+   order is still unanswered. The headline should keep the words "existence" and "no order bound".
+4. **Theorem 3 of the source** is quoted in case C without proof (the source proves it through a zero estimate
+   stated for n ≥ 3 but applied for n ≥ 1). The second report, Section 4, gives a short self-contained replacement,
+   and the inequality held in its numerical check. Remark 6 above ("not rechecked") is superseded by this.
+5. **A citation to add.** D. Khavinson, E. Lundberg and H. Render (arXiv:1602.02837, concluding remarks) conjecture
+   that for arbitrary entire data on ellipsoidal cylinders *every* solution is entire. This text gives one entire
+   solution, not that stronger statement.
+6. **Numerics by the second referee** (own code, 230–700 bit floating point, p = 2 only; illustration, not proof).
+   ℝ³, round paraboloid and circular cylinder, degrees 20–40: trace errors at most 5·10⁻⁵⁹. ℝ⁴, paraboloid × line,
+   full double contour, degrees 5–28: at most 9·10⁻²⁹. ℝ³, elliptic sections, degrees 8–30: at most 10⁻²⁴, and the
+   equation also holds across the focal set. The N-th roots of the sampled sizes stay flat as the degree grows. For
+   the infinite-order datum exp(exp(x₁/2) − 1) the series summed to degree 36 has last term 9·10⁻¹⁸ and trace error
+   2·10⁻²¹. The coordinating session reran two of the shorter scripts. Some early runs of the referee exceeded the
+   project's fifteen-minute rule and were stopped and split by it.
+7. **Not checked:** p ≥ 3 numerically (it rests on the hand derivation and, for Lemma 2, on the author's exact
+   script); the Gardiner–Render paper, the journal version of the source and the citing papers (titles only).

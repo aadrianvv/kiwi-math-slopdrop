@@ -103,7 +103,17 @@ For (1,1,2) the contour exactly as in PROOF.md (|ζ|=K, Λ=8K²) and a smaller o
 - `growth_in_M.py`: log|H|/M for |λ| from 25 to 1600, arg λ = 0 and 2π/3, ζ=0 or |ζ|²=|λ|/8, n=0 and 4, stays below 0.35 (points with |P|~0.6) and 1.25 (|P|~2). This is (4.1).
 - `ellipse_check.py`: λ=0, data cos 2θ gives the classical polynomial (2(x_1²-x_2²)+δ)/(2+δ) to 1e-120.
 - `elliptic_contour.py`, contour solutions in R³:
-@@ELL@@
+  | quadric, data | N | trace error | Lap at a point on the focal set | radius 1 | radius 2 |
+  |---|---|---|---|---|---|
+  | elliptic cylinder, n=0, κ=2 | 2 | 6e-13 | 2e-18 | 0.66 | 1.94 |
+  | n=2, κ=10 | 12 | 2e-24 | 1e-18 | 0.74 | 1.54 |
+  | n=2, κ=28 | 30 | 1e-24 | 1e-19 | 0.86 | 1.61 |
+  | elliptic paraboloid, n=0, k=1 | 2 | 7e-17 | 2e-18 | 0.92 | 2.37 |
+  | n=2, k=3 | 8 | 4e-24 | 7e-20 | 1.08 | 1.79 |
+  | n=2, k=7 | 16 | 8e-26 | 5e-17 | 1.13 | 1.92 |
+  | n=10, k=5 | 20 | 1e-30 | 1e-19 | 1.12 | 1.73 |
+
+  The trace errors come from cutting the rays at a finite length.
 
 **Data of infinite order** (`infinite_order_sum.py`, paraboloid in R³, contour solutions of all monomials summed up to degree 36; the last term is on sample points at distance about 1.4-1.7 from the origin):
 
@@ -136,4 +146,4 @@ The sums settle to 12 digits. The second series is entire of order 10, the first
 
 ## 9. Files
 
-Python with gmpy2, mpmath and python-flint. `closed_r3.py 500 0.5` (8 min), `r4_contour.py 0 1 2 3 4 5` (10 min), `elliptic_pde.py` (10 s), `growth_in_M.py` (2 min), `ellipse_check.py`, `elliptic_contour.py EP3,2,3` (about 5 min per case), `infinite_order_sum.py 36` (13 min). `closed.py` and `elliptic.py` are modules.
+Python with gmpy2, mpmath and python-flint. `closed_r3.py 500 0.5` (8 min), `r4_contour.py 0 1 2 3 4 5` (10 min), `elliptic_pde.py` (10 s), `growth_in_M.py` (2 min), `ellipse_check.py`, `elliptic_contour.py EP3,2,3` (5-11 min per case), `infinite_order_sum.py 36` (13 min). `closed.py` and `elliptic.py` are modules.

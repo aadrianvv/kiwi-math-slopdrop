@@ -127,6 +127,6 @@ if __name__=='__main__':
     tri2=(np.array([1.]),np.array([[5.,1.]]),tri[2],tri[3]); x=x0_2(tri2,1.,np.array([.2,.2]))
     print("projective image of the triangle, s=-1: depth at x0 %.5f"%depth2(tri2,x,1.))
     print("bounds: s=-1,d=2: 1/e=%.4f, ((d+1)/(d+2))^(d+1)=%.4f, 1/(d+1)=.3333"%(1/math.e,(3/4)**3))
-    for al in (1.,.8,.5,.2):
+    for al in ([float(x) for x in sys.argv[2:]] or (1.,.8,.5,.2)):
         a=search(al,False,10,100); b=search(al,True,4,35)
         print(f"d=2 a={al} s={-1/al:.2f}: min depth at x0 found {a:.4f}; min over measures of max depth found {b:.4f}; kappa={kap(al):.4f}",flush=True)
