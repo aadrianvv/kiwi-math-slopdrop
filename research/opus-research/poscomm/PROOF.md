@@ -256,3 +256,38 @@ Both scripts need numpy, scipy and python-flint, and run in about 5 seconds each
 - Used: arXiv:2410.00416 (statement); arXiv:1707.00882 (context, Example 4.3, Question 4.4); Erdős's theorem on graphs with large girth and chromatic number (standard, original paper not opened); the Krein–Rutman theorem; Chernoff bounds. The doubling step of Section 5 comes from the earlier note in this repository.
 - The idea of ruling out operators by a random choice of the unit ball goes back to E. D. Gluskin's random finite-dimensional spaces (mentioned from memory, not consulted).
 - Search of 23 December 2026: no earlier solution of Problem 17 found. Details and limits are in [STATUS.md](STATUS.md).
+
+## Remarks added after the review
+
+An independent AI referee rederived every step by hand and found **no gap** ([report](../poscomm-review/REPORT.md)):
+the problem wording, the lattice and the operator C (positive, compact, quasinilpotent), Lemma 4, the finite lower
+bound, the union bound, the assembly of Theorem 1, and Theorem 2 are each marked correct. This is not human peer
+review. **Theorem 1 rests on the hand proof only**: no computation reaches its parameters.
+
+1. **Points checked on request.** Problem 17 is quoted verbatim and "Banach lattice" is unrestricted, so one lattice
+   answers it as posed; no theorem of arXiv:1707.00882 contradicts Theorem 1. Lemma 4: both cases (A compact, B
+   compact) check, including the signs; compression to blocks is exact for triangular A and B and does not increase
+   norms. Lemma 2 gives one copy in which every edge has off-diagonal sum ≤ 1/2; colouring vertices by the pair
+   (a_xx, b_xx) then gives one edge that works for both diagonals, total at most 3/4 < 1. The net is fixed before the
+   random norm is drawn (entries are ≤ M for every F; rounding down keeps the operator norm ≤ M because the norm is a
+   lattice norm). The union bound 3·2^L·e^{−3L} with L = N³ beats exp(O(N² log N)). Paths have chromatic number 2, so
+   the colouring step fails for them, consistent with Proposition 5; the write-up does not prove too much.
+2. **Wording fixes suggested (none is a gap; not carried out in the text above).** (a) Section 8 cites STATUS.md for
+   search details that are not there. (b) Lemma 2 should state the order of choice: M, R, the graph, q, then s, then
+   m, then L; the factor 2^s is harmless because s is fixed before m. (c) Remark (2) should say that C violates
+   Σ√c_ij < ∞; the source's proof of its Theorem 4.1 also works on E. (d) Step 1 should say explicitly that Lemma 1(d)
+   gives entries ≤ M for every F, which is why the net does not depend on F. (e) The headline should keep saying that
+   the counterexample is a specially built lattice, with ℓ^p and L^p open.
+3. **The referee's numerics** (heuristic searches; upper bounds on the minimal cost only; not evidence for or against
+   Theorem 1): for paths, small trees and 5-, 7-, 9-cycles in ℓ¹, ℓ², ℓ^∞ the cost found stays small (cycles about 1.0
+   to 1.13; paths in ℓ² from 1.52 at n = 3 to 7.02 at n = 16). In norms of the write-up's type, three explicit ways of
+   routing C₀ through other copies cost at least 6, 18, 35, 117, 330, 1323 for s = 4, 8, 16, 32, 64, 128. An
+   independent 120-digit test of Theorem 2 (different method, four weight sequences), a check that the constants of
+   Lemma 2 close for m = 464 M² q² R 2^s, and 3000 random checks of the path identities all pass; the coordinating
+   session reran these three scripts.
+4. **Priority.** No earlier answer to Problem 17 was found (arXiv, OpenAlex, zbMATH Open, Zenodo, web). Not reached:
+   the published Studia Math. text, MathSciNet, Google Scholar, embargoed Zenodo deposits, Erdős 1959.
+5. **Not checked.** Remark 5.1 is a sketch (the referee finds its argument sound). No formal verification.
+6. The author's two last edits (a remark on complex lattices by complexification; in Remark 5.1 "do not exist for
+   general C" → "for the adjacency operators C₀ of Section 1") and the final STATUS.md update were never applied; see
+   the index.

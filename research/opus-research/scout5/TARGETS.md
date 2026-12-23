@@ -110,6 +110,8 @@
 
 ### 11. Open problems on operator semigroups, Problem 25 (Latushkin): closed ranges
 
+**[Note added by the coordinating session, 23 December 2026: do not assign. Already known: S. Król, Bull. London Math. Soc. 43 (2011), 17–25; see also Zenodo record 21935508. See [semigroup25](../semigroup25/STATUS.md).]**
+
 - **Statement** ([arXiv:2410.00416, p. 19](https://arxiv.org/pdf/2410.00416#page=19)): "Consider the following properties of the generation A of a C₀-semigroups (T(t))_{t≥0}. (i) rg A closed. (ii) rg(1 − T(t)) closed for one t > 0. Does assertion (ii) imply assertion (i)?" Comment in the source: "The converse implication does not hold."
 - **Repository:** Problems 2 and 21–23 have notes; 25 has none.
 - **Lead.** Combine 1 − T(t) = −A∫₀ᵗT(s)ds with the identity t·y = ∫₀ᵗT(s)y ds − A∫₀ᵗ∫₀ˢT(r)y dr ds. Not checked.
