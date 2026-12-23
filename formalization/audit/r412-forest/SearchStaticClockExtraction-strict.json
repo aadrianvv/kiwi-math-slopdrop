@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticClockExtraction",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticClockExtraction.lean",
+  "source_sha256": "3375ccf2b5fd98d634448fae1d90f28bd9cb473830d2111693cfeba747d9cbb2",
+  "object_sha256": "5df71e2ba75a2727a27cac8b2dc3d79719fb5b3aecd00e8addd9ffcf60ffe080",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticClockExtraction\t3375ccf2b5fd98d634448fae1d90f28bd9cb473830d2111693cfeba747d9cbb2\t5df71e2ba75a2727a27cac8b2dc3d79719fb5b3aecd00e8addd9ffcf60ffe080\t2.411",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.clockSourceReads",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.clockSourceReads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
