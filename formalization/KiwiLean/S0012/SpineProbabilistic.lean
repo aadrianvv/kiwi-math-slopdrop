@@ -47,7 +47,7 @@ theorem charge_exp_bound (b A A₀ x η : ℝ) (hb : 1<b) (hA₀ : 0<A₀) (hA :
     have H := charge_le_log hb Ap h
     have H' := mul_le_mul_of_nonneg_left H θp.le
     have e : θ*(1+Real.log (x/A)/Real.log b)=θ+Real.log (x/A)*η := by
-      dsimp [θ]; field_simp [Real.log_pos hb |>.ne']; ring
+      dsimp [θ]; field_simp [Real.log_pos hb |>.ne']
     have Hpow : (x/A)^η≤(x/A₀)^η := Real.rpow_le_rpow xApos.le
       (div_le_div_of_nonneg_left hx hA₀ hA) hη.le
     calc
@@ -74,7 +74,7 @@ theorem charge_moment_tendsto {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
   have hM : Measurable (fun ω => ENNReal.ofReal ((X ω/A₀)^η)) := by fun_prop
   have hF (n : ℕ) : Measurable (F n) := by
     unfold F
-    have H := (measurable_of_countable (fun k : ℕ => (k:ℝ))).comp ((measurable_charge b _).comp hX)
+    have H := (measurable_of_countable (fun k : ℕ => (k:ℝ))).comp ((measurable_charge b (A₀*(n+1:ℕ))).comp hX)
     exact ((H.const_mul θ).exp).ennreal_ofReal
   have hB (n : ℕ) : F n ≤ᵐ[P] bound := by
     filter_upwards [hXpos] with ω hω
@@ -97,7 +97,7 @@ theorem charge_moment_tendsto {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     apply tendsto_const_nhds.congr'
     filter_upwards [ht.eventually (eventually_ge_atTop (X ω))] with n hn
     have h := not_lt.mpr hn
-    simp [F,charge,h]
+    simp only [F,charge,h,ite_false,Nat.cast_zero,mul_zero,Real.exp_zero,ENNReal.ofReal_one]
   have H := tendsto_lintegral_of_dominated_convergence bound hF hB hfin hlim
   simpa [F,θ] using H
 
@@ -166,11 +166,11 @@ theorem spine_exp_probability_bound (P : Measure Ω) (X W : ℕ→Ω→ℝ)
     rw [lintegral_prod_eq_prod_lintegral_of_indepFun _ V hiv hVm,Finset.prod_range_succ']
     have hh : ∏ j∈Finset.range n, ∫⁻ ω, V (j+1) ω ∂P ≤ K^n := by
       calc
-        _ ≤ ∏ _j∈Finset.range n, K := Finset.prod_le_prod' fun j _ => hK (j+1) (Nat.succ_pos j)
+        _ ≤ ∏ _j∈Finset.range n, K := Finset.prod_le_prod fun j _ => hK (j+1) (Nat.succ_pos j)
         _ = K^n := by simp
     rw [mul_comm]
     exact mul_le_mul' h0 hh
-  have hMarkov := meas_ge_le_lintegral_div hFm.aemeasurable (ε:=t)
+  have hMarkov := meas_ge_le_lintegral_div (μ:=P) hFm.aemeasurable (ε:=t)
     (by unfold t; positivity) (by unfold t; exact ENNReal.ofReal_ne_top)
   exact (measure_mono_ae hsub).trans (hMarkov.trans (ENNReal.div_le_div_right intF _))
 
@@ -215,7 +215,7 @@ theorem weighted_ratio_truncate [DecidableEq ι] (I : Finset ι) (w g : ι→ℝ
   by_cases h : a≤∑ i∈I,w i
   · have H := div_le_div_of_nonneg_left (sq_nonneg (∑ i∈I,w i*g i)) ha h
     apply H.trans
-    exact le_add_of_nonneg_right (Finset.sum_nonneg fun i hi => by split <;> positivity)
+    exact le_add_of_nonneg_right (Finset.sum_nonneg fun i hi => by split; exact mul_nonneg (hw i hi) (sq_nonneg _); exact le_rfl)
   · have hlt : ∑ i∈I,w i<a := lt_of_not_ge h
     have H := weighted_ratio_cs I w g hw hpos
     have e : (∑ i∈I, if (∑ j∈I.erase i,w j)<a then w i*(g i)^2 else 0)=∑ i∈I,w i*(g i)^2 := by
@@ -242,13 +242,15 @@ theorem expected_weighted_ratio_truncate [DecidableEq ι] (P : Measure Ω) (I : 
   let f (ω : Ω) := ENNReal.ofReal ((∑ i∈I,W i ω*G i ω)^2/a)
   let b (i : ι) (ω : Ω) := if (∑ j∈I.erase i,W j ω)<a then ENNReal.ofReal (W i ω*(G i ω)^2) else 0
   have hf : Measurable f := by unfold f; fun_prop
-  have hb (i : ι) : Measurable (b i) := by unfold b; fun_prop
+  have hb (i : ι) : Measurable (b i) :=
+    ((hW i).mul ((hG i).pow_const 2)).ennreal_ofReal.ite
+      (measurableSet_lt (Finset.measurable_sum _ fun j _=>hW j) measurable_const) measurable_const
   have H : ∀ᵐ ω ∂P, ENNReal.ofReal ((∑ i∈I,W i ω*G i ω)^2/(∑ i∈I,W i ω)) ≤ f ω+∑ i∈I,b i ω := by
     filter_upwards [hWp,hpos] with ω hw hp
     have H := ENNReal.ofReal_le_ofReal (weighted_ratio_truncate I (fun i=>W i ω) (fun i=>G i ω) a ha hw hp)
-    have hb' (i : ι) (hi : i∈I) : 0≤(if (∑ j∈I.erase i,W j ω)<a then W i ω*(G i ω)^2 else 0) := by split <;> positivity
+    have hb' (i : ι) (hi : i∈I) : 0≤(if (∑ j∈I.erase i,W j ω)<a then W i ω*(G i ω)^2 else 0) := by split; exact mul_nonneg (hw i hi) (sq_nonneg _); exact le_rfl
     rw [ENNReal.ofReal_add (by positivity) (Finset.sum_nonneg hb'),ENNReal.ofReal_sum_of_nonneg hb'] at H
-    exact H.trans (by unfold f b; simp only [apply_ite,ENNReal.ofReal_zero])
+    simpa only [f,b,apply_ite,ENNReal.ofReal_zero] using H
   calc
     _ ≤ ∫⁻ ω, f ω+∑ i∈I,b i ω ∂P := lintegral_mono_ae H
     _ = _ := by rw [lintegral_add_left hf,lintegral_finsetSum _ (fun i _ => hb i)]
@@ -315,7 +317,7 @@ theorem lower_denominator_tail (P : Measure Ω) (I : Finset ι) (W : ι→Ω→�
     change ε≤F ω
     rw [H]
     exact ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr (neg_le_neg hω.le))
-  have H := (measure_mono sub).trans (meas_ge_le_lintegral_div hf.aemeasurable (ε:=ε) (by unfold ε; positivity) ENNReal.ofReal_ne_top)
+  have H := (measure_mono (μ:=P) sub).trans (meas_ge_le_lintegral_div (μ:=P) hf.aemeasurable (ε:=ε) (by unfold ε; positivity) ENNReal.ofReal_ne_top)
   rwa [lintegral_prod_eq_prod_lintegral_of_indepFun I E hE he] at H
 
 /-- Independent bad-denominator indicator factors exactly from the singled
@@ -330,9 +332,13 @@ theorem independent_bad_term (P : Measure Ω) (Y : Ω→ℝ≥0∞) (Z : Ω→�
   have hg' : ∫⁻ ω, g (Z ω) ∂P = P {ω|Z ω<a} := by
     have E : (fun ω=>g (Z ω)) = {ω|Z ω<a}.indicator (fun _=>(1:ℝ≥0∞)) := by funext ω; simp [g,Set.indicator]
     rw [E,lintegral_indicator (measurableSet_lt hZ measurable_const),lintegral_const,Measure.restrict_apply_univ,one_mul]
+  change (∫⁻ ω,Y ω*g (Z ω) ∂P) = (∫⁻ ω,Y ω ∂P)*(∫⁻ ω,g (Z ω) ∂P) at H
   rw [hg'] at H
-  convert H using 1
-  funext ω; by_cases h : Z ω<a <;> simp [g,h]
+  calc
+    _ = ∫⁻ ω,Y ω*g (Z ω) ∂P := by
+      apply lintegral_congr
+      intro ω; by_cases h : Z ω<a <;> simp [g,h]
+    _ = _ := H
 
 #print axioms centered_second_moment
 #print axioms lower_denominator_tail
@@ -378,7 +384,7 @@ theorem tilted_count_avoidance (P : Measure Ω) (count : ℕ→Ω→ℕ)
     apply ENNReal.ofReal_le_ofReal
     apply Real.exp_le_exp.mpr
     exact mul_le_mul_of_nonpos_left hω lt.le
-  have H := (measure_mono sub).trans (meas_ge_le_lintegral_div hf.aemeasurable εpos.ne' ENNReal.ofReal_ne_top)
+  have H := (measure_mono (μ:=P) sub).trans (meas_ge_le_lintegral_div (μ:=P) hf.aemeasurable εpos.ne' ENNReal.ofReal_ne_top)
   calc
     _ ≤ (∫⁻ ω,f ω ∂P)/ε := H
     _ ≤ (ENNReal.ofReal (r^L))/ε := ENNReal.div_le_div_right (hExp L) _
@@ -387,8 +393,12 @@ theorem tilted_count_avoidance (P : Measure Ω) (count : ℕ→Ω→ℕ)
       rw [← ENNReal.ofReal_div_of_pos (Real.exp_pos _)]
       rw [← Real.exp_log hr,← Real.exp_nat_mul,← Real.exp_sub]
       congr 2
-      dsimp [a,c]
-      field_simp [lt.ne']
+      have e : Real.log t*a=Real.log r/2 := by
+        dsimp [a]
+        field_simp [lt.ne']
+        rw [mul_comm,mul_div_cancel_right₀ _ lt.ne]
+      rw [←mul_assoc,e]
+      dsimp [c]
       ring
 
 #print axioms tilted_count_avoidance
@@ -410,20 +420,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 For h=1_H/Q(H), |c|≤√Q(D)||f|| and ||h||=1/√Q(H); thus the constant
 term is sqrt(Q(D)/Q(H)), strictly below 1 for sufficiently large H. -/
 theorem truncated_operator_bound (P : E→L[ℝ] E) (g h : E) (c C H ε F : ℝ)
-    (hC : 0≤C) (hH : 0≤H) (hε : 0≤ε) (_hF : 0≤F)
+    (_hC : 0≤C) (hH : 0≤H) (hε : 0≤ε) (_hF : 0≤F)
     (hg : ‖g‖≤F) (hh : ‖h‖≤H) (hc : |c|≤C*F)
     (hContraction : ∀ x : E, ‖P x‖≤‖x‖)
     (hCenter : ‖P (g-c•h)‖≤ε*‖g-c•h‖) :
     ‖P g‖≤(C*H+ε*(1+C*H))*F := by
   have hn : ‖g-c•h‖≤(1+C*H)*F := calc
     _ ≤ ‖g‖+‖c•h‖ := norm_sub_le _ _
-    _ ≤ F+|c|*H := by rw [norm_smul,Real.norm_eq_abs]; exact add_le_add hg (mul_le_mul_of_nonneg_left hh (abs_nonneg _))
-    _ ≤ F+(C*F)*H := add_le_add_left (mul_le_mul_of_nonneg_right hc hH) _
+    _ ≤ F+|c| * H := by rw [norm_smul,Real.norm_eq_abs]; exact add_le_add hg (mul_le_mul_of_nonneg_left hh (abs_nonneg _))
+    _ ≤ F+(C*F)*H := add_le_add (le_refl F) (mul_le_mul_of_nonneg_right hc hH)
     _ = _ := by ring
   have e : P g=P (g-c•h)+c•P h := by rw [map_sub,map_smul,sub_add_cancel]
   calc
     ‖P g‖ ≤ ‖P (g-c•h)‖+‖c•P h‖ := by rw [e]; exact norm_add_le _ _
-    _ ≤ ε*‖g-c•h‖+|c|*H := by
+    _ ≤ ε*‖g-c•h‖+|c| * H := by
       rw [norm_smul,Real.norm_eq_abs]
       exact add_le_add hCenter (mul_le_mul_of_nonneg_left ((hContraction h).trans hh) (abs_nonneg _))
     _ ≤ ε*((1+C*H)*F)+(C*F)*H := add_le_add (mul_le_mul_of_nonneg_left hn hε) (mul_le_mul_of_nonneg_right hc hH)

@@ -1,0 +1,1 @@
+Source-only checkpoint. Actual reverse-side independence/product, actual random-generation lift, weighted-ratio transfer and revised probabilistic bundle. No completion status or strict claim until whole-module replays succeed. Existing exact strict deterministic modules in 18820a64ce494cda9896f1acf9d0b63aa55f588c.
