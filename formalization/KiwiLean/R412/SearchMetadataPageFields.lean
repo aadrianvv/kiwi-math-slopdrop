@@ -58,6 +58,19 @@ theorem put_reads (p:Placement H a.z.2.key) (hp:placementBook H a.z.2.key=some p
   have K:(a.payloadAtWidth H scr width eq).1=some v:=(congrArg Prod.fst (a.payloadAtWidth_eq H scr width eq)).trans hv
   have J:(a.payloadAtWidth H scr width eq).1.get (a.payloadAtWidth_some H scr host width eq)=v:=by simp [K]
   exact ⟨rfl,rfl,(congrArg Payload.tile J).trans vt,(congrArg Payload.head J).trans vh,J ▸ vi⟩
+theorem put_clock_inputs (p:Placement H a.z.2.key) (hp:placementBook H a.z.2.key=some p):
+    let v:=(a.put H scr host width eq).1
+    v.img.points.length=a.m ∧ v.head=a.preflightHead.1 := by
+  let t:=freezeTile H (⟨a.z.2.key,scr⟩:ShelfKey h) p
+  let r:=a.withTile H scr t
+  have B:(a.payloadAtWidth H scr width eq).1=some r.1:=by
+    rw [a.payloadAtWidth_eq H scr width eq]
+    simp only [payloadFor,fetchTile_at H (⟨a.z.2.key,scr⟩:ShelfKey h) p hp];rfl
+  have J:(a.payloadAtWidth H scr width eq).1.get (a.payloadAtWidth_some H scr host width eq)=r.1:=by simp [B]
+  change ((a.payloadAtWidth H scr width eq).1.get _).img.points.length=_ ∧
+    ((a.payloadAtWidth H scr width eq).1.get _).head=_
+  rw [J];exact ⟨rfl,rfl⟩
+#print axioms put_clock_inputs
 theorem put_numeric [Nonempty a.z.2.key.Cells] (p:Placement H a.z.2.key) (hp:placementBook H a.z.2.key=some p):
     let v:=(a.put H scr host width eq).1
     v.img.col.length=a.w.numCols ∧ v.head.bits=(a.w.toCode p scr a.o List.mem_finRange).bits := by

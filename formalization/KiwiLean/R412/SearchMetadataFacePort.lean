@@ -20,6 +20,12 @@ theorem edgeMember_eq [DecidableEq I] (K:s.Keys) (e:b.Cells) (i:I) (x:b.Points (
     (s.edgeMember K e i x).1=((flagRead s.labels.point s.width (i,x)).1 && (flagRead s.guards.allowed s.width (e,x)).1) := by
   unfold edgeMember
   rw [show s.keyLabelEq K=‹DecidableEq I› from Subsingleton.elim ..]
+theorem edgeMember_work (K:s.Keys) (e:b.Cells) (i:I) (x:b.Points (X:=Fin n)):
+    (s.edgeMember K e i x).2≤((3*s.labels.point.length+1)*(s.width+1)+3)+
+      ((3*s.guards.allowed.length+1)*(s.width+1)+3)+3:=by
+  letI:=s.keyLabelEq K
+  exact Nat.add_le_add_right (Nat.add_le_add (flagRead_fee s.labels.point s.width (i,x))
+    (flagRead_fee s.guards.allowed s.width (e,x))) 3
 def faceAt {N m:ℕ} {r:b.Cells→ℕ} (K:s.Keys) (o:Fin n) (depth:s.degreeMax=N)
     (wide:s.col.length=m) (ranks:s.rank=r) : FacePage (b.Points (X:=Fin n)) I b.Cells N m r where
   face j e:=

@@ -1,3 +1,4 @@
+import KiwiLean.R412.SearchMetadataWireCount
 import KiwiLean.R412.SearchMetadataAxisRows
 
 section
@@ -11,15 +12,6 @@ set_option maxHeartbeats 320000
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter
 open Adaptive Spread Stretch.Cone.Run BitWork ForestMeter
 variable {X E:Type} [DecidableEq E]
-def wireLength : List X→ℕ×ℕ
-  | []=>(0,1)
-  | _::r=>let v:=wireLength r;(v.1+1,v.2+3)
-theorem wireLength_eq (l:List X): (wireLength l).1=l.length ∧ (wireLength l).2=3*l.length+1 := by
-  induction l with
-  | nil=>simp [wireLength]
-  | cons a r ih=>
-    change (wireLength r).1+1=r.length+1 ∧ (wireLength r).2+3=3*(r.length+1)+1
-    rw [ih.1,ih.2];exact ⟨rfl,by omega⟩
 def savedCount (as:List (E×FrozenAxis X)) (k:ℕ) (e:E) :=
   let q:=axisFromRows as k e;let y:=wireLength q.1.sites
   (y.1-1,q.2+y.2+3)

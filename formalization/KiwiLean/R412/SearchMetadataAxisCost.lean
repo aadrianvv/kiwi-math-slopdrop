@@ -1,4 +1,4 @@
-import KiwiLean.R412.SearchMetadataAxisRows
+import KiwiLean.R412.SearchMetadataAxisBuild
 
 section
 /-! ## SearchMetadataAxisCost -/

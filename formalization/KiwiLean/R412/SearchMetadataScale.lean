@@ -1,3 +1,4 @@
+import KiwiLean.R412.SearchPrintedLP
 import KiwiLean.R412.SearchMetadataClockSeeds
 import KiwiLean.R412.SearchStaticNumericSeeds
 /-! Bind the clock constants to the exact binary integer tapes shared with

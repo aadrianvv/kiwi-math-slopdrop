@@ -66,7 +66,7 @@ def writeFormRow {j:ℕ} (k:ℕ) (a:Fin j×Option (B×FormBox E)) : (Fin j×Opti
 def writePanel {j:ℕ} (k:ℕ) (t:List (Fin j×Option (B×FormBox E))):=writeRows k (writeFormRow book k) t
 theorem writePanel_exact (p:PanelForms.Script B E v e l cap) (k:ℕ):
     (writePanel book k (panelTable p)).1=panelTable (rebaseScript book p) := by
-  simp only [writePanel,writeRows_val,panelTable,rows1,List.map_map,Function.comp_def,writeFormRow,writeBox_seal,rebaseScript] <;> rfl
+  simp only [writePanel,writeRows_val,panelTable,rows1,List.map_map,Function.comp_def,writeFormRow,writeBox_seal,rebaseScript];rfl
 theorem writePanel_fee (p:PanelForms.Script B E v e l cap) (k:ℕ):
     (writePanel book k (panelTable p)).2≤writeCost k cap (cellCost k e book.data.length+4+2*k+5) := by
   let c:=cellCost k e book.data.length+4+2*k+5
