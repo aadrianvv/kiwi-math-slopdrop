@@ -45,30 +45,31 @@ theorem VerifierBooks.sourceAt_read (z:Fin n):
     (a.sourceAt xs k z).2≤1+xs.data.length*(k+4)+3+3 :=
   ⟨congrArg Sum.inl (xs.locate_spec k (.inl z)).1,Nat.add_le_add_right (xs.locate_spec k (.inl z)).2 3⟩
 variable (p:Placement H b)
+set_option quotPrecheck false
 local notation "A" => verifierBooks p
 theorem pieceAt_reads (i:es.Id):
-    (A.pieceAt es k i).1=A.gaps.equiv.symm (p.install.edge (es.equiv i)) := by
-  let q:=A.cells.locate k (es.fetch k i).1
-  have E:(A.piece.atId k q.1).1=A.gaps.equiv.symm (p.install.edge (A.cells.equiv q.1)):=
+    ((A).pieceAt es k i).1=(A).gaps.equiv.symm (p.install.edge (es.equiv i)) := by
+  let q:=(A).cells.locate k (es.fetch k i).1
+  have E:((A).piece.atId k q.1).1=(A).gaps.equiv.symm (p.install.edge ((A).cells.equiv q.1)):=
     freezeField_exact (fixedKeys b.Cells) (fun u=>(fixedKeys p.split.Gap).equiv.symm (p.install.edge u)) k q.1
-  change (A.piece.atId k q.1).1=_
-  rw [E,show q.1=A.cells.equiv.symm (es.fetch k i).1 from (A.cells.locate_spec ..).1,
+  change ((A).piece.atId k q.1).1=_
+  rw [E,show q.1=(A).cells.equiv.symm (es.fetch k i).1 from ((A).cells.locate_spec ..).1,
     Equiv.apply_symm_apply,(es.fetch_spec ..).1]
-theorem nodeAt_reads (i:A.verts.Id):
-    (A.nodeAt xs k i).1=(xs.equiv.symm.sumCongr A.fresh.equiv.symm) (p.onSource (A.verts.equiv i)) := by
-  change (A.plug xs k (A.mark.atId k i).1).1=(xs.equiv.symm.sumCongr A.fresh.equiv.symm)
-    (Sum.map Sum.inr id (p.mark (A.verts.equiv i)))
-  have F:(A.mark.atId k i).1=(p.mark (A.verts.equiv i)).map id A.fresh.equiv.symm:=
+theorem nodeAt_reads (i:(A).verts.Id):
+    ((A).nodeAt xs k i).1=(xs.equiv.symm.sumCongr (A).fresh.equiv.symm) (p.onSource ((A).verts.equiv i)) := by
+  change ((A).plug xs k ((A).mark.atId k i).1).1=(xs.equiv.symm.sumCongr (A).fresh.equiv.symm)
+    (Sum.map Sum.inr id (p.mark ((A).verts.equiv i)))
+  have F:((A).mark.atId k i).1=(p.mark ((A).verts.equiv i)).map id (A).fresh.equiv.symm:=
     freezeField_exact (fixedKeys p.Y) (fun t=>(p.mark t).map id (fixedKeys p.Fresh).equiv.symm) k i 
   rw [F]
-  cases p.mark (A.verts.equiv i) with
+  cases p.mark ((A).verts.equiv i) with
   | inl z=>exact congrArg Sum.inl (xs.locate_spec k (.inr z)).1
   | inr f=>rfl
-theorem endsAt_reads (i:A.gaps.Id):
-    (A.endAt xs k false i).1=(xs.equiv.symm.sumCongr A.fresh.equiv.symm) (p.srcSocket (A.gaps.equiv i)) ∧
-    (A.endAt xs k true i).1=(xs.equiv.symm.sumCongr A.fresh.equiv.symm) (p.dstSocket (A.gaps.equiv i)) := by
+theorem endsAt_reads (i:(A).gaps.Id):
+    ((A).endAt xs k false i).1=(xs.equiv.symm.sumCongr (A).fresh.equiv.symm) (p.srcSocket ((A).gaps.equiv i)) ∧
+    ((A).endAt xs k true i).1=(xs.equiv.symm.sumCongr (A).fresh.equiv.symm) (p.dstSocket ((A).gaps.equiv i)) := by
   let d:=p.split.diagram.turn p.flip
-  have F:(A.splitEnds.atId k i).1=(A.verts.equiv.symm (d.src (A.gaps.equiv i)),A.verts.equiv.symm (d.dst (A.gaps.equiv i))):=
+  have F:((A).splitEnds.atId k i).1=((A).verts.equiv.symm (d.src ((A).gaps.equiv i)),(A).verts.equiv.symm (d.dst ((A).gaps.equiv i))):=
     freezeField_exact (fixedKeys p.split.Gap) (fun f=>((fixedKeys p.Y).equiv.symm (d.src f),(fixedKeys p.Y).equiv.symm (d.dst f))) k i
   simp only [VerifierBooks.endAt,F,Bool.false_eq_true,ite_false,ite_true,nodeAt_reads,Equiv.apply_symm_apply]
   exact ⟨rfl,rfl⟩

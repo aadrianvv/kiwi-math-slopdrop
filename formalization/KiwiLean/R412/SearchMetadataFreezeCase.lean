@@ -1,5 +1,6 @@
 import KiwiLean.R412.SearchMetadataPhysicalRails
 import KiwiLean.R412.SearchMetadataChartFields
+import KiwiLean.R412.SearchMetadataBoardDeck
 import KiwiLean.R412.SearchMetadataLabelDeck
 import KiwiLean.R412.SearchStaticSourceBudgets
 /-! Genuine costs of the cached metadata on an arbitrary raw row. The

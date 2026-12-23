@@ -19,7 +19,7 @@ theorem tabDense_read (d k:ℕ) (f:Fin d→B×ℕ) (u:ℕ) (i:Fin d):
     ((tabDense d k f).1.atId u i).1=(f i).1 := by
   rw [DenseField.atId_val]
   have V:(tabDense d k f).1.data=(List.finRange d).map (fun i=>(f i).1):=by
-    change (writeRows _ _ _).1=_
+    change (writeRows k f (physicalRange d).1).1=_
     rw [writeRows_val,physicalRange_val]
   simp [V]
 theorem tabDense_fee (d k:ℕ) (f:Fin d→B×ℕ) (c:ℕ) (C:∀i,(f i).2≤c):

@@ -50,9 +50,10 @@ end PageMeta
 namespace PriceCase
 variable (a:PriceCase h k) (s:a.z.2.key.Script) (ok:(∃p,placementBook H a.z.2.key=some p)∧Nonempty a.z.2.key.Cells)
   (width:ℕ) (eq:width=a.d) (p:Placement H a.z.2.key) (hp:placementBook H a.z.2.key=some p)
+set_option quotPrecheck false
 local notation "V" => (a.put H s ok width eq).1
 theorem emittedVerifier_equal :
-    V.verifier.1=some (freezeVerifier H p) ∧ V.tile.place=p := by
+    (V).verifier.1=some (freezeVerifier H p) ∧ (V).tile.place=p := by
   exact ⟨verifierAt_present H _ _ p hp,congrArg HostTile.place (a.put_reads H s ok width eq p hp).2.2.1⟩
 #print axioms emittedVerifier_equal
 end PriceCase

@@ -48,8 +48,8 @@ theorem image_priced : (a.currentImage p scr).2≤a.snapshotAllowance := by
     (naturalWire (extent h)).2+(naturalWire (1000000*extent h)).2+(massWire a.m).2+a.q.levels.2+
       a.buildLabels.1.active.length+35≤_
   rw [S,F,U];unfold snapshotAllowance extras
-  change _ ≤ (a.cache.points.2+a.cache.edges.2+a.cache.rays.2+a.cache.labels.2+a.col.seq.2+a.visits.seq.2+
-    a.desk.2+staging.2+a.m+a.p.labels.length+a.denSeeds.2+a.scales.2+a.emittedTable.2+16)+a.desk.2+
+  change _ ≤ (2*(a.cache.points.2+a.cache.edges.2+a.cache.rays.2+a.cache.labels.2+a.col.seq.2+a.visits.seq.2+
+    a.desk.2+staging.2+a.m+a.p.labels.length+a.denSeeds.2+a.scales.2)+a.emittedTable.2+16)+a.desk.2+
       a.denSeeds.1.K.length+_
   omega
 theorem all_images_priced (h k:ℕ) : ∃j,∀ (a:PriceCase h k) {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E}

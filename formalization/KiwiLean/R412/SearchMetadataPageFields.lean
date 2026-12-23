@@ -1,3 +1,4 @@
+import KiwiLean.R412.SearchMetadataPageMeta
 import KiwiLean.R412.SearchMetadataPayload
 /-! Bind an actual metered width input and erase the dependent source
 witnesses from the emitted record. The final package contains no input
@@ -10,14 +11,6 @@ noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter
 open Adaptive Markers Stretch.Cone.Run Stretch Spread BitWork ForestMeter
 variable {h n k:ℕ} {V E:Type} [Fintype V] [Fintype E] (H:Diagram V E)
-structure PageMeta (z:SerialCell h (Fin n)) (scr:z.2.key.Script) where
-  I : Type
-  C : Type
-  tile:HostTile H (⟨z.2.key,scr⟩:ShelfKey h)
-  img:Snapshot z.2.key I C tile.place scr n
-  head:Headers
-  keys:img.Keys
-  origin:Fin n
 namespace PriceCase
 variable (a:PriceCase h k) (scr:a.z.2.key.Script)
 def payloadAtWidth (width:ℕ) (eq:width=a.d) : Option (a.Payload H scr)×ℕ :=
@@ -50,6 +43,23 @@ theorem put_fee : (a.put H scr host width eq).2≤a.payloadAllowance+a.d+4 := by
   rw [a.payloadAtWidth_eq H scr width eq,eq]
   exact Nat.add_le_add_right (Nat.add_le_add_right (a.payloadFor_fee H scr) a.d) 4
 theorem put_origin : (a.put H scr host width eq).1.origin=a.o:=rfl
+/-- Whole dependent page equality. Downstream transports by ordinary
+rewriting; no independent equalities of arbitrary equivalences are assumed. -/
+def expectedPage (p:Placement H a.z.2.key) : PageMeta H a.z scr :=
+  ⟨a.w.Label,a.w.Column,freezeTile H ⟨a.z.2.key,scr⟩ p,(a.currentImage p scr).1,a.preflightHead.1,
+     snapshot_keys a.rows a.o a.z a.w a.t a.base a.colour a.d a.caps p scr a.hits,a.o⟩
+theorem put_page_eq (p:Placement H a.z.2.key) (hp:placementBook H a.z.2.key=some p):
+    (a.put H scr host width eq).1=a.expectedPage H scr p := by
+  let t:=freezeTile H (⟨a.z.2.key,scr⟩:ShelfKey h) p
+  let r:=a.withTile H scr t
+  have B:(a.payloadAtWidth H scr width eq).1=some r.1:=by
+    rw [a.payloadAtWidth_eq H scr width eq]
+    simp only [payloadFor,fetchTile_at H (⟨a.z.2.key,scr⟩:ShelfKey h) p hp];rfl
+  have J:(a.payloadAtWidth H scr width eq).1.get (a.payloadAtWidth_some H scr host width eq)=r.1:=by simp [B]
+  dsimp only [put]
+  rw [J]
+  rfl
+#print axioms put_page_eq
 theorem put_reads (p:Placement H a.z.2.key) (hp:placementBook H a.z.2.key=some p) :
     let v:=(a.put H scr host width eq).1
     v.I=a.w.Label ∧ v.C=a.w.Column ∧ v.tile=freezeTile H ⟨a.z.2.key,scr⟩ p ∧

@@ -17,18 +17,19 @@ theorem growScalarBudget : Grow (fun a:PriceCase h k=>a.scalarBudget) := by
   have S:=@growScales h k;have I:=@growInput h k;have M:=@growM h k
   dsimp only [Grow,scalarBudget];meter_poly
 variable {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E} (p:Placement H a.z.2.key) (scr:a.z.2.key.Script)
+set_option quotPrecheck false
 local notation "IMG" => (a.currentImage p scr).1
 def fitScalar (q:Fraction) (u:ℕ):Prop:=q.valid ∧ q.width≤u ∧ (readMass q).2≤u
 theorem all_scalars_fit (j:ℕ) :
-    fitScalar IMG.density a.scalarBudget ∧ fitScalar IMG.K a.scalarBudget ∧ fitScalar IMG.bRat a.scalarBudget ∧
-    fitScalar IMG.D a.scalarBudget ∧ fitScalar IMG.delta a.scalarBudget ∧ fitScalar IMG.norm a.scalarBudget ∧
-    (clockScale IMG.scaleBank j).1.valid ∧ (clockScale IMG.scaleBank j).1.width+(clockScale IMG.scaleBank j).2≤a.scalarBudget := by
+    fitScalar (IMG).density a.scalarBudget ∧ fitScalar (IMG).K a.scalarBudget ∧ fitScalar (IMG).bRat a.scalarBudget ∧
+    fitScalar (IMG).D a.scalarBudget ∧ fitScalar (IMG).delta a.scalarBudget ∧ fitScalar (IMG).norm a.scalarBudget ∧
+    (clockScale (IMG).scaleBank j).1.valid ∧ (clockScale (IMG).scaleBank j).1.width+(clockScale (IMG).scaleBank j).2≤a.scalarBudget := by
   have T:=snapshot_labels a.rows a.o a.z a.w a.t a.base a.colour a.d a.caps p scr a.hits a.G a.graph a.conn a.two a.trees
   have L:a.buildLabels.1.active=a.p.labels:=T.1.trans a.truePorts.labels.symm
   have V:0<a.m:=(by decide:0<2).trans_le (a.two.trans a.sizes.1)
   have M:=massWire_spec a.m V
   have D:a.buildingDD.1≤a.inputBound:=a.trueCap.step
-  have A:IMG.K=(wrapNatural (a.denSeeds.1.K,1)).1:=by
+  have A:(IMG).K=(wrapNatural (a.denSeeds.1.K,1)).1:=by
     change (wrapNatural ((baseSeeds h a.z.2.key.level.val a.m a.z.1.val a.buildLabels.1.active.length).1.K,1)).1=_
     rw [L];rfl
   have K:=wrapNatural_spec (a.denSeeds.1.K,1)

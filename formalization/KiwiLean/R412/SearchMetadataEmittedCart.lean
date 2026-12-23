@@ -28,20 +28,21 @@ namespace PriceCase
 variable (H) (a:PriceCase h k) (scr:a.z.2.key.Script)
     (host:(∃p,placementBook H a.z.2.key=some p) ∧ Nonempty a.z.2.key.Cells)
     (width:ℕ) (eq:width=a.d) (p:Placement H a.z.2.key) (hp:placementBook H a.z.2.key=some p)
+set_option quotPrecheck false
 local notation "v" => (a.put H scr host width eq).1
 local notation "S" => (a.currentImage p scr).1
-theorem put_cart (M:ℕ): HEq (v.cart M) (a.publishedCart p scr M) := by
+theorem put_cart (M:ℕ): HEq ((v).cart M) (a.publishedCart p scr M) := by
   have B:=a.put_reads H scr host width eq p hp
-  have P:v.tile.place=p:=congrArg HostTile.place B.2.2.1
-  have J:=Snapshot.cellCart_congr v.img S P B.2.2.2.2 v.keys (a.pageKeys p scr) a.o M
+  have P:(v).tile.place=p:=congrArg HostTile.place B.2.2.1
+  have J:=Snapshot.cellCart_congr (v).img S P B.2.2.2.2 (v).keys (a.pageKeys p scr) a.o M
   exact J.trans (a.publishedCart_public p scr M).symm
 theorem put_cart_topology [Nonempty a.z.2.key.Cells] (M:ℕ):
     let B:=a.put_reads H scr host width eq p hp
     let W:=a.put_numeric H scr host width eq p hp
-    (v.cartAs B.1 W.1 M).Topology (a.w.toCode p scr a.o List.mem_finRange).scales M := by
+    ((v).cartAs B.1 W.1 M).Topology (a.w.toCode p scr a.o List.mem_finRange).scales M := by
   intro B W
-  have J:v.cartAs B.1 W.1 M=a.publishedCart p scr M:=eq_of_heq
-    ((v.cartAs_heq B.1 W.1 M).trans (a.put_cart H scr host width eq p hp M))
+  have J:(v).cartAs B.1 W.1 M=a.publishedCart p scr M:=eq_of_heq
+    (((v).cartAs_heq B.1 W.1 M).trans (a.put_cart H scr host width eq p hp M))
   rw [J];exact a.publishedCart_topology p scr M
 #print axioms put_cart
 #print axioms put_cart_topology

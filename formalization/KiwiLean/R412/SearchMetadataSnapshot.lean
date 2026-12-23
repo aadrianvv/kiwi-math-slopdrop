@@ -5,6 +5,7 @@ import KiwiLean.R412.SearchMetadataLabelDeck
 import KiwiLean.R412.SearchMetadataScale
 import KiwiLean.R412.SearchMetadataDrawing
 import KiwiLean.R412.SearchStaticPayloadBank
+import KiwiLean.R412.SearchStaticColumnArray
 import KiwiLean.R412.SearchStaticNameCounts
 import KiwiLean.R412.SearchStaticCash
 /-! One immutable source-specific render/clock image. It is constructed

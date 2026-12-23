@@ -1,4 +1,4 @@
-import KiwiLean.R412.SearchMetadataNamedImage
+import KiwiLean.R412.SearchMetadataImageKeys
 import KiwiLean.R412.SearchTapeStripProject
 /-! Runtime rail/label page over the publicly decoded alphabet. Every
 field of FacePage is a stored array reader. The alternative dependent

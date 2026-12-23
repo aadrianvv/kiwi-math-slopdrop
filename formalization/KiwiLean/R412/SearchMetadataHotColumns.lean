@@ -11,6 +11,7 @@ namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase
 open Adaptive Markers Stretch.Cone.Run Stretch Spread BitWork
 variable {h k:ℕ} (a:PriceCase h k) {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E}
     (p:Placement H a.z.2.key) (scr:a.z.2.key.Script)
+set_option quotPrecheck false
 local notation "IMG" => (a.currentImage p scr).1
 abbrev colWitness:=snapshot_columns a.rows a.o a.z a.w a.t a.base a.colour a.d a.caps p scr a.hits
 variable (s:Snapshot a.z.2.key a.w.Label a.w.Column p scr a.n)

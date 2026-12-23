@@ -35,6 +35,7 @@ theorem planDist_spec (s:ForestRead.Store (b.Points (X:=Fin n))) (w:ℕ) (W:∀x
   refine ⟨by simp only [planDist,distCell_val,(xs.fetch_spec ..).1],?_⟩
   exact Nat.add_le_add_right (Nat.add_le_add (Nat.add_le_add (xs.fetch_spec ..).2 (xs.fetch_spec ..).2)
     (distCell_work s k w W _ _)) 4
+omit [Fintype V] [Fintype E] in
 theorem socketPort_fees (s:p.SocketDeck) (e:b.Cells) (x:b.Points (X:=Fin n)):
     (p.printedPort s k e x).2≤(3*s.port.length+1)*(k+1)+4 ∧
     (p.printedCovered s k e).2≤(3*s.closed.length+1)*(k+1)+4 := by
@@ -42,9 +43,11 @@ theorem socketPort_fees (s:p.SocketDeck) (e:b.Cells) (x:b.Points (X:=Fin n)):
   cases x with
   | inl z=>change 2≤_;omega
   | inr v=>exact Nat.add_le_add_right (Nat.mul_le_mul_right _ (pegRead_work none (e,v) s.port)) 4
+omit [Fintype V] [Fintype E] in
 theorem planPort_val (s:p.SocketDeck) (e:es.Id) (x:xs.Id):
     (planPort xs es k s e x).1=(p.printedPort s k (es.equiv e) (xs.equiv x)).1 := by
   simp only [planPort,(xs.fetch_spec ..).1,(es.fetch_spec ..).1]
+omit [Fintype V] [Fintype E] in
 theorem planClosed_val (s:p.SocketDeck) (e:es.Id):
     (planClosed es k s e).1=(p.printedCovered s k (es.equiv e)).1 := by
   simp only [planClosed,(es.fetch_spec ..).1]

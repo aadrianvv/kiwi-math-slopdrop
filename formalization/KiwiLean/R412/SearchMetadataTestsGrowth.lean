@@ -29,23 +29,24 @@ theorem growExpandedBudget : Grow (fun a:PriceCase h k=>a.expandedBudget):=by
   have B:Grow (fun a:PriceCase h k=>a.preflightHead.1.l):=preflightHead_growth.mono (fun _=>by omega)
   exact testBill_growth _ _ _ _ (VisitGrowth.const _) (VisitGrowth.const _) (B.add (VisitGrowth.const 1)) growD
 variable {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E} (p:Placement H a.z.2.key) (scr:a.z.2.key.Script)
+set_option quotPrecheck false
 local notation "S" => (a.currentImage p scr).1
 local notation "K" => snapshot_keys a.rows a.o a.z a.w a.t a.base a.colour a.d a.caps p scr a.hits
-local notation "D" => (S.ordinals K).1
-theorem test_output_fee : (S.testDesk D (a.preflightHead.1.l+1)).2≤a.expandedBudget:=by
+local notation "D" => ((S).ordinals K).1
+theorem test_output_fee : ((S).testDesk D (a.preflightHead.1.l+1)).2≤a.expandedBudget:=by
   let b:=a.z.2.key;let q:=a.preflightHead.1.l+1
-  have W:=S.testDesk_pay D (show S.panel=panelTable scr from rfl) q
+  have W:=(S).testDesk_pay D (show (S).panel=panelTable scr from rfl) q
   have P:b.scriptCap≤scriptShelf h:=Finset.le_sup (f:=fun a:Shape h=>a.scriptCap) (Finset.mem_univ _)
   have size:scr.1.val≤scriptShelf h:=(Nat.le_of_lt_succ scr.1.isLt).trans P
-  have l:D.es.data.length=b.standardWords.edges.length:=by
-    rw [(S.ordinals_spec K).2.2.1,List.length_map]
+  have l:(D).es.data.length=b.standardWords.edges.length:=by
+    rw [((S).ordinals_spec K).2.2.1,List.length_map]
     change (wholeList _ b.standardWords.edges).1.length=_
     rw [wholeList_val,List.length_map]
   have F:b.standardWords.edges.length≤shelfAxes h:=Finset.le_sup (f:=fun a:Shape h=>a.standardWords.edges.length) (Finset.mem_univ _)
   have E:Fintype.card b.Cells≤shelfAxes h:=by simpa only [Shape.standardWords,Finset.length_toList,Finset.card_univ] using F
-  have G:D.es.data.length≤shelfAxes h:=l.le.trans F
+  have G:(D).es.data.length≤shelfAxes h:=l.le.trans F
   refine W.trans ?_
-  change pairBookFee scr.1.val q a.d+writeCost a.d b.scriptCap (cellCost a.d (Fintype.card b.Cells) D.es.data.length+4+2*a.d+5)+
+  change pairBookFee scr.1.val q a.d+writeCost a.d b.scriptCap (cellCost a.d (Fintype.card b.Cells) (D).es.data.length+4+2*a.d+5)+
     repeatBill (scr.1.val*q) scr.1.val a.d+a.d+6≤testBill (scriptShelf h) (shelfAxes h) q a.d
   dsimp only [testBill,pairBookFee,ForestMeter.crossCost,writeCost,cellCost,repeatBill,indexFee];gcongr
 #print axioms growExpandedBudget
