@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticLog",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticLog.lean",
+  "source_sha256": "701815fbaa38497b4e8a427a393b9fee2aa600d52aa2cbcbb59b551dc2ee7765",
+  "object_sha256": "7a2ad39ca11e1174e8a9e08b2f78be8050b2ec313ed29637f549174b9d07666a",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticLog\t701815fbaa38497b4e8a427a393b9fee2aa600d52aa2cbcbb59b551dc2ee7765\t7a2ad39ca11e1174e8a9e08b2f78be8050b2ec313ed29637f549174b9d07666a\t3.541",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.ceilingLog_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.ceilingLog_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.ceilingLog_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.ceilingLog_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

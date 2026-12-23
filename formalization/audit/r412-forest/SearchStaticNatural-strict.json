@@ -1,0 +1,37 @@
+{
+  "module": "KiwiLean.R412.SearchStaticNatural",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticNatural.lean",
+  "source_sha256": "927e8cefdc26de7a31bcf2fa1d70b851fb9fd7edc4ce3406f271a2907b65360f",
+  "object_sha256": "89491d2a7ffd72cdea9aef915645c8d4b854ef3db0cc50e4e8fcf648d2a72a81",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticNatural\t927e8cefdc26de7a31bcf2fa1d70b851fb9fd7edc4ce3406f271a2907b65360f\t89491d2a7ffd72cdea9aef915645c8d4b854ef3db0cc50e4e8fcf648d2a72a81\t4.260",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.unaryPow_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.unaryBits_val",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.unaryBits_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.unaryPow_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.unaryBits_val' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.unaryBits_bounds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
