@@ -1,0 +1,247 @@
+{
+  "compiler": "Lean 4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "source_root": "formalization",
+  "scope": "Arbitrary printed LP numbering and angular tables, geometric LP witness under all such renumberings, ordered script recovery and selector behavior, exact numerical output menu, polynomial schema, tape size and route lengths, tested local geometric transport, stored masked BFS with explicit probe charges, and individual matched physical rails. Final common-row success and full-program expected bit time are not asserted. TreeLeaves and SearchStarRoot are included to record the renamed terminal-vertex predicate; SearchStarRoot was verified previously and is not a new independent milestone.",
+  "records": [
+    {
+      "source": "KiwiLean/R412/SearchLocalComparison.lean",
+      "sha256": "49cc1e123f6e28916a6694c42738a02fa01bba086b9d8af48dcbffb4684ff33c",
+      "object_sha256": "3c6a7e091dd827350e214d1d23c136520b6fb240b1dd6cbc38052df6f5bd9c31",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:08:19.914508+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Scheme.LocalComparison.pull": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchDimensionSchema.lean",
+      "sha256": "c8ece27e92e9164b65a734c2d8cf5ac6eb8fa4e1212b1b83fbec72d36162fd02",
+      "object_sha256": "1140947dcb5143c8c8cc3c92cbacb35cee6741a4e94fb9a496e64d479056f903",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:08:41.382685+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.Schema.dimensions_polynomial": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchScriptBehaviour.lean",
+      "sha256": "9b779422d74c713a45083acae54e6de3ee2c055f2f1b34db213575ad09a97b56",
+      "object_sha256": "aed1f4b3d4b266e3bfe7b70cc96ea976a829136e0fd7dc71d99f93894edc3ad6",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:07:13.360908+00:00",
+      "axioms": {
+        "KiwiLean.R412.Perturbation.Exact.PanelForms.classify_read": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Perturbation.Exact.PanelForms.sharing_read": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchRawOutput.lean",
+      "sha256": "c3814d698b5201013a0e4185b4d54a8e32a0d6e772e11125404ad324910e7563",
+      "object_sha256": "0b8d30ee2887f8573f9c74d9a70943bf9d4713e3cc3386e2897e5f924672e46e",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:09:11.725461+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.mask_exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.render_metric": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.menu_legal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchChosenScript.lean",
+      "sha256": "31fdde47ff13518079f9a266c048159d9259bd48ec543844de0143ba46ee01b1",
+      "object_sha256": "6b323870fef7e5e5f14893a2bf16f36bd1e221d144ee4b2d903ae15dce06796e",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:12:10.641478+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Scheme.Catalogue.compiled_script": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchRailDecode.lean",
+      "sha256": "87ad110dcda656708d9463149ef4ecf803dec2ec50e2693a147ff9c791e2371f",
+      "object_sha256": "2258a2ab2d65811982e5ebc83fc0b9ee29743accd01ee33e7051e5f5c3197818",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:12:25.922277+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.RulerRow.decode_named": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchRailRead.lean",
+      "sha256": "11bbbb77e46bd3a30d6872ed2ecf1a2b691ea989a151e3f482197c5149f8dc07",
+      "object_sha256": "988932441191f6aaffbd8593df55cbf69ff084a6369b8091955f42d3de8a9d36",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:12:41.889762+00:00",
+      "axioms": {}
+    },
+    {
+      "source": "KiwiLean/R412/SearchRouteBudget.lean",
+      "sha256": "44b7371d1bd25305b79ad62dfd3fdacc293236ee965b1b8fb531c5054a09766b",
+      "object_sha256": "2cd85874138c8eccc3e20370ab4d49d2bf61032dbe27c2d1f9ea602a27a47117",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:14:56.431501+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.Shape.wire_cap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Search.Shape.chart_entries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchRawClockNumbers.lean",
+      "sha256": "bc9bf7d56ec32c07130e31888b8e9ed9c63509a9a65668ec36b7c704fa3904c9",
+      "object_sha256": "b355749ecb6467b6f1eed66a828223f8c669627687bf50812701fbb86c732e2c",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:13:34.703610+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.rawTables_numbered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchTapeReserve.lean",
+      "sha256": "071d333b6b2815a7f512a8bc6c334e8e5eb805cb70babb3271f7aa47555b8ca0",
+      "object_sha256": "0bc7e9cea03063c79d9df1a687c0fd4c3b80f71f9082f3a98c7a8f880e251540",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:13:48.913995+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.Schema.CoinShape.source_polynomial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchRailFields.lean",
+      "sha256": "21bf7ea33609f6ca4fe2a6cfcf95ffd22aef9522985f04be05b0b2cd81e91ac2",
+      "object_sha256": "ef75551d19e7e1ce4369f4b382072819bc685c964cae66cd3fe81d9837339b33",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:14:14.574964+00:00",
+      "axioms": {}
+    },
+    {
+      "source": "KiwiLean/R412/SearchNumberedWitness.lean",
+      "sha256": "939284dff93e4ee6c99c6b6a2d3dd5b51e0728456843d843c39fe14b6370ca65",
+      "object_sha256": "3d854751b8277153d1ae503d86845f7eae70b99ee0d88f379eebb5f94a7de35b",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:17:31.597069+00:00",
+      "axioms": {
+        "KiwiLean.R412.Adaptive.Sheet.Transport.printed_witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchRailMatched.lean",
+      "sha256": "a170da60d1ae39be71f8a632c2f6af2ea6ea143b6b46f649632de0513fb2fda7",
+      "object_sha256": "764aaa8fd857e01fa2a47750b553e00e411425306d3e6a76f11d5f96236c937f",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:20:36.230708+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.Physical.read_row": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchStoredHalo.lean",
+      "sha256": "f4ba0afe81fa36df7068074825022f6b59211ba84cd68a006dfad0e75344d71b",
+      "object_sha256": "af41a8d5deec490a002b250ce6b09ae1deff4a6c9c762916cd92038d8d34ea10",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:20:32.733967+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.StoredHalo.atPoint_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Search.StoredHalo.charge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/TreeLeaves.lean",
+      "sha256": "dcdc2f7a4387248595f175a6001117b2164bf9dee529fb3d9d98f6dd4c4540cb",
+      "object_sha256": "4b7923c3bcb11d73c1e934ac94bd5f48dafba7b3d05aab1573d4f91352b0e162",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:19:53.995093+00:00",
+      "axioms": {}
+    },
+    {
+      "source": "KiwiLean/R412/SearchStarRoot.lean",
+      "sha256": "c61c86208b72e420e48e879d2d23d76a6aa980fbc1baad5ca131c06e025dbef5",
+      "object_sha256": "0842830260f6f83cc017b6a5419e7d20e73604798ea0deb9604202b44722b31d",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:22:07.751815+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Terrain.Grounded.long_outer_tip": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Terrain.Grounded.physical_root": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ]
+}
