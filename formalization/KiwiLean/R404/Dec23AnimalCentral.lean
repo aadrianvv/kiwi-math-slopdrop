@@ -162,6 +162,7 @@ theorem hasSum_animal_size_law (p:Icc (0:ℝ) 1) {n:ℕ} (hn:0<n):
 #print axioms animalBoundary_card_le
 #print axioms hasSum_animal_size_law
 end KiwiLean.R404.Triangular
+end
 end Replay_Dec23AnimalLaw
 
 section Replay_Dec23AnimalTilt
@@ -277,6 +278,7 @@ theorem envelope {n m:ℕ} (hm:m≤9*n) {u t W:ℝ} (tp:0≤t) (th:t≤1/2) (ut:
 #print axioms log_ratio
 #print axioms envelope
 end KiwiLean.R404.Triangular.AnimalTilt
+end
 end Replay_Dec23AnimalTilt
 
 section Replay_Dec23AnimalTransport
@@ -354,6 +356,7 @@ theorem true_cluster_atom_tilt {n:ℕ} (hn:0<n) {u t W:ℝ} (tp:0≤t) (th:t≤1
 
 #print axioms true_cluster_atom_tilt
 end KiwiLean.R404.Triangular
+end
 end Replay_Dec23AnimalTransport
 
 section Replay_Dec23AnimalFlatness
@@ -498,4 +501,5 @@ theorem critical_size_flatness {p:ℕ→Icc (0:ℝ) 1}
 #print axioms central_size_comparison
 #print axioms critical_size_flatness
 end KiwiLean.R404.Triangular
+end
 end Replay_Dec23AnimalFlatness
