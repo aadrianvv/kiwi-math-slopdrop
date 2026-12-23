@@ -16,7 +16,8 @@ def pairFired (i j:Site) (t:ℕ):PairEvent:=
 
 theorem frozen_shift_cost (p:Bias) (i:Site) (s t:ℕ):(siteLaw p).real (frozen i s t)=frozenCost p s t:=by
   have E:frozen i s t=shiftConfig i ⁻¹' frozen 0 s t:=by
-    ext w;exact (show wildcard i s t w (fun _=>false) ↔ _ by simpa only [add_zero] using wildcard_shift i 0 s t w (fun _=>false))
+    ext w;change wildcard i s t w (fun _=>false) ↔ wildcard 0 s t (shiftConfig i w) (fun _=>false)
+    simpa only [add_zero,shiftConfig] using wildcard_shift i 0 s t w (fun _=>false)
   have m:MeasurableSet (frozen 0 s t):=(measurable_id.prodMk measurable_const) (wildcard_meas 0 s t)
   rw [E,←map_measureReal_apply (measurePreserving_shiftConfig p i).measurable m,(measurePreserving_shiftConfig p i).map_eq]
   rfl
@@ -47,7 +48,7 @@ theorem pair_fire_cost (p q:Bias) {i j:Site} {d h t:ℕ}
     have H:=latticeDist_triangle i j x;have G:latticeDist j x≤h:=a.1;omega)
   have prod:=three_zone_price p q (finite_band _ _ _) (finite_band _ _ _) (finite_band _ _ _) AB AC BC (freads i 0 h) (freads j 0 h) (freads i (4*d) t)
   have marginal (S:Set Config):P (Prod.fst ⁻¹' S)=(siteLaw p).real S:=by
-    rw [←Set.prod_univ];rw [measureReal_prod_prod,probReal_univ,mul_one]
+    dsimp only [P];rw [←Set.prod_univ,measureReal_prod_prod,probReal_univ,mul_one]
   change P (Prod.fst ⁻¹' ((A∩B)∩C))=P (Prod.fst ⁻¹' A)*P (Prod.fst ⁻¹' B)*P (Prod.fst ⁻¹' C) at prod
   rw [marginal,marginal,marginal,marginal] at prod
   have incl:({w:Config|physicalArms i t w}∩{w:Config|physicalArms j t w})⊆(A∩B)∩C:=by

@@ -19,7 +19,7 @@ theorem inverse_mesh (R:ℝ) (i:Site): axialInverse (GPSPlane.scaled R i)=axialM
   have sq:Real.sqrt 3≠0:=(Real.sqrt_pos.mpr (by norm_num)).ne'
   apply Prod.ext <;>
     simp [axialInverse,GPSPlane.scaled,equilateral,PiLp.smul_apply,smul_eq_mul,axialMesh,latticeCoordinates]
-    <;> (field_simp [sq];ring)
+    <;> (field_simp [sq] <;> ring)
 
 def axialBag (K:Ensemble GPSPlane.Plane):Ensemble (ℝ×ℝ):=K.map (NonemptyCompacts.map axialInverse cont_axialInverse)
   cont_axialInverse.nonemptyCompacts_map

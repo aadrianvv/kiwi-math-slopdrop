@@ -401,6 +401,12 @@ The new graph-ownership, empirical grid, two-exponent, guarded decoder, and pair
   asserted natively ported. GPS's unmarked pivotal and critical fixed-area
   observables and CCK's critical support/area fields are distinct as before.
 
+### Actual signed multi-terminal tests and fixed-hole graphs (12:10 UTC)
+
+* Now strict: after rounding separated fired sites to occupied or deleted mesh boxes, the TRUE simultaneous one-component-all-terminals test is stable (including k > 2); this compares the original physical lattice switches to rounded masks on the no-extra-channel event. GPSNetwork.Overlap.matched_patch_table then constructs the finite graph report from matched ordinary critical macroscopic pieces in fixed simply connected patches AND their overlaps, without falsely equating different pairwise paths with one common component. Every label, limiting owner and gate read is tracked. Physical crowd counting and the matched-mesh whole-child population estimate are strict. Precise statuses of the remaining limit geometry are in strict.json, not inferred from source presence.
+* True signed process tested against a k-tag aperture: new separate sources derive a single time-uniform exceptional-event bound on the ORIGINAL uniform marks. Expose one decisive site first, then choose far representatives on surviving connected annular circuits; no factor for witnesses or number of switch orders. Absolute error consists of the same single-site angular sum as for the metric trajectory plus k ordinary independent-annulus failure tails. This sandwiches a smaller and larger aperture; it does not assert continuity of an arbitrary sharp hard-disk test. Relative Harris refinement applies only when conditioning on an increasing TRUE physical success, not on the nonmonotone truncated rule.
+* Yao 2104.01211 Thms 3.1–3.2 concern open SUBcritical support at the author's length scale. The standard-only Hausdorff-to-physical-gates projection does not promote that result to the other sign. Critical CCK matched supports assume simply connected physical domains. The independent physical-to-native critical micro-area, GPS, and DGLZ inputs remain explicitly distinct. This is not a full ranked badge.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
@@ -432,6 +438,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSClosedCrossings`
 - `KiwiLean.R404.Dec23GPSCloudEventLaw`
 - `KiwiLean.R404.Dec23GPSCloudFeller`
+- `KiwiLean.R404.Dec23GPSCloudSeparation`
 - `KiwiLean.R404.Dec23GPSCloudStratum`
 - `KiwiLean.R404.Dec23GPSClusterWireScore`
 - `KiwiLean.R404.Dec23GPSCofinalCutoffs`
@@ -473,6 +480,8 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSFourFanGeometry`
 - `KiwiLean.R404.Dec23GPSFourRays`
 - `KiwiLean.R404.Dec23GPSFrozenCenterCore`
+- `KiwiLean.R404.Dec23GPSGateRims`
+- `KiwiLean.R404.Dec23GPSGateScores`
 - `KiwiLean.R404.Dec23GPSGridClockKernel`
 - `KiwiLean.R404.Dec23GPSGridFootprints`
 - `KiwiLean.R404.Dec23GPSGuardDecoder`
@@ -483,6 +492,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSHomogeneousZones`
 - `KiwiLean.R404.Dec23GPSIndependentAnnuli`
 - `KiwiLean.R404.Dec23GPSIndependentPhysicalClocks`
+- `KiwiLean.R404.Dec23GPSIndexedPatchRead`
 - `KiwiLean.R404.Dec23GPSInitialPrice`
 - `KiwiLean.R404.Dec23GPSJointClockReadout`
 - `KiwiLean.R404.Dec23GPSLimitFromCutoffs`
@@ -502,10 +512,12 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSLocalTileFacts`
 - `KiwiLean.R404.Dec23GPSLocalTilePath`
 - `KiwiLean.R404.Dec23GPSLocalTubeFlip`
+- `KiwiLean.R404.Dec23GPSManyTerminalSurgery`
 - `KiwiLean.R404.Dec23GPSMarkedFifthPrice`
 - `KiwiLean.R404.Dec23GPSMarkedNoFifth`
 - `KiwiLean.R404.Dec23GPSMarkedPathLaw`
 - `KiwiLean.R404.Dec23GPSMarkedWeakFifth`
+- `KiwiLean.R404.Dec23GPSMatchedOwners`
 - `KiwiLean.R404.Dec23GPSMesoscopicSwitch`
 - `KiwiLean.R404.Dec23GPSMixedAlgebra`
 - `KiwiLean.R404.Dec23GPSMixedShell`
@@ -526,9 +538,11 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSOwnerCollar`
 - `KiwiLean.R404.Dec23GPSOwnerGraph`
 - `KiwiLean.R404.Dec23GPSOwnerStability`
+- `KiwiLean.R404.Dec23GPSPatchLabelKernel`
 - `KiwiLean.R404.Dec23GPSPhysicalClockArms`
 - `KiwiLean.R404.Dec23GPSPhysicalClusterBag`
 - `KiwiLean.R404.Dec23GPSPhysicalCox`
+- `KiwiLean.R404.Dec23GPSPhysicalCrowdPopulation`
 - `KiwiLean.R404.Dec23GPSPhysicalCutoffError`
 - `KiwiLean.R404.Dec23GPSPhysicalDilation`
 - `KiwiLean.R404.Dec23GPSPhysicalGuardMetric`
@@ -557,6 +571,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSQuadRusso`
 - `KiwiLean.R404.Dec23GPSQuadTiling`
 - `KiwiLean.R404.Dec23GPSReferenceSigns`
+- `KiwiLean.R404.Dec23GPSRegularGrid`
 - `KiwiLean.R404.Dec23GPSRoundCoordinates`
 - `KiwiLean.R404.Dec23GPSRoundedSurgery`
 - `KiwiLean.R404.Dec23GPSRowBase`
@@ -566,6 +581,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSSignedCloudRead`
 - `KiwiLean.R404.Dec23GPSSignedCutoffDriver`
 - `KiwiLean.R404.Dec23GPSSignedUnmarkedDriver`
+- `KiwiLean.R404.Dec23GPSSiteToGrid`
 - `KiwiLean.R404.Dec23GPSSpaceTimeLift`
 - `KiwiLean.R404.Dec23GPSSpaceTimePoisson`
 - `KiwiLean.R404.Dec23GPSStarSectors`

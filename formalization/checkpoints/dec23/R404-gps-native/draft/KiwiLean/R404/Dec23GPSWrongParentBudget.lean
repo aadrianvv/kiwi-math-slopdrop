@@ -24,11 +24,11 @@ theorem wrong_parent_null {Ω:Type*} [MeasurableSpace Ω] (μ:Measure Ω)
       by_cases yes:w∈bad
       · rw [show X w=mass w from Set.indicator_of_mem yes _,←lim.liminf_eq]
         exact liminf_le_liminf (paid yes)
-      · rw [show X w=0 from Set.indicator_of_notMem yes _];exact zero_le _
+      · rw [show X w=0 from Set.indicator_of_notMem yes _];exact bot_le
     exact (lintegral_mono_ae H).trans ((lintegral_liminf_le (meas k)).trans (liminf_le_of_frequently_le' (budget k).frequently))
-  have eq:(∫⁻w,X w ∂μ)=0:=le_antisymm (le_of_tendsto_of_tendsto' tendsto_const_nhds vanish bound) (zero_le _)
+  have eq:(∫⁻w,X w ∂μ)=0:=le_antisymm (le_of_tendsto_of_tendsto' tendsto_const_nhds vanish bound) bot_le
   have ae:= (lintegral_eq_zero_iff (mm.indicator mb)).mp eq
-  apply ae_iff.mp
+  rw [measure_eq_zero_iff_ae_notMem]
   filter_upwards [ae] with w z
   intro mem
   exact (positive w mem).ne' ((Set.indicator_of_mem mem mass).symm.trans z)

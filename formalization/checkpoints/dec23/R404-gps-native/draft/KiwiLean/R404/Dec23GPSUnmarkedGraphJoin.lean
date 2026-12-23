@@ -25,10 +25,10 @@ theorem only_graph_join (Q:ProbabilityMeasure (A×B)) (m:ProbabilityMeasure A)
   let D:X×B→Prop:=fun p=>p.2=f p.1
   have md:MeasurableSet {p|D p}:=measurableSet_eq_fun measurable_snd (mf.comp measurable_fst)
   have old:∀ᵐ p ∂(m.map (fun a=>(read a,f (read a))):Measure (X×B)),D p:=
-    (Measure.ae_map_iff (mr.prodMk (mf.comp mr)).aemeasurable md).mpr (Eventually.of_forall (fun _=>rfl))
+    (ae_map_iff (mr.prodMk (mf.comp mr)).aemeasurable md).mpr (Eventually.of_forall (fun _=>rfl))
   rw [←obs] at old
   have yes:∀ᵐ p ∂(Q:Measure (A×B)),p.2=f (read p.1):=
-    Measure.ae_of_ae_map ((mr.comp measurable_fst).prodMk measurable_snd).aemeasurable old
+    ae_of_ae_map ((mr.comp measurable_fst).prodMk measurable_snd).aemeasurable old
   let stitch:=fun a:A=>(a,f (read a))
   have sm:Measurable stitch:=measurable_id.prodMk (mf.comp mr)
   have eq:(@id (A×B))=ᵐ[(Q:Measure (A×B))] stitch ∘ Prod.fst:=yes.mono (fun _ H=>Prod.ext rfl H)
@@ -70,14 +70,16 @@ theorem unmarked_graph_join [CompleteSpace A] [CompleteSpace B]
   let P: Set (Measure (A×B)):={μ|∃n,(v n:Measure (A×B))=μ}
   have T:IsTightMeasureSet P:=by
     apply IsTightMeasureSet.prodMk
-    · convert tight_seq h1 using 1
-      ext μ;exact ⟨fun ⟨_,⟨n,rfl⟩,rfl⟩=>⟨n,rfl⟩,fun ⟨n,rfl⟩=>⟨_,⟨n,rfl⟩,rfl⟩⟩
-    · convert tight_seq h2 using 1
-      ext μ;exact ⟨fun ⟨_,⟨n,rfl⟩,rfl⟩=>⟨n,rfl⟩,fun ⟨n,rfl⟩=>⟨_,⟨n,rfl⟩,rfl⟩⟩
+    · apply (tight_seq h1).subset
+      rintro μ ⟨ρ,⟨n,en⟩,pr⟩
+      exact ⟨n,(congrArg Measure.fst en).trans pr⟩
+    · apply (tight_seq h2).subset
+      rintro μ ⟨ρ,⟨n,en⟩,pr⟩
+      exact ⟨n,(congrArg Measure.snd en).trans pr⟩
   have C:IsCompact (closure (Set.range v)):=by
-    apply isCompact_closure_of_isTightMeasureSet
-    convert T using 1
-    ext μ;exact ⟨fun ⟨_,⟨n,rfl⟩,rfl⟩=>⟨n,rfl⟩,fun ⟨n,rfl⟩=>⟨_,⟨n,rfl⟩,rfl⟩⟩
+    apply isCompact_closure_of_isTightMeasureSet (T.subset ?_)
+    rintro μ ⟨ρ,⟨n,en⟩,pr⟩
+    exact ⟨n,(congrArg (fun t:ProbabilityMeasure (A×B)=>(t:Measure (A×B))) en).trans pr⟩
   obtain ⟨q,_,ms,inc,subconv⟩:=C.tendsto_subseq (fun n=>subset_closure (mem_range_self (f:=v) n))
   have fst:q.map Prod.fst=m:=tendsto_nhds_unique
     (((ProbabilityMeasure.continuous_map (continuous_fst:Continuous (@Prod.fst A B))).tendsto q).comp subconv)

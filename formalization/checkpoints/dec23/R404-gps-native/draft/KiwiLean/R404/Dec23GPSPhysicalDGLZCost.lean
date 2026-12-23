@@ -70,14 +70,14 @@ theorem dyadic_mixed_constants {D:ℝ→Set Site} {B:ℝ} {N:ℕ}
     have l:=mul_le_mul_of_nonneg_right ca (show 0≤1/alpha^j by positivity)
     rw [alpha,dyadic_rpow] at l
     change _≤A*(1/alpha^j);rw [alpha,dyadic_rpow]
-    exact R.trans (by convert l using 1 <;> ring)
+    exact R.trans (by convert l using 1;ring)
   · have R:=rough _ _ (by have:=Nat.one_le_pow i 2 (by decide);omega : 1≤4*2^i) gap
     rw [e] at R
     have wa:W*32≤A:=(le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
     have b:=mul_le_mul_of_nonneg_right wa (show 0≤(2:ℝ)^i/(2:ℝ)^j by positivity)
     simp only [rowBase,ite_eq_right z]
     push_cast at R
-    exact R.trans (by convert b using 1 <;> ring)
+    exact R.trans (by convert b using 1;ring)
 
 #print axioms dyadic_mixed_constants
 end KiwiLean.R404.Triangular.GPSLocal
