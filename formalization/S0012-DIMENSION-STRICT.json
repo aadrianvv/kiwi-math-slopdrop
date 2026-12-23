@@ -1,5 +1,5 @@
 {
-  "status": "partial; exact ray metric, actual legal levels and Borel sets, true Hausdorff cover/lower-mass bridge, deterministic last step of strict drop with actual level affinity decay and small-coverage bounds as inputs. Not full GW theorem.",
+  "status": "partial; exact ray metric, actual legal levels and Borel sets, true Hausdorff cover/lower-mass bridge, deterministic last step of strict drop with actual level affinity decay and small-coverage bounds as inputs, expected-generation ambient cover given means, and prepend ray similarity/conditional mass transfer. Not full GW theorem.",
   "modules": [
     {
       "path": "KiwiLean/S0012/Tree.lean",
@@ -60,6 +60,24 @@
       "source_sha256": "3a7f4911b6027c7673db3e4c32582af6c2e555a38e291d7182051a494b5aa54a",
       "object_sha256": "9a9b4cfd670eadf4b28ea7163d72c4445b5a0d7c8ccd727d7bade39ffb967d53",
       "axiom_audit": "'KiwiLean.S0012.dimension_drop_of_affinity' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "path": "KiwiLean/S0012/Generation.lean",
+      "source_sha256": "cffd229a9a9e3b0c2c576fc98125b85207c3ce36c8204943d7f9f48b436cf358",
+      "object_sha256": "6b3c6c879b55d40f9301808d32243bf228f4449377ab0fc42a755bcb8fb94582",
+      "axiom_audit": "'KiwiLean.S0012.generation_succ' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.measurable_generation' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "path": "KiwiLean/S0012/AmbientDimension.lean",
+      "source_sha256": "5ef34474c24d7f2fd2e06f82e2a20d7c0adf5e6a9fb76a9f4f41567633e49e59",
+      "object_sha256": "9f0a4a341f56429fc21772c9f7ddd147d32f416f5357f5b019263c5aef885b4d",
+      "axiom_audit": "'KiwiLean.S0012.dim_boundary_of_totalCost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.ae_dim_boundary_of_mean' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "path": "KiwiLean/S0012/PrefixDimension.lean",
+      "source_sha256": "489a564460e48902f46e0c46514e861a60a8841c5bb64390939751ae0313bf24",
+      "object_sha256": "135f37cd03038bbe57b99bcedfbf6ebe781341bb71b2df4217d526288033cf2c",
+      "axiom_audit": "'KiwiLean.S0012.prependRay_dist' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.prependRay_dim' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.full_mass_lower_from_descendant' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     }
   ]
 }
