@@ -50,7 +50,7 @@ theorem fromRoot_side_eq_reverse (o x : V) (f : F) :
   change exchange (T.side f o) (T.side f x) = T.side f o ↔ _
   cases T.side f o <;> cases T.side f x <;> decide
 
-theorem fromRoot_tip (o x : V) : (T.fromRoot o).tip x ↔ T.tip x := by
+theorem fromRoot_tip (o x : V) : (T.fromRoot o).isLeafAt x ↔ T.isLeafAt x := by
   have tr (f : F) (i : Bool) : (T.fromRoot o).endAt f i =
       T.endAt f (exchange (T.side f o) i) := by
     cases h : T.side f o <;> cases i <;> simp [fromRoot,endAt,h,exchange]
@@ -67,7 +67,7 @@ theorem fromRoot_tip (o x : V) : (T.fromRoot o).tip x ↔ T.tip x := by
 /-- Cutting at the one incident edge isolates an actual leaf as a singleton.
 This statement uses connectivity; pairwise incompatible cut bits alone do not
 suffice (two coincident isolated vertices would invalidate it). -/
-theorem singleton_tip_side {e : F} {i : Bool} (ht : T.tip (T.endAt e i)) {x : V}
+theorem singleton_tip_side {e : F} {i : Bool} (ht : T.isLeafAt (T.endAt e i)) {x : V}
     (hx : T.side e x = i) : x = T.endAt e i := by
   by_contra hn
   let z := T.endAt e i
@@ -85,7 +85,7 @@ theorem singleton_tip_side {e : F} {i : Bool} (ht : T.tip (T.endAt e i)) {x : V}
   have hv : T.v f ≠ z := hfree true
   simp only [P,hu,hv,or_false,T.other f e (Ne.symm hfe)]
 
-theorem only_edge_of_two_tips {e : F} (hu : T.tip (T.u e)) (hv : T.tip (T.v e))
+theorem only_edge_of_two_tips {e : F} (hu : T.isLeafAt (T.u e)) (hv : T.isLeafAt (T.v e))
     (f : F) : f=e := by
   cases h : T.side e (T.u f)
   · exact hu f e false false (T.singleton_tip_side (i := false) hu h) rfl
@@ -107,11 +107,11 @@ theorem incident_at [Nonempty F] (x : V) : ∃ f b, T.endAt f b = x := by
     by_contra hr
     exact hf (propext (iff_of_false h hr))⟩
 
-theorem nonleaf_of_distinct {e g : F} (hne : e ≠ g) : ∃ x, ¬T.tip x := by
+theorem nonleaf_of_distinct {e g : F} (hne : e ≠ g) : ∃ x, ¬T.isLeafAt x := by
   by_contra! h
   exact hne (T.only_edge_of_two_tips (e := g) (h _) (h _) e)
 
-theorem other_on_inner_side {e : F} (ht : T.tip (T.v e)) {f : F} (hf : f ≠ e) :
+theorem other_on_inner_side {e : F} (ht : T.isLeafAt (T.v e)) {f : F} (hf : f ≠ e) :
     T.inSide e false f := by
   have h (b : Bool) : T.side e (T.endAt f b) = false := by
     cases hh : T.side e (T.endAt f b)
@@ -131,7 +131,7 @@ abbrev starCuts := P.plan.Active c
 abbrev physicalTree := (P.roster c).tree (fun _ => 1) (fun _ => zero_le_one)
 
 theorem foreign_tip (x : T.sectors.Nodes c) (hx : T.sectors.tag x.val ≠ c) :
-    (P.physicalTree c).tip x := by
+    (P.physicalTree c).isLeafAt x := by
   intro f g i j hf hg
   have hm (f : P.starCuts c) (i : Bool) (hf : (P.physicalTree c).endAt f i = x) :
       T.sectors.atNode (T.sectors.tag x.val) (P.plan.baseEdge c f) := by
@@ -155,7 +155,7 @@ theorem local_nonempty : Nonempty (P.starCuts c) := by
 leaf whenever the local star has two distinct incident edges. -/
 theorem physical_root :
     ∃ o : T.sectors.Nodes c, T.sectors.tag o.val = c ∧
-      (Subsingleton (P.starCuts c) ∨ ¬(P.physicalTree c).tip o) := by
+      (Subsingleton (P.starCuts c) ∨ ¬(P.physicalTree c).isLeafAt o) := by
   by_cases hs : Subsingleton (P.starCuts c)
   · obtain ⟨u,hu⟩ := P.colors c
     obtain ⟨e,he⟩ := P.incident u
@@ -180,7 +180,7 @@ theorem inner_vertex {o : T.sectors.Nodes c} (ho : T.sectors.tag o.val = c)
 
 theorem long_outer_tip {o : T.sectors.Nodes c} (ho : T.sectors.tag o.val = c)
     (f : P.starCuts c) (he : P.plan.baseEdge c f ∉ S) :
-    (P.rooted c o).tip ((P.rooted c o).v f) := by
+    (P.rooted c o).isLeafAt ((P.rooted c o).v f) := by
   apply ((P.physicalTree c).fromRoot_tip o _).mpr
   apply P.foreign_tip
   intro hf
