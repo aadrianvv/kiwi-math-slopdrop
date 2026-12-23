@@ -34,7 +34,7 @@ theorem quad_price (Q : Quad Plane) : ∃ K : ℝ,0<K ∧
   have E : R^(3/4:ℝ)*R^(5/4:ℝ) = R^2 := by rw [←Real.rpow_add rp];norm_num
   have lower := mul_le_mul (q_T rate T hr hT) S (Finset.sum_nonneg (fun _ _ => measureReal_nonneg)) (mul_nonneg hT hr)
   apply lower.trans_eq
-  rw [← E]; field_simp; ring
+  rw [← E]; field_simp <;> ring
 
 /-- Only localized arm costs at finitely many strictly macroscopic radii
 are needed to get arbitrarily small *actual trajectory* error. One mesh-
@@ -54,7 +54,7 @@ theorem signed_window_small_of_arm_control (d : Set (Quad Plane)) (hd : Dense d)
   obtain ⟨G,r,rad,bound⟩ := signed_window_metric_bound d hd dp
   choose K pos Kb using (fun g : G => quad_price g.val.val.2)
   let A := ∑g : G,2*K g*T*M
-  have nn : 0≤A := Finset.sum_nonneg (fun g _ => mul_nonneg (mul_nonneg (by positivity) non) M0)
+  have nn : 0≤A := Finset.sum_nonneg (fun g _ => mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (pos g).le) non) M0)
   intro ε hp
   let b := ε/(A+1)
   have bn : 0<b := div_pos hp (by linarith only [nn])

@@ -25,13 +25,16 @@ private theorem prod_real_test (μ ν : Measure Config) [IsProbabilityMeasure μ
   exact (integral_toReal (measurable_measure_prodMk_left mS).aemeasurable
     (Eventually.of_forall fun _ => measure_lt_top _ _)).symm
 
+private theorem measurable_own_active (i : Site) : MeasurableSet {p : Config × Config | p.2 i=true} := by
+  change MeasurableSet ((fun p : Config × Config => p.2 i) ⁻¹' ({true} : Set Bool))
+  exact ((measurable_pi_apply i).comp measurable_snd) (measurableSet_singleton true)
+
 theorem single_core_cost (i : Site) (t : ℕ) {keep : Config → Set Site} (meas : ∀j,MeasurableSet {w | j∈keep w})
     (q : Bias) :
     ((siteLaw half).prod (siteLaw q)).real ({p : Config × Config | p.2 i=true} ∩ coreRisk i t keep) =
     q.val*((siteLaw half).prod (siteLaw q)).real (coreRisk i t keep) := by
   have E := meas_coreRisk i t meas
-  have A : MeasurableSet {p : Config × Config | p.2 i=true} :=
-    ((measurable_pi_apply i).comp measurable_snd) (measurableSet_singleton true)
+  have A := measurable_own_active i
   rw [prod_real_test _ _ _ (A.inter E),prod_real_test _ _ _ E,← integral_const_mul]
   apply integral_congr_ae (Eventually.of_forall (fun w => ?_))
   apply own_bit_factor i q _ (measurable_prodMk_left E)
@@ -54,8 +57,7 @@ theorem protected_cutoff_cost {R r T rate : ℝ} (rp : 0<R) (pos : 0<r) (hr : 0�
       q.val*∑ i : around rp Q, ((siteLaw half).prod (siteLaw q)).real (coreRisk i t keep) := by
   let q := activatedBias rate T hr hT
   let J (i : around rp Q) := {p : Config × Config | p.2 i=true} ∩ coreRisk i t keep
-  have mJ (i : around rp Q) : MeasurableSet (J i) := (((measurable_pi_apply i.val).comp measurable_snd)
-    (measurableSet_singleton true)).inter (meas_coreRisk i t meas)
+  have mJ (i : around rp Q) : MeasurableSet (J i) := (measurable_own_active i.val).inter (meas_coreRisk i t meas)
   have covers : windowAlarm R r T rate hr Q keep ⊆ markFrame q ⁻¹' ⋃ i, J i := by
     rintro m ⟨s,hs,alarm⟩
     let P := markFrame q m

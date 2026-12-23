@@ -27,7 +27,7 @@ theorem observed_exact {H : Config→ℝ} (mH : Measurable H) {K : ℝ} (bound :
     have L := testField_mem S nf (p.1,p.2.1)
     have R := testField_mem S ng (p.1,p.2.2)
     change ‖H p.1 * (testField _ _ _ * testField _ _ _)‖ ≤ _
-    rw [norm_mul,Real.norm_eq_abs,abs_of_nonneg (mul_nonneg L.1 R.1)]
+    rw [norm_mul,show ‖testField S f (p.1,p.2.1)*testField S g (p.1,p.2.2)‖ = _ from abs_of_nonneg (mul_nonneg L.1 R.1)]
     exact (mul_le_of_le_one_right (norm_nonneg _) ((mul_le_of_le_one_right L.1 R.2).trans L.2)).trans (bound _)
   unfold observedSigned
   change (∫m, F (twoData m) ∂clockPairLaw)=_
@@ -79,10 +79,11 @@ theorem joint_clock_readout (S : ℕ→Finset Site) (r : ℕ→ℝ≥0)
     rw [max_eq_right (integral_nonneg bil)]
   have l := ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.mp weak F
   have cv : Tendsto Jn atTop (𝓝 (∫p,H p.1*Real.exp (-(GPSBump.evaluate bill p.2)) ∂(ν:Measure (X × FiniteMeasure Z)))) := by
-    simp_rw [←Fval] at *
+    simp_rw [← Fval]
     refine l.congr fun n => ?_
     change (∫p,F p ∂((siteLaw half).map (U n)))=_
-    exact integral_map (me n).aemeasurable F.continuous.aestronglyMeasurable
+    rw [integral_map (me n).aemeasurable F.continuous.aestronglyMeasurable]
+    exact integral_congr_ae (Eventually.of_forall (fun w => Fval (U n w)))
   let q n := activatedBias (r n) T (r n).property hT
   let e n := 2*(q n).val+(Real.exp ((r n).val*T)-1)
   have q0 : Tendsto (fun n => (q n).val) atTop (𝓝 0) := by
@@ -109,12 +110,14 @@ theorem joint_clock_readout (S : ℕ→Finset Site) (r : ℕ→ℝ≥0)
     have iP : Integrable (fun w => L n w*P w) (siteLaw half) := by
       refine (integrable_const ‖H‖).mono' ((hL n).mul ((conditional_laplace_meas _ (mf n)).mul (conditional_laplace_meas _ (mg n)))).aestronglyMeasurable
         (Eventually.of_forall (fun w => ?_))
-      rw [norm_mul,Real.norm_eq_abs,abs_of_nonneg (mul_nonneg (p1 w).1 (p2 w).1)]
+      change ‖L n w * P w‖ ≤ _
+      rw [norm_mul,show ‖P w‖=P w from abs_of_nonneg (mul_nonneg (p1 w).1 (p2 w).1)]
       exact (mul_le_of_le_one_right (norm_nonneg _) ((mul_le_of_le_one_right (p1 w).1 (p2 w).2).trans (p1 w).2)).trans (bound n w)
     have iJ : Integrable (fun w => L n w*Real.exp (-GPSBump.evaluate bill (M n w))) (siteLaw half) := by
-      refine (integrable_const ‖H‖).mono' (F.continuous.measurable.comp (me n)).aestronglyMeasurable.congr
-        (Eventually.of_forall (fun w => Fval (U n w))) (Eventually.of_forall (fun w => ?_))
-      rw [norm_mul,Real.norm_eq_abs,abs_of_pos (Real.exp_pos _)]
+      refine (integrable_const ‖H‖).mono' ((F.continuous.measurable.comp (me n)).aestronglyMeasurable.congr
+        (Eventually.of_forall (fun w => Fval (U n w)))) (Eventually.of_forall (fun w => ?_))
+      change ‖L n w * Real.exp (-GPSBump.evaluate bill (M n w))‖ ≤ _
+      rw [norm_mul,show ‖Real.exp (-GPSBump.evaluate bill (M n w))‖=_ from abs_of_pos (Real.exp_pos _)]
       exact (mul_le_of_le_one_right (norm_nonneg _) (Real.exp_le_one_iff.mpr (neg_nonpos.mpr (integral_nonneg bil)))).trans (bound n w)
     change ‖(∫w,L n w*P w ∂siteLaw half)-∫w,L n w*Real.exp (-GPSBump.evaluate bill (M n w)) ∂siteLaw half‖≤_
     rw [← integral_sub iP iJ]

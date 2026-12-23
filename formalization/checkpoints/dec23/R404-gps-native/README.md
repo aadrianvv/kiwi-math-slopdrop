@@ -273,6 +273,10 @@ The exact finite nearest-hexagon discretization of any charted compact crossing,
 
 The all-time metric sums, count rescaling and stable interpolation of two signed clock fields over physical time bins are exploratory until they appear in the direct strict manifest. No full ranked result or full network convergence is claimed.
 
+## Original signed time-window bound and local developing arms, 08:21 UTC
+
+The actual physical process now satisfies `protected_cutoff_cost` and `signed_window_metric_bound` on all of the signed continuous-time window, with a genuine product-law local omitted-pivot cost, no assertion about a.s. cylinder events on an uncountable time set, and only finitely many physical probes. `quad_mesh_count` supplies the exact quadratic site count that matches the critical four-arm exponent and activation rate. These are native on the original common source, not a significance threshold estimate. Separately `ClockBins.mass_sandwich` supplies the true first-arrival physical spacetime quadrature in arbitrary disjoint bins, no independent re-timing per bin or total-mass bound. `LatticeCycle.actual_cycle_fork` proves that both arcs from the two actual incident edges of the separator reach the shell as disjoint closed paths avoiding the central hexagon. The subsequent complete angular landing argument, Cox readout with initial state carried jointly, and probabilistic comparison against the real epsilon-cutoff are drafts until each appears in the source-matched strict receipt. The GPS/Smirnov process and unmarked pivotal scaling limits and near-critical cluster-area inputs have not become new Lean axioms.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
@@ -286,12 +290,15 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSBumpExpectation`
 - `KiwiLean.R404.Dec23GPSCadlagMarks`
 - `KiwiLean.R404.Dec23GPSCalibration`
+- `KiwiLean.R404.Dec23GPSClockIntervals`
 - `KiwiLean.R404.Dec23GPSClosedCrossings`
 - `KiwiLean.R404.Dec23GPSCofinalCutoffs`
 - `KiwiLean.R404.Dec23GPSConditionalMarks`
 - `KiwiLean.R404.Dec23GPSContinuityTimes`
 - `KiwiLean.R404.Dec23GPSContinuumStrip`
+- `KiwiLean.R404.Dec23GPSCoreRisk`
 - `KiwiLean.R404.Dec23GPSCriticalStability`
+- `KiwiLean.R404.Dec23GPSCycleFork`
 - `KiwiLean.R404.Dec23GPSFinitePatterns`
 - `KiwiLean.R404.Dec23GPSFiniteQuadGuards`
 - `KiwiLean.R404.Dec23GPSFoldedClocks`
@@ -305,6 +312,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSLocalCollar`
 - `KiwiLean.R404.Dec23GPSLocalPivotArms`
 - `KiwiLean.R404.Dec23GPSLocalSignedWindow`
+- `KiwiLean.R404.Dec23GPSLocalTileCount`
 - `KiwiLean.R404.Dec23GPSLocalTileFacts`
 - `KiwiLean.R404.Dec23GPSLocalTilePath`
 - `KiwiLean.R404.Dec23GPSLocalTubeFlip`
@@ -348,6 +356,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSUniformPoisson`
 - `KiwiLean.R404.Dec23GPSUnstablePivot`
 - `KiwiLean.R404.Dec23GPSUnstablePivotCost`
+- `KiwiLean.R404.Dec23GPSWindowMetric`
 
 The fully literal incumbent signature extraction and exact adapter bodies are separately saved under `formalization/optional/r404-gps-signature-replay`, with byte offsets and SHA-256 values in `signature-identity.json`. These draft adapter sources count as checked only when accompanied by an explicit matching signature receipt.
 

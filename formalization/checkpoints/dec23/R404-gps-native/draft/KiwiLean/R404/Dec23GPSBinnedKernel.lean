@@ -48,7 +48,7 @@ theorem ClockBins.stim_off {r : ℝ} (hr : 0≤r) (hT : 0≤T) (A : Site→Set C
     (φ : J→ Z →ᵇ ℝ) (w : Config) (i : Site) {u : Bias} (away : activatedBias r T hr hT<u) :
     B.stim hr A z φ w i u = 0 := by
   have cut : B.step hr (fun j => φ j (z i)) u=0 := B.outside hr _ (fun j h => away.not_ge (h.2.trans
-    (activated_mono hr ((B.start0 j).trans (B.ordered j)) hT (B.stopT j))))
+    (GPSPlane.activated_mono hr ((B.start0 j).trans (B.ordered j)) hT (B.stopT j))))
   by_cases e : w∈A i <;> simp [stim,e,cut]
 
 theorem ClockBins.total {r : ℝ≥0} (S : Finset Site) (A : Site→Set Config) (z : Site→Z)
@@ -58,12 +58,16 @@ theorem ClockBins.total {r : ℝ≥0} (S : Finset Site) (A : Site→Set Config) 
     spaceTimeMass S (B.stim r.property A z φ w) ≤ GPSBump.evaluate (B.bill φ nn) (GPSBump.pivots S r z A w) := by
   rw [GPSBump.evaluate_pivots,spaceTimeMass,Finset.mul_sum,Finset.sum_mul]
   have cell (i : Site) := B.mass_sandwich r.property (fun j => φ j (z i)) (fun j => nn j (z i))
+  have active (i : Site) (h : w∈A i) :
+      B.stim r.property A z φ w i=B.step r.property (fun j => φ j (z i)) := by
+    funext u;exact indicator_of_mem h _
   constructor <;> apply Finset.sum_le_sum <;> intro i _
   · by_cases e : w∈A i
-    · simpa only [stim,indicator_of_mem e,B.bill_val] using (cell i).1
+    · simp only [active i e,indicator_of_mem e,B.bill_val]
+      exact (cell i).1
     · simp [stim,e,singleMass]
   · by_cases e : w∈A i
-    · simpa only [stim,indicator_of_mem e,B.bill_val] using (cell i).2
+    · simpa only [active i e,indicator_of_mem e,B.bill_val] using (cell i).2
     · simp [stim,e,singleMass]
 
 theorem ClockBins.kernel_error {r : ℝ≥0} (hT : 0≤T) (S : Finset Site) (A : Site→Set Config)
@@ -75,7 +79,7 @@ theorem ClockBins.kernel_error {r : ℝ≥0} (hT : 0≤T) (S : Finset Site) (A :
   let m := spaceTimeMass S (f w)
   let p := GPSBump.evaluate (B.bill φ nn) (GPSBump.pivots S r z A w)
   let e := (r:ℝ)*T
-  have M := B.total S A z φ nn w
+  have M := B.total (r:=r) S A z φ nn w
   have lo : p*Real.exp (-e)≤m := M.1
   have hi : m≤p := M.2
   have H := mul_le_mul_of_nonneg_right lo (Real.exp_pos e).le
