@@ -353,7 +353,71 @@ theorem sum_XI_sq (m q : ℕ) (hq : 2 ≤ q) (hm : 1 ≤ m) (I : Finset (Fin (m 
     ring
   rw [harith]
 
+
+/-- First moment of `XI` over the box, as a real number. -/
+theorem sum_XI_cast (m q : ℕ) (hq : 2 ≤ q) (I : Finset (Fin (m + 1))) :
+    ∑ a : Fin (m + 1) → Fin q, (XI I a : ℝ) = (I.card : ℝ) * (q : ℝ) ^ m := by
+  rw [← Nat.cast_sum, sum_XI m q hq I]
+  push_cast
+  ring
+
+/-- Second moment of `XI` over the box, as a real number. -/
+theorem sum_XI_sq_cast (m q : ℕ) (hq : 2 ≤ q) (hm : 1 ≤ m) (I : Finset (Fin (m + 1))) :
+    ∑ a : Fin (m + 1) → Fin q, (XI I a : ℝ) ^ 2
+      = (I.card : ℝ) * (q : ℝ) ^ m + (I.card : ℝ) * ((I.card : ℝ) - 1) * (q : ℝ) ^ (m - 1) := by
+  have hsq : ∀ a : Fin (m + 1) → Fin q, ((XI I a : ℝ)) ^ 2 = ((XI I a * XI I a : ℕ) : ℝ) := by
+    intro a
+    push_cast
+    ring
+  rw [Finset.sum_congr rfl (fun a _ => hsq a), ← Nat.cast_sum, sum_XI_sq m q hq hm I]
+  rcases Nat.eq_zero_or_pos I.card with h0 | h0
+  · have hI : I = ∅ := Finset.card_eq_zero.mp h0
+    simp [hI]
+  · push_cast [Nat.cast_sub h0]
+    ring
+
+/-- The centred second moment of `XI` is at most `|I| q ^ (m+1)`, i.e. `(m+2)`-dimensional box. -/
+theorem variance_bound (m q : ℕ) (hq : 2 ≤ q) (I : Finset (Fin (m + 1 + 1))) :
+    ∑ a : Fin (m + 1 + 1) → Fin q, ((XI I a : ℝ) - (I.card : ℝ) / (q : ℝ)) ^ 2
+      ≤ ((I.card : ℝ) / (q : ℝ)) * (q : ℝ) ^ (m + 1 + 1) := by
+  have hq0 : (0 : ℝ) < (q : ℝ) := by
+    have : (0 : ℕ) < q := by omega
+    exact_mod_cast this
+  set Q : ℝ := (q : ℝ) ^ m with hQ
+  set Ic : ℝ := (I.card : ℝ) with hIc
+  have h1 : (q : ℝ) ^ (m + 1) = (q : ℝ) * Q := by
+    rw [hQ, pow_succ']
+  have h2 : (q : ℝ) ^ (m + 1 + 1) = (q : ℝ) * ((q : ℝ) * Q) := by
+    rw [pow_succ', h1]
+  have hX : (∑ a : Fin (m + 1 + 1) → Fin q, (XI I a : ℝ)) = Ic * ((q : ℝ) * Q) := by
+    rw [sum_XI_cast (m + 1) q hq I, h1]
+  have hX2 : (∑ a : Fin (m + 1 + 1) → Fin q, (XI I a : ℝ) ^ 2)
+      = Ic * ((q : ℝ) * Q) + Ic * (Ic - 1) * Q := by
+    rw [sum_XI_sq_cast (m + 1) q hq (by omega) I, h1, hQ, Nat.add_sub_cancel]
+  have hterm : ∀ a : Fin (m + 1 + 1) → Fin q,
+      ((XI I a : ℝ) - Ic / (q : ℝ)) ^ 2
+        = (XI I a : ℝ) ^ 2 - 2 * (Ic / (q : ℝ)) * (XI I a : ℝ) + (Ic / (q : ℝ)) ^ 2 := by
+    intro a
+    ring
+  have hconst : (∑ _a : Fin (m + 1 + 1) → Fin q, (Ic / (q : ℝ)) ^ 2)
+      = (q : ℝ) ^ (m + 1 + 1) * (Ic / (q : ℝ)) ^ 2 := by
+    rw [Finset.sum_const, card_box, nsmul_eq_mul]
+    push_cast
+    ring
+  have hmul : (∑ a : Fin (m + 1 + 1) → Fin q, 2 * (Ic / (q : ℝ)) * (XI I a : ℝ))
+      = 2 * (Ic / (q : ℝ)) * (Ic * ((q : ℝ) * Q)) := by
+    rw [← Finset.mul_sum, hX]
+  rw [Finset.sum_congr rfl (fun a _ => hterm a), Finset.sum_add_distrib, Finset.sum_sub_distrib,
+    hconst, hmul, hX2, h2]
+  have hqne : (q : ℝ) ≠ 0 := ne_of_gt hq0
+  rw [div_mul_eq_mul_div, div_pow]
+  field_simp
+  ring_nf
+  nlinarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) I.card) (le_of_lt (pow_pos hq0 m)),
+    Nat.cast_nonneg (α := ℝ) I.card, pow_pos hq0 m, hq0]
+
 end KiwiLean.S0369
 
-#print axioms KiwiLean.S0369.sum_XI
-#print axioms KiwiLean.S0369.sum_XI_sq
+#print axioms KiwiLean.S0369.sum_XI_cast
+#print axioms KiwiLean.S0369.sum_XI_sq_cast
+#print axioms KiwiLean.S0369.variance_bound
