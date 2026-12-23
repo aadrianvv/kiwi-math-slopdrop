@@ -1,0 +1,6 @@
+'KiwiLean.R404.Triangular.GPSPlane.signed_window_of_mixed_disks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.mixed_omitted_point_vanishes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
