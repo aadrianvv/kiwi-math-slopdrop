@@ -7,7 +7,7 @@ set_option autoImplicit false
 set_option synthInstance.maxSize 2304
 set_option maxHeartbeats 150000
 namespace KiwiLean.R412.BitWork
-open Bump Bump.Exact Perturbation.Exact Adaptive
+open Bump Bump.Exact Perturbation Perturbation.Exact Adaptive
 variable {X E:Type} {R M N m l w T t:ℕ}
 
 def ordinalTest {k:ℕ} (a b:Fin k):Bool×ℕ:=eqAddr a.val b.val

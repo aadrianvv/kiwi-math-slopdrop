@@ -111,7 +111,7 @@ theorem wordGate_fee (P:System (Fin r) m) (ps:List (Fin r×Inequality m))
       apply forwardCells_invariant f start Inv (fun _=>⟨Z.1,by simpa only [Nat.zero_mul] using init⟩) _ j v p e
       intro i q good a p success hi;exact (next i q a hi good).2 p success
     have tick:=forwardCells_work f start _ W u (fun j hj v p live a=>(next j p a hj (recog j v p live)).1)
-    have zero:Coeffs z.1 1:=by intro i;rw [show z.1.point=0 from zrow_read];exact Short.zero _
+    have zero:Coeffs z.1 1:=by intro i;rw [show z.1.point=0 from zrow_read];exact Short.zero
     have cx:=oracleWords_work P ps z.1 b 1 K base ok zrow_ok all box hb ⟨w,fw⟩ zero power
     have cz:z.2≤1+m*(1+3)+(m+1)*(m+2)+3:=tabulate_work (fun _=>(zeroTape,1)) 1 (fun _=>le_rfl)
     change (if gate.1 then _ else _:Guarded (ActiveRecord σ m)×ℕ).2≤_

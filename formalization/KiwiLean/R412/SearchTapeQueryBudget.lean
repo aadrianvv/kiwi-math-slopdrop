@@ -32,7 +32,7 @@ def QueryCap.collect (L:ℕ) (a:QueryCap):QueryCap:=⟨sumCap L a.width,sumVisit
 theorem QueryCap.sum {α:Type} {a:QueryCap} (l:List α) (f:α→QRead) (F:∀x∈l,a.Holds (f x)) :
     (collect l.length a).Holds (sumValues f l) := by
   have h:=sumValues_spec f l a.width a.fee F
-  exact ⟨(sumValues_valid f l (fun x hx=>(F x hx).1)).1,h.2⟩
+  exact ⟨(sumValues_checked f l (fun x hx=>(F x hx).1)).1.1,h.2⟩
 
 def QueryCap.Grows {α:Type} (size:α→ℕ) (a:α→QueryCap):Prop:=
   Growth size (fun i=>(a i).width) ∧ Growth size (fun i=>(a i).fee)

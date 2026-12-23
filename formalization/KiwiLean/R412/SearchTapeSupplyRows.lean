@@ -8,7 +8,7 @@ set_option autoImplicit false
 set_option synthInstance.maxSize 2304
 set_option maxHeartbeats 150000
 namespace KiwiLean.R412.BitWork
-open Bump Bump.Exact Perturbation.Exact Adaptive
+open Bump Bump.Exact Perturbation Perturbation.Exact Adaptive
 variable {X E:Type} {R M N m l w T t:ℕ}
 
 abbrev ClockAddr (X:Type) (R M N T:ℕ):=Fin R×Fin (N+1)×Option (Option (Cell X M))×CoinAddr X M T
@@ -75,7 +75,9 @@ theorem supplyCounts (xs:List X) (es:List E) (R M N l T t:ℕ):
     (clockNames xs R M N T).length=clockAddressCount xs.length R M N T ∧
     (paintNames xs l M t).length=paintAddressCount xs.length l M t ∧
     (slotNames xs es l M).length=slotAddressCount xs.length es.length l M := by
-  simp [clockNames,dealNames,batchKeys,paintNames,slotNames,clockAddressCount,paintAddressCount,slotAddressCount,List.length_product]
+  simp only [clockNames,dealNames,batchKeys,paintNames,slotNames,clockAddressCount,paintAddressCount,slotAddressCount,
+    List.length_product,List.length_cons,List.length_map,List.length_finRange]
+  exact ⟨by ring,by ring,by ring⟩
 
 def supplyParseBill (v e R M N l w T t:ℕ):=
   let c:=clockAddressCount v R M N T;let p:=paintAddressCount v l M t;let g:=slotAddressCount v e l M

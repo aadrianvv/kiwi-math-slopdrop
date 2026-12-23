@@ -30,7 +30,7 @@ theorem minWord_work (P : System (Fin r) m) (ps : List (Fin r×Inequality m))
 theorem minCost_growth {α : Type} {n m r p a s : α→ℕ}
     (M : Growth n m) (R : Growth n r) (P : Growth n p) (A : Growth n a) (S : Growth n s) :
     Growth n (fun i=>minBill (m i) (r i) (p i) (a i) (s i)) := by
-  unfold minBill exactWordBill exactWordWidth testFaceBill lockBill cutBill recoveryBill headBill gapBill
+  unfold minBill exactWordBill programBill exactWordWidth testFaceBill lockBill cutBill recoveryBill headBill gapBill
     shiftBudget invBill unscaleBill backWidth qUnit ExactLP.queryBits ExactLP.depth ExactLP.valueBits vertexBits
   dsimp only
   repeat' first | assumption | apply digitalCost_polynomial | apply Growth.const | apply Growth.add | apply Growth.mul | apply Growth.pow

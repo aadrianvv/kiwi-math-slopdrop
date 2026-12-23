@@ -20,7 +20,7 @@ theorem textNat_read (n:ℕ) : (textNat n).1.valid ∧ (textNat n).1.read=n ∧
     (textNat n).1.width≤n+2 ∧ (textNat n).2≤32*(n+2)^2+(n+1)+3 := by
   let z:=emitSmall n; have C:=emitSmall_work n
   exact ⟨integral_valid _,(integral_read z.1).trans (congrArg (fun k:ℕ=>(k:ℚ)) (emitSmall_number n)),
-    max_le (C.1.trans (by omega)) (by omega),Nat.add_le_add_right (Nat.add_le_add C.2 C.1) 3⟩
+    max_le (C.1.trans (by omega)) (by change 1≤n+2;omega),Nat.add_le_add_right (Nat.add_le_add C.2 C.1) 3⟩
 
 def bookOp (o:CellOp) (a b:QRead):QRead:=
   let t:=o.apply a.1 b.1;(t.1,a.2+b.2+t.2+4)
@@ -58,6 +58,17 @@ theorem ampT_read {delta:QRead} {q:ℚ} (D:GoodRead delta q) (M:ℕ):GoodRead (a
 
 variable {X I E L:Type} {N m M l:ℕ} {n:E→ℕ}
 
+theorem sumValues_checked {α:Type} (f : α→Fraction×ℕ) (l : List α) (V : ∀u∈l,(f u).1.valid) :
+    CertifiedTape (sumValues f l).1 ∧ (sumValues f l).1.read=(l.map (fun x=>(f x).1.read)).sum := by
+  let v:=gather f l
+  have H (z) (hz:z∈v.1) : z.valid := by
+    rw [show v.1=l.map _ from gather_rows ..,List.mem_map] at hz
+    obtain ⟨x,hx,rfl⟩:=hz;exact V x hx
+  obtain ⟨F,Q⟩:=sumWire_read v.1 H
+  refine ⟨F,?_⟩
+  change (sumWire v.1).1.read=_
+  rw [Q,show v.1=l.map _ from gather_rows ..,List.map_map];rfl
+
 def pulseWord (part:Fin (N+1)→Bool→QRead) :=sumValues (fun j=>bookOp .plus (part j false) (part j true)) (List.finRange (N+1))
 theorem pulseWord_read (T:Tables X I L E N m n) [DecidableEq X] (y:Point m) (e:E) (x:X)
     (part:Fin (N+1)→Bool→QRead) (P:∀j u,GoodRead (part j u) (T.part M y e j u x)) :
@@ -65,10 +76,10 @@ theorem pulseWord_read (T:Tables X I L E N m n) [DecidableEq X] (y:Point m) (e:E
   let f (j:Fin (N+1)):=bookOp .plus (part j false) (part j true)
   let d (j:Fin (N+1)):=T.part M y e j false x+T.part M y e j true x
   have H (j):GoodRead (f j) (d j):=goodOp .plus (P j false) (P j true)
-  obtain ⟨V,Z⟩:=sumValues_valid f (List.finRange (N+1)) (fun j _=>(H j).1)
+  obtain ⟨V,Z⟩:=sumValues_checked f (List.finRange (N+1)) (fun j _=>(H j).1)
   have A:((List.finRange (N+1)).map (fun i=>(f i).1.read))=(List.finRange (N+1)).map d :=
     List.map_congr_left.mpr (fun j _=>(H j).2)
-  rw [A,←List.ofFn_eq_map,List.sum_ofFn] at Z;exact ⟨V,Z⟩
+  rw [A,←List.ofFn_eq_map,List.sum_ofFn] at Z;exact ⟨V.1,Z⟩
 
 def lipschitzWord (l M:ℕ):=bookOp .times (bookOp .plus (textNat l) (bookNat 4)) (textNat M)
 def amplitudeWord (b:QRead) (l M:ℕ):=bookOp .times (bookOp .times (bookNat 1000) (bookOp .times b b)) (lipschitzWord l M)
@@ -78,10 +89,10 @@ def longWord (b amp peak lip:QRead) (nV:ℕ):=bookOp .times (bookOp .times (book
 theorem lipschitzWord_read (l M:ℕ):GoodRead (lipschitzWord l M) (((l+4:ℕ):ℚ)*M) := by
   have H (n) :GoodRead (textNat n) (n:ℚ):=⟨(textNat_read n).1,(textNat_read n).2.1⟩
   have C:=goodOp .times (goodOp .plus (H l) (goodLit 4)) (H M)
-  simpa only [CellOp.mean,Nat.cast_add,Nat.cast_ofNat] using C
+  simpa only [lipschitzWord,CellOp.mean,Nat.cast_add,Nat.cast_ofNat] using C
 theorem amplitudeWord_read {b:QRead} {r:ℚ} (B:GoodRead b r) (l M:ℕ):
     GoodRead (amplitudeWord b l M) (1000*r^2*(((l+4:ℕ):ℚ)*M)) := by
-  simpa only [CellOp.mean,pow_two] using goodOp .times
+  simpa only [amplitudeWord,CellOp.mean,pow_two,Nat.cast_ofNat] using goodOp .times
     (goodOp .times (goodLit 1000) (goodOp .times B B)) (lipschitzWord_read l M)
 
 theorem longWord_read {b amp peak lip:QRead} {a c d f:ℚ}

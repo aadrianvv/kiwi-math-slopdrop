@@ -44,7 +44,7 @@ theorem wordMerge_spec {w} (p q : Guarded (WireOffer A)) (P : Sized w p) (Q : Si
     simp [mergeWord,smallerWord,c,Arena.merge,Arena.cheaper,eraseCell,eraseOffer,h,Sized] at P Q ⊢
     exact ⟨Q,by omega⟩
   rcases p with _|(_|a) <;> rcases q with _|(_|b)
-  all_goals first | exact both _ _ P Q | simp_all [mergeWord,smallerWord,eraseCell,Arena.merge,Arena.cheaper,Sized] <;> omega
+  all_goals first | exact both _ _ P Q | simp_all [mergeWord,smallerWord,eraseCell,Arena.merge,Arena.cheaper,Sized]
 
 def wordFinish : WireState I A→Guarded (WireOffer A)×ℕ
   | [] => (some none,1)

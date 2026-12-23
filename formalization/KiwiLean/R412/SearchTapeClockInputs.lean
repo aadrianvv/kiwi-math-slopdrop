@@ -102,7 +102,7 @@ theorem ClockCart.Reads.flow {p:ClockCart X I m} {v:TapeRow m} {Q:Kit X I M N m}
   let K:=((textNat M).2+p.bound.2+p.base.2+(p.scale h).2+2)
   have F (j:PanelSlot):(f j).1.valid ∧ (f j).1.read=value j ∧ (f j).1.width≤W ∧ (f j).2≤K :=by
     refine ⟨good j,rfl,?_⟩
-    cases j <;> dsimp only [f,ClockCart.ink,W,K] <;> (try rw [zeroTape_ok.2.2]) <;>omega
+    cases j <;> dsimp only [f,ClockCart.ink,W,K] <;> (try rw [zeroTape_ok.2.2]) <;>constructor <;>omega
   have U:=Form.clockFlow_wire Q h f value (textNat_read M).2.1 H.bound.2 H.base.2 (H.scales h hn).2 W K F i
   exact ⟨U.1,U.2.1⟩
 

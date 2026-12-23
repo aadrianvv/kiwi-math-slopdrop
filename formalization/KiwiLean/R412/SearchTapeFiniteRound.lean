@@ -28,7 +28,7 @@ theorem forwardCells_view (f:σ→ℕ→α→Guarded σ×ℕ) (s:σ) (g:τ→ℕ
   | zero=>rfl
   | succ n ih=>
     let rest:=fun i:Fin n=>w i.succ
-    have old:=ih rest (fun j hj=>S j (Nat.lt.step hj))
+    have old:=ih rest (fun j hj=>S j (Nat.lt_succ_of_lt hj))
     change _=(Guarded.fold g (dec s) n (fun i=>bits (rest i))).bind (fun p=>Guarded.next g p n (bits (w 0)))
     rw [←old];cases H:(forwardCells f s n rest).1 with
     | none=>simp only [forwardCells,mapGuard,rest,H,Option.map_none,Option.bind_none]
@@ -45,17 +45,17 @@ theorem forwardCells_work (f:σ→ℕ→α→Guarded σ×ℕ) (s:σ) (n k:ℕ) (
   | zero=>simp [forwardCells]
   | succ n ih=>
     let rest:=fun i:Fin n=>w i.succ
-    have H:=ih rest (fun j hj=>C j (Nat.lt.step hj))
+    have H:=ih rest (fun j hj=>C j (Nat.lt_succ_of_lt hj))
     let t:=forwardCells f s n rest
     change t.2≤2+n*(k+4) at H
     rw [Nat.succ_mul n (k+4)]
     cases q:t.1 with
-    | none=>change (match t.1 with | none=>(none,t.2+2) | some none=>(some none,t.2+2) | some (some p)=>((f p n (w 0)).1,t.2+(f p n (w 0)).2+4)).2≤_;rw [q];omega
+    | none=>change (match t.1 with | none=>(none,t.2+2) | some none=>(some none,t.2+2) | some (some p)=>((f p n (w 0)).1,t.2+(f p n (w 0)).2+4)).2≤_;rw [q];dsimp only;omega
     | some v=>cases v with
-      | none=>change (match t.1 with | none=>(none,t.2+2) | some none=>(some none,t.2+2) | some (some p)=>((f p n (w 0)).1,t.2+(f p n (w 0)).2+4)).2≤_;rw [q];omega
+      | none=>change (match t.1 with | none=>(none,t.2+2) | some none=>(some none,t.2+2) | some (some p)=>((f p n (w 0)).1,t.2+(f p n (w 0)).2+4)).2≤_;rw [q];dsimp only;omega
       | some p=>
         have D:=C n (Nat.lt_succ_self _) rest p q (w 0)
-        change (match t.1 with | none=>(none,t.2+2) | some none=>(some none,t.2+2) | some (some p)=>((f p n (w 0)).1,t.2+(f p n (w 0)).2+4)).2≤_;rw [q];omega
+        change (match t.1 with | none=>(none,t.2+2) | some none=>(some none,t.2+2) | some (some p)=>((f p n (w 0)).1,t.2+(f p n (w 0)).2+4)).2≤_;rw [q];dsimp only;omega
 
 #print axioms forwardCells_view
 #print axioms forwardCells_work

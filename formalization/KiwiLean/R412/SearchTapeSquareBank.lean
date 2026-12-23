@@ -1,3 +1,4 @@
+import KiwiLean.R412.SearchTapeBitIndex
 import KiwiLean.R412.SearchTapeSupplyRows
 import KiwiLean.R412.SearchRawBlocks
 
@@ -9,7 +10,7 @@ set_option autoImplicit false
 set_option synthInstance.maxSize 2304
 set_option maxHeartbeats 150000
 namespace KiwiLean.R412.BitWork
-open Bump Bump.Exact Perturbation.Exact Adaptive
+open Bump Bump.Exact Perturbation Perturbation.Exact Adaptive
 variable {X E:Type} [Fintype X] [DecidableEq X] [Fintype E] [DecidableEq E] {M N m l w T t:ℕ}
 
 theorem rawSequence_size {K:Type} {b:ℕ} (u:K→CoinField b) (ks:List K):
@@ -54,10 +55,6 @@ theorem serializeSupply_inj (xs:List X) (es:List E) (xx:∀x,x∈xs) (ee:∀e,e�
   · funext j q d x
     exact fieldsMap_ext (paintField u.2.1) (paintField v.2.1) _ P (paintNames_all xs xx (j,q,d,x))
   funext k;exact fieldsMap_ext u.2.2 v.2.2 _ G (slotNames_all xs xx es ee k)
-
-def indexBits (a:Word) {n:ℕ} (h:a.length=n) (i:Fin n):Bool:=a.get (i.cast h.symm)
-theorem indexBits_full (a:Word) {n:ℕ} (h:a.length=n) : List.ofFn (indexBits a h)=a := by
-  subst n;exact List.ofFn_get a
 
 variable {V V₀ E₀:Type} {H:Routing.Diagram V₀ E₀}
 noncomputable def flatCode (C:Routing.Code V H) (xs:List C.X) (es:List C.E) (Xall:∀x,x∈xs) (Eall:∀e,e∈es)
