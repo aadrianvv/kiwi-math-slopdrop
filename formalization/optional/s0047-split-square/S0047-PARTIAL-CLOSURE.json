@@ -1,5 +1,5 @@
 {
-  "scope": "S0047 exact universal-from-optimal-exterior clause, split signs through the actual cyclic embedding, polynomial highest-weight multiplication, and actual character formula. Not the all-degree existence theorem.",
+  "scope": "S0047 universal-from-exterior clause; three unconditional near-row absences, exact sign location for every self-conjugate Specht, physical double cyclic criterion, pinned ordinary cyclic staircase theorem and actual character formula. Not the all-degree existence theorem.",
   "lean": "4.35.0",
   "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
   "upstream": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
@@ -9,7 +9,11 @@
     "KiwiLean.S0047.SignedSpecht",
     "KiwiLean.S0047.CyclicFlip",
     "KiwiLean.S0047.SignTransfer",
-    "KiwiLean.S0047.ExteriorUniversality"
+    "KiwiLean.S0047.ExteriorUniversality",
+    "KiwiLean.S0047.StaircaseOrdinary",
+    "KiwiLean.S0047.ExteriorNearRows",
+    "KiwiLean.S0047.SignMultiplicityLocation",
+    "KiwiLean.S0047.FerrersIncidence"
   ],
   "modules": [
     {
@@ -234,6 +238,645 @@
         "-DwarningAsError=true",
         "--error=hasSorry"
       ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.CoordinateSector",
+      "source_sha256": "775ae62f4775816886a393a6ea0b87178561da2b6fbb7dc2b1ad815a4cd8032c",
+      "object_sha256": "b1493a204c0725df316e854ead0eb75e2af3f55db040618a85c689cfdcdddf0f",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.HighProjection"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:24:03.853725+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.PositionSplit",
+      "source_sha256": "10b460f2af9e6c32a23ffc4a086c2de34513f738f2f37c974833105092818b7b",
+      "object_sha256": "28a2134631842a262f0c7bfa3c210cc40b49781b0f3bdfce8fbd3b608b2debf7",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.CoordinateSector"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:24:08.276659+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.BandFactorization",
+      "source_sha256": "9e12fad0a351df8d534a4b66295a132e23a44d523ec68a599c8636efaae06240",
+      "object_sha256": "65b68fa121718421dcf6f8b27ae3985781efb48f5b31d03e565de91fdcc70ff2",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.PositionSplit"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:24:23.384883+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.PathAlternation",
+      "source_sha256": "79cf89d5ad9a9b53486b21ca970db5b4b9b2907c553f492e691e115b86ae8550",
+      "object_sha256": "9e52e222c617f15a939daff7b544b610e2f6ce10a06cb3a25f8e21506b327dae",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.BandFactorization"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:24:30.451799+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.BandMatrices",
+      "source_sha256": "1d8bd1142a42a1673d0c34d4ed8f3f79c14cefd02f47f1039bb3b9ff2f9822d3",
+      "object_sha256": "4485d7599976adbf5478ed7e546b3cf7df9ef5cb8ac7987e9f89b754bf300779",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.PathAlternation"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:25:16.713409+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.PathContraction",
+      "source_sha256": "5b9e7d369b9920ea9b711d8e0910035fda824cc9010b3ef3dd483b0db563dda9",
+      "object_sha256": "85a23ae72ccf3c4491f9a0f99fb2a553a417a1181d68e3ca74c62b23044d9ee5",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.BandMatrices"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:25:36.651896+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.ColumnContraction",
+      "source_sha256": "a17f8fa936c971130eb3a163d44a609d3478649a02e7bc3e602651785d4a5b16",
+      "object_sha256": "6d4b97b392582eb71d31c007eb4adaec53135596b7547fbc076661491332af19",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.PathContraction"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:25:44.262716+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.BandPairing",
+      "source_sha256": "a1fd365f0b2c57118f9d2b081a778c7d98a1563de3aea82abeca2bf1b0e05552",
+      "object_sha256": "f3ccfc9b7cde33b928dffd55ee9fb846e4c9f13d2509bbad52d3dac580da9bc6",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.ColumnContraction"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:25:53.015058+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.CyclicSector",
+      "source_sha256": "72caca74383818ce1f751fc37a7d372b139b417729e3e346d601b054f46345de",
+      "object_sha256": "e800d0731cbd2e6e079d1019459883eb5cd4aff7df1d46eeb10481f2b58c1758",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.BandPairing"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:26:00.392411+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.BandSupport",
+      "source_sha256": "b18c54674c2aca30ee4107d22f23f3bd2ec7f7f2ef02e3b18fe4ee2817614851",
+      "object_sha256": "633003fe4065ff1af63194bb763f64c506044dd899331c923bd0d54585dc60b5",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.CyclicSector"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:26:15.846477+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.ShapeRigidity",
+      "source_sha256": "89e106b01db2a07caee1f9fc1649abcc2c2671dd8778e94d316775d1f1b09bad",
+      "object_sha256": "fe5d09e8162acadc6fff5550b0059dca79277c35139ee4a3bdf29d3b35ce5334",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.BandSupport"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:26:50.912843+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.SpechtClassification",
+      "source_sha256": "9ad6ea97397bc3ca9128aff0dba3ddacfcb37f39f1b198b7d24afc26a4490121",
+      "object_sha256": "0f68507206b5fe5ec9d089496865f9bc165736ac7779ab8f610cc971525455a6",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.ShapeRigidity"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:27:34.265425+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.SupportSeparation",
+      "source_sha256": "20818125d48e4c96891b8e6163cf1ef5835fe05ade340db6767618353bb18eb6",
+      "object_sha256": "b0c582136b7ef89aeba05a613617cf68827711b68f9ce53bc4d7e6c7ac5bdbf1",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.SpechtClassification"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:27:47.520547+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.PositionTensor",
+      "source_sha256": "9e2d11819f7671616f45f172c187dba59900358032b0b0c599305b4231e244b4",
+      "object_sha256": "68acd111e7c3b68ecaeb2cd30f27073dca484782afdbac3962a5d5037b7c9933",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.SupportSeparation"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:27:51.647682+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.BandOrbit",
+      "source_sha256": "633617eb0deb74a34d13cfa9a04539db80860af1cd3f72def5f90a4c72f5bb1e",
+      "object_sha256": "b995c3f77b325dccb533a3c245c0a8e5736d4dac619d3a105bb85d9345df98b0",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.PositionTensor"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:28:00.233124+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.BandGlue",
+      "source_sha256": "8bef7e4f030fb3716b914b770a4f5c7092b70175fe2e7b8f96acae336ae30c25",
+      "object_sha256": "4b0165291896cfe3544f708051355ad052f8595cf460ffee563e2d968488f727",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.BandOrbit"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:28:04.694613+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.PieriRestriction",
+      "source_sha256": "a0e331a843fc064ec1201f44dd97fd8f94b3a9818ef7e66e1b19a45391551037",
+      "object_sha256": "e9405281d04a909b056b3e84cefcbaf92c48395e689c891371058242717ece20",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.SignEquivalence"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:28:14.863717+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.StripExtension",
+      "source_sha256": "944fb8aac073d8deee58c76f2b41cc6c3caa0be694d44e1dd5eb5fbbce8f08d0",
+      "object_sha256": "6d7bfe2fc80ed48fe0d3e9cc1b732af212cff79a245839bb3636533b140fe8bd",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.PieriRestriction"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:28:19.280080+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.SizedStrips",
+      "source_sha256": "944877c957e85086d46f798f12733b5003af0ef7d400bc83b1781cdda5320d7a",
+      "object_sha256": "32d723f28c4be14de4bc5e205f225e5b9043c0451308426f8eec7b06c6f9fd10",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.StripExtension"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:28:23.743063+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.StripSupport",
+      "source_sha256": "124bf126ad0edce83ee3cf28326883d78b5d3f3ba81859f23b7a3a43c01bd141",
+      "object_sha256": "bce5f7705385c887c80a040eeafb2d1d3370522b60606ca7b87c96cf9ac45d90",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.BandGlue",
+        "OAI.RepresentationTheory.Saxl.SizedStrips"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:28:48.873061+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.HorizontalRemoval",
+      "source_sha256": "afda38c3d9144737073f28b11554c17663ddf926301c749a2ccb2e014d51cbf6",
+      "object_sha256": "619333848fa944c3f1e00528386c610eb6a4f0a85b4c161a74bd93154cf21852",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.StripSupport"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:28:55.209771+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.YoungRule",
+      "source_sha256": "e90a0ac63458595a3b5719a8e9c9f7eef5e48cd9086e1fb2b7dfe435ddf1b5e9",
+      "object_sha256": "a87ba6884138cfbdfdfa55dd20253c3b442acb899edc527d3031a0dcea50115c",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.HorizontalRemoval"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:29:01.939945+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.CyclicTensor",
+      "source_sha256": "ac140a625632947a3578f39b6051f26c984c176884f1e236fb3eb3cba672a864",
+      "object_sha256": "77c5160b5f3519a11bf8bac4569678db90048ccb375570d9f4307dfab57e8275",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.YoungRule"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:39:28.150453+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.RepeatedProjection",
+      "source_sha256": "1e8ee7c3e7c140a41aeb547949f1a4c8fd9b282b948327df7af91735de8e460a",
+      "object_sha256": "af284f915a30b0c8ef0fd29dd916e3cf1b36526815cb77d35938b1c246162f61",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.CyclicTensor"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:41:41.829871+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.StaircaseSign",
+      "source_sha256": "96db55d677ce22c8e43db2cdd9f668887736991a4c2d3c001c704916e1f1d43e",
+      "object_sha256": "e031a4a8c4142460f0aaba00a5858c1b71513eb16f79a13c8cbd5857e9435812",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.BandGlue",
+        "OAI.RepresentationTheory.Saxl.RepeatedProjection"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:42:23.860646+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.DominatedQuotient",
+      "source_sha256": "03736998bf49afd6280d0b8b44f8ac1c78fc609c1db6973f95e458061ceeeb92",
+      "object_sha256": "a36626abfd7135f20c84ac8e5289b157157af6ce44b400c1e6acd903f1433660",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.StaircaseSign"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:44:37.676519+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.DominatedSupport",
+      "source_sha256": "62d4aaed14af81b4d49d78f36612b76e75b9d5c5f6b4303c1301ac9f9bc31204",
+      "object_sha256": "46f100b7b6c37092da5257c1cc0528c65df0906cb19e2ed8abaf7b68c2dc1d10",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.DominatedQuotient"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:44:49.413614+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.StripReduction",
+      "source_sha256": "554adbebea7003af936501976ae9b66c5901369cb892045b8230818186e78cbb",
+      "object_sha256": "233e94f13c07cb0cda608363c2de8e2445e45dfe37e6a1684c1c44ded1846ad3",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.DominatedSupport"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:45:00.780293+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.Main",
+      "source_sha256": "d75823f7a9d4ec4cec8b0f8e445da4012da8508ad31056754210fd52781f61c0",
+      "object_sha256": "d533b48df1014ee3ae456e114fcd8683c220f45de6254ad62d7dd5b2d09f56d2",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.StripReduction"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:45:10.076388+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.SignedCyclic",
+      "source_sha256": "2127b75044e522b629014053e05afea3672b4f75f03596d78926b9161505bcf9",
+      "object_sha256": "fcd175048c70bee9abb934cc7ad08ef954d27d5b1e823985d0ef2e98461a9988",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.CyclicTensor",
+        "KiwiLean.S0047.CyclicFlip",
+        "KiwiLean.S0047.SignedSpecht"
+      ],
+      "log_sha256": "64729143d2afec3807ee266a68aeb981fb338c19cf4db1771802cb59417ac8c3",
+      "ended_utc": "2026-12-23T02:40:45.411286+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.CyclicOrthogonality",
+      "source_sha256": "0057d9002d0759ea88badfd501975f42cec73b03bbd27f2af61f0645a6532342",
+      "object_sha256": "bb55a4f55b01773579058f68ffeb6500a23b4a2c1533f4f418c1eadaa2ad3b2b",
+      "direct": [
+        "KiwiLean.S0047.SignedCyclic"
+      ],
+      "log_sha256": "6d1e8b4d66b044acb1c5d9838ee1a0f98bc97951385cd98f2f14e4bb9c918048",
+      "ended_utc": "2026-12-23T02:45:59.919814+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.StaircaseOrdinary",
+      "source_sha256": "65ea09629c165f53bbcfbb3bfd89cb389f1750e8f7df53c89a10af6a291478b4",
+      "object_sha256": "a4c162345c755007a7ef7769deafe9ea3bbdd56fffc72e0c1d254a70d8641dc6",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.Main",
+        "KiwiLean.S0047.CyclicOrthogonality"
+      ],
+      "log_sha256": "dd13ba2f002fb6dbc6b9d79f070c3507677b6e7b75869344efe9da7d4e38971f",
+      "ended_utc": "2026-12-23T02:46:39.927486+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.MatrixCoefficient",
+      "source_sha256": "b24b1000c719c673ba77a202f4ff79aba82eebabcf8d0f86df566f3b1f159fa6",
+      "object_sha256": "f319e8e4b9ebaf13114cc6fb1bbdfb93e6d6aa82ff56cd36eab17fbfb82c6df0",
+      "direct": [],
+      "log_sha256": "5a136b031c51381d7ef42bdbb404e9dd12e1bccf08325a20e3d9d23ebfe37cc9",
+      "ended_utc": "2026-12-23T02:45:05.481663+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.PairReversal",
+      "source_sha256": "f0ee8fa7527a1c89bc7e7d09646b0f7d1c141e5a03446e771192356ffdabe8f3",
+      "object_sha256": "585cbb177d81a525ca8e2061530a5b369c190462fb4208d81f574ca85afcdb23",
+      "direct": [],
+      "log_sha256": "3153dc9a24b9e6f7aaf2e04a82a0a1c5179159718a3f24ba9a80872d200c4dab",
+      "ended_utc": "2026-12-23T02:40:56.309845+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.ExteriorGelfand",
+      "source_sha256": "45cc6feab71a3b8d79b4d84fd8c153d22a3f5582238c198a8d5cd41ba2360428",
+      "object_sha256": "f90d9f661122c34177d044cf75ec4e76e7b0154f6743702728aaba000feccb83",
+      "direct": [
+        "KiwiLean.S0047.MatrixCoefficient",
+        "KiwiLean.S0047.PairReversal",
+        "KiwiLean.S0047.SignedSpecht",
+        "OAI.RepresentationTheory.Saxl.SpechtDuality"
+      ],
+      "log_sha256": "70162f056c45b3745f488249d7c4af792b661837f45c563f23276ee9ede48c35",
+      "ended_utc": "2026-12-23T02:52:23.104356+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.ExteriorNearRows",
+      "source_sha256": "dc641a6826f20a65effeb2daf4582f7d32f2bc6057834a50928f42e0f9d32d41",
+      "object_sha256": "06ad3ee8c3c81473498e4cbbd6c8a31ec857e3a95b92e2ce84f61e374bffa417",
+      "direct": [
+        "KiwiLean.S0047.ExteriorGelfand",
+        "KiwiLean.S0047.ExteriorUniversality",
+        "OAI.RepresentationTheory.Saxl.DominatedSupport"
+      ],
+      "log_sha256": "f6dce213213402a8c7f0196b75215f5d0727e27e230cacc8ae1f766bf0fe275c",
+      "ended_utc": "2026-12-23T02:53:49.189636+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.SignOrbit",
+      "source_sha256": "d53958d434a8a15777fc7bc3321f449bb1b89640eb51becde10dd1cee7f48d4b",
+      "object_sha256": "4e833f64c124c5d49f12880a21999e2767fa32e0b47ed78fed8785068606d0b2",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.SignEquivalence",
+        "KiwiLean.S0047.FlipCharacter"
+      ],
+      "log_sha256": "7493e253e2b5d3dd1d0d78c1ceb4bbf5e55652f79480685add0e99f6b798afee",
+      "ended_utc": "2026-12-23T02:50:18.668404+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.SignParity",
+      "source_sha256": "da70bc6b07ae1ec78e5503406594e51c11931d4f699764a61cde0cd7f986cf0b",
+      "object_sha256": "42cff5e25130832eb8f8f7759a01358290197d5c91eba05f8084ff11d90051fb",
+      "direct": [
+        "KiwiLean.S0047.SignOrbit"
+      ],
+      "log_sha256": "e72abf02483f654bd752b0600384039f32fd229e7a275089c76cdc3909d2794a",
+      "ended_utc": "2026-12-23T02:54:27.252629+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.SignOrbitSupport",
+      "source_sha256": "e3cf50f86039a09c151e5595f9b01795444dbede360592c9ec68297c6db49e02",
+      "object_sha256": "70be8446cb919d067dab30d1dd0596a174e24fc15ecb50b1601f73fca40d81cf",
+      "direct": [
+        "KiwiLean.S0047.SignOrbit",
+        "OAI.RepresentationTheory.Saxl.SpechtDuality"
+      ],
+      "log_sha256": "c450f1b04b175c6173179362d152df08d6944d83bb73095e08f7b13bdb811f12",
+      "ended_utc": "2026-12-23T02:50:51.052039+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.SignOrbitTableau",
+      "source_sha256": "8af59568335c6e654fb0e9340d88ee5f068e9b12970a3df561b28e014cc90242",
+      "object_sha256": "ed1ff86ae9870f5c93c055e77a30169b489b0b4dc62aed6f8e9ea32ce896b530",
+      "direct": [
+        "KiwiLean.S0047.SignOrbitSupport",
+        "OAI.RepresentationTheory.Saxl.TableauTransport"
+      ],
+      "log_sha256": "8ec5b4fbad2f1b8fa9d74dde746285112a4ff068b870398d78a1e0f6c6dd9657",
+      "ended_utc": "2026-12-23T02:53:58.229280+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.SignMultiplicityLocation",
+      "source_sha256": "e668a542903b4696ade375c1c5b1a80b716c4fbadf98d688fd8a21abdaa5ec87",
+      "object_sha256": "1e7bb6b51698dc62ecf3af78938e12ca80a0872836ba3d6f7d2841c62e400ea8",
+      "direct": [
+        "KiwiLean.S0047.SignParity",
+        "KiwiLean.S0047.ExteriorUniversality",
+        "KiwiLean.S0047.SignOrbitTableau"
+      ],
+      "log_sha256": "60e6fc0aa4110746c87284fda5a5d08d635e8fb67ded5a184cb84e55ad553284",
+      "ended_utc": "2026-12-23T02:54:31.635292+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.FerrersIncidence",
+      "source_sha256": "f3bc57212ed611443cbe2389fbda4fa99e522cde79b1f307f34fdd516b270789",
+      "object_sha256": "633efd6bf2c2e69f70485e192148b53c63647e819a0066c82af516e22d0eac4e",
+      "direct": [],
+      "log_sha256": "57532638b29eee59cd30f9f713ffa10f5a1fd0fd3b1a18e66b8e13e3ace02638",
+      "ended_utc": "2026-12-23T02:48:26.737655+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
     }
   ],
   "axiom_traces": [
@@ -249,6 +892,25 @@
     "'KiwiLean.S0047.pairFlip_staircaseTensorMap' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'KiwiLean.S0047.self_conjugate_square_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'KiwiLean.S0047.sign_occurs_exactly_once' depends on axioms: [propext, Classical.choice, Quot.sound]",
-    "'KiwiLean.S0047.universal_of_optimal_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    "'KiwiLean.S0047.universal_of_optimal_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.signedCyclicEmbedding_injective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.signedMultiplicity_of_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.signed_cyclic_of_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.either_signed_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.both_signed_of_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OAI.Saxl.cyclic_saxl_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.every_staircase_cyclic_some_sign' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.matrix_coeff_separates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.exists_pair_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.exterior_zero_of_row_reversals' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.exterior_near_rows_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.symmetric_only_of_optimal_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.flip_signOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.transposeLabels_sign' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.signed_orbit_same_left' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.signOrbit_singletons_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.self_conjugate_sign_vector' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.self_conjugate_sign_location' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.tabloid_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]"
   ]
 }

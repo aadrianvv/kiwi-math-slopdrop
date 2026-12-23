@@ -1,0 +1,149 @@
+{
+  "scope": "Finite signed-square support infrastructure. All 55 prescribed shapes verified as self-conjugate. The complete finite character-to-Specht theorem and global ranked theorem are not claimed.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "upstreamSaxl": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "numericChecks": "The integer character table for n<=10 is untrusted data. All recurrence equations through degree five and the exact degree-ten symmetric trivial numerator 7257600 have been kernel-checked at this checkpoint.",
+  "units": {
+    "FlipCharacter": {
+      "source": "b100e3187b7aac7fa5915da5fecf1b05cb5d663958ceaee596289f45a181dbc7",
+      "object": "484b1a40f94f7e08b02e5a9a6c83f93cc001ef1e961547ef089fa7620eba34b0",
+      "kernelOutput": [
+        "'KiwiLean.S0047.tensor_flip_trace' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.signedSquare_character' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.signedSquare_intertwining_rank' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "finished": "2026-12-23T02:18:52Z"
+    },
+    "ClassSum": {
+      "source": "bc5d533918396a7d301f8310dd9a7ff5221dcb575c7c3c95a91262aec1931f47",
+      "object": "adbab0f368e6b2b63ccbf79f52b352448785a9ab09d677b642f4c9d4ab683e04",
+      "kernelOutput": [
+        "'KiwiLean.S0047.sum_by_cycleType' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.signedSquare_rank_cycle_sum' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "finished": "2026-12-23T02:24:21Z"
+    },
+    "SpectralCertificate": {
+      "source": "c1eba9302221e2a5c1219d3951f88935ba1dadab808bda1a85356d1d18f2e986",
+      "object": "4a97018c4e9aba9c44205e34f4bed0324562ac1e20f0e5875d418d4f43962fe2",
+      "kernelOutput": [
+        "'KiwiLean.S0047.positive_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.irreducible_integer_energy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.signed_rank_pos_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "finished": "2026-12-23T02:25:33Z"
+    },
+    "FiniteSources": {
+      "source": "1d3044363fd5290155fd1bab10a76c2fd8c18a1b3d0351bfa617be08d9deb10a",
+      "object": "f15a22ccf8098f0b067e7da0454de57c8dfa943b03df0b0054fab5864214e72f",
+      "kernelOutput": [
+        "'KiwiLean.S0047.finiteSource_card' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.finiteSource_self_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "finished": "2026-12-23T02:29:16Z"
+    },
+    "CyclePower": {
+      "source": "44db89dc221e4b27dbed4defbd53b2bdd9fab859cfa663272ef9299cba38b97b",
+      "object": "4897633547a89c3ec656a34f2a62399690b66c2b41859aa4ffad6764e94ab469",
+      "kernelOutput": [
+        "'KiwiLean.S0047.reducedCycleType_pow' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.reducedCycleType_sq' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "finished": "2026-12-23T02:32:44Z"
+    },
+    "PartitionCodes": {
+      "source": "2ff9ca0d20c6a72f7fe19e2009c71779a8dcfa3c024dcfea39e4b079cd35595b",
+      "object": "62a185c3355d58ec5c531e27715ffbeab3269bc6c06704c4f52c3946b48101e0",
+      "kernelOutput": [
+        "'KiwiLean.S0047.mem_partitionRows' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.rowLens_in_partitionRows' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "finished": "2026-12-23T02:36:05Z"
+    },
+    "SpechtCertificate": {
+      "source": "48f80518b2aa1139e7237d9571037f9570913eddd931d43aff266eff7cc75f5d",
+      "object": "d444a09ed047353786a42ca2c444dc030967080d84da76840ac2014632fb6508",
+      "kernelOutput": [
+        "'KiwiLean.S0047.signedMultiplicity_pos_of_class_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "finished": "2026-12-23T02:39:23Z"
+    },
+    "TabloidWords": {
+      "source": "99a457b9881f2a9ce4cc0b49a0b93c657b2b10ef7b8274cc404f69fe8648dcf2",
+      "object": "0070c395bc59edef23bb40b6d0b927763f303a4f993008bea9572eaabbed18ea",
+      "kernelOutput": [
+        "'KiwiLean.S0047.tabloidWordLinear_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.scalarExtendIntertwiner' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "finished": "2026-12-23T02:43:59Z"
+    },
+    "RimRows": {
+      "source": "2a8226a37626e213e103a3e852de7ba6c56efc773e17dce94e8fbd62376b8890",
+      "object": "699feceb089a406e10ca8807fe2664555668fdd159810724a60abf03ffc06638",
+      "kernelOutput": [
+        "'KiwiLean.S0047.certified_mnRows' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.partitionRows_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "finished": "2026-12-23T02:44:58Z"
+    },
+    "RowClasses": {
+      "source": "3ad9f457462a44b200b27fd115e0e7f6c0340d84f92724a2907701e53f00914a",
+      "object": "8989eafcf7d16283510c3624ddba8ac730b6fb74bebe7ac99bf6ea63b9bd4742",
+      "kernelOutput": [
+        "'KiwiLean.S0047.rowClassCatalogue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.signedMultiplicity_pos_of_rowNumerator' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "finished": "2026-12-23T02:46:44Z"
+    },
+    "PartitionSums": {
+      "source": "6d29328e4071f9f616f6e39a94aa2617607738b7aa93dca0c823d87650124e96",
+      "object": "c658def175330b1a2cbb8c6f63bbc46a6a3738a6583fba01547ead2be1f8969b",
+      "kernelOutput": [
+        "'KiwiLean.S0047.sum_partition_rows' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "finished": "2026-12-23T02:47:33Z"
+    },
+    "PackedEnumeration": {
+      "source": "e6574375dbecac381ab604d23f6484c0bdb31af469ad0c6199fdbcb6d93d1cb4",
+      "object": "0e1757aff39be860df31364dc5b1754f98248a1aa4e702bbfa6ba8c0d070ba78",
+      "kernelOutput": [
+        "'KiwiLean.S0047.quickMNLayer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "finished": "2026-12-23T02:48:14Z"
+    },
+    "FiniteTenTable": {
+      "source": "b334125e768e3537522755aa0075c1bc73b456b4bc97f60af962485488ba36f8",
+      "object": "d89400769d4deadf27de004b5900fd2e5d3f25ed3c03c73b10f1d7d5f24c6220",
+      "kernelOutput": [],
+      "finished": "2026-12-23T02:45:30Z"
+    },
+    "FiniteTenSmoke": {
+      "source": "d0754a30f990403a6f077fc0142e59f0ae95dc0dc2e61b2de4b0c5e60a7c0bf2",
+      "object": "59b8cd36a9fc76b94b7f346b3df620b51a242ff6d9432da2da66deb123082962",
+      "kernelOutput": [
+        "'KiwiLean.S0047.layerTen_5' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "finished": "2026-12-23T02:49:17Z"
+    },
+    "FiniteTenPairing": {
+      "source": "4d2f8ce32b7b7dfaa2369af32eb32ac997095962ae4682d01fff39dfc72368c3",
+      "object": "0da6da6d0d61bee8513ad672d32f7af5574dc7f2bec29df3caedf05e8b73c0c7",
+      "kernelOutput": [
+        "'KiwiLean.S0047.ten_trivial_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "finished": "2026-12-23T02:52:37Z"
+    },
+    "FiniteTenChecks": {
+      "source": "97fbd7751efd279434322299e1aad8e2decdd6c66e7e27efdbc2571ae8997268",
+      "object": "8d86d6304db70190a65681c023987241b3d5afb3a74a6dfc7842ecd91210dd0e",
+      "kernelOutput": [],
+      "finished": "2026-12-23T02:54:01Z"
+    }
+  }
+}

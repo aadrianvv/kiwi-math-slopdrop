@@ -61,10 +61,11 @@ theorem first_ellipse_controls_round_excess (f : ℝ→ℝ) (h : AbsolutelyConti
     rw [action_zero _ _ (hL2_of_ac P) (hL2_of_ac V)]
     have A := harmonic_pairing (m:=1) (n:=1) (by decide) (by decide) a a
     have B := harmonic_pairing (m:=1) (n:=1) (by decide) (by decide) (derivative 1 a) (derivative 1 a)
-    simp only [ite_eq_left rfl] at A B
     change ((∫ t in (0:ℝ)..2*π,(harmonic 1 (derivative 1 a) t)^2)-
         (∫ t in (0:ℝ)..2*π,(harmonic 1 a t)^2))/2=0
-    simp only [sq,A,B,derivative,dot,Nat.cast_one,one_mul];ring
+    simp only [sq]
+    rw [B,A]
+    simp [derivative,dot];ring
   rw [rewrite0,action_zero _ _ (hL2_of_ac h) h',zeroP,zero_add] at idn
   have w := first_remainder_coercivity f h h' anti
   linarith

@@ -82,8 +82,44 @@
       "path": "OAI/RepresentationTheory/Saxl/CyclicTensor.lean",
       "git_blob": "033ac7763de0644ee028bde63e0fba856dda079e",
       "upstream_sha256": "359d889c020a15bf38a5650251d892b1e0cf333eec1bde151e3ffe6b8f28adf3",
-      "ported_sha256": "359d889c020a15bf38a5650251d892b1e0cf333eec1bde151e3ffe6b8f28adf3",
-      "edits": []
+      "ported_sha256": "ac140a625632947a3578f39b6051f26c984c176884f1e236fb3eb3cba672a864",
+      "edits": [
+        [
+          17,
+          17,
+          [],
+          [
+            "\n",
+            "\n",
+            "private lemma transport_orbit_nonzero {G : Type uG} {W : Type uX} {X : Type uY}\n",
+            "    [Group G] [AddCommGroup W] [Module ℂ W] [AddCommGroup X] [Module ℂ X]\n",
+            "    (ρ : Representation ℂ G W) (σ : Representation ℂ G X)\n",
+            "    (S T : Subrepresentation σ) (v : W) (h : S = T)\n",
+            "    (F : Representation.IntertwiningMap ρ S.toRepresentation) (hv : F v ≠ 0) :\n",
+            "    ∃ T' : Representation.IntertwiningMap ρ T.toRepresentation, T' v ≠ 0 := by\n",
+            "  subst T\n",
+            "  exact ⟨F,hv⟩\n"
+          ]
+        ],
+        [
+          65,
+          72,
+          [
+            "  let E := equivOfSubrepEq (spechtSub (shapeTableau τ)) (spechtSub t)\n",
+            "    (spechtSub_tableau_independent _ _)\n",
+            "  refine ⟨E.toIntertwiningMap.comp F, ?_⟩\n",
+            "  intro hz\n",
+            "  exact hwF (E.injective (hz.trans (map_zero _).symm))\n",
+            "\n",
+            "\n"
+          ],
+          [
+            "  exact transport_orbit_nonzero (wordRep τ.card (θ.colLen 0)) (wordRep τ.card (τ.colLen 0))\n",
+            "    (spechtSub (shapeTableau τ)) (spechtSub t) (Pi.single w 1)\n",
+            "    (spechtSub_tableau_independent (shapeTableau τ) t) F hwF\n"
+          ]
+        ]
+      ]
     },
     {
       "path": "OAI/RepresentationTheory/Saxl/DominatedQuotient.lean",

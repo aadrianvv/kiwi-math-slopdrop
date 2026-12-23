@@ -63,7 +63,9 @@ theorem physical_speed (F : E→ℝ) (ε : ℝ) (c : ℝ→E) (t : ℝ) (v : E)
       funext s; rw [real_inner_self_eq_norm_sq,hunit];norm_num
     have eq := (hc.inner ℝ hc).deriv
     rw [cp,deriv_const,real_inner_comm (c t) v] at eq
-    have h : ⟪v,c t⟫_ℝ=0 := by rw [real_inner_comm v (c t)];linarith
+    have h : ⟪v,c t⟫_ℝ=0 := by
+      calc ⟪v,c t⟫_ℝ = ⟪c t,v⟫_ℝ := real_inner_comm _ _
+           _ = 0 := by linarith
     dsimp [z,NormedSpace.normalize];rw [real_inner_smul_left,h,mul_zero]
   have de : fderiv ℝ F (c t) v=‖v‖*d := by
     conv_lhs => arg 2; rw [←vz]
@@ -78,7 +80,10 @@ theorem physical_speed (F : E→ℝ) (ε : ℝ) (c : ℝ→E) (t : ℝ) (v : E)
         ‖v‖ • (Real.exp (ε*F (c t)) • (z+(ε*d) • c t)) := by
     rw [smul_add,smul_add,smul_smul,smul_smul,smul_smul]
     congr 1
-    · rw [mul_comm,←smul_smul,vz]
+    · calc
+        Real.exp (ε*F (c t)) • v = Real.exp (ε*F (c t)) • (‖v‖ • z) :=
+          congrArg (fun w : E ↦ Real.exp (ε*F (c t)) • w) vz.symm
+        _ = _ := by simp only [smul_smul,mul_comm]
     · congr 1;ring
   rw [eq,gauge_smul_pos _ _ vn _,gauge_radial_differential F (c t) z (hunit t) z1 zper d ε]
 
