@@ -15,3 +15,9 @@ Invariant under linear maps and under K <-> K°.
 ## Values
 Ball / cube ratio: n=2: 0.8225, 3: 0.6580, 4: 0.5218, 5: 0.4123, 10: 0.1247, 20: 0.0112 (`table.py`). l_p balls: ratio < 1 for 1<p<∞, minimum at p=2, for n = 2,3,4,5,8,12,20.
 n=3 (cube 10.667): hexagonal prism and bipyramid 9.6, octagonal prism 9.391, cuboctahedron / rhombic dodecahedron 8.533, icosahedron / dodecahedron 8.095, ball 7.018. Random search and hill climbing on symmetric polytopes with up to 20 vertices never exceed 10.667 (`n3.py`).
+
+## Structure found so far (numerical unless said otherwise)
+- t_k = k!(n-k)! <W_k(K),W_k(K°)> with W_k = ∫_K Λ^k H; t is multiplicative as a polynomial under x and l1-sums; |K^♦| = n!/(2n)! Σ C(n,k) t_k. This would give the conjecture for products/l1-sums of planar bodies from the two planar inequalities det M <= 16 and 2P + det M <= 32 (both hold numerically). Being written up.
+- Unconditional n=3: numerically |K^♦| <= mean over i of |((K∩e_i^⊥) x I)^♦|, with equality for more than Hanner polytopes. Would settle unconditional n=3. For one fixed coordinate i this is FALSE (ratio 1.074). Not proved.
+- n=3: numerically tr(A A°) + βP is maximal at Hanner polytopes for β <= 7; false for β >= 8.
+- Convexity along vertex slides cannot work for n=3 in the planar form: the cube is a strict local maximum when one vertex pair moves.
