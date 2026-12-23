@@ -32,7 +32,7 @@ first failure only the upper Kesten product is needed (Proposition 32 (7.13)).
 No bound on any parameter separated from the critical value is requested. -/
 def UpperAtFirstFailure (ε:ℝ):Prop:=∃u G:ℝ,0<u ∧ 0<G ∧
   ∀p:Icc (0:ℝ) 1,p≠critical→|(p:ℝ)-(critical:ℝ)|≤u→
-    (∃n:ℕ,below ε p n) ∧ |(p:ℝ)-(critical:ℝ)|*(crossingLength ε p:ℝ)^2*
+    (∃n:ℕ,below ε p n) ∧ |(p:ℝ)-(critical:ℝ)| *(crossingLength ε p:ℝ)^2*
       weight critical alternatingFour 0 (crossingLength ε p)≤G
 
 theorem near_easy_from_square_failure (four:CriticalSingleHexLower) (rsw:HighMajorityRSW2)
@@ -52,7 +52,7 @@ theorem near_easy_from_square_failure (four:CriticalSingleHexLower) (rsw:HighMaj
   have rr:1≤referenceRadius p:=referenceRadius_ge_one p (fun z=>pc (Subtype.ext z))
   obtain ⟨ex,upper⟩:=prod p pc gap
   have failed:below ε p n:=by
-    simp only [n,crossingLength,dif_pos ex]
+    simp only [n,crossingLength,dite_eq_left ex]
     exact Nat.find_spec ex
   have np:0<(n:ℝ):=Nat.cast_pos.mpr failed.1
   refine ⟨n,failed.1,?_,?_⟩
@@ -76,7 +76,12 @@ theorem near_easy_from_square_failure (four:CriticalSingleHexLower) (rsw:HighMaj
            _ = ((G/a)^(4/3:ℝ)+1)*referenceRadius p:=by ring
            _ ≤ _:=mul_le_mul_of_nonneg_right (le_max_right _ _) (zero_le_one.trans rr)
     · have low:(n:ℝ)≤(N:ℝ):=by exact_mod_cast (lt_of_not_ge large).le
-      exact ((add_le_add_right low (1:ℝ)).trans (le_max_left _ _)).trans (le_mul_of_one_le_right kp.le rr)
+      have kk : (N:ℝ)+1≤k:=le_max_left _ _
+      have H : (n:ℝ)+1≤k*referenceRadius p := calc
+        (n:ℝ)+1≤(N:ℝ)+1 := by linarith only [low]
+        _≤k := kk
+        _≤_ := le_mul_of_one_le_right kp.le rr
+      exact H
   · have H:=aspect (minority p) n failed.1 failed.2
     rw [mul_comm (81:ℝ)]
     exact (le_div_iff₀ (by norm_num:(0:ℝ)<81)).mp H
