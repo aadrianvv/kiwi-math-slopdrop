@@ -1,5 +1,5 @@
 
-import KiwiLean.R404.TriangularReservoirGridRSWScale
+import KiwiLean.R404.Dec23PhysicalGridWindow
 import KiwiLean.R404.TriangularFixedCircuitLargeGridChoice
 
 /-! Plug literal RSW rectangles into the m-first fixed-circuit

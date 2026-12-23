@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23OpenBiasInterval
 import KiwiLean.R404.Dec23ReflectedCircuits
 
 import KiwiLean.R404.TriangularRectRSWMicro
@@ -18,9 +19,6 @@ open Set Real MeasureTheory
 open KiwiLean.R404.Triangular.Pivotal
 open scoped ENNReal Classical
 noncomputable section
-
-def betweenCritical (p : Set.Icc (0:ℝ) 1) : Set ℝ :=
-  Ioo (min (p:ℝ) (1/2)) (max (p:ℝ) (1/2))
 
 theorem exists_circuit_lower_of_armWindow {Λ K B A : ℝ} (Λ0 : 0≤Λ) (K1 : 1≤K)
     (B0 : 0<B) (_A0 : 0<A) :

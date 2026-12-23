@@ -1,6 +1,6 @@
 import KiwiLean.R404.TriangularPivotalUpperBasics
 import KiwiLean.R404.TriangularCylinderHarris
-import KiwiLean.R398.StripRSWUnconditional
+import KiwiLean.R398.WiredAttachment
 
 /-!
 # Controlling annular arms by point arms at the larger parameter

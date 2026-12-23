@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23BiasMeshProbability
 import KiwiLean.R404.TriangularPositiveProfile
 
 /-! Literal near-critical paths with arbitrary limiting parameter, and
@@ -9,15 +10,6 @@ open Set Filter Function
 open scoped Topology
 
 namespace KiwiLean.R404.Triangular
-
-def nearCriticalProbability (lam R : ℝ) : Set.Icc (0:ℝ) 1 :=
-  ⟨max 0 (min 1 (1/2+lam*R^(-(3/4:ℝ)))),
-   le_max_left ..,max_le zero_le_one (min_le_left _ _)⟩
-
-theorem nearCriticalProbability_eq {lam R : ℝ} (h : 1/2+lam*R^(-(3/4:ℝ)) ∈ Icc (0:ℝ) 1) :
-    (nearCriticalProbability lam R : ℝ) = 1/2+lam*R^(-(3/4:ℝ)) := by
-  show max 0 (min 1 (1/2+lam*R^(-(3/4:ℝ)))) = _
-  rw [min_eq_right h.2,max_eq_right h.1]
 
 def nearCriticalPath {lam : ℝ} (par : ℝ → ℝ) (h : Tendsto par atTop (𝓝 lam)) :
     NearCriticalSpatialPath lam where

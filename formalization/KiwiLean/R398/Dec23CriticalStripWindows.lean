@@ -131,7 +131,8 @@ private theorem small_strip_from_opened_box {n : ℕ} (hn : n < 32)
   have hx₁ : z.1 ≤ ((803*n:ℕ):ℤ) := hz.1.2
   have hy : z.2=0 := hz.2
   have hz' : z ∈ boxAround 0 26000 := by
-    apply mem_boxAround_zero.mpr
+    change siteRadius (z-0)≤26000
+    rw [sub_zero]
     change max z.1.natAbs z.2.natAbs ≤ 26000
     omega
   exact ⟨h hz',⟨⟨hx₀,by simpa using hx₁⟩,⟨hy.symm.le,by rw [hy]; positivity⟩⟩⟩

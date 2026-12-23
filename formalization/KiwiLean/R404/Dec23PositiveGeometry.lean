@@ -2,8 +2,8 @@ import KiwiLean.R404.Dec23PositiveClosedGeometry
 import KiwiLean.R404.Dec23PositiveBridgeGeometry
 import KiwiLean.R404.TriangularCanonicalLocalInputs
 import KiwiLean.R404.TriangularCanonicalClosedSides
-import KiwiLean.R404.TriangularOrdinarySafeWindow
-import KiwiLean.R404.TriangularFixedCircuitStripRSW
+import KiwiLean.R404.Dec23SimpleSafeWindow
+import KiwiLean.R404.Dec23FixedCircuitTrials
 import KiwiLean.R404.Dec23PerpendicularRecords
 import Mathlib.Tactic
 
@@ -105,7 +105,7 @@ theorem positiveRecordInputs_of_two_color_arms {b K M : ℝ} (hb : 0<b) (hK : 0�
     (lower : ∀ {l : ℕ} (p : Set.Icc (0:ℝ) 1), l₀≤l → |(p:ℝ)-1/2|*(l:ℝ)^(3/4:ℝ)≤1 →
       ∀ y : Site, ∀ L : ℕ, 0<L → L≤3*l → b*(L:ℝ)^(-armExponent)≤(siteLaw p).real (fullPlaneArm y L)) :
     PositiveRecordInputs := by
-  obtain ⟨δ,q,hδ,hq,_hδB,H⟩ := exists_stripWindow_scale (Λ:=1) (K:=M) (B:=1) (by norm_num) hM (by norm_num)
+  obtain ⟨δ,q,hδ,hq,_hδB,H⟩ := record_stripWindow_scale (Λ:=1) (K:=M) (B:=1) (by norm_num) hM (by norm_num)
   let q' := min q 1
   let J := max 100 ⌈44/δ⌉₊
   let lmin := max 80 (max l₀ ⌈2/δ⌉₊)

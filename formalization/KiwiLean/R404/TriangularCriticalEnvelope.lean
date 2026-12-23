@@ -1,4 +1,5 @@
 import KiwiLean.R404.TriangularArmGluing
+import KiwiLean.R404.Dec23CriticalWiredTrial
 
 /-!
 # Critical bounds needed to run the radial induction
@@ -25,8 +26,7 @@ structure CriticalEnvelope (M D : ℝ) : Prop where
 
 theorem criticalEnvelope_of_disk {c η : ℝ} (hc : 0 < c) (hη : 0 < η) (disk : DiskPrefactor c η) :
     ∃ M D : ℝ, CriticalEnvelope M D := by
-  obtain ⟨p,hp⟩ := critical_stripRSW
-  have circ := hp.attachment
+  obtain ⟨q,qp,circ⟩ := RecordCross.critical_wired_annular_circuits
   have lim := disk.limit hη
   obtain ⟨x,hx⟩ := eventually_atTop.mp
     ((lim.eventually (eventually_gt_nhds (half_lt_self hc))).and
@@ -35,9 +35,9 @@ theorem criticalEnvelope_of_disk {c η : ℝ} (hc : 0 < c) (hη : 0 < η) (disk 
   have d0 : 65536 ≤ d := le_max_right _ _
   have dp : 0 < d := by linarith
   have a : 0 ≤ armExponent := by norm_num [armExponent]
-  refine ⟨max (d^armExponent) (c+1),c/2*d^(-armExponent)*p^4,?_,?_,?_,?_⟩
+  refine ⟨max (d^armExponent) (c+1),c/2*d^(-armExponent)*q,?_,?_,?_,?_⟩
   · exact (Real.rpow_le_rpow (by norm_num) d0 a).trans (le_max_left _ _)
-  · exact mul_pos (mul_pos (half_pos hc) (Real.rpow_pos_of_pos dp _)) circ.pos
+  · exact mul_pos (mul_pos (half_pos hc) (Real.rpow_pos_of_pos dp _)) qp
   · intro u hu
     by_cases small : u ≤ d
     · have le : euclideanArmProb critical u ≤ 1 := measureReal_le_one
@@ -61,8 +61,8 @@ theorem criticalEnvelope_of_disk {c η : ℝ} (hc : 0 < c) (hη : 0 < η) (disk 
     refine le_trans ?_ (measureReal_mono (μ := siteLaw critical) contain)
     rw [mul_assoc,← Real.mul_rpow dp.le sp.le,Real.rpow_neg sd.le,← div_eq_mul_inv]
     exact (div_le_iff₀ (Real.rpow_pos_of_pos sd _)).2 (by rw [mul_comm];exact low)
-  rw [mul_right_comm _ (p^4)]
-  exact mul_le_mul point (circ.inner s (by omega)) (by positivity) measureReal_nonneg
+  rw [mul_right_comm _ (q)]
+  exact mul_le_mul point (circ s (by omega)) (by positivity) measureReal_nonneg
 
 theorem CriticalEnvelope.Mpos {M D : ℝ} (h : CriticalEnvelope M D) : 0 < M :=
   (Real.rpow_pos_of_pos (by norm_num : (0:ℝ)<65536) _).trans_le h.big
