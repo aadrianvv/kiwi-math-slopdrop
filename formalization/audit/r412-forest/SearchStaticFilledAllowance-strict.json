@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticFilledAllowance",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticFilledAllowance.lean",
+  "source_sha256": "e3614b2ca1b609f2cfdf08688ce92820b14c2d4fc9c22a92e67979c70ba3c69e",
+  "object_sha256": "64de9829c9558600aed4cd5e3367bc3ed1b33b7cc01f05e3ec59e596a84349d3",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticFilledAllowance\te3614b2ca1b609f2cfdf08688ce92820b14c2d4fc9c22a92e67979c70ba3c69e\t64de9829c9558600aed4cd5e3367bc3ed1b33b7cc01f05e3ec59e596a84349d3\t2.832",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.fillWords_contents",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.fillWords_priced",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.fillWords_contents' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.fillWords_priced' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

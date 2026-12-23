@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticOriginalWords",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticOriginalWords.lean",
+  "source_sha256": "844a3501f2cade2638c1133d02e3b456592ca20ed8a9e5d313adac61bf33fd55",
+  "object_sha256": "3f8d15bc200e88bcdd863b17bdf7252b4df6205dd691c61fe233aa8ff3dabcd6",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticOriginalWords\t844a3501f2cade2638c1133d02e3b456592ca20ed8a9e5d313adac61bf33fd55\t3f8d15bc200e88bcdd863b17bdf7252b4df6205dd691c61fe233aa8ff3dabcd6\t2.624",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.actual_words",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.actual_words' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
