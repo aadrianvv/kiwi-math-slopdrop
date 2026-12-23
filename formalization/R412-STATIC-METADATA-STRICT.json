@@ -120,6 +120,27 @@
       "object_sha256": "57f043232888194d8ae5bf51737c2797c3b6d2a4440ff2d5b7fc34daf4b2e1c6",
       "log_sha256": "f2b6832245a2f09d64275ac1787347681be7db1c3dff2692956235506841f304",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_clock_base' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_clock_extra' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_strip_index' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAddressBudget",
+      "source_sha256": "93adc2e36506d0f1e1a9af32e5c8b3cb6437eb330b8615681127ec49a261868a",
+      "object_sha256": "f8d01f9b5c77c2a59160ef64678609265efb8aef5ab8cbd0597280f356b61a96",
+      "log_sha256": "45fec7c224340c680099799828d3ccd377a3729a18321f01700334f4b659e55f",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_addr_polynomial' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBank",
+      "source_sha256": "c61bd42670239bbb7e3b063e192ccd9c36e53286011ba81506b1e56a603d4dd0",
+      "object_sha256": "e3406506e09bcc957a479ce1e0e41c7f89c7b340e4dffdac6fd6c099d01fcf1f",
+      "log_sha256": "467a8d32d640167394fc86eee0c2f1ec7ccb5701e8ce332bc4afdce807503011",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bakeTreeDeck_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bakeTreeDeck_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.treeBankRead_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.baked_source' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.baked_ordinal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.all_tree_edge_fees' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadataMember_true' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadataPoint_true' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadataPoint_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoardBind",
+      "source_sha256": "4607d7cb2c665c3ae1c9bbb5b3c0f9741d03c8c0e2f2ae28fe6fc8445f560846",
+      "object_sha256": "ff3fdf491cb7679bddd9d331fbfb8d0d5bd76689d301a96393acacf4863fd726",
+      "log_sha256": "16a7374464f94dfce26d440cd319b180851b627305c3d159518ff2721d3cbd7c",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.boardReader_models' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.boardReader_fits' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
