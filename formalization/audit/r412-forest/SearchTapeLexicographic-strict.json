@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchTapeLexicographic",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeLexicographic.lean",
+  "source_sha256": "833a025dd5feca64f417f21cc041221065c65e662be9bfc255c6dc570170976e",
+  "object_sha256": "520df34f53ab22e07735d986cc81b187982a6cb59de3065e187cf794bfa6e3d9",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeLexicographic\t833a025dd5feca64f417f21cc041221065c65e662be9bfc255c6dc570170976e\t520df34f53ab22e07735d986cc81b187982a6cb59de3065e187cf794bfa6e3d9\t2.937",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.selectWords_read",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.selectWords_read' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
