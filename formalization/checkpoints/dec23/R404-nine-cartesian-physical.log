@@ -1,4 +1,4 @@
-Strict aggregate native Lean 4.30 source (paired with R404-nine-cartesian-physical.lean), -DwarningAsError=true --error=hasSorry --stdin -j1. Exit 0. No claim GPS's actual phase law discharged or ranked theorem complete.
+Strict aggregate native Lean v4.35.0 source (paired with R404-nine-cartesian-physical.lean), -DwarningAsError=true --error=hasSorry --stdin -j1. Exit 0. No claim GPS's actual phase law discharged or ranked theorem complete.
 'KiwiLean.R404.Triangular.Nolin.single_disk_subset_alternating_word' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
