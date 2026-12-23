@@ -46,11 +46,11 @@ theorem dead_card {c:Site}{T:ℕ}(v:Board c T)(Z:Finset (Board c T)){R:ℕ→ℕ
     · exact (neq l h).elim
     · exact e
     · exact (neq l h.symm).elim
-  exact_mod_cast Fintype.card_le_of_injective z inj
+  simpa only [Fintype.card_coe, B] using Fintype.card_le_of_injective z inj
 
 def gridEvidence (v:Site)(R:ℕ→ℕ)(N:ℕ)(B:Finset ℕ):Set Config:=
   {w|∀i j:ℕ,i≤j→j<N→Disjoint (Finset.Icc i j) B→
-     shellArms (if ∃h∈B,h<i then 4 else 2) w v (R i) (R (j+1)-1)}
+     shellArms (if (∃ h ∈ B, h < i) then 4 else 2) w v (R i) (R (j+1)-1)}
 
 theorem positive_pivot_scale_inventory {c:Site}{r T k N:ℕ}(v:Board c T)(R:ℕ→ℕ)
     (up:StrictMono R)(r0:3≤R 0)
@@ -63,12 +63,12 @@ theorem positive_pivot_scale_inventory {c:Site}{r T k N:ℕ}(v:Board c T)(R:ℕ�
   have sub:B⊆Finset.range N:=Finset.filter_subset _ _
   have small:B.card<k:=(dead_card v Z up.monotone N).trans_lt (by omega)
   refine mem_iUnion.mpr ⟨B,mem_iUnion.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr sub,small⟩,?_⟩⟩
-  intro i j ij jN clear
+  intro i j ij jN clean
   let a:=R i
   let b:=R (j+1)-1
   have a3:3≤a:=r0.trans (up.monotone (Nat.zero_le i))
   have startStop:a≤b:=by have h:=up (show i<j+1 by omega);dsimp only [a,b];omega
-  have bt:b+1≤R N:=by have h:=up.monotone (show j+1≤N by omega);dsimp only [b];omega
+  have bt:b+1≤R N:=by have pos:=r0.trans (up.monotone (Nat.zero_le (j+1)));have h:=up.monotone (show j+1≤N by omega);dsimp only [b];omega
   have project:boxAround v.val (b+1)⊆boxAround v.val (R N):=fun y hy=>(show latticeDist v.val y≤b+1 from hy).trans bt
   have safe:Disjoint (boxAround v.val b∩(boxAround v.val (a-1))ᶜ) (Subtype.val '' (Z:Set (Board c T))):=by
     apply disjoint_left.mpr
@@ -78,12 +78,12 @@ theorem positive_pivot_scale_inventory {c:Site}{r T k N:ℕ}(v:Board c T)(R:ℕ�
     have pos:0<R (j+1):=lt_of_lt_of_le (by omega:0<R 0) (up.monotone (Nat.zero_le _))
     obtain ⟨h,ih,hj,low,hi⟩:=finite_bracket R ij (by omega:R i≤latticeDist v.val u.val) (by omega:latticeDist v.val u.val<R (j+1))
     have dead:h∈B:=Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega),u,mem,low,hi⟩
-    exact Finset.disjoint_left.mp clear (Finset.mem_Icc.mpr ⟨ih,hj⟩) dead
-  by_cases earlier:∃h∈B,h<i
+    exact Finset.disjoint_left.mp clean (Finset.mem_Icc.mpr ⟨ih,hj⟩) dead
+  by_cases earlier : (∃ h ∈ B, h < i)
   · rw [ite_eq_left earlier]
     obtain ⟨h,dead,hi⟩:=earlier
     obtain ⟨u,mem,_,dh⟩:=(Finset.mem_filter.mp dead).2
-    have upper:=up.monotone (show h+1≤i by omega)
+    have upper:=up.monotone (show h+1≤ i by omega)
     have inner:latticeDist v.val u.val≤a-1:=by dsimp only [a];omega
     exact six_with_some_inner_cut v Z sz out flag.1 hit miss a3 startStop (project.trans room) (apart.mono_left project) safe ⟨u,mem,inner⟩
   · rw [ite_eq_right earlier]

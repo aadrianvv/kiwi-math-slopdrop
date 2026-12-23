@@ -12,16 +12,28 @@ open scoped ENNReal BigOperators Classical
 
 def nativePattern (U:Set Site)(E:Set Config):Set (U→Bool):={a|fillBits U a∈E}
 def siteCreates (E:Set Config)(x:Site)(b:Bool):Set Config:={w|update w x b∈E ∧ update w x (!b)∉E}
-def boardWeight (U:Set Site)(fin:U.Finite)(S:Set (U→Bool))(u:ℝ):ℝ:=
-  letI:Fintype U:=fin.fintype
+private def universalPoly {α : Type*} [Fintype α] (S : Set (α → Bool)) (u : ℝ) : ℝ :=
   eventWeight (colorWeight u) S
+
+private theorem universalSigned {α : Type*} [Fintype α] (S : Set (α → Bool)) (u : ℝ) :
+    HasDerivAt (universalPoly S)
+      (∑ i, (universalPoly (creates S i true) u - universalPoly (creates S i false) u)) u :=
+  hasDerivAt_eventWeight_signed S u
+
+private theorem universalReal {α : Type*} [Fintype α] (S : Set (α → Bool)) (p : Icc (0:ℝ) 1) :
+    universalPoly S p = (finiteColorLaw p).real S := (finiteColorLaw_real_as_weight p S).symm
+
+def boardWeight (U:Set Site)(fin:U.Finite)(S:Set (U→Bool))(u:ℝ):ℝ:=
+  letI : Fintype U := fin.fintype
+  universalPoly S u
 
 theorem boardWeight_eq (U:Set Site)(fin:U.Finite)(S:Set (U→Bool))(p:Icc (0:ℝ) 1):
     boardWeight U fin S p=(siteLaw p).real (readColors U ⁻¹' S):=by
-  letI:Fintype U:=fin.fintype
-  rw [←map_measureReal_apply (measurePreserving_readColors U p).measurable
+  let _ : Fintype U := fin.fintype
+  unfold boardWeight
+  rw [universalReal,← map_measureReal_apply (measurePreserving_readColors U p).measurable
     (Set.to_countable _).measurableSet,(measurePreserving_readColors U p).map_eq]
-  exact (finiteColorLaw_real_as_weight p S).symm
+  rfl
 
 theorem box_pattern_update (U:Set Site)(i:U)(b:Bool)(w:Config)(D:DecidableEq U):
     @Function.update U (fun _=>Bool) D (readColors U w) i b=readColors U (update w i.val b):=by
@@ -55,21 +67,22 @@ def physicalPositiveMass (U:Set Site)(fin:U.Finite)(E:Set Config)(p:Icc (0:ℝ) 
 
 theorem signed_board_russo {U:Set Site}(fin:U.Finite){E:Set Config}(reads:ReadsSites U E)(p:Icc (0:ℝ) 1):
     HasDerivAt (biasProfile U fin E) (physicalSignedMass U fin E p) (p:ℝ):=by
-  letI:Fintype U:=fin.fintype
-  have H:=hasDerivAt_eventWeight_signed (nativePattern U E) (p:ℝ)
+  let _ : Fintype U := fin.fintype
+  have H := universalSigned (nativePattern U E) (p:ℝ)
   convert H using 1
   · rfl
-  · apply Finset.sum_congr rfl
-    intro x _
-    have expand(b:Bool):eventWeight (colorWeight (p:ℝ)) (creates (nativePattern U E) x b)=
-       (siteLaw p).real (siteCreates E x.val b):=by
-      change boardWeight U fin _ p=_
-      rw [boardWeight_eq,board_creates_exact reads]
-    rw [expand true,expand false]
+  unfold physicalSignedMass
+  apply Finset.sum_congr rfl
+  intro x _
+  have expand(b:Bool): (siteLaw p).real (siteCreates E x.val b) =
+      universalPoly (creates (nativePattern U E) x b) (p:ℝ) := by
+    rw [←board_creates_exact reads,←boardWeight_eq U fin]
+    rfl
+  rw [expand true,expand false]
 
 theorem signed_le_positive (U:Set Site)(fin:U.Finite)(E:Set Config)(p:Icc (0:ℝ) 1):
     physicalSignedMass U fin E p≤physicalPositiveMass U fin E p:=by
-  letI:Fintype U:=fin.fintype
+  let _ : Fintype U := fin.fintype
   exact Finset.sum_le_sum (fun x _=>sub_le_self _ measureReal_nonneg)
 
 theorem ordinary_growth_bound {U:Set Site}(fin:U.Finite){E:Set Config}(reads:ReadsSites U E)
@@ -80,8 +93,8 @@ theorem ordinary_growth_bound {U:Set Site}(fin:U.Finite){E:Set Config}(reads:Rea
   · have eq:p=q:=Subtype.ext same
     subst q;simp
   have diff:Differentiable ℝ (biasProfile U fin E):=by
-    letI:Fintype U:=fin.fintype
-    exact fun u=>(hasDerivAt_eventWeight_signed (nativePattern U E) u).differentiableAt
+    let _ : Fintype U := fin.fintype
+    exact fun u=>(universalSigned (nativePattern U E) u).differentiableAt
   obtain ⟨v,hv,slope⟩:=exists_deriv_eq_slope (biasProfile U fin E) strict diff.continuous.continuousOn diff.differentiableOn
   let u:Icc (0:ℝ) 1:=⟨v,⟨p.property.1.trans hv.1.le,hv.2.le.trans q.property.2⟩⟩
   have signed:deriv (biasProfile U fin E) v≤C:=((signed_board_russo fin reads u).deriv.le.trans (signed_le_positive U fin E u)).trans (cap u hv)
