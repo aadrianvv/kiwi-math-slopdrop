@@ -13,7 +13,7 @@ namespace KiwiLean.R404.Triangular.GPSPlane
 open GPSMarks GPSLocal GPSCutoff GPSNetwork.Overlap
 
 def protectedFailure (W:Finset Site) (D:Set Site) (t:ℕ) (x y:Config):Prop:=
-  ∃n:ℕ,∃i:Fin n,∃A:Fin n→Set Site,
+  ∃n:ℕ,∃_i:Fin n,∃A:Fin n→Set Site,
     (∀k,∃a∈A k,∃b∈A k,2*(t+1)<latticeDist a b) ∧
     (∀k,∀a∈A k,∀b∈A k,Walk ((openSites x∩openSites y)∩D) a b) ∧
     common (openSites y∩(W:Set Site)) A ∧ ¬common (openSites x∩D) A
@@ -31,8 +31,11 @@ theorem single_terminal_window_bill (W:Finset Site) (D:Set Site) (t:ℕ) (ht:2�
     markLaw.real (terminalAlarm W D t T rate hr keep)≤q.val*∑i:W,((siteLaw half).prod (siteLaw q)).real (angularRisk i t keep):=by
   let q:=activatedBias rate T hr hT
   let J (i:W):={p:Config×Config|p.2 i=true}∩angularRisk i t keep
-  have mJ (i:W):MeasurableSet (J i):=
-    (((measurable_pi_apply i.val).comp measurable_snd) (measurableSet_singleton true)).inter (meas_angularRisk _ _ meas)
+  have mJ (i:W):MeasurableSet (J i):=by
+    have k:MeasurableSet {p:Config×Config|p.2 i.val=true}:=by
+      change MeasurableSet ((fun p:Config×Config=>p.2 i.val) ⁻¹' ({true}:Set Bool))
+      exact ((measurable_pi_apply i.val).comp measurable_snd) (measurableSet_singleton true)
+    exact k.inter (meas_angularRisk i.val t meas)
   have covers:terminalAlarm W D t T rate hr keep⊆markFrame q ⁻¹' ⋃i,J i:=by
     rintro m ⟨s,hs,alarm⟩
     let P:=markFrame q m

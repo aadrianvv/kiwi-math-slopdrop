@@ -20,7 +20,9 @@ theorem dyadic_pair_bill (p q:Bias) {i z:Site} {n j:ℕ} (lo:2^n≤latticeDist i
     (room:n+2<j):((siteLaw p).prod (siteLaw q)).real (pairFired i z (2^j))≤pairFee p q j n:=by
   have ne:i≠z:=by rintro rfl;rw [latticeDist_self] at lo;have:=Nat.one_le_pow n 2 (by decide);omega
   unfold pairFee;split_ifs with h
-  · have eq:2^n=8*2^(n-3):=by conv_lhs=>rw [show n=(n-3)+3 by omega,pow_add];omega
+  · have eq:(2:ℕ)^n=8*2^(n-3):=by
+      calc _ = 2^((n-3)+3):=congrArg (fun k:ℕ=>(2:ℕ)^k) (by omega)
+           _ = _ := by rw [pow_add];omega
     have d:4*2^n=2^(n+2):=by rw [pow_add];omega
     rw [←d];apply pair_fire_cost p q ne (Nat.one_le_pow _ _ (by decide)) _ lo hi
     · have:=Nat.one_le_pow (n-3) 2 (by decide);omega
@@ -50,7 +52,7 @@ theorem close_count (S:Finset Site) (p q:Bias) (k K j:ℕ) (bound:k<2^(K+1)) (ro
     have loc:=idx_control z
     have eq:latticeDist x.val (x.val+z.val)=latticeDist 0 z.val:=by simpa only [add_zero] using latticeDist_add_left x.val 0 z.val
     have H:idx z<K+1:=Nat.log_lt_of_lt_pow (by have a:=loc.1;have:=Nat.one_le_pow (idx z) 2 (by decide);omega)
-      ((show latticeDist 0 z≤k from ((finite_band 0 k).mem_toFinset.mp z.prop).1).trans_lt bound)
+      ((show latticeDist 0 z≤k from ((finite_band 0 0 k).mem_toFinset.mp z.prop).1).trans_lt bound)
     exact dyadic_pair_bill p q (eq.symm ▸ loc.1) (eq.symm ▸ loc.2) (by omega)
   have cost(x:S):μ.real (⋃z:W,E x z)≤∑n∈range (K+1),25*4^n*pairFee p q j n:=
     ((measureReal_iUnion_fintype_le _).trans (Finset.sum_le_sum (fun z _=>point x z))).trans

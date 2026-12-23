@@ -27,7 +27,7 @@ theorem fiber_harris {Y:Type*} [MeasurableSpace Y] (p:Bias) (ν:Measure Y) [IsPr
     (rsw:∀k:Fin N,β≤(siteLaw p).real (openSurroundingCircuit c (annularTrialScale s k))):
     ((siteLaw p).prod ν).real (A∩Prod.fst ⁻¹' (anyAnnularTrial c s N)ᶜ)≤
       ((siteLaw p).prod ν).real A*(1-β)^N:=by
-  let B:=Prod.fst ⁻¹' (anyAnnularTrial c s N)ᶜ :Set (Config×Y)
+  let B:Set (Config×Y):=Prod.fst ⁻¹' (anyAnnularTrial c s N)ᶜ
   have mb:MeasurableSet B:=measurable_fst (((readsColors_anyAnnularTrial _ _ _).measurableSet (finite_allTrialBits _ _ _)).compl)
   let g:=fun y:Y=>(siteLaw p).real ((fun w=>(w,y)) ⁻¹' A)
   have mg:Measurable g:=(measurable_measure_prodMk_right mA).ennreal_toReal
@@ -46,7 +46,7 @@ theorem relative_positive_anchor {r t:ℝ} (hr:0≤r) (ht:0≤t)
       (siteLaw (biasAt r hr t)).real E*(1-β)^N:=by
   let q:=activatedBias r t hr ht
   let add:=fun v:Config×Marks=>fun i=>v.1 i || configuration q v.2 i
-  have ma:Measurable add:=Measurable.of_eval (fun i=>(measurable_of_discrete (f:=fun a:Bool×Bool=>a.1 || a.2)).comp
+  have ma:Measurable add:=Measurable.of_eval (fun i=>(measurable_of_countable (fun a:Bool×Bool=>a.1 || a.2)).comp
       (((measurable_pi_apply i).comp measurable_fst).prodMk (((measurable_threshold q).comp (measurable_pi_apply i)).comp measurable_snd)))
   let A:=add ⁻¹' E
   have mA:MeasurableSet A:=ma (loc.measurableSet sf)
@@ -60,8 +60,8 @@ theorem relative_positive_anchor {r t:ℝ} (hr:0≤r) (ht:0≤t)
   have H:=fiber_harris half markLaw A mA S sf
     (fun u _ _ h=>loc (fun i hi=>congrArg (fun b=>b || configuration q u i) (h hi)))
     (fun u _ _ he hh=>mono he (fun i hi=>by
-       change _ || configuration q u i=true at hi ⊢
-       exact Bool.or_eq_true_iff.mpr ((Bool.or_eq_true_iff.mp hi).imp (hh i) id)))
+       change (_ || configuration q u i)=true at hi ⊢
+       simp only [Bool.or_eq_true] at hi ⊢;exact hi.imp (hh i) id))
     c s N sp β1 rsw
   rw [B] at H
   have me:MeasurableSet (anyAnnularTrial c s N):=(readsColors_anyAnnularTrial _ _ _).measurableSet (finite_allTrialBits _ _ _)

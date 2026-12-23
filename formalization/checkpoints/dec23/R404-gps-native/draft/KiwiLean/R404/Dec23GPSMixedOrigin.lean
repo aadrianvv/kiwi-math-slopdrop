@@ -28,6 +28,7 @@ theorem finite_origin_half_power (q:Bias) (fee:finiteFee half q) {A:ℝ} (A1:1�
   let W:=mixedWeight 2 alpha half q 0 j
   let X:=normRow 2 alpha half q
   have n0 (v u:ℕ):0≤X v u:=zero_le_one.trans (le_max_left _ _)
+  have q0:0≤q.val:=q.property.1
   have W0 (n:ℕ):0≤W n:=by
     change 0≤q.val*(alpha^0/(2:ℝ)^j)*alpha^8*(2/(alpha*alpha))^n*X 0 (n-3)*X 0 (n-3)*X (n+2) j
     exact mul_nonneg (mul_nonneg (mul_nonneg (by positivity) (n0 _ _)) (n0 _ _)) (n0 _ _)

@@ -19,7 +19,7 @@ theorem finite_frame_price (W:Finset Site) (q:Bias) (keep:Config→Set Site) (k 
   have a0:0≤A:=(nonneg_of_mul_nonneg_left ((Nat.cast_nonneg _).trans sites) (sq_pos_of_pos rp))
   have L0:0≤L:=(mul_nonneg q.property.1 (Real.rpow_nonneg rp.le _)).trans clock
   have pre:(∑z:W,((siteLaw half).prod (siteLaw q)).real (angularRisk z t keep))≤W.card*v:=by
-    apply (Finset.sum_le_sum (s:=Finset.univ) (fun z _=>origin_domination (i:=z.val) q (includes z z.prop))).trans_eq
+    apply (Finset.sum_le_sum (s:=Finset.univ) (fun (z:W) _=>origin_domination (i:=z.val) q (includes z z.prop))).trans_eq
     simp [v]
   have H: q.val*((W.card:ℝ)*v)≤q.val*((A*R^2)*v):=
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right sites v0) q.property.1

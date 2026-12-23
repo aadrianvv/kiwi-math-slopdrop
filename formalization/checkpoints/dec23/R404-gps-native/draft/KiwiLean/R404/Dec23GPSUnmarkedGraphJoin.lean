@@ -17,6 +17,7 @@ variable {A B X:Type*} [MetricSpace A] [MetricSpace B] [MetricSpace X]
   [MeasurableSpace B] [BorelSpace B] [SecondCountableTopology B]
   [MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X]
 
+omit [MetricSpace A] [MetricSpace X] [BorelSpace A] [SecondCountableTopology A] [BorelSpace X] [SecondCountableTopology X] in
 theorem only_graph_join (Q:ProbabilityMeasure (A×B)) (m:ProbabilityMeasure A)
     (read:A→X) (mr:Measurable read) (f:X→B) (mf:Measurable f)
     (first:Q.map Prod.fst=m)

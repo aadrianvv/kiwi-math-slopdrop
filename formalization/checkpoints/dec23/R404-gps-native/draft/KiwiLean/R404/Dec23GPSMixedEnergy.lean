@@ -27,6 +27,7 @@ theorem mixed_recurrence (event:ℕ→ℕ→Set Config)
   have x0 (b f:ℕ):0≤X b f:=zero_le_one.trans (le_max_left _ _)
   have g0:0≤rowGamma c d i:=by change 0≤4*c/(u*d);positivity
   have term0 (n:ℕ):0≤terms n:=mul_nonneg (mul_nonneg (mul_nonneg (pow_nonneg g0 _) (x0 _ _)) (x0 _ _)) (x0 _ _)
+  have q0:0≤q.val:=q.property.1
   have w0 (n:ℕ):0≤mixedWeight c d p q i j n:=by
     change 0≤q.val*(u^i/c^j)*d^8*(c/(u*d))^n*X 0 (n-3)*X i (n-3)*X (n+2) j
     exact mul_nonneg (mul_nonneg (mul_nonneg (by positivity) (x0 _ _)) (x0 _ _)) (x0 _ _)
@@ -45,7 +46,7 @@ theorem mixed_recurrence (event:ℕ→ℕ→Set Config)
   change max 1 (u^j/u^i*((siteLaw p).prod (siteLaw q)).real (armZone 0 (2^i) (2^j)))≤A+A*q.val*(u/c)^j*(∑n∈Ico i j,terms n)
   refine max_le (by linarith only [A0,mul_nonneg (zero_le_one.trans A0) qs]) ?_
   have eq:u^j/u^i*(A*(u^i/u^j)+(25*d^8*q.val*(u^i/c^j))*(∑n∈Ico i j,terms n))=
-      A+(25*d^8)*(q.val*(u/c)^j*(∑n∈Ico i j,terms n)):=by rw [div_pow];field_simp <;> ring
+      A+(25*d^8)*(q.val*(u/c)^j*(∑n∈Ico i j,terms n)):=by rw [div_pow];field_simp
   apply (h.trans_eq eq).trans
   linarith only [mul_le_mul_of_nonneg_right coef qs]
 

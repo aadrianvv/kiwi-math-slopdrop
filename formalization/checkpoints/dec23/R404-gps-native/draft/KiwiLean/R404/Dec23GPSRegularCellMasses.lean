@@ -14,14 +14,14 @@ variable {Z Ω:Type*} [MetricSpace Z] [MeasurableSpace Z] [BorelSpace Z] [Nonemp
 def strip (f:Z→ℝ) (d t:ℝ) (i:ℤ):Set Z:=f ⁻¹' Ico (t+d*(i:ℝ)) (t+d*((i+1:ℤ):ℝ))
 def rectCell (f g:Z→ℝ) (d t:ℝ) (i:ℤ×ℤ):Set Z:=strip f d t i.1∩strip g d t i.2
 
-omit [MeasurableSpace Z] [BorelSpace Z] [Nonempty Z] in
+omit [MetricSpace Z] [MeasurableSpace Z] [BorelSpace Z] [Nonempty Z] in
 theorem in_strip (f:Z→ℝ) {d:ℝ} (pos:0<d) (t:ℝ) (i:ℤ) (z:Z):
     z∈strip f d t i ↔ ⌊(f z-t)/d⌋=i:=by
   change (_≤_ ∧ _<_) ↔ _
   rw [Int.floor_eq_iff,le_div_iff₀ pos,div_lt_iff₀ pos,Int.cast_add,Int.cast_one]
   constructor <;> rintro ⟨a,b⟩ <;> constructor <;> linarith only [a,b]
 
-omit [Nonempty Z] in
+omit [Nonempty Z] [BorelSpace Z] in
 theorem null_strip {m:Measure Z} {f:Z→ℝ} (cf:Continuous f) {d:ℝ} (pos:0<d) (t:ℝ)
     (null:∀k:ℤ,m {z|f z-d*(k:ℝ)=t}=0) (k:ℤ):m (frontier (strip f d t k))=0:=by
   let L:=fun i:ℤ=>{z|f z-d*(i:ℝ)=t}
