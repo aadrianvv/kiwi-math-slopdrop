@@ -184,6 +184,13 @@ def assemble(W,cs,rnd,name,cand,samples=500):
         for k in cand:
             u=sub(k,x)
             if W.free(Poly(list(itertools.product(*[(c-eps,c+eps) for c in u])),basis(n))) and inside(W,u): ok=True;break
+        if not ok:                               # large |x|: any deep u in U with u+x outside U is a witness
+            lo,hi=W.lo.min(0),W.hi.max(0)
+            for _ in range(400):
+                u=tuple(F(int(1000*rnd.uniform(a,b)),1000) for a,b in zip(lo,hi))
+                if not inside(W,u) or not W.free(Poly(list(itertools.product(*[(c-eps,c+eps) for c in u])),basis(n))): continue
+                y=add(u,x)
+                if not inside(W,y) or not W.free(Poly([y],[])): ok=True; break
         killed+=ok
     print(f"  [{name}] directions {len(cs)}, dims k of D: {[c['k'] for c in cs]}, t={float(t):.2e}, box half-width={float(half):.2e}")
     print(f"     exact samples {samples}: in C {len(mem)}, members violating x.n_e<t: {viol}; members of polytope not in C {sum(l and not b for b,l in zip(M,lin))}")

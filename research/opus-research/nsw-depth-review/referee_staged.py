@@ -15,8 +15,10 @@ class Staged:
         s.len=N*np.exp(s.logell[d]-s.logell[:d+1])       # N measured in units ell_d (as only N/ell_j matters)
         s.lt=np.r_[-np.inf,0,np.cumsum(s.len[1:])]       # log t_1..t_{d+2}
         s.leps=-s.len[0]
-    def F(s,lt,th):  # vectorised: lt (n,), th (n,d)
-        q=np.exp(np.minimum(s.lt[None,:]-lt[:,None],690))                                         # t_k/t
+    def rel(s,j):    # log t_k - log t_j as signed sums of stage lengths (no cancellation of huge numbers)
+        L=np.r_[0,s.len[1:]]; return np.array([-np.inf]+[0. if k==j else (L[j:k].sum() if k>j else -L[k:j].sum()) for k in range(1,s.d+2)])
+    def F(s,lt,th,D=None):  # vectorised: lt (n,), th (n,d); D = log t_k - lt if given
+        q=np.exp(np.minimum(s.lt[None,:]-lt[:,None] if D is None else np.repeat(D[None,:],len(th),0),690)); lt=np.zeros(len(th)) if D is not None else lt                                         # t_k/t
         best=np.full(len(lt),np.inf); K=len(s.lt)
         for k,l in itertools.combinations(range(K),2):
             for i in range(s.d):
@@ -36,15 +38,19 @@ def run(d,A,N):
     st=np.zeros(d+1); H=np.zeros(d+1); lR=s.lt[d]; viol=0.
     for j in range(d+1):
         L=ends[j+1]-ends[j]; c=[0,.25,.5,1,2,4,8,16,32,64,128]; c=[x for x in c if x<L/2]
-        pts=sorted({ends[j]+x for x in c}|{ends[j+1]-x for x in c}); g,w=np.polynomial.legendre.leggauss(4)
-        for a,b in zip(pts,pts[1:]):
-            for x,wx in zip(g,w):
-                lt=(a+b)/2+(b-a)/2*x; Fv=s.F(np.full(len(TH),lt),TH); fj=TH@s.f[j]
-                viol=max(viol,(fj-Fv).max(),(Fv-fj-math.exp(max(lt-s.lt[j+1],-700))*(d+1)*A).max())
-                m=np.exp(Fv-ref)*WT*wx*(b-a)/2; st[j]+=m.sum()
-                if lt>=lR: H[0]+=m.sum()
-                rr=(1+math.exp(min(lt-lR,700)))/(2*d)
-                for i in range(d): H[i+1]+=m[TH[:,i]>=rr].sum()
+        # points are (anchor slice, offset): stage 1 (j=0) anchored at t_2 on both sides (its start has no slice)
+        for side in (0,1):
+            for a,b in zip(c,c[1:]+[L/2]):
+                for x,wx in zip(*np.polynomial.legendre.leggauss(4)):
+                    off=(a+b)/2+(b-a)/2*x
+                    if side==0: R0=s.rel(j) if j>0 else s.rel(1)+L; D=R0-off          # start of stage + off
+                    else: D=s.rel(j+1)+off                                                 # end of stage - off
+                    Fv=s.F(None,TH,D); fj=TH@s.f[j]; dl=math.exp(max(-D[j+1],-700))
+                    viol=max(viol,(fj-Fv).max(),(Fv-fj-dl*(d+1)*A).max())
+                    m=np.exp(Fv-ref)*WT*wx*(b-a)/2; st[j]+=m.sum()
+                    if j==d: H[0]+=m.sum()
+                    rr=(1+math.exp(min(-D[d],700)))/(2*d)                                   # (1+t/t_{d+1})/(2d)
+                    for i in range(d): H[i+1]+=m[TH[:,i]>=rr].sum()
     T=st.sum(); print(f"d={d} A={A} N={N}: stages {np.round(st/T,4)} halfspaces {np.round(H/T,4)} max {H.max()/T:.4f} vs 1/(d+1)={1/(d+1):.4f}; violation of f_j<=F<=f_j+delta b: {viol:.1e}",flush=True)
 def convex(d,A,N,n=20000):
     s=Staged(d,A,N); lo,hi=s.leps,s.lt[-1]
