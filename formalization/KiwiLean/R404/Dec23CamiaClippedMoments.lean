@@ -16,19 +16,7 @@ def clippedSiteVolume (R K:ℝ) (ω:Config):ℝ:=truncatedVolume (euclideanCutof
 
 theorem whole_plane_integral_equals_moment {R:ℝ} (rp:0<R) (K:ℝ) (p:Icc (0:ℝ) 1) {m:ℕ} (mp:0<m):
     (∫y,wholePlaneJointStep p R K m y)=R^armExponent*∫ω,clippedSiteVolume R K ω^m ∂siteLaw p:=by
-  let L:=euclideanCutoffBoxScale K*R
-  have units:R^(armExponent*((m+1:ℕ):ℝ))*(R⁻¹)^(2*m)=R^armExponent/(R^volumeExponent)^m:=by
-    rw [inv_pow,←Real.rpow_natCast R (2*m),←Real.rpow_natCast (R^volumeExponent) m,
-      ←Real.rpow_mul rp.le,div_eq_mul_inv,←Real.rpow_neg rp.le,←Real.rpow_neg rp.le,←Real.rpow_add rp,←Real.rpow_add rp]
-    congr 1
-    push_cast
-    unfold armExponent volumeExponent
-    ring
-  unfold wholePlaneJointStep clippedSiteVolume
-  rw [integral_latticeTupleStep_eq rp]
-  simp_rw [div_pow,div_eq_mul_inv,integral_mul_const,integral_truncatedVolume_pow_eq_anchored_sum _ mp p,←mul_sum]
-  rw [←mul_assoc,mul_comm ((R⁻¹)^(2*m)),units]
-  ring
+  exact integral_volumeSpatialDensity_eq rp p (euclideanCutoffBoxScale K) mp
 
 private theorem grid_site_box {R:ℝ} (rp:0<R) (K:ℝ) (y:ℝ×ℝ):
     latticeFloorSite R y∈latticeBox (K*R) ↔ ‖roundedCoordinates R y‖≤K:=by

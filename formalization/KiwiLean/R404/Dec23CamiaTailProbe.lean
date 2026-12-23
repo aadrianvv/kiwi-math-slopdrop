@@ -56,7 +56,7 @@ theorem camia_tail_probe_band (h n:ℕ) (hp:0<h)(np:0<n) (ω:Config):
       have H:(n:ℝ)/(h:ℝ)≤(k:ℝ)-(n:ℝ):=by linarith only [b,Nat.le_ceil ((n:ℝ)/(h:ℝ))]
       have I:1≤(h:ℝ)*((k:ℝ)/(n:ℝ)-1):=by
         have J:=(div_le_iff₀ hh).mp H
-        have E:(h:ℝ)*((k:ℝ)/(n:ℝ)-1)=((k:ℝ)-(n:ℝ))*(h:ℝ)/(n:ℝ):=by field_simp [nn.ne'];ring
+        have E:(h:ℝ)*((k:ℝ)/(n:ℝ)-1)=((k:ℝ)-(n:ℝ))*(h:ℝ)/(n:ℝ):=by field_simp [nn.ne']
         rw [E,le_div_iff₀ nn,one_mul]
         exact J
       rw [tailProbe_one I,sub_self];exact Set.indicator_nonneg (fun _ _=>by norm_num) _
@@ -78,8 +78,8 @@ theorem integrated_probe_error {c:ℝ} (hc:0<c) (lim:Tendsto (fun r:ℝ=>r^armEx
   let A:=volumeCardinalInterval n L
   let μ:=siteLaw critical
   let f:=fun ω=>tailProbe h (scaledNativeCard n ω)
-  have mE:MeasurableSet E:= (measurable_clusterVolume measurableSet_Ici).inter (measurable_clusterVolume (measurableSet_singleton (⊤:ℕ∞)).compl)
-  have mA:MeasurableSet A:=(measurable_clusterVolume measurableSet_Ici).inter (measurable_clusterVolume measurableSet_Iio)
+  have mE:MeasurableSet E:= measurable_clusterVolume (Set.to_countable {x:ℕ∞|(n:ℕ∞)≤x ∧ x≠⊤}).measurableSet
+  have mA:MeasurableSet A:=measurable_clusterVolume (Set.to_countable {x:ℕ∞|(n:ℕ∞)≤x ∧ x<((n+L:ℕ):ℕ∞)}).measurableSet
   have int:Integrable f μ:=(integrable_const 1).mono' ((continuous_tailProbe h).measurable.comp (measurable_scaledNativeCard n)).aestronglyMeasurable
     (ae_of_all _ fun ω=>by rw [Real.norm_of_nonneg (tailProbe_bounds h _).1];exact (tailProbe_bounds h _).2)
   let e:=E.indicator fun _=>(1:ℝ)
@@ -97,11 +97,11 @@ theorem integrated_probe_error {c:ℝ} (hc:0<c) (lim:Tendsto (fun r:ℝ=>r^armEx
   have Lb:(L:ℝ)≤2*(n:ℝ)/(h:ℝ):=by
     have b:=(Nat.ceil_lt_add_one (by positivity:0≤(n:ℝ)/(h:ℝ))).le
     have ge:1≤(n:ℝ)/(h:ℝ):=(one_le_div hh).mpr (by exact_mod_cast nh)
-    dsimp only [L];linarith
+    dsimp only [L];rw [mul_div_assoc];linarith only [b,ge]
   calc _ ≤ (n:ℝ)^(5/91:ℝ)*μ.real A:=mul_le_mul_of_nonneg_left le.2 (Real.rpow_nonneg nn.le _)
        _ ≤ B*((L:ℝ)/(n:ℝ)):=H n le_rfl L
        _ ≤ B*((2*(n:ℝ)/(h:ℝ))/(n:ℝ)):=mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right Lb nn.le) hB
-       _ = _:=by field_simp [hh.ne',nn.ne'];ring
+       _ = _:=by field_simp [hh.ne',nn.ne']
 
 #print axioms integrated_probe_error
 end KiwiLean.R404.Triangular.RecordCross
