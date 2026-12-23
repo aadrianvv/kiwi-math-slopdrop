@@ -232,6 +232,20 @@
       "object_sha256": "e26d018ac0964044ff97aecf969e6a5033a2ef911d784d55279bf663f122d5b0",
       "log_sha256": "021d6db668136b83ed34d75c543705552020b38f7d8a7ffb864abc906b0b6b3c",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fetchTile_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fetchTile_at' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRailStore",
+      "source_sha256": "e4ad8f660cd11ef739c2c27b44129b717792e3b639bc5421a17708807afedc7d",
+      "object_sha256": "ac44ce8d3327d034681a53da575b34afbce7f4a54c1f9d117c775b30b0fedd6c",
+      "log_sha256": "a23a3bb479e1df59f4c2b429bfd85e7381f75a139c8302524c0eec0f41bdf1ae",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.frozenRad_actual' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.frozenSite_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.freezeAxis_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOrdinalDesk",
+      "source_sha256": "00b42e084e6274aef4a58c77cb96085040cc57ca6437f8fa620eeedea57d8e8d",
+      "object_sha256": "71f66a070dbce6f165e91840b89839b6b7d3c83bb7e1b01a0265efbae103036a",
+      "log_sha256": "1c45641013a28322c5fde4ffa8e4c0ef211dabec673a995598a10a709773903b",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.FinBook.both_roundtrips' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.FinBook.weights_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.FinBook.menu_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
