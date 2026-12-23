@@ -836,9 +836,9 @@ The [weighted-norm modules](S0689-SCOPE.md) define exact finitely supported inte
 
 The [complete finite-law development](R200-SCOPE.md) proves, for every `n ≥ 1`, that the infimum over all IID laws on permutation words satisfies `n^(1/3) ≤ F(n) ≤ 272 n^(1/3)`. It includes the exact three-permutation lower bound, an explicit restricted law for arbitrary `n`, prime selection, the `n = 1` case, and literal word-LCS/inverse-rank conversion. Run `./replays/check-r200.sh` for the strict cold replay and axiom audit.
 
-## S0282: progression-free thin sumsets (partial geometry)
+## S0282: progression-free thin sumsets (partial geometry and embedding)
 
-The [inner-product geometry lemmas](S0282-SCOPE.md) prove that a round sphere has no nonconstant three-term AP and derive the exact `2‖h‖² ≤ 4w` step bound for a three-term AP in a norm shell. The randomized construction, integer embedding, asymptotics, and weighted pair-mass limit remain open. Run `./replays/check-s0282.sh` for the strict cold replay and axiom audit.
+The [inner-product geometry and no-carry embedding modules](S0282-SCOPE.md) prove the sphere and shell progression obstructions, plus injectivity of the base-`8m+1` integer embedding on the full `[-4m,4m]^d` box and both directions of three-term equation transfer. The randomized construction, weighted same-cell selection, asymptotics, and weighted pair-mass limit remain open. Run `./replays/check-s0282.sh` for the strict two-module cold replay and axiom audit.
 
 ## S0512: fixed-prior coherent disagreement (partial dual algebra and finite law)
 

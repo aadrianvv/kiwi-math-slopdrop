@@ -2,7 +2,10 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 export PATH="$HOME/.elan/bin:$PATH"
 lake build Mathlib.Basic.Real.Basic Mathlib.Analysis.InnerProductSpace.Basic \
-  Mathlib.Tactic.Linarith
+  Mathlib.Tactic.Linarith Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.List.Indexes \
+  Mathlib.Data.List.OfFn Mathlib.Data.Fintype.BigOperators Mathlib.Algebra.BigOperators.Fin \
+  Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Algebra.BigOperators.Ring.Finset \
+  Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
 cold=$(mktemp -d)
 trap 'rm -rf "$cold"' EXIT
 old=$(lake env printenv LEAN_PATH)
@@ -14,6 +17,8 @@ for path in "${paths[@]}"; do
 done
 sha256sum -c replays/s0282-source.sha256
 mkdir -p "$cold/KiwiLean/S0282"
-lean -j1 -DwarningAsError=true --error=hasSorry \
-  -o "$cold/KiwiLean/S0282/Geometry.olean" KiwiLean/S0282/Geometry.lean
+for module in Geometry Embedding; do
+  lean -j1 -DwarningAsError=true --error=hasSorry \
+    -o "$cold/KiwiLean/S0282/$module.olean" "KiwiLean/S0282/$module.lean"
+done
 lean -j1 -DwarningAsError=true --error=hasSorry checks/S0282Audit.lean

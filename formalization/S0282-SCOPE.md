@@ -11,6 +11,8 @@ Status: 🟡 verified progression geometry, not a closure of the complete ranked
 
 The proofs use mathlib’s parallelogram law directly and make no finite-dimensional or coordinate assumptions.
 
+`KiwiLean/S0282/Embedding.lean` formalizes the deterministic no-carry integer conversion. For base `8m+1`, it defines `embed m x = ∑ j, x j * (8m+1)^j` and shifted natural digits `x j + 4m`. On the full box `|x j| ≤ 4m`, it proves the shifted-digit `ofDigits` formula, the digit bound `x j + 4m < 8m+1`, and injectivity of `embed` using `Nat.ofDigits_inj_of_len_eq`. It also proves additivity, compatibility with doubling, reflection of a three-term equation when both sides remain in the box, and preservation in the forward direction.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -19,8 +21,8 @@ From `formalization` run:
 ./replays/check-s0282.sh
 ```
 
-The script checks the source hash, compiles from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints both axiom reports.
+The script checks source hashes, compiles `Geometry.lean` and `Embedding.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints eleven axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The lattice-sphere construction, sign-symmetry variance estimate, random syndrome matrix and kernel condition, weighted same-cell selection, no-carry integer embedding, thin-sumset asymptotics, and weighted pair-mass limit are not formalized. In particular, these geometry lemmas do not construct the required sets `A` and `S`, prove their cardinalities, or establish any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
+The lattice-sphere construction, sign-symmetry variance estimate, random syndrome matrix and kernel condition, weighted same-cell selection, thin-sumset asymptotics, and weighted pair-mass limit are not formalized. The checked geometry and embedding lemmas do not themselves construct the required sets `A` and `S`, prove their cardinalities, or establish any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
