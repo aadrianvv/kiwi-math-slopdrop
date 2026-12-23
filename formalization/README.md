@@ -820,6 +820,10 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 
 [Matrix-norm infrastructure](S0256-SCOPE.md) proves the Euclidean-column Hadamard inequality, column and real-eigenvalue operator-norm bounds, and norm one for nonempty diagonal sign matrices. The sign-real radius, central determinant lower bound, global Hölder assembly, and sharpness family remain outside the checked scope. Run `./replays/check-s0256.sh` for the strict cold replay and axiom audit.
 
+## S0512: fixed-prior coherent disagreement (partial dual algebra)
+
+The [dual and optimizer identities](S0512-SCOPE.md) verify the feasibility denominator identity, the complete capped-case square formula, and equality of the dual bound with the three-pair disagreement probability. No general calibration or probability theorem is claimed yet. Run `./replays/check-s0512.sh` for the strict cold replay and axiom audit.
+
 ## S0605: jointly ergodic planar matching obstruction (partial)
 
 The [deterministic lattice obstruction](S0605-SCOPE.md) is verified for every blue subset of the candidate set: any assignment of blue partners to all red points forces two closed matched segments to intersect. The periodic residue counts, common Haar phase, and stationary jointly ergodic intensity-one point-process construction remain outside the checked scope. Run `./replays/check-s0605.sh` for the strict cold replay and axiom audit.
