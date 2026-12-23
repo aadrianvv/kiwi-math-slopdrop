@@ -1,0 +1,233 @@
+{
+  "compiler": "Lean 4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Materialized BFS and induced-ball ancestor preprocessing; literal scaled rows, oriented observable ruler and all rail sample sites. Partial only: we do not claim end-to-end fixed-host approximate embedding, uniform decoder, success probability or bit-time.",
+  "records": [
+    {
+      "source": "KiwiLean/R412/RecoveredClueTags.lean",
+      "sha256": "808b2f160a3c2d032ffca1cc8cfc8087b5b9580fae2978efcce5acacd9830818",
+      "object_sha256": "9a5a471725b4294c267cbec11c10fef03011721ca08234b5ec367da7bf98a7a5",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T01:34:25.465885+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.Recovery.readTag_exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Search.Recovery.readTag_probes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchRowGeometry.lean",
+      "sha256": "0b2f92add9f59218f901d11d35329294ca1025d66c5b71a95a0fcf92925b1d49",
+      "object_sha256": "a67353d6b1f4f5722e64e579839b5ef7d2958267c750adeb381035f32a7c039f",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T01:38:37.924212+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.Shape.colourFrom_probes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchRawBudget.lean",
+      "sha256": "35389486e8d1a1921e759109bbd4715c8db3cd71e1f8d51dad8880ad24a8195e",
+      "object_sha256": "b1db2524407a19d6a35e9d3eb4f8af783a7cb6ced5ee2f91bb1e95f2ec89820e",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T01:40:49.748625+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.Shape.radialAt_halfInteger": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Search.Shape.radial_table_cells": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/UsedHostNumbering.lean",
+      "sha256": "fece49eefb567f8bcbbe0a462ed967da825bc8ed69836fda12edd25294c70aec",
+      "object_sha256": "1bb3f7c13e3e0daf022d4c6ba1b001a3613ea2383163e717208a0bfd9027e72c",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T02:05:54.282678+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Whole.number": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Intrinsic.number": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchBFSWork.lean",
+      "sha256": "60f43e9f76804897d3bc6e40f5f163b416cf5832610cdf25b4eec10e494809c1",
+      "object_sha256": "3615c77f99e9ca4884acc335639aafeeed3bdf10a3f964efea4ef0ac7a19747e",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T01:57:03.569487+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.BFSWork.distance_value": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Search.BFSWork.distance_work": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchBFSTableWork.lean",
+      "sha256": "56fcec05732988a32f936bee041133999e4a1fef24a4ed1c4794489397bbec0b",
+      "object_sha256": "03a64c1e6146d3f624bd1352314e7b4a735fc987c75d28ed8a2f834f8dae5220",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T01:57:49.461726+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.BFSWork.complete_table": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchForestLabels.lean",
+      "sha256": "e5c1525e5f173d64389df76aa1ba30d3bab592a696d5fe0a736f16d38205c8bc",
+      "object_sha256": "80eb8e09891052c0d7051e9921f24a8c19d09493c3a73752c3bc438943c27657",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T02:02:21.790864+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.ForestRead.read_all": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Search.ForestRead.ancestor_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Search.ForestRead.ticket_cost": [
+          "propext",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Search.ForestRead.ticketSet_actual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchForestBank.lean",
+      "sha256": "61bb3027d7469caf7677979e26ad78e4ac09ee1d9b7c2ac8ff06379790a7be24",
+      "object_sha256": "7568f19ed06ce54086605ea6ae503219c55c652341fa3aa3ad1c0f16e1c4b14d",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T02:05:58.315442+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.ForestRead.bank_probes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Search.ForestRead.bank_ticket": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Search.ForestRead.testWork_exact": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchPhysicalRow.lean",
+      "sha256": "910d18c6dca8a95eaeb4cf3ede3802208c923e739d47f770f7ae4e14d7d3046e",
+      "object_sha256": "8a49990731396ce012e24a6a8d0a4af616dc468381ee310dc7ed7463c241b5bc",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T02:06:41.127166+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.scaled_emitted_geometry": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Search.Physical.table_exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Search.Physical.mask_exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Search.Physical.radial_exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Search.scaled_physical": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchTurnedRulers.lean",
+      "sha256": "75857a4a654962cf9ce56c67180c141bc5eea3d62a10a56c2824ffc9ccef7703",
+      "object_sha256": "49e4dc4d7a7fb73462d237e0441fcc94c9fbe5fd65d9f9ed409a964d47e2e365",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T02:08:38.662300+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.Physical.orientedRuler": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchCalibratedTrace.lean",
+      "sha256": "f585a19125258835c4ebf465724fd119655f494698d8ea5f5c1c0a14797d4e2d",
+      "object_sha256": "51ff4fa49d994e2e5ca538692028978696e9e230b1662c0d74012c64e36bfc9a",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T02:11:39.761598+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.Physical.observableSites": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Search.Physical.observableRails": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ]
+}
