@@ -127,6 +127,34 @@
       "object_sha256": "b7b0450bcdca0bad7fd4a982ac7f7099696c6aa23de110922d167103a0c6e616",
       "log_sha256": "aebbe0f486017487648ef7a8206f328ca6e96255f004b4531dea985a0e6ad31f",
       "audit": "'KiwiLean.R007.wing_independent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.wings_independent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.wing_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.geometric_exp_tail' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/DurfeeDominance",
+      "source_sha256": "864541bc14709f2524cb85ec62f813b885396ae6831189226e63fe2bb46a2189",
+      "object_sha256": "b4802909358e9fa9ff0bad041cb5a5eb3dbc23b8cb7b800ded10323610d7fae1",
+      "log_sha256": "c0128e7222e8df88e1ba017da870e94fd48069767b7b7878b3ef26b949b90a30",
+      "audit": "'KiwiLean.R007.pair_array_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.conjugate_array_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.graphic_cuts_in_arrays' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/SideConditioned",
+      "source_sha256": "4d5fcd0410f09fa3bef1f8c83cd4d6a8316a39c3cb4afd80d1e65e7fdd90942d",
+      "object_sha256": "5dabca88375d7cfeb25762bae44cb4b3bcdc9842dc35fd4930781f5914a921d4",
+      "log_sha256": "cfa3a84dc6f7cf6780618e9e35ab0eb28f5ea2286e66cbec3a066d45ed3142ff",
+      "audit": "'KiwiLean.R007.boltz_conditioned_side' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/NeighborSwitch",
+      "source_sha256": "aca0412ec48c704f7d384dfe90d6f4a7b05cc4d7f8aaae1a5c5e35c7c26df209",
+      "object_sha256": "880e730b27f3687bd0189ffca14245b6cc1aaa11a16d626ec30e89e2c7f8a8a3",
+      "log_sha256": "8ba6ee231c9d57673cad1930fa00871a933cbbc85b30417c93db312d36972886",
+      "audit": "'KiwiLean.R007.high_has_free' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.unit_degree_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/PrefixTransfers",
+      "source_sha256": "ab53ab1ac51b21da55806e595d791b5707acd410d4debe43a581d24391c54ace",
+      "object_sha256": "b5b3d7fb3f6f9a0a09c8eb6b664e76bca32975c474f14a3ad47123ff5393b2f8",
+      "log_sha256": "8541abeea0fb15988eebb997fd76a7c1c21a21535f21508075cdd69c0316e5e4",
+      "audit": "'KiwiLean.R007.prefix_move' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.deficit_move' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.raise_before_first_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
