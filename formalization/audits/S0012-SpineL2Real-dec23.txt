@@ -1,0 +1,5 @@
+Strict exit 0.
+source SHA256 07f35481b9ab8801447c8df3be9becd5cd045a4a7ac45a0ae7d5ade44e8d956d
+object SHA256 04050806b2c4805119a83c80afb2abdd522f69fcd6b2f284e0cf30270ed90208
+'KiwiLean.S0012.real_L2norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.actual_spine_L2_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]

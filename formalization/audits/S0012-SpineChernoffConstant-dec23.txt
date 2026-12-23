@@ -1,0 +1,5 @@
+Strict exit 0.
+source SHA256 ba552c9bc5d2939a74a057f5e076f8585b80e7a95f36fda03103ce3abb80c982
+object SHA256 5081031a0666ac8287f0ee10bed292fb745b0f0045caa3517c13b09023b65cb1
+'KiwiLean.S0012.k_geometric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.lower_tail_scalar_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]

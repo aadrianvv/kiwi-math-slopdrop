@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 cc94e166f6d1b476685ead458437a5fe1db9bb27530b373e17d0c0611613796b
+object SHA256 c82c3989bd1e414694c154520acb9309e9df68397da688ef2cfb9ca731fb7917
+'KiwiLean.S0012.spine_depth_L2_contract' depends on axioms: [propext, Classical.choice, Quot.sound]

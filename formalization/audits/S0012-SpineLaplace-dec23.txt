@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 14d26af4e0c747a26fccf205ad68e1b985865bd08d8752fd7015912ea7a5f8e6
+object SHA256 8ed8393dafd9ab1cd54e5c49c9e2efbb67b511523144637e0f17d806bb9514be
+'KiwiLean.S0012.positive_weight_laplace' depends on axioms: [propext, Classical.choice, Quot.sound]
