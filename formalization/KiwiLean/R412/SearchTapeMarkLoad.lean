@@ -5,7 +5,7 @@ import KiwiLean.R412.SearchFiniteQSum
 half-open window is intentional. Every signed mass test and every sum is
 performed on the tape, without an uncharged summation over label names. -/
 set_option autoImplicit false
-set_option maxHeartbeats 150000
+set_option maxHeartbeats 320000
 namespace KiwiLean.R412.BitWork
 open Threshold
 variable {I α : Type}
@@ -56,21 +56,23 @@ theorem activeWord_bounds (t : Fraction) (p : MarkRecord) (w : ℕ) (W:1≤w) (T
   unfold compareFee;omega
 
 def markLoad (t : Fraction) (rows : List (I×MarkRecord)) :=
-  sumValues (fun p=>activeWord t p.2) rows
+  sumValues (fun p:I×MarkRecord=>activeWord t p.2) rows
 
 theorem markLoad_read {rows : List (I×MarkRecord)} {D : Marking I ℚ} (H : MarkInputs rows D)
     (t : Fraction) (T:t.valid) :
     CertifiedTape (markLoad t rows).1 ∧ (markLoad t rows).1.read=D.load t.read := by
   classical
   let f (i:I) := if D.lo i<t.read ∧ t.read≤D.hi i then D.mass i else 0
-  have A (p) (hp:p∈rows) := activeWord_ok t p.2 T (H.records p hp).1
-  have L (p) (hp:p∈rows) : (activeWord t p.2).1.read=f p.1 := by
+  have A (p:I×MarkRecord) (hp:p∈rows) := activeWord_ok t p.2 T (H.records p hp).1
+  have L (p:I×MarkRecord) (hp:p∈rows) : (activeWord t p.2).1.read=f p.1 := by
     rw [(A p hp).2,(H.records p hp).2.1,(H.records p hp).2.2.1,(H.records p hp).2.2.2]
-  obtain ⟨V,Z⟩:=sumValues_valid (fun p=>activeWord t p.2) rows (fun p hp=>(A p hp).1)
+  obtain ⟨V,Z⟩:=sumValues_valid (fun p:I×MarkRecord=>activeWord t p.2) rows (fun p hp=>(A p hp).1)
   have e : rows.map (fun p=>(activeWord t p.2).1.read)=(rows.map Prod.fst).map f := by
     rw [List.map_map];apply List.map_congr_left;intro p hp;exact L p hp
   have s : (rows.map Prod.fst).toFinset=D.labels := by ext i;simpa using H.labels i
-  exact ⟨V,Z.trans ((congrArg List.sum e).trans ((orderedSum _ H.once f).trans (by rw [s];rfl)))⟩
+  have sums:=orderedSum (rows.map Prod.fst) H.once f
+  rw [s] at sums
+  exact ⟨V,Z.trans ((congrArg List.sum e).trans sums)⟩
 
 def sumVisit (L w k : ℕ) := (1+L*(k+3))+(2+L*(qUnit (sumCap L w)+3))+3
 
@@ -78,8 +80,8 @@ theorem markLoad_fee {rows : List (I×MarkRecord)} (t : Fraction) (w : ℕ) (W:1
     (T:t.valid ∧ t.width≤w) (P:∀p∈rows,p.2.ok ∧ p.2.fits w) :
     (markLoad t rows).1.width≤sumCap rows.length w ∧
     (markLoad t rows).2≤sumVisit rows.length w (2*compareFee w+4) := by
-  have H (p) (hp:p∈rows) := activeWord_bounds t p.2 w W T.2 (P p hp).2
-  exact (sumValues_spec (fun p=>activeWord t p.2) rows w _ (fun p hp=>
+  have H (p:I×MarkRecord) (hp:p∈rows) := activeWord_bounds t p.2 w W T.2 (P p hp).2
+  exact (sumValues_spec (fun p:I×MarkRecord=>activeWord t p.2) rows w (2*compareFee w+4) (fun p hp=>
     ⟨(activeWord_ok t p.2 T.1 (P p hp).1).1,H p hp⟩)).2
 
 #print axioms markLoad_read

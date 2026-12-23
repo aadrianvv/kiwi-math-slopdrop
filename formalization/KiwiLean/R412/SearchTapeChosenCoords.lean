@@ -34,7 +34,7 @@ theorem netNone_spec (Q:Bump.Exact.Strip X n) (B:Bump.Exact.Weights I X) (s ε K
     rw [(H i hi).2,(F i hi x).2,(F i hi Q.left).2]
   obtain ⟨_,Z⟩:=sumValues_valid (betaGap f x Q.left) sel (fun i hi=>(H i hi).1.1)
   have L : sel.map (fun i=>(betaGap f x Q.left i).1.read)=sel.map d :=
-    List.map_congr_left.mpr E
+    List.map_congr_left E
   let u:=sumValues (betaGap f x Q.left) sel
   obtain ⟨V,C⟩:=quotQ_read u.1 norm
   refine ⟨C,V.trans ?_⟩

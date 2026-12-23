@@ -31,7 +31,7 @@ theorem conclusion_read (col:List (Option (Cell X M)×SplitRows X M)) :
   by_cases ok:v.1=true
   · have Dv:metricOK D=true:=valid.symm.trans ok
     rw [Kit.conclude,ite_eq_left Dv,Kit.finish]
-    change mapGuard _ (if v.1 then _ else _).1=_
+    change mapGuard _ (if v.1 then _ else _ : Guarded (TapeStage X M)×ℕ).1=_
     rw [ite_eq_left ok];change mapGuard _ (a.1.map _)=((takeFirst D (Q.u h) Q.vertices hm u.2).map _).map some
     rw [←P]
     cases z:a.1 with
@@ -39,7 +39,7 @@ theorem conclusion_read (col:List (Option (Cell X M)×SplitRows X M)) :
     | some row=>exact congrArg (fun x=>some (some x)) (H.old_to_new col row)
   have Dv:¬metricOK D=true:=fun E=>ok (valid.trans E)
   rw [Kit.conclude,ite_eq_right Dv]
-  change mapGuard _ (if v.1 then _ else _).1=_
+  change mapGuard _ (if v.1 then _ else _ : Guarded (TapeStage X M)×ℕ).1=_
   rw [ite_eq_right ok];rfl
 
 theorem execute_read :
@@ -50,7 +50,8 @@ theorem execute_read :
   have T:a.1=Q.allow S h := by
     have v:=allowLayer_read Q S h (fun u=>H.xs ▸ H.all u) L.cells (L.cells_cover H.all)
       L.width L.small old L.profile L.path H.width H.small (fun u v=>⟨H.old u v,rfl⟩) H.profile H.path
-    exact H.xs ▸ v
+    change (allowLayer L.xs L.cells L.width L.small old L.profile L.path).1=Q.allow S h
+    rw [H.xs];exact v
   let p:=colourPages hm L.xs s.tree.root L.eq L.tag L.pages L.bySlot L.colours L.byMetric
   have P:p.1.map (fun c=>wireColours c s.tree.root L.item L.tag)=Q.colors hm S h u.1 := by
     have E (i x y) : (L.byMetric i x y).1.valid ∧ (L.byMetric i x y).1.read=(Q.atLevel S h).table i x y := by
@@ -62,13 +63,15 @@ theorem execute_read :
   by_cases ok:a.1=true
   · have yes:Q.allow S h=true:=T.symm.trans ok
     rw [Kit.guarded,ite_eq_left yes,←P]
-    unfold LiveStep.execute;change mapGuard _ (if a.1 then _ else _).1=_
-    rw [ite_eq_left ok];cases z:p.1 with
+    unfold LiveStep.execute;change mapGuard _ (if a.1 then _ else _ : Guarded (TapeStage X M)×ℕ).1=_
+    rw [ite_eq_left ok]
+    change mapGuard _ (match p.1 with | none=>(none,a.2+p.2+4) | some col=>((L.complete hm s h col).1,a.2+p.2+(L.complete hm s h col).2+4)).1=_
+    cases z:p.1 with
     | none=>rfl
     | some col=>exact H.conclusion_read col
   have bad:¬Q.allow S h=true:=fun e=>ok (T.trans e)
   rw [Kit.guarded,ite_eq_right bad]
-  unfold LiveStep.execute;change mapGuard _ (if a.1 then _ else _).1=_;rw [ite_eq_right ok];rfl
+  unfold LiveStep.execute;change mapGuard _ (if a.1 then _ else _ : Guarded (TapeStage X M)×ℕ).1=_;rw [ite_eq_right ok];rfl
 
 #print axioms conclusion_read
 #print axioms execute_read

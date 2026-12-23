@@ -6,7 +6,7 @@ partitions; the second section is terminal paint and the last section is
 the shared random-offset grid. No section is sampled on demand. -/
 set_option autoImplicit false
 set_option synthInstance.maxSize 2304
-set_option maxHeartbeats 150000
+set_option maxHeartbeats 210000
 namespace KiwiLean.R412.BitWork
 open Bump Bump.Exact Perturbation Perturbation.Exact Adaptive
 variable {X E:Type} {R M N m l w T t:ℕ}
@@ -77,7 +77,7 @@ theorem supplyCounts (xs:List X) (es:List E) (R M N l T t:ℕ):
     (slotNames xs es l M).length=slotAddressCount xs.length es.length l M := by
   simp only [clockNames,dealNames,batchKeys,paintNames,slotNames,clockAddressCount,paintAddressCount,slotAddressCount,
     List.length_product,List.length_cons,List.length_map,List.length_finRange]
-  exact ⟨by first | rfl | trivial | omega,by first | rfl | trivial,by first | rfl | trivial⟩
+  exact ⟨trivial,trivial,trivial⟩
 
 def supplyParseBill (v e R M N l w T t:ℕ):=
   let c:=clockAddressCount v R M N T;let p:=paintAddressCount v l M t;let g:=slotAddressCount v e l M

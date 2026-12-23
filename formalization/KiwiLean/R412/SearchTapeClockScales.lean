@@ -17,7 +17,7 @@ def fixedPower (p:CellExpr α):ℕ→CellExpr α
   | j+1=>fixedPower p j*p
 theorem fixedPower_mean (p:CellExpr α) (j:ℕ) (u:α→ℚ) : (fixedPower p j).mean u=(p.mean u)^j := by
   induction j with
-  | zero=>rfl
+  | zero=>change (1:ℚ)=(p.mean u)^0;rw [pow_zero]
   | succ j ih=>change (fixedPower p j).mean u*p.mean u=_;rw [ih,pow_succ]
 end CellExpr
 

@@ -1,6 +1,7 @@
 import KiwiLean.R412.SearchTapeClockStageJoin
 import KiwiLean.R412.SearchTapeClockHistory
 import KiwiLean.R412.SearchTapePatchBudget
+import KiwiLean.R412.SearchTapeOldLookup
 import KiwiLean.R412.SearchTapeLayerSquareCost
 
 /-! The cost of the actual construction of a fresh metric row is paid
@@ -44,7 +45,6 @@ structure LiveStep.Limits (L:LiveStep X I M t) (w k:ℕ):Prop where
   colours:∀a z e x,(L.colours a z e x).1.length≤M+5 ∧ (L.colours a z e x).2≤k
   fresh:∀z e x,(L.fresh z e x).1.length≤M+5 ∧ (L.fresh z e x).2≤k
 
-def oldLookup (n k:ℕ):=1+n*n*(2*k+6)
 def splicedFee (n pages M N k:ℕ):=tagBill (N+1) N n M k+storedColourFee n pages M k+oldLookup n k+2*k+6
 theorem LiveStep.patch_limits [Fintype X] [DecidableEq X] (L:LiveStep X I M t) (Q:Kit X I M N m) (hm:0<M)
     (s:TapeStage X M) (h:ℕ) (hn:h≤N) (u:Kit.Deal X M t) (H:L.Fields Q hm s h u) (w k:ℕ) (P:L.Limits w k)

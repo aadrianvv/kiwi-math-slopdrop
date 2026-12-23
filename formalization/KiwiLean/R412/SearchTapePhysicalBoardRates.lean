@@ -15,15 +15,6 @@ noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase
 open Adaptive Markers Stretch.Cone.Run Stretch Spread BitWork Bump.Exact ForestMeter BoardMeter
 variable {h k:ℕ} (a:PriceCase h k)
-def priceBox (s:ℕ):QueryCap:=⟨a.inputWidth s,a.faceToll⟩
-def boardBox (M s:ℕ):QueryCap:=
-  (((a.probeBox M s).join (a.signedBox s)).join (lamCap M (a.priceBox s))).join (a.priceBox s)
-def boardTableCash := (3*a.m^2+1)*(2*a.d+3)+4
-def dynamicBoardWidth (M s:ℕ):=boardWidth (Shape.boardShelf h) (a.boardBox M s).width
-def dynamicProfileCash (N M s:ℕ):=clippedBill N (a.boardTableCash+routeFee (Shape.boardShelf h)
-    (a.boardBox M s).width (a.boardBox M s).fee+3)
-def dynamicBlockCash (N M s:ℕ):=clippedBill N (blockBill a.m (Shape.boardShelf h) a.boardTableCash
-    (a.boardBox M s).width (a.boardBox M s).fee)
 variable {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E} (p:Placement H a.z.2.key) (scr:a.z.2.key.Script)
 local notation "S" => (a.currentImage p scr).1
 local notation "F" => (a.publishedFace p scr)

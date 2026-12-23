@@ -1,5 +1,6 @@
-import KiwiLean.R412.SearchTapeFeeInputs
-import KiwiLean.R412.SearchTapePhysicalPostGame
+import KiwiLean.R412.SearchTapeFeeRegisterNames
+import KiwiLean.R412.SearchTapeMetricSizePower
+import KiwiLean.R412.SearchTapeReportCapNames
 import KiwiLean.R412.SearchTapeReportGrowth
 import KiwiLean.R412.SearchTapeGrowthPaint
 
@@ -9,6 +10,7 @@ every record, including false candidates and arbitrarily selected coins. -/
 set_option autoImplicit false
 set_option synthInstance.maxSize 6144
 set_option maxHeartbeats 260000
+noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase
 open Adaptive BitWork FeeBounds ForestMeter BoardMeter ReportPrice
 variable {h k:ℕ}
@@ -83,14 +85,14 @@ theorem growReportPortals:QueryCap.Grows sz (fun a:A=>a.savedDist) ∧ QueryCap.
 theorem growPaintPortals:Grow (fun a:A=>a.levelReadFee) ∧ Grow (fun a:A=>a.sharedReadFee) ∧
     Grow (fun a:A=>a.colourKeyFee) ∧ Grow (fun a:A=>a.savedPaintFee):=by
   have M:=@growReg h k .M;have t:=@growReg h k .t;have l:=@growPaint h k;have w:=@growWindows h k
-  have A:=(@growPortalSeeds h k).2.2.2.1;have p:=@growPaintCells h k;have s:=@growSlotCells h k
+  have addr:=(@growPortalSeeds h k).2.2.2.1;have p:=@growPaintCells h k;have s:=@growSlotCells h k
   have P:Grow (fun a:A=>a.levelReadFee):=by
     change Growth sz _;dsimp only [levelReadFee,paintCompare]
     repeat' first | assumption | apply Growth.const | apply Growth.mul | apply Growth.add
   have S:Grow (fun a:A=>a.sharedReadFee):=by
     change Growth sz _;dsimp only [sharedReadFee,slotCompare]
     repeat' first | assumption | apply Growth.const | apply Growth.mul | apply Growth.add
-  let e:=((((@Growth.const A sz 2).mul M).add (Growth.const 2)).add A).add (Growth.const 3)
+  let e:=((((@Growth.const A sz 2).mul M).add (Growth.const 2)).add addr).add (Growth.const 3)
   have D:=(@growReportPortals h k).1
   exact ⟨P,S,e,((g_metricBill growM D.2 D.1).add (g_paintShelf growM l M t D.1 P D.2 e)).add (Growth.const 4)⟩
 #print axioms growReportPortals

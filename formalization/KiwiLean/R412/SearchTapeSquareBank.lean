@@ -20,6 +20,7 @@ theorem rawSequence_size {K:Type} {b:ℕ} (u:K→CoinField b) (ks:List K):
   | cons k ks ih=>simp only [rawSequence,List.flatMap_cons,List.length_append,List.length_ofFn,
       List.length_cons,Nat.succ_mul] at ih ⊢;rw [ih,Nat.add_comm]
 
+omit [DecidableEq X] [DecidableEq E] in
 theorem serializeSupply_size (xs:List X) (es:List E) (nx:xs.length=Fintype.card X) (ne:es.length=Fintype.card E)
     (u:RawSupply X E M N m l w T t):
     (serializeSupply xs es u).length=supplyBits (Fintype.card X) (Fintype.card E) M N m l w T t := by
@@ -39,6 +40,7 @@ private theorem fieldsMap_ext {K:Type} {b:ℕ} (u v:K→CoinField b) (ks:List K)
     · simpa using congrArg Prod.snd H.1
     exact ih H.2 hr
 
+omit [DecidableEq X] [Fintype E] [DecidableEq E] in
 theorem serializeSupply_inj (xs:List X) (es:List E) (xx:∀x,x∈xs) (ee:∀e,e∈es) :
     Function.Injective (serializeSupply (M:=M) (N:=N) (m:=m) (l:=l) (w:=w) (T:=T) (t:=t) xs es) := by
   intro u v h
@@ -68,7 +70,7 @@ noncomputable def flatCode (C:Routing.Code V H) (xs:List C.X) (es:List C.E) (Xal
 theorem flatCode_forward (C:Routing.Code V H) (xs:List C.X) (es:List C.E) (Xall:∀x,x∈xs) (Eall:∀e,e∈es)
     (nx:xs.length=Fintype.card C.X) (ne:es.length=Fintype.card C.E) (u:CodeFields C) :
     List.ofFn (flatCode C xs es Xall Eall nx ne u)=serializeSupply xs es u :=
-  indexBits_full _ _
+  indexBits_full (serializeSupply xs es u) (serializeSupply_size xs es nx ne u)
 
 #print axioms serializeSupply_inj
 #print axioms flatCode_forward

@@ -1,4 +1,7 @@
-import KiwiLean.R412.SearchTapePositiveRunner
+import KiwiLean.R412.SearchTapeInputPacket
+import KiwiLean.R412.SearchStaticSweepPage
+import KiwiLean.R412.SearchStaticSweepCounts
+import KiwiLean.R412.SearchMetadataExpectedPage
 import KiwiLean.R412.SearchTapeCodeSheet
 import KiwiLean.R412.SearchStaticClockExtraction
 /-! Bind the *same* positive page to all its stored-dimensional fields;
@@ -47,7 +50,7 @@ theorem expectedPacket (valid:placementBook H a.z.2.key=some p) (word:Word):
   apply P.receiveActual
   · exact K.rounds.trans (congrArg (outer C.m) K.cut)
   · exact K.width
-  · exact (a.pageDims p s).1
+  · exact (snapshot_columns a.rows a.o a.z a.w a.t a.base a.colour a.d a.caps p s a.hits).2.2
   · exact congrArg SweepSource.paint K.src
   · exact congrArg SweepSource.window K.src
   · exact K.inner

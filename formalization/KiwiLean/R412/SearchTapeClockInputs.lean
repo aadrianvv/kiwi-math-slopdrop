@@ -93,11 +93,12 @@ theorem ClockCart.Reads.card {p:ClockCart X I m} {v:TapeRow m} {Q:Kit X I M N m}
   rw [←H.xs,←List.toFinset_card_of_nodup H.once,show p.xs.toFinset=Finset.univ by ext; simp [H.cover],
     Finset.card_univ]
 
+omit [Fintype X] [DecidableEq X] in
 theorem ClockCart.Reads.flow {p:ClockCart X I m} {v:TapeRow m} {Q:Kit X I M N m} (H:p.Reads v Q) (h:ℕ)
     (hn:h≤N) (i:Form.ClockField):GoodRead (p.flow M h i) (Form.clockValue Q h i) := by
   let f:=p.ink M h;let value:=fun j=>(f j).1.read
   have good (j:PanelSlot):(f j).1.valid:=by
-    cases j <;>first|exact zeroTape_ok.2.1|exact (textNat_read M).1|exact H.bound.1|exact H.base.1|exact (H.scales h hn).1
+    cases j <;>first|exact zeroTape_ok.2.1|exact H.bound.1|exact H.base.1|exact (H.scales h hn).1
   let W:=((textNat M).1.width+p.bound.1.width+p.base.1.width+(p.scale h).1.width+1)
   let K:=((textNat M).2+p.bound.2+p.base.2+(p.scale h).2+2)
   have F (j:PanelSlot):(f j).1.valid ∧ (f j).1.read=value j ∧ (f j).1.width≤W ∧ (f j).2≤K :=by
@@ -134,7 +135,7 @@ theorem ClockCart.play_read (p:ClockCart X I m) (v:TapeRow m) (Q:Kit X I M N m) 
       Q.checked p.root hm d :=by
   apply clockHistory_view Q hm p.root p.eq (p.tag M) (p.slide hm sh v j) d (N+1) id
   intro h hn u s live i
-  exact ⟨rfl,rfl,H.fields hm sh ok j i s (clockHistory_canonical .. live) h (Nat.le_of_lt_succ hn) _ (U i) (V i)⟩
+  exact ⟨rfl,rfl,H.fields hm sh ok j i s (clockHistory_canonical hm p.root (p.slide hm sh v j) h u s live) h (Nat.le_of_lt_succ hn) _ (U i) (V i)⟩
 
 #print axioms ClockCart.Reads.fields
 #print axioms ClockCart.play_read

@@ -80,7 +80,7 @@ theorem bounded_correction (P : System (Fin r) m) (ps : List (Fin r×Inequality 
     (correctWords oracle tol step z f x).2≤1+f*(correctBill m r ps.length b A K+3) := by
   intro tol step oracle
   induction f generalizing j x with
-  | zero=>rfl
+  | zero=>simp [correctWords]
   | succ f ih=>
     let y:=correctStep oracle tol step z x
     obtain ⟨yc,yo,pos⟩:=bounded_inner_step P ps ok base all box hb K power H x z xo zo X (by omega) Z

@@ -22,7 +22,7 @@ theorem collectPages_true (f:α→Option β×ℕ) (l:List α) :
   induction l with
   | nil=>simp [collectPages]
   | cons j r ih=>
-    cases h:(f j).1 <;>simp [collectPages,h,Option.isSome_map,ih,List.forall_mem_cons]
+    cases h:(f j).1 <;>simp [collectPages,h,Option.isSome_map,ih]
 
 theorem collectPages_present (f:α→Option β×ℕ) (l:List α) (rows:List (α×β)) (h:(collectPages f l).1=some rows) :
     rows.map Prod.fst=l ∧ ∀p∈rows,(f p.1).1=some p.2 := by

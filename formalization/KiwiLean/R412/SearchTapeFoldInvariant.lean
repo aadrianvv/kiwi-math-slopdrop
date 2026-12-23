@@ -11,14 +11,13 @@ theorem forwardCells_invariant {γ δ:Type} (f:γ→ℕ→δ→Guarded γ×ℕ) 
   | zero=>have E:s=z:=Option.some.inj (Option.some.inj live);exact E ▸ start
   | succ k ih=>
     let rest:=fun i:Fin k=>w i.succ
-    let a:=forwardCells f s k rest
-    change (match a.1 with | none=>(none,a.2+2) | some none=>(some none,a.2+2)
-      | some (some p)=>((f p k (w 0)).1,a.2+(f p k (w 0)).2+4)).1=some (some z) at live
-    cases C:a.1 with
-    | none=>rw [C] at live;contradiction
+    cases C:(forwardCells f s k rest).1 with
+    | none=>simp [forwardCells,rest,C] at live
     | some u=>cases u with
-      | none=>rw [C] at live;contradiction
-      | some p=>rw [C] at live;exact step k p (ih rest p C) (w 0) z live
+      | none=>simp [forwardCells,rest,C] at live
+      | some p=>
+        apply step k p (ih rest p C) (w 0) z
+        simpa [forwardCells,rest,C] using live
 
 #print axioms forwardCells_invariant
 end KiwiLean.R412.BitWork

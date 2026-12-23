@@ -28,8 +28,8 @@ theorem keptCell_fee (rows:List (I×MarkRecord)) (grid:List Fraction) (a B x t:F
   have m:=(predWord_spec eq A.1 T.1 (fun z hz=>(G z hz).1)).1
   have pv : p.1.valid ∧ p.1.width≤w := (List.mem_cons.mp m).elim (fun h=>h ▸ A) (G _)
   have pc : p.2≤predCap grid.length w := predWord_work grid a t w A T.2 G
-  have uw : u.1.width≤w := lowQ_holds _ X.1 T.1 X.2 T.2
-  have zw : z.1.width≤w := lowQ_holds _ X.1 pv.1 X.2 pv.2
+  have uw : u.1.width≤w := lowQ_holds (fun v:Fraction=>v.width≤w) X.1 T.1 X.2 T.2
+  have zw : z.1.width≤w := lowQ_holds (fun v:Fraction=>v.width≤w) X.1 pv.1 X.2 pv.2
   have uc : u.2≤cmpCap w := (select_cost X.2 T.2).1
   have zc : z.2≤cmpCap w := (select_cost X.2 pv.2).1
   have rc : (minusQ u.1 z.1).2≤qUnit w := addQ_work u.1 (flipQ z.1) uw zw
@@ -57,9 +57,9 @@ theorem retainedWord_fee {rows:List (I×MarkRecord)} {D:Marking I ℚ} (H:MarkIn
   have E:=mesh_read H A.1 B'.1
   have ML (p) (hp:p∈l):p.fits w := by obtain ⟨z,hz,rfl⟩:=List.mem_map.mp hp;exact R z hz
   have Q:=mesh_fee l A.2 B'.2 ML
-  have L:l.length=rows.length:=List.length_map
+  have L:l.length=rows.length:=List.length_map _
   rw [L] at Q
-  have F (z) (hz:z∈g) : z.valid ∧ z.width≤w := mesh_holds rows a b _ B' (fun p hp=>by
+  have F (z) (hz:z∈g) : z.valid ∧ z.width≤w := mesh_holds rows a b (fun v:Fraction=>v.valid ∧ v.width≤w) B' (fun p hp=>by
     obtain ⟨U,V,_⟩:=(H.records p hp).1;obtain ⟨K,J,_⟩:=R p hp;exact ⟨⟨U,K⟩,V,J⟩) _ hz
   let f:=keptCell g a B rows x
   have M (t) (ht:t∈g) := keptCell_fee rows g a B x t w W A C X (F _ ht) F

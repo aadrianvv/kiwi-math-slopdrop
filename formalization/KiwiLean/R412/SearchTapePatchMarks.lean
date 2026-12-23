@@ -66,9 +66,11 @@ theorem PatchPorts.markPage_exact [DecidableEq X] (p:PatchPorts X) (Q:Table X) (
   have U:=p.uniformWord_true Q H R point xs all a.1 (P _ m)
   let uniform:=∀x∈Q.sample R a.1,∀y∈Q.sample R a.1,Q.color x=Q.color y
   by_cases hu:uniform
-  · have ok:=(U.mpr hu)
+  · dsimp only [uniform] at hu
+    have ok:=(U.mpr hu)
     simp only [f,patchFlagged,ite_eq_left ok,Table.marks,Table.lower,ite_eq_left hu]
     exact ⟨valid,lo,hi,ms⟩
+  dsimp only [uniform] at hu
   have no:=mt U.mp hu
   simp only [f,patchFlagged,ite_eq_right no,Table.marks,Table.lower,ite_eq_right hu]
   exact ⟨⟨zeroTape_ok.2.1,valid.2⟩,zeroTape_ok.1,hi,ms⟩

@@ -64,14 +64,20 @@ theorem probeFrom_read (eq:X→X→Bool×ℕ) (E:∀x y,(eq x y).1=true ↔ x=y)
     change v.point target.1≤_ ↔ _;rw [key,Coordinates.failedProbe,decide_eq_true_iff,not_lt]
   by_cases K:k.1=true
   · have no:=yes.mp K;unfold probeFrom witnessed
-    change (if k.1 then _ else _).1.map _=_ ∧ ∀z∈(if k.1 then _ else _).1,_
+    change (if k.1 then (_:Option (TapeRow m)×ℕ) else _).1.map _=_ ∧ ∀z∈(if k.1 then (_:Option (TapeRow m)×ℕ) else _).1,_
     rw [ite_eq_left K,ite_eq_right no];simp
   have no: d.failedProbe xs v.point q=true:=by by_contra e;exact K (yes.mpr e)
   unfold probeFrom witnessed
-  change (if k.1 then _ else _).1.map _=_ ∧ ∀z∈(if k.1 then _ else _).1,_
+  change (if k.1 then (_:Option (TapeRow m)×ℕ) else _).1.map _=_ ∧ ∀z∈(if k.1 then (_:Option (TapeRow m)×ℕ) else _).1,_
   rw [ite_eq_right K,ite_eq_left no]
   have R:=rowWord_exact target.1 l.1
-  simp only [Option.map_some,Option.mem_some_iff,forall_eq,R.1,R.2,key,traces,and_self]
+  constructor
+  · change some (rowWord target.1 l.1).1.point=some _
+    exact congrArg some (R.2.trans (by rw [key,traces]))
+  · intro z hz
+    change z∈some (rowWord target.1 l.1).1 at hz
+    obtain rfl:=Option.mem_some_iff.mp hz
+    exact R.1
 
 #print axioms probeFrom_read
 end KiwiLean.R412.BitWork

@@ -12,7 +12,7 @@ set_option autoImplicit false
 set_option synthInstance.maxSize 8192
 noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter
-open BitWork ForestMeter Adaptive
+open BitWork ForestMeter Adaptive PrivateGrid
 variable {h n:ℕ} {V E O:Type} [Fintype V] [Fintype E] {H:Diagram V E}
 abbrev ActualPage (H:Diagram V E) (h n:ℕ):=FieldPage (JointField H h) n
 abbrev SubmitAll (H:Diagram V E) (h n:ℕ) (O:Type):=

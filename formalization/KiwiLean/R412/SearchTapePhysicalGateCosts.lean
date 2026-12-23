@@ -1,4 +1,5 @@
 import KiwiLean.R412.SearchTapePhysicalCartRates
+import KiwiLean.R412.SearchTapePriceRowWidth
 import KiwiLean.R412.SearchTapeTrueSystem
 import KiwiLean.R412.SearchTapePageGameCost
 import KiwiLean.R412.SearchTapeSurvivingOutput
@@ -23,8 +24,6 @@ local notation "M" => (4096*C.j)
 local notation "A" => cutBound N (Fintype.card X)
 local notation "K" => (Classical.choose minCost_power)
 local notation "cart" => a.publishedCart p scr M
-abbrev lpWidth (rows:ℕ):=solutionBits a.w.numCols rows a.w.rawWidth (cutBound N (Fintype.card X))+1
-
 theorem physical_gate_cost (rows:List RawLine) (actual:linesView rows=namedView C.problem C.order)
     (cap rwid:ℕ) (nz:1≤rwid) (fits:∀v∈rows,v.cells.length≤cap ∧ v.Fits rwid)
     (sh:SupplySheet X a.z.2.key.Cells (outer m A) M N C.l C.steps (2*(C.l+4))) (u:C.Tape)

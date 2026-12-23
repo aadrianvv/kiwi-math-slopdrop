@@ -20,7 +20,7 @@ theorem DiskFrame.Agrees.interprets {r:DiskFrame} {Z:Frame (Fin n⊕Fin z) (Fin 
   have E:r.dim 0=n:=by simp [DiskFrame.dim,F.dimensions]
   have A:r.dim 1=z:=by simp [DiskFrame.dim,F.dimensions]
   have B:r.dim 2=f:=by simp [DiskFrame.dim,F.dimensions]
-  simp only [DiskFrame.interpret,E,A,B,dif_pos h]
+  simp only [DiskFrame.interpret,E,A,B,dite_eq_left h]
   exact F.proposal h
 
 def publishGate (i:(Fin n⊕Fin z)≃Fin t) (xs:List (Fin e)) (piece:Fin e→Fin f) (src dst:Fin f→Fin n⊕Fin z)
@@ -42,17 +42,19 @@ theorem publishGate_actual (i:(Fin n⊕Fin z)≃Fin t) (xs:List (Fin e)) (piece:
     (terminalTry extras permit crowded z).1.map (Option.map (fun p=>
       ((⟨_,_,fun a=>(m a).1,p.1⟩:Proposal (Fin v)),p.2.read))) := by
   intro z'
-  apply release_read
+  refine release_read (terminalTry extras permit crowded z')
+    (fun _=>bakeRender xs piece src dst closed order d N hs ht u m)
+    (fun frame=>(⟨_,_,fun x=>(m x).1,frame⟩:Proposal (Fin v))) (fun disk=>disk.interpret v) ?_
   intro out q yes
   let p:=framePathPaid xs piece src dst closed order
-  let c:=frameFeePaid xs piece d N
+  let c:=frameFeePaid (z:=z) xs piece d N
   let Z:Frame (Fin n⊕Fin z) (Fin f):=⟨fun i=>(p i).1,fun g a b=>(c g a b).1⟩
   have kept:z'.1=some (out,q):=by
     unfold terminalTry at yes;split at yes
     · split at yes
       · contradiction
       exact Option.some.inj yes
-    contradiction
+    simp at yes
   have head:out=Z:=by
     change (Option.map (fun s=>(Z,s)) _)=some (out,q) at kept
     obtain ⟨a,_,same⟩:=Option.map_eq_some_iff.mp kept

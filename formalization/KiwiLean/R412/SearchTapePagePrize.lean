@@ -1,7 +1,7 @@
 import KiwiLean.R412.SearchFairSupply
 import KiwiLean.R412.GuessSearch
 import KiwiLean.R412.SearchTapeNamedValid
-import KiwiLean.R412.SearchTapeVerifiedFrame
+import KiwiLean.R412.SearchTapeOutputViews
 import KiwiLean.R412.SearchTapeRestart
 
 /-! Transfer not just an intermediate table but every final outcome of a
@@ -15,8 +15,6 @@ set_option maxHeartbeats 180000
 namespace KiwiLean.R412.BitWork
 open Routing Stretch.Cone.Run PrivateGrid
 variable {n w:ℕ} {Y E X F:Type} {H:Diagram Y E} [Fintype E] [DecidableEq E]
-def offerView (v:ℕ) (g:Guarded (DiskFrame×Fraction)):Guarded (Proposal (Fin v)×ℚ):=
-  g.map (Option.map (fun p=>(p.1.interpret v,p.2.read)))
 abbrev FrameCall (C:Code (Fin n) H) (g:Adj (Fin n)) (u:C.Tape) :=
   C.print.submit C.chart C.scales C.problem C.order C.bits C.base C.aux C.diagram C.vertex g C.includeV C.positive u
 def CodeView (C:Code (Fin n) H) (i:(C.X⊕C.Z)≃X) (j:C.split.Gap≃F) (g:Adj (Fin n)) (u:C.Tape) :=

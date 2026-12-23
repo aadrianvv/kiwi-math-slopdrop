@@ -39,11 +39,13 @@ structure SignalCaps (p:SignalPage X E) (eqE:E→E→Bool×ℕ) (eqX:X→X→Boo
   amplitude: a.Holds p.amplitude
   longer: l.Holds p.long
 
+attribute [local irreducible] longWord amplitudeWord lipschitzWord extreme tabKeys firstCell writeScore
+
 theorem writeSignals_fee (M l:ℕ) (xs:List X) (es:List E) (eqE:E→E→Bool×ℕ) (eqX:X→X→Bool×ℕ)
     (raw:E→X→QRead) (right:E→X×ℕ) (D delta b:QRead) (part:E→X→Fin (N+1)→Bool→QRead)
     (cr cd cδ cp cb:QueryCap) (kr ke:ℕ) (R:∀e x,cr.Holds (raw e x)) (S:∀e,(right e).2≤kr)
     (dv:cd.Holds D) (de:cδ.Holds delta) (bv:cb.Holds b) (P:∀e x j u,cp.Holds (part e x j u))
-    (E:∀u v,(eqE u v).2≤ke) (V:∀u v,(eqX u v).2≤ke) :
+    (efee:∀u v,(eqE u v).2≤ke) (V:∀u v,(eqX u v).2≤ke) :
     let sc:=score N M cr cd cδ cp kr
     let am:=amp cb l M
     let lg:=long cb ⟨am.width,2⟩ ⟨(peakRead es.length ke sc.width).width,2⟩ (lip l M) xs.length
@@ -55,12 +57,12 @@ theorem writeSignals_fee (M l:ℕ) (xs:List X) (es:List E) (eqE:E→E→Bool×�
   let q:=xs.length;let d:=es.length;let keys:=es ×ˢ xs
   let scr:=writeScore M raw right D delta part;let sh:=tabKeys scr keys
   have K (a) : sc.Holds (scr a):=writeScore_bound M raw right D delta part cr cd cδ cp kr R S dv de P a
-  have kl:keys.length=d*q:=List.length_product
+  have kl:keys.length=d*q:=List.length_product es xs
   have sl:sh.1.length=d*q:=by rw [show sh.1.length=keys.length from by
     simpa only [List.length_map] using congrArg List.length (tabKeys_keys scr keys),kl]
   let cmp:=bothKeys eqE eqX
   have C (u v:E×X):(cmp u v).2≤ke+ke+3 :=
-    Nat.add_le_add_right (Nat.add_le_add (E ..) (V ..)) 3
+    Nat.add_le_add_right (Nat.add_le_add (efee ..) (V ..)) 3
   let rd (e:E) (x:X):=firstCell cmp zeroTape (e,x) sh.1
   let w:=sc.width+1;let hold (x:Fraction):Prop:=x.valid ∧ x.width≤w
   have Z:hold zeroTape:=⟨zeroTape_ok.2.1,zeroTape_ok.2.2 ▸ Nat.le_add_left _ _⟩
@@ -74,7 +76,7 @@ theorem writeSignals_fee (M l:ℕ) (xs:List X) (es:List E) (eqE:E→E→Bool×�
   have ll:lh.1.length=d:=by simpa only [List.length_map] using congrArg List.length (tabKeys_keys len es)
   have LV (e):hold (get e).1:=firstCell_preserves eqE zeroTape _ _ hold Z
     (written_cells len es hold (fun a _=>RV a (right a).1))
-  have LK (e):(get e).2≤bankLengthFee d ke:=by have H:=firstCell_cost eqE ke E zeroTape e lh.1;rw [ll] at H;exact H
+  have LK (e):(get e).2≤bankLengthFee d ke:=by have H:=firstCell_cost eqE ke efee zeroTape e lh.1;rw [ll] at H;exact H
   have LC (i):(len i).2≤kr+bankScoreFee d q ke+3:=
     Nat.add_le_add_right (Nat.add_le_add (S i) (RK i (right i).1)) 3
   let peak:=extreme true (fun _=>(zeroTape,2)) get es
@@ -83,7 +85,7 @@ theorem writeSignals_fee (M l:ℕ) (xs:List X) (es:List E) (eqE:E→E→Bool×�
   have PC:=extreme_work true (fun _=>(zeroTape,2)) get es w (2+bankLengthFee d ke) (Nat.le_add_right ..)
     (fun e _=>⟨(LV e).1,(LV e).2,(LK e).trans (Nat.le_add_left ..)⟩)
   rw [wf] at PC
-  have U':(⟨(peakRead d ke sc.width).width,2⟩:QueryCap).Holds (peak.1,2):=⟨U.1,wf ▸ U.2,le_rfl⟩
+  have U':(⟨(peakRead d ke sc.width).width,2⟩:QueryCap).Holds (peak.1,2):=⟨U.1,U.2.trans_eq wf,le_rfl⟩
   let a:=amplitudeWord b l M
   have aw:am.Holds a:=amp_bound bv l M
   have fa:=long_bound bv (show (⟨am.width,2⟩:QueryCap).Holds (a.1,2) from ⟨aw.1,aw.2.1,le_rfl⟩) U' (lip_bound l M) q
@@ -91,7 +93,10 @@ theorem writeSignals_fee (M l:ℕ) (xs:List X) (es:List E) (eqE:E→E→Bool×�
   rw [kl] at shc
   have lhc:=tabKeys_cost len es _ (fun i _=>LC i)
   constructor
-  · exact Nat.add_le_add_right (Nat.add_le_add_right (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add
+  · change sh.2+lh.2+peak.2+a.2+(longWord b (a.1,2) (peak.1,2) (lipschitzWord l M) q).2+
+        8*(keys.length+d+q+2)^2+9≤_
+    rw [kl]
+    exact Nat.add_le_add_right (Nat.add_le_add_right (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add
       (Nat.add_le_add shc lhc) PC) aw.2.2) fa.2.2) _) 9
   exact ⟨fun e x=>⟨(RV e x).1,(RV e x).2,RK e x⟩,fun e=>⟨(LV e).1,(LV e).2,LK e⟩,
     ⟨aw.1,aw.2.1,Nat.add_le_add_right (Nat.mul_le_mul_left 2 aw.2.1) 3⟩,

@@ -53,15 +53,18 @@ theorem writeScore_bound (M:ℕ) (raw:E→X→QRead) (right:E→X×ℕ) (D delta
     (P:∀e x j u,cp.Holds (part e x j u)) (k:E×X) :
     (score N M cr cd cδ cp kr).Holds (writeScore M raw right D delta part k) :=
   QueryCap.extra (QueryCap.op (QueryCap.op (scaling_bound de M) (radial (R _ _) (R _ _) dv) .times)
-    (pulse_bound _ (P ..)) .plus) (S k.1)
+    (pulse_bound _ (P k.1 k.2)) .plus) (S k.1)
 
 theorem score_growth {α:Type} {size:α→ℕ} {n m q:α→ℕ} {a d e p:α→QueryCap}
     (N:Growth size n) (M:Growth size m) (Q:Growth size q)
     (A:QueryCap.Grows size a) (D:QueryCap.Grows size d) (E:QueryCap.Grows size e) (P:QueryCap.Grows size p) :
     QueryCap.Grows size (fun i=>score (n i) (m i) (a i) (d i) (e i) (p i) (q i)) :=by
-  unfold score scaling rad pulse
-  repeat' first | assumption | apply QueryCap.Grows.toll | apply QueryCap.Grows.op | apply QueryCap.Grows.collect
-    | apply QueryCap.Grows.natIn | apply QueryCap.Grows.fixed | apply Growth.add | apply Growth.const
+  let c:=fun t:ℕ=>@QueryCap.Grows.fixed α size (literal t)
+  let core:=fun t:ℕ=>(c 0).op ((A.op D).op (c t))
+  let r:QueryCap.Grows size (fun i=>rad (a i) (a i) (d i)):=(core 10).op (core 20)
+  let s:QueryCap.Grows size (fun i=>scaling (e i) (m i)):=((c 10).op ((c 1000000).op E)).op (QueryCap.Grows.natIn M)
+  let p':QueryCap.Grows size (fun i=>pulse (n i) (p i)):=QueryCap.Grows.collect N.succ (P.op P)
+  exact QueryCap.Grows.toll Q ((s.op r).op p')
 
 #print axioms writeScore_bound
 #print axioms score_growth

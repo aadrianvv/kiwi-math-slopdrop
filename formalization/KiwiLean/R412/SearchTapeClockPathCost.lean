@@ -9,7 +9,7 @@ namespace KiwiLean.R412.BitWork
 open Adaptive
 variable {X : Type} [DecidableEq X] {m : ℕ}
 
-private theorem picked_length (links : X→X→List (Fin m)) (direct : X→X→Fin m)
+theorem picked_length (links : X→X→List (Fin m)) (direct : X→X→Fin m)
     (x : Point m) (u v : X) (old : Bellman.Table X m) (n : ℕ) (h0 : 1≤n)
     (H : ∀p∈old,p.2.length<n) : (Bellman.line links direct x u v old).length≤n := by
   let d:=if u=v then [] else [direct u v]

@@ -32,7 +32,7 @@ theorem netPeak_fee (f:α→X→Fraction×ℕ) (sel:List α) (norm:Fraction) (le
   have aw:a.1.width≤total:=A.1.trans (by dsimp only [total,netWidth];change 3*n+2≤3*(w+n)+2;omega)
   have m:=(compete_attains true a.1 vs.1 av (fun z hz=>(saved z hz).1)).1
   have tw: (compete true a.1 vs.1).1.width≤total:=
-    (List.mem_cons.mp m).elim (fun E=>E ▸ aw) (fun u=>(saved _ u).2)
+    (List.mem_cons.mp m).elim (fun E=>E.symm ▸ aw) (fun u=>(saved _ u).2)
   have va:=gather_cost d sel (absGapFee w k) (fun i hi=>(T i hi).2.2)
   have vc:=compete_work true a.1 vs.1 total ⟨av,aw⟩ saved
   have vl:vs.1.length=L:=by rw [show vs.1=sel.map _ from gather_rows ..,List.length_map]

@@ -44,7 +44,8 @@ theorem RailFace.selected_spec (p:RailFace X I n m) (y:TapeRow m) (Q:Strip X n)
   have E: (p.probe y (.inl ((p.site i).1,(p.site j).1))).1.read=Q.d (Q.site i) (Q.site j) := by
     change y.point c.1=_
     exact (H.distance ..).trans (congrArg₂ Q.d (H.site i) (H.site j))
-  change (leQ ε (p.probe _ _).1).1=true ↔ _
+  change (leQ ε (y.fetch c.1).1).1=true ↔ _
+  change (y.fetch c.1).1.read=_ at E
   rw [leQ_read v (ok c.1).1,E]
 
 def RailFace.betaWord (p:RailFace X I n m) (y:TapeRow m) (mass:I→Fraction×ℕ)

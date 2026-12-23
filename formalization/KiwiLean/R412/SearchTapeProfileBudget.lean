@@ -12,6 +12,9 @@ variable {X I:Type}
 def profileCap (r w:ℕ):=3*(w+trimCap (2*r+1) w)+1
 def profileFee (r w:ℕ):=trimFee r (2*r+1) w+qUnit (w+trimCap (2*r+1) w)+3
 
+attribute [local irreducible] retainedWord markGrid
+
+set_option maxHeartbeats 260000 in
 theorem profileWord_fee {rows:List (I×MarkRecord)} {D:Marking I ℚ} (H:MarkInputs rows D)
     (a b B s x:Fraction) (w:ℕ) (W:1≤w) (A:a.valid ∧ a.width≤w) (U:b.valid ∧ b.width≤w)
     (C:B.valid ∧ B.width≤w) (Z:x.valid ∧ x.width≤w) (ss:s.width≤w) (R:∀p∈rows,p.2.fits w) :
@@ -23,7 +26,7 @@ theorem profileWord_fee {rows:List (I×MarkRecord)} {D:Marking I ℚ} (H:MarkInp
   have len:=P.1
   have V:v.1.width≤trimCap (2*r+1) w:=P.2.1.trans (by unfold trimCap sumCap;gcongr)
   have T:v.2≤trimFee r (2*r+1) w:=P.2.2.trans (by
-    unfold trimFee keptFee sumVisit predCap extentCap sumCap qUnit;gcongr)
+    dsimp only [trimFee,keptFee,sumVisit,predCap,sumCap,qUnit];gcongr)
   let c:=w+trimCap (2*r+1) w
   have Wv:v.1.width≤c := V.trans (Nat.le_add_left _ _)
   have Ws:s.width≤c:=ss.trans (Nat.le_add_right _ _)
@@ -32,6 +35,9 @@ theorem profileWord_fee {rows:List (I×MarkRecord)} {D:Marking I ℚ} (H:MarkInp
 def paintWidth (r w:ℕ):=profileCap r (w+cutsWidth w)
 def paintCharge (n r w k:ℕ):=(1+r*(recCap n w k+3))+cutsFee w+k+profileFee r (w+cutsWidth w)+5
 
+attribute [local irreducible] thresholds CellExpr.run CellExpr.limits
+
+set_option maxHeartbeats 260000 in
 theorem colourWire_fee (B:Bump.Exact.Weights I X) (mass:I→Fraction×ℕ) (point:I→X→Bool×ℕ)
     (f:X→Fraction×ℕ) (F:X→ℚ) (xs:List X) (z:X) (names:List I) (s ε K:Fraction) (x:X) (w k:ℕ)
     (ww:1≤w) (sw:s.width≤w) (ev:ε.valid ∧ ε.width≤w) (kv:K.valid ∧ K.width≤w)

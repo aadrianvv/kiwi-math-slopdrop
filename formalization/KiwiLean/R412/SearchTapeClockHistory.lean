@@ -1,4 +1,5 @@
 import KiwiLean.R412.SearchTapeClockStageJoin
+import KiwiLean.R412.SearchTapeFoldInvariant
 import KiwiLean.R412.SearchTapeSplitDimensions
 
 /-! Literal streaming history of the clock. Stored array size is counted
@@ -14,7 +15,7 @@ variable {X I A:Type} {M t N m:ℕ}
 
 def TapeStage.Dim (p:TapeStage X M) (n h:ℕ) :=
   p.tree.layers.length=h ∧ p.tree.Dim n ∧ p.costs.length≤n*n
-theorem init_stage_dim (x:X) (n:ℕ): (TapeStage.init (M:=M) x).Dim n 0:=⟨rfl,initDim ..,Nat.zero_le _⟩
+theorem init_stage_dim (x:X) (n:ℕ): (TapeStage.init (M:=M) x).Dim n 0:=⟨rfl,initDim x n,Nat.zero_le _⟩
 theorem metricPage_count (xs:List X) (f:X→X→Fraction×ℕ) : (metricPage xs f).1.length=xs.length*xs.length := by
   simp [metricPage,tabKeys,gather_rows,List.length_product]
 
@@ -31,8 +32,8 @@ theorem LiveStep.next_dim (L:LiveStep X I M t) (hm:0<M) (p:TapeStage X M) (h:ℕ
       have dims:=firstBatch_dim hm L.xs p.tree.root L.eq L.tag L.small.1 L.fresh _ r rr
       have target:=Option.some.inj v;subst s
       exact ⟨congrArg (·+1) hp.1,nextDim p.tree _ hp.2.1 h r dims.1 dims.2,(metricPage_count _ _).le⟩
-    contradiction
-  contradiction
+    simp at e
+  simp at e
 
 def clockHistory (hm:0<M) (x:X) (make:TapeStage X M→ℕ→A→LiveStep X I M t) (k:ℕ) (u:Fin k→A) :=
   forwardCells (fun p h a=>(make p h a).execute hm p h) (TapeStage.init x) k u
@@ -40,24 +41,13 @@ def clockHistory (hm:0<M) (x:X) (make:TapeStage X M→ℕ→A→LiveStep X I M t
 theorem clockHistory_dim (hm:0<M) (x:X) (make:TapeStage X M→ℕ→A→LiveStep X I M t) (n:ℕ)
     (Xlen:∀p h a,(make p h a).xs.length=n) (k:ℕ) (u:Fin k→A) (s:TapeStage X M)
     (H:(clockHistory hm x make k u).1=some (some s)):s.Dim n k := by
-  induction k generalizing s with
-  | zero=>cases Option.some.inj (Option.some.inj H);exact init_stage_dim ..
-  | succ k ih=>
-    let f:=fun p h a=>(make p h a).execute hm p h;let rest:=fun i:Fin k=>u i.succ
-    let r:=forwardCells f (TapeStage.init x) k rest
-    cases z:r.1 with
-    | none=>change (match r.1 with | none=>(none,r.2+2) | some none=>(some none,r.2+2) |
-        some (some p)=>((f p k (u 0)).1,r.2+(f p k (u 0)).2+4)).1=some (some s) at H;rw [z] at H;contradiction
-    | some v=>cases v with
-      | none=>change (match r.1 with | none=>(none,r.2+2) | some none=>(some none,r.2+2) |
-          some (some p)=>((f p k (u 0)).1,r.2+(f p k (u 0)).2+4)).1=some (some s) at H;rw [z] at H;contradiction
-      | some p=>
-        have D:=ih rest p z
-        change (match r.1 with | none=>(none,r.2+2) | some none=>(some none,r.2+2) |
-          some (some p)=>((f p k (u 0)).1,r.2+(f p k (u 0)).2+4)).1=some (some s) at H
-        rw [z] at H
-        have E:=(make p k (u 0)).next_dim hm p k s (Xlen p k (u 0) ▸ D) H
-        rw [Xlen] at E;exact E
+  apply forwardCells_invariant (fun p h a=>(make p h a).execute hm p h) (TapeStage.init x)
+      (fun j p=>p.Dim n j) (init_stage_dim x n) _ k u s H
+  intro j p hp a v run
+  have K:(make p j a).xs.length=n:=Xlen ..
+  have K':p.Dim (make p j a).xs.length j:=by rw [K];exact hp
+  have E:=(make p j a).next_dim hm p j v K' run
+  rw [K] at E;exact E
 
 variable [Fintype X] [DecidableEq X]
 theorem clockHistory_view (Q:Kit X I M N m) (hm:0<M) (x:X) (eq:X→X→Bool×ℕ)

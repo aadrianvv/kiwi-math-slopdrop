@@ -30,7 +30,7 @@ theorem markSeeds_spec (B:Bump.Exact.Weights I X) (mass:I→Fraction×ℕ) (poin
     MarkInputs (markSeeds mass point f xs z names).1 (B.marking z F) := by
   let r:=recordAt mass point f xs z
   have E:(markSeeds mass point f xs z names).1=names.map (fun i=>(r i).1) := gather_rows .. 
-  have ids:(names.map (fun i=>(r i).1)).map Prod.fst=names := by rw [List.map_map];exact List.map_id
+  have ids:(names.map (fun i=>(r i).1)).map Prod.fst=names := by rw [List.map_map];change names.map id=names;exact List.map_id names
   refine ⟨by rw [E,ids];exact N,by intro i;rw [E,ids];exact labels i,?_⟩
   intro p hp;rw [E,List.mem_map] at hp;obtain ⟨i,hi,rfl⟩:=hp
   let l:=(filterWire (point i) xs).1
@@ -58,7 +58,7 @@ theorem recordAt_fee (mass:I→Fraction×ℕ) (point:I→X→Bool×ℕ) (f:X→F
   have K (a:Bool) : (extreme a (fun _=>f z) f v.1).2≤extentCap xs.length w k := by
     apply (extreme_work a _ f v.1 w k (F z).2.2 (fun x _=>F x)).trans
     unfold extentCap;gcongr
-  have W (a:Bool) : (extreme a (fun _=>f z) f v.1).1.width≤w := extreme_holds a _ _ _ _
+  have W (a:Bool) : (extreme a (fun _=>f z) f v.1).1.width≤w := extreme_holds a (fun _=>f z) f v.1 (fun t:Fraction=>t.width≤w)
     (F z).2.1 (fun x _=>⟨(F x).1,(F x).2.1⟩)
   exact ⟨⟨W false,W true,M.1⟩,Nat.add_le_add_right
     (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add vc (K false)) (K true)) M.2) 6⟩

@@ -57,7 +57,7 @@ theorem batchDraw_read [Fintype X] [DecidableEq X] (hm:0<M) (xs:List X) (root:X)
     (distanceTest false d p) (distanceTest true d U) eq tag E T N
     (fun i x y=>(namedAt_correct name q eq N E i x y).1)
     (fun i x y=>(namedAt_correct name q eq N E i x y).2)
-    (fun x y=>(distanceTest_eq d p x y P.1.1 (ok x y)).1.trans (by rw [P.2];rfl))
+    (fun x y=>(distanceTest_eq d p x y P.1.1 (ok x y)).1.trans (by rw [P.2]))
     (fun x y=>(distanceTest_eq d U x y uv (ok x y)).2)
 
 def firstBatch (hm:0<M) (xs:List X) (root:X) (eq:X→X→Bool×ℕ) (tag:Fin M×X→Fin M×X→Bool×ℕ)

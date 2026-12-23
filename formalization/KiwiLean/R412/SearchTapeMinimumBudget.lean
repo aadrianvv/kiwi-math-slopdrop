@@ -1,4 +1,4 @@
-import KiwiLean.R412.SearchTapeMinimum
+import KiwiLean.R412.SearchTapeMinimumPowers
 
 /-! A single exponent for every exact objective, including all of the
 bounded-denominator back-construction, the successful and unsuccessful
@@ -27,13 +27,22 @@ theorem minWord_work (P : System (Fin r) m) (ps : List (Fin r×Inequality m))
   have Z:=unscaleWord_work (s+m) (exactWordWidth b) z.1 K.1
   exact Nat.add_le_add_right (Nat.add_le_add K.2 Z) 3
 
+attribute [local irreducible] digitalBill
+
 theorem minCost_growth {α : Type} {n m r p a s : α→ℕ}
     (M : Growth n m) (R : Growth n r) (P : Growth n p) (A : Growth n a) (S : Growth n s) :
     Growth n (fun i=>minBill (m i) (r i) (p i) (a i) (s i)) := by
-  unfold minBill exactWordBill programBill exactWordWidth testFaceBill lockBill cutBill recoveryBill headBill gapBill
-    shiftBudget invBill unscaleBill backWidth qUnit ExactLP.queryBits ExactLP.depth ExactLP.valueBits vertexBits
-  dsimp only
-  repeat' first | assumption | apply digitalCost_polynomial | apply Growth.const | apply Growth.add | apply Growth.mul | apply Growth.pow
+  let m':=Routing.Diagram.Search.StaticMeter.Growing.mk m M
+  let r':=Routing.Diagram.Search.StaticMeter.Growing.mk r R
+  let p':=Routing.Diagram.Search.StaticMeter.Growing.mk p P
+  let a':=Routing.Diagram.Search.StaticMeter.Growing.mk a A
+  let s':=Routing.Diagram.Search.StaticMeter.Growing.mk s S
+  let b:=DigitalGrowth.bound_valueBits m' r' s'
+  let probe:=DigitalGrowth.bound_testFaceBill m' r' p' a' s'
+  let cap:=DigitalGrowth.bound_exactWordBill b probe
+  let width:=DigitalGrowth.bound_exactWordWidth b
+  let recover:=DigitalGrowth.bound_unscaleBill (s'+m') width
+  exact ((cap+recover+3:Routing.Diagram.Search.StaticMeter.Growing n)).bound
 
 theorem minCost_power : ∃K : ℕ,∀m r p a s,minBill m r p a s≤(m+r+p+a+s+2)^K := by
   let size (x : ℕ×ℕ×ℕ×ℕ×ℕ):=x.1+x.2.1+x.2.2.1+x.2.2.2.1+x.2.2.2.2

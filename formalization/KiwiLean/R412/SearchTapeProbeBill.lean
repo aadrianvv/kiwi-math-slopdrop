@@ -1,3 +1,4 @@
+import KiwiLean.R412.SearchTapeMetricGuard
 import KiwiLean.R412.SearchTapeProbeChooser
 import KiwiLean.R412.SearchTapeTowerBudget
 
@@ -67,7 +68,7 @@ theorem probeFrom_bill (eq:X→X→Bool×ℕ) (E:∀x y,(eq x y).1=true ↔ x=y)
   have C:=pathTotal_spec v ok z.1
   have cw:c.1.width≤w := (C.1.2 _ (C.2 ▸ path_window v.point W z.1 len)).trans (by dsimp only [w,sepWidth];omega)
   have cf:c.2≤onePathBill m s L:=(pathTotal_work v ok W z.1 len).trans (Nat.add_le_add_left (Nat.mul_le_mul_right _ len) 2)
-  have ew:(bitsOf (1/8)).width≤w:=(show (bitsOf (1/8)).width≤4 by decide).trans (by dsimp only [w,sepWidth];omega)
+  have ew:(bitsOf (1/8)).width≤w:=(show (bitsOf (1/8)).width≤4 from (certified_bits _).2 4 (by rw [bitsOf_read];norm_num [Within,one_div,Rat.num_inv,Rat.den_inv])).trans (by dsimp only [w,sepWidth];omega)
   let a:=center j;let key:=base j x a.1;let t:=v.fetch key.1;let a1:=addQ c.1 (bitsOf (1/8))
   have tw:t.1.width≤3*w+2:=((ok key.1).2 _ (W key.1).within).trans (by dsimp only [w,sepWidth];omega)
   have c1:=addQ_work c.1 (bitsOf (1/8)) cw ew
@@ -80,7 +81,7 @@ theorem probeFrom_bill (eq:X→X→Bool×ℕ) (E:∀x y,(eq x y).1=true ↔ x=y)
   have cap:bill≤k+k+flatProbeBill n N (pathProbeBill m n N s k)+onePathBill m s L+qUnit w+(2*m+2)+compareFee (3*w+2) :=
     Nat.add_le_add (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add ca ky) vv) cf) c1) tF) cz
   unfold probeFrom;dsimp only;split
-  · change bill+8≤_;change bill≤_ at cap;unfold sepBill;omega
+  · change bill+8≤_;apply (Nat.add_le_add_right cap 8).trans;change _≤_+((1+m*(countCoordBill m L+3))+(m+1)*(m+2)+3)+9;omega
   change bill+u.2+9≤_;exact Nat.add_le_add_right (Nat.add_le_add cap ub) 9
 
 #print axioms probePaths_bill

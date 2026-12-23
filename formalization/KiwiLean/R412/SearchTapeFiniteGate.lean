@@ -33,11 +33,11 @@ def rowEq {m r : ℕ} : Row (Fin r) m→Row (Fin r) m→Bool×ℕ
 
 theorem rowEq_spec {m r : ℕ} (a b : Row (Fin r) m) :
     ((rowEq a b).1=true ↔ a=b) ∧ (rowEq a b).2≤2*(r+m+1)+5 := by
-  rcases a with a|a|a <;> rcases b with b|b|b <;> simp only [rowEq]
-  all_goals first | simp | constructor
-  all_goals first
-    | simpa [Fin.ext_iff] using (idxEq_spec a.val b.val).1
-    | have H:=(idxEq_spec a.val b.val).2; have I:=a.isLt; omega
+  rcases a with a|a|a <;> rcases b with b|b|b
+  all_goals
+    constructor
+    · first | (simp [rowEq,Fin.ext_iff];done) | simpa [rowEq,Fin.ext_iff] using (idxEq_spec a.val b.val).1
+    · dsimp only [rowEq];have H:=(idxEq_spec a.val b.val).2;have I:=a.isLt;omega
 
 def binaryGate {m r : ℕ} (ps : List (Fin r×Inequality m)) (s : ℕ) := digitalDecision rowEq ps r s
 
@@ -65,7 +65,9 @@ theorem finiteGate_polynomial : ∃k : ℕ, ∀ {m r : ℕ} (P : System (Fin r) 
   intro m r P ps h ok s hs
   have C := digitalDecision_work P ps h ok (2*(r+m+1)+5) s hs rowEq
     (fun i j=>(rowEq_spec i j).1) (fun i j=>(rowEq_spec i j).2)
-  simpa only [Fintype.card_fin] using C.trans (by simpa only [Fintype.card_fin] using hk (m,r,ps.length,s))
+  rw [Fintype.card_fin] at C
+  change (digitalDecision rowEq ps r s).2≤_
+  exact C.trans (hk (m,r,ps.length,s))
 
 #print axioms finiteGate_correct
 #print axioms finiteGate_polynomial

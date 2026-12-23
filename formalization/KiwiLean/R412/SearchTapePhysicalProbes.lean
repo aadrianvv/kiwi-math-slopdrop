@@ -1,4 +1,4 @@
-import KiwiLean.R412.SearchTapeCapsCommon
+import KiwiLean.R412.SearchTapePhysicalRateNames
 import KiwiLean.R412.SearchMetadataFaceCharges
 import KiwiLean.R412.SearchMetadataRailFees
 
@@ -12,10 +12,6 @@ noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase
 open Adaptive Markers Stretch.Cone.Run Stretch Spread BitWork Bump.Exact ForestMeter
 variable {h k:ℕ} (a:PriceCase h k)
-def inputWidth (s:ℕ):=a.scalarBudget+(s+1)+1
-def partSpace (M s:ℕ):=(allAxesCap h a.n+a.p.labels.length+a.m+a.w.numCols+M+a.inputWidth s+a.faceToll+2)^stripExponent
-def probeBox (M s:ℕ):=allStripCap (a.partSpace M s) (axisCountFee h a.n a.d)
-def signedBox (s:ℕ):QueryCap:=⟨a.inputWidth s,faceProbeFee a.w.numCols a.faceToll⟩
 variable {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E} (p:Placement H a.z.2.key) (scr:a.z.2.key.Script)
 local notation "S" => (a.currentImage p scr).1
 local notation "F" => (a.publishedFace p scr)

@@ -43,12 +43,15 @@ theorem PatchPorts.valueWord_read [Fintype X] [DecidableEq X] (p:PatchPorts X) (
     have q:=profileWord_read E zeroTape θ B s r.1 zeroTape_ok.2.1 hv bv U.1
     rw [zeroTape_ok.1,U.2] at q;exact q
   have av (y:X) : (ca y).1=true ↔ y∈Q.carrierᶜ := by
-    simp only [ca,negateTest,Bool.not_eq_true',Bool.eq_false_iff,H.carrier,Finset.mem_compl]
+    simp only [ca,negateTest,Bool.not_eq_true',Bool.eq_false_iff,Finset.mem_compl]
+    exact not_congr (H.carrier y)
   have rv (y:X) : (re y).1=true ↔ y∈Q.regionᶜ := by
-    simp only [re,negateTest,Bool.not_eq_true',Bool.eq_false_iff,H.region,Finset.mem_compl]
+    simp only [re,negateTest,Bool.not_eq_true',Bool.eq_false_iff,Finset.mem_compl]
+    exact not_congr (H.region y)
   have A:=screenedWall_read xs all ca Q.carrierᶜ av Q.previous x (p.old x) (H.old x) cap.1 (certified_product ..).1
   have B':=screenedWall_read xs all re Q.regionᶜ rv Q.profile x (p.profile x) (H.profile x) cap.1 (certified_product ..).1
-  have wv:v.1.valid:=(certified_product ..).1
+  have wv:v.1.valid:=mulQ_valid s (retainedWord marks.1 zeroTape θ B r.1).1
+  change (lowQ v.1 (lowQ a.1 b.1).1).1.valid ∧ _
   have cv:(lowQ a.1 b.1).1.valid:=lowQ_holds Fraction.valid A.1 B'.1 A.1 B'.1
   refine ⟨lowQ_holds Fraction.valid wv cv wv cv,?_⟩
   change (lowQ v.1 (lowQ a.1 b.1).1).1.read=_

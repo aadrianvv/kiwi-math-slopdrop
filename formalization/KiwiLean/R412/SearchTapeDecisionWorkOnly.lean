@@ -8,6 +8,7 @@ finite-symbol implementation cost; no optimization or feasibility oracle
 is an input to the machine. -/
 set_option autoImplicit false
 set_option maxHeartbeats 250000
+set_option maxRecDepth 8192
 namespace KiwiLean.R412.BitWork
 open Adaptive Adaptive.Rescale
 open Adaptive.ExactLP (Row)

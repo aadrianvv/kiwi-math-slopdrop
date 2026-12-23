@@ -9,7 +9,7 @@ set_option autoImplicit false
 set_option synthInstance.maxSize 2304
 set_option maxHeartbeats 230000
 namespace KiwiLean.R412.BitWork
-open Bump.Exact
+open Bump.Exact Adaptive
 variable {X I:Type} {n m:ℕ}
 
 def faceProbeFee (m k:ℕ):=k+(2*m+2)+3
@@ -26,6 +26,22 @@ theorem stripSelections_length (n:ℕ) (f:Fin (n+1)→Fin (n+1)→Bool×ℕ) :
   let b:=fun (i:Fin (n+1))=>anyQ (fun (j:Fin (n+1))=>near50 i j) (Fin.last n::s.1)
   change (filterWire b l).1.length≤n+1
   rw [filterWire_eq];exact (List.length_filter_le ..).trans_eq List.length_finRange
+
+private theorem netMono {L n w k:ℕ} (h:L≤n):
+    netWidth L w≤netWidth n w ∧ netFee L w k≤netFee n w k ∧
+    noneFee L w k+qUnit (w+noneWidth L w)+3≤noneFee n w k+qUnit (w+noneWidth n w)+3 := by
+  have W:noneWidth L w≤noneWidth n w:=by unfold noneWidth sumCap;gcongr
+  have NW:netWidth L w≤netWidth n w:=by unfold netWidth;gcongr
+  have N:noneFee L w k≤noneFee n w k:=by
+    unfold noneFee sumVisit sumCap quotCap invBill qUnit;gcongr
+  have C:cmpCap (netWidth L w)≤cmpCap (netWidth n w):=by unfold cmpCap qUnit;gcongr
+  have abs:absGapFee (noneWidth L w) (noneFee L w k)≤absGapFee (noneWidth n w) (noneFee n w k):=by
+    unfold absGapFee qUnit;gcongr
+  refine ⟨NW,?_,?_⟩
+  · unfold netFee;gcongr
+  unfold qUnit;gcongr
+
+attribute [local irreducible] CellExpr.run CellExpr.limits CellExpr.mean
 
 theorem RailFace.numerics_fee (p:RailFace X I n m) (y:TapeRow m) (ok:y.ok) (w k:ℕ)
     (Q:Strip X n) (H:p.Reads y Q) (B:Weights I X) (mass:I→Fraction×ℕ)
@@ -68,17 +84,10 @@ theorem RailFace.numerics_fee (p:RailFace X I n m) (y:TapeRow m) (ok:y.ok) (w k:
   have NW:p.norm.1.width≤v:=norm.1.trans (Nat.le_add_right ..)
   have DC:=netPeak_fee f l.1 p.norm.1 p.root.1 x z v cost NW F
   have AC:=netTotal_fee f l.1 p.norm.1 p.root.1 x v cost NW F
-  have wide:netWidth l.1.length v≤netWidth (n+1) v:=by unfold netWidth noneWidth sumCap;gcongr
-  have dc:netFee l.1.length v cost≤netFee (n+1) v cost:=by
-    unfold netFee absGapFee noneWidth noneFee netWidth sumVisit sumCap quotCap cmpCap invBill qUnit
-    gcongr
-  have ac:noneFee l.1.length v cost+qUnit (v+noneWidth l.1.length v)+3≤
-      noneFee (n+1) v cost+qUnit (v+noneWidth (n+1) v)+3:=by
-    unfold noneFee noneWidth sumVisit sumCap quotCap invBill qUnit
-    gcongr
-  have prefix:=Nat.add_le_add (Nat.add_le_add sel norm.2) root
-  exact ⟨⟨DC.1.trans wide,Nat.add_le_add_right (Nat.add_le_add prefix (DC.2.trans (dc.trans (Nat.le_add_right ..)))) 6⟩,
-    AC.1.trans wide,Nat.add_le_add_right (Nat.add_le_add prefix (AC.2.trans (ac.trans (Nat.le_add_left ..)))) 6⟩
+  obtain ⟨wide,dc,ac⟩:=netMono (w:=v) (k:=cost) len
+  have prep:=Nat.add_le_add (Nat.add_le_add sel norm.2) root
+  exact ⟨⟨DC.1.trans wide,Nat.add_le_add_right (Nat.add_le_add prep (DC.2.trans (dc.trans (Nat.le_add_right ..)))) 6⟩,
+    AC.1.trans wide,Nat.add_le_add_right (Nat.add_le_add prep (AC.2.trans (ac.trans (Nat.le_add_left ..)))) 6⟩
 
 #print axioms stripSelections_length
 #print axioms RailFace.numerics_fee

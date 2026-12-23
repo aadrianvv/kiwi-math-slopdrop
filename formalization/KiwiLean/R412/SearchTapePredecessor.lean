@@ -12,7 +12,8 @@ def beforeQ (t u : Fraction) := let p:=leQ t u;(!p.1,p.2+2)
 theorem beforeQ_true {u t:Fraction} (U:u.valid) (T:t.valid) :
     (beforeQ t u).1=true ↔ u.read<t.read := by
   change (!(leQ t u).1)=true ↔ _
-  rw [Bool.not_eq_true',Bool.eq_false_iff,leQ_read T U,not_le]
+  rw [Bool.not_eq_true',Bool.eq_false_iff]
+  exact (not_congr (leQ_read T U)).trans not_le
 
 def predWord (grid : List Fraction) (a t : Fraction) :=
   let f:=filterWire (beforeQ t) grid;let z:=compete true a f.1
@@ -41,7 +42,8 @@ theorem predWord_spec {grid:List Fraction} {S:Finset ℚ} (E:∀q,q∈grid.map F
     · change p.read≤_;rw [h];exact le_prev .. 
     obtain ⟨mem,lt⟩:=(B _).mp h
     exact lower_prev _ ((E _).mp (List.mem_map.mpr ⟨_,mem,rfl⟩)) lt
-  change (Finset.insert a.read (S.filter (·<t.read))).max' _≤p.read
+  change prev S a.read t.read≤p.read
+  unfold prev last
   apply Finset.max'_le
   intro q hq;rcases Finset.mem_insert.mp hq with h|h
   · rw [h];exact gt a List.mem_cons_self

@@ -47,7 +47,8 @@ theorem PatchPorts.inner_true [DecidableEq X] (p:PatchPorts X) (Q:Table X) (H:p.
 theorem PatchPorts.fence_true [DecidableEq X] (p:PatchPorts X) (Q:Table X) (H:p.Reads Q) (j x:X) :
     (p.fence j x).1=true ↔ x∈Q.fence j := by
   simp only [PatchPorts.fence,criterion,Bool.and_eq_true,p.inner_true Q H,Bool.or_eq_true,Bool.not_eq_true',
-    Bool.eq_false_iff,H.eq,H.colour,H.blocked,Table.fence,Finset.mem_filter]
+    Bool.eq_false_iff,H.colour,H.blocked,Table.fence,Finset.mem_filter]
+  exact and_congr_right (fun _=>or_congr_left (not_congr (H.eq (Q.color x) j)))
 
 def screenedWall (xs:List X) (where_:X→Bool×ℕ) (f:X→Fraction×ℕ) (cap:Fraction) :=
   let s:=filterWire where_ xs;let z:=wallWire f cap s.1;(z.1,s.2+z.2+3)
@@ -62,7 +63,7 @@ theorem screenedWall_read (xs:List X) (all:∀x,x∈xs) (where_:X→Bool×ℕ) (
   let ext:=extreme false (fun _=>(cap,1)) f v
   have FV:ext.1.valid:=extreme_holds false _ _ _ Fraction.valid C (fun u _=>⟨(D u).1,(D u).1⟩)
   have V:=(lowQ_read C FV).2
-  have W:(lowQ cap ext.1).1.valid:=V.elim (fun h=>h ▸ C) (fun h=>h ▸ FV)
+  have W:(lowQ cap ext.1).1.valid:=V.elim (fun h=>h.symm ▸ C) (fun h=>h.symm ▸ FV)
   exact ⟨W,wallWire_read x f d cap C v P (fun z _=>(D z).1) (fun z=>(D z).2)⟩
 
 def PatchPorts.rawClock (p:PatchPorts X) (xs:List X) (θ:Fraction) (j x:X) :=

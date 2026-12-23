@@ -1,4 +1,4 @@
-import KiwiLean.R412.SearchTapeExpectedAttempt
+import KiwiLean.R412.SearchTapeOriginalSender
 import KiwiLean.R412.SearchMetadataOriginalPage
 import KiwiLean.R412.SearchTerminalSenderTransport
 /-! An equality of the whole charged publisher, not just of the
@@ -9,7 +9,7 @@ set_option synthInstance.maxSize 8192
 set_option maxHeartbeats 260000
 noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PageMeta
-open BitWork ForestMeter Adaptive Perturbation
+open BitWork ForestMeter Adaptive Perturbation PrivateGrid
 variable {h n R M N l T t:ℕ} {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E} {z:SerialCell h (Fin n)} {s:z.2.key.Script}
 local notation "X" => z.2.key.Points (X:=Fin n)
 local notation "F" => z.2.key.Cells

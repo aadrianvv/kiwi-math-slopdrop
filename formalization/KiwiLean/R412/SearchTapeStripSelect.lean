@@ -22,7 +22,7 @@ theorem goOwners_len {α : Type} (far:α→α→Bool×ℕ) (l:List α) :
     (goOwners far l).1.length≤l.length := by
   induction l with
   | nil=>rfl
-  | cons i l h=>rw [goOwners];dsimp only;split <;>simp_all
+  | cons i l h=>rw [goOwners];dsimp only;split <;>simpa only [List.length_cons] using (by first | exact Nat.succ_le_succ h | exact h.trans (Nat.le_succ _) )
 
 theorem goOwners_spec (Q:Strip X n) (ε:ℚ) (far:Fin (n+1)→Fin (n+1)→Bool×ℕ)
     (F:∀i j,(far i j).1=true ↔ ε≤Q.d (Q.site i) (Q.site j)) (l:List (Fin (n+1))) :
@@ -34,8 +34,8 @@ theorem goOwners_spec (Q:Strip X n) (ε:ℚ) (far:Fin (n+1)→Fin (n+1)→Bool×
       rw [everyQ_true,←ih];simp [F]
     rw [goOwners,Strip.scan];dsimp only
     by_cases b:(everyQ (far i) (goOwners far l).1).1=true
-    · simp [b,H.mp b,ih]
-    simp [b,mt H.mpr b,ih]
+    · rw [ite_eq_left b,ite_eq_left (H.mp b),List.toFinset_cons,ih]
+    rw [ite_eq_right b,ite_eq_right (mt H.mpr b),ih]
 
 theorem goOwners_fee {α : Type} (far:α→α→Bool×ℕ) (l:List α) (L k : ℕ)
     (N:l.length≤L) (F:∀i j,(far i j).2≤k) :
@@ -59,7 +59,7 @@ theorem near50_read (i j:ℕ) : (near50 i j).1=true ↔ |(i:ℚ)-j|≤50 := by
   rw [Bool.and_eq_true,(eqAddr_read ..).1,(eqAddr_read ..).1,(subAddr_read ..).1,(subAddr_read ..).1,
     Nat.sub_eq_zero_iff_le,Nat.sub_eq_zero_iff_le,abs_le]
   have A: i≤j+50 ↔ (i:ℚ)≤j+50 := by exact_mod_cast Iff.rfl
-  have B: j≤i+50 ↔ (j:ℚ)≤i+50 := by exact_mod_cast Iff.rfl
+  have B : j ≤ i+50 ↔ (j:ℚ) ≤ i+50 := by exact_mod_cast Iff.rfl
   rw [A,B];constructor <;>rintro ⟨p,q⟩ <;>constructor <;>linarith
 
 theorem near50_work (i j : ℕ) : (near50 i j).2≤2*i+2*j+114 := by

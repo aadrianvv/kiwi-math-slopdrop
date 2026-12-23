@@ -22,24 +22,24 @@ def correctWords (lp : TapeRow m→TapeRow m×ℕ) (tol step : Fraction) (z : Ta
            if t.1.1 then (some x,t.2+2)
            else let v:=correctWords lp tol step z j t.1.2; (v.1,t.2+v.2+3)
 
-structure CorrectFields (lp : TapeRow m→TapeRow m×ℕ) (λp : Point m→Point m)
+structure CorrectFields (lp : TapeRow m→TapeRow m×ℕ) (lpFun : Point m→Point m)
     (A : ℕ) (tol step : Fraction) : Prop where
-  read : ∀u,u.ok→(lp u).1.ok ∧ (lp u).1.point=λp u.point
+  read : ∀u,u.ok→(lp u).1.ok ∧ (lp u).1.point=lpFun u.point
   threshold : tol.read=tolerance A
   fraction : step.read=Adaptive.step m A
   valid : tol.valid
 
-theorem correctStep_exact {lp : TapeRow m→TapeRow m×ℕ} {λp : Point m→Point m} {A : ℕ} {tol step : Fraction}
-    (H : CorrectFields lp λp A tol step) (z x : TapeRow m) (zo : z.ok) (xo : x.ok) :
+theorem correctStep_exact {lp : TapeRow m→TapeRow m×ℕ} {lpFun : Point m→Point m} {A : ℕ} {tol step : Fraction}
+    (H : CorrectFields lp lpFun A tol step) (z x : TapeRow m) (zo : z.ok) (xo : x.ok) :
     let t:=(correctStep lp tol step z x).1
-    let v:=λp (direction x.point z.point)
+    let v:=lpFun (direction x.point z.point)
     (t.1=true ↔ gap x.point z.point v≤tolerance A) ∧ t.2.ok ∧
       (t.1=false → t.2.point=move x.point v (Adaptive.step m A)) := by
   intro t v
   let d:=deltaRow x z; let u:=lp d.1; let g:=gapWords x d.1 u.1
   have ⟨D,E⟩:=deltaRow_spec x z xo zo
   obtain ⟨U,F⟩:=H.read _ D
-  have eq : u.1.point=v := F.trans (congrArg λp E)
+  have eq : u.1.point=v := F.trans (congrArg lpFun E)
   have ⟨G,ve⟩:=gapWords_spec x d.1 u.1
   have val : g.1.read=gap x.point z.point v := by rw [ve,E,eq]; rfl
   have tt:=leQ_read G.1 H.valid
@@ -52,9 +52,9 @@ theorem correctStep_exact {lp : TapeRow m→TapeRow m×ℕ} {λp : Point m→Poi
   simp only [hh,Bool.false_eq_true,false_iff,Bool.false_eq_false,implies_true,forall_const]
   exact ⟨(fun e=>q (tt.mpr e)),V.1,by simpa only [eq,H.fraction] using V.2⟩
 
-theorem correctWords_exact {lp : TapeRow m→TapeRow m×ℕ} {λp : Point m→Point m} {A : ℕ} {tol step : Fraction}
-    (H : CorrectFields lp λp A tol step) (z x : TapeRow m) (zo : z.ok) (xo : x.ok) (j : ℕ) :
-    ((correctWords lp tol step z j x).1.map TapeRow.point)=correct λp A z.point j x.point ∧
+theorem correctWords_exact {lp : TapeRow m→TapeRow m×ℕ} {lpFun : Point m→Point m} {A : ℕ} {tol step : Fraction}
+    (H : CorrectFields lp lpFun A tol step) (z x : TapeRow m) (zo : z.ok) (xo : x.ok) (j : ℕ) :
+    ((correctWords lp tol step z j x).1.map TapeRow.point)=correct lpFun A z.point j x.point ∧
     ∀u∈(correctWords lp tol step z j x).1,u.ok := by
   induction j generalizing x with
   | zero=>simp [correctWords,correct]

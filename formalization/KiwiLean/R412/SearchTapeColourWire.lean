@@ -25,6 +25,9 @@ def thresholds (ε K:Fraction) :=
   let f:=thresholdInputs ε K;let l:=Form.near.run f;let b:=Form.far.run f;let t:=Form.load.run f
   ((l.1,b.1,t.1),l.2+b.2+t.2+4)
 
+attribute [local irreducible] CellExpr.run CellExpr.limits CellExpr.mean
+
+set_option maxHeartbeats 260000 in
 theorem thresholds_spec (ε K:Fraction) (w:ℕ) (W:1≤w)
     (E:ε.valid ∧ ε.width≤w) (V:K.valid ∧ K.width≤w) :
     let a:=(thresholds ε K).1.1;let b:=(thresholds ε K).1.2.1;let c:=(thresholds ε K).1.2.2
@@ -39,6 +42,7 @@ theorem thresholds_spec (ε K:Fraction) (w:ℕ) (W:1≤w)
   have B:=CellExpr.run_spec Form.far f v w 2 H
   have C:=CellExpr.run_spec Form.load f v w 2 H
   obtain ⟨l,b,c,_⟩:=Form.means v
+  dsimp only [thresholds,cutsWidth,cutsFee]
   exact ⟨⟨L.1,L.2.1.trans l,L.2.2.1.trans (le_max_left ..)⟩,
     ⟨B.1,B.2.1.trans b,B.2.2.1.trans ((le_max_left ..).trans (le_max_right ..))⟩,
     ⟨C.1,C.2.1.trans c,C.2.2.1.trans ((le_max_right ..).trans (le_max_right ..))⟩,
@@ -50,6 +54,9 @@ def colourWire (mass:I→Fraction×ℕ) (point:I→X→Bool×ℕ) (f:X→Fractio
   let y:=profileWord rows.1 t.1.1 t.1.2.1 t.1.2.2 s u.1
   (y.1,rows.2+t.2+u.2+y.2+5)
 
+attribute [local irreducible] thresholds markSeeds retainedWord
+
+set_option maxHeartbeats 260000 in
 theorem colourWire_read (B:Bump.Exact.Weights I X) (mass:I→Fraction×ℕ) (point:I→X→Bool×ℕ)
     (f:X→Fraction×ℕ) (F:X→ℚ) (xs:List X) (z:X) (names:List I) (s ε K:Fraction) (x:X)
     (ev:ε.valid) (kv:K.valid) (N:names.Nodup) (labels:∀i,i∈names ↔ i∈B.labels) (cover:∀x,x∈xs)
@@ -64,7 +71,8 @@ theorem colourWire_read (B:Bump.Exact.Weights I X) (mass:I→Fraction×ℕ) (poi
     ⟨ev,(le_max_left ε.width K.width).trans (le_max_right ..)⟩
     ⟨kv,(le_max_right ε.width K.width).trans (le_max_right ..)⟩
   have Z:=profileWord_read H t.1.1 t.1.2.1 t.1.2.2 s (f x).1 A.1 B'.1 C.1 (coord x).1
-  refine ⟨certified_product ..,?_⟩
+  change CertifiedTape (profileWord _ t.1.1 t.1.2.1 t.1.2.2 s (f x).1).1 ∧ _
+  refine ⟨certified_product s _,?_⟩
   exact Z.trans (by rw [A.2.1,B'.2.1,C.2.1,(coord x).2];rfl)
 
 #print axioms thresholds_spec

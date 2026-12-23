@@ -1,4 +1,5 @@
 import KiwiLean.R412.SearchTapeReportDevice
+import KiwiLean.R412.SearchTapeOutputViews
 import KiwiLean.R412.SearchTapeGuardedPaint
 import KiwiLean.R412.SearchTapePageGame
 
@@ -18,7 +19,6 @@ def chainWire (x:Guarded A×ℕ) (f:A→Guarded B×ℕ):Guarded B×ℕ:=
   | none=>(none,x.2+2)
   | some none=>(some none,x.2+2)
   | some (some a)=>let b:=f a;(b.1,x.2+b.2+4)
-def mapPublic {A B:Type*} (f:A→B) (v:Guarded A):Guarded B:=v.map (Option.map f)
 def chainGuard {Z:Type*} (x:Guarded A) (f:A→Guarded Z):Guarded Z:=
   x.bind (fun a=>match a with | none=>some none | some v=>f v)
 

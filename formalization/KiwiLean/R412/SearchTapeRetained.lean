@@ -49,11 +49,11 @@ theorem keptCell_read {rows : List (I×MarkRecord)} {D:Marking I ℚ} (H:MarkInp
   by_cases c:(leQ v.1 B).1=true
   · have C : D.load t.read≤B.read := Z ▸ OK.mp c
     have J:(keptCell grid a B rows x t).1=(minusQ (lowQ x t).1 (lowQ x p.1).1).1:=by
-      unfold keptCell;dsimp only;rw [if_pos c]
+      unfold keptCell;dsimp only;rw [ite_eq_left c]
     rw [J]
     refine ⟨certified_plus ..,?_⟩
     rw [minusQ_read (a:=(lowQ x t).1) (b:=(lowQ x p.1).1) (lowQ_holds Fraction.valid xv tv xv tv)
-      (lowQ_holds Fraction.valid xv P xv P),(lowQ_read xv tv).1,(lowQ_read xv P).1,eq,cell,if_pos C]
+      (lowQ_holds Fraction.valid xv P xv P),(lowQ_read xv tv).1,(lowQ_read xv P).1,eq,cell,ite_eq_left C]
     rfl
   have C : ¬ D.load t.read≤B.read := fun h=>c (OK.mpr (Z ▸ h))
   unfold keptCell;dsimp only;rw [ite_eq_right c,cell,ite_eq_right C]
@@ -92,8 +92,9 @@ theorem retainedWord_read {rows : List (I×MarkRecord)} {D : Marking I ℚ} (H:M
 theorem profileWord_read {rows : List (I×MarkRecord)} {D:Marking I ℚ} (H:MarkInputs rows D)
     (a b B s x:Fraction) (av:a.valid) (bv:b.valid) (Bv:B.valid) (xv:x.valid) :
     (profileWord rows a b B s x).1.read=D.profile a.read b.read B.read s.read x.read := by
-  change (mulQ _ _).1.read=_
-  rw [mulQ_read,(retainedWord_read H a b B x av bv Bv xv).2];rfl
+  let q:=retainedWord rows a b B x
+  have v:q.1.read=D.trim a.read b.read B.read x.read:=(retainedWord_read H a b B x av bv Bv xv).2
+  exact (mulQ_read s q.1).trans (congrArg (fun z:ℚ=>s.read*z) v)
 
 #print axioms keptCell_read
 #print axioms retainedWord_read

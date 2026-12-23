@@ -11,11 +11,6 @@ noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase
 open Adaptive Markers Stretch.Cone.Run Stretch Spread BitWork Bump.Exact ForestMeter BoardMeter
 variable {h k:ℕ} (a:PriceCase h k)
-def equalityCash:=2*(1+a.m*(a.d+4)+3)+(2*a.m+2)+4
-def supportCash:=(3*(a.cache.labels.1.length*a.m)+1)*(a.d+1)+3
-def alphaCash (N:ℕ):=(3*N+6)+(3*N+6)+(1+a.w.numCols*(a.d+4)+3)+4
-def cartRate (N M s:ℕ):=3+a.equalityCash+a.supportCash+a.alphaCash N+a.scalarBudget+
-  (QueryCap.nat M).width+(QueryCap.nat M).fee+a.dynamicBoardWidth M s+a.dynamicProfileCash N M s+a.dynamicBlockCash N M s
 variable {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E} (p:Placement H a.z.2.key) (scr:a.z.2.key.Script)
 local notation "S" => (a.currentImage p scr).1
 local notation "D" => a.pageKeys p scr

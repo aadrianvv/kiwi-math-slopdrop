@@ -24,7 +24,8 @@ theorem rawWaiting_read (w:Fin s→ℕ×ℕ) (f:Fin s→Word→Guarded (WireOffe
   let st:=wordHistory (fieldRun w f) (List.finRange s) n p
   have K:=wordFinish_spec st (wordHistory_size (fieldRun w f) (List.finRange s) W F n p)
   unfold rawWaiting;rw [flatState_read]
-  unfold Arena.read;rw [←wordHistory_erase (fieldRun w f) (List.finRange s) n p,←K.1] <;>first|simp [eraseCell]|rfl
+  unfold Arena.read;rw [←wordHistory_erase (fieldRun w f) (List.finRange s) n p,←K.1]
+  simp [eraseCell,st]
 
 theorem packetWidthBound (w:Fin s→ℕ×ℕ) (B:ℕ) (H:∀i,(w i).1≤B):
     (List.ofFn fun i=>(w i).1).sum≤s*B:=by
@@ -51,8 +52,8 @@ theorem rawLapCost (w:Fin s→ℕ×ℕ) (f:Fin s→Word→Guarded (WireOffer A)�
   rw [(tickWord_work (fieldRun w f) u st K (fun i=>fee i _)).2,cnt] at C
   have b:(List.ofFn block).length≤s*B:=(List.length_ofFn (f:=block)).le.trans (packetWidthBound w B (fun i=>(Z i).1))
   unfold rawLapWork;rw [flatState_read];change (lap w f st (List.ofFn block)).2.2≤_
-  unfold lap
-  rw [popTensor w f st order u]
+  unfold lap;dsimp only
+  rw [show block=flatRound (fun i=>(w i).1) u from rfl,popTensor w f st order u]
   exact Nat.add_le_add_right (Nat.add_le_add (Nat.add_le_add P C) b) 4
 
 theorem flat_first_exit (w:Fin s→ℕ×ℕ) (f:Fin s→Word→Guarded (WireOffer A)×ℕ)

@@ -14,10 +14,12 @@ def unscaleWord (k : ℕ) (x : Fraction) :=
   let d:=addQ x (bitsOf (-3)); let z:=mulQ d.1 (integral (highBit k))
   (z.1,d.2+z.2+2*k+5)
 
+attribute [local irreducible] addQ mulQ exactWord gateWith
+
 theorem unscaleWord_spec (s : ℕ) {x : Fraction} (h : x.valid) :
     CertifiedTape (unscaleWord (s+m) x).1 ∧
     (unscaleWord (s+m) x).1.read=ExactLP.unscale m s x.read := by
-  refine ⟨certified_product ..,?_⟩
+  refine ⟨certified_product (addQ x (bitsOf (-3))).1 (integral (highBit (s+m))),?_⟩
   change (mulQ _ _).1.read=_
   rw [mulQ_read,addQ_read h (bitsOf_valid _),bitsOf_read,integral_read,highBit_num]
   simp [ExactLP.unscale,sub_eq_add_neg]
@@ -100,9 +102,9 @@ theorem minWord_read (P : System (Fin r) m) (ps : List (Fin r×Inequality m))
   let test:=ExactLP.test P (ps.map Prod.fst) s (rs.map entered) c.point
   have H:= exactWord_read test (testFace ps rs c s) (fun u h=>testFace_read P ps rs c s u h.1 base ok bok co)
     (ExactLP.valueBits m r s)
-  refine ⟨(unscaleWord_spec s H.1.1).1,?_⟩
+  refine ⟨(unscaleWord_spec (m:=m) s H.1.1).1,?_⟩
   change (unscaleWord _ _).1.read=_
-  rw [(unscaleWord_spec s H.1.1).2,H.2]; simp [ExactLP.minimize,test]
+  rw [(unscaleWord_spec (m:=m) s H.1.1).2,H.2]; simp [ExactLP.minimize,test]
 
 #print axioms testFace_read
 #print axioms testFace_work

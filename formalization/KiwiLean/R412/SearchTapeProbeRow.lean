@@ -1,3 +1,4 @@
+import KiwiLean.R412.PathCertificate
 import KiwiLean.R412.SearchTapePivot
 import KiwiLean.R412.SearchTapeRoundDirection
 import KiwiLean.R412.SearchTapeAffine
@@ -27,7 +28,8 @@ theorem rowCount (t i:Fin m) (l:List (Fin m)) : row t l i=unit t i-(l.count i:â„
   induction l with
   | nil=>simp [row]
   | cons j l ih=>
-    rw [row,ih];by_cases h:j=i
+    change row t l i-unit j i=_
+    rw [ih];by_cases h:j=i
     Â· subst j;simp [unit];ring
     simp [unit,h,List.count_cons_of_ne h]
 

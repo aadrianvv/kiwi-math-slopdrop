@@ -59,7 +59,7 @@ theorem flatLap_spec (w:Fin s→ℕ×ℕ) (f:Fin s→Word→Guarded (WireOffer A
   intro st
   let t:=wordHistory (fieldRun w f) (List.finRange s) n p
   have eq:st=t:=flatState_read ..;rw [eq]
-  unfold lap
+  unfold lap;dsimp only
   rw [popTensor _ _ t (tensorHistory_keys ..) u]
   have F:=wordFinish_spec (tickWord (fieldRun w f) u t).1 (tickWord_size (fieldRun w f) u t W
     (fun i=>fs i _) (wordHistory_size (fieldRun w f) (List.finRange s) W fs n p))

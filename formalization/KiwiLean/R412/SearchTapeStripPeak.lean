@@ -31,7 +31,7 @@ theorem netPeak_read (Q:Bump.Exact.Strip X n) (B:Bump.Exact.Weights I X) (s ε K
   have V (t) (ht:t∈vs) : ∃i: S,t=(d i.val).1 ∧ t.valid ∧ t.read=c (some i) := by
     rw [show vs=sel.map _ from gather_rows ..,List.mem_map] at ht
     obtain ⟨i,hi,rfl⟩:=ht
-    let j:S:=⟨i,eq ▸ List.mem_toFinset.mpr hi⟩
+    let j:S:=⟨i,by change i∈Q.chosen ε;rw [←eq];exact List.mem_toFinset.mpr hi⟩
     obtain ⟨U,L⟩:=absoluteGap_spec (f i x) (f i y) (F i hi x).1 (F i hi y).1
     exact ⟨j,rfl,U,L.trans (by rw [(F i hi x).2,(F i hi y).2];rfl)⟩
   let p:=compete true a.1 vs

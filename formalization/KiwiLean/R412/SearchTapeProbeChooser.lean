@@ -16,6 +16,7 @@ def probeOrder (xs:List X) (N:ℕ):List (ProbeKey X N):=
 def namedKey (s:Tower X M) (p:ProbeKey X N) : Probe X N :=
   ⟨p.1,p.2.1,centresWith s s.fastSeed p.1 (selectCell s p.1 p.2.1) p.2.2⟩
 
+omit [Fintype X] in
 theorem probeOrder_eq (xs:List X) (s:Tower X M) : (probeOrder xs N).map (namedKey s)=namedProbes s xs := by
   simp only [probeOrder,namedProbes,List.map_flatMap,List.map_map,Function.comp_def,namedKey]
 
@@ -54,11 +55,12 @@ theorem firstScanned {α β γ η:Type} (f:α→Option β×ℕ) (view:β→η) (
     cases e:(f i).1 with
     | none=>
       have no:¬bad (key i)=true:=by intro yes;rw [e,ite_eq_left yes] at h;contradiction
-      simp only [firstSuccess,e,List.map_cons,List.find?,no,Bool.false_eq_true,ite_eq_right,t]
+      have B:bad (key i)=false:=Bool.eq_false_iff.mpr no
+      simp only [firstSuccess,e,List.map_cons,List.find?,B,t]
     | some a=>
       have yes:bad (key i)=true:=by by_contra no;rw [e,ite_eq_right no] at h;contradiction
       rw [e,ite_eq_left yes] at h
-      simpa only [firstSuccess,e,List.map_cons,List.find?,ite_eq_left yes,Option.map_some] using h
+      simpa only [firstSuccess,e,List.map_cons,List.find?,yes,Option.map_some] using h
 
 def wordInspect (s:TapeTower X M) (hm:0<M) (eq:X→X→Bool×ℕ) (tag:Fin M×X→Fin M×X→Bool×ℕ)
     (base:ℕ→X→X→Fin m×ℕ) (extra:ℕ→ℕ→X→X→X→Fin m×ℕ) (v:TapeRow m) (xs:List X) (N:ℕ) :=
@@ -78,7 +80,7 @@ theorem wordInspect_read (s:TapeTower X M) (hm:0<M) (eq:X→X→Bool×ℕ) (tag:
     (d.failedProbe xs v.point) (fun q=>row (d.targetIndex q) (d.selected xs q v.point).flatten)
     (probeOrder xs N) (fun i _=>(probeAtKey_read s hm eq tag E base extra d v ok xs L B F i).1)
   rw [probeOrder_eq] at H
-  exact H.trans (by simp [RandomClock.inspect,Coordinates.scan,Function.comp_def])
+  exact H.trans (by simp [RandomClock.inspect,Coordinates.scan,Function.comp_def,T])
 
 #print axioms wordInspect_read
 end KiwiLean.R412.BitWork

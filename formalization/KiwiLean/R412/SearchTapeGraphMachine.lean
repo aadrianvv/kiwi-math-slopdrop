@@ -10,7 +10,7 @@ set_option autoImplicit false
 set_option synthInstance.maxSize 8192
 noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter
-open BitWork ForestMeter
+open BitWork ForestMeter PrivateGrid
 variable {h n:ℕ} {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E}
 def initialRefs (ps:List (ActualPage H h n)):WireState (Fin ps.length) DiskFrame×ℕ:=
   let z:=wireLength ps

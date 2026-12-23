@@ -22,10 +22,6 @@ local notation "A" => cutBound N (Fintype.card X)
 local notation "cart" => a.publishedCart p scr M
 local notation "dev" => a.publishedReport p scr
 
-def oldBox (nv ln N M s:ℕ):QueryCap:=
-  let r:=a.cartRate N M s
-  ⟨Kit.metricBits nv M N a.w.numCols ln (r+s+1)+1,oldLookup nv r⟩
-
 theorem reached_report (rows:List RawLine) (actual:linesView rows=namedView C.problem C.order)
     (cap rwid:ℕ) (nz:1≤rwid) (fits:∀v∈rows,v.cells.length≤cap ∧ v.Fits rwid)
     (sh:SupplySheet X a.z.2.key.Cells (outer m A) M N C.l C.steps (2*(C.l+4))) (u:C.Tape)

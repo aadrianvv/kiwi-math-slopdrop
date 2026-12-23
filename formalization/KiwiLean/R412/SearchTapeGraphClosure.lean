@@ -16,7 +16,7 @@ noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter
 open BitWork ForestMeter PrivateGrid Stretch.Cone.Run
 variable {V E:Type} [Fintype V] [Fintype E] [DecidableEq E] [Nonempty E]
-def hostCharge (H:Diagram V E):ℕ:=100*(1+Fintype.card V+Fintype.card E)^2
+def hostCharge (_H:Diagram V E):ℕ:=100*(1+Fintype.card V+Fintype.card E)^2
 def GraphClaim (H:Diagram V E) (K:ℕ) : Prop :=
   ∀(n:ℕ)(bits:Word)(L:SourceLaws n bits)(len:bits.length=n^2)(hn:2≤n)(con:(sourceGraph n bits L).Connected),
     let h:=hostCharge H;let G:=sourceGraph n bits L
@@ -27,7 +27,7 @@ def GraphClaim (H:Diagram V E) (K:ℕ) : Prop :=
       (start.2:ℝ)+c≤((n+2)^K:ℕ)) ∧
     ∀(t:ℕ)(history:Fin t→FlatEvt (deckWidth pages)),machineAnswer bits pages t history≠none→
       ∃p,machineAnswer bits pages t history=some(some p) ∧
-        (p.1.interpret n).Valid H G p.2.read ∧
+        (p.1.interpret n).Valid H G p.2.read ∧ H.Admits G p.2.read ∧ H.optimum G≤(p.2.read:ℝ) ∧
         (p.2.read:ℝ)≤2*price h*H.optimum G*Real.log (2*(n:ℝ))^31
 theorem physical_closure (H:Diagram V E) (hh:H.Whole) (raw:AllReceipts H (hostCharge H)) (J:ℕ)
     (charged:AllSendFees H (hostCharge H) J):∃K:ℕ,GraphClaim H K:=by
@@ -75,6 +75,9 @@ theorem physical_closure (H:Diagram V E) (hh:H.Whole) (raw:AllReceipts H (hostCh
   have yes:flatAnswer width run t u≠none:=(machineAnswer_flat bits pages t u) ▸ stop
   obtain ⟨p,hp,truth,near⟩:=flatAnswer_quality width run bound sized (fun disk q=>(disk.interpret n).Valid H G q)
     valid (2*price h*H.optimum G*Real.log (2*(n:ℝ))^31) win t u yes
-  exact ⟨p,(machineAnswer_flat bits pages t u).trans hp,truth,near⟩
+  letI : Nontrivial (Fin n):=Fintype.one_lt_card_iff_nontrivial.mp (by simpa only [Fintype.card_fin] using hn)
+  have attained:=truth.admits
+  have lower:BddBelow {c|H.Admits G c}:=⟨1,fun _ test=>Diagram.Admits.one_le test con⟩
+  exact ⟨p,(machineAnswer_flat bits pages t u).trans hp,truth,attained,csInf_le lower attained,near⟩
 #print axioms physical_closure
 end KiwiLean.R412.Routing.Diagram.Search.StaticMeter

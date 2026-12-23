@@ -73,6 +73,9 @@ def patchWidth (r w:ℕ):=profileCap r w+(3*w+1)
 def patchBill (n r w k:ℕ):=markBill n r w k+wallBill n w (fenceFee k)+profileFee r w+qUnit w+
   wallBill n (3*w+1) (k+2)+wallBill n (3*w+1) (k+2)+cmpCap (patchWidth r w)+cmpCap (patchWidth r w)+9
 
+attribute [local irreducible] CellExpr.run CellExpr.limits CellExpr.mean
+
+set_option maxHeartbeats 420000 in
 theorem PatchPorts.Limits.valueWord_fee {p:PatchPorts X} {w k} (H:p.Limits w k) (ww:1≤w)
     (mass:I→Fraction×ℕ) (point:I→X→Bool×ℕ) (xs:List X) (z:X) (names:List I) (θ B s:Fraction)
     {D:Marking I ℚ} (mread:MarkInputs (p.markPage mass point xs z names θ).1 D)

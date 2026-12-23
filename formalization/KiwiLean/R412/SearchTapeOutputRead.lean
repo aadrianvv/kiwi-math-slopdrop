@@ -12,7 +12,7 @@ def unname (h:0<n) (p:ℕ⊕ℕ):Fin n⊕Fin z:=
   | .inl j=>if l:j<n then .inl ⟨j,l⟩ else .inl ⟨0,h⟩
   | .inr j=>if l:j<z then .inr ⟨j,l⟩ else .inl ⟨0,h⟩
 theorem unname_true (h:0<n) (u:Fin n⊕Fin z):unname h (interpretedName u)=u:=by
-  cases u <;>simp [unname,interpretedName,Fin.isLt]
+  cases u <;>simp [unname,interpretedName]
 
 def DiskFrame.frame (r:DiskFrame) (h:0<n):Frame (Fin n⊕Fin z) (Fin f) where
   path g:=((walkAt [] r.paths g).1.map DiskName.address).map (unname h)

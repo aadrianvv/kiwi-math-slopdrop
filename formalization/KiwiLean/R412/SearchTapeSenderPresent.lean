@@ -35,7 +35,7 @@ theorem senderForCode_present (placed:placementBook H a.z.2.key=some p)
     (a.senderForCode p s placed bits (List.ofFn b)) q rows=a.submittedWork p s bits b q rows:=by
   rw [a.senderForCode_pair_eq p s placed bits b q rows]
   have eg:cloneWord OP.regs.gridAlphabet=grid:=congrArg (fun (t:PageMeta H a.z s)=>cloneWord t.regs.gridAlphabet) (a.expected_original p s).symm
-  unfold PageMeta.senderSheet;dsimp only [eq_mpr_eq_cast,cast_eq,Eq.ndrec_refl]
+  unfold PageMeta.senderSheet;dsimp only
   rw [verifierAt_present H _ _ p placed]
   dsimp only [submittedWork,freezeVerifier];rw [show cloneWord (readSupplyRegisters OP).1.2.gridAlphabet=grid from eg]
   rfl

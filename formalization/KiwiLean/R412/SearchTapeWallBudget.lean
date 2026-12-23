@@ -27,7 +27,7 @@ theorem screenedWall_fee (xs:List X) (pred:X→Bool×ℕ) (f:X→Fraction×ℕ) 
   have L:=filterWire_fee pred xs k P
   have A:=(select_cost sw.2 Z.2).1
   have O: (lowQ cap z.1).1=cap ∨ (lowQ cap z.1).1=z.1:=(lowQ_read sw.1 Z.1).2
-  have V:(lowQ cap z.1).1.valid ∧ (lowQ cap z.1).1.width≤w := O.elim (fun h=>h ▸ sw) (fun h=>h ▸ Z)
+  have V:(lowQ cap z.1).1.valid ∧ (lowQ cap z.1).1.width≤w := O.elim (fun h=>h.symm ▸ sw) (fun h=>h.symm ▸ Z)
   refine ⟨V.1,V.2,?_⟩
   change l.2+(z.2+(lowQ cap z.1).2+3)+3≤_
   change l.2≤_ at L
