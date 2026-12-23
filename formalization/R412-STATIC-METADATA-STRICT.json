@@ -1338,6 +1338,27 @@
       "object_sha256": "fd007beb51693c5ab4801dffe6f729e25a793bafac6de8f9839437ccbfb3295d",
       "log_sha256": "8ad2b1ebc39850e4856d7caff10628e4607d7132114b3e10253a7dc10cb7bc4a",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.actualTerminalReceipt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAttemptTransport",
+      "source_sha256": "656362c4d15d4b0db337d54ba6d9e7fb5e4bb4d48feb6a968609f662534afd91",
+      "object_sha256": "3845f571a931427b6a42fe6daa062c94b88d7b4f0418b9003a762e3730ee20d1",
+      "log_sha256": "bfbf2805f88080cd1874ae380a20328ddbf09078da20ff8edb9acad9ef901705",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PageMeta.tryPositive_transport' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchTapeCoinAlign",
+      "source_sha256": "af7bcd18cb69580a76c4e59a7b71b59228adea01eea888b12a9bea3626859a85",
+      "object_sha256": "7e48b6ffee08bca1fc4c4a117c74a9a872778f2d8f2ab913814ccbdd454cccc6",
+      "log_sha256": "f7d7ad918757846e0cd01ac7646774b2a08436618199d1f6e14776e23833a4d7",
+      "audit": "'KiwiLean.R412.BitWork.alignBits' depends on axioms: [Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPaidLottery",
+      "source_sha256": "a328e083bb7db92aa8b8af889a09a54c29251745d3b1449d2e0f425ac02e028e",
+      "object_sha256": "e9ae15998ee48f46bbda648292de1b532fc63d20c946aa103b4d5fa34bd9b513",
+      "log_sha256": "7f5153063c3df511fcc9e1e0c3d9b724d088e500ffc812d73d3e3297bf638861",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.paidLottery' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
