@@ -820,9 +820,9 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 
 [Matrix-norm infrastructure](S0256-SCOPE.md) proves the Euclidean-column Hadamard inequality, column and real-eigenvalue operator-norm bounds, and norm one for nonempty diagonal sign matrices. The sign-real radius, central determinant lower bound, global Hölder assembly, and sharpness family remain outside the checked scope. Run `./replays/check-s0256.sh` for the strict cold replay and axiom audit.
 
-## R200: minimum expected IID permutation LCS (partial upper bound)
+## R200: minimum expected IID permutation LCS (prime-cube law verified)
 
-The [finite uniform-expectation development](R200-SCOPE.md) proves a uniform-order mean bound `≤8√p`, then reuses the exact R209 field-order formulas to bound two independent uniform draws by `68p`. Every fixed-subset restriction preserves the bound. Packaging the restricted law on `S_n`, the arbitrary-`n` asymptotic estimate, and the three-permutation lower bound remain open. Run `./replays/check-r200.sh` for the strict cold replay and axiom audit.
+The [finite-law development](R200-SCOPE.md) proves a uniform-order mean bound `≤8√p`, the exact three-permutation product inequality, and the lower bound `p^(1/3)` for every finite law. It constructs an actual IID permutation law for `n = p³` with `n^(1/3) ≤ E[LCS] ≤ 68 n^(1/3)`. Arbitrary-`n` restriction, prime selection, and the infimum over all laws remain open. Run `./replays/check-r200.sh` for the strict cold replay and axiom audit.
 
 ## S0282: progression-free thin sumsets (partial geometry)
 

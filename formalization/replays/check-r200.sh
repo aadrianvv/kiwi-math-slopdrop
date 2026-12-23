@@ -1,7 +1,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 export PATH="$HOME/.elan/bin:$PATH"
-lake build KiwiLean.R200.Draw
+lake build KiwiLean.R200.PermutationLaw
 cold=$(mktemp -d)
 trap 'rm -rf "$cold"' EXIT
 old=$(lake env printenv LEAN_PATH)
@@ -29,4 +29,10 @@ compile KiwiLean.R200.Uniform
 compile KiwiLean.R200.OrderMean
 compile KiwiLean.R200.FieldMean
 compile KiwiLean.R200.Draw
+compile KiwiLean.R200.Ending
+compile KiwiLean.R200.LowerBound
+compile KiwiLean.R200.Probability
+compile KiwiLean.R200.Rank
+compile KiwiLean.R200.Pushforward
+compile KiwiLean.R200.PermutationLaw
 lean -j1 -DwarningAsError=true --error=hasSorry checks/R200Audit.lean

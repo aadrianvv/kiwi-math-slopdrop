@@ -1,4 +1,4 @@
-import KiwiLean.R200.Draw
+import KiwiLean.R200.PermutationLaw
 
 #print axioms KiwiLean.R200.uniformAvg_product_left
 #print axioms KiwiLean.R200.uniformAvg_ite_fst
@@ -10,3 +10,12 @@ import KiwiLean.R200.Draw
 #print axioms KiwiLean.R200.uniformDrawLCS_le
 #print axioms KiwiLean.R200.uniformDrawPairLCS_le
 #print axioms KiwiLean.R200.uniformRestrictedDrawLCS_le
+#print axioms KiwiLean.R200.endingLength_strictMono
+#print axioms KiwiLean.R200.card_le_commonOrderLength_product
+#print axioms KiwiLean.R200.cubeRoot_card_le_pairExpectation
+#print axioms KiwiLean.R200.commonOrderLength_keyPermutation
+#print axioms KiwiLean.R200.pairExpectation_mapLaw
+#print axioms KiwiLean.R200.pairExpectation_drawLaw
+#print axioms KiwiLean.R200.le_pairExpectation_drawLaw
+#print axioms KiwiLean.R200.pairExpectation_drawLaw_le
+#print axioms KiwiLean.R200.pairExpectation_drawLaw_bounds

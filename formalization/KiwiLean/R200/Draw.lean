@@ -9,6 +9,10 @@ abbrev Draw (p : ℕ) := ZMod p × (ZMod p ≃ Fin p) × (ZMod p ≃ Fin p)
 def drawKey {p : ℕ} [Fact p.Prime] (d : Draw p) :=
   orderKey d.1 d.2.1 d.2.2
 
+theorem drawKey_injective {p : ℕ} [Fact p.Prime] (d : Draw p) :
+    Function.Injective (drawKey d) :=
+  orderKey_injective d.1 d.2.1 d.2.2
+
 noncomputable def drawLCS {p : ℕ} [Fact p.Prime] (d e : Draw p) : ℕ :=
   commonOrderLength (drawKey d) (drawKey e)
 
