@@ -1,0 +1,6 @@
+Strict exit 0.
+source SHA256 fa57a22bed891ccb56e4b34caa3a9299e804ac98f466fecfd7329b835a9158ff
+object SHA256 b4a3878ce00b7d81b6ec37a4f282fd756df7c52839735cd6f31800d02fcdd432
+'KiwiLean.S0012.hellinger_le_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.tv_affinity_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.affinity_defect' depends on axioms: [propext, Classical.choice, Quot.sound]

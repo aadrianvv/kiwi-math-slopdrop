@@ -1,0 +1,5 @@
+Strict exit 0.
+source SHA256 b6c999bb13ad90e4a252ab1d624c43b9433ab5f7228b7be6c1c68b9b6fc443fd
+object SHA256 9022842e0ed70294da297620495bdbd5c01a31df0914084942257ed8523aee90
+'KiwiLean.S0012.spine_mass_sum_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.spine_path_extend_test' depends on axioms: [propext, Classical.choice, Quot.sound]

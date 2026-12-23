@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 a78276234828be112453c05d857cbef04f06ed04eb949b26c865e982b63db6e4
+object SHA256 df2b7254dfd932312836588eedffad6986464b6e1f7c25e5aa22ac691917f07a
+'KiwiLean.S0012.ae_every_legal_descendant' depends on axioms: [propext, Classical.choice, Quot.sound]
