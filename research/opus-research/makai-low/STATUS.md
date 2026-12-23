@@ -17,3 +17,5 @@ W = sum 2^-codim of a mixed family.
    Theorems 5, 6 of Schuermann-Swanepoel math/0506240 (6- and 7-point antipodal sets) for (s,p)=(3,3),(2,5); (1,7) by equality in Danzer-Grunbaum).
    This does NOT give N(k,3)<=8 (families of codim 3 need not live in R^3: strict 8-member families spanning R^4, R^5 exist numerically).
 ## (B) nothing proved. Search with real-size members (weak.cpp in scratch): segments in R^4: 8 found often, 9 never, 8+point never (eps 0.1).
+## New (floating point): strict family with codims 3^8,4 (W=17/16) in R^5 (8 two-dim sets + 1 segment), found by "squeezing" a 3^8,5 solution with
+margin 5e-5 (found_3x8_4.txt: tensor factors as in ../makai/explore_ranks.cpp). Small margins matter: 2e-4 failed, 5e-5 worked. Next: squeeze 4->3 (A), ambient 5->4 (B).

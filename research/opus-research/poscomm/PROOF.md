@@ -291,3 +291,31 @@ review. **Theorem 1 rests on the hand proof only**: no computation reaches its p
 6. The author's two last edits (a remark on complex lattices by complexification; in Remark 5.1 "do not exist for
    general C" → "for the adjacency operators C₀ of Section 1") and the final STATUS.md update were never applied; see
    the index.
+
+## Remarks added after the second review
+
+A second independent AI referee, who did not read the first report or the remarks above until its own verdict was
+written, rederived Theorem 1 and found **no gap and no wrong constant** ([report](../poscomm-review2/REPORT.md)).
+The review took under five minutes, so it should be weighed accordingly. It is not human peer review; two agreeing
+AI reviews may share blind spots.
+
+1. **Cross-block terms.** A and B may have entries between different blocks. Compressing AB − BA to block n gives
+   [A_nn, B_nn] + Σ_{m≠n}(A_nm B_mn − B_nm A_mn), and the cross terms vanish term by term: all of Ω is put in one
+   global order in which each Ω_n is an interval, H makes every consecutive entry of C positive, Lemma 4 makes A and
+   B upper triangular for that order, and A(x,z)B(z,y) ≠ 0 with x, y ∈ Ω_n then forces x ≤ z ≤ y, so z ∈ Ω_n.
+2. **Lemma 4.** Both cases rederived with signs. Compactness is used only for Krein–Rutman applied to GKG, whose
+   entries are all positive; it is needed (the report gives a positive non-compact pair with a lower triangular
+   factor).
+3. **Lemma 2.** The net depends only on M and N. The test vector is built from S itself; its self-terms vanish
+   exactly (by the cut-off in type I, by unique paths in type II); the other terms are decoupled by a random split
+   and the conditioning is legitimate. The union bound 3·exp(2N² ln(16M²N+1) − 2.3N³) closes because L = N³.
+   Parameters are chosen in the order M, R, graph, s, m, L. The referee rates Steps 3–6 the most delicate part.
+4. **Other checks.** The lattice norm and its normalisations hold for every outcome; C is compact and
+   quasinilpotent; the assembly forces ‖A‖‖B‖ ≥ n for every n; nothing in arXiv:1707.00882 contradicts the claim;
+   the argument does not prove too much (paths fail the colouring step, ℓ^p norms fail Lemma 2, in finite dimension
+   only the cost is bounded below).
+5. **Computations** (`check2.py`, exact; rerun by the coordinating session, passes): the entry identity; unique
+   paths on 75 random graphs; the norm properties and Steps 3–5 on 12 toy lattices; the non-compact example; the
+   Step 6 inequalities with 60-digit logarithms at placeholder parameter values.
+6. **Not checked in the second review:** Theorem 2; priority; the original sources for Erdős's theorem,
+   Krein–Rutman and Chernoff bounds.
