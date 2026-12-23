@@ -99,6 +99,27 @@
       "object_sha256": "a1e9bd64071fed11108598cf3104ffcbe441dbba59eabef21e41df5657c70f43",
       "log_sha256": "3d0f138a8007785648715599c256d93051d63fee4372acfa2f3b384131adb346",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.distCell_val' does not depend on any axioms\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.BFSCell_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.labelTicket_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.labelTicket_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.frozenRead_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.flagBoard_cost' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_ordered' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_paired' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_tied' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAddressScan",
+      "source_sha256": "fa1f3e53756049feffab40624593068000fd5e6eb4c02568a78d0f2cac9109e5",
+      "object_sha256": "8d68df1254a9f8ee0a79d7a6446ebd7132d2c02bba3a2083ec91c8915872aab7",
+      "log_sha256": "e3c8861ac3f9ed92eb204c0796e49e27d9bbef58615e50070d1c2cf225d072b9",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadataAddress_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAddressBook",
+      "source_sha256": "723ba42f5e218d88b1595c1343778ffafd10536c0c35f652f99744b71bd3fbfd",
+      "object_sha256": "0541af61ae0e96ac17b5fb27b5c8ecc1dbc36b78b5988e10b00ee880143fdb81",
+      "log_sha256": "0a6803e1a5d3f6cad48ab45a5efa445053c6dcff4808162feae1fa48cbe8cada",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadataAlphabet_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadataAddress_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAddresses",
+      "source_sha256": "9884f83ac9ca83c0f98e24269a3b3f69d1c71ad29791df5956b834bfcae96eb7",
+      "object_sha256": "57f043232888194d8ae5bf51737c2797c3b6d2a4440ff2d5b7fc34daf4b2e1c6",
+      "log_sha256": "f2b6832245a2f09d64275ac1787347681be7db1c3dff2692956235506841f304",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_clock_base' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_clock_extra' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_strip_index' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
