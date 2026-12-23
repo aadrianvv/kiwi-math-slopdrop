@@ -1,0 +1,5 @@
+Strict exit 0.
+source SHA256 d69afc0f2bec9a28380895d79be302133ab1b2fa4f024c8bd8996e96b7799a51
+object SHA256 f867ade3aa0f845f548678d33cbbc08f3a81874a1da1d38ae38d10923c748698
+'KiwiLean.S0012.weightCDF_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.actual_weightCDF_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+Strict exit 0.
+source SHA256 2e5776451950b2ef6ec9a572f218ae14e86e20997c7c7165713c8e6b48c4bc36
+object SHA256 69e040488ea1e1f2fcc19eadff6718617284e655db5e9fb9dfd8d680f7b8cf02
+'KiwiLean.S0012.childSumEvent_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.childSumEvent_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
