@@ -1,0 +1,41 @@
+{
+  "module": "KiwiLean.R007.TruncatedCovariance",
+  "scope": "Checked Gaussian kernel or process component of the fixed-size graphical partition estimates. Does not by itself certify a positive partition persistence equivalent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/TruncatedCovariance.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CuspCovariance": "e27b731a9e6f9dc03a78b82494d94656827faa1a758710e4483618bec9d6eaba"
+  },
+  "source_sha256": "95db3eeb071ea843f18849d979b857c626d207c51f85d17bbb946c33324a28ec",
+  "object_sha256": "d9e160fcc0fb2936a9083174d8bb0b1d1f7a3125e6e91e60c9e8814d99d0a1b2",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.TruncatedCovariance\t95db3eeb071ea843f18849d979b857c626d207c51f85d17bbb946c33324a28ec\td9e160fcc0fb2936a9083174d8bb0b1d1f7a3125e6e91e60c9e8814d99d0a1b2\t3.741",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.before_factor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.after_factor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.truncated_gram",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R007.Gaussian.before_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.after_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.truncated_gram' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
