@@ -812,6 +812,25 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 
 [Full ranked scope](S0002-SCOPE.md) verified, including strict unrestricted girth and nonellipsoidal equality at 2π. [Strict replay](replays/check-s0002.sh).
 
+## S0369: distinct-summands Balog–Szemerédi counterexample
+
+[Tao's §4.9 question](S0369-SCOPE.md) is answered negatively at `K = 1`: for every `δ`, retention `c`
+and proposed constant `C` there is a `δ`-dense digit-box graph whose restricted sumset is strictly
+smaller than `|A|` and for which *every* rectangle of relative sizes at least `c` has full sumset
+larger than `C|A|`. The formalization also checks both halves of the minimax `Θ_c(1+εn)` — the
+Chebyshev lower bound `(c³/32)(1+εn)qⁿ` and the inclusion–exclusion upper bound `(1+εn)qⁿ` — and the
+exact edge count. The aspect-ratio refinement is not formalized. See the
+[strict replay script](replays/check-s0369.sh).
+
+## S0141: Lassak's simplex-cycle inequality
+
+[Full ranked scope](S0141-SCOPE.md) is verified in an arbitrary real inner product space, so the
+ambient dimension may exceed the simplex dimension: for a convex body `{x | N x ≤ 1}` of a gauge,
+`(d+1)^(d+1) vol_d(S)/M_d(K) ≤ (∑ i, N (y_{i+1} - y_i))^d` for every nondegenerate `d`-simplex,
+with the root form and the planar `3√3` perimeter bound for maximum-area triangles. Volumes are
+intrinsic Gram-determinant volumes, and the transport from coordinates uses an isometry onto the
+span of the difference family. See the [strict replay script](replays/check-s0141.sh).
+
 ## S0012: Galton–Watson flow dimension
 
 [Both ranked scopes](S0012-SCOPE.md) are verified: the strictly positive intrinsic heavy-tailed witness on actual boundary measures, and the general finite-extra-power strict dimension-drop theorem. [Strict replay](replays/check-s0012.sh).
