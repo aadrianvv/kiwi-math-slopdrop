@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchForestOwnerOrder",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestOwnerOrder.lean",
+  "source_sha256": "2871a90852983738eaf5e8bddfa7435ea9d1f367f203dc68040c6e783d85562f",
+  "object_sha256": "f3ae289cc670d074d85ade2a35f3ffc8bfd4fad5d23e7d6c6ca4fb77a4dcc19e",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestOwnerOrder\t2871a90852983738eaf5e8bddfa7435ea9d1f367f203dc68040c6e783d85562f\tf3ae289cc670d074d85ade2a35f3ffc8bfd4fad5d23e7d6c6ca4fb77a4dcc19e\t3.820",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.streamed_owner_forest_rows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.streamed_shape_forest_rows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.streamed_owner_forest_rows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.streamed_shape_forest_rows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
