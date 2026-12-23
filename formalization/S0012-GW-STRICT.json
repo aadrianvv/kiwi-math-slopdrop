@@ -505,6 +505,20 @@
       "object_sha256": "99bb3cd3e9aed4dd77de1e59b0b34faf34e5fff902f94fd8196534d3c908e54d",
       "log_sha256": "c00af994ed61924df36a559eeafb24295fa39940a6690e21ef84ab3e6fd9ec84",
       "audit": "'KiwiLean.S0012.Schedule.star_transition_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.Schedule.ordinary_transition_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.cleanThrough_on_ball' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/BoundarySegments",
+      "source_sha256": "8904390ef26bd33853937bb4213ec1e6e9f0a89d9451e1a507195c90a5b23e0d",
+      "object_sha256": "05b0180ef746659bf0318d704b4ba2fb7d32c0c01d22af04cd4ff0330ec37bb3",
+      "log_sha256": "bb5f18441d2f2e1b209297010a22e800d5147203d0781e2a3dc12b1f14970315",
+      "audit": "'KiwiLean.S0012.consistent_afterCone' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.seq_eq_prepend_tail' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/PhysicalSegment",
+      "source_sha256": "f0ab95800cac9cf3e5a0ff33e0a4e29a00070f1486056e4043c0ffdc79b63431",
+      "object_sha256": "36bb62e39c3b418188dc2af1857ed89210437a14f2ed0d8cc288204d1b1f5695",
+      "log_sha256": "a609aa1a9f9d0e1ddbb1c76eca070181f9adac9d50d0ec11afc070a12ec978a5",
+      "audit": "'KiwiLean.S0012.Schedule.terminal_realized' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.stage_star_realized' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
