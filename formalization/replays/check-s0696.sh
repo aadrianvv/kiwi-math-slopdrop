@@ -53,4 +53,6 @@ lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0696/EdgeCounts.olean" KiwiLean/S0696/EdgeCounts.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0696/TriangleCounts.olean" KiwiLean/S0696/TriangleCounts.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0696/Orientability.olean" KiwiLean/S0696/Orientability.lean
 lean -j1 -DwarningAsError=true --error=hasSorry checks/S0696Audit.lean

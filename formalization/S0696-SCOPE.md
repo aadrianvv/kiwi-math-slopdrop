@@ -1,6 +1,6 @@
 # S0696 formalization scope
 
-Status: 🟡 manuscript §2 is fully verified: both unique-sum cases, the complete cyclic Gray ordering, middle deletion, the odd mixed cycle, arbitrary-summand uniqueness, and exact integer/modular `B`/`C` cardinalities. The tagged tripartite semantics, ordered-triangle classifier, all actual cyclic links, exact vertex count `n_D = 3(2D+1)^(D−1)`, exact edge count `e_D = 3(2D+1)^(D−1)(D!−1)`, arbitrary-tag triangle normalization, exact graph-triangle count `f_D = 2(2D+1)^(D−1)(D!−1)`, and global connectedness for `D ≥ 4` are also checked. Orientability, flag-surface assembly, connected sums, and all quantitative asymptotics remain open.
+Status: 🟡 manuscript §2 is fully verified: both unique-sum cases, the complete cyclic Gray ordering, middle deletion, the odd mixed cycle, arbitrary-summand uniqueness, and exact integer/modular `B`/`C` cardinalities. The tagged tripartite semantics, ordered-triangle classifier, all actual cyclic links, exact vertex count `n_D = 3(2D+1)^(D−1)`, exact edge count `e_D = 3(2D+1)^(D−1)(D!−1)`, arbitrary-tag triangle normalization, exact graph-triangle count `f_D = 2(2D+1)^(D−1)(D!−1)`, global connectedness for `D ≥ 4`, and opposite two-triangle orientation at every root edge of each of the three color pairs are also checked. Arbitrary-endpoint orientability packaging, flag-surface assembly, connected sums, and all quantitative asymptotics remain open.
 
 ## Checked statements
 
@@ -127,6 +127,10 @@ The map is injective, not merely surjective. Membership in the unordered triple 
 
 For counting, `validOrderedTriangleParamsEquiv` identifies a valid ordered triangle with `(x,j,sign)`, where `x` is an arbitrary zero-sum coordinate vector, `j` is the cycle-sum index, and the Boolean sign chooses `i = j` or `i = next j`. The two choices are disjoint because `next_ne_self` follows from `next_next_ne_self` and the verified lower bound `3 ≤ d`. The fixed-sum layer count therefore gives `L × d × 2` valid ordered triangles. Finally, `card_cliqueFinset_s0696Graph` transfers this through the clique equivalence and `length_deletedGrayVectors`, proving exactly `f_D = 2(2D+1)^(D−1)(D!−1) = 2Ld` for every `D ≥ 3`. This is the exact graph 3-clique count; it does not by itself assemble a flag surface or prove orientability.
 
+### Root-edge orientability
+
+`KiwiLean/S0696/Orientability.lean` defines the cyclic predecessor `prev`, proves `next_prev` and `prev_next`, and assigns each valid ordered triangle a Boolean sign. `OrientedEdge` records the three directed edges induced by the forward color order `A,B,D` or its reverse. At an `A–D` root edge, `ad_edge_orientation_root` proves that exactly `(x,j,j)` and `(x,next j,j)` are incident, with opposite orientations. At an `A–B` root edge, `ab_edge_orientation_root` proves the same for `(x,i,i)` and `(x,prev i,prev i)`, using `next_prev` to identify their `B` vertices. At a `B–D` root edge, `bd_edge_orientation_root` constructs the forward triangle with `A = y−b_(prev k)` and the backward triangle with `A = y−b_(next k)`, both with `B = y` and `D = y+b_k`. Their shared-edge equations give `c_j = b_i+b_k`; `modCycleSum_unique` then excludes every other incident triangle. These are complete root-edge statements, including uniqueness and opposite induced directions; arbitrary-endpoint packaging and topological surface assembly remain separate.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -135,8 +139,8 @@ From `formalization` run:
 ./replays/check-s0696.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean`, `Modular.lean`, `Cycle.lean`, `Gray.lean`, `Inverse.lean`, `Delete.lean`, `Surface.lean`, `Links.lean`, `DLinks.lean`, `BLinks.lean`, `Counts.lean`, `Connected.lean`, `EdgeCounts.lean`, and `TriangleCounts.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 136 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean`, `Modular.lean`, `Cycle.lean`, `Gray.lean`, `Inverse.lean`, `Delete.lean`, `Surface.lean`, `Links.lean`, `DLinks.lean`, `BLinks.lean`, `Counts.lean`, `Connected.lean`, `EdgeCounts.lean`, `TriangleCounts.lean`, and `Orientability.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 141 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The actual tripartite graph is defined, its ordered `A,B,D` triangles are classified, every actual vertex link is proved to be a single `2d`-cycle, its vertex, edge, and graph-triangle counts are exactly `3L`, `3Ld`, and `2Ld`, arbitrary-tag triangle normalization is proved, and it is connected for `D ≥ 4`. Orientability, flag-surface assembly, connected sums, all-order padding, every orientable/nonorientable genus, and all quantitative edge/vertex asymptotics remain unformalized. Manuscript §2, all local cyclic-link steps of §3, the exact `n_D`/`e_D`/`f_D` formulas, and global connectedness are checked, but no full ranked closure is claimed.
+The actual tripartite graph is defined, its ordered `A,B,D` triangles are classified, every actual vertex link is proved to be a single `2d`-cycle, its vertex, edge, and graph-triangle counts are exactly `3L`, `3Ld`, and `2Ld`, arbitrary-tag triangle normalization is proved, and it is connected for `D ≥ 4`. Root-edge orientability is proved for all three color pairs; arbitrary-endpoint packaging, flag-surface assembly, connected sums, all-order padding, every orientable/nonorientable genus, and all quantitative edge/vertex asymptotics remain unformalized. Manuscript §2, all local cyclic-link steps of §3, the exact `n_D`/`e_D`/`f_D` formulas, and global connectedness are checked, but no full ranked closure is claimed.
