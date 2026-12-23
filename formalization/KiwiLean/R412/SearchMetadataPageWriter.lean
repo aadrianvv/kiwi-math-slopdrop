@@ -27,7 +27,11 @@ def payloadAtWidth (width:ℕ) (eq:width=a.d) : Option (a.Payload H scr)×ℕ :=
       core.1.withHostCells t.forms t.sockets t.rules
     (some ⟨t,img,hd.1,by apply Snapshot.hostKeys;subst width;exact snapshot_keys a.rows a.o a.z a.w a.t a.base a.colour a.d a.caps t.place scr a.hits⟩,obs.2+(core.2+hd.2+6)+5)
 theorem payloadAtWidth_eq (width:ℕ) (eq:width=a.d):
-    a.payloadAtWidth H scr width eq=a.payloadFor H scr := by subst width;rfl
+    a.payloadAtWidth H scr width eq=a.payloadFor H scr := by
+  subst width
+  unfold payloadAtWidth payloadFor
+  simp only [keyTariff]
+  cases hx:(fetchTile H (⟨a.z.2.key,scr⟩:ShelfKey h) (Fintype.card (ShelfKey h)+a.d+3)).1 <;> rfl
 variable (host:(∃p,placementBook H a.z.2.key=some p) ∧ Nonempty a.z.2.key.Cells)
     (width:ℕ) (eq:width=a.d)
 include host in
@@ -56,10 +60,9 @@ theorem put_reads (p:Placement H a.z.2.key) (hp:placementBook H a.z.2.key=some p
     let v:=(a.put H scr host width eq).1
     v.I=a.w.Label ∧ v.C=a.w.Column ∧ v.tile=freezeTile H ⟨a.z.2.key,scr⟩ p ∧
       v.head=a.preflightHead.1 ∧ HEq v.img (a.currentImage p scr).1 := by
-  obtain ⟨v,hv,vt,vh,vi⟩:=a.payloadFor_present H scr p hp
-  have K:(a.payloadAtWidth H scr width eq).1=some v:=(congrArg Prod.fst (a.payloadAtWidth_eq H scr width eq)).trans hv
-  have J:(a.payloadAtWidth H scr width eq).1.get (a.payloadAtWidth_some H scr host width eq)=v:=by simp [K]
-  exact ⟨rfl,rfl,(congrArg Payload.tile J).trans vt,(congrArg Payload.head J).trans vh,J ▸ vi⟩
+  dsimp only
+  rw [a.put_page_eq H scr host width eq p hp]
+  exact ⟨rfl,rfl,rfl,rfl,HEq.rfl⟩
 theorem put_clock_inputs (p:Placement H a.z.2.key) (hp:placementBook H a.z.2.key=some p):
     let v:=(a.put H scr host width eq).1
     v.img.points.length=a.m ∧ v.head=a.preflightHead.1 := by

@@ -1,3 +1,4 @@
+import KiwiLean.R412.SearchMetadataHeaderChange
 import KiwiLean.R412.SearchMetadataExpectedPage
 import KiwiLean.R412.SearchMetadataHeaderBinding
 import KiwiLean.R412.SearchMetadataImageGround
@@ -17,13 +18,8 @@ set_option quotPrecheck false
 local notation "C" => a.w.toCode p scr a.o List.mem_finRange
 def originalPage : PageMeta H a.z scr:=
   {(a.expectedPage H scr p) with head:=⟨(C).j,(C).l,(C).w,(C).N,(C).bits⟩}
-theorem expected_original : a.expectedPage H scr p=a.originalPage p scr := by
-  let v:=a.expectedPage H scr p
-  let orig:Headers:=⟨(C).j,(C).l,(C).w,(C).N,(C).bits⟩
-  have P:=a.preflightHead_actual p scr
-  have eq (s t:Headers) (E:s.j=t.j ∧ s.l=t.l ∧ s.w=t.w ∧ s.N=t.N ∧ s.bits=t.bits):s=t:=by
-    rcases E with ⟨j,l,w,n,b⟩;cases s;cases t;congr
-  exact congrArg (fun u:Headers=>{v with head:=u}) (eq v.head orig P)
+theorem expected_original : a.expectedPage H scr p=a.originalPage p scr :=
+  PageMeta.changeFive (a.expectedPage H scr p) (C).j (C).l (C).w (C).N (C).bits (a.preflightHead_actual p scr)
 local notation "v" => a.originalPage p scr
 local notation "d" => ((v).img.ordinals (v).keys).1
 theorem original_list_data :

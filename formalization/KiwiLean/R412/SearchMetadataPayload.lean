@@ -30,7 +30,8 @@ theorem payloadFor_fee : (a.payloadFor H scr).2≤a.payloadAllowance := by
 theorem payloadAllowance_growth : Grow (fun a:PriceCase h k=>a.payloadAllowance) := by
   have G:=@growD h k;have I:=@growsImage h k
   have J:Grow (fun a:PriceCase h k=>a.preflightHead.2):=preflightHead_growth.mono (fun _=>Nat.le_add_left ..)
-  dsimp only [Grow,payloadAllowance,keyTariff];meter_poly
+  let c:Growing (srcSize h k):=⟨fun _=>Fintype.card (ShelfKey h),VisitGrowth.const _⟩
+  exact (1+c*((c+growthOf G+3)+5)+4+growthOf I+growthOf J+11).bound
 theorem all_payloads_priced (h k:ℕ):∃j,∀(a:PriceCase h k) {V E:Type} [Fintype V] [Fintype E]
     (H:Diagram V E) (scr:a.z.2.key.Script),(a.payloadFor H scr).2≤(a.n+2)^j := by
   obtain ⟨j,J⟩:=@payloadAllowance_growth h k

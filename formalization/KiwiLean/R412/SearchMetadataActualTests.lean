@@ -1,5 +1,5 @@
 import KiwiLean.R412.SearchMetadataExpandedInput
-import KiwiLean.R412.SearchMetadataOrdinalActual
+import KiwiLean.R412.SearchMetadataOrdinalLabels
 import KiwiLean.R412.SearchMetadataSnapshotFilter
 /-! Full-cardinality chart-test rows and the separate unexpanded
 blueprint name array. All labels, source vertices and global edges use
@@ -19,7 +19,7 @@ local notation "D" => ((S).ordinals K).1
 variable [Nonempty a.z.2.key.Cells]
 local notation "G" => a.w.toCode p scr a.o List.mem_finRange
 local notation "P" => ((S).testDesk D ((G).l+1)).1
-theorem testNames_length : (P).names.data.length=scr.1.val*((G).l+1):=(pairBook_spec ..).2.1
+theorem testNames_length : (P).names.data.length=scr.1.val*((G).l+1):=(pairBook_spec scr.1.val ((G).l+1) (S).width).2.1
 theorem actual_test_rows :
     DeskAgrees (repeatScript (rebaseScript (D).es scr) ((G).l+1) (P).names) (S).width (P).cells :=
   (S).testDesk_model D rfl ((G).l+1)
@@ -39,7 +39,7 @@ theorem actual_ordinal_masks (e:(D).es.Id) (x:(D).xs.Id):
     (((S).ordinalAux D x).1=true↔(D).xs.equiv x∈(G).aux) := by
   have R:=snapshot_guards a.rows a.o a.z a.w a.t a.base a.colour a.d a.caps p scr a.hits ((D).es.equiv e) ((D).xs.equiv x)
   rw [(S).ordinalForbidden_exact,(S).ordinalAux_exact]
-  exact ⟨R.2.1,by rw [←R.2.2,List.mem_toFinset]⟩
+  exact ⟨R.2.1,(List.mem_toFinset (l:=(S).guards.aux) (a:=(D).xs.equiv x)).symm.trans (congrArg (fun t:Finset (a.z.2.key.Points (X:=Fin a.n))=>(D).xs.equiv x∈t) R.2.2).to_iff⟩
 #print axioms testNames_length
 #print axioms actual_test_rows
 #print axioms actual_plan_name
