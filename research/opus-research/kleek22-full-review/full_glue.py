@@ -62,7 +62,8 @@ def placement(n, rng):
 # ---------------------------------------------------------------- targets
 def sphere(n, rng, dim=None):
     dim = dim or n
-    x = [Q(rng.randint(-60, 60), 37) for _ in range(dim-1)]; s = dot(x, x)
+    q = max(1, round(60*math.sqrt(max(dim-1, 1)/3)))      # scale so that |x|^2 has mean about 1 (no bias to a pole)
+    x = [Q(rng.randint(-60, 60), q) for _ in range(dim-1)]; s = dot(x, x)
     p = [2*a/(1+s) for a in x] + [(s-1)/(1+s)]
     return p + [Q(0)]*(n-dim)
 def shuffle_rot(n, rng):         # product of rational reflections, orthogonal
