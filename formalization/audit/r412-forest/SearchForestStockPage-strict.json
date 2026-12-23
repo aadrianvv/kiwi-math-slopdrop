@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchForestStockPage",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestStockPage.lean",
+  "source_sha256": "df5445b7de6c5b80a3cf4819cbb15c77e9608dda656d3a37a5b43ea833bc9f67",
+  "object_sha256": "df90a9929c5dde08a66d17aa89a6dd12f91c83f34f0a356ca755021e34b2a5ee",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestStockPage\tdf5445b7de6c5b80a3cf4819cbb15c77e9608dda656d3a37a5b43ea833bc9f67\tdf90a9929c5dde08a66d17aa89a6dd12f91c83f34f0a356ca755021e34b2a5ee\t3.530",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.surveyPage_mean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.surveyPage_index",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.surveyPage_mean' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.surveyPage_index' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

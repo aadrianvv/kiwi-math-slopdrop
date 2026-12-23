@@ -1,0 +1,46 @@
+{
+  "module": "KiwiLean.R412.SearchForestIndexedTape",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestIndexedTape.lean",
+  "source_sha256": "dbfdd908777d208c377b3b5a5a2091784d12203c0bac954953f741ab648558ee",
+  "object_sha256": "39d1cc5ec232dd01ea42092cd36ecc97a1b86d71ad6a1872fa99586c0d392c43",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestIndexedTape\tdbfdd908777d208c377b3b5a5a2091784d12203c0bac954953f741ab648558ee\t39d1cc5ec232dd01ea42092cd36ecc97a1b86d71ad6a1872fa99586c0d392c43\t8.632",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.every_tape_coordinate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.index_words",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.lookupBudget",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.whole_tape_indexed_forest",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.every_tape_coordinate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.index_words' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.lookupBudget' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.whole_tape_indexed_forest' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
