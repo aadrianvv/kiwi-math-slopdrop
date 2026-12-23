@@ -1,0 +1,18 @@
+'KiwiLean.R404.Triangular.ArmMenger.real_pivot_in_one_defect_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.two_pairs_force_local_arms_with_one_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.outer_four_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.outward_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.VertexMenger.crossing_cut_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.VertexMenger.exact_pivot_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.shell_iff_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.annular_pivot_exact_defects' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.region_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.simple_route_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.protected_mask_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.six_with_some_inner_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
