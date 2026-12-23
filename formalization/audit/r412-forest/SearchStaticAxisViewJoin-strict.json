@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticAxisViewJoin",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticAxisViewJoin.lean",
+  "source_sha256": "0bb33c7d279d1a1b05c839db9ad7d1e7cece9ad724d53e68532cf07708e8f39b",
+  "object_sha256": "d5b9bd4ce26b1b86fe575dc69003ad07e2be92acb1bc08e8c3fd3022dae317cb",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticAxisViewJoin\t0bb33c7d279d1a1b05c839db9ad7d1e7cece9ad724d53e68532cf07708e8f39b\td5b9bd4ce26b1b86fe575dc69003ad07e2be92acb1bc08e8c3fd3022dae317cb\t3.043",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.checkedView",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.checkedView' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
