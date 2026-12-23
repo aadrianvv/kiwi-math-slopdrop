@@ -235,12 +235,18 @@ theorem rail_bills_growth (h:ℕ) (k:ℕ→ℕ) (K:VisitGrowth id k):
     VisitGrowth id (fun n=>allAxesCap h n) ∧ VisitGrowth id (fun n=>axisRadFee h n (k n)) ∧
     VisitGrowth id (fun n=>axisSiteFee h n (k n)) ∧ VisitGrowth id (fun n=>axisRawFee h n (k n)) ∧
     VisitGrowth id (fun n=>axisCountFee h n (k n)) := by
-  have P:VisitGrowth id (allAxesCap h):=by
-    dsimp only [allAxesCap,assembledCap,travelCost,walkStep,intervalTicks,edgeToll,highD];meter_poly
-  have C:VisitGrowth id (fun n=>axisLookup h (k n)):=by dsimp only [axisLookup];meter_poly
-  have R:VisitGrowth id (fun n=>axisRadFee h n (k n)):=by dsimp only [axisRadFee];meter_poly
-  exact ⟨P,R,by dsimp only [axisSiteFee];meter_poly,by dsimp only [axisRawFee,halfWireBill];meter_poly,
-    by dsimp only [axisCountFee];meter_poly⟩
+  let c:=fun a:ℕ=>Growing.constant (s:=(id:ℕ→ℕ)) a
+  let n:=Growing.source (id:ℕ→ℕ);let m:=n+c (4*h);let e:=4*m^2+5*m+12;let d:=c (10^6*h^2)*(c (highLevel h)*(4*n))
+  let div:=(1+32*(2*d+4))+(2*(32*d)+4+m*(4*(32*d)+8)+2)+3
+  let walk:=1+m*(((e+2*m+4)+2*(m^2)+5)+4)+5
+  let travel:=1+m*walk+((1+32*(2*d+4))+(1+(32*d)*(2*(m+1)+4))+5)+div+2*(2*(m+1)+1)+9
+  let span:=(m+1)+d+c (1000000*extent h)+2*m+(3*(m^2+2*m+6)+(2*m+1)+6)+travel+(e+2*(3*m+3)+6)
+  let kk:Growing id:=⟨k,K⟩
+  let lookup:=c (3*shelfAxes h+1)*(kk+1)+4
+  let rad:=lookup+((3*m+1)*(kk+2)+span+span+4)+3
+  let half:=(1+span*(25*(span+3)+4))+(1+span*(25*(span+3)+4))+65*((span+1)+(span+1)+1)+(span+1)+6
+  exact ⟨span.bound,rad.bound,(lookup+((3*span+2)*(kk+2)+kk+4)+3).bound,(rad+half+3).bound,
+    (lookup+(3*(span+1)+1)+3).bound⟩
 #print axioms savedFees
 #print axioms rail_bills_growth
 end KiwiLean.R412.Routing.Diagram.Search.StaticMeter

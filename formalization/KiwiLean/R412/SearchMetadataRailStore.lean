@@ -52,7 +52,7 @@ theorem frozenRad_actual [DecidableEq X] (a:AxisWire X n) (xs:List X) (H:∀u,u�
   change (pegRead Half.zero x _).1=_
   rw [(freezeAxis_values a xs k).1]
   exact pegRead_on Half.zero _ _ _ (H x)
-theorem frozenSite_actual (a:AxisWire X n) (xs:List X) (k u:ℕ) (o:X) (j:Fin(n+1)) :
+theorem frozenSite_actual (a:AxisWire X n) (xs:List X) (k u:ℕ) (o:X) (j:Fin (n+1)) :
     ((freezeAxis a xs k).1.siteRead o u j.val).1=(a.site j).1 := by
   change (ordinalRead _ j.val).1.getD o=_
   rw [(freezeAxis_values a xs k).2,ordinalRead_val,List.getElem?_map,List.getElem?_eq_getElem (by simpa only [List.length_finRange] using j.isLt)]

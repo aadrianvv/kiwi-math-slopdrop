@@ -16,6 +16,8 @@ structure PageMeta (z:SerialCell h (Fin n)) (scr:z.2.key.Script) where
   tile:HostTile H (⟨z.2.key,scr⟩:ShelfKey h)
   img:Snapshot z.2.key I C tile.place scr n
   head:Headers
+  keys:img.Keys
+  origin:Fin n
 namespace PriceCase
 variable (a:PriceCase h k) (scr:a.z.2.key.Script)
 def payloadAtWidth (width:ℕ) (eq:width=a.d) : Option (a.Payload H scr)×ℕ :=
@@ -29,7 +31,7 @@ def payloadAtWidth (width:ℕ) (eq:width=a.d) : Option (a.Payload H scr)×ℕ :=
     let hd:=readHeaders h a.z.2.key.level.val a.z.1.val cache.points.1 cache.labels.1
     let img:Snapshot a.z.2.key a.w.Label a.w.Column t.place scr a.n:=
       {core.1 with panel:=t.forms,sockets:=t.sockets,rulers:=t.rules}
-    (some ⟨t,img,hd.1⟩,obs.2+(core.2+hd.2+6)+5)
+    (some ⟨t,img,hd.1,by subst width;exact snapshot_keys a.rows a.o a.z a.w a.t a.base a.colour a.d a.caps t.place scr a.hits⟩,obs.2+(core.2+hd.2+6)+5)
 theorem payloadAtWidth_eq (width:ℕ) (eq:width=a.d):
     a.payloadAtWidth H scr width eq=a.payloadFor H scr := by subst width;rfl
 variable (host:(∃p,placementBook H a.z.2.key=some p) ∧ Nonempty a.z.2.key.Cells)
@@ -42,11 +44,12 @@ theorem payloadAtWidth_some : (a.payloadAtWidth H scr width eq).1.isSome := by
 def put : PageMeta H a.z scr×ℕ :=
   let q:=a.payloadAtWidth H scr width eq
   let v:=q.1.get (a.payloadAtWidth_some H scr host width eq)
-  (⟨a.w.Label,a.w.Column,v.tile,v.img,v.head⟩,q.2+3)
-theorem put_fee : (a.put H scr host width eq).2≤a.payloadAllowance+3 := by
-  change (a.payloadAtWidth H scr width eq).2+3≤_
-  rw [a.payloadAtWidth_eq H scr width eq]
-  exact Nat.add_le_add_right (a.payloadFor_fee H scr) 3
+  (⟨a.w.Label,a.w.Column,v.tile,v.img,v.head,v.keys,a.o⟩,q.2+width+4)
+theorem put_fee : (a.put H scr host width eq).2≤a.payloadAllowance+a.d+4 := by
+  change (a.payloadAtWidth H scr width eq).2+width+4≤_
+  rw [a.payloadAtWidth_eq H scr width eq,eq]
+  exact Nat.add_le_add_right (Nat.add_le_add_right (a.payloadFor_fee H scr) a.d) 4
+theorem put_origin : (a.put H scr host width eq).1.origin=a.o:=rfl
 theorem put_reads (p:Placement H a.z.2.key) (hp:placementBook H a.z.2.key=some p) :
     let v:=(a.put H scr host width eq).1
     v.I=a.w.Label ∧ v.C=a.w.Column ∧ v.tile=freezeTile H ⟨a.z.2.key,scr⟩ p ∧
@@ -57,7 +60,7 @@ theorem put_reads (p:Placement H a.z.2.key) (hp:placementBook H a.z.2.key=some p
   exact ⟨rfl,rfl,(congrArg Payload.tile J).trans vt,(congrArg Payload.head J).trans vh,J ▸ vi⟩
 theorem put_polynomial (h k:ℕ) : ∃j,∀(a:PriceCase h k) (scr:a.z.2.key.Script) (host) (w:ℕ) (eq:w=a.d),
     (a.put H scr host w eq).2≤(a.n+2)^j := by
-  obtain ⟨j,J⟩:=(@payloadAllowance_growth h k).add (VisitGrowth.const 3)
+  obtain ⟨j,J⟩:=((@payloadAllowance_growth h k).add (@growD h k)).add (VisitGrowth.const 4)
   exact ⟨j,fun a scr host w eq=>(a.put_fee H scr host w eq).trans (J a)⟩
 #print axioms put_reads
 #print axioms put_polynomial

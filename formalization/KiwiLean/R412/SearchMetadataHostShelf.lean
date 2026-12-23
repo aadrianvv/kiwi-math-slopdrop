@@ -29,7 +29,9 @@ theorem depScan_fee (l:List ((a:A)×C a)) (key:A) (k:ℕ):
   | nil=>simp [depScan]
   | cons a r ih=>
     rw [List.length_cons,Nat.succ_mul]
-    by_cases E:a.1=key <;>simp only [depScan,E,dite_eq_left,dite_eq_right] <;>omega
+    by_cases E:a.1=key
+    · simp only [depScan,dite_eq_left E];omega
+    · simp only [depScan,dite_eq_right E];omega
 open Adaptive ForestMeter
 open scoped Classical
 variable {V E:Type} [Fintype V] [Fintype E] {h:ℕ} (H:Diagram V E)

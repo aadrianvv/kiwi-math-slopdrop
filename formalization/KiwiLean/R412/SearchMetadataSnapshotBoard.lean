@@ -1,6 +1,5 @@
 import KiwiLean.R412.SearchMetadataSnapshotValues
 import KiwiLean.R412.SearchMetadataPhysicalRails
-import KiwiLean.R412.SearchMetadataClockAddresses
 /-! Bind the actual immutable image to all later callbacks, without
 rebuilding any list per query. All properties continue to hold for a
 geometrically bad but syntactically accepted row. -/

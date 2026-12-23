@@ -89,7 +89,7 @@ theorem localRead_work (o:X) (tag:b.Points (X:=X)→b.Palette×ℕ) (k u:ℕ) (T
   have A:=(pegRead_work [] a b.localBook).trans (show 3*b.localBook.length+1≤3*localShelf h+1 by omega)
   dsimp only [localRead]
   change (tag x).2+(pegRead [] a b.localBook).2*(k+1)+(b.spliceWords o x y (pegRead [] a b.localBook).1 k).2+6≤_
-  rw [E,b.spliceWords_work]
+  rw [E,b.spliceWords_ticks]
   have C:4*(b.localTemplate a).length+1≤4*localShelf h+1:=by omega
   have P:=Nat.mul_le_mul_right (k+1) C;have Q:=Nat.mul_le_mul_right (k+1) A;have V:=T x;omega
 def localRouteRead (tag:b.Points (X:=X)→b.Palette×ℕ) (k:ℕ) (x y:b.Points (X:=X)) (l:Option b.RawRays) :=
@@ -128,10 +128,16 @@ theorem sparse_query_growth (d k w c u v:A→ℕ) (es ns rays:ℕ)
     VisitGrowth s (fun a=>ns*(rigidBill es (d a) (k a) (w a) (c a) (u a)+
       rigidBill es (d a) (k a) (w a) (c a) (u a)+3+3)+2) ∧
     VisitGrowth s (fun a=>u a+(u a+2*k a+5)+(rays*((farBill (d a) (w a) (c a)+2*k a+5)+3)+2)+6) := by
-  have P:VisitGrowth s (fun a=>strictBill (d a) (w a) (c a)):=by dsimp only [strictBill];meter_poly
-  have Q:VisitGrowth s (fun a=>rigidBill es (d a) (k a) (w a) (c a) (u a)):=by dsimp only [rigidBill];meter_poly
-  have R:VisitGrowth s (fun a=>farBill (d a) (w a) (c a)):=by dsimp only [farBill];meter_poly
-  exact ⟨by meter_poly,by meter_poly,by meter_poly,by meter_poly⟩
+  let dd:Growing s:=⟨d,D⟩;let kk:Growing s:=⟨k,K⟩;let ww:Growing s:=⟨w,W⟩
+  let cc:Growing s:=⟨c,C⟩;let uu:Growing s:=⟨u,U⟩;let vv:Growing s:=⟨v,V⟩
+  let ex:Growing s:=⟨fun _=>es,VisitGrowth.const _⟩
+  let nx:Growing s:=⟨fun _=>ns,VisitGrowth.const _⟩
+  let rx:Growing s:=⟨fun _=>rays,VisitGrowth.const _⟩
+  let p:=cc+cc+(2*dd+5)+(8*(ww+dd)+8)+5
+  let q:=uu+(ex*(p+p+3+7*kk+9+3)+2)+2*kk+5
+  let r:=cc+cc+(2*dd+5)+(2*dd+5)+(8*(ww+dd)+8)+(8*(ww+dd)+8)+7
+  exact ⟨(p+2*kk+5).bound,(vv+uu+uu+4*kk+7).bound,(nx*(q+q+3+3)+2).bound,
+    (uu+(uu+2*kk+5)+(rx*((r+2*kk+5)+3)+2)+6).bound⟩
 #print axioms sparse_query_growth
 end KiwiLean.R412.Routing.Diagram.Search.StaticMeter
 end
