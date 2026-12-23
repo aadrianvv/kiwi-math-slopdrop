@@ -5,6 +5,7 @@ lake build Mathlib.Analysis.Matrix.Normed \
   Mathlib.Analysis.Normed.Algebra.MatrixExponential \
   Mathlib.Analysis.Normed.Module.FiniteDimension \
   Mathlib.Analysis.SpecialFunctions.ImproperIntegrals \
+  Mathlib.Analysis.SpecialFunctions.Log.Basic \
   Mathlib.Basic.NNReal.Defs
 cold=$(mktemp -d)
 trap 'rm -rf "$cold"' EXIT
@@ -17,7 +18,7 @@ for path in "${paths[@]}"; do
 done
 sha256sum -c replays/s0580-source.sha256
 mkdir -p "$cold/KiwiLean/S0001" "$cold/KiwiLean/S0580"
-for module in Poisson HittingSeries SetSeries Uniformization SetUniformization UniformizedSemigroup PoissonBlock; do
+for module in MeetingFinite Poisson HittingSeries SetSeries Uniformization SetUniformization UniformizedSemigroup PoissonBlock; do
   lean -j1 -DwarningAsError=true --error=hasSorry \
     -o "$cold/KiwiLean/S0001/$module.olean" "KiwiLean/S0001/$module.lean"
 done

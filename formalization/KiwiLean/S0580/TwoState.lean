@@ -1,3 +1,4 @@
+import KiwiLean.S0001.MeetingFinite
 import KiwiLean.S0001.HittingSeries
 import KiwiLean.S0001.SetSeries
 import KiwiLean.S0001.Uniformization
@@ -7,6 +8,7 @@ import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Basic.NNReal.Defs
 
 open scoped BigOperators Matrix Matrix.Norms.Operator Topology NNReal
@@ -122,10 +124,176 @@ theorem stationary_uniform (p : ℝ) (z : Fin 2) :
   rw [Fin.sum_univ_two]
   fin_cases z <;> simp [stationary, uniform_apply] <;> ring
 
+def quasiStationary (x : Fin 2) : ℝ := if x = 0 then 1 else 0
+
+theorem quasiStationary_tv {p : ℝ} (hp : 0 ≤ p) :
+    totalVariation (quasiStationary) (stationary p) = p := by
+  have h0 : quasiStationary 0 - stationary p 0 = p := by
+    simp [quasiStationary, stationary]
+  have h1 : quasiStationary 1 - stationary p 1 = -p := by
+    simp [quasiStationary, stationary]
+  rw [totalVariation, Fin.sum_univ_two, h0, h1, abs_of_nonneg hp,
+    abs_of_nonpos (neg_nonpos.mpr hp)]
+  ring
+
+theorem uniform_eq_stationary (p : ℝ) (x z : Fin 2) :
+    uniform p x z = stationary p z := by
+  fin_cases z <;> simp [uniform_apply, stationary]
+
+theorem uniform_mul_self (p : ℝ) :
+    Matrix.of (uniform p) * Matrix.of (uniform p) = Matrix.of (uniform p) := by
+  ext x z
+  fin_cases z <;>
+    simp [Matrix.mul_apply, uniform_eq_stationary, stationary, Fin.sum_univ_two] <;> ring
+
+theorem uniform_pow_succ (p : ℝ) (n : ℕ) :
+    (Matrix.of (uniform p)) ^ (n + 1) = Matrix.of (uniform p) := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [pow_succ, ih, uniform_mul_self]
+
+def entryEval {V : Type*} [Fintype V] [DecidableEq V] (x z : V) :
+    Matrix V V ℝ →ₗ[ℝ] ℝ where
+  toFun M := M x z
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+def fullTransition (p t : ℝ) (x z : Fin 2) : ℝ :=
+  (kernel (Matrix.of (uniform p)) t) x z
+
+theorem fullTransition_hasSum (p : ℝ) (t : ℝ≥0) (x z : Fin 2) :
+    HasSum (fun n => PoissonBlock.weight t n * ((Matrix.of (uniform p)) ^ n) x z)
+      (fullTransition p t x z) := by
+  let L : Matrix (Fin 2) (Fin 2) ℝ →L[ℝ] ℝ := (entryEval x z).toContinuousLinearMap
+  have h := L.hasSum (UniformizedSemigroup.exp_poisson (Matrix.of (uniform p)) (t : ℝ))
+  convert h using 1
+  · funext n
+    rfl
+  · rfl
+
+theorem fullTransition_eq (p : ℝ) (t : ℝ≥0) (x z : Fin 2) :
+    fullTransition p t x z = stationary p z + Real.exp (-(t : ℝ)) *
+      ((if x = z then 1 else 0) - stationary p z) := by
+  have htail := (hasSum_nat_add_iff' 1).mpr (fullTransition_hasSum p t x z)
+  have hweight := (hasSum_nat_add_iff' 1).mpr (PoissonBlock.weight_hasSum t)
+  have hweightπ := hweight.mul_right (stationary p z)
+  simp only [Finset.sum_range_one, uniform_pow_succ, pow_zero, Matrix.one_apply,
+    Matrix.of_apply, uniform_eq_stationary] at htail hweightπ
+  have heq := htail.unique hweightπ
+  norm_num [PoissonBlock.weight] at heq
+  by_cases h : x = z <;> simp [h] at heq ⊢ <;> linear_combination heq
+
+theorem fullTransition_eq_real {p t : ℝ} (ht : 0 ≤ t) (x z : Fin 2) :
+    fullTransition p t x z = stationary p z + Real.exp (-t) *
+      ((if x = z then 1 else 0) - stationary p z) := by
+  let u : ℝ≥0 := ⟨t, ht⟩
+  change fullTransition p (u : ℝ) x z = stationary p z + Real.exp (-(u : ℝ)) *
+    ((if x = z then 1 else 0) - stationary p z)
+  exact fullTransition_eq p u x z
+
+def rowTV (p t : ℝ) (x : Fin 2) : ℝ :=
+  totalVariation (fun z => fullTransition p t x z) (stationary p)
+
+theorem rowTV_zero {p t : ℝ} (hp : 0 < p) (ht : 0 ≤ t) :
+    rowTV p t 0 = p * Real.exp (-t) := by
+  have h00 : fullTransition p t 0 0 - stationary p 0 = p * Real.exp (-t) := by
+    rw [fullTransition_eq_real ht]
+    simp [stationary]
+    ring
+  have h01 : fullTransition p t 0 1 - stationary p 1 = -(p * Real.exp (-t)) := by
+    rw [fullTransition_eq_real ht]
+    simp [stationary]
+    ring
+  rw [rowTV, totalVariation, Fin.sum_univ_two, h00, h01,
+    abs_of_nonneg (mul_nonneg hp.le (Real.exp_pos _).le),
+    abs_of_nonpos (neg_nonpos.mpr (mul_nonneg hp.le (Real.exp_pos _).le))]
+  ring
+
+theorem rowTV_one {p t : ℝ} (hp1 : p ≤ 1) (ht : 0 ≤ t) :
+    rowTV p t 1 = (1 - p) * Real.exp (-t) := by
+  have h10 : fullTransition p t 1 0 - stationary p 0 = -((1 - p) * Real.exp (-t)) := by
+    rw [fullTransition_eq_real ht]
+    simp [stationary]
+    ring
+  have h11 : fullTransition p t 1 1 - stationary p 1 = (1 - p) * Real.exp (-t) := by
+    rw [fullTransition_eq_real ht]
+    simp [stationary]
+    ring
+  rw [rowTV, totalVariation, Fin.sum_univ_two, h10, h11,
+    abs_of_nonpos (neg_nonpos.mpr (mul_nonneg (by linarith) (Real.exp_pos _).le)),
+    abs_of_nonneg (mul_nonneg (by linarith) (Real.exp_pos _).le)]
+  ring
+
+def worstTV (p t : ℝ) : ℝ :=
+  Finset.univ.sup' Finset.univ_nonempty (rowTV p t)
+
+theorem worstTV_eq {p t : ℝ} (hp0 : 0 < p) (hp1 : p < 1 / 2) (ht : 0 ≤ t) :
+    worstTV p t = (1 - p) * Real.exp (-t) := by
+  apply le_antisymm
+  · apply Finset.sup'_le
+    intro x hx
+    fin_cases x
+    · change rowTV p t 0 ≤ _
+      rw [rowTV_zero hp0 ht]
+      exact mul_le_mul_of_nonneg_right (by linarith) (Real.exp_pos _).le
+    · change rowTV p t 1 ≤ _
+      rw [rowTV_one (by linarith) ht]
+  · have h := Finset.le_sup' (fun x => rowTV p t x) (Finset.mem_univ 1)
+    rwa [rowTV_one (by linarith) ht] at h
+
+theorem worstTV_le_iff {p t b : ℝ} (hp0 : 0 < p) (hp1 : p < 1 / 2)
+    (hb : 0 < b) (ht : 0 ≤ t) :
+    worstTV p t ≤ b ↔ Real.log ((1 - p) / b) ≤ t := by
+  rw [worstTV_eq hp0 hp1 ht, Real.log_le_iff_le_exp (div_pos (by linarith) hb)]
+  have he : 0 < Real.exp t := Real.exp_pos t
+  constructor
+  · intro h
+    have h' : (1 - p) / Real.exp t ≤ b := by
+      simpa only [Real.exp_neg, div_eq_mul_inv, mul_comm] using h
+    apply (div_le_iff₀ hb).mpr
+    have h'' := (div_le_iff₀ he).mp h'
+    nlinarith
+  · intro h
+    have h' := (div_le_iff₀ hb).mp h
+    have h'' : (1 - p) / Real.exp t ≤ b := by
+      apply (div_le_iff₀ he).mpr
+      nlinarith
+    simpa only [Real.exp_neg, div_eq_mul_inv, mul_comm] using h''
+
+noncomputable def mixingTime (p b : ℝ) : ℝ :=
+  sInf {t : ℝ | 0 ≤ t ∧ worstTV p t ≤ b}
+
+theorem mixingTime_eq_log {p b : ℝ} (hp0 : 0 < p) (hp1 : p < 1 / 2)
+    (hb : 0 < b) (hba : b < 1 - p) :
+    mixingTime p b = Real.log ((1 - p) / b) := by
+  let s : ℝ := Real.log ((1 - p) / b)
+  have hs : 0 < s := by
+    apply Real.log_pos
+    exact (lt_div_iff₀ hb).mpr (by simpa using hba)
+  have hmem : s ∈ {t : ℝ | 0 ≤ t ∧ worstTV p t ≤ b} := by
+    exact ⟨hs.le, (worstTV_le_iff hp0 hp1 hb hs.le).mpr le_rfl⟩
+  have hbdd : BddBelow {t : ℝ | 0 ≤ t ∧ worstTV p t ≤ b} := by
+    refine ⟨0, ?_⟩
+    intro t ht
+    exact ht.1
+  apply le_antisymm
+  · exact csInf_le hbdd hmem
+  · apply le_csInf ⟨s, hmem⟩
+    intro t ht
+    exact (worstTV_le_iff hp0 hp1 hb ht.1).mp ht.2
+
 theorem stationarySurvival_eq {p t : ℝ} (ht : 0 ≤ t) :
     stationarySurvival p t = (1 - p) * Real.exp (-(p * t)) := by
   rw [stationarySurvival, Fin.sum_univ_two]
   simp [stationary, survival_zero ht, survival_one ht]
+
+theorem scaled_stationarySurvival {p t : ℝ} (ht : 0 ≤ t) :
+    Real.exp (p * t) * stationarySurvival p t = 1 - p := by
+  rw [stationarySurvival_eq ht]
+  calc
+    Real.exp (p * t) * ((1 - p) * Real.exp (-(p * t))) =
+        (1 - p) * (Real.exp (p * t) * Real.exp (-(p * t))) := by ring
+    _ = 1 - p := by rw [← Real.exp_add]; simp
 
 def meanFrom (p : ℝ) (x : Fin 2) : ℝ := ∫ t : ℝ in Ioi 0, survival p t x
 
@@ -173,11 +341,42 @@ theorem stationaryMean_eq {p : ℝ} (hp0 : 0 < p) :
       field_simp [hp0.ne']
       norm_num [Real.exp_zero]
 
+theorem rate_mean_error {p : ℝ} (hp0 : 0 < p) :
+    |p * stationaryMean p - 1| = p := by
+  have h : p * stationaryMean p - 1 = -p := by
+    rw [stationaryMean_eq hp0]
+    field_simp [hp0.ne']
+    ring
+  rw [h, abs_neg, abs_of_nonneg hp0.le]
+
+theorem amplitude_error {p : ℝ} (hp0 : 0 ≤ p) : |(1 - p) - 1| = p := by
+  rw [show (1 - p) - 1 = -p by ring, abs_neg, abs_of_nonneg hp0]
+
+noncomputable def mixingRatio (p b : ℝ) : ℝ := mixingTime p b / stationaryMean p
+
+theorem mixingRatio_eq {p b : ℝ} (hp0 : 0 < p) (hp1 : p < 1 / 2)
+    (hb : 0 < b) (hba : b < 1 - p) :
+    mixingRatio p b = p * Real.log ((1 - p) / b) / (1 - p) := by
+  rw [mixingRatio, mixingTime_eq_log hp0 hp1 hb hba, stationaryMean_eq hp0]
+  field_simp [hp0.ne']
+
 theorem weightedMean_eq {p : ℝ} (hp0 : 0 < p) :
     weightedMean p = (1 - p) / p := by
   rw [weightedMean, Fin.sum_univ_two]
   simp [stationary, meanFrom_zero hp0, meanFrom_one]
   field_simp [hp0.ne']
+
+theorem twoState_sharpness_data {p b t : ℝ} (hp0 : 0 < p) (hp1 : p < 1 / 2)
+    (hb : 0 < b) (hba : b < 1 - p) (ht : 0 ≤ t) :
+    Real.exp (p * t) * stationarySurvival p t = 1 - p ∧
+      worstTV p t = (1 - p) * Real.exp (-t) ∧
+      mixingTime p b = Real.log ((1 - p) / b) ∧
+      totalVariation (quasiStationary) (stationary p) = p ∧
+      |p * stationaryMean p - 1| = p ∧ |(1 - p) - 1| = p ∧
+      mixingRatio p b = p * Real.log ((1 - p) / b) / (1 - p) := by
+  exact ⟨scaled_stationarySurvival ht, worstTV_eq hp0 hp1 ht,
+    mixingTime_eq_log hp0 hp1 hb hba, quasiStationary_tv hp0.le,
+    rate_mean_error hp0, amplitude_error hp0.le, mixingRatio_eq hp0 hp1 hb hba⟩
 
 theorem twoState_chain_and_hitting {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1)
     {t : ℝ} (ht : 0 ≤ t) :
