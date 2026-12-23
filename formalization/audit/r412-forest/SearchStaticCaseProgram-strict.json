@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticCaseProgram",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticCaseProgram.lean",
+  "source_sha256": "8d3a3ea23e6d11a369687c1b00e6bf78e0e1d996b60a3be62c4084a02fd2f8e2",
+  "object_sha256": "46c5b46cf0305a3c56af667b1780934b54ed080bd04c7552a8eb1535b7a4fa09",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticCaseProgram\t8d3a3ea23e6d11a369687c1b00e6bf78e0e1d996b60a3be62c4084a02fd2f8e2\t46c5b46cf0305a3c56af667b1780934b54ed080bd04c7552a8eb1535b7a4fa09\t3.230",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.accepted_program_at",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.case_code_rows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.accepted_program_at' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.case_code_rows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
