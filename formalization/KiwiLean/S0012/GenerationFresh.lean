@@ -39,7 +39,8 @@ theorem generation_fresh (ν : Measure ℕ) [IsProbabilityMeasure ν] (n : ℕ)
   have hsum (T : Tree) : F (level T n) T = ∑' A : Finset Address, a A T * F A T := by
     rw [tsum_eq_single (level T n)]; simp [a]
     intro A hn
-    rw [show a A T=0 from Set.indicator_of_notMem (Ne.symm hn) _,zero_mul]
+    have he : T∉{U : Tree | level U n=A} := fun h=> hn h.symm
+    rw [show a A T=0 from Set.indicator_of_notMem he _,zero_mul]
   calc
     _ = ∫⁻ T, ∑' A : Finset Address, a A T * F A T ∂gw ν := lintegral_congr hsum
     _ = ∑' A : Finset Address, ∫⁻ T, a A T * F A T ∂gw ν :=

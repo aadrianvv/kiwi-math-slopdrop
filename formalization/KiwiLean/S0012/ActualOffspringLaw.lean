@@ -13,7 +13,7 @@ def offspring : Measure ℕ := offspringLaw.toMeasure
 instance : IsProbabilityMeasure offspring := inferInstanceAs (IsProbabilityMeasure offspringLaw.toMeasure)
 
 theorem degree_preserving : MeasurePreserving degree typeLaw.toMeasure offspring :=
-  ⟨Measurable.of_discrete, typeLaw.toMeasure_map Measurable.of_discrete⟩
+  ⟨Measurable.of_discrete, PMF.toMeasure_map degree typeLaw Measurable.of_discrete⟩
 
 theorem offspring_ge_two : ∀ᵐ k ∂offspring, 2 ≤ k := by
   rw [← degree_preserving.map_eq]
@@ -23,7 +23,7 @@ theorem offspring_ge_two : ∀ᵐ k ∂offspring, 2 ≤ k := by
 theorem offspring_lintegral (f : ℕ → ℝ) :
     ∫⁻ k, ENNReal.ofReal (f k) ∂offspring =
       ∑' j, ENNReal.ofReal (prob j * f (degree j)) := by
-  rw [← degree_preserving.lintegral_comp (g := fun k => ENNReal.ofReal (f k)) Measurable.of_discrete,
+  rw [← degree_preserving.lintegral_comp (measurable_of_countable (fun k : ℕ => ENNReal.ofReal (f k))),
       lintegral_countable']
   apply tsum_congr; intro j
   rw [typeLaw.toMeasure_apply_singleton _ (measurableSet_singleton _)]
@@ -35,6 +35,7 @@ theorem offspring_mean : ∫⁻ k, (k:ℝ≥0∞) ∂offspring = 5/2 := by
   simp only [ENNReal.ofReal_natCast] at he
   rw [he, ← ENNReal.ofReal_tsum_of_nonneg (fun j => mul_nonneg (prob_pos j).le (Nat.cast_nonneg _))
     mean_hasSum.summable,mean_hasSum.tsum_eq]
+  rw [ENNReal.ofReal_div_of_pos (by norm_num : (0:ℝ)<2)]
   norm_num
 
 theorem offspring_log_moment {s : ℝ} (hs : 0 ≤ s) :

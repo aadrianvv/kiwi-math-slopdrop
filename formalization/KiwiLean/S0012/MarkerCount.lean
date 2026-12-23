@@ -19,10 +19,11 @@ def cappedAtRoot (B : ℕ) (g : Tree → ℕ) (k : ℕ) (X : ℕ → Tree) : ℕ
 
 theorem measurable_cappedAtRoot (B : ℕ) {g : Tree → ℕ} (hm : Measurable g) (k : ℕ) :
     Measurable (cappedAtRoot B g k) := by
-  by_cases hk : k ≤ B
-  · simpa [cappedAtRoot,hk] using Finset.measurable_fun_sum (Finset.range k)
-      (fun i _ => hm.comp (measurable_pi_apply i))
-  · simp [cappedAtRoot,hk,measurable_const]
+  change Measurable (fun X : ℕ→Tree => if k≤B then ∑ i∈Finset.range k,g (X i) else 0)
+  by_cases hk : k≤B
+  · simp only [hk,ite_true]
+    exact Finset.measurable_fun_sum (Finset.range k) (fun i _ => hm.comp (measurable_pi_apply i))
+  · simp only [hk,ite_false]; exact measurable_const
 
 theorem measurable_cappedCount (B D n : ℕ) : Measurable (cappedCount B D n) := by
   induction n with
@@ -56,19 +57,19 @@ theorem cappedCount_mean (ν : Measure ℕ) [IsProbabilityMeasure ν] (B D n : �
         (if k ≤ B then (k:ℝ≥0∞) else 0) * (cappedMean ν B ^ n * ν {D}) := by
       by_cases hk : k ≤ B
       · simp only [F,cappedAtRoot,hk,ite_true,Nat.cast_sum]
-        rw [lintegral_finsetSum]; swap
-        · intro i _; exact (measurable_from_top.comp
-            ((measurable_cappedCount B D n).comp (measurable_pi_apply i))).aemeasurable
-        simp_rw [(measurePreserving_eval_infinitePi (fun _ : ℕ => gw ν) _).lintegral_comp
-          (measurable_from_top.comp (measurable_cappedCount B D n)), ih]
-        simp
+        have hm : Measurable (fun T => (cappedCount B D n T:ℝ≥0∞)) :=
+          (measurable_of_countable (fun k : ℕ => (k:ℝ≥0∞))).comp (measurable_cappedCount B D n)
+        rw [lintegral_finsetSum (f:=fun i (X : ℕ→Tree) => (cappedCount B D n (X i):ℝ≥0∞)) _ (fun i _ => hm.comp (measurable_pi_apply i))]
+        have he (i : ℕ) : ∫⁻ X : ℕ→Tree, (cappedCount B D n (X i):ℝ≥0∞) ∂Measure.infinitePi (fun _ : ℕ=>gw ν) = cappedMean ν B^n*ν {D} :=
+          ((measurePreserving_eval_infinitePi (fun _ : ℕ=>gw ν) i).lintegral_comp hm).trans ih
+        simp only [he,Finset.sum_const,Finset.card_range,nsmul_eq_mul]
       · simp [F,cappedAtRoot,hk]
     change (∫⁻ T, F (T []) (forest [] T) ∂gw ν) = _
     rw [offspring_and_forest ν F hF]
     simp_rw [hFi, ← mul_assoc]
-    rw [ENNReal.tsum_mul_right]
-    change cappedMean ν B * (cappedMean ν B ^ n * ν {D}) = _
-    ring
+    rw [ENNReal.tsum_mul_right,ENNReal.tsum_mul_right]
+    change cappedMean ν B * cappedMean ν B ^ n * ν {D} = _
+    rw [pow_succ']
 
 #print axioms KiwiLean.S0012.cappedCount_mean
 end KiwiLean.S0012

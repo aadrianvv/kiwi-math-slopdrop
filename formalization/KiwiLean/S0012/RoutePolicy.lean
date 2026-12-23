@@ -42,6 +42,7 @@ theorem measurable_rankCode : Measurable s.rankCode := by
   | zero =>
     have he : s.rankCode ⁻¹' ({0} : Set ℕ) = (⋃ n : ℕ, {T | s.Ranked T n})ᶜ := by
       ext T; by_cases h : ∃ n, s.Ranked T n <;> simp [rankCode,h]
+      exact not_exists.mp h
     rw [he]; exact (MeasurableSet.iUnion s.measurableSet_ranked).compl
   | succ n =>
     have he : s.rankCode ⁻¹' ({n+1} : Set ℕ) = {T | s.Ranked T n} := by
@@ -53,18 +54,25 @@ def ShortChild (n : ℕ) (T : Tree) (i : ℕ) : Prop :=
     s.route (fun Y => s.FullOK Y n) n T (i::w) ∧
     ∀ z : Address, s.route (fun Y => s.FullOK Y n) n T z → (i::w).length ≤ z.length
 
-private theorem fixedTest (P : Prop) : MeasurableSet {T : Tree | P} := by
+private theorem fixedTest (P : Prop) : MeasurableSet {_T : Tree | P} := by
   by_cases h : P <;> simp [h]
 
 theorem measurableSet_shortChild (n i : ℕ) : MeasurableSet {T | s.ShortChild n T i} := by
   simp only [ShortChild,ofPred_exists]
   apply MeasurableSet.iUnion; intro w
-  apply (fixedTest _).inter
-  apply (s.measurableSet_route (s.measurableSet_fullOK n) n _).inter
+  change MeasurableSet ({_T : Tree | (i::w).length ≤ s.depth n} ∩
+    ({T : Tree | s.route (fun Y => s.FullOK Y n) n T (i::w)} ∩
+    {T : Tree | ∀ z : Address, s.route (fun Y => s.FullOK Y n) n T z → (i::w).length ≤ z.length}))
+  refine (fixedTest _).inter ((s.measurableSet_route (s.measurableSet_fullOK n) n (i::w)).inter ?_)
   simp only [ofPred_forall]; apply MeasurableSet.iInter; intro z
+  let R := {T : Tree | s.route (fun Y => s.FullOK Y n) n T z}
+  change MeasurableSet {T : Tree | T∈R → (i::w).length ≤ z.length}
   by_cases hz : (i::w).length ≤ z.length
-  · simp [hz]
-  · simpa [hz] using (s.measurableSet_route (s.measurableSet_fullOK n) n z).compl
+  · have he : {T : Tree | T∈R → (i::w).length ≤ z.length}=Set.univ := Set.eq_univ_of_forall (fun _ _=>hz)
+    rw [he]; exact MeasurableSet.univ
+  · have he : {T : Tree | T∈R → (i::w).length ≤ z.length}=Rᶜ := by
+      ext T; exact ⟨fun h hr=>hz (h hr),fun h hr=>(h hr).elim⟩
+    rw [he]; exact (s.measurableSet_route (s.measurableSet_fullOK n) n z).compl
 
 def ChildTest (n : ℕ) (T : Tree) (i : ℕ) : Prop :=
   if T [] = s.marker n then s.eligible (fun Y => s.FullOK Y (n+1)) (n+1) (below T [i])
@@ -87,7 +95,7 @@ def candidates (n : ℕ) (T : Tree) : Finset ℕ := by
   exact (Finset.range (T [])).filter (s.ChildTest n T)
 
 theorem candidates_subset (n : ℕ) (T : Tree) : s.candidates n T ⊆ Finset.range (T []) :=
-  Finset.filter_subset _ _
+  by classical exact Finset.filter_subset _ _
 
 def stage (n : ℕ) (T : Tree) := if T [] = s.marker n then n+1 else n
 
@@ -116,8 +124,8 @@ theorem transition_off (T : Tree) {i : ℕ} (hi : T [] ≤ i) : s.transition T i
   unfold transition
   cases s.rankCode T with
   | zero => simp [splitAt,unifSplit,Nat.not_lt.mpr hi]
-  | succ n => exact positiveSplit_off _ _ _ (s.candidates_subset n T)
-      (by simpa using Nat.not_lt.mpr hi)
+  | succ n =>
+    exact positiveSplit_off _ _ _ (s.candidates_subset n T) (by simpa using Nat.not_lt.mpr hi)
 
 #print axioms KiwiLean.S0012.Schedule.transition_sum
 #print axioms KiwiLean.S0012.Schedule.transition_pos

@@ -9,6 +9,9 @@ open Set Filter MeasureTheory ProbabilityTheory
 open scoped ENNReal NNReal Topology Classical BigOperators
 noncomputable section
 
+instance instAddressMeasurable : MeasurableSpace Address := ⊤
+instance instAddressDiscrete : DiscreteMeasurableSpace Address := ⟨fun _ => trivial⟩
+
 abbrev ChoiceTable := Address → ℕ
 
 def walkPrefix (T : ChoiceTable) : ℕ → Address
@@ -26,13 +29,13 @@ def choiceRay (T : ChoiceTable) : BoundaryRay := ⟨readChoice T⟩
   induction n with | zero => rfl | succ n ih => rw [prefix_succ,ih]; rfl
 
 private theorem measurable_lookup : Measurable (fun p : ChoiceTable × Address => p.1 p.2) :=
-  measurable_from_prod_countable_left (fun v => measurable_pi_apply v)
+  measurable_from_prod_countable_left (f:=fun p : ChoiceTable × Address => p.1 p.2) (fun v => measurable_pi_apply v)
 
 theorem measurable_walkPrefix (n : ℕ) : Measurable (fun T => walkPrefix T n) := by
   induction n with
   | zero => exact measurable_const
   | succ n ih =>
-    have hc : Measurable (fun T => T (walkPrefix T n)) := measurable_lookup.comp (measurable_id.prodMk ih)
+    have hc : Measurable (fun T : ChoiceTable => T (walkPrefix T n)) := measurable_lookup.comp (measurable_id.prodMk ih)
     exact (measurable_of_countable (fun p : Address × ℕ => p.1 ++ [p.2])).comp (ih.prodMk hc)
 
 theorem walkPrefix_past_eq {n : ℕ} {T U : ChoiceTable} (h : EqOn T U {v | v.length<n}) :
@@ -40,7 +43,7 @@ theorem walkPrefix_past_eq {n : ℕ} {T U : ChoiceTable} (h : EqOn T U {v | v.le
   induction n with
   | zero => rfl
   | succ n ih =>
-    have he := ih (fun v hv => h (show v ∈ {v : Address | v.length<n+1} from Nat.lt.step hv))
+    have he := ih (fun v hv => h (show v ∈ {v : Address | v.length<n+1} from Nat.lt_succ_of_lt hv))
     simp only [walkPrefix,he]
     rw [h (show walkPrefix U n ∈ {v : Address | v.length<n+1} by simp)]
 
@@ -61,7 +64,7 @@ variable (P : Address → Measure ℕ) [∀ v, IsProbabilityMeasure (P v)]
 def choiceFlow : Measure BoundaryRay := (Measure.infinitePi P).map choiceRay
 
 instance : IsProbabilityMeasure (choiceFlow P) := by
-  unfold choiceFlow; exact Measure.isProbabilityMeasure_map measurable_choiceRay.aemeasurable
+  unfold choiceFlow; infer_instance
 
 theorem choiceFlow_cone_append (v : Address) (i : ℕ) :
     choiceFlow P (addressCone (v++[i])) = choiceFlow P (addressCone v) * P v {i} := by
@@ -69,14 +72,14 @@ theorem choiceFlow_cone_append (v : Address) (i : ℕ) :
   let A : Set ChoiceTable := {T | walkPrefix T v.length = v}
   let B : Set ChoiceTable := {T | T v = i}
   have he (u : Address) : choiceRay ⁻¹' addressCone u = {T | walkPrefix T u.length=u} := by
-    ext T; exact (choice_prefix T u.length) ▸ Iff.rfl
+    ext T; change rayPrefix (choiceRay T).seq u.length=u ↔ walkPrefix T u.length=u; rw [choice_prefix]
   have hA : MeasurableSet[coords S] A := by
     have hm : Measurable[coords S] (fun T => walkPrefix T v.length) :=
       measurable_of_reads_only (measurable_walkPrefix _) (fun _ _ h => walkPrefix_past_eq h)
     exact hm (measurableSet_singleton v)
   have hB : MeasurableSet[coords ({v}:Set Address)] B :=
     (measurable_coordOn (Set.mem_singleton v)) (measurableSet_singleton i)
-  have hd : Disjoint S {v} := Set.disjoint_singleton_right.mpr (lt_irrefl _)
+  have hd : Disjoint S {v} := Set.disjoint_singleton_right.mpr (show ¬ v.length<v.length from lt_irrefl _)
   have hind : Indep (coords S) (coords {v}) (Measure.infinitePi P) :=
     indep_iSup_of_disjoint (fun u => (measurable_pi_apply u).comap_le)
       (iIndepFun_infinitePi (P := P) (X := fun _ x => x) (by fun_prop)) hd

@@ -73,7 +73,7 @@ theorem marker_test_reads_only {D : ℕ} (v : Address) {P : Tree → Prop}
       simpa [Q,hx,hy] using hstop T U (terminal_changes_invisible D v T U h hx)
     · have hy : U v ≠ D := hroot ▸ hx
       simp [Q,hx,hy]
-  exact (@measurableSet_setOfPred Tree (coords (strictDesc v)ᶜ) Q).mpr (measurable_of_reads_only hm hr)
+  exact (@measurableSet_setOfPred Tree (coords (strictDesc v)ᶜ) Q).mpr (measurable_of_reads_only (S := (strictDesc v)ᶜ) (f := Q) hm hr)
 
 /-- Concrete non-revelation for the event that at least one censored route
 exists (not just one previously prescribed deterministic route). -/

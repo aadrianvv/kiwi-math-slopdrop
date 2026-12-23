@@ -16,7 +16,7 @@ theorem level_eq_of_agree {n : ℕ} {T U : Tree} (h : EqOn T U (beforeLevel n)) 
   induction n with
   | zero => rfl
   | succ n ih =>
-    have he := ih (fun v hv => h (show v ∈ beforeLevel (n+1) from Nat.lt.step hv))
+    have he := ih (fun v hv => h (show v ∈ beforeLevel (n+1) from Nat.lt_succ_of_lt hv))
     simp only [level,he]
     apply Finset.biUnion_congr rfl
     intro v hv
