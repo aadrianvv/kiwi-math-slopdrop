@@ -10,7 +10,7 @@ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument("src",type=Path)
 ap.add_argument("module",nargs="*",default=[]);a=ap.parse_args()
 src=a.src.resolve();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True);done=set()
 v=subprocess.run(["lean","--version"],capture_output=True,check=True,text=True).stdout
-assert "version 4.35.0 " in v,v
+assert "version 4.35.0," in v,v
 ev=dict(os.environ); ev["LEAN_PATH"]=str(out)+":"+ev.get("LEAN_PATH","")
 def build(k):
  if k in done:return
