@@ -3,6 +3,7 @@ module
 public import KiwiLean.S0410.Basic
 public import KiwiLean.S0410.Endpoints
 public import Init.Data.Array.Lemmas
+public import Mathlib.Data.Nat.Bits
 
 @[expose] public section
 
@@ -11,7 +12,27 @@ namespace KiwiLean.S0410
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 
-def facet (i : ℕ) : Triple := (triples 9).getD i (t 0 0 0)
+def facetTable : List Triple := [
+  t 0 0 9, t 0 1 8, t 0 2 7, t 0 3 6, t 0 4 5,
+  t 0 5 4, t 0 6 3, t 0 7 2, t 0 8 1, t 0 9 0,
+  t 1 0 8, t 1 1 7, t 1 2 6, t 1 3 5, t 1 4 4,
+  t 1 5 3, t 1 6 2, t 1 7 1, t 1 8 0, t 2 0 7,
+  t 2 1 6, t 2 2 5, t 2 3 4, t 2 4 3, t 2 5 2,
+  t 2 6 1, t 2 7 0, t 3 0 6, t 3 1 5, t 3 2 4,
+  t 3 3 3, t 3 4 2, t 3 5 1, t 3 6 0, t 4 0 5,
+  t 4 1 4, t 4 2 3, t 4 3 2, t 4 4 1, t 4 5 0,
+  t 5 0 4, t 5 1 3, t 5 2 2, t 5 3 1, t 5 4 0,
+  t 6 0 3, t 6 1 2, t 6 2 1, t 6 3 0, t 7 0 2,
+  t 7 1 1, t 7 2 0, t 8 0 1, t 8 1 0, t 9 0 0]
+
+theorem facetTable_eq : facetTable = triples 9 := by
+  decide +kernel
+
+def facet (i : ℕ) : Triple := facetTable.getD i (t 0 0 0)
+
+theorem facet_eq_getD_triples (i : ℕ) :
+    facet i = (triples 9).getD i (t 0 0 0) := by
+  rw [facet, facetTable_eq]
 
 def width : ℕ → ℕ
   | 5 => 21
@@ -80,13 +101,63 @@ theorem width_correct (q : ℕ) (hq : 5 ≤ q) (hq' : q ≤ 8) :
     width q = (triples q).length := by
   interval_cases q <;> decide +kernel
 
+theorem unionMasks_lt (F bs : List Triple) : unionMasks F bs < 2 ^ bs.length := by
+  induction bs generalizing F with
+  | nil => simp [unionMasks_nil]
+  | cons b bs ih =>
+      rw [unionMasks_cons]
+      have h := ih F
+      cases hbit : F.any (fun a => b.leq a) <;>
+        simp [Nat.bit, pow_succ, hbit] at * <;> omega
+
+def fastPopcount (n : ℕ) : ℕ := (Nat.bits n).count true
+
+theorem fastPopcount_eq_popcount (w n : ℕ) (h : n < 2 ^ w) :
+    fastPopcount n = popcount w n := by
+  induction w generalizing n with
+  | zero =>
+      have hn : n = 0 := by simp at h; omega
+      subst n
+      rfl
+  | succ w ih =>
+      by_cases hn : n = 0
+      · subst n
+        simp [fastPopcount, popcount]
+      · let b := n.bodd
+        let m := n.div2
+        have hbit : n = Nat.bit b m := (Nat.bit_bodd_div2 n).symm
+        have hb : m = 0 → b = true := by
+          apply Nat.bit_ne_zero_iff.mp
+          rw [← hbit]
+          exact hn
+        have hbits : n.bits = b :: m.bits := by
+          rw [hbit, Nat.bits_append_bit m b hb]
+        have hm : m < 2 ^ w := by
+          change n / 2 < 2 ^ w
+          rw [Nat.div_lt_iff_lt_mul (by decide : 0 < 2)]
+          simpa [pow_succ, Nat.mul_comm] using h
+        calc
+          fastPopcount n = b.toNat + fastPopcount m := by
+            unfold fastPopcount
+            rw [hbits, List.count_cons]
+            cases hb : b <;> simp [add_comm]
+          _ = b.toNat + popcount w m := by rw [ih m hm]
+          _ = popcount (w+1) n := by rw [hbit, popcount_bit]
+
 def fastProfile4 (a b c d q : ℕ) : ℕ :=
-  popcount (width q) (facetMask q a ||| facetMask q b ||| facetMask q c ||| facetMask q d)
+  fastPopcount (facetMask q a ||| facetMask q b ||| facetMask q c ||| facetMask q d)
 
 theorem fastProfile4_eq (a b c d q : ℕ) (hq : 5 ≤ q) (hq' : q ≤ 8)
     (ha : a < 55) (hb : b < 55) (hc : c < 55) (hd : d < 55) :
     fastProfile4 a b c d q = quartetProfile (facet a) (facet b) (facet c) (facet d) q := by
+  have hbound : facetMask q a ||| facetMask q b ||| facetMask q c ||| facetMask q d <
+      2 ^ width q := by
+    simpa only [unionMasks, Nat.or_zero, Nat.lor_assoc, width_correct q hq hq',
+      facetMask_correct q a hq hq' ha, facetMask_correct q b hq hq' hb,
+      facetMask_correct q c hq hq' hc, facetMask_correct q d hq hq' hd] using
+      (unionMasks_lt [facet a, facet b, facet c, facet d] (triples q))
   simp only [fastProfile4, quartetProfile, listProfile, unionMasks]
+  rw [fastPopcount_eq_popcount _ _ hbound]
   rw [width_correct q hq hq', facetMask_correct q a hq hq' ha,
     facetMask_correct q b hq hq' hb, facetMask_correct q c hq hq' hc,
     facetMask_correct q d hq hq' hd]
