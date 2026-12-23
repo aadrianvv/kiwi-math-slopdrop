@@ -65,7 +65,7 @@ theorem critical_microscopic_band_power {c:ℝ} (hc:0<c)
     linarith
   have M:=integral_truncatedVolume_pow_le_clipped_scale (by exact_mod_cast sp:1≤(s:ℝ)) (by norm_num:(1:ℝ)≤1) Jp critical Kp.le
     (fun L lp _=>(arms L lp).2)
-  have moment:(∫ω,truncatedVolume (s:ℝ) ω^J ∂siteLaw critical)≤B*(s:ℝ)^e:=by simpa only [one_mul,Real.one_rpow,mul_one] using M
+  have moment:(∫ω,truncatedVolume (s:ℝ) ω^J ∂siteLaw critical)≤B*(s:ℝ)^e:=by simpa only [one_mul,one_pow,mul_one] using M
   have step: (siteLaw critical).real (dyadicFiniteVolumeBand n∩(fullPlaneArm 0 s)ᶜ) ≤ B*(b*R)^e/(n:ℝ)^J:=
     (microscopic_band_le_clipped_moment critical np sp J).trans (div_le_div_of_nonneg_right
       (moment.trans (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (Nat.cast_nonneg _) small e0) B0)) (pow_nonneg n0.le _))

@@ -25,17 +25,17 @@ theorem dyadic_contraction_limit (v:ℕ→ℝ) {a l B:ℝ} (a0:0≤a) (a1:a<1)
     rw [Real.dist_eq] at h
     calc |v n-l|=|(v n-a*v (2*n)-(1-a)*l)+a*(v (2*n)-l)|:=by congr 1;ring
          _ ≤ |v n-a*v (2*n)-(1-a)*l|+|a*(v (2*n)-l)|:=abs_add_le .. 
-         _ ≤ _:=by rw [abs_mul,abs_of_nonneg a0];exact add_le_add_right h.le _
+         _ ≤ _:=by rw [abs_mul,abs_of_nonneg a0];exact add_le_add h.le le_rfl
   have it (k:ℕ):∀n, N≤n→|v n-l|≤ e+a^k*(B+|l|):=by
     induction k with
     | zero =>
       intro n hn
       simp only [pow_zero,one_mul]
-      exact (abs_sub _ _).trans ((add_le_add_right (H n hn).1 _).trans (le_add_of_nonneg_left ep'.le))
+      exact (abs_sub _ _).trans ((add_le_add (H n hn).1 le_rfl).trans (le_add_of_nonneg_left ep'.le))
     | succ k ih =>
       intro n hn
       calc _ ≤ _:=shift n hn
-           _ ≤ e*(1-a)+a*(e+a^k*(B+|l|)):=add_le_add_right (mul_le_mul_of_nonneg_left (ih _ (by omega)) a0) _
+           _ ≤ e*(1-a)+a*(e+a^k*(B+|l|)):=add_le_add le_rfl (mul_le_mul_of_nonneg_left (ih _ (by omega)) a0)
            _ = _:=by rw [pow_succ];ring
   have vanish:Tendsto (fun k:ℕ=>e+a^k*(B+|l|)) atTop (𝓝 e):=by
     simpa only [zero_mul,add_zero] using ((tendsto_pow_atTop_nhds_zero_of_lt_one a0 a1).mul_const (B+|l|)).const_add e

@@ -23,7 +23,8 @@ theorem critical_finite_tail_upper_from_disk {c:ℝ} (hc:0<c)
   let R:=scale n
   let r:=⌊R⌋₊
   have rp:0<R:=by change 0<scale n;linarith
-  have r1:0<r:=Nat.le_floor (by change (1:ℝ)≤scale n;linarith)
+  have rlo:(1:ℝ)≤R:=(by norm_num:(1:ℝ)≤2).trans r2
+  have r1:0<r:=show 1≤⌊R⌋₊ from Nat.le_floor (by simpa only [Nat.cast_one] using rlo)
   have cut:(r:ℝ)≤R:=Nat.floor_le rp.le
   have halfR:R/2≤(r:ℝ):=by linarith only [Nat.lt_floor_add_one R,(show 2≤R from r2)]
   have rad:(siteLaw critical).real (terminalShell clusterRadius R)≤(K*(2:ℝ)^armExponent)*R^(-armExponent):=by

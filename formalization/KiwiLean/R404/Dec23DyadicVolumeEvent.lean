@@ -23,8 +23,7 @@ theorem finite_tail_dyadic_band (p:Icc (0:ℝ) 1) (n:ℕ):
   have dis:Disjoint (dyadicFiniteVolumeBand n) (E (2*n)):=Set.disjoint_left.mpr fun _ h h'=>not_lt_of_ge h'.1 h.2
   have U:finiteClusterVolumeTail p n=(siteLaw p).real (dyadicFiniteVolumeBand n)+finiteClusterVolumeTail p (2*n):=by
     change (siteLaw p).real (E n)=_
-    rw [eq,measureReal_union dis (me _) (measure_ne_top _ _) (measure_ne_top _ _)]
-    rfl
+    exact (congrArg (fun s=>(siteLaw p).real s) eq).trans (measureReal_union dis (me _) (measure_ne_top _ _) (measure_ne_top _ _))
   linarith
 
 #print axioms finite_tail_dyadic_band
