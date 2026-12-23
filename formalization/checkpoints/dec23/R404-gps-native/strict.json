@@ -32,6 +32,18 @@
       "axiom_output": "'KiwiLean.R404.GPSPoisson.annealed_pivotal_laplace' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
     {
+      "source": "c725a604567a72d31a49282c869bcb8afd4545e414af8958304735309bb68ed8",
+      "dependencies": {
+        "KiwiLean.R404.Dec23GPSLocalBump": "dc1e49059c10656862854e8b108790e07f12ec29671f8d9128edab0a9dc61f41"
+      },
+      "object": "42e70840b61b05721aed9f2130c9d65d8ce53ff6492389c229c358fe87e297ef",
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "module": "KiwiLean.R404.Dec23GPSAtomicPivotalMean",
+      "axiom_output": "'KiwiLean.R404.GPSBump.expected_pivots' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.GPSBump.weighted_sum_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
       "source": "e8a3b12dbc53ecb4e86935f2341369c596527c519bd0b2f6cebac90339a92d2c",
       "dependencies": {},
       "object": "aa5b6d5233db317524b818569024d6a6b9f09c93b8d5f287300fff0bdc6b648c",
@@ -217,6 +229,19 @@
       "axiom_output": "'KiwiLean.R404.GPSHereditary.included_closed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.GPSHereditary.isClosed_chain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.GPSHereditary.rational_right_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.GPSHereditary.after_isCadlag' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
     {
+      "source": "1b236c4a451960436b51abfc6104d262e8e9fc20a790d56c0a24dfe90dd1caf9",
+      "dependencies": {
+        "KiwiLean.R404.Dec23GPSPhysicalSkeleton": "c9982d2e383512b07a62b6b17a51a41658e204ded652d72c5e5548d8cb8280af",
+        "KiwiLean.R404.ShortcutWeakVaryingClock": "568ec62356cf9d038256e7578ee5e98f71a6349b852f7b82cca1a6d82d1836d4"
+      },
+      "object": "6f9aa913ccd0cd242484aa2147b1a2144b065cb9d196bb6fb0978fcc5680e81b",
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "module": "KiwiLean.R404.Dec23GPSMovingSkeleton",
+      "axiom_output": "'KiwiLean.R404.Triangular.GPSPlane.moving_after' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.weak_skeleton_slice' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
       "source": "6d3a0a213132a19d65d42193df210e3b2dde3a76861856e5f03b34bb836e238f",
       "dependencies": {
         "KiwiLean.R404.ShortcutWeakVaryingClock": "568ec62356cf9d038256e7578ee5e98f71a6349b852f7b82cca1a6d82d1836d4"
@@ -227,6 +252,18 @@
       "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "module": "KiwiLean.R404.Dec23GPSMovingTime",
       "axiom_output": "'KiwiLean.R404.CofinalJ1.GPSCofinalTrajectoryInput.to_weakStateLimit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "source": "4084efc995440d0f7de084e51ded89efca07af44fee1f89faf623658d8227de5",
+      "dependencies": {
+        "KiwiLean.R404.Dec23GPSPhysicalPivotalLaplace": "10583b0c7df629238082f194bbda14b45ca94a19a35b7d67aad0538b7ce6da29"
+      },
+      "object": "d5938e7e4bceacc234518bfc82e39801c9fb0a277e5905616280a08f9976e8a6",
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "module": "KiwiLean.R404.Dec23GPSPhysicalCox",
+      "axiom_output": "'KiwiLean.R404.Triangular.GPSMarks.physical_cox_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
     {
       "source": "3a3794ef6e308545314341d45c3a2cf057be89ffd7ae56d47f32385c33830176",

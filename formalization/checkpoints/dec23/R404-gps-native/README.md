@@ -194,6 +194,17 @@ of charts. The scalar events are physically measurable; no limiting
 crossing state, negative-pattern law, coupling or trajectory is supplied.
 Their convergence in the actual percolation model is still a nontrivial
 external mathematical input, not a consequence of this reduction.
+`GPSBump.weighted_sum_limit` now applies that result to the literal
+random finite atomic measure `a Σᵢ 1_{Aᵢ} δ_{zᵢ}`, giving convergence
+of the deterministic finite weighted sum of the actual one-point event
+probabilities. The events need not be independent or local in the
+configuration. `GPSMarks.physical_cox_limit` now obtains the annealed
+Laplace limit directly for newly opened initially white sites under the
+original infinite triangular mark law, assuming only convergence of the
+unmarked weighted intensity and vanishing activation rate.
+`GPSPlane.weak_skeleton_slice` gives moving physical one-time weak laws
+along a common rational skeleton limit at every almost-sure continuity
+time, without imposing a Skorokhod topology on the full path space.
 
 ## Replay inventory
 
@@ -201,6 +212,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 
 - `KiwiLean.R404.Dec23GPSActivatedClocks`
 - `KiwiLean.R404.Dec23GPSAnnealedPivotal`
+- `KiwiLean.R404.Dec23GPSAtomicPivotalMean`
 - `KiwiLean.R404.Dec23GPSBumpExpectation`
 - `KiwiLean.R404.Dec23GPSCadlagMarks`
 - `KiwiLean.R404.Dec23GPSCalibration`
@@ -217,7 +229,9 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSLocalBump`
 - `KiwiLean.R404.Dec23GPSMarkedPathLaw`
 - `KiwiLean.R404.Dec23GPSMonotoneChains`
+- `KiwiLean.R404.Dec23GPSMovingSkeleton`
 - `KiwiLean.R404.Dec23GPSMovingTime`
+- `KiwiLean.R404.Dec23GPSPhysicalCox`
 - `KiwiLean.R404.Dec23GPSPhysicalPivotalLaplace`
 - `KiwiLean.R404.Dec23GPSPhysicalQuadEncoding`
 - `KiwiLean.R404.Dec23GPSPhysicalSkeleton`
