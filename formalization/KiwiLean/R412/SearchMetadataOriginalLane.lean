@@ -59,7 +59,7 @@ theorem originalLaneReads {M sz:ℕ} (y:Point (CC).m) (st:Stage XX M) (rep:Repor
   let s:Accepted XX EE M (CC).m (CC).l sz:=⟨r,fun j i x=>(paintCell rows root cmp tag j i x).1,σ⟩
   let A:=Carrier.accepted (DD).xs.equiv.symm (DD).es.equiv.symm s
   let κ:=10*(CC).scales.b^2*r.S.amp*(ampScale (CC).chart.Δ M)
-  intro i
+  intro _ _ i
   have U:=congrArg (fun ix:sb.Id→Slots (DD).xs.Id (DD).es.Id (CC).l M=>
     (pageOrder PG DD ((PG).img.ordinalForms DD).1 rep eq edge ARR rows root cmp tag ix
       (slotMeterDraw (DD).xs (DD).es sb w draw) grid (physicalRange (DD).xs.data.length).1 (PG).tile.picks i).1) I

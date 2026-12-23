@@ -14,6 +14,9 @@ theorem slotCostG {A:Type} {s:A→ℕ} (u:Growing s) : VisitGrowth s (fun a=>slo
   let rb (n:Growing s):=8*(n+1)^2*(u+1)+3
   let pr (a b:Growing s):=(1+a*((4*b+1)+2*b+4))*(u+1)+4
   exact (rb (u+4)+rb u+pr u u+pr (u+4) (u*u)+pr u ((u+4)*(u*u))+7).bound
+private theorem slotCost_le {x e l M k t:ℕ} (X:x≤t) (E:e≤t) (L:l≤t) (J:M≤t) (K:k≤t):
+    slotBookFee x e l M k≤slotCost t:=by
+  dsimp only [slotCost,slotBookFee,rangeBookFee,prodReadFee,ForestMeter.crossCost];gcongr
 namespace PriceCase
 variable {h k:ℕ} {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E} (a:PriceCase h k)
     (p:Placement H a.z.2.key) (s:a.z.2.key.Script) [Nonempty a.z.2.key.Cells]
@@ -28,8 +31,7 @@ theorem setup_slot_fee :
   have X:=(E.x.trans I);have F:=E.e.trans I;have W:=E.k.trans I
   have H:=a.terminal_header_span p s;have L:(C).l≤a.terminalSize:=by have J:=H.2.2.1;omega
   have M0:M≤a.terminalSize:=by have J:=H.2.2.2.1;omega
-  apply (slotBook_spec (D).xs (D).es (C).l M w).2.2.trans
-  dsimp only [slotCost,slotBookFee,rangeBookFee,prodReadFee,crossCost];gcongr
+  exact (slotBook_spec (D).xs (D).es (C).l M w).2.2.trans (slotCost_le X F L M0 W)
 theorem setup_dictionary_fee :
     ((PG).img.ordinals (PG).keys).2≤a.ordinalBuildBudget:=a.ordinal_setup_fee p s
 theorem setup_geometry_fee (placed:placementBook H a.z.2.key=some p):
@@ -37,9 +39,10 @@ theorem setup_geometry_fee (placed:placementBook H a.z.2.key=some p):
   let okay:(∃p,placementBook H a.z.2.key=some p)∧Nonempty a.z.2.key.Cells:=⟨⟨p,placed⟩,inferInstance⟩
   have G:=a.emittedGeometry_polynomial_fee s okay a.d rfl p placed
   have P:=a.put_original_page p s okay a.d rfl placed
-  rw [P] at G
+  let paid (v:PageMeta H a.z s):ℕ:=(v.prepareGeometry ((v.img.ordinals v.keys).1)).2
+  have G₀:paid (PG)≤a.geometryAllowance H:=(congrArg paid P).symm.le.trans G
   have H:=((PG).prepareGeometry_complete D p placed).2
-  exact ((Nat.le_add_right _ 6).trans H.symm.le).trans G
+  exact ((Nat.le_add_right _ 6).trans H.symm.le).trans G₀
 theorem grid_register_fees (placed:placementBook H a.z.2.key=some p):
     (a.submittedGrid p s).1.length≤a.terminalSize+1 ∧
     (a.submittedGrid p s).2≤3*(a.terminalSize+1)+1:=by
