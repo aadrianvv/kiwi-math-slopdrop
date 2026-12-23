@@ -1,6 +1,6 @@
 import KiwiLean.R404.Dec23CriticalOnlyFourWindow
-import KiwiLean.R404.Dec23CoarseOneArmEnvelope
-import KiwiLean.R404.Dec23FourBoxWindowExtension
+import KiwiLean.R404.Dec23CriticalOneArmBand
+import KiwiLean.R404.Dec23UniformWindowUpgrade
 /-! Uniform true four-arm aperture at every nonzero scaled bias budget. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.ArmMenger

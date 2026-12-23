@@ -68,7 +68,7 @@ theorem genuine_positive_site_sum {Q:ShellQuery}{K B:ℝ}(K1:1≤K){p:Icc (0:ℝ
   have trivial:(R/T)^o≤Z:=(le_mul_of_one_le_right (Real.rpow_nonneg (div_nonneg rp.le tp.le) _) (Real.one_le_rpow r1 (by norm_num))).trans ival
   have Z0:0≤Z:=((Real.rpow_nonneg (div_nonneg rp.le tp.le) o).trans trivial)
   have shape(x:Site):x∈A ↔ x∈boxAround Q.center Q.outer:=Set.Finite.mem_toFinset _
-  letI:Fintype (boxAround Q.center Q.outer):=(finite_boxAround Q.center Q.outer).fintype
+  let : Fintype (boxAround Q.center Q.outer):=(finite_boxAround Q.center Q.outer).fintype
   have mass_eq:physicalPositiveMass _ (finite_boxAround Q.center Q.outer) Q.event p=∑x∈A,mass x:=by
     change (∑x:boxAround Q.center Q.outer,mass x.val)=_
     exact (Finset.sum_subtype A shape mass).symm

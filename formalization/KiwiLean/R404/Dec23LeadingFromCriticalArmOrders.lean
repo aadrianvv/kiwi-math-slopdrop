@@ -1,5 +1,5 @@
 import KiwiLean.R404.Dec23CriticalOnlyFourWindow
-import KiwiLean.R404.Dec23CoarseOneArmEnvelope
+import KiwiLean.R404.Dec23CriticalOneArmBand
 import KiwiLean.R404.Dec23LeadingFromPhysicalFourWindow
 import KiwiLean.R404.Dec23NolinOneScalePhysical
 /-! Full leading ranked conclusion from critical arm input plus explicit

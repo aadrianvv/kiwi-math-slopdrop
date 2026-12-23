@@ -27,7 +27,10 @@ theorem bounded_read (U:Set Site)(a:Site)(u:ι→Site):ReadsSites U (boundedRoot
   intro w v eq
   have move {b e:Config}(agree:∀x∈U,b x=e x)(h:b∈boundedRoot U a u):e∈boundedRoot U a u:=by
     intro j
-    exact (h j).mono (fun x hx=>⟨(agree x hx.2).symm.trans hx.1,hx.2⟩)
+    have subset : openSites b∩U ⊆ openSites e∩U := by
+      intro x hx
+      exact ⟨(agree x hx.2).symm.trans hx.1,hx.2⟩
+    exact (h j).mono subset
   exact ⟨move eq,move (fun x hx=>(eq x hx).symm)⟩
 
 theorem bounded_subset_plane (U:Set Site)(a:Site)(u:ι→Site):boundedRoot U a u⊆planeRoot a u:=

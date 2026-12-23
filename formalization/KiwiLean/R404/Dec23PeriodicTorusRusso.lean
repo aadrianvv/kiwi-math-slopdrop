@@ -45,7 +45,7 @@ theorem together_difference [Fintype Γ](π:Site→+Γ)(tags:ι→Site)(p q:Icc 
       ((q:ℝ)-p)*∑i:Γ,(quotientBits Γ u).real (togetherFlag π tags i):=by
   obtain ⟨u,bet,eq⟩:=finiteColorLaw_diff_russo _ (together_increasing π tags) p q order
   refine ⟨u,bet,?_⟩
-  simpa only [quotientBits, Measure.infinitePi_eq_pi, finiteColorLaw,exact_flag] using eq
+  simpa only [quotientBits, finiteColorLaw,exact_flag] using eq
 
 
 theorem together_abs_change [Fintype Γ](π:Site→+Γ)(tags:ι→Site)(p q:Icc (0:ℝ) 1):
