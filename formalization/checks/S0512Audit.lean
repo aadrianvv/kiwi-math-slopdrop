@@ -1,5 +1,6 @@
 import KiwiLean.S0512.FiniteLaw
 import KiwiLean.S0512.General
+import KiwiLean.S0512.DualPointwise
 
 #print axioms KiwiLean.S0512.one_sub_dualC_mul_denom
 #print axioms KiwiLean.S0512.capped_dual_identity
@@ -19,3 +20,11 @@ import KiwiLean.S0512.General
 #print axioms KiwiLean.S0512.General.expectation_mono
 #print axioms KiwiLean.S0512.General.expectation_dual_expand
 #print axioms KiwiLean.S0512.General.expectation_dual_bound
+#print axioms KiwiLean.S0512.forecastR_high
+#print axioms KiwiLean.S0512.lowQ_nonneg
+#print axioms KiwiLean.S0512.neg_dualA_div_two_le_forecastR
+#print axioms KiwiLean.S0512.forecastQ_le_half
+#print axioms KiwiLean.S0512.lowQ_mono
+#print axioms KiwiLean.S0512.dual_false_of_disagreement
+#print axioms KiwiLean.S0512.dual_false_of_no_disagreement
+#print axioms KiwiLean.S0512.dual_true_of_no_disagreement
