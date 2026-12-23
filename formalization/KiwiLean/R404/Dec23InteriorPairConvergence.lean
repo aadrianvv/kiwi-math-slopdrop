@@ -1,4 +1,5 @@
-import KiwiLean.R404.TriangularShortcutPairConvergence
+import KiwiLean.R404.Dec23RecordWideBoxProbability
+import KiwiLean.R404.TriangularShortcutGoodRadii
 import KiwiLean.R404.Dec23InteriorQuadMismatch
 
 /-! R404 actual pair-test reduction with only the accessible INTERIOR subarc chart.
@@ -63,7 +64,7 @@ theorem ShortcutQuadCoupling.tendsto_pair_disagreement_interior
     exact (dist_triangle u w 0).trans (by
       rw [dist_zero_right]
       linarith only [mem_closedBall.mp hu,le_max_right ‖z‖ ‖w‖])
-  obtain ⟨W,hW,hBox⟩ := eventual_shortcutConnection_bounded_window p hW₀ hWA hWB hε₅
+  obtain ⟨W,hW,hBox⟩ := RecordWideBox.eventual_shortcutConnection_bounded_window p hW₀ hWA hWB hε₅
   have hOut : ∀ᶠ n in atTop, μ.real (K.connectionEvent A B n \ K.boundedConnectionEvent W A B n) ≤ ε/5 := by
     filter_upwards [hR.eventually hBox] with n hn
     let T := {ω | shortcutConnection (R n) A B ω ∧ ¬boundedShortcutConnection (R n) W A B ω}
