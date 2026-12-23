@@ -40,7 +40,7 @@ theorem compressed_price_step {U:ℕ→ℕ→Set Site}(shell:NestedRunBoard U)
   let μ:=siteLaw p
   let piece(j:ℕ):=E i j∩compressed F F m (j+1) t
   apply (measureReal_union_le _ _).trans
-  apply add_le_add_left _ _
+  apply add_le_add_right _ _
   apply (measureReal_biUnion_finset_le (μ:=μ) (Finset.Ico i t) piece).trans_eq
   apply Finset.sum_congr rfl
   intro j hj
