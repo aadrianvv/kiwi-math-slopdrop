@@ -1625,6 +1625,27 @@
       "object_sha256": "89df328d4844e1c5f1257241c19bccf9c0d3d9221d76397d4ecfb2bd16be46de",
       "log_sha256": "b0ad10defb7b8e40600be6e06bd847f109dfe1a6fbb32a28001370da2da0cc82",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalTryView' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataCaseLawFinish",
+      "source_sha256": "34aac5d3d831a12540f0cb151a5a42b2664caf634ac606aca3783bed462adb68",
+      "object_sha256": "02a72b325e28ebf2c76f6615835a830a4d8e882fb35f6fbbb1e8132c072952fe",
+      "log_sha256": "95088939bb622f86411f000674fa138dd774a21624176c576ba9959cd0b7fbaa",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.caseLaws_of_receipts' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBarePageLaws",
+      "source_sha256": "6e02f60a367767fecf233fbe06b989001d48f579f8e1dececc1e55540c9ffd7e",
+      "object_sha256": "258453765e7dc5a2f4239f40f07a04177a0c149857b48fdb1c214d468e810d8f",
+      "log_sha256": "9e62e38d2e0ed1828ae7071b1e7fe8349af2446163555df2921ac7279892de92",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bare_page_claims' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.all_printed_page_claims' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchTapeBarePageLaws",
+      "source_sha256": "0e207a69de8ee48bb5564b8936e5215ecf9e4e3fc575e0d5fdd395f23cae32ba",
+      "object_sha256": "90f0380982b18e94b1cde683b52320b7648ee7fc6170fa7b2255a16bd2e60f38",
+      "log_sha256": "9e62e38d2e0ed1828ae7071b1e7fe8349af2446163555df2921ac7279892de92",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bare_page_claims' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.all_printed_page_claims' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
