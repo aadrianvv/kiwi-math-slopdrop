@@ -820,6 +820,10 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 
 [Matrix-norm infrastructure](S0256-SCOPE.md) proves the Euclidean-column Hadamard inequality, column and real-eigenvalue operator-norm bounds, and norm one for nonempty diagonal sign matrices. The sign-real radius, central determinant lower bound, global Hölder assembly, and sharpness family remain outside the checked scope. Run `./replays/check-s0256.sh` for the strict cold replay and axiom audit.
 
+## R200: minimum expected IID permutation LCS (partial upper bound)
+
+The [finite uniform-expectation development](R200-SCOPE.md) proves a uniform-order mean bound `≤8√p`, then reuses the exact R209 field-order formulas to bound two independent uniform draws by `68p`. Every fixed-subset restriction preserves the bound. Packaging the restricted law on `S_n`, the arbitrary-`n` asymptotic estimate, and the three-permutation lower bound remain open. Run `./replays/check-r200.sh` for the strict cold replay and axiom audit.
+
 ## S0282: progression-free thin sumsets (partial geometry)
 
 The [inner-product geometry lemmas](S0282-SCOPE.md) prove that a round sphere has no nonconstant three-term AP and derive the exact `2‖h‖² ≤ 4w` step bound for a three-term AP in a norm shell. The randomized construction, integer embedding, asymptotics, and weighted pair-mass limit remain open. Run `./replays/check-s0282.sh` for the strict cold replay and axiom audit.
