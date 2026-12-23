@@ -24,7 +24,7 @@ private theorem second_smooth (F : E→ℝ) (hF : ContDiff ℝ 2 F) : ContDiff �
 remainder: energy errors, not sup norms of angular velocities. -/
 theorem first_jet_error (F : E→ℝ) (hF : ContDiff ℝ 2 F) :
     ∃ B : ℝ,0≤B ∧ ∀u v e g : E, ‖u‖=1 → 1/2≤‖v‖ → ‖v‖≤2 → ‖e‖=1 → ‖g‖=1 →
-    |‖v‖*(F u-F (normalize v))-
+    |‖v‖*(F u-F (NormedSpace.normalize v))-
        (F e-F g+fderiv ℝ F e (u-e)-fderiv ℝ F g (v-g))| ≤
        B*(|‖v‖-1|+‖u-e‖^2+‖v-g‖^2) := by
   obtain ⟨K,k0,kb⟩ := normalize_constant_speed_error F hF.of_succ
@@ -35,11 +35,11 @@ theorem first_jet_error (F : E→ℝ) (hF : ContDiff ℝ 2 F) :
   have vi : v∈closedBall (0:E) 2 := by simpa [mem_closedBall,dist_zero_right] using h2
   have U := lb e (ins e he) u (ins u hu)
   have V := lb g (ins g hg) v vi
-  let A := ‖v‖*(F u-F (normalize v))-(F u-F v)
+  let A := ‖v‖*(F u-F (NormedSpace.normalize v))-(F u-F v)
   let C := F u-F e-fderiv ℝ F e (u-e)
   let D := F v-F g-fderiv ℝ F g (v-g)
   have kb' : |A|≤K*|‖v‖-1| := kb u hu v hv h2
-  have eq : ‖v‖*(F u-F (normalize v))-
+  have eq : ‖v‖*(F u-F (NormedSpace.normalize v))-
        (F e-F g+fderiv ℝ F e (u-e)-fderiv ℝ F g (v-g))=(A+C)-D := by dsimp [A,C,D];ring
   rw [eq]
   have ACD := abs_sub (A+C) D
@@ -53,7 +53,7 @@ theorem first_jet_error (F : E→ℝ) (hF : ContDiff ℝ 2 F) :
 variables, and its difference has linear growth in the H¹ displacement. -/
 theorem second_jet_error (F : E→ℝ) (hF : ContDiff ℝ 2 F) :
     ∃ B : ℝ,0≤B ∧ ∀u v e g : E, ‖u‖=1 → 1/2≤‖v‖ → ‖e‖=1 → ‖g‖=1 →
-    |‖v‖*physSecond F (u,normalize v)-physSecond F (e,g)|≤
+    |‖v‖*physSecond F (u,NormedSpace.normalize v)-physSecond F (e,g)|≤
        B*(|‖v‖-1|+‖u-e‖+‖v-g‖) := by
   let J := physSecond F
   have sj := second_smooth F hF
@@ -64,7 +64,7 @@ theorem second_jet_error (F : E→ℝ) (hF : ContDiff ℝ 2 F) :
   refine ⟨|M|+L,by positivity,?_⟩
   intro u v e g hu hv he hg
   have nz : v≠0 := norm_ne_zero_iff.mp (by linarith : ‖v‖≠0)
-  let z := normalize v
+  let z := NormedSpace.normalize v
   have z1 : ‖z‖=1 := norm_normalize nz
   have ins (x y : E) (hx : ‖x‖=1) (hy : ‖y‖=1) : (x,y)∈K := by simp [K,mem_closedBall,dist_zero_right,Prod.norm_def,hx,hy]
   have U := ins u z hu z1

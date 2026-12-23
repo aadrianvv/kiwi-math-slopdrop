@@ -1,5 +1,6 @@
 import KiwiLean.S0002.RadialJet
 import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-! Uniform Taylor remainder on real parameter slices of a compact family;
@@ -20,7 +21,8 @@ private lemma partial_smooth (g : ℝ×P→ℝ) {k : ℕ} (hg : ContDiff ℝ (k+
 private lemma slice_deriv (g : ℝ×P→ℝ) (hg : Differentiable ℝ g) (p : P) :
     deriv (fun t ↦ g (t,p))=fun t ↦ partial₀ g (t,p) := by
   funext t
-  exact ((hg (t,p)).hasFDerivAt.comp_hasDerivAt t ((hasDerivAt_id t).prodMk (hasDerivAt_const t p))).deriv
+  have h : HasDerivAt (fun s : ℝ ↦ (s,p)) ((1:ℝ),(0:P)) t := HasDerivAt.prodMk (hasDerivAt_id t) (hasDerivAt_const t p)
+  exact ((hg (t,p)).hasFDerivAt.comp_hasDerivAt t h).deriv
 
 /-- A cubic bound uniform over all parameters in a *chosen compact set*.
 The constant is obtained from the supremum of an actual third partial. -/
@@ -66,9 +68,8 @@ theorem compact_slice_taylor (K : Set P) (hK : IsCompact K) (g : ℝ×P→ℝ)
     iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_uIcc neq) fC.of_succ.contDiffAt left_mem_uIcc
   have tay : taylorWithinEval f 2 (uIcc 0 t) 0 t=
       f 0+t*deriv f 0+t^2/2*iteratedDeriv 2 f 0 := by
-    rw [show (2:ℕ)=1+1 by rfl,taylorWithinEval_succ,show (1:ℕ)=0+1 by rfl,
-      taylorWithinEval_succ,taylor_within_zero_eval]
-    rw [first,second];norm_num;ring
+    rw [taylorWithinEval_succ f 1 (uIcc 0 t) 0 t,taylorWithinEval_succ f 0 (uIcc 0 t) 0 t,taylor_within_zero_eval]
+    rw [first,second];norm_num;left;ring
   change |f t-(f 0+t*deriv f 0+t^2/2*iteratedDeriv 2 f 0)|≤(|B|+1)*|t|^3
   rw [←tay,H]
   have bs : |iteratedDeriv 3 f s|≤|B|+1 := by

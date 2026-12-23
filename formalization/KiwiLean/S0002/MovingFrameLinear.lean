@@ -49,7 +49,7 @@ theorem projected_linear_identity (U V D R A S a b c : ℝ→ℝ)
   simp_rw [h]
   rw [intervalIntegral.integral_sub (((gi.add ji).add ia).add ib) ic,
     intervalIntegral.integral_add ((gi.add ji).add ia) ib,intervalIntegral.integral_add (gi.add ji) ia,
-    intervalIntegral.integral_add gi ji,za,zb,zc,add_zero,sub_zero]
+    intervalIntegral.integral_add gi ji,za,zb,zc,add_zero,sub_zero,add_zero]
 
 /-- The displayed exact remainder is quadratic in the displacement and
 its velocity plus the scalar round-speed excess. Neither a′, b, nor

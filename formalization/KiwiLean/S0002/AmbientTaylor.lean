@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Normed.Affine.Convex
 import Mathlib.Analysis.Normed.Module.FiniteDimension
@@ -44,8 +45,8 @@ theorem normalize_constant_speed_error (F : E→ℝ) (hF : ContDiff ℝ 1 F) :
   let z := s⁻¹ • v
   have s0 : 0<s := by dsimp [s];linarith
   have z1 : ‖z‖=1 := by dsimp [z,s];rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr s0),inv_mul_cancel₀ s0.ne']
-  have uu : u∈S := by simpa [S,mem_closedBall,dist_zero_right,hu]
-  have zz : z∈S := by simpa [S,mem_closedBall,dist_zero_right,z1]
+  have uu : u∈S := by simp [S,mem_closedBall,dist_zero_right,hu]
+  have zz : z∈S := by simp [S,mem_closedBall,dist_zero_right,z1]
   have vv : v∈S := by simpa [S,mem_closedBall,dist_zero_right] using h2
   have d0 : ‖v-z‖=|s-1| := by
     have eq : v-z=(s-1) • z := by dsimp [z];rw [sub_smul,one_smul,smul_smul,mul_inv_cancel₀ s0.ne',one_smul]
