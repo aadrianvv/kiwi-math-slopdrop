@@ -463,6 +463,124 @@ lemma bd_edge_orientation_root (D : ℕ) (y : Fin D → ZMod (2 * D + 1))
       · change r.1.j = k
         exact hkj.symm
 
+lemma ad_edge_orientation {a d : Vertex D (2 * D + 1)}
+    (ha : a.tag = .A) (hd : d.tag = .D) (had : (s0696Graph D).Adj a d) (hD : 3 ≤ D) :
+    ∃ t s : ValidOrderedTriangle D,
+      t ≠ s ∧ Incident t a d ∧ Incident s a d ∧
+      OrientedEdge t a d ∧ OrientedEdge s d a ∧
+      ∀ r : ValidOrderedTriangle D, Incident r a d → r = t ∨ r = s := by
+  rcases a with ⟨ta, x, hx⟩
+  rcases d with ⟨td, z, hz⟩
+  change ta = .A at ha
+  change td = .D at hd
+  subst ta
+  subst td
+  have hx0 : coordSum x = 0 := by simpa [layerSum] using hx
+  change ∃ c ∈ deletedModCycleSumSet D, z = x + c at had
+  obtain ⟨c, hc, rfl⟩ := had
+  obtain ⟨j, rfl⟩ := mem_deletedModCycleSumSet_iff.mp hc
+  have ha0 : (⟨.A, x, hx⟩ : Vertex D (2 * D + 1)) =
+      (forwardTriangle D x hx0 j).1.a := by
+    rw [Vertex.mk.injEq]
+    exact ⟨rfl, rfl⟩
+  have hd0 : (⟨.D, x + modVec (2 * D + 1) (cycleSum (deletedGrayVectors D) j), hz⟩ :
+      Vertex D (2 * D + 1)) = (forwardTriangle D x hx0 j).1.d := by
+    rw [Vertex.mk.injEq]
+    exact ⟨rfl, rfl⟩
+  rw [ha0, hd0]
+  exact ad_edge_orientation_root D x hx0 j hD
+
+lemma ab_edge_orientation {a b : Vertex D (2 * D + 1)}
+    (ha : a.tag = .A) (hb : b.tag = .B) (hab : (s0696Graph D).Adj a b) (hD : 3 ≤ D) :
+    ∃ t s : ValidOrderedTriangle D,
+      t ≠ s ∧ Incident t a b ∧ Incident s a b ∧
+      OrientedEdge t a b ∧ OrientedEdge s b a ∧
+      ∀ r : ValidOrderedTriangle D, Incident r a b → r = t ∨ r = s := by
+  rcases a with ⟨ta, x, hx⟩
+  rcases b with ⟨tb, y, hy⟩
+  change ta = .A at ha
+  change tb = .B at hb
+  subst ta
+  subst tb
+  have hx0 : coordSum x = 0 := by simpa [layerSum] using hx
+  change ∃ b ∈ deletedModGraySet D, y = x + b at hab
+  obtain ⟨b, hb, rfl⟩ := hab
+  obtain ⟨i, rfl⟩ := mem_deletedModGraySet_iff.mp hb
+  have ha0 : (⟨.A, x, hx⟩ : Vertex D (2 * D + 1)) =
+      (forwardTriangle D x hx0 i).1.a := by
+    rw [Vertex.mk.injEq]
+    exact ⟨rfl, rfl⟩
+  have hb0 : (⟨.B, x + modVec (2 * D + 1) (cycleVec (deletedGrayVectors D) i), hy⟩ :
+      Vertex D (2 * D + 1)) = (forwardTriangle D x hx0 i).1.b := by
+    rw [Vertex.mk.injEq]
+    exact ⟨rfl, rfl⟩
+  rw [ha0, hb0]
+  exact ab_edge_orientation_root D x hx0 i hD
+
+lemma bd_edge_orientation {b d : Vertex D (2 * D + 1)}
+    (hb : b.tag = .B) (hd : d.tag = .D) (hbd : (s0696Graph D).Adj b d) (hD : 3 ≤ D) :
+    ∃ t s : ValidOrderedTriangle D,
+      t ≠ s ∧ Incident t b d ∧ Incident s b d ∧
+      OrientedEdge t b d ∧ OrientedEdge s d b ∧
+      ∀ r : ValidOrderedTriangle D, Incident r b d → r = t ∨ r = s := by
+  rcases b with ⟨tb, y, hy⟩
+  rcases d with ⟨td, z, hz⟩
+  change tb = .B at hb
+  change td = .D at hd
+  subst tb
+  subst td
+  have hy0 : coordSum y = permSum D (2 * D + 1) := by simpa [layerSum] using hy
+  change ∃ b ∈ deletedModGraySet D, z = y + b at hbd
+  obtain ⟨b, hb, rfl⟩ := hbd
+  obtain ⟨k, rfl⟩ := mem_deletedModGraySet_iff.mp hb
+  have hb0 : (⟨.B, y, hy⟩ : Vertex D (2 * D + 1)) = bRoot D y hy0 := by
+    rw [Vertex.mk.injEq]
+    exact ⟨rfl, rfl⟩
+  have hd0 : (⟨.D, y + modVec (2 * D + 1) (cycleVec (deletedGrayVectors D) k), hz⟩ :
+      Vertex D (2 * D + 1)) = bLinkDVertex D y hy0 k := by
+    rw [Vertex.mk.injEq]
+    exact ⟨rfl, rfl⟩
+  rw [hb0, hd0]
+  exact bd_edge_orientation_root D y hy0 k hD
+
+lemma edge_orientation_swap {u v : Vertex D (2 * D + 1)}
+    (h : ∃ t s : ValidOrderedTriangle D,
+      t ≠ s ∧ Incident t v u ∧ Incident s v u ∧
+      OrientedEdge t v u ∧ OrientedEdge s u v ∧
+      ∀ r : ValidOrderedTriangle D, Incident r v u → r = t ∨ r = s) :
+    ∃ t s : ValidOrderedTriangle D,
+      t ≠ s ∧ Incident t u v ∧ Incident s u v ∧
+      OrientedEdge t u v ∧ OrientedEdge s v u ∧
+      ∀ r : ValidOrderedTriangle D, Incident r u v → r = t ∨ r = s := by
+  obtain ⟨t, s, hts, ht, hs, hto, hso, hu⟩ := h
+  refine ⟨s, t, hts.symm, ⟨hs.2, hs.1⟩, ⟨ht.2, ht.1⟩, hso, hto, ?_⟩
+  intro r hr
+  rcases hu r ⟨hr.2, hr.1⟩ with h | h
+  · exact Or.inr h
+  · exact Or.inl h
+
+lemma s0696_edge_orientation {u v : Vertex D (2 * D + 1)}
+    (huv : (s0696Graph D).Adj u v) (hD : 3 ≤ D) :
+    ∃ t s : ValidOrderedTriangle D,
+      t ≠ s ∧ Incident t u v ∧ Incident s u v ∧
+      OrientedEdge t u v ∧ OrientedEdge s v u ∧
+      ∀ r : ValidOrderedTriangle D, Incident r u v → r = t ∨ r = s := by
+  have huvne : u.tag ≠ v.tag := adj_tag_ne huv
+  generalize htu : u.tag = tu
+  generalize htv : v.tag = tv
+  cases tu <;> cases tv <;>
+    first
+    | exact (huvne (htu.trans htv.symm)).elim
+    | exact ab_edge_orientation htu htv huv hD
+    | exact ad_edge_orientation htu htv huv hD
+    | exact bd_edge_orientation htu htv huv hD
+    | exact edge_orientation_swap
+        (ab_edge_orientation (a := v) (b := u) htv htu huv.symm hD)
+    | exact edge_orientation_swap
+        (ad_edge_orientation (a := v) (d := u) htv htu huv.symm hD)
+    | exact edge_orientation_swap
+        (bd_edge_orientation (b := v) (d := u) htv htu huv.symm hD)
+
 end
 
 end KiwiLean.S0696

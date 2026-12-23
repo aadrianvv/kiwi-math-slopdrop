@@ -11,6 +11,8 @@ import KiwiLean.S0696.Connected
 import KiwiLean.S0696.EdgeCounts
 import KiwiLean.S0696.TriangleCounts
 import KiwiLean.S0696.Orientability
+import KiwiLean.S0696.Genus
+import KiwiLean.S0696.Flag
 
 #print axioms KiwiLean.S0696.permVec_normSq
 #print axioms KiwiLean.S0696.normSq_add_add_normSq_sub
@@ -153,3 +155,11 @@ import KiwiLean.S0696.Orientability
 #print axioms KiwiLean.S0696.ad_edge_orientation_root
 #print axioms KiwiLean.S0696.ab_edge_orientation_root
 #print axioms KiwiLean.S0696.bd_edge_orientation_root
+#print axioms KiwiLean.S0696.ad_edge_orientation
+#print axioms KiwiLean.S0696.ab_edge_orientation
+#print axioms KiwiLean.S0696.bd_edge_orientation
+#print axioms KiwiLean.S0696.s0696_edge_orientation
+#print axioms KiwiLean.S0696.s0696_euler_genus_algebra
+#print axioms KiwiLean.S0696.s0696_genus_factorial_formula
+#print axioms KiwiLean.S0696.s0696_cliqueFree_four
+#print axioms KiwiLean.S0696.s0696_combinatorial_surface_data

@@ -13,7 +13,7 @@ lake build Mathlib.Data.Fintype.BigOperators \
   Mathlib.Tactic.Abel Mathlib.Data.List.ChainOfFn \
   Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.BigOperators.Pi \
   Mathlib.Combinatorics.SimpleGraph.DegreeSum \
-  Mathlib.Combinatorics.SimpleGraph.Clique
+  Mathlib.Combinatorics.SimpleGraph.Clique Mathlib.Basic.Real.Basic
 cold=$(mktemp -d)
 trap 'rm -rf "$cold"' EXIT
 old=$(lake env printenv LEAN_PATH)
@@ -55,4 +55,8 @@ lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0696/TriangleCounts.olean" KiwiLean/S0696/TriangleCounts.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0696/Orientability.olean" KiwiLean/S0696/Orientability.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0696/Genus.olean" KiwiLean/S0696/Genus.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0696/Flag.olean" KiwiLean/S0696/Flag.lean
 lean -j1 -DwarningAsError=true --error=hasSorry checks/S0696Audit.lean
