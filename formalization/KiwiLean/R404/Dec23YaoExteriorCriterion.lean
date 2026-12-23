@@ -19,7 +19,7 @@ theorem exterior_from_yellow_circuits (A:ℝ→Set Config){a C c u:ℝ}(ap:0<a)(
   obtain ⟨B,Bp,H⟩:=correlation_length_upper (fun r=>(siteLaw critical).real (A r)) ap criticalLower
   have decay:Tendsto (fun z:ℝ=>(81*129*C)*exp (-(c*z))) atTop (𝓝 0):=by
     have d:Tendsto (fun z:ℝ=> -(c*z)) atTop atBot:=tendsto_neg_atTop_atBot.comp ((tendsto_const_mul_atTop_of_pos cp).mpr tendsto_id)
-    simpa only [mul_zero] using (tendsto_exp_atBot.comp d).const_mul (81*129*C)
+    simpa only [Function.comp_apply,mul_zero] using (tendsto_exp_atBot.comp d).const_mul (81*129*C)
   obtain ⟨s₀,small⟩:=eventually_atTop.mp (decay.eventually (eventually_lt_nhds (exp_pos (-1))))
   let S:=max 1 s₀
   have S1:1≤S:=le_max_left _ _
@@ -32,7 +32,7 @@ theorem exterior_from_yellow_circuits (A:ℝ→Set Config){a C c u:ℝ}(ap:0<a)(
   let δ:=|(p:ℝ)-(critical:ℝ)|
   have dp:0<δ:=abs_pos.mpr (sub_ne_zero.mpr (fun z=>ne (Subtype.ext z)))
   have d1:δ≤1:=by change |(p:ℝ)-1/2|≤1;exact abs_le.mpr ⟨by linarith only [p.2.1],by linarith only [p.2.2]⟩
-  have qe:(critical:ℝ)-(q:ℝ)=δ:=by rw [q,Nolin.minority_formula];change 1/2-(1/2-δ)=δ;ring
+  have qe:(critical:ℝ)-(q:ℝ)=δ:=by dsimp only [q];rw [Nolin.minority_formula];change 1/2-(1/2-δ)=δ;ring
   let L:=correlationLength (fun r=>(siteLaw critical).real (A r)) δ
   have L1:1≤L:=(H δ dp d1).1
   have Lp:0<L:=zero_lt_one.trans_le L1
@@ -50,7 +50,7 @@ theorem exterior_from_yellow_circuits (A:ℝ→Set Config){a C c u:ℝ}(ap:0<a)(
   · have raw:=yao q (qe ▸ dp) (qe ▸ near)
     rw [qe] at raw
     have ringP:=(native_easy_price q rp).trans (mul_le_mul_of_nonneg_left (raw (4*(r:ℝ)) (by linarith only [LR,Lp]:L≤4*(r:ℝ))) (by norm_num))
-    have times:S≤4*(r:ℝ)/L:=(le_div_iff₀ Lp).mpr (by linarith only [ceil,Nat.cast_nonneg r])
+    have times:S≤4*(r:ℝ)/L:=(le_div_iff₀ Lp).mpr (ceil.trans (le_mul_of_one_le_left (Nat.cast_nonneg (α:=ℝ) r) (by norm_num)))
     have expb:exp (-(c*(4*(r:ℝ))/L))≤exp (-(c*S)):=exp_le_exp.mpr (by rw [mul_div_assoc];exact neg_le_neg (mul_le_mul_of_nonneg_left times cp.le))
     calc 81*Nolin.easyCross q (64*r)≤81*(129*(C*exp (-(c*(4*(r:ℝ))/L)))):=mul_le_mul_of_nonneg_left ringP (by norm_num)
          _=(81*129*C)*exp (-(c*(4*(r:ℝ))/L)):=by ring

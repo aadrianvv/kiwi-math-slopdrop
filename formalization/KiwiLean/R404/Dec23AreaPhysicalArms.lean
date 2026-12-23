@@ -1,8 +1,8 @@
 import KiwiLean.R404.Dec23LeadingBandSqueeze
 import KiwiLean.R404.Dec23VolumeRadius
-import KiwiLean.R404.Dec23RawReferenceRectangles
+import KiwiLean.R404.Dec23MeasuredReferenceUnits
 import KiwiLean.R404.Dec23FiniteRadiusPowerCore
-import KiwiLean.R404.Dec23MovingRadiusArms
+import KiwiLean.R404.Dec23CriticalMaxArm
 
 /-! The two distinct physical estimates used in cutting away invisible
 clusters: ordinary (possibly infinite) arms only up to the compact reference
@@ -43,7 +43,7 @@ theorem finite_escape_of_reference_rectangles {carm:ℝ} (hc:0<carm)
   · have eq:p=critical:=Subtype.ext pc
     subst p
     have sub:terminalShell clusterRadius (s:ℝ) ⊆ {ω|(s:ℝ≥0∞)≤clusterRadius ω}:=by
-      intro ω h;simpa only [ENNReal.ofReal_natCast] using h.1
+      intro ω h;change (s:ℝ≥0∞)≤clusterRadius ω;simpa only [ENNReal.ofReal_natCast] using h.1
     exact ((measureReal_mono sub (measure_ne_top _ _)).trans (arm s sp).2).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.rpow_nonneg (Nat.cast_nonneg _) _))
   · have laws:FiniteRadiusPowerInputs p A B c:=Or.inr ⟨referenceRadius p,referenceRadius_ge_one p pc,raw p pc⟩

@@ -47,7 +47,7 @@ theorem reference_slope_of_first (upper:UniformLocalUpper 1 1 1):
   have bound:|f|≤D/(T^e):=(le_div_iff₀ tepos).mpr ((mul_comm _ _).trans_le cov)
   rw [te] at bound
   change |f|≤D*T^(-armExponent)/(T^volumeExponent)^2
-  rw [Real.rpow_neg tp.le];convert bound using 1 <;> ring
+  rw [Real.rpow_neg tp.le];convert bound using 1;ring
 
 #print axioms reference_slope_of_first
 end KiwiLean.R404.Triangular.RecordCross

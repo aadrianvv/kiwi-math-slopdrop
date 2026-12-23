@@ -28,7 +28,7 @@ theorem StripWindow.narrowClosed {p : Set.Icc (0:ℝ) 1} {q : ℝ} {m t J : ℕ}
     (H : StripWindow (unitInterval.symm p) q m) (hm : 1≤m) (c : Site)
     (ht : 20≤t) (hJ : 100≤J) (room : 2*(t/4)≤J*m) :
     (q^(2*J+1))^4≤(siteLaw p).real (closedCircuitRSWEvent c t) := by
-  have H' := H.open_circuit_small hm c (show 4≤t/4 by omega) hJ room
+  have H' := StripWindow.open_circuit_small H hm c (show 4≤t/4 by omega) hJ room
   rw [←measureReal_closedCircuit p] at H'
   exact H'.trans (measureReal_mono (narrow_closed_circuit_fits c t))
 
