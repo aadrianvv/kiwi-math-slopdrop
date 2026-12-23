@@ -48,7 +48,7 @@ theorem exists_factor {a b : ℝ} (hab : a≤b) (f : ℝ→E) (fc : ContinuousOn
   have A : a∈s := left_mem_Icc.mpr hab
   have c0 : c a=0 := variationOnFromTo.self ..
   have cm : MonotoneOn c s := variationOnFromTo.monotoneOn fb.locallyBoundedVariationOn A
-  have cc : ContinuousOn c s := fun x hx ↦ (fb.continuousWithinAt_variationOnFromTo_iff A hx).2 (fc hx)
+  have cc : ContinuousOn c s := fun x hx ↦ (fb.continuousWithinAt_variationOnFromTo_iff A hx).2 (fc x hx)
   have im : c '' s=d := by rw [cc.image_Icc_of_monotoneOn hab cm,c0]
   let ψ := Function.invFunOn c s
   have right : RightInvOn ψ c d := by rw [←im]; exact (surjOn_image c s).rightInvOn_invFunOn
