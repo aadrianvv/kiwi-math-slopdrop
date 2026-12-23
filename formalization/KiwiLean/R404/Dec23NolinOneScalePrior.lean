@@ -15,7 +15,7 @@ open KiwiLean.R398.Arm Clock
 theorem near_seed_of_upper_product {T:ℝ→Set Site} {C d:ℝ} (disk:DiskInput T C d)
     {u A:ℝ}(up:0<u)(Ap:0<A) {L:Icc (0:ℝ) 1→ℕ}
     (prod:∀p:Icc (0:ℝ) 1,p≠critical → |(p:ℝ)-(critical:ℝ)|≤u →
-       |(p:ℝ)-(critical:ℝ)|*(L p:ℝ)^2*weight critical alternatingFour 0 (L p)≤A)
+       |(p:ℝ)-(critical:ℝ)| *(L p:ℝ)^2*weight critical alternatingFour 0 (L p)≤A)
     (test:∀p:Icc (0:ℝ) 1,p≠critical → |(p:ℝ)-(critical:ℝ)|≤u →
         0<L p ∧ easyCross (minority p) (L p)≤1/1000) : NearEasySeed := by
   let L' (p:Icc (0:ℝ) 1):ℕ:=if |(p:ℝ)-(critical:ℝ)|≤u then L p else 0
@@ -24,13 +24,17 @@ theorem near_seed_of_upper_product {T:ℝ→Set Site} {C d:ℝ} (disk:DiskInput 
     · intro p pc gap
       simpa only [L',ite_eq_left gap] using prod p pc gap
     · intro p gap
-      rw [L',if_neg (not_le_of_gt gap)]
+      change (if |(p:ℝ)-(critical:ℝ)|≤u then L p else 0)≤0
+      simp only [ite_eq_right (not_le_of_gt gap),le_rfl]
   obtain ⟨K,Kp,H⟩:=upper_characteristic_length disk raw
   refine ⟨u,K+1,up,by linarith,?_⟩
   intro p pc near
   obtain ⟨np,small⟩:=test p pc near
   have len: (L p:ℝ)≤K*referenceRadius p:=by
-    simpa only [L',ite_eq_left near,referenceRadius] using H p pc
+    have l:=H p pc
+    have e:L' p=L p:=ite_eq_left near
+    rw [e,show (critical:ℝ)=1/2 from rfl] at l
+    exact l
   have radius:=referenceRadius_ge_one p (fun eq=>pc (Subtype.ext eq))
   refine ⟨L p,np,by linarith only [len,radius],?_⟩
   have estimate:81*(1/1000:ℝ)≤exp (-1):=by
@@ -44,7 +48,7 @@ at the same raw crossing length and in just one punctured neighborhood. -/
 theorem outside_from_nolin_square_seed {T:ℝ→Set Site}{C d ε u A:ℝ} (disk:DiskInput T C d)
     (up:0<u)(Ap:0<A)
     (prod:∀p:Icc (0:ℝ) 1,p≠critical → |(p:ℝ)-(critical:ℝ)|≤u →
-       |(p:ℝ)-(critical:ℝ)|*(crossingLength ε p:ℝ)^2*
+       |(p:ℝ)-(critical:ℝ)| *(crossingLength ε p:ℝ)^2*
        weight critical alternatingFour 0 (crossingLength ε p)≤A)
     (test:∀p:Icc (0:ℝ) 1,p≠critical → |(p:ℝ)-(critical:ℝ)|≤u →
         easyCross (minority p) (crossingLength ε p)≤1/1000) : OffCriticalCrossingDecay :=
