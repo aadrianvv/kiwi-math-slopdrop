@@ -33,7 +33,7 @@ theorem two_phase_units_agree (f g:ℝ→ℝ)(dec:Tendsto f atTop (𝓝 0)){r:�
     apply no_large_dilation_symmetry f dec rp non ((one_lt_div up).mpr ne)
     intro x xp
     have eq:=H (x/u) (div_pos xp up)
-    convert eq.symm using 1 <;> field_simp [up.ne'] <;> ring
+    convert eq.symm using 1 <;> field_simp [up.ne']
   rcases lt_trichotomy s t with lt|eq|gt
   · exact (impossible sp lt (fun x xp=>(one x xp).symm.trans (two x xp))).elim
   · exact eq

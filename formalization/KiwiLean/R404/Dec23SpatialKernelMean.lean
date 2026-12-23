@@ -1,4 +1,5 @@
-import KiwiLean.R404.Dec23SpatialTestCount
+import KiwiLean.R404.TriangularArmTranslation
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 /-! An actual spatial average at arbitrary signed bias; the normalization
 cancels the number of sample sites exactly, without taking a geometric
 density limit or assuming weak convergence of a cluster ensemble. -/

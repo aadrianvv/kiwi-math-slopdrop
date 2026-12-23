@@ -45,8 +45,8 @@ theorem two_sided_arms_widen {a δ b q k U:ℝ} (ap:0<a) (δp:0<δ) (bp:0<b)
   have tHi:(t:ℝ)≤u*R:=Nat.floor_le (mul_pos up Rp).le
   have tLow:u*R<(t:ℝ)+1:=Nat.lt_floor_add_one _
   have mLow:a*R<(m:ℝ)+1:=Nat.lt_floor_add_one _
-  have ht:20≤t:=Nat.le_floor (by linarith)
-  have mh:1≤m:=Nat.le_floor (by linarith)
+  have ht:20≤t:=Nat.le_floor (by norm_num;linarith only [uR])
+  have mh:1≤m:=Nat.le_floor (by norm_num;linarith only [aR])
   have small:((t+1:ℕ):ℝ)≤δ*R:=by
     push_cast
     linarith only [mul_le_mul_of_nonneg_right uδ Rp.le,tHi,uR]
@@ -75,7 +75,7 @@ theorem two_sided_arms_widen {a δ b q k U:ℝ} (ap:0<a) (δp:0<δ) (bp:0<b)
       have z:=mul_le_mul_of_nonneg_left m2 (Nat.cast_nonneg J)
       have v:=mul_le_mul_of_nonneg_right ub Rp.le
       exact_mod_cast (show 2*(t:ℝ)≤(J:ℝ)*(m:ℝ) by nlinarith only [tHi,v,wA,z,mul_pos bp Rp])
-    have grow:=strip.propagate_origin_arm mh ht (by omega : 20≤J) (by omega) hshape hwidth hcirc
+    have grow:=KiwiLean.R404.Triangular.StripWindow.propagate_origin_arm strip mh ht (by omega : 20≤J) (by omega) hshape hwidth hcirc
     have rpow:=Real.rpow_le_rpow_of_nonpos rr (show ((t+1:ℕ):ℝ)≤L by exact_mod_cast tl) (neg_nonpos.mpr ae)
     have shell : (siteLaw p).real (fullPlaneArm 0 L)≤(siteLaw p).real (fullPlaneArm 0 (t+1)) :=
       measureReal_mono (fun _ ⟨x,hx,w⟩=>⟨x,tl.trans hx,w⟩)

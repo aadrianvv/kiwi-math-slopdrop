@@ -21,17 +21,17 @@ theorem vertex_sum_from_components (I A:Finset Site)(U:Set Site)(f:Set Site→�
   apply Finset.sum_congr rfl
   intro z zi
   by_cases zu:z∈U
-  · rw [if_pos zu]
+  · rw [ite_eq_left zu]
     obtain ⟨a,aa,own⟩:=cover z zi zu
     have same:sitePiece U a=sitePiece U z:=by
       ext w;exact ⟨fun h=>own.symm.trans h,fun h=>own.trans h⟩
     rw [Finset.sum_eq_single_of_mem a aa (fun b bb ne=>by
       have empty:z∉sitePiece U b:=fun h=>sep b bb a aa ne (h.trans own.symm)
-      rw [if_neg empty]),if_pos own,same]
-  · rw [if_neg zu]
+      rw [ite_eq_right empty]),ite_eq_left own,same]
+  · rw [ite_eq_right zu]
     apply Finset.sum_eq_zero
     intro a _
-    exact if_neg (fun (h:z∈sitePiece U a)=>zu h.target_mem)
+    exact ite_eq_right (fun (h:z∈sitePiece U a)=>zu h.target_mem)
 
 theorem true_sealed_site_sum (ω:Config)(D I A:Finset Site)(frame:Set Site)(inside:I⊆D)
     (df:(D:Set Site)⊆frame)(visible:Set Site→Prop)(f:ℕ∞→ℝ)
@@ -43,15 +43,15 @@ theorem true_sealed_site_sum (ω:Config)(D I A:Finset Site)(frame:Set Site)(insi
         (if pass (sitePiece U a) then f ((D.filter (fun z=>z∈sitePiece U a)).card:ℕ∞) else 0))=
     ∑z∈I,if z∈U ∧ pass (sitePiece U z) then f (clusterVolume (shiftConfig z ω)) else 0:=by
   intro U pass
-  rw [vertex_sum_from_components I A U _ sep cover]
+  rw [vertex_sum_from_components I A U (fun C=>if pass C then f ((D.filter (fun y=>y∈C)).card:ℕ∞) else 0) sep cover]
   apply Finset.sum_congr rfl
   intro z hz
   by_cases own:z∈U
-  · rw [if_pos own]
+  · rw [ite_eq_left own]
     by_cases ok:pass (sitePiece U z)
-    · rw [if_pos ok,if_pos ⟨own,ok⟩,sealed_true_cluster_size ω D (inside hz) df ok.1]
-    · rw [if_neg ok,if_neg (fun h=>ok h.2)]
-  · rw [if_neg own,if_neg (fun h=>own h.1)]
+    · rw [ite_eq_left ok,ite_eq_left ⟨own,ok⟩,sealed_true_cluster_size ω D (inside hz) df ok.1]
+    · rw [ite_eq_right ok,ite_eq_right (fun h=>ok h.2)]
+  · rw [ite_eq_right own,ite_eq_right (fun h=>own h.1)]
 
 #print axioms vertex_sum_from_components
 #print axioms true_sealed_site_sum

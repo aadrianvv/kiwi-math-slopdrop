@@ -15,12 +15,7 @@ theorem numeric_rim_order : ∀a b c d:Fin 6,a<b→b<c→c<d→
     ∀i j:Fin 4,i<j →
     rimDirection (![a,b,c,d] (i+clockRimWrap a b c d)) <
     rimDirection (![a,b,c,d] (j+clockRimWrap a b c d)) := by
-  intro a b c d ab bc cd
-  fin_cases a <;> try omega
-  all_goals fin_cases b <;> try omega
-  all_goals fin_cases c <;> try omega
-  all_goals fin_cases d <;> try omega
-  all_goals decide
+  decide
 
 
 #print axioms numeric_rim_order

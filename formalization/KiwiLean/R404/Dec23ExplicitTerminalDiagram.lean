@@ -36,14 +36,18 @@ theorem finite_terminal_diagram_read (U:Set Site)(seeds W I A:Finset Site)(sub:A
     · rintro ⟨a,aa,H⟩;exact ⟨a,sub aa,H⟩
   have predicate:(fun S=>d.1 S=true)=Hits A' sig:=by
     funext S;apply propext
-    rw [show (d.1 S=true) ↔ ∃q∈guards,Hits seeds sig (insert q.1 (insert q.2 S)) from decide_eq_true_eq]
+    change (decide (∃q∈guards,Hits seeds sig (insert q.1 (insert q.2 S)))=true) ↔ _
+    rw [decide_eq_true_eq]
     simp_rw [reduce]
     exact (hits_separated_iff A sig guards S).symm
   change measuredProbe (fun S=>d.1 S=true) d.2.1 d.2.2 φ keep=_
   rw [predicate]
-  change (∑S∈maximalFamily A' sig,if keep S then (∑j∈S,k*criticalCellWeight I idx G j)*φ (∑j∈S,k*criticalCellWeight W idx G j) else 0)=_
+  unfold measuredProbe
+  rw [show maximalObserved (Hits A' sig)=maximalFamily A' sig from by
+    ext S;simp [maximalObserved,maximalFamily,MaxHits]]
   apply Finset.sum_congr rfl
   intro S _
+  change (if keep S then (∑j∈S,k*criticalCellWeight I idx G j)*φ (∑j∈S,k*criticalCellWeight W idx G j) else 0)=_
   by_cases mem:keep S=true
   · simp only [mem,ite_true,cellSignatureMass,Finset.mul_sum]
   · simp only [mem,ite_false,zero_mul]

@@ -1,10 +1,11 @@
 import KiwiLean.R404.Dec23ContinuousTentAverage
 import KiwiLean.R404.Dec23DyadicVolumeEvent
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 /-! Genuine bounded continuous template of the finite cluster size.
 Infinity has ENat.toNat equal to zero; its contribution is zero. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.RecordCross
-open Set Filter Finset Real MeasureTheory KiwiLean.R398.Arm
+open Set Filter Finset Real MeasureTheory
 open scoped ENNReal Topology BigOperators Classical
 
 def areaTemplate (n:ℕ)(v:ℝ)(ω:Config):ℝ:=
@@ -18,6 +19,7 @@ theorem integrable_volume_tent_of_cardinal (p:Icc (0:ℝ) 1)(f:ℕ∞→ℝ):
   have M:Measurable f:=measurable_of_countable f
   apply (integrable_const (1:ℝ)).mono' (volumeTent_cont.measurable.comp (M.comp measurable_clusterVolume)).aestronglyMeasurable
   apply Eventually.of_forall;intro ω
+  change ‖volumeTent (f (clusterVolume ω))‖≤1
   rw [Real.norm_eq_abs,abs_of_nonneg (volumeTent_nonneg _)]
   exact volumeTent_le_one _
 

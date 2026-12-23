@@ -12,6 +12,7 @@ theorem smooth_volume_ray {F:ℝ→ℝ} (s:ℝ)
       Tendsto (fun n=>leadingArgument (m n) (p n)) atTop (𝓝 x)→Tendsto (fun n=>leadingAtom (m n) (p n)) atTop (𝓝 (F x)))
     (upper:∀j:ℕ,∀a:ℝ,0<a→UniformLocalUpper |s| j a):ContDiffOn ℝ ∞ (rayVolume F s) (Ioi 0):=by
   intro y yp
+  change 0<y at yp
   have ap:0<y/2:=half_pos yp
   have hab:y/2<y+1:=by linarith only [yp]
   have hi:y∈Ioo (y/2) (y+1):=⟨by linarith only [yp],lt_add_one _⟩

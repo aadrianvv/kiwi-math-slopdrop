@@ -63,9 +63,9 @@ theorem physical_weighted_terminal_read (W I A:Finset Site)(iW:I⊆W)
   · intro a ha
     change |(if keep (sig a) then pieceWeight k I U a else 0)-(if keep (sig a) then k*cellSignatureMass I idx G (sig a) else 0)|≤k*occupationError I p r s t v
     by_cases ok:keep (sig a)=true
-    · rw [if_pos ok,if_pos ok]
+    · rw [ite_eq_left ok,ite_eq_left ok]
       exact close I iW ha
-    · rw [if_neg ok,if_neg ok,sub_self,abs_zero]
+    · rw [ite_eq_right ok,ite_eq_right ok,sub_self,abs_zero]
       exact mul_nonneg k0 (occupationError_nonneg ..)
 
 #print axioms occupationError_nonneg

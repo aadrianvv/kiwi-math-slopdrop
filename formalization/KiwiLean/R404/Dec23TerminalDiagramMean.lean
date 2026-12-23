@@ -23,7 +23,7 @@ theorem continuous_diagramProbe {φ:ℝ→ℝ}(hc:Continuous φ)(keep:Finset β�
   · intro S
     have H:Tendsto (fun u:TerminalDiagram β=>u.1 S) (𝓝 d) (𝓝 (d.1 S)):=
       ((continuous_apply S).comp continuous_fst).continuousAt
-    rw [nhds_discrete,tendsto_pure] at H
+    rw [nhds_discrete Bool,tendsto_pure] at H
     exact H.mono fun i eq=>by rw [eq]
   · intro j
     exact ((continuous_apply j).comp (continuous_fst.comp continuous_snd)).continuousAt

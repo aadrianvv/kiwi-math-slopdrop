@@ -1,11 +1,18 @@
-import KiwiLean.R404.Dec23LeadingBandSqueeze
+import Mathlib.Algebra.Order.Group.MinMax
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 /-! Atomless deaveraging by a continuous tent rather than two hard
 area cutoffs. The two sides of the lattice tent are paired so their
 weights sum to one *term by term*. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.RecordCross
-open Set Filter Finset Real MeasureTheory KiwiLean.R398.Arm
-open scoped ENNReal Topology BigOperators Classical
+open Set Filter Finset Real
+open scoped Topology BigOperators Classical
 
 def volumeTent (u:ℝ):ℝ:=max 0 (1-|u-1|)
 def tentSlope (w i:ℕ):ℝ:=((i:ℝ)+1)/(w:ℝ)

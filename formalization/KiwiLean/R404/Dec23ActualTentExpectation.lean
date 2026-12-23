@@ -1,11 +1,12 @@
 import KiwiLean.R404.Dec23TentCardinalTable
-import KiwiLean.R404.Dec23PhysicalTentSqueeze
+import KiwiLean.R404.Dec23PhysicalTentPacket
+import Mathlib.MeasureTheory.Integral.Bochner.Set
 /-! The continuous area readout is integrated against actual unconditioned
 triangular percolation; the finite-cluster packet is not an assumed
 intensity, and the atom at infinity contributes exactly zero. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.RecordCross
-open Set Filter Finset Real MeasureTheory KiwiLean.R398.Arm
+open Set Filter Finset Real MeasureTheory
 open scoped ENNReal Topology BigOperators Classical
 
 def clusterTent (n w:ℕ)(ω:Config):ℝ:=volumeTent ((((clusterVolume ω).toNat:ℝ)-(n:ℝ))/(w:ℝ))
@@ -21,9 +22,9 @@ theorem integral_clusterTent (p:Icc (0:ℝ) 1)(n:ℕ){w:ℕ}(wp:0<w):
       (if (clusterVolume ω).toNat=k then t else 0)=t*I k ω:=by
     by_cases h:ω∈A k
     · have eq:=(finite_value_read kp).2 h
-      rw [if_pos eq,show I k ω=1 from Set.indicator_of_mem h _,mul_one]
+      rw [ite_eq_left eq,show I k ω=1 from Set.indicator_of_mem h _,mul_one]
     · have ne:¬(clusterVolume ω).toNat=k:=fun yes=>h ((finite_value_read kp).1 yes)
-      rw [if_neg ne,show I k ω=0 from Set.indicator_of_notMem h _,mul_zero]
+      rw [ite_eq_right ne,show I k ω=0 from Set.indicator_of_notMem h _,mul_zero]
   have form:clusterTent n w=fun ω=>∑i∈range w,
       (tentSlope w i*I (n+i+1) ω+(1-tentSlope w i)*I (n+w+i+1) ω):=by
     funext ω

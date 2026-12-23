@@ -1,11 +1,12 @@
 import KiwiLean.R404.Dec23ContinuousTentAverage
 import KiwiLean.R404.FlooredVolumeGrid
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 /-! Genuine continuum tent calibration for a finite integer width. The
 rounding costs O(1/n) uniformly in *all* cluster sizes, even before any
 percolation estimate. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.RecordCross
-open Set Filter Finset Real MeasureTheory KiwiLean.R398.Arm
+open Set Filter Finset Real
 open scoped ENNReal Topology BigOperators Classical
 
 def physicalTentWidth (n:ℕ)(v:ℝ):ℕ:=⌊(n:ℝ)*v⌋₊

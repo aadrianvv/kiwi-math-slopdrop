@@ -8,8 +8,8 @@ hypothesis is about supports, not their masses or multipoint sites.
 The positive clock is not included in the cited theorem. -/
 noncomputable section
 namespace KiwiLean.R404.TerminalArea
-open Set Filter MeasureTheory Metric TopologicalSpace
-open scoped ENNReal Topology Classical
+open Set Filter Metric TopologicalSpace
+open scoped Topology Classical
 variable {X Y ι J T:Type*} [MetricSpace X] [Fintype ι] [Fintype J]
 
 theorem matched_components_read_all_terminals {l:Filter T}
