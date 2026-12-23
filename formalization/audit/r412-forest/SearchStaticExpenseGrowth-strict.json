@@ -1,0 +1,29 @@
+{
+  "module": "KiwiLean.R412.SearchStaticExpenseGrowth",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticExpenseGrowth.lean",
+  "source_sha256": "1ed0db9156ce7c3cf589a3998c1aad6efc45fabaa16e6e166d49c744a3fe4626",
+  "object_sha256": "a79c8f854d8947bb6080b911dd0821a03551ff267184e6079ebb27de2eb708ed",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticExpenseGrowth\t1ed0db9156ce7c3cf589a3998c1aad6efc45fabaa16e6e166d49c744a3fe4626\ta79c8f854d8947bb6080b911dd0821a03551ff267184e6079ebb27de2eb708ed\t3.231",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.sourceObs_growth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.wholeWire_growth",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.sourceObs_growth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.wholeWire_growth' depends on axioms: [propext, Quot.sound]\n"
+}
