@@ -8,6 +8,7 @@ import KiwiLean.S0512.Law
 import KiwiLean.S0512.Reflect
 import KiwiLean.S0512.Construction
 import KiwiLean.S0512.Threshold
+import KiwiLean.S0512.Endpoints
 
 #print axioms KiwiLean.S0512.one_sub_dualC_mul_denom
 #print axioms KiwiLean.S0512.capped_dual_identity
@@ -101,3 +102,24 @@ import KiwiLean.S0512.Threshold
 #print axioms KiwiLean.S0512.one_sub_mixWeight_eq_affine
 #print axioms KiwiLean.S0512.affineFiniteLaw
 #print axioms KiwiLean.S0512.calibrated_affine_upper
+#print axioms KiwiLean.S0512.forecast_ne_one_of_calibrated
+#print axioms KiwiLean.S0512.bool_eq_false_of_forecast_zero
+#print axioms KiwiLean.S0512.bool_eq_true_of_forecast_one
+#print axioms KiwiLean.S0512.not_disagreement_one_of_support
+#print axioms KiwiLean.S0512.disagreement_one_eq_zero
+#print axioms KiwiLean.S0512.bernoulliMass_nonneg
+#print axioms KiwiLean.S0512.bernoulliMass_total
+#print axioms KiwiLean.S0512.bernoulliPrior
+#print axioms KiwiLean.S0512.pointCalibrated_constant
+#print axioms KiwiLean.S0512.constantFiniteLaw
+#print axioms KiwiLean.S0512.halfQ
+#print axioms KiwiLean.S0512.halfR
+#print axioms KiwiLean.S0512.neg_one_le_halfR
+#print axioms KiwiLean.S0512.half_dual_false
+#print axioms KiwiLean.S0512.half_dual_true
+#print axioms KiwiLean.S0512.calibrated_half_upper
+#print axioms KiwiLean.S0512.calibrated_half_upper_min
+#print axioms KiwiLean.S0512.pointCalibrated_outcome
+#print axioms KiwiLean.S0512.halfBaseFiniteLaw
+#print axioms KiwiLean.S0512.halfFiniteLaw
+#print axioms KiwiLean.S0512.oneFiniteLaw
