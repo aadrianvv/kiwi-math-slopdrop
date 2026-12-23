@@ -832,9 +832,17 @@ the interval length. The aspect ratio `|A|/|B| = q^N H/N` is independent of the 
 
 [The box model](KiwiLean/R229/Basic.lean) sets up the rank numbers of a union of two exponent boxes,
 i.e. of a pure monomial order ideal of type two: box cardinality, vanishing above the total degree and
-the complement symmetry `p_V(k) = p_V(n_V - k)`. The ranked unimodality theorem and its
-truncated-drop machinery are not formalized; see [the scope note](R229-SCOPE.md) and the
-[replay script](replays/check-r229.sh).
+the complement symmetry `p_V(k) = p_V(n_V - k)`.
+
+[The truncated drops](KiwiLean/R229/Drops.lean) add the integer rank numbers, equation (1) of the
+manuscript — `D_(R,a) k = Σ_{s ∈ [max{k-a, n_R+a-k}, k]} D_R s` — in range and interval form, and the
+nonnegativity of the truncated drops in every dimension.
+
+[The nested-box comparison](KiwiLean/R229/Nested.lean) proves inequality (3) of the manuscript,
+`D_C k ≤ D_A (k + n_A - n_C)` for `C ≤ A` coordinatewise, one coordinate at a time.
+
+The unimodality theorem itself, the log-concavity of the truncated drops and the assembly of §4 are not
+formalized; see [the scope note](R229-SCOPE.md) and the [replay script](replays/check-r229.sh).
 
 ## S0141: Lassak's simplex-cycle inequality
 

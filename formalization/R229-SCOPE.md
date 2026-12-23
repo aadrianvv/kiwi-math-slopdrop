@@ -1,38 +1,63 @@
-# R229: type-two pure `O`-sequences — partial scope
+# R229: type-two pure `O`-sequences — scope
 
 The ranked statement (Theorem 1 of the [manuscript](../results/enumerative-combinatorics/r229-pure-o-type-two/PROOF.md))
-is that **every pure `O`-sequence of type two is unimodal**, in arbitrary codimension and socle degree.
-Two maximal monomials of common degree `e` give the rank numbers
+is that **every pure `O`-sequence of type two is unimodal**, in arbitrary codimension and socle degree:
+it increases strictly up to its interval of maxima and decreases strictly thereafter. Two maximal
+monomials of common degree `e` give the rank numbers
 
     h k = # { v : v ≤ A or v ≤ B,  |v| = k } = rank A k + rank B k - rank (A ⊓ B) k,
 
 where `rank V k` counts the exponent vectors below `V` of total degree `k`.
 
-## What is checked (`KiwiLean/R229/Basic.lean`)
+## What is checked
 
-- `box V` is the exponent box `{v : ∀ i, v i ≤ V i}` of an exponent vector `V`, with membership
-  `mem_box` and cardinality `card_box : |box V| = ∏ i, (V i + 1)`.
-- `deg V` is the total degree and `rank V k` the number of box points of total degree `k`.
-- `rank_eq_zero_of_lt`: `rank V k = 0` above the total degree.
-- `compl`, `compl_mem`, `sum_compl`, `compl_involutive` and `rank_compl`: the complement
-  `v ↦ V - v` is an involution of the box sending degree `k` to degree `deg V - k`, so
-  `rank V k = rank V (deg V - k)` for every `k ≤ deg V`.
+`KiwiLean/R229/Basic.lean` — the box model:
 
-Replay: `bash replays/check-r229.sh`.
+- `box V` is the exponent box `{v : ∀ i, v i ≤ V i}`, with `mem_box` and `card_box : |box V| = ∏ i, (V i + 1)`;
+- `deg V` is the total degree, `rank V k` the number of box points of total degree `k`;
+- `rank_eq_zero_of_lt`, and the complement symmetry `rank_compl : rank V k = rank V (deg V - k)` for
+  `k ≤ deg V`, from the involution `compl`.
+
+`KiwiLean/R229/Drops.lean` — the truncated drops of §2:
+
+- the integer rank numbers `p V k` with `p_cons` (the chain convolution `p_(R,a) k = ∑ j ∈ [0,a], p_R (k-j)`),
+  `p_eq_rank`, `p_zero_of_neg`, `p_zero_of_deg_lt`, the total degree `nint V` and the symmetry
+  **`p_symm : p V k = p V (nint V - k)`**;
+- the right drop `rdrop V k = p V k - p V (k+1)`, its descent `rdrop_cons` and the telescoping
+  `isum_rdrop`, plus `telescope` and `rdrop_cons_eq : rdrop (cons a R) k = p R (k-a) - p R (k+1)`;
+- the truncated drops `D V k` (`rdrop` on `2k ≥ nint V`, zero below) and **equation (1) of the
+  manuscript in both forms**: `D_cons` as the range sum and `D_cons_Icc` as
+  `D_(R,a) k = ∑ s ∈ [max (k-a) (n_R+a-k), k], D_R s`, with the helpers `lo`, `lo_le`,
+  `lo_ge_half`, `p_lo` and the interval-to-range bridge `Icc_eq_image_range`, `sum_Icc_range`;
+- **Lemma 3, nonnegativity**: `D_nonneg : 0 ≤ D V k` in every dimension, by induction on the number
+  of coordinates from the unit mass `p_zero_dim`.
+
+`KiwiLean/R229/Nested.lean` — the nested-box comparison of §3:
+
+- the one-coordinate step **`D_step : D_(R,a) k ≤ D_(R,a+1) (k+1)`** (the sums in (1) start at the same
+  place and the second extends one term), its iteration `D_step_iter`, and the common-head comparison
+  `D_cons_le_cons`, whose engine is the segment-sum monotonicity `sum_range_le`
+  (`∑ t < k-c+1, f (c+t) ≤ ∑ t < k'-L+1, f (L+t)` for `L ≤ c ≤ k ≤ k'` and `f ≥ 0`);
+- **Lemma 4, inequality (3)**: `D_mono : D C k ≤ D A (k + (nint A - nint C))` whenever `C ≤ A`
+  coordinatewise, by induction on the number of coordinates.
+
+Replay: `bash replays/check-r229.sh` builds the three modules, re-elaborates them with
+`-DwarningAsError=true --error=hasSorry`, and checks that every reported theorem depends only on
+`propext`, `Classical.choice` and `Quot.sound`.
 
 ## Not claimed
 
-The ranked unimodality theorem itself. The remaining obligations are exactly the manuscript's:
+The unimodality theorem itself. The remaining obligations are exactly the manuscript's:
 
-1. The truncated drops `D_V k = rank V k - rank V (k+1)` for `2k ≥ deg V`, the recursion
-   `D_(R,a) k = F(max{k-a, n+a-k}, k)` of §2 equation (1), and Lemma 3: `D_V` is nonnegative,
-   log-concave, and positive exactly on `[B_V, deg V]` with `B_V = max{⌈deg V/2⌉, max_i V_i}`.
-2. Lemma 4: for `C ≤ A` coordinatewise with `d = deg A - deg C`, `D_A (k+d) ≥ D_C k` and the
-   ratio `D_C k / D_A k` is nonincreasing.
-3. The assembly of §4: with `S = p_A + p_B`, `h = S - p_C` is strictly increasing, then flat, then
-   strictly decreasing, including the odd middle-degree case analysis.
+1. **Lemma 3, support and log-concavity.** `D_V` is positive precisely on `[B_V, n_V]` with
+   `B_V = max{⌈n_V/2⌉, M_V}`, and satisfies the log-concavity inequality
+   `D_V (x-1) D_V y ≤ D_V x D_V (y-1)` for `x ≤ y`. The manuscript proves both by induction on the
+   number of coordinates, the second through the two-case interval-sum comparison
+   `F(i+1,j-1)F(i-1,j+1) ≤ F(i,j)²` and `F(i-1,j-1)F(i+1,j+1) ≤ F(i,j)²`. These are the technically
+   delicate steps and are not formalized.
+2. **Lemma 4, inequality (4)**: monotonicity of the ratio `D_C k / D_A k`, which rests on the
+   log-concavity of item 1.
+3. **The assembly of §4**: with `S = p_A + p_B` and `h = S - p_C`, that `h` is strictly increasing,
+   then flat, then strictly decreasing, including the odd middle-degree case analysis.
 
-These are not formalized. Steps 1 and 2 are the technically delicate part: both rest on the
-log-concavity of the truncated drops, which the manuscript proves by induction on the number of
-coordinates using a two-case interval-sum comparison. No `sorry`, `admit` or added axiom appears in
-the checked file; the four reported theorems use only `propext`, `Classical.choice` and `Quot.sound`.
+No `sorry`, `admit` or added axiom appears in the checked files.
