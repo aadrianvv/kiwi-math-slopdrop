@@ -1,0 +1,58 @@
+Lean v4.35.0, -j1 -DwarningAsError=true --error=hasSorry --stdin. Paired source: R404-word-range-physical-orders.lean. Exit 0. Real literature priors are explicit, not imported as axioms and not automatically discharged. No ranked badge claimed.
+'KiwiLean.R404.PolyClip.crop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.PolyClip.bundle_crop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.PolyClip.safe_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.PolyClip.four_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.PolyClip.six_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.PhysicalArm.crop_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.PhysicalArm.four_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.PhysicalArm.six_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.PhysicalArm.four_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.PhysicalArm.six_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.PhysicalArm.local_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.rimKey_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.word_of_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.critical_word_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.midpoint_determines_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.relaxed_of_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.relaxed_to_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.critical_four_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.critical_six_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.siteLaw_real_mono_of_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.siteLaw_real_antitone_of_decreasing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.first_square_protects_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.arms_before_first_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.no_early_square_of_guarded_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.protected_four_six_of_russo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.square_russo_from_critical_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.windows_from_below_length_only' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.critical_four_fixed_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.cropped_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.cropped_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.actual_arms_from_high_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.window_from_nolin_minimum_start' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.noEarlier_iff_le_firstSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.high_start_of_nolin_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.windows_from_published_word_ranges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.Pivotal.critical_envelope_from_two_sided_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.square_russo_of_onearm_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.physical_windows_from_critical_orders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.physical_windows_from_disk_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
