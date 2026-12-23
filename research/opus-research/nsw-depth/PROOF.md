@@ -287,3 +287,32 @@ perspective function (familiar from work on convex measures), Grünbaum's inequa
 inequality (this proof also appears in Fradelizi–Langharst–Liu–Marín Sola–Tang, arXiv:2507.06759, who characterise equality for a single hyperplane through the
 barycenter and show that the barycenter inequality fails for s≤−1), and the comparison of log-concave with exponential variables in the convex order. Lemma 5
 is a form of the ray basis theorem (Donoho–Gasko; Rousseeuw–Ruts; see also Laketa–Pokorný–Nagy).
+
+## Remarks added after the review
+
+An independent AI referee found **all five claims correct, with no error and no gap**
+([report](../nsw-depth-review/REPORT.md)); one credit was missing. This is not human peer review.
+
+1. **Credit to add.** S. Myroshnychenko, D. Ryabogin, K. Tatarko and V. Yaskin, *The spherical Grünbaum inequality*
+   (arXiv:2607.16924, July 2026): after gnomonic projection it is a special case of s = −1, at the same point x₀ and
+   with the better constant (d/(d+1))^d. It does not cover general g, or s < −1.
+2. **A shorter proof and a better constant for claim 1 (the referee's; optional).** Applying the classical Grünbaum
+   inequality to the convex body {t·g(y/t) ≤ 1} in ℝ^{d+1} gives Π ≥ ((d+1)/(d+2))^{d+1} > 1/e, and this constant is
+   sharp at x₀. So claim 1 is only a few lines from a classical theorem; its novelty is the weakest part of the
+   overall claim.
+3. **A complement to Problem 1 (the referee's; optional).** For 0 < s < 1 with 1/s not an integer, the infimum of Π
+   is strictly above the survey's bound (iii); so that bound is the true infimum only for s = 0 and s = 1/m.
+4. **Readings.** "Best dimension-free constant 1/e" is justified because uniform measures on simplices are s-concave
+   for every s ≤ 1/d, so no limit argument is needed. Claim 5 is correct under the usual convention P(A)P(B) > 0,
+   which the text states. The survey does not define "non-trivial"; the text covers both readings. Bound (iii) of
+   the survey matches the Caplin–Nalebuff formula with s = ρ/(1+nρ) and is a bound at the mean.
+5. **Numerics by the referee** (own code, floating point). d = 1, 2, 3 with α = 1, 0.5, 0.2: every depth found at x₀
+   was above the claimed bound; for s = −1 the minima were 4/9 (d = 1) and 27/64 (d = 2), matching the improved
+   constant of item 2. Staged example: largest covering-halfspace mass 0.3334 for d = 2 and 0.2501 for d = 3. Early
+   runs gave false alarms from grid and rounding errors, traced and fixed, as described in the report. The
+   coordinating session reran the three scripts above and two of the referee's three (the third reached its time
+   limit).
+6. **Novelty.** No solution of either problem and no precursor of claims 2–4 was found. arXiv:2507.06759 has
+   barycentre bounds only. Say "not found", not "new", until someone reads S. Bobkov's 2010 paper on convex bodies
+   associated to convex measures (the construction behind item 2), which could not be opened, and Nagy's 2025 review.
+   The Caplin–Nalebuff paper was compared only through the survey. Claims 3 and 5 were checked by reading only.
