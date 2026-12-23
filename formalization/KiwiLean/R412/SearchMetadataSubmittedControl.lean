@@ -1,5 +1,5 @@
 import KiwiLean.R412.SearchTapeExpectedControl
-import KiwiLean.R412.SearchTapeReachedBasis
+import KiwiLean.R412.SearchMetadataRawSubmitLaw
 /-! Remove the LP shape, signed-word, and width input hypotheses on the genuine matrix. -/
 set_option autoImplicit false
 set_option synthInstance.maxSize 8192
@@ -18,8 +18,8 @@ theorem submitted_control (placed:placementBook H a.z.2.key=some p) (bits:Word) 
     (terminal:a.TerminalReceipt p scr placed bits u):
     offerView a.n ((P).tryPositive a.charge.1 (List.ofFn u) ((P).storedSubmit bits)).1=
       CodeView C (a.resultVertices p scr) (a.resultPieces p) (flatAdj bits) (a.expectedLottery p scr u):=by
-  have V:=a.trueSignedLines p scr
-  have q:=a.expected_control p scr placed bits u a.charge.1 V.1 a.w.numCols a.rowW (Nat.le_add_right 1 _) V.2 terminal
+  let launch := a.expected_control p scr placed bits u
+  have q := a.submitted_from_raw_law p scr placed bits u terminal launch
   exact q
 #print axioms submitted_control
 end KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase
