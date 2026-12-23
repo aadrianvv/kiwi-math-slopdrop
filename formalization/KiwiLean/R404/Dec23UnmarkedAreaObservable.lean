@@ -1,5 +1,5 @@
 import Mathlib.Topology.MetricSpace.Closeds
-import Mathlib.MeasureTheory.Measure.FiniteMeasure
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 
 /-! Continuity of the actual per-cluster unmarked area test. The radius
 of C viewed from z is the Hausdorff distance between C and the singleton
@@ -79,6 +79,20 @@ theorem finite_softOccupation_tendsto {J:Type*} (A:Finset J) (φ:X→ᵇℝ≥0)
     Tendsto (fun i=>∑j∈A,softOccupation φ ψ θ (s i j)) l (𝓝 (∑j∈A,softOccupation φ ψ θ (v j))):=
   tendsto_finsetSum _ (fun j hj=>(continuous_softOccupation φ ψ hψ hθ).continuousAt.comp (h j hj))
 
+/-- The selected statistic is a continuous projection of the *ordinary*
+joint law of finitely many matched cluster supports and area measures.
+No root-conditioned or mass-biased probability law is imported here. -/
+theorem weak_law_of_finite_area_family {Ω J:Type*} [TopologicalSpace Ω] [MeasurableSpace Ω] [OpensMeasurableSpace Ω]
+    (A:Finset J) (select:J→Ω→NonemptyCompacts X×FiniteMeasure X) (sel:∀j∈A,Continuous (select j))
+    (φ:X→ᵇℝ≥0) (ψ:ℝ→ᵇℝ≥0) {k:ℝ≥0} (hψ:LipschitzWith k ψ) {θ:ℝ≥0→ℝ≥0} (hθ:Continuous θ)
+    {l:Filter I} {w:I→ProbabilityMeasure Ω} {v:ProbabilityMeasure Ω} (weak:Tendsto w l (𝓝 v)):
+    let f:=fun ω:Ω=>∑j∈A,softOccupation φ ψ θ (select j ω)
+    Tendsto (fun i=>(w i).map f) l (𝓝 (v.map f)):=by
+  intro f
+  refine ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ weak ?_
+  exact continuous_finsetSum _ (fun j hj=>(continuous_softOccupation φ ψ hψ hθ).comp (sel j hj))
+
+#print axioms weak_law_of_finite_area_family
 #print axioms viewRadius_le_iff
 #print axioms continuous_softOccupation
 #print axioms finite_softOccupation_tendsto

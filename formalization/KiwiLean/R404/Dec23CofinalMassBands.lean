@@ -1,5 +1,5 @@
 import KiwiLean.R404.Dec23WeakBandOccupation
-import KiwiLean.R404.Dec23CriticalBandTest
+import KiwiLean.R404.Dec23CriticalDyadicBand
 import KiwiLean.R404.Dec23DirectCriticalTail
 /-! Critical leading lattice law from ordinary weak convergence of one
 bounded-domain unrooted cluster statistic on a cofinal sequence of excisions.

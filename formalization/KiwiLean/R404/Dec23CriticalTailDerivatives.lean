@@ -1,7 +1,4 @@
-import KiwiLean.R404.Dec23PowerTauberian
-import KiwiLean.R404.Dec23CriticalLocalUpper
-import KiwiLean.R404.Dec23FinitePhysicalTail
-
+import KiwiLean.R404.Dec23CriticalTailLeading
 /-! All critical pointwise difference limits are equivalent to the one
 macroscopic critical volume-tail normalization. No off-critical GPS,
 counterfactual arm event or positivity supplier is an assumption. -/
@@ -9,16 +6,6 @@ noncomputable section
 namespace KiwiLean.R404.Triangular.RecordCross
 open Set Filter Real MeasureTheory KiwiLean.R398.Arm
 open scoped ENNReal Topology
-
-theorem finite_tail_difference_eq_neg_mass (p:Icc (0:ℝ) 1) (n:ℕ):
-    diff 1 (finiteClusterVolumeTail p) n = -fullVolumeMass p n:=by
-  let f:=fun k=>fullVolumeMass p (n+k)
-  have tail:HasSum (fun k:ℕ=>f (k+1)) (finiteClusterVolumeTail p (n+1)):=by
-    simpa only [f,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using hasSum_finiteClusterVolumeTail p (n+1)
-  have e:finiteClusterVolumeTail p n=fullVolumeMass p n+finiteClusterVolumeTail p (n+1):=by
-    simpa only [f,Nat.add_zero] using (hasSum_finiteClusterVolumeTail p n).unique (HasSum.zero_add (f:=f) tail)
-  change finiteClusterVolumeTail p (n+1)-finiteClusterVolumeTail p n=_
-  linarith
 
 /-- (-1)^j times (5/91)(1+5/91)…(j+5/91) times the raw
 finite-volume tail amplitude. -/
@@ -69,22 +56,6 @@ theorem critical_all_differences_of_tail_amplitude {c cV:ℝ} (hc:0<c)
     have H:=power_tauberian_difference (diff j q) ap ih first second
     simpa only [show j.succ=j+1 by rfl,exp,Nat.cast_one,criticalDifferenceCoefficient] using H
 
-/-- In particular, at zero tilt the exact asymptotic for lattice cluster
-numbers and the raw cumulative asymptotic determine one another. A
-two-sided order estimate alone is deliberately not turned into a limit. -/
-theorem critical_mass_limit_iff_tail_limit {c cV:ℝ} (hc:0<c)
-    (disk:Tendsto (fun r:ℝ=>r^armExponent*diskProb r) atTop (𝓝 c)):
-    Tendsto (fun n:ℕ=>(n:ℝ)^(1+5/91:ℝ)*fullVolumeMass critical n) atTop (𝓝 ((5/91:ℝ)*cV)) ↔
-    Tendsto (fun n:ℕ=>(n:ℝ)^(5/91:ℝ)*finiteClusterVolumeTail critical n) atTop (𝓝 cV) := by
-  constructor
-  · intro h
-    have H:=finiteClusterVolumeTail_tendsto_of_scaled_mass critical (by norm_num:(0:ℝ)<5/91) h
-    convert H using 2 <;> ring
-  · intro h
-    simpa only [diff,Nat.cast_zero,add_zero,criticalDifferenceCoefficient] using critical_all_differences_of_tail_amplitude hc disk h 0
-
-#print axioms finite_tail_difference_eq_neg_mass
 #print axioms critical_all_differences_of_tail_amplitude
-#print axioms critical_mass_limit_iff_tail_limit
 end KiwiLean.R404.Triangular.RecordCross
 end

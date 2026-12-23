@@ -36,7 +36,6 @@ theorem exact_cardinal_interval_sum (p:Icc (0:ℝ) 1) (k h:ℕ):
       rw [show k+((clusterVolume ω).toNat-k)=(clusterVolume ω).toNat by omega,ENat.natCast_toNat fin]
     · intro hw
       obtain ⟨i,hi,ai⟩:=Set.mem_iUnion₂.mp hw
-      have le:0≤i:=Nat.zero_le _
       have lt:=Finset.mem_range.mp hi
       change clusterVolume ω=((k+i:ℕ):ℕ∞) at ai
       change (k:ℕ∞)≤clusterVolume ω ∧ clusterVolume ω<((k+h:ℕ):ℕ∞)

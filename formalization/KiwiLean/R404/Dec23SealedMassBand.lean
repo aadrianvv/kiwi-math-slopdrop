@@ -38,7 +38,7 @@ theorem sealed_band_reads (n:ℕ) {m:ℕ} (mp:0<m):
        fun hw=>mem_originCluster_iff_walk.mpr (hw.mono inter_subset_left)⟩
     have ox:originCluster ω=originCluster ν:=by ext x;rw [loc ω h x,loc ν hn x,E]
     have vol:clusterVolume ω=clusterVolume ν:=congrArg Set.encard ox
-    simpa only [dyadicFiniteVolumeBand,mem_setOf_eq,vol,h,hn,not_false_eq_true,and_true]
+    simp only [dyadicFiniteVolumeBand,mem_ofPred_eq,vol,h,hn,not_false_eq_true,and_true]
 
 /-- Every bad configuration has a finite full volume. Thus this bound remains
 valid even at a supercritical p with a macroscopic infinite component. -/
@@ -53,6 +53,7 @@ theorem finite_band_minus_sealed_le (p:Icc (0:ℝ) 1) (n:ℕ) {m:ℕ} (mp:0<m):
       by_cases arm:ω∈fullPlaneArm 0 m
       · right
         rw [origin_fullPlaneArm_eq_radius mp] at arm
+        change (m:ℝ≥0∞)≤clusterRadius ω at arm
         refine ⟨by simpa only [ENNReal.ofReal_natCast] using arm,?_⟩
         exact (finite_radius_iff_finite_volume ω).mpr (ne_top_of_lt (hw.2.trans_le le_top))
       · exact Or.inl ⟨hw,arm⟩
@@ -73,7 +74,7 @@ theorem critical_sealed_band_cutoff_from_disk {c:ℝ} (hc:0<c)
   have mp:0<m:=by exact_mod_cast ((mul_pos Ap rp).trans_le low)
   obtain ⟨non,prob⟩:=finite_band_minus_sealed_le critical n mp
   have esc:(siteLaw critical).real (terminalShell clusterRadius (m:ℝ)) ≤ K*(m:ℝ)^(-armExponent):=
-    (measureReal_mono (fun _ h=>by simpa only [ENNReal.ofReal_natCast] using h.1) (measure_ne_top _ _)).trans (arms m mp).2
+    (measureReal_mono (fun ω h=>by change (m:ℝ≥0∞)≤clusterRadius ω;simpa only [ENNReal.ofReal_natCast] using h.1) (measure_ne_top _ _)).trans (arms m mp).2
   have w: R^(-armExponent)=(n:ℝ)^(-(5/91:ℝ)):=by
     dsimp only [R];rw [←Real.rpow_mul (Nat.cast_nonneg _)]; norm_num [armExponent,volumeExponent]
   have scale: (n:ℝ)^(5/91:ℝ)*R^(-armExponent)=1:=by

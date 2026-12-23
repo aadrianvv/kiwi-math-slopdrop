@@ -19,7 +19,7 @@ theorem critical_wired_annular_circuits :
   refine ⟨C.val,C.property.1,?_⟩
   intro x hx
   have B:=C.boundary_lower hx
-  exact ⟨by omega,C.boundary_subset_box hx,h x hx⟩
+  exact ⟨by omega,C.boundary_subset_box hx,h hx⟩
 
 #print axioms critical_wired_annular_circuits
 end KiwiLean.R404.Triangular.RecordCross

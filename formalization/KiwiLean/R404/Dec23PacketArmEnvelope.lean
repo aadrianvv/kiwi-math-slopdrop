@@ -32,7 +32,7 @@ theorem packetLink_disk_upper (A:Finset Site) (O:Set Site) (b d:ℝ)
        _ = _:=by
          have eq (x:Site):(siteLaw critical).real (T x)=diskProb (b-d):=
            (measurePreserving_shiftConfig critical x).measureReal_preimage (measurableSet_euclideanArm _).nullMeasurableSet
-         simp only [eq,Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
+         simp only [eq,Finset.sum_const,nsmul_eq_mul]
 
 /-- Works equally with boundary conventions that cost a bounded number
 of cells. Only the displayed path inclusions must be identified with the
