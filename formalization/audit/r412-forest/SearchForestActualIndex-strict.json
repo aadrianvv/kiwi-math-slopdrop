@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchForestActualIndex",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestActualIndex.lean",
+  "source_sha256": "9c35c174dd4e7abf5eae64283bc82209dee493813fbdab961a30eb85f209e892",
+  "object_sha256": "b29b50c8a64f8a607b43d72364d6a021fc021f6e723f276d59b9ca6f8679b023",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestActualIndex\t9c35c174dd4e7abf5eae64283bc82209dee493813fbdab961a30eb85f209e892\tb29b50c8a64f8a607b43d72364d6a021fc021f6e723f276d59b9ca6f8679b023\t4.663",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.actual_deck_lookup",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.actual_deck_lookup' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

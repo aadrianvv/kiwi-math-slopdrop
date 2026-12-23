@@ -1,0 +1,41 @@
+{
+  "module": "KiwiLean.R412.SearchForestStreamCore",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestStreamCore.lean",
+  "source_sha256": "570257de46fca379a495e91f718e9efcd69ec60341438d4265545addefe96d07",
+  "object_sha256": "721e494a41d9dd021dacc5e668d7f36cd5989e42b06803daa979efe4890d2e84",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestStreamCore\t570257de46fca379a495e91f718e9efcd69ec60341438d4265545addefe96d07\t721e494a41d9dd021dacc5e668d7f36cd5989e42b06803daa979efe4890d2e84\t4.001",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.emitBlocks_cost",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.crossRecords_val",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.crossRecords_cost",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.indexed_member",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.emitBlocks_cost' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.crossRecords_val' depends on axioms: [propext]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.crossRecords_cost' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.indexed_member' depends on axioms: [propext, Quot.sound]\n"
+}
