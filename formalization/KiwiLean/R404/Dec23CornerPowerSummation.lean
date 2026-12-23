@@ -1,7 +1,10 @@
 import KiwiLean.R404.DyadicPivotalCount
 import Mathlib.Data.Int.Interval
-import Mathlib.Algebra.BigOperators.Group.Finset.Prod
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 /-! Genuine coordinate layer summation on the triangular lattice.
 Two possible signed positions of each wall are charged. This retains
 the 2−5/4 power even in a neighborhood of the four exceptional corner
@@ -38,7 +41,7 @@ theorem two_pole_count (A:Finset ℤ)(s t:ℤ){L:ℝ}(L1:1≤L):
   have sub:(A.filter fun u=>twoDepth s t u<L)⊆B∪C:=by
     intro u hu
     obtain ⟨ha,h⟩:=mem_filter.mp hu
-    rcases lt_or_lt_of_min_lt h with a|b
+    rcases (min_lt_iff.mp h) with a|b
     · exact mem_union.mpr (Or.inl (mem_filter.mpr ⟨ha,a⟩))
     · exact mem_union.mpr (Or.inr (mem_filter.mpr ⟨ha,b⟩))
   have cap:((A.filter fun u=>twoDepth s t u<L).card:ℝ)≤(B.card:ℝ)+(C.card:ℝ):=by exact_mod_cast (Finset.card_le_card sub).trans (Finset.card_union_le B C)
@@ -50,7 +53,7 @@ theorem two_pole_summation (A:Finset ℤ)(s t:ℤ){e R:ℝ}(e0:0≤e)(e1:e<1)(R1
     (∑u∈A,(twoDepth s t u)^(-e))≤6*dyadicCountConstant e 1*R^(1-e):=by
   apply dyadic_weight_sum A (twoDepth s t) e0 e1 (by norm_num) R1
   · intro u hu
-    exact ⟨le_min (by unfold poleDepth;positivity) (by unfold poleDepth;positivity),bound u hu⟩
+    exact ⟨le_min (by unfold poleDepth;exact le_add_of_nonneg_right (Nat.cast_nonneg _)) (by unfold poleDepth;exact le_add_of_nonneg_right (Nat.cast_nonneg _)),bound u hu⟩
   · intro L L1 _
     simpa only [Real.rpow_one] using two_pole_count A s t L1
 
@@ -74,7 +77,8 @@ theorem square_corner_weight_sum (X Y:Finset ℤ)(A:Finset (ℤ×ℤ))(incl:A⊆
   have tensor:(∑z∈X×ˢY,w z)=
     (∑i∈X,(twoDepth s t i)^(-a))*(∑j∈Y,(twoDepth u v j)^(-b))+
     (∑i∈X,(twoDepth s t i)^(-b))*(∑j∈Y,(twoDepth u v j)^(-a)):=by
-    simp only [w,Finset.sum_product,Finset.sum_add_distrib,Finset.mul_sum,Finset.sum_mul]
+    simp only [w,Finset.sum_product,Finset.sum_add_distrib,Finset.sum_mul]
+    simp only [Finset.mul_sum]
   have sum0(Q:Finset ℤ)(x y:ℤ)(e:ℝ):0≤∑z∈Q,(twoDepth x y z)^(-e):=sum_nonneg (fun _ _=>Real.rpow_nonneg (dep0 _ _ _) _)
   have ha:=two_pole_summation X s t a0 a1 R1 xb
   have hb:=two_pole_summation Y u v b0 b1 R1 yb
