@@ -1,22 +1,27 @@
 # S0256 formalization scope
 
-Status: 🟡 verified central determinant estimate, not a closure of the complete ranked row.
+Status: 🟡 verified global Elsner bound and bounded-set form; optimal-exponent sharpness remains open.
 
 ## Checked statements
 
-`KiwiLean/S0256/MatrixNorm.lean` uses the Euclidean operator norm on real square matrices and proves Euclidean-column Hadamard, column and real-eigenvalue operator-norm bounds, and norm one for nonempty diagonal sign matrices.
+`KiwiLean/S0256/MatrixNorm.lean` proves Euclidean-column Hadamard, column and real-eigenvalue operator-norm bounds, and norm one for nonempty diagonal sign matrices.
 
-`KiwiLean/S0256/SignAverage.lean` proves a general weighted determinant identity for independent finite row profiles. Specializing to `Fin 2` signs gives exact uniform and biased sign averages. If every normalized signed determinant is positive at scale `s`, the minimum-profile-probability argument proves
+`KiwiLean/S0256/SignAverage.lean` proves a general independent-profile weighted determinant identity, exact uniform and biased `Fin 2` sign averages, and the minimum-profile-probability determinant estimate. Clearing denominators and taking `sₖ = a + (r-a)/(k+1)` gives the exact bound `(r-a)^card ι ≤ det (rI - diagonal S * A)` for `0 ≤ a < r`.
+
+`KiwiLean/S0256/Eigenvalue.lean` defines real eigenvalues by nonzero real kernel vectors, proves their equivalence with characteristic-polynomial roots, and derives strict characteristic positivity from eigenvalue bounds using the monic-polynomial eventual-sign theorem.
+
+`KiwiLean/S0256/Radius.lean` defines `signRealRadius A` as the supremum of zero and all absolute real eigenvalues of all diagonally signed matrices. The set is finite and nonempty, so the supremum is attained. The development proves nonnegativity, the operator-norm bound, every-eigenvalue lower bounds, positive-radius sign normalization, and the radius-specialized determinant estimate.
+
+`KiwiLean/S0256/Orthonormal.lean` proves Hadamard’s inequality in an arbitrary orthonormal basis, determinant invariance under that basis change, and extension of a unit vector to a basis whose zeroth vector is the given vector.
+
+`KiwiLean/S0256/Elsner.lean` assembles the attaining signed eigenvector, the small first column, and the remaining column norms. For every `n` and every pair of real `Fin (n+1)` square matrices, `elsner_abs_radius_bound_succ` proves the complete global inequality
 
 ```text
-(1 - s / r) ^ card ι ≤ det (1 - diagonal S * (r⁻¹ • A))
+|signRealRadius A - signRealRadius B| ≤
+  (‖A‖ + ‖B‖) ^ (1 - 1 / (n+1 : ℝ)) * ‖A-B‖ ^ (1 / (n+1 : ℝ)).
 ```
 
-for `0 < s ≤ r`. Clearing denominators gives `(r-s)^card ι ≤ det (rI - diagonal S * A)`. The sequence `sₖ = a + (r-a)/(k+1)` then removes the auxiliary scale and proves the exact limit bound `(r-a)^card ι ≤ det (rI - diagonal S * A)` for `0 ≤ a < r`.
-
-`KiwiLean/S0256/Eigenvalue.lean` defines real eigenvalues by a nonzero real kernel vector and proves their equivalence with characteristic-polynomial roots. Mathlib’s monic-polynomial eventual-sign theorem turns a bound on every real eigenvalue into strict characteristic-polynomial positivity. The final checked theorem `det_sub_diagonal_mul_lower_bound_of_eigenvalues` therefore proves the exact central determinant estimate from the single hypothesis that every signed real eigenvalue `λ` satisfies `|λ| ≤ a`.
-
-These are substantial supporting results for the ranked global Elsner estimate; they do not yet define the sign-real spectral radius or prove the two-matrix Hölder inequality.
+This includes dimension one, where the first exponent is zero. `elsner_bounded_set_bound_succ` gives the uniform bounded-set form with explicit factor `(2*R)^(1-1/(n+1))` whenever both operator norms are at most `R`.
 
 ## Reproducible verification
 
@@ -26,8 +31,8 @@ From `formalization` run:
 ./replays/check-s0256.sh
 ```
 
-The script builds the pinned mathlib dependencies, checks source hashes, compiles all three local modules from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints fifteen axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script builds the pinned mathlib dependencies, checks source hashes, compiles all six local modules from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints twenty-seven axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-Still unformalized are the sign-real spectral radius as a supremum, its nonnegativity and operator-norm bound, selection of a signed eigenvector at the radius, the first-column/Hadamard assembly of the global two-matrix Hölder estimate with exponent `1/n`, the bounded-set formulation, the explicit sharpness family, and the `n=1` convention and optimal-exponent claim.
+The explicit Bünger–Seeger sharpness family `A_ε = I + J + εE_{n1}` and a formal optimal-exponent assertion remain unformalized. Their sign-real radii, Perron roots `1 + ε^(1/n)`, and the resulting impossibility of a uniformly better exponent still need checked proofs. No ✅ closure is claimed.

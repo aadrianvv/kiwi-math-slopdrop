@@ -1,4 +1,4 @@
-import KiwiLean.S0256.Eigenvalue
+import KiwiLean.S0256.Elsner
 
 #print axioms KiwiLean.S0256.abs_det_le_prod_norm_euclideanCol
 #print axioms KiwiLean.S0256.euclideanCol_eq_toEuclideanCLM_basisVector
@@ -15,3 +15,15 @@ import KiwiLean.S0256.Eigenvalue
 #print axioms KiwiLean.S0256.charpoly_eval_pos_of_eigenvalues_lt
 #print axioms KiwiLean.S0256.normalized_det_pos_of_charpoly_eval_pos
 #print axioms KiwiLean.S0256.det_sub_diagonal_mul_lower_bound_of_eigenvalues
+#print axioms KiwiLean.S0256.finite_signRealRadiusSet
+#print axioms KiwiLean.S0256.signRealRadius_mem
+#print axioms KiwiLean.S0256.signRealRadius_nonneg
+#print axioms KiwiLean.S0256.signRealRadius_le_norm
+#print axioms KiwiLean.S0256.abs_isRealEigenvalue_le_signRealRadius
+#print axioms KiwiLean.S0256.exists_signed_eigenvalue_eq_signRealRadius
+#print axioms KiwiLean.S0256.det_sub_diagonal_mul_lower_bound_signRealRadius
+#print axioms KiwiLean.S0256.abs_det_le_prod_norm_image_orthonormalBasis
+#print axioms KiwiLean.S0256.elsner_power_bound_succ
+#print axioms KiwiLean.S0256.rpow_holder_of_pow_bound
+#print axioms KiwiLean.S0256.elsner_abs_radius_bound_succ
+#print axioms KiwiLean.S0256.elsner_bounded_set_bound_succ
