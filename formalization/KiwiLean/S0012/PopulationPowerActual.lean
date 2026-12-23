@@ -1,4 +1,4 @@
-import KiwiLean.S0012.PowerSample
+import KiwiLean.S0012.PowerForestBudget
 import KiwiLean.S0012.PopulationMean
 import KiwiLean.S0012.Branching
 import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
@@ -11,13 +11,11 @@ namespace KiwiLean.S0012
 open Set Filter MeasureTheory ProbabilityTheory
 open scoped ENNReal NNReal Topology MeasureTheory Classical BigOperators
 noncomputable section
+set_option maxHeartbeats 300000
 variable (ν : Measure ℕ) [IsProbabilityMeasure ν]
 
 def populationPower (m η : ℝ) (n : ℕ) : ℝ≥0∞ :=
   ∫⁻ T,ENNReal.ofReal ((population m n T)^(1+η)) ∂gw ν
-
-def offspringPower (η : ℝ) : ℝ≥0∞ :=
-  ∫⁻ k,ENNReal.ofReal ((k:ℝ)^(1+η)) ∂ν
 
 theorem population_power_step (m η : ℝ) (hm : 0<m) (hν : offspringMean ν=ENNReal.ofReal m)
     (hη : 0<η) (hη' : η≤1) (n : ℕ) (hfinite : populationPower ν m η n≠∞) :
@@ -25,48 +23,22 @@ theorem population_power_step (m η : ℝ) (hm : 0<m) (hν : offspringMean ν=EN
       ENNReal.ofReal ((m^(1+η))⁻¹)*(ENNReal.ofReal m*populationPower ν m η n+
         2*offspringPower ν η) := by
   let g := population m n
-  have hg := measurable_population m n
-  have hnn := population_nn hm n
-  have Hmeas : Measurable (fun T=>g T^(1+η)) := hg.pow_const _
-  have Hpow : Integrable (fun T=>g T^(1+η)) (gw ν) :=
-    ⟨Hmeas.aestronglyMeasurable,(hasFiniteIntegral_iff_ofReal (ae_of_all _ fun T=>Real.rpow_nonneg (hnn T) _)).mpr hfinite⟩
-  let F (k : ℕ) (X : ℕ→Tree) := ENNReal.ofReal ((∑ i∈Finset.range k,g (X i))^(1+η))
-  have hF (k : ℕ) : Measurable (F k) := ((Finset.measurable_sum _ fun i _=>hg.comp (measurable_pi_apply i)).pow_const _).ennreal_ofReal
   let C := ENNReal.ofReal ((m^(1+η))⁻¹)
-  have he (T : Tree) : ENNReal.ofReal ((population m (n+1) T)^(1+η))=C*F (T []) (forest [] T) := by
+  have hg : Measurable g := measurable_population m n
+  have hnn : ∀ T,0≤g T := population_nn hm n
+  have he (T : Tree) : ENNReal.ofReal ((population m (n+1) T)^(1+η))=
+      C*forestPowerF g η (T []) (forest [] T) := by
     rw [population_succ,Real.div_rpow (Finset.sum_nonneg fun i _=>hnn _) hm.le]
-    unfold C F g
+    unfold C forestPowerF g
     rw [div_eq_mul_inv,ENNReal.ofReal_mul (Real.rpow_nonneg (Finset.sum_nonneg fun i _=>hnn _) _),mul_comm]
     rfl
-  have hFbound (k : ℕ) : ∫⁻ X,F k X ∂Measure.infinitePi (fun _ : ℕ=>gw ν) ≤
-      (k:ℝ≥0∞)*populationPower ν m η n+2*ENNReal.ofReal ((k:ℝ)^(1+η)) := by
-    have H := iid_power_budget (gw ν) (Finset.range k) hnn hg (population_integrable ν hm hν n)
-      (population_mean_one ν hm hν n) hη hη' Hpow
-    have h1 := ofReal_integral_eq_lintegral_ofReal H.1 (ae_of_all _ fun X=>Real.rpow_nonneg (Finset.sum_nonneg fun i _=>hnn _) _)
-    have h2 := ofReal_integral_eq_lintegral_ofReal Hpow (ae_of_all _ fun T=>Real.rpow_nonneg (hnn T) _)
-    have h3 := ENNReal.ofReal_le_ofReal H.2
-    rw [ENNReal.ofReal_add (mul_nonneg (Nat.cast_nonneg _) (integral_nonneg fun T=>Real.rpow_nonneg (hnn T) _)) (by positivity),
-      ENNReal.ofReal_mul (Nat.cast_nonneg _),ENNReal.ofReal_natCast,h2,
-      ENNReal.ofReal_mul (by norm_num : (0:ℝ)≤2),ENNReal.ofReal_ofNat] at h3
-    simpa [F,populationPower,←h1,Finset.card_range,g] using h3
-  have hFS : Measurable (fun T=>F (T []) (forest [] T)) :=
-    (measurable_from_prod_countable_right hF).comp ((measurable_pi_apply []).prodMk (measurable_forest []))
+  have hF := forest_power_budget ν g hg hnn (population_integrable ν hm hν n)
+      (population_mean_one ν hm hν n) η hη hη' hfinite
   unfold populationPower at ⊢
   simp_rw [he]
-  rw [lintegral_const_mul _ hFS,offspring_and_forest ν F hF]
-  apply mul_le_mul_left'
-  calc
-    _ ≤ ∑' k : ℕ,ν {k}*((k:ℝ≥0∞)*populationPower ν m η n+2*ENNReal.ofReal ((k:ℝ)^(1+η))) :=
-      ENNReal.tsum_le_tsum fun k=>mul_le_mul_left' (hFbound k) _
-    _ = _ := by
-      simp_rw [mul_add,←mul_assoc]
-      rw [ENNReal.tsum_add,ENNReal.tsum_mul_right]
-      have hmean : ∑' k : ℕ,ν {k}*(k:ℝ≥0∞)=ENNReal.ofReal m := by
-        rw [←hν,offspringMean,lintegral_countable']; exact tsum_congr fun k=>mul_comm _ _
-      rw [hmean]
-      congr 1
-      simp_rw [show ∀ k : ℕ, ν {k}*2*ENNReal.ofReal ((k:ℝ)^(1+η))=2*(ENNReal.ofReal ((k:ℝ)^(1+η))*ν {k}) from fun _=>by ac_rfl]
-      rw [ENNReal.tsum_mul_left,offspringPower,lintegral_countable']
+  rw [scaled_forest_power_lintegral ν g hg η C]
+  rw [hν] at hF
+  exact mul_le_mul_left' hF C
 
 /-- The factor m / m^(1+η) is strictly below one, giving a uniform
 finite moment bound for all actual normalized levels. -/
@@ -129,6 +101,7 @@ theorem popLimit_power_finite (m η : ℝ) (hm : 1<m) (hν : offspringMean ν=EN
     _ ≤ liminf (fun n=>∫⁻ T,F n T ∂gw ν) atTop := lintegral_liminf_le hF
     _ ≤ ENNReal.ofReal B := liminf_le_of_frequently_le' (.of_forall hB)
 
+omit [IsProbabilityMeasure ν] in
 /-- The input may have any positive power moment, not necessarily ≤2. -/
 theorem smaller_offspring_power_finite (ε η : ℝ) (hε : 0<ε) (hη : 0<η) (hle : η≤ε)
     (hK : offspringPower ν ε≠∞) : offspringPower ν η≠∞ := by

@@ -74,7 +74,7 @@ theorem reverse_spine_product (w : Tree→ℝ) (hw : Measurable w)
   have hF (k i : ℕ) : Measurable (F k i) :=
     (hf.comp (measurable_pi_apply i)).mul (hg.comp (measurable_sideWeight w hw k i))
   rw [uniform_spine_step ν (fun U=>ENNReal.ofReal (w U)) hw.ennreal_ofReal hp m hm hmf F hF]
-  rw [ENNReal.tsum_mul_left]
+  rw [←ENNReal.tsum_mul_left]
   apply tsum_congr
   intro k
   let L := ∫⁻ U,f U ∂spineLaw ν (fun T=>ENNReal.ofReal (w T))
