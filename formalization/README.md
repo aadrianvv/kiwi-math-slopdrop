@@ -811,3 +811,7 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 ## S0002: Schäffer’s unrestricted girth conjecture
 
 [Full ranked scope](S0002-SCOPE.md) verified, including strict unrestricted girth and nonellipsoidal equality at 2π. [Strict replay](replays/check-s0002.sh).
+
+## S0012: Galton–Watson flow dimension
+
+[Both ranked scopes](S0012-SCOPE.md) are verified: the strictly positive intrinsic heavy-tailed witness on actual boundary measures, and the general finite-extra-power strict dimension-drop theorem. [Strict replay](replays/check-s0012.sh).

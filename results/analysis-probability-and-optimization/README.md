@@ -27,7 +27,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **44.** | [Infinite-time Wiener-sausage intersection](../../results/analysis-probability-and-optimization/s0010-infinite-wiener-intersection/PROOF.md) | S0010 | ⬜ | [✓](../../review/reports/s0010.md#5-prior-work) |
 | **45.** | [A power-saving asymptotic for one-sided fractional Brownian survival](../../projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) | P4a | ✅ | [✓](../../review/reports/r020.md#5-prior-work) |
 | **47.** | [The critical summability spectrum for Eremenko’s deficiencies](../../results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/PROOF.md) | R417 | ⬜ | [✓](../../review/reports/r417.md#5-prior-work) |
-| **49.** | [Full-dimensional nonuniform consistent flows on Galton–Watson trees](../../results/analysis-probability-and-optimization/s0012-gw-consistent-flow-dimension/PROOF.md) | S0012 | ⬜ | [✓](../../review/reports/s0012.md#5-prior-work) |
+| **49.** | [Full-dimensional nonuniform consistent flows on Galton–Watson trees](../../results/analysis-probability-and-optimization/s0012-gw-consistent-flow-dimension/PROOF.md) | S0012 | ✅ | [✓](../../review/reports/s0012.md#5-prior-work) |
 | **50.** | [Strict dimension bounds for monotone sets of planar Brownian motion](../../projects/monotone-subsequences-of-walks/p5e-planar-restrictions.md) | P5e | ✅ | [✓](../../review/reports/r008.md#5-prior-work) |
 | | **Tier 2. Landmark results** (76) | | | |
 | **53.** | [Sharp frequency-cutoff bounds for Ornstein’s mixed derivative and Korn’s inequality](../../results/analysis-probability-and-optimization/r194-ornstein-korn-cutoff/PROOF.md) | R194 | ⬜ | [✓](../../review/reports/r194.md#5-prior-work) |
