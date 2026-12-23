@@ -470,6 +470,27 @@
       "object_sha256": "565d7ead2af9f076445bbe747c3d26b7b699f2bd74ab5560b838047c0761fc78",
       "log_sha256": "1a9198128d877e3f50df7125ae5b0586a10e5cde46300c97a24781f0fb2ef327",
       "audit": "'KiwiLean.S0012.capped_first_moment_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.nearTail_poly' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/TerminalShape",
+      "source_sha256": "d3cbeb3d0e0eb2ef3ff716d8c1ad7f36dda32b69a217274b1a4d612deb6c7c57",
+      "object_sha256": "d37005f2f475630d972fd1f5db6bbdd8ef5f2a760df56ea581276658d1aae1f2",
+      "log_sha256": "f096442810b1209d9add948f12f14721246b9ee4b90f9d884a732889e1055db0",
+      "audit": "'KiwiLean.S0012.Schedule.terminalWeight_shape' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.Schedule.stage_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/GlobalRankTail",
+      "source_sha256": "cbcef89321302ae4f75a9682bd30b53ee341d18f5c93bd8ac2c4074dc8c53226",
+      "object_sha256": "2de46274dcc0a8bd430c43996721f7c656625625118b74ff1f91752520cea18b",
+      "log_sha256": "a89efa6f987a6b8b25f38e39f0da8d3162265e8567cf435139a335e80b23f490",
+      "audit": "'KiwiLean.S0012.start_bad_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.good_mass_start' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/ActualGoodStar",
+      "source_sha256": "8ac482e379c1c5d6c71b849dc8a0d3ba5cb07c25ad2918699622b986fdc4fdad",
+      "object_sha256": "a6c787696fc9f7f937439f12aa57b9a3dc4b579e50bded954d180693d52151e2",
+      "log_sha256": "7f203d5dec37af2df312ee9e65029779399330894a8a484f1e018e058563c623",
+      "audit": "'KiwiLean.S0012.successProb_ge_relative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.actual_star_failure' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
