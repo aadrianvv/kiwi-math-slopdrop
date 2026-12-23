@@ -10,6 +10,7 @@ import KiwiLean.S0512.Construction
 import KiwiLean.S0512.Threshold
 import KiwiLean.S0512.Endpoints
 import KiwiLean.S0512.Unconstrained
+import KiwiLean.S0512.Supremum
 
 #print axioms KiwiLean.S0512.one_sub_dualC_mul_denom
 #print axioms KiwiLean.S0512.capped_dual_identity
@@ -134,3 +135,22 @@ import KiwiLean.S0512.Unconstrained
 #print axioms KiwiLean.S0512.unconstrained_dual_false
 #print axioms KiwiLean.S0512.unconstrained_dual_true
 #print axioms KiwiLean.S0512.calibrated_unconstrained_upper
+#print axioms KiwiLean.S0512.values_upper_of_finiteLawUpper
+#print axioms KiwiLean.S0512.finiteFixedPriorSup_eq_of_upper
+#print axioms KiwiLean.S0512.mem_finiteDisagreementValues_self
+#print axioms KiwiLean.S0512.mem_finiteDisagreementValues_reflect
+#print axioms KiwiLean.S0512.calibrated_nonlinear_upper_of_min_of_feasible
+#print axioms KiwiLean.S0512.calibrated_affine_upper_of_min
+#print axioms KiwiLean.S0512.flatS_le_half_of_two_thirds
+#print axioms KiwiLean.S0512.half_le_flatS_of_le_two_thirds
+#print axioms KiwiLean.S0512.flatS_le_flatP_of_two_thirds
+#print axioms KiwiLean.S0512.flatP_le_flatS_of_le_two_thirds
+#print axioms KiwiLean.S0512.half_le_flatP_of_two_thirds
+#print axioms KiwiLean.S0512.finiteFixedPriorSup_nonlinear_of_two_thirds
+#print axioms KiwiLean.S0512.finiteFixedPriorSup_flat_of_two_thirds
+#print axioms KiwiLean.S0512.finiteFixedPriorSup_nonlinear_of_le_threshold
+#print axioms KiwiLean.S0512.finiteFixedPriorSup_affine
+#print axioms KiwiLean.S0512.finiteFixedPriorSup_flat_of_le_two_thirds
+#print axioms KiwiLean.S0512.finiteFixedPriorSup_half
+#print axioms KiwiLean.S0512.finiteFixedPriorSup_one
+#print axioms KiwiLean.S0512.s0512_finite_ranked_closure
