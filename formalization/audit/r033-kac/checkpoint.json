@@ -82,6 +82,33 @@
       "lean": "4.35.0",
       "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "axioms": "'KiwiLean.R033.prefix_two_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.exact_degree_drop' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.GeometricRenewal",
+      "git_blob": "eb665c952f7461ae19854565fd9d430a722a328f",
+      "source": "2a44d1738ef5c6ca3dc6a587f65e67b4ebc2340455f20265999620ab39323deb",
+      "dependencies": {},
+      "object": "2fe20cdf03dc3db3718899780524db5192227f33a3b4e9e2a886a6297e7fbd36",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.affine_stability' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.weighted_renewal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.AtomPrefactor",
+      "git_blob": "8231d39b37f870a4a51d3413a3f1caec3c780ee8",
+      "source": "c86b370bff6f7d988df6af187bde51e496a497d3eb9faf26d81a003e0a887a4b",
+      "dependencies": {
+        "KiwiLean.R033.AtomMass": "e1d85d547b10f7f5a944f2888ee8e430952daea0e845ef7de0ccd7c699c40862",
+        "KiwiLean.R033.GeometricRenewal": "2fe20cdf03dc3db3718899780524db5192227f33a3b4e9e2a886a6297e7fbd36"
+      },
+      "object": "831560ec88c4cea6b44427441a06f23f91b2c96a19343b84ade6bc8f0debce3c",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.atom_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.iid_degree_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.no_root_prefactor_from_leading' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
