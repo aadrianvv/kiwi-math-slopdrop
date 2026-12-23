@@ -1,0 +1,75 @@
+{
+  "toolchain": "Lean 4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Strict partial R404. All six closed shields are exactly the stated open rectangles after color swap at every parameter. Each open core-to-core and root test contains its specified literal crossing. Original supports of all closed, open join, ring and root tests have at most (12(l+1))² coordinates. The sparse grid-cover files split the old monolithic proof without an added assumption. This does not yet assert positive records, the 3/4 bias window, GPS convergence or the full ranked profile.",
+  "entries": [
+    {
+      "module": "KiwiLean.R404.TriangularPatchGridData",
+      "path": "formalization/KiwiLean/R404/TriangularPatchGridData.lean",
+      "source": "730227b4ecaab20dd02945358d9d9421895f7c03024059b1cd5fb388c994fd95",
+      "object": "2ce525da77a3b57f984c8c232496db8af636282b863907fc11f35a2954e01dc4",
+      "exit": 0,
+      "seconds": 3.442,
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean.R404.TriangularPatchGridLocate",
+      "path": "formalization/KiwiLean/R404/TriangularPatchGridLocate.lean",
+      "source": "22280e5f16c371a00f98c34132370997ca0e19fed1fb4eae76a91a7c1a1a620b",
+      "object": "e4a915dcf52aaaf87c014a6e80a6487f7a5bfb5e2c3096f584e1811f7b45bb95",
+      "exit": 0,
+      "seconds": 15.176,
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean.R404.TriangularPatchGridRemote",
+      "path": "formalization/KiwiLean/R404/TriangularPatchGridRemote.lean",
+      "source": "d5246af853ec221615aec651a268db72079f838fa9a89fadfc24dd146935b601",
+      "object": "2044233b5c810decc5a49238ad82807d763589fadf251bc18c97d6d2ff536349",
+      "exit": 0,
+      "seconds": 30.152,
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean.R404.TriangularPatchGridCover",
+      "path": "formalization/KiwiLean/R404/TriangularPatchGridCover.lean",
+      "source": "8264fccc130d0fe5d9ae2ae1c18ff610a0b1bb39119e8c616bf36df25b1227c4",
+      "object": "ba17d585cf1ca48f9700b8e7e24be7490a19d7d7ef5359876e94384cbd629065",
+      "exit": 0,
+      "seconds": 84.865,
+      "audit": "'KiwiLean.R404.Triangular.remoteReservoirPatch_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.reservoirBoxPatchIndices_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.reservoirBoxPatch_cover' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R404.Dec23ShieldExactWindows",
+      "path": "formalization/KiwiLean/R404/Dec23ShieldExactWindows.lean",
+      "source": "32926eecf9fab92b58d4ab328baf462eaa2da9078c255b558f75bcd174046ba2",
+      "object": "b68aaa6a0094f22b6cd3687468f5e7c0f0c08b6c4a8b0b0a20b547f97ef08660",
+      "exit": 0,
+      "seconds": 4.927,
+      "audit": "'KiwiLean.R404.Triangular.RecordCross.literal_closed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.RecordCross.literal_closed_probability' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R404.Dec23CoreWalkGeometry",
+      "path": "formalization/KiwiLean/R404/Dec23CoreWalkGeometry.lean",
+      "source": "10730cf44610515d8026e51937a7528cff458d59a0f5351cb004be72a0c1cf14",
+      "object": "991c84dca35c512bc37c5be4e217eafc9a9976d1fb84384cb860195c7cbc0b2a",
+      "exit": 0,
+      "seconds": 3.278,
+      "audit": "'KiwiLean.R404.Triangular.RecordCross.open_bridge_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.RecordCross.root_bridge_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R404.Dec23RecordAreas",
+      "path": "formalization/KiwiLean/R404/Dec23RecordAreas.lean",
+      "source": "7ab9c5c9a28c12c2cba8ff54cf651b355d04a24fec6d5431cb7cd2129d417872",
+      "object": "3ea2427ccf0307516f1575c2820cb5660df292b39b3b5f2292e72b8d6e26ebc0",
+      "exit": 0,
+      "seconds": 3.279,
+      "audit": "'KiwiLean.R404.Triangular.RecordCross.closed_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.RecordCross.supported_bias_lower' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
