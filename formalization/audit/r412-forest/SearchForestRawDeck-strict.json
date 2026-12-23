@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchForestRawDeck",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestRawDeck.lean",
+  "source_sha256": "3fd8752b28db361cb7955d7d98da8e57f0b6c0716dd60f248fa06a2a7105ef57",
+  "object_sha256": "c8715017e80e42f8718c7d2bd19450d64a3d38c4e11e58c4e33d232ef03c4512",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestRawDeck\t3fd8752b28db361cb7955d7d98da8e57f0b6c0716dd60f248fa06a2a7105ef57\tc8715017e80e42f8718c7d2bd19450d64a3d38c4e11e58c4e33d232ef03c4512\t3.131",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.whole_raw_forest_deck",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.whole_raw_forest_deck' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
