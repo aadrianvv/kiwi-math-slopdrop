@@ -22,6 +22,7 @@ def criticalCellWeight (W:Finset Site)(idx:Site→ι)(G:Site→Prop)(i:ι):ℝ:=
 def cellSignatureMass (W:Finset Site)(idx:Site→ι)(G:Site→Prop)(S:Finset ι):ℝ:=
   ∑i∈S,criticalCellWeight W idx G i
 
+omit [Fintype ι] in
 theorem cellSignatureMass_eq_count (W:Finset Site)(idx:Site→ι)(G:Site→Prop)(S:Finset ι):
     cellSignatureMass W idx G S=((W.filter (fun z=>idx z∈S ∧ G z)).card:ℝ):=by
   classical
@@ -32,7 +33,7 @@ theorem cellSignatureMass_eq_count (W:Finset Site)(idx:Site→ι)(G:Site→Prop)
     rw [←Finset.sum_filter];simp
   rw [C];apply Finset.sum_congr rfl
   intro z _
-  by_cases g:G z <;> simp [g,eq_comm (idx z)]
+  by_cases g:G z <;> simp [g]
 
 theorem signed_mesh_component_count (W:Finset Site)(idx:Site→ι)(Q:ι→Set Site)(G:Site→Prop)
     {frame:Set Site}{p:Icc (0:ℝ) 1}{v:ArmLabels}{x:Site}{s t:ℕ}{r:ℝ}

@@ -1,5 +1,6 @@
 import KiwiLean.R404.Dec23OrdinaryStripGeometry
 import KiwiLean.R404.TriangularAnnularTrialsHarris
+import KiwiLean.R404.TriangularPivotalProducts
 import KiwiLean.R398.WiredAttachmentGeometry
 /-! An arm lower bound at a small physical fraction extends to a larger
 fixed fraction using literal Harris gluing; monotonicity alone gives the
@@ -18,7 +19,7 @@ private theorem extended_arm_subset {t L:ℕ} (ht:20≤t) (hL:t<L):
     change L≤siteRadius (y-0)
     rw [sub_zero]
     apply le_trans _ (le_max_left y.1.natAbs y.2.natAbs)
-    simpa [hy]
+    simp [hy]
   have xB:=w.1.2
   have yb : 0≤x.2 ∧ x.2≤((t/4:ℕ):ℤ) := by simpa [axisRectangle] using xB.2
   have inner : x∈C.inside:=C.inner_box_inside ht (by

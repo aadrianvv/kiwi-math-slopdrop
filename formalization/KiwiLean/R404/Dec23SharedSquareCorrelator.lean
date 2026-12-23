@@ -19,6 +19,7 @@ theorem scaling_from_shared_square_correlator {I:Type*}{l:Filter I}{f a b:I→�
     have ap:a i≠0:=by intro z;rw [z,zero_pow (by decide),div_zero] at ha;exact ha.false
     have bp:b i≠0:=by intro z;rw [z,zero_pow (by decide),div_zero] at hb;exact hb.false
     have fp:f i≠0:=by intro z;rw [z,zero_div] at ha;exact ha.false
+    change (f i/(a i)^2)/(f i/(b i)^2)=(b i/a i)^2
     field_simp [ap,bp,fp]
   have S:=(Real.continuous_sqrt.tendsto (P/Q)).comp E
   simpa only [Function.comp_def,Real.sqrt_sq (div_nonneg (nb _) (na _))] using S

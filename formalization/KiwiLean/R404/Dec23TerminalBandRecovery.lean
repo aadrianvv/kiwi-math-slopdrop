@@ -1,6 +1,7 @@
 import KiwiLean.R404.Dec23MaximalTerminalReads
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 /-! An everywhere continuous mass-band statistic of finitely many critical
 cell weights, indexed by the maximal Boolean terminal reads. No atomlessness
 assumption at an area or selection threshold is used. -/
@@ -18,7 +19,7 @@ theorem maximal_sum_cutoff (A:Finset α)(sig:α→Finset β)(proxy:Finset β→�
     ∑S∈maximalFamily A sig,F S = ∑S∈readSignatures A sig proxy t,F S:=by
   classical
   have E:readSignatures A sig proxy t=(maximalFamily A sig).filter fun S=>t≤proxy S:=by
-    ext s;simp [readSignatures,maximalFamily,and_assoc]
+    ext s;simp [readSignatures,maximalFamily]
   rw [E,Finset.sum_filter]
   apply Finset.sum_congr rfl
   intro S _
@@ -51,7 +52,7 @@ theorem weighted_band_from_boolean_reads (A:Finset α)(sig:α→Finset β)
   have gap:0<t-e:=by linarith only [safe,e0]
   have nbound:(G.card:ℝ)≤(∑a∈A,m a)/(t-e):=by
     apply (le_div_iff₀ gap).mpr
-    calc (G.card:ℝ)*(t-e) = ∑a∈G,(t-e):=by simp
+    calc (G.card:ℝ)*(t-e) = ∑a∈G,(t-e):=by simp [mul_sub]
          _ ≤ ∑a∈G,m a:=Finset.sum_le_sum (fun a ha=>by
            have h:t≤P (sig a):=(Finset.mem_filter.mp ha).2
            linarith only [(abs_le.mp (cm a (sub ha))).1,h])
