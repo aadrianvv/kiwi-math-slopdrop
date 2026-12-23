@@ -58,7 +58,7 @@ theorem actual_port_stable {J:Type*} {l:Filter J} {R:J→ℝ} (pos:∀ᶠ n in l
     (regular:infDist x S≠ρ):
     ∀ᶠ n in l,siteHit (K n) (D n) ↔ infDist x S<ρ := by
   have move:Tendsto (fun n=>infDist (axialMesh (R n) (i n)) (C n)) l (𝓝 (infDist x S)):=
-    NonemptyCompacts.lipschitz_infDist.continuous.continuousAt.comp (center.prodMk_nhds matchC)
+    (NonemptyCompacts.lipschitz_infDist.continuous.tendsto (x,S)).comp (center.prodMk_nhds matchC)
   have both:=((pos.and fits).and actual).mono fun n ⟨⟨rp,span⟩,E⟩=>
     site_incidence_bounds rp (i n) (r n) (K n) (D n) span.1 span.2 (C n) E
   rcases regular.lt_or_gt with below|above

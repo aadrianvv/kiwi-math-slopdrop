@@ -1,5 +1,5 @@
 import KiwiLean.R404.Dec23GPSProductLayers
-import KiwiLean.R404.Dec23GPSLocalActivation
+import KiwiLean.R404.Dec23GPSUniformMarks
 
 /-! Exact independence on disjoint finite site sets for the *two-field*
 environment (critical state, allowed activations). This is the independent

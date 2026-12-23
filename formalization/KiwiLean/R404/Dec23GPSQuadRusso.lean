@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23GPSFiniteReadCore
 import KiwiLean.R404.Dec23GPSQuadLawFromCrossings
 import KiwiLean.R404.FiniteBernoulliRusso
 
@@ -32,7 +33,6 @@ theorem increasing_all {R : ℝ} (rp : 0<R) (S : Finset d) : IncreasingColors (q
   obtain ⟨i,op,ki⟩ := mem_iUnion₂.mp col
   exact ⟨rect,mem_iUnion₂.mpr ⟨i,le i op,ki⟩⟩
 
-def fill (T : Finset Site) (b : T → Bool) (x : Site) : Bool := if h : x ∈ T then b ⟨x,h⟩ else false
 def jointMask {R : ℝ} (rp : 0<R) (S : Finset d) : Set (aroundAll rp S → Bool) :=
   fill (aroundAll rp S) ⁻¹' qEvent rp S
 
@@ -50,9 +50,6 @@ theorem increasing_mask {R : ℝ} (rp : 0<R) (S : Finset d) : IncreasingColors (
     simpa [fill,e] using h ⟨i,e⟩ bit
   · simp [fill,e] at op
 
-theorem restrict_law (T : Finset Site) (p : GPSMarks.Bias) :
-    MeasurePreserving T.restrict (siteLaw p) (finiteColorLaw p) :=
-  ⟨Measurable.of_eval (fun i => measurable_pi_apply i.val),Measure.infinitePi_map_restrict' _⟩
 
 theorem true_law_finite {R : ℝ} (rp : 0<R) (S : Finset d) (p : GPSMarks.Bias) :
     (siteLaw p).real (qEvent rp S) = (finiteColorLaw p).real (jointMask rp S) := by

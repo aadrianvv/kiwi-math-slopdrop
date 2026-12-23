@@ -337,6 +337,15 @@ The true one-point centered developing-arm reduction of the entire signed physic
 
 For a positive-time open crossing, or a negative-time closed crossing, activated sites only add that color. A new deterministic proof reconstructs the actual crossing after filling the activated balls from ordinary unmodified critical clusters of diameter at least the separation scale. Distinct balls, the two terminals, and all activation subsets use the same graph. The continuity module tests spatial incidence at the actual moving lattice ports, retaining their true one-mesh collar and excluding only equality at the chosen width. The nonlinear Poisson Feller and true empirical first-clock comparison are further separate source modules. Do not treat a file under draft/ as a passed module. The pipeline is meant to use the matched critical domain-cluster ensemble of Camia–Conijn–Kiss (arXiv:1507.01371, Theorem 7.1) together with the unmarked Garban–Pete–Schramm pivotal measure (arXiv:1008.1378, Theorem 4.3) on the same initial scaling configuration, not a hypothesis of convergence of the marked trajectory itself. Those external unmarked continuum assertions have NOT been natively derived here. There is no full R404 badge.
 
+
+## Assumption-free finite marked approximations and cluster scores
+
+The observed Poisson readout now covers bounded nonlinear functions of the critical datum and **all** sampled positions on every discrete count stratum, continuously including zero intensity; see `Dec23GPSCloudFeller`. This is a Feller theorem about the explicit Poisson-count/iid-position kernel, not weak convergence of the critical pivotal measure itself.
+
+`local-core-split-identity.json` records byte-level identities of the common true-lattice arm, finite readout, risk and network primitives extracted from the older all-chart modules. Canonical compatibility wrappers and their new imports are included together to avoid duplicate declaration names; a source counts as independently re-elaborated only if its current exact source is in the direct inventory. The original source snapshot is the parent checkpoint, not a second compilation of every modified wrapper. The standalone protected physical central-pivot core and its reduced local importance consumer have both been strictly replayed.
+
+The physical finite cluster geometry, per-count event and first-clock proof sources are preserved. In particular `PhysicalClusterBag` uses all large connected components of a finite **unmodified** lattice frame (quotiented as a compact set of compact sets), not input labels on independently sampled macroscopic pieces. Any source under `draft/` remains in progress. Neither marked trajectory convergence nor the ranked profile is asserted. The unmarked critical joint cluster / pivotal measure scaling law and its precise physical realization remain essential.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
@@ -344,34 +353,38 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSActivatedClocks`
 - `KiwiLean.R404.Dec23GPSAlmostCrossing`
 - `KiwiLean.R404.Dec23GPSAlternatingMetric`
-- `KiwiLean.R404.Dec23GPSAlternatingWindow`
 - `KiwiLean.R404.Dec23GPSAnnealedCutoffError`
 - `KiwiLean.R404.Dec23GPSAnnealedPivotal`
+- `KiwiLean.R404.Dec23GPSAnnularPivots`
 - `KiwiLean.R404.Dec23GPSArcBoundaryMatch`
 - `KiwiLean.R404.Dec23GPSArcNearest`
 - `KiwiLean.R404.Dec23GPSArmBootstrap`
-- `KiwiLean.R404.Dec23GPSArmSeparation`
 - `KiwiLean.R404.Dec23GPSAtomicPivotalMean`
 - `KiwiLean.R404.Dec23GPSBinnedKernel`
 - `KiwiLean.R404.Dec23GPSBumpExpectation`
 - `KiwiLean.R404.Dec23GPSCadlagMarks`
 - `KiwiLean.R404.Dec23GPSCalibration`
-- `KiwiLean.R404.Dec23GPSCenteredDeveloping`
 - `KiwiLean.R404.Dec23GPSClockIntervals`
 - `KiwiLean.R404.Dec23GPSClockLandingOrder`
 - `KiwiLean.R404.Dec23GPSClosedCrossings`
+- `KiwiLean.R404.Dec23GPSCloudFeller`
+- `KiwiLean.R404.Dec23GPSCloudStratum`
 - `KiwiLean.R404.Dec23GPSCofinalCutoffs`
 - `KiwiLean.R404.Dec23GPSCollisionPrice`
 - `KiwiLean.R404.Dec23GPSConditionalMarks`
 - `KiwiLean.R404.Dec23GPSContinuityTimes`
+- `KiwiLean.R404.Dec23GPSContinuousScales`
 - `KiwiLean.R404.Dec23GPSContinuumStrip`
 - `KiwiLean.R404.Dec23GPSCoreRisk`
 - `KiwiLean.R404.Dec23GPSCriticalStability`
 - `KiwiLean.R404.Dec23GPSCycleFork`
+- `KiwiLean.R404.Dec23GPSDyadicZones`
+- `KiwiLean.R404.Dec23GPSExteriorReplacement`
 - `KiwiLean.R404.Dec23GPSFifthChannel`
 - `KiwiLean.R404.Dec23GPSFinitePatterns`
 - `KiwiLean.R404.Dec23GPSFinitePoissonCloud`
 - `KiwiLean.R404.Dec23GPSFiniteQuadGuards`
+- `KiwiLean.R404.Dec23GPSFiniteReadCore`
 - `KiwiLean.R404.Dec23GPSFoldedClocks`
 - `KiwiLean.R404.Dec23GPSFourRays`
 - `KiwiLean.R404.Dec23GPSHereditaryMetric`
@@ -381,10 +394,10 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSInitialPrice`
 - `KiwiLean.R404.Dec23GPSJointClockReadout`
 - `KiwiLean.R404.Dec23GPSLimitFromCutoffs`
-- `KiwiLean.R404.Dec23GPSLocalActivation`
 - `KiwiLean.R404.Dec23GPSLocalBump`
 - `KiwiLean.R404.Dec23GPSLocalCollar`
 - `KiwiLean.R404.Dec23GPSLocalCyclicArms`
+- `KiwiLean.R404.Dec23GPSLocalCylinders`
 - `KiwiLean.R404.Dec23GPSLocalImportant`
 - `KiwiLean.R404.Dec23GPSLocalPivotArms`
 - `KiwiLean.R404.Dec23GPSLocalSignedWindow`
@@ -396,8 +409,8 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSMonotoneChains`
 - `KiwiLean.R404.Dec23GPSMovingSkeleton`
 - `KiwiLean.R404.Dec23GPSMovingTime`
+- `KiwiLean.R404.Dec23GPSNetworkSyntax`
 - `KiwiLean.R404.Dec23GPSObservedPoissonCloud`
-- `KiwiLean.R404.Dec23GPSPhysicalClockArms`
 - `KiwiLean.R404.Dec23GPSPhysicalCox`
 - `KiwiLean.R404.Dec23GPSPhysicalCutoffError`
 - `KiwiLean.R404.Dec23GPSPhysicalDilation`
@@ -410,17 +423,18 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSPhysicalSpaceTime`
 - `KiwiLean.R404.Dec23GPSPivotalThinning`
 - `KiwiLean.R404.Dec23GPSPoissonCutoff`
+- `KiwiLean.R404.Dec23GPSPoissonOccupancy`
 - `KiwiLean.R404.Dec23GPSPoissonVoid`
 - `KiwiLean.R404.Dec23GPSPositivePatterns`
 - `KiwiLean.R404.Dec23GPSPowerRate`
 - `KiwiLean.R404.Dec23GPSProductLayers`
+- `KiwiLean.R404.Dec23GPSProtectedPhysicalArms`
 - `KiwiLean.R404.Dec23GPSQuadAction`
 - `KiwiLean.R404.Dec23GPSQuadColoredState`
 - `KiwiLean.R404.Dec23GPSQuadComparison`
 - `KiwiLean.R404.Dec23GPSQuadLawFromCrossings`
 - `KiwiLean.R404.Dec23GPSQuadParameters`
 - `KiwiLean.R404.Dec23GPSQuadPredecessors`
-- `KiwiLean.R404.Dec23GPSQuadRusso`
 - `KiwiLean.R404.Dec23GPSQuadTiling`
 - `KiwiLean.R404.Dec23GPSReferenceSigns`
 - `KiwiLean.R404.Dec23GPSScaledMeasureLaplace`
@@ -431,7 +445,6 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSSpaceTimePoisson`
 - `KiwiLean.R404.Dec23GPSStarSectors`
 - `KiwiLean.R404.Dec23GPSStateAction`
-- `KiwiLean.R404.Dec23GPSSwitchNetwork`
 - `KiwiLean.R404.Dec23GPSTwoSidedClocks`
 - `KiwiLean.R404.Dec23GPSUncoloredPivotalDriver`
 - `KiwiLean.R404.Dec23GPSUniformClock`

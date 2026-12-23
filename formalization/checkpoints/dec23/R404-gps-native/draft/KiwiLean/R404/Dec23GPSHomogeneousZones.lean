@@ -1,5 +1,5 @@
 import KiwiLean.R404.Dec23GPSDyadicZones
-import KiwiLean.R404.Dec23GPSCenteredDeveloping
+import KiwiLean.R404.Dec23GPSCenteredRiskCore
 
 /-! Every annular factor in the three-zone recurrence has the same
 two-field law after translation of its *actual* lattice center. The

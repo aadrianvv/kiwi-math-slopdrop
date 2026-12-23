@@ -1,4 +1,4 @@
-import KiwiLean.R404.Dec23GPSSwitchNetwork
+import KiwiLean.R404.Dec23GPSNetworkSyntax
 import KiwiLean.R404.TriangularContourBoxes
 
 /-! A true monotone crossing after filling connected marked balls is read from
@@ -113,16 +113,21 @@ private theorem same_net {I:Type*} {M N:Net I} (d:M.direct=N.direct) (s:M.start=
     (t:M.stop=N.stop) (e:M.edge=N.edge):M=N:=by
   cases M;cases N;simp_all
 
+private theorem same_bool {P Q:Prop} [Decidable P] [Decidable Q] (e:P↔Q) : decide P=decide Q :=by
+  by_cases a:P
+  · simp [a,e.mp a]
+  · simp [a,mt e.mpr a]
+
 theorem separated_port_graph {I:Type*} (B:I→Set Site) (U A Z:Set Site) (h:ℕ)
     (az:apart h A Z) (atPort:∀i,apart h A (collar (B i))) (portZ:∀i,apart h (collar (B i)) Z)
     (distinct:∀i j,i≠j→apart h (collar (B i)) (collar (B j))) :
     portNet B U A Z=macroPortNet B U A Z h:=by
   apply same_net
-  · exact decide_congr (path_iff_long U A Z h az)
-  · funext i;exact decide_congr (path_iff_long U _ _ h (atPort i))
-  · funext i;exact decide_congr (path_iff_long U _ _ h (portZ i))
+  · exact same_bool (path_iff_long U A Z h az)
+  · funext i;exact same_bool (path_iff_long U _ _ h (atPort i))
+  · funext i;exact same_bool (path_iff_long U _ _ h (portZ i))
   · funext i j
-    apply decide_congr
+    apply same_bool
     exact ⟨fun ⟨ne,P⟩=>⟨ne,(path_iff_long U _ _ h (distinct i j ne)).mp P⟩,
       fun ⟨ne,P⟩=>⟨ne,(path_iff_long U _ _ h (distinct i j ne)).mpr P⟩⟩
 

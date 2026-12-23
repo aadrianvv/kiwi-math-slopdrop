@@ -1,4 +1,4 @@
-import KiwiLean.R404.Dec23GPSPhysicalClockArms
+import KiwiLean.R404.Dec23GPSProtectedPhysicalArms
 import KiwiLean.R404.TriangularRectangleWalkDrawing
 
 /-! The two same-color rays of alternating single-hex arms are in distinct

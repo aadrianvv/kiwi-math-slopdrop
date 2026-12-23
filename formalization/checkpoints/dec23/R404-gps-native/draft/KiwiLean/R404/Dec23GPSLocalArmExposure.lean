@@ -1,4 +1,6 @@
-import KiwiLean.R404.Dec23GPSCenteredDeveloping
+import KiwiLean.R404.Dec23GPSCenteredRiskCore
+import KiwiLean.R404.Dec23GPSOwnBitCore
+import KiwiLean.R404.Dec23GPSUnstablePivot
 
 /-! Localized one-bit exposure in GPS, Lemma 8.5. If an initially non-k-important
 site develops physical four arms to t≥k under allowed switches, then a different
@@ -50,7 +52,11 @@ theorem physical_pivotal_congr {i j : Site} {t : ℕ} {u v : Config} (same : EqO
   intro z hz
   by_cases e : z=j
   · subst z;simp only [flipAt,Function.update_self,same hz]
-  · have ne (w : Config) : flipAt j w z=w z := by unfold flipAt;apply Function.update_of_ne;exact e
+  · have ne (w : Config) : flipAt j w z=w z := by
+      unfold flipAt Function.update
+      split
+      · rename_i eq;exact (e eq).elim
+      · rfl
     exact (ne u).trans ((same hz).trans (ne v).symm)
 
 theorem armSwitch_local {i j : Site} {t : ℕ} {u v a b : Config} (env : EqOn u v (boxAround i t \ {i}))

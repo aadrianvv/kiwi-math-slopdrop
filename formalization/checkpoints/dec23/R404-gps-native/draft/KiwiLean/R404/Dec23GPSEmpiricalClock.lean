@@ -36,14 +36,14 @@ theorem spatial_atom (a:ℝ≥0) {z:I→Z} (inject:Injective z) (i:I):
   classical
   rw [spatial,FiniteMeasure.toMeasure_smul,measureReal_nnreal_smul_apply,FiniteMeasure.toMeasure_sum]
   have h:(∑j:I,((GPSBump.atom (z j)):Measure Z)) {z i}=1:=by
-    rw [Measure.finsetSum_apply]
-    apply Finset.sum_eq_single i |>.trans
+    rw [Measure.finsetSum_apply, Finset.sum_eq_single i]
     · simp [GPSBump.atom,Measure.dirac_apply' _ (measurableSet_singleton _)]
     · intro j _ ne
       have n:z j∉({z i}:Set Z):=fun eq=>ne (inject eq)
       simp [GPSBump.atom,Measure.dirac_apply' _ (measurableSet_singleton _),n]
     · simp
-  rw [measureReal_def,h,ENNReal.toReal_one,smul_eq_mul,mul_one]
+  rw [measureReal_def,h,ENNReal.toReal_one,mul_one]
+  rfl
 
 omit [Nonempty Z] in
 theorem timed_cell (a:ℝ≥0) {z:I→Z} (inject:Injective z) (τ:I→Bias) (i:I):
@@ -58,8 +58,9 @@ theorem heterogeneous_flags (a:ℝ≥0) {z:I→Z} (inject:Injective z) (τ:I→B
   let p:=fun i=>activatedBias a (τ i) a.property (τ i).property.1
   have P (i:I):hitPriority (timed (spatial a z)) (siteCell z τ i)=p i:=by
     apply Subtype.ext;change 1-Real.exp (-_)=1-Real.exp (-_)
-    rw [timed_cell a inject]
-  rw [limitFlag,poisson_cell_bits _ _ (siteCell_meas z τ) (siteCell_disjoint inject τ)]
+    rw [timed_cell a inject];rfl
+  change (actualCloud (timed (spatial a z))).map (occupancy (siteCell z τ))=_
+  rw [poisson_cell_bits _ _ (siteCell_meas z τ) (siteCell_disjoint inject τ)]
   change _=(Measure.pi _).map (fun u i=>threshold (p i) (u i))
   rw [Measure.pi_map_pi (fun i=>(measurable_threshold (p i)).aemeasurable)]
   simp_rw [P,(measurePreserving_threshold _).map_eq]

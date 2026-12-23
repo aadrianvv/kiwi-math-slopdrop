@@ -1,3 +1,5 @@
+import KiwiLean.R404.Dec23GPSAngularRiskCore
+import KiwiLean.R404.Dec23GPSPhysicalClockArms
 import KiwiLean.R404.Dec23GPSCoreRisk
 import KiwiLean.R404.Dec23GPSLocalImportant
 
@@ -9,10 +11,6 @@ open scoped ENNReal BigOperators Topology Classical
 namespace KiwiLean.R404.Triangular.GPSPlane
 open GPSMarks GPSQuad GPSCutoff GPSLocal
 
-def angularRisk (i : Site) (t : ℕ) (keep : Config → Set Site) : Set (Config × Config) :=
-  {p | i∉keep p.1 ∧ developing i t p.1 p.2}
-theorem meas_angularRisk (i : Site) (t : ℕ) {keep : Config → Set Site} (meas : ∀j,MeasurableSet {w | j∈keep w}) :
-    MeasurableSet (angularRisk i t keep) := (measurable_fst (meas i).compl).inter (developing_meas i t)
 
 private theorem prod_real_test (μ ν : Measure Config) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (S : Set (Config × Config)) (mS : MeasurableSet S) :

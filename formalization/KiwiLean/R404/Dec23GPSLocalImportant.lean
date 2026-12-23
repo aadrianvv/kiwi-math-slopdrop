@@ -1,5 +1,5 @@
-import KiwiLean.R404.Dec23GPSPhysicalClockArms
-import KiwiLean.R404.Dec23GPSLocalActivation
+import KiwiLean.R404.Dec23GPSProtectedPhysicalArms
+import KiwiLean.R404.Dec23GPSFiniteReadCore
 
 /-! Literal GPS importance and developing-importance events. Scale is
 monotone, reads only the finite punctured local box, and the allowing

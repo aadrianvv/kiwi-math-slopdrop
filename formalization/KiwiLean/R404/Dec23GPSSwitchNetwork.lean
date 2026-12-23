@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23GPSNetworkSyntax
 import KiwiLean.R404.Dec23GPSLocalTilePath
 import KiwiLean.R404.Dec23GPSLocalSignedWindow
 
@@ -11,16 +12,10 @@ open Real Set Function Relation
 open scoped Classical
 namespace KiwiLean.R404.Triangular.GPSNetwork
 
-def paths (V A B : Set Site) : Prop := ∃a∈A, ∃b∈B,Walk V a b
 def start (U A : Set Site) (i : Site) : Prop := ∃a∈A,Walk (U∪{i}) a i
 def stop (U B : Set Site) (i : Site) : Prop := ∃b∈B,Walk (U∪{i}) i b
 def link (U : Set Site) (i j : Site) : Prop := Walk (U∪{i,j}) i j
 
-structure Net (v : Type*) where
-  direct : Bool
-  start : v→Bool
-  stop : v→Bool
-  edge : v→v→Bool
 
 def layout (F : Finset Site) (U A B : Set Site) : Net F where
   direct := decide (paths U A B)
@@ -28,8 +23,6 @@ def layout (F : Finset Site) (U A B : Set Site) : Net F where
   stop i := decide (stop U B i.val)
   edge i j := decide (link U i.val j.val)
 
-def Net.accepts {v : Type*} (N : Net v) (enabled : v→Bool) : Prop := N.direct=true ∨
-  ∃i j : v,enabled i=true ∧ N.start i=true ∧ ReflTransGen (fun h k => N.edge h k=true ∧ enabled k=true) i j ∧ N.stop j=true
 
 def live (F : Finset Site) (enabled : F→Bool) : Set Site := {z | ∃i:F,i.val=z ∧ enabled i=true}
 
