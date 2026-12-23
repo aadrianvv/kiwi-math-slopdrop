@@ -8,6 +8,7 @@ assumed. The arbitrary p(R) observations here only have to fit in the central mo
 window. Every forward difference freezes this actual p across its discrete stencil. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.RecordCross
+open RectangleCrossing
 open Set Filter MeasureTheory Real
 open KiwiLean.R398.Arm
 open scoped ENNReal Topology
@@ -24,7 +25,12 @@ theorem moving_fisher_geometry_from_disk {c:ℝ} (hc:0<c)
     tendsto_natCast_atTop_atTop.comp gN
   have obs:∀ᶠ R:ℝ in atTop,1≤sizeObservationScale (observationArea (803*⌊R⌋₊)):=by
     filter_upwards [g.eventually_ge_atTop 1,(Real.tendsto_log_atTop.comp g).eventually_ge_atTop 1] with R hn hg
-    simpa only [Real.sqrt_one,sizeObservationScale] using Real.sqrt_le_sqrt (one_le_mul_of_one_le_of_one_le hn hg)
+    let N:ℕ:=observationArea (803*⌊R⌋₊)
+    have hN:1≤(N:ℝ):=hn
+    have hlog:1≤Real.log (N:ℝ):=hg
+    have root:=Real.sqrt_le_sqrt (one_le_mul_of_one_le_of_one_le hN hlog)
+    rw [Real.sqrt_one] at root
+    exact root
   refine ⟨K,k,a^4,a,a^4,a^4,a,1/4,Kp.le,kp,pow_pos ap _,ap,a1,pow_pos ap _,pow_pos ap _,ap,by norm_num,?_⟩
   filter_upwards [large,obs,tiny.eventually (eventually_lt_nhds ep),tiny.eventually (eventually_lt_nhds (by norm_num:(0:ℝ)<1/2))] with R big ob sm smh
   have bias:|2*(p R:ℝ)-1|≤1/2:=(le_mul_of_one_le_left (abs_nonneg _) ob).trans smh.le

@@ -8,6 +8,7 @@ noncomputable section
 open Set Filter MeasureTheory Real
 open scoped ENNReal Topology
 namespace KiwiLean.R404.Triangular
+open RectangleCrossing
 
 theorem physical_fisher_upper_volume (face:SimpleOuterFaceBoundary) (sides:∀s:ℕ,0<s→CrosscutTwoSides s)
     (p:ℝ→Icc (0:ℝ) 1) (geo:FisherGeometry p) (j:ℕ) {a:ℝ} (ha:0<a):
@@ -84,7 +85,10 @@ theorem physical_fisher_cardinal_difference (face:SimpleOuterFaceBoundary) (side
     rw [←Real.rpow_mul (Nat.cast_nonneg _),div_mul_cancel₀ _ (by norm_num [volumeExponent]),Real.rpow_one]
   have bd := H n (by rw [card,mul_one,Nat.floor_natCast])
   rw [←Real.rpow_mul (Nat.cast_nonneg _)] at bd
-  convert bd using 3 <;> norm_num [volumeExponent,armExponent] <;> ring
+  rw [show (1+5/91+(j:ℝ))=1/volumeExponent*(armExponent+volumeExponent*(1+(j:ℝ))) by
+    norm_num [volumeExponent,armExponent]
+    ring]
+  exact bd
 
 #print axioms physical_fisher_upper_volume
 #print axioms physical_fisher_cardinal_difference

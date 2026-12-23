@@ -14,6 +14,7 @@ noncomputable section
 open Set MeasureTheory Filter Real
 open scoped ENNReal Topology
 namespace KiwiLean.R404.Triangular
+open RectangleCrossing
 open KiwiLean.R398.Arm RectPivotal
 
 theorem critical_fisher_geometry {c : ℝ} (hc : 0<c)

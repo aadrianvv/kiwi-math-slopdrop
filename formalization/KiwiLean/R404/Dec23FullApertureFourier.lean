@@ -10,6 +10,7 @@ choices. There is no upper cutoff on n. No scaling limit for the signed/unsigned
 cardinality measure or convergence of any parameter path is an input. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular
+open RectangleCrossing
 open Real Set Filter MeasureTheory KiwiLean.R398.Arm
 open scoped ENNReal Topology
 
