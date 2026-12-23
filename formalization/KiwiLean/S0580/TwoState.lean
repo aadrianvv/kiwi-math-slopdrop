@@ -9,6 +9,7 @@ import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Basic.NNReal.Defs
 
 open scoped BigOperators Matrix Matrix.Norms.Operator Topology NNReal
@@ -341,6 +342,105 @@ theorem stationaryMean_eq {p : ℝ} (hp0 : 0 < p) :
       field_simp [hp0.ne']
       norm_num [Real.exp_zero]
 
+def normalizedSurvival (p t : ℝ) : ℝ := (1 - p) * Real.exp (-(1 - p) * t)
+
+theorem normalizedSurvival_eq {p t : ℝ} (hp0 : 0 < p) (hp1 : p < 1) (ht : 0 ≤ t) :
+    normalizedSurvival p t = stationarySurvival p (stationaryMean p * t) := by
+  have hm : 0 ≤ stationaryMean p := by
+    rw [stationaryMean_eq hp0]
+    exact div_nonneg (by linarith) hp0.le
+  rw [normalizedSurvival, stationarySurvival_eq (mul_nonneg hm ht), stationaryMean_eq hp0]
+  congr 2
+  field_simp [hp0.ne']
+
+def normalizedW1 (p : ℝ) : ℝ :=
+  ∫ t : ℝ in Ioi 0, |normalizedSurvival p t - Real.exp (-t)|
+
+theorem normalizedSurvival_integrable {p : ℝ} (hp1 : p < 1) :
+    IntegrableOn (normalizedSurvival p) (Ioi 0) := by
+  have h := (integrableOn_exp_mul_Ioi (a := -(1 - p)) (by linarith) (0 : ℝ)).const_mul (1 - p)
+  change IntegrableOn (fun t => (1 - p) * Real.exp (-(1 - p) * t)) (Ioi 0)
+  exact h
+
+theorem normalizedW1_integrable {p : ℝ} (hp1 : p < 1) :
+    IntegrableOn (fun t => |normalizedSurvival p t - Real.exp (-t)|) (Ioi 0) := by
+  apply Integrable.abs
+  apply (normalizedSurvival_integrable hp1).sub
+  simpa only [neg_one_mul] using
+    (integrableOn_exp_mul_Ioi (a := -1) (by norm_num) (0 : ℝ))
+
+theorem normalizedSurvival_sub_exp_le {p t : ℝ} (hp0 : 0 < p) (hp1 : p ≤ 1 / 2)
+    (ht : t ∈ Icc 0 (1 / 4)) :
+    normalizedSurvival p t - Real.exp (-t) ≤ -(p / 2) * Real.exp (-t) := by
+  have ht0 : 0 ≤ t := ht.1
+  have ht4 : t ≤ 1 / 4 := ht.2
+  have hpt0 : 0 ≤ p * t := mul_nonneg hp0.le ht0
+  have hpt2 : p * t < 2 := by nlinarith
+  have hd : 0 < 2 - p * t := by linarith
+  have hexp := Real.exp_le_two_add_div_two_sub hpt0 hpt2
+  have hF : (1 - p) * Real.exp (p * t) - 1 ≤
+      (1 - p) * (2 + p * t) / (2 - p * t) - 1 := by
+    have hp1' : 0 ≤ 1 - p := by linarith
+    simpa only [mul_div_assoc] using sub_le_sub_right (mul_le_mul_of_nonneg_left hexp hp1') 1
+  have hbound : (1 - p) * (2 + p * t) / (2 - p * t) - 1 ≤ -(p / 2) := by
+    rw [show (1 - p) * (2 + p * t) / (2 - p * t) - 1 =
+      (p * (2 * t - 2 - p * t)) / (2 - p * t) by field_simp [hd.ne']; ring]
+    apply (div_le_iff₀ hd).mpr
+    nlinarith [mul_nonneg hp0.le ht0, mul_nonneg hp0.le (sub_nonneg.mpr ht4)]
+  have hF' : (1 - p) * Real.exp (p * t) - 1 ≤ -(p / 2) := hF.trans hbound
+  rw [normalizedSurvival]
+  have hEq : (1 - p) * Real.exp (-(1 - p) * t) - Real.exp (-t) =
+      Real.exp (-t) * ((1 - p) * Real.exp (p * t) - 1) := by
+    rw [show -(1 - p) * t = -t + p * t by ring, Real.exp_add]
+    ring
+  rw [hEq]
+  have h := mul_le_mul_of_nonneg_left hF' (Real.exp_pos (-t)).le
+  nlinarith
+
+theorem normalizedW1_lower {p : ℝ} (hp0 : 0 < p) (hp1 : p ≤ 1 / 2) :
+    p * Real.exp (-(1 / 4)) / 8 ≤ normalizedW1 p := by
+  let c : ℝ := (p / 2) * Real.exp (-(1 / 4))
+  have hpoint : ∀ t ∈ Icc (0 : ℝ) (1 / 4),
+      c ≤ |normalizedSurvival p t - Real.exp (-t)| := by
+    intro t ht
+    have hD := normalizedSurvival_sub_exp_le hp0 hp1 ht
+    have hnonpos : normalizedSurvival p t - Real.exp (-t) ≤ 0 := by
+      have he := Real.exp_pos (-t)
+      have hprod : 0 ≤ (p / 2) * Real.exp (-t) := mul_nonneg (by positivity) he.le
+      linarith
+    rw [abs_of_nonpos hnonpos]
+    calc
+      c ≤ (p / 2) * Real.exp (-t) := by
+        dsimp [c]
+        apply mul_le_mul_of_nonneg_left _ (by positivity)
+        exact Real.exp_le_exp.mpr (by linarith [ht.2])
+      _ ≤ -(normalizedSurvival p t - Real.exp (-t)) := by linarith
+  have hsubset : Ioc (0 : ℝ) (1 / 4) ⊆ Ioi 0 := by
+    intro t ht
+    exact ht.1
+  have hInt := normalizedW1_integrable (p := p) (by linarith)
+  have hsmallInt : IntegrableOn (fun t => |normalizedSurvival p t - Real.exp (-t)|)
+      (Ioc 0 (1 / 4)) := hInt.mono_set hsubset
+  have hconstInt : IntegrableOn (fun _ : ℝ => c) (Ioc 0 (1 / 4)) := by
+    apply integrableOn_const (by rw [Real.volume_Ioc]; finiteness)
+  have hcomp : (∫ _t : ℝ in Ioc 0 (1 / 4), c) ≤
+      ∫ t : ℝ in Ioc 0 (1 / 4), |normalizedSurvival p t - Real.exp (-t)| := by
+    apply setIntegral_mono_on hconstInt hsmallInt measurableSet_Ioc
+    intro t ht
+    exact hpoint t (Ioc_subset_Icc_self ht)
+  have hfull : (∫ t : ℝ in Ioc 0 (1 / 4), |normalizedSurvival p t - Real.exp (-t)|) ≤
+      normalizedW1 p := by
+    rw [normalizedW1]
+    exact setIntegral_mono_set hInt (Filter.Eventually.of_forall (fun t => abs_nonneg _))
+      hsubset.eventuallySubset
+  have hconst : (∫ _t : ℝ in Ioc 0 (1 / 4), c) = p * Real.exp (-(1 / 4)) / 8 := by
+    simp [MeasureTheory.integral_const, c, smul_eq_mul]
+    ring
+  calc
+    p * Real.exp (-(1 / 4)) / 8 = ∫ _t : ℝ in Ioc 0 (1 / 4), c := hconst.symm
+    _ ≤ ∫ t : ℝ in Ioc 0 (1 / 4), |normalizedSurvival p t - Real.exp (-t)| := hcomp
+    _ ≤ normalizedW1 p := hfull
+
 theorem rate_mean_error {p : ℝ} (hp0 : 0 < p) :
     |p * stationaryMean p - 1| = p := by
   have h : p * stationaryMean p - 1 = -p := by
@@ -423,6 +523,36 @@ theorem twoState_sharpness_lower_bounds {p b : ℝ} (hp0 : 0 < p) (hp1 : p < 1 /
     error_div_mixingRatio_ge hp0 hp1 hb hba (amplitude_error hp0.le),
     error_div_mixingRatio_ge hp0 hp1 hb hba (quasiStationary_tv hp0.le),
     error_div_mixingRatio_ge hp0 hp1 hb hba (timeZeroError_eq hp0)⟩
+
+theorem normalizedW1_div_mixingRatio_ge {p b : ℝ} (hp0 : 0 < p) (hp1 : p < 1 / 2)
+    (hb : 0 < b) (hba : b < 1 - p) :
+    (Real.exp (-(1 / 4)) / 16) / Real.log (1 / b) ≤ normalizedW1 p / mixingRatio p b := by
+  have hb1 : b < 1 := by linarith
+  have hlog1 : 0 < Real.log (1 / b) := by
+    apply Real.log_pos
+    exact (lt_div_iff₀ hb).mpr (by simpa using hb1)
+  apply (le_div_iff₀ (mixingRatio_pos hp0 hp1 hb hba)).mpr
+  calc
+    ((Real.exp (-(1 / 4)) / 16) / Real.log (1 / b)) * mixingRatio p b ≤
+        ((Real.exp (-(1 / 4)) / 16) / Real.log (1 / b)) * (2 * p * Real.log (1 / b)) :=
+      mul_le_mul_of_nonneg_left (mixingRatio_le_two hp0 hp1 hb hba) (by positivity)
+    _ = p * Real.exp (-(1 / 4)) / 8 := by field_simp [hlog1.ne']; ring
+    _ ≤ normalizedW1 p := normalizedW1_lower hp0 hp1.le
+
+theorem twoState_all_sharpness_lower_bounds {p b : ℝ} (hp0 : 0 < p) (hp1 : p < 1 / 2)
+    (hb : 0 < b) (hba : b < 1 - p) :
+    (1 / 2 : ℝ) / Real.log (1 / b) ≤ |p * stationaryMean p - 1| / mixingRatio p b ∧
+      (1 / 2 : ℝ) / Real.log (1 / b) ≤ |(1 - p) - 1| / mixingRatio p b ∧
+      (1 / 2 : ℝ) / Real.log (1 / b) ≤
+        totalVariation quasiStationary (stationary p) / mixingRatio p b ∧
+      (1 / 2 : ℝ) / Real.log (1 / b) ≤ timeZeroError p / mixingRatio p b ∧
+      (Real.exp (-(1 / 4)) / 16) / Real.log (1 / b) ≤
+        normalizedW1 p / mixingRatio p b := by
+  exact ⟨error_div_mixingRatio_ge hp0 hp1 hb hba (rate_mean_error hp0),
+    error_div_mixingRatio_ge hp0 hp1 hb hba (amplitude_error hp0.le),
+    error_div_mixingRatio_ge hp0 hp1 hb hba (quasiStationary_tv hp0.le),
+    error_div_mixingRatio_ge hp0 hp1 hb hba (timeZeroError_eq hp0),
+    normalizedW1_div_mixingRatio_ge hp0 hp1 hb hba⟩
 
 theorem weightedMean_eq {p : ℝ} (hp0 : 0 < p) :
     weightedMean p = (1 - p) / p := by

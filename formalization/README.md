@@ -846,7 +846,7 @@ The [deterministic lattice obstruction](S0605-SCOPE.md) is verified for every bl
 
 ## S0580: stationary hitting-time approximation (partial two-state family)
 
-The [exact two-state module](S0580-SCOPE.md) reuses S0001’s uniformization and matrix-exponential infrastructure. It proves the stochastic/stationary laws, exact killed and full transitions, stationary survival and both mean formulas, worst-state TV `(1-p) * exp (-t)`, logarithmic mixing time, QSD distance, and exact rate/amplitude/mixing-ratio error data. It also proves uniform positive lower bounds for rate, amplitude, QSD, and time-zero TV error divided by the mixing ratio. General-chain bounds and the normalized-W1 sharpness estimate remain open. Run `./replays/check-s0580.sh` for the nine-module strict cold replay and axiom audit.
+The [exact two-state module](S0580-SCOPE.md) reuses S0001’s uniformization and matrix-exponential infrastructure. It proves the stochastic/stationary laws, exact killed and full transitions, stationary survival and both mean formulas, worst-state TV, logarithmic mixing time, QSD distance, and exact error data. It also proves uniform positive lower bounds for rate, amplitude, QSD, time-zero TV, and normalized-W1 error divided by the mixing ratio; `normalizedW1` is defined directly by the standard survival-integral formula and linked to the mean-normalized hitting law. Only the general-chain ranked scope remains open. Run `./replays/check-s0580.sh` for the nine-module strict cold replay and axiom audit.
 
 ## S0410: ternary pure-O interval counterexample (partial)
 

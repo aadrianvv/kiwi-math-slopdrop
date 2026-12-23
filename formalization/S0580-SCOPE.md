@@ -1,6 +1,6 @@
 # S0580 formalization scope
 
-Status: 🟡 verified exact two-state hitting/mixing family and sharpness data, not a closure of the complete ranked row.
+Status: 🟡 verified exact two-state hitting/mixing family and all five uniform sharpness lower bounds, not a closure of the general ranked row.
 
 ## Checked statements
 
@@ -21,6 +21,10 @@ The module proves:
 - Exact sharpness data: `exp (p*t) * stationarySurvival p t = 1-p`, quasi-stationary point mass at zero with TV distance `p`, rate/mean and amplitude absolute errors `p`, and `mixingRatio p b = p * log ((1-p)/b) / (1-p)`.
 - The combined `twoState_sharpness_data` theorem assembling these formulas.
 - Uniform sharpness lower bounds: `mixingRatio` is positive and at most `2*p*log(1/b)`, and every error `E = p` satisfies `(1/2)/log(1/b) ≤ E / mixingRatio p b`. `twoState_sharpness_lower_bounds` instantiates this for the rate/mean error, amplitude error, QSD TV error, and time-zero Kolmogorov error.
+- `normalizedSurvival p t = (1-p) * exp (-(1-p)*t)` is proved equal to `stationarySurvival p (stationaryMean p * t)` for `0 < p < 1` and `t ≥ 0`, so it is exactly the survival function of the hitting time normalized by its mean.
+- `normalizedW1 p` is defined directly by the standard nonnegative-scalar survival-integral formula `∫ t in Ioi 0, |normalizedSurvival p t - exp (-t)|`; no optimal-transport API or external premise is assumed. Its integrand is proved integrable.
+- On `0 ≤ t ≤ 1/4`, `normalizedSurvival_sub_exp_le` gives a uniform negative survival-difference bound using `Real.exp_le_two_add_div_two_sub`. Full-set integral monotonicity then proves `p * exp (-(1/4)) / 8 ≤ normalizedW1 p` and `(exp (-(1/4))/16) / log(1/b) ≤ normalizedW1 p / mixingRatio p b`.
+- `twoState_all_sharpness_lower_bounds` combines the rate/mean, amplitude, QSD, time-zero TV, and normalized-W1 lower bounds.
 
 ## Reproducible verification
 
@@ -31,8 +35,8 @@ lake build KiwiLean.S0580.TwoState
 ./replays/check-s0580.sh
 ```
 
-The replay checks nine source hashes, recompiles the eight local S0001 dependency modules and the S0580 module from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints twenty-eight new axiom reports.
+The replay checks nine source hashes, recompiles the eight local S0001 dependency modules and the S0580 module from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints thirty-five new axiom reports.
 
 ## Outstanding ranked scope
 
-The general finite irreducible-chain bounds, killed-semigroup resurrection contraction, general quasi-stationary fixed point, general rate and amplitude estimates, TV/W1 bounds, reversible estimates, and maximal correlation remain unformalized. For the two-state family, the exact formulas and the explicit uniform positive lower bounds for rate, amplitude, QSD, and time-zero TV error divided by the mixing ratio are proved. The normalized-W1 lower bound is not yet formalized; it needs a survival-integral Wasserstein development and additional integrability estimates, so no complete W1 sharpness claim is made.
+The general finite irreducible-chain bounds, killed-semigroup resurrection contraction, general quasi-stationary fixed point, general rate and amplitude estimates, TV/W1 bounds, reversible estimates, and maximal correlation remain unformalized. For the two-state family, all five explicit uniform positive lower bounds are proved, including normalized W1. The remaining ranked scope is the general finite irreducible-chain theory: killed-semigroup resurrection contraction, general quasi-stationary fixed points, general rate and amplitude estimates, TV/W1 bounds, reversible estimates, and maximal correlation.

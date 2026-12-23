@@ -28,3 +28,10 @@ import KiwiLean.S0580.TwoState
 #print axioms KiwiLean.S0580.error_div_mixingRatio_ge
 #print axioms KiwiLean.S0580.timeZeroError_eq
 #print axioms KiwiLean.S0580.twoState_sharpness_lower_bounds
+#print axioms KiwiLean.S0580.normalizedSurvival_eq
+#print axioms KiwiLean.S0580.normalizedSurvival_integrable
+#print axioms KiwiLean.S0580.normalizedW1_integrable
+#print axioms KiwiLean.S0580.normalizedSurvival_sub_exp_le
+#print axioms KiwiLean.S0580.normalizedW1_lower
+#print axioms KiwiLean.S0580.normalizedW1_div_mixingRatio_ge
+#print axioms KiwiLean.S0580.twoState_all_sharpness_lower_bounds

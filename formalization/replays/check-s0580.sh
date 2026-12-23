@@ -6,6 +6,7 @@ lake build Mathlib.Analysis.Matrix.Normed \
   Mathlib.Analysis.Normed.Module.FiniteDimension \
   Mathlib.Analysis.SpecialFunctions.ImproperIntegrals \
   Mathlib.Analysis.SpecialFunctions.Log.Basic \
+  Mathlib.Analysis.Complex.Exponential \
   Mathlib.Basic.NNReal.Defs
 cold=$(mktemp -d)
 trap 'rm -rf "$cold"' EXIT
