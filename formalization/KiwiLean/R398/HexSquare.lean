@@ -1,5 +1,6 @@
 import KiwiLean.R398.HexIncidence
-import KiwiLean.R398.RSWStripProbability
+import KiwiLean.R398.Dec23RectangleCylinders
+import KiwiLean.R398.Dec23CriticalColorReversal
 
 /-! Literal finite Hex dichotomy for the axis-coordinate square.
 One layer of artificial black or white terminals sits outside the

@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23EuclideanMaxRadius
 import KiwiLean.R404.TriangularShortcutPower
 import KiwiLean.R404.TriangularEuclideanArmConditioning
 
@@ -12,24 +13,6 @@ open Set Relation Function SimpleGraph MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal NNReal Classical BigOperators
 
 namespace KiwiLean.R404.Triangular
-
-theorem euclideanRadius_le_two_siteRadius (s : Site) :
-    euclideanRadius s ≤ 2*(siteRadius s:ℝ) := by
-  let a := (s.1 : ℝ)
-  let b := (s.2 : ℝ)
-  let m := (siteRadius s : ℝ)
-  have hc (z : ℤ) : (z.natAbs : ℝ) = |(z : ℝ)| := by
-    simpa only [Int.cast_natCast,Int.cast_abs] using congrArg (fun q : ℤ => (q:ℝ)) (Int.natCast_natAbs z)
-  have ha : |a| ≤ m := by rw [← hc]; dsimp [m,siteRadius]; exact_mod_cast (le_max_left s.1.natAbs s.2.natAbs)
-  have hb : |b| ≤ m := by rw [← hc]; dsimp [m,siteRadius]; exact_mod_cast (le_max_right s.1.natAbs s.2.natAbs)
-  have hm : 0 ≤ m := by positivity
-  have ha₂ := (sq_le_sq₀ (abs_nonneg a) hm).2 ha
-  have hb₂ := (sq_le_sq₀ (abs_nonneg b) hm).2 hb
-  rw [sq_abs] at ha₂ hb₂
-  have hab : a*b ≤ m*m := (le_abs_self _).trans (by rw [abs_mul]; exact mul_le_mul ha hb (abs_nonneg _) hm)
-  have he : euclideanRadius s ^ 2 = a^2+a*b+b^2 := euclideanRadius_sq s
-  exact (sq_le_sq₀ (show 0 ≤ euclideanRadius s from norm_nonneg _) (by positivity)).mp
-    (by nlinarith only [ha₂,hb₂,hab,he,sq_nonneg m])
 
 theorem scaledEquilateral_latticeDist_comparison {R : ℝ} (hR : 0 < R) (x y : Site) :
     (latticeDist x y : ℝ) ≤ 2*(R*dist (scaledEquilateral R x) (scaledEquilateral R y)) ∧

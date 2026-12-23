@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23ReflectedCircuits
 import KiwiLean.R404.TriangularShortcutGrid
 import KiwiLean.R404.TriangularAnnularTrialsHarris
 import KiwiLean.R404.TriangularMultipointCutoff
@@ -14,9 +15,6 @@ open Set Relation Function SimpleGraph MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal NNReal Classical BigOperators
 
 namespace KiwiLean.R404.Triangular
-
-def closedShortcutCircuit (c : Site) (t : ℕ) : Set Config :=
-  {ω | ∃ C : AnnularCandidate c t, ∀ z ∈ C.boundary, ω z = false}
 
 theorem measurableSet_closedShortcutCircuit (c : Site) (t : ℕ) :
     MeasurableSet (closedShortcutCircuit c t) := by

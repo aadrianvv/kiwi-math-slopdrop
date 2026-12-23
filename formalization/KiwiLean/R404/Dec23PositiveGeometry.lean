@@ -4,7 +4,7 @@ import KiwiLean.R404.TriangularCanonicalLocalInputs
 import KiwiLean.R404.TriangularCanonicalClosedSides
 import KiwiLean.R404.TriangularOrdinarySafeWindow
 import KiwiLean.R404.TriangularFixedCircuitStripRSW
-import KiwiLean.R404.TriangularRectangleCrossingNative
+import KiwiLean.R404.Dec23PerpendicularRecords
 import Mathlib.Tactic
 
 /-! Native §8–9 positive-record inputs from uniform two-color ordinary
@@ -61,7 +61,7 @@ theorem canonicalTests_of_uniform_strips {q b K M : ℝ} {lmin J : ℕ}
   intro a
   refine ⟨?_,?_⟩
   · intro k l hl
-    exact shieldConfinement_of_rectangle_intersection latticeRectangleCrossingsIntersect (by omega)
+    exact shieldConfinement_of_rectangle_intersection recordRectangleCrossingsIntersect (by omega)
   · intro l p hl hNear
     obtain ⟨m,hm,room,red,black⟩:=strips p hl hNear
     have hl80 : 80≤l := hlmin.trans hl
@@ -150,4 +150,5 @@ theorem positiveRecordInputs_of_two_color_arms {b K M : ℝ} (hb : 0<b) (hK : 0�
 #print axioms StripWindow.narrowClosed
 #print axioms canonicalTests_of_uniform_strips
 #print axioms positiveRecordInputs_of_two_color_arms
+end
 end KiwiLean.R404.Triangular

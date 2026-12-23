@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23ReflectedCircuits
 import KiwiLean.R404.TriangularArmGluing
 
 /-!
@@ -14,22 +15,6 @@ namespace KiwiLean.R404.Triangular.Pivotal
 open KiwiLean.R398 MeasureTheory ProbabilityTheory Set
 open scoped ENNReal
 noncomputable section
-
-theorem dual_dual (p : Icc (0:ℝ) 1) : unitInterval.symm (unitInterval.symm p) = p := by
-  apply Subtype.ext
-  change 1-(1-(p:ℝ)) = (p:ℝ)
-  ring
-
-theorem measurePreserving_flipColors (p : Icc (0:ℝ) 1) :
-    MeasurePreserving flipColors (siteLaw p) (siteLaw (unitInterval.symm p)) := by
-  refine ⟨measurable_flipColors,?_⟩
-  change (Measure.infinitePi (fun _ : Site => bernoulliMeasure true false p)).map
-    (fun ω x => !ω x) = _
-  rw [Measure.infinitePi_map_pi _ (fun _ => Measurable.of_discrete)]
-  change (Measure.infinitePi (fun _ : Site => (bernoulliMeasure true false p).map Bool.not)) =
-    Measure.infinitePi (fun _ : Site => bernoulliMeasure true false (unitInterval.symm p))
-  simp only [map_bernoulliMeasure,Bool.not_true,Bool.not_false]
-  simp only [bernoulliMeasure_def,dual_dual,add_comm]
 
 theorem four_flip {x : Site} {ω : Config} {k : ℕ} (h : FourBox (flipColors ω) x k) :
     FourBox ω x k := by

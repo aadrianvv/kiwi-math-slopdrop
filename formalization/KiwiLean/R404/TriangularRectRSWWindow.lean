@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23ReflectedCircuits
 
 import KiwiLean.R404.TriangularRectRSWMicro
 import KiwiLean.R404.TriangularRectRSWCircuits
@@ -20,27 +21,6 @@ noncomputable section
 
 def betweenCritical (p : Set.Icc (0:ℝ) 1) : Set ℝ :=
   Ioo (min (p:ℝ) (1/2)) (max (p:ℝ) (1/2))
-
-theorem closedCircuit_eq_pullback (c : Site) (t : ℕ) :
-    closedShortcutCircuit c t = R398.flipColors ⁻¹' openSurroundingCircuit c t := by
-  ext ω
-  constructor
-  · rintro ⟨C,hC⟩
-    exact ⟨C,fun x hx => by
-      change (!ω x)=true
-      rw [hC x hx]
-      rfl⟩
-  · rintro ⟨C,hC⟩
-    exact ⟨C,fun x hx => by
-      have h : (!ω x)=true := hC hx
-      simpa using h⟩
-
-theorem measureReal_closedCircuit (p : Set.Icc (0:ℝ) 1) (c : Site) (t : ℕ) :
-    (siteLaw p).real (closedShortcutCircuit c t) =
-      (siteLaw (unitInterval.symm p)).real (openSurroundingCircuit c t) := by
-  rw [closedCircuit_eq_pullback]
-  exact (measurePreserving_flipColors p).measureReal_preimage
-    (measurableSet_openSurroundingCircuit c t).nullMeasurableSet
 
 theorem exists_circuit_lower_of_armWindow {Λ K B A : ℝ} (Λ0 : 0≤Λ) (K1 : 1≤K)
     (B0 : 0<B) (_A0 : 0<A) :

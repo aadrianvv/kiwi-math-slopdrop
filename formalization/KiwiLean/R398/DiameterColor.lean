@@ -1,3 +1,4 @@
+import KiwiLean.R398.Dec23CriticalColorReversal
 import KiwiLean.R398.PolygonTransfer
 
 /-! The diameter law for the cluster of whichever color occurs at the
@@ -10,23 +11,6 @@ open Filter MeasureTheory ProbabilityTheory Set Real
 open KiwiLean.R404.Triangular
 open scoped ENNReal
 noncomputable section
-
-def flipColors (ω : Config) : Config := fun x => !ω x
-
-theorem measurable_flipColors : Measurable flipColors :=
-  measurable_pi_iff.mpr fun x => (Measurable.of_discrete (f := Bool.not)).comp (measurable_pi_apply x)
-
-theorem criticalLaw_map_flip : criticalLaw.map flipColors = criticalLaw := by
-  change (Measure.infinitePi (fun _ : Site => bernoulliMeasure true false critical)).map
-    (fun ω x => !ω x) = _
-  rw [Measure.infinitePi_map_pi _ (fun _ => Measurable.of_discrete)]
-  change (Measure.infinitePi (fun _ : Site => (bernoulliMeasure true false critical).map Bool.not)) =
-    Measure.infinitePi (fun _ : Site => bernoulliMeasure true false critical)
-  simp only [map_bernoulliMeasure,Bool.not_true,Bool.not_false]
-  have h : unitInterval.symm critical = critical := by
-    apply Subtype.ext
-    norm_num [critical,unitInterval.symm]
-  simp only [bernoulliMeasure_def,h,add_comm]
 
 def eitherColorDiameterEvent (r : ℝ) : Set Config :=
   diameterEvent r ∪ flipColors ⁻¹' diameterEvent r

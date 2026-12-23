@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23EuclideanMaxRadius
 import KiwiLean.R404.TriangularPivotalArmEvents
 import KiwiLean.R404.TriangularArmIndependence
 
@@ -14,37 +15,6 @@ namespace KiwiLean.R404.Triangular
 open Set Relation Function
 open scoped Classical
 noncomputable section
-
-theorem euclideanRadius_le_two_siteRadius (s : Site) :
-    euclideanRadius s≤2*(siteRadius s:ℝ) := by
-  let a : ℝ := s.1
-  let b : ℝ := s.2
-  let D : ℝ := siteRadius s
-  have nc (n : ℤ) : (n.natAbs:ℝ) = |(n:ℝ)| := by
-    simpa only [Int.cast_natCast,Int.cast_abs] using
-      congrArg (fun z : ℤ => (z:ℝ)) (Int.natCast_natAbs n)
-  have bd₀ : |a|≤D := by
-    change |(s.1:ℝ)| ≤ ((max s.1.natAbs s.2.natAbs : ℕ):ℝ)
-    rw [← nc]
-    exact_mod_cast (le_max_left s.1.natAbs s.2.natAbs)
-  have bd₁ : |b|≤D := by
-    change |(s.2:ℝ)| ≤ ((max s.1.natAbs s.2.natAbs : ℕ):ℝ)
-    rw [← nc]
-    exact_mod_cast (le_max_right s.1.natAbs s.2.natAbs)
-  have d0 : 0≤D := (abs_nonneg a).trans bd₀
-  have s₀ : a^2≤D^2 := by
-    rw [← sq_abs a]
-    exact pow_le_pow_left₀ (abs_nonneg a) bd₀ _
-  have s₁ : b^2≤D^2 := by
-    rw [← sq_abs b]
-    exact pow_le_pow_left₀ (abs_nonneg b) bd₁ _
-  have cross : a*b≤D*D := (le_abs_self _).trans (by
-    rw [abs_mul]
-    exact mul_le_mul bd₀ bd₁ (abs_nonneg _) d0)
-  apply (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp
-  have eq : euclideanRadius s^2 = a^2+a*b+b^2 := euclideanRadius_sq s
-  change euclideanRadius s^2≤(2*D)^2
-  nlinarith only [eq,s₀,s₁,cross,sq_nonneg D]
 
 theorem euclideanRadius_latticeDist_le (x y : Site) :
     euclideanRadius y≤euclideanRadius x+2*(latticeDist x y:ℝ) := by
