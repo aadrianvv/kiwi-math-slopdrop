@@ -840,9 +840,9 @@ The [complete finite-law development](R200-SCOPE.md) proves, for every `n ≥ 1`
 
 The [inner-product geometry lemmas](S0282-SCOPE.md) prove that a round sphere has no nonconstant three-term AP and derive the exact `2‖h‖² ≤ 4w` step bound for a three-term AP in a norm shell. The randomized construction, integer embedding, asymptotics, and weighted pair-mass limit remain open. Run `./replays/check-s0282.sh` for the strict cold replay and axiom audit.
 
-## S0512: fixed-prior coherent disagreement (partial dual algebra)
+## S0512: fixed-prior coherent disagreement (partial dual algebra and finite law)
 
-The [dual and optimizer identities](S0512-SCOPE.md) verify the feasibility denominator identity, the complete capped-case square formula, and equality of the dual bound with the three-pair disagreement probability. No general calibration or probability theorem is claimed yet. Run `./replays/check-s0512.sh` for the strict cold replay and axiom audit.
+The [dual identities and explicit finite law](S0512-SCOPE.md) verify the capped-case algebra and construct the eight-atom, three-forecast-pair law with nonnegative masses, total mass one, exact prior `p_l`, both forecast calibrations, disagreement probability `p_l/h`, and equality with the dual bound. The general calibrated inequality, all regimes and endpoints, mixing constructions, and exact fixed-prior supremum remain open. Run `./replays/check-s0512.sh` for the strict two-module cold replay and axiom audit.
 
 ## S0605: jointly ergodic planar matching obstruction (✅ full closure)
 

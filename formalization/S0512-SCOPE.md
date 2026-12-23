@@ -1,16 +1,24 @@
 # S0512 formalization scope
 
-Status: 🟡 verified dual algebra, not a closure of the complete ranked row.
+Status: 🟡 verified dual algebra and an explicit finite calibrated attaining law, not a closure of the complete ranked row.
 
 ## Checked statements
 
 `KiwiLean/S0512/Dual.lean` defines the manuscript’s high forecast `l+d`, denominator, dual coefficients, and three-pair prior. It proves:
 
-- `one_sub_dualC_mul_denom`: the exact denominator identity `(1-c)M = d(2l+d)` used to reduce feasibility to the quadratic condition.
-- `capped_dual_identity`: the complete capped-case dual expression equals `d(y-l)^2 / (M y (y+d))`, including every denominator and the final square numerator.
-- `pairPrior_dual_eq`: at the three-pair prior `p_l = 2lh/(l+h)`, the dual upper bound `a p_l + c(1-p_l)` is exactly `p_l/h`.
+- `one_sub_dualC_mul_denom`: `(1-c)M = d(2l+d)`.
+- `capped_dual_identity`: the complete capped-case expression equals `d(y-l)^2 / (M y (y+d))`.
+- `pairPrior_dual_eq`: at `p_l = 2lh/(l+h)`, the dual upper bound is exactly `p_l/h`.
 
-These are algebraic supporting lemmas only. No random variable, calibration hypothesis, expectation, probability bound, or attaining probability space has yet been formalized.
+`KiwiLean/S0512/FiniteLaw.lean` constructs the actual finite law on three forecast pairs `(l,h)`, `(h,l)`, `(l,l)` and two outcome values, hence eight atoms. Its masses are:
+
+- `p_l/2` for outcome `B=1` at each off-diagonal pair;
+- `(p_l/(2h))(1-h)` for outcome `B=0` at each off-diagonal pair;
+- zero for `B=1` at `(l,l)` and `1-p_l/h` for `B=0` at `(l,l)`.
+
+Under the stated positivity and denominator hypotheses, the module proves every mass is nonnegative, the total mass is one, and the `B=1` mass is exactly `p_l`. `calibrated_forecastX` and `calibrated_forecastY` prove the calibration equation at every real forecast value in the product form `E[B·1_{X=x}] = xP(X=x)`, and similarly for `Y`; no division by a zero-probability conditioning event is hidden. `disagreementMass_eq` proves the disagreement probability is `p_l/h` when `d>0`.
+
+`finite_law_dual_eq` identifies this disagreement probability with the dual upper bound, and `finite_law_spec` packages nonnegativity, total mass, prior, both calibrations, disagreement, and dual equality into one checked theorem.
 
 ## Reproducible verification
 
@@ -20,8 +28,8 @@ From `formalization` run:
 ./replays/check-s0512.sh
 ```
 
-The script checks the source hash, compiles from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints all three axiom reports.
+The script builds the pinned dependencies, checks source hashes, compiles `Dual.lean` and `FiniteLaw.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints thirteen axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The general calibrated dual pointwise inequality and its expectation argument, all nonlinear/affine/flat regimes and endpoints, the finite attaining laws, both directions of every formula, and the exact fixed-prior supremum remain unformalized. The endpoint cases `d=1/2` and `d=1` and the claimed finite three-pair attaining distribution are outside the current checked scope.
+The general calibrated dual pointwise inequality and its expectation argument, all nonlinear/affine/flat regimes and endpoints, mixing constructions for the flat and affine portions, both directions of every fixed-prior formula, and the exact supremum `F_d(p)` remain unformalized. The finite law is an attaining construction for the three-pair nonlinear case, not a proof of the complete ranked theorem.

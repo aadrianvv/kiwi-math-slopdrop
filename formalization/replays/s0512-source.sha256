@@ -1,1 +1,4 @@
+102e38c9df023ccf6faeb1d6c035741a1f1f03fb6c18b16f537be6ef3bcd21e7  checks/S0512Audit.lean
 d8d90a60ad8a50550b189ae40e96a3bb70ebe4c8dfb4353947b9adba0cfa827c  KiwiLean/S0512/Dual.lean
+cf6c7d91ba71ce67c7dccdeb31b466cb75ce5abad27b968f1fe700e98d2369a9  KiwiLean/S0512/FiniteLaw.lean
+6bafe10a0b7f1193235f5bc34ab8311466883bc711f8c664ad5015dfc956052e  replays/check-s0512.sh
