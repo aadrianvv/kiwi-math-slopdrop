@@ -1212,6 +1212,27 @@
       "object_sha256": "6e0a5f3b27227051291819d99e002561ad7485706263389df78657fb3f56c4b5",
       "log_sha256": "1a507a13b867172adf0b0b2fb56b1f81ea95cccf0d70733544329c95bc30b60a",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.terminal_header_words' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.terminal_grid_width' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOriginalLane",
+      "source_sha256": "78f7ea8ce350267a327dd0a57268b4e4c7a95ffefe69b38b7b15447ae71b997a",
+      "object_sha256": "a9ae8be5600ada2c86491ad3980dd51fd9cf684e4e3b5f62b1ddc74f9b36ca2a",
+      "log_sha256": "3c1d20f26d37fcd9fab138edd762273862243e405fd1811a2a16ee4c2dc3a78b",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalLaneReads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataTerminalInventory",
+      "source_sha256": "db8eaeb2916e4b9239b912056c1f92bf4629efe37586202ac4998e2dda14f391",
+      "object_sha256": "3a1b0fa98749a0ea8aaa67a27737d92fb5a8c0bdbc3744681b939feb5b62cc69",
+      "log_sha256": "08d0559145049a38ae51d15936af46ddb212eb34d5cb067d8e75c39a41b59f21",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.setup_slot_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.setup_dictionary_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.setup_geometry_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.grid_register_fees' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataTerminalAllowance",
+      "source_sha256": "5f498ddcb5ed1589b01bf52dc5e1e185c3ffe94ba4c54cb5da914cfa556a47b4",
+      "object_sha256": "1bf11c2c414201703085bc4603e54acd19cddd5002d4bd4047ae0c2d7d6ff708",
+      "log_sha256": "cb4acb03c6b03f59150fdc783e99217a3e19a37d6804e18dcdc47c37f0ad6e40",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.terminalStatic_grows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.all_static_terminal_receipts' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
