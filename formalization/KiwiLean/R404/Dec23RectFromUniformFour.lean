@@ -55,12 +55,13 @@ private theorem rectangle_of_four_and_half {p:Icc (0:ℝ) 1} {r M D K:ℝ} (env:
 
 /-- Full-reference-scale actual rectangle arms, uniformly for *every*
 near-critical p, not merely strictly between critical and one chosen p. -/
-theorem uniform_full_rect_arms {c η Λ K:ℝ} (hc:0<c) (hη:0<η) (disk:DiskPrefactor c η)
+theorem uniform_full_rect_arms_from_limit {c Λ K:ℝ} (hc:0<c) (lim:Tendsto (fun r:ℝ=>r^armExponent*diskProb r) atTop (𝓝 c))
+    (envelope:∃M D:ℝ,Pivotal.CriticalEnvelope M D)
     (Λ0:0≤Λ) (K1:1≤K) (raw:UniformFourBoxWindow Λ K):
     ∃A:ℝ,1≤A ∧ ∀ᶠ R:ℝ in atTop, ∀p:Icc (0:ℝ) 1, |(p:ℝ)-(critical:ℝ)|≤Λ*R^(-(3/4:ℝ)) →
       RectArmPower p ⌊R⌋₊ A:=by
-  obtain ⟨a,q,k,U,G⟩:=joint_geometry_from_uniform_four_boxes hc hη disk Λ0 K1 (show (0:ℝ)<1 by norm_num) raw
-  obtain ⟨M,D,env⟩:=criticalEnvelope_of_disk hc hη disk
+  obtain ⟨a,q,k,U,G⟩:=joint_geometry_from_disk_limit_and_four hc lim envelope Λ0 K1 (show (0:ℝ)<1 by norm_num) raw
+  obtain ⟨M,D,env⟩:=envelope
   let M':=max M (max ((4:ℝ)^armExponent) (U*(4:ℝ)^armExponent))
   have Mle:M≤M':=le_max_left _ _
   have E:CriticalEnvelope M' D:=⟨env.big.trans Mle,env.pos,fun x xp=>(env.prior x xp).trans Mle,env.cost⟩
@@ -76,10 +77,17 @@ theorem uniform_full_rect_arms {c η Λ K:ℝ} (hc:0<c) (hη:0<η) (disk:DiskPre
 /-- The nonzero-density/positive-record conclusion of §8-9 is now reduced
 to the same four-arm estimate as the Fourier control. No cluster-mass or
 positive-atom input is assumed. -/
-theorem positive_records_from_uniform_four_boxes {c η K:ℝ} (hc:0<c) (hη:0<η) (disk:DiskPrefactor c η)
+theorem uniform_full_rect_arms {c η Λ K:ℝ} (hc:0<c) (hη:0<η) (disk:DiskPrefactor c η)
+    (Λ0:0≤Λ) (K1:1≤K) (raw:UniformFourBoxWindow Λ K):
+    ∃A:ℝ,1≤A ∧ ∀ᶠ R:ℝ in atTop, ∀p:Icc (0:ℝ) 1, |(p:ℝ)-(critical:ℝ)|≤Λ*R^(-(3/4:ℝ)) →
+      RectArmPower p ⌊R⌋₊ A:=
+  uniform_full_rect_arms_from_limit hc (disk.limit hη) (criticalEnvelope_of_disk hc hη disk) Λ0 K1 raw
+
+theorem positive_records_from_limit_and_four {c K:ℝ} (hc:0<c) (lim:Tendsto (fun r:ℝ=>r^armExponent*diskProb r) atTop (𝓝 c))
+    (envelope:∃M D:ℝ,Pivotal.CriticalEnvelope M D)
     (K1:1≤K) (raw:UniformFourBoxWindow 1 K):PositiveRecordInputs:=by
-  obtain ⟨a,q,k,U,G⟩:=joint_geometry_from_uniform_four_boxes hc hη disk (show (0:ℝ)≤1 by norm_num) K1 (show (0:ℝ)<3 by norm_num) raw
-  obtain ⟨M,M1,rect⟩:=uniform_full_rect_arms hc hη disk (by norm_num) K1 raw
+  obtain ⟨a,q,k,U,G⟩:=joint_geometry_from_disk_limit_and_four hc lim envelope (show (0:ℝ)≤1 by norm_num) K1 (show (0:ℝ)<3 by norm_num) raw
+  obtain ⟨M,M1,rect⟩:=uniform_full_rect_arms_from_limit hc lim envelope (by norm_num) K1 raw
   obtain ⟨R₀,H⟩:=eventually_atTop.mp (G.laws.and rect)
   let l₀:=max 1 ⌈R₀⌉₊
   have lf {l:ℕ} (hl:l₀≤l): R₀≤(l:ℝ):=(Nat.le_ceil _).trans (by exact_mod_cast ((le_max_right 1 ⌈R₀⌉₊).trans hl))
@@ -103,6 +111,10 @@ theorem positive_records_from_uniform_four_boxes {c η K:ℝ} (hc:0<c) (hη:0<η
     exact (((H l (lf hl)).1 p (close hl h)).2.2 z L hp (by exact_mod_cast bound)).2
   · intro l p hl h z L hp bound
     exact (((H l (lf hl)).1 p (close hl h)).2.2 z L hp (by exact_mod_cast bound)).1
+
+theorem positive_records_from_uniform_four_boxes {c η K:ℝ} (hc:0<c) (hη:0<η) (disk:DiskPrefactor c η)
+    (K1:1≤K) (raw:UniformFourBoxWindow 1 K):PositiveRecordInputs:=
+  positive_records_from_limit_and_four hc (disk.limit hη) (criticalEnvelope_of_disk hc hη disk) K1 raw
 
 #print axioms uniform_full_rect_arms
 #print axioms positive_records_from_uniform_four_boxes

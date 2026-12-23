@@ -1,3 +1,4 @@
+import KiwiLean.R398.ArmDomain
 import KiwiLean.R404.TriangularDyadicDecomposition
 import KiwiLean.R404.GridDifferences
 
@@ -6,6 +7,7 @@ This declaration imports neither the continuum scaling law nor its proof. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular
 open Real Set Filter MeasureTheory
+open KiwiLean.R398.Arm
 open scoped ENNReal Topology
 
 def UniformLocalUpper (Λ:ℝ) (j:ℕ) (u:ℝ):Prop:=

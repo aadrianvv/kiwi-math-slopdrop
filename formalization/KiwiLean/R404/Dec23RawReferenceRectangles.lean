@@ -46,9 +46,10 @@ theorem JointFisherGeometry.all_reference_arms {a q k U:ℝ} (G:JointFisherGeome
     rw [Real.rpow_neg lpos.le,←div_eq_mul_inv,one_le_div (Real.rpow_pos_of_pos lpos _)]
     exact bound
 
-theorem reference_rectangles_of_four_and_crossings {c η K:ℝ} (hc:0<c) (hη:0<η) (disk:DiskPrefactor c η)
+theorem reference_rectangles_from_limit_and_crossings {c K:ℝ} (hc:0<c) (lim:Tendsto (fun r:ℝ=>r^armExponent*diskProb r) atTop (𝓝 c))
+    (envelope:∃M D:ℝ,Pivotal.CriticalEnvelope M D)
     (K1:1≤K) (raw:UniformFourBoxWindow 1 K) (tails:OffCriticalCrossingDecay):ReferenceRectangleInputs:=by
-  obtain ⟨a,q,k,U,G⟩:=joint_geometry_from_uniform_four_boxes hc hη disk (show (0:ℝ)≤1 by norm_num) K1 (show (0:ℝ)<1 by norm_num) raw
+  obtain ⟨a,q,k,U,G⟩:=joint_geometry_from_disk_limit_and_four hc lim envelope (show (0:ℝ)≤1 by norm_num) K1 (show (0:ℝ)<1 by norm_num) raw
   obtain ⟨A,A0,arms⟩:=G.all_reference_arms
   obtain ⟨B,h,B0,hp,decay⟩:=tails
   refine ⟨A,B,h,A0,B0,hp,?_⟩
@@ -56,6 +57,10 @@ theorem reference_rectangles_of_four_and_crossings {c η K:ℝ} (hc:0<c) (hη:0<
   rcases decay p pc with left|right
   · exact Or.inl ⟨fun L pos bound=>arms p L pos (Or.inr bound),left⟩
   exact Or.inr ⟨fun L pos bound=>arms p L pos (Or.inr bound),right⟩
+
+theorem reference_rectangles_of_four_and_crossings {c η K:ℝ} (hc:0<c) (hη:0<η) (disk:DiskPrefactor c η)
+    (K1:1≤K) (raw:UniformFourBoxWindow 1 K) (tails:OffCriticalCrossingDecay):ReferenceRectangleInputs:=
+  reference_rectangles_from_limit_and_crossings hc (disk.limit hη) (criticalEnvelope_of_disk hc hη disk) K1 raw tails
 
 #print axioms JointFisherGeometry.all_reference_arms
 #print axioms reference_rectangles_of_four_and_crossings

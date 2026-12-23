@@ -19,7 +19,8 @@ theorem critical_tail_amplitude_iff_one_band {c cV:ℝ} (hc:0<c)
   obtain ⟨B,_,bound⟩:=critical_finite_tail_upper_from_disk hc disk
   have bb:∀ᶠ n:ℕ in atTop,|(n:ℝ)^(5/91:ℝ)*finiteClusterVolumeTail critical n|≤B:=by
     filter_upwards [bound,eventually_gt_atTop (0:ℕ)] with n hn np
-    rw [abs_of_nonneg (mul_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _) measureReal_nonneg)]
+    have pos:0≤finiteClusterVolumeTail critical n:=measureReal_nonneg
+    rw [abs_of_nonneg (mul_nonneg (Real.rpow_nonneg (Nat.cast_nonneg n) _) pos)]
     rw [Real.rpow_neg (Nat.cast_nonneg _),←div_eq_mul_inv,le_div_iff₀ (Real.rpow_pos_of_pos (Nat.cast_pos.mpr np) _)] at hn
     exact (mul_comm _ _).trans_le hn
   simpa only [finite_tail_dyadic_band] using power_tail_limit_iff_dyadic_band (finiteClusterVolumeTail critical) (l:=cV) (by norm_num:(0:ℝ)<5/91) bb

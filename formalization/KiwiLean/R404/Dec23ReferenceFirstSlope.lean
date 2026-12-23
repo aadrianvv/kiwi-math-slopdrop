@@ -7,6 +7,7 @@ the unit-aperture Fisher bound. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.RecordCross
 open Set Filter Real MeasureTheory
+open KiwiLean.R398.Arm
 open scoped ENNReal Topology
 
 theorem reference_slope_of_first (upper:UniformLocalUpper 1 1 1):
@@ -22,7 +23,7 @@ theorem reference_slope_of_first (upper:UniformLocalUpper 1 1 1):
   intro p pc k scale
   let T:=referenceRadius p
   have tp:0<T:=zero_lt_one.trans_le (referenceRadius_ge_one p pc)
-  have f:=diff 1 (fullVolumeMass p) k
+  let f:=diff 1 (fullVolumeMass p) k
   have cov:T^e*|f|≤D:=by
     by_cases big:J≤T
     · have near:|(p:ℝ)-(critical:ℝ)|≤1*T^(-(3/4:ℝ)):=by

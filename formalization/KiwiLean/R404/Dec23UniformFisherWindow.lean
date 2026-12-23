@@ -31,16 +31,17 @@ structure JointFisherGeometry (Λ b a q k U : ℝ) : Prop where
 
 /-- Only one prefactor (native R398), plus a single genuine sharp
 near-critical four-arm estimate. No endpoint or triple bound is assumed. -/
-theorem joint_geometry_from_uniform_four_boxes {c η Λ K b:ℝ} (hc:0<c) (hη:0<η) (disk:DiskPrefactor c η)
+theorem joint_geometry_from_disk_limit_and_four {c Λ K b:ℝ} (hc:0<c) (lim:Tendsto (fun r:ℝ=>r^armExponent*diskProb r) atTop (𝓝 c))
+    (envelope:∃M D:ℝ,Pivotal.CriticalEnvelope M D)
     (Λ0:0≤Λ) (K1:1≤K) (bp:0<b) (input:UniformFourBoxWindow Λ K):
     ∃a q k U:ℝ,JointFisherGeometry Λ b a q k U := by
-  obtain ⟨M,D,env⟩:=criticalEnvelope_of_disk hc hη disk
+  obtain ⟨M,D,env⟩:=envelope
   let V:=tripleCoeff M D K
   let B:=pivotalSumConstant (completeCoeff M D V)
   have V1:1≤V:=K1.trans (tripleCoeff_ge K1 M D)
   have B0:0≤B:=pivotalSumConstant_nonneg ((zero_le_one.trans V1).trans (completeCoeff_ge _ _ _))
   obtain ⟨v,vp,v1,pay⟩:=finite_radius_budget B0 Λ0 (show (0:ℝ)<1 by norm_num) (lt_min zero_lt_one (show 0<c/4 by positivity))
-  obtain ⟨d,k,U,d2,kp,Up,arms⟩:=near_box_arms_all_integer_scales hc (disk.limit hη) env K1
+  obtain ⟨d,k,U,d2,kp,Up,arms⟩:=near_box_arms_all_integer_scales hc lim env K1
   have dp:0<d:=by linarith
   let δ:=v/d
   have δp:0<δ:=div_pos vp dp
@@ -84,6 +85,11 @@ theorem joint_geometry_from_uniform_four_boxes {c η Λ K b:ℝ} (hc:0<c) (hη:0
   intro z L hL h
   rw [fullPlaneArm_measureReal_eq_origin]
   exact full L hL h
+
+theorem joint_geometry_from_uniform_four_boxes {c η Λ K b:ℝ} (hc:0<c) (hη:0<η) (disk:DiskPrefactor c η)
+    (Λ0:0≤Λ) (K1:1≤K) (bp:0<b) (input:UniformFourBoxWindow Λ K):
+    ∃a q k U:ℝ,JointFisherGeometry Λ b a q k U:=
+  joint_geometry_from_disk_limit_and_four hc (disk.limit hη) (criticalEnvelope_of_disk hc hη disk) Λ0 K1 bp input
 
 #print axioms joint_geometry_from_uniform_four_boxes
 end KiwiLean.R404.Triangular

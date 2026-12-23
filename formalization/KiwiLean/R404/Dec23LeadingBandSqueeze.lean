@@ -9,6 +9,7 @@ at infinity, even above criticality. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.RecordCross
 open Set Filter Finset Real MeasureTheory
+open KiwiLean.R398.Arm
 open scoped ENNReal Topology Classical BigOperators
 
 /-- Captures literal lattice scale x via the growing size n. -/
@@ -28,7 +29,8 @@ theorem leading_band_linear_error (q:ℕ→ℝ) {M C B:ℝ} (mp:0<M) (B0:0≤B)
     obtain kk:=mem_range.mp hk
     have H:=scaled_grid_lipschitz mp 0 n (i+k) q (fun j _=>der _ (Nat.le_add_right n j))
     rw [←Nat.add_assoc] at H
-    exact H.trans (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (by exact_mod_cast (show i+k≤i+len by omega)) B0) mp.le)
+    have ik : i+k ≤ i+len := Nat.add_le_add_left kk.le i
+    exact H.trans (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr ik) B0) mp.le)
   have eq:(∑k∈range len,f (n+i+k))/(len:ℝ)-f n = (∑k∈range len,(f (n+i+k)-f n))/(len:ℝ):=by
     rw [sum_sub_distrib];simp only [sum_const,card_range,nsmul_eq_mul];field_simp [lp.ne']
   change |(∑k∈range len,f (n+i+k))/(len:ℝ)-f n|≤E
@@ -70,7 +72,7 @@ theorem leading_band_error_uniform {Λ:ℝ} (upper:UniformLocalUpper Λ 1 1):
     rw [scaled,abs_mul,abs_of_nonneg (mul_nonneg (Real.rpow_nonneg nn.le _) (sq_nonneg _))]
     exact e1 ▸ H k nk
   have G:=leading_band_linear_error q nn hB n i len lp der
-  have eq (k:ℕ):scaled (n:ℝ) z 0 q k=(n:ℝ)^(96/91:ℝ)*q k:=by simp only [scaled,pow_one,e0,diff]
+  have eq (k:ℕ):scaled (n:ℝ) z 0 q k=(n:ℝ)^(96/91:ℝ)*q k:=by simp only [scaled,Nat.zero_add,pow_one,e0,diff]
   simpa only [leadingBand,leadingAtom,eq,exact_cardinal_interval_sum,q,mul_sum] using G
 
 #print axioms leading_band_linear_error

@@ -24,6 +24,7 @@ theorem leading_atom_from_slope_tail (p:Icc (0:ℝ) 1) {n k:ℕ}
          _ ≤ 2*(D*P/M^2)*(C*P*(M/(n:ℝ))^(2*k)):=mul_le_mul_of_nonneg_left tail (by positivity)
          _ = _:=by dsimp only [W];rw [e];ring
   have cap:2*D*C≤(1+2*D*C)^2:=by nlinarith only [sq_nonneg (2*D*C),DC]
+  rw [mul_assoc (1+2*D*C)]
   change fullVolumeMass p n≤(1+2*D*C)*W
   apply (sq_le_sq₀ measureReal_nonneg (mul_nonneg (by linarith only [DC]) W0)).mp
   rw [mul_pow]

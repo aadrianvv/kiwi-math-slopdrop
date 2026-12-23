@@ -10,6 +10,7 @@ and no profile/point-mass limit are postulated. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.RecordCross
 open Set Filter Real MeasureTheory
+open KiwiLean.R398.Arm
 open scoped ENNReal Topology
 
 theorem leading_cluster_number_eq {n:ℕ} (np:0<n) (p:Icc (0:ℝ) 1):
@@ -18,16 +19,19 @@ theorem leading_cluster_number_eq {n:ℕ} (np:0<n) (p:Icc (0:ℝ) 1):
   have ex:(n:ℝ)^(96/91:ℝ)*(n:ℝ)=(n:ℝ)^(187/91:ℝ):=by rw [←Real.rpow_add_one nr.ne'];norm_num
   rw [←ex,leadingAtom];field_simp [nr.ne']
 
-theorem leading_ranked_of_physical_bands
-    (upper:∀Λ:ℝ,0≤Λ→UniformLocalUpper Λ 1 1)
-    (bands:∀x:ℝ,∀h:ℕ,0<h→Nonempty (MesoscopicMassLaw x h))
-    (records:PositiveRecordInputs) (exterior:LeadingExteriorPowers) :
+def LeadingRankedConclusion:Prop:=
     ∃F:ℝ→ℝ,∃cV:ℝ, Continuous F ∧ (∀x,0<F x) ∧ 0<cV ∧ F 0=(5/91:ℝ)*cV ∧
     Tendsto (fun n:ℕ=>(n:ℝ)^(5/91:ℝ)*finiteClusterVolumeTail critical n) atTop (𝓝 cV) ∧
     (∀I:Set ℝ,IsCompact I→∀ε:ℝ,0<ε→∀ᶠ n:ℕ in atTop,∀p:Icc (0:ℝ) 1,leadingArgument n p∈I→
       |(n:ℝ)^(187/91:ℝ)*(fullVolumeMass p n/(n:ℝ))/F (leadingArgument n p)-1|≤ε) ∧
     (∀H:ℝ,0≤H→∀ε:ℝ,0<ε→∀ᶠ n:ℕ in atTop,∀p:Icc (0:ℝ) 1,
-      (1+|leadingArgument n p|)^H*|(n:ℝ)^(187/91:ℝ)*(fullVolumeMass p n/(n:ℝ))-F (leadingArgument n p)|≤ε):=by
+      (1+|leadingArgument n p|)^H*|(n:ℝ)^(187/91:ℝ)*(fullVolumeMass p n/(n:ℝ))-F (leadingArgument n p)|≤ε)
+
+theorem leading_ranked_of_physical_bands
+    (upper:∀Λ:ℝ,0≤Λ→UniformLocalUpper Λ 1 1)
+    (bands:∀x:ℝ,∀h:ℕ,0<h→Nonempty (MesoscopicMassLaw x h))
+    (records:PositiveRecordInputs) (exterior:LeadingExteriorPowers) :
+    LeadingRankedConclusion:=by
   obtain ⟨F,Fc,_,paths,comp⟩:=compact_leading_of_ordinary_band_laws upper bands
   have pos (x):0<F x:=by
     obtain ⟨b,bp,lo⟩:=leadingAtom_floor_of_actual_record_products records x
