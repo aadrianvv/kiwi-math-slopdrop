@@ -37,7 +37,7 @@ theorem stored_clock_reads (p:Placement H b) (scr:b.Script) (o:X) (hx:∀x,x∈x
   · unfold runExtra
     simp only [Fin.cast_refl,(w.storedAddress_spec b.standardPrint hx L E k _).1,C j,C i];rfl
 theorem stored_strip_read (p:Placement H b) (scr:b.Script) (o:X) (hx:∀x,x∈xs) (L:List w.Column)
-    (E:L=w.metadataAlphabet b.standardPrint hx) (k:ℕ) (j:Fin(levelCount (b:=b) (X:=X)+1))
+    (E:L=w.metadataAlphabet b.standardPrint hx) (k:ℕ) (j:Fin (levelCount (b:=b) (X:=X)+1))
     (e:b.Cells) (a:RulerIndex (b.Points (X:=X)) w.Label (b.rowSteps g c D w.tag e)) :
     (w.storedStrip b.standardPrint hx L E k j e a).1=(w.toCode p scr o hx).scales.columns j e a :=
   (w.storedAddress_spec b.standardPrint hx L E k _).1

@@ -24,7 +24,9 @@ theorem hostQuery_read [Fintype A] [DecidableEq A] (f:A→B) (a:A) :
   pegRead_on none (fun k=>some (f k)) _ a (Finset.mem_toList.mpr (Finset.mem_univ _))
 theorem hostQuery_cost [Fintype A] [DecidableEq A] (f:A→B) (a:A) :
     (hostQuery (hostRows f) a).2≤3*Fintype.card A+1 := by
-  simpa only [hostRows,List.length_map,Finset.length_toList,Finset.card_univ] using pegRead_work none a (hostRows f)
+  change (pegRead none a (hostRows f)).2≤_
+  have L:(hostRows f).length=Fintype.card A:=by simp only [hostRows,List.length_map,Finset.length_toList,Finset.card_univ]
+  exact (pegRead_work none a (hostRows f)).trans (by rw [L])
 end KiwiLean.R412.Routing.Diagram.Search.StaticMeter
 namespace KiwiLean.R412.Routing.Diagram.Search.Placement
 open StaticMeter
@@ -89,6 +91,7 @@ theorem socketDeck_budget (hp:placementBook H b=some p) (e:b.Cells) (n:b.Nodes) 
   have M:Fintype.card b.Cells*Fintype.card b.Nodes≤c^2:=by rw [pow_two];exact Nat.mul_le_mul be bn
   dsimp only [socketDeck]
   change _≤(3*c^2+1)+8*(3*c+1)
+  dsimp only [s,d] at A C F G
   omega
 #print axioms socketDeck_read
 #print axioms socketDeck_budget
@@ -120,7 +123,8 @@ theorem storedForm_spec (p:PanelForms.Script B E v e l cap) (u:ℕ) (j:Fin p.1.v
     (storedForm (panelTable p) u j).2≤(3*cap+1)*(u+1)+4 := by
   let f:=fun j:Fin p.1.val=>some ((p.2 j).1,sealForm (p.2 j).2)
   have PE: (pegRead none j (panelTable p)).2≤3*p.1.val+1 :=by
-    simpa only [Fintype.card_fin] using rows1_cost f none j
+    change (pegRead none j (rows1 f)).2≤_
+    exact (rows1_cost f none j).trans (by rw [Fintype.card_fin])
   have C:p.1.val≤cap:=Nat.le_of_lt_succ p.1.isLt
   have K:(pegRead none j (panelTable p)).2≤3*cap+1:=PE.trans (Nat.add_le_add_right (Nat.mul_le_mul_left 3 C) _)
   exact ⟨rows1_read f none j,Nat.add_le_add_right (Nat.mul_le_mul_right _ K) 4⟩
@@ -210,11 +214,11 @@ theorem fieldReads (k:ℕ) (e:b.Cells) (v:p.Y) (f:p.split.Gap) (x:b.Points (X:=X
     (p.printedEnds (X:=X) p.socketDeck k f).1=some (p.srcSocket f,p.dstSocket f) := by
   cases x <;>simp only [printedPort,printedCovered,printedPiece,printedVertex,printedEnds,socketDeck,
     hostQuery_read,Option.getD_some,Option.map_some,Sum.elim_inl,Sum.elim_inr]
-  all_goals exact ⟨rfl,rfl,rfl,rfl,rfl⟩
+  all_goals exact ⟨trivial,trivial,trivial,rfl,rfl⟩
 end
 end KiwiLean.R412.Routing.Diagram.Search.Placement
 namespace KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow
-open Adaptive StaticMeter Markers Spread Stretch.Cone.Run BitWork
+open Adaptive StaticMeter Markers Spread Stretch.Cone.Run BitWork Perturbation.Exact
 open scoped Classical
 noncomputable section
 variable {V E X:Type} [Fintype V] [Fintype E] [Fintype X] [DecidableEq X] {H:Diagram V E}
@@ -228,6 +232,7 @@ theorem blueprint_host (p:Placement H b) (scr:b.Script) [Nonempty b.Cells] (o:X)
     (p.printedVertex (X:=X) p.socketDeck k v).1=some (C.vertex v) ∧
     (p.printedEnds (X:=X) p.socketDeck k f).1=some (C.print.src f,C.print.dst f) :=
   p.fieldReads k e v f x
+omit [Fintype V] [Fintype E] in
 theorem blueprint_dynamic_free (p:Placement H b) (scr:b.Script) [Nonempty b.Cells]
     (o:X) (hx:∀x,x∈xs) (k:ℕ) (tag:b.Points (X:=X)→b.Palette×ℕ) (T:∀z,(tag z).1=w.tag z)
     (src:ForestRead.Store (b.Points (X:=X))) (S:src=(rowBank (b:=b) (c:=c) (g:=g) (xs:=xs) o).source.1)

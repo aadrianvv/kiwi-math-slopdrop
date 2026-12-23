@@ -1,0 +1,65 @@
+import KiwiLean.R412.SearchMetadataPayload
+/-! Bind an actual metered width input and erase the dependent source
+witnesses from the emitted record. The final package contains no input
+graph `G`, truth oracle, or successful embedding. Its two underlying
+finite key *types* only track static Lean indexing of stored names. -/
+set_option autoImplicit false
+set_option synthInstance.maxSize 8192
+set_option maxHeartbeats 650000
+noncomputable section
+namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter
+open Adaptive Markers Stretch.Cone.Run Stretch Spread BitWork ForestMeter
+variable {h n k:ℕ} {V E:Type} [Fintype V] [Fintype E] (H:Diagram V E)
+structure PageMeta (z:SerialCell h (Fin n)) (scr:z.2.key.Script) where
+  I : Type
+  C : Type
+  tile:HostTile H (⟨z.2.key,scr⟩:ShelfKey h)
+  img:Snapshot z.2.key I C tile.place scr n
+  head:Headers
+namespace PriceCase
+variable (a:PriceCase h k) (scr:a.z.2.key.Script)
+def payloadAtWidth (width:ℕ) (eq:width=a.d) : Option (a.Payload H scr)×ℕ :=
+  let cap: a.w.GroundCaps a.q width:=eq.symm ▸ a.caps
+  let cache:=a.w.groundCache a.q width cap
+  let obs:=fetchTile H (⟨a.z.2.key,scr⟩:ShelfKey h) (Fintype.card (ShelfKey h)+width+3)
+  match obs.1 with
+  | none=>(none,obs.2+3)
+  | some t=>
+    let core:=snapshot a.rows a.o a.z a.w a.t a.base a.colour width cap t.place scr a.hits
+    let hd:=readHeaders h a.z.2.key.level.val a.z.1.val cache.points.1 cache.labels.1
+    let img:Snapshot a.z.2.key a.w.Label a.w.Column t.place scr a.n:=
+      {core.1 with panel:=t.forms,sockets:=t.sockets,rulers:=t.rules}
+    (some ⟨t,img,hd.1⟩,obs.2+(core.2+hd.2+6)+5)
+theorem payloadAtWidth_eq (width:ℕ) (eq:width=a.d):
+    a.payloadAtWidth H scr width eq=a.payloadFor H scr := by subst width;rfl
+variable (host:(∃p,placementBook H a.z.2.key=some p) ∧ Nonempty a.z.2.key.Cells)
+    (width:ℕ) (eq:width=a.d)
+include host in
+theorem payloadAtWidth_some : (a.payloadAtWidth H scr width eq).1.isSome := by
+  obtain ⟨p,hp⟩:=host.1
+  obtain ⟨v,hv,_,_,_⟩:=a.payloadFor_present H scr p hp
+  rw [a.payloadAtWidth_eq H scr width eq,hv];rfl
+def put : PageMeta H a.z scr×ℕ :=
+  let q:=a.payloadAtWidth H scr width eq
+  let v:=q.1.get (a.payloadAtWidth_some H scr host width eq)
+  (⟨a.w.Label,a.w.Column,v.tile,v.img,v.head⟩,q.2+3)
+theorem put_fee : (a.put H scr host width eq).2≤a.payloadAllowance+3 := by
+  change (a.payloadAtWidth H scr width eq).2+3≤_
+  rw [a.payloadAtWidth_eq H scr width eq]
+  exact Nat.add_le_add_right (a.payloadFor_fee H scr) 3
+theorem put_reads (p:Placement H a.z.2.key) (hp:placementBook H a.z.2.key=some p) :
+    let v:=(a.put H scr host width eq).1
+    v.I=a.w.Label ∧ v.C=a.w.Column ∧ v.tile=freezeTile H ⟨a.z.2.key,scr⟩ p ∧
+      v.head=a.preflightHead.1 ∧ HEq v.img (a.currentImage p scr).1 := by
+  obtain ⟨v,hv,vt,vh,vi⟩:=a.payloadFor_present H scr p hp
+  have K:(a.payloadAtWidth H scr width eq).1=some v:=(congrArg Prod.fst (a.payloadAtWidth_eq H scr width eq)).trans hv
+  have J:(a.payloadAtWidth H scr width eq).1.get (a.payloadAtWidth_some H scr host width eq)=v:=by simp [K]
+  exact ⟨rfl,rfl,(congrArg Payload.tile J).trans vt,(congrArg Payload.head J).trans vh,J ▸ vi⟩
+theorem put_polynomial (h k:ℕ) : ∃j,∀(a:PriceCase h k) (scr:a.z.2.key.Script) (host) (w:ℕ) (eq:w=a.d),
+    (a.put H scr host w eq).2≤(a.n+2)^j := by
+  obtain ⟨j,J⟩:=(@payloadAllowance_growth h k).add (VisitGrowth.const 3)
+  exact ⟨j,fun a scr host w eq=>(a.put_fee H scr host w eq).trans (J a)⟩
+#print axioms put_reads
+#print axioms put_polynomial
+end PriceCase
+end KiwiLean.R412.Routing.Diagram.Search.StaticMeter

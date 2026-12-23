@@ -54,7 +54,7 @@ theorem snapshot_guards [Nonempty z.2.key.Cells] (e:z.2.key.Cells) (x:z.2.key.Po
   exact w.guardDesk_actual cached.edges.1 O p scr o List.mem_finRange r f cached.rays.1 R k tag
     (savedRad_exact rows o z t base w tag k) e x
 theorem snapshot_rail [Nonempty z.2.key.Cells] (e:z.2.key.Cells) (x:z.2.key.Points (X:=Fin n))
-    (j:Fin(z.2.key.rowSteps (edgeVal (rowEdge rows)) (clues o z.2) z.1.val w.tag e+1)):
+    (j:Fin (z.2.key.rowSteps (edgeVal (rowEdge rows)) (clues o z.2) z.1.val w.tag e+1)):
     let C:=w.toCode p scr o List.mem_finRange
     (savedFraction IMG.axes k e x).1.read=C.chart.raw e x ∧
     (savedCount IMG.axes k e).1=C.n e ∧

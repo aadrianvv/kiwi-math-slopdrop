@@ -15,7 +15,7 @@ set_option maxHeartbeats 450000
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter
 open Adaptive Spread Stretch.Cone.Run ForestMeter
 variable {h n:ℕ}
-def buildAxisRows (rows:Cells n) (o:Fin n) (z:SerialCell h (Fin n)) (t:TagTable z.2.key n)
+noncomputable def buildAxisRows (rows:Cells n) (o:Fin n) (z:SerialCell h (Fin n)) (t:TagTable z.2.key n)
     (base:z.2.key.Palette) (k:ℕ) :=
   let b:=z.2.key
   wholeList (fun e:b.Cells=>let a:=rowAxis rows o z t base e

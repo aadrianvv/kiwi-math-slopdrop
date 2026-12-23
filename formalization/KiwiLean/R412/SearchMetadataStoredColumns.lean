@@ -34,7 +34,7 @@ theorem storedAddress_spec (p:b.HostPrint) (hx:∀x,x∈xs) (L:List w.Column) (E
   exact addressOn_spec (fun a n l=>w.metadataColumnScan a n l) L key t ((w.listing p hx).column key)
     H (w.metadataColumnScan_work key t L)
 def storedStrip (p:b.HostPrint) (hx:∀x,x∈xs) (L:List w.Column) (E:L=w.metadataAlphabet p hx)
-    (t:ℕ) (j:Fin(levelCount (b:=b) (X:=X)+1)) (e:b.Cells)
+    (t:ℕ) (j:Fin (levelCount (b:=b) (X:=X)+1)) (e:b.Cells)
     (a:RulerIndex (b.Points (X:=X)) w.Label (b.rowSteps g c D w.tag e)): Fin w.numCols×ℕ :=
   w.storedAddress p hx L E t (.inr (j,⟨e,a⟩))
 #print axioms storedAddress_spec

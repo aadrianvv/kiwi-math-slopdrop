@@ -28,7 +28,7 @@ theorem labelCells_for_buckets [Nonempty a.z.2.key.Cells] :
   have Q:=snapshot_scalars a.rows a.o a.z a.w a.t a.base a.colour a.d a.caps p scr a.hits a.G a.graph a.conn a.two a.trees
   have U:T.labels.Nodup:=List.Nodup.filter _ (List.nodup_dedup _)
   have V:0<a.m:=(by decide:0<2).trans_le (a.two.trans a.sizes.1)
-  exact ⟨P.1 ▸ U,fun i=>by change i∈IMG.labels.active↔i∈T.labels.toFinset;rw [P.1,List.mem_toFinset],
+  exact ⟨by rw [P.1];exact U,fun i=>by change i∈IMG.labels.active↔i∈T.labels.toFinset;rw [P.1,List.mem_toFinset],
     P.2.2,Q.1,(massWire_spec _ V).2.1,fun _=>rfl,a.w.metadata_width scr⟩
 theorem labelCells_fees (i:a.w.Label) (x:a.z.2.key.Points (X:=Fin a.n)):
     (flagRead IMG.labels.point a.d (i,x)).2≤(3*(a.cache.labels.1.length*a.m)+1)*(a.d+1)+3 ∧
