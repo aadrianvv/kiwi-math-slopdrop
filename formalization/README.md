@@ -840,9 +840,9 @@ The [inner-product geometry lemmas](S0282-SCOPE.md) prove that a round sphere ha
 
 The [dual and optimizer identities](S0512-SCOPE.md) verify the feasibility denominator identity, the complete capped-case square formula, and equality of the dual bound with the three-pair disagreement probability. No general calibration or probability theorem is claimed yet. Run `./replays/check-s0512.sh` for the strict cold replay and axiom audit.
 
-## S0605: jointly ergodic planar matching obstruction (partial)
+## S0605: jointly ergodic planar matching obstruction (✅ full closure)
 
-The [deterministic, periodic, and stationary-phase obstruction](S0605-SCOPE.md) is verified for every blue subset of the candidate set: any assignment of blue partners to all red points forces two closed matched segments to intersect. A compact valid alternative uses red `10ℤ²` and blue `((12ℤ² ∪ 15ℤ²) \ 10ℤ²)`, with exactly 36 points of each color per 60-period box and no subselection. After normalization, its common `AddCircle 6 × AddCircle 6` Haar phase gives an exactly equivariant, stationary, simple, disjoint joint process with no planar matching at every phase. Joint ergodicity and the exact intensity-one calculation remain outside the checked scope. Run `./replays/check-s0605.sh` for the strict five-module cold replay and axiom audit.
+The [complete ranked development](S0605-SCOPE.md) constructs a simple, disjoint, stationary, jointly ergodic intensity-one pair using a compact periodic alternative with red `10ℤ²` and blue `((12ℤ² ∪ 15ℤ²) \ 10ℤ²)`. Its common normalized Haar phase is exactly translation-equivariant. Every period-tiling cell has area 36 and exactly 36 points per color; every `6N × 6N` square has exactly `36N²` points per color, proving the standard large-region intensity limit. At every phase, every red-to-blue assignment with pairwise disjoint closed segments is contradictory, without any invariance assumption on the matching. `s0605_ranked_closure` packages the full ranked statement. Run `./replays/check-s0605.sh` for the strict eight-module cold replay and 45 allowed-axiom reports.
 
 ## S0580: stationary hitting-time approximation (partial two-state family)
 

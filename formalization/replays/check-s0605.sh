@@ -5,7 +5,9 @@ lake build Mathlib.Data.Int.GCD Mathlib.Basic.Real.Basic \
   Mathlib.Analysis.Convex.Segment Mathlib.Tactic.Linarith \
   Mathlib.Tactic.FieldSimp Mathlib.Tactic.Module Mathlib.Data.Finset.Card \
   Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic \
-  Mathlib.MeasureTheory.Group.Measure Mathlib.MeasureTheory.Measure.Prod
+  Mathlib.MeasureTheory.Group.Measure Mathlib.MeasureTheory.Measure.Prod \
+  Mathlib.Dynamics.Ergodic.Action.Regular Mathlib.Algebra.Order.Floor.Ring \
+  Mathlib.Data.Set.Card.Arithmetic
 cold=$(mktemp -d)
 trap 'rm -rf "$cold"' EXIT
 old=$(lake env printenv LEAN_PATH)
@@ -27,4 +29,10 @@ lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0605/Normalized.olean" KiwiLean/S0605/Normalized.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0605/Phase.olean" KiwiLean/S0605/Phase.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0605/Intensity.olean" KiwiLean/S0605/Intensity.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0605/Large.olean" KiwiLean/S0605/Large.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0605/Closure.olean" KiwiLean/S0605/Closure.lean
 lean -j1 -DwarningAsError=true --error=hasSorry checks/S0605Audit.lean

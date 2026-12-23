@@ -4,6 +4,7 @@ public import KiwiLean.S0605.Normalized
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 public import Mathlib.MeasureTheory.Group.Measure
 public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.Dynamics.Ergodic.Action.Regular
 
 @[expose] public section
 
@@ -99,6 +100,10 @@ instance : MeasureTheory.Measure.IsAddRightInvariant phaseMeasure := by
   unfold phaseMeasure
   infer_instance
 
+set_option synthInstance.maxSize 256 in
+instance : ErgodicVAdd Phase Phase phaseMeasure := by
+  infer_instance
+
 noncomputable def phaseTranslation (t : RealPoint) : Phase :=
   ((t.1 : AddCircle (6 : ℝ)), (t.2 : AddCircle (6 : ℝ)))
 
@@ -110,6 +115,23 @@ theorem measurePreserving_phaseShift (t : RealPoint) :
 theorem stationary_joint_process_event (t : RealPoint) {s : Set Phase}
     (hs : MeasurableSet s) : phaseMeasure (phaseShift t ⁻¹' s) = phaseMeasure s := by
   exact (measurePreserving_phaseShift t).measure_preimage hs.nullMeasurableSet
+
+theorem exists_real_phaseTranslation (g : Phase) : ∃ t : RealPoint, phaseTranslation t = g := by
+  refine ⟨(phaseRep g.1, phaseRep g.2), ?_⟩
+  apply Prod.ext <;> simp [phaseTranslation]
+
+theorem jointProcess_ergodic_event {s : Set Phase} (hs : MeasurableSet s)
+    (hinv : ∀ t : RealPoint, phaseShift t ⁻¹' s =ᵐ[phaseMeasure] s) :
+    s =ᵐ[phaseMeasure] (∅ : Set Phase) ∨ s =ᵐ[phaseMeasure] (Set.univ : Set Phase) := by
+  apply Filter.eventuallyEmptyOrUniv_iff'.mp
+  apply aeconst_of_forall_preimage_vadd_ae_eq Phase hs.nullMeasurableSet
+  intro g
+  obtain ⟨t, rfl⟩ := exists_real_phaseTranslation g
+  have hfun : (fun x : Phase => phaseTranslation t +ᵥ x) = phaseShift t := by
+    funext φ
+    apply Prod.ext <;> simp [phaseShift, phaseTranslation, vadd_eq_add, add_comm]
+  rw [hfun]
+  exact hinv t
 
 def JointProcess (φ : Phase) : Set RealPoint × Set RealPoint :=
   (NormalizedRed (phasePoint φ), NormalizedBlue (phasePoint φ))

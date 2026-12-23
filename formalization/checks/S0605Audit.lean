@@ -3,6 +3,7 @@ import KiwiLean.S0605.Periodic
 import KiwiLean.S0605.Compact
 import KiwiLean.S0605.Normalized
 import KiwiLean.S0605.Phase
+import KiwiLean.S0605.Closure
 
 #print axioms KiwiLean.S0605.Lat.of_dvd
 #print axioms KiwiLean.S0605.Lat.add
@@ -38,3 +39,14 @@ import KiwiLean.S0605.Phase
 #print axioms KiwiLean.S0605.jointProcess_shift
 #print axioms KiwiLean.S0605.no_planarRedMatching_jointProcess
 #print axioms KiwiLean.S0605.jointProcess_disjoint
+#print axioms KiwiLean.S0605.jointProcess_ergodic_event
+#print axioms KiwiLean.S0605.volume_periodCell
+#print axioms KiwiLean.S0605.periodTiling_cover
+#print axioms KiwiLean.S0605.periodTilingCell_pairwise
+#print axioms KiwiLean.S0605.normalizedRed_intensity_one
+#print axioms KiwiLean.S0605.normalizedBlue_intensity_one
+#print axioms KiwiLean.S0605.bigPeriodCell_eq_largeSquare
+#print axioms KiwiLean.S0605.volume_largeSquare
+#print axioms KiwiLean.S0605.ncard_inter_bigPeriodCell
+#print axioms KiwiLean.S0605.jointProcess_largeRegion_intensity
+#print axioms KiwiLean.S0605.s0605_ranked_closure
