@@ -1,5 +1,5 @@
 {
-  "status": "partial; exact ray metric, actual legal levels and Borel sets, true Hausdorff cover/lower-mass bridge, deterministic last step of strict drop with actual level affinity decay and small-coverage bounds as inputs, expected-generation ambient cover given means, and prepend ray similarity/conditional mass transfer. Not full GW theorem.",
+  "status": "partial; exact ray metric, actual legal levels and Borel sets, true Hausdorff cover/lower-mass bridge, deterministic last step of strict drop with actual level affinity decay and small-coverage bounds as inputs, expected-generation ambient cover given means, prepend ray similarity/conditional mass transfer, exact finite total-variation\u2013affinity inequality. Not full GW theorem.",
   "modules": [
     {
       "path": "KiwiLean/S0012/Tree.lean",
@@ -78,6 +78,12 @@
       "source_sha256": "489a564460e48902f46e0c46514e861a60a8841c5bb64390939751ae0313bf24",
       "object_sha256": "135f37cd03038bbe57b99bcedfbf6ebe781341bb71b2df4217d526288033cf2c",
       "axiom_audit": "'KiwiLean.S0012.prependRay_dist' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.prependRay_dim' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.full_mass_lower_from_descendant' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "path": "KiwiLean/S0012/AffinityTV.lean",
+      "source_sha256": "fa57a22bed891ccb56e4b34caa3a9299e804ac98f466fecfd7329b835a9158ff",
+      "object_sha256": "b4a3878ce00b7d81b6ec37a4f282fd756df7c52839735cd6f31800d02fcdd432",
+      "axiom_audit": "'KiwiLean.S0012.hellinger_le_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.tv_affinity_square' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.affinity_defect' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     }
   ]
 }
