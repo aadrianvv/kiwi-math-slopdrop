@@ -330,6 +330,13 @@ At this checkpoint the topological bottleneck has direct native receipts: opposi
 
 The additional Poisson coupling candidates establish finite laws rather than asserting uniqueness from Laplace values: the iid-sampled cloud has void functional exp(-μ(A)), disjoint cell occupancies have the independent Bernoulli law, and the two statistics 0^N and 2^(-N) bound the probability of multiple hits in a cell by μ(A)^2/2. Such draft sources are not reported as native until their exact per-source receipts land.
 
+
+## Initial-cluster port method and actual finite Poisson sampler
+
+The true one-point centered developing-arm reduction of the entire signed physical window, the finite Poisson void law, the quadratic same-cell collision bound, disjoint two-field annulus independence, the dyadic nonlinear bootstrap and the no-fifth-channel geometric alternative have direct native records in this checkpoint when listed in the strict inventory. Per-file receipts, not source length or a diagnostic aggregate, determine strict status.
+
+For a positive-time open crossing, or a negative-time closed crossing, activated sites only add that color. A new deterministic proof reconstructs the actual crossing after filling the activated balls from ordinary unmodified critical clusters of diameter at least the separation scale. Distinct balls, the two terminals, and all activation subsets use the same graph. The continuity module tests spatial incidence at the actual moving lattice ports, retaining their true one-mesh collar and excluding only equality at the chosen width. The nonlinear Poisson Feller and true empirical first-clock comparison are further separate source modules. Do not treat a file under draft/ as a passed module. The pipeline is meant to use the matched critical domain-cluster ensemble of Camia–Conijn–Kiss (arXiv:1507.01371, Theorem 7.1) together with the unmarked Garban–Pete–Schramm pivotal measure (arXiv:1008.1378, Theorem 4.3) on the same initial scaling configuration, not a hypothesis of convergence of the marked trajectory itself. Those external unmarked continuum assertions have NOT been natively derived here. There is no full R404 badge.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
@@ -342,6 +349,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSAnnealedPivotal`
 - `KiwiLean.R404.Dec23GPSArcBoundaryMatch`
 - `KiwiLean.R404.Dec23GPSArcNearest`
+- `KiwiLean.R404.Dec23GPSArmBootstrap`
 - `KiwiLean.R404.Dec23GPSArmSeparation`
 - `KiwiLean.R404.Dec23GPSAtomicPivotalMean`
 - `KiwiLean.R404.Dec23GPSBinnedKernel`
@@ -353,12 +361,14 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSClockLandingOrder`
 - `KiwiLean.R404.Dec23GPSClosedCrossings`
 - `KiwiLean.R404.Dec23GPSCofinalCutoffs`
+- `KiwiLean.R404.Dec23GPSCollisionPrice`
 - `KiwiLean.R404.Dec23GPSConditionalMarks`
 - `KiwiLean.R404.Dec23GPSContinuityTimes`
 - `KiwiLean.R404.Dec23GPSContinuumStrip`
 - `KiwiLean.R404.Dec23GPSCoreRisk`
 - `KiwiLean.R404.Dec23GPSCriticalStability`
 - `KiwiLean.R404.Dec23GPSCycleFork`
+- `KiwiLean.R404.Dec23GPSFifthChannel`
 - `KiwiLean.R404.Dec23GPSFinitePatterns`
 - `KiwiLean.R404.Dec23GPSFinitePoissonCloud`
 - `KiwiLean.R404.Dec23GPSFiniteQuadGuards`
@@ -366,7 +376,9 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSFourRays`
 - `KiwiLean.R404.Dec23GPSHereditaryMetric`
 - `KiwiLean.R404.Dec23GPSHereditaryState`
+- `KiwiLean.R404.Dec23GPSIndependentAnnuli`
 - `KiwiLean.R404.Dec23GPSIndependentPhysicalClocks`
+- `KiwiLean.R404.Dec23GPSInitialPrice`
 - `KiwiLean.R404.Dec23GPSJointClockReadout`
 - `KiwiLean.R404.Dec23GPSLimitFromCutoffs`
 - `KiwiLean.R404.Dec23GPSLocalActivation`
@@ -384,6 +396,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSMonotoneChains`
 - `KiwiLean.R404.Dec23GPSMovingSkeleton`
 - `KiwiLean.R404.Dec23GPSMovingTime`
+- `KiwiLean.R404.Dec23GPSObservedPoissonCloud`
 - `KiwiLean.R404.Dec23GPSPhysicalClockArms`
 - `KiwiLean.R404.Dec23GPSPhysicalCox`
 - `KiwiLean.R404.Dec23GPSPhysicalCutoffError`
@@ -397,6 +410,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSPhysicalSpaceTime`
 - `KiwiLean.R404.Dec23GPSPivotalThinning`
 - `KiwiLean.R404.Dec23GPSPoissonCutoff`
+- `KiwiLean.R404.Dec23GPSPoissonVoid`
 - `KiwiLean.R404.Dec23GPSPositivePatterns`
 - `KiwiLean.R404.Dec23GPSPowerRate`
 - `KiwiLean.R404.Dec23GPSProductLayers`

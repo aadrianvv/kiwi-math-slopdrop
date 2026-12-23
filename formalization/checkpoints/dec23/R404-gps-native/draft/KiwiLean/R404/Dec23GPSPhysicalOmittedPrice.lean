@@ -32,20 +32,22 @@ theorem origin_single_scale (A : ℝ) (A1 : 1≤A) (coef : 25*alpha^8≤A) (shor
   obtain ⟨kbin,separate,step,outer,time,eps⟩:=normalized_scales cp ep rp room kp ks tiny
   have clock : q.val*beta^j*(2*A)^3≤beta-1 := by
     refine le_trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left time q.property.1) (by positivity)) ?_
-    have h:=mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right rate (Real.rpow_nonneg cp.le _)) (show 0≤(2*A)^3 by positivity)
+    have h:=mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right rate (Real.rpow_nonneg cp.le (3/4:ℝ))) (show 0≤(2*A)^3 by positivity)
     linarith only [h,small]
   rw [ab] at clock
   have bound:=marked_normalized_bound alpha A half q a1 a4 A1 coef short static j clock
   have price:=raw_origin_dyadic alpha A a1 a4 q j K k kp kbin separate step bound
   rw [←ab] at price
   have sub : 2^j≤macroRadius r R := by
-    apply (Nat.pow_log_le_self _ (show ⌊c*R⌋₊≠0 by exact Nat.ne_of_gt (Nat.le_floor (by linarith only [room] : (1:ℝ)≤c*R)))).trans
+    have one : 1≤⌊c*R⌋₊:=Nat.le_floor (by norm_num;linarith only [room])
+    apply (Nat.pow_log_le_self _ (show ⌊c*R⌋₊≠0 by omega)).trans
     apply Nat.floor_mono
     calc c*R≤(r/16)*R := mul_le_mul_of_nonneg_right rscale rp.le
          _ = _ := by ring
   have mono : originRisk k (macroRadius r R) q≤originRisk k (2^j) q := by
     apply measureReal_mono
-    rintro u ⟨init,v,allowed,arm⟩;exact ⟨init,v,allowed,physical_mono (Nat.one_le_pow _ _ (by decide)) sub arm⟩
+    · rintro u ⟨init,v,allowed,arm⟩;exact ⟨init,v,allowed,physical_mono (Nat.one_le_pow _ _ (by decide)) sub arm⟩
+    · exact measure_ne_top _ _
   let D := 25*alpha^8*(2*A)^3/(beta-1)
   have D0 : 0≤D := div_nonneg (by positivity) (sub_nonneg.mpr b1.le)
   calc
@@ -55,7 +57,7 @@ theorem origin_single_scale (A : ℝ) (A1 : 1≤A) (coef : 25*alpha^8≤A) (shor
     _ ≤ D*(4/c)^(5/4:ℝ)*q.val*((2*e)^(3/4:ℝ)*R^(3/4:ℝ)) := by
       gcongr <;> first | exact outer | exact eps | exact q.property.1 | exact D0 | positivity
     _ ≤ _ := by
-      have h:=mul_le_mul_of_nonneg_left rate (show 0≤D*(4/c)^(5/4:ℝ)*(2*e)^(3/4:ℝ) by positivity)
+      have h:=mul_le_mul_of_nonneg_left rate (mul_nonneg (mul_nonneg D0 (Real.rpow_nonneg (by positivity : 0≤4/c) (5/4:ℝ))) (Real.rpow_nonneg (by positivity : 0≤2*e) (3/4:ℝ)))
       dsimp only [D] at h ⊢
       linarith only [h]
 
@@ -71,8 +73,9 @@ theorem omitted_point_vanishes (A : ℝ) (A1 : 1≤A) (coef : 25*alpha^8≤A) (s
   let D:ℝ:=25*alpha^8*(2*A)^3/(beta-1)*(4/c)^(5/4:ℝ)*L
   have toZero : Tendsto (fun e:ℝ=>D*(2*e)^(3/4:ℝ)) (𝓝[>]0) (𝓝 0) := by
     have H : ContinuousAt (fun e:ℝ=>D*(2*e)^(3/4:ℝ)) 0 := by fun_prop (disch:=norm_num)
-    simpa [Real.zero_rpow (by norm_num : (3/4:ℝ)≠0)] using H.continuousWithinAt (s:=Ioi 0)
-  filter_upwards [self_mem_nhdsWithin,eventually_lt_nhdsWithin_of_lt (show 0<c/32 by positivity),
+    have cv:=H.tendsto.mono_left (nhdsWithin_le_nhds (s:=Set.Ioi 0))
+    simpa [Real.zero_rpow (by norm_num : (3/4:ℝ)≠0)] using cv
+  filter_upwards [self_mem_nhdsWithin,(eventually_lt_nhds (show 0<c/32 by positivity)).filter_mono nhdsWithin_le_nhds,
     toZero.eventually (eventually_lt_nhds bp)] with e ep tiny bound
   have pe : 0<e := ep
   filter_upwards [rate,eventually_ge_atTop (2/c),eventually_ge_atTop (1/e),eventually_gt_atTop (0:ℝ)] with R rq rc re rpos

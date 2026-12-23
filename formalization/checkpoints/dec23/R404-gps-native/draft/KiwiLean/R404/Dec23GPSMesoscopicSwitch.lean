@@ -24,7 +24,8 @@ private theorem port_or_away {r t:ℕ} {u:Config} {b:Bool} {x y:Site} {V:Set Sit
   have sub:V∩D ⊆ shellSites r t u b:=fun z h=>out z h.1 h.2
   rcases W.stay_or_first_exit far with stay | ⟨v,z,p,adj,_,inside⟩
   · exact Or.inl (stay.mono sub)
-  · have l1:latticeDist 0 z≤r:=by simpa only [D,mem_compl_iff,not_not] using inside
+  · have inB:z∈boxAround 0 r:=by simpa only [D,mem_compl_iff,not_not] using inside
+    have l1:latticeDist 0 z≤r:=inB
     have l2:¬latticeDist 0 v≤r:=p.target_mem.2
     have l3:=(latticeDist_triangle 0 z v).trans
       (Nat.add_le_add (le_refl _) (adjacent_latticeDist_le_one (adjacent_symm adj)))
@@ -58,7 +59,7 @@ theorem Fan.switch_iff_disk {r t:ℕ} {u:Config} {A:Clock.Threads u {z|latticeDi
     · exact (off inr).elim
   have sp:shellSites r t u b⊆pointPalette t u b state:=fun _ h=>Or.inl h.1
   have sd:shellSites r t u b⊆diskPalette r t u b state:=subset_union_left
-  by_cases on:state=b
+  by_cases active:state=b
   · subst state
     constructor
     · apply Walk.mono
@@ -74,7 +75,7 @@ theorem Fan.switch_iff_disk {r t:ℕ} {u:Config} {A:Clock.Threads u {z|latticeDi
       rw [←idP,←idQ]
       exact (fan_to_center F sep sealed P).trans (fan_to_center F sep sealed Q).symm
   · have notHub : pointPalette t u b state⊆patchSites t u b :=
-      fun _ h=>h.elim id (fun e=>(on e.2).elim)
+      fun _ h=>h.elim id (fun e=>(active e.2).elim)
     constructor
     · intro conn
       rcases port_or_away w rx conn (fun _=>px) with avoid|⟨P,idP⟩
@@ -83,7 +84,7 @@ theorem Fan.switch_iff_disk {r t:ℕ} {u:Config} {A:Clock.Threads u {z|latticeDi
       · exact avoid.symm.mono sd
       rw [←idP,←idQ] at conn ⊢
       exact (F.annular_detour P Q sep sealed (conn.mono notHub)).mono sd
-    · exact Walk.mono (fun _ h=>h.elim (fun s=>sp s) (fun e=>(on e.2).elim))
+    · exact Walk.mono (fun _ h=>h.elim (fun s=>sp s) (fun e=>(active e.2).elim))
 
 /-- The palette equalities are with the actual Boolean site configurations,
 not a new abstract switching relation. -/
@@ -97,7 +98,7 @@ theorem single_vs_painted_disk {r t:ℕ} {u:Config} (four:physicalArms 0 t u)
   have point : {z|z∈boxAround 0 t ∧ Function.update u 0 state z=b}=pointPalette t u b state := by
     ext z;by_cases e:z=0
     · subst z;simp [pointPalette,patchSites,boxAround,latticeDist_self]
-    · simp [pointPalette,patchSites,Function.update_of_ne e,e]
+    · simp [pointPalette,patchSites,e]
   have disk : {z|z∈boxAround 0 t ∧ (if z∈boxAround 0 r then state else u z)=b}=diskPalette r t u b state := by
     ext z;by_cases h:z∈boxAround 0 r
     · have h':z∈boxAround 0 t:=(show latticeDist 0 z≤r from h).trans (by omega)

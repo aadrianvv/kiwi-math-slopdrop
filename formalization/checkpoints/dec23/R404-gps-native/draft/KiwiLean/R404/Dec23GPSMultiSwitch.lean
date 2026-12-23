@@ -77,13 +77,13 @@ theorem point_cloud_iff_disks (F:Finset Site) {r t:ℕ} (size:r+1+1<t)
         by_cases hub:v=0
         · subst v;simp [footprint,absent]
         · have neq:i+v≠i:=fun eq=>hub (add_left_cancel (show i+v=i+0 by simpa only [add_zero] using eq))
-          simp [footprint,absent,neq,hub,Function.update_of_ne hub,shiftConfig]
+          simp [footprint,absent,neq,hub,shiftConfig]
       · intro v hv
         have loc:i+v∈boxAround i t:=by change latticeDist i (i+v)≤t;rw [origin_dist_moved];exact hv
         have uniq:∀j∈F,j≠i→i+v∉footprint (insert i P) r j:=fun j hj ne hz=>
           disjoint_left.mp (space i hi j hj ne.symm) loc (inside_foot _ r j hz)
         rw [palette_at hi (room _ hi loc) uniq]
-        have inner:i+v∈boxAround i r↔v∈boxAround 0 r:=by change latticeDist i (i+v)≤r ↔ _;rw [origin_dist_moved]
+        have inner:i+v∈boxAround i r↔v∈boxAround 0 r:=by change latticeDist i (i+v)≤r ↔ latticeDist 0 v≤r;rw [origin_dist_moved]
         simp only [footprint,Finset.mem_insert_self,ite_true,inner,shiftConfig]
   exact build F (fun _ h=>h)
 

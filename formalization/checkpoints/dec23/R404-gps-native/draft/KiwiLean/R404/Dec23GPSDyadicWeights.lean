@@ -42,10 +42,13 @@ theorem fee_weight (p q : Bias) (a : ℝ) (ha : 1≤a) (i j n : ℕ) (x : Site) 
     have aw : a^(n-3)*a^3=a^n := by rw [←pow_add,Nat.sub_add_cancel hn]
     calc
       _ ≤ q.val*(a^i/a^(n-3)*X i (n-3))*(a^0/a^(n-3)*X 0 (n-3))*(a^(n+2)/a^j*X (n+2) j) := by
-        gcongr <;> first | exact cx | exact yy | exact cz | exact q.property.1 | exact measureReal_nonneg | positivity
+        apply mul_le_mul _ cz (measureReal_nonneg)
+          (mul_nonneg (mul_nonneg q.property.1 (mul_nonneg (by positivity) (g0 _ _))) (mul_nonneg (by positivity) (g0 _ _)))
+        apply mul_le_mul (mul_le_mul_of_nonneg_left cx q.property.1) yy measureReal_nonneg
+          (mul_nonneg q.property.1 (mul_nonneg (by positivity) (g0 _ _)))
       _ = _ := by
         dsimp only [innerWeight]; change _ = _*X 0 (n-3)*X i (n-3)*X (n+2) j
-        rw [pow_add,←aw];field_simp;ring
+        rw [pow_add,←aw];field_simp <;> ring
   · have hn : n≤3 := by
       by_contra! h
       exact cut (show (2:ℕ)^4≤2^n from Nat.pow_le_pow_right (by decide) h)

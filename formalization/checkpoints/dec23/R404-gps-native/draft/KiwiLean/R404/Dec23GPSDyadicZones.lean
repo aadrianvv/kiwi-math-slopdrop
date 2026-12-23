@@ -1,5 +1,5 @@
 import KiwiLean.R404.Dec23GPSAnnularPivots
-import KiwiLean.R404.Dec23GPSIndependentAnnuli
+import KiwiLean.R404.Dec23GPSLocalCylinders
 
 /-! Exact disjointness and four-factor probability at a GPS annular pivot.
 A site j in shell [d,2d] sees a ball of radius floor(d/8); the true initial
@@ -11,16 +11,6 @@ open Real Set Function MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal BigOperators Classical
 namespace KiwiLean.R404.Triangular.GPSLocal
 open GPSMarks
-
-def armZone (i : Site) (s t : ℕ) : PairEvent := {p | wildcard i s t p.1 p.2}
-def firing (i : Site) : PairEvent := {p | p.2 i=true}
-
-theorem finite_band (i : Site) (s t : ℕ) : (band i s t).Finite := (finite_boxAround i t).subset sdiff_subset
-
-theorem read_band (i : Site) (s t : ℕ) : twoReads (band i s t) (armZone i s t) :=
-  fun _ _ e f => wildcard_local e f
-theorem read_firing (i : Site) : twoReads {i} (firing i) :=
-  fun _ _ _ e => congrArg (·=true) (e (mem_singleton i)) |>.to_iff
 
 theorem mesh_halo {j : Site} {d s t : ℕ} (big : 16≤d) (lo : d≤latticeDist 0 j)
     (hi : latticeDist 0 j≤2*d) (inner : 2*s≤d) (outer : 4*d<t) :
@@ -71,18 +61,12 @@ theorem four_zones {j : Site} {d s t : ℕ} (big : 16≤d) (low : d≤latticeDis
   have ko : Disjoint K O := disjoint_left.mpr (fun z zk zo=>zo.2 (show latticeDist 0 z≤4*d by
     have a : latticeDist j z≤d/8:=zk.1;have b:=latticeDist_triangle 0 j z;omega))
   have jj : J.Finite := finite_singleton _
-  have fJ : P (firing j)=q.val := by
-    have meas : MeasurableSet {w:Config|w j=true} := (measurable_pi_apply j) (measurableSet_singleton true)
-    change ((siteLaw p).prod (siteLaw q)).real (Prod.snd ⁻¹' {w:Config|w j=true})=_
-    rw [←map_measureReal_apply measurable_snd meas,Measure.map_snd_prod,measure_univ,one_smul]
-    change (siteLaw q).real ((fun w=>w j) ⁻¹' ({true}:Set Bool))=_
-    rw [←map_measureReal_apply (measurable_pi_apply j) (measurableSet_singleton true),siteLaw,Measure.infinitePi_map_eval,
-      bernoulliMeasure_real_apply q (measurableSet_singleton true)]
-    simp
+  have fJ : P (firing j)=q.val := site_firing p q j
   have one:=disjoint_pair_price p q jj (finite_band 0 s h) ji (read_firing j) (read_band 0 s h)
   have rest:=three_zone_price p q (jj.union (finite_band 0 s h)) (finite_band j 0 h) (finite_band 0 (4*d) t)
     (disjoint_union_left.mpr ⟨jk,ik⟩) (disjoint_union_left.mpr ⟨jo,io⟩) ko (twoReads_inter (read_firing j) (read_band 0 s h))
     (read_band j 0 h) (read_band 0 (4*d) t)
+  change P (firing j ∩ armZone 0 s h)=P (firing j)*P (armZone 0 s h) at one
   exact rest.trans (by change P (firing j∩armZone 0 s h)*_*_=_
                        rw [one,fJ])
 #print axioms mesh_halo

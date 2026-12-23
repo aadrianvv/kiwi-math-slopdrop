@@ -1,4 +1,4 @@
-import KiwiLean.R404.TriangularReservoirResampling
+import KiwiLean.R404.TriangularReservoirScale
 
 /-! Local-to-global replacement through a lattice collar. Two site sets
 that agree at and outside the collar and give the same connections
@@ -17,7 +17,7 @@ private theorem exterior_lift {U V:Set Site} {z x y:Site} {t:ℕ}
     (latticeDist z v<t→∃a:Site,latticeDist z a=t ∧ Walk V x a ∧ Walk (U∩boxAround z t) a v)
   have carry (v:Site) (p:ReflTransGen (fun a b=>adjacent a b ∧ b∈U) x v) : state v := by
     induction p with
-    | refl => exact ⟨W.source_mem,fun _=>Walk.refl (outside _ hx W.source_mem),
+    | refl => exact ⟨W.1,fun _=>Walk.refl (outside _ hx W.1),
         fun inside=>(hx.not_gt inside).elim⟩
     | @tail a b _ step ih =>
       have ab:=(latticeDist_triangle z a b).trans (Nat.add_le_add (le_refl _) (adjacent_latticeDist_le_one step.1))
@@ -32,7 +32,8 @@ private theorem exterior_lift {U V:Set Site} {z x y:Site} {t:ℕ}
       · intro bi
         by_cases ae:t≤latticeDist z a
         · have atR:latticeDist z a=t:=by omega
-          exact ⟨a,atR,ih.2.1 ae,(Walk.refl ⟨ih.1,atR.le⟩).tail step.1 ⟨step.2,bi.le⟩⟩
+          have base:Walk (U∩boxAround z t) a a:=Walk.refl (U:=U∩boxAround z t) ⟨ih.1,atR.le⟩
+          exact ⟨a,atR,ih.2.1 ae,base.tail step.1 ⟨step.2,bi.le⟩⟩
         · obtain ⟨last,hL,done,trail⟩:=ih.2.2 (lt_of_not_ge ae)
           exact ⟨last,hL,done,trail.tail step.1 ⟨step.2,bi.le⟩⟩
   exact (carry y W.2).2.1 hy

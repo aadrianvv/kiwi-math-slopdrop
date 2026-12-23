@@ -105,13 +105,14 @@ theorem all_channels {b:Bool} (P:Passage u r t b) (sep:(r+1)+1<t)
   have two(v:Bool):∃n,colors n=v:=by
     by_cases h:A.first=v
     · exact ⟨some 0,h⟩
-    · refine ⟨some 1,?_⟩;change !A.first=v;cases e:A.first <;> cases v <;> simp_all
+    · refine ⟨some 1,?_⟩;change (!A.first)=v;cases e:A.first <;> cases v <;> simp_all
   obtain ⟨w,hit⟩:=Nolin.relaxed_of_bundle (finSuccEquiv 4) sep col W colors (two _) (two _) (fun _ _ h=>h)
   exact sealed ⟨w,by simpa only [show shiftConfig 0 u=u by funext z;simp [shiftConfig]] using hit⟩
 
 /-- Two external tips joined through the punctured ball can be joined
 outside its entire inner box; otherwise they would visit both disconnected
 same-color central sectors of the alternating four arms. -/
+include F in
 theorem annular_detour {b:Bool} (P Q:Passage u r t b) (sep:(r+1)+1<t)
     (sealed : ¬∃w:Nolin.MixedWord 5,u∈Nolin.relaxedEvent w (r+1) t)
     (join:Walk (patchSites t u b) P.tip Q.tip) :

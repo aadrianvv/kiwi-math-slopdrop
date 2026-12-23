@@ -32,7 +32,7 @@ theorem marked_dyadic_recurrence (a A : ℝ) (p q : Bias) (ap : 1≤a) (A0 : 1�
     omega
   have muls : 8*s≤T := by
     have H := Nat.pow_le_pow_right (by decide : 0<2) (show i+3≤j-3 by omega)
-    rw [pow_add] at H; simpa only [s,T,mul_comm (8:ℕ)] using H
+    rw [pow_add] at H; norm_num only [s,T,show (2:ℕ)^3=8 by decide,mul_comm (8:ℕ)] at H ⊢; exact H
   let set := armZone 0 s t
   let bad : PairEvent := {b | wildcard 0 s t b.1 b.2 ∧ ¬wildcard 0 S T b.1 (fun _=>false)}
   let mid := staticEvent S T
@@ -46,12 +46,12 @@ theorem marked_dyadic_recurrence (a A : ℝ) (p q : Bias) (ap : 1≤a) (A0 : 1�
   let μ:=(siteLaw p).prod (siteLaw q)
   have price := finite_three_zone_recurrence (s:=s) (S:=S) (t:=t) (T:=T) le_rfl Tpos (by omega)
     (fun z=>2^idx z) idx_control p q
-  have index (z : middleSites S T) : idx z∈Ico i j := by
+  have index (z : middleSites S T) : idx z∈Finset.Ico i j := by
     have x : z.val∈band 0 S T := (finite_band _ _ _).mem_toFinset.mp z.prop
     have range:=idx_control z
     have zlo : S<latticeDist 0 z := lt_of_not_ge x.2
     have zhi : latticeDist 0 z≤T := x.1
-    refine mem_Ico.mpr ⟨?_,Nat.log_lt_of_lt_pow (by omega) (by omega : latticeDist 0 z<t)⟩
+    refine Finset.mem_Ico.mpr ⟨?_,Nat.log_lt_of_lt_pow (by omega) (by omega : latticeDist 0 z<t)⟩
     by_contra! h
     have H := Nat.pow_le_pow_right (by decide : 0<2) h.le
     change 2^idx z≤s at H
@@ -62,7 +62,7 @@ theorem marked_dyadic_recurrence (a A : ℝ) (p q : Bias) (ap : 1≤a) (A0 : 1�
     apply (dyadic_sum_on S T (Ico i j) index _ (innerWeight_pos aa p q i j)).trans_eq
     rw [Finset.mul_sum];exact Finset.sum_congr rfl fun n _=>counted_weight a p q i j n
   have pre : μ.real (Prod.fst ⁻¹' mid)=(siteLaw p).real mid := by
-    change μ.real (mid ×ˢ univ)=_
+    change μ.real (mid ×ˢ Set.univ)=_
     rw [measureReal_prod_prod,probReal_univ,mul_one]
   have H := ((measureReal_mono (μ:=μ) union).trans (measureReal_union_le _ _)).trans (add_le_add (pre.le.trans static) zbd)
   have Xpos (k l : ℕ) : 0≤normalized a p q k l := zero_le_one.trans (le_max_left _ _)
@@ -70,7 +70,7 @@ theorem marked_dyadic_recurrence (a A : ℝ) (p q : Bias) (ap : 1≤a) (A0 : 1�
     unfold bill;exact mul_nonneg (mul_nonneg (mul_nonneg (by positivity) (Xpos _ _)) (Xpos _ _)) (Xpos _ _)
   have h := mul_le_mul_of_nonneg_left H (show 0≤a^j/a^i by positivity)
   have idn : (a^j/a^i)*(A*(a^i/a^j)+(25*a^8*q.val*(a^i/a^j))*∑n∈Ico i j,bill a p q i j n)
-      =A+(25*a^8*q.val)*(∑n∈Ico i j,bill a p q i j n) := by field_simp;ring
+      =A+(25*a^8*q.val)*(∑n∈Ico i j,bill a p q i j n) := by field_simp <;> ring
   have nn := mul_nonneg (mul_nonneg (zero_le_one.trans A0) q.property.1) non
   refine max_le (by linarith only [A0,nn]) ?_
   exact (h.trans_eq idn).trans (add_le_add_right (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right coef q.property.1) non) A)

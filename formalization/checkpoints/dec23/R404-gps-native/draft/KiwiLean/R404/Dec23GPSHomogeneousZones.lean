@@ -17,7 +17,8 @@ theorem wildcard_shift (x i : Site) (s t : ℕ) (u a : Config) :
       wildcard j s t (shiftConfig d w) (shiftConfig d b) := by
     rintro ⟨v,allow,arm⟩
     refine ⟨shiftConfig d v,fun z out diff=>allow (d+z) ?_ diff,(physical_shift d j t v).mp arm⟩
-    intro h;exact out ((latticeDist_add_left d j z) ▸ (show latticeDist (d+j) (d+z)≤s from h))
+    intro h;apply out;change latticeDist j z≤s;change latticeDist (d+j) (d+z)≤s at h
+    rwa [latticeDist_add_left] at h
   have undo (b : Config) : shiftConfig (-x) (shiftConfig x b)=b := by
     funext j;change b (x+(-x+j))=b j;rw [add_neg_cancel_left]
   refine ⟨move x i u a,fun h => ?_⟩
@@ -34,14 +35,18 @@ theorem armZone_price (p q : Bias) (x : Site) (s t : ℕ) :
   let f:=Prod.map (shiftConfig x) (shiftConfig x)
   have pres:=(measurePreserving_shiftConfig p x).prod (measurePreserving_shiftConfig q x)
   have pre : armZone x s t=f ⁻¹' armZone 0 s t := by
-    ext z;simpa only [add_zero] using wildcard_shift x 0 s t z.1 z.2
-  rw [pre,←map_measureReal_apply pres.measurable (wildcard_meas 0 s t),pres.map_eq]
-  rfl
+    ext z;change wildcard x s t z.1 z.2 ↔ wildcard 0 s t (shiftConfig x z.1) (shiftConfig x z.2)
+    simpa only [add_zero] using wildcard_shift x 0 s t z.1 z.2
+  have M : MeasurableSet (armZone 0 s t):=wildcard_meas 0 s t
+  rw [pre];change _= ((siteLaw p).prod (siteLaw q)).real (armZone 0 s t)
+  change MeasurePreserving f ((siteLaw p).prod (siteLaw q)) ((siteLaw p).prod (siteLaw q)) at pres
+  rw [←map_measureReal_apply pres.measurable M,pres.map_eq]
 
 theorem raw_center (p q : Bias) (x : Site) (h : ℕ) (pos : 1≤h) :
     ((siteLaw p).prod (siteLaw q)).real (armZone x 0 h)≤raw p q 1 h := by
   rw [armZone_price];apply measureReal_mono
-  exact fun _ => wildcard_crop (by decide : 0≤1) pos le_rfl
+  · exact fun _ => wildcard_crop (by decide : 0≤1) pos le_rfl
+  · exact measure_ne_top _ _
 
 theorem dyadic_bound (a : ℝ) (p q : Bias) (ha : 0<a) (i j : ℕ) :
     dyadic p q i j≤(a^i/a^j)*normalized a p q i j := by

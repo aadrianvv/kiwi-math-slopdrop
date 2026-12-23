@@ -1,5 +1,5 @@
 import KiwiLean.R404.Dec23GPSFifthChannel
-import KiwiLean.R404.Dec23GPSFiniteRecurrence
+import KiwiLean.R404.Dec23GPSLocalCylinders
 
 /-! Only an actually activated and originally four-armed site is charged.
 The three true independent coordinates/regions are its own switch bit,

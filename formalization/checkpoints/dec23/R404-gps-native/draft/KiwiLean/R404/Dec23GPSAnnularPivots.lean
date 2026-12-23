@@ -33,7 +33,7 @@ theorem expose_annulus {s S t T : ℕ} (st : s≤S) (op : 1≤T) (ot : T≤t) {u
   have pj:=eq.mp hj
   have enabled := gate j (fun h => pj.2 ((show latticeDist 0 j≤s from h).trans st)) (fun h => jn ((within hj).trans h.symm))
   let v' := flipAt j v
-  have same {z : Site} (h : z≠j) : v' z=v z := Function.update_of_ne h _ _
+  have same {z : Site} (h : z≠j) : v' z=v z := by simp only [v',flipAt];apply Function.update_of_ne;exact h
   have diff : v j≠v' j := by simp [v',flipAt]
   have ok : permitted 0 s u a v := by
     intro z out change

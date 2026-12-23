@@ -27,7 +27,7 @@ theorem fee_mono_center (p q : Bias) (j : Site) (n t : ℕ) :
   · have H : ((siteLaw p).prod (siteLaw q)).real (armZone 0 0 (2^n/8))≤
         ((siteLaw p).prod (siteLaw q)).real (armZone 0 1 (2^n/8)) :=
       measureReal_mono (fun _ => wildcard_crop (by decide : 0≤1) (by omega) le_rfl)
-    gcongr
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left H q.property.1) measureReal_nonneg) measureReal_nonneg
   · exact le_rfl
 
 theorem raw_origin_dyadic (a A : ℝ) (ap : 1≤a) (a4 : a<4) (q : Bias)
@@ -42,7 +42,7 @@ theorem raw_origin_dyadic (a A : ℝ) (ap : 1≤a) (a4 : a<4) (q : Bias)
   let μ:=(siteLaw half).prod (siteLaw q)
   have ident : GPSPlane.angularRisk 0 (2^j) (importantSites k) =
       {b:Config×Config|wildcard 0 0 (2^j) b.1 b.2 ∧ ¬wildcard 0 0 k b.1 (fun _=>false)} := by
-    ext b;rw [mem_setOf_eq,wildcard_center,frozen_center]
+    ext b;rw [mem_ofPred_eq,wildcard_center,frozen_center]
     exact and_comm
   have origin := finite_three_zone_recurrence (s:=0) (S:=0) (T:=k) (t:=2^j) (by decide) kp kt
     (fun z=>2^idx z) idx_control half q

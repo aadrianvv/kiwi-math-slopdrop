@@ -17,15 +17,6 @@ def shellFee (p q : Bias) (j : Site) (d s t : ℕ) : ℝ :=
   if 16≤d then q.val * P (armZone 0 s (d/8)) * P (armZone j 0 (d/8)) * P (armZone 0 (4*d) t)
   else q.val * P (armZone 0 (4*d) t)
 
-theorem site_firing (p q : Bias) (j : Site) : ((siteLaw p).prod (siteLaw q)).real (firing j)=q.val := by
-  have meas : MeasurableSet {w:Config|w j=true} := (measurable_pi_apply j) (measurableSet_singleton true)
-  change ((siteLaw p).prod (siteLaw q)).real (Prod.snd ⁻¹' {w:Config|w j=true})=_
-  rw [←map_measureReal_apply measurable_snd meas,Measure.map_snd_prod,measure_univ,one_smul]
-  change (siteLaw q).real ((fun w=>w j) ⁻¹' ({true}:Set Bool))=_
-  rw [←map_measureReal_apply (measurable_pi_apply j) (measurableSet_singleton true),siteLaw,Measure.infinitePi_map_eval,
-    bernoulliMeasure_real_apply q (measurableSet_singleton true)]
-  simp
-
 theorem finite_three_zone_recurrence {s S t T : ℕ} (st : 4*s≤S) (op : 1≤T) (out : 4*T<t)
     (level : middleSites S T→ℕ)
     (scale : ∀j:middleSites S T,level j≤latticeDist 0 j ∧ latticeDist 0 j≤2*level j)
@@ -51,16 +42,16 @@ theorem finite_three_zone_recurrence {s S t T : ℕ} (st : 4*s≤S) (op : 1≤T)
     · obtain ⟨room,safe,away⟩:=mesh_halo (j:=j) b info.1 info.2 (by omega : 2*s≤level j) (by omega : 4*level j<t)
       obtain ⟨one,two,three⟩:=exposed_three_tests (j:=j) (l:=level j/8) (H:=4*level j) (by omega : 2≤level j/8)
         (by omega) (by omega) (by omega) room safe away diff off pv pv' hit fail
-      rw [A,ite_eq_left b]
+      dsimp only [A];rw [ite_eq_left b]
       exact (show (w,act)∈((firing j ∩ armZone 0 s (level j/8))∩armZone j 0 (level j/8))∩armZone 0 (4*level j) t from ⟨⟨⟨enabled,one⟩,two⟩,three⟩)
-    · rw [A,ite_eq_right b]
+    · dsimp only [A];rw [ite_eq_right b]
       exact ⟨enabled,wildcard_crop (by omega : s≤4*level j) pos le_rfl arms⟩
   refine ((measureReal_mono (μ:=μ) cover).trans (measureReal_iUnion_fintype_le A)).trans_eq (Finset.sum_congr rfl fun j _=>?_)
   have info:=scale j
   by_cases b : 16≤level j
-  · rw [A,shellFee,ite_eq_left b,ite_eq_left b]
+  · simp only [A,shellFee,ite_eq_left b]
     exact four_zones b info.1 info.2 p q
-  · rw [A,shellFee,ite_eq_right b,ite_eq_right b]
+  · simp only [A,shellFee,ite_eq_right b]
     have dis : Disjoint {j.val} (band 0 (4*level j) t) := disjoint_left.mpr fun z h hz=> by
       have e : z=j.val := h
       exact hz.2 (show latticeDist 0 z≤4*level j by rw [e];omega)

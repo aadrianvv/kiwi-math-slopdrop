@@ -16,7 +16,7 @@ open GPSCutoff
 def nearSites (i : Site) (k : ℕ) := ((finite_boxAround i k).toFinset).erase i
 
 theorem mem_near (i j : Site) (k : ℕ) : j∈nearSites i k ↔ j∈boxAround i k \ {i} := by
-  simp only [nearSites,Finset.mem_erase,Set.Finite.mem_toFinset,mem_sdiff,mem_singleton_iff,and_comm]
+  simp only [nearSites,Finset.mem_erase,Set.Finite.mem_toFinset,Set.mem_sdiff,mem_singleton_iff,and_comm]
 
 def armSwitch (i j : Site) (t : ℕ) (w act : Config) : Prop :=
   ∃v : Config,(∀h,h≠i→h≠j→v h≠w h→act h=true) ∧ v∈pivotal {a | physicalArms i t a} j
@@ -50,7 +50,7 @@ theorem physical_pivotal_congr {i j : Site} {t : ℕ} {u v : Config} (same : EqO
   intro z hz
   by_cases e : z=j
   · subst z;simp only [flipAt,Function.update_self,same hz]
-  · have ne (w : Config) : flipAt j w z=w z := by unfold flipAt;exact Function.update_of_ne e _ _
+  · have ne (w : Config) : flipAt j w z=w z := by unfold flipAt;apply Function.update_of_ne;exact e
     exact (ne u).trans ((same hz).trans (ne v).symm)
 
 theorem armSwitch_local {i j : Site} {t : ℕ} {u v a b : Config} (env : EqOn u v (boxAround i t \ {i}))

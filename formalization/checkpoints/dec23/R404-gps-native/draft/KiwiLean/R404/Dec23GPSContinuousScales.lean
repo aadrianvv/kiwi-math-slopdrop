@@ -33,7 +33,7 @@ theorem bin (n : ℕ) (nz : 1≤n) :
   have h:=Nat.lt_pow_succ_log_self (by decide : 1<2) n
   rwa [pow_succ,mul_comm] at h
 
-theorem floor_bin {c R : ℝ} (cp : 0<c) (big : 2≤c*R) :
+theorem floor_bin {c R : ℝ} (_cp : 0<c) (big : 2≤c*R) :
     let j := Nat.log 2 ⌊c*R⌋₊
     c*R/4≤((2:ℕ)^j:ℝ) ∧ ((2:ℕ)^j:ℝ)≤c*R := by
   intro j
@@ -42,8 +42,13 @@ theorem floor_bin {c R : ℝ} (cp : 0<c) (big : 2≤c*R) :
   obtain ⟨lo,hi⟩:= bin k kp
   have u : (k:ℝ)≤c*R := Nat.floor_le (by linarith only [big])
   have v : c*R<(k:ℝ)+1 := Nat.lt_floor_add_one _
-  have K : (k:ℝ) < 2*((2:ℕ)^j:ℝ) := by exact_mod_cast hi
-  exact ⟨by linarith only [v,K,big],(show ((2:ℕ)^j:ℝ)≤(k:ℝ) by exact_mod_cast lo).trans u⟩
+  have nk : k+1≤2*2^j :=hi
+  have K : (k:ℝ)+1 ≤ 2*((2:ℕ)^j:ℝ) := by exact_mod_cast nk
+  have pos : 0<((2:ℕ)^j:ℝ) := by positivity
+  refine ⟨?_,(show ((2:ℕ)^j:ℝ)≤(k:ℝ) by exact_mod_cast lo).trans u⟩
+  apply (div_le_iff₀ (by norm_num : (0:ℝ)<4)).mpr
+  refine v.le.trans (K.trans ?_)
+  exact (show ∀z:ℝ,0≤z→2*z≤z*4 from fun z hz=>by linarith) _ pos.le
 
 theorem normalized_scales {c e R : ℝ} (cp : 0<c) (ep : 0<e) (rp : 0<R) (coarse : 2≤c*R)
     {k : ℕ} (kp : 1≤k) (ks : (k:ℝ)≤e*R) (tiny : e≤c/32) :
@@ -54,15 +59,26 @@ theorem normalized_scales {c e R : ℝ} (cp : 0<c) (ep : 0<e) (rp : 0<R) (coarse
     beta^(K+1)≤(2*e)^(3/4:ℝ)*R^(3/4:ℝ) := by
   intro j K
   obtain ⟨a,b⟩:=floor_bin cp coarse
-  have ab : 4*(k:ℝ)<((2:ℕ)^j:ℝ) := by nlinarith only [a,ks,mul_le_mul_of_nonneg_right tiny rp.le,coarse]
+  change c*R/4≤((2:ℕ)^j:ℝ) at a
+  change ((2:ℕ)^j:ℝ)≤c*R at b
+  have ab : 4*(k:ℝ)<((2:ℕ)^j:ℝ) := by
+    calc 4*(k:ℝ)≤4*(e*R) := mul_le_mul_of_nonneg_left ks (by norm_num)
+         _ ≤4*((c/32)*R):=mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right tiny rp.le) (by norm_num)
+         _ = c*R/8 := by ring
+         _ < c*R/4 := (show ∀v:ℝ,0<v→v/8<v/4 from fun v h=>by linarith) _ (mul_pos cp rp)
+         _ ≤ _ := a
   have lt : 4*k<2^j := by exact_mod_cast ab
   obtain ⟨h0,h1⟩:=bin k kp
+  change 2^K≤k at h0
+  change k<2*2^K at h1
   have le : K≤j := by
     by_contra! h
     have H := Nat.pow_le_pow_right (by decide : 0<2) h.le
     change 2^j≤2^K at H;omega
   have ds : R/((2:ℕ)^j:ℝ)≤4/c := by
-    rw [div_le_div_iff₀ (by positivity) cp];nlinarith only [a]
+    rw [div_le_div_iff₀ (by positivity) cp]
+    have h:=(div_le_iff₀ (by norm_num : (0:ℝ)<4)).mp a
+    simpa only [mul_comm] using h
   refine ⟨by simpa only [pow_succ,mul_comm] using h1,lt,le,?_,?_,?_⟩
   · rw [alpha,dyadic_rpow,←Real.div_rpow rp.le (by positivity)]
     exact Real.rpow_le_rpow (by positivity) ds (by norm_num)
@@ -73,14 +89,16 @@ theorem normalized_scales {c e R : ℝ} (cp : 0<c) (ep : 0<e) (rp : 0<R) (coarse
     have Y : ((2:ℕ)^K:ℝ)≤(k:ℝ) := by exact_mod_cast h0
     push_cast
     rw [pow_succ]
-    linarith only [Y,ks]
+    norm_num only [Nat.cast_ofNat] at Y
+    nlinarith only [Y,ks]
 
 theorem small_constant {A b m : ℝ} (bp : 0<b) (mp : 0<m) :
     ∃ c:ℝ,0<c ∧ c<m ∧ A*c^(3/4:ℝ)<b := by
   have cv : Tendsto (fun z:ℝ => A*z^(3/4:ℝ)) (𝓝[>] 0) (𝓝 0) := by
     have H : ContinuousAt (fun z:ℝ=>A*z^(3/4:ℝ)) 0 := by fun_prop (disch:=norm_num)
-    simpa [Real.zero_rpow (by norm_num : (3/4:ℝ)≠0)] using H.continuousWithinAt (s:=Ioi 0)
-  have e := (cv.eventually (eventually_lt_nhds bp)).and ((eventually_lt_nhdsWithin_of_lt mp).and self_mem_nhdsWithin)
+    have t:=H.tendsto.mono_left (nhdsWithin_le_nhds (s:=Ioi 0))
+    simpa [Real.zero_rpow (by norm_num : (3/4:ℝ)≠0)] using t
+  have e := (cv.eventually (eventually_lt_nhds bp)).and (((eventually_lt_nhds mp).filter_mono nhdsWithin_le_nhds).and self_mem_nhdsWithin)
   obtain ⟨c,price,up,pos⟩:=e.exists
   exact ⟨c,pos,up,price⟩
 
