@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchTapePhysicalReportFees",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapePhysicalReportFees.lean",
+  "source_sha256": "32c712a799955e393075277f76d87448c4d6cd90eb43ac1978692b68bcd8871c",
+  "object_sha256": "0a6b945e8a26121fb0af6ec36fe2a0ef5b7a2e34a2bc60aac89339beb0f8040f",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapePhysicalReportFees\t32c712a799955e393075277f76d87448c4d6cd90eb43ac1978692b68bcd8871c\t0a6b945e8a26121fb0af6ec36fe2a0ef5b7a2e34a2bc60aac89339beb0f8040f\t7.692",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.report_real_fields",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.report_real_bank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.report_real_fields' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.report_real_bank' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchTapeReportModelTransfer",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeReportModelTransfer.lean",
+  "source_sha256": "d427a7d55f20d8de26fbe08cbef21c5102b8982686b44aa1005d366e1f5f99ae",
+  "object_sha256": "61f74ece516da3faaaad7f0f428eb219b6cbba143fee969b2e8a3ecbc5b86d47",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeReportModelTransfer\td427a7d55f20d8de26fbe08cbef21c5102b8982686b44aa1005d366e1f5f99ae\t61f74ece516da3faaaad7f0f428eb219b6cbba143fee969b2e8a3ecbc5b86d47\t2.816",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.reportAt_models",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.reportAt_models' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
