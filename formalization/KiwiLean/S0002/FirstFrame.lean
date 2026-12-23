@@ -12,9 +12,9 @@ open scoped InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private lemma normalized_distance (x : E) (h : x≠0) :
-    ‖x-normalize x‖=|‖x‖-1| := by
+    ‖x-NormedSpace.normalize x‖=|‖x‖-1| := by
   calc
-    _ = ‖(‖x‖-1) • normalize x‖ := by rw [sub_smul,one_smul,norm_smul_normalize]
+    _ = ‖(‖x‖-1) • NormedSpace.normalize x‖ := by rw [sub_smul,one_smul,norm_smul_normalize]
     _ = _ := by rw [norm_smul,Real.norm_eq_abs,norm_normalize h,mul_one]
 
 private lemma nearunit_square {x d : ℝ} (hd : 0≤d) (hsmall : d≤1/100)
@@ -44,10 +44,10 @@ theorem first_frame_of_three_points (A B : E) {d : ℝ} (hd : 0≤d) (ds : d≤1
   rw [idn,norm_add_sq_real] at C2
   have Cb := abs_le.mp C2
   have ab : |⟪A,B⟫_ℝ|≤6*d := abs_le.mpr ⟨by linarith,by linarith⟩
-  let e := normalize A
+  let e := NormedSpace.normalize A
   have he : ‖e‖=1 := norm_normalize A0
   let k := ⟪e,B⟫_ℝ
-  have keq : k=⟪A,B⟫_ℝ/‖A‖ := by dsimp [k,e,normalize];rw [real_inner_smul_left];ring
+  have keq : k=⟪A,B⟫_ℝ/‖A‖ := by dsimp [k,e,NormedSpace.normalize];rw [real_inner_smul_left];ring
   have k7 : |k|≤7*d := by
     rw [keq,abs_div,abs_of_pos Apos]
     apply (div_le_iff₀ Apos).2
@@ -67,12 +67,13 @@ theorem first_frame_of_three_points (A B : E) {d : ℝ} (hd : 0≤d) (ds : d≤1
     rw [W,norm_zero] at W8
     norm_num at W8
     linarith
-  refine ⟨e,normalize w,he,norm_normalize W0,?_,(normalized_distance A A0).le.trans hA,?_⟩
+  refine ⟨e,NormedSpace.normalize w,he,norm_normalize W0,?_,(normalized_distance A A0).le.trans hA,?_⟩
   · have ew : ⟪e,w⟫_ℝ=0 := by
       dsimp [w];rw [inner_sub_right,real_inner_smul_right,real_inner_self_eq_norm_sq,he];dsimp [k];ring
-    rw [normalize,real_inner_smul_right,ew,mul_zero]
-  · have tre := norm_sub_le B w (normalize w)
-    rw [gap,normalized_distance w W0] at tre;linarith
+    rw [NormedSpace.normalize,real_inner_smul_right,ew,mul_zero]
+  · have tre := dist_triangle B w (NormedSpace.normalize w)
+    simp only [dist_eq_norm] at tre
+    rw [gap,normalized_distance w W0] at tre;linarith only [tre,k7,W8]
 
 #print axioms first_frame_of_three_points
 end

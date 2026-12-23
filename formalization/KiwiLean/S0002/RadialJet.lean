@@ -1,6 +1,7 @@
 import KiwiLean.S0002.RadialPullback
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Tactic.FieldSimp
 
 /-! Exact first and second ε derivatives of the genuine pullback speed.
@@ -21,15 +22,14 @@ private theorem den_contDiff (d : ℝ) (n : ℕ) : ContDiff ℝ n (denominator d
 private theorem den_deriv (d t : ℝ) : HasDerivAt (denominator d) ((t*d^2)/(denominator d t)) t := by
   have v := (((hasDerivAt_id t).mul_const d).fun_pow 2).const_add 1
   have hv : (fun t : ℝ ↦ 1+(t*d)^2) t≠0 := by positivity
-  convert v.sqrt hv using 1
-  dsimp [denominator]
+  apply (v.sqrt hv).congr_deriv
+  simp only [id_eq,Nat.cast_ofNat,Nat.reduceSub,pow_one,one_mul,denominator]
   field_simp [Real.sqrt_ne_zero'.mpr (by positivity : 0 < 1+(t*d)^2)]
-  ring
 
 private theorem den_second_zero (d : ℝ) : deriv (deriv (denominator d)) 0=d^2 := by
   have e : deriv (denominator d) = fun t ↦ t*d^2/denominator d t := funext (fun t ↦ (den_deriv d t).deriv)
   rw [e]
-  have z := ((hasDerivAt_id (0:ℝ)).mul_const (d^2)).div (den_deriv d 0) (den_pos d 0).ne'
+  have z := ((hasDerivAt_id (0:ℝ)).mul_const (d^2)).fun_div (den_deriv d 0) (den_pos d 0).ne'
   simpa [den_zero] using z.deriv
 
 private theorem shift_zero (u z : E) (d : ℝ) : shiftedDirection u z d 0=z := by simp [shiftedDirection,den_zero]
@@ -42,7 +42,8 @@ private theorem shift_smooth (u z : E) (d : ℝ) (n : ℕ) : ContDiff ℝ n (shi
 private theorem shift_deriv_zero (u z : E) (d : ℝ) : HasDerivAt (shiftedDirection u z d) (d • u) 0 := by
   have a := (den_deriv d 0).inv (den_pos d 0).ne'
   have b := (hasDerivAt_const (0:ℝ) z).add (((hasDerivAt_id (0:ℝ)).mul_const d).smul_const u)
-  simpa [shiftedDirection,den_zero] using a.smul b
+  apply (a.smul b).congr_deriv
+  simp [den_zero]
 
 private theorem scalar_jet (a r : ℝ→ℝ) (ca : ContDiff ℝ 2 a) (cr : ContDiff ℝ 2 r)
     (r0 : r 0=1) (r1 : deriv r 0=0) :
@@ -57,8 +58,8 @@ private theorem scalar_jet (a r : ℝ→ℝ) (ca : ContDiff ℝ 2 a) (cr : ContD
   have cd (t : ℝ) : HasDerivAt c (c t*b t) t := by
     simpa [c,b] using ((hasDerivAt_id t).mul (ad t)).exp
   have bd : HasDerivAt b (2*deriv a 0) 0 := by
-    convert (ad 0).add ((hasDerivAt_id (0:ℝ)).mul (ad' 0)) using 1
-    dsimp;ring
+    apply ((ad 0).add ((hasDerivAt_id (0:ℝ)).mul (ad' 0))).congr_deriv
+    simp only [id_eq,one_mul,zero_mul,add_zero];ring
   have fd (t : ℝ) : deriv (fun s ↦ c s*r s) t=(c t*b t)*r t+c t*deriv r t := (cd t).mul (rd t) |>.deriv
   have fdd := ((((cd 0).mul bd).mul (rd 0)).add ((cd 0).mul (rd' 0))).deriv
   change deriv (fun t ↦ c t*r t) 0=_ ∧ deriv (deriv (fun t ↦ c t*r t)) 0=_
@@ -83,7 +84,8 @@ theorem unit_speed_jet (F : E→ℝ) (hF : ContDiff ℝ 2 F) (u z : E) (d : ℝ)
     have H := ((hF.differentiable (by decide) z).hasFDerivAt.comp_hasDerivAt_of_eq 0
       (shift_deriv_zero u z d) (shift_zero u z d).symm).const_sub (F u)
     change deriv (fun x ↦ F u-F (shiftedDirection u z d x)) 0=_
-    rw [H.deriv,map_smul];simp only [smul_eq_mul,neg_mul]
+    have D : deriv (fun x ↦ F u-F (shiftedDirection u z d x)) 0= -(fderiv ℝ F z (d • u)) := H.deriv
+    rw [D,map_smul];simp only [smul_eq_mul,neg_mul]
   have vd : deriv (denominator d) 0=0 := by simpa [den_zero] using (den_deriv d 0).deriv
   have H := scalar_jet a (denominator d) ac (den_contDiff d 2) (den_zero d) vd
   refine ⟨by simp [unitSpeedFactor,den_zero],H.1.trans a0,?_⟩

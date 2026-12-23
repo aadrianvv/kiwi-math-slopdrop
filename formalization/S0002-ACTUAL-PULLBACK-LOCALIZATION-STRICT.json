@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "invocation": "lean -j1 -DwarningAsError=true --error=hasSorry",
+  "scope": "Strict modules for unrestricted centrally antipodal AC round-speed loops and their physical radial image. Not yet a completed all-paths girth theorem.",
+  "modules": {
+    "EuclideanPerturbation": {
+      "source_sha256": "264bbbe760aeae62be66f44b110138419d3aa365ef1b7fee246971a79fe49c42",
+      "object_sha256": "26fa1915d136da3050d60afb16b04da1666dad8a9612bd443f0e6208bae3af0d",
+      "log_sha256": "b7e47aef3e889aded95598ae198da76077fd81707478471800da0942fc9ac650",
+      "strict_log": "'KiwiLean.S0002.PhysicalFourier.fEuclidean_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0002.PhysicalFourier.signed_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0002.PhysicalFourier.analytic_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "RadialPullback": {
+      "source_sha256": "7410318179d9dadf653685922004439df4b66ad788966eb48f2d7d3ddae94795",
+      "object_sha256": "d19faeb804d17afc3970a1bca53cbe9d82882f65e285d72b506837617c0b78d7",
+      "log_sha256": "5084139f613283ff746c0b83d6e5b06e34fde1b3fdeda943dce613d0cad2dc46",
+      "strict_log": "'KiwiLean.S0002.Pullback.inducedLength_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0002.Pullback.gauge_radial_differential' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0002.Pullback.physical_speed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "AntipodalSup": {
+      "source_sha256": "e394894e4437ee0a2943294a7165a68568b12c653d549e774b815a9248a3adbb",
+      "object_sha256": "c3c78c1c51f78d7dcb7531d529f90e45e01f836c75879125618754f203535d82",
+      "log_sha256": "72962d96a8f61f91fa26d25d6c49037b20beba7c02b6f4e2fabafd308c85f952",
+      "strict_log": "'KiwiLean.S0002.Spectral.antipodal_sup' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "FirstModeProjection": {
+      "source_sha256": "d26f24b3b36ddea853d4fcb0d9988d822ee96c1ac80b6b414de046dc0ec0c58b",
+      "object_sha256": "039ad1715390804ab60778ce1b9988a5e7e938927b7dc71b578debd069505d24",
+      "log_sha256": "e3750b12c0036a1ae4671e4d553a81747489e775396309d261e352edbe238910",
+      "strict_log": "'KiwiLean.S0002.Spectral.first_ellipse_controls_round_excess' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "FirstFrame": {
+      "source_sha256": "9f6eb1d3745ccdfbc45961cd7f2cde079ae515b0e022b0436e49feec0ed476bb",
+      "object_sha256": "b841cb7d1cf0d0b89c192c6db4ce460c2ab19d36be5a830bef14976027e9993e",
+      "log_sha256": "6cd8477f6777a63e382740f8d2a8e8d95e6e3d3c4a9f202a3a4c35231bfc76ba",
+      "strict_log": "'KiwiLean.S0002.Spectral.first_frame_of_three_points' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "EuclideanOrbit": {
+      "source_sha256": "2ade7e16ad27710dfa7087d7817649effb451f4bbf5918f546d5aab619ce89f0",
+      "object_sha256": "8db1478b33a1b4e1db07485800160cdcd2183c2eb5340d4a71604f9a6e50ce88",
+      "log_sha256": "1ff469d0c29398902393b45ff3e0bf59506cf9cf578f48fb9a0c4b02f1f8f8c5",
+      "strict_log": "'KiwiLean.S0002.PhysicalFourier.deriv_point' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0002.PhysicalFourier.deriv_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0002.PhysicalFourier.orbit_first_integral_zero' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "RadialJet": {
+      "source_sha256": "1b0f98ff3806b0bc7e5aab61bc1740c2e1f0a895948fe88690a1d1ec6117860c",
+      "object_sha256": "47848320d885f0d92fcc1a8e5188e26cc56801d4e093e8c7521140756e99e5e2",
+      "log_sha256": "34b5874f8fc5b3739b0fd30b3d30aa1b80ffdd514d043a8b7a65a1c0ef6f93db",
+      "strict_log": "'KiwiLean.S0002.Pullback.unit_speed_jet' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "SpeedObservables": {
+      "source_sha256": "2ddea9fd9761dbde5eda031b12d175344ce1b1215a12add05bc070435aa32901",
+      "object_sha256": "f18eb4598f943a054d6934d39605c455ea5e7240c61701c7c12422e585503668",
+      "log_sha256": "a3539bd23c297d5d40ad0520b8f206afb7132595834fd74cb9daea3895d980ee",
+      "strict_log": "'KiwiLean.S0002.Pullback.observable_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0002.Pullback.observable_continuity' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "RoundProjectionData": {
+      "source_sha256": "afd22c52bc32415b06fb5d34f778e5089b67d5ececa21b316883f342022236ca",
+      "object_sha256": "46800891c831737e6ff12969eb767e3633b0efd74d862639ab414c4fccf8aaad",
+      "log_sha256": "179b7ff4d073c91ba7bf97d66dceab91b12f0d6adea6a5fe82cbed7dcab51cb5",
+      "strict_log": "'KiwiLean.S0002.Spectral.round_parseval_data' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  }
+}
