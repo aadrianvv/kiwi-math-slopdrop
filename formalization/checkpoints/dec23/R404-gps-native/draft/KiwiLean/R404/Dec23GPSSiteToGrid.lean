@@ -61,18 +61,16 @@ theorem cell_union_exact (tag:I→J) (z:I→Z) (c:Cloud (Z×Bias)) (j:J) (t:Bias
     constructor
     · intro H;by_contra no;apply H;intro k hk mem;exact no ⟨k,hk,mem⟩
     · rintro ⟨k,hk,mem⟩ H;exact H k hk mem
-  have yes {K:Type*} (P:K→Set (Z×Bias)) (i:K):
-      occupancy P c i=true ↔ ∃k<c.1,c.2 k∈P i:=by
-    by_cases H:c∈avoids (P i)
-    · simp [occupancy,H,←hit]
-    · simp [occupancy,H,←hit]
+  have yes (A:Set (Z×Bias)):
+      (if c∈avoids A then false else true)=true ↔ ∃k<c.1,c.2 k∈A:=by
+    rw [←hit];by_cases H:c∈avoids A <;> simp [H]
   constructor
   · intro h
-    obtain ⟨k,hk,⟨⟨i,tagI,loc⟩,time⟩⟩:=(yes (timedCell (cellPoints tag z) (fun _=>t)) j).mp h
-    exact ⟨i,tagI,(yes (siteCell z (fun _=>t)) i).mpr ⟨k,hk,loc,time⟩⟩
+    obtain ⟨k,hk,⟨⟨i,tagI,loc⟩,time⟩⟩:=(yes (timedCell (cellPoints tag z) (fun _=>t) j)).mp h
+    exact ⟨i,tagI,(yes (siteCell z (fun _=>t) i)).mpr ⟨k,hk,loc,time⟩⟩
   · rintro ⟨i,tagI,active⟩
-    obtain ⟨k,hk,loc,time⟩:=(yes (siteCell z (fun _=>t)) i).mp active
-    exact (yes (timedCell (cellPoints tag z) (fun _=>t)) j).mpr ⟨k,hk,⟨i,tagI,loc⟩,time⟩
+    obtain ⟨k,hk,loc,time⟩:=(yes (siteCell z (fun _=>t) i)).mp active
+    exact (yes (timedCell (cellPoints tag z) (fun _=>t) j)).mpr ⟨k,hk,⟨i,tagI,loc⟩,time⟩
 
 #print axioms cell_clock_process
 #print axioms cell_union_exact

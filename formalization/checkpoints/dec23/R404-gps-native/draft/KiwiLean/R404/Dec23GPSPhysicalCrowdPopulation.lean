@@ -26,7 +26,9 @@ theorem expected_crowd (p:Icc (0:ℝ) 1) (W:Finset Site) (s t:ℕ):
     (integral_indicator_one ((meas_crowd_origin s t).preimage (measurePreserving_shiftConfig p z).measurable)).trans
       ((measurePreserving_shiftConfig p z).measureReal_preimage (meas_crowd_origin s t).nullMeasurableSet)
   unfold crowdCount
-  rw [integral_finsetSum W (fun z _=>(integrable_const 1).indicator ((meas_crowd_origin s t).preimage (measurePreserving_shiftConfig p z).measurable))]
+  have it (z:Site):Integrable ((crowdEvent z s t).indicator (fun _=>(1:ℝ))) (siteLaw p):=
+    (integrable_const 1).indicator ((meas_crowd_origin s t).preimage (measurePreserving_shiftConfig p z).measurable)
+  rw [integral_finsetSum W (fun z _=>it z)]
   simp_rw [E];simp
 
 theorem child_count_le {W C:Finset Site} (within:C⊆W) {s t:ℕ} {w:Config}

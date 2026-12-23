@@ -53,7 +53,7 @@ theorem rim_of_levels {f:Site→ℝ} {a L:ℝ} (step:∀x y,adjacent x y→|f x-
 
 theorem far_from_rim {f:Site→ℝ} {a L H:ℝ} (lo:0≤L)
     (lip:∀x y,|f x-f y|≤L*(latticeDist x y:ℝ)) (step:∀x y,adjacent x y→|f x-f y|≤H)
-    {r:ℕ} {u:Site} (far:L*(r:ℝ)+H<|f u-a|):
+    {r:ℕ} {u:Site} (far:L*(r:ℝ)+H < |f u-a|):
     ∀x∈innerRim {z|f z<a},r≤latticeDist u x:=by
   intro x rim
   by_contra! small

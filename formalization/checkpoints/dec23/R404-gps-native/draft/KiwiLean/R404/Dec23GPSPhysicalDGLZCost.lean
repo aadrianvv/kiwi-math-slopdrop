@@ -1,5 +1,5 @@
 import KiwiLean.R404.Dec23GPSStaticMixedWord
-import KiwiLean.R404.Dec23GPSMixedShell
+import KiwiLean.R404.Dec23GPSRowBase
 import KiwiLean.R404.Dec23GPSContinuousScales
 import KiwiLean.R404.Dec23GPSUnmarkedWordClip
 
@@ -40,7 +40,7 @@ theorem mixed_static_costs {D:ℝ→Set Site} {B:ℝ} {N:ℕ}
   · intro s t hs st
     have power:∀v:ℝ,2*u s≤v→PhysicalArm.weight D half 4 (u s) v≤W*(u s/v)^(1:ℝ):=by
       intro v sep;simpa only [Real.rpow_one] using mac (u s) v (scale s hs) sep
-    simpa only [Real.rpow_one] using clipped_disk_cost disks P.start (by norm_num : (0:ℝ)≤1) w0 hs st power
+    simpa only [Real.rpow_one,criticalWords,staticEvent,L,k] using clipped_disk_cost disks P.start (by norm_num : (0:ℝ)≤1) w0 hs st power
 
 theorem dyadic_mixed_constants {D:ℝ→Set Site} {B:ℝ} {N:ℕ}
     (disks:PhysicalArm.DiskMasks D B) (P:UnmarkedMixedFour D N):
@@ -65,20 +65,19 @@ theorem dyadic_mixed_constants {D:ℝ→Set Site} {B:ℝ} {N:ℕ}
   · subst i
     simp only [pow_zero,mul_one,Nat.cast_ofNat] at gap e ⊢
     have R:=rooted _ gap
-    rw [e,Real.div_rpow (by norm_num) (by positivity),Real.mul_rpow (by norm_num : (0:ℝ)≤32) (by norm_num)] at R
+    rw [e,Real.div_rpow (by norm_num) (by positivity)] at R
     have ca:C*(32:ℝ)^(5/4:ℝ)≤A:=(le_max_left _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
     have l:=mul_le_mul_of_nonneg_right ca (show 0≤1/alpha^j by positivity)
     rw [alpha,dyadic_rpow] at l
     change _≤A*(1/alpha^j);rw [alpha,dyadic_rpow]
-    simp only [Real.one_rpow,one_mul,mul_one] at R
-    exact R.trans (by linarith only [l])
+    exact R.trans (by convert l using 1 <;> ring)
   · have R:=rough _ _ (by have:=Nat.one_le_pow i 2 (by decide);omega : 1≤4*2^i) gap
     rw [e] at R
     have wa:W*32≤A:=(le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
     have b:=mul_le_mul_of_nonneg_right wa (show 0≤(2:ℝ)^i/(2:ℝ)^j by positivity)
     simp only [rowBase,ite_eq_right z]
     push_cast at R
-    exact R.trans (by linarith only [b])
+    exact R.trans (by convert b using 1 <;> ring)
 
 #print axioms dyadic_mixed_constants
 end KiwiLean.R404.Triangular.GPSLocal
