@@ -1,0 +1,102 @@
+# R404 GPS state/trajectory prior: precise scope
+
+This is a checkpoint, not a Stauffer badge. The process below is triangular
+**site** percolation with independent Bernoulli marks, in the actual Kiwi
+physical conventions. No literature result is introduced as a Lean axiom.
+
+## Quantifiers and a real correction
+
+The older `GPSWeakTrajectoryInput.meshSlice` demanded the exact biased
+marginal for every positive R. Its `fourArm R` counts four alternating
+non-origin paths to hexagons meeting the boundary of the physical square.
+For 0<R<1/4, that square can meet only the origin tile, so this event is
+empty. Lean's division by zero would assign the *same* time to every
+interior bias. Distinct biases give distinct genuine quad-state laws: a
+probe rectangle inside a single pixel has crossing probability exactly p.
+Thus this was too strong for a real prior. The ranked implication does not
+use it. There is exactly one consumer of the slice identity in the shared
+510-file R404 source: `GPSWeakTrajectoryInput.to_weakStateLimit`; it uses
+eventual equality along a positive sequence of radii tending to infinity.
+Our repaired contract uses *one* cofinal set of R for **all** p in (0,1).
+The arbitrary compact time interval, target τ, approximation sequence p(R),
+finite mark family and ranked uniform λ windows keep their original
+quantifiers. No time-dependent cutoff is needed for this correction.
+
+## What the actual discrete process buys
+
+The mesh-side trajectory can be constructed on probability-one independent
+uniform marks indexed by all of ℤ². The critical bias is 1/2; at real time
+t with rate r≥0 the bias is exp(rt)/2 on the negative half-line and
+1−exp(−rt)/2 on the nonnegative half-line. This is monotone and one-time
+laws are the literal infinite product site laws (not finite marginals only).
+At a positive rate its inverse is the native signed-log GPS expression at
+every p in (0,1). Each sample has an actual càdlàg configuration path, and
+for every prescribed real time the configuration path is continuous almost
+surely on all sites simultaneously. Both assertions survive continuous
+encoding. None of these *microscopic* no-jump assertions may be used as if
+the analogous continuum statement followed automatically from weak
+path convergence. The cofinal evaluation proof does not make that inference.
+
+The two members of the source clock are separately verifiable under a small
+lossless import proposal. The complete file bodies of
+`TriangularClockThreads.lean` and `TriangularClockSquare.lean` outside imports
+match the incumbent byte-for-byte, including all definitions and all proofs.
+The proposal moves elementary Voronoi lemmas and the measurable finite-read
+interface from their previous large dependencies into small shared modules.
+It does not replace the clock with a graph box or algebraically comparable
+weight. `refactor-identity.json` records the full original and proposed SHAs
+and common body hashes. The standard shared clock and optional refactor
+are distinguishable in all receipts.
+
+## What is actually missing for the continuum process
+
+1. **Schramm–Smirnov critical joint state and pivotal measures.** For the
+   actual embedded triangular configurations, joint convergence in the quad
+   space with the cutoff pivotal measures; the pivotal limit is a function
+   of the same critical configuration. Quantitative one-arm and individual
+   Cardy crossing lemmas, even native ones on R398 finite domains, do not
+   give this joint statement. See Garban–Pete–Schramm,
+   [Pivotal, cluster and interface measures](https://arxiv.org/abs/1008.1378).
+2. **Cutoff marked network determination and stability.** Use the marked
+   configurations to decide a macroscopic quad crossing continuously almost
+   surely, and bound the probability/distance of a disagreement with the
+   full dynamics as the cutoff goes to zero, uniformly in the fine mesh.
+   Convergence of one-dimensional Poisson counts alone does not determine
+   the network or imply the uniform error.
+3. **Common process and topology.** Construct the resulting full-plane
+   càdlàg limit, convergence on compact time windows and continuity a.s. at
+   each deterministic time. GPS [Theorems 9.4, 9.5, 9.8 and Proposition
+   9.6](https://arxiv.org/pdf/1305.5526) are the exact relevant published
+   results. The fixed-state convergence and crossing-continuity in
+   Theorem 9.5 must not be conflated with mere path-space convergence.
+   Native `TriangularShortcutEncodedSubbasis` proves continuity of the
+   *discrete* quad encoding once its real Schramm–Smirnov realization and
+   subbasis are identified; it does not construct the full continuum law.
+
+A narrower possible route uses a convergence-determining family of finite
+monotone crossing tests at fixed rational near-critical parameters, plus
+a quantitative pivotal modulus to handle changing parameters. It bypasses
+full process topology but does **not** eliminate the critical-state /
+joint-pivotal convergence and macroscopic uniqueness problem. OpenAI
+`math/lean` 213 and 214 concern different percolation models/theorems; its
+paper catalogue's closer #224 uses the triangular near-critical *reference
+law* for a Voronoi universality result and its current lean/docs listing
+does not contain a #224 source module. No actual native GPS process
+provider has been identified in the checked sources. The remaining gap is
+a substantial foundational formalization, not a one-line application or an
+estimate of a few recompilations.
+
+## Replay inventory
+
+Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
+
+- `KiwiLean.R404.Dec23GPSCadlagMarks`
+- `KiwiLean.R404.Dec23GPSCalibration`
+- `KiwiLean.R404.Dec23GPSFourRays`
+- `KiwiLean.R404.Dec23GPSMarkedPathLaw`
+- `KiwiLean.R404.Dec23GPSMovingTime`
+- `KiwiLean.R404.Dec23GPSPoissonCutoff`
+- `KiwiLean.R404.Dec23GPSUniformClock`
+- `KiwiLean.R404.Dec23GPSUniformMarks`
+
+The optional variant is in `formalization/optional/r404-gps-clock-refactor`. The two clock modules have unchanged entire nonimport bodies. Five variant modules passed; the accompanying three modified legacy reexports (PeelGauge, PeelConvex, TriangularCylinderHarris) describe a proposed coherent import refactor and are NOT counted as freshly replayed. Three full-rank-facing / obstruction files in `draft/` are explicit, not marked verified. No `sorry` or custom axiom has been used to check any claim in the receipt. No completed R404 badge is asserted.
