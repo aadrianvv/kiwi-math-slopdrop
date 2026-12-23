@@ -27,11 +27,11 @@ theorem true_two_wall_sum (A:Finset Site) (c:Site) (r:ℕ) (inBox:∀x∈A,latti
   · intro i hi
     obtain ⟨x,hx,rfl⟩:=mem_image.mp hi
     rw [twoDepth_geometry]
-    exact add_le_add_left (by exact_mod_cast (axes x hx).1) _
+    exact add_le_add_right (by exact_mod_cast (axes x hx).1) _
   · intro i hi
     obtain ⟨x,hx,rfl⟩:=mem_image.mp hi
     rw [twoDepth_geometry]
-    exact add_le_add_left (by exact_mod_cast (axes x hx).2) _
+    exact add_le_add_right (by exact_mod_cast (axes x hx).2) _
   · intro x hx
     rw [twoDepth_geometry,twoDepth_geometry]
     apply (point x hx).trans (mul_le_mul_of_nonneg_left ?_ C0)
@@ -41,10 +41,10 @@ theorem true_two_wall_sum (A:Finset Site) (c:Site) (r:ℕ) (inBox:∀x∈A,latti
     have Yp:0<Yd:=by dsimp only [Yd];positivity
     have xh:Xd≤axialCornerDepth c x r:=by
       unfold Xd axialCornerDepth cornerGap
-      exact add_le_add_left (by exact_mod_cast (le_max_left (poleGap c.1 x.1 r) (poleGap c.2 x.2 r))) _
+      exact add_le_add_right (by exact_mod_cast (le_max_left (poleGap c.1 x.1 r) (poleGap c.2 x.2 r))) _
     have yh:Yd≤axialCornerDepth c x r:=by
       unfold Yd axialCornerDepth cornerGap
-      exact add_le_add_left (by exact_mod_cast (le_max_right (poleGap c.1 x.1 r) (poleGap c.2 x.2 r))) _
+      exact add_le_add_right (by exact_mod_cast (le_max_right (poleGap c.1 x.1 r) (poleGap c.2 x.2 r))) _
     rcases symmetric_depth_is_coordinate c x r with h|h
     · have eq:axialWallDepth c x r=Xd:=by simp only [axialWallDepth,Xd,h]
       rw [eq]

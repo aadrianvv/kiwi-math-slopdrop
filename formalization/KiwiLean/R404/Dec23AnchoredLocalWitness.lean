@@ -27,13 +27,13 @@ theorem anchored_local_pivot_witness {c:Site}{r T k N M m:ℕ}(v:Board c T) (R S
     · exact compressed_actual_flag (m:=m+1) v R budget up r0 (room h) (apart h)
     · have eq:N=0:=by omega
       intro w _
-      exact Or.inl (by simp only [eq,phaseRun,ite_eq_left rfl,mem_univ])
+      exact Or.inl (by simp [eq,phaseRun])
   have og:shellTimeFlag k c r T v.val⊆O:=by
     by_cases h:0<M
     · exact compressed_edge_flag (m:=m+1) v S budget rp rT upS s0 (ports h) (far h)
     · have eq:M=0:=by omega
       intro w _
-      exact Or.inl (by simp only [eq,threeRun,ite_eq_left rfl,mem_univ])
+      exact Or.inl (by simp [eq,threeRun])
   have inc:shellTimeFlag k c r T v.val⊆I∩O:=fun _ w=>⟨ig w,og w⟩
   have iread:=compressed_reads (nested_run_board v.val up.monotone) (m+1) _ _ (phase_reads_grid 2 v.val R) (phase_reads_grid 4 v.val R) 0 N (Nat.zero_le _)
   have oread:=compressed_reads (nested_run_board v.val upS.monotone) (m+1) _ _ (three_reads_grid v.val S) (three_reads_grid v.val S) 0 M (Nat.zero_le _)

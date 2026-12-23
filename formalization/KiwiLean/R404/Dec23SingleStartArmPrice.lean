@@ -19,7 +19,7 @@ theorem anchored_phase_to_grid {p:Icc (0:ℝ) 1}(k:ℕ) (x:Site){K e:ℝ}(K1:1�
     apply raw_power_to_grid H K1 e0 a N a2
     intro s t _ st tN
     by_cases q:s=a
-    · subst s;simpa only [H,ite_eq_left rfl] using raw t st tN
+    · subst s;simpa [H,phaseCost] using raw t st tN
     · simp only [H,ite_eq_right q,measureReal_empty]
       exact mul_nonneg K0 (Real.rpow_nonneg (by positivity) _)
   intro j jN

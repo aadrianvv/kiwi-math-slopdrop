@@ -1,5 +1,6 @@
 import KiwiLean.R404.Dec23FlexibleQueryWeight
 import KiwiLean.R404.Dec23AnnularBothGates
+import KiwiLean.R404.Dec23ShellScaleInventory
 noncomputable section
 namespace KiwiLean.R404.Triangular.ArmMenger
 open Set MeasureTheory Real Pivotal KiwiLean.R398.Arm
@@ -24,8 +25,9 @@ theorem smaller_gate_outside {Q:ShellQuery} {K:ℝ}{p:Icc (0:ℝ) 1}(cp:(critica
     phaseCost p Q.whites Q.center s Q.outer≤K*((s:ℝ)/Q.outer)^(freeExponent Q.whites):=by
   let A:ShellQuery:=⟨Q.center,Q.whites,s,Q.outer,Q.kind,Q.pos.trans gt,le⟩
   have cap:=lower A (larger_inner_rank (A:=A) (B:=Q) rfl gt) p cp le_rfl
-  change _≤K*((s:ℝ)/Q.outer)^(phaseExponent Q.whites s) at cap
-  simpa only [phaseExponent,freeExponent,ite_eq_right (not_le.mpr large)] using cap
+  change phaseCost p Q.whites Q.center s Q.outer≤K*((s:ℝ)/Q.outer)^(phaseExponent Q.whites s) at cap
+  have same:phaseExponent Q.whites s=freeExponent Q.whites:=by simp [phaseExponent,freeExponent,not_le.mpr large]
+  rwa [same] at cap
 
 theorem flag_empty_before_source {c x:Site}{r T k:ℕ}(off:latticeDist c x<r):shellTimeFlag k c r T x=∅:=by
   apply eq_empty_iff_forall_notMem.mpr

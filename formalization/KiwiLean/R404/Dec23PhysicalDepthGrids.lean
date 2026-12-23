@@ -26,7 +26,10 @@ theorem depth_grids_exist {d h:ℕ}(dh:d≤h):Nonempty (DepthGrids d h):=by
   obtain ⟨M,ma,am⟩:=dyadic_depth (a:=a) (by omega) (na.trans tar)
   let b:=geomGrid a M
   have nstep:0<N→3<a:=fun hn=>(show geomGrid 3 0<geomGrid 3 N from (geomGrid_strict (by decide:0<3)) hn)
-  have mstep:0<M→3<b:=fun hm=>a3.trans_lt (show geomGrid a 0<geomGrid a M from (geomGrid_strict (by omega:0<a)) hm)
+  have mstep:0<M→3<b:=by
+    intro hm
+    apply a3.trans_lt
+    simpa only [geomGrid,pow_zero,mul_one,b] using (geomGrid_strict (by omega:0<a) (show 0<M from hm))
   change depthTarget d<2*a at an
   change depthTarget h<2*b at am
   change a≤depthTarget d at na
@@ -61,7 +64,7 @@ theorem DepthGrids.price {d h:ℕ}(G:DepthGrids d h){e g:ℝ}(e0:0≤e) (g0:0≤
   have o:=grid_with_factor g0 (Nat.succ_pos h) G.coverOuter
   have a:geomGrid 3 G.N≤3*(d+1):=by have cap:=G.localBound;unfold depthTarget at cap;omega
   have left:(((2:ℝ)^e)⁻¹)^G.N≤(48/D)^e:=by
-    convert l using 2 <;> dsimp only [D] <;> push_cast <;> ring
+    convert l using 2; dsimp only [D]; push_cast; ring
   have right:(((2:ℝ)^g)⁻¹)^G.M≤(48*(D/H))^g:=by
     apply o.trans (Real.rpow_le_rpow (by positivity) ?_ g0)
     have ar:((geomGrid 3 G.N:ℕ):ℝ)≤3*D:=by
