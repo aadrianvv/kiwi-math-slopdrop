@@ -6,7 +6,7 @@ parameter by o(R^{-3/4}) changes ordinary whole-plane many-point connectivity
 by o(R^{-j·5/48}). Both the law and tags are genuine lattice objects. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.PeriodicPlateau
-open Set Filter Real Metric MeasureTheory Pivotal ArmMenger
+open Set Filter Real Metric MeasureTheory Pivotal ArmMenger KiwiLean.R398.Arm
 open scoped ENNReal Classical Topology BigOperators
 
 theorem middle_tilt {x y w c t J:ℝ}(tp:0<t)(wx:w∈Set.uIcc x y)
@@ -49,7 +49,7 @@ theorem true_moving_many_tag_change {β ι:Type*} [Fintype ι] [Nonempty ι]{l:F
   obtain ⟨γ,gp,_,P,_Pp,H⟩:=physical_many_tag_holder
   let C:=P*(2*A^(k+1)+normalizedTorusConst k A b)
   have dp:Tendsto (fun n=>(d n)^γ) l (𝓝 0):=by
-    simpa [Real.zero_rpow gp.ne'] using (Real.continuousAt_rpow_const (0:ℝ) γ (Or.inr gp.le)).tendsto.comp d0
+    simpa only [Real.zero_rpow gp.ne',Function.comp_def] using (Real.continuousAt_rpow_const (0:ℝ) γ (Or.inr gp.le)).tendsto.comp d0
   have H0:Tendsto (fun n=>(s n:ℝ)^h*E n) l (𝓝 0):=by
     apply squeeze_zero' (Eventually.of_forall (fun n=>mul_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _) (abs_nonneg _))) _ (by simpa only [mul_zero] using dp.const_mul C)
     filter_upwards [inf.eventually layout,scale,endcaps,d0.eventually (Iio_mem_nhds zero_lt_one)] with n geom sc both small

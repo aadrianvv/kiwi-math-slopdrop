@@ -10,10 +10,10 @@ open Set Filter Real MeasureTheory Function Pivotal PeriodicPlateau KiwiLean.R39
 open scoped ENNReal NNReal Topology Classical
 
 theorem floor_root_packet {m:ℕ}(R:ℝ)(y:Fin m→ℝ×ℝ):
-    (planeRoot (latticeFloorSite R ((Fin.cons (0:ℝ×ℝ) y) 0))
-      (fun j=>latticeFloorSite R (Fin.cons (0:ℝ×ℝ) y j)))=
-    jointOrigin (Fin.cons 0 (fun j=>latticeFloorSite R (y j))):=by
-  have E:(fun j=>latticeFloorSite R (Fin.cons (0:ℝ×ℝ) y j))=Fin.cons 0 (fun j=>latticeFloorSite R (y j)):=by
+    (planeRoot (latticeFloorSite R ((Fin.cons (α:=fun _:Fin (m+1)=>ℝ×ℝ) (0:ℝ×ℝ) y) 0))
+      (fun j=>latticeFloorSite R (Fin.cons (α:=fun _:Fin (m+1)=>ℝ×ℝ) (0:ℝ×ℝ) y j)))=
+    jointOrigin (Fin.cons (α:=fun _:Fin (m+1)=>Site) 0 (fun j=>latticeFloorSite R (y j))):=by
+  have E:(fun j=>latticeFloorSite R (Fin.cons (α:=fun _:Fin (m+1)=>ℝ×ℝ) (0:ℝ×ℝ) y j))=Fin.cons (α:=fun _:Fin (m+1)=>Site) 0 (fun j=>latticeFloorSite R (y j)):=by
     funext j
     refine Fin.cases ?_ (fun _=>rfl) j
     exact latticeFloorSite_zero R
@@ -25,7 +25,7 @@ theorem physical_zero_tag_change {ι:Type*}{l:Filter ι}
     {M D J:ℝ}(env:CriticalEnvelope M D)(J1:1≤J)(four:UniformFourBoxWindow 1 J)
     {R:ι→ℝ}(inf:Tendsto R l atTop)(p:ι→Icc (0:ℝ) 1)
     (small:Tendsto (fun n=>|(p n:ℝ)-(critical:ℝ)| * (R n)^(3/4:ℝ)) l (𝓝 0))
-    {m:ℕ}(mp:0<m)(y:Fin m→ℝ×ℝ)(inj:Injective (Fin.cons (0:ℝ×ℝ) y)):
+    {m:ℕ}(mp:0<m)(y:Fin m→ℝ×ℝ)(inj:Injective (Fin.cons (α:=fun _:Fin (m+1)=>ℝ×ℝ) (0:ℝ×ℝ) y)):
     Tendsto (fun n=>|sampledTagMass (p n) (R n) y-sampledTagMass critical (R n) y|) l (𝓝 0):=by
   let : Nontrivial (Fin (m+1)):=Fin.nontrivial_iff_two_le.mpr (by omega)
   let other:=fun i:Fin (m+1)=>(exists_ne i).choose
@@ -33,7 +33,7 @@ theorem physical_zero_tag_change {ι:Type*}{l:Filter ι}
   have caps:∀ᶠ n in l,|(critical:ℝ)-(critical:ℝ)| * (R n)^(3/4:ℝ)≤1 ∧ |(p n:ℝ)-(critical:ℝ)| * (R n)^(3/4:ℝ)≤1:=by
     filter_upwards [small.eventually (Iio_mem_nhds zero_lt_one)] with n h
     exact ⟨by simp,h.le⟩
-  have H:=true_moving_many_tag_change env J1 four (Fin.cons (0:ℝ×ℝ) y) inj 0 other diff R (fun _=>critical) p inf zero_le_one caps small
+  have H:=true_moving_many_tag_change env J1 four (Fin.cons (α:=fun _:Fin (m+1)=>ℝ×ℝ) (0:ℝ×ℝ) y) inj 0 other diff R (fun _=>critical) p inf zero_le_one caps small
   refine H.congr' ?_
   filter_upwards [inf.eventually (eventually_gt_atTop (0:ℝ))] with n rp
   dsimp only

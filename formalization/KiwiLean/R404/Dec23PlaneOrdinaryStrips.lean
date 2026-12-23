@@ -53,7 +53,7 @@ theorem ordinary_from_true_strips {ι σ:Type*}{z:ι→PhysicalPlane}{o:ι}{lam 
       with R strip large rp
     intro i t wide small
     have cap:(t:ℝ)≤a*R:=by nlinarith only [small,mul_lt_mul_of_pos_right ba rp,mul_pos bp rp]
-    have mpos:1≤⌊a*R⌋₊:=Nat.le_floor (by simpa only [Nat.cast_one] using large)
+    have mpos:1≤⌊a*R⌋₊:=Nat.le_floor (by simpa only [Nat.cast_one,id_eq] using large)
     have tm:t≤⌊a*R⌋₊:=Nat.le_floor cap
     have ringPrice:=strip.open_circuit mpos ((f j).points R i) wide (j:=20) (by decide) (by omega)
     apply (ENNReal.toReal_le_toReal ENNReal.coe_ne_top (measure_ne_top _ _)).mp
@@ -69,7 +69,7 @@ theorem ordinary_from_true_strips {ι σ:Type*}{z:ι→PhysicalPlane}{o:ι}{lam 
     obtain ⟨lo,hi⟩:=history_scale_bounds hn h₁ h₂ rp (by linarith only [S]) hk
     let H:=insideOutHistoryScale R ν k
     have W:1024≤H:=by exact_mod_cast (show (1024:ℝ)≤H by linarith only [lo,S])
-    have mpos:1≤⌊a*R⌋₊:=Nat.le_floor (by simpa only [Nat.cast_one] using aR)
+    have mpos:1≤⌊a*R⌋₊:=Nat.le_floor (by simpa only [Nat.cast_one,id_eq] using aR)
     have wh:(36*H:ℕ)≤⌊a*R⌋₊:=by
       apply Nat.le_floor
       rw [Nat.cast_mul,Nat.cast_ofNat]
