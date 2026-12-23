@@ -6,7 +6,7 @@
 
 1. A script read every note in the 21 allowed folders of `research/major-open-problems-2026-12-16/` (2,388 notes), extracted titles, source sentences, links and limitation sentences, and clustered the notes by cited source. The excluded folders were not scanned.
 2. The collections that are freely readable were opened. For each one, noted problems were tabulated and the remaining problems were read for neighbours of solved ones.
-3. Candidates were searched on arXiv, Zenodo, OpenAlex and zbMATH Open (scripts, two queries each), plus a general web search and a web search restricted to hexagonmath.org. That site's `/search` page was never queried. For four collections the list of citing works in OpenAlex was also read (Maz'ya 2018; Hayman–Lingham; Valentine 1953; Klee 1960). This removed about 40 problems that a table of notes alone would have suggested.
+3. Candidates were searched on arXiv, Zenodo, OpenAlex and zbMATH Open (scripts, two queries each), plus a general web search and a web search restricted to hexagonmath.org. That site's `/search` page was never queried. For four collections the list of citing works in OpenAlex was also read (Maz'ya 2018; Hayman–Lingham; Valentine 1953; Klee 1960). This removed roughly 40 problems that a table of notes alone would have suggested.
 
 **Limits of the pre-check.** Keyword searches on Zenodo, OpenAlex and zbMATH often returned unrelated papers, so "nothing found" is weak evidence. Every prover should repeat the search. Note paths below are relative to `research/major-open-problems-2026-12-16/`.
 
@@ -86,11 +86,11 @@
 ### 8. Gardner, modified Problem 3.2 for projections of dimension k ≥ 3
 
 - **Statement** ([Gardner's update 3.0, p. 8](https://faculty.gardner.wwu.edu/Update%20Version%203_0.pdf#page=8)): "Suppose that 2 < k ≤ n − 1, and that K₁ and K₂ are convex bodies in Eⁿ such that K₁|S is congruent to K₂|S for all S ∈ G(n, k). Are K₁ and K₂ equal, up to a translation and a reflection in a proper subspace?" The update lists it as open.
-- **Repository:** `../opus-research/congruentproj/` settles the companion question (directly congruent planar projections, n = 3).
+- **Repository:** the companion question (directly congruent planar projections) has a positive answer. It was first posted by Yiheng Fang (Zenodo 24591325, [Hexagon 2612.00158](https://hexagonmath.org/2612.00158v1)) and proved independently in `research/opus-research/congruentproj/`.
 - **Missing piece:** isometries of determinant −1 and all k ≥ 3.
 - **Lead.** For k ≥ 3 any two small boundary patches are seen together by many k-planes, which should couple the pieces that Zhang reflects independently when k = 2.
 - **First step.** Decide whether Zhang's k = 2 construction ([arXiv:1711.10445](https://arxiv.org/abs/1711.10445)) can survive for n = 4, k = 3. Then try the smooth case with generic projections.
-- **Chance:** low to medium. **Pre-check.** Web: polytopes are known (Myroshnychenko–Ryabogin, arXiv:1611.09273), and nothing covers general bodies with k ≥ 3. Hexagon-restricted: only a planar-shadow preprint. Scripts: the k = 2 papers, arXiv:1801.08987 (directly congruent projections in R⁵), and a November 2026 preprint on directly congruent planar shadows (Zenodo 24591325). None is stated for k ≥ 3 with reflections; read arXiv:1801.08987 first.
+- **Chance:** low to medium. **Pre-check.** Web: polytopes are known (Myroshnychenko–Ryabogin, arXiv:1611.09273), and nothing covers general bodies with k ≥ 3. Hexagon-restricted: only a planar-shadow preprint. Scripts: the k = 2 papers, arXiv:1801.08987 (directly congruent projections in R⁵), and Fang's preprint. None is stated for k ≥ 3 with reflections; read arXiv:1801.08987 first.
 
 ### 9. Bianchi–Gruber 1987, Conjecture 2: axially symmetric visual cones from one sphere
 
@@ -134,7 +134,7 @@
 | Collection | Problems with notes, and verdict | Open, no note |
 |---|---|---|
 | Klee 1960 | K6 finite levels only; K17 full (R); K18(ii), K18(iii) full; K19 first problem full; K22 (R) | K13; K19 second problem; K10, K11; K16 second question (= Busemann–Petty 5) |
-| Gardner, *Geometric Tomography*, update 3.0 | 3.2 direct motions, 7.6 (R); 1.5 no Hölder stability; 3.9 polynomial support only; 8.6–8.7 local ("not classifications of arbitrary star bodies"); 8.9 local; 9.5 local, including n = 10 | modified 3.1/3.2 with k ≥ 3; 1.1, 2.1, 2.2, 2.8, 4.4, 5.2, 5.6; 8.9(ii),(iii); 9.4 |
+| Gardner, *Geometric Tomography*, update 3.0 | 3.2 direct motions (R; Fang has priority), 7.6 (R); 1.5 no Hölder stability; 3.9 polynomial support only; 8.6–8.7 local ("not classifications of arbitrary star bodies"); 8.9 local; 9.5 local, including n = 10 | modified 3.1/3.2 with k ≥ 3; 1.1, 2.1, 2.2, 2.8, 4.4, 5.2, 5.6; 8.9(ii),(iii); 9.4 |
 | Ryabogin–Yaskin–Zvavitch | 1, 5, 6, 17 full (R); 4 counterexample; 11 for polynomial supports; 14 local; 15, 16 partial (R) | 9, 13, 19/20; 10 and 12 are Gardner 8.9 and 3.2 |
 | Lassak surveys (arXiv:2012.13652 and reduced bodies) | 1, 2, 4–11 noted; 5 and 10 full (R) | none new |
 | Bezdek–Deza–Ye 2013 | Conjecture 2 full (`soltan-prescribed-face-dimensions-convex-bodies.md`); 1 excluded | 2 (planks), 3 for S⁴ and up, 6, 7, 9 |
