@@ -533,6 +533,20 @@
       "object_sha256": "4b20d255d370da20f6004546f1dab9ca1ec04c1254f7d3a85bdd775fab2c5f45",
       "log_sha256": "4352dd49f19a4dd54a74023241c9dc509c95a988e55884a100a39f1b564fb3b7",
       "audit": "'KiwiLean.S0012.atomless_of_shift_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/StageRayMass",
+      "source_sha256": "5a6edf9bcc4ad093b32a4689f457fce97c3ac9a96cf10396243658bd4989fed3",
+      "object_sha256": "265eb52299a92579fb28cb16bec3d6ab9b3ed5c6837f0d20ed79cf27135b3304",
+      "log_sha256": "8b1f18faa48f2025b7d6a16ada0832b896bcf849b69485adc24a2e07eb6bc2ef",
+      "audit": "'KiwiLean.S0012.Schedule.true_stageRays_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.genuine_stage_survival_lower' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/StagePathEntropy",
+      "source_sha256": "97da698987c01dcd3e88f00ad0139c63fc489125f06231f438d29fcd2523a0ac",
+      "object_sha256": "40b9557cd71305ff1eec6330b30795c40cf1304be0d743abfcd8622d08ec7acf",
+      "log_sha256": "c5ad814e39afea3d04923e0e4d80cd2861c55d1c11bb24e3af33250ddffd6d64",
+      "audit": "'KiwiLean.S0012.true_entropy_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.goodPairs_of_all_stages' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
