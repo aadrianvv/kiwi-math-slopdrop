@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchTapeAdaptiveRun",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeAdaptiveRun.lean",
+  "source_sha256": "dbabb3ec6391ca5e5b9271cb46777a9cf03b22cfe94d99230074fead640037b9",
+  "object_sha256": "e1f3f75874473671c91c78b8ef1256956164d3ba7ff40336c89f908879015a56",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeAdaptiveRun\tdbabb3ec6391ca5e5b9271cb46777a9cf03b22cfe94d99230074fead640037b9\te1f3f75874473671c91c78b8ef1256956164d3ba7ff40336c89f908879015a56\t4.376",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.restoreCut_read",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.BitWork.adaptiveTick_view",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.restoreCut_read' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.adaptiveTick_view' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
