@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticDeskWork",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticDeskWork.lean",
+  "source_sha256": "daf2778a33fe4d197eb4fd2d8341c83bd82ce600bd5fe4ced6743a823fc5011b",
+  "object_sha256": "a0a651e1842fbde88a093f3a8bd4a429e7a339c97ca84ef3f0604aa6e221c24a",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticDeskWork\tdaf2778a33fe4d197eb4fd2d8341c83bd82ce600bd5fe4ced6743a823fc5011b\ta0a651e1842fbde88a093f3a8bd4a429e7a339c97ca84ef3f0604aa6e221c24a\t2.815",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.growFullDesk",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.growKeptFee",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.growFullDesk' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.growKeptFee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

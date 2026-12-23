@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticCodeRows",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticCodeRows.lean",
+  "source_sha256": "ee75ad2c0e8a32799736ea40bc2fbe8612ff70e410af31b78f5d72f81e2fe371",
+  "object_sha256": "3fc0dddd23b0876457e470f92d57be38feee72cd9d6445010db48ade8da8bfe6",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticCodeRows\tee75ad2c0e8a32799736ea40bc2fbe8612ff70e410af31b78f5d72f81e2fe371\t3fc0dddd23b0876457e470f92d57be38feee72cd9d6445010db48ade8da8bfe6\t8.125",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Code.rationalRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.codeWords",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Code.rationalRows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.codeWords' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

@@ -1,0 +1,20 @@
+{
+  "module": "KiwiLean.R412.SearchStaticPairDispatch",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticPairDispatch.lean",
+  "source_sha256": "b34b525467e6618957cb67f01ed095f53748a5d63c3c83a7e48dfbc1a133fc25",
+  "object_sha256": "2a0311aab6aac90f76baf91be90c9078523135c51a879ca1de0ab8139122f118",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticPairDispatch\tb34b525467e6618957cb67f01ed095f53748a5d63c3c83a7e48dfbc1a133fc25\t2a0311aab6aac90f76baf91be90c9078523135c51a879ca1de0ab8139122f118\t2.213",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.dispatchPair_hit",
+      "axioms": [
+        "propext"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.dispatchPair_hit' depends on axioms: [propext]\n"
+}
