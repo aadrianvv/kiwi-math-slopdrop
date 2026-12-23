@@ -1,141 +1,1396 @@
 {
-  "KiwiLean.S0047.NarrowGateMatching": {
-    "source": "674982fa554165a3e531c410d11011f8db28e3ef3220290eb30bec2763177ec0",
-    "dependencies": {},
-    "object": "5ef50fce3cbb7d11ae4979e5c95f8a08f6040e5f6d2a96346e37ecf9094aee26",
-    "exit": 0,
-    "lean": "4.35.0",
-    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-    "print_axioms": [
-      {
-        "declaration": "KiwiLean.S0047.NarrowGate.stubMatching",
-        "axioms": "propext, Classical.choice, Quot.sound"
-      }
-    ],
-    "raw_native_output": "'KiwiLean.S0047.NarrowGate.stubMatching' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
-  },
-  "KiwiLean.S0047.NarrowGateConserve": {
-    "source": "68cb4d26193dfdd402e0e9fddada1f4040d0258a836113937f0710c8e300c952",
-    "dependencies": {
-      "KiwiLean.S0047.NarrowGateMatching": "5ef50fce3cbb7d11ae4979e5c95f8a08f6040e5f6d2a96346e37ecf9094aee26"
-    },
-    "object": "6645f9c9bc71f1b37b8a813073589ee17203d4e8a3616889baa5bf6c61a5b87e",
-    "exit": 0,
-    "lean": "4.35.0",
-    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-    "print_axioms": [
-      {
-        "declaration": "KiwiLean.S0047.NarrowGate.stubConservation",
-        "axioms": "propext, Classical.choice, Quot.sound"
-      }
-    ],
-    "raw_native_output": "'KiwiLean.S0047.NarrowGate.stubConservation' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
-  },
-  "KiwiLean.S0047.NarrowNetworkCounts": {
-    "source": "279924f1c1a57442866b954da7d40d8431112113703464561ab8464840585d51",
-    "dependencies": {
-      "KiwiLean.S0047.NarrowGateConserve": "6645f9c9bc71f1b37b8a813073589ee17203d4e8a3616889baa5bf6c61a5b87e"
-    },
-    "object": "b8c387268de06a4f9b42193a4ac9e0e3e88734497018980c9c44487ba4557c01",
-    "extras": {},
-    "exit": 0,
-    "lean": "4.35.0",
-    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-    "print_axioms": [],
-    "raw_native_output": ""
-  },
-  "KiwiLean.S0047.NarrowIntegralFlow": {
-    "source": "20a76d4aa986d30d840384617da56f2fc6b46c0f719881588c0376b5abfff038",
-    "dependencies": {
-      "KiwiLean.S0047.NarrowNetworkCounts": "b8c387268de06a4f9b42193a4ac9e0e3e88734497018980c9c44487ba4557c01"
-    },
-    "object": "fd5bc4f4e4ed8dc5551c4f3b9a6a862ba0f426b4fd40039865bf4f81a1d3d8ba",
-    "extras": {},
-    "exit": 0,
-    "lean": "4.35.0",
-    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-    "print_axioms": [
-      {
-        "declaration": "KiwiLean.S0047.NarrowGate.integral_flow",
-        "axioms": "propext, Classical.choice, Quot.sound"
-      }
-    ],
-    "raw_native_output": "'KiwiLean.S0047.NarrowGate.integral_flow' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
-  },
-  "KiwiLean.S0047.NarrowDemandRank": {
-    "source": "fc457555006ba98d4b9a061b369d9745537bef6106630fa9bffe3b8e01df6020",
-    "dependencies": {},
-    "object": "b5b945ac034ca0c8df23aa95903b8cff11cc09a7a346a90310abcca19f761d58",
-    "extras": {},
-    "exit": 0,
-    "lean": "4.35.0",
-    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-    "print_axioms": [
-      {
-        "declaration": "KiwiLean.S0047.NarrowGate.split_subset_demand",
-        "axioms": "propext, Classical.choice, Quot.sound"
-      }
-    ],
-    "raw_native_output": "'KiwiLean.S0047.NarrowGate.split_subset_demand' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
-  },
-  "KiwiLean.S0047.NarrowLeadingCapacity": {
-    "source": "779b509c3609735ce675f77d3a4334d29617b1f9d73544706af373df5e55693b",
-    "dependencies": {
-      "KiwiLean.S0047.NarrowDemandRank": "b5b945ac034ca0c8df23aa95903b8cff11cc09a7a346a90310abcca19f761d58"
-    },
-    "object": "a85cd8415ef4e5ef283bb0b611cf28e9e31c67f4e85d726cf50454a8e0967bcc",
-    "extras": {},
-    "exit": 0,
-    "lean": "4.35.0",
-    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-    "print_axioms": [
-      {
-        "declaration": "KiwiLean.S0047.NarrowGate.prefix_closed",
-        "axioms": "propext, Classical.choice, Quot.sound"
+  "scope": "Exact strict S0047 checkpoint, not a full ranked proof. All complete local import closures listed below. Historical OAI/TauCeti provider sources reconstruct from their pinned optional port manifests. No late missing-ell or unsigned occurrence is treated as a signed proof.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "strict_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "roots": [
+    "KiwiLean.S0047.NarrowNetworkCounts",
+    "KiwiLean.S0047.NarrowVandermondeAppend",
+    "KiwiLean.S0047.NarrowLeadingCapacity",
+    "KiwiLean.S0047.NarrowLocalAlternation",
+    "KiwiLean.S0047.NarrowGeometricRouting",
+    "KiwiLean.S0047.NarrowScalarExcess",
+    "KiwiLean.S0047.NarrowGateMatching",
+    "KiwiLean.S0047.NarrowSelectedContraction",
+    "KiwiLean.S0047.NarrowProjectedTabloid",
+    "KiwiLean.S0047.NarrowFlagColumns",
+    "KiwiLean.S0047.NarrowGateIff",
+    "KiwiLean.S0047.NarrowColumnSlots",
+    "KiwiLean.S0047.NarrowPhysicalAtom",
+    "KiwiLean.S0047.NarrowVandermonde",
+    "KiwiLean.S0047.NarrowGatedColumns",
+    "KiwiLean.S0047.NarrowStaircaseRouting",
+    "KiwiLean.S0047.NarrowIntegralFlow",
+    "KiwiLean.S0047.NarrowDemandRank",
+    "KiwiLean.S0047.NarrowGatedCut",
+    "KiwiLean.S0047.NarrowGateConserve",
+    "KiwiLean.S0047.DirectRimCharacter"
+  ],
+  "closure": {
+    "KiwiLean.S0047.BandSignProjection": {
+      "source": "c75593d7301d85247da90cf89168a720f35f054357136e97319fde4f23f0a32f",
+      "dependencies": {
+        "KiwiLean.S0047.SignedHorizontalCut": "5f40542f181bbae835d600716d87ef5f631219939631a4ab3b2169708f5e363f"
       },
-      {
-        "declaration": "KiwiLean.S0047.NarrowGate.residual_area",
-        "axioms": "propext, Classical.choice, Quot.sound"
-      }
-    ],
-    "raw_native_output": "'KiwiLean.S0047.NarrowGate.prefix_closed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.NarrowGate.residual_area' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
-  },
-  "KiwiLean.S0047.NarrowGatedCut": {
-    "source": "bb374be00677224883eac7c74050e23e0ba01a4cf9fa945d61a60210d01fda54",
-    "dependencies": {
-      "KiwiLean.S0047.NarrowIntegralFlow": "fd5bc4f4e4ed8dc5551c4f3b9a6a862ba0f426b4fd40039865bf4f81a1d3d8ba"
+      "object": "29c1634fc1c62b4c986ef027873c4e48e13bb252ddcb72d2bebcba6353b9f712",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Cut.product_signed_cut_range' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
-    "object": "eeb23820abbaff4674358231017e0b855301794831155fbe4a91b30eb793fd59",
-    "extras": {},
-    "exit": 0,
-    "lean": "4.35.0",
-    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-    "print_axioms": [
-      {
-        "declaration": "KiwiLean.S0047.NarrowGate.gate_cuts",
-        "axioms": "propext, Classical.choice, Quot.sound"
-      }
-    ],
-    "raw_native_output": "'KiwiLean.S0047.NarrowGate.gate_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
-  },
-  "KiwiLean.S0047.NarrowColumnSlots": {
-    "source": "c5175be7df52defe920dfd11a5937e0c8b295249f77702c44cf8d04c0e8360f8",
-    "dependencies": {},
-    "object": "00fe7c0db09bcfaeba628135a0be445df0aa972fd0c1fd69736c8addf5edc858",
-    "extras": {},
-    "exit": 0,
-    "lean": "4.35.0",
-    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-    "print_axioms": [
-      {
-        "declaration": "KiwiLean.S0047.NarrowGate.genuine_content",
-        "axioms": "propext, Classical.choice, Quot.sound"
+    "KiwiLean.S0047.CutWordGeometry": {
+      "source": "67ee30ce7216adb70d0182d51e6a3d5141cd2c90c436c0a579b639ed285da660",
+      "dependencies": {
+        "KiwiLean.S0047.FlipCompatibleCut": "a403093ff6b16f90b88b54c788748d6db24dd294e892375b148c67fa0f3d3a5c",
+        "OAI.RepresentationTheory.Saxl.BandSupport": "633003fe4065ff1af63194bb763f64c506044dd899331c923bd0d54585dc60b5"
       },
-      {
-        "declaration": "KiwiLean.S0047.NarrowGate.low_height_forces_coincidence",
-        "axioms": "propext, Classical.choice, Quot.sound"
-      }
-    ],
-    "raw_native_output": "'KiwiLean.S0047.NarrowGate.genuine_content' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.NarrowGate.low_height_forces_coincidence' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      "object": "80519091417302520a9066e6c8fb09639ebd64f7e15d17bcbeba78a0b63ba6b8",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Cut.oneBand_flip' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.CyclicFlip": {
+      "source": "0c4b62a24fa83b11ab1ef45ffae91d180022ab2dd79f93537509a381f0281768",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.StaircaseTensor": "1056a86444bbd53ff5b2e4010067c89f6ee82ef0c2eccf0134184b8e15c96d2f",
+        "KiwiLean.S0047.FlipCharacter": "484b1a40f94f7e08b02e5a9a6c83f93cc001ef1e961547ef089fa7620eba34b0"
+      },
+      "object": "1113367bd3a0a6ddd198a3db54d8686bb6d0b1a75094456b35389d82197dcd8e",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.pairFlip_staircaseWord' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.pairFlip_mem_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.pairFlip_staircaseTensorMap' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.CyclicOrthogonality": {
+      "source": "0057d9002d0759ea88badfd501975f42cec73b03bbd27f2af61f0645a6532342",
+      "dependencies": {
+        "KiwiLean.S0047.SignedCyclic": "fcd175048c70bee9abb934cc7ad08ef954d27d5b1e823985d0ef2e98461a9988"
+      },
+      "object": "bb55a4f55b01773579058f68ffeb6500a23b4a2c1533f4f418c1eadaa2ad3b2b",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.signed_cyclic_of_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.either_signed_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.both_signed_of_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.DirectRimCharacter": {
+      "source": "9e1a8d73e2597d42b3a09c87768ab0d44a6d3ee05d58dd491bfb54a18fdd3352",
+      "dependencies": {
+        "KiwiLean.S0047.SparseMN": "eb8650bf2a3f58cd6b2eb2d8da346484f6d7e329a6ddbe0b4be4fe592d5b3404",
+        "KiwiLean.S0047.HookData": "b8e60a7df2a986fcb2c582105707d62473ae1753ead709f3838454e6684edb78"
+      },
+      "object": "3d4c8cdf775c019bdbc49365a0665fa3c9ecee727196188578b45466193b59ee",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "KiwiLean.S0047.FerrersIncidence": {
+      "source": "f3bc57212ed611443cbe2389fbda4fa99e522cde79b1f307f34fdd516b270789",
+      "dependencies": {},
+      "object": "633efd6bf2c2e69f70485e192148b53c63647e819a0066c82af516e22d0eac4e",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.tabloid_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.FlipCharacter": {
+      "source": "b100e3187b7aac7fa5915da5fecf1b05cb5d663958ceaee596289f45a181dbc7",
+      "object": "484b1a40f94f7e08b02e5a9a6c83f93cc001ef1e961547ef089fa7620eba34b0",
+      "dependencies": {},
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": "'KiwiLean.S0047.tensor_flip_trace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.signedSquare_character' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.signedSquare_intertwining_rank' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.FlipCompatibleCut": {
+      "source": "35748191e60c786132fae905e64ee80ee13f0085f73ce5ac2f5c79c7a1b10ae8",
+      "dependencies": {
+        "KiwiLean.S0047.CyclicOrthogonality": "bb55a4f55b01773579058f68ffeb6500a23b4a2c1533f4f418c1eadaa2ad3b2b",
+        "OAI.RepresentationTheory.Saxl.CyclicSector": "e800d0731cbd2e6e079d1019459883eb5cd4aff7df1d46eeb10481f2b58c1758",
+        "OAI.RepresentationTheory.Saxl.HighProjection": "b39607be561420c07724113810a3e770ec2ebbb5ffc904b4e90dbc7832ede5a2"
+      },
+      "object": "a403093ff6b16f90b88b54c788748d6db24dd294e892375b148c67fa0f3d3a5c",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.signedCutMap_range' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.HookData": {
+      "source": "95e647e8fe1baf0a0dd7f2c0e06ee4eaeb7dcb026c471f41baa94d41548bfcf6",
+      "dependencies": {
+        "KiwiLean.S0047.RimRows": "699feceb089a406e10ca8807fe2664555668fdd159810724a60abf03ffc06638"
+      },
+      "object": "b8e60a7df2a986fcb2c582105707d62473ae1753ead709f3838454e6684edb78",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.columnCount_rowLens' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.NarrowColumnSlots": {
+      "source": "c5175be7df52defe920dfd11a5937e0c8b295249f77702c44cf8d04c0e8360f8",
+      "dependencies": {},
+      "object": "00fe7c0db09bcfaeba628135a0be445df0aa972fd0c1fd69736c8addf5edc858",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.NarrowGate.genuine_content' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.NarrowGate.low_height_forces_coincidence' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.NarrowDemandRank": {
+      "source": "fc457555006ba98d4b9a061b369d9745537bef6106630fa9bffe3b8e01df6020",
+      "dependencies": {},
+      "object": "b5b945ac034ca0c8df23aa95903b8cff11cc09a7a346a90310abcca19f761d58",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.NarrowGate.split_subset_demand' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.NarrowFlagColumns": {
+      "source": "0b677bc5838b141efabc733fd04cce7bec0af1161e3da8ea96f997ce1042fd71",
+      "dependencies": {
+        "KiwiLean.S0047.NarrowVandermonde": "6511a1eb3b1da6bd368a35d132bb461e59e5431ca2914321d75c0cfa094475f4"
+      },
+      "object": "6c3792b63aa76aa2a177781a161c3c825a188bbf8f4559af888b701b9f61d055",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Slonim.flag_polytabloid_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.NarrowGateConserve": {
+      "source": "68cb4d26193dfdd402e0e9fddada1f4040d0258a836113937f0710c8e300c952",
+      "dependencies": {
+        "KiwiLean.S0047.NarrowGateMatching": "5ef50fce3cbb7d11ae4979e5c95f8a08f6040e5f6d2a96346e37ecf9094aee26"
+      },
+      "object": "6645f9c9bc71f1b37b8a813073589ee17203d4e8a3616889baa5bf6c61a5b87e",
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.NarrowGate.stubConservation' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.NarrowGateIff": {
+      "source": "9e74f38ea5c2b53ac6f361dc5ceb3c39a8a9937caf629b7dd1b4785be759274f",
+      "dependencies": {
+        "KiwiLean.S0047.NarrowGatedColumns": "356ebb7098683372e0d99e53fe26ff2eb77c952e99c28c60830aa68c785e4962"
+      },
+      "object": "cdda6f2d05a6fe0ac97ab0361e23e602a73f3b8807071d97bf8f71dfd8b34a72",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.NarrowGate.fill_gates_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.NarrowGateMatching": {
+      "source": "674982fa554165a3e531c410d11011f8db28e3ef3220290eb30bec2763177ec0",
+      "dependencies": {},
+      "object": "5ef50fce3cbb7d11ae4979e5c95f8a08f6040e5f6d2a96346e37ecf9094aee26",
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.NarrowGate.stubMatching' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.NarrowGatedColumns": {
+      "source": "d84085a4edb9cf5f29d2d7aae35378780d296b2c35470164f052afa10e4bca08",
+      "dependencies": {
+        "KiwiLean.S0047.NarrowGatedCut": "eeb23820abbaff4674358231017e0b855301794831155fbe4a91b30eb793fd59"
+      },
+      "object": "356ebb7098683372e0d99e53fe26ff2eb77c952e99c28c60830aa68c785e4962",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.NarrowGate.fill_gates' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.NarrowGatedCut": {
+      "source": "bb374be00677224883eac7c74050e23e0ba01a4cf9fa945d61a60210d01fda54",
+      "dependencies": {
+        "KiwiLean.S0047.NarrowIntegralFlow": "fd5bc4f4e4ed8dc5551c4f3b9a6a862ba0f426b4fd40039865bf4f81a1d3d8ba"
+      },
+      "object": "eeb23820abbaff4674358231017e0b855301794831155fbe4a91b30eb793fd59",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.NarrowGate.gate_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.NarrowGeometricRouting": {
+      "source": "ed0282912285e99998379b1e43566599439ffa6ca30fd6e7a296f8636c2b9140",
+      "dependencies": {
+        "KiwiLean.S0047.NarrowStaircaseRouting": "c812aee5021d7ae38d900e8fd60909800aa652158a737eb9d8c57b554f82c985",
+        "KiwiLean.S0047.NarrowLeadingCapacity": "a85cd8415ef4e5ef283bb0b611cf28e9e31c67f4e85d726cf50454a8e0967bcc"
+      },
+      "object": "da67fca8cc9854b3e695c69881dba3f0cec089361140466e157950b2b5e41b7c",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.NarrowGate.actual_hook_routing' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.NarrowIntegralFlow": {
+      "source": "20a76d4aa986d30d840384617da56f2fc6b46c0f719881588c0376b5abfff038",
+      "dependencies": {
+        "KiwiLean.S0047.NarrowNetworkCounts": "b8c387268de06a4f9b42193a4ac9e0e3e88734497018980c9c44487ba4557c01"
+      },
+      "object": "fd5bc4f4e4ed8dc5551c4f3b9a6a862ba0f426b4fd40039865bf4f81a1d3d8ba",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.NarrowGate.integral_flow' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.NarrowLeadingCapacity": {
+      "source": "779b509c3609735ce675f77d3a4334d29617b1f9d73544706af373df5e55693b",
+      "dependencies": {
+        "KiwiLean.S0047.NarrowDemandRank": "b5b945ac034ca0c8df23aa95903b8cff11cc09a7a346a90310abcca19f761d58"
+      },
+      "object": "a85cd8415ef4e5ef283bb0b611cf28e9e31c67f4e85d726cf50454a8e0967bcc",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.NarrowGate.prefix_closed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.NarrowGate.residual_area' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.NarrowLocalAlternation": {
+      "source": "fb0b41cc992806009d80199a1046f6f068fa3d4ec3aa87dd56a7f4335fd43bc1",
+      "dependencies": {
+        "KiwiLean.S0047.SlonimSelectedInvariance": "13903bb35d1d2610e95837a3052054071f73c9d5578d51a0f971637507ba03bb"
+      },
+      "object": "d4d08ee51e69aa5a2c9f13185216828def612c4b1873ed3e379f7f29807deccb",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Slonim.localAnti_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Slonim.localAnti_flag' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.NarrowNetworkCounts": {
+      "source": "279924f1c1a57442866b954da7d40d8431112113703464561ab8464840585d51",
+      "dependencies": {
+        "KiwiLean.S0047.NarrowGateConserve": "6645f9c9bc71f1b37b8a813073589ee17203d4e8a3616889baa5bf6c61a5b87e"
+      },
+      "object": "b8c387268de06a4f9b42193a4ac9e0e3e88734497018980c9c44487ba4557c01",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "KiwiLean.S0047.NarrowPhysicalAtom": {
+      "source": "ed030d99092ecbc2cbd3565bc3be718a08e9562d31ca0d3db58c1ac07b29bf1d",
+      "dependencies": {
+        "KiwiLean.S0047.NarrowSelectedContraction": "c9acc0ec1ed0954e8acb5c825f2379cc7684403be3ffd7c7f24fe1a2b0e835f7",
+        "KiwiLean.S0047.NarrowProjectedTabloid": "b92470e0f59aaa293c6cf00a7888ebca10be310fc662881595f64a8d7db17fad",
+        "KiwiLean.S0047.NarrowLocalAlternation": "d4d08ee51e69aa5a2c9f13185216828def612c4b1873ed3e379f7f29807deccb"
+      },
+      "object": "c5f67b9cc91fc2bc872af0313a8830ecf91324b1d36de9cab567911cab243f04",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Slonim.double_of_projected_narrow' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.NarrowProjectedTabloid": {
+      "source": "18d61bb9a6346235feb5e96baaad878fdb87951277c8fbf051359e0656d17f14",
+      "dependencies": {
+        "KiwiLean.S0047.SlonimSelectedBlocks": "01c9d22d3190d2db79328192a96b32c2fbd5ee27f15e71a23e480c42dbbc3c1b",
+        "OAI.RepresentationTheory.UniversalSquare.Specht.FlagColumns": "cd838bf9d29babcea6d6a74c3ab4a5a3231c6e5c69ebafe79b48fb508a77a81b"
+      },
+      "object": "b92470e0f59aaa293c6cf00a7888ebca10be310fc662881595f64a8d7db17fad",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Slonim.projectedPure_swap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Slonim.projectedPure_nonzero_term' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.NarrowScalarExcess": {
+      "source": "9009bf06669673add86a0304f9071c9a2abb2ad7f0ce11cb033a97b7c43bee9e",
+      "dependencies": {
+        "KiwiLean.S0047.NarrowLeadingCapacity": "a85cd8415ef4e5ef283bb0b611cf28e9e31c67f4e85d726cf50454a8e0967bcc"
+      },
+      "object": "3cf3305846b4c463466bd3506db93b38ff651960ffa817fddeff62bf16756e19",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.NarrowGate.sparse_high_columns' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.NarrowSelectedContraction": {
+      "source": "6496e83f954567a1b39b7fa025bfa0292d813a44cf9100dd0d68ff4656e7773b",
+      "dependencies": {
+        "KiwiLean.S0047.SlonimSelectedEmbeddings": "74af7cdba5d9cfa360c412af69d347551928a5ddee2e59c50ca1b192c1241516",
+        "KiwiLean.S0047.SubrangeTransport": "80e3dad06bbf4a1dea65cb1191533ec308bbd3658df713607706a55b428d61c9"
+      },
+      "object": "c9acc0ec1ed0954e8acb5c825f2379cc7684403be3ffd7c7f24fe1a2b0e835f7",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Slonim.double_of_selected_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.NarrowStaircaseRouting": {
+      "source": "3cfe46680643bb5f48530af451d211dbe9fd1e37394e5113d449bdc37e7c1745",
+      "dependencies": {
+        "KiwiLean.S0047.NarrowGatedColumns": "356ebb7098683372e0d99e53fe26ff2eb77c952e99c28c60830aa68c785e4962",
+        "KiwiLean.S0047.NarrowDemandRank": "b5b945ac034ca0c8df23aa95903b8cff11cc09a7a346a90310abcca19f761d58"
+      },
+      "object": "c812aee5021d7ae38d900e8fd60909800aa652158a737eb9d8c57b554f82c985",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.NarrowGate.staircase_routing' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.NarrowVandermonde": {
+      "source": "e04b4a6704937517c644469fdcbd607fa82839f08bdb4f65f42002c989f20cbf",
+      "dependencies": {
+        "KiwiLean.S0047.ProjectedPacketProduct": "28600523f91a7cad60479289b51456adff060e55e5ccf28fbeeb55afc692afe0"
+      },
+      "object": "6511a1eb3b1da6bd368a35d132bb461e59e5431ca2914321d75c0cfa094475f4",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Slonim.signed_column_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.NarrowVandermondeAppend": {
+      "source": "f50a6695e9abf3e7f6c784081e9fa122012ea9e0763ec8374cc48ad51202ffe9",
+      "dependencies": {
+        "KiwiLean.S0047.NarrowVandermonde": "6511a1eb3b1da6bd368a35d132bb461e59e5431ca2914321d75c0cfa094475f4"
+      },
+      "object": "811c1a5b82a582018a5ed00b34bd2dc28f5ca5036268a00078f4390baa206562",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Slonim.joint_column_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Slonim.joint_column_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.PartitionCodes": {
+      "source": "2ff9ca0d20c6a72f7fe19e2009c71779a8dcfa3c024dcfea39e4b079cd35595b",
+      "dependencies": {},
+      "object": "62a185c3355d58ec5c531e27715ffbeab3269bc6c06704c4f52c3946b48101e0",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.mem_partitionRows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.rowLens_in_partitionRows' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.ProjectedPacketProduct": {
+      "source": "32ecbe45e378cb5f5f87dab69e46e872c5b0dd31b186237c60c7023e8af8d565",
+      "dependencies": {
+        "KiwiLean.S0047.ProjectedWordMask": "e3baa4f00b277cf5b9ed8541543b4c9a31c0aedf939a809b626628b1d761af58",
+        "OAI.RepresentationTheory.UniversalSquare.Semigroup.SemigroupTensor": "a077612479fbc9d2c5db147f63b02615262c386c387635250995c66a62c009c5"
+      },
+      "object": "28600523f91a7cad60479289b51456adff060e55e5ccf28fbeeb55afc692afe0",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Contraction.signedWords_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Contraction.packet_append' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.ProjectedWordMask": {
+      "source": "b40256cceaf4f2210e7b36e16c08338bae6227c163f9617c871bd2d131612539",
+      "dependencies": {
+        "KiwiLean.S0047.SignedContractionKernel": "f3cc67684d9621b00d1713c5261eb6af73bb4b1b8eb3534b3f6b05cf03d52d1d",
+        "OAI.RepresentationTheory.Saxl.SupportSeparation": "b0c582136b7ef89aeba05a613617cf68827711b68f9ce53bc4d7e6c7ac5bdbf1"
+      },
+      "object": "e3baa4f00b277cf5b9ed8541543b4c9a31c0aedf939a809b626628b1d761af58",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Contraction.wordMask_split' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Contraction.wordMask_flip' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.RimGeometry": {
+      "source": "f91b9a1bcaa2e9aaca2de219be570dd2bdd63c55ac1d7e15ba14d09c29e97414",
+      "dependencies": {
+        "KiwiLean.S0047.RimRows": "699feceb089a406e10ca8807fe2664555668fdd159810724a60abf03ffc06638",
+        "TauCeti.Combinatorics.Young.RimHook": "99db6ed8e199fdaafba24ea9e6c3249ac5334b92d8692fd02a3b8470ac5acb05"
+      },
+      "object": "5284d4c7b317701f2868ee2aee9a862d644dfc79fc2e89ab323b0a5e501f57e2",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.rowRimWeight_rowLens' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.RimRows": {
+      "source": "2a8226a37626e213e103a3e852de7ba6c56efc773e17dce94e8fbd62376b8890",
+      "dependencies": {
+        "KiwiLean.S0047.PartitionCodes": "62a185c3355d58ec5c531e27715ffbeab3269bc6c06704c4f52c3946b48101e0"
+      },
+      "object": "699feceb089a406e10ca8807fe2664555668fdd159810724a60abf03ffc06638",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.certified_mnRows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.partitionRows_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.ShiftedSignedSeed": {
+      "source": "5f45be5b90174e894fd5bb5a3bc6274ad92983f19017446b71eb777776b09a2c",
+      "dependencies": {
+        "KiwiLean.S0047.CutWordGeometry": "80519091417302520a9066e6c8fb09639ebd64f7e15d17bcbeba78a0b63ba6b8",
+        "OAI.RepresentationTheory.Saxl.DominatedQuotient": "a36626abfd7135f20c84ac8e5289b157157af6ce44b400c1e6acd903f1433660"
+      },
+      "object": "2cd8d86f3f4baed833d02c27a140a28f0f3763ea002b81f98bad6da6f59fe0b7",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Cut.shifted_signed_seed' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.SignedContractionKernel": {
+      "source": "aa62d65c6c6ffd4990406938fe2fdf86254373e9aec28ade7ac710a5eaf55b73",
+      "dependencies": {
+        "KiwiLean.S0047.TensorPolytabloidSpan": "568671180702ee64486628d067c3b67537d614c946ac5e03974a20e6210f2386",
+        "KiwiLean.S0047.CyclicFlip": "1113367bd3a0a6ddd198a3db54d8686bb6d0b1a75094456b35389d82197dcd8e",
+        "KiwiLean.S0047.SignedSpecht": "c4c5b110d6cd7b86b00dd7a0af3fe14ddd5c626617864bc86e59881aa6011e1a",
+        "OAI.RepresentationTheory.UniversalSquare.Contraction.PolynomialDetection": "701ed5b83259b0bf51e501a93d33a813c6e7b63eacaf0c96ab6be51d73bafc95"
+      },
+      "object": "f3cc67684d9621b00d1713c5261eb6af73bb4b1b8eb3534b3f6b05cf03d52d1d",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Contraction.pairFlip_spechtTensorMap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Contraction.signedPair_test' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.SignedCyclic": {
+      "source": "2127b75044e522b629014053e05afea3672b4f75f03596d78926b9161505bcf9",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.CyclicTensor": "77c5160b5f3519a11bf8bac4569678db90048ccb375570d9f4307dfab57e8275",
+        "KiwiLean.S0047.CyclicFlip": "1113367bd3a0a6ddd198a3db54d8686bb6d0b1a75094456b35389d82197dcd8e",
+        "KiwiLean.S0047.SignedSpecht": "c4c5b110d6cd7b86b00dd7a0af3fe14ddd5c626617864bc86e59881aa6011e1a"
+      },
+      "object": "fcd175048c70bee9abb934cc7ad08ef954d27d5b1e823985d0ef2e98461a9988",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.signedCyclicEmbedding_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.signedMultiplicity_of_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.SignedHorizontalCut": {
+      "source": "6b54929bf05d5641e781c77d9cd27d77a9d722276bac74d018420f07a7974ab8",
+      "dependencies": {
+        "KiwiLean.S0047.SubrangeTransport": "80e3dad06bbf4a1dea65cb1191533ec308bbd3658df713607706a55b428d61c9",
+        "KiwiLean.S0047.ShiftedSignedSeed": "2cd8d86f3f4baed833d02c27a140a28f0f3763ea002b81f98bad6da6f59fe0b7",
+        "OAI.RepresentationTheory.Saxl.Main": "d533b48df1014ee3ae456e114fcd8683c220f45de6254ad62d7dd5b2d09f56d2"
+      },
+      "object": "5f40542f181bbae835d600716d87ef5f631219939631a4ab3b2169708f5e363f",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Cut.signed_horizontal_cut' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Cut.double_horizontal_cut' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.SignedSpecht": {
+      "source": "ca138b8df84ceb4279b55ea06c518e4e3af6181537fd2f066742ad1be83df2de",
+      "object": "c4c5b110d6cd7b86b00dd7a0af3fe14ddd5c626617864bc86e59881aa6011e1a",
+      "dependencies": {
+        "KiwiLean.S0047.FlipCharacter": "484b1a40f94f7e08b02e5a9a6c83f93cc001ef1e961547ef089fa7620eba34b0",
+        "OAI.RepresentationTheory.Saxl.Basic": "e6d94f85430be83f5f3a39e2dcf8f9a27ba41a512cbca6ff09cd26f08c79e059"
+      },
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": "'KiwiLean.S0047.signedMultiplicity_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.signedMultiplicity_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.SlonimBlockOrthogonality": {
+      "source": "faf887c39fb760b53013f30663c8a9925723437bd7115d93aa1c682afc40cd7a",
+      "dependencies": {
+        "KiwiLean.S0047.SlonimEmbedding": "0ae76d8557d03499c0f54bcb07b76dedea3c227c07b0d78f4e862136de7efd0a",
+        "KiwiLean.S0047.SlonimCrossPair": "c37e33d9678858bca965ca666a4378b550ea1a006f6bf5025aaf57a8361484c5"
+      },
+      "object": "8a4e1bbdeaed9d1a7ca4d4411d0a4171a8ecae27ad3fe21c9c9e648da5243053",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Slonim.allocation_pair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Slonim.signed_cyclic_of_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.SlonimCrossPair": {
+      "source": "7068501a0a5f44834a600a6a21d35370bcae77bfd6de15889cfe1328b217aa8c",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.StripReduction": "233e94f13c07cb0cda608363c2de8e2445e45dfe37e6a1684c1c44ded1846ad3",
+        "KiwiLean.S0047.SlonimOrbit": "112d5cccd38a6b6108c1bcc57957043fe070bc1457f27fee982d2a9385d878ce",
+        "KiwiLean.S0047.TransversalPairing": "d0373a267c7c40c4f8fc432dc8ebfad2f45457bbf767d67dc5f1cfcbb3113031",
+        "KiwiLean.S0047.TensorPolytabloidSpan": "568671180702ee64486628d067c3b67537d614c946ac5e03974a20e6210f2386"
+      },
+      "object": "c37e33d9678858bca965ca666a4378b550ea1a006f6bf5025aaf57a8361484c5",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Slonim.moved_pair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Slonim.flipped_entry_ferrers' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.SlonimEmbedding": {
+      "source": "aa280b6ab08cb3a61f688c40f384d9b05658e740af95ec87855f1587f3656e1e",
+      "dependencies": {
+        "KiwiLean.S0047.SlonimOrbit": "112d5cccd38a6b6108c1bcc57957043fe070bc1457f27fee982d2a9385d878ce"
+      },
+      "object": "0ae76d8557d03499c0f54bcb07b76dedea3c227c07b0d78f4e862136de7efd0a",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Slonim.embedding_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.SlonimLocalPair": {
+      "source": "b0dfd0ba4cbdd1ac132e8e25307214e275e6b5b1375a7e2c4346ea939e5e7f53",
+      "dependencies": {
+        "KiwiLean.S0047.SlonimBlockOrthogonality": "8a4e1bbdeaed9d1a7ca4d4411d0a4171a8ecae27ad3fe21c9c9e648da5243053"
+      },
+      "object": "c7f1c811238f0517e20c3457a42494edb18cdd0a5abdd538c04cd48c77c926bc",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Slonim.cross_move' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Slonim.cross_lowTop' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Slonim.lowTop_of_words' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.SlonimOrbit": {
+      "source": "027ade52c7e7cbf675e84295c9f1d811943302e6b8ae95d72c2a00281fac18b2",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.DominatedQuotient": "a36626abfd7135f20c84ac8e5289b157157af6ce44b400c1e6acd903f1433660",
+        "OAI.RepresentationTheory.Saxl.DominatedSupport": "46f100b7b6c37092da5257c1cc0528c65df0906cb19e2ed8abaf7b68c2dc1d10",
+        "KiwiLean.S0047.CyclicOrthogonality": "bb55a4f55b01773579058f68ffeb6500a23b4a2c1533f4f418c1eadaa2ad3b2b"
+      },
+      "object": "112d5cccd38a6b6108c1bcc57957043fe070bc1457f27fee982d2a9385d878ce",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Slonim.base_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Slonim.orbitSynthesis_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.SlonimSelectedBlocks": {
+      "source": "87a67cb3ce675b6d00aa4e3cf8086e5e846fa9a756dd941a5099325d1ba5e91a",
+      "dependencies": {
+        "KiwiLean.S0047.SlonimLocalPair": "c7f1c811238f0517e20c3457a42494edb18cdd0a5abdd538c04cd48c77c926bc"
+      },
+      "object": "01c9d22d3190d2db79328192a96b32c2fbd5ee27f15e71a23e480c42dbbc3c1b",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Slonim.atom_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Slonim.selected_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Slonim.signed_cyclic_of_selected' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.SlonimSelectedEmbeddings": {
+      "source": "86f874111bb1f9bb3e3144075bbd990b726deef6ffb3c676cf87320cb662cf0d",
+      "dependencies": {
+        "KiwiLean.S0047.SlonimSelectedInvariance": "13903bb35d1d2610e95837a3052054071f73c9d5578d51a0f971637507ba03bb",
+        "KiwiLean.S0047.BandSignProjection": "29c1634fc1c62b4c986ef027873c4e48e13bb252ddcb72d2bebcba6353b9f712"
+      },
+      "object": "74af7cdba5d9cfa360c412af69d347551928a5ddee2e59c50ca1b192c1241516",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Slonim.selectedEmbedding_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.SlonimSelectedInvariance": {
+      "source": "c1680dc2f48fba8d4630c304ed0e7612b4a1d04f279cb3e9eee6e397af4d5906",
+      "dependencies": {
+        "KiwiLean.S0047.SlonimSelectedBlocks": "01c9d22d3190d2db79328192a96b32c2fbd5ee27f15e71a23e480c42dbbc3c1b"
+      },
+      "object": "13903bb35d1d2610e95837a3052054071f73c9d5578d51a0f971637507ba03bb",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.Slonim.selectedAtom_move' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.Slonim.selectedRep' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.SparseMN": {
+      "source": "de2df083bbaf63d64e71f6520acdcf776feac4b77a6792580eb692ca8a3fff64",
+      "dependencies": {
+        "KiwiLean.S0047.SparseRims": "eaedea5ea8d58f19109f472f42d60ff8a920b7b6d7088f04773c1e0e38ce458c"
+      },
+      "object": "eb8650bf2a3f58cd6b2eb2d8da346484f6d7e329a6ddbe0b4be4fe592d5b3404",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.sparseLower_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.mnCache_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.SparseRims": {
+      "source": "391a48f434f4990c954e5071aa8d015d04e9b21a046c815c94f2acb0bc6676a3",
+      "dependencies": {
+        "KiwiLean.S0047.RimGeometry": "5284d4c7b317701f2868ee2aee9a862d644dfc79fc2e89ab323b0a5e501f57e2"
+      },
+      "object": "eaedea5ea8d58f19109f472f42d60ff8a920b7b6d7088f04773c1e0e38ce458c",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.potentialRims_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.rim_mem_potential' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.rimEndpoint_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.SubrangeTransport": {
+      "source": "61e6c873e7aafbf91022e2723371c6480bd78aa3c8e306a83151ad5253765fee",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.CyclicSector": "e800d0731cbd2e6e079d1019459883eb5cd4aff7df1d46eeb10481f2b58c1758"
+      },
+      "object": "80e3dad06bbf4a1dea65cb1191533ec308bbd3658df713607706a55b428d61c9",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.subrange_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "KiwiLean.S0047.TensorPolytabloidSpan": {
+      "source": "4eaa6b7402327e6282d3b928df11a67699eb631d891586aaa2bff39bf436311b",
+      "dependencies": {
+        "OAI.RepresentationTheory.UniversalSquare.Contraction.SquareDetection": "18781ff064d7a5213e70c6417fc3d9d56a1c5cee83b3a0c94b2d05500c5dd497"
+      },
+      "object": "568671180702ee64486628d067c3b67537d614c946ac5e03974a20e6210f2386",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "KiwiLean.S0047.TransversalPairing": {
+      "source": "66992f92fb9ce3f47584022a7639d7b4c5602aa1315b7784e9a1b7450e055a1f",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.SignEquivalence": "79888d844ca20cb6facf94ea20682f17ed3bd4a9ed4da8f390a04f50035869bd",
+        "KiwiLean.S0047.FerrersIncidence": "633efd6bf2c2e69f70485e192148b53c63647e819a0066c82af516e22d0eac4e"
+      },
+      "object": "d0373a267c7c40c4f8fc432dc8ebfad2f45457bbf767d67dc5f1cfcbb3113031",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": "'KiwiLean.S0047.nonzero_pair_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "OAI.RepresentationTheory.Saxl.BandFactorization": {
+      "source": "9e12fad0a351df8d534a4b66295a132e23a44d523ec68a599c8636efaae06240",
+      "object": "65b68fa121718421dcf6f8b27ae3985781efb48f5b31d03e565de91fdcc70ff2",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.PositionSplit": "28a2134631842a262f0c7bfa3c210cc40b49781b0f3bdfce8fbd3b608b2debf7"
+      },
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.BandGlue": {
+      "source": "8bef7e4f030fb3716b914b770a4f5c7092b70175fe2e7b8f96acae336ae30c25",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.BandOrbit": "b995c3f77b325dccb533a3c245c0a8e5736d4dac619d3a105bb85d9345df98b0"
+      },
+      "object": "4b0165291896cfe3544f708051355ad052f8595cf460ffee563e2d968488f727",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.BandMatrices": {
+      "source": "1d8bd1142a42a1673d0c34d4ed8f3f79c14cefd02f47f1039bb3b9ff2f9822d3",
+      "object": "4485d7599976adbf5478ed7e546b3cf7df9ef5cb8ac7987e9f89b754bf300779",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.PathAlternation": "9e52e222c617f15a939daff7b544b610e2f6ce10a06cb3a25f8e21506b327dae"
+      },
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.BandOrbit": {
+      "source": "633617eb0deb74a34d13cfa9a04539db80860af1cd3f72def5f90a4c72f5bb1e",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.PositionTensor": "68acd111e7c3b68ecaeb2cd30f27073dca484782afdbac3962a5d5037b7c9933"
+      },
+      "object": "b995c3f77b325dccb533a3c245c0a8e5736d4dac619d3a105bb85d9345df98b0",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.BandPairing": {
+      "source": "a1fd365f0b2c57118f9d2b081a778c7d98a1563de3aea82abeca2bf1b0e05552",
+      "object": "f3ccfc9b7cde33b928dffd55ee9fb846e4c9f13d2509bbad52d3dac580da9bc6",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.ColumnContraction": "6d4b97b392582eb71d31c007eb4adaec53135596b7547fbc076661491332af19"
+      },
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.BandSupport": {
+      "source": "b18c54674c2aca30ee4107d22f23f3bd2ec7f7f2ef02e3b18fe4ee2817614851",
+      "object": "633003fe4065ff1af63194bb763f64c506044dd899331c923bd0d54585dc60b5",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.CyclicSector": "e800d0731cbd2e6e079d1019459883eb5cd4aff7df1d46eeb10481f2b58c1758"
+      },
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.Basic": {
+      "source": "2fe79e7fb88eb9ae2de602af57517d18bf1351c8797b16ba73b179b231a128d4",
+      "object": "e6d94f85430be83f5f3a39e2dcf8f9a27ba41a512cbca6ff09cd26f08c79e059",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.Model": "548200c6aa9a7de11f35205d4acd8dee3c5762c9b16ab144cf26834408d7850e"
+      },
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.ColumnContraction": {
+      "source": "a17f8fa936c971130eb3a163d44a609d3478649a02e7bc3e602651785d4a5b16",
+      "object": "6d4b97b392582eb71d31c007eb4adaec53135596b7547fbc076661491332af19",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.PathContraction": "85a23ae72ccf3c4491f9a0f99fb2a553a417a1181d68e3ca74c62b23044d9ee5"
+      },
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.CoordinateSector": {
+      "source": "775ae62f4775816886a393a6ea0b87178561da2b6fbb7dc2b1ad815a4cd8032c",
+      "object": "b1493a204c0725df316e854ead0eb75e2af3f55db040618a85c689cfdcdddf0f",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.HighProjection": "b39607be561420c07724113810a3e770ec2ebbb5ffc904b4e90dbc7832ede5a2"
+      },
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.CyclicSector": {
+      "source": "72caca74383818ce1f751fc37a7d372b139b417729e3e346d601b054f46345de",
+      "object": "e800d0731cbd2e6e079d1019459883eb5cd4aff7df1d46eeb10481f2b58c1758",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.BandPairing": "f3ccfc9b7cde33b928dffd55ee9fb846e4c9f13d2509bbad52d3dac580da9bc6"
+      },
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.CyclicTensor": {
+      "source": "ac140a625632947a3578f39b6051f26c984c176884f1e236fb3eb3cba672a864",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.YoungRule": "a87ba6884138cfbdfdfa55dd20253c3b442acb899edc527d3031a0dcea50115c"
+      },
+      "object": "77c5160b5f3519a11bf8bac4569678db90048ccb375570d9f4307dfab57e8275",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.DominatedQuotient": {
+      "source": "03736998bf49afd6280d0b8b44f8ac1c78fc609c1db6973f95e458061ceeeb92",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.StaircaseSign": "e031a4a8c4142460f0aaba00a5858c1b71513eb16f79a13c8cbd5857e9435812"
+      },
+      "object": "a36626abfd7135f20c84ac8e5289b157157af6ce44b400c1e6acd903f1433660",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.DominatedSupport": {
+      "source": "62d4aaed14af81b4d49d78f36612b76e75b9d5c5f6b4303c1301ac9f9bc31204",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.DominatedQuotient": "a36626abfd7135f20c84ac8e5289b157157af6ce44b400c1e6acd903f1433660"
+      },
+      "object": "46f100b7b6c37092da5257c1cc0528c65df0906cb19e2ed8abaf7b68c2dc1d10",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.HighProjection": {
+      "source": "00f27d4a83e32d23b8653c17dba958e5a778c21e1d9b00bc7074e58283fe5359",
+      "object": "b39607be561420c07724113810a3e770ec2ebbb5ffc904b4e90dbc7832ede5a2",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.StaircaseTensor": "1056a86444bbd53ff5b2e4010067c89f6ee82ef0c2eccf0134184b8e15c96d2f"
+      },
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.HorizontalRemoval": {
+      "source": "afda38c3d9144737073f28b11554c17663ddf926301c749a2ccb2e014d51cbf6",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.StripSupport": "bce5f7705385c887c80a040eeafb2d1d3370522b60606ca7b87c96cf9ac45d90"
+      },
+      "object": "619333848fa944c3f1e00528386c610eb6a4f0a85b4c161a74bd93154cf21852",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.Main": {
+      "source": "d75823f7a9d4ec4cec8b0f8e445da4012da8508ad31056754210fd52781f61c0",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.StripReduction": "233e94f13c07cb0cda608363c2de8e2445e45dfe37e6a1684c1c44ded1846ad3"
+      },
+      "object": "d533b48df1014ee3ae456e114fcd8683c220f45de6254ad62d7dd5b2d09f56d2",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.Model": {
+      "source": "5f190d459f5f9079696202342cee23d5d6121013488ef34570293291c6b91e7d",
+      "object": "548200c6aa9a7de11f35205d4acd8dee3c5762c9b16ab144cf26834408d7850e",
+      "dependencies": {},
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.PathAlternation": {
+      "source": "79cf89d5ad9a9b53486b21ca970db5b4b9b2907c553f492e691e115b86ae8550",
+      "object": "9e52e222c617f15a939daff7b544b610e2f6ce10a06cb3a25f8e21506b327dae",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.BandFactorization": "65b68fa121718421dcf6f8b27ae3985781efb48f5b31d03e565de91fdcc70ff2"
+      },
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.PathContraction": {
+      "source": "5b9e7d369b9920ea9b711d8e0910035fda824cc9010b3ef3dd483b0db563dda9",
+      "object": "85a23ae72ccf3c4491f9a0f99fb2a553a417a1181d68e3ca74c62b23044d9ee5",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.BandMatrices": "4485d7599976adbf5478ed7e546b3cf7df9ef5cb8ac7987e9f89b754bf300779"
+      },
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.PieriRestriction": {
+      "source": "a0e331a843fc064ec1201f44dd97fd8f94b3a9818ef7e66e1b19a45391551037",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.SignEquivalence": "79888d844ca20cb6facf94ea20682f17ed3bd4a9ed4da8f390a04f50035869bd"
+      },
+      "object": "e9405281d04a909b056b3e84cefcbaf92c48395e689c891371058242717ece20",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.Polytabloid": {
+      "source": "457cd6a6e3590714c2e749a817a476aa415f4d19bc3549e1d86866691df45f31",
+      "object": "8cb57be45cea3efdae6247926d5377da5c2675291cc461ebc5add1c04ad9e08d",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.Basic": "e6d94f85430be83f5f3a39e2dcf8f9a27ba41a512cbca6ff09cd26f08c79e059"
+      },
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.PositionSplit": {
+      "source": "10b460f2af9e6c32a23ffc4a086c2de34513f738f2f37c974833105092818b7b",
+      "object": "28a2134631842a262f0c7bfa3c210cc40b49781b0f3bdfce8fbd3b608b2debf7",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.CoordinateSector": "b1493a204c0725df316e854ead0eb75e2af3f55db040618a85c689cfdcdddf0f"
+      },
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.PositionTensor": {
+      "source": "9e2d11819f7671616f45f172c187dba59900358032b0b0c599305b4231e244b4",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.SupportSeparation": "b0c582136b7ef89aeba05a613617cf68827711b68f9ce53bc4d7e6c7ac5bdbf1"
+      },
+      "object": "68acd111e7c3b68ecaeb2cd30f27073dca484782afdbac3962a5d5037b7c9933",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.RepeatedProjection": {
+      "source": "1e8ee7c3e7c140a41aeb547949f1a4c8fd9b282b948327df7af91735de8e460a",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.CyclicTensor": "77c5160b5f3519a11bf8bac4569678db90048ccb375570d9f4307dfab57e8275"
+      },
+      "object": "af284f915a30b0c8ef0fd29dd916e3cf1b36526815cb77d35938b1c246162f61",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.ShapeRigidity": {
+      "source": "89e106b01db2a07caee1f9fc1649abcc2c2671dd8778e94d316775d1f1b09bad",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.BandSupport": "633003fe4065ff1af63194bb763f64c506044dd899331c923bd0d54585dc60b5"
+      },
+      "object": "fe5d09e8162acadc6fff5550b0059dca79277c35139ee4a3bdf29d3b35ce5334",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.SignEquivalence": {
+      "source": "478c47dc684a8f4b8ab1e9602dba228b1a84663584d754e3c79064cc186b5210",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.HighProjection": "b39607be561420c07724113810a3e770ec2ebbb5ffc904b4e90dbc7832ede5a2"
+      },
+      "object": "79888d844ca20cb6facf94ea20682f17ed3bd4a9ed4da8f390a04f50035869bd",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.SizedStrips": {
+      "source": "944877c957e85086d46f798f12733b5003af0ef7d400bc83b1781cdda5320d7a",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.StripExtension": "6d7bfe2fc80ed48fe0d3e9cc1b732af212cff79a245839bb3636533b140fe8bd"
+      },
+      "object": "32d723f28c4be14de4bc5e205f225e5b9043c0451308426f8eec7b06c6f9fd10",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.SpechtClassification": {
+      "source": "9ad6ea97397bc3ca9128aff0dba3ddacfcb37f39f1b198b7d24afc26a4490121",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.ShapeRigidity": "fe5d09e8162acadc6fff5550b0059dca79277c35139ee4a3bdf29d3b35ce5334"
+      },
+      "object": "0f68507206b5fe5ec9d089496865f9bc165736ac7779ab8f610cc971525455a6",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.SpechtDuality": {
+      "source": "531af97b26940da22e1e093125bce71050019f16a5ca7c6750088cb975c8c66f",
+      "object": "c51f3b1e5f88878c5ab6a04b6652672a71e1239f6da0f8a253d7ca96178d1fc1",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.SpechtSubmodule": "5a0b3108f3e6561572ba674f7f84ce2aa007fd2823c9bce59f52c73a259503a2"
+      },
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.SpechtSubmodule": {
+      "source": "d6f137f4b1e63c172f43d97dc33a137513b664bd783fbfb1d2642d40eb57453b",
+      "object": "5a0b3108f3e6561572ba674f7f84ce2aa007fd2823c9bce59f52c73a259503a2",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.Polytabloid": "8cb57be45cea3efdae6247926d5377da5c2675291cc461ebc5add1c04ad9e08d"
+      },
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.StaircaseSign": {
+      "source": "96db55d677ce22c8e43db2cdd9f668887736991a4c2d3c001c704916e1f1d43e",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.BandGlue": "4b0165291896cfe3544f708051355ad052f8595cf460ffee563e2d968488f727",
+        "OAI.RepresentationTheory.Saxl.RepeatedProjection": "af284f915a30b0c8ef0fd29dd916e3cf1b36526815cb77d35938b1c246162f61"
+      },
+      "object": "e031a4a8c4142460f0aaba00a5858c1b71513eb16f79a13c8cbd5857e9435812",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.StaircaseTensor": {
+      "source": "de67241b79875228e573e56b3b4a66271987438b3220834fe4787a2a10714bef",
+      "object": "1056a86444bbd53ff5b2e4010067c89f6ee82ef0c2eccf0134184b8e15c96d2f",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.TableauTransport": "6437a546173403d0133e5e5d76569fd57d52b2ff05022ba2e306fec2993ce63a"
+      },
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.StripExtension": {
+      "source": "944fb8aac073d8deee58c76f2b41cc6c3caa0be694d44e1dd5eb5fbbce8f08d0",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.PieriRestriction": "e9405281d04a909b056b3e84cefcbaf92c48395e689c891371058242717ece20"
+      },
+      "object": "6d7bfe2fc80ed48fe0d3e9cc1b732af212cff79a245839bb3636533b140fe8bd",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.StripReduction": {
+      "source": "554adbebea7003af936501976ae9b66c5901369cb892045b8230818186e78cbb",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.DominatedSupport": "46f100b7b6c37092da5257c1cc0528c65df0906cb19e2ed8abaf7b68c2dc1d10"
+      },
+      "object": "233e94f13c07cb0cda608363c2de8e2445e45dfe37e6a1684c1c44ded1846ad3",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.StripSupport": {
+      "source": "124bf126ad0edce83ee3cf28326883d78b5d3f3ba81859f23b7a3a43c01bd141",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.BandGlue": "4b0165291896cfe3544f708051355ad052f8595cf460ffee563e2d968488f727",
+        "OAI.RepresentationTheory.Saxl.SizedStrips": "32d723f28c4be14de4bc5e205f225e5b9043c0451308426f8eec7b06c6f9fd10"
+      },
+      "object": "bce5f7705385c887c80a040eeafb2d1d3370522b60606ca7b87c96cf9ac45d90",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.SupportSeparation": {
+      "source": "20818125d48e4c96891b8e6163cf1ef5835fe05ade340db6767618353bb18eb6",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.SpechtClassification": "0f68507206b5fe5ec9d089496865f9bc165736ac7779ab8f610cc971525455a6"
+      },
+      "object": "b0c582136b7ef89aeba05a613617cf68827711b68f9ce53bc4d7e6c7ac5bdbf1",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.TableauTransport": {
+      "source": "440aa223aef8aaf593adf7e85354bddaf81222ecc1130759913d344397f9b906",
+      "object": "6437a546173403d0133e5e5d76569fd57d52b2ff05022ba2e306fec2993ce63a",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.SpechtDuality": "c51f3b1e5f88878c5ab6a04b6652672a71e1239f6da0f8a253d7ca96178d1fc1"
+      },
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "provenance": "exact historical native object + source/dependency closure; no new native replay claimed",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.Saxl.YoungRule": {
+      "source": "e90a0ac63458595a3b5719a8e9c9f7eef5e48cd9086e1fb2b7dfe435ddf1b5e9",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.HorizontalRemoval": "619333848fa944c3f1e00528386c610eb6a4f0a85b4c161a74bd93154cf21852"
+      },
+      "object": "a87ba6884138cfbdfdfa55dd20253c3b442acb899edc527d3031a0dcea50115c",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.UniversalSquare.Contraction.GeneralDetection": {
+      "source": "042bb354992ef3ff25372d4b32ae9b414ebe5a1d48791f80fa310109d295411e",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.SpechtDuality": "c51f3b1e5f88878c5ab6a04b6652672a71e1239f6da0f8a253d7ca96178d1fc1"
+      },
+      "object": "e367afa666c2a68d5f4372cba32cb071acf5960bafe04530881b060d70101828",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.UniversalSquare.Contraction.PolynomialDetection": {
+      "source": "136c0fb246df7c4e37d92a484170d38078007df1220aecebe8f5b4ee3a403756",
+      "dependencies": {
+        "OAI.RepresentationTheory.UniversalSquare.Contraction.SquareDetection": "18781ff064d7a5213e70c6417fc3d9d56a1c5cee83b3a0c94b2d05500c5dd497"
+      },
+      "object": "701ed5b83259b0bf51e501a93d33a813c6e7b63eacaf0c96ab6be51d73bafc95",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.UniversalSquare.Contraction.SquareDetection": {
+      "source": "5356ab5293323db9d8122eef0ffa6fac4922802f2cd1585680d33b415d36e904",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.CyclicTensor": "77c5160b5f3519a11bf8bac4569678db90048ccb375570d9f4307dfab57e8275"
+      },
+      "object": "18781ff064d7a5213e70c6417fc3d9d56a1c5cee83b3a0c94b2d05500c5dd497",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.UniversalSquare.Contraction.SymmetricPairs": {
+      "source": "31f2672aea9c6e77a018d5aa18745036129ab4cc1e3eeb55145077a95db3a889",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.PositionTensor": "68acd111e7c3b68ecaeb2cd30f27073dca484782afdbac3962a5d5037b7c9933"
+      },
+      "object": "9e593d273fae87849fa28262cfe4b111351473ca9d5416cb9a56c73099527c6a",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.UniversalSquare.Semigroup.SemigroupTensor": {
+      "source": "2d56e4a81b2d2eeef69f1a60d3d2971aebd2295c3deebbf2bcab7ba46afa3244",
+      "dependencies": {
+        "OAI.RepresentationTheory.UniversalSquare.Specht.StandardColumns": "f88234bb49a4c97ec4a2b040f2b02c99ff52645efc08a002280e98ba25211406",
+        "OAI.RepresentationTheory.UniversalSquare.Support.WordRelabel": "3ca52fd1f4ecb1b78aec3fce3cdb25c55310690174e42a86f4fd35a68543e684",
+        "OAI.RepresentationTheory.UniversalSquare.Support.CommonBasis": "3ffbddd6694bf10b96a8995d03d41ad3b8d771770b439ae02901c957e7847419",
+        "KiwiLean.S0047.TensorPolytabloidSpan": "568671180702ee64486628d067c3b67537d614c946ac5e03974a20e6210f2386"
+      },
+      "object": "a077612479fbc9d2c5db147f63b02615262c386c387635250995c66a62c009c5",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.UniversalSquare.Specht.ColumnReorder": {
+      "source": "6d9c28ff7267bce4e2ac8368946f287cc447f74a1b30cd8ccd63917573a5b5b1",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.ColumnContraction": "6d4b97b392582eb71d31c007eb4adaec53135596b7547fbc076661491332af19",
+        "OAI.RepresentationTheory.Saxl.RepeatedProjection": "af284f915a30b0c8ef0fd29dd916e3cf1b36526815cb77d35938b1c246162f61"
+      },
+      "object": "cfaa9834085578a390f2bfcda2336e1912ea1e6e89f81ecaa2fdc19234485062",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.UniversalSquare.Specht.FlagColumns": {
+      "source": "dc0b49082828d62e5e07879be8e1782be545832ca0d89fe36eb020a891fc2e99",
+      "dependencies": {
+        "OAI.RepresentationTheory.UniversalSquare.Specht.ColumnReorder": "cfaa9834085578a390f2bfcda2336e1912ea1e6e89f81ecaa2fdc19234485062"
+      },
+      "object": "cd838bf9d29babcea6d6a74c3ab4a5a3231c6e5c69ebafe79b48fb508a77a81b",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.UniversalSquare.Specht.StandardColumns": {
+      "source": "bf0d9d442c5c09f1dd3919740f263e36efd194653c3336b35868b1a6467cd5fa",
+      "dependencies": {
+        "OAI.RepresentationTheory.UniversalSquare.Specht.FlagColumns": "cd838bf9d29babcea6d6a74c3ab4a5a3231c6e5c69ebafe79b48fb508a77a81b",
+        "OAI.RepresentationTheory.UniversalSquare.Specht.ZeroColumns": "42b6ac6130bef8f30472f629cae7f449cfe3c50ca1a735b4f771457678adcfe6",
+        "OAI.RepresentationTheory.UniversalSquare.Support.SingletonPairs": "97138acf618f3ab8b8bef703827f6a8d639ca7c84c08b431ec398d4b56a49fe4"
+      },
+      "object": "f88234bb49a4c97ec4a2b040f2b02c99ff52645efc08a002280e98ba25211406",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.UniversalSquare.Specht.ZeroColumns": {
+      "source": "441e2e546b4fac82d3884bb4bcfe48254f751e8b242ca323dc6d2fb73b27ae70",
+      "dependencies": {
+        "OAI.RepresentationTheory.UniversalSquare.Specht.ColumnReorder": "cfaa9834085578a390f2bfcda2336e1912ea1e6e89f81ecaa2fdc19234485062"
+      },
+      "object": "42b6ac6130bef8f30472f629cae7f449cfe3c50ca1a735b4f771457678adcfe6",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.UniversalSquare.Support.CommonBasis": {
+      "source": "64b071c1b6141ee7b6849be03d2b4bcbaa9bb93fb4111a3130d04d6ae283abcb",
+      "dependencies": {
+        "OAI.RepresentationTheory.UniversalSquare.Contraction.PolynomialDetection": "701ed5b83259b0bf51e501a93d33a813c6e7b63eacaf0c96ab6be51d73bafc95",
+        "OAI.RepresentationTheory.UniversalSquare.Contraction.GeneralDetection": "e367afa666c2a68d5f4372cba32cb071acf5960bafe04530881b060d70101828",
+        "OAI.RepresentationTheory.Saxl.BandFactorization": "65b68fa121718421dcf6f8b27ae3985781efb48f5b31d03e565de91fdcc70ff2"
+      },
+      "object": "3ffbddd6694bf10b96a8995d03d41ad3b8d771770b439ae02901c957e7847419",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.UniversalSquare.Support.SingletonPairs": {
+      "source": "8e70ec83925f6db5553ba86b1ef35d87a128ba61836925ad75f46b051bc5b25f",
+      "dependencies": {
+        "OAI.RepresentationTheory.UniversalSquare.Contraction.SymmetricPairs": "9e593d273fae87849fa28262cfe4b111351473ca9d5416cb9a56c73099527c6a",
+        "OAI.RepresentationTheory.Saxl.BandFactorization": "65b68fa121718421dcf6f8b27ae3985781efb48f5b31d03e565de91fdcc70ff2"
+      },
+      "object": "97138acf618f3ab8b8bef703827f6a8d639ca7c84c08b431ec398d4b56a49fe4",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "OAI.RepresentationTheory.UniversalSquare.Support.WordRelabel": {
+      "source": "38c089981c7074dd9546564c50a83396041db78a7d3f953054c47d402a653286",
+      "dependencies": {
+        "OAI.RepresentationTheory.Saxl.BandFactorization": "65b68fa121718421dcf6f8b27ae3985781efb48f5b31d03e565de91fdcc70ff2",
+        "OAI.RepresentationTheory.Saxl.RepeatedProjection": "af284f915a30b0c8ef0fd29dd916e3cf1b36526815cb77d35938b1c246162f61"
+      },
+      "object": "3ca52fd1f4ecb1b78aec3fce3cdb25c55310690174e42a86f4fd35a68543e684",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "TauCeti.Combinatorics.Young.BetaNumbers": {
+      "source": "7bb0445f4b3cddd8f84b07be75acab39040df34a9147162de6db9ddeca83698c",
+      "dependencies": {
+        "TauCeti.Combinatorics.Young.Diagram": "27687ef5f38ed1bbd3848d75500eb66328f065851f39bcd255de0c7bfa44cfe7",
+        "TauCeti.Combinatorics.Young.OfRowLens": "e4ba1074615f9e44560a76cf8e1bd1ff204fbb860d13cf44f67095393fa2758f",
+        "TauCeti.Data.Fin.StrictAnti": "04099bc18c55c0db7ab9e23043b81dfaaa6c11f47342953d3ebee79e5ca0d3b7"
+      },
+      "object": "7afb7b25c3cf5bb8c5e78538811779be7d2ef61628681d5526e631e994de9077",
+      "extras": {
+        ".server": "bb0f5353f0a463111639d019008befb6261c1cc40bddfe54a7dbd91d8d258aba",
+        ".private": "5409a7a77b1d2124c0d1ed26e7d038b56bc4e141f280b29279f68a165e8fd017"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "TauCeti.Combinatorics.Young.Corner": {
+      "source": "a488aee5bbe9e994996b05ad57c38c8e44c2230531c84c3c347fcf67bf721bca",
+      "dependencies": {
+        "TauCeti.Combinatorics.Young.Diagram": "27687ef5f38ed1bbd3848d75500eb66328f065851f39bcd255de0c7bfa44cfe7"
+      },
+      "object": "9528eaa683f1f796713879364c5b03d1188011b29920d9a85756829ad3131b2d",
+      "extras": {
+        ".server": "923e099bc1e465f976badd3f81632ce05a4e283501f581b6e1acd54cb5e4237d",
+        ".private": "856592e30d83608076d154897dad80291940cd05f676bdd3d59d5941cd46271c"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "TauCeti.Combinatorics.Young.Diagram": {
+      "source": "66400cb76d2bc02d0a2ae6baac8636c4f24ff9cb10e0d41c65425f0382df4e72",
+      "dependencies": {},
+      "object": "27687ef5f38ed1bbd3848d75500eb66328f065851f39bcd255de0c7bfa44cfe7",
+      "extras": {
+        ".server": "457160170e3b1f427051fe632faa14ff70ec2b50635ae95ba42c26210b8ecf4e",
+        ".private": "8fc861f59e24767c35202d0ee373e8cc34185a7810ef197c87ffb664e65c4a19"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "TauCeti.Combinatorics.Young.OfRowLens": {
+      "source": "449716fab705d624f27cdb6376c094a9e3109b1b0881f436577b123a8b49a1ad",
+      "dependencies": {
+        "TauCeti.Combinatorics.Young.Diagram": "27687ef5f38ed1bbd3848d75500eb66328f065851f39bcd255de0c7bfa44cfe7"
+      },
+      "object": "e4ba1074615f9e44560a76cf8e1bd1ff204fbb860d13cf44f67095393fa2758f",
+      "extras": {
+        ".server": "3b70ed96563b8d643bd428f37e3370fc0b16639c70a71b12aa2f4c07355fb009",
+        ".private": "456e583ed14b8623959b2e2d77260c3b38efb774d7a3a2834669a8c8a132f523"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "TauCeti.Combinatorics.Young.RimHook": {
+      "source": "788f2fb0738b91caea79afa82739ab86f2e1a17641e00f4752c03c7571e886a7",
+      "dependencies": {
+        "TauCeti.Combinatorics.Young.BetaNumbers": "7afb7b25c3cf5bb8c5e78538811779be7d2ef61628681d5526e631e994de9077",
+        "TauCeti.Combinatorics.Young.Corner": "9528eaa683f1f796713879364c5b03d1188011b29920d9a85756829ad3131b2d",
+        "TauCeti.Combinatorics.Young.OfRowLens": "e4ba1074615f9e44560a76cf8e1bd1ff204fbb860d13cf44f67095393fa2758f"
+      },
+      "object": "99db6ed8e199fdaafba24ea9e6c3249ac5334b92d8692fd02a3b8470ac5acb05",
+      "extras": {
+        ".server": "08f24736569f78b5875d134d12c20f39833468847bb496f436ca6ffa68482a52",
+        ".private": "668d993c07dc98da22416adf1d6acf36d3af03e24eb79f28e9547f6a87ee2f08"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    },
+    "TauCeti.Data.Fin.StrictAnti": {
+      "source": "45e119f1aad2c8c4e51672dc3f9b5bf54d59c22a999da51c888795667083abb5",
+      "dependencies": {},
+      "object": "04099bc18c55c0db7ab9e23043b81dfaaa6c11f47342953d3ebee79e5ca0d3b7",
+      "extras": {
+        ".server": "40fc9ec28a3022ab4d25debad517c2de4c642b2dd28e389f746a477a081c78cd",
+        ".private": "164d5cef22778e8c03d6248cb8b169a0f79cde4949f2eeae219c4bd15326b609"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "raw_axiom_output": ""
+    }
   }
 }
