@@ -98,6 +98,7 @@ For r ≤ 60 this method gives nothing for k ≤ 20 or for t ≤ 35, and d = 57 
 | 1 | 0 | 2 | 1 | 34 triangles in R⁸ | 561 | 1264 / 1200 | no (extra cube coordinate) |
 | 2 | 2 | 3 | 0 | 52 3-simplices in R¹⁰ | 1326 | 272 / 240 | no |
 | 2 | 2 | 4 | 0 | 68 4-simplices in R¹¹ | 2278 | 856 / 792 | no |
+| 2 | 1 | 3 | 0 | 112 3-simplices in R¹¹ | 6216 | 7068 / 5276 | no |
 | 3 | 5 | 6 | 0 | 64 6-simplices in R¹⁴ | 2016 | 56 / 56 | no (three blocks) |
 | 3 | 0 | 1 | 0 | 25 segments in R¹⁴ | 300 | 516 / 132 | no |
 | 2 | 2 | 2 | 0 | 20 triangles in R⁸, no extra dimension | 190 | 0 / 0 | no (Theorem 2(i)) |
@@ -179,10 +180,9 @@ Not reached: the 1993 paper; zbMATH Open (server error 502). MathSciNet and Goog
 ## 9. Not checked
 
 * The proofs of the quoted classifications (S6), (S7), (T) and of Danzer–Grünbaum.
-* The text of the 1993 paper. The absence of a separate strict conjecture is inferred from the 2013 and 2021 restatements and from the quotation in ../makai/PROOF.md.
+* The text of the 1993 paper. The absence of a separate strict conjecture is inferred from the 2021 restatement (read here), and from the 2013 restatement and the 1993 quotation as reported in ../makai and ../makai-review.
 * The numerical evidence and the exploratory programs described in STATUS.md, including the unproved W = 17/16 family in R⁵.
 * The family of Theorem 3 itself was not built (6.9·10¹⁰ members).
-* A run with 112 tetrahedra in R¹¹ (r = 2, m = 1, k = 3): RUN112
 
 ## 10. Scripts
 
@@ -192,6 +192,6 @@ Run in this folder. `build.py` uses gmpy2 if present and Fractions otherwise.
     python3 segments.py           # Theorem 4
     python3 strict_dim2.py        # Section 5
     python3 build.py base         # base data, (a)-(c)
-    python3 build.py 2 2 3 0      # an instance: r m k u; one to several minutes for the larger ones
+    python3 build.py 2 2 3 0      # an instance: r m k u; up to about 25 minutes for 2 1 3 0
     python3 build.py seg 2        # 64 triangles in R^8 from Theorem 4
     python3 controls.py           # variant S1 and negative controls

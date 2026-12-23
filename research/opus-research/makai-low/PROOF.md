@@ -283,3 +283,38 @@ In the same way every strict mixed family with codimensions t_i ≥ 2, for which
 The conjecture is due to Makai–Martini and Bárány–Soltan; the seven-set family is from ../makai; the scale trick in Lemma 1 is that of Gerencsér–Harangi; bent segments (arcs) that become strictly antipodal pointwise were used by Harangi, by Csikós–Kiss–Swanepoel–de Wet and in
 Section 5 of arXiv:2103.13182, and Lemma 2 is a version for direction spaces; the classification results are those of Schürmann–Swanepoel and Makai–Martini–Nguyên–Soltan–Talata; Danzer–Grünbaum.
 Searched for strict or non-strict counterexamples and for mixed families: general web search, arXiv, OpenAlex, Zenodo. None found. Not reached: the 1993 paper itself (renyi.hu refuses automated access), MathSciNet, Google Scholar.
+
+## Remarks added after the review
+
+An independent AI referee found **no mathematical gap** ([report](../makai-low-review/REPORT.md)); every theorem is
+marked correct. Two repairs to wording and citation are required. This is not human peer review.
+
+1. **Required repair (wording).** The title phrase "the strict conjecture fails too" and the verdict "Strict
+   version: SOLVED (disproved)" should read: *the bound 2^{d−k} fails even for strictly antipodal families*.
+   arXiv:2103.13182 states the bound for the non-strict notion only, and no separate strict conjecture was found in
+   print. There is no conflict with the classical point case.
+2. **Required repair (citation).** Cite A. Barvinok, S. J. Lee and I. Novik, arXiv:1203.6867 (p. 7 and Theorem 4.2):
+   they print Makai and Martini's question about the maximum number of strictly antipodal simplices and give an
+   earlier lower bound. This does not anticipate the theorem on strict families.
+3. **Small repair.** For codimension t = 2 the text supports "the strict maximum is 3" only for k = 1. The referee
+   gives a short computer-assisted proof that N_s(k, 2) ≤ 3 for every k (`strict_dim2.py` in the review folder);
+   either add it or restrict the sentence to k = 1.
+4. **Limits of the statements.** For strict families the growth-rate theorem proves only a liminf bound, not the
+   existence of the limit. The theorem "W ≤ 1 for n ≤ 3" is correct given the quoted classifications (Schürmann–
+   Swanepoel, Theorems 5 and 6; Theorem 4.1 of arXiv:2103.13182), which the referee compared with the sources but
+   did not re-prove; this is the weakest remaining point.
+5. **The step flagged by the author** (Case 1 of the tie-breaking theorem, where all differing symbols of the later
+   member are the point) is correct as written, and can be avoided: ordering the members by *nondecreasing* dimension
+   means no such tie occurs. The referee checked that variant exactly on two instances. In the theorem on 8 segments
+   one can take w_i = Σ_l (p_l − p_i), with no g_i.
+6. **Exact checks by the referee, with code written from the text.** The count, by enumerating all 7⁶ half-words:
+   69,141,616,640, exceeding 2³⁶ by 422,139,904 (ratio 1.00614). The 28 printed functionals for the 8 segments, plus
+   a separate witness for every pair at all 16 endpoints. Explicit families checked for every pair at every vertex:
+   17 triangles in R⁷, 34 triangles in R⁸, 52 and 112 3-simplices in R¹⁰ and R¹¹, 68 4-simplices in R¹¹, 64
+   6-simplices in R¹⁴, 25 segments in R¹⁴, 20 and 64 triangles in R⁸. These are at or below 2^t, so they test the
+   lemmas, not the final inequality; the family of 6.9·10¹⁰ members was not built, and the theorem rests on the proof
+   and the count. Negative controls (no bending; one table entry changed; the cube part of g dropped) fail as they
+   should. The coordinating session reran the count, the segment check and the codimension-two check.
+7. **Priority.** No earlier strict family above 2^{d−k} and no earlier set of 8 strictly antipodal segments in R⁴
+   was found (arXiv, OpenAlex including works citing the 1993 and 2021 papers by title, Zenodo, the web). Not
+   checked: the 1993 paper itself, zbMATH, MathSciNet, the numerical evidence in STATUS.md.
