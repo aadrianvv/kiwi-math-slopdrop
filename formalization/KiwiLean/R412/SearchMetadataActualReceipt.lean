@@ -1,3 +1,6 @@
+import KiwiLean.R412.SearchMetadataNamedReport
+import KiwiLean.R412.SearchMetadataSenderValue
+import KiwiLean.R412.SearchMetadataTerminalView
 import KiwiLean.R412.SearchMetadataActualPageJoin
 import KiwiLean.R412.SearchTapeSenderPresent
 import KiwiLean.R412.SearchTapeExpectedReceipt
@@ -29,17 +32,13 @@ local notation "u" => (PG).img.width
 local notation "ARR" => (setupFinish VB (D).xs (D).es u (PG).img.rulers (PG).img.sockets (PG).origin).1
 local notation "SB" => (slotBook (D).xs (D).es (C).l M u).1
 
+attribute [local irreducible] pageTerminal expectedLottery slotBook slotIndex Carrier.grid submittedDraw
 theorem actualTerminalReceipt (placed:placementBook H a.z.2.key=some p) (bits:Word) (b:CoinField (C).words):
     a.TerminalReceipt p s placed bits b:=by
-  dsimp only [TerminalReceipt]
-  intro y st q rd rows
-  let r:=(C).chart.report (C).scales (C).l ⟨y,some st,0⟩ st
-  have P:=a.submittedPageJoin p s placed bits b r rfl q rd rows
-  have T:=congrArg (fun z=>offerView a.n z.1) (a.senderForCode_present p s placed bits b q rows)
-  have E:(a.submittedWork p s bits b q rows).1=(a.literalTerminal p s bits b q rows).1:=by
-    dsimp only [submittedWork,literalTerminal]
-    rw [measuredFinish_eq]
-  exact T.trans ((congrArg (offerView a.n) E).trans P)
+  delta TerminalReceipt
+  intro shift0 sender0 y st q r rd rows
+  have P:=a.namedReport p s placed bits b r rfl q rd rows
+  exact (a.senderOffer p s placed bits b q rows).trans P
 #print axioms actualTerminalReceipt
 end KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase
 end
