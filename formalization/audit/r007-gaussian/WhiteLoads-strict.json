@@ -1,0 +1,41 @@
+{
+  "module": "KiwiLean.R007.WhiteLoads",
+  "scope": "Checked Gaussian kernel or process component of the fixed-size graphical partition estimates. Does not by itself certify a positive partition persistence equivalent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/WhiteLoads.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.TruncatedCovariance": "d9e160fcc0fb2936a9083174d8bb0b1d1f7a3125e6e91e60c9e8814d99d0a1b2"
+  },
+  "source_sha256": "7da1ed931a8395fa3f6796c4fc3d50d3adf388adf2e2712c68ec11b1f674604c",
+  "object_sha256": "7ebf2f6b3ad486834e6967788640822fdab529b37d94f4a87fabf5a06fd1a787",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.WhiteLoads\t7da1ed931a8395fa3f6796c4fc3d50d3adf388adf2e2712c68ec11b1f674604c\t7ebf2f6b3ad486834e6967788640822fdab529b37d94f4a87fabf5a06fd1a787\t3.629",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.load_inner",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.localLoad_orthogonal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.load_split",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R007.Gaussian.load_inner' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.localLoad_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.load_split' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

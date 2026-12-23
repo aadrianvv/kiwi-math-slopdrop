@@ -1,0 +1,50 @@
+{
+  "module": "KiwiLean.R007.ActualGaussian",
+  "scope": "Checked Gaussian kernel or process component of the fixed-size graphical partition estimates. Does not by itself certify a positive partition persistence equivalent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ActualGaussian.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.WhiteLoads": "7ebf2f6b3ad486834e6967788640822fdab529b37d94f4a87fabf5a06fd1a787",
+    "KiwiLean.P4a.IsonormalLaw": "635ce62ed61a10c8bba342516edde6aa89cf3ffce4cf2f24ee6430f1bd350f48"
+  },
+  "source_sha256": "961bcaade90895effc5c9c6d1729a67020aff4dec1934214e7716006300e2b4a",
+  "object_sha256": "91e718d756a587fca1437a475b80f4b098e2f519049b4a6047ab2aac632ab954",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ActualGaussian\t961bcaade90895effc5c9c6d1729a67020aff4dec1934214e7716006300e2b4a\t91e718d756a587fca1437a475b80f4b098e2f519049b4a6047ab2aac632ab954\t4.843",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.stationary_realisation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.independent_endpoints",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.endpoints_independent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.split_countable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R007.Gaussian.stationary_realisation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.independent_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.endpoints_independent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.split_countable' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
