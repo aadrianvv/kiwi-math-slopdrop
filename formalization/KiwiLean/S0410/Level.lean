@@ -24,12 +24,14 @@ def e630 : E 9 := ⟨![6,3,0], by decide⟩
 def e414 : E 9 := ⟨![4,1,4], by decide⟩
 def e027 : E 9 := ⟨![0,2,7], by decide⟩
 
-noncomputable def midValues (a : E 9) : Fin 4 → K := by
-  classical
-    exact ![if a = e036 then 1 else 0,
-      if a = e252 then 1 else 0,
-      if a = e630 then 1 else 0,
-      if a = e414 ∨ a = e027 then 1 else 0]
+def midValuesNat (a : E 9) : Fin 4 → ℕ :=
+  ![if a = e036 then 1 else 0,
+    if a = e252 then 1 else 0,
+    if a = e630 then 1 else 0,
+    if a = e414 ∨ a = e027 then 1 else 0]
+
+def midValues (a : E 9) : Fin 4 → K :=
+  fun i => (midValuesNat a i : K)
 
 noncomputable def midTop : H (Fin 3) K 9 →ₗ[K] (Fin 4 → K) :=
   traceFromValues midValues
@@ -45,7 +47,7 @@ theorem midValues_e036 : midValues (K:=K) e036 = ![1,0,0,0] := by
     have h₃ : e036 ≠ e414 := by decide
     have h₄ : e036 ≠ e027 := by decide
     funext i
-    fin_cases i <;> simp_all [midValues]
+    fin_cases i <;> simp_all [midValues, midValuesNat]
 
 theorem midValues_e252 : midValues (K:=K) e252 = ![0,1,0,0] := by
   classical
@@ -54,7 +56,7 @@ theorem midValues_e252 : midValues (K:=K) e252 = ![0,1,0,0] := by
     have h₃ : e252 ≠ e414 := by decide
     have h₄ : e252 ≠ e027 := by decide
     funext i
-    fin_cases i <;> simp_all [midValues]
+    fin_cases i <;> simp_all [midValues, midValuesNat]
 
 theorem midValues_e630 : midValues (K:=K) e630 = ![0,0,1,0] := by
   classical
@@ -63,7 +65,7 @@ theorem midValues_e630 : midValues (K:=K) e630 = ![0,0,1,0] := by
     have h₃ : e630 ≠ e414 := by decide
     have h₄ : e630 ≠ e027 := by decide
     funext i
-    fin_cases i <;> simp_all [midValues]
+    fin_cases i <;> simp_all [midValues, midValuesNat]
 
 theorem midValues_e414 : midValues (K:=K) e414 = ![0,0,0,1] := by
   classical
@@ -71,7 +73,7 @@ theorem midValues_e414 : midValues (K:=K) e414 = ![0,0,0,1] := by
     have h₂ : e414 ≠ e252 := by decide
     have h₃ : e414 ≠ e630 := by decide
     funext i
-    fin_cases i <;> simp_all [midValues]
+    fin_cases i <;> simp_all [midValues, midValuesNat]
 
 theorem midTop_surjective : Function.Surjective (midTop (K:=K)) := by
   intro v
