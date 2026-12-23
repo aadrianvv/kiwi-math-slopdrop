@@ -30,6 +30,7 @@ lemma selectedIndex_strictMono (s : Finset (Fin m)) : StrictMono (selectedIndex 
     by_cases h : r<s.card
     · by_cases h' : r+1<s.card
       · have ho := (s.orderEmbOfFin rfl).strictMono (show (⟨r,h⟩ : Fin s.card) < ⟨r+1,h'⟩ by exact Nat.lt_succ_self _)
+        change ((s.orderEmbOfFin rfl) ⟨r,h⟩).val < ((s.orderEmbOfFin rfl) ⟨r+1,h'⟩).val at ho
         simpa only [selectedIndex,dite_eq_left h,dite_eq_left h',Nat.add_lt_add_iff_right] using ho
       · simp only [selectedIndex,dite_eq_left h,dite_eq_right h']
         have ht := (s.orderEmbOfFin rfl ⟨r,h⟩).isLt
@@ -133,11 +134,14 @@ noncomputable def insertEnumeration {n : ℕ} (s : Finset ι) (i : ι) (hi : i�
       have H : (e u).val = i := congrArg Subtype.val hh
       exact (hi (H ▸ (e u).property)).elim
     · intro hh
-      exact congrArg Fin.succ (e.injective (Subtype.ext (congrArg Subtype.val hh)))
+      have H : (e u).val = (e v).val := congrArg (fun z : ↥(insert i s) => z.val) hh
+      exact congrArg Fin.succ (e.injective (Subtype.ext H))
   · rintro ⟨j,hj⟩
     rcases Finset.mem_insert.mp hj with rfl | hj
     · exact ⟨0,rfl⟩
-    · exact ⟨(e.symm ⟨j,hj⟩).succ,Subtype.ext (congrArg Subtype.val (e.apply_symm_apply _))⟩
+    · refine ⟨(e.symm ⟨j,hj⟩).succ,Subtype.ext ?_⟩
+      change (e (e.symm ⟨j,hj⟩)).val = j
+      exact congrArg Subtype.val (e.apply_symm_apply ⟨j,hj⟩)
 
 @[simp] lemma insertEnumeration_zero {n : ℕ} (s : Finset ι) (i : ι) (hi : i∉s) (e : Fin n ≃ s) :
     ((insertEnumeration s i hi e) 0).val = i := rfl
@@ -277,6 +281,10 @@ theorem polygonalBody_smul_pos (x : ℕ → ℝ) (hx : StrictMono x) (U : Fin m 
   rw [polygonalPoly_eq hx,polygonalPoly_eq hx,chainPoly_smul_pos _ hc]
   exact image_smul_set e c _
 
+#print axioms volume_polygonalBody
+#print axioms polygonalBody_add
+#print axioms polygonalBody_smul_pos
+
 end KiwiLean.S0004
 ```
 
@@ -294,6 +302,21 @@ import Mathlib.Tactic.Ring
 interpolation of endpoint mixed volumes. Positivity is an explicit hypothesis:
 nonnegative log-concave sequences by themselves may have internal zero gaps. -/
 namespace KiwiLean.S0004
+
+open scoped BigOperators
+
+/-- A common positive scale fits finitely many nonnegative rows below strictly
+positive ceilings. The expression works on an empty index set as well. -/
+theorem exists_positive_common_scale {ι : Type*} [Fintype ι] (w U : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (hU : ∀ i, 0<U i) :
+    ∃ c : ℝ, 0<c ∧ ∀ i, w i * c < U i := by
+  let B : ℝ := 1 + ∑ j, w j / U j
+  have hB : 0 < B := add_pos_of_pos_of_nonneg zero_lt_one (Finset.sum_nonneg fun j _ => div_nonneg (hw j) (hU j).le)
+  refine ⟨B⁻¹,inv_pos.mpr hB,fun i => ?_⟩
+  have hi : w i / U i ≤ ∑ j, w j / U j :=
+    Finset.single_le_sum (f:=fun j => w j / U j) (fun j _ => div_nonneg (hw j) (hU j).le) (Finset.mem_univ _)
+  have H := (div_lt_iff₀ (hU i)).mp (show w i / U i < B by dsimp [B]; linarith)
+  rw [← div_eq_mul_inv,div_lt_iff₀ hB,mul_comm]
+  exact H
 
 /-- The sublevel minimum of a positive finite log-concave sequence is attained
 at an endpoint. Its leftmost global minimizer cannot sit strictly below both ends. -/
@@ -355,6 +378,9 @@ theorem adjacent_AF_interpolation (a : ℕ → ℝ) (m : ℕ) (ha : ∀ i ≤ m,
     _ = A^m*(B/A)^k := by rw [← mul_assoc,← pow_add,Nat.sub_add_cancel hk]
     _ ≤ _ := H
 
+#print axioms logConcave_geometric_bound
+#print axioms adjacent_AF_interpolation
+
 end KiwiLean.S0004
 ```
 
@@ -398,12 +424,14 @@ def selectedMass (x : ℕ → ℝ) (U : Fin m → ℝ) (S : Finset (Fin m)) : �
   volume.real (selectedChain x U S)
 
 lemma selectedMass_empty (x : ℕ → ℝ) (U : Fin m → ℝ) : selectedMass x U ∅ = 1 := by
-  change volume.real (PolygonalPoly _ (_ : Fin 0 → ℝ)) = 1
-  have H (X : ℕ → ℝ) (u : Fin 0 → ℝ) : PolygonalPoly X u = Set.univ := by
+  let : IsEmpty (Fin (∅ : Finset (Fin m)).card) := by
+    change IsEmpty (Fin 0)
+    infer_instance
+  have H : selectedChain x U ∅ = Set.univ := by
     ext z
-    simp [PolygonalPoly,ConcaveChain]
-  rw [H,measureReal_def,volume_pi_eq_dirac]
-  simp
+    simp [selectedChain,PolygonalPoly,ConcaveChain]
+  rw [selectedMass,H,measureReal_def,Measure.volume_pi_eq_dirac (0 : Fin (∅ : Finset (Fin m)).card → ℝ)]
+  rw [Measure.dirac_apply_of_mem (Set.mem_univ _),ENNReal.toReal_one]
 
 /-- `offset S j` is the actual full-cluster index of the `j`th selected point. -/
 def selectedOffset (S : Finset (Fin m)) (j : ℕ) : ℝ := (selectedIndex S (j+1) : ℝ)-1
@@ -420,7 +448,7 @@ lemma select_uniformCluster (S : Finset (Fin (k+2))) (r : ℕ) (hr : S.card=r+1)
     uniformCluster k a s b e ∘ selectedIndex S = clusterSites r a s b e (selectedOffset S) := by
   funext j
   cases j with
-  | zero => simp [uniformCluster,Function.comp_def,selectedIndex,clusterSites_left]
+  | zero => simp [uniformCluster,selectedIndex,clusterSites_left]
   | succ j =>
     by_cases hj : j<S.card
     · have hJ : j≤r := by omega
@@ -516,7 +544,9 @@ lemma integral_selected_full_vanish (μ : Measure Ω) [IsFiniteMeasure μ]
   intro ω
   change e*(volume.real (PolygonalPoly _ (u e ω))/e^(k+1)) = selectedMass _ _ S/e^k
   rw [selectedMass_cluster S (k+1) hc,pow_succ]
-  field_simp [ne_of_gt he]
+  have hne : e ≠ 0 := (Set.mem_Ioi.mp he).ne'
+  dsimp only [u]
+  field_simp [hne]
 
 /-- Profile of the endpoint-averaged assignment sum, written as a finite sum of
 integrals. This presentation is literally valid prior to grouping pure cases. -/
@@ -536,9 +566,9 @@ theorem tendsto_averagedCluster (μ : Measure Ω) [IsFiniteMeasure μ] {a s b B 
   apply tendsto_finsetSum
   intro S _
   by_cases h : S.Nonempty ∧ Sᶜ.Nonempty
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact integral_selected_pair_cluster μ has hsb hB U V S h.1 h.2
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     by_cases he : S=∅
     · subst S
       simpa only [Finset.compl_empty,selectedMass_empty,one_mul] using integral_selected_full_vanish μ has hsb hB V
@@ -570,8 +600,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {n : ℕ}
 noncomputable def axisMap (i : ι) : ℝ →ₗ[ℝ] (ι → ℝ) :=
   LinearMap.toSpanSingleton ℝ _ (Pi.single i (1 : ℝ))
 
+omit [Fintype ι] in
 @[simp] lemma axisMap_apply (i : ι) (r : ℝ) (j : ι) : axisMap i r j = if j=i then r else 0 := by
-  change r * Pi.single i (1 : ℝ) j = _
+  change r * (Pi.single i (1 : ℝ) : ι → ℝ) j = _
   rw [Pi.single_apply]
   split <;> simp
 
@@ -585,6 +616,7 @@ noncomputable def coordBody (e : Fin n → ι) (K : ConvexBody (ι → ℝ)) : B
   exact ⟨E '' (K : Set _),K.convex.linear_image _,K.isCompact.image E.continuous_of_finiteDimensional,
     K.nonempty.image _⟩
 
+omit [DecidableEq ι] in
 lemma bodyVolume_coordBody (e : Fin n → ι) (K : ConvexBody (ι → ℝ)) :
     bodyVolume (coordBody e K) = volume.real (restrictMap e '' (K : Set _)) := by
   let E := MeasurableEquiv.toLp 2 (Fin n → ℝ)
@@ -593,12 +625,14 @@ lemma bodyVolume_coordBody (e : Fin n → ι) (K : ConvexBody (ι → ℝ)) :
   rw [← Set.image_image,E.image_eq_preimage_symm,he.symm.measure_preimage_equiv]
   rfl
 
+omit [DecidableEq ι] in
 lemma coordBody_add (e : Fin n → ι) (K L : ConvexBody (ι → ℝ)) :
     coordBody e (K+L) = coordBody e K + coordBody e L := by
   apply SetLike.coe_injective
   rw [ConvexBody.coe_add]
   exact Set.image_add (((WithLp.linearEquiv 2 ℝ (Fin n → ℝ)).symm.toLinearMap.comp (restrictMap e)))
 
+omit [DecidableEq ι] in
 lemma project_coordBody_cons (i : ι) (e : Fin n → ι) (K : ConvexBody (ι → ℝ)) :
     Extrusion.project 0 (coordBody (Fin.cons i e) K) = coordBody e K := by
   apply SetLike.coe_injective
@@ -617,10 +651,10 @@ lemma coordBody_cons_segment (i : ι) (e : Fin n → ι) (he : ∀ j, e j ≠ i)
       t • PiLp.single 2 0 (1:ℝ) := by
     ext j
     refine Fin.cases ?_ (fun j => ?_) j
-    · change axisMap i t i = t * PiLp.single 2 0 (1:ℝ) 0
-      simp
-    · change axisMap i t (e j) = t * PiLp.single 2 0 (1:ℝ) j.succ
-      simp [he]
+    · change axisMap i t i = t * (PiLp.single 2 0 (1:ℝ) : Space (n+1)) 0
+      rw [PiLp.single_eq_same,mul_one,axisMap_apply,ite_eq_left rfl]
+    · change axisMap i t (e j) = t * (PiLp.single 2 0 (1:ℝ) : Space (n+1)) j.succ
+      rw [PiLp.single_eq_of_ne (p:=2) (Fin.succ_ne_zero j),mul_zero,axisMap_apply,ite_eq_right (he j)]
   simp only [hh]
 
 lemma projectionMass_segment_insert (K : ConvexBody (ι → ℝ)) (s : Finset ι) (i : ι)
@@ -639,6 +673,7 @@ lemma projectionMass_segment_insert (K : ConvexBody (ι → ℝ)) (s : Finset ι
   rw [← bodyVolume_coordBody,← bodyVolume_coordBody,← bodyVolume_coordBody,coordBody_add,
     coordBody_cons_segment i f hf,Extrusion.bodyVolume_add_axisSegment,project_coordBody_cons]
 
+omit [Fintype ι] in
 lemma projectionMass_segment_outside (K : ConvexBody (ι → ℝ)) (s : Finset ι) (i : ι)
     (hi : i∉s) (r : ℝ≥0) :
     projectionMass (↑(K+coordinateSegment i r)) s = projectionMass (K : Set _) s := by
@@ -649,8 +684,9 @@ lemma projectionMass_segment_outside (K : ConvexBody (ι → ℝ)) (s : Finset �
     have hp (t : ℝ) : P (axisMap i t) = 0 := by
       funext j
       change axisMap i t j.val = 0
-      rw [axisMap_apply,ite_eq_right (fun h => hi (h ▸ j.property))]
-    simp [hp,nonempty_Icc.mpr r.2]
+      have hji : j.val ≠ i := fun h => hi (h ▸ j.property)
+      rw [axisMap_apply,ite_eq_right hji]
+    simp [hp]
   change volume.real (P '' ((K+coordinateSegment i r : ConvexBody (ι → ℝ)) : Set _)) = _
   rw [ConvexBody.coe_add,Set.image_add,h0,Set.add_singleton]
   simp [projectionMass,P]
@@ -710,17 +746,16 @@ theorem projectionMass_addBox (K : ConvexBody (ι → ℝ)) (r : ι → ℝ≥0)
 all nonnegative side lengths and without interior/positive-volume assumptions. -/
 theorem eval_volume_addBox (K : ConvexBody (ι → ℝ)) (r : ι → ℝ≥0) :
     eval (fun i => (r i : ℝ)) (projectedVolumePolynomial (projectionMass (K : Set _))) =
-      volume.real (↑(addBox K r Finset.univ)) := by
+      volume.real (↑(addBox K r Finset.univ) : Set (ι → ℝ)) := by
   rw [← projectionMass_univ,projectionMass_addBox K r Finset.univ Finset.univ (fun _ h => h),
     eval_projectedVolumePolynomial,Finset.powerset_univ]
   let e : Equiv.Perm (Finset ι) := compl_involutive.toPerm _
-  have he := e.sum_comp (fun D : Finset ι => (∏ i ∈ D, (r i:ℝ)) * projectionMass (K : Set _) Dᶜ)
+  have he := Equiv.sum_comp e (fun D : Finset ι => (∏ i ∈ D, (r i:ℝ)) * projectionMass (K : Set _) Dᶜ)
   convert he using 1
   · apply Finset.sum_congr rfl
     intro S hS
     change _ = (∏ i ∈ Sᶜ, (r i:ℝ)) * projectionMass (K : Set _) Sᶜᶜ
     rw [compl_compl,mul_comm]
-  · rfl
 
 /-- The product polynomial represents the true product-body box volumes and
 has exactly the complementary projection-volume coefficient. -/
@@ -756,8 +791,20 @@ variable {m : ℕ}
 
 noncomputable def doubleCoords (m : ℕ) : ((Fin m → ℝ) × (Fin m → ℝ)) →ₗ[ℝ] Space (m+m) where
   toFun p := WithLp.toLp 2 (Fin.addCases p.1 p.2)
-  map_add' p q := by ext j; exact Fin.addCases (fun _ => by simp) (fun _ => by simp) j
-  map_smul' c p := by ext j; exact Fin.addCases (fun _ => by simp) (fun _ => by simp) j
+  map_add' p q := by
+    ext j
+    change Fin.addCases (motive:=fun _=>ℝ) (p.1+q.1) (p.2+q.2) j =
+      Fin.addCases (motive:=fun _=>ℝ) p.1 p.2 j + Fin.addCases (motive:=fun _=>ℝ) q.1 q.2 j
+    refine Fin.addCases (fun _ => ?_) (fun _ => ?_) j
+    · simp only [Fin.addCases_left,Pi.add_apply]
+    · simp only [Fin.addCases_right,Pi.add_apply]
+  map_smul' c p := by
+    ext j
+    change Fin.addCases (motive:=fun _=>ℝ) (c • p.1) (c • p.2) j =
+      c * Fin.addCases (motive:=fun _=>ℝ) p.1 p.2 j
+    refine Fin.addCases (fun _ => ?_) (fun _ => ?_) j
+    · simp only [Fin.addCases_left,Pi.smul_apply,smul_eq_mul]
+    · simp only [Fin.addCases_right,Pi.smul_apply,smul_eq_mul]
 
 noncomputable def doubleEquiv (m : ℕ) : ((Fin m → ℝ) × (Fin m → ℝ)) ≃ᵐ Space (m+m) :=
   ((MeasurableEquiv.sumPiEquivProdPi (fun _ : (Fin m ⊕ Fin m) => ℝ)).symm.trans
@@ -767,10 +814,10 @@ noncomputable def doubleEquiv (m : ℕ) : ((Fin m → ℝ) × (Fin m → ℝ)) �
 lemma doubleEquiv_apply (p : (Fin m → ℝ) × (Fin m → ℝ)) : doubleEquiv m p = doubleCoords m p := by
   ext j
   refine Fin.addCases (fun i => ?_) (fun i => ?_) j
-  · change Equiv.piCongrLeft _ finSumFinEquiv _ (Fin.castAdd m i) = Fin.addCases p.1 p.2 (Fin.castAdd m i)
+  · change Equiv.piCongrLeft (fun _ : Fin (m+m) => ℝ) finSumFinEquiv _ (Fin.castAdd m i) = Fin.addCases (motive:=fun _=>ℝ) p.1 p.2 (Fin.castAdd m i)
     rw [Fin.addCases_left]
     exact Equiv.piCongrLeft_sumInl (fun _ : Fin (m+m) => ℝ) finSumFinEquiv p.1 p.2 i
-  · change Equiv.piCongrLeft _ finSumFinEquiv _ (Fin.natAdd m i) = Fin.addCases p.1 p.2 (Fin.natAdd m i)
+  · change Equiv.piCongrLeft (fun _ : Fin (m+m) => ℝ) finSumFinEquiv _ (Fin.natAdd m i) = Fin.addCases (motive:=fun _=>ℝ) p.1 p.2 (Fin.natAdd m i)
     rw [Fin.addCases_right]
     exact Equiv.piCongrLeft_sumInr (fun _ : Fin (m+m) => ℝ) finSumFinEquiv p.1 p.2 i
 
@@ -785,11 +832,11 @@ noncomputable def doubleBody (K L : ConvexBody (Fin m → ℝ)) : Body (m+m) :=
     (K.nonempty.prod L.nonempty).image _⟩
 
 lemma bodyVolume_doubleBody (K L : ConvexBody (Fin m → ℝ)) :
-    bodyVolume (doubleBody K L) = volume.real (K : Set _) * volume.real (L : Set _) := by
+    bodyVolume (doubleBody K L) = volume.real (K : Set (Fin m → ℝ)) * volume.real (L : Set (Fin m → ℝ)) := by
   have hd : (doubleCoords m : _ → _) = doubleEquiv m := funext fun p => (doubleEquiv_apply p).symm
   change (volume (doubleCoords m '' ((K : Set _) ×ˢ (L : Set _)))).toReal = _
   rw [hd,(doubleEquiv m).image_eq_preimage_symm,(doubleEquiv_preserving m).symm.measure_preimage_equiv]
-  change volume.real ((K : Set _) ×ˢ (L : Set _)) = _
+  change volume.real ((K : Set (Fin m → ℝ)) ×ˢ (L : Set (Fin m → ℝ))) = _
   rw [Measure.volume_eq_prod,measureReal_prod_prod]
 
 lemma doubleBody_add (K L K' L' : ConvexBody (Fin m → ℝ)) :
@@ -804,6 +851,7 @@ lemma doubleBody_add (K L K' L' : ConvexBody (Fin m → ℝ)) :
   apply SetLike.coe_injective
   change doubleCoords m '' (({0} : Set _) ×ˢ ({0} : Set _)) = {0}
   simp
+  exact (doubleCoords m).map_zero
 
 lemma doubleBody_nsmul (K L : ConvexBody (Fin m → ℝ)) (q : ℕ) :
     doubleBody (q • K) (q • L) = q • doubleBody K L := by
@@ -822,9 +870,12 @@ lemma doubleBody_addBox (K L : ConvexBody (Fin m → ℝ)) (B : Finset (Fin m)) 
   | @insert i B hi ih =>
     have he (M : ConvexBody (Fin m → ℝ)) : addBox M (fun _ => 1) (insert i B) =
         addBox M (fun _ => 1) B + coordinateSegment i 1 := by
-      simp [addBox,Finset.sum_insert hi,add_left_comm,add_assoc,add_comm]
+      simp [addBox,Finset.sum_insert hi,add_left_comm,add_comm]
     rw [he,he,doubleBody_add,ih,Finset.sum_insert hi,coordinateSquare]
     abel
+
+#print axioms bodyVolume_doubleBody
+#print axioms doubleBody_addBox
 
 end KiwiLean.S0004
 ```
@@ -832,6 +883,7 @@ end KiwiLean.S0004
 ## `optional/s0004-ellipse-bridge/S0004EndpointMarginal.lean`
 
 ```lean
+import S0004FibreData
 import KiwiLean.ThirdParty.HoBrunnMinkowski.PrekopaLeindler
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -845,8 +897,6 @@ namespace KiwiLean.S0004
 open Set Filter MeasureTheory
 open scoped ENNReal Pointwise Topology
 noncomputable section
-
-abbrev EndpointPlane := Fin 2 → ℝ
 
 lemma lintegral_endpoint_dilate (f : EndpointPlane → ℝ≥0∞) (hf : Measurable f) {c:ℝ} (hc : 0<c) :
     (∫⁻ x : EndpointPlane, f (c⁻¹ • x)) = ENNReal.ofReal (c^2) * ∫⁻ x, f x := by
@@ -997,9 +1047,9 @@ end KiwiLean.S0004
 ## `optional/s0004-ellipse-bridge/S0004FibreComparison.lean`
 
 ```lean
+import S0004FibreData
 import S0004PolarizedProduct
 import S0004MixedBrunn
-import S0004PositiveChains
 
 /-! From normalized actual polarized volume to the **physical chain assignment
 sum**. Only the easy Minkowski inclusion is required, not the obstacle split.
@@ -1062,13 +1112,6 @@ private lemma coe_list_replicate_eq_nsmul {α : Type*} (X : α) (m : ℕ) :
 lemma bagMV_append_const (X : Body (m+m)) (Q : Fin m → Body (m+m)) :
     bagMV (m • {X}+((List.ofFn Q : List _) : Multiset _)) = mixedVolume (Fin.append (fun _ : Fin m => X) Q) := by
   rw [← bagMV_ofFn,List.ofFn_fin_append,List.ofFn_const,← Multiset.coe_add,coe_list_replicate_eq_nsmul]
-
-/-- The actual, unnormalized-by-chord-width two-chain sum. -/
-def assignmentMass (x : ℕ → ℝ) (U V : Fin m → ℝ) : ℝ :=
-  ∑ S : Finset (Fin m), volume.real (selectedChain x U S) * volume.real (selectedChain x V Sᶜ)
-
-lemma assignmentMass_nonneg (x : ℕ → ℝ) (U V : Fin m → ℝ) : 0≤assignmentMass x U V :=
-  Finset.sum_nonneg fun _ _ => mul_nonneg measureReal_nonneg measureReal_nonneg
 
 def boxFactor (m : ℕ) : ℝ := (m.factorial:ℝ) / (m+m).factorial
 
@@ -1171,6 +1214,36 @@ theorem assignmentMass_logconcave (x : ℕ → ℝ) (hx : StrictMono x) (hm : 0<
     _ ≤ _ := HH
 
 #print axioms assignmentMass_logconcave
+end
+end KiwiLean.S0004
+```
+
+## `optional/s0004-ellipse-bridge/S0004FibreData.lean`
+
+```lean
+import KiwiLean.S0004.OrderedSubset
+import Mathlib.MeasureTheory.Constructions.Pi
+import Mathlib.MeasureTheory.Measure.Real
+
+/-! Lightweight physical data shared by the independent iid measure layer
+and the AF geometric inequality. Neither XTT nor Prékopa is needed to define
+and integrate the genuine complementary assignment mass. -/
+namespace KiwiLean.S0004
+open Set MeasureTheory
+open scoped Pointwise BigOperators
+noncomputable section
+
+abbrev EndpointPlane := Fin 2 → ℝ
+
+variable {m : ℕ}
+
+/-- The actual, unnormalized-by-chord-width two-chain sum. -/
+def assignmentMass (x : ℕ → ℝ) (U V : Fin m → ℝ) : ℝ :=
+  ∑ S : Finset (Fin m), volume.real (selectedChain x U S) * volume.real (selectedChain x V Sᶜ)
+
+lemma assignmentMass_nonneg (x : ℕ → ℝ) (U V : Fin m → ℝ) : 0≤assignmentMass x U V :=
+  Finset.sum_nonneg fun _ _ => mul_nonneg measureReal_nonneg measureReal_nonneg
+
 end
 end KiwiLean.S0004
 ```
@@ -1386,24 +1459,27 @@ open Set MeasureTheory AFEquality
 open scoped Pointwise NNReal BigOperators
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {m : ℕ}
 
+omit [DecidableEq ι] in
 lemma coordBody_zero (e : Fin m → ι) : coordBody e (0 : ConvexBody (ι→ℝ)) = 0 := by
   apply SetLike.coe_injective
   change ((WithLp.linearEquiv 2 ℝ (Fin m → ℝ)).symm.toLinearMap.comp (restrictMap e)) '' {0} = {0}
   simp
 
+omit [DecidableEq ι] in
 lemma coordBody_nsmul (e : Fin m → ι) (K : ConvexBody (ι→ℝ)) (q : ℕ) :
     coordBody e (q • K) = q • coordBody e K := by
   induction q with
   | zero => simp [coordBody_zero]
   | succ q ih => rw [succ_nsmul,coordBody_add,ih,succ_nsmul]
 
+omit [DecidableEq ι] in
 lemma projectionMass_nsmul (K : ConvexBody (ι→ℝ)) (q : ℕ) (s : Finset ι) :
     projectionMass (↑(q • K)) s = (q:ℝ)^s.card * projectionMass (K:Set _) s := by
   rw [← projectionMass_enum s s.equivFin.symm,← bodyVolume_coordBody,coordBody_nsmul,
     bodyVolume_nsmul,bodyVolume_coordBody,projectionMass_enum]
 
 lemma volume_addUnitBox_stretch (K : ConvexBody (ι→ℝ)) (q : ℕ) (B : Finset ι) :
-    volume.real (↑(addBox (q • K) (fun _ => 1) B)) = ∑ S : Finset ι,
+    volume.real (↑(addBox (q • K) (fun _ => 1) B) : Set (ι → ℝ)) = ∑ S : Finset ι,
       if Sᶜ ⊆ B then (q:ℝ)^S.card * projectionMass (K:Set _) S else 0 := by
   classical
   rw [← projectionMass_univ,projectionMass_addBox (q • K) (fun _ => 1) B Finset.univ (Finset.subset_univ B)]
@@ -1411,7 +1487,7 @@ lemma volume_addUnitBox_stretch (K : ConvexBody (ι→ℝ)) (q : ℕ) (B : Finse
   let f (s : Finset ι) : ℝ := if sᶜ ⊆ B then (q:ℝ)^s.card * projectionMass (K:Set _) s else 0
   let e : Equiv.Perm (Finset ι) := compl_involutive.toPerm _
   change _ = ∑ S : Finset ι, f S
-  rw [← e.sum_comp f]
+  rw [← Equiv.sum_comp e f]
   change _ = ∑ D : Finset ι, if Dᶜᶜ ⊆ B then (q:ℝ)^Dᶜ.card * projectionMass (K:Set _) Dᶜ else 0
   simp only [compl_compl]
   rw [← Finset.sum_filter]
@@ -1427,7 +1503,8 @@ lemma doubleBody_active_squares (K L : ConvexBody (Fin m→ℝ)) (q : ℕ) (B : 
   simp only [Finset.sum_mul,Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun t _ => ?_
-  by_cases hs : sᶜ ⊆ B <;> by_cases ht : tᶜ ⊆ B <;> simp [Finset.union_subset_iff,hs,ht,pow_add] <;> ring
+  by_cases hs : sᶜ ⊆ B <;> by_cases ht : tᶜ ⊆ B <;> simp [Finset.union_subset_iff,hs,ht,pow_add]
+  ring
 
 lemma volumeDifferences_square_family (Y : Body (m+m)) (l : List (Fin m)) (hl : l.Nodup)
     (B : Finset (Fin m)) (hB : ∀ i∈l, i∉B) :
@@ -1537,6 +1614,7 @@ end KiwiLean.S0004
 ```lean
 import KiwiLean.S0004.ClusterAveraging
 import KiwiLean.S0004.Projection
+import KiwiLean.S0004.AFInterpolation
 
 /-! Positive ceilings give positive actual Lebesgue volume for every chain.
 Consequently all feasible positive pairs compare under a common dilation, the
@@ -1545,19 +1623,6 @@ namespace KiwiLean.S0004
 open Set MeasureTheory Matrix
 open scoped Pointwise BigOperators
 variable {ι : Type*} [Fintype ι]
-
-/-- A common positive scale fits finitely many nonnegative rows below strictly
-positive ceilings. The expression works on an empty index set as well. -/
-theorem exists_positive_common_scale (w U : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (hU : ∀ i, 0<U i) :
-    ∃ c : ℝ, 0<c ∧ ∀ i, w i * c < U i := by
-  let B : ℝ := 1 + ∑ j, w j / U j
-  have hB : 0 < B := add_pos_of_pos_of_nonneg zero_lt_one (Finset.sum_nonneg fun j _ => div_nonneg (hw j) (hU j).le)
-  refine ⟨B⁻¹,inv_pos.mpr hB,fun i => ?_⟩
-  have hi : w i / U i ≤ ∑ j, w j / U j :=
-    Finset.single_le_sum (f:=fun j => w j / U j) (fun j _ => div_nonneg (hw j) (hU j).le) (Finset.mem_univ _)
-  have H := (div_lt_iff₀ (hU i)).mp (show w i / U i < B by dsimp [B]; linarith)
-  rw [← div_eq_mul_inv,div_lt_iff₀ hB,mul_comm]
-  exact H
 
 /-- A positive-side cubic block of slope drops works for any finite coefficient
 matrix. Hence it also works for the true Dirichlet Green matrix. -/
@@ -1692,12 +1757,14 @@ noncomputable def squareDifferences : List ι → (Finset ι → ℝ) → Finset
   | [], f, B => f B
   | i::A, f, B => squareDifferences A f (insert i B) - squareDifferences A f B
 
+omit [Fintype ι] in
 lemma squareDifferences_sum {κ : Type*} (A : List ι) (D : Finset κ) (f : κ → Finset ι → ℝ) (B : Finset ι) :
     squareDifferences A (fun B => ∑ j ∈ D, f j B) B = ∑ j ∈ D, squareDifferences A (f j) B := by
   induction A generalizing B with
   | nil => rfl
   | cons i A ih => simp only [squareDifferences,ih,Finset.sum_sub_distrib]
 
+omit [Fintype ι] in
 lemma squareDifferences_indicator (A : List ι) (hA : A.Nodup) (D B : Finset ι)
     (hAB : ∀ i ∈ A, i∉B) (v : ℝ) :
     squareDifferences A (fun B => if D ⊆ B then v else 0) B =
@@ -1733,7 +1800,8 @@ lemma squareDifferences_indicator (A : List ι) (hA : A.Nodup) (D B : Finset ι)
               · exact (hiD hj).elim
               · exact Finset.mem_union_right _ hh
           · exact fun h => h.trans (Finset.union_subset_union_right (Finset.subset_insert ..))
-        simp [hAD,hiD,hh]
+        simp only [hh]
+        simp [hAD,hiD]
     · simp [hAD]
 
 /-- The box-square polarization kills exactly the pairs with a common retained
@@ -1757,7 +1825,7 @@ theorem squareDifferences_assignments (l : List ι) (h : l.Nodup) (hu : l.toFins
       by_cases hj : j∈S
       · exact Finset.mem_union_right _ (Finset.mem_compl.mpr (h hj))
       · exact Finset.mem_union_left _ (Finset.mem_compl.mpr hj)
-  rw [he]
+  simp only [he]
 
 lemma disjoint_card_lt_or_compl (s t : Finset ι) (h : Disjoint s t) :
     t=sᶜ ∨ s.card+t.card<Fintype.card ι := by
@@ -1796,6 +1864,9 @@ theorem diagonalDifferences_assignments (a : Finset ι → Finset ι → ℝ) :
       simp [g,h,fwdDiff_iter_const_smul,fwdDiff_iter_pow_eq_zero_of_lt hlt]
     · simp [g,h,fwdDiff_iter_eq_sum_shift]
   · simp
+
+#print axioms squareDifferences_assignments
+#print axioms diagonalDifferences_assignments
 
 end KiwiLean.S0004
 ```

@@ -4,7 +4,7 @@ Target is `KiwiLean.S0004.Global.planar_ellipse_convex_position`. Read the [hand
 
 ## Inputs and four roots
 
-Use the Kiwi `formalization/` project and pinned mathlib for **Lean 4.35.0**, with its prebuilt mathlib package cache. Do not run a bulk cold project build. Add the independently maintained [iid continuation](../s0004-ellipse-iid/README.md) at `optional/s0004-ellipse-iid/`, and unpack these three Kiwi Markdown archives into a **clean staging copy** of `formalization/`, never an actively edited source tree: [finite/AF](SOURCE-DRAFT.md), [physical](PHYSICAL-SOURCE-DRAFT.md), [global](GLOBAL-SOURCE-DRAFT.md). Each fenced entry is headed by its relative path. The special root for `AFEquality.*` is a separate checkout of Julius Chandler (XTT), [exact revision and license](https://github.com/xttglobal/alexandrov-fenchel-equality/tree/35a6b97569f3ea5f1fc1ce87af6aec5d96c257f5). Keep its Apache-2.0 LICENSE and copyright notices. No external AF source is contained in the Kiwi archives. The following three source-only portability changes describe the current working tree relative to the pin: at the `hullPair` proof in `AFEquality/MeasureUniqueness.lean`, apply `totallyBounded_convexHull.mpr` to the boundedness proof instead of passing the set to the older lemma; in `IsMixedAreaMeasure.unique`, replace the two local `letI :=` (the finiteness fields of the two measures) with `let :=`. No other tracked upstream source had been changed at this snapshot; additional port work may be necessary. Never suppress errors, disable the strict flags, or add an assumption to get through the port.
+Use the Kiwi `formalization/` project and pinned mathlib for **Lean 4.35.0**, with its prebuilt mathlib package cache. Do not run a bulk cold project build. Add the independently maintained [iid source/status archive](../s0004-ellipse-iid/S0004-IID-SOURCE-DRAFT.md) at `optional/s0004-ellipse-iid/`, and unpack these three Kiwi Markdown archives into a **clean staging copy** of `formalization/`, never an actively edited source tree: [finite/AF](SOURCE-DRAFT.md), [physical](PHYSICAL-SOURCE-DRAFT.md), [global](GLOBAL-SOURCE-DRAFT.md). Each fenced entry is headed by its relative path. The special root for `AFEquality.*` is a separate checkout of Julius Chandler (XTT), [exact revision and license](https://github.com/xttglobal/alexandrov-fenchel-equality/tree/35a6b97569f3ea5f1fc1ce87af6aec5d96c257f5). Keep its Apache-2.0 LICENSE and copyright notices. No external AF source is contained in the Kiwi archives. Use the [isolated 4.35 port recipe and evidence table](XTT-4.35-PORT.md) to reconstruct the exact staged upstream files from that original pin. This table hashes the staged 4.35 versions, including the mechanical changes still awaiting compilation. The recipe checks original and adapted file hashes and never adds new mathematical assumptions. Never suppress errors, disable the strict flags, or add an assumption to get through the port.
 
 To extract our code archives in a staged project, from its formalization root (Python 3):
 
@@ -12,9 +12,14 @@ To extract our code archives in a staged project, from its formalization root (P
 from pathlib import Path
 import re
 root = Path.cwd().resolve()
-for name in ['SOURCE-DRAFT','PHYSICAL-SOURCE-DRAFT','GLOBAL-SOURCE-DRAFT']:
-    arc = root/'optional/s0004-ellipse-bridge'/(name+'.md')
-    for rel,src in re.findall(r'^## `([^`]+\.lean)`\n\n```lean\n(.*?)\n```$', arc.read_text(), re.M|re.S):
+archives = [root/'optional/s0004-ellipse-bridge'/(n+'.md') for n in 
+            ['SOURCE-DRAFT','PHYSICAL-SOURCE-DRAFT','GLOBAL-SOURCE-DRAFT']]
+archives += [root/'optional/s0004-ellipse-iid/S0004-IID-SOURCE-DRAFT.md']
+for arc in archives:
+    pattern = r'^#{2,3} `([^`]+\.lean)`\n(?:\n`SHA-256 [0-9a-f]{64}`\n)?\n```lean\n(.*?)\n```$'
+    files = re.findall(pattern, arc.read_text(), re.M|re.S)
+    assert files, arc
+    for rel,src in files:
         path = (root/rel).resolve()
         assert path.is_relative_to(root) and not Path(rel).is_absolute()
         path.parent.mkdir(parents=True,exist_ok=True)
@@ -43,9 +48,9 @@ An exit code alone is not an axiom audit. Once the final root is available, impo
 
 ## Static transitive import order
 
-The table is a dependency order for the actual `S0004ProbPlanarStatement` leader, not the directory listing. The short SHA is just for navigation; use the full SHA-256 in recorded checks. An imported module is not certified by appearing here. 
+The table is a dependency order for the actual `S0004ProbPlanarStatement` leader as extracted from the four portable source archives, not the directory listing or later unarchived edits. The short SHA is just for navigation; use the full SHA-256 in recorded checks. An imported module is not certified by appearing here. 
 
-45 `XTT` modules; 26 `bridge` modules; 8 `iid` modules; 19 `project` modules (not counting Mathlib/Lean).
+45 `XTT` modules; 26 `bridge` modules; 9 `iid` modules; 19 `project` modules (not counting Mathlib/Lean).
 
 | # | Root | Module | Source SHA-256 prefix |
 |---:|---|---|---|
@@ -53,7 +58,7 @@ The table is a dependency order for the actual `S0004ProbPlanarStatement` leader
 | 2 | XTT | `AFEquality.Geometry` | `12f276d5f57c51d3` |
 | 3 | XTT | `AFEquality.MixedVolume` | `3ce1e700e3e1c132` |
 | 4 | XTT | `AFEquality.Continuity` | `92b48ccf69126521` |
-| 5 | XTT | `AFEquality.BlaschkeSelection` | `4eeff62a51b93052` |
+| 5 | XTT | `AFEquality.BlaschkeSelection` | `44a0d3d40967655c` |
 | 6 | bridge | `S0004ProbGlobalCompact` | `5898e24368e4c841` |
 | 7 | bridge | `S0004ProbOrbit` | `fbb534a5526e3606` |
 | 8 | bridge | `S0004ProbFrameRigidity` | `a3c825c9b01105fd` |
@@ -70,80 +75,81 @@ The table is a dependency order for the actual `S0004ProbPlanarStatement` leader
 | 19 | project | `KiwiLean.S0004.ClusterAveraging` | `c44f4c26b0ff4647` |
 | 20 | iid | `ConditionalChains` | `a5a6c075b0de3a89` |
 | 21 | iid | `ConditionalMass` | `5e92799bd9bd220f` |
-| 22 | project | `KiwiLean.S0004.SubsetVolume` | `c3a8adeda0421e13` |
-| 23 | XTT | `AFEquality.Extrusion` | `aa8b77af1da4aaa5` |
-| 24 | bridge | `S0004BoxAxis` | `511ff5e199d90110` |
-| 25 | project | `KiwiLean.S0004.SquareCoefficient` | `8bbe013f6a6a057a` |
-| 26 | bridge | `S0004BoxPolynomial` | `133618bab984c69a` |
-| 27 | bridge | `S0004DoubleBody` | `704d12731894f8ad` |
-| 28 | bridge | `S0004SquarePolarization` | `7d8bc8799666f989` |
-| 29 | project | `KiwiLean.S0004.ConvexChainBody` | `c6cfda2dc26e80d1` |
-| 30 | bridge | `S0004PolarizedProduct` | `72716e33f72847d4` |
-| 31 | XTT | `AFEquality.Statements` | `5ed7e090d6749332` |
-| 32 | XTT | `AFEquality.MeasureUniqueness` | `3463cbdda97f852a` |
-| 33 | XTT | `AFEquality.Approximation` | `21ae11ae98c26ee5` |
-| 34 | XTT | `AFEquality.PolytopeFormula` | `40668d7b6cb280bc` |
-| 35 | XTT | `AFEquality.SimpleSupportFan` | `1ffa1f51498515f9` |
-| 36 | XTT | `AFEquality.Auxiliary` | `c42f6739f473fca5` |
-| 37 | XTT | `AFEquality.SupportDetermination` | `a8893e849024c453` |
-| 38 | XTT | `AFEquality.SupportPerturbation` | `34a2d6c64e1419d1` |
-| 39 | XTT | `AFEquality.SupportLinear` | `bec21608febd3c19` |
-| 40 | XTT | `AFEquality.PolytopalDifferences` | `526daf5f66f6a316` |
-| 41 | XTT | `AFEquality.Translations` | `e950e962a6c5cd6a` |
-| 42 | XTT | `AFEquality.CenteredTests` | `b855835354f0fe36` |
-| 43 | XTT | `AFEquality.FixedPencil` | `e5560df271b9a68d` |
-| 44 | XTT | `AFEquality.LineMeasure` | `c2d42a4973e45549` |
-| 45 | XTT | `AFEquality.FacetInduction` | `50bb221eaa965452` |
-| 46 | XTT | `AFEquality.FacetChart` | `5ff7e23b876feea6` |
-| 47 | XTT | `AFEquality.FacetWeightsAll` | `1773e086da156a9c` |
-| 48 | XTT | `AFEquality.FacetNormals` | `47e1f89dd6940cce` |
-| 49 | XTT | `AFEquality.FacetReindexing` | `82b6a7e17b62bdf5` |
-| 50 | XTT | `AFEquality.EqualityCriterion` | `51be859a27858aca` |
-| 51 | XTT | `AFEquality.Degenerate` | `7481f66f9e29c63f` |
-| 52 | XTT | `AFEquality.PolytopalInequality` | `6e9a0c133786bcfd` |
-| 53 | XTT | `AFEquality.SignedFacetMatrix` | `e4590b6f8d7c63c5` |
-| 54 | XTT | `AFEquality.FacetMatrixRows` | `b2c1bb54c09f5c71` |
-| 55 | XTT | `AFEquality.FacetInterior` | `c23d78ac7e9bbfc4` |
-| 56 | XTT | `AFEquality.RadialApproximation` | `77d7d14f0d75a16c` |
-| 57 | XTT | `AFEquality.Sufficiency` | `c5a093c48122334e` |
-| 58 | XTT | `AFEquality.PolytopeReduction` | `cdf7d330823d106e` |
-| 59 | XTT | `AFEquality.PolytopalFacetChart` | `5dd604ae1328d63f` |
-| 60 | XTT | `AFEquality.FacetVariation` | `bc20f7215d3e4684` |
-| 61 | XTT | `AFEquality.UpperAreaComparison` | `339352611089da3d` |
-| 62 | XTT | `AFEquality.StrictMixedMonotonicity` | `3ad77da0b7093028` |
-| 63 | XTT | `AFEquality.PositiveFacetMatrix` | `b97f50bd18b6603f` |
-| 64 | XTT | `AFEquality.TightPresentation` | `0f6347449777275b` |
-| 65 | XTT | `AFEquality.SimpleFacetChart` | `6506f3ab67e20600` |
-| 66 | XTT | `AFEquality.FacetConnectivity` | `546114d915f8a0fe` |
-| 67 | XTT | `AFEquality.SimpleChartInequality` | `34b42aaa777a9e6b` |
-| 68 | XTT | `AFEquality.PlanarInequality` | `2785dec4b607be89` |
-| 69 | XTT | `AFEquality.OrdinaryInequality` | `470418df7af82c79` |
-| 70 | project | `KiwiLean.S0004.AFInterpolation` | `e2a2b29a63b55859` |
-| 71 | bridge | `S0004MixedBrunn` | `abb85e89dfc14695` |
-| 72 | bridge | `S0004PositiveChains` | `7ba74cb247ab4a44` |
-| 73 | bridge | `S0004FibreComparison` | `a6ab800c00cafae1` |
-| 74 | project | `KiwiLean.ThirdParty.HoBrunnMinkowski.Basic` | `998c3ef5f416a5c0` |
-| 75 | project | `KiwiLean.ThirdParty.HoBrunnMinkowski.PrekopaLeindler` | `f74af0bfb413d21c` |
-| 76 | bridge | `S0004EndpointMarginal` | `66d235a71e3892d4` |
-| 77 | bridge | `S0004PhysicalCeilings` | `29b6ff579a4c7fbd` |
-| 78 | project | `KiwiLean.S0004.Strictness` | `1134d4f2615e70f5` |
-| 79 | bridge | `S0004QuasiconcaveLimit` | `f2a8627574fdc286` |
-| 80 | bridge | `S0004SteinerFibre` | `fad2c0808642bc95` |
-| 81 | bridge | `S0004ProbContinuity` | `c7f540038b0228ae` |
-| 82 | iid | `PhysicalIntegral` | `94e77363d8767ac7` |
-| 83 | bridge | `S0004ProbChordProfiles` | `20f073c864147985` |
-| 84 | iid | `SteinerIID` | `8b0949e1e987e94a` |
+| 22 | iid | `MovingAxis` | `1f3cbdb132fedf82` |
+| 23 | bridge | `S0004FibreData` | `9c77f4c32180dab5` |
+| 24 | bridge | `S0004PhysicalCeilings` | `4f4dad7dfab894fd` |
+| 25 | iid | `PhysicalIntegral` | `6de60e2653e4746b` |
+| 26 | bridge | `S0004ProbChordProfiles` | `20f073c864147985` |
+| 27 | project | `KiwiLean.S0004.SubsetVolume` | `1e2136514fab52ca` |
+| 28 | XTT | `AFEquality.Extrusion` | `e5ededcf61514923` |
+| 29 | bridge | `S0004BoxAxis` | `149a1c0c5361cd8e` |
+| 30 | project | `KiwiLean.S0004.SquareCoefficient` | `8bbe013f6a6a057a` |
+| 31 | bridge | `S0004BoxPolynomial` | `6d7a18eb1826a20a` |
+| 32 | bridge | `S0004DoubleBody` | `dc6c3f0fa5b415bb` |
+| 33 | bridge | `S0004SquarePolarization` | `a31f6b8f47c827a9` |
+| 34 | project | `KiwiLean.S0004.ConvexChainBody` | `6843d5799f6d72bd` |
+| 35 | bridge | `S0004PolarizedProduct` | `10ddb6650c954756` |
+| 36 | XTT | `AFEquality.Statements` | `5ed7e090d6749332` |
+| 37 | XTT | `AFEquality.MeasureUniqueness` | `3463cbdda97f852a` |
+| 38 | XTT | `AFEquality.Approximation` | `e26dbeb906bab9a6` |
+| 39 | XTT | `AFEquality.PolytopeFormula` | `86ad59904c1584e0` |
+| 40 | XTT | `AFEquality.SimpleSupportFan` | `cb76efff61939939` |
+| 41 | XTT | `AFEquality.Auxiliary` | `c42f6739f473fca5` |
+| 42 | XTT | `AFEquality.SupportDetermination` | `15a51f51c2f8c5f5` |
+| 43 | XTT | `AFEquality.SupportPerturbation` | `694db64f44093eb5` |
+| 44 | XTT | `AFEquality.SupportLinear` | `500ea8f59f05647c` |
+| 45 | XTT | `AFEquality.PolytopalDifferences` | `ab933cf73f84fed8` |
+| 46 | XTT | `AFEquality.Translations` | `e950e962a6c5cd6a` |
+| 47 | XTT | `AFEquality.CenteredTests` | `b855835354f0fe36` |
+| 48 | XTT | `AFEquality.FixedPencil` | `e5560df271b9a68d` |
+| 49 | XTT | `AFEquality.LineMeasure` | `c2d42a4973e45549` |
+| 50 | XTT | `AFEquality.FacetInduction` | `50bb221eaa965452` |
+| 51 | XTT | `AFEquality.FacetChart` | `5ff7e23b876feea6` |
+| 52 | XTT | `AFEquality.FacetWeightsAll` | `1773e086da156a9c` |
+| 53 | XTT | `AFEquality.FacetNormals` | `47e1f89dd6940cce` |
+| 54 | XTT | `AFEquality.FacetReindexing` | `434da76450e354bd` |
+| 55 | XTT | `AFEquality.EqualityCriterion` | `93188f3d04078676` |
+| 56 | XTT | `AFEquality.Degenerate` | `83372684d6af3012` |
+| 57 | XTT | `AFEquality.PolytopalInequality` | `18f3e886cc694ef9` |
+| 58 | XTT | `AFEquality.SignedFacetMatrix` | `e4590b6f8d7c63c5` |
+| 59 | XTT | `AFEquality.FacetMatrixRows` | `b2c1bb54c09f5c71` |
+| 60 | XTT | `AFEquality.FacetInterior` | `1fb6e699af46fb40` |
+| 61 | XTT | `AFEquality.RadialApproximation` | `68cc834d81cd3de1` |
+| 62 | XTT | `AFEquality.Sufficiency` | `a0109a694499cff8` |
+| 63 | XTT | `AFEquality.PolytopeReduction` | `cdf7d330823d106e` |
+| 64 | XTT | `AFEquality.PolytopalFacetChart` | `5dd604ae1328d63f` |
+| 65 | XTT | `AFEquality.FacetVariation` | `bc20f7215d3e4684` |
+| 66 | XTT | `AFEquality.UpperAreaComparison` | `f642d52ce81ca3f1` |
+| 67 | XTT | `AFEquality.StrictMixedMonotonicity` | `7044cead27f13b18` |
+| 68 | XTT | `AFEquality.PositiveFacetMatrix` | `b97f50bd18b6603f` |
+| 69 | XTT | `AFEquality.TightPresentation` | `0f6347449777275b` |
+| 70 | XTT | `AFEquality.SimpleFacetChart` | `875995a04eb11b19` |
+| 71 | XTT | `AFEquality.FacetConnectivity` | `546114d915f8a0fe` |
+| 72 | XTT | `AFEquality.SimpleChartInequality` | `34b42aaa777a9e6b` |
+| 73 | XTT | `AFEquality.PlanarInequality` | `2785dec4b607be89` |
+| 74 | XTT | `AFEquality.OrdinaryInequality` | `727f1cb2fc4c0586` |
+| 75 | project | `KiwiLean.S0004.AFInterpolation` | `8ce68b51f4822d0c` |
+| 76 | bridge | `S0004MixedBrunn` | `abb85e89dfc14695` |
+| 77 | bridge | `S0004FibreComparison` | `7eedc2b90a0032f7` |
+| 78 | project | `KiwiLean.ThirdParty.HoBrunnMinkowski.Basic` | `998c3ef5f416a5c0` |
+| 79 | project | `KiwiLean.ThirdParty.HoBrunnMinkowski.PrekopaLeindler` | `f74af0bfb413d21c` |
+| 80 | bridge | `S0004EndpointMarginal` | `01b1accb5228e4f8` |
+| 81 | project | `KiwiLean.S0004.Strictness` | `1134d4f2615e70f5` |
+| 82 | bridge | `S0004QuasiconcaveLimit` | `f2a8627574fdc286` |
+| 83 | bridge | `S0004SteinerFibre` | `723aee6672c56762` |
+| 84 | iid | `SteinerIID` | `8b7748b1be8b7d59` |
 | 85 | bridge | `S0004ProbSymmetral` | `0e5d7c5a42c9d71b` |
 | 86 | bridge | `S0004ProbChartAlgebra` | `5f8b86d8efbd4823` |
-| 87 | iid | `OrderTypeLaw` | `5d3dafa50b09ca13` |
-| 88 | project | `KiwiLean.S0004.SelectedCluster` | `b47ce548037325f4` |
-| 89 | project | `KiwiLean.S0004.ShiftedAverage` | `6c61230509a62aa7` |
-| 90 | project | `KiwiLean.S0004.ClusterPolynomial` | `cbbaf544ca5eaa4b` |
-| 91 | bridge | `S0004StrictAverage` | `08a55aeb50f808cb` |
-| 92 | bridge | `S0004StrictPhysical` | `98a065aadd8e63d4` |
-| 93 | iid | `StrictTransfer` | `f69f96213c44e543` |
-| 94 | bridge | `S0004ProbNoGain` | `9919406de80626de` |
-| 95 | bridge | `S0004ProbScore` | `e730faafd3df0b54` |
-| 96 | bridge | `S0004ProbEndpoint` | `1c788954adf05590` |
-| 97 | bridge | `S0004ProbUnitDisk` | `e22aa6f1abe68464` |
-| 98 | bridge | `S0004ProbPlanarStatement` | `9119645e4465cd31` |
+| 87 | bridge | `S0004ProbContinuity` | `55ab6b249e32506d` |
+| 88 | iid | `OrderTypeLaw` | `bc1f4269024f26ed` |
+| 89 | project | `KiwiLean.S0004.SelectedCluster` | `6caf6d57db46b4be` |
+| 90 | project | `KiwiLean.S0004.ShiftedAverage` | `6c61230509a62aa7` |
+| 91 | project | `KiwiLean.S0004.ClusterPolynomial` | `cbbaf544ca5eaa4b` |
+| 92 | bridge | `S0004StrictAverage` | `08a55aeb50f808cb` |
+| 93 | bridge | `S0004StrictPhysical` | `98a065aadd8e63d4` |
+| 94 | iid | `StrictTransfer` | `db55177395583e14` |
+| 95 | bridge | `S0004ProbNoGain` | `9919406de80626de` |
+| 96 | bridge | `S0004ProbScore` | `e730faafd3df0b54` |
+| 97 | bridge | `S0004ProbEndpoint` | `1c788954adf05590` |
+| 98 | bridge | `S0004ProbUnitDisk` | `e22aa6f1abe68464` |
+| 99 | bridge | `S0004ProbPlanarStatement` | `9119645e4465cd31` |

@@ -5,8 +5,9 @@ Read the [source index](SOURCE-DRAFT.md) and [precise handoff](../../S0004-ELLIP
 ## `optional/s0004-ellipse-bridge/S0004PhysicalCeilings.lean`
 
 ```lean
-import S0004FibreComparison
-import S0004EndpointMarginal
+import S0004FibreData
+import Mathlib.Analysis.Convex.Function
+import Mathlib.Tactic.LinearCombination
 import KiwiLean.S0004.ClusterAveraging
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
@@ -44,7 +45,7 @@ lemma endpointRect_measurable (r : EndpointPlane) : MeasurableSet (endpointRect 
   rw [H]; exact MeasurableSet.iInter (fun i => (measurable_pi_apply i) measurableSet_Ioo)
 
 lemma endpointRect_neg (r : EndpointPlane) (v : EndpointPlane) : -v∈endpointRect r ↔ v∈endpointRect r := by
-  constructor <;> intro H i <;> obtain ⟨hl,hr⟩ := H i <;> change _ ∧ _ <;> simp only [Pi.neg_apply] at * <;> constructor <;> linarith
+  constructor <;> intro H i <;> obtain ⟨hl,hr⟩ := H i <;> simp only [Pi.neg_apply] at * <;> constructor <;> linarith
 
 lemma endpointRect_convex (r : EndpointPlane) : Convex ℝ (endpointRect r) := by
   intro u hu v hv c e hc he hce i
@@ -123,7 +124,7 @@ abscissa even for linear (not strictly concave) side profiles. -/
 lemma physical_knots (x : ℕ→ℝ) (hx : StrictMono x) (H J : ℝ→ℝ)
     (hH : ConcaveOn ℝ (Icc (x 0) (x (m+1))) H) (hJ : ConcaveOn ℝ (Icc (x 0) (x (m+1))) J)
     {t : ℝ} (ht : t∈Icc (-1:ℝ) 1) {v : EndpointPlane} (hv : v∈endpointRect (endpointRadii (x 0) (x (m+1)) H J)) :
-    (∀ i : Fin m, 0<upperKnots x H J t v i) ∧ ConcaveChain x (upperKnots x H J t v) := by
+    (∀ i : Fin m, 0<upperKnots x H J t v i) ∧ ConcaveChain x (upperKnots (m:=m) x H J t v) := by
   let a := x 0
   let b := x (m+1)
   have hab : a<b := hx (by omega)
@@ -135,14 +136,14 @@ lemma physical_knots (x : ℕ→ℝ) (hx : StrictMono x) (H J : ℝ→ℝ)
   have hb : 0<f b := by rw [hend1]; exact sub_pos.mpr (hv 1).2
   refine ⟨fun i => ?_,sample_concave_reset x hx f hf ha.le hb.le⟩
   have h1 : a<x (i.val+1) := hx (by omega)
-  have h2 : x (i.val+1)<b := hx (by dsimp [b]; omega)
+  have h2 : x (i.val+1)<b := hx (by omega)
   have sec := concave_secant_numerator hf ⟨le_rfl,hab.le⟩ ⟨hab.le,le_rfl⟩ h1 h2
   exact pos_of_mul_pos_right ((add_pos (mul_pos (sub_pos.mpr h2) ha) (mul_pos (sub_pos.mpr h1) hb)).trans_le sec) (sub_pos.mpr hab).le
 
 lemma assignmentMass_comm (x : ℕ → ℝ) (U V : Fin m → ℝ) : assignmentMass x U V = assignmentMass x V U := by
   let e : Equiv.Perm (Finset (Fin m)) := compl_involutive.toPerm _
   unfold assignmentMass
-  rw [← e.sum_comp (fun S => volume.real (selectedChain x V S) * volume.real (selectedChain x U Sᶜ))]
+  rw [← Equiv.sum_comp e (fun S => volume.real (selectedChain x V S) * volume.real (selectedChain x U Sᶜ))]
   apply Finset.sum_congr rfl
   intro S _; change _=volume.real (selectedChain x V Sᶜ) * volume.real (selectedChain x U Sᶜᶜ)
   rw [compl_compl,mul_comm]
@@ -158,8 +159,61 @@ lemma assignmentMass_mono (x : ℕ → ℝ) {U V U' V' : Fin m→ℝ} (hu : U �
 lemma measurable_assignmentMass {Ω : Type*} [MeasurableSpace Ω] (x : ℕ→ℝ) (U V : Ω→Fin m→ℝ)
     (hu : ∀ i, Measurable (fun ω => U ω i)) (hv : ∀ i, Measurable (fun ω => V ω i)) :
     Measurable (fun ω => assignmentMass x (U ω) (V ω)) :=
-  Finset.measurable_fun_sum _ (fun S _ => (measurable_polygonalPoly_volume _ _ (fun i => hu _)).mul
-    (measurable_polygonalPoly_volume _ _ (fun i => hv _)))
+  Finset.measurable_fun_sum _ (fun _ _ => (measurable_polygonalPoly_volume _ _ (fun _ => hu _)).mul
+    (measurable_polygonalPoly_volume _ _ (fun _ => hv _)))
+
+def rectangleAssignment (m : ℕ) (x : ℕ→ℝ) (H J : ℝ→ℝ) (t : ℝ) : EndpointPlane→ℝ :=
+  (endpointRect (endpointRadii (x 0) (x (m+1)) H J)).indicator
+    (fun p => assignmentMass x (upperKnots (m:=m) x H J t p) (lowerKnots x H J t p))
+
+lemma rectangleAssignment_nonneg (m : ℕ) (x : ℕ→ℝ) (H J : ℝ→ℝ) (t :ℝ) (p : EndpointPlane) :
+    0≤rectangleAssignment m x H J t p := by
+  unfold rectangleAssignment; apply indicator_nonneg; intro _ _; exact assignmentMass_nonneg ..
+
+lemma rectAssignment_measurable (m : ℕ) (x : ℕ→ℝ) (H J : ℝ→ℝ) (t :ℝ) : Measurable (rectangleAssignment m x H J t) := by
+  apply Measurable.indicator _ (endpointRect_measurable _)
+  apply measurable_assignmentMass
+  · intro i; unfold upperKnots physicalUpper chordLine; fun_prop
+  · intro i; unfold lowerKnots upperKnots physicalUpper chordLine; fun_prop
+
+lemma upper_lower_sum (x : ℕ→ℝ) (H J : ℝ→ℝ) (t :ℝ) (p : EndpointPlane) (i : Fin m) :
+    upperKnots x H J t p i+lowerKnots x H J t p i=H (x (i.val+1))+J (x (i.val+1)) := by
+  simp only [upperKnots,lowerKnots,physicalUpper,chordLine,halfWidth,midChord,Pi.neg_apply]
+  ring
+
+lemma physical_pair_data (x : ℕ→ℝ) (hx : StrictMono x) (H J : ℝ→ℝ)
+    (hH : ConcaveOn ℝ (Icc (x 0) (x (m+1))) H) (hJ : ConcaveOn ℝ (Icc (x 0) (x (m+1))) J)
+    {t : ℝ} (ht : t∈Icc (-1:ℝ) 1) {p : EndpointPlane} (hp : p∈endpointRect (endpointRadii (x 0) (x (m+1)) H J)) :
+    (∀ i : Fin m,0<upperKnots x H J t p i) ∧ (∀ i : Fin m,0<lowerKnots x H J t p i) ∧
+    ConcaveChain x (upperKnots (m:=m) x H J t p) ∧ ConcaveChain x (lowerKnots (m:=m) x H J t p) := by
+  have A := physical_knots x hx H J hH hJ ht hp
+  have B := physical_knots x hx H J hH hJ (t := -t) (show -t∈Icc (-1:ℝ) 1 from ⟨by linarith [ht.2],by linarith [ht.1]⟩)
+    ((endpointRect_neg _ _).mpr hp)
+  exact ⟨A.1,B.1,A.2,B.2⟩
+
+lemma rectAssignment_integrable (x : ℕ→ℝ) (hx : StrictMono x) (H J : ℝ→ℝ)
+    (hH : ConcaveOn ℝ (Icc (x 0) (x (m+1))) H) (hJ : ConcaveOn ℝ (Icc (x 0) (x (m+1))) J)
+    {t : ℝ} (ht : t∈Icc (-1:ℝ) 1) : Integrable (rectangleAssignment m x H J t) := by
+  let r := endpointRadii (x 0) (x (m+1)) H J
+  let w (i : Fin m) := H (x (i.val+1))+J (x (i.val+1))
+  let C := assignmentMass x w w
+  let g (p : EndpointPlane) := assignmentMass x (upperKnots (m:=m) x H J t p) (lowerKnots x H J t p)
+  have hm : Measurable g := measurable_assignmentMass x _ _ (by intro i; unfold upperKnots physicalUpper chordLine; fun_prop)
+    (by intro i; unfold lowerKnots upperKnots physicalUpper chordLine; fun_prop)
+  have hi : IntegrableOn (fun _ : EndpointPlane => C) (endpointRect r) := integrableOn_const (endpointRect_ne_top r)
+  apply (integrable_indicator_iff (endpointRect_measurable r)).mpr
+  apply hi.mono' hm.aestronglyMeasurable
+  apply (ae_restrict_iff' (endpointRect_measurable r)).mpr
+  apply Filter.Eventually.of_forall
+  intro p hp
+  obtain ⟨hU,hV,_,_⟩ := physical_pair_data x hx H J hH hJ ht hp
+  rw [Real.norm_eq_abs,abs_of_nonneg (assignmentMass_nonneg ..)]
+  exact assignmentMass_mono x (fun i => (le_add_of_nonneg_right (hV i).le).trans_eq (upper_lower_sum x H J t p i))
+    (fun i => (le_add_of_nonneg_left (hU i).le).trans_eq (upper_lower_sum x H J t p i))
+
+def endpointAverage (m : ℕ) (x : ℕ→ℝ) (H J : ℝ→ℝ) (t : ℝ) : ℝ := ∫ p, rectangleAssignment m x H J t p
+
+#print axioms rectAssignment_integrable
 
 end
 end KiwiLean.S0004
@@ -230,7 +284,12 @@ lemma rankOrientation_null (x : Fin n→ℝ) (hx : StrictMono x) (lo w : ℝ→�
     intro H
     have e := congrArg (fun B : (Fin n→ℝ)→ₗ[ℝ]ℝ=>B (Pi.single j 1)) H
     have hpos := mul_pos (sub_pos.mpr (hx (hij.trans hjk))) (hw j)
-    simp [L,A,Pi.single_apply,hij.ne,hij.ne',hjk.ne,hjk.ne'] at e
+    let u : Fin n→ℝ := Pi.single j 1
+    have ui : u i=0 := Pi.single_eq_of_ne hij.ne 1
+    have uj : u j=1 := Pi.single_eq_same j 1
+    have uk : u k=0 := Pi.single_eq_of_ne hjk.ne' 1
+    change ((x k-x i)*w (x j))*u j-((x k-x j)*w (x i))*u i-((x j-x i)*w (x k))*u k=0 at e
+    rw [ui,uj,uk,mul_zero,mul_zero,mul_one,sub_zero,sub_zero] at e
     exact hpos.ne' e
   apply measure_mono_null _ (level_null_of_linear_ne_zero L hL (-b))
   intro u hu; change L u = -b; have H:=show middleOrientation x (rankHeights x lo w u) T=0 from hu
@@ -251,7 +310,7 @@ theorem continuousAt_orderTypeMass (P : (OrderedTriple n→Bool)→Bool) (lo w:�
   classical
   let B:=Icc (0 : Fin n→ℝ) 1
   let μ : Measure (Fin n→ℝ) := volume.restrict B
-  let _ : IsFiniteMeasure μ := ⟨by simp [μ,B,Measure.restrict_apply,measurableSet_univ,isCompact_Icc.measure_lt_top]⟩
+  let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr isCompact_Icc.measure_lt_top.ne
   let ev (z u:Fin n→ℝ) : ℝ := if P (orderSigns z lo w u) then 1 else 0
   let φ (s : OrderedTriple n→Bool) : ℝ := if P s then 1 else 0
   have hm (z:Fin n→ℝ) : Measurable (ev z) := (measurable_of_finite φ).comp (measurable_orderSigns z lo w)
@@ -268,7 +327,7 @@ theorem continuousAt_orderTypeMass (P : (OrderedTriple n→Bool)→Bool) (lo w:�
     filter_upwards [H] with u hu
     have Hs (T : OrderedTriple n) : ∀ᶠ z in 𝓝 x, orderSigns z lo w u T=orderSigns x lo w u T := by
       have hy (i:Fin n) : ContinuousAt (fun z:Fin n→ℝ => rankHeights z lo w u i) x :=
-        ((hl i).comp (continuous_apply i).continuousAt).add (continuousAt_const.mul ((hc i).comp (continuous_apply i).continuousAt))
+        ((hl i).comp (f:=fun z : Fin n→ℝ=>z i) (continuous_apply i).continuousAt).add (continuousAt_const.mul ((hc i).comp (f:=fun z : Fin n→ℝ=>z i) (continuous_apply i).continuousAt))
       have hz : ContinuousAt (fun z=>middleOrientation z (rankHeights z lo w u) T) x := by
         unfold middleOrientation; fun_prop
       rcases lt_or_gt_of_ne (hu T) with hl | hr
@@ -298,6 +357,8 @@ end KiwiLean.S0004
 ## `optional/s0004-ellipse-bridge/S0004SteinerFibre.lean`
 
 ```lean
+import S0004FibreComparison
+import S0004EndpointMarginal
 import S0004PhysicalCeilings
 import S0004QuasiconcaveLimit
 import Mathlib.MeasureTheory.Group.Integral
@@ -312,55 +373,6 @@ open scoped Pointwise
 noncomputable section
 
 variable {m : ℕ}
-
-def rectangleAssignment (m : ℕ) (x : ℕ→ℝ) (H J : ℝ→ℝ) (t : ℝ) : EndpointPlane→ℝ :=
-  (endpointRect (endpointRadii (x 0) (x (m+1)) H J)).indicator
-    (fun p => assignmentMass x (upperKnots (m:=m) x H J t p) (lowerKnots x H J t p))
-
-lemma rectangleAssignment_nonneg (m : ℕ) (x : ℕ→ℝ) (H J : ℝ→ℝ) (t :ℝ) (p : EndpointPlane) :
-    0≤rectangleAssignment m x H J t p := by
-  unfold rectangleAssignment; apply indicator_nonneg; intro _ _; exact assignmentMass_nonneg ..
-
-lemma rectAssignment_measurable (m : ℕ) (x : ℕ→ℝ) (H J : ℝ→ℝ) (t :ℝ) : Measurable (rectangleAssignment m x H J t) := by
-  apply Measurable.indicator _ (endpointRect_measurable _)
-  apply measurable_assignmentMass
-  · intro i; unfold upperKnots physicalUpper chordLine; fun_prop
-  · intro i; unfold lowerKnots upperKnots physicalUpper chordLine; fun_prop
-
-lemma upper_lower_sum (x : ℕ→ℝ) (H J : ℝ→ℝ) (t :ℝ) (p : EndpointPlane) (i : Fin m) :
-    upperKnots x H J t p i+lowerKnots x H J t p i=H (x (i.val+1))+J (x (i.val+1)) := by
-  simp only [upperKnots,lowerKnots,physicalUpper,chordLine,halfWidth,midChord,Pi.neg_apply]
-  ring
-
-lemma physical_pair_data (x : ℕ→ℝ) (hx : StrictMono x) (H J : ℝ→ℝ)
-    (hH : ConcaveOn ℝ (Icc (x 0) (x (m+1))) H) (hJ : ConcaveOn ℝ (Icc (x 0) (x (m+1))) J)
-    {t : ℝ} (ht : t∈Icc (-1:ℝ) 1) {p : EndpointPlane} (hp : p∈endpointRect (endpointRadii (x 0) (x (m+1)) H J)) :
-    (∀ i : Fin m,0<upperKnots x H J t p i) ∧ (∀ i : Fin m,0<lowerKnots x H J t p i) ∧
-    ConcaveChain x (upperKnots (m:=m) x H J t p) ∧ ConcaveChain x (lowerKnots (m:=m) x H J t p) := by
-  have A := physical_knots x hx H J hH hJ ht hp
-  have B := physical_knots x hx H J hH hJ (t := -t) (show -t∈Icc (-1:ℝ) 1 from ⟨by linarith [ht.2],by linarith [ht.1]⟩)
-    ((endpointRect_neg _ _).mpr hp)
-  exact ⟨A.1,B.1,A.2,B.2⟩
-
-lemma rectAssignment_integrable (x : ℕ→ℝ) (hx : StrictMono x) (H J : ℝ→ℝ)
-    (hH : ConcaveOn ℝ (Icc (x 0) (x (m+1))) H) (hJ : ConcaveOn ℝ (Icc (x 0) (x (m+1))) J)
-    {t : ℝ} (ht : t∈Icc (-1:ℝ) 1) : Integrable (rectangleAssignment m x H J t) := by
-  let r := endpointRadii (x 0) (x (m+1)) H J
-  let w (i : Fin m) := H (x (i.val+1))+J (x (i.val+1))
-  let C := assignmentMass x w w
-  let g (p : EndpointPlane) := assignmentMass x (upperKnots (m:=m) x H J t p) (lowerKnots x H J t p)
-  have hm : Measurable g := measurable_assignmentMass x _ _ (by intro i; unfold upperKnots physicalUpper chordLine; fun_prop)
-    (by intro i; unfold lowerKnots upperKnots physicalUpper chordLine; fun_prop)
-  have hi : IntegrableOn (fun _ : EndpointPlane => C) (endpointRect r) := integrableOn_const (endpointRect_ne_top r)
-  apply (integrable_indicator_iff (endpointRect_measurable r)).mpr
-  apply hi.mono' hm.aestronglyMeasurable
-  apply (ae_restrict_iff' (endpointRect_measurable r)).mpr
-  apply Filter.Eventually.of_forall
-  intro p hp
-  obtain ⟨hU,hV,_,_⟩ := physical_pair_data x hx H J hH hJ ht hp
-  rw [Real.norm_eq_abs,abs_of_nonneg (assignmentMass_nonneg ..)]
-  exact assignmentMass_mono x (fun i => (le_add_of_nonneg_right (hV i).le).trans_eq (upper_lower_sum x H J t p i))
-    (fun i => (le_add_of_nonneg_left (hU i).le).trans_eq (upper_lower_sum x H J t p i))
 
 lemma rectangleAssignment_logconcave (x : ℕ→ℝ) (hx : StrictMono x) (H J : ℝ→ℝ) (hm : 0<m)
     (hH : ConcaveOn ℝ (Icc (x 0) (x (m+1))) H) (hJ : ConcaveOn ℝ (Icc (x 0) (x (m+1))) J)
@@ -387,8 +399,6 @@ lemma rectangleAssignment_logconcave (x : ℕ→ℝ) (hx : StrictMono x) (H J : 
       rw [hq0,Real.zero_rpow he.ne',mul_zero]; exact rectangleAssignment_nonneg ..
   · have hp0 : rectangleAssignment m x H J t p=0 := indicator_of_notMem hp _
     rw [hp0,Real.zero_rpow hc.ne',zero_mul]; exact rectangleAssignment_nonneg ..
-
-def endpointAverage (m : ℕ) (x : ℕ→ℝ) (H J : ℝ→ℝ) (t : ℝ) : ℝ := ∫ p, rectangleAssignment m x H J t p
 
 /-- The superlevel is convex for the genuine integral restricted to the same
 physical pair of endpoint samples at every value of the midpoint parameter. -/

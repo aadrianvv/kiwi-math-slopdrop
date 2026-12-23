@@ -4,9 +4,9 @@
 
 ## Provenance and replay boundary
 
-- Lean `leanprover/lean4:v4.35.0`; mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Strict replay used `lean -j1 -DwarningAsError=true --error=hasSorry`. A pass requires successful exit and its corresponding current module object. Only `[propext, Classical.choice, Quot.sound]` was printed for each named audited passing endpoint; kernel checks are not inferred from source inspection or finite tests.
-- All Lean blocks here are original Kiwi campaign work. `OrderedSubset` was developed in the parallel ellipse lane and strictly replayed with one explicit coercion repair in the iid lane. This archive does not copy mathlib, XTT or Jonathan Ho sources. Reuse normal Kiwi project imports and their license notices. For `PhysicalIntegral`, `SteinerIID`, `OrderTypeLaw`, `StrictTransfer`, the companion original optional ellipse modules are a separate source collection and are not assumed compiled.
-- The AF-independent frontier (`IIDDisintegration` through `MovingAxis`) needs no external Alexandrov–Fenchel, Brunn–Minkowski, or Prékopa–Leindler development. For the later profile route, use the separate project-provenance directions for [ordinary AF/extrusion at 35a6b975](https://github.com/xttglobal/alexandrov-fenchel-equality/tree/35a6b97569f3ea5f1fc1ce87af6aec5d96c257f5) and the existing [Jonathan Ho port at 29768f8b](https://github.com/hojonathanho/isoperimetric/tree/29768f8beeaf17295cdf3853d37da35d7e2b0a5f), with their licenses/notices. No theorem about an arbitrary-body global maximizer or affine equality case is claimed here.
+- Lean `leanprover/lean4:v4.35.0`; mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Strict replay used `lean -j1 -DwarningAsError=true --error=hasSorry`. A pass requires successful exit and its corresponding current module object. Only `[propext, Classical.choice, Quot.sound]` was printed for each named audited passing endpoint; kernel checks are not inferred from source inspection or finite tests. Historic draft comments may predate a passing module; the numbered status snapshot below is authoritative.
+- All Lean blocks here are original Kiwi campaign work. `OrderedSubset` was developed in the parallel ellipse lane and strictly replayed with one explicit coercion repair in the iid lane. This archive does not copy mathlib, XTT or Jonathan Ho sources. Reuse normal Kiwi project imports and their license notices. For `SteinerIID` and `StrictTransfer`, the companion original optional ellipse modules are a separate source collection and are not assumed compiled.
+- The AF-independent geometric frontier (`IIDDisintegration` through `MovingAxis`) and the independent analytic pair `S0004ProbContinuity` → `OrderTypeLaw` need no external Alexandrov–Fenchel, Brunn–Minkowski, or Prékopa–Leindler development. For the later profile route, use the separate project-provenance directions for [ordinary AF/extrusion at 35a6b975](https://github.com/xttglobal/alexandrov-fenchel-equality/tree/35a6b97569f3ea5f1fc1ce87af6aec5d96c257f5) and the existing [Jonathan Ho port at 29768f8b](https://github.com/hojonathanho/isoperimetric/tree/29768f8beeaf17295cdf3853d37da35d7e2b0a5f), with their licenses/notices. No theorem about an arbitrary-body global maximizer or affine equality case is claimed here.
 
 ## Kernel status at snapshot
 
@@ -16,11 +16,15 @@
 - **OrderedSubset**: strict PASS; `selectedChain_eq_image`.
 - **ConditionalChains**: strict PASS; `flattenedEvent_iff_cell`.
 - **ConditionalMass**: strict PASS; `flattened_volume`, `conditional_probability`.
-- **MovingAxis**: source only; no successful strict check for this version.
-- **PhysicalIntegral**: source only; no successful strict check for this version.
+- **MovingAxis**: strict PASS; `polygonProb_endpoint_chain_law`, `sampleHeights_preserving`, `labelledFibre_endpoint_chain_mass`.
+- **PhysicalIntegral**: strict PASS; `slab_area_eq`, `labelledFibre_eq_endpointAverage`.
 - **SteinerIID**: source only; no successful strict check for this version.
-- **OrderTypeLaw**: source only; no successful strict check for this version.
+- **OrderTypeLaw**: strict PASS; `ordinateLaw_actual_hull`, `polygonProb_lt_of_one_fibre`, `labelledFibre_eq_widths_cube`, `continuousAt_normalized_labelledFibre`.
 - **StrictTransfer**: source only; no successful strict check for this version.
+
+Separate companion source (in the ellipse physical/global archive): `S0004ProbContinuity.lean`, strict PASS for `positive_volume_orderType_gap` with only the standard three axioms, SHA-256 `55ab6b249e32506d02108e05c0fb6dea26c28dbe0b8510dcb43ba8390fa47238`.
+Separate, AF-free companion source (in the ellipse physical/global archive): `S0004FibreData.lean`, strict PASS; original definition of assignmentMass (no extra axiom); SHA-256 `9c77f4c32180dab599a7026b8841a74f6c2140c2df98cb257e34a7a9c514a464`.
+Separate, AF-free companion source (in the ellipse physical/global archive): `S0004PhysicalCeilings.lean`, strict PASS; rectAssignment_integrable, with only the standard three axioms; SHA-256 `4f4dad7dfab894fd951c45dc2f7c9e592461806159978b84aced4f318c85a91e`.
 
 ## Exact scope and adversarial audit
 
@@ -29,7 +33,7 @@ Check the chain-cell volume formula for the true event that every labelled sampl
 - **Abscissa sorting.** IIDDisintegration starts from product normalized planar Lebesgue measure, proves that convex independence is open via compact barycentric-weight simplices, and disintegrates by the Cartesian x/y isomorphism. The x-ties are proper hyperplanes (zero ambient Lebesgue mass), and unique strictly increasing sorting gives exactly n!, not 1/n!, on the ordered domain. No measurable data-dependent sorting map required: a finite sum over all permutations is used. Division by area^n is performed exactly once.
 - **Fixed endpoint conditioning.** Merely observing that the unconditional probability of three collinear samples is zero would not suffice after fixing endpoint values. For each sorted triple i<j<k, j is interior; the linear determinant as a function of its ordinate has coefficient x_k−x_i≠0. After subtracting the endpoint joining line, both extremes are fixed at zero. The kernel of each determinant remains a proper hyperplane on the m **interior** heights. Finite union remains null for every choice of fixed endpoint deviations. Strict positive widths are needed if one asks for a product *normalized* conditional uniform law; the corresponding unnormalized formula allows zero widths. The n=2/m=0 hyperplane assertion is vacuous and every valid chamber in dimension zero has mass one.
 - **Genuine hull event.** At site j, if there are bracketing chords on both sides, the two intersection ordinates lie in the convex hull of the other points and their vertical segment contains the site. Conversely same-sign strict inequalities between all bracketing secants give a separating affine functional, including an endpoint with an empty set of secants on one side. Thus no hidden polygon-simplicity or star-shapedness premise is used. Choosing the upper subset by y_i>0 after flattening is forced by the determinant with both extremes. All adjacencies in each selected chain follow. In reverse a nonnegative concave majorant, equal at each selected site and above all opposite-sign ordinates, proves all bracketing inequalities, not just comparisons to immediate same-chain neighbors. General position upgrades weak to strict.
-- **Closed chains ≠ disjoint event cells.** A noncollinear implication is essential. On three equally spaced points with ordinate `(7,10,13)`, the genuine middle point is not extreme yet its flattened height is zero and both closed upper/lower chain assignments accept it. This explicitly refutes a pointwise/all-tuples identity. Distinct signed assignments can overlap only at a differing coordinate whose ordinate is zero. Such hyperplanes have zero volume. Thus equality of measures and a.e. equality are correct. Weak vs strict ceiling constraints at box faces are harmless where conversion is used. Even the empty/whole-subset terms are genuine finite product measures, not discarded special cases.
+- **Closed chains ≠ disjoint event cells.** A noncollinear implication is essential. On three equally spaced points with ordinate `(7,10,13)`, the genuine middle point is not extreme yet its flattened height is zero and both closed upper/lower chain assignments accept it. This explicitly refutes a pointwise/all-tuples identity. Distinct signed assignments can overlap only at a differing coordinate whose ordinate is zero. Such hyperplanes have zero volume. Thus equality of measures and a.e. equality are correct. There is no additional factor `|S|! |Sᶜ|!`: the global x-order was already fixed, each subset is enumerated in its induced order, and its coordinate permutation/reflection has absolute Jacobian one. Weak vs strict ceiling constraints at box faces are harmless where conversion is used. Even the empty/whole-subset terms are genuine finite product measures, not discarded special cases.
 - **Moving baseline.** The subtracted axis is the line through the two *sampled* endpoint heights, not the physical graph midline. For fixed end heights, affine subtraction preserves all oriented determinants, including triples involving neither extreme. Jointly the coordinate map is a permutation followed by a triangular shear `(p,z) ↦ (p,z + B(p))`; conditional z-translations preserve Lebesgue measure for every p, hence product Lebesgue measure is preserved. If parametrized by deviations from band centers, add a fixed two-dimensional translation on endpoints. Both chains use the same p, so integral of their product is retained rather than a false product of endpoint expectations. The physical band at each interior x becomes `−V_i ≤ z_i ≤ U_i`; for a convex body the endpoint-to-endpoint segment itself lies in it, which supplies U,V≥0.
 - **Conditional/strict global transfer.** The singleton clustered abscissa tuple has zero volume. A strict order-type gap persists by continuity at this tuple; finite strict inequalities keep nearby abscissae ordered, and every coordinate stays in the physical projection's interior. Widths are positive throughout this neighborhood. This positive restricted volume, together with non-strict monotonicity on all sorted fibres and finite normalized integrals, gives a strict global comparison for n≥4. An area zero band cannot be normalized by the formulas. Neither affine equality among global maximizers nor the AF theorem itself is a consequence of this audit.
 
@@ -37,7 +41,7 @@ The independent finite calculation is not part of kernel certification. It teste
 
 ## Shortest isolated replay
 
-Assume the Kiwi foundation build is available. If not, the AF-independent topological order (14 Kiwi modules, aside from mathlib) is: `IIDDisintegration`, `OrientedHull`, `KiwiLean.S0004.ClusterVolume`, `KiwiLean.S0004.GreenDeterminant`, `KiwiLean.S0004.MinkowskiChains`, `KiwiLean.S0004.ChainGeometry`, `KiwiLean.S0004.GreenChains`, `KiwiLean.S0004.Projection`, `KiwiLean.S0004.OrderedSubset`, `KiwiLean.S0004.PolygonalCluster`, `KiwiLean.S0004.ClusterAveraging`, `ConditionalChains`, `ConditionalMass`, `MovingAxis`. Unqualified optional modules must be on the Lean search path. To verify the last four modules, first build `S0004SteinerFibre`, `S0004ProbContinuity`, `S0004StrictPhysical` with their full, pinned dependencies, then use `PhysicalIntegral` → `SteinerIID` → `OrderTypeLaw` → `StrictTransfer`. No Git or repository credential required for replay after sources and mathlib objects are present.
+Assume the Kiwi foundation build is available. If not, the AF-independent topological order (14 Kiwi modules, aside from mathlib) is: `IIDDisintegration`, `OrientedHull`, `KiwiLean.S0004.ClusterVolume`, `KiwiLean.S0004.GreenDeterminant`, `KiwiLean.S0004.MinkowskiChains`, `KiwiLean.S0004.ChainGeometry`, `KiwiLean.S0004.GreenChains`, `KiwiLean.S0004.Projection`, `KiwiLean.S0004.OrderedSubset`, `KiwiLean.S0004.PolygonalCluster`, `KiwiLean.S0004.ClusterAveraging`, `ConditionalChains`, `ConditionalMass`, `MovingAxis`. Unqualified optional modules must be on the Lean search path. To add the explicit product-normalized unit-cube law and positive-neighborhood strict integration without AF, build `S0004ProbContinuity` → `OrderTypeLaw`. The new profile-data split makes `S0004FibreData` → `S0004PhysicalCeilings` → `PhysicalIntegral` AF-free as well; check these modules separately. For the last two profile applications, build `S0004SteinerFibre` and `S0004StrictPhysical` with their full, pinned dependencies, then use `SteinerIID` and finally `StrictTransfer` (also imports `OrderTypeLaw`). No Git or repository credential required for replay after sources and mathlib objects are present.
 
 ## Source files
 
@@ -927,7 +931,7 @@ end KiwiLean.S0004.IID
 
 ### `optional/s0004-ellipse-iid/MovingAxis.lean`
 
-`SHA-256 549382d21e8db6dd289cee92e3e71484d8f5e3759e25b09e92f73ce15785c130`
+`SHA-256 1f3cbdb132fedf827c5ef5d0df5e407f28d53e84f0d13045687785f81c39a0a0`
 
 ```lean
 import ConditionalMass
@@ -952,10 +956,20 @@ private def address (m : ℕ) : (Fin 2⊕Fin m)≃Fin (m+2) :=
     constructor
     · rintro (e|i) (d|j)
       · fin_cases e <;> fin_cases d <;> simp [addr]
-      · fin_cases e <;> intro he <;> have H := congrArg Fin.val he <;>
-          simp [addr,midSite] at H <;> omega
-      · fin_cases d <;> intro he <;> have H := congrArg Fin.val he <;>
-          simp [addr,midSite] at H <;> omega
+      · intro he
+        have H := congrArg Fin.val he
+        change (if e=0 then (0 : Fin (m+2)) else Fin.last (m+1)).val=j.val+1 at H
+        have hj := j.isLt
+        split at H
+        · change (0:ℕ)=j.val+1 at H; omega
+        · change m+1=j.val+1 at H; omega
+      · intro he
+        have H := congrArg Fin.val he
+        change i.val+1=(if d=0 then (0 : Fin (m+2)) else Fin.last (m+1)).val at H
+        have hi := i.isLt
+        split at H
+        · change i.val+1=(0:ℕ) at H; omega
+        · change i.val+1=m+1 at H; omega
       · intro he; congr 1; apply Fin.ext; have H:=congrArg Fin.val he
         simpa [addr,midSite] using H
     · intro r; rcases site_cases r with rfl | rfl | ⟨i,rfl⟩
@@ -1008,7 +1022,9 @@ theorem sampleHeights_preserving (x : ℕ→ℝ) (hx : StrictMono x) :
     · change _=joinEnds m _ (addr m (.inl 1)); rw [join_at]
       simp [sampleHeights,absc,(moving_ends (m:=m) x hx w.1).2]
     · change _=joinEnds m _ (addr m (.inr u)); rw [join_at]
-      simp [sampleHeights,B,absc,midSite]
+      change pad w.2 (midSite u) + movingLine (m:=m) x w.1 (x (u.val+1)) =
+        w.2 u + movingLine (m:=m) x w.1 (x (u.val+1))
+      rw [pad_mid]
   rw [E]; exact (join_preserving m).comp S
 
 theorem sampleHeights_turn (x : ℕ→ℝ) (p : Fin 2→ℝ) (z : Fin m→ℝ) (i j k : Fin (m+2)) :
@@ -1058,7 +1074,7 @@ theorem labelledFibre_endpoint_chain_mass {K : Set Plane} (hK : MeasurableSet K)
   let E := labelledFibre K (absc m x)
   let T := sampleHeights (m:=m) x
   let R : Set (Fin 2→ℝ) := {p | (x 0,p 0)∈K ∧ (x (m+1),p 1)∈K}
-  have hm : MeasurableSet E := measurable_prodMk_left (a:=absc m x) (measurable_fibre_pair hK)
+  have hm : MeasurableSet E := measurable_prodMk_left (x:=absc m x) (measurable_fibre_pair hK)
   have mp : MeasurePreserving T volume volume := sampleHeights_preserving x hx
   change volume E=∫⁻ p, R.indicator _ p
   rw [←mp.measure_preimage hm.nullMeasurableSet]
@@ -1095,9 +1111,9 @@ theorem labelledFibre_endpoint_chain_mass {K : Set Plane} (hK : MeasurableSet K)
   · have empty : Prod.mk p ⁻¹' T ⁻¹' E=∅ := by
       apply eq_empty_iff_forall_notMem.mpr; intro z hz
       apply hp
-      exact ⟨by simpa only [(endpoint z).1] using hz.1 0,
-        by simpa only [(endpoint z).2] using hz.1 (Fin.last (m+1))⟩
-    rw [empty,measure_empty,indicator_of_notMem hp]; rfl
+      exact ⟨by simpa only [(endpoint z).1,absc,Fin.val_zero] using hz.1 0,
+        by simpa only [(endpoint z).2,absc,Fin.val_last] using hz.1 (Fin.last (m+1))⟩
+    rw [empty,measure_empty,indicator_of_notMem hp]
 
 def completedKnots (x : Fin (m+2)→ℝ) (i : ℕ) : ℝ :=
   if h:i<m+2 then x ⟨i,h⟩ else x (Fin.last (m+1))+((i-(m+1):ℕ):ℝ)
@@ -1115,7 +1131,7 @@ private lemma completedKnots_strict (x : Fin (m+2)→ℝ) (hx : StrictMono x) : 
       change x (Fin.last (m+1))<x (Fin.last (m+1))+(((m+1+1)-(m+1):ℕ):ℝ)
       simp
     · simp only [completedKnots,dite_eq_right hi,dite_eq_right hk,add_lt_add_iff_left]
-      exact_mod_cast (show i-(m+1)<i+1-(m+1) by omega)
+      exact_mod_cast (show i-(m+1) < i+1-(m+1) by omega)
 
 @[simp] private lemma completedKnots_absc (x : Fin (m+2)→ℝ) : absc m (completedKnots x)=x := by
   funext i; simp [absc,completedKnots,i.isLt]
@@ -1157,12 +1173,11 @@ end KiwiLean.S0004.IID
 
 ### `optional/s0004-ellipse-iid/PhysicalIntegral.lean`
 
-`SHA-256 94e77363d8767ac76e65611b26b6a5a8f5765a445bd1522d04a1c7f71cde1c34`
+`SHA-256 6de60e2653e4746bc6554fe7414206f9b4b1bd59686c0086da125c66e38cd321`
 
 ```lean
-import ConditionalMass
-import S0004SteinerFibre
-import S0004ProbContinuity
+import MovingAxis
+import S0004PhysicalCeilings
 import Mathlib.MeasureTheory.Group.Prod
 
 /-! Composition with the actual endpoint-average interface of the ellipse
@@ -1202,38 +1217,6 @@ lemma slab_area_eq (D : Set ℝ) (hD : MeasurableSet D) (H J : ℝ→ℝ)
 
 variable {m : ℕ}
 
-private def addr (m : ℕ) : Fin 2⊕Fin m → Fin (m+2)
-  | .inl i => if i=0 then 0 else Fin.last (m+1)
-  | .inr i => midSite i
-
-private def address (m : ℕ) : (Fin 2⊕Fin m)≃Fin (m+2) :=
-  Equiv.ofBijective (addr m) (by
-    constructor
-    · rintro (e|i) (d|j)
-      · fin_cases e <;> fin_cases d <;> simp [addr]
-      · fin_cases e <;> intro he <;> have H := congrArg Fin.val he <;>
-          simp [addr,midSite] at H <;> omega
-      · fin_cases d <;> intro he <;> have H := congrArg Fin.val he <;>
-          simp [addr,midSite] at H <;> omega
-      · intro he; congr 1; apply Fin.ext; have H:=congrArg Fin.val he
-        simpa [addr,midSite] using H
-    · intro r; rcases site_cases r with rfl | rfl | ⟨i,rfl⟩
-      · exact ⟨.inl 0,rfl⟩
-      · exact ⟨.inl 1,by simp [addr]⟩
-      · exact ⟨.inr i,rfl⟩)
-
-private def joinEnds (m : ℕ) (p : EndpointPlane×(Fin m→ℝ)) : Fin (m+2)→ℝ :=
-  fun i=>Sum.elim p.1 p.2 ((address m).symm i)
-
-private lemma join_preserving (m : ℕ) : MeasurePreserving (joinEnds m) volume volume :=
-  (volume_measurePreserving_piCongrLeft (fun _ : Fin (m+2)=>ℝ) (address m)).comp
-    (volume_measurePreserving_sumPiEquivProdPi_symm (fun _ : Fin 2⊕Fin m=>ℝ))
-
-private lemma join_at (p : EndpointPlane×(Fin m→ℝ)) (z : Fin 2⊕Fin m) :
-    joinEnds m p (addr m z)=Sum.elim p.1 p.2 z := by
-  change Sum.elim p.1 p.2 ((address m).symm ((address m) z))=_
-  rw [Equiv.symm_apply_apply]
-
 private def centers (x : ℕ→ℝ) (H J : ℝ→ℝ) (t : ℝ) : EndpointPlane :=
   Fin.cons (t*midChord H J (x 0)) (fun _ => t*midChord H J (x (m+1)))
 
@@ -1246,24 +1229,15 @@ private def draw (x : ℕ→ℝ) (H J : ℝ→ℝ) (t : ℝ) (w : EndpointPlane�
 private theorem draw_preserving (x : ℕ→ℝ) (hx : StrictMono x) (H J : ℝ→ℝ) (t : ℝ) :
     MeasurePreserving (draw (m:=m) x H J t) volume volume := by
   let c := centers (m:=m) x H J t
-  let B (p : EndpointPlane) (i : Fin m) := baseline (m:=m) x H J t p (x (i.val+1))
-  have M : Measurable (uncurry (fun p z => z+B p)) := by
-    apply Measurable.of_eval; intro i
-    change Measurable (fun z : EndpointPlane×(Fin m→ℝ) => z.2 i + baseline (m:=m) x H J t z.1 (x (i.val+1)))
-    unfold baseline chordLine; fun_prop
-  have S := (measurePreserving_add_left (volume : Measure EndpointPlane) c).skew_product M
-    (ae_of_all _ fun p => (measurePreserving_add_right (volume : Measure (Fin m→ℝ)) (B p)).map_eq)
-  have E : draw (m:=m) x H J t = joinEnds m ∘ (fun p : EndpointPlane×(Fin m→ℝ) => (c+p.1,p.2+B p.1)) := by
+  let shift (p : EndpointPlane×(Fin m→ℝ)) := (c+p.1,p.2)
+  have mp : MeasurePreserving shift volume volume :=
+    (measurePreserving_add_left (volume : Measure EndpointPlane) c).prod
+      (MeasurePreserving.id (volume : Measure (Fin m→ℝ)))
+  have eq : draw (m:=m) x H J t = sampleHeights x ∘ shift := by
     funext w i
-    have hab : x 0<x (m+1) := hx (by omega)
-    rcases site_cases i with rfl | rfl | ⟨u,rfl⟩
-    · change _=joinEnds m _ (addr m (.inl 0)); rw [join_at]
-      simp [draw,pad_first,baseline,absc,c,centers,(chordLine_endpoints hab _ _).1]
-    · change _=joinEnds m _ (addr m (.inl 1)); rw [join_at]
-      simp [draw,pad_last,baseline,absc,c,centers,(chordLine_endpoints hab _ _).2]
-    · change _=joinEnds m _ (addr m (.inr u)); rw [join_at]
-      simp [draw,B,absc,midSite]
-  rw [E]; exact (join_preserving m).comp S
+    simp only [draw,Function.comp_apply,sampleHeights,baseline,movingLine,chordLine,shift,
+      Pi.add_apply,c,centers,Fin.cons_zero,Fin.cons_one]
+  rw [eq]; exact (sampleHeights_preserving x hx).comp mp
 
 private lemma band_equiv (x : ℕ→ℝ) (H J : ℝ→ℝ) (t : ℝ) (p : EndpointPlane) (z : Fin m→ℝ) (i : Fin m) :
     let q := x (i.val+1)
@@ -1276,7 +1250,7 @@ private lemma band_equiv (x : ℕ→ℝ) (H J : ℝ→ℝ) (t : ℝ) (p : Endpoi
     unfold q upperKnots physicalUpper baseline chordLine; ring
   have lo : lowerKnots (m:=m) x H J t p i =
       baseline (m:=m) x H J t p q-(t*midChord H J q-halfWidth H J q) := by
-    unfold q upperKnots lowerKnots physicalUpper baseline chordLine
+    unfold q lowerKnots upperKnots physicalUpper baseline chordLine
     simp only [Pi.neg_apply]; ring
   rw [lo,up]
   simp only [draw,pad_mid]
@@ -1304,15 +1278,19 @@ private lemma endpoint_box (x : ℕ→ℝ) (hx : StrictMono x) (D : Set ℝ) (hD
       (∀ e : Fin 2, -r e≤p e ∧ p e≤r e) ∧ heightBox (upperKnots x H J t p) (lowerKnots x H J t p) z := by
   let r := endpointRadii (x 0) (x (m+1)) H J
   have hab : x 0<x (m+1) := hx (by omega)
+  have band (c u v : ℝ) : (c-u≤c+v ∧ c+v≤c+u) ↔ -u≤v ∧ v≤u := by
+    constructor <;> rintro ⟨hl,hr⟩ <;> constructor <;> linarith
+  have d0 : draw x H J t (p,z) 0=t*midChord H J (x 0)+p 0 := by
+    change pad z 0+chordLine (x 0) (x (m+1)) _ _ (x 0)=_
+    rw [pad_first,zero_add,(chordLine_endpoints hab _ _).1]
+  have d1 : draw x H J t (p,z) (Fin.last (m+1))=t*midChord H J (x (m+1))+p 1 := by
+    change pad z (Fin.last (m+1))+chordLine (x 0) (x (m+1)) _ _ (x (m+1))=_
+    rw [pad_last,zero_add,(chordLine_endpoints hab _ _).2]
   have A : (absc m x 0,draw x H J t (p,z) 0)∈slab D H J t ↔ -r 0≤p 0 ∧ p 0≤r 0 := by
-    simp only [slab,Set.mem_ofPred_eq,hD 0,true_and,draw,pad_first,zero_add,absc,baseline,
-      (chordLine_endpoints hab _ _).1,r,endpointRadii,Fin.cons_zero]
-    constructor <;> rintro ⟨a,b⟩ <;> constructor <;> linarith
+    apply Iff.trans (and_iff_right (hD 0)); rw [d0]; exact band _ _ _
   have B : (absc m x (Fin.last (m+1)),draw x H J t (p,z) (Fin.last (m+1)))∈slab D H J t ↔
       -r 1≤p 1 ∧ p 1≤r 1 := by
-    simp only [slab,Set.mem_ofPred_eq,hD _,true_and,draw,pad_last,zero_add,absc,Fin.val_last,baseline,
-      (chordLine_endpoints hab _ _).2,r,endpointRadii,Fin.cons_one]
-    constructor <;> rintro ⟨a,b⟩ <;> constructor <;> linarith
+    apply Iff.trans (and_iff_right (hD _)); rw [d1]; exact band _ _ _
   have C (i : Fin m) : (absc m x (midSite i),draw x H J t (p,z) (midSite i))∈slab D H J t ↔
       -lowerKnots x H J t p i≤z i ∧ z i≤upperKnots x H J t p i := by
     apply Iff.trans (and_iff_right (hD _)); exact band_equiv x H J t p z i
@@ -1330,8 +1308,8 @@ private lemma endpoint_box (x : ℕ→ℝ) (hx : StrictMono x) (D : Set ℝ) (hD
 private lemma no_edge (r : EndpointPlane) :
     ∀ᵐ p : EndpointPlane ∂volume, (∀ i, -r i≤p i ∧ p i≤r i) ↔ p∈endpointRect r := by
   have A : ∀ᵐ p : EndpointPlane ∂volume, ∀i, p i≠ -r i ∧ p i≠r i :=
-    ae_all_iff.mpr fun i=>(Measure.ae_eval_ne (fun _ : Fin 2=>volume) i (-r i)).and
-      (Measure.ae_eval_ne (fun _ : Fin 2=>volume) i (r i))
+    ae_all_iff.mpr fun i=>(Measure.ae_eval_ne (fun _ : Fin 2=>(volume : Measure ℝ)) i (-r i)).and
+      (Measure.ae_eval_ne (fun _ : Fin 2=>(volume : Measure ℝ)) i (r i))
   filter_upwards [A] with p hp
   constructor
   · intro h i; exact ⟨lt_of_le_of_ne (h i).1 (hp i).1.symm,lt_of_le_of_ne (h i).2 (hp i).2⟩
@@ -1350,7 +1328,7 @@ theorem labelledFibre_eq_endpointAverage (x : ℕ→ℝ) (hx : StrictMono x) (D 
   let E := labelledFibre K (absc m x)
   let T := draw (m:=m) x H J t
   let r := endpointRadii (x 0) (x (m+1)) H J
-  have hE : MeasurableSet E := measurable_prodMk_left (a:=absc m x) (measurable_fibre_pair hK)
+  have hE : MeasurableSet E := measurable_prodMk_left (x:=absc m x) (measurable_fibre_pair hK)
   have mp : MeasurePreserving T volume volume := draw_preserving x hx H J t
   change volume E=_
   rw [← mp.measure_preimage hE.nullMeasurableSet]
@@ -1358,7 +1336,7 @@ theorem labelledFibre_eq_endpointAverage (x : ℕ→ℝ) (hx : StrictMono x) (D 
   rw [Measure.prod_apply (mp.measurable hE)]
   change _=ENNReal.ofReal (∫ p,rectangleAssignment m x H J t p)
   rw [ofReal_integral_eq_lintegral_ofReal (rectAssignment_integrable x hx H J hH hJ ht)
-    (ae_of_all _ (rectangleAssignment_nonneg ..))]
+    (ae_of_all _ (fun p => rectangleAssignment_nonneg m x H J t p))]
   apply lintegral_congr_ae
   filter_upwards [no_edge r] with p hp
   let U := upperKnots (m:=m) x H J t p
@@ -1369,8 +1347,9 @@ theorem labelledFibre_eq_endpointAverage (x : ℕ→ℝ) (hx : StrictMono x) (D 
       filter_upwards [ae_noThree_fixed_ends (absc m x) (absc_strict hx)] with z hz
       apply propext
       change ((∀i, (absc m x i,draw x H J t (p,z) i)∈K) ∧ _) ↔ _
-      rw [endpoint_box x hx D hxD H J t p z,and_iff_right (hp.mpr h),draw_independent x hx H J t p z hz]
-      rfl
+      have hb : (∀ i, (absc m x i,draw x H J t (p,z) i)∈K) ↔
+          (∀ i, -r i≤p i ∧ p i≤r i) ∧ heightBox U V z := endpoint_box x hx D hxD H J t p z
+      exact and_congr (hb.trans (and_iff_right (hp.mpr h))) (draw_independent x hx H J t p z hz)
     have fin : volume (flattenedEvent x U V)≠⊤ := by
       exact ((measure_mono (show flattenedEvent x U V ⊆ Icc (-V) U from
         fun z hz=>⟨fun i=>(hz.1 i).1,fun i=>(hz.1 i).2⟩)).trans_lt isCompact_Icc.measure_lt_top).ne
@@ -1384,32 +1363,9 @@ theorem labelledFibre_eq_endpointAverage (x : ℕ→ℝ) (hx : StrictMono x) (D 
       exact h (hp.mp ((endpoint_box x hx D hxD H J t p z).mp hz.1).1)
     rw [empty,measure_empty,rectangleAssignment,indicator_of_notMem h,ENNReal.ofReal_zero]
 
-/-- Boolean predicate fed to the finite-order-type continuity lemma:
-the orientation is positive on every bracketing triple at this middle
-label, or on none of them. -/
-def convexOrderType (n : ℕ) (s : OrderedTriple n→Bool) : Bool := by
-  classical
-  exact decide (∀ j : Fin n,
-    (∀ T : OrderedTriple n, T.val.2.1=j → s T=true) ∨
-    (∀ T : OrderedTriple n, T.val.2.1=j → s T=false))
 
-theorem convexOrderType_iff {n : ℕ} (x y : Fin n→ℝ) (hx : StrictMono x) (hg : NoThree x y) :
-    convexOrderType n (fun T => decide (0<middleOrientation x y T))=true ↔
-      ConvexIndependent ℝ (fun i=>(x i,y i)) := by
-  classical
-  rw [convexIndependent_iff_sides x y hx hg]
-  simp only [convexOrderType,decide_eq_true_eq,decide_eq_false_iff_not]
-  apply forall_congr'; intro j
-  apply or_congr
-  · constructor
-    · intro h i k hi hk; exact h ⟨⟨i,j,k⟩,hi,hk⟩ rfl
-    · rintro h ⟨⟨i,j',k⟩,hi,hk⟩ rfl; exact h i k hi hk
-  · constructor
-    · intro h i k hi hk
-      have q := h ⟨⟨i,j,k⟩,hi,hk⟩ rfl
-      rw [turn_neg]; exact neg_pos.mpr (lt_of_le_of_ne (le_of_not_gt q) (hg i j k hi hk))
-    · rintro h ⟨⟨i,j',k⟩,hi,hk⟩ rfl
-      have q:=h i k hi hk; rw [turn_neg] at q; exact not_lt.mpr (le_of_lt (neg_pos.mp q))
+#print axioms slab_area_eq
+#print axioms labelledFibre_eq_endpointAverage
 
 end
 end KiwiLean.S0004.IID
@@ -1417,10 +1373,11 @@ end KiwiLean.S0004.IID
 
 ### `optional/s0004-ellipse-iid/SteinerIID.lean`
 
-`SHA-256 8b0949e1e987e94ab45ea4f7d15c1b84416f461824dc6267650dce54b2db9c4a`
+`SHA-256 8b7748b1be8b7d59f5ad3d9c16721807eac4f9db0d5092ee9e02bb0d67f0cc29`
 
 ```lean
 import PhysicalIntegral
+import S0004SteinerFibre
 
 /-! Composition with the conditional AF inequality gives true Steiner
 monotonicity for the iid sample, not a surrogate profile. This source is
@@ -1448,7 +1405,7 @@ private lemma extendKnots_strict (x : Fin (m+2)→ℝ) (hx : StrictMono x) : Str
       change x (Fin.last (m+1))<x (Fin.last (m+1))+(((m+1+1)-(m+1):ℕ):ℝ)
       simp
     · simp only [extendKnots,dite_eq_right hi,dite_eq_right hk,add_lt_add_iff_left]
-      exact_mod_cast (show i-(m+1)<i+1-(m+1) by omega)
+      exact_mod_cast (show i-(m+1) < i+1-(m+1) by omega)
 
 @[simp] private lemma extendKnots_absc (x : Fin (m+2)→ℝ) : absc m (extendKnots x)=x := by
   funext i; simp [absc,extendKnots,i.isLt]
@@ -1499,19 +1456,49 @@ end KiwiLean.S0004.IID
 
 ### `optional/s0004-ellipse-iid/OrderTypeLaw.lean`
 
-`SHA-256 5d3dafa50b09ca13b6671d8a6abbe9ba41f7a1ecfa71e7df20893a3d6243882a`
+`SHA-256 bc1f4269024f26ed4ed929364cc929867435785d0a3c1441280847078fbb0d6a`
 
 ```lean
-import SteinerIID
+import OrientedHull
+import S0004ProbContinuity
+import KiwiLean.S0004.GreenDeterminant
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 
 /-! The continuity result in the ellipse lane applies to the actual law:
 the abstract Boolean cube mass, with the explicit vertex predicate, times
 the physical product of widths is exactly the ordinate-fibre volume. -/
 namespace KiwiLean.S0004.IID
-open Set MeasureTheory Function Matrix
-open scoped ENNReal BigOperators
+open Set MeasureTheory Function Matrix Filter
+open scoped ENNReal BigOperators Topology
 noncomputable section
+
+/-- Boolean predicate fed to the finite-order-type continuity lemma:
+the orientation is positive on every bracketing triple at this middle
+label, or on none of them. -/
+def convexOrderType (n : ℕ) (s : OrderedTriple n→Bool) : Bool := by
+  classical
+  exact decide (∀ j : Fin n,
+    (∀ T : OrderedTriple n, T.val.2.1=j → s T=true) ∨
+    (∀ T : OrderedTriple n, T.val.2.1=j → s T=false))
+
+theorem convexOrderType_iff {n : ℕ} (x y : Fin n→ℝ) (hx : StrictMono x) (hg : NoThree x y) :
+    convexOrderType n (fun T => decide (0<middleOrientation x y T))=true ↔
+      ConvexIndependent ℝ (fun i=>(x i,y i)) := by
+  classical
+  rw [convexIndependent_iff_sides x y hx hg]
+  simp only [convexOrderType,decide_eq_true_eq,decide_eq_false_iff_not]
+  apply forall_congr'; intro j
+  apply or_congr
+  · constructor
+    · intro h i k hi hk; exact h ⟨⟨i,j,k⟩,hi,hk⟩ rfl
+    · rintro h ⟨⟨i,j',k⟩,hi,hk⟩ rfl; exact h i k hi hk
+  · constructor
+    · intro h i k hi hk
+      have q := h ⟨⟨i,j,k⟩,hi,hk⟩ rfl
+      rw [turn_neg]; exact neg_pos.mpr (lt_of_le_of_ne (le_of_not_gt q) (hg i j k hi hk))
+    · rintro h ⟨⟨i,j',k⟩,hi,hk⟩ rfl
+      have q:=h i k hi hk; rw [turn_neg] at q; exact not_lt.mpr (le_of_lt (neg_pos.mp q))
+
 
 variable {n : ℕ}
 
@@ -1559,59 +1546,39 @@ theorem labelledFibre_eq_widths_cube (K : Set Plane) (x : Fin n→ℝ) (hx : Str
   let C := cubeEvent x lo w
   have gc (z : Fin n→ℝ) (i : Fin n) : G.toLin' z i = w (x i)*z i := by
     simp [G,Matrix.toLin'_apply,Matrix.mulVec_diagonal]
+  have affine (z : Fin n→ℝ) : a+G.toLin' z=rankHeights x lo w z := by
+    funext i
+    change lo (x i)+G.toLin' z i=lo (x i)+z i*w (x i)
+    rw [gc,mul_comm (w (x i))]
   have e : labelledFibre K x = (fun v => a+v) '' (G.toLin' '' C) := by
     ext y
     constructor
     · rintro ⟨b,c⟩
       let z := fun i=>(y i-a i)/w (x i)
-      have rec : a+G.toLin' z=y := by
+      have recon : a+G.toLin' z=y := by
         funext i; simp only [Pi.add_apply,gc,z]; field_simp [(hw i).ne']; ring
-      have yh : rankHeights x lo w z=y := by
-        rw [←rec] at ⊢
-        funext i; simp [rankHeights,a,gc,mul_comm]
-      refine ⟨G.toLin' z,⟨z,⟨⟨?_,?_⟩,by simpa [yh] using c⟩,rfl⟩,rec⟩
+      have yh : rankHeights x lo w z=y := (affine z).symm.trans recon
+      refine ⟨G.toLin' z,⟨z,⟨⟨?_,?_⟩,by simpa [yh] using c⟩,rfl⟩,recon⟩
       · intro i; exact div_nonneg (sub_nonneg.mpr ((hgraph i _).mp (b i)).1) (hw i).le
       · intro i; apply (div_le_iff₀ (hw i)).mpr
         have h:=((hgraph i _).mp (b i)).2; change y i-lo (x i)≤1*w (x i); linarith
     · rintro ⟨_,⟨z,⟨hz,c⟩,rfl⟩,rfl⟩
-      have yh : a+G.toLin' z = rankHeights x lo w z := by
-        funext i; simp [rankHeights,a,gc,mul_comm]
-      rw [yh]; refine ⟨fun i=>(hgraph i _).mpr ?_,c⟩
+      change a+G.toLin' z∈labelledFibre K x
+      rw [affine z]; refine ⟨fun i=>(hgraph i _).mpr ?_,c⟩
       change lo (x i) ≤ lo (x i)+z i*w (x i) ∧ lo (x i)+z i*w (x i)≤lo (x i)+w (x i)
       exact ⟨le_add_of_nonneg_right (mul_nonneg (hz.1 i) (hw i).le),
-        add_le_add_left (by simpa using mul_le_mul_of_nonneg_right (hz.2 i) (hw i).le) _⟩
+        add_le_add le_rfl (by simpa using mul_le_mul_of_nonneg_right (hz.2 i) (hw i).le)⟩
   have tr : (fun v=>a+v) '' (G.toLin' '' C)=(fun v=> -a+v) ⁻¹' (G.toLin' '' C) := by
     ext v; constructor
     · rintro ⟨u,hu,rfl⟩; simpa using hu
     · intro hv; exact ⟨-a+v,hv,by simp⟩
   rw [e,tr,measureReal_def,measure_preimage_add]
   change volume.real (G.toLin' '' C)=_
-  rw [real_volume_matrix_image,show G.det=∏i,w (x i) from Matrix.det_diagonal _,
-    abs_of_nonneg (Finset.prod_nonneg (fun i _ => (hw i).le)),cube_event_real x lo w hx hw]
+  have detEq : G.det=∏i,w (x i) := Matrix.det_diagonal
+  have massEq : volume.real C=orderTypeMass (convexOrderType n) lo w x := cube_event_real x lo w hx hw
+  rw [real_volume_matrix_image,detEq,abs_of_nonneg (Finset.prod_nonneg (fun i _ => (hw i).le)),massEq]
 
-end
-end KiwiLean.S0004.IID
-```
-
-### `optional/s0004-ellipse-iid/StrictTransfer.lean`
-
-`SHA-256 f69f96213c44e54314a5d4835058ade0dd207855cecf14161bbf6622ae470476`
-
-```lean
-import OrderTypeLaw
-import S0004StrictPhysical
-import Mathlib.Analysis.Convex.Continuous
-
-/-! From the genuine strict clustered conditional comparison to strictly
-larger normalized iid polygon probability, without assuming that one
-exceptional tuple has positive measure. Only the original finite-n
-conditional AF/strict-cluster proofs from the ellipse lane are imported. -/
-namespace KiwiLean.S0004.IID
-open Set MeasureTheory Filter
-open scoped ENNReal BigOperators Topology
-noncomputable section
-
-private lemma locally_sorted {n : ℕ} (x : Fin n→ℝ) (hx : StrictMono x) :
+lemma locally_sorted {n : ℕ} (x : Fin n→ℝ) (hx : StrictMono x) :
     ∀ᶠ z in 𝓝 x, StrictMono z := by
   have h (i j : Fin n) : ∀ᶠ z : Fin n→ℝ in 𝓝 x, i<j → z i<z j := by
     by_cases h : i<j
@@ -1620,23 +1587,33 @@ private lemma locally_sorted {n : ℕ} (x : Fin n→ℝ) (hx : StrictMono x) :
     · exact .of_forall fun _ h' => (h h').elim
   exact (eventually_all.mpr fun i => eventually_all.mpr (h i)).mono fun _ hz _ _ hij => hz _ _ hij
 
-private def lowerFn (H J : ℝ→ℝ) (t q : ℝ) := t*midChord H J q-halfWidth H J q
-private def widthFn (H J : ℝ→ℝ) (q : ℝ) := H q+J q
+/-- The probability-normalized ordinate fibre at fixed ordered abscissae
+is the unit-cube order-type probability, with no endpoint/AF hypotheses. -/
+theorem normalized_labelledFibre_eq_cube (K : Set Plane) (x : Fin n→ℝ) (hx : StrictMono x)
+    (lo w : ℝ→ℝ) (hw : ∀i,0<w (x i))
+    (hgraph : ∀i y,(x i,y)∈K ↔ y∈Icc (lo (x i)) (lo (x i)+w (x i))) :
+    volume.real (labelledFibre K x)/(∏ i,w (x i)) = orderTypeMass (convexOrderType n) lo w x := by
+  rw [labelledFibre_eq_widths_cube K x hx lo w hw hgraph]
+  field_simp [(Finset.prod_pos fun i _=>hw i).ne']
 
-private lemma slab_graph {D : Set ℝ} (H J : ℝ→ℝ) (t : ℝ) {q : ℝ} (hq : q∈D) (y : ℝ) :
-    (q,y)∈slab D H J t ↔ y∈Icc (lowerFn H J t q) (lowerFn H J t q+widthFn H J q) := by
-  have eq : lowerFn H J t q+widthFn H J q=t*midChord H J q+halfWidth H J q := by
-    unfold lowerFn widthFn halfWidth; ring
-  rw [eq]; exact and_iff_right hq
+/-- Continuity of the **true** probability-normalized ordinate fibre inside
+the chord projection, with variable positive widths and distinct abscissae. -/
+theorem continuousAt_normalized_labelledFibre (K : Set Plane) (D : Set ℝ) (x : Fin n→ℝ)
+    (hx : StrictMono x) (hi : ∀i,x i∈interior D) (lo w : ℝ→ℝ) (hw : ∀i,0<w (x i))
+    (hl : ∀i,ContinuousAt lo (x i)) (hwc : ∀i,ContinuousAt w (x i))
+    (hgraph : ∀q∈D,∀y,(q,y)∈K ↔ y∈Icc (lo q) (lo q+w q)) :
+    ContinuousAt (fun u:Fin n→ℝ=>volume.real (labelledFibre K u)/(∏i,w (u i))) x := by
+  have hd : ∀ᶠ u in 𝓝 x, ∀i,u i∈interior D := eventually_all.mpr fun i =>
+    (continuous_apply i).continuousAt.tendsto (isOpen_interior.mem_nhds (hi i))
+  have W : ∀ᶠ u in 𝓝 x, ∀i,0<w (u i) := eventually_all.mpr fun i =>
+    ((hwc i).comp (f:=fun z : Fin n→ℝ=>z i) (continuous_apply i).continuousAt).tendsto.eventually_const_lt (hw i)
+  have e : (fun u : Fin n→ℝ=>volume.real (labelledFibre K u)/(∏i,w (u i))) =ᶠ[𝓝 x]
+      orderTypeMass (convexOrderType n) lo w := by
+    filter_upwards [hd,W,locally_sorted x hx] with u hu wu su
+    exact normalized_labelledFibre_eq_cube K u su lo w wu (fun i=>hgraph _ (interior_subset (hu i)))
+  exact (continuousAt_orderTypeMass _ _ _ _ hx hw hl hwc).congr_of_eventuallyEq e
 
-private lemma finite_slab_fibre {n : ℕ} (D : Set ℝ) (H J : ℝ→ℝ) (t : ℝ) (x : Fin n→ℝ) :
-    volume (labelledFibre (slab D H J t) x) ≠ ⊤ := by
-  have inc : labelledFibre (slab D H J t) x ⊆ Icc (fun i=>lowerFn H J t (x i))
-      (fun i=>t*midChord H J (x i)+halfWidth H J (x i)) :=
-    fun _ hy => ⟨fun i=>(hy.1 i).2.1,fun i=>(hy.1 i).2.2⟩
-  exact ((measure_mono inc).trans_lt isCompact_Icc.measure_lt_top).ne
-
-private lemma actual_strict_of_ordered_gap {n : ℕ} {K L : Set Plane}
+lemma actual_strict_of_ordered_gap {n : ℕ} {K L : Set Plane}
     (hK : MeasurableSet K) (hL : MeasurableSet L) (area : volume K=volume L)
     (h0 : volume L≠0) (hfin : volume L≠⊤)
     (hle : ∀ x : Fin n→ℝ, StrictMono x → volume (labelledFibre K x)≤volume (labelledFibre L x))
@@ -1647,7 +1624,7 @@ private lemma actual_strict_of_ordered_gap {n : ℕ} {K L : Set Plane}
   have cpos : C≠0 := by simp [C,hfin,Nat.factorial_ne_zero]
   have cfin : C≠⊤ := ENNReal.mul_ne_top (ENNReal.pow_ne_top (ENNReal.inv_ne_top.mpr h0)) (by simp)
   have eqK : polygonProb n K=C*∫⁻x, volume (labelledFibre K x) ∂ν := by
-    rw [polygonProb_ordered _ hK (area.trans_ne h0) (area.trans_ne hfin),area]; rfl
+    rw [polygonProb_ordered _ hK (area.trans_ne h0) (area.trans_ne hfin),area]
   have eqL : polygonProb n L=C*∫⁻x, volume (labelledFibre L x) ∂ν :=
     polygonProb_ordered _ hL h0 hfin
   let : IsProbabilityMeasure (ProbabilityTheory.cond volume K) :=
@@ -1666,6 +1643,130 @@ private lemma actual_strict_of_ordered_gap {n : ℕ} {K L : Set Plane}
     ((ae_restrict_iff' (measurable_ordered n)).mpr (.of_forall fun x hx=>hle x hx)) pos
     (.of_forall fun _ hx=>hx.2)
 
+private lemma finite_graph_fibre (K : Set Plane) (x : Fin n→ℝ) (lo w : ℝ→ℝ)
+    (hgraph : ∀i y,(x i,y)∈K ↔ y∈Icc (lo (x i)) (lo (x i)+w (x i))) :
+    volume (labelledFibre K x)≠⊤ := by
+  have inc : labelledFibre K x ⊆ Icc (fun i=>lo (x i)) (fun i=>lo (x i)+w (x i)) :=
+    fun _ hy => ⟨fun i=>((hgraph i _).mp (hy.1 i)).1,fun i=>((hgraph i _).mp (hy.1 i)).2⟩
+  exact ((measure_mono inc).trans_lt isCompact_Icc.measure_lt_top).ne
+
+/-- Genuine raw conditional mass is continuous as well. This follows by
+multiplying the normalized probability by the (continuous) positive widths. -/
+theorem continuousAt_actual_fibre (K : Set Plane) (D : Set ℝ) (x : Fin n→ℝ)
+    (hx : StrictMono x) (hi : ∀i,x i∈interior D) (lo w : ℝ→ℝ) (hw : ∀i,0<w (x i))
+    (hl : ∀i,ContinuousAt lo (x i)) (hwc : ∀i,ContinuousAt w (x i))
+    (hgraph : ∀q∈D,∀y,(q,y)∈K ↔ y∈Icc (lo q) (lo q+w q)) :
+    ContinuousAt (fun u:Fin n→ℝ=>volume.real (labelledFibre K u)) x := by
+  have c (i : Fin n) : ContinuousAt (fun u:Fin n→ℝ=>w (u i)) x :=
+    (hwc i).comp (f:=fun z : Fin n→ℝ=>z i) (continuous_apply i).continuousAt
+  have wc : ContinuousAt (fun u:Fin n→ℝ=>∏i,w (u i)) x :=
+    tendsto_finsetProd Finset.univ (fun i _=>(c i).tendsto)
+  have t := (continuousAt_normalized_labelledFibre K D x hx hi lo w hw hl hwc hgraph).mul wc
+  apply t.congr_of_eventuallyEq
+  have N := wc.tendsto.eventually_const_lt (Finset.prod_pos fun i _=>hw i)
+  filter_upwards [N] with u hu
+  exact (div_mul_cancel₀ _ hu.ne').symm
+
+/-- A strict gain at ONE interior tuple, together with pointwise weak fibre
+domination on all sorted tuples, is enough for strict improvement of the
+original normalized iid law of planar convex position. Positivity of the
+witness open set is proved here, not passed in. No AF or assumed global
+probability comparison in this endpoint. -/
+theorem polygonProb_lt_of_one_fibre {K L : Set Plane} (hK : MeasurableSet K)
+    (hL : MeasurableSet L) (area : volume K=volume L) (h0 : volume L≠0) (hfin : volume L≠⊤)
+    (D : Set ℝ) (x : Fin n→ℝ) (hx : StrictMono x) (hi : ∀i,x i∈interior D)
+    (r₁ w₁ r₂ w₂ : ℝ→ℝ) (hw₁ : ∀i,0<w₁ (x i)) (hw₂ : ∀i,0<w₂ (x i))
+    (hr₁ : ∀i,ContinuousAt r₁ (x i)) (hc₁ : ∀i,ContinuousAt w₁ (x i))
+    (hr₂ : ∀i,ContinuousAt r₂ (x i)) (hc₂ : ∀i,ContinuousAt w₂ (x i))
+    (g₁ : ∀q∈D,∀y,(q,y)∈K ↔ y∈Icc (r₁ q) (r₁ q+w₁ q))
+    (g₂ : ∀q∈D,∀y,(q,y)∈L ↔ y∈Icc (r₂ q) (r₂ q+w₂ q))
+    (hle : ∀u : Fin n→ℝ, StrictMono u → volume (labelledFibre K u)≤volume (labelledFibre L u))
+    (hlt : volume.real (labelledFibre K x)<volume.real (labelledFibre L x)) : polygonProb n K<polygonProb n L := by
+  have H := (continuousAt_actual_fibre K D x hx hi r₁ w₁ hw₁ hr₁ hc₁ g₁).tendsto.eventually_lt
+    (continuousAt_actual_fibre L D x hx hi r₂ w₂ hw₂ hr₂ hc₂ g₂).tendsto hlt
+  have dl : ∀ᶠ u in 𝓝 x, ∀i,u i∈interior D := eventually_all.mpr fun i =>
+    (continuous_apply i).continuousAt.tendsto (isOpen_interior.mem_nhds (hi i))
+  apply actual_strict_of_ordered_gap hK hL area h0 hfin hle (ne_of_gt ?_)
+  apply Measure.measure_pos_of_mem_nhds volume (x:=x)
+  filter_upwards [H,dl,locally_sorted x hx] with u h du mu
+  exact ⟨mu,(ENNReal.toReal_lt_toReal (finite_graph_fibre K u r₁ w₁ (fun i=>g₁ _ (interior_subset (du i))))
+    (finite_graph_fibre L u r₂ w₂ (fun i=>g₂ _ (interior_subset (du i))))).mp h⟩
+
+/-- Product of independent *normalized Lebesgue* vertical sections, not a
+uniform-measure notation standing for an unspecified conditional kernel. -/
+noncomputable def ordinateLaw (x : Fin n→ℝ) (lo w : ℝ→ℝ) : Measure (Fin n→ℝ) :=
+  Measure.pi (fun i=>ProbabilityTheory.cond volume (Icc (lo (x i)) (lo (x i)+w (x i))))
+
+theorem ordinateLaw_actual_hull (K : Set Plane) (x : Fin n→ℝ) (hx : StrictMono x) (lo w : ℝ→ℝ)
+    (hw : ∀i,0<w (x i)) (hg : ∀i y,(x i,y)∈K ↔ y∈Icc (lo (x i)) (lo (x i)+w (x i))) :
+    (ordinateLaw x lo w).real {y | ConvexIndependent ℝ (fun i=>(x i,y i))} =
+      orderTypeMass (convexOrderType n) lo w x := by
+  let I := fun i : Fin n => Icc (lo (x i)) (lo (x i)+w (x i))
+  have mass (i) : volume (I i)=ENNReal.ofReal (w (x i)) := by simp [I,Real.volume_Icc]
+  let inst (i : Fin n) : IsProbabilityMeasure (ProbabilityTheory.cond volume (I i)) :=
+    ProbabilityTheory.cond_isProbabilityMeasure_of_finite (by rw [mass]; exact ENNReal.ofReal_ne_zero_iff.mpr (hw i))
+      (by rw [mass]; exact ENNReal.ofReal_ne_top)
+  let C := ∏ i,(ENNReal.ofReal (w (x i)))⁻¹
+  let B := univ.pi I
+  have hmB : MeasurableSet B := MeasurableSet.univ_pi (fun i=>measurableSet_Icc)
+  have e : ordinateLaw x lo w=C • (volume : Measure (Fin n→ℝ)).restrict B := by
+    apply Measure.pi_eq; intro s hs
+    rw [Measure.smul_apply,Measure.restrict_apply (MeasurableSet.univ_pi hs)]
+    change C*(Measure.pi (fun _ : Fin n=>volume)) (univ.pi s ∩ univ.pi I)=_
+    rw [←Set.pi_inter_distrib,Measure.pi_pi]
+    have eq (i : Fin n) : (ProbabilityTheory.cond volume (I i)) (s i) =
+        (ENNReal.ofReal (w (x i)))⁻¹*volume (I i∩s i) := by
+      rw [ProbabilityTheory.cond_apply (show MeasurableSet (I i) from measurableSet_Icc),mass]
+    change C*(∏ i,volume (s i∩I i))=∏i,(ProbabilityTheory.cond volume (I i)) (s i)
+    simp only [eq,Finset.prod_mul_distrib]
+    congr 1; apply Finset.prod_congr rfl; intro i _; rw [inter_comm]
+  have sect : {y : Fin n→ℝ | ConvexIndependent ℝ (fun i=>(x i,y i))} ∩ B=labelledFibre K x := by
+    ext y; change (_ ∧ y∈univ.pi I) ↔ _ ∧ _
+    rw [and_comm]; apply and_congr_left; intro _
+    simp only [Set.mem_pi,mem_univ,true_implies,I]
+    exact forall_congr' fun i=>(hg i (y i)).symm
+  have C' : C.toReal=(∏i, w (x i))⁻¹ := by
+    simp only [C,ENNReal.toReal_prod,ENNReal.toReal_inv,←Finset.prod_inv_distrib]
+    apply Finset.prod_congr rfl; intro i _; rw [ENNReal.toReal_ofReal (hw i).le]
+  rw [measureReal_def,e,Measure.smul_apply,Measure.restrict_apply' hmB,smul_eq_mul,sect,ENNReal.toReal_mul,C']
+  rw [←measureReal_def,←div_eq_inv_mul,normalized_labelledFibre_eq_cube K x hx lo w hw hg]
+
+#print axioms ordinateLaw_actual_hull
+#print axioms polygonProb_lt_of_one_fibre
+#print axioms labelledFibre_eq_widths_cube
+#print axioms continuousAt_normalized_labelledFibre
+end
+end KiwiLean.S0004.IID
+```
+
+### `optional/s0004-ellipse-iid/StrictTransfer.lean`
+
+`SHA-256 db55177395583e148c660cb95fedd63208c2670d9d0ee81850b41d85a783893e`
+
+```lean
+import OrderTypeLaw
+import SteinerIID
+import S0004StrictPhysical
+import Mathlib.Analysis.Convex.Continuous
+
+/-! From the genuine strict clustered conditional comparison to strictly
+larger normalized iid polygon probability, without assuming that one
+exceptional tuple has positive measure. Only the original finite-n
+conditional AF/strict-cluster proofs from the ellipse lane are imported. -/
+namespace KiwiLean.S0004.IID
+open Set MeasureTheory Filter
+open scoped ENNReal BigOperators Topology
+noncomputable section
+
+private def lowerFn (H J : ℝ→ℝ) (t q : ℝ) := t*midChord H J q-halfWidth H J q
+private def widthFn (H J : ℝ→ℝ) (q : ℝ) := H q+J q
+
+private lemma slab_graph {D : Set ℝ} (H J : ℝ→ℝ) (t : ℝ) {q : ℝ} (hq : q∈D) (y : ℝ) :
+    (q,y)∈slab D H J t ↔ y∈Icc (lowerFn H J t q) (lowerFn H J t q+widthFn H J q) := by
+  have eq : lowerFn H J t q+widthFn H J q=t*midChord H J q+halfWidth H J q := by
+    unfold lowerFn widthFn halfWidth; ring
+  rw [eq]; exact and_iff_right hq
+
 /-- A nonzero chord-centre bend at any three interior projection points
 forces a strict comparison of the actual n=k+4 iid convex-position
 probabilities. The proof uses a full-dimensional neighborhood of *ordered*
@@ -1680,7 +1781,6 @@ theorem iid_steiner_strict (k : ℕ) {D : Set ℝ} (hd : Convex ℝ D) (hD : Mea
   let m := k+2
   let w := widthFn H J
   let lo := lowerFn H J
-  let P := convexOrderType (k+4)
   let K := slab D H J
   have iab : Icc a b ⊆ interior D := hd.interior.ordConnected.out ha hb
   have hHD := hH.subset (iab.trans interior_subset) (convex_Icc ..)
@@ -1704,10 +1804,6 @@ theorem iid_steiner_strict (k : ℕ) {D : Set ℝ} (hd : Convex ℝ D) (hD : Mea
       (((hcH _ (inD i)).add (hcJ _ (inD i))).div_const 2)
   have hwc (i) : ContinuousAt w (x i) := (hcH _ (inD i)).add (hcJ _ (inD i))
   have hw (i) : 0<w (x i) := hwidth _ (inD i)
-  have aw (t : ℝ) (v : Fin (k+4)→ℝ) (hv : StrictMono v) (hdv : ∀i,v i∈interior D) :
-      volume.real (labelledFibre (K t) v)=(∏ i,w (v i))*orderTypeMass P (lo t) w v :=
-    labelledFibre_eq_widths_cube _ _ hv _ _ (fun i=>hwidth _ (hdv i))
-      (fun i=>slab_graph H J t (interior_subset (hdv i)))
   have endpoint (t : ℝ) (ht : t∈Icc (-1:ℝ) 1) :
       volume.real (labelledFibre (K t) x)=endpointAverage m z H J t := by
     have Hc : ConcaveOn ℝ (Icc (z 0) (z (m+1))) H := by simpa [ends.1,ends.2] using hHD
@@ -1717,27 +1813,193 @@ theorem iid_steiner_strict (k : ℕ) {D : Set ℝ} (hd : Convex ℝ D) (hD : Mea
     exact integral_nonneg (rectangleAssignment_nonneg ..)
   have ht1 : (1:ℝ)∈Icc (-1:ℝ) 1 := by constructor <;> norm_num
   have ht0 : (0:ℝ)∈Icc (-1:ℝ) 1 := by constructor <;> norm_num
-  have gap : orderTypeMass P (lo 1) w x<orderTypeMass P (lo 0) w x := by
-    have r : volume.real (labelledFibre (K 1) x)<volume.real (labelledFibre (K 0) x) := by
-      rw [endpoint 1 ht1,endpoint 0 ht0]; exact hgap
-    rw [aw 1 x hx inD,aw 0 x hx inD] at r
-    exact (mul_lt_mul_iff_right₀ (Finset.prod_pos fun i _=>hw i)).mp r
-  have loc := (continuousAt_orderTypeMass P (lo 1) w x hx hw (hcontlo 1) hwc).tendsto.eventually_lt
-    (continuousAt_orderTypeMass P (lo 0) w x hx hw (hcontlo 0) hwc).tendsto gap
-  have interiorLoc : ∀ᶠ v in 𝓝 x, ∀i,v i∈interior D := eventually_all.mpr fun i =>
-    (continuous_apply i).continuousAt.tendsto (isOpen_interior.mem_nhds (inD i))
-  apply actual_strict_of_ordered_gap (slab_measurable hD hHm hJm 1) (slab_measurable hD hHm hJm 0)
-    (slab_area_eq D hD H J hHm hJm 1) h0 hfin
-    (labelledFibre_steiner hd hD hHm hJm hH hJ (by change 0<k+2; omega) ht1)
-  apply ne_of_gt
-  apply Measure.measure_pos_of_mem_nhds volume (x:=x)
-  filter_upwards [loc,interiorLoc,locally_sorted x hx] with v hloc hvd hvs
-  refine ⟨hvs,(ENNReal.toReal_lt_toReal (finite_slab_fibre D H J 1 v) (finite_slab_fibre D H J 0 v)).mp ?_⟩
-  change volume.real (labelledFibre (K 1) v)<volume.real (labelledFibre (K 0) v)
-  rw [aw 1 v hvs hvd,aw 0 v hvs hvd]
-  exact mul_lt_mul_of_pos_left hloc (Finset.prod_pos fun i _=>hwidth _ (hvd i))
+  have gap : volume.real (labelledFibre (K 1) x)<volume.real (labelledFibre (K 0) x) := by
+    rw [endpoint 1 ht1,endpoint 0 ht0]; exact hgap
+  exact polygonProb_lt_of_one_fibre (slab_measurable hD hHm hJm 1) (slab_measurable hD hHm hJm 0)
+    (slab_area_eq D hD H J hHm hJm 1) h0 hfin D x hx inD (lo 1) w (lo 0) w hw hw
+    (hcontlo 1) hwc (hcontlo 0) hwc (fun _ hq=>slab_graph H J 1 hq) (fun _ hq=>slab_graph H J 0 hq)
+    (labelledFibre_steiner hd hD hHm hJm hH hJ (by change 0<k+2; omega) ht1) gap
 
 #print axioms iid_steiner_strict
 end
 end KiwiLean.S0004.IID
+```
+
+## Optional independent regression (not a kernel proof)
+
+`audit_iid_bridge.py`, SHA-256 `8d44ed7047fd699ca5196dfcb2a771545f11716d85985add1db3d2a942282613`. Requires only the Python standard library.
+
+```python
+"""Independent, deterministic finite checks. No Lean claims are inferred from these tests."""
+from fractions import Fraction as Q
+from itertools import combinations, product
+from random import Random
+import json
+from math import sqrt
+
+
+def turn(x,y,i,j,k):
+    return (x[k]-x[i])*y[j]-(x[k]-x[j])*y[i]-(x[j]-x[i])*y[k]
+
+
+def true_extreme(x,y):
+    # Andrew's planar convex hull, deleting collinear edge points. Sort the
+    # points afresh; do not use the orientation predicate or chain cells below.
+    P=sorted(zip(x,y))
+    def chain(P):
+        ret=[]
+        for p in P:
+            while len(ret)>=2:
+                a,b=ret[-2:]
+                cross=(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])
+                if cross>0: break
+                ret.pop()
+            ret.append(p)
+        return ret
+    return len(set(chain(P)[:-1]+chain(P[::-1])[:-1]))==len(P)
+
+
+def sides(x,y):
+    return all((all(turn(x,y,i,j,k)>0 for i in range(j) for k in range(j+1,len(x))) or
+                all(turn(x,y,i,j,k)<0 for i in range(j) for k in range(j+1,len(x)))) for j in range(len(x)))
+
+
+def flattened(x,y):
+    # Multiply by positive endpoint separation to use exact integers, even
+    # for a line with non-integral slope and unequal physical endpoint heights.
+    return [(x[-1]-x[0])*h-(x[-1]-u)*y[0]-(u-x[0])*y[-1] for u,h in zip(x,y)]
+
+
+def height_cell(x,z,S):
+    m=len(z)-2
+    for subset,sgn in ((S,1),(set(range(m))-set(S),-1)):
+        inds=[0]+[j+1 for j in sorted(subset)]+[m+1]
+        if any(sgn*z[j]<0 for j in inds): return False
+        if any(sgn*turn(x,z,*inds[j:j+3])<0 for j in range(len(inds)-2)): return False
+    return True
+
+
+def gp(x,y): return all(turn(x,y,*I)!=0 for I in combinations(range(len(x)),3))
+
+def check(x,y,exhaustive):
+    z=flattened(x,y); alltrip=list(combinations(range(len(x)),3))
+    assert all(turn(x,z,*I)==(x[-1]-x[0])*turn(x,y,*I) for I in alltrip)
+    if not gp(x,y): return 0
+    assert true_extreme(x,y)==sides(x,y)==sides(x,z)
+    S={i for i in range(len(x)-2) if z[i+1]>0}
+    assert not any(z[i]==0 for i in range(1,len(x)-1))
+    assert height_cell(x,z,S)==sides(x,y)
+    if exhaustive:
+        A=[set(idx for idx,b in enumerate(bits) if b) for bits in product([0,1],repeat=len(S)+len(set(range(len(x)-2))-S))]
+        assert sum(height_cell(x,z,s) for s in A)==int(sides(x,y))
+    return 1
+
+# Exact rational half-plane clipping for the m=2 ordinate fibre.
+def clip(P,a,b,c):
+    result=[]
+    for i,p in enumerate(P):
+        q=P[(i+1)%len(P)]; h=lambda v:a*v[0]+b*v[1]+c
+        if h(p)>=0: result.append(p)
+        if h(p)*h(q)<0:
+            t=h(p)/(h(p)-h(q)); result.append(tuple(p[l]+t*(q[l]-p[l]) for l in (0,1)))
+    return result
+
+def area(P):
+    return abs(sum((u[0]*P[(i+1)%len(P)][1]-u[1]*P[(i+1)%len(P)][0] for i,u in enumerate(P)),Q(0)))/2
+
+def box(l,r,d,u): return [(Q(l),Q(d)),(Q(r),Q(d)),(Q(r),Q(u)),(Q(l),Q(u))]
+
+def clipped(x,P,I,sgn):
+    coeff=lambda b,c:sgn*turn(x,[0,b,c,0],*I)
+    return clip(P,coeff(1,0),coeff(0,1),Q(0))
+
+def cell_area(x,a,b):
+    P=box(0,a,0,b)
+    for I in [(0,1,2),(1,2,3)]: P=clipped(x,P,I,1)
+    return area(P)
+
+def test_fibre(x,U,V):
+    # Independently integrate the true hull sign test: classify the two middle
+    # vertices above/below every bracketing chord, INCLUDING opposite chain,
+    # before clipping. Unlike the selected-chain product this sees all triples.
+    true=Q(0)
+    for d,e in product([-1,1],repeat=2):
+        P=box(-V[0],U[0],-V[1],U[1]);
+        for I,sgn in [((0,1,2),d),((0,1,3),d),((0,2,3),e),((1,2,3),e)]: P=clipped(x,P,I,sgn)
+        true+=area(P)
+    split=cell_area(x,*U)+cell_area(x,*V)+U[0]*V[1]+V[0]*U[1]
+    assert true==split,(x,U,V,true,split)
+    return true
+
+def determinant(M):
+    sign=Q(1)
+    for i in range(len(M)):
+        k=next((k for k in range(i,len(M)) if M[k][i]),None)
+        if k is None: return Q(0)
+        if k!=i: M[i],M[k]=M[k],M[i]; sign=-sign
+        pivot=M[i][i];sign*=pivot
+        for k in range(i+1,len(M)):
+            rate=M[k][i]/pivot
+            for j in range(i,len(M)): M[k][j]-=rate*M[i][j]
+    return sign
+
+def moving_jacobian(x):
+    delta=x[-1]-x[0]
+    return determinant([[Q(x[-1]-q,delta),Q(q-x[0],delta)]+[Q(r==col+1) for col in range(len(x)-2)] for r,q in enumerate(x)])
+
+def run():
+    rng=Random(20261223); G={}; ties=0
+    for n in range(3,10):
+        good=0
+        for trial in range(3500):
+            x=sorted(rng.sample(range(-24,25),n)); y=[rng.randint(-23,23) for _ in x]
+            z=check(x,y,trial<150 or n<=4); good+=z; ties+=1-z
+        G[n]=good
+    # Degenerate ordinate with both endpoints on baseline: two assignments tie
+    # and hull falsifies if a middle point is collinear on an edge. a.e. cannot
+    # be promoted to equality of sets without extra assumptions.
+    x=[0,1,2]; y=[7,10,13]; z=flattened(x,y)
+    assert not true_extreme(x,y) and height_cell(x,z,set()) and height_cell(x,z,{0})
+    fixtures=[]
+    for z in [([0,1,2,3],(1,1),(1,1)),([0,2,5,11],(2,3),(4,1)),([2,5,6,13],(3,2),(1,4))]:
+        fixtures.append(str(test_fibre(*z)))
+    assert fixtures[0]=='3'
+    for _ in range(1000):
+        x=sorted(rng.sample(range(-11,12),4)); U=tuple(rng.randrange(1,8) for _ in range(2)); V=tuple(rng.randrange(1,8) for _ in range(2)); test_fibre(x,U,V)
+    assert check([-2,5],[42,-6],True)==1
+    jac=0
+    for n in range(2,11):
+        for _ in range(40):
+            x=sorted(rng.sample(range(-100,101),n)); assert moving_jacobian(x)==(-1)**(n-2);jac+=1
+    print(json.dumps({'seed':20261223,'nondegenerate_two_endpoints_empty_chain':True,'exact_moving_baseline_jacobians':jac,'independent_order_type_and_hull_by_n':G,'random_tied_triples_excluded':ties,'exact_conditional_area_tests':1003,'fixed_unnormalized_areas':fixtures,'conditional_square_fibre_probability':'3/4','degenerate_multiple_assignments_witness':True},indent=2))
+
+if __name__=='__main__': run()
+```
+
+Exact deterministic output:
+
+```json
+{
+  "seed": 20261223,
+  "nondegenerate_two_endpoints_empty_chain": true,
+  "exact_moving_baseline_jacobians": 360,
+  "independent_order_type_and_hull_by_n": {
+    "3": 3494,
+    "4": 3474,
+    "5": 3441,
+    "6": 3375,
+    "7": 3236,
+    "8": 3140,
+    "9": 2931
+  },
+  "random_tied_triples_excluded": 1409,
+  "exact_conditional_area_tests": 1003,
+  "fixed_unnormalized_areas": [
+    "3",
+    "209/12",
+    "5045/336"
+  ],
+  "conditional_square_fibre_probability": "3/4",
+  "degenerate_multiple_assignments_witness": true
+}
 ```
