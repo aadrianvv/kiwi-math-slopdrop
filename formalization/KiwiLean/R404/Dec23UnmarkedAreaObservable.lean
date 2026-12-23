@@ -9,7 +9,7 @@ The area measure and the compact support may both move. -/
 noncomputable section
 namespace KiwiLean.R404.UnmarkedArea
 open Set Filter MeasureTheory Metric TopologicalSpace
-open scoped Topology NNReal ENNReal BigOperators
+open scoped BoundedContinuousFunction Topology NNReal ENNReal BigOperators
 variable {X I : Type*} [MetricSpace X]
 
 def viewRadius (C:NonemptyCompacts X) (x:X):ℝ:=dist C ({x}:NonemptyCompacts X)
@@ -22,14 +22,15 @@ theorem viewRadius_le_iff (C:NonemptyCompacts X) (x:X) {r:ℝ} (hr:0≤r):
   constructor
   · intro h y hy
     have H:=infDist_le_hausdorffDist_of_mem (t:={x}) hy
-      (hausdorffEDist_ne_top_of_nonempty_of_bounded C.nonempty (singleton_nonempty x) C.isCompact.isBounded isBounded_singleton)
+      (hausdorffEDist_ne_top_of_nonempty_of_bounded C.nonempty (singleton_nonempty x) C.isCompact.isBounded Bornology.isBounded_singleton)
     simpa only [infDist_singleton] using H.trans h
   · intro h
     apply hausdorffDist_le_of_mem_dist hr
     · exact fun y hy=>⟨x,mem_singleton _,h y hy⟩
-    · rintro y (rfl: y=x)
+    · intro y hy
+      have ey:y=x:=hy
       obtain ⟨z,hz⟩:=C.nonempty
-      exact ⟨z,hz,(dist_comm x z) ▸ h z hz⟩
+      exact ⟨z,hz,by rw [ey,dist_comm];exact h z hz⟩
 
 def radialCut (ψ:ℝ→ᵇℝ≥0) (C:NonemptyCompacts X):X→ᵇℝ≥0:=
   ψ.compContinuous ⟨viewRadius C,continuous_const.dist NonemptyCompacts.isometry_singleton.continuous⟩
@@ -42,16 +43,32 @@ theorem lipschitz_radialCut (ψ:ℝ→ᵇℝ≥0) {k:ℝ≥0} (lip:LipschitzWith
   intro x
   exact (lip.dist_le_mul (viewRadius C x) (viewRadius D x)).trans (mul_le_mul_of_nonneg_left (dist_dist_dist_le_left C D _) k.2)
 
+/-- Multiplication by one fixed bounded nonnegative function is Lipschitz
+in the actual sup metric, including on a noncompact observation space. -/
+theorem lipschitz_fixed_mul (φ:X→ᵇℝ≥0):LipschitzWith (nndist φ 0) (fun f:X→ᵇℝ≥0=>φ*f):=by
+  rw [lipschitzWith_iff_dist_le_mul]
+  intro f g
+  apply (BoundedContinuousFunction.dist_le (mul_nonneg dist_nonneg dist_nonneg)).mpr
+  intro x
+  have B:=BoundedContinuousFunction.dist_coe_le_dist (f:=φ) (g:=0) x
+  change |(φ x:ℝ)-0|≤dist φ 0 at B
+  rw [sub_zero,abs_of_nonneg (φ x).2] at B
+  have X:=BoundedContinuousFunction.dist_coe_le_dist (f:=f) (g:=g) x
+  calc dist ((φ*f) x) ((φ*g) x)=(φ x:ℝ)*dist (f x) (g x):=by
+         change |(φ x:ℝ)*(f x:ℝ)-(φ x:ℝ)*(g x:ℝ)|=(φ x:ℝ)*|(f x:ℝ)-(g x:ℝ)|
+         rw [←mul_sub,abs_mul,abs_of_nonneg (φ x).2]
+       _ ≤ _:=mul_le_mul B X dist_nonneg dist_nonneg
+
 variable [MeasurableSpace X] [OpensMeasurableSpace X]
 
 theorem testAgainst_moving {l:Filter I} {μ:I→FiniteMeasure X} {v:FiniteMeasure X}
     (hm:Tendsto μ l (𝓝 v)) {f:I→(X→ᵇℝ≥0)} {g:X→ᵇℝ≥0} (hf:Tendsto f l (𝓝 g)):
     Tendsto (fun i=>(μ i).testAgainstNN (f i)) l (𝓝 (v.testAgainstNN g)):=by
-  apply ((FiniteMeasure.continuous_testAgainstNN_eval g).continuousAt.comp hm).congr_dist
+  apply ((FiniteMeasure.continuous_testAgainstNN_eval g).continuousAt.tendsto.comp hm).congr_dist
   have zero:Tendsto (fun i=>dist g (f i)) l (𝓝 0):=by
     simpa only [dist_self] using (tendsto_const_nhds (x:=g)).dist hf
   apply squeeze_zero (fun _=>dist_nonneg) (fun i=>(μ i).testAgainstNN_lipschitz.dist_le_mul g (f i))
-  simpa only [mul_zero] using ((NNReal.continuous_coe.continuousAt.comp hm.mass).mul zero)
+  simpa only [mul_zero] using ((NNReal.continuous_coe.continuousAt.tendsto.comp hm.mass).mul zero)
 
 /-- Cell weight `φ`, radial visibility window `ψ`, and the finite
 cluster's total-area weight `θ`. This functional of the *unlabelled*
@@ -68,7 +85,7 @@ theorem continuous_softOccupation (φ:X→ᵇℝ≥0) (ψ:ℝ→ᵇℝ≥0) {k:�
   intro s
   apply (hθ.continuousAt.comp (FiniteMeasure.continuous_mass.continuousAt.comp continuous_snd.continuousAt)).mul
   exact testAgainst_moving continuous_snd.continuousAt
-    (tendsto_const_nhds.mul ((lipschitz_radialCut ψ hψ).continuous.continuousAt.comp continuous_fst.continuousAt))
+    ((lipschitz_fixed_mul φ).continuous.continuousAt.comp ((lipschitz_radialCut ψ hψ).continuous.continuousAt.comp continuous_fst.continuousAt))
 
 /-- The order chosen to match finitely many macroscopic clusters plays
 no role: the observable sums the separate moving cluster occupations. -/
@@ -77,7 +94,7 @@ theorem finite_softOccupation_tendsto {J:Type*} (A:Finset J) (φ:X→ᵇℝ≥0)
     {s:I→J→NonemptyCompacts X×FiniteMeasure X} {v:J→NonemptyCompacts X×FiniteMeasure X}
     (h:∀j∈A,Tendsto (fun i=>s i j) l (𝓝 (v j))):
     Tendsto (fun i=>∑j∈A,softOccupation φ ψ θ (s i j)) l (𝓝 (∑j∈A,softOccupation φ ψ θ (v j))):=
-  tendsto_finsetSum _ (fun j hj=>(continuous_softOccupation φ ψ hψ hθ).continuousAt.comp (h j hj))
+  tendsto_finsetSum _ (fun j hj=>(continuous_softOccupation φ ψ hψ hθ).continuousAt.tendsto.comp (h j hj))
 
 /-- The selected statistic is a continuous projection of the *ordinary*
 joint law of finitely many matched cluster supports and area measures.

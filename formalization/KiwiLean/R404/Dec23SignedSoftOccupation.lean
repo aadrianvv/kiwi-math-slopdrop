@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23FixedCellArmGate
 import KiwiLean.R404.Dec23SignedComponentCount
 import KiwiLean.R404.Dec23SoftHausdorffArea
 import KiwiLean.R404.Dec23CamiaCountingMeasure
@@ -30,18 +31,19 @@ theorem finite_nearCollar_full {R e:ℝ}(ep:0<e){C:Finset Site}(c:C.Nonempty){z:
   · simpa only [dist_self] using ep.le
 
 /-- Absolute error for *any* possibly label-dependent finite component, simultaneously. The old measure contains only critical sites in clusters of diameter ≥r and the cutoff never inspects the areas of new components. -/
-theorem signed_soft_occupation_sandwich (W:Finset Site)(frame:Set Site)(p:Icc (0:ℝ) 1)(v:ArmLabels)(x:Site)
+theorem signed_gate_soft_occupation (W:Finset Site)(frame:Set Site)(p:Icc (0:ℝ) 1)(v:ArmLabels)(x:Site)
     {s t:ℕ}{r R e:ℝ}(sp:0<s)(st:s≤t)(room:4*(t:ℝ)<r)
     (buf:∀z∈W,cellBuffer frame z r)(large:pieceSpans (thresholdBoard frame p v) x (2*r))
     (C:Finset Site)(c:C.Nonempty)(exactC:(C:Set Site)=sitePiece (thresholdBoard frame p v) x)
+    (G:Site→Prop)(gate:∀z∈W,(v∈siteArmFlag critical r z→G z) ∧ (G z→v∈siteArmFlag critical (r/2) z))
     (rp:0<R)(ep:0<e)(buffer:2*e*R≤((s-1:ℕ):ℝ)):
     |((W.filter (fun z=>z∈C)).card:ℝ)-
-      ((areaClusterMeasure R 1 (occupiedOldSites W frame v r)).testAgainstNN
+      ((areaClusterMeasure R 1 (W.filter G)).testAgainstNN
         (UnmarkedArea.nearCollar ep (areaFiniteSupport R C c)):ℝ)|≤
       flippedSiteCount W p critical r v+flippedSiteCount W p critical (r/2) v+crowdedSiteCount W p s t v:=by
   let A:=fun z:Site=>z∈C
-  let O:=fun z:Site=>pieceSpans (thresholdBoard frame critical v) z r
-  let B:=fun z:Site=>oldAreaSelector frame p v x z r s
+  let O:=G
+  let B:=fun z:Site=>G z∧meetsAxialCell (thresholdBoard frame p v) x z s
   let u:=fun z:Site=>(UnmarkedArea.nearCollar ep (areaFiniteSupport R C c) (areaPoint R z):ℝ)
   let Y:=fun z:Site=>if O z then u z else 0
   let J:=fun S:Set ArmLabels=>S.indicator (fun _=>(1:ℝ)) v
@@ -53,7 +55,7 @@ theorem signed_soft_occupation_sandwich (W:Finset Site)(frame:Set Site)(p:Icc (0
     let S:=J (shiftedCrowdFlag p s t z)
     change _≤P+Q+S
     have non:0≤P+Q+S:=add_nonneg (add_nonneg (nn _) (nn _)) (nn _)
-    have both:=signed_sector_area_sandwich (z:=z) sp st room (buf z w) large
+    have both:=two_sign_gate_assignment (z:=z) sp st room (buf z w) large (gate z w)
     have U:0≤u z:=NNReal.coe_nonneg _
     have V:u z≤1:=by exact_mod_cast UnmarkedArea.nearCollar_le_one ep (areaFiniteSupport R C c) (areaPoint R z)
     by_cases mem:A z
@@ -83,15 +85,35 @@ theorem signed_soft_occupation_sandwich (W:Finset Site)(frame:Set Site)(p:Icc (0
       · simpa only [Y,if_neg good,abs_zero] using non
   have count:((W.filter (fun z=>z∈C)).card:ℝ)=∑z∈W,if A z then (1:ℝ) else 0:=by
     rw [←Finset.sum_filter];simp [A]
-  have area:((areaClusterMeasure R 1 (occupiedOldSites W frame v r)).testAgainstNN
+  have area:((areaClusterMeasure R 1 (W.filter G)).testAgainstNN
       (UnmarkedArea.nearCollar ep (areaFiniteSupport R C c)):ℝ)=∑z∈W,Y z:=by
     rw [areaClusterMeasure_eval,one_mul,NNReal.coe_sum]
-    simp only [occupiedOldSites,Finset.sum_filter,Y,O,u]
+    simp only [Finset.sum_filter,Y,O,u]
   rw [count,area,←Finset.sum_sub_distrib]
   unfold flippedSiteCount crowdedSiteCount
   rw [←Finset.sum_add_distrib,←Finset.sum_add_distrib]
   exact (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum site)
 
+theorem signed_soft_occupation_sandwich (W:Finset Site)(frame:Set Site)(p:Icc (0:ℝ) 1)(v:ArmLabels)(x:Site)
+    {s t:ℕ}{r R e:ℝ}(sp:0<s)(st:s≤t)(room:4*(t:ℝ)<r)
+    (buf:∀z∈W,cellBuffer frame z r)(large:pieceSpans (thresholdBoard frame p v) x (2*r))
+    (C:Finset Site)(c:C.Nonempty)(exactC:(C:Set Site)=sitePiece (thresholdBoard frame p v) x)
+    (rp:0<R)(ep:0<e)(buffer:2*e*R≤((s-1:ℕ):ℝ)):
+    |((W.filter (fun z=>z∈C)).card:ℝ)-
+      ((areaClusterMeasure R 1 (occupiedOldSites W frame v r)).testAgainstNN
+        (UnmarkedArea.nearCollar ep (areaFiniteSupport R C c)):ℝ)|≤
+      flippedSiteCount W p critical r v+flippedSiteCount W p critical (r/2) v+crowdedSiteCount W p s t v:=by
+  apply signed_gate_soft_occupation W frame p v x sp st room buf large C c exactC (fun z=>pieceSpans (thresholdBoard frame critical v) z r) _ rp ep buffer
+  intro z wz
+  have pos:0<r:=lt_of_le_of_lt (by positivity:0≤4*(t:ℝ)) room
+  constructor
+  · intro flag
+    obtain ⟨y,P,dist⟩:=flag_has_frame_path pos (buf z wz) flag
+    exact ⟨z,Walk.refl P.1,y,P,dist⟩
+  · intro h
+    exact flag_of_spanning_piece (by rwa [show 2*(r/2)=r by ring])
+
+#print axioms signed_gate_soft_occupation
 #print axioms finite_nearCollar_hits
 #print axioms signed_soft_occupation_sandwich
 end KiwiLean.R404.Triangular.RecordCross

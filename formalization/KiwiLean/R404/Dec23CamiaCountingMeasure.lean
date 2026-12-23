@@ -7,7 +7,7 @@ literal lattice spatial average, with the same radius and area normalization. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.RecordCross
 open Set Filter Real Metric MeasureTheory TopologicalSpace
-open scoped ENNReal NNReal Topology Classical BigOperators
+open scoped BoundedContinuousFunction ENNReal NNReal Topology Classical BigOperators
 
 def areaSingleSite (x:ℝ×ℝ) : FiniteMeasure (ℝ×ℝ):=⟨Measure.dirac x,inferInstance⟩
 

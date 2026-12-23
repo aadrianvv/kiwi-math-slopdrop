@@ -41,7 +41,7 @@ theorem range_reslice {a b:unitInterval} (ab:a<b):range (reslice a b)=Icc a b:=b
   · rintro ⟨lo,hi⟩
     have d:0<(b:ℝ)-(a:ℝ):=sub_pos.mpr ab
     let t:unitInterval:=⟨((u:ℝ)-(a:ℝ))/((b:ℝ)-(a:ℝ)),
-      ⟨div_nonneg (sub_nonneg.mpr lo) d.le,(div_le_one d).mpr (sub_le_sub_right hi _)⟩⟩
+      ⟨div_nonneg (sub_nonneg.mpr lo) d.le,(div_le_one d).mpr (sub_le_sub_right (show (u:ℝ)≤(b:ℝ) from hi) _)⟩⟩
     refine ⟨t,Subtype.ext ?_⟩
     change (a:ℝ)*(1-(((u:ℝ)-(a:ℝ))/((b:ℝ)-(a:ℝ))))+(b:ℝ)*(((u:ℝ)-(a:ℝ))/((b:ℝ)-(a:ℝ)))=(u:ℝ)
     field_simp [d.ne'];ring
@@ -49,7 +49,7 @@ theorem range_reslice {a b:unitInterval} (ab:a<b):range (reslice a b)=Icc a b:=b
 variable (X:Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 def AccessibleArcCharts:Prop:=∀(f:C(unitInterval,X)),Injective f→∀y₀ y₁:X,
-  y₀∉range f→y₁∉range f→openSegment ℝ (f 0) y₀⊆(range f)ᶜ→openSegment ℝ (f 1) y₁⊆(range f)ᶜ→
+  y₀∉range f→y₁∉range f→ openSegment ℝ (f 0) y₀⊆(range f)ᶜ→ openSegment ℝ (f 1) y₁⊆(range f)ᶜ→
   ∃h:X≃ₜℝ×ℝ,∀t:unitInterval,h (f t)=(t.val,0)
 
 def InteriorArcCharts:Prop:=∀(g:C(unitInterval,X)),Injective g→∀U V:Set X,

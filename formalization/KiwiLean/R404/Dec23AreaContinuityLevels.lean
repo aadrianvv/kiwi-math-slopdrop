@@ -1,3 +1,4 @@
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 import Mathlib.Analysis.Real.Cardinality
 import Mathlib.Tactic.Linarith
@@ -16,7 +17,7 @@ theorem common_area_continuity_level (μ:Measure Ω) [SFinite μ] (f:ℕ→Ω→
     {a b:ℝ} (ab:a<b):∃ t∈Ioo a b,∀j:ℕ,μ {ω|f j ω=t}=0:=by
   let B:=fun j:ℕ=>{t:ℝ|0<μ {ω|f j ω=t}}
   have count:(⋃j:ℕ,B j).Countable:=Set.countable_iUnion (fun j=>Measure.countable_meas_level_set_pos (me j))
-  have miss:¬Ioo a b⊆⋃j:ℕ,B j:=fun h=>ab.not_ge (Real.Ioo_countable_iff.mp (count.mono h))
+  have miss:¬Ioo a b⊆⋃j:ℕ,B j:=fun h=>ab.not_ge (Cardinal.Real.Ioo_countable_iff.mp (count.mono h))
   obtain ⟨t,ht,good⟩:=Set.not_subset.mp miss
   refine ⟨t,ht,?_⟩
   intro j

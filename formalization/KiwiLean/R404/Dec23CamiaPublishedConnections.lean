@@ -16,7 +16,7 @@ def camiaConnected (j:ℕ) (u:Fin (j+2)→Site):Set Config:=
 theorem camiaConnected_at_origin (j:ℕ) (u:Fin (j+2)→Site) (o:u 0=0):
     camiaConnected j u=jointOrigin u:=by
   ext ω
-  simp only [camiaConnected,jointOrigin,mem_setOf_eq,o,mem_originCluster_iff_walk]
+  simp only [camiaConnected,jointOrigin,mem_ofPred_eq,o,mem_originCluster_iff_walk]
 
 /-- The probability in the numerator involves no prescribed base site: all
 of the freely moving sites belong to one open cluster. Normalization uses

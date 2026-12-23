@@ -76,7 +76,7 @@ theorem real_soft_camia_limit {c:ℝ}(hc:0<c)
     change (K*R s)^armExponent*diskProb (K*R s)*K^(-armExponent)≤_ at H
     rw [Real.mul_rpow Kp.le rp.le] at H
     rw [Real.rpow_neg Kp.le] at H ⊢
-    convert H using 1 <;> field_simp [(Real.rpow_pos_of_pos Kp armExponent).ne']
+    convert H using 1; field_simp [(Real.rpow_pos_of_pos Kp armExponent).ne']
   have price:=(full_real_soft_error rp sz K h).trans radius
   change dist (clippedProbe K h (R s)) A<K⁻¹ at cl
   rw [Real.dist_eq] at cl

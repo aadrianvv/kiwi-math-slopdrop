@@ -5,7 +5,7 @@ import Mathlib.Topology.MetricSpace.ThickenedIndicator
 noncomputable section
 namespace KiwiLean.R404.UnmarkedArea
 open Set Filter MeasureTheory Metric TopologicalSpace
-open scoped NNReal ENNReal Topology
+open scoped BoundedContinuousFunction NNReal ENNReal Topology
 variable {X I : Type*} [MetricSpace X]
 
 def nearCollar {e:ℝ} (ep:0<e) (C:NonemptyCompacts X) : X→ᵇℝ≥0:=
@@ -45,7 +45,7 @@ theorem continuous_old_area_at_new_support {e:ℝ}(ep:0<e)(φ:X→ᵇℝ≥0):
   apply continuous_iff_continuousAt.mpr
   intro q
   exact testAgainst_moving continuous_snd.continuousAt
-    (tendsto_const_nhds.mul ((lipschitz_nearCollar ep).continuous.continuousAt.comp continuous_fst.continuousAt))
+    ((lipschitz_fixed_mul φ).continuous.continuousAt.comp ((lipschitz_nearCollar ep).continuous.continuousAt.comp continuous_fst.continuousAt))
 
 /-- The selected support may be random and correlated with the critical measure; only their ordinary joint law is needed. -/
 theorem soft_old_area_continuous_mapping {Ω:Type*} [TopologicalSpace Ω] [MeasurableSpace Ω] [OpensMeasurableSpace Ω]

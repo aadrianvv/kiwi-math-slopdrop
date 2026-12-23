@@ -1,5 +1,6 @@
+import KiwiLean.R404.Dec23ClockRimOrder
 import KiwiLean.R404.Dec23NolinCharacteristicWindow
-import KiwiLean.R404.Dec23SingleHexDiskClock
+import KiwiLean.R404.Dec23ClockDiskCore
 import KiwiLean.R404.Dec23EuclideanMaxRadius
 /-! Critical lower bound for Nolin's *ordered*, uncolored-endpoint
 four arms out of one hexagon. The cyclic order is not discarded
@@ -9,19 +10,6 @@ open Real Set Filter Relation Function MeasureTheory
 open scoped ENNReal Classical Topology BigOperators
 namespace KiwiLean.R404.Triangular.Nolin
 open KiwiLean.R398.Arm Clock
-
-private def wrap (a b c d:Fin 6) : Fin 4 :=
-  if 4≤a.val then 0 else if 4≤b.val then 1 else if 4≤c.val then 2 else if 4≤d.val then 3 else 0
-
-/- On the physical six directions the rhombus midpoint scan starts
-at south-west; its order differs from the native angular order only
-by cyclic rotation, including when a pair of directions is absent. -/
-set_option maxRecDepth 8192 in
-set_option maxHeartbeats 2000000 in
-private theorem native_order : ∀a b c d:Fin 6,a<b→b<c→c<d→
-    ∀i j:Fin 4,i<j →
-    rimKey 1 (neighbor (![a,b,c,d] (i+wrap a b c d))) <
-    rimKey 1 (neighbor (![a,b,c,d] (j+wrap a b c d))) := by decide
 
 private def turn (k:Fin 4) : Equiv.Perm (Fin 4):=Equiv.addRight k
 
@@ -36,7 +24,7 @@ private theorem near_layer (i:Fin 6):siteRadius (neighbor i)=1 := by fin_cases i
 theorem single_disk_subset_alternating_word {t:ℕ} (ht:2≤t) :
     alternating (diskExit (2*(t:ℝ))) ⊆ relaxedEvent alternatingFour 0 t := by
   rintro ω ⟨A⟩
-  let k:=wrap (A.direction 0) (A.direction 1) (A.direction 2) (A.direction 3)
+  let k:=clockRimWrap (A.direction 0) (A.direction 1) (A.direction 2) (A.direction 3)
   let e:=turn k
   let O:={v:Site|siteRadius v<t}
   have localize (i:Fin 4) :
@@ -62,7 +50,7 @@ theorem single_disk_subset_alternating_word {t:ℕ} (ht:2≤t) :
   have table: A.direction=![A.direction 0,A.direction 1,A.direction 2,A.direction 3] := by ext i;fin_cases i <;>rfl
   have order (i j:Fin 4)(h:i<j):
       rimKey 1 (neighbor (A.direction (e i))) < rimKey 1 (neighbor (A.direction (e j))) := by
-    have T:=native_order _ _ _ _ (A.ordered (show (0:Fin 4)<1 by decide))
+    have T:=native_clock_rim_order _ _ _ _ (A.ordered (show (0:Fin 4)<1 by decide))
       (A.ordered (show (1:Fin 4)<2 by decide)) (A.ordered (show (2:Fin 4)<3 by decide)) i j h
     change rimKey 1 (neighbor (A.direction (i+k))) < rimKey 1 (neighbor (A.direction (j+k)))
     simpa only [k,←table] using T
