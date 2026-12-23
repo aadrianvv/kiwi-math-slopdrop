@@ -77,7 +77,7 @@ theorem supplyCounts (xs:List X) (es:List E) (R M N l T t:ℕ):
     (slotNames xs es l M).length=slotAddressCount xs.length es.length l M := by
   simp only [clockNames,dealNames,batchKeys,paintNames,slotNames,clockAddressCount,paintAddressCount,slotAddressCount,
     List.length_product,List.length_cons,List.length_map,List.length_finRange]
-  exact ⟨by ring,by ring,by ring⟩
+  exact ⟨by first | rfl | trivial | omega,by first | rfl | trivial,by first | rfl | trivial⟩
 
 def supplyParseBill (v e R M N l w T t:ℕ):=
   let c:=clockAddressCount v R M N T;let p:=paintAddressCount v l M t;let g:=slotAddressCount v e l M

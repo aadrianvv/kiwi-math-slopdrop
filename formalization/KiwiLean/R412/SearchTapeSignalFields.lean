@@ -78,7 +78,7 @@ theorem pulseWord_read (T:Tables X I L E N m n) [DecidableEq X] (y:Point m) (e:E
   have H (j):GoodRead (f j) (d j):=goodOp .plus (P j false) (P j true)
   obtain ⟨V,Z⟩:=sumValues_checked f (List.finRange (N+1)) (fun j _=>(H j).1)
   have A:((List.finRange (N+1)).map (fun i=>(f i).1.read))=(List.finRange (N+1)).map d :=
-    List.map_congr_left.mpr (fun j _=>(H j).2)
+    List.map_congr_left (fun j _=>(H j).2)
   rw [A,←List.ofFn_eq_map,List.sum_ofFn] at Z;exact ⟨V.1,Z⟩
 
 def lipschitzWord (l M:ℕ):=bookOp .times (bookOp .plus (textNat l) (bookNat 4)) (textNat M)

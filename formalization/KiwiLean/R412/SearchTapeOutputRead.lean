@@ -18,7 +18,7 @@ def DiskFrame.frame (r:DiskFrame) (h:0<n):Frame (Fin n⊕Fin z) (Fin f) where
   path g:=((walkAt [] r.paths g).1.map DiskName.address).map (unname h)
   fee g u v:=(walkAt default r.prices g).1.atPair (interpretedName u) (interpretedName v)
 def DiskFrame.injection (r:DiskFrame) (h:0<n) (v:Fin v):Fin n⊕Fin z:=
-  unname h (walkAt (false,[]) r.embedding v).1.address
+  unname h (DiskName.address (walkAt (false,[]) r.embedding v).1)
 def DiskFrame.proposal (r:DiskFrame) (h:0<n):Proposal (Fin v):=
   ⟨Fin n⊕Fin z,Fin f,r.injection h,r.frame h⟩
 theorem DiskFrame.Agrees.decoded {r:DiskFrame} {S:Frame (Fin n⊕Fin z) (Fin f)} {D:Diagram (Fin y) (Fin f)}
@@ -31,7 +31,7 @@ theorem DiskFrame.Agrees.decoded {r:DiskFrame} {S:Frame (Fin n⊕Fin z) (Fin f)}
       rw [H.path];simp [List.map_map,Function.comp_def,unname_true]
     have b:(r.frame h).fee=S.fee:=by funext g x y;exact H.fee g x y
     cases S;exact congrArg₂ Frame.mk a b
-  funext i;change unname h (walkAt (false,[]) r.embedding i).1.address=_
+  funext i;change unname h (DiskName.address (walkAt (false,[]) r.embedding i).1)=_
   rw [H.embed,unname_true]
 theorem DiskFrame.Agrees.proposal {r:DiskFrame} {S:Frame (Fin n⊕Fin z) (Fin f)} {D:Diagram (Fin y) (Fin f)}
     {u:Fin y→Fin n⊕Fin z} {m:Fin v→Fin n⊕Fin z} (H:r.Agrees S D u m) (h:0<n):

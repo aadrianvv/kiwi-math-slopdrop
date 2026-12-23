@@ -1,5 +1,6 @@
 import KiwiLean.R412.SearchTapeArray
 import KiwiLean.R412.SearchTapeHomogeneous
+import KiwiLean.R412.SearchTapeRoundDirection
 
 /-! A self-contained deployable frame uses binary, tagged vertex
 addresses and dense binary host-edge/vertex-pair fee rows. No returned
@@ -52,8 +53,8 @@ theorem writePath_fee (p:List (Fin n⊕Fin z)×ℕ) {P K:ℕ} (a:p.1.length≤P)
 def writePlace (g:Fin v→(Fin n⊕Fin z)×ℕ):=printArray v fun i=>
   let x:=g i;let q:=writeName x.1;(q.1,x.2+q.2+3)
 theorem writePlace_read (g:Fin v→(Fin n⊕Fin z)×ℕ) (u:Fin v):
-    (walkAt (false,[]) (writePlace g).1 u).1.address=interpretedName (g u).1:=
-  (congrArg DiskName.address (printArray_read (false,[]) v _ u)).trans (writeName_read _)
+    DiskName.address (walkAt (false,[]) (writePlace g).1 u).1=interpretedName (g u).1:=
+  (congrArg DiskName.address (printArray_read (false,[]) v (fun i=>let r:=g i;let q:=writeName r.1;(q.1,r.2+q.2+3)) u)).trans (writeName_read _)
 theorem writePlace_fee (g:Fin v→(Fin n⊕Fin z)×ℕ) (k:ℕ) (H:∀u,(g u).2≤k):
     (writePlace g).2≤arrayBill v (k+nameBill n z+3):=
   printArray_fee _ _ _ fun i=>Nat.add_le_add_right (Nat.add_le_add (H i) (writeName_fee (g i).1)) 3

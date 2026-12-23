@@ -75,8 +75,8 @@ structure DiskFrame.Agrees (r:DiskFrame) (S:Frame (Fin n⊕Fin z) (Fin f)) (D:Di
   fee:∀g x y,(walkAt default r.prices g).1.atPair (interpretedName x) (interpretedName y)=S.fee g x y
   source:∀a:Fin f,value (walkAt [] r.sources a).1=(D.src a).val
   target:∀a:Fin f,value (walkAt [] r.targets a).1=(D.dst a).val
-  host:∀a:Fin y,(walkAt (false,[]) r.hostMap a).1.address=interpretedName (u a)
-  embed:∀a:Fin v,(walkAt (false,[]) r.embedding a).1.address=interpretedName (m a)
+  host:∀a:Fin y,(DiskName.address (walkAt (false,[]) r.hostMap a).1)=interpretedName (u a)
+  embed:∀a:Fin v,(DiskName.address (walkAt (false,[]) r.embedding a).1)=interpretedName (m a)
 
 theorem diskFrame_reads (path:Fin f→List (Fin n⊕Fin z)×ℕ) (fee:Fin f→(Fin n⊕Fin z)→(Fin n⊕Fin z)→ℕ×ℕ)
     (src dst:Fin f→Fin y×ℕ) (host:Fin y→(Fin n⊕Fin z)×ℕ) (emb:Fin v→(Fin n⊕Fin z)×ℕ):

@@ -43,7 +43,7 @@ def tracedBundle (path:ℕ→List (Fin m)×ℕ) (j:ℕ) :=
 theorem tracedBundle_eq (p:ℕ→List (Fin m)×ℕ) (j:ℕ) :
     (tracedBundle p j).1=(bundle (fun i=>(p i).1) j).flatten := by
   change ((gather p (List.range (j+1))).1).flatten=_
-  rw [gather_rows];rfl
+  exact congrArg List.flatten (gather_rows p (List.range (j+1)))
 
 theorem flatten_budget {α:Type} (l:List (List α)) (c:ℕ) (H:∀v∈l,v.length≤c) :
     l.flatten.length≤l.length*c := by
