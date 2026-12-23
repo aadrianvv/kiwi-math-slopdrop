@@ -329,5 +329,48 @@ theorem D_cons_Icc (a : ℕ) (R : Fin r → ℕ) (k : ℤ) :
 #print axioms KiwiLean.R229.D_cons_high
 #print axioms KiwiLean.R229.D_cons
 #print axioms KiwiLean.R229.D_cons_Icc
+#print axioms KiwiLean.R229.D_nonneg
+
+/-- In dimension zero the rank numbers are those of a point. -/
+theorem p_zero_dim (V : Fin 0 → ℕ) (k : ℤ) : p V k = if k = 0 then 1 else 0 := by
+  rw [p]
+  have hsum : ∀ v : Fin 0 → ℕ, (∑ i, (v i : ℤ)) = 0 := by
+    intro v
+    simp
+  have hbox : (box V).card = 1 := by
+    rw [card_box]
+    simp
+  by_cases hk : k = 0
+  · subst hk
+    have htrue : (box V).filter (fun v => (∑ i, (v i : ℤ)) = (0 : ℤ)) = box V :=
+      Finset.filter_true_of_mem (fun v _ => hsum v)
+    rw [htrue, hbox]
+    simp
+  · have hempty : (box V).filter (fun v => (∑ i, (v i : ℤ)) = k) = ∅ := by
+      rw [Finset.filter_eq_empty_iff]
+      intro v _ hv
+      rw [hsum v] at hv
+      omega
+    rw [hempty]
+    simp [hk]
+
+/-- **Nonnegativity of the truncated drops**, in every dimension. -/
+theorem D_nonneg (r : ℕ) : ∀ (V : Fin r → ℕ) (k : ℤ), 0 ≤ D V k := by
+  induction r with
+  | zero =>
+    intro V k
+    by_cases hk : 2 * k ≥ nint V
+    · have hn := nint_nonneg V
+      rw [D_eq_rdrop hk, rdrop, p_zero_dim, p_zero_dim]
+      by_cases h0 : k = 0
+      · subst h0
+        simp
+      · have h1 : ¬ (k + 1 = 0) := by omega
+        simp [h0, h1]
+    · rw [D_nonpos_below hk]
+  | succ r ih =>
+    intro V k
+    rw [← Fin.cons_self_tail V, D_cons]
+    exact Finset.sum_nonneg (fun m _ => ih (Fin.tail V) _)
 
 end KiwiLean.R229
