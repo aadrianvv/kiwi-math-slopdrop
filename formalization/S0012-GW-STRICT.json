@@ -456,6 +456,20 @@
       "object_sha256": "59c87674d5baf0f6ba7da03e6246debe86797b3ad4aff3a985dbeeb4df0e2ab7",
       "log_sha256": "f86284bdc1f30c4ce8dfaa70dda59cdcd6b90843d904ee0b45f31f9ed963d657",
       "audit": "'KiwiLean.S0012.Schedule.terminalWeight_mass' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/CensoredKernel",
+      "source_sha256": "04df0b9469c325f0a2577c837276cb3823089ff4a6ff45d4d911992655afa04b",
+      "object_sha256": "b470aac93fe78de126645f4ef4ff332e2ae940172a6e36398e3c57628415a72c",
+      "log_sha256": "d99344f445351bd0930e666e5a86b301ac4b8ea70e67cdb3552565c1ac2cc580",
+      "audit": "'KiwiLean.S0012.Schedule.stageKernel_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.Schedule.stageKernel_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/RelativeRate",
+      "source_sha256": "d486ee157d70496d23ede8b275222efeabdead787803fed96a807c36023d1a39",
+      "object_sha256": "565d7ead2af9f076445bbe747c3d26b7b699f2bd74ab5560b838047c0761fc78",
+      "log_sha256": "1a9198128d877e3f50df7125ae5b0586a10e5cde46300c97a24781f0fb2ef327",
+      "audit": "'KiwiLean.S0012.capped_first_moment_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.nearTail_poly' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
