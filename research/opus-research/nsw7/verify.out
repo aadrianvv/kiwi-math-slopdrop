@@ -1,0 +1,19 @@
+A  min Phi/(sum of |terms|) = 9.032521436729189e-08
+B  b=2.1  beta*J = 0.060046395   int Phi dm + boundary = 0.060046395
+B  b=2.5  beta*J = 0.075407307   int Phi dm + boundary = 0.075407307
+B  b=2.9  beta*J = 0.062762251   int Phi dm + boundary = 0.062762251
+C  b=2.02  min normalised integral over 1500 random a: 3.710e-05
+C  b=2.20  min normalised integral over 1500 random a: 5.409e-05
+C  b=2.50  min normalised integral over 1500 random a: 1.546e-04
+C  b=2.90  min normalised integral over 1500 random a: 1.069e-03
+C  b=3.50  min normalised integral over 1500 random a: 3.735e-03
+D  square         b=2.05 s=-20.00  min (q+q'')/q at delta=.45,.25,.05,.001: ['0.3099', '0.3495', '0.3495', '0.3495']
+D  square         b=2.30 s=-3.33  min (q+q'')/q at delta=.45,.25,.05,.001: ['0.1165', '0.3937', '0.4330', '0.4332']
+D  square         b=2.70 s=-1.43  min (q+q'')/q at delta=.45,.25,.05,.001: ['0.0580', '0.3652', '0.5478', '0.5667']
+D  rectangle 1:5  b=2.05 s=-20.00  min (q+q'')/q at delta=.45,.25,.05,.001: ['0.0123', '0.0139', '0.0139', '0.0139']
+D  rectangle 1:5  b=2.30 s=-3.33  min (q+q'')/q at delta=.45,.25,.05,.001: ['0.0046', '0.0157', '0.0173', '0.0173']
+D  rectangle 1:5  b=2.70 s=-1.43  min (q+q'')/q at delta=.45,.25,.05,.001: ['0.0023', '0.0146', '0.0219', '0.0227']
+D  hexagon        b=2.05 s=-20.00  min (q+q'')/q at delta=.45,.25,.05,.001: ['0.0787', '0.0884', '0.0884', '0.0884']
+D  hexagon        b=2.30 s=-3.33  min (q+q'')/q at delta=.45,.25,.05,.001: ['0.0305', '0.0995', '0.1090', '0.1090']
+D  hexagon        b=2.70 s=-1.43  min (q+q'')/q at delta=.45,.25,.05,.001: ['0.0154', '0.0931', '0.1369', '0.1413']
+E  nonconvex gauge, b=2.7: ['-17.2272', '-0.2790', '0.0974', '0.1345']

@@ -1,0 +1,7 @@
+(A) even 2<=k<=1500 with P_k'(sqrt(3/7))=0: [4]
+(B) t=0.3 k=2 finite difference -0.6474870996  formula -0.6474870997
+(B) t=0.3 k=4 finite difference -0.3267859119  formula -0.3267859118
+(B) t=0.65465 k=2 finite difference -0.8872418748  formula -0.8872418766
+(B) t=0.65465 k=4 finite difference 2.157996004e-9  formula -7.32582537e-26
+(C) lam=0.968503937 m=-0.107534285 b+=69.7120882 b-=65.2879118 w=0.919793231 lam^2=0.937999876 kappa=2.61247649  residuals 4.59e-41 -5.74e-42
+(D) max|C'-(l+^2-l-^2)/2| = 4.59e-41 ; max|l-(S x)-l+(x)| = 4.59e-41

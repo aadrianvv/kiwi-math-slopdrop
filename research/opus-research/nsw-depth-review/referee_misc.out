@@ -1,0 +1,10 @@
+A: max kappa on (0,1] 0.36788 (<=1/2), min kappa-a/e 0.0e+00, kappa increasing True
+F: max over -1<s<0 of (1+s)^(-1/s) = 0.367695 < 1/e = 0.367879
+B: max of E h(S)/(Gamma(a) a^-a) over 3000 random log-concave S: 1.00000 (claim <=1)
+C: d=1 a=1.0: min depth at x0 0.4444 >= kappa 0.3679  and ((d+1)/(d+2))^(d+1)=0.4444
+C: d=1 a=0.8: min depth at x0 0.4404 >= kappa 0.3228
+C: d=1 a=0.5: min depth at x0 0.4069 >= kappa 0.2420
+C: d=1 a=0.2: min depth at x0 0.2954 >= kappa 0.1293
+D (Monte Carlo, ESS>=15000, error ~.01): d=3 a=1.0: min depth at x0 over 20 random measures 0.4216 >= kappa 0.3679; ((d+1)/(d+2))^(d+1)=0.4096
+D (Monte Carlo, ESS>=15000, error ~.01): d=3 a=0.5: min depth at x0 over 20 random measures 0.3545 >= kappa 0.2420; 1/(d+1)=.25
+D (Monte Carlo, ESS>=15000, error ~.01): d=3 a=0.2: min depth at x0 over 20 random measures 0.2456 >= kappa 0.1293; 1/(d+1)=.25

@@ -1,0 +1,11 @@
+exact: P_k'(sqrt(3/7)) != 0 for even k <= 800, k != 4; 3-adic valuations as in Prop. 6.2
+mod 9: 1/7, c2, c3, c4 = 4 3 6 4  B = 3
+t=0.3000 k=2 numerical -1.7156518 formula -1.7153096
+t=0.3000 k=4 numerical 1.0158419 formula 1.0163209
+t=0.3000 k=6 numerical -0.5484592 formula -0.5504643
+t=0.6547 k=2 numerical -2.3504691 formula -2.3504630
+t=0.6547 k=4 numerical 0.0000999 formula 0.0000000
+t=0.6547 k=6 numerical 0.5275814 formula 0.5276550
+beta+ = 69.712 deg, beta- = 65.288 deg, lambda = 0.968504, w = 0.919793, lambda^2 = 0.938000, kappa = 2.6125
+identity P h' = lambda c+ + c- : -5.55e-17 ; sin beta- = lambda sin beta+ : 0.00e+00
+convexity of K0: min(u+u'') >= 0.1451

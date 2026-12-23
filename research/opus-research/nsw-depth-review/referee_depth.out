@@ -1,0 +1,7 @@
+triangle uniform: depth at centroid 0.44435 (4/9=0.44444)
+projective image of the triangle, s=-1: depth at x0 0.44439
+bounds: s=-1,d=2: 1/e=0.3679, ((d+1)/(d+2))^(d+1)=0.4219, 1/(d+1)=.3333
+d=2 a=1.0 s=-1.00: min depth at x0 found 0.4219; min over measures of max depth found 0.4445; kappa=0.3679
+d=2 a=0.8 s=-1.25: min depth at x0 found 0.4148; min over measures of max depth found 0.4421; kappa=0.3228
+d=2 a=0.5 s=-2.00: min depth at x0 found 0.3739; min over measures of max depth found 0.4349; kappa=0.2420
+d=2 a=0.2 s=-5.00: min depth at x0 found 0.2591; min over measures of max depth found 0.4113; kappa=0.1293

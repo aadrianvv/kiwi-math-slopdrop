@@ -1,0 +1,10 @@
+convexity of g, d=2 A=1.0 N=1.0 log-range [-2.7,2.0]: max relative violation -3.7e-16 (20000 random triples)
+convexity of g, d=2 A=3.0 N=0.5 log-range [-10.0,1.0]: max relative violation -5.7e-11 (20000 random triples)
+convexity of g, d=3 A=1.0 N=0.7 log-range [-5.2,3.3]: max relative violation -7.5e-11 (20000 random triples)
+convexity of g, d=3 A=2.0 N=0.3 log-range [-16.4,2.8]: max relative violation -1.7e-14 (20000 random triples)
+d=2 A=8 N=50: stages [0.3343 0.3328 0.3328] halfspaces [0.3328 0.3765 0.3845] max 0.3845 vs 1/(d+1)=0.3333; violation of f_j<=F<=f_j+delta b: 3.6e-15
+d=2 A=20 N=400: stages [0.3334 0.3333 0.3333] halfspaces [0.3333 0.3355 0.3356] max 0.3356 vs 1/(d+1)=0.3333; violation of f_j<=F<=f_j+delta b: 7.1e-15
+d=2 A=40 N=4000: stages [0.3333 0.3333 0.3333] halfspaces [0.3333 0.3333 0.3334] max 0.3334 vs 1/(d+1)=0.3333; violation of f_j<=F<=f_j+delta b: 1.4e-14
+d=3 A=10 N=100: stages [0.2499 0.2504 0.2499 0.2499] halfspaces [0.2499 0.3453 0.3438 0.3473] max 0.3473 vs 1/(d+1)=0.2500; violation of f_j<=F<=f_j+delta b: 7.1e-15
+d=3 A=25 N=800: stages [0.25 0.25 0.25 0.25] halfspaces [0.25   0.2569 0.2577 0.258 ] max 0.2580 vs 1/(d+1)=0.2500; violation of f_j<=F<=f_j+delta b: 2.8e-14
+d=3 A=60 N=6000: stages [0.25 0.25 0.25 0.25] halfspaces [0.25   0.25   0.25   0.2501] max 0.2501 vs 1/(d+1)=0.2500; violation of f_j<=F<=f_j+delta b: 5.7e-14

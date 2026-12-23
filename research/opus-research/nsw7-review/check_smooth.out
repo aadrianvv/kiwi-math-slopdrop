@@ -1,0 +1,9 @@
+beta*(7) - dE/dm - Phi = 0
+Phi at kappa=(t/r)^((1+th)/beta) equals the claimed lower bound (so it is the exact minimum over kappa): max dev 4.9e-15
+  hence for beta=1.7 the pointwise minimum is negative, e.g. r=1,t=3: -0.9999
+tilted quartic+quad  b=2.05 d=0.30  (q+q'')/q: masses 2.217141 formula 2.216899 | 2qS 3.25310e-02 >= J 5.47860e-05 ; beta*J 1.12311e-04 intPhi+E 1.12311e-04 ; min Phi 1.7e-15
+tilted quartic+quad  b=2.80 d=0.30  (q+q'')/q: masses 2.380667 formula 2.380446 | 2qS 8.95730e-03 >= J 4.81056e-05 ; beta*J 1.34696e-04 intPhi+E 1.34696e-04 ; min Phi 3.0e-15
+log-cosh slabs       b=2.05 d=0.30  (q+q'')/q: masses 0.055265 formula 0.055250 | 2qS 9.44473e-03 >= J 1.25394e-04 ; beta*J 2.57057e-04 intPhi+E 2.57057e-04 ; min Phi 2.4e-14
+log-cosh slabs       b=2.80 d=0.30  (q+q'')/q: masses 0.078731 formula 0.078711 | 2qS 1.06934e-03 >= J 8.38320e-07 ; beta*J 2.34730e-06 intPhi+E 2.34730e-06 ; min Phi 3.7e-17
+nearly linear        b=2.05 d=0.30  (q+q'')/q: masses 0.142146 formula 0.142099 | 2qS 1.55227e+00 >= J 6.81945e-02 ; beta*J 1.39799e-01 intPhi+E 1.39799e-01 ; min Phi 1.3e-12
+nearly linear        b=2.80 d=0.30  (q+q'')/q: masses 0.149786 formula 0.149738 | 2qS 4.75350e-02 >= J 2.18728e-03 ; beta*J 6.12438e-03 intPhi+E 6.12438e-03 ; min Phi 3.4e-14

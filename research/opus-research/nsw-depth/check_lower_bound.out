@@ -1,0 +1,4 @@
+a=0.2: smallest halfspace mass found 0.2141   bound kappa(a)=0.1293
+a=0.5: smallest halfspace mass found 0.3142   bound kappa(a)=0.2420
+a=0.8: smallest halfspace mass found 0.3513   bound kappa(a)=0.3228
+a=1.0: smallest halfspace mass found 0.3664   bound kappa(a)=0.3679

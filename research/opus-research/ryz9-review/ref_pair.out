@@ -1,0 +1,64 @@
+$ ref_pair.py 4 3 16 0.001 2e-8 40
+block D0=[0.097175,0.099175] mu=-0.30891 length defect 0.0e+00
+blocks 881, uncovered ends 9.4e-08 9.4e-08, max|alpha|=3.482e-09, sup|rho_K-rho_M0|=2.208e-08
+lambda=0.968504 beta+=69.712 beta-=65.288 deg, w=0.919793 lam^2=0.938000 kappa=2.6125; fitted decay exponents of alpha,alpha',alpha'': 2.583 1.597 0.606
+convexity min(q+q'') over the modified arcs at distance > a/60 from the periodic orbits: K 0.3793, M0 0.3826
+per(K n S)-per(M0 n S): mean 1.009888e-10 ; spread (max-min) over 130 random directions 1.475e-17 ; |mean-2 Lambda| 2.9e-19
+control (bump on D0 only, not propagated): spread 5.793e-08
+L = K rotated by sigma/2: max |per(K n S)-per(L n S)| = 9.272e-16 ; sup|rho_K-rho_L| >= 2.208e-08
+   floor of the code: same number for the numerically built M0 (exactly 0 in theory) = 9.177e-16
+
+$ ref_pair.py 4 3 8 0.005 5e-7 40
+block D0=[0.191354,0.201346] mu=-0.30819 length defect 0.0e+00
+blocks 373, uncovered ends 8.2e-08 8.2e-08, max|alpha|=8.685e-08, sup|rho_K-rho_M0|=5.626e-07
+lambda=0.923077 beta+=73.016 beta-=61.984 deg, w=0.811527 lam^2=0.852071 kappa=2.6091; fitted decay exponents of alpha,alpha',alpha'': 2.579 1.596 0.602
+convexity min(q+q'') over the modified arcs at distance > a/60 from the periodic orbits: K 0.3817, M0 0.3821
+per(K n S)-per(M0 n S): mean 5.253885e-09 ; spread (max-min) over 130 random directions 1.041e-17 ; |mean-2 Lambda| 3.3e-20
+control (bump on D0 only, not propagated): spread 1.485e-06
+
+$ ref_pair.py 4 3 8 0.005 5e-5 40
+block D0=[0.191354,0.201346] mu=-0.66836 length defect 2.7e-06
+Traceback (most recent call last):
+  File "/home/user/kiwi-math-slopdrop/research/opus-research/ryz9-review/ref_pair.py", line 120, in <module>
+    P1=build(True);
+  File "/home/user/kiwi-math-slopdrop/research/opus-research/ryz9-review/ref_pair.py", line 81, in build
+    fw=forward(al,K); bw=forward(al[::-1],K)
+  File "/home/user/kiwi-math-slopdrop/research/opus-research/ryz9-review/ref_pair.py", line 69, in forward
+    assert Q.min()>0 and dX1.min()>0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+$ ref_pair.py 2 1 4 0.04 1e-4 48
+block D0=[0.353197,0.432201] mu=-0.31223 length defect 0.0e+00
+blocks 99, uncovered ends 5.9e-08 5.9e-08, max|alpha|=1.838e-05, sup|rho_K-rho_M0|=2.922e-05
+lambda=0.724138 beta+=54.090 beta-=35.910 deg, w=0.634745 lam^2=0.524376 kappa=1.4082; fitted decay exponents of alpha,alpha',alpha'': 1.380 0.396 -0.608
+convexity min(q+q'') over the modified arcs at distance > a/60 from the periodic orbits: K -0.4666, M0 0.6890
+per(K n S)-per(M0 n S): mean 1.354263e-06 ; spread (max-min) over 130 random directions 3.469e-18 ; |mean-2 Lambda| 1.5e-19
+control (bump on D0 only, not propagated): spread 5.012e-05
+
+$ ref_pair.py 2 1 4 0.04 1e-3 48
+block D0=[0.353197,0.432201] mu=-1.14160 length defect 0.0e+00
+blocks 99, uncovered ends 5.8e-08 5.8e-08, max|alpha|=9.174e-04, sup|rho_K-rho_M0|=1.459e-03
+lambda=0.724138 beta+=54.090 beta-=35.910 deg, w=0.634745 lam^2=0.524376 kappa=1.4082; fitted decay exponents of alpha,alpha',alpha'': 1.399 0.381 -0.600
+convexity min(q+q'') over the modified arcs at distance > a/60 from the periodic orbits: K -26.0250, M0 0.6890
+per(K n S)-per(M0 n S): mean 9.374045e-04 ; spread (max-min) over 130 random directions 8.153e-17 ; |mean-2 Lambda| 2.3e-18
+control (bump on D0 only, not propagated): spread 1.225e-03
+
+$ ref_pair.py 2 1 8 0.02 2e-4 48
+block D0=[0.176599,0.216100] mu=-0.37102 length defect 0.0e+00
+blocks 95, uncovered ends 5.6e-08 5.6e-08, max|alpha|=4.356e-05, sup|rho_K-rho_M0|=6.537e-05
+lambda=0.724138 beta+=54.090 beta-=35.910 deg, w=0.634745 lam^2=0.524376 kappa=1.4082; fitted decay exponents of alpha,alpha',alpha'': 1.385 0.399 -0.597
+convexity min(q+q'') over the modified arcs at distance > a/60 from the periodic orbits: K -8.5357, M0 0.6890
+per(K n S)-per(M0 n S): mean 9.760688e-06 ; spread (max-min) over 130 random directions 3.469e-18 ; |mean-2 Lambda| 2.3e-19
+control (bump on D0 only, not propagated): spread 9.206e-05
+L = K rotated by sigma/2: max |per(K n S)-per(L n S)| = 2.776e-17 ; sup|rho_K-rho_L| >= 6.537e-05
+   floor of the code: same number for the numerically built M0 (exactly 0 in theory) = 2.689e-17
+
+
+$ ref_pair.py 4 3 8 0.005 4e-6 40
+block D0=[0.191354,0.201346] mu=-0.36804 length defect 0.0e+00
+blocks 373, uncovered ends 8.2e-08 8.2e-08, max|alpha|=8.621e-07, sup|rho_K-rho_M0|=5.584e-06
+lambda=0.923077 beta+=73.016 beta-=61.984 deg, w=0.811527 lam^2=0.852071 kappa=2.6091; fitted decay exponents of alpha,alpha',alpha'': 2.583 1.597 0.603
+convexity min(q+q'') over the modified arcs at distance > a/60 from the periodic orbits: K -0.1256, M0 0.3821
+per(K n S)-per(M0 n S): mean 3.490297e-07 ; spread (max-min) over 130 random directions 1.214e-17 ; |mean-2 Lambda| 1.0e-18
+control (bump on D0 only, not propagated): spread 1.215e-05
+

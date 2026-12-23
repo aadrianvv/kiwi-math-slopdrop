@@ -1,0 +1,36 @@
+$ python check_pair.py 30
+eps=0.0012 eta=3e-09 D0=[0.096975,0.099375] mu=-2.560902e-01 length defect=0.0e+00
+max |alpha| = 8.096e-09 ; |alpha| near the ends (dist 2e-4): 1.3e-12, 1.4e-12
+   sup|alpha| at distance ~1e-02 from attractor: 5.92e-11
+   sup|alpha| at distance ~3e-03 from attractor: 3.78e-12
+   sup|alpha| at distance ~1e-03 from attractor: 1.56e-12
+   sup|alpha| at distance ~3e-04 from attractor: 1.43e-12
+convexity: min of u+u'' = 0.1001 (must be > 0); same for K0: 0.1001
+sup |rho_K1 - rho_K1rot| = 5.140e-08
+sup over 400 directions |F_K1 - F_K1rot| = 5.340e-10
+oscillation of F_K1 - F_K0 = 7.369e-10 ; oscillation of F_K1 itself = 4.046e-02
+control (no propagation): sup |F - F_rot| = 1.285e-08
+$ python check_pair.py 60
+eps=0.0012 eta=3e-09 D0=[0.096975,0.099375] mu=-2.560902e-01 length defect=0.0e+00
+max |alpha| = 8.096e-09 ; |alpha| near the ends (dist 2e-4): 9.8e-13, 1.0e-12
+   sup|alpha| at distance ~1e-02 from attractor: 6.19e-11
+   sup|alpha| at distance ~3e-03 from attractor: 3.78e-12
+   sup|alpha| at distance ~1e-03 from attractor: 1.16e-12
+   sup|alpha| at distance ~3e-04 from attractor: 1.02e-12
+convexity: min of u+u'' = 0.1001 (must be > 0); same for K0: 0.1001
+sup |rho_K1 - rho_K1rot| = 5.140e-08
+sup over 400 directions |F_K1 - F_K1rot| = 2.419e-11
+oscillation of F_K1 - F_K0 = 4.565e-11 ; oscillation of F_K1 itself = 4.046e-02
+control (no propagation): sup |F - F_rot| = 1.285e-08
+$ python check_pair.py 120
+eps=0.0012 eta=3e-09 D0=[0.096975,0.099375] mu=-2.560902e-01 length defect=0.0e+00
+max |alpha| = 8.096e-09 ; |alpha| near the ends (dist 2e-4): 3.9e-14, 4.7e-14
+   sup|alpha| at distance ~1e-02 from attractor: 6.16e-11
+   sup|alpha| at distance ~3e-03 from attractor: 2.83e-12
+   sup|alpha| at distance ~1e-03 from attractor: 2.02e-13
+   sup|alpha| at distance ~3e-04 from attractor: 5.62e-14
+convexity: min of u+u'' = 0.1001 (must be > 0); same for K0: 0.1001
+sup |rho_K1 - rho_K1rot| = 5.140e-08
+sup over 400 directions |F_K1 - F_K1rot| = 1.718e-12
+oscillation of F_K1 - F_K0 = 3.270e-12 ; oscillation of F_K1 itself = 4.046e-02
+control (no propagation): sup |F - F_rot| = 1.285e-08

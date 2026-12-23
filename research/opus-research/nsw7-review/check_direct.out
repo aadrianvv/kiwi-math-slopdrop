@@ -1,0 +1,85 @@
+sanity half-plane mass (beta=7): mine 0.0154904300 dblquad 0.0154904281
+sanity total mass from 4 directions: ['7.150285549495', '7.150285549495', '7.150285549495', '7.150285549495']
+square       beta=2.05 delta=0.49   min normalised 2nd difference +0.23007 | (q+q'')/q: difference 0.19293 formula(3) 0.19293
+square       beta=2.05 delta=0.2    min normalised 2nd difference +0.35857 | (q+q'')/q: difference 0.49225 formula(3) 0.49225
+square       beta=2.05 delta=0.01   min normalised 2nd difference +0.94582 | (q+q'')/q: difference 0.49225 formula(3) 0.49225
+square       beta=2.30 delta=0.49   min normalised 2nd difference +0.01233 | (q+q'')/q: difference 0.02748 formula(3) 0.02747
+square       beta=2.30 delta=0.2    min normalised 2nd difference +0.41530 | (q+q'')/q: difference 0.57086 formula(3) 0.57085
+square       beta=2.30 delta=0.0001 min normalised 2nd difference +0.51279 | (q+q'')/q: difference 0.58795 formula(3) 0.58795
+square       beta=2.80 delta=0.49   min normalised 2nd difference +0.00453 | (q+q'')/q: difference 0.00848 formula(3) 0.00848
+square       beta=2.80 delta=0.2    min normalised 2nd difference +0.42374 | (q+q'')/q: difference 0.60147 formula(3) 0.60147
+square       beta=2.80 delta=0.0001 min normalised 2nd difference +0.60072 | (q+q'')/q: difference 0.75188 formula(3) 0.75188
+rect 1:50    beta=2.05 delta=0.49   min normalised 2nd difference +0.00007 | (q+q'')/q: difference 0.00005 formula(3) 0.00005
+rect 1:50    beta=2.05 delta=0.2    min normalised 2nd difference +0.00014 | (q+q'')/q: difference 0.00018 formula(3) 0.00018
+rect 1:50    beta=2.05 delta=0.01   min normalised 2nd difference +0.00017 | (q+q'')/q: difference 0.00018 formula(3) 0.00018
+rect 1:50    beta=2.30 delta=0.49   min normalised 2nd difference +0.00001 | (q+q'')/q: difference 0.00001 formula(3) 0.00001
+rect 1:50    beta=2.30 delta=0.2    min normalised 2nd difference +0.00018 | (q+q'')/q: difference 0.00021 formula(3) 0.00021
+rect 1:50    beta=2.30 delta=0.0001 min normalised 2nd difference +0.00093 | (q+q'')/q: difference 0.00022 formula(3) 0.00022
+rect 1:50    beta=2.80 delta=0.49   min normalised 2nd difference +0.00000 | (q+q'')/q: difference 0.00000 formula(3) 0.00000
+rect 1:50    beta=2.80 delta=0.2    min normalised 2nd difference +0.00028 | (q+q'')/q: difference 0.00021 formula(3) 0.00021
+rect 1:50    beta=2.80 delta=0.0001 min normalised 2nd difference +0.00024 | (q+q'')/q: difference 0.00030 formula(3) 0.00030
+cross slabs  beta=2.05 delta=0.49   min normalised 2nd difference +0.00750 | (q+q'')/q: difference 0.00000 formula(3) 0.00000
+cross slabs  beta=2.05 delta=0.2    min normalised 2nd difference +0.37837 | (q+q'')/q: difference 0.49225 formula(3) 0.49225
+cross slabs  beta=2.05 delta=0.01   min normalised 2nd difference +0.36166 | (q+q'')/q: difference 0.49225 formula(3) 0.49225
+cross slabs  beta=2.30 delta=0.49   min normalised 2nd difference +0.00055 | (q+q'')/q: difference -0.00000 formula(3) 0.00000
+cross slabs  beta=2.30 delta=0.2    min normalised 2nd difference +0.43385 | (q+q'')/q: difference 0.58795 formula(3) 0.58795
+cross slabs  beta=2.30 delta=0.0001 min normalised 2nd difference +0.46832 | (q+q'')/q: difference 0.58795 formula(3) 0.58795
+cross slabs  beta=2.80 delta=0.49   min normalised 2nd difference -0.00000 | (q+q'')/q: difference 0.00000 formula(3) 0.00000
+cross slabs  beta=2.80 delta=0.2    min normalised 2nd difference +0.60603 | (q+q'')/q: difference 0.75189 formula(3) 0.75189
+cross slabs  beta=2.80 delta=0.0001 min normalised 2nd difference +0.60052 | (q+q'')/q: difference 0.75189 formula(3) 0.75189
+offset hex   beta=2.05 delta=0.49   min normalised 2nd difference +0.00084 | (q+q'')/q: difference 1.40928 formula(3) 1.40923
+offset hex   beta=2.05 delta=0.2    min normalised 2nd difference +0.06567 | (q+q'')/q: difference 1.42082 formula(3) 1.42077
+offset hex   beta=2.05 delta=0.01   min normalised 2nd difference +0.05025 | (q+q'')/q: difference 1.42082 formula(3) 1.42077
+offset hex   beta=2.30 delta=0.49   min normalised 2nd difference +0.00010 | (q+q'')/q: difference 2.66349 formula(3) 2.66345
+offset hex   beta=2.30 delta=0.2    min normalised 2nd difference +0.06573 | (q+q'')/q: difference 1.61500 formula(3) 1.61496
+offset hex   beta=2.30 delta=0.0001 min normalised 2nd difference +0.07360 | (q+q'')/q: difference 1.59462 formula(3) 1.59458
+offset hex   beta=2.80 delta=0.49   min normalised 2nd difference +0.00016 | (q+q'')/q: difference 3.23396 formula(3) 3.23393
+offset hex   beta=2.80 delta=0.2    min normalised 2nd difference +0.08424 | (q+q'')/q: difference 1.98513 formula(3) 1.98508
+offset hex   beta=2.80 delta=0.0001 min normalised 2nd difference +0.08275 | (q+q'')/q: difference 1.79146 formula(3) 1.79142
+flat top     beta=2.05 delta=0.49   min normalised 2nd difference -0.00000 | (q+q'')/q: difference 0.48983 formula(3) 0.48983
+flat top     beta=2.05 delta=0.2    min normalised 2nd difference +0.06720 | (q+q'')/q: difference 2.15828 formula(3) 2.15826
+flat top     beta=2.05 delta=0.01   min normalised 2nd difference +0.05806 | (q+q'')/q: difference 2.15828 formula(3) 2.15826
+flat top     beta=2.30 delta=0.49   min normalised 2nd difference -0.00000 | (q+q'')/q: difference 0.46106 formula(3) 0.46106
+flat top     beta=2.30 delta=0.2    min normalised 2nd difference +0.33586 | (q+q'')/q: difference 1.57318 formula(3) 1.57317
+flat top     beta=2.30 delta=0.0001 min normalised 2nd difference +0.07838 | (q+q'')/q: difference 2.37865 formula(3) 2.37864
+flat top     beta=2.80 delta=0.49   min normalised 2nd difference +0.00000 | (q+q'')/q: difference 0.36498 formula(3) 0.36498
+flat top     beta=2.80 delta=0.2    min normalised 2nd difference +0.76516 | (q+q'')/q: difference 0.61563 formula(3) 0.61563
+flat top     beta=2.80 delta=0.0001 min normalised 2nd difference +0.15253 | (q+q'')/q: difference 2.58830 formula(3) 2.58829
+random0      beta=2.05 delta=0.49   min normalised 2nd difference +0.00861 | (q+q'')/q: difference 0.06877 formula(3) 0.06877
+random0      beta=2.05 delta=0.2    min normalised 2nd difference +0.00356 | (q+q'')/q: difference 0.03507 formula(3) 0.03507
+random0      beta=2.05 delta=0.01   min normalised 2nd difference +0.00356 | (q+q'')/q: difference 0.03507 formula(3) 0.03507
+random0      beta=2.30 delta=0.49   min normalised 2nd difference +0.00184 | (q+q'')/q: difference 0.00551 formula(3) 0.00551
+random0      beta=2.30 delta=0.2    min normalised 2nd difference +0.00746 | (q+q'')/q: difference 0.08423 formula(3) 0.08423
+random0      beta=2.30 delta=0.0001 min normalised 2nd difference +0.00390 | (q+q'')/q: difference 0.04314 formula(3) 0.04314
+random0      beta=2.80 delta=0.49   min normalised 2nd difference +0.00179 | (q+q'')/q: difference 0.00432 formula(3) 0.00432
+random0      beta=2.80 delta=0.2    min normalised 2nd difference +0.06532 | (q+q'')/q: difference 0.26215 formula(3) 0.26215
+random0      beta=2.80 delta=0.0001 min normalised 2nd difference +0.00560 | (q+q'')/q: difference 0.05888 formula(3) 0.05888
+random1      beta=2.05 delta=0.49   min normalised 2nd difference +0.00065 | (q+q'')/q: difference 0.00043 formula(3) 0.00043
+random1      beta=2.05 delta=0.2    min normalised 2nd difference +0.00334 | (q+q'')/q: difference 0.00228 formula(3) 0.00228
+random1      beta=2.05 delta=0.01   min normalised 2nd difference +0.00269 | (q+q'')/q: difference 0.00228 formula(3) 0.00228
+random1      beta=2.30 delta=0.49   min normalised 2nd difference +0.00240 | (q+q'')/q: difference 0.00221 formula(3) 0.00221
+random1      beta=2.30 delta=0.2    min normalised 2nd difference +0.00197 | (q+q'')/q: difference 0.00197 formula(3) 0.00197
+random1      beta=2.30 delta=0.0001 min normalised 2nd difference +0.00268 | (q+q'')/q: difference 0.00237 formula(3) 0.00237
+random1      beta=2.80 delta=0.49   min normalised 2nd difference +0.00308 | (q+q'')/q: difference 0.00524 formula(3) 0.00524
+random1      beta=2.80 delta=0.2    min normalised 2nd difference +0.00185 | (q+q'')/q: difference 0.00173 formula(3) 0.00173
+random1      beta=2.80 delta=0.0001 min normalised 2nd difference +0.00274 | (q+q'')/q: difference 0.00230 formula(3) 0.00230
+random2      beta=2.05 delta=0.49   min normalised 2nd difference +0.00000 | (q+q'')/q: difference 0.94205 formula(3) 0.94205
+random2      beta=2.05 delta=0.2    min normalised 2nd difference +0.02846 | (q+q'')/q: difference 0.13459 formula(3) 0.13459
+random2      beta=2.05 delta=0.01   min normalised 2nd difference +0.02776 | (q+q'')/q: difference 0.13459 formula(3) 0.13459
+random2      beta=2.30 delta=0.49   min normalised 2nd difference +0.00000 | (q+q'')/q: difference 0.51287 formula(3) 0.51288
+random2      beta=2.30 delta=0.2    min normalised 2nd difference +0.06817 | (q+q'')/q: difference 0.18455 formula(3) 0.18455
+random2      beta=2.30 delta=0.0001 min normalised 2nd difference +0.03589 | (q+q'')/q: difference 0.14913 formula(3) 0.14913
+random2      beta=2.80 delta=0.49   min normalised 2nd difference +0.00000 | (q+q'')/q: difference 0.00000 formula(3) 0.00000
+random2      beta=2.80 delta=0.2    min normalised 2nd difference +0.08659 | (q+q'')/q: difference 0.24452 formula(3) 0.24451
+random2      beta=2.80 delta=0.0001 min normalised 2nd difference +0.03979 | (q+q'')/q: difference 0.16335 formula(3) 0.16335
+random3      beta=2.05 delta=0.49   min normalised 2nd difference +0.00222 | (q+q'')/q: difference 0.02611 formula(3) 0.02611
+random3      beta=2.05 delta=0.2    min normalised 2nd difference +0.00077 | (q+q'')/q: difference 0.00928 formula(3) 0.00928
+random3      beta=2.05 delta=0.01   min normalised 2nd difference +0.00089 | (q+q'')/q: difference 0.00928 formula(3) 0.00928
+random3      beta=2.30 delta=0.49   min normalised 2nd difference +0.00980 | (q+q'')/q: difference 0.05247 formula(3) 0.05247
+random3      beta=2.30 delta=0.2    min normalised 2nd difference +0.00119 | (q+q'')/q: difference 0.01419 formula(3) 0.01419
+random3      beta=2.30 delta=0.0001 min normalised 2nd difference +0.00139 | (q+q'')/q: difference 0.01144 formula(3) 0.01144
+random3      beta=2.80 delta=0.49   min normalised 2nd difference +0.00794 | (q+q'')/q: difference 0.02772 formula(3) 0.02772
+random3      beta=2.80 delta=0.2    min normalised 2nd difference +0.00049 | (q+q'')/q: difference 0.00574 formula(3) 0.00574
+random3      beta=2.80 delta=0.0001 min normalised 2nd difference +0.00143 | (q+q'')/q: difference 0.01569 formula(3) 0.01569
+WORST second difference over all symmetric convex cases: -9.479e-12
+CONTROL without central symmetry (triangle, beta=2.5): min second difference -1.8738
