@@ -4,7 +4,7 @@ disjoint arms survive in each unaffected concentric subannulus, no
 matter which forcing value realized the original global event. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.ArmMenger
-open Set MeasureTheory Pivotal RectPivotal GPSLocal
+open Set Function MeasureTheory Pivotal RectPivotal GPSLocal
 open scoped ENNReal Classical BigOperators
 
 def clip_outer_bundle {ι:Type*}{U:ι→Set Site}{c:Site}{r u T:ℕ}(W:ColorArmBundle ι U c r T)

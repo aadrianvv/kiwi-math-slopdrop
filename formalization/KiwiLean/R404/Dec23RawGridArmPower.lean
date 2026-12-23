@@ -26,8 +26,7 @@ theorem raw_power_to_grid {p:Icc (0:ℝ) 1}(H:ℕ→ℕ→Set Config){K e:ℝ}(K
   have K0:=zero_le_one.trans K1
   by_cases eq:i=t
   · subst t
-    simp only [simpleRun,ite_eq_left rfl,probReal_univ,Nat.sub_self,pow_zero,mul_one]
-    exact one_le_mul_of_one_le_of_one_le K1 (Real.one_le_rpow (by norm_num:(1:ℝ)≤2) e0)
+    simpa [simpleRun] using one_le_mul_of_one_le_of_one_le K1 (Real.one_le_rpow (by norm_num:(1:ℝ)≤2) e0)
   rw [simpleRun,ite_eq_right eq]
   let R:=geomGrid a
   let m:=t-i

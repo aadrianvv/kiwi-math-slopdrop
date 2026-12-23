@@ -6,7 +6,7 @@ larger inside cutoff. Only the *positive* site changes for the two
 original, unordered annular tests are charged. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.ArmMenger
-open Set Function MeasureTheory Real Pivotal
+open Set Function MeasureTheory Real Pivotal KiwiLean.R398.Arm
 open scoped ENNReal Classical
 
 structure ShellQuery where
@@ -15,7 +15,7 @@ structure ShellQuery where
   inner:ℕ
   outer:ℕ
   kind:whites=2 ∨ whites=4
-  pos:0<inner
+  pos:0< inner
   ordered:inner≤outer
 
 def ShellQuery.rank (Q:ShellQuery):ℕ:=Q.outer^2+(Q.outer-Q.inner)
@@ -47,24 +47,26 @@ def LowerPhaseBounds (B:ShellQuery)(p:Icc (0:ℝ) 1)(K σ:ℝ):Prop:=
   ∀A:ShellQuery,A.rank<B.rank→∀v:Icc (0:ℝ) 1,(critical:ℝ)≤v→(v:ℝ)≤p→
     (siteLaw v).real A.event≤K*A.weight σ
 
-theorem simultaneous_annular_window {K L σ:ℝ}(kp:0<K)(lp:0<L)
+theorem simultaneous_annular_window {K L σ aperture:ℝ}(kp:0<K)(lp:0<L)(window:0<aperture)
     (base:∀Q:ShellQuery,(siteLaw critical).real Q.event≤(K/2)*Q.weight σ)
-    (bulk:∀Q:ShellQuery,∀u:Icc (0:ℝ) 1,(critical:ℝ)<u→((u:ℝ)-critical)*Q.scale≤1/8→
+    (bulk:∀Q:ShellQuery,K*Q.weight σ<1→∀u:Icc (0:ℝ) 1,(critical:ℝ)<u→((u:ℝ)-critical)*Q.scale≤aperture→
        LowerPhaseBounds Q u K σ →physicalPositiveMass _ (finite_boxAround Q.center Q.outer) Q.event u≤L*Q.scale*Q.weight σ):
     ∃b:ℝ,0<b ∧ ∀Q:ShellQuery,∀p:Icc (0:ℝ) 1,(critical:ℝ)≤p→((p:ℝ)-critical)*Q.scale≤b→
       (siteLaw p).real Q.event≤K*Q.weight σ:=by
-  let b:=min (1/8:ℝ) (K/(2*L))
-  have bp:0<b:=lt_min (by norm_num) (by positivity)
+  let b:=min aperture (K/(2*L))
+  have bp:0<b:=lt_min window (by positivity)
   have bounded (n:ℕ):∀Q:ShellQuery,Q.rank=n→∀p:Icc (0:ℝ) 1,(critical:ℝ)≤p→
        ((p:ℝ)-critical)*Q.scale≤b→(siteLaw p).real Q.event≤K*Q.weight σ:=by
     induction n using Nat.strong_induction_on with
     | h n ih=>
       intro Q rn p cp dose
+      by_cases easy:1≤K*Q.weight σ
+      · exact (show (siteLaw p).real Q.event≤1 from measureReal_le_one).trans easy
       have sc:0≤Q.scale:=Real.rpow_nonneg (Nat.cast_nonneg _) _
       have cap (u:Icc (0:ℝ) 1)(middle:(u:ℝ)∈Ioo (critical:ℝ) (p:ℝ)):
           physicalPositiveMass _ (finite_boxAround Q.center Q.outer) Q.event u≤L*Q.scale*Q.weight σ:=by
         have ud:= (mul_le_mul_of_nonneg_right (sub_le_sub_right middle.2.le _) sc).trans dose
-        apply bulk Q u middle.1 (ud.trans (min_le_left _ _))
+        apply bulk Q (lt_of_not_ge easy) u middle.1 (ud.trans (min_le_left _ _))
         intro A earlier v vc vu
         have Ao:A.outer≤Q.outer:=by by_contra! h;exact (lower_outer_rank Q A h).not_gt earlier
         have sv:A.scale≤Q.scale:=Real.rpow_le_rpow (Nat.cast_nonneg _) (by exact_mod_cast Ao) (by norm_num)
@@ -76,7 +78,7 @@ theorem simultaneous_annular_window {K L σ:ℝ}(kp:0<K)(lp:0<L)
         linarith only [ap]
       have times:=mul_le_mul_of_nonneg_right pay (Q.weight_pos σ).le
       calc _≤(siteLaw critical).real Q.event+((p:ℝ)-critical)*(L*Q.scale*Q.weight σ):=growth
-           _≤(K/2)*Q.weight σ+((p:ℝ)-critical)*(L*Q.scale*Q.weight σ):=add_le_add_right (base Q) _
+           _≤(K/2)*Q.weight σ+((p:ℝ)-critical)*(L*Q.scale*Q.weight σ):=add_le_add_left (base Q) _
            _≤K*Q.weight σ:=by nlinarith only [times]
   exact ⟨b,bp,fun Q=>bounded Q.rank Q rfl⟩
 

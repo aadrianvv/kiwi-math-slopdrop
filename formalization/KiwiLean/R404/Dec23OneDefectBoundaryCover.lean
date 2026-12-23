@@ -51,10 +51,10 @@ theorem flag_subset_edgeCap {c:Site}{T:ℕ}(x:Board c T)(T1:1≤T){a J:ℕ}
       by_cases zero:j=0
       · simp [loEdge,zero]
       rw [loEdge,ite_eq_right zero]
-      apply triple _ _ a3 _ _ 
+      refine triple a (a*2^j-1) a3 ?_ ?_ ?_ 
       · have lb:a*2^1≤a*2^j:=Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide:(0:ℕ)<2) (by omega))
         norm_num at lb;omega
-      · exact (Nat.sub_le _ _).trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) jJ))
+      · exact (Nat.sub_le _ _).trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide:(0:ℕ)<2) jJ))
       · apply disjoint_left.mpr
         rintro _ hy ⟨y,memY,rfl⟩
         have Y:latticeDist x.val y.val≤a*2^j-1:=hy.1
@@ -64,9 +64,9 @@ theorem flag_subset_edgeCap {c:Site}{T:ℕ}(x:Board c T)(T1:1≤T){a J:ℕ}
       by_cases eq:j=J
       · simp [hiEdge,eq]
       rw [hiEdge,ite_eq_right eq]
-      apply triple _ _ _ _ le_rfl
+      refine triple (a*2^(j+1)) (a*2^J) ?_ ?_ le_rfl ?_
       · exact a3.trans (Nat.le_mul_of_pos_right _ (Nat.two_pow_pos _))
-      · exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) (by omega))
+      · exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide:(0:ℕ)<2) (by omega))
       · apply disjoint_left.mpr
         rintro _ hy ⟨y,memY,rfl⟩
         apply hy.2
@@ -74,7 +74,7 @@ theorem flag_subset_edgeCap {c:Site}{T:ℕ}(x:Board c T)(T1:1≤T){a J:ℕ}
         rw [same y memY];omega
     exact Or.inr (mem_iUnion.mpr ⟨j,mem_iUnion.mpr ⟨Finset.mem_range.mpr (by omega),L,H⟩⟩)
   · apply Or.inl
-    apply triple _ _ a3 large le_rfl
+    refine triple a (a*2^J) a3 large le_rfl ?_
     apply disjoint_left.mpr
     rintro _ hy ⟨y,memY,rfl⟩
     apply inZone

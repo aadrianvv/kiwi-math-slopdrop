@@ -45,14 +45,14 @@ theorem compressed_actual_flag {c:Site}{r T k N m:ℕ}(v:Board c T)(R:ℕ→ℕ)
   obtain ⟨B,remain⟩:=mem_iUnion.mp (positive_pivot_scale_inventory v R up r0 room apart flag)
   obtain ⟨hB,evidence⟩:=mem_iUnion.mp remain
   obtain ⟨sub,card⟩:=Finset.mem_filter.mp hB
-  have within:B⊆Finset.Ico 0 N:=by simpa only [Finset.Nat.Ico_zero_eq_range] using Finset.mem_powerset.mp sub
+  have within:B⊆Finset.Ico 0 N:=by simpa only [Nat.Ico_zero_eq_range] using Finset.mem_powerset.mp sub
   have part (a b:ℕ)(ab:a<b)(bt:b≤N)(cl:Disjoint (Finset.Ico a b) B):
       w∈phaseEvent (if (∃ h ∈ B, h < a) then 4 else 2) v.val (R a) (R b-1):=by
     have same:Finset.Icc a (b-1)=Finset.Ico a b:=by
       ext z;simp only [Finset.mem_Icc,Finset.mem_Ico];omega
     have h:=evidence a (b-1) (by omega) (by omega) (same ▸ cl)
     have valid:b-1+1=b:=by omega
-    simpa only [valid] using h
+    simpa only [phaseEvent,mem_ofPred_eq,valid] using h
   apply compressed_of_evidence _ _ m (Nat.zero_le _) within (by omega)
   · intro a b _ ab bt cl none
     by_cases eq:a=b

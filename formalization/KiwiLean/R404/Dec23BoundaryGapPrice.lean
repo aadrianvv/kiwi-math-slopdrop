@@ -5,7 +5,7 @@ namespace KiwiLean.R404.Triangular.ArmMenger
 open Set Function Pivotal RectPivotal GPSLocal MeasureTheory Real
 open scoped Classical ENNReal BigOperators
 
-theorem boundary_sides_independent (p:Icc (0:ℝ) 1)(x:Site){a:ℕ}(a0:0<a)(j J:ℕ):
+theorem boundary_sides_independent (p:Icc (0:ℝ) 1)(x:Site){a:ℕ}(_a0:0<a)(j J:ℕ):
     (siteLaw p).real (loEdge x a j∩hiEdge x a j J)=
       (siteLaw p).real (loEdge x a j)*(siteLaw p).real (hiEdge x a j J):=by
   by_cases zero:j=0
@@ -29,7 +29,8 @@ theorem one_defect_edge_cost (p:Icc (0:ℝ) 1)(x:Site){a:ℕ}(a0:0<a)(J:ℕ){r A
   let μ:=siteLaw p
   let piece(j:ℕ):=loEdge x a j∩hiEdge x a j J
   have one(j:ℕ)(hj:j≤J):μ.real (piece j)≤A*B*r^J:=by
-    rw [piece,boundary_sides_independent p x a0 j J]
+    change (siteLaw p).real (loEdge x a j∩hiEdge x a j J) ≤ _
+    rw [boundary_sides_independent p x a0 j J]
     have M:=mul_le_mul (before j hj) (after j hj) measureReal_nonneg (mul_nonneg A0 (pow_nonneg r0 _))
     apply M.trans_eq
     rw [show A*r^j*(B*r^(J-j))=A*B*(r^j*r^(J-j)) by ring,←pow_add,Nat.add_sub_of_le hj]
@@ -38,7 +39,7 @@ theorem one_defect_edge_cost (p:Icc (0:ℝ) 1)(x:Site){a:ℕ}(a0:0<a)(J:ℕ){r A
   have sum:(∑j∈Finset.range (J+1),μ.real (piece j))≤(J+1:ℕ)*(A*B*r^J):=by
     refine (Finset.sum_le_sum (fun j hj=>one j (by have g:j<J+1:=Finset.mem_range.mp hj;omega))).trans_eq ?_
     simp only [Finset.sum_const,Finset.card_range,nsmul_eq_mul]
-  exact (add_le_add_left sum _).trans_eq (by ring)
+  exact (add_le_add_right sum (A*r^J)).trans_eq (by ring)
 
 theorem absorb_one_transition {r q:ℝ}(r0:0≤r)(margin:r<q)(J:ℕ):
     (J+1:ℕ)*r^J≤q^J/(1-r/q):=by

@@ -41,7 +41,7 @@ theorem compressed_edge_flag {c:Site}{r T k N m:ℕ}(v:Board c T)(R:ℕ→ℕ)
   obtain ⟨inside,Z,count,_,_,hit,miss⟩:=annular_pivot_exact_defects v flag.1 flag.2
   let B:=deadLayers v Z R N
   have within:B⊆Finset.Ico 0 N:=by
-    rw [Finset.Nat.Ico_zero_eq_range]
+    rw [Nat.Ico_zero_eq_range]
     exact Finset.filter_subset _ _
   have small:B.card≤m:=(dead_card v Z up.monotone N).trans (by omega)
   have pay(a b:ℕ)(ab:a≤b)(bt:b≤N)(cl:Disjoint (Finset.Ico a b) B):w∈threeRun v.val R a b:=by
