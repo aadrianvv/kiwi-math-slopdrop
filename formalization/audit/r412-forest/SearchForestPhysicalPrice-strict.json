@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchForestPhysicalPrice",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestPhysicalPrice.lean",
+  "source_sha256": "741f9f9366a2219ffce42cb99008a179e5629766023489e673d29a286a79483f",
+  "object_sha256": "8447f5c485d993a16989207b3b54fca3bd2e7bfa1599b11d96a77692d508cedc",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestPhysicalPrice\t741f9f9366a2219ffce42cb99008a179e5629766023489e673d29a286a79483f\t8447f5c485d993a16989207b3b54fca3bd2e7bfa1599b11d96a77692d508cedc\t2.912",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.binary_bank_ok",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.true_price_digit_pass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.binary_bank_ok' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.true_price_digit_pass' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
