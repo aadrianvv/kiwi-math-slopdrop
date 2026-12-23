@@ -48,7 +48,7 @@ theorem actualFlow_legal_positive (T : Tree) (v : Address) (h : Legal T v) : 0 <
     rw [s.actualFlow_append,s.childLaw_apply _ ((Nat.zero_le i).trans_lt hi.1)]
     exact mul_pos (ih hl) (ENNReal.ofReal_pos.mpr (s.transition_pos (below T v) hi.1))
 
-theorem actualFlow_illegal_zero (T : Tree) (hleaf : ∀ v, 0<T v) (v : Address) (h : ¬Legal T v) :
+theorem actualFlow_illegal_zero (T : Tree) (hleaf : ∀ v, Legal T v → 0<T v) (v : Address) (h : ¬Legal T v) :
     s.actualFlow T (addressCone v)=0 := by
   induction v using List.reverseRecOn with
   | nil => exact False.elim (h trivial)
@@ -56,10 +56,10 @@ theorem actualFlow_illegal_zero (T : Tree) (hleaf : ∀ v, 0<T v) (v : Address) 
     rw [s.actualFlow_append]
     by_cases hL : Legal T v
     · have hnot : ¬ i < (below T v) [] := fun hi => h ((legal_append T v [i]).mpr ⟨hL,hi,trivial⟩)
-      rw [s.childLaw_apply _ (by simpa [below] using hleaf v),s.transition_off _ (Nat.le_of_not_gt hnot),ENNReal.ofReal_zero,mul_zero]
+      rw [s.childLaw_apply _ (by simpa [below] using hleaf v hL),s.transition_off _ (Nat.le_of_not_gt hnot),ENNReal.ofReal_zero,mul_zero]
     · rw [ih hL,zero_mul]
 
-theorem actualFlow_supported (T : Tree) (hleaf : ∀ v, 0<T v) :
+theorem actualFlow_supported (T : Tree) (hleaf : ∀ v, Legal T v → 0<T v) :
     s.actualFlow T (treeBoundary T)ᶜ=0 := by
   have he : (treeBoundary T)ᶜ ⊆ ⋃ v : Address, ⋃ (_ : ¬Legal T v), addressCone v := by
     intro x hx

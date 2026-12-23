@@ -51,7 +51,9 @@ theorem low_innovation (n : ℕ) {K t : ℝ} (hK : 0≤K) (ht : 0<t)
   rw [he]
   have hV := variance_low_le ν hK hI
   rw [hM] at hV
-  gcongr; simpa [mul_assoc] using mul_le_mul_of_nonneg_left hV (pow_nonneg hm.le n)
+  have hx : m^n*variance (lowOffspring K) ν ≤ m^n*K*m := by
+    rw [mul_assoc]; exact mul_le_mul_of_nonneg_left hV (pow_nonneg hm.le n)
+  exact div_le_div_of_nonneg_right (add_le_add_right hx (t^2)) (by positivity)
 
 include hm hν in
 theorem high_innovation (n : ℕ) {K : ℝ} (hK : 0≤K) (hI : Integrable (fun k : ℕ => (k:ℝ)) ν) :
@@ -66,10 +68,13 @@ theorem high_innovation (n : ℕ) {K : ℝ} (hK : 0≤K) (hI : Integrable (fun k
   have hb (T : Tree) : ‖levelObs (center ν g) n T‖ ≤ levelObs g n T + levelObs (fun _=>e) n T := by
     rw [hp]
     apply (norm_sub_le _ _).trans_eq
-    rw [Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg (Finset.sum_nonneg fun v _=> hg _),abs_of_nonneg (Finset.sum_nonneg fun _ _=> he)]
+    have h₁ : 0≤levelObs g n T := Finset.sum_nonneg fun _ _ => hg _
+    have h₂ : 0≤levelObs (fun _=>e) n T := Finset.sum_nonneg fun _ _ => he
+    rw [Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg h₁,abs_of_nonneg h₂]
   have hSI : Integrable (levelObs (center ν g) n) (gw ν) := (hgI.add heI).mono' (measurable_levelObs _ _).aestronglyMeasurable (ae_of_all _ hb)
   apply (integral_mono hSI.norm (hgI.add heI) hb).trans_eq
-  rw [integral_add hgI heI,hgE,heE,integral_const]; simp [e,g]; ring
+  simp only [Pi.add_apply]
+  rw [integral_add hgI heI,hgE,heE,integral_const]; simp only [probReal_univ,one_smul,e,g]; ring
 
 #print axioms low_innovation
 #print axioms high_innovation

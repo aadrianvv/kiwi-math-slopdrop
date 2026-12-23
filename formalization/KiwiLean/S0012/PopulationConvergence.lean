@@ -27,10 +27,15 @@ theorem popLimit_smoothing (ν : Measure ℕ) [IsProbabilityMeasure ν] (m : ℝ
     apply ae_all_iff.mpr; intro v
     exact (below_preserving ν v).quasiMeasurePreserving.tendsto_ae hc
   filter_upwards [hc,allsub] with T ht hs
-  have hsum := tendsto_finset_sum (Finset.range (T [])) (fun i _ => hs [i])
-  have he := ht.comp (tendsto_add_atTop_nat 1)
-  apply tendsto_nhds_unique he
-  simpa only [Function.comp_apply,population_succ] using hsum.div_const m
+  have hsum : Tendsto (fun n : ℕ => ∑ i∈Finset.range (T []), population m n (below T [i])) atTop
+      (𝓝 (∑ i∈Finset.range (T []), popLimit m (below T [i]))) :=
+    tendsto_finsetSum (Finset.range (T [])) (fun i _ => hs [i])
+  have hr : Tendsto (fun n : ℕ => population m (n+1) T) atTop (𝓝 (popLimit m T)) :=
+    ht.comp (tendsto_add_atTop_nat 1)
+  have hc' : Tendsto (fun n : ℕ => population m (n+1) T) atTop
+      (𝓝 ((∑ i∈Finset.range (T []), popLimit m (below T [i]))/m)) :=
+    (hsum.div_const m).congr (fun n => (population_succ m n T).symm)
+  exact tendsto_nhds_unique hr hc'
 
 #print axioms popLimit_smoothing
 end
