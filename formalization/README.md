@@ -820,6 +820,10 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 
 [Finite-sign averaging, spectral-radius infrastructure, and orthonormal Hadamard assembly](S0256-SCOPE.md) prove the complete global two-matrix Hölder inequality in every positive dimension, including the dimension-one convention, and an explicit uniform bounded-set corollary. A general positive-eigenvector Perron criterion computes the sign-real radius for nonnegative matrices. Only instantiation of the formal optimal-exponent sharpness family and its asymptotics remain outside the checked scope. Run `./replays/check-s0256.sh` for the strict seven-module cold replay and axiom audit.
 
+## S0333: downward-chain absorption (partial excursion algebra)
+
+The [rank-excursion module](S0333-SCOPE.md) proves the exact geometric-sum identity and the bound `(ρ^(K-1)-ρ^K)/(1-ρ^K) ≤ ρ^(K-1)` for `0 < ρ < 1`, including `ρ = 1/2`. This is algebra only: the explicit chain, all-cut flow bound, hitting-time estimate, and asymptotic families remain open. Run `./replays/check-s0333.sh` for the strict cold replay and axiom audit.
+
 ## S0125: zero-sum flows in simple 2-designs (partial obstructions)
 
 The [generic flow module](S0125-SCOPE.md) proves that the stated intersection pattern forces integral block values to be divisible by `m`, and forces values to vanish in every abelian group killed by `m`. The affine design construction, prime sequence, and explicit 62-point counterexample remain open. Run `./replays/check-s0125.sh` for the strict cold replay and axiom audit.
