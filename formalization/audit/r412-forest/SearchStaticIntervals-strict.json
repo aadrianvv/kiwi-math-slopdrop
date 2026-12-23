@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticIntervals",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticIntervals.lean",
+  "source_sha256": "f6dd23eacc7e6ec73bbd540ac87c0dcaa2dbf00009064438a5c5705259214940",
+  "object_sha256": "6a1e8cc3189a8c077606d6ef8e89fac43f1762d26c7b97b6fd3f444b949dcc18",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticIntervals\tf6dd23eacc7e6ec73bbd540ac87c0dcaa2dbf00009064438a5c5705259214940\t6a1e8cc3189a8c077606d6ef8e89fac43f1762d26c7b97b6fd3f444b949dcc18\t4.849",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.intervalQ_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.intervalQ_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.intervalQ_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.intervalQ_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
