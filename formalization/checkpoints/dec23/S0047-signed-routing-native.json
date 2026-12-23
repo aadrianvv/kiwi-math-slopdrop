@@ -1,0 +1,141 @@
+{
+  "KiwiLean.S0047.NarrowGateMatching": {
+    "source": "674982fa554165a3e531c410d11011f8db28e3ef3220290eb30bec2763177ec0",
+    "dependencies": {},
+    "object": "5ef50fce3cbb7d11ae4979e5c95f8a08f6040e5f6d2a96346e37ecf9094aee26",
+    "exit": 0,
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "print_axioms": [
+      {
+        "declaration": "KiwiLean.S0047.NarrowGate.stubMatching",
+        "axioms": "propext, Classical.choice, Quot.sound"
+      }
+    ],
+    "raw_native_output": "'KiwiLean.S0047.NarrowGate.stubMatching' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "KiwiLean.S0047.NarrowGateConserve": {
+    "source": "68cb4d26193dfdd402e0e9fddada1f4040d0258a836113937f0710c8e300c952",
+    "dependencies": {
+      "KiwiLean.S0047.NarrowGateMatching": "5ef50fce3cbb7d11ae4979e5c95f8a08f6040e5f6d2a96346e37ecf9094aee26"
+    },
+    "object": "6645f9c9bc71f1b37b8a813073589ee17203d4e8a3616889baa5bf6c61a5b87e",
+    "exit": 0,
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "print_axioms": [
+      {
+        "declaration": "KiwiLean.S0047.NarrowGate.stubConservation",
+        "axioms": "propext, Classical.choice, Quot.sound"
+      }
+    ],
+    "raw_native_output": "'KiwiLean.S0047.NarrowGate.stubConservation' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "KiwiLean.S0047.NarrowNetworkCounts": {
+    "source": "279924f1c1a57442866b954da7d40d8431112113703464561ab8464840585d51",
+    "dependencies": {
+      "KiwiLean.S0047.NarrowGateConserve": "6645f9c9bc71f1b37b8a813073589ee17203d4e8a3616889baa5bf6c61a5b87e"
+    },
+    "object": "b8c387268de06a4f9b42193a4ac9e0e3e88734497018980c9c44487ba4557c01",
+    "extras": {},
+    "exit": 0,
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "print_axioms": [],
+    "raw_native_output": ""
+  },
+  "KiwiLean.S0047.NarrowIntegralFlow": {
+    "source": "20a76d4aa986d30d840384617da56f2fc6b46c0f719881588c0376b5abfff038",
+    "dependencies": {
+      "KiwiLean.S0047.NarrowNetworkCounts": "b8c387268de06a4f9b42193a4ac9e0e3e88734497018980c9c44487ba4557c01"
+    },
+    "object": "fd5bc4f4e4ed8dc5551c4f3b9a6a862ba0f426b4fd40039865bf4f81a1d3d8ba",
+    "extras": {},
+    "exit": 0,
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "print_axioms": [
+      {
+        "declaration": "KiwiLean.S0047.NarrowGate.integral_flow",
+        "axioms": "propext, Classical.choice, Quot.sound"
+      }
+    ],
+    "raw_native_output": "'KiwiLean.S0047.NarrowGate.integral_flow' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "KiwiLean.S0047.NarrowDemandRank": {
+    "source": "fc457555006ba98d4b9a061b369d9745537bef6106630fa9bffe3b8e01df6020",
+    "dependencies": {},
+    "object": "b5b945ac034ca0c8df23aa95903b8cff11cc09a7a346a90310abcca19f761d58",
+    "extras": {},
+    "exit": 0,
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "print_axioms": [
+      {
+        "declaration": "KiwiLean.S0047.NarrowGate.split_subset_demand",
+        "axioms": "propext, Classical.choice, Quot.sound"
+      }
+    ],
+    "raw_native_output": "'KiwiLean.S0047.NarrowGate.split_subset_demand' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "KiwiLean.S0047.NarrowLeadingCapacity": {
+    "source": "779b509c3609735ce675f77d3a4334d29617b1f9d73544706af373df5e55693b",
+    "dependencies": {
+      "KiwiLean.S0047.NarrowDemandRank": "b5b945ac034ca0c8df23aa95903b8cff11cc09a7a346a90310abcca19f761d58"
+    },
+    "object": "a85cd8415ef4e5ef283bb0b611cf28e9e31c67f4e85d726cf50454a8e0967bcc",
+    "extras": {},
+    "exit": 0,
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "print_axioms": [
+      {
+        "declaration": "KiwiLean.S0047.NarrowGate.prefix_closed",
+        "axioms": "propext, Classical.choice, Quot.sound"
+      },
+      {
+        "declaration": "KiwiLean.S0047.NarrowGate.residual_area",
+        "axioms": "propext, Classical.choice, Quot.sound"
+      }
+    ],
+    "raw_native_output": "'KiwiLean.S0047.NarrowGate.prefix_closed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.NarrowGate.residual_area' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "KiwiLean.S0047.NarrowGatedCut": {
+    "source": "bb374be00677224883eac7c74050e23e0ba01a4cf9fa945d61a60210d01fda54",
+    "dependencies": {
+      "KiwiLean.S0047.NarrowIntegralFlow": "fd5bc4f4e4ed8dc5551c4f3b9a6a862ba0f426b4fd40039865bf4f81a1d3d8ba"
+    },
+    "object": "eeb23820abbaff4674358231017e0b855301794831155fbe4a91b30eb793fd59",
+    "extras": {},
+    "exit": 0,
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "print_axioms": [
+      {
+        "declaration": "KiwiLean.S0047.NarrowGate.gate_cuts",
+        "axioms": "propext, Classical.choice, Quot.sound"
+      }
+    ],
+    "raw_native_output": "'KiwiLean.S0047.NarrowGate.gate_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "KiwiLean.S0047.NarrowColumnSlots": {
+    "source": "c5175be7df52defe920dfd11a5937e0c8b295249f77702c44cf8d04c0e8360f8",
+    "dependencies": {},
+    "object": "00fe7c0db09bcfaeba628135a0be445df0aa972fd0c1fd69736c8addf5edc858",
+    "extras": {},
+    "exit": 0,
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "print_axioms": [
+      {
+        "declaration": "KiwiLean.S0047.NarrowGate.genuine_content",
+        "axioms": "propext, Classical.choice, Quot.sound"
+      },
+      {
+        "declaration": "KiwiLean.S0047.NarrowGate.low_height_forces_coincidence",
+        "axioms": "propext, Classical.choice, Quot.sound"
+      }
+    ],
+    "raw_native_output": "'KiwiLean.S0047.NarrowGate.genuine_content' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0047.NarrowGate.low_height_forces_coincidence' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}
