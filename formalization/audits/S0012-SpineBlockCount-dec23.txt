@@ -1,0 +1,5 @@
+Strict exit 0.
+source SHA256 693028a6da56481475655b7e1bbf781a5ab9321c575769c5ce60ffd718fe709a
+object SHA256 7a128b49d20f5e92b3f76e93045d564460db913c9e392e2709da5d52de80a2ca
+'KiwiLean.S0012.blockCount_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.literal_tiltedBlocks_path' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+Strict exit 0.
+source SHA256 f0c9728f8a14f0bcd8ee12c2dd56bc8937782177e25cc0b6340096d4b568e2bf
+object SHA256 6e90afd3bb069762cdc5accabec4f3f8ae523d913c30d2eea1aa202d256e36a8
+'KiwiLean.S0012.offsetCount_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.literal_offset_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.offset_tilt_integral' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 a63d4ffc461e5af4cf7cbe094522c24a0c454ae26a4a9d9ebb566865300c65cb
+object SHA256 7ecea4038dc06e0fe2b121837310ff6ffaf0e3e1bd00083b22710b3904997027
+'KiwiLean.S0012.offsetAvoidMass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
