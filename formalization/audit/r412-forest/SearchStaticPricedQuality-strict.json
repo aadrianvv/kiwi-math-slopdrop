@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticPricedQuality",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticPricedQuality.lean",
+  "source_sha256": "4f1d4feca24f109e27fbf109fd0a250f5c8d380dffaa272fb2ca59749438cad7",
+  "object_sha256": "b72268c6eea73292761f81f8d2a6e636b9c4bdc4ef180eaa643a4bdce9bdd0d5",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticPricedQuality\t4f1d4feca24f109e27fbf109fd0a250f5c8d380dffaa272fb2ca59749438cad7\tb72268c6eea73292761f81f8d2a6e636b9c4bdc4ef180eaa643a4bdce9bdd0d5\t2.819",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.stored_word_budget",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.stored_word_budget' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

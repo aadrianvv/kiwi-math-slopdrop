@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticBareMachine",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticBareMachine.lean",
+  "source_sha256": "5f0c536b5c7ff1d9f22c4445bd54f3c48bfc27769d3fe646f3d4d1e6ddd361bf",
+  "object_sha256": "85bdccd7fe2c4c75e6ddbd978824a47551938c1fa6f1a891bd74190c620801fc",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticBareMachine\t5f0c536b5c7ff1d9f22c4445bd54f3c48bfc27769d3fe646f3d4d1e6ddd361bf\t85bdccd7fe2c4c75e6ddbd978824a47551938c1fa6f1a891bd74190c620801fc\t2.817",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.printBare_original",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.printBare_original' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

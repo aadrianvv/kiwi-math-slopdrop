@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticRecordFeeCore",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticRecordFeeCore.lean",
+  "source_sha256": "a05bf5453778c6d9d3ceb912888e74f994c043c79f44cf62544d8c86b42819b0",
+  "object_sha256": "e759c7243a9cab3258e9229b07ed66bdc154a9f85dacbcb490c38a0a9e2e5a1b",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticRecordFeeCore\ta05bf5453778c6d9d3ceb912888e74f994c043c79f44cf62544d8c86b42819b0\te759c7243a9cab3258e9229b07ed66bdc154a9f85dacbcb490c38a0a9e2e5a1b\t2.612",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.emitted_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.emitted_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
