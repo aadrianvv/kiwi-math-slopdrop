@@ -11,7 +11,7 @@ realization are exactly doubled, not merely bounded in one direction. -/
 namespace KiwiLean.S0002.Arclength
 noncomputable section
 open Real Set
-open scoped ENNReal
+open scoped ENNReal NNReal
 variable {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [PseudoEMetricSpace Y]
 
 def alternating {p : ℝ} (hp : 0<p) (v : ℝ→E) (t : ℝ) : E :=
@@ -48,7 +48,7 @@ theorem alternating_unit {p : ℝ} (hp : 0<p) (v : ℝ→E) (hu : ∀x∈Icc 0 p
     ‖alternating hp v t‖=1 := by
   have m := toIcoMod_mem_Ico' hp t
   rw [alternating,norm_smul,hu _ ⟨m.1,m.2.le⟩,mul_one]
-  simp [Real.norm_eq_abs,abs_zpow]
+  rw [norm_zpow]; norm_num
 
 theorem alternating_lip {p : ℝ} (hp : 0<p) (v : ℝ→E) (hv : v p= -v 0) {K : ℝ≥0}
     (hK : LipschitzOnWith K v (Icc 0 p)) : LipschitzOnWith K (alternating hp v) (Icc 0 (2*p)) := by
