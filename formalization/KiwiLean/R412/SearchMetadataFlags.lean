@@ -53,8 +53,9 @@ theorem pairFlag_fee (as:List A) (bs:List B) (p:A→B→Bool×ℕ) (k c:ℕ) (H:
       (1+as.length*bs.length*(c+k+3+4))+4 := by
   let z:=crossRecords as bs
   have P:=flagCells_fee z.1 (fun a:A×B=>p a.1 a.2) k c (fun a=>H a.1 a.2)
-  rw [show z.1=as ×ˢ bs from crossRecords_val ..,List.length_product] at P
-  exact Nat.add_le_add_right (Nat.add_le_add (Nat.mul_le_mul_right _ (crossRecords_cost ..)) P) 4
+  have L:z.1.length=as.length*bs.length:=by rw [show z.1=as ×ˢ bs from crossRecords_val ..,List.length_product]
+  rw [L] at P
+  exact Nat.add_le_add_right (Nat.add_le_add (Nat.mul_le_mul_right _ (crossRecords_cost as bs)) P) 4
 #print axioms flagList_val
 #print axioms pairFlag_read
 #print axioms pairFlag_fee

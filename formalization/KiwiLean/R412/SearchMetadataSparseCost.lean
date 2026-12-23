@@ -1,4 +1,4 @@
-import KiwiLean.R412.SearchMetadataSparseGuards
+import KiwiLean.R412.SearchMetadataAccessorCore
 /-! Full finite price of the before/tie/pair tests; applies even when the
 test returns false. Host-only loop bounds need no winning-route condition. -/
 set_option autoImplicit false

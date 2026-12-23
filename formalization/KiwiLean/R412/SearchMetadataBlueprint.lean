@@ -1,7 +1,7 @@
 import KiwiLean.R412.SearchMetadataSocketDeck
 import KiwiLean.R412.SearchMetadataPanelForms
 import KiwiLean.R412.SearchMetadataFraction
-import KiwiLean.R412.SearchMetadataTickets
+import KiwiLean.R412.SearchMetadataAccessorCore
 import KiwiLean.R412.SearchRawDeck
 /-! Bind the drawing Blueprint's fields to the *actual* emitted row.
 Missing-table fallbacks are irrelevant by the typed lookup proofs; a source
