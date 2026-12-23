@@ -31,6 +31,9 @@ theorem residue_counts_le_total (D : Set Tree) (n j : ℕ) (T : Tree) (v : Addre
   rw [Finset.sum_comm,sum_block_indices]
   have H := Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono h) (f:=f) (fun _ _ _=>Nat.zero_le _)
   rw [Nat.succ_mul,add_comm (j*n),Finset.sum_range_add] at H
+  have E : (∑ q∈Finset.range (j*n),f (q+n))=(∑ q∈Finset.range (j*n),f (n+q)) := by
+    apply Finset.sum_congr rfl; intro q _; rw [add_comm q n]
+  rw [E]
   exact (Nat.le_add_left _ _).trans H
 
 theorem some_low_residue (D : Set Tree) (n j : ℕ) (hn : 0<n)

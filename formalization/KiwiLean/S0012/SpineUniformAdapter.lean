@@ -43,7 +43,7 @@ theorem limitUniform_supported (m : ℝ) (hm : 0<m) (T : Tree) (hT : GoodPopulat
 
 theorem measurable_childMass (W : Tree→ℝ) (hW : Measurable W) (i : ℕ) :
     Measurable (fun T=>childMass W T i) :=
-  ((hW.comp (measurable_below [i])).max measurable_const).ite (measurableSet_lt measurable_const (measurable_pi_apply [])) measurable_const
+  (measurable_const.max (hW.comp (measurable_below [i]))).ite (measurableSet_lt measurable_const (measurable_pi_apply [])) measurable_const
 
 theorem measurable_childTotal (W : Tree→ℝ) (hW : Measurable W) : Measurable (childTotal W) := by
   have E (T : Tree) : childTotal W T=
@@ -71,7 +71,7 @@ theorem measurable_weightLaw (W : Tree→ℝ) (hW : Measurable W) (i : ℕ) :
 theorem measurable_limitUniform_cone (m : ℝ) (v : Address) :
     Measurable (fun T=>limitUniform m T (addressCone v)) := by
   induction v using List.reverseRecOn with
-  | nil => simpa [limitUniform] using (measurable_const : Measurable (fun _ : Tree=>(1:ℝ≥0∞)))
+  | nil => simp [limitUniform]
   | append_singleton v i ih =>
     have E (T : Tree) : limitUniform m T (addressCone (v++[i])) =
         limitUniform m T (addressCone v)*weightLaw (popLimit m) (below T v) i := by

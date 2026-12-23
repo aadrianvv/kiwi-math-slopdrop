@@ -22,10 +22,10 @@ theorem actual_exponential_defect_avoidance
     ∃ b>0, ∃ d>0, ∀ᵐ T ∂gw ν,∀ᶠ N : ℕ in atTop,
       ∀ k : ℕ,(k:ℝ)≤b*(N:ℝ)→defectAvoidMass w m A N k T≤ENNReal.ofReal (Real.exp (-d*(N:ℝ))) := by
   let Q:=spineLaw ν (fun U=>ENNReal.ofReal (w U))
-  letI : IsProbabilityMeasure Q:=spineLaw_probability ν _ hw.ennreal_ofReal (by
+  let : IsProbabilityMeasure Q:=spineLaw_probability ν _ hw.ennreal_ofReal (by
     rw [←ofReal_integral_eq_lintegral_ofReal hI (ae_of_all _ hWp),hEW,ENNReal.ofReal_one])
   let q:=Q Aᶜ
-  have hq : q<1 := by unfold q; rw [measure_compl hA (measure_ne_top _ _),measure_univ]; exact ENNReal.sub_lt_self (by norm_num) hApos.ne'
+  have hq : q<1 := by unfold q; rw [measure_compl hA (measure_ne_top _ _),measure_univ]; exact ENNReal.sub_lt_self ENNReal.one_ne_top one_ne_zero hApos.ne'
   have hSum' (k : ℕ) : ∀ᵐ T ∂gw ν,generationTestReal T k w=m^k*w T:=hSum.mono fun T h=>by simpa using h [] (legal_nil T) k
   obtain ⟨ρ,hρ,hρ',hCut⟩:=actual_strict_cutoff ν w hw hWp hwp hI hEW m hm hmean hSum' q hq
   let t:=(1-ρ)/2

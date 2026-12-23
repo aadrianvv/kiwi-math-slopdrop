@@ -1,4 +1,5 @@
 import KiwiLean.S0012.SmallWActual
+import KiwiLean.S0012.LevelMass
 import KiwiLean.S0012.GenerationTests
 import KiwiLean.S0012.SpineChargeBundle
 import Mathlib.MeasureTheory.Measure.Continuity
@@ -34,7 +35,9 @@ theorem weightCDF_small_cutoff (w : Tree→ℝ) (hw : Measurable w) (hWp : ∀�
     · intro h
       have H : ∀ n : ℕ, w T≤1/((n:ℝ)+1) := fun n=>mem_iInter.mp h n
       exact ge_of_tendsto' tendsto_one_div_add_atTop_nhds_zero_nat H
-    · intro h; exact mem_iInter.mpr fun n=>h.trans (by positivity)
+    · intro h
+      have h' : w T≤(0:ℝ) := h
+      exact mem_iInter.mpr fun n=>h'.trans (by positivity)
   have hz : gw ν {T : Tree|w T≤0}=0 := by
     simpa [ae_iff,not_lt] using hWp
   have H := tendsto_measure_iInter_atTop (μ:=gw ν) (fun n=>(hA n).nullMeasurableSet) hanti ⟨0,measure_ne_top _ _⟩

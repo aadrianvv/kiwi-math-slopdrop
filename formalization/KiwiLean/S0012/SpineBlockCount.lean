@@ -23,13 +23,15 @@ theorem blockCount_indices (D : Set Tree) (n j : ℕ) (T : Tree) (v : Address) :
   | zero => simp [blockCount]
   | succ j ih =>
     rw [blockCount,ih,Finset.sum_range_succ']
+    rw [add_comm]
+    simp only [zero_add,one_mul]
     congr 1
     apply Finset.sum_congr rfl
     intro l hl
     have e : v.take n ++ (v.drop n).take ((l+1)*n)=v.take ((l+1+1)*n) := by
-      rw [←List.take_add, Nat.add_mul,one_mul]
+      rw [←List.take_add]
       congr 1
-      omega
+      ring
     rw [below_below,e]
 
 theorem tiltedBlocks_nonnegative (w : Tree→ℝ) (hw : ∀ T,0≤w T) (D : Set Tree)
@@ -43,7 +45,9 @@ theorem tiltedBlocks_nonnegative (w : Tree→ℝ) (hw : ∀ T,0≤w T) (D : Set 
     · apply Finset.sum_nonneg
       intro v hv
       apply mul_nonneg (hw _)
-      by_cases h : below T v∈D <;> simp [h,Pi.add_apply,Pi.smul_apply,smul_eq_mul,ih,ht]
+      by_cases h : below T v∈D
+      · simpa [h,Pi.add_apply,Pi.smul_apply,smul_eq_mul] using ih (below T v)
+      · simpa [h,Pi.add_apply,Pi.smul_apply,smul_eq_mul] using mul_nonneg ht (ih (below T v))
     · exact Finset.sum_nonneg fun v _=>hw _
 
 theorem literal_tiltedBlocks_path (w : Tree→ℝ) (hWp : ∀ T,0≤w T) (m : ℝ) (hm : 0<m)
@@ -58,7 +62,9 @@ theorem literal_tiltedBlocks_path (w : Tree→ℝ) (hWp : ∀ T,0≤w T) (m : �
     rw [Nat.succ_mul,add_comm (j*n),sum_level_add_paths]
     change ENNReal.ofReal (spineAverageReal w (D.indicator (tiltedBlocks w D n t j)+t • Dᶜ.indicator (tiltedBlocks w D n t j)) n T)=_
     have hG (U : Tree) : 0≤(D.indicator (tiltedBlocks w D n t j)+t • Dᶜ.indicator (tiltedBlocks w D n t j)) U := by
-      by_cases h : U∈D <;> simp [h,Pi.add_apply,Pi.smul_apply,smul_eq_mul,tiltedBlocks_nonnegative w hWp D n t ht,ht]
+      by_cases h : U∈D
+      · simpa [h,Pi.add_apply,Pi.smul_apply,smul_eq_mul] using tiltedBlocks_nonnegative w hWp D n t ht j U
+      · simpa [h,Pi.add_apply,Pi.smul_apply,smul_eq_mul] using mul_nonneg ht (tiltedBlocks_nonnegative w hWp D n t ht j U)
     rw [spineAverage_ofReal_path w _ m hm hWp hG T n hP (by simpa using hSum [] (legal_nil T))]
     apply Finset.sum_congr rfl
     intro v hv

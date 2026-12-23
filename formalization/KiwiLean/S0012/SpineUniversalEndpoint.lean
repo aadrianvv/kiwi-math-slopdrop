@@ -14,7 +14,6 @@ theorem finite_power_actual_uniform_dimension_drop
     (m ε : ℝ) (hm : 1<m) (hε : 0<ε)
     (hmean : offspringMean ν=ENNReal.ofReal m)
     (hL : ∀ᵐ k ∂ν,1≤k) (hK : offspringPower ν ε≠∞)
-    (ν0 : ν {0}=0) (ν1 : ν.real {1}<1)
     (M : Tree→Measure BoundaryRay) [∀ T,IsProbabilityMeasure (M T)]
     (hMM : ∀ v,Measurable (fun T => M T (addressCone v)))
     (hMS : ∀ᵐ T ∂gw ν,M T (treeBoundary T)ᶜ=0)
@@ -29,6 +28,19 @@ theorem finite_power_actual_uniform_dimension_drop
   have mp : 0<m := zero_lt_one.trans hm
   have hWp : ∀ T,0≤w T := popLimit_nonnegative m mp
   have hlog := power_implies_log_square ν ε hε hK
+  have ν0 : ν {0}=0 := by
+    have H : ∀ᵐ k ∂ν,k∉({0}:Set ℕ) := hL.mono fun k hk=>by simp; omega
+    simpa using ae_iff.mp H
+  have ν1 : ν.real {1}<1 := by
+    refine lt_of_le_of_ne measureReal_le_one ?_
+    intro he
+    have H : ν {1}=1 := by
+      have E := congrArg ENNReal.ofReal he
+      simpa [Measure.real,ENNReal.ofReal_toReal (measure_ne_top ν {1})] using E
+    have Hc : ν ({1}:Set ℕ)ᶜ=0 := by rw [measure_compl (measurableSet_singleton _) (measure_ne_top _ _),H,measure_univ,tsub_self]
+    have hc : ν (Set.Ici 2)=0 := measure_mono_null (fun k hk=>by
+      simp only [Set.mem_compl_iff,Set.mem_singleton_iff]; exact fun e=>by subst k; norm_num at hk) Hc
+    exact offspring_branches ν hm hmean hc
   obtain ⟨hI,hEW,hGood⟩:=normalized_population_law ν hm hmean hL hlog
   let η:=min ε 1
   have hη : 0<η := lt_min hε zero_lt_one

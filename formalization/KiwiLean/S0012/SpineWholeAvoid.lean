@@ -42,7 +42,7 @@ theorem whole_avoid_union (w : Tree→ℝ) (hWp : ∀ T,0≤w T) (m : ℝ) (hm :
       (fun _ _=>bot_le) (Finset.mem_range.mpr hs)
     simpa [h] using J
   have E (s : ℕ) (hs : s∈Finset.range n) :
-      ∑ v∈V,if (offsetCount D n s j T v:ℝ)≤a*(j:ℝ) then mass v else 0 =
+      (∑ v∈V,if (offsetCount D n s j T v:ℝ)≤a*(j:ℝ) then mass v else 0) =
         offsetAvoidMass w m D n s j a T := by
     let k:=s+j*n
     have hk : k≤N := by

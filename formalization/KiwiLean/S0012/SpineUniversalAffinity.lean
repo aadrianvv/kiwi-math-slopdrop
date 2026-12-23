@@ -76,7 +76,7 @@ theorem actual_exponential_affinity
         apply Real.exp_le_exp.mpr
         unfold d₁
         nlinarith [mul_le_mul_of_nonpos_right hk₂ (Real.log_neg hρ hρ').le]
-      · rw [Real.sqrt_eq_rpow,Real.exp_rpow]; congr 1; ring
+      · rw [Real.sqrt_eq_rpow,Real.rpow_def_of_pos (Real.exp_pos _),Real.log_exp]; congr 1; ring
     _ ≤ Real.exp (-(2*c)*(N:ℝ))+Real.exp (-(2*c)*(N:ℝ)) := by
       apply add_le_add <;> apply Real.exp_le_exp.mpr <;> gcongr
     _ ≤ _ := by

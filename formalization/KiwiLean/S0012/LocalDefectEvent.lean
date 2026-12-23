@@ -58,7 +58,8 @@ theorem measurable_localDefectEvent (M U : Tree→Measure BoundaryRay)
     (hm : ∀ v, Measurable (fun T => M T (addressCone v))) (hu : ∀ v,Measurable (fun T=>U T (addressCone v)))
     (i : ℕ) (δ : ℝ) : MeasurableSet (localDefectEvent M U i δ) := by
   apply (measurableSet_lt measurable_const (measurable_pi_apply [])).inter
-  exact measurableSet_le measurable_const (((hm [i]).ennreal_toReal.sub (hu [i]).ennreal_toReal).abs)
+  have H : Measurable (fun T => (M T).real (addressCone [i])-(U T).real (addressCone [i])) := (hm [i]).ennreal_toReal.sub (hu [i]).ennreal_toReal
+  exact measurableSet_le measurable_const (continuous_abs.measurable.comp H)
 
 theorem positive_local_event_of_not_ae (M U : Tree→Measure BoundaryRay) (w : Tree→ℝ≥0∞)
     (hw : Measurable w) (hwp : ∀ᵐ T ∂gw ν,w T≠0)

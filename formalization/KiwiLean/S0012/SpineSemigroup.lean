@@ -69,7 +69,6 @@ theorem spine_real_semigroup (ν : Measure ℕ) [IsProbabilityMeasure ν]
     rfl
   rw [e]
   field_simp [hm.ne',hwpos.ne']
-  <;> ring
 
 #print axioms spine_real_semigroup
 end

@@ -15,7 +15,7 @@ theorem measurable_offsetCount (D : Set Tree) (hD : MeasurableSet D)
     intro l hl
     split <;> simp
   rw [show (fun T=>(offsetCount D n s j T v:ℝ))=(fun T=>∑ l∈Finset.range j,if below T (v.take (s+(l+1)*n))∈D then (0:ℝ) else 1) from funext E]
-  exact Finset.measurable_sum _ fun l _=>measurable_const.ite ((measurable_below _).measurableSet_preimage hD) measurable_const
+  exact Finset.measurable_sum _ fun l _=>measurable_const.ite ((measurable_below _) hD) measurable_const
 
 theorem measurable_offsetAvoidMass (w : Tree→ℝ) (hw : Measurable w)
     (m : ℝ) (D : Set Tree) (hD : MeasurableSet D) (n s j : ℕ) (a : ℝ) :

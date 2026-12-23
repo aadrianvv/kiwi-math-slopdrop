@@ -46,7 +46,10 @@ theorem defect_avoid_bound (w : Tree→ℝ) (m : ℝ) (A : Set Tree) (R a : ℝ)
   change (∑ v∈C,F v)≤(∑ v∈H,F v)+(∑ v∈L,F v)
   calc
     _ ≤ ∑ v∈H∪L,F v := Finset.sum_le_sum_of_subset_of_nonneg sub (fun _ _ _=>bot_le)
-    _ ≤ _ := Finset.sum_union_le _ _ _
+    _ = (∑ v∈H,F v)+(∑ v∈L\H,F v) := by
+      rw [←Finset.union_sdiff_self_eq_union,Finset.sum_union]
+      exact Finset.disjoint_left.mpr (fun x hx hy=>(Finset.mem_sdiff.mp hy).2 hx)
+    _ ≤ _ := add_le_add_left (Finset.sum_le_sum_of_subset_of_nonneg Finset.sdiff_subset (fun _ _ _=>bot_le)) _
 
 #print axioms defect_avoid_bound
 end

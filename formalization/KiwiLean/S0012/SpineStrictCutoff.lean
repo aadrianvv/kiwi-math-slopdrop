@@ -23,12 +23,12 @@ theorem actual_strict_cutoff (w : Tree→ℝ) (hw : Measurable w) (hWp : ∀ T,0
         lpNorm (spineAverageReal w (D.indicator f) n) 2 Q≤ρ*lpNorm f 2 Q := by
   dsimp only
   let Q:=spineLaw ν (fun U=>ENNReal.ofReal (w U))
-  letI : IsProbabilityMeasure Q := spineLaw_probability ν _ hw.ennreal_ofReal (by
+  let : IsProbabilityMeasure Q := spineLaw_probability ν _ hw.ennreal_ofReal (by
     rw [←ofReal_integral_eq_lintegral_ofReal hI (ae_of_all _ hWp),hEW,ENNReal.ofReal_one])
   obtain ⟨K,hK⟩:=large_weight_cutoff Q w q hq
   let H : Set Tree := {T|w T≤(K:ℝ)}
   have hH : MeasurableSet H := measurableSet_le hw measurable_const
-  have hHp : 0<Q H := (zero_le _).trans_lt hK
+  have hHp : 0<Q H := bot_le.trans_lt hK
   let h := (Q.real H)⁻¹ • H.indicator (fun _=>(1:ℝ))
   obtain ⟨hh,hLp,hhmean,hhNorm⟩:=normalized_indicator Q H hH hHp
   let B:=Real.sqrt q.toReal
@@ -64,13 +64,18 @@ theorem actual_strict_cutoff (w : Tree→ℝ) (hw : Measurable w) (hWp : ∀ T,0
   have hzLp : MemLp z 2 Q := hgLp.sub (hLp.const_smul c)
   have hzSupport (T : Tree) (hT : L<w T) : z T=0 := by
     have notD : T∉D := fun ht=>not_lt_of_ge ((hBound T ht).trans (le_max_left _ _)) hT
-    have notH : T∉H := fun ht=>not_lt_of_ge (ht.trans (le_max_right _ _)) hT
+    have notH : T∉H := by
+      intro ht
+      change w T≤(K:ℝ) at ht
+      exact not_lt_of_ge (ht.trans (le_max_right _ _)) hT
     simp [z,g,h,notD,notH]
   have hzmean : ∫ T,z T ∂Q=0 := by
-    change ∫ T,g T-(c • h) T ∂Q=0
-    rw [integral_sub (hgLp.integrable (by norm_num)) ((hLp.const_smul c).integrable (by norm_num)),integral_smul]
+    change ∫ T,g T-c • h T ∂Q=0
+    have hInt : Integrable (fun T=>c • h T) Q := (hLp.const_smul c).integrable (by norm_num)
+    rw [integral_sub (hgLp.integrable (by norm_num)) hInt,integral_smul c h]
     change c-c*(∫ T,h T ∂Q)=0
-    rw [hhmean,mul_one,sub_self]
+    have hm : (∫ T,h T ∂Q)=1 := hhmean
+    rw [hm,mul_one,sub_self]
   have hzDecay := hN z hz hzSupport hzLp hzmean
   have hhContr:=actual_spine_L2_contraction ν w h hw hh m (zero_lt_one.trans hm) n hmean hWp hwp (hSum n) hLp
   have hgContr:=actual_spine_L2_contraction ν w g hw hg m (zero_lt_one.trans hm) n hmean hWp hwp (hSum n) hgLp

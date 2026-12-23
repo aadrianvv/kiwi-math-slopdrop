@@ -63,7 +63,7 @@ theorem literal_tilted_norm (w : Tree→ℝ) (hw : Measurable w) (hWp : ∀ T,0�
     _ ≤ lpNorm (spineAverageReal w (D.indicator f) n) 2 Q+lpNorm (t • spineAverageReal w g n) 2 Q :=
       lpNorm_add_le hD'.1 (by norm_num)
     _ ≤ ρ*lpNorm f 2 Q+t*lpNorm f 2 Q := by
-      rw [lpNorm_const_smul,Real.norm_of_nonneg ht]
+      rw [lpNorm_const_smul,coe_nnnorm,Real.norm_of_nonneg ht]
       exact add_le_add hD'.2 (mul_le_mul_of_nonneg_left (hc.2.trans hgN) ht)
     _ = _ := by ring
 
@@ -77,12 +77,12 @@ theorem literal_tilted_iteration (Q : Measure Tree) [IsProbabilityMeasure Q]
       lpNorm (tiltedBlocks w D n t j) 2 Q≤(ρ+t)^j := by
   intro j
   induction j with
-  | zero => simp [tiltedBlocks,memLp_const,lpNorm_const]
+  | zero => simp [tiltedBlocks,memLp_const]
   | succ j ih =>
     have H:=hContract _ (measurable_tiltedBlocks w hw D hD n t j) ih.1
     refine ⟨H.1,H.2.trans ?_⟩
     rw [pow_succ,mul_comm]
-    exact mul_le_mul_of_nonneg_left ih.2 (add_nonneg hρ ht)
+    exact mul_le_mul_of_nonneg_right ih.2 (add_nonneg hρ ht)
 
 #print axioms literal_tilted_norm
 #print axioms literal_tilted_iteration

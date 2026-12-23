@@ -27,9 +27,9 @@ theorem whole_avoid_from_offset_rates (w : Tree→ℝ) (hw : ∀ T,0≤w T) (m :
   filter_upwards [eventually_ge_atTop (max (4*n) (n*(J+1))),hlarge] with N hN hlog
   let j:=N/n-1
   have hNj : (j+1)*n≤N := by
-    have hd : 1≤N/n := (Nat.le_div_iff_mul_le hn).mpr (by omega)
+    have hd : 1≤N/n := (Nat.le_div_iff_mul_le hn).mpr (by rw [one_mul]; exact (by omega : n≤4*n) |>.trans (le_trans (le_max_left _ _) hN))
     dsimp [j]
-    rw [Nat.sub_add_cancel hd,Nat.mul_comm]
+    rw [Nat.sub_add_cancel hd]
     exact Nat.div_mul_le_self _ _
   have hJj : J≤j := by
     have h := (Nat.le_div_iff_mul_le hn).mpr (by have := le_trans (le_max_right (4*n) (n*(J+1))) hN; simpa [Nat.mul_comm] using this : (J+1)*n≤N)
@@ -39,18 +39,21 @@ theorem whole_avoid_from_offset_rates (w : Tree→ℝ) (hw : ∀ T,0≤w T) (m :
     have hd : N/n≥4 := (Nat.le_div_iff_mul_le hn).mpr (by simpa [Nat.mul_comm] using hnN)
     have hmod : N%n<n := Nat.mod_lt _ hn
     have E:=Nat.div_add_mod N n
-    dsimp [j]
-    omega
+    have hlt : N<(N/n+1)*n := by
+      rw [Nat.add_mul,one_mul,mul_comm (N/n) n]
+      omega
+    have hle : N/n+1≤2*j := by dsimp [j]; omega
+    exact hlt.le.trans (Nat.mul_le_mul_right n hle)
   have hjR : (N:ℝ)≤2*(j:ℝ)*(n:ℝ) := by exact_mod_cast hhalf
   have hb : (a/2)*(N:ℝ)≤a*(j:ℝ)*(n:ℝ) := by nlinarith [mul_le_mul_of_nonneg_left hjR ha.le]
   have HW:=whole_avoid_union w hw m hm D n j N hn hNj a (a/2) hb T hP hSum
   calc
     _ ≤ ∑ s∈Finset.range n,offsetAvoidMass w m D n s j a T := HW
     _ ≤ ∑ _s∈Finset.range n,ENNReal.ofReal (Real.exp (-c*(j:ℝ))) := Finset.sum_le_sum (hJ j hJj)
-    _ = ENNReal.ofReal ((n:ℝ)*Real.exp (-c*(j:ℝ))) := by simp [←ENNReal.ofReal_natCast,←ENNReal.ofReal_mul (by positivity)]
+    _ = ENNReal.ofReal ((n:ℝ)*Real.exp (-c*(j:ℝ))) := by simp [←ENNReal.ofReal_natCast]
     _ ≤ _ := by
       apply ENNReal.ofReal_le_ofReal
-      rw [←Real.exp_log hnR,←Real.exp_add]
+      rw [←Real.exp_log hnR,←Real.exp_add,Real.exp_log hnR]
       apply Real.exp_le_exp.mpr
       have hh : c'*(N:ℝ)≤c*(j:ℝ)/2 := by dsimp [c']; rw [div_mul_eq_mul_div]; apply (div_le_iff₀ (by positivity : 0<4*(n:ℝ))).mpr; nlinarith [mul_le_mul_of_nonneg_left hjR hc.le]
       nlinarith

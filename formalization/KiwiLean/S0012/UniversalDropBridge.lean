@@ -1,4 +1,4 @@
-import KiwiLean.S0012.SmallWDimension
+import KiwiLean.S0012.SmallWCoverCost
 import KiwiLean.S0012.DimensionDropEndpoint
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

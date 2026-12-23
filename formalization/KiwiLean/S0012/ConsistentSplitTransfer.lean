@@ -5,7 +5,7 @@ import KiwiLean.S0012.LevelMass
 /-! A true consistent boundary measure has the finite path product of its
 own descendant one-child marginals, including zero cylinder masses. -/
 namespace KiwiLean.S0012
-open Set Filter MeasureTheory ProbabilityTheory
+open Set Filter MeasureTheory
 open scoped ENNReal NNReal Topology MeasureTheory Classical BigOperators
 noncomputable section
 
@@ -14,7 +14,7 @@ theorem prependRay_prefix (v : Address) (x : BoundaryRay) :
   apply List.ext_getElem
   · simp
   · intro j hj hj'
-    simp [rayPrefix,prependRay,hj']
+    simp [rayPrefix,prependRay]
 
 theorem prepend_preimage_childCone (v : Address) (i : ℕ) :
     prependRay v ⁻¹' addressCone (v++[i])=addressCone [i] := by
@@ -28,6 +28,7 @@ theorem childCone_subset (v : Address) (i : ℕ) : addressCone (v++[i])⊆addres
   change rayPrefix x.seq (v++[i]).length=v++[i] at hx
   simp only [List.length_append,List.length_cons,List.length_nil,zero_add,prefix_succ] at hx
   have H := congrArg List.dropLast hx
+  change rayPrefix x.seq v.length=v
   simpa using H
 
 def actualSplit (M : Tree→Measure BoundaryRay) (T : Tree) : SplitRule :=
@@ -62,7 +63,7 @@ theorem actual_split_sum_le_one (M : Tree→Measure BoundaryRay) [∀ T,IsProbab
     simp [level, U, below]
   have H := levelMass_sum_le_one (M U) U 1
   unfold levelMass at H
-  rw [Finset.univ_eq_attach,Finset.sum_attach] at H
+  rw [Finset.univ_eq_attach,Finset.sum_attach (level U 1) (fun u : Address=>(M U).real (addressCone u))] at H
   rw [E,Finset.sum_image (fun _ _ _ _ e=> by simpa using e)] at H
   exact H
 

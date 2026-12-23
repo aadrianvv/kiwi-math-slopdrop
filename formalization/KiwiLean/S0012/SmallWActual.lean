@@ -42,7 +42,7 @@ theorem actual_weightCDF_smoothing (w : Tree→ℝ) (hw : Measurable w) (hWp : �
     have hleft : ∫⁻ T,g (T []) (forest [] T) ∂P=P (A x) := by
       have E : ∀ᵐ T ∂P,g (T []) (forest [] T)= (A x).indicator (fun _=>1) T := by
         filter_upwards [hs] with T ht
-        have iff : (∑ i∈Finset.range (T []),w (forest [] T i)≤m*x) ↔ w T≤x := by rw [←ht,mul_le_mul_left hm]
+        have iff : (∑ i∈Finset.range (T []),w (forest [] T i)≤m*x) ↔ w T≤x := by rw [←ht]; exact (mul_le_mul_iff_right₀ hm)
         simp [g,childSumEvent,A,Set.indicator,iff]
       rw [lintegral_congr_ae E,lintegral_indicator (measurableSet_le hw measurable_const),lintegral_const,Measure.restrict_apply_univ,one_mul]
     have hright (k : ℕ) : ∫⁻ X,g k X ∂Xlaw=prob k := by
@@ -59,7 +59,7 @@ theorem actual_weightCDF_smoothing (w : Tree→ℝ) (hw : Measurable w) (hWp : �
     by_cases h1 : k=1
     · subst k; rw [show prob 1=F from childSumEvent_one P w hw _]; simp [f]
     · have h2 : 2≤k := by omega
-      exact mul_le_mul_left' (show prob k≤f k from by simpa [f,h1,F,A,prob,Xlaw] using childSumEvent_ge_two P w hw hWp k h2 (m*x)) _
+      exact mul_le_mul_right (show prob k≤f k from by simpa [f,h1,F,A,prob,Xlaw] using childSumEvent_ge_two P w hw hWp k h2 (m*x)) _
   have ht : ∑' k : ℕ,ν {k}*f k = ν {1}*F + (1-ν {1})*F^2 := by
     have e : (∑' k : ℕ,ν {k}*f k) = ∫⁻ k, f k ∂ν := by
       rw [lintegral_countable']; exact tsum_congr fun k=>mul_comm _ _
@@ -78,9 +78,10 @@ theorem actual_weightCDF_smoothing (w : Tree→ℝ) (hw : Measurable w) (hWp : �
   have htSum : ν {1}*F+(1-ν {1})*F^2≠∞ := ENNReal.add_ne_top.mpr ⟨ENNReal.mul_ne_top topν topF,ENNReal.mul_ne_top topSub topPow⟩
   have Hr := (ENNReal.toReal_le_toReal (measure_ne_top P _) htSum).mpr H
   rw [ENNReal.toReal_add (ENNReal.mul_ne_top topν topF) (ENNReal.mul_ne_top topSub topPow),ENNReal.toReal_mul,ENNReal.toReal_mul,ENNReal.toReal_pow,
-    ENNReal.toReal_sub_of_le (measure_le_one) ENNReal.one_ne_top,ENNReal.toReal_one] at Hr
+    ENNReal.toReal_sub_of_le (prob_le_one) ENNReal.one_ne_top,ENNReal.toReal_one] at Hr
   exact Hr
 
 #print axioms weightCDF_monotone
 #print axioms actual_weightCDF_smoothing
+end
 end KiwiLean.S0012

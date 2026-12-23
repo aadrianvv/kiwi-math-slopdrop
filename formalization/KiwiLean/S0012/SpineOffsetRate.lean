@@ -22,7 +22,7 @@ theorem offset_aversion_rate (w : Tree→ℝ) (hw : Measurable w) (hWp : ∀ T,0
     (∫⁻ T,offsetAvoidMass w m D n s j a T ∂Q)≤ENNReal.ofReal (Real.exp ((Real.log r/2)*(j:ℝ))) := by
   dsimp only at hL2 ⊢
   let Q:=spineLaw ν (fun U=>ENNReal.ofReal (w U))
-  letI : IsProbabilityMeasure Q:=spineLaw_probability ν _ hw.ennreal_ofReal (by
+  let : IsProbabilityMeasure Q:=spineLaw_probability ν _ hw.ennreal_ofReal (by
     rw [←ofReal_integral_eq_lintegral_ofReal hI (ae_of_all _ hWp),hEW,ENNReal.ofReal_one])
   let f:=tiltedBlocks w D n t j
   have hf : Measurable f := measurable_tiltedBlocks w hw D hD n t j
@@ -43,8 +43,11 @@ theorem offset_aversion_rate (w : Tree→ℝ) (hw : Measurable w) (hWp : ∀ T,0
     ((measurable_generationTestReal s (hw.mul hf)).div (measurable_generationTestReal s hw)).ennreal_ofReal
   have hMean : (∫⁻ T,ENNReal.ofReal (f T) ∂Q)≤ENNReal.ofReal (r^j) := by
     have H := real_L2_product_bound Q f (fun _=>1) hL2.1 (memLp_const 1)
-    simp only [mul_one,lpNorm_const (by norm_num) (NeZero.ne Q),Real.norm_one] at H
-    rw [←ofReal_integral_eq_lintegral_ofReal (hL2.1.integrable (by norm_num)) (ae_of_all _ hfp)]
+    have hN : lpNorm (fun _ : Tree=>(1:ℝ)) 2 Q=1 := by simp
+    rw [hN,mul_one] at H
+    simp only [mul_one] at H
+    have hi : Integrable f Q := hL2.1.integrable (by norm_num)
+    rw [←ofReal_integral_eq_lintegral_ofReal hi (ae_of_all _ hfp)]
     exact ENNReal.ofReal_le_ofReal ((le_abs_self _).trans (H.trans hL2.2))
   have hs : ∀ᵐ T ∂gw ν,generationTestReal T s w=m^s*w T := hSum.mono fun T h=>by simpa using h [] (legal_nil T) s
   calc
@@ -56,7 +59,7 @@ theorem offset_aversion_rate (w : Tree→ℝ) (hw : Measurable w) (hWp : ∀ T,0
       unfold B
       rw [←ENNReal.ofReal_mul (Real.exp_nonneg _),←Real.exp_log hr,←Real.exp_nat_mul,←Real.exp_add]
       congr 2
-      rw [neg_mul, hchoice]
+      rw [neg_mul, hchoice,Real.log_exp]
       ring
 
 #print axioms offset_aversion_rate

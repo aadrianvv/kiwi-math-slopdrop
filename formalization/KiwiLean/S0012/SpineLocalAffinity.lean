@@ -18,7 +18,7 @@ theorem single_defect_affinity {ι : Type*} (I : Finset ι) (m u : ι→ℝ)
   have hU : Real.sqrt (u i)≤1 := by simpa using Real.sqrt_le_sqrt hu1
   let f (i : ι):= (Real.sqrt (m i)-Real.sqrt (u i))^2
   have hsingle : δ≤2*|Real.sqrt (m i)-Real.sqrt (u i)| := by
-    have e : |m i-u i|=|Real.sqrt (m i)-Real.sqrt (u i)|*(Real.sqrt (m i)+Real.sqrt (u i)) := by
+    have e : |m i-u i|=|Real.sqrt (m i)-Real.sqrt (u i)| *(Real.sqrt (m i)+Real.sqrt (u i)) := by
       rw [←abs_of_nonneg (add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)),←abs_mul]
       congr 1
       nlinarith [Real.sq_sqrt (hm i hi),Real.sq_sqrt (hu i hi)]
@@ -26,9 +26,9 @@ theorem single_defect_affinity {ι : Type*} (I : Finset ι) (m u : ι→ℝ)
     exact hd.trans (by nlinarith [mul_le_mul_of_nonneg_left (add_le_add hM hU) (abs_nonneg (Real.sqrt (m i)-Real.sqrt (u i)))])
   have hs : δ^2/4≤f i := by
     dsimp [f]
-    rw [←sq_abs]
     have H : δ/2≤|Real.sqrt (m i)-Real.sqrt (u i)| := by linarith
     have HH := (sq_le_sq₀ (show 0≤δ/2 by positivity) (abs_nonneg _)).mpr H
+    rw [sq_abs] at HH
     nlinarith
   have H := hs.trans (Finset.single_le_sum (f:=f) (fun j _=>sq_nonneg _) hi)
   have E : ∑ j∈I,f j=(∑ j∈I,m j)+(∑ j∈I,u j)-2*hellinger I m u := by

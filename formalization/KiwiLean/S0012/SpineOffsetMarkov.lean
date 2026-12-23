@@ -18,13 +18,18 @@ theorem offsetAvoidMass_bound (w : Tree→ℝ) (m : ℝ) (D : Set Tree)
       ∑ v∈level T (s+j*n),spinePathMass w (ENNReal.ofReal m) T v*(ENNReal.ofReal t)^(offsetCount D n s j T v) := by
   let B:=ENNReal.ofReal (Real.exp (-Real.log t*a*(j:ℝ)))
   let b:=ENNReal.ofReal (Real.exp (Real.log t*a*(j:ℝ)))
-  have Hb : B*b=1 := by unfold B b; rw [←ENNReal.ofReal_mul (Real.exp_nonneg _),←Real.exp_add]; simp
+  have Hb : B*b=1 := by
+    unfold B b
+    rw [←ENNReal.ofReal_mul (Real.exp_nonneg _),←Real.exp_add]
+    have e : -Real.log t*a*(j:ℝ)+Real.log t*a*(j:ℝ)=0 := by ring
+    rw [e,Real.exp_zero,ENNReal.ofReal_one]
   have H (v : Address) (hv : (offsetCount D n s j T v:ℝ)≤a*(j:ℝ)) :
       b≤(ENNReal.ofReal t)^(offsetCount D n s j T v) := by
     unfold b
-    rw [←ENNReal.ofReal_pow ht.le,←Real.exp_log ht,←Real.exp_nat_mul]
+    have E : t^(offsetCount D n s j T v)=Real.exp ((offsetCount D n s j T v:ℝ)*Real.log t) := by rw [Real.exp_nat_mul,Real.exp_log ht]
+    rw [←ENNReal.ofReal_pow ht.le,E]
     apply ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr ?_)
-    rw [mul_assoc,mul_comm (Real.log t) _]
+    rw [mul_assoc,mul_comm (Real.log t) (a*(j:ℝ))]
     exact mul_le_mul_of_nonpos_right hv (Real.log_neg ht ht').le
   unfold offsetAvoidMass
   calc
