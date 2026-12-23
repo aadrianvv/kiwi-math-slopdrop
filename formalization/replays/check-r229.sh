@@ -4,13 +4,14 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
-lake build KiwiLean.R229.Basic KiwiLean.R229.Drops KiwiLean.R229.Nested KiwiLean.R229.LogConcave KiwiLean.R229.Drops2 KiwiLean.R229.Support
+lake build KiwiLean.R229.Basic KiwiLean.R229.Drops KiwiLean.R229.Nested KiwiLean.R229.LogConcave KiwiLean.R229.Drops2 KiwiLean.R229.Support KiwiLean.R229.Lemma3
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Basic.lean | tee -a "$log"
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Drops.lean | tee -a "$log"
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Nested.lean | tee -a "$log"
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/LogConcave.lean | tee -a "$log"
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Drops2.lean | tee -a "$log"
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Support.lean | tee -a "$log"
+lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Lemma3.lean | tee -a "$log"
 python3 - "$log" <<'PY'
 import re
 import sys
@@ -36,6 +37,7 @@ required = {
     "KiwiLean.R229.F_mul_S2",
     "KiwiLean.R229.D_adjacent_cons",
     "KiwiLean.R229.D_pos_iff",
+    "KiwiLean.R229.D_lc",
 }
 if missing := required - reports.keys():
     sys.exit(f"Missing axiom reports: {sorted(missing)}")
@@ -43,5 +45,5 @@ allowed = {"propext", "Classical.choice", "Quot.sound"}
 for name, raw in reports.items():
     if bad := {a.strip() for a in raw.split(",") if a.strip()} - allowed:
         sys.exit(f"{name}: unexpected axioms {sorted(bad)}")
-print("Checked the R229 foundation: box model, rank numbers, symmetry, drop recursion, nested-box comparison and the two interval-sum comparisons of Lemma 3.")
+print("Checked the R229 foundation: box model, rank numbers, symmetry, drop recursion, nested-box comparison and Lemma 3 (nonnegativity, support and log-concavity of the truncated drops).")
 PY
