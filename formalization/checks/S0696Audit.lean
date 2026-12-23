@@ -1,5 +1,6 @@
 import KiwiLean.S0696.Modular
 import KiwiLean.S0696.Cycle
+import KiwiLean.S0696.Inverse
 
 #print axioms KiwiLean.S0696.permVec_normSq
 #print axioms KiwiLean.S0696.normSq_add_add_normSq_sub
@@ -26,3 +27,18 @@ import KiwiLean.S0696.Cycle
 #print axioms KiwiLean.S0696.ne_of_normalSwap
 #print axioms KiwiLean.S0696.ne_of_skipCycle
 #print axioms KiwiLean.S0696.exists_normal_pair_skipCycle
+#print axioms KiwiLean.S0696.adjSwap_insertIdx_succ
+#print axioms KiwiLean.S0696.adjChain_permutationsAux
+#print axioms KiwiLean.S0696.gray_perm_permutations'
+#print axioms KiwiLean.S0696.mem_gray_iff
+#print axioms KiwiLean.S0696.nodup_gray
+#print axioms KiwiLean.S0696.length_gray
+#print axioms KiwiLean.S0696.adjChain_gray
+#print axioms KiwiLean.S0696.cyclicAdjSwap_gray
+#print axioms KiwiLean.S0696.listVector_apply
+#print axioms KiwiLean.S0696.normalSwap_listVector
+#print axioms KiwiLean.S0696.listVector_injective
+#print axioms KiwiLean.S0696.adjChain_grayVectors
+#print axioms KiwiLean.S0696.nodup_grayVectors
+#print axioms KiwiLean.S0696.length_grayVectors
+#print axioms KiwiLean.S0696.cyclicNormalSwap_grayVectors

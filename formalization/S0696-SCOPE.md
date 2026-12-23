@@ -1,6 +1,6 @@
 # S0696 formalization scope
 
-Status: 🟡 verified unique-sum lemmas for actual permutation vectors in both move cases, their modular no-carry transfer, an explicit deleted-middle three-permutation witness, and the tagged tripartite simple-graph semantics; the full Gray cycle, surface links, and asymptotics remain open.
+Status: 🟡 verified unique-sum lemmas for actual permutation vectors in both move cases, their modular no-carry transfer, an explicit deleted-middle three-permutation witness, a complete cyclic Gray ordering of all permutation vectors, and the tagged tripartite simple-graph semantics; the actual middle deletion, surface links, and asymptotics remain open.
 
 ## Checked statements
 
@@ -38,7 +38,22 @@ The module also defines `coordSum`, `permSum`, and proves `coordSum_permVecMod` 
 
 ### Explicit deleted-middle witness
 
-`KiwiLean/S0696/Cycle.lean` proves `exists_normal_pair_skipCycle`. For every natural `a > 0` with `a+2 ≤ D`, it chooses coordinates of values `a,a+1,a+2`, the identity as `middle`, and the two coordinate transpositions as `left` and `right`. It proves `NormalSwap (permVec middle) (permVec left)` and `NormalSwap (permVec middle) (permVec right)`, with adjacent-value parameters `a` and `a+1`, and proves `SkipCycle (permVec right) (permVec left)`. Deleting the middle therefore leaves precisely the skipped endpoint move analyzed above. The lemmas `ne_of_normalSwap` and `ne_of_skipCycle` prove that both move types have distinct endpoints. This constructs the local three-permutation pattern only; it does not construct the full cyclic Gray ordering.
+`KiwiLean/S0696/Cycle.lean` proves `exists_normal_pair_skipCycle`. For every natural `a > 0` with `a+2 ≤ D`, it chooses coordinates of values `a,a+1,a+2`, the identity as `middle`, and the two coordinate transpositions as `left` and `right`. It proves `NormalSwap (permVec middle) (permVec left)` and `NormalSwap (permVec middle) (permVec right)`, with adjacent-value parameters `a` and `a+1`, and proves `SkipCycle (permVec right) (permVec left)`. Deleting the middle therefore leaves precisely the skipped endpoint move analyzed above. The lemmas `ne_of_normalSwap` and `ne_of_skipCycle` prove that both move types have distinct endpoints. This constructs the local three-permutation pattern only; it does not by itself delete the middle of the full ordering.
+
+### Complete cyclic Gray ordering
+
+`KiwiLean/S0696/Gray.lean` defines an explicit adjacent-position relation `AdjSwap`, recursive insertion blocks, alternating block orientations, and the resulting `gray` list. The development proves every consecutive insertion is an adjacent swap, handles alternating block boundaries, and proves the closing seam by two-step induction on the even number of blocks. For every input list `l`, `gray_perm_permutations'` proves that `gray l` is permutation-equivalent to mathlib’s complete permutation list. Consequently `mem_gray_iff`, `nodup_gray`, and `length_gray` give exact membership, nonduplication when `l` is nodup, and length `l.length!`. `adjChain_gray` proves every consecutive pair is an `AdjSwap`, and `cyclicAdjSwap_gray` proves the same for the closing pair whenever `l.length ≥ 2`.
+
+`KiwiLean/S0696/Inverse.lean` turns a nodup list `l` containing every `Fin D` into an actual `Equiv.Perm (Fin D)` using `List.Nodup.getEquivOfForallMemList`. Its inverse permutation vector satisfies the definitional formula `listVector_apply`: the entry at `x` is `l.idxOf x + 1`. The index lemmas for adjacent list swaps prove `normalSwap_listVector`: every adjacent-position swap becomes a `NormalSwap` of inverse permutation vectors, with the two vector entries given by consecutive positions and every other coordinate unchanged. `listVector_injective` proves that this representation loses no list information.
+
+The total map `vectorOfList` packages the proofs for members of `gray (List.finRange D)`, and `grayVectors D` maps the complete Gray list to actual permutation vectors. The final theorems are:
+
+- `adjChain_grayVectors D`: every consecutive pair is a `NormalSwap`;
+- `nodup_grayVectors D`: all vectors are distinct;
+- `length_grayVectors D`: there are exactly `D!` vectors;
+- `cyclicNormalSwap_grayVectors D`: for `D ≥ 2`, the closing pair is also a `NormalSwap`.
+
+Thus the full cyclic adjacent-value Gray ordering required by manuscript §2 is verified. The separate operation of deleting its second entry and the resulting mixed normal/skipped cycle are not yet packaged.
 
 ## Reproducible verification
 
@@ -48,8 +63,8 @@ From `formalization` run:
 ./replays/check-s0696.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean`, `Modular.lean`, and `Cycle.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints twenty-five axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean`, `Modular.lean`, `Cycle.lean`, `Gray.lean`, and `Inverse.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints forty axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The cyclic adjacent-value Gray ordering and deletion of its middle permutation, the tripartite graph and flag-surface link proofs, connected sums, all-order padding, every orientable/nonorientable genus, and all quantitative edge/vertex asymptotics remain unformalized. The checked unique-sum lemmas are algebraic ingredients only; no full ranked closure is claimed.
+Deleting the second entry of the verified Gray ordering and packaging the resulting mixed normal/skipped cycle, the actual tripartite graph and flag-surface link proofs, connected sums, all-order padding, every orientable/nonorientable genus, and all quantitative edge/vertex asymptotics remain unformalized. The checked ingredients are substantial but do not amount to a full ranked closure.
