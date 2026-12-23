@@ -13,7 +13,7 @@ open scoped ENNReal Classical Topology
 
 theorem upper_guard_from_landed {ε:ℝ} (raw:CriticalSingleHexLower) (land:LandedLowerComparison ε):
     ∃C:ℝ,0<C ∧ ∀ᶠ s:ℕ in atTop,∀p:Icc (0:ℝ) 1,p≠critical→NoEarlier ε p (4*s+1)→
-      |(p:ℝ)-(critical:ℝ)|*(s:ℝ)^(3/4:ℝ)≤C:=by
+      |(p:ℝ)-(critical:ℝ)| *(s:ℝ)^(3/4:ℝ)≤C:=by
   obtain ⟨a,ap,law⟩:=ordered_lower_of_single_hex_order raw
   obtain ⟨b,bp,dom⟩:=land
   refine ⟨1/(b*a),by positivity,?_⟩
@@ -38,7 +38,7 @@ theorem upper_guard_from_landed {ε:ℝ} (raw:CriticalSingleHexLower) (land:Land
 deterministic reference radius is exceeded by a fixed constant. -/
 theorem first_square_before_reference {ε C:ℝ} (Cp:0<C)
     (control:∀ᶠ s:ℕ in atTop,∀p:Icc (0:ℝ) 1,p≠critical→NoEarlier ε p (4*s+1)→
-      |(p:ℝ)-(critical:ℝ)|*(s:ℝ)^(3/4:ℝ)≤C):
+      |(p:ℝ)-(critical:ℝ)| *(s:ℝ)^(3/4:ℝ)≤C):
     ∃K:ℝ,0<K ∧ ∀p:Icc (0:ℝ) 1,p≠critical→
       ∃n:ℕ,below ε p n ∧ (n:ℝ)+1≤K*referenceRadius p:=by
   obtain ⟨S,above⟩:=eventually_atTop.mp control

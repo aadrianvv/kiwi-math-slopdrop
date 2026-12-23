@@ -28,6 +28,9 @@ theorem centralBoard_sum_lower {s:ℕ} (p:Icc (0:ℝ) 1) {A:ℝ}
   let board:=X ×ˢ X
   have mem (x:Site):x∈board ↔ x∈axisRectangle 0 0 (4*s) (4*s):=by
     simp [board,X,axisRectangle]
+    change (0≤x.1 ∧ x.1≤4*(s:ℤ)) ∧ 0≤x.2 ∧ x.2≤4*(s:ℤ) ↔
+      (0≤x.1 ∧ 0≤x.2) ∧ x.1≤4*(s:ℤ) ∧ x.2≤4*(s:ℤ)
+    tauto
   have sub:centralBoard s ⊆ board:=by
     rintro ⟨i,j⟩ hh
     simp only [centralBoard,Finset.mem_product,Finset.mem_Icc] at hh
@@ -52,7 +55,7 @@ theorem square_guard_pays_bulk {s:ℕ} (sp:0<s) {b ε:ℝ}
     (bound:∀q:Icc (0:ℝ) 1,0<(q:ℝ)→(q:ℝ)<(critical:ℝ)→NoEarlier ε q (4*s+1)→
       ∀x∈centralBoard s,b*weight critical alternatingFour 0 s ≤ (siteLaw q).real (landedSides (4*s) x))
     (p:Icc (0:ℝ) 1) (pc:p≠critical) (guard:NoEarlier ε p (4*s+1)):
-    |(p:ℝ)-(critical:ℝ)|*((s:ℝ)^2*(b*weight critical alternatingFour 0 s))≤1:=by
+    |(p:ℝ)-(critical:ℝ)| *((s:ℝ)^2*(b*weight critical alternatingFour 0 s))≤1:=by
   let δ:ℝ:=|(p:ℝ)-(critical:ℝ)|
   have dp:0<δ:=abs_pos.mpr (sub_ne_zero.mpr (fun z=>pc (Subtype.ext z)))
   have diff:(critical:ℝ)-(minority p:ℝ)=δ:=by rw [minority_formula];change 1/2-(1/2-δ)=δ;ring

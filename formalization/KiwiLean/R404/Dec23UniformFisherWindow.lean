@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23SmallFourBudget
 import KiwiLean.R404.Dec23PhysicalFourBoxBudget
 import KiwiLean.R404.Dec23MacroscopicArmWindow
 
@@ -9,12 +10,6 @@ open Set Filter MeasureTheory Real
 open scoped Classical ENNReal Topology
 namespace KiwiLean.R404.Triangular
 open KiwiLean.R398.Arm Pivotal RectPivotal
-
-/-- The raw input contains no triple arms, conditional probabilities,
-positive crossings or Fourier observations. The bound is required up to
-2R for each ordinary probability parameter in the indicated window. -/
-def UniformFourBoxWindow (Λ K : ℝ) : Prop :=
-  ∀ᶠ R:ℝ in atTop, ∀p:Icc (0:ℝ) 1, |(p:ℝ)-(critical:ℝ)|≤Λ*R^(-(3/4:ℝ)) → FourPower p R K
 
 /-- Output with only genuinely local probabilities, on the full macroscopic
 scale. The strip mesh aR may be tiny, but is uniform in p. -/

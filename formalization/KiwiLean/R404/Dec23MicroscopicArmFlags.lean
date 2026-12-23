@@ -52,8 +52,10 @@ theorem exact_flipped_site_expectation (W:Finset Site) (p q:Icc (0:ℝ) 1) (r:�
     (∫v,flippedSiteCount W p q r v ∂shortcutUniformProduct)=(W.card:ℝ)*|euclideanArmProb p r-euclideanArmProb q r|:=by
   unfold flippedSiteCount
   rw [integral_finsetSum W (fun z _=>(integrable_const 1).indicator (measurableSet_flippedArmFlag p q r z))]
-  simp only [integral_indicator_one (measurableSet_flippedArmFlag _ _ _ _),exact_flag_disagreement,
-    Finset.sum_const,nsmul_eq_mul]
+  have E (z:Site): (∫v,(flippedArmFlag p q r z).indicator (fun _=>(1:ℝ)) v ∂shortcutUniformProduct)=|euclideanArmProb p r-euclideanArmProb q r|:=
+    (integral_indicator_one (measurableSet_flippedArmFlag p q r z)).trans (exact_flag_disagreement p q r z)
+  simp_rw [E]
+  simp
 
 /-- The selected sites can depend on all labels and on which whole macroscopic component is being followed, not only on its own independent labels. This pathwise statement does not require the selector to be measurable. -/
 def maskedArmCount (W:Finset Site) (keep:ArmLabels→Set Site) (p:Icc (0:ℝ) 1) (r:ℝ) (v:ArmLabels):ℝ:=
@@ -65,7 +67,7 @@ theorem masked_arm_area_difference (W:Finset Site) (keep:ArmLabels→Set Site) (
   rw [←Finset.sum_sub_distrib]
   refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun z _=>?_)
   by_cases k:z∈keep v <;> by_cases P:v∈siteArmFlag p r z <;> by_cases Q:v∈siteArmFlag q r z <;>
-    simp [k,P,Q,flippedArmFlag,Set.mem_symmDiff,Set.indicator,zpow_zero] <;> norm_num
+    simp [k,P,Q,flippedArmFlag,Set.mem_symmDiff,Set.indicator]
 
 #print axioms exact_flag_disagreement
 #print axioms exact_flipped_site_expectation

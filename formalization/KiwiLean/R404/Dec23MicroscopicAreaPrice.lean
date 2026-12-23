@@ -1,6 +1,6 @@
 import KiwiLean.R404.Dec23MicroscopicArmFlags
 import KiwiLean.R404.Dec23FourArmFisherBootstrap
-import KiwiLean.R404.Dec23UniformFisherWindow
+import KiwiLean.R404.Dec23SmallFourBudget
 /-! Genuine L¹ transfer of microscopic occupied-area filters on both halves of the whole signed scaling window. No passing assumption about the area of nearcritical components is inserted. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.RecordCross
@@ -17,12 +17,12 @@ theorem physical_clipped_arm_count_price {p:Icc (0:ℝ) 1} {R b K M D Λ:ℝ} (r
   have B0:0≤B:=pivotalSumConstant_nonneg ((zero_le_one.trans V1).trans (completeCoeff_ge _ _ _))
   have E:=ready.scaled_disk_error env K1 (q:=p) le_rfl big le_rfl
   change |(b*R)^armExponent*euclideanArmProb p (b*R)-(b*R)^armExponent*euclideanArmProb critical (b*R)|≤
-    |(p:ℝ)-(critical:ℝ)|*(B*(b*R)^(3/4:ℝ)) at E
+    |(p:ℝ)-(critical:ℝ)| *(B*(b*R)^(3/4:ℝ)) at E
   let Δ:=|euclideanArmProb p (b*R)-euclideanArmProb critical (b*R)|
   have cut:(b^armExponent)*(R^armExponent*Δ)≤Λ*B*b^(3/4:ℝ):=by
     rw [←mul_sub,abs_mul,abs_of_nonneg (Real.rpow_nonneg (mul_pos bp rp).le _)] at E
     calc b^armExponent*(R^armExponent*Δ) = (b*R)^armExponent*Δ:=by rw [Real.mul_rpow bp.le rp.le];ring
-         _ ≤ |(p:ℝ)-(critical:ℝ)|*(B*(b*R)^(3/4:ℝ)):=E
+         _ ≤ |(p:ℝ)-(critical:ℝ)| *(B*(b*R)^(3/4:ℝ)):=E
          _ ≤ (Λ*R^(-(3/4:ℝ)))*(B*(b*R)^(3/4:ℝ)):=mul_le_mul_of_nonneg_right near (mul_nonneg B0 (Real.rpow_nonneg (mul_pos bp rp).le _))
          _ = _ := by rw [Real.mul_rpow bp.le rp.le,Real.rpow_neg rp.le];field_simp [(Real.rpow_pos_of_pos rp (3/4:ℝ)).ne']
   have scale:b^armExponent*b^(31/48:ℝ)=b^(3/4:ℝ):=by
@@ -52,7 +52,7 @@ theorem compact_microscopic_area_filter {Λ K M D:ℝ} (Λ0:0≤Λ)(K1:1≤K) (e
     simpa only [mul_zero] using (tendsto_rpow_neg_atTop (by norm_num:(0:ℝ)<3/4)).const_mul Λ
   filter_upwards [four,((tendsto_const_mul_atTop_of_pos bp).mpr tendsto_id).eventually_ge_atTop (65536:ℝ),
     decay.eventually (eventually_lt_nhds (show (0:ℝ)<1/4 by norm_num)),eventually_gt_atTop (0:ℝ)] with R raw large tiny rp p near W
-  have budget:|(p:ℝ)-(critical:ℝ)|*(B*(b*R)^(3/4:ℝ))≤1:=by
+  have budget:|(p:ℝ)-(critical:ℝ)| *(B*(b*R)^(3/4:ℝ))≤1:=by
     calc _ ≤ (Λ*R^(-(3/4:ℝ)))*(B*(b*R)^(3/4:ℝ)):=mul_le_mul_of_nonneg_right near (mul_nonneg B0 (Real.rpow_nonneg (mul_pos bp rp).le _))
          _ = Λ*B*b^(3/4:ℝ):=by rw [Real.mul_rpow bp.le rp.le,Real.rpow_neg rp.le];field_simp [(Real.rpow_pos_of_pos rp (3/4:ℝ)).ne']
          _ ≤ Λ*B*v^(3/4:ℝ):=mul_le_mul_of_nonneg_left (Real.rpow_le_rpow bp.le bv (by norm_num)) (mul_nonneg Λ0 B0)

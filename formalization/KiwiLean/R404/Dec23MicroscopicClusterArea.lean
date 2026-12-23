@@ -27,7 +27,7 @@ theorem component_passes_local_arm {v:ArmLabels} {p:Icc (0:ℝ) 1} {U:Set Site}
   · exact flag_of_path_to_distance ((Z.symm.trans A).mono op) far
   · apply flag_of_path_to_distance ((Z.symm.trans B).mono op)
     have T:=dist_triangle (equilateral a) (equilateral z) (equilateral b)
-    rw [dist_comm (equilateral a)] at T
+    rw [dist_comm (equilateral a) (equilateral z)] at T
     linarith only [T,diam,lt_of_not_ge far]
 
 theorem component_count_via_critical_flags (W:Finset Site) {v:ArmLabels} {p:Icc (0:ℝ) 1} {U:Set Site}
@@ -41,8 +41,8 @@ theorem component_count_via_critical_flags (W:Finset Site) {v:ArmLabels} {p:Icc 
               apply Finset.sum_congr rfl
               intro z _
               by_cases Z:Walk U x z
-              · simp only [Set.mem_setOf_eq,Z,if_true,Set.indicator_of_mem (component_passes_local_arm op A B Z diam)]
-              · simp only [Set.mem_setOf_eq,Z,if_false]
+              · simp only [Set.mem_ofPred_eq,Z,ite_true,Set.indicator_of_mem (component_passes_local_arm op A B Z diam)]
+              · simp only [Set.mem_ofPred_eq,Z,ite_false]
          _ = ∑ _z∈W.filter (fun z=>Walk U x z),(1:ℝ):=by rw [Finset.sum_filter]
          _ = _:=by simp
   rw [←eq]

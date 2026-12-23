@@ -13,7 +13,7 @@ open scoped ENNReal Classical Topology
 
 theorem upper_disk_product_every_guard {ε:ℝ} (land:LandedLowerComparison ε):
     ∃C:ℝ,0<C ∧ ∀(p:Icc (0:ℝ) 1)(n:ℕ),p≠critical→NoEarlier ε p n→
-      |(p:ℝ)-(critical:ℝ)|*(n:ℝ)^2*Clock.weight (Clock.diskExit (2*(n:ℝ)))≤C:=by
+      |(p:ℝ)-(critical:ℝ)| *(n:ℝ)^2*Clock.weight (Clock.diskExit (2*(n:ℝ)))≤C:=by
   obtain ⟨b,bp,good⟩:=land
   obtain ⟨S,above⟩:=eventually_atTop.mp good
   let N:=8*(S+2)
@@ -63,7 +63,7 @@ theorem upper_disk_product_every_guard {ε:ℝ} (land:LandedLowerComparison ε):
 
 theorem upper_disk_product_at_first_square {ε:ℝ} (land:LandedLowerComparison ε):
     ∃C:ℝ,0<C ∧ ∀p:Icc (0:ℝ) 1,p≠critical→
-      |(p:ℝ)-(critical:ℝ)|*(crossingLength ε p:ℝ)^2*Clock.weight (Clock.diskExit (2*(crossingLength ε p:ℝ)))≤C:=by
+      |(p:ℝ)-(critical:ℝ)| *(crossingLength ε p:ℝ)^2*Clock.weight (Clock.diskExit (2*(crossingLength ε p:ℝ)))≤C:=by
   obtain ⟨C,Cp,H⟩:=upper_disk_product_every_guard land
   exact ⟨C,Cp,fun p pc=>H p (crossingLength ε p) pc (fun _ before failed=>before.not_ge (crossingLength_min failed))⟩
 
