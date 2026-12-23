@@ -155,6 +155,41 @@
       "object_sha256": "05f0d200a1aa8e2595cef7d02a7fd4aba23ec12e9d6a252601dfdd9cda067178",
       "log_sha256": "6346a7935faaf18c72b1d537d5c07a5e2674fe5b8af23827eabea247a515e1dd",
       "audit": "'KiwiLean.S0012.measurable_level_past' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/ChoiceFlow",
+      "source_sha256": "98cdc86d8f0745d7aac28d51ba5347ca915853028689b5d58c5dabf62da92003",
+      "object_sha256": "270b7fcdb12ed84460a77984462d9a0f0479ce147fc300d31bdc73d68e67d890",
+      "log_sha256": "2d8efb9a580af0a1f3cafa9651dddad2b3df851130b4d3ceff15aa56a351f46a",
+      "audit": "'KiwiLean.S0012.choiceFlow_cone_append' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/MarkerCount",
+      "source_sha256": "11b20388be575ec790a8214dc49fbc6bc0c2fe260c2546934caa85b170b8557d",
+      "object_sha256": "013b0a5aea247ea6011a4bf7100eddefce1cfd4a86e4b35195f258dc94d62ba3",
+      "log_sha256": "d56e1aebee64535454c848cbe8029e113ac55318959a22137c79ee7f0dfca86f",
+      "audit": "'KiwiLean.S0012.cappedCount_mean' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/GenerationFresh",
+      "source_sha256": "31924d9c80f5af844c9ff44c329aacb1331279dc7adbe2573c89befa5732a986",
+      "object_sha256": "9967dea87e945732e189790b1b2b215279f10132d7d035e46aaf3be677240302",
+      "log_sha256": "216674142300ca23dd96e7efddb292b1b6ceaf23fa61c17c9e4abb14ddac9626",
+      "audit": "'KiwiLean.S0012.generation_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.generation_children' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/RoutePolicy",
+      "source_sha256": "0d7c7f874264cc71d5134e8a503cd575e4478560db8946598f371861fe3cf427",
+      "object_sha256": "9173628f1e0f3eb720d5dd2de69e2727cc32a32d59b3721903fc84d1c7f8e361",
+      "log_sha256": "3aefbb901c72b3f8cbd44ceb0970c200362919f9aa01faf6676c9fb0a768ce4f",
+      "audit": "'KiwiLean.S0012.Schedule.transition_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.Schedule.transition_pos' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/GeometricSchedule",
+      "source_sha256": "8907f6830d54e1673e3dadfad4238d44d18536fba6c1d8c4451d1565a82e6332",
+      "object_sha256": "4ed5fd2d12c361976845df3cc356c0e86cb4e0c0293ec590cc03ee5ce5c3c2cb",
+      "log_sha256": "96c2c0a24459e525f1623bccfc6d76785a80a9fd386d3687fd719a063a1c3fa0",
+      "audit": "'KiwiLean.S0012.degree_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.geometric_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
