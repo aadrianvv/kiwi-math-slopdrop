@@ -141,9 +141,9 @@ theorem stageKernel_fresh (ν : Measure ℕ) [IsProbabilityMeasure ν] (J : ℕ�
   have H := weighted_stopping_forest ν (fun v=>s.stageKernel_reads_only J n v hd hc) (hf.comp (measurable_starRoot _))
   change (∫⁻T,∑' v,s.stageKernel J n v T*F (forest v T) ∂gw ν)=_ at H
   simp_rw [he] at H
-  have h1:=star_condition ν (s.marker n) (Measurable.ennreal_tsum (fun v=>(s.measurable_stageKernel J n v).mul (hf.comp (measurable_below v))))
+  have h1:=star_condition ν (s.marker n) (Measurable.tsum (fun v=>(s.measurable_stageKernel J n v).mul (hf.comp (measurable_below v))))
     (fun T h=>by simp [s.stage_other_root J n _ h])
-  have h2:=star_condition ν (s.marker n) (Measurable.ennreal_tsum (s.measurable_stageKernel J n))
+  have h2:=star_condition ν (s.marker n) (Measurable.tsum (s.measurable_stageKernel J n))
     (fun T h=>by simp [s.stage_other_root J n _ h])
   rw [h1,h2,mul_assoc] at H
   exact ENNReal.mul_left_cancel hν (measure_ne_top ν _) H

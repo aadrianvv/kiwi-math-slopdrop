@@ -51,7 +51,7 @@ theorem seq_eq_prepend_tail {v : Address} {x : BoundaryRay} (h : x∈addressCone
     by_cases hi : i<v.length
     · change rayPrefix x v.length=v at h
       have hh:=congrArg (fun w : Address=>w[i]?) h
-      simpa only [prependRay,hi,dif_pos,rayPrefix,List.getElem?_ofFn,List.getElem?_eq_getElem hi,Option.some_inj] using hh.symm
+      simpa only [prependRay,hi,dite_eq_left,rayPrefix,List.getElem?_ofFn,List.getElem?_eq_getElem hi,Option.some_inj] using hh.symm
     · simp [prependRay,hi,tailRay,Nat.add_sub_of_le (Nat.le_of_not_gt hi)]
 
 #print axioms consistent_afterCone

@@ -36,7 +36,7 @@ theorem actual_censor_loss (n L : ℕ) (hL : L≤s.depth n)
       apply (s.fixed_stem_censor_loss ν n w hc).trans
       have hlen := mem_capWords_length hw
       have hc' : (sideRoots B w).card ≤ L*B := hlen ▸ sideRoots_card B w
-      exact mul_le_mul_right' (mul_le_mul_right' (by exact_mod_cast hc') _) _
+      exact mul_le_mul_left (mul_le_mul_left (by exact_mod_cast hc') _) _
     _ = _ := by
       rw [←Finset.sum_mul,←Finset.mul_sum,sum_way_probability]
 

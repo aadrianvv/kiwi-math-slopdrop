@@ -19,16 +19,25 @@ def shortSet (n : ℕ) (T : Tree) : Finset ℕ :=
 theorem mem_shortSet (n : ℕ) (T : Tree) (i : ℕ) :
     i∈s.shortSet n T ↔ i<T [] ∧ s.shortPlan (fun U=>s.CensoredOK U n) n T i := by simp [shortSet]
 
+private theorem fixedCensoredTest (P : Prop) : MeasurableSet {_T : Tree | P} := by
+  by_cases h : P <;> simp [h]
+
 theorem measurableSet_censoredShort (n i : ℕ) : MeasurableSet {T : Tree | s.shortPlan (fun U=>s.CensoredOK U n) n T i} := by
   simp only [shortPlan,ofPred_exists]
   apply MeasurableSet.iUnion; intro w
-  by_cases hb : (i::w).length≤s.depth n
-  · simp only [hb,true_and,Set.ofPred_and]
-    apply (s.measurableSet_route (s.measurableSet_censoredOK n) n (i::w)).inter
-    simp only [ofPred_forall]; apply MeasurableSet.iInter; intro z
-    by_cases hz : (i::w).length≤z.length <;>
-      simp [hz,(s.measurableSet_route (s.measurableSet_censoredOK n) n z).compl]
-  · simp [hb]
+  change MeasurableSet ({_T : Tree | (i::w).length ≤ s.depth n} ∩
+    ({T : Tree | s.route (fun Y => s.CensoredOK Y n) n T (i::w)} ∩
+    {T : Tree | ∀ z : Address, s.route (fun Y => s.CensoredOK Y n) n T z → (i::w).length ≤ z.length}))
+  refine (fixedCensoredTest _).inter ((s.measurableSet_route (s.measurableSet_censoredOK n) n (i::w)).inter ?_)
+  simp only [ofPred_forall]; apply MeasurableSet.iInter; intro z
+  let R := {T : Tree | s.route (fun Y => s.CensoredOK Y n) n T z}
+  change MeasurableSet {T : Tree | T∈R → (i::w).length ≤ z.length}
+  by_cases hz : (i::w).length ≤ z.length
+  · have he : {T : Tree | T∈R → (i::w).length ≤ z.length}=Set.univ := Set.eq_univ_of_forall (fun _ _=>hz)
+    rw [he]; exact MeasurableSet.univ
+  · have he : {T : Tree | T∈R → (i::w).length ≤ z.length}=Rᶜ := by
+      ext T; exact ⟨fun h hr=>hz (h hr),fun h hr=>(h hr).elim⟩
+    rw [he]; exact (s.measurableSet_route (s.measurableSet_censoredOK n) n z).compl
 
 theorem measurable_shortSet (n : ℕ) : Measurable (s.shortSet n) := by
   apply measurable_finset_iff.mpr;intro i
@@ -44,7 +53,7 @@ theorem shortSet_states {n : ℕ} (hD : s.cap n < s.marker n)
 
 def terminalWeight (n : ℕ) : Address → Tree → ℝ≥0∞
   | [],T => if T []=s.marker n then 1 else 0
-  | i::w,T => if T []=s.marker n then 0 else ENNReal.ofReal (unifSplit (s.shortSet n T) i)*s.terminalWeight n w (below T [i])
+  | i::w,T => if T []=s.marker n then 0 else ENNReal.ofReal (unifSplit (s.shortSet n T) i)*terminalWeight n w (below T [i])
 
 theorem measurable_terminalWeight (n : ℕ) (w : Address) : Measurable (s.terminalWeight n w) := by
   induction w with

@@ -29,14 +29,16 @@ def polynomialSchedule : Schedule where
 theorem polynomial_barrier (n : ℕ) : n^4+2 < markerDegree n := by
   by_cases hn : n=0
   · subst n; decide
-  · have h1 : n^4+2≤(n+1)^4 := by nlinarith [Nat.one_le_iff_ne_zero.mpr hn]
+  · have h1 : n^4+2≤(n+1)^4 := by
+      obtain ⟨k,rfl⟩:=Nat.exists_eq_add_of_le (Nat.one_le_iff_ne_zero.mpr hn)
+      ring_nf;omega
     have h2 : (n+1)^4 ≤ (2^n)^4 := Nat.pow_le_pow_left (n.lt_two_pow_self) 4
     apply h1.trans_lt (h2.trans_lt ?_)
     rw [←pow_mul]
     exact Nat.pow_lt_pow_right (by decide : 1<(2:ℕ)) (by nlinarith [Nat.zero_le (n*n)] : n*4<(n+2)^2)
 
 theorem polynomial_cap_lt (n : ℕ) : polynomialSchedule.cap n<polynomialSchedule.marker n := by
-  have H := Nat.lt_two_pow_self (n+2)
+  have H : n+2<2^(n+2) := Nat.lt_two_pow_self
   change n+2<2^((n+2)^2)
   exact H.trans_le (Nat.pow_le_pow_right (by decide) (by nlinarith : n+2≤(n+2)^2))
 
@@ -68,7 +70,7 @@ theorem entropyDepth_le (n : ℕ) : entropyDepth n ≤ (n+2)^2 := by
 theorem marker_atom_mass (n : ℕ) : offspring {markerDegree n}=ENNReal.ofReal (markerProb n) := by
   rw [←degree_preserving.map_eq,Measure.map_apply Measurable.of_discrete (measurableSet_singleton _)]
   have he : degree ⁻¹' ({markerDegree n}:Set ℕ)={n+1} := by
-    ext x; exact (degree_injective.eq_iff (a₁:=x) (a₂:=n+1))
+    ext x; exact (degree_injective.eq_iff (a:=x) (b:=n+1))
   rw [he,PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
   rfl
 

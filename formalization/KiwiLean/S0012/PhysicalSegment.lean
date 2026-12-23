@@ -86,7 +86,7 @@ theorem stage_star_realized {s n : ℕ} (hs : s≤n) {T : Tree} (hT : T∈everyB
     rw [S.stageKernel,if_pos hStar,show i::w=[i]++w from rfl,S.actualFlow_append_cone]
     calc
       _ ≤ keep (n+1)^(w.length+1)*(ENNReal.ofReal (unifSplit (S.censoredCandidates n U) i)*S.terminalWeight (n+1) w (below U [i])) := by
-        exact mul_le_mul_right' (pow_le_pow_of_le_one (zero_le _) (keep_le_one _) (Nat.succ_le_succ hlen)) _
+        exact mul_le_mul_left (pow_le_pow_of_le_one (zero_le _) (keep_le_one _) (Nat.succ_le_succ hlen)) _
       _ = _ := by rw [pow_succ];ac_rfl
       _ ≤ _ := H
   · simp only [List.length_append,List.length_cons]

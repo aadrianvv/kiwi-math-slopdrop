@@ -14,7 +14,7 @@ def successProb (n : ℕ) := (gw offspring).real (polynomialSchedule.capEligible
 def expectedChildren (n : ℕ) : ℝ := (markerDegree n : ℝ)*successProb (n+1)
 def minimumChildren (n : ℕ) := ⌊expectedChildren n/2⌋₊
 
-theorem successProb_le_one (n : ℕ) : successProb n≤1 := probReal_le_one
+theorem successProb_le_one (n : ℕ) : successProb n≤1 := measureReal_le_one
 
 theorem cappedAverage_bounds (n : ℕ) : 0≤cappedAverage n ∧ cappedAverage n≤baseMean := by
   refine ⟨?_,(capped_first_moment_convergence offspring baseMean_pos.le offspringMean_actual).1 _⟩
@@ -47,7 +47,6 @@ theorem simple_censor_budget (n : ℕ) :
   have hT := nearTail_poly n
   have h4 : (n:ℝ)^4≤b^4 := pow_le_pow_left₀ (Nat.cast_nonneg n) (by dsimp [b];linarith) _
   have h37 : b^3≤b^7 := pow_le_pow_right₀ hb (by decide)
-  have he (q : ℝ) : ((n+2:ℕ):ℝ)*q = b*q := by simp [b]
   simp only [Nat.cast_add,Nat.cast_ofNat]
   change b*p*(∑ i∈Finset.range L,a^i) + (L:ℝ)*b*_≤_
   calc

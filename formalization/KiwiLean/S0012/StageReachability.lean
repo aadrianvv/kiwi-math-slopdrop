@@ -13,7 +13,7 @@ variable (s : Schedule)
 
 def finiteStageMass (J : ℕ→ℕ) : ℕ→ℕ→Tree→ℝ≥0∞
   | 0,_,_=>1
-  | k+1,n,T=>∑' v,s.stageKernel J n v T*s.finiteStageMass J k (n+1) (below T v)
+  | k+1,n,T=>∑' v,s.stageKernel J n v T*finiteStageMass J k (n+1) (below T v)
 
 theorem measurable_finiteStageMass (J : ℕ→ℕ) (k n : ℕ) : Measurable (s.finiteStageMass J k n) := by
   induction k generalizing n with
@@ -26,14 +26,14 @@ theorem finiteStageMass_le_one (J : ℕ→ℕ) (k n : ℕ) (hJ : ∀ j,n≤j→0
   | succ k ih=>
     change (∑' v,_*_)≤_
     calc
-      _ ≤ ∑' v,s.stageKernel J n v T*1 := ENNReal.tsum_le_tsum (fun v=>mul_le_mul_right' (ih _ (fun j hj=>hJ _ (by omega)) _) _)
+      _ ≤ ∑' v,s.stageKernel J n v T*1 := ENNReal.tsum_le_tsum (fun v=>mul_le_mul_right (ih _ (fun j hj=>hJ _ (by omega)) _) _)
       _ ≤ _ := by simp only [mul_one,s.stageKernel_mass J n (hJ _ le_rfl) T];split <;> simp
 
 theorem finiteStageMass_anti (J : ℕ→ℕ) (k n : ℕ) (hJ : ∀ j,n≤j→0<J j) (T : Tree) :
     s.finiteStageMass J (k+1) n T≤s.finiteStageMass J k n T := by
   induction k generalizing n T with
   | zero=>exact s.finiteStageMass_le_one J 1 n hJ T
-  | succ k ih=>exact ENNReal.tsum_le_tsum (fun v=>mul_le_mul_right' (ih (n+1) (fun j hj=>hJ j (by omega)) (below T v)) _)
+  | succ k ih=>exact ENNReal.tsum_le_tsum (fun v=>mul_le_mul_right (ih (n+1) (fun j hj=>hJ j (by omega)) (below T v)) _)
 
 def stageProb (ν : Measure ℕ) [IsProbabilityMeasure ν] (J : ℕ→ℕ) (n : ℕ) :=
   atStar ν (s.marker n) (fun T => if s.stageOK J n T then (1:ℝ≥0∞) else 0)

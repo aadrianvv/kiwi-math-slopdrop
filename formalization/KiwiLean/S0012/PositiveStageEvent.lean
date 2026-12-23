@@ -30,7 +30,7 @@ theorem good_from_inf_stages {a b : ℝ} (ha : 0<a) (hab : a<b) {s : ℕ} {T : T
     have hmass : (⨅ i : ℕ,S.finiteStageMass J (i+1) s T) ≤ S.finiteStageMass J k s T :=
       (iInf_le _ k).trans (S.finiteStageMass_anti J k s hJ T)
     exact (mul_le_mul' (hkeep _) hmass).trans (by simpa only [below_nil] using H)
-  apply (lt_of_lt_of_le (mul_pos (by norm_num : (0:ℝ≥0∞)<1/2) hF) ?_).trans_le (measure_mono he)
+  apply (lt_of_lt_of_le (ENNReal.mul_pos (by norm_num : (1/2:ℝ≥0∞)≠0) hF.ne') ?_).trans_le (measure_mono he)
   rw [Eanti.measure_iInter (fun k=>(S.measurableSet_stageRays J k s T).nullMeasurableSet) ⟨0,measure_ne_top _ _⟩]
   exact le_iInf Hp
 
@@ -54,7 +54,7 @@ theorem actual_positive_goodTree {a : ℝ} (ha : 0<a) (hM : a<Real.log baseMean)
   have hlo (k : ℕ) : p*(3/4:ℝ≥0∞)≤∫⁻ T,f k T ∂μ := by
     change _≤∫⁻ T,f k T ∂gw offspring
     rw [star_condition offspring (markerDegree s) (hf k) (fun T h=>finiteStage_offroot S J k s h)]
-    apply mul_le_mul_right'
+    apply mul_le_mul_right
     have hA : atStar offspring (markerDegree s) (f k)≤1 :=
       (lintegral_mono (fun X=>h0 k (starRoot (markerDegree s) X))).trans_eq (by simp)
     exact (ENNReal.toReal_le_toReal (by norm_num) (ne_top_of_le_ne_top ENNReal.one_ne_top hA)).mp (by norm_num;exact hs (k+1))
@@ -73,7 +73,7 @@ theorem actual_positive_goodTree {a : ℝ} (ha : 0<a) (hM : a<Real.log baseMean)
     · rw [Set.indicator_of_mem hT];exact (iInf_le _ 0).trans (h0 0 T)
   have hcontra := (hinf.trans hle).trans_lt (good_mass_start h100)
   have hh : p/4 ≤ p*(3/4:ℝ≥0∞) := by
-    rw [div_eq_mul_inv];exact mul_le_mul_right' (by norm_num) _
+    rw [div_eq_mul_inv];exact mul_le_mul_right (by norm_num) _
   exact hcontra.not_ge hh
 
 #print axioms good_from_inf_stages

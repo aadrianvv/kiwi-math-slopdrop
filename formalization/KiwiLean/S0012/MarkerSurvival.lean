@@ -1,5 +1,6 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.Ring.Power
+import Mathlib.Algebra.Order.Ring.Pow
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
@@ -17,7 +18,7 @@ theorem bernoulli_union_bounds {r : ℝ} (hr : 0≤r) (hr' : r≤1) (k : ℕ) :
   induction k with
   | zero => norm_num
   | succ k ih =>
-    rw [Nat.cast_succ,pow_succ]
+    simp only [Nat.cast_succ,pow_succ (1-r) k]
     have hu := mul_le_mul_of_nonneg_left ih.2 hr
     have hq : (1-r)^k ≤ 1 := pow_le_one₀ (by linarith) (by linarith)
     have hnn := mul_nonneg hr (sub_nonneg.mpr hq)
@@ -29,7 +30,7 @@ theorem bernoulli_capped_lower {r B : ℝ} (hr : 0≤r) (hr' : r≤1) {k : ℕ} 
   have Bp : 0≤B := (Nat.cast_nonneg k).trans hk
   nlinarith [mul_nonneg (mul_nonneg (Nat.cast_nonneg k) (sq_nonneg r)) (show 0≤2*B-(k:ℝ)+1 by linarith)]
 
-theorem marker_survival_lower {p a B : ℝ} (hp : 0≤p) (ha : 0≤a) (hB : 0≤B)
+theorem marker_survival_lower {p a B : ℝ} (_hp : 0≤p) (ha : 0≤a) (hB : 0≤B)
     (z : ℕ→ℝ) (hz0 : z 0=p) (hnn : ∀ n, 0≤z n)
     (hup : ∀ n,z (n+1)≤a*z n) (hlo : ∀ n, a*z n*(1-B*z n)≤z (n+1)) :
     ∀ n, p*a^n*(1-B*p*∑ i∈Finset.range n,a^i)≤z n ∧ z n≤p*a^n := by
@@ -38,7 +39,7 @@ theorem marker_survival_lower {p a B : ℝ} (hp : 0≤p) (ha : 0≤a) (hB : 0≤
   | zero => simp [hz0]
   | succ n ih =>
     have h1 := mul_le_mul_of_nonneg_left ih.1 ha
-    have h2 := mul_le_mul_of_nonneg_left (sq_le_sq' (by linarith [hnn n,mul_nonneg hp (pow_nonneg ha n)]) ih.2) (mul_nonneg ha hB)
+    have h2 := mul_le_mul_of_nonneg_left (sq_le_sq' (by linarith [hnn n,mul_nonneg _hp (pow_nonneg ha n)]) ih.2) (mul_nonneg ha hB)
     constructor
     · apply le_trans _ (hlo n)
       rw [pow_succ,Finset.sum_range_succ]

@@ -1,5 +1,6 @@
 import KiwiLean.S0012.HeavyWitness
 import KiwiLean.S0012.SubtreeInvariance
+import KiwiLean.S0012.ReindexExtension
 
 /-! All qualifiers of the heavy Galton–Watson construction together:
 actual offspring law, moments, genuine population UNIF, Borel natural
@@ -34,6 +35,13 @@ theorem heavy_positive_exact :
     rw [polynomialSchedule.extendedFlow_leafless h];exact polynomialSchedule.actualFlow_legal_positive T v hv
   · exact heavy_gw_witness.mono fun _ h=>⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1⟩
 
+/-- Every rooted finite-child bijection, not just one already furnished
+with an ambient permutation on the absent indices, transports the law. -/
+theorem heavy_positive_natural {T U : Tree} (e : ChildIsomorphism T U) (h : InfiniteTree T) :
+    (polynomialSchedule.extendedFlow T).map (renameRay e.reindex)=polynomialSchedule.extendedFlow U :=
+  polynomialSchedule.extendedFlow_iso e.presents h
+
+#print axioms heavy_positive_natural
 #print axioms heavy_positive_exact
 end
 end KiwiLean.S0012

@@ -16,7 +16,7 @@ variable (s : Schedule)
 
 def stageRays (J : ℕ→ℕ) : ℕ→ℕ→Tree→Set BoundaryRay
   | 0,_,_=>Set.univ
-  | k+1,n,T=>⋃ (v : Address) (_ : s.stageKernel J n v T≠0),afterCone v (s.stageRays J k (n+1) (below T v))
+  | k+1,n,T=>⋃ (v : Address) (_ : s.stageKernel J n v T≠0),afterCone v (stageRays J k (n+1) (below T v))
 
 theorem measurableSet_stageRays (J : ℕ→ℕ) (k n : ℕ) (T : Tree) : MeasurableSet (s.stageRays J k n T) := by
   induction k generalizing n T with

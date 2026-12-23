@@ -60,7 +60,7 @@ theorem extendedLaw_iso {φ : Reindex} {T U : Tree} (hi : PresentsIso φ T U) (h
     have h1:=h [] trivial;have h2:=h' [] trivial
     simp only [extendedLaw,h,h',if_true,s.childLaw_apply T h1,s.childLaw_apply U h2,s.transition_iso hi i]
   · have h' : ¬Leafless U:=fun hu=>h ((leafless_iso hi).mpr hu)
-    simp only [extendedLaw,h,h',if_false,uniformChildLaw,liveChildren_nonempty hT,liveChildren_nonempty hU,dif_pos,PMF.ofFinset_apply]
+    simp only [extendedLaw,h,h',if_false,uniformChildLaw,liveChildren_nonempty hT,liveChildren_nonempty hU,dite_eq_left,PMF.ofFinset_apply]
     rw [←liveChildren_map hi];simp [unifSplit]
 
 theorem extendedFlow_iso_cone {φ : Reindex} {T U : Tree} (hi : PresentsIso φ T U) (hT : InfiniteTree T) (v : Address) :

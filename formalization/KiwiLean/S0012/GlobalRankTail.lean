@@ -64,7 +64,7 @@ theorem ballFar_prob (n : ℕ) : gw offspring (ballFar n)≤ENNReal.ofReal (2*ba
       apply Finset.sum_le_sum;intro d _
       have h:=levelHit_bound offspring d (measurableSet_farSeen n)
       rw [offspringMean_actual] at h
-      exact h.trans (mul_le_mul_right' (farSeen_prob n) _)
+      exact h.trans (mul_le_mul_right (farSeen_prob n) _)
     _ = ENNReal.ofReal ((∑ d∈Finset.range (r+1),baseMean^d)*a) := by
       rw [←Finset.sum_mul,←ENNReal.ofReal_mul (Finset.sum_nonneg (fun i _=>pow_nonneg baseMean_pos.le i)),
         ENNReal.ofReal_sum_of_nonneg (fun i _=>pow_nonneg baseMean_pos.le i)]

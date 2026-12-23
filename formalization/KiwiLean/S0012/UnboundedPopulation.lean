@@ -45,7 +45,7 @@ theorem population_upper_unbounded (ν : Measure ℕ) [IsProbabilityMeasure ν]
       (root_preserving ν).measure_preimage (s:={k}) (measurableSet_singleton _).nullMeasurableSet]
     unfold H; rw [Measure.infinitePi_pi _ (fun _ _ => hmE)]
     simp only [Finset.prod_const, Finset.card_range]
-    exact mul_pos (pos_iff_ne_zero.mpr hkpos) (pow_pos (pos_iff_ne_zero.mpr hp) _)
+    exact ENNReal.mul_pos hkpos (pow_ne_zero _ hp)
   apply hP.trans_le (measure_mono_ae ?_)
   filter_upwards [hsm] with T ht h
   have hroot : T []=k := h.1
