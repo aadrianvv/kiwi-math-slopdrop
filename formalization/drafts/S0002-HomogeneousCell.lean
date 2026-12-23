@@ -36,16 +36,16 @@ theorem eval_T (x y : ℝ) (X Y Z : Poly) (hL : evalPoly x y L ≠ 0) :
   field_simp
   ring
 
-theorem cell_normalized_nonneg {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
+theorem cell_normalized_nonneg_of_eval {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
     (X Y Z : Poly) (hvalid : valid terms = true)
-    (hc : polyNonneg (accumulate (rNumerator X Y Z) (tNumerator X Y Z) terms) = true) :
+    (hc : 0 ≤ evalPoly x y (accumulate (rNumerator X Y Z) (tNumerator X Y Z) terms)) :
     let l := evalPoly x y L
     0 ≤ normalizedSum
       (rad (evalPoly x y X/(24*l)) (evalPoly x y Y/(24*l)) (evalPoly x y Z/(24*l)))
       (triple (evalPoly x y X/(24*l)) (evalPoly x y Y/(24*l)) (evalPoly x y Z/(24*l))) terms := by
   dsimp
   have hl : 0 < evalPoly x y L := by rw [eval_L]; positivity
-  have h := evalPoly_nonneg hx hy hc
+  have h := hc
   rw [eval_accumulate, eval_R x y X Y Z hl.ne', eval_T x y X Y Z hl.ne', homogeneous_eq _ _ _ _ hvalid] at h
   exact nonneg_of_mul_nonneg_left h (pow_pos hl 24)
 end
