@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "scope": "Genuine column-readdressed complete trial and returned measured greedy frame price for any supplied true geometric row with its checked static ordering. Does not yet assert that every scaled fixed-host instance emits such a row or a complete bit-time bound.",
+  "module": "KiwiLean.R412.SearchListedCore",
+  "strict_command": "lean -j1 -DwarningAsError=true --error=hasSorry -o KiwiLean/R412/SearchListedCore.olean KiwiLean/R412/SearchListedCore.lean",
+  "source_sha256": "bfa92dc2fe1521e76ed84b052a86f7719901c333da09051df5f38db7dbbffca4",
+  "object_sha256": "de67da73f257d5de3605f1bae24d9026a219966b10602356da2f6200fa6bd314",
+  "log_sha256": "67bf608612a1d36b804ffa2bf40db94be24cbdc987c9f5c709cd11be8a1143f9",
+  "checked_declarations": [
+    "KiwiLean.R412.Perturbation.Exact.Blueprint.SameDrawing.orders",
+    "KiwiLean.R412.Perturbation.Exact.Blueprint.SameDrawing.frame",
+    "KiwiLean.R412.Routing.Scheme.listed_grid",
+    "KiwiLean.R412.Routing.Scheme.listed_fails",
+    "KiwiLean.R412.Routing.Scheme.listed_guarded_round",
+    "KiwiLean.R412.Routing.Scheme.listed_round_semantics",
+    "KiwiLean.R412.Routing.Code.wins_of_submission",
+    "KiwiLean.R412.Routing.Code.wins_of_packet",
+    "KiwiLean.R412.Routing.Scheme.Catalogue.Junctions.Ports.actual_greedy_layout",
+    "KiwiLean.R412.Perturbation.Exact.Accepted.locate_trace",
+    "KiwiLean.R412.Perturbation.Exact.Accepted.display_trace",
+    "KiwiLean.R412.Routing.Scheme.Catalogue.Junctions.Ports.listed_frame_price",
+    "KiwiLean.R412.Routing.Scheme.Catalogue.Junctions.Ports.listed_submit_wins"
+  ],
+  "receipt": "START=2026-12-23T04:10:50Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\nbfa92dc2fe1521e76ed84b052a86f7719901c333da09051df5f38db7dbbffca4  KiwiLean/R412/SearchListedCore.lean\n'KiwiLean.R412.Perturbation.Exact.Blueprint.SameDrawing.orders' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Perturbation.Exact.Blueprint.SameDrawing.frame' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Scheme.listed_grid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Scheme.listed_fails' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Scheme.listed_guarded_round' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Scheme.listed_round_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Code.wins_of_submission' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Code.wins_of_packet' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Scheme.Catalogue.Junctions.Ports.actual_greedy_layout' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Perturbation.Exact.Accepted.locate_trace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Perturbation.Exact.Accepted.display_trace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Scheme.Catalogue.Junctions.Ports.listed_frame_price' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Scheme.Catalogue.Junctions.Ports.listed_submit_wins' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nreal 7.10\nuser 5.48\nsys 1.63\nEXIT=0\nEND=2026-12-23T04:10:57Z\nbfa92dc2fe1521e76ed84b052a86f7719901c333da09051df5f38db7dbbffca4  KiwiLean/R412/SearchListedCore.lean\nde67da73f257d5de3605f1bae24d9026a219966b10602356da2f6200fa6bd314  .lake/build/lib/lean/KiwiLean/R412/SearchListedCore.olean\n"
+}
