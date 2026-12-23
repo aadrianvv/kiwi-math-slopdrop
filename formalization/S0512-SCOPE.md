@@ -1,6 +1,6 @@
 # S0512 formalization scope
 
-Status: 🟡 verified dual algebra, explicit finite attaining laws, the complete calibrated dual bound (manuscript equation (3)), and calibrated mixture infrastructure; exact fixed-prior regimes remain open.
+Status: 🟡 verified dual algebra, explicit nonlinear and flat finite attaining laws, the complete calibrated dual bound (manuscript equation (3)), reflection, and calibrated mixtures; the exact fixed-prior supremum remains open.
 
 ## Checked statements
 
@@ -28,7 +28,11 @@ Under the stated positivity and denominator hypotheses, the module proves every 
 
 `KiwiLean/S0512/Regimes.lean` proves the exact feasibility equivalence `dual_bound_iff_feasible`, the factorization `feasiblePoly = 2(l-e)^2 + 1-3e`, and the threshold characterization for `e > 1/3`. It proves strict monotonicity and roundtrips for `pairPrior` and `pairRoot`, with `pairPrior(e) = S` and `pairRoot(p)` in `[0,e]` for `p ∈ [0,S]`. `finite_law_nonlinear` constructs the actual calibrated eight-atom attaining law with prior `p` and disagreement `nonlinearG d p` for every `p ∈ [0,S]`. For feasible `pairRoot p`, `calibrated_nonlinear_upper_of_feasible` proves the matching upper bound for every finite calibrated law; `feasiblePairRoot_of_le_thresholdP` discharges feasibility throughout `p ≤ p₀` in the `d < 2/3` regime, and `feasiblePairRoot_of_e_le_third` covers `e ≤ 1/3`.
 
-`KiwiLean/S0512/Mixing.lean` defines finite laws on `Ω₁ ⊕ Ω₂` with left mass weighted by `μ` and right mass by `1-μ`. It proves nonnegativity for `μ ∈ [0,1]`, preservation of total mass one, and exact affine formulas for expectation, prior, and disagreement. The filtered forecast-fiber mass and outcome formulas prove that mixing preserves `General.PointCalibrated` for both forecasts. This is the infrastructure required for the manuscript’s reflected flat and affine attaining constructions; those constructions are not yet packaged.
+`KiwiLean/S0512/Mixing.lean` defines finite laws on `Ω₁ ⊕ Ω₂` with left mass weighted by `μ` and right mass by `1-μ`. It proves nonnegativity for `μ ∈ [0,1]`, preservation of total mass one, and exact affine formulas for expectation, prior, and disagreement. The filtered forecast-fiber mass and outcome formulas prove that mixing preserves `General.PointCalibrated` for both forecasts.
+
+`KiwiLean/S0512/Law.lean` bridges the eight-atom construction to `General` laws on `ForecastAtom × Bool`, including total mass, prior, both calibrations, and disagreement. `KiwiLean/S0512/Reflect.lean` defines `(B,X,Y) ↦ (1-B,1-X,1-Y)` and proves exact prior `1-π`, unchanged disagreement, preserved forecast bounds, and fiberwise calibration without denominators.
+
+`KiwiLean/S0512/Construction.lean` packages these as `FiniteAttainingLaw`, with constructors for the nonlinear law, reflection, and arbitrary calibrated mixtures. It proves the scalar mixing-weight interval and prior identities, `P = 1-S`, and `nonlinearG d S = S`. `flatFiniteLaw` now constructs an actual finite calibrated attaining law with prior `p` and disagreement `S` for every `p` between `S` and `P`, in either order, including the degenerate `S = P` case. This covers all flat attaining constructions needed by both manuscript regimes; the matching unconstrained upper bound is still separate.
 
 ## Reproducible verification
 
@@ -38,8 +42,8 @@ From `formalization` run:
 ./replays/check-s0512.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `Dual.lean`, `FiniteLaw.lean`, `General.lean`, `DualPointwise.lean`, `DualExpectation.lean`, `Regimes.lean`, and `Mixing.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints forty-nine axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script builds the pinned dependencies, checks source hashes, compiles `Dual.lean`, `FiniteLaw.lean`, `General.lean`, `DualPointwise.lean`, `DualExpectation.lean`, `Regimes.lean`, `Mixing.lean`, `Law.lean`, `Reflect.lean`, and `Construction.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints seventy-five axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The threshold ordering `p₀ < P < 1/2`, the independent unconstrained Burdzy–Pal upper bound `S`, all affine/flat regimes and endpoints, the packaged flat/affine attaining constructions using the now-verified mixture API, both directions of every complete fixed-prior formula, and the literal supremum `F_d(p)` remain unformalized. The nonlinear upper bound and attaining law are proved on the feasible range, but these do not by themselves constitute the complete ranked theorem.
+The threshold ordering `p₀ < P < 1/2`, the independent unconstrained Burdzy–Pal upper bound `S`, the affine regime and endpoints, the packaged affine attaining construction, both directions of every complete fixed-prior formula, and the literal supremum `F_d(p)` remain unformalized. The nonlinear upper bound and attaining law are proved on the feasible range, and all flat attaining laws are now constructed, but these do not by themselves constitute the complete ranked theorem.

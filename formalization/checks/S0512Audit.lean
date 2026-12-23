@@ -4,6 +4,9 @@ import KiwiLean.S0512.DualPointwise
 import KiwiLean.S0512.DualExpectation
 import KiwiLean.S0512.Regimes
 import KiwiLean.S0512.Mixing
+import KiwiLean.S0512.Law
+import KiwiLean.S0512.Reflect
+import KiwiLean.S0512.Construction
 
 #print axioms KiwiLean.S0512.one_sub_dualC_mul_denom
 #print axioms KiwiLean.S0512.capped_dual_identity
@@ -54,3 +57,29 @@ import KiwiLean.S0512.Mixing
 #print axioms KiwiLean.S0512.fiberMass_mixMass
 #print axioms KiwiLean.S0512.fiberOutcome_mixMass
 #print axioms KiwiLean.S0512.pointCalibrated_mixMass
+#print axioms KiwiLean.S0512.lawMass_nonneg
+#print axioms KiwiLean.S0512.lawMass_total
+#print axioms KiwiLean.S0512.lawPrior
+#print axioms KiwiLean.S0512.lawCalibratedX
+#print axioms KiwiLean.S0512.lawCalibratedY
+#print axioms KiwiLean.S0512.lawDisagreement
+#print axioms KiwiLean.S0512.outcome_reflectB
+#print axioms KiwiLean.S0512.prior_reflectB
+#print axioms KiwiLean.S0512.prior_reflectB_eq_one_sub
+#print axioms KiwiLean.S0512.disagreement_reflectForecast
+#print axioms KiwiLean.S0512.fiberMass_reflectForecast
+#print axioms KiwiLean.S0512.fiberOutcome_reflectB
+#print axioms KiwiLean.S0512.pointCalibrated_reflectB
+#print axioms KiwiLean.S0512.reflectForecast_nonneg
+#print axioms KiwiLean.S0512.reflectForecast_le_one
+#print axioms KiwiLean.S0512.nonlinearFiniteLaw
+#print axioms KiwiLean.S0512.FiniteAttainingLaw.reflect
+#print axioms KiwiLean.S0512.FiniteAttainingLaw.mix
+#print axioms KiwiLean.S0512.mixWeight_mem
+#print axioms KiwiLean.S0512.mixWeight_prior
+#print axioms KiwiLean.S0512.flatS_nonneg
+#print axioms KiwiLean.S0512.flatP_eq_one_sub_flatS
+#print axioms KiwiLean.S0512.high_forecastE
+#print axioms KiwiLean.S0512.nonlinearG_flatS
+#print axioms KiwiLean.S0512.flatBaseFiniteLaw
+#print axioms KiwiLean.S0512.flatFiniteLaw
