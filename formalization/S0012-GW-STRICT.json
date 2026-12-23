@@ -136,13 +136,6 @@
       "audit": "'KiwiLean.S0012.measurable_level_past' depends on axioms: [propext, Classical.choice, Quot.sound]"
     },
     {
-      "module": "KiwiLean/S0012/MarkerCount",
-      "source_sha256": "11b20388be575ec790a8214dc49fbc6bc0c2fe260c2546934caa85b170b8557d",
-      "object_sha256": "013b0a5aea247ea6011a4bf7100eddefce1cfd4a86e4b35195f258dc94d62ba3",
-      "log_sha256": "d56e1aebee64535454c848cbe8029e113ac55318959a22137c79ee7f0dfca86f",
-      "audit": "'KiwiLean.S0012.cappedCount_mean' depends on axioms: [propext, Classical.choice, Quot.sound]"
-    },
-    {
       "module": "KiwiLean/S0012/GenerationFresh",
       "source_sha256": "31924d9c80f5af844c9ff44c329aacb1331279dc7adbe2573c89befa5732a986",
       "object_sha256": "9967dea87e945732e189790b1b2b215279f10132d7d035e46aaf3be677240302",
@@ -372,6 +365,34 @@
       "object_sha256": "2620fc8c46121e242d17cff29268bd1e57e483d3403cb085f6c2af210bf6607f",
       "log_sha256": "f76736ccc9e9964508acba7db9e7f5b1b1cba493af73f2b5c2a55eb5ff11e9db",
       "audit": "'KiwiLean.S0012.star_failure_budget' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/ShortestRoute",
+      "source_sha256": "fd8a9b35278f7d2470e4ccf43b154e9c99343a60e0ece5c80f4f66d04240cee4",
+      "object_sha256": "8e3214314b8ec2d33e85a558dfc6c67aab5c66aa342fa2e7ec0a6780fb0650f6",
+      "log_sha256": "5bedf9657d0ba8251314e54479f1753449a0864d9db88dce7e5f39f43ef7e6ca",
+      "audit": "'KiwiLean.S0012.Schedule.eligible_shortPlan_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.Schedule.shortPlan_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/RouteDivergence",
+      "source_sha256": "e277999cc2be9ddf1e1b4dd0a4a7d2e2306ec2bf15737d89e6bd6d21d8960466",
+      "object_sha256": "c3ed943946f3051838015cc463da2848d95167acca632988cfc32e446dafb2c0",
+      "log_sha256": "5fe8e5a183c30781b2b3fe19b5d23a274d1966a8221ff50ecc6873aa2e1c9e3f",
+      "audit": "'KiwiLean.S0012.higher_way_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.Schedule.censored_route_of_sides_clean' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/MarkerCount",
+      "source_sha256": "11b20388be575ec790a8214dc49fbc6bc0c2fe260c2546934caa85b170b8557d",
+      "object_sha256": "013b0a5aea247ea6011a4bf7100eddefce1cfd4a86e4b35195f258dc94d62ba3",
+      "log_sha256": "d56e1aebee64535454c848cbe8029e113ac55318959a22137c79ee7f0dfca86f",
+      "audit": "'KiwiLean.S0012.cappedCount_mean' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/MarkerSurvival",
+      "source_sha256": "7042f949b7a7e115f55d9c83a30b5859c9b4eee729cf6b6a01a846dafc2351a7",
+      "object_sha256": "8a6bf1027e3137905e71e3e2505cc744babf693d3eb3e9e385775233999936ef",
+      "log_sha256": "df172d724a765046a5c66f1f9b8fa96b332381b0f21ae35e573c01e5435e58e1",
+      "audit": "'KiwiLean.S0012.marker_survival_lower' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
