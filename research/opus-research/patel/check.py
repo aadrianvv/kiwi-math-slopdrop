@@ -1,5 +1,5 @@
-"""Floating-point checks for PROOF.md (exploration only; nothing in the proof depends on them).
-Run: python check.py      (needs numpy, mpmath, sympy; about a minute)
+"""Symbolic and floating-point checks for PROOF.md (exploration only; nothing in the proof depends on them).
+Run: python check.py      (needs numpy, mpmath, sympy; a few minutes)
 
 Notation: b = p-1-2*alpha, A = p+b = 2p-1-2*alpha, w = 1/(1-z).
 """
