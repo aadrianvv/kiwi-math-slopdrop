@@ -816,9 +816,9 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 
 [Both ranked scopes](S0012-SCOPE.md) are verified: the strictly positive intrinsic heavy-tailed witness on actual boundary measures, and the general finite-extra-power strict dimension-drop theorem. [Strict replay](replays/check-s0012.sh).
 
-## S0256: sign-real Elsner bound (global inequality verified)
+## S0256: sign-real Elsner bound (✅ full closure)
 
-[Finite-sign averaging, spectral-radius infrastructure, and orthonormal Hadamard assembly](S0256-SCOPE.md) prove the complete global two-matrix Hölder inequality in every positive dimension, including the dimension-one convention, and an explicit uniform bounded-set corollary. A general positive-eigenvector Perron criterion computes the sign-real radius for nonnegative matrices. Only instantiation of the formal optimal-exponent sharpness family and its asymptotics remain outside the checked scope. Run `./replays/check-s0256.sh` for the strict seven-module cold replay and axiom audit.
+[Finite-sign averaging, spectral-radius infrastructure, orthonormal Hadamard assembly, and the explicit sharpness family](S0256-SCOPE.md) prove the complete global two-matrix Hölder inequality in every positive dimension, including the dimension-one convention, and an explicit uniform bounded-set corollary. The family `I + J + εE_{n1}` has exact radius gap `ε^(1/(n+1))` and perturbation norm `|ε|`; an explicit counterexample rules out every larger exponent with the literal norm factor. `s0256_ranked_closure` packages the bound and optimality. Run `./replays/check-s0256.sh` for the strict eight-module cold replay and 42 allowed-axiom reports.
 
 ## S0333: downward-chain absorption (partial excursion algebra)
 

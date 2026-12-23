@@ -1,4 +1,4 @@
-import KiwiLean.S0256.Perron
+import KiwiLean.S0256.Sharpness
 
 #print axioms KiwiLean.S0256.abs_det_le_prod_norm_euclideanCol
 #print axioms KiwiLean.S0256.euclideanCol_eq_toEuclideanCLM_basisVector
@@ -31,3 +31,14 @@ import KiwiLean.S0256.Perron
 #print axioms KiwiLean.S0256.signRealRadius_le_of_nonneg_of_pos_eigenvector
 #print axioms KiwiLean.S0256.le_signRealRadius_of_isRealEigenvalue
 #print axioms KiwiLean.S0256.signRealRadius_eq_of_nonneg_of_pos_eigenvector
+#print axioms KiwiLean.S0256.familyT_pow
+#print axioms KiwiLean.S0256.elsnerFamily_mulVec
+#print axioms KiwiLean.S0256.signRealRadius_elsnerFamily
+#print axioms KiwiLean.S0256.signRealRadius_base
+#print axioms KiwiLean.S0256.elsnerFamily_norm_le
+#print axioms KiwiLean.S0256.norm_elsnerFamily_sub_zero
+#print axioms KiwiLean.S0256.exists_familyT_counterexample
+#print axioms KiwiLean.S0256.elsnerFamily_no_uniform_improved_exponent
+#print axioms KiwiLean.S0256.elsnerFamily_no_improved_norm_factor
+#print axioms KiwiLean.S0256.elsner_exponent_optimal
+#print axioms KiwiLean.S0256.s0256_ranked_closure

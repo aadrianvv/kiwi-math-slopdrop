@@ -5,7 +5,8 @@ lake build Mathlib.Analysis.InnerProductSpace.Orientation Mathlib.Analysis.CStar
   Mathlib.Analysis.SpecificLimits.Basic Mathlib.Analysis.Polynomial.Order \
   Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff Mathlib.LinearAlgebra.Matrix.ToLinearEquiv \
   Mathlib.Order.ConditionallyCompleteLattice.Finset Mathlib.Analysis.InnerProductSpace.PiL2 \
-  Mathlib.Analysis.SpecialFunctions.Pow.Real
+  Mathlib.Analysis.SpecialFunctions.Pow.Real Mathlib.LinearAlgebra.Matrix.Charpoly.Basic \
+  Mathlib.Tactic.FinCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
 cold=$(mktemp -d)
 trap 'rm -rf "$cold"' EXIT
 old=$(lake env printenv LEAN_PATH)
@@ -17,7 +18,7 @@ for path in "${paths[@]}"; do
 done
 sha256sum -c replays/s0256-source.sha256
 mkdir -p "$cold/KiwiLean/S0256"
-for module in MatrixNorm SignAverage Eigenvalue Radius Orthonormal Elsner Perron; do
+for module in MatrixNorm SignAverage Eigenvalue Radius Orthonormal Elsner Perron Sharpness; do
   lean -j1 -DwarningAsError=true --error=hasSorry \
     -o "$cold/KiwiLean/S0256/$module.olean" "KiwiLean/S0256/$module.lean"
 done
