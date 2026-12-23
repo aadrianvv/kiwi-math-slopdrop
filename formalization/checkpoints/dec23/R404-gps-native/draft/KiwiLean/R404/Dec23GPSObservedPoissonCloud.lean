@@ -23,7 +23,7 @@ theorem ClockBins.row_kernel (m : FiniteMeasure Z) (φ : J→Z→ᵇℝ) (nn : �
   change (∫u : J→Cloud Z, ∏j, sampleRead (fun z => Real.exp (-φ j z)) (u j) ∂Measure.pi (fun j => actualCloud (B.width j • m)))=_
   rw [integral_fintype_prod_eq_prod (fun j => sampleRead (fun z => Real.exp (-φ j z)))]
   simp_rw [actual_cloud_laplace _ _ (nn _),FiniteMeasure.toMeasure_smul,integral_smul_nnreal_measure,NNReal.smul_def,smul_eq_mul]
-  rw [←Real.exp_sum,←Finset.sum_neg_distrib]
+  rw [←Real.exp_sum,Finset.sum_neg_distrib]
   congr 2
   change (∑j,(B.width j:ℝ)*(∫z,1-Real.exp (-φ j z) ∂(m:Measure Z)))=∫z,B.bill φ nn z ∂(m:Measure Z)
   simp_rw [B.bill_val]
@@ -42,6 +42,7 @@ theorem ClockBins.signed_sample_kernel (m : FiniteMeasure Z) (φ ψ : J→Z→�
   congr 1
   change _= -(∫z,B.bill φ nn z+B.bill ψ mm z ∂(m:Measure Z))
   rw [integral_add ((B.bill φ nn).integrable (μ:=(m:Measure Z))) ((B.bill ψ mm).integrable (μ:=(m:Measure Z)))]
+  unfold GPSBump.evaluate
   ring
 
 variable [MeasurableSpace (FiniteMeasure Z)]

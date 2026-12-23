@@ -104,6 +104,19 @@
       "axiom_output": "'KiwiLean.R404.GPSArc.nearest_access' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.GPSArc.accessible_trim' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
     {
+      "source": "a13773eb0affb9ec385827d2ec90fd85b1dcf060a1403bed0abdc6a4a8b3ca2c",
+      "dependencies": {
+        "KiwiLean.R404.Dec23GPSPhysicalClockArms": "042a997fa862101b7108f4e56bf163843c644356dfa340db99d277b93b00f5fa",
+        "KiwiLean.R404.TriangularRectangleWalkDrawing": "b3ff945518271052588def14fc0640118468ad991cbb6ea079120e9b018593c9"
+      },
+      "object": "c443557dfa7e84496ce31fccba80e05a4a2e52f16f57571f1cf808e8c70665d2",
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "module": "KiwiLean.R404.Dec23GPSArmSeparation",
+      "axiom_output": "'KiwiLean.R404.Triangular.GPSLocal.opposite_clusters' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
       "source": "c725a604567a72d31a49282c869bcb8afd4545e414af8958304735309bb68ed8",
       "dependencies": {
         "KiwiLean.R404.Dec23GPSLocalBump": "dc1e49059c10656862854e8b108790e07f12ec29671f8d9128edab0a9dc61f41"
@@ -941,6 +954,19 @@
       "axiom_output": "'KiwiLean.R404.GPSBump.scaled_measure_laplace' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
     {
+      "source": "15a34c867734b6a8cadb368135aeffa0d8524914b5d02c72bbdc609a774b632e",
+      "dependencies": {
+        "KiwiLean.R404.Dec23GPSArmSeparation": "c443557dfa7e84496ce31fccba80e05a4a2e52f16f57571f1cf808e8c70665d2",
+        "KiwiLean.R404.Dec23GPSLocalImportant": "d798a02d4823e877af723d4dbda45498861809f1e01f35a2d868a73eb49bea94"
+      },
+      "object": "0ea1a5f4ea0a3867c6199a8d3f46abfb597b3880f08214e644b0e84854f878e3",
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "module": "KiwiLean.R404.Dec23GPSSecondPivot",
+      "axiom_output": "'KiwiLean.R404.Triangular.GPSLocal.essential_wire' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.GPSLocal.second_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
       "source": "d121ae79183d6d78db4bd57096f10e63ecd48a1f5b9bab299de354c442e4e5fa",
       "dependencies": {},
       "object": "1e69cd87dc24b6717adfcdb5c52a3bdd180641e0ffa5636230c8431c79c17a54",
@@ -1112,6 +1138,19 @@
       "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "module": "KiwiLean.R404.Dec23GPSUnstablePivotCost",
       "axiom_output": "'KiwiLean.R404.GPSCutoff.unstable_activation_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.GPSCutoff.discrete_cutoff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "source": "deb4bc8eb5830f388159040821cd89f9c88ee96d3c7284b2d77dfb38d23c2a62",
+      "dependencies": {
+        "KiwiLean.R404.Dec23GPSLocalImportant": "d798a02d4823e877af723d4dbda45498861809f1e01f35a2d868a73eb49bea94",
+        "KiwiLean.R404.Dec23NolinRelaxedBoundary": "ea0fe05a8d730382c608367d8c8c3d43290c9628b744908c43c25f63961ff921"
+      },
+      "object": "1feaed09be925fddef8e6e77dc8196ef0e02e432886ea4069d8c3de4aadcfbce",
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "module": "KiwiLean.R404.Dec23GPSWildcardAnnulus",
+      "axiom_output": "'KiwiLean.R404.Triangular.GPSLocal.wildcard_crop' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.GPSLocal.static_mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
     {
       "source": "3b47fe31336baf050c29bc3d1ece177f079913d694a79c33168b03f0fdee0d5d",

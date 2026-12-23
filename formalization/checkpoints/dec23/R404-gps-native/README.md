@@ -326,6 +326,10 @@ Native network_of_fixed_background, true_switch_network and network_guard constr
 
 Two current proof chains are staged. One proves GPS's exceptional *developing* four-arm estimate: a single-site change pivotal for four alternating arms is pivotal for one isolated monochromatic terminal connection by a discrete winding separation; independent holes and dyadic spatial counting then lead to a small factor of the cutoff to the 3/4. The other proves a true mesh stabilization: all macroscopic channels at an initially four-armed hex attach to one of the four distinguished annular sectors unless there are five disjoint ordinary arms; the cost is charged only at an activated initial four-arm site. With no fifth arm, repainting a whole small box in the switch color preserves every connection of the exterior boundary, even when the real walk revisits the collar. These files are checkpointed in draft unless separately promoted by the exact-source receipt. This is not a proof of critical Smirnov, GPS unmarked pivotal-measure convergence, or full near-critical weak convergence.
 
+At this checkpoint the topological bottleneck has direct native receipts: opposite_clusters, essential_wire, second_pivot, wildcard_crop and static_mixed_bound on the literal old lattice geometry. The four-arm pivot is therefore not a new unproved geometric premise. The rest of the nonlinear bootstrap is still under replay.
+
+The additional Poisson coupling candidates establish finite laws rather than asserting uniqueness from Laplace values: the iid-sampled cloud has void functional exp(-μ(A)), disjoint cell occupancies have the independent Bernoulli law, and the two statistics 0^N and 2^(-N) bound the probability of multiple hits in a cell by μ(A)^2/2. Such draft sources are not reported as native until their exact per-source receipts land.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
@@ -338,6 +342,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSAnnealedPivotal`
 - `KiwiLean.R404.Dec23GPSArcBoundaryMatch`
 - `KiwiLean.R404.Dec23GPSArcNearest`
+- `KiwiLean.R404.Dec23GPSArmSeparation`
 - `KiwiLean.R404.Dec23GPSAtomicPivotalMean`
 - `KiwiLean.R404.Dec23GPSBinnedKernel`
 - `KiwiLean.R404.Dec23GPSBumpExpectation`
@@ -405,6 +410,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSQuadTiling`
 - `KiwiLean.R404.Dec23GPSReferenceSigns`
 - `KiwiLean.R404.Dec23GPSScaledMeasureLaplace`
+- `KiwiLean.R404.Dec23GPSSecondPivot`
 - `KiwiLean.R404.Dec23GPSSharpRate`
 - `KiwiLean.R404.Dec23GPSSignedCutoffDriver`
 - `KiwiLean.R404.Dec23GPSSignedUnmarkedDriver`
@@ -419,6 +425,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSUniformPoisson`
 - `KiwiLean.R404.Dec23GPSUnstablePivot`
 - `KiwiLean.R404.Dec23GPSUnstablePivotCost`
+- `KiwiLean.R404.Dec23GPSWildcardAnnulus`
 - `KiwiLean.R404.Dec23GPSWindowMetric`
 
 The fully literal incumbent signature extraction and exact adapter bodies are separately saved under `formalization/optional/r404-gps-signature-replay`, with byte offsets and SHA-256 values in `signature-identity.json`. These draft adapter sources count as checked only when accompanied by an explicit matching signature receipt.
