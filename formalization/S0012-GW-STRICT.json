@@ -344,6 +344,34 @@
       "object_sha256": "a25912115103c9ac9f1eab22695c866e558eee8fd7b15c0e01bb6f9e2248a65e",
       "log_sha256": "b59661d4ea01938e2efa48c56cde5df5ceff6536400a32e791d14d05c726debb",
       "audit": "'KiwiLean.S0012.measurable_flow_of_cones' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.measure_ext_cones' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/RouteMeasurable",
+      "source_sha256": "0d633f0df6cc2d28c90995ffd5913e587a781c10e0f15a8cc67dded987814f16",
+      "object_sha256": "9fa8123b8fbba668f12c4629a590571da783b0fa5220249b686be3f0e346da1e",
+      "log_sha256": "ec43934b73670328230eae9ede98e7c6cf208ee2d015c7a1cae287f6106d11f5",
+      "audit": "'KiwiLean.S0012.Schedule.measurable_transition' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.Schedule.childLaw_apply' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/FlowAmplification",
+      "source_sha256": "8366fb07987d4d2c43483fbcb0783acff85f0ce0e8368782311db677309936bc",
+      "object_sha256": "fc9f48e1724c932ae63b68379b315234d39648f439965f45dfe097c79e2a036d",
+      "log_sha256": "463664c965653d7619ab573a5930913f185d6e885f31e9ca85d027fb8646e2b5",
+      "audit": "'KiwiLean.S0012.measurable_goodTree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.ae_full_mass_lower_of_positive_routes' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/MarkerTail",
+      "source_sha256": "8b38f76989c12e829a94224a07d145c21885faa7741edec3598dcd664e45f741",
+      "object_sha256": "42106f0a2bf2d9520d1e24d55fabfadd7773284263d50bfc26567de6b964e8ec",
+      "log_sha256": "f9fa88ea6402e5062fa7d85ce4c80f9c3cc70652c5340c2a10e174fdd0b75894",
+      "audit": "'KiwiLean.S0012.markerTail' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.ordinary_has_large_mean' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/StarBinomial",
+      "source_sha256": "e8015f548abab0c50a32799a25368c67e8534979058e6b9e706a605c15e82025",
+      "object_sha256": "2620fc8c46121e242d17cff29268bd1e57e483d3403cb085f6c2af210bf6607f",
+      "log_sha256": "f76736ccc9e9964508acba7db9e7f5b1b1cba493af73f2b5c2a55eb5ff11e9db",
+      "audit": "'KiwiLean.S0012.star_failure_budget' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
