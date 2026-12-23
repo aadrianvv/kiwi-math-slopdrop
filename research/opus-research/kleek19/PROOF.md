@@ -189,3 +189,34 @@ that Grünbaum attributes to Eggleston, which must concern arbitrary intersectio
 Problem: J. W. Green, *On families of sets closed with respect to products, translations, and point reflections*, Anais Acad. Brasil. Ci. 24 (1952), 241–244; V. Klee (1960), K19.
 Planar case: H. G. Eggleston, *Intersections of open plane sets*, in: Studies in Pure Mathematics (presented to Richard Rado), Academic Press, 1971, pp. 53–57 (as cited by Grünbaum).
 Status in higher dimensions and the opposite conjecture: B. Grünbaum's comments in the retyped edition.
+
+## Remarks added after the review
+
+An independent AI referee, instructed to be hostile because the result contradicts Grünbaum's conjecture, found the
+text **correct as written, with no repair needed** ([report](../kleek19-review/REPORT.md)). The coordinating session
+also verified every step of Sections 1–4 by hand (Lemma 1; the constants and facts (1)–(5); both cases of Claim A;
+Claim B; display (9); Section 4) and found no error. This is not human peer review.
+
+1. **Sources found by the referee** (zbMATH reviews; the papers themselves were not read). H. G. Eggleston 1971
+   (Zbl 0217.46701): his theorem is exactly the case n = 2 of the Theorem above (translations only, an arbitrary set
+   of them, a convex set with interior points), and the review says the higher-dimensional case was not known.
+   J. W. Green 1952 (Zbl 0048.08605): the review words the closure as "the intersection of any two elements". That
+   is probably loose wording, since Green's own listed result that every such family contains a group would fail for
+   finite intersections; but under that literal reading Section 5 makes the answer NO, trivially. Section 7 should
+   cite both reviews and Section 5 should mention this wording.
+2. **The weakest step, Claim A, Case 2 (the sweep that raises the dimension), holds.** The whole relative boundary
+   of D stays free during the sweep because |b| < τ₀ + 2η ≤ 2r; the relative boundary of the prism is the lateral
+   part plus the two ends, and both are free; maximality is over all contact sets for the direction e, anywhere in
+   Eⁿ, which is what the argument needs (the text should say so explicitly). Display (9) is a true "if and only if",
+   so S_T is exactly convex near 0. In Section 4 the erosion only removes far-away parts and never cuts C.
+3. **Tests by the referee** (exact rational incidence tests on finite truncations; evidence, not proof). The
+   construction was run on a level-3 Koch island, a square minus accumulating points and needles, random voxel
+   solids in E³ and a cube minus needle stars in E³ (8 runs); contact sets of dimension 0, 1 and 2 occurred; 0
+   convexity failures in 4,000 midpoint tests and 0 in 4,000 boundary-pair tests. Some E³ samples had very few
+   interior points. The coordinating session reran this script.
+4. **An addition by the referee** (its report, Section 6; checked by no one else): for every n ≥ 1 there is a
+   nonempty bounded open U such that no *countable* intersection of translates of U and −U is a convex set with
+   more than one point. So uncountable subfamilies are unavoidable in the Theorem.
+5. **Priority.** No solution for n ≥ 3 was found (general web search, zenodo.org, hexagonmath.org, OpenAlex,
+   Crossref). Because the proof is short, an earlier solution cannot be excluded. Not checked: the full texts of
+   Green and Eggleston, Croft–Falconer–Guy, MathSciNet; one arXiv query returned nothing and one was refused.

@@ -37,7 +37,7 @@ def run(d,A,N):
     s=Staged(d,A,N); TH,WT=simplex_nodes(d,A); ends=np.r_[s.leps,s.lt[1:]]; ref=s.logell[d]
     st=np.zeros(d+1); H=np.zeros(d+1); lR=s.lt[d]; viol=0.
     for j in range(d+1):
-        L=ends[j+1]-ends[j]; c=[0,.25,.5,1,2,4,8,16,32,64,128]; c=[x for x in c if x<L/2]
+        L=s.len[j]; c=[0,.25,.5,1,2,4,8,16,32,64,128]; c=[x for x in c if x<L/2]
         # points are (anchor slice, offset): stage 1 (j=0) anchored at t_2 on both sides (its start has no slice)
         for side in (0,1):
             for a,b in zip(c,c[1:]+[L/2]):
