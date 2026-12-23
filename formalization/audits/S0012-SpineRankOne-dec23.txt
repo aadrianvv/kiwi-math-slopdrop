@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 4a47e33375a8d0900f53b9ce5c8b77e761671616c4c81c06e027eeb2a49c1cde
+object SHA256 5db24d39bedb597a503e321772155de24c7613f262d94083dab508ed2fddb46f
+'KiwiLean.S0012.spine_real_rankone_norm' depends on axioms: [propext, Classical.choice, Quot.sound]

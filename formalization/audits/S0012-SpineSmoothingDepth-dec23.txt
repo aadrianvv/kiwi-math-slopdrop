@@ -1,0 +1,5 @@
+Strict exit 0.
+source SHA256 2cecb2e59c1811341f62c4457711cd5d1d46a1b884d802306fb1c74bdcae0c21
+object SHA256 2581990d012bc1c4528169c6a14364383f71008e351380cd846f0215b72a6bc5
+'KiwiLean.S0012.generation_smoothing_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.generation_smoothing_ennreal' depends on axioms: [propext, Classical.choice, Quot.sound]

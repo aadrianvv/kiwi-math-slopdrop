@@ -1,0 +1,6 @@
+Strict exit 0.
+source SHA256 77517198d0815cdb54946860afcabd9fe72c0c40b164ddfc8bb357c7409c2a6b
+object SHA256 278a7fc6e9bf996a1df76073a0ac18557baaa7d886abeebba8beae2806bf0558
+'KiwiLean.S0012.real_L2_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.real_L2_indicator_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.real_L2_cutoff_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
