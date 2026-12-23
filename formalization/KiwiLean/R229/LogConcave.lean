@@ -340,6 +340,40 @@ theorem F_mul_S2 (hf : ∀ s, 0 ≤ f s)
     ring
   linarith [hA, hB, h3]
 
+/-- The descending summed log-concavity bound: `f(i-1)` times the segment `[i, j]` is at most `f i`
+times the segment `[i-1, j-1]`. -/
+theorem F_mul_desc (_hf : ∀ s, 0 ≤ f s)
+    (hlc : ∀ x y : ℤ, x ≤ y → f (x - 1) * f y ≤ f x * f (y - 1)) (i : ℤ) :
+    ∀ n : ℕ, f (i - 1) * F f i (i + (n : ℤ)) ≤ f i * F f (i - 1) (i + (n : ℤ) - 1) := by
+  intro n
+  induction n with
+  | zero =>
+    simp only [Nat.cast_zero, add_zero]
+    have h1 : F f i i = f i := by
+      rw [F, Finset.Icc_self, Finset.sum_singleton]
+    have h2 : F f (i - 1) (i - 1) = f (i - 1) := by
+      rw [F, Finset.Icc_self, Finset.sum_singleton]
+    rw [h1, h2]
+    exact le_of_eq (by ring)
+  | succ n ih =>
+    have htop : F f i (i + (n : ℤ) + 1) = F f i (i + (n : ℤ)) + f (i + (n : ℤ) + 1) := by
+      have := F_succ_top (f := f) (i := i) (j := i + (n : ℤ)) (by omega)
+      simpa using this
+    have hbot : F f (i - 1) (i + (n : ℤ)) = f (i - 1) + F f i (i + (n : ℤ)) :=
+      F_bot (f := f) i (i + (n : ℤ)) (by omega)
+    have htop2 : F f (i - 1) (i + (n : ℤ)) = F f (i - 1) (i + (n : ℤ) - 1) + f (i + (n : ℤ)) := by
+      have hh := F_succ_top (f := f) (i := i - 1) (j := i + (n : ℤ) - 1) (by omega)
+      rw [show i + (n : ℤ) - 1 + 1 = i + (n : ℤ) from by ring] at hh
+      exact hh
+    have hstep : f (i - 1) * f (i + (n : ℤ) + 1) ≤ f i * f (i + (n : ℤ)) := by
+      have h := hlc i (i + (n : ℤ) + 1) (by omega)
+      rw [show i + (n : ℤ) + 1 - 1 = i + (n : ℤ) from by ring] at h
+      exact h
+    have hcast : i + (((n + 1 : ℕ)) : ℤ) = i + (n : ℤ) + 1 := by push_cast; ring
+    have hcast2 : i + (((n + 1 : ℕ)) : ℤ) - 1 = i + (n : ℤ) := by push_cast; ring
+    rw [hcast, show i + (n : ℤ) + 1 - 1 = i + (n : ℤ) from by ring, htop, htop2]
+    nlinarith [hstep, ih]
+
 /-! ### Axiom audit -/
 
 #print axioms KiwiLean.R229.F_eq_G
@@ -352,5 +386,6 @@ theorem F_mul_S2 (hf : ∀ s, 0 ≤ f s)
 #print axioms KiwiLean.R229.F_mul_left_Icc
 #print axioms KiwiLean.R229.F_mul_S1
 #print axioms KiwiLean.R229.F_mul_S2
+#print axioms KiwiLean.R229.F_mul_desc
 
 end KiwiLean.R229

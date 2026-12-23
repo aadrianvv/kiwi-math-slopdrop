@@ -1,0 +1,73 @@
+import itertools, random
+from math import prod
+
+def box(V):
+    return itertools.product(*[range(v + 1) for v in V])
+
+def p(V, k):
+    return sum(1 for v in box(V) if sum(v) == k)
+
+def nint(V):
+    return sum(V)
+
+def D(V, k):
+    n = nint(V)
+    return (p(V, k) - p(V, k + 1)) if 2 * k >= n else 0
+
+def lo(a, R, k):
+    return max(k - a, nint(R) + a - k)
+
+def Fsum(f, i, j):
+    return sum(f(s) for s in range(i, j + 1)) if i <= j else 0
+
+random.seed(20240607)
+bad = {}
+def note(tag, V, a, k, extra=""):
+    bad.setdefault(tag, []).append((V, a, k, extra))
+
+trials = 0
+for _ in range(600):
+    r = random.randint(0, 3)
+    R = [random.randint(0, 4) for _ in range(r)]
+    a = random.randint(0, 4)
+    V = R + [a]
+    trials += 1
+    for k in range(-2, nint(V) + 3):
+        # equation (1)  [D_cons_Icc]
+        eq1 = Fsum(lambda s: D(R, s), lo(a, R, k), k)
+        if D(V, k) != eq1:
+            note("D_cons_Icc", V, a, k, f"{D(V,k)} vs {eq1}")
+        # nonnegativity  [D_nonneg]
+        if D(V, k) < 0:
+            note("D_nonneg", V, a, k)
+        # support  [D_pos_iff]
+        rhs = (2 * k >= nint(V)) and (k <= nint(V)) and all(x <= k for x in V)
+        if (0 < D(V, k)) != rhs:
+            note("D_pos_iff", V, a, k, f"{D(V,k)} vs {rhs}")
+    # log-concavity  [D_lc]
+    for x in range(-2, nint(V) + 3):
+        for y in range(x, nint(V) + 3):
+            if D(V, x - 1) * D(V, y) > D(V, x) * D(V, y - 1):
+                note("D_lc", V, a, (x, y))
+    # nested comparison (3)  [D_mono], with C <= V coordinatewise
+    C = [random.randint(0, v) for v in V]
+    d = nint(V) - nint(C)
+    for k in range(-2, nint(C) + 3):
+        if D(C, k) > D(V, k + d):
+            note("D_mono", V, a, (C, k), f"{D(C,k)} > {D(V,k+d)}")
+    # interval comparisons S1, S2 for f = D of an arbitrary box
+    W = [random.randint(0, 5) for _ in range(random.randint(0, 3))]
+    f = lambda s: D(W, s)
+    for i in range(-3, nint(W) + 4):
+        for j in range(i - 1, nint(W) + 4):
+            if Fsum(f, i + 1, j - 1) * Fsum(f, i - 1, j + 1) > Fsum(f, i, j) ** 2:
+                note("F_mul_S1", W, None, (i, j))
+            if i <= j and Fsum(f, i - 1, j - 1) * Fsum(f, i + 1, j + 1) > Fsum(f, i, j) ** 2:
+                note("F_mul_S2", W, None, (i, j))
+
+print(f"boxes tested: {trials}")
+if bad:
+    for k, v in bad.items():
+        print("FAIL", k, len(v), v[:3])
+else:
+    print("all statement cross-checks passed: equation (1), D_nonneg, D_pos_iff, D_lc, D_mono, F_mul_S1, F_mul_S2")

@@ -54,7 +54,9 @@ where `rank V k` counts the exponent vectors below `V` of total degree `k`.
   `F_mul_right_shift` and `F_mul_left_shift`;
 - **the two interval-sum comparisons of Lemma 3**, `F_mul_S1`
   (`F(i+1,j-1) F(i-1,j+1) ≤ F(i,j)²`) and `F_mul_S2` (`F(i-1,j-1) F(i+1,j+1) ≤ F(i,j)²`), derived
-  exactly as in the manuscript from the endpoint decompositions and the summed bounds.
+  exactly as in the manuscript from the endpoint decompositions and the summed bounds;
+- `F_mul_desc`, the descending summed bound `f(i-1) F(i,j) ≤ f(i) F(i-1,j-1)`, which is the input for
+  the ratio comparison of Lemma 4 (4).
 
 `KiwiLean/R229/Drops2.lean` — the induction step of Lemma 3's log-concavity:
 
@@ -76,7 +78,10 @@ where `rank V k` counts the exponent vectors below `V` of total degree `k`.
 - **`D_lc`**: the truncated drops satisfy `D_V (x-1) D_V y ≤ D_V x D_V (y-1)` for `x ≤ y`, in every
   dimension, combining `D_adjacent_cons` with `D_pos_iff` and `lc_of_adjacent`.
 
-Replay: `bash replays/check-r229.sh` builds the seven modules, re-elaborates them with
+Replay: `bash replays/check-r229.sh` builds the seven modules.  Independently of Lean,
+`python3 replays/check-r229-statements.py` re-checks the *statements* on 600 random boxes: equation (1),
+`D_nonneg`, `D_pos_iff`, `D_lc`, `D_mono`, `F_mul_S1` and `F_mul_S2` hold numerically for the box model of
+the manuscript's §2, so none of the formalized statements is vacuous or mis-stated., re-elaborates them with
 `-DwarningAsError=true --error=hasSorry`, and checks that every reported theorem depends only on
 `propext`, `Classical.choice` and `Quot.sound`.
 

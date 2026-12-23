@@ -35,6 +35,7 @@ required = {
     "KiwiLean.R229.F_mul_right_Icc",
     "KiwiLean.R229.F_mul_S1",
     "KiwiLean.R229.F_mul_S2",
+    "KiwiLean.R229.F_mul_desc",
     "KiwiLean.R229.D_adjacent_cons",
     "KiwiLean.R229.D_pos_iff",
     "KiwiLean.R229.D_lc",
