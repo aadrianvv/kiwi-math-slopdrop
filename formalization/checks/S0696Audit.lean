@@ -7,6 +7,7 @@ import KiwiLean.S0696.Links
 import KiwiLean.S0696.DLinks
 import KiwiLean.S0696.BLinks
 import KiwiLean.S0696.Counts
+import KiwiLean.S0696.Connected
 
 #print axioms KiwiLean.S0696.permVec_normSq
 #print axioms KiwiLean.S0696.normSq_add_add_normSq_sub
@@ -119,3 +120,15 @@ import KiwiLean.S0696.Counts
 #print axioms KiwiLean.S0696.card_vertex
 #print axioms KiwiLean.S0696.card_s0696Vertex
 #print axioms KiwiLean.S0696.card_s0696Graph_vertex
+#print axioms KiwiLean.S0696.mem_eraseIdx_or_eq_getElem
+#print axioms KiwiLean.S0696.GraySwapPair.disjoint
+#print axioms KiwiLean.S0696.exists_surviving_graySwapPair
+#print axioms KiwiLean.S0696.GraySwapPair.sub_eq
+#print axioms KiwiLean.S0696.exists_surviving_mod_unit_difference
+#print axioms KiwiLean.S0696.zero_sum_eq_sum_unit_sub
+#print axioms KiwiLean.S0696.unit_sub_mem_grayDiffClosure
+#print axioms KiwiLean.S0696.zero_sum_mem_grayDiffClosure
+#print axioms KiwiLean.S0696.diffReach_of_mem_grayDiffClosure
+#print axioms KiwiLean.S0696.aRoot_reachable_aRoot
+#print axioms KiwiLean.S0696.exists_aRoot_reachable
+#print axioms KiwiLean.S0696.s0696Graph_connected
