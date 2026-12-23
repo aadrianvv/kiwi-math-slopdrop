@@ -11,6 +11,7 @@ namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter
 open BitWork ForestMeter PrivateGrid
 variable {h n:ℕ} {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E}
     (bits:Word) (pages:List (ActualPage H h n))
+set_option quotPrecheck false
 local notation "w" => deckWidth pages
 local notation "f" => deckRun pages (physicalSubmit bits)
 theorem machine_exit_cost (W B K J:ℕ) (Z:∀i,(w i).1≤B ∧ (w i).2≤J)

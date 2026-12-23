@@ -1,4 +1,4 @@
-import KiwiLean.R412.SearchTapeReportDevice
+import KiwiLean.R412.SearchTapeReportUnit
 import KiwiLean.R412.SearchTapeOutputViews
 import KiwiLean.R412.SearchTapeGuardedPaint
 import KiwiLean.R412.SearchTapePageGame

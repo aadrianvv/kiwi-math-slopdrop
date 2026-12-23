@@ -1,4 +1,4 @@
-import KiwiLean.R412.SearchTapeReportDevice
+import KiwiLean.R412.SearchTapeReportUnit
 
 /-! No final table size is guessed from a successful verifier outcome.
 Build and charge the actual saved metric/score records, including the

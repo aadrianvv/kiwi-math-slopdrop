@@ -16,6 +16,7 @@ variable {X I E A F Λ L ι V Y Z U:Type} {O:Type*}
   {M N m l k T t:ℕ} {n:E→ℕ}
   (J:Blueprint X E A F Z) (W:Menu X I E Λ) (B:Tables X I L E N m n)
   (aux:Finset X) (D:Diagram Y F) (host:Y→X⊕Z) (g:Adj V) (emb:V→X⊕Z)
+set_option quotPrecheck false
 local notation "paintStep" => J.afterPaint W B aux D host g emb
 local notation "observe" => J.outputObserved W B aux D host g emb
 local notation "scriptOut" => Frame (X⊕Z) F×ℚ

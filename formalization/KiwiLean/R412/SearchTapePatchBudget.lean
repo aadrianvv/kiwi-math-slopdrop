@@ -73,7 +73,10 @@ def patchWidth (r w:ℕ):=profileCap r w+(3*w+1)
 def patchBill (n r w k:ℕ):=markBill n r w k+wallBill n w (fenceFee k)+profileFee r w+qUnit w+
   wallBill n (3*w+1) (k+2)+wallBill n (3*w+1) (k+2)+cmpCap (patchWidth r w)+cmpCap (patchWidth r w)+9
 
-attribute [local irreducible] CellExpr.run CellExpr.limits CellExpr.mean
+private theorem profileResult_valid (rows:List (I×MarkRecord)) (a b B s x:Fraction):
+    (profileWord rows a b B s x).1.valid := (certified_product s (retainedWord rows a b B x).1).1
+
+attribute [local irreducible] CellExpr.run CellExpr.limits CellExpr.mean PatchPorts.markPage PatchPorts.rawClock profileWord screenedWall lowQ mulQ
 
 set_option maxHeartbeats 420000 in
 theorem PatchPorts.Limits.valueWord_fee {p:PatchPorts X} {w k} (H:p.Limits w k) (ww:1≤w)
@@ -89,9 +92,10 @@ theorem PatchPorts.Limits.valueWord_fee {p:PatchPorts X} {w k} (H:p.Limits w k) 
   have E:=H.rawClock_fee xs θ V j x
   have R:=profileWord_fee mread zeroTape θ B s r.1 w ww ⟨zeroTape_ok.2.1,zeroTape_ok.2.2 ▸ ww⟩
     V F ⟨E.1,E.2.1⟩ sw Z.2.1
-  rw [Z.1] at R
+  change v.1.width≤profileCap marks.1.length w ∧ v.2≤profileFee marks.1.length w at R
+  rw [show marks.1.length=names.length from Z.1] at R
   have win:w≤u:=by dsimp only [u];omega
-  have cw:cap.1.valid ∧ cap.1.width≤u:=⟨(certified_product ..).1,raw_prod_width sw V.2⟩
+  have cw:cap.1.valid ∧ cap.1.width≤u:=⟨(certified_product s θ).1,raw_prod_width sw V.2⟩
   let a:=screenedWall xs (fun y=>negateTest (p.carrier y)) (p.old x) cap.1
   let b:=screenedWall xs (fun y=>negateTest (p.region y)) (p.profile x) cap.1
   have A:=screenedWall_fee xs (fun y=>negateTest (p.carrier y)) (p.old x) cap.1 u (k+2) cw
@@ -107,9 +111,10 @@ theorem PatchPorts.Limits.valueWord_fee {p:PatchPorts X} {w k} (H:p.Limits w k) 
   let c:=lowQ a.1 b.1
   have c1:c.1.valid:=(lowQ_holds Fraction.valid A.1 B'.1 A.1 B'.1)
   have c2:c.1.width≤W:=(lowQ_holds (fun t=>t.width≤W) A.1 B'.1 ca cb)
-  have z1:=lowQ_holds (fun t=>t.width≤W) (show v.1.valid from (certified_product ..).1) c1 vv c2
+  have z1:=lowQ_holds (fun t=>t.width≤W) (profileResult_valid marks.1 zeroTape θ B s r.1) c1 vv c2
   have C:=mulQ_work s θ sw V.2;have cC: c.2≤cmpCap W:=(select_cost ca cb).1
   have cd: (lowQ v.1 c.1).2≤cmpCap W:=(select_cost vv c2).1
+  change (lowQ v.1 c.1).1.width≤W ∧ marks.2+r.2+v.2+cap.2+a.2+b.2+c.2+(lowQ v.1 c.1).2+9≤patchBill xs.length names.length w k
   refine ⟨z1,?_⟩
   exact Nat.add_le_add_right (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add
     (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add Z.2.2 E.2.2) R.2) C) A.2.2) B'.2.2) cC) cd) 9

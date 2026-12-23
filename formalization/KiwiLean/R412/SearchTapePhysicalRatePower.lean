@@ -12,6 +12,7 @@ noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase
 open BitWork FeeBounds ForestMeter BoardMeter Adaptive
 variable {h k:ℕ}
+set_option quotPrecheck false
 local notation "A" => PriceCase h k
 local notation "sz" => srcSize h k
 theorem growDimension : Grow (fun a:A=>a.w.numCols):=growNames.1.mono fun a=>a.col.sized.ge.trans (Nat.le_add_right ..)

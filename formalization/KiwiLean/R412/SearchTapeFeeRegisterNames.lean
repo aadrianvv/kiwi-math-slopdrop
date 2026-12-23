@@ -11,6 +11,7 @@ noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase
 open Adaptive BitWork FeeBounds ForestMeter
 variable {h k:ℕ}
+set_option quotPrecheck false
 local notation "A" => PriceCase h k
 local notation "n" => srcSize h k
 abbrev sourceReg (a:A) (i:CoinReg):=(a.sweepSource.reg i).1

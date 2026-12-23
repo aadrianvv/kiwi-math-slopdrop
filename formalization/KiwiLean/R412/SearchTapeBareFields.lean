@@ -11,6 +11,7 @@ open BitWork ForestMeter PrivateGrid Stretch.Cone.Run
 open scoped Classical
 variable {h n:ℕ} {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E}
 variable (ps:List (ActualPage H h n)) (bits:Word) (i:Fin ps.length)
+set_option quotPrecheck false
 local notation "call" => fieldRun (deckWidth ps) (deckRun ps (physicalSubmit bits)) i
 theorem empty_run (no:ps[i].2=none) (word:Word):
     (deckRun ps (physicalSubmit bits) i word).1=some none:=by

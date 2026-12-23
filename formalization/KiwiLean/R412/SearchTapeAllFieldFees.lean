@@ -1,4 +1,5 @@
 import KiwiLean.R412.SearchTapePriceCaseBudget
+import KiwiLean.R412.SearchTapeSendContract
 import KiwiLean.R412.SearchTapeBareFields
 import KiwiLean.R412.SearchTapeGraphSetupCost
 import KiwiLean.R412.SearchStaticSourceProvenance
@@ -12,11 +13,6 @@ noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter
 open BitWork ForestMeter Adaptive PrivateGrid
 variable {h n:ℕ} {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E}
-def AllSendFees (H:Diagram V E) (h J:ℕ):Prop :=
-  ∀(a:PriceCase h (fixedNamePower h))(p:Placement H a.z.2.key)(s:a.z.2.key.Script)
-    [Nonempty a.z.2.key.Cells](placed:placementBook H a.z.2.key=some p)(bits:Word),
-    bits.length=a.n^2→flatAdj bits=edgeVal (rowEdge a.rows)→
-    ∀b,a.KeptSendFee p s placed bits b ((a.n+2)^J)
 theorem all_field_fees (h J:ℕ)(paid:AllSendFees H h J):
     ∃k:ℕ,∀(n:ℕ)(bits:Word)(L:SourceLaws n bits)(len:bits.length=n^2)(hn:2≤n)(con:(sourceGraph n bits L).Connected),
       let pages:=(bareCode H h n bits L len hn con).1

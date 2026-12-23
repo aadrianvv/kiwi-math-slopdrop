@@ -12,6 +12,7 @@ namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase
 open Adaptive Markers Stretch.Cone.Run Stretch Spread BitWork Bump.Exact ForestMeter BoardMeter
 variable {h k:ℕ} (a:PriceCase h k)
 variable {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E} (p:Placement H a.z.2.key) (scr:a.z.2.key.Script)
+set_option quotPrecheck false
 local notation "S" => (a.currentImage p scr).1
 local notation "D" => a.pageKeys p scr
 local notation "N" => Shape.PreparedRow.levelCount (b:=a.z.2.key) (X:=Fin a.n)
@@ -28,7 +29,7 @@ theorem true_cart_rates (M s:ℕ) (v:TapeRow a.w.numCols) (ok:v.ok) (short:Coeff
     ⟨U.1.trans S1,U.2.trans S1⟩
   have scalar (q:Fraction) (U:fitScalar q a.scalarBudget):
       (Snapshot.copyScalar q).1.width≤K ∧ (Snapshot.copyScalar q).2≤K:=up _ ⟨U.2.1,U.2.2⟩
-  have P:S.labels.point.length=a.cache.labels.1.length*a.m:=by
+  have P:(S).labels.point.length=a.cache.labels.1.length*a.m:=by
     change (pairFlagCells a.cache.labels.1 a.cache.points.1 _ a.d).1.length=_
     simp only [pairFlagCells,flagCells,wholeList_val,crossRecords_val,List.length_map,List.length_product]
   have F:=a.all_scalars_fit p scr 0
@@ -37,11 +38,11 @@ theorem true_cart_rates (M s:ℕ) (v:TapeRow a.w.numCols) (ok:v.ok) (short:Coeff
     have H:=(QueryCap.nat_read M).2
     exact ⟨H.1.trans (by dsimp only [K,cartRate];omega),H.2.trans (by dsimp only [K,cartRate];omega)⟩
   have C:=a.pageDims p scr
-  refine ⟨by dsimp only [cartRate];omega,fun x z=>(S.pointWire_spec D x z).2.trans E,fun _ _=>scalar _ F.1,?_,?_,?_,?_,?_,?_⟩
-  · intro i _ x;change (S.globalMember D i x).2≤K;rw [S.globalMember_spec]
-    have V:=flagRead_fee S.labels.point S.width (i,x);rw [P] at V;exact V.trans S0
+  refine ⟨by dsimp only [cartRate];omega,fun x z=>((S).pointWire_spec D x z).2.trans E,fun _ _=>scalar _ F.1,?_,?_,?_,?_,?_,?_⟩
+  · intro i _ x;change ((S).globalMember D i x).2≤K;rw [(S).globalMember_spec]
+    have V:=flagRead_fee (S).labels.point (S).width (i,x);rw [P] at V;exact V.trans S0
   · intro j _ slot;have V:=(a.all_scalars_fit p scr j).2.2.2.2.2.2.2
-    have scale:(clockScale S.scaleBank j).1.width≤K ∧ (clockScale S.scaleBank j).2≤K:=
+    have scale:(clockScale (S).scaleBank j).1.width≤K ∧ (clockScale (S).scaleBank j).2≤K:=
       up _ ⟨(Nat.le_add_right ..).trans V,(Nat.le_add_left ..).trans V⟩
     cases slot <;> first | exact Z | exact nat | exact scalar _ F.2.2.1 | exact scalar _ F.2.1 | exact scale
   · intro j _ x z;have V:=(a.published_clock_cost p scr j 0 x x z).1

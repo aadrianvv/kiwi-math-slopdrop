@@ -1,4 +1,4 @@
-import KiwiLean.R412.SearchTapeReportDevice
+import KiwiLean.R412.SearchTapeReportUnit
 import KiwiLean.R412.SearchMetadataFacePort
 import KiwiLean.R412.SearchMetadataPageDims
 import KiwiLean.R412.SearchMetadataClockPort
@@ -29,6 +29,7 @@ def reportAt {N m:ℕ} {r:b.Cells→ℕ} (K:s.Keys) (o:Fin n) (book:FinBook b.Ce
   key:=s.width
 def cellReport (K:s.Keys) (o:Fin n) (book:FinBook b.Cells):=
   s.reportAt K o book (rfl:s.degreeMax=s.degreeMax) (rfl:s.col.length=s.col.length) (rfl:s.rank=s.rank)
+omit [Fintype V] [Fintype E] in
 theorem reportAt_public {N m:ℕ} {r:b.Cells→ℕ} (K:s.Keys) (o:Fin n) (book:FinBook b.Cells) (depth:s.degreeMax=N)
     (wide:s.col.length=m) (ranks:s.rank=r):HEq (s.reportAt K o book depth wide ranks) (s.cellReport K o book):=by
   subst N;subst m;subst r;rfl
@@ -37,12 +38,13 @@ namespace PriceCase
 open Markers Stretch.Cone.Run Stretch Spread
 variable {h k:ℕ} (a:PriceCase h k) {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E}
     (p:Placement H a.z.2.key) (scr:a.z.2.key.Script)
+set_option quotPrecheck false
 local notation "S" => (a.currentImage p scr).1
 local notation "K" => a.pageKeys p scr
 def publishedReport :=
-  let Z:=a.pageDims p scr;S.reportAt K a.o (S.ordinals K).1.es Z.1 Z.2.1 Z.2.2
-theorem publishedReport_public: HEq (a.publishedReport p scr) (S.cellReport K a.o (S.ordinals K).1.es):=
-  S.reportAt_public K a.o _ _ _ _
+  let Z:=a.pageDims p scr;(S).reportAt K a.o ((S).ordinals K).1.es Z.1 Z.2.1 Z.2.2
+theorem publishedReport_public: HEq (a.publishedReport p scr) ((S).cellReport K a.o ((S).ordinals K).1.es):=
+  (S).reportAt_public K a.o _ _ _ _
 #print axioms publishedReport_public
 end PriceCase
 end KiwiLean.R412.Routing.Diagram.Search.StaticMeter

@@ -11,6 +11,7 @@ noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PageMeta
 open BitWork ForestMeter Adaptive Perturbation PrivateGrid
 variable {h n R M N l T t:ℕ} {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E} {z:SerialCell h (Fin n)} {s:z.2.key.Script}
+set_option quotPrecheck false
 local notation "X" => z.2.key.Points (X:=Fin n)
 local notation "F" => z.2.key.Cells
 def senderSheet (p:PageMeta H z s) (head:l=p.head.l) (w:ℕ)
@@ -52,27 +53,27 @@ variable {h k:ℕ} (a:PriceCase h k) {V E:Type} [Fintype V] [Fintype E] {H:Diagr
     (p:Placement H a.z.2.key) (s:a.z.2.key.Script) [Nonempty a.z.2.key.Cells]
 local notation "C" => (a.w.toCode p s a.o List.mem_finRange)
 local notation "P" => (a.expectedPage H s p)
-local notation "M" => (4096*C.j)
-local notation "A" => (cutBound C.N (Fintype.card C.X))
-local notation "books" => (P.img.ordinals P.keys).1
+local notation "M" => (4096*(C).j)
+local notation "A" => (cutBound (C).N (Fintype.card (C).X))
+local notation "books" => ((P).img.ordinals (P).keys).1
 local notation "cart" => a.publishedCart p s M
 local notation "dev" => a.publishedReport p s
 local notation "S" => a.sweepSource
 
 local notation "OP" => a.originalPage p s
-theorem senderForCode_pair_eq (placed:placementBook H a.z.2.key=some p) (bits:Word) (b:CoinField C.words)
-    (report:ReportStore C.X C.E) (rows:List (Fin (C.l+4)×SplitRows C.X M)):
+theorem senderForCode_pair_eq (placed:placementBook H a.z.2.key=some p) (bits:Word) (b:CoinField (C).words)
+    (report:ReportStore (C).X (C).E) (rows:List (Fin ((C).l+4)×SplitRows (C).X M)):
     (a.senderForCode p s placed bits (List.ofFn b)) report rows=
-      OP.senderSheet (rfl:C.l=OP.head.l) C.w (codeSheet C OP.img.points (OP.img.ordinals OP.keys).1.es.data (List.ofFn b)) bits report rows:=by
+      (OP).senderSheet (rfl:(C).l=(OP).head.l) (C).w (codeSheet C (OP).img.points ((OP).img.ordinals (OP).keys).1.es.data (List.ofFn b)) bits report rows:=by
   have K:=a.expectedRegisters p s placed
   have F:=a.pageDims p s
   apply PageMeta.senderSheet_identify P OP (a.expected_original p s)
-    ((congrArg₂ outer F.2.1 K.cut)) K.width F.1 (congrArg SweepSource.paint K.src) K.inner K.paint rfl C.w (congrArg SweepSource.window K.src)
+    ((congrArg₂ outer (F).2.1 K.cut)) K.width (F).1 (congrArg SweepSource.paint K.src) K.inner K.paint rfl (C).w (congrArg SweepSource.window K.src)
   exact a.expectedPacket p s placed (List.ofFn b)
-theorem senderForCode_fee_eq (placed:placementBook H a.z.2.key=some p) (bits:Word) (b:CoinField C.words)
-    (report:ReportStore C.X C.E) (rows:List (Fin (C.l+4)×SplitRows C.X M)):
+theorem senderForCode_fee_eq (placed:placementBook H a.z.2.key=some p) (bits:Word) (b:CoinField (C).words)
+    (report:ReportStore (C).X (C).E) (rows:List (Fin ((C).l+4)×SplitRows (C).X M)):
     ((a.senderForCode p s placed bits (List.ofFn b)) report rows).2=
-      (OP.senderSheet (rfl:C.l=OP.head.l) C.w (codeSheet C OP.img.points (OP.img.ordinals OP.keys).1.es.data (List.ofFn b)) bits report rows).2:=
+      ((OP).senderSheet (rfl:(C).l=(OP).head.l) (C).w (codeSheet C (OP).img.points ((OP).img.ordinals (OP).keys).1.es.data (List.ofFn b)) bits report rows).2:=
   congrArg Prod.snd (a.senderForCode_pair_eq p s placed bits b report rows)
 #print axioms senderForCode_pair_eq
 #print axioms senderForCode_fee_eq

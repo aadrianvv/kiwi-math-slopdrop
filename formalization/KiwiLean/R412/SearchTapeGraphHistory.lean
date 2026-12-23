@@ -17,6 +17,7 @@ def TapeMachine.replay (g:TapeMachine H h n):(t:ℕ)→(Fin t→Word)→TapeMach
   | t+1,b=>let last:=g.replay t (fun j=>b j.castSucc);(last.step (b (Fin.last t))).1
 
 variable (bits:Word) (pages:List (ActualPage H h n))
+set_option quotPrecheck false
 local notation "w" => deckWidth pages
 local notation "f" => deckRun pages (physicalSubmit bits)
 theorem warm_replay (t:ℕ) (u:Fin t→Word):

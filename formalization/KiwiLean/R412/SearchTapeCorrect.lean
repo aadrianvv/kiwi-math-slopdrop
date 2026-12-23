@@ -1,4 +1,5 @@
 import KiwiLean.R412.SearchTapeAffineCost
+import KiwiLean.R412.SearchTapePhysicalBox
 import KiwiLean.R412.LPAdaptiveCharges
 
 /-! Every inner Frank–Wolfe step evaluated on bit arrays, with its exact
@@ -9,18 +10,6 @@ set_option maxHeartbeats 150000
 namespace KiwiLean.R412.BitWork
 open Adaptive
 variable {m : ℕ}
-
-def correctStep (lp : TapeRow m→TapeRow m×ℕ) (tol step : Fraction) (z x : TapeRow m) :=
-  let d:=deltaRow x z; let v:=lp d.1; let g:=gapWords x d.1 v.1
-  let c:=leQ g.1 tol; let y:=moveWords x v.1 step
-  ((if c.1 then (true,x) else (false,y.1)),d.2+v.2+g.2+c.2+y.2+7)
-
-def correctWords (lp : TapeRow m→TapeRow m×ℕ) (tol step : Fraction) (z : TapeRow m) :
-    ℕ→TapeRow m→Option (TapeRow m)×ℕ
-  | 0,_=>(none,1)
-  | j+1,x=>let t:=correctStep lp tol step z x
-           if t.1.1 then (some x,t.2+2)
-           else let v:=correctWords lp tol step z j t.1.2; (v.1,t.2+v.2+3)
 
 structure CorrectFields (lp : TapeRow m→TapeRow m×ℕ) (lpFun : Point m→Point m)
     (A : ℕ) (tol step : Fraction) : Prop where

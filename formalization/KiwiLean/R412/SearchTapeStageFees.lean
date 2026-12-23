@@ -63,15 +63,15 @@ theorem LiveStep.patch_limits [Fintype X] [DecidableEq X] (L:LiveStep X I M t) (
     fun x y=>⟨(H.path i.1 x y).1,(P.path i.1 x y).1,(P.path i.1 x y).2.trans sk⟩,?_,
     fun x y=>⟨(H.profile x y).1,(P.profile x y).1,(P.profile x y).2.trans sk⟩⟩
   · intro x
-    have H:=Nat.add_le_add_right (Nat.add_le_add (E i.1.1 x) (P.eq _ i.1.2)) 3
-    exact H.trans (by dsimp only [splicedFee];omega)
+    have H:=Nat.add_le_add_right (Nat.add_le_add (E i.1.1 x) (P.eq (s.tree.col L.tag h i.1.1 x).1 i.1.2)) 3
+    exact H.trans (by dsimp only [splicedFee,n] at *;omega)
   · intro x
-    have U:=Nat.add_le_add_right (Nat.add_le_add (C none i.2.1 x) (P.eq _ i.2.2.1)) 3
-    exact U.trans (by dsimp only [splicedFee];omega)
-  · intro x;exact (C (some i.1) i.2.2.2.1 x).trans (by dsimp only [splicedFee];omega)
+    have U:=Nat.add_le_add_right (Nat.add_le_add (C none i.2.1 x) (P.eq (colourAt col s.tree.root L.item L.tag none i.2.1 x).1 i.2.2.1)) 3
+    exact U.trans (by dsimp only [splicedFee,n] at *;omega)
+  · intro x;exact (C (some i.1) i.2.2.2.1 x).trans (by dsimp only [splicedFee,n] at *;omega)
   intro x y
   have A:=(pageRead_cost L.eq k P.eq s.costs x y).trans (Nat.add_le_add_left (Nat.mul_le_mul_right _ S.2.2) 1)
-  exact ⟨H.old x y,O x y,A.trans (by change oldLookup n k≤_;dsimp only [splicedFee];omega)⟩
+  exact ⟨H.old x y,O x y,A.trans (by change oldLookup n k≤_;dsimp only [splicedFee,n] at *;omega)⟩
 
 theorem LiveStep.bump_fee [Fintype X] [DecidableEq X] (L:LiveStep X I M t) (Q:Kit X I M N m) (hm:0<M)
     (s:TapeStage X M) (h:ℕ) (hn:h≤N) (u:Kit.Deal X M t) (H:L.Fields Q hm s h u) (w k:ℕ) (P:L.Limits w k)

@@ -1,4 +1,5 @@
 import KiwiLean.R412.SearchTapeAdaptiveGate
+import KiwiLean.R412.SearchTapePhysicalBox
 import KiwiLean.R412.SearchTapePhysicalNamesBase
 
 /-! The ordinary LP object used in the proof is not an input to the
@@ -10,11 +11,6 @@ set_option maxHeartbeats 150000
 namespace KiwiLean.R412.BitWork
 open Adaptive Adaptive.ExactLP PrivateGrid
 variable {ι σ τ α β:Type} {m:ℕ}
-
-def printedWordGate (m b A:ℕ) (rows:List RawLine) (inspect:TapeRow m→σ→Option (TapeRow m)×ℕ)
-    (run:TapeRow m→α→Guarded σ×ℕ) (u:Fin (outer m A)→α) :=
-  let names:=admitRows m rows;let c:=wordGate names.1 b A inspect run u
-  (c.1,names.2+c.2+3)
 
 theorem printedWordGate_view [Fintype ι] [DecidableEq ι] (P:System ι m) (o:List ι) (rows:List RawLine)
     (b A:ℕ) (table:linesView rows=namedView P o) (cover:∀i,i∈o) (box:P.box) (B:P.bits b)

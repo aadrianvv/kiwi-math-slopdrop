@@ -14,6 +14,7 @@ noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase
 open Adaptive BitWork FeeBounds ForestMeter
 variable {h k:ℕ}
+set_option quotPrecheck false
 local notation "A" => PriceCase h k
 local notation "n" => srcSize h k
 noncomputable def chargedGate (a:A):=pageGameBill a.m a.p.labels.length a.w.numCols a.charge.1.length a.w.numCols a.rowW

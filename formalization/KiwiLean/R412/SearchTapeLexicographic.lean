@@ -1,4 +1,5 @@
 import KiwiLean.R412.SearchTapeMinimumBudget
+import KiwiLean.R412.SearchTapePhysicalBox
 import KiwiLean.R412.LPLexicographic
 
 /-! Emit and retain the actual minimizing coordinate values. Reading the
@@ -9,10 +10,6 @@ set_option maxHeartbeats 150000
 namespace KiwiLean.R412.BitWork
 open Adaptive
 variable {r m : ℕ}
-
-def unitWord (i : Fin m) := tabulate fun j:Fin m=>
-  let t:=idxEq j i
-  (if t.1 then bitsOf 1 else bitsOf 0,t.2+3)
 
 theorem unitWord_read (i : Fin m) : (unitWord i).1.point=ExactLP.unit i := by
   funext j; unfold TapeRow.point unitWord; rw [fetch_tabulate]
@@ -28,19 +25,6 @@ theorem unitWord_ok (i : Fin m) : (unitWord i).1.ok := by
 theorem unitWord_fee (i : Fin m) : (unitWord i).2≤1+m*(2*m+8)+(m+1)*(m+2)+3 := by
   apply tabulate_work _ (2*m+5)
   intro j; change (idxEq j i).2+3≤_; have K:=(idxEq_spec j i).2; have := j.isLt; omega
-
-def sweepWords (ps : List (Fin r×Inequality m)) (s : ℕ) :
-    List (Fin m)→List (Inequality m)→List (Fin m×Fraction)×ℕ
-  | [],_ => ([],1)
-  | i::z,rs =>
-      let u:=unitWord i; let k:=minWord ps rs u.1 s
-      let v:=sweepWords ps s z (⟨k.1,u.1⟩::rs)
-      ((i,k.1)::v.1,u.2+k.2+v.2+5)
-
-def pickWord (i : Fin m) : List (Fin m×Fraction)→Fraction×ℕ
-  | [] => (bitsOf 0,1)
-  | (j,x)::t => let e:=idxEq i j
-                 if e.1 then (x,e.2+2) else let z:=pickWord i t; (z.1,e.2+z.2+3)
 
 theorem pickWord_cost (i : Fin m) (l : List (Fin m×Fraction)) :
     (pickWord i l).2≤1+l.length*(2*m+5) := by
@@ -90,11 +74,6 @@ theorem pickWord_ok (i : Fin m) (l : List (Fin m×Fraction)) (H : ∀p∈l,Certi
   | cons p l ih=>rcases p with ⟨j,x⟩; rw [pickWord]; dsimp only; split
                  · exact H _ (List.mem_cons_self ..)
                  exact ih (fun p hp=>H p (List.mem_cons_of_mem _ hp))
-
-def selectWords (ps : List (Fin r×Inequality m)) (s : ℕ) (c : TapeRow m) :=
-  let v:=minWord ps [] c s; let a:=sweepWords ps s (List.finRange m) [⟨v.1,c⟩]
-  let x:=tabulate (fun i=>pickWord i a.1)
-  (x.1,v.2+a.2+x.2+(m+1)*(m+2)+5)
 
 theorem selectWords_read (P : System (Fin r) m) (ps : List (Fin r×Inequality m))
     (c : TapeRow m) (s : ℕ) (base : HoldsRows P ps) (ok : inputOK ps) (co : c.ok) :

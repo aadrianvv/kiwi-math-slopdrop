@@ -1,4 +1,5 @@
 import KiwiLean.R412.SearchTapeClockGameCost
+import KiwiLean.R412.SearchTapeClockProgram
 import KiwiLean.R412.SearchTapeInspectorWork
 import KiwiLean.R412.SearchTapePrintedGuard
 
@@ -11,13 +12,6 @@ set_option maxHeartbeats 230000
 namespace KiwiLean.R412.BitWork
 open Bump Bump.Exact PrivateGrid Adaptive Adaptive.ExactLP Clock.ExactClock
 variable {X I E L ι:Type} {m M N A l t T:ℕ} {n:E→ℕ}
-
-def ClockCart.inspect (p:ClockCart X I m) (hm:0<M) (v:TapeRow m) (s:TapeStage X M) (N:ℕ) :=
-  wordInspect s.tree hm p.eq (p.tag M) p.baseAt p.extraAt v p.xs N
-
-def ClockCart.attempt (p:ClockCart X I m) (hm:0<M) (b A:ℕ) (rows:List RawLine)
-    (sh:SupplySheet X E (outer m A) M N l T t):=
-  printedWordGate m b A rows (fun v s=>p.inspect hm v s N) (fun v j=>p.play hm sh v j) id
 
 variable [Fintype X] [DecidableEq X] [Fintype ι] [DecidableEq ι]
 structure ClockCart.Topology (p:ClockCart X I m) (B:Tables X I L E N m n) (M:ℕ):Prop where

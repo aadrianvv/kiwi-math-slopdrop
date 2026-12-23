@@ -1,4 +1,5 @@
 import KiwiLean.R412.SearchTapeCorrect
+import KiwiLean.R412.SearchTapePhysicalBox
 import KiwiLean.R412.SearchTapeOracle
 import KiwiLean.R412.SearchTapeFiniteRound
 import KiwiLean.R412.SearchOrdinalKernel
@@ -15,15 +16,6 @@ set_option maxHeartbeats 150000
 namespace KiwiLean.R412.BitWork
 open Adaptive Adaptive.ExactLP PrivateGrid
 variable {σ τ α β:Type} {m r:ℕ}
-abbrev ActiveRecord (σ:Type) (m:ℕ):=TapeRow m×Option σ
-def ActiveRecord.view (g:σ→τ) (q:ActiveRecord σ m):Point m×Option τ:=(q.1.point,q.2.map g)
-
-def restoreCut (ps:List (Fin r×Inequality m)) (b A:ℕ) (x a:TapeRow m) :=
-  let v:=recipSmall (8*A^2);let z:=shiftWords x a v.1
-  let t:=recipSmall (256*A^2);let d:=recipSmall (4096*m*A^2)
-  let c:=correctWords (oracleWords ps b) t.1 d.1 z.1 (inner m A) x
-  (c.1,v.2+z.2+t.2+d.2+c.2+10*(m+A+inner m A+2)^2+7)
-
 theorem restoreCut_read (P:System (Fin r) m) (ps:List (Fin r×Inequality m)) (b A:ℕ)
     (base:HoldsRows P ps) (ok:inputOK ps) (x a:TapeRow m) (xo:x.ok) :
     (restoreCut ps b A x a).1.map TapeRow.point=
@@ -37,13 +29,6 @@ theorem restoreCut_read (P:System (Fin r) m) (ps:List (Fin r×Inequality m)) (b 
     ⟨fun y h=>oracleWords_read P ps y b base ok h,(reciprocals m A).2.1,(reciprocals m A).2.2,(recipSmall_read _).1.1⟩
   have H:=correctWords_exact F z.1 x E.1 xo (inner m A)
   exact ⟨H.1.trans (by rw [Z]),H.2⟩
-
-def probeAdvance (ps:List (Fin r×Inequality m)) (b A:ℕ) (inspect:TapeRow m→σ→Option (TapeRow m)×ℕ)
-    (q:ActiveRecord σ m) (s:σ) :Option (ActiveRecord σ m)×ℕ:=
-  let z:=inspect q.1 s
-  match z.1 with
-  | none=>(some (q.1,some s),z.2+4)
-  | some a=>let c:=restoreCut ps b A q.1 a;(c.1.map (fun v=>(v,none)),z.2+c.2+4)
 
 theorem probeAdvance_read (P:System (Fin r) m) (ps:List (Fin r×Inequality m)) (b A:ℕ)
     (base:HoldsRows P ps) (ok:inputOK ps) (inspect:TapeRow m→σ→Option (TapeRow m)×ℕ)
@@ -65,17 +50,6 @@ theorem probeAdvance_read (P:System (Fin r) m) (ps:List (Fin r×Inequality m)) (
     | none=>simp
     | some z=>simpa [ActiveRecord.view] using H.2 z (by rw [C];rfl)
 
-def adaptiveTick (ps:List (Fin r×Inequality m)) (b A:ℕ) (inspect:TapeRow m→σ→Option (TapeRow m)×ℕ)
-    (run:TapeRow m→α→Guarded σ×ℕ) (q:ActiveRecord σ m) (_:ℕ) (a:α):Guarded (ActiveRecord σ m)×ℕ:=
-  match q.2 with
-  | some _=>(some (some q),3)
-  | none=>
-    let v:=run q.1 a
-    match v.1 with
-    | none=>(none,v.2+3)
-    | some none=>(some none,v.2+3)
-    | some (some p)=>let z:=probeAdvance ps b A inspect q p;(some z.1,v.2+z.2+4)
-
 theorem adaptiveTick_view (P:System (Fin r) m) (ps:List (Fin r×Inequality m)) (b A:ℕ)
     (base:HoldsRows P ps) (ok:inputOK ps) (inspect:TapeRow m→σ→Option (TapeRow m)×ℕ)
     (see:Point m→τ→Option (Point m)) (decode:σ→τ) (run:TapeRow m→α→Guarded σ×ℕ)
@@ -96,14 +70,6 @@ theorem adaptiveTick_view (P:System (Fin r) m) (ps:List (Fin r×Inequality m)) (
         let q:ActiveRecord σ m:=(x,none)
         have V:=probeAdvance_read P ps b A base ok inspect see decode q s xo (I s)
         simpa [adaptiveTick,observedStep,ActiveRecord.view,mapGuard,z,Option.mem_some_iff] using V
-
-def wordGate (ps:List (Fin r×Inequality m)) (b A:ℕ) (inspect:TapeRow m→σ→Option (TapeRow m)×ℕ)
-    (run:TapeRow m→α→Guarded σ×ℕ) (u:Fin (outer m A)→α) :=
-  let d:=binaryGate ps b
-  if d.1 then let z:=zrow m;let x:=oracleWords ps b z.1
-              let v:=forwardCells (adaptiveTick ps b A inspect run) (x.1,none) (outer m A) u
-              (v.1,d.2+z.2+x.2+v.2+7)
-  else (some none,d.2+3)
 
 #print axioms restoreCut_read
 #print axioms adaptiveTick_view

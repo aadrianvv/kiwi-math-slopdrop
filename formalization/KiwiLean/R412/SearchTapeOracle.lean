@@ -1,4 +1,5 @@
 import KiwiLean.R412.SearchTapeObjectiveSize
+import KiwiLean.R412.SearchTapePhysicalBox
 import KiwiLean.R412.SearchTapeLexCost
 
 /-! No optimization primitive: this program consumes just the materialized
@@ -9,11 +10,6 @@ set_option maxHeartbeats 150000
 namespace KiwiLean.R412.BitWork
 open Adaptive
 variable {r m : ℕ}
-
-def oracleWords (ps : List (Fin r×Inequality m)) (s : ℕ) (c : TapeRow m) :=
-  let v:=objectiveSize c
-  let z:=selectWords ps (s+v.1) c
-  (z.1,v.2+z.2+s+v.1+3)
 
 theorem oracleWords_read (P : System (Fin r) m) (ps : List (Fin r×Inequality m))
     (c : TapeRow m) (s : ℕ) (base : HoldsRows P ps) (ok : inputOK ps) (co : c.ok) :

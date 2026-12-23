@@ -35,9 +35,10 @@ end PageMeta
 namespace PriceCase
 open Markers Stretch.Cone.Run Stretch Spread
 variable (a:PriceCase h k) (p:Placement H a.z.2.key) (s:a.z.2.key.Script) [Nonempty a.z.2.key.Cells]
+set_option quotPrecheck false
 local notation "C" => a.w.toCode p s a.o List.mem_finRange
 local notation "P" => a.expectedPage H s p
-local notation "book" => ((P.img.ordinals P.keys).1.es)
+local notation "book" => (((P).img.ordinals (P).keys).1.es)
 theorem expectedRegisters (valid:placementBook H a.z.2.key=some p):
     CoinReads C (readSupplyRegisters P).1:=by
   let host:HostPass H a.z.2.key:=⟨⟨p,valid⟩,inferInstance⟩
@@ -45,10 +46,10 @@ theorem expectedRegisters (valid:placementBook H a.z.2.key=some p):
   rw [←a.put_page_eq H s host a.d rfl p valid]
   exact (a.put_sweep_source s host a.d rfl p valid).trans (a.sweep_code p s)
 theorem expectedPacket (valid:placementBook H a.z.2.key=some p) (word:Word):
-    HEq (P.receiveReal word).1 (codeSheet C P.img.points book.data word):=by
+    HEq ((P).receiveReal word).1 (codeSheet C (P).img.points (book).data word):=by
   have K:=a.expectedRegisters p s valid
-  apply P.receiveActual
-  · exact K.rounds.trans (congrArg (outer C.m) K.cut)
+  apply (P).receiveActual
+  · exact K.rounds.trans (congrArg (outer (C).m) K.cut)
   · exact K.width
   · exact (snapshot_columns a.rows a.o a.z a.w a.t a.base a.colour a.d a.caps p s a.hits).2.2
   · exact congrArg SweepSource.paint K.src
@@ -58,9 +59,9 @@ theorem expectedPacket (valid:placementBook H a.z.2.key=some p) (word:Word):
 /-- Each physical bit vector is sent to its original random tape by the
 explicit serialization of these two actual alphabet books. This object
 is only used for law and pointwise correctness. -/
-def expectedLottery:CoinField C.words≃C.Tape:=
-  rollCode C P.img.points book.data P.keys.points.2 book.total
-    (listing_size P.img.points P.keys.points.2 P.keys.points.1) (listing_size book.data book.total book.unique)
+def expectedLottery:CoinField (C).words≃(C).Tape:=
+  rollCode C (P).img.points (book).data (P).keys.points.2 (book).total
+    (listing_size (P).img.points (P).keys.points.2 (P).keys.points.1) (listing_size (book).data (book).total (book).unique)
 #print axioms expectedRegisters
 #print axioms expectedPacket
 end PriceCase
