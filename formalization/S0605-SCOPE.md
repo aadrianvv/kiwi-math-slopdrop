@@ -1,6 +1,6 @@
 # S0605 formalization scope
 
-Status: 🟡 verified deterministic obstructions and two exact periodic constructions, including a compact equal-density alternative, not a closure of the complete ranked row.
+Status: 🟡 verified deterministic obstructions, a compact equal-density periodic construction, and its stationary common-Haar-phase joint process, not a closure of the complete ranked row.
 
 ## Checked statements
 
@@ -22,6 +22,12 @@ The module defines `TranslatedRed z`, `TranslatedBlue z B`, and `PlanarRedMatchi
 
 The module proves a general screening lemma for red lattice `aℤ²` and a difference divisible by `k > a > 0`. Specializing to `a = 10` and `k = 12` or `15` shows that every compact candidate segment from zero contains another red point. A generic zero-screen theorem then proves `not_planarRedMatching_compactTranslated`: every common real translation of the compact periodic sets admits no real-valued red-to-blue assignment with pairwise disjoint closed segments.
 
+## Normalized stationary joint process
+
+`KiwiLean/S0605/Normalized.lean` divides all coordinates by ten. The resulting red and blue sets have period six, and `not_planarRedMatching_normalized` proves the closed-segment obstruction directly for every translation. The module also proves exact 6-periodicity, translation covariance, injective point representation, and red/blue disjointness.
+
+`KiwiLean/S0605/Phase.lean` uses the common phase `AddCircle 6 × AddCircle 6` with representatives in `[0,6)`. Changing a representative changes the normalized sets only by a full period, so `normalizedRed_phaseShift` and `normalizedBlue_phaseShift` prove exact equivariance under every real translation. `circleProbability` is volume normalized to mass one on each circle, and `phaseMeasure` is its product probability measure. `measurePreserving_phaseShift` and `stationary_joint_process_event` prove invariance of every measurable joint-process event. The process-level results `jointProcess_shift`, `jointProcess_disjoint`, and `no_planarRedMatching_jointProcess` package the construction.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -30,8 +36,8 @@ From `formalization` run:
 ./replays/check-s0605.sh
 ```
 
-The script checks all three source hashes, compiles all three modules from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints the axiom reports for all checked theorems.
+The script checks all five source hashes, compiles all five modules from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints the axiom reports for all checked theorems.
 
 ## Outstanding ranked scope
 
-The normalization by five and the common Haar-phase construction are not yet formalized. The stationary, simple, disjoint, jointly ergodic intensity-one point-process statement and its translation-invariant formulation therefore remain outside the checked scope. This is not marked as a full ranked closure.
+The normalized common-phase process is now stationary, simple by injective set representation, disjoint, and unmatchable at every phase. Joint ergodicity under the full translation action and the exact intensity-one calculation remain outside the checked scope. This is not marked as a full ranked closure.
