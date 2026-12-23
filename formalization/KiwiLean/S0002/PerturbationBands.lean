@@ -28,7 +28,7 @@ lemma mul {d k : ℕ} {p q : Λ} (hp : Band d p) (hq : Band k q) : Band (d+k) (p
   exact ⟨by omega,by omega,by omega⟩
 lemma monomial (z : ℂ) (k : ℤ) : Band k.natAbs (C z*T k) := by
   intro n hn; rw [← single_eq_C_mul_T] at hn
-  have e : k=n := by by_contra he; exact hn (by simp [Finsupp.single_apply,he,Ne.symm he])
+  have e : k=n := by by_contra he; exact hn (by rw [AddMonoidAlgebra.coeff_single,Finsupp.single_eq_of_ne' he])
   subst n;omega
 lemma constant (z : ℂ) : Band 0 (C z) := by simpa using monomial z 0
 lemma nat (z : ℕ) : Band 0 (z:Λ) := by simpa using constant (z:ℂ)
@@ -49,7 +49,10 @@ private theorem bandX (e g : Vec) (i : Fin 3) : Band 1 (X e g i) :=
 
 private theorem bandR (e g : Vec) : Band 4 (rIn (C (1/2)) (X e g)) := by
   have b (i : Fin 3) : Band 4 ((X e g i)^4) := (bandX e g i).pow 4
-  exact (((((b 0).add (b 1)).add (b 2)).nsmul 3).sub ((Band.nat 1).weaken (by decide) (by decide))).constmul _
+  have one0 : Band 0 (1:Λ) := by simpa only [Nat.cast_one] using Band.nat 1
+  have one4 : Band 4 (1:Λ) := one0.weaken (by decide) (by decide)
+  unfold rIn
+  exact (((((b 0).add (b 1)).add (b 2)).nsmul 3).sub one4).constmul _
 private theorem bandT (e g : Vec) : Band 6 (tIn (X e g)) := by
   have b (i : Fin 3) : Band 2 ((X e g i)^2) := (bandX e g i).pow 2
   exact (((b 0).mul (b 1)).mul (b 2)).nsmul 27
@@ -63,13 +66,15 @@ private theorem bandDT (e g n : Vec) : Band 5 (dtIn (X e g) (fun i ↦ C (n i:�
       (((((b 0).pow 2).mul (b 1)).mul (c 1)).mul ((b 2).pow 2))).add
       (((((b 0).pow 2).mul ((b 1).pow 2)).mul (b 2)).mul (c 2))).nsmul 54
 
-private def fits : List Term → Bool := List.all · (fun ⟨i,j,_⟩ ↦ decide (4*i+6*j≤24))
+private def fits : List Term → Bool
+  | [] => true
+  | (i,j,_)::l => decide (4*i+6*j≤24) && fits l
 private theorem bandPoly {r t : Λ} (hr : Band 4 r) (ht : Band 6 t) (l : List Term)
     (ok : fits l=true) : Band 24 (poly r t l) := by
   induction l with
   | nil => exact Band.zero _
   | cons a l ih =>
-    obtain ⟨i,j,a⟩ := a; simp [fits] at ok
+    obtain ⟨i,j,a⟩ := a; simp only [fits,Bool.and_eq_true,decide_eq_true_eq] at ok
     exact ((((hr.pow i).mul (ht.pow j)).imul a).weaken ok.1 (by omega)).add (ih ok.2)
 
 private theorem bandDpoly {r t dr dt : Λ} (hr : Band 4 r) (ht : Band 6 t)
@@ -77,7 +82,7 @@ private theorem bandDpoly {r t dr dt : Λ} (hr : Band 4 r) (ht : Band 6 t)
   induction l with
   | nil => exact Band.zero _
   | cons z l ih =>
-    obtain ⟨i,j,a⟩ := z; simp [fits] at ok
+    obtain ⟨i,j,a⟩ := z; simp only [fits,Bool.and_eq_true,decide_eq_true_eq] at ok
     have B₁ : Band 23 ((i:Λ)*r^(i-1)*dr*t^j) := by
       by_cases h : i=0
       · simp [h];exact Band.zero _

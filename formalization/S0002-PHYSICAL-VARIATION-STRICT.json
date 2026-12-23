@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "invocation": "lean -j1 -DwarningAsError=true --error=hasSorry",
+  "scope": "Full physical Fourier\u2013Jacobi reduction for arbitrary AC antiperiodic finite-energy normal profiles. The displayed polynomial and its directional derivative have exact bandwidth, reconstruct on every frame, and the zero, second and first harmonics cancel in the appropriate integrated functionals. Includes \u03b5-scaled original displacement bound. This verifies the actual normal variational calculation, not yet the unrestricted physical curve-to-jet estimate, positivity over all frames, or the final girth theorem.",
+  "modules": {
+    "PerturbationPolynomial": {
+      "source_sha256": "e6bbd1f5e0f62482f7eec819d27a7775b0292ca5781318ec2d872fa3fdca0615",
+      "object_sha256": "44e717cd39c430db3300a049e21c326813971aff15e0ddb3780abb286ca9ecd3",
+      "log_sha256": "257fd4b70d119c1c8e57a01c92fdeae89b07f82706ed5ce83299753d35878d2c",
+      "object_utc": "2026-12-23T02:00:35.240479+00:00",
+      "axiom_reports": [
+        "'KiwiLean.S0002.Perturbation.map_aIn' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0002.Perturbation.actual_normal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "CircleLaurent": {
+      "source_sha256": "ae7e928ee0dbce10abe2068d52830268c9e5a24ad1ab8df37ce740aa4aeec74f",
+      "object_sha256": "c2b711e1c73cf7fb068dc6bfa7f24bb53979e3a59832e220daa77b7b5c018ed6",
+      "log_sha256": "3373caef0ef889f644f36a19e3231160351c87f6e8880471c139c4bcc7bfa7a3",
+      "object_utc": "2026-12-23T02:05:13.162020+00:00",
+      "axiom_reports": [
+        "'KiwiLean.S0002.CircleLaurent.actual_fourierCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0002.CircleLaurent.physical_amp' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "PerturbationLaurent": {
+      "source_sha256": "7aac773a9618f77f7137c1ad69b7308fbf56c370087b4ba894b3658148ed4913",
+      "object_sha256": "f30a92735fedca95809e66d8eb35f976d586eb448840dec28f6d882f8e27d485",
+      "log_sha256": "8b5191f234423cd7b75aac8c9228ad9128e506acdd28e946dfa64beebaa94b2c",
+      "object_utc": "2026-12-23T02:05:27.194292+00:00",
+      "axiom_reports": [
+        "'KiwiLean.S0002.PhysicalFourier.eval_F' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0002.PhysicalFourier.eval_A' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0002.PhysicalFourier.amplitude_F' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0002.PhysicalFourier.amplitude_A' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "PerturbationBands": {
+      "source_sha256": "ed804b8704095e134aeeeedf63c60441ef45f1b7e8e616bad514dc03916fe032",
+      "object_sha256": "a4da117845f1191d49b6609c42544ea96eeef2eecb2b35d2850cbcb37d880537",
+      "log_sha256": "56dc1ad57b8dad33a400170894befe0483936305cb1b8ae760f3a26ca0aa5ffb",
+      "object_utc": "2026-12-23T02:14:03.103616+00:00",
+      "axiom_reports": [
+        "'KiwiLean.S0002.PhysicalFourier.true_F_band' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0002.PhysicalFourier.true_A_band' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "FullReducedVariation": {
+      "source_sha256": "f27a9930ee85513b510cb53df62e367106224ff97f12f47051261641ace9f04d",
+      "object_sha256": "46e3ac99e73242efcb76581d529c92da5931694521fd7dd8e2ed3ac6447332bb",
+      "log_sha256": "a518f13838eb4ba2a3258a54d0eeb9a97a90e11ddc03deac8eba9a5fddd951ff",
+      "object_utc": "2026-12-23T02:13:34.847511+00:00",
+      "axiom_reports": [
+        "'KiwiLean.S0002.Spectral.reduced_lower_all_AC' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "LaurentReconstruction": {
+      "source_sha256": "0937f52a327d97a5f667dd4ffe24dd182217a6e0a28efa2cb06b9e4ef7d5623b",
+      "object_sha256": "3362434e4e1213be96505dedbeb0bf8bee02cf1647690287e438e6e6148eaef7",
+      "log_sha256": "988c4fd2855a295306662c71ea72262cd934f869b5568cf33cf28140edbe626a",
+      "object_utc": "2026-12-23T02:14:33.680155+00:00",
+      "axiom_reports": [
+        "'KiwiLean.S0002.PhysicalFourier.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0002.PhysicalFourier.physicalF_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0002.PhysicalFourier.physicalA_eq' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "PhysicalVariation": {
+      "source_sha256": "aafa601e97028c22992689edb27defec90caefac12ad9d14f8f16c3383825e68",
+      "object_sha256": "803f37949ef3d8c7799dc712c5e91326432d88d3ae8647620f68cbdfd0efdd76",
+      "log_sha256": "401f1549bcf88fe4afd16e43b25b61274aa1794a2c43dee203dbd6e67f903968",
+      "object_utc": "2026-12-23T02:14:45.706038+00:00",
+      "axiom_reports": [
+        "'KiwiLean.S0002.PhysicalFourier.physical_tangential' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0002.PhysicalFourier.physical_forcing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0002.PhysicalFourier.actual_second_variation_lower' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ScaledVariation": {
+      "source_sha256": "210288af3c59da16f02091fb4f2fb8f9b39dafbac5e4f5ec660063d464f5ac9b",
+      "object_sha256": "b6322c466daecb0d66358366febfb3865b6909799a4f581ae7cc0024e198fefa",
+      "log_sha256": "5a6de6a7c00e6d4bfe722f4efb314c03fafe2691edf243c74f1425101c26be20",
+      "object_utc": "2026-12-23T02:14:58.225376+00:00",
+      "axiom_reports": [
+        "'KiwiLean.S0002.PhysicalFourier.physical_scaled_lower' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  }
+}

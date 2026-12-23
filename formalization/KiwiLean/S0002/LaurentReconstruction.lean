@@ -16,7 +16,7 @@ private theorem split_symmetric {M : Type*} [AddCommMonoid M] (u : ℤ→M) (d :
     have I : Finset.Icc (-((d+1:ℕ):ℤ)) (d+1:ℕ) =
         insert (-((d+1:ℕ):ℤ)) (insert ((d+1:ℕ):ℤ) (Finset.Icc (-(d:ℤ)) d)) := by ext n;simp;omega
     have J : Finset.Icc 1 (d+1)=insert (d+1) (Finset.Icc 1 d) := by ext n;simp;omega
-    rw [I,J,Finset.sum_insert (by simp;omega),Finset.sum_insert (by simp;omega),
+    rw [I,J,Finset.sum_insert (by simp;omega),Finset.sum_insert (by simp),
       Finset.sum_insert (by simp),ih];abel
 
 private theorem poly_to_sum (p : Λ) {d : ℕ} (bd : Band d p) :
@@ -33,7 +33,9 @@ private theorem negcoeff {f : ℝ→ℝ} {p : Λ} (E : ∀ t : ℝ, (f t:ℂ)=on
   rw [←physical_coeff f p E,←physical_coeff f p E,Spectral.coeff_pair hi,Spectral.coeff_pair hi]
   have c : Spectral.cosine f (-m)=Spectral.cosine f m := by simp [Spectral.cosine]
   have s : Spectral.sine f (-m)= -Spectral.sine f m := by simp [Spectral.sine,neg_mul]
-  rw [c,s];simp [Complex.real_smul];ring
+  rw [c,s,Complex.real_smul,Complex.real_smul]
+  simp only [map_sub,map_mul,Complex.conj_ofReal,Complex.conj_I,Complex.ofReal_neg]
+  ring
 
 theorem reconstruct {f : ℝ→ℝ} {p : Λ} {d : ℕ} (E : ∀ t : ℝ, (f t:ℂ)=onCircle p t)
     (bd : Band d p) (hi : IntervalIntegrable f volume 0 T₀) (t : ℝ) :
@@ -48,11 +50,15 @@ theorem reconstruct {f : ℝ→ℝ} {p : Λ} {d : ℕ} (E : ∀ t : ℝ, (f t:�
   have pair (k : ℕ) : (u k+u (-(k:ℤ))).re=harmonic k (amp p k) t := by
     unfold u
     rw [negcoeff E hi,fourier_neg,←map_mul,character]
-    simp [harmonic,amp,Complex.mul_re];ring
+    rw [Complex.add_conj]
+    simp only [Int.cast_natCast,harmonic,amp]
+    generalize Real.cos ((k:ℝ)*t)=C
+    generalize Real.sin ((k:ℝ)*t)=S
+    simp [Complex.mul_re];ring
   rw [split_symmetric] at e
   have K := congrArg Complex.re e
   simpa only [Complex.ofReal_re,Complex.add_re,Complex.re_sum,pair,show u 0=p.coeff 0 by
-    dsimp [u];rw [fourier_zero,mul_one],expansion] using K
+    change p.coeff 0*fourier 0 (t:AddCircle T₀)=_;rw [fourier_zero,mul_one],expansion] using K
 
 private theorem filter_parity {p : Λ} {d : ℕ} (bd : Band d p) (t : ℝ) :
     expansion (Finset.Icc 1 d) (amp p) t=

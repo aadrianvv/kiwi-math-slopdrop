@@ -27,7 +27,7 @@ theorem physical_tangential (e g : Vec) : Q (physicalF e g)=tangential evens (am
     have H := (Finset.mem_Icc.mp (Finset.mem_filter.mp hm).1).1;omega
   have hs (m) (hm : m∈S) : 0<m := by rcases Finset.mem_insert.mp hm with rfl|h;decide;exact ht m h
   rw [exactQ,tangential_exact S hs,tangential_exact evens ht]
-  simp [S,Finset.sum_insert (show 2∉evens by decide),second_mode]
+  simp [S,E,Finset.sum_insert (show 2∉evens by decide),second_mode]
 
 private theorem force_sum (S : Finset ℕ) (a : ℕ→Amplitude) (t : ℝ) :
     forcing (expansion S a) t=expansion S (fun m ↦ force m (a m)) t := by

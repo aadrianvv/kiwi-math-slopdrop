@@ -19,7 +19,7 @@ theorem reduced_lower_all_AC (S : Finset ℕ) (hS : ∀m∈S,3≤m) (F A : ℕ�
   have H := actual_normal_minimum O odd (fun m hm ↦ hS m (Finset.mem_filter.mp hm).1) A η ha hd ho
   have E := (functional_minimum S hS F A).2
   rw [←E]
-  exact add_le_add_left H _
+  exact add_le_add le_rfl H
 
 #print axioms reduced_lower_all_AC
 

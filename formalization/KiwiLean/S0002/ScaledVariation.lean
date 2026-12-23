@@ -24,7 +24,7 @@ theorem physical_scaled_lower (e g n : Vec) {ε : ℝ} (he : ε≠0) (c : ℝ→
   rw [←intervalIntegral.integral_const_mul]
   apply intervalIntegral.integral_congr
   intro t _
-  rw [d];dsimp [η];field_simp;ring
+  rw [d];dsimp [η];field_simp
 
 #print axioms physical_scaled_lower
 end
