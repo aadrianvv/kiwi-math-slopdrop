@@ -23,7 +23,7 @@ theorem measurableSet_censoredShort (n i : ℕ) : MeasurableSet {T : Tree | s.sh
   simp only [shortPlan,ofPred_exists]
   apply MeasurableSet.iUnion; intro w
   by_cases hb : (i::w).length≤s.depth n
-  · simp only [hb,true_and,Set.setOf_and]
+  · simp only [hb,true_and,Set.ofPred_and]
     apply (s.measurableSet_route (s.measurableSet_censoredOK n) n (i::w)).inter
     simp only [ofPred_forall]; apply MeasurableSet.iInter; intro z
     by_cases hz : (i::w).length≤z.length <;>
@@ -33,7 +33,7 @@ theorem measurableSet_censoredShort (n i : ℕ) : MeasurableSet {T : Tree | s.sh
 theorem measurable_shortSet (n : ℕ) : Measurable (s.shortSet n) := by
   apply measurable_finset_iff.mpr;intro i
   apply measurableSet_setOfPred.mp
-  simp only [s.mem_shortSet,Set.setOf_and]
+  simp only [s.mem_shortSet,Set.ofPred_and]
   exact (measurableSet_lt measurable_const (measurable_pi_apply [])).inter (s.measurableSet_censoredShort n i)
 
 theorem shortSet_states {n : ℕ} (hD : s.cap n < s.marker n)

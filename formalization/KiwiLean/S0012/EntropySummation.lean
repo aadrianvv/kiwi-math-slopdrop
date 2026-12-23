@@ -115,7 +115,10 @@ theorem shifted_entropy_budget {a : ℝ} (ha : 0<a) (h : a<Real.log baseMean) :
   let b := Real.log 2/Real.log baseMean
   have hl : 0<Real.log 2 := Real.log_pos (by norm_num)
   have hb : 0<b := div_pos hl log_baseMean_pos
-  have hab : a*b<Real.log 2 := by dsimp [b];apply (lt_div_iff₀' hl).mp ?_ <;> try nlinarith
+  have hab : a*b<Real.log 2 := by
+    calc
+      a*b < Real.log baseMean*b := mul_lt_mul_of_pos_right h hb
+      _ = Real.log 2 := by dsimp [b];field_simp [log_baseMean_pos.ne']
   have hscale := (clock_inv_sq.add (((shift_clock 2).pow 2).mul_const b)).const_mul a
   simp only [one_pow,one_mul,zero_add] at hscale
   filter_upwards [hscale.eventually_lt log_minimum_rate hab] with n H

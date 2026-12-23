@@ -1,5 +1,5 @@
 import KiwiLean.S0012.InnovationJoin
-import KiwiLean.S0012.PopulationL1
+import KiwiLean.S0012.PopulationChildren
 import KiwiLean.S0012.LimitUniform
 import KiwiLean.S0012.ActualOffspringLaw
 
@@ -11,7 +11,7 @@ open Set Filter MeasureTheory ProbabilityTheory
 open scoped ENNReal NNReal Topology Classical BigOperators
 noncomputable section
 
-variable (ν : Measure ℕ) [IsProbabilityMeasure ν] {m : ℝ} (hm : 1<m) (hν : offspringMean ν=ENNReal.ofReal m)
+variable (ν : Measure ℕ) {m : ℝ} (hm : 1<m) (hν : offspringMean ν=ENNReal.ofReal m)
 
 include hm hν in
 theorem offspring_first_integral :
@@ -24,10 +24,12 @@ theorem offspring_first_integral :
   rw [← ofReal_integral_eq_lintegral_ofReal hi hn] at he
   exact ⟨hi,(ENNReal.ofReal_eq_ofReal_iff (integral_nonneg (fun k : ℕ => Nat.cast_nonneg k)) (by linarith)).mp he⟩
 
+variable [IsProbabilityMeasure ν]
+
 include hm hν in
 theorem offspring_branches : ν (Set.Ici 2) ≠ 0 := by
   intro hn
-  have ha : ∀ᵐ k : ℕ ∂ν, k ∉ Set.Ici 2 := ae_iff.mpr (by simpa using hn)
+  have ha : ∀ᵐ k : ℕ ∂ν, k ∉ Set.Ici 2 := ae_iff.mpr (by simpa only [not_not,ofPred_mem_eq] using hn)
   obtain ⟨hi,he⟩ := offspring_first_integral ν hm hν
   have hle : (∫ k : ℕ,(k:ℝ) ∂ν) ≤ ∫ _k : ℕ,(1:ℝ) ∂ν := by
     apply integral_mono_ae hi (integrable_const 1)
@@ -49,14 +51,7 @@ theorem normalized_population_law (hL : ∀ᵐ k ∂ν, 1 ≤ k)
   obtain ⟨hc,hi,he⟩ := population_limit_of_summable_L1 ν hm' hν hs
   have hp := normalized_limit_positive ν hm' hν hs hL (offspring_branches ν hm hν)
   have ht := popLimit_smoothing ν m hc
-  have allsub : ∀ᵐ T ∂gw ν, ∀ v : Address, Tendsto (fun n => population m n (below T v)) atTop (𝓝 (popLimit m (below T v))) :=
-    ae_all_iff.mpr (fun v => (below_preserving ν v).quasiMeasurePreserving.tendsto_ae hc)
-  have alls : ∀ᵐ T ∂gw ν, ∀ v : Address, popLimit m (below T v) =
-      (∑ i∈Finset.range ((below T v) []),popLimit m (below (below T v) [i]))/m :=
-    ae_all_iff.mpr (fun v => (below_preserving ν v).quasiMeasurePreserving.tendsto_ae ht)
-  refine ⟨hi,he,?_⟩
-  filter_upwards [allsub,alls,hp] with T H Q P
-  exact ⟨fun v => ⟨P v,by simpa only [below_below,show (below T v) []=T v from by simp [below]] using Q v⟩,H⟩
+  exact ⟨hi,he,gather_all_population_limits ν m (population m) (popLimit m) hp ht hc⟩
 
 include hm hν in
 theorem actual_uniform_cones (hL : ∀ᵐ k ∂ν, 1≤k)

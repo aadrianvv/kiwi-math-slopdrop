@@ -34,7 +34,7 @@ theorem markerContribution (j : ℕ) : weight j ≤ markerProb j * (markerDegree
 theorem markerTail (r : ℕ) : Summable (fun j => markerProb (r+1+j) * (markerDegree (r+1+j):ℝ)) ∧
     (∑' j, markerProb (r+1+j) * (markerDegree (r+1+j):ℝ)) ≤ (8/7)*(1/2:ℝ)^(r+2) := by
   have he (j : ℕ) : weight (r+1+j)= (1/2:ℝ)^(r+1)*weight j := by
-    simp only [weight,←pow_add]; congr 1; omega
+    simp only [weight,←pow_add]; congr 1
   have hs : HasSum (fun j=>weight (r+1+j)) ((1/2:ℝ)^(r+2)) := by
     simpa only [he,show r+2=(r+1)+1 from rfl,pow_succ] using weight_hasSum.mul_left ((1/2:ℝ)^(r+1))
   have hupper := hs.mul_left (8/7)

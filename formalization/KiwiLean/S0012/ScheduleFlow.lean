@@ -20,6 +20,7 @@ instance (T : Tree) : IsProbabilityMeasure (s.actualFlow T) := by
 
 theorem actualFlow_append (T : Tree) (v : Address) (i : ℕ) :
     s.actualFlow T (addressCone (v++[i]))=s.actualFlow T (addressCone v)*s.childLaw (below T v) i := by
+  unfold actualFlow
   exact (choiceFlow_cone_append _ v i).trans (by rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)])
 
 @[simp] theorem actualFlow_empty (T : Tree) : s.actualFlow T (addressCone [])=1 := choiceFlow_cone_nil _
@@ -46,7 +47,7 @@ theorem actualFlow_legal_positive (T : Tree) (v : Address) (h : Legal T v) : 0 <
   | append_singleton v i ih =>
     obtain ⟨hl,hi⟩ := (legal_append T v [i]).mp h
     rw [s.actualFlow_append,s.childLaw_apply _ ((Nat.zero_le i).trans_lt hi.1)]
-    exact mul_pos (ih hl) (ENNReal.ofReal_pos.mpr (s.transition_pos (below T v) hi.1))
+    exact ENNReal.mul_pos (ih hl).ne' (ENNReal.ofReal_pos.mpr (s.transition_pos (below T v) hi.1)).ne'
 
 theorem actualFlow_illegal_zero (T : Tree) (hleaf : ∀ v, Legal T v → 0<T v) (v : Address) (h : ¬Legal T v) :
     s.actualFlow T (addressCone v)=0 := by

@@ -25,7 +25,7 @@ theorem exists_max_atom (μ : Measure ℝ) [IsProbabilityMeasure μ] {a : ℝ} (
   have hf : {x : ℝ | f a ≤ f x}.Finite := by
     simpa only [eventually_cofinite,not_lt] using he
   let A := hf.toFinset
-  have hA : A.Nonempty := ⟨a,hf.mem_toFinset.mpr le_rfl⟩
+  have hA : A.Nonempty := ⟨a,hf.mem_toFinset.mpr (show f a≤f a from le_rfl)⟩
   obtain ⟨t,ht,htmax⟩ := Finset.exists_max_image A f hA
   have hft : f a≤f t := hf.mem_toFinset.mp ht
   refine ⟨t,(ENNReal.toReal_pos_iff.mp (hc.trans_le hft)).1,?_⟩
@@ -45,8 +45,8 @@ theorem product_atom_bound (ρ μ : Measure ℝ) [IsProbabilityMeasure ρ] [IsPr
     have e : Prod.mk y ⁻¹' E = {z-y} := by ext x; change x+y=z ↔ x=z-y; constructor <;> intro h <;> linarith
     rw [e]
     by_cases h : y≤z
-    · rw [Set.indicator_of_mem h]; exact hp _
-    · rw [Set.indicator_of_notMem h]
+    · rw [Set.indicator_of_mem (show y∈Set.Iic z from h)]; exact hp _
+    · rw [Set.indicator_of_notMem (show y∉Set.Iic z from h)]
       apply le_of_eq (ae_iff.mp ?_)
       filter_upwards [hn] with x hx hxe
       change x=z-y at hxe; linarith

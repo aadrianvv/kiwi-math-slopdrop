@@ -20,7 +20,7 @@ theorem sideRoots_card (B : ℕ) (v : Address) : (sideRoots B v).card ≤ v.leng
   | nil => simp [sideRoots]
   | cons i w ih =>
     unfold sideRoots
-    apply Finset.card_union_le.trans
+    apply (Finset.card_union_le _ _).trans
     have h1 := (Finset.card_image_le (s := (Finset.range B).erase i) (f := fun j => [j])).trans (Finset.card_le_card (Finset.erase_subset _ _))
     have h2 := (Finset.card_image_le (s := sideRoots B w) (f := List.cons i)).trans ih
     simp only [Finset.card_range] at h1

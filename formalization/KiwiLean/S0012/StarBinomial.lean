@@ -25,7 +25,8 @@ theorem measurable_starChildren {Ω : Type*} [MeasurableSpace Ω] {E : Set Ω} (
   apply measurable_finset_iff.mpr;intro i
   apply measurableSet_setOfPred.mp
   by_cases hi : i<k
-  · simpa only [starChildren,Finset.mem_filter,Finset.mem_range,hi,true_and] using (measurable_pi_apply i) hE
+  · simp only [starChildren,Finset.mem_filter,Finset.mem_range,hi,true_and]
+    exact ((measurable_pi_apply i) hE).congr (by ext X;rfl)
   · simp [starChildren,hi]
 
 theorem star_failure_budget {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
@@ -39,6 +40,7 @@ theorem star_failure_budget {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) 
   have hsq (x : Ω) : g x^2=g x := by by_cases h : x∈E <;> simp [g,h]
   have hv : variance g μ≤μ.real E := by
     apply (variance_le_expectation_sq hL.aestronglyMeasurable).trans_eq
+    change (∫ x,g x^2 ∂μ)=μ.real E
     simp_rw [hsq];exact hmean
   have hb := sampleSum_lower_tail μ (Finset.range k) hm hL hmean hv (by simpa using hp)
   simp only [Finset.card_range] at hb

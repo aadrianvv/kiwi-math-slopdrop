@@ -20,7 +20,7 @@ theorem liveChildren_nonempty {T : Tree} (h : InfiniteTree T) : (liveChildren T)
 
 theorem measurable_liveChildren : Measurable liveChildren := by
   apply measurable_finset_iff.mpr; intro i; apply measurableSet_setOfPred.mp
-  simp only [liveChildren_mem,Set.setOf_and]
+  simp only [liveChildren_mem,Set.ofPred_and]
   exact (measurableSet_lt measurable_const (measurable_pi_apply [])).inter ((measurable_below [i]) measurableSet_infiniteTree)
 
 def uniformChildLaw (A : Finset ℕ) : PMF ℕ := by

@@ -24,11 +24,11 @@ def shortPlan (T : Tree) (i : ℕ) : Prop := ∃ w : Address,
 theorem distance_witness {T : Tree} (h : ∃ w,s.route P n T w) :
     s.lengthWitness P n T (s.routeDistance P n T) := by
   have he : ∃ d,s.lengthWitness P n T d := by obtain ⟨w,hw⟩:=h; exact ⟨w.length,w,rfl,hw⟩
-  simp only [routeDistance,he,dif_pos]; exact Nat.find_spec he
+  simp only [routeDistance,he,dite_eq_left]; exact Nat.find_spec he
 
 theorem distance_le {T : Tree} {w : Address} (h : s.route P n T w) : s.routeDistance P n T≤w.length := by
   have he : ∃ d,s.lengthWitness P n T d := ⟨w.length,w,rfl,h⟩
-  simp only [routeDistance,he,dif_pos]; exact Nat.find_min' he ⟨w,rfl,h⟩
+  simp only [routeDistance,he,dite_eq_left]; exact Nat.find_min' he ⟨w,rfl,h⟩
 
 theorem distance_eq_zero_iff {T : Tree} (h : ∃ w, s.route P n T w) :
     s.routeDistance P n T=0 ↔ T []=s.marker n := by

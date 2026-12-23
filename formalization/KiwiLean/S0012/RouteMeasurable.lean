@@ -12,7 +12,7 @@ variable (s : Schedule)
 theorem measurable_candidates (n : ℕ) : Measurable (s.candidates n) := by
   apply measurable_finset_iff.mpr; intro i
   apply measurableSet_setOfPred.mp
-  simpa only [candidates,Finset.mem_filter,Finset.mem_range,Set.setOf_and] using
+  simpa only [candidates,Finset.mem_filter,Finset.mem_range,Set.ofPred_and] using
     (measurableSet_lt measurable_const (measurable_pi_apply ([]:Address))).inter (s.measurableSet_childTest n i)
 
 theorem measurable_stage (n : ℕ) : Measurable (s.stage n) :=

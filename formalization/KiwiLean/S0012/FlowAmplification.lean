@@ -24,7 +24,7 @@ theorem measurable_boundary_prefix (n : ℕ) : Measurable (fun x : BoundaryRay =
       change rayPrefix x.seq n=v at hx; exact h (by rw [←hx,prefix_length])
     rw [e]; exact MeasurableSet.empty
 
-variable (M : Tree→Measure BoundaryRay) [∀ T,IsProbabilityMeasure (M T)]
+variable (M : Tree→Measure BoundaryRay)
   (hM : ∀ v, Measurable (fun T => M T (addressCone v)))
 
 include hM in
@@ -38,6 +38,8 @@ include hM in
 theorem measurable_goodPairs (s : ℝ) : MeasurableSet (goodPairs M s) := by
   unfold goodPairs; simp only [ofPred_exists,ofPred_forall]
   exact MeasurableSet.iUnion fun N=> MeasurableSet.iInter fun n=>MeasurableSet.iInter fun _=> measurableSet_le (measurable_pair_mass M hM n) measurable_const
+
+variable [∀ T,IsProbabilityMeasure (M T)]
 
 include hM in
 theorem measurable_goodTree (s : ℝ) : MeasurableSet {T : Tree | 0<M T (Prod.mk T ⁻¹' goodPairs M s)} := by
