@@ -10,7 +10,7 @@ namespace KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow
 open Adaptive Spread Stretch.Cone.Run
 theorem metadata_addr_polynomial (h:ℕ) (Q:ℕ→ℕ) (P:Growth id Q) :
     ∃k,∀{X:Type} [Fintype X] [DecidableEq X] {D:ℕ} {b:Shape h} {g:Adj X} {xs:List X} {c:b.Clues X}
-      (w:b.PreparedRow g xs c D) (p:b.HostPrint) (hx:∀x,x∈xs) (o:X) (a:w.Column) (t:ℕ),
+      (w:b.PreparedRow g xs c D) (p:b.HostPrint) (hx:∀x,x∈xs) (_o:X) (a:w.Column) (t:ℕ),
       t≤Q (Fintype.card X)→(w.metadataAddress p hx t a).2≤(Fintype.card X+2)^k := by
   let sz:=@Schema.CoinShape.n h
   have C:Growth sz Schema.CoinShape.m:=((Schema.dimensions_polynomial (4*h+1)).1.pull sz).mono Schema.CoinShape.columns

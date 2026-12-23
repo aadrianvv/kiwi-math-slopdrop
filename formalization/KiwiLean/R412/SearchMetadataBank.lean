@@ -25,8 +25,10 @@ theorem bakeGraph_work (edge:EdgeQ X) (c width:ℕ) (xs:List X) (hl:xs.length=Fi
   have E:=ForestRead.all_probes (edgeVal edge) xs hl
   dsimp only [bakeGraph,graphBakeBill];rw [hl];gcongr
 def resultEdge (t:Result X) (x y:X) := ForestRead.testWork x y t
+omit [Fintype X] in
 theorem resultEdge_val (t:Result X): edgeVal (resultEdge t)=t.test := by
   funext x y;exact (ForestRead.testWork_exact x y t).1
+omit [Fintype X] in
 theorem resultEdge_cost (t:Result X) (x y:X): (resultEdge t x y).2≤8*t.steps :=
   (ForestRead.testWork_exact x y t).2
 def bakeOneTree (forest:List (Result X)) (xs:List X) (probe width:ℕ) (j:ℕ) :=
@@ -55,7 +57,8 @@ theorem bakeTreeDeck_cost (ts:List (Result X)) (xs:List X) (c width n:ℕ) (hl:x
   have C:∀j:Fin n,(f j).2≤(3*n+2)*(width+2)+graphBakeBill (Fintype.card X) c width+4 := fun j=>
     (bakeOneTree_cost ts xs c width _ hl).trans (by gcongr;exact j.isLt.le)
   have pay:=wholeList_work f (physicalRange n).1 _ (fun j _=>C j)
-  rw [physicalRange_val,List.length_finRange] at pay
+  have L:(physicalRange n).1.length=n:=by rw [physicalRange_val,List.length_finRange]
+  rw [L] at pay
   exact Nat.add_le_add_right (Nat.add_le_add (Nat.mul_le_mul_right _ (physicalRange_cost n)) pay) 4
 def treeBankRead {n:ℕ} (a:List (Fin n×ForestRead.Store X)) (width:ℕ) (j:Fin n) :=
   let t:=pegRead [] j a
@@ -64,6 +67,7 @@ theorem treeBankRead_val (ts:List (Result X)) (xs:List X) (c width n:ℕ) (j:Fin
     (treeBankRead (bakeTreeDeck ts xs c width n).1 width j).1=(BFSWork.allPairs (member ts j.val).test xs).1 := by
   rw [treeBankRead,bakeTreeDeck_val]
   exact pegRead_on [] _ _ j (List.mem_finRange j)
+omit [Fintype X] [DecidableEq X] in
 theorem treeBankRead_cost {n:ℕ} (a:List (Fin n×ForestRead.Store X)) (width:ℕ) (j:Fin n):
     (treeBankRead a width j).2≤(3*a.length+1)*(width+2)+2 :=
   Nat.add_le_add_right (Nat.mul_le_mul_right _ (pegRead_work ..)) _
@@ -178,7 +182,7 @@ theorem metadataPoint_work (k ns maxd sitePay treePay:ℕ) (R:ℕ×ℕ)
   have U (a z): (distCell src k a z).1≤maxd ∧ (distCell src k a z).2≤bankQueryFee ns k maxd :=
     ⟨B a z,(distCell_work src k maxd B a z).trans (by unfold bankQueryFee;gcongr)⟩
   have W (a z): (distCell (tree j).1 k a z).1≤maxd ∧ (distCell (tree j).1 k a z).2≤bankQueryFee ns k maxd :=
-    ⟨V j a z,(distCell_work (tree j).1 k maxd (V j) a z).trans (by unfold bankQueryFee;gcongr <;>exact F j)⟩
+    ⟨V j a z,(distCell_work (tree j).1 k maxd (V j) a z).trans (by unfold bankQueryFee;gcongr;exact F j)⟩
   exact Nat.add_le_add_right (Nat.add_le_add_right (Nat.add_le_add (Nat.add_le_add (A i.1) (P j))
     (labelTicket_work _ _ _ _ _ _ _ _ _ U W)) _) _
 #print axioms metadataMember_true

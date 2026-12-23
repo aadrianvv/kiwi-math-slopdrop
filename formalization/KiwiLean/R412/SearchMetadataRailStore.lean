@@ -35,8 +35,10 @@ theorem freezeAxis_cost (a:AxisWire X n) (xs:List X) (k M:ℕ)
   have D:=wholeList_work g (physicalRange (n+1)).1 (M+k+3)
     (fun j _=>Nat.add_le_add_right (Nat.add_le_add_right (S j) k) 3)
   have E:=(mapRecords_cost Prod.snd (wholeList g (physicalRange (n+1)).1).1)
-  rw [wholeList_val,List.length_map,physicalRange_val,List.length_finRange] at E
-  rw [physicalRange_val,List.length_finRange] at D
+  have L:(physicalRange (n+1)).1.length=n+1:=by rw [physicalRange_val,List.length_finRange]
+  have P:(wholeList g (physicalRange (n+1)).1).1.length=n+1:=by rw [wholeList_val,List.length_map,L]
+  rw [P] at E
+  rw [L] at D
   dsimp only [freezeAxis,freezeFee]
   exact Nat.add_le_add_right (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add C (physicalRange_cost (n+1))) D) E.le) 6
 def FrozenAxis.radialRead [DecidableEq X] (z:FrozenAxis X) (k:ℕ) (x:X) :=

@@ -25,10 +25,11 @@ theorem distinctKeys_spec (k:ℕ) (l:List A): (distinctKeys k l).1.Nodup ∧ (di
       rw [List.mem_cons,ih.2.2]
       exact ⟨Or.inr,fun H=>H.elim (fun eq=>eq.symm ▸ ar) id⟩
     · have h':a∉v:=mt Q.mpr h
-      simp only [h,ite_false,List.nodup_cons,List.length_cons]
-      refine ⟨⟨h',ih.1⟩,Nat.succ_le_succ ih.2.1,?_⟩
+      simp only [ite_eq_right h]
+      refine ⟨List.nodup_cons.mpr ⟨h',ih.1⟩,Nat.succ_le_succ ih.2.1,?_⟩
       intro z
-      simp only [List.mem_cons,ih.2.2]
+      simp only [List.mem_cons]
+      exact or_congr_right (ih.2.2 z)
 theorem distinctKeys_fee (k:ℕ) (l:List A) (L:ℕ) (H:l.length≤L):
     (distinctKeys k l).2≤1+l.length*((L*((k+2)+3)+2)+k+5) := by
   induction l with

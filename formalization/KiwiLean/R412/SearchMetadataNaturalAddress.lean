@@ -1,5 +1,6 @@
 import KiwiLean.R412.SearchMetadataAddresses
 import KiwiLean.R412.SearchMetadataClamp
+/-! ## SearchMetadataNaturalAddress -/
 /-! True arbitrary-Nat getters for clockPath; oversized j or i is
 clipped by the same min as the logical Code, with uniform bit-work. -/
 set_option autoImplicit false
