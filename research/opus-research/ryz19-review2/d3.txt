@@ -1,0 +1,5 @@
+eps 0.01 b0=0: max |A(h)-A(-h)| by slicing: 1.0344636258707851e-10 | z=0 comparison (first-order body): 9.393106350508162e-06
+eps 0.005 b0=0: max |A(h)-A(-h)| by slicing: 6.838973831690964e-13 | z=0 comparison (first-order body): 1.1729125461990009e-06
+eps 0.01 2M 352 fraction of b0 admissible for 5<l<3e6: 1.0 smallest k^2|d_k|/eps (b0=0): [(58, 1266.2), (136, 2490.0), (12, 2891.0)]
+eps 0.005 2M 352 fraction of b0 admissible for 5<l<3e6: 1.0 smallest k^2|d_k|/eps (b0=0): [(58, 2532.4), (136, 4980.1), (12, 5781.9)]
+eps 0.001 2M 352 fraction of b0 admissible for 5<l<3e6: 1.0 smallest k^2|d_k|/eps (b0=0): [(58, 12661.9), (136, 24900.3), (12, 28909.7)]

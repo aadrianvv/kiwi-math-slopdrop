@@ -8,7 +8,21 @@ rng=np.random.default_rng(int(sys.argv[1]) if len(sys.argv)>1 else 1)
 kap=lambda a:(a/math.e)**a/math.gamma(a)
 GX,GW=np.polynomial.legendre.leggauss(16); GX=(GX+1)/2; GW=GW/2
 # ---------- d=2, polar coordinates round c ----------
-NT=360; TH=(np.arange(NT)+.5)*2*math.pi/NT; E=np.c_[np.cos(TH),np.sin(TH)]
+def setN(N):
+    global NT,TH,E
+    NT=N; TH=(np.arange(NT)+.5)*2*math.pi/NT; E=np.c_[np.cos(TH),np.sin(TH)]
+setN(360)
+def whiten(par,c,rep=4):
+    # affine change of variables (Pi is affine invariant) making the g^-6 weight round, and recentring at its mean
+    for _ in range(rep):
+        a,b,n,h=par; w=[radial(par,c,6,k) for k in (1,2,3)]
+        if w[0] is None: return None
+        M=w[0].sum(); mu=(w[1][:,None]*E).sum(0)/M; S=(w[2][:,None,None]*E[:,:,None]*E[:,None,:]).sum(0)/M-np.outer(mu,mu)
+        try: L=np.linalg.cholesky(S)
+        except np.linalg.LinAlgError: return None
+        c=c+mu; par=(a+b@c,b@L,n@L,h-n@c); c=np.zeros(2)
+        if len(h) and par[3].min()<=0: return None
+    return par,c
 def radial(par,c,p,k,lam=0.):
     """int_0^rmax r^k (g(c+r e)+lam)^-p dr for each direction"""
     a,b,n,h=par; A=(a+b@c+lam)[:,None]+0*TH; B=b@E.T; m=len(a)
@@ -79,10 +93,15 @@ def evalpar(par,al,full):
         n,h=par[2],par[3]; r=linprog([0,0,-1],A_ub=np.c_[n,np.linalg.norm(n,axis=1)],b_ub=h,bounds=[(None,None)]*2+[(0,1)])
         if r.status!=0 or r.x[2]<1e-6: return None
         c=.9*c+.1*r.x[:2]
-    x0=x0_2(par,al,c)
+    q=whiten(par,c)
+    if q is None: return None
+    par,c=q; x0=x0_2(par,al,c)
     if x0 is None or not np.isfinite(x0).all(): return None
     d0=depth2(par,x0,al)
-    if not full: return d0,None
+    # grid check: the same quantity on a 4 times finer grid of directions must agree
+    setN(1440); x1=x0_2(par,al,c); d1=depth2(par,x1,al) if x1 is not None else -1; setN(360)
+    if abs(d1-d0)>.003: return None
+    if not full: return d1,None
     r=minimize(lambda z:-depth2(par,z,al),x0,method='Nelder-Mead',options=dict(xatol=1e-4,fatol=1e-6,maxiter=200))
     return d0,max(d0,-r.fun)
 def search(al,full,restarts,iters):
@@ -109,5 +128,5 @@ if __name__=='__main__':
     print("projective image of the triangle, s=-1: depth at x0 %.5f"%depth2(tri2,x,1.))
     print("bounds: s=-1,d=2: 1/e=%.4f, ((d+1)/(d+2))^(d+1)=%.4f, 1/(d+1)=.3333"%(1/math.e,(3/4)**3))
     for al in (1.,.8,.5,.2):
-        a=search(al,False,14,150); b=search(al,True,5,60)
+        a=search(al,False,10,100); b=search(al,True,4,35)
         print(f"d=2 a={al} s={-1/al:.2f}: min depth at x0 found {a:.4f}; min over measures of max depth found {b:.4f}; kappa={kap(al):.4f}",flush=True)

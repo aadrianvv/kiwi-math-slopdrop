@@ -99,13 +99,13 @@ The N-th roots stay flat, as Prop. 9 says. With low-degree data the values agree
 For (1,1,2) the contour exactly as in PROOF.md (|ζ|=K, Λ=8K²) and a smaller one give the same value to all 13 printed digits.
 
 **Elliptic sections** A=(1,1.7), where the modes couple (`elliptic.py`; method: elliptic coordinate, diagonalised angular matrix, Taylor series):
-- `elliptic_pde.py`: at λ=9e^(1.9i), ζ=1.1e^(0.7i), for four data, (Δ+ζ²)H is ≤2e-30 at points inside, across the focal set, near Z, outside and far out; wall trace error ≤4e-120. The same holds for the cylinder section. This tests Lemma 2 (with ζ≠0), Lemma 5 and Prop. 6.
+- `elliptic_pde.py`: at λ=9e^(1.9i), ζ=1.1e^(0.7i), for four data, (Δ+ζ²)H is ≤3e-30 at points inside, across the focal set, near Z, outside and far out; wall trace error ≤4e-120. For the cylinder section (ζ=0) the residual is ≤2e-29. This tests Lemma 2 (with ζ≠0), Lemma 5 and Prop. 6.
 - `growth_in_M.py`: log|H|/M for |λ| from 25 to 1600, arg λ = 0 and 2π/3, ζ=0 or |ζ|²=|λ|/8, n=0 and 4, stays below 0.35 (points with |P|~0.6) and 1.25 (|P|~2). This is (4.1).
 - `ellipse_check.py`: λ=0, data cos 2θ gives the classical polynomial (2(x_1²-x_2²)+δ)/(2+δ) to 1e-120.
 - `elliptic_contour.py`, contour solutions in R³:
 @@ELL@@
 
-**Data of infinite order** (`infinite_order_sum.py`, paraboloid in R³, contour solutions of all monomials summed up to degree 36; the last term is on sample points at distance about 1.4-1.6 from the origin):
+**Data of infinite order** (`infinite_order_sum.py`, paraboloid in R³, contour solutions of all monomials summed up to degree 36; the last term is on sample points at distance about 1.4-1.7 from the origin):
 
 | data | last term N=12 | N=36 | trace error N=36 | Lap |
 |---|---|---|---|---|
@@ -123,7 +123,7 @@ The sums settle to 12 digits. The second series is entire of order 10, the first
 ## 7. Not checked
 
 - No formal verification. The constants C_A, C_0 are not explicit and I did not compute them.
-- Numerics cover p=2 only (the author's and first referee's cover p=1); p≥3 rests on the hand derivation and, for Lemma 2, on the author's exact script, which I read but did not rerun.
+- My numerics cover p=2 only (the other scripts cover p≤2); p≥3 rests on the hand derivation and, for Lemma 2, on the author's exact script, which I read but did not rerun.
 - The sources quoted by Aldaz-Render for their Theorem 3; the two older repository notes (PROOF.md does not use them).
 
 ## 8. Comparison with the first referee (written after sections 1-4)

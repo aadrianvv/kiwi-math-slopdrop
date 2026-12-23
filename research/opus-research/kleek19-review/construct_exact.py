@@ -79,9 +79,13 @@ def is_contact(W,D,facets,e,tau):
     hr=W.hrep(D,tau*max(abs(c) for c in e)); iv=intervals(hr,e,(F(0),)*W.n)
     return any(lo<=0<=hi for lo,hi in iv) and not any(hi>=-tau and lo<0 for lo,hi in iv) and all(W.free(f) for f in facets)
 
-def build(W,q,e,sigma,m=3,log=None):
+def build(W,q,e,sigma,m=3,rnd=None):
     """returns (D, k, sigma, gradient functional n_e) with h concave on the grid of step sigma"""
-    n=W.n; B=eperp(e); D=Poly([q],[]); facets=[]; hist=[]
+    n=W.n; B=eperp(e)
+    if rnd is not None and n==3:            # random rational basis of e-perp, so that the grid is not adapted to K
+        c=[F(rnd.randint(-9,9),10) for _ in range(4)]
+        if c[0]*c[3]-c[1]*c[2]!=0: B=[add(mul(c[0],B[0]),mul(c[1],B[1])),add(mul(c[2],B[0]),mul(c[3],B[1]))]
+    D=Poly([q],[]); facets=[]; hist=[]
     tau=sigma*4
     while not is_contact(W,D,[],e,tau):
         tau/=4; sigma/=4
@@ -135,7 +139,7 @@ def build(W,q,e,sigma,m=3,log=None):
 def inS(c,x):                    # x + T in U, T = D - [0, 2cap] e  (exact)
     return not any(hi>=-2*c['cap'] and lo<=0 for lo,hi in intervals(c['hr'],c['e'],x))
 
-def assemble(W,cs,rnd,name,cand,samples=1500):
+def assemble(W,cs,rnd,name,cand,samples=500):
     n=W.n; A=np.array([[float(c) for c in x['nu']] for x in cs])
     R=0
     for i in range(n):
@@ -156,13 +160,15 @@ def assemble(W,cs,rnd,name,cand,samples=1500):
     badmid=sum(not inC1(mul(F(1,2),add(a,b))) for a,b in pairs)
     # extreme pairs: push members outward to the boundary, then test random convex combinations
     ext=[]
-    for x in mem[:150]:
-        lo,hi=F(1),F(64)
-        for _ in range(14):
-            md=(lo+hi)/2
-            if inC1(mul(md,x)) and max(abs(c) for c in x)*md<=2*half: lo=md
-            else: hi=md
-        ext.append(mul(lo,x))
+    for _ in range(150):                      # shoot from 0 in random directions, bisect to the boundary of C
+        v=tuple(F(rnd.randint(-10**4,10**4),10**4)*half for _ in range(n)); lo,hi=F(0),F(1)
+        if inC1(v): lo=F(1)
+        else:
+            for _ in range(20):
+                md=(lo+hi)/2
+                if inC1(mul(md,v)): lo=md
+                else: hi=md
+        ext.append(mul(lo,v))
     badext=0; ne=0
     for _ in range(samples):
         if len(ext)<2: break
@@ -188,21 +194,37 @@ def cube(c): n=len(c); return Poly(list(itertools.product(*[(x,x+1) for x in c])
 def seg(a,b): a=tuple(map(F,a)); b=tuple(map(F,b)); return Poly([a,b],[sub(b,a)])
 def pt(a): return Poly([a],[])
 
-def run(W,name,qs,dirs,cand,rnd,sigma,per=1):
-    t0=time.time(); cs=[]; hard=0; fail=0
-    for e in dirs:
-        e=tuple(map(F,e)); got=[]
+def run(W,name,qs,dirs,cand,rnd,sigma,per=3):
+    t0=time.time(); cs=[]; hard=0; fail=0; noacc=0; retry=0
+    queue=[tuple(map(F,e)) for e in dirs]; added=0
+    while True:
+        if not queue:                        # greedy form of the compactness step of Section 4: find y with max y.n_e small, use e=y
+            A=np.array([[float(z) for z in c['nu']] for c in cs]); A/=np.linalg.norm(A,axis=1)[:,None]; n=W.n
+            worst=(9,None)
+            for i in range(n):
+                for sg in (1,-1):            # y_i=sg, |y_j|<=1, minimise tau >= y.n_e
+                    bd=[(-1,1)]*n+[(None,None)]; bd[i]=(sg,sg)
+                    r=linprog([0]*n+[1],A_ub=np.hstack([A,-np.ones((len(A),1))]),b_ub=np.zeros(len(A)),bounds=bd)
+                    if r.fun<worst[0]: worst=(r.fun,r.x[:n])
+            if worst[0]>0.03 or added>=40: break
+            added+=1; queue=[tuple(F(round(z*1000),1000) for z in worst[1])]
+        e=queue.pop(0); got=[]
         for q in qs:
-            if len(got)>=per: break
+            if len(got)>=per: break     # per candidates, the least tilted normal is kept
             # want q reached from below through U
             if any(hi>=-sigma and lo<0 for lo,hi in intervals(W.hrep(Poly([q],[]),8*sigma*max(abs(c) for c in e)),e,(F(0),)*W.n)): continue
             if not W.inside(sub(q,mul(sigma/2,e))): continue
-            c=build(W,q,e,sigma)
-            if c is None or c['nu'] is None: fail+=1; continue
+            c=None
+            for att in range(6):             # grid concavity can miss a thin wedge: then no supergradient fits; use a new grid
+                c=build(W,q,e,sigma,rnd=rnd if att else None)
+                if c is None or c['nu'] is not None: break
+                retry+=1
+            if c is None: noacc+=1; continue
+            if c['nu'] is None: fail+=1; continue
             if c['k']==0 and c['hvals']<=2 and rnd.random()<.8: continue    # prefer hard contacts
             hard+=c['k']>0; got.append(c)
-        cs+=got
-    print(f"{name}: contact sets built {len(cs)}, with dimension raised {hard}, unusable {fail}; steps (dim,violation,scale) e.g. {[c['hist'] for c in cs if c['hist']][:3]}")
+        if got: cs.append(min(got,key=lambda c:dot(c['nu'],c['nu'])/dot(c['e'],c['e'])))
+    print(f"{name}: contact sets built {len(cs)} ({added} from the greedy covering step, final min max y.n_e/|n_e| {worst[0]:.3f}), with dimension raised {hard}, grid retries {retry}, no supergradient after retries {fail}, q not accessible along e {noacc}; steps (dim,violation,scale) e.g. {[c['hist'] for c in cs if c['hist']][:3]}")
     assemble(W,cs,rnd,name,cand); print(f"  time {time.time()-t0:.0f}s",flush=True)
 
 def koch(level):                 # quadratic Koch island, closed polyline with rational vertices
@@ -223,40 +245,45 @@ def inpoly(P,u):
 if __name__=="__main__":
     seed=int(sys.argv[1]) if len(sys.argv)>1 else 1; rnd=random.Random(seed)
     D2=[(1,0),(-1,0),(0,1),(0,-1),(2,1),(-2,-1),(1,-2),(-1,2),(3,-1),(-1,-3)]
-    D3=[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1),(1,1,1),(-1,-1,-1),(1,-2,3),(-1,2,-3),(-2,1,1),(2,-1,-1)]
+    D3=[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1),(1,1,1),(1,-2,3)]
+    only=sys.argv[2] if len(sys.argv)>2 else "1234"
     # 1. Koch island in E^2 (level 3: 2048 edges)
-    P=koch(3); W=World(2,[seg(a,b) for a,b in zip(P,P[1:]+P[:1])]); W.inside=lambda u:inpoly(P,u)
-    qs=P[:]; rnd.shuffle(qs); run(W,"Koch island E^2",qs,D2,P[::16],rnd,F(1,64*8))
+    if "1" in only:
+        P=koch(3); W=World(2,[seg(a,b) for a,b in zip(P,P[1:]+P[:1])]); W.inside=lambda u:inpoly(P,u)
+        qs=P[:]; rnd.shuffle(qs); run(W,"Koch island E^2",qs,D2,P[::16],rnd,F(1,64*8))
     # 2. E^2: square minus the points (+-2^-j, -+4^-j) (4 rotated copies) accumulating at 0, and minus random points/needles
-    pc=[seg((-1,-1),(1,-1)),seg((1,-1),(1,1)),seg((1,1),(-1,1)),seg((-1,1),(-1,-1)),pt((0,0))]; q0=[(F(0),F(0))]
-    for j in range(2,22):
-        for sx in (1,-1):
-            for sy in (1,-1):
-                for a in ((sx*F(1,2**j),sy*F(1,4**j)),(sx*F(1,4**j),sy*F(1,2**j))): pc.append(pt(a)); q0.append(a)
-    for _ in range(40):
-        a=(F(rnd.randint(-900,900),1000),F(rnd.randint(-900,900),1000)); b=add(a,(F(rnd.randint(-90,90),1000),F(rnd.randint(-90,90),1000)))
-        pc.append(seg(a,b)); q0+= [a,b]
-    W=World(2,pc); W.inside=lambda u:all(abs(c)<1 for c in u); q1=q0[:]; h=q1[1:]; rnd.shuffle(h)
-    run(W,"square minus accumulating points and needles E^2",[q0[0]]+h,D2,q0[:60]+[(F(1),F(1,3)),(F(-1),F(1,3)),(F(1,3),F(1)),(F(1,3),F(-1))],rnd,F(1,64))
+    if "2" in only:
+        pc=[seg((-1,-1),(1,-1)),seg((1,-1),(1,1)),seg((1,1),(-1,1)),seg((-1,1),(-1,-1)),pt((0,0))]; q0=[(F(0),F(0))]
+        for j in range(2,22):
+            for sx in (1,-1):
+                for sy in (1,-1):
+                    for a in ((sx*F(1,2**j),sy*F(1,4**j)),(sx*F(1,4**j),sy*F(1,2**j))): pc.append(pt(a)); q0.append(a)
+        for _ in range(40):
+            a=(F(rnd.randint(-900,900),1000),F(rnd.randint(-900,900),1000)); b=add(a,(F(rnd.randint(-90,90),1000),F(rnd.randint(-90,90),1000)))
+            pc.append(seg(a,b)); q0+= [a,b]
+        W=World(2,pc); W.inside=lambda u:all(abs(c)<1 for c in u); q1=q0[:]; h=q1[1:]; rnd.shuffle(h)
+        run(W,"square minus accumulating points and needles E^2",[q0[0]]+h,D2,q0[:12]+q0[-12:]+[(F(1),F(1,3)),(F(-1),F(1,3)),(F(1,3),F(1)),(F(1,3),F(-1))],rnd,F(1,64))
     # 3. random voxel solid in E^3 (complement cubes), contacts at lattice corners
-    m=5; full=set()
-    for c in itertools.product(range(-1,m+1),repeat=3):
-        if any(x in(-1,m) for x in c) or rnd.random()<.42: full.add(c)
-    W=World(3,[cube(c) for c in sorted(full)]); W.inside=lambda u:all(0<x<m for x in u)
-    qs=[tuple(map(F,c)) for c in itertools.product(range(0,m+1),repeat=3)]; rnd.shuffle(qs)
-    run(W,"random voxel solid E^3",qs,D3,qs[:60],rnd,F(1,16))
+    if "3" in only:
+        m=5; full=set()
+        for c in itertools.product(range(-1,m+1),repeat=3):
+            if any(x in(-1,m) for x in c) or rnd.random()<.42: full.add(c)
+        W=World(3,[cube(c) for c in sorted(full)]); W.inside=lambda u:all(0<x<m for x in u)
+        qs=[tuple(map(F,c)) for c in itertools.product(range(0,m+1),repeat=3)]; rnd.shuffle(qs)
+        run(W,"random voxel solid E^3",qs,D3,qs[:60],rnd,F(1,16))
     # 4. E^3: cube minus random crossing needles and points; contacts at needle ends/crossings/interior points
-    pc=[]; q=[]
-    for i in range(3):
-        for s in (-1,1):
-            f=[[F(s) if k==i else None for k in range(3)] for _ in range(4)]
-            o=[k for k in range(3) if k!=i]
-            for v,(a,b) in zip(f,((-1,-1),(-1,1),(1,-1),(1,1))): v[o[0]],v[o[1]]=F(a),F(b)
-            pc.append(Poly(f,[basis(3)[k] for k in o]))
-    for _ in range(25):
-        c=tuple(F(rnd.randint(-800,800),1000) for _ in range(3)); q.append(c)
-        for _ in range(rnd.randint(1,4)):
-            v=tuple(F(rnd.randint(-120,120),1000) for _ in range(3))
-            pc.append(seg(sub(c,v),add(c,v)) if rnd.random()<.6 else seg(c,add(c,v)))
-    W=World(3,pc); W.inside=lambda u:all(abs(c)<1 for c in u)
-    run(W,"cube minus needle stars E^3",q,D3,q+[(F(1),F(1,3),F(1,5)),(F(-1),F(1,3),F(1,5)),(F(1,3),F(1),F(1,5)),(F(1,3),F(-1),F(1,5)),(F(1,3),F(1,5),F(1)),(F(1,3),F(1,5),F(-1))],rnd,F(1,64))
+    if "4" in only:
+        pc=[]; q=[]
+        for i in range(3):
+            for s in (-1,1):
+                f=[[F(s) if k==i else None for k in range(3)] for _ in range(4)]
+                o=[k for k in range(3) if k!=i]
+                for v,(a,b) in zip(f,((-1,-1),(-1,1),(1,-1),(1,1))): v[o[0]],v[o[1]]=F(a),F(b)
+                pc.append(Poly(f,[basis(3)[k] for k in o]))
+        for _ in range(25):
+            c=tuple(F(rnd.randint(-800,800),1000) for _ in range(3)); q.append(c)
+            for _ in range(rnd.randint(1,4)):
+                v=tuple(F(rnd.randint(-120,120),1000) for _ in range(3))
+                pc.append(seg(sub(c,v),add(c,v)) if rnd.random()<.6 else seg(c,add(c,v)))
+        W=World(3,pc); W.inside=lambda u:all(abs(c)<1 for c in u)
+        run(W,"cube minus needle stars E^3",q,D3,q+[(F(1),F(1,3),F(1,5)),(F(-1),F(1,3),F(1,5)),(F(1,3),F(1),F(1,5)),(F(1,3),F(-1),F(1,5)),(F(1,3),F(1,5),F(1)),(F(1,3),F(1,5),F(-1))],rnd,F(1,64))

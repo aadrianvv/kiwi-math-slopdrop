@@ -272,3 +272,41 @@ A second referee on the analytic core was started afterwards.
 7. **Not checked:** explicit constants or any explicit admissible ε; a numerical solution of the full system with
    a and κ both prescribed; the original Baker–Wüstholz paper; the preprint the method is adapted from (so the credit
    statement is unverified); zbMATH; Makai–Martini–Ódor.
+
+## Remarks added after the second review
+
+A second independent AI referee examined the analytic core (Sections 2–7) without seeing the first report, taking
+Theorem 2 as given, and found **no gap: correct with minor expository repairs**
+([report](../ryz19-review2/REPORT.md)). Its verdict was written before it opened the first referee's folder. This is
+still an AI review of an AI draft, not human peer review.
+
+1. **(St) and admissibility.** The text only asserts (St). The referee lists the chain of operations and proves it
+   (its report, part A.2); that proof should be inserted. The only compositions are the real shifts x ± a, which are
+   isometries; θ(x) enters only as a polynomial in n₁, so there is no near-identity change of variable and no domain
+   loss from one. The divisions are linear with fixed loss, because the numerators vanish by the definition of n and
+   q, not only at solutions. T_a − T_{−a} is inverted three times per step (log v, q̂, w), each with loss δ^{−τ}. P
+   does not depend on j, ε or N.
+2. **Divisors of size εk⁻² against a remainder of size εk⁻².** 𝓡 is genuinely of size Cεk⁻², even at the solution.
+   𝔼⁻¹𝓡 stays ≤ 2C₀ε with no factor δ^{−P}: it is C₀ε on a fixed strip at the seed, and the Newton increments sum to
+   at most ε². Since 𝒟 is diagonal and the column index carries k⁻², the Neumann ratio is C₀/M = 1/8 with no strip
+   loss. A large M is harmless in Lemma 10 (the sum of 1/k over bad k converges, so k₀(M) can be chosen for any M).
+   The order of choice is not circular: P, z₁, C₀, M = 8C₀, k₀, N, ε, b₀(ε). The Jacobian of (rotation number, κ) is
+   O(1) with O(1) inverse; only the degree-L row of the 4×4 matrix is O(ε), so ‖𝓜⁻¹‖ ≤ C/ε as claimed.
+3. **The iteration.** The referee's count gives ‖η(z)‖ ≤ Cε⁻³δ^{−P} and e_{j+1} ≤ Aε⁻⁶B^j e_j²; the normalised
+   starting error is O(C_N ε^{N−5}), so N = 20 is enough. Persistence of admissibility, reality, the exact limit,
+   convexity, hB ⊂ int K and asymmetry about every point were checked.
+4. **Repairs (none changes the argument; not carried out in the text above).** (i) Add Y/sin u and n₂/sin x to the
+   list of inverted quantities in Section 3. (ii) Insert the proof of (St). (iii) Say that δ_j^{−P} ≤ K·2^{Pj} for
+   δ_j = δ_*(j+1)⁻², where K may depend on fixed data but P does not depend on N. (iv) In Proposition 2 say that the
+   O(ε²) constant depends on N, which is harmless because ε is chosen after N. (v) Justify |p₁| = O(ε) by support
+   functions. (vi) The repair to the Claim of Lemma 9 found by the first referee, which the second confirms.
+5. **Numerics by the second referee** (own code, floating point, illustration only). Truncated Newton for n = 3 in
+   180-bit arithmetic with separate quadrature: max|A(h) − A(−h)| is 3.9·10⁻⁶, 5.2·10⁻¹², 3.9·10⁻²⁰ at truncations
+   7, 19, 43 for ε = 0.01, and 4.9·10⁻⁷, 4.0·10⁻¹⁴, 6.4·10⁻²⁵ for ε = 0.005. The full system with rotation number
+   and κ both prescribed converges to about 10⁻¹⁴ for n = 3 and 5. At the solution (n = 3, b₀ = 0, degrees below
+   300) the smallest k²|d_k|/ε is 35 at ε = 0.01 and 70 at ε = 0.005. Caveat: for b₀ ≥ 0.5 at these ε the truncation
+   is too coarse to measure C₀, and the admissible ε is probably far below 0.01 for such b₀; this does not affect a
+   theorem for small ε. The coordinating session's rerun of one of these scripts was stopped at its seven-minute
+   limit, so it did not reproduce these numbers.
+6. **Not checked by the second referee:** Theorem 2; the quoted form of the Baker–Wüstholz theorem; literature and
+   priority; explicit values of P, C₀ or an admissible ε; any interval-arithmetic computation.
