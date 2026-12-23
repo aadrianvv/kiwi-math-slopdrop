@@ -17,4 +17,6 @@ sha256sum -c replays/s0689-source.sha256
 mkdir -p "$cold/KiwiLean/S0689"
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0689/Factorial.olean" KiwiLean/S0689/Factorial.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0689/Lower.olean" KiwiLean/S0689/Lower.lean
 lean -j1 -DwarningAsError=true --error=hasSorry checks/S0689Audit.lean

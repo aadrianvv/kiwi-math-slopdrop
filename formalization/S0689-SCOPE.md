@@ -1,6 +1,6 @@
 # S0689 formalization scope
 
-Status: 🟡 verified factorial weighted-norm upper bound, not a closure of the complete ranked row.
+Status: 🟡 verified factorial norm and exact diameter one, not a closure of the complete ranked row.
 
 ## Checked statements
 
@@ -15,19 +15,25 @@ The module proves:
 - `gleasonNorm_le_one`: for every integer `x`, `gleasonNorm x ≤ 1`.
 - `gleasonNorm_nonneg` and the general `gleasonNorm_le_of_weightedSum` infimum API.
 
-This is the upper-bound half of the supplied factorial example's diameter calculation. It does not prove the matching lower bound `1 ≤ gleasonNorm 1`, the exact diameter, or any completed-group statement.
+`KiwiLean/S0689/Lower.lean` proves the matching lower bound. It defines `generatorRatio i = generator i * (i+1)`, proves this ratio monotone and `generatorRatio (i-1) + 1 ≤ generator i`, and bounds every earlier sum by the ratio times its cost. Isolating a largest supporting index shows that every representation of `1` has cost at least one; the zero-index case is checked separately. The final results are:
+
+- `one_le_representationCost`: every finitely supported representation of `1` has cost at least one.
+- `gleasonNorm_one` and `gleasonNorm_zero`: the norm at `1` is exactly one and the norm at `0` is zero.
+- `factorialDiameter_eq_one`: `factorialDiameter`, defined as the `sSup` of `gleasonNorm (x-y)` over all integer pairs `(x,y)`, is exactly one.
+
+This is the complete supplied factorial example's integer-distance diameter calculation. It does not prove any completed-group statement.
 
 ## Reproducible verification
 
 From `formalization` run:
 
 ```bash
-lake build KiwiLean.S0689.Factorial
+lake build KiwiLean.S0689.Factorial KiwiLean.S0689.Lower
 ./replays/check-s0689.sh
 ```
 
-The replay checks the source hash, compiles from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints six axiom reports.
+The replay checks both source hashes, compiles both modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints thirteen axiom reports.
 
 ## Outstanding ranked scope
 
-The matching factorial lower bound and exact diameter remain unformalized. For general admissible sequences, the weighted-sequence metric completion, stable greedy section, total separation, small inductive dimension exactly one, dense small cyclic generators, and Gleason partition are all outside the checked scope. No general topological closure is claimed.
+For general admissible sequences, the weighted-sequence metric completion, stable greedy section, total separation, small inductive dimension exactly one, dense small cyclic generators, and Gleason partition are all outside the checked scope. No general topological closure is claimed.
