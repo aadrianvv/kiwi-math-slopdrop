@@ -416,8 +416,63 @@ theorem variance_bound (m q : ℕ) (hq : 2 ≤ q) (I : Finset (Fin (m + 1 + 1)))
   nlinarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) I.card) (le_of_lt (pow_pos hq0 m)),
     Nat.cast_nonneg (α := ℝ) I.card, pow_pos hq0 m, hq0]
 
+
+/-- Adding a fixed basis vector is injective. -/
+theorem addE_injective {n q : ℕ} (i : Fin n) :
+    Function.Injective (fun a : Fin n → Fin q => addE a i) := by
+  intro a a' h
+  have h' : addE a i = addE a' i := h
+  clear h
+  funext j
+  by_cases hj : j = i
+  · have h1 := congrFun h' i
+    rw [addE_self, addE_self] at h1
+    rw [hj]
+    exact Fin.ext (by omega)
+  · have h1 := congrFun h' j
+    rw [addE_of_ne (j := j) (i := i) hj, addE_of_ne (j := j) (i := i) hj] at h1
+    exact Fin.ext h1
+
+/-- The full sumset is at least as large as the first factor. -/
+theorem card_le_fullSum {n q : ℕ} (A : Finset (Fin n → Fin q)) (I : Finset (Fin n))
+    (hI : I.Nonempty) : A.card ≤ (fullSum A I).card := by
+  obtain ⟨i, hi⟩ := hI
+  have hinj := addE_injective (q := q) i
+  have hsub : A.image (fun a => addE a i) ⊆ fullSum A I := by
+    intro x hx
+    simp only [Finset.mem_image] at hx
+    obtain ⟨a, ha, rfl⟩ := hx
+    simp only [fullSum, Finset.mem_image]
+    exact ⟨(a, i), by simp [ha, hi], rfl⟩
+  calc A.card = (A.image (fun a => addE a i)).card := (Finset.card_image_of_injective _ hinj).symm
+    _ ≤ (fullSum A I).card := Finset.card_le_card hsub
+
+/-- The sum of the maximal-digit counts over `A` is bounded by the full sumset size. -/
+theorem sum_XI_le_fullSum (n q : ℕ) (hq : 2 ≤ q) (A : Finset (Fin n → Fin q)) (I : Finset (Fin n)) :
+    (∑ a ∈ A, XI I a) ≤ (fullSum A I).card := by
+  have hkey : (maxPairs A I).card = ∑ a ∈ A, XI I a := by
+    rw [card_maxPairs]
+    have hfil : ∀ i : Fin n, (A.filter (fun a => (a i).val = q - 1)).card
+        = ∑ a ∈ A, (if (a i).val = q - 1 then (1 : ℕ) else 0) := fun i => by
+      rw [Finset.card_filter]
+    rw [Finset.sum_congr rfl (fun i _ => hfil i), Finset.sum_comm]
+    refine Finset.sum_congr rfl (fun a _ => ?_)
+    rw [XI, Finset.card_filter]
+  have hinj : ∀ p ∈ maxPairs A I, ∀ p' ∈ maxPairs A I,
+      addE p.1 p.2 = addE p'.1 p'.2 → p = p' := by
+    intro p hp p' hp' heq
+    simp only [maxPairs, Finset.mem_filter] at hp hp'
+    obtain ⟨h2, h1⟩ := addE_inj_core hq p.1 p'.1 p.2 p'.2 hp.2 hp'.2 heq
+    exact Prod.ext h1 h2
+  have hsub : (maxPairs A I).image (fun p => addE p.1 p.2) ⊆ fullSum A I :=
+    Finset.image_subset_image (Finset.filter_subset _ _)
+  calc (∑ a ∈ A, XI I a) = (maxPairs A I).card := hkey.symm
+    _ = ((maxPairs A I).image (fun p => addE p.1 p.2)).card :=
+        (Finset.card_image_of_injOn hinj).symm
+    _ ≤ (fullSum A I).card := Finset.card_le_card hsub
+
 end KiwiLean.S0369
 
-#print axioms KiwiLean.S0369.sum_XI_cast
-#print axioms KiwiLean.S0369.sum_XI_sq_cast
-#print axioms KiwiLean.S0369.variance_bound
+#print axioms KiwiLean.S0369.addE_injective
+#print axioms KiwiLean.S0369.card_le_fullSum
+#print axioms KiwiLean.S0369.sum_XI_le_fullSum
