@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchForestInputCarrier",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestInputCarrier.lean",
+  "source_sha256": "818a1983ee17a038f040cff8f3be6d5dab502240ad22c75f3797c524338f6482",
+  "object_sha256": "0549bd435f1269b4458b3b5bcca748b902a567c8e114d5d9054cfcedfe3bac47",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestInputCarrier\t818a1983ee17a038f040cff8f3be6d5dab502240ad22c75f3797c524338f6482\t0549bd435f1269b4458b3b5bcca748b902a567c8e114d5d9054cfcedfe3bac47\t3.739",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.carrierArray_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.no_oracle_forest",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.carrierArray_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.no_oracle_forest' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
