@@ -1,0 +1,63 @@
+{
+  "repository": "https://github.com/openai/math",
+  "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+  "upstream_lean": "4.34.1",
+  "upstream_mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "target_lean": "4.35.0",
+  "target_mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "license": "Apache-2.0",
+  "license_source": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/LICENSE",
+  "files": [
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Contraction/PolynomialDetection.lean",
+      "git_blob": "f8a1afdce1b4b24b9a9d8845ac329b13dc0e86e3",
+      "upstream_sha256": "ed21558790fbc1634be07a21d3507c3b07aaca35119188bf705ccb549f614b5f",
+      "ported_sha256": "136c0fb246df7c4e37d92a484170d38078007df1220aecebe8f5b4ee3a403756",
+      "edits": [
+        [
+          0,
+          2,
+          [
+            "import Mathlib\n",
+            "import OAI.RepresentationTheory.Saxl.Main\n"
+          ],
+          [
+            "import Mathlib.Algebra.MvPolynomial.Funext\n"
+          ]
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Contraction/SquareDetection.lean",
+      "git_blob": "f3b58030a8e97f68717f35b0dcb82a9bd726a81a",
+      "upstream_sha256": "ebcaffe37b01339b57595042adeffabef827b0298d2e21cae74289d459b1cfd9",
+      "ported_sha256": "5356ab5293323db9d8122eef0ffa6fac4922802f2cd1585680d33b415d36e904",
+      "edits": [
+        [
+          0,
+          2,
+          [
+            "import Mathlib\n",
+            "import OAI.RepresentationTheory.Saxl.Main\n"
+          ],
+          [
+            "import OAI.RepresentationTheory.Saxl.CyclicTensor\n"
+          ]
+        ]
+      ]
+    }
+  ],
+  "extracts": [
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Contraction/ContractionNecessary.lean",
+      "git_blob": "a7a3059d668e1ba1b6579c91b7d956764f975f57",
+      "upstream_sha256": "b54e3d0156c0e5b0b8e3aa8a523d731b6052a226805cfe45c912800ba57c001f",
+      "target": "KiwiLean/S0047/TensorPolytabloidSpan.lean",
+      "declarations": [
+        "polytabloid_action",
+        "spechtTensor_linear_ext"
+      ],
+      "ported_sha256": "4eaa6b7402327e6282d3b928df11a67699eb631d891586aaa2bff39bf436311b"
+    }
+  ]
+}
