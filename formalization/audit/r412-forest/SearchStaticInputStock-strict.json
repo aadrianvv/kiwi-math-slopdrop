@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticInputStock",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticInputStock.lean",
+  "source_sha256": "b13f2c0a1da3cd4aeff6e9abea7b2efb35a41a312d115058f6a0f6bb8e381f93",
+  "object_sha256": "88f17a4ef94ec8c47ed55046ab91066fb17fa7c7f3850a3c36ced8de970bcbac",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticInputStock\tb13f2c0a1da3cd4aeff6e9abea7b2efb35a41a312d115058f6a0f6bb8e381f93\t88f17a4ef94ec8c47ed55046ab91066fb17fa7c7f3850a3c36ced8de970bcbac\t7.387",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.InputStock.length_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.inputStock_fee",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.InputStock.length_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.inputStock_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
