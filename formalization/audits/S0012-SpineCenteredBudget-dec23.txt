@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 bdae9c94499591c3d9ae3ec3267835ff3d967ad3c3ab1682fa850fd12cf306e5
+object SHA256 1f9249bbcca6498c75ae919faf5451d7cae16dc39bf1a08bebdb16e08f089e91
+'KiwiLean.S0012.centered_quotient_budget_cleanup' depends on axioms: [propext, Classical.choice, Quot.sound]

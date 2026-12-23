@@ -1,0 +1,5 @@
+Strict exit 0.
+source SHA256 e5f33efeea47cf35df41603c60b96d924d640305e747b696802c917fa3d42afc
+object SHA256 14247634a128e83f16b3080ee2cc8ddd5d9026e0520faabf67b8b8e675f93005
+'KiwiLean.S0012.reversePath_high_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.chargePath_exp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
