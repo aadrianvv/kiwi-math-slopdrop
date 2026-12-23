@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23AnchoredBulkSummation
 import KiwiLean.R404.Dec23PeriodicTagZones
 import KiwiLean.R404.Dec23PeriodicOrdinaryArmPrices
 /-! Correct physical weights at every possible periodic pivot, including
@@ -27,6 +28,7 @@ def farConstant (A:ℝ)(k:ℕ):ℝ:=A*A^(k+1)
 namespace TaggedLayout
 
 theorem far_priced {ι:Type*}[Fintype ι]{N s:ℕ}{c:Site}{u:ι→Site}(G:TaggedLayout N s c u)
+include G
     (x:Site)(hx:x∈boxAround c N)(p:Icc (0:ℝ) 1)(v:ι→ι)(foreign:∀j,j≠v j)
     (far:∀j,4*s<latticeDist x (u j)){A R:ℝ}(cap:TagPrices p R A)(fit:(s:ℝ)≤R)(A1:1≤A){k:ℕ}(num:Fintype.card ι=k+1):
     price N u p x ≤ farConstant A k*((s:ℝ)^(-(5/4:ℝ))*(s:ℝ)^(-(((k:ℝ)+1)*armExponent))):=by
@@ -38,6 +40,7 @@ theorem far_priced {ι:Type*}[Fintype ι]{N s:ℕ}{c:Site}{u:ι→Site}(G:Tagged
   unfold farConstant;ring
 
 theorem close_priced {ι:Type*}[Fintype ι]{N s:ℕ}{c:Site}{u:ι→Site}(G:TaggedLayout N s c u)
+include G
     (x:Site)(hx:x∈boxAround c N)(p:Icc (0:ℝ) 1)(v:ι→ι)(foreign:∀j,j≠v j)(a:ι)
     (near:latticeDist x (u a)≤4*s){A R:ℝ}(cap:TagPrices p R A)(fit:(s:ℝ)≤R)(A1:1≤A){k:ℕ}(num:Fintype.card ι=k+1):
     price N u p x ≤ (closeConstant A k*(s:ℝ)^(-((k:ℝ)*armExponent)))*

@@ -17,7 +17,7 @@ theorem all_biases_from_critical_papers {D:ℝ→Set Site}{err a A:ℝ} (disks:D
 
 def centerDisk (r:ℝ):Set Site:={x|euclideanRadius x≤r}
 theorem centerDisk_masks : DiskMasks centerDisk 0:=
-  ⟨le_rfl,fun _ _ _ h=>by simpa only [sub_zero] using h,fun _ _ _ h=>by simpa only [add_zero] using h⟩
+  ⟨le_rfl,fun _ _ _ h=>by simpa [centerDisk] using h,fun _ _ _ h=>by simpa [centerDisk] using h⟩
 
 theorem actual_center_disk_four_window {a A:ℝ} (paper:CriticalPaperLimits centerDisk) (ap:0<a)
     (one:∀ᶠ u:ℝ in atTop,a≤u^armExponent*diskProb u ∧ u^armExponent*diskProb u≤A):

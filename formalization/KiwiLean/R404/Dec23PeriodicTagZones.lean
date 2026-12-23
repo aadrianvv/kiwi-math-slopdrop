@@ -11,6 +11,7 @@ namespace TaggedLayout
 variable {ι:Type*} [Fintype ι] {N s:ℕ}{c:Site}{u:ι→Site}(G:TaggedLayout N s c u)
 
 def price {ι:Type*} (N:ℕ)(u:ι→Site)(p:Icc (0:ℝ) 1)(x:Site):ℝ:=(quotientBits (Torus (2*N+1)) p).real (togetherFlag (modProjection (2*N+1)) u (modProjection (2*N+1) x))
+include G
 
 theorem far_site (x:Site)(hx:x∈boxAround c N)(p:Icc (0:ℝ) 1)(v:ι→ι)(foreign:∀j,j≠v j)
     (far:∀j,4*s<latticeDist x (u j)):
