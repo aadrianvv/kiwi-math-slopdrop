@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchAllRowBits",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchAllRowBits.lean",
+  "source_sha256": "36c16ebdd595cf14f198be2e0e464575cb5284a2c75ea448bfc2938f0669c092",
+  "object_sha256": "2e7acf09fc007e924350cac68c783692d563d7ff9fa8d20277f0139dc6133d0e",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchAllRowBits\t36c16ebdd595cf14f198be2e0e464575cb5284a2c75ea448bfc2938f0669c092\t2e7acf09fc007e924350cac68c783692d563d7ff9fa8d20277f0139dc6133d0e\t4.445",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.all_coefficients",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.all_coefficients' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
