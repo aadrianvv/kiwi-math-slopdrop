@@ -1331,6 +1331,13 @@
       "object_sha256": "3236aede021f27304f57115a47015e3750bf07cc1e0bb5ccff5896c27a2615b8",
       "log_sha256": "b5b84123f8b93fd62422b7783caff557d2f70f82f089401920674f6796958e19",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.senderOffer' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataActualReceipt",
+      "source_sha256": "47cca07bf5e66a1927091c7f072ef552c6316dfe03415f5167e1b8c08eb87b63",
+      "object_sha256": "fd007beb51693c5ab4801dffe6f729e25a793bafac6de8f9839437ccbfb3295d",
+      "log_sha256": "8ad2b1ebc39850e4856d7caff10628e4607d7132114b3e10253a7dc10cb7bc4a",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.actualTerminalReceipt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
