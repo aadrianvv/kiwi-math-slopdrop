@@ -64,11 +64,15 @@ where `rank V k` counts the exponent vectors below `V` of total degree `k`.
 `KiwiLean/R229/Drops2.lean` — the induction step of Lemma 3's log-concavity:
 
 - `D_cons_F` writes equation (1) as the interval sum `D_(cons a R) m = F (D R) (lo a R m) m`;
-- **`D_ratio_sliding`** and **`D_ratio_expanding`**: for the one-coordinate pair `C = cons a R`,
-  `A = cons (a+1) R`, the ratio comparison of Lemma 4 (4) across an adjacent pair of degrees, in the
-  sliding regime `2k ≥ n_R + 2a + 2` (from `F_mul_shift_Icc`) and in the expanding regime
-  `2(k+1) ≤ n_R + 2a` (from `F_mul_left2`); in the expanding regime below the support of `D_A` both
-  sides vanish;
+- the two regime forms of equation (1): `D_cons_lo_sliding(_succ)` (the window `[m-a, m]`, respectively
+  `[m-a-1, m]`) and `D_cons_lo_expanding(_succ)` (the window `[n_R+a-m, m]`, respectively
+  `[n_R+a+1-m, m]`);
+- **the ratio comparison of Lemma 4 (4) for a single-coordinate pair across adjacent degrees, complete**:
+  `D_ratio_sliding` (`2k ≥ n_R+2a+2`, from `F_mul_shift_Icc`), `D_ratio_expanding`
+  (`2(k+1) ≤ n_R+2a`, from `F_mul_left2`), the three transition values `D_ratio_transition_lo`
+  (`2k = n_R+2a-1`), `D_ratio_transition_mid` (`2k = n_R+2a`) and `D_ratio_transition_hi`
+  (`2k = n_R+2a+1`, where the two windows of `D_A` agree), and their combination `D_ratio_cons`,
+  which covers every degree `k`;
 - **`D_adjacent_cons`**: if the drops of `R` are nonnegative and log-concave, then the adjacent drops of
   `cons a R` satisfy `D(k-1) D(k+1) ≤ D(k)²` for every `k`. Below the support both sides vanish; in the
   sliding regime `2k ≥ n_R + 2a` the neighbouring sums are bounded by `F(k-a-1, k-1)` and
@@ -120,13 +124,13 @@ The unimodality theorem itself. The remaining obligations are exactly the manusc
 
 1. **Lemma 4, inequality (4)**: monotonicity of the ratio `D_C k / D_A k` for nested boxes, i.e.
    `D_C k · D_A ℓ ≥ D_C ℓ · D_A k` for `k < ℓ` and `C ≤ A`. For a single-coordinate step
-   `C = (R, a)`, `A = (R, a+1)` the two main regimes of the adjacent step are checked
-   (`D_ratio_sliding`, `D_ratio_expanding`). The three remaining obligations are:
-   (a) the transition `2k ∈ {n_R+2a-1, n_R+2a, n_R+2a+1}`, where the window of `D_C` passes from the
-   expanding to the sliding description, and where the two sums of `D_A` agree at `2k = n_R+2a+1`;
-   both sub-cases reduce to `F_le` and nonnegativity of the drops (checked numerically, not yet in Lean);
-   (b) the chain from adjacent indices to all `k < ℓ` for a fixed pair (using `D_pos_iff` to avoid
-   division by zero); (c) the iteration over the coordinates of a general `C ≤ A`, one unit at a time.
+   `C = (R, a)`, `A = (R, a+1)` the **complete adjacent step** `D_ratio_cons` is checked, in all three
+   regimes. The two remaining obligations are:
+   (b) the chain from adjacent degrees to all `k < ℓ` for a fixed pair: with `D_pos_iff` the support of
+   `D_A` is the interval `[max (⌈n_A/2⌉) (M_A), n_A]`, so if `D_A k > 0` and `k ≤ ℓ - 1` then
+   `D_A (ℓ-1) > 0`, which permits the multiplication-and-cancellation induction; the case `D_A k = 0`
+   and the case `D_A ℓ = 0` are trivial because `n_C ≤ n_A` forces `D_C ℓ = 0`;
+   (c) the iteration over the coordinates of a general `C ≤ A`, one unit at a time.
 2. **The assembly of §4**: with `S = p_A + p_B` and `h = S - p_C`, that `h` is strictly increasing,
    then flat, then strictly decreasing, including the odd middle-degree case analysis.  The shape of
    `S` itself (its strict-increase, constant and strict-decrease ranges) is checked in

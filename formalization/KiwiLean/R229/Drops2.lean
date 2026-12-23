@@ -202,11 +202,144 @@ theorem D_ratio_expanding (a : ℕ) (R : Fin r → ℕ) {k : ℤ}
     rw [d2] at key
     rw [d1, d2]
     linarith [key]
+
+/-- **Equation (1) in the sliding regime.**  Above the middle degree the drop of `cons a R` is the segment
+of length `a+1` ending at the degree. -/
+theorem D_cons_lo_sliding (a : ℕ) (R : Fin r → ℕ) {m : ℤ} (hm : nint R + 2 * (a : ℤ) ≤ 2 * m) :
+    D (Fin.cons a R) m = F (fun s => D R s) (m - (a : ℤ)) m := by
+  rw [D_cons_F, lo, nint_cons, max_eq_left (by omega)]
+
+/-- **Equation (1) in the sliding regime**, for the next coordinate `a+1`. -/
+theorem D_cons_lo_sliding_succ (a : ℕ) (R : Fin r → ℕ) {m : ℤ}
+    (hm : nint R + 2 * (a : ℤ) + 2 ≤ 2 * m) :
+    D (Fin.cons (a + 1) R) m = F (fun s => D R s) (m - (a : ℤ) - 1) m := by
+  have e : m - (((a + 1 : ℕ)) : ℤ) = m - (a : ℤ) - 1 := by push_cast; ring
+  rw [D_cons_F, lo, nint_cons, e,
+    max_eq_left (show nint R + (((a + 1 : ℕ)) : ℤ) - m ≤ m - (a : ℤ) - 1 by omega)]
+
+/-- **Equation (1) in the expanding regime.**  Below the middle degree the drop of `cons a R` is the
+segment starting at the reflected degree `n_R + a - m`. -/
+theorem D_cons_lo_expanding (a : ℕ) (R : Fin r → ℕ) {m : ℤ} (hm : 2 * m ≤ nint R + 2 * (a : ℤ)) :
+    D (Fin.cons a R) m = F (fun s => D R s) (nint R + (a : ℤ) - m) m := by
+  rw [D_cons_F, lo, nint_cons, max_eq_right (by omega)]
+
+/-- **Equation (1) in the expanding regime**, for the next coordinate `a+1`. -/
+theorem D_cons_lo_expanding_succ (a : ℕ) (R : Fin r → ℕ) {m : ℤ}
+    (hm : 2 * m ≤ nint R + 2 * (a : ℤ) + 2) :
+    D (Fin.cons (a + 1) R) m = F (fun s => D R s) (nint R + (a : ℤ) + 1 - m) m := by
+  have e : m - (((a + 1 : ℕ)) : ℤ) = m - (a : ℤ) - 1 := by push_cast; ring
+  rw [D_cons_F, lo, nint_cons, e,
+    max_eq_right (show m - (a : ℤ) - 1 ≤ nint R + (((a + 1 : ℕ)) : ℤ) - m by omega)]
+  exact congrArg (fun t => F (fun s => D R s) t m) (by push_cast; ring)
+
+
+/-- lower transition -/
+theorem D_ratio_transition_lo (a : ℕ) (R : Fin r → ℕ) {k : ℤ}
+    (hf : ∀ s, 0 ≤ D R s) (hk : 2 * k = nint R + 2 * (a : ℤ) - 1) :
+    D (Fin.cons a R) (k + 1) * D (Fin.cons (a + 1) R) k
+      ≤ D (Fin.cons a R) k * D (Fin.cons (a + 1) R) (k + 1) := by
+  have eC : k + 1 - (a : ℤ) = nint R + (a : ℤ) - k := by omega
+  have eA : nint R + (a : ℤ) + 1 - (k + 1) = nint R + (a : ℤ) - k := by ring
+  have eA2 : nint R + (a : ℤ) + 1 - k = nint R + (a : ℤ) - k + 1 := by ring
+  rw [D_cons_lo_expanding (a := a) (R := R) (m := k) (by omega),
+    D_cons_lo_expanding_succ (a := a) (R := R) (m := k) (by omega),
+    D_cons_lo_sliding (a := a) (R := R) (m := k + 1) (by omega), eC,
+    D_cons_lo_expanding_succ (a := a) (R := R) (m := k + 1) (by omega), eA, eA2]
+  have hle := F_le (f := fun s => D R s) hf (a := nint R + (a : ℤ) - k + 1)
+    (a' := nint R + (a : ℤ) - k) (b := k) (b' := k) (by omega) (le_refl _)
+  have hnn : 0 ≤ F (fun s => D R s) (nint R + (a : ℤ) - k) (k + 1) := F_nonneg hf _ _
+  calc F (fun s => D R s) (nint R + (a : ℤ) - k) (k + 1)
+        * F (fun s => D R s) (nint R + (a : ℤ) - k + 1) k
+      = F (fun s => D R s) (nint R + (a : ℤ) - k + 1) k
+        * F (fun s => D R s) (nint R + (a : ℤ) - k) (k + 1) := mul_comm _ _
+    _ ≤ F (fun s => D R s) (nint R + (a : ℤ) - k) k
+        * F (fun s => D R s) (nint R + (a : ℤ) - k) (k + 1) :=
+        mul_le_mul_of_nonneg_right hle hnn
+
+/-- mid transition -/
+theorem D_ratio_transition_mid (a : ℕ) (R : Fin r → ℕ) {k : ℤ}
+    (hf : ∀ s, 0 ≤ D R s) (hk : 2 * k = nint R + 2 * (a : ℤ)) :
+    D (Fin.cons a R) (k + 1) * D (Fin.cons (a + 1) R) k
+      ≤ D (Fin.cons a R) k * D (Fin.cons (a + 1) R) (k + 1) := by
+  have eC : k + 1 - (a : ℤ) = k - (a : ℤ) + 1 := by ring
+  have eA : nint R + (a : ℤ) + 1 - k = k - (a : ℤ) + 1 := by omega
+  have eA2 : k + 1 - (a : ℤ) - 1 = k - (a : ℤ) := by ring
+  rw [D_cons_lo_sliding (a := a) (R := R) (m := k) (by omega),
+    D_cons_lo_expanding_succ (a := a) (R := R) (m := k) (by omega), eA,
+    D_cons_lo_sliding (a := a) (R := R) (m := k + 1) (by omega), eC,
+    D_cons_lo_sliding_succ (a := a) (R := R) (m := k + 1) (by omega), eA2]
+  have hle : k - (a : ℤ) ≤ k := by omega
+  have d1 : F (fun s => D R s) (k - (a : ℤ)) k
+      = D R (k - (a : ℤ)) + F (fun s => D R s) (k - (a : ℤ) + 1) k :=
+    F_bot_gen (f := fun s => D R s) hle
+  have d2 : F (fun s => D R s) (k - (a : ℤ)) (k + 1)
+      = F (fun s => D R s) (k - (a : ℤ)) k + D R (k + 1) := by
+    have h := F_top_gen (f := fun s => D R s) (i := k - (a : ℤ)) (j := k + 1) (by omega)
+    rwa [show k + 1 - 1 = k from by ring] at h
+  have d3 : F (fun s => D R s) (k - (a : ℤ) + 1) (k + 1)
+      = F (fun s => D R s) (k - (a : ℤ) + 1) k + D R (k + 1) := by
+    have h := F_top_gen (f := fun s => D R s) (i := k - (a : ℤ) + 1) (j := k + 1) (by omega)
+    rwa [show k + 1 - 1 = k from by ring] at h
+  have hnn1 : 0 ≤ D R (k - (a : ℤ)) := hf _
+  have hnn2 : 0 ≤ D R (k + 1) := hf _
+  have hnn3 : 0 ≤ F (fun s => D R s) (k - (a : ℤ) + 1) k := F_nonneg hf _ _
+  rw [d1, d2, d3]
+  nlinarith [hnn1, hnn2, hnn3]
+
+/-- upper transition -/
+theorem D_ratio_transition_hi (a : ℕ) (R : Fin r → ℕ) {k : ℤ}
+    (hf : ∀ s, 0 ≤ D R s) (hk : 2 * k = nint R + 2 * (a : ℤ) + 1) :
+    D (Fin.cons a R) (k + 1) * D (Fin.cons (a + 1) R) k
+      ≤ D (Fin.cons a R) k * D (Fin.cons (a + 1) R) (k + 1) := by
+  have eC : k + 1 - (a : ℤ) = k - (a : ℤ) + 1 := by ring
+  have eA : nint R + (a : ℤ) + 1 - k = k - (a : ℤ) := by omega
+  have eA2 : k + 1 - (a : ℤ) - 1 = k - (a : ℤ) := by ring
+  rw [D_cons_lo_sliding (a := a) (R := R) (m := k) (by omega),
+    D_cons_lo_expanding_succ (a := a) (R := R) (m := k) (by omega), eA,
+    D_cons_lo_sliding (a := a) (R := R) (m := k + 1) (by omega), eC,
+    D_cons_lo_sliding_succ (a := a) (R := R) (m := k + 1) (by omega), eA2]
+  have hle := F_le (f := fun s => D R s) hf (a := k - (a : ℤ) + 1) (a' := k - (a : ℤ))
+    (b := k + 1) (b' := k + 1) (by omega) (le_refl _)
+  have hnn : 0 ≤ F (fun s => D R s) (k - (a : ℤ)) k := F_nonneg hf _ _
+  calc F (fun s => D R s) (k - (a : ℤ) + 1) (k + 1) * F (fun s => D R s) (k - (a : ℤ)) k
+      = F (fun s => D R s) (k - (a : ℤ)) k * F (fun s => D R s) (k - (a : ℤ) + 1) (k + 1) :=
+        mul_comm _ _
+    _ ≤ F (fun s => D R s) (k - (a : ℤ)) k * F (fun s => D R s) (k - (a : ℤ)) (k + 1) :=
+        mul_le_mul_of_nonneg_left hle hnn
+
+
+
+/-- **Lemma 4 (4) for a single-coordinate step, all regimes.**  For `C = cons a R ≤ A = cons (a+1) R` the
+ratio `D_C m / D_A m` does not increase across adjacent degrees: the three regimes of the manuscript are
+`D_ratio_sliding`, `D_ratio_expanding` and the three transition values `2k ∈ {n_R+2a-1, n_R+2a, n_R+2a+1}`. -/
+theorem D_ratio_cons (a : ℕ) (R : Fin r → ℕ) (k : ℤ)
+    (hf : ∀ s, 0 ≤ D R s)
+    (hlc : ∀ x y : ℤ, x ≤ y → D R (x - 1) * D R y ≤ D R x * D R (y - 1)) :
+    D (Fin.cons a R) (k + 1) * D (Fin.cons (a + 1) R) k
+      ≤ D (Fin.cons a R) k * D (Fin.cons (a + 1) R) (k + 1) := by
+  rcases lt_or_ge (2 * k) (nint R + 2 * (a : ℤ) + 2) with h1 | h1
+  · rcases lt_or_ge (nint R + 2 * (a : ℤ) - 2) (2 * k) with h2 | h2
+    · rcases lt_or_ge (2 * k) (nint R + 2 * (a : ℤ)) with h3 | h3
+      · exact D_ratio_transition_lo a R hf (by omega)
+      · rcases lt_or_ge (2 * k) (nint R + 2 * (a : ℤ) + 1) with h4 | h4
+        · exact D_ratio_transition_mid a R hf (by omega)
+        · exact D_ratio_transition_hi a R hf (by omega)
+    · exact D_ratio_expanding a R hf hlc (by omega)
+  · exact D_ratio_sliding a R hlc (by omega)
+
 /-! ### Axiom audit -/
 
 #print axioms KiwiLean.R229.D_zero_dim
 #print axioms KiwiLean.R229.D_adjacent_cons
 #print axioms KiwiLean.R229.D_ratio_sliding
 #print axioms KiwiLean.R229.D_ratio_expanding
+#print axioms KiwiLean.R229.D_cons_lo_sliding
+#print axioms KiwiLean.R229.D_cons_lo_sliding_succ
+#print axioms KiwiLean.R229.D_cons_lo_expanding_succ
+#print axioms KiwiLean.R229.D_cons_lo_expanding
+#print axioms KiwiLean.R229.D_ratio_transition_lo
+#print axioms KiwiLean.R229.D_ratio_transition_mid
+#print axioms KiwiLean.R229.D_ratio_transition_hi
+#print axioms KiwiLean.R229.D_ratio_cons
 
 end KiwiLean.R229
