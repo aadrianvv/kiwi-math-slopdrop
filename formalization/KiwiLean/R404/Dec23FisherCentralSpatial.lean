@@ -49,11 +49,12 @@ theorem moving_two_color_strip_windows :
 
 theorem critical_fisher_all_shells_from_disk {c:ℝ} (hc:0<c)
     (lim:Tendsto (fun r:ℝ=>r^armExponent*diskProb r) atTop (𝓝 c)) :
-    ∃ K k a:ℝ, 0<K ∧ 0<k ∧ 0<a ∧ ∀ s:ℕ, 0<s →
+    ∃ K k a:ℝ, 0<K ∧ 0<k ∧ 0<a ∧ a≤1 ∧ ∀ s:ℕ, 0<s →
       FisherPublishedInputs s 80 critical K k (a^4) a (a^4) (a^4) a := by
   obtain ⟨q,qp,win⟩:=record_critical_strip_windows
   obtain ⟨K,k,Kp,kp,arms⟩:=critical_box_arms_from_disk_limit hc lim
-  refine ⟨K,k,q^201,Kp,kp,pow_pos qp _,?_⟩
+  have q1 : q≤1 := ((win 1).lower 1 (by decide) le_rfl).trans measureReal_le_one
+  refine ⟨K,k,q^201,Kp,kp,pow_pos qp _,pow_le_one₀ qp.le q1,?_⟩
   intro s sp
   have black:StripWindow (unitInterval.symm critical) q s:=by
     have pc:unitInterval.symm critical=critical:=by apply Subtype.ext;change 1-(1/2:ℝ)=1/2;norm_num
@@ -65,12 +66,15 @@ theorem critical_fisher_all_shells_from_disk {c:ℝ} (hc:0<c)
 constants independent of shell, radius, parameter and observation center. -/
 theorem moving_fisher_all_shells_from_disk {c:ℝ} (hc:0<c)
     (lim:Tendsto (fun r:ℝ=>r^armExponent*diskProb r) atTop (𝓝 c)) :
-    ∃ e K k a:ℝ,0<e ∧ 0<K ∧ 0<k ∧ 0<a ∧ ∃ L:ℕ, ∀ l, L≤l → ∀p:Icc (0:ℝ) 1,
+    ∃ e K k a:ℝ,0<e ∧ 0<K ∧ 0<k ∧ 0<a ∧ a≤1 ∧ ∃ L:ℕ, ∀ l, L≤l → ∀p:Icc (0:ℝ) 1,
       sizeObservationScale (observationArea (803*l))*|2*(p:ℝ)-1|≤e →
       ∀ s:ℕ, 0<s → s≤l → FisherPublishedInputs s 80 p K k (a^4) a (a^4) (a^4) a := by
   obtain ⟨e,k,K,ep,kp,Kp,L,arms⟩:=moving_radius_arms_from_disk hc lim
   obtain ⟨f,q,fp,qp,M,W⟩:=moving_two_color_strip_windows
-  refine ⟨min e f,K,k,q^201,lt_min ep fp,Kp,kp,pow_pos qp _,max L M,?_⟩
+  have smallc : sizeObservationScale (observationArea (803*(max M 1)))*|2*(critical:ℝ)-1|≤f := by
+    simpa only [show 2*(critical:ℝ)-1=0 by norm_num [critical],abs_zero,mul_zero] using fp.le
+  have q1 : q≤1 := ((W (max M 1) (le_max_left ..) critical smallc).1.lower 1 (by decide) (le_max_right ..)).trans measureReal_le_one
+  refine ⟨min e f,K,k,q^201,lt_min ep fp,Kp,kp,pow_pos qp _,pow_le_one₀ qp.le q1,max L M,?_⟩
   intro l hl p small s sp sl
   obtain ⟨red,black⟩:=W l ((le_max_right _ _).trans hl) p (small.trans (min_le_right _ _))
   have H:=arms (803*l) (((le_max_left _ _).trans hl).trans (by omega)) p (small.trans (min_le_left _ _))
