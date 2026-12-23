@@ -176,6 +176,20 @@
       "object_sha256": "762046dbe8efbf9cc2e5b938005aa78e5cfb003699141215e3d7d9ba71eb627a",
       "log_sha256": "6ab84b933f1ae987653aecc41850385a4e01c77cd25f186d09862a755d7372ae",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.guardDesk_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLabelDeck",
+      "source_sha256": "259a67725dd4de58cc6437f446e5eb2c4cd8aac9d7dea876963a82fe17cc204a",
+      "object_sha256": "8c2c81ace0ac97c26482e7d8b26c15e511ae5a8e5ee93fbd26cb2c237b96dcd5",
+      "log_sha256": "cd898fb28b98df49a0cf04bff70fcda883d83ce93c5e06353b2ca54c26d34172",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.labelCells_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataDistinct",
+      "source_sha256": "3027e39562c0626ed13c1ac714720b75c52510f7d3f49939657760956d679434",
+      "object_sha256": "1c0dd727d65935279daf1960cb6afb25498aa12a7cc2f0b7959288332b377654",
+      "log_sha256": "5433ec0577c4c1a7096163f175725f0f3f1c73fbc3f8ae2baabb27a45065fe8e",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.distinctKeys_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.distinctKeys_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
