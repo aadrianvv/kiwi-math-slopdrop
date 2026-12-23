@@ -29,7 +29,26 @@ for f in \
   KiwiLean/S0410/CensusDef.lean \
   KiwiLean/S0410/CensusChunks.lean \
   KiwiLean/S0410/CensusSpec.lean \
-  KiwiLean/S0410/Midpoint.lean; do
+  KiwiLean/S0410/Midpoint.lean \
+  KiwiLean/S0410/Interval.lean \
+  KiwiLean/S0410/PolynomialBasis.lean \
+  KiwiLean/S0410/VectorApolar.lean \
+  KiwiLean/S0410/VectorAlgebra.lean \
+  KiwiLean/S0410/Level.lean \
+  KiwiLean/S0410/VectorMatrix.lean \
+  KiwiLean/S0410/ExponentEnum.lean \
+  KiwiLean/S0410/RankCommon.lean \
+  KiwiLean/S0410/Ranks/Rank0.lean \
+  KiwiLean/S0410/Ranks/Rank1.lean \
+  KiwiLean/S0410/Ranks/Rank2.lean \
+  KiwiLean/S0410/Ranks/Rank3.lean \
+  KiwiLean/S0410/Ranks/Rank4.lean \
+  KiwiLean/S0410/Ranks/Rank5.lean \
+  KiwiLean/S0410/Ranks/Rank6.lean \
+  KiwiLean/S0410/Ranks/Rank7.lean \
+  KiwiLean/S0410/Ranks/Rank8.lean \
+  KiwiLean/S0410/Ranks/Rank9.lean \
+  KiwiLean/S0410/Hilbert.lean; do
   check_module "$f"
 done
 find KiwiLean/S0410/Census -name 'Chunk*.lean' -print0 | sort -z | \
