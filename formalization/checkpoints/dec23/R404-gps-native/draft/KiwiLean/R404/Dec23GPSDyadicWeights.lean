@@ -1,5 +1,5 @@
 import KiwiLean.R404.Dec23GPSHomogeneousZones
-import KiwiLean.R404.Dec23GPSFiniteRecurrence
+import KiwiLean.R404.Dec23GPSActualFeeDefinitions
 
 /-! Scale-correct price of one physical site, including the first four
 shells. Counting the sites later changes the per-site weight a^(-n) to
@@ -48,7 +48,7 @@ theorem fee_weight (p q : Bias) (a : ℝ) (ha : 1≤a) (i j n : ℕ) (x : Site) 
           (mul_nonneg q.property.1 (mul_nonneg (by positivity) (g0 _ _)))
       _ = _ := by
         dsimp only [innerWeight]; change _ = _*X 0 (n-3)*X i (n-3)*X (n+2) j
-        rw [pow_add,←aw];field_simp <;> ring
+        rw [pow_add,←aw];field_simp
   · have hn : n≤3 := by
       by_contra! h
       exact cut (show (2:ℕ)^4≤2^n from Nat.pow_le_pow_right (by decide) h)

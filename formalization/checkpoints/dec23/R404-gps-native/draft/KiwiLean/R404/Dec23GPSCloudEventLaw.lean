@@ -23,7 +23,7 @@ theorem selected_meas (E:∀n:ℕ,Set (X×Draws n Z)) (m:∀n,MeasurableSet (E n
     apply measurable_from_prod_countable_right
     intro n;apply measurable_to_bool
     have same:(fun s=>f (n,s)) ⁻¹' {true}=(fun s=>(x,(Finset.range n).restrict s)) ⁻¹' E n:=by
-      ext s;simp [f,selected]
+      ext s;change decide ((x,(Finset.range n).restrict s)∈E n)=true ↔ _;exact ⟨of_decide_eq_true,fun h=>decide_eq_true h⟩
     rw [same]
     exact (measurable_const.prodMk (Measurable.of_eval (fun j=>measurable_pi_apply j.val))) (m n)
   have eq:selected E x=f ⁻¹' {true}:=by ext c;simp [f]
@@ -34,9 +34,9 @@ def rowProb (E:∀n:ℕ,Set (X×Draws n Z)) (p:X×FiniteMeasure Z) (n:ℕ):ℝ:=
 
 omit [SecondCountableTopology X] [BorelSpace X] [SecondCountableTopology Z] [BorelSpace Z] in
 theorem row_unit (E:∀n:ℕ,Set (X×Draws n Z)) (p:X×FiniteMeasure Z) (n:ℕ) : rowProb E p n∈Icc (0:ℝ) 1 :=
-  ⟨measureReal_nonneg,by simpa only [probReal_univ] using
-    (measureReal_mono (μ:=(rowLaw n p:Measure (X×Draws n Z))) (subset_univ (E n)))⟩
+  ⟨measureReal_nonneg,measureReal_le_one⟩
 
+omit [SecondCountableTopology X] in
 theorem selected_series (E:∀n:ℕ,Set (X×Draws n Z)) (m:∀n,MeasurableSet (E n)) (p:X×FiniteMeasure Z):
     (actualCloud p.2).real (selected E p.1)=∑'n:ℕ,weight (p.2.mass:ℝ) n*rowProb E p n :=by
   let μ:=p.2

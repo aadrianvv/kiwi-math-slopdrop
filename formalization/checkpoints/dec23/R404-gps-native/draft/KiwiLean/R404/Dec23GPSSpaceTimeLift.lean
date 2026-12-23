@@ -29,7 +29,7 @@ theorem tag_test (ν:ProbabilityMeasure Y) (H:X×Y→ᵇℝ) :
     simpa only [f,probReal_univ,mul_one] using norm_integral_le_of_norm_le_const
       (μ:=(K x:Measure (X×Y))) (Eventually.of_forall H.norm_coe_le_norm)
   refine ⟨BoundedContinuousFunction.ofNormedAddCommGroup f cf ‖H‖ bf,fun m=>?_⟩
-  have integrable:Integrable (fun z:X×Y=>H z) ((m:Measure X).prod (ν:Measure Y)) := H.integrable
+  have integrable:Integrable (fun z:X×Y=>H z) ((m:Measure X).prod (ν:Measure Y)) := H.integrable (μ:=(m:Measure X).prod (ν:Measure Y))
   change (∫z,H z ∂(m:Measure X).prod (ν:Measure Y))=∫x,f x ∂(m:Measure X)
   rw [integral_prod (fun z=>H z) integrable]
   apply integral_congr_ae (Eventually.of_forall (fun x=>?_))
@@ -44,6 +44,7 @@ theorem continuous_withTags (ν:ProbabilityMeasure Y):Continuous (withTags (X:=X
   exact FiniteMeasure.continuous_integral_boundedContinuousFunction A
 
 variable [Nonempty X] [Nonempty Y]
+omit [MetricSpace X] [SecondCountableTopology X] [BorelSpace X] [BorelSpace Y] in
 theorem tag_avoids_null (m:FiniteMeasure X) (ν:ProbabilityMeasure Y) {A:Set Y}
     (ma:MeasurableSet A) (nul:(ν:Measure Y) A=0):
     ∀ᵐ c ∂actualCloud (withTags ν m),∀j<c.1,(c.2 j).2∉A :=by

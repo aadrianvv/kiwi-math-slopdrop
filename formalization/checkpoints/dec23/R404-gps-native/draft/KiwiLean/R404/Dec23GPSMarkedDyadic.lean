@@ -1,5 +1,6 @@
 import KiwiLean.R404.Dec23GPSDyadicWeights
 import KiwiLean.R404.Dec23GPSDyadicCount
+import KiwiLean.R404.Dec23GPSFiniteRecurrence
 import KiwiLean.R404.Dec23GPSArmBootstrap
 
 /-! The actual discrete comparison in GPS 8.4. The only *static* input

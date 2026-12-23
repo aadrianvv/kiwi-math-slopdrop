@@ -1,4 +1,4 @@
-import KiwiLean.R404.Dec23GPSFiniteRecurrence
+import KiwiLean.R404.Dec23GPSActualFeeDefinitions
 import Mathlib.Data.Nat.Log
 
 /-! No continuous approximation is made to the shell cardinality.

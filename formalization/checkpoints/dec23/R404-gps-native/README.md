@@ -346,29 +346,41 @@ The observed Poisson readout now covers bounded nonlinear functions of the criti
 
 The physical finite cluster geometry, per-count event and first-clock proof sources are preserved. In particular `PhysicalClusterBag` uses all large connected components of a finite **unmodified** lattice frame (quotiented as a compact set of compact sets), not input labels on independently sampled macroscopic pieces. Any source under `draft/` remains in progress. Neither marked trajectory convergence nor the ranked profile is asserted. The unmarked critical joint cluster / pivotal measure scaling law and its precise physical realization remain essential.
 
+## Fixed-time clock and surgical transfer: current boundary
+
+The exact physical `single_vs_painted_disk` compares the original one-hex toggle and the filled mesoscopic ball for either color and either switch state, preserving all outer-boundary connections when the four original arms are present and a fifth annular arm is absent. `physical_cluster_wire_limit` reads incidences from the genuine finite ensemble of old clusters rather than assuming a law for a new random domain with holes. `first_arrival_law` identifies the observed bits of one empirical Poisson space-time sampler with the actual retained-site exponential first clocks jointly at every finitely many test times; multiple arrivals at one site are not mistaken for independent bits in distinct time bins. The finite three-zone recurrence and localized two-pivot price use three true independent physical regions and the central activating clock. These are geometric, finite-measure, and finite-site results. No claim follows here of native critical joint-law convergence, full near-critical process convergence, or the complete ranked R404 result.
+
+The earlier local-core-split slice-hash list specifically describes the immutable b5618579b6578d41354f5a58ca41ac3469330788 stage. Its ArmSeparation wrapper was subsequently refined by separating the finite cyclic order and the actual planar exterior winding; exact *current* source and dependency hashes of individual compiled units are in strict.json. The two shell-fee declarations were also separated verbatim to keep the arithmetic module off an expensive geometric import path.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
 
 - `KiwiLean.R404.Dec23GPSActivatedClocks`
+- `KiwiLean.R404.Dec23GPSActualFeeDefinitions`
 - `KiwiLean.R404.Dec23GPSAlmostCrossing`
 - `KiwiLean.R404.Dec23GPSAlternatingMetric`
+- `KiwiLean.R404.Dec23GPSAngularRiskCore`
 - `KiwiLean.R404.Dec23GPSAnnealedCutoffError`
 - `KiwiLean.R404.Dec23GPSAnnealedPivotal`
 - `KiwiLean.R404.Dec23GPSAnnularPivots`
 - `KiwiLean.R404.Dec23GPSArcBoundaryMatch`
 - `KiwiLean.R404.Dec23GPSArcNearest`
 - `KiwiLean.R404.Dec23GPSArmBootstrap`
+- `KiwiLean.R404.Dec23GPSArmSeparation`
 - `KiwiLean.R404.Dec23GPSAtomicPivotalMean`
 - `KiwiLean.R404.Dec23GPSBinnedKernel`
 - `KiwiLean.R404.Dec23GPSBumpExpectation`
 - `KiwiLean.R404.Dec23GPSCadlagMarks`
 - `KiwiLean.R404.Dec23GPSCalibration`
+- `KiwiLean.R404.Dec23GPSCenteredRiskCore`
 - `KiwiLean.R404.Dec23GPSClockIntervals`
 - `KiwiLean.R404.Dec23GPSClockLandingOrder`
+- `KiwiLean.R404.Dec23GPSClockOppositeOrder`
 - `KiwiLean.R404.Dec23GPSClosedCrossings`
 - `KiwiLean.R404.Dec23GPSCloudFeller`
 - `KiwiLean.R404.Dec23GPSCloudStratum`
+- `KiwiLean.R404.Dec23GPSClusterWireScore`
 - `KiwiLean.R404.Dec23GPSCofinalCutoffs`
 - `KiwiLean.R404.Dec23GPSCollisionPrice`
 - `KiwiLean.R404.Dec23GPSConditionalMarks`
@@ -379,21 +391,28 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSCriticalStability`
 - `KiwiLean.R404.Dec23GPSCycleFork`
 - `KiwiLean.R404.Dec23GPSDyadicZones`
+- `KiwiLean.R404.Dec23GPSEmpiricalClock`
 - `KiwiLean.R404.Dec23GPSExteriorReplacement`
+- `KiwiLean.R404.Dec23GPSExteriorStarWinding`
 - `KiwiLean.R404.Dec23GPSFifthChannel`
 - `KiwiLean.R404.Dec23GPSFinitePatterns`
 - `KiwiLean.R404.Dec23GPSFinitePoissonCloud`
 - `KiwiLean.R404.Dec23GPSFiniteQuadGuards`
 - `KiwiLean.R404.Dec23GPSFiniteReadCore`
 - `KiwiLean.R404.Dec23GPSFoldedClocks`
+- `KiwiLean.R404.Dec23GPSFourAnnularChannels`
+- `KiwiLean.R404.Dec23GPSFourFanGeometry`
 - `KiwiLean.R404.Dec23GPSFourRays`
+- `KiwiLean.R404.Dec23GPSHausdorffPorts`
 - `KiwiLean.R404.Dec23GPSHereditaryMetric`
 - `KiwiLean.R404.Dec23GPSHereditaryState`
+- `KiwiLean.R404.Dec23GPSHomogeneousZones`
 - `KiwiLean.R404.Dec23GPSIndependentAnnuli`
 - `KiwiLean.R404.Dec23GPSIndependentPhysicalClocks`
 - `KiwiLean.R404.Dec23GPSInitialPrice`
 - `KiwiLean.R404.Dec23GPSJointClockReadout`
 - `KiwiLean.R404.Dec23GPSLimitFromCutoffs`
+- `KiwiLean.R404.Dec23GPSLocalArmExposure`
 - `KiwiLean.R404.Dec23GPSLocalBump`
 - `KiwiLean.R404.Dec23GPSLocalCollar`
 - `KiwiLean.R404.Dec23GPSLocalCyclicArms`
@@ -406,11 +425,16 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSLocalTilePath`
 - `KiwiLean.R404.Dec23GPSLocalTubeFlip`
 - `KiwiLean.R404.Dec23GPSMarkedPathLaw`
+- `KiwiLean.R404.Dec23GPSMesoscopicSwitch`
+- `KiwiLean.R404.Dec23GPSMonotoneBalls`
 - `KiwiLean.R404.Dec23GPSMonotoneChains`
 - `KiwiLean.R404.Dec23GPSMovingSkeleton`
 - `KiwiLean.R404.Dec23GPSMovingTime`
+- `KiwiLean.R404.Dec23GPSMultiTimeClocks`
 - `KiwiLean.R404.Dec23GPSNetworkSyntax`
 - `KiwiLean.R404.Dec23GPSObservedPoissonCloud`
+- `KiwiLean.R404.Dec23GPSOwnBitCore`
+- `KiwiLean.R404.Dec23GPSPhysicalClusterBag`
 - `KiwiLean.R404.Dec23GPSPhysicalCox`
 - `KiwiLean.R404.Dec23GPSPhysicalCutoffError`
 - `KiwiLean.R404.Dec23GPSPhysicalDilation`

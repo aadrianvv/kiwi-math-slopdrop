@@ -1,4 +1,5 @@
 import KiwiLean.R404.Dec23GPSDyadicZones
+import KiwiLean.R404.Dec23GPSActualFeeDefinitions
 
 /-! A true finite-volume three-zone nonlinear estimate, including the
 microscopic shells. Its left-hand side is the difference of the *actual*
@@ -10,12 +11,6 @@ open Real Set Function MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal BigOperators Classical
 namespace KiwiLean.R404.Triangular.GPSLocal
 open GPSMarks
-
-def middleSites (S T : ℕ) := (finite_band 0 S T).toFinset
-def shellFee (p q : Bias) (j : Site) (d s t : ℕ) : ℝ :=
-  let P := ((siteLaw p).prod (siteLaw q)).real
-  if 16≤d then q.val * P (armZone 0 s (d/8)) * P (armZone j 0 (d/8)) * P (armZone 0 (4*d) t)
-  else q.val * P (armZone 0 (4*d) t)
 
 theorem finite_three_zone_recurrence {s S t T : ℕ} (st : 4*s≤S) (op : 1≤T) (out : 4*T<t)
     (level : middleSites S T→ℕ)
