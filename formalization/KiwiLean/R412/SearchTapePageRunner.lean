@@ -18,16 +18,17 @@ def chainWire (x:Guarded A×ℕ) (f:A→Guarded B×ℕ):Guarded B×ℕ:=
   | none=>(none,x.2+2)
   | some none=>(some none,x.2+2)
   | some (some a)=>let b:=f a;(b.1,x.2+b.2+4)
-def chainGuard (x:Guarded A) (f:A→Guarded B):Guarded B:=
+def mapPublic {A B:Type*} (f:A→B) (v:Guarded A):Guarded B:=v.map (Option.map f)
+def chainGuard {Z:Type*} (x:Guarded A) (f:A→Guarded Z):Guarded Z:=
   x.bind (fun a=>match a with | none=>some none | some v=>f v)
 
-theorem chainWire_read {A' B':Type} (x:Guarded A×ℕ) (f:A→Guarded B×ℕ) (g:A'→Guarded B')
-    (p:A→A') (v:B→B') (F:∀a,x.1=some (some a)→mapGuard v (f a).1=g (p a)):
-    mapGuard v (chainWire x f).1=chainGuard (mapGuard p x.1) g:=by
+theorem chainWire_read {A':Type} {B':Type*} (x:Guarded A×ℕ) (f:A→Guarded B×ℕ) (g:A'→Guarded B')
+    (p:A→A') (v:B→B') (F:∀a,x.1=some (some a)→mapPublic v (f a).1=g (p a)):
+    mapPublic v (chainWire x f).1=chainGuard (mapGuard p x.1) g:=by
   rcases H:x.1 with _|(_|a)
-  · simp [chainWire,chainGuard,mapGuard,H]
-  · simp [chainWire,chainGuard,mapGuard,H]
-  · simpa only [chainWire,chainGuard,mapGuard,H,Option.map_some,Option.bind_some] using F a H
+  · simp [chainWire,chainGuard,mapGuard,mapPublic,H]
+  · simp [chainWire,chainGuard,mapGuard,mapPublic,H]
+  · simpa only [chainWire,chainGuard,mapGuard,mapPublic,H,Option.map_some,Option.bind_some] using F a H
 theorem chainWire_fee (x:Guarded A×ℕ) (f:A→Guarded B×ℕ) (K:ℕ)
     (F:∀a,x.1=some (some a)→(f a).2≤K):
     (chainWire x f).2≤x.2+K+4:=by

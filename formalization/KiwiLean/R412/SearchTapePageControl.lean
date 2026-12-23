@@ -9,7 +9,7 @@ set_option maxHeartbeats 260000
 namespace KiwiLean.R412.BitWork
 open Bump Bump.Exact Perturbation Perturbation.Exact Shifts.Exact Adaptive Adaptive.ExactLP PrivateGrid Routing
 open Stretch.Cone.Run Routing.Scheme.Catalogue.Junctions
-variable {X I E A F Λ L ι V Y Z U O:Type}
+variable {X I E A F Λ L ι V Y Z U:Type} {O:Type*}
   [Fintype X] [DecidableEq X] [Fintype E] [DecidableEq E] [Fintype Λ]
   [Fintype ι] [DecidableEq ι] [Fintype F] [DecidableEq F] [Fintype Y] [DecidableEq Y]
   [Fintype Z] [DecidableEq Z] [Fintype V] [DecidableEq V]
@@ -22,8 +22,8 @@ local notation "scriptOut" => Frame (X⊕Z) F×ℚ
 
 theorem original_page_chain (hm:0<M) (q:Guarded (Point m×Option (Stage X M)))
     (d:Blocks X l M t) (σ:Slots X E l M→Fin k) (out:scriptOut→O):
-    chainGuard q (fun v=>mapGuard out (paintStep hm (v.2.map (fun s=>W.report B l ⟨v.1,some s,0⟩ s)) d σ))=
-      mapGuard out (observe hm q d σ):=by
+    chainGuard q (fun v=>mapPublic out (paintStep hm (v.2.map (fun s=>W.report B l ⟨v.1,some s,0⟩ s)) d σ))=
+      mapPublic out (observe hm q d σ):=by
   rcases q with _|(_|⟨v,_|s⟩) <;>rfl
 
 theorem page_program_original (c:ClockCart X I m) (dev:ReportDevice X I E L N m n) (hm:0<M)
@@ -35,14 +35,14 @@ theorem page_program_original (c:ClockCart X I m) (dev:ReportDevice X I E L N m 
     (clock2:∀j i z d x,value (sh.clockWord c.eq (j,i,none,z,d,x)).1=(((u.1 j) i).2 z d x).val)
     (send:ReportStore X E→List (Fin (l+4)×SplitRows X M)→Guarded U×ℕ) (dec:U→O) (out:scriptOut→O)
     (post:∀q,(c.attempt hm b (cutBound N (Fintype.card X)) raw sh).1=some (some q)→
-      mapGuard dec (dev.post hm c.xs c.root c.eq (c.tag M) (fun j k i x=>sh.paintWord c.eq (j,k,i,x)) q send).1=
-      mapGuard out (paintStep hm ((q.2.map (fun s=>s.mean hm c.eq (c.tag M))).map (fun s=>W.report B l ⟨q.1.point,some s,0⟩ s)) u.2.1 u.2.2)):
-    mapGuard dec (pageAttempt c dev hm b (cutBound N (Fintype.card X)) raw sh send).1=
-      mapGuard out (J.submit W B P order b c.root aux D host g emb hm u):=by
+      mapPublic dec (dev.post hm c.xs c.root c.eq (c.tag M) (fun j k i x=>sh.paintWord c.eq (j,k,i,x)) q send).1=
+      mapPublic out (paintStep hm ((q.2.map (fun s=>s.mean hm c.eq (c.tag M))).map (fun s=>W.report B l ⟨q.1.point,some s,0⟩ s)) u.2.1 u.2.2)):
+    mapPublic dec (pageAttempt c dev hm b (cutBound N (Fintype.card X)) raw sh send).1=
+      mapPublic out (J.submit W B P order b c.root aux D host g emb hm u):=by
   let gate:=c.attempt hm b (cutBound N (Fintype.card X)) raw sh
   let state:=ActiveRecord.view (fun s:TapeStage X M=>s.mean hm c.eq (c.tag M))
   let p:=fun z=>dev.post hm c.xs c.root c.eq (c.tag M) (fun j k i x=>sh.paintWord c.eq (j,k,i,x)) z send
-  let f:=fun (v:Point m×Option (Stage X M))=>mapGuard out (paintStep hm
+  let f:=fun (v:Point m×Option (Stage X M))=>mapPublic out (paintStep hm
     (v.2.map (fun a=>W.report B l ⟨v.1,some a,0⟩ a)) u.2.1 u.2.2)
   have link:=chainWire_read gate p f state dec post
   have ctl:=c.attempt_reads hm B Q P order cover b box hb raw R (cutBound N (Fintype.card X)) rfl sh u.1 clock1 clock2

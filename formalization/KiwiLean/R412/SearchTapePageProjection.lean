@@ -10,7 +10,7 @@ set_option maxHeartbeats 230000
 namespace KiwiLean.R412.BitWork
 open Bump Bump.Exact Perturbation Perturbation.Exact Shifts.Exact Adaptive Adaptive.ExactLP PrivateGrid Routing
 open Stretch.Cone.Run Routing.Scheme.Catalogue.Junctions
-variable {X I E A F Λ L ι V Y Z U O:Type}
+variable {X I E A F Λ L ι V Y Z U:Type} {O:Type*}
   [Fintype X] [DecidableEq X] [Fintype E] [DecidableEq E] [Fintype Λ]
   [Fintype F] [DecidableEq F] [Fintype Y] [DecidableEq Y] [Fintype Z] [DecidableEq Z] [Fintype V] [DecidableEq V]
   {M N m l k T t:ℕ} {n:E→ℕ}
@@ -23,10 +23,10 @@ local notation "scriptOut" => Frame (X⊕Z) F×ℚ
 
 theorem afterPaint_chain (hm:0<M) (r:Report X E M m) (u:Blocks X l M t) (σ:Slots X E l M→Fin k)
     (out:scriptOut→O):
-    chainGuard (Menu.tryPaint B hm (some r) u) (fun v=>mapGuard out (endStep (some r) (some v) σ))=
-      mapGuard out (paintStep hm (some r) u σ):=by
+    chainGuard (Menu.tryPaint B hm (some r) u) (fun v=>mapPublic out (endStep (some r) (some v) σ))=
+      mapPublic out (paintStep hm (some r) u σ):=by
   cases h:Menu.tryPaint B hm (some r) u with
-  | none=>simp only [chainGuard,Blueprint.afterPaint,h,Option.bind_none,mapGuard,Option.map_none]
+  | none=>simp only [chainGuard,Blueprint.afterPaint,h,Option.bind_none,mapPublic,Option.map_none]
   | some v=>cases v with
     | none=>simp only [chainGuard,Blueprint.afterPaint,h,Option.bind_some];rfl
     | some v=>simp only [chainGuard,Blueprint.afterPaint,h,Option.bind_some]
@@ -44,10 +44,10 @@ theorem post_page_reads (c:ClockCart X I m) (dev:ReportDevice X I E L N m n) (hm
     (terminal:∀st,q.2=some st→let r:=dev.reportSheet M l q.1 st
       let z:=checkedPaint hm c.xs c.root c.eq (c.tag M) bits (r.1.distance dev.eq)
       let actual:=W.report B l ⟨q.1.point,some (st.mean hm c.eq (c.tag M)),0⟩ (st.mean hm c.eq (c.tag M))
-      ∀rows,z.1=some (some rows)→mapGuard dec (send r.1 rows).1=mapGuard out (endStep (some actual)
+      ∀rows,z.1=some (some rows)→mapPublic dec (send r.1 rows).1=mapPublic out (endStep (some actual)
         (some (fun j i x=>(paintCell rows c.root cmp (c.tag M) j i x).1)) σ)):
-    mapGuard dec (dev.post hm c.xs c.root c.eq (c.tag M) bits q send).1=
-      mapGuard out (paintStep hm ((q.2.map (fun s=>s.mean hm c.eq (c.tag M))).map (fun s=>W.report B l ⟨q.1.point,some s,0⟩ s)) u σ):=by
+    mapPublic dec (dev.post hm c.xs c.root c.eq (c.tag M) bits q send).1=
+      mapPublic out (paintStep hm ((q.2.map (fun s=>s.mean hm c.eq (c.tag M))).map (fun s=>W.report B l ⟨q.1.point,some s,0⟩ s)) u σ):=by
   cases entry:q.2 with
   | none=>rfl
   | some st=>
@@ -60,7 +60,7 @@ theorem post_page_reads (c:ClockCart X I m) (dev:ReportDevice X I E L N m n) (hm
     have rd:=checkedPaint_read hm B actual c.xs c.root fields.xs fields.cover fields.once c.eq (c.tag M) cmp fields.eq
       (bothKeys_eq ordinalTest c.eq ordinalTest_true fields.eq) cmpTrue bits (r.1.distance dev.eq) u random
       (fun x z=>EV.symm ▸ (H.dist x z).1.1) (fun x z=>EV.symm ▸ (H.dist x z).2)
-    have link:=chainWire_read paint (send r.1) (fun v=>mapGuard out (endStep (some actual) (some v) σ))
+    have link:=chainWire_read paint (send r.1) (fun v=>mapPublic out (endStep (some actual) (some v) σ))
       meaning dec (terminal st entry)
     change mapGuard meaning paint.1=Menu.tryPaint B hm (some actual) u at rd
     rw [rd] at link
