@@ -816,9 +816,9 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 
 [Both ranked scopes](S0012-SCOPE.md) are verified: the strictly positive intrinsic heavy-tailed witness on actual boundary measures, and the general finite-extra-power strict dimension-drop theorem. [Strict replay](replays/check-s0012.sh).
 
-## S0256: sign-real Elsner bound (partial infrastructure)
+## S0256: sign-real Elsner bound (partial central estimate)
 
-[Matrix-norm infrastructure](S0256-SCOPE.md) proves the Euclidean-column Hadamard inequality, column and real-eigenvalue operator-norm bounds, and norm one for nonempty diagonal sign matrices. The sign-real radius, central determinant lower bound, global Hölder assembly, and sharpness family remain outside the checked scope. Run `./replays/check-s0256.sh` for the strict cold replay and axiom audit.
+[Matrix norms, finite-sign averaging, and eigenvalue infrastructure](S0256-SCOPE.md) prove the Euclidean-column Hadamard inequality, exact uniform/biased sign-determinant averages, characteristic-root positivity, and the central bound `(r-a)^n ≤ det(rI-SA)` from signed real-eigenvalue bounds. The sign-real radius, global Hölder assembly, and sharpness family remain outside the checked scope. Run `./replays/check-s0256.sh` for the strict cold replay and axiom audit.
 
 ## S0125: zero-sum flows in simple 2-designs (partial obstructions)
 

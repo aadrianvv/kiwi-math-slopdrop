@@ -1,7 +1,17 @@
-import KiwiLean.S0256.MatrixNorm
+import KiwiLean.S0256.Eigenvalue
 
 #print axioms KiwiLean.S0256.abs_det_le_prod_norm_euclideanCol
 #print axioms KiwiLean.S0256.euclideanCol_eq_toEuclideanCLM_basisVector
 #print axioms KiwiLean.S0256.norm_euclideanCol_le
 #print axioms KiwiLean.S0256.norm_diagonal_eq_one_of_sign
 #print axioms KiwiLean.S0256.abs_eigenvalue_le_norm
+#print axioms KiwiLean.S0256.sum_weighted_det_one_sub_diagonal_mul
+#print axioms KiwiLean.S0256.sum_uniform_sign_det
+#print axioms KiwiLean.S0256.sum_biased_sign_det
+#print axioms KiwiLean.S0256.normalized_det_lower_bound
+#print axioms KiwiLean.S0256.det_sub_diagonal_mul_lower_bound
+#print axioms KiwiLean.S0256.det_sub_diagonal_mul_lower_bound_of_forall
+#print axioms KiwiLean.S0256.isRealEigenvalue_iff_isRoot_charpoly
+#print axioms KiwiLean.S0256.charpoly_eval_pos_of_eigenvalues_lt
+#print axioms KiwiLean.S0256.normalized_det_pos_of_charpoly_eval_pos
+#print axioms KiwiLean.S0256.det_sub_diagonal_mul_lower_bound_of_eigenvalues
