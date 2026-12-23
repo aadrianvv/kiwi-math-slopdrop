@@ -1,6 +1,6 @@
 import KiwiLean.R412.SearchMetadataFreezeGrowth
 import KiwiLean.R412.SearchMetadataSnapshotValues
-import KiwiLean.R412.SearchStaticPriceTerminal
+import KiwiLean.R412.SearchStaticWordBudgets
 /-! Price the one-time physical image. Shared source forest, chart scale
 seeds and sparse alphabet are paid on this row as well. The bound is
 independent of which fixed placement/script and of every trial's output. -/
