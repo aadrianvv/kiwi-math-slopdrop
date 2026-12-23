@@ -1,6 +1,6 @@
 # S0696 formalization scope
 
-Status: 🟡 manuscript §2 is fully verified: both unique-sum cases, the complete cyclic Gray ordering, middle deletion, the odd mixed cycle, arbitrary-summand uniqueness, and exact integer/modular `B`/`C` cardinalities. The tagged tripartite semantics, ordered-triangle classifier, and actual `A`- and `D`-vertex cyclic links are also checked; arbitrary-triangle normalization, `B` links, connected sums, and all quantitative asymptotics remain open.
+Status: 🟡 manuscript §2 is fully verified: both unique-sum cases, the complete cyclic Gray ordering, middle deletion, the odd mixed cycle, arbitrary-summand uniqueness, and exact integer/modular `B`/`C` cardinalities. The tagged tripartite semantics, ordered-triangle classifier, and actual `A`-, `B`-, and `D`-vertex cyclic links are also checked, including a unified Hamiltonian-cycle theorem for every vertex. Arbitrary-tag-order triangle packaging, global connectedness, orientability, flag-surface assembly, connected sums, and all quantitative asymptotics remain open.
 
 ## Checked statements
 
@@ -89,6 +89,16 @@ For a `Bᵢ`–`Aⱼ` edge, the backward-difference equation is `y−bᵢ = (y�
 
 `dLinkMap` sends the two abstract index copies to these actual `B`/`A` neighbors. Injectivity uses `sub_right_inj` followed by modular vertex/sum injectivity, and surjectivity unpacks an arbitrary `D`-neighbor and solves `y = z+b` or `y = z+c` as `z = y−b` or `z = y−c`. Same-tag adjacency is impossible. The resulting `dLinkIso`, `actualDLinkWalk_isHamiltonianCycle`, `actualDLinkWalk_length`, and `induced_dNeighborGraph_connected` prove that every actual `D`-vertex link is one connected cycle of length exactly `2d`.
 
+### Actual cyclic links at `B`-vertices and unified local closure
+
+`KiwiLean/S0696/BLinks.lean` handles the remaining tag. At `Bᵧ`, the explicit neighbors are `Aᵢ` with coordinate `y−bᵢ` and `Dⱼ` with coordinate `y+bⱼ`. An `Aᵢ`–`Dⱼ` edge gives `y+bⱼ = (y−bᵢ)+cₖ`, hence `cₖ = bᵢ+bⱼ`. Modular unique sums therefore prove `bLinkAVertex_adj_bLinkDVertex_iff`: the edge holds exactly when `next i = j ∨ next j = i`, the bipartite double cover of the original `d`-cycle.
+
+The abstract `BLinkGraph` uses two index copies with precisely that consecutive-index relation. Its explicit list is `R ++ map linkSwap R`, where `R` alternates tags by index parity. Index preservation and tag swapping prove nonduplication. Internal chains follow from parity and `next`; oddness of `d` proves both the join `A₍d−1₎ → D₀` and the final seam `D₍d−1₎ → A₀`. The resulting `bLinkWalk` has nodup tail and length `2d`, so `bLinkWalk_isHamiltonianCycle` and `bLinkGraph_connected` verify a single cycle, using oddness essentially rather than assuming it.
+
+For the actual graph, `bLinkMap` sends the abstract copies to the explicit `Aᵢ`/`Dⱼ` neighbors. Injectivity uses subtraction/cancellation and modular vertex injectivity; surjectivity solves the root-edge equations for an arbitrary `A` or `D` neighbor. `bLinkIso` packages the graph isomorphism, and `actualBLinkWalk_isHamiltonianCycle`, `actualBLinkWalk_length`, and `induced_bNeighborGraph_connected` transfer the cycle using `odd_length_deletedGrayVectors`.
+
+Finally, `s0696_induced_neighborSet_hamiltonianCycle` cases on an arbitrary vertex tag and packages the three actual walks. For every `D ≥ 3` and every vertex `v`, it produces a Hamiltonian cycle in the induced open-neighborhood graph of `v` with length exactly `2(D!−1)`. This is the complete local cyclic-neighborhood statement for the constructed graph.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -97,8 +107,8 @@ From `formalization` run:
 ./replays/check-s0696.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean`, `Modular.lean`, `Cycle.lean`, `Gray.lean`, `Inverse.lean`, `Delete.lean`, `Surface.lean`, `Links.lean`, and `DLinks.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 88 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean`, `Modular.lean`, `Cycle.lean`, `Gray.lean`, `Inverse.lean`, `Delete.lean`, `Surface.lean`, `Links.lean`, `DLinks.lean`, and `BLinks.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 105 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The actual tripartite graph is defined, its ordered `A,B,D` triangles are classified, and every actual `A`- or `D`-vertex link is proved to be a single `2d`-cycle. Arbitrary-triangle normalization over all tag orders, the odd-`d` bipartite-double-cover `B`-link proof, global connectedness, orientability, flag-surface assembly, connected sums, all-order padding, every orientable/nonorientable genus, and all quantitative edge/vertex asymptotics remain unformalized. Manuscript §2 and the `A`/`D`-link steps of §3 are checked, but no full ranked closure is claimed.
+The actual tripartite graph is defined, its ordered `A,B,D` triangles are classified, and every actual vertex link is proved to be a single `2d`-cycle, with a unified theorem over arbitrary tagged vertices. Arbitrary-triangle packaging over all tag orders, global connectedness, orientability, flag-surface assembly, connected sums, all-order padding, every orientable/nonorientable genus, and all quantitative edge/vertex asymptotics remain unformalized. Manuscript §2 and all local cyclic-link steps of §3 are checked, but no full ranked closure is claimed.
