@@ -260,4 +260,218 @@ theorem prodSum_card_lt {N q HL L : ℕ} (hq : 2 ≤ q) (hL : 1 ≤ L) (hHL : 1 
   have h1 : 0 < q ^ N := pow_pos (by omega) N
   omega
 
+/-! ## Fibres over the first coordinate and the large-fibre sets -/
+
+theorem card_eq_sum_slice {α β : Type} [Fintype α] [DecidableEq α] [DecidableEq β]
+    (W : Finset (α × β)) :
+    W.card = ∑ a : α, (W.filter (fun w => w.1 = a)).card := by
+  rw [Finset.card_eq_sum_card_fiberwise (f := Prod.fst) (t := (Finset.univ : Finset α))
+    (fun x _ => Finset.mem_univ x.1)]
+
+/-- The fibre of a rectangle over a digit vector. -/
+def fibA {N q HL : ℕ} (A' : Finset (RowA N q HL)) (x : Fin N → Fin q) : Finset (Fin HL) :=
+  (A'.filter (fun p => p.1 = x)).image Prod.snd
+
+/-- The fibre of a rectangle over a basis index. -/
+def fibB {N L : ℕ} (B' : Finset (RowB N L)) (i : Fin N) : Finset (Fin L) :=
+  (B'.filter (fun p => p.1 = i)).image Prod.snd
+
+theorem mem_fibA {N q HL : ℕ} {A' : Finset (RowA N q HL)} {x : Fin N → Fin q} {u : Fin HL} :
+    u ∈ fibA A' x ↔ (x, u) ∈ A' := by
+  constructor
+  · intro h
+    obtain ⟨p, hp, hp2⟩ := Finset.mem_image.mp h
+    obtain ⟨hpA, hp1⟩ := Finset.mem_filter.mp hp
+    rw [← hp2, ← hp1]
+    exact hpA
+  · intro h
+    exact Finset.mem_image.mpr ⟨(x, u), Finset.mem_filter.mpr ⟨h, rfl⟩, rfl⟩
+
+theorem mem_fibB {N L : ℕ} {B' : Finset (RowB N L)} {i : Fin N} {v : Fin L} :
+    v ∈ fibB B' i ↔ (i, v) ∈ B' := by
+  constructor
+  · intro h
+    obtain ⟨p, hp, hp2⟩ := Finset.mem_image.mp h
+    obtain ⟨hpB, hp1⟩ := Finset.mem_filter.mp hp
+    rw [← hp2, ← hp1]
+    exact hpB
+  · intro h
+    exact Finset.mem_image.mpr ⟨(i, v), Finset.mem_filter.mpr ⟨h, rfl⟩, rfl⟩
+
+theorem card_fibA {N q HL : ℕ} (A' : Finset (RowA N q HL)) (x : Fin N → Fin q) :
+    (fibA A' x).card = (A'.filter (fun p => p.1 = x)).card := by
+  rw [fibA]
+  refine Finset.card_image_of_injOn ?_
+  rintro ⟨p1, p2⟩ hp ⟨r1, r2⟩ hr h
+  obtain ⟨-, hp1⟩ := Finset.mem_filter.mp hp
+  obtain ⟨-, hr1⟩ := Finset.mem_filter.mp hr
+  exact Prod.ext (hp1.trans hr1.symm) h
+
+theorem card_fibB {N L : ℕ} (B' : Finset (RowB N L)) (i : Fin N) :
+    (fibB B' i).card = (B'.filter (fun p => p.1 = i)).card := by
+  rw [fibB]
+  refine Finset.card_image_of_injOn ?_
+  rintro ⟨p1, p2⟩ hp ⟨r1, r2⟩ hr h
+  obtain ⟨-, hp1⟩ := Finset.mem_filter.mp hp
+  obtain ⟨-, hr1⟩ := Finset.mem_filter.mp hr
+  exact Prod.ext (hp1.trans hr1.symm) h
+
+theorem card_eq_sum_fibA {N q HL : ℕ} (A' : Finset (RowA N q HL)) :
+    A'.card = ∑ x : Fin N → Fin q, (fibA A' x).card := by
+  rw [card_eq_sum_slice A']
+  exact Finset.sum_congr rfl fun x _ => by simpa using (card_fibA A' x).symm
+
+theorem card_eq_sum_fibB {N L : ℕ} (B' : Finset (RowB N L)) :
+    B'.card = ∑ i : Fin N, (fibB B' i).card := by
+  rw [card_eq_sum_slice B']
+  exact Finset.sum_congr rfl fun i _ => by simpa using (card_fibB B' i).symm
+
+theorem card_fibA_le {N q HL : ℕ} (A' : Finset (RowA N q HL)) (x : Fin N → Fin q) :
+    (fibA A' x).card ≤ HL := by
+  simpa using Finset.card_le_univ (fibA A' x)
+
+theorem card_fibB_le {N L : ℕ} (B' : Finset (RowB N L)) (i : Fin N) :
+    (fibB B' i).card ≤ L := by
+  simpa using Finset.card_le_univ (fibB B' i)
+
+/-- The digit rows carrying a large fibre of `A'`. -/
+noncomputable def bigRows {N q HL : ℕ} (A' : Finset (RowA N q HL)) (c : ℝ) : Finset (Fin N → Fin q) :=
+  Finset.univ.filter (fun x => c / 2 * (HL : ℝ) ≤ ((fibA A' x).card : ℝ))
+
+/-- The basis indices carrying a large fibre of `B'`. -/
+noncomputable def bigCols {N L : ℕ} (B' : Finset (RowB N L)) (c : ℝ) : Finset (Fin N) :=
+  Finset.univ.filter (fun i => c / 2 * (L : ℝ) ≤ ((fibB B' i).card : ℝ))
+
+theorem mem_bigRows {N q HL : ℕ} {A' : Finset (RowA N q HL)} {c : ℝ} {x : Fin N → Fin q} :
+    x ∈ bigRows A' c ↔ c / 2 * (HL : ℝ) ≤ ((fibA A' x).card : ℝ) := by
+  simp [bigRows]
+
+theorem mem_bigCols {N L : ℕ} {B' : Finset (RowB N L)} {c : ℝ} {i : Fin N} :
+    i ∈ bigCols B' c ↔ c / 2 * (L : ℝ) ≤ ((fibB B' i).card : ℝ) := by
+  simp [bigCols]
+
+theorem sum_fibA_split {N q HL : ℕ} (A' : Finset (RowA N q HL)) {c : ℝ} (hc0 : 0 ≤ c) :
+    ∑ x : Fin N → Fin q, ((fibA A' x).card : ℝ)
+        ≤ ((bigRows A' c).card : ℝ) * (HL : ℝ) + (q : ℝ) ^ N * (c / 2 * (HL : ℝ)) := by
+  classical
+  have hsplit := Finset.sum_filter_add_sum_filter_not
+    (s := (Finset.univ : Finset (Fin N → Fin q)))
+    (p := fun x => c / 2 * (HL : ℝ) ≤ ((fibA A' x).card : ℝ))
+    (f := fun x => ((fibA A' x).card : ℝ))
+  have hbig : (Finset.univ : Finset (Fin N → Fin q)).filter
+      (fun x => c / 2 * (HL : ℝ) ≤ ((fibA A' x).card : ℝ)) = bigRows A' c := rfl
+  rw [hbig] at hsplit
+  have h1 : ∑ x ∈ bigRows A' c, ((fibA A' x).card : ℝ) ≤ ((bigRows A' c).card : ℝ) * (HL : ℝ) := by
+    have hsum := Finset.sum_le_card_nsmul (s := bigRows A' c)
+      (f := fun x => ((fibA A' x).card : ℝ)) (n := (HL : ℝ))
+      (fun x _ => by exact_mod_cast card_fibA_le A' x)
+    simpa [nsmul_eq_mul, mul_comm] using hsum
+  have h2 : ∑ x ∈ (Finset.univ : Finset (Fin N → Fin q)).filter
+      (fun x => ¬ (c / 2 * (HL : ℝ) ≤ ((fibA A' x).card : ℝ))), ((fibA A' x).card : ℝ)
+      ≤ (q : ℝ) ^ N * (c / 2 * (HL : ℝ)) := by
+    have hsum := Finset.sum_le_card_nsmul
+      (s := (Finset.univ : Finset (Fin N → Fin q)).filter
+        (fun x => ¬ (c / 2 * (HL : ℝ) ≤ ((fibA A' x).card : ℝ))))
+      (f := fun x => ((fibA A' x).card : ℝ)) (n := c / 2 * (HL : ℝ))
+      (fun x hx => by
+        rw [Finset.mem_filter] at hx
+        have := not_le.mp hx.2
+        linarith)
+    have hcarduniv : ((Finset.univ : Finset (Fin N → Fin q)).card : ℝ) = (q : ℝ) ^ N := by
+      rw [Finset.card_univ, Fintype.card_fun]
+      simp
+    have hstep : (((Finset.univ : Finset (Fin N → Fin q)).filter
+        (fun x => ¬ (c / 2 * (HL : ℝ) ≤ ((fibA A' x).card : ℝ)))).card : ℝ)
+        * (c / 2 * (HL : ℝ))
+        ≤ ((Finset.univ : Finset (Fin N → Fin q)).card : ℝ) * (c / 2 * (HL : ℝ)) := by
+      refine mul_le_mul_of_nonneg_right ?_ ?_
+      · exact_mod_cast Finset.card_filter_le _ _
+      · have hHL0 : (0 : ℝ) ≤ (HL : ℝ) := by positivity
+        exact mul_nonneg (by linarith : (0 : ℝ) ≤ c / 2) hHL0
+    rw [hcarduniv] at hstep
+    exact le_trans (by simpa [nsmul_eq_mul, mul_comm] using hsum) hstep
+  rw [← hsplit]
+  linarith [h1, h2]
+
+theorem bigRows_card {N q HL : ℕ} {c : ℝ} (hc : 0 < c) (A' : Finset (RowA N q HL)) (hHL : 0 < HL)
+    (hA : c * ((allA N q HL).card : ℝ) ≤ (A'.card : ℝ)) :
+    c / 2 * ((q : ℝ) ^ N) ≤ ((bigRows A' c).card : ℝ) := by
+  have hsum : (A'.card : ℝ) = ∑ x : Fin N → Fin q, ((fibA A' x).card : ℝ) := by
+    rw [card_eq_sum_fibA A']
+    push_cast
+    ring
+  have hcard : ((allA N q HL).card : ℝ) = (q : ℝ) ^ N * (HL : ℝ) := by
+    rw [card_allA]
+    push_cast
+    ring
+  have hup := sum_fibA_split A' (c := c) (le_of_lt hc)
+  rw [hcard] at hA
+  rw [hsum] at hA
+  have hHLr : (0 : ℝ) < (HL : ℝ) := by exact_mod_cast hHL
+  have hkey : (c / 2 * (q : ℝ) ^ N) * (HL : ℝ) ≤ ((bigRows A' c).card : ℝ) * (HL : ℝ) := by
+    nlinarith [hA, hup]
+  exact le_of_mul_le_mul_right hkey hHLr
+
+theorem sum_fibB_split {N L : ℕ} (B' : Finset (RowB N L)) {c : ℝ} (hc0 : 0 ≤ c) :
+    ∑ i : Fin N, ((fibB B' i).card : ℝ)
+        ≤ ((bigCols B' c).card : ℝ) * (L : ℝ) + (N : ℝ) * (c / 2 * (L : ℝ)) := by
+  classical
+  have hsplit := Finset.sum_filter_add_sum_filter_not
+    (s := (Finset.univ : Finset (Fin N)))
+    (p := fun i => c / 2 * (L : ℝ) ≤ ((fibB B' i).card : ℝ))
+    (f := fun i => ((fibB B' i).card : ℝ))
+  have hbig : (Finset.univ : Finset (Fin N)).filter
+      (fun i => c / 2 * (L : ℝ) ≤ ((fibB B' i).card : ℝ)) = bigCols B' c := rfl
+  rw [hbig] at hsplit
+  have h1 : ∑ i ∈ bigCols B' c, ((fibB B' i).card : ℝ) ≤ ((bigCols B' c).card : ℝ) * (L : ℝ) := by
+    have hsum := Finset.sum_le_card_nsmul (s := bigCols B' c)
+      (f := fun i => ((fibB B' i).card : ℝ)) (n := (L : ℝ))
+      (fun i _ => by exact_mod_cast card_fibB_le B' i)
+    simpa [nsmul_eq_mul, mul_comm] using hsum
+  have h2 : ∑ i ∈ (Finset.univ : Finset (Fin N)).filter
+      (fun i => ¬ (c / 2 * (L : ℝ) ≤ ((fibB B' i).card : ℝ))), ((fibB B' i).card : ℝ)
+      ≤ (N : ℝ) * (c / 2 * (L : ℝ)) := by
+    have hsum := Finset.sum_le_card_nsmul
+      (s := (Finset.univ : Finset (Fin N)).filter
+        (fun i => ¬ (c / 2 * (L : ℝ) ≤ ((fibB B' i).card : ℝ))))
+      (f := fun i => ((fibB B' i).card : ℝ)) (n := c / 2 * (L : ℝ))
+      (fun i hi => by
+        rw [Finset.mem_filter] at hi
+        have := not_le.mp hi.2
+        linarith)
+    have hcarduniv : ((Finset.univ : Finset (Fin N)).card : ℝ) = (N : ℝ) := by
+      rw [Finset.card_univ, Fintype.card_fin]
+    have hstep : (((Finset.univ : Finset (Fin N)).filter
+        (fun i => ¬ (c / 2 * (L : ℝ) ≤ ((fibB B' i).card : ℝ)))).card : ℝ)
+        * (c / 2 * (L : ℝ))
+        ≤ ((Finset.univ : Finset (Fin N)).card : ℝ) * (c / 2 * (L : ℝ)) := by
+      refine mul_le_mul_of_nonneg_right ?_ ?_
+      · exact_mod_cast Finset.card_filter_le _ _
+      · have hL0 : (0 : ℝ) ≤ (L : ℝ) := by positivity
+        exact mul_nonneg (by linarith : (0 : ℝ) ≤ c / 2) hL0
+    rw [hcarduniv] at hstep
+    exact le_trans (by simpa [nsmul_eq_mul, mul_comm] using hsum) hstep
+  rw [← hsplit]
+  linarith [h1, h2]
+
+theorem bigCols_card {N L : ℕ} {c : ℝ} (hc : 0 < c) (B' : Finset (RowB N L)) (hL : 0 < L)
+    (hB : c * ((allB N L).card : ℝ) ≤ (B'.card : ℝ)) :
+    c / 2 * ((N : ℝ)) ≤ ((bigCols B' c).card : ℝ) := by
+  have hsum : (B'.card : ℝ) = ∑ i : Fin N, ((fibB B' i).card : ℝ) := by
+    rw [card_eq_sum_fibB B']
+    push_cast
+    ring
+  have hcard : ((allB N L).card : ℝ) = (N : ℝ) * (L : ℝ) := by
+    rw [card_allB]
+    push_cast
+    ring
+  have hLr : (0 : ℝ) < (L : ℝ) := by exact_mod_cast hL
+  have hup := sum_fibB_split B' (c := c) (L := L) (le_of_lt hc)
+  rw [hcard] at hB
+  rw [hsum] at hB
+  have hLr : (0 : ℝ) < (L : ℝ) := by exact_mod_cast hL
+  have hkey : (c / 2 * (N : ℝ)) * (L : ℝ) ≤ ((bigCols B' c).card : ℝ) * (L : ℝ) := by
+    nlinarith [hB, hup]
+  exact le_of_mul_le_mul_right hkey hLr
+
 end KiwiLean.S0369
