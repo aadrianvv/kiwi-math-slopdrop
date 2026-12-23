@@ -72,7 +72,11 @@ where `rank V k` counts the exponent vectors below `V` of total degree `k`.
   (`2(k+1) ≤ n_R+2a`, from `F_mul_left2`), the three transition values `D_ratio_transition_lo`
   (`2k = n_R+2a-1`), `D_ratio_transition_mid` (`2k = n_R+2a`) and `D_ratio_transition_hi`
   (`2k = n_R+2a+1`, where the two windows of `D_A` agree), and their combination `D_ratio_cons`,
-  which covers every degree `k`;
+  which covers every degree `k`; and **`D_ratio_pair`**, the complete inequality (4) for the
+  single-coordinate pair `C = cons a R ≤ A = cons (a+1) R` and all degrees `k ≤ ℓ`, by induction on the
+  degree difference: the positive case multiplies the adjacent inequality with the induction hypothesis
+  and cancels, and the two vanishing cases use `D_pos_iff` (the support of `D_A` is the interval
+  `[max ⌈n_A/2⌉ M_A, n_A]`, and `n_C ≤ n_A` forces `D_C ℓ = 0` when `ℓ > n_A`);
 - **`D_adjacent_cons`**: if the drops of `R` are nonnegative and log-concave, then the adjacent drops of
   `cons a R` satisfy `D(k-1) D(k+1) ≤ D(k)²` for every `k`. Below the support both sides vanish; in the
   sliding regime `2k ≥ n_R + 2a` the neighbouring sums are bounded by `F(k-a-1, k-1)` and
@@ -124,13 +128,13 @@ The unimodality theorem itself. The remaining obligations are exactly the manusc
 
 1. **Lemma 4, inequality (4)**: monotonicity of the ratio `D_C k / D_A k` for nested boxes, i.e.
    `D_C k · D_A ℓ ≥ D_C ℓ · D_A k` for `k < ℓ` and `C ≤ A`. For a single-coordinate step
-   `C = (R, a)`, `A = (R, a+1)` the **complete adjacent step** `D_ratio_cons` is checked, in all three
-   regimes. The two remaining obligations are:
-   (b) the chain from adjacent degrees to all `k < ℓ` for a fixed pair: with `D_pos_iff` the support of
-   `D_A` is the interval `[max (⌈n_A/2⌉) (M_A), n_A]`, so if `D_A k > 0` and `k ≤ ℓ - 1` then
-   `D_A (ℓ-1) > 0`, which permits the multiplication-and-cancellation induction; the case `D_A k = 0`
-   and the case `D_A ℓ = 0` are trivial because `n_C ≤ n_A` forces `D_C ℓ = 0`;
-   (c) the iteration over the coordinates of a general `C ≤ A`, one unit at a time.
+   `C = (R, a)`, `A = (R, a+1)` inequality (4) is **complete** (`D_ratio_cons`, `D_ratio_pair`), in all
+   three regimes and at all degrees. What remains is the iteration over the coordinates of a general
+   `C ≤ A`, one unit at a time: this needs (i) invariance of the truncated drops under permutation of the
+   coordinates (the drops depend only on the box, not on the order of the coordinates), so that the
+   single-coordinate step applies to an arbitrary coordinate, and (ii) the chaining of the ratio
+   inequalities through the intermediate boxes `C = V_0 ≤ … ≤ V_s = A`, where `D_pos_iff` gives
+   positivity of every intermediate drop at the two indices as soon as `D_C ℓ · D_A k > 0`.
 2. **The assembly of §4**: with `S = p_A + p_B` and `h = S - p_C`, that `h` is strictly increasing,
    then flat, then strictly decreasing, including the odd middle-degree case analysis.  The shape of
    `S` itself (its strict-increase, constant and strict-decrease ranges) is checked in

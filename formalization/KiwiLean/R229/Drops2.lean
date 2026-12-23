@@ -327,6 +327,7 @@ theorem D_ratio_cons (a : ℕ) (R : Fin r → ℕ) (k : ℤ)
     · exact D_ratio_expanding a R hf hlc (by omega)
   · exact D_ratio_sliding a R hlc (by omega)
 
+
 /-! ### Axiom audit -/
 
 #print axioms KiwiLean.R229.D_zero_dim

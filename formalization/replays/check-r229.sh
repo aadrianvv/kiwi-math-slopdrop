@@ -53,6 +53,8 @@ required = {
     "KiwiLean.R229.D_cons_lo_expanding_succ",
     "KiwiLean.R229.D_pos_iff",
     "KiwiLean.R229.D_lc",
+    "KiwiLean.R229.D_ratio_pair_aux",
+    "KiwiLean.R229.D_ratio_pair",
     "KiwiLean.R229.box_inter",
     "KiwiLean.R229.hrank_eq",
     "KiwiLean.R229.p_gain_upper",
@@ -70,5 +72,5 @@ allowed = {"propext", "Classical.choice", "Quot.sound"}
 for name, raw in reports.items():
     if bad := {a.strip() for a in raw.split(",") if a.strip()} - allowed:
         sys.exit(f"{name}: unexpected axioms {sorted(bad)}")
-print("Checked the R229 foundation: box model, rank numbers, symmetry, drop recursion, nested-box comparison, Lemma 3 (nonnegativity, support and log-concavity of the truncated drops) and the assembly inputs (box intersection, the additive-completion formula, the two gain formulas and the shape of the summed rank numbers of §4, the sliding bound of Lemma 4 and the complete adjacent-step ratio comparison (4) for a single-coordinate pair in all three regimes).")
+print("Checked the R229 foundation: box model, rank numbers, symmetry, drop recursion, nested-box comparison, Lemma 3 (nonnegativity, support and log-concavity of the truncated drops) and the assembly inputs (box intersection, the additive-completion formula, the two gain formulas and the shape of the summed rank numbers of §4, the sliding bound of Lemma 4 and the complete ratio comparison (4) of Lemma 4 for a single-coordinate pair).")
 PY

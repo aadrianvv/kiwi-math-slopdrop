@@ -130,9 +130,21 @@ for _ in range(300):
                 if f(i) * Fsum(f, i + 1, j + 1) > f(i + 1) * Fsum(f, i, j):
                     note("F_mul_shift_Icc", W, None, (i, j))
 
+# Lemma 4 (4) for a single-coordinate pair, all degrees  [D_ratio_pair]
+for _ in range(400):
+    r = random.randint(0, 3)
+    R = [random.randint(0, 4) for _ in range(r)]
+    a = random.randint(0, 4)
+    C = R + [a]
+    A = R + [a + 1]
+    for k in range(-2, nint(A) + 3):
+        for l in range(k, nint(A) + 3):
+            if D(C, l) * D(A, k) > D(C, k) * D(A, l):
+                note("D_ratio_pair", R, a, (k, l))
+
 print(f"boxes tested: {trials}")
 if bad:
     for k, v in bad.items():
         print("FAIL", k, len(v), v[:3])
 else:
-    print("all statement cross-checks passed: equation (1), D_nonneg, D_pos_iff, D_lc, D_mono, F_mul_S1, F_mul_S2, box_inter, equation (5), the gain formulas, the S-steps, F_mul_shift_Icc and the sliding regime of (4)")
+    print("all statement cross-checks passed: equation (1), D_nonneg, D_pos_iff, D_lc, D_mono, F_mul_S1, F_mul_S2, box_inter, equation (5), the gain formulas, the S-steps, F_mul_shift_Icc and Lemma 4 (4) for single-coordinate pairs")
