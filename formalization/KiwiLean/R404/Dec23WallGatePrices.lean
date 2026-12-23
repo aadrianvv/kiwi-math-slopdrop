@@ -65,9 +65,9 @@ theorem actual_inner_site {Q:ShellQuery}{K B:ℝ}(K1:1≤K){p:Icc (0:ℝ) 1}(cp:
   have ex:=query_exponents Q
   have tp:0<(Q.outer:ℝ):=by exact_mod_cast q.trans_le Q.ordered
   have pow:=power_gate_numerator (a:=((8*Q.inner:ℕ):ℝ)) (h:=(Q.inner:ℝ)) (Nat.cast_nonneg _) (Nat.cast_nonneg _) tp
-      (by push_cast;linarith only [Nat.cast_nonneg Q.inner]) ex.2.2.1 ex.2.2.2.1
-  have macro:=f.trans (mul_le_mul_of_nonneg_left pow (zero_le_one.trans K1))
-  apply (g.trans (mul_le_mul pay macro measureReal_nonneg (measureReal_nonneg.trans pay))).trans_eq
+      (by exact_mod_cast (show 8*Q.inner≤64*Q.inner by omega)) ex.2.2.1 ex.2.2.2.1
+  have gateCap:=f.trans (mul_le_mul_of_nonneg_left pow (zero_le_one.trans K1))
+  apply (g.trans (mul_le_mul pay gateCap measureReal_nonneg (measureReal_nonneg.trans pay))).trans_eq
   rw [depth_eq_outside wall,axialCornerDepth,oneGateBudget]
   ring
 
@@ -91,7 +91,7 @@ theorem actual_outer_site {Q:ShellQuery}{K B:ℝ}(K1:1≤K){p:Icc (0:ℝ) 1}(cp:
   have up:0<((Q.outer/8:ℕ):ℝ):=by exact_mod_cast q.trans_le u
   have pow:=power_gate_denominator (a:=(Q.inner:ℝ)) (Nat.cast_nonneg _) tp up
       (by exact_mod_cast (show Q.outer≤64*(Q.outer/8) by omega)) ex.1 ex.2.1
-  have macro:=f.trans (mul_le_mul_of_nonneg_left pow (zero_le_one.trans K1))
+  have gateCap:=f.trans (mul_le_mul_of_nonneg_left pow (zero_le_one.trans K1))
   have ch:axialCornerDepth Q.center v.val Q.outer≤1+(Q.outer:ℝ):=by
     have hh:=cornerGap_at_most_inner_radius (c:=Q.center) (x:=v.val) (r:=Q.outer) (dt.trans (by omega))
     change 1+((cornerGap Q.center v.val Q.outer:ℕ):ℝ)≤1+(Q.outer:ℝ)
@@ -99,7 +99,7 @@ theorem actual_outer_site {Q:ShellQuery}{K B:ℝ}(K1:1≤K){p:Icc (0:ℝ) 1}(cp:
   have xh:0<axialCornerDepth Q.center v.val Q.outer:=by unfold axialCornerDepth;positivity
   have w:=Real.rpow_le_rpow_of_nonpos xh ch (by norm_num:-(9/32:ℝ)≤0)
   rw [depth_eq_inside dt,anchorWeight,oneGateBudget]
-  apply (g.trans (mul_le_mul macro pay measureReal_nonneg (measureReal_nonneg.trans macro))).trans
+  apply (g.trans (mul_le_mul gateCap pay measureReal_nonneg (measureReal_nonneg.trans gateCap))).trans
   calc _=(gradedPrice K B*(K*gateFactor)*((Q.inner:ℝ)/Q.outer)^(phaseExponent Q.whites Q.inner))*
         ((1+((Q.outer-d:ℕ):ℝ))^(-(31/32:ℝ))*(1+(Q.outer:ℝ))^(-(9/32:ℝ))):=by ring
        _≤_:=mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left w (by positivity)) (by

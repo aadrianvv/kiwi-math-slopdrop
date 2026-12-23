@@ -36,7 +36,7 @@ theorem planar_gate_product {ι:Type*}(p:Icc (0:ℝ) 1)(D:ι→Set Site)(E:ι→
     have test:tests E (insert i I)=E i∩tests E I:=by ext w;simp [tests]
     rw [test,Finset.prod_insert hi,measureReal_inter_of_reads p (fin _ (Finset.mem_insert_self _ _))
         (finite_masks D I (fun j hj=>fin j (hI hj))) sep (read _ (Finset.mem_insert_self _ _)) (all_reads D E I (fun j hj=>read j (hI hj)))]
-    rw [ih (fun j hj=>fin j (hI hj)) (off.mono hI) (fun j hj=>read j (hI hj))]
+    rw [ih (fun j hj=>fin j (hI hj)) (fun _ hj _ hk ne=>off (hI hj) (hI hk) ne) (fun j hj=>read j (hI hj))]
 
 theorem quotient_gate_product {Γ ι:Type*}(π:Site→Γ)(p:Icc (0:ℝ) 1)(D:ι→Set Site)(E:ι→Set Config)(I:Finset ι)
     (fin:∀i∈I,(D i).Finite)(off:(I:Set ι).PairwiseDisjoint D)(read:∀i∈I,ReadsSites (D i) (E i))
