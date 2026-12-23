@@ -1,0 +1,18 @@
+{
+  "module": "KiwiLean.R412.SearchStaticSparsePorts",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticSparsePorts.lean",
+  "source_sha256": "6775b2a879a0933e7f10b807cc31463daebb08d035c31b6ebf6f3101ec1a6fe9",
+  "object_sha256": "581307ffc91d64b6b07bbe60fb1fca63d193bc7d823579264556707c57043360",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticSparsePorts\t6775b2a879a0933e7f10b807cc31463daebb08d035c31b6ebf6f3101ec1a6fe9\t581307ffc91d64b6b07bbe60fb1fca63d193bc7d823579264556707c57043360\t3.501",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.SparseMeter.edgeRef_val",
+      "axioms": []
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.SparseMeter.edgeRef_val' does not depend on any axioms\n"
+}
