@@ -64,8 +64,9 @@ theorem many_tag_modulus : ∃q:ℝ,0<q ∧ q≤1 ∧ ∀{ι:Type*} [Fintype ι]
         |(v:ℝ)-p| *(B*(s:ℝ)^(3/4-a)):=by
     have first:=cutoff v Set.right_mem_uIcc
     have last:=cutoff p Set.left_mem_uIcc
-    apply (triangle _ _ _ _).trans
-    linarith only [first,last,interpolation]
+    apply (triangle _ ((quotientBits (Torus (2*N+1)) v).real (periodicRoot π₀ c u))
+      ((quotientBits (Torus (2*N+1)) p).real (periodicRoot π₀ c u)) _).trans
+    exact (add_le_add (add_le_add first interpolation) last).trans_eq (by dsimp only [B,a];ring)
   have s0:0<(s:ℝ):=by exact_mod_cast (show 0<s by omega)
   have pow:(s:ℝ)^a*(s:ℝ)^(3/4-a)=(s:ℝ)^(3/4:ℝ):=by rw [←Real.rpow_add s0];congr 1;ring
   have cancel:(s:ℝ)^a*(s:ℝ)^(-a)=1:=by rw [←Real.rpow_add s0,add_neg_cancel,Real.rpow_zero]
