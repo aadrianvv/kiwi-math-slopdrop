@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticWirePrice",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticWirePrice.lean",
+  "source_sha256": "468d98cfcca1df0a74fdcc7c2c3dd08802aa20cd75e824e6d1d95a22df78337e",
+  "object_sha256": "6bb6953afe6c5712939bb0ebe2c1fed0c01c38db488b1b0fc2872010e4288d13",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticWirePrice\t468d98cfcca1df0a74fdcc7c2c3dd08802aa20cd75e824e6d1d95a22df78337e\t6bb6953afe6c5712939bb0ebe2c1fed0c01c38db488b1b0fc2872010e4288d13\t3.053",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.wire_priced",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.wire_priced' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
