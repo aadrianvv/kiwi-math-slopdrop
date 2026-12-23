@@ -1,6 +1,7 @@
 import KiwiLean.R412.SearchTerminalReachedBill
 import KiwiLean.R412.SearchMetadataTerminalInventory
-import KiwiLean.R412.SearchTapeAllFieldFees
+import KiwiLean.R412.SearchTapeSendContract
+import KiwiLean.R412.SearchTapeSenderPresent
 
 /-! No user-supplied terminal work assumption remains. The per-row
 polynomial is evaluated on actual emitted names, finite host geometry,
@@ -30,7 +31,7 @@ theorem fullBudget_grows :
     PriceCase.sweepSource_size.trans (registerFee_growth.pull (fun a=>a.sweepSource))
   have o:VisitGrowth src (fun r=>r.a.ordinalBuildBudget):=(PriceCase.growOrdinalBuild (h:=h) (k:=k)).pull get
   have g:VisitGrowth src (fun r=>r.a.geometryAllowance H):=(PriceCase.growGeometry (h:=h) (k:=k) H).pull get
-  have s:=slotCostG (⟨fun r=>r.a.terminalSize,t⟩:Growing src)
+  have s:=slotCostG (⟨fun r:TerminalCase H h k=>r.a.terminalSize,t⟩:Growing src)
   have w:=((VisitGrowth.const 3).mul (t.add (VisitGrowth.const 1))).add (VisitGrowth.const 1)
   exact ((((((R.pull get).add o).add g).add s).add w).add bill_grows).add (VisitGrowth.const 12)
 
@@ -63,6 +64,14 @@ theorem keptSend_bound (bits:Word) (len:bits.length≤a.n^2) (b:CoinField C.word
   unfold fullBudget
   omega
 
+theorem keptSend_bound_at (v:Placement H r.a.z.2.key) (hv:placementBook H r.a.z.2.key=some v)
+    (bits:Word) (len:bits.length≤a.n^2)
+    (b:CoinField (a.w.toCode v s a.o List.mem_finRange).words):
+    a.KeptSendFee v s hv bits b r.fullBudget := by
+  have ve:=r.unique_placement v hv
+  subst v
+  exact r.keptSend_bound bits len b
+
 #print axioms keptSend_bound
 end TerminalCase
 
@@ -70,8 +79,8 @@ theorem all_terminal_send_fees (H:Diagram V E) (h:ℕ):∃J,AllSendFees H h J :=
   obtain ⟨J,cost⟩:=TerminalCase.fullBudget_grows (H:=H) (h:=h) (k:=fixedNamePower h)
   refine ⟨J,?_⟩
   intro a p s cells placed bits len _ b
-  let r:TerminalCase H h (fixedNamePower h):=⟨a,p,s,cells,placed⟩
-  have B:=r.keptSend_bound bits len.le b
+  let r:TerminalCase H h (fixedNamePower h):=⟨a,s,cells,⟨p,placed⟩⟩
+  have B:=r.keptSend_bound_at p placed bits len.le b
   intro q live st kept rows paint
   exact (B q live st kept rows paint).trans (cost r)
 

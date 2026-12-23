@@ -47,7 +47,7 @@ theorem reached_bill (bits:Word) (len:bits.length≤a.n^2) (b:CoinField C.words)
   have L:=a.actual_lookup_fees p s
   have S:=a.terminal_static_scalars p s
   have E:=a.terminal_layout_fees p s
-  have H:=a.terminal_header_span p s
+  have hs:=a.terminal_header_span p s
   have comp:=a.terminal_components
   have WW:64≤r.W:=by dsimp only [W];omega
   have TT:1≤r.T:=by dsimp only [T];omega
@@ -59,13 +59,13 @@ theorem reached_bill (bits:Word) (len:bits.length≤a.n^2) (b:CoinField C.words)
   have growW:C.w+1≤r.W:=(a.terminal_grid_width p s).trans ws
   have tstatic:a.terminalTime≤r.T:=by dsimp only [T];omega
   have header i:=bound_weaken (a.terminal_header_words p s i) ws tstatic
-  have mg:M+2≤r.W:=H.2.2.2.1.trans (by omega)
+  have mg:M+2≤r.W:=hs.2.2.2.1.trans (by omega)
   have ch:frozenCellBill (Fintype.card a.z.2.key.Nodes) (Fintype.card a.z.2.key.Cells)
       (Fintype.card a.z.2.key.Cells+1)≤r.T:=
     (hostCharge_le a.z.2.key).trans (comp.2.2.2.2.2.2.1.trans (by dsimp only [T,PriceCase.terminalTime];omega))
   have cm:intTapeBill M 1≤r.T:=by
-    have x:M≤a.terminalSize:=(Nat.le_add_right M 2).trans H.2.2.2.1
-    have c:intTapeBill M 1≤fixedInt a.terminalSize:=intBillMono (r:=1) (v:=1) x le_rfl
+    have x:M≤a.terminalSize:=(Nat.le_add_right M 2).trans hs.2.2.2.1
+    have c:intTapeBill M 1≤fixedInt a.terminalSize:=PriceCase.intBillMono (r:=1) (v:=1) x le_rfl
     exact c.trans (by dsimp only [T,PriceCase.terminalTime];omega)
   have gl:(a.submittedGrid p s).1.length=C.w+1:=
     (congrArg List.length (cloneWord_val _).1).trans (a.expectedRegisters p s r.placed).gridLength
@@ -74,9 +74,11 @@ theorem reached_bill (bits:Word) (len:bits.length≤a.n^2) (b:CoinField C.words)
     rw [(cloneWord_val _).2,(a.expectedRegisters p s r.placed).gridLength]
     have cc:C.w+1≤a.terminalSize+1:=a.terminal_grid_width p s
     dsimp only [T];omega
-  have F:=pageTerminal_bill OP D rep cart.eq dev.edge ARR rows cart.root ordinalTest (cart.tag M) SB
-    (a.submittedDraw p s b) (a.submittedGrid p s) bits len P Y σ r.W r.T a.lookupSize (Snapshot.fieldFee a.lookupSize)
-    a.expandedBudget (rangeBill a.terminalSize) (fixBill a.terminalSize) WW TT rfl (fun _ _ _=>rfl)
+  have F:=@pageTerminal_bill h a.n V E ‹Fintype V› ‹Fintype E› H a.z s OP D rep cart.eq dev.edge
+    M (verifierBooks p).gaps.data.length (verifierBooks p).verts.data.length (verifierBooks p).fresh.data.length
+    ARR rows cart.root ordinalTest (cart.tag M) SB
+    (a.submittedDraw p s b) (a.submittedGrid p s) bits len (2^C.w) P Y σ r.W r.T a.lookupSize (Snapshot.fieldFee a.lookupSize)
+    a.expandedBudget (terminalRangeBill a.terminalSize) (fixBill a.terminalSize) WW TT rfl (fun _ _ _=>rfl)
     (fun e x=>by simp [Y]) (a.submittedGrid_value p s r.placed) (a.submittedDraw_value p s b)
     (bound_weaken d0.1 wd td) (bound_weaken d0.2.1 wd td)
     (fun e=>bound_weaken (d0.2.2.1 e) wd td)
@@ -91,7 +93,7 @@ theorem reached_bill (bits:Word) (len:bits.length≤a.n^2) (b:CoinField C.words)
     (fun i=>(L.active i).trans tl) (fun i=>(L.anchor i).trans tl)
     ch (bound_weaken S.2.2.1 ws ts) (bound_weaken S.2.2.2.1 ws ts) (bound_weaken S.2.2.2.2 ws ts)
     mg cm header E.1 E.2.1 E.2.2.1 L.dist L.distFee
-  exact F
+  simpa only [bill,billAt] using F
 
 #print axioms reached_bill
 end KiwiLean.R412.Routing.Diagram.Search.StaticMeter.TerminalCase

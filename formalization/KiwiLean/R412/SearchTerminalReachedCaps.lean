@@ -55,14 +55,19 @@ theorem reached_terminal_caps (b:CoinField C.words)
     a.savedDist a.savedScore ⟨a.savedAmp.width,2*a.savedAmp.width+3⟩ ⟨a.savedLong.width,2*a.savedLong.width+3⟩
     (bankScoreFee S.edges a.m a.addressCash) (bankLengthFee S.edges a.addressCash) R.2.1 R.2.2
   dsimp only at K
-  rw [Esize,Xsize,Wsize] at K
   have T0:a.terminalReportFee≤a.terminalDynT:=by dsimp only [terminalDynT];omega
   have T1:a.terminalPaintFee≤a.terminalDynT:=by dsimp only [terminalDynT];omega
   have T2:a.terminalDrawFee≤a.terminalDynT:=by dsimp only [terminalDynT];omega
-  refine ⟨bound_weaken K.1 le_rfl T0,bound_weaken K.2.1 le_rfl T0,
-    fun e=>bound_weaken (K.2.2.1 e) le_rfl T0,
-    fun e x=>bound_weaken (K.2.2.2.1 e x) le_rfl T0,
-    fun x y=>bound_weaken (K.2.2.2.2 x y) le_rfl T0,?_,?_⟩
+  have T0' : 2*ordinalFetchFee d.xs.data.length OP.img.width+ordinalFetchFee d.es.data.length OP.img.width+
+      a.savedDist.fee+bankScoreFee S.edges a.m a.addressCash+bankLengthFee S.edges a.addressCash+
+      (2*a.savedAmp.width+3)+(2*a.savedLong.width+3)+
+      invBill a.savedDist.width+invBill (a.savedScore.width+1)+invBill a.savedAmp.width+invBill a.savedLong.width+12≤a.terminalDynT := by
+    rw [Esize,Xsize,Wsize]
+    exact T0
+  refine ⟨bound_weaken K.1 le_rfl T0',bound_weaken K.2.1 le_rfl T0',
+    fun e=>bound_weaken (K.2.2.1 e) le_rfl T0',
+    fun e x=>bound_weaken (K.2.2.2.1 e x) le_rfl T0',
+    fun x y=>bound_weaken (K.2.2.2.2 x y) le_rfl T0',?_,?_⟩
   · intro j i x
     obtain ⟨L,Names⟩:=(a.reachedPaint p s b q live st kept).2 rows paint
     have F:=ordinalPaint_fee d.xs OP.img.width rows cart.root ordinalTest (cart.tag M) j i x _ 
@@ -70,8 +75,13 @@ theorem reached_terminal_caps (b:CoinField C.words)
         (2*(C.l+4)+2) a.colourKeyFee L.le (fun r hr=>(Names r hr).1)
         ordinalTest_work (a.pageAddressFees p s).2.2.2 j i y)
     obtain ⟨_,pl,_,_,pm,_,_,_,_,_⟩:=a.priceRegisters p s
-    rw [Xsize,Wsize,←pl,←pm] at F
-    exact F.trans T1
+    apply F.trans
+    have est:ordinalFetchFee d.xs.data.length OP.img.width+
+      (1+(C.l+4)*(2*(C.l+4)+2+3)+(1+(M*a.m)*(a.colourKeyFee+3))+3)+
+      ordinalLocateFee d.xs.data.length OP.img.width+3≤a.terminalDynT:=by
+      rw [Xsize,Wsize,←pl,←pm]
+      exact T1
+    exact est
   · intro j
     have ADraw:∀z,((sh b).slotWord cart.eq dev.edge C.w z).1.length≤C.w ∧
       ((sh b).slotWord cart.eq dev.edge C.w z).2≤a.sharedReadFee:=(a.actual_draw_fees p s b).2
@@ -83,8 +93,11 @@ theorem reached_terminal_caps (b:CoinField C.words)
       rw [←pl,←pm]
       rfl
     dsimp only at F
-    rw [sbLen,Xsize,Esize,Wsize] at F
-    exact ⟨F.1,F.2.trans T2⟩
+    have bound:ordinalFetchFee SB.data.length OP.img.width+a.sharedReadFee+3+
+      (d.xs.data.length+2)*slotMapTime SB.data.length d.es.data.length d.xs.data.length OP.img.width+3≤a.terminalDynT:=by
+      rw [sbLen,Xsize,Esize,Wsize]
+      exact T2
+    exact ⟨F.1,F.2.trans bound⟩
 
 #print axioms reached_terminal_caps
 end KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase
