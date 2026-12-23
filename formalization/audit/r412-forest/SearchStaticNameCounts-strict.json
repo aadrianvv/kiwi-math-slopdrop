@@ -1,0 +1,38 @@
+{
+  "module": "KiwiLean.R412.SearchStaticNameCounts",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticNameCounts.lean",
+  "source_sha256": "c88d108f8b674d16cdc6c7ea2e072ccce84e8997464343778d4ae59f4da936d9",
+  "object_sha256": "826a32885ce2777928f2b2a2f0afc02a1d88f996ddcac26e5c50597fc4b76a86",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticNameCounts\tc88d108f8b674d16cdc6c7ea2e072ccce84e8997464343778d4ae59f4da936d9\t826a32885ce2777928f2b2a2f0afc02a1d88f996ddcac26e5c50597fc4b76a86\t2.712",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.emitted_colour",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.accepted_tags",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.readNameCounts",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.emitted_colour' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.accepted_tags' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.readNameCounts' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

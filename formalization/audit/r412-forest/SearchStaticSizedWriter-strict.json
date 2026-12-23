@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticSizedWriter",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticSizedWriter.lean",
+  "source_sha256": "0823d89cead94e449487e0a0025bff669698e7c2cf918f28c59c9a5ab882190b",
+  "object_sha256": "803cd34fdc90789a4a551f1cdcc3fb702b64ab248f3feb9d93c8a31b1509f582",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticSizedWriter\t0823d89cead94e449487e0a0025bff669698e7c2cf918f28c59c9a5ab882190b\t803cd34fdc90789a4a551f1cdcc3fb702b64ab248f3feb9d93c8a31b1509f582\t2.419",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.writeAtSizes_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.writeAtSizes_fee",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.writeAtSizes_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.writeAtSizes_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
