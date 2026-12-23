@@ -319,18 +319,6 @@ theorem D_cons_Icc (a : ℕ) (R : Fin r → ℕ) (k : ℤ) :
     rw [hempty, Finset.sum_empty, D_nonpos_below (by omega)]
   · rw [D_cons, sum_Icc_range _ h]
 
-/-! ### Axiom audit -/
-
-#print axioms KiwiLean.R229.p_cons
-#print axioms KiwiLean.R229.p_symm
-#print axioms KiwiLean.R229.rdrop_cons
-#print axioms KiwiLean.R229.rdrop_cons_eq
-#print axioms KiwiLean.R229.isum_rdrop
-#print axioms KiwiLean.R229.D_cons_high
-#print axioms KiwiLean.R229.D_cons
-#print axioms KiwiLean.R229.D_cons_Icc
-#print axioms KiwiLean.R229.D_nonneg
-
 /-- In dimension zero the rank numbers are those of a point. -/
 theorem p_zero_dim (V : Fin 0 → ℕ) (k : ℤ) : p V k = if k = 0 then 1 else 0 := by
   rw [p]
@@ -372,5 +360,17 @@ theorem D_nonneg (r : ℕ) : ∀ (V : Fin r → ℕ) (k : ℤ), 0 ≤ D V k := b
     intro V k
     rw [← Fin.cons_self_tail V, D_cons]
     exact Finset.sum_nonneg (fun m _ => ih (Fin.tail V) _)
+
+/-! ### Axiom audit -/
+
+#print axioms KiwiLean.R229.p_cons
+#print axioms KiwiLean.R229.p_symm
+#print axioms KiwiLean.R229.rdrop_cons
+#print axioms KiwiLean.R229.rdrop_cons_eq
+#print axioms KiwiLean.R229.isum_rdrop
+#print axioms KiwiLean.R229.D_cons_high
+#print axioms KiwiLean.R229.D_cons
+#print axioms KiwiLean.R229.D_cons_Icc
+#print axioms KiwiLean.R229.D_nonneg
 
 end KiwiLean.R229
