@@ -11,10 +11,11 @@ assuming a differentiable parametrization or using a curve-length axiom. -/
 namespace KiwiLean.S0002.Arclength
 noncomputable section
 open Real Set MeasureTheory Filter
-open scoped ENNReal Interval Topology
+open scoped ENNReal NNReal Interval Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {v : ℝ → E} {a b : ℝ} {K : ℝ≥0}
 
+omit [FiniteDimensional ℝ E] in
 private lemma ae_lip_bound (h : LipschitzOnWith K v (Icc a b)) :
     ∀ᵐ t ∂volume.restrict (Ioc a b), ‖deriv v t‖ ≤ (K:ℝ) := by
   rw [← restrict_Ioo_eq_restrict_Ioc,ae_restrict_iff' measurableSet_Ioo]
@@ -43,7 +44,10 @@ theorem chord_le_integral_speed (hab : a≤b) (h : LipschitzOnWith K v (Icc a b)
       _ ≤ ‖L (deriv v x)‖ := le_abs_self _
       _ ≤ ‖L‖*‖deriv v x‖ := L.le_opNorm _
       _ ≤ _ := by simpa using mul_le_mul_of_nonneg_right hL (norm_nonneg (deriv v x))
-  rw [dist_eq_norm,←eqL,map_sub,← hc.integral_deriv_eq_sub]
+  change L (v b-v a)=‖v b-v a‖ at eqL
+  rw [dist_eq_norm,←eqL,map_sub]
+  change (L ∘ v) b-(L ∘ v) a ≤ _
+  rw [← hc.integral_deriv_eq_sub]
   exact intervalIntegral.integral_mono_ae_restrict hab hc.intervalIntegrable_deriv (speed_integrable hab h) bd
 
 theorem variation_le_integral_speed (hab : a≤b) (h : LipschitzOnWith K v (Icc a b)) :
