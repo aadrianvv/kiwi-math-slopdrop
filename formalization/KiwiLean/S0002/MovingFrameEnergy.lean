@@ -22,8 +22,9 @@ theorem sphere_tangential_deriv {u e du de : ℝ→E} {t : ℝ}
     (hde : HasDerivAt de (-e t) t) (hd : ‖de t‖=1) :
     2*(deriv (fun s ↦ ⟪u s-e s,de s⟫_ℝ) t + ⟪u t-e t,e t⟫_ℝ)=
       ‖du t‖^2-1-‖du t-de t‖^2 := by
-  rw [((hu.sub he).inner ℝ hde).deriv,inner_neg_right,inner_sub_left,
-    real_inner_self_eq_norm_sq,norm_sub_sq_real,hd];ring
+  have d : deriv (fun s ↦ ⟪u s-e s,de s⟫_ℝ) t=⟪u t-e t,-e t⟫_ℝ+⟪du t-de t,de t⟫_ℝ := ((hu.sub he).inner ℝ hde).deriv
+  rw [d]
+  simp only [inner_neg_right,inner_sub_left,real_inner_self_eq_norm_sq,norm_sub_sq_real,hd];ring
 
 def movingKinetic (a b c : ℝ→ℝ) (t : ℝ) : ℝ :=
   (deriv a t-b t)^2+(a t+deriv b t)^2+(deriv c t)^2-((a t)^2+(b t)^2+(c t)^2)

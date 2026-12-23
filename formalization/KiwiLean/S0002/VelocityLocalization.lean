@@ -22,7 +22,9 @@ theorem round_velocity_energy (c : RoundSpeedLoop E) (e g : E)
   have wac : AbsolutelyContinuousOnInterval w 0 period := c.ac.sub pc.contDiffOn.absolutelyContinuousOnInterval
   have fix' (n : E) : AbsolutelyContinuousOnInterval (fun t ↦ ⟪w t,n⟫_ℝ) 0 period := by
     have C := (innerSL ℝ n).lipschitzWith.comp_absolutelyContinuousOnInterval wac
-    simpa only [Function.comp_def,innerSL_apply,real_inner_comm n] using C
+    have ac0 : AbsolutelyContinuousOnInterval (fun t ↦ ⟪n,w t⟫_ℝ) 0 period := C
+    convert ac0 using 1
+    funext t;exact real_inner_comm _ _
   have AC : AbsolutelyContinuousOnInterval b 0 period := by
     have S : ContDiff ℝ 1 (fun t : ℝ ↦ -sin t) := by fun_prop
     have C : ContDiff ℝ 1 Real.cos := by fun_prop

@@ -11,11 +11,11 @@ open Real MeasureTheory Perturbation Pullback
 open scoped Interval
 theorem actualF_point (e g : E) (t : ℝ) :
     physicalF (xyz e) (xyz g) t=fEuclidean (orbitPoint e g t) := by
-  unfold physicalF fEuclidean;congr 1;ext i;change _=cos t*e i+sin t*g i;unfold circle;ring
+  unfold physicalF fEuclidean;congr 1;ext i;change _=cos t*e i+sin t*g i;unfold circle;change e i*cos t+g i*sin t=cos t*e i+sin t*g i;ring
 theorem actualA_point (e g n : E) (t : ℝ) :
     physicalA (xyz e) (xyz g) (xyz n) t=fderiv ℝ fEuclidean (orbitPoint e g t) n := by
   rw [physicalA,actual_normal,fEuclidean_derivative]
-  congr 1;ext i;change _=cos t*e i+sin t*g i;unfold circle;ring
+  congr 1;ext i;change _=cos t*e i+sin t*g i;unfold circle;change e i*cos t+g i*sin t=cos t*e i+sin t*g i;ring
 
 theorem physical_circle_second (e g : E) :
     (∫ t in (0:ℝ)..Spectral.period, twiceSecond fEuclidean (orbitPoint e g t) (orbitVelocity e g t)
@@ -41,10 +41,11 @@ theorem physical_circle_second (e g : E) :
       (F t-R t)*(F t-R t)+deriv F t*deriv F t+2*(deriv F t*deriv R t) := by
     rw [twiceSecond,dF,dR,f,r];dsimp;ring
   simp_rw [eq]
-  rw [intervalIntegral.integral_add ((A.mul A).add (B.mul B)).intervalIntegrable
-      ((B.mul C).const_mul 2).intervalIntegrable,
-    intervalIntegral.integral_add (A.mul A).intervalIntegrable (B.mul B).intervalIntegrable,
-    intervalIntegral.integral_const_mul]
+  have ia : IntervalIntegrable (fun t ↦ (F t-R t)*(F t-R t)) volume 0 Spectral.period := (A.mul A).intervalIntegrable _ _
+  have ib : IntervalIntegrable (fun t ↦ deriv F t*deriv F t) volume 0 Spectral.period := (B.mul B).intervalIntegrable _ _
+  have iab : IntervalIntegrable (fun t ↦ (F t-R t)*(F t-R t)+deriv F t*deriv F t) volume 0 Spectral.period := ia.add ib
+  have ic : IntervalIntegrable (fun t ↦ 2*(deriv F t*deriv R t)) volume 0 Spectral.period := ((B.mul C).const_mul 2).intervalIntegrable _ _
+  rw [intervalIntegral.integral_add iab ic,intervalIntegral.integral_add ia ib,intervalIntegral.integral_const_mul]
   change _ = _/2+_/2+_
   dsimp only [R,F];ring
 
