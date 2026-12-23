@@ -40,11 +40,21 @@ def C : Expr := separation sizeM norm delta
 def D : Expr := densityExpr sizeM sizeN sizeE norm delta*mass
 def L : Expr := (4*dep)*((1+80*(sizeM*C)*lev)*D)
 
+@[simp] theorem mean_plus (f : Fin 8→ℚ) (a b : Expr) :
+    CellExpr.mean f (a+b)=CellExpr.mean f a+CellExpr.mean f b:=rfl
+@[simp] theorem mean_times (f : Fin 8→ℚ) (a b : Expr) :
+    CellExpr.mean f (a*b)=CellExpr.mean f a*CellExpr.mean f b:=rfl
+@[simp] theorem mean_divide (f : Fin 8→ℚ) (a b : Expr) :
+    CellExpr.mean f (a/b)=CellExpr.mean f a/CellExpr.mean f b:=rfl
+@[simp] theorem mean_nat (f : Fin 8→ℚ) (n : ℕ) :
+    CellExpr.mean f (OfNat.ofNat n : Expr)=(n:ℚ):=rfl
+
 theorem pw_read (p : Expr) (f : Fin 8→ℚ) (k : ℕ) :
     CellExpr.mean f (pw p k)=(CellExpr.mean f p)^k := by
   induction k with
-  | zero=>rfl
-  | succ k ih=>change CellExpr.mean f (pw p k)*CellExpr.mean f p=_
+  | zero=>change (1:ℚ)=(CellExpr.mean f p)^0;rw [pow_zero]
+  | succ k ih=>
+    change CellExpr.mean f (pw p k)*CellExpr.mean f p=_
     rw [ih,pow_succ]
 
 theorem scale_read (M b : Expr) (f : Fin 8→ℚ) (m : ℕ) (h : CellExpr.mean f M=(m:ℚ)) :
@@ -58,8 +68,7 @@ theorem bump_read (M b : Expr) (f : Fin 8→ℚ) (m : ℕ) (h : CellExpr.mean f 
 theorem density_read (M N edges b Δ : Expr) (f : Fin 8→ℚ) (m n e : ℕ)
     (hM : CellExpr.mean f M=m) (hN : CellExpr.mean f N=n) (hE : CellExpr.mean f edges=e) :
     CellExpr.mean f (densityExpr M N edges b Δ)=density m n e (CellExpr.mean f b) (CellExpr.mean f Δ) := by
-  simp [densityExpr,hi,CellExpr.mean,CellOp.mean,pw_read,hM,hN,hE,scale_read M b f m hM,bump_read M b f m hM,density]
-  ring
+  simp [densityExpr,hi,CellExpr.mean,CellOp.mean,hM,hN,hE,scale_read M b f m hM,bump_read M b f m hM,density,Nat.cast_mul,Nat.cast_add]
 
 theorem separation_read (M b Δ : Expr) (f : Fin 8→ℚ) (m : ℕ) (h : CellExpr.mean f M=(m:ℚ)) :
     CellExpr.mean f (separation M b Δ)=100*(CellExpr.mean f b)^2*(1+ampScale (CellExpr.mean f Δ) m) := by
@@ -104,7 +113,7 @@ theorem L_mean (M N e l tests points extra : ℕ) (b Δ K : Fraction×ℕ) :
       limit M N e l tests points extra b.1.read Δ.1.read K.1.read := by
   unfold L limit
   simp only [CellExpr.mean,CellOp.mean,C_mean,D_mean]
-  rfl
+  simp [dep,sizeM,lev,inValues,Nat.cast_add,CellExpr.mean]
 
 theorem runAll_spec (M N e l tests points extra : ℕ) (b Δ K : Fraction×ℕ) (w k : ℕ)
     (H : ∀ i,(inWords M N e l tests points extra b Δ K i).1.valid ∧

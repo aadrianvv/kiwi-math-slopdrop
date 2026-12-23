@@ -42,11 +42,12 @@ theorem terminalLane_work (rows : List (Fin n)) (onEdge : Fin n→Bool×ℕ)
   have T : top.1.length≤I+2 := by
     change (plus p.1 [false,true]).1.length≤_
     rw [C.1]
-    have :=P.1
-    have H' : 1≤I:=by unfold I indexWidth;omega
-    simp only [List.length_cons,List.length_nil,Nat.zero_add]
+    have PL : p.1.length≤I:=P.1
+    have H' : 2≤I:=by unfold I indexWidth;omega
+    change max p.1.length 2+1≤I+2
+    have H'' : max p.1.length 2≤I:=max_le PL H'
     omega
-  have TC : top.2≤25*(I+3):=C.2.trans (Nat.mul_le_mul_left _ (by have :=P.1; simp;omega))
+  have TC : top.2≤25*(I+3):=C.2.trans (Nat.mul_le_mul_left _ (by have H : p.1.length≤I:=P.1; change p.1.length+2+1≤I+3;omega))
   let key:=keyWord top.1 ix left right closed
   let W':=I+4
   let K':=J+25*(I+4)+(I+2)+4

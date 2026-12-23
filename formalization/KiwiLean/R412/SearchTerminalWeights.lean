@@ -80,15 +80,36 @@ theorem terminalDiameter_read (d : Fin n→Fin n→Fraction×ℕ) (point : Fin n
     simp
   exact ⟨H,le_antisymm ((B _).mpr le_rfl) ((B _).mp le_rfl)⟩
 
-def labelBand (d : Fin n→Fin n→Fraction×ℕ) (point : Fin a→Fin n→Bool×ℕ)
-    (active : Fin a→Bool×ℕ) (label : Fin a→Fin n×ℕ) (width : Fraction×ℕ) (x : Fin n) (i : Fin a) : Bool×ℕ :=
-  let p:=terminalDiameter d (point i)
+def bandDecision (p width : Fraction×ℕ) (active : Bool×ℕ) (label : Fin n×ℕ) (x : Fin n) : Bool×ℕ :=
   let r:=timesPaid (bitsOf 2,1) width
   let a:=paidLE width p
   let b:=paidLE r p
-  let c:=active i
-  let g:=label i
-  (c.1&&decide (g.1=x)&&a.1&&(!b.1),a.2+b.2+c.2+g.2+n+5)
+  (active.1&&decide (label.1=x)&&a.1&&(!b.1),a.2+b.2+active.2+label.2+n+5)
+
+theorem bandDecision_read (p width : Fraction×ℕ) (active : Bool×ℕ) (label : Fin n×ℕ) (x : Fin n)
+    (hp : CertifiedTape p.1) (hw : CertifiedTape width.1) :
+    (bandDecision p width active label x).1=true ↔
+      active.1=true ∧ label.1=x ∧ p.1.read∈Set.Ico width.1.read (2*width.1.read) := by
+  let r:=timesPaid (bitsOf 2,1) width
+  have T:=paidLE_read (p:=width) (q:=p) hw.1 hp.1
+  have R:=paidLE_read (p:=r) (q:=p) (timesPaid_cert ..).1 hp.1
+  have E : r.1.read=2*width.1.read:=by rw [show r.1.read=(timesPaid (bitsOf 2,1) width).1.read from rfl,timesPaid_read,bitsOf_read]
+  rw [E] at R
+  have F : (paidLE r p).1=false ↔ p.1.read<2*width.1.read := by
+    constructor
+    · intro H
+      exact lt_of_not_ge (fun h=>by have E:=R.mpr h;simp [H] at E)
+    · intro h
+      cases H:(paidLE r p).1
+      · rfl
+      · exact (not_le_of_gt h (R.mp H)).elim
+  change (active.1&&decide (label.1=x)&&(paidLE width p).1&&(!(paidLE r p).1))=true ↔ _
+  simp only [Bool.and_eq_true,decide_eq_true_eq,Bool.not_eq_true',Set.mem_Ico,T,F]
+  tauto
+
+def labelBand (d : Fin n→Fin n→Fraction×ℕ) (point : Fin a→Fin n→Bool×ℕ)
+    (active : Fin a→Bool×ℕ) (label : Fin a→Fin n×ℕ) (width : Fraction×ℕ) (x : Fin n) (i : Fin a) : Bool×ℕ :=
+  bandDecision (terminalDiameter d (point i)) width (active i) (label i) x
 
 theorem labelBand_read (d : Fin n→Fin n→Fraction×ℕ) (point : Fin a→Fin n→Bool×ℕ)
     (active : Fin a→Bool×ℕ) (label : Fin a→Fin n×ℕ) (width : Fraction×ℕ) (x : Fin n) (i : Fin a)
@@ -98,24 +119,8 @@ theorem labelBand_read (d : Fin n→Fin n→Fraction×ℕ) (point : Fin a→Fin 
       diameter (fun x y=>(d x y).1.read) (Finset.univ.filter fun p=>(point i p).1=true) ∈
         Set.Ico width.1.read (2*width.1.read) := by
   have P:=terminalDiameter_read d (point i) hd
-  have T:=paidLE_read (p:=width) (q:=terminalDiameter d (point i)) hw.1 P.1.1
-  have R:=paidLE_read (p:=timesPaid (bitsOf 2,1) width) (q:=terminalDiameter d (point i)) (timesPaid_cert ..).1 P.1.1
-  rw [P.2] at T R
-  rw [timesPaid_read,bitsOf_read] at R
   unfold labelBand
-  dsimp only
-  simp only [Bool.and_eq_true,decide_eq_true_eq,Bool.not_eq_true',Set.mem_Ico,T]
-  have F : (paidLE (timesPaid (bitsOf 2,1) width) (terminalDiameter d (point i))).1=false ↔
-      diameter (fun x y=>(d x y).1.read) (Finset.univ.filter fun p=>(point i p).1=true)<2*width.1.read := by
-    constructor
-    · intro H
-      exact lt_of_not_ge (fun h=>by have E:=R.mpr h;simp [H] at E)
-    · intro h
-      cases H:(paidLE (timesPaid (bitsOf 2,1) width) (terminalDiameter d (point i))).1
-      · rfl
-      · exact (not_le_of_gt h (R.mp H)).elim
-  rw [F]
-  tauto
+  rw [bandDecision_read _ _ _ _ _ P.1 hw,P.2]
 
 def terminalWeight (d : Fin n→Fin n→Fraction×ℕ) (point : Fin a→Fin n→Bool×ℕ)
     (active : Fin a→Bool×ℕ) (label : Fin a→Fin n×ℕ) (width : Fraction×ℕ)

@@ -58,6 +58,9 @@ theorem capWire_work (j : Fin (l+4)) (M : ℕ) :
   refine ⟨P.1,?_⟩
   change scale.2+den.2+(quotQ scale.1 den.1).2+3≤_
   have PC : (quotQ scale.1 den.1).2≤quotCap (growW W):=P.2
+  change scale.2≤capInputK l M at sc
+  change den.2≤growK (capInputW l M) (capInputK l M) at dc
+  change (quotQ scale.1 den.1).2≤quotCap (growW (capInputW l M)) at PC
   unfold capOutputK
   omega
 

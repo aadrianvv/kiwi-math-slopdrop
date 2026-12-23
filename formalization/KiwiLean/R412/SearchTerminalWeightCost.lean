@@ -72,7 +72,7 @@ theorem labelBand_work (d : Fin n→Fin n→Fraction×ℕ) (point : Fin a→Fin 
   have pc : p.2≤diameterBill n W K:=P.2
   have c:=ca i
   have g:=cr i
-  unfold labelBand labelBandBill paidLE
+  unfold labelBand bandDecision labelBandBill paidLE
   dsimp only
   change (width.2+p.2+(leQ width.1 p.1).2+3)+(r.2+p.2+(leQ r.1 p.1).2+3)+(active i).2+(label i).2+n+5≤_
   omega
