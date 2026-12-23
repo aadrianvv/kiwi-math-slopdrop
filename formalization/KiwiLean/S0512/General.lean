@@ -20,6 +20,9 @@ variable {Ω : Type*} [Fintype Ω]
 
 def outcome (b : Bool) : ℝ := if b then 1 else 0
 
+lemma outcome_nonneg (b : Bool) : 0 ≤ outcome b := by
+  cases b <;> simp [outcome]
+
 def expectation (mass : Ω → ℝ) (f : Ω → ℝ) : ℝ :=
   ∑ ω, f ω * mass ω
 
@@ -48,6 +51,27 @@ lemma pointCalibrated_of_product {mass : Ω → ℝ} {B : Ω → Bool} {X : Ω �
   classical
   intro x
   simpa [fiberOutcome, fiberMass, Finset.sum_filter] using h x
+
+lemma forecast_ne_zero_of_calibrated {mass : Ω → ℝ} {B : Ω → Bool} {X : Ω → ℝ}
+    (hmass : ∀ ω, 0 ≤ mass ω) (hcal : PointCalibrated mass B X)
+    {ω : Ω} (hB : B ω = true) (hm : mass ω ≠ 0) : X ω ≠ 0 := by
+  classical
+  intro hX
+  have hle : outcome (B ω) * mass ω ≤ fiberOutcome mass B X 0 := by
+    unfold fiberOutcome
+    exact Finset.single_le_sum (f := fun τ ↦ outcome (B τ) * mass τ)
+      (s := Finset.univ.filter (fun τ ↦ X τ = 0))
+      (fun τ _ ↦ mul_nonneg (outcome_nonneg _) (hmass τ))
+      (Finset.mem_filter.mpr ⟨Finset.mem_univ ω, hX⟩)
+  have hmpos : 0 < mass ω := lt_of_le_of_ne (hmass ω) (Ne.symm hm)
+  have hterm : 0 < outcome (B ω) * mass ω := by
+    rw [show outcome (B ω) = 1 by simp [outcome, hB]]
+    exact mul_pos zero_lt_one hmpos
+  have hpos : 0 < fiberOutcome mass B X 0 := hterm.trans_le hle
+  have hzero := hcal 0
+  simp only [zero_mul] at hzero
+  rw [hzero] at hpos
+  exact (lt_irrefl _ hpos)
 
 lemma correction_eq_zero {mass : Ω → ℝ} {B : Ω → Bool} {X : Ω → ℝ}
     (hcal : PointCalibrated mass B X) (f : ℝ → ℝ) : correction mass B X f = 0 := by
@@ -82,6 +106,15 @@ lemma expectation_mono {mass f g : Ω → ℝ} (hmass : ∀ ω, 0 ≤ mass ω)
     (h : ∀ ω, f ω ≤ g ω) : expectation mass f ≤ expectation mass g := by
   unfold expectation
   exact Finset.sum_le_sum fun ω _ ↦ mul_le_mul_of_nonneg_right (h ω) (hmass ω)
+
+lemma expectation_mono_of_support {mass f g : Ω → ℝ} (hmass : ∀ ω, 0 ≤ mass ω)
+    (h : ∀ ω, mass ω ≠ 0 → f ω ≤ g ω) : expectation mass f ≤ expectation mass g := by
+  unfold expectation
+  apply Finset.sum_le_sum
+  intro ω _
+  by_cases hzero : mass ω = 0
+  · simp [hzero]
+  · exact mul_le_mul_of_nonneg_right (h ω hzero) (hmass ω)
 
 lemma expectation_add (mass f g : Ω → ℝ) :
     expectation mass (fun ω ↦ f ω + g ω) = expectation mass f + expectation mass g := by
@@ -130,6 +163,26 @@ lemma expectation_dual_bound {mass : Ω → ℝ} {B : Ω → Bool} {X Y : Ω →
         a * outcome (B ω) + c * (1 - outcome (B ω)) +
           (outcome (B ω) - X ω) * f (X ω) + (outcome (B ω) - Y ω) * g (Y ω)) :=
       expectation_mono hmass hpoint
+    _ = a * prior mass B + c * (expectation mass (fun _ ↦ 1) - prior mass B) +
+        correction mass B X f + correction mass B Y g :=
+      expectation_dual_expand mass B X Y f g a c
+    _ = a * prior mass B + c * (1 - prior mass B) := by
+      rw [hmass1, correction_eq_zero hX f, correction_eq_zero hY g]
+      ring
+
+lemma expectation_dual_bound_of_support {mass : Ω → ℝ} {B : Ω → Bool} {X Y : Ω → ℝ}
+    {f g : ℝ → ℝ} {a c d : ℝ} (hmass : ∀ ω, 0 ≤ mass ω)
+    (hmass1 : expectation mass (fun _ ↦ 1) = 1)
+    (hX : PointCalibrated mass B X) (hY : PointCalibrated mass B Y)
+    (hpoint : ∀ ω, mass ω ≠ 0 → (if d ≤ |X ω - Y ω| then 1 else 0) ≤
+      a * outcome (B ω) + c * (1 - outcome (B ω)) +
+        (outcome (B ω) - X ω) * f (X ω) + (outcome (B ω) - Y ω) * g (Y ω)) :
+    disagreement mass X Y d ≤ a * prior mass B + c * (1 - prior mass B) := by
+  calc
+    disagreement mass X Y d ≤ expectation mass (fun ω ↦
+        a * outcome (B ω) + c * (1 - outcome (B ω)) +
+          (outcome (B ω) - X ω) * f (X ω) + (outcome (B ω) - Y ω) * g (Y ω)) :=
+      expectation_mono_of_support hmass hpoint
     _ = a * prior mass B + c * (expectation mass (fun _ ↦ 1) - prior mass B) +
         correction mass B X f + correction mass B Y g :=
       expectation_dual_expand mass B X Y f g a c

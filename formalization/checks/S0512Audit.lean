@@ -1,6 +1,7 @@
 import KiwiLean.S0512.FiniteLaw
 import KiwiLean.S0512.General
 import KiwiLean.S0512.DualPointwise
+import KiwiLean.S0512.DualExpectation
 
 #print axioms KiwiLean.S0512.one_sub_dualC_mul_denom
 #print axioms KiwiLean.S0512.capped_dual_identity
@@ -28,3 +29,9 @@ import KiwiLean.S0512.DualPointwise
 #print axioms KiwiLean.S0512.dual_false_of_disagreement
 #print axioms KiwiLean.S0512.dual_false_of_no_disagreement
 #print axioms KiwiLean.S0512.dual_true_of_no_disagreement
+#print axioms KiwiLean.S0512.General.forecast_ne_zero_of_calibrated
+#print axioms KiwiLean.S0512.General.expectation_dual_bound_of_support
+#print axioms KiwiLean.S0512.dual_true_of_disagreement
+#print axioms KiwiLean.S0512.dual_pointwise
+#print axioms KiwiLean.S0512.dual_pointwise_of_domain
+#print axioms KiwiLean.S0512.calibrated_dual_expectation_bound

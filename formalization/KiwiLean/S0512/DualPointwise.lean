@@ -334,6 +334,316 @@ lemma dual_true_of_no_disagreement {d l X Y : ℝ} (hd : 1 / 2 < d) (hd1 : d < 1
   have hY := neg_dualA_div_two_le_forecastR hd hd1 ha hc hbound hY0 hY1
   linarith
 
+def uncappedLowQ (d l u : ℝ) : ℝ :=
+  dualC d l - 1 + dualA d l * (u + d) / (2 * (forecastE d - u))
+
+lemma lowQ_eq_min_uncapped {d l u : ℝ} (hu : u ≠ forecastE d) :
+    lowQ d l u = min (dualC d l / 2) (uncappedLowQ d l u) := by
+  rw [lowQ, ite_eq_right hu]
+  rfl
+
+lemma uncappedLowQ_zero_nonneg {d l : ℝ} (hd : 1 / 2 < d) (hd1 : d < 1)
+    (ha : 0 ≤ dualA d l) (hc : 0 ≤ dualC d l)
+    (hbound : 2 * (1 - dualC d l) * forecastE d / d ≤ dualA d l) :
+    0 ≤ uncappedLowQ d l 0 := by
+  have he : 0 < forecastE d := by
+    unfold forecastE
+    linarith
+  have h := lowQ_nonneg (d := d) (l := l) (u := 0) hd hd1 (le_refl 0) (by linarith) ha hc hbound
+  have hzero : (0 : ℝ) ≠ forecastE d := by linarith
+  rw [lowQ_eq_min_uncapped hzero] at h
+  rcases le_total (dualC d l / 2) (uncappedLowQ d l 0) with hle | hle
+  · rw [min_eq_left hle] at h
+    linarith
+  · rw [min_eq_right hle] at h
+    exact h
+
+lemma uncappedLowQ_eq_add {d l y : ℝ} (_hd : 1 / 2 < d) (hd1 : d < 1)
+    (_hy : 0 < y) (hyE : y < forecastE d) :
+    uncappedLowQ d l y = uncappedLowQ d l 0 +
+      dualA d l * y / (2 * forecastE d * (forecastE d - y)) := by
+  have he0 : 1 - d ≠ 0 := by linarith
+  have hey0 : 1 - d - y ≠ 0 := by
+    unfold forecastE at hyE
+    linarith
+  unfold uncappedLowQ forecastE
+  field_simp [he0, hey0]
+  ring
+
+lemma lowQ_eq_uncapped_of_lt {d l y : ℝ} (hy : y ≠ forecastE d)
+    (hlt : lowQ d l y < dualC d l / 2) :
+    lowQ d l y = uncappedLowQ d l y ∧ uncappedLowQ d l y < dualC d l / 2 := by
+  rw [lowQ_eq_min_uncapped hy] at hlt ⊢
+  have hU : uncappedLowQ d l y < dualC d l / 2 := by
+    by_contra! h
+    have hm : dualC d l / 2 ≤ min (dualC d l / 2) (uncappedLowQ d l y) :=
+      le_min (le_refl _) h
+    linarith
+  exact ⟨min_eq_right hU.le, hU⟩
+
+lemma uncapped_ratio_bound {A e y : ℝ} (ha : 0 ≤ A) (he : 0 < e)
+    (he1 : e ≤ 1) (hy : 0 < y) (hyE : y < e) :
+    A / (2 * e ^ 2) ≤ (A * y / (2 * e * (e - y))) * ((1 - y) / y) := by
+  have hey : 0 < e - y := sub_pos.mpr hyE
+  field_simp [he.ne', hy.ne', hey.ne']
+  nlinarith [mul_nonneg (mul_nonneg ha he.le)
+    (mul_nonneg hy.le (sub_nonneg.mpr he1))]
+
+lemma forecastR_low_uncapped_lower {d l y : ℝ} (hd : 1 / 2 < d) (hd1 : d < 1)
+    (ha : 0 ≤ dualA d l) (hc : 0 ≤ dualC d l)
+    (hbound : 2 * (1 - dualC d l) * forecastE d / d ≤ dualA d l)
+    (hy : 0 < y) (hyE : y < forecastE d) (hlt : lowQ d l y < dualC d l / 2) :
+    dualA d l / (2 * forecastE d ^ 2) ≤ forecastR d l y := by
+  have he : 0 < forecastE d := by
+    unfold forecastE
+    linarith
+  have he1 : forecastE d ≤ 1 := by
+    unfold forecastE
+    linarith
+  obtain ⟨hq, hU⟩ := lowQ_eq_uncapped_of_lt (ne_of_lt hyE) hlt
+  have hQ : forecastQ d l y = lowQ d l y := by
+    simp [forecastQ, not_le_of_gt hy, hyE.le]
+  have hU0 := uncappedLowQ_zero_nonneg hd hd1 ha hc hbound
+  have hAdd := uncappedLowQ_eq_add (l := l) hd hd1 hy hyE
+  have hterm : 0 ≤ dualA d l * y / (2 * forecastE d * (forecastE d - y)) :=
+    div_nonneg (mul_nonneg ha hy.le) (by positivity)
+  have hLower : dualA d l * y / (2 * forecastE d * (forecastE d - y)) ≤
+      uncappedLowQ d l y := by
+    rw [hAdd]
+    linarith
+  have hR : forecastR d l y = (1 - y) / y * uncappedLowQ d l y := by
+    rw [forecastR, forecastF, ite_eq_right hy.ne', hQ, hq]
+    ring
+  rw [hR]
+  have hy1 : y ≤ 1 := hyE.le.trans he1
+  have hmul : (dualA d l * y / (2 * forecastE d * (forecastE d - y))) * ((1 - y) / y) ≤
+      uncappedLowQ d l y * ((1 - y) / y) :=
+    mul_le_mul_of_nonneg_right hLower (div_nonneg (by linarith) hy.le)
+  have hratio := uncapped_ratio_bound (A := dualA d l) (e := forecastE d) (y := y)
+    ha he he1 hy hyE
+  calc
+    dualA d l / (2 * forecastE d ^ 2) ≤
+        (dualA d l * y / (2 * forecastE d * (forecastE d - y))) * ((1 - y) / y) := hratio
+    _ ≤ uncappedLowQ d l y * ((1 - y) / y) := hmul
+    _ = (1 - y) / y * uncappedLowQ d l y := by ring
+
+lemma uncapped_disagreement_arithmetic {A d : ℝ} (hd : 1 / 2 < d) (hd1 : d < 1)
+    (had : d ≤ A) : 1 ≤ A / 2 + A / (2 * (forecastE d) ^ 2) := by
+  have he : 0 < forecastE d := by
+    unfold forecastE
+    linarith
+  have heHalf : forecastE d < 1 / 2 := by
+    unfold forecastE
+    linarith
+  have hA : 1 / 2 < A := by linarith
+  have hden : 0 < 2 * forecastE d ^ 2 := by positivity
+  have hfrac : 1 < A / (2 * forecastE d ^ 2) := by
+    rw [lt_div_iff₀ hden]
+    have hsquare : forecastE d ^ 2 < (1 / 2 : ℝ) ^ 2 := by
+      exact (sq_lt_sq₀ he.le (by norm_num : (0 : ℝ) ≤ 1 / 2)).mpr heHalf
+    nlinarith
+  have hA0 : 0 ≤ A / 2 := by linarith
+  linarith
+
+lemma dual_true_disagreement_uncapped_ordered {d l X Y : ℝ}
+    (hd : 1 / 2 < d) (hd1 : d < 1) (ha : 0 ≤ dualA d l) (hc : 0 ≤ dualC d l)
+    (hbound : 2 * (1 - dualC d l) * forecastE d / d ≤ dualA d l)
+    (had : d ≤ dualA d l) (hX0 : 0 ≤ X) (hX1 : X ≤ 1) (hY1 : Y ≤ 1)
+    (hYX : Y ≤ X) (hgap : d ≤ X - Y) (hYpos : 0 < Y)
+    (hlt : lowQ d l Y < dualC d l / 2) :
+    1 ≤ dualA d l + forecastR d l X + forecastR d l Y := by
+  have hYe : Y ≤ forecastE d := by
+    unfold forecastE
+    linarith
+  have hYne : Y ≠ forecastE d := by
+    intro h
+    subst Y
+    rw [lowQ, ite_eq_left rfl] at hlt
+    exact (lt_irrefl _ hlt)
+  have hYlt : Y < forecastE d := lt_of_le_of_ne hYe hYne
+  have hXlower := neg_dualA_div_two_le_forecastR hd hd1 ha hc hbound hX0 hX1
+  have hYlower := forecastR_low_uncapped_lower hd hd1 ha hc hbound hYpos hYlt hlt
+  have harith := uncapped_disagreement_arithmetic (A := dualA d l) (d := d) hd hd1 had
+  linarith
+
+lemma forecastR_high_one {d l : ℝ} (ha : 0 ≤ dualA d l) :
+    forecastR d l 1 = max ((dualC d l / 2 - 1) * (1 - 1) / 1) (-dualA d l / 2) := by
+  have h : -dualA d l / 2 ≤ 0 := by linarith
+  simp [forecastR, max_eq_left h]
+
+lemma forecastR_high_of_le {d l x : ℝ} (hd : 1 / 2 < d) (ha : 0 ≤ dualA d l)
+    (hx0 : 0 < x) (hx1 : x ≤ 1) (hdx : d ≤ x) :
+    forecastR d l x = max ((dualC d l / 2 - 1) * (1 - x) / x) (-dualA d l / 2) := by
+  by_cases hx : x = 1
+  · subst x
+    exact forecastR_high_one ha
+  · exact forecastR_high hd hx0 (lt_of_le_of_ne hx1 hx) hdx
+
+lemma one_sub_div_anti {x z : ℝ} (hx : 0 < x) (hz : 0 < z) (hxz : x ≤ z) :
+    (1 - z) / z ≤ (1 - x) / x := by
+  rw [div_le_div_iff₀ hz hx]
+  nlinarith
+
+lemma capped_high_lower {d l X Y : ℝ} (hd : 1 / 2 < d) (ha : 0 ≤ dualA d l)
+    (hc1 : dualC d l ≤ 1) (hX0 : 0 < X) (hX1 : X ≤ 1) (hdX : d ≤ X)
+    (hY0 : 0 < Y) (hYd : Y + d ≤ X) :
+    (dualC d l / 2 - 1) * (1 - Y - d) / (Y + d) ≤ forecastR d l X := by
+  have hYd0 : 0 < Y + d := by linarith [show 0 < d by linarith]
+  have hratio : (1 - X) / X ≤ (1 - (Y + d)) / (Y + d) :=
+    one_sub_div_anti hYd0 hX0 hYd
+  have hcoef : dualC d l / 2 - 1 ≤ 0 := by linarith
+  have hmul := mul_le_mul_of_nonpos_left hratio hcoef
+  have hX := forecastR_high_of_le hd ha hX0 hX1 hdX
+  have hmax : (dualC d l / 2 - 1) * (1 - X) / X ≤ forecastR d l X := by
+    rw [hX]
+    exact le_max_left _ _
+  have hmul' : (dualC d l / 2 - 1) * (1 - (Y + d)) / (Y + d) ≤
+      (dualC d l / 2 - 1) * (1 - X) / X := by
+    convert hmul using 1
+    all_goals ring
+  have hfinal := hmul'.trans hmax
+  convert hfinal using 1
+  all_goals ring
+
+lemma forecastR_low_of_eq_half {d l y : ℝ} (hy : 0 < y) (hyE : y ≤ forecastE d)
+    (hcap : lowQ d l y = dualC d l / 2) :
+    forecastR d l y = (dualC d l / 2) * (1 - y) / y := by
+  have hQ : forecastQ d l y = lowQ d l y := by
+    simp [forecastQ, not_le_of_gt hy, hyE]
+  rw [forecastR, forecastF, ite_eq_right hy.ne', hQ, hcap]
+  ring
+
+lemma dual_true_disagreement_capped_ordered {d l X Y : ℝ}
+    (hd : 1 / 2 < d) (hd1 : d < 1) (ha : 0 ≤ dualA d l)
+    (hc1 : dualC d l ≤ 1) (hM : 0 < denom d l)
+    (_hX0 : 0 ≤ X) (hX1 : X ≤ 1) (_hY1 : Y ≤ 1)
+    (_hYX : Y ≤ X) (hgap : d ≤ X - Y) (hYpos : 0 < Y)
+    (hcap : lowQ d l Y = dualC d l / 2) :
+    1 ≤ dualA d l + forecastR d l X + forecastR d l Y := by
+  have hd0 : 0 < d := by linarith
+  have hXpos : 0 < X := by linarith
+  have hdX : d ≤ X := by linarith
+  have hYd : Y + d ≤ X := by linarith
+  have hYe : Y ≤ forecastE d := by
+    unfold forecastE
+    linarith
+  have hRX := capped_high_lower (d := d) (l := l) (X := X) (Y := Y)
+    hd ha hc1 hXpos hX1 hdX hYpos hYd
+  have hRY := forecastR_low_of_eq_half (d := d) (l := l) hYpos hYe hcap
+  have hid := capped_dual_identity (d := d) (l := l) (y := Y) hYpos.ne'
+    (by positivity : Y + d ≠ 0) hM.ne'
+  have hnum : 0 ≤ d * (Y - l) ^ 2 / (denom d l * Y * (Y + d)) :=
+    div_nonneg (mul_nonneg hd0.le (sq_nonneg _)) (by positivity)
+  rw [hRY]
+  linarith
+
+lemma dual_true_disagreement_ordered {d l X Y : ℝ}
+    (hd : 1 / 2 < d) (hd1 : d < 1) (ha : 0 ≤ dualA d l) (hc : 0 ≤ dualC d l)
+    (hbound : 2 * (1 - dualC d l) * forecastE d / d ≤ dualA d l)
+    (had : d ≤ dualA d l) (hc1 : dualC d l ≤ 1) (hM : 0 < denom d l)
+    (hX0 : 0 ≤ X) (hX1 : X ≤ 1) (hY1 : Y ≤ 1)
+    (hYX : Y ≤ X) (hgap : d ≤ X - Y) (hYpos : 0 < Y) :
+    1 ≤ dualA d l + forecastR d l X + forecastR d l Y := by
+  by_cases hcap : lowQ d l Y = dualC d l / 2
+  · exact dual_true_disagreement_capped_ordered hd hd1 ha hc1 hM hX0 hX1 hY1 hYX hgap hYpos hcap
+  · have hlt : lowQ d l Y < dualC d l / 2 :=
+      lt_of_le_of_ne (lowQ_le_half d l Y) hcap
+    exact dual_true_disagreement_uncapped_ordered hd hd1 ha hc hbound had hX0 hX1 hY1 hYX hgap hYpos hlt
+
+lemma dual_true_of_disagreement {d l X Y : ℝ}
+    (hd : 1 / 2 < d) (hd1 : d < 1) (ha : 0 ≤ dualA d l) (hc : 0 ≤ dualC d l)
+    (hbound : 2 * (1 - dualC d l) * forecastE d / d ≤ dualA d l)
+    (had : d ≤ dualA d l) (hc1 : dualC d l ≤ 1) (hM : 0 < denom d l)
+    (hX0 : 0 ≤ X) (hX1 : X ≤ 1) (hY0 : 0 ≤ Y) (hY1 : Y ≤ 1)
+    (hXne : X ≠ 0) (hYne : Y ≠ 0) (hgap : d ≤ |X - Y|) :
+    (if d ≤ |X - Y| then 1 else 0) ≤
+      dualA d l * General.outcome true + dualC d l * (1 - General.outcome true) +
+        (General.outcome true - X) * forecastF d l X +
+          (General.outcome true - Y) * forecastF d l Y := by
+  rw [ite_eq_left hgap, dual_outcome_true]
+  have hXpos : 0 < X := lt_of_le_of_ne hX0 (Ne.symm hXne)
+  have hYpos : 0 < Y := lt_of_le_of_ne hY0 (Ne.symm hYne)
+  rcases le_total Y X with hYX | hXY
+  · have hgap' : d ≤ X - Y := by
+      rwa [abs_of_nonneg (sub_nonneg.mpr hYX)] at hgap
+    exact dual_true_disagreement_ordered hd hd1 ha hc hbound had hc1 hM
+      hX0 hX1 hY1 hYX hgap' hYpos
+  · have hgap' : d ≤ Y - X := by
+      rw [abs_of_nonpos (sub_nonpos.mpr hXY)] at hgap
+      linarith
+    have h := dual_true_disagreement_ordered (X := Y) (Y := X) hd hd1 ha hc hbound had hc1 hM
+      hY0 hY1 hX1 hXY hgap' hXpos
+    linarith
+
+lemma dual_pointwise {d l X Y : ℝ} (B : Bool)
+    (hd : 1 / 2 < d) (hd1 : d < 1) (ha : 0 ≤ dualA d l) (hc : 0 ≤ dualC d l)
+    (hbound : 2 * (1 - dualC d l) * forecastE d / d ≤ dualA d l)
+    (had : d ≤ dualA d l) (hc1 : dualC d l ≤ 1) (hM : 0 < denom d l)
+    (hX0 : 0 ≤ X) (hX1 : X ≤ 1) (hY0 : 0 ≤ Y) (hY1 : Y ≤ 1)
+    (hsupport : B = true → X ≠ 0 ∧ Y ≠ 0) :
+    (if d ≤ |X - Y| then 1 else 0) ≤
+      dualA d l * General.outcome B + dualC d l * (1 - General.outcome B) +
+        (General.outcome B - X) * forecastF d l X +
+          (General.outcome B - Y) * forecastF d l Y := by
+  cases B with
+  | false =>
+      by_cases hgap : d ≤ |X - Y|
+      · exact dual_false_of_disagreement hd hd1 ha hc hbound hX0 hX1 hY0 hY1 hgap
+      · exact dual_false_of_no_disagreement hd hd1 ha hc hX0 hX1 hY0 hY1 hgap
+  | true =>
+      obtain ⟨hXne, hYne⟩ := hsupport rfl
+      by_cases hgap : d ≤ |X - Y|
+      · exact dual_true_of_disagreement hd hd1 ha hc hbound had hc1 hM
+          hX0 hX1 hY0 hY1 hXne hYne hgap
+      · exact dual_true_of_no_disagreement hd hd1 ha hc hbound hX0 hX1 hY0 hY1 hgap
+
+lemma dual_parameter_facts {d l : ℝ} (hd : 1 / 2 < d) (hd1 : d < 1)
+    (hl : 0 ≤ l) (hlE : l ≤ forecastE d) :
+    0 < denom d l ∧ d ≤ dualA d l ∧ 0 ≤ dualC d l ∧ dualC d l ≤ 1 := by
+  have hd0 : 0 < d := by linarith
+  have hh : high d l ≤ 1 := by
+    unfold high
+    unfold forecastE at hlE
+    linarith
+  have hh0 : 0 < high d l := by
+    unfold high
+    linarith
+  have hM : 0 < denom d l := by
+    have hsquare : 0 < high d l ^ 2 := sq_pos_of_pos hh0
+    unfold denom
+    linarith [sq_nonneg l]
+  have hhighSq : high d l ^ 2 ≤ 1 := (sq_le_one_iff₀ hh0.le).mpr hh
+  have hAD : d ≤ dualA d l := by
+    have hdh : d * high d l ^ 2 ≤ d := by
+      have h := mul_le_mul_of_nonneg_left hhighSq hd0.le
+      simpa using h
+    have hdl : d * l ^ 2 ≤ 2 * l ^ 2 := by
+      exact mul_le_mul_of_nonneg_right (show d ≤ 2 by linarith) (sq_nonneg l)
+    rw [dualA, le_div_iff₀ hM]
+    unfold denom
+    nlinarith
+  have hC0 : 0 ≤ dualC d l := div_nonneg (by positivity) hM.le
+  have hC1 : dualC d l ≤ 1 := by
+    rw [dualC, div_le_one hM]
+    have hs : l ^ 2 ≤ high d l ^ 2 :=
+      (sq_le_sq₀ hl (by unfold high; linarith)).mpr (by unfold high; linarith)
+    unfold denom
+    nlinarith
+  exact ⟨hM, hAD, hC0, hC1⟩
+
+lemma dual_pointwise_of_domain {d l X Y : ℝ} (B : Bool)
+    (hd : 1 / 2 < d) (hd1 : d < 1) (hl : 0 ≤ l) (hlE : l ≤ forecastE d)
+    (hbound : 2 * (1 - dualC d l) * forecastE d / d ≤ dualA d l)
+    (hX0 : 0 ≤ X) (hX1 : X ≤ 1) (hY0 : 0 ≤ Y) (hY1 : Y ≤ 1)
+    (hsupport : B = true → X ≠ 0 ∧ Y ≠ 0) :
+    (if d ≤ |X - Y| then 1 else 0) ≤
+      dualA d l * General.outcome B + dualC d l * (1 - General.outcome B) +
+        (General.outcome B - X) * forecastF d l X +
+          (General.outcome B - Y) * forecastF d l Y := by
+  obtain ⟨hM, had, hc0, hc1⟩ := dual_parameter_facts hd hd1 hl hlE
+  have ha0 : 0 ≤ dualA d l := (by linarith : 0 ≤ d).trans had
+  exact dual_pointwise B hd hd1 ha0 hc0 hbound had hc1 hM hX0 hX1 hY0 hY1 hsupport
+
 end
 
 end KiwiLean.S0512

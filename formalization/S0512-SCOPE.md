@@ -1,6 +1,6 @@
 # S0512 formalization scope
 
-Status: 🟡 verified dual algebra and an explicit finite calibrated attaining law, not a closure of the complete ranked row.
+Status: 🟡 verified dual algebra, an explicit finite attaining law, and the complete calibrated dual bound (manuscript equation (3)); exact fixed-prior regimes remain open.
 
 ## Checked statements
 
@@ -20,9 +20,11 @@ Under the stated positivity and denominator hypotheses, the module proves every 
 
 `finite_law_dual_eq` identifies this disagreement probability with the dual upper bound, and `finite_law_spec` packages nonnegativity, total mass, prior, both calibrations, disagreement, and dual equality into one checked theorem.
 
-`KiwiLean/S0512/General.lean` now provides the general finite-law expectation API. `PointCalibrated` uses fiberwise product-form calibration at every real forecast value, and `pointCalibrated_of_product` converts the equivalent indicator-sum form. `correction_eq_zero` proves that every calibrated correction expectation `(B-X)f(X)` vanishes by grouping atoms into forecast fibers, without dividing by zero-probability events. `expectation_dual_bound` proves the dual expectation inequality from nonnegative masses, total mass one, calibration of both forecasts, and an explicit pointwise dual inequality. This is the general expectation argument required by manuscript equation (3); the pointwise inequality itself is still a separate obligation.
+`KiwiLean/S0512/General.lean` now provides the general finite-law expectation API. `PointCalibrated` uses fiberwise product-form calibration at every real forecast value, and `pointCalibrated_of_product` converts the equivalent indicator-sum form. `correction_eq_zero` proves that every calibrated correction expectation `(B-X)f(X)` vanishes by grouping atoms into forecast fibers, without dividing by zero-probability events. `expectation_dual_bound` proves the dual expectation inequality from nonnegative masses, total mass one, calibration of both forecasts, and an explicit pointwise dual inequality. `forecast_ne_zero_of_calibrated` proves that a positive-mass `B=1` atom has nonzero forecast, and `expectation_dual_bound_of_support` applies the pointwise inequality only on the support, as required by the almost-sure manuscript statement.
 
-`KiwiLean/S0512/DualPointwise.lean` defines the manuscript’s `q_L`, `q`, `f`, and `r` functions and proves `x f(x) = q(x)`, both outcome reductions, the high-forecast formula `r(x) = max((c/2-1)(1-x)/x, -a/2)`, and the global lower bound `-a/2 ≤ r(x)` on `[0,1]`. It proves `lowQ` nonnegativity from the exact dual hypothesis, `q ≤ c/2`, and monotonicity of `lowQ` by cross-multiplied ratio estimates. `dual_false_of_disagreement` proves every ordered and unordered `B=0` discrepancy case, while `dual_false_of_no_disagreement` and `dual_true_of_no_disagreement` prove both outcome cases without discrepancy. The remaining pointwise obligation is `B=1` with a discrepancy, including its capped and uncapped subcases.
+`KiwiLean/S0512/DualPointwise.lean` defines the manuscript’s `q_L`, `q`, `f`, and `r` functions and proves `x f(x) = q(x)`, both outcome reductions, the high-forecast formula `r(x) = max((c/2-1)(1-x)/x, -a/2)`, and the global lower bound `-a/2 ≤ r(x)` on `[0,1]`. It proves `lowQ` nonnegativity from the exact dual hypothesis, `q ≤ c/2`, and monotonicity of `lowQ` by cross-multiplied ratio estimates. Every `B=0` case and every `B=1` case is now proved, including both capped and uncapped discrepancy subcases. `dual_parameter_facts` derives positive denominator, `d ≤ a`, `0 ≤ c`, and `c ≤ 1` from `0 ≤ l ≤ 1-d`, and `dual_pointwise_of_domain` packages the complete pointwise inequality under the manuscript’s exact domain.
+
+`KiwiLean/S0512/DualExpectation.lean` combines that pointwise theorem with calibration and the support-form expectation bound. `calibrated_dual_expectation_bound` proves manuscript equation (3) for an arbitrary finite law with nonnegative masses, total mass one, both calibrated forecasts in `[0,1]`, and the stated dual hypothesis. No independence assumption or separate zero-forecast hypothesis is needed.
 
 ## Reproducible verification
 
@@ -32,8 +34,8 @@ From `formalization` run:
 ./replays/check-s0512.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `Dual.lean`, `FiniteLaw.lean`, `General.lean`, and `DualPointwise.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints twenty-six axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script builds the pinned dependencies, checks source hashes, compiles `Dual.lean`, `FiniteLaw.lean`, `General.lean`, `DualPointwise.lean`, and `DualExpectation.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints thirty-two axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The `B=1` discrepancy pointwise inequality and its capped/uncapped subcases, all nonlinear/affine/flat regimes and endpoints, mixing constructions for the flat and affine portions, both directions of every fixed-prior formula, and the exact supremum `F_d(p)` remain unformalized. The finite law is an attaining construction for the three-pair nonlinear case, and the general module supplies its expectation bound once the pointwise inequality is supplied; neither is a proof of the complete ranked theorem.
+All nonlinear/affine/flat regimes and endpoints, mixing constructions for the flat and affine portions, both directions of every fixed-prior formula, and the exact supremum `F_d(p)` remain unformalized. The finite law is an attaining construction for the three-pair nonlinear case, and the calibrated dual bound is now proved; these do not by themselves constitute the complete ranked theorem.
