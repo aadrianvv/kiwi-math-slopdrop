@@ -1,0 +1,38 @@
+{
+  "module": "KiwiLean.R412.SearchStaticWords",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticWords.lean",
+  "source_sha256": "111dd188edcd5f0b44e1ac38027e57623c8230ae261a515ba67f521c02241c2c",
+  "object_sha256": "9e835045d97f1f517c15732af9e81a9502dbf3030d9c62a464f7f6413fe18855",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticWords\t111dd188edcd5f0b44e1ac38027e57623c8230ae261a515ba67f521c02241c2c\t9e835045d97f1f517c15732af9e81a9502dbf3030d9c62a464f7f6413fe18855\t3.599",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.true_word_sizes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.listPrograms_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.listPrograms_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.true_word_sizes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.listPrograms_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.listPrograms_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
