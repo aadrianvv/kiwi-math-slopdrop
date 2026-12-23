@@ -275,3 +275,35 @@ The tests for $n=5$ are few and never reached the case of Section 6; gluing of t
 
 Searched: K22 with Grünbaum's comments; Klee 1960 (Theorems 4.2 and 4.4 read); titles of works citing Klee 1960 (OpenAlex); Crossref, zbMATH Open, Zenodo, arXiv, hexagonmath.org and general web searches for polyhedral sections, universal polytopes, K22, and the names Lindenstrauss, Shephard, Melzak.
 No determination of $A^f(n,r)$ for $n\ge3$, $r\ge2n+1$, or of $S^f$, was found. Not read: J. Lindenstrauss, *Notes on Klee's paper "Polyhedral sections of convex bodies"* (Israel J. Math. 4 (1966)); C. Davis (1953); G. C. Shephard, *On a conjecture of Melzak* (Canad. Math. Bull. 7 (1964)) and his other 1964 papers; Z. A. Melzak (1959). Priority is therefore provisional.
+
+---
+
+## Remarks added after the review
+
+An independent AI referee rederived every step by hand and found **no gap**: the theorem is correct as stated
+([report](../kleek22-high-review/REPORT.md)). This is not human peer review.
+
+1. **Checked.** The formula agrees with Klee's Theorem 4.2 (read in the Acta paper) and with the plane case; the upper
+   bound is a polytope. The compactness statement over the non-standard field is proved for all tuples, including
+   non-simple and nearly degenerate ones; Łoś's theorem plus countably many (chart, bound) pairs gives finitely many
+   charts, and no limit polytope is taken. §4 case 3 with infinitesimal α_b, Lemmas 3 and 4, the exact vanishing in
+   §6, Proposition 6 and the dimension counts hold. For n = 5 and 6 the author's gluing needs §6.
+2. **Correction.** The second remark of §8 (that the simplex functionals must be affinely independent) is wrong. It is
+   marked heuristic there and the theorem does not use it.
+3. **Part (b) is apparently not sharp: a proposed removal of the exceptional set.** §3 of the referee's report gives a
+   different gluing: for m = 2, …, n the m-vertex simplex is placed at m equally spaced nodes of the trigonometric
+   moment curve (cos jt, sin jt), j ≤ n−1, in ℝ^{2(n−1)}, with different offsets for different m, and the Fejér kernels
+   centred at the nodes serve as barycentric coordinates (nonnegative, summing to 1, equal to 0 or 1 at the simplex's
+   own nodes, positive at the nodes of every other simplex). All product types m ≤ n then fit together in 2n−2
+   dimensions, leaving kn − (2n−2) ≥ 2 dimensions for the apexes whenever k ≥ 2. **If correct, this gives
+   A^f(n,r) = ξ^{a,f}(n,r) = ⌈n(r+1)/(n+1)⌉ for all 2 ≤ n ≤ r**, and Lemma 4, §6 and Claim G are no longer needed.
+   **Status: the referee's own argument, not yet checked by an independent referee.** The coordinating session
+   verified its Lemma F by hand (the Fejér identities and positivity) and reran the referee's exact tests (simplex
+   placement for n = 3, 4, 7, 9; one gluing for n = 4 with all product types, all eight targets proper sections).
+4. **Tests by the referee (exact rationals, own code; samples only).** n = 3, 8 facets: 32 polytopes (hexagonal prisms,
+   the octahedron, truncated tetrahedra, the heptagonal pyramid, near-degenerate cases down to 10⁻³⁰) are proper
+   sections of one explicit 6-polytope. Charts: 8000 configurations for n = 3, 2300 for n = 4, 1500 for n = 5 (§6 was
+   reached once, for n = 5). Lemma 4: paths of length 2 about 900 times; length 3 never occurred. The author's scripts
+   reproduce the stated results.
+5. **Priority.** No earlier determination found (OpenAlex, Crossref, zbMATH, arXiv, Zenodo, web). Not read:
+   Lindenstrauss 1966, Davis 1953, Melzak 1959; Shephard 1964 seen on the publisher's page only.
