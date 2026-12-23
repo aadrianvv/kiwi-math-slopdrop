@@ -9,6 +9,7 @@ import KiwiLean.S0696.BLinks
 import KiwiLean.S0696.Counts
 import KiwiLean.S0696.Connected
 import KiwiLean.S0696.EdgeCounts
+import KiwiLean.S0696.TriangleCounts
 
 #print axioms KiwiLean.S0696.permVec_normSq
 #print axioms KiwiLean.S0696.normSq_add_add_normSq_sub
@@ -138,3 +139,11 @@ import KiwiLean.S0696.EdgeCounts
 #print axioms KiwiLean.S0696.card_neighborSet_dRoot
 #print axioms KiwiLean.S0696.degree_s0696Graph_vertex
 #print axioms KiwiLean.S0696.card_edge_s0696Graph
+#print axioms KiwiLean.S0696.orderedTriangleFinset_is3Clique
+#print axioms KiwiLean.S0696.exists_validOrderedTriangle_of_is3Clique
+#print axioms KiwiLean.S0696.orderedTriangle_eq_of_finset_eq
+#print axioms KiwiLean.S0696.validOrderedTriangleCliqueEquiv
+#print axioms KiwiLean.S0696.validOrderedTriangleParamsEquiv
+#print axioms KiwiLean.S0696.card_validOrderedTriangle
+#print axioms KiwiLean.S0696.is3Clique_iff_exists_validOrderedTriangle
+#print axioms KiwiLean.S0696.card_cliqueFinset_s0696Graph

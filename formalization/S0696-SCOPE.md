@@ -1,6 +1,6 @@
 # S0696 formalization scope
 
-Status: 🟡 manuscript §2 is fully verified: both unique-sum cases, the complete cyclic Gray ordering, middle deletion, the odd mixed cycle, arbitrary-summand uniqueness, and exact integer/modular `B`/`C` cardinalities. The tagged tripartite semantics, ordered-triangle classifier, all actual cyclic links, exact vertex count `n_D = 3(2D+1)^(D−1)`, exact edge count `e_D = 3(2D+1)^(D−1)(D!−1)`, and global connectedness for `D ≥ 4` are also checked. Arbitrary-tag-order triangle packaging, orientability, face count, flag-surface assembly, connected sums, and all quantitative asymptotics remain open.
+Status: 🟡 manuscript §2 is fully verified: both unique-sum cases, the complete cyclic Gray ordering, middle deletion, the odd mixed cycle, arbitrary-summand uniqueness, and exact integer/modular `B`/`C` cardinalities. The tagged tripartite semantics, ordered-triangle classifier, all actual cyclic links, exact vertex count `n_D = 3(2D+1)^(D−1)`, exact edge count `e_D = 3(2D+1)^(D−1)(D!−1)`, arbitrary-tag triangle normalization, exact graph-triangle count `f_D = 2(2D+1)^(D−1)(D!−1)`, and global connectedness for `D ≥ 4` are also checked. Orientability, flag-surface assembly, connected sums, and all quantitative asymptotics remain open.
 
 ## Checked statements
 
@@ -119,6 +119,14 @@ For zero-sum generation, `zero_sum_eq_sum_unit_sub` uses the last coordinate as 
 
 Finally, `SimpleGraph.sum_degrees_eq_twice_card_edges` gives `∑ᵥ degree v = 2 * #edges`. Rewriting every degree as `2(D!−1)` and using `card_s0696Graph_vertex` and `length_deletedGrayVectors` proves `card_edge_s0696Graph`: the graph has exactly `3(2D+1)^(D−1)(D!−1)` edges, namely `e_D = 3Ld`.
 
+### Arbitrary triangles and exact face count
+
+`KiwiLean/S0696/TriangleCounts.lean` represents an unordered graph triangle directly as a member of `SimpleGraph.cliqueFinset 3`. The lemma `adj_tag_ne` excludes every same-tag edge. Starting from mathlib’s `is3Clique_iff`, `exists_validOrderedTriangle_of_is3Clique` cases on all 27 tag triples: the 21 repeated-tag cases are contradictory, and the six remaining orders are normalized by `exists_orderedTriangle_of_adj` with the appropriate adjacency symmetries. Thus every arbitrary-tag 3-clique is exactly `orderedTriangleFinset` of a valid ordered triangle.
+
+The map is injective, not merely surjective. Membership in the unordered triple and the distinct `A`/`B`/`D` tags force the three ordered vertices to agree; `modCycleVec_injective` and `modCycleSum_injective` then force the indices to agree. `validOrderedTriangleCliqueEquiv` packages the resulting bijection with the clique subtype, and `is3Clique_iff_exists_validOrderedTriangle` gives the corresponding no-accidental-triangle characterization.
+
+For counting, `validOrderedTriangleParamsEquiv` identifies a valid ordered triangle with `(x,j,sign)`, where `x` is an arbitrary zero-sum coordinate vector, `j` is the cycle-sum index, and the Boolean sign chooses `i = j` or `i = next j`. The two choices are disjoint because `next_ne_self` follows from `next_next_ne_self` and the verified lower bound `3 ≤ d`. The fixed-sum layer count therefore gives `L × d × 2` valid ordered triangles. Finally, `card_cliqueFinset_s0696Graph` transfers this through the clique equivalence and `length_deletedGrayVectors`, proving exactly `f_D = 2(2D+1)^(D−1)(D!−1) = 2Ld` for every `D ≥ 3`. This is the exact graph 3-clique count; it does not by itself assemble a flag surface or prove orientability.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -127,8 +135,8 @@ From `formalization` run:
 ./replays/check-s0696.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean`, `Modular.lean`, `Cycle.lean`, `Gray.lean`, `Inverse.lean`, `Delete.lean`, `Surface.lean`, `Links.lean`, `DLinks.lean`, `BLinks.lean`, `Counts.lean`, `Connected.lean`, and `EdgeCounts.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 128 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean`, `Modular.lean`, `Cycle.lean`, `Gray.lean`, `Inverse.lean`, `Delete.lean`, `Surface.lean`, `Links.lean`, `DLinks.lean`, `BLinks.lean`, `Counts.lean`, `Connected.lean`, `EdgeCounts.lean`, and `TriangleCounts.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 136 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The actual tripartite graph is defined, its ordered `A,B,D` triangles are classified, every actual vertex link is proved to be a single `2d`-cycle, its vertex and edge counts are exactly `3L` and `3Ld`, and it is proved connected for `D ≥ 4`. Arbitrary-triangle packaging over all tag orders, orientability, the exact face count, flag-surface assembly, connected sums, all-order padding, every orientable/nonorientable genus, and all quantitative edge/vertex asymptotics remain unformalized. Manuscript §2, all local cyclic-link steps of §3, the exact `n_D`/`e_D` formulas, and global connectedness are checked, but no full ranked closure is claimed.
+The actual tripartite graph is defined, its ordered `A,B,D` triangles are classified, every actual vertex link is proved to be a single `2d`-cycle, its vertex, edge, and graph-triangle counts are exactly `3L`, `3Ld`, and `2Ld`, arbitrary-tag triangle normalization is proved, and it is connected for `D ≥ 4`. Orientability, flag-surface assembly, connected sums, all-order padding, every orientable/nonorientable genus, and all quantitative edge/vertex asymptotics remain unformalized. Manuscript §2, all local cyclic-link steps of §3, the exact `n_D`/`e_D`/`f_D` formulas, and global connectedness are checked, but no full ranked closure is claimed.
