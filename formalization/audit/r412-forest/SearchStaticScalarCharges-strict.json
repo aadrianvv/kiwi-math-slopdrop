@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R412.SearchStaticScalarCharges",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticScalarCharges.lean",
+  "source_sha256": "e2e3705e3bc17fe4ccab7b1611da2665ed0f2109dbcaa630085fad749ee1c03d",
+  "object_sha256": "fe71f730ee3ca2e57c9792135f5585b63522aaba58bc942ff0eecd43e973aa6f",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticScalarCharges\te2e3705e3bc17fe4ccab7b1611da2665ed0f2109dbcaa630085fad749ee1c03d\tfe71f730ee3ca2e57c9792135f5585b63522aaba58bc942ff0eecd43e973aa6f\t2.861",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.copyQuote_grows",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.payBoth",
+      "axioms": []
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.copyQuote_grows' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.payBoth' does not depend on any axioms\n"
+}

@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticPageInventory",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticPageInventory.lean",
+  "source_sha256": "3a86a2c8cba83734d7feb3d00b4fa0962ad40b6c65206a52afee9fb190818429",
+  "object_sha256": "51ed3823346d858c4c6febf0c02821fc68c4c279b9ebbd229e2e70629146e550",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticPageInventory\t3a86a2c8cba83734d7feb3d00b4fa0962ad40b6c65206a52afee9fb190818429\t51ed3823346d858c4c6febf0c02821fc68c4c279b9ebbd229e2e70629146e550\t2.928",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.orderedPages",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.orderedPages' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

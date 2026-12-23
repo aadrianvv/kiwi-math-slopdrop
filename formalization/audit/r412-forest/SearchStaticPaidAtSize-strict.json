@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticPaidAtSize",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticPaidAtSize.lean",
+  "source_sha256": "aa7f08ac35c51e6080cc0daf0e1a0e0159e34da2e182b7b51d56421a33c2a685",
+  "object_sha256": "f0821303e2e01e83de591e83a4eafe6eacfff0646f84a58286271077901bd33d",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticPaidAtSize\taa7f08ac35c51e6080cc0daf0e1a0e0159e34da2e182b7b51d56421a33c2a685\tf0821303e2e01e83de591e83a4eafe6eacfff0646f84a58286271077901bd33d\t3.249",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.payMeasuredOn",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.payMeasuredOn' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
