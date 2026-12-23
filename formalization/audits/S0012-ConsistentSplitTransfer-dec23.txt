@@ -1,0 +1,5 @@
+Strict exit 0.
+source SHA256 35b751e166bffb02b58583d2fefa4a0fbd75b3b474da95b42415074349f084b0
+object SHA256 88f016df9a107b7c6920ea629ce30b80ed97d680822ca606ab7538874ce3cff3
+'KiwiLean.S0012.actual_split_pathMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.actual_split_sum_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]

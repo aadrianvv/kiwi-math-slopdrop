@@ -1,0 +1,5 @@
+Strict exit 0.
+source SHA256 d347c07920f075b299310928f2b5a498cca7de415283905fa213276bae5fe847
+object SHA256 0839cb37ee16f4911815b7f756b768deb5af3b45fb36cb21bc08a64e9fafc8c5
+'KiwiLean.S0012.large_weight_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.normalized_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
