@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticAcceptedBounds",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticAcceptedBounds.lean",
+  "source_sha256": "acacaf199228a6dae267321f614d77de4657721bcb561f362661b9a4a412f9db",
+  "object_sha256": "1f0dc26ad5ef62ba2c8c13097c6c0d2cd9dded2f17b600c71a1ceca8cfc61f70",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticAcceptedBounds\tacacaf199228a6dae267321f614d77de4657721bcb561f362661b9a4a412f9db\t1f0dc26ad5ef62ba2c8c13097c6c0d2cd9dded2f17b600c71a1ceca8cfc61f70\t3.627",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.real_observer_inputs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.real_observer_inputs' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

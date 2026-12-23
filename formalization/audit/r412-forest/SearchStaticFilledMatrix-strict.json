@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticFilledMatrix",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticFilledMatrix.lean",
+  "source_sha256": "dd616a3fe6233a1342180c82ea9aef30e167d2d74e64486b4816260b8fd014cd",
+  "object_sha256": "aa722425bc94f20f897dbaf93f8ef30e26f5580c145a4c4fe226cf5abfb4397e",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticFilledMatrix\tdd616a3fe6233a1342180c82ea9aef30e167d2d74e64486b4816260b8fd014cd\taa722425bc94f20f897dbaf93f8ef30e26f5580c145a4c4fe226cf5abfb4397e\t2.914",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.fillWords_read",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.fillWords_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

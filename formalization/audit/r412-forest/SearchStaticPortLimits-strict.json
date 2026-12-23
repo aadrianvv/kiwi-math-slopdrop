@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticPortLimits",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticPortLimits.lean",
+  "source_sha256": "3c18a3c3513f79de8cc16d9fb4b3102a782d601f695e18c41e086924d83db51b",
+  "object_sha256": "13baba7a7aa7056e5179ad2d83284a1935d935931fe2036d6657c573c73a60db",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticPortLimits\t3c18a3c3513f79de8cc16d9fb4b3102a782d601f695e18c41e086924d83db51b\t13baba7a7aa7056e5179ad2d83284a1935d935931fe2036d6657c573c73a60db\t3.395",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.all_port_limits",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.all_port_limits' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
