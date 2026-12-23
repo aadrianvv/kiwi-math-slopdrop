@@ -824,9 +824,9 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 
 The [rank-excursion module](S0333-SCOPE.md) proves the exact geometric-sum identity and the bound `(ρ^(K-1)-ρ^K)/(1-ρ^K) ≤ ρ^(K-1)` for `0 < ρ < 1`, including `ρ = 1/2`. This is algebra only: the explicit chain, all-cut flow bound, hitting-time estimate, and asymptotic families remain open. Run `./replays/check-s0333.sh` for the strict cold replay and axiom audit.
 
-## S0125: zero-sum flows in simple 2-designs (partial obstructions)
+## S0125: zero-sum flows in simple 2-designs (partial obstructions and balancing)
 
-The [generic flow module](S0125-SCOPE.md) proves that the stated intersection pattern forces integral block values to be divisible by `m`, and forces values to vanish in every abelian group killed by `m`. The affine design construction, prime sequence, and explicit 62-point counterexample remain open. Run `./replays/check-s0125.sh` for the strict cold replay and axiom audit.
+The [generic flow and exact balancing modules](S0125-SCOPE.md) prove the modular intersection obstructions, the determinant `-1`, all explicit inverse-count aggregate equations, and the exact `(-1,0)` target. The positive dependency, affine design construction, disjoint placement, prime sequence, and explicit 62-point counterexample remain open. Run `./replays/check-s0125.sh` for the strict two-module cold replay and axiom audit.
 
 ## S0689: Gleason cyclic norms (partial factorial diameter and general positivity)
 

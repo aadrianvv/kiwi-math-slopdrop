@@ -18,6 +18,8 @@ The main consequences are:
 
 These are generic obstruction theorems; they do not assume any particular design beyond the finite block family and the stated intersection pattern.
 
+`KiwiLean/S0125/Balancing.lean` verifies the exact integer linear algebra used to balance the first three affine family types. `balancing_determinant` computes the column determinant as `-1`. `balancingCountOne`, `balancingCountTwo`, and `balancingCountThree` are the explicit integral inverse-count formulas, and `balancing_aggregates` proves all three column equations. `balancing_target` proves that the resulting aggregate vector maps to `(-1,0)` under `(u,v,w) ↦ (A u - q² v, 2(q-1)v - q w)`, where `A = (2q-1)(q-1)`.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -26,8 +28,8 @@ From `formalization` run:
 ./replays/check-s0125.sh
 ```
 
-The script checks the source hash, compiles from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints all five axiom reports.
+The script checks source hashes, compiles `Flow.lean` and `Balancing.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints eight axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The four affine families, exact balancing counts, simple nonsymmetric 2-design construction, disjoint-copy placement, prime sequence, and linear integral lower bound are not formalized. The explicit 62-point, 5,150,962-block counterexample and its exact pair-count/orbit verification are also outside the checked scope. No universal-group or explicit 5-flow closure is claimed.
+The four affine families, the positive integral dependency needed to make all counts nonnegative, the simple nonsymmetric 2-design construction, disjoint-copy placement, prime sequence, and linear integral lower bound are not formalized. The explicit 62-point, 5,150,962-block counterexample and its exact pair-count/orbit verification are also outside the checked scope. The checked inverse counts are signed until that separate positive-relation argument is supplied. No universal-group or explicit 5-flow closure is claimed.
