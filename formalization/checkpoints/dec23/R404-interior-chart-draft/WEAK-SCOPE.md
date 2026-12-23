@@ -1,0 +1,9 @@
+# R404: weak-law calibrated actual disk pair on the native compact quad state
+
+This strict partial checkpoint removes the extra assumption of a Skorokhod coupling of configurations from the signed disk-pair provider. It does not mark the ranked result complete.
+
+`KiwiLean.R404.Triangular.GPSPlane.interior_pair_weakly_calibrated` uses the actual physical Voronoi-tile encoding and the literal compact connected crossing convention. The generic `weaklyCalibratedBit_fullPlaneDiskPair_interior` derives calibrated upper and lower comparisons for the actual full-plane disk connection. The upper error comes from the already native open/closed record-ring large-box bound; the compact crossing argument requires only accessible interior arc charts, not a global endpoint straightening. The lower comparison follows from the actual compact connected tile partition and open graph path. For a limiting signed law, the right-good disk radius is selected from that marginal distribution, not from a coupling. This provides a single bit calibration usable with the joint state law and its finite simultaneous observations. It does not declare any signed area limit, near-critical exponents, or GPS process theorem proved merely by naming it.
+
+Native strict Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Terminal passed with standard three axioms only: `propext`, `Classical.choice`, `Quot.sound`. Exact source/object/dependency-bound closure 236/236. Manifest SHA256 `23ad795aee39e11abe7d51eb5bfd2c3a2b65a2ada2abdcbf26519525c46da4b8`. All source dependencies are included at the precise checked source versions. The actual compact quad state work is reused from earlier R404 checkpoints.
+
+Remaining: the finite-deck common-label joint observation and physical critical occupancy proof, ordinary signed scaling-limit input with explicit literature scope, actual local arc chart provider, and all other original ranked hypotheses. No main badge.

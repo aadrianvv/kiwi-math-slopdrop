@@ -1,0 +1,3 @@
+'KiwiLean.R404.Triangular.GPSPlane.interior_pair_weakly_calibrated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
