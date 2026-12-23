@@ -14,7 +14,9 @@ compile uses `-j1 -DwarningAsError=true --error=hasSorry`. No `native_decide` is
   uses; a missing child is never interpreted as zero. Literal degree-ten arithmetic is separated
   from its identification with actual Specht characters. The receipt gives the exact units.
 * Degree ten is fully proved for the literal single source `[4,3,2,1]`, not merely verified arithmetic. `degree_ten_optimal_split_square` quantifies over every actual complex Specht tableau. `degree_ten_signed_spectrum` also states every signed outcome and the four exterior zeros. `staircase_four_two_row_signed` supplies both signs on `(7,3)` and `(5,5)` for every source and target tableau. The arbitrary-degree bridge is `mnRows_eq_OAI_character`, via an explicitly nonzero equivariant map of polytabloids and scalar extension.
+* Degree eleven is fully proved for the prescribed source `[4,3,3,1]`, on all 56 targets. `degree_11_optimal_split_square` certifies the literal Hom dimensions using 357 compressed target-prefix character inputs rather than all 3136 entries.
 * The mixed finite/infinite proof `all_large_two_row_boundary` proves the exact symmetric/exterior pattern with the prescribed enlarged staircase for every degree at least 65, restricted to shapes of at most two rows. `staircase_two_row_boundary` additionally works at all triangular levels m≥8 with any source tableau, using exact rectangle seed multiplicities 1 for degree 8 and 12.
+* The stronger `all_large_four_row_boundary` proves that every shape of height at most four lies in the symmetric square of the prescribed source for every n≥65; the exterior sector is present exactly when the height or the second row has size at least three. Its independent degree-12 seeds on source `[6,4,2]` certify the genuine ranks (9,2) and (2,5).
 * `replay-finite.py --check-only TERMINAL` audits the exact local dependency source hashes. `lake env python3 optional/s0047-finite-work/replay-finite.py --out NEW_OUT --deps STRUCTURAL_OUT --deps TAUCETI_OUT TERMINAL` also recompiles and checks the exported axioms. The named dependency roots must be built from their separate pinned sources first.
 * A second signed-Hom test needs only classes moving at most K letters in the source, with an
   optional still smaller prefix in the target. For unread ordinary values use the factorial
@@ -37,5 +39,7 @@ compile uses `-j1 -DwarningAsError=true --error=hasSorry`. No `native_decide` is
   sign on the remaining letters. The script cross-checks its answers against exhaustive class
   sums in degrees at most 12. This is a separate numerical diagnostic, not yet a full formalization
   of the character-polynomial expansion.
+
+* `diagnostic-two-row-atlas.py` independently checks 1,953 labelled outcomes on the 55 specified sources by 4,338 signed semigroup edges, 384 trivial constituents, and 134 nontrivial exact integer leaves (all of degree at most 14). The included compressed JSON is explicitly a numerical decomposition audit; it is not counted as a complete Lean endpoint for the 55 degrees.
 
 No full ranked badge is justified by this partial checkpoint.
