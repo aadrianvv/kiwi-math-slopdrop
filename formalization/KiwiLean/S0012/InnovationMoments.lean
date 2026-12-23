@@ -53,7 +53,7 @@ theorem low_innovation (n : ℕ) {K t : ℝ} (hK : 0≤K) (ht : 0<t)
   rw [hM] at hV
   have hx : m^n*variance (lowOffspring K) ν ≤ m^n*K*m := by
     rw [mul_assoc]; exact mul_le_mul_of_nonneg_left hV (pow_nonneg hm.le n)
-  exact div_le_div_of_nonneg_right (add_le_add_right hx (t^2)) (by positivity)
+  exact div_le_div_of_nonneg_right (add_le_add hx (le_refl (t^2))) (by positivity)
 
 include hm hν in
 theorem high_innovation (n : ℕ) {K : ℝ} (hK : 0≤K) (hI : Integrable (fun k : ℕ => (k:ℝ)) ν) :

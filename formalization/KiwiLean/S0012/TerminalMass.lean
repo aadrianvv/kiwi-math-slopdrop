@@ -17,7 +17,7 @@ def consPartition : Unit ⊕ (ℕ×Address) ≃ Address where
 
 theorem tsum_address_by_head (f : Address→ℝ≥0∞) :
     ∑' w : Address,f w = f [] + ∑' i : ℕ, ∑' w : Address,f (i::w) := by
-  rw [←consPartition.tsum_eq f,ENNReal.summable.tsum_sum]
+  rw [←consPartition.tsum_eq f,ENNReal.summable.tsum_sum ENNReal.summable]
   change (∑' _ : Unit,f [])+(∑' p : ℕ×Address,f (p.1::p.2))=_
   rw [tsum_unique,ENNReal.tsum_prod]
 
@@ -39,9 +39,6 @@ theorem terminalWeight_mass (n : ℕ) {T : Tree} (h : s.eligible (fun U=>s.Censo
       · intro w hn; cases w with
         | nil => exact False.elim (hn rfl)
         | cons i w => simp [terminalWeight,hroot]
-/-
-        · exact False.elim (hn rfl)
-        · simp [terminalWeight,hroot] -/
     · obtain ⟨i,hi,hshort⟩:=s.eligible_shortPlan_exists (fun Y=>s.CensoredOK Y n) n he hroot
       let S:=s.shortSet n U
       have hS : S.Nonempty := ⟨i,(s.mem_shortSet n U i).mpr ⟨hi,hshort⟩⟩
