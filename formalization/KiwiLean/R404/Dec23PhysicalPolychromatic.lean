@@ -65,7 +65,7 @@ theorem crop_box {D : ℝ → Set Site} {B : ℝ} (disks : DiskMasks D B)
   let a := fun i => -z + W.source i
   let b := fun i => -z + W.target i
   have move (v : Site) : siteRadius (-z+v) = latticeDist z v := by
-    rw [latticeDist,sub_eq_add_neg,add_comm]
+    simp only [latticeDist,sub_eq_add_neg,add_comm (-z) v]
   have wn (i : ι) : Walk (V i) (a i) (b i) := by
     apply (W.walk i).add_left (-z)
     intro x hx
@@ -106,6 +106,8 @@ theorem four_box_subset {D : ℝ → Set Site} {B : ℝ} (disks : DiskMasks D B)
     (Pivotal.pivotalColors ω) W col ⟨Sum.inl 0,rfl⟩ ⟨Sum.inr 0,rfl⟩
     (by rintro (i|i) x hx <;> exact hx) (by decide)
     (by simpa only [Nat.cast_one,mul_one] using wide)
+  change shiftConfig z ω ∈ event D 4 (padding B) ((t:ℝ)/padding B)
+  change shiftConfig z ω ∈ event D 4 (padding B*((1:ℕ):ℝ)) ((t:ℝ)/padding B) at h
   simpa only [Nat.cast_one,mul_one] using h
 
 theorem six_box_subset {D : ℝ → Set Site} {B : ℝ} (disks : DiskMasks D B)
