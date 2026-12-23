@@ -12,6 +12,13 @@ noncomputable section
 
 variable {K : Type*} [Field K]
 
+theorem rank_fintype_independent {m n R : Type*} [CommSemiring R]
+    (A : Matrix m n R) (i j : Fintype n) :
+    @Matrix.rank m n R j _ A = @Matrix.rank m n R i _ A := by
+  have h : i = j := Subsingleton.elim _ _
+  cases h
+  rfl
+
 inductive RowCert (n : ℕ) where
   | zero
   | single (i : Fin n)
