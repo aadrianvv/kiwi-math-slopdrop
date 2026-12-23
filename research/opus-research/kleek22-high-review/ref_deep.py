@@ -4,7 +4,9 @@ The points need not be in convex position (these steps do not use it).  Points a
 basis plus perturbations at scales t..t^3.  After the maximal partition (B, C) is found, the origin e is put, when possible, at
 a random interior point of the simplex conv(B - x) (so alpha_x = 0, support n) that is interior to conv of all standard parts;
 then one of the exchanged systems must have alpha'_w != 0, or a negative coefficient, or support <= n-1.
-usage: ref_deep.py n count seed"""
+usage: ref_deep.py n count seed [chain]
+chain (n even): B = {x} + pairs (x_j, x_j'), C = {i} + pairs near p_j; p_j lies on the line of the NEXT pair, and p_j's two members differ
+by t^k (x_j - x_j').  Then x_j -> pair j -> x_{j+1} -> ... -> x, which gives paths of length up to n/2; random extra terms are added."""
 import sys, random, itertools, collections
 from ref_charts import *
 def pts(n, rng):
@@ -26,9 +28,27 @@ def pts(n, rng):
         for j in range(1, n+1):
             if rng.random() < dens: q[j] += rng.randint(-9, 9)*t**rng.randint(5, 6)
     rng.shuffle(out); return out
-n, cnt, seed = map(int, sys.argv[1:4]); rng = random.Random(seed); st = collections.Counter()
+def chain(n, rng):
+    V = [[fmpq(1)]+[fmpq(int(i == j)) for j in range(1, n+1)] for i in range(n+1)]; m = n//2
+    comb = lambda d: [sum(fmpq(a)*V[j][q] for j, a in d.items())/sum(d.values()) for q in range(n+1)]
+    pr = lambda j: (2*j-1, 2*j)                       # j = 1..m ; index 0 is x ; pair m is next to x
+    def lin(J, extra):
+        while True:
+            d = {j: rng.choice([1, 2, 3, -1]) for j in J}
+            if rng.random() < extra: j = rng.randrange(n+1); d[j] = d.get(j, 0)+rng.choice([1, -1])
+            if sum(d.values()): return comb(d)
+    out = [list(v) for v in V]; w = rng.choice([0, 0, .3])
+    out.append(lin(list(pr(1))+([0] if rng.random() < .5 else []), w))
+    for j in range(1, m+1):
+        p = lin(pr(j+1) if j < m else (0,), w); a, b = pr(j); s = rng.choice([1, 2, -1])*t**rng.randint(1, 3)
+        out += [p, [x+s*(y-z) for x, y, z in zip(p, V[a], V[b])]]
+    if rng.random() < .5:
+        for q in out:
+            for j in range(1, n+1): q[j] += rng.randint(-9, 9)*t**rng.randint(7, 9)
+    rng.shuffle(out); return out
+n, cnt, seed = map(int, sys.argv[1:4]); mk = chain if len(sys.argv) > 4 else pts; rng = random.Random(seed); st = collections.Counter()
 for _ in range(cnt):
-    H = pts(n, rng); W = range(2*n+2); best = None
+    H = mk(n, rng); W = range(2*n+2); best = None
     for B in itertools.combinations(W, n+1):
         if zero(det([H[i] for i in B])): continue
         C = [i for i in W if i not in B]; d = abs(det([H[i] for i in C]))

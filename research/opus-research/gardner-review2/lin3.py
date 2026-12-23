@@ -7,10 +7,10 @@ from numpy.polynomial.legendre import leggauss
 from numpy.polynomial.chebyshev import chebvander
 PI=np.pi
 class Family:              # q_theta(omega)=1-theta w^4 exp(-(w/beta)^6), body A K[1/q], A=diag(1,1,a)
-    def __init__(s,a,theta,beta=0.2): s.a,s.th,s.b=a,theta,beta
+    def __init__(s,a,theta,beta=0.2,pw=6): s.a,s.th,s.b,s.pw=a,theta,beta,pw   # cutoff exp(-(w/beta)^pw)
     def qp(s,w):           # q,q',q'' in omega, by explicit formulas
-        th,b=s.th,s.b; E=np.exp(-(w/b)**6); g=w**4*E
-        L=4/w-6*w**5/b**6; g1=g*L; g2=g*(L*L-4/w**2-30*w**4/b**6)
+        th,b,pw=s.th,s.b,s.pw; E=np.exp(-(w/b)**pw); g=w**4*E
+        L=4/w-pw*w**(pw-1)/b**pw; g1=g*L; g2=g*(L*L-4/w**2-pw*(pw-1)*w**(pw-2)/b**pw)
         return 1-th*g,-th*g1,-th*g2
     def weight(s,ss,t):    # B/J^2 on the great circle nu^perp, nu_3=ss, at w_3=t
         w=np.arcsin(np.minimum(t,1)); w=np.maximum(w,1e-9); q,p,pp=s.qp(w)

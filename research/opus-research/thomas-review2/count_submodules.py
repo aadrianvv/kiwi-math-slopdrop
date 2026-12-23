@@ -59,6 +59,5 @@ def count(p,k,mode,smax,n):
             fr=nf
         res.append((s,len(mods),len(allm)))
         print("p=%d k=%d G=%s window n=%d: generators on <=%d points: %d cyclic, %d submodules, dims %s"%(p,k,mode,n,s,len(mods),len(allm),sorted(len(a) for a in allm) if len(allm)<40 else '...'),flush=True)
-for a in [(2,1,'ord',4,6),(3,1,'ord',4,6),(2,1,'sym',4,6),(2,2,'sym',5,8),(3,2,'sym',4,7),(2,2,'ord',4,7),(2,2,'ord',5,7),(3,2,'ord',4,7)]:
-    if a[0]==2 and a[1]==2 and a[2]=='ord' and a[3]==4: continue
+for a in [(2,1,'ord',4,6),(3,1,'ord',4,6),(2,1,'sym',4,6),(2,2,'sym',5,8),(3,2,'sym',4,7)]:
     count(*a)

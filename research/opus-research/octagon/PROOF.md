@@ -122,3 +122,32 @@ with all of roughly 50,000 random symmetric 14-gons tested in floating point; it
 1. The completeness of the enumeration in part 3 (range tests and the "at most twice" rule). `crosscheck.py` uses neither.
 2. The treatment of singular systems (item 4). No assignment is left unresolved, so no separate argument is needed for them.
 3. The reading of the question: a flattened octagon is not affine-regular.
+
+---
+
+## Remarks added after the review
+
+An independent AI referee tried to break the proof and found **no error in the theorem**
+([report](../octagon-review/REPORT.md)). The reduction was checked by hand; `verify.py` was read line by line and rerun;
+and the enumeration was repeated with a different parametrisation and separate code (the affine map itself as seven
+homogeneous unknowns, all 18⁶ = 34,012,224 six-edge assignments, no range pruning and no symmetry reduction, a rigorous
+rank filter modulo 2⁶¹ − 1, then exact solution over ℚ(√2) of the 393,024 surviving eight-edge assignments): **no
+affine-regular octagon on J**. Its controls find planted octagons, including one with centre different from the origin.
+The coordinating session reran both the author's and the referee's programs, with the same result. This is not human
+peer review.
+
+1. **Flat solutions (correction to the table in the proof).** The "64 point sets of zero area" are only the ones the
+   enumeration meets. There are infinitely many flat solutions: every segment contains eight collinear points that are
+   a rank-one affine image of a regular octagon. So if flattened octagons were allowed, the question would be trivial
+   for polygons; "affine-regular" must mean, as it does in the proof, an invertible affine image.
+2. **Stability (correction to the closing remark).** "Small changes of J bring true octagons back" holds for the tested
+   changes that move the special points V₁, V₃, V₄, V₅, V₇ (each gives 1 or 3 octagons). Moving only V₀, V₂, V₆, V₈
+   (three choices, up to 0.3) still gives none, so the counterexample is stable under those moves.
+3. **Source.** The linked PDF of Klee's book is a 2010 retyped edition, not a scan. The wording of the question and the
+   definition of a Jordan curve on p. 48 are as quoted.
+4. **Exact facts confirmed.** J is a centrally symmetric Jordan polygon (all 153 pairs of edges checked); it meets the
+   x-axis in ten points, ±100, ±88, ±994/17, ±c, ±d, and the eight special points are among them.
+5. **Priority.** No earlier answer, positive or negative, was found; a later problem list has only the hexagon.
+   J. W. G. Seamons's paper (Zenodo 25219660) does not mention octagons; the strategy here is theirs. Not read:
+   Matschke's survey, Grünbaum 1959 and 1972, Klee–Wagon, Croft–Falconer–Guy, Makeev's papers. An answer in one of
+   these cannot be excluded.

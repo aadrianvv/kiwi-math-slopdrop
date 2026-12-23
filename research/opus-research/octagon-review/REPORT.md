@@ -39,6 +39,8 @@
   turn a nonzero count into zero.
 * Skips: `e0==e1==e2`, the at-most-two rule, and an empty edge list. All three are justified above. There is no exception handler.
 * Rerun with `--test`: output identical to `verify.log` (about 50 s CPU).
+* `crosscheck.py` (floating point, not part of the proof) was also rerun: 17,006,112 systems, 322,848 skipped as numerically singular, no octagon of
+  nonzero area.
 
 ## 3. Independent enumeration (`lines_modp.cpp`, `exact_stage2.py`)
 
@@ -76,7 +78,19 @@ repo note's alternative requires of a symmetric curve without a concentric octag
 
 ## 5. Sensitivity (evidence only; `controls.py`, coordinates scaled by 10)
 
-CONTROLS_TABLE
+| polygon | affine-regular octagons on the curve |
+|---|---|
+| 16-gon through an explicit sheared regular octagon | 1 (the planted one) |
+| 18-gon through a planted octagon with centre ≠ 0, all slopes different | 4: the planted one, its negative, 2 concentric |
+| V₁ moved by (0,+0.1); by (0,−0.1) | 1; 1 |
+| V₇ moved by (0,+0.1); by (0,−0.1) | 1; 1 |
+| V₃ moved by (0.1,0) | 3 |
+| V₄ moved by (0,0.1); V₅ moved by (0,−0.1) | 1; 1 |
+| V₁ replaced by (100√2−89, 1), the author's control 1 | 5, the same five that `verify.py` finds |
+| only V₀, V₂, V₆, V₈ moved, three choices, up to 0.3 per coordinate | 0; 0; 0 |
+
+On the off-centre polygon `verify.py`'s code reports 3 octagons, which agrees: its rule e₀ ≤ 8 leaves out the negative of the planted one.
+Full output is in `controls.log`.
 
 So the program does find octagons, including when a single vertex moves by 0.1. The counterexample also survives small motions of the vertices
 that do not touch the eight points. It is destroyed by the tested motions that do.
@@ -115,7 +129,6 @@ that do not touch the eight points. It is destroyed by the tested motions that d
 
 * The parity rule and the search history in PROOF.md (heuristic, not used in the proof), and the programs in `../octagon/search`.
 * The earlier repo note, beyond the consistency remark in section 4.
-* `../octagon/crosscheck.py` was read but not rerun.
 * Not reached: Matschke's survey (bot-check page, not pursued), Springer full texts (login redirect), Grünbaum 1959 and 1972, Klee–Wagon,
   Croft–Falconer–Guy, Makeev's full papers. An answer hidden in one of these cannot be excluded.
 * hexagonmath.org was covered only by a general web search, which returned no page from that site.
