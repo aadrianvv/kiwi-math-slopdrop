@@ -246,6 +246,27 @@
       "object_sha256": "71f66a070dbce6f165e91840b89839b6b7d3c83bb7e1b01a0265efbae103036a",
       "log_sha256": "1c45641013a28322c5fde4ffa8e4c0ef211dabec673a995598a10a709773903b",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.FinBook.both_roundtrips' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.FinBook.weights_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.FinBook.menu_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAxisBuild",
+      "source_sha256": "381b991a882024f1ea9558585695aeae7c8a51c937b6055df37e0d52eec9492a",
+      "object_sha256": "f7a5ccd97ce857e89cba4c83787e61e830ad2cffe218861943089468353b7a9b",
+      "log_sha256": "96f496f7bef3024f78785bdc07b3eac5d0e30166377caf63b378d0de6a966772",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.axisFromRows_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAxisCost",
+      "source_sha256": "3f2d9f2c9941e62e2d0df05761fa5423be8511b505dcdbb5a7c2d33f4dfcaf41",
+      "object_sha256": "55d7b25d1c73d4fd9f4c1abe208a569695b474bbab79f8dbac738d6749a7afc0",
+      "log_sha256": "55d1f151aaa32e7658d98f3c16c60689c2be096084924bd3c807df39f5e67c92",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.axisFacts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fullAxisFee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOrdinalForms",
+      "source_sha256": "37fdba4db49da372f7201bf96c7bdff179347af52552781e030fb2b6a4593052",
+      "object_sha256": "e4e84ecccd5d131cd7dbdff0315bdda1b7eab1147ae67fdb87b53e3e3a490355",
+      "log_sha256": "dde070d61ceedf96a9ac71edfbb96fd5457c6194cdc3ce246f0788a15fb92e15",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.rebase_selector' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.writePanel_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.writePanel_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
