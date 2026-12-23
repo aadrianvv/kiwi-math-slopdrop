@@ -1,7 +1,6 @@
 import KiwiLean.R412.SearchMetadataLawOnDeck
-import KiwiLean.R412.SearchMetadataClaimsOnPage
+import KiwiLean.R412.SearchMetadataCaseLawFinish
 import KiwiLean.R412.SearchMetadataActualReceiptsAll
-import KiwiLean.R412.SearchTapeExpectedLottery
 /-! Close all three page laws for every present positive record and true input bit
 string, even for geometrically false candidates. A winning page is not assumed. -/
 set_option autoImplicit false
@@ -13,10 +12,6 @@ open BitWork ForestMeter PrivateGrid Stretch.Cone.Run
 open scoped Classical
 variable {h n:ℕ} {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E}
     {z:SerialCell h (Fin n)} {s:z.2.key.Script}
-theorem caseLaws_of_receipts (all:AllReceipts H h):CaseLaws H h:=by
-  intro a p sc inst hp word graph
-  have K:=a.pointwise_winner p sc hp word (all a p sc hp word graph)
-  exact a.original_page_claims p sc hp word K
 theorem bare_page_claims (all:AllReceipts H h) (bits:Word) (L:SourceLaws n bits) (len:bits.length=n^2)
     (hn:2≤n)(con:(sourceGraph n bits L).Connected)(v:ActualPage H h n)
     (present:v∈(bareCode H h n bits L len hn con).1)(m:PageMeta H v.1.1 v.1.2.1)(raw:List RawLine)
@@ -28,7 +23,6 @@ theorem bare_page_claims (all:AllReceipts H h) (bits:Word) (L:SourceLaws n bits)
 /-- No external continuation or winning schema in the public conclusion. -/
 theorem all_printed_page_claims (H:Diagram V E) (h:ℕ):OriginalClaims H h:=
   originalClaims_of_cases (caseLaws_of_receipts (suppliedReceipts H h))
-#print axioms caseLaws_of_receipts
 #print axioms bare_page_claims
 #print axioms all_printed_page_claims
 end KiwiLean.R412.Routing.Diagram.Search.StaticMeter

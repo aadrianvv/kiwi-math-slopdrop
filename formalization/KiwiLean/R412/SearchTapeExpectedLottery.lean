@@ -1,5 +1,5 @@
 import KiwiLean.R412.SearchMetadataLotteryTransport
-import KiwiLean.R412.SearchTapeExpectedControl
+import KiwiLean.R412.SearchMetadataSubmittedControl
 import KiwiLean.R412.SearchTapeReachedBasis
 import KiwiLean.R412.SearchMetadataActualReceipt
 /-! Remove raw LP width, LP order and systematic dimensions at the actual
@@ -18,14 +18,13 @@ variable {h k:ℕ} (a:PriceCase h k) {V E:Type} [Fintype V] [Fintype E] {H:Diagr
 set_option quotPrecheck false
 local notation "C" => (a.w.toCode p scr a.o List.mem_finRange)
 local notation "P" => (a.expectedPage H scr p)
+attribute [local irreducible] Fintype.card CodeView PageMeta.tryPositive expectedLottery paidLottery
 theorem pointwise_winner (placed:placementBook H a.z.2.key=some p) (bits:Word)
     (terminal:∀b:CoinField (C).words,a.TerminalReceipt p scr placed bits b) (v:CoinField (P).regs.fairBits):
     offerView a.n ((P).tryPositive a.charge.1 (List.ofFn v) ((P).storedSubmit bits)).1=
       CodeView C (a.resultVertices p scr) (a.resultPieces p) (flatAdj bits) (a.paidLottery p scr placed v):=by
-  have V:=a.trueSignedLines p scr
-  have C₁:=fun u:CoinField (C).words=>a.expected_control p scr placed bits u a.charge.1 V.1
-    a.w.numCols a.rowW (by unfold rowW;omega) V.2 (terminal u)
-  exact a.paidLottery_transport p scr placed bits C₁ v
+  have K:=fun u:CoinField (C).words=>a.submitted_control p scr placed bits u (terminal u)
+  exact a.paidLottery_transport p scr placed bits K v
 /-- No hypothesis about the submitter or the graph bits: instantiate only the literal slots and report. -/
 theorem actual_pointwise_winner (placed:placementBook H a.z.2.key=some p) (bits:Word) (v:CoinField (P).regs.fairBits):
     offerView a.n ((P).tryPositive a.charge.1 (List.ofFn v) ((P).storedSubmit bits)).1=
