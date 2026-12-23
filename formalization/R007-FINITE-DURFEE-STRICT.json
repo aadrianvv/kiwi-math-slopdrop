@@ -1,0 +1,20 @@
+{
+  "claim": "Actual finite graphical-partition/Durfee and fixed-size multiplicity results only. The positive-constant persistence asymptotics are unproved by this packet.",
+  "checker": "lean -j1 -DwarningAsError=true --error=hasSorry",
+  "modules": [
+    {
+      "module": "KiwiLean/R007/Durfee",
+      "source_sha256": "36076bb21dfa3d37fc48787eb2c255527c75db2bc09b5160df8f71fc0f2cf196",
+      "object_sha256": "e6c004fea4ee06f12c5849508cb07822a2d2e513d61371b282074cb93e7351c5",
+      "log_sha256": "9a38865239dfb9070d39909dee82ea2b68c50e00a26c31bb28de95557cf365ec",
+      "audit": "'KiwiLean.R007.diagonal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.below_or_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.side_of_partition_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.strip_mem' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/DurfeeAssembly",
+      "source_sha256": "3c1dd8b6a9930ae8831d28e8e0dbe239d9bb75a1d14dcce12e3107b185f72668",
+      "object_sha256": "0986b4a1218f8f6856246a4721b52852552cba92d5960f61a9f3f9be18b9bc84",
+      "log_sha256": "01f1028cb9e407bb185e626e3a8c29f4e55e0f0ec6d4e0ad12fb11e76541a179",
+      "audit": "'KiwiLean.R007.glue_as_union' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.strip_glue' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.glue_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.side_glue' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
