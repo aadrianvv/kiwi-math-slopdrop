@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "invocation": "lean -j1 -DwarningAsError=true --error=hasSorry",
+  "scope": "Only listed modules; the naming and terminal preservation layer, not a full fixed-host embedding algorithm.",
+  "modules": [
+    {
+      "module": "SearchClockPermutation",
+      "source_sha256": "c6ea7730cc962822583c41762badc9a5412f82bca2570c643110e61b6262301b",
+      "object_sha256": "714654fda4af398555eb7ebdf03ce55f7a288580cae4dc4eade17524bb221b93",
+      "log_sha256": "e3b6d749cbf381ab12ddeb251e35d3fceef19a88a222404a41b175f8b21a4cb4",
+      "receipt": "START=2026-12-23T03:33:14Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\nc6ea7730cc962822583c41762badc9a5412f82bca2570c643110e61b6262301b  KiwiLean/R412/SearchClockPermutation.lean\n'KiwiLean.R412.Bump.Clock.readdress_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Bump.Clock.readdress_passing' depends on axioms: [propext, Classical.choice, Quot.sound]\nEXIT=0\nEND=2026-12-23T03:33:17Z\nc6ea7730cc962822583c41762badc9a5412f82bca2570c643110e61b6262301b  KiwiLean/R412/SearchClockPermutation.lean\n714654fda4af398555eb7ebdf03ce55f7a288580cae4dc4eade17524bb221b93  .lake/build/lib/lean/KiwiLean/R412/SearchClockPermutation.olean\n"
+    },
+    {
+      "module": "SearchSheetPermutation",
+      "source_sha256": "21c17773add978a82f1c88b9e8b8abd97ac9d26d92809dc56d6007d230f3c70e",
+      "object_sha256": "b2213a852d5e9b3461dfdeaef611d730cfe153e519baa6b56b65e288ee7facad",
+      "log_sha256": "97483c7a8b97aa6bf2ba881ba58ee7970afe0391c97ce891c7ec379b5182eb35",
+      "receipt": "START=2026-12-23T03:34:02Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\n21c17773add978a82f1c88b9e8b8abd97ac9d26d92809dc56d6007d230f3c70e  KiwiLean/R412/SearchSheetPermutation.lean\n'KiwiLean.R412.Adaptive.Sheet.move_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Adaptive.Sheet.move_precision' depends on axioms: [propext, Classical.choice, Quot.sound]\nEXIT=0\nEND=2026-12-23T03:34:05Z\n21c17773add978a82f1c88b9e8b8abd97ac9d26d92809dc56d6007d230f3c70e  KiwiLean/R412/SearchSheetPermutation.lean\nb2213a852d5e9b3461dfdeaef611d730cfe153e519baa6b56b65e288ee7facad  .lake/build/lib/lean/KiwiLean/R412/SearchSheetPermutation.olean\n"
+    },
+    {
+      "module": "SearchSheetPermutationAligned",
+      "source_sha256": "62c821d273bf24fdd7d2be3ce5f39866400d8d8ffc3c4d20bcd5ecb01057f3ba",
+      "object_sha256": "0edb046ab5336223a8db8e3953436f1e982dcd6730a3bfaeacf158800870c2c7",
+      "log_sha256": "cb9b51042fc083d3f41277fe7a594663a8c0a4732526c212e873ca95ffb0866f",
+      "receipt": "START=2026-12-23T03:34:48Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\n62c821d273bf24fdd7d2be3ce5f39866400d8d8ffc3c4d20bcd5ecb01057f3ba  KiwiLean/R412/SearchSheetPermutationAligned.lean\n'KiwiLean.R412.Adaptive.Sheet.Aligned.move' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Adaptive.Sheet.Aligned.moved_joint' depends on axioms: [propext, Classical.choice, Quot.sound]\nEXIT=0\nEND=2026-12-23T03:34:51Z\n62c821d273bf24fdd7d2be3ce5f39866400d8d8ffc3c4d20bcd5ecb01057f3ba  KiwiLean/R412/SearchSheetPermutationAligned.lean\n0edb046ab5336223a8db8e3953436f1e982dcd6730a3bfaeacf158800870c2c7  .lake/build/lib/lean/KiwiLean/R412/SearchSheetPermutationAligned.olean\n"
+    },
+    {
+      "module": "SearchCanonicalTrial",
+      "source_sha256": "851827755352a713cb072f25f41088fd19a98aeda71645f136030e03d630c10f",
+      "object_sha256": "611b4460a9bb7481d353f3aeded4cdeea41ff045dc2125818a03c03eaaac7cc2",
+      "log_sha256": "24047257e4670550898e5cd2608a639e1a82d198633c3aebeeb4f2dcedea2919",
+      "receipt": "START=2026-12-23T03:35:29Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\n851827755352a713cb072f25f41088fd19a98aeda71645f136030e03d630c10f  KiwiLean/R412/SearchCanonicalTrial.lean\n'KiwiLean.R412.Routing.Scheme.Trial.ofNumbered' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Scheme.Trial.reflects_ofNumbered' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Scheme.listed_canonical_trial' depends on axioms: [propext, Classical.choice, Quot.sound]\nEXIT=0\nEND=2026-12-23T03:35:33Z\n851827755352a713cb072f25f41088fd19a98aeda71645f136030e03d630c10f  KiwiLean/R412/SearchCanonicalTrial.lean\n611b4460a9bb7481d353f3aeded4cdeea41ff045dc2125818a03c03eaaac7cc2  .lake/build/lib/lean/KiwiLean/R412/SearchCanonicalTrial.olean\n"
+    },
+    {
+      "module": "SearchCanonicalSignals",
+      "source_sha256": "caa6a5e1a4dce399a3a628eef03f5334907c8f4ba24a267c396c48e7197f6563",
+      "object_sha256": "653fdc2ae0f3c83591c25a92e48f57f09842cd5f8b397f4ba3fdb91a4dccf5e2",
+      "log_sha256": "9e11c433a48cb9d077956d5c1ea80d1f0e7987095230380afc738e679bd4f6f5",
+      "receipt": "START=2026-12-23T03:37:07Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\ncaa6a5e1a4dce399a3a628eef03f5334907c8f4ba24a267c396c48e7197f6563  KiwiLean/R412/SearchCanonicalSignals.lean\n'KiwiLean.R412.Routing.Scheme.listed_signals' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Scheme.listed_reads' depends on axioms: [propext, Classical.choice, Quot.sound]\nEXIT=0\nEND=2026-12-23T03:37:15Z\ncaa6a5e1a4dce399a3a628eef03f5334907c8f4ba24a267c396c48e7197f6563  KiwiLean/R412/SearchCanonicalSignals.lean\n653fdc2ae0f3c83591c25a92e48f57f09842cd5f8b397f4ba3fdb91a4dccf5e2  .lake/build/lib/lean/KiwiLean/R412/SearchCanonicalSignals.olean\n"
+    },
+    {
+      "module": "SearchCanonicalReport",
+      "source_sha256": "8ea1fc90206807ab943268df9921e9653b04122a6d4322798aa5ee57869714ea",
+      "object_sha256": "6744e1f599a715009181edf378b37a417af853c9ee8aa93058f16ec639b2da32",
+      "log_sha256": "02789fce33cfa4624b494e0d9fd92ab4c046a7d163ac13a4d5c42ae5032a68ab",
+      "receipt": "START=2026-12-23T03:38:07Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\n8ea1fc90206807ab943268df9921e9653b04122a6d4322798aa5ee57869714ea  KiwiLean/R412/SearchCanonicalReport.lean\n'KiwiLean.R412.Routing.Scheme.listed_canonical_stage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Scheme.listed_generated_report' depends on axioms: [propext, Classical.choice, Quot.sound]\nEXIT=0\nEND=2026-12-23T03:38:20Z\n8ea1fc90206807ab943268df9921e9653b04122a6d4322798aa5ee57869714ea  KiwiLean/R412/SearchCanonicalReport.lean\n6744e1f599a715009181edf378b37a417af853c9ee8aa93058f16ec639b2da32  .lake/build/lib/lean/KiwiLean/R412/SearchCanonicalReport.olean\n"
+    },
+    {
+      "module": "SearchGuardReindex",
+      "source_sha256": "98f24dc83da17ad6692e7a4dd75c0ea5738ef7c672ba835627819cbf3e3c9394",
+      "object_sha256": "b5025da1be6e988fce78bc9ee370f66277f87145fa357d14d8d0c51c33c62041",
+      "log_sha256": "13e7049a628d7dae3fce2ce84940ab75092e24d920fbe28f2e3aa93a91398cc9",
+      "receipt": "START=2026-12-23T03:38:23Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\n98f24dc83da17ad6692e7a4dd75c0ea5738ef7c672ba835627819cbf3e3c9394  KiwiLean/R412/SearchGuardReindex.lean\n'KiwiLean.R412.Perturbation.Exact.Bins.SameGuard.permit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Perturbation.Exact.Bins.SameGuard.crowded_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\nEXIT=0\nEND=2026-12-23T03:38:28Z\n98f24dc83da17ad6692e7a4dd75c0ea5738ef7c672ba835627819cbf3e3c9394  KiwiLean/R412/SearchGuardReindex.lean\nb5025da1be6e988fce78bc9ee370f66277f87145fa357d14d8d0c51c33c62041  .lake/build/lib/lean/KiwiLean/R412/SearchGuardReindex.olean\n"
+    },
+    {
+      "module": "SearchCanonicalScript",
+      "source_sha256": "b1057a87bd347aac4dcb316a4c1a552453686a71e219bd0595227190e88d1580",
+      "object_sha256": "5bb306008db13135e5e31c354677c0f146005162f6de360773607ea86034cde8",
+      "log_sha256": "12fb903ba827f9f05e6cebc32c1cb8f57ab8596b18c524e2bd8949f8d4bfea34",
+      "receipt": "START=2026-12-23T03:41:16Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\nb1057a87bd347aac4dcb316a4c1a552453686a71e219bd0595227190e88d1580  KiwiLean/R412/SearchCanonicalScript.lean\n'KiwiLean.R412.Routing.Scheme.Catalogue.compiled_script_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Perturbation.Exact.Name.SameDisplay.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]\nEXIT=0\nEND=2026-12-23T03:41:22Z\nb1057a87bd347aac4dcb316a4c1a552453686a71e219bd0595227190e88d1580  KiwiLean/R412/SearchCanonicalScript.lean\n5bb306008db13135e5e31c354677c0f146005162f6de360773607ea86034cde8  .lake/build/lib/lean/KiwiLean/R412/SearchCanonicalScript.olean\n"
+    },
+    {
+      "module": "SearchMenuEquivalence",
+      "source_sha256": "8f5697e1d991ca6a15b8e11c7875f33ae79ee628eb0d64f3101fa2952d407bff",
+      "object_sha256": "17de5618855317fbbce8b0ec83d268104456b9e9c97efefb2719e6545a90540f",
+      "log_sha256": "8c752a47ac1c32e7e5433446f6007f2ae6df640569c6950d8fb42ad2d35f1d33",
+      "receipt": "START=2026-12-23T03:41:55Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\n8f5697e1d991ca6a15b8e11c7875f33ae79ee628eb0d64f3101fa2952d407bff  KiwiLean/R412/SearchMenuEquivalence.lean\n'KiwiLean.R412.Perturbation.Exact.Menu.SameTests.bins' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Perturbation.Exact.Menu.SameTests.fails' depends on axioms: [propext, Classical.choice, Quot.sound]\nEXIT=0\nEND=2026-12-23T03:41:59Z\n8f5697e1d991ca6a15b8e11c7875f33ae79ee628eb0d64f3101fa2952d407bff  KiwiLean/R412/SearchMenuEquivalence.lean\n17de5618855317fbbce8b0ec83d268104456b9e9c97efefb2719e6545a90540f  .lake/build/lib/lean/KiwiLean/R412/SearchMenuEquivalence.olean\n"
+    },
+    {
+      "module": "SearchWrittenReport",
+      "source_sha256": "8c2283ef576184f3ded4a2fea3210d62e520ae4caf796f16139eca6a384ba0a4",
+      "object_sha256": "47386587adbd4d59ac55277c0829505a11306ae3aad9bf7b6ccad52b1a49e4fa",
+      "log_sha256": "f9b90c42aa72c735cbe6faf86994be0bc54a77acf5bc24514ed2b45f27920930",
+      "receipt": "START=2026-12-23T03:42:18Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\n8c2283ef576184f3ded4a2fea3210d62e520ae4caf796f16139eca6a384ba0a4  KiwiLean/R412/SearchWrittenReport.lean\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.writtenReport_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.written_report_explained' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nEXIT=0\nEND=2026-12-23T03:42:24Z\n8c2283ef576184f3ded4a2fea3210d62e520ae4caf796f16139eca6a384ba0a4  KiwiLean/R412/SearchWrittenReport.lean\n47386587adbd4d59ac55277c0829505a11306ae3aad9bf7b6ccad52b1a49e4fa  .lake/build/lib/lean/KiwiLean/R412/SearchWrittenReport.olean\n"
+    },
+    {
+      "module": "SearchListedPreflight",
+      "source_sha256": "fa3ec8d078c023b89f71ce5a05fd6561cabe6aebab79e1fb054bc46ad9c22d59",
+      "object_sha256": "8aab6c5fa5091b9fd167b56b33a5bcf3f8d0b680c25b73a28873c026a4bb6474",
+      "log_sha256": "192a29ce46fe3d4dd9f5ed246cbdeafa03b65f287c787d7a89d33c3ba01e0c13",
+      "receipt": "START=2026-12-23T03:43:17Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\nfa3ec8d078c023b89f71ce5a05fd6561cabe6aebab79e1fb054bc46ad9c22d59  KiwiLean/R412/SearchListedPreflight.lean\n'KiwiLean.R412.Routing.Scheme.listed_preflight' depends on axioms: [propext, Classical.choice, Quot.sound]\nEXIT=0\nEND=2026-12-23T03:43:20Z\nfa3ec8d078c023b89f71ce5a05fd6561cabe6aebab79e1fb054bc46ad9c22d59  KiwiLean/R412/SearchListedPreflight.lean\n8aab6c5fa5091b9fd167b56b33a5bcf3f8d0b680c25b73a28873c026a4bb6474  .lake/build/lib/lean/KiwiLean/R412/SearchListedPreflight.olean\n"
+    },
+    {
+      "module": "SearchEmittedScript",
+      "source_sha256": "37d68ddb0bfa4065c9632b00c0fe82157b9687e29760b9ac6fa07cfb1d569b38",
+      "object_sha256": "3033b5e269e4617f42f91f15200be2d70775e6eee3e5f0a558a2d4a645814e17",
+      "log_sha256": "5ab4f3acdd4d4d409b2e9ec0763bc1b5a247172a123af6a4711df18057f45acb",
+      "receipt": "START=2026-12-23T03:43:28Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\n37d68ddb0bfa4065c9632b00c0fe82157b9687e29760b9ac6fa07cfb1d569b38  KiwiLean/R412/SearchEmittedScript.lean\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.emitted_script_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.listed_auxiliary' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nEXIT=0\nEND=2026-12-23T03:43:35Z\n37d68ddb0bfa4065c9632b00c0fe82157b9687e29760b9ac6fa07cfb1d569b38  KiwiLean/R412/SearchEmittedScript.lean\n3033b5e269e4617f42f91f15200be2d70775e6eee3e5f0a558a2d4a645814e17  .lake/build/lib/lean/KiwiLean/R412/SearchEmittedScript.olean\n"
+    },
+    {
+      "module": "GuardShield",
+      "source_sha256": "76d6f3785e9a4de54a0a076d553781030349e4e6cc30c239011e95aa7643b720",
+      "object_sha256": "0896cb2d28aa8fdf2ddf8692fa47ec79fd24d7a1d09ded7240bfa0cb7993e871",
+      "log_sha256": "d487f38d563adc023345a730f902daebfb5e93b37eb5c4eaad1ae212118f8d72",
+      "receipt": "START=2026-12-23T03:43:11Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\n76d6f3785e9a4de54a0a076d553781030349e4e6cc30c239011e95aa7643b720  KiwiLean/R412/GuardShield.lean\n'KiwiLean.R412.Routing.Scheme.Trial.Explains.unshielded' depends on axioms: [propext, Classical.choice, Quot.sound]\nEXIT=0\nEND=2026-12-23T03:43:14Z\n76d6f3785e9a4de54a0a076d553781030349e4e6cc30c239011e95aa7643b720  KiwiLean/R412/GuardShield.lean\n0896cb2d28aa8fdf2ddf8692fa47ec79fd24d7a1d09ded7240bfa0cb7993e871  .lake/build/lib/lean/KiwiLean/R412/GuardShield.olean\n"
+    },
+    {
+      "module": "GuardPermit",
+      "source_sha256": "e0a925990cbd7df4e6c8686144bd5b1f727dd708ec3a3f063128df35a23be376",
+      "object_sha256": "d358e18101ecc54f37943da49a9d9c9f16e23798e8803106fa6101e4dd556002",
+      "log_sha256": "398e15168a1c87f45d6443d98f23d99d2b2cf6933b77ae5ed862a4cb60b20436",
+      "receipt": "START=2026-12-23T03:43:14Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\ne0a925990cbd7df4e6c8686144bd5b1f727dd708ec3a3f063128df35a23be376  KiwiLean/R412/GuardPermit.lean\n'KiwiLean.R412.Routing.Scheme.Catalogue.permit' depends on axioms: [propext, Classical.choice, Quot.sound]\nEXIT=0\nEND=2026-12-23T03:43:17Z\ne0a925990cbd7df4e6c8686144bd5b1f727dd708ec3a3f063128df35a23be376  KiwiLean/R412/GuardPermit.lean\nd358e18101ecc54f37943da49a9d9c9f16e23798e8803106fa6101e4dd556002  .lake/build/lib/lean/KiwiLean/R412/GuardPermit.olean\n"
+    }
+  ]
+}
