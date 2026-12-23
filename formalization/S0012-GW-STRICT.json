@@ -274,6 +274,34 @@
       "object_sha256": "0376a61efeb3d526b861924cd3c55bb985e01d4149dfc8e7388663ae9af1f4cc",
       "log_sha256": "a13d0b602e5db612c9740580fa45108a8390c1cdccfddba1e6a0ac74821cf85e",
       "audit": "'KiwiLean.S0012.ae_strict_pos_of_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/PopulationAbsolute",
+      "source_sha256": "1944cc6b6991dc33f2402ed87778bbed39e610ae1013257327eb6bf03029aab0",
+      "object_sha256": "43d03d7a136dd571cf6e2eeadd36aa084006a1620857067459f4cce2975dc342",
+      "log_sha256": "705a1d3eeb861173b70f51ebe76ab4b161510c15e6b01d2b62d08202e06f9b74",
+      "audit": "'KiwiLean.S0012.absolute_population_budget' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/PopulationMeanL1",
+      "source_sha256": "99daa639f2d5448f870111c0430a6334557e060cae91ac0946ca3e2140fd3d7b",
+      "object_sha256": "838d304fee3d93b5b8c7c738d964e74d3ecc9a910458d0c90d390374a279f6b3",
+      "log_sha256": "4862ccf10bdcf776e4bddb0e67e3213ebd176680804c6bb1631fad736819284c",
+      "audit": "'KiwiLean.S0012.population_limit_of_summable_L1' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/PopulationNonnegative",
+      "source_sha256": "f15ea8991cefd2214a5771e12a75b34782b4e2ff0a1ded94040ad5e840debe93",
+      "object_sha256": "cb16a101d92a5ff86ef3c29b43a0896614d767589c36820eddb6cb35cbf9e6fa",
+      "log_sha256": "dedf3433c4e6294d5ebce1aa3d52681a287055a16e1c8325936c15081a12e013",
+      "audit": "'KiwiLean.S0012.popLimit_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/PopulationL1",
+      "source_sha256": "7d82c22d2b1c21dee5eeb0d0b88818bd889dda3b7a9cbd9ab9f8280a4a11a09c",
+      "object_sha256": "7e8274e4e16dfaeb4c613ce53abfabfd807c4590feaf7e134408d5b46dd10e4d",
+      "log_sha256": "5bbc8020dfd4186db456c21c2a8e9a45bf7c3887b28130b37dc78624458feb1f",
+      "audit": "'KiwiLean.S0012.normalized_limit_positive' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
