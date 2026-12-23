@@ -29,13 +29,16 @@ theorem microscopic_band_le_clipped_moment (p:Icc (0:ℝ) 1) {n s:ℕ} (np:0<n) 
     have fin:clusterVolume ω≠⊤:=ne_top_of_lt (h.1.2.trans_le le_top)
     have hrad:=h.2
     rw [origin_fullPlaneArm_eq_radius sp] at hrad
+    change ¬(s:ℝ≥0∞)≤clusterRadius ω at hrad
     have hs:=originCluster_subset_box_of_radius_le (Nat.cast_nonneg s)
       (show clusterRadius ω≤ENNReal.ofReal (s:ℝ) by simpa only [ENNReal.ofReal_natCast] using (lt_of_not_ge hrad).le)
     have deq:(clusterVolume ω).toNat=(originCluster ω∩latticeBox (s:ℝ)).ncard:=by
       unfold clusterVolume
       rw [Set.inter_eq_left.mpr hs,Set.ncard_def]
     have nlow:n≤(originCluster ω∩latticeBox (s:ℝ)).ncard:=by simpa only [ENat.toNat_natCast,deq] using ENat.toNat_le_toNat low fin
-    exact pow_le_pow_left₀ (Nat.cast_nonneg _) (by unfold truncatedVolume;exact_mod_cast nlow) J
+    change (n:ℝ)^J≤truncatedVolume (s:ℝ) ω^J
+    have lr:(n:ℝ)≤truncatedVolume (s:ℝ) ω:=by unfold truncatedVolume;exact_mod_cast nlow
+    exact pow_le_pow_left₀ (Nat.cast_nonneg _) lr J
   apply (measureReal_mono sub (measure_ne_top _ _)).trans
   apply (le_div_iff₀ (pow_pos (Nat.cast_pos.mpr np) J)).mpr
   rw [mul_comm]
@@ -52,6 +55,7 @@ theorem critical_microscopic_band_power {c:ℝ} (hc:0<c)
        ≤B*b^(volumeExponent*(J:ℝ)-armExponent):=by
   obtain ⟨K,k,Kp,_kp,arms⟩:=critical_box_arms_from_disk_limit hc disk
   let B:=((volumeArmConstant K*(2:ℝ)^armExponent)^(J+1)*(J:ℝ)^(J+1)*72^J)
+  have V0:0≤volumeArmConstant K:=zero_le_one.trans (volumeArmConstant_ge_one K)
   have B0:0≤B:=by dsimp only [B];positivity
   refine ⟨B,B0,?_⟩
   intro b bp n s np sp small

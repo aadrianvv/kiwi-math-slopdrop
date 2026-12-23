@@ -51,13 +51,13 @@ theorem FourReady.scaled_disk_error {p q : Icc (0:ℝ) 1} {r K M D x : ℝ}
     (close:|(q:ℝ)-(critical:ℝ)|≤|(p:ℝ)-(critical:ℝ)|)
     (xlarge:65536≤x) (size:x≤r) :
     |x^armExponent*euclideanArmProb q x-x^armExponent*diskProb x|
-      ≤ |(p:ℝ)-(critical:ℝ)|*(pivotalSumConstant (completeCoeff M D (tripleCoeff M D K))*r^(3/4:ℝ)) := by
+      ≤ |(p:ℝ)-(critical:ℝ)| *(pivotalSumConstant (completeCoeff M D (tripleCoeff M D K))*r^(3/4:ℝ)) := by
   let V:=tripleCoeff M D K
   let B:=pivotalSumConstant (completeCoeff M D V)
   have xp:0<x := by linarith
   have Vk:1≤V:=hK.trans (tripleCoeff_ge hK M D)
   have B0:0≤B:=pivotalSumConstant_nonneg ((zero_le_one.trans Vk).trans (completeCoeff_ge _ _ _))
-  have raw : |euclideanArmProb q x-euclideanArmProb critical x| ≤ |(q:ℝ)-(critical:ℝ)|*(B*x^(3/4-armExponent)) := by
+  have raw : |euclideanArmProb q x-euclideanArmProb critical x| ≤ |(q:ℝ)-(critical:ℝ)| *(B*x^(3/4-armExponent)) := by
     apply euclideanArm_pivotal_bound_abs xp critical q
     intro u hu
     have cl:|(u:ℝ)-(critical:ℝ)|≤|(p:ℝ)-(critical:ℝ)| := (closer ⟨hu.1.le,hu.2.le⟩).trans close
@@ -67,11 +67,11 @@ theorem FourReady.scaled_disk_error {p q : Icc (0:ℝ) 1} {r K M D x : ℝ}
       exact h.point env hK y yp (by linarith only [lim,size,yp]) u cl
     exact (env.armPower Vk lo hi ((h.multi env hK close u hu).mono size) half).pivotal_sum xlarge
   calc
-    _ = |euclideanArmProb q x-euclideanArmProb critical x|*x^armExponent := by
+    _ = |euclideanArmProb q x-euclideanArmProb critical x| *x^armExponent := by
       rw [←mul_sub,abs_mul,abs_of_nonneg (Real.rpow_nonneg xp.le _),criticalArmProb_eq,mul_comm]
-    _ ≤ |(q:ℝ)-(critical:ℝ)|*(B*x^(3/4-armExponent))*x^armExponent :=
+    _ ≤ |(q:ℝ)-(critical:ℝ)| *(B*x^(3/4-armExponent))*x^armExponent :=
       mul_le_mul_of_nonneg_right raw (Real.rpow_nonneg xp.le _)
-    _ = |(q:ℝ)-(critical:ℝ)|*(B*x^(3/4:ℝ)) := by
+    _ = |(q:ℝ)-(critical:ℝ)| *(B*x^(3/4:ℝ)) := by
       rw [mul_assoc,mul_assoc,←Real.rpow_add xp,sub_add_cancel]
     _ ≤ _ := mul_le_mul close (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow xp.le size (by norm_num)) B0)
       (mul_nonneg B0 (Real.rpow_nonneg xp.le _)) (abs_nonneg _)
@@ -83,7 +83,7 @@ theorem near_box_arms_all_integer_scales {c:ℝ} (hc:0<c)
     (lim:Tendsto (fun r:ℝ=>r^armExponent*diskProb r) atTop (𝓝 c)) {M D K:ℝ}
     (env:CriticalEnvelope M D) (hK:1≤K):
     ∃ d k U:ℝ, 2≤d ∧ 0<k ∧ 0<U ∧ ∀ {p:Icc (0:ℝ) 1} {r:ℝ}
-      (ready:FourReady p r K M D), |(p:ℝ)-(critical:ℝ)|*
+      (_ready:FourReady p r K M D), |(p:ℝ)-(critical:ℝ)| *
         (pivotalSumConstant (completeCoeff M D (tripleCoeff M D K))*r^(3/4:ℝ))≤c/4 →
       ∀L:ℕ,0<L→d*(L:ℝ)≤r →
         k*(L:ℝ)^(-armExponent) ≤ (siteLaw p).real {ω | (L:ℝ≥0∞)≤clusterRadius ω} ∧

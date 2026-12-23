@@ -38,13 +38,14 @@ theorem critical_atom_of_tail_amplitude {c cV:ℝ} (hc:0<c)
   have first:∃ X:ℝ,∀ᶠ n:ℕ in atTop,(n:ℝ)^((5/91:ℝ)+1)*|diff 1 t n|≤X:=by
     refine ⟨A,?_⟩
     filter_upwards [hA] with n nn
-    simpa only [d1,abs_neg,diff,Nat.cast_zero,add_zero,add_comm (5/91:ℝ) 1] using nn
+    rw [d1,abs_neg]
+    simpa only [diff,Nat.cast_zero,add_zero,add_comm (5/91:ℝ) 1] using nn
   have second:∃ X:ℝ,0≤X ∧ ∀ᶠ n:ℕ in atTop,(n:ℝ)^((5/91:ℝ)+2)*|diff 2 t n|≤X:=by
     refine ⟨B,hB,?_⟩
     filter_upwards [h] with n nn
     simpa only [d2,abs_neg,Nat.cast_one,show (1+5/91+1:ℝ)=5/91+2 by norm_num] using nn
   have D:=power_tauberian_difference t (by norm_num:(0:ℝ)≤5/91) tail first second
-  simpa only [d1,mul_neg,neg_neg,neg_mul,add_comm (5/91:ℝ) 1,diff,Nat.cast_zero,add_zero,q] using D.neg
+  simpa only [d1,mul_neg,neg_neg,neg_mul,add_comm (5/91:ℝ) 1,q] using D.neg
 /-- In particular, at zero tilt the exact asymptotic for lattice cluster
 numbers and the raw cumulative asymptotic determine one another. A
 two-sided order estimate alone is deliberately not turned into a limit. -/
@@ -55,7 +56,8 @@ theorem critical_mass_limit_iff_tail_limit {c cV:ℝ} (hc:0<c)
   constructor
   · intro h
     have H:=finiteClusterVolumeTail_tendsto_of_scaled_mass critical (by norm_num:(0:ℝ)<5/91) h
-    convert H using 2 <;> ring
+    convert H using 2
+    ring
   · exact critical_atom_of_tail_amplitude hc disk
 
 #print axioms finite_tail_difference_eq_neg_mass

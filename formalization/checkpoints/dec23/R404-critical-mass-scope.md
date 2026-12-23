@@ -19,3 +19,13 @@ The critical tail **order** does not imply a limit or a pointwise lower bound. I
 There is also a shorter disk-normalized literature interface: [Camia (2024), Eq. (1.15), §§2–3](https://arxiv.org/abs/2203.08167) explicitly formulates convergence of the unlabelled area measures using the probability that the *hexagon cluster* of the origin meets the Euclidean unit circle. The [closed-tile disk comparison](../../KiwiLean/R404/Dec23CamiaDiskNormalization.lean) squeezes this probability between center-arm probabilities at radii $R$ and $R-1$. The ratio of the two counting-measure units then converges to the reciprocal of the original R398 prefactor. This is not an identification of the original square and disk conventions.
 
 A paper reference is not a Lean axiom. Full geometric identification with the published ensemble, and the actual near-critical compact, positivity, and far-parameter conclusions, remain separate obligations.
+
+## Exact critical coefficient, separately from existence
+
+[CriticalTailLeading](../../KiwiLean/R404/Dec23CriticalTailLeading.lean) and [PowerTauberian](../../KiwiLean/R404/Dec23PowerTauberian.lean) now have native standard-only receipts. For any proposed real coefficient, the actual finite-tail limit $n^{5/91}T_n\to c_V$ is equivalent to $n^{96/91}q_n\to(5/91)c_V$. The forward implication uses the two actual first-mass lattice estimates and a subsequential floored-grid Taylor argument. No monotonicity of the masses and no continuum density assumption enter. Neither the two-sided tail power nor this equivalence alone asserts existence of the limit.
+
+[SealedMassBand](../../KiwiLean/R404/Dec23SealedMassBand.lean) pays only finite clusters crossing the outer cutoff and verifies finite-box readability. [CamiaDiskNormalization](../../KiwiLean/R404/Dec23CamiaDiskNormalization.lean) verifies the hexagon-disk normalization just described. Both are now native.
+
+### Pending leading-only constructions
+
+The source [LeadingRankedReduction](../../KiwiLean/R404/Dec23LeadingRankedReduction.lean) separates the first-difference compact estimate from ordinary finite-volume **interval** intensities, exterior decay, and the actual positive-record construction. The width squeeze uses intervals of positive limiting relative width, cofinal in two freely chosen edges, not a local-density assumption. The code at [LeadingExterior](../../KiwiLean/R404/Dec23LeadingExterior.lean) derives the arbitrary outside powers by interpolation from the actual finite tail and a first lattice derivative at the characteristic scale. These and the continuum-to-interval inputs are not asserted as checked unless their precise files occur in the accompanying strict receipt manifest. No published continuum theorem is being added as a Lean axiom.

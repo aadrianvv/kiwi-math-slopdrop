@@ -61,14 +61,18 @@ theorem camia_circle_sandwich {R:ℝ} (rp:0<R):
 theorem camia_hex_disk_prefactor {c:ℝ}
     (disk:Tendsto (fun R:ℝ=>R^armExponent*diskProb R) atTop (𝓝 c)):
     Tendsto (fun R:ℝ=>R^armExponent*(siteLaw critical).real (camiaCircleArm R)) atTop (𝓝 c):=by
-  have inf:Tendsto (fun R:ℝ=>R-1) atTop atTop:=tendsto_id.sub_const 1
+  have inf:Tendsto (fun R:ℝ=>R-1) atTop atTop:=by
+    apply Filter.tendsto_atTop.mpr
+    intro b
+    filter_upwards [eventually_ge_atTop (b+1)] with R hR
+    linarith
   have ratio:Tendsto (fun R:ℝ=>R/(R-1)) atTop (𝓝 1):=by
     have H:=(tendsto_inv_atTop_zero.comp inf).const_add 1
     rw [add_zero] at H
     apply H.congr'
     filter_upwards [eventually_gt_atTop (1:ℝ)] with R hR
     change 1+(R-1)⁻¹=R/(R-1)
-    field_simp [(sub_pos.mpr hR).ne']
+    field_simp [(sub_pos.mpr hR).ne']; ring
   have hi:Tendsto (fun R:ℝ=>R^armExponent*diskProb (R-1)) atTop (𝓝 c):=by
     have H:=(ratio.rpow_const (p:=armExponent) (Or.inl one_ne_zero)).mul (disk.comp inf)
     rw [Real.one_rpow,one_mul] at H

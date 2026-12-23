@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23ReferenceInputs
 import KiwiLean.R404.TriangularCardinalityProfiles
 import KiwiLean.R404.TriangularPublishedFiniteTail
 
@@ -11,20 +12,12 @@ open scoped ENNReal Topology
 
 namespace KiwiLean.R404.Triangular
 
-def referenceRadius (p : Set.Icc (0:ℝ) 1) : ℝ := |(p:ℝ)-1/2|^(-(4/3:ℝ))
 def referenceParameter (p : Set.Icc (0:ℝ) 1) : ℝ := if (1/2:ℝ) ≤ p.val then 1 else -1
 
 theorem referenceParameter_cases (p : Set.Icc (0:ℝ) 1) :
     referenceParameter p = 1 ∨ referenceParameter p = -1 := by
   unfold referenceParameter
   split <;> simp
-
-theorem referenceRadius_ge_one (p : Set.Icc (0:ℝ) 1) (hp : (p:ℝ) ≠ 1/2) :
-    1 ≤ referenceRadius p := by
-  have H : 0 < |(p:ℝ)-1/2| := abs_pos.mpr (sub_ne_zero.mpr hp)
-  have J : |(p:ℝ)-1/2| ≤ 1 := abs_le.mpr ⟨by linarith [p.property.1],by linarith [p.property.2]⟩
-  simpa only [referenceRadius,Real.one_rpow] using
-    Real.rpow_le_rpow_of_nonpos H J (by norm_num : -(4/3:ℝ) ≤ 0)
 
 theorem probability_reference_eq (p : Set.Icc (0:ℝ) 1) :
     nearCriticalProbability (referenceParameter p) (referenceRadius p) = p := by
@@ -60,43 +53,6 @@ theorem reference_pow_le_of_outside (p : Set.Icc (0:ℝ) 1) (hp : (p:ℝ) ≠ 1/
   have hz : (n:ℝ)/(referenceRadius p)^volumeExponent < 1 := (div_lt_one (Real.rpow_pos_of_pos hT _)).mpr h
   exact (not_lt_of_ge hn) (Real.rpow_lt_one (div_nonneg (Nat.cast_nonneg _) (Real.rpow_nonneg hT.le _))
     hz (by norm_num [parameterExponent_eq]))
-
-structure FiniteRadiusAt (p : Set.Icc (0:ℝ) 1) (T A B c : ℝ) : Prop where
-  arm : ∀ L : ℕ, 0 < L → (L:ℝ) ≤ T →
-    (siteLaw p).real {ω | (L : ℝ≥0∞) ≤ clusterRadius ω} ≤ A*(L:ℝ)^(-armExponent)
-  outer : ∀ u : ℝ, T ≤ u →
-    (siteLaw p).real (terminalShell clusterRadius u) ≤
-      B*T^(-armExponent)*Real.exp (-(c*(u/T)))
-
-def ReferenceRectangleInputs : Prop :=
-  ∃ A B c : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ 0 < c ∧
-    ∀ p : Set.Icc (0:ℝ) 1, (p:ℝ) ≠ 1/2 →
-      SubcriticalTailInputs p (referenceRadius p) A B c ∨
-      SupercriticalTailInputs p (referenceRadius p) A B c
-
-theorem reference_tails_of_rectangle (h : ReferenceRectangleInputs) :
-    ∃ K C c : ℝ, 0 ≤ K ∧ 0 ≤ C ∧ 0 < c ∧
-     ∀ p : Set.Icc (0:ℝ) 1, (p:ℝ) ≠ 1/2 → FiniteRadiusAt p (referenceRadius p) K C c := by
-  obtain ⟨A,B,c,hA,hB,hc,h⟩ := h
-  let C₀ := subcriticalLargeTailConstant A B c
-  let C₁ := supercriticalLargeTailConstant A B c
-  have hc₀ : 0 ≤ C₀ := (by positivity : 0 ≤ (8:ℝ)^armExponent*Real.exp c).trans (le_max_right _ _)
-  refine ⟨A,max C₀ C₁,c/8,hA,hc₀.trans (le_max_left _ _),by positivity,?_⟩
-  intro p hp
-  have hT := referenceRadius_ge_one p hp
-  rcases h p hp with hSub | hSuper
-  · refine ⟨?_,?_⟩
-    · intro L hL hLT
-      simpa only [origin_fullPlaneArm_eq_radius hL] using hSub.inner_arm L hL hLT
-    · intro u hu
-      exact (subcritical_large_finiteRadius_tail hT hu hA hB hc p hSub).trans
-        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)) (by positivity))
-  · refine ⟨?_,?_⟩
-    · intro L hL hLT
-      simpa only [origin_fullPlaneArm_eq_radius hL] using hSuper.inner_arm L hL hLT
-    · intro u hu
-      exact (supercritical_large_finiteRadius_tail hT hu hA hB hc p hSuper).trans
-        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)) (by positivity))
 
 theorem finiteRadiusAt_dyadic (p : Set.Icc (0:ℝ) 1) {T A B c : ℝ} {N : ℕ}
     (hA : 0 ≤ A) (hc : 0 < c) (hN : (2:ℝ)^N ≤ T) (hT : T < (2:ℝ)^(N+1))

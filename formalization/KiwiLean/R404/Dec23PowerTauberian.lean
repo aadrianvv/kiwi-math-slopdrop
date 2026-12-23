@@ -76,10 +76,11 @@ theorem power_tauberian_difference (u:ℕ→ℝ) {a L:ℝ} (ap:0≤a)
     rw [eq,Real.div_rpow np.le (mp n).le,Real.rpow_neg np.le,Real.rpow_neg (mp n).le]
     simp only [Nat.cast_zero,add_zero,diff]
     field_simp [(Real.rpow_pos_of_pos np a).ne',(Real.rpow_pos_of_pos (mp n) a).ne']
+    rfl
   have tight:∀ᶠ i in atTop,|scaled (M i) (C i) (0+1) (U i) ⌊M i*1⌋₊|≤A:=by
     filter_upwards [(tendsto_add_atTop_nat 1).eventually hA] with i hi
     rw [eq,mul_one,abs_mul,abs_of_nonneg (Real.rpow_nonneg (mp i).le _)]
-    simpa only [M,Nat.floor_natCast,Nat.cast_one] using hi
+    simpa only [M,Nat.floor_natCast,zero_add,Nat.cast_one] using hi
   have curv (y:ℝ) (hy:y∈Metric.ball (1:ℝ) (1/2)):∀ᶠ i in atTop,∀ k,
        min ⌊M i*1⌋₊ ⌊M i*y⌋₊≤k→k<max ⌊M i*1⌋₊ ⌊M i*y⌋₊→
        |scaled (M i) (C i) (0+2) (U i) k|≤(4:ℝ)^(a+2)*B:=by
@@ -92,7 +93,8 @@ theorem power_tauberian_difference (u:ℕ→ℝ) {a L:ℝ} (ap:0≤a)
         (Nat.floor_mono (mul_le_mul_of_nonneg_left (by norm_num:(1:ℝ)/2≤1) (mp i).le))
         (Nat.floor_mono (mul_le_mul_of_nonneg_left yy' (mp i).le))).trans lo
     have ro:(M i)≤4*(k:ℝ):=by
-      have hh:=(Nat.lt_floor_add_one (M i*(1/2:ℝ))).trans_le (add_le_add (by exact_mod_cast fl) le_rfl)
+      have hc:((⌊M i*(1/2:ℝ)⌋₊:ℕ):ℝ)≤(k:ℝ):=by exact_mod_cast fl
+      have hh:=(Nat.lt_floor_add_one (M i*(1/2:ℝ))).trans_le (add_le_add hc (le_refl (1:ℝ)))
       linarith only [hh,hi]
     rw [eq,abs_mul,abs_of_nonneg (Real.rpow_nonneg (mp i).le _)]
     change (M i)^(a+2)*|diff 2 u k|≤_
@@ -102,7 +104,7 @@ theorem power_tauberian_difference (u:ℕ→ℝ) {a L:ℝ} (ap:0≤a)
          _ ≤ _:=mul_le_mul_of_nonneg_left (hK k (cut.trans fl)) (Real.rpow_nonneg (by norm_num) _)
   have out:=floored_slope_of_identified_values (r:=1/2) (by norm_num) (by norm_num) d curB 0 M C U mp mg val tight curv
   apply (tendsto_add_atTop_iff_nat 1).mp
-  simpa only [eq,mul_one,M,Nat.floor_natCast,Nat.cast_one] using out
+  simpa only [eq,mul_one,M,Nat.floor_natCast,zero_add,Nat.cast_one] using out
 
 #print axioms floored_slope_of_identified_values
 #print axioms power_tauberian_difference

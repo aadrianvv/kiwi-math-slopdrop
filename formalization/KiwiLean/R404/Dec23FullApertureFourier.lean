@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23UniformLocalUpperCore
 import KiwiLean.R404.Dec23JointFisherAtScale
 import KiwiLean.R404.Dec23PhysicalVolumeFourier
 import KiwiLean.R404.Dec23PaperToFourBox
@@ -13,11 +14,6 @@ namespace KiwiLean.R404.Triangular
 open RectangleCrossing
 open Real Set Filter MeasureTheory KiwiLean.R398.Arm
 open scoped ENNReal Topology
-
-def UniformLocalUpper (Λ:ℝ) (j:ℕ) (u:ℝ):Prop:=
-  ∃B:ℝ,0≤B ∧ ∀ᶠ R:ℝ in atTop,∀p:Icc (0:ℝ) 1,
-    |(p:ℝ)-(critical:ℝ)|≤Λ*R^(-(3/4:ℝ)) → ∀n:ℕ, ⌊R^volumeExponent*u⌋₊≤n →
-    R^(armExponent+volumeExponent*(1+(j:ℝ)))*|diff j (fullVolumeMass p) n|≤B
 
 theorem uniform_local_upper_of_actual_geometry {Λ a q k U:ℝ} (Λ0:0≤Λ)
     (G:JointFisherGeometry Λ 1 a q k U) (j:ℕ) {u:ℝ} (hu:0<u): UniformLocalUpper Λ j u:=by
