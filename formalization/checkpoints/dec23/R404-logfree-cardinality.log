@@ -1,0 +1,7 @@
+'KiwiLean.R404.Triangular.BoardExposure.square_from_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.log_free_critical_atom_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.moving_critical_atom_amplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
