@@ -23,7 +23,7 @@ theorem MarkInputs.endset {rows : List (I×MarkRecord)} {D : Marking I ℚ} (H :
     obtain ⟨r,hr,rfl⟩:=List.mem_map.mp hp
     have mem : r.1∈D.labels := (H.labels _).mp (List.mem_map.mpr ⟨r,hr,rfl⟩)
     have h:=H.records r hr
-    simp only [List.mem_cons,List.mem_singleton] at u
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at u
     rcases u with e|e
     · exact Or.inl ⟨_,mem,e ▸ h.2.1.symm⟩
     exact Or.inr ⟨_,mem,e ▸ h.2.2.1.symm⟩
@@ -38,7 +38,7 @@ theorem MarkInputs.endset {rows : List (I×MarkRecord)} {D : Marking I ℚ} (H :
 theorem endpoints_prop (l : List MarkRecord) (P : Fraction→Prop) (H : ∀p∈l,P p.lo ∧ P p.hi) :
     ∀z∈(endpoints l).1,P z := by
   intro z hz;rw [(endpoints_spec _).1,List.mem_flatMap] at hz
-  obtain ⟨p,hp,e⟩:=hz;simp only [List.mem_cons,List.mem_singleton] at e
+  obtain ⟨p,hp,e⟩:=hz;simp only [List.mem_cons,List.not_mem_nil,or_false] at e
   exact e.elim (fun h=>h ▸ (H p hp).1) (fun h=>h ▸ (H p hp).2)
 
 theorem betweenQ_read {a b x : Fraction} (av:a.valid) (bv:b.valid) (xv:x.valid) :
@@ -62,7 +62,7 @@ theorem mesh_read {rows : List (I×MarkRecord)} {D : Marking I ℚ} (H : MarkInp
   intro q;change q∈(uniqueQ (b::f)).1.map Fraction.read ↔ _
   rw [U.2,List.map_cons,List.mem_cons,Marking.grid,Finset.mem_insert,Finset.mem_filter,Finset.mem_union,
     Finset.mem_image,Finset.mem_image]
-  apply or_congr_right;intro _
+  apply or_congr_right
   rw [←H.endset,show f=e.filter _ from filterWire_eq ..]
   constructor
   · intro h;obtain ⟨z,zu,rfl⟩:=List.mem_map.mp h;obtain ⟨ze,C⟩:=List.mem_filter.mp zu

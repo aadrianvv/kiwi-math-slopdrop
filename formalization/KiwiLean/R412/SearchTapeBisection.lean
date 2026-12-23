@@ -41,14 +41,23 @@ theorem bisectWord_read (dec : ℚ→Bool) (test : Fraction→Bool×ℕ)
     have V : value a=ExactLP.left dec j+2 := by change value (plus _ _).1=_; rw [plus_value,ih]; rfl
     have H:=ht _ (dyadWord_spec a j).1
     rw [(dyadWord_spec a j).2,V] at H
-    rw [bisectWord,ExactLP.left]
-    change value (if (test (dyadWord a j).1).1 then _ else _).1=_
-    rw [H]
-    split <;> first | simp [value,ih,o] | rw [plus_value]; simp [value,ih,o,word4]
+    let d:=false::o.1;let p:=plus d word4
+    have D:value d=2*(ExactLP.left dec j) := by
+      change 0+2*value (bisectWord test j).1=_;rw [ih,zero_add]
+    have F:value p.1=2*(ExactLP.left dec j)+4 := by
+      change value (plus d word4).1=_;rw [plus_value,D];rfl
+    let c:=dyadWord a j;let z:=test c.1;let t:=plus o.1 word2
+    change value ((if z.1 then (d,o.2+t.2+c.2+z.2+4)
+      else (p.1,o.2+t.2+c.2+z.2+p.2+5)):Word×ℕ).1=
+      (if dec (ExactLP.dyad (ExactLP.left dec j+2) j) then _ else _)
+    change z.1=dec (ExactLP.dyad (ExactLP.left dec j+2) j) at H
+    rw [H];split
+    · exact D
+    exact F
 
 theorem bisectWord_len (test : Fraction→Bool×ℕ) (j : ℕ) : (bisectWord test j).1.length≤2*j+3 := by
   induction j with
-  | zero => decide
+  | zero => change 1≤3;decide
   | succ j ih =>
     let o:=bisectWord test j
     have H:=(plus_size (false::o.1) word4).1
@@ -66,7 +75,7 @@ theorem bisectWord_cost (test : Fraction→Bool×ℕ) (dec : ℚ→Bool)
     (hk : ∀u,CertifiedTape u → Short (J+3) u.read → (test u).2≤K)
     (j : ℕ) (hj : j≤J) : (bisectWord test j).2≤2+j*cutBill J K := by
   induction j with
-  | zero => rfl
+  | zero => simp [bisectWord]
   | succ j ih =>
     let o:=bisectWord test j; let t:=plus o.1 word2; let c:=dyadWord t.1 j
     have hw : o.1.length≤2*j+3 := bisectWord_len test j

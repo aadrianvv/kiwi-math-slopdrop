@@ -20,7 +20,7 @@ theorem growth (p:CellExpr α) {size w k:β→ℕ} (W:Growth size w) (K:Growth s
     have V:Growth size v := (A.1.add B.1).mono (fun i=>by dsimp only [v];omega)
     have J:Growth size (fun i=>cellFee (v i)) := by
       unfold cellFee quotCap cmpCap invBill qUnit
-      repeat' first | assumption | apply Growth.const | apply Growth.add | apply Growth.mul | apply Growth.pow
+      repeat' first | assumption | apply Growth.const | apply Growth.add | apply Growth.mul
     exact ⟨((Growth.const 3).mul V.succ).add (Growth.const 2),((A.2.add B.2).add J).add (Growth.const 4)⟩
 
 theorem pointwise (p:CellExpr α) {n:β→ℕ} (read:β→α→Fraction×ℕ) (val:β→α→ℚ)

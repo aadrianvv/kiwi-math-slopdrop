@@ -20,7 +20,7 @@ theorem nextDim (s : TapeTower X M) (n : ℕ) (H : s.Dim n) (j : ℕ) (r : Split
   · subst v;exact ⟨N,P⟩
   exact H v e
 
-private theorem property_of_fetch {α β : Type} (eq : α→α→Bool×ℕ) (q : β) (P : β→Prop)
+theorem property_of_fetch {α β : Type} (eq : α→α→Bool×ℕ) (q : β) (P : β→Prop)
     (i : α) (l : List (α×β)) (D : P q) (H : ∀u∈l,P u.2) : P (firstCell eq q i l).1 := by
   induction l with
   | nil=>exact D

@@ -68,7 +68,10 @@ theorem uniqueQ_subset (l : List Fraction) : ∀u∈(uniqueQ l).1,u∈l := by
 theorem uniqueQ_length (l : List Fraction) : (uniqueQ l).1.length≤l.length := by
   induction l with
   | nil=>rfl
-  | cons a r ih=>rw [uniqueQ];dsimp only;split <;>simp_all
+  | cons a r ih=>
+    rw [uniqueQ];dsimp only;split
+    · exact ih.trans (Nat.le_succ _)
+    exact Nat.succ_le_succ ih
 
 theorem uniqueQ_reads (l : List Fraction) (O : ∀u∈l,u.valid) :
     ((uniqueQ l).1.map Fraction.read).Nodup ∧ ∀q,q∈(uniqueQ l).1.map Fraction.read ↔ q∈l.map Fraction.read := by

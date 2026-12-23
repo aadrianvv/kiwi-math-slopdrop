@@ -19,8 +19,31 @@ variable {X I E A F Λ L ι V : Type} {Y Z : Type}
   (P : System ι m) (o : List ι) (b : ℕ) (x : X) (aux : Finset X)
   (D : Diagram Y F) (v : Y→X ⊕ Z) (g : Adj V) (f : V→X ⊕ Z)
 
+private def withCount (s:Accepted X E M m l k) (c:ℕ):Accepted X E M m l k :=
+  {s with report:={s.report with charge:=c}}
+
+private theorem locate_count (a:Accepted X E M m l k) (c:ℕ) (port:E→X→Bool) (name:A→Name X E)
+    (x:X) (l:List A):(withCount a c).locate port name x l=a.locate port name x l:=by
+  induction l with
+  | nil=>rfl
+  | cons p l ih=>
+    have h:(withCount a c).candidate port name x p=a.candidate port name x p:=rfl
+    simp only [Accepted.locate,h,ih]
+
+private theorem display_count (a:Accepted X E M m l k) (c:ℕ) (port:E→X→Bool) (name:A→Name X E)
+    (l:List A):(withCount a c).display port name l=a.display port name l:=by
+  unfold Accepted.display; simp only [locate_count];rfl
+
 theorem examine_counter (a : Accepted X E M m l k) (c : ℕ) :
-    J.examine W B D v g f {a with report:={a.report with charge:=c}}=J.examine W B D v g f a := rfl
+    J.examine W B D v g f {a with report:={a.report with charge:=c}}=J.examine W B D v g f a :=by
+  let a' := withCount a c
+  have E:J.orders W B a'=J.orders W B a:=by
+    funext e;unfold orders;change (Lane.ofDisplay ((withCount a c).display _ _ _) _ _ _ _ _ _).greedy _=_
+    rw [display_count];rfl
+  have F:J.result W B a'=J.result W B a:=by unfold result;rw [E]
+  change ((J.result W B a').verify D v g f _).map _=_
+  rw [F]
+  exact congrArg (Option.map (fun q=>(J.result W B a,q))) rfl
 
 def finalAnswer (s : Option (Report X E M m)) (p : Option (Paint X l M)) (σ : Slots X E l M→Fin k) :=
   (W.tryFinal B aux s p σ).map (fun y=>y.bind (J.examine W B D v g f))
@@ -38,7 +61,9 @@ theorem finalAnswer_counter (s : Report X E M m) (p : Option (Paint X l M)) (σ 
       (if W.extras=aux.card ∧ a.permit l M k=true then if a.crowded p σ then none else
         some (some (⟨s,p,σ⟩:Accepted X E M m l k)) else some none).map _
     split
-    · split <;> rfl
+    · split
+      · rfl
+      exact congrArg some (J.examine_counter W B D v g f (⟨s,p,σ⟩:Accepted X E M m l k) c)
     rfl
 
 def afterPaint (hm : 0<M) (s : Option (Report X E M m)) (p : Blocks X l M t) (σ : Slots X E l M→Fin k) :=

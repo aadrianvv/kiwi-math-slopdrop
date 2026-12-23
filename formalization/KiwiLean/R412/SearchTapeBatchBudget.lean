@@ -15,7 +15,7 @@ theorem shareRadius_fee (M w:ℕ) (u:Fraction) (U:u.width≤w) :
     (shareRadius M u).1.width≤shareWidth M w ∧ (shareRadius M u).2≤shareFee M w := by
   let z:=emitSmall (8*M);let s:=invQ (integral z.1)
   have Z:=emitSmall_work (8*M)
-  have W:(integral z.1).width≤8*M+1 := max_le Z.1 (by omega)
+  have W:(integral z.1).width≤8*M+1 := max_le Z.1 (by change 1≤8*M+1;omega)
   have V:=inv_limits (integral z.1) W
   let a:=w+8*M+3
   have K:s.1.width≤a:=V.1.trans (by dsimp only [a];omega)
