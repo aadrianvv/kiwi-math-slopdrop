@@ -14,8 +14,8 @@ def indexBill (W K : ℕ) :=
 
 theorem terminalIndex_work (pos U : Fraction×ℕ) (W K : ℕ) (hW : 6≤W)
     (hp : pos.1.width≤W) (hu : U.1.width≤W) (cp : pos.2≤K) (cu : U.2≤K) :
-    (terminalIndex pos U).1.length≤indexWidth W ∧
-    (terminalIndex pos U).2≤indexBill W K := by
+    (terminalIndex pos U).1.length≤ indexWidth W ∧
+    (terminalIndex pos U).2≤ indexBill W K := by
   let d:=timesPaid (bitsOf 4,1) U
   let i:=invQ d.1
   let p:=mulQ pos.1 i.1
@@ -35,9 +35,10 @@ theorem terminalIndex_work (pos U : Fraction×ℕ) (W K : ℕ) (hW : 6≤W)
   · change (if q.1.minus then [] else q.1.word).length≤_
     split
     · simp
-    · unfold indexWidth;have :=Q.1;omega
+    · have HQ : q.1.word.length≤3*(3*W+2)+3:=Q.1
+      unfold indexWidth;omega
   · change pos.2+d.2+i.2+p.2+q.2+3≤_
-    have IC : i.2≤invBill (3*W+1):=I.2
+    have IC : i.2 ≤ invBill (3*W+1):=I.2
     have PC' : p.2≤qUnit (3*W+2):=PC
     have QC : q.2≤200*(3*(3*W+2)+3)^2:=Q.2
     unfold indexBill;omega
@@ -54,7 +55,7 @@ theorem keyWord_work (top : Word) (index : Fin n→Word×ℕ) (left right : Fin 
   split
   · simp
   · split
-    · constructor <;> omega
+    · dsimp only;constructor <;> omega
     · dsimp only
       obtain ⟨len,fee⟩:=P
       simp only [List.length_cons,List.length_nil,Nat.zero_add] at len fee

@@ -106,7 +106,7 @@ theorem pickFee_mono (a b K : ℕ) (h : a≤b) : Greedy.pickFee a K≤Greedy.pic
   unfold Greedy.pickFee
   have H:=Nat.mul_le_mul_right (2*K+4) (Nat.mul_le_mul h h)
   have J:=Nat.mul_le_mul_left 3 h
-  have Q:=Nat.mul_le_mul (Nat.mul_le_mul_left 5 (Nat.succ_le_succ h)) (Nat.succ_le_succ h)
+  have Q : 5*(a+1)*(a+1)≤5*(b+1)*(b+1):=Nat.mul_le_mul (Nat.mul_le_mul_left 5 (Nat.succ_le_succ h)) (Nat.succ_le_succ h)
   omega
 
 def binStepBill (n P W K D : ℕ) :=
@@ -137,7 +137,7 @@ theorem terminalBinsOrder_work (d : Fin n→Fin n→ℕ×ℕ) (rows : List (Fin 
     constructor
     · change (a.1++p.1).length≤_
       rw [List.length_append,List.length_cons,Nat.succ_mul]
-      have h:=R.1;omega
+      have h : p.1.length≤ws.length*rows.length:=R.1;omega
     · change a.2+p.2+g.2+(a.1.length+1)*(n+1)+3≤_
       have rc : p.2≤1+ws.length*binStepBill n rows.length W K D:=R.2
       have gc : g.2≤groupBill n rows.length W K:=H.2
@@ -145,7 +145,7 @@ theorem terminalBinsOrder_work (d : Fin n→Fin n→ℕ×ℕ) (rows : List (Fin 
       have S : binStepBill n rows.length W K D=groupBill n rows.length W K+(1+rows.length*Greedy.pickFee rows.length D)+(rows.length+1)*(n+1)+3:=rfl
       apply le_trans (b:=1+ws.length*binStepBill n rows.length W K D+(groupBill n rows.length W K+(1+rows.length*Greedy.pickFee rows.length D)+(rows.length+1)*(n+1)+3))
       · omega
-      · rw [←S]
+      · rw [←S];omega
 #print axioms terminalBinsOrder_work
 #print axioms groupPaid_work
 #print axioms terminalGreedy_work

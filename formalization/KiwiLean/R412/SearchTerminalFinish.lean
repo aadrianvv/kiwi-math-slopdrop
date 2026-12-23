@@ -14,28 +14,28 @@ variable {n z t e f y v a b M N m l k : ℕ} {I L : Type} {q : Fin e→ℕ}
 
 def terminalFinish (i : (Fin n⊕Fin z)≃Fin t)
     (xs : List (Fin e)) (piece : Fin e→Fin f) (src dst : Fin f→Fin n⊕Fin z)
-    (closed : Fin e→Bool) (order : Fin e→List (Fin n)×ℕ) (d : Fin n→Fin n→ℕ×ℕ) (N : ℕ)
+    (closed : Fin e→Bool) (order : Fin e→List (Fin n)×ℕ) (d : Fin n→Fin n→ℕ×ℕ) (N limit : ℕ)
     (D : Diagram (Fin y) (Fin f)) (u : Fin y→Fin n⊕Fin z) (g : Adj (Fin v)) (m : Fin v→Fin n⊕Fin z) :
     Option (Frame (Fin n⊕Fin z) (Fin f)×Fraction)×ℕ :=
   let p:=framePathPaid xs piece src dst closed order
   let c:=frameFeePaid xs piece d N
   let Z : Frame (Fin n⊕Fin z) (Fin f):=⟨fun g=>(p g).1,fun g x y=>(c g x y).1⟩
-  let r:=terminalExamine (ordinalPaths i p) (ordinalFees i c) D (i∘u) g (i∘m) N
+  let r:=terminalExamine (ordinalPaths i p) (ordinalFees i c) D (i∘u) g (i∘m) limit
   (r.1.map (fun q=>(Z,q)),r.2+3)
 
 theorem terminalFinish_read (i : (Fin n⊕Fin z)≃Fin t)
     (xs : List (Fin e)) (piece : Fin e→Fin f) (src dst : Fin f→Fin n⊕Fin z)
-    (closed : Fin e→Bool) (order : Fin e→List (Fin n)×ℕ) (d : Fin n→Fin n→ℕ×ℕ) (N : ℕ)
+    (closed : Fin e→Bool) (order : Fin e→List (Fin n)×ℕ) (d : Fin n→Fin n→ℕ×ℕ) (N limit : ℕ)
     (D : Diagram (Fin y) (Fin f)) (u : Fin y→Fin n⊕Fin z) (g : Adj (Fin v)) (m : Fin v→Fin n⊕Fin z) :
-    (terminalFinish i xs piece src dst closed order d N D u g m).1.map
+    (terminalFinish i xs piece src dst closed order d N limit D u g m).1.map
       (fun p=>(p.1,p.2.read))=
       let Z:=Frame.render xs piece src dst closed (fun a b=>(d a b).1) N (fun i=>(order i).1)
-      (Z.verify D u g m N).map (fun q=>(Z,q)) := by
+      (Z.verify D u g m limit).map (fun q=>(Z,q)) := by
   let Z:=Frame.render xs piece src dst closed (fun a b=>(d a b).1) N (fun i=>(order i).1)
   unfold terminalFinish
   dsimp only
   rw [renderedFrame_read xs piece src dst closed order d N]
-  have H:=terminalRenderedExamine_read i xs piece src dst closed order d N D u g m
+  have H:=terminalRenderedExamine_read i xs piece src dst closed order d N limit D u g m
   rw [←H]
   simp [Option.map_map,Function.comp_def]
 
@@ -55,12 +55,12 @@ theorem terminalTryFinish_read (i : (Fin n⊕Fin z)≃Fin t)
     (ho : ∀ i,(order i).1=J.orders W B ⟨s,c,σ⟩ i)
     (hd : ∀ x y,(d x y).1=J.d x y) :
     (terminalTry extras permit crowded
-        (terminalFinish i J.edges J.piece J.src J.dst J.closed order d J.size D u g mt)).1.map
+        (terminalFinish i J.edges J.piece J.src J.dst J.closed order d J.size n D u g mt)).1.map
         (Option.map (fun p=>(p.1,p.2.read))) =
       (W.tryGrid B aux s c σ).map (fun r=>r.bind (J.examine W B D u g mt)) := by
   apply terminalTry_read W B aux s c σ extras permit crowded _ _ _ he hp hc
   rw [terminalFinish_read]
-  simp only [Blueprint.examine,Blueprint.result,ho,hd]
+  simp only [Blueprint.examine,Blueprint.result,ho,hd,Fintype.card_fin]
 
 #print axioms terminalFinish_read
 #print axioms terminalTryFinish_read

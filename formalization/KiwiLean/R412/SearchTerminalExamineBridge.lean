@@ -33,15 +33,15 @@ theorem renderedFrame_read (xs : List (Fin e)) (piece : Fin e→Fin f) (src dst 
   · funext g
     exact framePathPaid_read xs piece src dst internal order (fun x y=>(d x y).1) N g
   · funext g x y
-    exact frameFeePaid_read xs piece src dst internal _ d N g x y
+    exact frameFeePaid_read xs piece src dst internal (fun i=>(order i).1) d N g x y
 
 theorem terminalRenderedExamine_read (a : (Fin n⊕Fin z)≃Fin t)
     (xs : List (Fin e)) (piece : Fin e→Fin f) (src dst : Fin f→Fin n⊕Fin z)
-    (internal : Fin e→Bool) (order : Fin e→List (Fin n)×ℕ) (d : Fin n→Fin n→ℕ×ℕ) (N : ℕ)
+    (internal : Fin e→Bool) (order : Fin e→List (Fin n)×ℕ) (d : Fin n→Fin n→ℕ×ℕ) (N limit : ℕ)
     (D : Diagram (Fin y) (Fin f)) (u : Fin y→Fin n⊕Fin z) (g : Adj (Fin v)) (m : Fin v→Fin n⊕Fin z) :
     (terminalExamine (ordinalPaths a (framePathPaid xs piece src dst internal order))
-      (ordinalFees a (frameFeePaid xs piece d N)) D (a∘u) g (a∘m) N).1.map Fraction.read=
-    (Frame.render xs piece src dst internal (fun a b=>(d a b).1) N (fun i=>(order i).1)).verify D u g m N := by
+      (ordinalFees a (frameFeePaid xs piece d N)) D (a∘u) g (a∘m) limit).1.map Fraction.read=
+    (Frame.render xs piece src dst internal (fun a b=>(d a b).1) N (fun i=>(order i).1)).verify D u g m limit := by
   rw [terminalExamine_read,ordinalFrame_read,renderedFrame_read,Frame.rename_verify]
 
 #print axioms terminalRenderedExamine_read

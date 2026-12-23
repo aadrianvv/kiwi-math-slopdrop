@@ -64,10 +64,10 @@ theorem lane_greedy_by_key (L : Lane (Fin n)) (d : Fin n→Fin n→ℕ) :
   let ks:=(L.rows.toFinset.image L.key).sort
   have H : ks.length=L.count := by simp [ks,Lane.count]
   apply List.ext_get
-  · simp [H]
+  · simp [Lane.count]
   · intro j h₁ h₂
     have hj : j<L.count := by simpa using h₁
-    simp [Lane.group,Lane.slot,hj,ks]
+    simp [Lane.group,Lane.slot,hj]
 
 theorem terminalLane_read (L : Lane (Fin n)) (d : Fin n→Fin n→ℕ×ℕ) (key : Fin n→Word×ℕ)
     (h : ∀ x,value (key x).1=L.key x) :
