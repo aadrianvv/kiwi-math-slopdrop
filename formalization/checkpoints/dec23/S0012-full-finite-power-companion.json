@@ -1,0 +1,720 @@
+{
+  "strict_terminal": "KiwiLean.S0012.finite_power_actual_uniform_dimension_drop",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "compiler": "Lean 4.35.0 -j1 -DwarningAsError=true --error=hasSorry",
+  "scope": "Entire finite-power companion only; heavy-tailed counterexample not yet complete",
+  "closure": [
+    {
+      "module": "KiwiLean.S0012.Tree",
+      "source_sha256": "9495c08d755281fd4ec24dfe53163dad39790967a6774aeb890a8febd0b4ca84",
+      "olean_sha256": "0ea725f75a761249e06ff74d2eee2fbf9b6ea543a8435b64f1895bfff1b4a913",
+      "native_seconds": "3.080"
+    },
+    {
+      "module": "KiwiLean.S0012.GaltonWatson",
+      "source_sha256": "423346c96b22570d15eadf7655379e7f7303763e0c4b86c3eb913fc9120c3600",
+      "olean_sha256": "3cb895edebb2d2a8ff7a97f06f4486f17bd447a32bd60147cb8bbf44380e6aaf",
+      "native_seconds": "4.375"
+    },
+    {
+      "module": "KiwiLean.S0012.BranchingPair",
+      "source_sha256": "162c4784f3dcda139ff8fd666cbfbbb6ec2e1ce7ca75f16da5be6b8868ec7e4e",
+      "olean_sha256": "ae9851c2bdaa04ba101235b40bca70c60ce63553c3f223ee56272909af5d341c",
+      "native_seconds": "2.799"
+    },
+    {
+      "module": "KiwiLean.S0012.Branching",
+      "source_sha256": "f151a27feb0679703ec0e40afcdf077aa5ccfd1082f21988eb0e4292b7750622",
+      "olean_sha256": "57985001712ac2a6dc5ecf0d04a853c002de5f93c47d1e2950b9d9da53d57f80",
+      "native_seconds": "2.702"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineStepLaw",
+      "source_sha256": "96cacd8719e856dd2d3769dfda452cd057ead3409f2d002aad78226543a2cd66",
+      "olean_sha256": "2056b3da224f7cf0b3432cb07a22c5713c34e755308e555e7b6496ccf00bbef0",
+      "native_seconds": "2.950"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineReverseProduct",
+      "source_sha256": "75d2cd61fd14de22cf15057958cd6c7962a8966c71effdae5ba9c02bce96a136",
+      "olean_sha256": "b0f2eec48de2d603502ab180705302e985cd0680e734e39370cd6326e26a9f4d",
+      "native_seconds": "3.338"
+    },
+    {
+      "module": "KiwiLean.S0012.SpinePathProduct",
+      "source_sha256": "c766a50cc59b55d323eb999394d827f0f74de0d895008169041091906d192cd7",
+      "olean_sha256": "1928b92a3ee8095e44ce3d7af074c19a88e0c5c8db792b9a028698e467f990db",
+      "native_seconds": "2.789"
+    },
+    {
+      "module": "KiwiLean.S0012.BoundaryMetric",
+      "source_sha256": "4021349559613328c3163b1662f3f3c2bd97808c7f02b8c6e788f4bda6676929",
+      "olean_sha256": "c4bdecd50db370cec1e25a25df77866c2b6bcb1331a64c18c98fa2998c2ea097",
+      "native_seconds": "3.892"
+    },
+    {
+      "module": "KiwiLean.S0012.DimensionLower",
+      "source_sha256": "8e6e7fb7d8a83687a354751fc005f3bb0f41485b2b0196281fbff144f6675b11",
+      "olean_sha256": "6fba0250e11d7b49b218c2edb2dfe1579c6937c807404719601fb9b7fc5892e5",
+      "native_seconds": "3.394"
+    },
+    {
+      "module": "KiwiLean.S0012.DimensionLocal",
+      "source_sha256": "27f9f63e629873353a3e166971717dd6abec9959c5597c07a251105e7d9da978",
+      "olean_sha256": "dea842853cb5650930826858803bf05595fead3c0d9813f0ba911129e856ea3a",
+      "native_seconds": "3.253"
+    },
+    {
+      "module": "KiwiLean.S0012.DimensionCover",
+      "source_sha256": "7de7ffb049a5ab026b6d3da8d09ec09768c32d8c2fdaa424ac8539a380f3b3d0",
+      "olean_sha256": "dfcaa65c91a4852c7d42d8c2766ddbcd52116435ca172dbe504a0799722b4f78",
+      "native_seconds": "2.729"
+    },
+    {
+      "module": "KiwiLean.S0012.AffinityFinite",
+      "source_sha256": "fe4a7efc418d671763484ec94e58dad93654cec9a8fb7c881944d0a9818fe776",
+      "olean_sha256": "195d2352072c1374b89ed1314ccc8ae9916debbfb8aeef05ddee647ee7176c1d",
+      "native_seconds": "2.825"
+    },
+    {
+      "module": "KiwiLean.S0012.DimensionAffinity",
+      "source_sha256": "d23ad7a8ba46aca8c8caac051a34a310bb15d2f4f7fbd86bfb7854041acc4161",
+      "olean_sha256": "d0cf756e80a2bdc6215b43a2db124d6938e73dae9c9fb2f52f2d58cdc34a3696",
+      "native_seconds": "3.243"
+    },
+    {
+      "module": "KiwiLean.S0012.TreeBoundary",
+      "source_sha256": "8fa16e4987fe032e18ed4e72cf514a1717b50311f12bcef09523f99c430ded7d",
+      "olean_sha256": "77de7b740f91f735e5cdf1ec8cae4bc0958e73d0310f5544ce340f29c1bece38",
+      "native_seconds": "3.391"
+    },
+    {
+      "module": "KiwiLean.S0012.Generation",
+      "source_sha256": "cffd229a9a9e3b0c2c576fc98125b85207c3ce36c8204943d7f9f48b436cf358",
+      "olean_sha256": "6b3c6c879b55d40f9301808d32243bf228f4449377ab0fc42a755bcb8fb94582",
+      "native_seconds": "3.599"
+    },
+    {
+      "module": "KiwiLean.S0012.SpinePathSum",
+      "source_sha256": "d4b040020e1aa20c22d0572d84e87e29ae4c83f644414988d25f244312fe20bd",
+      "olean_sha256": "75adf105d157d52473fde83d671875e1f9587765a42f741cc8d711aa028f9187",
+      "native_seconds": "3.030"
+    },
+    {
+      "module": "KiwiLean.S0012.SpinePathTelescopes",
+      "source_sha256": "09bd310e7eaa418ce8a77bdac138a71a5048d272219e2796dcfc6a18a6834bcd",
+      "olean_sha256": "2f657069d74c37aa3e0a49326d3d14051df19d7ee2b6373e31b07eedb273a78b",
+      "native_seconds": "2.684"
+    },
+    {
+      "module": "KiwiLean.S0012.GenerationMean",
+      "source_sha256": "9f4f634cdf868c8fb46d42f314ea821183456a373a8ee16a06b88fd853781c8c",
+      "olean_sha256": "0f5b43cf1225b8956fb0659ab1ea61dee39fd80e1423fd8015b968970ae7d659",
+      "native_seconds": "3.723"
+    },
+    {
+      "module": "KiwiLean.S0012.GenerationTests",
+      "source_sha256": "eceb38e30d86e8e720e48e718ee2a3dcb5c3c0a265dc46f9d4b41ad9fc611a06",
+      "olean_sha256": "a49f5f81f4b878a930289f55b74c27083f326b3172b7ca824ae5596cf453dd24",
+      "native_seconds": "3.970"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineStationarity",
+      "source_sha256": "e9efdfab817f52bc3f33d80f823d9a895a93a7d6c37b8b2dca4296e58b71c794",
+      "olean_sha256": "d69e8c37071894e6c77d62d857883ca0806f715ab45d48b23a9da5072a9303b2",
+      "native_seconds": "2.763"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineL2Identity",
+      "source_sha256": "1b516e263fce618d614f10b1a89e84e1f4dbfb60f86f5daf1e83e0a5198b2003",
+      "olean_sha256": "3be2c377df7e55400b57ec5a4c4aa8683087864e18b796f6ca9ba50c4b06bc88",
+      "native_seconds": "4.114"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineLinear",
+      "source_sha256": "8d9f9e4d8399cb101171736fac8acf7429bf439561eb2a99584a8798320b4a02",
+      "olean_sha256": "16c1db466f4d366dd5b41ea19ff2842c372762148acb7a14d96aa18a7ad74623",
+      "native_seconds": "2.741"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineBlockPaths",
+      "source_sha256": "fee31be86786e84607dfa45971f55a4dac6eb11bc9037dfaccf00af68fe3f21b",
+      "olean_sha256": "8d93aad6916e02279d5a3536af3eb468910167e9a9c60b8574dfcd9143c36c63",
+      "native_seconds": "3.349"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineChargeBundle",
+      "source_sha256": "afe15889582656f2205363e8fdd8df33b13ea1c981d91293527fbe1677dd6dbb",
+      "olean_sha256": "c0a134864db7cd5c03ca34d639a228428a0b79096510ad9ccb436cb8142e3d35",
+      "native_seconds": "3.846"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineProbabilistic",
+      "source_sha256": "1f9a6eb59dc51ef32358204d48a267b8e7b66af97d93e235ee39424c01bb7e5e",
+      "olean_sha256": "c4e0a64aeead2904ff1869270493a290edaa70740fbd03f9c158fe2e347fbf2c",
+      "native_seconds": "5.968"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineCenteredSample",
+      "source_sha256": "7af509c2d791a4727c8bb1582d6383c067e37a7eb1a18b4e11774c8d3685cc4b",
+      "olean_sha256": "680f79865f06f70f3eb19adb3d8b56dbdab46d5e4e1ebea8c1404f0196901d62",
+      "native_seconds": "3.527"
+    },
+    {
+      "module": "KiwiLean.S0012.FreshSelection",
+      "source_sha256": "787e0bd03e5d8dcc14a59823f4fae00e8e25b9c779b46cd3c93a8548070a1acc",
+      "olean_sha256": "c54686498d50f9a78b2d224fde5aeebafa630757e83b055c4f720e3bf471a6b1",
+      "native_seconds": "2.372"
+    },
+    {
+      "module": "KiwiLean.S0012.GenerationPast",
+      "source_sha256": "a893c036b88db50d51aa5e664b6397e0273895fbfdc0e7709123b3512b3c7966",
+      "olean_sha256": "05f0d200a1aa8e2595cef7d02a7fd4aba23ec12e9d6a252601dfdd9cda067178",
+      "native_seconds": "2.889"
+    },
+    {
+      "module": "KiwiLean.S0012.LevelForestFresh",
+      "source_sha256": "dfd8f614f77f9ad3a9375f289366977a816fe02e46b1d0dff238b69a8a92f6aa",
+      "olean_sha256": "9b2df7eb2012bcc2b58ad89c6d1b049bb4037f5fbb5032a18efdc35fd6ce5f65",
+      "native_seconds": "2.736"
+    },
+    {
+      "module": "KiwiLean.S0012.GenerationForestExpectation",
+      "source_sha256": "ee0a012db49536f5eb32fe4e92b3289c8241e15fa2d004fc97fed0fe087bd66a",
+      "olean_sha256": "9327f2128c36a307ff664cdbbd1f80e4964748cbf37f71050940084fe9a86c69",
+      "native_seconds": "2.771"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineCenteredTransfer",
+      "source_sha256": "681bd29cf91ab61526a973ff66628f61acbec30f7e36f07500e93e2bcee53a2e",
+      "olean_sha256": "95f5b4f7dba7dcfdffa4ff9c02803f111e351105c5ee0e6f00502f6627e6477f",
+      "native_seconds": "2.887"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineChernoffConstant",
+      "source_sha256": "ba552c9bc5d2939a74a057f5e076f8585b80e7a95f36fda03103ce3abb80c982",
+      "olean_sha256": "5081031a0666ac8287f0ee10bed292fb745b0f0045caa3517c13b09023b65cb1",
+      "native_seconds": "3.140"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineIIDCentered",
+      "source_sha256": "9ed8e91978cba88cda1e91d1e67f81340439f4e12b1fc3b88ab6601988b855f9",
+      "olean_sha256": "c4130394e3559a3058921f4f3a831031fdd01dc8bc43b6b916ad811a4f651aa8",
+      "native_seconds": "4.187"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineLaplace",
+      "source_sha256": "14d26af4e0c747a26fccf205ad68e1b985865bd08d8752fd7015912ea7a5f8e6",
+      "olean_sha256": "8ed8393dafd9ab1cd54e5c49c9e2efbb67b511523144637e0f17d806bb9514be",
+      "native_seconds": "3.168"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineContraction",
+      "source_sha256": "cc94e166f6d1b476685ead458437a5fe1db9bb27530b373e17d0c0611613796b",
+      "olean_sha256": "c82c3989bd1e414694c154520acb9309e9df68397da688ef2cfb9ca731fb7917",
+      "native_seconds": "3.177"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineL2Real",
+      "source_sha256": "07f35481b9ab8801447c8df3be9becd5cd045a4a7ac45a0ae7d5ade44e8d956d",
+      "olean_sha256": "04050806b2c4805119a83c80afb2abdd522f69fcd6b2f284e0cf30270ed90208",
+      "native_seconds": "3.364"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineCenteredDecay",
+      "source_sha256": "8a891c63b6dd87fa8a8347164f0c0bf92a17f57bf231b1236387d66073057fbd",
+      "olean_sha256": "6c08f313af1b308f9c2e9cad92c1890b2137d3fadbdbf067412e45bf322c453f",
+      "native_seconds": "3.569"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineCenteredNorm",
+      "source_sha256": "857fdd786648275bf02a7db7605050aacdd5e41cf17c4e269260ebeab9994938",
+      "olean_sha256": "3c7f967e5b87cb84ae4f9d71905ee6b80a166c992aa31dfa32cd74c2d6655491",
+      "native_seconds": "3.165"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineRankOne",
+      "source_sha256": "4a47e33375a8d0900f53b9ce5c8b77e761671616c4c81c06e027eeb2a49c1cde",
+      "olean_sha256": "5db24d39bedb597a503e321772155de24c7613f262d94083dab508ed2fddb46f",
+      "native_seconds": "3.392"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineCutoffNorm",
+      "source_sha256": "77517198d0815cdb54946860afcabd9fe72c0c40b164ddfc8bb357c7409c2a6b",
+      "olean_sha256": "278a7fc6e9bf996a1df76073a0ac18557baaa7d886abeebba8beae2806bf0558",
+      "native_seconds": "3.801"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineCutoffChoiceL2",
+      "source_sha256": "d347c07920f075b299310928f2b5a498cca7de415283905fa213276bae5fe847",
+      "olean_sha256": "0839cb37ee16f4911815b7f756b768deb5af3b45fb36cb21bc08a64e9fafc8c5",
+      "native_seconds": "7.126"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineStrictCutoff",
+      "source_sha256": "2a620bdbccbd5b8515885daabf7071559efc1457f4d1f5c46bd422991c29cca8",
+      "olean_sha256": "ea28ab8d55d05c1f59f608451e4316977551491079115da94fbf719e7753ba79",
+      "native_seconds": "4.862"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineTiltedOperator",
+      "source_sha256": "dce2655892d30e4f97e2cfea83f1402ce117ea8600900ba96b73b50dfb30419e",
+      "olean_sha256": "a63bf946198f7cb3bf894d815a60e798f4cdc51c7f622de98b531690215ccc4b",
+      "native_seconds": "4.120"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineBlockCount",
+      "source_sha256": "693028a6da56481475655b7e1bbf781a5ab9321c575769c5ce60ffd718fe709a",
+      "olean_sha256": "7a128b49d20f5e92b3f76e93045d564460db913c9e392e2709da5d52de80a2ca",
+      "native_seconds": "4.178"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineBlockExtend",
+      "source_sha256": "b6c999bb13ad90e4a252ab1d624c43b9433ab5f7228b7be6c1c68b9b6fc443fd",
+      "olean_sha256": "9022842e0ed70294da297620495bdbd5c01a31df0914084942257ed8523aee90",
+      "native_seconds": "3.430"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineOffsetTilt",
+      "source_sha256": "f0c9728f8a14f0bcd8ee12c2dd56bc8937782177e25cc0b6340096d4b568e2bf",
+      "olean_sha256": "6e90afd3bb069762cdc5accabec4f3f8ae523d913c30d2eea1aa202d256e36a8",
+      "native_seconds": "3.876"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineOffsetMarkov",
+      "source_sha256": "a63d4ffc461e5af4cf7cbe094522c24a0c454ae26a4a9d9ebb566865300c65cb",
+      "olean_sha256": "7ecea4038dc06e0fe2b121837310ff6ffaf0e3e1bd00083b22710b3904997027",
+      "native_seconds": "4.758"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineOffsetRate",
+      "source_sha256": "2cff23cd7a4d13d910706a528c5f9b0783dc30835b21acfc76e8a3e049288cd2",
+      "olean_sha256": "dfe4fd84b9878e24fc408b1b981bb46b94a9a02c6399b03023259adb9e27e4e6",
+      "native_seconds": "4.166"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineARFinite",
+      "source_sha256": "fdd445dd2f1cb53c6f89e7fcd6d99e0097c4147d4b5be10295a74931df7c19cd",
+      "olean_sha256": "54fb42f85da0c984592b1bc0bb8c4f3e564a94baf99ddee42816b52a7d5ba515",
+      "native_seconds": "2.180"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineReverseTrajectory",
+      "source_sha256": "267be8804780f6397a23ef95dd386e5b5e3b774163f04a586cca85ffde1c1296",
+      "olean_sha256": "7a1358b53d005c9bdef557737a5de7ea975056588911aeff842601a5f7e5106c",
+      "native_seconds": "3.524"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineReverseCharge",
+      "source_sha256": "e5f33efeea47cf35df41603c60b96d924d640305e747b696802c917fa3d42afc",
+      "olean_sha256": "14247634a128e83f16b3080ee2cc8ddd5d9026e0520faabf67b8b8e675f93005",
+      "native_seconds": "2.826"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineHighVisit",
+      "source_sha256": "f229618d7e623453da8c11a5804d4e57e0f2081bd1d7fbcfe747af93656cbdac",
+      "olean_sha256": "e8964da328384596f0fe97bb34ed89ccd321bb00a7313dfe945074fbcc1c719b",
+      "native_seconds": "3.474"
+    },
+    {
+      "module": "KiwiLean.S0012.SpinePowerMoments",
+      "source_sha256": "a846fff82fab9b3f726ffd05d0f3aafe0e89dc10e2dbb593e92d95f2e055dc3f",
+      "olean_sha256": "ab481a985308fddf5761f261cbc9b41ad0a5b9a3e4a9e3f97baf73851cd2eec6",
+      "native_seconds": "3.593"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineInnovationLaw",
+      "source_sha256": "5e4f6be8e12f17ce114cca0b81b36bdf51540fbf992837d71b571147d6ab109c",
+      "olean_sha256": "a9250ba7468e53468455bacc14518d41bde8472846573922abac8beb2c0b5312",
+      "native_seconds": "3.893"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineCutoffChoice",
+      "source_sha256": "e33dda99c2e3fed9cb2b87faae00ac2e99783e585a02ef752c508c719501b4e4",
+      "olean_sha256": "7289739126d250698a20dadd58da6ee2c7fe9c9ba5c4a0da0496dbd96d386642",
+      "native_seconds": "2.905"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineHighVisitRate",
+      "source_sha256": "e312957e63757318770e1076fa354e6aa07b2b17b3ed774452633b55d8de1f68",
+      "olean_sha256": "3a04f0817fa1c624f76a9c72103053c1134b8ba7791df35c7000f0b6a68402f5",
+      "native_seconds": "4.283"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineExponentialAE",
+      "source_sha256": "7a8ffb26fa0558bb68a917bee4129ee16c42d39f7b24b35fa3415384ff8919f8",
+      "olean_sha256": "b232f25baf2d2de0f9770ca828e8321af9cb2bd2e4aa7986caabfc433868be64",
+      "native_seconds": "2.893"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineHighVisitMeasurable",
+      "source_sha256": "d4894511fc900d566ca16396a5e7c397619fccb6e8834288ddab39f7fc9b787e",
+      "olean_sha256": "4462ab6c130e432935cd08486856ee8135aafb1cbb7ff464b5947fc3d0506370",
+      "native_seconds": "3.718"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineOffsetMeasurable",
+      "source_sha256": "1541dbac87755876d0685c9ed9f3e29f3a74fd65a9487ef07a9198ef26c873fe",
+      "olean_sha256": "b798ea528dc719106a3546b26cf1891554883cb6c1120f4b5f7fab1639296858",
+      "native_seconds": "4.318"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineResidueCount",
+      "source_sha256": "ed763431298db71167f0edea16efd36e33a2640ea7811c270702169f0dd55c71",
+      "olean_sha256": "90ce77f29345c61f05df6b9e393bfbd4b6f3a5f22c1c5ef074f7d49e81235d21",
+      "native_seconds": "3.899"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineWholeAvoid",
+      "source_sha256": "d0057d4e10f6612077ea69be9ed8d3129ac1500c3bea2f6c83790cdb6e8e8b50",
+      "olean_sha256": "74f565cedfd8fec7784e518c83a57b7172bc03fcf6c147879f15864ef0fbf751",
+      "native_seconds": "3.875"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineWholeRate",
+      "source_sha256": "47114393168c6032fe4446e6486d5e30e3ddff62a38767530856ade5b05efcb2",
+      "olean_sha256": "614cfedde1ffd36a5ed55de34212b1364de1d150cae8f091a203670582d47143",
+      "native_seconds": "5.475"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineHighVisitAE",
+      "source_sha256": "4eac34115f025021f0def566c53f95315e28e7245c5ad1c9136a4073c62ec532",
+      "olean_sha256": "dce816be6a3d1fef6f19ba27438824c5a42bf4f89de0076bc20a08823f7b400d",
+      "native_seconds": "3.861"
+    },
+    {
+      "module": "KiwiLean.S0012.AffinityTV",
+      "source_sha256": "fa57a22bed891ccb56e4b34caa3a9299e804ac98f466fecfd7329b835a9158ff",
+      "olean_sha256": "b4a3878ce00b7d81b6ec37a4f282fd756df7c52839735cd6f31800d02fcdd432",
+      "native_seconds": "3.508"
+    },
+    {
+      "module": "KiwiLean.S0012.FlowProductBundle",
+      "source_sha256": "1c7f6550cfbcc44d39b15d679be70235c4454f6fe65a41f1fdd97a31d8ebf646",
+      "olean_sha256": "11ed23b0089a96bcf1b9b0d89372e917a7c07e720ca5da8a8f1e074b054242be",
+      "native_seconds": "5.031"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineForwardCount",
+      "source_sha256": "f37a05a46b27058a4aab1903e3c4da2895c061869e7fb51dc2dd6ad39375ef65",
+      "olean_sha256": "48e4a0afbb709f200b433806c62f7b5e0d2fa90b31ba3b92beb87adb1df3357d",
+      "native_seconds": "5.329"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineDefectAvoid",
+      "source_sha256": "21675daa9c0ee6d1c038b304b23de9a59b7c75d88bdc6a1937ed03b8871318c2",
+      "olean_sha256": "b9773ff4ffd314fd874ee249600f90544a0a274916352dbada38cfd436b0ef7e",
+      "native_seconds": "4.245"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineActualAvoidance",
+      "source_sha256": "d690aacaa63c5b865f14a09bde40452947d4dc423c366a90f3514e279e45f0be",
+      "olean_sha256": "b25e2314b7a72496a98c950da3cd2d1fbdea4315e5064b2161a9f4d181911a4e",
+      "native_seconds": "6.962"
+    },
+    {
+      "module": "KiwiLean.S0012.PrefixDimension",
+      "source_sha256": "489a564460e48902f46e0c46514e861a60a8841c5bb64390939751ae0313bf24",
+      "olean_sha256": "135f37cd03038bbe57b99bcedfbf6ebe781341bb71b2df4217d526288033cf2c",
+      "native_seconds": "2.789"
+    },
+    {
+      "module": "KiwiLean.S0012.LevelMass",
+      "source_sha256": "054e459684f65f692a727b9c281e866b353dd421e4cd3c856da819ba7a89fb47",
+      "olean_sha256": "e9ead9569bf5ec7b02ab8846f149d238a49ef04ad887793e292bb17eabb31973",
+      "native_seconds": "4.294"
+    },
+    {
+      "module": "KiwiLean.S0012.ConsistentSplitTransfer",
+      "source_sha256": "35b751e166bffb02b58583d2fefa4a0fbd75b3b474da95b42415074349f084b0",
+      "olean_sha256": "88f016df9a107b7c6920ea629ce30b80ed97d680822ca606ab7538874ce3cff3",
+      "native_seconds": "5.257"
+    },
+    {
+      "module": "KiwiLean.S0012.ConeBorel",
+      "source_sha256": "233bb9b58d89eb88c10a755057e42c7c233994e3e7b140bcab9bd135f8355031",
+      "olean_sha256": "a25912115103c9ac9f1eab22695c866e558eee8fd7b15c0e01bb6f9e2248a65e",
+      "native_seconds": "3.679"
+    },
+    {
+      "module": "KiwiLean.S0012.LocalDefectEvent",
+      "source_sha256": "3258aff3ec1f7dc68442137395cd9be3713e7fa001731be09ac47c09bda1d175",
+      "olean_sha256": "89a66a36029525e070089618e390a2c3e0744d686536851911c8aa035558cb09",
+      "native_seconds": "3.344"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineLocalAffinity",
+      "source_sha256": "6d4178797fe58ebc125be285f9b54f9af636afdb4e256ef3018bfb857bee81f2",
+      "olean_sha256": "143266b093c33baea1cc6a26455c1376bb8cbeae73cad7119d4003744e4855e5",
+      "native_seconds": "5.787"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineActualAffinity",
+      "source_sha256": "0c76d05236db6084cfe5efe1326fd30f6e96b870ac58683a2816d32d00004190",
+      "olean_sha256": "aafa0b725a1d46348fb9ffa3bbd3063d26e14ecbcf73554cf06105675d4b891e",
+      "native_seconds": "6.315"
+    },
+    {
+      "module": "KiwiLean.S0012.SmallWForest",
+      "source_sha256": "2e5776451950b2ef6ec9a572f218ae14e86e20997c7c7165713c8e6b48c4bc36",
+      "olean_sha256": "69e040488ea1e1f2fcc19eadff6718617284e655db5e9fb9dfd8d680f7b8cf02",
+      "native_seconds": "3.073"
+    },
+    {
+      "module": "KiwiLean.S0012.SmallWActual",
+      "source_sha256": "d69afc0f2bec9a28380895d79be302133ab1b2fa4f024c8bd8996e96b7799a51",
+      "olean_sha256": "f867ade3aa0f845f548678d33cbbc08f3a81874a1da1d38ae38d10923c748698",
+      "native_seconds": "4.495"
+    },
+    {
+      "module": "KiwiLean.S0012.SmallWDimension",
+      "source_sha256": "f78efbb4f8763e982f8e45d7faa0598e999ba4d2eaf98d931fd733bc523f1963",
+      "olean_sha256": "360fe7f4a848ca91ce98b6f68c2a8dc12ee10f76e54d529777491c3e7d031119",
+      "native_seconds": "5.364"
+    },
+    {
+      "module": "KiwiLean.S0012.SmallWCoverCost",
+      "source_sha256": "3dbce4a826735d2525054bd8f942bce7df1257f8ec37d51b6bc387f289703f4a",
+      "olean_sha256": "b4cc721e9e2c23a48922224fa02a6d23c912d8d7d3f97fd615af377b6a94a7c7",
+      "native_seconds": "5.545"
+    },
+    {
+      "module": "KiwiLean.S0012.DimensionDropEndpoint",
+      "source_sha256": "3a7f4911b6027c7673db3e4c32582af6c2e555a38e291d7182051a494b5aa54a",
+      "olean_sha256": "9a9b4cfd670eadf4b28ea7163d72c4445b5a0d7c8ccd727d7bade39ffb967d53",
+      "native_seconds": "4.639"
+    },
+    {
+      "module": "KiwiLean.S0012.UniversalDropBridge",
+      "source_sha256": "1f9d4df758f6e70575223568a3a4feddcb8cad40de8b17cf5efee9a9e2110194",
+      "olean_sha256": "f887cd744d99b21181342f66ea96ffea0dd955c678e696098e2bd2bffd332ace",
+      "native_seconds": "4.868"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineUniversalAffinity",
+      "source_sha256": "5064727a3d4b6fa0b6b8da91ee49b5110e9da18bd9d4ef9dfec6d756cf3e4a6e",
+      "olean_sha256": "1961136fa262549f98949d507bc23a467047bb2dcdad030c453df1b9a4fb38c9",
+      "native_seconds": "7.227"
+    },
+    {
+      "module": "KiwiLean.S0012.LevelObservable",
+      "source_sha256": "a6c8ebd2ebe2ca4e61d2ea9b46deaa23f17843ddb485c039f76f6498231addb3",
+      "olean_sha256": "4fe72f84f805227fbb56c8de0621c1e9001bd74bb42d8f3c70df8bacbe7ceee6",
+      "native_seconds": "3.737"
+    },
+    {
+      "module": "KiwiLean.S0012.IndependentSquare",
+      "source_sha256": "d0f6562fd9c9e371dc07920b08d01a240695244d804639fcdd234233cfb6864e",
+      "olean_sha256": "0d49d38598e841fa2ef23c30e009142c5afbff04777e4a9a76aad4d1a0542d99",
+      "native_seconds": "3.619"
+    },
+    {
+      "module": "KiwiLean.S0012.GenerationFresh",
+      "source_sha256": "31924d9c80f5af844c9ff44c329aacb1331279dc7adbe2573c89befa5732a986",
+      "olean_sha256": "9967dea87e945732e189790b1b2b215279f10132d7d035e46aaf3be677240302",
+      "native_seconds": "3.104"
+    },
+    {
+      "module": "KiwiLean.S0012.LevelSecondMoment",
+      "source_sha256": "3a34f066f4bdb57d7e9be80d72cbca578b3103e9f305e7a582b330993284be9c",
+      "olean_sha256": "3b1d1c3055dea4d53d03712b4fb3e1c66c7b5cf174e3870cfc9f6362776b5acb",
+      "native_seconds": "3.027"
+    },
+    {
+      "module": "KiwiLean.S0012.TruncMoments",
+      "source_sha256": "f3051c2f4a5cf7e6dd506f90923a3eeb1ab3513710ee7ca19c07e8a9d7c72a3c",
+      "olean_sha256": "3b2669dda9cfbe911afbcdf36bcd1760aad9d45d7956ecc1604c405a74e63ab9",
+      "native_seconds": "3.070"
+    },
+    {
+      "module": "KiwiLean.S0012.PopulationLimit",
+      "source_sha256": "13a5bbb1e70df452ab0e1c3b1e221e50dc8102b929aa964456da4fff89e6a15f",
+      "olean_sha256": "a073f95dbb7d73803c489707be250478051f042dce7710abe0ead9d527d6acdb",
+      "native_seconds": "3.169"
+    },
+    {
+      "module": "KiwiLean.S0012.PopulationMean",
+      "source_sha256": "53bafad7a0cc67a6512829c236e8bd8d5c224e5ede40705de09e167c6a9823a8",
+      "olean_sha256": "10a60c6ab5f05cc55aee7fc6b5d0576285bd0dcc06596263441e1a5046af4e0a",
+      "native_seconds": "3.360"
+    },
+    {
+      "module": "KiwiLean.S0012.InnovationMoments",
+      "source_sha256": "475c8e605f62d743358e17ced3c7710191e711caca921269d56182bfd5d9b5e4",
+      "olean_sha256": "c1fd19adc3ed5ad6ed139a9ed4e1b6cbeefc7720b0d10b7325ad5ce4000d5bbf",
+      "native_seconds": "3.602"
+    },
+    {
+      "module": "KiwiLean.S0012.PopulationAbsolute",
+      "source_sha256": "1944cc6b6991dc33f2402ed87778bbed39e610ae1013257327eb6bf03029aab0",
+      "olean_sha256": "43d03d7a136dd571cf6e2eeadd36aa084006a1620857067459f4cce2975dc342",
+      "native_seconds": "2.417"
+    },
+    {
+      "module": "KiwiLean.S0012.PopulationTelescoping",
+      "source_sha256": "7f613d14d9753b0c49396161842131f78a4addea9d3721a8a532c92044fa04c6",
+      "olean_sha256": "5d8f6c4a57ea83118ed0f25d907a99ceb59d76810a45bc64ac868ca655af691d",
+      "native_seconds": "3.295"
+    },
+    {
+      "module": "KiwiLean.S0012.PopulationGenericSmoothing",
+      "source_sha256": "54b5b3f558d74c23b1966a8b985928db54e2989aff4112196ce2b641e98db358",
+      "olean_sha256": "ba7de533b87ef66531f9cf48246f49da56a107c6f9d91ef1952c305a2cb05872",
+      "native_seconds": "2.755"
+    },
+    {
+      "module": "KiwiLean.S0012.PopulationConvergence",
+      "source_sha256": "a2b512b0df5de6951fa4c6f6a7879f79378aadf10459cc999805eda3cf78a82a",
+      "olean_sha256": "fc9afa10fa9ecc25d14697a65f6294fc12ca4ba8a16237a4243d9d986f59fbfa",
+      "native_seconds": "2.677"
+    },
+    {
+      "module": "KiwiLean.S0012.PositiveSmoothing",
+      "source_sha256": "8b0072fdaa0b3a256d4b479469b22f01632c0e7c3707cfe301447b3251ba2f6b",
+      "olean_sha256": "0376a61efeb3d526b861924cd3c55bb985e01d4149dfc8e7388663ae9af1f4cc",
+      "native_seconds": "3.093"
+    },
+    {
+      "module": "KiwiLean.S0012.PopulationMeanL1",
+      "source_sha256": "99daa639f2d5448f870111c0430a6334557e060cae91ac0946ca3e2140fd3d7b",
+      "olean_sha256": "838d304fee3d93b5b8c7c738d964e74d3ecc9a910458d0c90d390374a279f6b3",
+      "native_seconds": "2.582"
+    },
+    {
+      "module": "KiwiLean.S0012.PopulationNonnegative",
+      "source_sha256": "f15ea8991cefd2214a5771e12a75b34782b4e2ff0a1ded94040ad5e840debe93",
+      "olean_sha256": "cb16a101d92a5ff86ef3c29b43a0896614d767589c36820eddb6cb35cbf9e6fa",
+      "native_seconds": "2.907"
+    },
+    {
+      "module": "KiwiLean.S0012.PopulationL1",
+      "source_sha256": "7d82c22d2b1c21dee5eeb0d0b88818bd889dda3b7a9cbd9ab9f8280a4a11a09c",
+      "olean_sha256": "7e8274e4e16dfaeb4c613ce53abfabfd807c4590feaf7e134408d5b46dd10e4d",
+      "native_seconds": "2.510"
+    },
+    {
+      "module": "KiwiLean.S0012.InnovationJoin",
+      "source_sha256": "143f79112d6314553d38a7565bcdfc2f73e4c833d94d153d9fa6b1dc32bd84fb",
+      "olean_sha256": "d92ad1d36c63ada46cfad2df412fa4b7412dfc4d2aac47098b73a7b61179d3a8",
+      "native_seconds": "4.564"
+    },
+    {
+      "module": "KiwiLean.S0012.PopulationChildren",
+      "source_sha256": "6b4b921d07ffd2a6c477e63ff75603a48dc3e75342a050733c074b6dc94f8c6e",
+      "olean_sha256": "b620020aef4723e48d965e0549c39febc28fe1a085b7b0ddcbfb45a6888bc1c7",
+      "native_seconds": "2.461"
+    },
+    {
+      "module": "KiwiLean.S0012.ChoiceFlow",
+      "source_sha256": "98cdc86d8f0745d7aac28d51ba5347ca915853028689b5d58c5dabf62da92003",
+      "olean_sha256": "270b7fcdb12ed84460a77984462d9a0f0479ce147fc300d31bdc73d68e67d890",
+      "native_seconds": "2.657"
+    },
+    {
+      "module": "KiwiLean.S0012.LimitUniform",
+      "source_sha256": "57462d3cd235eae136f689333cf1b62de2a98816e9636d1d578dac0f7856d1e3",
+      "olean_sha256": "c8965c020f3dfe052499efc331e267e44bed4b8ef3c1fab98f9554c2ebf31d18",
+      "native_seconds": "3.284"
+    },
+    {
+      "module": "KiwiLean.S0012.Offspring",
+      "source_sha256": "1ead4cc2f548d4377a50f2872f1623e8234a038e518eb128da9f783ce46d0fc0",
+      "olean_sha256": "7ff07858f92db65d36c0822dc2c8a903b50759dc5fbfdd5d6df72fbbb44fd150",
+      "native_seconds": "3.122"
+    },
+    {
+      "module": "KiwiLean.S0012.Moments",
+      "source_sha256": "2035396ff4ba1e367d5e621c275f48501164ce5fd43e796be056fa7a57927186",
+      "olean_sha256": "b70442cfda94326510bd00a84c3b6f971b7b469d6c1e59606cab1a8f6bfd4ca8",
+      "native_seconds": "3.808"
+    },
+    {
+      "module": "KiwiLean.S0012.ActualOffspringLaw",
+      "source_sha256": "8cba823c3efdc9321248ddcaf51eddd5b33ee418bf5f1edb78417d365746b4d6",
+      "olean_sha256": "78bdb0672d62d815317502128af770a26d189ae4b503ce7ec1e58dba2b7d6e20",
+      "native_seconds": "3.184"
+    },
+    {
+      "module": "KiwiLean.S0012.NormalizedUniform",
+      "source_sha256": "dd37f9926a972d7cda53a60b6c2eab9768e8b4b0a31686138a6a3a500428f3cc",
+      "olean_sha256": "221800f5e3cc23cc58b79851ae3d73a79938512a82976457709b5a61e552e1e1",
+      "native_seconds": "3.123"
+    },
+    {
+      "module": "KiwiLean.S0012.FlowConsistency",
+      "source_sha256": "a1a85a008e109c018680b0f9b53fc5a75aec041cb43ccfa3453151ab48142e4c",
+      "olean_sha256": "ad6ccc60aa1040c8559696c4bf0e5dbaee1d2f236366847fa4fc0f6c8b3dae62",
+      "native_seconds": "2.869"
+    },
+    {
+      "module": "KiwiLean.S0012.GenerationAE",
+      "source_sha256": "a78276234828be112453c05d857cbef04f06ed04eb949b26c865e982b63db6e4",
+      "olean_sha256": "df2b7254dfd932312836588eedffad6986464b6e1f7c25e5aa22ac691917f07a",
+      "native_seconds": "3.655"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineSemigroup",
+      "source_sha256": "6123ed9e74594bc27e5f61164163481d9faa238ed8593d4e9c316411530700d7",
+      "olean_sha256": "4282977c280dcfecc2eaeb422cb1d7e2bd5e2ae2bc5825e61a476b656566b8d0",
+      "native_seconds": "3.307"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineSmoothingDepth",
+      "source_sha256": "2cecb2e59c1811341f62c4457711cd5d1d46a1b884d802306fb1c74bdcae0c21",
+      "olean_sha256": "2581990d012bc1c4528169c6a14364383f71008e351380cd846f0215b72a6bc5",
+      "native_seconds": "3.510"
+    },
+    {
+      "module": "KiwiLean.S0012.PowerIteration",
+      "source_sha256": "4d8369c9bba3b68684b64e2fdfa95caa9cfde3eeaace0359f06ff2eb05c43d7b",
+      "olean_sha256": "4d331fbe2636ffa2177d1df0327f44ff9ccbc246180b6159295599b90c5b676d",
+      "native_seconds": "2.287"
+    },
+    {
+      "module": "KiwiLean.S0012.PowerCross",
+      "source_sha256": "372eb2c4dfa43d44ac20196012355a6944db8e21fcfb2361c6433453f6706416",
+      "olean_sha256": "9ae3c90ec50e229d431dc66b0c4be16385906503bc0884dccc6049faae6c4824",
+      "native_seconds": "2.832"
+    },
+    {
+      "module": "KiwiLean.S0012.PowerSample",
+      "source_sha256": "6c5405236db8dc040a701f6e5866bcd2d9cfdf05f134b67778cb7fc597d59294",
+      "olean_sha256": "6d46da4c225d2cac41b25fc23ba91c7b8fe5e3243eb3d694b5ebafaae8cd623f",
+      "native_seconds": "3.088"
+    },
+    {
+      "module": "KiwiLean.S0012.PowerForestBudget",
+      "source_sha256": "8071814a2e80562460743227c3ec3c0707234c16cd42f629ba94edf3cd3aef3b",
+      "olean_sha256": "34ed9054a3c6f4ac2e05038b7d170a9a18be255cc1081e14a3ee96715b128654",
+      "native_seconds": "3.584"
+    },
+    {
+      "module": "KiwiLean.S0012.PopulationPowerActual",
+      "source_sha256": "af006e55d0cb4c592fe6da09bbd083b4fb5e0d06de65d184bd829b1f4eb5c747",
+      "olean_sha256": "475830a507e0044741cf70675ee202619a00ed81a7f8ca4188ffbb38519cd6ec",
+      "native_seconds": "3.257"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineUniformAdapter",
+      "source_sha256": "6642a52e39d1434bfd02d9f95c72b8841208f5a2b1073cdbb73038dcfa4b3fcf",
+      "olean_sha256": "c546c00255b55108af23a51cd4be2d65a1e10b95edd28a9bf5c670435441a89d",
+      "native_seconds": "4.051"
+    },
+    {
+      "module": "KiwiLean.S0012.PowerLogSquare",
+      "source_sha256": "32b5a22fceb590f3a11410644f4c16135460ee79ceb80011725e1effca8bd300",
+      "olean_sha256": "6c7799f3b1cdf8a022fb979ef10e9740445654f5456269b3ba531d878b078731",
+      "native_seconds": "3.175"
+    },
+    {
+      "module": "KiwiLean.S0012.SpineUniversalEndpoint",
+      "source_sha256": "fafefdb9098649eab81141e1dcabadaad4b0a596a835e5e8cb8ea9b93d53998e",
+      "olean_sha256": "18ad78bf2ca4950fe201c52eb15340f19ee652ada3fa2f64146716addb20101f",
+      "native_seconds": "4.069"
+    }
+  ]
+}
