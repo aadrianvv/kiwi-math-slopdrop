@@ -40,7 +40,7 @@ theorem many_tag_modulus : ∃q:ℝ,0<q ∧ q≤1 ∧ ∀{ι:Type*} [Fintype ι]
   let a:=((k:ℝ)+1)*armExponent
   let o:=A^(k+1)*(s:ℝ)^(-a)*(1-q)^n
   have q0:0≤1-q:=sub_nonneg.mpr q1
-  have cutoff(w:Icc (0:ℝ) 1)(bw:(w:ℝ)∈Set.uIcc (p:ℝ) (v:ℝ)):
+  have cutoff (w:Icc (0:ℝ) 1)(bw:(w:ℝ)∈Set.uIcc (p:ℝ) (v:ℝ)):
      |(quotientBits (Torus (2*N+1)) w).real (periodicRoot π c u)-(siteLaw w).real (planeRoot c u)|≤o:=by
     have raw:=cut π u z w Finset.univ (fun _=>s) foreign (by omega:20≤t) (le_rfl:N≤N) fit
        (fun j=>(inside j).trans (by change t/8≤t/4;omega)) early (fun j _=>G.far_tag_fibre (diff j) le_rfl) 
@@ -56,7 +56,7 @@ theorem many_tag_modulus : ∃q:ℝ,0<q ∧ q≤1 ∧ ∀{ι:Type*} [Fintype ι]
     push_cast;exact le_of_eq (by ring)
   have sum:=genuine_periodic_pivotal_sum G w foreign diff A1 (cap _ between) le_rfl diam num
   have interpolation:=move.trans_le (mul_le_mul_of_nonneg_left sum (abs_nonneg _))
-  have triangle(a b c d:ℝ):|a-d|≤|b-a|+|b-c|+|c-d|:=by
+  have triangle (a b c d:ℝ):|a-d|≤|b-a|+|b-c|+|c-d|:=by
     rw [abs_sub_comm b a,←Real.dist_eq,←Real.dist_eq,←Real.dist_eq,←Real.dist_eq]
     exact dist_triangle4 a b c d
   let B:=signedTorusBudget k A ((b:ℝ)*(4:ℝ)^n)

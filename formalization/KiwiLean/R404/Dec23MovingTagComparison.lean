@@ -10,8 +10,8 @@ open Set Filter Real Metric MeasureTheory Pivotal ArmMenger
 open scoped ENNReal Classical Topology BigOperators
 
 theorem middle_tilt {x y w c t J:ℝ}(tp:0<t)(wx:w∈Set.uIcc x y)
-    (hx:|x-c|*t≤J)(hy:|y-c|*t≤J):|w-c|*t≤J:=by
-  have side(a:ℝ)(h:|a-c|*t≤J):a∈Set.Icc (c-J/t) (c+J/t):=by
+    (hx:|x-c| * t≤J)(hy:|y-c| * t≤J):|w-c| * t≤J:=by
+  have side (a:ℝ)(h:|a-c| * t≤J):a∈Set.Icc (c-J/t) (c+J/t):=by
     obtain ⟨l,r⟩:=abs_le.mp ((le_div_iff₀ tp).mpr h)
     exact ⟨by linarith only [l],by linarith only [r]⟩
   have m:=Set.uIcc_subset_Icc (side x hx) (side y hy) wx
@@ -21,17 +21,17 @@ theorem true_moving_many_tag_change {β ι:Type*} [Fintype ι] [Nonempty ι]{l:F
     {M D K:ℝ}(env:CriticalEnvelope M D)(K1:1≤K)(uniform:UniformFourBoxWindow 1 K)
     (v:ι→ℝ×ℝ)(inj:Function.Injective v)(z:ι)(foreign:ι→ι)(diff:∀j,j≠foreign j)
     (R:β→ℝ)(p q:β→Icc (0:ℝ) 1)(inf:Tendsto R l atTop){J:ℝ}(J0:0≤J)
-    (endcaps:∀ᶠ n in l,|(p n:ℝ)-(critical:ℝ)|*(R n)^(3/4:ℝ)≤J ∧ |(q n:ℝ)-(critical:ℝ)|*(R n)^(3/4:ℝ)≤J)
-    (near:Tendsto (fun n=>|(q n:ℝ)-p n|*(R n)^(3/4:ℝ)) l (𝓝 0)):
+    (endcaps:∀ᶠ n in l,|(p n:ℝ)-(critical:ℝ)| * (R n)^(3/4:ℝ)≤J ∧ |(q n:ℝ)-(critical:ℝ)| * (R n)^(3/4:ℝ)≤J)
+    (near:Tendsto (fun n=>|(q n:ℝ)-p n| * (R n)^(3/4:ℝ)) l (𝓝 0)):
     Tendsto (fun n=>let u:=fun j=>latticeFloorSite (R n) (v j)
          (R n)^((Fintype.card ι:ℝ)*armExponent) * |(siteLaw (q n)).real (planeRoot (u z) u)-(siteLaw (p n)).real (planeRoot (u z) u)|) l (𝓝 0):=by
   obtain ⟨A,A1,has⟩:=compact_tag_fraction env K1 uniform
   obtain ⟨e,T,ep,e1,localPrices⟩:=has J J0
   obtain ⟨a,ap,ae,b,big,layout⟩:=floor_tag_crops v inj z ep
-  let s(n:β):ℕ:=⌊a*R n⌋₊
-  let u(n:β)(j:ι):Site:=latticeFloorSite (R n) (v j)
-  let d(n:β):ℝ:=|(q n:ℝ)-p n|*(s n:ℝ)^(3/4:ℝ)
-  let E(n:β):= |(siteLaw (q n)).real (planeRoot (u n z) (u n))-(siteLaw (p n)).real (planeRoot (u n z) (u n))|
+  let s (n:β):ℕ:=⌊a*R n⌋₊
+  let u (n:β)(j:ι):Site:=latticeFloorSite (R n) (v j)
+  let d (n:β):ℝ:=|(q n:ℝ)-p n| * (s n:ℝ)^(3/4:ℝ)
+  let E (n:β):= |(siteLaw (q n)).real (planeRoot (u n z) (u n))-(siteLaw (p n)).real (planeRoot (u n z) (u n))|
   let k:=Fintype.card ι-1
   have num:Fintype.card ι=k+1:=by dsimp only [k];have H:=Fintype.card_pos (α:=ι);omega
   let h:=((k:ℝ)+1)*armExponent

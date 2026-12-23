@@ -12,12 +12,12 @@ theorem finite_tag_partition {α ι:Type*}[Fintype ι][Nonempty ι](D:Finset α)
     {F C:ℝ}(far:∀E:Finset α,E⊆D→(∀x∈E,∀j,¬P j x)→(∑x∈E,f x)≤F)
     (inner:∀j:ι,∀E:Finset α,E⊆D→(∀x∈E,P j x)→(∑x∈E,f x)≤C):
     (∑x∈D,f x)≤F+(Fintype.card ι:ℝ)*C:=by
-  let near(x:α):Prop:=∃j,P j x
+  let near (x:α):Prop:=∃j,P j x
   let E:=D.filter near
-  let a(x:α):ι:=if h:near x then Classical.choose h else Classical.ofNonempty
-  have asg(x:α)(h:near x):P (a x) x:=by simp only [a,dif_pos h];exact Classical.choose_spec h
+  let a (x:α):ι:=if h:near x then Classical.choose h else Classical.ofNonempty
+  have asg (x:α)(h:near x):P (a x) x:=by simp only [a,dif_pos h];exact Classical.choose_spec h
   have ff:=far (D.filter fun x=>¬near x) (Finset.filter_subset _ _) (fun x hx j hj=>(Finset.mem_filter.mp hx).2 ⟨j,hj⟩)
-  have each(j:ι):∑x∈E.filter (fun x=>a x=j),f x≤C:=by
+  have each (j:ι):∑x∈E.filter (fun x=>a x=j),f x≤C:=by
     apply inner j _ ((Finset.filter_subset _ _).trans (Finset.filter_subset _ _))
     intro x hx
     obtain ⟨he,hj⟩:=Finset.mem_filter.mp hx
@@ -48,9 +48,9 @@ theorem genuine_periodic_pivotal_sum {ι:Type*}[Fintype ι][Nonempty ι]{N s:ℕ
   have A0:=zero_le_one.trans A1
   have α0:0≤α:=by unfold α closeConstant;positivity
   have β0:0≤β:=by unfold β farConstant;positivity
-  have shape(x:Site):x∈D ↔ x∈boxAround c N:=Set.Finite.mem_toFinset _
+  have shape (x:Site):x∈D ↔ x∈boxAround c N:=Set.Finite.mem_toFinset _
   let : Fintype (boxAround c N):=(finite_boxAround c N).fintype
-  let g(q:Torus (2*N+1)):ℝ:=(quotientBits (Torus (2*N+1)) p).real (togetherFlag (modProjection (2*N+1)) u q)
+  let g (q:Torus (2*N+1)):ℝ:=(quotientBits (Torus (2*N+1)) p).real (togetherFlag (modProjection (2*N+1)) u q)
   have cast:(∑q,g q)=∑x∈D,f x:=by
     calc _=∑x:boxAround c N,g (fundamentalEquiv N c x):=(Equiv.sum_comp (fundamentalEquiv N c) g).symm
          _=_:=(Finset.sum_subtype D shape f).symm

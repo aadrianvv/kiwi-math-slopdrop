@@ -53,8 +53,8 @@ theorem physical_many_tag_holder : ∃γ:ℝ,0<γ ∧ γ<1 ∧ ∃D:ℝ,0<D ∧ 
   let C:=normalizedTorusConst k A b
   have X0:0≤X:=by dsimp only [X];positivity
   have C0:0≤C:=by dsimp only [C,normalizedTorusConst];positivity
-  have bound(n:ℕ):=raw (n:=n) z p v foreign diff bwide scale box apart A1 cap num
-  have moved(n:ℕ): (s:ℝ)^(((k:ℝ)+1)*armExponent)*| (siteLaw v).real (planeRoot (u z) u)-(siteLaw p).real (planeRoot (u z) u)| ≤ X*ρ^n+C*(d*(16:ℝ)^n):=by
+  have bound (n:ℕ):=raw (n:=n) z p v foreign diff bwide scale box apart A1 cap num
+  have moved (n:ℕ): (s:ℝ)^(((k:ℝ)+1)*armExponent)*| (siteLaw v).real (planeRoot (u z) u)-(siteLaw p).real (planeRoot (u z) u)| ≤ X*ρ^n+C*(d*(16:ℝ)^n):=by
     apply (bound n).trans
     apply add_le_add (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (sub_nonneg.mpr q1) (by dsimp [ρ];linarith) n) X0)
     calc d*signedTorusBudget k A ((b:ℝ)*(4:ℝ)^n)≤d*(C*(16:ℝ)^n):=mul_le_mul_of_nonneg_left (budget_grows k A (Nat.cast_nonneg b) n) dn
