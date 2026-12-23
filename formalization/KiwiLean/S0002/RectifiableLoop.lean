@@ -9,8 +9,8 @@ All physical image variations for which antipodes are an isometry are
 preserved exactly, even if the input half-path makes pauses. -/
 namespace KiwiLean.S0002.Arclength
 noncomputable section
-open Real Set MeasureTheory Pullback
-open scoped ENNReal
+open Real Set MeasureTheory _root_.KiwiLean.S0002.Pullback
+open scoped ENNReal NNReal
 variable {E Y : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [PseudoEMetricSpace Y]
 
@@ -58,8 +58,12 @@ theorem rectifiable_loop {a b : ℝ} (hab : a≤b) (f : ℝ→E) (fc : Continuou
   have lip : LipschitzOnWith K h (Icc 0 π) := by
     rw [lipschitzOnWith_iff_dist_le_mul];intro x hx y hy
     have M := z.lip.dist_le_mul (σ x) (ins hx) (σ y) (ins hy)
-    change dist (z.curve (σ x)) (z.curve (σ y))≤(K:ℝ)*dist x y
-    simpa [K,σ,Real.dist_eq,←mul_sub,abs_mul,abs_of_pos kp] using M
+    have kcoe : (K:ℝ)=k := rfl
+    rw [kcoe]
+    change dist (z.curve (σ x)) (z.curve (σ y))≤k*dist x y
+    calc
+      _ ≤ dist (σ x) (σ y) := by simpa only [NNReal.coe_one,one_mul] using M
+      _ = k*dist x y := by rw [Real.dist_eq,Real.dist_eq]; dsimp [σ]; rw [←mul_sub,abs_mul,abs_of_pos kp]
   let w := alternating pi_pos h
   have lip' : LipschitzOnWith K w (Icc 0 (2*π)) := alternating_lip pi_pos h ha lip
   have both (P : E→Y) (ev : ∀x y : E,edist (P (-x)) (P (-y))=edist (P x) (P y)) :
@@ -70,9 +74,10 @@ theorem rectifiable_loop {a b : ℝ} (hab : a≤b) (f : ℝ→E) (fc : Continuou
   have hl : eVariationOn w (Icc 0 (2*π))=ENNReal.ofReal ((K:ℝ)*(2*π-0)) := by
     have V := alternating_variation pi_pos h ha (id : E→E) (fun x y ↦ by simp)
     change eVariationOn w (Icc 0 (2*π))=2*eVariationOn (z.curve∘σ) (Icc 0 π) at V
-    rw [V,eVariationOn.comp_eq_of_monotoneOn _ _ m,im,z.variation,←ENNReal.ofReal_natCast 2,
-      ←ENNReal.ofReal_mul (by norm_num : (0:ℝ)≤2)]
-    congr 1;change 2*L=k*(2*π-0)
+    rw [V,eVariationOn.comp_eq_of_monotoneOn _ _ m,im,z.variation]
+    change (2:ℝ≥0∞)*ENNReal.ofReal L=ENNReal.ofReal (k*(2*π-0))
+    rw [show (2:ℝ≥0∞)=ENNReal.ofReal (2:ℝ) by norm_num,←ENNReal.ofReal_mul (by norm_num : (0:ℝ)≤2)]
+    congr 1
     have T : k*π=L := sπ
     linarith only [T]
   have sp := speed_of_length (by positivity : 0≤2*π) lip' hl
