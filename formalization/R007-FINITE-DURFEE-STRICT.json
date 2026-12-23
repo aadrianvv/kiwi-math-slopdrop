@@ -211,6 +211,55 @@
       "object_sha256": "d93edd015aac5af38d7dcc1dae515c0a3ff68f5f2e0cb094b82c394316a9d422",
       "log_sha256": "e48bdafe37f9a4697d1320e3f6f8a91595d13a59bc87f79edac25b875a7ef728",
       "audit": "'KiwiLean.R007.partition_uniform_arrays' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.comparison_conditional_probability' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/ThresholdShape",
+      "source_sha256": "c982fbeab47eca79347c722e26724152f04888e50308449163ca9ed7d5edecd6",
+      "object_sha256": "e6135b3e0adb846909394376aa3d6df3a27c3e990687efab96a6816fea88a75d",
+      "log_sha256": "8ff2bd0374fd22547d5a73e011246df3566951115fbb54a37d3b9857cf631d1c",
+      "audit": "'KiwiLean.R007.Shelf.side_shape' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Shelf.area_shape' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/ThresholdGraph",
+      "source_sha256": "813918a6fa42b4dc237b5ff2555e22a0cd1d2f9d9284d3d1bf2c4a4977248ab3",
+      "object_sha256": "dcd0c551c154349e5b5842a19b8c06b6749bbf7e4546d0899f56e8abf69dab31",
+      "log_sha256": "36c7fe17666af3d8a4a8f12c51ca981a195d180abcf25ef965252c7fd70acbc0",
+      "audit": "'KiwiLean.R007.Shelf.degree_shape' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/DiagramDegrees",
+      "source_sha256": "a2a0255e653199071f56d9667c254cfc87b4f688e7dd119a3bd662f79c389ed0",
+      "object_sha256": "fb0f9be763f91338e4b59fbefe1a31ebef5fb82a0cbf3c278561c3a6539d59e4",
+      "log_sha256": "38667e3cfd9f682bb8c766eedf637a92ad41d63f8860c7f211a70ef80e8655b2",
+      "audit": "'KiwiLean.R007.total_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.graphic_of_dominating' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/EGNecessary",
+      "source_sha256": "70759b64e98d07809bf690dcedbe74ec4bfd8cbc59b0d2291f8987aa31aa2912",
+      "object_sha256": "83ff7ad2e10014c0c231b3dcbbd93e4320855e57f9bdaa7902bf638659494ab2",
+      "log_sha256": "445938851093a349d20f7337ad1f866b454436308c6f229db1f0ed259a2a310a",
+      "audit": "'KiwiLean.R007.even_cuts_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/EGSufficient",
+      "source_sha256": "bc733e24cb6aeb843fbece0400bf01a265395b712f707e9ffe0e99d5fe6af57f",
+      "object_sha256": "0ed37ad938fa3fb90850aedeb5a0fa73dcd3a692057841bae4e19934f2ac6e31",
+      "log_sha256": "ff6037c584afc6ff021903aa34dfc384e89b5f96d1b71741fc1910c735e506c6",
+      "audit": "'KiwiLean.R007.graph_of_even_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/GraphicalCharacterization",
+      "source_sha256": "4ffb819886fad239bbcb7b22c9718fecd54c130563be7306d87892c7955084a4",
+      "object_sha256": "6f64be3d0652eb6a4c8aa580e9c1574721d796603b1cd0b40ce3b1e70af01673",
+      "log_sha256": "69844476419d5d1d384ec6c226d75c3f35628c6e78b7bd9368e1bebf7bfc4d00",
+      "audit": "'KiwiLean.R007.graphical_iff_even_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.graphical_code_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/NormalizedEndpoints",
+      "source_sha256": "1e77d9922155c5728368e5711b8e877d38b7dcb8d470f43238d8e30da83ec9bd",
+      "object_sha256": "7d2b4c52efff7b7295f33ad1f46a54e4125219158a1f3a50dd0d58d9b9579a51",
+      "log_sha256": "9dc605056c8cb600de49fdad79eef237210ccbce5cd454086a8e6a586b3b7a31",
+      "audit": "'KiwiLean.R007.graphical_conditional_probability' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.conjugate_conditional_probability' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.comparison_conditional_probability' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
