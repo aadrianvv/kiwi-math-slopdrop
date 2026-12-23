@@ -131,7 +131,14 @@ So a discrepancy of 10⁻⁷ would have been no evidence at all. The pair is abo
 * superellipsoid-type barrels gave no crossing for a ≤ 20 or 24;
 * the first pairs (a=20) either were not convex or stalled at 10⁻⁷–10⁻⁶ from an ill-scaled solver. The body was then changed to a smoother one with a=10. The table above is the final configuration only.
 
-REPAIRCHECK
+**The repair segments** (`repair_check.py`, output `repair_check.txt`; n=4). At a=12 the sampled profiles at σ=¼, ½, ¾ are strictly concave (min −a²r_zz between 0.63 and 0.96) and stay inside the ball of radius a away from the poles.
+At a=16 the full mode-4 sign on the segment to θ=−1 is constant, and on the segment to θ=+1 it is + for σ ≤ ¼ and − for all sampled σ from ½ to 1. So mode 4 has the same sign near σ=1 as at σ=1, as the repair needs. The mode-4 change occurs inside the
+θ=+1 segment, as it must, since the ellipsoid sits close to the crossing on the θ-path; the repair uses only the part near σ=1.
+
+**Other modes really do change sign.** For n=4, a=16 the full mode-6 sign at θ = −1, 0, 1 is −, +, + (stable for 32, 38, 44 functions; not converged at 22 and 26, so the mode-6 entries of `repair_check.txt`, made with 26, should be ignored).
+Mode 2 is + at all three, mode 4 is +, +, −. So the induction of Prop. 3.3, which tolerates sign changes in other modes, is needed in practice and not only in principle.
+
+**First referee's compact body in R³** (`first_ref_crossing.py`): for q+q″ ∝ 0.02+sin²⁸ω my operator changes sign between a=1.600 and 1.605, consistent with the claimed a = 1.60323.
 
 ## 6. Source, status, novelty
 
@@ -154,4 +161,10 @@ A human specialist in Radon-type transforms should still read Lemma 2.2 and Prop
 
 ## 8. Comparison with the earlier referees
 
-(to be written after reading them)
+Read only after Sections 1–7 were written; afterwards I added the two last items of Section 5 and this section.
+
+* **No disagreement on any verdict**, for either file. I found no error that they missed. The false analyticity claim was theirs to find; I confirm both the error and the repair. My additions to the repair are only wording (M for the concatenated path; mode 4 is the only mode that must be invertible at the joints).
+* First R³ referee: rederived the same steps. Their numerical pair is congruent (a 45° turn) and so supports Theorem 1 only. **The pair here is non-congruent and supports Theorem 2 in R³**, which had no numerical test. Their crossing at a ≈ 1.603 is reproduced by my code to the resolution stated.
+* First Rⁿ referee: crossing at a=12 for the author's bump and a numerical pair in R⁴. My sign changes use a different profile and include n = 5 and 6 with the full operator, which they had not done. I did not rerun their pair.
+* They note that the Zenodo record 24913750 has been removed; I read its abstract through OpenAlex only.
+* Independence is limited: all referees and authors are AI systems, use the same textbook theorems, and may share blind spots. Two agreeing AI reports do not replace a human expert.

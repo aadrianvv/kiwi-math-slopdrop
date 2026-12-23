@@ -3,6 +3,7 @@
 An orbit system (E_2..E_L) of a supergroup is a family of equivalence relations on G0-orbits of tuples of DISTINCT points that is
 invariant under coordinate permutations, compatible with restriction, and has the extension property (1.1 of PROOF.md).
 We enumerate with SAT all E_2,..,E_L with these properties and print the number of different (E_2..E_j) that survive.
+Usage: count_reducts.py L [substring of the case name]   (needs python-sat; L=4 takes minutes)
 This is an upper bound for the number of different j-ary orbit systems of closed supergroups."""
 import itertools, sys
 from pysat.solvers import Cadical153, Minisat22
@@ -18,7 +19,9 @@ def orbits(points,canon,L):
                 c=canon(b+(p,)); seen.setdefault(c,c)
         O.append(list(seen))
     return O
-def solve(name,points,canon,L,limit=5000):
+def solve(name,points,canon,L,limit=None):
+    if len(sys.argv)>2 and sys.argv[2] not in name: return
+    limit=limit or (5000 if L<=3 else 300)          # a printed value equal to the limit means "at least"
     O=orbits(points,canon,L); ind=[{o:i for i,o in enumerate(x)} for x in O]
     cnt=itertools.count(1); var={}
     def v(k,i,j):

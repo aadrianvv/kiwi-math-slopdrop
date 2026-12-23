@@ -379,3 +379,26 @@ claim. Its remarks, which are part of this document:
   polytopes: Yaskin; near the ball). No earlier solution was found on the web, arXiv, Zenodo or hexagonmath.org; Gardner's
   2026 update says the problem "in all its versions, is still open". Not checked: Gardner's book itself, the original
   texts of the cited operator-theoretic results, MathSciNet and zbMATH.
+
+## Remarks added after the second review
+
+A second independent AI referee, working slowly and without reading the first report until its own verdict was written,
+found **no gap** ([report](../gardner-review2/REPORT.md)): Theorem 1 (equal section perimeters, K₊ ≠ K₋) and Theorem 2
+(a non-congruent pair) in ℝ³ are correct. This is not human peer review; all referees so far are AI systems and may
+share blind spots. A specialist in Radon-type transforms should read Lemma 2.2 and Proposition 2.3.
+
+1. **No loss of derivatives:** one integration by parts on the circle recovers the derivative.
+2. **Mode 0.** The mode-0 equation is of Abel–Volterra type and always invertible, so the perturbation f is never
+   rotation invariant. This is why there is no conflict with the uniqueness theorem of Howard, Nazarov, Ryabogin and
+   Zvavitch for bodies of revolution; the remark was missing from the text.
+3. **The sign change is an analytic limit** (12θ − 6), not a computation. Independent 60-digit evaluation at a = 160
+   gives normalised values −1.680, −0.013, 1.649 at θ = 0, ½, 1; the full mode-4 operator at a = 40, without the 2×2
+   reduction, changes sign between θ = 0.60 and 0.64, where the reduced determinant vanishes near 0.62.
+4. **An explicit non-congruent convex pair** (aspect ratio about 10; `../gardner-review2/pair_n40_J4.npz`, checked by
+   `verify3.py`, rerun by the coordinating session): the gauges differ by up to 2.0·10⁻³; over 600 random planes the
+   perimeters agree to 3·10⁻¹¹; the discrepancy fell from 4·10⁻⁷ to 3·10⁻¹¹ under refinement; the volumes differ by
+   7.05·10⁻⁶. With θ held at wrong values the best linearised discrepancy is still 6·10⁻⁸ to 9·10⁻⁷, so agreement at
+   the level 10⁻⁷ alone would prove nothing. This is numerical evidence, not a certificate.
+5. **Sources.** Gardner's update 3.0 (14 September 2026, p. 12) and Rusu's thesis are quoted correctly. No earlier
+   solution was found. Nearest item: Zenodo 24913750, on *maximal* section perimeters of non-symmetric bodies, a
+   different problem (abstract only; the record is reported to have been removed since).

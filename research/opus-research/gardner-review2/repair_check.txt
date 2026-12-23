@@ -7,3 +7,5 @@ Seg consistency: sigma=0 vs K0 ['3.3e-16', '3.5e-17', '1.6e-17']  sigma=1 vs K_t
   th -1 sigma 0.5 min(-a^2 r_zz)=0.750 max |x| below the poles 11.870947 <12
   th -1 sigma 0.75 min(-a^2 r_zz)=0.625 max |x| below the poles 11.870947 <12
 signs along the repaired path, n=4, a=16; modes 2,4,6 (segment sigma: 0=ellipsoid,1=K_theta)
+ th -1 [(0, [1, 1, -1]), (0.25, [1, 1, -1]), (0.5, [1, 1, -1]), (0.8, [1, 1, -1]), (0.9, [1, 1, -1]), (1, [1, 1, -1])]
+ th 1 [(0, [1, 1, -1]), (0.25, [1, 1, -1]), (0.5, [1, -1, 1]), (0.8, [1, -1, 1]), (0.9, [1, -1, 1]), (1, [1, -1, 1])]

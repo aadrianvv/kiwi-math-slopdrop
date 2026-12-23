@@ -404,7 +404,7 @@ All o(·) are uniform in θ∈[−1,1]. Therefore
 As G₂≠0, for a large D_θ has the sign of −θG₂ for ½≤|θ|≤1. ∎
 
 **Proof of Theorem 1.** In a fixed even mode m the operators DF(ρ)[ρ·] for the ellipsoids K_{0,a}, a∈[1,∞), have weights depending real-analytically on a, so by Lemma 2.1 they form a norm-analytic family of Fredholm operators of index 0. At a=1 the operator is a positive multiple of R, invertible. So the exceptional a are discrete for each m, and for all a outside a countable
-set the ellipsoid operator is invertible in all even modes. Fix such an a≥a₀. The weights b_θ of K_θ=K_{θ,a} depend real-analytically on θ in a neighbourhood of [−1,1]. As in the proof of Proposition 3.3 there is M such that the blocks m>M are invertible for all θ∈[−1,1]; for each even m≤M the block is invertible at θ=0, so for all but finitely many θ∈[−1,1].
+set the ellipsoid operator is invertible in all even modes. Fix such an a≥a₀. The weights b_θ of K_θ=K_{θ,a} depend real-analytically on θ in a neighbourhood of [−1,1]. **[This sentence is false as written; the choice of the end points is repaired in "Remarks added after the review" below, and the repair is to be read as part of this proof.]** As in the proof of Proposition 3.3 there is M such that the blocks m>M are invertible for all θ∈[−1,1]; for each even m≤M the block is invertible at θ=0, so for all but finitely many θ∈[−1,1].
 Choose θ₊∈[½,1], θ₋∈[−1,−½] at which all even modes are invertible. By Propositions 4.2 and 7.1 the parity of mode 4 on [θ₋,θ₊] is sign(D_{θ₋}D_{θ₊})=−1. Proposition 3.3 gives Theorem 1. ∎
 
 ## 8. Non-congruent pairs (Theorem 2)
@@ -471,7 +471,7 @@ only on K±∩ν^⊥, so (V0) does not give equality. (We do not prove that equa
  | 8 | −4.012e−6 | −4.3e−8 | 3.932e−6 | 3.957e−6 |
 
  The values at a=20, 40 converge accordingly (a²D₀ decreases like a^{−2}).
-* No pair of bodies was computed. No independent referee has read this file.
+* No pair of bodies was computed for n ≥ 4 by the author. (Outdated since the reviews: two independent AI referees have read this file, see the remarks at the end.)
 
 Run: `python check_sign.py` (a few minutes; numpy).
 
@@ -526,3 +526,25 @@ k = n−1 of the generalisation**, for every n ≥ 4.
 - No earlier or competing solution was found (web, arXiv, Zenodo, hexagonmath.org, Crossref, OpenAlex, zbMATH).
   Not checked: Gardner's book, the Howard–Nazarov–Ryabogin–Zvavitch preprint, MathSciNet, the original texts of the
   cited operator-theory and transformation-group theorems, the heuristic remarks in 9.2–9.4.
+
+## Remarks added after the second review
+
+A second independent AI referee, working slowly and without reading the first report until its own verdict was written,
+found **no gap** ([report](../gardner-review2/REPORT.md)): Theorems 1 and 2 for n ≥ 4 are correct with the repair, the
+text without the repair leaves the choice of θ_± unjustified (as the first referee said), and **the repair itself is
+correct, checked line by line**. This is not human peer review; all referees so far are AI systems and may share blind
+spots. A specialist in Radon-type transforms should read Lemma 2.2 and Proposition 2.3.
+
+1. **On the repair.** The mode bound M must be chosen for the whole concatenated path
+   ρ^{σ₋} → ρ₋₁ → (ρ_θ) → ρ₁ → ρ^{σ₊}, not only for the middle piece.
+2. **No loss of derivatives.** In the equation of the second kind the factor of highest order goes into the
+   undifferentiated slot.
+3. **Singular linearisation versus two bodies.** The proof does not infer non-injectivity from a kernel alone: it
+   applies parity −1, a Lyapunov–Schmidt reduction and Brouwer degree to F(ρ+f) − F(ρ−f); properness and
+   transversality are not needed.
+4. **Numerics by the second referee (own code; evidence, not certificates).** The full mode-4 operator, without the
+   2×2 reduction, changes sign for n = 4, 5, 6 at a = 16; for n = 4, 5 the crossing drifts to θ = 0 roughly like
+   a⁻², as predicted (the a = 32 values are not converged). Mode 6 also changes sign on the n = 4 path at a = 16, so
+   the induction over symmetry groups is needed in practice. No pair was computed for n ≥ 4.
+5. **Not checked:** the original texts of Guillemin, Quinto, Fitzpatrick–Pejsachowicz and Montgomery–Zippin; the
+   heuristic remarks 9.2–9.4.
