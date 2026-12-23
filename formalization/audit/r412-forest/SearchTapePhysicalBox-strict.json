@@ -1,0 +1,28 @@
+{
+  "module": "KiwiLean.R412.SearchTapePhysicalBox",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapePhysicalBox.lean",
+  "source_sha256": "1f185c1f8d3c9c912b002d4857cdeb75f2150b78462e750db32283ccbcab7d55",
+  "object_sha256": "9765ffa2150f8198fcc46464d64b9f99146efe5e4c1aad4fef61145bde09c34e",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapePhysicalBox\t1f185c1f8d3c9c912b002d4857cdeb75f2150b78462e750db32283ccbcab7d55\t9765ffa2150f8198fcc46464d64b9f99146efe5e4c1aad4fef61145bde09c34e\t3.341",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.wordGate",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.BitWork.printedWordGate",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.wordGate' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.BitWork.printedWordGate' depends on axioms: [propext, Quot.sound]\n"
+}

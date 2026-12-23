@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchTapeLexCells",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeLexCells.lean",
+  "source_sha256": "6dc9438b7d84d39b4c0a7c5d5764d88cedf9ec7f6debeedcdb1933340c064695",
+  "object_sha256": "d2d9802ef4bfa206553cff94faf3d0764ab245a7015026b6d72904f789ea53bf",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeLexCells\t6dc9438b7d84d39b4c0a7c5d5764d88cedf9ec7f6debeedcdb1933340c064695\td2d9802ef4bfa206553cff94faf3d0764ab245a7015026b6d72904f789ea53bf\t3.741",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.unitWord_read",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.BitWork.pickWord_cons_read",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.unitWord_read' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.pickWord_cons_read' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
