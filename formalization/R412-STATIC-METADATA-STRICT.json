@@ -1,0 +1,13 @@
+{
+  "claim": "Partial R412 static physically stored metadata, not a complete bit-time theorem.",
+  "checker": "lean -j1 -DwarningAsError=true --error=hasSorry",
+  "modules": [
+    {
+      "module": "KiwiLean/R412/SearchMetadataTemplates",
+      "source_sha256": "2ff1451bd779be1991dfb3f44e70f39ff684577ac2cfadcdfaeed4c077b7b436",
+      "object_sha256": "2858431f4d94ab5dd89061ce50d1be80d3693229c89e72c0ad6f50d59ee917c5",
+      "log_sha256": "f65ccb91ae77ae9515ce44138a5d57313fdf2724c6dda1dc2bcc056921c31d29",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.substitute_template' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.templateRoutes_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    }
+  ]
+}
