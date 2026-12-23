@@ -32,11 +32,19 @@ theorem integral_clusterTent (p:Icc (0:ℝ) 1)(n:ℕ){w:ℕ}(wp:0<w):
     apply Finset.sum_congr rfl
     intro i _
     exact congrArg₂ (·+·) (single ω _ _ (by omega)) (single ω _ _ (by omega))
-  rw [form,integral_finsetSum (range w) (fun i _=>((read _).const_mul _).add ((read _).const_mul _))]
+  let f (i:ℕ)(ω:Config):=tentSlope w i*I (n+i+1) ω
+  let g (i:ℕ)(ω:Config):=(1-tentSlope w i)*I (n+w+i+1) ω
+  have F (i):Integrable (f i) (siteLaw p):=(read (n+i+1)).const_mul (tentSlope w i)
+  have G (i):Integrable (g i) (siteLaw p):=(read (n+w+i+1)).const_mul (1-tentSlope w i)
+  rw [form]
+  change (∫ω,∑i∈range w,(f i+g i) ω ∂siteLaw p)=_
+  rw [integral_finsetSum (range w) (fun i _=>(F i).add (G i))]
   unfold tentPacket
   apply Finset.sum_congr rfl
   intro i _
-  rw [integral_add ((read _).const_mul _) ((read _).const_mul _),integral_const_mul,integral_const_mul,prob,prob]
+  rw [integral_add' (F i) (G i)]
+  change (∫ω,tentSlope w i*I (n+i+1) ω ∂siteLaw p)+(∫ω,(1-tentSlope w i)*I (n+w+i+1) ω ∂siteLaw p)=_
+  rw [integral_const_mul,integral_const_mul,prob,prob]
 
 #print axioms integral_clusterTent
 end KiwiLean.R404.Triangular.RecordCross

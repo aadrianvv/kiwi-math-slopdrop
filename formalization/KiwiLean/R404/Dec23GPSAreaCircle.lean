@@ -40,7 +40,7 @@ theorem tile_walk_hits_physical_circle {o:ℂ}{B:ℝ}{z y:Site}{U:Set Site}
 
 theorem gps_circle_gate_between_exact_flags (o:ℂ){B:ℝ}(big:8≤B){z:Site}(central:dist (center z) o≤B/16)
     (p:Icc (0:ℝ) 1)(v:ArmLabels):
-    (v∈siteArmFlag p (3*B/2) z→occupiedCircleGate o B (shortcutThresholdConfig p v) z) ∧
+    (v∈siteArmFlag p (3*B/2) z→ occupiedCircleGate o B (shortcutThresholdConfig p v) z) ∧
     (occupiedCircleGate o B (shortcutThresholdConfig p v) z→v∈siteArmFlag p ((3*B/2)/2) z):=by
   constructor
   · intro flag
@@ -50,7 +50,7 @@ theorem gps_circle_gate_between_exact_flags (o:ℂ){B:ℝ}(big:8≤B){z:Site}(ce
     rw [←center_dist] at far
     have d:=dist_triangle (center z) o (center y)
     rw [dist_comm o (center y)] at d
-    exact tile_walk_hits_physical_circle (by linarith only [central,big]) (by linarith only [d,far,central]) (path.mono inter_subset_left)
+    exact tile_walk_hits_physical_circle (by linarith only [central,big]) (by linarith only [d,far,central,big]) (path.mono inter_subset_left)
   · rintro ⟨y,path,w,wt,hit⟩
     apply flag_of_path_to_distance path
     rw [←center_dist]

@@ -11,7 +11,7 @@ def dualSpinRead (D:Finset Site)(p:Icc (0:ℝ) 1)(v:ArmLabels):D→Bool×Bool:=
   fun z=>(shortcutThresholdConfig p v z,shortcutThresholdConfig critical v z)
 
 theorem measurable_dualSpinRead (D:Finset Site)(p:Icc (0:ℝ) 1):Measurable (dualSpinRead D p):=by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro z
   exact ((measurable_pi_apply z.val).comp (measurePreserving_shortcutThresholdConfig p).measurable).prodMk
     ((measurable_pi_apply z.val).comp (measurePreserving_shortcutThresholdConfig critical).measurable)

@@ -39,7 +39,7 @@ theorem uniform_continuous_volume_excisions {Λ:ℝ}(arms:UniformCardinalityArms
   have incl:S⊆D:=fun _ hw=>hw.1
   have Dm:MeasurableSet D:=measurable_clusterVolume (Set.to_countable {x:ℕ∞|(n:ℕ∞)≤x ∧ x<((n+n:ℕ):ℕ∞)}).measurableSet
   have Sm:MeasurableSet S:=measurable_trimmedMacroMass n _ _ rad.1 rad.2.2.1
-  have I:Integrable (areaTemplate n v) (siteLaw p):=integrable_volume_tent_of_cardinal p _
+  have I:Integrable (areaTemplate n v) (siteLaw p):=integrable_volume_tent_of_cardinal p (fun y:ℕ∞=>((y.toNat:ℝ)/(n:ℝ)-1)/v)
   have bound:=capped_integral_loss p Dm Sm incl I (fun _=>volumeTent_nonneg _) (fun _=>volumeTent_le_one _)
     (fun ω hw=>areaTemplate_supported np vp vs ω (by simpa only [D,dyadicFiniteVolumeBand,volumeCardinalInterval,two_mul] using hw))
   have C:=loss p near n n le_rfl (by omega)

@@ -50,7 +50,7 @@ theorem finite_terminal_diagram_read (U:Set Site)(seeds W I A:Finset Site)(sub:A
   change (if keep S then (∑j∈S,k*criticalCellWeight I idx G j)*φ (∑j∈S,k*criticalCellWeight W idx G j) else 0)=_
   by_cases mem:keep S=true
   · simp only [mem,ite_true,cellSignatureMass,Finset.mul_sum]
-  · simp only [mem,ite_false,zero_mul]
+  · simp [mem]
 
 #print axioms finite_terminal_diagram_read
 end KiwiLean.R404.Triangular.RecordCross

@@ -42,7 +42,7 @@ theorem actual_volume_at_outer_miss (ω:Config)(c z:Site){N:ℕ}{F:Set Site}
   let D:Finset Site:=(finite_boxAround c N).toFinset
   have E:(D:Set Site)=boxAround c N:=Set.Finite.coe_toFinset _
   exact sealed_true_cluster_size ω D (by change z∈(D:Set Site);rwa [E]) (E.symm ▸ pad)
-    (by change Disjoint _ (occupiedRim (D:Set Site)); rw [E];exact miss.mono_right (axis_rim_in_terminal c N))
+    (by rw [E];exact miss.mono_right (axis_rim_in_terminal c N))
 
 #print axioms signed_read_on_trimmed_root
 #print axioms actual_volume_at_outer_miss

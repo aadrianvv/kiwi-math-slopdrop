@@ -14,8 +14,7 @@ theorem interval_single_read (n w k:ℕ)(v:ℕ→ℝ):
     let j:=k-n-1
     have mem:j∈range w:=mem_range.mpr (by dsimp only [j];omega)
     have atj:k=n+j+1:=by dsimp only [j];omega
-    calc _ = (if k=n+j+1 then v j else 0):=sum_eq_single_of_mem j mem (fun i _ ne=>ite_eq_right (by omega))
-         _ = _:=ite_eq_left atj
+    rw [Finset.sum_eq_single_of_mem (f:=fun i=>if k=n+i+1 then v i else 0) j mem (fun i _ ne=>ite_eq_right (by omega)),ite_eq_left atj]
   · rw [ite_eq_right H]
     apply sum_eq_zero
     intro i hi
@@ -56,7 +55,7 @@ theorem volumeTent_exact_double_ramp (n k:ℕ){w:ℕ}(wp:0<w):
 theorem finite_value_read {v:ℕ∞}{k:ℕ}(positive:0<k):
     v.toNat=k ↔ v=(k:ℕ∞):=by
   by_cases top:v=⊤
-  · subst v;simp [positive.ne']
+  · subst v;simp [positive.ne]
   · constructor
     · intro h
       rw [←ENat.natCast_toNat top,h]

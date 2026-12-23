@@ -17,7 +17,7 @@ theorem member_has_true_axial_arm {U:Set Site}{ω:Config}(op:U⊆openSites ω){x
     · exact Or.inl yes
     · right
       have H:=dist_triangle (equilateral a) (equilateral z) (equilateral b)
-      rw [dist_comm (equilateral a)] at H
+      rw [dist_comm (equilateral a) (equilateral z)] at H
       linarith only [no,H,diam]
   have pay {y:Site}(h:y∈sitePiece U x)(f:r≤dist (equilateral z) (equilateral y)):ω∈fullPlaneArm z L:=by
     refine ⟨y,?_,(mem.symm.trans h).mono op⟩

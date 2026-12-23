@@ -47,13 +47,13 @@ theorem anchor_template_integral {c v:ℝ}{n:ℕ}(cp:0<c)(vp:0<v)(np:0<n)(size:0
     |(∫ω,referenceAreaTemplate (anchorVolume c n) c v ω ∂siteLaw p)-(∫ω,areaTemplate n v ω ∂siteLaw p)|≤
       ((1+2*v)/v)*(1/(anchorVolume c n:ℝ)):=by
   let m:=anchorVolume c n
-  have I:Integrable (referenceAreaTemplate m c v) (siteLaw p):=integrable_volume_tent_of_cardinal p _
-  have J:Integrable (areaTemplate n v) (siteLaw p):=integrable_volume_tent_of_cardinal p _
+  have I:Integrable (referenceAreaTemplate m c v) (siteLaw p):=integrable_volume_tent_of_cardinal p (fun y:ℕ∞=>(c*(y.toNat:ℝ)/(m:ℝ)-1)/v)
+  have J:Integrable (areaTemplate n v) (siteLaw p):=integrable_volume_tent_of_cardinal p (fun y:ℕ∞=>((y.toNat:ℝ)/(n:ℝ)-1)/v)
   rw [←integral_sub I J]
   calc _≤∫ω,|referenceAreaTemplate m c v ω-areaTemplate n v ω| ∂siteLaw p:=abs_integral_le_integral_abs
        _≤∫_ω:Config,((1+2*v)/v)*(1/(m:ℝ)) ∂siteLaw p:=
            integral_mono (I.sub J).abs (integrable_const _) (anchor_template_uniform cp vp np size)
-       _= _:=by simp
+       _= _:=by simp [m]
 
 #print axioms tent_dilation_error
 #print axioms anchor_template_integral
