@@ -374,6 +374,60 @@ theorem F_mul_desc (_hf : ∀ s, 0 ≤ f s)
     rw [hcast, show i + (n : ℤ) + 1 - 1 = i + (n : ℤ) from by ring, htop, htop2]
     nlinarith [hstep, ih]
 
+
+/-- **The sliding bound of Lemma 4.**  `f i` times the segment `[i+1, j+1]` is at most `f (i+1)` times
+the segment `[i, j]`: this is the comparison used in the manuscript's proof of Lemma 4 (4) in the
+sliding regime `2k ≥ n + 2a + 2`, where the window of the truncated drops moves up by one. -/
+theorem F_mul_shift (hlc : ∀ x y : ℤ, x ≤ y → f (x - 1) * f y ≤ f x * f (y - 1)) (i : ℤ) :
+    ∀ n : ℕ, f i * F f (i + 1) ((i : ℤ) + 1 + (n : ℤ))
+      ≤ f (i + 1) * F f i ((i : ℤ) + (n : ℤ)) := by
+  intro n
+  induction n with
+  | zero =>
+    simp only [Nat.cast_zero, add_zero, F, Finset.Icc_self, Finset.sum_singleton]
+    exact le_of_eq (mul_comm _ _)
+  | succ m ih =>
+    have e1 : (i : ℤ) + 1 + ((m + 1 : ℕ) : ℤ) = (i : ℤ) + 1 + (m : ℤ) + 1 := by
+      push_cast; ring
+    have e2 : (i : ℤ) + ((m + 1 : ℕ) : ℤ) = (i : ℤ) + (m : ℤ) + 1 := by push_cast; ring
+    have h1 : F f (i + 1) ((i : ℤ) + 1 + (m : ℤ) + 1)
+        = F f (i + 1) ((i : ℤ) + 1 + (m : ℤ)) + f ((i : ℤ) + 1 + (m : ℤ) + 1) := by
+      refine F_succ_top (f := f) (i := i + 1) (j := (i : ℤ) + 1 + (m : ℤ)) (by omega)
+    have h2 : F f i ((i : ℤ) + (m : ℤ) + 1)
+        = F f i ((i : ℤ) + (m : ℤ)) + f ((i : ℤ) + (m : ℤ) + 1) := by
+      refine F_succ_top (f := f) (i := i) (j := (i : ℤ) + (m : ℤ)) (by omega)
+    have hstep : f i * f ((i : ℤ) + 1 + (m : ℤ) + 1)
+        ≤ f (i + 1) * f ((i : ℤ) + (m : ℤ) + 1) := by
+      have hh := hlc (i + 1) ((i : ℤ) + 1 + (m : ℤ) + 1) (by omega)
+      rwa [show i + 1 - 1 = i from by ring,
+        show (i : ℤ) + 1 + (m : ℤ) + 1 - 1 = (i : ℤ) + (m : ℤ) + 1 from by ring] at hh
+    rw [e1, e2, h1, h2]
+    nlinarith [ih, hstep]
+
+/-- The sliding bound in interval form. -/
+theorem F_mul_shift_Icc (hlc : ∀ x y : ℤ, x ≤ y → f (x - 1) * f y ≤ f x * f (y - 1))
+    {i j : ℤ} (hij : i ≤ j) :
+    f i * F f (i + 1) (j + 1) ≤ f (i + 1) * F f i j := by
+  have hn : (((j - i).toNat : ℕ) : ℤ) = j - i := Int.toNat_of_nonneg (by omega)
+  have h1 : (i : ℤ) + 1 + (((j - i).toNat : ℕ) : ℤ) = j + 1 := by rw [hn]; ring
+  have h2 : (i : ℤ) + (((j - i).toNat : ℕ) : ℤ) = j := by rw [hn]; ring
+  have h := F_mul_shift hlc i (j - i).toNat
+  rw [h1, h2] at h
+  exact h
+
+
+/-- **The expanding bound of Lemma 4.**  `f (i-1)` times the segment `[i+1, j]` is at most `f i` times the
+segment `[i, j+1]`: this is the comparison used in the manuscript's proof of Lemma 4 (4) in the expanding
+regime `2k ≤ n + 2a`, where the window of the truncated drops grows at both ends. -/
+theorem F_mul_left2 (hf : ∀ s, 0 ≤ f s)
+    (hlc : ∀ x y : ℤ, x ≤ y → f (x - 1) * f y ≤ f x * f (y - 1)) (i j : ℤ) :
+    f (i - 1) * F f (i + 1) j ≤ f i * F f i (j + 1) := by
+  have h := F_mul_left_Icc hf hlc i (j - 1)
+  rw [show j - 1 + 1 = j from by ring] at h
+  have hle : F f i (j - 1) ≤ F f i (j + 1) := F_le hf (le_refl _) (by omega)
+  have h2 := mul_le_mul_of_nonneg_left hle (hf i)
+  linarith
+
 /-! ### Axiom audit -/
 
 #print axioms KiwiLean.R229.F_eq_G
@@ -387,5 +441,8 @@ theorem F_mul_desc (_hf : ∀ s, 0 ≤ f s)
 #print axioms KiwiLean.R229.F_mul_S1
 #print axioms KiwiLean.R229.F_mul_S2
 #print axioms KiwiLean.R229.F_mul_desc
+#print axioms KiwiLean.R229.F_mul_shift
+#print axioms KiwiLean.R229.F_mul_shift_Icc
+#print axioms KiwiLean.R229.F_mul_left2
 
 end KiwiLean.R229

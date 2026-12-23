@@ -107,9 +107,106 @@ theorem D_adjacent_cons (a : ℕ) (R : Fin r → ℕ) (k : ℤ)
             * F (fun s => D R s) (nint (Fin.cons a R) - k) k := hgoal
       _ = D (Fin.cons a R) k * D (Fin.cons a R) k := by rw [hDk]
 
+
+/-- **The sliding regime of Lemma 4 (4).**  For the one-coordinate pair `C = cons a R ≤ A = cons (a+1) R`,
+above the middle degree of `A` the ratio `D_C m / D_A m` does not increase: this is the manuscript's
+case `2k ≥ n_R + 2a + 2`, where the window of `D_A` slides up by one and `F_mul_shift_Icc` gives the
+comparison. -/
+theorem D_ratio_sliding (a : ℕ) (R : Fin r → ℕ) {k : ℤ}
+    (hlc : ∀ x y : ℤ, x ≤ y → D R (x - 1) * D R y ≤ D R x * D R (y - 1))
+    (hk : nint R + 2 * (a : ℤ) + 2 ≤ 2 * k) :
+    D (Fin.cons a R) (k + 1) * D (Fin.cons (a + 1) R) k
+      ≤ D (Fin.cons a R) k * D (Fin.cons (a + 1) R) (k + 1) := by
+  set f := fun s => D R s with hf_def
+  have hClo : ∀ m : ℤ, nint R + 2 * (a : ℤ) ≤ 2 * m →
+      D (Fin.cons a R) m = F f (m - (a : ℤ)) m := by
+    intro m hm
+    rw [D_cons_F, lo, nint_cons, max_eq_left (by omega)]
+  have hAlo : ∀ m : ℤ, nint R + 2 * (a : ℤ) + 2 ≤ 2 * m →
+      D (Fin.cons (a + 1) R) m = F f (m - (a : ℤ) - 1) m := by
+    intro m hm
+    have e : m - (((a + 1 : ℕ)) : ℤ) = m - (a : ℤ) - 1 := by push_cast; ring
+    rw [D_cons_F, lo, nint_cons, e, max_eq_left (by omega)]
+  have hk' : nint R + 2 * (a : ℤ) ≤ 2 * (k + 1) := by omega
+  rw [hClo (k + 1) hk', hClo k (by omega), hAlo k hk, hAlo (k + 1) (by omega)]
+  have key := F_mul_shift_Icc (f := f) (hlc := hlc)
+    (i := k - (a : ℤ) - 1) (j := k) (by omega)
+  have d1 : F f (k - (a : ℤ)) k = F f (k - (a : ℤ) - 1) k - f (k - (a : ℤ) - 1) := by
+    have h := F_bot_gen (f := f) (i := k - (a : ℤ) - 1) (j := k) (by omega)
+    rw [show k - (a : ℤ) - 1 + 1 = k - (a : ℤ) from by ring] at h
+    linarith
+  have d2 : F f (k - (a : ℤ)) (k + 1) = F f (k - (a : ℤ)) k + f (k + 1) := by
+    have h := F_top_gen (f := f) (i := k - (a : ℤ)) (j := k + 1) (by omega)
+    rwa [show k + 1 - 1 = k from by ring] at h
+  have d3 : F f (k - (a : ℤ) - 1 + 2) (k + 1) = F f (k - (a : ℤ)) (k + 1) - f (k - (a : ℤ)) := by
+    have h := F_bot_gen (f := f) (i := k - (a : ℤ)) (j := k + 1) (by omega)
+    have e : k - (a : ℤ) + 1 = k - (a : ℤ) - 1 + 2 := by ring
+    rw [e] at h
+    linarith
+  have e3 : k + 1 - (a : ℤ) = k - (a : ℤ) - 1 + 2 := by ring
+  have e4 : k + 1 - (a : ℤ) - 1 = k - (a : ℤ) := by ring
+  rw [show k - (a : ℤ) - 1 + 1 = k - (a : ℤ) from by ring] at key
+  rw [e4, e3, d3, d1]
+  linarith [key]
+
+
+/-- **The expanding regime of Lemma 4 (4).**  For the one-coordinate pair `C = cons a R ≤ A = cons (a+1) R`,
+below the middle degree of `C` the ratio `D_C m / D_A m` does not increase: this is the manuscript's case
+`2k ≤ n_R + 2a`, where the window grows at both ends and `F_mul_left2` gives the comparison.  Below the
+support of `D_A` both sides vanish. -/
+theorem D_ratio_expanding (a : ℕ) (R : Fin r → ℕ) {k : ℤ}
+    (hf : ∀ s, 0 ≤ D R s)
+    (hlc : ∀ x y : ℤ, x ≤ y → D R (x - 1) * D R y ≤ D R x * D R (y - 1))
+    (hk : 2 * (k + 1) ≤ nint R + 2 * (a : ℤ)) :
+    D (Fin.cons a R) (k + 1) * D (Fin.cons (a + 1) R) k
+      ≤ D (Fin.cons a R) k * D (Fin.cons (a + 1) R) (k + 1) := by
+  set f := fun s => D R s with hf_def
+  have hClo : ∀ m : ℤ, 2 * m ≤ nint R + 2 * (a : ℤ) →
+      D (Fin.cons a R) m = F f (nint R + (a : ℤ) - m) m := by
+    intro m hm
+    rw [D_cons_F, lo, nint_cons, max_eq_right (by omega), ← hf_def]
+  have hAlo : ∀ m : ℤ, 2 * m ≤ nint R + 2 * (a : ℤ) + 2 →
+      D (Fin.cons (a + 1) R) m = F f (nint R + (a : ℤ) + 1 - m) m := by
+    intro m hm
+    have e : m - (((a + 1 : ℕ)) : ℤ) = m - (a : ℤ) - 1 := by push_cast; ring
+    rw [D_cons_F, lo, nint_cons, e,
+      max_eq_right (show m - (a : ℤ) - 1 ≤ nint R + (((a + 1 : ℕ)) : ℤ) - m by omega), ← hf_def]
+    exact congrArg (fun t => F f t m) (by push_cast; ring)
+  have hDk : D (Fin.cons (a + 1) R) k = F f (nint R + (a : ℤ) + 1 - k) k := hAlo k (by omega)
+  rcases lt_or_ge (2 * k) (nint R + (a : ℤ) + 1) with hcase | hcase
+  · have hz : D (Fin.cons (a + 1) R) k = 0 := by
+      rw [hDk]
+      exact F_empty (by omega)
+    rw [hz, mul_zero]
+    exact mul_nonneg (D_nonneg (r + 1) _ _) (D_nonneg (r + 1) _ _)
+
+  · have hk0 : 2 * k ≤ nint R + 2 * (a : ℤ) := by omega
+    have e1 : nint R + (a : ℤ) + 1 - (k + 1) = nint R + (a : ℤ) - k := by ring
+    have e2 : nint R + (a : ℤ) - (k + 1) = nint R + (a : ℤ) - k - 1 := by ring
+    have e3 : nint R + (a : ℤ) + 1 - k = nint R + (a : ℤ) - k + 1 := by ring
+    rw [hClo (k + 1) hk, hClo k hk0, hDk, hAlo (k + 1) (by omega), e1, e2, e3]
+    have hle : nint R + (a : ℤ) - k ≤ k := by omega
+    have key := F_mul_left2 (f := f) hf hlc (nint R + (a : ℤ) - k) k
+    have d1 : F f (nint R + (a : ℤ) - k - 1) (k + 1)
+        = f (nint R + (a : ℤ) - k - 1) + F f (nint R + (a : ℤ) - k) (k + 1) := by
+      have h := F_bot_gen (f := f) (i := nint R + (a : ℤ) - k - 1) (j := k + 1) (by omega)
+      rwa [show nint R + (a : ℤ) - k - 1 + 1 = nint R + (a : ℤ) - k from by ring] at h
+    have d2 : F f (nint R + (a : ℤ) - k + 1) k
+        = F f (nint R + (a : ℤ) - k) k - f (nint R + (a : ℤ) - k) := by
+      have h := F_bot_gen (f := f) (i := nint R + (a : ℤ) - k) (j := k) hle
+      linarith
+    have d3 : F f (nint R + (a : ℤ) - k) (k + 1)
+        = F f (nint R + (a : ℤ) - k) k + f (k + 1) := by
+      have h := F_top_gen (f := f) (i := nint R + (a : ℤ) - k) (j := k + 1) (by omega)
+      rwa [show k + 1 - 1 = k from by ring] at h
+    rw [d2] at key
+    rw [d1, d2]
+    linarith [key]
 /-! ### Axiom audit -/
 
 #print axioms KiwiLean.R229.D_zero_dim
 #print axioms KiwiLean.R229.D_adjacent_cons
+#print axioms KiwiLean.R229.D_ratio_sliding
+#print axioms KiwiLean.R229.D_ratio_expanding
 
 end KiwiLean.R229
