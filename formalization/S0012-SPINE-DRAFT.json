@@ -1,0 +1,55 @@
+{
+  "status": "UNVERIFIED work-in-progress only; no badge. Prior dimension-strict packet is independent; these modules encode finite-weight spine tail, defect-affinity and expected truncated rank-one estimates toward the remaining probabilistic bridge.",
+  "modules": [
+    {
+      "path": "KiwiLean/S0012/GenerationMean.lean",
+      "source_sha256": "fbaa8bcf9e5f0b5b95709174ec7bb5d2d97e435d1a75c3883d58deea082e41ee",
+      "status": "source-only; strict compile not yet confirmed"
+    },
+    {
+      "path": "KiwiLean/S0012/SmallWDecay.lean",
+      "source_sha256": "baaae58c10114e6992476a8837c3c8e5726fd20f235bd8c71d811bd9fe1db326",
+      "status": "source-only; strict compile not yet confirmed"
+    },
+    {
+      "path": "KiwiLean/S0012/SpineCharge.lean",
+      "source_sha256": "4f7febefcd75539ef5497ca4fb26507b44ea6022e5e243dbc68ff58bc973dd24",
+      "status": "source-only; strict compile not yet confirmed"
+    },
+    {
+      "path": "KiwiLean/S0012/SpineCount.lean",
+      "source_sha256": "d0b430cc2ded0db4b724d568302bf7d64dd5da212598a326556ae6e6df9a0da0",
+      "status": "source-only; strict compile not yet confirmed"
+    },
+    {
+      "path": "KiwiLean/S0012/SpineChargeMoment.lean",
+      "source_sha256": "9fe40d8fda4a1d727dc2bd295d02e7cd82b930c810e4b4233932f82b8a6ceab7",
+      "status": "source-only; strict compile not yet confirmed"
+    },
+    {
+      "path": "KiwiLean/S0012/SpineExponential.lean",
+      "source_sha256": "dc00cccdd142697ebcefd73c2ec070f490ef5b90992a31e36954ef9e7a66b6e7",
+      "status": "source-only; strict compile not yet confirmed"
+    },
+    {
+      "path": "KiwiLean/S0012/AffinityTV.lean",
+      "source_sha256": "1d987ffe1276fa8042ea6bd7e5b9523ed669b5c86160936514022cfdbb37d757",
+      "status": "source-only; strict compile not yet confirmed"
+    },
+    {
+      "path": "KiwiLean/S0012/FlowProducts.lean",
+      "source_sha256": "db3516340e15fbab802f84aa7fc8369f64d89e4dcd5719cd400d014786efcc41",
+      "status": "source-only; strict compile not yet confirmed"
+    },
+    {
+      "path": "KiwiLean/S0012/AffinityPathMass.lean",
+      "source_sha256": "83dccdcf823ca39832de1e7de32023f8521d74e3edef711c816cec3e9a7f1d22",
+      "status": "source-only; strict compile not yet confirmed"
+    },
+    {
+      "path": "KiwiLean/S0012/SpineRankOneBound.lean",
+      "source_sha256": "d37154c4d800f8980b9f3c51f7a32d5a7c2d0758e4ee1ac1f499ece28bad9764",
+      "status": "source-only; strict compile not yet confirmed"
+    }
+  ]
+}
