@@ -1177,6 +1177,41 @@
       "object_sha256": "cc746dd6e3397fb32ac6ca67f7d99f83a4c2c4aa4cac49aee40279cb8af692ef",
       "log_sha256": "9062af3f013b62c634143ad6b7ba03517c6d2caa708a5fc0b720aa8f231462b3",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.tabByKeys_result' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.measuredFinish_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.measuredFinish_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataEmittedCart",
+      "source_sha256": "44901f26539feba8bb139ad469b95ba3146ea5f4295d241a8485545c2785f219",
+      "object_sha256": "bc44088db2f2b1a0788b31b70f45d89b2b3c520c09421f79ae41c43a0e32e037",
+      "log_sha256": "631730fd147dea60292c42bd4eb0f2b898c9e2dd500dd5eed10cba8b689e28fe",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.put_cart' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.put_cart_topology' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPhysicalFinish",
+      "source_sha256": "30b5e841aa598dfa9e01d1e32258b61926704c9419312331d378e33dbb8d4500",
+      "object_sha256": "22664b0ee272d8210a97a7f609345fd880dc4fe5ed87b863b271b0c6d04c2513",
+      "log_sha256": "6540f820047f19d5db9213ab87cfc70b2d92f27cae7d44e1ba7e2a04fdefaa08",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.physicalEdges' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.physicalGaps' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.physicalNodes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.physicalTurn' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataEmittedVerifier",
+      "source_sha256": "433baa5d647a74aad7b5977ffd6216716788770e47b309471f4887546b9224e4",
+      "object_sha256": "cc7d24fdb90caa1c1ee3bdf0ca0eb87b8bb5346146f58342250f8c1c5aef1a49",
+      "log_sha256": "5bdb9107b6092fe903fe8aef6e6136d49fb3128c8bdb41397702ae6cd05b234e",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.emittedVerifier_equal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PageMeta.prepareGeometry_complete' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PageMeta.prepareGeometry_setupFee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataGeometryBound",
+      "source_sha256": "7199156d20be182f089a02c33097829892505171af7a2d221827fb18348297fd",
+      "object_sha256": "a6bdd2a40de2567535b25e35318c2142cd6b5998f90462f79da035c1317bad6e",
+      "log_sha256": "0b4b794d06a1679bca0e95809edd9e769275c35d548a52b80f1265fae4943c67",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.emittedGeometry_shape' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.growGeometry' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.emittedGeometry_polynomial_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataTerminalHeader",
+      "source_sha256": "6c83a067e25392a7033f9018d89f17eaab51e68f1003b304cc7e6a307ace67c3",
+      "object_sha256": "6e0a5f3b27227051291819d99e002561ad7485706263389df78657fb3f56c4b5",
+      "log_sha256": "1a507a13b867172adf0b0b2fb56b1f81ea95cccf0d70733544329c95bc30b60a",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.terminal_header_words' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.terminal_grid_width' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
