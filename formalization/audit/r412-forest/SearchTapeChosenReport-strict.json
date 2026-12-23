@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchTapeChosenReport",
+  "scope": "Checked graph-program postprocessing component: exact value, cost, or provenance of the report on the stored original page. Does not by itself certify the whole Las Vegas approximation.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeChosenReport.lean",
+  "source_sha256": "a66ed29abe9af98f9425050ec7c540964a3fdd4699bdac3461ada8d7670ef0d7",
+  "object_sha256": "b25c65851d033b04391bd1966ebde56233ddd44c645e7093fcfbc102f9ab1670",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeChosenReport\ta66ed29abe9af98f9425050ec7c540964a3fdd4699bdac3461ada8d7670ef0d7\tb25c65851d033b04391bd1966ebde56233ddd44c645e7093fcfbc102f9ab1670\t3.692",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.source_menu_projection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.BitWork.codeReport_from_source",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.source_menu_projection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.BitWork.codeReport_from_source' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
