@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchForestDigitalRows",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestDigitalRows.lean",
+  "source_sha256": "3c5cf44369636a75d4c5d6a7e38c2a07520e4f4bfe7e02289aa185f50e5c8e62",
+  "object_sha256": "b865b833f78bcd03b9c0443da0fc0ed634646e955a218e2ec2041a4b40915cdf",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestDigitalRows\t3c5cf44369636a75d4c5d6a7e38c2a07520e4f4bfe7e02289aa185f50e5c8e62\tb865b833f78bcd03b9c0443da0fc0ed634646e955a218e2ec2041a4b40915cdf\t11.025",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.digital_count_growth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.all_physical_row_forests",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.digital_count_growth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.all_physical_row_forests' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

@@ -1,0 +1,38 @@
+{
+  "module": "KiwiLean.R412.SearchForestActualDeck",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestActualDeck.lean",
+  "source_sha256": "5864edeb2954f4eb54716ead9230c6a4a7d6e71bfa96339dd2525f5f2bfb4597",
+  "object_sha256": "84bc0ce67d3eaab1299ea2ceef9664eceb791fa3239539e1a0b284900b863d56",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestActualDeck\t5864edeb2954f4eb54716ead9230c6a4a7d6e71bfa96339dd2525f5f2bfb4597\t84bc0ce67d3eaab1299ea2ceef9664eceb791fa3239539e1a0b284900b863d56\t6.071",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.whole_actual_forest_deck",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.all_shapes_cost",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.shape_deck_coverage",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.whole_actual_forest_deck' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.all_shapes_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.shape_deck_coverage' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
