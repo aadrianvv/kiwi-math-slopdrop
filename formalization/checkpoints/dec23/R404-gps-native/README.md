@@ -167,12 +167,41 @@ field of bias 1-exp(-rT). Consequently nonlocal pivotal eligibility
 measurable with respect to the whole critical configuration can be used
 without conditioning on a single null configuration.
 
+## New canonical results: physical time marks, compact paths, unmarked moments
+
+`GPSHereditary.after_isCadlag` constructs a continuous-from-the-right,
+left-limited hereditary crossing trajectory from **every** monotone
+rational-time state chain. The space of such rational chains is compact
+and metrizable. `GPSPlane.skeleton_recovery` on the true infinite
+triangular marks is pointwise for all real times, and
+`GPSPlane.mesh_subsequential_skeleton` obtains a single subsequence on
+which the whole rational process law converges. This does not claim
+Skorokhod convergence, absence of fixed jumps, or uniqueness of the limit.
+`GPSMarks.actual_laplace_eq` identifies the actual cutoff statistic under
+the original infinite product of site marks, with arbitrary nonlocal
+measurable dependence on the *whole* critical configuration. The result
+makes no conditional-independence assertion on a null fiber.
+`GPSBump.expected_bump_of_local_second` extracts the unbounded mean of a
+nonnegative bounded continuous spatial test from weak convergence of
+random finite measures and a uniform second moment of mass **inside the
+actual test window only**. This is the analytic transfer needed from
+Garban–Pete–Schramm's fixed-annulus pivotal-measure theorem, not a proof
+of that theorem itself.
+The canonical construction `GPSPlane.state_law_from_positive_crossings`
+now produces each common weak law from scalar convergence of just finite
+positive intersections of literal mesh crossing events on a dense family
+of charts. The scalar events are physically measurable; no limiting
+crossing state, negative-pattern law, coupling or trajectory is supplied.
+Their convergence in the actual percolation model is still a nontrivial
+external mathematical input, not a consequence of this reduction.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
 
 - `KiwiLean.R404.Dec23GPSActivatedClocks`
 - `KiwiLean.R404.Dec23GPSAnnealedPivotal`
+- `KiwiLean.R404.Dec23GPSBumpExpectation`
 - `KiwiLean.R404.Dec23GPSCadlagMarks`
 - `KiwiLean.R404.Dec23GPSCalibration`
 - `KiwiLean.R404.Dec23GPSClosedCrossings`
@@ -185,14 +214,20 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSHereditaryMetric`
 - `KiwiLean.R404.Dec23GPSHereditaryState`
 - `KiwiLean.R404.Dec23GPSLimitFromCutoffs`
+- `KiwiLean.R404.Dec23GPSLocalBump`
 - `KiwiLean.R404.Dec23GPSMarkedPathLaw`
+- `KiwiLean.R404.Dec23GPSMonotoneChains`
 - `KiwiLean.R404.Dec23GPSMovingTime`
+- `KiwiLean.R404.Dec23GPSPhysicalPivotalLaplace`
 - `KiwiLean.R404.Dec23GPSPhysicalQuadEncoding`
+- `KiwiLean.R404.Dec23GPSPhysicalSkeleton`
 - `KiwiLean.R404.Dec23GPSPivotalThinning`
 - `KiwiLean.R404.Dec23GPSPoissonCutoff`
+- `KiwiLean.R404.Dec23GPSPositivePatterns`
 - `KiwiLean.R404.Dec23GPSProductLayers`
 - `KiwiLean.R404.Dec23GPSQuadColoredState`
 - `KiwiLean.R404.Dec23GPSQuadComparison`
+- `KiwiLean.R404.Dec23GPSQuadLawFromCrossings`
 - `KiwiLean.R404.Dec23GPSQuadParameters`
 - `KiwiLean.R404.Dec23GPSQuadPredecessors`
 - `KiwiLean.R404.Dec23GPSQuadTiling`
