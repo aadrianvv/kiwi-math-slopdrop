@@ -6,6 +6,7 @@ import KiwiLean.S0696.Surface
 import KiwiLean.S0696.Links
 import KiwiLean.S0696.DLinks
 import KiwiLean.S0696.BLinks
+import KiwiLean.S0696.Counts
 
 #print axioms KiwiLean.S0696.permVec_normSq
 #print axioms KiwiLean.S0696.normSq_add_add_normSq_sub
@@ -112,3 +113,9 @@ import KiwiLean.S0696.BLinks
 #print axioms KiwiLean.S0696.actualBLinkWalk_length
 #print axioms KiwiLean.S0696.induced_bNeighborGraph_connected
 #print axioms KiwiLean.S0696.s0696_induced_neighborSet_hamiltonianCycle
+#print axioms KiwiLean.S0696.coordWithSumSuccEquiv
+#print axioms KiwiLean.S0696.card_coordWithSum_succ
+#print axioms KiwiLean.S0696.card_coordWithSum
+#print axioms KiwiLean.S0696.card_vertex
+#print axioms KiwiLean.S0696.card_s0696Vertex
+#print axioms KiwiLean.S0696.card_s0696Graph_vertex

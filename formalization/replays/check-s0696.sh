@@ -10,7 +10,8 @@ lake build Mathlib.Data.Fintype.BigOperators \
   Mathlib.Data.Nat.Factorial.Basic Mathlib.Data.List.NodupEquivFin \
   Mathlib.Data.List.FinRange Mathlib.Data.Finset.Card \
   Mathlib.Combinatorics.SimpleGraph.Hamiltonian Mathlib.Data.List.Interleave \
-  Mathlib.Tactic.Abel Mathlib.Data.List.ChainOfFn
+  Mathlib.Tactic.Abel Mathlib.Data.List.ChainOfFn \
+  Mathlib.Algebra.BigOperators.Fin
 cold=$(mktemp -d)
 trap 'rm -rf "$cold"' EXIT
 old=$(lake env printenv LEAN_PATH)
@@ -42,4 +43,6 @@ lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0696/DLinks.olean" KiwiLean/S0696/DLinks.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0696/BLinks.olean" KiwiLean/S0696/BLinks.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0696/Counts.olean" KiwiLean/S0696/Counts.lean
 lean -j1 -DwarningAsError=true --error=hasSorry checks/S0696Audit.lean

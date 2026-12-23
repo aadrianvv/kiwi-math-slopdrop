@@ -1,6 +1,6 @@
 # S0696 formalization scope
 
-Status: 🟡 manuscript §2 is fully verified: both unique-sum cases, the complete cyclic Gray ordering, middle deletion, the odd mixed cycle, arbitrary-summand uniqueness, and exact integer/modular `B`/`C` cardinalities. The tagged tripartite semantics, ordered-triangle classifier, and actual `A`-, `B`-, and `D`-vertex cyclic links are also checked, including a unified Hamiltonian-cycle theorem for every vertex. Arbitrary-tag-order triangle packaging, global connectedness, orientability, flag-surface assembly, connected sums, and all quantitative asymptotics remain open.
+Status: 🟡 manuscript §2 is fully verified: both unique-sum cases, the complete cyclic Gray ordering, middle deletion, the odd mixed cycle, arbitrary-summand uniqueness, and exact integer/modular `B`/`C` cardinalities. The tagged tripartite semantics, ordered-triangle classifier, all actual cyclic links, and the exact total vertex count `n_D = 3(2D+1)^(D−1)` are also checked. Arbitrary-tag-order triangle packaging, global connectedness, orientability, edge/face counts, flag-surface assembly, connected sums, and all quantitative asymptotics remain open.
 
 ## Checked statements
 
@@ -99,6 +99,12 @@ For the actual graph, `bLinkMap` sends the abstract copies to the explicit `Aᵢ
 
 Finally, `s0696_induced_neighborSet_hamiltonianCycle` cases on an arbitrary vertex tag and packages the three actual walks. For every `D ≥ 3` and every vertex `v`, it produces a Hamiltonian cycle in the induced open-neighborhood graph of `v` with length exactly `2(D!−1)`. This is the complete local cyclic-neighborhood statement for the constructed graph.
 
+### Exact coordinate-layer and total vertex counts
+
+`KiwiLean/S0696/Counts.lean` defines `coordWithSum D M s` as the subtype of coordinate vectors with sum `s`. For a successor dimension `n+1`, `coordWithSumSuccEquiv` restricts to the first `n` coordinates; its inverse uses `Fin.snoc` to append the uniquely determined last coordinate `s − ∑ i, f i`. `Fin.sum_univ_castSucc` proves both inverse identities. Consequently, for positive `M`, `card_coordWithSum` proves that every fixed-sum layer has exactly `M^(D−1)` elements. The positivity hypothesis is necessary because `ZMod 0 = ℤ` is infinite.
+
+`vertexEquiv` identifies the tagged `Vertex D M` type with the sigma type of its three fixed-sum layers. After explicit finite instances for `LayerTag`, the fixed-sum subtypes, and vertices, `card_vertex` computes `Fintype.card (Vertex D M) = 3 * M^(D−1)`. `card_s0696Vertex` and `card_s0696Graph_vertex` specialize this to the ranked modulus `2D+1`, proving the exact total `n_D = 3L` with `L = (2D+1)^(D−1)` for every `D ≥ 3`.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -107,8 +113,8 @@ From `formalization` run:
 ./replays/check-s0696.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean`, `Modular.lean`, `Cycle.lean`, `Gray.lean`, `Inverse.lean`, `Delete.lean`, `Surface.lean`, `Links.lean`, `DLinks.lean`, and `BLinks.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 105 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean`, `Modular.lean`, `Cycle.lean`, `Gray.lean`, `Inverse.lean`, `Delete.lean`, `Surface.lean`, `Links.lean`, `DLinks.lean`, `BLinks.lean`, and `Counts.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 111 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The actual tripartite graph is defined, its ordered `A,B,D` triangles are classified, and every actual vertex link is proved to be a single `2d`-cycle, with a unified theorem over arbitrary tagged vertices. Arbitrary-triangle packaging over all tag orders, global connectedness, orientability, flag-surface assembly, connected sums, all-order padding, every orientable/nonorientable genus, and all quantitative edge/vertex asymptotics remain unformalized. Manuscript §2 and all local cyclic-link steps of §3 are checked, but no full ranked closure is claimed.
+The actual tripartite graph is defined, its ordered `A,B,D` triangles are classified, every actual vertex link is proved to be a single `2d`-cycle, and its total vertex count is exactly `3(2D+1)^(D−1)`. Arbitrary-triangle packaging over all tag orders, global connectedness, orientability, exact edge/face counts, flag-surface assembly, connected sums, all-order padding, every orientable/nonorientable genus, and all quantitative edge/vertex asymptotics remain unformalized. Manuscript §2, all local cyclic-link steps of §3, and the exact `n_D` formula are checked, but no full ranked closure is claimed.
