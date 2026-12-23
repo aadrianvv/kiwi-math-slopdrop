@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "For any recovered physical drawing with actual source DP geometry, a truthful stock script on that very placement wins all nonretry runs at price(h)*D*log(2*n)^31, n>=2. Includes exact rendering, arbitrary equality procedures, all shape allowances, and code.Wins. No assertion here of whole-algorithm bit polynomiality.",
+  "module": "KiwiLean.R412.SearchDrawingPacketCore",
+  "strict_command": "lean -j1 -DwarningAsError=true --error=hasSorry -o KiwiLean/R412/SearchDrawingPacketCore.olean KiwiLean/R412/SearchDrawingPacketCore.lean",
+  "source_sha256": "5b1dc235ad96821c4b2837f9a9b6dbc54eb9682f66683cc77ee2f5f556e723ad",
+  "object_sha256": "0ab74d424b09a28f30513a8ff949a23dc438903b5934ecbcac9560bc3fc75f09",
+  "log_sha256": "7c467c895a342196058418aaea573eeed015bd5ea73825e01bcd06c70cafb8ff",
+  "checked_declarations": [
+    "KiwiLean.R412.Routing.Scheme.Catalogue.Junctions.Ports.listed_submit_with_decisions",
+    "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.emitted_drawing_matches",
+    "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.all_shape_allowance",
+    "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.stock_row_wins",
+    "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.Drawing.winning_script"
+  ],
+  "receipt": "START=2026-12-23T04:21:19Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\n5b1dc235ad96821c4b2837f9a9b6dbc54eb9682f66683cc77ee2f5f556e723ad  KiwiLean/R412/SearchDrawingPacketCore.lean\n'KiwiLean.R412.Routing.Scheme.Catalogue.Junctions.Ports.listed_submit_with_decisions' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.emitted_drawing_matches' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.all_shape_allowance' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.stock_row_wins' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.Drawing.winning_script' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nreal 38.12\nuser 37.09\nsys 0.88\nEXIT=0\nEND=2026-12-23T04:21:57Z\n5b1dc235ad96821c4b2837f9a9b6dbc54eb9682f66683cc77ee2f5f556e723ad  KiwiLean/R412/SearchDrawingPacketCore.lean\n0ab74d424b09a28f30513a8ff949a23dc438903b5934ecbcac9560bc3fc75f09  .lake/build/lib/lean/KiwiLean/R412/SearchDrawingPacketCore.olean\n"
+}
