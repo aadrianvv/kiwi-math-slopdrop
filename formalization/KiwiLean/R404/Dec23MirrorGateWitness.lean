@@ -6,7 +6,7 @@ Global white/black arm budgets remain those of the original event, not of a
 weaker balanced event. Only the local cost uses the reversed balanced pivotal. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.ArmMenger
-open Set MeasureTheory Real Pivotal RectPivotal GPSLocal ArmScaleCost KiwiLean.R398
+open Set MeasureTheory Real Pivotal RectPivotal GPSLocal ArmScaleCost KiwiLean.R398 KiwiLean.R398.Arm
 open scoped ENNReal Classical BigOperators
 
 def balancedQuery (Q:ShellQuery):ShellQuery:={Q with whites:=2,kind:=Or.inl rfl}
@@ -17,7 +17,7 @@ def negativePrice (Q:ShellQuery)(p:Icc (0:ℝ) 1)(x:Site):ℝ:=
 def ReverseLocalSupply (Q:ShellQuery)(p:Icc (0:ℝ) 1)(K B:ℝ):Prop:=
   ∀v:Board Q.center Q.outer,∀{d h:ℕ}(G:DepthGrids d h),MeetsBoard Q v G→
   ∃L:Set Config, negShellFlag Q.whites Q.center Q.inner Q.outer v.val⊆L ∧
-    ReadsSites (boxAround v.val (geomGrid (geomGrid 3 G.N) G.M)) L ∧
+    Pivotal.ReadsSites (boxAround v.val (geomGrid (geomGrid 3 G.N) G.M)) L ∧
     (siteLaw (unitInterval.symm p)).real L≤gradedPrice K B*((1+(d:ℝ))^(-(31/32:ℝ))*(1+(h:ℝ))^(-(9/32:ℝ)))
 
 theorem reverse_local_supply {Q:ShellQuery}{K B:ℝ}(K1:1≤K){p:Icc (0:ℝ) 1}(cp:(critical:ℝ)≤p)
@@ -27,7 +27,7 @@ theorem reverse_local_supply {Q:ShellQuery}{K B:ℝ}(K1:1≤K){p:Icc (0:ℝ) 1}(
   have fit:MeetsBoard (balancedQuery Q) v G:=⟨fits.small,fits.room,fits.apart,fits.ports,fits.far⟩
   obtain ⟨L,sub,reads,pay⟩:=depth_witness_on_board K1 cp lower tri v G fit
   have two:2≤Q.whites:=by rcases Q.kind with k|k <;> omega
-  refine ⟨flipColors ⁻¹' L,?_,polarity_reads reads,?_⟩
+  refine ⟨KiwiLean.R398.flipColors ⁻¹' L,?_,polarity_reads reads,?_⟩
   · intro w neg
     exact sub (negative_flag_is_reflected_balanced two _ _ neg)
   · rw [polarity_law (finite_boxAround _ _) reads,dual_dual]

@@ -31,7 +31,7 @@ theorem split_shell_colors {k r T:ℕ}{c:Site}{w:Config}:
 
 theorem restrict_routes {k j r T:ℕ}{c:Site}{w:Config}(jk:j≤k)(h:monoRoutes k w c r T):monoRoutes j w c r T:=by
   let f:Fin j→Fin k:=fun i=>i.castLE jk
-  exact routes_of_bundle (bundleSelect (bundle_of_routes h).some f (fun _ _ e=>Fin.ext (congrArg Fin.val e)))
+  exact routes_of_bundle (bundleSelect (bundle_of_routes h).some f (fun _ _ e=>Fin.ext (congrArg (fun z:Fin k=>z.val) e)))
 
 theorem opening_preserves_routes {k r T:ℕ}{c x:Site}{w:Config}(h:monoRoutes k (update w x false) c r T):
     monoRoutes k (update w x true) c r T:=by

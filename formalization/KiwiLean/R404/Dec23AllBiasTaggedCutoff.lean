@@ -30,7 +30,7 @@ theorem arbitrary_bias_tagged_cutoff :
   have tN:t≤N:=(Nat.le_mul_of_pos_right _ (by positivity:0<(4:ℕ)^n)).trans fits
   have small:masks D I⊆U:=fun y hy=>(show latticeDist c y≤t/4 from inner hy).trans (by omega)
   have f (j:ι)(_hj:j∈I):(D j).Finite:=finite_boxAround _ _
-  have g (j:ι)(_hj:j∈I):ReadsSites (D j) (A j):=reads_fullPlaneArm _ _
+  have g (j:ι)(_hj:j∈I):Pivotal.ReadsSites (D j) (A j):=reads_fullPlaneArm _ _
   have scale (i:Fin n):t≤annularTrialScale t i.val:=Nat.le_mul_of_pos_right _ (by positivity)
   have last (i:Fin n):annularTrialScale t i.val≤N:=(annularTrialScale_mono t i.isLt.le).trans fits
   have vU:V⊆U:=by
@@ -45,7 +45,7 @@ theorem arbitrary_bias_tagged_cutoff :
     have high:latticeDist c x≤t/4:=inner h
     have tS:=scale i
     omega
-  have hRead:ReadsSites U (tests A I∩H):=by
+  have hRead:Pivotal.ReadsSites U (tests A I∩H):=by
     intro w b eq
     exact and_congr (all_reads D A I g w b (fun y hy=>eq y (small hy))) (failure_reads c t n w b (fun y hy=>eq y (vU hy)))
   have reconnect (i:Fin n):=

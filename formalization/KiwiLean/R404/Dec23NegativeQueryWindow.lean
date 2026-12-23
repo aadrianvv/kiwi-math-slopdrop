@@ -5,24 +5,24 @@ infinite-volume Bernoulli laws. Coordinates on the outward-from-critical
 parameter interval are reflected but the tested colors remain fixed. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.ArmMenger
-open Set Function MeasureTheory Real Pivotal KiwiLean.R398
+open Set Function MeasureTheory Real Pivotal KiwiLean.R398 KiwiLean.R398.Arm
 open scoped ENNReal Classical BigOperators
 
-theorem polarity_law {U:Set Site}{E:Set Config}(fin:U.Finite)(reads:ReadsSites U E)
-    (p:Icc (0:ℝ) 1):(siteLaw p).real (flipColors ⁻¹' E)=(siteLaw (unitInterval.symm p)).real E:=by
+theorem polarity_law {U:Set Site}{E:Set Config}(fin:U.Finite)(reads:Pivotal.ReadsSites U E)
+    (p:Icc (0:ℝ) 1):(siteLaw p).real (KiwiLean.R398.flipColors ⁻¹' E)=(siteLaw (unitInterval.symm p)).real E:=by
   have meas:MeasurableSet E:=by
     let _:Finite U:=fin.to_subtype
     rw [reads.preimage]
     exact (Set.to_countable _).measurableSet.preimage (measurePreserving_readColors U p).measurable
   exact (measurePreserving_flipColors p).measureReal_preimage meas.nullMeasurableSet
 
-theorem polarity_reads {U:Set Site}{E:Set Config}(reads:ReadsSites U E):ReadsSites U (flipColors ⁻¹' E):=by
+theorem polarity_reads {U:Set Site}{E:Set Config}(reads:Pivotal.ReadsSites U E):Pivotal.ReadsSites U (KiwiLean.R398.flipColors ⁻¹' E):=by
   intro w v eq
-  apply reads (flipColors w) (flipColors v)
+  apply reads (KiwiLean.R398.flipColors w) (KiwiLean.R398.flipColors v)
   intro x hx
   exact congrArg Bool.not (eq x hx)
 
-theorem creates_reads {U:Set Site}{E:Set Config}(reads:ReadsSites U E)(x:Site)(b:Bool):ReadsSites U (siteCreates E x b):=by
+theorem creates_reads {U:Set Site}{E:Set Config}(reads:Pivotal.ReadsSites U E)(x:Site)(b:Bool):Pivotal.ReadsSites U (siteCreates E x b):=by
   intro w v agree
   have a (y:Bool):update w x y∈E ↔ update v x y∈E:=by
     apply reads
@@ -36,28 +36,28 @@ def losingMass (U:Set Site)(fin:U.Finite)(E:Set Config)(p:Icc (0:ℝ) 1):ℝ:=
   letI:Fintype U:=fin.fintype
   ∑x:U,(siteLaw p).real (siteCreates E x.val false)
 
-theorem mass_reversal {U:Set Site}{E:Set Config}(fin:U.Finite)(reads:ReadsSites U E)(p:Icc (0:ℝ) 1):
-    physicalPositiveMass U fin (flipColors ⁻¹' E) p=losingMass U fin E (unitInterval.symm p):=by
+theorem mass_reversal {U:Set Site}{E:Set Config}(fin:U.Finite)(reads:Pivotal.ReadsSites U E)(p:Icc (0:ℝ) 1):
+    physicalPositiveMass U fin (KiwiLean.R398.flipColors ⁻¹' E) p=losingMass U fin E (unitInterval.symm p):=by
   let _:Fintype U:=fin.fintype
   unfold physicalPositiveMass losingMass
   apply Finset.sum_congr rfl
   intro x _
-  have substFlip (w:Config)(b:Bool):flipColors (update w x.val b)=update (flipColors w) x.val (!b):=by
+  have substFlip (w:Config)(b:Bool):KiwiLean.R398.flipColors (update w x.val b)=update (KiwiLean.R398.flipColors w) x.val (!b):=by
     funext y
     by_cases diff:y=x.val
-    · subst y;simp [flipColors]
-    · simp [flipColors,Function.update_of_ne diff]
-  have equal:siteCreates (flipColors ⁻¹' E) x.val true=flipColors ⁻¹' siteCreates E x.val false:=by
+    · subst y;simp [KiwiLean.R398.flipColors]
+    · simp [KiwiLean.R398.flipColors,Function.update_of_ne diff]
+  have equal:siteCreates (KiwiLean.R398.flipColors ⁻¹' E) x.val true=KiwiLean.R398.flipColors ⁻¹' siteCreates E x.val false:=by
     ext w
     simp only [siteCreates,mem_ofPred_eq,mem_preimage,substFlip,Bool.not_false,Bool.not_true]
   rw [equal]
   exact polarity_law fin (creates_reads reads _ _) p
 
-theorem reflected_growth {U:Set Site}(fin:U.Finite){E:Set Config}(reads:ReadsSites U E)
+theorem reflected_growth {U:Set Site}(fin:U.Finite){E:Set Config}(reads:Pivotal.ReadsSites U E)
     {p:Icc (0:ℝ) 1}(cp:(critical:ℝ)≤p){C:ℝ}
     (cap:∀u:Icc (0:ℝ) 1,(u:ℝ)∈Ioo (critical:ℝ) (p:ℝ)→losingMass U fin E (unitInterval.symm u)≤C):
     (siteLaw (unitInterval.symm p)).real E≤(siteLaw critical).real E+((p:ℝ)-critical)*C:=by
-  have b:=ordinary_growth_bound fin (polarity_reads reads) cp (fun u pos=>(mass_reversal fin reads u).le.trans (cap u pos))
+  have b:=ordinary_growth_bound fin (polarity_reads reads) (p:=critical) (q:=p) cp (fun u pos=>(mass_reversal fin reads u).le.trans (cap u pos))
   have neutral:unitInterval.symm critical=critical:=by apply Subtype.ext;change 1-(1/2:ℝ)=1/2;norm_num
   simpa only [polarity_law fin reads,neutral] using b
 
