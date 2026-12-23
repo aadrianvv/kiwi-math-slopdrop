@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23StrictInteriorField
 import KiwiLean.R404.TriangularFixedCircuitWidth
 
 /-! The exact §7 reservoir variable excludes the forced circuit itself.
@@ -11,9 +12,6 @@ open scoped ENNReal Classical Real ProbabilityTheory
 namespace KiwiLean.R404.Triangular
 namespace AnnularCandidate
 variable {l t : ℕ} (C : AnnularCandidate 0 l)
-
-def fixedInteriorCount (seed : Site) (ω : Config) : ℕ :=
-  (C.inside ∩ {x | Walk (openSites (C.forceCircuit ω)) seed x}).ncard
 
 theorem fixedComponent_eq_boundary_union {seed : Site} (hs : seed ∈ C.boundary) (ω : Config) :
     {x | Walk (openSites (C.forceCircuit ω)) seed x} =

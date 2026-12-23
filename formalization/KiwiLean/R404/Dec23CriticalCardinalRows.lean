@@ -47,14 +47,14 @@ theorem critical_positive_record_atoms_from_disk {c:ℝ} (hc:0<c)
     refine ⟨shieldConfinement_of_rectangle_intersection recordRectangleCrossingsIntersect hpos,
       fun j=>ud.trans (ringL (shieldCenter l j) l (by omega)), fun i hi=>uq.trans (link i hi),
       uq.trans root,fun j _=>uq.trans (cl (k+1) l hpos j),?_,fun L hp _=>(arms L hp).2,
-      fun Cseed hs=>tail (ltall.trans hl) Cseed hs,?_⟩
+      by intro center Cseed seed hs;exact tail (ltall.trans hl) Cseed.recenter hs,?_⟩
     · have h2:0<2*l:=by omega
       rw [origin_fullPlaneArm_eq_radius h2]
       calc _ = b*((2*(l:ℝ))^(-armExponent)) := by
              rw [Real.mul_rpow (by norm_num:(0:ℝ)≤2) (Nat.cast_nonneg l)];dsimp only [a];ring
            _ ≤ _ := by simpa only [Nat.cast_mul,Nat.cast_ofNat] using (arms (2*l) h2).1
     · intro center Cseed seed hs u' hu
-      exact freq (tall.trans hl) Cseed hs u' hu
+      exact freq (tall.trans hl) Cseed.recenter hs u' hu
   obtain ⟨s,a',c',sp,a'p,c'p,H⟩:=positive_records_from_eventual_ordinary B0 αp δp
     (critical_eventual_ordinary_records lmin (by omega) up u1 ap Kp.le Ap αp D1 chooseA data)
   refine ⟨s,a',c',sp,a'p,c'p,?_⟩

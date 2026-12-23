@@ -14,9 +14,9 @@ open scoped ENNReal Classical Topology BigOperators ProbabilityTheory
 theorem critical_canonical_marginal_frequency {K b:ℝ} (K0:0≤K) (bp:0<b)
     (arms:∀r:ℕ,0<r→ b*(r:ℝ)^(-armExponent) ≤ (siteLaw critical).real {ω|(r:ℝ≥0∞)≤clusterRadius ω} ∧
         (siteLaw critical).real {ω|(r:ℝ≥0∞)≤clusterRadius ω} ≤ K*(r:ℝ)^(-armExponent)):
-    ∃ α>0, ∃ D≥1, ∀ {l:ℕ},24000≤l → ∀ {center:Site} (C:AnnularCandidate center l) {seed:Site},
-      seed∈C.recenter.boundary → ∀u:ℝ,|u|≤Real.pi*(l:ℝ)^volumeExponent →
-      (let φ:=∫ ω,latticePhase (u/(l:ℝ)^volumeExponent) (C.recenter.fixedInteriorCount seed ω) ∂siteLaw critical
+    ∃ α>0, ∃ D≥1, ∀ {l:ℕ},24000≤l → ∀ (C:AnnularCandidate 0 l) {seed:Site},
+      seed∈C.boundary → ∀u:ℝ,|u|≤Real.pi*(l:ℝ)^volumeExponent →
+      (let φ:=∫ ω,latticePhase (u/(l:ℝ)^volumeExponent) (C.fixedInteriorCount seed ω) ∂siteLaw critical
        ‖φ‖≤1-α*min (u^2) 1 ∧ ‖φ‖≤D*Real.exp (-α*|u|^(1/volumeExponent))) := by
   obtain ⟨q,qp,W⟩:=record_critical_strip_windows
   let v:=q^201
@@ -24,8 +24,7 @@ theorem critical_canonical_marginal_frequency {K b:ℝ} (K0:0≤K) (bp:0<b)
   have rp:0<v^4:=pow_pos vp _
   obtain ⟨α,αp,D,D1,H⟩:=exists_fixedInterior_eq15 K0 bp rp (by norm_num:(0:ℝ)<1/4) rp rp vp
   refine ⟨α,αp,D,D1,?_⟩
-  intro l hl center C seed hs
-  let c:=C.recenter
+  intro l hl c seed hs
   have l1:1≤l:=by omega
   have black:StripWindow (unitInterval.symm critical) q l:=by
     have sc:unitInterval.symm critical=critical:=by apply Subtype.ext;change 1-(1/2:ℝ)=1/2;norm_num
