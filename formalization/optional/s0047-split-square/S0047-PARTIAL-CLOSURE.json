@@ -16,7 +16,8 @@
     "KiwiLean.S0047.FerrersIncidence",
     "KiwiLean.S0047.LargeWitness",
     "KiwiLean.S0047.TransversalPairing",
-    "KiwiLean.S0047.SignedContractionIff"
+    "KiwiLean.S0047.SignedContractionIff",
+    "KiwiLean.S0047.ProjectedSectorIdentification"
   ],
   "modules": [
     {
@@ -1068,6 +1069,244 @@
         "-DwarningAsError=true",
         "--error=hasSorry"
       ]
+    },
+    {
+      "module": "KiwiLean.S0047.ProjectedWordMask",
+      "source_sha256": "b40256cceaf4f2210e7b36e16c08338bae6227c163f9617c871bd2d131612539",
+      "object_sha256": "e3baa4f00b277cf5b9ed8541543b4c9a31c0aedf939a809b626628b1d761af58",
+      "direct": [
+        "KiwiLean.S0047.SignedContractionKernel",
+        "OAI.RepresentationTheory.Saxl.SupportSeparation"
+      ],
+      "log_sha256": "8d4ed6b38b74bb05a6a36fbaeb2cf709edf12502207ff049c32b57110ac4778f",
+      "ended_utc": "2026-12-23T03:13:22.284313+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.ProjectedContraction",
+      "source_sha256": "9473931f051e1b743c89b0de2f4d9d357da1887ef9c76f87d6e6346f9321d985",
+      "object_sha256": "cb285119a78aafa3efec097e57e19b412119909df89aefc1667d3972ebb859f9",
+      "direct": [
+        "KiwiLean.S0047.ProjectedWordMask"
+      ],
+      "log_sha256": "827b23de2c30afbb299e7e0278cc091f9bbb6be5738549c1882bc2482bfd8257",
+      "ended_utc": "2026-12-23T03:13:28.394543+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.UniversalSquare.Specht.ColumnReorder",
+      "source_sha256": "6d9c28ff7267bce4e2ac8368946f287cc447f74a1b30cd8ccd63917573a5b5b1",
+      "object_sha256": "cfaa9834085578a390f2bfcda2336e1912ea1e6e89f81ecaa2fdc19234485062",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.ColumnContraction",
+        "OAI.RepresentationTheory.Saxl.RepeatedProjection"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T03:10:52.476088+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.UniversalSquare.Specht.FlagColumns",
+      "source_sha256": "dc0b49082828d62e5e07879be8e1782be545832ca0d89fe36eb020a891fc2e99",
+      "object_sha256": "cd838bf9d29babcea6d6a74c3ab4a5a3231c6e5c69ebafe79b48fb508a77a81b",
+      "direct": [
+        "OAI.RepresentationTheory.UniversalSquare.Specht.ColumnReorder"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T03:10:59.661479+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.UniversalSquare.Specht.ZeroColumns",
+      "source_sha256": "441e2e546b4fac82d3884bb4bcfe48254f751e8b242ca323dc6d2fb73b27ae70",
+      "object_sha256": "42b6ac6130bef8f30472f629cae7f449cfe3c50ca1a735b4f771457678adcfe6",
+      "direct": [
+        "OAI.RepresentationTheory.UniversalSquare.Specht.ColumnReorder"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T03:11:06.412557+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.UniversalSquare.Contraction.SymmetricPairs",
+      "source_sha256": "31f2672aea9c6e77a018d5aa18745036129ab4cc1e3eeb55145077a95db3a889",
+      "object_sha256": "9e593d273fae87849fa28262cfe4b111351473ca9d5416cb9a56c73099527c6a",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.PositionTensor"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T03:11:10.394906+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.UniversalSquare.Support.SingletonPairs",
+      "source_sha256": "8e70ec83925f6db5553ba86b1ef35d87a128ba61836925ad75f46b051bc5b25f",
+      "object_sha256": "97138acf618f3ab8b8bef703827f6a8d639ca7c84c08b431ec398d4b56a49fe4",
+      "direct": [
+        "OAI.RepresentationTheory.UniversalSquare.Contraction.SymmetricPairs",
+        "OAI.RepresentationTheory.Saxl.BandFactorization"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T03:11:14.712160+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.UniversalSquare.Specht.StandardColumns",
+      "source_sha256": "bf0d9d442c5c09f1dd3919740f263e36efd194653c3336b35868b1a6467cd5fa",
+      "object_sha256": "f88234bb49a4c97ec4a2b040f2b02c99ff52645efc08a002280e98ba25211406",
+      "direct": [
+        "OAI.RepresentationTheory.UniversalSquare.Specht.FlagColumns",
+        "OAI.RepresentationTheory.UniversalSquare.Specht.ZeroColumns",
+        "OAI.RepresentationTheory.UniversalSquare.Support.SingletonPairs"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T03:11:18.807751+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.UniversalSquare.Support.WordRelabel",
+      "source_sha256": "38c089981c7074dd9546564c50a83396041db78a7d3f953054c47d402a653286",
+      "object_sha256": "3ca52fd1f4ecb1b78aec3fce3cdb25c55310690174e42a86f4fd35a68543e684",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.BandFactorization",
+        "OAI.RepresentationTheory.Saxl.RepeatedProjection"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T03:11:41.250490+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.UniversalSquare.Contraction.GeneralDetection",
+      "source_sha256": "042bb354992ef3ff25372d4b32ae9b414ebe5a1d48791f80fa310109d295411e",
+      "object_sha256": "e367afa666c2a68d5f4372cba32cb071acf5960bafe04530881b060d70101828",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.SpechtDuality"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T03:11:45.479770+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.UniversalSquare.Support.CommonBasis",
+      "source_sha256": "64b071c1b6141ee7b6849be03d2b4bcbaa9bb93fb4111a3130d04d6ae283abcb",
+      "object_sha256": "3ffbddd6694bf10b96a8995d03d41ad3b8d771770b439ae02901c957e7847419",
+      "direct": [
+        "OAI.RepresentationTheory.UniversalSquare.Contraction.PolynomialDetection",
+        "OAI.RepresentationTheory.UniversalSquare.Contraction.GeneralDetection",
+        "OAI.RepresentationTheory.Saxl.BandFactorization"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T03:11:50.780718+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.UniversalSquare.Semigroup.SemigroupTensor",
+      "source_sha256": "2d56e4a81b2d2eeef69f1a60d3d2971aebd2295c3deebbf2bcab7ba46afa3244",
+      "object_sha256": "a077612479fbc9d2c5db147f63b02615262c386c387635250995c66a62c009c5",
+      "direct": [
+        "OAI.RepresentationTheory.UniversalSquare.Specht.StandardColumns",
+        "OAI.RepresentationTheory.UniversalSquare.Support.WordRelabel",
+        "OAI.RepresentationTheory.UniversalSquare.Support.CommonBasis",
+        "KiwiLean.S0047.TensorPolytabloidSpan"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T03:11:56.072205+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.ProjectedPacketProduct",
+      "source_sha256": "32ecbe45e378cb5f5f87dab69e46e872c5b0dd31b186237c60c7023e8af8d565",
+      "object_sha256": "28600523f91a7cad60479289b51456adff060e55e5ccf28fbeeb55afc692afe0",
+      "direct": [
+        "KiwiLean.S0047.ProjectedWordMask",
+        "OAI.RepresentationTheory.UniversalSquare.Semigroup.SemigroupTensor"
+      ],
+      "log_sha256": "6e11d55aed9b17c270b84b8d774809467dc887f824b32ec45e3def85b449948d",
+      "ended_utc": "2026-12-23T03:13:57.466409+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.ProjectedPacketRealization",
+      "source_sha256": "75a27c761a0bcc2b24f07ec010a329fa5c35fa71384cce27f27a25fdc91aa9ac",
+      "object_sha256": "628e40f9a37e456dd8f549d477771cc39572cb383e8faf52661908731a41b3fd",
+      "direct": [
+        "KiwiLean.S0047.ProjectedContraction",
+        "KiwiLean.S0047.ProjectedPacketProduct"
+      ],
+      "log_sha256": "3bfc98567af56043d8c21d408f5c93dcde9aff760875fffcf2d0dc8e6864955f",
+      "ended_utc": "2026-12-23T03:14:26.212301+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.ProjectedSectorIdentification",
+      "source_sha256": "3c310f51109906d2c3f05599879bfa664b534c27229c062f440c4f751902a570",
+      "object_sha256": "c37a909a45d41ec97b8fec03a23bad9e30c07ac04431a657039783d5d592772b",
+      "direct": [
+        "KiwiLean.S0047.ProjectedPacketRealization"
+      ],
+      "log_sha256": "5a0ab292e761ad7df7949a825b8fc6e6a490822ade30f1e2c6d0e90287d2ba79",
+      "ended_utc": "2026-12-23T03:16:44.038713+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
     }
   ],
   "axiom_traces": [
@@ -1119,6 +1358,14 @@
     "'KiwiLean.S0047.Contraction.pairFlip_spechtTensorMap' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'KiwiLean.S0047.Contraction.signedPair_test' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'KiwiLean.S0047.Contraction.signed_positive_of_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]",
-    "'KiwiLean.S0047.Contraction.signed_positive_iff_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    "'KiwiLean.S0047.Contraction.signed_positive_iff_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.Contraction.wordMask_split' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.Contraction.wordMask_flip' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.Contraction.compressed_iff_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.Contraction.signedWords_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.Contraction.packet_append' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.Contraction.compressed_iff_packet' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.Contraction.compressed_signed_semigroup' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.Contraction.compressed_is_eigenspace' depends on axioms: [propext, Classical.choice, Quot.sound]"
   ]
 }

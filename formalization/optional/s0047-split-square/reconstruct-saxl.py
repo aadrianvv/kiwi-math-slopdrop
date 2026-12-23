@@ -22,9 +22,19 @@ def main():
   source=(args.upstream/'lean'/rel).read_bytes() if args.upstream else urllib.request.urlopen(f"https://raw.githubusercontent.com/openai/math/{M['commit']}/lean/{rel}",timeout=60).read()
   if git_blob(source)!=row['git_blob'] or sha(source)!=row['upstream_sha256']: raise ValueError(f'upstream source mismatch: {rel}')
   raw=source.decode().splitlines(keepends=True);last=len(raw)
-  for lo,hi,before,after in reversed(row['edits']):
-   if hi>last or raw[lo:hi]!=before:raise ValueError(f'port hunk mismatch: {rel}')
-   raw[lo:hi]=after;last=lo
+  if 'pieces' in row:
+   out=[];cursor=0
+   for piece in row['pieces']:
+    if piece[0]=='copy':
+     lo,hi=piece[1:];assert 0<=cursor<=lo<=hi<=len(raw)
+     out.extend(raw[lo:hi]);cursor=hi
+    elif piece[0]=='literal':out.extend(piece[1])
+    else:raise ValueError(f'unknown source operation: {rel}')
+   raw=out
+  else:
+   for lo,hi,before,after in reversed(row['edits']):
+    if hi>last or raw[lo:hi]!=before:raise ValueError(f'port hunk mismatch: {rel}')
+    raw[lo:hi]=after;last=lo
   result=''.join(raw).encode()
   if sha(result)!=row['ported_sha256']:raise ValueError(f'ported source mismatch: {rel}')
   out=dest/path
