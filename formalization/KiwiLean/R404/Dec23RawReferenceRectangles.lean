@@ -32,6 +32,7 @@ theorem JointFisherGeometry.all_reference_arms {a q k U:ℝ} (G:JointFisherGeome
       apply fromR p L lp T ((le_max_right _ _).trans large) Tp sz
       unfold T referenceRadius
       rw [←Real.rpow_mul (abs_nonneg _),show (-(4/3:ℝ))*(-(3/4:ℝ))=1 by norm_num,Real.rpow_one,one_mul]
+      exact le_rfl
     have lpos:0<(L:ℝ):=by exact_mod_cast lp
     have bound: (L:ℝ)^armExponent≤A:=(Real.rpow_le_rpow lpos.le (sz.trans (le_of_not_ge large)) ae).trans (le_max_right _ _)
     refine (show (siteLaw p).real (fullPlaneArm 0 L)≤1 from measureReal_le_one).trans ?_

@@ -1,6 +1,6 @@
-import KiwiLean.R404.Dec23UniformFisherWindow
+import KiwiLean.R404.Dec23FisherWindowModel
 import KiwiLean.R404.Dec23OrdinaryStripGeometry
-import KiwiLean.R404.Dec23PhysicalDyadicShells
+import KiwiLean.R404.Dec23FisherShellModel
 
 /-! The integer strip mesh from the all-parameter compact-aperture estimate
 simultaneously supplies every physical Fisher trial up to the actual bound 4s≤R. -/
@@ -29,7 +29,7 @@ theorem JointFisherGeometry.fisher {a q k U Λ:ℝ} (G:JointFisherGeometry Λ 1 
   refine ⟨by linarith only [bound.1,ce],by linarith only [bound.2,ce],?_⟩
   intro s sp room
   let m:=⌊a*R⌋₊
-  have m1:1≤m:=Nat.le_floor (by linarith)
+  have m1:1≤m:=Nat.le_floor (by norm_num;linarith only [height])
   have m2:a*R/2≤(m:ℝ):=by linarith only [Nat.lt_floor_add_one (a*R),height]
   have size:6*s≤J*m:=by
     have big:=mul_le_mul_of_nonneg_right Ja Rp.le
