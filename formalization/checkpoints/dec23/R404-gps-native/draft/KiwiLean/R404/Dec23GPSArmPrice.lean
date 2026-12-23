@@ -17,7 +17,7 @@ private theorem q_T (r T : ℝ) (hr : 0≤r) (ht : 0≤T) :
   linarith only [Real.add_one_le_exp (-(r*T))]
 
 theorem quad_price (Q : Quad Plane) : ∃ K : ℝ,0<K ∧
-    ∀ {R T rate b : ℝ} (rp : 0<R) (r1 : 1≤R) (hr : 0≤rate) (hT : 0≤T) (t : ℕ) (keep : Config→Set Site),
+    ∀ {R T rate b : ℝ} (rp : 0<R) (_r1 : 1≤R) (hr : 0≤rate) (hT : 0≤T) (t : ℕ) (keep : Config→Set Site),
     let q := activatedBias rate T hr hT
     0≤b → (∀i∈around rp Q, R^(5/4:ℝ)*((siteLaw half).prod (siteLaw q)).real (coreRisk i t keep)≤b) →
       q.val*(∑i : around rp Q,((siteLaw half).prod (siteLaw q)).real (coreRisk i t keep))≤K*T*(rate*R^(3/4:ℝ))*b := by

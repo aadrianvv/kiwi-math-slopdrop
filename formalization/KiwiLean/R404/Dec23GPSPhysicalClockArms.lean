@@ -15,26 +15,42 @@ open PlaneCell
 
 variable {w : Config} {i : Site} {t : ℕ}
 
-def CyclicRays.ray (W : CyclicRays w i t) (n : Fin 4) :
-    Ray w (Clock.parityColor true n) i (starRay i (quadTags W.a W.j W.b W.k n)) t := by
-  fin_cases n
-  · exact W.whiteA
-  · exact W.blackJ
-  · exact W.whiteB
-  · exact W.blackK
+structure Strand (w : Config) (i : Site) (t : ℕ) where
+  col : Bool
+  start : Site
+  region : Set Site
+  target : Site
+  good : ∀z∈region,z≠i ∧ w z=col ∧ z∈boxAround i t
+  far : latticeDist i target=t
+  walk : Walk region start target
 
-theorem Ray.disjoint_colors {a b : Site} {c d : Bool} (A : Ray w c i a t) (B : Ray w d i b t) (ne : c≠d) :
-    Disjoint A.region B.region := disjoint_left.mpr fun z za zb => ne ((A.good z za).2.1.symm.trans (B.good z zb).2.1)
+def Ray.strand {c : Bool} {a : Site} (x : Ray w c i a t) : Strand w i t :=
+  ⟨c,a,x.region,x.target,x.good,x.far,x.walk⟩
+def CyclicRays.ray (W : CyclicRays w i t) (n : Fin 4) : Strand w i t :=
+  match n.val with
+  | 0 => W.whiteA.strand
+  | 1 => W.blackJ.strand
+  | 2 => W.whiteB.strand
+  | _ => W.blackK.strand
+
+theorem CyclicRays.ray_color (W : CyclicRays w i t) (n : Fin 4) : (W.ray n).col=Clock.parityColor true n := by
+  fin_cases n <;> rfl
+theorem CyclicRays.ray_start (W : CyclicRays w i t) (n : Fin 4) :
+    (W.ray n).start=starRay i (quadTags W.a W.j W.b W.k n) := by
+  fin_cases n <;> simp [CyclicRays.ray,Ray.strand,quadTags]
 
 theorem CyclicRays.disjoint (W : CyclicRays w i t) {a b : Fin 4} (ne : a≠b) :
     Disjoint (W.ray a).region (W.ray b).region := by
-  fin_cases a <;> fin_cases b <;> first
-  | exact (ne rfl).elim
-  | exact W.whites
-  | exact W.whites.symm
-  | exact W.blacks
-  | exact W.blacks.symm
-  | apply Ray.disjoint_colors;decide
+  by_cases diff : (W.ray a).col≠(W.ray b).col
+  · exact disjoint_left.mpr fun z za zb => diff (((W.ray a).good z za).2.1.symm.trans ((W.ray b).good z zb).2.1)
+  · rw [W.ray_color a,W.ray_color b] at diff
+    fin_cases a <;> fin_cases b <;> first
+    | exact (ne rfl).elim
+    | exact (diff (by decide)).elim
+    | exact W.whites
+    | exact W.whites.symm
+    | exact W.blacks
+    | exact W.blacks.symm
 
 def physicalArms (i : Site) (t : ℕ) (w : Config) : Prop :=
   ∃ A : Clock.Threads (shiftConfig i w) {z | latticeDist 0 z=t}, ∀n, A.region n ⊆ boxAround 0 t
@@ -57,14 +73,15 @@ theorem CyclicRays.to_clock (W : CyclicRays w i t) : physicalArms i t w := by
     exact disjoint_left.mpr (fun _ a b => disjoint_left.mp (W.disjoint (fun e => jk (add_left_cancel e))) a b)
   · intro n z hz
     obtain ⟨off,col,_⟩ := (rays n).good (i+z) hz
-    exact ⟨fun eq => off (eq ▸ add_zero _),col.trans (rotate_color s n)⟩
+    exact ⟨fun eq => off (eq ▸ add_zero _),col.trans ((W.ray_color (s+n)).trans (rotate_color s n))⟩
   · intro n
     refine ⟨-i+(rays n).target,(move _).trans (rays n).far,?_⟩
     have H := (rays n).walk.add_left (-i) (V:=regions n) (fun u hu => by
       change i+(-i+u)∈(rays n).region;simpa only [add_neg_cancel_left] using hu)
     have S := clock_to_star i (quadTags W.a W.j W.b W.k (s+n))
-    rw [← S,neg_add_cancel_left] at H
-    exact H
+    have E : -i+(rays n).start = Clock.neighbor (clockDir W.a W.j W.b W.k s n) := by
+      rw [show (rays n).start = _ from W.ray_start (s+n),←S,neg_add_cancel_left];rfl
+    rw [←E];exact H
 
 theorem physical_pivot {D A B : Set Site} {i : Site} {w : Config} {t : ℕ} (ht : 2≤t)
     (room : boxAround i (t+1) ⊆ D) (away : Disjoint (boxAround i (t+1)) (A∪B))

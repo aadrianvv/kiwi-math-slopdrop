@@ -9,9 +9,9 @@ open Real Set Function MeasureTheory ProbabilityTheory
 open scoped ENNReal BigOperators Classical
 namespace KiwiLean.R404.Triangular.GPSLocal
 
-theorem physical_congr {i : Site} {t : ℕ} {u v : Config} (same : EqOn u v (boxAround i t ∖ {i})) :
+theorem physical_congr {i : Site} {t : ℕ} {u v : Config} (same : EqOn u v (boxAround i t \ {i})) :
     physicalArms i t u ↔ physicalArms i t v := by
-  have move {a b : Config} (eq : EqOn a b (boxAround i t ∖ {i})) : physicalArms i t a → physicalArms i t b := by
+  have move {a b : Config} (eq : EqOn a b (boxAround i t \ {i})) : physicalArms i t a → physicalArms i t b := by
     rintro ⟨A,loc⟩
     refine ⟨{A with colored := ?_},loc⟩
     intro n z hz
@@ -53,14 +53,14 @@ def developing (i : Site) (t : ℕ) (w act : Config) : Prop :=
   ∃u : Config,(∀j,j≠i → u j≠w j → act j=true) ∧ physicalArms i t u
 
 theorem developing_local {i : Site} {t : ℕ} {w w' a a' : Config}
-    (we : EqOn w w' (boxAround i t ∖ {i})) (ae : EqOn a a' (boxAround i t ∖ {i})) :
+    (we : EqOn w w' (boxAround i t \ {i})) (ae : EqOn a a' (boxAround i t \ {i})) :
     developing i t w a ↔ developing i t w' a' := by
-  have send {x y b c : Config} (e1 : EqOn x y (boxAround i t ∖ {i})) (e2 : EqOn b c (boxAround i t ∖ {i})) :
+  have send {x y b c : Config} (e1 : EqOn x y (boxAround i t \ {i})) (e2 : EqOn b c (boxAround i t \ {i})) :
       developing i t x b → developing i t y c := by
     rintro ⟨U,allowed,hit⟩
-    let V (j : Site) := if j∈boxAround i t ∖ {i} then U j else y j
+    let V (j : Site) := if j∈boxAround i t \ {i} then U j else y j
     refine ⟨V,fun j ne nd => ?_,(physical_congr (fun z hz => by simp [V,hz])).mp hit⟩
-    by_cases h : j∈boxAround i t ∖ {i}
+    by_cases h : j∈boxAround i t \ {i}
     · rw [←e2 h];exact allowed j ne (fun q => nd (by simp [V,h,q,e1 h]))
     · exact (nd (by simp [V,h])).elim
   exact ⟨send we ae,send we.symm ae.symm⟩
@@ -71,7 +71,7 @@ theorem developing_meas (i : Site) (t : ℕ) : MeasurableSet {p : Config×Config
   let A : Set ((S→Bool) × (S→Bool)) := {a | developing i t (GPSPlane.fill S a.1) (GPSPlane.fill S a.2)}
   have eq : {p : Config × Config | developing i t p.1 p.2}=view ⁻¹' A := by
     ext p
-    have H (w : Config) : EqOn w (GPSPlane.fill S (S.restrict w)) (boxAround i t ∖ {i}) := by
+    have H (w : Config) : EqOn w (GPSPlane.fill S (S.restrict w)) (boxAround i t \ {i}) := by
       intro j jb
       have jS : j∈S := by simpa only [S,Set.Finite.mem_toFinset] using jb.1
       simp [GPSPlane.fill,jS,Finset.restrict]

@@ -17,7 +17,7 @@ def Ray.rebase {w : Config} {col : Bool} {i a b : Site} {t : ℕ} (u : Ray w col
     Ray w col i b t := ⟨u.region,u.target,u.good,u.far,e ▸ u.walk⟩
 
 def Ray.recolor {w v : Config} {col : Bool} {i a : Site} {t : ℕ} (u : Ray w col i a t)
-    (e : EqOn w v ((boxAround i t) ∖ {i})) : Ray v col i a t :=
+    (e : EqOn w v ((boxAround i t) \ {i})) : Ray v col i a t :=
   ⟨u.region,u.target,fun z hz => ⟨(u.good z hz).1,(e ⟨(u.good z hz).2.2,(u.good z hz).1⟩).symm.trans (u.good z hz).2.1,
       (u.good z hz).2.2⟩,u.far,u.walk⟩
 
@@ -39,12 +39,12 @@ theorem gaps_distinct {a j b k : Fin 6} (ab : a≠b) (f : cyclicBetween a j b) (
     j≠k := by
   rintro rfl
   by_cases h : a<b
-  · rw [cyclicBetween,if_pos h] at f
-    rw [cyclicBetween,if_neg (not_lt.mpr h.le)] at g
+  · rw [cyclicBetween,ite_eq_left h] at f
+    rw [cyclicBetween,ite_eq_right (not_lt.mpr h.le)] at g
     obtain ⟨q,r⟩ := f;rcases g with g|g <;> omega
   · have h' : b<a := lt_of_le_of_ne (le_of_not_gt h) ab.symm
-    rw [cyclicBetween,if_neg h] at f
-    rw [cyclicBetween,if_pos h'] at g
+    rw [cyclicBetween,ite_eq_right h] at f
+    rw [cyclicBetween,ite_eq_left h'] at g
     obtain ⟨q,r⟩ := g;rcases f with f|f <;> omega
 
 theorem protected_cyclic_pivot {D A B : Set Site} {i : Site} {w : Config} {t : ℕ} (ht : 2≤t)
@@ -131,7 +131,7 @@ theorem protected_cyclic_pivot {D A B : Set Site} {i : Site} {w : Config} {t : �
   obtain ⟨bidx,eb⟩ := starRay_surjective_neighbor adjB
   have neq : a≠b := fun eq => separate (eq ▸ C.center_mem_inside oa)
   obtain ⟨j,l,jf,lb,cj,cl⟩ := actual_star_sectors C aidx bidx (by rwa [ea]) (by rwa [eb]) (by rwa [ea,eb])
-  have dj : starRay i j ≠ starRay i l := fun e => gaps_distinct (fun f => neq (ea.symm.trans (f ▸ eb))) jf lb (starRay_injective i e)
+  have dj : starRay i j ≠ starRay i l := fun e => gaps_distinct (fun f => neq (ea.symm.trans ((congrArg (starRay i) f).trans eb))) jf lb (starRay_injective i e)
   have imem : i∈C.vertices := cj.elim (fun h => (C.edge_endpoints_mem_vertices h).1) (fun h => (C.edge_endpoints_mem_vertices h).2)
   obtain ⟨u,v,ex,RA,RB,db⟩:=C.actual_cycle_fork (show 1≤t by omega) imem farC
     (fun z hz small => closedC z hz ((show latticeDist i z≤t from small).trans (Nat.le_succ t)))
@@ -139,7 +139,7 @@ theorem protected_cyclic_pivot {D A B : Set Site} {i : Site} {w : Config} {t : �
   have el := ex _ cl
   have matchBlack : (starRay i j=u ∧ starRay i l=v) ∨ (starRay i j=v ∧ starRay i l=u) := by
     rcases ej with e|e <;> rcases el with f|f <;> grind
-  have liftC : EqOn lo w (boxAround i t ∖ {i}) := fun z hz => Function.update_of_ne hz.2 false w
+  have liftC : EqOn lo w (boxAround i t \ {i}) := fun {z} hz => Function.update_of_ne (show z≠i from hz.2) false w
   let I := Icc 0 (k-1)
   let J := Icc (k+1) p.length
   have swi : Walk (p.getVert '' I) a x := by
@@ -152,11 +152,11 @@ theorem protected_cyclic_pivot {D A B : Set Site} {i : Site} {w : Config} {t : �
   have good (q : ℕ) (ln : q≤p.length) (diff : q≠k) : p.getVert q≠i ∧ w (p.getVert q)=true := by
     have offq : p.getVert q≠i := fun e => diff (simple.getVert_injOn ln kn (e.trans ki.symm))
     exact ⟨offq,by simpa only [lo,openSites,mem_ofPred_eq,Function.update_of_ne offq] using (seg q ln diff).1⟩
-  let O : Ray w true i a t := ⟨_,xa,(by
+  let O : Ray w true i a t := ⟨(p.getVert '' I)∩boxAround i t,xa,(by
     rintro z ⟨⟨q,hq,rfl⟩,hz⟩
     obtain ⟨ne,col⟩:=good q (by have := hq.2;omega) (by have := hq.2;omega)
     exact ⟨ne,col,hz⟩),atRad,wi⟩
-  let P : Ray w true i b t := ⟨_,yb,(by
+  let P : Ray w true i b t := ⟨(p.getVert '' J)∩boxAround i t,yb,(by
     rintro z ⟨⟨q,hq,rfl⟩,hz⟩
     obtain ⟨ne,col⟩:=good q hq.2 (by have := hq.1;omega)
     exact ⟨ne,col,hz⟩),btRad,wj⟩

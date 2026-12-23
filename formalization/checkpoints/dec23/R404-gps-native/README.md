@@ -277,6 +277,10 @@ The all-time metric sums, count rescaling and stable interpolation of two signed
 
 The actual physical process now satisfies `protected_cutoff_cost` and `signed_window_metric_bound` on all of the signed continuous-time window, with a genuine product-law local omitted-pivot cost, no assertion about a.s. cylinder events on an uncountable time set, and only finitely many physical probes. `quad_mesh_count` supplies the exact quadratic site count that matches the critical four-arm exponent and activation rate. These are native on the original common source, not a significance threshold estimate. Separately `ClockBins.mass_sandwich` supplies the true first-arrival physical spacetime quadrature in arbitrary disjoint bins, no independent re-timing per bin or total-mass bound. `LatticeCycle.actual_cycle_fork` proves that both arcs from the two actual incident edges of the separator reach the shell as disjoint closed paths avoiding the central hexagon. The subsequent complete angular landing argument, Cox readout with initial state carried jointly, and probabilistic comparison against the real epsilon-cutoff are drafts until each appears in the source-matched strict receipt. The GPS/Smirnov process and unmarked pivotal scaling limits and near-critical cluster-area inputs have not become new Lean axioms.
 
+## Literal alternating clock event, 08:39 UTC
+
+The original common-source theorem `GPSPlane.true_guarded_alternating` now passes native Lean at the standard three axioms. A guarded discrepancy in the true scaled Voronoi mosaic exposes a changed site whose true finite punctured box has four pairwise-disjoint paths, in the cyclically alternating order of the *six exact incoming directions* of the project's original `Clock.Threads`. This is not a two-open/two-closed count or a guessed separation rule. The checked physical pivot module is accompanied by the actual-star sector proof, separator-arc splitting, parity and order conversion, and the original `TriangularClockThreads`. Other newly checked independent modules are the mass-uniform disjoint first-arrival time-bin kernel and the homeomorphism matching a specified boundary arc on its full two-arc Jordan model. None assumes a continuum marked law. The local four-arm stability estimate of GPS Lemmas 8.4–8.5, the continuum critical pivotal-measure limit, and the network convergence still remain proof obligations. Drafts include actual two-field finite one-bit exposure, two-spoke winding, finite switched-network and explicit sampled Poisson-cloud constructions; only source-hash-matched compiler receipts count as strict.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
@@ -285,12 +289,15 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSAlmostCrossing`
 - `KiwiLean.R404.Dec23GPSAnnealedCutoffError`
 - `KiwiLean.R404.Dec23GPSAnnealedPivotal`
+- `KiwiLean.R404.Dec23GPSArcBoundaryMatch`
 - `KiwiLean.R404.Dec23GPSArcNearest`
 - `KiwiLean.R404.Dec23GPSAtomicPivotalMean`
+- `KiwiLean.R404.Dec23GPSBinnedKernel`
 - `KiwiLean.R404.Dec23GPSBumpExpectation`
 - `KiwiLean.R404.Dec23GPSCadlagMarks`
 - `KiwiLean.R404.Dec23GPSCalibration`
 - `KiwiLean.R404.Dec23GPSClockIntervals`
+- `KiwiLean.R404.Dec23GPSClockLandingOrder`
 - `KiwiLean.R404.Dec23GPSClosedCrossings`
 - `KiwiLean.R404.Dec23GPSCofinalCutoffs`
 - `KiwiLean.R404.Dec23GPSConditionalMarks`
@@ -310,6 +317,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSLocalActivation`
 - `KiwiLean.R404.Dec23GPSLocalBump`
 - `KiwiLean.R404.Dec23GPSLocalCollar`
+- `KiwiLean.R404.Dec23GPSLocalCyclicArms`
 - `KiwiLean.R404.Dec23GPSLocalPivotArms`
 - `KiwiLean.R404.Dec23GPSLocalSignedWindow`
 - `KiwiLean.R404.Dec23GPSLocalTileCount`
@@ -320,6 +328,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSMonotoneChains`
 - `KiwiLean.R404.Dec23GPSMovingSkeleton`
 - `KiwiLean.R404.Dec23GPSMovingTime`
+- `KiwiLean.R404.Dec23GPSPhysicalClockArms`
 - `KiwiLean.R404.Dec23GPSPhysicalCox`
 - `KiwiLean.R404.Dec23GPSPhysicalCutoffError`
 - `KiwiLean.R404.Dec23GPSPhysicalDilation`
@@ -348,6 +357,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSSignedCutoffDriver`
 - `KiwiLean.R404.Dec23GPSSignedUnmarkedDriver`
 - `KiwiLean.R404.Dec23GPSSpaceTimePoisson`
+- `KiwiLean.R404.Dec23GPSStarSectors`
 - `KiwiLean.R404.Dec23GPSStateAction`
 - `KiwiLean.R404.Dec23GPSTwoSidedClocks`
 - `KiwiLean.R404.Dec23GPSUncoloredPivotalDriver`

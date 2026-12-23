@@ -35,7 +35,7 @@ theorem observed_exact {H : Config→ℝ} (mH : Measurable H) {K : ℝ} (bound :
     physical_two_clocks.map_eq,integral_prod _ I]
   apply integral_congr_ae (Eventually.of_forall (fun w => ?_))
   change (∫u,H w*(testField S f (w,u.1)*testField S g (w,u.2)) ∂clockPairLaw)=_
-  rw [integral_const_mul,integral_prod_mul (μ:=markLaw) (ν:=markLaw) (fun u => testField S f (w,u)) (fun v => testField S g (w,v)),
+  rw [integral_const_mul,clockPairLaw,integral_prod_mul (μ:=markLaw) (ν:=markLaw) (fun u => testField S f (w,u)) (fun v => testField S g (w,v)),
     integral_testField S mf w,integral_testField S mg w]
 
 private theorem pair_error {a b c d u : ℝ} (b0 : 0≤b) (b1 : b≤1) (c0 : 0≤c) (c1 : c≤1)
@@ -47,7 +47,7 @@ private theorem pair_error {a b c d u : ℝ} (b0 : 0≤b) (b1 : b≤1) (c0 : 0�
     ((mul_le_of_le_one_left (abs_nonneg _) c1).trans second)
 
 variable {J Z X : Type*} [Fintype J] [TopologicalSpace Z] [MeasurableSpace Z] [OpensMeasurableSpace Z]
-variable [MeasurableSpace (FiniteMeasure Z)] [OpensMeasurableSpace (FiniteMeasure Z)]
+variable [MeasurableSpace (FiniteMeasure Z)]
 variable [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
 variable [OpensMeasurableSpace (X × FiniteMeasure Z)]
 
@@ -74,9 +74,11 @@ theorem joint_clock_readout (S : ℕ→Finset Site) (r : ℕ→ℝ≥0)
   let F : (X × FiniteMeasure Z) →ᵇ ℝ :=
     H.compContinuous ⟨Prod.fst,continuous_fst⟩ * GPSPoisson.poissonTest.compContinuous ⟨_,C⟩
   have bil (y : Z) : 0≤bill y := add_nonneg (B.bill_nn φ nn y) (B.bill_nn ψ mm y)
+  have evpos (m : FiniteMeasure Z) : 0≤GPSBump.evaluate bill m := integral_nonneg bil
+  have onepos (m : FiniteMeasure Z) : 0≤GPSBump.evaluate (B.bill φ nn) m := integral_nonneg (B.bill_nn φ nn)
   have Fval (p : X × FiniteMeasure Z) : F p = H p.1*Real.exp (-(GPSBump.evaluate bill p.2)) := by
     change H p.1*Real.exp (-max 0 (GPSBump.evaluate bill p.2))=_
-    rw [max_eq_right (integral_nonneg bil)]
+    rw [max_eq_right (evpos p.2)]
   have l := ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.mp weak F
   have cv : Tendsto Jn atTop (𝓝 (∫p,H p.1*Real.exp (-(GPSBump.evaluate bill p.2)) ∂(ν:Measure (X × FiniteMeasure Z)))) := by
     simp_rw [← Fval]
@@ -105,10 +107,10 @@ theorem joint_clock_readout (S : ℕ→Finset Site) (r : ℕ→ℝ≥0)
     rw [show Y n = ∫ w, L n w*(spaceTimeLaplace (S n) (f n w)*spaceTimeLaplace (S n) (g n w)) ∂siteLaw half from
       observed_exact (hL n) (bound n) _ (mf n) (mg n) (fun w i _ u => nf n w i u) (fun w i _ u => ng n w i u)]
     let P w := spaceTimeLaplace (S n) (f n w)*spaceTimeLaplace (S n) (g n w)
-    have p1 (w) := spaceTimeLaplace_mem _ (mf n) (fun v i _ u => nf n v i u) w
-    have p2 (w) := spaceTimeLaplace_mem _ (mg n) (fun v i _ u => ng n v i u) w
+    have p1 (w) := spaceTimeLaplace_mem (S n) (mf n) (fun v i _ u => nf n v i u) w
+    have p2 (w) := spaceTimeLaplace_mem (S n) (mg n) (fun v i _ u => ng n v i u) w
     have iP : Integrable (fun w => L n w*P w) (siteLaw half) := by
-      refine (integrable_const ‖H‖).mono' ((hL n).mul ((conditional_laplace_meas _ (mf n)).mul (conditional_laplace_meas _ (mg n)))).aestronglyMeasurable
+      refine (integrable_const ‖H‖).mono' ((hL n).mul ((conditional_laplace_meas (S n) (mf n)).mul (conditional_laplace_meas (S n) (mg n)))).aestronglyMeasurable
         (Eventually.of_forall (fun w => ?_))
       change ‖L n w * P w‖ ≤ _
       rw [norm_mul,show ‖P w‖=P w from abs_of_nonneg (mul_nonneg (p1 w).1 (p2 w).1)]
@@ -118,7 +120,7 @@ theorem joint_clock_readout (S : ℕ→Finset Site) (r : ℕ→ℝ≥0)
         (Eventually.of_forall (fun w => Fval (U n w)))) (Eventually.of_forall (fun w => ?_))
       change ‖L n w * Real.exp (-GPSBump.evaluate bill (M n w))‖ ≤ _
       rw [norm_mul,show ‖Real.exp (-GPSBump.evaluate bill (M n w))‖=_ from abs_of_pos (Real.exp_pos _)]
-      exact (mul_le_of_le_one_right (norm_nonneg _) (Real.exp_le_one_iff.mpr (neg_nonpos.mpr (integral_nonneg bil)))).trans (bound n w)
+      exact (mul_le_of_le_one_right (norm_nonneg _) (Real.exp_le_one_iff.mpr (neg_nonpos.mpr (evpos (M n w))))).trans (bound n w)
     change ‖(∫w,L n w*P w ∂siteLaw half)-∫w,L n w*Real.exp (-GPSBump.evaluate bill (M n w)) ∂siteLaw half‖≤_
     rw [← integral_sub iP iJ]
     have cost (w) : ‖L n w*P w-L n w*Real.exp (-GPSBump.evaluate bill (M n w))‖ ≤ ‖H‖*(e n+e n) := by
@@ -129,8 +131,8 @@ theorem joint_clock_readout (S : ℕ→Finset Site) (r : ℕ→ℝ≥0)
         integral_add ((B.bill φ nn).integrable (μ:=(m:Measure Z))) ((B.bill ψ mm).integrable (μ:=(m:Measure Z)))
       rw [Real.norm_eq_abs,I,neg_add,Real.exp_add]
       exact pair_error (p2 w).1 (p2 w).2 (Real.exp_pos _).le
-        (Real.exp_le_one_iff.mpr (neg_nonpos.mpr (integral_nonneg (B.bill_nn φ nn))))
-        (B.kernel_error hT _ _ (mA n) _ φ nn w small.le) (B.kernel_error hT _ _ (mA n) _ ψ mm w small.le)
+        (Real.exp_le_one_iff.mpr (neg_nonpos.mpr (onepos (M n w))))
+        (B.kernel_error (r:=r n) hT (S n) (A n) (mA n) (z n) φ nn w small.le) (B.kernel_error (r:=r n) hT (S n) (A n) (mA n) (z n) ψ mm w small.le)
     simpa only [measureReal_univ_eq_one,mul_one] using norm_integral_le_of_norm_le_const (μ:=siteLaw half) (Eventually.of_forall cost)
   simpa only [sub_add_cancel,zero_add] using vanish.add cv
 
