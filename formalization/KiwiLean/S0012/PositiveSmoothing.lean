@@ -33,9 +33,9 @@ theorem no_zero_atom (hν : ∀ᵐ k ∂ν, 1 ≤ k) (hbranch : ν (Set.Ici 2) �
       have hn : below T [1] ∉ Z := by simpa [f,forest] using hb 1 (by simp)
       have ht : T ∈ Z := Eq.mpr hE hz
       exact hn (hP ht 1 h.1)
-    simpa only [not_not,setOf_mem_eq] using ae_iff.mp hh
-  have hmG : MeasurableSet[coords (strictDesc [])ᶜ] G := root_coord_outside [] (MeasurableSet.of_discrete _)
-  rw [fresh_forest ν [] hmG hB,(root_preserving ν).measure_preimage (s := Set.Ici 2) (MeasurableSet.of_discrete _).nullMeasurableSet] at hBad
+    simpa only [not_not,ofPred_mem_eq] using ae_iff.mp hh
+  have hmG : MeasurableSet[coords (strictDesc [])ᶜ] G := root_coord_outside [] (MeasurableSet.of_discrete : MeasurableSet (Set.Ici (2:ℕ)))
+  rw [fresh_forest ν [] hmG hB,(root_preserving ν).measure_preimage (s := Set.Ici 2) (MeasurableSet.of_discrete : MeasurableSet (Set.Ici (2:ℕ))).nullMeasurableSet] at hBad
   have hb : Measure.infinitePi (fun _ : ℕ => gw ν) B = (gw ν Z) * (gw ν Zᶜ) := by
     unfold B; rw [Measure.infinitePi_pi _ (fun i _ => by by_cases h : i=0 <;> simp [f,h,hZ,hZ.compl])]
     simp [f]

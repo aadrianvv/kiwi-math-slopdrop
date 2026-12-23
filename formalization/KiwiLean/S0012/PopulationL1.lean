@@ -1,3 +1,4 @@
+import KiwiLean.S0012.PopulationAbsolute
 import KiwiLean.S0012.PopulationMean
 import KiwiLean.S0012.PopulationConvergence
 import KiwiLean.S0012.PositiveSmoothing
@@ -21,8 +22,8 @@ theorem popLimit_mean_of_increments (ν : Measure ℕ) [IsProbabilityMeasure ν]
     (hzero : ∀ n, ∫ T, increment m n T ∂gw ν = 0)
     (hint : Integrable (fun T => ∑' n, increment m n T) (gw ν)) :
     ∫ T, popLimit m T ∂gw ν = 1 := by
-  rw [show (fun T => popLimit m T) = (fun _ : Tree => (1:ℝ))+(fun T => ∑' n, increment m n T) from rfl,
-    integral_add (integrable_const _) hint,← integral_tsum_of_summable_integral_norm hI hs]
+  change (∫ T, (1:ℝ)+(∑' n,increment m n T) ∂gw ν)=1
+  rw [integral_add (integrable_const 1) hint,← integral_tsum_of_summable_integral_norm hI hs]
   simp [hzero]
 
 variable (ν : Measure ℕ) [IsProbabilityMeasure ν] {m : ℝ} (hm : 0<m) (hν : offspringMean ν=ENNReal.ofReal m)
@@ -31,23 +32,11 @@ include hm hν in
 theorem population_limit_of_summable_L1 (hs : Summable (fun n => ∫ T, ‖increment m n T‖ ∂gw ν)) :
     (∀ᵐ T ∂gw ν, Tendsto (fun n => population m n T) atTop (𝓝 (popLimit m T))) ∧
     Integrable (popLimit m) (gw ν) ∧ (∫ T, popLimit m T ∂gw ν)=1 := by
-  let f := increment m
-  have hi (n : ℕ) : Integrable (f n) (gw ν) := increment_integrable ν hm hν n
-  have eqn (n : ℕ) : ∫⁻ T, ‖f n T‖ₑ ∂gw ν = ENNReal.ofReal (∫ T, ‖f n T‖ ∂gw ν) := by
-    rw [ofReal_integral_eq_lintegral_ofReal (hi n).norm (ae_of_all _ (fun T => norm_nonneg _))]
-    simp only [ofReal_norm]
-  have hsum : ∑' n, (∫⁻ T, ‖f n T‖ₑ ∂gw ν) ≠ ∞ := by simp_rw [eqn]; exact hs.tsum_ofReal_ne_top
-  have hp : ∑' n, eLpNorm (f n) 1 (gw ν) ≠ ∞ := by
-    simpa only [eLpNorm_one_eq_lintegral_enorm (hi _).aestronglyMeasurable] using hsum
-  have hc : ∀ᵐ T ∂gw ν, Tendsto (fun n => population m n T) atTop (𝓝 (popLimit m T)) := by
-    filter_upwards [summable_norm_of_tsum_eLpNorm_ne_top (p:=(1:ℝ≥0∞)) le_rfl hp] with T ht
-    exact limit_of_summable ht.of_norm
-  have hint : Integrable (fun T => ∑' n, f n T) (gw ν) := by
-    refine ⟨(Measurable.tsum (fun n => measurable_increment m n)).aestronglyMeasurable,?_⟩
-    rw [hasFiniteIntegral_iff_enorm]
-    apply lt_of_le_of_lt (lintegral_mono (fun T => enorm_tsum_le_tsum_enorm (f:=fun n => f n T)))
-    rw [lintegral_tsum (fun n => (hi n).aestronglyMeasurable.enorm)]; exact hsum.lt_top
-  exact ⟨hc,(integrable_const 1).add hint,popLimit_mean_of_increments ν m hi hs (increment_mean_zero ν hm hν) hint⟩
+  have hi := increment_integrable ν hm hν
+  obtain ⟨hA,hS⟩:=absolute_population_budget (gw ν) (increment m) (measurable_increment m) hi hs
+  have hc : ∀ᵐ T ∂gw ν,Tendsto (fun n=>population m n T) atTop (𝓝 (popLimit m T)) :=
+    hA.mono fun _ h=>limit_of_summable h
+  exact ⟨hc,(integrable_const 1).add hS,popLimit_mean_of_increments ν m hi hs (increment_mean_zero ν hm hν) hS⟩
 
 include hm hν in
 theorem normalized_limit_positive (hs : Summable (fun n => ∫ T, ‖increment m n T‖ ∂gw ν))

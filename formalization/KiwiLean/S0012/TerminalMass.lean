@@ -59,6 +59,24 @@ theorem terminalWeight_mass (n : ℕ) {T : Tree} (h : s.eligible (fun U=>s.Censo
             rw [←ENNReal.ofReal_sum_of_nonneg (fun j _=>unifSplit_nonneg S j),sum_unifSplit S S (by rfl) hS,ENNReal.ofReal_one]
       · intro j hj; change ENNReal.ofReal (unifSplit S j)*_=0; simp [unifSplit,hj]
 
+theorem terminalWeight_offsearch (n : ℕ) {T : Tree}
+    (h : ¬s.eligible (fun U=>s.CensoredOK U n) n T) (v : Address) : s.terminalWeight n v T=0 := by
+  have hd : T []≠s.marker n := fun he => h ⟨[],Nat.zero_le _,he⟩
+  cases v with
+  | nil => simp [terminalWeight,hd]
+  | cons i w =>
+    have hi : i∉s.shortSet n T := by
+      intro hi
+      obtain ⟨u,hl,hr,_⟩:=((s.mem_shortSet n T i).mp hi).2
+      exact h ⟨i::u,hl,hr⟩
+    simp [terminalWeight,hd,unifSplit,hi]
+
+theorem total_terminalWeight (n : ℕ) (T : Tree) :
+    (∑' v : Address,s.terminalWeight n v T)=if s.eligible (fun U=>s.CensoredOK U n) n T then 1 else 0 := by
+  by_cases h : s.eligible (fun U=>s.CensoredOK U n) n T
+  · rw [if_pos h,s.terminalWeight_mass n h]
+  · simp [h,s.terminalWeight_offsearch n h]
+
 #print axioms terminalWeight_mass
 end Schedule
 end
