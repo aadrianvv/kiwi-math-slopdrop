@@ -435,6 +435,27 @@
       "object_sha256": "7d48e57a87f95b75ba9ab9c437bbfee43995bb7fa5d4735ebcadbe50ae25799a",
       "log_sha256": "b5e17e7f443ee1c9e4ac41a61bc10824c14541142c902b7275b885c8ce3d1f1c",
       "audit": "'KiwiLean.S0012.sum_way_probability' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/WayCensorLoss",
+      "source_sha256": "2210f4ce164f3f8ee849d753be13d84515382737bb881b6410fea0dcca35a58a",
+      "object_sha256": "e283a668d8f315f9eb6519ff5553e49ae66358f73248671a22ac00abfa4fac56",
+      "log_sha256": "d90dbce9adc9c3fba95c9f52278d2e69bcf51229ffba4199773be1fd736e3e62",
+      "audit": "'KiwiLean.S0012.nearMarker_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.Schedule.fixed_stem_censor_loss' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/CensorProbability",
+      "source_sha256": "352ccd61da4941efa060d38f56caee61488f3294acf0f092125d0847ce6a0861",
+      "object_sha256": "ab10695b8e0cd7d5a9b51b84bf45b9b2bbc8bc0b02985318980b2647c6606250",
+      "log_sha256": "dd1d183b0ea11791d2f14cd585ee1d6888c750250f776a442d58537aead6b98a",
+      "audit": "'KiwiLean.S0012.Schedule.actual_censored_probability' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/TerminalMass",
+      "source_sha256": "93b9cd062fa3b1b10ad986576b61bd3e73a0edc837f5d8c5d93fd259c5186aae",
+      "object_sha256": "59c87674d5baf0f6ba7da03e6246debe86797b3ad4aff3a985dbeeb4df0e2ab7",
+      "log_sha256": "f86284bdc1f30c4ce8dfaa70dda59cdcd6b90843d904ee0b45f31f9ed963d657",
+      "audit": "'KiwiLean.S0012.Schedule.terminalWeight_mass' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
