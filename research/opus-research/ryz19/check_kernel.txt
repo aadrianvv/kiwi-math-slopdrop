@@ -1,0 +1,4 @@
+(A) n 3 max defect 1.7e-07
+(A) n 5 max defect 1.8e-07
+(A) n 6 max defect 4.3e-07
+(A) n 7 max defect 7.3e-07

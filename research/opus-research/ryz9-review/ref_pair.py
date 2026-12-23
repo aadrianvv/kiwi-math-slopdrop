@@ -117,34 +117,35 @@ class Body:
         return m*s.per+s.cum[i]+s.len(i,(ta+tb)/2), abs(R*np.sin(T-phi))
     def strip(s,phi):
         A,l=s.hit(phi,1); B,m=s.hit(phi,-1); return 2*N*s.per-2*(A-B)+2*(l+m)
-P1=build(True); Pc=[(T,e0(T)+(e-e0(T)) ) for T,e in P1]
+P1=build(True); 
 amp=lambda T,e:e-e0(T)
 al0=max(abs(amp(T,e)).max() for T,e in P1)
 rho=max(abs(1/np.cos(Ps+e)-1/np.cos(Ps+e0(T))).max() for T,e in P1)
 print("blocks %d, uncovered ends %.1e %.1e, max|alpha|=%.3e, sup|rho_K-rho_M0|=%.3e"%(len(P1),P1[0][0][0],a-P1[-1][0][-1],al0,rho))
 # decay and convexity
-pr=[]; mnc=9; mnc0=9
+pr=[]; mnc=9; mnc0=9; dm=a/60     # double spectral differentiation is noise closer to the ends
 for T,e in P1:
     dT=der(T); A=amp(T,e); A1=der(A)/dT; A2=der(A1)/dT; E1=A1+de0(T); E2=A2-f*f*e0(T); P=Ps+e
-    pr.append((a-T[0],abs(A).max(),abs(A1).max(),abs(A2).max())); mnc=min(mnc,(np.cos(P)*(1-E1**2)-np.sin(P)*E2).min())
+    pr.append((a-T[0],abs(A).max(),abs(A1).max(),abs(A2).max())); mnc=min(mnc,(np.cos(P)*(1-E1**2)-np.sin(P)*E2).min()) if min(T[0],a-T[-1])>dm else mnc
     P=Ps+e0(T); mnc0=min(mnc0,(np.cos(P)*(1-de0(T)**2)+np.sin(P)*f*f*e0(T)).min())
 ep=-f*eps/(1+f*eps); lam=1+2*ep; l=np.tan(Ps); m=(1+l*l)*ep; PP=np.hypot(l,1+m); cp=(1+m)/PP; cm=(lam-m)/PP; ww=(1-cm)/(1-cp)/lam
 kap=np.log(ww)/np.log(lam)
-pr=np.array(pr[len(P1)//2:]); sel=(pr[:,0]<a/8)&(pr[:,1]>1e-15)
+pr=np.array(pr[len(P1)//2:]); sel=(pr[:,0]<a/8)&(pr[:,0]>a/60)
 if sel.sum()>3: q=pr[sel]; fit=[np.polyfit(np.log(q[:,0].astype(float)),np.log(q[:,i].astype(float)),1)[0] for i in (1,2,3)]
 else: fit=[np.nan]*3
 print("lambda=%.6f beta+=%.3f beta-=%.3f deg, w=%.6f lam^2=%.6f kappa=%.4f; fitted decay exponents of alpha,alpha',alpha'': %.3f %.3f %.3f"%(lam,np.degrees(np.arccos(cp)),np.degrees(np.arccos(cm)),ww,lam**2,kap,*fit))
-print("convexity min(q+q'') over the modified arcs: K %.4f, M0 %.4f"%(mnc,mnc0))
+print("convexity min(q+q'') over the modified arcs at distance > a/60 from the periodic orbits: K %.4f, M0 %.4f"%(mnc,mnc0))
 K1=Body(close(P1)); M=Body(close(build(False)))
-al=data(mu); ctl=[(T0-(tr-tl)*i,None) for i in ()]
+al=data(mu)
 c0=close([(T0,e0(T0)+al)]); 
 geo=lambda p,q,m_:[(p+(q-p)*(i+(c+1)/2)/m_) for i in range(m_)]
 c0=[(T,e0(T)) for T in geo(LD(0),tl,16)]+[(T0,e0(T0)+al)]+[(T,e0(T)) for T in geo(tr,a,16)+geo(a,sig,24)]
 Kc=Body(c0)
-rng=np.random.default_rng(5); phis=[LD(x)*sig for x in rng.random(120)]
+rng=np.random.default_rng(5); x0,x1=tl-e0(tl),tr-e0(tr); x2=tr+e0(tr)
+phis=[Ps+LD(x)*sig for x in rng.random(30)]+[Ps+LD(x)*a for x in rng.random(50)]+[Ps+x0+LD(x)*(x2-x0) for x in rng.random(50)]
 d=np.array([K1.strip(p)-M.strip(p) for p in phis]); dc=np.array([Kc.strip(p)-M.strip(p) for p in phis])
 Lam=K1.per-M.per
-print("per(K n S)-per(M0 n S): mean %.6e ; spread (max-min) over 120 random directions %.3e ; |mean-2 Lambda| %.1e"%(d.mean(),np.ptp(d),abs(d.mean()-2*Lam)))
+print("per(K n S)-per(M0 n S): mean %.6e ; spread (max-min) over 130 random directions %.3e ; |mean-2 Lambda| %.1e"%(d.mean(),np.ptp(d),abs(d.mean()-2*Lam)))
 print("control (bump on D0 only, not propagated): spread %.3e"%np.ptp(dc))
 if f==4*N:
     r=max(abs(K1.strip(p)-K1.strip(p-sig/2)) for p in phis); print("L = K rotated by sigma/2: max |per(K n S)-per(L n S)| = %.3e ; sup|rho_K-rho_L| >= %.3e"%(r,rho))
