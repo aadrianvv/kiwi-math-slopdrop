@@ -39,7 +39,7 @@ theorem two_sided_arms_widen {a δ b q k U:ℝ} (ap:0<a) (δp:0<δ) (bp:0<b)
   refine ⟨k*v^5,U*Y^armExponent,mul_pos kp v5,mul_pos Up (Real.rpow_pos_of_pos Yp _),?_⟩
   have blow (w:ℝ) (wp:0<w) (n:ℝ):∀ᶠ R:ℝ in atTop,n≤w*R:=
     ((tendsto_const_mul_atTop_of_pos wp).mpr tendsto_id).eventually (eventually_ge_atTop _)
-  filter_upwards [blow u up 160,blow a ap 2,eventually_gt_atTop (0:ℝ)] with R uR aR Rp p strip local L Lp size
+  filter_upwards [blow u up 160,blow a ap 2,eventually_gt_atTop (0:ℝ)] with R uR aR Rp p strip smallArm L Lp size
   let t:=⌊u*R⌋₊
   let m:=⌊a*R⌋₊
   have tHi:(t:ℝ)≤u*R:=Nat.floor_le (mul_pos up Rp).le
@@ -52,11 +52,11 @@ theorem two_sided_arms_widen {a δ b q k U:ℝ} (ap:0<a) (δp:0<δ) (bp:0<b)
     linarith only [mul_le_mul_of_nonneg_right uδ Rp.le,tHi,uR]
   have hL:0<(L:ℝ):=by exact_mod_cast Lp
   by_cases near:(L:ℝ)≤δ*R
-  · obtain ⟨lo,hi⟩:=local L Lp near
+  · obtain ⟨lo,hi⟩:=smallArm L Lp near
     refine ⟨(mul_le_mul_of_nonneg_right (mul_le_of_le_one_right kp.le v5le) (by positivity)).trans lo,
       hi.trans (mul_le_mul_of_nonneg_right (le_mul_of_one_le_right Up.le Yu) (by positivity))⟩
   · have tl : t+1≤L:=by exact_mod_cast (small.trans (le_of_not_ge near))
-    have fin := local (t+1) (Nat.succ_pos _) small
+    have fin := smallArm (t+1) (Nat.succ_pos _) small
     have rr : 0<((t+1:ℕ):ℝ):=by positivity
     have wJ: (16*b)*R≤(J:ℝ)*(u*R):=by simpa only [mul_assoc] using mul_le_mul_of_nonneg_right Ju Rp.le
     have wA: (4*b)*R≤(J:ℝ)*(a*R):=by simpa only [mul_assoc] using mul_le_mul_of_nonneg_right Ja Rp.le

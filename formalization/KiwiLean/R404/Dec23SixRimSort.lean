@@ -1,4 +1,6 @@
 import Mathlib.Data.Fin.Tuple.Basic
+import Mathlib.Data.Fintype.Fin
+import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 noncomputable section
 namespace KiwiLean.R404.Triangular.Nolin

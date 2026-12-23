@@ -10,7 +10,7 @@ open scoped ENNReal Topology BigOperators Classical
 def volumeTent (u:ℝ):ℝ:=max 0 (1-|u-1|)
 def tentSlope (w i:ℕ):ℝ:=((i:ℝ)+1)/(w:ℝ)
 def tentAverage (f:ℕ→ℝ)(n w:ℕ):ℝ:=
-  (∑i∈range w,(tentSlope w i)*f (n+i+1)+(1-tentSlope w i)*f (n+w+i+1))/(w:ℝ)
+  (∑i∈range w,((tentSlope w i)*f (n+i+1)+(1-tentSlope w i)*f (n+w+i+1)))/(w:ℝ)
 
 theorem volumeTent_cont:Continuous volumeTent:=
   continuous_const.max (continuous_const.sub ((continuous_id.sub continuous_const).abs))
@@ -55,12 +55,13 @@ theorem tentAverage_error (f:ℕ→ℝ)(n w:ℕ){E:ℝ}(hp:0<w)
     have R:=bounds (n+w+i+1) (by omega) (by omega)
     calc _ = |a i*(f (n+i+1)-f n)+(1-a i)*(f (n+w+i+1)-f n)|:=by congr 1;ring
          _ ≤ _:=abs_add_le _ _
-         _ ≤ a i*E+(1-a i)*E:=by rw [abs_mul,abs_mul,abs_of_nonneg lo,abs_of_nonneg (sub_nonneg.mpr hi')]
-                                      exact add_le_add (mul_le_mul_of_nonneg_left L lo) (mul_le_mul_of_nonneg_left R (sub_nonneg.mpr hi'))
+         _ ≤ a i*E+(1-a i)*E:=by
+           rw [abs_mul,abs_mul,abs_of_nonneg lo,abs_of_nonneg (sub_nonneg.mpr hi')]
+           exact add_le_add (mul_le_mul_of_nonneg_left L lo) (mul_le_mul_of_nonneg_left R (sub_nonneg.mpr hi'))
          _ = E:=by ring
   have eq:tentAverage f n w-f n=
     (∑i∈range w,(a i*f (n+i+1)+(1-a i)*f (n+w+i+1)-f n))/(w:ℝ):=by
-    rw [tentAverage,sum_sub_distrib];simp only [sum_const,card_range,nsmul_eq_mul];field_simp [wp.ne']
+    rw [tentAverage,sum_sub_distrib];simp only [sum_const,card_range,nsmul_eq_mul];field_simp [wp.ne'];rfl
   rw [eq,abs_div,abs_of_pos wp,div_le_iff₀ wp]
   calc _ ≤ _:=abs_sum_le_sum_abs ..
        _ ≤ ∑_i∈range w,E:=sum_le_sum pair

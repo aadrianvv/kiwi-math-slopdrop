@@ -13,6 +13,7 @@ variable {α β I:Type*} [Fintype β]
 def separatedHit (sig:α→Finset β)(D:Finset (β×β))(a:α):Prop:=
   ∃q∈D,q.1∈sig a ∧ q.2∈sig a
 
+omit [Fintype β] in
 theorem hits_separated_iff (A:Finset α)(sig:α→Finset β)(D:Finset (β×β))(S:Finset β):
     Hits (A.filter (separatedHit sig D)) sig S ↔
       ∃q∈D,Hits A sig (insert q.1 (insert q.2 S)):=by
@@ -49,7 +50,7 @@ theorem measuredProbe_tendsto {l:Filter I}{h:I→Finset β→Prop}{H:Finset β�
     · simp only [keep,ite_true]
       exact (tendsto_finsetSum _ (fun j _=>hw j)).mul
         (cont.continuousAt.tendsto.comp (tendsto_finsetSum _ (fun j _=>hm j)))
-    · simp only [keep,ite_false];exact tendsto_const_nhds
+    · simp only [keep];exact tendsto_const_nhds
 
 #print axioms hits_separated_iff
 #print axioms measuredProbe_tendsto

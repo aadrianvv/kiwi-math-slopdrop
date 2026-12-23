@@ -17,10 +17,10 @@ theorem sealed_piece_is_unrestricted {U D F:Set Site}{x:Site}(hx:x∈D)(inside:D
   have within {y:Site}(P:Walk U x y):Walk (U∩D) x y:=by
     rcases P.stay_or_first_exit hx with W|⟨a,b,W,step,_,out⟩
     · exact W
-    · have h: a∈sitePiece (U∩F) x:=W.mono (inter_subset_inter_left _ inside)
+    · have h: a∈sitePiece (U∩F) x:=W.mono (inter_subset_inter_right _ inside)
       exact (Set.disjoint_left.mp miss h ⟨W.target_mem.2,b,step,out⟩).elim
   exact ⟨Set.Subset.antisymm (fun _ P=>P.mono inter_subset_left)
-     (fun _ P=>(within P).mono (inter_subset_inter_left _ inside)),fun _ P=>(within P).target_mem.2⟩
+     (fun _ P=>(within P).mono (inter_subset_inter_right _ inside)),fun _ P=>(within P).target_mem.2⟩
 
 theorem sealed_true_cluster_size (ω:Config)(D:Finset Site){F:Set Site}{x:Site}
     (hx:x∈D)(inside:(D:Set Site)⊆F)

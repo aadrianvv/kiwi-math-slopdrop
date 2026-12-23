@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23VolumeTemplate
 import KiwiLean.R404.Dec23ActualTentExpectation
 import KiwiLean.R404.Dec23TentMeshRounding
 /-! Since 5/91 < 1, replacing the moving integer-width tent by its *fixed
@@ -9,22 +10,11 @@ namespace KiwiLean.R404.Triangular.RecordCross
 open Set Filter Finset Real MeasureTheory KiwiLean.R398.Arm
 open scoped ENNReal Topology BigOperators Classical
 
-def areaTemplate (n:ℕ)(v:ℝ)(ω:Config):ℝ:=
-  volumeTent ((((clusterVolume ω).toNat:ℝ)/(n:ℝ)-1)/v)
-
-private theorem template_integrable (p:Icc (0:ℝ) 1)(f:ℕ∞→ℝ):
-    Integrable (fun ω=>volumeTent (f (clusterVolume ω))) (siteLaw p):=by
-  have M:Measurable f:=measurable_of_countable f
-  apply (integrable_const (1:ℝ)).mono' (volumeTent_cont.measurable.comp (M.comp measurable_clusterVolume)).aestronglyMeasurable
-  apply Eventually.of_forall;intro ω
-  rw [Real.norm_eq_abs,abs_of_nonneg (le_max_left _ _)]
-  exact max_le zero_le_one (sub_le_self _ (abs_nonneg _))
-
 theorem integral_template_rounding (p:Icc (0:ℝ) 1){n:ℕ}{v:ℝ}(np:0<n)(vp:0<v)(width:0<physicalTentWidth n v):
     |tentPacket n (physicalTentWidth n v) p-∫ω,areaTemplate n v ω ∂siteLaw p|≤2/(physicalTentWidth n v:ℝ):=by
   let w:=physicalTentWidth n v
-  have I:Integrable (clusterTent n w) (siteLaw p):=template_integrable p (fun k=>((k.toNat:ℝ)-(n:ℝ))/(w:ℝ))
-  have J:Integrable (areaTemplate n v) (siteLaw p):=template_integrable p (fun k=>((k.toNat:ℝ)/(n:ℝ)-1)/v)
+  have I:Integrable (clusterTent n w) (siteLaw p):=integrable_volume_tent_of_cardinal p (fun k=>((k.toNat:ℝ)-(n:ℝ))/(w:ℝ))
+  have J:Integrable (areaTemplate n v) (siteLaw p):=integrable_volume_tent_of_cardinal p (fun k=>((k.toNat:ℝ)/(n:ℝ)-1)/v)
   rw [←integral_clusterTent p n width,←integral_sub I J]
   calc _≤∫ω,|clusterTent n w ω-areaTemplate n v ω| ∂siteLaw p:=abs_integral_le_integral_abs
        _≤∫_ω:Config,2/(w:ℝ) ∂siteLaw p:=integral_mono (I.sub J).abs (integrable_const _) (fun ω=>fixed_tent_error np vp width _)

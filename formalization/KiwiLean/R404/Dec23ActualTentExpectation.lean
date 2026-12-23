@@ -25,7 +25,7 @@ theorem integral_clusterTent (p:Icc (0:ℝ) 1)(n:ℕ){w:ℕ}(wp:0<w):
     · have ne:¬(clusterVolume ω).toNat=k:=fun yes=>h ((finite_value_read kp).1 yes)
       rw [if_neg ne,show I k ω=0 from Set.indicator_of_notMem h _,mul_zero]
   have form:clusterTent n w=fun ω=>∑i∈range w,
-      tentSlope w i*I (n+i+1) ω+(1-tentSlope w i)*I (n+w+i+1) ω:=by
+      (tentSlope w i*I (n+i+1) ω+(1-tentSlope w i)*I (n+w+i+1) ω):=by
     funext ω
     rw [clusterTent,volumeTent_exact_double_ramp n _ wp]
     apply Finset.sum_congr rfl

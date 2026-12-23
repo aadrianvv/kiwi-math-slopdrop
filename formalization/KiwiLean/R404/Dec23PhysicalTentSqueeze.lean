@@ -7,7 +7,7 @@ open Set Filter Finset Real MeasureTheory KiwiLean.R398.Arm
 open scoped ENNReal Topology BigOperators Classical
 
 def tentPacket (n w:ℕ)(p:Icc (0:ℝ) 1):ℝ:=
-  ∑i∈range w,tentSlope w i*fullVolumeMass p (n+i+1)+(1-tentSlope w i)*fullVolumeMass p (n+w+i+1)
+  ∑i∈range w,(tentSlope w i*fullVolumeMass p (n+i+1)+(1-tentSlope w i)*fullVolumeMass p (n+w+i+1))
 
 theorem tentAverage_eq_packet (n w:ℕ)(p:Icc (0:ℝ) 1):
     tentAverage (fun k=>(n:ℝ)^(96/91:ℝ)*fullVolumeMass p k) n w=(n:ℝ)^(96/91:ℝ)*tentPacket n w p/(w:ℝ):=by

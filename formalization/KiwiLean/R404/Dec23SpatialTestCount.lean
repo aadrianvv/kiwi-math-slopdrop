@@ -11,7 +11,7 @@ def spatialBandCount (A:Finset Site) (E:Set Config) (ω:Config):ℝ:=
   ∑ x∈A,(shiftConfig x ⁻¹' E).indicator (fun _=>(1:ℝ)) ω
 
 theorem spatialBandCount_nonneg (A:Finset Site) (E:Set Config) (ω:Config):0≤spatialBandCount A E ω:=
-  Finset.sum_nonneg fun x _=>Set.indicator_nonneg (fun _ _=>zero_le_one) _
+  Finset.sum_nonneg fun _ _=>Set.indicator_nonneg (fun _ _=>zero_le_one) _
 
 theorem spatialBandCount_le_card (A:Finset Site) (E:Set Config) (ω:Config):spatialBandCount A E ω≤A.card:=by
   calc _ ≤ ∑ _x∈A,(1:ℝ):=by
@@ -22,7 +22,7 @@ theorem spatialBandCount_le_card (A:Finset Site) (E:Set Config) (ω:Config):spat
 
 theorem measurable_spatialBandCount (A:Finset Site) {E:Set Config} (hE:MeasurableSet E):
     Measurable (spatialBandCount A E):=
-  Finset.measurable_sum _ fun x _=>measurable_const.indicator ((measurePreserving_shiftConfig critical x).measurable hE)
+  Finset.measurable_sum _ fun x _=>measurable_const.indicator ((measurePreserving_shiftConfig ⟨0,le_rfl,zero_le_one⟩ x).measurable hE)
 
 theorem spatialBandCount_mean (p:Icc (0:ℝ) 1) (A:Finset Site) {E:Set Config} (hE:MeasurableSet E):
     (∫ω,spatialBandCount A E ω ∂siteLaw p)=(A.card:ℝ)*(siteLaw p).real E:=by
@@ -31,8 +31,8 @@ theorem spatialBandCount_mean (p:Icc (0:ℝ) 1) (A:Finset Site) {E:Set Config} (
   calc _ = ∑ _x∈A,(siteLaw p).real E:=by
             apply Finset.sum_congr rfl
             intro x _
-            rw [integral_indicator_one ((measurePreserving_shiftConfig p x).measurable hE),
-                (measurePreserving_shiftConfig p x).measureReal_preimage hE.nullMeasurableSet]
+            exact (integral_indicator_one (μ:=siteLaw p) ((measurePreserving_shiftConfig p x).measurable hE)).trans
+                ((measurePreserving_shiftConfig p x).measureReal_preimage hE.nullMeasurableSet)
        _ = _:=by simp
 
 theorem bounded_spatial_sq_integrable (p:Icc (0:ℝ) 1) (A:Finset Site) (X:Config→ℝ) (hm:Measurable X)

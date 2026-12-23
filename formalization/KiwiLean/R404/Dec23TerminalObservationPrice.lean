@@ -50,10 +50,11 @@ theorem finite_read_expectation_bound (μ:Measure Ω)(X Y T E:Ω→ℝ){ε M C:�
   have J1:=sqI.div_const M
   have J2:=tI.const_mul (C*ε)
   have J3:=eI.const_mul (M/ε)
+  have both:Integrable (fun v=>X v^2/M+C*ε*T v) μ:=J1.add J2
   calc _≤∫v,|X v-min (Y v) M| ∂μ:=abs_integral_le_integral_abs
        _≤∫v,(X v^2/M+C*ε*T v+(M/ε)*E v) ∂μ:=integral_mono (xI.sub clipI).abs ((J1.add J2).add J3)
             (fun v=>finite_read_cutoff_bound (x0 v) (y0 v) (t0 v) (e0 v) εp mp cp (localClose v))
-       _= _:=by rw [integral_add (J1.add J2) J3,integral_add J1 J2,integral_div,integral_const_mul,integral_const_mul]
+       _= _:=by rw [integral_add both J3,integral_add J1 J2,integral_div,integral_const_mul,integral_const_mul]
 
 #print axioms finite_read_cutoff_bound
 #print axioms finite_read_expectation_bound

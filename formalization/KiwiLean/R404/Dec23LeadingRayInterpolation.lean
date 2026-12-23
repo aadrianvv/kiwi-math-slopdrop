@@ -22,10 +22,11 @@ def rayVolume (F:ℝ→ℝ)(s y:ℝ):ℝ:=y^(-(96/91:ℝ))*F (s*y^(36/91:ℝ))
 theorem rayM_pos (i:ℕ):0<rayM i:=Nat.cast_pos.mpr (Nat.succ_pos _)
 theorem rayM_grow:Tendsto rayM atTop atTop:=tendsto_natCast_atTop_atTop.comp (tendsto_add_atTop_nat 1)
 theorem rayP_eventual (s:ℝ):∀ᶠ i:ℕ in atTop,(rayP s i:ℝ)-1/2=s*(rayM i)^(-(36/91:ℝ)):=by
-  have h:=((tendsto_rpow_neg_atTop (by norm_num:(0:ℝ)<36/91)).comp rayM_grow).const_mul s
+  have z:Tendsto (fun i=>(rayM i)^(-(36/91:ℝ))) atTop (𝓝 0):=(tendsto_rpow_neg_atTop (by norm_num:(0:ℝ)<36/91)).comp rayM_grow
+  have h:=z.const_mul s
   have H:Tendsto (fun i=>1/2+s*(rayM i)^(-(36/91:ℝ))) atTop (𝓝 (1/2)):=by simpa only [mul_zero,add_zero] using h.const_add (1/2)
   filter_upwards [H.eventually (Ioo_mem_nhds (by norm_num:(0:ℝ)<1/2) (by norm_num:(1/2:ℝ)<1))] with i hi
-  change (leadingBias (i+1) s:ℝ)-1/2=_
+  change (leadingBias (i+1) s:ℝ)-1/2=s*((i+1:ℕ):ℝ)^(-(36/91:ℝ))
   rw [leadingBias_eq (Ioo_subset_Icc_self hi),add_sub_cancel_left]
 
 theorem ray_nodal_bound (s:ℝ){a b:ℝ}
@@ -42,7 +43,7 @@ theorem ray_nodal_bound (s:ℝ){a b:ℝ}
   have param:R^(-(3/4:ℝ))=(rayM i)^(-(36/91:ℝ)):=by
     change ((rayM i)^(1/volumeExponent))^(-(3/4:ℝ))=_
     rw [←Real.rpow_mul (rayM_pos i).le];norm_num [volumeExponent]
-  have near:|(rayP s i:ℝ)-(critical:ℝ)|≤|s|*R^(-(3/4:ℝ)):=by
+  have near:|(rayP s i:ℝ)-(critical:ℝ)|≤|s| *R^(-(3/4:ℝ)):=by
     change |(rayP s i:ℝ)-1/2|≤_
     rw [val,abs_mul,abs_of_nonneg (Real.rpow_nonneg (rayM_pos i).le _),param]
   have H':=h (rayP s i) near k (by change ⌊R^volumeExponent*a⌋₊≤k;rwa [size])
@@ -53,7 +54,8 @@ theorem ray_nodal_bound (s:ℝ){a b:ℝ}
   change R^(armExponent+volumeExponent*(1+(j:ℝ)))*|diff j (rayQ s i) k|≤B at H'
   rw [scale] at H'
   change |(rayC i*(rayM i)^(j+1))*diff j (rayQ s i) k|≤B
-  rwa [abs_mul,abs_of_nonneg (mul_nonneg (Real.rpow_nonneg (rayM_pos i).le _) (pow_nonneg (rayM_pos i).le _))]
+  have nn:0≤rayC i*(rayM i)^(j+1):=mul_nonneg (Real.rpow_nonneg (rayM_pos i).le _) (pow_nonneg (rayM_pos i).le _)
+  rw [abs_mul,abs_of_nonneg nn];exact H'
 
 theorem ray_pointwise {F:ℝ→ℝ} (paths:∀x:ℝ,∀(m:ℕ→ℕ)(p:ℕ→Icc (0:ℝ) 1),Tendsto m atTop atTop→
       Tendsto (fun n=>leadingArgument (m n) (p n)) atTop (𝓝 x)→Tendsto (fun n=>leadingAtom (m n) (p n)) atTop (𝓝 (F x)))
