@@ -179,6 +179,21 @@
       "object": "0cc015b5431f4e06492d5bcee99cc0e0dba03909eb32cbc5a34b3aed733e7649",
       "kernelOutput": []
     },
+    "FinitePref11Batch07": {
+      "source": "f0829f98b723b32290802d47a7f3cf3a4a677d83af45bf7ccb545eb0d5141143",
+      "object": "289e9808922d08c1ea54e970c0c5b5dec3621f1af50ce33b571fa3bcd2eedb21",
+      "kernelOutput": []
+    },
+    "FinitePref11Batch08": {
+      "source": "d48931ded463be01ee9ce52898da5c08d9e08c1f4b5937cafbf92429f3fbaefa",
+      "object": "c631330d385273b0214363b86d91552589eb92e00ff28f9e6083b15c2db01e9f",
+      "kernelOutput": []
+    },
+    "FinitePref11Batch09": {
+      "source": "0b6cd867ce1025ec6123449dd54bf1df186ef83766f9db18ccb55884c17bac59",
+      "object": "52016a4e5ac9d96e20f13605274dcd2fe960ed958398626f95c0c3c796e0ca9b",
+      "kernelOutput": []
+    },
     "FinitePref11Data": {
       "source": "0a5256ed78e97526b98276b144b931f2250c78a816856bf5d9539ade1d13f0f7",
       "object": "6e7dfd483c7d5aeaec3a3281790fc2e982de2d07ab955252edf35a614b5433a3",
@@ -564,12 +579,34 @@
       "object": "533a3f6d79b9432decc4c2f52a79ceb640b72cb396439c0bee2397c8794d6a12",
       "kernelOutput": []
     },
+    "Prefix64Nodes384": {
+      "source": "0c27c02bba53bdafb7563fd6660c1c0a84673fb8d35b580f11709c71866ec122",
+      "object": "5f76dbbbe48054e1dbd2ce9c0e4eec476e8acfae40d530e92d46de83c093a6be",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes400": {
+      "source": "791a60487837b6f34f93fdb892adb1813159a91a5f35db7d477e25d18c0a0153",
+      "object": "991304d2a4c3d67de0b7009d83a94446bc254874b41981bf38e4a30ef6196b85",
+      "kernelOutput": []
+    },
     "Prefix64Numerics": {
       "source": "514621dd7c61614eea0205ea0263b311533a9464cea17ef3c613877af28f1371",
       "object": "48aabe1d509e8c370476d60b892ba1a10428690435e82c6463df334ee69dc40e",
       "kernelOutput": [
         "'KiwiLean.S0047.prefix64Energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ]
+    },
+    "QuickExactRank": {
+      "source": "ea47c993c5fca9525ccf0a13870d54e70171bfa7c2d07425a978c061de3d1a29",
+      "object": "552c54c8f4aebb55509fe8b47b03c5024972ee817d1e0c0a8d08049de2611402",
+      "kernelOutput": [
+        "'KiwiLean.S0047.signedRank_of_quickNumerator' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "R12Low3Plus": {
+      "source": "a0f42cb49324fdb08e7f4f328de595ab3f2cd74bb26adeb03f63d922649a13f5",
+      "object": "529a980ef877badb3b1835b6fba149053130b9e844b419f1e4b7e6d23cb391d8",
+      "kernelOutput": []
     },
     "RectangleChecks": {
       "source": "fec6d2e062d0d13ee8b05f5bcc394dbec88aaefeafd6cd3d96f19c8f2fcbed8f",
@@ -704,6 +741,14 @@
       "object": "0fb274f4d67f96d37b13fd7d2f268e63e1ff697803995a9b4b4c4b5297cb8421",
       "kernelOutput": [
         "'KiwiLean.S0047.signedMultiplicity_of_staged_floor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "StaircaseFourAll": {
+      "source": "b21c213d880d141295c81528028575d51d75d27ed500fd8e73bb869d7db6a729",
+      "object": "bc850768c5794497db751e6fa8d948dcca48df6d6fd82dcc2237963419eeeedf",
+      "kernelOutput": [
+        "'KiwiLean.S0047.staircase_four_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.staircase_four_signed_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ]
     },
     "StaircaseFourBoundary": {

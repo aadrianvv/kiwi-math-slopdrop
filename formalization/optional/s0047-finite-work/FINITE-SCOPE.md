@@ -31,4 +31,11 @@ compile uses `-j1 -DwarningAsError=true --error=hasSorry`. No `native_decide` is
   ordering class tests do not decide any inequality. All signs and bounds use integers.
   Arithmetic counts, data provenance, and strict representation-theoretic endpoints are distinct.
 
+* `diagnostic-marked-tails.py 8 64` tests precisely the 134 labels within eight boxes of a row
+  or column for the prescribed degree-64 source. It computes both signed ranks by marking cycles,
+  removing just their rim hooks and taking Specht orthogonality or the relevant Frobenius–Schur
+  sign on the remaining letters. The script cross-checks its answers against exhaustive class
+  sums in degrees at most 12. This is a separate numerical diagnostic, not yet a full formalization
+  of the character-polynomial expansion.
+
 No full ranked badge is justified by this partial checkpoint.
