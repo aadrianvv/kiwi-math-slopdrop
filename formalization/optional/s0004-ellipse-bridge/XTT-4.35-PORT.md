@@ -10,7 +10,7 @@ This is a minimal, isolated dependency port, **not** a claim that the ellipse th
 
 ## Mechanical patch queue
 
-These substitutions preserve the mathematical statements. The first 4.35 diagnostic already confirmed both `Approximation` renames and its local-instance linter. The original cleanup in `MeasureUniqueness` has already been accepted by Lean; later comparable substitutions, even when mechanically found, are provisional until their own strict check.
+These substitutions preserve the mathematical statements. The first 4.35 diagnostic already confirmed both `Approximation` renames and its local-instance linter. The original cleanup in `MeasureUniqueness` has already been accepted by Lean; all corresponding substitutions in this 45-module closure have now passed their strict checks.
 
 |Old use|Current API / reason|
 |---|---|
@@ -20,7 +20,7 @@ These substitutions preserve the mathematical statements. The first 4.35 diagnos
 |`if_true`, `if_pos`, `if_neg`|Lean core `ite_true`, `ite_eq_left`, `ite_eq_right`, respectively. |
 |`totallyBounded_convexHull _ h`|`totallyBounded_convexHull.mpr h`; the old one-way application became an iff. |
 |`Extrusion.split_axis` coordinate simp|4.35 no longer reduced the anonymous linear-map application under the old `simp`. The staged proof changes to the explicit coordinates and applies `PiLp.single_eq_same` / `PiLp.single_eq_of_ne`. Its statement is unchanged; the evidence row records whether replay passed. |
-|Implicit `[DecidableEq ι]` in simple-support lemmas|Lean explicitly reports when automatic generalization added this unused section instance; locally `omit [DecidableEq ι] in` those proofs rather than disabling the linter or adding an axiom. |
+|Implicit `[DecidableEq ι]` or `[Fintype ι]` in finite-facet lemmas|Lean explicitly reports when automatic generalization added this unused section instance; locally `omit … in` only the listed, unused instances rather than disabling the linter or adding an axiom. |
 |`letI` in proposition tactic goals|`let`, retaining the same assigned classes and witnesses. We found 25 original occurrences of this form, including two in the already strict `MeasureUniqueness`. The 4.35 linter explicitly checks for a Prop goal. No new instance assumption is introduced. |
 
 Exact source fingerprints (12 hex characters for navigation; the recipe below checks the full values). Line numbers refer to the unmodified upstream file.
@@ -41,15 +41,21 @@ Exact source fingerprints (12 hex characters for navigation; the recipe below ch
 |`AFEquality.EqualityCriterion`|28, 108–109|`51be859a2785`|`93188f3d0407`|
 |`AFEquality.Degenerate`|26, 94–95|`7481f66f9e29`|`83372684d6af`|
 |`AFEquality.PolytopalInequality`|33, 48, 56|`6e9a0c133786`|`18f3e886cc69`|
+|`AFEquality.SignedFacetMatrix`|31–30|`e4590b6f8d7c`|`5dbc38653ab3`|
+|`AFEquality.FacetMatrixRows`|54–53|`b2c1bb54c09f`|`679f590e9792`|
 |`AFEquality.FacetInterior`|36, 46|`c23d78ac7e9b`|`1fb6e699af46`|
 |`AFEquality.RadialApproximation`|44, 61|`77d7d14f0d75`|`68cc834d81cd`|
 |`AFEquality.Sufficiency`|31, 38–39, 89|`c5a093c48122`|`a0109a694499`|
+|`AFEquality.PolytopalFacetChart`|31–30, 194–193, 204, 213–212|`5dd604ae1328`|`d0b152011c43`|
+|`AFEquality.FacetVariation`|14–13|`bc20f7215d3e`|`97a4de82988a`|
 |`AFEquality.UpperAreaComparison`|47, 112, 116|`339352611089`|`f642d52ce81c`|
 |`AFEquality.StrictMixedMonotonicity`|50|`3ad77da0b709`|`7044cead27f1`|
+|`AFEquality.PositiveFacetMatrix`|16–15|`b97f50bd18b6`|`a4993d6c27bd`|
+|`AFEquality.TightPresentation`|15–14|`0f6347449777`|`b7d5ac01aa45`|
 |`AFEquality.SimpleFacetChart`|51|`6506f3ab67e2`|`875995a04eb1`|
 |`AFEquality.OrdinaryInequality`|24–26|`470418df7af8`|`727f1cb2fc4c`|
 
-21 upstream files changed; 44 old / 62 new lines in changed hunks. No mathematical conclusion was weakened. The compiler-suggested `omit` edits remove only genuinely unused local instances from theorem generalization.
+27 upstream files changed; 45 old / 72 new lines in changed hunks. No mathematical conclusion was weakened. The compiler-suggested `omit` edits remove only genuinely unused local instances from theorem generalization.
 
 ### Reconstruct in a separate clean checkout
 
@@ -74,15 +80,21 @@ checks = {
     'AFEquality/EqualityCriterion.lean': ('51be859a27858acad14b25253fad4e107398bd399707588e0c5a4648a78415f7', '93188f3d04078676ce6f4d2690ed6e1f0afbbeeeeabb393647ef69ba5838f167'),
     'AFEquality/Degenerate.lean': ('7481f66f9e29c63f2e57d6657fb5db52dba716decd911054f714d65e68aeb0ca', '83372684d6af30121b2288f56960727926c6eafb9dc631e00c1ac1d801c2036a'),
     'AFEquality/PolytopalInequality.lean': ('6e9a0c133786bcfd452003f51a738754dce9af3829b29e6733abc5f3aa41a3d2', '18f3e886cc694ef966a6aee04e242b402d5b8602e246f49d068a2495861cd619'),
+    'AFEquality/SignedFacetMatrix.lean': ('e4590b6f8d7c63c559856c333175ec67d3d181ee13da903ec174b8d26bd3b81d', '5dbc38653ab37e62a12e67f92c1b6beaee85eb1186a2f6a67ec01e0068aa352a'),
+    'AFEquality/FacetMatrixRows.lean': ('b2c1bb54c09f5c710ca3c50c0a2c66a77f2d0914ab027ee216c4d709cc1dbb04', '679f590e9792ffd384761d95ab4acca1c5fe66d7108389e3a1297925dd7e577c'),
     'AFEquality/FacetInterior.lean': ('c23d78ac7e9bbfc4f48e26a7a98ddb0a5fef5e476a5bae4ca9014cd07d65a0ea', '1fb6e699af46fb4068f9547b052a606e3f13a93edc8788645cdf97fbcc4c7276'),
     'AFEquality/RadialApproximation.lean': ('77d7d14f0d75a16c7298e691b0c517d0baa1763dcdaecb5878220ecac54e416b', '68cc834d81cd3de1270fb9d8211120b348398d2fee51ec7ce1acea053092e832'),
     'AFEquality/Sufficiency.lean': ('c5a093c48122334ec967669f5b68220e2bc7d4ebe074e92b028625fa06ab3e09', 'a0109a694499cff865cec53544d208751da17b69d8dc65d1f03c031ffa84159d'),
+    'AFEquality/PolytopalFacetChart.lean': ('5dd604ae1328d63fc9ca4d45cfe44793bda23455e0b43b2693e1d28ba03cdf15', 'd0b152011c4308593499876f51dc8d88633398e50584dc6c49fc693a14ff84b4'),
+    'AFEquality/FacetVariation.lean': ('bc20f7215d3e46844e40dee6f548e62dbc52391387057dd1e15f610681a04ddb', '97a4de82988a5c3ff8fee37c1ba9d78a4865b4f70cebaecd34c6b1461cda830f'),
     'AFEquality/UpperAreaComparison.lean': ('339352611089da3dc62fb9c98f5b95ae9e2b3b22c5079e459846708ef2844211', 'f642d52ce81ca3f1dce6ae8dccffd05ab34277a3915a386bbd46922d2b5b6b47'),
     'AFEquality/StrictMixedMonotonicity.lean': ('3ad77da0b7093028e083cce6d88ced5b537300d63b89b45858c346f3c47a0164', '7044cead27f13b18c39e1e0037b107d6e3358409502a012b0b27290bf0b378d8'),
+    'AFEquality/PositiveFacetMatrix.lean': ('b97f50bd18b6603fc1170931e2e455ba65dd90637d236ae6c559d8108ef21dd1', 'a4993d6c27bd2572b59c88e7960a681af7e3601e36b218901174ff17b8101283'),
+    'AFEquality/TightPresentation.lean': ('0f6347449777275bee0f09ab8455a1f3d16cfc4c64bd76f13f1c62360e3bca78', 'b7d5ac01aa4502c99d4d8f3eef0b29e47fd02659821082511a17ee45fce48442'),
     'AFEquality/SimpleFacetChart.lean': ('6506f3ab67e20600efd34967b8bc8054ca356bbfe5fb4e04a14794ce08a2633b', '875995a04eb11b19f5bf8a6665a0353595450d294c7f5374b9ad2ac50b53443b'),
     'AFEquality/OrdinaryInequality.lean': ('470418df7af82c79513da7b8d6bcddf8b0b5813fbf030d48bb4186b5868b2396', '727f1cb2fc4c05861d7d0cbd82a0b2bf07b2f31794cc149da2e08181cb70be23'),
 }
-extra = {'AFEquality/Extrusion.lean': [(110, 111, ['  · change t * (PiLp.single 2 i (1 : ℝ) : Space (n+1)) i = t\n', '    rw [PiLp.single_eq_same, mul_one]\n']), (112, 113, ['    change t * (PiLp.single 2 i (1 : ℝ) : Space (n+1)) (i.succAbove j) = 0\n', '    rw [PiLp.single_eq_of_ne (p := 2) (Fin.succAbove_ne i j), mul_zero]\n'])], 'AFEquality/SimpleSupportFan.lean': [(79, 79, ['omit [DecidableEq ι] in\n']), (94, 94, ['omit [DecidableEq ι] in\n']), (107, 107, ['omit [DecidableEq ι] in\n']), (140, 140, ['omit [DecidableEq ι] in\n']), (186, 186, ['omit [DecidableEq ι] in\n']), (201, 201, ['omit [DecidableEq ι] in\n']), (279, 279, ['omit [DecidableEq ι] in\n'])], 'AFEquality/SupportDetermination.lean': [(15, 15, ['omit [DecidableEq ι] in\n']), (97, 97, ['omit [DecidableEq ι] in\n']), (134, 134, ['omit [DecidableEq ι] in\n'])], 'AFEquality/SupportPerturbation.lean': [(18, 18, ['omit [DecidableEq ι] in\n']), (49, 49, ['omit [DecidableEq ι] in\n']), (112, 112, ['omit [DecidableEq ι] in\n'])], 'AFEquality/SupportLinear.lean': [(13, 13, ['omit [Fintype ι] in\n']), (90, 90, ['omit [DecidableEq ι] in\n'])], 'AFEquality/FacetReindexing.lean': [(14, 14, ['omit [DecidableEq ι] in\n'])]}
+extra = {'AFEquality/Extrusion.lean': [(110, 111, ['  · change t * (PiLp.single 2 i (1 : ℝ) : Space (n+1)) i = t\n', '    rw [PiLp.single_eq_same, mul_one]\n']), (112, 113, ['    change t * (PiLp.single 2 i (1 : ℝ) : Space (n+1)) (i.succAbove j) = 0\n', '    rw [PiLp.single_eq_of_ne (p := 2) (Fin.succAbove_ne i j), mul_zero]\n'])], 'AFEquality/SimpleSupportFan.lean': [(79, 79, ['omit [DecidableEq ι] in\n']), (94, 94, ['omit [DecidableEq ι] in\n']), (107, 107, ['omit [DecidableEq ι] in\n']), (140, 140, ['omit [DecidableEq ι] in\n']), (186, 186, ['omit [DecidableEq ι] in\n']), (201, 201, ['omit [DecidableEq ι] in\n']), (279, 279, ['omit [DecidableEq ι] in\n'])], 'AFEquality/SupportDetermination.lean': [(15, 15, ['omit [DecidableEq ι] in\n']), (97, 97, ['omit [DecidableEq ι] in\n']), (134, 134, ['omit [DecidableEq ι] in\n'])], 'AFEquality/SupportPerturbation.lean': [(18, 18, ['omit [DecidableEq ι] in\n']), (49, 49, ['omit [DecidableEq ι] in\n']), (112, 112, ['omit [DecidableEq ι] in\n'])], 'AFEquality/SupportLinear.lean': [(13, 13, ['omit [Fintype ι] in\n']), (90, 90, ['omit [DecidableEq ι] in\n'])], 'AFEquality/FacetReindexing.lean': [(14, 14, ['omit [DecidableEq ι] in\n'])], 'AFEquality/SignedFacetMatrix.lean': [(30, 30, ['omit [DecidableEq ι] in\n'])], 'AFEquality/FacetMatrixRows.lean': [(53, 53, ['omit [DecidableEq ι] in\n'])], 'AFEquality/PolytopalFacetChart.lean': [(30, 30, ['omit [Nonempty ι] in\n']), (193, 193, ['omit [Nonempty ι] in\n']), (203, 204, ['  refine (ridgeMatrix_mulVec (fun i j => ridgeMass i j / ‖tangentCoordinates (u i) (u j).val‖)\n', '    (fun i j => ⟪(u i).val,(u j).val⟫) (fun j => sphereSupport K (u j)) i).trans ?_\n']), (212, 212, ['omit [Fintype ι] [DecidableEq ι] [Nonempty ι] in\n'])], 'AFEquality/FacetVariation.lean': [(13, 13, ['omit [DecidableEq ι] in\n'])], 'AFEquality/PositiveFacetMatrix.lean': [(15, 15, ['omit [DecidableEq ι] in\n'])], 'AFEquality/TightPresentation.lean': [(14, 14, ['omit [DecidableEq ι] in\n'])]}
 rename = {
     'isCompact_setOf_finiteMeasure_le_of_compactSpace':'isCompact_setOfPred_finiteMeasure_le_of_compactSpace',
     'setOf_forall':'ofPred_forall', 'mem_setOf_eq':'mem_ofPred_eq',
@@ -115,7 +127,7 @@ The 45 rows below are an upstream-only topological order, **not** a request to r
 |`AFEquality.MixedVolume`|`Geometry`|Inherited|
 |`AFEquality.Extrusion`|`MixedVolume`|Fresh|
 |`AFEquality.Continuity`|`MixedVolume`|Inherited|
-|`AFEquality.BlaschkeSelection`|`Continuity`|Pending|
+|`AFEquality.BlaschkeSelection`|`Continuity`|Fresh|
 |`AFEquality.Statements`|`MixedVolume`|Inherited|
 |`AFEquality.MeasureUniqueness`|`Statements`|Inherited|
 |`AFEquality.Approximation`|`MeasureUniqueness`, `Continuity`|Fresh|
@@ -137,26 +149,26 @@ The 45 rows below are an upstream-only topological order, **not** a request to r
 |`AFEquality.FacetReindexing`|`FacetWeightsAll`, `FacetNormals`, `CenteredTests`|Fresh|
 |`AFEquality.EqualityCriterion`|`MeasureUniqueness`, `Translations`|Fresh|
 |`AFEquality.Degenerate`|`EqualityCriterion`|Fresh|
-|`AFEquality.PolytopalInequality`|none|Pending|
-|`AFEquality.SignedFacetMatrix`|`PolytopalInequality`|Pending|
-|`AFEquality.FacetMatrixRows`|`SupportLinear`, `FacetReindexing`, `Degenerate`, `SignedFacetMatrix`|Pending|
-|`AFEquality.FacetInterior`|`SimpleSupportFan`, `FacetChart`|Pending|
-|`AFEquality.RadialApproximation`|`MeasureUniqueness`|Pending|
-|`AFEquality.Sufficiency`|`Degenerate`, `RadialApproximation`|Pending|
-|`AFEquality.PolytopeReduction`|`Approximation`, `Sufficiency`|Pending|
-|`AFEquality.PolytopalFacetChart`|`PolytopalInequality`, `FacetChart`, `SimpleSupportFan`, `CenteredTests`, `PolytopeReduction`|Pending|
-|`AFEquality.FacetVariation`|`SupportDetermination`, `PolytopalFacetChart`|Pending|
-|`AFEquality.UpperAreaComparison`|`Sufficiency`|Pending|
-|`AFEquality.StrictMixedMonotonicity`|`UpperAreaComparison`, `PolytopalDifferences`|Pending|
-|`AFEquality.PositiveFacetMatrix`|`FacetMatrixRows`, `FacetInterior`, `FacetVariation`, `StrictMixedMonotonicity`|Pending|
-|`AFEquality.TightPresentation`|`FacetInterior`, `SupportDetermination`|Pending|
-|`AFEquality.SimpleFacetChart`|`TightPresentation`, `SupportLinear`|Pending|
-|`AFEquality.FacetConnectivity`|`SimpleSupportFan`|Pending|
-|`AFEquality.SimpleChartInequality`|`PositiveFacetMatrix`, `SimpleFacetChart`, `FacetConnectivity`|Pending|
+|`AFEquality.PolytopalInequality`|none|Fresh|
+|`AFEquality.SignedFacetMatrix`|`PolytopalInequality`|Fresh|
+|`AFEquality.FacetMatrixRows`|`SupportLinear`, `FacetReindexing`, `Degenerate`, `SignedFacetMatrix`|Fresh|
+|`AFEquality.FacetInterior`|`SimpleSupportFan`, `FacetChart`|Fresh|
+|`AFEquality.RadialApproximation`|`MeasureUniqueness`|Fresh|
+|`AFEquality.Sufficiency`|`Degenerate`, `RadialApproximation`|Fresh|
+|`AFEquality.PolytopeReduction`|`Approximation`, `Sufficiency`|Fresh|
+|`AFEquality.PolytopalFacetChart`|`PolytopalInequality`, `FacetChart`, `SimpleSupportFan`, `CenteredTests`, `PolytopeReduction`|Fresh|
+|`AFEquality.FacetVariation`|`SupportDetermination`, `PolytopalFacetChart`|Fresh|
+|`AFEquality.UpperAreaComparison`|`Sufficiency`|Fresh|
+|`AFEquality.StrictMixedMonotonicity`|`UpperAreaComparison`, `PolytopalDifferences`|Fresh|
+|`AFEquality.PositiveFacetMatrix`|`FacetMatrixRows`, `FacetInterior`, `FacetVariation`, `StrictMixedMonotonicity`|Fresh|
+|`AFEquality.TightPresentation`|`FacetInterior`, `SupportDetermination`|Fresh|
+|`AFEquality.SimpleFacetChart`|`TightPresentation`, `SupportLinear`|Fresh|
+|`AFEquality.FacetConnectivity`|`SimpleSupportFan`|Fresh|
+|`AFEquality.SimpleChartInequality`|`PositiveFacetMatrix`, `SimpleFacetChart`, `FacetConnectivity`|Fresh|
 |`AFEquality.PlanarInequality`|`Statements`, `Extrusion`|Fresh|
-|`AFEquality.OrdinaryInequality`|`SimpleChartInequality`, `PlanarInequality`|Pending|
+|`AFEquality.OrdinaryInequality`|`SimpleChartInequality`, `PlanarInequality`|Fresh|
 
-Current strict artifacts: **21 fresh**, **6 inherited**, **18 pending**. Until the ordinary inequality passes and a dedicated `#print axioms AFEquality.alexandrov_fenchel` audit is clean, do not claim a strict AF endpoint. Even a clean AF endpoint would not certify the Kiwi ellipse theorem. The latter requires the complete [Kiwi/iid replay](REPLAY-PLAN.md).
+Current strict artifacts: **39 fresh**, **6 inherited**. The ordinary inequality and its dedicated `#print axioms AFEquality.alexandrov_fenchel` query both passed; the output appears below. This certifies the imported AF dependency, not the Kiwi ellipse theorem. The latter requires the complete [Kiwi/iid replay](REPLAY-PLAN.md).
 
 ### Actually audited inequality and extrusion endpoints
 
@@ -177,4 +189,25 @@ This is an unconditional construction, also for flat bodies. With the representi
 'AFEquality.mixedAreaMeasure_represents' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AFEquality.mixedVolume_mono_of_area' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AFEquality.afVolume_perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### Compactness of convex bodies in a fixed window
+
+The compactness and closed-membership facts are for the actual Hausdorff convex-body space, not an abstract compactness assumption. The strict audit exited 0. Query SHA-256 `468acf7379c15b0863168afd53680893b11420c3276a7bd5e4868ed9bc936fc4`; compiler output SHA-256 `83b6d0bf579d0acdc3b31ec13f306f1a4f68c9c991fc240c950e28ebd1307f46`.
+
+```text
+'AFEquality.isCompact_bodies_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AFEquality.isClosed_bodies_containing' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### Ordinary Alexandrov–Fenchel in every dimension
+
+This is the unrestricted mixed-volume inequality for compact Euclidean convex bodies in all dimensions at least two, with no full-dimensionality or positivity premise. It is an upstream theorem strictly replayed on the pinned Kiwi toolchain, not a new AF result or a strict proof of the later ellipse theorem. The strict audit exited 0. Query SHA-256 `7880f6b748425098f04d1010e709a824812a380dfa4334ec4dfed3fa7cc371cd`; compiler output SHA-256 `e186207f16364a92b3c3eb39661339b7ebd0e331805670092c38803474970c85`.
+
+```text
+'AFEquality.alexandrov_fenchel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AFEquality.mixedAreaMeasure_represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AFEquality.mixedVolume_mono_of_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AFEquality.afVolume_perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AFEquality.Extrusion.mixedVolume_axisSegment' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```

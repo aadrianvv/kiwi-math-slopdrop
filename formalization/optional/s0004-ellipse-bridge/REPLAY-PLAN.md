@@ -4,7 +4,7 @@ Target is `KiwiLean.S0004.Global.planar_ellipse_convex_position`. Read the [hand
 
 ## Inputs and four roots
 
-Use the Kiwi `formalization/` project and pinned mathlib for **Lean 4.35.0**, with its prebuilt mathlib package cache. Do not run a bulk cold project build. Add the independently maintained [iid source/status archive](../s0004-ellipse-iid/S0004-IID-SOURCE-DRAFT.md) at `optional/s0004-ellipse-iid/`, and unpack these three Kiwi Markdown archives into a **clean staging copy** of `formalization/`, never an actively edited source tree: [finite/AF](SOURCE-DRAFT.md), [physical](PHYSICAL-SOURCE-DRAFT.md), [global](GLOBAL-SOURCE-DRAFT.md). Each fenced entry is headed by its relative path. The special root for `AFEquality.*` is a separate checkout of Julius Chandler (XTT), [exact revision and license](https://github.com/xttglobal/alexandrov-fenchel-equality/tree/35a6b97569f3ea5f1fc1ce87af6aec5d96c257f5). Keep its Apache-2.0 LICENSE and copyright notices. No external AF source is contained in the Kiwi archives. Use the [isolated 4.35 port recipe and evidence table](XTT-4.35-PORT.md) to reconstruct the exact staged upstream files from that original pin. This table hashes the staged 4.35 versions, including the mechanical changes still awaiting compilation. The recipe checks original and adapted file hashes and never adds new mathematical assumptions. Never suppress errors, disable the strict flags, or add an assumption to get through the port.
+Use the Kiwi `formalization/` project and pinned mathlib for **Lean 4.35.0**, with its prebuilt mathlib package cache. Do not run a bulk cold project build. Add the independently maintained [iid source/status archive](../s0004-ellipse-iid/S0004-IID-SOURCE-DRAFT.md) at `optional/s0004-ellipse-iid/`, and unpack these three Kiwi Markdown archives into a **clean staging copy** of `formalization/`, never an actively edited source tree: [finite/AF](SOURCE-DRAFT.md), [physical](PHYSICAL-SOURCE-DRAFT.md), [global](GLOBAL-SOURCE-DRAFT.md). Each fenced entry is headed by its relative path. The special root for `AFEquality.*` is a separate checkout of Julius Chandler (XTT), [exact revision and license](https://github.com/xttglobal/alexandrov-fenchel-equality/tree/35a6b97569f3ea5f1fc1ce87af6aec5d96c257f5). Keep its Apache-2.0 LICENSE and copyright notices. No external AF source is contained in the Kiwi archives. Use the [isolated 4.35 port recipe and evidence table](XTT-4.35-PORT.md) to reconstruct the exact staged upstream files from that original pin. This table hashes the staged 4.35 versions, including the mechanical changes in the fully checked upstream dependency closure. The recipe checks original and adapted file hashes and never adds new mathematical assumptions. Never suppress errors, disable the strict flags, or add an assumption to get through the port.
 
 To extract our code archives in a staged project, from its formalization root (Python 3):
 
@@ -27,6 +27,19 @@ for arc in archives:
             raise RuntimeError(f'Staged source conflict at {rel}; compare before replacing')
         path.write_text(src+'\n')
 ```
+
+## Offline staging shortcut
+
+The optional [replay-s0004.py](replay-s0004.py) does **not** clone a repository, execute a Markdown snippet, overwrite checkout files, or bulk-build. Supply the original XTT Git pin, the Kiwi formalization directory, and a disjoint disposable staging directory. It reconstructs the mechanical port from literal tables, checks the relative paths and archived source hashes, and materializes all source inputs for the literal Cartesian leader. Staging by itself produces no strict receipts. Under the pinned Kiwi Lean environment:
+
+```bash
+python3 "$F/optional/s0004-ellipse-bridge/replay-s0004.py"   --formalization "$F" --xtt "$XTT" --stage "$STAGE" --status
+# Add --check AFEquality.Support --lock "$SLOT_LOCK" to compile that one ready source.
+# After every required source has its own receipt, --audit --lock "$SLOT_LOCK"
+# imports the literal ellipse theorem and checks its printed axiom set.
+```
+
+At the 27/45 XTT snapshot, an independent empty staging run reconstructed all 99 distinct endpoint sources without executing Lean; asking to check the unready ordinary AF returned an explicit missing-dependency error. This is a reproducibility check only, not a bulk kernel replay.
 
 ## Replaying one module at a time
 
@@ -111,18 +124,18 @@ The table is a dependency order for the actual `S0004ProbPlanarStatement` leader
 | 55 | XTT | `AFEquality.EqualityCriterion` | `93188f3d04078676` |
 | 56 | XTT | `AFEquality.Degenerate` | `83372684d6af3012` |
 | 57 | XTT | `AFEquality.PolytopalInequality` | `18f3e886cc694ef9` |
-| 58 | XTT | `AFEquality.SignedFacetMatrix` | `e4590b6f8d7c63c5` |
-| 59 | XTT | `AFEquality.FacetMatrixRows` | `b2c1bb54c09f5c71` |
+| 58 | XTT | `AFEquality.SignedFacetMatrix` | `5dbc38653ab37e62` |
+| 59 | XTT | `AFEquality.FacetMatrixRows` | `679f590e9792ffd3` |
 | 60 | XTT | `AFEquality.FacetInterior` | `1fb6e699af46fb40` |
 | 61 | XTT | `AFEquality.RadialApproximation` | `68cc834d81cd3de1` |
 | 62 | XTT | `AFEquality.Sufficiency` | `a0109a694499cff8` |
 | 63 | XTT | `AFEquality.PolytopeReduction` | `cdf7d330823d106e` |
-| 64 | XTT | `AFEquality.PolytopalFacetChart` | `5dd604ae1328d63f` |
-| 65 | XTT | `AFEquality.FacetVariation` | `bc20f7215d3e4684` |
+| 64 | XTT | `AFEquality.PolytopalFacetChart` | `d0b152011c430859` |
+| 65 | XTT | `AFEquality.FacetVariation` | `97a4de82988a5c3f` |
 | 66 | XTT | `AFEquality.UpperAreaComparison` | `f642d52ce81ca3f1` |
 | 67 | XTT | `AFEquality.StrictMixedMonotonicity` | `7044cead27f13b18` |
-| 68 | XTT | `AFEquality.PositiveFacetMatrix` | `b97f50bd18b6603f` |
-| 69 | XTT | `AFEquality.TightPresentation` | `0f6347449777275b` |
+| 68 | XTT | `AFEquality.PositiveFacetMatrix` | `a4993d6c27bd2572` |
+| 69 | XTT | `AFEquality.TightPresentation` | `b7d5ac01aa4502c9` |
 | 70 | XTT | `AFEquality.SimpleFacetChart` | `875995a04eb11b19` |
 | 71 | XTT | `AFEquality.FacetConnectivity` | `546114d915f8a0fe` |
 | 72 | XTT | `AFEquality.SimpleChartInequality` | `34b42aaa777a9e6b` |
