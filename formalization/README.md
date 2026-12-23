@@ -844,6 +844,10 @@ The [dual and optimizer identities](S0512-SCOPE.md) verify the feasibility denom
 
 The [deterministic lattice obstruction](S0605-SCOPE.md) is verified for every blue subset of the candidate set: any assignment of blue partners to all red points forces two closed matched segments to intersect. The periodic residue counts, common Haar phase, and stationary jointly ergodic intensity-one point-process construction remain outside the checked scope. Run `./replays/check-s0605.sh` for the strict cold replay and axiom audit.
 
+## S0580: stationary hitting-time approximation (partial two-state family)
+
+The [exact two-state module](S0580-SCOPE.md) reuses S0001’s uniformization and matrix-exponential infrastructure. For `0 < p < 1`, it proves the stochastic and stationary laws, killed survival `exp (-(p*t))` from state zero, stationary survival `(1-p) * exp (-(p*t))`, starting means `1/p` and `0`, and agreement of the stationary survival integral and weighted starting mean at `(1-p)/p`. General-chain bounds, mixing-time estimates, QSDs, and sharpness asymptotics remain open. Run `./replays/check-s0580.sh` for the eight-module strict cold replay and axiom audit.
+
 ## S0410: ternary pure-O interval counterexample (partial)
 
 [Both endpoints, exhaustive midpoint exclusion, and the arbitrary-field level/Hilbert companion](S0410-SCOPE.md) are verified. The midpoint certificate covers all 341,055 ordered quartets in 231 kernel-checked chunks. The companion proves type four, complementary top-multiplication injectivity, and every midpoint Hilbert rank over any field. The exact codimension-one interval property is also proved. The general codimension-two interval theorem required for “first failing codimension exactly three” remains outside the checked scope, so this is not a full ranked closure. Run `S0410_JOBS=2 ./replays/check-s0410.sh` for the strict cold replay.
