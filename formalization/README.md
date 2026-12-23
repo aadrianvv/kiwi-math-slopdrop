@@ -828,9 +828,9 @@ The [rank-excursion module](S0333-SCOPE.md) proves the exact geometric-sum ident
 
 The [finite trace module](S0270-SCOPE.md) defines killed matrix-power path weights, outside first-hit sums, and the first-positive-hit `traceKernel`. It proves detailed-balance reversal for avoided paths and excursions, detailed balance of the trace on every retained subset, and the normalized restricted-weight corollary. Row mass one follows from stochastic rows together with an explicit outside-hitting hypothesis, which remains undischarged. Almost-sure hitting, trace composition, refinement, degree-gap estimates, and the full partition remain open. Run `./replays/check-s0270.sh` for the strict cold replay and fourteen allowed-axiom reports.
 
-## S0125: zero-sum flows in simple 2-designs (partial obstructions and balancing)
+## S0125: zero-sum flows in simple 2-designs (nonnegative algebraic balancing)
 
-The [generic flow and exact balancing modules](S0125-SCOPE.md) prove the modular intersection obstructions, the determinant `-1`, all explicit inverse-count aggregate equations, and the exact `(-1,0)` target. The positive dependency, affine design construction, disjoint placement, prime sequence, and explicit 62-point counterexample remain open. Run `./replays/check-s0125.sh` for the strict two-module cold replay and axiom audit.
+The [generic flow, exact balancing, and positive-relation modules](S0125-SCOPE.md) prove the modular intersection obstructions, determinant `-1`, all explicit inverse-count aggregate equations, and the exact `(-1,0)` target. An explicit four-term positive integral relation is now verified; adding `q³` times it makes all four counts nonnegative for `q ≥ 10` while preserving the exact target. The affine design construction, disjoint placement, prime sequence, and explicit 62-point counterexample remain open. Run `./replays/check-s0125.sh` for the strict three-module cold replay and 19 allowed-axiom reports.
 
 ## S0689: Gleason cyclic norms (partial factorial diameter and general positivity)
 
