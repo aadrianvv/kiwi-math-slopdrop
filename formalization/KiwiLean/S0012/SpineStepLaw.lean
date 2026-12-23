@@ -24,6 +24,20 @@ theorem spineLaw_probability (w : Tree→ℝ≥0∞) (_hw : Measurable w) (hmean
   constructor
   simp [spineLaw,Measure.withDensity_apply _ MeasurableSet.univ,hmean]
 
+/-- The stationary law and the original GW law have exactly the same null
+sets whenever the actual martingale weight is positive almost surely. -/
+theorem spineLaw_ae_iff (w : Tree→ℝ≥0∞) (hw : Measurable w)
+    (hwp : ∀ᵐ T ∂gw ν,w T≠0) (p : Tree→Prop) :
+    (∀ᵐ T ∂spineLaw ν w,p T) ↔ ∀ᵐ T ∂gw ν,p T := by
+  rw [spineLaw,ae_withDensity_iff hw]
+  constructor
+  · intro h
+    filter_upwards [h,hwp] with T ht hw'
+    exact ht hw'
+  · intro h
+    filter_upwards [h] with T ht _
+    exact ht
+
 /-- The exact one-step integral, for arbitrary measurable tests of the
 root degree, chosen index, and the whole actual child forest. -/
 theorem uniform_spine_step (w : Tree→ℝ≥0∞) (hw : Measurable w)
@@ -64,5 +78,6 @@ theorem uniform_spine_step (w : Tree→ℝ≥0∞) (hw : Measurable w)
   exact offspring_and_forest ν F hF
 
 #print axioms spineLaw_probability
+#print axioms spineLaw_ae_iff
 #print axioms uniform_spine_step
 end KiwiLean.S0012

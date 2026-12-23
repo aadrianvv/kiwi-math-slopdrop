@@ -1,0 +1,1 @@
+Source-only requested power-bound handoff: true population moment recurrence, uniform bound, Fatou, and finite power to log-square. PowerIteration independently strict at fce624ef251a2414cbf12a1af93343b9054c41f5. Other sources in this packet pending kernel replay; no full badge.
