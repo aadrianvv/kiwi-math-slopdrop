@@ -1,6 +1,12 @@
 {
-  "status": "partial; exact ray metric and true Hausdorff cover/lower-mass bridge, deterministic last step of strict drop. Not full GW theorem.",
+  "status": "partial; exact ray metric, actual legal levels and Borel sets, true Hausdorff cover/lower-mass bridge, deterministic last step of strict drop with actual level affinity decay and small-coverage bounds as inputs. Not full GW theorem.",
   "modules": [
+    {
+      "path": "KiwiLean/S0012/Tree.lean",
+      "source_sha256": "9495c08d755281fd4ec24dfe53163dad39790967a6774aeb890a8febd0b4ca84",
+      "object_sha256": "0ea725f75a761249e06ff74d2eee2fbf9b6ea543a8435b64f1895bfff1b4a913",
+      "axiom_audit": "'KiwiLean.S0012.legalRay_iff' depends on axioms: [propext, Quot.sound]\n"
+    },
     {
       "path": "KiwiLean/S0012/BoundaryMetric.lean",
       "source_sha256": "4021349559613328c3163b1662f3f3c2bd97808c7f02b8c6e788f4bda6676929",
@@ -36,6 +42,24 @@
       "source_sha256": "d23ad7a8ba46aca8c8caac051a34a310bb15d2f4f7fbd86bfb7854041acc4161",
       "object_sha256": "d0cf756e80a2bdc6215b43a2db124d6938e73dae9c9fb2f52f2d58cdc34a3696",
       "axiom_audit": "'KiwiLean.S0012.lowMass_le_affinity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.full_mass_cover_union' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.full_mass_dim_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "path": "KiwiLean/S0012/TreeBoundary.lean",
+      "source_sha256": "8fa16e4987fe032e18ed4e72cf514a1717b50311f12bcef09523f99c430ded7d",
+      "object_sha256": "77de7b740f91f735e5cdf1ec8cae4bc0958e73d0310f5544ce340f29c1bece38",
+      "axiom_audit": "'KiwiLean.S0012.mem_level' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.treeBoundary_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.level_cones_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "path": "KiwiLean/S0012/LevelMass.lean",
+      "source_sha256": "054e459684f65f692a727b9c281e866b353dd421e4cd3c856da819ba7a89fb47",
+      "object_sha256": "e9ead9569bf5ec7b02ab8846f149d238a49ef04ad887793e292bb17eabb31973",
+      "axiom_audit": "'KiwiLean.S0012.levelAffinity_bad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.heavy_level_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.level_cover_cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "path": "KiwiLean/S0012/DimensionDropEndpoint.lean",
+      "source_sha256": "3a7f4911b6027c7673db3e4c32582af6c2e555a38e291d7182051a494b5aa54a",
+      "object_sha256": "9a9b4cfd670eadf4b28ea7163d72c4445b5a0d7c8ccd727d7bade39ffb967d53",
+      "axiom_audit": "'KiwiLean.S0012.dimension_drop_of_affinity' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     }
   ]
 }
