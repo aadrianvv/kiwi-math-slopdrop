@@ -1,6 +1,6 @@
 import KiwiLean.R412.SearchTapePhysicalDeck
 import KiwiLean.R412.SearchTerminalPagePublish
-import KiwiLean.R412.SearchMetadataSetupFinish
+import KiwiLean.R412.SearchMetadataRegisterFinish
 import KiwiLean.R412.SearchMetadataVerifierShelf
 import KiwiLean.R412.SearchMetadataSlotBook
 import KiwiLean.R412.SearchStaticCopyLines
@@ -19,6 +19,8 @@ namespace PageMeta
 variable (p:PageMeta H z scr)
 theorem paintRead:p.source.paint=p.head.l:=congrArg SweepSource.paint (sourceScan_fields p)
 def storedSubmit (bits:List Bool):p.PaperSubmit (DiskFrame×Fraction):=fun sh report rows=>
+  let b:=readSupplyRegisters p
+  let r:=b.1.2;let w:=b.1.1.window
   let books:=p.img.ordinals p.keys
   let d:=books.1
   let ex:=p.img.pointWire p.keys
@@ -26,18 +28,18 @@ def storedSubmit (bits:List Bool):p.PaperSubmit (DiskFrame×Fraction):=fun sh re
   let k:=p.img.width
   let placed:=verifierAt H z.2.key k
   match placed.1 with
-  | none=>(some none,books.2+placed.2+4)
+  | none=>(some none,b.2+books.2+placed.2+4)
   | some tile=>
-    let a:=setupFinish tile.desk d.xs d.es k p.img.rulers p.img.sockets p.origin
-    let sb:=slotBook d.xs d.es p.head.l p.regs.M k
-    let grid:=cloneWord p.regs.gridAlphabet
+    let a:=measuredFinish tile.desk d.xs d.es k p.img.rulers p.img.sockets p.origin
+    let sb:=slotBook d.xs d.es p.head.l r.M k
+    let grid:=cloneWord r.gridAlphabet
     let draw:=fun j:sb.1.Id=>
       let addr:=sb.1.fetch k j
-      let g:=sh.slotWord ex ee p.source.window (p.paintRead.symm ▸ addr.1)
+      let g:=sh.slotWord ex ee w (p.paintRead.symm ▸ addr.1)
       (g.1,addr.2+g.2+3)
     let z:=pageTerminal p d report ex ee a.1 (p.paintRead ▸ rows) (.inl p.origin)
       ordinalTest (bothKeys ordinalTest ex) sb.1 draw grid bits
-    (z.1,books.2+placed.2+a.2+sb.2+grid.2+z.2+12)
+    (z.1,b.2+books.2+placed.2+a.2+sb.2+grid.2+z.2+12)
 end PageMeta
 
 def physicalSubmit (bits:List Bool):SubmitAll H h n (DiskFrame×Fraction):=
