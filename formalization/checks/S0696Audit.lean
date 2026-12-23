@@ -8,6 +8,7 @@ import KiwiLean.S0696.DLinks
 import KiwiLean.S0696.BLinks
 import KiwiLean.S0696.Counts
 import KiwiLean.S0696.Connected
+import KiwiLean.S0696.EdgeCounts
 
 #print axioms KiwiLean.S0696.permVec_normSq
 #print axioms KiwiLean.S0696.normSq_add_add_normSq_sub
@@ -132,3 +133,8 @@ import KiwiLean.S0696.Connected
 #print axioms KiwiLean.S0696.aRoot_reachable_aRoot
 #print axioms KiwiLean.S0696.exists_aRoot_reachable
 #print axioms KiwiLean.S0696.s0696Graph_connected
+#print axioms KiwiLean.S0696.card_neighborSet_aRoot
+#print axioms KiwiLean.S0696.card_neighborSet_bRoot
+#print axioms KiwiLean.S0696.card_neighborSet_dRoot
+#print axioms KiwiLean.S0696.degree_s0696Graph_vertex
+#print axioms KiwiLean.S0696.card_edge_s0696Graph

@@ -1,6 +1,6 @@
 # S0696 formalization scope
 
-Status: 🟡 manuscript §2 is fully verified: both unique-sum cases, the complete cyclic Gray ordering, middle deletion, the odd mixed cycle, arbitrary-summand uniqueness, and exact integer/modular `B`/`C` cardinalities. The tagged tripartite semantics, ordered-triangle classifier, all actual cyclic links, exact total vertex count `n_D = 3(2D+1)^(D−1)`, and global connectedness for `D ≥ 4` are also checked. Arbitrary-tag-order triangle packaging, orientability, edge/face counts, flag-surface assembly, connected sums, and all quantitative asymptotics remain open.
+Status: 🟡 manuscript §2 is fully verified: both unique-sum cases, the complete cyclic Gray ordering, middle deletion, the odd mixed cycle, arbitrary-summand uniqueness, and exact integer/modular `B`/`C` cardinalities. The tagged tripartite semantics, ordered-triangle classifier, all actual cyclic links, exact vertex count `n_D = 3(2D+1)^(D−1)`, exact edge count `e_D = 3(2D+1)^(D−1)(D!−1)`, and global connectedness for `D ≥ 4` are also checked. Arbitrary-tag-order triangle packaging, orientability, face count, flag-surface assembly, connected sums, and all quantitative asymptotics remain open.
 
 ## Checked statements
 
@@ -113,6 +113,12 @@ For zero-sum generation, `zero_sum_eq_sum_unit_sub` uses the last coordinate as 
 
 `DiffReach` packages reachability between `Aₓ` and `Aₓ₊z`. A generator `p−q` gives the explicit two-edge path `Aₓ → Bₓ₊ₚ → Aₓ₊ₚ₋q`; closure induction handles zero, addition, and negation by reflexivity, concatenation, and reversal. Therefore `aRoot_reachable_aRoot` connects any two `A` vertices using the displacement `y−x`. Nonempty deleted Gray and cycle-sum sets provide an `A` neighbor for every `B` or `D` vertex, and `exists_aRoot_reachable` packages those attachments. The final `s0696Graph_connected` theorem proves global connectedness for every `D ≥ 4`.
 
+### Exact edge count
+
+`KiwiLean/S0696/EdgeCounts.lean` applies `SimpleGraph.Walk.IsHamiltonianCycle.length_eq` to each actual neighbor walk. Together with `actualALinkWalk_length`, `actualBLinkWalk_length`, and `actualDLinkWalk_length`, this proves that every root neighbor subtype has cardinality exactly `2(D!−1)`. `degree_aRoot`, `degree_bRoot`, and `degree_dRoot` convert these subtype cardinalities to `SimpleGraph.degree`, and `degree_s0696Graph_vertex` packages all three tags.
+
+Finally, `SimpleGraph.sum_degrees_eq_twice_card_edges` gives `∑ᵥ degree v = 2 * #edges`. Rewriting every degree as `2(D!−1)` and using `card_s0696Graph_vertex` and `length_deletedGrayVectors` proves `card_edge_s0696Graph`: the graph has exactly `3(2D+1)^(D−1)(D!−1)` edges, namely `e_D = 3Ld`.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -121,8 +127,8 @@ From `formalization` run:
 ./replays/check-s0696.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean`, `Modular.lean`, `Cycle.lean`, `Gray.lean`, `Inverse.lean`, `Delete.lean`, `Surface.lean`, `Links.lean`, `DLinks.lean`, `BLinks.lean`, `Counts.lean`, and `Connected.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 123 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean`, `Modular.lean`, `Cycle.lean`, `Gray.lean`, `Inverse.lean`, `Delete.lean`, `Surface.lean`, `Links.lean`, `DLinks.lean`, `BLinks.lean`, `Counts.lean`, `Connected.lean`, and `EdgeCounts.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 128 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The actual tripartite graph is defined, its ordered `A,B,D` triangles are classified, every actual vertex link is proved to be a single `2d`-cycle, its total vertex count is exactly `3(2D+1)^(D−1)`, and it is proved connected for `D ≥ 4`. Arbitrary-triangle packaging over all tag orders, orientability, exact edge/face counts, flag-surface assembly, connected sums, all-order padding, every orientable/nonorientable genus, and all quantitative edge/vertex asymptotics remain unformalized. Manuscript §2, all local cyclic-link steps of §3, the exact `n_D` formula, and global connectedness are checked, but no full ranked closure is claimed.
+The actual tripartite graph is defined, its ordered `A,B,D` triangles are classified, every actual vertex link is proved to be a single `2d`-cycle, its vertex and edge counts are exactly `3L` and `3Ld`, and it is proved connected for `D ≥ 4`. Arbitrary-triangle packaging over all tag orders, orientability, the exact face count, flag-surface assembly, connected sums, all-order padding, every orientable/nonorientable genus, and all quantitative edge/vertex asymptotics remain unformalized. Manuscript §2, all local cyclic-link steps of §3, the exact `n_D`/`e_D` formulas, and global connectedness are checked, but no full ranked closure is claimed.
