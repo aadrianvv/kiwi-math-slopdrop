@@ -414,6 +414,27 @@
       "object_sha256": "ef99e4ba2fc198b061b1dd0bab50bbf72c470386160fe40578b78d02ee84d769",
       "log_sha256": "464bf77ab8b96804ebb707b5138769a428fe6b87557fdac0a5e214c2b6b79c74",
       "audit": "'KiwiLean.S0012.actual_capped_survival' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/StemSideFresh",
+      "source_sha256": "5ea9b08bd04e675202b61601e5f5a5c8bfbf7eb06bbca9cda1011b9e9c789bc6",
+      "object_sha256": "7efabaa576bd7db1c9e628158f6a91387a21745a3c6a473333c12ddf673c9b0c",
+      "log_sha256": "a94d0f266e5493517f84255b1ec02f11425ac6281562713f702d1a8484727f7f",
+      "audit": "'KiwiLean.S0012.side_way_independent' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/CensoredWeights",
+      "source_sha256": "6b56b82b962027bc7ad85fb12e7783357dd9cc42c56ed4b8d890a7f9845cc63e",
+      "object_sha256": "6386a9a688ee2c29126c0868ddaf153d92d67fed54890e92d8211b2ceb679286",
+      "log_sha256": "3b0945a8a974a202c2608e4add309eeb84ce6ecc48313edf868314f9495fb749",
+      "audit": "'KiwiLean.S0012.Schedule.terminalWeight_reads_only' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.Schedule.selected_terminal_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/CappedWords",
+      "source_sha256": "81177aec080ec1b35bcf6a74ab30c053c3f7b8ba800da1c6fc3612a9106e8d73",
+      "object_sha256": "7d48e57a87f95b75ba9ab9c437bbfee43995bb7fa5d4735ebcadbe50ae25799a",
+      "log_sha256": "b5e17e7f443ee1c9e4ac41a61bc10824c14541142c902b7275b885c8ce3d1f1c",
+      "audit": "'KiwiLean.S0012.sum_way_probability' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
