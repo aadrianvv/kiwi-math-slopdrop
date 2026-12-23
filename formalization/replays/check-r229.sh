@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
-lake build KiwiLean.R229.Basic KiwiLean.R229.Drops KiwiLean.R229.Nested KiwiLean.R229.LogConcave KiwiLean.R229.Drops2 KiwiLean.R229.Support KiwiLean.R229.Lemma3 KiwiLean.R229.Assembly
+lake build KiwiLean.R229.Basic KiwiLean.R229.Drops KiwiLean.R229.Nested KiwiLean.R229.LogConcave KiwiLean.R229.Drops2 KiwiLean.R229.Support KiwiLean.R229.Lemma3 KiwiLean.R229.Assembly KiwiLean.R229.Ratio
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Basic.lean | tee -a "$log"
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Drops.lean | tee -a "$log"
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Nested.lean | tee -a "$log"
@@ -13,6 +13,7 @@ lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLea
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Support.lean | tee -a "$log"
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Lemma3.lean | tee -a "$log"
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Assembly.lean | tee -a "$log"
+lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Ratio.lean | tee -a "$log"
 python3 - "$log" <<'PY'
 import re
 import sys
@@ -59,6 +60,9 @@ required = {
     "KiwiLean.R229.hrank_eq",
     "KiwiLean.R229.p_gain_upper",
     "KiwiLean.R229.p_gain_lower",
+    "KiwiLean.R229.p_perm",
+    "KiwiLean.R229.nint_perm",
+    "KiwiLean.R229.D_perm",
     "KiwiLean.R229.D_add_pos",
     "KiwiLean.R229.S_step_lower",
     "KiwiLean.R229.S_step_upper",
@@ -72,5 +76,5 @@ allowed = {"propext", "Classical.choice", "Quot.sound"}
 for name, raw in reports.items():
     if bad := {a.strip() for a in raw.split(",") if a.strip()} - allowed:
         sys.exit(f"{name}: unexpected axioms {sorted(bad)}")
-print("Checked the R229 foundation: box model, rank numbers, symmetry, drop recursion, nested-box comparison, Lemma 3 (nonnegativity, support and log-concavity of the truncated drops) and the assembly inputs (box intersection, the additive-completion formula, the two gain formulas and the shape of the summed rank numbers of §4, the sliding bound of Lemma 4 and the complete ratio comparison (4) of Lemma 4 for a single-coordinate pair).")
+print("Checked the R229 foundation: box model, rank numbers, symmetry, drop recursion, nested-box comparison, Lemma 3 (nonnegativity, support and log-concavity of the truncated drops) and the assembly inputs (box intersection, the additive-completion formula, the two gain formulas and the shape of the summed rank numbers of §4, the sliding bound of Lemma 4 and the complete ratio comparison (4) of Lemma 4 for a single-coordinate pair, and the permutation symmetry of the drops).")
 PY
