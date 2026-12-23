@@ -820,6 +820,10 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 
 [Matrix-norm infrastructure](S0256-SCOPE.md) proves the Euclidean-column Hadamard inequality, column and real-eigenvalue operator-norm bounds, and norm one for nonempty diagonal sign matrices. The sign-real radius, central determinant lower bound, global Hölder assembly, and sharpness family remain outside the checked scope. Run `./replays/check-s0256.sh` for the strict cold replay and axiom audit.
 
+## S0125: zero-sum flows in simple 2-designs (partial obstructions)
+
+The [generic flow module](S0125-SCOPE.md) proves that the stated intersection pattern forces integral block values to be divisible by `m`, and forces values to vanish in every abelian group killed by `m`. The affine design construction, prime sequence, and explicit 62-point counterexample remain open. Run `./replays/check-s0125.sh` for the strict cold replay and axiom audit.
+
 ## R200: minimum expected IID permutation LCS (✅ full closure)
 
 The [complete finite-law development](R200-SCOPE.md) proves, for every `n ≥ 1`, that the infimum over all IID laws on permutation words satisfies `n^(1/3) ≤ F(n) ≤ 272 n^(1/3)`. It includes the exact three-permutation lower bound, an explicit restricted law for arbitrary `n`, prime selection, the `n = 1` case, and literal word-LCS/inverse-rank conversion. Run `./replays/check-r200.sh` for the strict cold replay and axiom audit.
