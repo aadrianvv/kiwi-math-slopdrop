@@ -854,8 +854,21 @@ comparisons along the recursion (1).
 on their support `2k ≥ n_V`, `k ≤ n_V`, `k ≥ max_i V_i`, and log-concave
 (`D_V (x-1) D_V y ≤ D_V x D_V (y-1)` for `x ≤ y`) in every dimension.
 
-Inequality (4) of Lemma 4 (monotonicity of the ratio for nested boxes) and the assembly of §4 producing
-the unimodality theorem itself are not formalized; see [the scope note](R229-SCOPE.md) and the [replay script](replays/check-r229.sh).
+[The assembly inputs](KiwiLean/R229/Assembly.lean) prove that intersecting two boxes gives the box of the
+coordinatewise minimum, the additive-completion formula (equation (5) of the manuscript for two
+generators), `h_k = rank_A k + rank_B k - rank_{A ⊓ B} k`, the two gain formulas
+`p_V k - p_V (k+1) = D_V k` and `p_V (k+1) - p_V k = D_V (n_V - k - 1)`, and the §4 shape of the sum
+`S k = p_A k + p_B k` of two rank-number sequences of a common degree (`S_strict_lower`,
+`S_strict_upper`, `S_flat_upper`).
+
+[The ratio comparison](KiwiLean/R229/Support.lean) closes Lemma 4 (4) for single-coordinate pairs: for
+`C = (R, a) ≤ A = (R, a+1)` and all `k ≤ ℓ`, `D_C ℓ · D_A k ≤ D_C k · D_A ℓ`.  The adjacent step is proved
+in all three regimes of the manuscript (`D_ratio_sliding` above the middle, `D_ratio_expanding` below it,
+and the three transition values `2k ∈ {n_R+2a-1, n_R+2a, n_R+2a+1}`), and the chain over the degree
+difference multiplies and cancels, with the support theorem `D_pos_iff` handling the vanishing cases.
+
+The iteration of (4) over general nested boxes `C ≤ A` and the assembly of §4 producing the unimodality
+theorem itself are not formalized; see [the scope note](R229-SCOPE.md) and the [replay script](replays/check-r229.sh).
 
 ## S0141: Lassak's simplex-cycle inequality
 
