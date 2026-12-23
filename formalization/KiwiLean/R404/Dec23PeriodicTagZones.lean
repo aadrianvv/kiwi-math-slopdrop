@@ -21,6 +21,7 @@ theorem far_site (x:Site)(hx:x∈boxAround c N)(p:Icc (0:ℝ) 1)(v:ι→ι)(fore
   · intro j;have :=far j;omega
   · intro j _hj;have :=far j;omega
 
+omit [Fintype ι] in
 theorem near_other {x:Site}{a j:ι}(near:latticeDist x (u a)≤4*s)(ne:a≠j): 20*s<latticeDist x (u j):=by
   have d:=G.apart ne
   have b:=latticeDist_triangle (u a) x (u j)
@@ -40,7 +41,7 @@ theorem close_site (x:Site)(hx:x∈boxAround c N)(p:Icc (0:ℝ) 1)(v:ι→ι)(fo
     · have h':=G.near_other (x:=x) (a:=a) (j:=j) (dist.trans_le near) (Ne.symm h);omega
   · intro j _hj
     by_cases h:j=a
-    · subst j;simp only [ite_true,↓reduceIte];omega
+    · subst j;simp only [↓reduceIte];omega
     · simp only [h,↓reduceIte];have h':=G.near_other (x:=x) (a:=a) (j:=j) (dist.trans_le near) (Ne.symm h);omega
 
 theorem microscopic_site (x:Site)(hx:x∈boxAround c N)(p:Icc (0:ℝ) 1)(v:ι→ι)(foreign:∀j,j≠v j)
@@ -66,9 +67,9 @@ theorem microscopic_site (x:Site)(hx:x∈boxAround c N)(p:Icc (0:ℝ) 1)(v:ι→
        rw [latticeDist_comm x (u j)] at h
        change latticeDist (u j) y≤s at hy
        subst y;omega)
-    (fun _ _=>by omega) (fun i _ j _ ne=>G.disjoint_tags ne le_rfl le_rfl) disjoint_empty_left (by
+    (fun _ _=>by omega) (fun i _ j _ ne=>G.disjoint_tags ne le_rfl le_rfl) (by simp) (by
       rw [empty_union];exact (injective_on_ball c (by omega:2*(N/2)<2*N+1)).mono central)
-  simpa only [measureReal_univ_eq_one,one_mul] using pay
+  simpa only [price,I,π,probReal_univ,one_mul] using pay
 
 #print axioms far_site
 #print axioms close_site
