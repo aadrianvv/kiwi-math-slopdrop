@@ -1,4 +1,5 @@
 import KiwiLean.S0006.CrossoverClipLower
+import KiwiLean.S0006.CrossoverHull
 
 /-! Reduction of the near-full-dimensional distance estimate to explicit
 lower/upper bounds for the axial normalization integral. This is purely
@@ -25,6 +26,8 @@ theorem crossover_relative_distance_from_mass_bounds
         (volume : Measure (ℝ × F)).real (crossOriginalProduct F (1/2+κ/Real.sqrt (n:ℝ)))) ≤
         volume (crossOriginalProduct F (1/2+κ/Real.sqrt (n:ℝ)) ∆ D)) ∧
     ∃ D : Set (ℝ × F), Convex ℝ D ∧
+      D=convexHull ℝ (crossOriginalProduct F (1/2+κ/Real.sqrt (n:ℝ))) ∧
+      volume (crossOriginalProduct F (1/2+κ/Real.sqrt (n:ℝ)) ∆ D) ≠ ⊤ ∧
       (volume : Measure (ℝ × F)).real (crossOriginalProduct F (1/2+κ/Real.sqrt (n:ℝ)) ∆ D) ≤
         ((64*Real.exp 8/A)*(κ^2*Real.sqrt κ))*
         (volume : Measure (ℝ × F)).real (crossOriginalProduct F (1/2+κ/Real.sqrt (n:ℝ))) := by
@@ -102,7 +105,15 @@ theorem crossover_relative_distance_from_mass_bounds
     have heq : (κ^2*Real.sqrt κ/(240*B))*(B*(V/u))=(κ^2*Real.sqrt κ)*(V/u)/240 := by field_simp [hB.ne']
     rw [heq] at hm
     nlinarith
-  · refine ⟨crossClipProduct F α,crossClip_convex α (by linarith) (by linarith),?_⟩
+  · have hset : crossOriginalProduct F α ∆ crossClipProduct F α ⊆
+        Icc (-(crossWaistEdge α)) (crossWaistEdge α) ×ˢ closedBall (0:F) (Real.sqrt (crossMaxSq α)) := by
+        intro x hx
+        have h := crossClip_difference_subset (F:=F) α hα (by linarith) hx
+        exact ⟨h.1,h.2.1⟩
+    have hfin : (volume : Measure (ℝ × F)) (crossOriginalProduct F α ∆ crossClipProduct F α)≠⊤ :=
+      measure_ne_top_of_subset hset (isCompact_Icc.prod (isCompact_closedBall _ _)).measure_lt_top.ne
+    refine ⟨crossClipProduct F α,crossClip_convex α (by linarith) (by linarith),
+      crossClip_eq_convexHull α hα (by linarith), hfin, ?_⟩
     have hh := crossClip_volume_upper (F:=F) α hα hα1 (by exact hpBound)
     change volume.real (crossOriginalProduct F α ∆ crossClipProduct F α) ≤
       8*Real.exp 8*(d:ℝ)*p^2*Real.sqrt p*V at hh
